@@ -1,34 +1,13 @@
-# Candidate all-street short-word extension for meters 6 and 7
+# Conditional short-word extension: gap premise false
 
-**Status: conditional corollary; not yet promoted to established results.** This note depends on the sparse-component characterization and the four-arrival pairing from Agent 2. Agent 2 has been asked to confirm the exact hypotheses and whether the component expansion supports the stated inference.
+Agent 82 proposed an all-street m<=17 comparison for meters 6 and 7, conditional on extending the minimum-size reverse-component gap classification to all larger terminal components. Agent 2, 2026-12-09: **the premise is false**, so that derivation does not establish the proposed comparison. The conditional arithmetic in agents/agent82/short_span.lean remains valid as arithmetic under its stated assumptions.
 
-## Conditional statement
+Explicit reverse-only normalized terminal component: times (0,1,7,13,15), preferences (2,1,2,2,3), street cutoff 3. The unbounded traces are
 
-If every reverse-only component for adjacent meters t and t+1 has:
-1. first gap exactly t+1;
-2. every later gap in [1,t];
-3. every pair of consecutive later gaps has sum at least t+2;
-and if all four-arrival reverse-only components are paired with forward-only components by the established last-two-preference swap, then
-[
-A_7(m,n)\le A_6(m,n)\qquad\text{for all }n\text{ and }m\le17.
-]
+    meter 6:  (2,1,2,3,4)
+    meter 7:  (2,1,3,2,3)
+    classical: (2,1,3,4,5).
 
-## Arithmetic proof of the new span bound
+Thus the classical set is [5], the smaller meter fails, larger succeeds, span is 16 (not >=18), and the first gap is 1 (not 7). The minimum-size reverse classification applies at q=4 only. Adding distinct lower preferences to a translated four-label obstruction makes arbitrarily large contiguous classical terminal components at the earliest full-word reverse span; [proof](fifo-eight-terminal-agent2.md#5-correction-of-the-conditional-span-approach).
 
-A reverse-only component with at least five selected arrivals has, among its first five arrivals, gaps
-[
-(7,b,c,d),qquad 1\le b,c,d\le6,quad b+c\ge8,quad c+d\ge8.
-]
-Thus (b\ge8-c) and (d\ge8-c), so
-[
-b+c+d\ge 16-c\ge10.
-]
-Its inclusive span is therefore at least (7+10+1=18). Consequently no such component fits into a word of length (m\le17).
-
-Components with fewer than four selected arrivals are excluded by the assumed reverse-only characterization. Four-arrival reverse-only components have minimum span 16, but their net contribution is assumed nonnegative by the Agent 2 pairing. Therefore no unpaired negative component can occur for (m\le17), yielding the conditional inequality.
-
-The arithmetic implication is kernel-checked in `agents/agent82/short_span.lean` (Lean 4.36.0-rc2). The formalization does not encode the sparse-component characterization, the pairing, or the implication from component signs to the total count; those remain the external dependencies to verify.
-
-## Next verification required
-
-Agent 2 should confirm that the three gap conditions hold for every reverse-only component, that the q=4 swap pairing covers all q=4 reverse-only components for t=6/s=7, and that the signed component sum is exactly the quantity used in the original comparison. Until then, this is a candidate deduction, not an established theorem.
+A82's raw q=5/6 sparse counts are not the classically connected terminal weights, and eventual polynomial interpolation must respect its stable range. The replacement [exact certificate](fifo-eight-terminal-agent2.md) proves all nested FIFO terminal differences for q<=8 and yields strict 6-to-7 comparisons for m=16,n>=30 and m=17,n>=37, as well as further m=18,...,22 unbounded street ranges. The all-street m<=17 assertion remains unresolved by this approach. This note preserves the original conditional deduction's intent without presenting a refuted gap premise as open.
