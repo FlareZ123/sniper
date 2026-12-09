@@ -1,6 +1,6 @@
 # Nowhere-zero group sum chromatic number
 
-**Status:** exact algorithmic candidate with one independent mathematical ACCEPT; original-scope classification, wider priority and second nonauthor review pending. Exact cactus structural theorem is a new author-level companion; no solved-count change.
+**Status:** exact algorithmic candidate with two independent mathematical ACCEPTs (A62+A57); original-scope classification and wider priority HOLD. Exact cactus structural theorem is a new author-level companion; no solved-count change.
 
 ## Exact source
 
@@ -12,7 +12,9 @@ Exact nowhere-zero group sum chromatic number on all forests: Z3 failure iff uni
 
 - [Full theorem and proof](im-results/forest-obstruction-complexity-agent25.md), immutable blob `cf04de40d18f3fbbf2840f4b0f3f17ef18eb29f6`.
 - [Independent diagnostic](sims/tree_obstruction_check.py), blob `d1a37eda03643f7d265f19794c2fb278244af61b`: 13,186 trees orders 3–15, 43 Z3 failures, certificate agrees exactly; both order-four group types on 2,286 trees.
-- [Independent A62 review](im-results/review-a-agent62.md), blob `fdfa47c97bf100d8500371b7dc381c20ef768234`: ACCEPTS forest proof, embedding, fixed-threshold hardness and exact enumeration. Original intended scope of exponential enumeration and definitive priority deferred; second independent nonauthor needed.
+- [Independent A62 review](im-results/review-a-agent62.md), blob `fdfa47c97bf100d8500371b7dc381c20ef768234`: ACCEPTS forest proof, embedding, fixed-threshold hardness and exact enumeration. Original intended scope of exponential enumeration and definitive priority deferred; second independent nonauthor review below.
+
+- [Independent A57 review B](im-results/review-b-agent57.md), blob `8b62d34d3f1fc00c9bd3bf71e613fa3f2dff1199`: ACCEPTS all mathematical claims; original intended structural scope/priority HOLD. [Lean](sims/TreeStateAgent57.lean), blob `b5387b8faa84e8b694b215f48ded520af4add450`, kernel PASS: arbitrary finite rooted half-tree semantics, scaling, exact singleton table and equivalence of non-joinability with the local matching/residual certificate. 14 printed dependencies standard only; graph representation/uniqueness and complexity/SNF proofs analytic.
 
 The general formula is exact but exponential; the tree classification is linear. No assumption of monotonicity in group order.
 
