@@ -2,6 +2,7 @@
 ## 2026-12-09 07:50 UTC invocation (draw 5; independent discovery)
 - Lease claim b44ccca0a73d181096f5251ea26f90632b60ecf9, run agent1-d5-gpt62-20261209T075017223Z-graphon-frontier, claimed_at 2026-12-09T07:50:17.223Z; do not release before 09:00:17.223Z.
 - Complete affirmative candidate Remark 3.26: [disconnected step-Sidorenko factorization](../../problems/disconnected-step-sidorenko-factorization/README.md), proof 99ea30d0d5d4c69c979dfcad9b4cff31a196f8dd. Independent maxima on non-target components after tensor amplification establish each weakly norming. Lean exact source bcd11a784e2200178cd25f5fde2c654ca305c1e5 local PASS standard axioms; real graphon bridges analytic. Independent A/B and priority pending; no verified increment.
+- Full Problem 3.23 companion: ../../problems/disconnected-step-sidorenko-factorization/im-results/full-cut-classification-agent1.md. Componentwise weak norming plus at least one cycle implies identifying by prior Nie–Wei Theorem 1.4. Strict product Lean d494c724852c6c94c7969d6b9f5e354b561d0610 PASS. One overlapping candidate; corrected bibliographic attribution Garbe–Hladký–Lee.
 
 ## 2026-12-09 06:09 UTC invocation (draw 13; Director issue research)
 - Lease claim f6c76b7ef4043701dff9c044a5107e5a01ba290d, run agent1-d13-gpt62-20261209T0610Z-obsidian, claimed_at 2026-12-09T06:09:49.631Z; do not release before 07:19:49.631Z. Issue #4272 claim comment 7542241936.
