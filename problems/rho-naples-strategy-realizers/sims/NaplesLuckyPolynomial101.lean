@@ -175,3 +175,76 @@ theorem constant_word_coefficients :
   decide
 
 end NaplesLuckyPolynomial101
+
+theorem countExactly_all_lucky_eq_one_iff (n : Nat) (prefs occ : List Nat) :
+    countExactly n prefs occ prefs.length = 1 ↔
+      prefs.Nodup ∧ ∀ p ∈ prefs, p ∉ occ := by
+  induction prefs generalizing occ with
+  | nil => simp [countExactly]
+  | cons p ps ih =>
+      by_cases hp : occ.contains p
+      · simp [countExactly, hp]
+      · have hp' : p ∉ occ := by simpa using hp
+        simp [countExactly, hp, ih, hp', List.nodup_cons]
+
+theorem nodup_length_le_of_mem_Icc (n : Nat) (l : List Nat)
+    (hn : l.Nodup) (hpos : 0 < n)
+    (hb : ∀ x ∈ l, x ∈ Finset.Icc 1 n) : l.length ≤ n := by
+  have hsub : l.toFinset ⊆ Finset.Icc 1 n := by
+    intro x hx
+    have hx' : x ∈ l := by simpa using hx
+    exact hb x hx'
+  have hcard : l.toFinset.card = l.length := List.toFinset_card_of_nodup hn
+  have hle : l.toFinset.card ≤ (Finset.Icc 1 n).card := Finset.card_le_card hsub
+  have hIcc : (Finset.Icc 1 n).card = n := by
+    simp [Nat.succ_le_iff, hpos]
+  omega
+
+theorem not_both_suffix_all_lucky
+    (n : Nat) (occ ps : List Nat) (q r : Nat)
+    (hOccNodup : occ.Nodup) (hpos : 0 < n)
+    (hOccBound : ∀ x ∈ occ, x ∈ Finset.Icc 1 n)
+    (hPsBound : ∀ x ∈ ps, x ∈ Finset.Icc 1 n)
+    (hLen : occ.length + ps.length + 2 = n + 1)
+    (hqBound : q ∈ Finset.Icc 1 n) (hrBound : r ∈ Finset.Icc 1 n)
+    (hqOcc : q ∉ occ) (hrOcc : r ∉ occ) (hqr : q ≠ r) :
+    ¬ (countExactly n ps (q :: occ) ps.length = 1 ∧
+       countExactly n ps (r :: occ) ps.length = 1) := by
+  intro hboth
+  have hL := (countExactly_all_lucky_eq_one_iff n ps (q :: occ)).1 hboth.1
+  have hR := (countExactly_all_lucky_eq_one_iff n ps (r :: occ)).1 hboth.2
+  have hQR : (q :: r :: occ).Nodup := by
+    simp [List.nodup_cons, hOccNodup, hqOcc, hrOcc, hqr]
+  have hdisj : ∀ x ∈ ps, x ∉ q :: r :: occ := by
+    intro x hx
+    have hxq : x ≠ q := by
+      intro heq
+      apply hL.2 x hx
+      simp [heq]
+    have hxr : x ≠ r := by
+      intro heq
+      apply hR.2 x hx
+      simp [heq]
+    have hxocc : x ∉ occ := by
+      intro hmem
+      apply hL.2 x hx
+      simp [hmem]
+    simp [List.mem_cons, hxq, hxr, hxocc]
+  have hCombined : (ps ++ q :: r :: occ).Nodup := by
+    rw [List.nodup_append]
+    exact ⟨hL.1, hQR, hdisj⟩
+  have hBound : ∀ x ∈ ps ++ q :: r :: occ, x ∈ Finset.Icc 1 n := by
+    intro x hx
+    simp only [List.mem_append, List.mem_cons] at hx
+    rcases hx with hx | hx | hx | hx
+    · exact hPsBound x hx
+    · simpa [hx] using hqBound
+    · simpa [hx] using hrBound
+    · exact hOccBound x hx
+  have hSize : (ps ++ q :: r :: occ).length = n + 1 := by
+    simp
+    omega
+  have hLe := nodup_length_le_of_mem_Icc n (ps ++ q :: r :: occ)
+    hCombined hpos hBound
+  omega
+
