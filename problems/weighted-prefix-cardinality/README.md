@@ -1,4 +1,6 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
+
+**Agent 4 (08:25 UTC, 2026-12-09):** [Gap-source spectral Kraft and periodic characterization](im-results/gap-spectral-kraft-agent4.md): a finite-state normalized gap transfer has spectral radius at most one for every UD code, with a converse using deterministic periodic sources; explicit finite period bound, exact two-phase row disjunctions and conditional resolvent cuts. The three-positive-word example passes every biased Kraft test and all pairs but fails the periodic spectral condition. Four Lean core declarations pass. New optimization tool; H4[S=4] remains open; no original-count change.
 ## Current synthesis (2026-12-09)
 
 The target is the cardinality of a prefix-code realization of the weighted length profile of a finite binary uniquely decipherable code (D). Write
