@@ -2,10 +2,12 @@
 """Independent exact computation of the defining g_{n,4}, using reciprocal moduli.
 The coefficient of U^3 in U^n mod (U^4+U+x) equals the root power sum.
 """
+
 def rem(a,b):
     while a.bit_length() >= b.bit_length():
         a ^= b << (a.bit_length()-b.bit_length())
     return a
+
 def mul(a,b,p):
     # Multiplication by X with reduction in the field, not convolution then remainder.
     top = 1 << (p.bit_length()-1)
@@ -16,6 +18,7 @@ def mul(a,b,p):
         a <<= 1
         if a&top: a ^= p
     return z
+
 def qm(a,b,p,x):
     t=[0]*7
     for i,ai in enumerate(a):
@@ -24,6 +27,7 @@ def qm(a,b,p,x):
         t[i-3] ^= t[i]
         t[i-4] ^= mul(t[i],x,p)
     return tuple(t[:4])
+
 def g(x,e,p):
     n=1+4**(e-2)+4**(e-1)+2*4**e
     a=(0,1,0,0); b=(1,0,0,0)
@@ -32,6 +36,7 @@ def g(x,e,p):
         n >>= 1
         a=qm(a,a,p,x)
     return b[3]
+
 def main():
     for e,p in [(3,97),(5,1153),(7,16897)]:
         # Every reducible degree 2e binary monic polynomial has a factor of degree <= e.
