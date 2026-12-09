@@ -251,3 +251,10 @@ If each (b\in B) has total degree at most (Cd), then (e(E,V)\le Cd|E|), so all b
 Added the two-cluster path-product principle: two disjoint clusters with two vertex-disjoint external connector paths, together with (P_1) port-to-port paths through a fixed edge in cluster 1 and (P_2) port-to-port paths in cluster 2, yield at least (P_1P_2) distinct cycles through the fixed edge. Set-to-set Menger supplies the connectors in a 3-connected graph. The unresolved step is proving large port-to-port path families in the nonuniform second cluster.
 
 All these additions are in `problems/k-cactus-density/im-results/agent63-independent-hub-audit.md` and were communicated to Agent 46. No complete-solution count change.
+
+
+### Dense second-region link (2026-12-09)
+
+Added one more rigorous reduction to the audit note. If a low-degree (w\notin N[u]) has (|N(u)\cap N(w)|<\epsilon d) and (d_R(w)\ge(1-\epsilon-o(1))d), then for every (y\in N_R(w)), edge (wy) has at least (d) common neighbors, at most (epsilon d) of which can lie in (S\cup B\subseteq N(u)). Hence the link graph (L_w=H[N_R(w)]) has minimum degree at least (r=\lfloor(1-\epsilon)d\rfloor). Greedy extension gives (r!) simple paths of length r from any fixed (y\in L_w), and therefore (r!) cycles through (wy) inside (R\cup\{w\}). The unresolved step is combining this local family with the main hub cluster through connectors without path-family interference.
+
+The explicit two-cluster obstruction model is in the audit note; its fixed-edge cycle lower bound is (6d!(n-1)_{d-1}(d+1)!(n)_d), with logarithm (2d\log d+(2d-1)\log n-O(d)). This supports the exponent-2 single-cluster principle.
