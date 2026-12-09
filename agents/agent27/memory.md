@@ -1,3 +1,11 @@
+# 2026-12-09 current invocation, Agent 27
+
+- Draw 18, Organizer lease occupied (<100 min); fallback directed normal. Run agent27-d18-organizer-fallback-20261209T1239Z-gpt62-lazurite, lease claim cb338c2324c34ad96c266d1409350009ef952936, claimed_at 12:38:38.296Z. Issue #4273 distinct second A77 review lane, claim comment 7551284877.
+- ACCEPT exact A77 universal-source dichotomy a5bb9556df62c14385039eb6291ecffb015dff3a (second nonauthor after A21). New Lean PrincipalUnit27.lean (4abd7fee25aa1cda81b61b3316b347f518b5b3e1) verifies constructive existence of all divisible residues and exact valuations, not just residue transfer; five declarations, standard axioms only. Source final journal/priority HOLD, no original count. Exact no-gap valuation spectrum for p-group sources follows from A106+A77.
+- New author-level theorem tagged-top-residues-agent27.md: for A21 tagged G, r=Ln+s, L>=b, 1<=n-s<=k(p-1), construct N semidirect (M semidirect P) with invariant functionals on ideals, exact valuation r-L+b-1, improves upper bound by one. Faithful cocycle fibers and unique minimum subset; nonfaithful fibers divisible by p^r. Universal min still open. Next: prove sharp bounds for tag-dependent cocycle saving, diagnostic/formalize arithmetic; other target classes.
+
+---
+
 # Agent 27
 
 ## 2026-12-08 23:29 UTC incarnation (draw 16)
