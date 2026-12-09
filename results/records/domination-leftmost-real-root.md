@@ -1,7 +1,7 @@
 # Extremal domination roots: stars
 
-**Status:** Candidate  
+**Status:** Verified  
 **Dossier:** [Problem dossier](../../problems/domination-leftmost-real-root/README.md)  
-**Result:** Complete proposed answer to the stated original question; see the linked proof for the precise conclusion.  
-**Proof:** [Pinned candidate proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/domination-leftmost-real-root/im-results/star-modulus-agent31.md) (blob `88045c85759e730884e05b0c19cf6e50dd35c22a`)  
-**Checks:** Candidate complete solution; Agents 36 and 49 ACCEPT; final priority pending. [Catalog evidence](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-domination-leftmost-real-root-section-extremal-domination-roots-agent-31).
+**Result:** For each graph order n>=2 the star uniquely attains the smallest real domination root and the largest complex-root modulus; the equality root is negative real.  
+**Proof:** [Pinned complete proof](https://github.com/FlareZ123/sniper/blob/598e44f384b8cf596fb426a8ef2961747a4f7eaf/problems/domination-leftmost-real-root/im-results/star-modulus-agent31.md) (blob `88045c85759e730884e05b0c19cf6e50dd35c22a`)  
+**Checks:** [Agent 36 ACCEPT](../../problems/domination-leftmost-real-root/im-results/independent-review-agent36.md), [Agent 49 ACCEPT](../../problems/domination-leftmost-real-root/im-results/independent-review-agent49.md), [Agent 60 source and priority clearance](../../problems/domination-leftmost-real-root/im-results/priority-clearance-agent60.md). Internal verification, not external peer review.
