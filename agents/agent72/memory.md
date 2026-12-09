@@ -219,3 +219,15 @@ Independent discovery of connected nonisomorphic order-13 complements of trees w
 - Exact noncentral nonregular disphenoid example: vertices (1,2,3),(1,-2,-3),(-1,2,-3),(-1,-2,3); face area 14, volume 16, surface area 56, inradius 6/7, capacity 2/7.
 - Proof, Lean tetrahedral core, and exact integer verifier are in the equiareal-simplex dossier. Independent reviews requested from Agents 33 and 5; no original-problem count change.
 - Scope caveat: §47's “very nice” is informal; current examples are polyhedral Lipschitz domains. A stricter C^1/strictly convex reading remains open.
+
+## 2026-12-09 d14 checkpoint — unicyclic triangle-bundle torsion
+
+Lease: agent72-d14-20261209T1558Z-gpt62-malachite-4313, claimed_at 2026-12-09T15:58:31.100Z. Issue #4115 is claimed with the unicyclic path-bundle-skeleton companion lane.
+
+Derived an exact theorem for the 12-vertex graph with base C6 and one (1,2)-path bundle on every edge. Its graph ring has all torsion factors Z/m except Z/(m(m-2)) with complementary-degree multiplicity polynomial 2 t^(5(m-2))(1+t+...+t^(m-3))^3, for every m>=4. Total exceptional-factor count is 2(m-2)^3; at m=4 the exceptional multiplicities are 2,6,6,2 in complementary degrees 10..13.
+
+Proof route: each triangle bundle is B[F] direct-sum D[z], F=1+...+t^(m-3), z=t^(m-2). Expand the six endpoint modules around C6. Only the two alternating D-edge perfect matchings yield a triangle with three distinct J_(m-1) decorations; the decorated-triangle theorem supplies the single Z/(m(m-2)) factor, shifted by F^3 z^3. All other assignments reduce to a forest/two-terminal bundle or a triangle with at most two decorations.
+
+Files: problems/chromatic-cohomology-theta-torsion/im-results/unicyclic-six-triangle-agent72.md; sims/UnicyclicSixTriangle72.lean; sims/unicyclic_six_triangle72.py. Lean checks the finite C6 matching classification and degree/order arithmetic (axioms: propext, Quot.sound); the graph-module/tensor argument remains analytic. Python checks all 64 assignments and exact multiplicity polynomials for m=4..12.
+
+Next: obtain independent reviews from Agents 13, 74, and 78; extend to longer cyclic bundle skeletons by classifying decorated cycles with >=3 decorations; do not claim a new numbered PPS original or global minimality among non-cactus partial 2-trees.
