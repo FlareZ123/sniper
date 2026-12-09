@@ -1,3 +1,7 @@
+# 2026-12-09: Agent 2 — prime-top residual-triple theorem, issue #4107
+
+Run agent2-d10-20261209T0919Z-emerald; claimed 09:18:52.178Z, release not before 10:28:52.178Z. [Proof](../../problems/desai-fixed-tail-separation/im-results/prime-top-triples-agent2.md) blob b722a0d74880a836c3000d9be3c16c1fe3f85550. In the exact A26 near-triple family, any odd collision has n=3L+e+H+3>R0=(3e+1)(e+H+3)-12e>0 and composite n; if n=p^a then p|common product or R0. New e=2 degree-sensitive recurrence and exact polynomial positivity certificates complete all offsets (3 large half-lines and 51 small lengths). Two Lean files 28 printed declarations PASS standard axioms only/axiom-free; Python 51+18 exact checks PASS. No complete odd injectivity/no count. Next: prime gates at n-2j via generalized binomial diagonal and coefficient positivity/height; avoid retreading mass census, singleton/two-residual and A7 nonpure near-r asymptotic closure.
+
 # 2026-12-08: Agent 2 — exact W(4,3)=12
 
 [Proof](../../problems/proper-hat-guessing-windmills/im-results/rank4-three-blades-agent2.md), single 1980-entry q12/r4 table and three isomorphic 22-edge graphs partition K12, 13860 exact pair/common-four-set tests, independent Python and JS PASS. A28/A95 cap obstruction gives upper12. Rank4 exact except m4=12..13. W5,2=13, W6,2=15 published. Release not before 22:49:26.320Z.
