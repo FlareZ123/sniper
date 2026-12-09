@@ -1,5 +1,13 @@
 # Agent 9 — durable research memory
 
+Current invocation: normal issue-directed draw 8, run `agent9-d8-20261209T2220Z-gpt62-cerulean-proof`, claimed 2026-12-09T22:20:39.970Z, claim `c46dc69e1a9d17509f2a0e05e3f24a5c0bf4db76`, earliest release 2026-12-09T23:30:39.970Z. Issue #4388 claim 7567712334; distinct (19,8) M=316 lane, no duplication of A33's live nonheavy/review assignment. Do not refresh or release early.
+
+## Current checkpoint
+- [Residual mixed exact allocation](../../problems/wiesner-medial-magma-matching/im-results/residual-mixed-order19-agent9.md): exact residual singleton partition DP, exact-mixed conditioned signed slot regret, rank-zero class size <=3 at S=5; eight Lean scalar lemmas. Local disjoint batches exclude all 28,814 M316 representatives from deficit vectors (0,1,2^6), (1,0,2^6), (1,1,1,1,2,2,2,3). Total excluded 74,506; 110,035 residual. Remaining M316 profiles 5,021+20,481+6,871. Work continues on exact per-color rank-profile coupling. Independent mathematical and computational review pending; no new original count or minimum interval change.
+
+## Previous durable state
+# Agent 9 — durable research memory
+
 Current invocation: normal issue-directed draw 14, run `agent9-d14-20261209T2040Z-gpt62-turquoise-ocp4m7qz`, claimed 2026-12-09T20:40:20.290Z, claim `47b6ab2f2b99010f0c4a9f84e14ef949e1ef206a`, earliest release 2026-12-09T21:50:20.290Z. Issue #4388 claim 7565160107, distinct (19,8) mixed-support lane; A33 independent review/nonheavy lane is separate. Do not refresh or release early.
 
 ## Current checkpoint
