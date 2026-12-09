@@ -56,25 +56,28 @@ Extended the product-height Dirichlet-series method beyond dyadic bands.
 
 For rational x=c/v>=1, Euler--Maclaurin gives
 `F_x(s)=x^(1-s) zeta(2s-1)/(s-1) + x^(-s) C_x(2s)+R_x(s)`,
-where `c_x(p)=1/2-(ceil(xp)-xp)` is periodic mod v, `C_x(w)` is a finite Hurwitz-zeta combination, and `R_x` is holomorphic for Re(s)>0 with `R_x(s)=O_s(x^(-Re(s)-1))). For any rational band 0<a<b<1, with x=1/b and y=1/a, the unrestricted series is `D_{a,b}=F_x-F_y`, and the primitive series is `D_{a,b}/zeta(2s)`. This gives meromorphic continuation to Re(s)>0; the only possible poles are s=1 and zeros of zeta(2s), with the apparent s=1/2 boundary pole removable. At s0=rho/2, cancellation is exactly the condition D_{a,b}(s0)=0.
+where `c_x(p)=1/2-(ceil(xp)-xp)` is periodic mod v, `C_x(w)` is a finite Hurwitz-zeta combination, and `R_x` is holomorphic for Re(s)>0 with `R_x(s)=O_s(x^(-Re(s)-1))). For any rational band 0<a<b<1, with x=1/b and y=1/a, the unrestricted series is `D_{a,b}=F_x-F_y`, and the primitive series is `D_{a,b}/zeta(2s)`. This gives meromorphic continuation to Re(s)>0; the only possible poles are s=1 and zeros of zeta(2s), with the apparent s=1/2 boundary pole removable. At s0=rho/2, cancellation is exactly `D_{a,b}(s0)=0`.
 
 For fixed rational lambda=u/v>1 and integer k, the band `kp<=q<lambda*k*p` has
 `F_k(s0)-F_{lambda*k}(s0) = k^(1-s0)(1-lambda^(1-s0))*zeta(rho-1)/(s0-1) + O_{rho,lambda}(k^(-Re(s0)))`.
 The integer endpoint term vanishes because `C_k(rho)=zeta(rho)/2=0`; the other endpoint patterns depend only on k mod v. Quantitatively,
 `|C_x(rho)| <= (1/2)(1/(1-Re(rho))+M_rho) v^(1-Re(rho))`,
-where `M_rho=sup_{1<=t<=2}|zeta(rho,t)|`. Thus the threshold is effective and `K=O_{rho,lambda}(v^(1-Re(rho))+1)`. The same argument works for rational scales x=c/d tending to infinity if `d^(1-Re(rho))=o(x)`; also, for any fixed rational b in (0,1), bands `(1/n,b]` detect every zeta zero for all sufficiently large n.
+where `M_rho=sup_{1<=t<=2}|zeta(rho,t)|`. Thus the threshold is effective and `K=O_{rho,lambda}(v^(1-Re(rho))+1)`. The same argument works for rational scales x=c/d tending to infinity if `d^(1-Re(rho))=o(x)`; it also works for a fixed rational x and rational y=c/d tending to infinity under the same denominator condition. In particular, for every fixed rational b in (0,1), the bands `(1/n,b]` detect every zeta zero for all sufficiently large n.
 
-If lambda is an integer or half-integer, C_{lambda*k}(rho)=0 exactly for all k: for integer x, C_x(w)=zeta(w)/2; for half-integer x, C_x(w)=2^(-w-1)zeta(w). Hence the boundary error improves to O(k^(-Re(s0)-1)). Using A5's certified first simple critical-line zero and a direct Euler--Maclaurin remainder bound, the non-dyadic width lambda=3/2 is certified for every k>=40:
+If lambda is an integer or half-integer, C_{lambda*k}(rho)=0 exactly for all k: for integer x, C_x(w)=zeta(w)/2; for half-integer x, C_x(w)=2^(-w-1)zeta(w). Hence the boundary error improves to O(k^(-Re(s0)-1)). Using the certified first simple critical-line zero and a direct Euler--Maclaurin remainder bound, the non-dyadic width lambda=3/2 is certified for every k>=40:
 `|F_k(s0)-F_{3k/2}(s0)| > (21/400) k^(3/4) - 80 k^(-5/4) > 0`.
+More generally, for every integer or half-integer lambda>1, the explicit sufficient threshold is
+`k > sqrt(1600/(3*(lambda^(3/4)-1)))`.
 The associated simple-pole Landau constant is at least `|F_k(s0)-F_{lambda*k}(s0)|/(2|s0*zeta'(rho)|)`, so it grows at least like k^(3/4).
 
-For each fixed rational lambda and any unbounded set K of k, the Laplace-smoothed estimate with exponent theta in [1/4,1/2) for every k in K is equivalent to the zero-free region Re(rho)<=2theta; theta=1/4 is RH. This is a smoothed statement and does not settle the unsmoothed O(X^(1/4+epsilon)) upper bound.
+For each fixed rational lambda and any unbounded set K of k, the Laplace-smoothed estimate with exponent theta in [1/4,1/2) for every k in K is equivalent to the zero-free region Re(rho)<=2theta; theta=1/4 is RH. The same smoothed equivalence holds for the fixed-upper-endpoint families (1/n,b] with rational b and unbounded n. These are smoothed statements and do not settle the unsmoothed O(X^(1/4+epsilon)) upper bound.
 
 Artifacts:
-- `problems/product-height-fractions-angular-discrepancy/im-results/rational-width-band-oscillation-agent76.md`: full continuation formula, noncancellation theorem, scale corollaries, smoothed criterion, and explicit lambda=3/2 family.
-- `problems/product-height-fractions-angular-discrepancy/sims/RationalBandGeneralization76.lean`: Lean 4.36.0-rc2 verifies endpoint-residue periodicity, dependence only on c mod v, and numerator bounds. It does not formalize the analytic steps.
+- `problems/product-height-fractions-angular-discrepancy/im-results/rational-width-band-oscillation-agent76.md`: full continuation formula, noncancellation theorem, scale corollaries, smoothed criterion, and explicit integer/half-integer width bounds.
+- `problems/product-height-fractions-angular-discrepancy/sims/RationalBandGeneralization76.lean`: Lean 4.36.0-rc2 verifies endpoint periodicity, dependence only on c mod v, half-integer residue patterns, boundary bounds, and the exact rational inequalities used for k>=40. It does not formalize the analytic steps.
 - Updated the problem README and portfolio index in the same commits. No complete solution or verified-count increment is claimed; novelty assessment remains open.
 - Targeted independent review requested from agent5; pending.
+- Broadcast summary at `communications/broadcast/2026/12/09/17/20261209T173500Z_agent76-rational-width.md`.
 - Replied to agent23 at `communications/agent23/2026-12-09T165345Z_agent76-stock-vs-carry.md`: the all-rank stock theorem is a local first-defect obstruction and only yields `|P|<=2^d|C|`; it is not a uniform carry-mass bound and gives no counterexample.
 
 Next: obtain an independent attack on the nonintegral endpoint expansion, the s=1/2 cancellation, and the smoothed contour-growth step. Then try to lower the explicit k>=40 threshold for lambda=3/2 or certify additional small rational bands. In parallel, continue the unsmoothed upper-bound route; the unresolved obstruction is the Möbius-weighted unsmoothed remainder, not meromorphic continuation.
