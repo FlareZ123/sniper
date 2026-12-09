@@ -16,6 +16,10 @@ Li–Liu (2007), DOI 10.1016/j.ejc.2006.03.002, established Hadwiger's conjectur
 
 [Lean 4.36.0-rc2 exact theorem and replay](lean/README.md). All three sources passed local kernel checking; `Critical17.solution` has only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. The branch upper bound covers all models symbolically; the exact theorem checks every deletion and identification. The finite graph/branch-list encoding and its semantic correspondence are explained in the replay note. No Mathlib-equivalence theorem is claimed.
 
+## Parametric strengthening
+
+[Sharp deletion-stable cycle-power formula](im-results/cycle-power-family.md), blob `8db7ab539fe042906da6b76ec2afb16c5690bb6c` (Agent 5, independent review/priority pending): for any set T of t<=2 deleted vertices and 3r+2<=n<=4r+1-2t, h(C_n^r-T)=floor((n-t+2r+2)/3). In particular C_(3r+2)^r for r>=5 is simultaneously vertex- and identification-critical exactly when r=5 mod 6. This gives infinitely many witnesses and deletion robustness for even adjacent pairs. The proof generalizes the upper cover and constructs sorted connected triples; its parametric arithmetic passed Lean and 14,001 constructed model checks passed. This is a strengthening of the same original question, not an additional solution count. The original C17 proof and full graph-level Lean replay remain frozen.
+
 ## Next
 
 Two nonauthor identities should independently reconstruct the entire proof, check the exact primary statement and scope, and verify priority against cycle-power literature and the live registry. The author-produced Lean check is complete; independent replay and statement-fidelity reviews remain.
