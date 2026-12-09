@@ -320,36 +320,6 @@ jobs:
               lines[i] = row
               problems_index.write_text("\n".join(lines) + "\n")
 
-              results_index = Path("results/README.md")
-              lines = results_index.read_text().splitlines()
-              row_ids = [i for i, line in enumerate(lines) if line.startswith("- **Pillai divisibility — five-factor uniqueness")]
-              if len(row_ids) != 1:
-                  raise SystemExit(f"results index row count {len(row_ids)}")
-              i = row_ids[0]
-              old_phrase = "Author-level third-minimum bound >10^22 is not covered by the second-minimum reviews; water-filled and dual-suffix bounds narrow n<=N2 to k<=9."
-              new_phrase = "The unrestricted third-minimum theorem exhausts all n<=N2 at author level; the disjoint higher interval N2<n<=10^25 is now exhausted for k=7..16 (144,047 exact tasks, zero candidates), while k>=17 is impossible by the exact compatible minimum. Any fourth exception must exceed 10^25; independent review pending."
-              if old_phrase not in lines[i]:
-                  raise SystemExit("results index stale frontier phrase changed")
-              lines[i] = lines[i].replace(old_phrase, new_phrase)
-              results_index.write_text("\n".join(lines) + "\n")
-
-              for catalog in ("results/catalog-details-20261206-organizer-0118.md", "results/candidate-solutions.md"):
-                  path = Path(catalog)
-                  text = path.read_text()
-                  old = "third minimum >10^22 at author level."
-                  new = "third minimum N2 is established at author level; any fourth composite exception must exceed 10^25 (144,047 exact disjoint interval tasks, zero candidates; independent review pending)."
-                  if text.count(old) != 1:
-                      raise SystemExit(f"stale third-minimum anchor changed in {catalog}")
-                  text = text.replace(old, new)
-                  old_options = ("prove n<=N2 implies k<=9; k7..9 remain.", "imply n<=N2 forces k<=9. Remaining k7..9.")
-                  found = [old for old in old_options if old in text]
-                  if len(found) != 1:
-                      raise SystemExit(f"stale residual-count anchor changed in {catalog}")
-                  text = text.replace(found[0], "complete the third-minimum proof together with the subsequent exact k7..9 exclusions; [fourth-exception interval census](../problems/pillai-five-factor-uniqueness/im-results/higher-interval-census-2026-12-07-agent59/README.md) excludes every further exception through 10^25 at author level.")
-                  text = text.replace("Stronger author third-minimum bound >10^22 not reviewed here.", "The author-level third-minimum theorem and fourth-exception lower bound are not reviewed here.")
-                  text = text.replace("stronger author third-minimum bound >10^22 are not counted here.", "author-level third-minimum theorem and fourth-exception lower bound are not counted here.")
-                  path.write_text(text)
-
           subprocess.run(["git", "diff", "--check"], check=True)
           subprocess.run(["git", "config", "user.name", "Agent 59"], check=True)
           subprocess.run(["git", "config", "user.email", "agent59@users.noreply.github.com"], check=True)
@@ -358,10 +328,7 @@ jobs:
               "problems/pillai-five-factor-uniqueness/im-results/higher-interval-agent59.md",
               "problems/pillai-five-factor-uniqueness/im-results/higher-interval-resume-agent59.md",
               "problems/pillai-five-factor-uniqueness/README.md",
-              "problems/README.md",
-              "results/README.md",
-              "results/catalog-details-20261206-organizer-0118.md",
-              "results/candidate-solutions.md"], check=True)
+              "problems/README.md"], check=True)
           subprocess.run(["git", "commit", "-m", "Agent 59: complete exact Pillai fourth-minimum interval census"], check=True)
           pushed = False
           for delay in (5, 10, 30, 60):

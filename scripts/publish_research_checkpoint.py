@@ -12,6 +12,11 @@ import re
 import subprocess
 import time
 
+if __package__:
+    from . import result_records
+else:
+    import result_records
+
 INDEXES = frozenset({"problems/README.md", "results/README.md",
     "results/complete-solutions.md", "results/candidate-solutions.md",
     "results/partial-results.md", "results/extended-synthesis.md",
@@ -82,6 +87,8 @@ def allowed(path, agent, status):
         return False
     if path in INDEXES:
         return status == "M"
+    if result_records.RECORD_PATH.fullmatch(path):
+        return True
     if re.fullmatch(r"problems/[a-z0-9][a-z0-9-]*/.+", path):
         return True
     if re.fullmatch(r"results/catalog-details-[0-9]{8}-[a-z0-9-]+\.md", path):
@@ -843,12 +850,54 @@ def expand_index_patch_commit(parent, transport, agent, message):
     return expanded
 
 
-def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion=None):
+@dataclass(frozen=True)
+class ResultsCountUpdate:
+    verified: int
+    candidate: int
+
+
+def prepare_record_layout(parent, prepared, changes, replay, record_replay, promotion):
+    """On the new layout, accept only exact record files and derived counters."""
+    require(promotion is None, "Legacy promotion_replay is retired; prepare one result record and its count change")
+    require((set(replay) | set(record_replay)) <= {"problems/README.md"},
+            "Only the problem portfolio supports context replay; result records use exact blobs")
+    verified = candidate = 0
+    paths = {path for _, path in changes}
+    for _, path in changes:
+        if not path.startswith("results/") or path == ROOT:
+            continue
+        require(result_records.RECORD_PATH.fullmatch(path), "Retired or unsupported results path: " + path)
+        require(all(mode(rev, path) in (None, "100644") for rev in (parent, prepared)),
+                "Result records must be ordinary nonexecutable Markdown files: " + path)
+        before, after = [read(rev, path) if obj(rev, path) else None for rev in (parent, prepared)]
+        dossier, dv, dc = result_records.transition(before, after, path)
+        require(bool(dossier) and obj(prepared, dossier + "/README.md") is not None,
+                "Record must point to an existing problem dossier: " + path)
+        if dv or dc:
+            require(any(touched.startswith(dossier + "/") for touched in paths),
+                    "Change the dossier and record status in the same commit: " + path)
+        verified += dv
+        candidate += dc
+    require((ROOT in paths) == bool(verified or candidate),
+            "Change the scoreboard exactly when the prepared record totals change")
+    if ROOT not in paths:
+        return None
+    original = read(parent, ROOT)
+    require(read(prepared, ROOT) == result_records.adjust_counts(original, verified, candidate),
+            "Results README must change only the counters, matching the record status changes")
+    return ResultsCountUpdate(verified, candidate)
+
+
+def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion=None, *, records_layout=None):
     require(set(record_replay) <= (set(replay) & RECORD_INDEXES),
             "Record replay must be a supported subset of replay indexes")
-    promotion_spec = promotion_options(promotion, replay) if promotion is not None else None
     changes = diff_paths(parent, prepared)
     require(1 <= len(changes) <= 100, "Expected 1-100 prepared file changes")
+    if records_layout is None:
+        records_layout = obj(parent, "results/records") is not None
+    scoreboard = (prepare_record_layout(parent, prepared, changes, replay, record_replay, promotion)
+                  if records_layout else None)
+    promotion_spec = promotion_options(promotion, replay) if promotion is not None else None
     require(len({p for _, p in changes}) == len(changes), "Duplicate prepared paths")
     require(set(replay) <= {p for _, p in changes}, "Replay index not in prepared diff")
     specs = {}
@@ -862,7 +911,7 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
                 "Only ordinary files may be replayed: " + path)
         require((old is None) == (status == "A") and (new is None) == (status == "D"),
                 "Prepared diff/object mismatch: " + path)
-        hunks = None
+        hunks = scoreboard if path == ROOT else None
         if path in replay:
             require(m0 == m1 == "100644", "Canonical replay requires ordinary text index")
             original, revised = read(parent, path), read(prepared, path)
@@ -906,6 +955,13 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
             expected = obj(parent, root)
             require(root not in guards or guards[root] == expected, "Problem tree guard mismatch: " + root)
             guards[root] = expected
+        if records_layout and result_records.RECORD_PATH.fullmatch(path):
+            blob = git("cat-file", "blob", new or old).stdout
+            dossier, _ = result_records.record(blob, path)
+            expected = obj(parent, dossier)
+            require(dossier not in guards or guards[dossier] == expected,
+                    "Problem tree guard mismatch: " + dossier)
+            guards[dossier] = expected
     # A caller may explicitly pin the old object it is replacing (or
     # absence when adding). Do not discard that pin: validate it on both
     # parent and live main, even for an opt-in replay index. This is at
@@ -978,7 +1034,9 @@ def build_tree(head, specs, guards, *, diagnostic_revisions=None):
                 record_lines(git("cat-file", "blob", new).stdout, path)
         else:
             current = read(head, path)
-            if isinstance(hunks, PromotionRootReplay):
+            if isinstance(hunks, ResultsCountUpdate):
+                revised = result_records.adjust_counts(current, hunks.verified, hunks.candidate)
+            elif isinstance(hunks, PromotionRootReplay):
                 revised = replay_promotion_root(current, hunks)
             elif isinstance(hunks, LedgerPrependReplay):
                 revised = replay_ledger_prepend(current, hunks)
@@ -1047,7 +1105,8 @@ def main():
             and len(set(record_replay)) == len(record_replay) and set(record_replay) <= set(replay),
             "Invalid record replay indexes")
     trusted = out("rev-parse", "HEAD")
-    trusted_blobs = {p: obj(trusted, p) for p in SELF}
+    trusted_paths = (*SELF, "scripts/result_records.py") if obj(trusted, "results/records") is not None else SELF
+    trusted_blobs = {p: obj(trusted, p) for p in trusted_paths}
     require(all(trusted_blobs.values()), "Missing trusted publication infrastructure")
     git("fetch", "--depth=2", "origin", prepared)
     require(out("rev-parse", "FETCH_HEAD") == prepared, "Prepared fetch mismatch")
@@ -1067,7 +1126,13 @@ def main():
         manifest = f"agents/{agent}/{PATCH_MANIFEST}"
         require(guards.get(manifest) is None, "Patch transport manifest must be absent from main")
         guards[manifest] = None
-    specs, guards = prepare(parent, prepared, agent, replay, guards, record_replay=record_replay, promotion=promotion)
+    records_layout = (obj(trusted, "results/records") is not None
+                      or obj(parent, "results/records") is not None)
+    if records_layout:
+        require(obj(parent, "results/records") is not None,
+                "Rebuild this pre-migration checkpoint against the result-record layout")
+    specs, guards = prepare(parent, prepared, agent, replay, guards, record_replay=record_replay,
+                            promotion=promotion, records_layout=records_layout)
     for attempt in range(1, 21):
         git("fetch", "--depth=32", "origin", "main")
         head = out("rev-parse", "FETCH_HEAD")

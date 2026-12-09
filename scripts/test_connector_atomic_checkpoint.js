@@ -18,18 +18,33 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     [qTree,[{path:"results",type:"tree",mode:"040000",sha:sTree}]],
     [sTree,[{path:"proof.md",type:"blob",mode:"100755",sha:pBlob}]]
   ]);
+  const newRecordsTree="e1".repeat(20),rootBlob="f1".repeat(20),cardBlob="a2".repeat(20);
+  const card=(status)=>"# A\n\n**Status:** "+status+"  \n**Dossier:** [Problem dossier](../../problems/example/README.md)  \n**Result:** solved\n**Proof:** pinned\n**Checks:** recorded\n";
+  const scoreboard=(v,c)=>"**"+v+" internally verified complete original-problem solutions**\n| Complete candidates awaiting verification | "+c+" |\n| Internally verified solutions | "+v+" |\n";
+  const modernFiles=[...files,{path:"results/records",type:"tree",mode:"040000",sha:newRecordsTree},
+    {path:"results/README.md",type:"blob",mode:"100644",sha:rootBlob},
+    {path:"results/records/a.md",type:"blob",mode:"100644",sha:cardBlob}];
   function mock(opts={}){
     let head=opts.head??a;const calls=[];let reads=0;
     const client={
+      async mcp__GitHub__fetch_file({path,ref}) {
+        if(!opts.modern||ref!==a)throw Error("Unexpected content snapshot");
+        if(path==="results/README.md")return {result:{sha:rootBlob,encoding:"utf-8",content:scoreboard(0,1)}};
+        if(path==="results/records/a.md")return {result:{sha:cardBlob,encoding:"utf-8",content:card("Candidate")}};
+        throw Error("Unexpected file "+path);
+      },
       async mcp__GitHub__fetch({url}){
         calls.push(["fetch",url]);let o;
         if(url.includes("/git/refs/heads/")){reads++;if(opts.verifyFailure&&reads>1)throw Error("transport");o={object:{type:"commit",sha:head}}}
         else if(url.endsWith("/git/commits/"+a))o={sha:a,tree:{sha:b}};
-        else if(url.endsWith("/git/trees/"+b+"?recursive=1"))o={sha:b,truncated:opts.truncated??false,tree:files};
+        else if(url.endsWith("/git/trees/"+b+"?recursive=1"))o={sha:b,truncated:opts.truncated??false,tree:opts.modern?modernFiles:files};
         else if(url.includes("/git/trees/")){
           const sha=url.split("/").pop();
-          if(!direct.has(sha))throw Error("Unexpected tree "+sha);
-          o={sha:opts.wrongTree===sha?g:sha,truncated:opts.truncated===true||opts.truncatedAt===sha,tree:direct.get(sha)};
+          let entries=direct.get(sha);
+          if(opts.modern&&sha===e)entries=modernFiles.filter(x=>/^results\/[^/]+$/.test(x.path)).map(x=>({...x,path:x.path.slice(8)}));
+          if(opts.modern&&sha===newRecordsTree)entries=[{path:"a.md",type:"blob",mode:"100644",sha:cardBlob}];
+          if(!entries)throw Error("Unexpected tree "+sha);
+          o={sha:opts.wrongTree===sha?g:sha,truncated:opts.truncated===true||opts.truncatedAt===sha,tree:entries};
         }
         else throw Error("Unexpected URL "+url);
         return {result:{content:JSON.stringify(o)}};
@@ -367,6 +382,21 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
   }
   await expectError(mock(),{...input,blobMode:"bad"},/blobMode/);
   await expectError(mock(),{...input,blobMode:"staged",changes:[{path:"results/new.md",expectedBlob:null,content:"\ud800"}]},/non-UTF-8/);
+  {
+    const dossier={path:"problems/example/review.md",expectedBlob:null,content:"exact review"};
+    const cardChange={path:"results/records/a.md",expectedBlob:cardBlob,content:card("Verified")};
+    const tally={path:"results/README.md",expectedBlob:rootBlob,content:scoreboard(1,0)};
+    const changes=[dossier,cardChange,tally];
+    for(const treeMode of ["targeted","recursive"]){
+      const m=mock({modern:true}),r=await commitResearchFiles({...input,changes,treeMode},m.client);
+      equal(r.status,"published","modern promotion and exact scoreboard");count++;
+    }
+    await expectError(mock({modern:true}),{...input,changes:[cardChange,tally]},/dossier and record status/);
+    await expectError(mock({modern:true}),{...input,changes:[dossier,cardChange]},/exactly when/);
+    await expectError(mock({modern:true}),{...input,changes:[dossier,cardChange,{...tally,content:scoreboard(2,0)}]},/matching record status/);
+    await expectError(mock({modern:true}),{...input,changes:[{path:"results/complete-solutions.md",expectedBlob:null,content:"legacy"}]},/Retired or unsupported/);
+    await expectError(mock({modern:true}),{...input,changes:[dossier,{...cardChange,content:card("Verified")+"**Status:** Candidate\n"},tally]},/Malformed result record/);
+  }
   return count;
 }
 

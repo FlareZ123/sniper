@@ -218,6 +218,76 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
       }
       if ((actual?.sha?.toLowerCase()??null)!==expectedBlob) return {status:"conflict",revision,stage:"read-dependency",path,expectedBlob,actualBlob:actual?.sha??null};
     }
+    // On the record layout, an atomic results checkpoint may change only
+    // individual result records and counters derived from their transitions.
+    // The branch CAS still pins every byte; refresh prepared count spans after
+    // a conflicting direct connector publication rather than guessing a delta.
+    if ([...specs.keys()].some(p=>p==="results"||p.startsWith("results/"))) {
+      const explicitResultsTree=entries.get("results");
+      const recordsTree=treeMode==="recursive"?entries.get("results/records"):
+        explicitResultsTree?.type==="tree"?(await readTree(explicitResultsTree.sha)).get("records"):null;
+      if(recordsTree?.type==="tree"){
+        const recordPath=/^results\/records\/[a-z0-9][a-z0-9-]*\.md$/;
+        const root="results/README.md";
+        const readExact=async (path,expected) => {
+          const f=(await client.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:revision})).result;
+          if(f?.sha?.toLowerCase()!==expected||typeof f.content!=="string"||f.encoding!=="utf-8"||f.git_lfs_pointer)
+            throw Error("Incomplete UTF-8 result snapshot: "+path);
+          return f.content;
+        };
+        function identity(text,path){
+          const status=[...text.matchAll(/^\*\*Status:\*\* (Candidate|Verified)[ \t]*\r?$/gm)];
+          const dossier=[...text.matchAll(/^\*\*Dossier:\*\* \[Problem dossier\]\(\.\.\/\.\.\/(problems\/[a-z0-9][a-z0-9-]*)\/README\.md\)[ \t]*\r?$/gm)];
+          if(!text.startsWith("# ")||status.length!==1||dossier.length!==1||
+             !["Result","Proof","Checks"].every(field=>[...text.matchAll(new RegExp("^\\*\\*"+field+":\\*\\* \\S[^\\r\\n]*","gm"))].length===1))
+            throw Error("Malformed result record: "+path);
+          return {status:status[0][1],dossier:dossier[0][1]};
+        }
+        let dv=0,dc=0;
+        for(const [path,spec] of specs){
+          if(path==="results")throw Error("Cannot replace the results directory");
+          if(!path.startsWith("results/")||path===root)continue;
+          if(!recordPath.test(path))throw Error("Retired or unsupported results path: "+path);
+          const actual=entries.get(path);
+          if((actual?.sha?.toLowerCase()??null)!==spec.expectedBlob)
+            return {status:"conflict",revision,stage:"blob-precondition",path,expectedBlob:spec.expectedBlob,actualBlob:actual?.sha??null};
+          if(spec.archive||(actual&&actual.mode!=="100644"))throw Error("Expected an ordinary result record: "+path);
+          const old=spec.expectedBlob?identity(await readExact(path,spec.expectedBlob),path):null;
+          const next=spec.content===null?null:identity(spec.content,path);
+          if(old&&next&&old.dossier!==next.dossier)throw Error("Record cannot change dossier: "+path);
+          const dossier=next?.dossier??old.dossier;
+          if(old?.status!==next?.status&&!([...specs.keys()].some(p=>p.startsWith(dossier+"/"))))
+            throw Error("Change the dossier and record status in the same commit: "+path);
+          dv+=+(next?.status==="Verified")-+(old?.status==="Verified");
+          dc+=+(next?.status==="Candidate")-+(old?.status==="Candidate");
+        }
+        if(specs.has(root)!==!!(dv||dc))throw Error("Change the scoreboard exactly when the prepared record totals change");
+        if(specs.has(root)){
+          const spec=specs.get(root),actual=entries.get(root);
+          if((actual?.sha?.toLowerCase()??null)!==spec.expectedBlob)
+            return {status:"conflict",revision,stage:"blob-precondition",path:root,expectedBlob:spec.expectedBlob,actualBlob:actual?.sha??null};
+          if(!actual||actual.mode!=="100644"||typeof spec.content!=="string")throw Error("Missing ordinary results scoreboard");
+          const original=await readExact(root,spec.expectedBlob);
+          const patterns=[
+            /^(\*\*)(0|[1-9][0-9]*)( internally verified complete original-problem solutions\*\*[ \t]*\r?)$/gm,
+            /^(\| Complete candidates awaiting verification \| )(0|[1-9][0-9]*)( \|[ \t]*\r?)$/gm,
+            /^(\| Internally verified solutions \| )(0|[1-9][0-9]*)( \|[ \t]*\r?)$/gm
+          ];
+          const matches=patterns.map(p=>[...original.matchAll(p)]);
+          if(matches.some(m=>m.length!==1)||matches[0][0][2]!==matches[2][0][2])
+            throw Error("Results scoreboard has malformed or mismatched count lines");
+          const deltas=[dv,dc,dv];
+          let patched=original;
+          for(const [m,i] of matches.map((a,i)=>[a[0],i]).sort((a,b)=>b[0].index-a[0].index)){
+            const value=Number(m[2])+deltas[i];
+            if(!Number.isSafeInteger(value)||value<0)throw Error("Invalid adjusted results counter");
+            const offset=m.index+m[1].length;
+            patched=patched.slice(0,offset)+value+patched.slice(offset+m[2].length);
+          }
+          if(patched!==spec.content)throw Error("Results README must change only the counters, matching record status changes");
+        }
+      }
+    }
     const elements=[];
     for (const [path,{expectedBlob,content,archive}] of specs) {
       const actual=entries.get(path);

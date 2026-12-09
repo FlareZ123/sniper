@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       plan:
-        description: "JSON exact-object and literal recovery plan (see recovery/README.md)"
+        description: "JSON exact-object recovery plan with optional portfolio edits and result records (see recovery/README.md)"
         required: true
         type: string
 permissions:
@@ -28,7 +28,9 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, os, re, subprocess, time
+          import json, os, re, subprocess, sys, time
+          sys.path.insert(0, "scripts")
+          import result_records
 
           def git(*args, data=None, check=True):
               p = subprocess.run(["git", *args], input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -81,9 +83,20 @@ jobs:
           packet_tree = sha(plan["packet_tree"])
           lease = plan["lease"]
           require(isinstance(lease, dict) and set(lease) == {"run_id", "claimed_at"}, "Exact Organizer lease required")
-          allow_indexes = {"problems/README.md", "results/README.md", "results/candidate-solutions.md",
-                           "results/partial-results.md", "results/complete-solutions.md",
-                           "results/extended-synthesis.md", "results/current-findings-detail.md"}
+          records = plan.get("records", [])
+          require(isinstance(records, list) and len(records) <= 20, "Expected at most 20 exact result records")
+          for item in records:
+              path = localpath(item["path"])
+              require(result_records.RECORD_PATH.fullmatch(path), "Expected a result record path: " + path)
+              old, new = item["old_blob"], item["new_blob"]
+              require(old != new, "Result record change must not be a no-op: " + path)
+              if old is not None:
+                  sha(old)
+              if new is not None:
+                  sha(new)
+                  localpath(item["source"])
+              require(set(item) == {"path", "old_blob", "new_blob"} | ({"source"} if new is not None else set()),
+                      "Unexpected result record plan fields: " + path)
           row = plan["recovery_row"]
           require(isinstance(row, str) and row.startswith("| ") and row.endswith(" |")
                   and "\n" not in row and packet.removeprefix("recovery/") in row, "Invalid recovery inventory row")
@@ -108,18 +121,21 @@ jobs:
           for attempt in range(1, 21):
               git("fetch", "--depth=1", "origin", "main")
               head = out("rev-parse", "FETCH_HEAD")
+              require(all(obj(head, p) == obj("HEAD", p) for p in
+                          (".github/workflows/reconcile-recovery.yml", "scripts/result_records.py")),
+                      "Recovery infrastructure changed; restart from current main")
               require(json.loads(read(head, "agents/organizer/.lease.json")) == lease, "Organizer lease changed")
               require(obj(head, packet) == packet_tree, "Recovery packet changed")
               require(obj(head, root) == old_tree, "Problem subtree changed; re-evaluate recovery")
               manifest_path = packet + "/index-literal-replacements.json"
               if obj(head, manifest_path) is None:
-                  require("index_edits" in plan, "Packet has no manifest; provide guarded inline index edits")
-                  index_edits = plan["index_edits"]
+                  index_edits = plan.get("index_edits", [])
               else:
                   require("index_edits" not in plan, "Cannot override tracked packet manifest")
                   require(mode(head, manifest_path) == "100644", "Manifest must be an ordinary file")
                   index_edits = json.loads(read(head, manifest_path))
-              require(isinstance(index_edits, list) and 1 <= len(index_edits) <= 7, "Expected bounded index edits")
+              require(isinstance(index_edits, list) and len(index_edits) <= 1,
+                      "Only one guarded problems/README.md edit is supported; translate legacy catalog edits to records")
               touched = set()
               git("read-tree", head)
               for e in edits:
@@ -139,11 +155,44 @@ jobs:
                   touched.add(path)
               for e in index_edits:
                   path = e["path"]
-                  require(path in allow_indexes and path not in touched, "Unexpected or duplicate canonical index")
+                  require(path == "problems/README.md" and path not in touched,
+                          "Only the problem portfolio accepts literal index edits; use result records")
                   require(mode(head, path) == "100644", "Not ordinary canonical index")
                   new = replace_once(read(head, path), e["old"], e["new"], path)
                   new_blob = git("hash-object", "-w", "--stdin", data=new.encode()).stdout.decode().strip()
                   git("update-index", "--cacheinfo", "100644," + new_blob + "," + path)
+                  touched.add(path)
+              verified = candidate = 0
+              for item in records:
+                  path, old, new = item["path"], item["old_blob"], item["new_blob"]
+                  require(path not in touched and obj(head, path) == old and
+                          mode(head, path) == ("100644" if old else None), "Changed or duplicate record: " + path)
+                  old_text = git("show", head + ":" + path).stdout if old else None
+                  if new is not None:
+                      packet_file = packet + "/" + item["source"]
+                      require(mode(head, packet_file) == "100644" and obj(head, packet_file) == new,
+                              "Recovery record payload mismatch: " + packet_file)
+                      new_text = git("show", head + ":" + packet_file).stdout
+                  else:
+                      new_text = None
+                  dossier, dv, dc = result_records.transition(old_text, new_text, path)
+                  require(dossier == root and git("ls-files", "--error-unmatch", root + "/README.md",
+                                                check=False).returncode == 0,
+                          "Record must belong to the recovered dossier: " + path)
+                  if new is None:
+                      git("update-index", "--force-remove", "--", path)
+                  else:
+                      git("update-index", "--add", "--cacheinfo", "100644," + new + "," + path)
+                  touched.add(path)
+                  verified += dv
+                  candidate += dc
+              if verified or candidate:
+                  path = result_records.ROOT
+                  require(mode(head, path) == "100644", "Missing ordinary results scoreboard")
+                  old = git("show", head + ":" + path).stdout
+                  changed = result_records.adjust_counts(old, verified, candidate)
+                  blob = git("hash-object", "-w", "--stdin", data=changed).stdout.decode().strip()
+                  git("update-index", "--add", "--cacheinfo", "100644," + blob + "," + path)
                   touched.add(path)
               path = "recovery/README.md"
               require(mode(head, path) == "100644", "Not ordinary inventory")

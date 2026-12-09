@@ -81,18 +81,20 @@ async function livePortfolioSyntax({revision},reader,client=tools) {
     defectCount:defects.length,defects:defects.slice(0,8).map(({key,...d})=>d)};
 }
 
-async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,checkPortfolioSyntax=false,expandIndexPatches=false}={},client=tools,portfolioReader=null) {
+async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,checkPortfolioSyntax=false,expandIndexPatches=false,resultRecordsLayout=false}={},client=tools,portfolioReader=null) {
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sha=x=>typeof x==="string"&&x.length===40&&/^[0-9a-f]{40}$/.test(x);
   const object=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
   const safe=p=>typeof p==="string"&&p.length>0&&p.length<=2048&&!/[^A-Za-z0-9_.\/-]/.test(p)&&p.split("/").length<=32&&p.split("/").every(x=>x&&![".","..",".git"].includes(x.toLowerCase()));
-  const indexes=new Set(["problems/README.md","results/README.md","results/complete-solutions.md","results/candidate-solutions.md","results/partial-results.md","results/extended-synthesis.md","results/current-findings-detail.md"]);
-  const records=new Set(["problems/README.md","results/README.md","results/candidate-solutions.md","results/partial-results.md"]);
+  const indexes=new Set(resultRecordsLayout?["problems/README.md"]:["problems/README.md","results/README.md","results/complete-solutions.md","results/candidate-solutions.md","results/partial-results.md","results/extended-synthesis.md","results/current-findings-detail.md"]);
+  const records=new Set(resultRecordsLayout?["problems/README.md"]:["problems/README.md","results/README.md","results/candidate-solutions.md","results/partial-results.md"]);
   const require=(ok,message)=>{if(!ok)throw Error(message);};
   const unique=(a,allowed)=>Array.isArray(a)&&a.every(x=>typeof x==="string"&&allowed.has(x))&&new Set(a).size===a.length;
   require(sha(prepared),"Supply the exact 40-character lowercase prepared commit SHA");
   require(typeof agent==="string"&&/^agent[1-9][0-9]*$/.test(agent)&&!/\s/.test(agent)&&typeof runId==="string"&&runId.length>0,"Supply the actual claimed normal identity and run ID");
   require(object(readDependencies)&&Object.keys(readDependencies).length<=100&&Object.entries(readDependencies).every(([p,s])=>safe(p)&&(s===null||sha(s))),"readDependencies must be an explicit path-to-SHA object ({} only when empty; null is permitted as an absence value, not as the object)");
+  require(typeof resultRecordsLayout==="boolean","resultRecordsLayout must be boolean");
+  require(!resultRecordsLayout||promotionReplay===null,"Legacy promotionReplay is retired; prepare exact result files and counters");
   require(unique(replayIndexes,indexes)&&unique(recordReplayIndexes,records)&&recordReplayIndexes.every(p=>replayIndexes.includes(p)),"Invalid replay index arrays or record subset");
   if(promotionReplay!==null){
     const v=promotionReplay;
@@ -186,6 +188,8 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   function allowed(p,status){
     if(!safe(p)||p.split("/").includes(".lease.json")||p===manifestPath)return false;
     if(indexes.has(p))return status==="M";
+    if(resultRecordsLayout&&p.startsWith("results/"))
+      return p==="results/README.md"?status==="M":/^results\/records\/[a-z0-9][a-z0-9-]*\.md$/.test(p);
     if(/^problems\/[a-z0-9][a-z0-9-]*\/.+$/.test(p)||/^results\/catalog-details-[0-9]{8}-[a-z0-9-]+\.md$/.test(p)||p.startsWith("agents/"+agent+"/"))return true;
     return status==="A"&&/^communications\/(?:broadcast\/[0-9]{4}\/[0-9]{2}\/[0-9]{2}\/[0-9]{2}|agent[1-9][0-9]*)\/[^/]+\.md$/.test(p);
   }
@@ -222,6 +226,8 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     }
   }
   const changed=new Set(changes.map(x=>x.path));
+  if(resultRecordsLayout&&changes.some(c=>c.path.startsWith("results/")))
+    warnings.push("Result-card text, same-dossier status changes, and scoreboard deltas are checked by the publisher, not this metadata preflight.");
   if(!errors.length)for(const p of replayIndexes)if(!changed.has(p))fail("replay-index-not-changed",p);
   const guards=new Map();
   for(const p of changed)if(/^problems\/[a-z0-9][a-z0-9-]*\/.+$/.test(p))guards.set(p.split("/").slice(0,2).join("/"),{automatic:true,explicit:false});

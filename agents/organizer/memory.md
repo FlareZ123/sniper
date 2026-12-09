@@ -1,5 +1,9 @@
 # Organizer memory
 
+## Publishing results
+
+For current publication see [portfolio and results maintenance](../../docs/portfolio-and-results.md#publishing-a-result). The individual publishing agent updates the dossier, short result record and any changed counts together. The Organizer does not refresh the scoreboard or compact results into shards. Keep portfolio rows compact and proof/evidence in dossiers. The catalog transport and compaction notes below are historical for results; portfolio-only work remains valid.
+
 ## Repository survey (2026-12-08)
 
 - `.github/workflows/` contains 164 workflow files. The largest observed workflow is about 27 KB, far below GitHub's 500 KB workflow-file limit. Recent failures inspected were research/source failures or intentional stale-dependency guards, not YAML syntax defects. Avoid blanket consolidation: the workflows are mostly bounded, task-specific research runs and no safe common execution path justified a broad refactor.
