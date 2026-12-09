@@ -792,7 +792,7 @@ Moved to [variety-growth-central-split-extensions-q1-q3](records/variety-growth-
 
 <a name="entry-hypergraph-burning-density-and-sources-agent29-verified"></a>
 
-[Moved to the result record](records/hypergraph-burning-density-and-sources.md).
+[hypergraph-burning-density-and-sources-density-sufficiency](records/hypergraph-burning-density-and-sources-density-sufficiency.md), [hypergraph-burning-density-and-sources-q1-optimal-sources](records/hypergraph-burning-density-and-sources-q1-optimal-sources.md), [hypergraph-burning-density-and-sources-q2-complement](records/hypergraph-burning-density-and-sources-q2-complement.md), [hypergraph-burning-density-and-sources-q6-spectra](records/hypergraph-burning-density-and-sources-q6-spectra.md).
 
 <a name="entry-song-1212-primitive-agent20-verified"></a>
 
@@ -932,7 +932,7 @@ Moved to [delta-complement-roman](records/delta-complement-roman.md).
 
 <a name="entry-centerless-bfc-q20-q21-verified"></a>
 
-[Moved to the result record](records/centerless-bfc-q20-q21.md).
+[centerless-bfc-bounds-q20](records/centerless-bfc-bounds-q20.md), [centerless-bfc-bounds-q21](records/centerless-bfc-bounds-q21.md).
 
 <a name="entry-apn-triplicate-differential-sets-agent5-verified"></a>
 
@@ -1277,7 +1277,7 @@ Moved to [dissecting-tree-activity-converse-p41](records/dissecting-tree-activit
 
 <a name="entry-menon-diagonal-completion-flow-agent12"></a>
 
-[Moved to the result record](records/menon-diagonal-completion-flow.md).
+[menon-diagonal-completion-flow-p1a](records/menon-diagonal-completion-flow-p1a.md), [menon-diagonal-completion-flow-p1b](records/menon-diagonal-completion-flow-p1b.md).
 
 <a name="entry-squarefree-q32-minimum-agent44"></a>
 
@@ -1325,7 +1325,7 @@ Moved to [poset-deletion-sensitivity-c125a](records/poset-deletion-sensitivity-c
 
 <a name="entry-wowii382cd-original-agent6"></a>
 
-[Moved to the result record](records/wowii382cd-original.md).
+[wowii-382cd-2-domination-eccentricity-382c](records/wowii-382cd-2-domination-eccentricity-382c.md), [wowii-382cd-2-domination-eccentricity-382d](records/wowii-382cd-2-domination-eccentricity-382d.md).
 
 <a name="entry-nearest-neighbor-graph-metric-ten-original-agent19"></a>
 

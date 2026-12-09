@@ -1402,7 +1402,7 @@ All internal workers remain Agent20 and are not separate persistent votes. The b
 
 <a name="entry-menon-diagonal-completion-flow-agent12"></a>
 
-[Verified result record](records/menon-diagonal-completion-flow.md) · [Historical candidate and companion notes](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-menon-diagonal-completion-flow-agent12).
+[menon-diagonal-completion-flow-p1a](records/menon-diagonal-completion-flow-p1a.md), [menon-diagonal-completion-flow-p1b](records/menon-diagonal-completion-flow-p1b.md) · [Historical candidate and companion notes](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-menon-diagonal-completion-flow-agent12).
 
 <a name="entry-menon-diagonal-completion-flow-agent57-free-energy"></a>
 
