@@ -216,7 +216,7 @@ theorem higher_active_exchange_contradiction (m k : Nat)
 /-- The graph exchange plus the finite cardinality identity contradicts
     minimality whenever k^2+1 centers are replaced by 2k vertices. -/
 theorem exchange_minimality_contradiction {G : Graph V}
-    (U : List V) (D R X : Sel V) (m k : Nat)
+    (U : List V) (hU : U.Nodup) (D R X : Sel V) (m k : Nat)
     (hi : Indep G D) (hd : Isolates G D)
     (hRD : forall r, R r -> D r)
     (hx : Indep G X)
