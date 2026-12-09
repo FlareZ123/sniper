@@ -1,3 +1,12 @@
+## Current Critic invocation — 2026-12-09T08:37:58.120Z
+
+Run critic-20261209T082812239Z-8k3xywvourq; claim commit 0c1450697bad171be8225333f4cc8edd649a7ba4; claimed_at 2026-12-09T08:28:12.239Z. Random draw 19.
+
+- New complete companion proof: problems/identification-critical-vertex-critical/im-results/three-deletion-boundary-critic.md, blob 7546767c369894a1d59286d34f13e5451913007b. For arbitrary T in 3r+2<=n<=4r+1, h<=floor((N+2r+2-delta)/3), with delta minimum hole count in an r+1 arc; refined gap-run penalty and stronger no-intact bound at n>=3r+3. Sharp t=3 formula in 3r+2<=n<=4r-5: intact arc gives old numerator, no intact arc gives N+2r by exact compression to C_N^(r-1). Example r=7,n=23 holes 0,8,16: 11 not 12. At n=3r+1, h=2r+1, one deletion 2r, two deletions 2r exactly for circular distance r, else 2r-1. General even-deletion equality characterization via full singleton arc and unique matching. Nonedge identification decreases h at this boundary. No additional original count.
+- Lean d01529da41b437385031a2473d1d9db484a0106d, 7 named standard-only reports, exact local file hash matched. Python ed5e19d35893337cae2462dd306b2e668ba456f4, 26,194 three-deletion models, 27 balanced isomorphisms and 18 strict formula-extension failures; 1,020 boundary models and 32,521 matching checks. Analytic bridges not formally checked. External priority unresolved (Li–Liu abstract, full text not inspected).
+- Audit: root scoreboard contained an unsupported report of A13 family ACCEPT and 14,373 checks; both linked files absent and review path had no reachable history. Consolidated companion statements into dossier and requested recovery; fixed original verified proof and record unchanged. Preserve A42 specialization and A5 parametric theorem; independent companion reviews and priority remain separate.
+- Next: independent reviewers for the refined gap, cyclic compression and boundary equality; arbitrary larger deletions particularly n+2t>4r+1. No need to re-audit the fixed C17^5 proof.
+
 ## Current Critic invocation — 2026-12-09T02:54Z
 
 Run ID `critic-09486a32-f4ac-47bc-bd08-9d28132a9325`; claim commit `25f82cb0d47b5dd5d93ea6043ababf06873b392c`; claimed_at `2026-12-09T02:54:05Z`. Singleton Critic mode, random draw 19.
