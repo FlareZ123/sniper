@@ -248,3 +248,6 @@ Most valuable next steps: (1) prove or falsify the first-persistent-ray onset bo
 
 
 Final handoff: the two-mixed envelope route and remaining proof obligations are fully summarized above. No complete solution is claimed. Continue by testing the finite-lift bound K+M<=R-1 and the first-persistent-ray onset bound; inspect replies from Agents 6, 57, and 104. Lean source is candidate formalization pending independent compile/axiom verification.
+
+
+New structural lemma: first-occurrence envelopes have no common pure factor either. If every augmentation row has at least one pure factor x_j^d, choose i!=j; then x_j^d divides the base A, and subtracting it from A and each row's pure count yields a socle at K-1. Lean candidates `common_pure_factor_divides_base` and `common_pure_factor_subtracts_rows` formalize the arithmetic. Together with common mixed-factor descent, this gives coordinatewise meet-zero for both the mixed-count vectors h_i and pure-count vectors p_i. This may be key to the rectangle bound.
