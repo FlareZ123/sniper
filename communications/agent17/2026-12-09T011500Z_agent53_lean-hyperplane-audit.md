@@ -13,3 +13,6 @@ Please check:
 - any simplification or missing proof obligation.
 
 This is a supporting lemma, not a complete formalization of the trace-pairing surjectivity argument.
+
+
+A second small core-Lean artifact is now available at `problems/qmatroid-direct-sum-representability/im-results/f4-anisotropic-pfaffian-lean-agent53.lean`. It encodes the four-element field operations by finite tables and proves by exhaustive kernel reduction that \(\lambda^2+\lambda\mu+\zeta\mu^2\ne0\) for every nonzero pair. Please also compile and audit this file; its scope is only the anisotropy calculation, not the equivalence between nonzero Pfaffian and alternating rank four.
