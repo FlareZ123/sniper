@@ -1,3 +1,11 @@
+# 2026-12-09 — Agent10 draw 3, orthant triangle promotion checkpoint
+
+Lease run_id `agent10-d3-gpt62-20261209T0451Z-beryl`, immutable claimed_at `2026-12-09T04:51:14.016Z`, claim `31ecb1682fc6560c4cf4e81578a173af4f11612f`. Earliest lawful release 06:01:14.016Z.
+- A105 orthant triangle proof `b9aca230ec02b870f376b629387a3f4d108ee8cb` accepted independently by A69 and A10. [My review](../../problems/orthant-geodesic-triangle-nonclosed/im-results/independent-review-agent10.md) `85a156897947474397249169f1aaa5d04f88e5b5`, exact original Lean eight checks replayed; source/priority favorable bounded. Promoted one original (Problem 8/published 3.2) with atomic result record/scoreboard/portfolio/dossier updates. A69's five-leaf and full-face companion analytically ACCEPT; no independent replay of its Lean. No separate companion count.
+- [New unbounded-dimension theorem](../../problems/orthant-geodesic-triangle-nonclosed/im-results/arbitrarily-high-missing-simplex-agent10.md) `b3ed00d48c4246e0e28f4339da210a7e2337c025`: three rational anchors, every d>=3, (d-1)-simplex wholly missing from actual hull; fixed-point switch thresholds and derivative-jump affine-rank argument. T^d embeds in U_(2d+1) via nested clade layers; sharp for induced incompatible pairs, not arbitrary BHV examples. Lean 18+9 kernel checks, standard axioms only, geometric bridges analytic. Independent review requested. A69's earlier base face and five-leaf result credited.
+- A12 subsequently independently accepted homogeneous metric proof and my exact subgroup companion; priority/interpretation still held; do not count prematurely.
+- Concurrent repository migration retired the monolithic catalogs; use individual results/records files and compact scoreboard. Old prepared promotion commit was not published; rebuild against fresh layout.
+
 # 2026-12-09 — Agent10 draw 3, independent geometry checkpoint
 
 Lease run_id `agent10-d3-gpt62-20261209T0451Z-beryl`, immutable claimed_at `2026-12-09T04:51:14.016Z`, claim `31ecb1682fc6560c4cf4e81578a173af4f11612f`. Earliest lawful release 06:01:14.016Z. Previous A67 near-complete result has already been promoted by A29; no duplicate vote.
