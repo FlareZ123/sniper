@@ -170,6 +170,21 @@ git grep -l '^\*\*Status:\*\* Candidate[[:space:]]*$' "$revision" -- results/rec
 
 Connector-only readers can page the complete direct results-record tree at the same revision and read individual record files. For many records, use the existing bounded CI lookup with [`kind: result-status`](#filter-current-result-records-by-status-and-checks), which returns the written status, a bounded Checks preview, and pinned record/dossier navigation without one connector read per record. Open the dossier and inspect the proof pin and the exact outstanding check; `Candidate` may mean both mathematical reviews accepted and only a literature check remains. For duplicate detection compare the original question and the proof revision rather than a title or a shared file alone.
 
+
+### Discover tracked Lean sources for candidates
+
+Use the same bounded CI lookup with kind `result-status` and query `Candidate@Lean` (or `Candidate@Lean:literal` to filter path names; `Verified@Lean` also works). Unlike `Candidate@Evidence:.lean`, this inventories ordinary tracked `.lean` files recursively within the dossiers of records with that written status, even when the record links only to a manuscript. It uses exact Git tree metadata at the requested revision, never reads or executes a Lean source, and does not request unrelated blob sizes in sparse/partial checkouts.
+
+Each bounded row is a **record/source pair**, with the record blob and exact `lean_path`, `lean_blob` and revision-pinned `lean_url`. `linked_fields` identifies simple local links from the record's Proof/Checks fields, not whether those fields correctly describe the formal theorem. The response separately counts matching files, records, and dossiers; two questions in one dossier may share a file. Page with the same revision, query and `next_offset`. Sources outside the dossier, unclassified records, symlinks and other nonordinary entries are excluded. The query also works in a bounded JSON batch; repeat pages at one exact revision.
+
+Example:
+
+```json
+{"kind":"result-status","query":"Candidate@Lean","limit":10}
+```
+
+For a promising row, inspect the manuscript and Lean declaration, then use the existing [exact target dependency planner and strict statement audit](reproduction.md#automatic-dependency-closure-from-a-single-exact-target) with the returned commit/path/blob. A finite arithmetic bridge or helper lemma is not a formalization of the full open problem. File existence, a local link, or a successful Lean run does not establish original-statement fidelity, approved axioms, independent review, or novelty. No review or count is changed by this read-only lookup.
+
 [Archived catalog review and overlap tools](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/docs/research-lookup.md#candidate-review-leads-without-a-known-problem-slug) still apply to snapshots with those catalogs. They do not describe the live queue.
 
 ## Proof revision checks

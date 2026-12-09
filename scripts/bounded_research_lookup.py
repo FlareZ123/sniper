@@ -120,7 +120,7 @@ def lookup_pages(repo: Path, revision: str,
             tracked = set(lookup.git("ls-tree", "-r", "--name-only", "-z", revision).split("\0")) - {""}
             documents = lookup.research_documents(revision, tracked, include_details=include_details)
         blobs: dict[str, str] = {}
-        return [result_lookup.status_page(status_corpus, query, offset, limit)
+        return [result_lookup.status_page(status_corpus, query, offset, limit, repo=repo)
                 if kind == "result-status" else
                 _lookup_loaded_page(revision, kind, query, offset, limit, include_details,
                                     tracked, documents, blobs)

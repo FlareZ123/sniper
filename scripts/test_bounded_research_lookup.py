@@ -424,6 +424,74 @@ class TestBoundedLookup(unittest.TestCase):
             self.assertEqual(load.call_count, 1)
         self.assertEqual([c["page"]["total_matching_records"] for c in batch["cases"]], [2, 3])
 
+    def test_result_status_lean_paths_exact_pins_and_batch(self):
+        self.make_records(5)
+        for i, field, target in ((0, "Proof", "P.lean"), (2, "Checks", "Q.lean#theorem")):
+            path = f"results/records/card-{i:04d}.md"
+            card = (self.repo / path).read_text(encoding="utf-8")
+            lines = card.splitlines()
+            prefix = f"**{field}:** "
+            lines = [prefix + f"[Lean](../../problems/alpha/sims/{target})"
+                     if line.startswith(prefix) else line for line in lines]
+            self.write(path, "\n".join(lines) + "\n")
+        p = "problems/alpha/sims/P.lean"
+        q = "problems/alpha/sims/Q.lean"
+        self.write(p, "theorem p : True := trivial\n")
+        self.write(q, "theorem q : True := trivial\n")
+        self.write("problems/alpha-extra/sims/Other.lean", "not in selected dossier\n")
+        self.write("sims/Shared.lean", "outside selected dossier\n")
+        (self.repo / "problems/alpha/sims/Link.lean").symlink_to("P.lean")
+        self.git("add", ".")
+        self.git("commit", "-qm", "Lean metadata fixture")
+        self.rev = self.git("rev-parse", "HEAD")
+        pinned = self.rev
+        self.write("problems/alpha/sims/Untracked.lean", "not committed\n")
+        with mock.patch.object(subprocess, "check_output",
+                               wraps=subprocess.check_output) as git:
+            page = self.page("result-status", "Candidate@Lean", limit=3)
+            calls = [call.args[0] for call in git.call_args_list]
+        self.assertEqual(page["total_matching_pairs"], 6)
+        self.assertEqual(page["total_matching_records"], 3)
+        self.assertEqual(page["total_matching_files"], 2)
+        self.assertEqual(page["total_matching_dossiers"], 1)
+        self.assertEqual(page["skipped_nonordinary_lean_entries"], 1)
+        self.assertEqual(page["next_offset"], 3)
+        self.assertEqual([row["lean_path"] for row in page["rows"]], [p, q, p])
+        self.assertEqual(page["rows"][0]["linked_fields"], ["Proof"])
+        self.assertEqual(page["rows"][1]["linked_fields"], [])
+        self.assertEqual(page["rows"][0]["lean_blob"], self.git("rev-parse", pinned + ":" + p))
+        self.assertIn(pinned, page["rows"][0]["lean_url"])
+        self.assertEqual(len([c for c in calls if c[:5] ==
+                              ["git", "ls-tree", "-r", "-z", "--full-tree"]]), 1)
+        tail = self.page("result-status", "Candidate@Lean", offset=3, limit=3)
+        self.assertEqual(tail["rows"][0]["linked_fields"], ["Checks"])
+        self.assertIsNone(tail["next_offset"])
+        filtered = self.page("result-status", "Candidate@Lean:q.LEAN")
+        self.assertEqual(filtered["total_matching_pairs"], 3)
+        self.assertTrue(all(row["lean_path"] == q for row in filtered["rows"]))
+        self.assertEqual(self.page("result-status", "Verified@Lean")["total_matching_pairs"], 4)
+        self.assertEqual(self.page("result-status", "Candidate@Lean:no-such")["rows"], [])
+        self.assertEqual(self.page("result-status", "Candidate@Lean", offset=100)["rows"], [])
+        for query in ("Candidate@Lean:", "Candidate@lean", "Candidate@Lean:\n"):
+            with self.assertRaises(ValueError):
+                self.page("result-status", query)
+        cases = [{"kind": "result-status", "query": "Candidate@Lean", "limit": 1},
+                 {"kind": "result-status", "query": "Candidate@Lean:q.lean", "limit": 1}]
+        with mock.patch.object(result_lookup, "load_lean_inventory",
+                               wraps=result_lookup.load_lean_inventory) as inventory:
+            batch = bounded.batch_page(self.repo, pinned, json.dumps(cases))
+            self.assertEqual(inventory.call_count, 1)
+        self.assertEqual([c["page"]["total_matching_pairs"] for c in batch["cases"]], [6, 3])
+        self.write(p, "theorem p : True := by trivial\n")
+        self.git("add", p)
+        self.git("commit", "-qm", "new Lean revision")
+        self.rev = self.git("rev-parse", "HEAD")
+        self.assertEqual(bounded.lookup_page(self.repo, pinned, "result-status",
+                                            "Candidate@Lean", limit=3), page)
+        self.assertNotEqual(self.page("result-status", "Candidate@Lean")["rows"][0]["lean_blob"],
+                            page["rows"][0]["lean_blob"])
+
+
     def test_result_status_cli(self):
         self.make_records()
         command = [sys.executable, bounded.__file__, "--repo", str(self.repo),
