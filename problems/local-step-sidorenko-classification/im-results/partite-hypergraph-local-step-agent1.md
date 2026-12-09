@@ -10,7 +10,7 @@ Let
 \[
 H=(V_1,\ldots,V_r;E),\qquad r\ge 2,
 \]
-be a finite simple \(r\)-partite \(r\)-uniform hypergraph: every edge contains exactly one vertex from each part. Assume that \(H\) has at least one edge and discard isolated vertices. Write \(m=|E|\), \(n=|V_1|+\cdots+|V_r|\). For probability spaces \((\Omega_j,\mu_j)\) and a measurable kernel
+be a finite simple \(r\)-partite \(r\)-uniform hypergraph: every edge contains exactly one vertex from each part. Assume that \(H\) has at least one edge and discard isolated vertices. Write \(m=|E|\), \(n=|V_1|+\cdots+|V_r|\). For the local and global step properties, take each \((\Omega_j,\mu_j)\) to be a standard atomless probability space (equivalently, a Lebesgue unit interval); this is the usual graphon convention and permits splitting every positive-measure cell. Any standard probability space can be lifted from an atomless one by a measure-preserving map, preserving the relevant densities and block averages. The weakly norming norm below is required on all standard probability spaces. For such spaces and a measurable kernel
 \[
 W:\Omega_1\times\cdots\times\Omega_r\longrightarrow[0,1],
 \]
