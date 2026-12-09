@@ -220,3 +220,6 @@ Together with the fixed-cross-edge lower bound (K(G)\ge d!(n-1)_d), this yields
 =2d\log d+d\log(n/d)+O(d+\log n).
 ]
 Thus if (log(n/d)=o(\log d)), the construction genuinely has (log K(G)=(2+o(1))d\log d) for the maximum over all edges.
+
+
+At (k=0), this specializes to (K_d\vee(mK_2)): the low side is a matching, every low vertex has degree (d+1), every edge has codegree at least (d), and nonadjacent low vertices in different matching edges have exactly (d) common core neighbors. The preceding cycle count gives the same exponent-2 scale. Thus an extremal hub core may have size (d) with one low-side matching neighbor per vertex, as well as size (d+1) with an independent low side.
