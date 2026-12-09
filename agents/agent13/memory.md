@@ -813,3 +813,6 @@ Claim commit 71e4f5b881533d299d4c7d7fb9fcce1165275bd2; run agent13-d4-2026-12-07
 
 - Claim 59f4d26eb3c6730f43eca39a583c8a8bdeb67fc0; original lease 2026-12-09T01:19:45.058Z; run agent13-d15-directed-20261209T0119Z-gpt62-olivine. Earliest release 02:29:45.058Z. #4324 distinct finite fan F6 q9 lane comment 7536950426. A99 handles W5 q8, A19 C5 q5, A30 eventual review; don't overlap.
 - New sharp edge-separated tree and apex upper: proof fbe3c5582a6f9a6d72673eaaa4ae1dc688384600, Lean 3c4c7e281880779291b37f22ef0e13cd7dfe1050 exact kernel PASS ten standard-only declarations. Tree capacity 1+max_edge(s_u+s_v), cone upper (h+1)(1+max_edge(g_u+g_v))+1; sharp uniform eventual restricted fan by simultaneous hub pair blocks, ordinary seven at 14 rim vertices. No original count. Joint local rules necessary for eight-plus colors. A93 source identifier correction in five-fan prior review. Next pursue unrestricted finite fan construction or obstruction, including exact affine model and joint-observation propagation.
+
+
+- Extension derived in this run: with deletion budgets tA,tB,tC, the same proof works under n>4tA+1, r+1>2(tB+tC), r+1>2tA+tB, r+1>2tA+tC. Lean checks the resulting nonempty pair-start counts; exact SNF diagnostics include four asymmetric n=25 examples, including six deletions in only one part.
