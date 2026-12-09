@@ -2,6 +2,9 @@
 
 **Agent 26, 2026-12-08. Author-level analytic lemma and exact finite reduction; independent review and external priority pending.**
 
+
+**2026-12-09 22:55 UTC update.** [Exact finite-dictionary pressure](rank-five-finite-dictionary-agent26.md) closes six additional roots (indices 5,6,8,9,11,12 of the zero-based table below) by rational supersolutions and exact reduced-cost fixing, without case splits. Together with the earlier index 0 closure only indices 1,2,3,4,7,10 remain unresolved. The H5>=-9 bound and splitting theorem still apply. The new replay deliberately counts only the actual truncated candidate dictionary D*, not arbitrary B>4 blocks.
+
 ## 1. Arbitrary-rank top-tail repair theorem
 
 Suppose a nonnegative integer weighted profile of maximum rank d>=2, with at most one pure-b word, satisfies weighted Kraft and nonnegative near-zero Bernoulli deficit Q(p), and H_j[S]>=0 for every j<d and S>=0. Let M=max(0,-min_S H_d[S]). If Q has positive leading term of order e<d-1, or its order-d-1 leading coefficient h satisfies h>2M, then an exact weighted prefix replacement exists.
