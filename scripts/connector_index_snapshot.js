@@ -71,7 +71,7 @@ function gitTextBlobIdentity(content,{maxBytes=4*1024*1024}={}) {
   return {size, sha: h.map(v => v.toString(16).padStart(8,"0")).join("")};
 }
 
-async function canonicalIndexSnapshot({path,revision=null,expectedBlob=null,transport="blob",rangeLines=512}={},client=tools) {
+async function canonicalIndexSnapshot({path,revision=null,expectedBlob=null,transport="auto",rangeLines=512}={},client=tools) {
   const repository = "FlareZ123/sniper", api = "https://api.github.com/repos/" + repository;
   const shaOK = s => typeof s === "string" && /^[0-9a-f]{40}$/i.test(s);
   if (!isCanonicalIndexPath(path)) throw Error("Use an exact canonical portfolio/results index path");
@@ -165,9 +165,11 @@ async function canonicalIndexSnapshot({path,revision=null,expectedBlob=null,tran
   }
 }
 
-function canonicalIndexReader(client=tools,{transport="blob",rangeLines=512}={}) {
-  if(!["blob","auto","contents","ranges"].includes(transport))
-    throw Error("Index reader transport must be blob, auto, contents or ranges");
+function canonicalIndexReader(client=tools,{transport="blob-first",rangeLines=512}={}) {
+  if(!["blob-first","blob","auto","contents","ranges"].includes(transport))
+    throw Error("Index reader transport must be blob-first, blob, auto, contents or ranges");
+  // Default blob-first retains immutable tree evidence and automatically
+  // reconstructs verified ranges when the whole blob is unavailable or too large.
   // Auto uses the inexpensive pinned Contents read only after recomputing
   // its reported Git object identity; on failure it resolves the exact tree
   // and tries the immutable blob within its 4 MiB limit, then verified ranges.
@@ -230,7 +232,7 @@ function canonicalIndexReader(client=tools,{transport="blob",rangeLines=512}={})
           // infer absence, reuse partial bytes, or switch to a newer revision.
         }
       }
-      const f=await canonicalIndexSnapshot({path,revision:ref,transport,rangeLines},cachedClient);
+      const f=await canonicalIndexSnapshot({path,revision:ref,transport:transport==="blob-first"?"auto":transport,rangeLines},cachedClient);
       return {result:{content:f.content,sha:f.sha,encoding:f.encoding,git_lfs_pointer:false,
         display_url:`https://github.com/FlareZ123/sniper/blob/${f.revision}/${f.path}`,display_title:path.split("/").pop()}};
     }

@@ -62,7 +62,7 @@ async function testCanonicalIndexSnapshot(api) {
     [{wrongCommit:true},/Unexpected commit/],
     [{altered:"\ud800"},/surrogate/],
     [{altered:"version https://git-lfs.github.com/spec/v1"},/ordinary UTF-8/]
-  ]) await rejects(()=>canonicalIndexSnapshot({path,revision},fixture(options)),pattern);
+  ]) await rejects(()=>canonicalIndexSnapshot({path,revision,transport:"blob"},fixture(options)),pattern);
   const large="x".repeat(1024*1024+1), largeId=gitTextBlobIdentity(large);
   check(largeId.size===1048577&&/^[0-9a-f]{40}$/.test(largeId.sha),"greater than Contents API size threshold");
   const adapter=canonicalIndexReader(fixture());
@@ -232,7 +232,7 @@ async function testRangeIndexSnapshot(api) {
   small.mcp__GitHub__fetch_blob=async({blob_sha})=>{
     blobCalls++;check(blob_sha===small.id.sha,"auto exact blob pin");throw Error("whole blob transport unavailable");
   };
-  const recovered=await canonicalIndexSnapshot({path,revision,transport:"auto",rangeLines:2},small);
+  const recovered=await canonicalIndexSnapshot({path,revision,rangeLines:2},small);
   check(recovered.content==="a\nπ\nc\n"&&recovered.sha===small.id.sha&&blobCalls===1&&small.calls.length===2,"auto recovers from transport failure");
   const fast=fixture("a\nb");
   fast.mcp__GitHub__fetch_blob=async()=>({result:{content:"a\nb"}});
@@ -246,8 +246,21 @@ async function testRangeIndexSnapshot(api) {
   const largeAuto=fixture(large);
   let largeBlobCalls=0;
   largeAuto.mcp__GitHub__fetch_blob=async()=>{largeBlobCalls++;throw Error("unexpected whole blob");};
-  const autoLarge=await canonicalIndexSnapshot({path,revision,expectedBlob:largeAuto.id.sha,transport:"auto",rangeLines:128},largeAuto);
+  const autoLarge=await canonicalIndexSnapshot({path,revision,expectedBlob:largeAuto.id.sha,rangeLines:128},largeAuto);
   check(autoLarge.content===large&&autoLarge.sha===largeAuto.id.sha&&largeAuto.calls.length===6&&largeBlobCalls===0,"auto bypasses whole blob above 4 MiB");
+  // Default adapter must bypass full Contents and blob requests above 4 MiB.
+  const defaultLarge=fixture(large);
+  let largeWholeCalls=0,largeContentsCalls=0;
+  defaultLarge.mcp__GitHub__fetch_blob=async()=>{largeWholeCalls++;throw Error("unexpected whole blob");};
+  const getLargeRange=defaultLarge.mcp__GitHub__fetch_file;
+  defaultLarge.mcp__GitHub__fetch_file=async args=>{
+    if(args.start_line==null){largeContentsCalls++;throw Error("unexpected whole Contents");}
+    return getLargeRange(args);
+  };
+  const defaultReader=canonicalIndexReader(defaultLarge,{rangeLines:128});
+  const largeAdapted=await defaultReader.mcp__GitHub__fetch_file(adapterArgs);
+  check(largeAdapted.result.content===large&&largeAdapted.result.sha===defaultLarge.id.sha&&defaultLarge.calls.length===6&&largeWholeCalls===0&&largeContentsCalls===0,"default adapter reconstructs >4 MiB from pinned ranges without whole-file attempts");
+  await rejects(()=>canonicalIndexReader(defaultLarge,{transport:"blob"}).mcp__GitHub__fetch_file(adapterArgs),/4 MiB/);
   const automatic=fixture("one\n\ntwo\n");
   let fullCalls=0;
   const fetchRange=automatic.mcp__GitHub__fetch_file;

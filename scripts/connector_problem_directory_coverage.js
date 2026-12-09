@@ -70,7 +70,7 @@ async function problemDirectoryCoverage({revision=null,kind="attention",prefix="
   if(!p)throw Error("Missing problems tree");
   const entries=await tree(p.sha),index=entries.find(e=>e.path==="README.md"&&e.type==="blob");
   if(!index)throw Error("Missing canonical portfolio blob");
-  const f=(await readerFactory(client,{transport:"blob"}).mcp__GitHub__fetch_file({repository_full_name:repository,path:"problems/README.md",ref:rev})).result;
+  const f=(await readerFactory(client,{transport:"blob-first"}).mcp__GitHub__fetch_file({repository_full_name:repository,path:"problems/README.md",ref:rev})).result;
   if(!f||f.sha!==index.sha||f.encoding!=="utf-8"||f.git_lfs_pointer||typeof f.content!=="string")throw Error("Portfolio does not match pinned tree blob");
   const data=parseProblemDirectoryCoverage(f.content,entries);
   const matches=data.records.filter(r=>r.slug.startsWith(prefix)&&(kind==="all"||kind===r.kind||kind==="attention"&&["unlisted","portfolio-only","multiple-rows"].includes(r.kind)));
@@ -89,7 +89,7 @@ async function testProblemDirectoryCoverage(){
   assert(parsed.malformed.length===1&&parsed.detached.length===1&&parsed.aliasIssues.length===1,"structure diagnostics");
   let truncated=false,wrongBlob=false;
   const client={mcp__GitHub__fetch:async({url})=>({result:{content:JSON.stringify(url.endsWith("/main")?{object:{sha:rev}}:url.endsWith("/commits/"+rev)?{sha:rev,tree:{sha:root}}:url.endsWith("/trees/"+root)?{sha:root,truncated:false,tree:[tree("problems",3)]}:{sha:prob,truncated,tree:entries})}})};
-  const factory=()=>({mcp__GitHub__fetch_file:async()=>({result:{content:md,encoding:"utf-8",sha:wrongBlob?sh(99):blob}})});
+  const factory=(_client,options)=>{assert(options.transport==="blob-first","coverage must support pinned range fallback");return {mcp__GitHub__fetch_file:async()=>({result:{content:md,encoding:"utf-8",sha:wrongBlob?sh(99):blob}})};};
   const first=await problemDirectoryCoverage({limit:2},client,factory);
   assert(first.directEntries===1005&&first.contentsApiHeadroom===-5&&first.page.total===1003&&first.page.nextOffset===2,"over-limit tree and pagination");
   const next=await problemDirectoryCoverage({revision:rev,offset:2,limit:2},client,factory);

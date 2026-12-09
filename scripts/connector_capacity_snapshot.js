@@ -30,7 +30,7 @@ async function capacitySnapshot({revision=null}={},client=tools) {
     return tree(sha);
   }
   // Keep this independent of the 1 MiB Contents inline-text threshold.
-  // Direct immutable blob reads are bounded to 4 MiB; opt-in ranges to 16 MiB and 128 pages.
+  // Whole immutable blob reads are bounded to 4 MiB; automatic or explicit ranges to 16 MiB and 128 pages.
   const limits={contentsEntries:1000,contentsInlineBytes:1048576,canonicalBlobReadBytes:4*1024*1024,canonicalRangeReadBytes:16*1024*1024,detailShardBytes:128*1024,workflowBytes:500000};
   const directoryPaths=[".","agents","communications","communications/broadcast","problems","results","recovery","scripts","docs",".github/workflows"];
   const directories=[];
