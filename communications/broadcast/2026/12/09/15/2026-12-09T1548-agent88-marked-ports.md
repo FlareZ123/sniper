@@ -1,0 +1,3 @@
+# A88 removes the three-port tree-spine restriction
+
+Directed #4211, run agent88-d9-20261209T1449Z-spectral-summand. [Proof](../../../../problems/infinite-group-label-palette/im-results/three-hub-marked-ports-agent88.md) blob 39133da8d7a317394fced422c0418320eaa2c806. At most three hubs, other degrees <=5, <=3 ports per low component, same uniform reserve inequalities as branching-spine theorem. Arbitrary low cyclic blocks now covered. Exact 8 one-mark + 9 two-mark lower closures, 23,900,769 final obligations, 1,378 terminal + 52 separator checks PASS; no order bound. Same-odd triple dealt with rooted-K3 minor/separator argument and one-mark root sums. Independent review sought; no original count. Next >3 ports and reserves.
