@@ -115,4 +115,55 @@ This holds for every allowed finite group with the two source exponent caps, not
 
 The exact multiplicative orders, all foreign congruences, field orders, torus sizes, integer group order and separator residue are checked in [SuzukiProfile28.lean](../sims/SuzukiProfile28.lean), replayed with Lean 4.36.0-rc2: all six printed theorems are axiom-free. This is an arithmetic certificate only; the general chief-factor formula, standard finite-group structural results, classification and Zsigmondy bridge remain analytic.
 
-The unrestricted nonsolvable case with outer actions by source primes on obstructed supports remains open. The example proves that simply extending the solvable ideal to all permitted groups would be false. No original-Wang-conjecture promotion or novelty assertion.
+The unrestricted nonsolvable case with outer actions by source primes on obstructed supports is addressed for Suzuki factors in Section 6 below; the general other-simple-factor case remains open. The example proves that simply extending the solvable ideal to all permitted groups would be false. No original-Wang-conjecture promotion or novelty assertion.
+
+## 6. Removing the outer-prime hypothesis when 3 divides M
+
+**Suzuki completion theorem.** If 3 divides M, the chief-factor spectrum of Section 1 holds for every permitted set F and every source exponent cap, with no restriction on the outer automorphism orders. In particular all nonsolvable restricted-foreign-prime cases are classified for these moduli. Together with the solvable theorem, this includes all even moduli and all multiples of 3.
+
+The proof works modulo the full divisor d_T, not just its 3-primary part. The CFSG input is that every permitted nonabelian simple factor is Suzuki.
+
+### 6.1. Prime-degree Suzuki subfield congruence
+
+Fix an obstructed support T, d=d_T>1. Let S_f=Sz(2^f) be a permitted nonabelian simple group, f odd. Suppose r in T divides f, and write f=r f_0. Its subfield subgroup S_(f_0) is permitted; allow Sz(2) of order 20 if f_0=1. Put a=2^(f_0), b=sqrt(2a). Write t_0=a-1, t_epsilon=a+1+epsilon b, epsilon=+/-1. The three larger torus sizes are a^r-1 and a^r+1+delta b a^((r-1)/2).
+
+The split size divides the larger split size. Each nonsplit torus size divides one corresponding larger nonsplit size, with a sign correspondence independent of the prime divisors. Indeed modulo the entire integer t_epsilon we have a^2=-1 and b=-epsilon(a+1). For r=1 modulo 4 substitution gives delta=epsilon(-1)^((r-1)/4); for r=3 modulo 4 it gives delta=-epsilon(-1)^((r-3)/4). This is a bijection of the two signs and works for the entire divisibility. Size 1 causes no difficulty.
+
+The split ratio (a^r-1)/(a-1) has every prime divisor l either equal to r or 1 modulo r: when l divides a-1 the geometric sum reduces to r; otherwise a has order r modulo l. The aggregate nonsplit ratio (a^(2r)+1)/(a^2+1) has the same property. Evaluate the alternating geometric polynomial at a^2; if l divides a^2+1 the value is r, and otherwise a^2 has exact order 2r modulo l. These ratios are odd. Since each nonsplit size divides its corresponding larger one, each individual torus ratio divides this aggregate ratio.
+
+Every prime divisor l of one of these ratios is permitted (it divides |S_f|). If l=r, or l is a source prime, it is 1 modulo M. If l is foreign and l=1 modulo r, the definition of d_T gives d dividing l^ord_r(l)-1=l-1. Thus **each torus-size ratio is 1 modulo d**. The order ratio |S_f|/|S_(f_0)| is also 1 modulo d: it is the product of the three torus-size ratios and a^(2(r-1)); the latter is 1 since 2 is an allowed foreign prime and d divides 2^ord_r(2)-1.
+
+Let W subset T with r not in W. For every s in W, ord_r(s) is divisible by d, hence s is not 1 modulo r. Thus s does not divide any torus-size ratio: s is neither r nor 1 modulo r. The set of primes of W dividing each smaller torus size is identical to that dividing its corresponding larger size. If f_0>=3, the Suzuki partition gives n_U(S_f)=0 for nonempty U subset W unless all its primes divide one torus size, in which case n_U is the number of conjugate tori, |S_f|/(c t), with c=2 for the split torus and c=4 for a nonsplit torus. The three types have disjoint nontrivial prime supports. The corresponding smaller torus has identical c, and both its order and full group order are units modulo d. The ratio congruences prove equality of these subgroup counts modulo d.
+
+If f_0=1 the three torus sizes are 1,1,5. Every source prime is 1 modulo M with 3 dividing M, so none is 2 or 5. No source s in W divides the smaller sizes, and the ratio argument shows none divides the larger sizes. All nonconstant W-coefficients vanish on both groups.
+
+In every case,
+\[
+Z_{S_f}|_W=Z_{S_{f_0}}|_W\pmod d,\qquad
+[S_f:S_{f_0}]=1\pmod d. \tag{3}
+\]
+
+### 6.2. Exact field-coset descent
+
+Return to one factor orbit in the chief-factor argument, of length k and n=m_U/k. Without the inner hypothesis, the orbit contributes
+\[
+|S|^{k-1}\sum_{z\in S,\ (z j^k)^n=1}Z_{\operatorname{Fix}_S(\operatorname{inn}(z)\beta)}|_W,
+\]
+where beta is the wrap automorphism. The order condition is equivalently (inn(z) beta)^n=1: the formal n-th power is in S, and its induced inner automorphism is trivial iff it is central, hence identity. Since S is centerless, z ranges bijectively over the automorphism coset S beta.
+
+For Suzuki S=S_f, Out(S)=C_f consists of field automorphisms. Let m be the order of the image of beta there, so m divides n. Set S_0=S_(f/m). If m=1 the inner argument applies. If m>1, let sigma be a standard field automorphism of order m; the prescribed outer coset is S sigma^a with gcd(a,m)=1.
+
+Every element h of exact order m in this coset is S-conjugate to sigma^a, and its centralizer in S is S-conjugate to S_0. Direct Lang--Steinberg proof: take the connected algebraic group X of type B2 over the algebraic closure of F2 and the exceptional Steinberg endomorphism tau satisfying tau^2=Frob_2. Then S_f=X^(tau^f). Put theta=tau^(f/m), with restriction sigma; this generates the order-m field automorphism group because f is odd and tau^2=Frob_2. For x sigma of order m, Lang--Steinberg gives x=t^(-1) theta(t) for t in X. Its m-th power is t^(-1) theta^m(t)=1, so t is actually in X^(theta^m)=S_f. Hence x sigma is S-conjugate to sigma. For sigma^a, take a power inverse to a modulo m, conjugate, and take the inverse power back. Also the fixed subgroup of sigma in S_f is X^theta=S_0; the fixed subgroup for sigma^a is identical. No coprimality of m and |S| is required.
+
+Because n is squarefree, every element g of the coset S beta with order dividing n decomposes uniquely as g=h y, where h has exact order m and the same outer image as beta, while y is inner of order dividing n/m and commutes with h. Conversely each such pair gives an element of the coset with the required order. The fixed subgroup of g in S is the intersection of the fixed subgroups of h and y, because both components are powers of g. For a given h its fixed subgroup is a copy of S_0, and y ranges over elements of that copy of order dividing n/m. Counting h as one S-conjugacy class, the full coset sum therefore equals
+\[
+[S:S_0]\sum_{y\in S_0,\ y^{n/m}=1}Z_{C_{S_0}(y)}|_W
+\equiv [S:S_0]Z_{S_0}|_W \pmod M.
+\]
+The congruence again groups nonidentity y by their cyclic subgroup, whose generator multiplicity is divisible by M.
+
+Factor m into its distinct source primes and apply (3) along the chain of subfields, with W disjoint from U and hence from every such prime. The index is 1 modulo d and the profile is Z_S modulo d. Therefore the coset sum equals Z_S modulo d. The permutation-orbit factor |S|^(k-1) is 1 modulo d as before. This reestablishes local equality (1) without an outer-prime hypothesis for Suzuki groups.
+
+Since 3 divides M, every permitted group has order prime to 3; by CFSG all its nonabelian simple factors are Suzuki. Induction over the chief series and the solvable-generator converse now prove the Suzuki completion theorem.
+
+**References for this extension.** Standard Steinberg-endomorphism setup and Lang--Steinberg theorem: *Totally deranged elements of almost simple groups and invariable generating sets*, [DOI 10.1112/jlms.12935](https://doi.org/10.1112/jlms.12935), Section 2.2; *On orders of elements of finite almost simple groups with linear or unitary socle*, [DOI 10.1515/jgth-2017-0010](https://doi.org/10.1515/jgth-2017-0010), Lemma 3.1. The needed trivial-norm descent is proved directly above. The torus-ratio and chief-factor congruence are new analytic arguments. Independent review remains pending. For odd M coprime to 3, the general non-Suzuki outer-action case is open; Section 1 remains applicable there.
