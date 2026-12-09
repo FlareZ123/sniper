@@ -16,7 +16,7 @@ jobs:
       LEAN_VERSION: 4.36.0-rc2
       REQUEST: ${{ inputs.request }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
           sparse-checkout: scripts
@@ -65,7 +65,7 @@ jobs:
 
       - name: Preserve audit evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: lean-module-audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: |

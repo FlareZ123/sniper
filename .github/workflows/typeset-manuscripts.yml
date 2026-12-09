@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Install the LaTeX toolchain
@@ -31,7 +31,7 @@ jobs:
           MANUSCRIPT_SOURCE: ${{ inputs.source }}
         run: bash scripts/typeset_manuscripts.sh "$MANUSCRIPT_SOURCE"
       - name: Preserve typeset papers
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ inputs.source == '' && 'verified-manuscripts' || 'selected-manuscript' }}
           path: |
@@ -42,7 +42,7 @@ jobs:
           retention-days: 30
       - name: Preserve compilation diagnostics even on failure
         if: ${{ always() && !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: manuscript-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
           path: |

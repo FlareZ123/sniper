@@ -79,7 +79,7 @@ jobs:
       LEAN_AUDIT_STATEMENT_SUBSET: ${{ inputs.audit_statement_subset }}
       LEAN_AUDIT_BATCH: ${{ inputs.audit_batch }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
           # Exact named/batch audits materialize pinned Git objects, not working-tree proofs.
@@ -156,7 +156,7 @@ jobs:
         run: python3 scripts/lean_ci_batch.py run --prepared "$RUNNER_TEMP/lean-batch-input" --out "$RUNNER_TEMP/lean-batch"
       - name: Preserve independent audit results even on partial batch failure
         if: always() && env.LEAN_AUDIT_BATCH != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: lean-audit-batch-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/lean-batch/
@@ -164,7 +164,7 @@ jobs:
           retention-days: 30
       - name: Preserve replay manifest and diagnostics even on proof failure
         if: always() && env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS == ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: lean-replay-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/lean-replay/
@@ -172,7 +172,7 @@ jobs:
           retention-days: 30
       - name: Preserve named audit manifest and diagnostics even on audit failure
         if: always() && env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: lean-audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/lean-audit/

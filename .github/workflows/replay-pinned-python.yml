@@ -37,7 +37,7 @@ jobs:
           [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
           printf '%s' "$SPEC" > "$RUNNER_TEMP/replay-spec.json"
       - name: Checkout replay controller
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ github.sha }}
           path: control
@@ -47,12 +47,12 @@ jobs:
             scripts/test_replay_pinned_python.py
           sparse-checkout-cone-mode: false
       - name: Checkout pinned research sources
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ inputs.revision }}
           path: research
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ inputs.python_version }}
       - name: Install pinned official Lean and bundled CaDiCaL
@@ -81,7 +81,7 @@ jobs:
           python -B control/scripts/replay_pinned_python.py --repo research --revision "$REVISION" --spec "$RUNNER_TEMP/replay-spec.json" --out "$RUNNER_TEMP/pinned-python" "${args[@]}"
       - name: Retain logs and per-case manifest
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pinned-python-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/pinned-python/
