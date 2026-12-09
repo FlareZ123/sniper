@@ -244,3 +244,14 @@ d_B(w)=o(d),qquad d_S(w)<\epsilon d,qquad
 d_R(w)\ge(1-\epsilon-o(1))d.
 ]
 This makes the second-region concentration quantitative without assuming a fixed (alpha).
+
+
+### Dense link forced by a low-codegree second-region vertex
+
+The remaining exceptional case has a strong local consequence. Suppose (w\notin N[u]) satisfies (|N(u)\cap N(w)|<\epsilon d) and (d_R(w)\ge(1-\epsilon-o(1))d). For any (y\in N_R(w)), the edge (wy) has at least (d) common neighbors. At most (epsilon d) of these can lie in (S\cup B\subseteq N(u)), since any such common neighbor would belong to (N(u)\cap N(w)). Hence at least ((1-\epsilon)d) common neighbors lie in (R), and all belong to (N_R(w)\cap N_R(y)).
+
+Therefore the link graph
+[
+L_w=H[N_R(w)]
+]
+has minimum degree at least (r=\lfloor(1-\epsilon)d\rfloor). In particular, for every (y\in N_R(w)), greedy extension gives at least (r!) simple paths of length (r) in (L_w) starting at (y), hence at least (r!) distinct cycles through the edge (wy), all contained in (R\cup\{w\}). So any low-codegree counterexample forces a second region with a dense link and factorially many local cycles. The remaining step is to combine this local path family with the main hub cluster using connectors without losing the path count.
