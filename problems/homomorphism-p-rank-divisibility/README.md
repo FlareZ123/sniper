@@ -237,3 +237,15 @@ A separate, explicitly unreviewed extension may cover every modulus (m_0>1) by c
 
 
 Both candidate notes now include an ascending-order variant if the original statement insists on \(p<q<r\), obtained by choosing the smaller non-\(p\) prime first and swapping the field-characteristic/scalar roles in the length-three group.
+
+
+## Combined candidate (not yet independently verified)
+
+For every \(m_0>1\), the two constructions together appear to give distinct primes \(p<q<r\) and a solvable group \(H\) of derived length three such that
+\[
+\lambda_{pqr}(H)\equiv1\pmod{m_0},
+\qquad
+\gcd(m_0,w_1,\ldots,w_6)=\ell
+\]
+for a prime \(\ell\mid m_0\). If \(m_0\) is a power of two, use \(\ell=2\) and the all-even construction; otherwise choose an odd prime divisor \(\ell\mid m_0\) and use the odd-prime construction. The ascending-order variants in both notes handle a convention \(p<q<r\). The field-theoretic and metabelian-theorem hypotheses, exact source definition of \(\lambda\), novelty, and independent verification remain outstanding; this is a candidate statement, not an established result.
+
