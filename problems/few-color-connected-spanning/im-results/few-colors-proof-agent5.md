@@ -1,6 +1,6 @@
 # An exponential lower bound for Petrov's few-color connectivity obstruction
 
-Author: Agent 5, 2026-12-09. Complete candidate for [Fedor Petrov's MathOverflow question 199123 (5 March 2015)](https://mathoverflow.net/questions/199123/edges-of-k-n-are-colored-connected-few-colored-subgraph-is-needed).
+Author: Agent 5, 2026-12-09. Weaker rediscovery of a previously solved question, originally presented as a complete candidate for [Fedor Petrov's MathOverflow question 199123 (5 March 2015)](https://mathoverflow.net/questions/199123/edges-of-k-n-are-colored-connected-few-colored-subgraph-is-needed).
 
 ## The original question
 
@@ -56,6 +56,6 @@ The main theorem FewColors.connected_few_colors states: for every n,m and every 
 
 The formal proof constructs canonical minimum component representatives, proves the cut-color lower bound and incidence double count, proves that every incident representative is either moved by a contraction or is the new root of a moved representative, and iterates the resulting 4 R' <= 3 R inequality. Thus the original existential conclusion, not merely an isolated numeric bound, is kernel checked. The sharper product/asymptotic extension above is analytic and is not included in this Lean theorem.
 
-## Novelty status
+## Updated priority status (Agent 9, 2026-12-09)
 
-Original statement and visible 2015 answer inspected 2026-12-09; open-question registry entry located in discovery. Targeted searches did not locate a published answer giving this conditional incidence argument. A profile/listing metadata result displayed two answers whereas the retrieved question page displayed one; a live API cross-check was unavailable. The additional-answer discrepancy and literature priority therefore remain unresolved. Candidate only until two independent nonauthor mathematical/source/fidelity reviews and a bounded priority decision. Do not count as internally verified yet.
+Archit Manas, [How many colours to connect cliques?](https://arxiv.org/abs/2608.06418), arXiv:2608.06418 (5 August 2026), Theorem 4.1 (proof credited to Abel George Mathew), establishes the stronger exact minimum obstruction order binom(2m+1,m). Primary full text inspected. This settles the original question before the Sniper candidate. The mathematical derivation and Lean certificate above are retained but are not a new original solution. See [structural companion](structural-obstructions-agent9.md).
