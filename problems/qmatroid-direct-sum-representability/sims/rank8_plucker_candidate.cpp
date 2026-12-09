@@ -55,6 +55,7 @@ static bool scattered3(const vector<V>&A){
  set<int>pts;for(int code=1;code<64;code++){int t=code,c[3];for(int i=0;i<3;i++){c[i]=t&3;t>>=2;}int k=0;while(k<3&&c[k]==0)k++;if(k==3||c[k]!=1)continue;V z{{0,0},{0,0}};for(int i=0;i<3;i++)z=vadd(z,vsmul(c[i],A[i]));int key;if(z.x.a==0&&z.x.b==0)key=262144;else{K q=mul(z.y,invK(z.x));key=q.a+512*q.b;}if(!pts.insert(key).second)return false;}return pts.size()==21;
 }
 static K traceK(K x){K z{0,0},t=x;for(int i=0;i<9;i++){z=add(z,t);t=frob4(t);}return z;}
+static void printK(K x){for(int i=0;i<9;i++)cout<<(((x.a>>i)&1)+2*((x.b>>i)&1));}
 int main(){
  for(int a=0;a<512;a++)for(int b=0;b<512;b++)mt[a][b]=mulA(a,b);
  K r{2,0},zeta{0,1};K one{1,0};
@@ -76,7 +77,10 @@ int main(){
  cout<<"a="<<a.a+512*a.b<<" b="<<b.a+512*b.b<<" c="<<c.a+512*c.b<<"\n";
  cout<<"relations: p12+p34="<<(add(p12,p34).a+512*add(p12,p34).b)
      <<" p13+zeta*p24+p34="<<add(add(p13,mul(zeta,p24)),p34).a+512*add(add(p13,mul(zeta,p24)),p34).b<<"\n";
- vector<u32> minors;for(K q:{p12,p13,p14,p15,p23,p24,p25,p34,p35,p45})minors.push_back(packK(q));
+ vector<K> vals={p12,p13,p14,p15,p23,p24,p25,p34,p35,p45};
+ cout<<"minor coordinates over F4 basis (1,r,...,r^8), order 12,13,14,15,23,24,25,34,35,45:\\n";
+ for(K q:vals){printK(q);cout<<"\\n";}
+ vector<u32> minors;for(K q:vals)minors.push_back(packK(q));
  int rankPhi=rankK(minors);
  vector<u64> sr;for(auto v:S){sr.push_back(packV(v));sr.push_back(packV(vmulr(r,v)));sr.push_back(packV(vmulr(r2,v)));}
  int rankTriple=rankV(sr);
