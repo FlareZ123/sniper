@@ -1,43 +1,38 @@
 universe u
 
 /--
-If τ is an involution and φ moves at least one point, while φ fixes
-the τ-translate of every point it moves, then φ cannot commute with τ.
-This is the support-separation obstruction used in the SU(2) example.
+If γ is injective and φ moves at least one point, while φ fixes
+the γ-translate of every point it moves, then φ cannot commute with γ.
+This is the support-separation obstruction used for finite deck actions.
 -/
 theorem no_commute_of_support_separation
-    {α : Type u} (τ φ : α → α)
-    (hτ : ∀ x, τ (τ x) = x)
-    (hsep : ∀ x, φ x ≠ x → φ (τ x) = τ x)
+    {α : Type u} (γ φ : α → α)
+    (hinj : Function.Injective γ)
+    (hsep : ∀ x, φ x ≠ x → φ (γ x) = γ x)
     (hnontrivial : ∃ x, φ x ≠ x) :
-    ¬ (∀ x, φ (τ x) = τ (φ x)) := by
+    ¬ (∀ x, φ (γ x) = γ (φ x)) := by
   intro hcomm
   obtain ⟨x, hx⟩ := hnontrivial
-  have hinj : Function.Injective τ := by
-    intro a b hab
-    have hh := congrArg τ hab
-    rw [hτ a, hτ b] at hh
-    exact hh
-  have hEq : τ (φ x) = τ x := by
+  have hEq : γ (φ x) = γ x := by
     calc
-      τ (φ x) = φ (τ x) := (hcomm x).symm
-      _ = τ x := hsep x hx
+      γ (φ x) = φ (γ x) := (hcomm x).symm
+      _ = γ x := hsep x hx
   have hfix : φ x = x := hinj hEq
   exact hx hfix
 
 /--
-The conjugate φ ∘ τ ∘ φ⁻¹ cannot equal τ under the same support
+The conjugate φ ∘ γ ∘ φ⁻¹ cannot equal γ under the same support
 separation hypothesis. hleftInv is the inverse law needed here.
 -/
 theorem conjugate_not_equal_of_support_separation
-    {α : Type u} (τ φ ψ : α → α)
-    (hτ : ∀ x, τ (τ x) = x)
-    (hsep : ∀ x, φ x ≠ x → φ (τ x) = τ x)
+    {α : Type u} (γ φ ψ : α → α)
+    (hinj : Function.Injective γ)
+    (hsep : ∀ x, φ x ≠ x → φ (γ x) = γ x)
     (hnontrivial : ∃ x, φ x ≠ x)
     (hleftInv : ∀ x, ψ (φ x) = x) :
-    ¬ (∀ x, φ (τ (ψ x)) = τ x) := by
+    ¬ (∀ x, φ (γ (ψ x)) = γ x) := by
   intro hconj
-  apply no_commute_of_support_separation τ φ hτ hsep hnontrivial
+  apply no_commute_of_support_separation γ φ hinj hsep hnontrivial
   intro x
   have hx := hconj (φ x)
   rw [hleftInv x] at hx

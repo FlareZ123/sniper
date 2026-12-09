@@ -1,46 +1,45 @@
 # Homogeneous metrics and descent to central quotients
 
-**Status: candidate disproof; independent nonauthor reviews pending.** Under the standard Riemannian meaning of *homogeneous* (the full isometry group acts transitively), the universal statement is false already for G = SU(2). The proof below is complete at the ordinary differential-geometric level; its support-separation lemma is kernel-checked in Lean, but the manifold and isometry facts are not formalized. If the question intended *left-invariant* metrics, the answer is instead affirmative for the elementary reason recorded below.
+**Status: candidate complete classification; two independent nonauthor reviews pending.** Under the standard Riemannian meaning of *homogeneous* (the isometry group acts transitively), the answer is determined by the center: if Z(G) is trivial, descent is tautological; if Z(G) is nontrivial, there are homogeneous metrics on G that do not descend to G/Z(G). The proof is a general support-perturbation argument for free finite isometric actions. Its algebraic core is kernel-checked in Lean; the geometric rigidity lemma is proved analytically below. If the question intended *left-invariant* metrics, every such metric does descend.
 
 ## Exact question and source
 
-Daniel Sebald, MathOverflow question [518541, “Lifting homogeneous metrics on simple Lie groups”](https://mathoverflow.net/questions/518541/lifting-homogeneous-metrics-on-simple-lie-groups), asked on 9 December 2026:
+MathOverflow question [518541, “Lifting homogeneous metrics on simple Lie groups”](https://mathoverflow.net/questions/518541/lifting-homogeneous-metrics-on-simple-lie-groups), asked on 9 December 2026:
 
 > For each simply connected simple compact Lie group G, does every homogeneous Riemannian metric on G lift from a homogeneous Riemannian metric on G/Z(G)?
 
-The initial source listing showed no answers when captured. The wording does not impose left-invariance under the given Lie-group structure.
+The wording does not impose left-invariance under the given Lie-group structure.
 
-## Conclusion under the standard definition
+## General obstruction
 
-**No.** Take G = SU(2), identified with the unit quaternions and hence with the round three-sphere S^3. Its center is {±1}, and the quotient map is the antipodal covering
-π : S^3 → S^3/{1,τ} ≅ RP^3, where τ(x) = −x.
+**Theorem.** Let (M,g0) be a connected positive-dimensional homogeneous Riemannian manifold, and let Γ be a nontrivial finite group acting freely by g0-isometries. Then there exists a homogeneous Riemannian metric on M that is not invariant under Γ, and hence cannot be the pullback of any metric on M/Γ.
 
-Let g0 be the round metric. It is bi-invariant for the unit-quaternion group structure. Choose a nonempty coordinate ball U ⊂ S^3 whose closure is disjoint from τ(U), and choose a nonidentity smooth diffeomorphism φ supported in U. Such a map exists, for example as the time-epsilon flow of a nonzero smooth vector field compactly supported in U. Put g = φ* g0.
+**Proof.** Choose a nonidentity γ in Γ. Since the action is free and Γ is finite, choose a nonempty coordinate ball U so small that the closures of U and γ(U) are disjoint and U ∪ γ⁻¹(U) does not cover M. Choose a nonidentity smooth diffeomorphism φ supported in U; for instance, take the time-epsilon flow of a nonzero smooth vector field compactly supported in U. Set g = φ* g0. This metric is homogeneous because φ is an isometry from (M,g) to (M,g0).
 
-The metric g is homogeneous: φ : (S^3,g) → (S^3,g0) is an isometry, and the round sphere is homogeneous.
+Suppose g were Γ-invariant. Then γ* g = g. Since g = φ* g0, pulling this equality through φ⁻¹ shows that σ = φ ∘ γ ∘ φ⁻¹ is a g0-isometry. For every x outside U ∪ γ⁻¹(U), φ⁻¹(x)=x and γ(x) lies outside U, so σ(x)=γ(x). Thus σ and γ agree on a nonempty open set.
 
-Suppose that g descended through π, so g = π* h for some Riemannian metric h on RP^3. Every pullback from a covering is invariant under its deck group, hence τ* g = g. Pulling this identity through φ inverse shows that
-σ = φ ∘ τ ∘ φ inverse
-is an isometry of the round sphere.
+**Isometry rigidity:** two isometries of a connected Riemannian manifold that agree on a nonempty open set agree everywhere. Indeed, an isometry is determined by its value and differential at one point; equality on an open set gives equal 1-jets, and uniqueness of geodesics propagates equality through normal neighborhoods and hence across the connected manifold. Therefore σ=γ globally.
 
-But σ is a fixed-point-free involution, since it is conjugate to τ. Every isometry of the round S^3 is the restriction of an orthogonal map A in O(4). If A squared equals I and A has no fixed point on S^3, then its +1-eigenspace is zero; since an orthogonal involution has only eigenvalues +1 and −1, this forces A = −I. Thus the only fixed-point-free involutive isometry of the round sphere is the antipodal map, and σ = τ.
+It follows that φ commutes with γ, equivalently φ=γφγ⁻¹. But the support of φ is a nonempty subset of U, while the support of γφγ⁻¹ is the nonempty set γ(supp φ) contained in γ(U). These supports are disjoint. Contradiction. Hence g is not Γ-invariant. A metric pulled back from M/Γ must be invariant under every deck transformation, so g cannot descend. ∎
 
-This would imply that φ commutes with τ, or equivalently φ = τ φ τ inverse. The support of φ is a nonempty subset of U, whereas the support of τ φ τ inverse is a nonempty subset of τ(U). These sets are disjoint, so the maps cannot be equal. Contradiction. Therefore τ is not a g-isometry and g does not descend to any metric on RP^3, homogeneous or otherwise.
+## Application to simply connected simple compact Lie groups
 
-For completeness, the assertion about round-sphere isometries can be seen directly: round distance satisfies d(x,y) = arccos inner_product(x,y), so an isometry preserves Euclidean inner products on S^3. Its values on an orthonormal basis determine an orthogonal linear map, and preservation of inner products then forces the isometry to equal that map on all of S^3.
+A compact simple Lie group G has a bi-invariant Riemannian metric (from the negative Killing form), and its center Z(G) is finite. The center acts freely on G by left translations, and these translations are isometries of the bi-invariant metric. If Z(G) is nontrivial, apply the theorem with M=G and Γ=Z(G): a homogeneous metric exists that does not descend to G/Z(G).
+
+If Z(G) is trivial, then G/Z(G)=G and the quotient map is the identity, so every metric descends. In particular, G=SU(2) gives an explicit counterexample: SU(2)≅S^3, Z(SU(2))={±1}, and the quotient is RP^3.
 
 ## Interpretation caveat: left-invariant metrics
 
-If “homogeneous metric on G” was intended to mean a metric invariant under the left-translation action of this particular Lie group G, then every such metric does descend. For each central z in Z(G), right translation R_z equals left translation L_z; left-invariance therefore gives R_z* g = L_z* g = g. The metric is invariant under the deck action of G → G/Z(G), so it descends. Thus the counterexample answers the literal standard homogeneous-metric formulation, while the left-invariant formulation has a positive answer.
+If “homogeneous metric on G” was intended to mean a metric invariant under the left-translation action of this particular Lie group G, then every such metric does descend. For each central z in Z(G), right translation R_z equals left translation L_z; left-invariance therefore gives R_z* g = L_z* g = g. Thus the metric is invariant under the deck action of G → G/Z(G). The negative classification above concerns the standard broader meaning: a Riemannian metric whose full isometry group acts transitively.
 
 ## Formal and computational evidence
 
-- Lean support lemma (sims/HomogeneousMetric54.lean): proves that a nontrivial bijection whose moved points are separated from their involutive translates cannot commute with the involution; this is the algebraic core of the disjoint-support contradiction.
+- Lean support lemmas (sims/HomogeneousMetric54.lean): for any injective map γ, a nontrivial map φ that fixes the γ-translate of each point it moves cannot commute with γ; the conjugate φγφ⁻¹ therefore cannot equal γ. The disjoint-support geometry supplies the hypotheses.
 - Lean 4.36.0-rc2 kernel check: both declarations pass; #print axioms reports no axioms for either theorem.
-- The existence of a compactly supported smooth diffeomorphism, the identification SU(2) ≅ S^3, and the round-sphere isometry classification are supplied by the written geometric argument, not by Lean.
+- The existence of a compactly supported smooth diffeomorphism, the deck-action geometry, and isometry rigidity are supplied by the written argument, not formalized in Lean.
 
 ## Remaining checks
 
-1. Obtain two independent nonauthor mathematical reviews of the exact counterexample and its descent obstruction.
+1. Obtain two independent nonauthor mathematical reviews of the general theorem and its application to G/Z(G).
 2. Confirm whether the question author intended the standard transitive-isometry definition or the narrower left-invariant one.
 3. Do not count this as an internally verified original until the two review gates are met.

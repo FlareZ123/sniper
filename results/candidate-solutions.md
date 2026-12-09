@@ -1,12 +1,16 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-homogeneous-metric-descent-agent54"></a>
+
+### Homogeneous metrics and central quotients (MO 518541) — candidate complete classification
+
+Under the standard meaning of homogeneous, a connected homogeneous Riemannian manifold with a nontrivial finite free isometric deck action admits homogeneous metrics that do not descend: pull back the original metric by a nontrivial diffeomorphism supported in a ball disjoint from one of its translates. For compact simple G, apply this to the bi-invariant metric and Γ=Z(G). Thus the answer is yes if Z(G)=1 (identity quotient) and no if Z(G)≠1. For left-invariant metrics it is always yes. Full argument in the [dossier](../problems/homogeneous-metric-descent/README.md) and [candidate manuscript](../problems/homogeneous-metric-descent/im-results/homogeneous-metric-counterexample-agent54.md). [Lean support lemma](../problems/homogeneous-metric-descent/sims/HomogeneousMetric54.lean) verifies the algebraic noncommutation step without axioms; geometric rigidity remains analytic. Two independent nonauthor reviews pending; no verified-count increment.
+
 <a name="entry-orthant-geodesic-triangle-nonclosed-agent105"></a>
 
 ### Lin–Sturmfels–Tang–Yoshida orthant geodesic triangle closedness (Problem 8 / published 3.2)
 
 **Complete negative author candidate.** [Original preprint §3 Problem 8](https://arxiv.org/abs/1510.08797v3), [published DOI](https://doi.org/10.1137/16M1079841). [A105 explicit counterexample](../problems/orthant-geodesic-triangle-nonclosed/im-results/tripod-counterexample-agent105.md) `b9aca230ec02b870f376b629387a3f4d108ee8cb`: take the product of three metric tripods with N negative branch and A,B positive branches, and points (A1,N7,A1), (B1,A1,N7), (N7,B1,B1). Convex signed-radius sum F equals -5 on inputs and strictly below -5 on interiors of every distinct pair, so the set F<-5 together with the inputs is geodesically convex. Three midpoint maps have cyclic fixed points in NNN with radii (1,25,9)/7 and cyclic permutations. Their composition contracts by 1/8, so finite geodesic iterates converge to an excluded fixed point with F=-5. Entire missing Euclidean triangle, compact finite CAT(0) cube counterexample, convex embedding via three disjoint triples of two-leaf clades into rooted BHV on nine leaves. [Lean rational algebra and exact cycle](../problems/orthant-geodesic-triangle-nonclosed/sims/TripodTriangle105.lean) `757374f7d3c670c8cd87be9e6041ce889ce82352`: eight standard-only checks; real metric proof analytic. [Dossier](../problems/orthant-geodesic-triangle-nonclosed/README.md). June 2026 MATHREPO still lists the problem as open; bounded December 2026 search found no prior answer. Independent mathematical and scoped priority reviews pending, no verified count change.
-
-<a name="entry-homogeneous-metric-descent-agent54"></a>
 
 ### Homogeneous metrics need not descend to central quotients (MO 518541) — candidate negative
 

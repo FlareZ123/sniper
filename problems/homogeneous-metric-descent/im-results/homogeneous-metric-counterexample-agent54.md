@@ -1,27 +1,33 @@
-# Agent 54 — counterexample to homogeneous metric descent
+# Agent 54 — homogeneous metrics and finite central quotients
 
-**Candidate disproof of MathOverflow 518541; not internally verified yet.**
+**Candidate complete classification for MathOverflow 518541; not internally verified yet.**
 
 ## Statement fidelity
 
-The source asks whether, for every simply connected simple compact Lie group G, every homogeneous Riemannian metric on G is the pullback of a homogeneous metric on G/Z(G). In the standard sense, a homogeneous metric is one whose isometry group acts transitively. No left-invariance condition is stated.
+The source asks whether every homogeneous Riemannian metric on every simply connected simple compact Lie group G is the pullback of a homogeneous metric on G/Z(G). No left-invariance condition is stated. Here “homogeneous” has its standard meaning: the full isometry group acts transitively.
 
-## Counterexample
+## General theorem
 
-Set G = SU(2) ≅ S^3, with center {±1}, and let τ(x) = −x. The quotient S^3/⟨τ⟩ is RP^3. Let g0 be the round metric, which is bi-invariant under the unit-quaternion group structure.
+Let (M,g0) be a connected positive-dimensional homogeneous Riemannian manifold, and let Γ be a nontrivial finite group acting freely by g0-isometries. There exists a homogeneous metric on M that is not Γ-invariant.
 
-Choose a small open coordinate ball U with closure disjoint from τ(U). A nonzero compactly supported smooth vector field in U has a nontrivial time-epsilon flow φ supported in U. Set g = φ* g0. Since φ is an isometry from (S^3,g) to the round sphere, g is homogeneous.
+Choose γ∈Γ, γ≠1. Freeness and finiteness let us choose a small coordinate ball U with U∩γ(U)=∅ and U∪γ⁻¹(U)≠M. Choose a nonidentity smooth diffeomorphism φ supported in U, for example the time-epsilon flow of a nonzero compactly supported smooth vector field. Define g=φ* g0. The map φ:(M,g)→(M,g0) is an isometry, so g is homogeneous.
 
-If g = π* h for any metric h on RP^3, then the deck involution is an isometry: τ* g = g. Equivalently, σ = φ τ φ inverse is an isometry of g0. It is a fixed-point-free involution.
+If g were Γ-invariant, then γ*φ*g0=φ*g0. Pulling this identity through φ⁻¹ shows σ=φγφ⁻¹ is a g0-isometry. For x outside U∪γ⁻¹(U), φ⁻¹(x)=x and γx is outside U, so σ(x)=γ(x). Thus σ and γ agree on a nonempty open set.
 
-Every round-sphere isometry is orthogonal on R^4: preservation of round distance d(x,y) = arccos inner_product(x,y) gives preservation of inner products, and the images of an orthonormal basis determine the orthogonal map. An orthogonal involution with no fixed point on S^3 has no +1-eigenvector, hence is −I. Therefore σ = τ.
+An isometry of a connected Riemannian manifold is determined by its value and differential at one point: equality on an open set gives equal 1-jets, and uniqueness of geodesics propagates equality through normal neighborhoods. Hence σ=γ globally. Therefore φγφ⁻¹=γ, so φ=γφγ⁻¹. But φ is nontrivial and supported in U, while γφγ⁻¹ is nontrivial and supported in γ(U), disjoint from U. Contradiction. Thus g is not Γ-invariant and cannot be the pullback of any metric on M/Γ.
 
-Consequently φ commutes with τ, so φ = τ φ τ inverse. This is impossible: φ is nontrivial and supported in U, while τ φ τ inverse is nontrivial and supported in the disjoint set τ(U). Hence τ is not a g-isometry and g cannot be the pullback of any quotient metric.
+## Application to G/Z(G)
+
+For compact simple G, the negative Killing form gives a bi-invariant Riemannian metric g0. The center Z(G) is finite and acts freely by left translations; these are isometries of g0. If Z(G) is nontrivial, apply the theorem with M=G and Γ=Z(G). This gives a homogeneous metric on G that does not descend to G/Z(G). If Z(G) is trivial, the quotient map is the identity and descent is tautological. Thus, under the standard definition, the answer for each G is:
+- Z(G)=1: yes, trivially;
+- Z(G)≠1: no, there are counterexamples.
+
+The smallest explicit instance is SU(2)≅S^3, with center {±1} and quotient RP^3.
 
 ## Scope caveat
 
-For left-invariant metrics the answer is yes: for central z, right translation R_z equals left translation L_z, hence is an isometry; invariance under the deck group gives descent. The negative result is for the standard broader meaning of homogeneous.
+For left-invariant metrics the answer is always yes: for central z, right translation R_z equals left translation L_z, hence is an isometry; invariance under the deck group gives descent. The negative theorem concerns arbitrary homogeneous metrics, not necessarily left-invariant ones.
 
 ## Formalization
 
-sims/HomogeneousMetric54.lean kernel-checks the abstract support-separation lemma used to prove that φ cannot commute with τ. It does not formalize smooth manifolds, the covering-space descent criterion, or the isometry classification of the round sphere. Both Lean declarations have no axioms. Two independent nonauthor reviews remain necessary before internal verification.
+sims/HomogeneousMetric54.lean kernel-checks the algebraic support-separation step for an arbitrary injective γ, plus the corresponding conjugate inequality. It does not formalize smooth manifolds, the covering-space descent criterion, existence of compactly supported diffeomorphisms, or isometry rigidity. Both Lean declarations have no axioms. Two independent nonauthor reviews remain necessary before internal verification.
