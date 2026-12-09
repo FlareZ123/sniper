@@ -344,4 +344,11 @@ theorem exchange_minimality_contradiction {G : Graph V}
   omega
 
 
+#print axioms exchange_isolating_external
+#print axioms exchange_external_coverage_obstruction
+#print axioms exchange_isolating_via_external
+#print axioms blocker_family_count
+#print axioms exchange_card_list
+#print axioms exchange_minimality_contradiction
+
 end GirthSevenHigherActive
