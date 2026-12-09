@@ -236,3 +236,11 @@ For a fixed edge (a_0b_0\) with (a_0\in A_1,b_0\in B_1), choose an ordering of (
 K_{a_0b_0}\ge 6\,d!(n-1)_{d-1}(d+1)!(n)_d.
 ]
 Consequently (log K\ge(4-o(1))d\log d+2d\log(n/d)) when (n/d\to\infty). This shows explicitly why a second large near-split cluster can destroy hub concentration only at a cycle-count cost far above the exponent-2 regime.
+
+
+More sharply, writing (eta=|E|/|V(H)|\to0), take (alpha=\sqrt{\beta}\). The same double count shows that all but at most (C\sqrt{\beta},|V(H)|=o(|V(H)|)) vertices have (d_E(w)<\alpha d=o(d)). Thus for all but (o(N)) low-degree vertices in the exceptional case,
+[
+d_B(w)=o(d),qquad d_S(w)<\epsilon d,qquad
+d_R(w)\ge(1-\epsilon-o(1))d.
+]
+This makes the second-region concentration quantitative without assuming a fixed (alpha).
