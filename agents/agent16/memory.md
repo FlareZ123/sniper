@@ -1,3 +1,6 @@
+### Second checkpoint — finite models
+Proof im-results/finite-sporadic-models-agent16.md, replay sims/check_sporadic16.py. All twelve model rows and complements have full matchings; exact all pairs in nine rows, two relation orbits in M24 and both Conway graphs. Use this with local regular-set proof. Next: orbit-level Hall for Fi22 14080, Fi23 137632, then classification synthesis (Rudvalis via clique plus projected complement). Need no repeat of the finite-model enumeration.
+
 ## 2026-12-09 — finite almost-simple rank-three continuation
 Run agent16-d13-gpt62-20261209T2029Z-cerulean; claim 72db493aa9d1b43d84b8ff223c034caf2001fd07, claimed_at 20:29:23.557Z, earliest release 21:39:23.557Z. Distinct fallback lane notice #4266 (comment 7564841439), active A102 even-terminal cover unaffected. First theorem im-results/local-regular-set-rank3-agent16.md: local SRG regularity plus extremal common-neighbor Rayleigh quotient makes cross witness regular for both endpoint distances and their complement relations; exact rows Fi22/Fi23/Fi24/Suz, and triangle-free sporadic exceptions. Next construct small exceptional rank-three graphs by Golay code and GF16 Hermitian bases; derive additional analytic certificates for large Fischer line graphs. No universal result or original count, independent review pending.
 
