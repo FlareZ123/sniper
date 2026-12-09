@@ -81,6 +81,30 @@ Every intermediate row is a basis, and the final rows are exactly \(C_0,C_1\).
 
 The executable verifier is [verify_repeated_label_staging_agent38.py](../sims/verify_repeated_label_staging_agent38.py).
 
+## One-collision staging lemma
+
+The example suggests a reusable local fact. Let
+\[
+R_0=\{u,a,b\},\qquad R_1=\{v,c,d\}
+\]
+be bases, and let \(x_1,x_2,x_3\) be three distinct target elements of row 0, lying in distinct donor bases
+\[
+D_i=\{x_i,p_i,q_i\}.
+\]
+Assume the row-0 bad-token obstructions
+\[
+H_i=\{u,p_i,q_i\}
+\]
+are genuine circuit-hyperplanes, and that \(v\ne u\), \(x_i\notin R_1\), and \(v\) occurs in at most one of the three donor rows \(D_i\). Then at least one of the exchanges
+\[
+R_1\leftrightarrow D_i,\qquad v\leftrightarrow x_i
+\]
+is legal.
+
+**Proof.** At least two donor rows avoid \(v\). For each such \(i\), the donor after exchange is \(D_i'=\{v,p_i,q_i\}\), a 3-set distinct from \(H_i\) and sharing the pair \(\{p_i,q_i\}\) with it. In a rank-three sparse-paving matroid, every 3-set sharing two elements with a circuit-hyperplane is a basis; hence \(D_i'\) is a basis. The receiving row is \(R_1'=\{c,d,x_i\}\). The candidate receiving triples for distinct \(x_i\) all share the pair \(\{c,d\}\), so at most one can be a circuit-hyperplane. Among at least two donor rows avoiding \(v\), at least one receiving triple is therefore also a basis. This gives a legal exchange. \(\square\)
+
+This is a neutral staging move when \(x_i\) belongs to target row 0 and \(v\) is not a target element of row 1. It does not by itself prove the full six-exchange bound: the remaining target insertions must still be ordered so that the final cross-exchange of \(u\) and \(x_i\) is legal. In the displayed example, \(u=0\), \(v=21\), \(x_i=6\), and \(D_i=B_2\); the forced circuit \(\{0,7,22\}\) guarantees the donor side of the staging move.
+
 ## Consequence for the proof strategy
 
 Occurrence matching alone does not restore the old certificate's hypotheses: the duplicate 21 remains a genuine repeated element, and the corresponding forced triple is only a two-element collision. The disjoint-basis proof's monotonicity step therefore cannot be carried over unchanged, even when the two target rows themselves are disjoint.
