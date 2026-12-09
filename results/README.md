@@ -42,3 +42,17 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+### Additive-permutation generation — deletion-stable support lattice
+
+**Status: author-level complete structural proof; independent reviews pending. Not a complete solution and not included in the verified-solution count.**
+
+For \(I_r=[-r,r]\), \(n=2r+1\), and arbitrary residual parts \(A,B,C\) each omitting at most \(t\) labels, the integer span of all incidence columns for \(a+b+c=0\) is exactly the kernel of the two part-balance constraints and total label-sum constraint whenever \(n\ge\max(3,8t+1)\). Hence the quotient is freely \(\mathbb Z^3\), with no extra torsion. The same proof gives the asymmetric deletion-budget criterion
+\[
+n>4t_A+1,\quad r+1>2(t_B+t_C),\quad
+r+1>2t_A+t_B,\quad r+1>2t_A+t_C.
+\]
+
+Equivalently, every abelian-group-valued solution of the restricted additive functional equation is affine with a common slope; the Poisson characteristic function has exactly the expected affine three-torus of modulus-one points. For balanced zero-sum deletions the all-ones occupancy target lies in the support lattice, with exact covolume \(m\sqrt{3S}\).
+
+Proof and evidence: [self-contained manuscript](../problems/additive-permutation-generation/im-results/support-lattice-deletion-agent13.md), [Lean arithmetic core](../problems/additive-permutation-generation/sims/DeletionLattice13.lean), and [exact SNF diagnostics](../problems/additive-permutation-generation/sims/support_lattice_deletion_agent13.py). The Lean file checks the common-neighbor and threshold arithmetic, not the entire quotient proof. Finite SNF tests are corroboration only. Two independent identity reviews have been requested. Quantitative Fourier-tail control, the local CLT, endpoint convergence, and the multiplicative asymptotic remain open.
+
