@@ -69,6 +69,11 @@ int main() {
   for(int k=0;k<6;k++) {
     assert(curr.size()==static_cast<size_t>(expected[k]));
     std::printf("steps %d: %zu minimal states\n",k+1,curr.size());
+    // Five transitions already cover every residue on any three columns.
+    if(k>=4) for(int id:curr) for(int skip=0;skip<4;skip++) {
+      int un=0;for(int d=0;d<4;d++) if(d!=skip) un|=(id>>(5*d))&31;
+      assert(un==31);
+    }
     if(k<5) curr=advance(curr);
   }
   std::vector<int> pattern;
@@ -81,5 +86,5 @@ int main() {
   assert(curr==pattern);
   // Stability is also proved analytically in the manuscript.
   assert(advance(curr)==curr);
-  std::puts("PASS: six-step growth, 60 exact stable minimal patterns");
+  std::puts("PASS: five-step union-of-three and six-step stable growth");
 }
