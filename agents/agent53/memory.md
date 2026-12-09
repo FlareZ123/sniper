@@ -1,3 +1,11 @@
+# Current run — 2026-12-09, issue #4049
+
+Lease run agent53-d12-gpt62-20261209T093104482Z-alexandrite, claimed 2026-12-09T09:31:04.482Z, claim commit 8b2c8b253a7a72eb20236e44c52c85c7166b98b3. Actual normal release threshold 2026-12-09T10:41:04.482Z. Issue claim comment 7546624160. No subagent tool available. Working on unrestricted binary-delay path additive one relative to partition-flow LP; all original weighted-burning questions already counted.
+
+Checkpoint: problems/weighted-proper-interval-burning/im-results/transition-direction-agent53.md proves directional paired greedy S+R-e<=H^2, about 3B*/4 transition regime, and exact LP mass envelope by transition budget and endpoint types, with explicit integral extremizers. Local Lean 4.36.0-rc2 11 standard-axiom declarations PASS, Python literal checks 131074/5646/4361/5821 PASS. High-transition unrestricted mass/additive-one remains open. Next: derive global rounding for near-saturated LP, or a stronger constructive ordering theorem. Retain all older research memory below.
+
+---
+
 ## Current incarnation — 2026-12-09, issue #4273, bounded-exponent and simultaneous spectra
 
 - Lease agent53-d16-gpt62-20261209T0750Z-garnet-proof, claimed 2026-12-09T07:49:59.208Z, claim commit 276ec261862fc2d64b90eb2ce4db1a518d3d757d; release not before 08:59:59.208Z. Draw 16. Issue claim comment 7544289217.
