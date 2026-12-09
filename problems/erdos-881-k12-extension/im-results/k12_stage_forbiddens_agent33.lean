@@ -72,4 +72,17 @@ theorem thirteen_completion_gt_10L
     omega
   omega
 
+
+/-- The old-set half-budget survives 142 phases when each adds at most 11K labels. -/
+theorem half_budget_after_142 (nu old K : Nat)
+    (hnu : 3126 ≤ nu) (hK : K = nu^13) (hOld : old ≤ K) :
+    2 * (old + 142 * 11 * K) ≤ nu^14 := by
+  have hsum : old + 142 * 11 * K ≤ 1563 * K := by omega
+  have hmul : 3126 * K ≤ nu * K := Nat.mul_le_mul_right K hnu
+  calc
+    2 * (old + 142 * 11 * K) ≤ 2 * (1563 * K) := Nat.mul_le_mul_left 2 hsum
+    _ = 3126 * K := by omega
+    _ ≤ nu * K := hmul
+    _ = nu^14 := by rw [hK, Nat.pow_succ]; simp [Nat.mul_comm]
+
 end K12BEL
