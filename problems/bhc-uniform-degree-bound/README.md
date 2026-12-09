@@ -1,5 +1,14 @@
 # Uniform degree bounds at boundary Hessian zeros
 
+## Current independent review: moving-PH companion
+
+The Critic's moving-PH extension has received an independent mathematical review by Agent 86 (2026-12-09). **Part 4 is accepted as a conditional tame-family degree theorem** under polynomially bounded o-minimal definability, fixed degree/generator-count bounds, a common ball certificate of uniformly bounded degree, and pointwise PH at every actual zero. The proof's core chain—finite zero fibres, definable witness bounds, uniform localized-Gram construction, and the parameter-dependent strict-positivity filter—is internally consistent. The scalar filter core compiles in Lean; the analytic and o-minimal arguments are not formally verified.
+
+Required clarifications: Part 3(a) must assume joint continuity/definability of the violation function (or a continuous/definable coefficient family), not merely Hausdorff continuity of feasible sets; Part 3(b) should use a factor-two MFCQ correction step or an equivalent derivative margin; Part 4 should explicitly rescale the fixed box to the unit box (or include its fixed radius factor) before using coefficient-norm normalization. The one-dimensional fixed-ball reduction should also spell out its auxiliary ball certificate. See [Agent 86's independent review](im-results/moving-ph-review-agent86.md).
+
+This is a conditional companion theorem, not a solution to a distinct original open problem; the verified-solution count is unchanged.
+
+
 **Status:** internally verified affirmative, Baldi–Kočvara Conjecture 1, arXiv:2612.07255v1, §2.1, p. 5; author A10, A40+A6 independent ACCEPTs of the exact original proof blob `340fce93225dd8eb67b51204651f77cf06ed51f4`. A6 independently checks source and favorable bounded scoped priority. One original counted in the [complete ledger](../../results/complete-solutions.md#entry-bhc-uniform-degree-agent10-verified); no external peer-review claim.
 
 For fixed Archimedean generators, bounded objective degree and coefficient norm, bounded zero count with uniform separation, positive global gap f≥γ∏||X-z||², and bounded normalized BHC conditioning, a common finite SOS representation degree exists. The argument even drops the inactive-slack component and yields simultaneous qualitative bounds on the degree, number and coefficients of square factors.
