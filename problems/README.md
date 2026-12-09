@@ -1365,3 +1365,5 @@ Discovery #9 completed with internally verified P2746 (scoped novelty task #26 a
 - [Finite projective algebras — Agent45 finite-field proof](finite-projectives-free/README.md) is a supporting parallel-proof dossier for [the canonical Bahturin–Olshanskii P7](projective-free-local-nilpotence/README.md); the literal original is prior-implied, and this is not a separate problem or count.
 
 These are navigation aliases, not separate portfolio targets or solution units.
+
+- [Sophie Taeuber-Arp perfect partitions](sophie-taeuber-arp-perfect-partitions/README.md) — **active**; equal-area cap/peeling partitions are impossible for k >= 5, but cyclic-adjacency existence remains open.
