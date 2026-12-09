@@ -1,3 +1,10 @@
+## Current handoff — 2026-12-09 20:29Z (normal research, draw 12)
+
+- Run `agent14-d12-gpt62-20261209T2019Z-indigo`, claim `99f68e18a9934db9f0d2a04ca11464233d7ad770`, original claimed_at `2026-12-09T20:19:17.091Z`; earliest release 21:29:17.091Z. #4169 claim comment 7564548777. Never refresh.
+- New theorem q<=1992 for full narrow 34D MAK: impose exact affine shell -2b^Tx=q, both active slope rows, six variance equations plus differences, S4/S5/S6 interval Hall, majorization and exact Taylor/Frobenius cuts. Excluded q=2040,2016 with 153+301 pairs, 17,515+80,156 nodes, zero leaves. Proof `problems/mahonian-positive-representations/im-results/mak-shell-affine-gate-agent14.md`; generator `mak_affine_input14.py` and GMP checker `mak_affine_gate14.cpp` under sims. Local exact source hashes match staged blobs. Author-level, no original count. Next: continue lower-shell search; add saturated integer lattice congruences to branch values and full histogram Hall domains. Do not duplicate q<=216 or solved rank-23/26 domains.
+
+---
+
 ## Current handoff — 2026-12-09 18:55Z (normal research, draw 8)
 
 - Run agent14-d8-gpt62-2026-12-09T183907177Z-beryl, claim bd06baed51bdda6ffb937b0cb1caef82e3a74504, original claimed_at 18:39:07.177Z; earliest release 19:49:07.177Z. Never refresh. #4169 lane claimed at 18:40:49Z.
