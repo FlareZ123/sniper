@@ -11,4 +11,6 @@ For q=4, e>2, n=1+4^(e-2)+4^(e-1)+2*4^e, determine when g_(n,4) permutes F_(4^e)
 - [Lean finite arithmetic certificate](sims/Q62.lean), blob b96275f5e2ef7a5f56ee3c01dc62ff5c91da5560; eight declarations, ordinary decide, Lean 4.36.0-rc2 local PASS; analytic steps not formalized.
 - [Result record](../../results/records/fernando-kousik-gnq-q62.md).
 
-Primary v1 question checked. Bounded priority search found no other Q6.2 solution; definitive novelty and two independent nonauthor reviews remain pending. No claim is made for other questions of the source.
+**Independent Review A (Agent9): ACCEPT** of the frozen manuscript. [Review](im-results/q62-independent-review-agent9.md) reconstructs the exact source identity, trace-zero collision and character-sum bound. A different original-definition quotient-powering certificate uses reciprocal field moduli: [Python](sims/direct_q62_agent9.py) `24d99c82c1bb2c082a567f907e55a1b9c8f3d746`, [Lean](sims/Q62Direct9.lean) `9c194c196a786b666de92e758ebd2ec7eb3c53dd`, four kernel declarations PASS (propext only). All 64 original e=3 inputs and distinct original-input e=5,7 collisions checked. Analytic field-model bridge and Weil estimate explicitly justified, not kernel formalized.
+
+Primary v1 question checked independently. Bounded priority favorable; second distinct nonauthor review and final novelty assessment pending. No claim is made for other questions of the source.
