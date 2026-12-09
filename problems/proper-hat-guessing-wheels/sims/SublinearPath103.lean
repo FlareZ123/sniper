@@ -55,8 +55,7 @@ theorem above_progress (s u : Nat) (hs : 0 < s) (hu : 0 < u) (hus : u ≤ s) :
   constructor
   · calc
       1 ≤ 1 + u*u/(2*s+u) + aboveA s u * aboveA s u/(2*s+aboveA s u) := by
-        simpa [Nat.add_assoc] using
-          (Nat.le_add_right 1 (u*u/(2*s+u) + aboveA s u * aboveA s u/(2*s+aboveA s u)))
+        simp [Nat.add_assoc]
       _ = u - aboveNext s u := hdrop.symm
   · calc
       u*u/(3*s) ≤ u*u/(2*s+u) := hdiv
