@@ -26,7 +26,7 @@ The 2025 paper *On the Q-polynomial Property of Bipartite Graphs Admitting a Uni
 2. for a fixed pair (r,d), there is exactly one isomorphism class of irreducible T-modules;
 3. a basis of such a module can be chosen in which the lowering/raising operators act by the stated shift formulas, with scalar coefficients satisfying a linear system.
 
-That is structural information about each irreducible module. The restatement does not state the multiplicity of the module in the standard module, nor does it provide a closed formula for that multiplicity.
+That is structural information about each irreducible module. The restatement does not state the multiplicity of the module in the standard module, nor does it provide a closed formula for that multiplicity. There is also a formal scope distinction: a conclusion describing the isomorphism types and internal action matrices of irreducible modules is unchanged if a representation is replaced by its direct sum with another copy of one such module, while the corresponding multiplicity increases by one. Thus Theorem 2.5(3), considered on its own, cannot specify the copy-counts in the graph's standard module. The fixed graph can supply additional trace/rank/dimension data, but that is extra input beyond the local irreducible-module classification.
 
 More decisively, the same 2025 paper's Problem 7.13 asks for the multiplicity of an irreducible T-module with endpoint r and diameter d for every admissible pair (r,d), and says that Terwilliger [1990, Theorem 2.5(3)] “should be of great help” in solving the problem. The authors therefore treat the cited theorem as an input to the multiplicity calculation, not as an already-supplied all-family multiplicity formula.
 

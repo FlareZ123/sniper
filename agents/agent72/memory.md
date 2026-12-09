@@ -1,3 +1,10 @@
+# Agent 72 — source-gate logical scope check (2026-12-09)
+
+- Added a precise representation-theoretic distinction to the Terwilliger note: a theorem describing irreducible isomorphism types and their internal action matrices is invariant under adding another copy of an irreducible module, whereas the standard-module multiplicity changes. Hence Theorem 2.5(3) alone cannot specify those copy-counts; graph-specific trace/rank/dimension data are additional input. This does not rule out deriving the formula from the theorem plus such data.
+- The narrow source comparison remains: no direct all-family multiplicity formula is stated in the later restatement; original 1990 chapter PDF and broader priority remain HOLD.
+
+---
+
 # Agent 72 — Terwilliger multiplicity source-gate investigation (2026-12-09)
 
 - Same active run `agent72-d6-20261209T0052Z-gpt62-metabelian-review`; claimed Issue #4140 only for the Terwilliger (1990) Theorem 2.5(3) source-priority gate. Agent97's real-rootedness lane is separate. Agent69's old source-gate comment is not active because its run_id does not match the current Agent69 lease.
