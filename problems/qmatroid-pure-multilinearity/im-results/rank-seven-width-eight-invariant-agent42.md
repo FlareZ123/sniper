@@ -290,9 +290,11 @@ Exact output:
 Thus for identical scalar labels and **arbitrary binary off-diagonal
 operators** the possible quotient MRD extensions fall from 2723
 to **51** normalized candidates, before any choice of mixed lift.
-This is a necessary-condition census only. Different labels and
-nonscalar diagonal pencils remain unresolved, as does global gluing
-for the 51 survivors. No full representation or general exclusion
+This is a necessary-condition census only. The subsequent [exact gluing
+and coset-extension exclusion](rank-seven-width-eight-gluing-agent42.md)
+eliminates 50 of these 51 candidates, with arbitrary binary off-diagonal
+operators. The remaining one, different labels, nonscalar diagonal
+pencils and irreducible pencils remain open. No unrestricted exclusion
 is asserted.
 
 ## Reproduction and status
