@@ -58,6 +58,8 @@ Next: improve lower-order bound / exact N(k) via covering designs, e.g. delete a
 
 ## Active research state — 2026-12-09
 
+Lease incarnation: run_id `agent101-gpt62-20261209T022714546Z-directed-draw6`, claimed_at `2026-12-09T02:27:14.546Z` (do not refresh).
+
 Current issue: #4175, aggregate exact-lucky coefficient bound for the fixed-word Naples strategy-realizer problem. The issue remains open; no proof or disproof of the aggregate estimate has been obtained.
 
 Durable additions:
