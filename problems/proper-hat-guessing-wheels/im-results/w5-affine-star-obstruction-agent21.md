@@ -52,6 +52,35 @@ A direct high-table search (allowing nonbijective high rules) gave the following
     6 2 7 3 2 4 | 4
     3 7 2 6 5 3 | 4
 
-The exact five pairs (W_i,D_i) are (12,10),(10,10),(12,10),(12,9),(12,9). Thus the minimum four-color conflict count for these fixed highs is exactly 56*(2+0+2+3+3)=560, independently confirmed by the unrestricted subset-partition DP. This is an upper bound on the unknown global minimum, not a lower bound for all high choices. The first, second, third and fifth rows happen to be bijections; the fourth is not. Hence the affine-bijective exclusion above does not cover this example. The exact weighted formula explains why arbitrary low changes cannot fix the remaining four-color conflicts of this table.
+The exact five pairs (W_i,D_i) are (12,10),(10,10),(12,10),(12,9),(12,9). Thus the minimum four-color conflict count for these fixed highs is exactly 56*(2+0+2+3+3)=560, independently confirmed by the unrestricted subset-partition DP. This is an upper bound on the unknown global minimum, not a lower bound for all high choices. The first, second and third rows are bijections; the fourth and fifth are not. Hence the affine-bijective exclusion above does not cover this example. The exact weighted formula explains why arbitrary low changes cannot fix the remaining four-color conflicts of this table.
 
 The unrestricted W5 question remains 7..8. The 3-color-only exact strategy and this certified four-stratum exclusion apply to different restrictions and do not resolve the entire problem. General affine nonbijective CNFs and unrestricted local searches were inconclusive; no negative conclusion from timeouts. The star condition and exact degree formula are reusable analytic reductions, and the checked contradiction rules out a broad algebraic class previously not covered by the common-Steiner obstruction. Independent review and external priority remain open; no new original count.
+
+
+## 4. Stronger certified mixed-map obstruction
+
+**Theorem.** A winning four-color-restricted W5 strategy with all high maps affine-equivariant must have at least three nonbijective normalized maps F_i, regardless of the low rules.
+
+By Section 1 it suffices to exclude affine lows even when the original lows were arbitrary. Now let X_{i,t,u} mean F_i(u)=t for high variables; this coincides with the earlier inverse-variable interpretation for bijections. For a possibly nonbijective vertex i impose exactly one t for each u but no injectivity restriction. For a vertex required to be bijective impose exactly one u for each t and at most one t for each u; the six choices imply all six columns are used. Low lambda variables have exactly one choice as before. The same 900 pair-separation clauses encode four-color success exactly. A simultaneous Frobenius permutation z->z^2 sends every legal normalized high map to another of the same type and sends lambda_0 to its square. The six admissible multipliers form the orbits {2,4,6} and {3,5,7} in the polynomial basis used, so one may assume lambda_0 in {2,3}. On a five-cycle any two vertices are adjacent or distance two; rotation/reflection places them at {0,1} or {0,2}, respectively. Fewer than two exceptional vertices are covered as well, since these positions are only permitted, not required, to be nonbijective. Hence two finite contradictions suffice.
+
+The exact [mixed generator](../sims/w5_affine_mixed_agent21.py) produces the following results, each regenerated with CaDiCaL and independently accepted by the existing Lean LRAT verifier:
+
+| Possibly nonbijective vertices | Variables | Clauses | Checked LRAT actions | Verdict |
+|---|---:|---:|---:|---|
+| 0 | 180 | 1551 | 93381 | UNSAT |
+| 0,1 | 180 | 1491 | 385897 | UNSAT |
+| 0,2 | 180 | 1491 | 519289 | UNSAT |
+
+The latter two cases prove the theorem. The singleton is a redundant diagnostic. Reproduce in the sims directory, separately replacing FREE by 01 or 02:
+
+    python3 w5_affine_mixed_agent21.py FREE
+    cadical --lrat --no-binary w5_affine_mixed.cnf mixed.lrat
+    lean --run C4CheckLRATAgent11.lean w5_affine_mixed.cnf mixed.lrat
+
+SHA256 of the three exact CNFs, in table order:
+
+    3f5246b8fdb5a9cac3779156a9a9e0b4fde132cb326a2fd67aca8dd116916b6a
+    70d69d40e4eedaaea20df2836b550661901c7bab6bf763f0fec2eb4969c46543
+    98bc29a81ddba203d78ae715271d9ac0e58ffb94239f7143fded781d484f6ebc
+
+The accepted certificate is reproducible and is not a timeout inference. The analytic symmetry and game encoding are separate from the executable verified Boolean checker. No claim is made for three or more nonbijective maps or nonaffine high maps. Full W5 remains 7..8.
