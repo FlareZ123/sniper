@@ -67,3 +67,45 @@ where ((q)_r=q(q-1)\cdots(q-r+1)). The term (j=k=d) gives the lower bound (d!(n-
 The same upper bound applies to a fixed core edge (there are at most (d) independent-set vertices in any cycle and at most (d) other core vertices), so \(\log K(G_{d,n})=(2+o(1))d\log d\).
 
 Thus the coefficient (2) is sharp at the stated logarithmic scale. Moreover, any two distinct vertices of (B) have exactly (d+1) common neighbors, so the linear hub-concentration scale is also attained up to its constant.
+
+
+## New deficit-inheritance lemma for the near-split regime
+
+The exact codegree condition gives a useful recursive reduction when the core deficit dominates the existing error terms.
+
+Let (s=d-k), and suppose (V(H)\supseteq S\sqcup B\sqcup R), with (|S|=s), (delta(H)\ge d+1), and every edge of (H) having at least (d) common neighbors. Assume
+[
+\Delta(H[B])\le \rho d,
+\qquad
+e_H(B,R)\le \theta d|B|,
+\qquad
+\rho d=o(k),\quad \theta d=o(k).
+]
+Choose (	au\to0) with (	heta d=o(\tau k)), and set
+[
+B_0=\{b\in B:d_R(b)\le\tau k\}.
+]
+Markov's inequality gives (|B_0|=(1-o(1))|B|). For (b\in B_0), at most (	au k) neighbors lie in (R), and at most (ho d=o(k)) lie in (B\setminus B_0). Hence
+[
+d_{B_0}(b)\ge d+1-|S|-\tau k-\rho d
+=k-o(k).
+]
+For an edge (xy\in E(H[B_0])), at most (|S|=d-k) common neighbors lie in (S), at most (	au k) lie in (R), and at most (ho d) lie in (B\setminus B_0). Since (xy) has at least (d) common neighbors in (H),
+[
+|N_{B_0}(x)\cap N_{B_0}(y)|
+\ge d-(d-k)-\tau k-\rho d
+=k-o(k).
+]
+Therefore
+[
+\delta(H[B_0])\ge(1-o(1))k,
+\qquad
+\delta_2(H[B_0])\ge(1-o(1))k,
+\qquad
+|B_0|/k\to\infty.
+]
+Here \(\delta_2\) denotes minimum edge-codegree. This is a rigorous inheritance of the original degree/codegree hypotheses at the smaller parameter (k=d-|S|).
+
+In the near-split application, the hypotheses hold whenever the core deficit (k) dominates both the low-low maximum-degree pruning error and the (B\)-to-(R) cross-edge error. This does **not** yet turn the inherited graph into the required long cycle family, and (H[B_0]) need not be 3-connected. It does isolate the remaining task: exploit a large graph with minimum degree and minimum edge-codegree both ((1-o(1))k), while its vertices remain almost complete to the (d-k) core.
+
+The previous status recommendation is refined: the support-core matching and exact deficit compensation are still unresolved, but the deficit is not arbitrary; it forces a smaller-parameter high-codegree graph on almost all of the low side.
