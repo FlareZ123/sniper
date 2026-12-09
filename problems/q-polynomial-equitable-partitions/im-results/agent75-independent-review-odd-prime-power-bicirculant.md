@@ -91,11 +91,11 @@ The rational branch invokes the exact integral-first theorem at `im-results/inte
 
 ## Literature and novelty
 
-- The target is Liu, arXiv:2611.35480v1, Conjecture 1.2. The paper's Theorem 1.3 handles abelian Cayley graphs; the present theorem is a non-Cayley-capable two-orbit symmetry-class result, not a resolution of the conjecture for arbitrary graphs.
-- The full filtration endpoint matters. Terwilliger's survey, §20 Definition 20.1, states the condition for every (0\le i\le d). The argument uses (F_d=\mathbb C^{2n}), so a truncated endpoint is insufficient.
+- The target is Liu, [arXiv:2611.35480v1](https://arxiv.org/abs/2611.35480), Conjecture 1.2. The paper's Theorem 1.3 handles abelian Cayley graphs; the present theorem is a non-Cayley-capable two-orbit symmetry-class result, not a resolution of the conjecture for arbitrary graphs.
+- The full filtration endpoint matters. Terwilliger's [survey](https://arxiv.org/abs/2207.07747), §20 Definition 20.1, states the condition for every (0\le i\le d). The argument uses (F_d=\mathbb C^{2n}), so a truncated endpoint is insufficient.
 - The dossier's prime bicirculant theorem covers (e=1); the earlier prime-power theorem covers (p\nmid t). The new result closes the missing (p\mid t) lane, including primitive cross-Fourier zeros and irrational first eigenvalue.
-- Malnič–Marušič–Šparl, “On strongly regular bicirculants” (2007), Proposition 2.1, is relevant only after the new theorem reduces the unequal-layer branch to a nontrivial strongly regular bicirculant. It gives (R=\overline S), (|R|=|S|=(n-1)/2), and (n=2m^2+2m+1) for odd (n); it does not prove the Q-polynomial-to-strongly-regular implication.
-- J. H. E. Cohn, “Perfect Pell Powers,” Glasgow Math. J. 38 (1996), 19–20, Lemma, proves that (x^2-2y^k=-1), (k>2), has only the nontrivial solution ((x,y,k)=(239,13,4)). This yields the following immediate arithmetic reduction.
+- Malnič–Marušič–Šparl, [“On strongly regular bicirculants” (2007)](https://www.sciencedirect.com/science/article/pii/S0195669805001605), Proposition 2.1, is relevant only after the new theorem reduces the unequal-layer branch to a nontrivial strongly regular bicirculant. It gives (R=\overline S), (|R|=|S|=(n-1)/2), and (n=2m^2+2m+1) for odd (n); it does not prove the Q-polynomial-to-strongly-regular implication.
+- J. H. E. Cohn, [“Perfect Pell Powers”](https://doi.org/10.1017/S0017089500031207), Glasgow Math. J. 38 (1996), 19–20, Lemma, proves that (x^2-2y^k=-1), (k>2), has only the nontrivial solution ((x,y,k)=(239,13,4)). This yields the following immediate arithmetic reduction.
 
 ## Immediate arithmetic corollary and next theorem
 
