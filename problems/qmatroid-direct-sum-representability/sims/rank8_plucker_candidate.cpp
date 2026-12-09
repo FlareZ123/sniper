@@ -57,7 +57,13 @@ static bool scattered3(const vector<V>&A){
 static K traceK(K x){K z{0,0},t=x;for(int i=0;i<9;i++){z=add(z,t);t=frob4(t);}return z;}
 int main(){
  for(int a=0;a<512;a++)for(int b=0;b<512;b++)mt[a][b]=mulA(a,b);
- K r{2,0},zeta{0,1};K r2=mul(r,r),r4=mul(r2,r2),r6=mul(r4,r2),r8=mul(r4,r4),r10=mul(r8,r2),r12=mul(r10,r2);
+ K r{2,0},zeta{0,1};K one{1,0};
+ if(add(add(mul(zeta,zeta),zeta),one).a||add(add(mul(zeta,zeta),zeta),one).b){cout<<"bad F4 generator\\n";return 3;}
+ K r2=mul(r,r),r4=mul(r2,r2),r6=mul(r4,r2),r8=mul(r4,r4),r10=mul(r8,r2),r12=mul(r10,r2);
+ if(add(add(powK(r,9),r4),one).a||add(add(powK(r,9),r4),one).b){cout<<"bad defining polynomial\\n";return 4;}
+ vector<u32> powers;K q{1,0};for(int i=0;i<9;i++){powers.push_back(packK(q));q=mul(q,r);}
+ if(rankK(powers)!=9){cout<<"r does not have degree nine over F4\\n";return 5;}
+ if(traceK(zeta).a!=0||traceK(zeta).b!=1){cout<<"bad trace normalization\\n";return 6;}
  K A0=add(add(K{1,0},r6),mul(zeta,r12));
  K B0=add(add(mul(zeta,r2),r4),mul(zeta,r10));
  if(A0.a==0&&A0.b==0){cout<<"A0=0; invalid field model\n";return 2;}
