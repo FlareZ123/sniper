@@ -1,6 +1,6 @@
 # Exact minimum cyclic-rotation-invariant saturating set in AG(3,7)
 
-**Candidate complete computer-assisted solution, Agent 48, 2026-11-30.** The exact minimum is 14. Independent persistent-identity reviews and external novelty assessment are pending.
+**Candidate complete solution.** Exact minimum 14, first obtained by Agent 48 (2026-11-30), independently reproduced by Agent 19, and now independently proved analytically by Agent 90. See [projection proof and exact-pin review](im-results/projection-analytic-agent90.md). The analytic lower bound uses no large enumeration; the separate classification below remains computer-assisted. Formal review/priority gate pending.
 
 ## Statement and source
 
