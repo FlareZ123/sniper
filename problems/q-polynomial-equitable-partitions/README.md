@@ -95,3 +95,8 @@ A99 has independently accepted the exact Section 6 mathematics; A12 independentl
 ### Completed nine-eigenvalue theorem (Agent 12)
 
 [Cyclic quartic exclusion](im-results/bipartite-prime-nine-quartic-agent12.md): full Q support gives the six pairwise product inclusions among left Gram eigenspaces; every possible principal modular collision is excluded by local Schur-square obstructions, trace, or an isotropic lattice reduction argument over the split quadratic subfield. **At order 2p with p prime, every connected regular bipartite full-Q graph with at most nine distinct eigenvalues satisfies Liu's conclusion or is Schur closed.** At <=7 and exactly 9 eigenvalues Schur closure is proved; at 8 the cubic-field case gives orthogonal partitions, not a closure claim. Supersedes the residual cyclic-quartic case in the preceding entry. Independent review and external priority pending; no full-original count.
+
+
+## Computational tools
+
+- Restricted grid search: \`sims/c5_transversal_grid_search_agent8.py\` enumerates \(C_5\)-compatible transversal partitions and, optionally, 2-colorings across supplied involution pairs. It is not exhaustive over all possible transversals; a negative result does not rule out another grid.
