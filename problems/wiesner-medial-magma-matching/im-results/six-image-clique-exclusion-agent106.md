@@ -49,7 +49,21 @@ Exact observed local counts on four contiguous shards of the A61 survivors:
 | 03 | 75,081 | 75,081 | 75,057 | 102 | 0 | 0 |
 | total | 300,327 | 300,327 | 300,296 | 123 | 0 | 0 |
 
-All output files empty. Only 31 configurations needed recursion. Combined with the A61 exact exclusions and A35 non-heavy theorem, this proves (18,6) impossible. Combining with the Director, A35 and A106 prior bounds proves the stated n=18 exclusion. The collapse-class minimum interval remains [17,25] because order 17 is not excluded by this result. The order-25 counterexample is unchanged.
+All output files empty. Only 31 configurations needed recursion.
+
+**Direct all-profile replay (independent of the A61 rank-local filter).** Run the same clique program on the entire canonical support census:
+
+    ./m6supports61 18 > all18.txt
+    split -n l/2 -d all18.txt full
+    for f in full??; do ./medial_clique106 18 2000000 < "$f" > "$f.out" 2> "$f.log"; done
+
+| shard | input | excluded | root coloring | branch nodes | YES | LIMIT |
+|---|---:|---:|---:|---:|---:|---:|
+| 00 | 1,500,090 | 1,500,090 | 1,499,923 | 1,253 | 0 | 0 |
+| 01 | 1,500,090 | 1,500,090 | 1,499,252 | 6,163 | 0 | 0 |
+| total | 3,000,180 | 3,000,180 | 2,999,175 | 7,416 | 0 | 0 |
+
+All output files empty; 1,005 configurations required recursion. This supersedes dependence on the A61 rank-local filter. Together with A35's non-heavy exclusion it proves (18,6) impossible directly from the canonical census. Combining with the Director, A35 and A106 prior bounds proves the stated n=18 exclusion. The collapse-class minimum interval remains [17,25] because order 17 is not excluded by this result. The order-25 counterexample is unchanged.
 
 ## 4. Lean scope
 
