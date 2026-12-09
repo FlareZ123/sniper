@@ -252,3 +252,6 @@ for a prime \(\ell\mid m_0\). If \(m_0\) is a power of two, use \(\ell=2\) and t
 
 
 **Lean support:** The generic geometric-sum/coefficient congruence, the exact gcd consequence for the six weights, and the subgroup-count-to-log-coefficient identities in both prime-role orientations are formalized in `im-results/chebotarev-cycle-all-k-arithmetic-agent108.lean`, `im-results/tree-weight-gcd-agent108.lean`, and `im-results/log-coefficient-3-prime-agent108.lean`, respectively. These files do not formalize the Chebotarev field construction, group actions/counts, or metabelian tree-weight theorem.
+
+
+Run the three local Lean checks with `sh im-results/verify-lean-agent108.sh` (or set `LEAN_BIN` to the Lean 4.36.0-rc2 executable).
