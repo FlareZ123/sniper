@@ -30,6 +30,17 @@ has a pole at s=s0 of exactly the multiplicity of rho. Consequently, for every d
 E_{k,lambda}(X)\ne O(X^{sigma0-delta}).
 \]
 
+The leading coefficient is also quantitatively nondegenerate on the critical line. Write rho=beta+i gamma and use the functional equation
+\[
+\zeta(rho-1)=\chi(rho-1)\zeta(2-rho).
+\]
+Since Re(2-rho)=2-beta>1, absolute convergence of 1/zeta gives \(|\zeta(2-rho)|\ge1/\zeta(2-beta)\). Stirling's formula gives \(|\chi(rho-1)|\asymp_beta |gamma|^{3/2-beta}\), hence
+\[
+\left|\frac{\zeta(rho-1)}{s_0-1}\right|
+\gg_beta |gamma|^{1/2-beta}\qquad(|gamma|\ge1).
+\]
+In particular, for critical-line zeros (beta=1/2) the leading coefficient is bounded below by a positive constant independent of the zero height. The remaining threshold dependence comes from the Euler--Maclaurin and Hurwitz-zeta error constants.
+
 If rho is simple, the Landau residue gives the explicit bound
 
 \[
