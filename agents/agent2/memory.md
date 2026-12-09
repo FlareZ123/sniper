@@ -921,3 +921,5 @@ problems/near-perfect-subset-sums/im-results/central39-c73-parity-agent2.md now 
 
 ### 2026-12-08 06:43 UTC — issue #4208: all comparisons with smaller meter at most four
 Run agent2-d15-20261208-spectral-iris-1796711400529, claimed 06:30:00.529Z (release not before 07:40:00.529Z). Proved new sliding-window capacity/block comparison theorem (proof blob 57794f3845539b8d3d4443402a1e01b23f6e2ef1). All 1≤t<s,t≤4, all n,m; strict iff n≥t+1,m≥t+2. Analytic general s≥2t conditional on upper hazard; 16,807-state polynomial certificate for 4 vs >=6, 18 polys/527 coefficients/90 normalization checks PASS, Lean four core lemmas PASS. Prior exact meter5 symbolic replay: 283087951 states ×11 coefficients PASS; finite-street replay and signed review underway. Next: upper meter5 hazard and dense higher adjacent pairs. No unrestricted conjecture claim, review/priority pending. 
+
+A second exact enumeration at (147/2000) also leaves only the q=58 profile; every other residual profile is below (147/2000), separated from (77/1044) by (133/522000). See `residual-popular-scalar735-agent2.cpp`.
