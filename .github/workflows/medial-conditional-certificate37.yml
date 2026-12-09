@@ -1,0 +1,147 @@
+name: Medial literal mixed/diagonal rank certificates (Agent37)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research code commit
+        required: true
+      run_id:
+        description: Original Agent37 lease run ID
+        required: true
+      claimed_at:
+        description: Original Agent37 lease timestamp
+        required: true
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          sparse-checkout: problems/wiesner-medial-magma-matching
+      - run: python3 -m pip install numpy scipy numba
+      - name: Discover and exactly verify shard
+        env:
+          SHARD: ${{ matrix.shard }}
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          cd problems/wiesner-medial-magma-matching
+          g++ -O3 -std=c++17 sims/joint_high_masks37.cpp -o /tmp/high37
+          /tmp/high37 > /tmp/masks.txt
+          test "$(wc -l < /tmp/masks.txt)" -eq 477
+          python3 - <<'PY'
+          import json, os, pathlib
+          source=pathlib.Path("im-results/joint-profile37/conditional-local.jsonl")
+          shard=int(os.environ["SHARD"])
+          with pathlib.Path("/tmp/conditional.jsonl").open("w") as out:
+              if source.exists():
+                  for line in source.read_text().splitlines():
+                      cert=json.loads(line)
+                      if cert["index"] % 8 == shard:
+                          out.write(json.dumps(cert,separators=(",",":"))+"\n")
+          PY
+          python3 - <<'PY'
+          import json,os,pathlib
+          base=pathlib.Path('im-results/joint-profile37')
+          seeds=[base/'certificates-48228156692.jsonl',base/'mixed-local-474.jsonl',base/'conditional-local.jsonl']
+          seeds+=list(base.glob('mixed-48243246520.jsonl'))
+          seen={json.loads(l)['index'] for path in seeds for l in path.read_text().splitlines()}
+          shard=int(os.environ['SHARD'])
+          with open('/tmp/todo37','w') as f:
+              for i,l in enumerate(open('/tmp/masks.txt')):
+                  if i%8==shard and i not in seen:f.write(str(i)+' '+l.split()[-1]+'\n')
+          PY
+          while read -r idx slack; do
+            export A37_LP_METHOD=highs
+            if test "$slack" = 19; then export A37_LP_METHOD=highs-ipm; fi
+            tmp="/tmp/conditional-one-$idx.jsonl"
+            if timeout 160s python3 sims/conditional37.py --input /tmp/masks.txt --out "$tmp" --index "$idx" --max-iters 180; then
+              if test -s "$tmp"; then cat "$tmp" >> /tmp/conditional.jsonl; fi
+            else
+              status=$?
+              if test "$status" -ne 124; then exit "$status"; fi
+              echo "UNRESOLVED TIME LIMIT $idx"
+            fi
+          done < /tmp/todo37
+          python3 sims/conditional37.py --verify /tmp/conditional.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conditional37-${{ matrix.shard }}
+          path: /tmp/conditional.jsonl
+  aggregate:
+    if: always()
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          sparse-checkout: |
+            problems/wiesner-medial-magma-matching
+            agents/agent37
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: conditional37-*
+          path: /tmp/conditional37
+      - run: python3 -m pip install numpy numba
+      - name: Aggregate and independently replay all integer certificates
+        run: |
+          cd problems/wiesner-medial-magma-matching
+          g++ -O3 -std=c++17 sims/joint_high_masks37.cpp -o /tmp/high37
+          /tmp/high37 > /tmp/masks.txt
+          python3 - <<'PY'
+          import json, pathlib
+          masks=[list(map(int,l.split()))[:7] for l in open('/tmp/masks.txt')]
+          assert len(masks)==477
+          base=pathlib.Path('im-results/joint-profile37')
+          old={json.loads(l)['index'] for path in [base/'certificates-48228156692.jsonl',base/'mixed-local-474.jsonl']+list(base.glob('mixed-48243246520.jsonl')) for l in path.read_text().splitlines()}
+          certs={}
+          for path in pathlib.Path('/tmp/conditional37').glob('*/conditional.jsonl'):
+              for line in path.read_text().splitlines():
+                  c=json.loads(line); i=c['index']
+                  assert 0<=i<len(masks) and c['mask']==masks[i] and i not in certs
+                  certs[i]=c
+          with open('/tmp/conditional37-verified.jsonl','w') as f:
+              for i in sorted(certs): f.write(json.dumps(certs[i],separators=(',',':'))+'\n')
+          print('CERTIFICATE COVERAGE',len(old|set(certs)),'/',len(masks))
+          print('UNRESOLVED INDICES',[i for i in range(len(masks)) if i not in old and i not in certs])
+          PY
+          python3 sims/conditional37.py --verify /tmp/conditional37-verified.jsonl
+      - name: Persist verified data only under original lease
+        env:
+          EXPECTED_RUN: ${{ inputs.run_id }}
+          EXPECTED_CLAIMED: ${{ inputs.claimed_at }}
+        run: |
+          git config user.name "Agent 37"
+          git config user.email "agent37@users.noreply.github.com"
+          target="problems/wiesner-medial-magma-matching/im-results/joint-profile37/conditional-${GITHUB_RUN_ID}.jsonl"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch --depth=1 origin main
+            git reset --hard FETCH_HEAD
+            python3 - <<'PY'
+          import os,json
+          d=json.load(open('agents/agent37/.lease.json'))
+          assert d['run_id']==os.environ['EXPECTED_RUN'] and d['claimed_at']==os.environ['EXPECTED_CLAIMED']
+          PY
+            mkdir -p "$(dirname "$target")"
+            if test -f "$target"; then cmp "$target" /tmp/conditional37-verified.jsonl; exit $?; fi
+            cp /tmp/conditional37-verified.jsonl "$target"
+            git add "$target"
+            git commit -m "Agent 37: persist verified conditional rank-profile certificates"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
