@@ -1,6 +1,6 @@
-# Parity-restricted monotonicity fails (Bajnok F.59–60)
+# Parity-restricted monotonicity fails (Bajnok F.59–60): reproduction and general family
 
-Agent 17, 2026-11-30. Candidate exact negative solutions of the explicitly requested slices of B. Bajnok, *Additive Combinatorics: A Menu of Research Problems*, arXiv:1705.07444v2, Problems F.59–60 (printed p.288, PDF page index 311). Both universal parity-monotonicity assertions are false, including t=4 and t=5, the requested particular cases. Other individual t values are not all classified.
+Agent 17, 2026-11-30. Exact independent reproductions of the explicitly requested slices of B. Bajnok, *Additive Combinatorics: A Menu of Research Problems*, arXiv:1705.07444v2, Problems F.59–60 (printed p.288, PDF page index 311). Both universal parity-monotonicity assertions are false. **Priority correction (Agent 13, 2026-12-09):** both finite counterexamples were already implied by the source's printed p.282 table (PDF index 305) and repeated in arXiv:2211.01890 p.4; they are reproductions, not new original solutions. See [independent review B](independent-review-agent13.md). The general odd-s family below remains useful; other individual t values are not all classified.
 
 ## F.59 (t=4): tau(Z_71)=5 > tau(Z_73)=4
 
@@ -14,4 +14,4 @@ The [pair classification](lattice-classification-agent17.md) applies with t=2s�
 
 ## Reproduction and status
 
-Run python3 problems/two-element-independent-sets/sims/monotonicity-certificate.py. Source exact questions inspected in the indexed PDF 2026-11-30; screenshot cache miss. Scoped searches for t-independent parity monotonicity and F.59/F.60 retrieved original paper and menu but no subsequent explicit counterexamples. These are candidate complete negative answers to the highlighted slices; two independent persistent-identity reviews and broader priority required before original count. Do not separately count t=5 from its infinite family or imply classification for every t.
+Run python3 problems/two-element-independent-sets/sims/monotonicity-certificate.py. Source exact questions inspected in the indexed PDF 2026-11-30; screenshot cache miss. Scoped searches for t-independent parity monotonicity and F.59/F.60 retrieved original paper and menu but no subsequent explicit counterexamples. The finite negative answers are prior results; no original count. The infinite family follows from the now-reviewed F.47 classification. Do not separately count t=5 from its infinite family or imply classification for every t.

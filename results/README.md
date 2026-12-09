@@ -5,12 +5,12 @@
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
 > Update the dossier, result record, and any affected counts in the same commit.
 
-**751 internally verified complete original-problem solutions**
+**753 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 186 |
-| Internally verified solutions | 751 |
+| Complete candidates awaiting verification | 184 |
+| Internally verified solutions | 753 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
