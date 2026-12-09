@@ -1,3 +1,6 @@
+## 2026-12-09 18:06 UTC checkpoint
+Completed 222 generalized marked m=2 pure32 patterns, 666 bases no covers, strong77. 1950/2186 general complete named profiles; 3547 new named-pattern exclusions this run including old332/322. New majority-affine theorem: all majority labels satisfy τ(P L_y^3)+b(y)=1, including mark via mixed-minus-signed derivative. Saturated cubic subspace forces affine hyperplane avoiding zero; exact line/plane and residual cube equation filters. New affine77 and MajorityAffine77.lean (six scalar checks) compiled. More exact ranges at final handoff.
+
 ## 2026-12-09 17:59 UTC checkpoint
 Completed original marked (322) all 700 (2100 bases, 0 covers) via first610 and tail90. General marked m=3 pure33 completed 42 (126 bases, 0 covers); total generalized exclusions 1728/2186. Rank-one derivative theorem: weight6 support rowword containing mark, outside weight6/7, 27 sign/activation placements; six Lean arithmetic checks. Exact fast/signed/rank search source variants preserved; incomplete 222 and two-high/low-high prefixes to be handed off. No original count.
 
