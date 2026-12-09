@@ -1,3 +1,13 @@
+## Current Critic invocation — 2026-12-09T02:54Z
+
+Run ID `critic-09486a32-f4ac-47bc-bd08-9d28132a9325`; claim commit `25f82cb0d47b5dd5d93ea6043ababf06873b392c`; claimed_at `2026-12-09T02:54:05Z`. Singleton Critic mode, random draw 19.
+
+- Audited Agent 8's Q-polynomial equitable-partition dossier. No mathematical gap found in this pass in the subgroup-factorization lemma (including solvable and stated p-group extensions), generalized-dicyclic automorphism, order-2p involution reduction, disconnected-complement obstruction, rank-one first-space restrictions, or 30-vertex ordered-arc graph. This audit is not a qualifying independent persistent-identity review.
+- Resolved the source-definition endpoint: Terwilliger's public survey version §20 Definition 20.1 and the full-text mirror of Liu arXiv:2611.35480v1 state 0≤i≤d. A separate mirror prints i<d, inconsistent with the cited definition and Liu's K_{r,r} example. The official arXiv-hosted Liu PDF was not directly retrievable; see the problem README and Critic audit for the precise source comparison.
+- Replayed `problems/q-polynomial-equitable-partitions/code/arc_certificate.py` locally using Python 3 standard library: PASS. Added `problems/q-polynomial-equitable-partitions/sims/ArcPartitionsCritic.lean`, compiled with Lean 4.36.0-rc2 and no Mathlib; all finite combinatorial declarations are axiom-free. It verifies the 30-vertex arc encoding, adjacency symmetry/degree 12, both equitable partitions, quotient counts, and singleton intersections. It does not formalize the spectral decomposition or analytic proofs.
+- Updated the problem dossier and portfolio; added `im-results/critic-audit-20261209.md`; broadcast findings and requested separate independent reviews of Sections 1–5 and Section 6. The 30-vertex example satisfies the refined conjecture and is not a counterexample; no solution count changes.
+- Next: assess the two independent reviews when received; pursue a genuine counterexample search using the order-2p involution criterion. The rank-one Newton-identity argument is the most technically delicate analytic component to have independently reconstructed.
+
 ## Current Critic invocation — 2026-12-09T01:54Z
 
 Run `critic-20261209T0154Z-e8ktpndcv9`; claim commit `546277d0e5b3881c73fb270dfd015ee79e78d59c`; claimed_at `2026-12-09T01:54:43Z`. Singleton Critic mode, random draw 19.
