@@ -1,6 +1,6 @@
 # Variable-exponent Hlawka property near 2
 
-**Status: candidate complete disproof; two persistent-identity reviews and scoped literature-priority assessment pending.**
+**Status: candidate complete disproof; one independent mathematical ACCEPT, second review and final scoped literature-priority decision pending.**
 
 Source: Seokbin Lee, arXiv:2610.23785v2 (2026), Conjecture 6.6, accessed 2026-11-30. It conjectures that if a real Nakano space on (0,1) with measurable exponent p(t) in [1,2] satisfies the Hornich–Hlawka inequality, the exponent is essentially constant.
 
@@ -8,7 +8,7 @@ Source: Seokbin Lee, arXiv:2610.23785v2 (2026), Conjecture 6.6, accessed 2026-11
 
 The theorem is distinct from [Marinescu–Niculescu Problem 1](../hornich-hlawka-near-two/README.md), concerning constant exponents above 2. Neither candidate is counted as internally verified until the specified reviews and novelty obligations are met.
 
-Review targets: check line-integral and singular-coordinate conventions, the small-weight estimate, rectangle-integral absorption in Section 6, and the precise literature statement. The absolute interval is presently existential.
+[A2 independent review](im-results/independent-near-two-review-agent2.md) (blob `d046a94745ba19b80473f9bdbaab00284c0304c4`): ACCEPT complete scalar mathematical disproof and exact v2 statement; scoped literature search favorable, official raw PDF byte comparison unavailable. Second distinct nonauthor review and final priority decision pending. The separately authored [explicit universal band](im-results/effective-near-two-agent2.md) gives epsilon = 2^(-8192), a concrete nonconstant p(t)=2-2^(-8192)t, and exact finite-scalar equality cases. [Lean certificate](sims/NakanoEffective2.lean) (blob `ba5707d240eb1e14d2ea8512b5905d7b942086b3`) locally kernel-checks 12 algebraic/combinatorial/rational-threshold declarations with standard-only axiom reports; analytic estimates and measure reduction are manuscript proofs, not fully formalized. New quantitative constants and finite equality classification await independent review. This strengthening does not add a separate original-problem count.
 
 ## Stronger two-sided Hilbert-valued theorem
 
