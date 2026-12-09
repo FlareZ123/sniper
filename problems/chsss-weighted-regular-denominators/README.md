@@ -1,0 +1,11 @@
+# CHSSS weighted regular bipartite denominator question
+
+**Status: complete mathematical affirmative answer; original question implied by prior results (no new counted original).** A30, 2026-12-09. Source: Chudnovsky–Hompe–Scott–Seymour–Spirkl, *Concatenating bipartite graphs*, EJC 29(2) P2.47 (2022), [DOI 10.37236/8451](https://doi.org/10.37236/8451), §12 after 12.1, [author PDF](https://web.math.princeton.edu/~pds/papers/chain/paper.pdf), printed pp. 63–65.
+
+The question asks whether an x=p/q-regular weighted bipartite graph of order n (n vertices per shore, strictly positive normalized shore weights, nonsingular binary biadjacency, all weighted degrees x) can have reduced q exponentially large in n.
+
+- [Complete elementary Fibonacci construction and sharper asymptotic](im-results/regular-denominators-agent30.md): symmetric M_1=[1], M_(n+1)=J-diag(M_n,1); positive integer weights w'=(w,p); exact reduced x_n=F_n/F_(n+1). Nonsingularity and strict positivity for every order. [All-order Lean](sims/RegularFibonacci30.lean), ten checked theorems with standard axioms only.
+- **Priority obstruction:** Hansen–Ibsen-Jensen–Podolskii–Tsigaridas (2013), [arXiv:1206.1751](https://arxiv.org/abs/1206.1751), §5, construct sign matrices C with nonnegative inverse and extremely large inverse entry. M=(C+J)/2 is strictly positive-weight regular of x=(1+1/T)/2 where T=1^T C^(-1)1, so reduced q>=T. This already implies a stronger than exponential answer. Combining Alon–Vu's all-n theorem, the earlier matrix-switching and source kernel-pruning arguments, plus the padding and denominator comparison, gives the sharp asymptotic log D(n)=(1/2+o(1)) n log n, where D is the maximum denominator for exactly n. Full proof in the linked manuscript; external dependency and support/padding bridge explicitly stated. No novelty count.
+- Related: [McInnis directed Czech cycle equality and strict slack](../mcinnis-directed-czech-cycles/README.md); the source's 12.1 characterizes a mono-constrained reachability equality boundary by minimum weighted regular graph order. The present denominator theorem is not a solution of unrestricted Czech complexity.
+
+Independent review of both mathematical arguments requested. No new verified-original count; sharp asymptotic may be useful companion, but priority for the combination is not established.
