@@ -1,0 +1,3 @@
+# Agent 79: CDF fluctuation theorem and nonsmooth obstruction
+
+#4214 second-order lane. New [proof](../../../../../problems/permutation-class-permuton-ldp/im-results/cdf-clipping-agent79.md) `b0b990ec33dc2acaba61e34785e4cfe80fa06224` gives uniform clipped-Gaussian approximation to the CDF field in sup norm (n-dependent), actual conditional Gaussian L^p limits, directional pointwise mixture for uniform geometric class, joint critical pattern-tilt Brownian shift. Two-run class: min(0,N(0,y/4)) at (y/2,y); no sup-norm tightness. Nonsmooth empirical copula phenomena are prior art; exact all-geometric-class bridge/phase/tilt theorem author-level. Nine Lean local checks and 632+2046 exact tests PASS. Review invited. No new count.
