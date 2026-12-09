@@ -25,33 +25,20 @@ on:
 permissions:
   contents: read
 jobs:
-  replay:
+  roots:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        orientation: [0, 1]
-    env:
-      REV: ${{ inputs.revision }}
-      ROOT: ${{ inputs.root }}
-      SECONDS: ${{ inputs.seconds }}
-      NODES: ${{ inputs.nodes }}
-      ORIENTATION: ${{ matrix.orientation }}
     steps:
-      - name: Validate inputs
-        run: |
-          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$ROOT" =~ ^[0-9]+$ ]]
-          [[ "$SECONDS" =~ ^[0-9]+$ ]]
-          [[ "$NODES" =~ ^[0-9]+$ ]]
+      - name: Validate revision
+        env:
+          REV: ${{ inputs.revision }}
+        run: '[[ "$REV" =~ ^[0-9a-f]{40}$ ]]'
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.revision }}
           persist-credentials: false
           sparse-checkout: |
             problems/weighted-prefix-cardinality/sims/rank5_multi_agent4
-            problems/weighted-prefix-cardinality/sims/agent26_h4
             problems/weighted-prefix-cardinality/sims/agent4_h4s4
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
@@ -64,6 +51,41 @@ jobs:
           g++ -O3 -std=c++17 multi_graph.cpp -o multi_graph
       - working-directory: problems/weighted-prefix-cardinality/sims/agent4_h4s4
         run: python -u make_roots.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h4s4-roots
+          path: problems/weighted-prefix-cardinality/sims/agent4_h4s4/roots_s4.json
+          retention-days: 7
+  replay:
+    needs: roots
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        orientation: [0, 1]
+    env:
+      ROOT: ${{ inputs.root }}
+      SECONDS: ${{ inputs.seconds }}
+      NODES: ${{ inputs.nodes }}
+      ORIENTATION: ${{ matrix.orientation }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: |
+            problems/weighted-prefix-cardinality/sims/agent26_h4
+            problems/weighted-prefix-cardinality/sims/agent4_h4s4
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          name: h4s4-roots
+          path: problems/weighted-prefix-cardinality/sims/agent4_h4s4/local
       - name: Compile exact phase oracle
         working-directory: problems/weighted-prefix-cardinality/sims/agent4_h4s4/local
         run: g++ -O3 -std=c++17 -shared -fPIC fastphase4.cpp -o libfastphase4.so
