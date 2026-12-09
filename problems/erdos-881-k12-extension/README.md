@@ -1,5 +1,12 @@
 # Erdős Problem #881: the order-12 case
 
+## Current research status (2026-12-08)
+
+The order-12 extension remains **unresolved**. Agent 33 has independently audited the one-phase BEL probability argument conditionally. The ten-row coefficient-vector exception and one-/two-coordinate uniqueness are kernel-checked in `im-results/k12_bel_coefficient_obstructions_agent33.lean`. The stage-to-phase forbidden-sum bridge is kernel-checked in `im-results/k12_stage_forbiddens_agent33.lean`. The B5, collision, congruence, missed-target, and H/T_a union bounds are mathematically checked under the stated interval and cardinality hypotheses. The stage-compatible old-set invariant is `2|Old|≤ν^14`, replacing the stale `|Old|≤ν^8` draft assumption.
+
+Still required: a complete Lean proof of `BELStmt` (including admissible interval and residue bounds), integration with the nine-label planting and full stage construction, and a second independent review. No complete solution is claimed.
+
+
 **Status: active research target. No complete proof or counterexample established.**
 
 ## Exact target

@@ -7,95 +7,95 @@
 Use the notation of the order-17 construction in Guillabert--Camelo, arXiv:2612.07791, Section 4, Proposition 4.2. Replace its 15 small rows and 16 total labels by 10 small rows and 11 total labels.
 
 Let
-\[
-\nu=2^i,\qquad K=\nu^{13},\qquad E=\nu^{141}/128,
-\qquad \operatorname{lo}(i)=\nu^{141}=128E,
-\qquad \operatorname{hi}(i)=2^{141}\nu^{141}.
-\]
-Assume \(\nu\ge 2^{256}\), \(Q'\ge1024\), and the order-12 hypotheses
-\[
-o:=|\mathrm{Old}|\le \nu^8,\qquad
-g:=|G|\le3200K,\qquad
-\sigma:=\max(|H|,|T_a|)\le \nu/2^{256}.
-\]
-Assume also that the small and big admissible intervals \(J_s,J_b\) have at least \(E\) elements each, that \(|J_b|\le\operatorname{hi}(i)\), and that a fixed residue class contains at most
-\[
-c\le 2E/Q'+1\le E/256
-\]
-elements of \(J_s\).
+2|Old|≤ν^14[
+2|Old|≤ν^14nu=2^i,2|Old|≤ν^14qquad K=2|Old|≤ν^14nu^{13},2|Old|≤ν^14qquad E=2|Old|≤ν^14nu^{141}/128,
+2|Old|≤ν^14qquad 2|Old|≤ν^14operatorname{lo}(i)=2|Old|≤ν^14nu^{141}=128E,
+2|Old|≤ν^14qquad 2|Old|≤ν^14operatorname{hi}(i)=2^{141}2|Old|≤ν^14nu^{141}.
+2|Old|≤ν^14]
+Assume 2|Old|≤ν^14(2|Old|≤ν^14nu2|Old|≤ν^14ge 2^{256}2|Old|≤ν^14), 2|Old|≤ν^14(Q'2|Old|≤ν^14ge10242|Old|≤ν^14), and the order-12 hypotheses
+2|Old|≤ν^14[
+o:=|2|Old|≤ν^14mathrm{Old}|2|Old|≤ν^14le 2|Old|≤ν^14nu^8,2|Old|≤ν^14qquad
+g:=|G|2|Old|≤ν^14le3200K,2|Old|≤ν^14qquad
+2|Old|≤ν^14sigma:=2|Old|≤ν^14max(|H|,|T_a|)2|Old|≤ν^14le 2|Old|≤ν^14nu/2^{256}.
+2|Old|≤ν^14]
+Assume also that the small and big admissible intervals 2|Old|≤ν^14(J_s,J_b2|Old|≤ν^14) have at least 2|Old|≤ν^14(E2|Old|≤ν^14) elements each, that 2|Old|≤ν^14(|J_b|2|Old|≤ν^14le2|Old|≤ν^14operatorname{hi}(i)2|Old|≤ν^14), and that a fixed residue class contains at most
+2|Old|≤ν^14[
+c2|Old|≤ν^14le 2E/Q'+12|Old|≤ν^14le E/256
+2|Old|≤ν^14]
+elements of 2|Old|≤ν^14(J_s2|Old|≤ν^14).
 
 The desired one-phase conclusion is the same as the source's BEL conclusion with these substitutions:
 
-- 10 independent small rows, each containing \(K\) labels chosen from \(J_s\);
-- one big row containing \(K\) labels chosen from \(J_b\);
-- at most \(11K\) new labels;
-- all but at most \(|U|/\nu\) targets in \(U\subseteq[\operatorname{lo}(i),\operatorname{hi}(i)]\setminus H\) are sums of 11 new labels;
+- 10 independent small rows, each containing 2|Old|≤ν^14(K2|Old|≤ν^14) labels chosen from 2|Old|≤ν^14(J_s2|Old|≤ν^14);
+- one big row containing 2|Old|≤ν^14(K2|Old|≤ν^14) labels chosen from 2|Old|≤ν^14(J_b2|Old|≤ν^14);
+- at most 2|Old|≤ν^14(11K2|Old|≤ν^14) new labels;
+- all but at most 2|Old|≤ν^14(|U|/2|Old|≤ν^14nu2|Old|≤ν^14) targets in 2|Old|≤ν^14(U2|Old|≤ν^14subseteq[2|Old|≤ν^14operatorname{lo}(i),2|Old|≤ν^14operatorname{hi}(i)]2|Old|≤ν^14setminus H2|Old|≤ν^14) are sums of 11 new labels;
 - preservation of the B5 and ForbFree conditions, with the forbidden sum length changed from 16 to 11.
 
 The corresponding formal statement is isolated in `Core12_BELBase.lean`. That file defines the target statement; it does not yet prove it.
 
 ## Random experiment and collision bounds
 
-Choose all \(10K+K=11K\) labels independently and uniformly from their respective admissible intervals. For
-\(\rho\in[K]^{10}\), let \(y(\rho)\) be the sum of the ten selected small-row labels. Then
-\[
-20E<y(\rho)\le40E.
-\]
-Consequently, for every target \(u\in U\),
-\[
-88E\le u-y(\rho)<\operatorname{hi}(i).
-\]
-Thus \(u-y(\rho)\) is in the numerical range of \(J_b\); failure to be a big candidate can only come from the forbidden residue class.
+Choose all 2|Old|≤ν^14(10K+K=11K2|Old|≤ν^14) labels independently and uniformly from their respective admissible intervals. For
+2|Old|≤ν^14(2|Old|≤ν^14rho2|Old|≤ν^14in[K]^{10}2|Old|≤ν^14), let 2|Old|≤ν^14(y(2|Old|≤ν^14rho)2|Old|≤ν^14) be the sum of the ten selected small-row labels. Then
+2|Old|≤ν^14[
+20E<y(2|Old|≤ν^14rho)2|Old|≤ν^14le40E.
+2|Old|≤ν^14]
+Consequently, for every target 2|Old|≤ν^14(u2|Old|≤ν^14in U2|Old|≤ν^14),
+2|Old|≤ν^14[
+88E2|Old|≤ν^14le u-y(2|Old|≤ν^14rho)<2|Old|≤ν^14operatorname{hi}(i).
+2|Old|≤ν^14]
+Thus 2|Old|≤ν^14(u-y(2|Old|≤ν^14rho)2|Old|≤ν^14) is in the numerical range of 2|Old|≤ν^14(J_b2|Old|≤ν^14); failure to be a big candidate can only come from the forbidden residue class.
 
-Put \(N=K^{10}\). The source proof's three global bad events specialize as follows.
+Put 2|Old|≤ν^14(N=K^{10}2|Old|≤ν^14). The source proof's three global bad events specialize as follows.
 
-1. **B5 failure.** After cancellation, a nontrivial equality between two sums of at most five labels is encoded by at most ten entries from \(\mathrm{Old}\), the \(11K\) new labels, and the zero placeholder. There are at most
-   \[
+1. **B5 failure.** After cancellation, a nontrivial equality between two sums of at most five labels is encoded by at most ten entries from 2|Old|≤ν^14(2|Old|≤ν^14mathrm{Old}2|Old|≤ν^14), the 2|Old|≤ν^14(11K2|Old|≤ν^14) new labels, and the zero placeholder. There are at most
+   2|Old|≤ν^14[
    (o+11K+1)^{10}
-   \]
-   possible equations, each with probability at most \(1/E\). Hence the failure probability is at most \((o+11K+1)^{10}/E\).
+   2|Old|≤ν^14]
+   possible equations, each with probability at most 2|Old|≤ν^14(1/E2|Old|≤ν^14). Hence the failure probability is at most 2|Old|≤ν^14((o+11K+1)^{10}/E2|Old|≤ν^14).
 
-2. **Equal small sums.** Let \(C_2\) count ordered pairs \(\rho\ne\rho'\) with \(y(\rho)=y(\rho')\). Distinct selections differ in at least one independent row variable, so
-   \[
-   \mathbb E C_2\le N^2/E.
-   \]
+2. **Equal small sums.** Let 2|Old|≤ν^14(C_22|Old|≤ν^14) count ordered pairs 2|Old|≤ν^14(2|Old|≤ν^14rho2|Old|≤ν^14ne2|Old|≤ν^14rho'2|Old|≤ν^14) with 2|Old|≤ν^14(y(2|Old|≤ν^14rho)=y(2|Old|≤ν^14rho')2|Old|≤ν^14). Distinct selections differ in at least one independent row variable, so
+   2|Old|≤ν^14[
+   2|Old|≤ν^14mathbb E C_22|Old|≤ν^14le N^2/E.
+   2|Old|≤ν^14]
    Markov gives
-   \[
-   \Pr(4C_2\ge N)\le4N/E.
-   \]
+   2|Old|≤ν^14[
+   2|Old|≤ν^14Pr(4C_22|Old|≤ν^14ge N)2|Old|≤ν^14le4N/E.
+   2|Old|≤ν^14]
 
-3. **Congruent small sums.** Let \(C_3\) count ordered pairs with
-   \(y(\rho)\equiv y(\rho')\pmod{Q'}\), including diagonal pairs. For distinct selections, conditioning on all but one differing row variable gives at most \(c\) choices out of at least \(E\). Therefore
-   \[
-   \mathbb E C_3\le N+N^2c/E,
-   \qquad
-   \Pr(16C_3\ge N^2)\le16/N+16c/E.
-   \]
+3. **Congruent small sums.** Let 2|Old|≤ν^14(C_32|Old|≤ν^14) count ordered pairs with
+   2|Old|≤ν^14(y(2|Old|≤ν^14rho)2|Old|≤ν^14equiv y(2|Old|≤ν^14rho')2|Old|≤ν^14pmod{Q'}2|Old|≤ν^14), including diagonal pairs. For distinct selections, conditioning on all but one differing row variable gives at most 2|Old|≤ν^14(c2|Old|≤ν^14) choices out of at least 2|Old|≤ν^14(E2|Old|≤ν^14). Therefore
+   2|Old|≤ν^14[
+   2|Old|≤ν^14mathbb E C_32|Old|≤ν^14le N+N^2c/E,
+   2|Old|≤ν^14qquad
+   2|Old|≤ν^14Pr(16C_32|Old|≤ν^14ge N^2)2|Old|≤ν^14le16/N+16c/E.
+   2|Old|≤ν^14]
 
-On the complement of events 2 and 3, every target has at least \(N/2\) distinct candidate big labels. Indeed, all selections whose candidate fails the residue test have the same residue for \(y(\rho)\); if there were at least \(N/4\) such selections, their ordered pairs would already force \(C_3\ge N^2/16\). Event 2 makes the remaining candidate values distinct.
+On the complement of events 2 and 3, every target has at least 2|Old|≤ν^14(N/22|Old|≤ν^14) distinct candidate big labels. Indeed, all selections whose candidate fails the residue test have the same residue for 2|Old|≤ν^14(y(2|Old|≤ν^14rho)2|Old|≤ν^14); if there were at least 2|Old|≤ν^14(N/42|Old|≤ν^14) such selections, their ordered pairs would already force 2|Old|≤ν^14(C_32|Old|≤ν^14ge N^2/162|Old|≤ν^14). Event 2 makes the remaining candidate values distinct.
 
-For each target, the probability that all \(K\) independent big labels miss its candidate set is at most
-\[
-\frac{2|J_b|}{K N}=\frac{2|J_b|}{K^{11}}.
-\]
-This is at most \(1/(16\nu)\) under
-\[
-32\nu |J_b|\le K^{11}.
-\]
+For each target, the probability that all 2|Old|≤ν^14(K2|Old|≤ν^14) independent big labels miss its candidate set is at most
+2|Old|≤ν^14[
+2|Old|≤ν^14frac{2|J_b|}{K N}=2|Old|≤ν^14frac{2|J_b|}{K^{11}}.
+2|Old|≤ν^14]
+This is at most 2|Old|≤ν^14(1/(162|Old|≤ν^14nu)2|Old|≤ν^14) under
+2|Old|≤ν^14[
+322|Old|≤ν^14nu |J_b|2|Old|≤ν^14le K^{11}.
+2|Old|≤ν^14]
 
 ## Forbidden-representation events and coefficient vectors
 
 The order-12 BEL statement uses `PhaseForbFree11`: no nonempty sum of fewer than 11 old elements lands in `Ta`, and no 11-element old sum lands in `H`. This is the phase invariant, because one phase adds 11 labels. The 13-slot stage obstruction is a separate predicate.
 
-For a `P_H) code, the first equation says that the sum of all 11 row labels is a target (u\notin H). The second equation consists of one distinguished row label plus ten optional terms and equals some (h\in H). Let (c_j) be the multiplicity of row (j)'s random label in that second equation. The distinguished slot gives (sum_j c_j\ge1), while there are only 11 slots, so (sum_j c_j\le11). If the coefficient vector is constant, (c_j=c), then (11c\le11) and (c\ge1), hence (c=1). Every row label occurs exactly once, so the second sum equals the first and (h=u\), contradicting (u\notin H).
+For a `P_H) code, the first equation says that the sum of all 11 row labels is a target (u2|Old|≤ν^14notin H). The second equation consists of one distinguished row label plus ten optional terms and equals some (h2|Old|≤ν^14in H). Let (c_j) be the multiplicity of row (j)'s random label in that second equation. The distinguished slot gives (sum_j c_j2|Old|≤ν^14ge1), while there are only 11 slots, so (sum_j c_j2|Old|≤ν^14le11). If the coefficient vector is constant, (c_j=c), then (11c2|Old|≤ν^14le11) and (c2|Old|≤ν^14ge1), hence (c=1). Every row label occurs exactly once, so the second sum equals the first and (h=u2|Old|≤ν^14), contradicting (u2|Old|≤ν^14notin H).
 
-For a \\(P_{T_a}\\) configuration, at least one of the ten optional slots is absent. Thus at most ten row-label occurrences appear in the second equation. The distinguished slot still gives at least one, so a constant coefficient vector on all eleven rows is impossible.
+For a 2|Old|≤ν^142|Old|≤ν^14(P_{T_a}2|Old|≤ν^142|Old|≤ν^14) configuration, at least one of the ten optional slots is absent. Thus at most ten row-label occurrences appear in the second equation. The distinguished slot still gives at least one, so a constant coefficient vector on all eleven rows is impossible.
 
-In every remaining case the coefficient vector is nonconstant. Choose rows (j\ne k) with (c_j\ne c_k). The coefficient matrix of the two equations on their independent labels is
-\[
-\begin{pmatrix}1&1\\c_j&c_k\end{pmatrix},
-\]
-whose determinant (c_k-c_j\) is nonzero. After conditioning on all other labels, at most one pair of values solves the two equations, giving probability at most (1/E^2).
+In every remaining case the coefficient vector is nonconstant. Choose rows (j2|Old|≤ν^14ne k) with (c_j2|Old|≤ν^14ne c_k). The coefficient matrix of the two equations on their independent labels is
+2|Old|≤ν^14[
+2|Old|≤ν^14begin{pmatrix}1&12|Old|≤ν^142|Old|≤ν^14c_j&c_k2|Old|≤ν^14end{pmatrix},
+2|Old|≤ν^14]
+whose determinant (c_k-c_j2|Old|≤ν^14) is nonzero. After conditioning on all other labels, at most one pair of values solves the two equations, giving probability at most (1/E^2).
 
 The input `PhaseForbFree11` excludes violations using only old elements; the `P_H` and `P_{T_a}` events handle violations that use at least one newly chosen label. The constant-vector case is excluded by the target condition for `P_H` and by the missing slot for `P_{T_a}`, not by treating an 11-sum as a 13-sum.
 
@@ -103,76 +103,76 @@ The input `PhaseForbFree11` excludes violations using only old elements; the `P_
 
 The generic implication from `StageForbFree13` to `PhaseForbFree11` is false, as the finite counterexample above demonstrates. The actual stage has additional range information.
 
-Let \\(O\\subseteq[0,v]\\), \\(Q\\ge1\\), \\(L>v\\), and \\(n_b=64QL+b\\) with \\(b\\ge0\\). Define \\(H\\) from pair completions
-\\[
-Qh+c_1+c_2=n_b,\\qquad c_1,c_2\\in O,
-\\]
-and define \\(T_a\\) from padded thirteen-old-term completions
-\\[
-Qt+t_0=n_b,\\qquad t_0\\in13O.
-\\]
-Then \\(h>11L\\) for every \\(h\\in H\\): otherwise \\(64QL+b=Qh+c_1+c_2\\le11QL+2v\\), forcing \\(53QL\\le2v\\), contrary to \\(QL\\ge L>v\\). Similarly every \\(t\\in T_a\\) satisfies \\(t>10L\\), since \\(t_0\\le13v\\) and \\(t\\le10L\\) would force \\(54QL\\le13v\\). Thus, if the first-run quotient block \\(G=X_1\\subseteq[0,L]\\), every sum of fewer than 11 elements of \\(G\\) is at most \\(10L\\) and every 11-sum is at most \\(11L\\); neither can hit \\(T_a\\) or \\(H\\). This establishes the required phase input invariant from the actual residue-trap shape, not from the generic 13-slot predicate. The proof is kernel-checked in the list-as-multiset model in `erdos881_k12_phase_invariant.lean`.
+Let 2|Old|≤ν^142|Old|≤ν^14(O2|Old|≤ν^142|Old|≤ν^14subseteq[0,v]2|Old|≤ν^142|Old|≤ν^14), 2|Old|≤ν^142|Old|≤ν^14(Q2|Old|≤ν^142|Old|≤ν^14ge12|Old|≤ν^142|Old|≤ν^14), 2|Old|≤ν^142|Old|≤ν^14(L>v2|Old|≤ν^142|Old|≤ν^14), and 2|Old|≤ν^142|Old|≤ν^14(n_b=64QL+b2|Old|≤ν^142|Old|≤ν^14) with 2|Old|≤ν^142|Old|≤ν^14(b2|Old|≤ν^142|Old|≤ν^14ge02|Old|≤ν^142|Old|≤ν^14). Define 2|Old|≤ν^142|Old|≤ν^14(H2|Old|≤ν^142|Old|≤ν^14) from pair completions
+2|Old|≤ν^142|Old|≤ν^14[
+Qh+c_1+c_2=n_b,2|Old|≤ν^142|Old|≤ν^14qquad c_1,c_22|Old|≤ν^142|Old|≤ν^14in O,
+2|Old|≤ν^142|Old|≤ν^14]
+and define 2|Old|≤ν^142|Old|≤ν^14(T_a2|Old|≤ν^142|Old|≤ν^14) from padded thirteen-old-term completions
+2|Old|≤ν^142|Old|≤ν^14[
+Qt+t_0=n_b,2|Old|≤ν^142|Old|≤ν^14qquad t_02|Old|≤ν^142|Old|≤ν^14in13O.
+2|Old|≤ν^142|Old|≤ν^14]
+Then 2|Old|≤ν^142|Old|≤ν^14(h>11L2|Old|≤ν^142|Old|≤ν^14) for every 2|Old|≤ν^142|Old|≤ν^14(h2|Old|≤ν^142|Old|≤ν^14in H2|Old|≤ν^142|Old|≤ν^14): otherwise 2|Old|≤ν^142|Old|≤ν^14(64QL+b=Qh+c_1+c_22|Old|≤ν^142|Old|≤ν^14le11QL+2v2|Old|≤ν^142|Old|≤ν^14), forcing 2|Old|≤ν^142|Old|≤ν^14(53QL2|Old|≤ν^142|Old|≤ν^14le2v2|Old|≤ν^142|Old|≤ν^14), contrary to 2|Old|≤ν^142|Old|≤ν^14(QL2|Old|≤ν^142|Old|≤ν^14ge L>v2|Old|≤ν^142|Old|≤ν^14). Similarly every 2|Old|≤ν^142|Old|≤ν^14(t2|Old|≤ν^142|Old|≤ν^14in T_a2|Old|≤ν^142|Old|≤ν^14) satisfies 2|Old|≤ν^142|Old|≤ν^14(t>10L2|Old|≤ν^142|Old|≤ν^14), since 2|Old|≤ν^142|Old|≤ν^14(t_02|Old|≤ν^142|Old|≤ν^14le13v2|Old|≤ν^142|Old|≤ν^14) and 2|Old|≤ν^142|Old|≤ν^14(t2|Old|≤ν^142|Old|≤ν^14le10L2|Old|≤ν^142|Old|≤ν^14) would force 2|Old|≤ν^142|Old|≤ν^14(54QL2|Old|≤ν^142|Old|≤ν^14le13v2|Old|≤ν^142|Old|≤ν^14). Thus, if the first-run quotient block 2|Old|≤ν^142|Old|≤ν^14(G=X_12|Old|≤ν^142|Old|≤ν^14subseteq[0,L]2|Old|≤ν^142|Old|≤ν^14), every sum of fewer than 11 elements of 2|Old|≤ν^142|Old|≤ν^14(G2|Old|≤ν^142|Old|≤ν^14) is at most 2|Old|≤ν^142|Old|≤ν^14(10L2|Old|≤ν^142|Old|≤ν^14) and every 11-sum is at most 2|Old|≤ν^142|Old|≤ν^14(11L2|Old|≤ν^142|Old|≤ν^14); neither can hit 2|Old|≤ν^142|Old|≤ν^14(T_a2|Old|≤ν^142|Old|≤ν^14) or 2|Old|≤ν^142|Old|≤ν^14(H2|Old|≤ν^142|Old|≤ν^14). This establishes the required phase input invariant from the actual residue-trap shape, not from the generic 13-slot predicate. The proof is kernel-checked in the list-as-multiset model in `erdos881_k12_phase_invariant.lean`.
 
-The old-set size bound also has to survive all 142 phases. At phase level \\(m+1\\), put \\(\\nu=2^{m+1}\\) and \\(K=\\nu^{13}=8192^{m+1}\\). The first run has \\(|X_1|\\le1600\\cdot8192^m\\), so \\(8192|X_1|\\le1600K\\). The stage state bound \\(4|O|\\le256^{i_a}\\) with \\(i_a\\le m\\) gives \\(|O|\\le\\nu^8\\). The Lean-checked estimate therefore gives \\(|O|+|X_1|\\le K\\). The phase input invariant is the half-budget \\(2|\\mathrm{Old}|\\le\\nu^{14}\\): after 142 phases, at most \\(1562K\\) labels are added, and \\(2(K+1562K)=3126K\\le\\nu K=\\nu^{14}\\) for \\(\\nu\\ge3126\\). This same budget implies the B5 estimate because \\(2(11K+1)\\le\\nu^{14}\\), hence \\(o+11K+1\\le\\nu^{14}\\) and \\(8\\nu^{140}\\le\\nu^{141}/128\\) for the stated \\(\\nu\\).
+The old-set size bound also has to survive all 142 phases. At phase level 2|Old|≤ν^142|Old|≤ν^14(m+12|Old|≤ν^142|Old|≤ν^14), put 2|Old|≤ν^142|Old|≤ν^14(2|Old|≤ν^142|Old|≤ν^14nu=2^{m+1}2|Old|≤ν^142|Old|≤ν^14) and 2|Old|≤ν^142|Old|≤ν^14(K=2|Old|≤ν^142|Old|≤ν^14nu^{13}=8192^{m+1}2|Old|≤ν^142|Old|≤ν^14). The first run has 2|Old|≤ν^142|Old|≤ν^14(|X_1|2|Old|≤ν^142|Old|≤ν^14le16002|Old|≤ν^142|Old|≤ν^14cdot8192^m2|Old|≤ν^142|Old|≤ν^14), so 2|Old|≤ν^142|Old|≤ν^14(8192|X_1|2|Old|≤ν^142|Old|≤ν^14le1600K2|Old|≤ν^142|Old|≤ν^14). The stage state bound 2|Old|≤ν^142|Old|≤ν^14(4|O|2|Old|≤ν^142|Old|≤ν^14le256^{i_a}2|Old|≤ν^142|Old|≤ν^14) with 2|Old|≤ν^142|Old|≤ν^14(i_a2|Old|≤ν^142|Old|≤ν^14le m2|Old|≤ν^142|Old|≤ν^14) gives 2|Old|≤ν^142|Old|≤ν^14(|O|2|Old|≤ν^142|Old|≤ν^14le2|Old|≤ν^142|Old|≤ν^14nu^82|Old|≤ν^142|Old|≤ν^14). The Lean-checked estimate therefore gives 2|Old|≤ν^142|Old|≤ν^14(|O|+|X_1|2|Old|≤ν^142|Old|≤ν^14le K2|Old|≤ν^142|Old|≤ν^14). The phase input invariant is the half-budget 2|Old|≤ν^142|Old|≤ν^14(2|2|Old|≤ν^142|Old|≤ν^14mathrm{Old}|2|Old|≤ν^142|Old|≤ν^14le2|Old|≤ν^142|Old|≤ν^14nu^{14}2|Old|≤ν^142|Old|≤ν^14): after 142 phases, at most 2|Old|≤ν^142|Old|≤ν^14(1562K2|Old|≤ν^142|Old|≤ν^14) labels are added, and 2|Old|≤ν^142|Old|≤ν^14(2(K+1562K)=3126K2|Old|≤ν^142|Old|≤ν^14le2|Old|≤ν^142|Old|≤ν^14nu K=2|Old|≤ν^142|Old|≤ν^14nu^{14}2|Old|≤ν^142|Old|≤ν^14) for 2|Old|≤ν^142|Old|≤ν^14(2|Old|≤ν^142|Old|≤ν^14nu2|Old|≤ν^142|Old|≤ν^14ge31262|Old|≤ν^142|Old|≤ν^14). This same budget implies the B5 estimate because 2|Old|≤ν^142|Old|≤ν^14(2(11K+1)2|Old|≤ν^142|Old|≤ν^14le2|Old|≤ν^142|Old|≤ν^14nu^{14}2|Old|≤ν^142|Old|≤ν^14), hence 2|Old|≤ν^142|Old|≤ν^14(o+11K+12|Old|≤ν^142|Old|≤ν^14le2|Old|≤ν^142|Old|≤ν^14nu^{14}2|Old|≤ν^142|Old|≤ν^14) and 2|Old|≤ν^142|Old|≤ν^14(82|Old|≤ν^142|Old|≤ν^14nu^{140}2|Old|≤ν^142|Old|≤ν^14le2|Old|≤ν^142|Old|≤ν^14nu^{141}/1282|Old|≤ν^142|Old|≤ν^14) for the stated 2|Old|≤ν^142|Old|≤ν^14(2|Old|≤ν^142|Old|≤ν^14nu2|Old|≤ν^142|Old|≤ν^14).
 
 ## Checking the six numerical hypotheses
 
 The six hypotheses needed by the source's abstract BEL lemma become
-\[
-\begin{aligned}
-&8(o+11K+1)^{10}\le E, &&\text{(B5)}\\
-&32K^{10}\le E, &&\text{(equal small sums)}\\
-&128(K^{10}E+K^{20}c)\le K^{20}E, &&\text{(congruences)}\\
-&32\nu|J_b|\le K^{11}, &&\text{(missed big label)}\\
-&32\nu K^{11}\cdot11(g+11K+1)^{10}|H|\le E^2, &&(P_H)\\
-&32\nu K^{11}\cdot11(g+11K+1)^{10}|T_a|\le E^2. &&(P_{T_a})
-\end{aligned}
-\]
+2|Old|≤ν^14[
+2|Old|≤ν^14begin{aligned}
+&8(o+11K+1)^{10}2|Old|≤ν^14le E, &&2|Old|≤ν^14text{(B5)}2|Old|≤ν^142|Old|≤ν^14
+&32K^{10}2|Old|≤ν^14le E, &&2|Old|≤ν^14text{(equal small sums)}2|Old|≤ν^142|Old|≤ν^14
+&128(K^{10}E+K^{20}c)2|Old|≤ν^14le K^{20}E, &&2|Old|≤ν^14text{(congruences)}2|Old|≤ν^142|Old|≤ν^14
+&322|Old|≤ν^14nu|J_b|2|Old|≤ν^14le K^{11}, &&2|Old|≤ν^14text{(missed big label)}2|Old|≤ν^142|Old|≤ν^14
+&322|Old|≤ν^14nu K^{11}2|Old|≤ν^14cdot11(g+11K+1)^{10}|H|2|Old|≤ν^14le E^2, &&(P_H)2|Old|≤ν^142|Old|≤ν^14
+&322|Old|≤ν^14nu K^{11}2|Old|≤ν^14cdot11(g+11K+1)^{10}|T_a|2|Old|≤ν^14le E^2. &&(P_{T_a})
+2|Old|≤ν^14end{aligned}
+2|Old|≤ν^14]
 
 All six hold with substantial slack:
 
-- Since \(o\le\nu^8\le K\), we have \(o+11K+1\le13K\). The first inequality follows from
-  \(1024\cdot13^{10}\le\nu^{11}\).
-- The second follows from \(4096\le\nu^{11}\).
-- For the third, \(K^{10}\ge512\) and \(c\le E/256\), so
-  \[
-  128(1/K^{10}+c/E)\le128(1/512+1/256)=3/4<1.
-  \]
-- Since \(|J_b|\le2^{141}\nu^{141}\), the fourth follows from
-  \(2^{146}\le\nu\).
-- Since \(g\le3200K\), we have \(g+11K+1\le4096K\). Using
-  \(\sigma\le\nu/2^{256}\), the left side of either final inequality is at most
-  \[
-  \frac{32\cdot11\cdot4096^{10}}{2^{256}}\,\nu^{275}.
-  \]
-  The right side is \(E^2=\nu^{282}/16384\). The comparison reduces to
-  \(11\cdot2^{-117}\le\nu^7\), which is immediate.
+- Since 2|Old|≤ν^14(o2|Old|≤ν^14le2|Old|≤ν^14nu^82|Old|≤ν^14le K2|Old|≤ν^14), we have 2|Old|≤ν^14(o+11K+12|Old|≤ν^14le13K2|Old|≤ν^14). The first inequality follows from
+  2|Old|≤ν^14(10242|Old|≤ν^14cdot13^{10}2|Old|≤ν^14le2|Old|≤ν^14nu^{11}2|Old|≤ν^14).
+- The second follows from 2|Old|≤ν^14(40962|Old|≤ν^14le2|Old|≤ν^14nu^{11}2|Old|≤ν^14).
+- For the third, 2|Old|≤ν^14(K^{10}2|Old|≤ν^14ge5122|Old|≤ν^14) and 2|Old|≤ν^14(c2|Old|≤ν^14le E/2562|Old|≤ν^14), so
+  2|Old|≤ν^14[
+  128(1/K^{10}+c/E)2|Old|≤ν^14le128(1/512+1/256)=3/4<1.
+  2|Old|≤ν^14]
+- Since 2|Old|≤ν^14(|J_b|2|Old|≤ν^14le2^{141}2|Old|≤ν^14nu^{141}2|Old|≤ν^14), the fourth follows from
+  2|Old|≤ν^14(2^{146}2|Old|≤ν^14le2|Old|≤ν^14nu2|Old|≤ν^14).
+- Since 2|Old|≤ν^14(g2|Old|≤ν^14le3200K2|Old|≤ν^14), we have 2|Old|≤ν^14(g+11K+12|Old|≤ν^14le4096K2|Old|≤ν^14). Using
+  2|Old|≤ν^14(2|Old|≤ν^14sigma2|Old|≤ν^14le2|Old|≤ν^14nu/2^{256}2|Old|≤ν^14), the left side of either final inequality is at most
+  2|Old|≤ν^14[
+  2|Old|≤ν^14frac{322|Old|≤ν^14cdot112|Old|≤ν^14cdot4096^{10}}{2^{256}}2|Old|≤ν^14,2|Old|≤ν^14nu^{275}.
+  2|Old|≤ν^14]
+  The right side is 2|Old|≤ν^14(E^2=2|Old|≤ν^14nu^{282}/163842|Old|≤ν^14). The comparison reduces to
+  2|Old|≤ν^14(112|Old|≤ν^14cdot2^{-117}2|Old|≤ν^14le2|Old|≤ν^14nu^72|Old|≤ν^14), which is immediate.
 
 These are precisely the exponent constraints
-\[
-\theta\ge\beta+1,\quad
-\gamma\ge10\theta+1,\quad
-11\beta\ge\gamma+2,\quad
-2\gamma\ge21\beta+2,
-\]
-together with the weaker \(\gamma\ge10\beta+2\), at
-\((\beta,\theta,\gamma)=(13,14,141)\). The tuple is minimal: the first two inequalities and the third force
-\(11\beta\ge10\beta+13\), hence \(\beta\ge13\), then \(\theta\ge14\) and \(\gamma\ge141\). The exact feasibility result is separately kernel-checked in `erdos881_k12_exponent_certificate.lean`.
+2|Old|≤ν^14[
+2|Old|≤ν^14theta2|Old|≤ν^14ge2|Old|≤ν^14beta+1,2|Old|≤ν^14quad
+2|Old|≤ν^14gamma2|Old|≤ν^14ge102|Old|≤ν^14theta+1,2|Old|≤ν^14quad
+112|Old|≤ν^14beta2|Old|≤ν^14ge2|Old|≤ν^14gamma+2,2|Old|≤ν^14quad
+22|Old|≤ν^14gamma2|Old|≤ν^14ge212|Old|≤ν^14beta+2,
+2|Old|≤ν^14]
+together with the weaker 2|Old|≤ν^14(2|Old|≤ν^14gamma2|Old|≤ν^14ge102|Old|≤ν^14beta+22|Old|≤ν^14), at
+2|Old|≤ν^14((2|Old|≤ν^14beta,2|Old|≤ν^14theta,2|Old|≤ν^14gamma)=(13,14,141)2|Old|≤ν^14). The tuple is minimal: the first two inequalities and the third force
+2|Old|≤ν^14(112|Old|≤ν^14beta2|Old|≤ν^14ge102|Old|≤ν^14beta+132|Old|≤ν^14), hence 2|Old|≤ν^14(2|Old|≤ν^14beta2|Old|≤ν^14ge132|Old|≤ν^14), then 2|Old|≤ν^14(2|Old|≤ν^14theta2|Old|≤ν^14ge142|Old|≤ν^14) and 2|Old|≤ν^14(2|Old|≤ν^14gamma2|Old|≤ν^14ge1412|Old|≤ν^14). The exact feasibility result is separately kernel-checked in `erdos881_k12_exponent_certificate.lean`.
 
 The union of the three global bad events and the target-failure event has probability at most
-\(1/8+1/8+1/8+1/8=1/2<1\). A successful labelling therefore exists. Its image set \(V\) has at most \(11K\) elements, preserves B5 and ForbFree, and represents every target outside a set of size at most \(|U|/\nu\) as a sum of 11 labels.
+2|Old|≤ν^14(1/8+1/8+1/8+1/8=1/2<12|Old|≤ν^14). A successful labelling therefore exists. Its image set 2|Old|≤ν^14(V2|Old|≤ν^14) has at most 2|Old|≤ν^14(11K2|Old|≤ν^14) elements, preserves B5 and ForbFree, and represents every target outside a set of size at most 2|Old|≤ν^14(|U|/2|Old|≤ν^14nu2|Old|≤ν^14) as a sum of 11 labels.
 
 ## One-level consequence
 
-For \(i\ge256\), \(\nu\ge2^{256}>2^{141}\), so
-\[
-\operatorname{hi}(i)=2^{141}\nu^{141}<\nu^{142}.
-\]
-The level therefore contains fewer than \(\nu^{142}\) targets. Applying the one-phase lemma 142 times shrinks the residual target set by a factor \(\nu\) each time, so no target remains. The total number of labels added in one level is at most
-\[
-142\cdot11K=1562K.
-\]
-A subsequent stage may safely use the coarser budget \(3200K\), since \(2\cdot1562=3124<3200\).
+For 2|Old|≤ν^14(i2|Old|≤ν^14ge2562|Old|≤ν^14), 2|Old|≤ν^14(2|Old|≤ν^14nu2|Old|≤ν^14ge2^{256}>2^{141}2|Old|≤ν^14), so
+2|Old|≤ν^14[
+2|Old|≤ν^14operatorname{hi}(i)=2^{141}2|Old|≤ν^14nu^{141}<2|Old|≤ν^14nu^{142}.
+2|Old|≤ν^14]
+The level therefore contains fewer than 2|Old|≤ν^14(2|Old|≤ν^14nu^{142}2|Old|≤ν^14) targets. Applying the one-phase lemma 142 times shrinks the residual target set by a factor 2|Old|≤ν^14(2|Old|≤ν^14nu2|Old|≤ν^14) each time, so no target remains. The total number of labels added in one level is at most
+2|Old|≤ν^14[
+1422|Old|≤ν^14cdot11K=1562K.
+2|Old|≤ν^14]
+A subsequent stage may safely use the coarser budget 2|Old|≤ν^14(3200K2|Old|≤ν^14), since 2|Old|≤ν^14(22|Old|≤ν^14cdot1562=3124<32002|Old|≤ν^14).
 
 ## What remains before this is a theorem for Erdős #881
 
