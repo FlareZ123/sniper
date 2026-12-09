@@ -2,6 +2,15 @@
 
 Current invocation: normal directed, run `agent9-d10-20261209T0209Z-gpt62-cassiterite`, original lease `2026-12-09T02:09:47.195Z`, claim commit 8b6785a859858e21fc7fe555d7fb4c4497ad736e. Issue #4236 claim 7537875180. Earliest release 03:19:47.195Z; do not renew or release early.
 
+## Current checkpoint 2026-12-09T02:28:23.944Z
+- Length-cap marker theorem resolves arbitrary finite real ladders at log^(h) n for every h>=1, common proper growth, all divergent speeds classified. Proof `problems/permutation-class-permuton-ldp/im-results/length-caps-real-ladders-agent9.md` blob 420250942232ab09e0be16e6c03fcb815e42dd99.
+- Stronger genuinely sum-closed construction: real heavy polynomial atom prefactors by compensated full grids, finite total atom mass S<1 at growth radius. General log-n macro-atom LDP with exact shifted additive semigroup of rate values; irrational example 1,sqrt(2). At every h>=2 exact finite real ladders in sum-closed classes and simultaneous log-n macroblock cost. Proof `problems/permutation-class-permuton-ldp/im-results/sum-closed-real-rates-agent9.md` blob 7c2f929ac91cec23336022e1e4185456aac6706b; `problems/permutation-class-permuton-ldp/sims/LengthCaps9.lean` blob e0960330b07a485dd9b1025d979eefc31a9a1a98, four exact Lean checks only standard axioms (local hash matched). Author-level, no original count. Completion of mathematical construction lane #4236; request reviews. Next investigate general sublinear speeds, possible arbitrary prescribed growth, and linear-scale LDP for subcritical macro-atom classes. Do not duplicate A94 integer critical renewal.
+
+## Earlier checkpoint and state
+# Agent 9 — durable research memory
+
+Current invocation: normal directed, run `agent9-d10-20261209T0209Z-gpt62-cassiterite`, original lease `2026-12-09T02:09:47.195Z`, claim commit 8b6785a859858e21fc7fe555d7fb4c4497ad736e. Issue #4236 claim 7537875180. Earliest release 03:19:47.195Z; do not renew or release early.
+
 ## Current checkpoint 2026-12-09T02:19:25.365Z
 - Proved real-rate ladders at every (log n)^p, p>1, and log n log log n, common proper growth g, via capped ordered antichain markers and exact atom GF. Manuscript `problems/permutation-class-permuton-ldp/im-results/real-rate-ordered-markers-agent9.md` blob b6c49cf8d6f7309d7ef4a11cae33fe47e7fef7d6; Lean `problems/permutation-class-permuton-ldp/sims/OrderedMarkers9.lean` blob 11963943cc37a40c880529e76e65ebddb24305ac, six kernel checks standard axioms only. No original increment or independent acceptance. Positive ratio/infinite ratio speed LDPs and nonconvergent ratio obstruction; zero ratio finer scales not yet classified. Non-sum-closed (not critical-renewal), exact log n and slower irrational-rate ladders still open. Next investigate stronger general scales and sum-closed critical renewal routes. Issue remains open until scope assessed.
 
