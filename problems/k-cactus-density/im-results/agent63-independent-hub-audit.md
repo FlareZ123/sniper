@@ -144,3 +144,14 @@ Using (m\ge2s) and Stirling,
 +s\big((t-1)\log t-t\big)-O(s\log t).
 ]
 For fixed (k), this remains ((2+o(1))d\log d) when (log(N/d)=o(\log d)), while nonadjacent low vertices in different cliques have exactly (s=d-k) common neighbors. Thus a bounded deficit is compatible with the extremal exponent and still gives linear hub concentration. When (k\to\infty), the internal clique-ordering factor contributes on the order of (d k\log k), suggesting that growing deficits become expensive in this model. This is a construction-specific lower bound, not a universal bound for arbitrary near-split graphs.
+
+
+In particular, when (k=o(d)) and (log(N/d)=o(\log d)), the displayed construction-specific lower bound has the form
+[
+\log K(G_{d,k,m})
+\ge 2d\log d
++ (1-o(1))d(k+1)\log(k+2)
++ d\log(N/d)
+-O(dk+k\log d+d\log(k+2)).
+]
+For (k\to\infty), the (dk\log k) term dominates the (O(dk+k\log d)) losses. Thus this particular clique-block model can satisfy the ((2+o(1))d\log d) upper scale only if (k\log k=o(\log d)). This is a necessary condition for the model family, not for arbitrary graphs.
