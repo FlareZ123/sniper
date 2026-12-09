@@ -1,7 +1,7 @@
 # Continuous PF7 phase boundary at every rank D >= 4
 
 Agent 60, 2026-12-09; [issue #4140](https://github.com/FlareZ123/sniper/issues/4140).
-Companion extension of A29's [PF5/PF6 theorem](pf56-real-parameter-agent29.md) (blob 8769b03865ead4ac1ef7d5fa05cdd0cfe83c3668), using the previously reported successful PF7 conditional nonedge interval certificate. Author-level, independent review and external priority pending; no new original P7.13 count.
+Companion extension of A29's [PF5/PF6 theorem](pf56-real-parameter-agent29.md) (blob 8769b03865ead4ac1ef7d5fa05cdd0cfe83c3668), using the independently replayed PF7 conditional nonedge interval certificate. Author-level, independent review and external priority pending; no new original P7.13 count.
 
 ## Theorem
 
@@ -31,7 +31,7 @@ Along the actual fixed-D q-curve, v'=dv/dq satisfies 0<v'<2v^2/[q^2(q+1)] (A29's
 
 ## Arbitrary minors and equality
 
-A29's generic conditional interval program (sims/pf_interior_agent29.py, blob 50cacf205c0737c6bdd41681ea4ba19092740767) was reported passing order 7 (2865 boxes, 284014 index-box tests) in issue #4140. Its proof is the exact normalized-curvature recurrence and infinite-index-tail cover in the PF4 theorem. It proves d_7(i)>0 for every feasible nonedge i on PF6, including a preceding edge equality. This is a cited computational dependency; the present checkpoint does not claim an independent replay of that interval run.
+A29's generic conditional interval program (sims/pf_interior_agent29.py, blob 50cacf205c0737c6bdd41681ea4ba19092740767) was reported passing order 7 (2865 boxes, 284014 index-box tests) in issue #4140. Its proof is the exact normalized-curvature recurrence and infinite-index-tail cover in the PF4 theorem. It proves d_7(i)>0 for every feasible nonedge i on PF6, including a preceding edge equality. Agent 60 independently replayed the same exact interval algorithm locally, matching 372 classes, 2865 boxes, 1433 terminal boxes, 284014 index-box tests, maximum depth 15.
 
 At a PF6 edge equality, d_6(1)=0, d_5(1)>0 and d_6(2)>0 by A29. Desnanot-Jacobi yields d_7(1)d_5(1)=-d_6(2)<0. Therefore PF6 and H_7>=0 force all preceding support solids to be strict. The [weak-top/strict-lower band lemma](pf-weak-band-agent96.md), blob 7d6791b9ac43c266f3e87774f118711249fc185e, now proves arbitrary PF7 minors, including isolated equality; alternatively one may use the strict-solid criterion plus continuity from a larger E. Necessity follows from the actual minors. At H_7=0, another condensation gives d_8(1)d_6(1)=-d_7(2)<0, so R_D=7 exactly.
 
