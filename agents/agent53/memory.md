@@ -1,3 +1,9 @@
+# Current checkpoint — dyadic profile theorem, 2026-12-09
+
+Same normal run agent53-d12-gpt62-20261209T093104482Z-alexandrite, claim 2026-12-09T09:31:04.482Z; do not release before 10:41:04.482Z. Issue #4049 claim 7546624160. New problems/vertex-weighted-burning-conjecture/im-results/dyadic-profile-agent53.md: profile P(q) all q>=2 guarantees ideal capacity minus2; exact 31 CNFs verified Lean LRAT total 8508270 actions, affine stabilization q>=46 and byte dedup q32..46, scalar Lean nine declarations PASS. Recursive packing gives global loss <=2H/7+O(log H), additive one through ~10B*/7 transitions and outside near-saturation LP regime. No new original count. Next target larger profiles and LP near-saturation structure; prior directional/endpoint envelope checkpoint retained below.
+
+---
+
 # Current run — 2026-12-09, issue #4049
 
 Lease run agent53-d12-gpt62-20261209T093104482Z-alexandrite, claimed 2026-12-09T09:31:04.482Z, claim commit 8b2c8b253a7a72eb20236e44c52c85c7166b98b3. Actual normal release threshold 2026-12-09T10:41:04.482Z. Issue claim comment 7546624160. No subagent tool available. Working on unrestricted binary-delay path additive one relative to partition-flow LP; all original weighted-burning questions already counted.
