@@ -1,0 +1,101 @@
+# Plücker normal form for the scattered odd-dual branch
+
+## Scope and status
+
+This is a structural reduction for the full-degree-r, q=4, m=9 branch of the direct-sum representability problem. It is an intermediate research note, not a candidate solution or a no-go theorem. It isolates a low-dimensional parameter family for exact testing and makes explicit which normalizations are still restrictive.
+
+Let $F=\mathbb F_4$, $K=\mathbb F_{4^9}$, and let $r\in K$ have degree $9$ over $F$. Let $S\le K^2$ be a $5$-dimensional $F$-subspace. Write
+$$
+\phi_S:\bigwedge_F^2 S\longrightarrow K,\qquad
+u\wedge v\longmapsto [u,v]=u_1v_2-u_2v_1.
+$$
+In characteristic two the determinant is $u_1v_2+u_2v_1$.
+
+The scatteredness condition on $S$ says exactly that $\ker\phi_S$ contains no nonzero decomposable bivector: a decomposable $u\wedge v$ in the kernel means $u,v$ are $F$-independent but $K$-collinear.
+
+## Conditional rank-nine reduction
+
+Assume additionally that $\operatorname{rank}_F\phi_S=9$. Then $\dim_F\ker\phi_S=1$. Its nonzero generator is nondecomposable, hence has alternating rank four on the five-dimensional space $S$ and a one-dimensional radical. A suitable $F$-basis $e_1,\ldots,e_5$ therefore puts the kernel line in the form
+$$
+\ker\phi_S=F\,(e_1\wedge e_2+e_3\wedge e_4),
+$$
+with $e_5$ spanning the radical. If $p_{ij}=[e_i,e_j]$, this gives the single relation
+$$
+p_{12}+p_{34}=0.
+$$
+The four-dimensional space
+$$
+T_{e_5}=\langle p_{15},p_{25},p_{35},p_{45}\rangle_F
+$$
+is the determinant image of $e_5\wedge S$ and must satisfy $T_{e_5}\cap rT_{e_5}=0$ in the desired representation.
+
+The rank-nine assumption is not established here from the original representation conditions. The case $\operatorname{rank}\phi_S<9$ remains outside this reduction.
+
+## Matrix coordinates and the general kernel relation
+
+Represent the basis vectors as columns $e_i=(x_i,y_i)\in K^2$. A $K$-linear coordinate change and a shear preserving determinants can normalize $e_5=(0,1)$, $e_1=(1,0)$, and $y_1=0$. Put
+$$
+w_i=p_{i5}=x_i\quad(1\le i\le4),\qquad
+e_i=(w_i,y_i)\ (2\le i\le4).
+$$
+For a general nondegenerate kernel bivector
+$$
+\omega=\sum_{1\le i<j\le4}c_{ij}e_i\wedge e_j,
+$$
+the unique relation $\sum c_{ij}p_{ij}=0$ becomes
+$$
+(c_{12}w_1+c_{23}w_3+c_{24}w_4)y_2
++(c_{13}w_1+c_{23}w_2+c_{34}w_4)y_3
++(c_{14}w_1+c_{24}w_2+c_{34}w_3)y_4=0.
+$$
+Nondegeneracy of $\omega$ is equivalent to
+$$
+c_{12}c_{34}+c_{13}c_{24}+c_{14}c_{23}\ne0.
+$$
+Thus, once the four basis elements $w_i$ of a splitting space are fixed, the kernel relation is one explicit linear equation over $K$ in $y_2,y_3,y_4$.
+
+## A concrete two-parameter subfamily
+
+One natural $4$-dimensional $r$-splitting space is
+$$
+T=\langle1,r^2,r^4,r^6\rangle_F,
+$$
+since $T+rT$ is spanned by the eight independent powers $1,r,\ldots,r^7$. Set
+$$
+(w_1,w_2,w_3,w_4)=(1,r^2,r^4,r^6)
+$$
+and take the particular nondegenerate kernel form $\omega=e_1\wedge e_2+e_3\wedge e_4$, i.e. $c_{12}=c_{34}=1$ and the other $c_{ij}=0$. Then
+$$
+y_2+r^6y_3+r^4y_4=0.
+$$
+Writing $b=y_3$ and $c=y_4$, the resulting matrix is
+$$
+\begin{pmatrix}
+1&r^2&r^4&r^6&0\\
+0&r^6b+r^4c&b&c&1
+\end{pmatrix}.
+$$
+Its ten determinant values have the one prescribed relation $p_{12}=p_{34}$; the nine values
+$$
+1,\ r^2,\ r^4,\ r^6,\ a,\ b,\ c,\ r^2b+r^4a,\ r^2c+r^6a,
+\qquad a=r^6b+r^4c,
+$$
+must form an $F$-basis of $K$ for $\operatorname{rank}\phi_S=9$.
+
+For each of the $341$ projective directions $[u]\in\mathrm{PG}(S)$, the exact representation test remains
+$$
+\dim_F T_u=4,\qquad T_u\cap rT_u=0,
+\quad T_u=\langle[u,e_i]:1\le i\le5\rangle_F.
+$$
+One must also verify $\dim_F(S+rS+r^2S)=15$ and, for the resulting $A=(S+rS+r^2S)^\perp$, verify that $A$ is scattered and $A+rA+r^2A$ is direct.
+
+## What this does and does not cover
+
+The displayed two-parameter family is a concrete exact-search target, not an exhaustive normal form for all valid $S$. It fixes one particular orbit of $4$-dimensional $r$-splitting spaces and one particular kernel form relative to the chosen basis of that space. A complete treatment must still address:
+
+1. whether the original conditions force $\operatorname{rank}\phi_S=9$;
+2. all possible $r$-splitting-space orbits for $T_{e_5}$;
+3. all nondegenerate alternating forms $[c_{ij}]$ relative to a chosen basis of $T_{e_5}$;
+4. the exact $341$ direction tests and the scattered dual condition.
+
+The general coefficient equation above provides the appropriate extension beyond the special choice $c_{12}=c_{34}=1$. This reduction is useful because it replaces an unconstrained $2\times5$ matrix by a determinant-kernel relation plus a four-dimensional splitting-space choice.
