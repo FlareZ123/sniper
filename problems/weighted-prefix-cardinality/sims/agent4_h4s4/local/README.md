@@ -1,0 +1,9 @@
+# Agent 4 degree-4 sparse residual solver
+
+Pinned root source: workflow run [48262324248](https://github.com/FlareZ123/sniper/actions/runs/48262324248), root artifact 16264666396. Extract roots_s4.json here; its SHA256 is 173970e304f68730e60caf647abcdaab9217e8747ae794ad42683fda9e132e09. Or regenerate from the parent directory's root-generation workflow at revision 3cf55a8e75ccd867ee695f20a71fe13412bbd5fe.
+
+Install numpy/scipy, compile the phase oracle with g++ -O3 -std=c++17 -shared -fPIC fastphase4.cpp -o libfastphase4.so. The wrapper includes the existing exact Agent26 phase oracle in ../../agent26_h4/phase_fast.hpp. Set OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1. Use python census4.py for capped initial pass, python census_extended4.py 2 for extended pass over unresolved cases, and python verify_census4.py 3 to independently replay successful certificates. For specific roots run python branch_agap4.py ROOT ORIENTATION --seconds 120 --nodes 1000 or python extended4.py ROOT ORIENTATION --seconds 120 --nodes 1000, then python check_branch4.py CERT.json.gz. Orientation 0 is input, 1 is reversed output. A root closes only when both orientations close. LP numerical failure, witness, timeout and node caps never count as closures.
+
+The solver uses LP only to propose multipliers, spectral splits and variable choices. The checker validates integer dual arithmetic, rational spectral cuts, candidate coverage, pair incompatibilities, phase collisions, pressure and occupancy rows, grouped guards and the exhaustive branching tree independently of LP. This is separate code verification, not independent mathematical reviewer approval. See the two research notes on main (gap-spectral-kraft-agent4.md and grouped-reachability-dual-loss-agent4.md).
+
+Local experimental times and numeric LP tie-breaks can differ; the certificates rather than exact proposal output are authoritative. Replayed counts and the explicitly unresolved set are recorded in the handoff.
