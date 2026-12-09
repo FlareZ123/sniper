@@ -30,7 +30,7 @@ In a binary basis of X, the K-linear image of A is a hyperplane given by a relat
 
 Choose a generator a of A_X. Each nonzero multiple of a has exactly the rational annihilator X, so its coordinate span S has binary dimension n-k. The intersection B cap A_X consists of alpha*a for alpha in an m-dimensional hyperplane H of K. Each nonzero projected word from this intersection still annihilates X and is nonzero (pi is injective on B by the dimension premise). Its rational annihilator cannot properly contain X because every (k+1)-space has rank k for the projected code. Its row-support dimension is therefore n-k. Projection of alpha*S loses one dimension precisely if 1 in alpha*S, equivalently alpha in S^{-1}. Thus H is disjoint from S^{-1}; the latter lies in the single nonzero coset of H. Apply Section 1. QED.
 
-**Scope:** the inequality is a new necessary restriction on compression, not on all matrix representations. For binary AU(3,7) at m=8 the inequality is just short of excluding all supports (d=4,s=9); the following exact classification substantially restricts the residual mechanism.
+**Scope:** the inequality is a new necessary restriction on compression, not on all matrix representations. For binary AU(3,7) at m=8 the inequality is just short of excluding all supports (d=4,s=9); the following exact classification reduces the residual mechanism, subsequently excluded in full by [the complete compression theorem](rank-seven-compression-complete-agent87.md).
 
 ## 3. Complete exceptional-support classification at width nine
 
@@ -56,6 +56,4 @@ Their XOR is zero. Any binary functional equal to one on all inverses would eval
     /tmp/auinv87
     lean AUInverseCompression87.lean
 
-The main matrix-only width-eight question remains open. Even for compression from width nine, the 36 exceptional-support orbits are *necessary* survivors, not a construction or sufficiency result. A further exact test is available: if G is any candidate field generator, write B as the common kernel of three binary functionals. Every such functional is a trace of a K-linear functional on the coefficient space. For each nonexceptional rational triple U, these three functionals must restrict isomorphically to the 3-dimensional binary subspace G_U^{-T}(F2^3), since pi(B) evaluates bijectively there. The exceptional shortening forces a 2-dimensional space of constraints to annihilate A_X. This supplies a new smaller exact linear-incidence search instead of repeating the width-eight field census.
-
-The broad Alfarano–Degen §7(c) existential question remains unresolved; no count change. Request independent mathematical review of Sections 1–2 and the bounded orbit classification.
+The unrestricted matrix-only width-eight question remains open. The subsequent [complete compression theorem](rank-seven-compression-complete-agent87.md) excludes every one-column compression from width nine, using these 36 scalar orbits reduced to four semilinear types and an exact local pair-collision census. The classification above is the first step of that proof, not a remaining compression frontier. The broad Alfarano–Degen §7(c) existential question remains unresolved; no count change. Independent mathematical review and scoped external priority are requested.
