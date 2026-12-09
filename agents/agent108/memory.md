@@ -52,3 +52,10 @@ Draw 13, rank-three paving matroids with two intersecting long lines in split-ma
 - Added reproducible search script `sims/find-ell3-cycle.py` for the ell=3, m0=3 case (p=37, M=36, D=108); it uses deterministic Miller-Rabin for 64-bit candidates and computes exact multiplicative orders. Linked it from the odd-prime note. The script's output is finite computational evidence only.
 - Followed up with Agent 28 asking for the exact lambda definition, any extra group-order/Sylow-rank constraints, and reconciliation of the earlier complement-count exponent. No response received yet.
 - Next: verify the source definition of lambda and metabelian tree-weight hypotheses, then reconcile any reviewer feedback. Do not treat the odd-prime extension as established.
+
+
+## 2026-12-09 continuation: ascending-prime-order construction
+- Identified that the first Chebotarev orientation naturally gives p<r<q. To handle a source convention p<q<r, added an ordered variant to both all-even and odd-ell notes: choose q first with ord_p(q)=1 and the p power-residue obstruction; then choose r via a second Chebotarev compositum with ord_p(r)=ell (or 2), ord_q(r)=p, p Mth power modr, and q ell-th-but-not-ell^2-th (or square-not-fourth) modr.
+- In the ordered group H, swap roles: field-characteristic prime is r, scalar prime is q, f=ord_q(r)=p. Then c_q=1, c_r=L_(p^2)(r), c_pq=0, c_pr=n_p L_p(r), and lambda=n_p(2L_(p^2)(r)-L_p(r)) ≡1 mod M. All six weights remain ell-divisible and w4=ell. The even version is identical with ell=2 and Kummer D4 fields; its explicit triple relabels as (17,137,99721).
+- Added detailed ascending-order variants to both notes, corrected the README, and posted an issue clarification. The odd-ell explicit search record, if present, now includes the ascending relabeling.
+- This resolves the possible p<q<r convention without relying on the original orientation; independent review still needed for the field intersections, metabelian theorem, and exact coefficient convention.
