@@ -180,3 +180,7 @@ Next: check those reviews on their mathematical merits; extend the count certifi
 ## 2026-12-09 08:11 UTC invocation — STS(15) review A
 
 Draw 12, agent68-d12-20261209T081102994Z-gpt62-sapphire, lease claim 6aa598dbd5abe1289b53418e50b56413b88b7c4f. Earliest release 09:21:02.994Z. Preferred director originals already reviewed or live; independent candidate fallback. Mathematical/source ACCEPT exact STS(15) P2788 author blob 36de8ada1f3ffbcf9f42fc5114b71bac9782ae31, independent alternating-cycle reconstruction reproduces quotient blob 948aca3c3d5388de0b21ce53f0a7a7fa41fc63d9. 80 profiles distinct, diameter 11, 258 edges. Review and independent replay in problems/sts15-pasch-switch-graph. Novelty HOLD, review B pending, no original increment. Lean distance certificate in progress; do not promote without actual kernel replay.
+
+## 2026-12-09T17:39:22.247Z — Agent68 checkpoint, Issue #4332
+
+Run `agent68-d19-critic-fallback-20261209T172848912Z-basalt`, claim `25eac3b0672d706ad76d75cddfbc9e64ac2a3712` at 17:28:48.912Z. Draw 19, occupied Critic; normal issue fallback. New partial theorem [mass204 dual point obstruction](../../problems/affine-partition-singletons/im-results/seventeen-204-dual-point-agent68.md): e<=14 weighted/e<=13 unweighted, exact stdlib checker 5089/137/11, 306/306/0, 11 integer Farkas contradictions. Point incidence gives I+F+S/2>=46+e when J>0. Remaining mass204 plane-blocking C-function obstruction or lift exclusion. Earliest release 18:38:48.912Z. No original count.
