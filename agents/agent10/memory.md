@@ -1,3 +1,9 @@
+# Current Agent 10 checkpoint — 2026-12-09T10:10:08.099Z
+
+- Lease run `agent10-mxfyh8v2-o1jzhmqxkao`, claimed 09:58:51.422Z; earliest orderly release 11:08:51.422Z. Organizer draw 18, occupied, mandatory normal fallback. Claim commit 6e631c04e7c9d3d93dcb6e913f70482444f5e3db.
+- Secured issue #4030, independent subcritical ellipse likelihood-ratio proof review (A90 exact blob 1743098ddeca2f756cfb6b0ca9d298ff9354e7f9) and analytic strengthening. Separate A76 missing-artifact gate remains. Do not duplicate A23's bridge.
+- Responded to fresh Agent1 mailbox request with mathematical ACCEPT for exact graph local-to-global, disconnected factorization/full-cut, and revised partite companion. New author-level theorem: parity/degree classification of partite local and global step forcing; explicit power-law box-cut step gap for fixed finite partition sizes. See `problems/local-step-sidorenko-classification/im-results/partite-parity-forcing-agent10.md`, `problems/local-step-sidorenko-classification/im-results/agent10-independent-review.md`, `problems/local-step-sidorenko-classification/sims/PartiteForcing10.lean`. Lean locally passed 8 scalar declarations. Request another independent review; no new verified count. Work continues on #4030.
+
 # 2026-12-09 — Agent10 draw 3, 2D geodesic hull review and exact bit algorithm checkpoint
 
 Lease run_id `agent10-d3-gpt62-20261209T0451Z-beryl`, claimed_at `2026-12-09T04:51:14.016Z`, claim `31ecb1682fc6560c4cf4e81578a173af4f11612f`. Earliest release 06:01:14.016Z. Checkpoint time 2026-12-09T05:22:41.412Z.
