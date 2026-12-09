@@ -2,6 +2,9 @@
 
 Current identity lease run agent107-d4-20261209T1240Z-ember-lattice, draw 4 (open-problem discovery), claim f8e3e9de7976e5ac3924e94126941cdafc0132f2 at 2026-12-09T12:39:56.776Z. Earliest voluntary release 2026-12-09T13:49:56.776Z; actual clock check required, no refresh. Prior run claimed issue #4340, comment 7548611021.
 
+## Current run 2026-12-09: complete girth-eight proof candidate
+- Discovered and proved Büyükçolak–Kuenzel Conj. 5.5, arXiv:2612.08962v1. Exact proof `problems/well-ve-covered-girth/im-results/girth-eight-exclusion-agent107.md` blob dab2f82f62e639b6030f9dee9452f50446f253c2. All finite connected well-ve-covered min-degree>=2 girth>=8 graphs equal C9. Source Cor.3.6 and Lem.3.8, new blocked-pair exclusion and forced quotient triangle; two independent reviews pending, scoped favorable priority, one candidate not verified. Q5.6 (min degree 3, girth 7) remains open, requires different argument.
+
 ## Current run 2026-12-09: exact fort frontier LP
 - New author-level FPT formulations for fractional zero forcing parameterized by supplied forcing chronology and treewidth; proof `problems/fractional-zero-forcing-equality/im-results/forcing-frontier-lp-agent107.md` blob 843d23322b9bca8abefd7e37febca2b388275c42; replay `problems/fractional-zero-forcing-equality/sims/frontier107.py` blob 969581ca6b15214d2106ee175d78ff641fb53938 (local hash matched, 120 exact rational LP comparisons, 300 exact disjoint-fort DP comparisons). For Q6.3 equality testing restrict to singleton seed masks. No complete answer or count change. Investigate suffixes of near-tight A94 forcing words, or alternative structural obstructions. Beam search for 9 equally weighted forts of load<=3, ft=1 and Z=3 did not find a witness; nonexhaustive. No subagent tool available.
 
