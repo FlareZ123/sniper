@@ -86,6 +86,15 @@ def is_outerplanar(edges):
     return False
 
 
+def self_test():
+    cycle5 = [(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)]
+    k23 = [(a, b) for a in (0, 1) for b in (2, 3, 4)]
+    k5_minus_edge = [edge for edge in PAIRS if edge != (0, 1)]
+    assert is_outerplanar(cycle5)
+    assert not is_outerplanar(k23)
+    assert not is_outerplanar(k5_minus_edge)
+
+
 def census():
     representatives = []
     for mask in range(1 << len(PAIRS)):
@@ -109,6 +118,7 @@ def census():
 
 
 def render():
+    self_test()
     representatives = census()
     outer_count = sum(item["outerplanar"] for item in representatives)
     lines = [
