@@ -21,6 +21,8 @@ There are **10** isomorphism classes. Outerplanarity is tested by enumerating al
 | 8 | 4,4,3,3,2 | 5 | no | 0-1, 0-2, 0-3, 0-4, 1-2, 1-3, 1-4, 2-3 |
 | 9 | 4,4,4,3,3 | 7 | no | 0-1, 0-2, 0-3, 0-4, 1-2, 1-3, 1-4, 2-3, 2-4 |
 
+An additional geometric constraint is available: an interior convex piece has at least three sides, and each side must meet a distinct neighboring piece, so its adjacency degree is at least three. Boundary pieces have degree at least two by the cap obstruction. Thus any proposed embedding must mark every interior-piece vertex among the degree-at-least-three vertices.
+
 ## Interpretation
 
 - If all five pieces meet the outer boundary in a way that realizes an outerplanar dual, only the rows marked outerplanar are candidates.
