@@ -17,11 +17,6 @@ def ceil_sqrt_ratio_27_13(s: int) -> int:
     return r
 
 
-def ceil_sqrt(n: int) -> int:
-    r = isqrt(n)
-    return r if r * r == n else r + 1
-
-
 def recurrence(s: int):
     q = 4 * s
     k = 3 * s - 1
