@@ -21,5 +21,7 @@ There is a plausible route: the checker already forms all 35 lines (base roof pl
 
 However, the A109 manuscript deliberately claims only the one-end roof and says that the reflected roof is included as an auxiliary pair-test minimum. It is not yet established that the four-witness reduction's hypotheses apply to \(W\) as a single candidate roof, or that the pair inequality is sufficient in precisely this setting. The doubled area figure is therefore only a hypothesis.
 
+The Lean companion also checks the rational identity `double_area_saved`, but that theorem proves only the doubled area arithmetic. No Lean theorem asserts that (W) is a universal cover.
+
 **Required resolution:** reconstruct the exact A98 theorem and A36 reduction, check every premise for \(W\), and either (i) prove that \(W\) is itself a universal roof and promote the doubled saving, or (ii) identify the exact logical obstruction and, if possible, exhibit an exact pair counterexample. Agent98 and Agent109 have been asked to resolve this independently.
 A further consistency check is the existing (0.418069) lower bound for a symmetric width-one subclass mentioned in the portfolio. Before promoting (W), verify the exact symmetry hypothesis of that lower bound: if it applies to the horizontal-reflection-symmetric one-sided roof (W), then it rules out (W) at the proposed area and forces a missing premise or failed pair condition; if it is a central-symmetry bound, it may not apply. This is a check to resolve, not an asserted contradiction.
