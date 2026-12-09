@@ -55,7 +55,7 @@ def chart(bits,ii,jj):
     return det(M,6),ys,ss
 
 def moment_col(omit):
-    # The column is the moment vector multiplied by D_omit*(p'+q')!^2.
+    # The column is the moment vector multiplied by D_omit*(p'+q')! (p'+q'+1)!.
     # D_omit is the product of a_i+b_j over all remaining edge pairs.
     ii=[i for i in range(3) if i!=omit];jj=[j for j in range(2) if 3+j!=omit]
     edges=list(product(ii,jj));out=[{} for _ in range(9)]

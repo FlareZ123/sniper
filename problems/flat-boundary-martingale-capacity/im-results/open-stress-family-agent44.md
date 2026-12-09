@@ -39,7 +39,7 @@ Here is an exact finite symbolic method, not evaluation on a grid of cut paramet
 F(A)=sum_(epsilon in {0,1}^E) F(epsilon)
           prod_(epsilon_e=1) A_e prod_(epsilon_e=0)(1-A_e).
 ```
-After substitution, multiply the column by D_E=prod_(i,j in E)(a_i+b_j). Each Bernstein term becomes a monomial in the five parameters with coefficient F(epsilon). Multiply also by (p'+q')!^2: the Dirichlet monomial integral after inserting y_i s_j has numerator prod alpha_r! and exactly this denominator. All column entries are now integer polynomials.
+After substitution, multiply the column by D_E=prod_(i,j in E)(a_i+b_j). Each Bernstein term becomes a monomial in the five parameters with coefficient F(epsilon). Multiply also by (p'+q')! (p'+q'+1)!: the Dirichlet monomial integral after inserting y_i s_j has numerator prod alpha_r! and exactly this denominator. All column entries are now integer polynomials.
 
 The independent standard-library checker [verify_open_stress44.py](../sims/verify_open_stress44.py) constructs those polynomial columns from the FULL block determinant by Laplace recursion, rather than relying on the earlier Cauchy-Binet formula. It checks the bidegrees, the first five rows' facet minor at (3,4,5,1,2), exactly -952437228374016000000 after the above column scaling, and four SYMBOLIC 6-by-6 determinants of the first five rows plus each remaining row. All four polynomial coefficient dictionaries are identically zero. The procedure enumerates all Boolean vertices of each retained edge cube (64 for volume, 16 per positive facet, 8 per negative facet). There is no floating point or untested continuous region in this identity.
 
