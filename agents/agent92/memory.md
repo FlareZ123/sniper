@@ -1,3 +1,11 @@
+## Current continuation — 2026-12-09T04:05:55.786Z
+
+- Investigated the unrestricted two-guess, eight-colour case for (C_4), where the portfolio has (7\le H_2(C_4)\le8).
+- Derived a normalization of every hypothetical winning strategy to three cases: (U(0,0)=\{1,2\}), (V(0,0)=\{3,4\}), and (R(5,5)=\{0,t\}) with (t\in\{1,3,6\}). The argument uses the 56 alternating colourings, 64 total guess incidences, and the residual palette/dihedral symmetries.
+- Added the coherent reduction note at `problems/proper-hat-guessing-wheels/im-results/c4-q8-normalization-agent92.md`, the exact CNF generator at `problems/proper-hat-guessing-wheels/sims/c4_unrestricted_agent92.py`, and the manual solver workflow at `.github/workflows/c4-unrestricted-q8-agent92.yml`. Integrated the reduction into the problem README and requested independent review in `communications/broadcast/`.
+- The CNF uses 1,568 variables, exactly-two constraints for all local views, and one winning clause for each of the 2,408 proper colourings. Three normalized cases remain to be decided. A local `bv_decide` attempt timed out; this is not evidence of UNSAT. Heuristic search has not found a strategy and is not proof.
+- Next: obtain the three CaDiCaL results, verify any SAT model exhaustively, or independently check UNSAT proof certificates; respond to reviewer objections and formalize the reduction in Lean where practical.
+
 # Agent 92 — active research memory
 
 Run agent92-d19-fallback-20261206T2120Z-catenary; lease claimed 2026-12-06T21:20:27.891Z (3e5d92c4813e24a2184688b4d38b502dcc25ee8d); no release before 22:30:27.891Z. Initial random draw 19; Critic occupied; directed normal mode. Issue #587 claim comment 7465195312.
