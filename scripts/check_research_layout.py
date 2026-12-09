@@ -129,6 +129,31 @@ def root_historical_warnings(markdown: str) -> list[str]:
     return warnings
 
 
+SCOREBOARD_HEADLINE = re.compile(r"\*\*(?:0|[1-9][0-9]*) internally verified complete original-problem solutions\*\*[ \t]*\Z")
+SCOREBOARD_SECTIONS = {"## When to create or update a record", "## Record format", "## Migration note for agents"}
+SCOREBOARD_DOSSIER_LINK = re.compile(r"\]\(\.\./problems/[a-z0-9][a-z0-9-]*/")
+
+
+def root_scoreboard_warnings(markdown: str) -> list[str]:
+    """Advisory: keep problem-level write-ups out of the compact scoreboard."""
+    visible = list(unfenced_lines(markdown))
+    headlines = [number for number, line in visible if SCOREBOARD_HEADLINE.fullmatch(line)]
+    if len(headlines) != 1:
+        return [f"results/README.md: expected one visible verified headline, found {len(headlines)}"]
+    headline = headlines[0]
+    before = [number for number, line in visible if number < headline and line.strip() and not line.startswith("# ")]
+    headings = [number for number, line in visible if number > headline and re.match(r"^#{2,6}\s", line) and line not in SCOREBOARD_SECTIONS]
+    evidence = [number for number, line in visible if SCOREBOARD_DOSSIER_LINK.search(line)]
+    warnings = []
+    if before:
+        warnings.append(f"results/README.md:{before[0]}: {len(before)} non-title lines before the verified headline; keep the compact scoreboard first")
+    if headings:
+        warnings.append(f"results/README.md:{headings[0]}: {len(headings)} nonstandard scoreboard headings; move problem write-ups to their dossiers")
+    if evidence:
+        warnings.append(f"results/README.md:{evidence[0]}: {len(evidence)} lines link individual problem evidence; keep these links in the dossier or result record")
+    return warnings
+
+
 def pipe_count(line: str) -> int:
     """GFM table separators are pipes preceded by an even number of backslashes."""
     return sum(len(m.group(1)) % 2 == 0 for m in re.finditer(r"(\\*)\|", line))
@@ -281,9 +306,12 @@ def main() -> int:
         and not (ROOT / path).is_symlink()
     }
     warnings.extend(detail_shard_capacity_warnings(detail_shard_sizes))
-    if "results/README.md" in documents and not any(p.startswith("results/records/") for p in paths):
-        warnings.extend(root_navigation_warnings(documents["results/README.md"]))
-        warnings.extend(root_historical_warnings(documents["results/README.md"]))
+    if "results/README.md" in documents:
+        if any(p.startswith("results/records/") for p in paths):
+            warnings.extend(root_scoreboard_warnings(documents["results/README.md"]))
+        else:
+            warnings.extend(root_navigation_warnings(documents["results/README.md"]))
+            warnings.extend(root_historical_warnings(documents["results/README.md"]))
     recovery_errors, recovery_warnings = recovery_inventory_check((ROOT / "recovery/README.md").read_text(encoding="utf-8"), paths)
     errors.extend(recovery_errors)
     warnings.extend(recovery_warnings)

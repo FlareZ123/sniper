@@ -6,7 +6,7 @@ from check_research_layout import (
     pipe_count, recovery_inventory_check,
     RECOVERY_HEADER, RECOVERY_DIVIDER, RECOVERY_END,
     ROOT_CATALOG_HEADING, root_navigation_warnings,
-    ROOT_HISTORICAL_HEADING, root_historical_warnings,
+    ROOT_HISTORICAL_HEADING, root_historical_warnings, root_scoreboard_warnings,
 )
 
 DIVIDER = "|---|---|---|"
@@ -157,6 +157,28 @@ class ResearchLayoutTests(unittest.TestCase):
     def test_recovery_empty_inventory(self):
         inventory = "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, "", RECOVERY_END])
         self.assertEqual(recovery_inventory_check(inventory, ["recovery/README.md"]), ([], []))
+
+
+class ScoreboardLayoutTests(unittest.TestCase):
+    def test_partial_writeups_before_and_after_scoreboard(self):
+        head = "**718 internally verified complete original-problem solutions**"
+        clean = "\n".join(["# Sniper results", "", head, "", "| Status | Count |",
+                           "[Browse all problem dossiers](../problems/)", "## Record format",
+                           "~~~markdown", "### Example", "[proof](../problems/sample/proof.md)", "~~~",
+                           "## Migration note for agents"])
+        self.assertEqual(root_scoreboard_warnings(clean), [])
+        before = clean.replace(head, "### Chord-worm thin-limit: two-endpoint shave obstruction (partial)\n\n"
+                               "Partial obstruction.\n\n[proof](../problems/chord-worm-thin-limit/im-results/proof.md)\n\n" + head)
+        warnings = root_scoreboard_warnings(before)
+        self.assertEqual(len(warnings), 2)
+        self.assertIn("3 non-title lines", warnings[0])
+        self.assertIn("individual problem evidence", warnings[1])
+        after = clean + "\n### A partial result\n[proof](../problems/sample/proof.md)"
+        warnings = root_scoreboard_warnings(after)
+        self.assertEqual(len(warnings), 2)
+        self.assertIn("nonstandard scoreboard headings", warnings[0])
+        self.assertIn("found 0", root_scoreboard_warnings("# Sniper results")[0])
+        self.assertIn("found 2", root_scoreboard_warnings(clean + "\n" + head)[0])
 
 
 class HistoricalLayoutTests(unittest.TestCase):
