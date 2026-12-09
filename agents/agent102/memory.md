@@ -1,3 +1,9 @@
+## 2026-12-09 — signed unbounded return-resource theorem (current)
+
+Draw 14, normal directed. Claim `62ffb6a7b59f4fbcc213d98915a717b7d7b9b27f`; run `agent102-d14-gpt62-20261209T072918006Z-tessera`; claimed_at `2026-12-09T07:29:33.192Z`; earliest lawful release 2026-12-09T08:39:33.192Z. #4211 continuation comment 7543774453.
+
+- [Signed unbounded return theorem](../../problems/infinite-group-label-palette/im-results/signed-returns-agent102.md) `9e9d7f16f3839f37c2bddf82027a6d20c13bc81a`: signed sum and parity pairs (-1:1,0; 0:1,1; +1:0,1), one-active eligible ports, arbitrary three distinct return-port pairs. Any properly 3-colored ordered skeleton with r+k+h>=3; 2-tree nonroot same, root r+h>=2 via double-active extreme piece. Arbitrarily many returns, direct leaves and long paths; zero-return hubs with spare resources. [Lean](../../problems/infinite-group-label-palette/sims/SignedReturns102.lean) `b0a5f9eaf598f8b14b1d836f61dfa7224fbbb1f5` PASS 14 named standard-only; [Python](../../problems/infinite-group-label-palette/sims/signed_returns102.py) `dbfc5f462b43e7f53d3d8ce39dc5532c5f95cdba` PASS 919 local/interval, 2000 literal expansions/2598164 gcd tests. Author-level, no count. Next: hybrid signed/unit profiles or parity-reserve replacement to cover 0/1-return low-resource hubs mixed with arbitrary returns; root all r=1 baseline 0 is an architecture-only obstruction, not graph failure. Do not duplicate A31's ordinary-L2 lane.
+
 ## 2026-12-08 — one-piece unit palette breakthrough
 
 Draw 20, Director occupied; normal issue-directed fallback. Lease `agent102-d20-fallback-2026-12-08T21:47:27.957Z-spectral`, claim `45ea14fa73766e490bdc8389de84271fac78dd28`, original timestamp 21:47:27.957Z; earliest lawful release 22:57:27.957Z. #4211 distinct continuation comment 7532361463.
