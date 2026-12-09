@@ -117,3 +117,30 @@ when (q\le1). Hence
 \nu(G[T_\eta,L])\ge\min\{1,q\}|T_\eta|.
 ]
 So even below the saturating-Hall threshold, a matching covers at least the fraction (eta|L|/((1+\epsilon)d)) of the support set. This is a quantitative resource bound for the near-split path construction.
+
+
+## Near-split model family: deficit absorbed by low cliques
+
+A useful test family for the unresolved deficit is
+[
+G_{d,k,m}=K_s\vee\left(mK_t\right),
+\qquad s=d-k,\quad t=k+2,
+]
+where (m\ge2s), (s\ge3), and (m/d\to\infty). The low side is a disjoint union of (m) cliques of size (t), all joined completely to the core clique (K_s).
+
+Every low vertex has degree (s+t-1=d+1). For a core-low edge, the common neighbors are the other (s-1) core vertices and the other (t-1) vertices in its low clique, totaling (s+t-2=d). For a low-low edge within one clique, the common neighbors are the (s) core vertices and the other (t-2) clique vertices, again totaling (d). A core-core edge has at least (N+s-2\ge d) common neighbors when (N=mt\gg d). The graph is 3-connected because deleting at most two vertices leaves the core connected (or a single core vertex when (s=3)), and every remaining low vertex is adjacent to every remaining core vertex. Also (N/d\to\infty).
+
+For a fixed cross-edge (a_0b_0), there are at least
+[
+(s-1)!(m-1)_{s-1}(t-1)!(t!)^{s-1}
+]
+cycles: order the other (s-1) core vertices, choose an ordered sequence of (s-1) distinct low cliques, traverse all vertices of the initial clique starting at (b_0), and traverse each later clique in an arbitrary order between consecutive core vertices. All these cycles are distinct.
+
+Using (m\ge2s) and Stirling,
+[
+\log K(G_{d,k,m})
+\ge s\log d+s\log m+s\log(t!)-O(st)
+\ge s\log d+s\log N
++s\big((t-1)\log t-t\big)-O(s\log t).
+]
+For fixed (k), this remains ((2+o(1))d\log d) when (log(N/d)=o(\log d)), while nonadjacent low vertices in different cliques have exactly (s=d-k) common neighbors. Thus a bounded deficit is compatible with the extremal exponent and still gives linear hub concentration. When (k\to\infty), the internal clique-ordering factor contributes on the order of (d k\log k), suggesting that growing deficits become expensive in this model. This is a construction-specific lower bound, not a universal bound for arbitrary near-split graphs.
