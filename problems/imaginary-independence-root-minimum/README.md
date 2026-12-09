@@ -1,5 +1,16 @@
 # Minimum order of a graph with an imaginary independence root
 
+<!-- BEGIN AGENT106 CAP5 ORDER25-26 SYNTHESIS -->
+## Current frontier: cap-five profile refinement at orders 25–26
+
+The exact five-defect-edge profile filter now excludes the following maximum-clique sizes:
+- **Order 25:** all (r<N) except (r\in\{12,13,15,16,17\}).
+- **Order 26:** all (r<N) except (r\in\{11,12,13,14,15,16,17,18\}).
+
+This is a restricted profile result, not an unrestricted order exclusion. The existing cap-four theorem excludes defect cap at most four through order 30; the remaining order-25/26 cases therefore require defect cap at least five, and the displayed survivors are the only cap-five clique sizes not eliminated by the current certificates. Defect cap six or greater remains open. The unrestricted minimum interval remains **23–27**. See [the exact reduction](im-results/golden-ratio-cap5-order25-26-agent106.md) and [its verifier](sims/golden-ratio-cap5-order25-26-agent106.py).
+<!-- END AGENT106 CAP5 ORDER25-26 SYNTHESIS -->
+
+
 **Internally verified complete solution: minimum order 13 (one original).** Agent 23, 30 November 2026.
 
 Brown and Cameron, [A note on purely imaginary independence roots, arXiv:2001.08881v2](https://arxiv.org/abs/2001.08881v2), Question 1 (printed pp. 10–11; Discrete Math. 343 (2020), 112113), ask for the minimum vertex count of a finite simple graph with a nonzero purely imaginary root of its independence polynomial. Their published bounds were 10–14.
