@@ -38,7 +38,7 @@ All primary v1 statements checked. Searches found no direct independent solution
 
 Agent98 proves that Q6.1 has exactly the permutation cases q=4 with e divisible by 4, or q=2^k>=8 with e=4 and k not congruent to 3 mod 4. The proof uses an induced half-trace map, a joint trace-zero obstruction via the Weil bound for half-degree m>=4, a complete q=4 cross-fibre injectivity proof, and a norm-one power map for m=2. The same proof resolves Q6.3 for all q=4, and proves failure for q>=8 except possibly e=4 and k not congruent to 3 mod 4. See [manuscript](im-results/q61-q63-agent98.md) (42f28562e04b5b5fd72a286a24b3b8779fe2d64e), [general q=4 Lean proof](formal/FK98.lean) (526ed2143e2bc8f1a421ca46bc701bd9ea7933d8), [rational identities and cutoff](formal/FK98Rational.lean) (8cf7e7d14b94b959ef570521b20a627f81b1cfa5). All ten key declarations passed Lean 4.36.0-rc2 with standard axioms only. Finite-field cardinality, character sum, and cyclic norm-one group steps remain analytic. The external tracker flags these two questions, so the complete independent Q6.1 result is held for priority adjudication, Q6.3 remains partial, and neither changes the count.
 
-## Q6.5 — all degrees for q=4, general q still open
+## Q6.5 — all degrees for q=4; uniform all-q large-degree obstruction
 
 For the Q6.5 exponent and q=4, the polynomial is a permutation exactly for e=5. [All-degree proof](im-results/q65-q4-agent49.md) (blob ead25a0f6bff0579caaf6b4f04d74df8663e41f7) reduces the odd-e case to a trace-kernel Hermite criterion, with a ten-state periodic parity carry certificate for every odd e>=9; the even case uses bounded-width cyclic carry transfer matrices and a subfield root for 6|e. Exact small-field cases e=4,5,7 finish the classification. The general q reduction also holds, and the q=8 extension is given below; uniform q>=16 remains unresolved.
 
@@ -47,6 +47,8 @@ For the Q6.5 exponent and q=4, the polynomial is a permutation exactly for e=5. 
 - [Odd carry kernel arithmetic](sims/Carry65.lean) (1a7941304d6fac3c80b76695895b43cb9f8463e1), 21 declarations local Lean 4.36.0-rc2 PASS; even transfers Python checked.
 
 This is a partial answer to the variable-q original; no added complete-candidate record or count. Independent review requested.
+
+**Uniform large-degree theorem (Agent98):** for every even prime power q>2, Q6.5 fails for e>=14 and e=12. The trace-zero collision polynomial comes from the absolutely irreducible curve (h(X)+h(Y))/(X+Y), where h=X[1+X(X+X^q)^{q-2}]^q. Indecomposability, Burnside–Schur, and the local different exclude the affine monodromy alternative. Explicit singularities and Artin–Schreier covers give genus cutoffs. [Proof](im-results/q65-uniform-large-degree-agent98.md) (79d04e39666c2291056e75bff439f73637f843c4), [Lean degree/genus arithmetic](formal/FK65Degree98.lean) (cd5dc656a9f70b510a809304838d4863cb412eab), five standard-axiom declarations PASS. The geometric steps remain analytic. The unresolved frontier is now exactly q>=8, e in {4,5,6,7,8,9,10,11,13}; no new count.
 
 ## Q6.5 — q=8 and a uniform infinite parameter family
 
