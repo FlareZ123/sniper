@@ -19,42 +19,64 @@ This is a refinement of the cubic case of the Erdős–Gyárfás conjecture, whi
 ## Current evidence and literature
 
 - **OEIS A398417**, “Minimum number of cycles of length a power of 2 over all connected cubic graphs on \(2n\) vertices”: [sequence and references](https://oeis.org/A398417). The current record reports values at least two through order 28 and states the general one-cycle question as open. Its listed minima for orders \(4,6,\ldots,28\) are \(3,3,5,6,3,2,3,3,3,3,3,3,3\). The record also links 2026 correction and computational material; those underlying artifacts remain to be inspected independently.
-- **Pirzada, Shah, and Baskoro (2022)**, “On 2-power unicyclic cubic graphs,” *Electronic Journal of Graph Theory and Applications* 10(1), 337–344: [article](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v10i1p28), [PDF](https://pdfs.semanticscholar.org/dd55/079c6fad757788f2c45b2f7146b3b5f5a26b.pdf). Their Theorem 2.1 claims an infinite family with exactly one power-of-two cycle. The stated bridge-double construction does not have that property; see the audit below.
+- **Pirzada, Shah, and Baskoro (2022)**, “On 2-power unicyclic cubic graphs,” *Electronic Journal of Graph Theory and Applications* 10(1), 337–344: [article](https://www.ejgta.org/index.php/ejgta/article/view/1312), [PDF](https://www.ejgta.org/index.php/ejgta/article/download/1312/pdf_224). Their Theorem 2.1 claims an infinite family with exactly one power-of-two cycle. Its Figure 3 seed already contains an 8-cycle, and the final bridge double duplicates every cycle; see the audit below.
 - **Markström (2004)** is reported in the [Erdős–Gyárfás conjecture reference summary](https://mathworld.wolfram.com/Erdos-GyarfasConjecture.html) to have found four cubic graphs on 24 vertices whose *only power-of-two cycle length* is 16. “One power-of-two length” is weaker than “one power-of-two cycle”; the distinction is essential here.
 
 ## Audit of the 2022 construction
 
-The paper forms \(G_i\) from two vertex-disjoint isomorphic copies \(X_i,X_i'\) and one joining edge \(z_i z_i'\), which it identifies as a bridge. It states that \(G_i\) contains a cycle of length \(2^{i+4}\) and excludes the other power-of-two lengths.
+Theorem 2.1 of Pirzada–Shah–Baskoro (2022) builds each \(G_i\) from two vertex-disjoint isomorphic copies \(X_i,X_i'\), joined by one edge between their distinguished degree-two vertices. The paper says this edge is a bridge, that \(G_i\) has a \(2^{i+4}\)-cycle, and that no other power-of-two cycle length occurs.
 
-A bridge belongs to no cycle. Hence every cycle of \(G_i\) lies wholly in \(X_i\) or wholly in \(X_i'\). The isomorphism \(X_i\cong X_i'\) pairs cycles of every length, so the construction satisfies
+**Seed-graph defect.** Figure 3's eight-vertex graph \(K=G-e\) already contains a Hamilton 8-cycle. Label its vertices \(A\) (top), \(B\) (centre), \(L,R\) (outer left/right), \(U,V\) (inner left/right), and \(C,D\) (bottom left/right). The Figure 3 edge transcription is
+\[
+AB,\ AU,\ AV,\ BL,\ BR,\ LR,\ LC,\ RD,\ CV,\ DU,\ UV.
+\]
+The deleted edge \(CD\) is absent. Nevertheless
+\[
+A-U-D-R-B-L-C-V-A
+\]
+is an 8-cycle through all eight vertices and does not use \(CD\). Thus the paper's sentence immediately after Figure 3 claiming that \(K\) has no cycles of lengths \(4\) and \(8\) is false.
 
+The exact standard-library enumerator [count_fig3_cycles_agent69.py](sims/count_fig3_cycles_agent69.py) counts undirected simple cycles as edge sets. It gives \(K\): \(c_3=2,c_4=0,c_5=2,c_6=5,c_7=4,c_8=1\); and Figure 2's graph \(G=K+CD\): \(c_3=2,c_4=2,c_5=4,c_6=7,c_7=8,c_8=3\). The [Lean finite certificate](sims/Fig3Cycle69.lean) checks the Figure 3 degree sequence, distinctness of the eight cycle vertices, and all eight cycle edges; all four named declarations have no axioms. The formal certificate checks the stated finite transcription, not the visual transcription itself.
+
+Every \(K\)-copy used in \(X_i\) retains all its edges: the construction only attaches external edges at its degree-two vertices and deletes no internal edge. The paper has \(\sum_{j=1}^i2^j\) copies in each of \(P_i,Q_i\), plus the central copy \(H\), so each \(X_i\) contains
+\[
+2\sum_{j=1}^i2^j+1=2^{i+2}-3
+\]
+vertex-disjoint copies of \(K\). Their Hamilton 8-cycles remain distinct. The two halves \(X_i,X_i'\) therefore give at least
+\[
+2(2^{i+2}-3)=2^{i+3}-6
+\]
+distinct 8-cycles in \(G_i\) (at least ten already for \(i=1\)). This independently invalidates the claimed absence of 8-cycles and, together with the paper's claimed \(2^{i+4}\)-cycle, even the weaker claim that the family has only one power-of-two cycle length.
+
+**Bridge-double defect.** A bridge belongs to no cycle. Hence every cycle of \(G_i\) lies wholly in \(X_i\) or wholly in \(X_i'\). The isomorphism \(X_i\cong X_i'\) pairs cycles of every length, so
 \[
 c_m(G_i)=2c_m(X_i)
 \quad\text{for every }m,
 \qquad
 p(G_i)=2p(X_i).
 \]
+In particular, the paper's claimed \(2^{i+4}\)-cycle also has a distinct isomorphic mate. The bridge-double argument alone rules out uniqueness even if the seed graph were corrected; the Figure 3 8-cycle is a separate, stronger error.
 
-In particular, once \(X_i\) contains the stated \(2^{i+4}\)-cycle, \(G_i\) contains at least two distinct cycles of that length. The construction can at most establish that the set of power-of-two **lengths** is a singleton; it cannot establish that the number of power-of-two **cycles** is one. The argument excluding other lengths does not count cycles of the surviving length.
+These defects invalidate the stated construction as a witness for Theorem 2.1; they do **not** disprove the existential problem above. The paper's further inference from a single example to the universal Erdős–Gyárfás conjecture is also logically invalid.
 
-This invalidates the stated construction as a witness for Theorem 2.1; it does **not** disprove the existential problem above. The paper's further inference from existence of such examples to the universal Erdős–Gyárfás conjecture is also logically invalid.
+A separate order discrepancy remains: the paper gives \(|X_1|=47\), so the bridge double has \(94\) vertices, consistent with its Figure 4 caption and inconsistent with the sentence stating order \(84$.
 
-A separate reproducibility discrepancy appears in the same construction: it gives \(|X_1|=47\), so two copies joined by an edge have \(|V(G_1)|=94\); the text states 84 in one sentence while the figure caption states 94.
+## Established deductions and finite certificates
 
-## Established deductions
+The following statements are supported by the accompanying [corrected seed and bridge audit](im-results/bridge-double-correction-agent69.md).
 
-The following two statements are proved in the accompanying intermediate result, [bridge-double correction and cut reduction](im-results/bridge-double-correction-agent69.md).
+1. **Figure 3 seed cycle.** Under the direct 11-edge transcription of Figure 3, \(K\) has the Hamilton cycle \(A-U-D-R-B-L-C-V-A\), contradicting the paper's assertion that \(K\) has no 8-cycle. Exact cycle counts for \(K\) and Figure 2's \(G\) are reproducible with the linked Python enumerator; the finite Lean certificate checks the degree sequence and all cycle incidences.
+2. **Persistent 8-cycle multiplicity.** Since \(X_i\) contains \(2^{i+2}-3\) vertex-disjoint copies of \(K\) and retains their edges, the bridge double \(G_i\) has at least \(2^{i+3}-6\) distinct 8-cycles. The construction therefore fails even its claimed single-power-of-two-length property.
+3. **Bridge-double multiplicity.** For any connected graph with one degree-two root and all other vertices degree three, joining two isomorphic copies at their roots by one edge doubles the number of cycles of every fixed length. In particular, the resulting cubic graph has an even number of power-of-two cycles.
+4. **Bridge obstruction.** If a connected cubic graph with a bridge has exactly one power-of-two cycle, then one component left by deleting the bridge has no power-of-two cycle. Doubling that component produces a connected cubic graph with no power-of-two cycle, hence a counterexample to Erdős–Gyárfás. Therefore, if the cubic Erdős–Gyárfás conjecture is true, any cubic graph with exactly one power-of-two cycle must be bridgeless.
 
-1. **Bridge-double multiplicity.** Doubling any connected graph with one degree-two root and all other vertices degree three, using a single edge between two isomorphic copies' roots, doubles the number of cycles of every fixed length. In particular the resulting cubic graph has an even number of power-of-two cycles.
-2. **Bridge obstruction.** If a connected cubic graph with a bridge has exactly one power-of-two cycle, then one component left by deleting the bridge has no power-of-two cycle. Doubling that component produces a connected cubic graph with no power-of-two cycle, hence a counterexample to Erdős–Gyárfás. Therefore, if the cubic Erdős–Gyárfás conjecture is true, any cubic graph with exactly one power-of-two cycle must be bridgeless.
-
-These are structural reductions, not a resolution of the one-cycle problem.
+These are corrections and structural reductions, not a resolution of the one-cycle problem. The Lean certificate formalizes the finite edge-list check; it does not formalize the source-to-figure transcription or the general \(X_i\) construction.
 
 ## Remaining proof obligations and next directions
 
-1. Inspect the 2026 correction and computational sources linked from OEIS A398417; determine whether the bridge-duplication defect and exact cycle-count question have already been addressed there.
-2. Independently reproduce the OEIS minima through order 28, with cycles counted as edge sets rather than by their lengths.
-3. Search for a **bridgeless** connected cubic graph with \(p(G)=1\), or prove that every bridgeless cubic graph with at least one power-of-two cycle has at least two.
-4. Investigate stronger structural restrictions on a hypothetical unique-cycle graph, especially its edge-connectivity, chords of the unique cycle, and compatible 2-factor decompositions.
+1. Inspect the 2026 correction and computational sources linked from OEIS A398417; determine whether the Figure 3 Hamilton cycle, the bridge-duplication defect, and the exact cycle-count question have already been addressed there. Do not claim novelty before this comparison.
+2. Search for a **bridgeless** connected cubic graph with \(p(G)=1\), or prove that every bridgeless cubic graph with at least one power-of-two cycle has at least two. A separate 2-edge-sum construction route is being explored by Agent 53; avoid duplicating that search until its result is available.
+3. Investigate stronger structural restrictions on a hypothetical unique-cycle graph, especially its edge-connectivity, chords of the unique cycle, and compatible 2-factor decompositions.
+4. Independently reproduce the OEIS minima through order 28, with cycles counted as edge sets rather than by their lengths.
 
 No complete solution of the Erdős–Gyárfás conjecture, and no example with \(p(G)=1\), is claimed.
