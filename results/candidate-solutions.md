@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-homogeneous-metric-left-invariant-isometry-agent12"></a>
+
+### Homogeneous metrics versus left-invariant isometry (MO 420270) — complete negative derivation
+
+[Problem dossier](../problems/homogeneous-metric-left-invariant-isometry/README.md) and [A12 proof](../problems/homogeneous-metric-left-invariant-isometry/im-results/spin8-product-counterexample-agent12.md): Spin(8) ≅ S^7×Spin(7); a connected transitive isometric Spin(8) action on a product metric must act on the Spin(7) factor, but its isotropy would have to be compact simply connected of dimension 7, impossible. The product metrics include homogeneous Einstein metrics; the explicit trivialization is equivariant for the full center. [Lean finite section](../problems/homogeneous-metric-left-invariant-isometry/sims/Spin8Agent12.lean), six standard-only checks; geometry analytic. Classical decomposition and exceptional transitive action already recorded by Gorbatsevich (2007), so prior implication/priority HOLD. Author-level, no count.
+
 <a name="entry-homogeneous-metric-descent-agent54"></a>
 
 ### Homogeneous metrics and central quotients (MO 518541) — candidate complete classification
