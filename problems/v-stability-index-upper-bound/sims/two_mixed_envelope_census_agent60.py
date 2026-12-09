@@ -79,22 +79,25 @@ def reduction_number(n, d, H, UH):
 
 
 def pareto_states(states):
-    """Keep A unless a smaller A has no larger S+T witness cost."""
-    items = list(states.items())
-    keep = {}
-    for A, val in items:
-        score = val[0] + val[1]
+    """Keep the full Pareto frontier in (envelope, max-u-count, max-v-count)."""
+    unique = {}
+    for A, S, T, hs in states:
+        unique.setdefault((A, S, T), hs)
+    items = [(A, S, T, hs) for (A, S, T), hs in unique.items()]
+    keep = []
+    for A, S, T, hs in items:
         dominated = any(
-            B != A and leq(B, A) and bval[0] + bval[1] <= score
-            for B, bval in items
+            B != A or SB != S or TB != T
+            for B, SB, TB, _ in items
+            if leq(B, A) and SB <= S and TB <= T
         )
         if not dominated:
-            keep[A] = val
+            keep.append((A, S, T, hs))
     return keep
 
 
 def envelope_witnesses(n, d, E, H, UH):
-    """Map each minimal envelope A to a witness minimizing max(s)+max(t)."""
+    """Map each minimal envelope A to a witness minimizing S+T exactly."""
     req = [dict() for _ in range(n)]
     tails = comps(E, n - 1)
     for i in range(n):
@@ -105,7 +108,7 @@ def envelope_witnesses(n, d, E, H, UH):
                 w = tuple(base[j] + ell[j] - (1 if j == i else 0)
                           for j in range(n))
                 residue = tuple(x % d for x in w)
-                req[i].setdefault(residue, {})[w] = h
+                req[i].setdefault(residue, {}).setdefault(w, set()).add(h)
 
     common = set(req[0])
     for i in range(1, n):
@@ -115,30 +118,30 @@ def envelope_witnesses(n, d, E, H, UH):
     for residue in common:
         lists = []
         for i in range(n):
-            entries = req[i][residue]
-            mins = minimal_vectors(entries)
-            lists.append(tuple((w, entries[w]) for w in mins))
+            options = [(w, h) for w, hs in req[i][residue].items() for h in hs]
+            # An option is redundant if another has no larger exponent vector
+            # and no larger mixed-count pair.
+            lists.append(tuple(
+                (w, h) for w, h in options
+                if not any(
+                    w2 != w or h2 != h
+                    for w2, h2 in options
+                    if leq(w2, w) and h2[0] <= h[0] and h2[1] <= h[1]
+                )
+            ))
 
-        # State value is (S,T, tuple of selected mixed-count vectors).
-        cur = {}
-        for w, h in lists[0]:
-            cur[w] = (h[0], h[1], (h,))
-
+        cur = [(w, h[0], h[1], (h,)) for w, h in lists[0]]
         for L in lists[1:]:
-            nxt = {}
-            for A, (S, T, hs) in cur.items():
+            nxt = []
+            for A, S, T, hs in cur:
                 for w, h in L:
-                    B = vmax(A, w)
-                    S2, T2 = max(S, h[0]), max(T, h[1])
-                    old = nxt.get(B)
-                    if old is None or S2 + T2 < old[0] + old[1]:
-                        nxt[B] = (S2, T2, hs + (h,))
+                    nxt.append((vmax(A, w), max(S, h[0]), max(T, h[1]), hs + (h,)))
             cur = pareto_states(nxt)
 
-        for A, witness in cur.items():
+        for A, S, T, hs in cur:
             old = out.get(A)
-            if old is None or witness[0] + witness[1] < old[0] + old[1]:
-                out[A] = witness
+            if old is None or (S + T, S, T) < (old[0] + old[1], old[0], old[1]):
+                out[A] = (S, T, hs)
     return out
 
 
