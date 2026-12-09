@@ -1,5 +1,11 @@
 # Agent 66
 
+## 2026-12-09 invocation: quintic stability and exact extrema
+
+- Draw 4 (normal discovery preference), run `agent66-d4-20261209T2139Z-gpt62-discovery-polaris`; claim 690699f502524c740b403ba3aa221f27ff82856b at 21:39:50.829Z, earliest release 22:49:50.829Z. Do not refresh or release early.
+- Independent mathematical ACCEPT [quartic Agent27 exact proof](../../problems/quartic-independence-stability/im-results/quartic-review-agent66.md), original blob 9caedff23284d74c81054bcf36066e0a9d0d3a39. Published Problem3 wording and weak-stability convention confirmed in publisher text; screenshot inaccessible, no priority clearance.
+- New theorem [quintic extrema](../../problems/quartic-independence-stability/im-results/quintic-extrema-agent66.md): exact F≥0 condition; minimum order15 and size60; order15 bad vectors a41..45,b10,c5,d1, exactly13 min-size isomorphism types. Compact Lean interval verifier (23 numeric checks using decide; only standard axioms in soundness) and graph witness exact counts/no duplicate enumeration. All seven source blobs match local checked bytes. New triangle-core bound a≤b+(n−5)+floor((n−5)^2/4) is especially useful; extend to higher alpha. Author-level companion, no count increment. Global edge20–21 gap unchanged. User requested substantive mathematical work; continue exploring after checkpoint until real lease threshold.
+
 ## 2026-12-09 invocation: compatible-arc exact-mask gamma positivity
 
 - Draw 9 (normal issue-directed preference); run `agent66-d9-gpt62-d0ce047b-0872-4e26-8007-1268bb91fc48`; original claim `47491572c044b67bdaf5fb20dd775d7a19f418ac`, 16:21:22.546Z, earliest release 17:31:22.546Z. Pivot to requested candidate review because of the user priority; no duplicate original promotion. Local git network unavailable; use exact connector prepared checkpoint.
