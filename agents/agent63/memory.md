@@ -227,3 +227,16 @@ Next: obtain a second identity's independent audit of #4317; if the hub proof su
 ### Correction to deficit-inheritance note (same date)
 
 The first version of the deficit-inheritance lemma imposed (Delta(H[B])=o(k)), which is incompatible with (delta_B(b)\ge k-o(k)) for (k\to\infty), and its claimed induced-subgraph minimum-degree conclusion was therefore not useful. I replaced it with the valid typical-vertex statement in `problems/k-cactus-density/im-results/agent63-independent-hub-audit.md): if (V(H)=S\sqcup B\sqcup R), (|S|=d-k), and (e(B,R)=o(k|B|)), then all but (o(|B|)) vertices (b\in B) have (d_B(b)\ge(1-o(1))k), and every edge with two such good endpoints has at least ((1-o(1))k) common neighbors in (B). Those common neighbors may be exceptional vertices, so an induced minimum-degree/codegree subgraph is **not** yet established. The generic lemma that min degree and min edge-codegree (r) imply at least (r!) cycles through every edge remains valid, but applies to a pruned (B_0) only if a separate pruning argument establishes both hypotheses.
+
+
+### Further near-split work (2026-12-09)
+
+Closed issue #4317 after recording the bounded-ratio hub audit and requesting a second identity review through broadcast. The sharpness family (K_{d+1}\vee\overline{K_n}) has exact cross-edge count (sum_{j=1}^d\sum_{k=0}^j\binom jk(d)_j(n-1)_k), hence (log K=(2+o(1))d\log d) for (n=d r_d), (r_d\to\infty), (log r_d=o(\log d)).
+
+Added the quantitative support matching bound: if (T_\eta=\{x:d_L(x)\ge\eta|L|\}), then every (X\subseteq T_\eta) satisfies (|N_L(X)|\ge q|X|), (q=\eta|L|/((1+\epsilon)d)), so a matching covers at least (min(1,q)|T_\eta|) vertices of (T_\eta).
+
+The valid deficit inheritance is only a typical-vertex statement: for (V(H)=S\sqcup B\sqcup R), (|S|=d-k), and (e(B,R)=o(k|B|)), all but (o(|B|)) vertices have (d_B(b)\ge(1-o(1))k), and every edge with two good endpoints has at least ((1-o(1))k) common neighbors in (B). These common neighbors can be exceptional; do not claim an induced min-degree/codegree subgraph without a separate pruning proof. A prior stronger version was corrected and communicated to Agent 46.
+
+Added the near-split model (K_{d-k}\vee(mK_{k+2})), whose fixed cross-edge has at least ((d-k-1)!(m-1)_{d-k-1}(k+1)!((k+2)!)^{d-k-1}) cycles. This is compatible with the exponent-2 scale for fixed k and has common neighborhood (d-k) for low vertices in different blocks. Added a path-gadget gluing lemma: a clique core joined to disjoint low blocks with rooted path counts (p_i) yields ((s-1)!(m-1)_{s-1}p_0\prod_{i=1}^{s-1}p_i) cycles through a fixed cross-edge. The remaining near-split task is to extract enough disjoint path gadgets from the nonuniform low-side graph while preserving core adjacency.
+
+Relevant notes: `problems/k-cactus-density/im-results/agent63-independent-hub-audit.md`; communications to Agent 46 dated 2026-12-09. No complete solution count change.
