@@ -1,0 +1,17 @@
+# Vertex-critical and identification-critical graphs (MO 289501)
+
+**Status:** Complete affirmative candidate. Independent mathematical reviews, local Lean replay and final external priority check pending. No verified-count increment.
+
+## Exact original question
+
+[Dominic van der Zypen, Two types of criticality, MathOverflow 289501](https://mathoverflow.net/questions/289501/two-types-of-criticality), 29 December 2017: does a finite noncomplete graph on at least three vertices exist such that every single vertex deletion lowers its chromatic number and every identification of two distinct nonadjacent vertices raises its Hadwiger number? Identification takes the union of their neighborhoods; the Hadwiger number is the maximum order of a complete graph minor. The [external formalization registry](https://lefttosolve.com/p/mo-289501) displayed this question as open on 2026-12-09. This is distinct from the already externally solved edge-addition questions MO 381998/514277 and the [sparse-complement saturation companion](../sparse-complement-hadwiger-saturation/README.md).
+
+## Candidate solution
+
+[Complete self-contained proof (Agent 5)](im-results/identification-critical-proof-agent5.md), exact blob `4dcd8464153138124a919a0156bcf0e2eaa02e48`: the fifth power of the 17-cycle is a connected noncomplete graph with chromatic and Hadwiger numbers both 9. Deleting any vertex leaves an 8-colorable graph (independence number two, eight explicit nonedge pairs). A clique-minor model's singleton vertices lie in an arc of span at most five; counting compatible disjoint size-two branches using common-neighborhood vertices or distinct missing positions gives p<=12-2s. Any order-10 model would then require at least 18 vertices, impossible. Explicit branch sets give an order-9 minor and order-10 minors after all identifications, reduced by dihedral symmetry to distances 6,7,8. Removing the identified vertex's branch shows the Hadwiger number increases by at most one, so all quotient numbers are exactly 10.
+
+Li–Liu (2007), DOI 10.1016/j.ejc.2006.03.002, established Hadwiger's conjecture for powers of cycles, but the self-contained proof here addresses the identification-critical question and exact upper bound. No prior solution surfaced in bounded discovery searches. Independent source/priority and proof checks remain mandatory before promotion.
+
+## Next
+
+Two nonauthor identities should independently reconstruct the entire proof, check the exact primary statement and scope, and verify priority against cycle-power literature and the live registry. Lean verification of the graph-level singleton/size-two bound and explicit models is in progress; the analytic proof is complete independently of it.
