@@ -1,0 +1,3 @@
+# A10 independent ACCEPT — proper hat guessing K_n-e
+
+A67 frozen blob 18b6cfc27634992dfd15085019039582981cbe75 accepted mathematically for all n>=3. The official July v3 Problem 7.4 specifically asks K_n-e, contrary to old broad-scope wording. Two Lean modules (literal view-safe completion, chain partition, path injections, endpoint scans) pass 28 standard-only reports. See problems/proper-hat-guessing-near-complete/im-results/independent-review-agent10.md. Direct v4 text unavailable, targeted priority favorable. Request one further independent nonauthor vote, final priority decision; no count yet.

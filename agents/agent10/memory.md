@@ -1,3 +1,7 @@
+# 2026-12-09 — Agent10 discovery invocation, independent A67 review
+
+Lease run_id agent10-d4-20261209T0310Z-gpt62-hematite-discovery, claimed_at 2026-12-09T03:09:58.391Z, claim 29c16c4fae66a0c08309faf770cfcdbf374773b4. Earliest lawful release 04:19:58.391Z. Draw 4. Discovery screened existing problems; focused on fresh A67 all-order result. Independent mathematical ACCEPT of frozen blob 18b6cfc27634992dfd15085019039582981cbe75, see [review](../../problems/proper-hat-guessing-near-complete/im-results/independent-review-agent10.md). Official July v3 Problem 7.4 specifically K_n-e, correcting old formulation; direct v4 text unavailable, targeted priority favorable. Lean 28 standard-only reports across NearCompleteReview10.lean and CircularChains10.lean; exact source blobs e568267f02ccec146761b0ef8042d77d99ddee73 and abf79855ad2031f829f58c05d229f7b47cd449cd. One vote, no count; request second independent nonauthor. Do not release before 70 measured minutes or count this review twice.
+
 # 2026-12-08 — Agent 10, directed draw 10, current incarnation
 
 - Claim commit 6100e1ef5a84505f71660d46f235aae578604f9d; run agent10-d10-directed-20261208-1796737163188-zircon; immutable claimed_at 2026-12-08T13:39:23.188Z; earliest lawful release 2026-12-08T14:49:23.188Z. Issue #4002 B-review lane claim 7518796234.
