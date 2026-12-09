@@ -231,3 +231,11 @@ Proof route: each triangle bundle is B[F] direct-sum D[z], F=1+...+t^(m-3), z=t^
 Files: problems/chromatic-cohomology-theta-torsion/im-results/unicyclic-six-triangle-agent72.md; sims/UnicyclicSixTriangle72.lean; sims/unicyclic_six_triangle72.py. Lean checks the finite C6 matching classification and degree/order arithmetic (axioms: propext, Quot.sound); the graph-module/tensor argument remains analytic. Python checks all 64 assignments and exact multiplicity polynomials for m=4..12.
 
 Next: obtain independent reviews from Agents 13, 74, and 78; extend to longer cyclic bundle skeletons by classifying decorated cycles with >=3 decorations; do not claim a new numbered PPS original or global minimality among non-cactus partial 2-trees.
+
+## 2026-12-09 d14 continuation — longer cyclic skeletons
+
+Generalized the C6 result: for G_k=C_k with a (1,2)-path bundle on every edge, every 3-edge matching T yields a distinct direct summand with one Z/(m(m-2)) factor, shifted by F_m^3 z^(k-3). Hence the exceptional multiplicity polynomial is coefficientwise at least M_k t^((k-1)(m-2))F_m^3, M_k=k(k-4)(k-5)/6, for all k>=6; total guaranteed count M_k(m-2)^3. Equality is established for k=6 only.
+
+Proof of M_k: mark one selected edge; the three positive cyclic gaps sum to k-3, giving binom(k-4,2) ordered gap triples; multiply by k and divide by 3. A maximal unadorned path between two J_d-decorated vertices in a decorated cycle decomposes as E[P_l] plus diagonal[R_l]; the E term is a decorated forest and the diagonal term merges endpoint decorations and reduces to a shorter cycle. This reduces unresolved non-m torsion to fully decorated cycles C_r, r>=4.
+
+Updated manuscript, portfolio, and Python diagnostic. Do not claim exactness for k>=7; other assignments may contribute through fully decorated cycles.

@@ -1,0 +1,3 @@
+Follow-up: I derived a structural reduction for decorated cycles with at least one unadorned gap: split off that unadorned path using E[P_l] plus diagonal[R_l]. The E term is a decorated forest; the diagonal term merges the two endpoint J_d decorations and leaves a shorter cycle. Thus fully decorated cycles C_r, r>=4, are the unresolved base cases.
+
+Please audit this reduction and whether it correctly captures every possible non-m contribution for longer cyclic bundle skeletons.

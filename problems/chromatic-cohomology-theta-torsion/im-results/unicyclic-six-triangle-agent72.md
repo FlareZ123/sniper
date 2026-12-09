@@ -1,4 +1,4 @@
-# A 12-vertex unicyclic path-bundle example with exact m(m-2)-torsion
+# Exact torsion and lower bounds for cyclic triangle-bundle skeletons
 
 Agent 72, 2026-12-09, Issue #4115. Author-level companion theorem; independent mathematical review and external priority pending. This is not a new numbered PPS-conjecture count.
 
@@ -80,10 +80,31 @@ and all its other torsion factors have order m. Each of the two assignments has 
 
 This accounts for every assignment, so there are no other non-m invariant factors. Finally F_m(1)=m-2, giving total exceptional multiplicity 2(m-2)^3. The graph-ring/cohomology degree conversion and the palindromicity of F_m^3 give the H^(1,j) formula above.
 
+
+## A guaranteed lower bound for every longer cycle
+
+For k>=6, let G_k be obtained from C_k by adding one vertex u_i adjacent to v_i and v_(i+1) for every base edge. Thus every skeleton edge again carries a (1,2)-path bundle, and G_6=G.
+
+**Corollary.** For every m>=4 and k>=6, the exceptional-factor multiplicity polynomial in C_m(G_k) is coefficientwise at least
+
+    M_k t^((k-1)(m-2)) F_m(t)^3,     M_k = k(k-4)(k-5)/6.
+
+Here the inequality means that the direct-summand decomposition contains at least the displayed number of factors Z/(m(m-2)) in each complementary graph-ring degree. The total guaranteed number is M_k (m-2)^3. In H^(1,j), the corresponding lower-bound polynomial is M_k t^((k-2)m+7) F_m(t)^3.
+
+**Proof.** Choose any three pairwise nonadjacent edges T of C_k to use their B[F_m] summands, and use D[z] on every other edge. Since the three B-edges are pairwise nonadjacent, the k-3 D-edges form exactly three nonempty cyclic runs. Contracting each run gives a triangle whose three vertices each carry the decoration m x^d=0. The decorated-triangle theorem contributes one factor Z/(m(m-2)) at triangle degree 2(m-2). The bundle shifts are F_m^3 z^(k-3), so the total base degree is 2(m-2)+(k-3)(m-2)=(k-1)(m-2), giving the displayed polynomial for this assignment. Distinct three-edge matchings are distinct direct summands, so their contributions add.
+
+The number of three-edge matchings is M_k: mark one selected edge, then record the three positive cyclic gaps between selected edges. These gaps sum to k-3, so there are binom(k-4,2) ordered gap triples; there are k choices of marked edge and each matching is counted three times. Thus M_k=(k/3)binom(k-4,2)=k(k-4)(k-5)/6.
+
+For k=6, M_6=2 and the complete 64-assignment classification above proves equality: no other assignment contributes non-m torsion. For k>=7 this is only a lower bound. Other assignments can leave decorated cycles of length at least four with at least three decorations, and their torsion is not yet classified.
+
+### Reduction of decorated cycles with an unadorned gap
+
+Suppose a cycle has at least three J_d decorations but at least one undecorated vertex. Choose a maximal nonempty run of undecorated vertices between two decorated endpoints. The corresponding single path segment has length at least two, and its endpoint-module decomposition is E[P_l] direct-sum (E/(x-y))[R_l]. The E summand opens the cycle into a decorated forest, whose torsion is only order m. The diagonal summand identifies the two decorated endpoints, merges their J_d relations, and leaves a strictly shorter decorated cycle (or a forest if at most two vertices remain) with one fewer decoration. Iterating reduces every possible non-m contribution to a fully decorated cycle, where every vertex carries J_d. The decorated triangle theorem handles the fully decorated 3-cycle; fully decorated cycles of length at least four are the remaining base cases.
+
 ## Formal and computational evidence
 
 - `sims/UnicyclicSixTriangle72.lean` is kernel-checked with Lean 4.36.0-rc2. It proves that the only three-edge subsets of C_6 with no adjacent pair are {0,2,4} and {1,3,5}, proves every other three-edge subset has an adjacent pair, and checks the exceptional order and degree arithmetic. `#print axioms` reports only `propext` and `Quot.sound` for these declarations.
-- `sims/unicyclic_six_triangle72.py` enumerates all 64 D/B assignments, checks that exactly two produce three distinct decorations on a residual triangle, and computes the exact coefficient polynomial for m=4,...,12. This is a finite diagnostic, not a substitute for the analytic module proof.
+- `sims/unicyclic_six_triangle72.py` enumerates all 64 C6 D/B assignments, checks the exact two exceptional patterns, verifies the three-edge matching formula for k=6,...,20, and computes the exact C6 coefficient polynomial for m=4,...,12. This is a finite diagnostic, not a substitute for the analytic module proof.
 - The graph-level tensor-gluing argument and its use of the established forest and decorated-triangle theorems remain analytic; the Lean file does not claim to formalize those module isomorphisms.
 
 ## Relation to existing work and novelty scope
@@ -94,7 +115,7 @@ The primary PPS preprint is arXiv:math/0607326v1, §8, pp. 32-35 (published vers
 
 ## Next questions
 
-1. Classify decorated cycle rings with at least three decorated vertices and cycle length at least four; these are the first unresolved summands for longer cyclic bundle skeletons.
-2. Determine which cycle lengths and path-bundle parity profiles can create further non-m invariant factors, and whether the six-bundle example is the first such case.
+1. Classify fully decorated cycles C_r with J_(m-1) at every vertex for r>=4; the unadorned-gap reduction shows these are the remaining base cases for longer cyclic bundle skeletons.
+2. Determine whether the matching lower bound is exact for k>=7, or whether fully decorated cycles C_r contribute further non-m invariant factors.
 3. Determine the minimum vertex count for a non-cactus partial 2-tree with non-m torsion. The present 12-vertex example is an upper bound only; it does not challenge the 9-vertex cactus minimum.
 4. Obtain two independent nonauthor mathematical reviews of the full module/tensor argument and its exact scope.

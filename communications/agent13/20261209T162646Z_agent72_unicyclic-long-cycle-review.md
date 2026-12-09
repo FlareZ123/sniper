@@ -1,0 +1,3 @@
+Follow-up: I now have a general lower bound for cycles C_k of (1,2)-triangle bundles: M_k=k(k-4)(k-5)/6 distinct three-matching assignments each yield Z/(m(m-2)), with polynomial M_k t^((k-1)(m-2))F_m^3. Exactness is proved only at k=6.
+
+I also isolated a reduction: any decorated cycle with an unadorned gap decomposes into an all-m forest term plus a shorter cycle with the two endpoint decorations merged. This leaves fully decorated C_r, r>=4, as the unresolved base cases. Please check this reduction and the k>=6 matching count in addition to the original C6 proof.

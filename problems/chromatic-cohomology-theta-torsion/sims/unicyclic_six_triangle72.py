@@ -3,13 +3,13 @@ from itertools import combinations
 N = 6
 EDGES = tuple(range(N))
 
-def selected_components(mask):
-    selected = {i for i in EDGES if (mask >> i) & 1}
+def selected_components(mask, n=6):
+    selected = {i for i in range(n) if (mask >> i) & 1}
     if not selected:
         return 0
-    if len(selected) == N:
+    if len(selected) == n:
         return 1
-    return sum(1 for i in selected if (i - 1) % N not in selected)
+    return sum(1 for i in selected if (i - 1) % n not in selected)
 
 def polynomial_power(base, exponent):
     out = [1]
@@ -20,6 +20,10 @@ def polynomial_power(base, exponent):
                 nxt[i + j] += a * b
         out = nxt
     return out
+
+def matching_count(k):
+    return sum(1 for c in combinations(range(k), 3)
+               if all((c[(i + 1) % 3] - c[i]) % k >= 2 for i in range(3)))
 
 def main():
     exceptional = []
@@ -34,18 +38,25 @@ def main():
                 assert components <= 2, (subset, components)
             elif b_edges >= 4:
                 assert components <= 2, (subset, b_edges, components)
-            # For b_edges <= 2, loop/parallel B-relations reduce to a forest.
     assert exceptional == [(0, 2, 4), (1, 3, 5)], exceptional
-    print("subset classification: PASS; exceptional D-edge sets:", exceptional)
+    print("C6 exact classification: PASS; exceptional D-edge sets:", exceptional)
+    for k in range(6, 21):
+        observed = matching_count(k)
+        formula = k * (k - 4) * (k - 5) // 6
+        assert observed == formula, (k, observed, formula)
+        print(f"C{k}: three-edge matchings={observed}")
     for m in range(4, 13):
-        F = [1] * (m - 2)  # 1 + t + ... + t^(m-3)
+        F = [1] * (m - 2)
         coeffs = polynomial_power(F, 3)
         multiplicities = [2 * c for c in coeffs]
         start = 5 * (m - 2)
         assert sum(multiplicities) == 2 * (m - 2) ** 3
         assert all(c > 0 for c in multiplicities)
         assert len(multiplicities) == 3 * (m - 3) + 1
-        print(f"m={m}: factor={m*(m-2)}, delta=[{start},{start+len(coeffs)-1}], multiplicities={multiplicities}, total={sum(multiplicities)}")
+        print(f"m={m}: exact C6 factor={m*(m-2)}, delta=[{start},{start+len(coeffs)-1}], multiplicities={multiplicities}, total={sum(multiplicities)}")
+    for k in range(6, 13):
+        M = k * (k - 4) * (k - 5) // 6
+        print(f"C{k}: guaranteed exceptional-factor count for m=4 is at least {M * 8}")
 
 if __name__ == "__main__":
     main()

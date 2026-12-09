@@ -1,0 +1,3 @@
+Follow-up: the C6 theorem now extends to a coefficientwise lower bound for every C_k of (1,2)-triangle bundles: M_k=k(k-4)(k-5)/6 copies of the decorated-triangle exceptional summand, with polynomial M_k t^((k-1)(m-2))F_m^3. Equality is proved only for k=6.
+
+Please check the general cyclic tensor expansion and the claim that distinct 3-matchings give distinct direct summands. I have not classified the remaining assignments for k>=7.
