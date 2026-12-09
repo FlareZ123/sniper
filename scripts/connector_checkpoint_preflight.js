@@ -81,7 +81,7 @@ async function livePortfolioSyntax({revision},reader,client=tools) {
     defectCount:defects.length,defects:defects.slice(0,8).map(({key,...d})=>d)};
 }
 
-async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,checkPortfolioSyntax=false,expandIndexPatches=false,resultRecordsLayout=true}={},client=tools,portfolioReader=null) {
+async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,checkPortfolioSyntax=false,expandIndexPatches=false,resultRecordsLayout=true,checkResultRecords=true}={},client=tools,portfolioReader=null) {
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sha=x=>typeof x==="string"&&x.length===40&&/^[0-9a-f]{40}$/.test(x);
   const object=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
@@ -102,6 +102,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   }
   require(Number.isSafeInteger(maxTreeReads)&&maxTreeReads>=0&&maxTreeReads<=10,"Guard tree-read budget must be 0..10 (0 disables dependency probing; layout reads are separate)");
   require(typeof checkPortfolioSyntax==="boolean","checkPortfolioSyntax must be boolean");
+  require(typeof checkResultRecords==="boolean","checkResultRecords must be boolean");
   require(typeof expandIndexPatches==="boolean","expandIndexPatches must be boolean");
   const manifestPath="agents/"+agent+"/.checkpoint-patches.json";
   let patchTransport=null, portfolioPatch=null;
@@ -168,7 +169,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   const errors=[],warnings=[],changes=[],guardsChecked=[],guardsUnchecked=[];
   const fail=(kind,path,extra={})=>errors.push({kind,...(path?{path}:{}),...extra});
   const commits=new Map(),trees=new Map(),layoutTrees=new Map();
-  let treeReads=0,layoutTreeReads=0,liveRevision=null,portfolioSyntaxReport=null,livePortfolioSyntaxReport=null;
+  let treeReads=0,layoutTreeReads=0,liveRevision=null,portfolioSyntaxReport=null,livePortfolioSyntaxReport=null,resultRecordReport=null;
   async function commit(s){
     if(!commits.has(s)){
       require(sha(s),"Invalid commit reference");
@@ -227,7 +228,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   }
   const changed=new Set(changes.map(x=>x.path));
   if(resultRecordsLayout&&changes.some(c=>c.path.startsWith("results/")))
-    warnings.push("Result-card text, same-dossier status changes, and scoreboard deltas are checked by the publisher, not this metadata preflight.");
+    warnings.push("The publisher still checks exact record modes, affected dossier edits and scoreboard deltas; the bounded result-record syntax report does not verify these.");
   if(!errors.length)for(const p of replayIndexes)if(!changed.has(p))fail("replay-index-not-changed",p);
   const guards=new Map();
   for(const p of changed)if(/^problems\/[a-z0-9][a-z0-9-]*\/.+$/.test(p))guards.set(p.split("/").slice(0,2).join("/"),{automatic:true,explicit:false});
@@ -247,7 +248,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   }
   // Early rejection deliberately avoids fetching live trees or leasing data
   // when the immutable prepared object cannot pass basic input/path checks.
-  const note="Read-only comparison-metadata preflight, not publication or proof review. Does not check exact Git file modes, non-replayed related-file guards outside checked dependencies, index bodies or replay contexts (except the explicitly requested prepared/live portfolio syntax checks, including literal portfolio reconstruction in patch mode), nonportfolio patch base/mode or reconstructed blob checks, count deltas, mathematical dependency completeness, or prior publication reachability. Reconcile ambiguous prior writes before dispatch. The trusted publisher rechecks its full guards and literal replay on fresh main.";
+  const note="Read-only comparison-metadata preflight, not publication or proof review. Does not check exact Git file modes, non-replayed related-file guards outside checked dependencies, index bodies or replay contexts (except the explicitly requested prepared/live portfolio syntax checks, including literal portfolio reconstruction in patch mode), nonportfolio patch base/mode or reconstructed blob checks, scoreboard deltas, result records outside the bounded syntax report, mathematical dependency completeness, or prior publication reachability. Reconcile ambiguous prior writes before dispatch. The trusted publisher rechecks its full guards and literal replay on fresh main.";
   function report(original=null){
     if(validLease(original)){
       const age=(Date.now()-Date.parse(original.claimed_at))/1000;
@@ -257,6 +258,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     const metadataChecksPassed=errors.length===0&&validLease(original);
     return {repository,prepared,parent,liveRevision,checkedAt:new Date().toISOString(),metadataChecksPassed,errors,warnings,changes,treeReads,layoutTreeReads,resultRecordsLayout,guardsChecked,guardsUnchecked,
       ...(patchTransport===null?{}:{patchTransport}),
+      ...(resultRecordReport===null?{}:{resultRecords:resultRecordReport}),
       ...(portfolioSyntaxReport===null?{}:{portfolioSyntax:portfolioSyntaxReport}),
        ...(livePortfolioSyntaxReport===null?{}:{livePortfolioSyntax:livePortfolioSyntaxReport}),
       ...(metadataChecksPassed?{dispatchInputs:{prepared_commit:prepared,agent,run_id:runId,claimed_at:original.claimed_at,...(expandIndexPatches?{expand_index_patches:true}:{}),replay_indexes:JSON.stringify(replayIndexes),record_replay_indexes:JSON.stringify(recordReplayIndexes),promotion_replay:JSON.stringify(promotionReplay),read_dependencies:JSON.stringify(readDependencies)}}:{}),note};
@@ -311,6 +313,70 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     fail(resultRecordsLayout?"pre-migration-parent":"legacy-layout-on-record-parent","results/records",{parent});
     for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"result layout rejected"});
     return report();
+  }
+  // Match scripts/result_records.py: ASCII byte whitespace, LF line
+  // boundaries, optional CR, one valid status/dossier and each required field.
+  // This is a bounded syntax diagnostic, not a review or a count decision.
+  function inspectResultRecord(content) {
+    const lines=content.split("\n");
+    const statuses=lines.map(line=>/^\*\*Status:\*\* (Candidate|Verified)[ \t]*\r?(?![\s\S])/.exec(line)).filter(Boolean);
+    const dossiers=lines.map(line=>/^\*\*Dossier:\*\* \[Problem dossier\]\(\.\.\/\.\.\/(problems\/[a-z0-9][a-z0-9-]*)\/README\.md\)[ \t]*\r?(?![\s\S])/.exec(line)).filter(Boolean);
+    const defects=[];
+    if(!content.startsWith("# "))defects.push({field:"title",expected:"Leading # title"});
+    if(statuses.length!==1)defects.push({field:"Status",expected:"Exactly one Candidate or Verified status line",count:statuses.length,lines:lines.filter(s=>s.startsWith("**Status:**")).slice(0,3).map(s=>s.slice(0,120))});
+    if(dossiers.length!==1)defects.push({field:"Dossier",expected:"Exactly one [Problem dossier](../../problems/<slug>/README.md) line",count:dossiers.length});
+    for(const field of ["Result","Proof","Checks"]){
+      const prefix="**"+field+":** ";
+      const count=lines.filter(line=>line.startsWith(prefix)&&/^[^ \t\r\n\v\f]/.test(line.slice(prefix.length))).length;
+      if(count!==1)defects.push({field,expected:"Exactly one nonempty "+field+" field",count});
+    }
+    return {status:statuses.length===1?statuses[0][1]:null,dossier:dossiers.length===1?dossiers[0][1]:null,defects};
+  }
+  async function inspectResultChanges(){
+    const affected=changes.filter(c=>/^results\/records\/[a-z0-9][a-z0-9-]*\.md$/.test(c.path));
+    if(!affected.length)return {status:"not-applicable",reads:0,records:[],unchecked:[]};
+    if(!checkResultRecords){
+      warnings.push("Result-record syntax checks disabled; the publisher validates both parent and prepared records.");
+      return {status:"disabled",reads:0,records:[],unchecked:affected.map(c=>c.path)};
+    }
+    let reads=0;
+    const records=[],unchecked=affected.slice(16).map(c=>c.path);
+    async function readCard(path,revision,side){
+      try{
+        reads++;
+        const {result:f}=await client.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:revision});
+        require(sha(f?.sha)&&f.encoding==="utf-8"&&typeof f.content==="string"&&!f.git_lfs_pointer,"Incomplete pinned ordinary UTF-8 result record");
+        let bytes=0;
+        for(const ch of f.content){
+          const cp=ch.codePointAt(0);
+          require(cp<0xd800||cp>0xdfff,"Invalid UTF-8 result-record transport");
+          bytes+=cp<0x80?1:cp<0x800?2:cp<0x10000?3:4;
+          require(bytes<=65536,"Result record exceeds 64 KiB diagnostic bound");
+        }
+        // Verify byte identity when the separately documented helper is pasted.
+        // Otherwise rely on fetch_file's exact revision and returned blob pin.
+        if(typeof gitTextBlobIdentity==="function")
+          require(gitTextBlobIdentity(f.content,{maxBytes:65536}).sha===f.sha,"Result record Git blob mismatch");
+        const parsed=inspectResultRecord(f.content);
+        if(parsed.defects.length)fail("malformed-result-record",path,{side,revision,blob:f.sha,defects:parsed.defects});
+        return {revision,blob:f.sha,...parsed};
+      }catch(e){return {revision,unavailable:String(e).slice(0,240)};}
+    }
+    for(const c of affected.slice(0,16)){
+      const before=c.status==="A"?null:await readCard(c.path,parent,"parent");
+      const after=c.status==="D"?null:await readCard(c.path,prepared,"prepared");
+      records.push({path:c.path,change:c.status,parent:before,prepared:after});
+      if(before?.unavailable||after?.unavailable)unchecked.push(c.path);
+      if(before?.dossier&&after?.dossier&&!before.defects.length&&!after.defects.length&&before.dossier!==after.dossier)
+        fail("result-record-dossier-changed",c.path,{parentDossier:before.dossier,preparedDossier:after.dossier});
+    }
+    if(unchecked.length)warnings.push("Some result records were unavailable or beyond the 16-record/32-read diagnostic budget; their syntax was not validated.");
+    const defective=errors.some(e=>e.kind==="malformed-result-record"||e.kind==="result-record-dossier-changed");
+    return {status:defective?"defects":unchecked.length?"partial":"pass",reads,records,unchecked};
+  }
+  if(resultRecordsLayout){
+    resultRecordReport=await inspectResultChanges();
+    if(errors.length){for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"immutable result record rejected"});return report();}
   }
   if(checkPortfolioSyntax){
     if(!changed.has("problems/README.md")){
@@ -406,6 +472,8 @@ async function testCheckpointPreflight(){
   addTree(33,[f("proof.md",120)]);addTree(35,[f("proof.md",122)]);
   addCommit(1,10,[]);addCommit(2,11,[1]);addCommit(3,12,[1]);addCommit(4,13,[1]);addCommit(5,14,[1]);addCommit(6,11,[1],"Review proof without prefix");addCommit(7,15,[1]);addCommit(8,11,[1,3]);addCommit(9,11,[1]);
   let transportFiles=null,manifestText=null;
+  const card="# Sample\n\n**Status:** Candidate\n**Dossier:** [Problem dossier](../../problems/sample/README.md)\n**Result:** theorem\n**Proof:** proof\n**Checks:** pending\n";
+  let beforeCard=card,afterCard=card,recordReads=0,badRecordTransport=false;
   const files=[{filename:"problems/sample/review.md",status:"added"},{filename:"problems/README.md",status:"modified"},{filename:"results/README.md",status:"modified"}];
   let live=3,reads=0,comparisonTooLarge=false;
   const client={mcp__GitHub__fetch:async ({url})=>{
@@ -417,7 +485,7 @@ async function testCheckpointPreflight(){
     reads++;
     const extra=head===id(5)?[{filename:".github/workflows/new.yml",status:"added"}]:head===id(9)?[{filename:"problems/sample/old.md",previous_filename:".github/workflows/old.yml",status:"renamed"}]:[];
     return {result:{base,head,base_commit:{sha:base},merge_base_commit:{sha:base},status:"ahead",ahead_by:1,behind_by:0,total_commits:1,too_large:comparisonTooLarge,files:[...(transportFiles??files),...extra]}};
-  },mcp__GitHub__fetch_file:async ({ref,path})=>{reads++;if(path==="agents/agent8/.checkpoint-patches.json")return {result:{content:manifestText,sha:gitTextBlobIdentity(manifestText,{maxBytes:1024*1024}).sha}};return {result:{sha:id(ref===id(7)?101:100),content:JSON.stringify(ref===id(7)?{...lease,run_id:"other-run"}:lease)}};}};
+  },mcp__GitHub__fetch_file:async ({ref,path})=>{reads++;if(path==="agents/agent8/.checkpoint-patches.json")return {result:{content:manifestText,sha:gitTextBlobIdentity(manifestText,{maxBytes:1024*1024}).sha}};if(path==="results/records/sample.md"){recordReads++;const content=ref===id(1)?beforeCard:afterCard;return {result:{content,encoding:"utf-8",sha:badRecordTransport?id(999):gitTextBlobIdentity(content,{maxBytes:1024*1024}).sha}};}return {result:{sha:id(ref===id(7)?101:100),content:JSON.stringify(ref===id(7)?{...lease,run_id:"other-run"}:lease)}};}};
   const args={resultRecordsLayout:false,prepared:id(2),agent:"agent8",runId:"test-run",readDependencies:{"problems/sample/proof.md":id(120)},replayIndexes:["problems/README.md","results/README.md"],recordReplayIndexes:["problems/README.md"]};
   const good=await checkpointPreflight(args,client);
   req(good.metadataChecksPassed&&good.changes.length===3&&good.guardsChecked.length===2&&good.guardsChecked.every(x=>x.matches)&&good.guardsUnchecked.length===0,"valid metadata and checked guards");
@@ -553,6 +621,43 @@ async function testCheckpointPreflight(){
   transportFiles=[files[0],files[1],files[2],{filename:"results/records/sample.md",status:"added"}];
   const current=await checkpointPreflight(currentArgs,client);
   req(current.metadataChecksPassed&&current.resultRecordsLayout&&current.layoutTreeReads===2&&current.treeReads===0&&current.dispatchInputs,"default current layout accepts a modern parent and new result record");
+  req(current.resultRecords.status==="pass"&&current.resultRecords.reads===1&&current.resultRecords.records[0].prepared.status==="Candidate","default checks added card at exact prepared revision");
+  transportFiles=[files[0],files[1],files[2],{filename:"results/records/sample.md",status:"modified"}];
+  beforeCard=card.replace("Candidate","Internally verified");afterCard=beforeCard;
+  recordReads=0;
+  const bothMalformed=await checkpointPreflight(currentArgs,client);
+  req(!bothMalformed.metadataChecksPassed&&!bothMalformed.dispatchInputs&&bothMalformed.resultRecords.status==="defects"&&recordReads===2&&bothMalformed.errors.filter(e=>e.kind==="malformed-result-record").map(e=>e.side).join(",")==="parent,prepared","historical malformed Q5.5 status blocked on both sides");
+  afterCard=card.replace("Candidate","Verified");
+  const oldMalformed=await checkpointPreflight(currentArgs,client);
+  req(!oldMalformed.dispatchInputs&&oldMalformed.errors.length===1&&oldMalformed.errors[0].side==="parent","prepared repair alone cannot pass malformed parent parser");
+  beforeCard=card;
+  const promotion=await checkpointPreflight(currentArgs,client);
+  req(promotion.metadataChecksPassed&&promotion.resultRecords.status==="pass"&&promotion.resultRecords.records[0].parent.status==="Candidate"&&promotion.resultRecords.records[0].prepared.status==="Verified","ordinary valid status transition");
+  afterCard=afterCard.replace("problems/sample/","problems/other/");
+  const changedDossier=await checkpointPreflight(currentArgs,client);
+  req(!changedDossier.dispatchInputs&&changedDossier.errors.some(e=>e.kind==="result-record-dossier-changed"),"same dossier required");
+  afterCard=card.replace("**Proof:** proof","**Proof:** \t");
+  const blankProof=await checkpointPreflight(currentArgs,client);
+  req(blankProof.errors.some(e=>e.defects?.some(d=>d.field==="Proof")),"empty required field rejected");
+  afterCard=card+"**Status:** Verified\n";
+  const duplicateStatus=await checkpointPreflight(currentArgs,client);
+  req(duplicateStatus.errors.some(e=>e.defects?.some(d=>d.field==="Status"&&d.count===2)),"duplicate valid status rejected");
+  afterCard=card.replace("theorem","é theorem").replaceAll("\n","\r\n");
+  const crlf=await checkpointPreflight(currentArgs,client);
+  req(crlf.metadataChecksPassed&&crlf.resultRecords.status==="pass","UTF-8 and CRLF accepted by byte-format parser");
+  badRecordTransport=true;
+  const unavailableCard=await checkpointPreflight(currentArgs,client);
+  req(unavailableCard.metadataChecksPassed&&unavailableCard.resultRecords.status==="partial"&&unavailableCard.resultRecords.unchecked.length===1&&unavailableCard.warnings.some(w=>w.includes("not validated")),"transport mismatch never reported as syntax pass");
+  badRecordTransport=false;
+  recordReads=0;
+  const disabledCards=await checkpointPreflight({...currentArgs,checkResultRecords:false},client);
+  req(disabledCards.metadataChecksPassed&&disabledCards.resultRecords.status==="disabled"&&recordReads===0,"explicit opt-out preserves metadata-only behavior");
+  transportFiles=[files[0],files[1],files[2],{filename:"results/records/sample.md",status:"removed"}];
+  recordReads=0;
+  const removedCard=await checkpointPreflight(currentArgs,client);
+  req(removedCard.metadataChecksPassed&&recordReads===1&&removedCard.resultRecords.records[0].prepared===null,"deletion validates only parent");
+  beforeCard=card;afterCard=card;
+
   transportFiles=[files[0],files[1],files[2]];
   const oldOption=await checkpointPreflight({...args,maxTreeReads:0},client);
   req(oldOption.errors.some(e=>e.kind==="legacy-layout-on-record-parent")&&!oldOption.dispatchInputs,"legacy mode cannot reinterpret a modern parent");
@@ -561,7 +666,7 @@ async function testCheckpointPreflight(){
   objects.get("/git/trees/"+id(50)).truncated=true;
   let incompleteLayout=false;try{await checkpointPreflight(currentArgs,client);}catch(e){incompleteLayout=/Incomplete direct Git tree/.test(String(e));}
   req(incompleteLayout,"truncated layout probe is inconclusive, never dispatch");
-  return "PASS: current result-record default and exact migration guards; literal patch transport and prepared/live portfolio syntax; dispatch inputs, metadata, lease and dependency guards, bounded tree probes, merge and oversized/truncated responses.";
+  return "PASS: bounded parent/prepared result-record syntax and same-dossier transitions; current result-record default and exact migration guards; literal patch transport and prepared/live portfolio syntax; dispatch inputs, metadata, lease and dependency guards, bounded tree probes, merge and oversized/truncated responses.";
 }
 
 if(typeof module!=="undefined"){
