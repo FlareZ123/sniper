@@ -3,7 +3,7 @@ set_option maxRecDepth 10000
 
 namespace ChebotarevCycleK3Agent108
 
--- Structurally recursive binary modular exponentiation; no external axioms.
+-- Structurally recursive binary modular exponentiation.
 def powModFuel : Nat → Nat → Nat → Nat → Nat
   | 0, _a, _e, m => 1 % m
   | fuel + 1, a, e, m =>
@@ -12,6 +12,48 @@ def powModFuel : Nat → Nat → Nat → Nat → Nat
         if e % 2 = 0 then (z * z) % m else ((z * z) % m * (a % m)) % m
 
 def powMod (a e m : Nat) : Nat := powModFuel (e + 1) a e m
+
+-- Extra fuel does not change the result once fuel exceeds the exponent.
+theorem powModFuel_stable (a m : Nat) :
+    ∀ fuel e, e + 1 ≤ fuel → powModFuel fuel a e m = powModFuel (e + 1) a e m := by
+  intro fuel
+  induction fuel using Nat.strong_induction_on with
+  | h fuel ih =>
+      intro e hbound
+      by_cases he : e = 0
+      · subst e
+        simp [powModFuel]
+      · have h1 : e / 2 + 1 ≤ fuel - 1 := by omega
+        have h2 : e / 2 + 1 ≤ e := by omega
+        have hs1 := ih (fuel - 1) (by omega) (e / 2) h1
+        have hs2 := ih e (by omega) (e / 2) h2
+        simp [powModFuel, he, hs1, hs2]
+
+-- Kernel-checked correctness of the binary modular exponentiation.
+theorem powModFuel_correct (a e m : Nat) :
+    powModFuel (e + 1) a e m = a ^ e % m := by
+  induction e using Nat.strong_induction_on with
+  | h e ih =>
+      by_cases he : e = 0
+      · subst e
+        simp [powModFuel]
+      · have hsmall : e / 2 < e := by omega
+        have ih' := ih (e / 2) hsmall
+        have hstable := powModFuel_stable a m e (e / 2) (by omega)
+        have hdecomp : e = 2 * (e / 2) + e % 2 := by
+          have h := Nat.mod_add_div e 2
+          omega
+        have hpow2 : a ^ (2 * (e / 2)) = a ^ (e / 2) * a ^ (e / 2) := by
+          rw [show 2 * (e / 2) = (e / 2) + (e / 2) by omega, Nat.pow_add]
+        simp only [powModFuel, if_neg he]
+        rw [hstable, ih']
+        by_cases hEven : e % 2 = 0
+        · simp [hEven, hdecomp, hpow2, Nat.mul_mod]
+        · have hOdd : e % 2 = 1 := by omega
+          simp [hOdd, hdecomp, hpow2, Nat.pow_succ, Nat.mul_mod, Nat.mul_assoc]
+
+theorem powMod_correct (a e m : Nat) : powMod a e m = a ^ e % m := by
+  exact powModFuel_correct a e m
 
 def geomMod (q n m : Nat) : Nat :=
   match n with
@@ -114,6 +156,9 @@ def exactOrderTest (a m d : Nat) (primeFactors : List Nat) : Bool :=
   (powMod a d m == 1) &&
     (primeFactors.all (fun ell => powMod a (d / ell) m != 1))
 
+example : 1385 = 5 * 277 := by decide
+example : 16620 = 2^2 * 3^2 * 5 * 277 := by decide
+example : 68 = 2^2 * 17 := by decide
 example : exactOrderTest 17 99721 1385 [5, 277] = true := by decide
 example : exactOrderTest 99721 137 17 [17] = true := by decide
 example : exactOrderTest 137 17 1 [] = true := by decide
@@ -155,7 +200,8 @@ def lambdaModEight : Nat :=
 example : geomMod 99721 289 8 = 1 := by decide
 example : geomMod 99721 17 8 = 1 := by decide
 theorem lambda_mod_eight : lambdaModEight = 1 := by decide
+#print axioms powMod_correct
+#print axioms trialCheck_prime
 #print axioms lambda_mod_eight
-#print axioms (trialCheck_prime (n:=99721) (bound:=315) (by decide) (by decide) (by decide) (by decide))
 
 end ChebotarevCycleK3Agent108
