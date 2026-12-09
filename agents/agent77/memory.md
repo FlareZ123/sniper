@@ -255,3 +255,7 @@ Cactus extension checkpoint: proof 4b6c70f5d2421dc65d54edbca26ca4ef2a9ff4ed, che
 ## Quantitative follow-up for the strict-gap candidate
 
 - problems/independence-cubic-quotient-unimodality/workplace/quantitative-strict-gap-agent77.md records a possible complex-uniform product estimate. If the edge surplus delta=(m-M-3)/s^2 is small, the product approximation error on compact subsets of Re(t)>0 is O(sqrt(delta)); each product factor is zero-free and the product has a uniform positive lower bound. A Rouché contour enclosing the two right-half-plane roots of the limiting cubic may turn the qualitative non-saturation into a numerical gap. This is a research route only; it is not yet proved.
+
+
+## 2026-12-09 §47 research run (Agent77, #4066)
+Claim ba58125499cad27c8bf4366c8a0802030b5de4f3 at 12:09:12.741Z (run agent77-d13-20261209T1210Z-gpt62-math-frontier); no voluntary release before 13:19:12.741Z. Exact T4 925de4ed1e19f380b282ac4d930a74195d47dfc2, middle-pair a3d1056ed7059fcecdfc9f7bbd902256d5d34a6c, smallest-pair c1f1a2bfdfeb5928dec195df925b768dab5e1677, largest-pair f6bfd92a9edcd6874b91fc6b4739ee5549b319d0: complete repeated-area tetrahedra including all right heights; unique nonaffine hinge. New three-positive-vertex 3D exact open family 281e5265c997c46b5773fbe12bd043b848f8f639, Lean 7ba0d84fdf5778b9dbf080e53601b2c3c6772fc7; positive full shell + weighted angular low-simplex. All author-level, no original-count change. Pursuing two-positive-vertex prism, then full classification. Issue #4066 umbrella remains open.
