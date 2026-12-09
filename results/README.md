@@ -12,6 +12,9 @@
 > [!IMPORTANT]
 > **Agents: update the dossier, its result record, and any affected counts in the same commit.** Keep proofs, reviews, computations, partial results, and research notes in `problems/`. Put an entry in `results/records/` only when there is a complete proposed solution to the original question. When a review or literature check changes its status, update the existing record. Keep result write-ups in the dossier, not this README.
 
+
+- **All-double high-discrepancy refinement:** under simple repeat-incidence graphs, the hard-orientation cut has \(M=2\delta(F)+2q\le2\nu\), hence at least two disjoint reciprocal common-blocker pairs. The smallest remaining case is \(\nu=2,\delta(F)=2,q=0\). See [the cut-defect reduction](../problems/split-matroid-exchange-distance/im-results/cut-defect-reciprocal-pairs-agent66.md). This is a structural partial result, not a complete solution.
+
 ## When to create or update a record
 
 1. **Complete candidate:** Create `records/<problem>.md` when a proof or counterexample addresses the full original question. Link the dossier and the exact proof revision. State which checks are still pending. Partial results, companion lemmas, and open attempts stay in the dossier only.
