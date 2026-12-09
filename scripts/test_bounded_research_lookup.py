@@ -11,6 +11,7 @@ import unittest
 
 import bounded_research_lookup as bounded
 import research_lookup as lookup
+import result_record_lookup as result_lookup
 
 
 class TestBoundedLookup(unittest.TestCase):
@@ -238,6 +239,85 @@ class TestBoundedLookup(unittest.TestCase):
                 "expected_blob": pin, "limit": 10}
         result = bounded.batch_page(self.repo, self.rev, json.dumps([case]))
         self.assertEqual(result["cases"][0]["page"]["text"], "x" * 10)
+
+    def make_records(self, count=3):
+        for i in range(count):
+            status = "Verified" if i % 2 else "Candidate"
+            checks = "priority pending" if i % 4 == 0 else "second review pending"
+            self.write(f"results/records/card-{i:04d}.md",
+                       f"# Card {i}\n\n**Status:** {status}  \n"
+                       "**Dossier:** [Problem dossier](../../problems/alpha/README.md)  \n"
+                       "**Result:** priority pending (not a Checks match)  \n"
+                       "**Proof:** proof link  \n"
+                       f"**Checks:** {checks}\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "modern records")
+        self.rev = self.git("rev-parse", "HEAD")
+
+    def test_result_status_exact_fields_and_paging_past_contents_cap(self):
+        self.make_records(1005)
+        with mock.patch.object(lookup, "research_documents", side_effect=AssertionError("unnecessary corpus read")):
+            page = self.page("result-status", "Candidate:PRIORITY PENDING", limit=2)
+            self.assertEqual(page["direct_entries"], 1005)
+            self.assertEqual(page["parsed_counts"], {"Candidate": 503, "Verified": 502})
+            self.assertEqual(page["total_matching_records"], 252)
+            self.assertEqual(page["unclassified_count"], 0)
+            self.assertEqual(page["next_offset"], 2)
+            self.assertEqual([x["title"] for x in page["rows"]], ["Card 0", "Card 4"])
+            row = page["rows"][0]
+            self.assertEqual(row["blob"], self.git("rev-parse", self.rev + ":" + row["source"]))
+            self.assertEqual(row["proof_line"], 6)
+            self.assertEqual(row["checks_line"], 7)
+            self.assertEqual(row["checks_preview"], "priority pending")
+            next_page = self.page("result-status", page["query"], offset=250, limit=2)
+            self.assertEqual([x["title"] for x in next_page["rows"]], ["Card 1000", "Card 1004"])
+            self.assertIsNone(next_page["next_offset"])
+            self.assertEqual(self.page("result-status", "Verified")["total_matching_records"], 502)
+        exact = bounded.record_page(self.repo, self.rev, row["source"], row["checks_line"], row["blob"])
+        self.assertEqual(exact["text"], "**Checks:** priority pending")
+
+    def test_result_status_malformed_historical_and_batch(self):
+        historical = self.rev
+        with self.assertRaises(ValueError):
+            self.page("result-status", "Candidate")
+        self.make_records()
+        pinned = self.rev
+        before = self.page("result-status", "Candidate")
+        self.write("results/records/card-0000.md", "# not a valid card\n")
+        self.write("results/records/card-fenced.md",
+                   "# Fenced\n" + chr(96)*3 + "\n**Status:** Candidate\n"
+                   "**Dossier:** [Problem dossier](../../problems/alpha/README.md)\n"
+                   "**Result:** r\n**Proof:** p\n**Checks:** c\n" + chr(96)*3 + "\n")
+        (self.repo / "results/records/card-link.md").symlink_to("card-0001.md")
+        self.git("add", ".")
+        self.git("commit", "-qm", "bad cards")
+        self.rev = self.git("rev-parse", "HEAD")
+        page = self.page("result-status", "Candidate")
+        self.assertEqual(page["unclassified_count"], 3)
+        self.assertEqual(page["total_matching_records"], 1)
+        self.assertEqual(bounded.lookup_page(self.repo, pinned, "result-status", "Candidate"), before)
+        for query in ("candidate", "Candidate:", "Candidate:\ninvalid", "Other"):
+            with self.assertRaises(ValueError):
+                self.page("result-status", query)
+        requests = [{"kind": "result-status", "query": "Candidate", "limit": 1},
+                    {"kind": "literal", "query": "needle", "limit": 1},
+                    {"kind": "result-status", "query": "Verified", "limit": 1}]
+        with mock.patch.object(result_lookup, "load_result_records",
+                               wraps=result_lookup.load_result_records) as load:
+            batch = bounded.batch_page(self.repo, self.rev, json.dumps(requests))
+            self.assertEqual(load.call_count, 1)
+        self.assertEqual([case["page"]["kind"] for case in batch["cases"]],
+                         ["result-status", "literal", "result-status"])
+        self.assertEqual(batch["cases"][2]["page"]["total_matching_records"], 1)
+
+    def test_result_status_cli(self):
+        self.make_records()
+        command = [sys.executable, bounded.__file__, "--repo", str(self.repo),
+                   "--revision", self.rev, "--kind", "result-status",
+                   "--query", "Candidate", "--limit", "1"]
+        logs = [json.loads(line) for line in subprocess.check_output(command, text=True).splitlines()]
+        self.assertEqual(logs[0]["total_matching_records"], 2)
+        self.assertEqual(logs[1]["status"], "Candidate")
 
     def test_batch_cli_artifact_and_log_case_numbers(self):
         query = json.dumps([{"kind": "slug", "query": "alpha", "limit": 1},

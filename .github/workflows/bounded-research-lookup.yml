@@ -7,13 +7,13 @@ on:
         required: true
         type: string
       kind:
-        description: Exact problem-link slug, literal text, pinned record, or bounded JSON batch
+        description: Exact slug, literal text, pinned line, result status, or bounded JSON batch
         required: true
         type: choice
-        options: [slug, literal, record, batch]
+        options: [slug, literal, record, batch, result-status]
         default: slug
       query:
-        description: Exact slug, literal (max 200 characters), record source path, or JSON array of batch cases
+        description: Exact slug, literal, record path, Candidate or Verified[:Checks literal], or batch JSON
         required: true
         type: string
       line:
@@ -58,6 +58,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts/research_lookup.py
+            scripts/result_record_lookup.py
+            scripts/result_records.py
             scripts/bounded_research_lookup.py
             scripts/test_bounded_research_lookup.py
           sparse-checkout-cone-mode: false
