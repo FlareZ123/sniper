@@ -33,27 +33,27 @@ i&B_i&C_i\\ \hline
 \]
 The multisets agree. Exactly two labels, 21 and 22, have multiplicity two; all others have multiplicity one. In particular, \(B_0\cap C_0=B_1\cap C_1=\varnothing\). The three target elements for row 0 are in donors 2, 3, 4; those for row 1 are in donors 0, 5, 6.
 
-## Hardness and the collapsed forced triple
+## Attempted donor insertions and the collapsed triple
 
-Use bad element 0 for row 0 and bad element 21 for row 1. The six corresponding attempted donor insertions give
+Test outgoing element 0 for row 0 and bad element 21 for row 1. The six corresponding attempted donor insertions give
 \[
 \begin{array}{c|c|c}
 \text{row}&\text{target element}&\text{resulting donor triple}\\ \hline
 0&6&\{0,7,22\}\in\mathcal H\\
 0&22&\{0,10,11\}\in\mathcal H\\
-0&12&\{0,13,14\}\in\mathcal H\\
+0&12&\{0,13,14\}\notin\mathcal H\quad\text{(basis)}\\
 1&0&\{1,2,21\}\in\mathcal H\\
 1&15&\{17,21\}\quad\text{(duplicate element; not a 3-element basis)}\\
 1&18&\{19,20,21\}\in\mathcal H
 \end{array}
 \]
-Each distinguished row has the bad-token witness used by the local pair certificate. One forced nonbasis is no longer a circuit-hyperplane: it collapses because the second copy of 21 is already in donor row 5.
+Only row 1 has the indicated common-bad-label witness (for the listed donors). Row 0 has no such witness from 0, because its third donor completion is a basis. The collision at row 5 is not a circuit-hyperplane: the second copy of 21 is already in that donor. This is not a genuine all-hard pair example.
 
 The remaining four circuit-hyperplanes
 \[
 \{0,4,15\},\quad\{0,5,18\},\quad\{4,17,21\},\quad\{15,18,21\}
 \]
-are compatible with the five distinct forced circuit-hyperplanes. Together the nine triples still form a linear packing. Exhaustive search over the original monotone path class (each step inserts a missing target element into row 0 or 1 and never removes a correct element from the other distinguished row) finds no path of length at most six.
+are compatible with the other five displayed circuit-hyperplanes (including {0,12,13}, which is not the indicated donor replacement). Together the nine triples still form a linear packing. Exhaustive search over the original monotone path class (each step inserts a missing target element into row 0 or 1 and never removes a correct element from the other distinguished row) finds no path of length at most six.
 
 ## Six exchanges with staging
 
@@ -83,7 +83,7 @@ The executable verifier is [verify_repeated_label_staging_agent38.py](../sims/ve
 
 ## One-collision staging lemma
 
-The general local statement is now promoted to [the established two-survivor staging lemma](../results/one-collision-staging-lemma-agent38.md). It proves that, under the stated disjoint-target and genuine-forced-circuit hypotheses, a progress-neutral exchange importing a target-0 element into row 1 exists. In this example the lemma applies with \(u=0\), \(v=21\), and the three row-0 donor bases \(B_2,B_3,B_4\); the forced circuit \(\{0,7,22\}\) certifies the donor side of the displayed staging exchange.
+The general local statement is now promoted to [the established two-survivor staging lemma](../results/one-collision-staging-lemma-agent38.md). It proves that, under the stated disjoint-target and genuine-forced-circuit hypotheses, a progress-neutral exchange importing a target-0 element into row 1 exists. In this example the lemma applies with \(u=0\), \(v=21\), and the two row-0 donor bases \(B_2,B_3\); the forced circuit \(\{0,7,22\}\) certifies the donor side of the displayed staging exchange.
 
 ## Consequence for the proof strategy
 

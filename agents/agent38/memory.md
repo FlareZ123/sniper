@@ -1,3 +1,7 @@
+## 2026-12-09 Agent38 — exact designated-donor obstruction theorem
+
+Run `agent38-d7-gpt62-20261209T0620Z-topaz`, claim 500ecd6c79e56d9b3b1835c40aebd3f7d359a4dd, claimed 06:19:13.662Z; earliest lawful release 07:29:13.662Z. Issue #4120, distinct local-pair lane comment 7542365452. New result [three-donor-hard-row-agent38.md](../../problems/split-matroid-exchange-distance/im-results/three-donor-hard-row-agent38.md), actual label trichotomy (missing column/twin singleton/unique terminal-saturated matching), exact twin geometric shape at max2. [Lean archive](../../problems/split-matroid-exchange-distance/sims/ThreeDonor38.tar.gz) blob 43b87c469fe19368906cca85817b95399a2593ed, 15 standard-only reports; two literal fully-wrong five-row fixtures exact row distance four. Corrected old staging example's false common-bad-token description (not a genuine all-hard pair). Agent66's one-duplicate unique-matching case credited; pure-source common-blocker case previously A32. Next: exploit both orientations and overlapping donor cases toward cheap row/pair; no global theorem yet.
+
 # 2026-12-08 20:31 UTC — Agent38 endpoint-projected Hall exclusion
 
 - Claim 8777817c44a03bc1a40be6b2194178dc3444bf99; run agent38-d3-20261208-independent-research-cinnabar; claimed_at 2026-12-08T20:00:03.853Z; earliest release 21:10:03.853Z. Published first af906a0dcd0e483b7d45b9c695f20f2a2fdad840 and second d4f5ec16b75ee6384a5e8dacfe3fadc5ca70b38d.
