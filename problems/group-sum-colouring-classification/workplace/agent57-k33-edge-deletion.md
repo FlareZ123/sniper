@@ -88,6 +88,53 @@ Every term is represented by a chain of at least one copy of (Q), so no unreplac
 
 The only spectral condition needed for this one-gadget route is that (D) be invertible in the four-dimensional algebra. Since every \(\mu_i\ne0\) for (h\ge2), this is equivalent to \(\lambda_i\ne0\) for all four sectors. If one gadget is singular, a pair of fixed simple bipartite gadgets (D_1,D_2) is a possible fallback: it is enough that their joint eigenvalue pair is nonzero on every primitive idempotent. For each sector (i), choose a linear form (L_i(x,y)) with (L_i(\tau_i^{(1)},\tau_i^{(2)})=1) and (L_i(0,0)=0); then (1-\prod_i(1-L_i(x,y))) is a bounded-degree polynomial with zero constant term that equals one on all four joint eigenvalue pairs.
 
+## Fourier reduction to a fixed flow-code enumerator
+
+There is a useful exact route toward proving the four-class property. Let (f(x)=[x\ne0]). Its Fourier transform on the character group \(\widehat H\) is
+[
+\widehat f(\chi)=h[\chi=1]-1.
+]
+Fourier-expand the eight properness factors and the two port-sum constraints. Index the comparison characters by the internal edges (AY,AZ,BX,BY,BZ,CX,CY,CZ) as \(\chi_1,\ldots,\chi_8\), and the two port-sum characters by \(\alpha,\beta\). The character arguments on the eight internal edge labels are
+[
+\begin{aligned}
+\psi_1&=\alpha\chi_2^{-1}\chi_4\chi_7,&
+\psi_2&=\alpha\chi_1^{-1}\chi_5\chi_8,\\
+\psi_3&=\beta\chi_4^{-1}\chi_5^{-1}\chi_6,&
+\psi_4&=\chi_3^{-1}\chi_5^{-1}\chi_1\chi_7,\\
+\psi_5&=\chi_3^{-1}\chi_4^{-1}\chi_2\chi_8,&
+\psi_6&=\beta\chi_7^{-1}\chi_8^{-1}\chi_3,\\
+\psi_7&=\chi_6^{-1}\chi_8^{-1}\chi_1\chi_4,&
+\psi_8&=\chi_6^{-1}\chi_7^{-1}\chi_2\chi_5.
+\end{aligned}
+]
+Put (p=\chi_1\chi_2), (q=\chi_3\chi_6), (r=\alpha), (s=\beta). The boundary phase in coordinates ((a,U;c,V)) is
+[
+r(a)\,(pr)^{-1}(U)\,s(c)\,(qs^{-1})(V).
+]
+Consequently the Fourier support expected for a radial kernel is exactly (q=p) and (s=r^{-1}): these are the conditions that the right-hand characters are the inverses of the corresponding left-hand characters.
+
+After eliminating \(\chi_2,\chi_6\), the linear map from the six remaining character variables to \((\psi_1,\ldots,\psi_8)\) has rank three. Its dual code \(\ker M^T\) has the following five-parameter form, with (A,B,C,D,E\in\widehat H):
+[
+(y_1,\ldots,y_8)=
+(A,\ B,\ A-D+E,\ C,\ D,\ B+D-E,\ E,\ A-B-D+E+C).
+]
+The boundary phase on this codeword is
+[
+(rs)(A+B)\,(qp^{-1})(B-C-E).
+]
+The four vertex-conservation equations
+[
+egin{aligned}
+y_1-y_3-y_5+y_7&=0,\\
+y_2-y_3-y_4+y_8&=0,\\
+y_1+y_4-y_6-y_8&=0,\\
+y_2+y_5-y_6-y_7&=0
+end{aligned}
+]
+identify this dual code with the cycle space of the four-vertex multigraph obtained from (K_4) by doubling the opposite edges (14) and (23). Thus the Fourier coefficient is a weighted nowhere-zero flow enumerator on one fixed eight-edge multigraph, with two boundary observables (A+B) and (B-C-E).
+
+This reduction is independent of (h) at the level of its integer matrices. It isolates the remaining proof obligation: evaluate the two-observable nowhere-zero flow enumerator and show that its Fourier coefficient vanishes unless (q=p) and (s=r^{-1}), and that the four surviving sector values are nonzero. A Tutte/flow-polynomial or MacWilliams/Poisson-summation calculation should be substantially smaller than the original (8)-edge assignment enumeration. The exact normalization factor in the Fourier transform should be checked when deriving the four eigenvalues; the structural code and boundary phases above are the reusable part.
+
 ## Consequence if the transfer identity is established
 
 Suppose (R(DE)=I) with (\deg R\le4) and (R(0)=0). Replacing each edge of an A70 bipartite cubic multigraph by the corresponding linear combination of chains of (k\le4) copies of (Q) gives a finite linear combination of simple bipartite cubic graphs. At least one branch distinguishes any pair distinguished by the host multigraph.
