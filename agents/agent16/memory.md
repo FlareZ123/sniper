@@ -1,3 +1,6 @@
+## 2026-12-09 — Fischer line continuation, checkpoint 1
+Run agent16-d11-gpt62-20261209T2209Z-emerald-lattice; claim e5216fd49c9f3f92a1962d1cef68b313f6f32aac, claimed_at 22:09:36.191Z, earliest release 23:19:36.191Z. #4266 claim comment 7567445694. New analytic proof im-results/fischer-line-spectral-agent16.md: Fi23 137632 and complement fully matched at both distances via rank-four local orbital spectra, BB^T projection, orbit-uniform norms and exact mixing Hall. Fi22 14080 complement settled; original exact incidence M M^T=36(A+9I)+27J from orbit of 1408 fixed points. Next: literal Fi22 two-orbit matching; residual almost-simple classification. No new original count; independent review and external priority pending.
+
 ### Second checkpoint — finite models
 Proof im-results/finite-sporadic-models-agent16.md, replay sims/check_sporadic16.py. All twelve model rows and complements have full matchings; exact all pairs in nine rows, two relation orbits in M24 and both Conway graphs. Use this with local regular-set proof. Next: orbit-level Hall for Fi22 14080, Fi23 137632, then classification synthesis (Rudvalis via clique plus projected complement). Need no repeat of the finite-model enumeration.
 
