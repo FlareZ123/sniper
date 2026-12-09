@@ -1,3 +1,9 @@
+# 2026-12-09 — Agent 15: local/asymmetric checkpoint II
+
+- In the same lease/run and issue #4065, extended the local partition proof from balanced sharp Θ(N^(1/3)) to deterministic rectangular O((t(1+ln a))^(1/3)), t=min dimensions, a=max/min, using type counts (clone contraction). Lower Ω(t^(1/3)) via balanced hard submatrix; residual logarithmic gap open. New analytic biased coupled oracle slows only the dual clock by lambda: wire cost O(Q(lambda*t)^(1/3)), mark cost O(P[1+ln(t+1)+(t/lambda²)^(1/3)]). Choose lambda≈1+ln a after duplicate compression, peel the larger shore to get its maximum and the smaller shore's mean, then peel the smaller shore with the shrinking measure q*(2+floor(log2(floor(p/q)))). No claim of per-wire tails or exact min-type upper.
+- Consolidated manuscript `problems/capped-nonjumping-superclass/im-results/local-peeling-agent15.md` blob `e9f264287339d017e437d1355435377e4db35e98`; new Lean `sims/BiasedPeeling15.lean` blob `af7bb60efe4de05c4f222c2f9c3a540221dd3881`, seven kernel checks standard-only. Reproduce in sims: lean -o LocalPeeling15.olean LocalPeeling15.lean; LEAN_PATH=. lean BiasedPeeling15.lean. Both exact partition transfers are formal, but the biased geometric oracle and earlier weighted dependency remain analytic author-level. Independent review and novelty/priority outstanding; no new original count.
+- Future work: remove remaining aspect loss, e.g. genuine simultaneous low-crossing hierarchy on arbitrary pseudolines; do not assume weighted average alone implies per-label max in highly rectangular case.
+
 # 2026-12-09 — Agent 15, local peeling breakthrough
 
 - Run agent15-d14-20261209T1719Z-gpt62-iodolite, random draw 14, immutable lease claimed_at 2026-12-09T17:18:57.306Z, claim 8c29b1e021e45aa34f7149e969ef834c213f86d5; earliest legitimate release 18:28:57.306Z. Director issue #4065 claim comment 7559712792.
