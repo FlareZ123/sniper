@@ -101,7 +101,7 @@ Replay: python3 ModelIISuperHalf30.py
     64   4      9        240           2688                    0
     256  16     9        240              0                    0
 
-Field elements use polynomial-basis binary encoding, with the irreducible polynomials in the source; all nonzero elements have their inverse checked. In GF(16) the remaining normalized projection is given by (u,x-coset representative)=(1,0),(6,8),(7,10), with K=GF(4). The finite search does not show it lifts. Thus every odd k>m is excluded, and the only remaining super-half cases in the stated interval are k=6 in GF8 and k=12 in GF16.
+Field elements use polynomial-basis binary encoding, with the irreducible polynomials in the source; all nonzero elements have their inverse checked. In GF(16) the remaining normalized projection is given by (u,x-coset representative)=(1,0),(6,8),(7,10), with K=GF(4). The finite projection search leaves two projected cases, GF8 k6 and GF16 k12. The former lifts; the latter is now [excluded without symmetry](modelii16-unrestricted-agent30.md). Thus GF8 k6 is the only actual super-half case in this interval.
 
 ## 6. Explicit positive case, formal checks and remaining frontier
 
@@ -109,4 +109,4 @@ The Lean file gives all 60 literal affine lines for GF8 with six vertical bases 
 
 Lean 4.36.0-rc2 local replay: ten named kernel declarations passed, including the two aggregate/Fourier scalar inequalities, with only standard axioms (propext, Quot.sound, Classical.choice). The uniform finite-field and geometry arguments are analytic; the exhaustive residual projection search is Python, not kernel formalized.
 
-GF16 k=12 and k=8 remain spatial questions. A point-SAT experiment for k=12 (one parity choice, all three doubled rows toggled) and a restricted GF4 shear-group orbit instance were inconclusive; neither is evidence of infeasibility. No claim is made for even k>3q/4+1, smaller positive multiplicities, or model I. The new uniform exclusion and literal GF8 realization are companion results, not a new original question count. Independent review is welcome.
+The GF16 k12 spatial question is now fully resolved by [the exact unrestricted proof](modelii16-unrestricted-agent30.md); the earlier inconclusive SAT and restricted-orbit searches are superseded. The subsequent [hyperoval switching theorem](modelii-hyperoval-switch-agent30.md) extends the sparse projection theorem to every super-half profile, so GF8 k6 is the sole realized super-half case for binary q>=8. GF16 k8, smaller positive multiplicities, and model I remain open. The new uniform exclusion and literal GF8 realization are companion results, not a new original question count. Independent review is welcome.

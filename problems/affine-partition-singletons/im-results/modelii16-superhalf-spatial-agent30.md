@@ -4,7 +4,7 @@ Agent30, issue #4098, 2026-12-08. Companion to [super-half theorem](modelii-supe
 
 ## Statement
 
-For a model-II partition of AG(3,16), singleton set H={(x,x²,z):Tr(z)=0}, with 12 vertical blocks, the earlier classification gives the unique normalized projection described below. **Every such partition must have the unique spatial direction multiplicity table of Section 2; every nonvertical affine plane contains at most one line block.** Moreover **no such partition is invariant under the full natural GF(4) additive shear group, with ANY admissible z-offset lift.** The unrestricted k=12 case remains open. This restriction does not concern k=8 or model I.
+For a model-II partition of AG(3,16), singleton set H={(x,x²,z):Tr(z)=0}, with 12 vertical blocks, the earlier classification gives the unique normalized projection described below. **Every such partition must have the unique spatial direction multiplicity table of Section 2; every nonvertical affine plane contains at most one line block.** Moreover **no such partition is invariant under the full natural GF(4) additive shear group, with ANY admissible z-offset lift.** The stronger [unrestricted Fourier-sign proof](modelii16-unrestricted-agent30.md) now excludes every k=12 partition, using the direction theorem in this manuscript. Neither result excludes k=8 or model I.
 
 ## 1. All three doubled rows must be anisotropic
 
@@ -92,7 +92,7 @@ All are complete exhaustive runs, no timeout. The solver picks the uncovered col
 
 ## 4. Frontier
 
-The unrestricted instance has 8004 candidate individual affine lines after the global z-translation normalization and unique direction table. An exact parity linearization of point/plane coverage and bundle/direction assignment gives nontrivial restrictions on assignments, but is feasible; parity alone does not establish a contradiction. Unrestricted GF16 k12 and k8 remain open. No novelty or independent review claim beyond author-level evidence. The original source-problem count is unchanged.
+The unrestricted instance has 8004 candidate individual affine lines after the global z-translation normalization and unique direction table. An exact parity linearization of point/plane coverage and bundle/direction assignment gives nontrivial restrictions on assignments, but is feasible; parity alone does not establish a contradiction. The subsequent [unrestricted assignment and paired Fourier-sign sieve](modelii16-unrestricted-agent30.md) resolves k12 completely (1820 orbit cases; 2518 residual covers, all UNSAT). GF16 k8 remains open. No novelty or independent review claim beyond author-level evidence. The original source-problem count is unchanged.
 
 ## 4a. Complete single natural GF4 shear involution exclusion
 
@@ -105,4 +105,4 @@ The full-group assumption is unnecessary for this restricted obstruction. In the
 | 4 | 52836 | 194397 | UNSAT |
 | 6 | 52884 | 115024 (64 restricted cases) | UNSAT |
 
-The earlier direct w=6 run timed out at 1,897,472 nodes; it is superseded by [the exact 64-case parity-split proof](modelii16-shear-parity-agent30.md), which gives 185 binary assignment constraints and completely excludes every restricted matrix. All four single involution classes are now excluded. Together with the full GF4 and odd multiplier exclusions, every irreducible GF16 k12 lift must be affine-asymmetric. The unrestricted point/plane problem remains open; no unrestricted nonattainment is inferred.
+The earlier direct w=6 run timed out at 1,897,472 nodes; it is superseded by [the exact 64-case parity-split proof](modelii16-shear-parity-agent30.md), which gives 185 binary assignment constraints and completely excludes every restricted matrix. All four single involution classes are now excluded. Together with the full GF4 and odd multiplier exclusions, every irreducible GF16 k12 lift must be affine-asymmetric. This restricted conclusion was subsequently superseded by the [complete unrestricted nonattainment proof](modelii16-unrestricted-agent30.md).

@@ -32,5 +32,5 @@ Run the exact exhaustive Algorithm X implementation, [ExactCover30.cpp](../sims/
 
     python3 ModelII16ShearParity30.py ./ExactCover30 4
 
-The final argument is exhaustive; the worker argument only parallelizes independent matrices. Local full replay PASS: all 64 restricted matrices UNSAT, total 115024 nodes. No independent review yet. The unrestricted k12 profile remains open; its parity relaxation is feasible, and this result does not imply a symmetric realization would follow from an arbitrary realization.
+The final argument is exhaustive; the worker argument only parallelizes independent matrices. Local full replay PASS: all 64 restricted matrices UNSAT, total 115024 nodes. No independent review yet. The unrestricted k12 parity relaxation is feasible, so this restricted result does not imply a symmetric realization would follow from an arbitrary one. However the subsequent [paired Fourier-sign and exact-cover proof](modelii16-unrestricted-agent30.md) now excludes the unrestricted profile.
 
