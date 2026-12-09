@@ -245,6 +245,17 @@ The strict pair inequality rules out mixed present/absent internal labels at any
 
 [A28 localized dirty-row excess and focused pivot](im-results/dirty-row-focused-pivot-agent28.md) `1958fcf10487146d6ec5167b1926b77eb2872ba7`: strict disjoint quotas, arbitrary literal repeats; d≤W+E where E=min(max(0,⌊D_dirty/3⌋−1),B⌊D_dirty/6⌋), B=max(0,⌊(r−1)/2⌋−2), D_dirty counts wrong memberships in rows whose endpoint unions contain active repeats of ≥2 colours. E=0 with ≤5 dirty rows or ≤2 low caps. A single isolated-monochrome pivot p with slack target or changing tight colour of pair-sum margin ≥r+2 gives d≤W−d_p+E, sharp r(k−1) if E≤T−c_p (T total agreements, c_p pivot agreements). P-free obstruction extraction and inherited chord support; [Lean](sims/CleanPivot28.lean) `4596d79f56fda297c1ff1481303f993d078421a7` PASS 15 declarations, standard axioms only; [Python](sims/clean_pivot28.py) `fbefc79bccc3631b107c7d4dc769ad7456d8c8d3` PASS 1000 and 300 seeded pairs plus forced branches. Analytic unbounded proof, review/priority pending; no new original count.
 
+
+### Cut-defect refinement of the all-double high-discrepancy branch
+
+In the simple repeat-incidence-graph subcase, the hard-orientation partition (F\sqcup R) satisfies the exact identity
+\[
+M=2\delta(F)+2q
+\]
+for its total monochromatic repeat-edge count (M), where (q) counts labels wholly on one side at both endpoints. The graph-twin bound gives (M\le2\nu), so the intersection matching of reciprocal common-blocker pairs satisfies \(\nu\ge\delta(F)+q\ge2\). The minimal residual is therefore not a single pair: it is a two-unit cut supported by exactly two disjoint reciprocal pairs (\(\nu=2,\delta(F)=2,q=0\)); if \(\delta(F)+q\ge3\), at least three disjoint pairs occur. Full derivation and Lean counting certificate: [cut-defect reciprocal-pair reduction](im-results/cut-defect-reciprocal-pairs-agent66.md).
+
+This does not resolve the two-pair cut, the \(\nu\ge3\) case, parallel repeat edges, or branches with unique labels.
+
 ## Weak disjoint quota routing and rank-six threshold (A28)
 
 [A28 weak disjoint quota routing and exact rank-six threshold](im-results/weak-mono-and-rank-threshold-agent28.md) `47b68521c3662671836a4eb1f70d03a10ed30dc2`: rank ≥3, arbitrary repeats, d≤W if r≤5, k≤5, W≤5, or at most two caps below r−2; exact weak obstruction r=6,k=W=6,d=7 (strict threshold remains r=7). For monochromatic row-local active repeat supports all ranks ≥3 satisfy d≤W−g (g marked cycles); doubled-row marked rotation s−1; ordinary s; sharp r(k−1) when endpoint unions cannot saturate complementary cap pairs. Near-double periodic buffer and rank-four all-half-cap mixed-anchor removal. [Lean](sims/WeakMono28.lean) `7d20ca4b9476597a26199010b463bd036a8c22ab` PASS 19 standard-only lemmas including seven-swap rank-six witness; [Python](sims/weak_mono28.py) `1253b75865308a0eb9172eca03f78ef6c0867811` PASS 2,716 weak mono, 358 union-sharp, 1,420 arbitrary rank 3–5, 1,500 high-cap/short-length cases (shared forced fixtures), exact witness. Inherited reduced lower potential and analytic one-buffer proof. Independent review/priority pending; general weak sharp bound remains open; no original increment.
