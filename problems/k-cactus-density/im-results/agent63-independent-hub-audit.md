@@ -280,3 +280,25 @@ The exceptional-case reductions now give the following chain:
 4. Two-cluster path-product would multiply this by a main-cluster path family through the fixed edge.
 
 The unresolved technical bottleneck is **port alignment**: obtain two disjoint connectors from a main-cluster path family through the fixed edge to two ports (y,z\in L_w), with connector interiors avoiding both path families. The local second-region factorial count is not the obstacle; it is aligning the main-cluster ports and connectors without destroying the large family. Do not claim the two-cluster contradiction complete until this is resolved.
+
+
+### Port-robustness and a conditional two-cluster contradiction
+
+The connector-alignment issue disappears in the exact split model. Let (J=K_s\vee\overline{K_n}), fix a cross-edge (e_0=a_0b_0), and take distinct ports (x,y\in V(J)\setminus\{a_0,b_0\}). For (s\ge4) and (n\ge s+3), there are at least
+[
+P(s,n)=(s-3)!(n-3)_{s-2}
+]
+simple (xy)-paths containing (e_0). To see this, order the core vertices and low vertices alternately along the path, fixing the gap (a_0b_0). If (x,y\in S), there are ((s-3)!(s-2)(n-1)_{s-2}) choices; if one port is low and one core, there are ((s-2)!(s-1)(n-2)_{s-2}); if both are low, there are (s!(n-3)_{s-2}). Each dominates (P(s,n)). Hence for (s=(1-o(1))d), (n/d\to\infty), and (log(n/d)=o(\log d)),
+[
+\log P(s,n)=(2-o(1))d\log d.
+]
+This is a fixed-port statement, not merely a cycle count through an edge.
+
+Now suppose a near-split main cluster (J\subseteq N(u)) has the analogous port-robust path property: for every two distinct ports (x_1,x_2\in J), some edge (f\in J) lies on at least (exp((2-o(1))d\log d)) (x_1x_2)-paths in (J). Let (w\notin N[u]) be a low-codegree counterexample, and let (L_w=H[N_R(w)]) have minimum degree (r=(1-o(1))d), as above. Since (H-w) is 2-connected, set-to-set Menger gives two vertex-disjoint paths from (J) to (L_w), with distinct endpoints (x_1,x_2\in J), (y,z\in L_w), and interiors outside (J\cup L_w\cup\{w\}). The port-robust family in (J) gives many (x_1x_2)-paths containing (f). The avoid-one-port lemma gives ((r-1)!) paths from (y) to (w) avoiding (z); append edge (wz). Concatenating these two path families with the two connectors gives distinct cycles through (f), so
+[
+K(H)\ge \exp((2-o(1))d\log d)\,(r-1)!
+=\exp((3-o(1))d\log d),
+]
+contradicting an exponent-2 upper bound.
+
+Thus the remaining global proof obligation is sharply isolated: establish the fixed-port path property for the actual near-split main cluster (with good connector endpoints), rather than only a large cycle count through one edge. The exact split model satisfies it with the explicit bound above.
