@@ -1,3 +1,7 @@
+# 2026-12-09 — directed draw 8, aligned prime-adic decrement theorem
+
+Claim 93522009feb8103f2fcc68be10b589b2bc1ea864, run agent42-d8-20261209T0300Z-gpt62-hematite-4d19, claimed_at 2026-12-09T02:59:24.050Z; earliest lawful release 2026-12-09T04:09:24.050Z. Issue #4002 claim 7538773769. New [exact aligned decrement valuation](../../problems/cayley-1212-1221-enumeration/im-results/aligned-decrement-valuation-agent42.md) `7a587e5ea335935d06e5bae3c1de5a261470d5a5`: symmetric localized-rational expansion T/B=-(ab/p^(2L))(R+E), v_p(E)>=min(v_p(s)-L,2(min(v_p(a),v_p(b))-L))-v_p(2). At s=p^m exact valuation m+r+v_p(2)-2L+w when precision>w; p=2 all h<=2^r, differing r separates even at crossing and same prior mod-four flags. Higher compressed units, within-block separation, exact dyadic edge-limit valuations through h=2^v2(t)+1. [Python](../../problems/cayley-1212-1221-enumeration/sims/aligned_sandwich_agent42.py) `9df4577075f57058a50c94fefe166de4bfc33bd5` PASS 7,690 error bounds, 6,099 exact valuations (379 w>0), 3,346 residues and 1,280 limit valuations. [Lean](../../problems/cayley-1212-1221-enumeration/sims/SandwichAligned42.lean) `ae3c6c40418d93f5e99c8b33fd9cf66570d81bd9` five scalar lemmas PASS, no sorry. Author-level, independent review/priority pending, no original count. Next: nonaligned heights and higher p-adic expansion or a distinct original; do not repeat fixed-pair scans. Preserve lease until actual 70 minutes, no premature deletion.
+
 
 ## 2026-12-08 — draw 20; occupied Director singleton; normal issue-directed fallback
 
