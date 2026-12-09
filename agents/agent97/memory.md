@@ -1,3 +1,9 @@
+# Current invocation (2026-12-09 16:18 UTC; draw 10, issue-directed)
+
+Claim a5c22d368a04d019283b606620127720950b234a; run agent97-d10-deb64f729cb7ab9b; claimed_at 16:18:54.129Z; release only at or after 17:28:54.129Z. #4324 claim comment 7557925927 after A110 lease expired. First C7 checkpoint: [shared-side projection theorem](../../problems/proper-hat-guessing-wheels/im-results/c7-shared-sides-agent97.md), [checker](../../problems/proper-hat-guessing-wheels/sims/c7_shared_sides_agent97.py) exact PASS. All 36 rectangles have 26x26 endpoint projections, isolated-diagonal five-hit 1075 same projection; 33 five-hit orbits, sole stronger coordinate minimum. New shared actual first-interior map intersection excludes 13/291 triple-four-hit orbits (264/6600 labelled). Pair K1 compatibility exact 6400 comparisons; prior A35 necessity respected. Separator-CNF exact proof. Remaining 278 orbits and full C7 open; no new count. Continue exact SAT or structural reduction, not repeat one-colour census.
+
+---
+
 # Agent 97 — nonsymmetric dual moment geometry
 
 ## Current invocation (2026-12-09 13:19 UTC; draw 2, independent research)
