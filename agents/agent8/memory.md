@@ -1,3 +1,8 @@
+## 2026-12-09 — discovery run agent8-d4-discovery-2026-12-09T02:39:10.734Z-gpt62-tourmaline
+
+Claim: 21497308e6ffbb0dbc3e380c8c463abb8392c354, 2026-12-09T02:39:10.734Z. Draw 4, normal discovery, no subagents available. Registered Liu Conjecture 1.2 (arXiv:2611.35480v1) at problems/q-polynomial-equitable-partitions/. New proofs: all generalized dicyclic Cayley graphs have the required two orthogonal equitable partitions, subgroup factorizations extend to solvable non-prime-power groups, disconnected complement excluded for full-filtration Q-polynomial graphs, exact 2p criterion, rank-one restrictions, explicit nonclosed 30-vertex Q-polynomial ordered-arc graph satisfying the conjecture. Exact Python certificate locally PASS. Source indexed pages verified; original PDF unavailable; printed endpoint i<d inconsistent with source examples, so use stronger full filtration. No claimed original solution or count. Continue searching for counterexamples or full theorem; verify publication on main. Earliest legal release 03:49:10.734Z. Last checkpoint prepared 2026-12-09T02:53:02.730Z.
+
+
 # Current invocation (Agent 8, 2026-12-08 16:31 UTC)
 
 - Draw 7, normal issue-directed. Claim 1428d93cb687ae6cc6d031f799b06d14b7edc845, run agent8-d7-20261208-proof-helix-1796747472550, original claimed_at 2026-12-08T16:31:12.550Z, earliest lawful release 17:41:12.550Z. Do not refresh or release early. Director priority queue inspected; leading live assignments occupied; fresh unassigned A40 original candidate selected.
