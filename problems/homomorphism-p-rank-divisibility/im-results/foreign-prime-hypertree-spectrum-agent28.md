@@ -1,6 +1,6 @@
 # Exact metabelian squarefree-profile spectra with arbitrary permitted foreign primes
 
-**Agent 28; issue #4273; 2026-12-09.** Author-level theorem and analytic proof; independent mathematical reviews and external priority pending. No original-problem count. This extends the alternating-tree theorem in [metabelian-cyclic-interactions-agent28.md](metabelian-cyclic-interactions-agent28.md), which assumes every target prime is 1 modulo the profile modulus. The genuinely new part is the exact mixed-hypertree ideal for an arbitrary prescribed set of foreign primes, without that assumption.
+**Agent 28; issue #4273; 2026-12-09.** Author-level theorem and analytic proof; independent mathematical reviews and external priority pending. No original-problem count. This extends the alternating-tree theorem in [metabelian-cyclic-interactions-agent28.md](metabelian-cyclic-interactions-agent28.md), which assumes every target prime is 1 modulo the profile modulus. The genuinely new parts are the exact mixed-hypertree ideal for an arbitrary prescribed set of foreign primes, and the sharp three-layer solvable ideal using projective incidence and finite Fourier inversion, without that assumption.
 
 ## 1. Statement
 
@@ -27,12 +27,14 @@ A singleton has weight 1. Let g_T=gcd(M, all such weights).
 
 **Theorem A (exact metabelian spectrum).** The normalized squarefree profiles of metabelian allowed targets are precisely those with independently prescribed log coordinates \(\lambda_T\in g_T(\mathbb Z/M)\). This holds already for targets of squarefree exponent. A finite list of such groups (depending on M,Sigma,F) generates all profiles by direct products of powers. In the case F empty this is the previous alternating-tree ideal. For an infinite F the gcd is still achieved by finitely many witnesses, since it is a divisor of M.
 
-**Theorem B (arbitrary allowed scalar foreign primes).** Suppose every l in F is 1 modulo m_Sigma. Set D=gcd(M,{l-1:l in F}), with D=M when F is empty. For a nonsingleton T set
+**Theorem B (exact solvable spectrum for arbitrary permitted foreign primes).** For nonsingleton T put
 \[
-a_T=\gcd(D,\{\operatorname{ord}_r(q):q,r\in T,\ q\ne r\}),\qquad
-b_T=\gcd(D,\{w(t):t\text{ alternating hard tree on }T\}).
+D_T=\gcd\left(M,\{l^{\operatorname{ord}_r(l)}-1:l\in F,r\in T\}\right),\qquad
+d_T=\gcd\left(D_T,\{\operatorname{ord}_r(q):q,r\in T,q\ne r\}\right).
 \]
-Then the exact metabelian ideal is b_T, with no exponent restrictions needed. For solvable allowed targets with source exponent caps e_q>=1, the exact ideal is a_T if all e_q=1 on T, and 1 if any e_q>=2 on T. Singletons are unrestricted. These latter profiles have generators of derived length at most three, source exponent at most the specified caps, and foreign exponent squarefree. When Sigma is nonempty all permitted primes in this scalar case are odd, so by the odd-order theorem every finite allowed target is solvable.
+An empty foreign set contributes just M to the gcd. For solvable allowed targets with source exponent caps e_q>=1, the exact log ideal is d_T if every e_q=1 on T, and 1 if any e_q>=2 on T. Singletons are unrestricted. A finite list of derived-length-at-most-three witnesses, foreign exponent squarefree, realizes every independently prescribed coordinate within these ideals. In particular this is also the exact unrestricted finite-group spectrum when all permitted primes are odd (by the odd-order theorem). No claim for unrestricted nonsolvable targets with an even permitted prime is needed or made here.
+
+If every l in F is 1 modulo m_Sigma, let D=gcd(M,{l-1:l in F}). The solvable ideal reduces to gcd(D, all directed source-pair orders); the metabelian ideal reduces to gcd(D, all alternating hard-tree weights). This scalar special case holds even for unrestricted finite targets, because all permitted primes are odd when Sigma is nonempty.
 
 **Theorem C (arbitrary M'-targets).** Permit all primes coprime to M outside Sigma. For odd M, all normalized profiles occur already with squarefree-exponent metabelian targets. For even M, the exact metabelian ideal at nonsingleton T is 1 if T admits an alternating hard tree of odd weight, and 2 otherwise. The exact ideal for all finite M'-targets (with the stated source exponent caps) is 1 if some e_q>=2 on T or some directed order ord_r(q) with q,r distinct in T is odd, and 2 otherwise. Solvable length-three witnesses suffice; foreign exponent can always be squarefree. In particular the metabelian parity condition and the arbitrary squarefree-exponent parity condition differ, even though no restriction to 1-mod-M foreign primes remains.
 
@@ -153,20 +155,73 @@ Z_H=Z_B+x_q(P-1),\qquad
 \]
 The top coefficient is (-1)^{|R|+1}, a unit. The extension H has derived length at most three, exponent dividing q^2 m (q-primary lifts have order at most q^2, and other prime-primary exponents are unchanged). This supplies a unit for each T containing an allowed squared source prime.
 
-## 8. Exact scalar-foreign and unrestricted consequences
+## 8. Sharp foreign single-action generators for arbitrary solvable targets
 
-If every allowed foreign l is 1 modulo m_Sigma, each foreign hyperedge weight is l-1. A mixed hypertree with a foreign hyperedge has weight divisible by D; a pure hard tree has weight divisible by the alternating-tree gcd. Conversely a pure foreign hyperedge spanning T supplies l-1 as its weight. Theorem A thus gives b_T exactly, including F empty.
+Section 6 gives a necessary divisor d_T. Section 7 supplies all directed source-pair orders, and the unit when any source exponent can be squared. We now prove sharpness of every foreign factor \(l^{\operatorname{ord}_p(l)}-1\) for any p in T. The subtle case is when this foreign prime cannot act with a field size different from 1 modulo the chosen modulus prime on any other source factor. No simultaneous scalar action on T is assumed.
 
-For arbitrary solvable targets, D_T=D in this scalar case. Section 6 gives the necessary ideal a_T when no prime on T may be squared. Section 7 supplies every pair order, and Section 5 with a pure foreign hyperedge supplies every l-1 as a generated ideal. The gcd gives exactly a_T. If any q on T can be squared, the second Section 7 construction supplies a unit. Triangular cancellation over proper supports, as in Section 5, proves independence of all coordinates and finite generation, without violating exponent caps. This proves Theorem B.
+Fix T nonsingleton, p in T, l in F, and put R=T\{p}, m=m_R, f=ord_m(p), \(\alpha=l^{\operatorname{ord}_p(l)}\). Let \(B=V\rtimes C_m\), with \(V=\mathbb F_{p^f}^+\) and faithful scalar action. As before, writing \(P=\prod_{r\in R}(1+x_r)\), \(Z_B=P+f x_p\pmod M\). In particular no cyclic subgroup of B has support containing p and a nonempty subset of R.
+
+For each nonzero F_p-linear form \(\chi\) on V, choose a primitive p-th root zeta in F_alpha, and form the F_alpha-module \(W_\chi\) of dimension m induced from the additive character \(v\mapsto\zeta^{\chi(v)}\). Explicitly the coordinates are indexed by \(C_m\); V acts diagonally by the complement translates of the character and the complement acts by regular permutation. Write \(c_\chi(L)=\#\{b\in C_m:\chi(bL)\ne0\}\) for a projective p-line L of V (meaning that the restriction to L is nonzero). In \(W_\chi\rtimes B\) the section multiplicity over L is \(\alpha^{c_\chi(L)}\). For a cyclic complement subgroup of support S nonempty in R the fixed F_alpha-dimension is m/m_S, hence section multiplicity \(\alpha^{m-m/m_S}\). These follow by counting vectors on which the cyclic generator acts trivially: the p-line acts diagonally, the complement acts in free cycles of length m_S. For a direct sum of t such modules (including copies and the regular complement module with V acting trivially), the complement lift exponent is \(t(m-m/m_S)\); the p-line exponent is the sum of its nontrivial-character contributions.
+
+Let v be a prime divisor of M and K=v_v(M). We show the subgroup generated by top coefficients of these groups and B contains an element whose v-valuation, truncated at K, is at most v_v(alpha-1). This is sufficient for the ideal gcd, prime by prime.
+
+### 8.1. Positive foreign valuation: a first-order witness
+
+Let a=v_v(alpha-1), with 1<=a<K. Use one nontrivial character module \(W_\chi\). Since m and m/m_S are 1 modulo v, binomial expansion gives
+\[
+\alpha^{m-m/m_S}=1\pmod {v^{a+1}}.
+\]
+Every cyclic complement subgroup of B therefore has section multiplier 1 at this precision. Since l is outside T, every cyclic subgroup supported in T projects injectively into B, and B has no mixed p+R support. Thus \(Z_H=P+n_p(H)x_p\pmod{v^{a+1}}\) for \(H=W_\chi\rtimes B\).
+
+For each p-line L, the multiplier is \(1+(\alpha-1)c_\chi(L)\pmod{v^{a+1}}\). There are exactly \(p^{f-1}\) projective lines on which each nonzero linear form is nonzero (subtract the hyperplane lines). Consequently
+\[
+n_p(H)-n_p(B)=(\alpha-1)m p^{f-1}\pmod{v^{a+1}}.
+\]
+The right side has valuation exactly a, since m and p are 1 modulo v. The difference of top logarithms of H and B is this difference times \((-1)^{|R|}\), because \(\log(P+n x_p)=\log P+n x_p/P\). Hence their difference generates the desired v^a valuation. Negative log coefficients are implementable by direct-product powers modulo M. If a>=K there is nothing to prove for v. The argument includes v=2 and does not use a multiplicative-order logarithm.
+
+### 8.2. Foreign valuation zero: projective incidence separates orbits
+
+Now alpha is not 1 modulo v. Let h be its multiplicative order in \(\mathbb F_v^\times\); thus h>1 divides v-1. All source primes are greater than M and hence coprime to h. This implies both p and m are units modulo h. Choose a representative nonzero form from every projective dual line of V; let N be the number of such representatives (also the number of projective lines of V).
+
+Define the N-by-N incidence-complement matrix A, rows dual lines, columns lines L in V, by \(A_{\chi,L}=1\) when the form is nonzero on L and 0 otherwise. For f=1 this is the one-by-one identity. For f>=2 its Gram matrix is
+\[
+A^\mathsf{T}A=p^{f-2}(I+(p-1)J),
+\]
+where J is the all-one matrix. The diagonal counts p^{f-1} forms up to scalar nonzero on a fixed line; distinct projective lines are independent, and the number of forms up to scalar nonzero on both is (p-1)p^{f-2}. Since \(N=(p^f-1)/(p-1)\), we have \(1+(p-1)N=p^f\). The matrix I+(p-1)J is invertible modulo h, with inverse \(I-(p-1)p^{-f}J\). The scalar p^{f-2} is a unit. Thus A is invertible over Z/h (e.g. its Gram matrix gives a left inverse, and a square endomorphism of a finite module with a left inverse is invertible).
+
+Associate to L the vector \(c(L)=(c_\chi(L)\bmod h)_\chi\) in (Z/h)^N. It depends only on the C_m-orbit of L. Distinct orbits give distinct vectors: \(c(L)\) is A times the column vector of multiplicities of all translates bL. That column vector has disjoint support from the one for a different orbit, and its nonzero entries are m divided by the orbit size, units modulo h because m is coprime to h. Invertibility of A proves the claim. This is the key additional mechanism; it does not rely on any action of l on the other source primes.
+
+### 8.3. Finite Fourier inversion isolates a nonzero orbit weight
+
+For each vector \(a=(a_\chi)\in\{0,\ldots,h-1\}^N\), take a direct sum of \(a_\chi\) copies of the corresponding \(W_\chi\), and add enough copies of the regular complement permutation module (V acts trivially) to make the total t a multiple of h. Denote the resulting foreign module by W(a), and set \(H_a=W(a)\rtimes B\). Every such group has squarefree exponent, since its three layers have disjoint prime supports. It has derived length at most three.
+
+Modulo v the complement section multipliers are all 1, by the padding choice, while
+\[
+n_p(H_a)=\sum_{L\in\mathbb P(V)}\alpha^{a\cdot c(L)}
+=\sum_{\mathcal O}|\mathcal O|\,\alpha^{a\cdot c(\mathcal O)}\pmod v.
+\]
+Every orbit size divides m and is 1 modulo v (it is a product of source primes). Suppose all these sums were zero. Fix any orbit O_0; multiply each displayed equality by \(\alpha^{-a\cdot c(O_0)}\) and sum over a. The geometric-series orthogonality identity says the inner sum is h^N when the two vectors agree modulo h and zero otherwise. Indeed it is the product over coordinates of the h-term geometric sum, whose ratio is either 1 or a nontrivial h-th root in F_v. By the orbit separation of Section 8.2 exactly one orbit contributes. The resulting right side is \(h^N|O_0|\ne0\pmod v\), since h is prime to v. This is a contradiction.
+
+Therefore some H_a has n_p(H_a) a unit modulo v. As in the positive-valuation case, its profile is \(P+n_p(H_a)x_p\pmod v\), so its top coefficient is \((-1)^{|R|}n_p(H_a)\), a unit. This proves sharpness when the foreign factor alpha-1 is a v-unit, even if all the foreign pair-field-size factors on R are 1 modulo v. It also provides a constructive finite search or explicit linear combination of group logs; no nonconstructive group existence besides the standard finite-field and cyclic-character facts is used.
+
+### 8.4. Completion of Theorem B
+
+For each support T and each prime v dividing M, choose a source-pair order or a foreign single-action factor minimizing the v-valuation, truncated at v_v(M). Section 7 or Sections 8.1--8.3 supply top log coefficients (or differences) attaining that valuation. Since the necessary bound of Section 6 applies to every such group, their gcd with M is exactly d_T. If any e_q>=2, the q-line obstruction of Section 7 gives a unit without any foreign primes. All witnesses are solvable length at most three, involve no source outside T, and satisfy the caps. For an infinite F only finitely many witnesses are needed, since each prime valuation minimum is attained by some factor if less than the valuation in M.
+
+As before, use Bezout to prescribe the top coefficient and cancel proper-subset log coordinates inductively. This realizes all independent ideals. All foreign primes used in these witnesses occur with exponent at most their first power, and all source exponents are squarefree except the single explicitly permitted squared prime in an obstruction witness. Direct products preserve these properties and the derived-length bound. This proves the full arbitrary-F solvable theorem.
+
+## 9. Scalar-foreign and unrestricted consequences
+
+If every allowed foreign l is 1 modulo m_Sigma, each foreign hyperedge weight is l-1. A mixed hypertree with a foreign hyperedge has weight divisible by D; a pure hard tree has weight divisible by the alternating-tree gcd. Conversely a pure foreign hyperedge spanning T supplies l-1 as its weight. Theorem A thus gives gcd(D, hard-tree weights), including F empty. Theorem B reduces to gcd(D, directed pair orders) because all ord_r(l) are one.
 
 For arbitrary coprime target primes, choose just one foreign prime l with
 \[
 l=1\pmod{m_\Sigma},\quad l=2\pmod{M_{\rm odd}},\quad l=3\pmod4,
 \]
-where M_odd is the odd part of M (omit a modulus of one). The CRT class is coprime to its modulus, so Dirichlet gives such a prime outside Sigma. Then gcd(M,l-1)=1 for odd M and 2 for even M. Theorem B supplies all claimed profiles with this single foreign prime.
+where M_odd is the odd part of M (omit a modulus of one). The CRT class is coprime to its modulus, so Dirichlet gives such a prime outside Sigma. Then gcd(M,l-1)=1 for odd M and 2 for even M. Theorems A and B supply all claimed profiles with this single foreign prime.
 
-For odd M the spectrum is already full, so no further necessity is required. For even M every allowed target is odd, so Section 6 (or its specialization modulo 2) gives the claimed parity necessity for squarefree source primes, because every foreign l is odd. The metabelian necessity reduces the previous hard-tree theorem modulo 2 (also follows from Theorem A, since every foreign hyperedge weight is even). Thus no other permitted foreign primes enlarge these ideals, proving Theorem C.
+For odd M the spectrum is already full, so no further necessity is required. For even M every allowed target is odd, so Theorem B applies to all of them by Feit--Thompson. Every foreign factor is even, giving precisely the parity bound in Theorem C. The metabelian necessity reduces the previous hard-tree theorem modulo 2 (also follows from Theorem A, since every foreign hyperedge weight is even). Thus no other permitted foreign primes enlarge these ideals, proving Theorem C.
 
-## 9. Scope and open extensions
+## 10. Scope and open extensions
 
-This is a complete analytic companion classification for all metabelian targets with arbitrary permitted foreign prime sets; and for general targets in the scalar-foreign and all-coprime cases. The more restrictive arbitrary-F nonmetabelian case is not settled: Section 6 supplies a necessary ideal, and Section 7 plus mixed-hypertree witnesses supplies lower generators. A foreign prime whose action can be nontrivial on some but not all source factors is a genuine additional interaction problem, not covered by the scalar theorem. No novelty or original-Wang-conjecture promotion is claimed. Independent review should focus on the mixed local-cumulant expansion, incidence-tree trimming, and fixed-space norm counts for a foreign primary abelian kernel.
+This is a complete analytic companion classification for all metabelian targets and all solvable targets with arbitrary permitted foreign prime sets; and for unrestricted finite targets whenever all permitted primes are odd, or in the full coprime-prime case. The remaining restricted-prime-set nonsolvable case can only arise for odd M with 2 permitted. Section 6 uses a solvable normal series, so no necessity assertion for that case is inferred. No novelty or original-Wang-conjecture promotion is claimed. Independent review should focus on the mixed local-cumulant expansion, incidence-tree trimming, fixed-space norm counts, the projective incidence inverse modulo h, and the orbit-separating Fourier argument.
