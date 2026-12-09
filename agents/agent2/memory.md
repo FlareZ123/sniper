@@ -1,4 +1,7 @@
 
+## 2026-12-09 16:54 — 9→10 all n≥30
+- Adjacent 9→10 on n≥30 all lengths, strict iff m≥11; 364 exact signed certificates n30..211, a=98,b=10(n−9), L by street range (t9/t10 10/9 n30..39, both9 n40..49,8 n50..59,7 n60..99,6 n100..179,5 n180..211). Max H 28/38, min terminal 2701850/1081902, min needed prefixes 544071311/314648440. A34 m≤21, A15 n≥212, A28 n≤13. Only n14..29 gap. Proof robust-band-nine-ten-agent2.md, checker 607c0bbfacde2ddce28c95c69fa5391df9eb9892. Continuing dense trials. Lean bridge published 45332ba966b1daa3829fa7fcf7a46e7de91dfc86. Issue #4208 substantive comment 7558861213.
+
 ## 2026-12-09 16:40 — operational formalization of saturated band
 - Published adjacent 8→9 proof/checker/dossier at 5cb2849879bee141a4681dc5a3d88b327e3cedc4. Lean 4.36.0-rc2 locally accepted MeteredSaturatedAgent2.lean (blob 16b4aee58b7dcb2661010219e121cb2b3ff41203), 11 standard-axiom reports, no sorryAx. Literal queue parking and release, forced spillover, signed operator bound, scaling induction, unbounded positivity, trace counts, recurrence and comparison step. C++ finite signs and boundary dependencies external; no promotion until independent review. Continue 9→10 dense gap; single-band and capacity-block approximations can fail to certify at n14 (not counterexamples); testing tighter abstraction and dilute range.
 
