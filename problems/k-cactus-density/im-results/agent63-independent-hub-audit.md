@@ -302,3 +302,21 @@ K(H)\ge \exp((2-o(1))d\log d)\,(r-1)!
 contradicting an exponent-2 upper bound.
 
 Thus the remaining global proof obligation is sharply isolated: establish the fixed-port path property for the actual near-split main cluster (with good connector endpoints), rather than only a large cycle count through one edge. The exact split model satisfies it with the explicit bound above.
+
+
+### Quasi-complete split port lemma
+
+The exact split-model port-robustness extends under a simple two-sided typicality hypothesis. Let (S) be a clique of size (s=(1-o(1))d), let (B) have size (n\gg d), and suppose there is (ho=o(1)) such that
+[
+|S\setminus N(b)|\le\rho d\quad(b\in B),\qquad
+|B\setminus N(a)|\le\rho n\quad(a\in S).
+]
+Then for every two distinct ports (x,y\in S\cup B), there is a cross-edge (f=a_0b_0), disjoint from ({x,y}), lying on at least
+[
+(h-3)!\big((1-2\rho)n-O(d)\big)^{h-2}
+]
+simple (xy)-paths, where (h=s-O(1)).
+
+Construction: if a port is in (B), choose a distinct endpoint core neighbor in (S) (each low port has (s-ho d) choices); if it is in (S), use it as the corresponding endpoint core. Choose two further internal core vertices (a_0,c_0), and choose (b_0\in N_B(a_0)\cap N_B(c_0)), which has at least ((1-2\rho)n) choices. Fix the core order with (a_0,c_0) consecutive and in that order; with first and last core endpoints fixed, there are ((h-3)!) such orders. For each of the other (h-2) gaps, choose a distinct low vertex adjacent to both consecutive core vertices. Each pair of core vertices has at least ((1-2\rho)n) common low neighbors, and excluding the ports, (b_0), and at most (h=O(d)) previously chosen lows leaves ((1-2\rho)n-O(d)) choices. The resulting path starts at (x), ends at (y), and contains the fixed edge (a_0b_0). Distinct choices give distinct paths.
+
+Since (h=s-O(1)=(1-o(1))d) and (n/d\to\infty), this gives (log P_{x,y}(f)\ge(2-o(1))d\log d) whenever (log(n/d)=o(\log d)). Thus the conditional two-cluster contradiction above follows as soon as the structural near-split analysis supplies these two-sided typicality conditions on large subsets (S,B), and Menger's connector endpoints are chosen from those subsets.
