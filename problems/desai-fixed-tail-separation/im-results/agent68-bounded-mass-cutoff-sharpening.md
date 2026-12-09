@@ -36,7 +36,7 @@ d_\rho=\frac{a-\ell-e}{2},
 \]
 Write \(m_\rho=d_\rho+1\) for the number of support points. For the empty tail, set \(m_\varnothing=1\).
 
-As in A26, \(f_2,f_3\) fix the parity parameter \(\epsilon\), and on every infinite subsequence on which \(\rho\) is fixed, rationality of \(f_2,f_3,f_4\) makes \(b_\rho(n)\) affine. Put \(c_\rho(n)=b_\rho(n)+\epsilon\). For every \(j\ge0\), the even weighted moment is
+As in A26, \(f_2,f_3\) fix the parity parameter \(\epsilon\), and on every infinite subsequence on which \(\rho\) is fixed, rationality of \(f_2,f_3,f_4\) makes \(b_\rho(n)\) affine. Put \(c_\rho(n)=b_\rho(n)+\epsilon\), where \(\epsilon\in\{0,1\}\) is the A26 parity parameter with \(c_\rho+e\) even. For every \(j\ge0\), the even weighted moment is
 \[
 I_{2j}(n)
 =2\sum_{r=0}^{d_\rho}
