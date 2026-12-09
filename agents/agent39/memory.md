@@ -1,3 +1,7 @@
+## Formal group bridge
+
+WreathGroupBridge39.lean blob 83e982243fd3895d0748cae27970c8d36b2f3e93, 31 named axiom reports PASS, establishes actual inverse nonabelian cocycle parameterizations, induced lift/project formula and one-coordinate support lemma. Supplemental note im-results/joint-family-spectrum-formal-bridge-agent39.md. All-modulus manuscript remains unchanged exact f9ccf45ae96a78794d8d00a28acfcbf50dcb9a95; published commit 8de1b9bd6d988cf676961cd59e346fbaa0bfc059, issue review request 7545192686. Further review requested; no count.
+
 ## All-modulus joint-family breakthrough (same run)
 
 Superseded the odd-modulus restriction by the exact unrestricted/solvable finite-family affine-module theorem for EVERY M, including 2, in im-results/joint-family-spectrum-agent39.md, blob f9ccf45ae96a78794d8d00a28acfcbf50dcb9a95. Full-cyclic-subgroup filter on regular wreath A^B⋊B gives virtual profile Z_A^|B| plus weighted B terms; triangular integral log coefficient |A|^(|B|-1)(-|B|)^(s-1) is a unit at every forbidden modulus. One-stage internal/pair filters prove fixed finite P'-group U, exponent ≤E², E=lcm source exponents, uniform all M. Lean sims/WreathSpectrum39.lean blob 3cb16f1a71e92fc19eec64dca2504d32b5da81f1, all 11 named axiom reports PASS. Two independent nonauthor reviews requested, no original count/priority change. Continue further mathematical work and review assistance rather than re-proving this theorem.
