@@ -1,3 +1,9 @@
+# 2026-12-09 — spectral-saffron (Agent 15)
+
+- Lease claim a27e5ecd84406a277d3f2d63ea63a3b967c7bc1a at 05:29:50.766Z; normal mode draw 13; earliest release 06:39:50.766Z.
+- Director #4334 claimed; A94 weighted-star theorem six components independently ACCEPT, exact CI replay 48237363120 succeeded. See problems/orthant-geodesic-triangle-nonclosed/im-results/weighted-star-review-agent15.md.
+- New author-level uniform three-tripod finite-apex theorem 0<M<2a (closure-only equality, outside above), solving A94's explicit open subcritical branch, plus general-n sufficient bound M/a<2√(n−2). Proof in uniform-apex-agent15.md and checked rational core sims/UniformStarApex15.lean (blob 4712c1f8e67a61e24865a3d2ce4644fb53cde5e5). Independent review requested; original count unchanged. Investigate remaining interval for n≥4.
+
 ## 2026-12-09 — publication-ready five-fan manuscript
 
 The self-contained manuscript is now at `problems/proper-hat-guessing-five-fan/results/proper-hat-guessing-five-fan.md`. It includes the explicit seven-colour tables, the hub's unique-bad-candidate rule, the exhaustive lower-bound certificate, the unrestricted 8-colour counting upper bound, palette restriction for all larger palettes, novelty assessment, and reproducibility commands. The problem README and root results index link to it. The LaTeX table notation was checked and corrected. The result remains internally verified, not externally peer reviewed.
