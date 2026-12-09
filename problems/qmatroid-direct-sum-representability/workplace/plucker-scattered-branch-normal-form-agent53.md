@@ -15,7 +15,7 @@ The scatteredness condition on $S$ says exactly that $\ker\phi_S$ contains no no
 
 ## Conditional rank-nine reduction
 
-Assume additionally that $\operatorname{rank}_F\phi_S=9$. Then $\dim_F\ker\phi_S=1$. Its nonzero generator is nondecomposable, hence has alternating rank four on the five-dimensional space $S$ and a one-dimensional radical. A suitable $F$-basis $e_1,\ldots,e_5$ therefore puts the kernel line in the form
+Assume additionally that $\operatorname{rank}_F\phi_S=9$. Then $\dim_F\ker\phi_S=1$. Scatteredness says that its nonzero generator is nondecomposable, hence has alternating rank four on the five-dimensional space $S$ and a one-dimensional radical. A suitable $F$-basis $e_1,\ldots,e_5$ therefore puts the kernel line in the form
 $$
 \ker\phi_S=F\,(e_1\wedge e_2+e_3\wedge e_4),
 $$
@@ -29,8 +29,19 @@ T_{e_5}=\langle p_{15},p_{25},p_{35},p_{45}\rangle_F
 $$
 is the determinant image of $e_5\wedge S$ and must satisfy $T_{e_5}\cap rT_{e_5}=0$ in the desired representation.
 
-The rank-nine assumption is not established here from the original representation conditions. The case $\operatorname{rank}\phi_S<9$ remains outside this reduction.
+**Important limitation:** rank nine is not a consequence of scatteredness alone by a formal kernel-dimension argument. In fact, there are two-dimensional $F$-subspaces of $\bigwedge^2_F F^5$ whose every nonzero element has alternating rank four. For example, with $\zeta\in F_4$ satisfying $\zeta^2+\zeta+1=0$, put
+$$
+\omega_0=e_1\wedge e_2+e_3\wedge e_4,\qquad
+\omega_1=e_1\wedge e_3+\zeta e_2\wedge e_4+e_3\wedge e_4.
+$$
+The Pfaffian of $a\omega_0+b\omega_1$ on $\langle e_1,e_2,e_3,e_4\rangle$ is
+$$
+a^2+ab+\zeta b^2.
+$$
+This is nonzero for every $(a,b)\ne(0,0)$: if $b\ne0$, a zero would give a root of $t^2+t+\zeta$, impossible because $\operatorname{Tr}_{F_4/F_2}(\zeta)=1$; if $b=0$, it is $a^2$. Thus every nonzero element of $\langle\omega_0,\omega_1\rangle_F$ has rank four and common radical $F e_5$, so this abstract kernel space contains no decomposable bivector despite having dimension two.
 
+This example is an obstruction to the shortcut “scatteredness implies a one-dimensional determinant kernel”; it is **not** asserted to be realizable as $\ker\phi_S$ for a Pluecker point satisfying the original $r$-splitting conditions. The rank-eight (and lower-rank) determinant-map cases therefore require separate treatment, including the Pluecker realizability constraints and the $r$-conditions. The rank-nine normal form below is conditional, not an exhaustive reduction.
+ 
 ## Matrix coordinates and the general kernel relation
 
 Represent the basis vectors as columns $e_i=(x_i,y_i)\in K^2$. A $K$-linear coordinate change and a shear preserving determinants can normalize $e_5=(0,1)$, $e_1=(1,0)$, and $y_1=0$. Put
