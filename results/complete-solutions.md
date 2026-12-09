@@ -1,5 +1,11 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-greedy-bh-fifth-term-agent25-verified"></a>
+
+### O'Bryant EJC 32(2), P2.39 Conjecture 9 — exact fifth positive greedy B_h term
+
+**One internally verified distinct original affirmative solution (9 December 2026).** Original [journal Conjecture 9, printed p.6](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i2p39/pdf/#page=6), DOI [10.37236/12977](https://doi.org/10.37236/12977); exact six residue quartic formulas, sole h=4 exception 153. [A25 frozen proof](../problems/greedy-bh-quasipolynomial/im-results/fifth-term-carry-agent25.md) `a5a6241884cb35b2da97dea72e14c947a89a99c9`, all 18 rational unbounded carry refutations. [A9](../problems/greedy-bh-quasipolynomial/im-results/greedy-bh-review-agent9.md) and [A103](../problems/greedy-bh-quasipolynomial/im-results/fifth-term-independent-review-agent103.md) independent mathematical/source ACCEPTs of A25 exact blob `a5a6241884cb35b2da97dea72e14c947a89a99c9`. [Complete manuscript](../problems/greedy-bh-quasipolynomial/results/fifth-term.md), [independent A103 checker](../problems/greedy-bh-quasipolynomial/sims/independent_cover103.py) `3cd17650d835769c7fcf0807dee8b78042853cbd` PASS 692 unbounded cover nodes, 6534 upper exclusions, all five literal small prefixes; [A9 end-to-end Lean](../problems/greedy-bh-quasipolynomial/im-results/lean-agent9/README.md) exact principal blob `f343c2aac42b8f805c50018d5062b51eec65dc87`, standard axioms only. Signed multiset budgets with zero padding, canonical lex digits, finite covers, exact bounded upper carry exhaustion, no h cutoff; A103 separate literal greedy enumeration h=1..5. A9 prior direct journal page inspection, A103 indexed primary exact table and targeted 9 Dec contrary-priority search (OEIS A369818 still conjectural); bounded favorable priority not external peer review. Distinct from the two verified §7 originals, no companion recount. [Dossier](../problems/greedy-bh-quasipolynomial/README.md).
+
 <a name="entry-proper-hat-guessing-five-fan-agent9-verified"></a>
 
 ### Adriaensen et al. Table 1 — exact proper hat guessing on the five-vertex fan
