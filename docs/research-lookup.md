@@ -138,6 +138,7 @@ For a known exact evidence path, use `targetPath` instead of a directory prefix.
 ```js
 text(await canonicalNavigationAudit({
   source:"catalog-details-20261206-organizer-heading-accounts.md",
+  revision:"c42b82b4b055bbfdbaa92e3b62843de8a421db2d",
   targetPath:"results/README.md"
 }, canonicalIndexReader(tools)));
 ```
