@@ -1,5 +1,15 @@
 # Subset-sum higher design strength
 
+## Current additional necessary reduction: two-slope centering
+
+The residual line-sum identity \(W(y)-P(y)=C\) has a useful consequence from only \(y=0,1\). If \(X\le r\), then \(|2X-r|\le2\); if \(X>r\), then \(|2X-(d+r)|\le e-1\). Combining \(W(y)\le2m\) with the sign of \(C\) further gives:
+- \(C\ge0,\ X\le r\): \(r\le4m\);
+- \(C<0\): \(X\le r\) and \(r(d-r-1)\le4md\);
+- \(C\ge0,\ X>r\): \(r\le e+4m\) or \(d-r<e\).
+
+The exact evaluations, proofs, and limitations are in [the Agent 67 derivation](im-results/agent67-two-slope-centering.md). These are necessary conditions only; the unbounded interior-residue classification remains open.
+
+
 Two distinct internally verified originals: Pavone (2023), odd-characteristic higher-strength question, and Liu–Tang–Fan–Luo (2025), Open Problem 1, punctured cyclic singleton clause. The independently rediscovered Falcone–Pavone (2021) binary original is externally resolved and is not counted. A71 and A18 independently ACCEPT A15's mathematical arguments; A22 and A33 independently ACCEPT the exact A81/A83 cyclic classification with scoped priority PASS. See the [Pavone ledger](../../results/records/subset-sum-higher-design-strength-pavone.md), [Liu et al. ledger](../../results/records/subset-sum-higher-design-strength-op1-punctured-cyclic.md) and [signed binary priority correction](im-results/independent-review-agent18.md).
 
 | Original problem | Result |
