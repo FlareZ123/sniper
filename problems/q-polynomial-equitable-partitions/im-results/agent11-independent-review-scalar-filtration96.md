@@ -116,7 +116,7 @@ There is also a converse not stated explicitly in the manuscript's directed rema
 \[
 A(x^r)=\left(\sum_{s\in S}\omega^{rs}\right)x^r.
 \]
-The Fourier characters \(1,x,\ldots,x^{n-1}\) form a basis, so every polynomial degree space is invariant. Consequently a finite simple loopless digraph admits an injective complex coordinate with full invariant polynomial filtration if and only if it is a directed circulant: the full hypothesis itself gives constant outdegree from \(A1\in U_0\), and the forward theorem then applies. This is a direct extension of the scalar theorem, not a solution of Liu's conjecture.
+The Fourier characters \(1,x,\ldots,x^{n-1}\) form a basis, so every polynomial degree space is invariant. Consequently a finite simple loopless digraph admits an injective complex coordinate with full invariant polynomial filtration if and only if it is a directed circulant: the full hypothesis itself gives constant outdegree from \(A1\in U_0\), and the forward theorem then applies. The eigenfunction identity itself is separately kernel checked in sims/DirectedCirculantCharacters11.lean. That Lean lemma is conditional on an abstract multiplicative character and proves the finite shift-sum identity; it does not formalize existence/injectivity of a primitive complex root of unity or the analytic forward direction. This is a direct extension of the scalar theorem, not a solution of Liu's conjecture.
 
 ## Scope, caveats, and final assessment
 
