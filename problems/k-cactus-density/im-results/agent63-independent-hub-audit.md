@@ -208,3 +208,15 @@ K_e\ge P_1P_2.
 Each pair of internal paths, together with (Q_1,Q_2), gives a simple cycle through (e), and the decomposition recovers the pair, so the cycles are distinct. In a 3-connected graph, two such disjoint connectors are available between disjoint clusters of size at least three by Menger's theorem, after truncating at first/last cluster intersections.
 
 This explains the leverage in the second-cluster obstruction: if each near-split cluster supplies a port-to-port path family of size (exp((2-o(1))d\log d)), their product forces (log K\ge(4-o(1))d\log d), contradicting the exponent-2 upper scale. The unresolved work is to produce the required port-to-port path families under the actual nonuniform hypotheses.
+
+
+For completeness, the matching upper scale for this construction can be bounded uniformly over **all** edges, not just the fixed cross-edge. Every cycle has (h\le d+1) core vertices and (l\le h) low vertices, since the low side is independent. Encode a cycle by an ordered list of its core vertices, an ordered list of its low vertices, and the subset of the at most (h) gaps receiving low vertices. For a fixed edge this gives the crude bound
+[
+K(G)\le 2(d+1)^2\,2^{d+1}(d+1)!\,n^{d+1}.
+]
+Together with the fixed-cross-edge lower bound (K(G)\ge d!(n-1)_d), this yields
+[
+\log K(G)=d\log d+d\log n+O(d+\log n)
+=2d\log d+d\log(n/d)+O(d+\log n).
+]
+Thus if (log(n/d)=o(\log d)), the construction genuinely has (log K(G)=(2+o(1))d\log d) for the maximum over all edges.
