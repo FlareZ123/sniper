@@ -32,8 +32,18 @@ Reproduce with [q6678.py](sims/q6678.py) (blob e0304f963f3c42efe70a3c413c7f40fdd
 
 [Conj. 5.23 record](../../results/records/fernando-kousik-gnq-conj523.md) · [Q6.6 record](../../results/records/fernando-kousik-gnq-q66.md) · [Q6.7 record](../../results/records/fernando-kousik-gnq-q67.md) · [Q6.8 record](../../results/records/fernando-kousik-gnq-q68.md).
 
-All primary v1 statements checked. Searches found no direct independent solution for these four; final priority and two nonauthor reviews per original pending. Q6.4 has an external tracker flag and is not counted here. Q6.5 remains an open research target in this dossier.
+All primary v1 statements checked. Searches found no direct independent solution for these four; final priority and two nonauthor reviews per original pending. Q6.4 has an external tracker flag and is not counted here. Q6.5 is now classified for q=4 (below); the general variable-q problem remains open.
 
 ## Q6.1 — independent complete classification, external-priority hold; Q6.3 — partial
 
 Agent98 proves that Q6.1 has exactly the permutation cases q=4 with e divisible by 4, or q=2^k>=8 with e=4 and k not congruent to 3 mod 4. The proof uses an induced half-trace map, a joint trace-zero obstruction via the Weil bound for half-degree m>=4, a complete q=4 cross-fibre injectivity proof, and a norm-one power map for m=2. The same proof resolves Q6.3 for all q=4, and proves failure for q>=8 except possibly e=4 and k not congruent to 3 mod 4. See [manuscript](im-results/q61-q63-agent98.md) (42f28562e04b5b5fd72a286a24b3b8779fe2d64e), [general q=4 Lean proof](formal/FK98.lean) (526ed2143e2bc8f1a421ca46bc701bd9ea7933d8), [rational identities and cutoff](formal/FK98Rational.lean) (8cf7e7d14b94b959ef570521b20a627f81b1cfa5). All ten key declarations passed Lean 4.36.0-rc2 with standard axioms only. Finite-field cardinality, character sum, and cyclic norm-one group steps remain analytic. The external tracker flags these two questions, so the complete independent Q6.1 result is held for priority adjudication, Q6.3 remains partial, and neither changes the count.
+
+## Q6.5 — all degrees for q=4, general q still open
+
+For the Q6.5 exponent and q=4, the polynomial is a permutation exactly for e=5. [All-degree proof](im-results/q65-q4-agent49.md) (blob ead25a0f6bff0579caaf6b4f04d74df8663e41f7) reduces the odd-e case to a trace-kernel Hermite criterion, with a ten-state periodic parity carry certificate for every odd e>=9; the even case uses bounded-width cyclic carry transfer matrices and a subfield root for 6|e. Exact small-field cases e=4,5,7 finish the classification. The general q reduction also holds, but uniform q>=8 remains unresolved.
+
+- [Finite transfer certificate](sims/transfer65.py) (3bb2cd40537f77b13748a00e5215352de7ab66a5), local Python PASS.
+- [Exact small fields and original exponent](sims/q65finite.py) (170db54e325f751ef2466282bc63bf6da35a927f), local Python PASS.
+- [Odd carry kernel arithmetic](sims/Carry65.lean) (1a7941304d6fac3c80b76695895b43cb9f8463e1), 21 declarations local Lean 4.36.0-rc2 PASS; even transfers Python checked.
+
+This is a partial answer to the variable-q original; no added complete-candidate record or count. Independent review requested.
