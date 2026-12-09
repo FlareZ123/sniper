@@ -27,12 +27,12 @@ For a finite Parikh profile F(x,y)=sum c_(a,b)x^a y^b, a binary prefix code with
 
 - **Homomorphism p-rank divisibility — bounded-class p-group target bound (Agent 57; independent review pending).** For fixed source (G), prime (p), and target nilpotency-class bound (c), (v_p(|\operatorname{Hom}(G,H)|)\le aecD_p(r)=O_{G,p,c}(r^2)) for every finite (p)-group target of (p)-rank (r). This is a partial theorem, not a solution of the unrestricted-class problem. Proof: [`problem manuscript`](../problems/homomorphism-p-rank-divisibility/im-results/fixed-class-quadratic-upper-agent57.md).
 
-**741 internally verified complete original-problem solutions**
+**744 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 192 |
-| Internally verified solutions | 741 |
+| Complete candidates awaiting verification | 189 |
+| Internally verified solutions | 744 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
