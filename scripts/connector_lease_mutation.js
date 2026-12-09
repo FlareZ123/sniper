@@ -58,22 +58,38 @@ async function mutateLease({identity, action, runId, claimedAt, onPrepared = nul
   if (sha(c.sha,"returned commit") !== revision) throw Error("Inconsistent base commit");
   const baseTree = sha(c.tree?.sha,"base tree");
   const root = await readTree(baseTree);
-  const agentsTree = dir(root.get("agents"));
-  // The agents subtree is small relative to the repository. A complete
-  // recursive response saves a serial identity-directory request, which
-  // shortens the claim's CAS window. Never enumerate the full repository.
-  const snapshot = await readTree(agentsTree,true);
-  let folder, entry;
-  if (snapshot !== null) {
-    folder = snapshot.get(identity);
-    if (folder) dir(folder);
-    entry = snapshot.get(identity + "/.lease.json");
-    if (!folder && [...snapshot.keys()].some(p => p.startsWith(identity + "/"))) throw Error("Inconsistent identity subtree");
-  } else {
-    const agents = await readTree(agentsTree);
-    folder = agents.get(identity);
-    entry = folder ? (await readTree(dir(folder))).get(".lease.json") : undefined;
+  // Read only the small agents subtree, not the repository's recursive tree.
+  // Keep the immediate sibling entries at both levels to validate the
+  // *actual prepared tree* before a ref update.
+  async function identityState(rootEntries) {
+    const agentsTree = dir(rootEntries.get("agents"));
+    const snapshot = await readTree(agentsTree,true);
+    let agents, children, folder;
+    if (snapshot !== null) {
+      agents = new Map([...snapshot].filter(([p])=>!p.includes("/")));
+      folder = agents.get(identity);
+      if (folder) dir(folder);
+      const prefix = identity + "/";
+      const descendants = [...snapshot].filter(([p])=>p.startsWith(prefix));
+      if (!folder && descendants.length) throw Error("Inconsistent identity subtree");
+      children = new Map(descendants.filter(([p])=>!p.slice(prefix.length).includes("/")).map(([p,e])=>[p.slice(prefix.length),e]));
+    } else {
+      agents = await readTree(agentsTree);
+      folder = agents.get(identity);
+      children = folder ? await readTree(dir(folder)) : new Map();
+    }
+    return {agents,folder,children,entry:children.get(".lease.json")};
   }
+  function unchangedExcept(before,after,exception,prefix) {
+    for (const p of new Set([...before.keys(),...after.keys()])) {
+      if (p === exception) continue;
+      const a=before.get(p), b=after.get(p);
+      if (!a || !b || a.type !== b.type || a.mode !== b.mode || sha(a.sha,"old sibling") !== sha(b.sha,"prepared sibling"))
+        throw Error("Unsafe prepared lease tree: unexpected change at " + prefix + p);
+    }
+  }
+  const oldState = await identityState(root);
+  const {folder,entry} = oldState;
   if (!folder && normal) return {status:"new-identity-manual",identity,revision};
   let previous = null;
   if (entry) {
@@ -104,6 +120,30 @@ async function mutateLease({identity, action, runId, claimedAt, onPrepared = nul
   const tree = sha((await client.mcp__GitHub__create_tree({repository_full_name:repository,base_tree_sha:baseTree,tree_elements:[element]})).result.sha,"new tree");
   if (tree === baseTree) throw Error("Unexpected unchanged lease tree");
   const commit = sha((await client.mcp__GitHub__create_commit({repository_full_name:repository,message:prefix+": "+action+" lease",tree_sha:tree,parent_sha:revision})).result.sha,"new commit");
+  // A fast-forward CAS alone cannot prevent a commit pointing at the
+  // wrong tree: 4314e83 accidentally used an identity subtree as the root.
+  // Inspect the actual immutable commit and compare every unrelated sibling
+  // by mode, type and object ID. Fail before publishing a malformed tree.
+  const prepared = await get("/git/commits/" + commit);
+  if (sha(prepared.sha,"prepared commit") !== commit || sha(prepared.tree?.sha,"prepared root") !== tree ||
+      !Array.isArray(prepared.parents) || prepared.parents.length !== 1 || sha(prepared.parents[0].sha,"prepared parent") !== revision)
+    throw Error("Unsafe prepared lease commit: parent or root tree mismatch");
+  const proposedRoot = await readTree(tree);
+  unchangedExcept(root,proposedRoot,"agents","");
+  const proposed = await identityState(proposedRoot);
+  unchangedExcept(oldState.agents,proposed.agents,identity,"agents/");
+  unchangedExcept(oldState.children,proposed.children,".lease.json","agents/"+identity+"/");
+  if (action === "claim") {
+    const leaf = proposed.entry;
+    if (!leaf || leaf.type !== "blob" || leaf.mode !== mode || leaf.sha === entry?.sha)
+      throw Error("Unsafe prepared lease tree: claim leaf missing or unchanged");
+    const f = await fetchLease(commit);
+    if (sha(f.sha,"prepared lease blob") !== sha(leaf.sha,"prepared lease tree blob") ||
+        f.encoding !== "utf-8" || f.git_lfs_pointer || f.content !== element.content)
+      throw Error("Unsafe prepared lease tree: incorrect claim bytes");
+  } else if (proposed.entry) {
+    throw Error("Unsafe prepared lease tree: release did not delete lease");
+  }
   // Expose an inert reconciliation record before the ref update, in case
   // the connector interrupts verification or loses the update response.
   if (onPrepared !== null) onPrepared({identity,action,revision,tree,commit,lease:{...lease}});

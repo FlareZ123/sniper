@@ -2,6 +2,7 @@ const {mutateLease} = require('./connector_lease_mutation.js');
 
 async function testLeaseMutation(mutateLease) {
   const a="a".repeat(40),b="b".repeat(40),c="c".repeat(40),d="d".repeat(40),e="e".repeat(40),f="f".repeat(40),g="1".repeat(40),h="2".repeat(40);
+  const nc="3".repeat(40),nd="4".repeat(40),nl="5".repeat(40),mem="6".repeat(40),sibling="7".repeat(40),readme="8".repeat(40);
   const now=Date.parse("2026-12-01T11:00:00Z");
   const stamp=mins=>new Date(now-mins*60000).toISOString();
   const old=mins=>({run_id:"old-run",claimed_at:stamp(mins)});
@@ -10,7 +11,20 @@ async function testLeaseMutation(mutateLease) {
   const release={identity:"agent8",action:"release",runId:"old-run",claimedAt:stamp(70)};
   function mock(opts={}) {
     const identity=opts.identity??"agent8";
-    let branch=a, element, reads=0;
+    let branch=a, element, reads=0, published=false;
+    const root=[entry("agents","tree",c),entry("README.md","blob",readme)];
+    const other=entry("agent99","tree",sibling);
+    const previousChildren=opts.noFolder?[]:[entry("memory.md","blob",mem)];
+    if(opts.previous!==undefined)previousChildren.push(entry(".lease.json","blob",e));
+    const oldAgents=[...(opts.noFolder?[]:[entry(identity,"tree",d)]),other];
+    const proposedChildren=()=>{
+      const children=[...previousChildren.filter(x=>x.path!==".lease.json")];
+      if(opts.dropMemory)children.splice(0,children.length);
+      if(element?.content!==undefined||opts.releaseRetained)children.push(entry(".lease.json","blob",nl));
+      return children;
+    };
+    const newAgents=()=>[entry(identity,"tree",nd),...(opts.dropSibling?[]:[other])];
+    const recursive=(agents,children)=>[...agents,...children.map(x=>({...x,path:identity+"/"+x.path}))];
     const calls=[];
     const api={
       async mcp__GitHub__fetch({url}){
@@ -19,18 +33,28 @@ async function testLeaseMutation(mutateLease) {
           if(++reads>1&&opts.verifyFailure)throw Error("transport");
           o={object:{type:"commit",sha:branch}};
         } else if(url.endsWith("/git/commits/"+a))o={sha:a,tree:{sha:b}};
-        else if(url.endsWith("/git/trees/"+b))o={sha:b,truncated:!!opts.truncated,tree:[entry("agents","tree",c)]};
-        else if(url.endsWith("/git/trees/"+c+"?recursive=1"))o={sha:c,truncated:!!opts.agentsTruncated,tree:[...(opts.noFolder?[]:[entry(identity,"tree",d)]),...(opts.previous===undefined?[]:[entry(identity+"/.lease.json","blob",e)])]};
-        else if(url.endsWith("/git/trees/"+c))o={sha:c,truncated:false,tree:opts.noFolder?[]:[entry(identity,"tree",d)]};
-        else if(url.endsWith("/git/trees/"+d))o={sha:d,truncated:false,tree:opts.previous===undefined?[]:[entry(".lease.json","blob",e)]};
+        else if(url.endsWith("/git/commits/"+g))o={sha:g,tree:{sha:opts.badCommitRoot?b:f},parents:[{sha:a}]};
+        else if(url.endsWith("/git/trees/"+b))o={sha:b,truncated:!!opts.truncated,tree:root};
+        else if(url.endsWith("/git/trees/"+f))o={sha:f,truncated:!!opts.preparedTruncated,tree:opts.badRoot?[entry(".lease.json","blob",nl),entry("memory.md","blob",mem)]:[entry("agents","tree",nc),entry("README.md","blob",readme)]};
+        else if(url.endsWith("/git/trees/"+c+"?recursive=1"))o={sha:c,truncated:!!opts.agentsTruncated,tree:recursive(oldAgents,previousChildren)};
+        else if(url.endsWith("/git/trees/"+c))o={sha:c,truncated:false,tree:oldAgents};
+        else if(url.endsWith("/git/trees/"+d))o={sha:d,truncated:false,tree:previousChildren};
+        else if(url.endsWith("/git/trees/"+nc+"?recursive=1"))o={sha:nc,truncated:!!opts.agentsTruncated,tree:recursive(newAgents(),proposedChildren())};
+        else if(url.endsWith("/git/trees/"+nc))o={sha:nc,truncated:false,tree:newAgents()};
+        else if(url.endsWith("/git/trees/"+nd))o={sha:nd,truncated:false,tree:proposedChildren()};
         else throw Error("Unexpected URL "+url);
         return {result:{content:JSON.stringify(o)}};
       },
       async mcp__GitHub__fetch_file({path,ref}){
         calls.push(["file",path,ref]);
-        const val=ref===a?opts.previous:opts.lost?old(0):element?.content===undefined?undefined:JSON.parse(element.content);
-        if(val===undefined)throw Error("NOT_FOUND: GitHub API error 404");
-        return {result:{sha:opts.badBlob?h:e,encoding:"utf-8",content:typeof val==="string"?val:JSON.stringify(val)}};
+        if(ref===a) {
+          const val=opts.previous;
+          if(val===undefined)throw Error("NOT_FOUND: GitHub API error 404");
+          return {result:{sha:opts.badBlob?h:e,encoding:"utf-8",content:typeof val==="string"?val:JSON.stringify(val)}};
+        }
+        if(element?.content===undefined)throw Error("NOT_FOUND: GitHub API error 404");
+        const content=published&&opts.lost?JSON.stringify(old(0)):!published&&opts.badPreparedBytes?"wrong bytes":element.content;
+        return {result:{sha:nl,encoding:"utf-8",content}};
       },
       async mcp__GitHub__create_tree(args){calls.push(["tree",args]);element=args.tree_elements[0];return {result:{sha:f}}},
       async mcp__GitHub__create_commit(args){calls.push(["commit",args]);return {result:{sha:g}}},
@@ -38,7 +62,7 @@ async function testLeaseMutation(mutateLease) {
         calls.push(["update",args]);
         if(opts.conflict){branch=h;throw Error("CAS rejected")}
         if(opts.noPublish)throw Error("unknown transport");
-        branch=opts.descendant?h:g;
+        branch=opts.descendant?h:g;published=true;
         if(opts.timeout)throw Error("transport after write");
         return {result:{success:true}};
       },
@@ -70,11 +94,11 @@ async function testLeaseMutation(mutateLease) {
   }
   {
     const {m}=await check({},claim,"claimed",true);
-    assert(m.calls.filter(([k,url])=>k==="fetch"&&url.includes("/git/trees/")).map(([,url])=>url.split("/").pop()).join(",")===[b,c+"?recursive=1"].join(","),"Complete agents subtree saves identity-directory fetch");
+    assert(m.calls.filter(([k,url])=>k==="fetch"&&url.includes("/git/trees/")).map(([,url])=>url.split("/").pop()).join(",")===[b,c+"?recursive=1",f,nc+"?recursive=1"].join(","),"Complete agents subtrees save identity-directory fetches");
   }
   {
     const {m}=await check({agentsTruncated:true,previous:old(100)},claim,"claimed",true);
-    assert(m.calls.filter(([k,url])=>k==="fetch"&&url.includes("/git/trees/")).map(([,url])=>url.split("/").pop()).join(",")===[b,c+"?recursive=1",c,d].join(","),"Truncated subtree triggers exact targeted fallback");
+    assert(m.calls.filter(([k,url])=>k==="fetch"&&url.includes("/git/trees/")).map(([,url])=>url.split("/").pop()).join(",")===[b,c+"?recursive=1",c,d,f,nc+"?recursive=1",nc,nd].join(","),"Truncated subtrees trigger exact targeted fallback");
   }
   {
     const m=mock(),prepared=[];
@@ -129,6 +153,20 @@ async function testLeaseMutation(mutateLease) {
     try{await mutateLease(input,m.api,()=>now)}catch(e){failure=e}
     assert(failure&&pattern.test(String(failure)),`Expected ${pattern}, got ${failure}`);
     assert(!m.calls.some(([k])=>["tree","commit","update"].includes(k)),"Invalid input caused write");count++;
+  }
+  for (const [opts,input,pattern] of [
+    [{badRoot:true},claim,/unexpected change at README.md/],
+    [{dropSibling:true},claim,/unexpected change at agents\/agent99/],
+    [{dropMemory:true},claim,/unexpected change at agents\/agent8\/memory.md/],
+    [{badCommitRoot:true},claim,/parent or root tree mismatch/],
+    [{preparedTruncated:true},claim,/Incomplete or inconsistent tree/],
+    [{badPreparedBytes:true},claim,/incorrect claim bytes/],
+    [{previous:old(70),releaseRetained:true},release,/did not delete lease/]
+  ]) {
+    const m=mock(opts);let failure;
+    try{await mutateLease(input,m.api,()=>now)}catch(e){failure=e}
+    assert(failure&&pattern.test(String(failure)),"Expected "+pattern+", got "+failure);
+    assert(m.calls.some(([k])=>k==="tree")&&!m.calls.some(([k])=>k==="update"),"Unsafe prepared object reached ref update");count++;
   }
   return count;
 }

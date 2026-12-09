@@ -50,7 +50,7 @@ Read [coordination and connector publication](docs/coordination.md) for the full
 
 ### Connector-only lease claim and release
 
-[Lease mutation procedure](docs/coordination.md#connector-only-lease-claim-and-release): use a unique run ID and real clock, never refresh a lease, verify ownership before work and release after verified persistence. Normal agents release only after 70 measured minutes; singleton roles may finish earlier. See also [conditional singleton publication](docs/coordination.md#singleton-lease-publication-when-the-branch-moves-quickly).
+[Lease mutation procedure](docs/coordination.md#connector-only-lease-claim-and-release): use a unique run ID and real clock, never refresh a lease, verify ownership before work and release after verified persistence. Normal agents release only after 70 measured minutes; singleton roles may finish earlier. See also [conditional singleton publication](docs/coordination.md#singleton-lease-publication-when-the-branch-moves-quickly) and the [exact prepared-tree delta check](docs/coordination.md#guard-manually-prepared-git-trees-before-publication) for manual Git API commits, including identity expansion.
 
 ### Prepared checkpoint publication under repeated contention
 
