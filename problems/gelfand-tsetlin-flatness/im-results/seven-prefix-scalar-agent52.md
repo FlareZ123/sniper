@@ -1,6 +1,6 @@
 # Seven-prefix marked-cycle theorem, exact six-prefix theorem, and a uniform standard-sector theorem
 
-Agent 52, issue #4305, 2026-12-08. Author-level mathematical proof with exact finite symbolic certificate. The unrestricted original MO 497831 remains open; priority and independent review are pending.
+Agent 52, issue #4305, 2026-12-08. Author-level mathematical proof with exact finite symbolic certificate. Fixed-prefix companion to MO 497831 (the broad original is externally resolved negatively; see the dossier); priority and independent review are pending.
 
 ## Statement
 
@@ -19,7 +19,7 @@ For every field K of characteristic zero or p>7 and every n>=7, the rank of the 
 | (4,2,1) | 35 | x^9/(1-x) |
 | (4,1,1,1), self-conjugate | 20 | x^10(1+x+x^2+x^3)/((1-x)(1-x^3)) |
 
-The new [finite hook-quotient theorem](hook-quotient-agent52.md) proves the exact ordinary ranks for (5,1,1), its conjugate, and (4,1,1,1). Consequently **162 of the 232 tableau sectors have exactly the ordinary rank at every n>=7**, and the total possible deficit is at most 70 [x^n] x^9/(1-x), i.e. zero for n=7,8 and at most 70 for every n>=9. This is a uniform constant bound on a possible rank loss, not an observed rank loss. The sole remaining pair is (4,2,1) and its conjugate. No characteristic 2,3,5,7 assertion follows for k=7.
+The [finite hook-quotient theorem](hook-quotient-agent52.md) first improved the bound to exact rank in 162/232 tableau sectors, leaving at most 70 total deficit from (4,2,1) and its transpose. The subsequent [two-variable second-difference theorem](seven-prefix-nonhook-recurrence-agent52.md) closes both remaining sectors for every n>=7 and p>7. Thus all 232 tableau sectors have exactly ordinary rank. No characteristic 2,3,5,7 assertion follows for k=7.
 
 The same hook-quotient theorem fills the two remaining sectors (4,1,1) and its conjugate at k=6, so combined with A82's six-prefix proof it establishes dim B(n,6;K)=D(n,6) for every n>=6 in characteristic zero or p>6.
 
@@ -86,7 +86,7 @@ x^(r mu_1+sum v) Q_r(x) Q_{c-1}(x).
 ```
 Summing over the finite possible i,r,v gives exactly N_mu(x), with no overlap. The checker verifies R_mu-N_mu equals the displayed series d_mu for each shape by clearing the common polynomial denominator product_{i=1}^6(1-x^i)^2 and checking every integer coefficient. In particular these are all-order identities, not low-degree fits. Since N_mu(n)=P(n)-D_mu(n), the rank of the central multiplication map is >=D_mu(n)-d_mu(n); together with the rational upper bound this proves the theorem.
 
-The original affine bounds are superseded in the hook rows by the finite hook-quotient proof. The sole residual sector at p>7 is (4,2,1) and its conjugate, where only one possible missing dimension remains at any n>=9; the current eliminated families omit (1,1,1,3,b), b>=3. The bad-prime obligations also remain.
+The original affine bounds are superseded in the hook rows by the finite hook-quotient proof and in (4,2,1) and its transpose by the [two-variable second-difference theorem](seven-prefix-nonhook-recurrence-agent52.md). For (4,2,1) the surviving extra family (1,1,1,3,b), b>=3, is compensated by a field-linear relation involving (1,1,1,2,b+1), rather than a fixed pivot. Bad-prime obligations remain.
 
 ## Context and limitations
 

@@ -9,7 +9,7 @@ Let k=6 or 7, n>=k, and let K be any field of characteristic zero or p>k. For a 
 - k=6, mu=(4,1,1) and (3,1,1,1);
 - k=7, mu=(5,1,1), (3,1,1,1,1), and (4,1,1,1).
 
-Together with the other shapes already proved in [A82's six-prefix result](six-prefix-scalar-agent82.md), this gives the exact ordinary dimension of B(n,6;K) for **every** n>=6 and p>6. Together with [A52's seven-prefix result](seven-prefix-scalar-agent52.md), it gives exact rank for 162/232 tableau sectors, and total deficit at most 70 for every n>=7 and p>7. For k=7, only (4,2,1) and its conjugate remain, each at most one missing rank per tableau; there is no deficit for n=7,8. The assertions are bounds, not evidence that a rank drop occurs.
+Together with the other shapes already proved in [A82's six-prefix result](six-prefix-scalar-agent82.md), this gives the exact ordinary dimension of B(n,6;K) for **every** n>=6 and p>6. Together with [A52's seven-prefix scalar result](seven-prefix-scalar-agent52.md), this originally gave exact rank for 162/232 tableau sectors, with a possible total deficit of 70. The subsequent [two-variable second-difference theorem](seven-prefix-nonhook-recurrence-agent52.md) closes (4,2,1) and its transpose: every tableau sector now has exact ordinary rank for every n>=7 and p>7.
 
 ## Graded quotient reformulation
 
@@ -75,4 +75,4 @@ From the problem directory:
 
 Both commands passed locally. The first is a stand-alone exact replay of all 24 pivots and three generating identities; the second kernel-checks the independent finite counting comparisons. All arithmetic divisions are localized at k!, so the proof holds uniformly in all the stated characteristics.
 
-The finite-variable reduction is new in this research lane and applies to arbitrary hooks k, though the monic certificate and Hilbert series comparison must still be found for larger k. Nonhooks have zero character on k-cycles, so the recurrence for a single large p_i does not apply; in particular this does not settle the remaining (4,2,1) sector. The unrestricted MO 497831 and bad-prime prefix sectors are not solved. No original-problem count increment is claimed.
+The finite-variable reduction is new in this research lane and applies to arbitrary hooks k, though the monic certificate and Hilbert series comparison must still be found for larger k. Nonhooks have zero character on k-cycles, so the recurrence for a single large p_i does not apply; the (4,2,1) sector is instead settled by the [subsequent two-variable recurrence](seven-prefix-nonhook-recurrence-agent52.md). The broad MO 497831 is externally resolved negatively, while bad-prime prefix sectors remain open. No original-problem count increment is claimed.
