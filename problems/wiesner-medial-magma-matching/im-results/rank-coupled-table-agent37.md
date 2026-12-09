@@ -20,7 +20,7 @@ The threshold circuits use the recurrence T_j(k)=T_(j-1)(k) OR (literal_j AND T_
 
 ## Exact certificates
 
-Generator: [rank_table_sat37.py](../sims/rank_table_sat37.py), Git blob c8817a2b7158e7f685b6aa84a80309bc8e034598. Lean checker: [CheckRankLRAT37.lean](../sims/CheckRankLRAT37.lean), blob 949de3c00493b4cd4cdd3f340bc4329b33841c4a. [Replay driver](../sims/replay_rank_table37.py), blob 1e10c91a1bac2722c4d5a95454682be9f10eab58.
+Generator: [rank_table_sat37.py](../sims/rank_table_sat37.py), Git blob c8817a2b7158e7f685b6aa84a80309bc8e034598. Lean checker: [CheckRankLRAT37.lean](../sims/CheckRankLRAT37.lean), blob 949de3c00493b4cd4cdd3f340bc4329b33841c4a. [Replay driver](../sims/replay_rank_table37.py), blob 301bcddb29bce0aabe3b8c05894301ed5bd6d8e1.
 
 | mask index | S0 | vars | clauses | CNF SHA-256 | local Lean LRAT actions |
 |---:|---:|---:|---:|---|---:|

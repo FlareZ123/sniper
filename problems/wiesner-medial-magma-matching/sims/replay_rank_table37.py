@@ -24,7 +24,7 @@ def main():
             subprocess.run(["python3",str(here/"rank_table_sat37.py"),str(i),str(cnf)],check=True)
             actual=hashlib.sha256(cnf.read_bytes()).hexdigest()
             if actual!=HASHES[i]: raise RuntimeError(f"CNF hash mismatch {i}: {actual}")
-            result=subprocess.run(["cadical","--lrat","--no-binary",f"-t{a.seconds}",str(cnf),str(lrat)])
+            result=subprocess.run(["cadical","--lrat","--no-binary","-t",str(a.seconds),str(cnf),str(lrat)])
             if result.returncode!=20: raise RuntimeError(f"not UNSAT {i}: {result.returncode}")
             subprocess.run(["lean","--run",str(here/"CheckRankLRAT37.lean"),str(cnf),str(lrat)],check=True)
             print(f"VERIFIED {i} {actual}",flush=True)
