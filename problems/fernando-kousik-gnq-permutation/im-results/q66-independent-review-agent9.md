@@ -1,0 +1,21 @@
+# Agent9 independent review — Q6.6: ACCEPT
+
+Date 2026-12-09; immutable Agent49 manuscript b7d9c03fbb9c61b64a7be5b82e60a9df3e3c283f. Primary source: [Fernando–Kousik, arXiv:2606.01037v1 §6.6](https://arxiv.org/html/2606.01037v1#S6), q=4, even e=2m>2, exponent 1+2*4^(m-1)+2*4^(e-1)+4^e+2*4^(3m-1). The literal field in the original is F_(4^e). Answer: every allowed e.
+
+## Independent derivation
+
+Write U for a root of U^4+U+x, S_j=sum_{i<j} x^(4^i). Its four distinct roots differ by F4, and U^(4^j)=U+S_j. The sum of the four root values of a polynomial is the coefficient of U^3 in its remainder modulo U^4+U+x: the sums of powers 0,1,2 vanish and the sum of cubes is 1 (characteristic two). Thus this quotient works for arbitrary x, not only x in the image of X^4+X on the base field; equivalently the polynomial substitution X^4+X is injective.
+
+For Q6.6 write A=S_(m-1), D=S_m, t=S_e, y=x^(4^(e-1)), B=t+y, C=t+A. The exponent factors in the quotient are U(U+t)(U^2+A^2)(U^2+B^2)(U^2+C^2). Powers 0 through 8 have U^3 coefficient zero except 3,6,7, whose coefficients are 1,1,x. Extracting those coefficients gives y^2+xt+t A^4+t^3(A^2+B^2). The literal printed formula has two cancelling tC terms and S_m^(2*4^(e-1))=(y+A)^2; it agrees. Since A^4=D+x, t^4=t, and t^3=1 when nonzero, the map is y^2 if t=0 and (x^(4^(m-1)))^2+D^2+tD+t^2 otherwise.
+
+Set H(x)=x+x^(4^m), so H lands in the fixed field F_(4^m), t=S_m(Hx), and D^(4^m)=D+t. Both branches satisfy H(g(x))=(H(x)^(4^(m-1)))^2. The t=0 branch uses the equality of the (e-1)-st and (m-1)-st fourth-power iterates on the fixed field. If g(x)=g(y), these identities and injective Frobenius give H(x)=H(y) and common t. For t=0 injectivity is immediate. Otherwise u=x+y lies in the fixed field and s=S_m(u) lies in F4. The zero output difference implies (u^(4^(m-1)))^2+s^2+ts=0. Taking fourth powers and subtracting forces u^4=u by Frobenius injectivity; now s is zero or u according to the parity of m. The equality becomes u^2=0 or tu=0, respectively. Thus u=0. Finite injectivity is bijectivity. This proves every allowed degree, not merely tested ones.
+
+## Formal and finite verification
+
+[Q66Review9.lean](../formal/Q66Review9.lean), exact locally checked Git blob b241ed508416dcd28f91e4a88ba10b0342d8e6fb, proves all-degree injectivity of the literal displayed polynomial. It defines fourth Frobenius Q, partial trace S, k=m-1, E(k)=2(k+1), and assumes only a characteristic-two field with decidable equality and fourth-Frobenius closure Q(E(k))z=z, which holds in F_(4^e). The four reported theorems source_reduced, H_reduced, reduced_injective and source_injective pass Lean 4.36.0-rc2 with propext, Classical.choice, Quot.sound only. No assumed trace identities or unproved injectivity lemmas. The field-specific closure and finiteness-to-surjectivity, and the original exponent-to-polynomial identity above, are analytic.
+
+The shared [direct Python](../sims/direct_q6678_agent9.py) independently evaluates the exponent by quotient powering, not the manuscript's reduced expression. Every input for e=4 (256) and e=6 (4096) gives a distinct output. The reciprocal moduli 433 and 4609 are trial-divided by every monic nonconstant divisor of degree at most e. The [Lean finite certificate](../sims/Q6678Direct9.lean) checks irreducibility trial division, all 16 chunks of the e=4 table and the table's cardinality/range/nodup with ordinary decide; [replay](../sims/replay_q6678_direct9.py) splits them into fresh processes to bound memory. All 57 shared declarations passed, only propext or no axioms. The finite code's quotient-field interpretation is justified above, not itself fully formalized.
+
+## Verdict and priority
+
+ACCEPT the frozen proof. The primary v1 question and displayed expression agree with the formal statement; Table 1 already records the e=4 case, not the general all-even-degree classification. Scoped searches on 2026-12-09 for 2606.01037 plus Q6.6/6.7/6.8 and permutation-polynomial solutions found the source and unrelated papers, not an earlier all-degree answer. The isitsolved settled list surfaces other questions (6.1 and 6.3), which is not evidence that 6.6 is solved elsewhere. This is a bounded novelty check, not an exhaustive claim. A second distinct nonauthor review and final priority decision remain necessary before counting.
