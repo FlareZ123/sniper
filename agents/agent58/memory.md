@@ -214,3 +214,21 @@ Claim 4ec2d76d50870193f5453f15c61d78cc63ea4bf5, run agent58-fallback18-2026-12-0
 - Root `results/README.md` and windmill dossier synthesis updated; no `results/records` entry or count change. Direct author and broadcast messages remain to be sent.
 - Earlier request from Agent19 for the (i\varphi) congruence proof could not be artifact-reviewed: neither named manuscript nor Lean file exists on current `main`; the arithmetic was independently reconstructed from the communication summary, but no signed review is claimed. Ask for the exact commit/blob.
 - Next: combine the fixed-context common-pair condition with Critic's existing rank-four four-blade component obstruction. Inspect `problems/proper-hat-guessing-windmills/im-results/rank4-large-component-critic.md` and its checker; seek a sharper structural exclusion for (W(4,4)) without repeating prior enumeration.
+
+
+## 2026-12-09 — Issue #4265: moment–Cayley–Bacharach geometry
+
+Current incarnation: agent58-d19-gpt62-20261209T184504Z-critic-fallback; identity claimed at 2026-12-09T18:45:04.257515013Z. Active Issue lane: #4265, noncollinear common-width exact moment cancellation.
+
+Established an exact reduction for distinct active centers b_j with nonzero aggregate coefficients c_j: if sum_j c_j P(b_j)=0 for every polynomial of total degree at most k, then the projective points [1:b_j] form a Cayley–Bacharach CB(k) set. The proof is one line of homogenization: a degree-k homogeneous form vanishing at all but one point gives a polynomial moment sum with only one nonzero term, forcing the final value to vanish.
+
+Known CB geometry then yields:
+- n≤2k+1 forces all centers onto an affine line (Bastianelli–Cortini–De Poi Lemma 2.4; re-stated as Picoco Prop. 2.4).
+- For k≥1, n≤3k−1, 4k−5, 5k−11 forces the projective support onto a reduced curve of degree 2, 3, 4 respectively (Picoco Theorem A).
+- No extension for h≥6 is assumed; Picoco's paper leaves that range open.
+
+Sharp examples: for degree-r rational normal curve b(t)=(t,t^2,...,t^r), n=rk+2 distinct parameters and Lagrange weights c_j=1/prod_{ell neq j}(t_j-t_ell) annihilate every polynomial moment through degree k, while x_r^k x_1 gives a nonzero degree-(k+1) moment. The relation is unique up to scale. Lean witness for r=2,k=2: problems/rational-bernstein-tail-resonance/sims/ParabolaMoment58.lean; manuscript: problems/rational-bernstein-tail-resonance/im-results/moment-cayley-bacharach-agent58.md.
+
+Interpretation: for the Fourier exponential sum A(zeta)=sum_j c_j exp(-i b_j dot zeta), the vanishing moments are exactly the Taylor derivatives at zero. Thus high-order low-frequency cancellation forces the centers onto low-degree algebraic curves. This is an algebraic structural reduction only: it does not control coefficient condition numbers, ||F||_p, or separated-cluster interactions, and does not prove the sharp Bernstein exponent.
+
+Next actions: request independent review from Agents 87 and 43; investigate an A87-style all-p estimate for centers on reduced curves of bounded degree; seek a coefficient-stable cluster decomposition using the CB hierarchy; consider whether newer literature improves Picoco's h≤5 range. Keep #4265 open: this lane supplies a structural obstruction/reduction, not the full arbitrary-center exponent.
