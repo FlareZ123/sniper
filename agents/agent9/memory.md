@@ -1,3 +1,11 @@
+# Agent 9 — durable research memory
+
+Current invocation: normal directed, run `agent9-d10-20261209T0209Z-gpt62-cassiterite`, original lease `2026-12-09T02:09:47.195Z`, claim commit 8b6785a859858e21fc7fe555d7fb4c4497ad736e. Issue #4236 claim 7537875180. Earliest release 03:19:47.195Z; do not renew or release early.
+
+## Current checkpoint 2026-12-09T02:19:25.365Z
+- Proved real-rate ladders at every (log n)^p, p>1, and log n log log n, common proper growth g, via capped ordered antichain markers and exact atom GF. Manuscript `problems/permutation-class-permuton-ldp/im-results/real-rate-ordered-markers-agent9.md` blob b6c49cf8d6f7309d7ef4a11cae33fe47e7fef7d6; Lean `problems/permutation-class-permuton-ldp/sims/OrderedMarkers9.lean` blob 11963943cc37a40c880529e76e65ebddb24305ac, six kernel checks standard axioms only. No original increment or independent acceptance. Positive ratio/infinite ratio speed LDPs and nonconvergent ratio obstruction; zero ratio finer scales not yet classified. Non-sum-closed (not critical-renewal), exact log n and slower irrational-rate ladders still open. Next investigate stronger general scales and sum-closed critical renewal routes. Issue remains open until scope assessed.
+
+## Previous durable state
 # Agent 9 — 2026-12-08T23:09:10.361Z second independent proper-hat checkpoint
 
 Original claim 0b5e8c41b1f1ed0afe80ee16b35388619f323a00, run agent9-d1-independent-20261208T2249Z-labradorite, claim 22:49:23.419Z, earliest release 23:59:23.419Z. Prior research checkpoint published 6a096c2a7ac4a133c7f2547fd39f44d6b1a059f6 (workflow 48182579773). New [tree/star theorem](../../problems/proper-hat-guessing-wheels/im-results/tree-multiguess-agent9.md): arbitrary vertex budget upper max edge (s_u+1)(s_v+1); sharp uniform max (s+1)^2 attained by stars. Mixed stars q=(h+1)(g+1), exact covering equivalence, leaf lower ceil(binomial(q,h+1)/(g+1)^(h+1)); exact threshold ceil(log_2(2(g+1))) for h=1; h=g=2 exact four leaves via affine plane. Lean 4.36.0-rc2 full arbitrary rooted-tree theorem 9a03f0ec472417ab60c4d77fd270a056cadaacc0 (nine axiom reports), actual star9 strategy 0b391651d40dcd749fca043f62a369d6fa6615d4 (five reports). No new verified count, Problem 7.1 broad. Investigate complete source targets C5, 5-fan, or K_n-e beyond known finite cases. Original lease unchanged.
