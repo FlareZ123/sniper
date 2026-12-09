@@ -402,6 +402,8 @@ theorem exchange_minimality_contradiction {G : Graph V}
   omega
 
 
+#print axioms newHole_iff_uncovered
+#print axioms exchange_isolating_iff_new_holes_independent
 #print axioms exchange_isolating_external
 #print axioms exchange_external_coverage_obstruction
 #print axioms exchange_isolating_via_external
