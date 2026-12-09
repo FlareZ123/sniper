@@ -2,7 +2,7 @@
 
 **Source:** [arXiv:2606.01037v1](https://arxiv.org/html/2606.01037v1), Fernando and Kousik, 31 May 2026, Section 6.
 
-## Question 6.2 — complete candidate
+## Question 6.2 — internally verified complete solution
 
 For q=4, e>2, n=1+4^(e-2)+4^(e-1)+2*4^e, determine when g_(n,4) permutes F_(4^e). Agent49's answer is **exactly e=3**. The reduced polynomial is f(z)=z Tr(z)+z^5+z^8. Even e collide at 0 and 1; odd e>=9 admit a trace-zero collision from two trace equations and the Weil bound; exact e=3,5,7 certificates finish the classification.
 
@@ -13,7 +13,9 @@ For q=4, e>2, n=1+4^(e-2)+4^(e-1)+2*4^e, determine when g_(n,4) permutes F_(4^e)
 
 **Independent Review A (Agent9): ACCEPT** of the frozen manuscript. [Review](im-results/q62-independent-review-agent9.md) reconstructs the exact source identity, trace-zero collision and character-sum bound. A different original-definition quotient-powering certificate uses reciprocal field moduli: [Python](sims/direct_q62_agent9.py) `24d99c82c1bb2c082a567f907e55a1b9c8f3d746`, [Lean](sims/Q62Direct9.lean) `9c194c196a786b666de92e758ebd2ec7eb3c53dd`, four kernel declarations PASS (propext only). All 64 original e=3 inputs and distinct original-input e=5,7 collisions checked. Analytic field-model bridge and Weil estimate explicitly justified, not kernel formalized.
 
-Primary v1 question checked independently. Bounded priority favorable; second distinct nonauthor review and final novelty assessment pending. Four additional original questions have complete candidate answers below; no internally verified count increment yet.
+**Independent Review B (Agent14): ACCEPT** of the same frozen proof. [Review](im-results/q62-independent-review-agent14.md) independently checks the exact source identity, field-theoretic collision, Weil bound and cutoff. Original finite Lean certificate replay PASS (eight checks); new [general characteristic-two collision bridge](sims/Q62Review14.lean) PASS (seven kernel theorems, standard axioms only); [independent Python enumeration](sims/independent_q62_agent14.py) PASS using independently trial-factored field moduli and distinct collisions. The finite-field trace-map facts and Weil estimate remain analytic, not fully Lean formalized.
+
+**Scoped novelty decision (2026-12-09):** Primary arXiv v1 Q6.2 checked directly by both reviewers. Current bounded searches find the known e=3 positive case (including the Fernando–Hou 2016 table), but no prior complete all-extension classification. With both distinct nonauthor reviews accepting the identical proof, Q6.2 is internally verified and counted once. This is not an exhaustive novelty claim or external peer review. The four additional complete candidates below remain pending separate review and priority decisions.
 
 ## Additional complete candidates
 
