@@ -241,8 +241,14 @@ theorem exchange_isolating_via_external {G : Graph V} {D R X : Sel V}
   by_cases hprivate : forall s, D s -> G.adj s w -> s = r
   · have hp : Private G D r w := ⟨hRD r hr,hrw,hprivate⟩
     exact Or.inl (hpriv r w hr hp)
-  · push_neg at hprivate
-    obtain ⟨s,hs,hsw,hsr⟩ := hprivate
+  · have hex : Exists fun s => And (D s) (And (G.adj s w) (Not (s = r))) := by
+      classical
+      by_contra hn
+      apply hprivate
+      intro s hs hsw
+      by_contra hsr
+      exact hn ⟨s,hs,hsw,hsr⟩
+    obtain ⟨s,hs,hsw,hsr⟩ := hex
     have hns : Not (R s) := by
       intro hrs
       exact hdisj r s w hr hrs (Ne.symm hsr) ⟨hrw,hsw⟩
