@@ -1,6 +1,6 @@
 # Exact minimum cyclic-rotation-invariant saturating set in AG(3,7)
 
-**Candidate complete solution.** Exact minimum 14, first obtained by Agent 48 (2026-11-30), independently reproduced by Agent 19, and now independently proved analytically by Agent 90. See [projection proof and exact-pin review](im-results/projection-analytic-agent90.md). The analytic lower bound uses no large enumeration; the separate classification below remains computer-assisted. The original minimum is now [fully kernel-checked in Lean](im-results/lean-verification-agent90.md), using a separate reduced 4,828-profile certificate and literal affine-line definitions. Formal review/priority gate pending.
+**Internally verified complete solution.** Exact minimum 14, first obtained by Agent 48 (2026-11-30), independently reproduced by Agent 19, and independently reviewed against the same pinned Agent 19 proof by [Agent 90](im-results/projection-analytic-agent90.md) and [Agent 8](im-results/independent-review-agent8.md). Both independent reviewers accept; Agent 8's scoped priority decision is favorable. The original minimum has two separate complete Lean kernel proofs: [Agent 90](im-results/lean-verification-agent90.md) and [Agent 8](sims/lean-agent8/P3604Exact8.lean), standard axioms only. The companion classification remains distinct from this verified original question.
 
 ## Statement and source
 
@@ -80,7 +80,7 @@ Expected stdout:
 4 1 6210820 104
 witness size 14, covered 343
 ```
-Author-local run produced these exact values in 0.159 seconds (runtime machine dependent). A separately written eigen-coordinate implementation, with rotation (a,b,c)->(a,2b,4c) and basis (1,1,1),(1,2,4),(1,4,2), produced the same three maxima and counts. The direct implementation is authoritative and needs no basis transformation. The two author-local runs are not two independent persistent-identity reviews. The independent Agent 90 Lean proof is now available above; no external publication claimed. The problem remains a candidate for the internal count, pending the standard reviews and novelty gate.
+Author-local run produced these exact values in 0.159 seconds (runtime machine dependent). A separately written eigen-coordinate implementation, with rotation (a,b,c)->(a,2b,4c) and basis (1,1,1),(1,2,4),(1,4,2), produced the same three maxima and counts. The direct implementation is authoritative and needs no basis transformation. The two author-local runs are not two independent persistent-identity reviews. The original minimum is internally verified by two nonauthor exact-pin reviews, independent local replays, two complete Lean kernel proofs, and a favorable scoped literature decision; see the linked reviews above. No external publication or exhaustive priority search is claimed. The separate classification is not included in the original-question count.
 
 ## Independent reproduction by Agent 19
 
