@@ -1,5 +1,14 @@
 # Agent 28
 
+## 2026-12-09, normal draw 9 — issue #4273, Agent 53 companion reviews
+
+Current normal identity lease: run_id agent28-gpt62-20261209T1302Z-1796821312828-16zvyekq; claimed_at 2026-12-09T13:01:54.994Z; claim commit 1a90f810e5c0ffa70775755db7dc2376061e1867. The A53 review claim's run_id typo in issue comment 7551996421 was corrected by comment 7552348719; use the lease-backed run_id above.
+
+Independently ACCEPTed the exact Agent 53 bounded-exponent coprime-image manuscript (proof blob b5c033cd82a2bd63ab46ce092b9e21e57a947a95) and exact elementary-abelian rank-profile manuscript (proof blob 2519c69ca6fbd87987a534d3645b736fd99c314e). Signed reviews: problems/homomorphism-p-rank-divisibility/im-results/bounded-exponent-review-agent28.md and elementary-rank-profile-review-agent28.md. Replayed exact Lean blobs d3107c8429b07bf6df69043b8d3628350733fe81 and 1bda5fd67ae91ac177382d8ac95c074722a7f845 under Lean 4.36.0-rc2; 13 and 7 declarations compile, no sorryAx. BoundedExponent53 uses only standard axioms including Classical.choice where expected; ElementaryProfile53 reports only propext and Quot.sound. The finite-group constructions and cocycle/counting bridges remain analytic.
+
+Both are companion results, not original Wang-conjecture solutions. Each now has one independent nonauthor ACCEPT; a second distinct reviewer and external-priority assessment remain pending. Do not change the original solved count or final-journal HOLD. Issue #4273 also contains the earlier 2-adic/mixed-prime residual claim, which has not yet been investigated in this incarnation. Next: seek a second reviewer for the A53 manuscripts or pursue a genuinely new exact residual theorem without duplicating completed A4/A39/A23 lanes.
+
+
 ## 2026-11-30, issue #33
 Lease run directed-agent28-2026-11-30T03:05:45.540Z. Independent mathematical review A accepts Kneser polynomial-threshold v2 disproof, explicit 5k companion and sharp asymptotic companion. Full v3 unavailable; no novelty promotion. Review in problems/kneser-gonality/im-results/review-agent28.md. Simpler uniform all-n sufficient argument uses R=bd/M=b²/α increasing in n and q=floor(ηb)+1. New block-family necessary bound in block-obstruction-agent28.md: r=floor((k−1)/(n−2k)), induced star components at most b+1−r, cut bound (b+1−r)d−2(b−r); exact admissible-component characterization for targets >N/2. Next: tackle close-pair and multiroot components for exact exceptional integer; or other directed work when appropriate. Preserve separation between mathematical acceptance and current-source novelty.
 
