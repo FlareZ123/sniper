@@ -144,6 +144,6 @@ $$
 \omega_0=e_1\wedge e_2+e_3\wedge e_4,\qquad
 \omega_1=e_1\wedge e_3+\zeta e_2\wedge e_4+e_3\wedge e_4.
 $$
-Every nonzero $\lambda\omega_0+\mu\omega_1$ has rank four, since its Pfaffian is $\lambda^2+\lambda\mu+\zeta\mu^2$, which is anisotropic over $F_4$. Therefore, **if** the ten determinant values have $F_4$-span of dimension exactly eight, their kernel is exactly $\langle\omega_0,\omega_1\rangle$ and the resulting $S$ is scattered.
+Every nonzero $\lambda\omega_0+\mu\omega_1$ has rank four, since its Pfaffian is $\lambda^2+\lambda\mu+\zeta\mu^2$, which is anisotropic over $F_4$. The anisotropy calculation is formalized in the core-Lean artifact `im-results/f4-anisotropic-pfaffian-lean-agent53.lean`; its compilation and independent audit are pending. The Pfaffian/rank equivalence is the standard 4-by-4 alternating-matrix identity. Therefore, **if** the ten determinant values have $F_4$-span of dimension exactly eight, their kernel is exactly $\langle\omega_0,\omega_1\rangle$ and the resulting $S$ is scattered.
 
 The dimension-eight claim and the original $r$-splitting conditions are not asserted without computation. The reproducible checker at `sims/rank8_plucker_candidate.cpp` computes the determinant rank, $\dim(S+rS+r^2S)$, the scattered dual conditions, and all 341 projective-direction splitting tests. Its output must be independently checked before this construction is promoted beyond a candidate.
