@@ -239,3 +239,5 @@ Generalized the C6 result: for G_k=C_k with a (1,2)-path bundle on every edge, e
 Proof of M_k: mark one selected edge; the three positive cyclic gaps sum to k-3, giving binom(k-4,2) ordered gap triples; multiply by k and divide by 3. A maximal unadorned path between two J_d-decorated vertices in a decorated cycle decomposes as E[P_l] plus diagonal[R_l]; the E term is a decorated forest and the diagonal term merges endpoint decorations and reduces to a shorter cycle. This reduces unresolved non-m torsion to fully decorated cycles C_r, r>=4.
 
 Updated manuscript, portfolio, and Python diagnostic. Do not claim exactness for k>=7; other assignments may contribute through fully decorated cycles.
+
+**Invariant-factor caution:** for k>=7 the matching construction proves explicit cyclic direct summands Z/(m(m-2)) in the graded direct-sum decomposition, not a lower bound on the Smith invariant-factor multiplicities of the full group. Additional torsion of incomparable orders could recombine the Smith factors. Only k=6 has a complete all-summand classification, so only there is the exact invariant-factor polynomial established.

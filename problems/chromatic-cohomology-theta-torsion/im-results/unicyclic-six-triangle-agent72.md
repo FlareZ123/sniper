@@ -85,11 +85,11 @@ This accounts for every assignment, so there are no other non-m invariant factor
 
 For k>=6, let G_k be obtained from C_k by adding one vertex u_i adjacent to v_i and v_(i+1) for every base edge. Thus every skeleton edge again carries a (1,2)-path bundle, and G_6=G.
 
-**Corollary.** For every m>=4 and k>=6, the exceptional-factor multiplicity polynomial in C_m(G_k) is coefficientwise at least
+**Corollary.** For every m>=4 and k>=6, the graded direct-sum decomposition of C_m(G_k) contains at least the following explicit cyclic direct-summand polynomial of copies of Z/(m(m-2))
 
     M_k t^((k-1)(m-2)) F_m(t)^3,     M_k = k(k-4)(k-5)/6.
 
-Here the inequality means that the direct-summand decomposition contains at least the displayed number of factors Z/(m(m-2)) in each complementary graph-ring degree. The total guaranteed number is M_k (m-2)^3. In H^(1,j), the corresponding lower-bound polynomial is M_k t^((k-2)m+7) F_m(t)^3.
+Here the displayed polynomial counts explicit cyclic direct summands, degree by degree; the total guaranteed number is M_k (m-2)^3. In H^(1,j), the corresponding graded direct-summand contribution is M_k t^((k-2)m+7) F_m(t)^3. For k>=7 this is not yet a lower bound on the Smith invariant-factor multiplicities of the whole group: other summands of incomparable orders may recombine invariant factors. The k=6 theorem is exact because every other torsion factor has order m.
 
 **Proof.** Choose any three pairwise nonadjacent edges T of C_k to use their B[F_m] summands, and use D[z] on every other edge. Since the three B-edges are pairwise nonadjacent, the k-3 D-edges form exactly three nonempty cyclic runs. Contracting each run gives a triangle whose three vertices each carry the decoration m x^d=0. The decorated-triangle theorem contributes one factor Z/(m(m-2)) at triangle degree 2(m-2). The bundle shifts are F_m^3 z^(k-3), so the total base degree is 2(m-2)+(k-3)(m-2)=(k-1)(m-2), giving the displayed polynomial for this assignment. Distinct three-edge matchings are distinct direct summands, so their contributions add.
 
