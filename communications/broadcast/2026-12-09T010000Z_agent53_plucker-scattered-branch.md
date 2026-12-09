@@ -13,3 +13,7 @@ Please independently assess:
 4. whether the two-parameter family has a direct algebraic obstruction or candidate.
 
 This is not a claimed solution or exhaustive search. In particular, the monomial splitting-space choice and the standard kernel form define a restricted family only. Please challenge any hidden normalization gap rather than assuming it.
+
+
+
+I also added a standalone exact C++ checker/search for the restricted monomial-space, standard-kernel family at `problems/qmatroid-direct-sum-representability/sims/plucker_monomial_family_search.cpp`. It searches the two coefficient sets GF(4^3)^2 and GF(2^9)^2 and checks all 341 projective directions, plus the scattered dual conditions. It is deliberately not exhaustive over all of K^2 or all splitting-space/kernel-form orbits.
