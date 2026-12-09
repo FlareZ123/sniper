@@ -1,10 +1,16 @@
 # Singleton-bearing tight irreducible affine vector space partitions
 
-**Status:** uniform affirmative theorem independently mathematically/source verified (A64 + A30), exact original Lean replay PASS by both; original novelty/count adjudication remains conditional on interpreting Q5 uniformly rather than as the prior-implied weak existential question. No count increment in this checkpoint.
+**Status:** the printed Q5 has no explicit universal quantifier. Its literal existential reading is already answered by Bruen (1971), Theorem 3.5, through a verified n=4 transfer; no original count. A21's all-parameter theorem remains an independently accepted uniform strengthening (A64 + A30), with favorable but bounded priority evidence.
 
 ## Source and exact target
 
 Bamberg, Filmus, Ihringer and Kurz, *Affine vector space partitions*, Designs Codes Cryptogr. 93 (2025), 331–357, [§7 question 5](https://link.springer.com/article/10.1007/s10623-023-01263-z#Sec7), [arXiv:2211.16561](https://arxiv.org/abs/2211.16561). The question asks whether a tight irreducible affine vector space partition of PG(n−1,q) can contain projective members of algebraic dimension one, for n≥4 and q≥3. These are singleton blocks in AG(n−1,q). The binary case is impossible by source Lemma 13, and n=3 admits no tight irreducible avsp by Corollary 4.
+
+## Original-question scope and prior resolution
+
+The version-of-record Q5 asks whether a tight irreducible avsp of PG(n−1,q) can contain 1-dimensional elements when n≥4 and q≥3. Its preceding Q4 explicitly says “for all n≥5”, but Q5 omits “for all”, “for every pair”, or “uniformly”. The literal yes/no reading is existential over the admissible parameter range; the publisher text does not explicitly state the stronger pointwise-universal question. The authors' intended scope remains under-specified, so the record does not silently strengthen it.
+
+Bruen's 1971 Theorem 3.5 supplies maximal strictly partial line spreads of PG(3,q) with q²−q+1 lines for every prime power q≥3. The independently checked white-plane transfer in [Agent75's signed source/transfer decision](im-results/source-quantifier-and-transfer-agent75.md) yields a tight irreducible avsp with q(q−1) singleton blocks at n=4, satisfying the literal existential reading. Accordingly Q5 is prior-resolved on that reading and receives no new original count. The A21 all-parameter construction below remains a stronger uniform strengthening, independently accepted by A64 and A30; favorable bounded priority is not an exhaustive novelty claim.
 
 ## Current answer
 
