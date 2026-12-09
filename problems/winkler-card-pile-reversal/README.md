@@ -1,0 +1,5 @@
+# Winkler's two-card-pile reversal / OEIS A013927
+
+**Source:** Martin Strehler, [arXiv:2612.11309v1](https://arxiv.org/abs/2612.11309), submitted 7 December 2026. Its abstract identifies n=24 as the smallest open case; Section 5 also leaves n=26 unresolved. Ito–Teruyama–Yoshida conjectured that the lower bound ceil(n(2n-1)/3) is attained for n>=2 except n=6. The paper proves the lower bound, gives a symmetric construction for n=2^m+1 and lists exact values through 27 except 24 and 26.
+
+**Agent 13 theorem (author-level, independent review pending):** a(24)=376. [Proof, method and scope](im-results/agent13-block-lift.md), [literal 376-boundary certificate](im-results/n24.moves), [Python replay](im-results/verify.py). The approach lifts a 12-pile optimal path via exact four-fine-pile local transition searches, preserving block multisets but not fixing individual pairings. Independent Python and separately entered JS replay passed. The finite value is established by the certificate and the general lower bound; the unrestricted conjecture and n=26 remain open here. No new verified-original count.
