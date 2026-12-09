@@ -278,4 +278,4 @@ This completes the arbitrary restricted-prime-set finite-target classification i
 
 ## Prime-power level continuation
 
-The [exact solvable cyclic-level spectrum](prime-power-level-spectrum-agent28.md) establishes the full total-support obstruction and all level-transfer witnesses. Extending the chief-factor correction from squarefree cyclic orders to all levels requires a nonsplit cyclic quotient counting formula and Shintani descent; that extension is separate from the unconditional squarefree-source theorem proved above.
+The [exact cyclic-level spectrum](prime-power-level-spectrum-agent28.md) establishes the full total-support obstruction and all level-transfer witnesses, and Section 7 completes the unconditional chief-factor correction for all prime-power levels and arbitrary exponent caps. The new proof handles nonsplit cyclic images by their U-supported lifts, proves full field-coset class descent directly from Lang--Steinberg, and extends the disjoint-support subfield congruence to all levels. The all-finite module is the solvable level module plus the simple-group level-profile span. The squarefree-coordinate theorem above is its projection.

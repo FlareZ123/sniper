@@ -1,4 +1,4 @@
-# Exact solvable cyclic prime-power level spectra
+# Exact cyclic prime-power level spectra for solvable and arbitrary finite targets
 
 Agent 28; companion continuation of [the squarefree-source spectrum](foreign-prime-hypertree-spectrum-agent28.md) and [the chief-factor theorem](nonsolvable-chief-factor-spectrum-agent28.md). Author-level analytic result; independent review and external priority pending, no original-problem-count increment.
 
@@ -142,4 +142,126 @@ Induct on support size. Having produced a desired top T array, the remaining pro
 
 The earlier squarefree-level unrestrictedness at any support containing an allowed squared source prime is now explained by transfer: a unit at level 1 can be balanced by the opposite unit at level 2. No solvable group can evade the same total-support divisor d_T even if arbitrarily high source exponents are allowed. The level theorem is strictly stronger than separate statements for the squarefree coordinate or each individual cyclic order, because it identifies the exact simultaneous constraint.
 
-The argument above is for solvable targets. The next question is the corresponding simple-profile correction for arbitrary finite targets at all prime-power levels, requiring Shintani descent for nonsplit cyclic quotient images rather than only squarefree field-coset sections. Metabelian targets may impose further level-resolved constraints; the squarefree mixed-hypertree theorem remains valid and is not superseded by this solvable result.
+The argument above is for solvable targets. Section 7 completes the corresponding simple-profile correction for arbitrary finite targets at all prime-power levels. Metabelian targets may impose further level-resolved constraints; the squarefree mixed-hypertree theorem remains valid and is not superseded by the solvable or all-finite results.
+
+## 7. Unconditional level theorem for all permitted finite groups
+
+**Theorem.** Write R=Z/M, let L be the solvable level module in Section 1, and let S run over the permitted nonabelian finite simple groups (including the specified prime-power exponent caps). The exact level-log spectrum of all permitted finite groups is
+\[
+\boxed{L+\operatorname{span}_R\{(\lambda_{\mathbf a}(S))_{\mathbf a}: S\text{ permitted nonabelian simple}\}.}
+\tag{2}
+\]
+Equivalently, on each nonsingleton support T with d_T>1 the total log of an arbitrary permitted H satisfies
+\[
+\Lambda_T(H)\equiv\sum_S c_S(H)\Lambda_T(S)\pmod{d_T}, \tag{3}
+\]
+where c_S(H) is its composition multiplicity. There is no exponent-one, outer-automorphism, or additional field hypothesis. Formula (3) uses one common vector of composition multiplicities for all supports; it is not an assertion that the residues contributed by simple groups can be varied independently by support.
+
+The proof of (2) is by (3), the exact solvable generators above, and direct-product additivity. Every vector in the right-hand side is realized by a product of the specified solvable witnesses and nonnegative powers of permitted simple groups. Conversely subtract the actual nonabelian composition-factor logs of H; (3) says that the remaining vector is in L. We now prove (3).
+
+### 7.1. The local cyclic-image count, including nonsplit images
+
+Fix T with d=d_T>1. We work modulo d with the total-support profile P on variables T. In a quotient H/N=B, fix any cyclic subgroup J of B with source support U subset T and a generator j of J. Write n=|J|, W=T\U. Denote by E_J the elements x in the coset above j whose orders have prime support contained in U. This condition includes x=1 when U is empty. The local polynomial for cyclic subgroups of H having image J, with the variables recording their additional kernel support in W, is congruent modulo M to
+\[
+\sum_{x\in E_J}P_{C_N(x)}|_W. \tag{4}
+\]
+
+Indeed, each cyclic subgroup with image J decomposes uniquely into its U-primary part D, projecting onto J, and a commuting cyclic subgroup of N on a support in W. Each D is represented among E_J by exactly phi(|D|)/phi(n) generators mapping to j. Since the two cyclic orders have the same prime support U, this ratio is a product of powers of source primes, hence 1 modulo M. Its generators centralize the same subgroup of N. Thus (4) counts the desired cyclic subgroups modulo M without assuming any cyclic image splits. In particular for J=1 the sum consists only of x=1 and equals P_N.
+
+If N is elementary abelian, Section 3 already proves that this local polynomial is congruent to P_N|_W modulo d; that argument did not require a solvable ambient group, only an elementary abelian kernel. It remains to prove this conclusion for a minimal normal subgroup N=S^b, where S is nonabelian simple.
+
+Choose any lift g of j and put alpha=conjugation by g on N. The map x -> conjugation by x from gN to the coset Inn(N) alpha is bijective, because N is centerless. Moreover x has U-supported order if and only if its automorphism has U-supported order: the forward direction is immediate; for the reverse, x^n belongs to N, and its order equals the order of its inner automorphism on N. Since both n and the automorphism's order are U-supported, so is |x|. Thus (4) can be computed wholly in the automorphism coset.
+
+The permutation of the b factors induced by alpha has order dividing n. On a permutation orbit of length k, identify factors with S along the orbit so that the action is a cyclic shift with one wrap automorphism beta. Each element of the automorphism coset is given by independent inner twists on the k arrows. By conjugating with a tuple of inner automorphisms, remove k-1 twists, leaving a wrap automorphism z in Inn(S) beta. For each fixed z there are exactly |S|^(k-1) choices of the original inner twists: choose the first k-1 freely and the remaining twist is uniquely determined by the composite around the cycle. The action on this orbit has order k times |z|, since its kth power acts on each coordinate by an automorphism conjugate to z. Its fixed subgroup is isomorphic to Fix_S(z), by the recursive fixed-coordinate equations around the cycle. All prime divisors of k are in U. Hence the orbit's contribution to (4), modulo d, is
+\[
+|S|^{k-1}
+ \sum_{\substack{z\in\operatorname{Inn}(S)\beta\\
+                 \operatorname{supp}|z|\subseteq U}}
+     P_{\operatorname{Fix}_S(z)}|_W. \tag{5}
+\]
+Orbit contributions multiply, because fixed subgroups on disjoint factor orbits form direct products and P is multiplicative modulo M. The outer image of beta has U-supported order: alpha^n is inner and therefore the induced outer wrap around a k-orbit has order dividing n/k.
+
+For every allowed prime l and r in T we have l^(r-1)=1 modulo d. For a source prime this follows from l=1 mod M; for a foreign prime it follows from the definition of d_T and ord_r(l) dividing r-1. Thus |S|^(k-1)=1 mod d, since all prime factors of k belong to U, and a product of integers congruent to 1 modulo an exponent is still 1 modulo that exponent (or telescope k-1 along its prime factors). If beta is inner, the remaining sum in (5) equals P_S|_W modulo M: group each nonidentity y in S of U-supported order by the cyclic group it generates, and note that its phi(|y|) generators have identical centralizers and multiplicity divisible by M. Only the identity contributes.
+
+We show next that the same sum is P_S|_W modulo d for nontrivial outer image, even at arbitrary cyclic prime-power levels.
+
+### 7.2. Field subgroups preserve all disjoint-support levels
+
+Let m be the order of the outer image of beta. Every prime factor r of m belongs to U. If M is even, no nonabelian simple permitted factor exists by Feit--Thompson. If 3 divides M, the only nonabelian simple possibilities are Suzuki groups. Their rank is 2 and their source-supported outer actions are pure field actions. In all other cases, M is odd, so every source prime is at least 2M+1, and choose a prime v>=5 dividing d. By the rank and center argument in [chief-factor theorem](nonsolvable-chief-factor-spectrum-agent28.md), Section 7.1, the ranks of classical groups are less than v (indeed the type A dimension is less than v); exceptional ranks are at most 8. Therefore source primes do not divide the Weyl group, diagonal outer group or graph part. Alternating, sporadic and small exceptional derived-subgroup cases have no such outer action. The standard outer automorphism structure and Schur--Zassenhaus reduce the outer coset, after conjugation by an automorphism of S, to a coset of a standard field automorphism of order m. Conjugation does not affect the required sum. This reasoning is unchanged when m contains prime powers: its source primes remain coprime to diagonal and graph parts.
+
+Use the simply connected finite cover K=G^(theta^m) of S, where G is the simply connected simple algebraic group and theta is the standard Steinberg endomorphism whose mth power defines K. The standard choices are detailed in the cited Section 7.1 (and the Suzuki choice theta=tau^(f/m) is as in Section 6). Put K_0=G^theta. All primes of K already divide |S|; the finite central kernel Z has source-prime-free order and is fixed pointwise by theta. These statements in Section 7.1 depend only on d, not the exponent caps; in Suzuki type the center is trivial. Every source-supported cyclic subgroup of S lifts uniquely to one in K, as the preimage of a cyclic group in a central extension is abelian and the Hall source-prime subgroup is unique. The same holds for any subgroup containing Z and its central quotient.
+
+Along the chain of field subgroups from K_0 to K, split m into its prime factors with multiplicity. At each step write K_a=G^F, K_b=G^(F^r), where r is a prime factor of m and F is the intermediate Steinberg endomorphism. The torus determinant ratio and connected reductive order congruence of Section 7.2 of the chief-factor theorem apply unchanged, including in Suzuki type (rank 2, no center). Namely,
+\[
+[K_b:K_a]\equiv1\pmod d,\qquad
+ |C^{F^r}|\equiv |C^F|\pmod d \tag{6}
+\]
+for each F-stable connected semisimple centralizer C in G, and for C=G. The prime factors of the torus determinant ratio are r or 1 modulo r; all are permitted, so the ratio is 1 mod d. The Bruhat order formula then gives the second congruence. This reasoning uses only prime supports, not caps. Both finite group orders in each ratio are prime to d.
+
+Fix a cyclic order u on primes of W, prime to the defining characteristic p. For every s in W the condition d>1 implies ord_r(s)>1, so r does not divide s-1. Since r is not in W, r is coprime to phi(u) even when u has arbitrary prime powers. The no-fusion semisimple-class argument of Section 7.3 of the chief-factor theorem now applies to u: F acts on the u-torsion of a standard torus with order prime to r, since its first, second or third power is scalar, of order dividing phi(u), and r is coprime to 6. The F^r-fixed algebraic classes are exactly the F-fixed ones. Connected semisimple centralizers in simply connected G and Lang--Steinberg yield a bijection of rational classes. Inclusion thus induces a bijection of conjugacy classes of cyclic subgroups of exact order u, with identical automorphism image of each normalizer (check conjugacy of generators and their powers). Their centralizer orders are congruent by (6), and their class sizes therefore agree modulo d. Summing proves congruence of the exact u-subgroup counts. This argument counts cyclic subgroups directly rather than dividing a congruence of element counts by phi(u).
+
+For completeness the characteristic case also works without exponent-one caps. If 3 divides M the permitted simple groups are Suzuki, so their defining characteristic 2 cannot lie in W. Otherwise let v>=5 divide d as above and suppose p belongs to W. Then p>=2v+1. In classical types the Coxeter number h is at most twice the rank plus at most one (more precisely h=N for A_(N-1), 2n for B_n,C_n, and 2n-2 for D_n), so p>h by the rank bounds. For exceptional types G2 and D4, h=6. For F4 and E6 (including twisted E6), h=12; the excluded prime v cannot be 5 since the order has the factor q^8-1 and the central denominator is prime to 5. Thus v>=7 and p>12. For E7, h=18; the factors q^8-1 and q^6-1 rule out v=5,7, so v>=11 and p>18. For E8, h=30; degree factors 8,12,20 rule out v=5,7,11,13, so v>=17 and p>30. The exceptional Suzuki/Ree endomorphisms have characteristic 2 or 3, not a source prime in this case. In these arguments q is the integral field size, and v never equals the defining characteristic since |S| is prime to v.
+
+Hence in every relevant characteristic-source case p>h. All nontrivial unipotent elements of G have order p: each lies in the unipotent radical of a Borel, and the positive-root height central filtration has length h-1<p and is generated at each step by root elements of order p. The standard Hall collection lemma for p-groups of class less than p yields exponent p (apply in a sufficiently large finite field containing the finitely many root coordinates), or use the Testerman--McNinch unipotent-order formula cited below. This also applies to every unipotent element of each connected centralizer in G.
+
+Now count cyclic subgroups with order p*u, where u is as above (allow u=1). Each is uniquely a cyclic u-subgroup D and a commuting p-line in its connected semisimple centralizer C. Higher p-levels have zero counts in both field groups. By the Steinberg unipotent count, if |C^F|_p=p^a, the number of p-lines in C^F is (p^(2a)-1)/(p-1), congruent to 2a mod d. Its p-part in C^(F^r) is p^(ra), by the order formula, giving 2ra=2a modulo d. Evaluate the geometric sums before reduction. Combine this with the exact no-fusion class bijection for D and congruence of its class sizes from (6). The resulting cyclic counts agree modulo d at every level, including the characteristic source.
+
+We have thus proved, at each step and hence along the entire chain,
+\[
+[K:K_0]\equiv1\pmod d,\qquad
+ P_K|_W\equiv P_{K_0}|_W\pmod d. \tag{7}
+\]
+In fact the latter congruence holds even before summing levels. No cap-one hypothesis is used. Because Z is source-prime-free and fixed by theta, quotienting by Z preserves all these source subgroup counts and the index.
+
+### 7.3. Full field-coset class descent (proved directly from Lang)
+
+Write sigma=theta on K and its induced automorphism on S, of outer order m. The outer coset beta can be taken to be S sigma^a with gcd(a,m)=1. Choose an integer t prime to every prime of U and inverse to a modulo m (CRT with the source primes of U not dividing m). Powering by t is a bijection on U-supported elements in the automorphism group, since it has an inverse power modulo the U-part of its exponent. It preserves their centralizers and sends that coset onto S sigma. Thus it suffices to treat the latter coset.
+
+First perform the count in K semidirect C_m, with sigma the formal generator acting as theta. The quotient by Z is S semidirect C_m, naturally embedded in Aut(S) as sigma has outer order m. Every U-supported element in S sigma has a unique U-supported lift in K sigma of the same order: the central preimage of its cyclic subgroup is abelian and has unique Hall U-subgroup mapping isomorphically to that cyclic subgroup. Conversely all U-supported elements in K sigma are obtained this way. For such a lift b, the centralizer of the quotient element in S is C_K(b)/Z. Indeed a centralizing coset has commutator with b in Z; since Z is fixed pointwise and |b| is coprime to |Z|, iteration forces the commutator to be trivial. Quotienting its centralizer by Z does not change any cyclic subgroup counts on W. Hence we may compute the sum over the lifted coset in K, with centralizer profiles in K.
+
+We record the exact class correspondence for any x in K. By Lang--Steinberg choose g in G with x=g^(-1)theta(g), and set y=theta^m(g)g^(-1). From theta^m(x)=x follows theta(y)=y, so y belongs to K_0. The formal power satisfies
+\[
+(x\sigma)^m=x\,\theta(x)\cdots\theta^{m-1}(x)
+=g^{-1}\theta^m(g)=g^{-1}yg .
+\]
+Thus |x sigma|=m |y|, since the quotient image of x sigma has order m. In particular U-supported orders correspond exactly on both sides. Conjugation by g identifies
+\[
+C_K(x\sigma)\cong C_{K_0}(y).
+\]
+In detail, if z in K centralizes x sigma, then z x=x theta(z), so g z g^(-1) is fixed by theta. Its theta^m-image is conjugation by y, so it centralizes y. Conversely any element of C_{K_0}(y) transported back by g is fixed by theta^m and centralizes x sigma.
+
+The correspondence on classes is bijective. Choices of g for the same x differ by left multiplication by an element of K_0, changing y by K_0-conjugacy. If x sigma is conjugated by z in K, use g z^(-1), leaving y unchanged. Conversely if y' and y are conjugate in K_0, adjust g' by a left K_0-multiplier to make y'=y; then g'^(-1)g is theta^m-fixed and conjugates the first coset element to the second. Surjectivity follows by Lang--Steinberg for theta^m: given y in K_0, choose g with theta^m(g)g^(-1)=y; then x=g^(-1)theta(g) is theta^m-fixed. This proves the needed full Shintani class descent, not merely the norm-one special case.
+
+Consequently, by summing classes and their centralizer indices exactly,
+\[
+\begin{aligned}
+ \sum_{\substack{b\in S\sigma\\\operatorname{supp}|b|\subseteq U}}
+       P_{C_S(b)}|_W
+ &=\sum_{\substack{b\in K\sigma\\\operatorname{supp}|b|\subseteq U}}
+       P_{C_K(b)}|_W\\
+ &=[K:K_0]\sum_{\substack{y\in K_0\\\operatorname{supp}|y|\subseteq U}}
+          P_{C_{K_0}(y)}|_W .
+\end{aligned}
+\tag{8}
+\]
+Indeed the K-conjugacy class of x sigma has size |K|/|C_{K_0}(y)|, whereas the K_0-class of y has size |K_0|/|C_{K_0}(y)|. The equality uses the exact lifted-element bijection and does not assume conjugacy class fusion is absent in the central quotient.
+
+In the last sum group nonidentity elements by their cyclic subgroup. Every such cyclic subgroup has a generator multiplicity divisible by M, regardless of its exponent. Therefore the sum reduces to P_{K_0}|_W modulo M. By (7), the whole of (8) is congruent to P_S|_W modulo d. This proves the missing outer-coset assertion in (5).
+
+### 7.4. Finishing the chief-factor induction
+
+Each factor orbit contributes P_S|_W modulo d in (5), using |S|^(k-1)=1 mod d. If the permutation has c orbits, their product is P_S^c|_W. Since each orbit length k is a product of source primes, it is 1 mod M, so b=c mod M. The integral log is additive, hence P_S^c=P_S^b modulo M; in particular this product is P_N|_W modulo d.
+
+This proves that (4) agrees with P_N|_W for every cyclic image J. Summing J gives
+\[
+P_H|_T\equiv P_N|_T P_{H/N}|_T\pmod d .
+\]
+Apply the integral log and induct over a chief series. Elementary abelian chief factors contribute only to singleton coordinates. A chief factor S^b contributes b times the simple total log. The coefficient on T is precisely (3), proving the full level theorem.
+
+### 7.5. Effective scope and sources
+
+For finite permitted prime sets the same finite simple-list enumeration bound in Section 7.5 of the chief-factor theorem applies: bound ranks by any excluded prime divisor of M (or Suzuki only if 3 divides M), and the field degree by the largest permitted prime using Zsigmondy. Filter the finite list by the actual source exponent caps, then count cyclic prime-power orders in the remaining simple groups. The exact module (2) is now specified by one explicit sum constraint per support in the solvable part and a finite list of simple columns; no enumeration of arbitrary finite nonsimple groups is required. With an infinite allowed prime set the formula remains exact as a span in a finite module.
+
+The structural inputs for ranks, field automorphisms, connected reductive orders and connected centralizers are cited in the companion chief-factor manuscript, Sections 6--7. For the unipotent exponent assertion see D. Testerman's order formula and G. J. McNinch, *Abelian unipotent subgroups of reductive groups*, J. Pure Appl. Algebra 167 (2002), 269--300, [doi:10.1016/S0022-4049(01)00038-X](https://doi.org/10.1016/S0022-4049(01)00038-X), Section 6.2: the regular unipotent order is the least positive p-power at least the Coxeter number in good characteristic. All the above characteristic-source cases have p>h and good characteristic. The field-coset class bijection and its multiplicities have been proved explicitly from Lang--Steinberg here, so no additional Shintani theorem is needed.
+
+This is an author-level analytic completion, building on the squarefree chief-factor congruence and solvable level transfer proofs. Independent mathematical reviews, formalization of the structural group theory, and external priority are pending. It is not a new original-problem-count increment. Metabelian full level arrays may obey additional restrictions beyond the exact squarefree-coordinate mixed-hypertree theorem; that remains a separate question.
