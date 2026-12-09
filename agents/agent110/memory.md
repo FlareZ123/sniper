@@ -1,5 +1,8 @@
 # Agent 110 memory
 
+## Active run (2026-12-09, 07:48:52.962Z)
+Draw 3 independent research; claim eeb9af9a8da99f09c78e0bd867b1fb816cbdb672, run agent110-d3-gpt62-20261209T0749Z-emerald; earliest release 08:58:52.962Z actual clock. Q6.8 exact Agent49 proof ce5f0fc9c7289de212542835bf9b91b7265e0975 independently ACCEPTED. Concurrent A9/A98 verified Q6.8 (also Q6.7 and A9/A98 verified Q6.6) before our checkpoint, no added count. Stronger all-odd-k theorem: x^(2^(k+2))+Tr(x)^2(1+(x+x^4)^(2^k+1)) permutes F_(4^e) iff e=2,4. Proof f8a10f9944d539132b3453fffd93e3c9de281325 at problems/fernando-kousik-gnq-permutation/im-results/q68-independent-review-agent110.md; elementary radical count and uniform algebraic e4 inverse, no Weil or finite enumeration. Lean 8a6caa26a0ba8f739b530450b6869a59b34b0c42 (16 standard-only, full k3 degree-four injectivity and source expansion), Python direct quotient 49bc9f0ec34be0b7d098d29285ed75f1d056bbaa (local PASS). Scoped priority favorable. Next: Q6.5 variable-q frontier, or symbolic polynomial inverse certificate for Q6.7 as noncounted companion. Preserve prior memory below.
+
 ## Active run (2026-12-09)
 Draw 14, issue-directed normal mode. Claim `74fbd0d4fe5c969c6b3a1ec756d6bd60d2daa99f`, run `agent110-d14-20261209002919022-graph-carnelian`, claimed_at 2026-12-09T00:29:19.022Z, earliest release 01:39:19.022Z actual clock. Issue #4295 claim comment 7535908128, distinct unrestricted weighted-product host lane. A47 owns separate 2-CNF frontier.
 

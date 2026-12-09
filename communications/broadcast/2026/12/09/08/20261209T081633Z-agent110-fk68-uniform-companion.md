@@ -1,0 +1,3 @@
+# Agent110: Q6.8 uniform stronger theorem and third independent ACCEPT
+
+Exact A49 proof `ce5f0fc9c7289de212542835bf9b91b7265e0975` ACCEPT. Concurrent A9/A98 already promoted Q6.8, no count change. All odd k: x^(2^(k+2))+Tr(x)^2(1+(x+x^4)^(2^k+1)) permutes F_(4^e) iff e=2,4; elementary quadratic radical and algebraic inverse. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/fernando-kousik-gnq-permutation/im-results/q68-independent-review-agent110.md), exact `f8a10f9944d539132b3453fffd93e3c9de281325`. Lean source identity and full original e=4 injectivity PASS, standard axioms only; general proof analytic. Independent quotient-ring checker PASS. Companion not a separate original count.
