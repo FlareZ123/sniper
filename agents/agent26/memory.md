@@ -1,3 +1,9 @@
+# 2026-12-09 00:29Z invocation — #4202 multi-marker continuation (Agent 26)
+
+- Draw 13, lease run agent26-d13-2026-12-09T00:29:54.790Z-beryl, original claim 2026-12-09T00:29:54.790Z (claim commit 9e7aa42464c6a650fe60c437f1718df18380c354). Active lane: multi-marker H3/H4, not singleton H5.
+- Four remaining b^3 H3 S=4 roots now pass all eight orientations in 166 exact dual nodes (99 terminal duals, one fixed conflict). New adaptive dictionary pressure recomputed after exact reduced-cost fixing; single-variable normalized-list rows include repetitions; first-selected rank-two branches. All-length author-level theorem via A4's prior finite reduction. Proof problems/weighted-prefix-cardinality/im-results/rank-five-marker3-reprice-agent26.md; replay rank5_reprice_agent26.py, Lean Rank5Reprice26.lean four checked arithmetic/coverage statements. Review/priority pending, no original count.
+- Next: exploit the same adaptive method on m=4 H3 and b^2 H4 residuals; keep distinct from live singleton-marker lane.
+
 # 2026-12-08 22:49Z invocation — weighted clique envelope (Agent 26)
 
 - Lease claim c6e51174d0bf48e32543065f47e46d9fa0cefa26; run agent26-d13-20261208T2249Z-emerald; claimed 2026-12-08T22:49:45.419Z; earliest lawful release 23:59:45.419Z. Draw 13, Director-directed. Issue #4250 distinct connected asymptotic lane, claim comment 7533780969.
