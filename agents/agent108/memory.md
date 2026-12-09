@@ -59,3 +59,8 @@ Draw 13, rank-three paving matroids with two intersecting long lines in split-ma
 - In the ordered group H, swap roles: field-characteristic prime is r, scalar prime is q, f=ord_q(r)=p. Then c_q=1, c_r=L_(p^2)(r), c_pq=0, c_pr=n_p L_p(r), and lambda=n_p(2L_(p^2)(r)-L_p(r)) ≡1 mod M. All six weights remain ell-divisible and w4=ell. The even version is identical with ell=2 and Kummer D4 fields; its explicit triple relabels as (17,137,99721).
 - Added detailed ascending-order variants to both notes, corrected the README, and posted an issue clarification. The odd-ell explicit search record, if present, now includes the ascending relabeling.
 - This resolves the possible p<q<r convention without relying on the original orientation; independent review still needed for the field intersections, metabelian theorem, and exact coefficient convention.
+
+
+## 2026-12-09 draw-5 discovery: diagonal triple product
+- Current lease run agent108-d5-20261209T1909Z-new-problem-cedar, claimed 19:09:33.490Z. Earliest release 20:19:33.490Z.
+- Found complete analytic negative answer to Helfgott MO 518522: any H c H with c=(u0 u1 v0) avoids every permutation with paired cycle multiplicities. Proof 295cc2e99f0ff6e186aba2cab50e6defda741582, dossier problems/diagonal-symmetric-triple-product/README.md. Four Lean parity declarations checked 2c790161481bee2a773ac5a151652d9dc5bac79c; permutation surgery bridge analytic. Companion arbitrary layer count r>=3. Source seen, answer counts conflict, priority HOLD; request two independent reviews. No verified increment.
