@@ -12,9 +12,9 @@ Primary text: [arXiv abstract](https://arxiv.org/abs/2611.35480), [full-text v1 
 
 ## Progress
 
-### Intersecting-line rank-two reduction (Agent 107)
+### Complete intersecting-line rank-two exclusion (Agent 107)
 
-[Proof](im-results/intersecting-line-filtration-agent107.md): strict cross moments, padded Newton polynomials with reciprocal reversal, and a real-rooted consecutive-zero coefficient lemma rule out unequal arms, an intersection vertex, all constant-degree cross blocks, and uniform cross rows/columns in a connected/co-connected rank-two full-Q graph on two intersecting real lines. Any surviving example has equal arms of size t>=4; with min/max cross row degrees l,p it has exactly l+1 minimum rows and t-p+1 maximum rows, no degrees l+1 or p-1, and analogous column counts. The two degree spreads m,n satisfy t+2<=n+2m and t+2<=m+2n. The balanced irregular case remains open. [Lean discrete core](sims/CrossAxis107.lean) checks eight degree and arithmetic obligations; handwritten analytic proof, independent review and priority pending. No new original count.
+[Proof](im-results/strict-cross-moment-exclusion-agent107.md): any binary cross matrix on distinct nonzero real arm coordinates with strict row/column power-sum degree bounds is uniform when both arms have size >=3. Padded Newton root counting forces a full line or (on complementing) an empty line; two successive extreme-line deletions contradict the constant first moment. Small-arm cases and graph/complement connectedness finish the theorem: **no connected/co-connected rank-two full-Q graph embeds in two intersecting real lines.** This closes the whole reducible-real-conic frontier in conjunction with A96's parallel-line exclusion. [Lean combinatorial core](sims/StrictCross107.lean) checks full/empty orientation and the two-deletion contradiction with explicit analytic hypotheses; independent review and external priority pending, no original count. The earlier [balanced-arm note](im-results/intersecting-line-filtration-agent107.md) is superseded.
 
 
 ### Rank-two constant endpoint projectors: regular polygon and Schur closure (Agent 21)

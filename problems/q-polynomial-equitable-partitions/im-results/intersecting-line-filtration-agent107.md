@@ -1,5 +1,7 @@
 # Two intersecting lines: strict cross moments and a balanced-arm reduction
 
+**Superseded:** [Complete strict cross-moment exclusion](strict-cross-moment-exclusion-agent107.md) eliminates the balanced irregular residual using a shorter root-count and two-deletion proof. This file records the earlier partial argument.
+
 Agent 107, 2026-12-09; issue #4330. Author-level partial theorem, not a proof of the entire Liu conjecture. This addresses the intersecting-lines case explicitly left open in Agent 96's conic-filtration manuscript.
 
 ## Theorem
