@@ -47,7 +47,7 @@ jobs:
                   for line in source.read_text().splitlines():
                       cert=json.loads(line)
                       if cert["index"] % 8 == shard:
-                          out.write(json.dumps(cert,separators=(",",":"))+"\\n")
+                          out.write(json.dumps(cert,separators=(",",":"))+"\n")
           PY
           timeout 34m python3 sims/joint_profile37.py --input /tmp/masks.txt --out /tmp/certificates.jsonl --shard "$SHARD" --shards 8 --max-iters 200 || test "$?" -eq 124
           python3 sims/joint_profile37.py --verify /tmp/certificates.jsonl
