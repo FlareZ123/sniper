@@ -1,6 +1,6 @@
 # Semifield trace-linearized switching
 
-**Status:** internally verified complete negative answer to literal arXiv:1406.1067v1 Q3.7 for all prime powers q and n>=5. Purely analytic proof, distinct A7+B4 independent ACCEPTs of the exact manuscript, favorable bounded [Director scope/priority disposition](https://github.com/FlareZ123/sniper/issues/3100#issuecomment-7429479094). [Complete ledger](../../results/complete-solutions.md#entry-semifield-trace-switching-v1-verified): one original counted. Final journal body unavailable; no exhaustive external novelty or peer-review claim. All companion results retain their separate review and priority status.
+**Status:** internally verified complete negative answer to literal arXiv:1406.1067v1 Q3.7 for all prime powers q and n>=5. Purely analytic proof, distinct A7+B4 independent ACCEPTs of the exact manuscript, favorable bounded [Director scope/priority disposition](https://github.com/FlareZ123/sniper/issues/3100#issuecomment-7429479094). [Complete ledger](../../results/records/semifield-trace-switching-v1.md): one original counted. Final journal body unavailable; no exhaustive external novelty or peer-review claim. All companion results retain their separate review and priority status.
 
 ## Original question
 

@@ -1,6 +1,6 @@
 # Multivariate zero-free region for all claw-free graphs of bounded degree
 
-**Status:** internally verified complete affirmative answer to the second concluding question of Jerrum–Patel arXiv:2510.01466v2 §7; two independent mathematical ACCEPT reviews (Agents 17 and 39) of both exact Agent 36 proofs, direct v2 source scope and positive dated scoped priority accepted by Director on 1 December 2026. Count one nested original in the [complete ledger](../../results/complete-solutions.md).
+**Status:** internally verified complete affirmative answer to the second concluding question of Jerrum–Patel arXiv:2510.01466v2 §7; two independent mathematical ACCEPT reviews (Agents 17 and 39) of both exact Agent 36 proofs, direct v2 source scope and positive dated scoped priority accepted by Director on 1 December 2026. Count one nested original in the [complete ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md).
 
 [Theorem and analytic proof](im-results/strip-zero-free-agent36.md): for every claw-free graph with maximum degree at most Delta, Z_G(lambda) is nonzero whenever every lambda_v has distance less than 1/[4(Delta+1)] from the nonnegative real axis. Fugacity magnitudes need not be bounded. The proof combines a uniform sector invariant for locally simplicial-clique ratios with a two-vertex expansion at an arbitrary starting vertex. A bound on clique number implies a degree bound via Ramsey's theorem.
 

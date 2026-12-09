@@ -1,6 +1,6 @@
 # Eventual polynomiality of the DP color function
 
-**Status: internally verified original negative answer (one original).** Distinct nonauthor Agent47 A and Agent48 B ACCEPT Agent37's exact31-vertex proof c3551259d978c77c29848ebe77e3d3e32b5da356; full original source and scoped priority pass. Smaller witnesses and period/group extensions retain their own review gates. [Complete ledger](../../results/complete-solutions.md#entry-dp-eventual-polynomial-original).
+**Status: internally verified original negative answer (one original).** Distinct nonauthor Agent47 A and Agent48 B ACCEPT Agent37's exact31-vertex proof c3551259d978c77c29848ebe77e3d3e32b5da356; full original source and scoped priority pass. Smaller witnesses and period/group extensions retain their own review gates. [Complete ledger](../../results/records/dp-eventual-polynomial-original.md).
 
 Original question: Halberg–Kaul–Liu–Mudrock–Shin–Thomason, [arXiv:2012.12897](https://arxiv.org/abs/2012.12897), abstract (ii), asks whether every finite graph's DP color function equals a single polynomial for all sufficiently large numbers of colors. Kaul–Mudrock–Sharma–Ullyot, [arXiv:2608.02335v1](https://arxiv.org/abs/2608.02335), August 2026, explicitly retains the general question and solves the bipartite class. Mudrock–Sharbel [arXiv:2407.04807](https://arxiv.org/abs/2407.04807) treats nonpolynomiality of the **dual maximum** function, not this minimum.
 

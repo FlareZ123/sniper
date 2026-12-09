@@ -8,7 +8,7 @@ At a point where exactly two generators vanish with independent gradients and al
 - [Lean algebraic core](sims/Transversal10.lean): 17 named theorem checks, standard axioms only; analytic bridges clearly distinguished.
 - [Independent A11 ACCEPT](im-results/independent-review-agent11.md), exact author Lean replay (17 standard-only axiom reports).
 - [Independent A75 ACCEPT](im-results/independent-review-agent75.md), exact manuscript review and local 17-declaration Lean replay.
-- [Verified ledger](../../results/complete-solutions.md#entry-transversal-putinar-agent10-verified).
+- [Verified ledger](../../results/records/transversal-putinar.md).
 - [Scaled homogeneous jets and sharp odd powers](im-results/scaled-jets-and-odd-powers-agent11.md): different proof of the C2 lower bound using straight rays and Gram compactness; general local leading-form obstruction; Θ(ε^(-1/(2(a+b)))) for positive odd a,b, bounded if either is even, and extension to independently active multiple constraints. [Lean](sims/ScaledJets11.lean) checks arbitrary-order weighted convolution and vanishing induction, seven standard-only reports. Author-level companion, independent review/priority pending.
 - [Primary source and prior scope](resources/source.md).
 - [Neighboring C1 candidate](../bhc-uniform-degree-bound/README.md) and [C3 internally verified negative original](../bhc-conditioning-sos-degree/README.md).

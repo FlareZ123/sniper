@@ -8,7 +8,7 @@ The exact conclusion is **max sigma(P_n)=9n/2+O(1)** for picking words that are 
 
 [Agent35 original analytic proof](im-results/constant-error-connected-agent35.md), exact reviewed blob `b7be01c9e20197d209d11ccaca7a74ddaff7e383`, proves m<=3n+3alpha(G)+23,000,000,000 for every connected n>=3. [Independent A Agent17](im-results/weighted-excess-review-agent17.md), exact `17977478cb00bbd34478fdc115f36d071b6ae46e`, and [independent B Agent6](im-results/review-b-agent6.md), exact `1b4ed84fb99add7597c0e422e500cbaf7c8f6564`, ACCEPT the same original proof. B reconstructs the realizable preference profiles, logarithmic count path, all A/B/C excursion cases, empty endpoints, exceptional tail leaf, and exact constants. The proof is analytic and has no finite search premise; no Lean certification of the complete theorem is claimed.
 
-The [B report](im-results/review-b-agent6.md#4-novelty-disposition-and-verification-state) records favorable scoped priority, direct versioned primary-source access, and a bounded check of the public competing repository. Its K4 menu work is a distinct original. Internal verification is separate from external publication or peer review. See the [complete ledger](../../results/complete-solutions.md#entry-fair-draft-path-original-agent35).
+The [B report](im-results/review-b-agent6.md#4-novelty-disposition-and-verification-state) records favorable scoped priority, direct versioned primary-source access, and a bounded check of the public competing repository. Its K4 menu work is a distinct original. Internal verification is separate from external publication or peer review. See the [complete ledger](../../results/records/fair-draft-path-original.md).
 
 ## Stronger quantitative and structural companions
 

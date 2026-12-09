@@ -1,6 +1,6 @@
 # Odd-horizontal edge-neighborhood criterion (WOWII 323)
 
-**Status:** INTERNALLY VERIFIED COMPLETE (affirmative original 323; one count). A25 and B5 independently accept the exact author proof, direct indexed primary notation and favorable scoped priority. [Verified ledger](../../results/complete-solutions.md#entry-wowii-323-odd-horizontal-verified-agent29).
+**Status:** INTERNALLY VERIFIED COMPLETE (affirmative original 323; one count). A25 and B5 independently accept the exact author proof, direct indexed primary notation and favorable scoped priority. [Verified ledger](../../results/records/wowii-323-odd-horizontal-verified.md).
 
 [DeLaVina, WOWII 323](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (4 March 2007; curator lists open, accessed 2 December 2026; [PDF p.189](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=189)) asks whether a simple connected graph G of order >1 is well total dominated when the maximum union of open neighborhoods of a complement-edge is <=1+max_v(dist_odd(v)-odd_horizontal(v)). The PDF extraction confirms complement notation; screenshot unavailable.
 

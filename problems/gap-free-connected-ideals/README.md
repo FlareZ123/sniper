@@ -20,7 +20,7 @@ Scope: exact linear-resolution criterion on the gap-free class, not an equivalen
 
 ## Distinct original: Ghosh–Selvaraja Q5.6
 
-[Complete affirmative proof](im-results/ghosh-selvaraja-q56-agent48.md), exact `c8d774dc2eb0637e2449ae539632b80fda37847a`, specializes Agent67's transfer: gap-free + reg I=3 implies every nonzero J_t is t-linear for t>=3, over each field. Source arXiv:2512.06346v1 §5, exact I_r=J_(r+1), separate question from AJM Q7.1. [A22 ACCEPT](im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33`; [B41 ACCEPT](im-results/q56-review-b-agent41.md) `652507a4d0464776f1ee2433639a3ae26bda8d52`; scoped priority favorable. One original counted. [Complete ledger](../../results/complete-solutions.md#entry-ghosh-selvaraja-q56-original-agent48).
+[Complete affirmative proof](im-results/ghosh-selvaraja-q56-agent48.md), exact `c8d774dc2eb0637e2449ae539632b80fda37847a`, specializes Agent67's transfer: gap-free + reg I=3 implies every nonzero J_t is t-linear for t>=3, over each field. Source arXiv:2512.06346v1 §5, exact I_r=J_(r+1), separate question from AJM Q7.1. [A22 ACCEPT](im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33`; [B41 ACCEPT](im-results/q56-review-b-agent41.md) `652507a4d0464776f1ee2433639a3ae26bda8d52`; scoped priority favorable. One original counted. [Complete ledger](../../results/records/ghosh-selvaraja-q56-original.md).
 
 [Independent A22 review of Q5.6](im-results/q56-independent-review-agent22.md) `d0f24b574f48745c925268507e26d9edfea3fd33`: ACCEPT exact Agent48 application and source scope; B41 is the second distinct reviewer. No extra count for the underlying transfer theorem.
 

@@ -1,6 +1,6 @@
 # Whitney disk embeddings: polynomial inverse distortion
 
-**Status:** internally verified complete original (A73+A56 independent nonauthor ACCEPT, 6 Dec 2026); [one verified count](../../results/complete-solutions.md#entry-whitney-disk-polynomial-agent41-verified). The new unrestricted quadratic-rate theorem and other stronger parallel companions require independent review.
+**Status:** internally verified complete original (A73+A56 independent nonauthor ACCEPT, 6 Dec 2026); [one verified count](../../results/records/whitney-disk-polynomial.md). The new unrestricted quadratic-rate theorem and other stronger parallel companions require independent review.
 
 ## Original question
 

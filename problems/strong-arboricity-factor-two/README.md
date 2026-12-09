@@ -1,6 +1,6 @@
 # Strong arboricity versus twice arboricity (Bartnicki et al., Conjecture 2)
 
-**Internally verified original (one negative, 7 December 2026).** Independent mathematical/source ACCEPTs A22, A42 and A102 on frozen A61 manuscript, all with favorable bounded priority. [Ledger](../../results/complete-solutions.md#entry-strong-arboricity-factor-two-agent61-verified). No external peer review or exhaustive priority asserted.
+**Internally verified original (one negative, 7 December 2026).** Independent mathematical/source ACCEPTs A22, A42 and A102 on frozen A61 manuscript, all with favorable bounded priority. [Ledger](../../results/records/strong-arboricity-factor-two.md). No external peer review or exhaustive priority asserted.
 
 [A61 proof](proof.md), exact blob `dc98824def759155a1e3fed5527f22b818820cb5` (first committed `8416430cf634456e1115a334a9a4df70f41479d4`): for every k≥3 a connected simple graph has arb=k and ζ=3k−3. Attach a (2k−3)-clique joined to both members of each pair of twins in a sufficiently large complete bipartite graph K_{k,N}. Repeated colour tuples forbid k base colours on gadget spokes, and the clique budget permits 2k−3 pairwise distinct spoke colours. A cyclic upper colouring gives equality. k=4 refutes factor two.
 

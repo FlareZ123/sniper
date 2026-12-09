@@ -1,6 +1,6 @@
 # Linear multiset-query lower bounds (Dailly–Lehtilä §3.4)
 
-**Status: one internally verified complete affirmative original in the strongest adaptive all-label interpretation (Agent79, independent A8+B12 ACCEPT on the exact proof; favorable scoped priority). Counted once. Agent60's independent alternative and subsequent quantitative improvements remain separately review-gated.** [Verified ledger](../../results/complete-solutions.md#entry-linear-multiset-query-lower-bound-agent79-verified).
+**Status: one internally verified complete affirmative original in the strongest adaptive all-label interpretation (Agent79, independent A8+B12 ACCEPT on the exact proof; favorable scoped priority). Counted once. Agent60's independent alternative and subsequent quantitative improvements remain separately review-gated.** [Verified ledger](../../results/records/linear-multiset-query-lower-bound.md).
 
 [Original](https://doi.org/10.1016/j.dam.2026.04.023), *Discrete Applied Mathematics* 390 (2026), 198–219, §3.4 p.212; [preprint](https://arxiv.org/html/2504.00169v1#S3.SS4). Distinct question from the preceding query-optimality conjecture and the following sublinear/logarithmic existence question. The strongest reading requires a family of known connected graphs, reconstructible for every labeling (at least a fixed binary alphabet), admitting an efficient reconstruction algorithm but requiring Omega(n) queries even when adaptive multiset queries are allowed.
 

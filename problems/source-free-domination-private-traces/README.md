@@ -1,6 +1,6 @@
 # Minimum dominating sets and exterior traces in source-free digraphs
 
-**Status: two distinct internally verified complete originals (A12+A46+A33 independent ACCEPT of both frozen A82 manuscripts; scoped priority favorable).** [Verified ledger](../../results/complete-solutions.md#entry-source-free-traces-and-private-agent82-verified). No claim of external peer review.
+**Status: two distinct internally verified complete originals (A12+A46+A33 independent ACCEPT of both frozen A82 manuscripts; scoped priority favorable).** [Verified ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md#entry-source-free-traces-and-private-agent82-verified). No claim of external peer review.
 
 Foucaud–Heydarshahi–Parreau, [Domination and location in twin-free digraphs](https://arxiv.org/pdf/1910.05311) (arXiv:1910.05311v2, 5 Dec 2020), Discrete Applied Mathematics 284 (2020), 42–52, [DOI](https://doi.org/10.1016/j.dam.2020.03.025). §5 Prop.9 gives a minimum dominating set with at least half its size distinct exterior traces. §8 p.11 (journal p.51) separately asks about external private neighbors and strongly connected trace tightness. Primary extracted definitions and exact questions read independently 7 Dec 2026; publisher text agrees, page images unavailable; dated bounded priority searches favorable (prior triangle example and undirected private-neighbor theorem credited).
 

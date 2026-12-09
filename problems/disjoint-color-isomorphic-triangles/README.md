@@ -17,4 +17,4 @@ The source text was read from the publisher's indexed PDF; a page screenshot req
 
 **Next mathematical obligations:** independent review and priority assessment of the product improvement; improve the unrestricted exponents, now knowing the balanced projection-star architecture cannot beat the 5/6 exponent. To improve the upper bound, change a structural hypothesis rather than only tuning cluster sizes, hashes or projection dimensions. The logarithm is necessary for generic fixed palette instances, not proven necessary for all embeddings.
 
-[Director original scope and dated priority adjudication](../../results/complete-solutions.md#entry-disjoint-color-isomorphic-triangles-sublinear-agent9): the explicit linear-growth conjecture is refuted; the broader request for the sharp order remains open.
+[Director original scope and dated priority adjudication](../../results/records/disjoint-color-isomorphic-triangles-sublinear.md): the explicit linear-growth conjecture is refuted; the broader request for the sharp order remains open.

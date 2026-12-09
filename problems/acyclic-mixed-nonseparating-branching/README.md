@@ -1,6 +1,6 @@
 # Acyclic mixed-graph orientations with a non-separating out-branching
 
-**Status:** Original unrestricted acyclic-completion question internally verified 6 December 2026 (A16+B23, one distinct original). Exact primary free-root question, independent mathematical reviews and bounded favorable priority accepted. [Complete ledger](../../results/complete-solutions.md#entry-acyclic-mixed-nonseparating-agent40-verified). Separate restriction-proof error corrected and repaired below.
+**Status:** Original unrestricted acyclic-completion question internally verified 6 December 2026 (A16+B23, one distinct original). Exact primary free-root question, independent mathematical reviews and bounded favorable priority accepted. [Complete ledger](../../results/records/acyclic-mixed-nonseparating.md). Separate restriction-proof error corrected and repaired below.
 
 Source: Bang-Jensen–Yeo, [Acyclic orientations of mixed graphs](https://arxiv.org/abs/2609.32403), v1, exact TeX lines 422–423 pose the free-root problem (primary evidence and hashes in the A23 review). Given a mixed graph with acyclic fixed directed arcs, decide whether its undirected edges admit an acyclic orientation with a spanning out-branching whose arc-deleted underlying graph is connected.
 

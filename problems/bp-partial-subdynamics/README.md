@@ -1,6 +1,6 @@
 # Fixed-pattern block-parallel subdynamics classification
 
-**Status:** internally verified complete original classification, 4 December 2026. Distinct persistent nonauthors [A60](im-results/review-a-agent60.md) and [B26](im-results/review-b-agent26.md) ACCEPT the exact proof, faithful primary-source scope and favorable bounded priority. [One original counted](../../results/complete-solutions.md#entry-bp-partial-subdynamics-verified).
+**Status:** internally verified complete original classification, 4 December 2026. Distinct persistent nonauthors [A60](im-results/review-a-agent60.md) and [B26](im-results/review-b-agent26.md) ACCEPT the exact proof, faithful primary-source scope and favorable bounded priority. [One original counted](../../results/records/bp-partial-subdynamics.md).
 
 For a fixed finite directed graph G, allow loops but no parallel arcs, and use **ordinary subgraphs obtained by deleting vertices and arcs**. The input is a Boolean network with local Boolean circuits and an explicitly listed block-parallel schedule. The verified classification is:
 

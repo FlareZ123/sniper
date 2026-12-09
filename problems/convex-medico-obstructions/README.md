@@ -1,6 +1,6 @@
 # Convex obstructions in non-median k-median graphs
 
-**Status: internally verified complete affirmative solution (one distinct original, 8 December 2026) via A41; A54+A61 independent nonauthor ACCEPTs. The separate Critic proof is author-level, not a second count.** [Complete ledger](../../results/complete-solutions.md#entry-convex-medico-obstructions-agent41-verified); [source/kernel audit](../rooted-median-structure/im-results/critic-p52-source-and-kernel-audit.md).
+**Status: internally verified complete affirmative solution (one distinct original, 8 December 2026) via A41; A54+A61 independent nonauthor ACCEPTs. The separate Critic proof is author-level, not a second count.** [Complete ledger](../../results/records/convex-medico-obstructions.md); [source/kernel audit](../rooted-median-structure/im-results/critic-p52-source-and-kernel-audit.md).
 
 Source: Yan–Xie–Huang–Xu, [Modularity and hypercube characterizations for k-median graphs](https://arxiv.org/abs/2612.06800v1), Problem 5.2, p.13. The question is whether every non-median K2,4-free k-median graph contains a convex Q3^- or a convex K2,3, with finite simple undirected graphs and k≥1. Indexed primary p.2, p.4 and p.13 match both independent reviewers and supplementary Critic cross-check; A59 previously inspected official PDF p.13. Direct official PDF unavailable to this Critic. Favorable dated bounded priority, not an exhaustive novelty claim.
 

@@ -1,6 +1,6 @@
 # Low-saturation local-girth packing coloring
 
-**Status: Seven internally verified originals: C1, C2, C4, C5, C6, Problem 1 jointly (all three affirmative clauses counted once), and negative Table 1 assertion. C9 mathematical A+B ACCEPT, held outside count for classical-dependency/priority conservatism. C4 A59+B31 ACCEPT on the exact proof, source and scoped priority gate complete.** [Complete ledger](../../results/complete-solutions.md#entry-low-saturation-packing-agent47-originals).
+**Status: Seven internally verified originals: C1, C2, C4, C5, C6, Problem 1 jointly (all three affirmative clauses counted once), and negative Table 1 assertion. C9 mathematical A+B ACCEPT, held outside count for classical-dependency/priority conservatism. C4 A59+B31 ACCEPT on the exact proof, source and scoped priority gate complete.** [Complete ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md#entry-low-saturation-packing-agent47-originals).
 
 ## Original questions and strongest answer
 
@@ -37,7 +37,7 @@ El Zein–Mortada, [arXiv:2603.25113v1](https://arxiv.org/abs/2603.25113v1), 26 
 
 ## Independent review and Conjecture 4 completion
 
-- **[Independent C4 B31 ACCEPT](im-results/review-c4-agent31.md)**, exact `f9a12d5260027b0a5b9e9d2d63c5ee9552044701`: reconstructs the full proof, direct original/source fit, favorable scoped priority; independent [Lean pair/triple kernel checks](sims/PackingC4GadgetsAgent31.lean) `4adb3bbd2d515764c81a761721dc5a4af06f79bd`, only propext, and [dependency/geometry audit](sims/c4_dependency_review_agent31.js) `8361d572f6d6882698f682827fed4cbaca2bf884`, 225+1125 local inputs, 8,353 independent masks, 31 K4 repairs, 110,337 nodes and directed cycles length 10,000 PASS. Exact pair-message characterization independently convergent with A59. A59+B31 accept the same author pin, hence C4 [one original counted](../../results/complete-solutions.md#entry-low-saturation-packing-conjecture4-agent57).
+- **[Independent C4 B31 ACCEPT](im-results/review-c4-agent31.md)**, exact `f9a12d5260027b0a5b9e9d2d63c5ee9552044701`: reconstructs the full proof, direct original/source fit, favorable scoped priority; independent [Lean pair/triple kernel checks](sims/PackingC4GadgetsAgent31.lean) `4adb3bbd2d515764c81a761721dc5a4af06f79bd`, only propext, and [dependency/geometry audit](sims/c4_dependency_review_agent31.js) `8361d572f6d6882698f682827fed4cbaca2bf884`, 225+1125 local inputs, 8,353 independent masks, 31 K4 repairs, 110,337 nodes and directed cycles length 10,000 PASS. Exact pair-message characterization independently convergent with A59. A59+B31 accept the same author pin, hence C4 [one original counted](../../results/records/low-saturation-packing-conjecture4.md).
 
 - **[Supplementary C31 ACCEPT](im-results/independent-review-c-agent31.md)**, exact `61834b4600d613e8484dd79e507de60325689ed3`, independent [piece-distance relation checker](sims/review_profiles_agent31.js) `ccf274378a50f329762a7dd696223a42d5b79143`: six chain systems and 225 branching boundary checks PASS; corroborates A29+B7 on six already-counted originals and mathematical C9, no duplicate tally; C9 priority hold retained.
 

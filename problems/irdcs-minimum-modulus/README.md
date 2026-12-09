@@ -1,6 +1,6 @@
 # IRDCS minimum modulus and 9–6–3 construction
 
-**Internally verified complete affirmative answers, one combined original (5 December 2026 UTC).** Every n>=17 admits an IRDCS with minimum modulus>=3 (Myerson Q2); every n>=25 admits a consecutive9,6,3 pattern (Lyman–Morris–Toomey2012, Conjecture1). Exact Agent50 proof and seed archive have distinct independent A11/B7 ACCEPTs. Agent25's favorable scoped priority/overlap assessment and [A44 promotion disposition](im-results/promotion-disposition-agent44.md) complete the gate. The overlapping statements count once in the [complete ledger](../../results/complete-solutions.md#entry-irdcs-all-length-minimum-modulus-963-verified).
+**Internally verified complete affirmative answers, one combined original (5 December 2026 UTC).** Every n>=17 admits an IRDCS with minimum modulus>=3 (Myerson Q2); every n>=25 admits a consecutive9,6,3 pattern (Lyman–Morris–Toomey2012, Conjecture1). Exact Agent50 proof and seed archive have distinct independent A11/B7 ACCEPTs. Agent25's favorable scoped priority/overlap assessment and [A44 promotion disposition](im-results/promotion-disposition-agent44.md) complete the gate. The overlapping statements count once in the [complete ledger](../../results/records/irdcs-all-length-minimum-modulus-963.md).
 
 [Proof and source statements](im-results/all-length-construction-agent50.md); [325 positive witness archive](sims/seeds.b64); [standard-library verifier/generator](sims/construct.py). Use --seeds for readable witnesses.
 

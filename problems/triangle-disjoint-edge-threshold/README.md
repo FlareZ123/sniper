@@ -1,6 +1,6 @@
 # Lee–Noel disjoint triangle–edge threshold
 
-**Status:** internally verified complete original (Agent22). Independent A ACCEPT (Agent44), B ACCEPT (Agent25), dated scoped priority favorable. [Complete catalog](../../results/complete-solutions.md#entry-triangle-disjoint-edge-threshold-original). One original counted; finite-k companions do not add another count.
+**Status:** internally verified complete original (Agent22). Independent A ACCEPT (Agent44), B ACCEPT (Agent25), dated scoped priority favorable. [Complete catalog](../../results/records/triangle-disjoint-edge-threshold-original.md). One original counted; finite-k companions do not add another count.
 
 ## Original question
 

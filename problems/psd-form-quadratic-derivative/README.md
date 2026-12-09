@@ -1,6 +1,6 @@
 # Solomadin's nonnegative form derivative conjecture and admissible-family problem
 
-**Status: internally verified complete for two separately posed original statements (A22+A19 independent mathematical/source ACCEPT; bounded favorable priority).** [Verified Conjecture 6.8 ledger](../../results/complete-solutions.md#entry-solomadin-psd-derivative-agent48-verified) and [verified explicit-family Problem ledger](../../results/complete-solutions.md#entry-solomadin-admissible-family-agent48-verified). Not external publication or peer review. Companion results below do not increase the count.
+**Status: internally verified complete for two separately posed original statements (A22+A19 independent mathematical/source ACCEPT; bounded favorable priority).** [Verified Conjecture 6.8 ledger](../../results/records/solomadin-psd-derivative.md) and [verified explicit-family Problem ledger](../../results/records/solomadin-admissible-family.md). Not external publication or peer review. Companion results below do not increase the count.
 
 Source: [Solomadin, arXiv:1802.02176v4](https://arxiv.org/abs/1802.02176), §6, Conjecture 6.8 and immediately preceding Problem. The conjecture asks for a nonzero PSD intermediate derivative of every nonzero nonnegative real homogeneous form of degree d≥3.
 

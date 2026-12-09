@@ -1,6 +1,6 @@
 # Differentiating permutation patterns (Lehtonen Problem 7.3)
 
-**Status:** internally verified original P7.3, all 1<=l<=n; independent A85+B45 ACCEPT on the exact A8 manuscript, scoped priority favorable for the complete original classification. [One verified original](../../results/complete-solutions.md#entry-lehtonen-differentiating-agent8-verified).
+**Status:** internally verified original P7.3, all 1<=l<=n; independent A85+B45 ACCEPT on the exact A8 manuscript, scoped priority favorable for the complete original classification. [One verified original](../../results/records/lehtonen-differentiating.md).
 
 ## Original question
 

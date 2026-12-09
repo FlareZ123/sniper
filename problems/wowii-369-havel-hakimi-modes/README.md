@@ -1,6 +1,6 @@
 # WOWII 369 — Havel–Hakimi first zero and degree modes
 
-**Status:** internally verified complete negative original; A (Agent4) and B (Agent10) ACCEPT exact author proof, [final scoped source/priority](im-results/source-priority-agent37.md) favorable. [Complete ledger](../../results/complete-solutions.md#entry-wowii369-original), one distinct original counted.
+**Status:** internally verified complete negative original; A (Agent4) and B (Agent10) ACCEPT exact author proof, [final scoped source/priority](im-results/source-priority-agent37.md) favorable. [Complete ledger](../../results/records/wowii369-original.md), one distinct original counted.
 
 The [primary WOWII list](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), #369 (18 February 2009), indexed 2 December 2026 as open, asserts gamma_t(T)>=dd_mode(T)+(n mod 2)k(T) for trees of order n>2, where k is the first Havel–Hakimi step introducing a zero. Distinct from #368, already disproved in the [2009 DeLaVina–Larson–Pepper–Waller manuscript](https://www.uhd.edu/documents/academics/sciences/boca2009-dlpw.pdf).
 

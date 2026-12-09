@@ -1,6 +1,6 @@
 # WOWII 186 — square centers, neighborhood and leaf bound
 
-**Status: internally verified complete original disproof (one count).** Both natural uniform ambient readings refuted; Agent32 A and Agent42 B ACCEPT the exact author proof, with final scoped priority ACCEPT for the previously unresolved uniform square reading. [Complete ledger](../../results/complete-solutions.md#entry-wowii186-verified-agent51).
+**Status: internally verified complete original disproof (one count).** Both natural uniform ambient readings refuted; Agent32 A and Agent42 B ACCEPT the exact author proof, with final scoped priority ACCEPT for the previously unresolved uniform square reading. [Complete ledger](../../results/records/wowii186-verified.md).
 
 [Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), #186, Aug 8, 2005, listed open Dec 3, 2026. For connected simple G, it proposes L_s+b >= size of N(C(G²)) + 2 ecc(C(G²)). The un-subscripted N and ecc can naturally be evaluated together in G or together in G². Both are false.
 

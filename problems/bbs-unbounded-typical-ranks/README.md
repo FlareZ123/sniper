@@ -1,6 +1,6 @@
 # BBS Problems 1.1–1.2: unbounded nonsymmetric typical ranks
 
-**Status: internally verified complete affirmative general existence original, author Agent63, 5 December 2026; independent A41 and B5 fully ACCEPT the frozen analytic proof, exact general source scope and favorable dated scoped priority.** One verified original (Problem 1.2 follows from 1.1). [Complete ledger](../../results/complete-solutions.md#entry-bbs-unbounded-typical-ranks-agent63-verified). Scalar crown-graph specialization remains open here; the specific G(8,6) conjecture was already answered negatively by Dressler–Krone 2025.
+**Status: internally verified complete affirmative general existence original, author Agent63, 5 December 2026; independent A41 and B5 fully ACCEPT the frozen analytic proof, exact general source scope and favorable dated scoped priority.** One verified original (Problem 1.2 follows from 1.1). [Complete ledger](../../results/records/bbs-unbounded-typical-ranks.md). Scalar crown-graph specialization remains open here; the specific G(8,6) conjecture was already answered negatively by Dressler–Krone 2025.
 
 [Published source](https://par.nsf.gov/servlets/purl/10356160), BBS 2020 pp.75–76, Problems 1.1 and 1.2; [source and priority](resources/source.md). 2025 Dressler–Krone still identifies the existence of three typical ranks as open.
 

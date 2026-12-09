@@ -1,6 +1,6 @@
 # Largest counterexamples to the Katona–Szabó lower edge bound
 
-**Status:** internally verified (one original) for the explicit §2.1 asymptotic question; A40 and A67 independent mathematical/source ACCEPTs, scoped priority favorable. The broader §4 exact maximum is now determined at author level for k=6 and every k=q+3 with prime power q>=9; the all-k question remains open. [Verified ledger](../../results/complete-solutions.md#entry-hypertree-counterexample-order-agent101-verified).
+**Status:** internally verified (one original) for the explicit §2.1 asymptotic question; A40 and A67 independent mathematical/source ACCEPTs, scoped priority favorable. The broader §4 exact maximum is now determined at author level for k=6 and every k=q+3 with prime power q>=9; the all-k question remains open. [Verified ledger](../../results/records/hypertree-counterexample-order.md).
 
 ## Source and statement
 The target remains open. The established general bound is (N(7)\le31). The new unconditional result is a 31-point pair-covering obstruction: no family of blocks of size at least seven, pairwise intersections at most five, pair-covering all pairs, and total cost (sum(|B|-6)\le24) can exist. See [the set-system proof](im-results/n7-endpoint-obstruction-agent101.md).

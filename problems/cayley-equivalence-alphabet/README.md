@@ -1,6 +1,6 @@
 # Cayley-equivalence determines the pattern alphabet
 
-**One internally verified complete affirmative original for CCEG Conjecture 8.7 (A48+B70 ACCEPT, favorable scoped priority).** [Complete ledger](../../results/complete-solutions.md#entry-cayley-equivalence-alphabet-agent1-verified).
+**One internally verified complete affirmative original for CCEG Conjecture 8.7 (A48+B70 ACCEPT, favorable scoped priority).** [Complete ledger](../../results/records/cayley-equivalence-alphabet.md).
 
 ## Original question and precise scope
 

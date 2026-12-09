@@ -1,6 +1,6 @@
 # Continuous half-radius coloring — approximation and discretization
 
-**Status:** One internally verified complete original approximation/comparison question (A70 + B77 independent ACCEPT of the identical A4 proof; favorable bounded priority). Fixed-palette companions are author-level, not further original counts. [Complete ledger](../../results/complete-solutions.md#entry-continuous-coloring-approximation-agent4-verified).
+**Status:** One internally verified complete original approximation/comparison question (A70 + B77 independent ACCEPT of the identical A4 proof; favorable bounded priority). Fixed-palette companions are author-level, not further original counts. [Complete ledger](../../results/records/continuous-coloring-approximation.md).
 
 ## Exact source
 

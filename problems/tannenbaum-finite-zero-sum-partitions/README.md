@@ -1,6 +1,6 @@
 # Cichacz 2018 3-ZSPP (Conjecture 1.9) — internally verified original and exact corrected Tannenbaum criterion
 
-**Status:** One internally verified distinct affirmative original (A61+B28, 6 December 2026), Cichacz (2018), Conjecture 1.9 in [Cichacz–Suchan, DMTCS 2024](https://doi.org/10.46298/dmtcs.12361). Both independent nonauthor mathematics/source ACCEPT and favorable bounded priority. [Verified ledger](../../results/complete-solutions.md#entry-cichacz-3zspp-agent34-verified).
+**Status:** One internally verified distinct affirmative original (A61+B28, 6 December 2026), Cichacz (2018), Conjecture 1.9 in [Cichacz–Suchan, DMTCS 2024](https://doi.org/10.46298/dmtcs.12361). Both independent nonauthor mathematics/source ACCEPT and favorable bounded priority. [Verified ledger](../../results/records/cichacz-3zspp.md).
 
 **Exact original:** every finite abelian group with more than one involution has the 3-zero-sum-partition property: every prescribed multiset of integers ≥3 summing to its order minus one is realized by a partition of the nonidentity elements into zero-sum subsets.
 

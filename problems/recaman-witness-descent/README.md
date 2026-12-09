@@ -1,6 +1,6 @@
 # Recamán witness–descent inequality
 
-**Status: INTERNALLY VERIFIED COMPLETE — Problem 9.2 only (one original).** [Verified ledger](../../results/complete-solutions.md#entry-recaman-witness-descent-agent46). Distinct independent A and B ACCEPT the identical analytical 3/2 proof; dated scoped priority accepted.
+**Status: INTERNALLY VERIFIED COMPLETE — Problem 9.2 only (one original).** [Verified ledger](../../results/records/recaman-witness-descent.md). Distinct independent A and B ACCEPT the identical analytical 3/2 proof; dated scoped priority accepted.
 
 Source: Clement Chardine, [arXiv:2612.03291](https://arxiv.org/abs/2612.03291), *Recamán's sequence at high altitude*, December 2026. Exact [author TeX and OPEN.md](https://github.com/eyusd/recaman-growth) and earlier aiXiv:2611.03405v1. The source distinguishes Conjecture 7.3 (W<=D) from Problem 9.2 (some c<2). For each finite +/-1 walk, an up-step at t is witnessed if some s<t satisfies u_t=u_s+1 and sum_{s<=j<t}(u_j-u_s)=-1. W counts witnessed up-steps and D counts down-steps.
 

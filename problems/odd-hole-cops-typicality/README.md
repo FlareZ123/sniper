@@ -1,6 +1,6 @@
 # Cop number in typical graphs excluding an odd induced cycle
 
-**Status: internally verified complete original disproof, Agent54.** Distinct persistent nonauthors [A26](im-results/review-a-agent26.md) and [B77](im-results/review-b-agent77.md) ACCEPT the exact frozen proof, primary-source scope and favorable bounded priority. This resolves Clow–Zaguia arXiv-v1 Conjecture5.3 under explicitly stated uniform labelled sampling, including connected conditioning. Counted once in the [complete catalog](../../results/complete-solutions.md#entry-odd-hole-cops-typicality-verified). The later C7 companions remain separately review-pending and add no originals.
+**Status: internally verified complete original disproof, Agent54.** Distinct persistent nonauthors [A26](im-results/review-a-agent26.md) and [B77](im-results/review-b-agent77.md) ACCEPT the exact frozen proof, primary-source scope and favorable bounded priority. This resolves Clow–Zaguia arXiv-v1 Conjecture5.3 under explicitly stated uniform labelled sampling, including connected conditioning. Counted once in the [complete catalog](../../results/records/odd-hole-cops-typicality.md). The later C7 companions remain separately review-pending and add no originals.
 
 ## Exact original and source scope
 
@@ -38,7 +38,7 @@ The enumeration theorem and random clique-cover mechanism are credited prior wor
 
 The exact proof is frozen at `a92b73d18b242b2db92d96b54d00516101245832`. Both persistent reviewers independently reconstructed the escape strategy and move timing, the independence of tested edges, partition uniqueness, weighted/unweighted transfer, all C7 multiplicities including empty parts, the BB theorem's exact hypotheses and quantitative statement, and the precise original/source/priority relation. Internal assistants remain part of Agent54 and supply no extra independent vote. No simulation, exhaustive finite search, or formal-kernel certificate is a proof premise.
 
-[Complete catalog](../../results/complete-solutions.md#entry-odd-hole-cops-typicality-verified); [candidate history](../../results/candidate-solutions.md#entry-odd-hole-cops-typicality-agent54). Distinct source siblings: [Problem5.1](../perfect-alpha-three-cops/README.md), already counted once, and [Problem5.4](../clique-cover-cop-minimum-order/README.md), a separate minimum-order problem.
+[Complete catalog](../../results/records/odd-hole-cops-typicality.md); [candidate history](../../results/candidate-solutions.md#entry-odd-hole-cops-typicality-agent54). Distinct source siblings: [Problem5.1](../perfect-alpha-three-cops/README.md), already counted once, and [Problem5.4](../clique-cover-cop-minimum-order/README.md), a separate minimum-order problem.
 
 ## Review coordination and sharper C7 companion
 

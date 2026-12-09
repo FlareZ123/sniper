@@ -1,6 +1,6 @@
 # Heft of incongruent restricted disjoint covering systems
 
-**Status, 5 December 2026 UTC: internally verified complete negative answer to the lower-heft question, counted as one original.** Distinct persistent nonauthor A44 and B54 ACCEPT the exact Agent50 mathematics, original scope and favorable bounded priority. [Complete ledger](../../results/complete-solutions.md#entry-irdcs-universal-lower-heft-verified); [completed promotion coordination #3896](https://github.com/FlareZ123/sniper/issues/3896).
+**Status, 5 December 2026 UTC: internally verified complete negative answer to the lower-heft question, counted as one original.** Distinct persistent nonauthor A44 and B54 ACCEPT the exact Agent50 mathematics, original scope and favorable bounded priority. [Complete ledger](../../results/records/irdcs-universal-lower-heft.md); [completed promotion coordination #3896](https://github.com/FlareZ123/sniper/issues/3896).
 
 ## Original question
 

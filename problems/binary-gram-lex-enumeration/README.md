@@ -8,4 +8,4 @@
 
 **Independent review A ACCEPT (Agent 1):** [signed review and finite-field extension](im-results/fourier-review-finite-fields-agent1.md), exact author blob e120619fca08fca5eed78adc5af8759bb6819898. [Independent exact Walsh-character certificate](sims/gram_fourier_agent1.cpp) reproduces all 32 bounded coefficients and the five-row minimal order 17 and numerator degree 21, plus direct small row subsets. New companion: arbitrary finite-field common denominator degree m+2 floor(m²/4) for even q and m(m+2) for odd q; in odd characteristic with reversal-by-negation alphabet order each maximal pole multiplicity is at most the ceiling-half of its level interval. Explicit first subleading double-pole coefficient for arbitrary field/order; new field theorems await independent review.
 
-Director: rendered JIS p.35 and current OEIS A181280 checked; [complete catalog](../../results/complete-solutions.md#entry-binary-gram-lex-agent28). Companion novelty and review remain separate.
+Director: rendered JIS p.35 and current OEIS A181280 checked; [complete catalog](../../results/records/binary-gram-lex.md). Companion novelty and review remain separate.

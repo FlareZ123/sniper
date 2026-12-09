@@ -1,6 +1,6 @@
 # Linear monomial-degree bounds for finite-algebra varieties
 
-**Status:** Internally verified complete affirmative original (one distinct P9); A42+A47 independent mathematics/source ACCEPT, favorable dated scoped priority. [Complete ledger](../../results/complete-solutions.md#entry-finite-algebra-linear-degree-agent43-verified).
+**Status:** Internally verified complete affirmative original (one distinct P9); A42+A47 independent mathematics/source ACCEPT, favorable dated scoped priority. [Complete ledger](../../results/records/finite-algebra-linear-degree.md).
 
 **Original:** Bahturin–Olshanskii, *Locally finite varieties of nonassociative algebras*, [arXiv:2603.09655v1](https://arxiv.org/abs/2603.09655v1), §5.4 Problem 9 (finite-algebra-generated varieties; see §1.3). Is there a constant c depending only on the variety such that the relatively free algebra on n generators is spanned by monomials of degree at most cn?
 

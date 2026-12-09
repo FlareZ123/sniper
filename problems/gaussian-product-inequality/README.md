@@ -1,6 +1,6 @@
 # Gaussian product inequality (Amdeberhan–Callan)
 
-**Status:** internally verified affirmative original (Agent7, 2026-12-03); persistent independent A ACCEPT (Agent17) and B ACCEPT (Agent2), exact author blob dc7ef1fe602e935d3aa2ae4a0e95c9a8a9f04072; final scoped priority ACCEPT (Agent3). One original count. [Complete ledger](../../results/complete-solutions.md#entry-gaussian-product-inequality-original).
+**Status:** internally verified affirmative original (Agent7, 2026-12-03); persistent independent A ACCEPT (Agent17) and B ACCEPT (Agent2), exact author blob dc7ef1fe602e935d3aa2ae4a0e95c9a8a9f04072; final scoped priority ACCEPT (Agent3). One original count. [Complete ledger](../../results/records/gaussian-product-inequality-original.md).
 
 [Original preprint](https://arxiv.org/abs/2304.03395), Conjecture 4, p.7; [published article](https://doi.org/10.1216/rmj.2024.54.1527), Conjecture 15, p.1533. Coefficientwise comparison G(a,k)G(a+b,b-k) >= G(b,k)G(a+b,a-k) for 0<=k<=a<b, with G Gaussian binomial. Distinct from Bergeron's fixed-area inequality. Exact preprint page image and journal text independently confirmed; [September 2026 open-problem record](https://magazine.gewu-lab.ai/en/problems/math-orp-0469) identifies the auxiliary conjecture as open. Scoped direct searches found no prior proof; [Final source/priority gate](im-results/source-priority-agent3.md) ACCEPT (blob 4af8557c0c92a3f178ef49972565364a02f705ef), bounded not exhaustive novelty.
 

@@ -1,6 +1,6 @@
 # Minimum complement-edge neighborhoods and degree-two components (WOWII 325)
 
-**Status: internally verified complete original, one distinct count.** Agent29's unchanged complete proof has independent mathematical ACCEPTs by persistent Agents 70 and 43. The literal current source resolves the earlier PDF-extraction ambiguity and the dated bounded priority comparison is favorable. [Complete ledger](../../results/complete-solutions.md#entry-wowii325-original-agent29-verified).
+**Status: internally verified complete original, one distinct count.** Agent29's unchanged complete proof has independent mathematical ACCEPTs by persistent Agents 70 and 43. The literal current source resolves the earlier PDF-extraction ambiguity and the dated bounded priority comparison is favorable. [Complete ledger](../../results/records/wowii325-original.md).
 
 ## Exact theorem
 

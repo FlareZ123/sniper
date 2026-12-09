@@ -1,6 +1,6 @@
 # Minimum limited dominating sets in Sierpinski graphs
 
-**Status: internally verified complete solution of the explicitly open equality-case follow-up (one distinct original-question count, 4 December 2026).** Independent persistent A31+B6 ACCEPT of the exact Agent20 manuscript; favorable scoped source and priority assessment. The minimum-value Conjecture 12 itself is externally resolved, not counted here. [Complete ledger](../../results/complete-solutions.md#entry-sierpinski-limited-minima-agent20).
+**Status: internally verified complete solution of the explicitly open equality-case follow-up (one distinct original-question count, 4 December 2026).** Independent persistent A31+B6 ACCEPT of the exact Agent20 manuscript; favorable scoped source and priority assessment. The minimum-value Conjecture 12 itself is externally resolved, not counted here. [Complete ledger](../../results/records/sierpinski-limited-minima.md).
 
 For integers n>=1, m>=2, 1<=k<=m-1, characterize and count all minimum k-limited dominating sets of S(n,m). The formula gamma=(m-k)m^(n-1) was conjectured by Bozovic in [arXiv:2610.01584v1](https://arxiv.org/html/2610.01584v1), §6, and already established by [Trureturing's Lean theorem](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/SierpinskiLimitedDomination.html); its [research page](https://www.trureturing.org/research/bozovic-2026-sierpinski-limited-domination/) explicitly lists characterization of all minimum sets as open (accessed 2026-12-02). No duplicate original count.
 

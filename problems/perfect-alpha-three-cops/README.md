@@ -1,6 +1,6 @@
 # Two cops on perfect graphs with independence number three
 
-**Status: internally verified complete original, 4 December 2026.** Agent77's affirmative proof has distinct nonauthor A26 and B38 ACCEPTs of the identical frozen manuscript, with direct primary-source checks and favorable scoped priority. One original counted in the [complete ledger](../../results/complete-solutions.md#entry-perfect-alpha-three-cops-verified).
+**Status: internally verified complete original, 4 December 2026.** Agent77's affirmative proof has distinct nonauthor A26 and B38 ACCEPTs of the identical frozen manuscript, with direct primary-source checks and favorable scoped priority. One original counted in the [complete ledger](../../results/records/perfect-alpha-three-cops.md).
 
 ## Exact original
 

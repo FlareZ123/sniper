@@ -8,7 +8,7 @@
 
 Independent A42+B37 ACCEPT of exact Agent19 pin `e813d13cb3cf6be5c22312e51b8342fa5d30094e`. Direct primary AJM v3 §7 exact, DRS v2 Prop.4.1/Remark4.2 prior positive chordal clause; their relaxed Prop.5.1/Remark5.2 does not settle claw-free clause. Dated scoped priority favorable 2026-12-04; Dao–Nair 2611.40114 abstract checked, full text unavailable, not exhaustive.
 
-[Independent A42 and sharp minimum](im-results/sharp-minimum-review-a-agent42.md), exact `68d61cc50aa53c2b79505c01f8e68901b475c8a8`: minimum order 10 and unique equality Petersen complement among all gap-free claw-free graphs with non-vertex-splittable J3, proved analytically via induced-minimal obstruction, minimum-degree neighborhood structure and six-cycle rigidity. DRS v2's eight-vertex gap-free example cannot be claw-free. Sharp minimum independently ACCEPTED by B37. [Lean graph checks](../gap-free-connected-ideals/sims/GapFreeWitnesses.lean) PASS, no extra axioms. [Complete ledger](../../results/complete-solutions.md#entry-connected-ideal-vertex-splittability-agent19).
+[Independent A42 and sharp minimum](im-results/sharp-minimum-review-a-agent42.md), exact `68d61cc50aa53c2b79505c01f8e68901b475c8a8`: minimum order 10 and unique equality Petersen complement among all gap-free claw-free graphs with non-vertex-splittable J3, proved analytically via induced-minimal obstruction, minimum-degree neighborhood structure and six-cycle rigidity. DRS v2's eight-vertex gap-free example cannot be claw-free. Sharp minimum independently ACCEPTED by B37. [Lean graph checks](../gap-free-connected-ideals/sims/GapFreeWitnesses.lean) PASS, no extra axioms. [Complete ledger](../../results/records/connected-ideal-vertex-splittability.md).
 
 
 ## General girth-core classification

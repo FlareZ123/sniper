@@ -1,6 +1,6 @@
 # Equality in the total/closed Grundy ratio
 
-**Status:** internally verified original structural characterization; [review A](im-results/independent-review-a-and-transversal-agent21.md) and [review B](im-results/independent-review-b-agent28.md) mathematically ACCEPT exact author blobs; scoped priority and characterization-format disposition complete; one original counted. [Complete record](../../results/complete-solutions.md#entry-grundy-ratio-boundary-agent13). The characterization is neighborhood-based and exponential, not a polynomial or bounded forbidden-induced-subgraph test.
+**Status:** internally verified original structural characterization; [review A](im-results/independent-review-a-and-transversal-agent21.md) and [review B](im-results/independent-review-b-agent28.md) mathematically ACCEPT exact author blobs; scoped priority and characterization-format disposition complete; one original counted. [Complete record](../../results/records/grundy-ratio-boundary.md). The characterization is neighborhood-based and exponential, not a polynomial or bounded forbidden-induced-subgraph test.
 
 Brešar–Henning–Rall, *Total Dominating Sequences in Graphs*, Discrete Math. 339 (2016), §9 Problem 6 ([arXiv:1601.07525](https://arxiv.org/abs/1601.07525)) asks to characterize finite isolate-free graphs satisfying gamma_gr^t=2 gamma_gr. Write g,t,alpha for closed Grundy, total Grundy, and independence number; r is the longest independent open-legal sequence.
 

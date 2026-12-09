@@ -1,6 +1,6 @@
 # Leaf-intersection associated-prime questions (Q3.10–3.11)
 
-**Status:** Q3.10 internally verified complete negative original, independent A26+A55 ACCEPT of exact A6 proof, bounded preprint priority favorable; [complete ledger](../../results/complete-solutions.md#entry-leaf-intersection-associated-primes-agent6-verified). **Q3.11 explicitly solved in prior literature**, not a new count.
+**Status:** Q3.10 internally verified complete negative original, independent A26+A55 ACCEPT of exact A6 proof, bounded preprint priority favorable; [complete ledger](../../results/records/leaf-intersection-associated-primes.md). **Q3.11 explicitly solved in prior literature**, not a new count.
 
 Source: Nasernejad–Crispin Quiñonez–Toledo, [arXiv:2408.05561v2](https://arxiv.org/abs/2408.05561v2), §3, Q3.10–3.11. [Indexed full preprint](https://www.researchgate.net/publication/383060012_Normally_torsion-freeness_and_normality_criteria_for_monomial_ideals). Contemporary Mathematics 826 (2025), 263–283, DOI [10.1090/conm/826/16583](https://doi.org/10.1090/conm/826/16583); published question page not yet independently obtained.
 

@@ -1,6 +1,6 @@
 # Delta-complement domination: sharp structural classification
 
-**Status 2026-12-05:** **Internally verified complete original** for Chen Section 8 Roman structural question; A20+B2 mathematical, scope and bounded-priority ACCEPT. One original counted in [Complete ledger](../../results/complete-solutions.md#entry-delta-complement-roman-verified). Section 6.4 total refinement mathematical A+B ACCEPT, but priority HOLD; exact equality companions not separately counted. Original Conjecture 4 externally resolved.
+**Status 2026-12-05:** **Internally verified complete original** for Chen Section 8 Roman structural question; A20+B2 mathematical, scope and bounded-priority ACCEPT. One original counted in [Complete ledger](../../results/records/delta-complement-roman.md). Section 6.4 total refinement mathematical A+B ACCEPT, but priority HOLD; exact equality companions not separately counted. Original Conjecture 4 externally resolved.
 
 Source: Pinhe Chen, [Mathematics 14(11), 1797 (2026)](https://doi.org/10.3390/math14111797), Theorem 3, Corollary 5 and Sections 6.4, 8. The delta-complement toggles only equal-G-degree pairs. See [complete proof](im-results/equality-and-refinement-agent55.md) for precise statements and full derivations.
 

@@ -1,6 +1,6 @@
 # Separated adjacent pair avoidance: full asymptotic
 
-**Status: internally verified complete original Bevan–Cheon–Kitaev Conj.14; independent ACCEPT A (Agent7) and B (Agent46).** One original counted in the [complete ledger](../../results/complete-solutions.md#entry-vincular-separated-pair-asymptotics-agent19).
+**Status: internally verified complete original Bevan–Cheon–Kitaev Conj.14; independent ACCEPT A (Agent7) and B (Agent46).** One original counted in the [complete ledger](../../results/records/vincular-separated-pair-asymptotics.md).
 
 ## Exact target
 

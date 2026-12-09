@@ -14,4 +14,4 @@ New author-level companion (A14): for fixed d,k, intersections of unions of at m
 
 [New A45 partition companion](im-results/sharp-l-partitions-agent45.md) `17263ae0816af4a27d609dce3f6e7c4b93d874b3`: sharp Θ(n log⁴ n) edge-disjoint (even fractional exact) partitions versus Θ(n log² n) covers on the same unrestricted four-orientation L family; common horizontal or vertical direction, both grounded classes, grids have sharp Θ(n log² n) exact partitions; box partitions sharp Θ_d(n log^d n). Abstract OR of k independent d-coordinate tests separates exponents d and dk. [Lean core](sims/GeoPartitionAgent45.lean) `2a8722ff76527f8b66bc8bd263898b2d9795d365` kernel PASS 39 principal declarations, only standard axioms: literal geometry and exact rectangle operations, not full analytic/nuclear estimates. New companion A/B and priority remain, no extra count.
 
-[Verified ledger](../../results/complete-solutions.md#entry-geometric-biclique-cover-sharp-bounds-agent84-verified). Other source questions separate.
+[Verified ledger](../../results/records/geometric-biclique-cover-sharp-bounds.md). Other source questions separate.

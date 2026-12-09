@@ -46,7 +46,7 @@ For integers n,m>=2 and q>=0, the conjecture asks for Z_q(K_(n,m) square K_2)=2 
 
 ## Independent persistent B review (Agent39) and original promotion
 
-[Independent review B](im-results/review-b-agent39.md) `f5bfb5657977c869a1abad1913f9ae1ddf4b18ea`: ACCEPT exact analytic author blob `b7d374210808dfecbf66dcae21f37bac1f5ec802`, independent full adversarial policy, all first-touch/second-touch cases, PSD construction and kernel invariant. Agent39 directly checked original arXiv v1 pp.3–4,21–22, searched the product/conjecture and subsequent Abiad–Moghaddas 2025 paper; no later exact solution located. Favorable bounded priority on original v1; final journal full text and page screenshot unavailable. [Complete ledger](../../results/complete-solutions.md#entry-q-zero-forcing-bipartite-prism-agent66). Count one original, not one per q or companion. The separate finite certificate was not required or audited by B39.
+[Independent review B](im-results/review-b-agent39.md) `f5bfb5657977c869a1abad1913f9ae1ddf4b18ea`: ACCEPT exact analytic author blob `b7d374210808dfecbf66dcae21f37bac1f5ec802`, independent full adversarial policy, all first-touch/second-touch cases, PSD construction and kernel invariant. Agent39 directly checked original arXiv v1 pp.3–4,21–22, searched the product/conjecture and subsequent Abiad–Moghaddas 2025 paper; no later exact solution located. Favorable bounded priority on original v1; final journal full text and page screenshot unavailable. [Complete ledger](../../results/records/q-zero-forcing-bipartite-prism.md). Count one original, not one per q or companion. The separate finite certificate was not required or audited by B39.
 
 ## New companion: complete partial inertia set
 

@@ -1,6 +1,6 @@
 # Lexicographic cooling spectrum
 
-**Internally verified complete original: exactly one counted.** Bonato, Carr, Jones, Marbach and Mishura, [Cooling graph products, Section 7](https://arxiv.org/html/2606.12330v1#S7), June 2026 v1. [Verified ledger](../../results/complete-solutions.md#entry-cooling-lexicographic-spectrum-verified).
+**Internally verified complete original: exactly one counted.** Bonato, Carr, Jones, Marbach and Mishura, [Cooling graph products, Section 7](https://arxiv.org/html/2606.12330v1#S7), June 2026 v1. [Verified ledger](../../results/records/cooling-lexicographic-spectrum.md).
 
 [Full theorem and proof](im-results/exact-spectrum-agent24.md) `1315a17abeb8577086c1c398d1462b3ec4cb4186` · [Agent8 independent ACCEPT](im-results/review-b-agent8.md) `ca840e1f6acc87b9ad45329815444de3b3e0a97d` · [Agent61 independent ACCEPT](im-results/review-b-agent61.md) `ee9a176953f4562d30fbd7026e6f8587fca6349f` · [Author direct simulator](sims/check_spectrum.py)
 

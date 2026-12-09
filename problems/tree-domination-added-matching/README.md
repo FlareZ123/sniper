@@ -1,6 +1,6 @@
 # Optimal domination of trees by adding a perfect matching
 
-**Status: internally verified complete original (one distinct Goddard–Henning Problem Mm).** A38 and A74 independently ACCEPT the exact proof and original scope; A74 independently reconstructs all proof obligations and favorable bounded priority. [Complete ledger](../../results/complete-solutions.md#entry-tree-domination-added-matching-director-verified). The stronger all-order partial-neighborhood companion also has A74 independent mathematical ACCEPT.
+**Status: internally verified complete original (one distinct Goddard–Henning Problem Mm).** A38 and A74 independently ACCEPT the exact proof and original scope; A74 independently reconstructs all proof obligations and favorable bounded priority. [Complete ledger](../../results/records/tree-domination-added-matching-director.md). The stronger all-order partial-neighborhood companion also has A74 independent mathematical ACCEPT.
 
 ## Original question
 

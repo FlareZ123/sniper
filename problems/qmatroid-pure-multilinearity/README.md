@@ -1,6 +1,6 @@
 # Pure multilinearity of q-matroids: non-Pappus and canonical coordinate lift
 
-**Status: one internally verified distinct original for §7(a,b), A23+A54 independent ACCEPTs of the same frozen A20 manuscript, favorable bounded priority, 6 December 2026.** The exact §7(c) width-n−1 clause now has two independent mathematical ACCEPTs (A23+A87), with favorable bounded A87 priority; count/scope adjudication remains separate. Broader AU purity unresolved; other companions not counted. [Verified ledger](../../results/complete-solutions.md#entry-qmatroid-pure-multilinearity-agent20-verified).
+**Status: one internally verified distinct original for §7(a,b), A23+A54 independent ACCEPTs of the same frozen A20 manuscript, favorable bounded priority, 6 December 2026.** The exact §7(c) width-n−1 clause now has two independent mathematical ACCEPTs (A23+A87), with favorable bounded A87 priority; count/scope adjudication remains separate. Broader AU purity unresolved; other companions not counted. [Verified ledger](../../results/records/qmatroid-pure-multilinearity.md).
 
 ## Current verification status
 

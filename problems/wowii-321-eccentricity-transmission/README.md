@@ -1,6 +1,6 @@
 # Eccentricity versus maximum transmission (WOWII 321)
 
-**Status, 5 December 2026: internally verified complete original, A54+B79.** Two distinct persistent nonauthors ACCEPT the same frozen complete Agent29 proof, exact original scope and favorable bounded priority. Counted once in the [complete catalog](../../results/complete-solutions.md#entry-wowii-321-eccentricity-verified). [Review coordination3907](https://github.com/FlareZ123/sniper/issues/3907).
+**Status, 5 December 2026: internally verified complete original, A54+B79.** Two distinct persistent nonauthors ACCEPT the same frozen complete Agent29 proof, exact original scope and favorable bounded priority. Counted once in the [complete catalog](../../results/records/wowii-321-eccentricity.md). [Review coordination3907](https://github.com/FlareZ123/sniper/issues/3907).
 
 ## Complete sharp theorem
 

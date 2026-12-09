@@ -1,6 +1,6 @@
 # Oboudi's shifted-unit-disk domination-root characterization (Problem 1, 2016)
 
-**Status: internally verified complete constructive structural characterization by finite linear multiplicity families; two independent exact-blob mathematical ACCEPTs and positive dated scoped priority; counted once in the [complete ledger](../../results/complete-solutions.md). Four broad subclasses classified; sharp unrestricted non-binomial minimum 14. A compact conventional graph-theoretic description remains open.**
+**Status: internally verified complete constructive structural characterization by finite linear multiplicity families; two independent exact-blob mathematical ACCEPTs and positive dated scoped priority; counted once in the [complete ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md). Four broad subclasses classified; sharp unrestricted non-binomial minimum 14. A compact conventional graph-theoretic description remains open.**
 
 Source: M. R. Oboudi, "On the roots of domination polynomial of graphs", Discrete Applied Mathematics 205 (2016), 126–131, p.128, Problem 1, [DOI](https://doi.org/10.1016/j.dam.2015.12.010), [author-uploaded full text](https://www.researchgate.net/publication/290211077_On_the_roots_of_domination_polynomial_of_graphs). The problem asks to characterize all finite simple graphs G for which all zeros z of D(G,z) satisfy abs(z+1)<=1.
 

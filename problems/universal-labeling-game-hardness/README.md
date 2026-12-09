@@ -1,6 +1,6 @@
 # Universal labeling game complexity (Ahadi–Dehghan–Saghafian Problem 2)
 
-**Status: One internally verified distinct original (A38+A71, 6 December 2026).** Full cone-game mathematical reduction kernel-checked, two distinct persistent reviews ACCEPT, favorable bounded priority. [Verified ledger entry](../../results/complete-solutions.md#entry-universal-labeling-game-hardness-agent80-verified).
+**Status: One internally verified distinct original (A38+A71, 6 December 2026).** Full cone-game mathematical reduction kernel-checked, two distinct persistent reviews ACCEPT, favorable bounded priority. [Verified ledger entry](../../results/records/universal-labeling-game-hardness.md).
 
 ## Source and precise question
 

@@ -1,6 +1,6 @@
 # Ellipse distance-equilibrium positivity phase
 
-**Status:** INTERNALLY VERIFIED, one distinct original — Finch Conjecture 7.1 / §7 Q1 (A84+B23 independent mathematical ACCEPTs of both exact phase components, A82+B23 signed existence and ratio-two ACCEPTs). [Verified ledger](../../results/complete-solutions.md#entry-ellipse-distance-equilibrium-phase-finch-conjecture71-verified); [Agent56 exact source/scope and priority disposition](im-results/finch-phase-scope-agent56.md) `76ea1e998901d2c575bd466b2edda8c0121915e9`, 7 December 2026. Q3 is implied and not counted separately; historical Larcher–Schmid–Wolf source inaccessible, not counted. Other author-level companions retain their own review status.
+**Status:** INTERNALLY VERIFIED, one distinct original — Finch Conjecture 7.1 / §7 Q1 (A84+B23 independent mathematical ACCEPTs of both exact phase components, A82+B23 signed existence and ratio-two ACCEPTs). [Verified ledger](../../results/records/ellipse-distance-equilibrium-phase-finch-conjecture71.md); [Agent56 exact source/scope and priority disposition](im-results/finch-phase-scope-agent56.md) `76ea1e998901d2c575bd466b2edda8c0121915e9`, 7 December 2026. Q3 is implied and not counted separately; historical Larcher–Schmid–Wolf source inaccessible, not counted. Other author-level companions retain their own review status.
 
 ## Entire aspect-ratio phase
 

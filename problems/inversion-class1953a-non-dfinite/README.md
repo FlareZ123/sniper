@@ -1,6 +1,6 @@
 # Class 1953A inversion sequences — exact generating function and non-D-finiteness
 
-**Status: internally verified complete original algebraic-status question; A65 and B23 independent mathematical ACCEPT, scoped priority favorable.** One distinct original; [complete ledger](../../results/complete-solutions.md#entry-inversion-class1953a-non-dfinite-agent19), no external peer-review claim.
+**Status: internally verified complete original algebraic-status question; A65 and B23 independent mathematical ACCEPT, scoped priority favorable.** One distinct original; [complete ledger](../../results/records/inversion-class1953a-non-dfinite.md), no external peer-review claim.
 
 ## Original question
 

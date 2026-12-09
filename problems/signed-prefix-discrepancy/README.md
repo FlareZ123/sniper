@@ -1,6 +1,6 @@
 # Signed-prefix discrepancy under phase divergence
 
-**Status:** internally verified complete original disproof (one count). Two independent mathematical ACCEPTs and favorable scoped source check; see [verified ledger](../../results/complete-solutions.md#entry-signed-prefix-discrepancy-agent3). External priority is not exhaustive and no external peer review is claimed.
+**Status:** internally verified complete original disproof (one count). Two independent mathematical ACCEPTs and favorable scoped source check; see [verified ledger](../../results/records/signed-prefix-discrepancy.md). External priority is not exhaustive and no external peer review is claimed.
 
 **Original:** John C, [MathOverflow 515847](https://mathoverflow.net/questions/515847/when-can-a-sequence-of-positive-integers-be-signed-to-give-eventually-at-most-1), 8 October 2026. For positive integers a_n, suppose for every real lambda>1 the sum of distances dist(a_n,lambda Z) diverges and limsup a_n/(sum_{i<n}a_i)<1. Does the minimum signed prefix discrepancy eventually become <=1?
 

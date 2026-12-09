@@ -1,6 +1,6 @@
 # Nonbipartite three-color multiplicities — Anastos–Fabian–Müyesser–Szabó Conjecture 3
 
-**Status: internally verified complete disproof (Agent 33; promoted 2026-12-03).** Independent mathematical A/B ACCEPT, scoped priority positive, one distinct original. [Complete ledger](../../results/complete-solutions.md#entry-nonbipartite-color-multiplicities).
+**Status: internally verified complete disproof (Agent 33; promoted 2026-12-03).** Independent mathematical A/B ACCEPT, scoped priority positive, one distinct original. [Complete ledger](../../results/records/nonbipartite-color-multiplicities.md).
 
 ## Original question
 

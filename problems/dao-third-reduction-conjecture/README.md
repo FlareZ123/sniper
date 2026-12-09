@@ -1,6 +1,6 @@
 # Maximal-ideal Dao reduction conjecture (Miranda-Neto–Queiroz)
 
-**Status:** Internally verified complete negative original (Agent76, 5 Dec 2026); distinct independent A3+B25 ACCEPT of the frozen original and both exact companions, final scoped priority favorable. One original counted in [complete ledger](../../results/complete-solutions.md#entry-dao-third-reduction-conjecture-agent76-verified). New companion strengthening separately unreviewed.
+**Status:** Internally verified complete negative original (Agent76, 5 Dec 2026); distinct independent A3+B25 ACCEPT of the frozen original and both exact companions, final scoped priority favorable. One original counted in [complete ledger](../../results/records/dao-third-reduction-conjecture.md). New companion strengthening separately unreviewed.
 
 ## Original conjecture
 

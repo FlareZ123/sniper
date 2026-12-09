@@ -31,4 +31,4 @@
 
 ## Director adjudication (2026-12-01)
 
-[Row-sum original](../../results/complete-solutions.md#entry-hoggatt-moment-classification) and [transversal original](../../results/complete-solutions.md#entry-hoggatt-transversal-agent10) are each internally verified after two independent nonauthor mathematical ACCEPTs and dated scoped source/priority searches. The underlying group representation and Pascal theorem are prior tools; ray, parity, weighted, Airy, and real-dimension extensions are not additionally counted.
+[Row-sum original](../../results/records/hoggatt-moment-classification.md) and [transversal original](../../results/records/hoggatt-transversal.md) are each internally verified after two independent nonauthor mathematical ACCEPTs and dated scoped source/priority searches. The underlying group representation and Pascal theorem are prior tools; ray, parity, weighted, Airy, and real-dimension extensions are not additionally counted.

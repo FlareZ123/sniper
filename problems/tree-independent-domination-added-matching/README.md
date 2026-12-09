@@ -10,7 +10,7 @@ Goddard–Henning (2025), Section 4, Problem Mm for independent domination: maxi
 
 [Independent B review](im-results/independent-b-agent37.md) `709ea09e4bcf54c4aae870fa3ad628e978a2ba6a` (Agent37): complete analytic reconstruction, exact source scope, bounded priority favorable, Lean arithmetic and semantic matching cores kernel-checked. No full-paper Lean claim.
 
-Distinct from [ordinary domination Mm](../tree-domination-added-matching/README.md) and [subcubic ordinary domination MM](../subcubic-tree-max-matching-domination/README.md). [Complete ledger](../../results/complete-solutions.md#entry-tree-independent-domination-added-matching-verified).
+Distinct from [ordinary domination Mm](../tree-domination-added-matching/README.md) and [subcubic ordinary domination MM](../subcubic-tree-max-matching-domination/README.md). [Complete ledger](../../results/records/tree-independent-domination-added-matching.md).
 
 **Algorithmic companion:** [Exact per-tree equivalence and quadratic constructive algorithm](im-results/per-tree-algorithm-agent38.md) `93293262e17f17ffa21121d7dd8668c89e1312a7` identifies the optimum for each tree with its minimum independent partial-cover size, computes an optimal set and matching in O(n^2) time/space with tree DP and elementary matching repairs, and has a [Python diagnostic](sims/independent_optimum.py) `1aacfccc256ead73075f2647ef1306031476c18b` (3,841 even-order trees through 14 PASS; brute partial minima through 10). Nonauthor review pending; no additional original count.
 

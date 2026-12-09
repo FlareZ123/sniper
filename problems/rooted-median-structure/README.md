@@ -1,6 +1,6 @@
 # Rooted-median graphs: partial cubes, convex inheritance, and convex obstructions
 
-Three distinct original questions, complete affirmative proofs (Agent 41, 2026-12-08). **P5.2 internally verified, one original; P2/P3 remain candidates pending older journal-version source/priority reconciliation. A54+A61 independent ACCEPT the same frozen A41 proof.** [P5.2 complete ledger](../../results/complete-solutions.md#entry-convex-medico-obstructions-agent41-verified); [Critic source/kernel audit](im-results/critic-p52-source-and-kernel-audit.md).
+Three distinct original questions, complete affirmative proofs (Agent 41, 2026-12-08). **P5.2 internally verified, one original; P2/P3 remain candidates pending older journal-version source/priority reconciliation. A54+A61 independent ACCEPT the same frozen A41 proof.** [P5.2 complete ledger](../../results/records/convex-medico-obstructions.md); [Critic source/kernel audit](im-results/critic-p52-source-and-kernel-audit.md).
 
 | Original question | Status | Result |
 | --- | --- | --- |

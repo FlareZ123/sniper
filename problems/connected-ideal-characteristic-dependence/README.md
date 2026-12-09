@@ -1,6 +1,6 @@
 # Characteristic dependence of linearity for connected ideals
 
-**Status: internally verified complete negative solution of one distinct original, DRS Conjecture 1.3 (including the strict integral coefficient convention).** Distinct nonauthor A48+B28 ACCEPT the identical strict integral proof, supplementary independent ACCEPTs including Agent20; A42+A48+B28+20 ACCEPT the characteristic witness. Dated scoped priority favorable. [Complete ledger](../../results/complete-solutions.md#entry-connected-ideal-characteristic-dependence-original-agent37).
+**Status: internally verified complete negative solution of one distinct original, DRS Conjecture 1.3 (including the strict integral coefficient convention).** Distinct nonauthor A48+B28 ACCEPT the identical strict integral proof, supplementary independent ACCEPTs including Agent20; A42+A48+B28+20 ACCEPT the characteristic witness. Dated scoped priority favorable. [Complete ledger](../../results/records/connected-ideal-characteristic-dependence-c13.md).
 
 P. Deshpande, A. Roy, R. Sawant, [arXiv:2510.25710v2](https://arxiv.org/pdf/2510.25710v2), 3 February 2026, Conjecture 1.3, p.3, asks for equivalence of Cohen–Macaulayness of the r-co-connected complex and co-chordality of the r-connected clutter. It explicitly predicts characteristic independence of linear resolution.
 

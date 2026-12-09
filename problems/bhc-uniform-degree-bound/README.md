@@ -9,7 +9,7 @@ Required clarifications: Part 3(a) must assume joint continuity/definability of 
 This is a conditional companion theorem, not a solution to a distinct original open problem; the verified-solution count is unchanged.
 
 
-**Status:** internally verified affirmative, Baldi–Kočvara Conjecture 1, arXiv:2612.07255v1, §2.1, p. 5; author A10, A40+A6 independent ACCEPTs of the exact original proof blob `340fce93225dd8eb67b51204651f77cf06ed51f4`. A6 independently checks source and favorable bounded scoped priority. One original counted in the [complete ledger](../../results/complete-solutions.md#entry-bhc-uniform-degree-agent10-verified); no external peer-review claim.
+**Status:** internally verified affirmative, Baldi–Kočvara Conjecture 1, arXiv:2612.07255v1, §2.1, p. 5; author A10, A40+A6 independent ACCEPTs of the exact original proof blob `340fce93225dd8eb67b51204651f77cf06ed51f4`. A6 independently checks source and favorable bounded scoped priority. One original counted in the [complete ledger](../../results/records/bhc-uniform-degree-bound-c1.md); no external peer-review claim.
 
 For fixed Archimedean generators, bounded objective degree and coefficient norm, bounded zero count with uniform separation, positive global gap f≥γ∏||X-z||², and bounded normalized BHC conditioning, a common finite SOS representation degree exists. The argument even drops the inactive-slack component and yields simultaneous qualitative bounds on the degree, number and coefficients of square factors.
 

@@ -1,6 +1,6 @@
 # Complexity of the upper zero-forcing number
 
-**Status: internally verified complete original Q4.1 (one count). Distinct independent A14 and B35 ACCEPT the same exact author proof; direct primary wording and scoped priority favorable 4 December 2026. [Complete ledger](../../results/complete-solutions.md#entry-upper-zero-forcing-original-agent6).**
+**Status: internally verified complete original Q4.1 (one count). Distinct independent A14 and B35 ACCEPT the same exact author proof; direct primary wording and scoped priority favorable 4 December 2026. [Complete ledger](../../results/records/upper-zero-forcing-original.md).**
 
 Source: Brimkov–Carlson, *Minimal zero forcing sets*, AJC 90(3), 2024, p.374, [primary PDF](https://ajc.maths.uq.edu.au/pdf/90/ajc_v90_p363.pdf). Q4.1 asks whether computing maximum cardinality of an inclusion-minimal ordinary ZF set is polynomial-time or NP-hard.
 

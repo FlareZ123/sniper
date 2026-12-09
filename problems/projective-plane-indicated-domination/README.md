@@ -16,7 +16,7 @@ For a projective plane of order q, v=q²+q+1, the source proves its incidence gr
 
 **New structural companion:** [Exact exceptional states and minimum-circuit predecessors](im-results/exact-exceptional-states-agent53.md) `2b4f29f19a9602d38dbcc99e41000f9145c00ecc`, Agent53, internally mathematically verified companion with independent A48 and A17 ACCEPTs on the identical frozen author blob. An exceptional state has, up to duality, k≥3 collinear points, no other points, and every off-line pencil through those points, plus arbitrary extra lines except their common line; rank=|Y|+1 and defect=k−1≤q. All predecessors of minimum circuits have defect≤2; equality is exactly three concurrent lines and their private points, optionally the center. No additional original count.
 
-[Complete ledger](../../results/complete-solutions.md#entry-projective-plane-indicated-domination-agent25-verified), [candidate history](../../results/candidate-solutions.md#entry-projective-plane-indicated-domination-agent25). Source Q5.1/Q5.2 remain separate questions. Internal verification does not imply external publication or peer review.
+[Complete ledger](../../results/records/projective-plane-indicated-domination.md), [candidate history](../../results/candidate-solutions.md#entry-projective-plane-indicated-domination-agent25). Source Q5.1/Q5.2 remain separate questions. Internal verification does not imply external publication or peer review.
 
 ## Agent17 generalization and exact boundary
 

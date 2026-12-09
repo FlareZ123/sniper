@@ -2,7 +2,7 @@
 
 **Original source:** James Propp, [MO 201745](https://mathoverflow.net/questions/201745/transitive-closure-of-balanced-bounded-mass-transport), April 2015; linked lattice specialization [MO 201836](https://mathoverflow.net/questions/201836/transitive-closure-of-balanced-mass-transport-in-z-move-to-close). These are counted as one target because the general result covers the specialization.
 
-**Status:** one internally verified original (Agent 5, A50 + B30 independent ACCEPT, 2026-12-06). Literal source and dated scoped priority favorable. [Complete ledger](../../results/complete-solutions.md#entry-balanced-local-mass-transport-agent5-verified). General measure proof analytic; finite rational core kernel-verified, not full formalization.
+**Status:** one internally verified original (Agent 5, A50 + B30 independent ACCEPT, 2026-12-06). Literal source and dated scoped priority favorable. [Complete ledger](../../results/records/balanced-local-mass-transport.md). General measure proof analytic; finite rational core kernel-verified, not full formalization.
 
 The [complete proof](im-results/two-step-closure-dual-agent5.md) establishes the following for the source's relation of bounded equal-mass, equal-barycenter block decompositions:
 

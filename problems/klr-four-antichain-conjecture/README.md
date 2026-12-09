@@ -1,6 +1,6 @@
 # Kalinowski–Leck–Roberts 2013, Conjecture 5 (numbered finite {2,4} conjecture)
 
-**Status: internally verified complete negative original (Agent40); independent A ACCEPT (Agent23) and B ACCEPT (Agent50); scoped priority and [Director original-identity adjudication](im-results/source-identity-director-20261204.md) PASS. One separately numbered original counted in the [complete ledger](../../results/complete-solutions.md#entry-klr-four-antichain-original-agent40).**
+**Status: internally verified complete negative original (Agent40); independent A ACCEPT (Agent23) and B ACCEPT (Agent50); scoped priority and [Director original-identity adjudication](im-results/source-identity-director-20261204.md) PASS. One separately numbered original counted in the [complete ledger](../../results/records/klr-four-antichain-original-agent40.md).**
 
 Source: Thomas Kalinowski, Uwe Leck, Ian T. Roberts, *Maximal antichains of minimum size*, EJC 20(2) (2013), P3, DOI 10.37236/2736, [arXiv:1206.3007](https://arxiv.org/abs/1206.3007). Conjecture 5 (manuscript p.6) predicts that for all sufficiently large n, any graph on n vertices in which each edge belongs to a K4 has e−k4 <= floor((3n²+8n)/16) if n is even, ceil((3n²+6n)/16) if odd. Equivalently every maximal {2,4}-antichain has size >=(5/8−o(1)) C(n,2). Section 6 identifies 3/16 as the conjectured leading coefficient.
 

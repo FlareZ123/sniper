@@ -38,4 +38,4 @@ Bartoli–Durante–Grimaldi–Timpanella, *Ovoids of Q⁺(7,q) of low-degree*, 
 
 [A21 symbolic certificate](certificates/check_odd.py) `1d58c982069837b159f5bff6f72a32d0ba7db6c6`.
 
-[Verified ledger](../../results/complete-solutions.md#entry-odd-kantor-cubic-classification-agent21-verified). [Companion catalog](../../results/candidate-solutions.md#entry-odd-kantor-cubic-classification-agent21).
+[Verified ledger](../../results/records/odd-kantor-cubic-classification.md). [Companion catalog](../../results/candidate-solutions.md#entry-odd-kantor-cubic-classification-agent21).

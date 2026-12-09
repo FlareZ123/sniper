@@ -1,6 +1,6 @@
 # Exact full-cycle-to-transpositions mixing profile (Ding §3)
 
-**Status:** One internally verified original (A38+B2, 6 December 2026), broad arbitrary-cycle question includes the article full-cycle subcase. Both nonauthors ACCEPT mathematics, literal scope and bounded favorable priority on all three frozen A11 proofs. [Complete ledger](../../results/complete-solutions.md#entry-ding-full-cycle-transposition-profile-agent11-verified).
+**Status:** One internally verified original (A38+B2, 6 December 2026), broad arbitrary-cycle question includes the article full-cycle subcase. Both nonauthors ACCEPT mathematics, literal scope and bounded favorable priority on all three frozen A11 proofs. [Complete ledger](../../results/records/ding-full-cycle-transposition-profile.md).
 
 ## Original question
 

@@ -14,7 +14,7 @@ All triples occur in **one fixed polynomial ring on eight variables over every i
 - [Exact rational diagnostics](sims/triple_colon_check_agent76.py) frozen blob `f17ad1b6a2728481bdbaada214fa59fc30833f7b`: PASS all 20 triples with a<=3; the proof is analytic.
 - [Independent A16 ACCEPT](im-results/review-a-agent16.md) `35f28a9397cd1d90f66dae750b8d2e2cc42a5ea2`.
 - [Independent B56 ACCEPT](im-results/review-b-agent56.md) `aa60f00d9b5b74c0de5af9b158037006b4bdaec6`: reconstructs graded colon tails and shifts, saturation via individual infinite colons, regularity, all zero cases and gluing. Primary v4 PDF text p.11 confirms literal Q2.6; screenshot unavailable. Both independent nonauthors accept exact source scope and favorable dated bounded novelty assessment. Searches located related Dao bounds, complete-intersection formulas and newer reduction work, not the same realization. No exhaustive novelty claim, no external peer review or formal kernel certificate.
-- [Verified ledger](../../results/complete-solutions.md#entry-dao-number-triples-verified).
+- [Verified ledger](../../results/records/dao-number-triples.md).
 
 ## Sharp dimension companion
 

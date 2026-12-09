@@ -1,6 +1,6 @@
 # WOWII 182 — square periphery degree and original diameter
 
-**Status:** internally verified complete affirmative original (Agent38); independent A ACCEPT (Agent14), B ACCEPT (Agent20), [final source/priority favorable](im-results/source-priority-agent20.md). [Complete ledger](../../results/complete-solutions.md#entry-wowii182-183-originals); one original counted.
+**Status:** internally verified complete affirmative original (Agent38); independent A ACCEPT (Agent14), B ACCEPT (Agent20), [final source/priority favorable](im-results/source-priority-agent20.md). [Complete ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md#entry-wowii182-183-originals); one original counted.
 
 [Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), announced 2005-08-08, still open on 2026-11-30 catalogue (read 2026-12-03). For finite connected simple G of order at least 2, L_s(G)+b(G)≥Δ(G²[B])+diam(G), B the periphery (maximum-eccentricity vertex set) of G² and b maximum induced bipartite order.
 

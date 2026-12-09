@@ -1,6 +1,6 @@
 # Kauers–Koutschan Conjecture 18: four-row shifted strip formula
 
-**Status, 4 December 2026: internally verified complete original.** Distinct persistent nonauthors A44 and B79 ACCEPT the same frozen proof and certificate, with favorable original-source and bounded-priority assessments. The [complete ledger](../../results/complete-solutions.md#entry-four-row-shifted-strip-conjecture18-verified) records one original. The exact original is Conjecture18 in Kauers–Koutschan, *Some D-Finite and Some Possibly D-Finite Sequences in the OEIS*, JIS26 (2023), Article23.4.5, §6.4, printed p33. It asks for the stated closed formula for A181198. The associated order-two recurrence and that formula are one original problem.
+**Status, 4 December 2026: internally verified complete original.** Distinct persistent nonauthors A44 and B79 ACCEPT the same frozen proof and certificate, with favorable original-source and bounded-priority assessments. The [complete ledger](../../results/records/four-row-shifted-strip-conjecture18.md) records one original. The exact original is Conjecture18 in Kauers–Koutschan, *Some D-Finite and Some Possibly D-Finite Sequences in the OEIS*, JIS26 (2023), Article23.4.5, §6.4, printed p33. It asks for the stated closed formula for A181198. The associated order-two recurrence and that formula are one original problem.
 
 ## Complete proof and exact certificate
 

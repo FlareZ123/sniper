@@ -1,6 +1,6 @@
 # Bohn's chromatic-factor sign and quadratic-coefficient conjectures
 
-**Status: INTERNALLY VERIFIED COMPLETE — two distinct original negative answers (C4.1 and C4.4).** Independent nonauthors A44 and B68, plus supplementary B27, ACCEPT the same exact author and Agent10 pins; dated scoped priority favorable 4 December 2026, not exhaustive. [Complete ledger](../../results/complete-solutions.md#entry-bohn-chromatic-factor-sign-bounds-originals). MO 54090 is an alias of C4.1; the C4.4 upper bound is independently disproved at positive trace. No additional original count for companions.
+**Status: INTERNALLY VERIFIED COMPLETE — two distinct original negative answers (C4.1 and C4.4).** Independent nonauthors A44 and B68, plus supplementary B27, ACCEPT the same exact author and Agent10 pins; dated scoped priority favorable 4 December 2026, not exhaustive. [Complete ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md#entry-bohn-chromatic-factor-sign-bounds-originals). MO 54090 is an alias of C4.1; the C4.4 upper bound is independently disproved at positive trace. No additional original count for companions.
 
 ## Original questions
 

@@ -1,6 +1,6 @@
 # Vertex-weighted proper interval burning: additive-constant approximation
 
-**Status:** Internally verified complete conditional original (algorithm exists iff P=NP), one original. Independent A23+B60 mathematical ACCEPT; A85+A2 exact source and bounded favorable priority. [Ledger](../../results/complete-solutions.md#entry-weighted-proper-interval-burning-agent46-verified).
+**Status:** Internally verified complete conditional original (algorithm exists iff P=NP), one original. Independent A23+B60 mathematical ACCEPT; A85+A2 exact source and bounded favorable priority. [Ledger](../../results/records/weighted-proper-interval-burning.md).
 
 ## Exact original problem and source
 

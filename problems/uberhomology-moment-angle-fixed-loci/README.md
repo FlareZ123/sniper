@@ -1,6 +1,6 @@
 # Full überhomology and moment-angle fixed loci
 
-**Status (5 December 2026): internally verified complete affirmative interpretation, one original introductory question. Independent persistent nonauthors A38 and B8 ACCEPT exact mathematics, source and favorable bounded priority.** Coordinate-equivariant scope; not external peer review. [Complete ledger](../../results/complete-solutions.md#entry-uberhomology-moment-angle-fixed-loci-verified).
+**Status (5 December 2026): internally verified complete affirmative interpretation, one original introductory question. Independent persistent nonauthors A38 and B8 ACCEPT exact mathematics, source and favorable bounded priority.** Coordinate-equivariant scope; not external peer review. [Complete ledger](../../results/records/uberhomology-moment-angle-fixed-loci.md).
 
 ## Exact target
 

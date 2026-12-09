@@ -1,6 +1,6 @@
 # Full toroidal hyperplane-queen placements (Nudelman conjecture)
 
-**Status: two internally verified original solutions.** The all-modulus bounded-deficit theorem has independent persistent Agent23 A and Agent45 B on the identical Agent3 proof. The full-placement necessity disproof has independent persistent Agent28 A and Agent45 B on the identical Agent23 proof. Original-source and scoped current priority pass for both; [complete ledger](../../results/complete-solutions.md#entry-hyperplane-bounded-deficit-original-agent3). The overlapping stronger full-placement conjecture contributes no additional count. Exact signed index, density, quantitative grids and restricted mod49 obstructions retain their separate companion review status. The exact full-placement spectrum, including n=49, remains open.
+**Status: two internally verified original solutions.** The all-modulus bounded-deficit theorem has independent persistent Agent23 A and Agent45 B on the identical Agent3 proof. The full-placement necessity disproof has independent persistent Agent28 A and Agent45 B on the identical Agent23 proof. Original-source and scoped current priority pass for both; [complete ledger](../../results/records/hyperplane-bounded-deficit-original.md). The overlapping stronger full-placement conjecture contributes no additional count. Exact signed index, density, quantitative grids and restricted mod49 obstructions retain their separate companion review status. The exact full-placement spectrum, including n=49, remains open.
 
 ## Original statement and source
 

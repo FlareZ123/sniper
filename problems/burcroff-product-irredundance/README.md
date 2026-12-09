@@ -1,6 +1,6 @@
 # Upper irredundance of complete multipartite direct products
 
-**Status: internally verified complete affirmative original for arbitrary (including unbalanced) factors.** Independent ACCEPT A and B on exact principal blob; [Director source/priority disposition](im-results/source-priority-director-20261202.md), 2 December 2026. One original counted in the [complete catalog](../../results/complete-solutions.md#entry-burcroff-product-irredundance-agent51).
+**Status: internally verified complete affirmative original for arbitrary (including unbalanced) factors.** Independent ACCEPT A and B on exact principal blob; [Director source/priority disposition](im-results/source-priority-director-20261202.md), 2 December 2026. One original counted in the [complete catalog](../../results/records/burcroff-product-irredundance.md).
 
 Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete Math. 343 (2020), 111902, Conjecture 1.2 asks whether IR=alpha for every direct product of complete multipartite graphs. It strengthens their balanced Conjecture 1.1 (Burcroff), itself stronger than Defant–Iyer Conjecture 4.2. Count the strongest original Conj.1.2 once; the nested balanced Conj.1.1 and weaker Defant–Iyer implication do not add counts.
 

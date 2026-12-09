@@ -1,6 +1,6 @@
 # Iso-unique zero-forcing trees: recognition complexity
 
-**Status (2026-12-02): internally verified original; Critic and persistent-identity Reviews A and B ACCEPT exact author blob; Director scoped priority complete.** One original counted. [Complete record](../../results/complete-solutions.md#entry-iso-unique-zero-forcing-trees-agent34).
+**Status (2026-12-02): internally verified original; Critic and persistent-identity Reviews A and B ACCEPT exact author blob; Director scoped priority complete.** One original counted. [Complete record](../../results/records/iso-unique-zero-forcing-trees.md).
 
 ## Original question
 

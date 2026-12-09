@@ -1,6 +1,6 @@
 # Optimal treewidth exponent for zero-forcing variants
 
-**Status:** Two distinct internally verified conditional negative originals from Scheffler §5: [treewidth running-time exponent](../../results/complete-solutions.md#entry-forcing-treewidth-exponent-agent29-verified) (ETH; A40/B16), and [structural polynomial kernels](../../results/complete-solutions.md#entry-forcing-structural-kernel-agent40-verified) (NP not contained in coNP/poly; A54/B55). Both have Director scope/priority ACCEPT; the second question is explicit in final v5. No count for each rule/variant, unrestricted seed-size, or additional companions.
+**Status:** Two distinct internally verified conditional negative originals from Scheffler §5: [treewidth running-time exponent](../../results/records/forcing-treewidth-exponent.md) (ETH; A40/B16), and [structural polynomial kernels](../../results/records/forcing-structural-kernel.md) (NP not contained in coNP/poly; A54/B55). Both have Director scope/priority ACCEPT; the second question is explicit in final v5. No count for each rule/variant, unrestricted seed-size, or additional companions.
 
 ## Exact problem and source
 

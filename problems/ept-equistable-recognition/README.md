@@ -1,6 +1,6 @@
 # Recognition of equistable EPT graphs from a supplied path representation
 
-**Status: internally verified polynomial-time classification; one original Question 2 counted.** Two independent mathematical ACCEPTs A+B and Director scoped-priority adjudication 2026-12-01. [Verified catalog](../../results/complete-solutions.md#entry-ept-equistable-agent18).
+**Status: internally verified polynomial-time classification; one original Question 2 counted.** Two independent mathematical ACCEPTs A+B and Director scoped-priority adjudication 2026-12-01. [Verified catalog](../../results/records/ept-equistable.md).
 
 ## Exact source
 

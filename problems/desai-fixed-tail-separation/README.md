@@ -1,6 +1,6 @@
 # Desai Problem 10.2 — separation with one full cycle and fixed tail
 
-**Status: internally verified complete for the explicitly requested fixed-tail family (one distinct original counted); independent A46 and B56 mathematical/source ACCEPT, scoped novelty favorable 6 December 2026.** [Verified ledger](../../results/complete-solutions.md#entry-desai-fixed-tail-separation-verified). The arbitrary varying-class interpretation is addressed pointwise and by the unrestricted author-level rationality classification below.
+**Status: internally verified complete for the explicitly requested fixed-tail family (one distinct original counted); independent A46 and B56 mathematical/source ACCEPT, scoped novelty favorable 6 December 2026.** [Verified ledger](../../results/records/desai-fixed-tail-separation.md). The arbitrary varying-class interpretation is addressed pointwise and by the unrestricted author-level rationality classification below.
 
 [Original question, arXiv:2612.04448v1, p.20](https://zga-arxiv.unionpdf.com/pdf/2612.04448#page=20). Given a fixed marked composition alpha of k, one uniform full cycle and an independent uniform permutation of type (n-a,rho), rho a fixed partition of a>=1, determine the parity-wise reduced strong-separation probability as a rational function of n. The question also mentions arbitrary conjugacy classes; the formula evaluates every such class pointwise by designating one cycle, but rational-function reduction requires specifying how the class varies with n.
 

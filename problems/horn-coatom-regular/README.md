@@ -1,6 +1,6 @@
 # Coatom enumeration on linear and (3,3)-regular Tanner graphs
 
-**Status: internally verified complete original (one conservative count for both explicit open restrictions); independent A and B ACCEPT, favorable dated scoped priority.** [Ledger](../../results/complete-solutions.md#entry-horn-coatom-regular-agent24-original).
+**Status: internally verified complete original (one conservative count for both explicit open restrictions); independent A and B ACCEPT, favorable dated scoped priority.** [Ledger](../../results/records/horn-coatom-regular-agent24-original.md).
 
 Source: Jianshen Zhu, *Coatom Enumeration in Hypergraph Horn Functions: Rank-Three Representations of Horn Model Posets*, [arXiv:2608.06820v1](https://arxiv.org/html/2608.06820v1), 7 August 2026, Section 6. Zhu asks whether the non-OutputP result persists for linear 3-uniform hypergraphs (Tanner girth at least six) and whether it extends to exact (3,3)-regularity. The source establishes size-2/3 hardness (Theorems 4.7–4.9) and 3-uniform maximum-frequency-three hardness (Corollaries 5.12–5.13).
 

@@ -4,7 +4,7 @@
 
 ## Problem 4.1 — fixed order, all connected graphs
 
-[Complete ledger](../../results/complete-solutions.md#entry-square-pi-extremal-original-agent29).
+[Complete ledger](../../results/records/square-pi-extremal-original.md).
 
 Internally verified complete original: For n≥2 and a=floor(n/2), b=ceil(n/2), the unique minimizer is K_n with SPI=n(n−1), and the unique maximizer is K_{a,b} with SPI=ab(a²+b²)=(n⁴−1_{n odd})/8. The one-vertex case is trivial. Proof: shortest-path-tree charging for the minimum; sharp two-variable numerical inequality and reciprocal-degree charging for the maximum.
 
@@ -14,7 +14,7 @@ Internally verified complete original: For n≥2 and a=floor(n/2), b=ceil(n/2), 
 
 ## Conjecture 4.1 — bicyclic maximum
 
-[Complete ledger](../../results/complete-solutions.md#entry-square-pi-bicyclic-original-agent29).
+[Complete ledger](../../results/records/square-pi-bicyclic-original.md).
 
 Internally verified complete original, strengthening n≥10 to n≥5: the unique maximizer is K_{2,3} with all n−5 leaves attached at a degree-two vertex. Its index is n³−n²−16n+58. Leaf-concentration convexity reduces to rooted 2-cores. A per-core-edge deficit bound excludes t≥7; exactly nine remaining core types suffice.
 
@@ -24,7 +24,7 @@ Internally verified complete original, strengthening n≥10 to n≥5: the unique
 
 ## Problem 4.2 — cactus minimum
 
-[Complete ledger](../../results/complete-solutions.md#entry-square-pi-cactus-min-original-agent29).
+[Complete ledger](../../results/records/square-pi-cactus-min-original.md).
 
 Internally verified complete original for all feasible (n,t), t≥1: define p=2 floor((n−1)/2)−2(t−1). All minimizers are antipodal block chains consisting of t−1 triangles, one odd cycle of length p+1, and (n−1) mod 2 bridges, in arbitrary order. The exact minimum is (2n³−3n²+n)/3−2(t−1)(n−1)−p(p²−3p+6n−4)/6. Proof: weighted Wiener identity, strict removal of even cycles by averaging, leaf-block relocation forcing a chain, strictly convex cycle-length allocation.
 

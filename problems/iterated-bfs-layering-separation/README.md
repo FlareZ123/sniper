@@ -1,6 +1,6 @@
 # Iterated BFS versus arbitrary layering — separation
 
-**Status: internally verified complete negative original (one distinct original; A82+B25 ACCEPT).** Pinned primary TeX closes the diagram-label source gate; both rows counted together. [Complete ledger](../../results/complete-solutions.md#entry-iterated-bfs-layering-separation-agent34-verified).
+**Status: internally verified complete negative original (one distinct original; A82+B25 ACCEPT).** Pinned primary TeX closes the diagram-label source gate; both rows counted together. [Complete ledger](../../results/records/iterated-bfs-layering-separation.md).
 
 Illingworth, Karol, Liu, Micek, Mohar, Norin, Steiner and Wood, [Iterated Treewidth, arXiv:2612.04784v1](https://arxiv.org/abs/2612.04784v1), listed 4 December 2026. Section 6, Figure 5 identifies the unresolved tied-or-separated comparison of arbitrary layering versus BFS layering in the starred and unstarred rows. Definitions in §1.2; forest bound Lemma 7.1. [Source note](resources/source.md).
 

@@ -1,6 +1,6 @@
 # Shellability of principal lower intervals in the quasisymmetric Bruhat order
 
-**Status: internally verified complete negative original (Agent45; promoted 2026-12-03).** Independent A/B ACCEPT on exact proof; scoped priority positive; one distinct original count. [Complete ledger](../../results/complete-solutions.md#entry-forest-bruhat-shellability-agent45).
+**Status: internally verified complete negative original (Agent45; promoted 2026-12-03).** Independent A/B ACCEPT on exact proof; scoped priority positive; one distinct original count. [Complete ledger](../../results/records/forest-bruhat-shellability-agent45.md).
 
 **Original:** Ryan Bansal, [A Quasisymmetric Analogue of the Bruhat Order, arXiv:2611.02210v1](https://arxiv.org/abs/2611.02210), Definition 2.7 and Conjecture 6.11, p.30. Every normalized zigzag lower interval is conjectured shellable, consequently every principal lower interval. A cover means occurrence of P_G in (x_1+...+x_i)P_E for some i. Rank is internal vertex count; code counts leftmost descendant leaves. Source records all tree tops through rank six checked, hook family proved. [MathDB 414385](https://mathdb.com/p/414385/shellability-of-principal-lower-intervals-in-the-quasisymmet) still open on scoped 2026-12-02 screen.
 

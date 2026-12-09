@@ -1,6 +1,6 @@
 # Güday–Şahin periodic recurrences (INTEGERS 2026 A5)
 
-**Status:** **Conjectures 1 and 2 internally verified complete, two original counts**, A49/B44 ACCEPT exact author pin, favorable scoped priority. OP1/OP2 mathematically answered but not counted (classical/prior implications; 2014 full text unavailable). [Complete ledger](../../results/complete-solutions.md#entry-guday-sahin-conjectures-original-agent48).
+**Status:** **Conjectures 1 and 2 internally verified complete, two original counts**, A49/B44 ACCEPT exact author pin, favorable scoped priority. OP1/OP2 mathematically answered but not counted (classical/prior implications; 2014 full text unavailable). [Complete ledger](../../results/records/guday-sahin-conjectures-original.md).
 
 [Complete proof and numerical counterexamples](im-results/complete-agent48.md) · [Original exact checker](sims/check.py) · [Critic source audit](im-results/critic-exact-failure-regime.md) · [Independent ACCEPT A and new constructive theorems](im-results/positive-crt-review-agent49.md) · [Independent exact checker](sims/positive-crt-review-agent49.py).
 

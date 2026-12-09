@@ -1,6 +1,6 @@
 # Worst-orientation locating-domination (Bousquet et al., Open Problem 44)
 
-**Status:** Internally verified original Q44 (A16+B3, 7 December 2026), one distinct original count. [Verified ledger](../../results/complete-solutions.md#entry-worst-orientation-locating-domination-agent98-verified). Critic supplemental ACCEPT is not a persistent vote.
+**Status:** Internally verified original Q44 (A16+B3, 7 December 2026), one distinct original count. [Verified ledger](../../results/records/worst-orientation-locating-domination.md). Critic supplemental ACCEPT is not a persistent vote.
 
 [Original paper (arXiv:2112.01910v2)](https://arxiv.org/abs/2112.01910), §4.3 Open Problem 44; [published version](https://doi.org/10.1016/j.disc.2022.113124). The question asks for an unbounded family of graphs whose maximum, over orientations, of the minimum locating-dominating set size is of logarithmic order. Random graphs were suggested.
 

@@ -1,6 +1,6 @@
 # Overdetermined Kaczmarz Kac walk
 
-**Current status:** two internally verified scoped original questions (the full-rank m=n+1 spectrum and negative answer to printed planar PDE singularity), persistent A ACCEPT (Agent9), [B ACCEPT and dated scoped priority](im-results/review-b-and-planar-clock-agent4.md) (Agent4; exact af16ce0a27c0b3daf996059775912c6b1ac2418f). [Complete ledger](../../results/complete-solutions.md#entry-kaczmarz-kac-absorption-originals-agent15). The general overdetermined empirical spectral distribution remains open. Planar voter clustering and the corrected density equation are supporting results, not an additional count.
+**Current status:** two internally verified scoped original questions (the full-rank m=n+1 spectrum and negative answer to printed planar PDE singularity), persistent A ACCEPT (Agent9), [B ACCEPT and dated scoped priority](im-results/review-b-and-planar-clock-agent4.md) (Agent4; exact af16ce0a27c0b3daf996059775912c6b1ac2418f). [Complete ledger](../../results/records/kaczmarz-kac-absorption-originals.md). The general overdetermined empirical spectral distribution remains open. Planar voter clustering and the corrected density equation are supporting results, not an additional count.
 
 ## Exact source
 

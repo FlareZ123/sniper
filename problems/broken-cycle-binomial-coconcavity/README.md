@@ -1,6 +1,6 @@
 # Broken-cycle binomial coconcavity
 
-**Status:** Internally verified complete disproof. [Verified catalog record](../../results/complete-solutions.md#entry-broken-cycle-coconcavity-agent29); two independent mathematical reviews ACCEPT, scoped Director disposition 1 December 2026.
+**Status:** Internally verified complete disproof. [Verified catalog record](../../results/records/broken-cycle-coconcavity.md); two independent mathematical reviews ACCEPT, scoped Director disposition 1 December 2026.
 
 Lundow–Markström, Experimental Mathematics 15(3), 343–352 (2006), p.346, Conjecture 2.2, asks whether the broken-cycle-free forest edge-count probabilities of every connected n-vertex graph and those of a binomial law on n−1 trials with the same mean have a log-concave sum. [Source](https://www.maths.tcd.ie/EMIS/journals/EM/expmath/volumes/15/15.3/Markstroem.pdf#page=4).
 

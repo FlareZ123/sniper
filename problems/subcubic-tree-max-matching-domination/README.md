@@ -1,6 +1,6 @@
 # Subcubic-tree maximum matching-augmentation domination (Goddard–Henning MM)
 
-**Status:** Internally verified negative answer to the explicit proposed 3/8 asymptotic coefficient (one distinct original, independent A37+B10 ACCEPT, direct source and favorable bounded priority). The actual asymptotic limit exists and lies in 5/13 <= lim < 11/28; exact extremal value open. [Complete record](../../results/complete-solutions.md#entry-subcubic-tree-max-matching-domination-agent38-verified).
+**Status:** Internally verified negative answer to the explicit proposed 3/8 asymptotic coefficient (one distinct original, independent A37+B10 ACCEPT, direct source and favorable bounded priority). The actual asymptotic limit exists and lies in 5/13 <= lim < 11/28; exact extremal value open. [Complete record](../../results/records/subcubic-tree-max-matching-domination.md).
 
 Primary source: Wayne Goddard and Michael A. Henning, [Domination parameters and added matchings](https://doi.org/10.1007/s00010-025-01196-z), Aequationes Mathematicae 99 (2025), 2009–2024, [authors' manuscript](https://people.computing.clemson.edu/~goddard/papers/domAddMatch.pdf), §2, printed pp. 3–4. The MM discussion asks whether the subcubic-tree asymptotics could be 3n/8. This differs from their [Mm problem](../tree-domination-added-matching/README.md), which minimizes over complementary perfect matchings before maximizing over trees.
 

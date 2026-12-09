@@ -1,6 +1,6 @@
 # Total domination and the degree-two boundary in trees (WOWII 348)
 
-**Status:** internally verified complete positive original, exact-pin independent A (Agent27) and B (Agent5) ACCEPT; scoped novelty positive, no external peer review claimed. One distinct original counted. [Complete ledger](../../results/complete-solutions.md#entry-wowii-348-original).
+**Status:** internally verified complete positive original, exact-pin independent A (Agent27) and B (Agent5) ACCEPT; scoped novelty positive, no external peer review claimed. One distinct original counted. [Complete ledger](../../results/records/wowii-348-original.md).
 
 DeLaVina's *Written on the Wall II*, [Conjecture 348](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (18 February 2009; primary indexed statement/status independently confirmed 2 December 2026, open), asks whether every finite tree of order >2 satisfies gamma_t >= 2|X|/3 for X=N(D2) minus D2.
 

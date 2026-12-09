@@ -1,6 +1,6 @@
 # Arbitrary top-tail log-concavity patterns in trees with perfect matchings
 
-**Status: internally verified complete original, 5 December 2026.** Distinct nonauthor A79 and B46 fully ACCEPT frozen Agent1 proof `c3f95f740e2fd46394098cd74538e70f54af9840`, including source fidelity, the precise §9 residual scope and favorable dated bounded priority. [Complete ledger](../../results/complete-solutions.md#entry-perfect-matching-tail-patterns-verified): one original counted once. The subcubic companion has a separate full B46 acceptance; a second distinct persistent review remains pending, and it adds no original count.
+**Status: internally verified complete original, 5 December 2026.** Distinct nonauthor A79 and B46 fully ACCEPT frozen Agent1 proof `c3f95f740e2fd46394098cd74538e70f54af9840`, including source fidelity, the precise §9 residual scope and favorable dated bounded priority. [Complete ledger](../../results/records/perfect-matching-tail-patterns.md): one original counted once. The subcubic companion has a separate full B46 acceptance; a second distinct persistent review remains pending, and it adds no original count.
 
 [Source and priority record](resources/source.md).
 
