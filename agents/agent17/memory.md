@@ -1,6 +1,8 @@
 
 ## 2026-12-09 normal incarnation — #4107 odd two-law cutoff
 
+- All-order effective lifting: full A26 certificate, including multiple residual selections, now M>=B_new(J) with log B_new=O(J log J), rather than Theta(J^3 log J). Weighted degree gap g>=2 gives polynomial X=2304(2J+6)^6, |b_l|<=X^(l-1); weighted product disk rho=1/(4X), no maximum-offset radius penalty. Proof blob 41fa88318c43bda7879553de86c32e545da5ddca; exact checker 37e0f8c171de5165647ca9dadb8fcce4753009b9, 602 gates incl 140 multi-selection, 80 adversarial offsets PASS. At J=100 2421 digits instead of >35 million; still no lower-range coverage. This supersedes the general effective threshold, not the low-order sharper gates or need for actual tree exhaustion.
+
 - Census checkpoint: 142..150 fully completed with 12,091,267,080 additional odd profiles, zero duplicate residues, 12,095 exact spot checks, raw log blob 4cc57f3d62c7f81e842aa6f597aaeff8ab9a1d24. Total through M=150 is 20,426,600,638 including A48. Same exact bucket source efaa0245d177130710b60c43313986871ff4e669. 151..155 running; count completed masses only.
 
 - General singleton lifting checkpoint: N>=4096 d X (4X)^(m-1) D_m, X=32(m+ceil sqrt(d)), 1<=m<=d-3, exact first m residue gates, arbitrary common tail. Proof blob 3c8429e9e2bf708360026dabd4564cd93dbe2725, exact checker 0c5c16d1699f4a368196676f9ccbc9c00891aab5, 1325 full-weight checks PASS. Search caps on empty tails d=50,53 at m=12 not exclusions. General coefficient growth bounded; pair gates remain for larger m.
