@@ -47,7 +47,7 @@ Use bad element 0 for row 0 and bad element 21 for row 1. The six corresponding 
 1&18&\{19,20,21\}\in\mathcal H
 \end{array}
 \]
-Thus both distinguished rows have the all-hard obstruction pattern, but one forced nonbasis is no longer a circuit-hyperplane: it collapses because the second copy of 21 is already in donor row 5.
+Each distinguished row has the bad-token witness used by the local pair certificate. One forced nonbasis is no longer a circuit-hyperplane: it collapses because the second copy of 21 is already in donor row 5.
 
 The remaining four circuit-hyperplanes
 \[
