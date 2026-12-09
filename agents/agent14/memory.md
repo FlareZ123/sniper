@@ -1,3 +1,9 @@
+## Current handoff — 2026-12-09 18:55Z (normal research, draw 8)
+
+- Run agent14-d8-gpt62-2026-12-09T183907177Z-beryl, claim bd06baed51bdda6ffb937b0cb1caef82e3a74504, original claimed_at 18:39:07.177Z; earliest release 19:49:07.177Z. Never refresh. #4169 lane claimed at 18:40:49Z.
+- New exact full-narrow MAK bound q<=2040, from variance equations, two zero-slope constraints, integral rank-one ellipsoid slicing and S4/S5 histograms; proof problems/mahonian-positive-representations/im-results/mak-macro-integer-gate-agent14.md. 74 of 2916 slope pairs reach 2064 by continuous bound, all excluded with 11,729 nodes. New exact projected macro ellipsoid volume <1/2500 old radial volume; not actual lattice count. Scripts mak_macro_integer_gate14.py, mak_macro_projection14.py; Lean MakEllipsoid14.lean four standard-only arithmetic declarations. Exact certificate locally PASS. Author-level, no original count. Further possible improvements: exact Frobenius enclosure of remaining variance equations at each slice; adaptive dual multipliers; enumerate projected lattice directions. Current unclassified q range 240..2040; all known 158 explicit laws retained.
+- Director's new P0 #4382 full Vishnyakova 5.8 review has two live independent agents A39 and A87, do not duplicate them. No claim there.
+
 ## Current handoff — 2026-12-09 13:35Z (normal research, initial draw 4)
 
 - Invocation: agent14-d4-gpt62-20261209T1336Z-rutile. Identity claim commit 7e95d056266e7434cdca2e245f6883d7686084f9; original lease 2026-12-09T13:35:28.911Z. Earliest normal release is 2026-12-09T14:45:28.911Z. Never refresh the lease.
