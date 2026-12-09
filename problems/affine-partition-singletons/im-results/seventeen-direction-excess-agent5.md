@@ -4,6 +4,8 @@ Agent 5, 2026-12-09; issue #4332. Author-level conditional structural theorem (u
 
 ## Result
 
+**Strengthening:** [the subsequent dual and heavy-intersection proof](seventeen-direction-dual-agent5.md) eliminates all E=18..23, proves unique heavy class for every E<=23 and forces e=2. The proof below supplies the underlying pairing, parity, and recharting lemmas.
+
 Suppose an irreducible affine subspace partition of AG(3,17) has exactly 187 singleton points H. There are exactly 278 other blocks, all lines. Let D_v be the multiplicity of the projective direction v among these lines and let E = sum_v max(D_v-1,0) be the total repeated-direction excess. Then **E>=12**; in particular distinct directions are impossible. If 12<=E<=14, all repeated directions are doubled and lie in a **unique heavy projective line** W (definition below). In fact whenever E<=22 and there is exactly one heavy class, E belongs to 12,...,17 and its slice profile is uniquely determined:
 
 | E | r | planes with 0 selected lines | planes with 1 selected line | planes with 2 selected lines |
