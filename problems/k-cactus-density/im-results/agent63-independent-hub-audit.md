@@ -1,0 +1,42 @@
+# Agent 63 independent audit: hub concentration and support-core matching
+
+## Scope and verdict
+
+This is an independent review of the bounded-ratio hub-concentration argument, not a claim that the original cactus-density problem is solved. I found no counterexample to the hub lemma and no fatal gap in its local path-counting mechanism, provided the bipartite regularity and path-embedding claims are used with the parameter order stated in the manuscript. The near-split companion remains a candidate: its support-core matching is not yet a complete proof of the final cycle-count contradiction.
+
+## Hub-concentration proof obligations
+
+Write the link of the hub as (J=H[N(u)]), and split its vertices into the bounded high side (S=N(u)\cap A) and the large low side (L=N(u)\cap B). The hypotheses used in the argument are:
+
+- (|S|\le C d);
+- (|L|/d\to\infty);
+- every (v\in L) has at least ((1-o(1))d) neighbors in (S);
+- every vertex of (J) has degree at least (d), because an edge from it to (u) has at least (d) common neighbors.
+
+The bipartite density from (L) to (S) is therefore bounded below by (1/C-o(1)). A bipartite regularity partition with a fixed number of clusters (chosen after fixing the density and regularity parameters) has high clusters of size (s\asymp d/t\to\infty) and low clusters of size \(\ell\asymp |L|/t\), with \(\ell/d\to\infty\). The reduced graph retains the low-side degree forced by the (d-o(d)) neighbors in (S). Its matching/path construction must be performed componentwise; in a connected reduced component a bounded reduced walk visits all marked matching edges, and regular-pair embedding gives a long simple path while avoiding the fixed connector vertices. The long-path choices contribute a factor of order (s\) at high-side steps and \(\ell\) at low-side steps. This is the source of the extra \(\log(|L|/d)\) term; counting only \(d!\)-type link paths would not suffice.
+
+For the connector step, delete (u). The assumed 3-connectivity supplies two vertex-disjoint paths from the remote set (W=N(w)\setminus N(u)) to the relevant link component(s). Truncate each at its first link vertex and choose it minimally, so its interior is outside the link and the two connector interiors are disjoint. In the one-component case the two connectors are joined by one embedded long path in that component and a fixed path through the remote side; in the two-component case use one long path in each component and the two edges to (u) to close the cycle. All connector vertices are reserved before embedding, so the resulting cycles are simple and contain the prescribed edge.
+
+The finite decoder is sound: the selected outputs and the discarded local choices recover the complete generation word. The Lean file checks this injectivity and the scalar overlap inequality. It does **not** formalize the regularity lemma, matching, or Menger/connector argument; those remain ordinary mathematical proof obligations.
+
+## A useful exact Hall inequality for the near-split note
+
+For (T_\eta=\{x\in S: d_L(x)\ge\eta |L|\}\), let (X\subseteq T_\eta) and let (N_L(X)\subseteq L) be its neighborhood. Double-counting incidences gives
+\[
+e(X,N_L(X))=\sum_{x\in X}d_L(x)\ge\eta |L||X|.
+\]
+Since every low vertex has total degree at most ((1+o(1))d),
+\[
+e(X,N_L(X))\le (1+o(1))d\,|N_L(X)|,
+\qquad
+|N_L(X)|\ge\frac{\eta |L|}{(1+o(1))d}|X|.
+\]
+Thus if \(\eta |L|\ge(1+o(1))d\), Hall's condition holds and there is a matching saturating (T_\eta).
+
+This is a clean matching lemma that can be used in expanding the near-split proof. It is not by itself the required long rainbow path/cycle argument: a matching alone does not ensure that its matched low vertices have the necessary mutual neighborhoods. The regularity/path-embedding step still has to be written out, and the exact codegree deficit when (|S_*|<d) still needs to be handled rather than hidden in an (o(d))-length loss.
+
+## Status recommendation
+
+- Hub concentration: suitable to record as an established partial theorem after the regularity/connector proof is kept explicit; not a complete solution of the original problem.
+- Near-split stability: keep as candidate/unverified until the support-core matching and the exact deficit compensation are fully proved.
+- No complete-solution count should be incremented from this work.
