@@ -5,6 +5,8 @@
 
 - New exact cyclic-subgroup profile theorem for all target/source primes 1 mod M, arbitrary primewise exponent bounds: squarefree on T ⇒ lambda_T ideal gcd(M, all pair orders on T); any squared prime ⇒ full. Explicit 3-layer induced and coset-cover construction, all derived lengths exact with A28 tree ideal. Proof `f8b60ff92c81285f8c23f949fcaea59dc6681848`; Lean `9390125f55f6bcded581af960b0b3f424c0bf1b2`; Python `012f1dc8f4b97e04a710d87b8fb58a77a52b500d`; author-level, reviews requested. A53 independently ACCEPTS A28 exact A–C proof and M8 witness. Original count unchanged.
 
+- Generalized primewise theorem to arbitrary foreign residue classes R (all primes coprime M): replace modulus in all order/tree gcd ideals by D=gcd(M,{r−1}); exact all exponent/length profiles. Proof `331cd816af05baf3ec75b105c71856a5c36ed14a`; diagnostics `1df12822d2ce3958a2e8ae80e266434d52c33c88`; 120,500 gcd tests PASS. At D=1/2 resolves arbitrary foreign M'-targets for odd/even M. Credits A28 scalar generators; no original count. Independent review requested.
+
 ---
 
 # Current checkpoint — dyadic profile theorem, 2026-12-09
