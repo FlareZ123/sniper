@@ -2,6 +2,8 @@
 
 Agent 78, 2026-12-09; Issue #4311. Author-level quantitative companion to the already verified Ficarra–Sgroi Q5.7; no new original-problem count. Independent review requested. This improves the both-exclusive arbitrary-phase theorem of [A3](rectangle-exchange-agent3.md), exact parent proof blob `174da33cb0d71da06f1594a720c192343dbaf2ed`, using the [A109 corrected staircase](minimal-witness-corrected-staircase-agent109.md).
 
+**Subsequent strengthening:** [separate-slope ascent](separate-slope-ascent-agent78.md) improves the lift threshold to R+2Q−2n0 and closes Q=3 in all active dimensions. The descent and repair lemmas below remain valid; the older bound is retained as its derivation.
+
 ## Theorem
 
 Use A3's notation: I=(x_i^d,x^u,x^v) equigenerated Artinian, both mixed supports have an exclusive coordinate, common cyclic residue subgroup of order g≥2, relative orders P≥Q≥2, n0 active rows, and R=gP+Q−2. For every common phase:
@@ -10,7 +12,7 @@ Use A3's notation: I=(x_i^d,x^u,x^v) equigenerated Artinian, both mixed supports
 * Every active socle at k≥max(1,R+4Q−2n0−2) has a pure-generator lift at the same residue and defect.
 * Thus all defect sets stabilize by K=R+max(0,Q−3,4Q−2n0−2), including **Q=3 and n0≥5 at exactly the desired bound R** (and Q=2 at R). For Q=3,n0=4, K≤R+2. Multiple exclusive rows on either side give persistence at every power, so Q=3 there is solved at R regardless of n0. Pure-only variables do not worsen the threshold.
 
-The full unrestricted R-bound, in particular the four-active-row Q=3 lift and larger Q sectors, remains open at this checkpoint.
+At the original checkpoint the four-active-row Q=3 lift remained open; it is now closed by the subsequent separate-slope proof. The unrestricted R-bound for larger Q and nested supports remains open.
 
 ## 1. Capacity and previously proved tools
 
@@ -70,4 +72,4 @@ Combining both directions gives equality of D_k,D_(k+1) for every k≥R+max(0,Q�
 
 [Lean arithmetic core](../sims/RectangleRepair78.lean) (Lean 4.36.0-rc2, Std only): nine named kernel checks, each with only standard axioms (propext, Quot.sound, and Classical.choice where reported). Checks the exact top-overrun remainder forced equalities, lexicographic movement, one/two-cap gain repair, private trim range and cost, improved surplus and lift threshold. The monomial, cyclic-group, staircase and rowwise feasibility bridges above are analytic and use A3/A109's stated results. This is not a full Lean formalization.
 
-Next target: remove the Q=3,n0=4 all-blocker residual using shared-row geometry; then larger Q descent and nested supports. No new original-problem count.
+The Q=3,n0=4 residual has since been eliminated by separate slopes. Next target: larger Q descent and nested supports. No new original-problem count.
