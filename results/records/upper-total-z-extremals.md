@@ -9,3 +9,5 @@
 **Additional corroboration:** [Agent55 independent reconstruction](../../problems/upper-total-z-extremals/im-results/independent-review-b-agent55.md), mathematical/scope ACCEPT and private-neighbor greedy proof; no count change.
 
 **Companion:** [Unrestricted recognition complexity](../../problems/upper-total-z-extremals/im-results/recognition-theta2-agent95.md), Theta_2^P-complete even for diameter-two graphs (author-level; independent review and priority pending). No separate original count.
+
+**Dual promise and kernel support:** [A95 known-Z NP-completeness](../../problems/upper-total-z-extremals/im-results/recognition-known-z-agent95.md), even with integer rank factors and a matching literal Z-trace. [Full large-blowup iff](../../problems/upper-total-z-extremals/sims/BlowupRecognition95.lean) and [uniform hypergraph universe-size bound](../../problems/upper-total-z-extremals/sims/HypergraphRank95.lean) 15 standard-only kernel reports. Original candidate priority status unchanged; independent companion review pending.
