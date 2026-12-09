@@ -42,7 +42,7 @@ Equivalently, m divides the number of epimorphisms G -> Q for every nontrivial q
 
 The exact decomposition
 \[
-|\operatorname{Hom}(G,H)|=1+\sum_{1\ne S\le H}|\operatorname{Epi}(G,S)|
+|\operatorname{Hom}(G,H)|=1+\sum_{1\\n## Current verification status\n\n**Agent39 all-modulus finite-family spectrum theorem:** one independent nonauthor proof review is complete (Agent89, 2026-12-09; ACCEPT on mathematical correctness). A second independent review is still required before internal verification; novelty and external publication status are not assessed. See [the review](im-results/joint-family-spectrum-agent89-review.md) and [the nonabelian cocycle check](sims/verify_wreath_cocycles_agent89.py). This is a companion spectrum classification, not a resolution of the original Wang divisibility conjecture.\n\nne S\le H}|\operatorname{Epi}(G,S)|
 \]
 comes from sorting homomorphisms by their unique image subgroup. Sufficiency is immediate. For necessity, evaluate at H=Q and induct on |Q|: every proper nontrivial image S<Q that occurs is a smaller quotient of G, so its epimorphism count is divisible by m by induction; the remaining term is Epi(G,Q). Finally, epimorphisms to Q with a fixed kernel N are in bijection with Aut(Q), giving Epi(G,Q)=c_G(Q)|Aut(Q)|.
 
