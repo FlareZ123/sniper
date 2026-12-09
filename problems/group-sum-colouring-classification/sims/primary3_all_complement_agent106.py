@@ -110,7 +110,7 @@ def verify():
         print('exact safe level',l,'joins',n,'bad pivots',len(B),'safe',len(S),'degree',max(x.degree()for w,_ in S for x in w.values()),'sec',round(monotonic()-t0,1),flush=True)
     assert nred==920
     raw=[m.independent(w)for w,l in S]+list(B.values());n=0
-    for i,(w,l) in enumerate(S):
+    for i,(w,l)in enumerate(S):
         for w2,l2 in S[i:]:
             if l+l2!=4:continue
             raw.append(m.independent(m.join(w,w2,a,None)));n+=1
