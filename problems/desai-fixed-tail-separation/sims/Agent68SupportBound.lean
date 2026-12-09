@@ -18,7 +18,7 @@ theorem support_pair_bound
     (hempty2 : s = 0 <-> b = 0 /\ n = 1)
     (hodd1 : r = 1 -> a % 2 = 1)
     (hodd2 : s = 1 -> b % 2 = 1)
-    (hdistinct : r = 1 -> s = 1 -> a != b) :
+    (hdistinct : r = 1 -> s = 1 -> a = b -> False) :
     m + n <= A := by
   by_cases hr0 : r = 0
   · have hE1 := hempty1.mp hr0
