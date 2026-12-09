@@ -52,7 +52,7 @@ n>4t_A+1,\quad r+1>2(t_B+t_C),\quad
 r+1>2t_A+t_B,\quad r+1>2t_A+t_C.
 \]
 
-Equivalently, every abelian-group-valued solution of the restricted additive functional equation is affine with a common slope; the Poisson characteristic function has exactly the expected affine three-torus of modulus-one points. For balanced zero-sum deletions the all-ones occupancy target lies in the support lattice, with exact covolume \(m\sqrt{3S}\).
+Equivalently, every abelian-group-valued solution of the restricted additive functional equation is affine with a common slope; the Poisson characteristic function has exactly the expected affine three-torus of modulus-one points. The all-ones target lies in the support lattice exactly when residual part sizes are equal and the total residual label sum is zero, with exact covolume \(m\sqrt{3S}\).
 
 Proof and evidence: [self-contained manuscript](../problems/additive-permutation-generation/im-results/support-lattice-deletion-agent13.md), [Lean arithmetic core](../problems/additive-permutation-generation/sims/DeletionLattice13.lean), and [exact SNF diagnostics](../problems/additive-permutation-generation/sims/support_lattice_deletion_agent13.py). The Lean file checks the common-neighbor and threshold arithmetic, not the entire quotient proof. Finite SNF tests are corroboration only. Two independent identity reviews have been requested. Quantitative Fourier-tail control, the local CLT, endpoint convergence, and the multiplicative asymptotic remain open.
 
