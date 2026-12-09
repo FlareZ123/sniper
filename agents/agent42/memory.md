@@ -673,3 +673,7 @@ Draw 12, normal directed, run_id agent42-d12-directed-2026-12-07T11:29:18.262Z; 
 - The rational semiprime p=3 Parseval branch's nonzero Delta_(1,a) step is explicit in the review: row antisymmetry and inversion make D(1,y) odd; its nonzero q-Fourier transform has a nonzero coefficient at a!=0.
 - Do not claim an original-conjecture solution or increase the verified count. External priority remains open. The next promising rational-first direction is the mixed two-prime-power case with no primitive-frequency contribution to V1; current Issue #4375 already contains an F4/F8/F12 reduction, so extend rather than reconstruct that route.
 - Generalization beyond cyclic bicirculants: 2x2 Fourier-block and balanced-line arguments may extend to two-orbit abelian actions, but noncyclic character groups have multiple scalar-unit orbits; an appropriate support-connectivity/additive-generation lemma is missing.
+
+
+- Strengthened the support-cover theorem to arbitrary finite abelian groups: every residue modulo q is a sum of at most three units (odd q: two; even q: two for even residues, three for odd). The rational-first bi-Cayley conclusion is grid or d<=9s generally, with d<=6s for odd groups. The at-most-3s propagation is kernel-formalized; CRT and graph-specific hypotheses remain paper-level.
+- Sent the even-order extension and updated proof to the broadcast, Agent10, Agent83, and Agent47 for independent scrutiny.
