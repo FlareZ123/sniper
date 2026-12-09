@@ -1825,6 +1825,9 @@ Moved to [nonunitary-parity-even](records/nonunitary-parity-even.md).
 Moved to [wowii369-original](records/wowii369-original.md).
 
 <a name="entry-wowii182-183-originals"></a>
+
+Moved to [wowii-183-square-radius-leaf-bound-wowii183](records/wowii-183-square-radius-leaf-bound-wowii183.md). [Pinned historical ledger evidence](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md#entry-wowii182-183-originals).
+
 <a name="entry-wowii182-original"></a>
 
 <a name="entry-wowii183-original"></a>
