@@ -121,7 +121,7 @@ The residue at s=1 is log(lambda)/(2 zeta(2))=3 log(lambda)/pi^2, yielding the s
 ## What this does not settle
 
 - It gives a lower obstruction for an infinite family of rational bands with each fixed rational multiplicative width; it does not prove the conjectured O(X^(1/4+epsilon)) upper bound.
-- The threshold K(rho,lambda) is ineffective as written because it depends on finitely many Hurwitz-zeta values at rho.
+- The threshold K(rho,lambda) is not numerically evaluated here; an explicit value can be obtained by bounding the finitely many Hurwitz-zeta values for the residue patterns modulo v.
 - It does not settle noncancellation for every fixed small rational band. The existing lambda=2 theorem is stronger at that point: it detects the same certified simple zero for every integer k>=1.
 - No converse to RH, no new complete solution count, and no external novelty claim are asserted.
 
