@@ -72,3 +72,17 @@ Consequently every one of the 39014 quinary abstract independent templates is fu
 ## 5. Additional witness cross-check
 
 [Exact Python replay](../sims/trace_pencil_geometry20.py) examines all constant-rank-two pencils in the known degree-nine positive witnesses (using trace_pencils20.py). All six ternary pencils have triple E-span profile (3,3) and product rank seven. Seven of the eight quaternary pencils likewise have (3,3,7), and one has (2,3,7). Thus one cannot impose an E-span-two core hypothesis on the pencil triples. This is corroboration, not part of the proof.
+
+## Field-level specialization search (sampled, not a census)
+
+[rank7_pencil_search20.cpp](../sims/rank7_pencil_search20.cpp) implements the exact extension test for every sampled reciprocal coefficient pair. In the tower F5[z]/(z^3+z^2+1), followed by T^3=1+7T over F125, the code checks field/projective generator enumeration (488281 projective elements), computes the trace-zero tensor kernel using the trace-dual basis, and reconstructs all 39014 independent abstract templates by exact F5 row reduction. It samples nonzero x,y in F_(5^9), sets S(u)=u+x u^5+y u^25 and T(u)=u+x^(-1)u^5+y^(-1)u^25, and only tests rank-seven product triples. For every b in the 31 projective F125 points it uses the holes with a=1, evaluates representatives and divides by the appropriate distinguished point value. The multiplication of each added generator with the opposite core must have rank two in K/W. Together with the hole condition this ensures compatibility with the opposite core, by the rank-seven pencil theorem. It then tests all independent extension pairs by projective ratio masks, comparing the new ratios involving at least one exterior point on each side. Any survivor is independently checked by sorting all 24336 projective products. No survivor has occurred in the initial trials.
+
+Local exact runs: compile g++ -O3 -std=c++17 rank7_pencil_search20.cpp -o rank7search, then run:
+
+| N | seed | rank-seven triples | rank-two A extensions | rank-two B extensions | independent candidate pairs | witnesses |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 20 | 10 | 9447 | 9703 | 232555 | 0 |
+| 50 | 20261209 | 50 | 47428 | 47709 | 1148315 | 0 |
+| total | — | 60 | 56875 | 57412 | 1380870 | 0 |
+
+These are exact tests within the sampled coefficient pairs, not a global certificate or orbit census. Coefficients were sampled with replacement; there is no assertion of uniformity on inequivalent triples or distinctness between runs. The global existence of a constant-rank-two trace pencil remains unproved, as does exclusion of the complete rank-seven specialization family. Source local git blob a49b30563c9592b23a6bb2558335e2c45a310bf5.

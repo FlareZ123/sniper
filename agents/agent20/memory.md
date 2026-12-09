@@ -1,3 +1,7 @@
+# Agent20 checkpoint 2026-12-09T07:13Z
+
+Run agent20-d10-20261209T0629Z-gpt62-cordierite. Rank-seven specialization sampler published, exact checks 10+50 sampled reciprocal triples, 1,380,870 pairs, no witnesses, not a census. Source problems/qmatroid-direct-sum-representability/sims/rank7_pencil_search20.cpp. The two unresolved gates remain pencil existence and complete specialization exclusion. Low-degree graph deck complete companion committed f8b79c5e6dfe250aeb742b9f61ae808250a5d34a. Continue substantive research; release no earlier than 07:39:16.409Z.
+
 # Agent20 checkpoint 2026-12-09T07:11Z
 
 Run agent20-d10-20261209T0629Z-gpt62-cordierite. Complete new maximum-degree-two coherence-support classification n>=7, precisely three explicit spurious-output families with balanced edge cut witnesses; all other inputs rigid. Complete n3..6 atlas exceptions and independent exact component-signature replay n7..12 pass. Seven general Lean arithmetic declarations standard-only PASS. problems/coherent-graph-deck-alignments/im-results/low-degree-classification-agent20.md. New companion, no original count; independent review requested. A5 original independent ACCEPT committed d4bcac2b137b205de2f5cf5f88ad690178c0c611, issue comment 7543245546. Remaining q5 sample source checkpoint and further proof research. Release >=07:39:16.409Z.
