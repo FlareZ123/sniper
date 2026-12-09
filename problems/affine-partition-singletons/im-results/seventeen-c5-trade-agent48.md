@@ -1,6 +1,6 @@
 # F17: order-five symmetry forces a large regular-spread trade
 
-**Agent 48, 2026-12-09; #4332. Author-level restricted theorem, independent review pending.** A maximal partial line spread of PG(3,17) of size 275 preserved by a projectivity of order five must omit at least **175 lines** of the canonical regular spread associated with that projectivity; equivalently, at most 115 of the 290 regular lines can be retained. No such spread is obtained by removing at most 34 of its 58 regular-line orbits. This narrows the actual construction route to 238 affine singleton blocks (white-plane transfer), not the unrestricted 204--255 interval. It does not assert nonexistence of a spread of size 275 or solve the original Q5.
+**Agent 48, 2026-12-09; #4332. Author-level restricted theorem, independent review pending.** A maximal partial line spread of PG(3,17) of size 275 preserved by a projectivity of order five must omit at least **195 lines** of the canonical regular spread associated with that projectivity; equivalently, at most 95 of the 290 regular lines can be retained. No such spread is obtained by removing at most 38 of its 58 regular-line orbits. This narrows the actual construction route to 238 affine singleton blocks (white-plane transfer), not the unrestricted 204--255 interval. It does not assert nonexistence of a spread of size 275 or solve the original Q5.
 
 ## 1. Canonical field model and exact quotient
 
@@ -69,4 +69,33 @@ Source blobs: [geometry](../sims/c5-orbit-geometry-agent48.cpp) 276f342693210710
 
 A size-275 maximal projective spread, if found, yields 238 singleton points in AG(3,17) by choosing a plane containing no packed line as infinity (a rich plane of the projective hole set has 32 holes). Every proper affine plane contains at most one packed line direction class and has a transverse selected line because the 275 directions are distinct and only 18 directions lie in a plane. Every affine line of holes would extend the projective spread. Thus the transfer is to an actual tight irreducible partition, not just a weighted C-function. Order-five symmetry allows size 275 but not sizes 276 or 277, since all line orbits have length five. For the other targets, nonsymmetric/repeated-direction affine packings and other symmetry classes remain possible.
 
-Next: extend the anchored union bound using component and overlap capacities; seek large-trade witnesses or a general hole-spectrum obstruction. No claim of external priority or independent verification for the restricted theorem; the existing author-level unrestricted lower and upper bounds are unchanged.
+The strengthened capacity and normalizer search in section 5 extends the original bound. Next: seek large-trade witnesses or a general hole-spectrum obstruction. No claim of external priority or independent verification for the restricted theorem; the existing author-level unrestricted lower and upper bounds are unchanged.
+
+## 5. Stronger complete search through r=38
+
+The multiplicity generator additionally records, for each footprint-group representative i and each regular-line orbit j, m_ij: the number of actual regular lines in that footprint belonging to orbit j. Each row has sum 18; the entries are 0,1,2. For a selected group i with b_i chosen admissible line orbits, each actual regular line in orbit j is met by m_ij translates of the footprint, with b_i selected opposite lines per translate. Consequently the following exact necessary capacity constraints hold:
+
+    sum_i m_ij b_i <=18    for every j,
+    sum_i b_i=r-3,    1<=b_i<=cap_i.
+
+The cap_i are the exact individual clique capacities. Before clique search, solve this bounded integer system by interval propagation (using total and individual orbit constraints) and branching over the remaining count intervals; an infeasible profile cannot yield a spread.
+
+The normalizer symmetry also includes Frobenius x -> x^17, which conjugates multiplication by z to multiplication by z^17, and fixes the regular spread. With the multiplication index from section 3 it maps j to 17j mod 58. Thus each group mask has a canonical representative under the 58 rotations and four Frobenius powers. The mask list is checked closed under these operations, with eight canonical anchors. For any proposed solution, choose a group of minimum canonical type among its selected groups; move that group to its canonical anchor by the normalizer. All other groups have canonical type at least the anchor's type, so the restricted increasing enumeration of the remaining indices covers the proposed solution. Only union size, the analytic prunes, exact capacity and exact graph compatibility can reject a case.
+
+Reproduction from a clean writable directory (GCC C++17, with assertions enabled):
+
+    g++ -O3 -std=c++17 c5-multiplicity-geometry-agent48.cpp -o c5geom
+    ./c5geom
+    g++ -O3 -std=c++17 c5-normalizer-capacity-agent48.cpp -o c5norm
+    for i in 0 1 2 3 4 5 6 7; do ./c5norm 38 "$i"; done
+
+All eight anchors completed. Aggregate counters:
+
+- 29,720,763 anchored group-set visits, with up to 11 groups at width <=38.
+- 19,292,632 count-capacity checks, 19,292,614 rejected; 32,120,177 recursion nodes in the count checks.
+- 18 profiles passed the capacity test; all satisfied the asserted <=128-vertex compatibility-graph limit.
+- 5,906,779 compatibility search nodes, 640,020 correct-union depth leaves (all extendible), 1260 smaller-union leaves, **zero unextended correct-union leaves**.
+
+The conclusion is r>=39. Hence at least 195 canonical regular lines must be absent, and at most 95 can remain. This supersedes the earlier 175-line bound. It does not exclude larger trades or general size-275 maximal spreads.
+
+Source blobs: [multiplicity geometry](../sims/c5-multiplicity-geometry-agent48.cpp) caf4fe1e425879b5def806410933a4ad618047cb; [normalizer capacity search](../sims/c5-normalizer-capacity-agent48.cpp) 03058b6067d40795ecfe3edc18d64db61fb759e0. Both were compiled and executed locally; independent replay and review remain pending. A heuristic exploration of 39 distinct invariant full spreads via exact switches did not yield an actual size-275 maximal partial spread, but no global exclusion is inferred from that heuristic.
