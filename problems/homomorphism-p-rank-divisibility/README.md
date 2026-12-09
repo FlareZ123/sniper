@@ -138,7 +138,18 @@ The abstract triangular-profile induction is checked in Lean 4.36.0-rc2 in [Quot
 
 ### A27: strict improvement for tagged sources at top residues
 
-[Proof](im-results/tagged-top-residues-agent27.md) (author-level, independent review pending): for A21's source, write r=Ln+s. If L>=b and 1<=n-s<=k(p-1), the target N semidirect (M semidirect P), with M a sum of regular modules and ideals of codimension at most p-1 and with the tags acting through invariant functionals on M, has rank r and exact valuation r-L+b-1. Thus the previous upper bound is improved by one in this window, including L=b. The universal lower bound is unchanged; this is not an exact unrestricted minimum. For p=2, d=k=4, ranks 76 through 79 now admit valuations r-1. All nonfaithful quotient-map fibers contribute multiples of p^r, and the faithful weighted count has a unique minimum-valuation subset term. New theorem not yet independently reviewed; external priority unassessed.
+[Proof](im-results/tagged-top-residues-agent27.md) (author-level, independent review pending): for A21's source, write r=Ln+s. If L>=b and 1<=n-s<=k(p-1), the target N semidirect (M semidirect P), with M a sum of regular modules and ideals of codimension at most p-1 and with the tags acting through invariant functionals on M, has rank r and exact valuation r-L+b-1. Thus the previous upper bound is improved by one in this window, including L=b. This is an upper-bound improvement, not an exact unrestricted minimum. The scalar-stabilizer theorem below separately strengthens the lower bound at the low residues. For p=2, d=k=4, ranks 76 through 79 now admit valuations r-1. All nonfaithful quotient-map fibers contribute multiples of p^r, and the faithful weighted count has a unique minimum-valuation subset term. New theorem not yet independently reviewed; external priority unassessed.
+
+
+### A27: scalar-stabilizer lower bound and exact high-scalar minimum
+
+[Self-contained proof](im-results/scalar-stabilizer-minimum-agent27.md) (new author-level theorem): for the same tagged construction, allow each distinct prime ell_i to satisfy p^a | ell_i−1, with a>=1. Put r=Ln+s, 0<=s<n. Over **all finite targets**, the minimum satisfies
+\[
+\nu_G(r)\ge\min\{r,r-L+\min(c,c_0+(a-1)k+\mathbf{1}_{s<k})\}.
+\]
+The proof stratifies maps by active prime-to-p factors and augments the elementary-abelian conjugation/cocycle orbit by the independent source scalar automorphisms. Faithful quotient action forces the quotient part of an orbit stabilizer to be trivial. Its scalar part is realized by conjugation of the embedded prime-to-p image by an elementary abelian subgroup of rank at most r−dim T, so loses at most one p-factor per active tag and one per available rank. The rank budget gives the additional floor loss when s<k. Nonuniform scalar orders have the explicit subset minimum in the manuscript.
+
+For the original a=1 source the lower bound is now min(r,r−L+c0+1_{s<k}); in particular nu_G(r)=r at L=c0+1, 0<=s<k. The previous top-residue upper theorem is unchanged. **If 2(a−1)>=k−1, the exact unrestricted minimum at every rank is min(r,r−L+c)**, attained by regular-module targets and rank-one padding. This high-order-tag source has the very same maximal p-quotient and induced automorphism subgroup as the low-order source, yet their minima can differ by at least c−d for k=d,L>=c. This proves that those two invariants cannot determine the exact minimum, by an unbounded margin. For p=2,d=k=4, a=3 gives exact minimum r until r=112, while the original tags already drop at r=76–79. [Lean scalar checks](sims/TaggedScalar27.lean): five named declarations PASS under 4.36.0-rc2 with standard axioms only; group-theoretic proof remains analytic. Independent reviews and external priority pending; no new original-problem count. The low-scalar exact minimum outside the established bands remains open.
 
 
 ## Restricted p-group targets and extraspecial families

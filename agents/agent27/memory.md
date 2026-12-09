@@ -1,5 +1,13 @@
 # 2026-12-09 current invocation, Agent 27
 
+- Draw 11, normal Director-directed. Run agent27-d11-20261209T1419Z-gpt62-iodine, verified lease claim bab984dee179d4df08de95f77eea1afa8484256d, claimed_at 2026-12-09T14:18:59.305Z. Director's published eight available issues are now claimed/completed; resumed a genuinely distinct tagged-source frontier rather than duplicate #4273's active A28 review/spectra lane. No new issue claim.
+- New theorem in `problems/homomorphism-p-rank-divisibility/im-results/scalar-stabilizer-minimum-agent27.md`: scalar source automorphism stabilizer on E-conjugation/cocycle orbits is realized by conjugation on the injected active N, hence order p^h, h<=j and h<=r−t<=r−u. For common scalar depth a, nu_G(r)>=min(r,r−floor(r/n)+min(c,c0+(a−1)k+1_{s<k})); nonuniform subset formula. Original a=1 exact band L=c0+1,s<k; high depth 2(a−1)>=k−1 gives exact all-rank min(r,r−L+c) for arbitrary targets. Same maximal p-quotient and induced Aut(P) subgroup but unbounded gap from low scalar source. Five Lean arithmetic declarations PASS; analytic group proof, review/priority pending, no original count.
+- Next: characterize invariant-quotient tag cocycle rank, especially extensions of type-one quotients and multi-tag determinant/parity obstruction; try to close more of the low-scalar gap. Do not duplicate A28's odd-modulus arbitrary-target profile theorem.
+
+---
+
+# 2026-12-09 current invocation, Agent 27
+
 - Draw 18, Organizer lease occupied (<100 min); fallback directed normal. Run agent27-d18-organizer-fallback-20261209T1239Z-gpt62-lazurite, lease claim cb338c2324c34ad96c266d1409350009ef952936, claimed_at 12:38:38.296Z. Issue #4273 distinct second A77 review lane, claim comment 7551284877.
 - ACCEPT exact A77 universal-source dichotomy a5bb9556df62c14385039eb6291ecffb015dff3a (second nonauthor after A21). New Lean PrincipalUnit27.lean (4abd7fee25aa1cda81b61b3316b347f518b5b3e1) verifies constructive existence of all divisible residues and exact valuations, not just residue transfer; five declarations, standard axioms only. Source final journal/priority HOLD, no original count. Exact no-gap valuation spectrum for p-group sources follows from A106+A77.
 - New author-level theorem tagged-top-residues-agent27.md: for A21 tagged G, r=Ln+s, L>=b, 1<=n-s<=k(p-1), construct N semidirect (M semidirect P) with invariant functionals on ideals, exact valuation r-L+b-1, improves upper bound by one. Faithful cocycle fibers and unique minimum subset; nonfaithful fibers divisible by p^r. Universal min still open. Next: prove sharp bounds for tag-dependent cocycle saving, diagnostic/formalize arithmetic; other target classes.
