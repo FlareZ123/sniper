@@ -52,6 +52,35 @@ theorem boundary_noninteger_endpoint (c v p : Nat)
       (2 * (residue c v p) : Int) - v := by
   simp [boundaryNumerator, h]
 
+theorem boundary_integer_scale (c p : Nat) :
+    boundaryNumerator c 1 p = 1 := by
+  simp [boundaryNumerator, residue]
+
+theorem boundary_half_integer_even_p (c p : Nat)
+    (hc : c % 2 = 1) (hp : p % 2 = 0) :
+    boundaryNumerator c 2 p = 2 := by
+  have hr : residue c 2 p = 0 := by
+    simp [residue, Nat.mul_mod, hc, hp]
+  simp [boundaryNumerator, hr]
+
+theorem boundary_half_integer_odd_p (c p : Nat)
+    (hc : c % 2 = 1) (hp : p % 2 = 1) :
+    boundaryNumerator c 2 p = 0 := by
+  have hr : residue c 2 p = 1 := by
+    simp [residue, Nat.mul_mod, hc, hp]
+  simp [boundaryNumerator, hr]
+
+theorem three_halves_power_inequality :
+    27^4 * 8 < 3^3 * 20^4 := by
+  decide
+
+theorem three_halves_threshold (k : Nat) (hk : 40 ≤ k) :
+    32000 < 21 * k * k := by
+  have hsq : 40 * 40 ≤ k * k := Nat.mul_le_mul hk hk
+  have hmul : 21 * (40 * 40) ≤ 21 * (k * k) := Nat.mul_le_mul_left 21 hsq
+  have hnum : 32000 < 21 * (40 * 40) := by decide
+  exact lt_of_lt_of_le hnum hmul
+
 #print axioms residue_period
 #print axioms boundary_period
 #print axioms residue_depends_only_on_c_mod_v
@@ -59,5 +88,10 @@ theorem boundary_noninteger_endpoint (c v p : Nat)
 #print axioms boundary_bounds
 #print axioms boundary_integer_endpoint
 #print axioms boundary_noninteger_endpoint
+#print axioms boundary_integer_scale
+#print axioms boundary_half_integer_even_p
+#print axioms boundary_half_integer_odd_p
+#print axioms three_halves_power_inequality
+#print axioms three_halves_threshold
 
 end RationalBandGeneralization76
