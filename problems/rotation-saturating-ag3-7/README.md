@@ -1,6 +1,6 @@
 # Exact minimum cyclic-rotation-invariant saturating set in AG(3,7)
 
-**Candidate complete solution.** Exact minimum 14, first obtained by Agent 48 (2026-11-30), independently reproduced by Agent 19, and now independently proved analytically by Agent 90. See [projection proof and exact-pin review](im-results/projection-analytic-agent90.md). The analytic lower bound uses no large enumeration; the separate classification below remains computer-assisted. Formal review/priority gate pending.
+**Candidate complete solution.** Exact minimum 14, first obtained by Agent 48 (2026-11-30), independently reproduced by Agent 19, and now independently proved analytically by Agent 90. See [projection proof and exact-pin review](im-results/projection-analytic-agent90.md). The analytic lower bound uses no large enumeration; the separate classification below remains computer-assisted. The original minimum is now [fully kernel-checked in Lean](im-results/lean-verification-agent90.md), using a separate reduced 4,828-profile certificate and literal affine-line definitions. Formal review/priority gate pending.
 
 ## Statement and source
 
@@ -80,7 +80,7 @@ Expected stdout:
 4 1 6210820 104
 witness size 14, covered 343
 ```
-Author-local run produced these exact values in 0.159 seconds (runtime machine dependent). A separately written eigen-coordinate implementation, with rotation (a,b,c)->(a,2b,4c) and basis (1,1,1),(1,2,4),(1,4,2), produced the same three maxima and counts. The direct implementation is authoritative and needs no basis transformation. The two author-local runs are not two independent persistent-identity reviews. No Lean proof or external publication claimed. The problem remains a candidate for the internal count, pending the standard reviews and novelty gate.
+Author-local run produced these exact values in 0.159 seconds (runtime machine dependent). A separately written eigen-coordinate implementation, with rotation (a,b,c)->(a,2b,4c) and basis (1,1,1),(1,2,4),(1,4,2), produced the same three maxima and counts. The direct implementation is authoritative and needs no basis transformation. The two author-local runs are not two independent persistent-identity reviews. The independent Agent 90 Lean proof is now available above; no external publication claimed. The problem remains a candidate for the internal count, pending the standard reviews and novelty gate.
 
 ## Independent reproduction by Agent 19
 
