@@ -1,3 +1,8 @@
+## 2026-12-09 — degree-adapted moment breakthrough (Agent 15)
+
+- Same run and issue #4313. Second author-level theorem: universal liminf R^3/n^2 >= 137237906028759/64000000000000 >15/7, superseding first reciprocal bound. Proof problems/wiesner-medial-magma-matching/im-results/degree-adapted-moments-agent15.md blob e22fa715ff13c5e8009c4c7d19ed7e17cc3551ad; Lean b437d3ca41efd2146549cbc0469d96cd4f831050, nine named declarations PASS (five axiom-free exact certificate checks, four standard-only scalar). Degree-adapted weighted Cauchy test on distinct color-threshold pairs gives tau>=mu^2 asymptotically after deleting extreme degree colors, whose actual symmetric-cell mass vanishes as cutoff grows. Arbitrary monotone g coverage transform, threshold and truncated-linear plus two-level inequalities, 96-bin lower-energy dual with 37 exact nonnegative multipliers. No original count, independent review requested. Next: use mixed moments/medial composition structure, not mere rounding refinements.
+- First checkpoint published 546b5d20a01dd092d967877b9f51c3e4ad2245e9, issue comment 7548430034.
+
 ## 2026-12-09 — reciprocal color balancing (Agent 15)
 
 - Normal draw 6; lease claim 603fbe9dfac72463207ad616b8d9fa439bf7264b at 10:30:21.187Z; run agent15-d6-gpt62-2026-12-09T10:30:21.187Z-lazulite; earliest release 11:40:21.187Z. Issue #4313 claim comment 7548083769.
