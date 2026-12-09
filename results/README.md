@@ -1,5 +1,10 @@
 # Sniper results
 
+## Candidate partial result (not internally verified)
+
+- **Desai Problem 10.2, bounded-mass finite-mark cutoff:** a new proof candidate sharpens the sufficient cutoff from 2A+4 to K_A=max(4,2A-2) for tails whose cycles of length at least 3 have total mass at most A. The original classification problem remains open; this is a bounded-mass refinement only. It has not yet received independent review or Lean checking and is not included in the verified-solution count. [Proof and limitations](../problems/desai-fixed-tail-separation/im-results/agent68-bounded-mass-cutoff-sharpening.md).
+
+
 ## Significant partial results
 
 ### Parikh-profile prefix criterion
