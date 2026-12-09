@@ -26,3 +26,6 @@ Residue tests:
 - \(p^{(r-1)/3}\equiv1\pmod r\), but \(p^{(r-1)/9}\not\equiv1\pmod r\).
 
 The search used deterministic Miller–Rabin for the tested values (all below \(2^{64}\)); this file is computational evidence, not a kernel-checked primality certificate. The exact orders were computed by factoring each prime-minus-one and reducing the exponent.
+
+
+For the ascending convention, relabel the two non-\(p\) primes as \(q_{\rm asc}=45289<r_{\rm asc}=803013193\); the group construction then swaps field-characteristic and scalar roles.
