@@ -91,3 +91,7 @@ This rules out the proposed four-class reconstruction for this gadget and shows 
 ## Follow-up: all-odd-prime rank growth
 
 The \(C_3\) counterexample above is now strengthened by the separate [rank-growth theorem](k33-transfer-rank-growth-agent70.md): for every odd prime \(p\), the \(b=d=0\) principal submatrix of the same \(K_{3,3}-e\) transfer over \(C_p\) is invertible, giving full-transfer rank at least \(p-1\). This rules out a fixed-dimensional exact linear-state compression for this gadget uniformly in \(p\). It still does not rule out a finite family of different simple cubic gadgets or mixed products, and it does not establish a simple-cubic detector of order \(O(\log P_{\min})\).
+
+## Full physical-chain theorem (2026-12-09)
+
+The formerly open extension from the principal slice to the full operator has now been proved in [the full physical-chain obstruction](k33-chain-obstruction-agent70.md), blob `67670e58065e715dc142c747dbdf51754e40a2a7`: for L=M E over C_p and prime p|2^(2^k)+1, k>=2, deg m_L >=2^(k-1)>=log2(p-1)/2. The proof uses a twisted trace identity valid over fields of characteristic >=5, followed by a cyclic quotient of the splitting-field Galois group. Hence no uniformly bounded physical chain length of this one gadget can recover E. This does not rely on slice invariance. Mixed products and other gadgets remain open. Independent review/priority pending.

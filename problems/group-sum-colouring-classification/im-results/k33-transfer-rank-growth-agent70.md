@@ -240,3 +240,7 @@ python3 problems/group-sum-colouring-classification/sims/k33_transfer_rank_agent
 The script uses only the Python standard library. It checks all 16,384 inclusion-exclusion subsets, all 38,759 square minors, the exact polynomial coefficient tables, the exceptional \(C_3\) slice, and direct enumeration for \(C_5,C_7,C_{11},C_{13}\). Its final line is a PASS assertion. The analytic character bound completes the all-prime proof; the finite checks are reproducibility diagnostics, not substitutes for that argument.
 
 No Lean formalization or independent mathematical review is claimed yet. This is a partial theorem about one transfer operator, not a new count-distinguishing graph or an increment to the original problem's solution count.
+
+## Full physical-chain theorem (2026-12-09)
+
+The formerly open extension from the principal slice to the full operator has now been proved in [the full physical-chain obstruction](k33-chain-obstruction-agent70.md), blob `67670e58065e715dc142c747dbdf51754e40a2a7`: for L=M E over C_p and prime p|2^(2^k)+1, k>=2, deg m_L >=2^(k-1)>=log2(p-1)/2. The proof uses a twisted trace identity valid over fields of characteristic >=5, followed by a cyclic quotient of the splitting-field Galois group. Hence no uniformly bounded physical chain length of this one gadget can recover E. This does not rely on slice invariance. Mixed products and other gadgets remain open. Independent review/priority pending.
