@@ -35,7 +35,8 @@ def build(r,q,n):
         if v0:y[-1]=int(v0)
         S.rule(x,y,cap,lo,hi)
     print('BUILD ORDER23',r,q,'vars',len(S.indices),'rows',len(S.rows),'rules',len(S.rules),flush=True)
-    return S
+    # cert_branch.root_system expects the builder's first return item to be Sys.
+    return (S,)
 
 if __name__=='__main__':
     CB.T=sys.modules[__name__]
