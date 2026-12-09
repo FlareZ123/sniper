@@ -1,8 +1,8 @@
-# Shell-affine ellipsoid exclusion through q=2016 (Agent 14)
+# Shell-affine ellipsoid exclusion through q=1992 (Agent 14)
 
 Author-level partial theorem, 2026-12-09; #4169. For every all-order Mahonian member of the full narrow 34-dimensional simultaneous MAK correction class, in the coordinates and notation of [A7](mak-macro-bound-agent7.md) and [the preceding A14 gate](mak-macro-integer-gate-agent14.md), the macro norm satisfies
 
-**q = 1440 lim E[H_n²]/n² <= 1992.**
+**q = 1440 lim E[H_n²]/n² <= 1968.**
 
 This improves the previous 2040 cap. It does not classify the residual shells or answer unrestricted Q32/Q33. No new original count.
 
@@ -16,7 +16,7 @@ This is an additional slice constraint, not merely the test q>=q_min. The earlie
 
     (x+h)^T P(x+h)/D = C-q.
 
-Write V=D P^-1, mu=-h. For an active lower/upper slope pair R x+s=0, first impose r_0 x=q with r_0=-2b^T. Let k=r_0 V r_0^T, w_0=q-r_0 mu. After this slice the remaining squared radius is rho=C-q-w_0²/k, the center is mu+V r_0^T w_0/k, and the covariance is V_0=V-Vr_0^Tr_0V/k. In the two active slope rows put u=s+R(mu+V r_0^T w_0/k), K=R V_0 R^T. Positive-definite quadratic minimization proves the pair impossible if u^T K^-1 u>rho. The generator verifies k>0 and positive definiteness of all 2916 two-by-two K matrices exactly, enumerates every pair, and retains equality at the boundary. The 108 slope rows, one zero in each group of 54, and their necessity are from A7. The retained pair counts at q=2040 and 2016 are 153 and 301, respectively.
+Write V=D P^-1, mu=-h. For an active lower/upper slope pair R x+s=0, first impose r_0 x=q with r_0=-2b^T. Let k=r_0 V r_0^T, w_0=q-r_0 mu. After this slice the remaining squared radius is rho=C-q-w_0²/k, the center is mu+V r_0^T w_0/k, and the covariance is V_0=V-Vr_0^Tr_0V/k. In the two active slope rows put u=s+R(mu+V r_0^T w_0/k), K=R V_0 R^T. Positive-definite quadratic minimization proves the pair impossible if u^T K^-1 u>rho. The generator verifies k>0 and positive definiteness of all 2916 two-by-two K matrices exactly, enumerates every pair, and retains equality at the boundary. The 108 slope rows, one zero in each group of 54, and their necessity are from A7. The retained pair counts at q=2040, 2016 and 1992 are 153, 301 and 486, respectively.
 
 ## 2. Rational branch-and-bound
 
@@ -41,7 +41,7 @@ All floating-point values merely propose checks, their order, and branch rows. T
 From sims on a 64-bit Linux platform with Python 3, NumPy, SymPy, a C++17 compiler and GMP development headers:
 
     g++ -O3 -std=c++17 mak_affine_gate14.cpp -lgmpxx -lgmp -o mak_affine_gate14
-    python mak_affine_input14.py 2040 2016 6 > gate.in
+    python mak_affine_input14.py 2040 1992 6 > gate.in
     ./mak_affine_gate14 < gate.in
 
 Do not use Python -O or C++ -DNDEBUG: assertions form part of the proof. [Generator](../sims/mak_affine_input14.py), exact blob 210d0eb1e3c68f90f6e98a0e0a4b01d68347037a; [GMP checker](../sims/mak_affine_gate14.cpp), exact blob 4569e7388e59b90878d7a5653efd4ebb6cc22c93. Local source blob hashes match these. The generator reuses the A7 macro moment source 6537cd08ae4d638254bc75d6d3da6d5140ff7cc4 and A14 moment engine 9a65e2bdf166f7cc8c29e431b6613e50d46c0a58; local dependencies were faithfully transcribed, not byte-identical checkout copies. The added sentinel assertions passed and do not change the generated inputs.
@@ -52,5 +52,6 @@ Completed local exact output (counts may vary with floating heuristic order):
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2040 | 153 | 17515 | 158165 | 1931 | 1909 | 215 | 1497 | 0 |
 | 2016 | 301 | 80156 | 776783 | 8377 | 9068 | 1308 | 9549 | 0 |
+| 1992 | 486 | 321142 | 3392950 | 31133 | 40267 | 5482 | 48631 | 0 |
 
-Together with q<=2040 and q in 24 Z, these two exclusions imply q<=1992. All known 158 explicit laws and completed q<=216 classification remain unchanged. The proof is author-level, with independent review and external priority not yet established. The exact branch computation and matrix/occurrence bridges are not an end-to-end Lean theorem.
+Together with q<=2040 and q in 24 Z, these three exclusions imply q<=1968. All known 158 explicit laws and completed q<=216 classification remain unchanged. The proof is author-level, with independent review and external priority not yet established. The exact branch computation and matrix/occurrence bridges are not an end-to-end Lean theorem.
