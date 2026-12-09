@@ -47,7 +47,10 @@ theorem support_pair_bound
         · have hs1 : s = 1 := by omega
           have haodd := hodd1 hr1
           have hbodd := hodd2 hs1
+          have hne : a ≠ b := hdistinct hr1 hs1
           have hab : a+b <= 2*A-2 := by omega
           omega
 
 end Agent68
+
+#print axioms Agent68.support_pair_bound
