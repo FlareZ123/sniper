@@ -41,6 +41,16 @@ The selected-point projection argument at N=204 excludes at most
  
 kernel directions. In dimension four there are 5220 directions, at least2455 allowed, and total unordered collisions binom(204,2)=20706<9*2455. Thus a selected-point descent can attain J<=16. In higher dimensions injective descent is possible by the same count. To transfer a mass204 exclusion to all dimensions by the decomposition method, one must also extend the mass187 full-line decomposition from J<=12 to J<=16 (or prove stronger descent). The new lemma helps but does not by itself resolve that larger budget. In particular for mass187 with J<=16, plane blocking would give e<=16 and (*) only excludes a high line for e<=13. Independent review of the mass187/170 proof remains prerequisite to treating lower204 as established beyond author level.
 
+
+### Exact slack identity for J<=16 at mass187
+
+Do not discard the two nonnegative slack terms: pointwise t(t-1)=b(b+1)-ab-a*t exactly, and sum a*b=sum d_P(r_W+q d_P). Hence the actual equality is
+
+    S + sum_P d_P(r_W-1) + sum_v a_v t_v
+      = (2k-q-1)d - (q+1-k)(q-k) + J.
+
+For q17,k11,J<=16, plane blocking gives e<=16 and any high line forces e>=14 by (*). At e=14,15,16 respectively, the right side is at most 2,6,10. Thus even the remaining high-line cases have a very small combined collision, residual-plane-residue and support-defect budget. At e14,J16 at most one double rich plane, and almost all positive extra plane mass lies in residue-one classes or has t_v zero on the radial support. This is a more precise starting point for the mass187 J16 extension; no claim that these cases have been eliminated.
+
 ## Research priority
 
 The exact F17 minimum is now 204,221,238 or255 at author level. Seek an explicit 204/221/238 construction or an exclusion at mass204, beginning in AG3. A packing search must not assume distinct directions or bounded regular-spread surgery. For abstract C-set work the missing-plane residue census, high-line defect obstruction above, and weighted dual Frobenius-gap route provide separate tractable obligations. No new count.
