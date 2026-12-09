@@ -1,43 +1,41 @@
 # Trace-rank criterion for product-span surjectivity
 
-## Statement
+## Exact trace-rank/codimension duality
 
-Let $K/F$ be a finite separable field extension, let $A,B\le K$ be finite-dimensional $F$-subspaces, and let $H\le A$ have codimension $t$. For each $h\in K$, define
+Let $K/F$ be a finite separable field extension, and let $A,B\le K$ be finite-dimensional $F$-subspaces. For $h\in K$, define
 $$
 \beta_h:A\times B\to F,\qquad
 \beta_h(a,b)=\operatorname{Tr}_{K/F}(hab).
 $$
-If
-$$
-\operatorname{rank}_F(\beta_h)>t
-\qquad\text{for every }h\in K^\times,
-$$
-then the $F$-linear span of $HB=\{ab:a\in H,b\in B\}$ is all of $K$. Equivalently, the multiplication map
-$$
-H\otimes_F B\longrightarrow K,\qquad a\otimes b\longmapsto ab
-$$
-is surjective.
+For $H\le A$, write $\langle HB\rangle_F$ for the $F$-linear span of all products $ab$ with $a\in H$ and $b\in B$.
 
-The hyperplane case is $t=1$: it is enough that every nonzero trace form have rank at least two.
+For every integer $t$ with $0\le t\le\dim_F A$, the following are equivalent:
+
+1. There exists a subspace $H\le A$ of codimension exactly $t$ such that $\langle HB\rangle_F\ne K$.
+2. There exists $h\in K^\times$ such that $\operatorname{rank}_F(\beta_h)\le t$.
+
+Consequently, **every** codimension-$t$ subspace $H\le A$ satisfies $\langle HB\rangle_F=K$ if and only if every nonzero $h\in K$ has $\operatorname{rank}_F(\beta_h)>t$.
+
+The hyperplane case is $t=1$: all hyperplanes have full product span exactly when every nonzero trace form has rank at least two.
 
 ## Proof
 
-Suppose the product span $W=\langle HB\rangle_F$ is a proper subspace of $K$. Since the trace pairing on a finite separable extension is nondegenerate, there is some $h\in K^\times$ such that
+Suppose first that $H$ has codimension $t$ and $W=\langle HB\rangle_F$ is proper. Nondegeneracy of the trace pairing on the finite separable extension gives $h\in K^\times$ with
 $$
 \operatorname{Tr}_{K/F}(hw)=0\qquad(w\in W).
 $$
-In particular, for every $a\in H$ and $b\in B$,
-$$
-\beta_h(a,b)=\operatorname{Tr}_{K/F}(hab)=0.
-$$
-Thus $H$ is contained in the left radical
+Thus $\beta_h(a,b)=0$ for every $a\in H,b\in B$, so $H$ is contained in the left radical
 $$
 \operatorname{rad}_L(\beta_h)
 =\{a\in A:\beta_h(a,b)=0\text{ for every }b\in B\}.
 $$
-The linear map $A\to B^*$ associated with $\beta_h$ therefore has kernel of dimension at least $\dim H=\dim A-t$. Its rank is consequently at most $t$, contradicting the assumed strict lower bound.
+The associated linear map $A\to B^*$ has kernel of dimension at least $\dim A-t$, hence rank at most $t$.
 
-This proves surjectivity.
+Conversely, suppose $h\in K^\times$ has $\operatorname{rank}(\beta_h)\le t$. Its left radical has dimension at least $\dim A-t$. Choose a subspace $H$ of that radical with dimension exactly $\dim A-t$. Then $H$ has codimension $t$ and
+$$
+\operatorname{Tr}_{K/F}(hab)=0\qquad(a\in H,b\in B).
+$$
+Hence $\langle HB\rangle_F$ lies in the proper trace hyperplane $\ker(x\mapsto\operatorname{Tr}_{K/F}(hx))$, so it is not all of $K$. This proves the equivalence.
 
 ## Hypothesis caveat
 
