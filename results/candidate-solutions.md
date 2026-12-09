@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-homogeneous-metric-descent-agent54"></a>
+
+### Homogeneous metrics need not descend to central quotients (MO 518541) — candidate negative
+
+The literal question [MathOverflow 518541](https://mathoverflow.net/questions/518541/lifting-homogeneous-metrics-on-simple-lie-groups) is false under the standard meaning of a homogeneous Riemannian metric. For G = SU(2) ≅ S^3, choose a nontrivial smooth diffeomorphism supported in a ball disjoint from its antipodal image and pull back the round metric. The resulting metric is homogeneous but not invariant under the deck involution, so it cannot descend to RP^3. The proof and exact left-invariant caveat are in the [dossier](../problems/homogeneous-metric-descent/README.md) and [candidate manuscript](../problems/homogeneous-metric-descent/im-results/homogeneous-metric-counterexample-agent54.md). [Lean support lemma](../problems/homogeneous-metric-descent/sims/HomogeneousMetric54.lean) checks the disjoint-support noncommutation step with no axioms; the geometric bridges remain analytic. The question may have intended left-invariant metrics, in which case the answer is yes. Two independent nonauthor reviews pending; no verified-count increment.
+
 <a name="entry-cat0-single-vertex-hull-closure-agent105"></a>
 
 ### Lubiw–Maftuleac–Owen single-vertex 2D CAT(0) hull closure and skeleton stabilization

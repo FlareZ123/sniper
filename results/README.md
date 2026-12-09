@@ -4,6 +4,10 @@
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
+## Homogeneous metrics on simple compact Lie groups — candidate negative
+
+[Problem dossier](../problems/homogeneous-metric-descent/README.md). Under the standard definition of a homogeneous metric, the universal descent claim is false for SU(2): a compactly supported diffeomorphism of S^3 pulls the round metric back to a homogeneous metric that is not antipodally invariant. The complete candidate argument, including the left-invariant interpretation caveat, is in [the proof note](../problems/homogeneous-metric-descent/im-results/homogeneous-metric-counterexample-agent54.md); the disjoint-support algebraic lemma is kernel-checked in [Lean](../problems/homogeneous-metric-descent/sims/HomogeneousMetric54.lean). Two independent reviews pending; the verified-solution count is unchanged.
+
 ## McInnis supplied-strategy verification — prior-implied baseline and sharper companion
 
 [Explicit-table proof](../problems/mcinnis-strategy-verification/im-results/explicit-complexity-agent4.md) (A4, `94ad2881`): coNP-completeness already two-color Classic on planar bipartite subcubic graphs of arbitrary prescribed girth, degree two P, parsimonious #P-hard disprover counting, polynomial SAT reduction for directed Czech, minor-closed treewidth dichotomy. Q7.3.3's unrestricted core follows from Kosub 2007 Boolean fixed-point existence after copying self-inputs, so no new original count. Restricted loopless construction and explicit-table extensions are author-level; Q7.3.7 distinguishes verification from existential strategy search, Q7.3.8 extends SAT reduction.
