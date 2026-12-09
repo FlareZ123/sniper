@@ -122,6 +122,47 @@ Use the same explicitly defined length-three group \(H=W\rtimes(V\rtimes C_p)\) 
 \]
 hence a unit modulo \(m_0\). If all steps above withstand independent review, this would extend the construction from all even moduli to every \(m_0>1\).
 
+## Ascending-order variant if the source assumes \(p<q<r\)
+
+The construction above naturally chooses \(r\) before \(q\), so its labels can satisfy \(p<r<q\). If the original statement insists on \(p<q<r\), interchange the two non-\(p\) roles and use the following order of construction.
+
+1. Choose \(q\) first. Use \(E_p=\mathbb Q(\zeta_{\ell^2},p^{1/\ell^2})\) and \(C_0=\mathbb Q(\zeta_p,\zeta_D)\), prescribing \(t_p^\ell\) on \(E_p\), identity on \(\mathbb Q(\zeta_p)\), and \(\rho_a\) on \(\mathbb Q(\zeta_D)\). The intersection is \(\mathbb Q(\zeta_{\ell^2})\), so Chebotarev gives \(q\equiv1\pmod p\), \(q\equiv a\pmod D\), with \(p\) an \(\ell\)-th but not an \(\ell^2\)-th power modulo \(q\). Choose \(q>p\).
+
+2. For the larger prime \(r\), use
+\[
+A_p=\mathbb Q(\zeta_M,p^{1/M}),\qquad
+B_q=\mathbb Q(\zeta_{\ell^2},q^{1/\ell^2}).
+\]
+Their intersection is \(\mathbb Q(\zeta_{\ell^2})\): \(B_q\) is totally ramified at \(q\), while \(A_p\) is unramified there. The same paired-unit calculation gives
+\[
+(A_pB_q)^{ab}=\mathbb Q(\zeta_M,\sqrt p).
+\]
+In \(C_1=\mathbb Q(\zeta_p,\zeta_q,\zeta_D)\), prescribe an element of order \(\ell\) on \(\mathbb Q(\zeta_p)\), one of order \(p\) on \(\mathbb Q(\zeta_q)\), and \(\rho_a\) on \(\mathbb Q(\zeta_D)\). Pair these with identity on \(A_p\) and \(t_q^\ell\) on \(B_q\). They agree on the abelian intersection because the order-\(\ell\) automorphism fixes \(\sqrt p\), and \(\rho_a\) fixes \(\zeta_M\). Chebotarev gives \(r>q\) such that
+\[
+\operatorname{ord}_p(r)=\ell,\quad
+\operatorname{ord}_q(r)=p,\quad
+p\text{ is an }M\text{-th power mod }r,\quad
+q\text{ is an }\ell\text{-th but not }\ell^2\text{-th power mod }r,
+\]
+with \(r\equiv1\pmod M\) and \(v_\ell(r-1)=k\).
+
+The resulting six-order pattern is
+\[
+\operatorname{ord}_p(q)=1,\quad \operatorname{ord}_p(r)=\ell,\quad
+\operatorname{ord}_q(r)=p,
+\]
+\[
+\ell\nmid\operatorname{ord}_r(p),\quad
+v_\ell(\operatorname{ord}_q(p))=v_\ell(\operatorname{ord}_r(q))=k-1.
+\]
+Thus all six tree weights are divisible by \(\ell\), while \(w_4=\operatorname{ord}_p(q)\operatorname{ord}_p(r)=\ell\).
+
+For the length-three group, use the same construction with **field-characteristic prime \(r\)** and **scalar prime \(q\)**, so \(f=\operatorname{ord}_q(r)=p\). Its coefficient is
+\[
+q\,r^{(p-1)p}\bigl(2L_{p^2}(r)-L_p(r)\bigr)\equiv1\pmod M.
+\]
+This is just a role swap in the group construction; the squarefree coefficient and the six tree weights are indexed by the unordered prime set. This ordered variant avoids any dependence on whether the source notation requires the primes to be increasing.
+
 ## Critical review points
 
 1. Verify the two Kummer intersections and the fiber-product commutator calculation for \(K=A_pB_r\), especially the paired unit \(b\equiv2\pmod{\ell^2}\), \(b\equiv1\pmod s\).
