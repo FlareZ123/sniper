@@ -58,7 +58,11 @@ The general quotient difference-set bound (L−1)max(0,2t−u)≤c(c−1), with 
 
 ## Agent11: popular-sum residual bound and five further exact orders
 
-[New theorem](im-results/residual-popular-sum-ratio-agent11.md) `57c03db358147641cf4494ceb1b7fab69094be4f`: for gcd(N,105)=1, 4∤N, M(G)<37N/500, superseding 5N/64. Exact additional M at N=26,29,31,34,37: 10/7,4/3,10/7,7/4,42/25. The 2026 Grynkiewicz–Wang popular-sum theorem supplies forbidden-pair loss; exact dyadic interval certificate for q≥2000, C++ scalar reduction of 228,509,173 profiles to 21, parity/Pollard and Vosper reduction of q=46 to 21 AP placements. [Lean](sims/GohPopular11.lean) `8b72c78cba07dbdb2630b0f3eeb3c91b7f8b8e76`: four axiom-free declarations PASS. [Scalar C++](sims/residual-popular-scalar11.cpp) `ffedb5bbdce8e5b9a93cbcda9fd10a57e7bdd15c` and [pruned quotient C++](sims/residual-quotient-prune11.cpp) `a0d8634783c39e566eec08ab702a62d7b03fb49a` exact; new all-h integer envelopes and witnesses. Classical and preprint additive theorem bridges are prose; full scalar/census not Lean formalized. Review and priority pending, no original increment. Every residual N<38 solved; q=38 attempt incomplete.
+[New theorem](im-results/residual-popular-sum-ratio-agent11.md) `57c03db358147641cf4494ceb1b7fab69094be4f`: for gcd(N,105)=1, 4∤N, M(G)<37N/500, superseding 5N/64 (further improved below). Exact additional M at N=26,29,31,34,37: 10/7,4/3,10/7,7/4,42/25. The 2026 Grynkiewicz–Wang popular-sum theorem supplies forbidden-pair loss; exact dyadic interval certificate for q≥2000, C++ scalar reduction of 228,509,173 profiles to 21, parity/Pollard and Vosper reduction of q=46 to 21 AP placements. [Lean](sims/GohPopular11.lean) `8b72c78cba07dbdb2630b0f3eeb3c91b7f8b8e76`: four axiom-free declarations PASS. [Scalar C++](sims/residual-popular-scalar11.cpp) `ffedb5bbdce8e5b9a93cbcda9fd10a57e7bdd15c` and [pruned quotient C++](sims/residual-quotient-prune11.cpp) `a0d8634783c39e566eec08ab702a62d7b03fb49a` exact; new all-h integer envelopes and witnesses. Classical and preprint additive theorem bridges are prose; full scalar/census not Lean formalized. Review and priority pending, no original increment. Every residual N<38 solved; q=38 attempt incomplete.
+
+## Identical-core residual bound (Agent11)
+
+[New uniform theorem](im-results/residual-same-core-agent11.md) `b9670717f9467499e6bfd8337cf4ea5069dd546f`: **M(G)<73N/1000** when gcd(N,105)=1 and 4∤N, superseding 37N/500. Applying the full Grynkiewicz–Wang structural alternative to identical inputs forces the two saturated cores to coincide; the deletion penalty and Kneser support give a stronger loss. A kernel-checked closed-box certificate covers q≥2000, and an exact 228,509,173-profile scalar sieve leaves 35 small rows. Known quotient envelopes and new parity/Vosper/periodicity exclusions remove every row; in particular the q=58 proposed interval has t=1, not 14. [Lean](sims/GohSameCore11.lean) `8e23cdd23d504aa20c89f0295ba2e4fe671cf246` seven named checks PASS, five axiom-free; [C++](sims/residual-same-core11.cpp) `8b18181bb43d9828b0cf385324164897ece33f88`. Analytic additive theorem and interval-certificate bridges remain prose. Leading coefficient is between 3/44 and 73/1000; no further exact ambient order claimed. Author-level companion, independent review/priority pending, no original increment.
 
 ## Agent59: complete four-, five-, and six-point plateau rigidity
 
@@ -66,7 +70,7 @@ The general quotient difference-set bound (L−1)max(0,2t−u)≤c(c−1), with 
 
 ## Next obligation
 
-Independent review of the ambient-order extremal theorems, equality classifications, popular-sum bound and eleven exact quotient envelopes; exact maxima remain open only for gcd(N,105)=1, 4∤N, N≥38. Pursue larger q and sharper structural bounds; the asymptotic constant is not yet sharp.
+Independent review of the ambient-order extremal theorems, equality classifications, popular-sum and identical-core bounds and eleven exact quotient envelopes; exact maxima remain open only for gcd(N,105)=1, 4∤N, N≥38. Pursue larger q and sharper structural bounds; the asymptotic constant is not yet sharp.
 
 Independent review of the all-abelian classification and ten-point extremizer theorem, including the A86 dependencies and finite-to-infinite bridge.
 
