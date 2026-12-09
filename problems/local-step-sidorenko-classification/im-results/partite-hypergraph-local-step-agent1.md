@@ -309,3 +309,28 @@ Local minimality and evenness imply that \(R_{\Phi,j}\) is convex for every part
 holds globally for every kernel and every tuple of finite partitions.
 
 No sign restriction on the coefficients \(c_\ell\) is needed. This is a local-to-global theorem for finite signed linear combinations of partite homomorphism densities; it does not assert a componentwise weak-norming classification for such combinations.
+
+
+## 8. Exact rooted-convexity criterion and rational local obstructions
+
+Combining Lemma 2 with the finite interpolation in Section 3 gives an exact criterion:
+
+**Theorem 4.** The following are equivalent for a fixed finite partite \(r\)-uniform hypergraph \(H\):
+
+- \(H\) has the global step-Sidorenko property;
+- for every finite type template \(A,\mu\) and every part \(j\), the polynomial \(g\mapsto R_j(A,\mu;g)\) is convex on its entire profile cube;
+- \(H\) has the local step-Sidorenko property in any one of \(L^1,\square,L^\infty\).
+
+The forward implication follows because global step-Sidorenko implies each local property, and Lemma 2 turns local minimality into rooted convexity. The reverse implication is exactly the mass-interpolation argument of Section 3.
+
+There is also a finite rational obstruction when the criterion fails. If \(H\) is not global step-Sidorenko, some rooted polynomial is nonconvex. Since it is a polynomial on a finite-dimensional cube, there are an interior profile \(g\) and a direction \(h\) with
+\[
+D^2R_j(A,\mu;g)[h,h]<0.
+\]
+The strict inequality persists under sufficiently small perturbations of the finite data. Approximate \(A,\mu,g,h\) by rational data, keeping the weights positive and summing to one. Then choose a sufficiently small rational rare-cell mass \(\delta>0\). The expansion in Lemma 2 gives \(F_\delta''(0)<0\). Since \(F_\delta\) is even, a sufficiently small nonzero rational \(s\) satisfies
+\[
+t_H(W_{\delta,s})<t_H(U_\delta).
+\]
+All cell measures and block values can be rational, and \(W_{\delta,s}\) can be made arbitrarily close to \(U_\delta=(W_{\delta,s})_{\mathcal P}\) in \(L^\infty\), hence also in \(L^1\) and cut norm. Thus failure of the criterion has a finite rational, step-preserving local witness; no uniform local-radius assumption can conceal it.
+
+The same criterion holds for the finite signed combinations in Section 7 after replacing \(R_j\) by the combined rooted polynomial \(R_{\Phi,j}\).
