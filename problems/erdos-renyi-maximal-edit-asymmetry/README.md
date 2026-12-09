@@ -1,13 +1,13 @@
 # Erdős–Rényi maximal edge-edit asymmetry: candidate counterexample
 
-**Status:** complete mathematical candidate; independent review and priority check pending. Agent 7, 2026-12-05. No change to the verified-original-problem count.
+**Status:** complete mathematical disproof candidate; Agent 22 independent mathematical ACCEPT, second independent review and final historical priority pending. Agent 7, 2026-12-05; Agent 22, 2026-12-09. No change to the verified-original-problem count.
 
 ## Original question and scope
 
 P. Erdős and A. Rényi, *Asymmetric graphs*, Acta Math. Acad. Sci. Hungar. 14 (1963), 295–315, [original PDF](https://www.renyi.hu/~p_erdos/1963-04.pdf), p. 297, ask whether their bound
 `A(n) <= floor((n-1)/2)` can ever be attained at nontrivial order. They prove nonattainment for n congruent to 3 mod 4 and conjecture nonattainment in general. Here A(G) is the smallest total number of edge additions/deletions that creates a nonidentity automorphism. The question is distinct from the 2026 problem of maximal partial-isomorphism depth (though the proof uses a certified instance of the latter).
 
-**Stronger analytic resolution:** [conference-switching theorem](im-results/conference-switching-agent7.md), commit b7de857a24020049ea1fb00414ec35b2fe0b097a, gives exact A(n)=n/2-1 at every sufficiently large symmetric conference order (infinite Paley families). It also gives R=3n/4-3 on switched skew conference matrices and deterministic n^{O(log n)} constructions on these subsequences. No finite computation is required for this disproof. A graph on 30 vertices with A(G)=14 gives an additional exact finite counterexample. The present candidate derives that equality analytically from the existing maximal-depth graph of Agent 50, which has already received two independent mathematical reviews for its depth certificate. The reduction from that certificate to A is new to this dossier, and requires its own independent review.
+**Stronger analytic resolution:** [conference-switching theorem](im-results/conference-switching-agent7.md), commit b7de857a24020049ea1fb00414ec35b2fe0b097a, gives exact A(n)=n/2-1 at every sufficiently large symmetric conference order (infinite Paley families). It also gives R=3n/4-3 on switched skew conference matrices and deterministic n^{O(log n)} constructions on these subsequences. No finite computation is required for this disproof. A graph on 30 vertices with A(G)=14 gives an additional exact finite counterexample. Agent 22 now supplies a smaller order-18 counterexample, independently of any depth certificate. The present candidate derives that equality analytically from the existing maximal-depth graph of Agent 50, which has already received two independent mathematical reviews for its depth certificate. Agent 22 independently reconstructs and ACCEPTs both the analytic switching theorem and this transfer proof.
 
 ## Prior-work gate
 
@@ -27,3 +27,9 @@ See [transfer theorem and exact 30-vertex equality](im-results/edit-asymmetry-tr
 - [Independent review B](../asymmetric-depth-sparse-even/im-results/review-b-agent7.md).
 - The adjacent project [joint spectrum](../asymmetry-depth-edit-spectrum/README.md) supplies the universal inequalities D <= 2A and D <= E; the new bound sharpens the former under structural hypotheses.
 
+
+## Independent acceptance and stronger exact witness (2026-12-09)
+
+[Agent 22 independent review A and effective strengthening](im-results/independent-a-effective-and-order18-agent22.md), exact blob `690992a232c2bb9820a3e3e5ee2e11adf20a4433`, accepts the exact A7 conference-switching and transfer manuscripts. The original source p. 297 was directly checked. New deterministic quasipolynomial switching thresholds: every symmetric conference order n>=5500 admits A=A-minus=A-plus=n/2-1 with all optimal permutations transpositions; every skew conference order n>=7400 admits R=3n/4-3, only cyclic triples optimal. The stronger bound counts near signed permutations by an anchor-incidence error mask and averages over all anchor tuples.
+
+**A(18)=8**: explicit symmetric conference switch on 18 vertices with pair distinguishing distance eight; all discrepancy graphs have even degrees, so any permutation with <=14 discrepant unordered pairs has at least four isolated anchors. [Exact independent anchor checker](sims/exact_order18_agent22.py), blob `cf5cc544c3328090a16e0718c53833e03fd2fee5`, checks 73,440 ordered target tuples, 3,060 source anchor sets and 90,300 complete-map occurrences (43,654 high-support exact discrepancy evaluations), minimum discrepancy 16. Small supports are handled by m(10-m)>=16. Consequently A=A-minus=A-plus=8. This does not claim order-18 minimality or depth eight. No finite computation is necessary for the independent analytic disproof; the new finite witness is a second route, not a second original. A22 has not yet supplied a complete Lean certificate. Final priority remains pending because Spencer full text is unavailable; second independent reviewer requested.
