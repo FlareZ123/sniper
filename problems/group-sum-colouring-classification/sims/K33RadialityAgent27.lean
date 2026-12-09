@@ -95,7 +95,19 @@ theorem states_length : states.length = 6 := by decide
 theorem edge_then_transfer : edgeThenTransfer (z1, z0) (z1, z1) = 0 := by decide
 theorem transfer_then_edge : transferThenEdge (z1, z0) (z1, z1) = 1 := by decide
 
+def transferMatrix : List (List Nat) :=
+  states.map (fun s => states.map (fun t => stateTransfer s t))
+
+theorem transfer_matrix_exact : transferMatrix =
+  [[0, 2, 1, 2, 2, 2],
+   [2, 0, 0, 2, 0, 8],
+   [1, 0, 0, 2, 2, 0],
+   [2, 2, 2, 0, 1, 2],
+   [2, 0, 2, 1, 0, 0],
+   [2, 8, 0, 2, 0, 0]] := by decide
+
 #print axioms transfer_zero
 #print axioms transfer_two
 #print axioms edge_then_transfer
 #print axioms transfer_then_edge
+#print axioms transfer_matrix_exact
