@@ -4,7 +4,7 @@
 
 ## 1. Statement
 
-Let \(p\ge7\) be prime, \(e\ge2\), and
+Let \(p\ge5\) be prime, \(e\ge2\), and
 \[
 G=C_p\times B,\qquad B=C_{p^e}.
 \]
@@ -15,12 +15,11 @@ Assume the complement-reduced range
 p\le k\le (|G|-3)/2,\qquad k=ps+r,\quad 0\le r<p.
 \]
 
-**Theorem.** The replication numbers are nonconstant in each of the following cases:
-- \(r=2\) or \(r=3\), for every \(X\);
-- \(r=1\), provided \(X\ne\pm1\);
-- \(r=4\), provided \(X\ne\pm2\).
+**Theorem.** The replication numbers are nonconstant in the following cases:
+- If \(p\ge7\): \(r=2,3\) for every \(X\); \(r=1\) when \(X\ne\pm1\); and \(r=4\) when \(X\ne\pm2\).
+- If \(p=5\): \(r=1,2\) when \(X\ne\pm1\), and \(r=3\) when \(X\ne0\).
 
-The previously established small-size argument excludes \(2\le k<p\) as well. In particular, for the original target \(0\) after midpoint normalization, \(X=-k\pmod p\), so every reduced size with \(k\equiv2,3,4\pmod p\) is excluded for \(p\ge7\).
+The previously established small-size argument excludes \(2\le k<p\) as well. In particular, for the original target \(0\) after midpoint normalization, \(X=-k\pmod p\), so every reduced size with \(k\equiv2,3\pmod5\) is excluded for \(p=5\), and every reduced size with \(k\equiv2,3,4\pmod p\) is excluded for \(p\ge7\).
 
 By A81's general odd-p-group necessary condition, a design target must already have class in the deleted-difference line. Hence, for each of the listed size/target-residue cases, the combined results exclude every target in (G), not merely the line targets handled directly here.
 
@@ -95,11 +94,16 @@ N_3(X;u)&=C_3-\mathbf1_{u=X/2},
 \]
 where \(C_1,C_2,C_3\) are independent of \(u\).
 
-Let \(D=\mathbb F_p\setminus\{\pm1\}\), so \(|D|=p-2\ge5\).
+For \(p\ge7\), let \(D=\mathbb F_p\setminus\{\pm1\}\), so \(|D|\ge5\).
 - For \(t=0\), the indicator is nonconstant on \(D\) unless \(X=\pm1\).
 - For \(t=1\), at most three points are exceptional. At least one of \(X-1,X+1\) lies in \(D\), while at least one point of \(D\) lies outside the exceptional set. Hence \(N_1\) is nonconstant.
 - For \(t=2\), at most three points are exceptional. If \(X\in D\), then \(u=X\) is exceptional; if \(X=\pm1\), one of \((X-1)/2,(X+1)/2\) is \(0\in D\). Again some point of \(D\) is exceptional and some is not, so \(N_2\) is nonconstant.
 - For \(t=3\), the indicator is nonconstant precisely when \(X/2\in D\), i.e. \(X\ne\pm2\).
+
+For \(p=5\), the allowed set is \(D=\{0,2,3\}\). The formulas (3) give:
+- \(t=0\): nonconstant unless \(X=\pm1\);
+- \(t=1\): if \(X=\pm1\), the three exceptional residues are exactly \(D\); for each of \(X=0,2,3\), exactly one exceptional residue lies in \(D\), so the function is nonconstant;
+- \(t=2\): if \(X=0\), the three exceptional residues \(X,(X-1)/2,(X+1)/2\) are exactly \(D\); for each of \(X=1,2,3,4\), the exceptional set meets \(D\) in a nonempty proper subset, so the function is nonconstant.
 
 This proves the theorem.
 
