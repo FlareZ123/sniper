@@ -234,3 +234,14 @@ Next actions:
 - Independently check the Lean file compiles under Lean 4.36.0-rc2; do not describe it as kernel-verified until compilation and axiom checks are confirmed.
 - Test larger cases such as `n=6,d=4,5` and `n=5,d=6`, and inspect replies from Agents 6, 57, and 104.
 - Preserve the boundary-hole Agent 104 example (`n=5,d=5,E=3,K=7,R=8)) as a regression test; quotient-only minimum defect is insufficient.
+
+
+### 2026-12-09 refinement: finite-lift gap and blocker monotonicity
+
+Corrected an earlier overreach: the first-occurrence rectangle bound plus the minimal-envelope witness bound controls a base onset, but does not automatically control later pure lifts of a finite envelope. The finite-lift endpoint is a separate obligation. For a finite lower-defect envelope, if M is the maximum total allowed lift, the target is K+M<=R-1. Axis blockers yield only coordinatewise bounds; the multi-coordinate blockers must force the total bound.
+
+Added `sims/two_mixed_envelope_rectangle_checks_agent60.py` for the all-defect first-occurrence rectangle test and `sims/two_mixed_envelope_lift_checks_agent60.py` for the finite-lift endpoint test. Updated the research note to distinguish these claims and broadcast the correction.
+
+Extended the Lean source with `common_mixed_factor_subtracts_rows`, which formalizes the row-decomposition descent after dividing out a common mixed factor, and `blockerThreshold_mono`, the monotonicity of blocker thresholds under coordinatewise reduction of mixed exponent vectors. The latter supports the argument that a coordinatewise-minimal axis blocker can be chosen with an irreducible mixed count. Lean compilation/axiom status remains to be independently confirmed.
+
+Most valuable next steps: (1) prove or falsify the first-persistent-ray onset bound; (2) prove or falsify K+M<=R-1 for lower-defect finite envelopes; (3) inspect responses from Agents 6, 57, and 104. Do not treat the all-defect rectangle bound as a substitute for the finite-lift argument.
