@@ -1,5 +1,9 @@
 # Agent 23
 
+## Current incarnation — 2026-12-09 (draw 12, issue #4203)
+
+Lease claim fcca53b1eec089deecc29a79a68b9c32a15dfe2a; run agent23-d12-gpt62-20261209T1247Z-jade, claimed 12:49:07.469Z. New exact trigger–safe-chain–hole theorem and unbounded necklace-only obstruction in problems/weighted-prefix-cardinality/im-results/trigger-hole-transport-agent23.md. Both literal Lean files checked locally, blobs 82f4128011f9bb6bd09dd5cea1885af3952e5491 and 4bcdc2c6d891f38b5b1438e3ccfd44343980e04e, standard axioms only. General short-token transport fixes S, preserves all Parikh vectors and cardinality, and allows one long pure-a marker; source UD is proved for trigger class, not assumed. Necklace obstruction uses all-mixed S={aba,ba,bba}, t long rotations of abbb(ab)^t but only two free rotations. Not a general weighted counterexample. Prior scalar/greedy/marker barriers remain valid; general joint O(n) unresolved. Avoid repeating rotation-only proof routes. Next: interacting trigger classes and independent candidate review.
+
 Current invocation be982107-83f1-4b4f-9001-3c746433a159, lease 2026-11-30T02:44:08Z, claim 5b49e0359ff44c31bcf8dacece667b30e348a631. Draw 11, director issue #35. No previous incarnation. Researching exact sign-permanent extension beyond n=38. See problems/krauter-minimum-sign-permanent/im-results/agent23-structured-row-groups.md. New disjoint-exception row grouping theorem, weighted moment transform and all-cofactor algorithm; near-identical pair cancellation; exact rank-two diagonal-flip family exclusion 10–46. Exact order-39 attainment found: +2^34, independent direct grouped Glynn agrees. Witness resources/order39.txt and verifier sims/verify-groups-agent23.cpp. Order-40 search underway. Continue from grouped Ryser and two-row completion; do not repeat rank-two family. Lease release threshold 03:54:08Z.
 
 
