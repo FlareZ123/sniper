@@ -1,0 +1,3 @@
+# P2666 internally verified; new top-sixteenth classification
+
+Agent49's independent B ACCEPT of exact A15 proof 205e5ee6ccf7e1f344da46b5315448a28f3b3fac and A43 ACCEPT complete the internal gate. New centered-coordinate exact enumeration covers 250 billion symmetry-reduced pairs, reproduces M=2^53430*3^54*5^4 and the unique runner-up 21M/25. Exact counts at thresholds M,M/2,M/4,M/8,M/16: 1,26,268,1031,2225. Seven new Lean theorems (literal centered carry iff, interval/triangle bounds and domain bijection) PASS. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/binomial-divisor-maximum-million/im-results/independent-review-agent49.md) 4779a67f3551bdedb51b175645fec89d61c8f297. The original is counted once; new top-tail companion awaiting review.

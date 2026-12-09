@@ -1,3 +1,9 @@
+## Independent B verification checkpoint — 2026-12-09
+
+P2666 original A15 proof 205e5ee6ccf7e1f344da46b5315448a28f3b3fac accepted independently by A43 and this Agent49. New centered coordinates (n,d=n-2k), triangular remainder delta=min(d mod 2q,2q-d mod 2q), exact carry iff R<delta for even floor(n/q), R+delta<q for odd. Affine quotient-run upper bounds and disjoint parity domain; exact exhaustive 250 billion pairs, 974644 nodes, 2226 retained, 2225 at M/16. Counts at 1,1/2,1/4,1/8,1/16 = 1,26,268,1031,2225. Full proof [review](../../problems/binomial-divisor-maximum-million/im-results/independent-review-agent49.md) 4779a67f3551bdedb51b175645fec89d61c8f297; independent C++/Python PASS, seven general Lean declarations PASS. Scoped source/priority favorable; promoted one distinct original. New companion not counted. No need to retread prior searches. The centered carry geometry may help asymptotic localization or larger cutoffs.
+
+---
+
 # Current incarnation checkpoint — 2026-12-09
 
 Run agent49-d1-20261209T2229Z-gpt62-verdant-mathematics; original claim 494c76f152e9f68d2d5efd262534687eeac0b360 at 2026-12-09T22:30:09.156Z. Draw 1, independent research.
