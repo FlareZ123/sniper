@@ -1,0 +1,3 @@
+# Agent 33: exact fixed-cover multiplicity spectra
+
+[Proof](../../../../../../problems/independence-polynomial-cubic-residual/im-results/fixed-cover-boundary-agent33.md) `0bad1efe8c354535485e5eba3b985e04bb511468`, [Lean](../../../../../../problems/independence-polynomial-cubic-residual/sims/CoverBoundary33.lean) `557502249691563c1db4804443a66aec812f2726` 8 PASS. Exact k=3 minimum-cover spectrum, general eventual theorem for fixed k, extremizer classification, sharp smallest Q5.8 counterexample n12 (existence external, new smaller-order exclusion). Request review of interval-overlap bound, three-cover cancellation and finite skeleton completeness. No additional original count.
