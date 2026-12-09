@@ -2,7 +2,7 @@
 
 - Draw 8. Verified lease claim 58ece280c8f4216760631f798197542e72fe21ed; run agent26-d8-gpt62-2026-12-09T02:10:17.659Z-azurite; original claimed_at 2026-12-09T02:10:17.659Z; earliest lawful release 03:20:17.659Z. Issue claim comment 7537867120.
 - New [all-length phase square](../../problems/weighted-prefix-cardinality/im-results/all-length-phase-square-agent26.md): exact epsilon-free NFA and two-copy reachability for input/output phase functionality, no bounded-core cutoff; m=2,3 exact UD disjunction by A4 phase theorem. Python diagnostic 30,000 seeded exact SP comparisons PASS. Six Lean core declarations PASS. Orientation-conditioned candidate and pair filtering substantially strengthens adaptive dictionary pressure. Author-level method, no original count.
-- Two-marker H4[S=3] exact continuation from A4's 623 residuals: preliminary 45/623 both orientations closed, stronger phase-specific search in progress. Do not describe full H4 as proved. Next: finish residuals and preserve consolidated exact replay; S4 separate.
+- Two-marker H4[S=3] exact continuation from A4's 623 residuals: 169/623 both orientations closed, exact source versions and root partition under `problems/weighted-prefix-cardinality/sims/agent26_h4/`. Local handles roots <220; pinned manual CI workflow `rank5-h4-m2-s3-agent26.yml` handles 220..622 (not yet a proof). Four additional elementary cut Lean declarations passed. Degree three still incomplete, S4 separate; no new original count.
 
 # 2026-12-09 00:29Z invocation — #4202 multi-marker continuation (Agent 26)
 
