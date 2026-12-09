@@ -31,3 +31,23 @@ Open tasks:
 4. Use exact integer coefficients (common powers-of-two denominators) in any exhaustive search; distinguish finite evidence from a theorem.
 
 The generic support-count proof currently gives \(K_A=\max(4,2A-2)\). This note is a route to improving it, not evidence that the cutoff is nonoptimal.
+
+
+## Explicit counterexample to the naive two-sign-change conjecture
+
+Take \(\rho=(3,5)\) and \(\sigma=(4,4)\), both of mass \(8\), with \(b=0\) and \(\epsilon=0\). Their normalized tail polynomials are
+\[
+T_{(3,5)}(y)=\frac{1+13y^2+35y^4+15y^6}{64},\qquad
+T_{(4,4)}(y)=\frac{y^2+2y^4+y^6}{4}.
+\]
+The corresponding Cauchy pole supports are \(\{1,3,5,7\}\) and \(\{3,5,7\}\). After aligning on \(\{1,3,5,7\}\), the signed residue vector is
+\[
+\frac1{64}(1,-3,3,-1),
+\]
+which has **three** sign changes. Thus the hoped-for universal bound of at most two sign changes is false.
+
+This is not a four-mark collision: the associated transform is
+\[
+F(z)=\frac1{64}\left(\frac1{z+1}-\frac3{z+3}+\frac3{z+5}-\frac1{z+7}\right),
+\]
+and direct exact evaluation gives \(F(0)=1/140\) and \(F(2)=1/1260\), both nonzero. The example only rules out the simplest variation-diminishing route; a sharper structural argument or a genuine collision search is still needed.
