@@ -110,3 +110,40 @@ The displayed two-parameter family is a concrete exact-search target, not an exh
 4. the exact $341$ direction tests and the scattered dual condition.
 
 The general coefficient equation above provides the appropriate extension beyond the special choice $c_{12}=c_{34}=1$. This reduction is useful because it replaces an unconstrained $2\times5$ matrix by a determinant-kernel relation plus a four-dimensional splitting-space choice.
+
+
+## Explicit rank-eight Pluecker-point candidate (verification pending)
+
+The two-dimensional constant-rank kernel example above can be imposed as two linear relations on the Pluecker coordinates. This gives a concrete point to test, rather than merely an abstract kernel subspace.
+
+Take the same monomial splitting-space coordinates
+$$
+(w_1,w_2,w_3,w_4)=(1,r^2,r^4,r^6),
+$$
+and let $\zeta\in F_4$ satisfy $\zeta^2+\zeta+1=0$. Define
+$$
+A_0=1+r^6+\zeta r^{12},\qquad
+B_0=\zeta r^2+r^4+\zeta r^{10}.
+$$
+The element $A_0$ is nonzero: it is the value at $r$ of a nonzero polynomial of degree eight, while $r$ has degree nine over $F_4$. Put
+$$
+c=r^8,\qquad b=(B_0/A_0)c,\qquad a=r^6b+r^4c,
+$$
+and consider the five columns
+$$
+s_1=(1,0),\quad s_2=(r^2,a),\quad
+s_3=(r^4,b),\quad s_4=(r^6,c),\quad s_5=(0,1).
+$$
+Their determinants satisfy, by construction,
+$$
+p_{12}+p_{34}=0,\qquad
+p_{13}+\zeta p_{24}+p_{34}=0.
+$$
+These are precisely the two relations associated with
+$$
+\omega_0=e_1\wedge e_2+e_3\wedge e_4,\qquad
+\omega_1=e_1\wedge e_3+\zeta e_2\wedge e_4+e_3\wedge e_4.
+$$
+Every nonzero $\lambda\omega_0+\mu\omega_1$ has rank four, since its Pfaffian is $\lambda^2+\lambda\mu+\zeta\mu^2$, which is anisotropic over $F_4$. Therefore, **if** the ten determinant values have $F_4$-span of dimension exactly eight, their kernel is exactly $\langle\omega_0,\omega_1\rangle$ and the resulting $S$ is scattered.
+
+The dimension-eight claim and the original $r$-splitting conditions are not asserted without computation. The reproducible checker at `sims/rank8_plucker_candidate.cpp` computes the determinant rank, $\dim(S+rS+r^2S)$, the scattered dual conditions, and all 341 projective-direction splitting tests. Its output must be independently checked before this construction is promoted beyond a candidate.
