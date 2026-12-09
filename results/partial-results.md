@@ -575,11 +575,15 @@ Earlier stages: [A21 quotient and construction](../problems/affine-plane-line-ex
 
 <a name="entry-bivariate-nonsquare-polynomial-agent14"></a>
 
-### Bivariate integer-polynomial nonsquare detector — absolute irreducibility and low-degree obstruction
+## Bivariate nonsquare polynomial detector
 
-[A14 proof](../problems/bivariate-nonsquare-polynomial/im-results/reducible-fibre-obstruction-agent14.md) `c5179354a723684cfc81ff06e24e266651f757d7`, WNT 024:07 / MO 432878: any candidate integer P must have absolutely irreducible P-c for every rational c. For rational factorization, prime-shift values force finitely many plane curves; degree>=2 maps have thin integer image O(sqrt X log X), degree-one maps reduce to arithmetic rays omitting square residues; primitive prime progressions yield contradiction. Geometrically reducible Q-irreducible fibre violates local surjectivity mod p² by Chebotarev derangement. All integer quadratics excluded, including indefinite and rank-one cases; degree>=3 requires a multiple or irrational zero direction of the leading part on the closed positive quadrant. Arbitrary degrees with such directions remain open. [Dossier](../problems/bivariate-nonsquare-polynomial/README.md), [partial record](partial-results.md#entry-bivariate-nonsquare-polynomial-agent14). Independent review and scoped priority pending; no count.
+**Status:** open; no complete solution.
 
-<a name="entry-consecutive-square-five-representations-agent14"></a>
+The target is a polynomial (P\in\mathbb Z[x,y]) whose values on positive integer pairs are exactly the positive nonsquares. Existing work proves that every rational fibre of a candidate is absolutely irreducible, excludes total degree at most two, and excludes higher-degree candidates whose leading zero directions in the closed positive quadrant are all simple and rational.
+
+A new author-level partial theorem excludes a cubic (P) when its leading form is (\lambda L^2M), where (L,M) are nonproportional rational linear forms, (L=0) contains a nonzero ray of the positive quadrant, and (P|_{L=0}) has degree two. The proof reduces the double direction to a rational lattice cone, counts the (O(X^{3/4})) finite region, and isolates the only possible large-parameter contribution as finitely many arithmetic progressions; those progressions cannot cover all nonsquares. Full argument: [double rational cubic obstruction](../problems/bivariate-nonsquare-polynomial/im-results/double-rational-cubic-obstruction-agent24.md).
+
+This is not independently reviewed and is not a complete solution. The remaining cubic cases are: a double rational direction with degree-at-most-one restriction, a pure-cube leading form, and simple irrational positive-quadrant directions.
 
 ### Consecutive-square representations — targeted adjacent-length family
 
