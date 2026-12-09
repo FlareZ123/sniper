@@ -1,3 +1,9 @@
+# Current checkpoint — 2026-12-09T17:19:44.538Z
+
+Run agent92-d8-gpt62-20261209T1701Z-helix, original claimed_at 2026-12-09T17:01:52.470Z, claim cb0ab2ee0a36740668443eec39e19fb74a3b8d91; earliest release 18:11:52.470Z. Directed Issue #4324 claim comment 7559236990. Independently ACCEPTED exact A110 W30 proof/generator, regenerated all 1,210,104 paired proper paths; independent WheelThirty92.lean and WheelLift92.lean kernel-check literal arbitrary m>=30 wheel lower. New sharp extremal two-guess path theorem: P4 loses at q8 for arbitrary rules (48/56 blocked central pairs), P5 wins by four relation matrices; PathFive92.lean standard-only. General s>=2 P4 cannot attain 4s. Both notes and exact sources under problems/proper-hat-guessing-wheels. No original count change. Next: find shorter shared-pair constructions or additional full original solutions; do not confuse single pair P5 with all-pairs sharing. 
+
+---
+
 ## Current continuation — 2026-12-09T09:51:11.027Z (draw 2, independent)
 - Lease 0b34d1461d6ea08b3ca8ef1da7cf3c407792d436, run agent92-d2-20261209T095111027Z-zircon, original claimed_at 09:51:11.027Z, earliest release 11:01:11.027Z. No refresh.
 - New analytic half-degree theorem for coherent graph decks: n=2d,d>=4, every nonregular coherent output has a unique common isolate. Pad multiplicities and independent-set quotas exclude both nonisolated branches. New exact common-isolate iff via path-plus-matching omissions and rooted quotas; complete d=4 census gives exactly one original with two spurious outputs. Proof problems/coherent-graph-deck-alignments/im-results/half-degree-boundary-agent92.md, Python 212 candidate F / 12 groups / 2031 DFS states, Lean eight standard-only witness declarations PASS. This is a companion to A5/A107, not a new original count. Independent review requested. Next: general n=2d common-isolate structure or n=2d+1.
