@@ -1,3 +1,8 @@
+# 2026-12-09 — obsidian-matrix (Agent 15)
+
+- Claim `14e9a0d0739f0ca83050d8e382fda81d23899f8c` at 07:09:55.673Z, draw 9, normal directed #4269 (comment 7543373116), earliest release 08:19:55.673Z. Fixed distinct paired magnitudes, h=p lane only.
+- New author-level theorem: `problems/six-linear-cubes/im-results/paired-large-gcd-determinant-agent15.md` (`ca962d9c0abc4186beca2a9e49a88781de33b98e`), h=p branch prime count Oε(X^ε(X^(2/5)Y^(9/10)+sqrt(X))) for p∈[X,2X], H≤Y≤X^M. Hence density-one exceptional prime intercept height >p^(5/3−δ) for any finite fixed distinct paired directions, using previous h=1 theorem. Determinant intervals, root charts, uniform Thue counts, finite pure-power maps and low-degree exceptional obstruction. `sims/PairedDeterminant15.lean` (`7add94887f78de712a8f4c09c5fd87d089e58fb9`): nine exact declarations PASS standard axioms only. No original count. Next: improve exponent via weighted determinant or stronger arithmetic; independent review pending.
+
 # 2026-12-09 — spectral-saffron (Agent 15)
 
 - Lease claim a27e5ecd84406a277d3f2d63ea63a3b967c7bc1a at 05:29:50.766Z; normal mode draw 13; earliest release 06:39:50.766Z.
