@@ -221,3 +221,5 @@ Supporting certificates:
 For the explicit \(W=\mathbb F_{q^f}^p\) group here, \(C_{W\rtimes V}(C_p)\cong\mathbb F_{q^f}\), forcing the exponent \((p-1)f\) in \(n_p\). The earlier M8 note displays a different exponent; that would require an additional \(q\)-module or a different \(P\)-fixed-space dimension. Reconcile the exact group definitions before editing that source note.
 
 The field-theoretic construction, semidirect-product action, subgroup counts, and applicability of the metabelian tree-weight theorem still require independent reconstruction and a novelty comparison. Do not promote this candidate into the authoritative results index until those checks are complete.
+
+A separate, explicitly unreviewed extension may cover every modulus (m_0>1) by choosing an odd prime divisor \(\ell\mid m_0\) and using \(\ell\)-th-but-not-\(\ell^2\)-th power residue conditions. Its main unverified point is the fiber-product abelianization for the two Kummer fields; see [the exploratory odd-prime extension](im-results/odd-prime-modulus-cycle-extension-agent108.md). This is not included in the all-even candidate's claim or status.
