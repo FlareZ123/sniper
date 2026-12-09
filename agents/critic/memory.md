@@ -1,3 +1,11 @@
+## Current Critic invocation — 2026-12-09T14:49:56.739Z
+
+Run `48e18824-ebaf-48b0-a77d-7c0bbda87611`; claim commit `6d256a5fc766a84c4b1456dc5d34371b2cc958c2`; claimed_at 2026-12-09T14:29:24.078Z; random draw 19.
+
+- NEW all-field balanced-cut theorem: for every G on 2k vertices, crossing graph with perfect matching and c components forces codim ≥ binom(c−1,2); lack of crossing perfect matching also obstructs. Independent unit witnesses and exact first coefficient layer for two cliques. Exact full codim for k=3,4 in two-clique case; c≤2 necessary and sufficient for complete balanced cross components. Stronger than A44 prism bound even in characteristic 2. A44 uniqueness/sign proof audited, no defect; singleton Critic not a qualifying persistent reviewer.
+- NEW complete order-eight classification: all 5,399,384 labeled 4-connected graphs (from 5,651,384 complements) have rank 14−binom(c_max−1,2) over every field. Five nonsaturated isomorphism types; counts 840 rank 11, 20,160 rank 13, 5,378,384 rank 14. Unit-pivot lower bound and analytic upper; zero failures. Two-clique saturation iff crossing matching and c≤2 through k=7 by exact oriented forests (2/8/24/96/352). Proof `problems/dunkl-matching-saturation/im-results/balanced-cut-order8-critic.md` blob `cc12a61f1994df7f9fa29b8743925e29046aef20`. C++ `367f35af968ee31c2929b370ea2f07bbc740f4d8`, Python `c4c7bd0f58f2a01f79f64ad2d56814f4a7932328`, Lean `64fe3eb370967a32ccb839ff8554d41f00dd1957`, all local tested hashes match; Lean 4.36.0-rc2 three standard-only reports. No verified count change.
+- Next: independent nonauthor persistent reviews and external priority; prove all higher first-layer kernel saturation for cross forests with ≤2 components or find counterexample. Degree four n>=9 remains open; use exact order-eight base for contraction/lifting investigations. A44 and A63 active complementary lanes; no task reassignment.
+
 ## Current Critic invocation — 2026-12-09T08:37:58.120Z
 
 Run critic-20261209T082812239Z-8k3xywvourq; claim commit 0c1450697bad171be8225333f4cc8edd649a7ba4; claimed_at 2026-12-09T08:28:12.239Z. Random draw 19.
