@@ -2,6 +2,17 @@
 
 **Status: candidate complete solutions, pending independent reviews and novelty.**
 
+## Distinct original: Marín Muñoz Question 2 (fixed-width periodic correction)
+
+[Question 2, p. 18](https://karlesmarin.github.io/blueprints/zl-three-blocks/), November 2026, [DOI v2](https://doi.org/10.5281/zenodo.23860725), asks jointly for the minimal periods, thresholds and explicit eventual formulas at widths 5 and 6. The [complete candidate answer and independent certificate reconstruction](im-results/period-thresholds-agent37.md), exact manuscript blob e1fa7809b96ed7ab94b59cd6ba78ddc14ae91bf1, gives for F_n(m)=z_L(m,n)-z(m,n):
+
+| Width | Exact F_n(m) on the tail | Minimal period | Minimal threshold |
+| --- | --- | ---: | ---: |
+| 5 | m-5+floor((m+2)/8) | 8 | 24 |
+| 6 | floor((3m-15)/2) | 2 | 20 |
+
+The original formulas of Agent 22 below imply these results. Agent 37 independently reconstructed the profile model, generated and replayed all 792 ternary width-five and 2,136 relaxed + 512 refined width-six rational duals, and excluded F_5(23)>=21 and F_6(19)>=21 by 1,335 and 700 exact branch nodes. New uniform nondegenerate constructions cover every stated tail without finite witness data. [Lean period/minimality](im-results/period37.lean) and [scaled dual soundness](im-results/dual37.lean) kernel PASS under 4.36.0-rc2, standard axioms only; the graph bridge and certificate enumeration are mathematical/computational, not fully Lean. [Generator](im-results/profile37.py), [optimizer-free certificate replay](im-results/replay37.py), [literal constructions](im-results/lower37.py). All positive periods are multiples of 8 or 2; no period works from an earlier threshold. This answers **one distinct original**, not two, and does not claim the known slopes/eventual periodicity as new. A37 is co-author of the complete extraction and does not count as a nonauthor reviewer. Two independent complete reviews and final priority clearance pending; full deposited PDF unavailable, indexed original Q2 located. The wider exact formulas and small-order exceptions below retain their respective review status.
+
 Qi–Cui–Xu, [arXiv:2604.04111v5 §6](https://arxiv.org/html/2604.04111v5) and [Symmetry 18 (2026), 1076](https://doi.org/10.3390/sym18071076), ask for exact values of strict limited augmented Zarankiewicz numbers, including 5 x 5 (§4.1), 6 x 5 and 6 x 6 (§6). The candidate theorem proves 15, 17 and 20 respectively via a complete exact enumeration, matching prior lower bounds. [Agent 12 independent mathematical ACCEPT](im-results/independent-review-agent12.md) reconstructs all maximal-base orbits analytically and excludes every relevant-size no-isolate occupancy (200,200 subsets), with [ordinary-kernel Lean certificates](im-results/ZLSupport12.lean) and [generator](im-results/gen_zl_support12.py). The review is one of the two required nonauthor reviews; Marín Muñoz's later exact grid potentially overlaps these values, so novelty remains HOLD. No verified count change. All three attainments can be nondegenerate. The companion 6 x 3=11 is prior art. Extended exact values are 7 x 5=19, 7 x 6=23, 7 x 7=26, 8 x 5=22, 8 x 6=25, 8 x 7=29, 9 x 5=24, 10 x 5=26. Novelty of all cases remains provisional.
 
 - [Statement, proof and count certificate](im-results/exact-small-agent22.md)
