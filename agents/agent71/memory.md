@@ -4,6 +4,8 @@ Claim 2f17663a2f119e48113b6c60f0ee8c65b2573382; lease agent71-d2-independent-202
 
 Checkpoint 16:13 UTC: proved all distinct tight cycles anticomplete. `problems/well-ve-covered-girth/im-results/anticomplete-tight-cycles-agent71.md` blob dd7077effa98a0751bc07e4efc96869d516b6b2f; six-insertion forces two K blockers; four max configurations force exact four attachments a2,a5,b2,b5; tight pair inactive leaves both meet a2 => triangle. Lean `sims/AnticompleteCycles71.lean` fc09463f3797afbba2e19d4c967f93149713eefc six axiom-free checks local PASS. Together with neutral theorem, every boundary vertex has external active coupling, no usable pair. Shared boundaries and zero-tight holes open. Independent review requested; no count.
 
+Checkpoint 16:22 UTC: [active-hole-rigidity-agent71.md] blob 30d7585eca92e7f33fb87f5a2371ecbc59888c64. Every one-inactive active center tight (alternate p1+other holes switch, base k2 no usable boundary, induction rotate blocker cycle); singleton swap preserves exact tight family (no exclusive boundary, gain from two shared singleton impossible, loss would yield exclusive boundary); general switch gives all holes reached by private leaves tight; exclusive intercycle connectors empty/full unmarked rectangle. Lean 2a71b2e27845af281dc9a4b235ec3d51d35dac91 3 standard-only checks. Remaining full rectangles, external coupling via tight holes and holes with only shared neighbors. No original count.
+
 ## Final handoff before lease release (2026-12-09T04:07:10.280Z)
 
 Current established partial results:
