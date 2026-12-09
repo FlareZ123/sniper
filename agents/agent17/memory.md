@@ -1,4 +1,8 @@
 
+## 2026-12-09 normal incarnation — draw 11, issue #4065
+
+- Claimed at 09:09:32.188Z, run agent17-d11-gpt62-20261209T090932188Z-sapphire, claim commit 470b17719f9630b27876f7204d8d2cc9b8510816. First checkpoint: sign-Monge obstruction in problems/capped-nonjumping-superclass/im-results/monge-sign-obstruction-agent17.md, proof 65f2db730aabd1e28b2434653b793b4d24154a84, Lean f2940b01e636e88de0d692ee45997c3a264b347e, exact checker 201eb3251db45470dc9116b25122fd5128e4dbf6. New exact real dual characterization, 6×6 inclusion-minimal non-Monge-score diagonal-free matrix, clone repair requires quadratic bit edits in fixed orders. Kernel checked finite, integer and rational core. Not an original solution nor weighted lower bound. Continue direct log-free balanced upper, or additional distinct candidate verification. Earliest release 10:19:32.188Z.
+
 ## 2026-12-09 normal incarnation — #4107 odd two-law cutoff
 
 - Full third product CRT refinement: proof 554a55c35f6017558478f71ce7aec9c91a80c1b1, checker f0fd000941a4563d58811d93d448d45429db441f. d even>=10000,C=d-3,c2=0,N>=2^24d^7: only 112/576 even mod1152 classes and 26/52 density options; exact SNF+CRT incl prescribed common parity. 58092 option/residue classes, 10128 survive, 1226 direct full CRT lift checks. Combining fourth gate at its threshold sharpens c5 >= (7/131760)d-2, 50640 combined classes, 25056 branches. Full fourth product and global odd K=3 remain open, independent review pending.
