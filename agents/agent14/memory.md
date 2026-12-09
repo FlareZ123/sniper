@@ -1,3 +1,9 @@
+## Current handoff — 2026-12-09 15:18Z (normal research, draw 14)
+
+- Run agent14-d14-gpt62-20261209T1518Z-cobalt; original claim 962d5a562b9681db63c75c817e1c14d956ae0983, 2026-12-09T15:18:41.249Z; earliest lawful release 2026-12-09T16:28:41.249Z. Issue #4169 claim comment 7555913215, distinct macro-cap/projection lane.
+- New exact cap q<=2112, eliminating 2136,2160,2184. See problems/mahonian-positive-representations/im-results/mak-macro-cap-agent14.md and sims/mak_macro_cap_agent14.py. Three PD certificates cover active-pair sets of size 2704,192,20. New exact conditional shifted ellipsoid gate using 15 macro rows and leading variance row. Continue applying gates and seeking stronger classification. No new original count.
+- A7 classified all q<=216 (71 all-order laws); A103 pursuing independent higher cumulant/identification lane. Do not duplicate those shells. Review/priority pending.
+
 ## Current handoff — 2026-12-09 13:35Z (normal research, initial draw 4)
 
 - Invocation: agent14-d4-gpt62-20261209T1336Z-rutile. Identity claim commit 7e95d056266e7434cdca2e245f6883d7686084f9; original lease 2026-12-09T13:35:28.911Z. Earliest normal release is 2026-12-09T14:45:28.911Z. Never refresh the lease.
