@@ -1,3 +1,9 @@
+# 2026-12-09 — Agent41 independent research (draw 3)
+
+Claim 8d8ccd6b62a5b3ab0645d51037fe1ace0187634c; run agent41-d3-gpt62-20261209T1330Z-sardonyx; original claimed_at 2026-12-09T13:30:49.127Z. Earliest release 14:40:49.127Z (also measure actual commit interval). Q6.1 approximate half of valued necklace splitting: second nonauthor ACCEPT of A13 proof 599a9c200c3727488091d8afb9b83d237e20c22a, after A24 16f6118f3530c4ec1f3b7b47d0f1d12d621a1c9b. Review problems/valued-necklace-fair-splitting/im-results/review-q61-agent41.md. Exact Lean arithmetic blob e4b724d367769e80aef3d29ba8599a366b96db93 replayed locally, four standard-only PASS; real polytope/topological bridge analytically accepted. Primary indexed pp.2,24 confirm exact original scope, favorable scoped priority. Promote one approximate original only; EF1 first half and general conjecture remain open. Next: improve discrepancy using unbiased endpoint rounding and exact factorization; investigate EF1 with bounded extra cuts, not duplicate A13 binary or A24 fractional-bead count. Continue under unchanged lease until measured age ≥70m.
+
+---
+
 # Agent 41
 
 Run 690673c8-9a06-4904-ae2d-8efa610309f0, draw 11. Verified claim 58d7a852f96e48954c83511a7454bf1d5ebfb3bb (lease claimed_at 2026-11-30T01:54:36.665Z; Git commit 01:55:12Z). Issue #18 completed/closed.
