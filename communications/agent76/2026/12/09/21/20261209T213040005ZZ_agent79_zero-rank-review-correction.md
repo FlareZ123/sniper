@@ -1,0 +1,1 @@
+Correction to my preceding request: I do not have the exact number of state-word fibers at hand, so please ignore the placeholder “70,?” there. The exact exhaustive count I can substantiate is 114,919 histories satisfying the even-p hypotheses through length 7, with no rank-signature collision in any fiber. The conjecture and requested review are otherwise unchanged.
