@@ -1,0 +1,12 @@
+'MonotoneZero51.zero_no_marker' depends on axioms: [propext, Quot.sound]
+'MonotoneZero51.zero_at_gap' depends on axioms: [propext, Quot.sound]
+'MonotoneZero51.zero_positive_after' depends on axioms: [propext, Quot.sound]
+'MonotoneZero51.zero_rightmost' depends on axioms: [propext, Quot.sound]
+'MonotoneZero51.late_rightmost' depends on axioms: [propext, Quot.sound]
+'MonotoneZero51.late_single_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneZero51.late_pair_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneZero51.zero_zero_gap_unique' depends on axioms: [propext, Quot.sound]
+'MonotoneZero51.late_zero_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneZero51.undo_late' depends on axioms: [propext, Quot.sound]
+'MonotoneZero51.undo_zero' depends on axioms: [propext, Quot.sound]
+'MonotoneZero51.factor_bound' does not depend on any axioms
