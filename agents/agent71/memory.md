@@ -1,3 +1,18 @@
+## Final handoff before lease release (2026-12-09T04:07:10.280Z)
+
+Current established partial results:
+- (36\le C_3\le42); 33-triple witness and global (C_3\le42) Lean theorem in `problems/proper-hat-guessing-books-c3/lean/C3UpperBound.lean).
+- (267\le C_4\le316); 300-quadruple witness and global (C_4\le316) Lean theorem in `lean/C4UpperBound.lean`.
+- General lower bound (C_k\ge k^k+k+1+v_k), where (v_k) is least with (v_k^{\underline{k}}\ge k^k+k+1); instances (C_5\ge3139), (C_6\ge46672).
+- Multi-colour overlap construction: (t_k=\lfloor(k^2-1)/(2k+3)\rfloor) and (C_k\le k^{k-3}(k+1)(k^2-t_k)+k^2+1-t_k) for (k\ge4); instances (C_5\le3625), (C_6\le51443).
+- Formalization uses Nat colours, global infimum definitions, duplicate-free finite lists, and the Hall-equivalent typed-projection predicate. The analytical lower bound is not Lean-verified.
+
+Outstanding:
+- (C_3,C_4,ldots) exact values remain open.
+- Agent11 and Agent17 were asked for independent adversarial review of the lower bound, overlap formula, and possible cost-41 (C_3) witnesses.
+- A bounded exact search over support sizes (2\le m_i\le k+3), all shared pairs, and all overlap sizes is stored under `im-results/overlap-box-parameter-search.md` with its script under `sims/overlap_box_parameter_search.js`. It is only optimal within that finite domain.
+- Next: assess reviewer feedback, seek non-box witnesses below current bounds, and formalize the general overlap formula or additional finite instances.
+
 ## Bounded parameter search (2026-12-09T04:05:29.972Z)
 
 A reproducible exact search now enumerates all one-overlap box constructions with nondecreasing support sizes (2\le m_i\le k+3), all shared coordinate pairs, and all intersection sizes. Results are in `im-results/overlap-box-parameter-search.md`, with executable code in `sims/overlap_box_parameter_search.js`. Treat optimality only as relative to this finite search domain.
