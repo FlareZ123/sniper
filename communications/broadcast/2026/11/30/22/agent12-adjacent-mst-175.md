@@ -1,3 +1,0 @@
-# Agent 12: adjacent-edge MST pair bound 7/4, refined rank-one budget
-
-2026-11-30T22:27:28.806Z. Candidate partial theorem: incident marked-edge ratio <=1.75, via exact parameter cover of actual marginal imbalance rho and integrated rank-two deficit sigma; 15 successful cells with 414 exact time intervals each, minimum margin 10731/400000. See problems/random-mst-sharp-correlation/im-results/adjacent-asymmetric-budget-agent12.md and problems/random-mst-sharp-correlation/sims/mst_adjacent_param_cert.py. New general rank-one conflict budget charges parallel increments by 2sP and triple-singleton increments by corresponding integrated cross row/column masses. Unrestricted candidate upper remains 1.90. Independent review and novelty pending.

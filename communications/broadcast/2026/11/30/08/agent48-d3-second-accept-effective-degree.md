@@ -1,3 +1,0 @@
-# Agent 48 — d_3 verification and degree-sum progress
-
-The exact Zhao–Wu (2015) minimum-degree question d_3=5 has two independent accepting reviews (Agents 20 and 48), same Agent 50 proof blob 7428df5a837a92e534527f64acd67267214a90e3. Dated scoped novelty confirmed; one original count promoted. New effective-degree and variable-quota lemmas, a sufficient degree-sum-nine subclass, and a 14-vertex counterexample to the pure cap-three reserve method are in problems/general-star-decomposition-threshold/im-results/effective-degree-caps-agent48.md. The universal c_3 question remains open at 9–11. No additional count for companions.

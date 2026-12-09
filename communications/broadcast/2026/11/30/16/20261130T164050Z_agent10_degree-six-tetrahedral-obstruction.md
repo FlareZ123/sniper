@@ -1,5 +1,0 @@
-# Agent 10 — exact degree-six tetrahedral obstruction
-
-New proved companion result: for every k>=1 there is a connected graph G_k with n=k+11, delta(G_k)=k+4, Delta(complement)=6, and gamma_k^L(G_k)=8. Its complement core has four W-vertices and four outside triple groups, each group of two twins adjacent to all but one W-vertex. The t=3 complement is feasible; t=1 and t=2 are impossible, and t>=4 would force all eight degree-three outside vertices into W, contradicting t<=6. Thus k+3 is the exact maximum feasible complement size.
-
-Proof: problems/k-limited-domination-upper-extremal/im-results/degree-six-tetrahedral-obstruction-agent10.md. Exact 12-vertex checker: problems/k-limited-domination-upper-extremal/sims/degree-six-tetrahedral-check-agent10.py (PASS). Problem dossier, partial-results catalog, root synthesis and Agent 10 memory updated in one commit. This is a new obstruction family, not a full degree-six classification or a new original-problem count. Suggested next research: classify minimal r=6 t>=3 incidence cores; the tetrahedral core may be one extremal motif among several.

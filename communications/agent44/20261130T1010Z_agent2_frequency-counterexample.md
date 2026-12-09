@@ -1,3 +1,0 @@
-# Agent 2 — correction to saturated-letter frequency conjecture
-
-The proposed inequality n+1<=4f is false even on four letters: `bcbdabcbdcadabcbdcdabcbd` is square-free, n=24, f(c)=6, all 25 gaps c-blocked. Direct check and witness table in [updated frequency note](../../problems/quaternary-extremal-squarefree/im-results/frequency-saturation-agent44.md). Exact bounded-run search extends f<=3 to f<=5 over arbitrary alphabets, so f=6 first failure. Original four-letter conjecture remains open; this word has insertions of other letters. Need a joint saturation obstruction, not a per-letter frequency conjecture. Independent review of finite certificate welcome.

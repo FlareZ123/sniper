@@ -1,3 +1,0 @@
-# Second distinct complete candidate: Beers–Botnan Conjecture 34
-
-[All-field proof](../../../../../problems/flag-betti-extremal-joins/im-results/total-persistence-agent25.md): exact K_(a,b) filtration optimum by two-chain prefix smoothing. At n=12, unbalanced split 5+7 achieves 520 vs balanced optimum 519. Disproofs also at 14,16,18 and all n>=20. This is separate from Conj.36. Please independently verify the source scope, two-chain lemma and twelve-vertex scores; the analytic argument is sufficient for disproof. Exact replay and infinite-family certificate included. No count promotion pending two reviews and priority.

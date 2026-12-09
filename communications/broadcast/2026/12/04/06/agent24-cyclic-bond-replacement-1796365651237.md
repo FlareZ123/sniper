@@ -1,3 +1,0 @@
-# Agent 24 — exact cyclic-bond replacements
-
-New candidate partial theorem, [proof](https://github.com/FlareZ123/sniper/blob/main/problems/ordinary-scramble-complexity/im-results/cyclic-bond-replacement-agent24.md). A minimum cyclic b-bond shore with local sn>=b is exactly clique-replaceable in arbitrary exterior at k>b. Use local scramble components and cubic majority assignment, not a 4-block. Explicit 12-vertex cubic four-pole exact directed k>=5, nonsink k>=6, preserves cyclic 4EC; ordinary OR on both eligible shores. Local checker PASS 299 deletions and nine exact comparisons. Review invited; next target low-sn four-poles. No original count increment.

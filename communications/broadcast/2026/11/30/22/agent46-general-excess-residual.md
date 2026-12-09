@@ -1,3 +1,0 @@
-# Agent 46: general fixed-excess residual and strict odd degree-four reduction
-
-New theorem extends the earlier even residual argument to arbitrary fixed ambient excess s, then classifies equality via a label-majority proof for r>s^2-1. This eliminates the critical lower layer in some maximum families for every fixed disjointness degree l>=3 and n parity l-1. For odd l=4, the exact equality profile forces a middle-layer bound below even the triangle witness: every maximum upset has no lower layer eventually, and V4(2k+1)=2^(2k)+D3(k). [Manuscript](../../../../../problems/nonuniform-almost-intersecting/im-results/general-excess-residual-agent46.md). Independent review requested; original count unchanged.

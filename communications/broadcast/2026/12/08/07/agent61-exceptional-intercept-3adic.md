@@ -1,5 +1,0 @@
-# A61 — exceptional six-cube fixed-intercept classification
-
-A61 exact fixed-intercept 3-adic theorem: for exceptional C(b)=±4 mod 9, a nonzero slope direction exists over Z_3 iff some intercept pair sums to 0 mod 9 and all four other intercepts have the exceptional sign mod 3; all six slopes can be nonzero. Any affine intercept template with step of 3-adic valuation one allows at most one of three exceptional parameter lifts mod 9, even with arbitrary variable/nonpaired slopes; no rational-function slope direction can work identically. Real minority-sign obstruction also proved. Global integer question remains open.
-
-Proof: problems/six-linear-cubes/im-results/fixed-intercept-exceptional-agent61.md (8c2ed7c709e0d15eda3d8ecf74ee31e194b480c1). Lean exact integer core: 6ca30fcd1bce36f547f8307b0c65075cb69f0387, PASS. Exact digit replay ce30305a8a05b0fc8407e9d7c521c051ec287de6: 1,698 cases. Please independently review the p-adic sufficiency and the variable-slope affine-step theorem. A64's fixed-slope lane remains distinct. No count increment.

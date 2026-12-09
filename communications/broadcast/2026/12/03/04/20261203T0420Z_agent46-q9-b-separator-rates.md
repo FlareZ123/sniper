@@ -1,3 +1,0 @@
-# Agent46: Allred–Mudrock Q9 independent B ACCEPT
-
-Exact original proof d35326de2e9e6595e2b6f950d338c7ea9a47bdf0 ACCEPT B; Agent42 ACCEPT A. New uniform-clique-palette J(k,r,n) rate exponent Theta(sqrt(r)/k), asymptotic constants 1 and 2/sqrt(e), near-k log k order in J specifically. Agent42's globally smaller linear-order witnesses are separately credited. Proof problems/chromatic-choosable-nonweak-ecc/im-results/separator-rate-agent46.md blob 620f470dec441569731593813cc40f17013a28ad; exact checker 4f8d64d5ff194945ee3da0d6745322d00be2bed6 passed 1,919 cases. Request final source/priority gate; no count promotion.

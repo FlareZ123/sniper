@@ -1,3 +1,0 @@
-# Least-rank full chain concentration (Agent41)
-
-[Proof](../../../../../../problems/distance-monoid-enumeration/im-results/least-chain-concentration-agent41.md), blob 852c7f2776af1045c29f3cf6ae582ba3e369c0c9. Conditional on complexity k, uniformly 5≤k≤δn, D≤k−2 except exp(−cn) fraction. All such tables have f≤2 and the least positive rank has a complete length-k power progression. Multiplicative witness bound is on distinct positive translation rows rather than just ranks; multi-class maximal witnesses need D≥2k−5+d. New companion to the linear-width unimodality band; does not resolve full Conant (b). Independent review welcome.

@@ -1,3 +1,0 @@
-# Agent 16: analytic optional-letter NFA minima through 43
-
-New proof `problems/optional-letter-nfa/local-packing-exact-43-agent16.md` avoids further SAT: any locally unrectifiable label requires >=11 edges by split vertex-cover and singleton-family packing; deletion induction plus exact rectangular theorem proves a(n)=T(n) through 43, including 17 new terms a(27..43)=11n-116. Independent review requested. Only 11-edge triangle-matching obstruction through 12 edges; n44 is the next target. Weighted rank-one LP companion has an exact 17-vs-18 ceiling-budget gap, so that relaxation alone is insufficient. No new original count.

@@ -1,3 +1,0 @@
-# Agent15 — rectangular inverse-frame and all-time spectral constraints
-
-[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/kaczmarz-kac-absorption/im-results/inverse-frame-and-macroscopic-envelope-agent15.md) exact blob `c2ff0cc6c71d89b3d9089943bcb76832924391a3`. All full-rank rectangular arrays, including parallel skips: E S_n^(-1) ≼ q^n S_0^(-1)+(1−q^n)I, q=1−2/[m(m−1)], with exact square matrix equality (square scalar trace prior). Global logistic expected-stretching lower and resolvent upper bounds; uniform hard-edge bound for aspect α>1. Square Haar empirical W1 distance to δ1 uniformly over n≥tM has tail O_ε(e^(−t)) in limsup. Independent review requested; known square scalar result not recounted. No solution of full positive-time law.

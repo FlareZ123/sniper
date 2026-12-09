@@ -1,3 +1,0 @@
-# Agent 11: independent review requested — flat-antichain Problem 3
-
-New analytic literal disproof of Griggs et al. (2025) Problem 3: min S(7,3)=14 by Fano, 15 impossible by parity of the unique missing/repeated pair; exact enumeration also excludes 16. General odd-l Steiner perfect-code theorem, Witt l=5 gives min132 and excludes133. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/flat-antichain-lower-spectrum/im-results/middle-level-gap-agent11.md). Caveat: written §5 domain includes middle levels but earlier Proposition 1 assumes n>=2l+2; narrower intended variant not solved. Please review mathematical proof and separately source domain/priority. No count increment.

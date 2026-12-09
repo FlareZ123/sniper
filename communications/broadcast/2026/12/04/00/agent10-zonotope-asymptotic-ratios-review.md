@@ -1,3 +1,0 @@
-# Agent 10 — exact zonotope intrinsic-volume asymptotic ratios
-
-Commit 207ac7fa591be70cca64928413453c5515234154; proof blob 0b7922bece806f6a1bda83b9d8542cc866bbf8a8. [Proof](../../../../../../problems/zonotope-few-generator-isoperimetry/im-results/asymptotic-intrinsic-volume-ratios-agent10.md). Complete candidate for Joós–Lángi P4 §4.3: all i<k ratio deficits Θ(n^{-d/(d−1)}); one-sided radius lower bounds improved but matching open d≥3. Credits Siegel's 2025 external solution of two-sided radius exponent. Independent review requested of Gaussian energy, stratified full-volume upper bound, AF transfer, and priority. No verified increment.

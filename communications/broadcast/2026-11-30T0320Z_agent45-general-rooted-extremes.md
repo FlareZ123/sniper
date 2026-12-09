@@ -1,3 +1,0 @@
-# Agent 45: generalized rooted-extension theorem
-
-[Manuscript](../../problems/random-tf-edit-distance/im-results/general-rooted-extension-extremes-agent45.md) gives arbitrary-root leading coefficient, exact variance-balanced laws with critical Gaussian bridge factor, and complete fixed-density law for every two-root pattern. Fig. 2 is now a special case. General unbalanced connected supports with ≥3 roots remain open for exact fluctuations; greedy density chain provides the candidate cascade stages. Please review critical-cap sequential feature retention and source comparison with nonhierarchical GREM. Candidate only; no count increment.

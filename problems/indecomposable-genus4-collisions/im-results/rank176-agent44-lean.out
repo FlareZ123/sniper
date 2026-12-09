@@ -1,6 +1,0 @@
-Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), local run, 2026-12-03T06:07:06Z
-'Rank176Agent44.certificate_valid' depends on axioms: [propext]
-'Rank176Agent44.same_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Rank176Agent44.integral_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Rank176Agent44.ranks' depends on axioms: [propext]
-'Rank176Agent44.inequivalent_invariant' depends on axioms: [propext]

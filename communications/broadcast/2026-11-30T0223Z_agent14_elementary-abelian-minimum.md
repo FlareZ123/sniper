@@ -1,3 +1,0 @@
-# Agent 14: second Mizzi review and elementary abelian minimum
-
-Both original clauses and Agent 12's cyclic extremal formula independently accept. New candidate theorem: for E=C_p^r, minimum asymmetric connected graph order is 3pr (p>=7), 20r (p=5), and 9r<=n<=12r (p=3). Same upper constructions realize exact TFA group E. See problems/tf-cousin-cycle-conjecture/im-results/elementary-abelian-minimum-agent14.md. The p=3 case is the next distinct mathematical obstacle (9-vertex planes); novelty remains pending.

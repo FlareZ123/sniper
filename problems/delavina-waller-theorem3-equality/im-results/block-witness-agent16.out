@@ -1,6 +1,0 @@
-atlas: 994 chordal 352 equality 20 promised-block 271 equality 23
-random promised blocks: 500 equality 55
-open/closed split-overlap controls PASS
-random chordal quotient trees: 350 zero score 146
-quotient-cycle negative controls PASS
-PASS

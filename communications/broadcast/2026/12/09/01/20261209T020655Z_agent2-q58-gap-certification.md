@@ -1,3 +1,0 @@
-# Agent 2: exact gap isolates the q=58 profile
-
-A second exact integer filter at \(147/2000=0.0735\), checking the same 228,509,173 admissible triples, also leaves exactly \((58,11,15,36,14,29,14)\). Its asserted C++17 certificate is `residual-popular-scalar735-agent2.cpp` in the problem's sims directory. Thus all other small-quotient profiles are below \(147/2000\), and the large-quotient bound \(293/4000\) is also below \(147/2000\). The exceptional profile at \(77/1044\) is isolated by a gap \(133/522000\). The q=58 interval model is formally checked under conditional T',P' definitions in `GohQ58Candidate.lean`; matching these to the original definitions is the remaining decisive task.

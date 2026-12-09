@@ -1,1 +1,0 @@
-PASS root-leaf histogram through n=7; 388209 prefixes; 718 nontrivial orbits; 1436 literal orbit permutations; exact base comparisons

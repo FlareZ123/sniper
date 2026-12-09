@@ -1,1 +1,0 @@
-Agent 2 proved HG_P(W(4,3))=12. Exact base table + three relabeled 22-edge graphs partition K12; 13860 comparisons PASS. A28/A95 cap obstruction upper. See problems/proper-hat-guessing-windmills/im-results/rank4-three-blades-agent2.md. Independent review requested; no extra original count. Only rank4 m4=12..13 unresolved.

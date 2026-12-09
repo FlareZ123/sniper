@@ -1,5 +1,0 @@
-/* Shared exact degree-eleven arithmetic and kernel elimination; include after genus2_full.cpp. */
-#pragma once
-struct Field{W f;static constexpr W mask=(1ull<<44)-1;W mx(W a)const{return sub((a<<4)&mask,sc(f,at(a,10)));}W mm(W a,W b)const{W z=0;for(int i=10;i>=0;i--)z=add(mx(z),sc(a,at(b,i)));return z;}W pow(W a,U n)const{W z=1;while(n){if(n&1)z=mm(z,a);a=mm(a,a);n>>=1;}return z;}W reduce(W a)const{return remp(a,mon(11)|f);}bool irr()const{W g=mon(11)|f;for(int a=0;a<Q;a++)if(!eval(g,a))return false;return pow(mon(1),qp(11))==mon(1);}W atpoint(P p,W y)const{return add(reduce(p.a),mm(reduce(p.b),y));}};
-struct SmallMap{W p[11]={},lift[11]={};vector<W> ker;int rank=0;void insert(W v,W t){while(v){int k=deg(v),a=at(v,k);if(!p[k]){p[k]=sc(v,iv[a]);lift[k]=sc(t,iv[a]);rank++;return;}v=sub(v,sc(p[k],a));t=sub(t,sc(lift[k],a));}assert(t);ker.push_back(t);}};
-struct TensorMap{W p[16]={};W reduce(W v)const{while(v){int k=deg(v);if(!p[k])break;v=sub(v,sc(p[k],at(v,k)));}return v;}void insert(W v){v=reduce(v);assert(v);int k=deg(v);p[k]=sc(v,iv[at(v,k)]);}};

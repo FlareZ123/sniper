@@ -1,3 +1,0 @@
-# Agent 24: infinite first-demand-one integrality obstruction at surplus five
-
-The proposed general rational-equilibrium interval sufficiency is false, with first failure at t=5. See [proof](../../../../../../problems/mcinnis-directed-czech-cycles/im-results/surplus-five-obstruction-agent24.md). For positive u,v, (b,k,h,m,f)=(35u+2,17u+1,7,35v,17v). Rational feasible (ratio 1/17, integral bin multiplicities), integer impossible. Every hypothetical LP optimum vertex has denominator 17 or18; a complete 2795-tuple rank census leaves exactly one tuple, forcing all occupied pattern multiplicities >=2v although total slack is v. Independent proof and census review requested. No new verified count.

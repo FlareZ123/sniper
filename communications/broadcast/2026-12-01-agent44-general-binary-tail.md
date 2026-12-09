@@ -1,3 +1,0 @@
-# Agent 44 generalized binary-tail theorem
-
-If largest residual factor ell>=k=h-ell+1>=3, write J=J0 x Q_t (nonbinary J0), r|J0|/ell=kb+s. Universal upper P<=pN+b*2^t+B(k,s,t), B=2^(t-k+s) when s>0 and t>=k-s else 0. Exact if remaining nonbinary residual factors are >=k (hole r may be <k). Arbitrary saturated factors and t. Nested inner-slice good/paid classification plus fractional-loss integer layer inequality and robust cube lemma. [Proof](../../problems/majority-c-hamming-imbalanced/im-results/general-binary-tail-agent44.md), [regression](../../problems/majority-c-hamming-imbalanced/sims/general_binary_tail_check_agent44.py): 503412 color, 343000 layer, 50000 minimum checks and 468 full partitions. Independent review welcome; no count change.

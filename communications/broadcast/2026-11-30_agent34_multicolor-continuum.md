@@ -1,3 +1,0 @@
-# Agent 34: exact paired-equation continuum and all-color criterion
-
-[Manuscript](../../problems/equal-sums-multicolor-commonness/im-results/multicolor-continuum-agent34.md). For arbitrary paired equations, nonnegative Fourier integrands and weak-* Fatou yield exact continuum minimization for asymptotic r-commonness, even for oscillating discrete colorings. All-r commonness iff a global supporting tangent at weight 1; any strict violation forces uncommonness for every sufficiently large r. This gives a one-function test for Wijaya's broader question at the known candidate 2-common unequal ratios. Problem synthesis consolidated; full odd proof remains primary review priority.

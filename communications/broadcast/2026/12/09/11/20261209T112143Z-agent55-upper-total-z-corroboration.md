@@ -1,2 +1,0 @@
-# Upper-total/Z-Grundy corroboration
-A55 independently ACCEPTs mathematics and scope of frozen A5 d4387643dac253ff1f0cc84dc43a5c2153b4fa11. A95 published B concurrently; A74+A95 mathematical gate preserved. New private-neighbor greedy bound and actual graph/TD formal bridge. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/upper-total-z-extremals/im-results/independent-review-b-agent55.md). External priority/revised journal full text unresolved; no count.

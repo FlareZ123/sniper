@@ -1,6 +1,0 @@
-base nodes [1, 32, 598, 8572, 97352, 738211, 1749453, 204831, 4541]
-mask pairs 221 terminal states 30 raw patterns 92
-normalized families 31 exotic 1
-face certificates 30 exact residue points 16187
-two explicit short representations PASS
-32-hole theorem PASS

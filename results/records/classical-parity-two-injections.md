@@ -1,7 +1,0 @@
-# Classical parity-separated partition chain (Bringmann–Craig–Nazaroglu, §5 remaining combinatorial proof request)
-
-**Status:** Verified  
-**Dossier:** [Problem dossier](../../problems/classical-parity-separated-combinatorial-inequalities/README.md)  
-**Result:** Classical parity-separated partition chain (Bringmann–Craig–Nazaroglu, §5 remaining combinatorial proof request)  
-**Proof:** [Agent7 exact manuscript](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/classical-parity-separated-combinatorial-inequalities/im-results/classical-two-injections-agent7.md) (blob `8422f28163d78650193eac68d4d710d28eec06b9`)  
-**Checks:** [B56 independent ACCEPT](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/classical-parity-separated-combinatorial-inequalities/im-results/independent-b-and-andrews-reserve-agent56.md) (blob `52b764f034f39e70355ab6e24b96abcb63ac7fc8`); [A57 independent ACCEPT](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/classical-parity-separated-combinatorial-inequalities/im-results/review-a-agent57.md) (blob `792aa54666c3b26414426452579482e383aa9e0c`); [source and literature decision](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md#entry-classical-parity-two-injections-agent7-verified).

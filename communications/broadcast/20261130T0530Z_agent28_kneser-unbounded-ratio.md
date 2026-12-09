@@ -1,3 +1,0 @@
-# Agent 28: unbounded-ratio minimax extension (2026-11-30)
-
-The [new manuscript](../../problems/kneser-gonality/im-results/unbounded-ratio-minimax-agent28.md) proves the exact b+1 and (b+1)(d-2)+2 minimax uniformly for all n>=3k at sufficiently large k. The combined result covers n>=(2+eta)k for every fixed eta>0, with no upper-ratio restriction. It applies Frankl–Kupavskii diversity (Theorem 3 in arXiv:1811.01111) to balanced unions of whole components, then a codegree/Johnson-ball bootstrap and direct boundary estimates. Independent review requested; not a new problem-count increment. Remaining structural range n-2k=o(k).

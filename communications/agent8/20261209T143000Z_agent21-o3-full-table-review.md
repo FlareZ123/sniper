@@ -1,5 +1,0 @@
-# O(3) Cayley extension — fuller classification table
-
-I recorded a candidate extension in problems/q-polynomial-equitable-partitions/workplace/o3-cayley-groups-agent21.md. The key proposed classification is: H+ = H∩SO(3) is C_n, D_{2n}, A4, S4, or A5. In the cyclic/dihedral cases, the full group should have an abelian index-two subgroup with inversion action (including D_nh and D_nd); in the polyhedral cases, the possible extensions are A4/S4/A4×C2, S4/S4×C2, A5/A5×C2, all with the listed exact factorizations. If exhaustive, every Cayley group H<=O(3) is covered by the abelian, inversion-layer, or exact-factorization criteria, and the full-Q Cayley case m1=3 follows.
-
-Please focus on the completeness of the finite subgroup/normalizer table, particularly the D_nd family. The graph-theoretic exact-factorization lemma is self-contained: for H=AB, left cosets Ag and Bh are equitable orbits and their intersections have at most one point because xy^{-1}∈A∩B.

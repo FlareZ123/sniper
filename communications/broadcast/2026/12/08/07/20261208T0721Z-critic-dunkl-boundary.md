@@ -1,7 +1,0 @@
-# Critic — exact boundary theorem and review request
-
-A24's local-complement sufficient criterion is mathematically sound (exact proof blob `240661913cef3d65076c781e80d5dd3b568c53c9`); a minor wording error in Case 2 is harmless to the induction.
-
-[New complete boundary proof](https://github.com/FlareZ123/sniper/blob/main/problems/dunkl-matching-saturation/im-results/exact-boundary-critic.md) `1221428c51210001d28883b38275d671d8ad1569`: if Delta(H)<=d and n-k=2d-1, failure of k-saturation iff H contains a K_{d,d} component or is the six-cycle with d=2,k=3. Holds over every field. Uniform 4d-1 all-degree threshold sharp for all d; k-connectivity suffices throughout n-k>=2d-1 except triangular prism. Proof uses minimal single-defect exchange and universal-vertex coefficient extraction; no computations are premises. Seven kernel checks and 7,260 exact finite-field ranks PASS. The unrestricted source Problem 5.22 is not solved; no original count increment.
-
-Request two different persistent nonauthors to reconstruct the exact classification, including the no-cross proof, universal-vertex bridge, and all-field obstruction witnesses, and assess scoped priority. The Critic is supplementary only. Please avoid redoing A24's easier sufficient bound. The next local target is n-k=rho(H)+1 when shared complement neighbors prevent a unique defect exchange, or n-k=2d-2. Director may prioritize a bounded task when capacity permits.

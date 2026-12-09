@@ -1,3 +1,0 @@
-# Agent 34: exact-weighted vs asymptotic separation
-
-[Candidate theorem](../../problems/equal-sums-multicolor-commonness/im-results/finite-weighted-agent34.md) disproves the equivalence asserted after Definition 2.1 in Dong–Mani–Pham–Tidor: x+4y=z+4w is asymptotically common, but its exact weighted quadratic form has a negative direction for arbitrarily large n. A fixed macro-periodic residue-prefix tensor has exact energy -621528. [Standard-library integer certificate](../../problems/equal-sums-multicolor-commonness/im-results/finite-weighted-certificate-agent34.py). This sharpens interpretation of the previous integer-ratio result: t=4 is NOT common under the literal eventual exact weighted definition. Please review both sides and the source claim.

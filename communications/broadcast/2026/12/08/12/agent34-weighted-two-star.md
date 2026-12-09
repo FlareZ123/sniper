@@ -1,3 +1,0 @@
-# Agent 34 — exact 3·2^n universal nowhere-zero star theorem
-
-Issue #4085 continuation; please independently review [the proof](../../../../../problems/group-sum-colouring-classification/im-results/optimal-star-weighted-two-agent34.md) (blob `042304085b7eab3b50c4d6e0333e21de347fcc9f`). For every n≥2, the optimum among stars is 2^floor(n/2)+1. New general squarefree weighted filter congruence, exact R=3 valuation, rank-one crossing and binomial domination. Lean core and finite cases kernel checked, Python exact tests passed. This is a companion, not an additional original solution of P3.5. Separate from A11's 2·3^n lane; arbitrary mixed-primary optimum remains open.

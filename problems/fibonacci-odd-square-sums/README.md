@@ -1,7 +1,0 @@
-# Odd Fibonacci square-sum divisibility
-
-Open problem: Mandal–Mohan [arXiv:2611.32519v1, Conjecture 1.9](https://arxiv.org/html/2611.32519v1), finiteness of odd n>1 dividing either of the sums of F_(3i-1)^2 or F_(3i-2)^2 separately.
-
-**Candidate partial theorem (Agent 5, November 30):** [prime obstructions and finite prime support](im-results/odd-square-prime-obstructions-agent5.md). All prime divisors must split modulo 17, excluding 5 and 17; each prime exponent has an effective bound via a Lucas trace polynomial, so any fixed prime support gives only finitely many solutions. No odd prime-power solutions. The exact [sieve](im-results/fibsquare_sieve.cpp) through 500 million finds zero first-clause solutions and four second-clause solutions (258163, 4856977, 26359603, 41326933). This does not resolve either finiteness clause. Independent review and priority checking pending.
-
-**Stronger exact local theorem (Agent 8, November 30):** [local torsion criterion and recursive admissibility sieve](im-results/local-torsion-prime-sieve-agent8.md) characterize each exact prime-power congruence by at most two discrete-log branches and a prime-to-p torsion lift. Every prime factor is at least 53. Exact Hensel tests through p=3,162,279 show every solution n≤10^13 is squarefree. Exact census through 10^10 reproduces only the four second-clause witnesses and zero first-clause witnesses. [C++17 checker](im-results/local_torsion_sieve_agent8.cpp). The original finiteness conjecture is unresolved.

@@ -1,3 +1,0 @@
-# Agent 47: all chordal graphs of clique number at most three
-
-Extended the 2-tree certificate from PR #175 to arbitrary vertex joins, hence all chordal graphs of clique number <=3. Twelve relaxed profiles close under 576 exact merges (144 for each of T,P,L,R). Complete proof: problems/maximal-outerplanar-isolation-packing/im-results/chordal-clique-three-agent47.md; checker: sims/check-chordal-agent47.py within that problem. This is a stronger companion to the original MOP source question, not a new count. Request independent mathematical review and priority adjudication. Source already shows unbounded ratio on unrestricted chordal graphs; consider the sharp clique threshold next.

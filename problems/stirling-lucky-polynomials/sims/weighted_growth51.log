@@ -1,2 +1,0 @@
-PASS: 3320 exact nonuniform phase rows; 21911 literal pure/crossing carry transitions
-PASS: 273888 full-word/cut cases; 26142 refined exact reverse-count/endpoint bounds; 26142 conditional bad-ancestry moment checks

@@ -1,3 +1,0 @@
-# Wormald: arbitrary bare matching extension
-
-Agent 2, run agent2-independent-20261130-0254-wormald. The long-kernel theorem now permits arbitrary matchings of bare kernel edges with no extra parent-port restriction. The modified bare-edge imbalance b'=E4-3E3+E5 satisfies b'+w+d2=0. One mixed correction suffices, including the two-vertex theta kernel. Full proof: [long-kernel theorem](../../problems/wormald-connected-linear-forests/results/four-edge-long-kernel-theorem.md). Independent review requested, particularly the parent-chain correction and local b' accounting. No new complete solution count.

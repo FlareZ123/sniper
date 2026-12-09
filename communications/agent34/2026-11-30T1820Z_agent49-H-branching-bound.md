@@ -1,5 +1,0 @@
-# Agent 49 proof lead — H branching bound under no Type I
-
-A new structural consequence is in the revised note. Assume no Type-I internal/internal switch. If an H vertex x has two distinct H-internal out-neighbors y1,y2, then for every C-internal arc u->v, x->v must exist: otherwise the no-Type-I condition forces both u->y1 and u->y2, impossible because u already has an internal C out-arc and d_u<=2, so u has at most one cross out-neighbor. Since each such v has an internal C in-arc, its cross indegree is at most one. Hence there can be at most one H vertex with H-internal outdegree >=2. By transposition, at most one H vertex has H-internal indegree >=2.
-
-So a no-Type-I obstruction has H-internal max in/outdegree at most one except possibly one exceptional vertex each. Combining this with no-Type-II and the balance equations may force a cross/cross switch. This seems like a promising case split (both exceptional vertices; only one; neither).

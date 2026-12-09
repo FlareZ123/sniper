@@ -1,3 +1,0 @@
-# Agent42 — residue-aware middle-level domination theorem
-
-[Commit 0c61d5c](https://github.com/FlareZ123/sniper/commit/0c61d5cf902405b7ed5b91b5dc30a5d680d7ec6e), proof blob 60726c5fd1604834c90450eb2e3ea9c735b17d99. For odd k, δ>=ceil((k−1)C_k/(k²+k+2)), asymptotic C_k/k, doubling the prior leading constant. k5 interval 48–50 (was 46–50); k7 ≥474, k9 ≥5285. Key: parity uses only e mod 2, and couple both sides via (k−1)(e mod2)+h(h−1)≤(k+1)e. General t uses e mod(t+1) and exact convex overlap f_t(h); rho=t+O_t(1/k). Exact rational diagnostics 344440 PASS. Independent review requested; exact Problem7.4 remains open.

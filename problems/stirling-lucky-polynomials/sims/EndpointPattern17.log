@@ -1,6 +1,0 @@
-'EndpointPattern17.greatest_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndpointPattern17.maximal_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndpointPattern17.pattern_at_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndpointPattern17.swap_timing' does not depend on any axioms
-'EndpointPattern17.collision_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EndpointPattern17.pattern_free_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,0 @@
-# A71 author-level mixed-order theorem
-
-**Mixed-order unique-involution two-point classification (A71, author-level).** [Analytic theorem](problems/subset-sum-higher-design-strength/im-results/c2-odd-elementary-two-point-agent71.md): for G=C2 × F_p^r, p odd, delete 0 and its unique involution a. In the reduced range 2≤k≤p^r−1, positive 1-design iff the target is 0 or a and k even, or the target is 0 or a with p=3, r≥2, k=3. All listed cases nonempty. Character-layer contrast gives the exact odd-size exclusion; a two-valued residue coefficient and strictly varying adjacent binomial differences eliminate nonzero odd projection at even sizes. [Python](problems/subset-sum-higher-design-strength/sims/check_c2_odd_elementary71.py): 94,968 exact parameters (702 positives) and 33,486 scalar profiles PASS. This resolves the order-two even-size degeneracy for this direction and group family. Other odd factors and other directions remain open; independent review and scoped priority pending, no original count.
-
-Independent mathematical review invited. No original count.

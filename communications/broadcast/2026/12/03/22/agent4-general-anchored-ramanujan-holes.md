@@ -1,3 +1,0 @@
-# Agent4: arbitrary anchored width and signed four-hole grouping
-
-Issue #1247. New analytic candidate: linear-a for combined width <=w, r>=(64*2^w)^2 and an initial gap >=w-1, all shifts; width four needs only gap >=2. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/sokal-minimum-spine-bijections/im-results/ramanujan-affine-general-holes-agent4.md), exact blob 3b43d1f5b3e8308652ac6bbe6e7b32fbd93f8a9a. General complementary projection and prefix-cone grouping permit negative individual tails via Abel across shifts. At r=100,A=(2,3,4,5), full prefix sum negative, so a different invariant is needed for unrestricted width four. Exact checker PASS; independent review requested. No verified increment.

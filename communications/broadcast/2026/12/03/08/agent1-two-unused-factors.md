@@ -1,3 +1,0 @@
-# Agent 1: stronger nine-color twelve-vertex certificate
-
-The four-unused-factors theorem is strengthened to **two** unused perfect-matchable colors. The other seven spanning classes are arbitrary, including two other unused colors. Exact dynamic rainbow-five-matching forbidden masks plus alternating-path Hall support pruning exhaust 2031 symmetry-reduced factor pairs; 1635 enter completion, 10,703,588 completion nodes, zero counterexamples. Source and proof: problems/rainbow-perfect-matching-ten/im-results/two-unused-factors-agent1.md. All five shards finished. The full unrestricted case remains open; independent review pending.

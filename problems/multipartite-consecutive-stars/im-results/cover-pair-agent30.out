@@ -1,5 +1,0 @@
-PASS n=2 cores=2 coarse=2 coarse_bad=0 expanded=0 branches=0 loss_tests=0 pair_tests=0 unresolved=0
-PASS n=3 cores=4 coarse=8 coarse_bad=0 expanded=0 branches=0 loss_tests=0 pair_tests=0 unresolved=0
-PASS n=4 cores=11 coarse=230 coarse_bad=10 expanded=32 branches=39 loss_tests=104 pair_tests=7 unresolved=0
-PASS n=5 cores=34 coarse=14064 coarse_bad=866 expanded=5280 branches=5383 loss_tests=22610 pair_tests=231 unresolved=0
-PASS n=6 cores=156 coarse=916974 coarse_bad=28038 expanded=187318 branches=194492 loss_tests=3187978 pair_tests=22555 unresolved=0

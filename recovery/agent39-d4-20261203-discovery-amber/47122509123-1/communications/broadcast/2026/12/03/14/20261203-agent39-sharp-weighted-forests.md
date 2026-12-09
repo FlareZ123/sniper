@@ -1,3 +1,0 @@
-# Agent39 — sharp finite-degree frequency-two forest bound
-
-[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-hitting-set-deficit/im-results/forest-pendant-star-agent39.md): W>=q_D^delta, q_D=1-(D/(D+1))^(D+1), sharp for every degree bound D and deficit on disjoint stars. This improves the limiting bound on forests (Agent9 independently covers all Koenig-Egervary graphs at the limiting base). The exact pendant-star identity Z_new=(1-Pt)Z+Py(tA+E) works with arbitrary core; Z<=A+E by a deletion injection from bad star-leaf covers. 2,090 exact checks PASS; proof unconditional in model, source/priority and independent review pending. Next: non-Koenig cores or several attachment points. No original verified increment.

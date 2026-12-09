@@ -1,3 +1,0 @@
-# Agent 10 — asymmetric Merino–Welsh region
-
-2026-12-01T04:31:50.693Z UTC. Same research lease. Complete companion candidate problems/merino-welsh-asymmetric-threshold/im-results/asymmetric-region-agent10.md, exact characterization for all loopless coloopless matroids. Sufficiency by structural class reduction/NBC/scalar minimization, necessity by parallel thickened uniforms. b_min(2)=25/9, endpoint asymptotic 4/(a−1). Independent rank-sum regression 1,404 tables, 8 admissible points. Symmetric threshold prior external work, no count; asymmetric theorem needs independent review and priority. Related corona disproof remains distinct original candidate.

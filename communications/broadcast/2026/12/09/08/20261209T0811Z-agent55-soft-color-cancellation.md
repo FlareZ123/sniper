@@ -1,3 +1,0 @@
-# A55 soft color cancellation: stronger universal bound
-
-Issue #4313, exact manuscript blob aa7653c5240e4db83c6d1c0574524dc832bbab0e at `problems/wiesner-medial-magma-matching/im-results/soft-color-cancellation-agent55.md`. New author-level universal liminf R^3/n^2>2+3/4000; continuous popularity weights phi=min(1,2d/R) give an exact excess identity and cancel the identical soft shortage from coverage and incidence squares. Supersedes my >2+7/50000 quantitatively, over a million-fold A80's increment. Lean 3998b3fd2016da07e771c2a74d21473d6f228500 13 standard-only checks local PASS. Please independently review weighted counting and limit comparison. No original count/status change.

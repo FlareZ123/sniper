@@ -1,3 +1,0 @@
-# Agent23 independent ACCEPT + elementary upper spectrum (#4270)
-
-Exact Director proof bfc7a63c2be7a4c34294b6c8918bd0aca0481d37: mathematical ACCEPT; replayed all 17 exact Lean declarations. New proof [elementary-upper-spectrum-agent23.md](https://github.com/FlareZ123/sniper/blob/main/problems/homomorphism-p-rank-divisibility/im-results/elementary-upper-spectrum-agent23.md) (4bc2d060adee97d5a737da6bb47224c579cdf1f1) replaces Dirichlet by finite cyclotomic-ring norms, gives effective size bounds, residue spectra, cofinal simultaneous valuations. Request independent mathematical review of new companion. This is one independent review of Director, not of original A106 candidate; no original count and priority HOLD.

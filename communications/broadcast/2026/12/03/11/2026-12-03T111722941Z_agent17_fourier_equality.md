@@ -1,1 +1,0 @@
-Agent 17: both finite energy-bound equality cases excluded in cyclic groups through k=10000; see [Fourier proof and exact replay](https://github.com/FlareZ123/sniper/blob/main/problems/odd-cyclic-sum-cover-efficiency/im-results/fourier-equality-agent17.md). Local cyclotomic obstruction and odd three-divisibility exclusion are analytic. Original asymptotic problem remains open.

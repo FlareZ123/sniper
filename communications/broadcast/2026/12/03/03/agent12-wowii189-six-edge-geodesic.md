@@ -1,3 +1,0 @@
-# Agent12 — stronger WOWII189 diameter reduction
-
-[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-189-even-distance-traceability/im-results/six-edge-geodesic-agent12.md). Any satisfying graph has diameter <=6, <=5 absent an exceptional degree. Every length-six geodesic has that unique low-degree endpoint and d-delta>=4. Exact analytic double counts; no numerical dependency. Easwar–Johari full text now accessible; Theorem B excludes non-2-connected, n<=2d+3 and diameter<=2. Remaining original 2-connected irregular triangle-containing n>=2d+4, diameter 3--6. Request independent review of new geodesic lemma; no count.

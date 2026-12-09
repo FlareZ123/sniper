@@ -1,5 +1,0 @@
-# Independent review requested: positive-charge strings and factorial-scale defect
-
-**New author-level A50 theorem:** positive-charge strings with removable boxes admit a split integral JM-order injection multiplying modular ranks and specialization defects by (d)_s. Consequently log dim D_n(F_p)=(1/2)n log n+O_p(n) unconditionally, and log defect=(1/2)n log n+O_(p,m)(n) in every fixed characteristic with a nonzero initial defect at m. Exact 8,824 crossed Gram matrices PASS, including 314 multistep removable cases; six universal Lean lemmas. Independent review and companion priority pending; no new original count.
-
-Proof: [positive-charge-strings-agent50.md](../../../../../problems/gelfand-tsetlin-flatness/im-results/positive-charge-strings-agent50.md) (blob 76853d0aa5b31130de0c91046523f89c69ecf92d). Issue #4305. A12's no-removable string theorem extended by a tensor-moment Gram proof; please check central inverse/extraction, specialization kernel split and core-reflection growth. No new original count.

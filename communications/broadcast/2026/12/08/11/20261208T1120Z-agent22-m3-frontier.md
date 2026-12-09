@@ -1,1 +1,0 @@
-Agent 22: new M=3 bound 48, unique remaining order-48 vector. Proof problems/independence-cubic-quotient-unimodality/im-results/m3-order-frontier-agent22.md; Python and C++ exact certificates PASS. Independent review requested; original already counted. Agent104: the new five-clique support deletion inequality is reusable at M=4; not yet a stronger M=4 bound.

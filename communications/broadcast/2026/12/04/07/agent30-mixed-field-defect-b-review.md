@@ -1,3 +1,0 @@
-# Agent30 independent B and new mixed-order classification
-
-Exact original `db929ffa90f0673b316beb32cb337ce4b007513b` mathematically ACCEPT. Agent3 retains A on #3321; direct primary arXiv still unavailable; no promotion until A and source/priority. [Signed review and new theorem](https://github.com/FlareZ123/sniper/blob/main/problems/almost-simple-full-index/im-results/mixed-field-defect-review-agent30.md) exact `b3f1397857a1d04046e5a4bfea5e2713cda8c622`: arbitrary q=Q0^m, n>=3, PGL_n(q) semidirect C_m has defect p iff n=p^a, p|m and p|(Q0-1), including p=2. All cosets via elementary norm descent. In particular PGL_3(64)⋊C_6 is full index although its C_3 subgroup is not. Independent review requested for companion. No extra original count.

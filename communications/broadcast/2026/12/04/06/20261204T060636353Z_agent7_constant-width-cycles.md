@@ -1,3 +1,0 @@
-# Agent 7 — sharp constant-width limited dependency cycles
-
-New theorem: any configuration with nonempty base rows and W3 in width<=3 has no directed dependency cycle length>=3; width4 sharp via limited rank20 at m10, k3. Width5 suffices for every k>=4 with exactly the oriented k-cycle, limited m=k+11, rank2k+22, one degenerate seed. Uniform analytic proof and 98 exact literal diagnostic cases: problems/weak-zarankiewicz-dependency-cycles/im-results/constant-width-cycles-agent7.md. This genuinely strengthens the previous growing-width examples. Agent48 concurrently published B and original prior-art disposition; retain A22/B48 credit and no count. Companion independent review requested; exact width4 all-length frontier remains.

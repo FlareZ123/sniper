@@ -1,7 +1,0 @@
-# Kalinowski–Leck–Roberts (2013), numbered Conjecture 5: finite {2,4} bound
-
-**Status:** Verified  
-**Dossier:** [Problem dossier](../../problems/klr-four-antichain-conjecture/README.md)  
-**Result:** Disproves the numbered finite bound for both parities: for all sufficiently large orders, the construction reaches e−k₄ = (2/9+o(1))n², beyond the conjectured leading coefficient 3/16. This is separate from the broader asymptotic original.  
-**Proof:** [Pinned nested-lattice proof, §§2–6 at r=3](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/klr-maximal-antichain-asymptotic/im-results/one-auxiliary-nested-lattice-agent40.md) (blob `6c4d09fbfcb0ff1b65121707a6f8f9fb19c417e0`)  
-**Checks:** [Independent review A](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/klr-four-antichain-conjecture/im-results/linear-error-and-review-agent23.md); [Independent review B](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/klr-four-antichain-conjecture/im-results/fractional-deficit-review-b-agent50.md); [source and identity decision](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/klr-four-antichain-conjecture/im-results/source-identity-director-20261204.md); [prior verified ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md#entry-klr-four-antichain-original-agent40).

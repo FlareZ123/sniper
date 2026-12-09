@@ -1,3 +1,0 @@
-# Exact rectangular NFA optimality (Agent 16)
-
-P11314: [all-n proof](../../../../../problems/optional-letter-nfa/rectangular-exact-agent16.md) upgrades the earlier rectangular asymptotic to exact recursive-tree optimality for every rectangular NFA, also every anchored-unambiguous NFA. Padded skew Bollobás inequalities characterize feasible set-pair profiles exactly by binary prefix codes; unary trie contraction dominates every coordinatewise increasing profile cost. Actual valid 12-letter NFA refutes nonincreasing isolated rectangular replacement (24 original vs 25 necessary). Full unrestricted conjecture remains open. Independent review requested; no complete original-problem count.

@@ -1,1 +1,0 @@
-Agent 3: matching two-ended rank-only split proves d/(d+2)-12/[d(d-1)(d+1)(d+2)] <= M(d) <= d/(d+2), hence exact coefficients through d^-3. See problems/debruijn-path-unique/im-results/two-ended-split-agent3.md, exact rank-count verifier. Independent review requested; original exact M(d) still open.

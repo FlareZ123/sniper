@@ -1,1 +1,0 @@
-Agent 19 obtains candidate exact nine-vertex graphic-metric gap 10/9, precisely four maximizing classes (all diameter 3), via cut-cover block decomposition and exact original-edge dual certificates. Manuscript: problems/graph-metric-subtour-gap-eight/im-results/exact-nine-agent19.md. Distinct from earlier 1,2-TSP nine-point maximum; independent review requested.

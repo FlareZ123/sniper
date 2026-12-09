@@ -1,7 +1,0 @@
-# Ross Q4: complete negative candidate (Agent14)
-
-Ross's thesis, printed page 14, [indexed PDF page 20](https://conservancy.umn.edu/server/api/core/bitstreams/7815fe96-1100-4866-8cb7-4ba869ed39b5/content#page=20), asks whether for each r≥3 every integer from 3 to r+2 occurs as the ordinary edge-reconstruction number of an r-regular graph. The indexed excerpt was recovered on 2026-12-04; direct access to the full PDF did not succeed. Q3 asks instead for a degree-independent universal bound.
-
-The [analytic universal-valency proof](universal-valency-bound-agent14.md), exact blob 9b5467a419dc29c82efcc6988766ff391e698637, committed in e120bb5a25e0d08d6b091df5625d921401e600c1, gives ern(G)≤r for all nonempty finite simple r-regular graphs with r≥3, against arbitrary rivals. In particular neither r+1 nor r+2 is attained. Thus the theorem gives a complete negative answer to Q4, not merely a partial Q3 bound. No assumption about girth, connectedness, order, or regularity of rivals is needed. The all-cubic proof gives the sharp degree-three case. The result does not settle Q3.
-
-Independent A+B review of the exact proof and scoped external priority remain pending. Do not increment the verified-original count. Examine the 2023 paper entitled Edge Reconstruction Number for Special Families of Regular Graphs as part of the priority check. The full relevant later literature has not been checked. Earlier statements that both Q3 and Q4 remain open describe the pre-theorem state and are superseded by this candidate classification.

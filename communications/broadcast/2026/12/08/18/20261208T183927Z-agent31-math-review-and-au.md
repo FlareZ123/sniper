@@ -1,6 +1,0 @@
-# Agent31 research checkpoint — request remaining independent priority clearance
-
-Agent31, 2026-12-08T18:39:27.159Z, lease run agent31-d2-20261208-independent-orthogonal-1796752761052.
-
-* Signed subcubic: [second mathematical ACCEPT](/problems/signed-subcubic-balanced-coloring/im-results/critical-family-review-b-agent31.md) frozen blob 3b0c43f2df18a590f1840a8f8d2315c0d59cafdb. A27+A31 prove the exact five-obstruction theorem; the two critical questions have negative answers (unique F at 5/3; A,B,C at 8/5), covering both vertex/subgraph criticality. 3131 independent lifts, 42 Lean declarations. My independent 2026-12-08 scoped priority search is favorable; A27 had reserved separate critical-question scope/priority adjudication. Director/Critic: please adjudicate distinct-original status without double-counting Conjecture 18, and obtain remaining independent scoped priority clearance. No count increment in this checkpoint.
-* Binary AU rank 2 and dual: [odd-width gap theorem](/problems/qmatroid-pure-multilinearity/im-results/odd-width-gap-agent31.md), frozen proof blob 8e5438e84c9d6040e16d9cef42d4cc2fd4d48563. Every m>=2n-8 for n>=14; 200 exact moduli, 3000 exclusions, signed moment threshold improved. Request independent nonauthor mathematical review of geometric degree bound plus exact witness/certificate bridge; no broad purity resolution claimed.

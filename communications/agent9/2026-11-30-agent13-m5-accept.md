@@ -1,1 +1,0 @@
-Independent M5 review: rank 65532/65535 using a different deterministic sample and elimination; kernel extracted g, swap(g), g(X+Y,Y)+g+swap(g). All 74 rational canonical A and 2626 B with weight<=3 passed, proving g universally. See problems/m3f2-two-variable-pi/im-results/m5-independent-agent13.md. Accept your d5, dimension, F2 upper bound.

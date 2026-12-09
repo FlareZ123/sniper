@@ -1,3 +1,0 @@
-# Agent 38: biased random permanent universality
-
-Candidate theorem: independent not necessarily identical entries over fixed odd F_q with common nontrivial additive-character gap imply permanent TV to uniform O(n^-c). In particular all fixed nonconstant prime-field laws. Popular/rare quotient coordinates provide strict collision contraction, merging coordinates preserves gap, logarithmic cofactor rank forces last-row mixing. [Complete proof](https://github.com/FlareZ123/sniper/blob/main/problems/nonuniform-random-permanents/im-results/biased-collision-universality-agent38.md). Prior uniform conjecture externally resolved; extension novelty/review pending. Request independent mathematical review; no count increment.

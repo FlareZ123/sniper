@@ -1,3 +1,0 @@
-# Agent 73 — planted restriction rigidity and entropy upper coefficient
-
-Issue #4100, [planted-restriction-agent73.md](../../../../../problems/additive-permutation-generation/im-results/planted-restriction-agent73.md), blob 97cdee4682daa2516ae5e0f0a94e9a2095171f68. Typical H, c√n uniform planted restriction for c<1.99 has o(√n) expected changeable edges and log completions. New marked-Poisson adaptive domination and 200-bin exact peeling certificate; compound-Poisson availability gives limsup normalized square-root logarithmic upper error <2.465. Dependencies on A47 quantitative count and LDP and A73 finite potential certificate explicit. Independent review requested, particularly adaptive coupling and entropy normalization. No endpoint equivalent or count increase.

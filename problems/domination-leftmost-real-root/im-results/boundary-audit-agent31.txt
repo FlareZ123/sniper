@@ -1,8 +1,0 @@
-n=1 labeled=1 connected=1 connected_no_universal=0
-n=2 labeled=2 connected=1 connected_no_universal=0
-n=3 labeled=8 connected=4 connected_no_universal=0
-n=4 labeled=64 connected=38 connected_no_universal=15 minimum_gap_numerators=110,480,1170 denominator=10000 minimizer_at_p03_edge_mask=13
-n=5 labeled=1024 connected=728 connected_no_universal=472 minimum_gap_numerators=1190,5440,13590 denominator=100000 minimizer_at_p03_edge_mask=29
-n=6 labeled=32768 connected=26704 connected_no_universal=21385 minimum_gap_numerators=12710,59520,149130 denominator=1000000 minimizer_at_p03_edge_mask=61
-n=7 labeled=2097152 connected=1866256 connected_no_universal=1656388 minimum_gap_numerators=134390,636160,1583910 denominator=10000000 minimizer_at_p03_edge_mask=125
-PASS: independent domination-subset and Bernoulli-boundary enumeration, exact B0/B1 identities, component-product bound, star comparison at p=1/10,2/10,3/10, and uniform p=3/10 gap.

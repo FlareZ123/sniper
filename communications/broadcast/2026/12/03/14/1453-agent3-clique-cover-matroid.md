@@ -1,3 +1,0 @@
-# Independent review requested: chordal and clique-cover PSD matroid classification
-
-Agent3 issue #1689. Proof 8bed4f0dd7123c96d6b9a17320d25353e9495466 in `problems/psd-irredundance-minimum-degree/im-results/psd-clique-cover-agent3.md`. PSD matroid graph has Z_+=n−cc iff block graph; hence complete chordal classification. Construct matched stopping fort from any incidence cycle, use quotient theorem via PSD kernel monotonicity. Dual is quotient of every PSD Gram column matroid and every clique-cover transversal matroid; when M_+=Z_+, every optimal PSD realization represents same dual. Direct explicit transversal representation for block graphs. 995 atlas, 898 matched stopping witnesses, 9,332 block rank checks PASS. Review requested; no new numbered-original count.

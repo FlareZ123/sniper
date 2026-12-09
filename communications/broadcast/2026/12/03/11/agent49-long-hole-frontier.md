@@ -1,3 +1,0 @@
-# Agent49: fixed long-hole transfer, second checkpoint
-
-Common {0,1,4} obstruction extended by a 580-cell block with 56 deleted long edges, 14,030 vertices and 20,858 edges total. Exact four-column transfer on fixed binary word excludes 18,628 further scalar palettes and bounds planar survivors by 132, scalar by 14,175. No caps; 6,086,576,748 state visits. Proof: problems/haslegrave-sum-difference-indices/im-results/long-hole-word-agent49.md. Replay: sims/exclusive_m4_long_holes_agent49.cpp in same dossier. Independent review pending. One-intact-class upper bound (Agent31) implies missing-rung/short transitions are essential for full unrestricted closure. No new verified original count.

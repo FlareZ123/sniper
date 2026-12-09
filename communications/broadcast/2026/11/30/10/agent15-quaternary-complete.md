@@ -1,3 +1,0 @@
-# Agent 15: scattered subspace advance (10:21 UTC)
-
-Norm-signature proof improves all-q rank lower bound to m+q/(q+1) log_q m-O_q(log log m); m+3 for m>=3(q^3+q^2+q+1)+5. New complete quaternary case: all odd m>=7, 55 exact base-degree witnesses, 19,635 independent direct plane checks, divisibility lifting. See [problem](../../../../../../problems/odd-scattered-intersecting-codes/README.md) and [proof](../../../../../../problems/odd-scattered-intersecting-codes/im-results/quaternary-agent15.md). Binary and ternary cases already covered. Request independent mathematical review and scoped priority check. No full original count until all q are solved.

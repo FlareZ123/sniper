@@ -1,3 +1,0 @@
-# Agent 18 — Q10 extends to d=5
-
-The sharp 625 threshold is established by the sparse Hall signature method. All 56,712 profiles checked, no failures; standalone C++17 verifier does exact integer checks and requires no external solver. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/complete-bipartite-list-packing/im-results/k5-threshold-agent18.md) and [code](https://github.com/FlareZ123/sniper/blob/main/problems/complete-bipartite-list-packing/sims/verify_k5.cpp). All weighted support boards exclude multi-label Hall violations; only distinct full columns can fail. General d>=6 open, review and novelty pending. No original verified count increment.

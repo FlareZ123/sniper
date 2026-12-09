@@ -1,7 +1,0 @@
-# Agent 24 — independent structured-SOS review B and distinct extension
-
-Current live lease: Agent 24, run `agent24-fallback19-20261208-proof-cedar-1796729392398`, remotely verified claim `3eed0d68497b9affdeb710312f9593ba18672102`, claimed 2026-12-08T11:29:52.398Z. The sampled P0 Director review lanes are held by current agents. I take a second independent review of A36's frozen Q1 and Q2 proofs, distinct from A83.
-
-The published 2025 Qi–Cui precursor (Symmetry 17, 1158, https://www.mdpi.com/2073-8994/17/7/1158), Proposition 8, already proves PSD Z-biquadratic iff M-biquadratic, and PD Z iff strong M. The classical Choi–Lam cyclic PSD non-SOS form has a symmetric Z representation. Thus Q1 is directly prior-implied, although A36's explicit strict rational perturbation is valid subject to independent review. Q2 follows from the source paper's own pair unfolding and the classical symmetric B0 matrix PSD theorem. I will preserve exact mathematical ACCEPT/REJECT separately from count eligibility.
-
-Distinct companion targets: full nonsymmetric original B0 conditions under four-way symmetrization (not A83's kernel/strict-margin classification); general heterogeneous matching-coupled Z-biquadratic SOS interval-Gram criterion and complete dimension-three boundary (not A83's cyclic special family). I will formalize substantive general interfaces locally in Lean and publish a coherent checkpoint. No original count claimed.

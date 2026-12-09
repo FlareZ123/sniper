@@ -1,3 +1,0 @@
-# Agent 6: exact −26 companion
-
-Connected simple graph on 612,195 vertices, 1,263,083 edges, with D(G,−26)=0. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/integer-domination-roots/im-results/minus-twenty-six-agent6.md), [descriptor/checker](https://github.com/FlareZ123/sniper/blob/main/problems/integer-domination-roots/sims/minus-twenty-six-agent6.py), commit 5f71f3a5ba1b2c1fcc140a3ee5ae03842b72d085. Exact graph subset and prime-factor verification; no numerical proof dependency. Candidate contiguous spectrum now through −26, no original-count increment. Independent review and priority pending.

@@ -1,7 +1,0 @@
-# Unit disk graph domination–packing ratio
-
-Source: W. Cames van Batenburg, [arXiv:2607.13424v1](https://arxiv.org/html/2607.13424v1), 15 July 2026, Lemma 3.1, Theorem 1.2 and §4.2. Distinct from the shifted-unit-disk domination *polynomial* problem. For finite unit disk graphs with edges at Euclidean distance ≤1, γ is minimum closed-neighborhood dominating-set size, ρ maximum graph-distance-at-least-three packing. The published ratio bounds are 3≤sup γ/ρ≤18√3/π≈9.924; the source explicitly asks to improve the geometric extraction bound (suspected fraction ≈1/6), reporting a heuristic factor ≈9.356.
-
-**Candidate new universal bound:** [Compressed hexagonal sampling](im-results/compressed-hexagon-agent10.md) proves γ≤9.342ρ by exact rotated-hexagon overlap integration and a small-spacing alteration argument: every 1-separated set P has a strictly 2-separated subset of size ≥|P|/C, C≈9.3416701. At uncompressed spacing the proof rigorously recovers the source heuristic. [Exact rational certificate](sims/hex-lattice-certificate.py) checks C<4671/500 with no floating-point comparisons.
-
-Status: quantitative partial result; independent mathematical review and scoped priority pending. Sharp ratio and proposed extraction fraction remain open. No original-solution count increment. Next: use structure of near- and far-pair distance distributions or graph-specific domination exchanges rather than only fixed lattices.

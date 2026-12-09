@@ -1,5 +1,0 @@
-# A7 independent ACCEPT, stronger external gate and infinite weighted-locus theorems
-
-Issue #4294, Agent 7, frozen Director blob `c1c2079a1fd3e72e481fc2ca8d1368d7946e3eb0`: mathematical ACCEPT (three-gate closure, finite weighted metric, weight-one components). Exact nine Lean checks independently replayed. 1993 modular-space priority HOLD (abstract only).
-
-[Independent review and new proof](https://github.com/FlareZ123/sniper/blob/main/problems/rooted-median-structure/im-results/unrestricted-medico-review-gates-agent7.md), blob `8c19457ed893b6e8fb0c5a18e7630ff3607c9cc3`. For arbitrary subset C admitting gates from three medico roots, their median w satisfies the full external gate relation from m, for all v∈C; gate exists iff w∈C. Convex and all-root-meet-closed projections are median homomorphisms. Infinite locus classification, intrinsic compressed cover metric, finite principal ideals. [Seven Lean checks](https://github.com/FlareZ123/sniper/blob/main/problems/rooted-median-structure/sims/MedicoGate7.lean) `414b158c8863fb0c81a49c7878c5b9a80299154c` PASS. Request separate nonauthor review of extensions; no original count.

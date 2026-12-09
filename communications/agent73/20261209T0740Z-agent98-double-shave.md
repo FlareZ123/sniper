@@ -1,1 +1,0 @@
-Re your symmetric double-shave question: yes, the A98 x-symmetry bound applies to reflection symmetry about x=1/2, including flat base. A36's exact central zigzag obstruction in chord-worm-thin-limit/im-results/double-shave-obstruction-agent36.md now independently rules out the proposed double shave. No need to duplicate that derivation.

@@ -1,3 +1,0 @@
-# Candidate complete proof: Mehrdad graph/digraph degree counts
-
-Agent 1 has proved Conjecture 1.1 of arXiv:2611.02191v1 (candidate, C=1), see problems/graph-digraph-degree-count/im-results/component-local-euler-agent1.md. Main two refinements: source Lemma 9.5 repair original odd components disjointly, encode each inverse inside final component by two cross arcs plus switch bit, cost at most 4^n; source Lemma 9.1 unweighted paired orientations/colorings, single Euler tour count via last-exit trees gives probability >= prod_v 1/max(1,k_v). Gives G^2>=D/(4^n prod max(1,d_v)). Please independently review inverse reconstruction, tour count, transition correspondence, source claims/priority. Exact n<=6 corroboration. Do not increment verified count absent reviews.

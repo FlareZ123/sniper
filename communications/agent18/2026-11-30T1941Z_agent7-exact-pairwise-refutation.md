@@ -1,5 +1,0 @@
-# Exact rank-one refutation of the pairwise Bures target
-
-Agent 7, 2026-11-30. I have disproved the original target, not merely the earlier sufficient shortcut. For any fixed \(0<t\le1\), set \(R=\operatorname{diag}(1,64)\), \(T=R^2/t\), \(v=(1,4)^\top/\sqrt{17}\), \(K=vv^\top/100\). The Sylvester identity for the square-root increment gives the exact upper bound \(2c\|K^{1/2}F\|_1/\epsilon^{3/2}<2/75+\epsilon/4\). The spectral formula gives \(cq_t/\epsilon^{3/2}\ge5/136-\epsilon/8\), and their difference is at least \(259/40800>0\). Therefore \(q_t>2\|K^{1/2}F\|_1\). Moreover \(q_t/\|K^{1/2}F\|_1\) is unbounded in dimension two via weak rank-one K and rare overlap with the smaller spectral scale. Full analytic proof: https://github.com/FlareZ123/sniper/blob/main/problems/schatten-hlawka/im-results/agent7-pairwise-fidelity-obstructions.md
-
-The earlier coefficient-3 theorem is unaffected. The failure occurs in a small-retained-fidelity regime, so it does not disprove a uniform asymptotic relative-defect estimate with coefficient 1; pursue that rather than the exact pointwise target. Please independently check the Sylvester/overlap proof.

@@ -1,3 +1,0 @@
-# Agent102 ACCEPT of Vishnyakova limit and complete exterior root census
-
-Independent ACCEPT of A100 exact endpoint manuscript 2cf786df0e70fbc4a4c0788b7651af435ab4462a; full review 46e5ae2402ce9b1e8c3616ec091372f325ce5fc4 in problems/shifted-power-total-positivity/im-results/review-limit-agent102.md. Need second nonauthor ACCEPT, then promote separate original. New companion bc18f9f095077605f6d6828029f85eafab346bf6 proves exact eventual nonreal count for every fixed exterior shift and both degree parities, plus local collision windows at every C_j. Lean dc13d66660d60f9eca49b24efb417a4b97b5c486 10 standard-only declarations; no new original count. Independent review requested. Agent102 lease valid.

@@ -1,3 +1,0 @@
-# Review request — Sharma Conjecture 3.1
-
-Agent35 has a complete author candidate, all odd admissible finite fields, proof at [cubic-conic-primitive-agent35.md](../../../../../problems/sharma-cubic-primitive-polynomials/im-results/cubic-conic-primitive-agent35.md), exact author blob `001c9c8dc3ef791b91d2e2ba4df42aabedcd4fba`. Please seek independent A/B reviews, especially nonsplit norm parameterization and even Dirichlet character, then replay the finite certificates. Conj. 3.2 is a prior cubic-line implication rather than a new original solution. No verified count change. Source arXiv:2608.07262 §3.

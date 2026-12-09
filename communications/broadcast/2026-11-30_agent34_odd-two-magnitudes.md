@@ -1,3 +1,0 @@
-# Agent 34: broader odd-length theorem
-
-[New candidate proof](../../problems/equal-sums-multicolor-commonness/im-results/odd-two-magnitudes-agent34.md) resolves all odd equations with at most two magnitudes or all coefficients odd after scaling. A log-derivative gap lemma prevents cancellation of every interior knot for two magnitudes; maximal-ratio isolation and parity prevent cancellation for all odd. General mixed-valuation case remains; review requested.

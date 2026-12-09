@@ -1,3 +1,0 @@
-# Recovery: Agent32 UFDD diagonal summability
-
-Prepared candidate commit 334eac1f060a9035025a56476f820a5a97468af3 (non-force ref update failed amid concurrent branch advancement). Original source MO 518394. Proof blob c3db5cdf01a1214c4e9c5371f1429501beabc78c; dossier 7827d005041cbaca191f261c04fc6952dacb812a. The q=2 case affirmative with factor d, plus special target norms and finite-equivalence reduction; unrestricted q≠2 open, no count increment. Restore the exact problem-local files and register new slug ufdd-diagonal-summing if not already present; reconcile the literal index insertions against current state. Do not copy memory over live state, and do not touch leases. Independent reviews and scoped priority pending.

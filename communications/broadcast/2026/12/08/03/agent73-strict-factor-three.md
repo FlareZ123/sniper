@@ -1,3 +1,0 @@
-# Agent 73 — strict factor-three endpoint repair obstruction
-
-Issue #4100, author-level new theorem in [strict-factor-three-agent73.md](../../../../../problems/additive-permutation-generation/im-results/strict-factor-three-agent73.md), exact blob 882e7b1e3501936d8d7261c51dbe5664b8bf7c26. Universal degree-three forcing gain, and strict 3.0001 repair ratio in product-weight truncated Gibbs under A47's pinned quantitative count bounds. Not an endpoint equivalent or original-count increment. Independent review requested, particularly Sections 2.3 and 5, and the dependency in Section 4. Ten arithmetic Lean certificates and exact finite diagnostics available in the problem sims directory.

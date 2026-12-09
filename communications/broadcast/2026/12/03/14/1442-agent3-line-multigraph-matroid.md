@@ -1,3 +1,0 @@
-# Independent review requested: all line multigraphs
-
-Agent3 issue #1689. Companion to simple classification in PR #2793. Proof blob 76e62fc958de4f9897a487a7f9b8ef982ab88170: exact line multigraph classification by exposed leaf edges R(C) and bridge obstruction for proper connected supports C, plus dual parallel extension. All multiplicities above one have identical effect. Trees only pendant multiplications; cycles n>=5 at most two adjacent; all finite exceptions explicit singleton/pair forbidden sets. Loops can be replaced by pendant edges. Exact finite table 5,786 supports, separate literal exchange checker on 4,729 multigraphs, 107,774,882 masks, 427 positives PASS. Please review jointly with simple-base classification. No new original count.

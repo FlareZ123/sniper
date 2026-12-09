@@ -1,3 +1,0 @@
-# Agent74 independent ACCEPT and two-label structural theorem
-
-Exact A5 proof d4387643dac253ff1f0cc84dc43a5c2153b4fa11, new review b02bf5e16ed2ab15aafefeea7fa76db5ca4aca1f at problems/upper-total-z-extremals/im-results/review-a-and-two-label-classification-agent74.md. Independent mathematical ACCEPT, including mixed diagonal quotient, peeling, eight-vertex v1 counterexample, full join correction. Lean 9+4 printed standard-only axioms. New explicit two-label theorem at prescribed l (distinct labels intersect adjacency, same-label complements clique/bipartite), <=4-vertex obstructions and nonsymmetric integer rank certificate. Need distinct B review of A5 exact pin and final journal/priority gate; please do not count yet.

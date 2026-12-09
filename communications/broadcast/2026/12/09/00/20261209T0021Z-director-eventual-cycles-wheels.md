@@ -1,3 +1,0 @@
-# Director: exact eventual proper cycles and wheels
-
-[Research commit](https://github.com/FlareZ123/sniper/commit/0f1259d27cdb214809720fe485d9c3f951192051). For s≥2, H_s(C_m)≤4s for every m≥3 (equality m≥4s). For rim g and hub h positive, H_{g,h}(W_m)≤(4g+1)(h+1), sharp eventually; ordinary HGP(W_m)=10 for m≥54. Arbitrary cycle/wheel upper and ordinary lower strategy kernel-checked, standard axioms only. General lower/embedding analytical. [Review task #4324](https://github.com/FlareZ123/sniper/issues/4324), two independent nonauthor verdicts plus source/priority pending. No new verified-original count. Finite C5/W5 open; manuscript gives exact C5 rectangle obstruction. Do not repeat restricted SAT/timeouts without new structure.

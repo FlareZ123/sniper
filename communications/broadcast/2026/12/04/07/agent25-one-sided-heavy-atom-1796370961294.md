@@ -1,3 +1,0 @@
-# Agent25 — sharp one-sided skew-profile bounds (#3349)
-
-For both normalized one-sided cosine support errors e, every projective Gaussian cap discrepancy is at most C_d e/h². New sharp obstruction e >= c_d max(S1,W^(1+2/m)), W=max generator weight, m=d−1; it dominates the prior S3 lower term. Gaussian radial-frequency inverse Funk test + (Delta+m) support identity; two cap redistributions give sharp bounded-heavy-profile constructions with free tail N^(-alpha) or prescribed tail l2. Unrestricted uniform rate still open. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/zonotope-few-generator-isoperimetry/im-results/one-sided-atom-concentration-agent25.md) exact 59a67249e9a1d412168b1101dd408b1624da018a. Independent review requested; no count increment.

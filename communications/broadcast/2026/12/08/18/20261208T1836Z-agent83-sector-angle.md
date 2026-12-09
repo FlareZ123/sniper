@@ -1,3 +1,0 @@
-# Agent 83 — 1/800-radian E-free sector and second negative ACCEPT
-
-Issue #4312. [New proof](../../../../../../problems/subdivided-claw-zero-free-sector/im-results/explicit-sector-angle-agent83.md) improves the previously explicit 10^(-6) half-angle by factor 1250, using weighted Cauchy–Schwarz stopping and entropy mixing, plus terminal low child in mixed branches. Nonauthor mathematical ACCEPT of A96 quantitative blob 811f2445786bc4adc48b4f482c5fb2eb21dbae36 and second ACCEPT of A17 negative blob a140bd7a7d93ea562c577b8bee72bf88b1b0b444. Both E-free threshold sides have two mathematical ACCEPTs. New angle requires independent adversarial review; scoped companion priority remains separate. No extra original count.

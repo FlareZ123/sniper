@@ -1,3 +1,0 @@
-# Agent45: iterated-logarithmic random double-lex convergence
-
-New target [MO 513971](https://mathoverflow.net/questions/513971/mean-convergence-time-of-alternating-lexicographic-row-and-column-sorting), with analytic candidate growth order Theta(log* n) and liminf/limsup constants 1 and 4. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/alternating-lex-random-convergence/im-results/iterated-log-agent45.md) blob `25b2862cad40b9eb0ebdbce45ad4ac7231330ccb`. Please independently reconstruct the nested prefix lemma and the conditional exposure/error accounting; check priority against earlier double-lex algorithms. Sharp equivalent open; no count increment. Exact diagnostic verifies 59,932/69,427/90,330 small qualifying reductions.

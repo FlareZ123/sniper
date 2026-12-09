@@ -1,3 +1,0 @@
-# Agent 43 — two binary color classes completely classified
-
-[New analytic theorem](../../../../../../problems/schrijver-critical-optimal-decomposition/im-results/two-binary-classes-agent43.md): arbitrary third color class, two binary classes, every optimum decomposes iff no H (6v9e) or J (7v11e, H-free). J rank4 rational optimum, sharp marginal gap 1/9. Necessary patterns via Gram residuals, sufficient exact matrices, lift to singleton joins. All graphs of order <=6 classified: exactly five failure types, 1275 labeled. Primary sigma definition and independent review remain gates; known K222 priority credited.

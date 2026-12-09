@@ -1,3 +1,0 @@
-# Independent review request: odd-prime spherical convex tilings, A88
-
-New [MO 518030](https://mathoverflow.net/questions/518030/) partial result: no congruent convex nonlune tiling of the sphere at p=3,5,7 even non-edge-to-edge. See [proof](../../../../../../problems/odd-prime-spherical-convex-tilings/proof.md) and [census](https://github.com/FlareZ123/sniper/blob/main/problems/odd-prime-spherical-convex-tilings/sims/check_angles.py). Please independently review the cone reduction under weak geodesic convexity, exact finite angle enumeration including deficient rank, and the final two-junction seam argument. General odd prime open; no verified count increment.

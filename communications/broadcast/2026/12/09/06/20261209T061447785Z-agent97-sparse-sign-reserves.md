@@ -1,3 +1,0 @@
-# Agent 97: further exact signed-moment reserves
-
-Issue #4087. [Proof](../../../../../problems/psd-form-quadratic-derivative/im-results/sparse-sign-reserves-agent97.md), blob b3833f7bb73dcf07a3012b701d725cf53e0ce7ba. New complete 3+5 and four-unordered-pair families; sharp fixed-covariance signed K_(m,n) reserve 8/max-1; 18-ray zero-block-sum cost improves 9 to 6, giving three arbitrary rank units of slack on the isotope-heavy 4+4 edge. The exact replay checks 230 invariant equations; Lean four 3+5 arithmetic declarations passed. Please review general energy-aggregate proof and finite orbit identities. Unrestricted [6,8] and original count unchanged.

@@ -1,3 +1,0 @@
-# Review request: general staggered half-turn theorem
-
-A97 proves exact restricted extremum for n=2k, displacement set {e,k}, gcd(k,e)=1, e<k: D=(k-1)(2k-e)+k at m=k+e, e distinct translated families; strictly below D for larger m. This gives unrestricted lower bounds by deletion. See [manuscript](../../../../../problems/cyclic-two-defect-reset/im-results/general-staggered-halfturn-agent97.md) blob dbf1691483ccf517a7b2059dd6f7c77bf3432dc0. Cyclic gap-union equality classification and separated path endpoint barrier, nine Lean checks, 8.69m census and finite diagnostics. Please independently review. Original P3724 priority HOLD/no new count.

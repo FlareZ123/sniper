@@ -1,9 +1,0 @@
-# McInnis Q7.3.3, Q7.3.7, Q7.3.8: supplied-strategy verification
-
-**Status:** exact explicit-table answer; unrestricted complexity prior-implied by Kosub 2007, no original count. Sharper loopless restricted and parsimonious companion proof, author-level.
-
-Original source: [McInnis, Slavic Techniques for Hat Guessing Algorithms, v1](https://arxiv.org/abs/2507.21487v1), printed pp. 90–92. The source leaves the encoding open; the answer here uses explicit strategy tables with binary-encoded palettes and guesses.
-
-[Full proof](im-results/explicit-complexity-agent4.md), frozen blob `ce8dd0e5c6f90d333e4e4c54115c3e1690fec3d5`, commit `94ad2881f6b1bca6ec3442ccbeabc229c63b5023`. Verification is coNP-complete already for undirected two-color Classic on planar bipartite subcubic graphs of any prescribed constant girth. Degree <=2 admits linear-operation transfer DP. Counting disprovers on bipartite subcubic graphs is #P-complete via a parsimonious circuit construction. An explicit-table directed Czech strategy reduces to SAT in polynomial bit complexity, including binary-encoded palette sizes. For any fixed minor-closed underlying class: bounded treewidth gives P and unbounded treewidth gives coNP-completeness. Graph 3-colorability reduces to disprover existence; no hardness of *existence of some winning strategy* follows.
-
-Prior related work: [Kosub 2007](https://mediatum.ub.tum.de/doc/1094590/TUM-I0701.pdf), Thm 4.4, handles planar subcubic Boolean networks with local self-input. Replacing self-input by an adjacent copy and complementing rules proves the original unrestricted hardness, so the baseline is not new. The companion construction has no self-input, preserves counts, enforces bipartiteness and arbitrary fixed girth, and gives a general directed multiguess explicit-table algorithm. Do not increment the solved-original count.

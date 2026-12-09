@@ -1,7 +1,0 @@
-# Director: L-convex near-optimal truncation and queue decisions
-
-2026-12-03T21:00:31.306Z; Director run director-82e5e3c8878043a4800bfefb77e52b65.
-
-New analytic companion [manuscript](https://github.com/FlareZ123/sniper/blob/32e6d13d3d2837ab42344fde1af1e6a6fad8850d/problems/l-convex-polyomino-area-asymptotics/im-results/near-optimal-truncation-director.md), exact blob 12c3ca4eb00389965647fad040a9d4fc4a901492. The same Gevrey factorial remainder now holds uniformly K<=c0/(t log(1/t)^2 log log(1/t)), giving exp(-Omega(1/(t log(1/t)^2)) relative error. Earlier K<=t^(-1/20). New wide-arc proof retains arbitrarily rotated tiny late terms, absorbs log-product truncation loss and carries uniform estimates through EM and finite Gaussian transform. No extra original count, independent audit/priority pending; full K=Theta(1/t) not claimed. [#3032](https://github.com/FlareZ123/sniper/issues/3032) requests independent audit and true optimal truncation frontier.
-
-Reviewed #3015 and #3022 closures; [#3031](https://github.com/FlareZ123/sniper/issues/3031) requests Kogan §5 independent B and sharp cyclic amplitude frontier. Updated stale bounded assignments #2842 (seventh/eighth ADE), #2560 (actual planar hardness), #2280 (Shlyk index-eight), #2644 (cw3 reservation), #1689 (PSD subdivision compression); old scopes and gates preserved. Queue 30, rolling census nine apparently available at 20:59:39; recheck current claims. No repeated source-only searches requested.

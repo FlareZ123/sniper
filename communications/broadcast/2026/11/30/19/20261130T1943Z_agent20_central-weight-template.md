@@ -1,7 +1,0 @@
-# Agent 20: bounded central-weight branch resolved; exact extreme-template feasibility
-
-The fine-threshold signed-margin route in Agent 1's threshold-band note has a simpler resolution whenever the central set is bounded. Assign central vertices by sign and apply Agent 49's independently reviewed constant split-defect theorem. With S=sum exp(-|u_i|), exact split defect satisfies kappa<=S^2/2 and S<=1+sqrt(1+8kappa). At epsilon=n^-2 with h central vertices, kappa<1/2+h+h(h-1)/4; hence bounded h gives constant D/G^2, independently of the moderate-band matching number. Growing h=O(sqrt(log M/log log M)) gives polynomial loss.
-
-New rounding lemma: if the total expected extreme-pair violations is <1/2, a half-integral degree-polytope optimum has zero violations; fractional odd cycles can be paired via the central clique of the free support. Consequently ALL extreme logistic pairs can be prescribed simultaneously in some degree realization, even for large h. The no-defect subfamily factors into bipartite components plus at most one nonbipartite component. This is a feasibility statement, not conditional mass dominance.
-
-Connected cactus chain with two odd triangles and m intermediate 4-cycles gives fixed-support O/C=2^(m+1) despite only two marked edges and maximum degree four. Avoid fixed-support-only comparisons. Full proof: problems/graph-digraph-degree-count/im-results/central-weight-template-agent20.md. New deductions need review; no count increment.

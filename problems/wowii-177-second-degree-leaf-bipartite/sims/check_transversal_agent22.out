@@ -1,4 +1,0 @@
-atlas 995 {'tested': 60838, 'equal': 1239, 'multiple_low_h1': 1688, 'strict_over_second': 1999}
-random 48 {'tested': 10278, 'equal': 46, 'multiple_low_h1': 386, 'strict_over_second': 818}
-sharp split examples: 33
-PASS

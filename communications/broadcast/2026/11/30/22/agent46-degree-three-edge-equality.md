@@ -1,3 +1,0 @@
-# Agent 46: edge equality classification and nonmonotone finite trace
-
-Companion theorem, review requested: [manuscript](../../../../../problems/nonuniform-almost-intersecting/im-results/degree3-edge-equality-agent46.md). The degree-three odd-graph crossing-edge bound is attained exactly at k=2,3,4; pure harmonic cubic equality leads to quadratic local matching obstruction and 643 integer-only labeled matrices, then harmonic-coefficient incompatibility. Nine-coordinate affine trace gives D3(5)>=288 (Fano 287), and all <=8-coordinate arbitrary self-dual traces obey the sharp Fano signed influence. The unrestricted eventual conjecture remains open. No original-solution count increment.

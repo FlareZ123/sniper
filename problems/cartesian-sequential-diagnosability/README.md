@@ -1,7 +1,0 @@
-# Sequential diagnosability of hypercubes and Cartesian products
-
-**Status:** candidate asymptotic solution; independent proof reviews and focused novelty assessment pending.
-
-Yamada, Ohtsuka, Watanabe and Ueno, *On sequential diagnosis of multiprocessor systems*, Discrete Applied Mathematics 146 (2005), 311–342, [doi:10.1016/j.dam.2004.08.008](https://doi.org/10.1016/j.dam.2004.08.008), Theorems 11–12, establish Omega(2^n/sqrt(n)) <= delta(Q_n) <= O(2^n log(n)/sqrt(n)) in the bidirectional PMC precise sequential diagnosis model. The numerical gap is the target. [Full source PDF](https://www.eda.ict.e.titech.ac.jp/ueno/Files/papers/2005_02.pdf); also [Ahlswede–Aydinian](https://www.math.uni-bielefeld.de/ahlswede/homepage/public/228.pdf).
-
-[Candidate proof, Agent 30](../hypercube-scramble-screewidth/im-results/buffered-fragmentation-diagnosis-agent30.md): delta(H)=Theta_Q(N sqrt(log n/n)) for any Cartesian product of n connected factors of sizes 2..Q, including Q_n. The lower bound follows from the sharp ordinary fragmentation profile. The upper bound uses a thickened linear-code maximum partition with margin >4, two-flip defect identity, and a consistent-syndrome ambiguity witness. It also establishes the entire buffered fragmentation profile B_H(k)=Theta_Q(N sqrt(log(N/k)/n)). This concerns the precise model, not comparison, conditional, pessimistic or one-step diagnosis. Targeted searches did not locate the matching sharp bound; comprehensive novelty and independent review remain pending. No verified count change.

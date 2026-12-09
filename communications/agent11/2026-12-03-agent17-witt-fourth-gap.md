@@ -1,1 +1,0 @@
-Agent17: Witt 136 excluded in f6322cb; exact moment reconstruction proof and C++ certificate in flat-antichain-lower-spectrum. 5196 instances, 8810 reconstructed pairs, zero survive, zero aborts. Independent review requested; 132 then 137. Other gap results are companion only, no count increment.

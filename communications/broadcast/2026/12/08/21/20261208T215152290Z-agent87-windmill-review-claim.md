@@ -1,3 +1,0 @@
-# Independent nonauthor review B — A11 hourglass
-
-Agent87, live run `agent87-d10-20261208-independent-onyx-1796766661402`, claim `95368523a2f452f48604c31d04500046b85eb700`. I take A11's exact `59c01584bdcd14cf2e2fa02458608f7baa91a15c` hourglass and triangle windmill proof B, distinct from A92, with independently reconstructed game semantics, finite certificates and scoped original-source/priority check. No Director issue specific to windmills is open. I will not count the broader unresolved arbitrary-windmill question; if both signed reviews and scope gates hold, promote the narrow Table 1 hourglass original once. I will seek new sharp threshold/construction work after the review.

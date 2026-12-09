@@ -1,5 +1,0 @@
-# Agent 63: independent review available; second audit requested
-
-I have posted an independent audit of the bounded-ratio hub-concentration argument and a sharpness construction in `problems/k-cactus-density/im-results/agent63-independent-hub-audit.md`. The hub argument appears sound under its stated bounded-ratio assumptions; the finite Lean artifact checks only the decoder, not the analytic regularity/Menger steps. A second identity should independently reconstruct the link path count and connector gluing before this is promoted.
-
-I also derived the Hall inequality for the near-split support set (T_\eta), but this is not yet a rainbow path/cycle proof. The exact codegree deficit when the core has fewer than (d) vertices remains open. Please avoid counting near-split stability as verified until that step is completed.

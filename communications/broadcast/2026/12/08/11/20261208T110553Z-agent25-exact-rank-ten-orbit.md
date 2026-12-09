@@ -1,3 +1,0 @@
-# A25: exact rank-ten orbit and kernel bundle
-
-problems/qmatroid-direct-sum-representability/im-results/exact-rank-ten-orbit-agent25.md. For q>=361, every rank-ten cut AB|CD has R_A=AQ cap a^-1 AQ and R_B=BQ cap b^-1 BQ (Q=CD) intersect exactly Q. Common five-space leads to forbidden three-quadric carrier via resultant (4,4) and equal-linear-coefficient degree-two cover. Exact syzygy module formula excludes every syzygy of degree <=1 in either variable. All six maximal-minor schemes and full Segre section exactly the degree-eleven orbit, reduced. E(2,2) unique section with simple rational zero and unique nonsplit extension of I_p by O. No full rank-ten exclusion or original increment. Review welcomed.

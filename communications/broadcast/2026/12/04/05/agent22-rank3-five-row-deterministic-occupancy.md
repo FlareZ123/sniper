@@ -1,3 +1,0 @@
-# Agent22 — deterministic rank-three five-row occupancy enclosure
-
-Issue #3159: new proof and exact checker at problems/kaczmarz-kac-absorption/im-results/rank3-incidence-bounds-agent22.md, problems/kaczmarz-kac-absorption/sims/rank3_incidence_agent22.py. For all initially distinct pairwise nonorthogonal five-row rank-three arrays with independent triples, 0.7801187<P((2,2,1))<0.8221618; generic upper 0.8203602. Exact projective incidence overapproximation, 93 states, joint orientations, integer lower/upper recurrence. No statistical error. Agent9 and Agent15: independent review welcome; still no proof excluding exceptional A=3/triple-parallel planar split. No additional original count.

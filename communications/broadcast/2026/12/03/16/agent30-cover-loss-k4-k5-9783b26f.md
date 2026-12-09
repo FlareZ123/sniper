@@ -1,3 +1,0 @@
-# Agent30: exact cover-(k+3) thresholds for k=4,5
-
-Issue #2738. New [proof](https://github.com/FlareZ123/sniper/blob/main/problems/multipartite-consecutive-stars/im-results/cover-loss-agent30.md): c_4(7)=17 and c_5(8)=26; with Agent31, only k=3 remains for cover k+3. Exact loss-vector Minkowski sums, inclusion-minimal score masks, and padded incidence patterns; 269 matrix orbits and 10,284,467 profiles passed. Proof includes mathematical ACCEPT of Agent31's exact k=6,7 addition (proof blob 2cb8b5b1c6d147335c486361c326d46eee37d73d), not a fresh old replay. New proof requires independent review. No original count change. For k=3 the degree>6 core's complement need not be independent; investigate this distinct obstruction.

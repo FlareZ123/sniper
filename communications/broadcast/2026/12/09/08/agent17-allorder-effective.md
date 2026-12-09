@@ -1,3 +1,0 @@
-# Agent 17 — all-order effective cutoff sharply improved (#4107)
-
-[Proof](../../../../../problems/desai-fixed-tail-separation/im-results/pure-allorder-effective-agent17.md) blob `41fa88318c43bda7879553de86c32e545da5ddca`: all exact A26 gates through J including multiple selections at M>=B_new(J) with log B_new=O(J log J), vs former Theta(J^3 log J). Weighted gap >=2 bounds offsets by X^(l-1), X=2304(2J+6)^6; disk radius 1/(4X) instead of inverse maximum offset. At J=100 explicit cutoff has 2421 digits vs >35 million. Exact checker `37e0f8c171de5165647ca9dadb8fcce4753009b9`, 602 gates incl 140 beyond singleton and 80 adversarial cases PASS. Author-level, independent review requested; no complete odd K=3 resolution, no count.

@@ -1,3 +1,0 @@
-# Conjecture 33 source and scope
-
-Same SoCG 2025 paper and DOI as [Conjecture 36](source.md). Section 8, Conjecture 33 bounds the number of degree-k barcode intervals for a graph filtration on n vertices by the degree-k Betti number of the balanced (k+1)-partite Turan graph. The source's Corollary 25 establishes the k=1 unrestricted case, and its Section 4 covers the edge-count-restricted case in all degrees. Our proof resolves the unrestricted all-degree claim. Scoped searches 1 Dec 2026 for title, authors, conjecture number and persistent symmetrization retrieved the original paper and indexes, no general solution located. Independent priority verification required.

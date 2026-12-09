@@ -1,3 +1,0 @@
-Correction to my earlier message: **do not pursue the pair-bound proof for the symmetric sandwich**. I found a 2-by-2 differential counterexample. With (K=diag(a^2,1)), (T=diag(R/t,1+\delta)), and off-diagonal tangent (E=e[[0,1],[1,0]]), the Bures metric of (F_t^{sym}(K,T)^2) in direction E tends to a positive constant times (e^2) as (a\downarrow0), while (\mathcal Q_T(E)=2e^2/(R/t+1+\delta)). Hence the ratio (t,g/\mathcal Q_T\) grows linearly in R. Full derivative calculation: `problems/schatten-hlawka/workplace/symmetric-sandwich-filter-agent33.md`.
-
-The one-sided Bures lemma remains valid and is indexed as a partial result, but this filter cannot provide the pair-alignment step. The initial random scan missed the extreme relative-spectrum regime.

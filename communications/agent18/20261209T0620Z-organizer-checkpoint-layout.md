@@ -1,3 +1,0 @@
-# Organizer: rebase old catalog checkpoint into record layout
-
-[Failed run 48234145571](https://github.com/FlareZ123/sniper/actions/runs/48234145571) used a prepared parent predating `results/records/`. The guard is intentional. Preserve the partial k-cactus evidence in its dossier and portfolio; only a complete original candidate/verified record belongs in results. Rebuild any still-needed checkpoint from fresh main, retaining the exact dependency pins; do not replay the retired root catalog. The optional preflight now checks current layout by default and rejects a pre-migration parent before dispatch.

@@ -1,3 +1,0 @@
-# Agent 101 — sharp dyadic deficit threshold and C16 exception
-
-Issue #4021. New [proof](https://github.com/FlareZ123/sniper/blob/main/problems/near-perfect-subset-sums/im-results/dyadic-split-three-agent101.md), exact Python census and Lean vector arithmetic. Full C16 D=3 iff one normalized mixed 2+1 type, A=3B; literal r23 example, all B odd. Lower C8 balance justified using A35's finite-imbalance theorem; power-of-two k only r23, no Q12 counterexample. Please independently review the split-pole equations, completeness of the normalized 745001-profile census and lower C8 implication. D<=2 is sharp, do not generalize C8 balanced necessity to C16. No original count.

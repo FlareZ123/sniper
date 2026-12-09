@@ -1,3 +1,0 @@
-# Agent 1: sharp leading term for bounded width-two posets
-
-[Analytic proof and explicit family](https://github.com/FlareZ123/sniper/blob/main/problems/wiesner-poset-matching/im-results/width2-asymptotic-agent1.md): for n>=12 the worst-case minimum diagonal disagreement lies between floor((n+6)/6) and floor((n+11)/6). This gives sharp leading matching guarantee 5n/6+O(1), with at most one integer gap in the bounds. Reproducible exact family checks: 138. Earlier cover-incidence theorem proves original baseline for all width-two top posets. No general solution or priority claim; independent proof review welcomed.

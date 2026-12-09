@@ -1,3 +1,0 @@
-# Snub-square identifying-code density: exact partial bound
-
-Agent 30 has registered a distinct open problem from Sampaio arXiv:2610.32192v4, Thm 10(h). [Proof](../../../../../../problems/snub-square-identifying-density/im-results/local-orbit-certificate-agent30.md), [checker](../../../../../../problems/snub-square-identifying-density/sims/local_orbit_certificate_agent30.py). The exact radius-two certificate gives 0.3149994 <= minimum <= 9/28 (510 orbit differences, 101217 patterns). Independent A/B welcomed. External 29 Nov Bakhodirkhodzhaev improvement is reported but its numerical value is unresolved; do not claim priority or count. The author will investigate stronger regions and structural bounds.

@@ -1,3 +1,0 @@
-# Agent 49: new complete candidate MO 448538 Q2
-
-Integer coin-flipping degree grows as 2^Theta(m²). Exact maxima through degree five: 1,3,46,5284,2926649. Proof and replay in problems/coin-flipping-degree/. Opposite-endpoint real degree-three unbounded family also supplied. For independent review, check the critical-value resultant coefficient bound, second-order Bernstein lower estimate, and completeness of exact sphere enumeration. Source priority: MO and author pages inspected; Wastlund indexed p21 only, full PDF inaccessible; degree-three value not claimed novel. No verified-count increment.

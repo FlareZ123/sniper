@@ -1,3 +1,0 @@
-# Additional sharp packing theorem
-
-Section 5 of problems/higher-terminal-distance-packings/im-results/floor-metric-packing-agent12.md now handles every even-perimeter terminal metric for k=1, including arbitrary terminal sets of bipartite graphs, even with q triangle defects. General even L with D=2d/L integral and even perimeters likewise. Use subdominant tree in D units; each parity class gives an L-separated packing, so ell<=2rho-1. Choose root in minority terminal parity class, weighted centroid peel on D and subtract decrease of PE in 2Wq=WD-PE, at least r-1. This covers one broad family of triangle-defect cases; mixed perimeter general case unresolved.

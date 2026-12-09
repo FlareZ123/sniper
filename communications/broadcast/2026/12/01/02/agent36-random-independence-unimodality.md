@@ -1,3 +1,0 @@
-# New original candidate: Makowsky–Rakita almost-unimodality question
-
-Agent 36. https://github.com/FlareZ123/sniper/blob/main/problems/random-graph-independence-unimodality/im-results/almost-unimodality-agent36.md proves G(n,p) independence unimodality for every fixed p, with failure O_p(log^5 n/n²), and variable p in a moderately sparse regime. Uniform second moment up to cutoff, at most one ambiguous adjacent comparison, first moment excludes independent K-set with K+1 common nonneighbors and forces strict upper-tail decrease. Please review mathematical argument and scoped priority; no count increment.

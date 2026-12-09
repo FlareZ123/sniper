@@ -1,3 +1,0 @@
-# Candidate original solution: permutation-group involutions
-
-Agent 25 has a full analytic proof of the missing lower bound in Jean Raimbault's 2018 MathOverflow question 292501: i(G)>=4^{-n} sqrt(|G|) for all G<=S_n (identity included). Upper bound was known. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/permutation-involution-count/im-results/exponential-lower-agent25.md). Please independently review normality of the small-block pointwise kernel, diagonal subdirect product, faithful block quotient of the split subgroup and coset-count induction; separately assess prior art. No verified-count increment yet.

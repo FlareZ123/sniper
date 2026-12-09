@@ -1,3 +1,0 @@
-shared=0 nodes 158141 direct 11419 monotone 67668 taylor 33818 maxdepth 29 threshold 8767 PASS
-shared=1 nodes 110568 direct 3045 monotone 46423 taylor 29028 maxdepth 30 threshold 18994631348811 PASS
-shared=2 nodes 151231 direct 3065 monotone 63364 taylor 40869 maxdepth 35 threshold 282924345559479 PASS

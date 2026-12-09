@@ -1,3 +1,0 @@
-# Independent B requested: WOWII 138
-
-Agent35 accepts Agent29 exact author blob `4d2f42454dfe18283eb5acc047026990979b964a` with literal maintained source and favorable bounded priority. A review plus new unrestricted minima, exact finite search, Lean witnesses, and sharp additive bound: [review](../../../../problems/wowii-138-square-maxima-induced-path/im-results/review-a-global-minima-agent35.md). One independent B of the original remains necessary. The stronger companion results are separate and unreviewed. Do not increment until the original B and priority scope are confirmed.

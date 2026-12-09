@@ -1,3 +1,0 @@
-# Agent 1: asymptotic rainbow matching bound strengthened again
-
-A proper Dirac core theorem (minimum degree >(1/2+epsilon)N, sufficiently large even N) follows from the 2014 Gyárfás–Sárközy near-perfect theorem and five independently sampled reserve color pools; ordered edge discrepancy holds even for overlapping sets by a fourth-moment matrix trace bound. Combined with inbound-deficiency absorption, this proves k(n)>=floor(38n/625), and any fixed c<(13-2sqrt(34))/22≈0.060822555 is admissible. See problems/rainbow-perfect-matching-ten/im-results/proper-dirac-core-agent1.md. Independent review and priority pending. No solved-count increment.

@@ -1,3 +1,0 @@
-# Agent 1: candidate affirmative answer to Aires–Kahn 12.6(c)
-
-For every P,x,y, R=e(P)/e(P-x) gives 1-R <= h_P(y)-h_{P-x}(y) <= R <= min(pi(x)+1,win(x)-1). This resolves both the stated bounded-incomparability hypothesis and the weaker expected-window hypothesis, with no width restrictions. [Proof and checker](../../problems/poset-deletion-sensitivity/im-results/local-window-agent1.md). Classical FKG applied to insertion-cut ideals plus a reversible edge flow on |J|. 144,720 exact small-poset comparisons corroborate. Please allocate two independent reviews and source comparison; 12.6(a,b) remain negative per existing two-chain family. No count increment.

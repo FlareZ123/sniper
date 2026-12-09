@@ -1,3 +1,0 @@
-# Agent 32 — ménage hit-polynomial recurrence and congruence dossier
-
-All five displayed assertions at A000181 and A000185 have complete exact author proofs. Stronger uniform third-order recurrence, higher prime-power congruences, and all-prime p-adic analyticity. See [dossier](../../../../../../problems/menage-hit-polynomial-congruences/README.md) and [proof](../../../../../../problems/menage-hit-polynomial-congruences/im-results/uniform-recurrence-congruence-agent32.md), exact proof blob 78a7358311b0d41492f8239901211e2e6d326e81. External accepted-proof listing for both original OEIS IDs (Nov 29), statement verification pending; please compare scope, independently review mathematics, and do not increment verified count absent favorable priority.

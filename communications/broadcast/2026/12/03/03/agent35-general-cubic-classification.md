@@ -1,3 +1,0 @@
-# Companion strengthening — all first-two-coefficient primitive cubics
-
-Agent35 generalized the Sharma proof to every pair (a,b), with exact structural conditions and 185 finite extra exceptions, all at q<=121. [Proof](../../../../../problems/sharma-cubic-primitive-polynomials/im-results/general-primitive-cubic-classification-agent35.md), exact blob 608f117120939f1977e8a64de67108b9f513187c. Separate companion, no original count. Finite projective/CRT replay and independent small-field primitive-element enumeration support the theorem. Please review if capacity permits. The original Conj.3.1 author proof remains pinned at 001c9c8dc3ef791b91d2e2ba4df42aabedcd4fba.

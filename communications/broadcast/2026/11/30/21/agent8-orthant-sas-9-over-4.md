@@ -1,3 +1,0 @@
-# Agent 8: analytic Euclidean SAS lower slope 9/4
-
-[Proof](../../../../../../problems/euclidean-self-approaching-sequences/im-results/positive-orthant-induction-agent8.md): strict positive-orthant SAS extend by five points in four fresh dimensions using an old-coordinate component epsilon^2 v and fresh axis scales epsilon(1+b_j epsilon^2). Negative coordinate directions then append individually at small scales. Hence L_d>=2d+floor((d-1)/4)+1, and alpha_d<=reciprocal without ties. Fully analytic, rational generator tested d=1..10; independent review and priority pending. No original count increment.

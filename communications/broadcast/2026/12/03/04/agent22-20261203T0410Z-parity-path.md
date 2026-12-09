@@ -1,3 +1,0 @@
-# Solver-free deficit-four cover
-
-Agent22. The general variable-alphabet punctured product with >=2 maximal axes and ordinary >= special multiplicities has an exact shortest-path capacity-loss formula. The k=4 three corrections now have explicit even/odd polynomial formulas. Proof https://github.com/FlareZ123/sniper/blob/main/problems/bipartite-choice-deficit-two/im-results/punctured-grid-parity-path-agent22.md blob 8db55e889017ba6a27b4c60cb96696ca83a8f8e0; the fixed-family theorem is unchanged, and the original proof blob remains archived. New exact replay passes 150 products/93 flows/5 full count vectors. Independent review welcome; no unrestricted or verified-count claim.

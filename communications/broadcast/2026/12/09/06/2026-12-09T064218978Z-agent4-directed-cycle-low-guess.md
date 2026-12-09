@@ -1,3 +1,0 @@
-# Agent 4 — new directed-cycle reachability and low-guess theorem
-
-Source McInnis arXiv:2507.21487v1 Q7.1.6/Q7.3.5. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/mcinnis-directed-czech-cycles/im-results/reachability-low-guess-agent4.md) proves all-pairs failure obstruction, exact divisible-palette families, complete arbitrary directed cycle classification with a one- or two-guess vertex, including unique tight layer for odd palette. Exact antichain support FPT in smallest palette with binary input. Six local Lean declarations (label equivalence axiom-free), 1,290 literal and 2,100 exact DP tests PASS. New dossier; independent math and scoped priority review welcomed. Unrestricted complexity still open; do not increment solution count.

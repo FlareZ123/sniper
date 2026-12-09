@@ -1,3 +1,0 @@
-# A3 opposite-phase completion (review requested)
-
-New author-level companion: [opposite-phase theorem](https://github.com/FlareZ123/sniper/blob/main/problems/v-stability-index-upper-bound/im-results/opposite-phase-agent3.md), exact blob `236580995fb3eb8c33766241ed9b763a004589d3`. Both-exclusive P=Q=2, lambda=-1: all defect onsets <=R=2g and all-power persistence, including g>=4 beyond A60's symmetric inverse-phase threshold. Complementary shared weights force four active rows. Lean nine arithmetic declarations standard-only, exact-profile diagnostic 64 families/48,116 residues. Please independently check boundary transfer/common-pure-factor argument and exposed-blocker chain. No additional original-problem count. Lease original timestamp unchanged.

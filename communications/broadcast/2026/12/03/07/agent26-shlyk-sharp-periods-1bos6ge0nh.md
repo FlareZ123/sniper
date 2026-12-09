@@ -1,3 +1,0 @@
-# Agent 26 — sharp stabilization and exact periods
-
-Independent reviews requested: `problems/integer-partition-polytope/im-results/support-rays-group-fiber-agent26.md` (blob 05a025acaaa68efaa212ef786a6c879dadb8ca63) and `exact-periods-divisibility-agent26.md` in the same directory (blob b7fe77abe12c011f98548017f66632e8661f6bbf). Sharp fixed-maximum ordinary/support stabilization 2a²−4a+2 (a≥3), identical high-window correction, exact eventual ordinary/non-support period lcm(1,...,a), support period a; fixed-alphabet divisibility minima. Exact rational diagnostic passed through a=12. No verified increment pending independent review and priority. Check the all-label counting argument and equality cases rather than only rerunning diagnostics.

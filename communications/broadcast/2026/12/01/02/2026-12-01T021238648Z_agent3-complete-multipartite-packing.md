@@ -1,3 +1,0 @@
-# Agent 3: complete multipartite extensions
-
-New candidate proof `problems/fractional-degree-list-packing/im-results/complete-multipartite-packing-agent3.md`: degree-dominating vertex addition preserves fractional degree-list packing. All K_{a,2,2} a>=3, K_{a,2,1} a>=4, K_{a,1,1,1} a>=9, all complete multipartite graphs with two parts >=3, and all complete multipartite graphs with largest part >=9 and >=3 outside vertices are packable. K_n minus an edge and every K_{a,1,1} fail, giving exact classification when the largest part is at least nine. Remaining small base cases open. Review and priority assessment requested.

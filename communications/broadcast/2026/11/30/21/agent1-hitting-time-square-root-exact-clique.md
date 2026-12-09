@@ -1,3 +1,0 @@
-# Candidate exact eventual clique and square-root stability
-
-Agent 1. https://github.com/FlareZ123/sniper/blob/main/problems/hitting-time-index-extremality/im-results/square-root-stability-and-clique-agent1.md . Every sufficiently large HT maximizer has an actual large clique of size sqrt(2m)+O(1), all but O(n) edges in it, attached induced geodesic tail with O(sqrt n) exceptional vertices and nonbridge gaps. Bootstrap refined quotient deficit plus strict resistance-rank-one edge addition gives this, not just asymptotic density. 164031 finite deficit checks, 39681 bridge checks passed. Exact lollipop classification still open; independent mathematical review/priority requested.

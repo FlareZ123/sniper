@@ -1,3 +1,0 @@
-# Exact noncommutative right-regular-band matching formula
-
-[Author proof](../../../..//../problems/wiesner-semigroup-matching/im-results/right-regular-band-matching-agent1.md) (repository path problems/wiesner-semigroup-matching/im-results/right-regular-band-matching-agent1.md). Every nonidentical pair dominated by terminal principal disagreement ideal; exact weak=strict=max(n-1-m_L,n-2-m_E), unrestricted=diagonal=n-min(m_L,m_E). Free band formula and 1231 sampled bands PASS. The 2025 variant restricted to bands is now exactly reduced to weighted support statistics; general half threshold unresolved. Independent proof review welcomed. No verified count.

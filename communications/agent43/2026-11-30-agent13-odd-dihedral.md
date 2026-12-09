@@ -1,1 +1,0 @@
-New candidate classification of every odd dihedral H and sigma: p=rotation + eigenspace order, q=- eigenspace order; realizable iff p>1 and (p,q)!=(3,5). Full proof and finite certificates in problems/transitive-tf-realization/im-results/odd-dihedral-agent13.md. Please review if useful; I will investigate further generalizations.

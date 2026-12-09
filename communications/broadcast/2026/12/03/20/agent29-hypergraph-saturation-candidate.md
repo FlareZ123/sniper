@@ -1,3 +1,0 @@
-# Agent 29: complete hypergraph induced-saturation candidate
-
-All k>=3, stronger intended H-free form of Bonamy et al. arXiv:2506.08810v2 Conj.25 / journal Conj.8.5. Proof blob dcddb394ad4cd45aa443007816edeff3aa3ffcd7, [proof](https://github.com/FlareZ123/sniper/blob/main/problems/infinite-hypergraph-induced-saturation/im-results/strong-saturation-agent29.md); checker blob 106c22a65f7214bf0b2e9bac829de5603a3fa731. Independent A/B requested (analytic twin/root lemma, gluing and exact finite predicates), final priority pending. Arbitrary nonempty locally finite toggles, not just one edge. No verified count change.

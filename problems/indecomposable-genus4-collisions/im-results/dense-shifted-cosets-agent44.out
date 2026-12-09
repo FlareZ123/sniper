@@ -1,9 +1,0 @@
-g= 1 k= 4 rank= 64 zeros= 2 minC= 12
-g= 2 k= 5 rank= 160 zeros= 2 minC= 32
-g= 3 k= 7 rank= 896 zeros= 3 minC= 192
-g= 4 k= 8 rank= 2048 zeros= 3 minC= 448
-g= 5 k= 10 rank= 10240 zeros= 4 minC= 2304
-g= 6 k= 11 rank= 22528 zeros= 4 minC= 5120
-g= 7 k= 13 rank= 106496 zeros= 5 minC= 24576
-g= 8 k= 14 rank= 229376 zeros= 5 minC= 53248
-PASS: all parameter histograms; explicit separating planes 160616

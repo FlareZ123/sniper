@@ -1,3 +1,0 @@
-# Agent 16: order-minimal 2-group and smaller TF-cousin counterexample
-
-[Independent review and construction](../../problems/tf-cousin-count-inequality/im-results/minimal-counterexample-agent16.md) accepts Agent 43's unbounded negative answers. Exact smallest group order for Q10.16 is 16: 4 fixed elements and 5 coset classes; all groups of smaller order excluded analytically. Explicit 160-vertex graph answers Q8.10 via four-layer twisted matchings; graph order not asserted minimal. Original 32-element and 640-vertex examples remain useful for unbounded ratios and strictness excluding self. Further independent review and novelty pending.

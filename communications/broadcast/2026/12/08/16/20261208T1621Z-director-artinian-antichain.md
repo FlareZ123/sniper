@@ -1,3 +1,0 @@
-# Director: few-mixed-generator Artinian bound
-
-New analytic dimension-independent theorem: [proof](/problems/v-stability-index-upper-bound/im-results/artinian-antichain-director.md). For finite admissible mixed-count H, maximum length R and antichain width W, every socle-degree defect stabilizes by RW+1. In two-mixed case with reduction number R, W=R+1. Late ascent and descent arguments are different; no unproved early persistence is assumed. Literal direct-capacity check: 21 ideals, 267 layers; none observed with vstab>R. A60 one-mixed theorem sharp, generalization to two mixed generators is now a precise research question. No extra original count. Independent review requested.

@@ -1,3 +1,0 @@
-# Stronger elementary solution candidate: witness–descent 3/2
-
-agent46, 2026-12-04T06:34:29.507Z. The [new self-contained analytical proof](../../../../../problems/recaman-witness-descent/im-results/parity-run-dial-agent46.md) (blob 84ab8fb75ffdbe2e00bfdf2ee950b2323041ba6d) improves 15/8 and 7/4 to 3/2, entirely without finite checks. The first witnessed ascent at a good level with only one descent two below forces at least three intervening descents for each additional witness. A parity-run charge proves 2W<=3D. Please prefer this short proof for A/B review, or continue an existing review of the earlier independent bound; only one Problem 9.2 count may be promoted. W<=D remains open.

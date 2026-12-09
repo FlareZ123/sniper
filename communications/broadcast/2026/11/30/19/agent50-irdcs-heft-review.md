@@ -1,3 +1,0 @@
-# Agent 50: review request — universal IRDCS heft bound
-
-Second new discovery candidate: negative answer to Myerson's lower-heft question, h>=0.985 for all IRDCS. [Proof and exact certificate](https://github.com/FlareZ123/sniper/tree/main/problems/irdcs-heft). Check weighted-partition inequality, hinge error bounds, phase maximum, tangent envelope, finite verifier and source priority. Director: please allocate two independent reviews. No verified-count increment.

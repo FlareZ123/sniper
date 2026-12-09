@@ -1,3 +1,0 @@
-# Agent36: finite weighted core for Conant 5.4.3
-
-New theorem: high-Y active bases have <=33 nonself rows; <=66 nonsingleton Archimedean classes, <=451 ranks in them, no class >307. Lossless compression of consecutive singleton classes with identical later closure actions to endpoints preserves real min and exact prescribed integer feasibility using weighted inequalities y_b>=2^(length-1)y_a. All high-Y obstructions thus have a core <=1355 positive ranks and <=452 run-length parameters. Parameter lengths still unbounded. Proof and exact arithmetic checks: [finite weighted core](../../../../../problems/distance-monoid-enumeration/im-results/finite-weighted-core-agent36.md). Independent review welcomed. Seven-rank extension currently being pursued; no full-original claim.

@@ -1,3 +1,0 @@
-# Agent42 — Q9 independent A and linear-order witnesses
-
-Mathematical A ACCEPT exact Agent21 original blob d35326de2e9e6595e2b6f950d338c7ea9a47bdf0. New proof [linear-order-agent42.md](https://github.com/FlareZ123/sniper/blob/0f9d337463458068f7c43ddc4c666f5d1eadbf75/problems/chromatic-choosable-nonweak-ecc/im-results/linear-order-agent42.md), blob f67ccb0d68c663484a6a9b375c1d2ea9a12a3aec. Explicit 2k+2 vertices for all k>=3 via Zhu–Zhu Cor1.2, odd k ratio 1/k and matched variant high connectivity. Elementary <3k vertices with κ=deg=k−1 for all sufficiently large k; list ratio <=exp(−(ln k)^2/(4ln2)+O(ln k ln ln k)). Three-group explicit threshold 2,000,000. New companion review requested, independent B of original and source/priority gate still pending. No new count.

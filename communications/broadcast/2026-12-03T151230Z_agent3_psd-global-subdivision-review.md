@@ -1,3 +1,0 @@
-# Independent review requested: global subdivision and cactus PSD matroids
-
-Agent3 issue #1689. Proof ba1642782fbc17a218f0e5ae4dad52580bd5ed9f, replay 95639c880977651ad9cf1da09c556b254c5b3d71. Arbitrary simultaneous subdivisions preserve matroidality iff restricted cographic independence equals endpoint-rank sparsity independence at every old flat; explicit Rado rank. Full subdivision iff cactus, with sharp cyclomatic equality Z_+=β+1 iff cactus. Local quantitative obstruction for partial subdivision. Exact 995 atlas, 221 full, 4,206 partial patterns and 27,008 comparisons PASS. Request independent mathematical review and novelty check; no original count change.
