@@ -1,4 +1,4 @@
-const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells} = require('./connector_portfolio_edit.js');
+const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes} = require('./connector_portfolio_edit.js');
 
 function testConnectorPortfolioEdit(edit) {
   const header = "| Problem | Status | Current result / next obligation |";
@@ -66,3 +66,28 @@ rejectRepair(()=>repairPortfolioRowsFromCells(corrected,[cellsA]),/found 0/);
 rejectRepair(()=>repairPortfolioRowsFromCells(damaged,[["[C](c/README.md)","Proposed","Unchanged"]]),/no unescaped/);
 rejectRepair(()=>repairPortfolioRowsFromCells(damaged+"\r\n"+raw(cellsA),[cellsA,cellsB]),/found 2/);
 console.log("8 exact portfolio pipe-repair checks passed.");
+
+
+// The real 2026-12-09 failure was a missing terminal delimiter, not a
+// mathematical pipe. Multiple rows can be repaired in one exact operation.
+const missingA="| [A](a/README.md) | Candidate | Proof uses d\\|M.";
+const missingB="| [B](b/README.md) | Active | A bound \\|S\\|";
+const missingC="| [D](d/README.md) | Active | Evidence already ends with spaces  ";
+const broken=[h,"|---|---|---|",missingA,missingB,missingC,good,"","Footer"].join("\r\n");
+const fixed=[h,"|---|---|---|",missingA+" |",missingB+" |",missingC+"|",good,"","Footer"].join("\r\n");
+if(repairPortfolioMissingFinalPipes(broken,[missingA,missingB,missingC])!==fixed)throw Error("terminal delimiter repair changed unrelated bytes");
+if(repairPortfolioMissingFinalPipes([h,"|---|---|---|",missingA].join("\n"),[missingA])!==[h,"|---|---|---|",missingA+" |"].join("\n"))throw Error("unterminated final line changed");
+rejectRepair(()=>repairPortfolioMissingFinalPipes(broken,[missingA]),/Portfolio line 4/);
+rejectRepair(()=>repairPortfolioMissingFinalPipes(broken,[missingA,missingA]),/Duplicate repair/);
+rejectRepair(()=>repairPortfolioMissingFinalPipes(broken,[missingA+" revised",missingB,missingC]),/found 0/);
+rejectRepair(()=>repairPortfolioMissingFinalPipes(broken.replace(missingA,missingA+"\r\n"+missingA),[missingA,missingB,missingC]),/found 2/);
+rejectRepair(()=>repairPortfolioMissingFinalPipes(fixed,[missingA]),/found 0/);
+rejectRepair(()=>repairPortfolioMissingFinalPipes(broken,[good]),/missing only its final/);
+rejectRepair(()=>repairPortfolioMissingFinalPipes(broken,["| [A](a/README.md) | Candidate |"]),/missing only its final/);
+rejectRepair(()=>repairPortfolioMissingFinalPipes(broken,["| [A](a/README.md) | | Proof"]),/missing only its final/);
+rejectRepair(()=>repairPortfolioMissingFinalPipes(broken,["| [A|B](a/README.md) | Proof"]),/missing only its final/);
+rejectRepair(()=>repairPortfolioMissingFinalPipes([h,"|---|---|---|",good,"","Footer",missingA].join("\n"),[missingA]),/Detached/);
+rejectRepair(()=>repairPortfolioMissingFinalPipes(broken,["| [A](a/README.md) | Candidate | d|M"]),/missing only its final/);
+rejectRepair(()=>editPortfolioRow([h,"|---|---|---|",good].join("\n"),{newRow:"| [A|B](a/README.md) | Candidate |"}),/crosses a table delimiter/);
+rejectRepair(()=>editPortfolioRow([h,"|---|---|---|",good].join("\n"),{newRow:"| [A](a/README.md) | Candidate | literal | escaped\\|"}),/closing delimiter/);
+console.log("15 terminal-delimiter and misplaced-delimiter checks passed.");

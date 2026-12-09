@@ -14,19 +14,22 @@ function editPortfolioRow(portfolio, {oldRow = null, newRow} = {}) {
   const HEADER = "| Problem | Status | Current result / next obligation |";
   const DIVIDER = /^\|(?:\s*:?-{3,}:?\s*\|){3}\s*$/;
   const FIRST_LINK = /^\|\s*\[[^\]]+\]\(([^()\s]+)\)/;
-  const pipes = line => [...line.matchAll(/(\\*)\|/g)].filter(m => m[1].length % 2 === 0).length;
+  const pipeOffsets = line => [...line.matchAll(/(\\*)\|/g)].filter(m => m[1].length % 2 === 0).map(m => m.index + m[1].length);
   function oneRow(value) {
     if (typeof value !== "string") throw Error("Row must be text");
     const line = value.replace(/(?:\r\n|\n|\r)$/, "");
-    if (/\r|\n/.test(line) || !line.startsWith("|") || !line.endsWith("|") || pipes(line) !== 4)
-      throw Error("Expected one complete three-column row with exactly four unescaped pipes");
+    const delimiters = pipeOffsets(line);
+    if (/\r|\n/.test(line) || !line.startsWith("|") || delimiters.length !== 4 || delimiters[3] !== line.length - 1)
+      throw Error("Expected one complete three-column row with exactly four unescaped pipes including the closing delimiter");
     const link = FIRST_LINK.exec(line);
     if (!link) throw Error("Row must begin with a linked problem name");
+    if (link[0].length > delimiters[1]) throw Error("First problem link crosses a table delimiter");
     const target = link[1].split(/[?#]/, 1)[0];
     let decoded;
     try { decoded = decodeURIComponent(target); } catch { throw Error("Malformed first problem link"); }
     const parts = decoded.split("/");
-    if (/^(\/|[A-Za-z][A-Za-z0-9+.-]*:)/.test(decoded) || parts.length < 2 ||
+    if (!/^[a-z0-9][a-z0-9-]*\/[^\s]+$/.test(target) ||
+        /^(\/|[A-Za-z][A-Za-z0-9+.-]*:)/.test(decoded) || parts.length < 2 ||
         parts.some(p => !p || p === "." || p === "..") || /\\/.test(decoded))
       throw Error("First link must be problem-relative");
     return {line, first: link[0]};
@@ -107,4 +110,37 @@ function repairPortfolioRowsFromCells(portfolio, cellLists) {
   return repaired;
 }
 
-if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells};
+// Narrow, explicit repair for a different historical failure: a valid
+// three-cell row whose final delimiter was omitted. Never infer a missing
+// middle delimiter, join wrapped text, rewrite cells or publish anything.
+function repairPortfolioMissingFinalPipes(portfolio, rows) {
+  if(typeof portfolio!=="string"||!Array.isArray(rows)||rows.length<1||rows.length>16)
+    throw Error("Supply complete portfolio text and 1..16 exact damaged row strings");
+  const parts=portfolio.split(/(\r\n|\n|\r)/), plans=[], seen=new Set();
+  for(const old of rows){
+    if(typeof old!=="string"||/[\r\n]/.test(old)||!old.startsWith("|"))
+      throw Error("Expected one exact physical row without its line ending");
+    if(seen.has(old))throw Error("Duplicate repair row");
+    seen.add(old);
+    const offsets=[...old.matchAll(/(\\*)\|/g)].filter(m=>m[1].length%2===0).map(m=>m.index+m[1].length);
+    const first=/^\|\s*\[[^\]]+\]\(([^()\s]+)\)/.exec(old);
+    if(offsets.length!==3||!first||first[0].length>offsets[1]||
+       !old.slice(offsets[1]+1,offsets[2]).trim()||!old.slice(offsets[2]+1).trim())
+      throw Error("Not an unambiguous three-cell row missing only its final delimiter");
+    const revised=old+(/[ \t]$/.test(old)?"|":" |");
+    const matches=[];
+    for(let i=0;i<parts.length;i+=2)if(parts[i]===old)matches.push(i);
+    if(matches.length!==1)throw Error("Expected one exact damaged original row, found "+matches.length);
+    plans.push({index:matches[0],revised});
+  }
+  for(const {index,revised} of plans)parts[index]=revised;
+  const repaired=parts.join("");
+  // No-op exact replacement checks canonical table membership, all other
+  // rows and delimiter positions, uniqueness and detached rows.
+  for(const {revised} of plans)
+    if(editPortfolioRow(repaired,{oldRow:revised,newRow:revised})!==repaired)
+      throw Error("Repair unexpectedly changed unrelated text");
+  return repaired;
+}
+
+if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes};
