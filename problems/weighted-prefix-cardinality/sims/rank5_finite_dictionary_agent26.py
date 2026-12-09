@@ -249,7 +249,9 @@ def build(root,excluded=(),selected=(),verbose=True):
         for j in range(i):
             v=ws[j];conflict=(typ(w)==typ(v) and typ(w)[0] in (2,3)) or w.strip('b')==v.strip('b') or sp_add(base+[w],Rs[i],v) is None
             if not conflict:adj[i].add(j);adj[j].add(i)
-    R=Relaxation(ws,[score(w) for w in ws],L);states=addconstraints(R,base,adj)
+    R=Relaxation(ws,[score(w) for w in ws],L)
+    if not ws:return R,adj,None,0,[],[]
+    states=addconstraints(R,base,adj)
     if verbose:print('root',root,'base',base,'pool',len(ws),'automaton states',states,'rows',len(R.rows),flush=True)
     for k in range(11):
         r,bound,Ls,red=R.lp()
