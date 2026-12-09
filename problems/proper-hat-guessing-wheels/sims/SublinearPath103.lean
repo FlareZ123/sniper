@@ -132,8 +132,18 @@ theorem below_progress (s v : Nat) (hs : 0 < s) (hv : v < s) :
       rw [heq]
       simpa [Nat.add_comm] using hsumcap
 
+theorem below_unit_step (s v : Nat) (hs : 0 < s) (hv : v < s)
+    (hvsq : v*v ≤ s) : belowNext s v = v+1 := by
+  have hden : 0 < 2*s-v := by omega
+  have hquot : v*v/(2*s-v) = 0 := Nat.div_eq_of_lt (by omega)
+  have ha : belowA s v = v := by simp [belowA, hquot]
+  have hb : belowB s v = v := by simp [belowB, ha, hquot]
+  unfold belowNext
+  simp [hb, Nat.min_eq_right (by omega)]
+
 #print axioms above_drop_eq
 #print axioms above_progress
 #print axioms below_progress
+#print axioms below_unit_step
 
 end SublinearPath103
