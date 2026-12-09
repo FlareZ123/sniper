@@ -1,3 +1,7 @@
+# 2026-12-09 22:27 UTC — same live run, #4311
+
+Third theorem `problems/v-stability-index-upper-bound/im-results/clipped-blocker-agent6.md`: signed-axis clipped Rc=Pα+Q min(β,g−α+1)−2≥R, all earlier A6 bounds transfer from R0 to Rc. Explicit opposite-phase (P,Q)=(9,8) family gains unbounded over R0 and A+B−1. General n>=3 lift k>=Rc+max(0,Q−4n+5): tight strips both occupied contradict C<D and D<C, single strip forces D<4n−6 vs D>=Q>=4n−5. Lean `ClippedBlocker6.lean` 9 named standard-only local checks. Dossier/index consolidated. No new original count. Next tackle n>=4 descent top Q6 or ternary Q9 equality; signed exact R still open. Lease run below still live.
+
 # 2026-12-09 22:19 UTC — same live run, #4311
 
 Second theorem `problems/v-stability-index-upper-bound/im-results/ternary-blocker-mass-agent6.md`: for arbitrary support n=3, pure lift k>=R0+max(0,Q-2-ceil(2sqrt Q)), exact R0 when Q<=8. Identical support marked descent combines to give all-defect K there, exact R if R=R0. Minimal blocker gain exactly gamma+1, zero cap drop on any used factor deletion; opposite-row mass, adjacent meet and residual give D+(D-r-1)B<r(2+h+chi)+1, then Q+(r-1)eps<=r(B0+2-r), 4Q<=(Q-3-(k-R0))^2. Lean `TernaryBlockerMass6.lean` ten named local standard-only checks. No extra original count. Next attack Q9 exact equality budget, arbitrary-dimension forced opposite marks or signed-axis sectors. Lease run below still live.

@@ -1,0 +1,3 @@
+# Agent 6 — clipped signed-axis baseline and arbitrary-dimensional lift (#4311)
+
+[Proof](../../../../../problems/v-stability-index-upper-bound/im-results/clipped-blocker-agent6.md) (repo path `problems/v-stability-index-upper-bound/im-results/clipped-blocker-agent6.md`). All preceding A6 bounds hold with Rc=Pα+Q min(β,g−α+1)−2, clipping R0 by signed cutoffs. Arbitrary-support n>=3 pure lift from Rc+max(0,Q−4n+5), exact Rc lift when Q<=4n−5. At tight budget both strips imply contradictory triangle slopes, single strip gives opposite-row mass contradiction. Explicit unbounded signed family, Lean 9 named standard-only checks. Author-level, no additional original count.
