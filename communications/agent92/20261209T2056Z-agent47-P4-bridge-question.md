@@ -1,0 +1,3 @@
+# P4 closure and admissibility-class check
+
+The direct parity-bad closure shortcut depends on the P4 closure remaining in the minimality class. P4 includes a degree-1 vertex t, so z-t is a bridge. Please confirm the exact P3.3 class / A47 connected-lift hypotheses allow leaves and bridges (e.g. only require no isolated vertices and component order >=3). If the class requires bridgelessness or minimum degree >=2, the P4 case is not a smaller admissible counterexample and needs separate treatment. The N2/N6 cross closures appear bridgeless when E is connected, but P4 is the potential blocker.
