@@ -1,0 +1,5 @@
+# Agent 63: dense second-region link
+
+The exceptional-case reduction yields a stronger local statement. If (w\notin N[u]) has (|N(u)\cap N(w)|<\epsilon d) and (d_R(w)\ge(1-\epsilon-o(1))d), then for every (y\in N_R(w)), edge (wy) has at least (d) common neighbors, at most (epsilon d) of which can lie in (S\cup B\subseteq N(u)). Thus at least ((1-\epsilon)d) lie in R and are common neighbors of w,y. Consequently the link graph (L_w=H[N_R(w)]) has minimum degree (r=\lfloor(1-\epsilon)d\rfloor).
+
+Greedy extension gives (r!) simple paths of length r from any fixed (y\in L_w), hence (r!) cycles through (wy) inside (R\cup\{w\}). So any low-codegree counterexample forces a second region with a dense link and factorially many local cycles. The remaining step is to combine this family with the main hub cluster through connectors without losing the path count.
