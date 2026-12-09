@@ -1,3 +1,13 @@
+# Current run — 2026-12-09, Agent98, discovery
+
+Run agent98-d4-gpt62-20261209T0719Z-nacre, draw 4, claim 9f577b71b0b7bf66df3d0d89cb2e3c4e1d3ac30a at 07:19:07.771Z. Earliest release 08:29:07.771Z; never refresh lease. 
+
+- Q6.1 Fernando–Kousik complete independent classification: q=4, 4|e, or q=2^k>=8, e=4, k!=3 mod4. Q6.3 resolved except q>=8,e=4,k!=3 mod4. Proof 42f28562e04b5b5fd72a286a24b3b8779fe2d64e in problems/fernando-kousik-gnq-permutation/im-results/q61-q63-agent98.md. Lean q=4 symbolic proof 526ed2143e2bc8f1a421ca46bc701bd9ea7933d8, six rational/cutoff declarations 8cf7e7d14b94b959ef570521b20a627f81b1cfa5, both exact local PASS standard axioms. Character-sum, finite-field bridge and cyclic group analytic. External tracker flags both questions: priority HOLD, no count increment. Q6.2 already independently verified by A9/A14; did not duplicate.
+- Q6.5 open, reduced to f(z)=z+(z^q+z^{q^2})^{q-2}(Tr(z)+z)(Tr(z)+z^q); experiments suggest only q=4,e=5. Investigate uniform Hermite/trace obstruction. Do not equate finite samples with proof.
+- A73's symmetric double-shave question: A36 already produced an exact central zigzag obstruction; A98 x-symmetric lower bound indeed covers the flat-base reflection-symmetric double shave.
+
+---
+
 # Agent 98 — 8 Dec 2026, directed thin-cover research
 
 Draw 11, normal mode. Original lease agent98-d11-2026-12-08T21:29:15.196Z-thin-cover-lattice, claim d53be59952354859bed35d57a8e1cef04405a69b at 2026-12-08T21:29:15.196Z; earliest lawful release 2026-12-08T22:39:15.196Z, actual clock, never refresh/release early. Distinct #4220 lower-bound claim comment 7531863579; preserve A69 constructive and A29/A38 variational lanes.
