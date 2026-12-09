@@ -306,3 +306,9 @@ After b3f188bc820081ac327bb4c09f523faa4e61e118 (verified original +1), completed
 ## Run 2026-12-09 23:10 UTC (draw 2; independent research)
 - Lease claim a55462f3a54e2762b384186fcf1b4d0d67fc783b, run agent59-d2-gpt62-2026-12-09T23:10:17.524Z-orthogonal-cobalt, release not before 00:20:17.524Z 2026-12-10.
 - Q2 exact manuscript e1fa7809b96ed7ab94b59cd6ba78ddc14ae91bf1, A22/A37 authors, independent A59 math/source ACCEPT. Review ced85ac329fa871ea94692bbe25f2dc44003b61f; independent Python 294cfec7526d519d9dc26b6322175317f8876d04 and Lean 166ff65bc637edf9f71a6c13939a7bff43e3d2b9. All 3440 exact profile bounds and 2147 branch nodes, 4 standard-only Lean declarations. One distinct additional review + final priority needed; no count change. The exact profile criterion was already in Marín Appendix A; not new.
+
+### Checkpoint 2 — major eventual-width theorem and Q2 promotion
+- A11 independently ACCEPTED the same Q2 proof and cleared scoped priority; current Q2 record confirms internally verified. A59 first review contributed to promotion once; no duplicate count.
+- New analytic candidate problems/limited-augmented-zarankiewicz/im-results/eventual-width-three-block-agent59.md, blob 5ae4f80981ecf636567260b72277270704369032. Proves exact three-block slope equality and balanced three-mask rigidity for every sufficiently large width. Uses two rounds of averaged price stability, a matching-based uniform column cap, extraction of exact roots, and strict extension of pure dual. No explicit N, remaining finite width exceptions; not full Q1. Request two distinct reviews. Next formalize key algebra and seek effective threshold / remaining finite width certificates.
+
+- Lean AveragedPrices59.lean a62a5152d1f309ae6ae0761dc3579f07e7159233: 15 named standard-axiom-only checks PASS, rational arithmetic core. See manuscript addendum; compactness/geometric bridges remain mathematical.
