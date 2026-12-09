@@ -53,6 +53,27 @@ class PinTests(unittest.TestCase):
                                           expected_blob=self.blob, revision=self.rev,
                                           source_label=self.source, allow=["propext", "Quot.sound"])
 
+    def test_inventory_selector_uses_exact_historical_bytes(self):
+        request = self.invoke(declarations="@inventory:4:2", allowed="")
+        self.assertEqual(request["inventory"], {"offset": 4, "limit": 2})
+        self.assertNotIn("declarations", request)
+        self.assertEqual((self.out / "source.lean").read_bytes(), self.original)
+        target = self.root / "audit"
+        with patch("lean_ci_audit.inventory", return_value=0) as inventory:
+            self.assertEqual(run(self.out, target), 0)
+            inventory.assert_called_once_with(self.out / "source.lean", target, lean="lean",
+                                              expected_blob=self.blob, revision=self.rev,
+                                              source_label=self.source, offset=4, limit=2)
+
+    def test_inventory_rejects_mixed_requests_before_output(self):
+        for overrides in (dict(declarations="@inventory", allowed="propext"),
+                          dict(declarations="@inventory", allowed="", statements_json='{"a":"True"}'),
+                          dict(declarations="@inventory", allowed="", statement_subset=True),
+                          dict(declarations="@inventory:1:33", allowed="")):
+            with self.subTest(overrides=overrides), self.assertRaises(ValueError):
+                self.invoke(**overrides)
+            self.assertFalse(self.out.exists())
+
     def test_kernel_replay_forwarded(self):
         self.invoke()
         with patch("lean_ci_audit.audit", return_value=1) as audit:

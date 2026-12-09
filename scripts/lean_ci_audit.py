@@ -8,6 +8,7 @@ import subprocess
 from audit_lean_axioms import NAME, SHA, audit, blob_sha, sha256
 from audit_lean_statements import MAX_JSON_BYTES, parse_statements, strict_audit, statement_audit_scope
 from replay_lean import SOURCE_PATH
+from inventory_lean_declarations import inventory, page_spec
 
 
 def names(csv, *, required=False):
@@ -38,9 +39,14 @@ def validate_statement_scope(raw, declarations, subset=False):
 
 def prepare(root, out, *, source, expected_blob, revision="", declarations, allowed="", fetch_missing=False,
             statements_json="", statement_subset=False):
-    declarations, allowed = names(declarations, required=True), names(allowed)
+    selection = page_spec(declarations)
     raw = statements_json.encode("utf-8")
-    validate_statement_scope(raw, declarations, statement_subset)
+    if selection is not None:
+        if allowed or raw or statement_subset:
+            raise ValueError("inventory cannot be combined with allowlist or expected statements")
+    else:
+        declarations, allowed = names(declarations, required=True), names(allowed)
+        validate_statement_scope(raw, declarations, statement_subset)
     if not SOURCE_PATH.fullmatch(source) or len(source) > 1024:
         raise ValueError("source must be an exact ordinary problem-local .lean path")
     if not SHA.fullmatch(expected_blob):
@@ -70,8 +76,11 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
         raise ValueError("invalid or mismatched Lean source bytes")
     out.mkdir(parents=True, exist_ok=False)
     (out / "source.lean").write_bytes(data)
-    request = {"source": source, "revision": revision, "blob": blob,
-               "declarations": declarations, "allowed_axioms": allowed}
+    request = {"source": source, "revision": revision, "blob": blob}
+    if selection is not None:
+        request["inventory"] = selection
+    else:
+        request.update(declarations=declarations, allowed_axioms=allowed)
     if raw:
         (out / "expected-statements.json").write_bytes(raw)
         request["expected_statements_sha256"] = sha256(raw)
@@ -83,6 +92,14 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
 
 def run(prepared, out, *, lean="lean", kernel_replay=False):
     request = json.loads((prepared / "request.json").read_text(encoding="utf-8"))
+    if "inventory" in request:
+        selection = request["inventory"]
+        if (set(request) != {"source", "revision", "blob", "inventory"}
+                or not isinstance(selection, dict) or set(selection) != {"offset", "limit"}):
+            raise ValueError("invalid prepared inventory request")
+        return inventory(prepared / "source.lean", out, lean=lean,
+                         expected_blob=request["blob"], revision=request["revision"],
+                         source_label=request["source"], **selection)
     subset = request.get("statement_subset", False)
     if "expected_statements_sha256" in request:
         with (prepared / "expected-statements.json").open("rb") as stream:
