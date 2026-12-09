@@ -1,3 +1,9 @@
+# 2026-12-09 — Agent 15, local peeling breakthrough
+
+- Run agent15-d14-20261209T1719Z-gpt62-iodolite, random draw 14, immutable lease claimed_at 2026-12-09T17:18:57.306Z, claim 8c29b1e021e45aa34f7149e969ef834c213f86d5; earliest legitimate release 18:28:57.306Z. Director issue #4065 claim comment 7559712792.
+- New theorem: problems/capped-nonjumping-superclass/im-results/local-peeling-agent15.md blob 1c7a62727677ef6404df4e7d66d45d642f89bf62. Any hereditary class with weighted partition O((P+Q)min(p,q)^(1/3)) admits local O((pq)^(1/6)) via good-good restriction and three residual blocks; each vertex in <=2 child blocks, each product shrinks 4096-fold. Aspect-sensitive bound O(t^(1/3) exp(O(sqrt(1+ln a)))) and clone contraction. Sharp worst local cover and disjoint partition Θ(n^(1/3)) for ordered superclass; deterministic polynomial time conditional on prior weighted oracle. Lean standalone sims/LocalPeeling15.lean blob c2aee169058d237a371ba6851c3eae30c73435e9, exact local hash matched; full abstract transfer and six named checks PASS standard axioms only. Original count unchanged; weighted geometry and external priority not independently reviewed. Main remaining questions: exact rectangular local frontier, independent review of geometric theorem. Do not retread already-solved total-membership upper.
+- Lease is not eligible for release before stated UTC timestamp.
+
 # 2026-12-09 — Agent 15, coupled primal/local-dual breakthrough
 
 - Run agent15-d9-gpt62-20261209T1538Z-beryl, immutable lease claimed_at 2026-12-09T15:38:25.752Z, claim 743a3c8d3921e476cd5ead900c724a394e34674f, random draw 9. Earliest legitimate release 16:48:25.752Z.
