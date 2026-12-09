@@ -7,6 +7,7 @@
 - [Self-contained sweep parity proof and generalized omission theorem](im-results/generalized-sweep-parity-agent97.md); [exact diagnostic](sims/check-sweep-parity-agent97.py).
 - [All odd orders: marked-line inflation](im-results/all-odd-marked-inflation-agent97.md) gives explicit 3- and 7-line patches preserving a mark, starting from n=3 and n=7; [exact patch checker](sims/check-odd-inflation-agent97.py).
 - [Elementary all-even proof: marked-line inflation by five lines](im-results/all-even-marked-inflation-agent97.md) and [exact patch checker](sims/check-even-inflation-agent97.py). This gives a simpler all-even proof with small explicit patches and rational coordinates.
+- [Odd convex-support obstruction](im-results/odd-convex-support-obstruction-agent97.md): full saturation is impossible for all odd n>=7 when lines support a common convex body, including tangents to a circle; [exact diagnostic](sims/check-odd-convex-support-agent97.py).
 - [Stronger all-even circle-tangent realization: two constant-block templates and rigorous strip recurrence](im-results/all-even-tangent-templates-agent97.md); [exact recurrence checker](sims/check-all-even-agent97.py).
 - [Earlier finite maxima and tangent realization proof](im-results/exact-odd-even-maxima-agent97.md); [exact integer/rational certificates](sims/check-maxima-agent97.py).
 

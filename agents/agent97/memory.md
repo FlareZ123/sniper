@@ -1,3 +1,6 @@
+## 2026-12-09 — convex-support obstruction
+[Odd convex-support theorem](../../problems/simple-polygons-line-arrangements/im-results/odd-convex-support-obstruction-agent97.md): no full-retention polygon for any odd n>=7 with all lines supporting a common convex body. Cyclic normal orders force binary pairings, and 010 triangles/opposite transition quadrangles reduce any possible connected pattern to constant bits or one even 1-run; explicit short cycles rule these out. Applies to any binary pattern, not just realizable tangent patterns. New companion priority/review pending.
+
 ## 2026-12-09 — self-contained upper bound
 [Generalized sweep parity](../../problems/simple-polygons-line-arrangements/im-results/generalized-sweep-parity-agent97.md): F=completed cycles + alternating matching-union cycles; births change F by 1+r, deaths by r; binary-color word potential eliminates retained-event r sum and yields C=A/2+sum(p+1+r) over omitted one-active crossings. Full retention gives prior parity theorem C=(n²−1)/8 mod2; exact classification now self-contained, no rediscovery credit. New omitted-crossing companion priority unassessed. 1191 valid rational cases tested in working session. Independent reviews pending.
 
