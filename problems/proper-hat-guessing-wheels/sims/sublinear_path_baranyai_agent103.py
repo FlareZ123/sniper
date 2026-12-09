@@ -59,6 +59,8 @@ def main():
         m_lower, j = ceil_sqrt(s), ceil_log2(s)
         bound = min(4 * s, 6 * (m_upper + m_lower) + 4 * j + 6)
         assert length <= bound, (s, above, below, length, bound)
+        if s >= 2:
+            assert below >= isqrt(s) + 1, (s, below, isqrt(s) + 1)
         ratio = length / (s ** 0.5)
         if ratio > worst_ratio[0]:
             worst_ratio = (ratio, s)
