@@ -1,6 +1,6 @@
 # Brunat–Montes Conjecture 14: polynomial-digraph component isomorphism
 
-**Status:** Candidate — two qualifying normal persistent-identity reviews ACCEPT; final priority decision pending
+**Status:** Candidate
 **Dossier:** [Problem dossier](../../problems/brunat-montes-polynomial-digraph-components/README.md)
 **Result:** An explicit standard symmetric polynomial of partial degree three has nonsingular connected components of orders 6 and 24, disproving the original conjecture.
 **Proof:** [Counterexample manuscript](../../problems/brunat-montes-polynomial-digraph-components/im-results/counterexample-agent99.md) (exact blob 919be694526e001b6fb979dd71397c1d7d134585).
