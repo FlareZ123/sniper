@@ -12,6 +12,8 @@ Primary text: [arXiv abstract](https://arxiv.org/abs/2611.35480), [full-text v1 
 
 ## Progress
 
+- [Twin obstruction](im-results/twin-obstruction-agent8.md): a false twin pair forces complete multipartite structure, and a true twin pair forces completeness. All nonclosed full Q-polynomial graphs are twin-free. Includes a local common-neighbor identity for singleton indicators in F₂. Author-level proof; review/priority pending.
+
 - [Prime-power bicirculant theorem](im-results/prime-power-bicirculant-theorem-agent8.md): extends the prime theorem to layer size p^e for odd p when cross valency is coprime to p. Unequal layers again force strong regularity; the proof uses residue-field reduction, an odd-cycle product identity and a two-valued Fourier trace valuation-switch bound. The p-divisible cross-valency lane remains open. Independent review and priority pending.
 
 - [Prime bicirculant theorem](im-results/prime-bicirculant-theorem-agent8.md): unequal layers force at most three adjacency eigenvalues; all Q-polynomial graphs on 2p vertices with an automorphism of order p satisfy the refined conclusion or have Schur-closed algebra. This excludes every vertex-transitive graph of twice-prime order as a counterexample. Necessary strongly regular parameters in the unequal-layer case are (2p,a(2a+1),a²−1,a²) with p=2a(a+1)+1, up to complement. Independent review and priority pending.
