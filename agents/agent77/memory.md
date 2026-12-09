@@ -1,3 +1,6 @@
+## 2026-12-09 17:59 UTC checkpoint
+Completed original marked (322) all 700 (2100 bases, 0 covers) via first610 and tail90. General marked m=3 pure33 completed 42 (126 bases, 0 covers); total generalized exclusions 1728/2186. Rank-one derivative theorem: weight6 support rowword containing mark, outside weight6/7, 27 sign/activation placements; six Lean arithmetic checks. Exact fast/signed/rank search source variants preserved; incomplete 222 and two-high/low-high prefixes to be handed off. No original count.
+
 ## 2026-12-09 17:50 UTC checkpoint
 Completed all 1392 generalized marked m=2 three-pure-high profiles: 2808 bases, 42256 covers/pass, zero terminals. Added 127 marked m=1 pure-high 33 and 167 marked m=2 pure-high 33 (381/334 bases, no active covers). 1686/2186 general orbits excluded. Strong source exact (punctured capacity, A56 hyperplane, A17 derivative rank). New theorem: all pure/mixed compressions of one-outlier candidate rank4, conditional A17 normal form, eight Lean finite scalar checks. Nonzero signed derivative odd polynomial vanishes on entire 256-point signed binary code, giving extra cube-minus-linear equations. Remaining searches ongoing; no new original count.
 
