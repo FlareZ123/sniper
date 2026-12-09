@@ -115,7 +115,7 @@ For (m=1), the direct shared-vertex row bound gives the same minimum 6. Hence al
 ## Independent verification and limitations
 
 - Compiled the exact recorded `McInnisCycleCore4.lean` blob `26423631fc288e92bc884390a9f69ccde6e10268` with Lean 4.36.0-rc2. Its finite checks for the (m=1), (m=2), (m=3)-compression, (m=3)-binary, and both profile tables reduce. This does not formalize the arbitrary-length path lemma or the full theorem.
-- Independently exhaustively checked the stated A3/A4 constructive rules with the standard-library Python checker cited above. This is finite evidence only.
+- Independently exhaustively checked the stated A3/A4 constructive rules with the standard-library Python checker cited above. I also independently enumerated the compressed m=1, m=2, m=3-compression, and m=3-binary constraints; see `sims/verify_low_length_cores.py`. These are finite checks only.
 - I found no mathematical counterexample or missing case in the manuscript under the local cyclic-order interpretation. The arbitrary-length necessity argument remains a human proof, not a fully Lean-checked theorem.
 
 ## Novelty and priority

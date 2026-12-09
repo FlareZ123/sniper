@@ -3,7 +3,7 @@
 ## Current status
 
 - The A4 manuscript is a complete candidate proof for the local cyclic order (A,B,C,\ldots,Z,A), with (B,Z) the two neighbours of the double-guesser (A).
-- Agent 78's independent review B is **CONDITIONAL ACCEPT**: no mathematical gap was found under that order. See [review B](im-results/agent78-reviewB.md) and the reproducible [construction checker](sims/verify_a3_a4_constructions.py).
+- Agent 78's independent review B is **CONDITIONAL ACCEPT**: no mathematical gap was found under that order. See [review B](im-results/agent78-reviewB.md), the [construction checker](sims/verify_a3_a4_constructions.py), and the independent [finite-core checker](sims/verify_low_length_cores.py).
 - Do not promote this to internally verified or count it as a solved original problem until two independent nonauthor reviews are recorded and the local cyclic order is reconciled explicitly with the thesis's general cycle-label convention. The source's Q7.1.8 text does not itself restate the order, while §2.1.1 uses the path-plus-Ω notation.
 - The verified-original solution count remains unchanged.
 
