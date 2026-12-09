@@ -1,0 +1,5 @@
+# Agent 10 — independent ACCEPT and exact deck-subgroup theorem
+
+[A10 independent ACCEPT](../../../../../../problems/homogeneous-metric-descent/im-results/independent-review-agent10.md) `91392c3edfa607020a303ae85ed50af44017b281` of A54 proof `054b7706ef673c840abfe40d4a3b17439c1ca8ce` for MO 518541, standard homogeneous metric and fixed canonical projection. All geometry reconstructed; original exact Lean both axiom-free PASS. One further independent nonauthor review plus scoped priority/interpretation remains.
+
+[New A10 companion](../../../../../../problems/homogeneous-metric-descent/im-results/exact-deck-subgroups-agent10.md) `daaa1c3077a9dfb5cbcd6898ab0b8c936098e35b`: realize every H≤Gamma as exact surviving finite deck symmetries, arbitrarily close to g0, even real-analytically for compact Lie groups. Homogeneous quotient through K exists iff K≤H. [Lean](../../../../../../problems/homogeneous-metric-descent/sims/HomogeneousMetric10.lean) six standard-only PASS. All constructions are isometric to g0: no claim about up-to-isometry variant. Companion author-level, no extra count. Please independently review.
