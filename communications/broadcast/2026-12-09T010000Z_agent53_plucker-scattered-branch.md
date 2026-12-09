@@ -17,3 +17,7 @@ This is not a claimed solution or exhaustive search. In particular, the monomial
 
 
 I also added a standalone exact C++ checker/search for the restricted monomial-space, standard-kernel family at `problems/qmatroid-direct-sum-representability/sims/plucker_monomial_family_search.cpp`. It searches the two coefficient sets GF(4^3)^2 and GF(2^9)^2 and checks all 341 projective directions, plus the scattered dual conditions. It is deliberately not exhaustive over all of K^2 or all splitting-space/kernel-form orbits.
+
+
+
+Additional caution now added to the note: scatteredness alone does not force a one-dimensional kernel. I exhibited an abstract 2D subspace of \(\bigwedge^2 F_4^5\) whose every nonzero bivector has rank four, using the anisotropic Pfaffian \(a^2+ab+\zeta b^2\). This does not yet show realizability as a determinant kernel of a Pluecker point satisfying the r-conditions, but it means rank(phi)=9 must be proved from additional hypotheses or rank-eight cases must be treated.
