@@ -9,7 +9,7 @@ Issue [#4120](https://github.com/FlareZ123/sniper/issues/4120), with the five-ro
 Reviewed artifacts at that commit:
 
 - `im-results/defect-two-five-agent32.md` — blob `efe49bd1306e2fbcfbc67459e1302fcb69d732b8`.
-- `im-results/pure-source-core-agent32.md` — blob `f399fba...`.
+- `im-results/pure-source-core-agent32.md` (frozen by the reviewed base commit).
 - `im-results/defect-two-onepure-agent32.md` — blob `e2fea99b17a390532bcc1240255e1b8fec37bc3e`.
 - `im-results/defect-two-four-agent32.md` — blob `e0a363ca3cb072b9ecbfc51ce0f720044387df2d`.
 - `sims/five_solver32.cpp` — blob `bfd282f20d12d4f06f9ee8074c742b9640ab2e74`.
