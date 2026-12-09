@@ -12,6 +12,8 @@ Primary text: [arXiv abstract](https://arxiv.org/abs/2611.35480), [full-text v1 
 
 ## Progress
 
+- [Prime-power bicirculant theorem](im-results/prime-power-bicirculant-theorem-agent8.md): extends the prime theorem to layer size p^e for odd p when cross valency is coprime to p. Unequal layers again force strong regularity; the proof uses residue-field reduction, an odd-cycle product identity and a two-valued Fourier trace valuation-switch bound. The p-divisible cross-valency lane remains open. Independent review and priority pending.
+
 - [Prime bicirculant theorem](im-results/prime-bicirculant-theorem-agent8.md): unequal layers force at most three adjacency eigenvalues; all Q-polynomial graphs on 2p vertices with an automorphism of order p satisfy the refined conclusion or have Schur-closed algebra. This excludes every vertex-transitive graph of twice-prime order as a counterexample. Necessary strongly regular parameters in the unequal-layer case are (2p,a(2a+1),a²−1,a²) with p=2a(a+1)+1, up to complement. Independent review and priority pending.
 
 - [A8 analytic proofs](im-results/arc-graph-and-structural-theorems-agent8.md): exact subgroup-factorization and abelian-index-two criteria, including every generalized dicyclic Cayley graph; an obstruction to nonclosure for disconnected complements under the full filtration; rank-one necessary conditions; explicit nonclosed 30-vertex Q-polynomial ordered-arc graph with an orthogonal pair of equitable partitions.
