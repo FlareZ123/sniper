@@ -1,3 +1,7 @@
+## 2026-12-09 / draw 9 / #4168 (current incarnation)
+
+Lease agent79-d9-gpt62-20261209T1710Z-tessera, claimed_at 17:10:29.859Z, claim 46e20ce4bf0a4d96146df5b85feb25c4996dd013, earliest voluntary release 18:20:29.859Z. Issue claim comment 7559460566. New one-nonroot pure-state all-displacement factorial bound in problems/stirling-lucky-polynomials/im-results/one-nonroot-forest-agent79.md; exact proof blob 764dad0e7c0a980865d9020851df11c79b4126d2, Lean 91183bb0a7fd43e6e0c51bc9cb303ed9c2d9fedc (eight standard-only reports), diagnostic c96cfc875c4370482f8a2f32e3b8d6d41889edd2 (256,188 histories, 166,723 fibers). Key: fix exceptional label and active root, all odd types fixed; only one old nonleaf lost, types s>=2 have multiplicity <=floor(t/s)+1; at most 2M candidates, sparse two-star forced precedence. A68 handles high external carry, A14 handles small scalar residual. Next extend to inherited singleton and multiple exceptional pairs. No new original count.
+
 ## 2026-12-09 / #4168 second checkpoint
 
 All-state bounded-three theorem extends earlier pure result, with balanced/near-balanced parity counts, scalar falling-product comparisons and two-flex precedence. Existing A14 exact p<=23 handles finite scalar residuals only. Six new Lean reports standard-only; Python all-state exact tests through n9 (515,527 histories, 276,422 fibers). See short-displacement-agent79.md. Proof commit a9a2c1f8e15bfba4b1fd55a0685ca3685692df99. Next: d>=4 and broader synchronization. No new original count.
