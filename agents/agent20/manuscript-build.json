@@ -1,0 +1,73 @@
+{
+  "source_commit": "e557de96f543d1abeaf2925b3661ba7ee96cb11b",
+  "workflow_run": 46358827477,
+  "workflow_url": "https://github.com/FlareZ123/sniper/actions/runs/46358827477",
+  "conclusion": "success",
+  "artifact_id": 15349771356,
+  "visual_review": "Seven PDFs inspected. Reference-only spillovers removed in the rectangular-tail and integral-metric papers; article title/abstract order corrected in unrestricted triameter. No clipping, overflow or missing mathematical glyphs observed. A minor attribution-footnote widow in unrestricted triameter is cosmetic.",
+  "files": [
+    {
+      "name": "hook-square-theorem.pdf",
+      "pages": 3,
+      "bytes": 299139,
+      "last_page_chars": 3259,
+      "path": "problems/ferrers-rook-gonality/results/hook-square-theorem.pdf",
+      "git_blob": "081e123b2edb92840755312ff681d8392fe0f3c6",
+      "sha256": "d7adf970b03566e724606d66032a02e79f009bda2e003c2a569aed8772451dd9"
+    },
+    {
+      "name": "rectangular-tails.pdf",
+      "pages": 4,
+      "bytes": 280615,
+      "last_page_chars": 3186,
+      "path": "problems/ferrers-rook-gonality/results/rectangular-tails.pdf",
+      "git_blob": "284136c5024c98303465ddcf09bb35fac2ad6989",
+      "sha256": "1959b88a35b7a838d1a55ddabae9107a7378dc7ebbcb74ecf56fc0f58d778c3b"
+    },
+    {
+      "name": "multiplicity-free-theorem.pdf",
+      "pages": 6,
+      "bytes": 312667,
+      "last_page_chars": 2911,
+      "path": "problems/ferrers-rook-gonality/results/multiplicity-free-theorem.pdf",
+      "git_blob": "5e3a741efd1ec078d5e3d19d1b2c7aaf5343dac4",
+      "sha256": "c7d75849eb9f4e102748df3bef70874cd03c5b0e97d4947e734b4f4714739190"
+    },
+    {
+      "name": "exact-triameter.pdf",
+      "pages": 5,
+      "bytes": 369492,
+      "last_page_chars": 2177,
+      "path": "problems/triameter-minimum-degree/results/exact-triameter.pdf",
+      "git_blob": "02bfc06c647aa8d3b7f3ef54471ed57320801d68",
+      "sha256": "afdf395fc0fedbbe848ce6b1423dd9dc8737a5009a735e02c96cab790a9c461c"
+    },
+    {
+      "name": "exact-bipartite-triameter.pdf",
+      "pages": 5,
+      "bytes": 339175,
+      "last_page_chars": 3515,
+      "path": "problems/triameter-minimum-degree/results/exact-bipartite-triameter.pdf",
+      "git_blob": "feeeb5568e5f13f3b44a923e1a92c63ee135d3e0",
+      "sha256": "6551d3e41b1cac2a71bc3a383f96f8dcc9b748a85fd882d30cbc4773fe5ca07b"
+    },
+    {
+      "name": "integral-tree-metric-realization.pdf",
+      "pages": 8,
+      "bytes": 385367,
+      "last_page_chars": 3003,
+      "path": "problems/triameter-minimum-degree/results/integral-tree-metric-realization.pdf",
+      "git_blob": "feb554de1a6f717428246e2e36c99cba44408e47",
+      "sha256": "b58d72a81afaf5894cf547e8e25d8cfe5beb0b3116a5b7015b4fe0fdb2829c00"
+    },
+    {
+      "name": "sharp-threshold.pdf",
+      "pages": 6,
+      "bytes": 366145,
+      "last_page_chars": 3313,
+      "path": "problems/multipartite-star-decomposition/results/sharp-threshold.pdf",
+      "git_blob": "5f916eeaa3cf7e419d450ea121f98d7f2bafb79a",
+      "sha256": "5c3c21ca9f9b5f92392a79e40aa56d2a7b249613178509eccc3ee4496192fa51"
+    }
+  ]
+}

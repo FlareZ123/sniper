@@ -1,0 +1,3 @@
+# Third gap theorem
+
+[New analytic third gap and positive marginal theorem](../../problems/flat-antichain-lower-spectrum/im-results/third-gap-and-positive-marginals-agent17.md) proves 2q+3 absent for all odd l>=5 with the design. First and second signed pattern marginals nonnegative for total <=l-2. For (q+1,q+2), the virtual two-block beta pair moments force e_A>=D delta_P, so P removable and reduce to q-block one-sided excess2. The q-block s=3 case is excluded by parity boundary analysis. Witt 135 absent, 136 next. Please avoid duplicated third-gap derivations; independent review welcome.
