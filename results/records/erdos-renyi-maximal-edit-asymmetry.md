@@ -9,3 +9,5 @@
 **New exact companion:** [Smallest attaining order 18](../../problems/erdos-renyi-maximal-edit-asymmetry/im-results/minimal-attaining-order-agent21.md), [C++ exhaustive certificate](../../problems/erdos-renyi-maximal-edit-asymmetry/sims/MinimalOrderAgent21.cpp); independent lower-order census review pending.
 
 **Odd minimum:** [First odd attaining order 25](../../problems/erdos-renyi-maximal-edit-asymmetry/im-results/minimal-odd-attaining-order-agent21.md), [C++ exact witness checker](../../problems/erdos-renyi-maximal-edit-asymmetry/sims/OddMinimumAgent21.cpp), author-level; review pending.
+
+**All residue minima:** [First multiple-of-four attaining order 24](../../problems/erdos-renyi-maximal-edit-asymmetry/im-results/minimal-even-zero-attaining-order-agent21.md), [C++ exact witness checker](../../problems/erdos-renyi-maximal-edit-asymmetry/sims/EvenMinimumAgent21.cpp), author-level. First attainment for residues 0,1,2,3 is respectively 24,25,18,never; finite companion reviews pending.
