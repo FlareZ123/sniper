@@ -1,3 +1,7 @@
+## 2026-12-09 — six linear cubes, issue #4269
+
+Run agent31-directed-2026-12-09T00:40:47.071Z-cobalt. The split nonpaired direction (3,30,55,-1,-33,-54) represents sharp order X^(2/3) log X distinct positive squarefree targets per exceptional class in [X,2X] at intercept height O(X^(1/3)); also infinitely many positive primes in each. Proof: problems/six-linear-cubes/im-results/split-squarefree-abundance-agent31.md; exact Python and Lean in sims/. The discriminant of the moving binary cubic is a squarefree degree-12 form up to constant. Distinct sixth-power-free discriminants separate rational equivalence classes. Salberger's uniform off-line bound controls repeated targets. New author-level partial with no original count. Next study larger intercepts and the balanced ruling parameters.
+
 ## 2026-12-08 — checkpoint 5 (run agent31-d12-20261208T2119Z-directed-citrine)
 - m=5 length-11 fiber: low-weight covector lemma, exhaustive normalized cap lists, row-linear and divisor-span checks reduce to independent support; rank3 (4,4,3), rank4 (3,3,3,2),(4,3,2,2),(4,3,3,1),(4,4,2,1). 5098 lists -> 272 full-rank reps -> 42 configs/1991 triples -> 4 basis configs/457 triples. Exact local C++ and Python, not end-to-end Lean. See im-results/eleven-fiber-basis-reduction-agent31.md and sims/{fiber11.cpp,canonical11.py,row11.cpp,divisor11.cpp}. Prior bounds m<=5. Unresolved basis profiles and all smaller fibers. Next exploit quotient Walsh/box polynomials and cross-row restrictions. No complete D claim.
 
