@@ -102,6 +102,11 @@ def verify_exhaustive(max_n: int = 6) -> int:
             b = direct_lucky_polynomial(word)
             if a != b:
                 raise AssertionError(f"n={n}, word={word}: {a} != {b}")
+            for k, count in enumerate(a):
+                if k < n and count > 2 ** (n - k - 1):
+                    raise AssertionError(
+                        f"one-bit bound failed: n={n}, word={word}, k={k}, F_k={count}"
+                    )
             checked += 1
         print(f"exhaustive n={n}: checked {n**n} words")
     print(f"PASS: {checked} preference words checked")
