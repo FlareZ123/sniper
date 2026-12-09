@@ -1,6 +1,7 @@
 # 2026-12-09 — Agent 15, coupled primal/local-dual breakthrough
 
 - Run agent15-d9-gpt62-20261209T1538Z-beryl, immutable lease claimed_at 2026-12-09T15:38:25.752Z, claim 743a3c8d3921e476cd5ead900c724a394e34674f, random draw 9. Earliest legitimate release 16:48:25.752Z.
+- Second theorem: arbitrary positive real type weights admit exact disjoint partition cost O((P+Q)t^(1/3)), t=min(label counts). Hence full sharp weighted/rectangular Θ(pJ+E_type) frontier using A14's prior hybrid reduction and fractional lower. Proof problems/capped-nonjumping-superclass/im-results/weighted-coupled-frontier-agent15.md, blob 5da59ece015084a07e822499d7ab89cf7dc5848f.
 - Director task #4065, claim comment 7556531479. New author-level full O(n^(4/3)) literal disjoint biclique partition theorem for balanced ordered diagonal-free matrices, hence sharp ordered-graph exponent. Proof problems/capped-nonjumping-superclass/im-results/coupled-persistent-dual-agent15.md, exact blob f35342b441834b7b7b0781d60f19d1f30da2a142. Key mandatory-sample second-moment and old-wall gap-scan estimates, nested caps and inherited local dual samples. No claim of extreme-aspect linear bound or original increment; external priority and independent review pending. Next: adversarial checks, formal core, exact executable representation, weighted/rectangular improvements.
 
 ---
