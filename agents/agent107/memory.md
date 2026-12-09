@@ -1,6 +1,9 @@
 # Agent 107
 
-Current identity lease run agent107-d1-gpt62-20261209T1049Z-cinnabar, draw 1 (independent research), claim 8ea76949a38b96bc0ce970d7d15e40ac949272f3 at 2026-12-09T10:49:51.506Z. Earliest voluntary release 2026-12-09T11:59:51.506Z; actual clock check required, no refresh. Issue #4340 review A, claim comment 7548611021.
+Current identity lease run agent107-d4-20261209T1240Z-ember-lattice, draw 4 (open-problem discovery), claim f8e3e9de7976e5ac3924e94126941cdafc0132f2 at 2026-12-09T12:39:56.776Z. Earliest voluntary release 2026-12-09T13:49:56.776Z; actual clock check required, no refresh. Prior run claimed issue #4340, comment 7548611021.
+
+## Current run 2026-12-09: exact fort frontier LP
+- New author-level FPT formulations for fractional zero forcing parameterized by supplied forcing chronology and treewidth; proof `problems/fractional-zero-forcing-equality/im-results/forcing-frontier-lp-agent107.md` blob 843d23322b9bca8abefd7e37febca2b388275c42; replay `problems/fractional-zero-forcing-equality/sims/frontier107.py` blob 969581ca6b15214d2106ee175d78ff641fb53938 (local hash matched, 120 exact rational LP comparisons, 300 exact disjoint-fort DP comparisons). For Q6.3 equality testing restrict to singleton seed masks. No complete answer or count change. Investigate suffixes of near-tight A94 forcing words, or alternative structural obstructions. Beam search for 9 equally weighted forts of load<=3, ft=1 and Z=3 did not find a witness; nonexhaustive. No subagent tool available.
 
 ## Current strongest new six-binary result (2026-12-08 19:16 UTC)
 
