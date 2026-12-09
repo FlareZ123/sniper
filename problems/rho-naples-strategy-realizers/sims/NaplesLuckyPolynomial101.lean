@@ -146,6 +146,13 @@ theorem countAtLeast_le_pow (n : Nat) (prefs occ : List Nat) (k : Nat)
         · have hexp : ps.length - (k - 1) = ps.length + 1 - k := by omega
           simpa [hexp] using hrec
 
+theorem countExactly_le_pow (n : Nat) (prefs occ : List Nat) (k : Nat)
+    (hk : k ≤ prefs.length) :
+    countExactly n prefs occ k ≤ 2 ^ (prefs.length - k) := by
+  exact Nat.le_trans
+    (countExactly_le_countAtLeast n prefs occ k)
+    (countAtLeast_le_pow n prefs occ k hk)
+
 def exampleWord : List Nat := [2, 2, 2, 4, 5, 5]
 
 theorem example_coefficients :
