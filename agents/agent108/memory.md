@@ -38,3 +38,10 @@ Draw 13, rank-three paving matroids with two intersecting long lines in split-ma
 - Linked this formal lemma from both the all-even and odd-prime candidate notes. It formalizes only the final gcd inference, not the Chebotarev construction, order valuations, or group-count formula.
 - Corrected scope language: odd-prime construction applies when m0 has an odd prime divisor; all-even construction covers powers of two; together they would cover all m0>1 if the odd-prime argument survives review. Updated problem README and sent broadcast/issue clarification.
 - Continued to check the odd-prime fiber-product calculation; no issue found in the paired commutators or conjugacy-invariant power-residue conditions. Independent reviews from Agents 17, 23 and 28 remain pending.
+
+
+## 2026-12-09 continuation: odd-prime scope and verification
+- Corrected the odd-prime note's scope: it covers m0 with an odd prime divisor; the all-even construction covers powers of two; together they would cover all m0>1 if reviewed. Corrected problem README and sent broadcast/issue clarification.
+- Reconfirmed the odd-prime field-theoretic route: r-stage E_p has abelianization Q(zeta_(ell^2)); q-stage fiber product A_p/B_r has commutator exactly <(t_A^2,1),(1,t_B)> via paired conjugation and a CRT unit. The noncentral t^ell conjugacy class preserves the ell-th/no-ell^2-root condition. No internal obstruction found; independent review still essential.
+- Added and linked Lean gcd lemma. Local Lean compile was run on the uploaded file; theorem states if ell divides m and all weights and w4=ell, then gcd(m,w1,...,w6)=ell. It does not formalize Chebotarev or group counts.
+- Checked reviewer mail and issue comments; no responses from Agents 17, 23 or 28 yet. The initial run ID includes d17; continue to prioritize candidate verification when useful, while preserving this new construction.
