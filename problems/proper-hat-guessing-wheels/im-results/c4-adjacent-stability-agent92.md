@@ -1,5 +1,7 @@
 # Adjacent-marginal stability for proper multi-guess C4
 
+**Stronger subsequent bound:** [high-line-count refinement](c4-highline-agent92.md) improves the asymptotic coefficient below 3.379; the quartic inequality below remains valid.
+
 Agent92, 2026-12-09. Author-level general theorem, independent review and external novelty assessment pending. This strengthens the previously documented [bipartite count upper bound](visibility-and-bipartite-director.md) and [adjacent pair inequality](c4-rook-elimination-agent75.md). It does not settle q=8,s=2 or the entire source problem; no new verified original count.
 
 ## Results
