@@ -80,16 +80,7 @@ def monotone_pair_path_exists():
     return search(B, 0), len(seen)
 
 
-def verify_staging_path():
-    # (row i, row j, element leaving i, element leaving j)
-    moves = (
-        (0, 4, 2, 12),
-        (0, 3, 1, 22),
-        (1, 5, 5, 15),
-        (1, 2, 21, 6),  # neutral staging move
-        (1, 6, 4, 18),
-        (0, 1, 0, 6),   # fixes one target element in each row
-    )
+def _verify_path(moves, expected_progress):
     state = list(B)
     progress = []
     for i, j, x, y in moves:
@@ -101,8 +92,34 @@ def verify_staging_path():
         state[i], state[j] = frozenset(new_i), frozenset(new_j)
         progress.append(len(state[0] & TARGET[0]) + len(state[1] & TARGET[1]))
     assert state[0] == TARGET[0] and state[1] == TARGET[1]
-    assert progress == [1, 2, 3, 3, 4, 6]
+    assert progress == expected_progress
     return moves, progress
+
+
+def verify_staging_path():
+    # Apply the one-collision staging move first, then four ordinary insertions,
+    # and finish by exchanging the two cross-target elements.
+    moves = (
+        (1, 2, 21, 6),
+        (1, 5, 5, 15),
+        (1, 6, 4, 18),
+        (0, 3, 1, 22),
+        (0, 4, 2, 12),
+        (0, 1, 0, 6),
+    )
+    return _verify_path(moves, [0, 1, 2, 3, 4, 6])
+
+
+def verify_alternative_path():
+    moves = (
+        (0, 4, 2, 12),
+        (0, 3, 1, 22),
+        (1, 5, 5, 15),
+        (1, 2, 21, 6),
+        (1, 6, 4, 18),
+        (0, 1, 0, 6),
+    )
+    return _verify_path(moves, [1, 2, 3, 3, 4, 6])
 
 
 def main():
@@ -130,12 +147,15 @@ def main():
     exists, states = monotone_pair_path_exists()
     assert not exists
     moves, progress = verify_staging_path()
+    alt_moves, alt_progress = verify_alternative_path()
     print("verified rank-3 sparse-paving repeated-label example")
     print("circuit-hyperplanes:", sorted(tuple(sorted(h)) for h in H))
     print("duplicated labels:", sorted(x for x, n in counts.items() if n == 2))
     print("monotone path:", exists, "states explored:", states)
-    print("staging path:", moves)
-    print("correct-membership progress:", progress)
+    print("staging-first path:", moves)
+    print("staging-first progress:", progress)
+    print("alternative path:", alt_moves)
+    print("alternative progress:", alt_progress)
 
 
 if __name__ == "__main__":
