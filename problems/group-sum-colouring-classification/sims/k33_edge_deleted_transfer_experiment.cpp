@@ -106,7 +106,9 @@ static void run(const std::vector<int>& moduli) {
     const auto [a,b] = states[i];
     for (int j = 0; j < n; ++j) {
       const auto [c,d] = states[j];
-      const int cls = (a == c ? 0 : 2) + (b == d ? 0 : 1);
+      const int U = H.add[a][b];
+      const int V = H.add[c][d];
+      const int cls = (a == c ? 0 : 2) + (U == V ? 0 : 1);
       const auto value = transfer[static_cast<std::size_t>(i) * n + j];
       if (class_values[cls].empty()) witness[cls] = {{a,b},{c,d}};
       class_values[cls].insert(value);
@@ -119,7 +121,7 @@ static void run(const std::vector<int>& moduli) {
     std::cout << "C" << moduli[i];
   }
   std::cout << " (order " << h << "), assignments=" << assignments << "\n";
-  static const char* names[4] = {"a=c, b=d", "a=c, b!=d", "a!=c, b=d", "a!=c, b!=d"};
+  static const char* names[4] = {"a=c, U=V", "a=c, U!=V", "a!=c, U=V", "a!=c, U!=V"};
   bool radial = true;
   std::uint64_t dv[4] = {0,0,0,0};
   for (int cls = 0; cls < 4; ++cls) {
