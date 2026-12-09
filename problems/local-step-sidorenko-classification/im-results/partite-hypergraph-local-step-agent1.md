@@ -276,3 +276,36 @@ A bounded search on 2026-12-09 found the graph local-to-global question in Dole≈
 The finite rational tensor-amplification and component-cancellation lemma is covered by the repository's generic [ComponentFactorization1.lean](../../disconnected-step-sidorenko-factorization/sims/ComponentFactorization1.lean), whose table bound accepts an arbitrary uniform multiplicative constant. In the present partite setting that constant is \(q^{rm-n+s}\), rather than the graph-specific \(q^{2m-n+s}\). That Lean file kernel-checks the rational tensor-removal and cancellation step; it does **not** formalize the new hypergraph incidence-label identity, the rare-cell calculus, the conditional-expectation approximation, or the weakly-mixing averaging argument. The analytic proof above remains a paper proof and has not been formalized end to end.
 
 **Classification status:** proved at author level; independent reviews and scoped priority clearance pending. No new original-problem solution count is claimed.
+
+
+## 7. Finite signed combinations of partite densities
+
+The rare-cell and mass-interpolation argument is not limited to a single hypergraph. Let \(H_1,\ldots,H_L\) be finite simple \(r\)-partite \(r\)-uniform hypergraphs on the same \(r\) probability spaces, and let \(c_1,\ldots,c_L\in\mathbb R\). Put
+\[
+\Phi(W)=\sum_{\ell=1}^L c_\ell\,t_{H_\ell}(W).
+\]
+Suppose that, for every tuple of finite partitions and every fixed block template, there is a local radius such that
+\[
+\Phi(W_{\mathcal P})\le\Phi(W)
+\]
+for all kernels with that template inside the radius in any one of \(L^1,\square,L^\infty\).
+
+For each part \(j\), define the combined rooted polynomial
+\[
+R_{\Phi,j}(A,\mu;g)
+=\sum_{\ell=1}^L c_\ell R_{H_\ell,j}(A,\mu;g),
+\]
+where a summand is zero if \(H_\ell\) has no vertices in part \(j\). In the rare-cell calculation, the \(k=1\) contribution from \(H_\ell\) has coefficient
+\(\delta(1-\delta)^{|V_j(H_\ell)|-1}\), which divided by \(\delta\) tends to one; all \(k\ge2\) terms remain \(O(\delta^2)\). Summing the finitely many expansions therefore gives
+\[
+\Phi_\delta''(0)
+=\delta\,D^2R_{\Phi,j}(A,\mu;g)[h,h]+O(\delta^2).
+\]
+Local minimality and evenness imply that \(R_{\Phi,j}\) is convex for every part \(j\). The same fine-to-coarse interpolation then expresses the derivative of
+\(\Phi(B;\nu_t^1,\ldots,\nu_t^r)\) as a sum of rooted Jensen gaps for \(R_{\Phi,j}\), all nonpositive. Thus
+\[
+\Phi(W_{\mathcal P})\le\Phi(W)
+\]
+holds globally for every kernel and every tuple of finite partitions.
+
+No sign restriction on the coefficients \(c_\ell\) is needed. This is a local-to-global theorem for finite signed linear combinations of partite homomorphism densities; it does not assert a componentwise weak-norming classification for such combinations.
