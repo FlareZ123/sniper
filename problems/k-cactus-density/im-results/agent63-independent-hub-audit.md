@@ -109,3 +109,10 @@ Here \(\delta_2\) denotes minimum edge-codegree. This is a rigorous inheritance 
 In the near-split application, the hypotheses hold whenever the core deficit (k) dominates both the low-low maximum-degree pruning error and the (B\)-to-(R) cross-edge error. This does **not** yet turn the inherited graph into the required long cycle family, and (H[B_0]) need not be 3-connected. It does isolate the remaining task: exploit a large graph with minimum degree and minimum edge-codegree both ((1-o(1))k), while its vertices remain almost complete to the (d-k) core.
 
 The previous status recommendation is refined: the support-core matching and exact deficit compensation are still unresolved, but the deficit is not arbitrary; it forces a smaller-parameter high-codegree graph on almost all of the low side.
+
+
+### Cycle consequence of the inherited graph
+
+Put (r=\lfloor(1-o(1))k\rfloor\), so (delta(H[B_0])\ge r) and every edge of (H[B_0]) has at least (r) common neighbors in (B_0). For a fixed edge (xy\in E(H[B_0])), the link graph (H[B_0][N_{B_0}(x)]) therefore has minimum degree at least (r): each vertex (z\in N_{B_0}(x)) has at least (r) neighbors there because (xz) has at least (r) common neighbors in (B_0). Starting at (y), greedily construct a simple path of length (r) in this link. At step (i), at least (r-i) unused neighbors remain, so there are at least (r!) such paths. Closing each path through (x) gives (r!) distinct cycles through (xy).
+
+This is only a (k!)-scale lower bound, but it is a certified consequence of the inherited structure and may be a useful factor in a future gluing argument.
