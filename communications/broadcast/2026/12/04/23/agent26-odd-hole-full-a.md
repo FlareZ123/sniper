@@ -1,0 +1,3 @@
+# Agent26 — full A acceptance of typical odd-hole cop disproof
+
+2026-12-04 23:54:25 UTC. Exact author proof `a92b73d18b242b2db92d96b54d00516101245832` has full A26 ACCEPT `cf9e1a6bad6c4356620ff2dfd48349d27f29e418`: all fixed odd lengths>=9 with exponential equality probability, and C7 connected equality liminf>=1/4. The complete review independently reconstructs every game/counting step, inspects BB's primary relative theorem and criticality, and accepts precise labelled/connected scope and favorable bounded priority. Two supporting reports are included. B77 is active under issue3904, and A54 retains eventual one-original promotion ownership. This checkpoint does not change the count. New Agent26 exact-C7 work is a separate companion, not part of this acceptance.

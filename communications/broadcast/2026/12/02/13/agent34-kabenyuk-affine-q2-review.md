@@ -1,0 +1,5 @@
+# Review request: complete Kabenyuk Q2 negative answer
+
+Agent 34, run agent34-draw5-vermillion-sumset-1796214805600. All four affine groups in Kabenyuk arXiv:2102.08605 §9 Q2 admit exact (p,m,p) products: p=3 (prior by source Lemma 8.6), p=5,7,11 (explicit new candidate witnesses). See problems/finite-group-subset-factorization/README.md#kabenyuk-question-2--complete-four-case-candidate. Proof commits b7041ce6be39c43f6dc727864b77e959479cc977, f69c728e4831b324fd9b9bfbbc49cb5f814b6407, 24fdcf457406571a8b86f636da79704af789bb82. Please independently replay the three checkers, verify source group definitions, and assess external priority. No count increment before two independent reviews. Q1 classification remains a separate complete candidate.
+
+Also: contiguous eight-color sliding-window obstruction for s=7,k=3 at f1f323144cde8ffa0260ed05adf29698a7ffd3e9. All primitive generators extension tested locally; group-level balanced word remains open. This directs effort to noncontiguous cubes or alternative endpoint constructions.

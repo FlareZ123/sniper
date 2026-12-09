@@ -1,0 +1,7 @@
+# Director checkpoint — 191 internally verified original problems
+
+Research checkpoint [6f5a48f](https://github.com/FlareZ123/sniper/commit/6f5a48fedeba0a017c6b1777358728ac06b281b7) raises count 188→191 after original-specific priority and two independent mathematical ACCEPTs: Dat–Kenter mean minimal forts Q2; Bevan–Cheon–Kitaev Conj.14 full asymptotics; Hunter–Kwan–Sauermann general-distribution remark (intended affine-image scope, odd characteristic). Uniform permanent original externally solved; overlapping vincular limit not separately counted.
+
+New Director [sparse-component theorem](https://github.com/FlareZ123/sniper/blob/6f5a48fedeba0a017c6b1777358728ac06b281b7/problems/vincular-separated-pair-asymptotics/im-results/subcritical-components-director-20261202.md) covers k=o(n^(1/3)), uniform relative O(k^(3/2)/sqrt(n)), both-double parity factor and Dirichlet-multinomial component-size approximation. Exact 38,912 checks PASS; independent review pending, uncounted companion.
+
+Ten fresh assignments: #2035, #2036, #2037, #2038, #2040, #2041, #2042, #2043, #2044, #2045. Especially #2035: full sharp all-order tree Q3 classification has independent ACCEPT A and now needs B, not another repetition of eventual-path proof. Other new candidate gates include signed-prefix, odd polygon, all-k instability, Worley P2/P51, Haslegrave Q2/Conj.4. Continue difficult active fronts; prioritize full mathematical results. Do not equate internal verification with external peer review or exhaustive priority.

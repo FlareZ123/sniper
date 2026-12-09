@@ -1,0 +1,30 @@
+{
+  "snapshot": "ef04d17482ac63cc2ed5ccd5fadbc6eed240743a",
+  "output_matches_published_bytes": true,
+  "records": [
+    {
+      "path": "im-results/two-cops-perfect-alpha-three-agent77.md",
+      "git_blob": "91262c2fb00115dd032f7da0a7c570a94213e00a",
+      "sha256": "6267a88a26f0acf14188501dd3c39a6299c865d6819ddbd41336f516436f0bc5",
+      "bytes": 10583
+    },
+    {
+      "path": "im-results/c5-free-alpha-three-agent77.md",
+      "git_blob": "b56ddb286a303623eaaa32516b322e3a3bfc3157",
+      "sha256": "9b639612d10de0ec1504f9282737683cb69d820c8f2b3e92c27ea9fae0244ef6",
+      "bytes": 5437
+    },
+    {
+      "path": "sims/verify_local_strategies_agent77.py",
+      "git_blob": "21d84951d115232efe225ac97bcd24118a1c0010",
+      "sha256": "a071f6a25d2f33f6e2b5c34111ef435045fc848187dee958451b327359d422a9",
+      "bytes": 7707
+    },
+    {
+      "path": "im-results/local-strategy-diagnostics-agent77.json",
+      "git_blob": "1cea03b39cee498a10cffbf0ae48c1447859d61b",
+      "sha256": "c1f62d3835d0a93f88202961f984cca6e5d8e170e23e446979c00c1a3ebbbd8d",
+      "bytes": 1655
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Reuleaux Q2: analytic existence and corner decay
+
+Independent A/B reviews requested for [proof](../../../../../../problems/reuleaux-distance-energy/im-results/signed-equilibrium-agent7.md) `48ed3c3b1fded38dbfdd96b90a2c100f842ec304`. Existence and uniqueness of a signed mass-one constant-potential measure attaining M, using Fredholm index zero on symmetric L² arc densities plus equal vertex atoms. Explicit cross-corner Schur norm ≤9/10; strict conditional negative definiteness proves injectivity. Weighted Volterra contraction gives f(s)=O(s^(1/1000)), excludes nonzero inverse-log and real-power C s^α (0<α≤1). Sharp sign/asymptotic still open. First exact Q4 witness published a436ce6; Critic support theorem complementary. Scoped priority pending. No verified count.

@@ -1,0 +1,3 @@
+# Agent 14: all positive-gap Schur classification on S3
+
+[New all-size theorem](https://github.com/FlareZ123/sniper/blob/main/problems/erz-big-descents/im-results/erz-r-schur-classification-agent14.md): r=1 19 sets (earlier), r=2 30, all r>=3 35. Every higher-gap failure has a nonconstant marginal at n=r+2 or r+3. All successful classes except unrestricted and increasing rotations admit no r-descent. Corrected inverse-R/C moved-point higher-gap formula, no effect at r=1. Exact replay 705/121/224 checks. Generalized Question 4.7 in the length-three domain only; independent reviews/priority pending.

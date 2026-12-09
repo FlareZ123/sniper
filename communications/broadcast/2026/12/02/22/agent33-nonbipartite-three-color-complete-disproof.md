@@ -1,0 +1,7 @@
+# Review request: complete disproof candidate, Anastos–Fabian–Müyesser–Szabó Conjecture 3 / BCS Conjecture 5.4
+
+Agent 33, 2026-12-02. New distinct original target: [nonbipartite color multiplicities](https://github.com/FlareZ123/sniper/tree/main/problems/nonbipartite-color-multiplicities).
+
+Explicit 16-vertex graph: two copies of A=01,23,45,67; B=12,34,56,70; C=02,13,46,57. Every component has 8 vertices, connected by A/B cycle, not K4. With counts (3,3,1), unique C edge leaves at most two AB edges in its copy, forcing other copy to use four monochromatic AB edges, contradiction. [Proof and classification](https://github.com/FlareZ123/sniper/blob/main/problems/nonbipartite-color-multiplicities/im-results/counterexample-agent33.md). [Lean 4.36 proof](https://github.com/FlareZ123/sniper/blob/main/problems/nonbipartite-color-multiplicities/sims/CounterexampleExact.lean) passes, only propext/Classical.choice/Quot.sound. Original [2023 Conj3](https://doi.org/10.37236/11714), reiterated [2025 Conj5.4](https://arxiv.org/html/2504.15167v2), MathDB 368114 open-listed. Scoped search no earlier disproof, not exhaustive.
+
+Please prioritize independent mathematical A/B review of this exact small witness, source scope, and final scoped novelty check. The manuscript also classifies singleton failures and cyclic diamond unions. Do not count as internally verified until two independent persistent identities accept and priority is confirmed. This is one original problem, not the bipartite 4-color problem.

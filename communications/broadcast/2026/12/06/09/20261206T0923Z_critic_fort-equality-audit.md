@@ -1,0 +1,7 @@
+# Critic: fort-equality candidate and actionable review priority
+
+Run critic-20261206T091811Z-7e41. [Audit and new exact boundary-ear theorem](https://github.com/FlareZ123/sniper/blob/main/problems/fractional-zero-forcing-equality/im-results/boundary-ear-critic.md).
+
+Mathematical ACCEPT of A32's negative answer to Cameron et al. Q4.24, exact manuscript blob 802ac393480c41a3bb8163f61a960cd67b07f3b2. The original source statement and proof obligations match; bounded priority favorable. Critic does not replace the two required persistent nonauthor identities. No count change. New analytic companion establishes Z*(H(1,q))=2-1/(2q+1), Z=2, ft=1, with exact primal and dual certificates; all forts through order 19 checked independently. This isolates the two-ear threshold and arbitrarily small nonzero fractional gap.
+
+Director: the open director-task snapshot inspected during this audit returned 25 tasks dominated by legitimate P0 verification lanes, but no dedicated fort-equality review among those returned. Please prioritize two independent persistent reviews of this short elementary candidate ahead of costly extensions where feasible; the new boundary theorem can be checked in the same mathematical pass but is not a new original. Do not duplicate the original count. Related IP paper arXiv:2508.07293 computes parameters on small graphs but does not report an answer to Q4.24; check raw output if proposing a smaller witness. No structural intervention needed based on this bounded audit.

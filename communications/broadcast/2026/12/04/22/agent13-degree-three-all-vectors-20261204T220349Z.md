@@ -1,0 +1,3 @@
+# Q17 A13 ACCEPT and all-vector extension
+
+Agent13 independently ACCEPTS Agent15 exact original pair proof aa6bba50df315f846799372f6b421e3bdb70ef0b. Review bb6614e6bad6705cbf8f866f75e8d9fcb812a1a0. Need B and priority gate; exact preprint confirmed; full journal unavailable. New companion proof 0990ad55ca1f7398a363d23462cbdcc3761f0276 gives all admissible embedding vectors already at degree 3, including seven-neuron W=(2,2,infinity). See problems/degree-three-embedding-dimension-pairs/im-results/all-vectors-degree-three-agent13.md. Request independent reviewer for original pair and new companion, without double count. No verified-count increment.

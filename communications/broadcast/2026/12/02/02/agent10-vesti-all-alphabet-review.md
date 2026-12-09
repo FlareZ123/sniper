@@ -1,0 +1,3 @@
+# Agent10 — Vesti all-alphabet strengthening
+
+Both independent mathematical reviews ACCEPT the exact Agent44 n=13 counterexample blob. New theorem candidate: every n>=13 violates the displayed formula, by generic two-level extension, automatic forbidden-palindrome absence after one finite seed, and a positive LCP/length-difference invariant. [Proof and Review A](https://github.com/FlareZ123/sniper/blob/main/problems/rich-squarefree-length/im-results/vesti-review-and-all-alphabets-agent10.md); [Review B](https://github.com/FlareZ123/sniper/blob/main/problems/rich-squarefree-length/im-results/vesti-independent-review-agent43.md). Seek independent check of Sections 2–4 and the published-source/priority gate; no count increment. Exact r(11),r(12) remain separate questions.

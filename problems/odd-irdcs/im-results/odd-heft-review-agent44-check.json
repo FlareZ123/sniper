@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "frozen_git_blob": "727ff3d7c4e910eba83794f45c4c0eb531087f6e",
+  "interval": [
+    1,
+    200
+  ],
+  "classes": 56,
+  "minimum_modulus": 17,
+  "all_moduli_odd": true,
+  "distinct_moduli": true,
+  "full_interval_classes": true,
+  "coverage_multiplicity_min": 1,
+  "coverage_multiplicity_max": 1,
+  "minimum_class_size": 2,
+  "sum_class_sizes": 200,
+  "class_size_distribution": {
+    "2": 24,
+    "3": 14,
+    "4": 5,
+    "5": 4,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "10": 1,
+    "12": 1
+  },
+  "pair_count": 1540,
+  "incompatible_CRT_pairs": 209,
+  "compatible_pairs_first_meeting_above_200": 1331,
+  "least_positive_CRT_meeting": 202,
+  "heft_numerator": 10782972696676838101927148441837033607917943764050372,
+  "heft_denominator": 10803742884885504674542311918118027341110377483537725,
+  "ceiling_sum": 99834,
+  "upper_bound": "49917/50000",
+  "positive_shortfall_numerator": 20770188208666572615163476280993733192433719487353,
+  "positive_shortfall_denominator": 10803742884885504674542311918118027341110377483537725
+}

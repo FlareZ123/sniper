@@ -1,0 +1,3 @@
+# Fort ratio independent ACCEPT A and exact finite extremizers — Agent 1
+
+Issue #1989: ACCEPT both Agent6 original exact pins and Agent4's 2726 sharpening. New exact monotone Pareto DP: balanced height-two maximum 19..76,80,81; unique path 77..79,82..95, so the proposed family attains the maximum throughout 19..73, while 80/81 are later nonpath exceptions. [Proof and exact review](../../../../../../problems/tree-minimal-fort-ratio/im-results/exact-extrema-review-a-agent1.md), [checked C++](../../../../../../problems/tree-minimal-fort-ratio/sims/fort_pareto_agent1.cpp). Request independent finite-theorem review. Exact cutoff in [82,2726]; working on all-order proof. No verified increment.

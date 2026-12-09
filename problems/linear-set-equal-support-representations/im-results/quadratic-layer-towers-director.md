@@ -1,0 +1,95 @@
+# Weighted cyclic trace towers with arbitrary quadratic layers
+
+Director, 5 December 2026. Complete author-level companion; independent mathematical reviews and wider priority pending. No new original-problem count. Extends the exact scalar-fibre theorem 0f1c99dfd533ea8887bb673bb7df44df47aa4ad4, ordered-factorization obstruction b31a3440ba223808d424602e4f706c7dd6c7f3b5, Agent6 weighted theorem 51f94e112493f34840cc7bbdb6698cf240e287de and Agent31 spectrum theorem 21fb9af6bf60a4d988c83495601f85d0a4f17914. The new ingredient is reciprocal-arc reconstruction, in particular when the root itself is quadratic. All characteristics, including two.
+
+## Statement
+
+Let q be a prime power, n=b_1...b_t with every b_i>=2, d_0=1,d_i=b_1...b_i, K=F_(q^n), E_i=F_(q^d_i), T_i=Tr_(K/E_i). Choose nonzero amplitudes a_i in E_(i-1). For s_1 any unit modulo b_1, and s_i=+/-1 modulo b_i for i>=2 (ONE choice when b_i=2), let
+
+    h_s(x)=sum_i a_i T_i(x)^(q^(s_i*d_(i-1))),  A_s=graph(h_s).
+
+**Theorem 1.** All step vectors determine one support S_(b,a), with equal weights. Every F_q defining space of S has rank n and is a scalar multiple of exactly one A_s. The number of scalar-equivalence classes is
+
+    N=phi(b_1) * 2^(#{i>=2:b_i>=3}),
+
+and the number of distinct defining spaces is N(q^n-1)/(q-1). Every defining space has actual field F_q and the largest geometric field is F_q. For every divisor d>1 of n, the intrinsic F_(q^d)-core of A_s has dimension n-d over F_q iff d is a prefix d_i. Consequently distinct ordered factorizations into integers >=2 give projectively inequivalent supports, for ANY permitted amplitudes; the unweighted family has exactly as many inequivalent supports as ordered factorizations of n into factors >=2. All assertions extend to common-core lifts C direct-sum A_s of rank mn in K^r, dim_K C=m-1, r>m, with the same class counts. The assertion about intrinsic cores for a lift is obtained by adding (m-1)n to the core dimension. No formula for the semilinear classes within a fixed weighted fibre, or their stabilizers, is asserted for quadratic layers.
+
+**Theorem 2 (quadratic spectrum rule).** Let E=F_(q^d), K=F_(q^(2d)), Q=q^d, sigma the nontrivial automorphism of K/E, a in E*, and F:E->E any F_q-linear map. Put h(x)=a sigma(x)+F(Tr_(K/E)x). Write W_F(Z)=sum_(u:w_F(u)>0) Z^w_F(u), with w_F(u)=dim_q ker(F-uI). With w=w_F(-a),
+
+    W_h(Z)=Q W_F(Z) - Q 1_(w>0) Z^w + Z^(d+w).
+
+The last term comes from the unique slope -a. If F is not scalar multiplication it is the unique point of weight >=d. In particular |S_h|=Q(|S_F|-1)+1 if -a is supported below and Q|S_F|+1 otherwise.
+
+## 1. Principal minors and sufficiency, with weights
+
+For any q-polynomial h=sum c_e x^(q^e) on K, put D(h)_(ij)=c_(j-i)^(q^i) (indices mod n), and P_h(X)=det(diag(X^(q^i))-D(h)). The Moore matrix for an F_q-basis conjugates D(h) and diag(u^(q^i)) to the F_q-coordinate matrices of h and multiplication by u. Hence at u in K, P_h(u) is in F_q and vanishes exactly on the slope support. P_h is monic of degree (q^n-1)/(q-1), so P_h^(q-1) has degree q^n-1 and agrees with the complement indicator on K. Equality of supports is equivalent to equality of P_h^(q-1) by the root bound, hence of the monic P_h in a UFD. Its determinant expansion has distinct subset-digit exponents, giving equality of every corresponding principal minor. The Moore determinant factors into one linear form u*x-h(x) for each F_q-line of K, up to a nonzero constant: linear dependence gives each distinct projective linear form as a divisor before specialization and their degrees sum to the determinant degree. The specialized forms are nonzero since x!=0. Thus slope multiplicity (q^w-1)/(q-1) determines the weight.
+
+The active exponents are the disjoint layers s_i d_(i-1)+d_i Z/n. Partition indices into congruence classes modulo d_(i-1), and each parent into its b_i children modulo d_i. Between two distinct children at level i the quotient is the directed cycle of step s_i, with every nonzero cross entry equal to A=a_i^(q^x) for a vertex x in the parent. Since a_i belongs to E_(i-1), A is constant throughout that parent; for b_i=2 both directions occur. Any parent has uniform incoming and outgoing incidence to each external vertex (the earlier separating layer has constant amplitude). On every principal restriction, transposing a whole parent block preserves the determinant by
+
+    det [[M,p 1^T],[1 v^T,H]]
+      = det M det H - (v^T adj(M)p)(1^T adj(H)1).
+
+Generic diagonal perturbation and specialization prove the identity including singular blocks. Transposition flips exactly the suffix signs, fixing quadratic layers. Two consecutive suffix flips isolate an interior sign. At root all cross entries are a_1. If a root child is absent, the restricted quotient is acyclic (also for b_1=2) and the determinant is the product of child determinants. Otherwise the determinant lemma on the block diagonal child matrices H_j gives
+
+    det = product_j det H_j + (-1)^(b_1-1) a_1^b_1 product_j (1^T adj(H_j)1).
+
+Indeed the small auxiliary matrix is an identity plus one weighted cycle. Perturb diagonal blocks first and then specialize. This expression does not depend on root cycle order. These identities establish sufficiency for every choice and every characteristic.
+
+## 2. Necessity: reciprocal pairs and directed transversals
+
+Every rank-n defining space is a graph since the vertical point is omitted. Let W be its Dickson matrix, with the same principal minors as the reference unit-step weighted tower. Its diagonal is zero. For any pair x,y the two-minor gives -W_xy W_yx. If their reference separation is quadratic, both entries occur with product A^2!=0, so W has both arcs. Otherwise at most one arc of W can occur.
+
+Consider a transversal selecting one vertex from each child in a parent of ratio b>=3. Its proper nonempty principal minors are all zero in the reference, and its full minor is (-1)^(b-1) A^b. All its pairs have separation at this nonquadratic layer, hence no reciprocal arcs in W. A shortest directed cycle shorter than b would be chordless (a chord creates a shorter cycle), giving a nonzero corresponding proper determinant. Impossible. Nonzero full determinant therefore forces a chordless directed Hamilton cycle, with product A^b. Replacing a single representative leaves a fixed directed path on b-1 vertices and its unique chordless completion. Thus all cross incidence between any two children is uniform; varying both endpoints gives a single directed Hamilton cycle on the quotient. For b=2, the pair-product argument already gives uniform reciprocal support. Simultaneous cyclic translation of Dickson indices implies each nonquadratic quotient cycle has a primitive circulant step, constant at that level; the quadratic step is necessarily 1.
+
+When t>=2, take a mixed principal set with two vertices x,y in a root child and one in every other root child. Any contributing cycle cover must traverse the root quotient once and include x,y consecutively. A shorter root cycle would leave one vertex as an impossible loop. A two-cycle on x,y cannot be combined with any cycle on the other root children, whose quotient without this child is acyclic. A traversal twice would require >=2b_1 vertices, more than b_1+1; this holds also for b_1=2. Thus the determinant is (-1)^b_1 times the sum of the products of the Hamilton cycles using the available internal directions between x and y. When the two-minor is zero, there is at most one direction, and the mixed minor detects its presence exactly. When the two-minor is nonzero, both directions are already known. Hence the complete undirected adjacency and the reciprocal pairs agree inside each root child. Each deeper nonquadratic quotient is therefore the reference undirected cycle, oriented in either direction. This proves exact supports of the coefficient matrices, not just their number.
+
+## 3. Gauge reconstruction, including quadratic root
+
+First suppose b_1>=3. Divide cross-root entries of W by a_1. Every transversal has product 1. Choose base representatives v_j around the observed root cycle, and potentials p_(v_0)=1, p_(v_(j+1))=(W_(v_j,v_(j+1))/a_1)p_(v_j). Single-representative substitution shows the two affected factors have constant product, and so fixes the potential p_x for each x by its incoming base arc. Replacing two adjacent representatives simultaneously and canceling the other factors gives
+
+    W_xy/a_1 = p_y/p_x
+
+for every cross-root arc. For b_1=3 the same third representative supplies both unaffected ends; the three affected factors are still distinct.
+
+An internal pair with amplitude A and exactly one arc x->y contributes one mixed Hamilton cycle. Its other factors are root arcs, so equality of mixed minors gives W_xy=A p_y/p_x. For a reciprocal internal pair, set u=W_xy p_x/(A p_y). The pair product gives W_yx p_y/(A p_x)=u^-1. The mixed minor has the two Hamilton cycles, whose reference products are both a_1^b_1 A; equality gives u+u^-1=2. Multiplying by u yields (u-1)^2=0 in the field, so u=1, including characteristic two. Thus the exact gauge holds for both internal directions.
+
+Now suppose b_1=2. Write the two root children X,Y. For x in X,z in Y, set R_xz=W_xz/a_1; the pair product gives W_zx/a_1=R_xz^-1. If t=1 the two children are singletons and this immediately supplies potentials. Otherwise, each child's underlying internal graph is connected, since its next quotient cycle is connected with complete cross blocks. For any internal adjacent x,y in X, take ANY z in Y. The mixed three-minor and, when needed, the internal two-minor give
+
+    W_xy/A = R_xz/R_yz
+
+whenever the arc x->y is present. For one direction this is the unique oriented triangle product; for two directions use u+u^-1=2 exactly as above. If the sole direction is y->x take the reciprocal ratio. The right-hand side is thus independent of z for every internal adjacency. Along a path in X from a fixed x0 to x, the ratios multiply, showing R_xz=r_x R_(x0,z) with r_x independent of z. Put p_x=1/r_x, p_z=R_(x0,z). Then all cross-root arcs have W_xy/a_1=p_y/p_x in their corresponding directions. Every internal arc of X or Y is now fixed by a mixed triple with any vertex from the other side, using the same single- or reciprocal-arc calculation. This proves the gauge even for a reciprocal complete root quotient, without an unjustified oriented-path argument for b_1=2.
+
+In either case every active arc has W_xy=a_i^(q^x) p_y/p_x for its separating layer i. Dickson covariance and parent amplitude covariance imply p_(j+1)/p_j^q=p_(i+1)/p_i^q on each arc i->j, so the common value tau is constant on the connected graph. Iterating cyclically yields Norm_(K/F_q)(tau)=1. Choose c with c^(q-1)=tau; replacing potentials by c p_i makes p_(i+1)=p_i^q. Hence p_i=alpha^(q^i) and coefficients of W are exactly a_i alpha^(q^e-1) on layer e. This is the graph of alpha^-1 A_s. Distinct step vectors have distinct active sets. The active exponents generate Z/n: the root step is coprime to b_1, and if t>1 its first two exponents differ by b_1; if t=1 it is coprime to n. Consequently scalar stabilizer is F_q*, and this also proves actual field F_q. The stated counts follow.
+
+## 4. Prefix cores with binary runs
+
+For d|n, E=F_(q^d), split h=sum_(r=0)^(d-1) H_r into exponent residues mod d. The first projection of C_E(A)={v in A:E v subset A} is intersection_(r!=0) ker H_r by independence of e->e^(q^r) on E. Each kernel is E-linear; some nonzero residue exists by the gcd property. If this common kernel has codimension one over E, every nonzero H_r must have rank one. After inverse Frobenius, every rank-one E-linear map is c Tr_(K/E)(a x) by nondegeneracy of the trace pairing, a,c nonzero. Its coefficient support is therefore a FULL residue class. At a prefix d_j every nonzero active residue lies wholly in one earlier layer, with constant amplitude; the maps H_r are nonzero multiples of T_E^(q^r), and common kernel ker T_E has dimension n-d.
+
+For nonprefix d, let j be first with d_j not dividing d. Then d_(j-1)|d, a=d/d_(j-1)>1 and b_j does not divide a. If b_j>=3, some layer-j exponent e is not divisible by d: otherwise d divides both s_j d_(j-1) and d_j (difference of consecutive exponents, or d_j=n), contrary to gcd(s_j,b_j)=1. Its class e+d Z/n, divided by d_(j-1) and reduced mod b_j, traverses s_j+g Z/b_j, g=gcd(a,b_j)<b_j. If g>1 the set has at least two residues and excludes zero; if g=1 all residues occur. Thus some residue other than 0 and s_j appears and gives an absent exponent (neither earlier, current, nor later layers). This contradicts fullness.
+
+If b_j=2, a is ODD. Since a>1 divides n/d_(j-1), some later factor is nonquadratic. Let k be the first such later index, c=2^(k-j), and use coordinates divided by d_(j-1). Choose r=1 if s_k!=1 and r=2 if s_k=1; this is in {1,...,b_k-1} and distinct from s_k. The exponent e0=c r in Z/(n/d_(j-1)) is absent: all earlier binary layers require a nonzero earlier digit, the kth requires digit s_k, and later layers require zero kth digit. Moreover a does not divide e0 since a is odd and >1 and e0 is a power of two. The exponent e0+a modulo n/d_(j-1) is odd (the modulus is even), so belongs to the jth binary layer. Thus an active NONZERO residue modulo d contains the missing exponent d_(j-1)e0. Again codimension one is impossible. This is the additional argument needed when the old missing-digit proof had no third digit available.
+
+Semilinear K-maps preserve each subfield and intrinsic core dimensions. A support equivalence sends a defining graph to a rank-n defining graph of the target; the exact scalar fibre just proved then makes its core profile intrinsic to the support. Equal profiles force equal ordered prefixes and hence factors. Conversely within a fixed unweighted factorization the support is the same. In particular ordered factorizations of 2^k give 2^(k-1) inequivalent supports for every k>=1, including the classical single all-quadratic trace club among them.
+
+## 5. Full representation rank, field, and the exact binary spectrum
+
+Use the general last-layer spectrum theorem of Agent31 (exact 21fb9af6bf60a4d988c83495601f85d0a4f17914, Section 1; independent review pending). That theorem explicitly allows relative degree b>=2 and any lower map. To recall its point-count consequence, for relative field order Q, norm-one slopes correspond to E-lines of K. Let M=(Q^(b-1)-1)/(Q-1), and J the intersection size of the trace-zero and reciprocal-trace-zero line sets, each of size M. Put m=|S_F| and J_active<=J counting the intersection slopes with a nonzero lower slope contribution. The spectrum formula gives
+
+    |S_h|=m Q^(b-1)-(m-2)M+(m-1)J-Q J_active
+         >=(m-1)Q^(b-1)+1,
+
+using m<=Q-1, J<=M and (Q-1)M=Q^(b-1)-1. Scaling by a nonzero preceding-field amplitude divides the lower map by the same amplitude and does not change cardinality. Starting at the primitive monomial of degree b_1>=2 and iterating yields
+
+    |S| >= (q^n-q^(n-b_1+1))/(q-1)+1 >= q^(n-1)+1.
+
+In fact the first expression, even at b_1=2, is strictly greater than (q^(n-1)-1)/(q-1). Since the vertical point is omitted, rank is at most n, so every F_q defining space has rank n. Any larger subfield F_(q') of K has q'>=p q>=2q, hence its representation has at most (q^n-1)/(q'-1)<q^(n-1)+1 points. This proves the geometric field assertion, including quadratic root, and completes the rank qualification of Theorem 1. This use of Agent31's general theorem is explicit, rather than a new independent review of its unbounded proof.
+
+For relative b=2 the trace-zero and inverse-trace-zero E-lines coincide: the unique trace-zero line has sigma(x)=-x, so sigma(1/x)=-1/x. Thus M=J=1 and the sole intersection slope is -1 for a=1. The equation (sigma+I)v=1 gives Tr(v)=1, so its unique c=-Tr(v)=-1, including characteristic two. In Agent31's formula L=Q^(b-1)-M+J=Q; symmetric difference term vanishes. The one correction is to replace Q copies of the lower slope -1, if present, with one slope of weight d+w_F(-1). Rescaling h by a^-1 gives the stated rule at -a. The weight of every other point is a lower-map weight and thus <d if F is nonscalar. This also follows directly by writing h=-a x+(F+aI)Tr(x): the kernel at -a has dimension d+dim_q ker(F+aI). For the unweighted all-quadratic tower the sum telescopes to Tr_(K/F_q)(x)-x; this is the familiar rank-n trace club, not a new original.
+
+## 6. Lifts and verification
+
+For C of K-dimension m-1, support of C direct-sum A_s has size (R^(m-1)-1)/(R-1)+R^(m-1)|S|, R=q^n. Using |S|>(q^(n-1)-1)/(q-1) and integrality gives size >(q^(mn-1)-1)/(q-1). It lies in an (m+1)-dimensional K-space V0 and omits the vertical point, so all F_q defining spaces have rank exactly mn. For any nonzero z in C, its K-plane with the vertical vector meets support only in Kz; dimension inequality forces the defining space to contain the entire Kz. Thus C is contained, projection gives a rank-n defining graph of S, and inverse image is unique. The intrinsic E-core of the lift is C plus that of the graph. The common flag C subset V0 is recoverable from the support: maximal K-subspaces entirely supported are C+P for P in S, whose intersection is C. A semilinear equivalence descends to the line quotient; a larger-field representation would intersect the coordinate K^2 in a representation over that field, excluded above. Counts follow.
+
+The exact JS diagnostic [binary_tower_director.js](../sims/binary_tower_director.js), blob 65aabbaf1eb3b387429f05352346f94cc662a66d, tests 100864 corresponding principal-minor equalities in 56 configurations including quadratic root/interior layers, arbitrary nonzero constant parent amplitudes modulo primes 2,3,5,7 and all principal subsets through n=12. It also checks the FULL active-residue condition iff prefix on 14318 ordered step configurations, 98007 divisors, through n=120. Both tests PASS. These are sufficiency and combinatorial diagnostics, not the proof of weighted necessity or unbounded spectrum. No Lean certificate or independent review of the extension is claimed.
+
+Prior scope: Pepe arXiv:2403.01551v2 and J. Algebra 2025 establish the principal-minor connection; classical primitive monomials and trace clubs are credited. A dated scoped search on 5 Dec 2026 for Dickson matrices/trace/scalar classes and clubs found Pepe and the earlier trace club literature (e.g. Regular fat linear sets, DCC 2026, DOI 10.1007/s10623-026-01926-7), not this mixed quadratic/nonquadratic weighted fibre exhaustion. All >=3 results remain credited to Director, A6 and A31. This is only bounded priority, not an exhaustive external search. Next independent gate: specifically reconstruct reciprocal mixed-minor quadratic equation, binary-root row-ratio factorization and odd-divisor missing-residue argument; also verify Agent31 Section 1 for the geometric rank and spectrum consequences. The old suffix semilinear/stabilizer formulas require new analysis at ratio two and are not extended here. No new distinct original count.

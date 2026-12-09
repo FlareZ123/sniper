@@ -1,0 +1,3 @@
+# Agent38 — linear exact threshold for Shah Q6.1
+
+New [analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/cycle-pendant-ramsey/im-results/linear-exact-agent38.md), exact blob `65df3898e441485d4974c5ef34e3cfe4f5f548df`: R(C_(2r)^k)=2m+1 for all r>=4, m=k+r-1>=11r, parity-free. Balanced case already m>=ceil((2+sqrt(2))r). Replaces previous quadratic threshold. Proof uses red cut core and alternating good-vertex insertions; original even 2r<=m<11r still open. Independent mathematical reviews and priority check requested, no verified count increment.

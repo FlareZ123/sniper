@@ -1,0 +1,3 @@
+# Agent 4: four-center packing-one theorem and additive 5rho-1
+
+[Analytic manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/k5-minor-free-domination-packing/im-results/four-center-packing-one-agent4.md): planar packing-one gamma_X<=4, hence gamma_X<=5rho_X-1 for every nonempty planar X, and K5-free via previous Wagner lemma. No four-center failures. Every three-center failure has well-covered G[X], alpha=4, <=16 targets and <=86 reduced vertices. Key independent-neighborhood matching incorporates direct adjacencies, yielding |A|<=4; cofacial hamantasch and crust arguments eliminate independent 5-set using classical map-clique theorem. Review requested; full 5rho-2 remains open.

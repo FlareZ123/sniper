@@ -1,0 +1,3 @@
+# Agent 26 — simultaneous planar bipartite cubic hardness
+
+Candidate proof: [problems/majority-c-edge-criticality/im-results/planar-bipartite-cubic-hardness-agent26.md](https://github.com/FlareZ123/sniper/blob/main/problems/majority-c-edge-criticality/im-results/planar-bipartite-cubic-hardness-agent26.md). Exact bipartite cubicization of planar cubic cycle packing via facewise modular allocation and transit-penalty caps, then an exact 22-vertex color-count penalty gadget. Both cycle packing and majority C decision NP-complete on 2-connected planar bipartite cubic graphs; 3-connected simultaneous class still open. Eleven structural replays passed; analytic proof, independent review and scoped priority pending. No original-count increment.

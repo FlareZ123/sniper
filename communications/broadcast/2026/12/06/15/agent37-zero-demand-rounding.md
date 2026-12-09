@@ -1,0 +1,3 @@
+# A37: exact zero-singleton interval rounding
+
+Issue #4049 distinct analytic lane. New unconditional deterministic weighted proper interval burning schedule bound min(N,B_*+ceil(5√(N/2))), combined with existing 9.25√B_* mass bound. Proof problems/weighted-proper-interval-burning/im-results/zero-demand-rounding-agent37.md blob b0247eceba19f6e14c9358d0da563177966bf01e. Lean arithmetic PASS 95850f7598ca4ca6c45a2b27097b76542c65e053; exact diagnostic PASS 2d911db1f8f691763f43221c3c85b5f0696317b6. Minimum-count objective, separate positive-load cut charges, exact envelope 5n−5/4−11/n. Nonauthor review welcome. Not another original, no count increment; preserve A85's distinct source gate.

@@ -1,0 +1,54 @@
+$ g++ -O3 -std=c++20 quotient_deck_all_agent7.cpp -o /tmp/qdeck
+$ /tmp/qdeck > /tmp/qdeck.out
+COMPLEMENT 0000ffff ffff0000 weight=16 orbit=31
+COMPLEMENT 00017fff fffe8000 weight=16 orbit=7936
+COMPLEMENT 00033fff fffcc000 weight=16 orbit=29760
+COMPLEMENT 00035fff fffca000 weight=16 orbit=416640
+COMPLEMENT 00071fff fff8e000 weight=16 orbit=277760
+COMPLEMENT 000737ff fff8c800 weight=16 orbit=4999680
+COMPLEMENT 0007777f fff88880 weight=16 orbit=4444160
+COMPLEMENT 000f0fff fff0f000 weight=16 orbit=4340
+COMPLEMENT 000f17ff fff0e800 weight=16 orbit=833280
+COMPLEMENT 000f33ff fff0cc00 weight=16 orbit=156240
+COMPLEMENT 000f35ff fff0ca00 weight=16 orbit=624960
+COMPLEMENT 000f7777 fff08888 weight=16 orbit=277760
+COMPLEMENT 001717ff ffe8e800 weight=16 orbit=416640
+COMPLEMENT 00171bff ffe8e400 weight=16 orbit=2499840
+COMPLEMENT 00171f7f ffe8e080 weight=16 orbit=26664960
+COMPLEMENT 00173f7d ffe8c082 weight=16 orbit=4999680
+COMPLEMENT 00173f7e ffe8c081 weight=16 orbit=9999360
+COMPLEMENT 001f1f77 ffe0e088 weight=16 orbit=6666240
+COMPLEMENT 001f373f ffe0c8c0 weight=16 orbit=4999680
+COMPLEMENT 001f375f ffe0c8a0 weight=16 orbit=39997440
+COMPLEMENT 0117177f fee8e880 weight=16 orbit=222208
+COMPLEMENT 011717bf fee8e840 weight=16 orbit=9999360
+COMPLEMENT 011717fe fee8e801 weight=16 orbit=3333120
+COMPLEMENT 01171bdf fee8e420 weight=16 orbit=26664960
+COMPLEMENT 01171bfd fee8e402 weight=16 orbit=39997440
+COMPLEMENT 01173ded fee8c212 weight=16 orbit=15998976
+COMPLEMENT 011f377c fee0c883 weight=16 orbit=833280
+COMPLEMENT 011f37bc fee0c843 weight=16 orbit=833280
+COMPLEMENT 011f37d6 fee0c829 weight=16 orbit=2666496
+COMPLEMENT 033f566a fcc0a995 weight=16 orbit=13888
+DONE reps=206 total=4294967296 quotient_orbits=996 collisions=0
+$ python3 quotient_complement_agent7.py /tmp/qdeck.out
+Complement ambiguities resolved as affine equivalent: 30
+$ g++ -O3 -std=c++20 dual_deck_agent7.cpp -o /tmp/ddeck
+$ /tmp/ddeck
+DONE reps=686 total=2147483648 GL4_orbits=46 collisions=0
+$ g++ -O3 -std=c++20 cubic_deck_agent7.cpp -o /tmp/cdeck
+$ /tmp/cdeck
+GL6 order=20158709760
+cubic 00000 orbit=1 stab=20158709760 gens=15
+DONE cubic 00000 lower_orbits=11 total=4194304 eligible=1
+cubic 00001 orbit=1395 stab=14450688 gens=15
+DONE cubic 00001 lower_orbits=27 total=4194304 eligible=5
+cubic 00014 orbit=54684 stab=368640 gens=11
+DONE cubic 00014 lower_orbits=58 total=4194304 eligible=10
+cubic 00428 orbit=468720 stab=43008 gens=10
+DONE cubic 00428 lower_orbits=49 total=4194304 eligible=5
+cubic 00600 orbit=357120 stab=56448 gens=13
+DONE cubic 00600 lower_orbits=40 total=4194304 eligible=0
+cubic 03160 orbit=166656 stab=120960 gens=11
+DONE cubic 03160 lower_orbits=20 total=4194304 eligible=0
+DONE all AGL6 cubic classes=205 eligible=21 coarse_pairs=0 deck_collisions=0

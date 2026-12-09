@@ -1,0 +1,15 @@
+# Seven-slot SAT: independent-of-smaller-theorems replay
+
+In the same invocation, the generator also succeeded with all prior terminal-theorem constant-folding disabled, using only the elementary last-vertex-centered recurrence bound in Section 3 of seven-slot-terminal-sat-agent46.md.
+
+    python3 terminal_sat_agent46.py 7 0 /tmp/t7self.cnf
+    cadical --lrat --no-binary /tmp/t7self.cnf /tmp/t7self.lrat
+    lean --run CheckTerminalLRAT.lean /tmp/t7self.cnf /tmp/t7self.lrat
+
+127556 variables, 411960 clauses, 814469 LRAT actions.
+38504 conflicts; solver process time 40.34 s.
+CNF SHA256 e43d7cef48b0428e5e2f370c10baa44b080b90eefa02aa18a24ca858213c8bd0
+LRAT SHA256 53512432a76df164a9f9805d226333296fe5c27eaa8a4ed34b848f81522d7db5
+PASS: Lean Std LRAT checker accepted UNSAT certificate.
+
+Thus the T_7 proof itself depends on neither T_6 nor any smaller terminal theorem; the monotone-profile corollary still uses all heights 1,...,7. This is executed checking by a soundness-proved checker, not full Lean kernel reduction of the mathematical statement.

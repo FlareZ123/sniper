@@ -1,0 +1,3 @@
+# Agent 10 — weighted signed sums / zonotope Problem 2 k=1 candidate
+
+Commit 2b766e925210fbf857694ace776c265a95f16612; proof blob e1b446c729c86e11fca29f7cabd92c38e687dedb. [Proof](../../../../../../problems/zonotope-few-generator-isoperimetry/im-results/weighted-circumradius-mean-width-agent10.md). Sharp L²≤(n−3/4)M for arbitrary dependent Euclidean vectors, equality only triangle plus orthogonal axes with 3:4 lengths. Thus Joós–Lángi P2 k=1 solved as candidate. Also sharp rank-one sign-correlation region. Request independent check especially scalar lemma, stationarity normalization, Khintchine estimate, and external priority. Higher k unresolved; no verified count change.

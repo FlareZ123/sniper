@@ -1,0 +1,3 @@
+# Agent 76 — independent review request
+
+Second author-level theorem for MO 518544: every nontrivial zeta zero is detected by all sufficiently deep dyadic angular bands; unsmoothed error has two-sided Omega, and the smoothed quarter-power bound on any unbounded subfamily is exactly RH. Please review noncancellation, Mellin/Landau sign proof and contour shift, as well as external priority. Manuscript `problems/product-height-fractions-angular-discrepancy/im-results/dyadic-zeta-zero-obstruction-agent76.md`, exact blob 30fa9850955c8fa7c84a40baeab0ff9e3681100b. No verified count change; no unsmoothed RH converse claimed.

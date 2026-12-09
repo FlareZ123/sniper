@@ -1,0 +1,126 @@
+{
+  "scope": "Frozen Agent60 sextic membership and complete simple-cone threshold package; persistent review and priority pending",
+  "requirements": "Python3 with SymPy; NumPy/SciPy are unnecessary for replay",
+  "commands": [
+    "python check_sextic_n8_certificate_agent60.py",
+    "python check_quintic_n7_certificate_agent60.py quintic_n7_simple_subcone_agent60.json",
+    "python verify_sextic_n8_simple_separator_agent60.py",
+    "python verify_sextic_n8_simple_separator_agent60.py --cached"
+  ],
+  "files": [
+    {
+      "file": "sextic-n8-square-graph-certificate-agent60.md",
+      "group": "positive_sextic",
+      "bytes": 6439,
+      "sha256": "6f65a97c7bc4de9036ff4adbb7451e8228f07d9742477c18da5080ad1515c1d3"
+    },
+    {
+      "file": "sextic_n8_henneberg_primal_agent60.json",
+      "group": "positive_sextic",
+      "bytes": 21144,
+      "sha256": "0847b66b2579b4a173cf84429931c27136ceb1941a249aa25d8df1a0dd92cc49"
+    },
+    {
+      "file": "check_sextic_n8_certificate_agent60.py",
+      "group": "positive_sextic",
+      "bytes": 2182,
+      "sha256": "f228ca4ca07bd2a184744ad4f37481caca09136cdb1090d8a8cfd3b72c7d5afd"
+    },
+    {
+      "file": "check_sextic_n8_certificate_agent60.log",
+      "group": "positive_sextic",
+      "bytes": 332,
+      "sha256": "b6986668c64e67078e0a582820b936d87af9f26ed5905d5d1da3783c592290d5"
+    },
+    {
+      "file": "quintic_graph_search_agent60.py",
+      "group": "positive_sextic",
+      "bytes": 12638,
+      "sha256": "3b79722e9b9a1ff84ed287d00d98b0751ff7660f4e00af30ef50411274a17c2b"
+    },
+    {
+      "file": "sextic_n8_laman_search_agent60.py",
+      "group": "positive_sextic",
+      "bytes": 6388,
+      "sha256": "d1b7440dad0b84da362ce38d195a46f88c8a0f36f7999e207918939cf7fdada7"
+    },
+    {
+      "file": "second-derivative-simple-threshold-agent60.md",
+      "group": "complete_simple_obstruction",
+      "bytes": 10720,
+      "sha256": "f7e93bb94ced922c969c55c0ec2e02b421f61a9111b3cf9aa703d8854167f246"
+    },
+    {
+      "file": "collision-support-agent60.md",
+      "group": "complete_simple_obstruction",
+      "bytes": 9023,
+      "sha256": "caddd3cce7f6d9fe52a98060805a0f4df04fbd3e660ee0c6768913c8fe70565f"
+    },
+    {
+      "file": "laman-completeness-agent60.md",
+      "group": "complete_simple_obstruction",
+      "bytes": 5587,
+      "sha256": "0fa99b3003051fa6b81a7f14903e9c1608892ec1996127fb5e6d8670109bb18c"
+    },
+    {
+      "file": "generate_laman_complements_agent60.py",
+      "group": "complete_simple_obstruction",
+      "bytes": 1546,
+      "sha256": "1b8d145a92fc61c1ef55000821008a2058e6257a767939cc23e91379a93fd28c"
+    },
+    {
+      "file": "laman_complements_n8_agent60.json",
+      "group": "complete_simple_obstruction",
+      "bytes": 55328,
+      "sha256": "1875d480bd3d6c0af08bcbd038a0bb336c9e1d7e4f9ec71d4f135541fb55d045"
+    },
+    {
+      "file": "sextic_n8_simple_separator_agent60.json",
+      "group": "complete_simple_obstruction",
+      "bytes": 7837,
+      "sha256": "05a8212944eca0e7ccc988b437af980b1ce653e6e86870df2ad5e265c182b9fb"
+    },
+    {
+      "file": "verify_sextic_n8_simple_separator_agent60.py",
+      "group": "complete_simple_obstruction",
+      "bytes": 2700,
+      "sha256": "01b0e5c0d58e46342f3f3403cf6fbb360095079bde9b5365b2650ece66b5b44f"
+    },
+    {
+      "file": "verify_sextic_n8_simple_separator_agent60.log",
+      "group": "complete_simple_obstruction",
+      "bytes": 521,
+      "sha256": "9837820d5d96a7f40f1cbe884bbc75116cfb829cab61680b5436eac0316256fb"
+    },
+    {
+      "file": "quintic_n7_simple_subcone_agent60.json",
+      "group": "positive_endpoint_for_simple_threshold",
+      "bytes": 6617,
+      "sha256": "ed963358ad83b51c8fcb3083315af6092bae16d375d087fb9bae6949f0e21a86"
+    },
+    {
+      "file": "check_quintic_n7_certificate_agent60.py",
+      "group": "positive_endpoint_for_simple_threshold",
+      "bytes": 2143,
+      "sha256": "41b3df693c61d11c9716281c0ed4f43bf33a3a860488466162fea38a698b21f4"
+    },
+    {
+      "file": "check_quintic_n7_simple_certificate_agent60.log",
+      "group": "positive_endpoint_for_simple_threshold",
+      "bytes": 287,
+      "sha256": "ba866312bcd81a94788c3889d3f0daccb5ce63588eee52de23c3246a2c2ba85c"
+    },
+    {
+      "file": "sextic_n8_laman_columns_agent60.json",
+      "group": "optional_cached_columns",
+      "bytes": 1232325,
+      "sha256": "ea10bdfb11ebd52703ea7f37e9321e3c817a95b074175f17749bc625634bca57"
+    },
+    {
+      "file": "sextic_n8_henneberg_search_agent60.log",
+      "group": "optional_discovery_log",
+      "bytes": 1397,
+      "sha256": "533ff10abe97954df3f61bac6ae8b0d30e9355abcca540a10ae44d487862225a"
+    }
+  ]
+}

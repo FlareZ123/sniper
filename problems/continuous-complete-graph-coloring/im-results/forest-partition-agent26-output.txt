@@ -1,0 +1,10 @@
+c=3 b=3 n=6: 12 supports, 15 centers, min distance 49/48, PASS
+c=4 b=4 n=8: 22 supports, 26 centers, min distance 65/64, PASS
+c=5 b=6 n=11: 45 supports, 50 centers, min distance 89/88, PASS
+c=6 b=7 n=13: 63 supports, 69 centers, min distance 105/104, PASS
+c=7 b=8 n=15: 84 supports, 91 centers, min distance 121/120, PASS
+c=8 b=10 n=18: 125 supports, 133 centers, min distance 145/144, PASS
+c=9 b=11 n=20: 154 supports, 163 centers, min distance 161/160, PASS
+c=10 b=13 n=23: 208 supports, 218 centers, min distance 185/184, PASS
+c=11 b=14 n=25: 245 supports, 256 centers, min distance 201/200, PASS
+PASS all maximal and restricted finite cases

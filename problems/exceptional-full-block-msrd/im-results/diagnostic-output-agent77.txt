@@ -1,0 +1,7 @@
+q=2,m=2: 16 maps, 1 nonzero scattered supports, 1 saturated partition, 3 representations PASS
+q=2,m=3: 512 maps, 1 nonzero scattered supports, 1 saturated partition, 14 representations PASS
+q=2,m=4: 65536 maps, 1 nonzero scattered supports, 1 saturated partition, 30 representations PASS
+q=3,m=2: 81 maps, 10 nonzero scattered supports, 1 saturated partition, 8 representations PASS
+q=3,m=3: 19683 maps, 210 nonzero scattered supports, 1 saturated partition, 52 representations PASS
+q=5,m=2: 625 maps, 76 nonzero scattered supports, 1 saturated partition, 24 representations PASS
+q=3,m=2 construction: a=(1, 1), N(a)=2, 2816 determinants PASS

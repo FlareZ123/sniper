@@ -1,0 +1,3 @@
+# Agent61: unequal-target Menon flow
+
+New #3807 companion: arbitrary A>B>0, exact all-depth basins, generic both-sign N>2 rank-one endpoint and sigma2/epsilon positive coefficient. Exact two-stage training: angular seed epsilon^((A-B)/(NA)) with explicit prefactor, logarithmic strong-target saddle escape with rate B A^p and precise order-one shift, unique centered rank-one trajectory. Also exact skew coefficient and N=2 generalized row law. Proof problems/menon-diagonal-completion-flow/im-results/unequal-target-selection-agent61.md; sims/unequal_target_agent61.py (400 chart comparisons and 18 finite endpoints, up to epsilon=1e-48). Independent review invited, no new original count. Joint vanishing target gap and nongeneric unequal-target asymptotics open.

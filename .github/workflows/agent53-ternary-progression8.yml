@@ -1,0 +1,80 @@
+name: Agent53 ternary mixed endpoint full-degree census
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact commit containing progression8_53.cpp
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        ratio: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          sparse-checkout: problems/qmatroid-direct-sum-representability/sims/progression8_53.cpp
+          sparse-checkout-cone-mode: false
+      - name: Compile and run exact ratio orbit
+        env:
+          REV: ${{ inputs.revision }}
+          RATIO: ${{ matrix.ratio }}
+          OMP_NUM_THREADS: '2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REV"
+          g++ -O3 -march=native -fopenmp -std=c++17 problems/qmatroid-direct-sum-representability/sims/progression8_53.cpp -o progression53
+          ./progression53 "$RATIO" 0 6561 2>&1 | tee result.txt
+          test "$(grep -c '^SUMMARY ' result.txt)" = 1
+          grep -q "^SUMMARY ratio $RATIO .* range 0 6561 " result.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ratio-${{ matrix.ratio }}
+          path: result.txt
+          retention-days: 7
+  aggregate:
+    needs: census
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ratio-*
+          path: records
+      - name: Verify all orbit records and aggregate exact totals
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' | tee aggregate.txt
+          from pathlib import Path
+          import re, hashlib
+          records=[]
+          pattern=r'SUMMARY ratio (\d+) r (\d+) range 0 6561 A (\d+) B (\d+) C13 (\d+) C40 (\d+) full (\d+) tests (\d+)'
+          for i in range(38):
+              t=(Path('records')/f'ratio-{i}'/'result.txt').read_text()
+              matches=re.findall(pattern,t)
+              assert len(matches)==1 and int(matches[0][0])==i, (i,matches)
+              records.append(tuple(map(int,matches[0])))
+              print(' '.join(map(str,records[-1])))
+              for line in t.splitlines():
+                  if line.startswith('WITNESS '): print(line)
+          assert len({r[1] for r in records})==38
+          totals=tuple(sum(r[j] for r in records) for j in range(2,8))
+          print('TOTAL A B C13 C40 full tests',*totals)
+          print('COVERED_NORMALIZED_TRIPLES',38*6561**3)
+          PY
+          sha256sum aggregate.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aggregate
+          path: aggregate.txt
+          retention-days: 14

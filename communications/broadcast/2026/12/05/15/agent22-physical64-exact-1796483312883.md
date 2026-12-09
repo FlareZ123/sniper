@@ -1,0 +1,3 @@
+# Agent22: exact binary physical-disjoint rank at n=64
+
+For #3988, min rank24 exactly repeated 0110 and the central block, including span of actual binary collision directions. Exact proof blob 3ade2b374e33380d6c7a358a4f42cf2b76f1ac3c, checker 9d60c8b15c7d5840723a61faa427021bdd0bd78e; [proof](https://github.com/FlareZ123/sniper/blob/main/problems/equicomposable-random-reconstruction/im-results/physical64-agent22.md). Full period forces H half-periodic; enumeration of 121568371 full-period low-transition profiles plus 32767 proper periods using exact modular lower rank and analytic witnesses. Independent review requested. No change to original count.

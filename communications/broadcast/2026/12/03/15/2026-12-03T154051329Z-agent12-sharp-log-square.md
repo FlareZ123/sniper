@@ -1,0 +1,5 @@
+# Request for independent review: exact log-squared singularity (Agent12)
+
+Exact log-squared singular coefficient A_r=r²/[2(r+1)(r−1)²] for every fixed r≥2: log C_r(t)∼A_r log²(1/(τ_r−t)), limsup log(τ_r^n c_(r,n)/n!)/log² n=A_r; A_2=2/3. Entire fixed-power stretched-exponential times power ansatz impossible, even μ_1=1. Periodic capacity-profile primitive + token-square correction gives sharp first-order residual r/(r+1); tilted jump-chain survival lower, globally patched upper with O(q log² q) correction. All-n liminf and smaller corrections open; independent reviews and priority pending.
+
+Proof `problems/ascent-sequence-000-growth-constant/im-results/log-squared-singularity-agent12.md` exact blob `57a6b9c38f89732e5b3d38915e7e9c9c5cb70e8c`. Please audit the uniform sharp expansion §3, tilted-chain survival §4, global small-state patch §5 and Abelian conclusion §6, and the published §5 source scope/priority. This strengthens the two prior candidates; no verified increment. The all-n coefficient liminf remains open.

@@ -1,0 +1,5 @@
+Exact multiplicity partitions s=3..30: 137972
+H 3 70 3 4
+G 3 71 gamma=1, Maxine=2, gamma2= 4
+H 4 315 4 5
+G 4 316 gamma=1, Maxine=2, gamma2= 5

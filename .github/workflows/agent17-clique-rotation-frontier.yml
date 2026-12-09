@@ -1,0 +1,46 @@
+name: Agent17 clique-rotation exact residual frontier
+run-name: Six-clique order 33 rotation residual t=${{ inputs.timeout }}
+on:
+  workflow_dispatch:
+    inputs:
+      timeout:
+        description: "Seconds per profile (timeout remains UNKNOWN)"
+        type: string
+        default: "600"
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/detour-ddd-induced-universality/sims
+      - name: Compile exact rotation solver
+        working-directory: problems/detour-ddd-induced-universality/sims
+        run: |
+          test "$(git hash-object clique_six_rotation_agent17.cpp)" = ea1e679966a0bf3fdb265f81a2e322f65c6f8718
+          g++ -O3 -std=c++17 clique_six_rotation_agent17.cpp -o /tmp/clique_six
+      - name: Literal rotation witness diagnostic
+        if: matrix.shard == 0
+        working-directory: problems/detour-ddd-induced-universality/sims
+        run: python3 check_clique_rotations_agent17.py
+      - name: Exact disjoint residual search
+        working-directory: problems/detour-ddd-induced-universality/sims
+        env:
+          TIMEOUT: ${{ inputs.timeout }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 replay_rotation_frontier_agent17.py --shard "$SHARD" --shards 22 --timeout "$TIMEOUT" --jobs 2 --solver /tmp/clique_six --out /tmp/frontier
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: six-clique-33-rotation-shard-${{ matrix.shard }}
+          path: /tmp/frontier
+          if-no-files-found: warn

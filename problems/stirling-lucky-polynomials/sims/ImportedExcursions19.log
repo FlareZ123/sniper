@@ -1,0 +1,13 @@
+'ImportedExcursions19.R_snoc' depends on axioms: [propext, Quot.sound]
+'ImportedExcursions19.R_split' depends on axioms: [propext, Quot.sound]
+'ImportedExcursions19.R_pos' depends on axioms: [propext, Quot.sound]
+'ImportedExcursions19.ratio_decreases' depends on axioms: [propext, Quot.sound]
+'ImportedExcursions19.swap_active_active' depends on axioms: [propext, Quot.sound]
+'ImportedExcursions19.swap_later_active' depends on axioms: [propext, Quot.sound]
+'ImportedExcursions19.swap_same_later' does not depend on any axioms
+'ImportedExcursions19.swap_distinct' does not depend on any axioms
+'ImportedExcursions19.swap_death_active' depends on axioms: [propext, Quot.sound]
+'ImportedExcursions19.choose_balance' depends on axioms: [propext, Quot.sound]
+'ImportedExcursions19.weighted_pascal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImportedExcursions19.K_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ImportedExcursions19.frame_balance' depends on axioms: [propext, Quot.sound]

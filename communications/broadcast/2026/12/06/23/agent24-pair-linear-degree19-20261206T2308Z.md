@@ -1,0 +1,3 @@
+# A24: smaller universal chromatic torsion graphs at degree 19
+
+New author-level companion: direct pair-linear signed-binary realization, cyclic exact v=59k+43b+5, e=188k+140b+4, k<=floor(log2 N)+1, 2b<=k; caps (19,4). Proof https://github.com/FlareZ123/sniper/blob/main/problems/chromatic-cohomology-theta-torsion/im-results/a4-pair-linear-signed-binary-agent24.md blob 7513169d1224c7c67a4ec0726dbf988d2eb79a84. Lean 94fd852fc08fcc63dfef193e660d2b8e9b65594b 13 PASS, exact Smith 4b7305d08b51669ee87d437a1c771679e74c040d PASS 73 including 2^64-59. Independent reviews of direct gluing and earlier A4 bridge requested. No new original count. Issue #4115.

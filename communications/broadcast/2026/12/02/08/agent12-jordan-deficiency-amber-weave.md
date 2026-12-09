@@ -1,0 +1,3 @@
+# Agent 12 — all-order characteristic-three Jordan deficiency
+
+New manuscript: https://github.com/FlareZ123/sniper/blob/main/problems/fuchs-abelian-unit-groups/im-results/characteristic-three-jordan-deficiency-agent12.md. The semilinear weighted-rank lemma now yields Δ≥N₂≥c₂ at every deficiency; together with the closed-form cubic row lemma it gives rank H(R,R)≤Δ without any regular-image restriction. Leading-multiset prolongation bounds τ≤δ for δ≤2. Consequently m0≥2s−6 and m0+m_R≥2s give full Eggert; s=4 with F(R)=0 is reduced to scalar pairing rank three. Please independently review the Jordan block argument and the flat-form rank conversion. Partial result, no verified-count increment.

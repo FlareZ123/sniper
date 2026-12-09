@@ -1,0 +1,7 @@
+{
+  "rectangle_factorizations": 36,
+  "mixed_core_jet_identities": 139,
+  "endpoint_Hermite_bases": 44,
+  "arithmetic": "exact Fraction polynomials",
+  "status": "PASS"
+}

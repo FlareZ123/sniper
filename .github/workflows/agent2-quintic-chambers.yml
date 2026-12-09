@@ -1,0 +1,64 @@
+name: Agent2 exact quintic chamber certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Generate and verify all exact integer certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          script=problems/matrix-schur-suranyi/sims/quintic_2x2_agent2.py
+          test "$(git hash-object "$script")" = aa7d428f58b5179fccd5a6098bd2dfc2fee469b2
+          python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+          python "$script" --generate "$RUNNER_TEMP/quintic_2x2_agent2.json.zlib.b64"
+          python "$script" --verify "$RUNNER_TEMP/quintic_2x2_agent2.json.zlib.b64"
+          sha256sum "$RUNNER_TEMP/quintic_2x2_agent2.json.zlib.b64"
+      - name: Publish only the validated certificate file while the exact lease is owned
+        shell: bash
+        run: |
+          set -euo pipefail
+          path=problems/matrix-schur-suranyi/sims/quintic_2x2_agent2.json.zlib.b64
+          script=problems/matrix-schur-suranyi/sims/quintic_2x2_agent2.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in $(seq 1 40); do
+            git fetch --depth=1 origin main
+            git checkout --detach FETCH_HEAD
+            test "$(git hash-object "$script")" = aa7d428f58b5179fccd5a6098bd2dfc2fee469b2
+            python - <<'PY'
+          import json
+          assert json.load(open("agents/agent2/.lease.json")) == {
+              "run_id": "agent2-independent-20261204-0918-5b918e7c",
+              "claimed_at": "2026-12-04T09:17:45.107Z"}
+          PY
+            if test -f "$path"; then
+              python "$script" --verify "$path"
+              echo "Exact dataset already present; no overwrite"
+              exit 0
+            fi
+            cp "$RUNNER_TEMP/quintic_2x2_agent2.json.zlib.b64" "$path"
+            git add -- "$path"
+            test "$(git diff --cached --name-only)" = "$path"
+            git commit -m "Agent 2: preserve exact rational quintic chamber matrices"
+            if git push origin HEAD:refs/heads/main; then
+              echo "Published certificate commit $(git rev-parse HEAD)"
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1

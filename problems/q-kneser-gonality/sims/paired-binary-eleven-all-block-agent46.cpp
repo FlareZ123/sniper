@@ -1,0 +1,19 @@
+#include <bits/stdc++.h>
+using namespace std; using U=uint64_t;
+int m=3,Q=8,K=64,delta=1,rho=1;
+int lm[8][8],km[64][64],inv[64],normv[64],tr[8],xb[5],xv[32];
+int yc[32],cols[5];
+U pm[32][64],lowAllowed[64];
+int wc[64],wv[64],wb[6],bc[6];
+struct Rec { uint32_t C; U S; }; vector<Rec> highs;
+unordered_map<U,vector<U>> bcaches;
+U shifts(U x,int a){if(a&1)x=((x&0x5555555555555555ULL)<<1)|((x&0xAAAAAAAAAAAAAAAAULL)>>1);if(a&2)x=((x&0x3333333333333333ULL)<<2)|((x&0xCCCCCCCCCCCCCCCCULL)>>2);if(a&4)x=((x&0x0F0F0F0F0F0F0F0FULL)<<4)|((x&0xF0F0F0F0F0F0F0F0ULL)>>4);if(a&8)x=((x&0x00FF00FF00FF00FFULL)<<8)|((x&0xFF00FF00FF00FF00ULL)>>8);if(a&16)x=((x&0x0000FFFF0000FFFFULL)<<16)|((x&0xFFFF0000FFFF0000ULL)>>16);if(a&32)x=(x<<32)|(x>>32);return x;}
+int lmul(int a,int b){int c=0;while(b){if(b&1)c^=a;b>>=1;a<<=1;if(a&8)a^=11;}return c;}
+void setup(){for(int a=0;a<8;a++)for(int b=0;b<8;b++)lm[a][b]=lmul(a,b);for(int a=0;a<8;a++)tr[a]=a^lm[a][a]^lm[lm[a][a]][lm[a][a]];for(int a=0;a<64;a++)for(int b=0;b<64;b++){int u=a&7,v=a>>3,p=b&7,r=b>>3;km[a][b]=(lm[u][p]^lm[delta][lm[v][r]])|((lm[u][r]^lm[v][p]^lm[v][r])<<3);}for(int a=1;a<64;a++){for(int b=1;b<64;b++)if(km[a][b]==1){inv[a]=b;break;}assert(inv[a]);}for(int a=0;a<64;a++){int u=a&7,v=a>>3;normv[a]=lm[u][u]^lm[u][v]^lm[delta][lm[v][v]];}U span=1;int n=0;for(int a=1;a<64;a++)if(tr[lm[rho][a&7]]==0&&!(span>>a&1)){xb[n++]=a;span|=shifts(span,a);}assert(n==5);for(int i=0;i<32;i++){xv[i]=0;for(int j=0;j<5;j++)if(i>>j&1)xv[i]^=xb[j];for(int c=0;c<64;c++)pm[i][c]=(1ULL<<km[c][c^xv[i]])|(1ULL<<km[c^1][c^1^xv[i]]);}}
+long long nodes[6],nfull=0;
+bool viable(U F){for(int n=1;n<8;n++)if(!(F&shifts(F,n<<3)))return false;return true;}
+void highdfs(int d,U ys,U zs,U S,uint32_t code){nodes[d]++;if(d==5){highs.push_back({code,S});return;}for(int y=1;y<32;y++){int a=xv[y];if((ys>>a&1)||(zs>>(a^xb[d])&1))continue;U news=S;for(int i=0;i<(1<<d);i++){yc[i+(1<<d)]=yc[i]^a;news|=pm[i+(1<<d)][yc[i]^a];}if(!viable(~news))continue;highdfs(d+1,ys|shifts(ys,a),zs|shifts(zs,a^xb[d]),news,code|(y<<(5*d)));}}
+void lowdfs(int d,U code,vector<U>& out){if(d==6){out.push_back(code);return;}int w=wb[d];U allow=~0ULL;for(int i=0;i<(1<<d);i++){allow &= shifts(lowAllowed[wv[i]^w],wc[i]);if(!allow)return;}while(allow){int b=__builtin_ctzll(allow);allow&=allow-1;for(int i=0;i<(1<<d);i++){wv[i+(1<<d)]=wv[i]^w;wc[i+(1<<d)]=wc[i]^b;}lowdfs(d+1,code|(U(b)<<(6*d)),out);}}
+vector<U> enumlow(U S){U F=~S;for(int w=1;w<64;w++){U A=F&shifts(F,normv[w]<<3);U out=0;while(A){int z=__builtin_ctzll(A);A&=A-1;out|=1ULL<<km[z][inv[w]];}lowAllowed[w]=out;assert(out);}U span=1;for(int d=0;d<6;d++){int best=-1,score=1000000;for(int w=1;w<64;w++)if(!(span>>w&1)){int v=0;U p=span;while(p){int x=__builtin_ctzll(p);p&=p-1;v+=__builtin_popcountll(lowAllowed[x^w]);}if(v<score){score=v;best=w;}}wb[d]=best;span|=shifts(span,best);}vector<U> out;lowdfs(0,0,out); // canonicalize to field standard basis
+for(U &code:out){int table[64]={},inputs[64]={};for(int d=0;d<6;d++){int b=(code>>(6*d))&63;for(int i=0;i<(1<<d);i++){inputs[i+(1<<d)]=inputs[i]^wb[d];table[inputs[i+(1<<d)]]=table[inputs[i]]^b;}}U c=0;for(int d=0;d<6;d++)c|=U(table[1<<d])<<(6*d);code=c;}return out;}
+int main(int argc,char**argv){if(argc>1)delta=atoi(argv[1]);if(argc>2)rho=atoi(argv[2]);setup();highdfs(0,1,1,3,0);cerr<<"delta="<<delta<<" rho="<<rho<<" high DFS nodes ";for(int d=0;d<6;d++)cerr<<nodes[d]<<" ";cerr<<"\n";long long total=0,nonzero=0,nonmon=0;map<int,long long> hist;for(auto a:highs){if(!bcaches.count(a.S))bcaches.emplace(a.S,enumlow(a.S));auto &bs=bcaches[a.S];total+=bs.size();if(bs.size())nonzero++;hist[bs.size()]++;for(U b:bs){int v=b&63;bool mon=true;for(int d=0;d<6;d++){int w=1<<d,z=1;for(int t=0;t<8;t++)z=km[z][w];if((b>>(6*d)&63)!=km[v][z])mon=false;}nonmon+=!mon;}}cerr<<"high sets="<<bcaches.size()<<" viable highs="<<nonzero<<" total reps="<<total<<" nonmon="<<nonmon<<"\n";for(auto [a,b]:hist)cerr<<a<<":"<<b<<" ";cerr<<"\n";}

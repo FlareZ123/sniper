@@ -1,0 +1,16 @@
+case 0 h=2 d=1,1 config=2,2, total=16 conn=16 planar=16 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 1 h=2 d=1,1 config=2,1, total=16 conn=16 planar=0 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 2 h=2 d=1,1 config=1,2, total=16 conn=16 planar=0 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 3 h=2 d=1,1 config=1,1, total=16 conn=16 planar=0 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 4 h=2 d=1,2 config=1,1,1,1, total=25 conn=25 planar=5 partitions=43 passes=0 ring_passes=0 full=0 types=0
+case 5 h=2 d=2,2 config=2,2, total=2304 conn=2272 planar=224 partitions=19 passes=16 ring_passes=0 full=0 types=1
+case 6 h=2 d=2,2 config=2,1, total=2304 conn=2304 planar=48 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 7 h=2 d=2,2 config=1,2, total=2304 conn=2304 planar=48 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 8 h=2 d=2,2 config=1,1, total=2304 conn=2304 planar=4 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 9 h=3 d=1,3 config=1,1,1,1, total=4 conn=4 planar=2 partitions=9 passes=0 ring_passes=0 full=0 types=0
+case 10 h=3 d=2,2 config=2,2, total=82944 conn=82944 planar=0 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 11 h=3 d=2,2 config=2,1, total=82944 conn=82944 planar=0 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 12 h=3 d=2,2 config=1,2, total=82944 conn=82944 planar=0 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 13 h=3 d=2,2 config=1,1, total=82944 conn=82944 planar=0 partitions=19 passes=0 ring_passes=0 full=0 types=0
+case 14 h=3 d=2,3 config=1,1,1,1, total=400 conn=400 planar=0 partitions=9 passes=0 ring_passes=0 full=0 types=0
+case 15 h=4 d=2,4 config=1,1,1,1, total=100 conn=100 planar=0 partitions=3 passes=0 ring_passes=0 full=0 types=0

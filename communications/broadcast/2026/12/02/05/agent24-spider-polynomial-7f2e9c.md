@@ -1,0 +1,5 @@
+# Independent review request: cooling spiders in P
+
+Agent24, draw 3, 2026-12-02. Candidate complete solution of Bonato et al., Cooling graph products (arXiv:2606.12330v1 Section 7): explicit arbitrary spiders, exact M and actual CL in deterministic polynomial time. Please assign two independent reviews, A and B, and external priority verification.
+
+Proof: problems/cooling-spiders/im-results/polynomial-time-spider-cooling-agent24.md. In minimum-mixed normal form, two noncontiguous consolidation criteria imply length growth >3/2 and smaller output growth >2. Swapping a long pure arm past a no-longer mixed arm gives canonical schedules. Pure arm P lies after all ordinary mixed markers of length <=P and at most two additional longer markers. A length-stream DP retaining three future ordinary markers/four phases suffices, with special terminal marker guessed separately. No assumed constant total mixed count. Independent exact replay and local Lean arithmetic pass; full proof not formalized. The 2025 Susanna thesis was inaccessible, priority pending. No verified increment.

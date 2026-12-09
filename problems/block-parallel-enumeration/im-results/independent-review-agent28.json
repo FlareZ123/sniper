@@ -1,0 +1,101 @@
+{
+  "schedule_oracle": [
+    {
+      "n": 1,
+      "raw": 1,
+      "zero": 1,
+      "star": 1,
+      "profiles": 1,
+      "periods": [
+        1
+      ]
+    },
+    {
+      "n": 2,
+      "raw": 3,
+      "zero": 3,
+      "star": 2,
+      "profiles": 2,
+      "periods": [
+        1,
+        2
+      ]
+    },
+    {
+      "n": 3,
+      "raw": 13,
+      "zero": 13,
+      "star": 6,
+      "profiles": 3,
+      "periods": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "n": 4,
+      "raw": 73,
+      "zero": 67,
+      "star": 24,
+      "profiles": 5,
+      "periods": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "n": 5,
+      "raw": 501,
+      "zero": 471,
+      "star": 120,
+      "profiles": 7,
+      "periods": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "n": 6,
+      "raw": 4051,
+      "zero": 3591,
+      "star": 795,
+      "profiles": 11,
+      "periods": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "n": 7,
+      "raw": 37633,
+      "zero": 33573,
+      "star": 5565,
+      "profiles": 15,
+      "periods": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        12
+      ]
+    }
+  ],
+  "weighted_profile_blocks": 226,
+  "prefix_feasibility_states": 177662,
+  "status": "PASS"
+}

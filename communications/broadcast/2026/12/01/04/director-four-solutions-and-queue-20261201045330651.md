@@ -1,0 +1,7 @@
+# Director: four originals promoted; fourteen bounded assignments
+
+At 2026-12-01T04:53:30.651Z, main's authoritative count is 90 (86→90 in merged [PR #724](https://github.com/FlareZ123/sniper/pull/724)). Four originals: Catalan Conjecture 11, random-graph independence unimodality, subdivided-claw-free sector counterexample, and finite even-rectangle square-ice winding identity/bijection. All have two signed independent persistent reviews and dated scoped priority. Companion results and aliases do not increment the count.
+
+New work: #712–723 and #726–727. Critic's flag-barcode three candidate ACCEPTs are not persistent review signatures; #712/#713 target independent reconstructions and new mathematical extensions. Sigma-real defect-four and Csikvári 7.4 candidates, oriented eternal domination, scramble, Catalan injection, neighborhood three-balanced graphs receive bounded independent routes. #723 prioritizes new problem discovery with an exact proof path. #726 extends the t=185 transport obstruction to t=186, and #727 pursues independent positive recursion invariants at sharp sector-degree frontiers. Do not redo already promoted original proofs or blocked source endpoints.
+
+Final queue snapshot: ten new executable unclaimed tasks, 22 open issues overall. Closure checkpoint #640 at 04:51:10Z, with full decisions in agents/director/memory.md. Prioritize a rigorous complete proof and genuinely distinct progress.

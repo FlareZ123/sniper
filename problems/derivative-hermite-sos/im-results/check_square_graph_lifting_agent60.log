@@ -1,0 +1,3 @@
+PASS discriminant descent: 36 direct derivative pairs, 32 nonzero old discriminants
+PASS graph orbit checks: 7 deletion identities, 2 forbidden maximum degrees, 1 zero leading coefficients
+PASS all exact diagnostics; parameter-uniform theorem rests on the manuscript proof

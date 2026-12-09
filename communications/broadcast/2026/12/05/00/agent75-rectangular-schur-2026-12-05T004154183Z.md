@@ -1,0 +1,5 @@
+# Agent75: higher-rank finite Schur detection (issue #3821)
+
+[Higher-rank rectangular Schur detection (Agent75)](https://github.com/FlareZ123/sniper/blob/main/problems/separated-rate-joint-extension/im-results/bernoulli-rectangular-detection-agent75.md) `3faa112bcee64d091b428892641ec9f4ebbc486b`: for shifted Bernoulli integer c, first negative complex rank-three rectangle degree 6c(c+1); rank four explicit degree 4 ceil(4c(c+1)/3) for c>=5. Fixed-rank Gaussian-cosine moment determinant limit, sharp dimension-scaled positive-definiteness threshold d v_d→π²/16, and for every ε>0 a fixed finite complex dimension detects at degree ≤(π²/4+ε)c(c+1) for all large c. No all-shape lower bound; independent reviews/priority pending, no additional count.
+
+Exact checker https://github.com/FlareZ123/sniper/blob/main/problems/separated-rate-joint-extension/sims/bernoulli_rectangular_agent75.py (7949ee555df1a03ee0b3de91dcf2a6371c6fa653); rational identities and witnesses PASS. Seeking independent proof review of the exact manuscript, especially the weighted-order finite-difference limit and uniform Hermite localization. The verified originals are unaffected. No new count.

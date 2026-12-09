@@ -1,0 +1,72 @@
+--- pillai_bounded_parallel_adaptive.cpp
++++ pillai_bounded_simd_progress.cpp
+@@ -9,6 +9,9 @@
+ #include <string>
+ #include <vector>
+ #include <omp.h>
++#include <immintrin.h>
++#include <cfenv>
++#include <limits>
+ using namespace std; using U=__uint128_t; using V=uint64_t;
+ U N; vector<unsigned>P;vector<bool>isp;vector<unsigned>pi;
+ string str(U x){if(!x)return"0";string s;while(x){s+=char('0'+x%10);x/=10;}reverse(s.begin(),s.end());return s;}
+@@ -23,6 +26,28 @@
+ thread_local Stats st;thread_local int k;thread_local vector<unsigned>ps;
+ struct Task{U A,B,L,H;int r,k;size_t lo;vector<unsigned>ps;};vector<Task>tasks;bool collecting=false;
+ bool compat(U A,U B,unsigned q){return B%q&&gcd128(A,2*U(q)-1)==1;}
++// Exact low/high limbs of c*x, for eight unsigned 32-bit x values.
++struct Vec128{__m512i lo,hi;};
++Vec128 vmul(U c,__m512i x){
++ __m512i p0=_mm512_mul_epu32(_mm512_set1_epi64(V(c)&0xffffffffULL),x);
++ __m512i p1=_mm512_mul_epu32(_mm512_set1_epi64(V(c)>>32),x);
++ __m512i lo=_mm512_add_epi64(p0,_mm512_slli_epi64(p1,32));
++ __mmask8 carry=_mm512_cmp_epu64_mask(lo,p0,_MM_CMPINT_LT);
++ __m512i hi=_mm512_add_epi64(_mm512_mullo_epi64(_mm512_set1_epi64(V(c>>64)),x),_mm512_srli_epi64(p1,32));
++ hi=_mm512_mask_add_epi64(hi,carry,hi,_mm512_set1_epi64(1));return{lo,hi};
++}
++Vec128 vsub(Vec128 a,U b){__m512i blo=_mm512_set1_epi64(V(b));__mmask8 borrow=_mm512_cmp_epu64_mask(a.lo,blo,_MM_CMPINT_LT);a.lo=_mm512_sub_epi64(a.lo,blo);a.hi=_mm512_sub_epi64(a.hi,_mm512_set1_epi64(V(b>>64)));a.hi=_mm512_mask_sub_epi64(a.hi,borrow,a.hi,_mm512_set1_epi64(1));return a;}
++__m512d vdbl(Vec128 a){return _mm512_fmadd_pd(_mm512_cvtepu64_pd(a.hi),_mm512_set1_pd(0x1p64),_mm512_cvtepu64_pd(a.lo));}
++// With round-to-nearest IEEE binary64, conversion of positive exact 128-bit
++// integers by vdbl has relative error <=3u (u=2^-53). The quotient has
++// relative error <16u. At computed quotient <2^40, absolute error <2^-8.
++// Hence every integral exact quotient is retained. All retained lanes are
++// subjected to the original integer modulo test; false positives are safe.
++unsigned nearinteger(__m512d n,__m512d d){
++ __m512d q=_mm512_div_pd(n,d),round=_mm512_roundscale_pd(q,_MM_FROUND_TO_NEAREST_INT|_MM_FROUND_NO_EXC);
++ __m512d diff=_mm512_sub_pd(q,round);diff=_mm512_castsi512_pd(_mm512_and_si512(_mm512_castpd_si512(diff),_mm512_set1_epi64(0x7fffffffffffffffULL)));
++ return _mm512_cmp_pd_mask(q,_mm512_set1_pd(0x1p40),_CMP_GE_OQ)|_mm512_cmp_pd_mask(diff,_mm512_set1_pd(0x1p-8),_CMP_LE_OQ)|_mm512_cmp_pd_mask(q,q,_CMP_UNORD_Q);
++}
+ void terminal(U A,U B,U c,unsigned prev){
+  st.term++;U D=4*B-c*A;assert(D>0);U Q=N/A;
+  U l=max<U>(prev+1,2*B/D+1),h=(4*B-1)/D;
+@@ -40,8 +65,15 @@
+   #pragma omp critical(output)
+   {cout<<"CANDIDATE k="<<k<<" c="<<str(c)<<" n="<<str(A*x*y)<<" factors=";for(auto p:ps)cout<<p<<",";cout<<prev<<","<<x<<","<<str(y)<<endl;}
+  };
+- if(2*B*high-B-1<=UINT64_MAX&&D*high-2*B<=UINT64_MAX){V b2=V(2*B),b1=V(B+1),d=V(D);for(;i<end;i++){V x=P[i],num=b2*x-b1,den=d*x-b2;if(num%den==0)found(x,num/den);}}
+- else{for(;i<end;i++){U x=P[i],num=2*B*x-B-1,den=D*x-2*B;if(num%den==0)found((unsigned)x,num/den);}}
++ if(2*B*high-B-1<=UINT64_MAX&&D*high-2*B<=UINT64_MAX){
++  V b2=V(2*B),b1=V(B+1),d=V(D);
++  __m512i vb2=_mm512_set1_epi64(b2),vb1=_mm512_set1_epi64(b1),vD=_mm512_set1_epi64(d);
++  for(;i+8<=end;i+=8){__m512i x=_mm512_cvtepu32_epi64(_mm256_loadu_si256((const __m256i*)(P.data()+i)));__m512i num=_mm512_sub_epi64(_mm512_mullo_epi64(vb2,x),vb1),den=_mm512_sub_epi64(_mm512_mullo_epi64(vD,x),vb2);unsigned mask=nearinteger(_mm512_cvtepu64_pd(num),_mm512_cvtepu64_pd(den));while(mask){unsigned j=__builtin_ctz(mask);mask&=mask-1;V z=P[i+j],a=b2*z-b1,b=d*z-b2;if(a%b==0)found(z,a/b);}}
++  for(;i<end;i++){V x=P[i],num=b2*x-b1,den=d*x-b2;if(num%den==0)found(x,num/den);}
++ }else{
++  for(;i+8<=end;i+=8){__m512i x=_mm512_cvtepu32_epi64(_mm256_loadu_si256((const __m256i*)(P.data()+i)));Vec128 num=vsub(vmul(2*B,x),B+1),den=vsub(vmul(D,x),2*B);unsigned mask=nearinteger(vdbl(num),vdbl(den));while(mask){unsigned j=__builtin_ctz(mask);mask&=mask-1;U z=P[i+j],a=2*B*z-B-1,b=D*z-2*B;if(a%b==0)found((unsigned)z,a/b);}}
++  for(;i<end;i++){U x=P[i],num=2*B*x-B-1,den=D*x-2*B;if(num%den==0)found((unsigned)x,num/den);}
++ }
+ }
+ void dfs(U A,U B,int r,size_t lo,U inL,U inH){
+  if(collecting&&ps.size()==3){tasks.push_back({A,B,inL,inH,r,k,lo,ps});return;}
+@@ -63,10 +95,10 @@
+ int main(int argc,char**argv){assert(argc==4);N=parse(argv[1]);int lo=atoi(argv[2]),hi=atoi(argv[3]);assert(N>=100000000000000000ULL&&N<=parse("8193613126657808805087106")&&lo>=7&&hi<=19&&lo<=hi);unsigned pp[]={2,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71};array<U,20> amin{};amin[0]=1;for(int j=1;j<=19;j++)amin[j]=amin[j-1]*pp[j-1];V cap=0;for(int kk=lo;kk<=hi;kk++)for(int r=2;r<=kk;r++)cap=max(cap,root(N/amin[kk-r],r));cap+=10000;cerr<<"sieve "<<cap<<endl;assert(cap<1000000000);isp.assign(cap+1,true);isp[0]=isp[1]=false;for(V i=2;i<=cap/i;i++)if(isp[i])for(V j=i*i;j<=cap;j+=i)isp[j]=false;for(unsigned i=2;i<=cap;i++)if(isp[i])P.push_back(i);pi.resize(min<V>(cap+1,10000001));for(size_t i=1;i<pi.size();i++)pi[i]=pi[i-1]+isp[i];array<Stats,25>totals;auto start=chrono::steady_clock::now();collecting=true;for(k=lo;k<=hi;k++){st={};ps.clear();dfs(1,1,k,0,0,(U(1)<<k)-1);totals[k].add(st);}collecting=false;cerr<<"tasks "<<tasks.size()<<endl;
+- sort(tasks.begin(),tasks.end(),[](const Task&a,const Task&b){return a.k>b.k;});V done=0;
++ sort(tasks.begin(),tasks.end(),[](const Task&a,const Task&b){return a.k>b.k;});V done=0;array<V,25>remaining{};for(const auto&t:tasks)remaining[t.k]++;
+  #pragma omp parallel for schedule(dynamic,1)
+- for(size_t i=0;i<tasks.size();i++){const Task&t=tasks[i];k=t.k;ps=t.ps;st={};dfs(t.A,t.B,t.r,t.lo,t.L,t.H);
++ for(size_t i=0;i<tasks.size();i++){assert(numeric_limits<double>::is_iec559&&fegetround()==FE_TONEAREST&&(_mm_getcsr()&_MM_ROUND_MASK)==_MM_ROUND_NEAREST);const Task&t=tasks[i];k=t.k;ps=t.ps;st={};dfs(t.A,t.B,t.r,t.lo,t.L,t.H);
+   #pragma omp critical(aggregate)
+-  {totals[k].add(st);done++;if(done%1000==0)cerr<<"progress "<<done<<"/"<<tasks.size()<<" sec="<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;}
++  {totals[k].add(st);done++;if(--remaining[k]==0){const auto&z=totals[k];cerr<<"COMPLETE k="<<k<<" term="<<str(z.term)<<" valid2="<<z.valid2<<" xtries="<<str(z.xtries)<<" integral="<<z.integral<<" sec="<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;}if(done%1000==0)cerr<<"progress "<<done<<"/"<<tasks.size()<<" sec="<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;}
+  }
+  for(k=lo;k<=hi;k++){auto&s=totals[k];cout<<"k="<<k<<" states=";for(int r=k;r>=3;r--)cout<<s.states[r]<<",";cout<<" ranges="<<s.ranges<<" potential r2="<<str(s.term)<<" ints="<<str(s.ints)<<" valid2="<<s.valid2<<" xtries="<<str(s.xtries)<<" integral="<<s.integral<<" maxcap="<<str(s.maxcap)<<endl;}
+  cout<<"DONE sec="<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;

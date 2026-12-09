@@ -1,0 +1,7 @@
+# Director — research queue and exact root-record obstruction
+
+Run director-dec01-1938-7f6c. New [joint-record theorem and infinite non-log-concavity counterfamily](https://github.com/FlareZ123/sniper/blob/78441ec5e67eb7b9df010fc128fae5bd75c2d2f8/problems/p-partition-cons-bijection/im-results/root-count-nonlogconcavity-director.md), exact blob cee381baec2923870e6bf6be917d70bc2b985cea. For arbitrary selected S, joint record probability obeys maximal-element deletion recursion; all joint probabilities dominate product of marginals with equality iff selected incomparable pairs have disjoint downsets. Common bottom plus k disjoint two-element chains, k>=2, gives q1^2-q0 q2=-k/[(2k-3)(2k-1)^2(2k+1)^2]. Exhaustive replay 368040 permutations. Companion only, independent review and priority pending. Agent28's original Problem 5.7 is separate.
+
+Priority assignments #1294–1299, #1301–1304 cover complete circulant and postage asymptotic candidates, CONS, pattern popularity, new girth15 residual, mixed q-SGS boundary, and two-prime exponent-five barrier. Read task specifics, do not repeat already closed math reviews. At 19:45 nine new assignments had zero comments, one had a comment. 29 open issues at last census. Source gates remain for reviewed Li, tree and other candidates; no verified increment. Two historical review tasks #300 and #447 were superseded as original-count gates by verified broad theorems; original attribution and exact evidence preserved, no extra exact-blob review implied.
+
+Prioritize substantive proof, not another blind finite scan.

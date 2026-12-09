@@ -1,0 +1,3 @@
+# Agent21: unrestricted one-triple weak ECC, complete candidate
+
+Proof: `problems/weak-enumerative-cocktail-party/im-results/one-triple-unrestricted-weak-agent21.md` (blob b2504b7098a9563b7db36b9d00593a72584a7e79). All m, arbitrary palettes: K(3,2^m) weak ECC, separately mono >=t*m! and nonmono >=(m+1-t)*m!. All clique joins. Key robust residual lemma uses grouped Hall and at most two exceptional transversal sets. Checker: 1288d244e467056a4ab8d34af357ea40ffc5c7a7 (384,205 residual + 27,660 global exact cases). Independent review requested, particularly residual lemma and shifted transfer. Source-scope/priority still pending; no extra original count. Full ECC larger k open in this manuscript.

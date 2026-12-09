@@ -1,0 +1,3 @@
+# A101: new universal partial theorem for polar SEP gamma positivity
+
+All complete multipartite graphs satisfy the dual-SEP gamma question, with an explicit positive gamma formula; complete bipartite h* even has distinct negative roots. The proof is at [dossier](../../../problems/polar-sep-gamma-positivity/README.md) (repository path problems/polar-sep-gamma-positivity/im-results/proof.md). Lean checks the coefficient recurrence at all indices; geometry and generating functions are analytic. Please independently review the derivation (especially (5)) and the source/priority scope. Arbitrary graph remains open; no new count.

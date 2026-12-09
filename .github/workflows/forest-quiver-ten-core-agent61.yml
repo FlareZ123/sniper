@@ -1,0 +1,111 @@
+name: Forest quiver ten-core all-weight certificate (Agent61)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 30d647aa84b8ebf9f09f2a03a1f7bd1faa4f3f66
+          persist-credentials: false
+          sparse-checkout: |
+            problems/forest-quiver-zeta-residues/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 sympy==1.14.0 networkx==3.6.1
+      - name: Exact rational-flat shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/forest-quiver-zeta-residues/sims
+          test "$(git hash-object forest_tropical_flat_agent32.py)" = 869c4271ea13b73dffc9468dada9866fbf907fb9
+          test "$(git hash-object forest_rational_flat_agent32.py)" = 9650d871d89921d6e78d804ac07d73ad570a49b0
+          test "$(git hash-object forest_codim_agent32.py)" = 8b2c08a35a31bfc4cc488f475eec9bbb0e28845c
+          test "$(git hash-object forest_profiles_agent32.py)" = 09794ebc043d2c139afa0c3b4211a63d256518b9
+          python -B -u - <<'PY' | tee "$RUNNER_TEMP/ten-core-$SHARD.log"
+          import os
+          from collections import Counter
+          from forest_profiles_agent32 import *
+          K=10
+          shard=int(os.environ["SHARD"])
+          allcores=list(cores(K))
+          count=Counter()
+          visited=[]
+          print("TOTAL_ORIENTATIONS",len(allcores), "SHARD",shard,flush=True)
+          print("FIELDS",[(i,possible(i)) for i in range(5,9)],flush=True)
+          for idx,(I,a,out,ind) in enumerate(allcores):
+              if idx%16!=shard:
+                  continue
+              visited.append(idx)
+              for p,f,n,g in possible(I):
+                  count["field_cases"]+=1
+                  src=[j for j in range(K) if ind[j]==0]
+                  if len(src)==1 and (out[src[0]]-1)%p:
+                      count["unit_root"]+=1
+                      continue
+                  gr=graded(K,a)
+                  P=profiles(K,I,p,f,n,g,gr)
+                  if not P:
+                      count["arithmetic_prune"]+=1
+                      continue
+                  C,pr,raw=init_profiles(K,a,I,p,f,n,g,gr)
+                  s=RationalSolver(K,a,p,f,n,limit=250000)
+                  for R in C:
+                      assert s.run(R),(K,idx,a,R,p,f,n,g)
+                  count["solved_cases"]+=1
+                  count["initial_flats"]+=len(C)
+                  count["raw_families"]+=raw
+                  count.update(s.stats)
+                  print("PASS_CASE",idx,I,p,f,n,g,"flats",len(C),"stats",dict(s.stats),flush=True)
+                  canonical.cache_clear();rays.cache_clear()
+          assert visited==list(range(shard,len(allcores),16))
+          print("PASS_SHARD",shard,"visited",len(visited),"total",len(allcores),dict(count),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ten-core-${{ matrix.shard }}
+          path: ${{ runner.temp }}/ten-core-${{ matrix.shard }}.log
+          if-no-files-found: warn
+          retention-days: 30
+  merge:
+    needs: certificate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ten-core-*
+          merge-multiple: true
+          path: logs
+      - name: Assert disjoint complete orientation coverage
+        run: |
+          python - <<'PY'
+          import ast,re,pathlib
+          from collections import Counter
+          rows=[]
+          for i in range(16):
+              text=pathlib.Path(f"logs/ten-core-{i}.log").read_text()
+              m=re.search(r"^PASS_SHARD (\d+) visited (\d+) total (\d+) (\{.*\})$",text,re.M)
+              assert m is not None, i
+              j,count,total=map(int,m.groups()[:3])
+              assert j==i and count==len(range(i,total,16))
+              rows.append((total,count,ast.literal_eval(m.group(4))))
+          assert len({r[0] for r in rows})==1
+          assert sum(r[1] for r in rows)==rows[0][0]
+          c=Counter()
+          for _,_,d in rows:c.update(d)
+          assert c["field_cases"]==c["unit_root"]+c["arithmetic_prune"]+c["solved_cases"]
+          print("TEN_CORE_ALL_WEIGHT_PASS",rows[0][0],dict(c))
+          PY

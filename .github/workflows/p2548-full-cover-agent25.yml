@@ -1,0 +1,64 @@
+name: P2548 full mixed cover exact exclusion
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  search:
+    name: Anchor ${{ matrix.anchor }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        anchor: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate exact inputs and compile
+        run: |
+          mkdir -p "$RUNNER_TEMP/p2548"
+          cd "$RUNNER_TEMP/p2548"
+          base="$GITHUB_WORKSPACE/problems/fibonacci-functional-equation-power-two/sims"
+          python3 "$base/minimum_prime_agent25.py"
+          g++ -std=c++17 -O3 -march=native "$base/minimum_prime_cover_agent25.cpp" -o cover
+      - name: Exhaust single anchor
+        env:
+          ANCHOR: ${{ matrix.anchor }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/p2548"
+          ./cover 30 0 1 "$ANCHOR" "$((ANCHOR+1))" | tee "anchor-$ANCHOR.txt"
+          grep -q '^adj built rows=36750 anchors=49 ' "anchor-$ANCHOR.txt"
+          grep -q "^anchor $ANCHOR candidates=" "anchor-$ANCHOR.txt"
+          test "$(grep -c '^anchor [0-9]' "anchor-$ANCHOR.txt")" -eq 1
+          grep -q 'result=EXCLUDED' "anchor-$ANCHOR.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p2548-anchor-${{ matrix.anchor }}
+          path: ${{ runner.temp }}/p2548/anchor-${{ matrix.anchor }}.txt
+          retention-days: 7
+  all-anchors:
+    needs: search
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p2548-anchor-*
+          merge-multiple: true
+          path: logs
+      - name: Verify all 49 complete exclusions
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          logs=pathlib.Path('logs')
+          assert sorted(p.name for p in logs.glob('anchor-*.txt')) == sorted(f'anchor-{i}.txt' for i in range(49))
+          nodes=0
+          for i in range(49):
+              s=(logs/f'anchor-{i}.txt').read_text()
+              assert 'adj built rows=36750 anchors=49 ' in s
+              a=re.findall(r'^anchor (\d+) candidates=(\d+) nodes=(\d+) sec=',s,re.M)
+              assert len(a)==1 and int(a[0][0])==i and 'result=EXCLUDED' in s
+              nodes+=int(a[0][2])
+          print('PASS: all 49 complete h=30 anchor exclusions; nodes',nodes)
+          PY

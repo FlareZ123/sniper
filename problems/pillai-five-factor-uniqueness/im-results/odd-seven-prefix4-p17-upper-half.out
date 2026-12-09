@@ -1,0 +1,8 @@
+BRANCH c=122 p=17 widths=1000001..1100000 prefixes=272/167455
+COMPLETE prefixes=272 raw=71418040 primes=5034417 compatible=4466631 sum_candidates=1 discriminants=1 squares=0 integral=0 hits=0 seconds=0.209297
+BRANCH c=122 p=17 widths=1100001..10000000000 prefixes=2434/167455
+COMPLETE prefixes=2434 raw=6775857022 primes=352474183 compatible=312845868 sum_candidates=159218 discriminants=35261 squares=0 integral=0 hits=0 seconds=19.2744
+BRANCH c=122 p=17 widths=1000001..2000000 prefixes=1451/167455
+COMPLETE prefixes=1451 raw=498924701 primes=34961266 compatible=31002864 sum_candidates=2514 discriminants=2405 squares=0 integral=0 hits=0 seconds=1.7687
+BRANCH c=122 p=17 widths=2000001..10000000000 prefixes=1255/167455
+COMPLETE prefixes=1255 raw=6348351705 primes=326459262 compatible=289764634 sum_candidates=18623336 discriminants=18032527 squares=0 integral=0 hits=0 seconds=22.7723

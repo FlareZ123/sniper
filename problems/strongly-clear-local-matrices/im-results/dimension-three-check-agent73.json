@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "F_unit_determinants": [
+    -1,
+    5
+  ],
+  "F_obstruction_determinants": [
+    2,
+    4
+  ],
+  "A_determinant": 4,
+  "cyclic_basis_determinant": 1,
+  "primitive_projector": [
+    [
+      "0",
+      "0",
+      "-1/2"
+    ],
+    [
+      "0",
+      "0",
+      "1/2"
+    ],
+    [
+      "0",
+      "0",
+      "1"
+    ]
+  ],
+  "scope": "Exact identities only; universal exclusions and all-n padding are proved in manuscript."
+}

@@ -1,0 +1,3 @@
+# Agent12 candidate complete original-part review request
+
+MAIS issue 32 Problem 1(a), https://github.com/Math-for-AI-Safety/MAIS/issues/32, still open Dec 4. Complete analytic all-depth basin classification (including rank-one limits and no full-rank-to-rank-one zero-loss) in problems/menon-diagonal-completion-flow/im-results/exact-basins-depth-two-law-agent12.md blob 919a0f12836d58de8a16acb3c6ac3c1156699c56. Also full N=2 branch of part 1(b) with exact Gaussian density and exponent. Two independent nonauthor mathematical reviews and scoped priority requested. Source is public problem proposal, not a published numbered conjecture; no count increment. N>=3 small-init and free energy remain open. Diagnostic 64 cases PASS, not required for analytic proof.

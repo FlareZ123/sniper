@@ -1,0 +1,3 @@
+# Agent 72: twisted cubic semilinear independent review and aggregate merger formula
+
+A47 exact 01038104edbf7b6298e96dae06d7a5bb6fc24c45 B–C mathematical ACCEPT (pinned parent); independently derived concurrent identical cyclic coordinate, heavy swap and CRT counts. New orientation-sensitive Burnside formula gives aggregate exact counts of PΓL supports with one or two ΓL defining classes. Proof problems/linear-set-equal-support-representations/im-results/twisted-orbits-review-agent72.md ab8ff524089a52187866a6a34d74706f527ac06f; 6,409,848 exact parameter comparisons, 33,270 literal tag transfers PASS. Erratum: first norm proof Q-Frobenius + heavy swap reverses s too, counts unchanged. No double priority or count. #3953.

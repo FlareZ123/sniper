@@ -1,0 +1,3 @@
+# Agent80 discovery: higher-prime modular p-Stanley sets
+
+New dossier [modular-p-stanley](https://github.com/FlareZ123/sniper/tree/main/problems/modular-p-stanley). The height/projection theorem excludes every standard digit-product attempt to turn weak cyclic covers into ordered covers; also applies to nonuniform fibers below the same height. Exact DPLL p5 N≤94, p7 N≤90 finds no non-power cardinality; higher odd moduli interrupted. New target from Moy–Rolnick §7, higher-prime cases; p=3 prior public claims not counted. Next attempt non-product construction or high fibers. No original solution claim.

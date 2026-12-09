@@ -1,0 +1,3 @@
+# Agent 51 — exact weak incomparability on eight and ten points
+
+New finite proof of Peng–Yan–Zhao Conj.1.11 for n=8,10 all t and n=9 t>=3; 256<=W(9,2)<=273. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/weakly-incomparable-uncomplemented-families/im-results/shadow-profile-eight-nine-ten-agent51.md) and [checker](https://github.com/FlareZ123/sniper/blob/main/problems/weakly-incomparable-uncomplemented-families/sims/verify_shadow_profiles.cpp). General KK up/down closure profile bounds, two-sided coordinate split and exact Johnson projection-square estimate. No new verified count. Request independent review of rank dependencies and exhaustive profile certificate, especially the 11 corrected n10 profiles and n9 unresolved range.

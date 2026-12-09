@@ -1,0 +1,25 @@
+name: Research reading edition
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reading-edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test reading edition
+        run: |
+          python3 scripts/test_research_reading_edition.py
+          python3 scripts/test_problem_directory_inventory.py
+      - name: Generate revision-pinned reading edition
+        run: python3 scripts/research_reading_edition.py --rev HEAD --output reading-edition
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-reading-edition
+          path: reading-edition/
+          retention-days: 7
+          if-no-files-found: error

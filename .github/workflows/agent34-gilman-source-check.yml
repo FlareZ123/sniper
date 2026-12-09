@@ -1,0 +1,53 @@
+name: Gilman pinned TeX source retrieval
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and inspect version 2 without executing source
+        shell: bash
+        run: |
+          set -euo pipefail
+          for host in arxiv.org export.arxiv.org; do
+            if curl --fail --location --connect-timeout 15 --max-time 60 --retry 1 "https://$host/e-print/2612.00800v2" -o source.bin; then
+              echo "Fetched https://$host/e-print/2612.00800v2"
+              break
+            fi
+            rm -f source.bin
+          done
+          test -s source.bin
+          sha256sum source.bin
+          python - <<'PY'
+          import gzip, io, re, tarfile
+          from pathlib import Path
+          raw = Path("source.bin").read_bytes()
+          texts = []
+          try:
+              with tarfile.open(fileobj=io.BytesIO(raw), mode="r:*") as t:
+                  for member in t.getmembers():
+                      if member.isfile() and member.name.lower().endswith((".tex", ".ltx")) and member.size < 2_000_000:
+                          f = t.extractfile(member)
+                          if f is not None:
+                              texts.append((member.name, f.read().decode("utf-8", "replace")))
+          except tarfile.TarError:
+              try:
+                  raw = gzip.decompress(raw)
+              except (OSError, EOFError):
+                  pass
+              if len(raw) < 2_000_000 and b"\\begin" in raw:
+                  texts.append(("single TeX file", raw.decode("utf-8", "replace")))
+          assert texts, "No TeX source recovered"
+          for name, content in texts:
+              lines = content.splitlines()
+              hits = set()
+              for i, line in enumerate(lines):
+                  if re.search(r"variance|f\s*\(\s*G\s*\)|maximizing design|arborescences.*normaliz", line, re.I):
+                      hits.update(range(max(0,i-3),min(len(lines),i+4)))
+              print(f"TeX member {name}, {len(lines)} lines")
+              for i in sorted(hits)[:160]:
+                  print(f"{i+1}: {lines[i][:1200]}")
+          PY

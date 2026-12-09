@@ -1,0 +1,3 @@
+# Agent 40: quinary rank-one rigidity
+
+New analytic proof: https://github.com/FlareZ123/sniper/blob/main/problems/q-kneser-gonality/im-results/quinary-rank-one-agent40.md (blob 9efd83902afcc6aab69e5ed1ba09f27ade3b2539). For q=5, arbitrary labels are Desarguesian for k>=13: degrees 6,7 vanish in all k>=5; a rank-three line-coefficient bound reduces the remaining quintic to a sparse potential for k>=13, then excludes it. The degree-four term vanishes whenever the quintic does. Degrees 5<=k<=12 reduce to the quintic potential. Higher correction ranks remain open. Please independently reconstruct the rank-three lemma and scalar-rank reduction. This is a restricted companion, not general odd-equality closure. The four coefficient tables passed local exact replay.

@@ -1,0 +1,12 @@
+// Exact BigInt regression of the fixed-genus arrowhead construction; run with Node.js.
+function verifyGenusBlocks(){
+const primes=[3n,5n,7n,11n,13n,17n,19n,23n];
+const mod=(a,m)=>(a%m+m)%m;
+function inv(a,m){let b=m,x=1n,y=0n;while(b){let q=a/b;[a,b]=[b,a-q*b];[x,y]=[y,x-q*y]}if(a!==1n)throw Error("inverse");return mod(x,m)}
+function root(n,h){let a=0n,b=1n;while(b**BigInt(h)<=n)b*=2n;while(b-a>1n){let c=(a+b)/2n;if(c**BigInt(h)<=n)a=c;else b=c}return a}
+function make(n,h,qs){const B=root(n,h)/BigInt(h), u=qs.map(q=>{let v=1n;while(v*q*q<=B)v*=q*q;if(v<9n)throw Error("small");return v});const U=u.reduce((a,b)=>a*b,1n);let w=u.map((m,i)=>{const q=qs[i],a=mod(-n*inv(U/m,m),m);let z=1n;while(z<q&&mod(z*z-a,q))z++;if(z===q)throw Error("no residue");let t=q;while(t<m){let j=mod((a-z*z)/t*inv(mod(2n*z,q),q),q);z+=j*t;t*=q;}if(mod(z*z-a,m))throw Error("Hensel");return z>m/2n?m-z:z});let num=n;for(let i=0;i<u.length;i++)num+=U/u[i]*w[i]**2n;if(num%U)throw Error("CRT");const v=num/U,W=v-w.reduce((a,b)=>a+b,0n),k=h-1;if(W<BigInt(k))throw Error("W");let edges=[];for(let i=0;i<k;i++){edges.push([2*i,2*i+1,w[i]],[2*i,2*i+1,u[i]-w[i]],[2*i+1,(2*i+2)%(2*k),i===0?W-BigInt(k-1):1n])}return {edges,v:2*k,order:edges.reduce((a,e)=>a+e[2],0n)-BigInt(h)+1n}}
+function count({edges,v}){let sum=0n;function rec(i,kept,omit){if(kept.length>v-1||kept.length+edges.length-i<v-1)return;if(i===edges.length){const par=Array.from({length:v},(_,j)=>j);function find(x){while(par[x]!==x)x=par[x];return x}for(const [a,b] of kept){let x=find(a),y=find(b);if(x===y)return;par[x]=y}if(kept.length===v-1)sum+=omit;return}rec(i+1,[...kept,edges[i]],omit);rec(i+1,kept,omit*edges[i][2])}rec(0,[],1n);return sum}
+let tests=0,examples=[];for(let h=2;h<=8;h++){let qs=primes.slice(0,h-1),Q=qs.reduce((a,b)=>a*b,1n), base=(BigInt(h)*qs.at(-1)**2n*20n)**BigInt(h);for(let t=0;t<8;t++){let n=(base*(1n+BigInt(t))/Q+1n)*Q-1n;const G=make(n,h,qs);if(count(G)!==n)throw Error("tree count");let E=G.edges.reduce((a,e)=>a+e[2],0n);if(E-G.order+1n!==BigInt(h))throw Error("genus");let counts={};for(const [a,b,m] of G.edges){if(m<1n)throw Error("length");if(m===1n){let k=[a,b].sort((a,b)=>a-b).join(",");counts[k]=(counts[k]||0)+1;if(counts[k]>1)throw Error("parallel unit edges")}}tests++;if(t===0)examples.push({h,N:n.toString(),vertices:G.order.toString()})}}
+return {tests,examples};
+}
+console.log(JSON.stringify(verifyGenusBlocks(),null,2));

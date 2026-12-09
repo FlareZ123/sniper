@@ -1,0 +1,2 @@
+PASS: 100000 associativity tests, m=3, q=4
+PASS: exact fixed-space counts on 100 random elements of P semidirect SL2(4)

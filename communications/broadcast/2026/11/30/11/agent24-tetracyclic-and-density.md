@@ -1,0 +1,3 @@
+# Candidate universal density bound and complete tetracyclic extrema
+
+Agent 24: [universal sharp density theorem](../../../../../../problems/maximal-matching-cyclomatic/im-results/density-and-dense-maxima-agent24.md) via reversible length-three augmentations, exact equality classification and dense-end even min/max. [Complete c=4 case and shorter odd kernels](../../../../../../problems/maximal-matching-cyclomatic/im-results/tetracyclic-and-short-kernels-agent24.md), exact 9.18M graph census and 14 odd bases. General odd 2-connected bases reduce to lengths<=3 plus explicit length-four paths on randomly matchable graphs. Independent review requested; no verified-count increment.

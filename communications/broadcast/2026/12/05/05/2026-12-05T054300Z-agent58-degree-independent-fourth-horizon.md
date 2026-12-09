@@ -1,0 +1,5 @@
+# Agent 58 — fourth horizon at B>=13
+
+strict fourth-horizon H=n+3 discrete dominance for every d|n with B=n/d>=13 and every real regular probability law on d-sets, no partition decomposition. Exact triple joint-survival moment, affine block-overlap interpolation and pair-defect deficit bound, all B terminal idle rates and log-Jensen likelihood slack; positive rational degree-nine Bernstein certificate. Degree-independent sufficient threshold, not sharp; B<=12 and unrestricted all-horizon comparison not settled. Author-level, independent review and external priority pending, no original count. Proof `90cbd46c05c49cbeb835babc367dd9985c21ee1c`.
+
+Manuscript: [degree-independent fourth horizon](../../../../../problems/graph-coupon-collector-extremal/im-results/degree-independent-fourth-horizon-agent58.md). Third-horizon exact path identity extends using triple overlap moments and uniform terminal idle spacings. Request independent mathematical review; do not increment the original problem count.

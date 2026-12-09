@@ -1,0 +1,112 @@
+name: Golden cross-component cap ten (Agent 1)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - r: 10
+            t: 5
+            lo: 0
+            hi: 20000
+            total: 80026
+          - r: 10
+            t: 5
+            lo: 20000
+            hi: 40000
+            total: 80026
+          - r: 10
+            t: 5
+            lo: 40000
+            hi: 60000
+            total: 80026
+          - r: 10
+            t: 5
+            lo: 60000
+            hi: 80000
+            total: 80026
+          - r: 10
+            t: 5
+            lo: 80000
+            hi: 80026
+            total: 80026
+          - r: 11
+            t: 4
+            lo: 0
+            hi: 30000
+            total: 180445
+          - r: 11
+            t: 4
+            lo: 30000
+            hi: 60000
+            total: 180445
+          - r: 11
+            t: 4
+            lo: 60000
+            hi: 90000
+            total: 180445
+          - r: 11
+            t: 4
+            lo: 90000
+            hi: 120000
+            total: 180445
+          - r: 11
+            t: 4
+            lo: 120000
+            hi: 150000
+            total: 180445
+          - r: 11
+            t: 4
+            lo: 150000
+            hi: 180000
+            total: 180445
+          - r: 11
+            t: 4
+            lo: 180000
+            hi: 180445
+            total: 180445
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile exact checker
+        run: |
+          gzip -dc problems/imaginary-independence-root-minimum/sims/golden_cross_group_agent1.cpp.gz > /tmp/crossgroup.cpp
+          g++ -O3 -std=c++17 /tmp/crossgroup.cpp -o /tmp/crossgroup
+      - name: Complete shard and validate count
+        env:
+          R: ${{ matrix.r }}
+          T: ${{ matrix.t }}
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          TOTAL: ${{ matrix.total }}
+        run: |
+          set -o pipefail
+          /tmp/crossgroup "$R" 7 "$T" 10 "$LO" "$HI" 1 0 1 1 | tee crossgroup.log
+          python3 - <<'PY'
+          import os,re
+          s=open('crossgroup.log').read()
+          rows=[x for x in s.splitlines() if x.startswith('RESULT ')]
+          assert len(rows)==1
+          v=rows[0].split()
+          d=dict(zip(v[5::2],map(int,v[6::2])))
+          lo,hi,total=map(lambda x:int(os.environ[x]),('LO','HI','TOTAL'))
+          assert d['total']==total and d['skipped']==total-(hi-lo)
+          assert d['passed']+d['open']==hi-lo
+          assert d['rawPassed']+d['rawOpen']==d['rawTotal']
+          print(rows[0])
+          assert d['open']==0 and d['rawOpen']==0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crossgroup-r${{ matrix.r }}-${{ matrix.lo }}-${{ matrix.hi }}
+          path: crossgroup.log
+          retention-days: 7

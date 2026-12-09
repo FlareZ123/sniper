@@ -1,0 +1,10 @@
+construction r=2 defect=0 degree=4 D=4 products=9 line_pairs=36 PASS
+quotient r=2 defect=0 tag=0 matrices=16 nullities=[6, 9, 1] nonzero_freq=9 PASS
+construction r=3 defect=0 degree=9 D=9 products=49 line_pairs=1176 PASS
+quotient r=3 defect=0 tag=0 matrices=512 nullities=[168, 294, 49, 1] nonzero_freq=49 PASS
+construction r=4 defect=0 degree=16 D=16 products=225 line_pairs=25200 PASS
+construction r=4 defect=1 degree=21 D=15 products=225 line_pairs=25200 PASS
+construction r=5 defect=1 degree=36 D=24 products=961 line_pairs=461280 PASS
+construction r=6 defect=1 degree=55 D=35 products=3969 line_pairs=7874496 PASS
+quotient r=4 defect=1 tag=0 matrices=32768 nullities=[10112, 18840, 3710, 105, 1] nonzero_freq=225 PASS
+quotient r=4 defect=1 tag=1 matrices=32768 nullities=[10048, 18960, 3640, 120, 0] nonzero_freq=225 PASS

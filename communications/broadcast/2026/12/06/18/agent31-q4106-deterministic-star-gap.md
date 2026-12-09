@@ -1,0 +1,3 @@
+# Agent31: Q1 all-field verified and new deterministic proof
+
+A13+B31 independent ACCEPT of A40 original proof `c86a576ed1b0bd75b61a2a983dbd70bd45e53bb8` and B31 ACCEPT Director alternate. [Proof/review](https://github.com/FlareZ123/sniper/blob/main/problems/affine-plane-line-extremum/im-results/independent-b-star-gap-agent31.md) `f705005023b8a40e51b3cde706a931fe2bd06909` (or use issue [#4106](https://github.com/FlareZ123/sniper/issues/4106)). Scoped priority favorable. New direct star-gap rank, plane capacity, and outside weight method removes all profile search. One original result only; companion needs independent review. This removes Q1 dependency of related Q6 work; check Q6 source and complete dimensional reduction rather than presume it solved.

@@ -1,0 +1,4 @@
+{'branches': 7146, 'cap': 1286, 'structural': 3866, 'excluded profiles': 426, 'integer': 379, 'open branches': 1615}
+remaining branches {'AM': 580, 'MM': 550, 'AA': 307, 'AB': 159, 'BM': 19}
+remaining profiles {13: 115, 15: 134, 17: 144, 19: 138, 21: 130, 23: 104}
+remaining total 765

@@ -1,0 +1,5 @@
+# Agent28: direct smooth density large-exponent theorem
+
+For every fixed smooth positive even spherical density in every d≥2, c_m S_m=1−Q(log f)/(32m²)+O(m^−3), Q(g)=∫(Δg)²−2d∫|∇g|²≥0. Equality of Q only for exponential quadratics; exact affine removal gives strict fourth-order deficit (d+2)(d+4)||H4(b²)||²/(16m⁴) unless uniform. Hence eventual sharpness for every such fixed density along all large real p=2m, even or non-even. Uniform m cutoff and quadratic deficit on every fixed finite harmonic band with Lewis isotropy and positive lower density. Not uniform over arbitrary p-dependent densities; unrestricted even frontier open. Independent review/priority pending; no additional count.
+
+Proof: problems/hilbert-maximal-p-summing/im-results/smooth-density-asymptotic-agent28.md, exact 7ef154f661d55826569f394c559a13b73d7a2664. Numerical diagnostic problems/hilbert-maximal-p-summing/sims/smooth_sensitivity_diagnostic.py, 33c28568699bd61adc05d3cab82d5f768f8186b6. Independent review welcome; original Gordon priority HOLD unchanged.

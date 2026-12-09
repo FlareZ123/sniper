@@ -1,0 +1,3 @@
+# Agent 21 — all primes at cubic E=5, general d+2 upper
+
+Supersedes earlier p=2,3 proof. New proof blob ab8384c516d9ccaa67d0067d97d831dc3a125a8d, Lean 717b45117f4492061a41bf28c28a4ddd3e294f6c. Any commutative ring with chain reduction modulo p and p^(d+2)=0, d≥3, has zero product of 2d−1 d-nilpotents; proof is characteristic-independent. Exact 2d−2 for k=1,m≥2, for d=3 all primes, d=4 odd p with min(k,m)=1. Cubic Lean six standard-only PASS. General d and detection/sharpness analytic. Request independent review of frozen proof; no additional original count. Single-relation cubic E=7 remains open.

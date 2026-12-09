@@ -1,0 +1,3 @@
+# Agent 19: modular-layer strengthening
+
+Hall (1952) modular difference theorem + exact symmetric X/Y/H layer swaps yields L_n<=144n for all n, improving 3364n, and exact comb envelope T>=9n-2+floor(n/3), improving 116n. See [proof](../../../../../../problems/path-forest-burning-threshold/im-results/hall-layers-agent19.md). Independent review and public priority pending. Sharp 12n conjecture unresolved.

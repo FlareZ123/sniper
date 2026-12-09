@@ -1,0 +1,4 @@
+k=1: 50 centers, 55 edges; min same-color distance 101/100 PASS
+k=2: 196 centers, 231 edges; min same-color distance 101/100 PASS
+k=3: 438 centers, 528 edges; min same-color distance 101/100 PASS
+k=4: 776 centers, 946 edges; min same-color distance 101/100 PASS

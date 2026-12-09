@@ -1,0 +1,30 @@
+name: Rank-six isolate coupling
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intervals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {lo: 125, hi: 249}
+          - {lo: 250, hi: 399}
+          - {lo: 400, hi: 549}
+          - {lo: 550, hi: 699}
+          - {lo: 700, hi: 899}
+          - {lo: 900, hi: 1201}
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - run: python -u problems/kneser-gonality/sims/rank-six-isolate-coupling-agent32.py ${{ matrix.lo }} ${{ matrix.hi }} 25

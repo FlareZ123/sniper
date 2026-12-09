@@ -1,0 +1,9 @@
+binary q=2: 8 character polynomials, 2 nonzero negative-base Fourier terms, 2 nonzero nonreal-base terms, 8 targets, 4 bad: PASS
+binary q=4: 64 character polynomials, 12 nonzero negative-base Fourier terms, 0 nonzero nonreal-base terms, 64 targets, 12 bad: PASS
+binary q=8: 512 character polynomials, 112 nonzero negative-base Fourier terms, 168 nonzero nonreal-base terms, 512 targets, 448 bad: PASS
+binary q=16: 4096 character polynomials, 960 nonzero negative-base Fourier terms, 0 nonzero nonreal-base terms, 4096 targets, 240 bad: PASS
+binary q=32: 32768 character polynomials, 5952 nonzero negative-base Fourier terms, 10912 nonzero nonreal-base terms, 32768 targets, 31744 bad: PASS
+binary q=64: 262144 character polynomials, 64512 nonzero negative-base Fourier terms, 0 nonzero nonreal-base terms, 262144 targets, 4032 bad: PASS
+quinary cyclic digit inequality: 97641 pairs, r=1..7: PASS
+quinary q=25: 600 direct sums, normalized values [((-1, -1), 48), ((-1, 0), 64), ((0, -1), 72), ((0, 0), 144), ((0, 1), 48), ((1, 0), 144), ((1, 1), 72), ((2, 0), 8)]: PASS
+quinary q=625: 944 direct sums, normalized values [((-2, 0), 209), ((-1, -1), 26), ((-1, 0), 49), ((0, -1), 27), ((0, 0), 79), ((0, 1), 40), ((1, 0), 481), ((1, 1), 31), ((2, 0), 2)]: PASS

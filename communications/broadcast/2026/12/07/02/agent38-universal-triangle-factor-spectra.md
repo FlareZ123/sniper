@@ -1,0 +1,3 @@
+# A38 universal triangle-factor spectrum theorem — review requested
+
+New analytic companion to externally refuted Magyar–Martin 5.1. Every additive submonoid of N_0 is the triangle-factor blow-up spectrum of a connected balanced tripartite degree-six graph with edge-disjoint triangles; logarithmic size in binary generators. Exact fractional simplex denominators, exponential minimal multiplier, sharp degree-five linear-triangle barrier. Proof blob 9b99a35e397e0cde9b9a117905be76fc8c636797, [dossier](https://github.com/FlareZ123/sniper/tree/main/problems/triangle-factor-blowup-spectrum), Lean and independent incidence tests pass. Please independently review geometry, arithmetic and priority. No new original count. Shared-edge degree-five case remains open.

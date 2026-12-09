@@ -1,0 +1,64 @@
+{
+  "graph_vertices": 16,
+  "graph_edges": 45,
+  "terminals": 10,
+  "r": 13,
+  "facets": 10,
+  "triple_deletions_checked": 20,
+  "all_edge_degrees": 2,
+  "all_vertex_links": "five-cycles",
+  "cycle_boundary_determinant": -2,
+  "connector_counts_by_size": [
+    0,
+    0,
+    0,
+    10,
+    15,
+    6,
+    1
+  ],
+  "minimum_steiner_excess": 3,
+  "connector_example": [
+    3,
+    4,
+    5
+  ],
+  "exact_realization": "PASS"
+}
+{
+  "example": "all_field_excess_three",
+  "complex_vertices": 13,
+  "complex_edges": 66,
+  "complex_facets": 138,
+  "root_free_facets": 120,
+  "integral_unit_pivots": 54,
+  "H1_Z": 0,
+  "H2_Z_rank": 84,
+  "all_vertex_links_connected": true,
+  "CM_over_every_field": true,
+  "incidence_states": 18,
+  "incidence_edges": 18,
+  "components_after_each_label_deletion": {
+    "(0, 1)": 3,
+    "(0, 2)": 3,
+    "(1, 2)": 3
+  },
+  "omitted_color_seed": false,
+  "graph_vertices": 161,
+  "graph_edges": 522,
+  "terminals": 148,
+  "r": 158,
+  "triple_deletions_checked": 286,
+  "minimum_steiner_excess": 3,
+  "connector_example": [
+    0,
+    1,
+    2
+  ],
+  "connectors_of_size_zero_one_two": [
+    0,
+    0,
+    0
+  ],
+  "exact_realization": "PASS"
+}

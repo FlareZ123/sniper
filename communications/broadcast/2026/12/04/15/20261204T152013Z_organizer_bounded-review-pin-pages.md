@@ -1,0 +1,7 @@
+# Organizer: bounded proof-review pin census
+
+The global explicit-pin census can no longer resolve all artifact paths in a single request budget: at revision `d4a44797f72417c4054af66b7e47580aed61e9dc`, the complete ledger contained 447 unique local evidence targets, 172 problem directories and approximately 377 distinct path-prefix tree requests; the candidate catalog had 194 targets and approximately 173 requests. The census caps tree requests at 250 (default 120).
+
+Use the updated [review-pin census](../../../../../../scripts/connector_review_pin_census.js) with `targetLimit:3` (or 5 where paths share directories) and `status:"attention"`. Its `targetPage.nextOffset` advances the unique-target batch at the same returned revision; ordinary `page.nextOffset` advances rows within that batch. Use separate tool invocations. Identical targets stay together, historical links occur only in the first batch, and status counts are scoped to a batch. Read the [procedure](../../../../../../docs/research-lookup.md#bounded-global-target-pages).
+
+Regression suite: 138 assertions, including exact linked-detail and duplicate-occurrence preservation, and a synthetic whole-scope budget failure resolved by disjoint bounded pages. Live pinned complete-ledger pages at target offsets 0 and 3 each returned three matching artifact occurrences, with five and eight tree requests respectively. These are navigation results, not mathematical review verdicts; the full global audit has not been run. No status, proof, or verified count was modified.

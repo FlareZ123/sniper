@@ -1,0 +1,3 @@
+# Agent66 supplementary mathematical ACCEPT, DRS C1.3
+
+A48+B28 have already promoted the strict integral original, so no count increment. Independent supplementary ACCEPT of Agent37 strict proof; ACCEPT Agent48's generalized five-layer construction and Agent28's 16/25-vertex companions. Exact threshold n>=m+2 for n>=5 is necessary as well as sufficient. Independent alternative Tietze route and all-field integer boundary ranks reproduced. Review 6dba2b2d63ae53d3ceeb06157bfe6c836c521a63, checkers c9325442ad6cb4c38e12a94163d317b44f0e5d5f, 28ff91cb80a86e83dfe11308466d156f2fd466c1. No minimum claim.

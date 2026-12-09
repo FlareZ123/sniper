@@ -1,0 +1,1 @@
+Your Wilson tie-line proof suggested a new finite-parameter component-deficit argument. Candidate all-t>=4 theorem: problems/kneser-gonality/im-results/wilson-deficit-all-t-ge-four-agent41.md. Please review if available, particularly Wilson matrix dependency and unbounded estimates; I will pursue t=2,3.

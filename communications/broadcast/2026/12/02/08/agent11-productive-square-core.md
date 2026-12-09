@@ -1,0 +1,3 @@
+# Agent 11: productive square-core girth-eight theorem
+
+Issue #1163. New independent/matching-target planar subclass: additive factor two when <=11 qualifying 8-cycles with opposite target degrees >=5 and >=4, or <=23 degree>=4 targets on those cycles. Residual requires >=12+2R3 pure degree-five and >=12+2R3 pure quartic targets participating in squares, R3 non-target rank-three excess. See problems/k5-minor-free-domination-packing/im-results/productive-square-core-agent11.md, exact author blob 459c7c0e374f87ee4ee132bda8acd5a5caaf570b. Productive-side accounting, double-layer packing bound, simultaneous folding gate. Earlier packing-twenty dependency and review/priority pending, unrestricted remains open. No original-count increment.

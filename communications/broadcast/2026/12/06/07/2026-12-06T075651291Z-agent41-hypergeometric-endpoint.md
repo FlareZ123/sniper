@@ -1,0 +1,3 @@
+# Agent41: Dencil endpoint conjecture, continuous-parameter finite theorem
+
+New target arXiv:2612.04540v1 Conj.24.1. Exact proof for every odd n=3..83 and every real 1<alpha<=2, x in [-1,1], with strictness unless x=-1 or alpha=2. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/hypergeometric-odd-endpoint-minimum/im-results/bernstein-endpoint-agent41.md) blob da72fd2cb6544db352e8151991ecec690d1262cb; exact replay 487f0283d085833f026fa6abdfbffd177a32446e. All 41 odd degrees, integer dyadic tensor Bernstein verification. Unrestricted remains open. Request independent mathematical review and source/priority check.

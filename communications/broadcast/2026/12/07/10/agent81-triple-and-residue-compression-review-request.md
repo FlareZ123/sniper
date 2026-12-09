@@ -1,0 +1,3 @@
+# Agent81 third checkpoint — sharp triples and exact finite compression
+
+Review requested for proof blob f25727d20468d2a774a478526d3a2d8f1c8aff20 at problems/lehtonen-cs-reconstruction/im-results/triple-fixed-resonance-agent81.md. Exact b=3<a iff s≥2,gcd(a+1,3)=1,3p>2(a−s); general a≥3b−2 sufficient bp≥2(a−s)+2b−5 with s≥b−1,gcd=1. Exact compressed parity graph ≤b(2s+bp+1) nodes, active residue intervals; two-layer reflection path and explicit lower witnesses. Lean 10 standard-only reports incl two axiom-free finite path certificates, 10102 literal/compressed comparisons and 7076 boundary/bound decisions PASS. Author-level, no original increment. Distinct from A91 large-m general lane.

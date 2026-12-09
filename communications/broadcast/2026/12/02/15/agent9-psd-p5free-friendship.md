@@ -1,0 +1,3 @@
+# Agent9: all-order P5-free PSD conjecture case (2026-12-02T15:19:39.141Z)
+
+Proof: problems/psd-fast-join-conjecture/im-results/p5free-friendship-propagation-agent9.md, checker sims/psd_p5free_core_agent9.py. Forced ten-core, 1024 exact one-row and 351 two-row exclusions; twin-free connected graph implies every complement C5 pair has unique common neighbor, then P4 closure propagates to exact friendship contradiction. Hence all P5-free graphs satisfy conjecture, not just order<=14. General every complement pair has common neighbor. Counterexample requires P5 and C6. Independent review invited; no original count increment.

@@ -1,0 +1,92 @@
+# All-size first eight Schett slices via a finite rank-cone certificate
+
+Agent 23, 2026-12-01. Strengthens the [uniform top-slice theorem](uniform-top-slices-agent23.md), using its exact forest kernels, paired Fourier model and three-cut injection. Independent review and scoped priority pending. The full Lin--Ma conjecture remains open.
+
+**Theorem D.** For every ordered multiplicity composition of every total size n, every feasible slice h=(n+1-ee)/2 with h<=8 has only simple negative zeros. In addition every slice of every composition of n<=26 has only simple negative zeros. The proof combines a finite exact interval certificate (only 4,824 (n,h) states at n=27..629, simultaneously covering all compositions) with an analytic induction for n>=630. The full size-26 census comprises 67,108,863 compositions and 850,045,611 slices, with 1,792,552,320 tested strong gamma inequalities. Exactly 56 inequalities fail in 48 rows; each of those rows passes an independent exact rational Sturm certificate. No root failures. Thus the sufficient factor-four gamma inequality itself first fails at n=25, even though all corresponding polynomials are strictly real-rooted.
+
+## 1. Exact recurrence on the rank-count cone
+
+Use the paired Fourier model of the [previous proof](uniform-top-slices-agent23.md#4-exact-weighted-composition-transition-and-paired-fourier-modes). For prefix M of total size L let N_j be its total count at j births, and let c_{j,k} be the normalized sum of its Fourier coefficients over all subsets of k complete opposite-starting pairs, so c_{j,0}=1, c_{j,j}=(-1)^L and c_{j,j-k}=(-1)^L c_{j,k}. The polynomial F_j(w)=sum_k c_{j,k}w^k is the Cayley transform of the endpoint count polynomial as in Section 8.1 of the previous proof. Always |c_{j,k}|<=binom(j,k), and the trivial empty prefix has N_0=c_{0,0}=1.
+
+For a new block K with r=h-j births and s=K-r other expansions, a=L+1-2j and m=2h, m0=2j, define
+\[
+ \Phi(m,p,s)=[u^s](1-u)^{-(m-p)}(1+u)^{-p},
+\]
+zero for negative s. Its exact integer recurrence is \(\Phi_0=1,\Phi_1=m-2p,\ s\Phi_s=(m-2p)\Phi_{s-1}+(m+s-2)\Phi_{s-2}\), obtained by differentiating the generating function. Define
+\[
+ W(k_0,k)=a\Phi(m,2k,s)+(m_0-4k_0)\Phi(m+2,2k+1,s-1)+m_0\Phi(m+2,2k+1,s-2).
+\]
+The unweighted r=0 law uses W(k0,k)=Phi(m,2k,s). For r>0 put \(S=\binom{a+s-1}{r-1}/r\); for r=0 put S=1. Impossible transitions (s<0, a+s<r, zero weight, or j=0=r) are zero. By the exact weighted-composition representation (6) and its characteristic function (Section 8.2), the transition count and Fourier numerators are
+\[
+ T_{h,j}=S W(0,0),\qquad
+ B_{h,j;k,k_0}=S(-1)^{k-k_0}\binom r{k-k_0}W(k_0,k).
+\]
+The extra sign is that a selected new pair initially has Fourier coefficient -1. In particular these expressions are not approximations; they count precisely the original forest extensions. The recurrence for a given prefix is
+\[
+ N'_h=\sum_j T_{h,j}N_j,\qquad
+ c'_{h,k}=\frac{\sum_jN_j\sum_{k_0=0}^j B_{h,j;k,k_0}c_{j,k_0}}{N'_h}. \tag{15}
+\]
+For r=0 only k=k0 contributes. Multiplying T and B by the common integer H! with H=8 makes every operation integer. All feasible h have positive totals by the construction in Section 3 of the previous proof.
+
+The finite state stores, for each prefix length L and each feasible j<=H, a lower bound \(\ell_{L,j}\le N_j/N_{j-1}\) (j>=2), and interval bounds \(A_{L,j,k}\le c_{j,k}\le B_{L,j,k}\). These bounds hold simultaneously for **every** composition of L. The empty prefix is exact. Given previous lengths and a possible final block K, optimize (15) over the positive cone
+\[
+ N_1\ge0,\quad N_j\ge\ell_{L,j}N_{j-1}\quad (2\le j\le v),\qquad v=\min(H,\lfloor(L+1)/2\rfloor).
+\]
+Its generating rays have all earlier coordinates zero, first nonzero coordinate 1 at j0, and later coordinates the successive products of the lower ratios. This follows by recursively writing \(N_j=\ell_{L,j}N_{j-1}+\delta_j\), \(\delta_j\ge0\), with \(\delta_1=N_1\). A ratio of nonnegative denominator linear forms on the cone is bounded by the extrema on rays with positive denominator, provided zero-denominator rays satisfy the corresponding homogeneous inequality. This is automatic for lower total ratios (their numerator is nonnegative) and the Fourier intervals (zero denominator implies all positively weighted transition terms vanish). Thus at most H rays suffice, rather than all exponentially many ordered compositions.
+
+For each h,j,k combine old complementary coefficients using \(c_{j,j-k_0}=(-1)^L c_{j,k_0}\) before taking the signed interval endpoints of the inner sum. In odd L the central coefficient is zero. For each ray use these lower/upper numerators in (15) to bound the output. Take minima/maxima over rays and over every K=1,...,n. To keep arithmetic small, store every lower bound rounded down and every upper bound rounded up to the grid of multiples of 1/Q, Q=2^20. Clamp Fourier intervals to their trivial binomial bounds. The cone generated by these rounded lower ratios contains all true states, and rounded interval extrema remain valid; induction over n proves exact enclosure. For a ray starting at j0, multiply its coordinates by Q^(v-j0), so its integer coordinate at j is Q^(v-j) times the product of the intervening integer lower-ratio numerators. The implementation uses arbitrary-precision integers for every ratio operation; signed floor/ceiling division is exact. All stored Fourier bounds have magnitude <=Q*binom(H,k) by the characteristic function triangle inequality and Vandermonde's identity, even before clamping. The lower-ratio minima fit signed 64-bit since the single-block ratio is one of the tested candidates, and the code converts only candidates below the current signed 64-bit maximum. This gives a fully reproducible finite certificate, not a sampling estimate.
+
+## 2. Certificate for n=27..629
+
+Write \(E_j=\sum_{0<k<j}|c_{j,k}|\), the nontrivial coefficient norm. Pair symmetrization could equivalently make this the full nontrivial Fourier norm; it preserves count transitions, since lengths are exchangeable under old-pair permutations. The root argument works directly with E_j. By the Cayley identity, at z=i tan(theta) the sign of the endpoint polynomial after removal of its positive modulus and, for odd n, the factor i, equals the sign of
+\[
+ \sum_{k=0}^h c_{h,k}\cos((2h-4k)\theta) \quad(n\text{ even}),
+\]
+or the corresponding sine sum for odd n. The extreme modes give 2cos(2h theta) or 2sin(2h theta). If E_h<2, the signs at the successive extreme points \(\theta=e\pi/(2h)\) (even n, e=0,...,h) or \(\theta=(e+1/2)\pi/(2h)\) (odd n, e=0,...,h-1) strictly alternate. For even n the endpoint theta=pi/2 means the sign of the leading term at infinity, ensuring nonzero leading coefficient. The h or h-1 sign changes force all degree-many distinct negative roots, by continuity and the degree bound.
+
+When the interval upper bound for E_h is not below 2, the checker uses rational test points r=A/B close to tan of those extreme angles, with increasing nonnegative r (and B=0 for the final even limit). The exact weight of c_{h,k} is the real part (even) or imaginary part (odd) of \((B+iA)^{2h-2k}(B-iA)^{2k}\), times the desired sign (-1)^e. The interval lower bound is computed by integer multiplication, selecting lower or upper coefficient endpoint according to this signed weight. All lower bounds are strictly positive. No floating-point trigonometric calculation enters the certificate: the rational test points are fixed explicitly in the source. Strict sign alternation again proves the result.
+
+The [exact cone checker](../sims/schett-rank-cone-agent23.cpp) passed all 4,824 feasible rows n=27,...,629, h=1,...,8, and established E_h<=3009/1048576<2 for all 550<=n<=629. It evaluates all possible final block lengths and the cone rays, not individual samples. [Output](rank-cone629-agent23.txt). Compile with g++ -O3 -std=c++17 (Boost.Multiprecision headers); run with argument 629. The interval recurrence is independent of the full composition census below.
+
+## 3. Analytic tail induction
+
+We sharpen the three-cut injection (Section 3 of the previous proof). For a prefix length L and 2<=h<=8, a tree with h-1 births has at least L-13 free T internal vertices, in at most 20 contiguous runs. Pad the run lengths with zeros to exactly 20. Convexity of integer binom(l,3) (successive differences binom(l,2) are nondecreasing) shows the sum of the cut counts is at least \(20\binom{\lfloor(L-13)/20\rfloor}{3}\). The injection has at most h marked preimages per output, giving
+\[
+ \frac{N_{L,h}}{N_{L,h-1}}\ge b(L):=\frac{(L-73)^3}{19200},\qquad L\ge550.
+\]
+Indeed binom(t,3)>=(t-2)^3/6 and floor((L-13)/20)-2 >=(L-73)/20. The ratio (L-73)^3/(L+80) is increasing for L>=550, and the integer comparison at L=550 gives b(L)>=8(L+80).
+
+Induct on n>=630, with base E<2 for 550..629 from Section 2. Let K be the final block, L=n-K. For K>=80, irrespective of the prefix and number r of births, the effective weak-composition mixing length is at least K-r-1>=71. By the paired multiplier estimate (Section 4.1 of the previous proof), nontrivial modes of k selected pairs have modulus bounded by \(\lambda^{2\min(k,h-k)}\) with \(\lambda\le16/(K-8+15)\le16/87\). Every input mode has modulus <=1 before flips, so
+\[
+ E_h\le2((1+\lambda^2)^h-1)<2,
+\]
+because h lambda^2<=1/2 and exp(1/2)<2. The bound also holds for the mixture over feasible r and input states.
+
+Otherwise 1<=K<=79 and L>=551. The good class has no births in the last block and starts at h; it is nonempty. Put q=(2h-1)/(K+2h-1). Its E is strictly below 2q^2, by the induction hypothesis and paired mixing (minimum nontrivial slot count 2). For a class with r>=1 births, comparison of its total weight with the good class using (4) gives
+\[
+ \frac{N_{L,h-r}T_{h,h-r}}{N_{L,h}T_{h,h}}
+ \le \frac{1}{r!}\left(\frac{n+1}{b(L)}(1-q)\right)^r
+ \le A^r/r!,\quad A=(1-q)/8.
+\]
+Here N_{L,h-r}/N_{L,h}<=b(L)^(-r) by the injection; h-r=0 is impossible. The binomial for choosing X births is <=(n+1)^r/r!, and reducing the no-birth length from K to K-r in the 2h-slot weak-composition binomial contributes at most (K/(K+2h-1))^r=(1-q)^r. The collapsed-kernel correction is <=1. Since n+1<=L+80, the last inequality follows.
+
+Appending r opposite pairs increases the full (or aggregate) Fourier norm by at most 2^r; subsequent normalized multipliers have modulus <=1. Thus the bad class has E<4*2^r-2, by induction for the prefix. Its probability is bounded by the displayed ratio to the good class. The total bad contribution to E is at most
+\[
+ \sum_{r\ge1}(4\cdot2^r-2)A^r/r!
+ =4(e^{2A}-1)-2(e^A-1)
+ \le 8A/(1-2A)-2A < 9A,
+\]
+since 0<A<=1/8, using the elementary power-series inequalities. Consequently \(E_h<2q^2+9(1-q)/8<2\) for 0<q<1. The h=1 case has E identically zero. This proves E<2 for every n>=630 and every h<=8, so the exact alternating-sign argument proves strict real-rootedness at all remaining sizes.
+
+## 4. Complete census through 26
+
+The earlier [C++ census](../sims/schett-census-agent23.cpp) already supports maximum 26. Run the same source with argument 26. No overflow occurs: each weakly increasing typed-slot tree has an injective deterministic refinement to a distinct-label increasing tree of size n, so the total <=n!. Gamma triangular subtraction terms are bounded in magnitude by n!*2^13 (degree <=13), less than 2^128 for n<=26; before an unsigned subtraction the code checks nonnegativity. The expected-count product before exact division is at most (n+1)! by the insertion count formula, and individual binomial kernel products are below 2^(2n+1)<2^64. The final ratio products fit in 256 bits. Every ordered composition is enumerated by the unique sequence of positive blocks; all state totals checked against the exact product count, as in the previous proof.
+
+The [census output](census26-agent23.txt), with exceptional rows sorted but otherwise unchanged, gives the following totals:
+- 67,108,863 compositions and 850,045,611 nonzero slices.
+- 1,792,552,320 tested strong gamma inequalities, of which 56 fail, in 48 distinct (composition,h) rows. All gamma coefficients strictly positive.
+- All rows with no failed inequality are strictly real-rooted by the factor-four criterion proved in Section 7 of the previous proof. All 48 exceptional rows have simple negative gamma roots by the [independent exact rational Sturm checker](../sims/schett-gamma-sturm-agent23.py). It computes the signed Euclidean remainder sequence from each integer gamma vector, checks gcd with its derivative is constant and sign-variation decrease from -infinity to 0 equals its degree. It independently checks failure counts, composition totals and slice totals. Thus the reciprocal substitution proves every original slice has simple negative roots.
+
+The first factor-four failures occur at n=25. For the one-block composition (25), h=13, gamma=(1,638,48609,833448,3749955,3905424,435732), and the factor-four condition fails at index 3, as direct integer multiplication confirms. The sufficient inequality, not real-rootedness, fails. (All such rows pass Sturm.) This closes the finite base n<=26 required by Theorem D.
+
+The cone method is scalable to larger fixed h, unlike enumerating all compositions. The bottleneck for h>8 is finding robust root-sign witnesses for the small intermediate n before the cone Fourier error falls below 2, not the analytic tail. No claim is made for all h comparable to n; the original problem remains open.

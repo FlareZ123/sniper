@@ -1,0 +1,10 @@
+zero-run pairs 855
+checked 100, forward 37337, backward 1405, max-layer 386
+checked 200, forward 67014, backward 3717, max-layer 386
+checked 300, forward 108420, backward 22249, max-layer 442
+checked 400, forward 430162, backward 365960, max-layer 643
+checked 500, forward 608837, backward 555984, max-layer 643
+checked 600, forward 624739, backward 577971, max-layer 643
+checked 700, forward 789168, backward 770908, max-layer 643
+checked 800, forward 960980, backward 944805, max-layer 643
+PASS 855 pairs, forward 966245, backward 963335, bridge edges 1216392, max-layer 643; gamma=57

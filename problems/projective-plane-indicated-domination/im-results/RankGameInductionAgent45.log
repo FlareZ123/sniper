@@ -1,0 +1,27 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+Source Git blob: 7dd9e73692aaf2d00dd7b56014937b591503c771
+Source SHA-256: b3fa1ba4dd6f81578a56b79934088005ff5e8cd7eadc9bd065a032054c559f53
+Exit status: 0
+
+'RankGameAudit.force_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankGameAudit.force_from_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankGameAudit.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankGameAudit.defect_decreases' depends on axioms: [propext, Quot.sound]
+'RankGameAudit.saving_by_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankGameAudit.dependent_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankGameAudit.empty_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankGameAudit.certified_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankGameAudit.certified_force_by_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankGameAudit.certified_force_by_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankGameAudit.initial_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankGameAudit.full_state_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RankGameAudit.saving_by_defect.{u_1, u_2, u_3} {M : Model} (H : Structural M) (s : M.State)
+  (hsc : ¬M.singletonComplete s) (hmc : ¬M.minimumCircuit s) : Force M (M.rank s - 1) s
+RankGameAudit.dependent_saving.{u_1, u_2, u_3} {M : Model} (H : Structural M) (s : M.State) (hd : 0 < defect M s)
+  (hm : ¬M.minimumCircuit s) : Force M (M.rank s - 1) s
+RankGameAudit.certified_selector.{u_1, u_2, u_3} {M : Model} (H : Structural M) (s : M.State) (ht : ¬M.terminal s) :
+  ∃ a, ∀ (b : M.Reply s a), certifiedBound M (M.next s a b) + 1 ≤ certifiedBound M s
+RankGameAudit.certified_force_by_budget.{u_1, u_2, u_3} {M : Model} (H : Structural M) (s : M.State) :
+  Force M (certifiedBound M s) s
+RankGameAudit.full_state_bound.{u_1, u_2, u_3} {M : Model} (H : Structural M) (s : M.State) (v : Nat) (hv : 3 ≤ v)
+  (hc : M.card s = 2 * v) (hr : M.rank s = v + 1) : Force M v s

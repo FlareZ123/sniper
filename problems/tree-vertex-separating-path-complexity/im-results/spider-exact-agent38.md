@@ -1,0 +1,71 @@
+# Exact polynomial-time separation of spiders
+
+Agent 38, 2026-12-01. Candidate partial theorem, not a resolution of the arbitrary-tree question. Independent review and priority pending.
+
+## Statement
+
+Let T be a spider with hub h and arms of positive lengths t_1,...,t_m (number of vertices other than h in each arm). This includes a path with a chosen hub. Let f(T) be the minimum number of paths, allowing singleton paths, whose incidence signatures distinguish all vertices. An empty signature is permitted at at most one vertex. The identifying path cover variant additionally forbids empty signatures.
+
+**Theorem.** Both optima admit a polynomial-time exact algorithm, including construction of optimal paths, for arbitrary m and arm lengths. The numerical dynamic program below takes O(n^5) arithmetic operations with predecessor pointers, n=1+sum t_i. This is a partial answer to Biniaz et al., On Separating Path and Tree Systems in Graphs, Section 9 (arXiv:2312.14295v2; DMTCS 27:2 #12, 2025), which asks for a polynomial-time algorithm on arbitrary trees. Neither an arbitrary-tree algorithm nor an NP-hardness proof is claimed.
+
+## 1. Numerical characterization
+
+Fix q>0, the number of paths containing h. On arm i let a_i count these paths meeting the arm, p_i count paths wholly inside the arm, e_i be 0 or 1 according as the arm contains no uncovered vertex or one, and u_i=t_i-e_i. Write X for exposed arms and D for arms demanding a private singleton central label. Their definitions are numerical, not extra assumptions.
+
+For every arm choose a,p,e (indices suppressed), with 0<=a<=q, p>=0, e in {0,1}, satisfying precisely one of the following:
+
+* u=0: a=p=0, not exposed or demanding.
+* u>0, a=0: p>=1, u<=2p-1, not exposed or demanding.
+* u>0, a>0, p=0: u<=a; exposed; demanding exactly when u=a.
+* u>0, a>0, p>=1: u<=a+2p; exposed exactly when u=a+2p; demanding exactly when exposed and a=1.
+
+Require a<q on every exposed arm, sum_i a_i<=2q, |D|<=q, and sum_i e_i<=1 (zero for identifying covers). The optimum for q>0 is the minimum q+sum_i p_i over all such choices, interpreted as an upper budget if repeated paths occur; the minimum over q is exact. For q=0, h is the only empty vertex, and every arm must be covered and separated by its own intervals: its optimum is ceil((t_i+1)/2). Thus q=0 is allowed only in weak separation.
+
+## 2. Necessity
+
+In a path system containing q hub paths, let C_i be the set of hub-path labels touching arm i, and L_i be the labels of its p_i local intervals. The C_i occur as nonempty prefixes on the arm, and the L_i as intervals. Use virtual position 0 on the arm with signature C_i (not the whole hub signature) and virtual position t_i+1 with empty signature. Each central label has exactly one deletion and each local label has two transitions, hence the total number of bit transitions is a_i+2p_i. Every consecutive pair of actual vertices requires at least one transition. If no vertex is empty, the last-to-virtual-end boundary adds one. Thus u_i<=a_i+2p_i. If a_i=0, both virtual boundaries are empty, and for u_i>0 at least u_i+1 total transitions are required: with no empty vertex there are t_i-1 internal and two external transitions; with one empty vertex there are t_i-1 internal and at least one external transition. This proves the stronger bound u_i<=2p_i-1.
+
+If u_i=0 the single arm vertex is uncovered, so no path touches it. For pure central arms (p_i=0), the nonempty signatures form a strictly decreasing chain starting with all a_i labels. There can be at most a_i such signatures, and equality forces the last nonempty signature to have size one. For mixed arms with u_i=a_i+2p_i, all transition capacity is exhausted by the internal and required final transitions. In particular no local label starts at the first vertex, whose signature is exactly C_i. If a_i=1 this is a singleton. Therefore every exposed arm has a vertex with signature C_i and needs a_i<q to distinguish it from h; every demanding arm has a singleton signature from the q central labels, and these must be distinct across demands. Each hub path can meet at most two arms, proving the total incidence bound. Empty signatures account for the final condition.
+
+The q=0 case follows from the same interval transition count and the constructive sequence in Section 4.
+
+## 3. Pairing lemma (central labels)
+
+Given feasible numerical choices with q>0, construct q abstract central path labels, with each label incident to at most two distinct real arms, such that each real arm has its prescribed a_i labels, each demanding arm can designate a distinct incident label, and no two exposed arms have identical incident-label sets.
+
+Make a_i half-edges at each real arm; add B=2q-sum a_i dummy vertices of degree one. A real-dummy pair denotes a path with one endpoint at h, and dummy-dummy denotes a singleton h path. The aim is to pair all 2q half-edges, never pairing within one vertex. Mark exactly one half-edge at each demanding arm. Never pair two marked half-edges. Then the marked edge of each demanding arm is automatically a distinct designated label.
+
+Let D0=|D|, R=q-D0, d_i be the degree including dummies, delta_i be 1 on marked vertices, and b_i=d_i-delta_i. The unmarked half-edge count is 2q-D0. To pair the D0 marked stubs, select x_i unmarked stubs at vertex i, where
+
+    max(0,b_i-R) <= x_i <= min(b_i,D0-delta_i),
+    sum x_i = D0.
+
+Such choices exist. Each lower bound is at most its upper bound because d_i<=q. The sum of lower bounds is at most D0: if only one is positive this follows individually; if at least two are positive, subtract at least 2R from the total unmarked count. The sum of upper bounds is at least D0: if D0=0 trivial; if D0=1 there is an unmarked stub outside the unique marked vertex since d_i<=q; if D0>=2, either some unmarked vertex contributes D0, or a marked vertex reaches cap D0-1 and there is at least one unmarked stub outside it, or no cap truncates the sum. In the marked-cap case an outside stub contributes at least one because D0>=2. Thus increase the lower bounds greedily to total D0.
+
+Match marked stubs to selected unmarked stubs from a different vertex. Hall's condition holds: a single mark forbids only its own vertex, where at most D0-1 selected stubs occur, and any set of two or more marks has access to every selected stub because marked vertices are distinct. The remaining 2R unmarked half-edges have at most R at any vertex and can be paired greedily by repeatedly pairing two currently largest nonzero groups; after each step no count exceeds half the remaining total. This yields a loopless multigraph with the required degrees and distinct designations.
+
+Now eliminate any isolated component consisting of two exposed real vertices i,j joined by parallel edges. A one-edge component of this type is impossible: both degree-one exposed arms are demanding, hence the edge would pair two marks. If it has d>=2 parallel edges, then a_i=d<q by the exposed condition, so there is another edge elsewhere. Cross-switch one edge of the parallel component and an external edge, choosing one of the two cross-pairings to avoid pairing marks. This is always possible since each original edge contains at most one mark. The remaining d-1 parallel edges keep i,j connected; both sides of the external edge attach to them, so the resulting component has at least three vertices, and no new bad two-vertex component is made. Repeat. If two exposed arms had identical nonempty incident-label sets, every edge at either would have to connect the two, precisely an excluded component. This proves the lemma constructively.
+
+## 4. Realizing arm signatures
+
+The labels of distinct local arms are disjoint, and disjoint from all central labels. We construct a sequence of u=t-e distinct nonempty signatures on each arm, followed by one empty signature when e=1. Each central label touching the arm must be a nonempty prefix; each local label must be an interval, possibly unused if an upper budget is not tight.
+
+If a=0, start with the first local label, add the other p-1 local labels one by one, then delete the first p-1 local labels one by one, retaining the last. There are 2p-1 nonempty distinct states. Take the first u. If a>0,p>0, start with all central labels. For an exposed mixed arm record this state; otherwise do not record it. Add all local labels one by one, recording each state, delete all central labels one by one, then delete all but the last local label one by one. This produces a+2p states if exposed, otherwise a+2p-1, all distinct (the pre-deletion and post-deletion stages cannot repeat). For a loose arm take the first u states, so all recorded states contain a local label. For a tight mixed arm take every state, so only the first has no local label. These sequences give the required prefixes and intervals. When a=0,p=0,u=0 take no nonempty states.
+
+For a pure arm take all a incident central labels as its first state, then delete one at each step until u states have been recorded. On a demanding pure arm retain the designated label to the end. On a nondemanding pure arm, the smallest state has at least two labels. Choose the deletion order so that every pure state of size at least two contains two edges with different other endpoints whenever the arm has edges to different endpoints. This is possible: retain a pair to the last two positions, one being the designated label if demanding, and choose the other with different endpoint; if nondemanding choose any such pair. A stub's dummy endpoint counts as a distinct endpoint.
+
+All signatures containing local labels distinguish their vertex from vertices outside that arm and from h; within an arm states are distinct. Central-only singleton signatures occur only on demanding arms, and their labels are distinct by the pairing lemma. For a central-only signature of size at least two, if it contains edges going to different other endpoints, it cannot occur on a different arm, since a central label meets at most two arms. This property holds for every size-at-least-two pure state whenever its arm has different other endpoints; it holds for the full incident set of an exposed mixed arm in that situation. Consequently any collision of size at least two between arms would require both arms to have all their edges parallel to each other. These are exposed arms, which the pairing lemma forbids as an isolated pair. Finally the hub signature contains all q labels and each exposed arm has strictly fewer than q central labels, so h cannot collide with a central-only state. There is at most one empty signature.
+
+Every constructed label is the vertex set of a path: a central label is h together with zero, one or two prefixes on different arms; a local label is an interval on one arm. If any local label is unused or two labels encode identical paths, drop the unused or duplicate label, which cannot destroy separation or covering. Hence the numerical budget constructs a path system of size at most q+sum p_i. Since every actual optimum yields feasible numerical data with exactly its size, the minimum numerical budget equals the true optimum. This also handles the q=0 construction.
+
+## 5. Polynomial optimization and implementation
+
+Singleton paths on all vertices (or all but one in the weak case) give a bound n on the optimum. For each q=1,...,n, process arms one at a time; the state is (A,D0,E), cumulative central incidences, singleton demands, and empty signatures, with A<=2q,D0<=q,E<=1. Store the least cumulative local-path cost. For each arm and each a=0,...,q, e=0,1, it suffices to try the pure choice, the tight mixed choice if its parity and positivity allow, and the cheapest loose mixed choice p=max(1,ceil((u-a+1)/2)); for a=0 use p=ceil((u+1)/2), and handle u=0 separately. Higher local-path counts in the same class cannot improve feasibility. Exposed arms must have a<q. With O(q^2) states and O(q) choices per arm the total is O(n^5) arithmetic operations; predecessor pointers give an optimal configuration. Apply Sections 3 and 4 to construct the paths in polynomial time. For covers, force E=0 and omit q=0.
+
+The implementation in ../sims/spider_exact.py includes constructive pairing and witness checks. A local development version built 592 valid witnesses across all multisets of 1..6 arms with individual lengths 1..5 and total leg length <=15, in both modes, plus 50 seeded random examples with 1..8 arms and lengths 1..10 in both modes. Of the smaller instances, 364 independently solved SciPy/HiGHS binary set-cover MILPs matched the exact numerical optimum (only optimal solver status counted). This is supporting evidence, not the proof. The committed code also provides an exhaustive small-instance check independent of MILP.
+
+## Literature boundary and next steps
+
+The original question is at https://arxiv.org/html/2312.14295v2#S9 ; the paper's Section 4 cites bounds depending on leaves, degree-two vertices and special bare paths. Arrepol et al., Separating path systems in trees (https://arxiv.org/abs/2306.00843 ; JOTA 208, 2026, DOI 10.1007/s10957-025-02894-z) establish general vertex bounds and exact edge separation, not an arbitrary-tree algorithm in the accessible abstract. The later Gutiérrez–Sanhueza-Matamala–Thraves Caro article (Procedia Computer Science 273, 317–324, DOI 10.1016/j.procs.2025.10.314) gives exact formulas for several classes including trees without degree-two vertices, and shows its local parameters do not determine the answer in general. Its accessible abstract does not enumerate all solved classes; full text was inaccessible in this session. Thus the novelty of the spider result is **not established**. Compare that full paper before promoting. The method is a useful exact resource-allocation and pairing reduction regardless.
+
+The next mathematical obstruction is several branch vertices: a path may traverse multiple hubs, and incidence-label identities have to agree across the connecting segments. Seek a tree dynamic program that retains only compressed dangerous signatures, or a reduction from the general case to constrained endpoint pairing. The singleton-demand condition and parallel-component repair are concrete local tools rather than a solution of this global coupling.

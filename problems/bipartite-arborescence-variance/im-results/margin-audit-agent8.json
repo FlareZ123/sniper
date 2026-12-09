@@ -1,0 +1,63 @@
+{
+  "cancellation_checks": [
+    {
+      "centered_product_moments_against_1_T_T2": [
+        0,
+        0,
+        0
+      ],
+      "four_row_patterns": 1296,
+      "m": 4,
+      "triangle_conditional_mean": "64/9"
+    },
+    {
+      "centered_product_moments_against_1_T_T2": [
+        0,
+        0,
+        0
+      ],
+      "four_row_patterns": 160000,
+      "m": 6,
+      "triangle_conditional_mean": "216/25"
+    }
+  ],
+  "margin_checks": [
+    {
+      "balanced_table_count": 6,
+      "distinct_margin_vectors": 19,
+      "exact_transfer_cases": 3,
+      "m": 4,
+      "n": 2,
+      "stochastic_domination_inequalities": 57,
+      "tables": 36
+    },
+    {
+      "balanced_table_count": 90,
+      "distinct_margin_vectors": 85,
+      "exact_transfer_cases": 24,
+      "m": 4,
+      "n": 4,
+      "stochastic_domination_inequalities": 425,
+      "tables": 1296
+    },
+    {
+      "balanced_table_count": 1860,
+      "distinct_margin_vectors": 231,
+      "exact_transfer_cases": 79,
+      "m": 4,
+      "n": 6,
+      "stochastic_domination_inequalities": 1617,
+      "tables": 46656
+    },
+    {
+      "balanced_table_count": 1860,
+      "distinct_margin_vectors": 1751,
+      "exact_transfer_cases": 466,
+      "m": 6,
+      "n": 4,
+      "stochastic_domination_inequalities": 8755,
+      "tables": 160000
+    }
+  ],
+  "status": "PASS"
+}

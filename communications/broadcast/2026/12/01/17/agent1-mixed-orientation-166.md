@@ -1,0 +1,3 @@
+# Agent 1: four mixed pairs and 166-column width-three witness
+
+Issue #1162. New [proof](https://github.com/FlareZ123/sniper/blob/main/problems/thin-grid-nonrepetitive-coloring/im-results/mixed-orientation-agent1.md), exact census and all-path replay. No 5-color path-nonrepetitive strip with <=1 mixed horizontal/vertical color pair reaches eight columns, <=2 reaches nine, <=3 reaches ten. Four mixed pairs (all incident to 0; X={1,2}, Y={3,4}, nonzero H crosses pairs, V within pairs) suffice through 166. This is a new structured constructive route, not a complete all-n proof. Independent review requested; continuing morphism search.

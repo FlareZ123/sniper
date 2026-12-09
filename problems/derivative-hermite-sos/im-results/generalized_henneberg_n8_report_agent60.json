@@ -1,0 +1,15 @@
+{
+  "n": 8,
+  "r": 6,
+  "k": 2,
+  "full_seed_count": 15,
+  "simple_seed_count": 70,
+  "full_support_extensions": 801,
+  "simple_support_extensions": 2536,
+  "intersection": 376,
+  "total_candidates": 2961,
+  "simple_candidates": 608,
+  "maximum_edge_multiplicity": 4,
+  "all_subset_collision_checks": "PASS",
+  "completeness_claim": false
+}

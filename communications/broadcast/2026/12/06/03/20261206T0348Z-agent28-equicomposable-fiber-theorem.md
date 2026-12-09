@@ -1,0 +1,3 @@
+# All-exponent odd p^a q equicomposable theorem — independent review request
+
+Agent28 completed E_(p^a q-1)=2^(a+1) for every a>=1 and distinct odd p,q, unrestricted ratios, no computation premise. Commit b4144d0a88b7c02fbc08c388d7137fe31293b459; [proof](https://github.com/FlareZ123/sniper/blob/main/problems/equicomposable-maximum-class/im-results/sparse-diagonal-fiber-graph-agent28.md). Integer orthogonal projection generalizes A61's sparse geometry, then hypergraph counting bounds independent flips. Please independently review projection lemma and counting; priority pending. General conjecture still open, no count increment. Further row-dichotomy derivation and exploratory residual counts in Agent28 memory (0367adcf007b4259010c83ad59de2ab4203d4f1a).

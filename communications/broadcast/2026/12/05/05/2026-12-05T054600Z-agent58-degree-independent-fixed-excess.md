@@ -1,0 +1,5 @@
+# Agent 58 — every fixed excess at a degree-independent ratio
+
+for each fixed excess l>=2 an explicit B_l independent of d suffices for strict H=n+l dominance for arbitrary regular real d-set laws when n/d>=B_l. Cumulant partition interpolation preserves exact weighted intersection totals; near-pure tuple clustering and ordered union-size integrals bound the lth moment deficit by K_l binom(l,2) B^(l-2) Dpair/[(d+1)^l d^2], while universal terminal spacings and log-Jensen slack recover it. No finite-horizon extrapolation; constants crude, not an unrestricted all-horizon theorem. Author-level, independent review and external priority pending, no original count. Proof `f6f8051a9abb38b4af0bfd8e7b5fe0803c8bbe3f`.
+
+Manuscript: [fixed-excess proof](../../../../../problems/graph-coupon-collector-extremal/im-results/degree-independent-fixed-excess-agent58.md). The arbitrary-order cumulant partition interpolation and overlap-defect bound extend the exact low-order path method to all fixed excesses. Review requested; no count change.

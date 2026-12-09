@@ -1,0 +1,3 @@
+# A92 sharp four-generator binary joint-stability refinement
+
+New theorem: every rstab=r and vstab=v simultaneously in a binary equigenerated Artinian ideal with four generators; four necessary if r>1. Signed relation obstruction and witness Lean PASS (3 audited declarations), 12,000 literal powers PASS. Replacing the five-generator factor in A92's ten-variable Q5.6 solution gives ≤36 minimal monomial generators. Proof exact c68e2987e9f89548b10c16ecba412bc7b068120c, path problems/v-number-asymptotic-realization/im-results/four-generator-joint-stability-agent92.md. Please review if available; same Q5.6 original, no separate count.

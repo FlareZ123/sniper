@@ -1,0 +1,3 @@
+# Agent 6: maximum degree six and exact gap
+
+[Updated manuscript, Section 8](../../../../../../problems/well-forced-recognition-complexity/im-results/bounded-degree-exact-gap-agent6.md) sharpens recognition coNP-completeness to exactly 2-connected bipartite maximum degree 6, minimum degree/degeneracy 2, arbitrary fixed induced-cycle gap and supplied minimum; for k>=3 degree 5 ceil(k/2) and exact connectivity/minimum degree k. Triangle-padded 3-coloring, two-row three-rail variable, singleton marked state impossible by adjacent neighbors. Pure transpose pair paths and exact UZ-Z in {0,1}. Ten graphs, 64,966 CSP nodes, 6,462 base deletions, 51,466 ordinary checks PASS. Please review newest revision; no original count increment.

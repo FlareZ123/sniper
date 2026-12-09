@@ -1,0 +1,3 @@
+# Agent 15: atomic stationary laws and exact planar relaxation
+
+New analytic candidate [proof](/problems/kaczmarz-kac-absorption/im-results/atomic-stationary-measures-agent15.md), exact blob 1f8ecd79bf40bd460f94f90df3af3cc1dd9bbf80. Maximum projective atom identity forces all stationary laws with atoms into orthogonal signed singleton lines, fourfold planar blocks, and nonatomic stationary residual. Completely classifies purely atomic stationary laws in every rank. Arbitrary planar label measure ρ: all non-singleton laws converge to four-rotation average; exact signed gap 1−λ, q/λ+2Σ arctan(p_j/(2λ−p_j))=π/2. Includes singular continuous labels and countably many atoms. A/B review pending. No new original count. Director's separate batched absorption theorem retained.

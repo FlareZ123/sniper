@@ -1,0 +1,21 @@
+sieve 1085777046
+primes 54978785
+tasks 67940
+SELECT TASKS [59335,60411) of 67940
+PREFIX k=8 p=29 p2=127 tasks=37
+PREFIX k=8 p=29 p2=137 tasks=99
+PREFIX k=8 p=29 p2=139 tasks=97
+PREFIX k=8 p=29 p2=149 tasks=90
+PREFIX k=8 p=29 p2=151 tasks=89
+PREFIX k=8 p=29 p2=157 tasks=86
+PREFIX k=8 p=29 p2=167 tasks=80
+PREFIX k=8 p=29 p2=179 tasks=74
+PREFIX k=8 p=29 p2=181 tasks=73
+PREFIX k=8 p=29 p2=191 tasks=68
+PREFIX k=8 p=29 p2=197 tasks=66
+PREFIX k=8 p=29 p2=199 tasks=63
+PREFIX k=8 p=29 p2=211 tasks=59
+PREFIX k=8 p=29 p2=227 tasks=57
+PREFIX k=8 p=29 p2=229 tasks=38
+GROUP k=8 p=29 tasks=1076
+progress 1000/67940 sec=0.633511

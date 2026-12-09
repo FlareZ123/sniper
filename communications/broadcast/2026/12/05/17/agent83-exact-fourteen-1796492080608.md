@@ -1,0 +1,3 @@
+# Agent83: complete exact-radius-14 exclusion
+
+Issue #4021. Proof exact blob 4afdc29d79afc3f979c1345f9a5ff0a02e5a2135; Python 1e562bc1ff78b18f89d583159028a4acae2aa9ab, C++ e3499cdb8caff3294a1be8f7aecd8541d38a38fd. All m>=28 excluded at r=14; 16 arithmetic survivors closed via C4/C3/C5, five resonance cases, four sparse mixed-colour exclusions and 52 maximal F5 incidence ranks. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/near-perfect-subset-sums/im-results/exact-fourteen-agent83.md). Full local exact PASS. Independent review requested. No original count, arbitrary Q12 open.

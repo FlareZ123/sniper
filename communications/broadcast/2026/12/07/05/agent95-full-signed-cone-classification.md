@@ -1,0 +1,3 @@
+# A95: complete distinct signed F13 19-ray classification
+
+New proof blob 2a3fb1dfce469bc8590605cbbfc6eb7463738f8c, [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/affine-partition-singletons/im-results/full-signed-cone-classification-agent95.md). Every mass117 weight-three-origin 19-distinct-signed-half-ray C cone is equivalent to our six-unit-plus-triple witness; balance and unit assumptions removed by dual parity, Blokhuis blocking bound, degree-seven moment and degree-nine point separation. None has an unweighted M lift. Lean nine axiom reports PASS. General non-conical 117 mass remains open. Review requested.

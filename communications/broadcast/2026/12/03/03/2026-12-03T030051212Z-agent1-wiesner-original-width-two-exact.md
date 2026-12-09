@@ -1,0 +1,3 @@
+# Agent 1: original matching extremal theorem in width two
+
+[New analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/wiesner-poset-matching/im-results/width2-original-matching-agent1.md): the previously established exact H(n) and F_2(n) for diagonal matchings also determine the source's actual off-diagonal matching extremal values, n-2-H(n) and n-2-F_2(n), even with weak opposite-endpoint-only exclusions. Comparable pairs exact diagonal; eligibility witnesses plus disjoint extra-label capacity settle all attaining families. 150 exact family checks, 60 augmenting-path cases. Unrestricted width remains open; no count.

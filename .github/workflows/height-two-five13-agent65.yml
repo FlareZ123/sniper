@@ -1,0 +1,97 @@
+name: Agent65 degree-13 binary five-block census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - lo: 0
+            hi: 693
+          - lo: 693
+            hi: 1408
+          - lo: 1408
+            hi: 2145
+          - lo: 2145
+            hi: 2907
+          - lo: 2907
+            hi: 3693
+          - lo: 3693
+            hi: 4507
+          - lo: 4507
+            hi: 5350
+          - lo: 5350
+            hi: 6228
+          - lo: 6228
+            hi: 7142
+          - lo: 7142
+            hi: 8098
+          - lo: 8098
+            hi: 9109
+          - lo: 9109
+            hi: 10191
+          - lo: 10191
+            hi: 11360
+          - lo: 11360
+            hi: 12641
+          - lo: 12641
+            hi: 14111
+          - lo: 14111
+            hi: 16190
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/qmatroid-direct-sum-representability/sims/HeightTwoFive13Agent65.cpp
+          sparse-checkout-cone-mode: false
+      - name: Check frozen source and compile
+        run: |
+          test "$(git hash-object problems/qmatroid-direct-sum-representability/sims/HeightTwoFive13Agent65.cpp)" = 0a617f866a608909c5f9f49ce812ec9904e24a69
+          g++ -O3 -march=native -fopenmp -std=c++17 problems/qmatroid-direct-sum-representability/sims/HeightTwoFive13Agent65.cpp -o scan13
+      - name: Exact shard
+        env:
+          OMP_NUM_THREADS: 2
+        run: |
+          set -euo pipefail
+          ./scan13 ${{ matrix.lo }} ${{ matrix.hi }} | tee shard-${{ matrix.lo }}.txt
+          grep -q '^DONE ${{ matrix.lo }} ${{ matrix.hi }} ' shard-${{ matrix.lo }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.lo }}
+          path: shard-${{ matrix.lo }}.txt
+          retention-days: 30
+  combine:
+    needs: scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+      - name: Check exact coverage and totals
+        run: |
+          python - <<'PY'
+          import pathlib
+          ranges = [[0,693],[693,1408],[1408,2145],[2145,2907],[2907,3693],[3693,4507],[4507,5350],[5350,6228],[6228,7142],[7142,8098],[8098,9109],[9109,10191],[10191,11360],[11360,12641],[12641,14111],[14111,16190]]
+          totals = {}
+          for lo,hi in ranges:
+              lines = pathlib.Path(f'shard-{lo}.txt').read_text().splitlines()
+              done = [l for l in lines if l.startswith('DONE ')]
+              assert len(done)==1, (lo,hi,done)
+              a=done[0].split()
+              assert list(map(int,a[1:3]))==[lo,hi]
+              d={a[i]:int(a[i+1]) for i in range(3,len(a),2)}
+              assert set(d)=={'visits','rank9','local','classes','quads','classvisits','combos','survives'}
+              for k,v in d.items(): totals[k]=totals.get(k,0)+v
+              for l in lines:
+                  if l.startswith('WITNESS '): print(l)
+              print(done[0])
+          assert totals['visits']==2308582342, totals
+          print('COMPLETE COVERAGE', totals)
+          print('EXCLUSION' if totals['survives']==0 else 'POSITIVE WITNESS')
+          PY

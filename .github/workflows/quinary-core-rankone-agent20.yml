@@ -1,0 +1,128 @@
+name: Quinary scattered-core rank-one quartic census (Agent20)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [smoke, full]
+        default: smoke
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$MODE" = smoke ]; then
+            echo 'matrix={"curve":[1]}' >> "$GITHUB_OUTPUT"
+          else
+            echo 'matrix={"curve":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]}' >> "$GITHUB_OUTPUT"
+          fi
+  curve:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned sources and complete restricted curve census
+        env:
+          CURVE: ${{ matrix.curve }}
+          MODE: ${{ inputs.mode }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=problems/qmatroid-direct-sum-representability/sims
+          src="$dir/quartic_core_rankone_agent20.cpp"
+          test "$(git rev-parse HEAD:$src)" = 683b01c60e8dd32d19c4ca2bb56297a987145565
+          test "$(git rev-parse HEAD:$dir/quartic_rankone.cpp)" = 3bd3af7a24244d04ad068f2b25d8f9a09ae9a195
+          test "$(git rev-parse HEAD:$dir/quartic_six_cover.cpp)" = 33328217eb97748e07e08fda76607cdadce62549
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('problems/qmatroid-direct-sum-representability/sims/quartic_rankone.cpp').read_text()
+          needle='int main(int argc,char**argv)'
+          assert s.count(needle)==1
+          Path('/tmp/quartic_rankone_library.hpp').write_text(s.replace(needle,'int rankone_original_main(int argc,char**argv)'))
+          PY
+          g++ -O3 -march=native -std=c++17 -I /tmp -I "$dir" "$src" -o /tmp/core_rankone
+          mkdir -p result
+          git rev-parse HEAD > result/revision.txt
+          git rev-parse HEAD:$src > result/blob.txt
+          if [ "$MODE" = smoke ]; then limit=5; else limit=2147483647; fi
+          /tmp/core_rankone "$CURVE" "$limit" > result/census.log
+          grep -E '^(RAW|TOTAL) ' result/census.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-rankone-${{ matrix.curve }}
+          path: result
+          if-no-files-found: warn
+          retention-days: 30
+  combine:
+    runs-on: ubuntu-latest
+    needs: curve
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: core-rankone-*
+          path: shards
+      - name: Verify all restricted point and conic counts
+        env:
+          MODE: ${{ inputs.mode }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          raw=[1289,1256,1296,1326,1305,1345,1361,1353,1293,1322,1270,1258,1268,1290,1332,1294,1326,1314,1298,1330,1296,1317,1292,1352,1350,1332,1278,1344,1392]
+          T=[31,33,33,34,37,38,40,41,44,45,28,28,32,36,36,36,40,42,48,48,26,36,32,40,32,50,54,48,64]
+          E=[21,22,22,22,24,24,25,26,28,28,20,20,22,24,24,23,26,27,31,31,19,23,22,24,22,31,35,30,42]
+          G=[1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,3,3,4,4,6,6,6,8,24]
+          full=os.environ['MODE']=='full'
+          ids=list(range(1,30)) if full else [1]
+          root=Path('shards')
+          assert {p.name for p in root.iterdir()}=={f'core-rankone-{i}' for i in ids}
+          totals={k:0 for k in ('raw','points','tested','total','eligible','excluded','holes','visits')}
+          revisions=set()
+          per=[]
+          for i in ids:
+              d=root/f'core-rankone-{i}'
+              assert d.joinpath('blob.txt').read_text().strip()=='683b01c60e8dd32d19c4ca2bb56297a987145565'
+              revisions.add(d.joinpath('revision.txt').read_text().strip())
+              log=d.joinpath('census.log').read_text()
+              m=re.findall(r'^TOTAL curve=(\d+) raw=(\d+) points=(\d+) tested=(\d+) T=(\d+) good=(\d+) total=(\d+) eligible=(\d+) excluded=(\d+) holes=(\d+) visits=(\d+)$',log,re.M)
+              assert len(m)==1
+              ci,r,p,tested,t,e,total,eligible,excluded,holes,visits=map(int,m[0])
+              assert (ci,r,t,e)==(i,raw[i-1],T[i-1],E[i-1])
+              assert (r+G[i-1]-1)//G[i-1]<=p<=r
+              assert tested==(p if full else min(5,p))
+              assert total==tested*t and eligible==tested*e
+              assert excluded<=eligible and (excluded==eligible)==(holes==0)
+              assert len(re.findall(r'^HOLES curve=',log,re.M))==eligible-excluded
+              row={'curve':i,'T':t,'good':e}
+              for k,v in zip(totals,(r,p,tested,total,eligible,excluded,holes,visits)):
+                  totals[k]+=v
+                  row[k]=v
+              per.append(row)
+          assert len(revisions)==1
+          if full:
+              assert totals['raw']==38079 and sum(r*e for r,e in zip(raw,E))==971269
+          out={'mode':os.environ['MODE'],'source_commit':revisions.pop(),'source_blob':'683b01c60e8dd32d19c4ca2bb56297a987145565','curve_totals':per,'totals':totals}
+          text=json.dumps(out,indent=2)
+          Path('core-rankone-summary.json').write_text(text+'\n')
+          print(text)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write('## Exact scattered-core rank-one quartic aggregate\n\n```json\n'+text+'\n```\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-rankone-summary
+          path: core-rankone-summary.json
+          retention-days: 90

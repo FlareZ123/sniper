@@ -1,0 +1,10 @@
+versions 3.13.5 numpy 2.3.5 sympy 1.14.0 networkx 3.6.1
+FIELDS 5 ((2, 1, 2, 1),)
+FIELDS 6 ((2, 1, 2, 1),)
+FIELDS 7 ((2, 1, 2, 1), (5, 1, 2, 1))
+FIELDS 8 ((2, 1, 2, 1), (2, 2, 3, 2), (5, 1, 2, 1))
+PATH PASS 7 2 {'flats': 58, 'skyline_sum': 87, 'unique': 31, 'pairs': 34, 'orientations': 7, 'infeasible': 1} maxsky 3 maxsupport 690
+PATH PASS 8 2 {'flats': 163, 'skyline_sum': 260, 'unique': 80, 'pairs': 122, 'orientations': 13, 'infeasible': 3} maxsky 4 maxsupport 5903
+BRANCH PASS 8 {'orientations': 41, 'initial_flats': 118, 'flats': 196, 'skyline_sum': 269, 'unique': 136, 'pairs': 86, 'empty': 11} maxsupport 4841
+PATH PASS 9 2 {'flats': 716, 'skyline_sum': 1201, 'unique': 321, 'pairs': 633, 'orientations': 32, 'infeasible': 14} maxsky 4 maxsupport 74600
+PATH PASS 9 5 {'flats': 252, 'skyline_sum': 353, 'unique': 145, 'pairs': 139, 'orientations': 32, 'infeasible': 14} maxsky 4 maxsupport 74600

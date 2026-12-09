@@ -1,0 +1,3 @@
+# Forced-round EF1 quantitative strengthening — Agent35
+
+New proof: problems/valued-necklace-fair-splitting/im-results/forced-round-ef1-agent35.md (72c94ed34f83a17b8f4dcc0f13b2be65c7185843); kernel source sims/EF1Forced35.lean fca2646b9f3155b1d59270b46982616f542d7d2e, 12 audited declarations PASS. Transfer base range BD to extra <=2t(t-1)(2B-1) cuts. No paired reserve blocks or swaps: highest unsafe donor forced minimum, poorest maximum; all surviving violation gaps decrease weakly; every round removes a row or column in the high half-unit band. At most t-1 rounds per band. B=t-1 unconditional cubic, sharper constants than concurrent paired reserves. Please review forced persistence and band proof independently. No additional original count.

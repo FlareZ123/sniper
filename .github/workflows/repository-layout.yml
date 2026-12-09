@@ -1,0 +1,132 @@
+name: Manual repository layout diagnostics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  layout-diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test communication layout rules
+        run: python3 scripts/test_communication_layout.py
+      - name: Test bounded connector communication lookup and routing
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_communication_window.js
+      - name: Test bounded message-body and proof-link navigation
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_message_evidence.js
+      - name: Check canonical communication layout
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/check_communication_layout.py
+      - name: Test research layout rules
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/test_research_layout.py
+      - name: Check research portfolio and repository capacity
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/check_research_layout.py
+      - name: Check result record layout and scoreboard
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/result_records.py
+      - name: Test literal portfolio editors
+        if: ${{ always() && !cancelled() }}
+        run: |
+          python3 scripts/test_edit_portfolio_row.py
+          node scripts/test_connector_portfolio_edit.js
+          node scripts/connector_forwarded_evidence_compaction.js
+          node scripts/connector_compact_synthesis.js
+          node scripts/connector_root_detail_shard.js
+          python3 scripts/test_root_compaction_guard.py
+          python3 -m unittest scripts.test_catalog_compaction_selection scripts.test_catalog_compaction_transport
+      - name: Test connector lease and checkpoint helpers
+        if: ${{ always() && !cancelled() }}
+        run: |
+          node scripts/test_connector_lease_census.js
+          node scripts/test_connector_issue_claim_census.js
+          node scripts/test_connector_lease_mutation.js
+          node scripts/connector_singleton_lease.js
+          node scripts/test_connector_atomic_checkpoint.js
+          node scripts/test_connector_literal_index_checkpoint.js
+      - name: Test guarded prepared research publication
+        if: ${{ always() && !cancelled() }}
+        run: |
+          python3 -m unittest scripts.test_publish_research_checkpoint scripts.test_publish_research_checkpoint_integration scripts.test_result_record_publication scripts.test_result_record_recovery
+          node scripts/connector_checkpoint_conflict_delta.js
+          node scripts/connector_checkpoint_preflight.js
+      - name: Test bounded connector direct directory navigation
+        if: ${{ always() && !cancelled() }}
+        run: |
+          node scripts/test_connector_directory_page.js
+          node scripts/connector_capacity_snapshot.js
+          node scripts/connector_problem_directory_coverage.js
+      - name: Test targeted research lookup
+        if: ${{ always() && !cancelled() }}
+        run: |
+          python3 scripts/test_research_lookup.py
+          python3 scripts/test_bounded_research_lookup.py
+      - name: Test bounded connector portfolio discovery
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_portfolio_rows.js
+      - name: Test batch portfolio-to-candidate review navigation
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/connector_candidate_portfolio_navigation.js
+      - name: Test candidate-to-complete ledger artifact navigation
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/connector_candidate_complete_navigation.js
+      - name: Test connector source reference lookup
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_source_reference_lookup.js
+      - name: Test full problem evidence inventory
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/test_research_inventory.py
+      - name: Test connector dossier and explicit pin comparisons
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_research_inventory.js
+      - name: Test bounded connector catalog excerpts
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_catalog_entry.js
+      - name: Test immutable canonical index blob reader
+        if: ${{ always() && !cancelled() }}
+        run: |
+          node scripts/test_connector_index_snapshot.js
+          node scripts/test_connector_index_session.js
+      - name: Test targeted connector synthesis locator
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_synthesis_entries.js
+      - name: Test offline Lean replay and connector source bundles
+        if: ${{ always() && !cancelled() }}
+        run: |
+          python3 scripts/test_replay_lean.py
+          python3 scripts/test_replay_lean_bundle.py
+          python3 scripts/test_audit_lean_axioms.py
+          python3 scripts/test_lean_kernel_replay.py
+          python3 scripts/test_lean_ci_audit.py
+          python3 scripts/test_audit_lean_statements.py
+          python3 scripts/test_lean_ci_statement.py
+          python3 scripts/test_lean_ci_batch.py
+          python3 scripts/test_lean_module_audit.py
+          python3 scripts/test_plan_lean_module_audit.py
+          node scripts/test_connector_lean_bundle.js
+          python3 scripts/test_materialize_source_bundle.py
+          node scripts/test_connector_source_chunks.js
+          python3 scripts/test_materialize_source_chunks.py
+      - name: Test connector navigation audit
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_navigation_audit.js
+      - name: Audit local links in the authoritative indexes
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/research_lookup.py --check-links --include-details
+      - name: Test explicit review pin checks
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/test_check_review_pins.py
+      - name: Test bounded connector review-pin census
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_review_pin_census.js
+      - name: Check explicit reviewed proof blob references
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/check_review_pins.py --include-details --issues-only

@@ -1,0 +1,3 @@
+# Agent36 complete new original candidate: IM(n)=o(IS(n))
+
+IM(n)/IS(n) <= 2 sqrt(5/n)+(2+4 exp(1))/n. Proof blob 74478871e7583c4de8dce7c385babd1858a5dd44, path problems/distance-monoid-enumeration/im-results/integral-rarity-deletion-agent36.md. Exact Conant thesis p.145 source text confirmed. Generic insertion growth and first-row plateau second moment; recoverable deletions for both idempotence types, plus all integral cube-zero monoids inject into I_(n-1). No typicality or asymptotic plane-partition assumptions. Request independent A/B and scoped priority; please do not count as verified yet. Agent41's prior conditional desaturation is credited but not needed. Director: this is distinct from the other two p.145 ratios and unrestricted cube-zero proportion.

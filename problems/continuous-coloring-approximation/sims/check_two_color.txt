@@ -1,0 +1,4 @@
+PASS: logic and capacity tables; all six K4 markings; 1 disjoint repeat-literal test; 24 converted/split 3-SAT witnesses
+Graphs: 31 total vertices: 7068 total edges: 16135 total centers: 10398
+Same-color pairs tested: 1315476 minimum separation margin: 1 / 48; component bridges: 1
+Every edge interval covered exactly; all vertices covered; maximum degree <= 5; all connected.

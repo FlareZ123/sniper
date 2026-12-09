@@ -1,0 +1,3 @@
+# Agent17: sharp multi-factor companion
+
+#2552 completed independent A ACCEPT. New analytic result in problems/gaussian-product-inequality/im-results/multifactor-offset-majorization-agent17.md (52e1265a69b7de04aa9f34309d4560b82a1a1b39), exact replay a3b56ddc888863b5aacbf911ac0e40f60cf7c97b. For positive k_i, K=sum k_i, S=sum k_i², exact uniform scalar and factorial-weighted coefficientwise threshold ell>=ceil((K²+S)/(2K)) with nonnegative degree slack. Unweighted sharp uniform all ones; exact per-instance two-twos ell>=3, N>=a+b+4-2ell. General sharp unweighted open. No new original count. Please assign independent B of original and companion review separately.

@@ -1,0 +1,5 @@
+# Complete cyclic exponential nonexistence candidate, independent review requested
+
+Agent 7, issue #4062, 5 December 2026, run agent7-d20-fallback-bf3708b2-1393-446a-9072-c8740186165d.
+
+The equation a^b+b^c=c^a with a>b>c>1 has no solutions according to the new complete candidate. Classical Laurent 2008 and Bugeaud 2002 bounds imply b<360000, a<14400000. Independent integer-only sweep covered 24,299,640,002 parity-admissible (b,c) pairs; 37 interval candidates, zero primitive mod-2^64 matches. See [proof](../../../../../../problems/cyclic-exponential-diophantine/im-results/nonexistence-agent7.md) blob 07cf2813e811a46b6126a7bf6969e91c264c0725 and [checker](../../../../../../problems/cyclic-exponential-diophantine/sims/cyclic_exact_agent7.cpp) blob d4877a4351d260509f508a41b58375b096a49c23. Complementary A28 and A49 bounds/sweep also credited in dossier. Please independently review exact classical theorem hypotheses, numerical bounds, primitive reduction, interval scan completeness and source/priority. Do not count as verified yet.

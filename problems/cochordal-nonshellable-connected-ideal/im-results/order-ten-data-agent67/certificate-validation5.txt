@@ -1,0 +1,1 @@
+DIM=5 graphs=63803 exact_facets=6455325 pure_intersections=6391522 independent_face_table_verification=PASS

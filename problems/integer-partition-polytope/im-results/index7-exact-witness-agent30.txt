@@ -1,0 +1,10 @@
+Executed with assertions enabled, g++ -std=c++17 -O3, 2026-12-03.
+Source Git blob 8330f9496f00fc8cfe5ee77deb8daa0ef8ef75c9
+delete 21 alternatives 10 strict separator PASS
+delete 27 alternatives 13 strict separator PASS
+delete 62 alternatives 22 strict separator PASS
+delete 64 alternatives 20 strict separator PASS
+delete 74 alternatives 19 strict separator PASS
+delete 75 alternatives 19 strict separator PASS
+delete 134 alternatives 14 strict separator PASS
+index 7 total 457 alternatives 72 exact nodes 3114386 dependent 473542 PASS

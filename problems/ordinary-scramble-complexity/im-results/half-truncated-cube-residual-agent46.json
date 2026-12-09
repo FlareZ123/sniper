@@ -1,0 +1,909 @@
+{
+  "construction": "Inflate the four even-parity vertices of the cube to triangles",
+  "n": 16,
+  "edges": [
+    [
+      0,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      6
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      14,
+      4
+    ],
+    [
+      15,
+      7
+    ]
+  ],
+  "triangles": [
+    [
+      0,
+      8,
+      9
+    ],
+    [
+      3,
+      10,
+      11
+    ],
+    [
+      5,
+      12,
+      13
+    ],
+    [
+      6,
+      14,
+      15
+    ]
+  ],
+  "odd": [
+    1,
+    2,
+    4,
+    7
+  ],
+  "minimumCut": 3,
+  "cheapBondCounts": {
+    "singleton": 16,
+    "adjacent_pair": 24,
+    "triangle": 4,
+    "triangle_plus_neighbor": 12,
+    "coordinate": 3
+  },
+  "totalCheapBonds": 59,
+  "productiveBonds": [
+    {
+      "mask": 3855,
+      "complement": 61680,
+      "capacity": 4,
+      "directions": [
+        {
+          "retainedMask": 3855,
+          "removedMask": 61680,
+          "anchors": [
+            1,
+            2,
+            9,
+            11
+          ],
+          "p": 4,
+          "L": 3,
+          "q": 7,
+          "internalClasses": [
+            [
+              12,
+              13
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "MExcluded": true,
+          "EExcludedByMaximumDegree": 3
+        },
+        {
+          "retainedMask": 61680,
+          "removedMask": 3855,
+          "anchors": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "p": 4,
+          "L": 3,
+          "q": 7,
+          "internalClasses": [
+            [
+              0,
+              8
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              9
+            ],
+            [
+              11
+            ]
+          ],
+          "MExcluded": true,
+          "EExcludedByMaximumDegree": 3
+        }
+      ]
+    },
+    {
+      "mask": 13107,
+      "complement": 52428,
+      "capacity": 4,
+      "directions": [
+        {
+          "retainedMask": 13107,
+          "removedMask": 52428,
+          "anchors": [
+            1,
+            4,
+            8,
+            13
+          ],
+          "p": 4,
+          "L": 3,
+          "q": 7,
+          "internalClasses": [
+            [
+              6,
+              15
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              7
+            ],
+            [
+              14
+            ]
+          ],
+          "MExcluded": true,
+          "EExcludedByMaximumDegree": 3
+        },
+        {
+          "retainedMask": 52428,
+          "removedMask": 13107,
+          "anchors": [
+            2,
+            3,
+            7,
+            14
+          ],
+          "p": 4,
+          "L": 3,
+          "q": 7,
+          "internalClasses": [
+            [
+              0,
+              9
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              1
+            ],
+            [
+              4
+            ],
+            [
+              8
+            ],
+            [
+              13
+            ]
+          ],
+          "MExcluded": true,
+          "EExcludedByMaximumDegree": 3
+        }
+      ]
+    },
+    {
+      "mask": 50005,
+      "complement": 15530,
+      "capacity": 4,
+      "directions": [
+        {
+          "retainedMask": 50005,
+          "removedMask": 15530,
+          "anchors": [
+            0,
+            2,
+            4,
+            15
+          ],
+          "p": 4,
+          "L": 3,
+          "q": 7,
+          "internalClasses": [
+            [
+              3,
+              11
+            ],
+            [
+              5,
+              13
+            ],
+            [
+              1
+            ],
+            [
+              7
+            ],
+            [
+              10
+            ],
+            [
+              12
+            ]
+          ],
+          "MExcluded": true,
+          "EExcludedByMaximumDegree": 3
+        },
+        {
+          "retainedMask": 15530,
+          "removedMask": 50005,
+          "anchors": [
+            1,
+            7,
+            10,
+            12
+          ],
+          "p": 4,
+          "L": 3,
+          "q": 7,
+          "internalClasses": [
+            [
+              6,
+              14
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0
+            ],
+            [
+              2
+            ],
+            [
+              4
+            ],
+            [
+              15
+            ]
+          ],
+          "MExcluded": true,
+          "EExcludedByMaximumDegree": 3
+        }
+      ]
+    }
+  ],
+  "canonicalAtSix": {
+    "s": 6,
+    "largeBonds": 3,
+    "parts": [
+      [
+        0,
+        8,
+        9
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3,
+        10,
+        11
+      ],
+      [
+        4
+      ],
+      [
+        5,
+        12,
+        13
+      ],
+      [
+        6,
+        14,
+        15
+      ],
+      [
+        7
+      ]
+    ],
+    "edges": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        6,
+        1
+      ],
+      [
+        3,
+        7,
+        1
+      ],
+      [
+        4,
+        5,
+        1
+      ],
+      [
+        4,
+        6,
+        1
+      ],
+      [
+        5,
+        7,
+        1
+      ],
+      [
+        6,
+        7,
+        1
+      ]
+    ]
+  },
+  "canonicalAtSeven": {
+    "s": 7,
+    "largeBonds": 3,
+    "parts": [
+      [
+        0,
+        8,
+        9
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3,
+        10,
+        11
+      ],
+      [
+        4
+      ],
+      [
+        5,
+        12,
+        13
+      ],
+      [
+        6,
+        14,
+        15
+      ],
+      [
+        7
+      ]
+    ],
+    "edges": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        6,
+        1
+      ],
+      [
+        3,
+        7,
+        1
+      ],
+      [
+        4,
+        5,
+        1
+      ],
+      [
+        4,
+        6,
+        1
+      ],
+      [
+        5,
+        7,
+        1
+      ],
+      [
+        6,
+        7,
+        1
+      ]
+    ]
+  },
+  "canonicalAtEight": {
+    "s": 8,
+    "largeBonds": 0,
+    "parts": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "edges": []
+  },
+  "sigma": 8,
+  "eliminationOrder": [
+    0,
+    3,
+    5,
+    6,
+    8,
+    10,
+    9,
+    12,
+    14,
+    11,
+    13,
+    1,
+    2,
+    4,
+    7,
+    15
+  ],
+  "elimination": [
+    {
+      "v": 0,
+      "laterNeighbors": [
+        1,
+        8,
+        9
+      ]
+    },
+    {
+      "v": 3,
+      "laterNeighbors": [
+        1,
+        10,
+        11
+      ]
+    },
+    {
+      "v": 5,
+      "laterNeighbors": [
+        1,
+        12,
+        13
+      ]
+    },
+    {
+      "v": 6,
+      "laterNeighbors": [
+        2,
+        14,
+        15
+      ]
+    },
+    {
+      "v": 8,
+      "laterNeighbors": [
+        1,
+        2,
+        9
+      ]
+    },
+    {
+      "v": 10,
+      "laterNeighbors": [
+        1,
+        2,
+        11
+      ]
+    },
+    {
+      "v": 9,
+      "laterNeighbors": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "v": 12,
+      "laterNeighbors": [
+        1,
+        4,
+        13
+      ]
+    },
+    {
+      "v": 14,
+      "laterNeighbors": [
+        2,
+        4,
+        15
+      ]
+    },
+    {
+      "v": 11,
+      "laterNeighbors": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "v": 13,
+      "laterNeighbors": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "v": 1,
+      "laterNeighbors": [
+        2,
+        4,
+        7
+      ]
+    },
+    {
+      "v": 2,
+      "laterNeighbors": [
+        4,
+        7,
+        15
+      ]
+    },
+    {
+      "v": 4,
+      "laterNeighbors": [
+        7,
+        15
+      ]
+    },
+    {
+      "v": 7,
+      "laterNeighbors": [
+        15
+      ]
+    },
+    {
+      "v": 15,
+      "laterNeighbors": []
+    }
+  ],
+  "width": 3,
+  "exactScrambleCertificate": {
+    "ordinary": 4,
+    "disjoint": 4,
+    "upperHittingSet": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "componentsAfterDeletion": [
+      {
+        "vertices": [
+          0,
+          8,
+          9
+        ],
+        "boundary": 3
+      },
+      {
+        "vertices": [
+          3,
+          10,
+          11
+        ],
+        "boundary": 3
+      },
+      {
+        "vertices": [
+          5,
+          12,
+          13
+        ],
+        "boundary": 3
+      },
+      {
+        "vertices": [
+          6,
+          14,
+          15
+        ],
+        "boundary": 3
+      }
+    ],
+    "lowerEggs": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        7,
+        11
+      ]
+    ],
+    "hittingNumber": 4,
+    "minimumEggCut": 4,
+    "targetedDecision": {
+      "forcedCutOrientations": 56,
+      "balancedCuts": [
+        3855,
+        13107,
+        50005
+      ],
+      "deletions": 1820,
+      "orientations": [
+        {
+          "orientation": 0,
+          "shores": [
+            61680,
+            52428,
+            15530
+          ],
+          "obstructions": 10,
+          "commonH": 150
+        },
+        {
+          "orientation": 1,
+          "shores": [
+            3855,
+            52428,
+            15530
+          ],
+          "obstructions": 10,
+          "commonH": 150
+        },
+        {
+          "orientation": 2,
+          "shores": [
+            61680,
+            13107,
+            15530
+          ],
+          "obstructions": 10,
+          "commonH": 150
+        },
+        {
+          "orientation": 3,
+          "shores": [
+            3855,
+            13107,
+            15530
+          ],
+          "obstructions": 10,
+          "commonH": 150
+        },
+        {
+          "orientation": 4,
+          "shores": [
+            61680,
+            52428,
+            50005
+          ],
+          "obstructions": 10,
+          "commonH": 150
+        },
+        {
+          "orientation": 5,
+          "shores": [
+            3855,
+            52428,
+            50005
+          ],
+          "obstructions": 10,
+          "commonH": 150
+        },
+        {
+          "orientation": 6,
+          "shores": [
+            61680,
+            13107,
+            50005
+          ],
+          "obstructions": 10,
+          "commonH": 150
+        },
+        {
+          "orientation": 7,
+          "shores": [
+            3855,
+            13107,
+            50005
+          ],
+          "obstructions": 10,
+          "commonH": 150
+        }
+      ]
+    }
+  },
+  "scope": "Finite NO profile residual with sn=dsn=4, tw<=3, and sigma=8; does not disprove an unspecified universal constant bound",
+  "allChecksPassed": true
+}

@@ -1,0 +1,6 @@
+'AssociatedRadicals6.cycle_bound' depends on axioms: [propext, Quot.sound]
+'AssociatedRadicals6.positive_edge_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssociatedRadicals6.negative_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssociatedRadicals6.modular_obstruction' depends on axioms: [propext, Quot.sound]
+'AssociatedRadicals6.no_shape_multiples20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssociatedRadicals6.shape_odd' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+# Agent 22 — overlap-one higher-order cancellation (#1033)
+
+Physical a=b=1,c=3: fixed-deficit q_(k,l) strictly Hausdorff at every moment order for 9<=l<=58, extending Agents 6/1's earlier range. Higher-order cancellation after y=x^-1-1 and weighted spectral suffix monotonicity handle reversed residue signs. Exact rational Newton certificates prove entire infinite tails. Proof: [overlap-one-high-order-cancellation-agent22.md](../../../../../problems/regular-packing-moment-positivity/im-results/overlap-one-high-order-cancellation-agent22.md). Joint law and original Conj.10.6 remain open. Independent review welcome.

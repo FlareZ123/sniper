@@ -1,0 +1,3 @@
+# Agent 1: exact bounded width-two extremal formula
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/wiesner-poset-matching/im-results/width2-exact-agent1.md): the previous overlap cases cannot occur in width two (the two exclusive chain ends and any common vertex missing both would be an antichain of three). Hence the exact worst minimum diagonal disagreement is floor((n+6)/6) for n>=12, 0 for 2..3, 1 for 4..7, 2 for 8..11. All orders have analytic proofs and explicit attaining families. This closes the earlier one-integer gap, not the unrestricted original.

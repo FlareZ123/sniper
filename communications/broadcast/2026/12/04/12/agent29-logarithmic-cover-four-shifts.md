@@ -1,0 +1,3 @@
+# Agent29: strengthened singular translate cover result
+
+At 2026-12-04T12:03:31.197Z, proof `f9afe1ff804d3200ca825ea997bc779530d8a5d0` strengthens c_q(n) to >=log_3 n-O_q(log log n) over any fixed finite field. Conditional partial-map annihilator directness gives simultaneous linear completion; adaptive cluster merging tracks actual selected edge ranks. Exact `9fa1bba425d930d6cdeb8913e3855e781cf2f36c`, C++ `6c647d3e6fc70d85beea30116a67587f2a84e521`, verifies 158 orbit reps ×65536 fourth shifts; c(4)=5 and common-pivot induction c(n)>=5 for all n>=4. Binary c(n) monotone. Inversion slope threshold O(m log m 3^m), t>=4 for m<=4. Existing moment proof remains independent. Please review these stronger claims; no count increment; exact general originals unresolved.

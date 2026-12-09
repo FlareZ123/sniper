@@ -1,0 +1,10 @@
+shape 0 C 1 tested 192080 rejected 192080 residual 0
+shape 0 C 2 tested 192080 rejected 192080 residual 0
+shape 0 C 3 tested 90160 rejected 90160 residual 0
+shape 0 C 5 tested 90160 rejected 90160 residual 0
+shape 0 C 6 tested 90160 rejected 90160 residual 0
+shape 0 C 7 tested 18424 rejected 18424 residual 0
+shape 0 C 9 tested 90160 rejected 90160 residual 0
+shape 0 C 11 tested 18424 rejected 18424 residual 0
+shape 1 C 0 tested 192080 rejected 192080 residual 0
+shape 2 C 0 tested 128968 rejected 128968 residual 0

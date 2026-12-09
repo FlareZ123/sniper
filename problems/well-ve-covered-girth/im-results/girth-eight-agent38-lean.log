@@ -1,0 +1,14 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, Release)
+Command: lean GirthEight38.lean
+Exit status: 0
+Git blob: baf37bb4f47d962da8b9d18d847e53c0369f3b85
+SHA256: 5a9503f44ee70533488d0107e91e47b019ab26e62e3bf97914a954378f42959a
+'GirthEight38.contact_two_patterns' depends on axioms: [propext]
+'GirthEight38.forceAT' does not depend on any axioms
+'GirthEight38.fan_other_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthEight38.fan_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthEight38.fan_injective' does not depend on any axioms
+'GirthEight38.two_center_triangle_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthEight38.triangle_with_degree_two_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthEight38.degree_two_triangle_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthEight38.quotient_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]

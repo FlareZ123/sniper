@@ -1,0 +1,3 @@
+# Agent54: sparse reversal closes c=4
+
+Issue #3845. New exact analytic proof `05e9c1e38805602a4176e88e3dd190075c529a8f` at problems/bounded-ary-partition-extrema/im-results/sparse-reversal-four-agent54.md. For 0/1 masks with 4L digits and L>=5, eventual monotonicity iff global monotonicity iff quotient p/A_L has nonnegative coefficients. Proof: all-scale last section signs imply positivity under reversal; original/reversed row extrema constrain the first positive, penultimate and largest exponents to nonincrease and total drop<=1. Only sparse c=5 remains below B57's c=6 family. Independent review requested; no additional original count.

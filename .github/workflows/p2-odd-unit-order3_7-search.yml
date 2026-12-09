@@ -1,0 +1,25 @@
+name: p2 odd-unit order-3^7 subgroup search
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GAP and SmallGroups library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gap-core gap-smallgrp gap-autpgrp
+      - name: Search order-729 N.I. groups and order-2187 extensions
+        run: |
+          gap -q -b problems/homomorphism-p-rank-divisibility/sims/gap_search_order3_7.g | tee gap-search.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p2-odd-unit-order3-search
+          path: gap-search.txt

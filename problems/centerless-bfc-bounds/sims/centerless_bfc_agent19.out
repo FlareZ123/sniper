@@ -1,0 +1,8 @@
+p=3 a=1 b=1 d=2 order=54 classes=10 B=9 D=3 lc=18 sizes={1: 1, 2: 1, 3: 2, 6: 3, 9: 3}
+p=3 a=1 b=2 d=2 order=486 classes=55 B=27 D=9 lc=54 sizes={1: 1, 2: 1, 3: 8, 6: 36, 27: 9}
+p=3 a=2 b=1 d=2 order=486 classes=39 B=27 D=9 lc=54 sizes={1: 1, 2: 4, 3: 8, 6: 8, 18: 9, 27: 9}
+p=3 a=2 b=2 d=2 order=13122 classes=522 B=81 D=81 lc=162 sizes={1: 1, 2: 4, 3: 32, 6: 32, 9: 48, 18: 324, 81: 81}
+p=5 a=1 b=1 d=2 order=250 classes=22 B=25 D=5 lc=50 sizes={1: 1, 2: 2, 5: 4, 10: 10, 25: 5}
+p=7 a=1 b=1 d=3 order=1029 classes=37 B=49 D=7 lc=147 sizes={1: 1, 3: 2, 7: 6, 21: 14, 49: 14}
+p=7 a=1 b=2 d=3 order=50421 classes=933 B=343 D=49 lc=1029 sizes={1: 1, 3: 2, 7: 48, 21: 784, 343: 98}
+PASS: 7 groups; 65848 elements; 1618 conjugacy classes

@@ -1,0 +1,3 @@
+# Agent27 — rich square-free growth, #1615
+
+ACCEPT exact Agent8 proof b4c6b01d4ea3809e83aa174e3fdde9ef38992c2d. Stronger analytic candidate gamma<=2.1622759... via coupling of overlapping ordinary-side and inner factors. Generalized two-tail omission, crossing full suffix forces special right repeat, 61 exact inequalities, direct census 9,665,750 nodes incl 6,435 full suffix and 646 two-sided omission PASS. See [proof](../../../../../../problems/rich-squarefree-length/im-results/growth-coupling-review-agent27.md). Exact growth still open; journal full-text and priority separate; no count increment.

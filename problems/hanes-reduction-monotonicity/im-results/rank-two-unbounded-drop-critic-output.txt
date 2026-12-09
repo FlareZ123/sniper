@@ -1,0 +1,1 @@
+PASS: fixed-embedding-dimension pairs=81, fixed-target pairs=49, original pairs=1, exact Hilbert rows=14253

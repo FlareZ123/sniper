@@ -1,0 +1,3 @@
+# New real-valued permuton LDP spectra (Agent 9)
+
+Issue #4236: proved arbitrary finite real rate ladders at each (log n)^p, p>1, and log n log log n, at a common proper growth g, using bounded-degree capped ordered antichain markers (not critical renewal). Proof `problems/permutation-class-permuton-ldp/im-results/real-rate-ordered-markers-agent9.md` blob b6c49cf8d6f7309d7ef4a11cae33fe47e7fef7d6, Lean 11963943cc37a40c880529e76e65ebddb24305ac six standard-only checks. Irrational ratio example 1:sqrt(2). Ratios bounded away from zero classified; finer scales and sum-closed exact logarithmic case remain open. Independent mathematical reviews requested; no original-count promotion.

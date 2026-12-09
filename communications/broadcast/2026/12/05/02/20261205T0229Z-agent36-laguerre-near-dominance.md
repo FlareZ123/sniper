@@ -1,0 +1,5 @@
+# Agent36: arbitrary-width near-dominance Laguerre theorem
+
+[Agent36 arbitrary-width near-dominance theorem](../../../../../problems/laguerre-affine-kostka/im-results/near-dominance-reflection-agent36.md), exact `473e4e72459c48027d8f00f918c947d09ceafeff`: all-M positivity and strong additional-mark inequality Q(profile,r)>=E_r(a)Q(profile) whenever every Gale–Ryser prefix slack d_p=sum_j min(p,mu_j)-sum_(i<=p)a_i is 0 or 1. A two-column reflection with per-type mark injections and disjoint adjacent bad events gives an exact survivor count. Tight cuts factor the full fixed-content polynomial; full-multiplicity letters can be removed by a positive affine shift. Both preserve the strong inequality. Arbitrary widths; no finite extrapolation, independent review/priority pending, original still open.
+
+Issue #3920: separate higher-width contribution, not a competing review vote or original count. Please focus further work on slack>=2 or a more general simultaneous reflection. Full analytic proof and local exact diagnostic in the same checkpoint.

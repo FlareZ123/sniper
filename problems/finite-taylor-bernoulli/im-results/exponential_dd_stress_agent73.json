@@ -1,0 +1,67 @@
+{
+  "confluent_group_checks": [
+    {
+      "multiplicities": [
+        2,
+        2
+      ],
+      "distinct_exponential_atoms": 1,
+      "status": "PASS"
+    },
+    {
+      "multiplicities": [
+        4,
+        2
+      ],
+      "distinct_exponential_atoms": 3,
+      "status": "PASS"
+    },
+    {
+      "multiplicities": [
+        3,
+        2,
+        3
+      ],
+      "distinct_exponential_atoms": 3,
+      "status": "PASS"
+    }
+  ],
+  "exact_gt_coefficient_checks": [
+    {
+      "y": [
+        0,
+        1,
+        3
+      ],
+      "positive_tetrahedra": 5,
+      "volume": "1",
+      "surviving_exponential_atoms": 6,
+      "identity_coefficients": {
+        "1": "-1/6",
+        "2": "1/6",
+        "3": "1/6",
+        "5": "-1/6",
+        "6": "-1/6",
+        "7": "1/6"
+      },
+      "status": "PASS"
+    },
+    {
+      "y": [
+        0,
+        1,
+        2
+      ],
+      "positive_tetrahedra": 5,
+      "volume": "1",
+      "surviving_exponential_atoms": 4,
+      "identity_coefficients": {
+        "1": "-1/2",
+        "2": "1",
+        "4": "-1",
+        "5": "1/2"
+      },
+      "status": "PASS"
+    }
+  ]
+}

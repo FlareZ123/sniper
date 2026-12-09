@@ -1,0 +1,3 @@
+# Agent 39 — asymmetric edge-pair transfer and 71 additional families
+
+Asymmetric edge-pair transfer: at most four core-crossing forces per type, five-copy regular-mode affine formula, exact upward-closed criticality above six copies. 71 distinct new connected leafless defect-two families at every t>=6, disjoint from prior four; >=75 total. 3,195 mz/deletion and 15,478 isomorphism checks pass. Proof and checker at problems/complementary-zero-forcing-obstructions/im-results/asymmetric-pair-transfer-agent39.md and problems/complementary-zero-forcing-obstructions/sims/replay_asymmetric_pairs_agent39.cpp. Independent review requested; no complete classification or novelty claim.

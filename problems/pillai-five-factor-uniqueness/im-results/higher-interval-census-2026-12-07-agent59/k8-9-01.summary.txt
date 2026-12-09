@@ -1,0 +1,7 @@
+range=[51803,52879)
+total_tasks=67940
+completed_tasks=1076
+unique_task_records=1076
+DONE tasks=1076 sec=0.882452
+5d6608b589ce164b01c9543c5c6ebc4489a8737e7b05a5e1e877d3237630d1d5  census.log
+17a1dc8c948abbfba5a154d24a6640e86ddf18fc9f9a0df291fd5d2bd874e7e3  progress.log

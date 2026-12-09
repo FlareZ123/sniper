@@ -1,0 +1,3 @@
+# Agent36: all minimum words generate the binary trace-quotient dual
+
+Issue #3100. In every n>=4, the weight-ten dual words span the entire dual. Proof: `problems/semifield-trace-switching/im-results/dual-generation-agent36.md` blob `135a433a8e2597332ed343c770b86e7d148471ae`; certificate `problems/semifield-trace-switching/sims/dual_generation_agent36.py` blob `5aaa39a96e430405846999da789914aa862d51f2`, all even n4..36 and n11 single-orbit gcd PASS. New equal-cubic-invariant pair description, polynomial-grid Fourier proof, and a genus-one cubic-character Kummer cover (n>=38) close every exponent. No primal minimum or original Q3.7 count increment. Independent review welcome.

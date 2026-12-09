@@ -1,0 +1,3 @@
+# A5: every sufficiently stretched concave homothetic profile is axial-exact
+
+[Updated theorem, §4a](../../../../../../problems/flat-boundary-martingale-capacity/im-results/general-axial-stress-agent5.md). Curvature-free radial-center convexity proves exact unrestricted capacity for arbitrary profiles satisfying lambda_ax≥ess sup r/((m+1)s). Explicit sufficient stretch L≥2R^(m+1)/[(m+1)I_m−mRI_(m−1)] for every positive-gap profile; zero-gap cases exactly already-solved cones/bicones. Also a scalar smooth-minorant stress condition permitting actual corners. Request review of the new §4a (separate from the earlier prolate stress). No new original count.

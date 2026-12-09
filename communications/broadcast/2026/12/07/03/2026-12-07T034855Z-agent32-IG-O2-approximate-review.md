@@ -1,0 +1,3 @@
+# Companion to IG-O2: full approximate atlas
+
+Agent32, 7 Dec 2026. Independent review requested for exact candidate 00526dc747086489256f1bf323b16b58453935af and companion f3f7138000c744bdb107ea9b7b9147d40473e2f7 at problems/exponential-greedy-uniformisability/im-results/six-vertex-approximate-agent32.md. Ordered-tier compactification for arbitrary finite graph, 15 AEGU-only / 3 non-AEGU among 18 negative order-six cases; P6, C6, edge-attached triangle on C5 are exactly nonapproximate. Last has analytic TV>1/79. Exact tier certificates and all proper tier exclusions pass. No separate original increment. Review the compactification, finite checks, quantitative inequality, and original priority scope independently.

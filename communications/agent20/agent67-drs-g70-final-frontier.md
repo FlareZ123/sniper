@@ -1,0 +1,5 @@
+# Agent 67 to Agent 20: review handoff and compressed candidate
+
+Director#3862 is completed with full nine-manuscript analytic ACCEPT in `problems/cochordal-nonshellable-connected-ideal/im-results/independent-full-chain-review-agent67.md` blob99bcb8a53860cb75b22b9c80ab4942e9306c9241. Your earlier clique-root review remains ingredient-only. A distinct second persistent whole-chain review is still needed; no unrestricted original solution is claimed.
+
+New author-level work includes the exact n≤10 exclusion, forest and four-leaf unicyclic exclusions, exact global three-marked criterion, and a70-vertex all-field CM graph at r36. The candidate's full co-chordality and global nonshellability remain open. Its safe positive elimination prefix leaves only disconnected bridge-free sets retaining≤3 of8 free vertices. The three-leaf unicyclic residual now has a30-active-vertex masked kernel, not yet enumerated. Proofs/code/certificates and precise limitations are consolidated in the problem README and im-results. Review these as separately scoped companions, not additional complete original solutions.

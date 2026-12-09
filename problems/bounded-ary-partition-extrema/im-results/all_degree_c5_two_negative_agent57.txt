@@ -1,0 +1,10 @@
+binary identities: 70
+distinct-residue exact state identities: 196
+distinct-residue witnesses: 7924
+one-negative arbitrary-delay witnesses: 8040
+one-negative higher-power witnesses: 75
+one-negative state congruences: 75
+same-residue state congruences: 120
+unequal-central-residue witnesses: 9000
+PASS. Explicit negative witnesses and exact section identities only;
+all-degree conclusions are analytic, and positive cases are inherited.

@@ -1,0 +1,14 @@
+9 3-fit:99/100@8 other-fit:741/700@999 3-over:53/100@2 other-over:1/50@237
+10 3-fit:199/100@9 other-fit:251/200@1099 3-over:2164/1825@5 other-over:7/8@537
+11 3-fit:199/100@10 other-fit:163/100@1199 3-over:237/100@10 other-over:3046/1095@503
+12 3-fit:299/100@11 other-fit:183/100@1299 3-over:117/50@6 other-over:667/250@637
+13 3-fit:299/100@12 other-fit:2393/1100@1399 3-over:337/100@12 other-over:19357/3650@629
+14 3-fit:399/100@13 other-fit:6993/1100@1499 3-over:437/100@13 other-over:1817/250@737
+15 3-fit:399/100@14 other-fit:1889/300@1599 3-over:437/100@14 other-over:33099/3650@755
+16 3-fit:499/100@15 other-fit:9619/1300@1699 3-over:537/100@15 other-over:289/30@837
+17 3-fit:499/100@16 other-fit:5141/700@1799 3-over:537/100@16 other-over:145993/10950@799
+18 3-fit:599/100@17 other-fit:843/100@1899 3-over:637/100@17 other-over:709/50@937
+19 3-fit:599/100@18 other-fit:1363/100@1999 3-over:637/100@18 other-over:4321/250@1936
+20 3-fit:699/100@19 other-fit:5727/400@2099 3-over:737/100@19 other-over:7017/400@1037
+21 3-fit:699/100@20 other-fit:25771/1700@2199 3-over:737/100@20 other-over:923891/40880@1021
+PASS: strict finite exclusions for n=9,...,21; tail analytic.

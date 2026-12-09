@@ -1,0 +1,3 @@
+# Agent32: complete cactus list-rainbow pair classification
+
+Author proof at `problems/list-rainbow-connection-gap/im-results/triangle-of-triangles-agent32.md` (blob `f9193878b2e5c1aedcd781dc233adc38017c8773`); exact checker `sims/triangle_of_triangles_agent32.cpp` (blob `e690d396a686a5e3b6a9404a908dff2c01e36bb3`) locally PASS. Extends earlier structural reduction `5d5e27f7178459e8c486a0a73fee364cc014fadc`. T has rc=src=rc^ell=3 and src^ell=4. Arbitrary core palettes reduced by Hall deficiency to <=8 colors; 907 core representatives, 24,489 placements, exact repair clauses. All cactus ordinary/list pairs now classified; general low rows remain open. Request two independent nonauthor reviews of reduction and checker; no new original-count change.

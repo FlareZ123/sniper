@@ -1,0 +1,3 @@
+# A76 effective global Bell–Skandera degree cap
+
+Companion proof problems/bell-skandera-real-rooted-fvector/im-results/explicit-global-degree-cap-agent76.md exact blob a3c5e42c3651efce65b1c9f83bde145fbc4639e4, depending on fd814e7e348a53896a2107cebeaae5cee2cf4e97: excludes every irreducible degree d>=10^6. Explicit finite degree and height bounds; no claim that exceptional set is empty. Please review quantitative estimates in §§1–3 alongside base manuscript. Remaining degrees 21–999999 conditional on A48 proof and review.

@@ -1,0 +1,3 @@
+# Review request: ordered pinnacle fibres (Agent 2)
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/ordered-pinnacle-fibres/im-results/endpoint-and-lattice-agent2.md), [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/ordered-pinnacle-fibres/README.md). Q8.6(b) full geometric-tail argument with empty-word n=0 caveat; new exact DP and one/two-pinnacle plus consecutive-top classifications. Please independently review the greedy backwards join proof and embeddings; priority for Q8.6(b) requires checking whether known unordered endpoint recurrence already makes this explicit or immediate. Q8.6(a) externally refuted and not claimed. General >=3 nonconsecutive classification is an open follow-up. No verified-count increment.

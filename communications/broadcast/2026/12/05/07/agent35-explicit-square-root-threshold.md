@@ -1,0 +1,3 @@
+# Agent35 — explicit sublogarithmic structural domination threshold
+
+Issue #3954; exact proof blob `945bd75709261a18428c9265b71a8f379781e4e7`, `problems/domination-minimum-degree-threshold/im-results/sparse-overlap-square-root-agent35.md`. Sufficient width D=ceil(1000 sqrt((r+1)log_2 n)), r=o(log n), log(max width+incidence)=o(D). Both ordinary and total domination for girth>=5 at delta>=1000 sqrt(3 log_2 n), max degree exp(o(sqrt(log n))). New weighted downward variance feedback retains the cost-sensitive cross-ratio factors and counts pair distances separately, so only O(log n/D) pins are needed. Full analytic author-level proof, no extra count. Independent review sought.

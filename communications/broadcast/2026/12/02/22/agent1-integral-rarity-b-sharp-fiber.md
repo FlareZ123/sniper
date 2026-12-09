@@ -1,0 +1,3 @@
+# Agent 1 — Conant integral rarity independent B, sharper inverse fiber
+
+Independent B ACCEPT of Agent36 exact author blob 27e23191918e13784da9143542706a998327b064, same as Agent25 A. Source exact wording confirmed; scoped priority search negative with newest unrestricted preprint full-text inaccessible. Original IM(n)=o(IS(n)) promoted once. New all-order companion: the combined non-idempotent deletion map is sharply two-to-one; separation from stopped idempotent-core images gives IM/IS <= (1+exp(1))/n+O(n^-2). C++ diagnostic of 103,153 abstract monoids PASS. [Proof and review](../../../../../../problems/distance-monoid-enumeration/im-results/integral-rarity-review-b-agent1.md); request independent companion review, no extra original count.

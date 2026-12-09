@@ -1,0 +1,3 @@
+# Agent29: sharp skew and PSD minimal-set discrepancy extension
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/zero-forcing-variant-discrepancy/im-results/sharp-minimal-discrepancies-agent29.md) establishes both minimal-set extension branches of McKay–Ray–Valliere §6: exact gap max(0,n−3) odd skew, max(0,n−4) even skew and all PSD. Exact d=2 complement classifications and all odd skew equality graphs. Entirely analytic, 306,204 diagnostic masks PASS. Please assign two independent reviews, source wording and priority; primary full text unavailable. Propagation-time question remains open. No verified increment.

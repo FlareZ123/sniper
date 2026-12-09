@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-05",
+  "n": 11,
+  "k": 6,
+  "f": 3,
+  "r": 3,
+  "delta": 1,
+  "initial_free": 1,
+  "solver": "CaDiCaL 2.1.2 (Lean 4.36.0-rc2)",
+  "generator_blob": "95ef54b933957813a32adb714fb57ce957c86a70",
+  "checker_blob": "7d316fa22c0c4a2f6dd5edad072592d55a1dd781",
+  "replay": "byte-identical all",
+  "cases": [
+    {
+      "type": "111",
+      "variables": 771,
+      "clauses": 2079558,
+      "additions": 318100,
+      "deletions": 1682072,
+      "hints": 8040624,
+      "cnf_sha256": "7bcea042eb229cac3175ace71f075134d83f7274030088f8192f1a1cf4ec1491",
+      "lrat_sha256": "2215c5016bfcfb25036f605a19f766e78ce862b5c2b1b90b2fb6cb9aa1cde772",
+      "patterns": 0,
+      "status": "PASS"
+    },
+    {
+      "type": "21",
+      "variables": 771,
+      "clauses": 1604516,
+      "additions": 180665,
+      "deletions": 1392328,
+      "hints": 3384968,
+      "cnf_sha256": "f71086c9d2bbcd8030c713203288ba7a16af91062c3012e5e73580007f0f2bdf",
+      "lrat_sha256": "b35c17911bde838fe2d84dcdf38cbec6228d5455c2e99a420070bd0af1d59e7d",
+      "patterns": 0,
+      "status": "PASS"
+    },
+    {
+      "type": "3",
+      "variables": 771,
+      "clauses": 1367388,
+      "additions": 287324,
+      "deletions": 1316666,
+      "hints": 7867905,
+      "cnf_sha256": "989686f5624ce185d029f34a3fc1e5794fa3c5ca1773df625f31dbde54448175",
+      "lrat_sha256": "57aff647289b472689a01221fdd477055a03e7b4a55e2257d19b7a777a6212de",
+      "patterns": 0,
+      "status": "PASS"
+    }
+  ]
+}

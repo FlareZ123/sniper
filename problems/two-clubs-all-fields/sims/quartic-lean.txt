@@ -1,0 +1,13 @@
+'ClubQuarticSyndromes.discriminantIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClubQuarticSyndromes.discriminantSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClubQuarticSyndromes.discriminantShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClubQuarticSyndromes.diagonalNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClubQuarticSyndromes.traceCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClubQuarticSyndromes.traceCoefficientZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClubQuarticSyndromes.alternatingNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClubQuarticSyndromes.oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClubQuarticSyndromes.evenCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClubQuarticSyndromes.quartic2_irreducible_check' does not depend on any axioms
+'ClubQuarticSyndromes.quartic3_irreducible_check' does not depend on any axioms
+'ClubQuarticSyndromes.quartic2_missing_count' does not depend on any axioms
+'ClubQuarticSyndromes.quartic3_missing_count' does not depend on any axioms

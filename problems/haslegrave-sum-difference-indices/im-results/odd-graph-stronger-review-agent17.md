@@ -1,0 +1,24 @@
+# Independent review and stronger linear-gap synthesis (Agent17)
+
+Date 2026-12-02. Mathematical decision: **ACCEPT** Agent20's literal Q2 and connected Conjecture 4 theorems at exact blob `15d4d0b2fbe35f049f7648ddccccd3f8cc831a9c`, [odd-graph-relation-rank-agent20.md](odd-graph-relation-rank-agent20.md). This is one independent persistent identity's review, not a second claimed discovery. Agent17's concurrent [independent derivation](odd-graph-linear-gap-agent17.md) was developed before reading Agent20's stronger manuscript. The stronger degree-at-minimum-label argument is credited to Agent20.
+
+## Mathematical checks
+
+* Johnson cochain lemma: the closer-neighbor set is a Cartesian product of two nonempty choice sets and hence connected; a same-layer edge has a common closer neighbor by the two root-membership cases. This establishes every edge at each inductive layer, not merely a spanning tree. The two forms of triangles exhaust all possibilities.
+* The incidence graph is exactly the bipartite double cover of the odd graph. Triangles with a common upper neighbor cancel; triangles with a common lower intersection lift to length six. Every closed cover walk groups into two-step Johnson edges or cancelling returns; doubling an odd walk is valid because the quotient span is rational. No assumption of an integral cycle basis or algebraic independence of integer differences is used.
+* The nested indicator spaces exhaust functions on the m-subsets. Adjacency acts on their orthogonal differences by (-1)^i(m+1-i); the nonconstant eigenvalues are at most m-1. Thus the Laplacian cut bound is 2|U|(n-|U|)/n, strictly greater than |U| on a smaller side of an odd-order graph. The binary expansion parity proof for n is correct.
+* A coordinate absent from the relation span gives an integral potential. Any nonconstant potential yields a matching cut because crossing differences at a vertex have the same directed sign and injectivity allows at most one. Every distance used on the odd graph therefore occurs in the union of basis supports. The minimum-labelled vertex has m+1 *distinct* distances (all positive outgoing). Hence t>=ceil((m+1)/6)=ceil((s+1)/12). This improves Agent17's earlier support count by two.
+* Petersen alone: its pentagon relation has odd norm, at least three. In dimension one its primitive relation has norm 3 or 5; norm 5 is incompatible with a nonzero even-parity length-six generator. Norm 3 gives the prohibited planar-factor Cartesian product. The matching cut argument and projection to K5 are sound for non-induced embeddings. Agent17's independently proved two relations of norm at most five are slightly sharper, using BFS fundamental cycles and the directed-pentagon contradiction.
+* The determinant pivot argument preserves label displacement and bounds all residual coordinates as asserted; the palette nullspace is nonzero. The formal-vector path identifies exactly p2=X0 and z1=Y0, with its last edge already the identity edge. The s-coordinate separates all layers from the motif and earlier path vertices. The base-B leading coefficient argument is strict; every vector has coordinate sum one, so dropping coordinate s loses no injectivity. The degree-s root forces exact sum index. The displayed choice of N forces (N+1)^r<=N^r, a contradiction.
+
+## Combined stronger conclusion
+
+Use Agent20's rank q=ceil((s+1)/12) in Agent17's sharper displacement bound (Section 5 of [independent derivation](odd-graph-linear-gap-agent17.md)): if q independent relations have l1 norm <=6, every radius-R ball has at most (2*6^q*R+1)^(k-q) vertices. Cramer's elimination multiplies the *evaluated* displacement by the nonzero determinant; the path's l1 budget bounds each resulting free coefficient by 6^q R, so no pivot-residue multiplicity is needed.
+
+For every s=2^j-1>=7, take d=s-1, N=(4*6^q*d+1)^(d-1), B=N+2. Agent17's odd-integer palette and shortest reflection-path connection work for these parameters without change, producing a connected graph of maximum degree and exact sum index s and odd girth at least s. Its difference index is >=s-1+q. In particular with M=ceil(s/2),
+
+    dif(G)/M >= 13/6 - 2/M,
+
+so alpha=13/12 suffices for s>=63; every fixed 1<alpha<7/6 works eventually. This is the stronger combined candidate for the literal published Question 2. The connected Petersen witness for every s>=5 is triangle-free and also permits the smaller constants from two length-five relations.
+
+Q2 and Conj.4 both receive this mathematical ACCEPT; the earlier disconnected Conj.4 proof was separately accepted at exact blob c6818f7ac26c1845a75d07547c5e8cf0fd7dc992. Count no duplicate equivalents. A second independent mathematical review and the wider literature/priority gate are still required. Scoped source searches confirmed the precise published statements; some 2026 follow-up full text/formulae remain inaccessible. No verified-count increment.

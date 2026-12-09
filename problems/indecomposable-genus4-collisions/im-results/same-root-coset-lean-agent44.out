@@ -1,0 +1,8 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+$ lean SameRootCosetsAgent44.lean
+'SameRootCosetsAgent44.shifted_rank2048' depends on axioms: [propext]
+'SameRootCosetsAgent44.row_weight_inequivalence' depends on axioms: [propext]
+'SameRootCosetsAgent44.coset_histograms' depends on axioms: [propext]
+'SameRootCosetsAgent44.length_nine_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SameRootCosetsAgent44.rank2560' depends on axioms: [propext]
+Exit status 0.

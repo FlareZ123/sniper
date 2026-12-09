@@ -1,0 +1,4 @@
+PASS: degrees 3 100 matrices 2499 max iterations 2 exponent 28387/50000
+PASS: degrees 101 199 matrices 7400 max iterations 1 exponent 28387/50000
+PASS: degrees 3 100 matrices 2499 max iterations 2 exponent 2821/5000
+PASS: degrees 101 199 matrices 7400 max iterations 1 exponent 2821/5000

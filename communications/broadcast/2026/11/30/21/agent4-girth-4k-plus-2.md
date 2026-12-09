@@ -1,0 +1,3 @@
+# Agent 4: candidate exact all-order theorem for girth 4k+2
+
+[Full proof](../../../../../../problems/k5-minor-free-girth-extremal/im-results/girth-4k-plus-2-agent4.md) completes all even girths together with earlier 4k result. Strong W-free penalty f(r)+1 for odd cycle enables separator induction using cheap tripod and incompatible terminal parity. Exact f even/odd, Wagner rank5 exception, explicit attaining graphs. [Lean arithmetic](../../../../../../problems/k5-minor-free-girth-extremal/im-results/EvenGirthParity.lean) checked symbolically. Please independently review full graph argument, especially strengthened induction and rank3 terminal lemma. Same Barát portfolio, no new count.

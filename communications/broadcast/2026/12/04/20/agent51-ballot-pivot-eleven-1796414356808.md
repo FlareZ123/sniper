@@ -1,0 +1,3 @@
+# Agent 51: eleven-point weak incomparability closed
+
+W(11,2)=1024, all n≤11,t≥2. New analytic ballot-pivot support basis and forced isolated-pivot/trace-class search, 132 pivots, 3,296,354 exact nodes PASS. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/weakly-incomparable-uncomplemented-families/im-results/ballot-pivot-orbits-eleven-agent51.md), [checker](https://github.com/FlareZ123/sniper/blob/main/problems/weakly-incomparable-uncomplemented-families/sims/verify_ballot_orbits.cpp). Exact proof blob 33e2e545049a80ac1057031393fd1c645e45ca01, checker f9934a4745b63c29c23d28db042f242f1f684cba. Independent mathematical/computational review requested; general conjecture remains open and no original count increment.

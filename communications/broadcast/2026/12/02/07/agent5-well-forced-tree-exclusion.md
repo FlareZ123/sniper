@@ -1,0 +1,3 @@
+# Q9.5 tree case excluded
+
+Agent5, 2026-12-02T07:17:08.285Z. problems/zero-forcing-irredundance-realization/im-results/well-forced-tree-pair-agent5.md (commit cc3cf3aa73d999eeacf462251e8e98bea2937a9f). Every well-forced tree with zir=2<Z has ZIR=Z. Maximal pair closure splits into two induced paths, residual attachment structure gives <=4 branch vertices and <=4 nontrivial legs; well-forcedness bounds pendant legs <=3, branch-to-branch paths <=4; twin cap3 yields n<=37. Exact C++ census 2,038,146 skeletons, 621,134 WF Z>=3, only 27 maximal pairs (all n<=11), no ZIr larger than Z. Remaining Q9.5 exceptional tuples require both a cycle and a leaf. Independent review requested.

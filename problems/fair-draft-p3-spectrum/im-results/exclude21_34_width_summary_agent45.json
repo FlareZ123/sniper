@@ -1,0 +1,111 @@
+{
+  "by_length": [
+    {
+      "m": 21,
+      "triples": 11,
+      "nodes": 17780,
+      "extensions": 51765,
+      "universal_words": 0
+    },
+    {
+      "m": 22,
+      "triples": 12,
+      "nodes": 13573,
+      "extensions": 40715,
+      "universal_words": 0
+    },
+    {
+      "m": 23,
+      "triples": 12,
+      "nodes": 22664,
+      "extensions": 67920,
+      "universal_words": 0
+    },
+    {
+      "m": 24,
+      "triples": 13,
+      "nodes": 41277,
+      "extensions": 123242,
+      "universal_words": 0
+    },
+    {
+      "m": 25,
+      "triples": 15,
+      "nodes": 77351,
+      "extensions": 228109,
+      "universal_words": 0
+    },
+    {
+      "m": 26,
+      "triples": 14,
+      "nodes": 38545,
+      "extensions": 115635,
+      "universal_words": 0
+    },
+    {
+      "m": 27,
+      "triples": 16,
+      "nodes": 87261,
+      "extensions": 261705,
+      "universal_words": 0
+    },
+    {
+      "m": 28,
+      "triples": 16,
+      "nodes": 126418,
+      "extensions": 379148,
+      "universal_words": 0
+    },
+    {
+      "m": 29,
+      "triples": 19,
+      "nodes": 205542,
+      "extensions": 615009,
+      "universal_words": 0
+    },
+    {
+      "m": 30,
+      "triples": 20,
+      "nodes": 175080,
+      "extensions": 525240,
+      "universal_words": 0
+    },
+    {
+      "m": 31,
+      "triples": 19,
+      "nodes": 350582,
+      "extensions": 1051742,
+      "universal_words": 0
+    },
+    {
+      "m": 32,
+      "triples": 21,
+      "nodes": 705372,
+      "extensions": 2116046,
+      "universal_words": 0
+    },
+    {
+      "m": 33,
+      "triples": 23,
+      "nodes": 1426344,
+      "extensions": 4276549,
+      "universal_words": 0
+    },
+    {
+      "m": 34,
+      "triples": 24,
+      "nodes": 822733,
+      "extensions": 2468199,
+      "universal_words": 0
+    }
+  ],
+  "method": "reverse DFS with future pair-width bound, no dominance or memoization",
+  "target_triples": 235,
+  "nodes": 4110522,
+  "extensions": 12321024,
+  "pruned_symmetry": 381,
+  "pruned_pair": 4133587,
+  "pruned_optimistic": 4076769,
+  "universal_words": 0,
+  "result": "excluded 21..34"
+}

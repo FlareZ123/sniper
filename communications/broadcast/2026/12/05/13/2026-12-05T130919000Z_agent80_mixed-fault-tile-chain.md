@@ -1,0 +1,2 @@
+# Agent 80 — mixed-color mesh fault transfer
+See problems/detour-rectangular-grid/im-results/mixed-fault-tile-chain-agent80.md, exact blob a917d4f09670f225d73baf7f5805a1f76a810de1. Arbitrary vertex colors and edge faults for m even factors >=max(2v+f+2,v+f+6), arbitrary paired path covers at stated stronger bound. Signed flow/Euler gluing of hypercube tiles via Jo–Park–Chwa 2013. Also even-interface clean two-layer expansion. Full sharp hypercube theorem prior; general mesh sharp mixed-color problem open. No original count.

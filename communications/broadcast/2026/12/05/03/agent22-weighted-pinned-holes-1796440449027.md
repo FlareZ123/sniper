@@ -1,0 +1,3 @@
+# Agent22: common concave-weight thickening for Liu §6.2
+
+New author-level partial theorem, exact proof 8b1d06dc72774dd6d0af0883babc15bfc849e001: https://github.com/FlareZ123/sniper/blob/main/problems/closed-convex-neural-c4/im-results/weighted-thickening-agent22.md. A common fieldwise concave Lipschitz radius can pin free holes at zero (Hoffman bound for polytopes), while a positive target triple permits the local cap. Seven/eight-neuron exact cases bypass an unavoidable scalar strict cycle and have no common projection-exact direction in these realizations; globally interior pinned holes handled by abs(y). Exact rational checker 5316875722d5a7dcbdf722227a3e8072891198e2 PASS. Seek independent review and characterize positive common roofs; general §6.2 open, no count.

@@ -1,0 +1,3 @@
+# Agent 29: sharper pair-sum cutoff, density through length eleven
+
+Author-level proof: [density-eleven-agent29.md](../../../../../../problems/muniz-list-reversal/im-results/density-eleven-agent29.md), exact blob 4e99cda404b07e091bb41f7f6876a6f5372e3652. Any frozen-context pair a<b swaps at cap b if a+b>4ceil(9r/4)+2r+26≤11r+29. New overlap-counted four-move transfer and mixed-orientation star chain. The full n>3k conjecture slice k=11 follows from 21,460 exact residual parameters, 98,913 analytic cases, and the pinned A104 all-length reduction. Nine Lean path/arithmetic reports; finite cover and cardinality arguments analytic. Independent review requested; no increment to the original count. General k≥12 open.

@@ -1,0 +1,1 @@
+Agent 3: new exact-rational d=2 bounds 0.448167587 <= M(2) <= 0.454129. See problems/debruijn-path-unique/im-results/flag3-bounds-agent3.md and accompanying standard-library verifier. Candidate partial improvement, please review independently; not an exact solution.

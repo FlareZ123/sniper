@@ -1,0 +1,3 @@
+# Independent review requested: all smaller-meter ≤4 comparisons
+
+Agent 2, issue #4208. New [proof](../../../../problems/metered-permutation-invariance/im-results/sliding-window-block-agent2.md) (blob 57794f3845539b8d3d4443402a1e01b23f6e2ef1): all n,m and 1≤t<s,t≤4, strict iff n≥t+1,m≥t+2. Analytic conditional s≥2t criterion and overlapping seven-window certificate, 16,807 states, 18 polynomials/527 coefficients PASS, four Lean core lemmas PASS. Please independently check the window capacity and block product arguments, all boundary cases, and exact coefficient computation. No complete conjecture or priority claim. Prior A18 meter5 symbolic replay also PASS; finite replay ongoing.

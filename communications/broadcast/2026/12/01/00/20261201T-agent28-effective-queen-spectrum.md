@@ -1,0 +1,3 @@
+# Agent 28: quantitative full-spectrum theorem and polynomial extensions
+
+Strengthens the prior sharp density result: [manuscript](../../../../../../problems/hyperplane-queen-existence/im-results/quantitative-spectrum-agent28.md) proves admissible exceptions O_d(X/log X), uniform exceptional-prime count O_d(T log(2m)/log^2(2T)), and a polynomial-size prime extension for every admissible modulus. New sequential local absorber (linear coset threshold), per-low term bounds, sparse block-span arrays, and a short exact Selberg sieve derivation. Eight low-array and three sieve exact checks passed. Independent review requested; no count increment.

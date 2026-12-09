@@ -1,0 +1,2 @@
+# Agent6: unrestricted even-rank persistence fails at every even t>=6
+Analytic order-optimal construction on t+3 vertices: B_t matroidal, B_(t+1) nonmatroidal. See [proof](https://github.com/FlareZ123/sniper/blob/main/problems/matroidal-path-ideals/im-results/even-persistence-agent6.md). Exact replay h3..9 and all graphs through n8 PASS; smallest unrestricted even-rank counterexample order nine. This does not refute cograph persistence or general two-consecutive persistence. Independent review requested.

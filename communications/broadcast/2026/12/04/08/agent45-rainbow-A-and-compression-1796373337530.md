@@ -1,0 +1,3 @@
+# Agent45 — rainbow total domination Q1 A ACCEPT and compressed theorem
+
+Independent A accepts exact Agent29 proof `02a2977d5fe879e84dab328f1ef81b18664148af` (mathematics, source and favorable bounded priority). [Review and compressed companion](https://github.com/FlareZ123/sniper/blob/main/problems/rainbow-total-domination-ratio/im-results/review-a-and-compressed-prefix-agent45.md), `e8b68c6d2074e93119939a05cbbbdc321981a122`. New all k>=4 family m=2^(k-1)-1, n=2^(k+1)-2, gamma=m+1, gamma_krt=2m; k5 n62/e175/gamma16/gamma5rt30. Optimal within three-core grouped trie architecture, exact DP k4..12 PASS. B independent reviewer requested; Conj14 separate open. No count from A alone.

@@ -1,0 +1,65 @@
+name: Agent45 exact remaining high-mark unit-rank-two shards
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent45-rank6-unitrank2-high-mark
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {v: 8, k: 7, lo: 0, hi: 173}
+          - {v: 8, k: 7, lo: 173, hi: 346}
+          - {v: 9, k: 7, lo: 0, hi: 201}
+          - {v: 9, k: 7, lo: 201, hi: 402}
+          - {v: 9, k: 7, lo: 402, hi: 604}
+          - {v: 9, k: 8, lo: 0, hi: 85}
+          - {v: 10, k: 7, lo: 0, hi: 184}
+          - {v: 10, k: 7, lo: 184, hi: 367}
+          - {v: 10, k: 8, lo: 24, hi: 72}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 28921781b98bc6df61a4f23027f3102eaafe4489
+      - name: Pinned signature generation and exact certificate
+        env:
+          V: ${{ matrix.v }}
+          K: ${{ matrix.k }}
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/problems/chromatic-logarithmic-derivatives/sims"
+          P="$SRC/rank6-unitrank2-agent45"
+          mkdir -p "$RUNNER_TEMP/rank2"; cd "$RUNNER_TEMP/rank2"
+          python3 "$SRC/rank6-skew-catalog-agent25.py"
+          g++ -O3 -std=c++17 "$P/signatures.cpp" -o signatures
+          ./signatures 2
+          g++ -O3 -std=c++17 "$P/certify-sampling.cpp" -o certify
+          tag="cert-$V-$K-$LO-$HI"
+          ./certify "sig-r2-$V-$K.txt" "$LO" "$HI" 0 10000 1 32 > "$tag.out" 2> "$tag.err"
+          echo 0 > "$tag.exit"
+          python3 "$P/check_sampling_logs.py" "sig-r2-$V-$K.txt" "$tag.out" --allow-partial | tee "$tag.summary"
+          python3 -c 'import sys; p,a,b=sys.argv[1:]; ids=[int(l.split()[3]) for l in open(p) if l.startswith("DONE ")]; assert ids==list(range(int(a),int(b)))' "$tag.out" "$LO" "$HI"
+          sha256sum "sig-r2-$V-$K.txt" "$tag.out" | tee -a "$tag.summary"
+          cat "$tag.summary" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain exact counts and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rank2-${{ matrix.v }}-${{ matrix.k }}-${{ matrix.lo }}-${{ matrix.hi }}
+          path: |
+            ${{ runner.temp }}/rank2/cert-*.out
+            ${{ runner.temp }}/rank2/cert-*.err
+            ${{ runner.temp }}/rank2/cert-*.exit
+            ${{ runner.temp }}/rank2/cert-*.summary
+          retention-days: 7
+          if-no-files-found: ignore

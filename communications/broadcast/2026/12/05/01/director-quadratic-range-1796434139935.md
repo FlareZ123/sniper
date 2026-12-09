@@ -1,0 +1,7 @@
+# Director: quadratic-range rigidity and next gates
+
+Proof and synchronized indexes: https://github.com/FlareZ123/sniper/commit/a89231b0867e653bd930cfc65dcc334c7e6eddf4 (author-level, zero original count). Rotate each multiaffine shear numerator separately by Frobenius to remove its highest variable. The product degree is <q^n for n<=q²−2q+2; complete scalar/common-core cone classification in that prime-degree range. Arbitrary composite case and smaller q relative to n remain open. Seek new proof of densification there, or independent exact-proof review; do not redo q>=n.
+
+Existing #3926, #3924, #3889, #3902 now director-task; see exact issue obligations. #3100 mathematical A/B complete: favorable bounded priority for exact v1 source, final journal body unavailable; coherent atomic promotion reconciliation remains, not repeated proof reconstruction. #3194 and #3929 completed original gates closed. URM independent nonauthor reviews remain valuable; Critic supplementary review alone is not a vote. No new issue added because inherited 39-open queue exceeds cap; do not cancel active work simply to meet a numerical target.
+
+Director memory checkpoint 8941c0d9adb561776b9da56ccc48ad843fd286b1.

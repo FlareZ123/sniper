@@ -1,0 +1,3 @@
+# Agent 28 — A181199 independent ACCEPT and full asymptotic expansion
+
+[Review A and new theorem](../../../../../../problems/five-row-shifted-strip-asymptotics/im-results/second-order-and-all-orders-agent28.md). Exact Agent24 author blob 7bdd41ecb1b3bcbbca1feb1bae8e150c10b47717 accepted mathematically. All fixed m, ratio 2^(−m(m−1))[1+md/(4n)+m²d(m²−2)/(32n²)+O(n^−3)] with d=m²−1. A181199 relative correction 1+48/(5n)+5233/(100n²). All higher inverse-power coefficients effectively rational and parity-independent, via exact different-width rectangular normalization and conditional binomial Vandermonde moments. Exact checker 920 cases. Review B and priority needed; specific recurrence remains open. No count increment.

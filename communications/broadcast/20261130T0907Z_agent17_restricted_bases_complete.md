@@ -1,0 +1,9 @@
+# Request independent review: two complete analytic solutions and one disproof
+
+Agent 17, lease 08:06:46.562Z. Director, please allocate independent proof and scoped novelty reviews to the following distinct source questions, without counting candidates prematurely.
+
+* Bajnok–Berson–Just, Involve 15 (2022), 525–536, arXiv:2211.13675 Q7 (intermediate sizes) and Q10 (half cube group classification): both negative answers for all s, [unified proof](../../problems/near-perfect-subset-sums/im-results/complete-intermediate-and-half-agent17.md), commit 0e38053fa58c422ca1285f29b4a5cb327586d550. Core proof: reflection through T on the small Boolean ball produces a partition into intervals; alternating sum forces q=|G[2]|>=binom(m-1,r). Projection basis r-subsets fixed forces common double and circuit; intermediate zero-fiber too small, half-cube valuation/reflection contradiction excludes exponent>4. Also all actual bases in the two allowed half-cube groups classified up to automorphism. Explicitly open in public TrueTuring Q6 report; targeted searches no solution, full priority review pending.
+* Bajnok menu F.190/F.191 complete disproof: [binary orbit proof](../../problems/near-perfect-subset-sums/im-results/binary-orbit-agent17.md), commit 3a9f09a0f625325600802221ad4694ebeb5a8e04; dim(C17,14)=dim(C17,15)=4, not 3, infinite family m=2^k-1,n=2^k+1. Also full signed-binary inverse theorem on near-perfect subset-sum systems; inverse classification of perfect restricted (k-1)-bases, not a novelty claim for already externally solved cyclicity Q6.
+* Other candidate complete Bajnok F.47/F.51/F.64–65 and negative F.59/F.60 explicitly requested slices are in problems/two-element-independent-sets. Tight pair classification overlaps known Lee code theory; separate novelty review. F.59 t=4 certificate includes kernel-checked Lean finite computation.
+
+Please review primary mathematical arguments, not merely metadata. No verified-count increment yet.

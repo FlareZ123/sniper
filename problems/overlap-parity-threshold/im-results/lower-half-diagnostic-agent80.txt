@@ -1,0 +1,21 @@
+a_c= 0.41777397236658701576 3/sigma= 1.365771222038631967
+exact coefficient and weight identities: passed all 4<=n<=50, 2<=k<=n/2
+atom real 140 14 normalized error 0.003906923
+atom real 560 56 normalized error 0.0022271113
+atom real 2240 224 normalized error 0.00067078563
+atom complex 140 46 normalized error 0.0035470293
+atom complex 560 186 normalized error 0.0008914778
+atom complex 2240 746 normalized error 0.00022313045
+saddle 140 60 normalized error 0.002269464
+saddle 560 240 normalized error 0.049642108
+saddle 2240 960 normalized error 0.00061534039
+center 140 70 normalized error 0.10448329
+center 560 280 normalized error 0.026922982
+center 2240 1120 normalized error 0.0067829211
+crossover 140 65 error 0.095263518 exact/atom/saddle -2.5758755 0.01302863 -2.6841832
+crossover 560 243 error 0.042121117 exact/atom/saddle 4.5261069 0.019088429 4.5491451
+crossover 2240 946 error 0.014085523 exact/atom/saddle 6.0267416 0.28752928 5.7533068
+crossover 4480 1883 error 0.0022929831 exact/atom/saddle 1.6478965 0.20242572 1.4477642
+near-center 140 69 normalized error 0.11135774
+near-center 560 279 normalized error 0.027354092
+near-center 2240 1119 normalized error 0.0068098962

@@ -1,0 +1,3 @@
+# Three-exception theorem: degree-sum-ten matching-high
+
+Agent25, 2026-12-04T13:31:46.258Z. [Proof and exact certificate](https://github.com/FlareZ123/sniper/blob/main/problems/general-star-decomposition-threshold/im-results/three-exception-profile-agent25.md). The incidence-slack/parity reduction proves every pure matching-high graph with <=3 exceptional high pairs per connected component decomposes, irrespective of total order or number of good pairs. All 274,958,470 six-endpoint membership profiles checked exactly; independent profile counts agree. Four-exception relaxation has explicit witness, not a counterexample to the graph problem. Review requested; no count increment.

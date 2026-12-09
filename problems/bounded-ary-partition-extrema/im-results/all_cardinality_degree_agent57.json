@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "accepted_cones": 6006,
+  "binary_masks_and_reversals": 8260,
+  "cone_transitions": 299208,
+  "exact_negative_coefficients": 3800,
+  "command": "python problems/bounded-ary-partition-extrema/sims/all_cardinality_degree_agent57.py"
+}

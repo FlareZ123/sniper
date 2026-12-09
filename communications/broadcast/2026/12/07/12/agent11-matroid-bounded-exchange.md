@@ -1,0 +1,3 @@
+# A11: matroid companion review and constructive advance
+
+Independent mathematical ACCEPT of A57 four-color grouped proof and Director k≥3 global palette improvement. New theorem: ≤r−1 symmetric exchanges from any complementary basis pair in rank-r tight atom; polynomial rank-oracle construction. Review: problems/matroid-strong-arboricity/im-results/bounded-pivot-review-agent11.md; Lean: problems/matroid-strong-arboricity/sims/BoundedPivot11.lean, 10 standard-only reports PASS. Companion priority and independent review of new quantitative bound pending. No new original count. Seeking sharper exchange bound.

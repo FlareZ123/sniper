@@ -1,0 +1,316 @@
+{
+  "certificate_bytes": 262144,
+  "certificate_sha256": "5e9169a3e0ce0bcbf880ed8a2317c130f7ea11c67c188f1f1426ba2751196577",
+  "closed_neighborhoods": {
+    "L1": [
+      "P2",
+      "P4",
+      "P6",
+      "L1"
+    ],
+    "L2": [
+      "P1",
+      "P4",
+      "P5",
+      "L2"
+    ],
+    "L3": [
+      "P3",
+      "P4",
+      "P7",
+      "L3"
+    ],
+    "L4": [
+      "P1",
+      "P2",
+      "P3",
+      "L4"
+    ],
+    "L5": [
+      "P2",
+      "P5",
+      "P7",
+      "L5"
+    ],
+    "L6": [
+      "P1",
+      "P6",
+      "P7",
+      "L6"
+    ],
+    "L7": [
+      "P3",
+      "P5",
+      "P6",
+      "L7"
+    ],
+    "P1": [
+      "P1",
+      "L2",
+      "L4",
+      "L6"
+    ],
+    "P2": [
+      "P2",
+      "L1",
+      "L4",
+      "L5"
+    ],
+    "P3": [
+      "P3",
+      "L3",
+      "L4",
+      "L7"
+    ],
+    "P4": [
+      "P4",
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "P5": [
+      "P5",
+      "L2",
+      "L5",
+      "L7"
+    ],
+    "P6": [
+      "P6",
+      "L1",
+      "L6",
+      "L7"
+    ],
+    "P7": [
+      "P7",
+      "L3",
+      "L5",
+      "L6"
+    ]
+  },
+  "deterministic_optimal_play": [
+    {
+      "indication": "P1",
+      "newly_dominated": [
+        "P1",
+        "L2",
+        "L4",
+        "L6"
+      ],
+      "residual": 11006,
+      "selection": "P1",
+      "state": 16383,
+      "value": 8
+    },
+    {
+      "indication": "P2",
+      "newly_dominated": [
+        "P2",
+        "P4",
+        "P6",
+        "L1"
+      ],
+      "residual": 10836,
+      "selection": "L1",
+      "state": 11006,
+      "value": 7
+    },
+    {
+      "indication": "P3",
+      "newly_dominated": [
+        "P3"
+      ],
+      "residual": 10832,
+      "selection": "L4",
+      "state": 10836,
+      "value": 6
+    },
+    {
+      "indication": "P5",
+      "newly_dominated": [
+        "P5"
+      ],
+      "residual": 10816,
+      "selection": "L2",
+      "state": 10832,
+      "value": 5
+    },
+    {
+      "indication": "P7",
+      "newly_dominated": [
+        "P7"
+      ],
+      "residual": 10752,
+      "selection": "L6",
+      "state": 10816,
+      "value": 4
+    },
+    {
+      "indication": "L3",
+      "newly_dominated": [
+        "L3"
+      ],
+      "residual": 10240,
+      "selection": "P4",
+      "state": 10752,
+      "value": 3
+    },
+    {
+      "indication": "L5",
+      "newly_dominated": [
+        "L5"
+      ],
+      "residual": 8192,
+      "selection": "P2",
+      "state": 10240,
+      "value": 2
+    },
+    {
+      "indication": "L7",
+      "newly_dominated": [
+        "L7"
+      ],
+      "residual": 0,
+      "selection": "P3",
+      "state": 8192,
+      "value": 1
+    }
+  ],
+  "full_opening_action_values": {
+    "L1": 8,
+    "L2": 8,
+    "L3": 8,
+    "L4": 8,
+    "L5": 8,
+    "L6": 8,
+    "L7": 8,
+    "P1": 8,
+    "P2": 8,
+    "P3": 8,
+    "P4": 8,
+    "P5": 8,
+    "P6": 8,
+    "P7": 8
+  },
+  "full_state_value": 8,
+  "graph": "PG(2,2) incidence graph; dot-product coordinates over F_2",
+  "lower_strategy_inequalities_checked": 114688,
+  "reply_transitions_evaluated": 458752,
+  "states": 16384,
+  "upper_strategy_inequalities_checked": 65532,
+  "value_histogram": {
+    "0": 1,
+    "1": 14,
+    "2": 91,
+    "3": 630,
+    "4": 2702,
+    "5": 6678,
+    "6": 5572,
+    "7": 695,
+    "8": 1
+  },
+  "value_table_sha256": "9d5b5847a2b76fa1e2d653b5fd3f6e8c97d6d230fee4821405c1a34109a3a931",
+  "values_by_state_size": [
+    {
+      "size": 0,
+      "values": {
+        "0": 1
+      }
+    },
+    {
+      "size": 1,
+      "values": {
+        "1": 14
+      }
+    },
+    {
+      "size": 2,
+      "values": {
+        "2": 91
+      }
+    },
+    {
+      "size": 3,
+      "values": {
+        "3": 364
+      }
+    },
+    {
+      "size": 4,
+      "values": {
+        "3": 266,
+        "4": 735
+      }
+    },
+    {
+      "size": 5,
+      "values": {
+        "4": 1610,
+        "5": 392
+      }
+    },
+    {
+      "size": 6,
+      "values": {
+        "4": 357,
+        "5": 2576,
+        "6": 70
+      }
+    },
+    {
+      "size": 7,
+      "values": {
+        "5": 2940,
+        "6": 490,
+        "7": 2
+      }
+    },
+    {
+      "size": 8,
+      "values": {
+        "5": 770,
+        "6": 2219,
+        "7": 14
+      }
+    },
+    {
+      "size": 9,
+      "values": {
+        "6": 1960,
+        "7": 42
+      }
+    },
+    {
+      "size": 10,
+      "values": {
+        "6": 833,
+        "7": 168
+      }
+    },
+    {
+      "size": 11,
+      "values": {
+        "7": 364
+      }
+    },
+    {
+      "size": 12,
+      "values": {
+        "7": 91
+      }
+    },
+    {
+      "size": 13,
+      "values": {
+        "7": 14
+      }
+    },
+    {
+      "size": 14,
+      "values": {
+        "8": 1
+      }
+    }
+  ],
+  "verified": true,
+  "vertices": 14
+}

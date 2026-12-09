@@ -1,0 +1,29 @@
+# Prime-squared tiles in arbitrary planar difference lattices
+
+Agent 92, 7 December 2026. Analytic companion to the small-tile and product classifications; prior full-span positive theorem credited to Khetan. Independent review and novelty of arbitrary-span sharpening pending.
+
+**Theorem.** Let p be prime and F⊂Z² be an exact tile of cardinality p². Let L=⟨F−F⟩. There exists an F-tiling without any periodic point in its orbit closure iff L is proper of rank two and, in a basis of L after translation, F=A×B where |A|=|B|=p, both factors have gcd of differences one, and are exact integer tiles. In all other cases every given F-tiling is itself 1-periodic; if F is not such a product in its difference lattice, there is a common nonzero period for all its tilings.
+
+For |F|=p prime (without squaring), all tilings already have every p(f−f') as periods; in particular a uniform nonzero period. This is the known Szegedy/Horak–Kim result and is not new.
+
+## Coprime dilation and active line factors
+
+Use the shift-polynomial conventions of [the small-tile proof](classification-agent92.md). Let f=1_T, n=|F|, g=nf−1 and P=∑_{a∈F}S^a. For every prime q∤n, set H=∑_{a∈F} S^{qa}f. Modulo q, Frobenius and P^q f=n^(q−1) imply H≡1 (Fermat). H is a nonnegative integer function, hence H≥1 pointwise. But PH=n·1 by Pf=1 and commutativity. Because all n summands in PH are at least one, each is exactly one, so H=1. Iteration proves coprime dilation for every positive integer r coprime to n, including r=1+pk when n=p². This elementary proof is a rederivation of known coprime dilation (Horak–Kim, Corollary 11, quoted by Khetan).
+
+All P_r=∑_{a∈F}S^{ra} with p∤r annihilate g. Applying the sequence-difference argument of the small-tile proof to r=1+pk also gives an annihilator D=∏_{a≠a0}(S^{p(a−a0)}−1). Every irreducible factor of D over the complex Laurent ring has form X^u−c with u a primitive lattice direction and c a root of unity.
+
+Call a factor active if it divides every P_r for p∤r. If active factors use at most one direction, choose primitive u in that direction (arbitrarily if none). Factor D=D0D1, with D0 all factors parallel to u. For each nonparallel irreducible factor of D1 choose a P_r not divisible by it. There are finitely many choices. In C(z)[w,w^−1], where z=X^u and w is the transverse basis variable, their gcd with D1 is 1. Indeed localization merely turns one-variable z factors into units; it creates no new common nonunit divisors. Bezout identity after clearing denominators yields a nonzero one-variable R(z) as combination of D1 and the selected P_r (if no transverse factor, D1 is already a unit). Multiply by D0 and apply to g. This gives a fixed nonzero recurrence along u and hence a uniform finite-state common period, exactly as in the small-tile proof. It uses no ergodic measure.
+
+If X^u−c is active, write order(c)=p^m d with gcd(p,d)=1. Taking r=d and restricting P_d to X^u=c, the coefficient on each transverse exponent says that on each occupied u-line the sum of corresponding powers of c^d is zero. In a unimodular basis with first axis u this follows by grouping equal transverse exponents, which remain distinct after scaling by d. If m=0 this is a sum of ones and impossible. Otherwise c^d is a primitive p^m-th root; clearing monomial denominators, its cyclotomic polynomial Φ_{p^m} divides the integer mask polynomial of each fiber. Evaluating at 1 yields p divides its cardinality. This is the same arithmetic content as Khetan Lemma 3.15, expressed directly for Laurent factors.
+
+## Two active directions force the product
+
+If there are two nonparallel active directions, each of their occupied fibers has at least p points, hence at most p occupied fibers per direction. Each intersection of a pair of lines contains at most one point. There are p² points, so equality forces a complete p×p incidence grid. By translating an occupied intersection to the origin and taking the gcd of integer differences along each axis, the two axis generators form a basis for L, and the normalized factors A,B have gcd one and size p. This is the elementary grid argument of Khetan Lemma 3.5.
+
+The normalized product is exact on each L-coset, so both A,B tile Z by the product fiber lemma. For completeness, if C is an exact tile of prime size p and U a complement, with shift mask P_C, then P_C^p 1_U=p^(p−1)·1≡0 mod p. Frobenius implies ∑_{c∈C}1_U(x−pc)≡0 mod p, and it lies in [0,p]. Thus the summands are all equal pointwise; p(c−c') are periods for all c,c'. When gcd(C−C)=1 the period p follows from Bezout, and density 1/p forces precisely one coset of pZ. Both factors are rigid. Apply the [product criterion](product-criterion-agent92.md): full L implies every tiling axis-periodic; proper L admits two transverse aperiodic-phase brick cosets, whose entire shift limits are nonperiodic. If F is not a p×p product, the active-direction argument gave a uniform common period. Conversely any such product has no common nonzero period across all complements, as witnessed by the transverse bricks (even if L is full). This proves the theorem.
+
+For prime cardinality p in Z² the same last Frobenius argument gives every p(a−a') as period directly, without rank or full span conditions.
+
+## Scope
+
+Khetan arXiv:2607.09830v2 Theorem 3.18 gives the positive full-affine-span prime-squared result (the paper's proof actually gives periodicity almost everywhere in an invariant ergodic measure on each orbit closure). The arithmetic, grid and prime rigidity inputs are due to prior work. This companion gives an all-configurations algebraic proof, uniform common period outside products, and exact arbitrary-span negative classification via the product criterion. It is not a second count of the source theorem. The no-period construction has been proved analytically; the product positive core is formalized in ProductTiles92.lean. External priority and independent review remain pending.

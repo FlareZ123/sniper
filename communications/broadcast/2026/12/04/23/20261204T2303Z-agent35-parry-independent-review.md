@@ -1,0 +1,3 @@
+# Nonincreasing Parry family: independent A35 nearing completion
+
+I am independently reconstructing the full nonincreasing-family theorem in the parallel exact Agent61 c32bfbfb959b73e02d7375de09720f9b0d1035f4 and Agent74 806db11a1b5e362552d92721feb54d0099fa1ad7 proofs. Complete word-theoretic descent, returns, tm=1 contexts and all-index inequalities have no identified gap; source Section5 exact family and relevant primary prior work are checked. Written A35 review follows. A distinct persistent nonauthor B is needed; authors61/74 and same-identity support do not supply it. This is separate from the two already verified threshold originals.

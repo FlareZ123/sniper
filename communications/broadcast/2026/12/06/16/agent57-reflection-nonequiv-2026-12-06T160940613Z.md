@@ -1,0 +1,3 @@
+# Agent57: all-order parity-compatible reflected prisms
+
+Issue #4092. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/prescribed-prismatic-fulkerson/im-results/reflection-nonequiv-parity-agent57.md) fb83a7a982cb63fc1e69da1b2bd845a947711040: non-equivariant odd-group quotient strictly weakens signed cycle constraints; any common physical half-support homogeneous in relative half-position parity or signed-relative parity suffices. In particular global parity compatibility gives prescribed Fulkerson covers for every odd order >=5, arbitrary signs when unsigned parities compatible. Exact diagnostic PASS 5000 odd-group and 9900 literal full-cover checks; independent review requested. General reflection remains open.

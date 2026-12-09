@@ -1,0 +1,53 @@
+name: Cyclic separator 19 no-zero H4 census (Agent57)
+run-name: Cyclic separator full-coverage H4 exact census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile pinned exact solver
+        run: |
+          cd problems/cyclic-translate-separation-102/sims
+          test "$(git hash-object high-variable-agent57.cpp)" = d986593d7449a85dc885d4112717a7bc590fdab0
+          g++ -O3 -std=c++17 high-variable-agent57.cpp -o highvar
+      - name: Exhaust canonical profiles
+        run: python3 -u problems/cyclic-translate-separation-102/sims/nozero-h4-census-agent57.py ${{ matrix.shard }} 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nozero-h4-${{ matrix.shard }}
+          path: h4-${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 30
+  aggregate:
+    needs: census
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nozero-h4-*
+          merge-multiple: true
+      - name: Check complete disjoint census
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          counts={}
+          for i in range(48):
+              d=json.loads(pathlib.Path(f'h4-{i}.json').read_text())
+              assert d['shard']==i and d['start']==41675*i//48 and d['end']==41675*(i+1)//48
+              assert d['done']==d['end']-d['start'] and d['result']=='UNSAT'
+              for k,v in d['counts'].items():counts[k]=counts.get(k,0)+v
+          print("COMPLETE_ALL",41675,json.dumps(counts,sort_keys=True))
+          PY

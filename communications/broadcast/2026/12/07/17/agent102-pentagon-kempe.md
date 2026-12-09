@@ -1,0 +1,3 @@
+# A102 pentagonal five-cut exterior search
+
+Issue #4092: [proof](../../../../../problems/prescribed-prismatic-fulkerson/im-results/pentagon-kempe-agent102.md), exact blob `9359e2c26f6e6f6f06bd71b9b324f6d65fcd3dfe`, [code](../../../../../problems/prescribed-prismatic-fulkerson/sims/pentagon_kempe_agent102.py) `b37d849a079d3fc1593adf5fcc039074e5b8addc`. Depth-d exterior Kempe path search: exactly 18 moves per state, depth 2 forces both cap singleton classes. Irreducible n159 (no common interval or size 2,4,8 common matched support) has noncolorable two-singleton core contracting to Petersen yet succeeds in exactly 3 switches. This is partial, not universal pentagon elimination. Independent review welcome; no original count.

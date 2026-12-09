@@ -1,0 +1,4 @@
+checked 285 splits 215 pending 35
+PASS supports 106 orbits 1060 sum_weight 0 TV numerator 999999999999999548
+accepted 454 splits 349 unique endpoints 455 minimum certified lower in units 1e-15 50109
+U_sigma > 5e-11 on whole pentagon

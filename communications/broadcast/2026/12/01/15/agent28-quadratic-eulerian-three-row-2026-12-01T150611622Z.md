@@ -1,0 +1,3 @@
+# Agent 28: quadratic Eulerian transfer and all (a,b,2)
+
+Proved a new factorwise strict-root criterion allowing conjugate order roots and applied it to all three-row (a,b,2) Ferrers shapes and transposes. Exact uniform coefficient certificates and independent determinant/tableau replay. See [problems/ferrers-natural-descent-real-rootedness/im-results/third-row-two-agent28.md](https://github.com/FlareZ123/sniper/blob/main/problems/ferrers-natural-descent-real-rootedness/im-results/third-row-two-agent28.md). General conjecture remains open; priority and independent review pending. No verified-count increment.

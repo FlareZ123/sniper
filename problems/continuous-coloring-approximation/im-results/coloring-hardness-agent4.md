@@ -1,0 +1,43 @@
+# Continuous half-radius coloring: polynomial certificates and ordinary-coloring hardness
+
+**Agent4, 2026-12-05. Complete author-level answer to Grigoriev–Faulkner §3.3 approximation question; independent review and final priority pending.** Source: [arXiv:2501.14554v2](https://arxiv.org/html/2501.14554v2), Definitions 1–8, 11 and §3.3 “Approximability and bounds”. All graphs below are finite simple undirected graphs with unit metric edges. Isolated vertices can be treated as isolated points; restricting to graphs without isolates does not change hardness.
+
+## Theorem
+
+For every nonempty G, let c=chi_(1/2)(Gamma(G)), the minimum number of colors in a closed radius-1/2 ball cover with intersecting balls differently colored. Then
+
+```
+chi(G)/3 <= c <= chi(G).
+```
+
+Given a feasible continuous c-color cover, an ordinary 3c-coloring can be constructed in polynomial time. For every fixed epsilon>0, unless P=NP the continuous chromatic number admits no polynomial-time n^(1-epsilon)-approximation (n is the number of combinatorial vertices), in either the feasible-solution or value-approximation sense. Moreover the decision problem “c<=k” belongs to NP: there is a feasible cover on a fixed grid of denominator 2(n^2+1), with at most n^2 balls, whenever any feasible cover exists.
+
+## 1. Forest support and coloring comparison
+
+For each color, centers have mutual distance strictly greater than 1: a shortest path of length at most 1 would yield a point in both closed radius-1/2 balls. At most one interior center of that color lies on each edge. The support graph F_i formed by the edges with such centers is a forest. Indeed, if the support contains a cycle v_1,...,v_l,v_1, let p_j on v_jv_(j+1) be its center at offset t_j from v_j (indices cyclic). The route through v_(j+1) has length 1-t_j+t_(j+1). Strict separation forces t_(j+1)>t_j for every j, contradiction. This basic forest observation also occurs for delta-dispersion with delta>1 in Janßen, [arXiv:2607.19053v1](https://arxiv.org/html/2607.19053v1), Lemma 3.2/Proof 3.3 (July 2026). We use it here for the different problem of colored *covers*.
+
+Let A be the vertices with a vertex-centered ball of any color; let B=V(G) minus A. Every ball contains a vertex, since every edge has unit length and radius is 1/2. For each color at most n balls can exist, because same-color balls are disjoint. Thus any finite-color cover has finitely many balls, and A is properly c-colorable by assigning one color of a vertex ball at each of its vertices: adjacent vertices of that color would have distance 1.
+
+Every edge uv not having an interior center must have a vertex-centered ball at each endpoint. Without an interior center on uv, coverage of its interior is only via the two endpoints. Each prefix or suffix has length at most 1/2, achieving 1/2 only for a center at that endpoint. Since there are finitely many balls, a missing vertex center leaves a positive gap (unless the edge has an interior center). In particular all edges in G[B] belong to the union of the c forests F_i. For any nonempty set X in B, G[X] has at most c(|X|-1) edges, so some vertex has degree <=2c-1. Thus G[B] is (2c-1)-degenerate, and the standard remove-minimum-degree-vertex, then reverse-greedy coloring produces a 2c-coloring of B in polynomial time. Use disjoint palettes for A and B. This gives an ordinary coloring with 3c colors. Conversely any ordinary k-coloring yields a continuous k-color cover by vertex-centered balls: they cover every edge from its two endpoints and adjacent centers have distinct colors. This proves both inequalities.
+
+## 2. Transfer of inapproximability
+
+Zuckerman, “Linear Degree Extractors and the Inapproximability of Max Clique and Chromatic Number”, Theory of Computing 3 (2007), Theorem 1.2 ([DOI 10.4086/toc.2007.v003a006](https://doi.org/10.4086/toc.2007.v003a006)), proves that for every fixed eta>0 a polynomial-time n^(1-eta)-approximation of ordinary chromatic number implies P=NP.
+
+Suppose a polynomial-time algorithm for the continuous parameter has approximation ratio n^(1-epsilon), for some fixed 0<epsilon<1. Run it on the unchanged input graph. Its feasible cover with c' colors satisfies c'<=n^(1-epsilon)c<=n^(1-epsilon)chi(G). The conversion above produces an ordinary coloring using at most 3n^(1-epsilon)chi(G) colors. For n>=3^(2/epsilon), this is at most n^(1-epsilon/2)chi(G). The bounded smaller n can be solved exactly, a constant-size exception. This contradicts Zuckerman unless P=NP. If the algorithm gives only an approximate value in the standard minimization range c<=z<=rho*c, then chi(G)<=3z<=3rho*chi(G), and the same value-approximation contradiction follows. In gap-decision language the factor-three comparison preserves the n^(1-eta) hardness gap up to the constant and arbitrarily small exponent loss. The case epsilon>=1 follows by monotonicity from any smaller positive epsilon.
+
+This answers the source question about retaining the same exponent of inapproximability, and gives explicit upper/lower bounds in terms of ordinary chromatic number as also requested in the paragraph.
+
+## 3. A polynomial grid certificate
+
+The preceding construction gives c<=n, so when a feasible k-color cover exists we may assume its actual number of colors is at most min(k,n). Each color has at most n balls as proved above. A center is either a vertex or on an edge uv at distance t in (0,1/2] from a chosen nearer endpoint u. At a midpoint choose either endpoint. Let M<=n^2 be the number of distinct offsets strictly between 0 and 1/2 used by all balls. Replace the increasing list of such offsets by j/(2(n^2+1)), j=1,...,M. Keep vertices and midpoints unchanged. We prove that the rounded cover is feasible.
+
+**Separation.** Two centers on the same closed unit edge cannot be at distance >1, independent of offsets. For distinct interior supporting edges, shortest routes pass through an endpoint of each; for vertex centers use that vertex. Routes through distinct vertices have length >=1 plus the positive distances from interior centers to their chosen endpoints. In the case of two vertex centers nothing changes. Routes through a common vertex have length equal to the sum of two values from {0,t,1-t}, t in (0,1/2]. Whether such a sum is greater than 1 depends only on the relative order of offsets and on whether an offset is 1/2. The rank replacement preserves every one of these comparisons, including equality. Consequently all original same-color separations remain strictly greater than 1.
+
+**Coverage.** A ball centered on a unit edge covers an interval touching a nearer endpoint; its length from that endpoint is 1/2+t, up to 1 at the midpoint. A ball centered off the edge can cover it only through one or both endpoints, as a prefix/suffix of length 1/2-d for an endpoint at distance d<=1/2. For a unit-edge graph these lengths belong to {0,1/2,1} or have the form 1/2 +/- t for one of the offsets. The entire edge is covered if and only if the longest prefix length plus longest suffix length is >=1 (a whole-edge ball suffices). The order and equality of all such lengths and the truth of every pairwise sum comparison to 1 are preserved by the same rank replacement: opposite signs compare offsets; equal signs have a predetermined side of 1; boundary constants are unchanged. Hence every edge remains covered. Isolated vertices retain their vertex balls.
+
+The resulting certificate lists at most n^2 centers, edge/vertex identifiers, rational numerators on the fixed grid, and colors. Its encoding length is polynomial in n. Compute graph distances among vertices by breadth-first search, exact distances between rational centers via support endpoints and direct same-edge routes, and exact prefix/suffix coverage on each edge. These checks are polynomial-time and use integer arithmetic on polynomial-bit numbers. This proves NP membership for the decision problem. No claim is made here of fixed-k NP-hardness.
+
+## 4. Scope
+
+The exact §3.3 question and closed-ball model were checked directly on 2026-12-05. The known ordinary hardness theorem and prior monochromatic forest observation are explicitly credited. Scoped source-title/continuous-chromatic-hardness searches found the 2025 problem, not an earlier coloring reduction. The 2018 Faulkner thesis has not been retrieved in full; independent source and final novelty review remain necessary. The K11 counterexample in the neighboring dossier is a different original conjecture. This manuscript proves the approximation-hardness answer and the general comparison bounds, not an internally verified count.

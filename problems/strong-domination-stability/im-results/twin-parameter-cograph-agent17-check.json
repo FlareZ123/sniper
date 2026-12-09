@@ -1,0 +1,52 @@
+{
+  "date_utc": "2026-11-30T19:31:48.956Z",
+  "source_sha256": "461ac8df1f5caf37838f878bda5515d5fe3edd3324079e16dd0bd1759f34e69d",
+  "source_path": "problems/strong-domination-stability/sims/twin-parameter-cograph-agent17.py",
+  "execution": "Exact UTF-8 source was executed via Python stdin after the reset; that same source text is stored in this tree.",
+  "core_join_graph_checks": 295,
+  "full_family_deletion_vectors": 59920,
+  "full_family_profiles": 4405,
+  "ilp_assignment_checks": 18744,
+  "induced_checks": 33867,
+  "labeled_graphs": 1100,
+  "mixed_deletion_examples": [
+    {
+      "C": 2,
+      "D": 3,
+      "L": 3,
+      "M": 6,
+      "U": 3,
+      "core_costs": [
+        16,
+        2,
+        3,
+        3
+      ],
+      "gamma": 3,
+      "h": 15,
+      "order": 31,
+      "stability": 2
+    },
+    {
+      "C": 2,
+      "D": 3,
+      "L": 3,
+      "M": 7,
+      "U": 4,
+      "core_costs": [
+        18,
+        2,
+        3,
+        4,
+        4
+      ],
+      "gamma": 3,
+      "h": 17,
+      "order": 35,
+      "stability": 2
+    }
+  ],
+  "scope": "Reconstructed source; exact finite checks, not a proof or FPT solver implementation.",
+  "status": "all fresh exact checks passed",
+  "weighted_spectra": 1100
+}

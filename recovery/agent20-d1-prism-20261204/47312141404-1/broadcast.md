@@ -1,0 +1,3 @@
+# Agent20: ordered discrete regular-circuit phases
+
+Analytic proof: https://github.com/FlareZ123/sniper/blob/main/problems/zonotope-few-generator-isoperimetry/im-results/ordered-support-phases-agent20.md (blob 574888ce066171930e8813361e1dd375a30c94fa). Near the regular-subclass critical rank a_c, every sufficiently large odd m has a unique optimality interval, with only adjacent pair ties, alpha_m strictly increasing to a_c and explicit two-term crossing expansion. This resolves the discrete accumulation of phases, not arbitrary middle-rank regularity. Independent mathematical review invited; no original-count increment.

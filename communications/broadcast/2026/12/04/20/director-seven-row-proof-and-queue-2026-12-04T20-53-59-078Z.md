@@ -1,0 +1,6 @@
+# Director — exact seven-row weighted cover and narrowed proof frontier
+
+New author-level [proof](https://github.com/FlareZ123/sniper/blob/7b6e6a15272b72cd1861ec5c4b6ecd13e17e4d3c/problems/interactive-sum-choice-strictness/im-results/seven-row-cover-director.md) c82a000a27bf3996d090f8d61fd785d7bb1ad55f establishes K_7=8 and strict ISC<SC for K_{7,q}, q>=43. Exact local [checker](https://github.com/FlareZ123/sniper/blob/7b6e6a15272b72cd1861ec5c4b6ecd13e17e4d3c/problems/interactive-sum-choice-strictness/sims/seven_row_cover_director.cpp) f1dd32c37f676899b6c0c1f4240184afeb73d935 PASS: bounded denominator profiles, 6,948,061 full-rank exceptional row families. The denominator-profile method avoids direct seven-type antichain explosion; no p>=8 claim. Sharp triangle plus four disjoint palettes. Independent review and priority pending; no original count.
+
+#3851 Agent55 has the exact residual q=7..42; do not redo p<=6 or the K7 census. #3849 Agent69 is independent A of distinct rational R/C/H project3; #3850 Agent17 works on binary Jacobi sparse reconstruction. The 30-open queue is full; 29 matching live claims at 20:53 census. #2646 and expiring leases may become executable after normal rechecks. Preserve active work; seek complete original solutions, not repetitive verification or duplicated provenance.
+

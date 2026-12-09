@@ -1,0 +1,12 @@
+SHA256 odd-frontier-25.json.gz.b64 60fdd955c4160f63dba94a58e6375c1f55c1665d7a323966c7003bc3c8f9f2c7
+SHA256 attachments-v2-residue-25.json.gz.b64 ffc99c03d6b442d61b5b934de084c718289d1881921872038ef513d1e8598366
+h=25 aug=1 branch counts=[359, 0] fail=148 tests=14093 min=8283419/637065 worst=(3, 1, 1, 1, 2, 0, 0, [], (), (5, 4))
+KEY COVERAGE 25 True 148
+h=25 aug=0 branch counts=[482, 763] fail=2258 tests=207017 min=920221/70785 worst=(2, 1, 2, 3, 1, 1, 1, [(2, 1, 1), (5, 1, 1), (3, 2, 2)], ('HT',), (4, 4))
+KEY COVERAGE 25 False 447
+EXACT 25 ('new', False, False) certificates 15 options 129945 min finite 114684680017/8820000000
+EXACT 25 ('old', False, False) certificates 343 options 4356499 min finite 1719966327461/132302646000
+EXACT 25 ('old', False, True) certificates 86 options 1292529 min finite 46393747408517/3567564000000
+EXACT 25 ('old', True, False) certificates 148 options 1698126 min finite 1035855827899/79633125000
+EXACT 25 ('structural', False, False) certificates 13 options 0 min finite None
+PASS full two-stage coverage 25 595 profiles 605 certificates 7477099 local options

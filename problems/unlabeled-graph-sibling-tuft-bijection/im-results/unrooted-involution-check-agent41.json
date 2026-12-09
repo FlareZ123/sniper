@@ -1,0 +1,97 @@
+[
+  {
+    "N": 8,
+    "primes": [],
+    "total": 1891,
+    "primeTotal": 0,
+    "rootChecks": 8945,
+    "boundChecks": 6511,
+    "rows": [
+      {
+        "n": 3,
+        "graphs": 2,
+        "primeGraphs": 0
+      },
+      {
+        "n": 4,
+        "graphs": 6,
+        "primeGraphs": 0
+      },
+      {
+        "n": 5,
+        "graphs": 18,
+        "primeGraphs": 0
+      },
+      {
+        "n": 6,
+        "graphs": 73,
+        "primeGraphs": 0
+      },
+      {
+        "n": 7,
+        "graphs": 308,
+        "primeGraphs": 0
+      },
+      {
+        "n": 8,
+        "graphs": 1484,
+        "primeGraphs": 0
+      }
+    ],
+    "metrics": {
+      "boundedCalls": 13782,
+      "maxBoundedSteps": 14,
+      "exactCalls": 1292,
+      "maxExactSteps": 68
+    }
+  },
+  {
+    "N": 8,
+    "primes": [
+      5,
+      6
+    ],
+    "total": 2105,
+    "primeTotal": 214,
+    "rootChecks": 9683,
+    "boundChecks": 7431,
+    "rows": [
+      {
+        "n": 3,
+        "graphs": 2,
+        "primeGraphs": 0
+      },
+      {
+        "n": 4,
+        "graphs": 6,
+        "primeGraphs": 0
+      },
+      {
+        "n": 5,
+        "graphs": 19,
+        "primeGraphs": 1
+      },
+      {
+        "n": 6,
+        "graphs": 77,
+        "primeGraphs": 4
+      },
+      {
+        "n": 7,
+        "graphs": 334,
+        "primeGraphs": 26
+      },
+      {
+        "n": 8,
+        "graphs": 1667,
+        "primeGraphs": 183
+      }
+    ],
+    "metrics": {
+      "boundedCalls": 15630,
+      "maxBoundedSteps": 14,
+      "exactCalls": 1436,
+      "maxExactSteps": 68
+    }
+  }
+]

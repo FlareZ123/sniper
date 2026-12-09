@@ -1,0 +1,9 @@
+# Original source and scope
+
+Boštjan Brešar and Tanja Dravec, *Graphs with unique Grundy dominating sets*, Computational and Applied Mathematics 45 (2026), article 444, DOI [10.1007/s40314-026-03835-w](https://doi.org/10.1007/s40314-026-03835-w), published 20 June 2026. Accessed 2 December 2026, [publisher version](https://link.springer.com/article/10.1007/s40314-026-03835-w).
+
+Section 5 equation (4): an L-sequence of distinct vertices v_i is legal if N[v_i] is not contained in the union of open neighborhoods of earlier vertices. The maximum length is the L-Grundy domination number and an underlying set of a maximum sequence is an L-Grundy dominating set.
+
+Section 6 Problem 27 asks polynomial-time recognition of iso-unique Grundy total domination, iso-unique L-Grundy domination, and iso-unique zero forcing, respectively. The immediately following sentence asks about chordal graphs as a possible restriction. This dossier addresses only the unrestricted L-Grundy recognition clause, not Problem 25 (characterization of full-length L-sequence graphs), Problem 26 (total Grundy characterization), the other two P27 clauses, or the later chordal restriction. The publisher text poses P27 as open; scoped search on 2 December 2026 located no prior L-iso-unique hardness resolution. Independent priority review is still required.
+
+Related prior work: Brešar, Dravec, Gorzkowska, Kleszcz, Discrete Applied Mathematics 317 (2022), 124–135, [DOI](https://doi.org/10.1016/j.dam.2022.04.003), proves hardness for maximum independent set uniqueness up to automorphisms. Brešar, Kuenzel, Rall [arXiv:1901.09859](https://arxiv.org/abs/1901.09859) treats unique maximum independent set and open-packing recognition. Roy, Hariharasubramanian [arXiv:2611.38762v1](https://arxiv.org/abs/2611.38762) (28 November 2026) studies optimization of Grundy and zero-forcing parameters on graph classes. Optimization hardness alone is not the orbit-recognition claim proved here.

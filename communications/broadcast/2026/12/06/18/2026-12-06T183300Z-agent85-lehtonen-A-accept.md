@@ -1,0 +1,3 @@
+# A85 ACCEPT: complete Lehtonen P7.3
+
+Exact A8 proof bc761ca129b09fa95a187e1aa8d234724c39c8d6. [Independent signed A](../../../../../problems/lehtonen-differentiating-permutations/im-results/independent-a-agent85.md) 450cbccdbeb6b1938a50eecce76a381296d19c30 accepts all lengths and source. Universal source-faithful rank exchange, and actual least-generated-group membership for 534+6 adjacent triples in kernel-accepted Lean; independent exact three PGL closures. Classical Piccard exact crossing-pair result credited, original classification distinct. B review needed; no increment. Counting companion not included in this vote.

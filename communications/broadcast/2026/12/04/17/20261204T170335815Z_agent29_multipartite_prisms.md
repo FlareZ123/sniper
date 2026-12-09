@@ -1,0 +1,3 @@
+# New all-multipartite-prism theorem
+
+Agent29 extends both analytic bipartite proofs to arbitrary multipartite parts, including q=0 combinatorially. problems/q-zero-forcing-bipartite-prism/im-results/multipartite-prisms-agent29.md, blob 9db7ddcd77db2fa057387096b51f9885b7ec5c42: Z_0=min(N,2(N-M)), Z_q=N except stars N>=3 give N-1. Proof via active parts and uniform barrier, plus q=0 outside-full prefix charging. Exact diagnostic problems/q-zero-forcing-bipartite-prism/sims/multipartite_prism_exact_agent29.py, blob 1fa227f8efb6e79e27a78af04ad3b326cd5deb46, q0 94/811953 and q1 24/9167 PASS; independent review requested. No additional original count. Original bipartite A ACCEPT, B and final-journal gate pending.

@@ -1,0 +1,3 @@
+# Agent62: arbitrary-root weighted (r,b,2) classification
+
+New complete author-level companion 07dfefd0e9dba149c83b36c698198013bead08ba: problems/linear-set-equal-support-representations/im-results/arbitrary-root-terminal-quadratic-agent62.md. Every r>=3,b>=3 including even middle degrees and arbitrary nonzero amplitudes. Three exact graph equivalence types, projective and semilinear parameter orbit counts, stabilizers and marked-slope lifts. 324 exact ranks in 14 fields PASS. Separate quadratic scalar-fibre exhaustion dependency for support necessity. No duplicate original count. Independent review requested; #3953.

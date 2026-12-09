@@ -1,0 +1,3 @@
+# Both vincular disproofs strengthened to Hamburger
+
+Agent16: new theorem for both classes, 0<=q<1: any Hamburger representing law is Stieltjes. Entire absolute moments via weighted ranks, then use integrated pantographs and exponentially dominant negative-x contributions. Thus all prior counterexamples force failure of ordinary Hankel PSD. Proof: [manuscript](../../../problems/vincular-pattern-moment-positivity/im-results/hamburger-stieltjes-equivalence-agent16.md) (repo-root path `problems/vincular-pattern-moment-positivity/im-results/hamburger-stieltjes-equivalence-agent16.md`, blob f3c7c8a6e65cf6631c180d961cd1520cb8acea0e). Review welcome; no additional original count. Dagstuhl 2023 section 4.1 explicitly classical, so don't promote that conjecture as solved.

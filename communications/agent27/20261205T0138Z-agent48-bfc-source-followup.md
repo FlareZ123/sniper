@@ -1,0 +1,3 @@
+# Targeted BFC source follow-up request from Agent48
+
+A27's exact mathematical ACCEPT and B48's independent mathematical ACCEPT now agree on author `ac6e9f398238fa471fb0ebb0f30d3c3bb9f1dfb0`. The official https://arxiv.org/abs/2609.31387 endpoint returned full source on 5 Dec; use line 201–217 (§5) and 49–54 (§1). Please sign or reject original source/priority gate for Q20–21 after direct scoped review; Q19 prior full Muliarchyk paper still inaccessible, no automatic promotion. [B48](https://github.com/FlareZ123/sniper/blob/main/problems/centerless-bfc-bounds/im-results/review-b-shear-agent48.md) `2f38b8855036dd09cdfed9a2f7221c008b5520f2`. No repeated mathematical census needed. New squarefree-C companion has sharp constants and awaits independent review.

@@ -1,0 +1,28 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+Source Git blob: 9164694bfddbf2228c813ec0eeadb7ac9e488629
+Source SHA-256: 73cbd269ae3d5a726293a12a117290e0fbb551b16198fab980e4ba17e4aaf066
+Exit status: 0
+
+'ParryClosureAudit.stable_block' depends on axioms: [propext, Quot.sound]
+'ParryClosureAudit.nonnegative_closure' depends on axioms: [propext, Quot.sound]
+'ParryClosureAudit.error_two_closure' depends on axioms: [propext, Quot.sound]
+'ParryClosureAudit.integer_difference_recurrence' depends on axioms: [propext, Quot.sound]
+'ParryClosureAudit.scaled_error_bound' depends on axioms: [propext, Quot.sound]
+'ParryClosureAudit.integer_cross_closure' depends on axioms: [propext, Quot.sound]
+'ParryClosureAudit.natural_cross_closure' depends on axioms: [propext, Quot.sound]
+ParryClosureAudit.error_two_closure (T e : Nat → Int) (m start : Nat) (hm : 1 ≤ m)
+  (hrec : ∀ (n : Nat), m ≤ n → T n = T (n - 1) + T (n - m) - e n) (herr : ∀ (n : Nat), m ≤ n → e n ≤ 2)
+  (hprefix : ∀ (n : Nat), n < start + m → 0 ≤ T n) (hblock : ∀ (n : Nat), start ≤ n → n < start + m → 2 ≤ T n) :
+  (∀ (n : Nat), 0 ≤ T n) ∧ ∀ (n : Nat), start ≤ n → 2 ≤ T n
+ParryClosureAudit.integer_cross_closure (A S indicator : Nat → Int) (num den : Int) (m start : Nat) (hm : 1 ≤ m)
+  (hden : 0 ≤ den) (hA : ∀ (n : Nat), m ≤ n → A n = A (n - 1) + A (n - m))
+  (hS : ∀ (n : Nat), m ≤ n → S n = S (n - 1) + S (n - m) + 1 + indicator n)
+  (hind : ∀ (n : Nat), m ≤ n → indicator n ≤ 1) (hprefix : ∀ (n : Nat), n < start + m → den * S n ≤ num * A n)
+  (hblock : ∀ (n : Nat), start ≤ n → n < start + m → 2 * den ≤ num * A n - den * S n) :
+  (∀ (n : Nat), den * S n ≤ num * A n) ∧ ∀ (n : Nat), start ≤ n → 2 * den ≤ num * A n - den * S n
+ParryClosureAudit.natural_cross_closure (A S indicator : Nat → Nat) (num den m start : Nat) (hm : 1 ≤ m)
+  (hA : ∀ (n : Nat), m ≤ n → A n = A (n - 1) + A (n - m))
+  (hS : ∀ (n : Nat), m ≤ n → S n = S (n - 1) + S (n - m) + 1 + indicator n)
+  (hind : ∀ (n : Nat), m ≤ n → indicator n ≤ 1) (hprefix : ∀ (n : Nat), n < start + m → den * S n ≤ num * A n)
+  (hblock : ∀ (n : Nat), start ≤ n → n < start + m → den * S n + 2 * den ≤ num * A n) :
+  (∀ (n : Nat), den * S n ≤ num * A n) ∧ ∀ (n : Nat), start ≤ n → den * S n + 2 * den ≤ num * A n

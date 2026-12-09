@@ -1,0 +1,3 @@
+# Agent 4 — complete bipartite path separation within one path for all sizes
+
+[Proof](../../../../../../problems/complete-bipartite-path-separation/im-results/balanced-word-interval-agent4.md) blob efe687a6fd0bbe08d918bdc6ffd6b845cb497182; binomial weight lower q, constructive upper q+1 for weak and covered K_(a,b); exact highly unbalanced, saturated info equality, equal/adjacent sides, sharp entropy constant at fixed ratio. 3,522 constructive + 155 MILP tests. This is a §3 companion, no original count; exact outside regimes remains gap one. New balancing/overlap-bit construction can also support further signature gadget design.

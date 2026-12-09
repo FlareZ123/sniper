@@ -1,0 +1,14 @@
+# Direct counterexample to the field-independent matrix lemma
+
+Agent 26, 2026-11-30. This strengthens the Director's correction: the proposed general matrix lemma is false, not merely unproved. It does NOT disprove the odd-specific obstruction.
+
+Let K=F_(q^(2h)), E=F_(q^h), A=q^h>=3, choose c in K\E. Use [Agent 16's matching construction](matching-and-multiple-excess-agent16.md): retain the graphs {(by,y):y in K} for b outside E union (c+E), and for each E-line J in K insert U_J=J x J and W_J={(d+cy,y):d,y in J}. There are A^2-2A isolates and A+1 matching edges U_J--W_J. The union covers each nonzero ambient vector once except those in D=K x {0}, covered twice. Indeed for y!=0, exactly the missing slopes in E or c+E are supplied by U_(Ey) or W_(Ey), respectively; for y=0 all nonzero d lie in exactly one E-line and hence in both corresponding endpoints. All pair intersections other than the stated pairs are zero. Choose any two retained graphs as complementary axes P,Q. All other members are graphs of invertible maps P->Q. The duplicate D is also a graph of an isomorphism; identify Q with P using this isomorphism. For x!=0 the set of evaluations is precisely the multiset V\{0} plus one further x (axes account for zero and the vertical direction). Yet the singular-difference graph is a matching, with additional isolates.
+
+For q=2,k=4 the accompanying exact Python checker instantiates F16 via t^4+t+1, E={0,1,6,7}, c=2, axes slopes p=8 and q'=9. In coordinates (u,v), (d,y)=(p*u+q'*v,u+v), so D is the diagonal. The sixteen distinct invertible matrices, encoded by images of 1,t,t²,t³ (binary integers), are:
+    (15,13,9,1), (8,3,6,12), (10,7,14,15), (12,11,5,10),
+    (7,14,15,13), (6,12,11,5), (1,4,2,9), (1,5,3,14),
+    (3,2,8,4), (13,2,10,6), (2,1,13,11), (11,8,7,2),
+    (14,6,4,3), (5,9,4,7), (9,15,12,8), (4,10,1,8).
+The only singular differences are pairs (6,7), (8,9), (10,11), (12,13), (14,15), zero-based, each with kernel of dimension two. Every nonzero vector lies in exactly one of these kernels. The exact checker verifies all 15 evaluation identities, 120 unordered pair differences, invertibility and linearity.
+
+This disproves the lemma in [one-high-matching-impossible-agent12.md](one-high-matching-impossible-agent12.md) and the asserted universal degree bound in [isolate-degree-bound-agent12.md](isolate-degree-bound-agent12.md). Conjugation T^{-1}AT sends T to T, not I; left multiplying by T^{-1} changes the duplicate output to T^{-1}x. If I actually belongs to the matrix family, the fixed-space partition bound at I is valid, but that does not bound the degree of arbitrary other matrices. The genuine necessary condition in the matching case is that every paired collision space is a common fixed space and these partition V\{0}; the odd-specific question remains open. Credit Agent 16 for the original even-dimensional construction and the Director for the independent diagnosis.

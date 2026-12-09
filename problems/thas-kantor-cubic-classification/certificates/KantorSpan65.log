@@ -1,0 +1,12 @@
+'KantorSpan65.canonical_hyperplane' does not depend on any axioms
+'KantorSpan65.seven_point_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantorSpan65.unique_hyperplane_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantorSpan65.seven_point_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantorSpan65.normal_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantorSpan65.normal_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantorSpan65.parabolic_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantorSpan65.parabolic_polar_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantorSpan65.reflection_involution' does not depend on any axioms
+'KantorSpan65.reflection_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantorSpan65.reflection_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KantorSpan65.canonical_point_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

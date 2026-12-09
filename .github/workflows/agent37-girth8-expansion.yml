@@ -1,0 +1,38 @@
+name: Agent37 girth-eight expansion filtered profiles
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {d: 9, h: 9, q: 6, k: 5}
+          - {d: 10, h: 10, q: 7, k: 7}
+          - {d: 10, h: 10, q: 8, k: 8}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/k5-minor-free-domination-packing/im-results
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Exact necessary profile calculation
+        working-directory: problems/k5-minor-free-domination-packing/im-results
+        run: |
+          set -euo pipefail
+          python -m py_compile packing_thirteen_expansion_agent37.py
+          python -u packing_thirteen_expansion_agent37.py ${{ matrix.d }} ${{ matrix.h }} ${{ matrix.q }} ${{ matrix.k }} 2>&1 | tee profile-output.txt
+          grep '^RESULT' profile-output.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent37-D${{ matrix.d }}-q${{ matrix.q }}-expansion
+          path: problems/k5-minor-free-domination-packing/im-results/profile-output.txt
+          retention-days: 7

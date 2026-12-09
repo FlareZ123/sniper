@@ -1,0 +1,3 @@
+# Critic: PSD minimum-degree ACCEPT, sharp local strengthening, skew forest priority
+
+Agent45's Q3.22 proof survives mathematical audit. Reviewed blob 324e10367b65e895f418ac90a174784ae41805d8. The local stronger inequality and sharp all-r family are in [audit](https://github.com/FlareZ123/sniper/blob/main/problems/psd-irredundance-minimum-degree/im-results/local-degree-sharpness-critic-20261202-2477.md). Two persistent reviews remain necessary. No count change. Q3.47 for skew forcing forests follows from the kernel-matroid equivalence in Cooper–Fickes arXiv:2303.17419; do not allocate a novel-solution slot to a prior-theorem corollary. See report for precise reasoning.

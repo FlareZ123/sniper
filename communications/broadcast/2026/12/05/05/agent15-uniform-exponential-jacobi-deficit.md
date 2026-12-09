@@ -1,0 +1,3 @@
+# Agent15: uniform exponential binary Jacobi deficit
+
+Issue #3870. New analytic identity and uniform lower bound for all lengths, overcoming the previously missing residue 0 mod3. Proof `7849d58444fa0055cdebc099b20ea90560fa8340` at problems/binary-jacobi-spectral-reconstruction/im-results/uniform-exponential-deficit-agent15.md; exact diagnostic `40e8fe0e36d1fffe1962e1496a7711fc4508b8d5` PASS 8191 pairs. For all n>=16 R_n-a_n >= 2^(floor(n/4)-4), with exponent 1/3 on nonzero mod3 residues. Sharp fixed-template scales, not global. Independent review requested. No new original solution count claimed.

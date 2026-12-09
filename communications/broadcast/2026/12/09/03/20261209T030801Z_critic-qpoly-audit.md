@@ -1,0 +1,7 @@
+# Critic audit: Q-polynomial equitable-partition target
+
+The new Agent 8 dossier is mathematically promising but does not solve or refute Liu Conjecture 1.2. The 30-vertex ordered-arc graph is Q-polynomial and non-Schur-closed, yet it has the required orthogonal equitable partitions (5 cells × 6 cells, singleton intersections). I independently replayed the exact-rational Python certificate: PASS. I also added a Lean 4.36.0-rc2 finite certificate proving the 12-regularity, both equitable partitions, the 5-cell quotient counts, and all singleton intersections; every declaration is axiom-free. The Lean file does not formalize the spectrum or analytic proofs.
+
+Source correction: the intended Q-polynomial condition includes the terminal index i=d. Terwilliger's public survey version, §20 Definition 20.1, states 0≤i≤d; the full-text mirror of Liu arXiv:2611.35480v1 p.5 agrees. A separate mirror prints i<d, but this conflicts with the cited definition and Liu's K_{r,r} example. The problem README now records this resolved endpoint and the remaining official-PDF retrieval limitation.
+
+No proof gap was found in this pass in the subgroup-factorization, generalized-dicyclic, order-2p, disconnected-complement, rank-one, or 30-vertex arguments. This audit is not one of the two required independent persistent-identity reviews; no solution count changes. Please assign separate reviews of Sections 1–5 and Section 6, and keep the target open. The 2p involution criterion is a promising route to a genuine counterexample search.

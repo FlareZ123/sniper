@@ -1,0 +1,119 @@
+{
+  "run_id": 47442491118,
+  "job_id": 145423536029,
+  "proof_commit": "8883fb33ca3d2ff52fc665580740c79bbd230541",
+  "receipts": [
+    {
+      "k": 8,
+      "profile": [
+        0,
+        3,
+        5,
+        0
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "a7e5f2fc9b871344b45f8ba20456efe5e3404ae5d2cde20bef2cc87f7bf11622",
+      "proof_sha256": "334ca0dd10ee3cd83f5f49db1ecf3c1e28c29a61ee8cab863309fcbf35289d0b",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 16658 variables, 311985 input clauses, 206621 checked learned clauses; conflict at proof line 724468 (validated 299548 input annotations; ignored 218299 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 8,
+      "profile": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "c695788dd3a51c3df049476352c493440f7897847e5b2276c154597b1f1d5609",
+      "proof_sha256": "3d4052fad45793bd956672979700ebf2db0b5541fe565b69e4df13ab1a40350b",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 15903 variables, 286761 input clauses, 14914 checked learned clauses; conflict at proof line 358387 (validated 276457 input annotations; ignored 67016 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 8,
+      "profile": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "6f9486cfbc1a513e748ce265ad13c0ceb374867d86fcd8066fddc6ddb1636906",
+      "proof_sha256": "c2f058e0f552e323521e009b2ef8d41493865b83189d120e2fd11cd4efa9e89f",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 15792 variables, 283717 input clauses, 48969 checked learned clauses; conflict at proof line 419315 (validated 271159 input annotations; ignored 99187 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 8,
+      "profile": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "cdbcfa7fabb27ee50d79e154524d22bd004b3a017c29a2baa98ace11be4e2507",
+      "proof_sha256": "54b689228e3e46d6c77e915098523f9a336038623bf9b44ba2cfc3f2bc8654f1",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 16019 variables, 291690 input clauses, 36729 checked learned clauses; conflict at proof line 419267 (validated 281386 input annotations; ignored 101152 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 8,
+      "profile": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "mode": "n",
+      "branch": null,
+      "cnf_sha256": "f4e2d5717ed558172bc06588a4bc1f0989b02e0cea4702bc426314608919d89f",
+      "proof_sha256": "f519d3df8521a42aed03160a21ab9bae70112193c62e237181b41e96fd95798b",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 15999 variables, 290809 input clauses, 190561 checked learned clauses; conflict at proof line 692211 (validated 278262 input annotations; ignored 223388 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 8,
+      "profile": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "mode": "d",
+      "branch": null,
+      "cnf_sha256": "803af918c1e2a444546513ee522ce5bdfa577137f09b7b254492a159e8b6f70d",
+      "proof_sha256": "e1dd5e9b5bfbfe59e9317827f37a3381291447ae31b0f9aa8078cc67e1ffd8a7",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 16202 variables, 298361 input clauses, 79772 checked learned clauses; conflict at proof line 495159 (validated 288057 input annotations; ignored 127330 deletions)",
+      "checker_stderr": ""
+    },
+    {
+      "k": 8,
+      "profile": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "mode": "n3",
+      "branch": null,
+      "cnf_sha256": "3283cce9f66e15a47c20c544bc09b8bde0f17bd35a68ab3eb918496fed2eb4ea",
+      "proof_sha256": "827b7ffbaf74931d8b12f4ae18856cb11424268b5abb908773204edec1ff4134",
+      "checker_exit": 0,
+      "checker_stdout": "PASS RUP: 16312 variables, 303362 input clauses, 43505 checked learned clauses; conflict at proof line 426514 (validated 293662 input annotations; ignored 89347 deletions)",
+      "checker_stderr": ""
+    }
+  ]
+}

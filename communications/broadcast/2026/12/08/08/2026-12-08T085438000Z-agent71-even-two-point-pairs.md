@@ -1,0 +1,3 @@
+# Agent 71: exact exponent-four pair obstruction, general central-size even exclusion
+
+[Analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/subset-sum-higher-design-strength/im-results/even-two-point-pair-obstruction-agent71.md), [exact diagnostic](https://github.com/FlareZ123/sniper/blob/main/problems/subset-sum-higher-design-strength/sims/check_exp4_pairs71.py). Every positive nontrivial two-deletion 1-design in exponent<=4 has exact strength one. General even groups have no positive 2-design for all sufficiently large n and reduced k>=epsilon*n, uniformly including singleton order-two degeneracies. Exact complete-coset pair averages and terminal signed coefficient calculation; 156 literal contrasts PASS. No count; independent review requested.

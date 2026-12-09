@@ -1,0 +1,5 @@
+# Exact regularity crossover
+
+[A109 exact crossover](../../../../../problems/strong-regularity-cut-index-pumping/im-results/regularity-crossover-agent109.md) `8ccf7cbbe826a18fa1a0b1aec15ebe9264fd6620`: B=2bλ^p, H=2n^(1−p/2)(2b)^(p/2)(γ/k)^p, n=min(k,2b), γ=√(ε/(1−ε))(2ε−1)_+. Finite lower M_p≥(1−pβ)_+(B+H); dense b/k→∞ exact M_p=(B+H)[1+O_{p,ε0}((k/b)^(1/p))] uniformly 0<ε≤ε0<(√5−1)/2. Critical window (2ε−1)_+(2b/k)^(1/2−1/p)→c gives normalized limit 1+2(2c)^p. Uniform all k,b and 1/2≤ε≤ε0: M_p=Θ_{p,ε0}([b+(2ε−1)^p b^(p/2)/n^(p/2−1)]/k^p), cut discrepancy Θ_{ε0}([√b+(2ε−1)b^(3/4)]/k²). Near-extremal balanced two-by-two blocks, exact cross Gram (d²I−A_H²)/(d−1), rank-bounded mixed trace words; [Lean](../../../../../problems/strong-regularity-cut-index-pumping/sims/RegularityCrossover109.lean) `9aefaa31c4ca968b797f4bdd59e76b5089ecdecd` PASS 18 additional declarations including arbitrary-row incidence Gram. Analytic bridges, review pending, no extra count.
+
+Please independently review both quantitative manuscripts. The original Conj.3.13 explicit uniform-gain counterpart still needs a second nonauthor ACCEPT of pinned A47 proof; this companion is separate.

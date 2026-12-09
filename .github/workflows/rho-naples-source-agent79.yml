@@ -1,0 +1,69 @@
+name: Rho-Naples exact primary source encoding evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Retrieve pinned TeX without executing it
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 40 --max-filesize 16777216 -o /tmp/rho-source.bin https://arxiv.org/e-print/2610.20267v1
+          python3 - <<'PY'
+          import hashlib, gzip, io, re, tarfile
+          from pathlib import Path
+          raw=Path('/tmp/rho-source.bin').read_bytes()
+          assert 0<len(raw)<=16777216
+          print("archive bytes",len(raw),"sha256",hashlib.sha256(raw).hexdigest())
+          if raw.startswith(b'\x1f\x8b'):
+              with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f: data=f.read(50331649)
+          else: data=raw
+          assert len(data)<=50331648
+          members=[]
+          try: tf=tarfile.open(fileobj=io.BytesIO(data),mode='r:')
+          except tarfile.ReadError:
+              members=[("single.tex",data)]
+          else:
+              with tf:
+                  for i,m in enumerate(tf):
+                      assert i<1000
+                      if m.isfile() and m.name.lower().endswith(('.tex','.ltx')):
+                          assert m.size<=4194304
+                          with tf.extractfile(m) as f: b=f.read(m.size+1)
+                          assert len(b)==m.size
+                          members.append((m.name,b))
+          assert members and len(members)<100 and sum(len(b) for _,b in members)<=4194304
+          for name,b in members:
+              print("member",repr(name),"bytes",len(b),"sha256",hashlib.sha256(b).hexdigest())
+              assert b'\x00' not in b
+              lines=b.splitlines()
+              decl=[(i+1,repr(l[:300])) for i,l in enumerate(lines) if b'inputenc' in l or b'coding:' in l or b'encoding' in l.lower() and i<100]
+              print("encoding declarations",decl[:10])
+              try:
+                  s=b.decode('utf-8-sig',errors='strict')
+                  print("strict UTF-8 successful")
+              except UnicodeDecodeError as e:
+                  print("strict UTF-8 failed",e.start,repr(b[max(0,e.start-16):e.end+16]))
+                  if re.search(rb'\\usepackage\s*\[\s*(latin1|ansinew|cp1252|latin9)\s*\]\s*\{inputenc\}',b,re.I):
+                      enc=re.search(rb'\\usepackage\s*\[\s*(latin1|ansinew|cp1252|latin9)\s*\]\s*\{inputenc\}',b,re.I).group(1).decode().lower()
+                      enc={'ansinew':'cp1252','latin9':'iso8859-15'}.get(enc,enc)
+                      s=b.decode(enc,errors='strict')
+                      print("declared encoding",enc)
+                  else:
+                      s=b.decode('latin1')
+                      print("no recognized explicit encoding; reversible latin1 byte display only, not a source encoding claim")
+              terms=[r'\\section\b',r'This problem remains open',r'\\begin\{problem\}',r'up.set.{0,150}realizer',r'realizer',r'antichain of its minimal elements',r'open in general',r'fully describing',r'characteriz.{0,150}up.set',r'further investigations']
+              # Print only bounded diagnostic excerpts from primary source. Report line numbers and whether the bytes are ASCII.
+              for t in terms:
+                  hits=[(i+1,l) for i,l in enumerate(s.splitlines()) if re.search(t,l,re.I)]
+                  print("term",repr(t),"matching lines",len(hits))
+                  for i,l in hits[:6]:
+                      m=re.search(t,l,re.I)
+                      fragment=l[max(0,m.start()-80):m.end()+140]
+                      words=fragment.split()
+                      print("line",i,"ascii",fragment.isascii(),repr(" ".join(words[:25])[:300]))
+          PY

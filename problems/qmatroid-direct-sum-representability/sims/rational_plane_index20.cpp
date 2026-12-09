@@ -1,0 +1,8 @@
+#define main prior_main
+#include "p2_field_cover20.cpp"
+#undef main
+#include <map>
+pair<int,int> divrem(int a,int b){int q=0;int d=deg(b),s=dig(b,d);int inv=s==1?1:s==2?3:s==3?2:4;while(a&&deg(a)>=d){int k=deg(a)-d,t=dig(a,deg(a))*inv%5;q+=t*p5[k];a=sub(a,p5[k]*scale(b,t));}return {q,a};}
+int gcdp(int a,int b){while(b){int t=divrem(a,b).second;a=b;b=t;}return monic(a);}
+int key(int a,int b){int g=gcdp(a,b);a=monic(divrem(a,g).first);b=monic(divrem(b,g).first);if(deg(a)==deg(b))b=monic(sub(b,a));if(deg(a)>deg(b))swap(a,b);b=sub(b,scale(a,dig(b,deg(a))));return a*3125+b;}
+int main(){init();vector<pair<int,int>> planes;vector<int> C;for(int a=1;a<625;++a)if(monic(a)==a)C.push_back(a);for(int a:C)for(int b:C)if(deg(a)<deg(b)&&!dig(b,deg(a)))planes.emplace_back(a,b);assert(planes.size()==806);vector<pair<int,int>> keys;int id=0;for(int d=0;d<=3;++d)for(int g=p5[d];g<2*p5[d];++g){for(int r=0;r<p5[d];++r){if(d&&(!r||gcdp(r,g)!=1))continue;for(int h=0;h<p5[3-d];++h){int f=add(r,prod(g,h*125));if(!f||monic(f)!=f)continue;int B[4]={g,5*g,25*g,f},v[625]{};for(int a:C)for(int i=0;i<4;++i)v[a]=add(v[a],scale(B[i],dig(a,i)));for(auto [a,b]:planes)keys.emplace_back(key(v[a],v[b]),id);++id;}}}assert(id==3906);sort(keys.begin(),keys.end());auto total=keys.size();keys.erase(unique(keys.begin(),keys.end()),keys.end());map<int,int> hist;int distinct=0;for(size_t i=0,j;i<keys.size();i=j){for(j=i+1;j<keys.size()&&keys[j].first==keys[i].first;++j);++distinct;++hist[j-i];}cout<<"parameters="<<id<<" plane visits="<<total<<" distinct (key,A)="<<keys.size()<<" distinct keys="<<distinct<<"\n";for(auto [m,c]:hist)cout<<m<<":"<<c<<" ";cout<<"\n";}

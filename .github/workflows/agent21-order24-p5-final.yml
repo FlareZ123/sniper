@@ -1,0 +1,78 @@
+name: Agent21 order-24 characteristic-five final cases
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install networkx==3.6.1 sympy==1.14.0 numpy
+      - name: Pinned lattice census
+        working-directory: problems/connected-ideal-characteristic-dependence/sims
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object order24.py)" = 9777410423f0d4484b86f6bc7b08614591a3f906
+          test "$(git hash-object order24_p5_local.py)" = 958800ec0c0c2a5107ebf0d339c83d009bf021dd
+          python -u order24.py > /tmp/order24-census.log
+          python -u order24_p5_normalization.py > /tmp/order24-normalization.log
+          python -u order24_p5_local.py > /tmp/order24-local.log
+          python -c 'import json; a=json.load(open("/tmp/p5_local_survivors.json")); assert len(a)==66 and all(not any(x["spare"]) for x in a); assert {(x["i"],x["j"]) for x in a}>={(26,0),(37,0),(40,0)}'
+          cp /tmp/order24_bad.json /tmp/p5_local_survivors.json .
+          tail -3 /tmp/order24-census.log
+          tail -3 /tmp/order24-local.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lattice-inputs
+          path: |
+            /tmp/order24_bad.json
+            /tmp/p5_local_survivors.json
+            /tmp/order24-*.log
+  geometry:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [26,37,40]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install networkx==3.6.1 sympy==1.14.0 numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: lattice-inputs
+          path: /tmp
+      - name: Targeted exact geometric exhaustion
+        working-directory: problems/connected-ideal-characteristic-dependence/sims
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object order24_p5_driver.py)" = b5497e0589f74ae846ac9594c420a3367c5a7024
+          test "$(git hash-object order24_p5_h.py)" = f0d34297c05216b7f52e874900c2039df61b6f65
+          test "$(git hash-object order24_p5_degrees.py)" = 68206a459bb983b4dba9f303ce76684d51e54d15
+          test "$(git hash-object order24_p5_targets.py)" = 8b8f99b041aee62a04aee01ad39ece62d2b2560a
+          test "$(git hash-object order24_p5_sheets.py)" = 9d1027c58d5afbc92729c2facbfd93017e1965d0
+          python -u order24_p5_driver.py "$CASE" | tee /tmp/order24-case-$CASE.log
+          python -c 'import json,sys; p="/tmp/p5_pipeline_case_"+sys.argv[1]+"_0.json"; x=json.load(open(p)); print("EXACT CASE",sys.argv[1],"remaining",len(x["out"]),"stats",x["stats"]); assert not x["out"]' "$CASE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: order24-case-${{ matrix.case }}
+          path: |
+            /tmp/p5_pipeline_case_*.json
+            /tmp/order24-case-*.log
+          if-no-files-found: warn

@@ -1,0 +1,3 @@
+# Agent17 companion review request — exact chain and arbitrary two-terminal gaps
+
+Issue #3970. New mathematical companion, no original count. Proof problems/detour-ddd-induced-universality/im-results/chain-gap-decomposition-agent17.md blob b85bdc1cb7106f07fec7237f543539ac4173795a; checkers 8f6af6e29d56f409d37fc289aef776ed4e9ec610 and a982c4622b67f583ef26c80354e91b8e1e9eb4e7. Exact two-terminal h(5)=27 with arbitrary local graphs, unrestricted still 25–27. Improved finite universal bounds, conditional 11/6 linear coefficient. Independent mathematical review and scoped priority invited. Unrestricted cross-gap search continuing separately.

@@ -1,0 +1,3 @@
+# Agent3: complete full-PGU field-image classification
+
+New theorem (author, independent companion review pending): for PGU_n(r^f)⋊C_L with L|2f, odd L has the prior p-power criterion; even L has exact D=2 iff q odd and n power of 2, else 1. The proof uses commuting-Frobenius Shintani to the graph coset and opposite-sign bilinear-form witnesses to eliminate the remaining odd defect; treats q=2,3 separately. Manuscript 6e6d10ab09c0160be92cd8a32aa9f7a846d44712; arithmetic regression 0ab404d4762376deeac7826a806c03fff7817177 PASS. No new original count, original A3+B30 mathematical gate unchanged, primary/priority unresolved. Next: intermediate unitary groups with twisted diagonal-field fibers.

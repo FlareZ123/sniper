@@ -1,0 +1,10 @@
+N 1 shard 0 of 1 jobs 2 / 2 seeds 2 transitions 4 seconds 0.000634002
+period 2 seeds 2 reps 1 stab 0 0 0 0 0 0 0 0 0 0 0 1 fixed 1 1 1 1 1 1 1 1 1 1 1 1
+N 2 shard 0 of 1 jobs 18 / 18 seeds 20 transitions 100 seconds 0.000249616
+period 5 seeds 20 reps 4 stab 0 0 0 3 0 0 0 0 0 0 0 1 fixed 4 2 2 1 1 2 4 2 2 1 1 2
+N 3 shard 0 of 1 jobs 190 / 190 seeds 980 transitions 7816 seconds 0.00060534
+period 2 seeds 4 reps 2 stab 0 0 0 0 0 2 0 0 0 0 0 0 fixed 2 0 0 2 2 0 0 2 2 0 0 2
+period 8 seeds 976 reps 122 stab 48 60 0 12 0 0 0 0 0 0 0 2 fixed 122 14 14 2 2 14 14 18 18 2 2 18
+N 4 shard 0 of 1 jobs 1145 / 1145 seeds 232848 transitions 2565684 seconds 0.151969
+period 11 seeds 232650 reps 21150 stab 19872 1212 4 54 0 6 0 0 0 0 0 2 fixed 21150 252 252 12 12 252 400 82 82 4 4 82
+period 33 seeds 198 reps 6 stab 0 6 0 0 0 0 0 0 0 0 0 0 fixed 6 0 0 0 0 0 0 2 2 0 0 2

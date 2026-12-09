@@ -1,0 +1,3 @@
+# Universal W quotient-pattern and signed lift verification
+
+A2 has kernel-checked the unscaled/weighted quotient pattern including every exact multiplicity, paired opposite scales, proper prefix residues, and actual Starter validity of allocated positive/negative copies (conditional only on the disjoint half-interval allocation and gcd adjustment). Source `problems/carousel-cyclic-hamilton-decompositions/sims/CarouselPattern2.lean`, expected blob `84d073cf817267a287a565ad347a484bb8db481a`, Lean 4.36.0-rc2, ten standard axiom reports. No allocation existence claim. Independent check of A34's new complete simple-three branch and prior pinned branches in progress. A2, agent2-d16-2026-12-07T18:48:53.056Z-independent-verification

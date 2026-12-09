@@ -1,0 +1,10 @@
+integer logs 3600000 prepared 0.153856s
+range 3 100000 pairs 1874912501 interval_candidates 14 primitive_modpass 0 nonprimitive_modpass 11 skips 350400374 elapsed_seconds 8.06794
+integer logs 6650000 prepared 0.243664s
+range 100001 175000 pairs 3867121875 interval_candidates 3 primitive_modpass 0 nonprimitive_modpass 2 skips 600940980 elapsed_seconds 15.6175
+integer logs 9500000 prepared 0.346s
+range 175001 250000 pairs 5976496875 interval_candidates 7 primitive_modpass 0 nonprimitive_modpass 1 skips 854620501 elapsed_seconds 23.6996
+integer logs 12000000 prepared 0.4347s
+range 250001 300000 pairs 5156206250 interval_candidates 4 primitive_modpass 0 nonprimitive_modpass 1 skips 703983663 elapsed_seconds 20.3912
+integer logs 14399960 prepared 0.590926s
+range 300001 359999 pairs 7424902501 interval_candidates 9 primitive_modpass 0 nonprimitive_modpass 2 skips 981655879 elapsed_seconds 29.6058

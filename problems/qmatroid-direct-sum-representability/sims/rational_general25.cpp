@@ -1,0 +1,9 @@
+/* General primitive quadratic second pencil; same exact rational fourth census.
+   g++ -O3 -march=native -std=c++17 -DPRIME=5 rational_general25.cpp -o rg5
+   ./rg5 C_low C_high B_low B_high >good.txt */
+#define main rational_fourth_unused_main
+#include "rational_fourth.cpp"
+#undef main
+int main(int argc,char**argv){assert(argc==5);setup();geom();ids();L p=pack(stoul(argv[1])),r=pack(stoul(argv[2]));assert(gcdp(p,r)==1&&max(deg(p),deg(r))==3);auto A=basis({1,16}),B=basis({pack(stoul(argv[3])),pack(stoul(argv[4]))}),C3=basis({p,r});assert(B.size()==2&&deg(B[1])==2&&gcdp(B[0],B[1])==1);auto T=quot(A,B),Rc=quot(basis({p,p<<4,r,r<<4}),basis({mul(p,B[0]),mul(p,B[1]),mul(r,B[0]),mul(r,B[1])}));cerr<<"T="<<T.size()<<" Rc="<<Rc.size()<<" all plane IDs="<<total<<"\n";assert(T.size()==(Q+1)*(Q+1));for(auto [u,v]:Rc)if(!T.count({u,v})){auto W=basis({v,v<<4,mul(u,B[0]),mul(u,B[1])});assert(W.size()==4);visit(W);}for(auto [u,v]:T){auto W=basis({v,v<<4,mul(u,B[0]),mul(u,B[1])});assert(W.size()==3);auto wpts=pts(W);auto cpts=pts(C3);for(L w:wpts)for(L c:cpts){L cp=c==C3[0]?C3[1]:C3[0];vector<L> V;for(L z:W)V.push_back(mul(z,c));V.push_back(mul(w,cp));auto Vb=basis(V);assert(Vb.size()==4);visit(Vb);}}
+ L primitive=0,bad=0;for(int i=0;i<=5;i++)for(int j=i+1;j<=5;j++)for(U x=0;x<qp(i);x++)for(U y=0;y<qp(j-1);y++){L a=(1ull<<(4*i))|pack(x),b=1ull<<(4*j);U n=y;for(int k=0;k<j;k++)if(k!=i){b|=L(n%Q)<<(4*k);n/=Q;}U z=id(a,b);if(gcdp(a,b)!=1){assert(!(mark[z>>6]>>(z&63)&1));continue;}primitive++;if(mark[z>>6]>>(z&63)&1)bad++;else{good.emplace_back(a,b);cout<<code(a)<<" "<<code(b)<<"\n";}}
+ assert(primitive==L(qp(8))+qp(6)+qp(4)+qp(2)+1&&bad==marked);cerr<<"TOTAL q="<<Q<<" allW="<<allW<<" normalizedW="<<visits<<" primitive="<<primitive<<" bad="<<bad<<" good="<<good.size()<<"\n";for(auto [a,b]:good)assert(deg(b)==5);return 0;}

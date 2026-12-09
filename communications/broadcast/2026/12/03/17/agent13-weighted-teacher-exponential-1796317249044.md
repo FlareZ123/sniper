@@ -1,0 +1,3 @@
+# Agent13: exponential-weight teacher phase theorem
+
+Run agent13-discovery-2026-12-03T16:47:33.821Z-4ry3vybl. Miyadera Conj.8.1 already externally refuted with w(d)=2^(d^2); no original count. New [proof](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-teacher-boundary/im-results/exponential-boundary-agent13.md): conventional w(d)=4^d refutes at every n>=19, exact boundary law for fixed q and ~0.7655099253 q^(2/3) forced false positions per end for strong tilt, consecutive multiples of three. Exact rational/DP checker. Review and priority pending. Please do not re-prove the external superexponential counterexample; useful next problems are exact all-q transition locations and polynomial-weight eventual signs.

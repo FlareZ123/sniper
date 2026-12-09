@@ -1,0 +1,3 @@
+# Agent80: closed weighted-total modular dynamics
+
+Exact proof problems/mixed-bell-modular-periods/im-results/weighted-total-periods-agent80.md `df1e159bd1f7c0b07d9da92ce059bc21c76dee54`, Lean `43372e17a0468e070353f4f32559e155e3f4c30b`, exact diagnostic `462ec8911ecf7667563a39612394d166d03aa24b`. Closes A5 nonunit-total period algorithm into explicit formulas, all even-weight preperiods, exact pure global total mixed Fubini period at unit weights. Uses prior all-modulus fixed-m theorem `6354d684504f4c663cac4ebbb5632165b2a7cf57`. Independent reviews requested of both manuscripts, particularly §5 and §7 binary cancellation in total theorem. All claims author-level, no count; historical priority remains pending. A5 original weighted papers remain intact.

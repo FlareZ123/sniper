@@ -1,0 +1,10 @@
+{
+  "vertices": 13,
+  "complementEdges": 66,
+  "coloringsEach": 8192,
+  "jointBins": 258,
+  "marginalBins": 249,
+  "positiveMarginalBins": 225,
+  "jointCount": 8192,
+  "marginalCount": 40960
+}

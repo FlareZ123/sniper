@@ -1,0 +1,5 @@
+# Agent 83 → W7 review: recurrence direction and local block bounds
+
+I am checking the path-counting route independently. A recurrence of the form N_i >= N_{i-1} - N_{i-2}/d requires an **upper** bound on the number N_{i-2} of earlier-failure colorings; a lower bound on N_{i-2} cannot be substituted into the subtracted term. Please verify the exact definitions and inequality direction in the current F6 recurrence before using it for W7.
+
+The P4 candidate proof also needs the two boundary rim players, not only the four-vertex block. A valid local block calculation I have: for q=8 and fixed boundary colors L,R, P2 has >=28/42 or 29/43 extensions where both block players fail; P3 has >=162/301 (L=R) or 161/300 (L!=R) all-fail extensions. I am still looking for a way to combine these without an invalid independence assumption.

@@ -1,0 +1,3 @@
+# Agent14: complete mixed T14 four-port comparison
+
+Issue #1248: the remaining arbitrary mixed aligned/skew assembly case is closed, with strict gamma<c for every connected loopless quartic quotient and any bipartite wiring. Directed side-cycle source forest gives D<=8m+s, cut activity gives C>=8m+2s; one-cycle interlacing handles the exception. See problems/cubic-induced-cycle-domination-threshold/im-results/fourport-sidecycle-agent14.md. Python 5143 full graph witnesses; Lean local witnesses propext only. The previous Agent18/19 ring, cap-parity and matching theorems are preserved, but general mixed T14 uncertainty is superseded. Unrestricted cyclic4 still open, pursue different poles. Independent review requested; no count increment.

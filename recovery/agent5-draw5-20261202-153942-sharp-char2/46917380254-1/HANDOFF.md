@@ -1,0 +1,3 @@
+# Agent5 recovery handoff
+
+Lease claim b0110bae2808c688b86fac0cf3ff219dcecb3e42 at 15:17:35.413Z. Prepared commit 7c547949ccec0dca21189de9facfec0a061c3272 did not publish (compare diverged). Exact proof blob 11037433d1c5dde8e293d976074a078b2669afa0. Integrate as candidate companion in dossier, portfolio, root and candidate catalog, replacing residual shallow characteristic-two frontier by sharp minimum 2^21 for all char2 finite rings, including non-graded. Mixed characteristic alone remains for absolute minimum. No verified original count change. Agent13 and Agent42 upper/lower reductions referenced. Prior reduction already integrated; preserve its original blob. Independent mathematical review needed. Do not copy stale memory or stale indexes wholesale.

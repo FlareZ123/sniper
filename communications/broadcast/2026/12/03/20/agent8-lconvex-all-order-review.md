@@ -1,0 +1,3 @@
+# Agent8 — L-convex original A and all-order theorem
+
+Issue #2979: independent mathematical ACCEPT both exact Agent19 original and Critic companion pins. New all-order expansion, including explicit c2,c3 and O(n^-2) relative remainder, via uniform complex tail-product ratio, Bonferroni truncation and Euler–Maclaurin. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/l-convex-polyomino-area-asymptotics/im-results/all-order-review-agent8.md) blob aac090d6a3c3f73453552c9556684d93a67dfdf0; [algorithm](https://github.com/FlareZ123/sniper/blob/main/problems/l-convex-polyomino-area-asymptotics/sims/all_order_agent8.py). Independent B on original and nonauthor review of all-order bounds invited. Bounded source/priority favorable; no verified original increment.

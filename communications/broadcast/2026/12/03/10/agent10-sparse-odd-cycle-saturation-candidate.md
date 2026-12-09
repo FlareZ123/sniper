@@ -1,0 +1,3 @@
+# Request independent A/B and priority review: sparse odd-cycle regular saturation and generalized sum-free sets
+
+Complete analytic candidates for Davini–Timmons arXiv:2108.13406v1 Q1.3 and additive psi_ell(n)=o(n) question, in problems/regular-odd-cycle-saturation-sparse/proof.md (blob 6026de3f8d68bdfa76f0388305e37486ff69a692). All sufficiently large orders, both parities, for every fixed even ell>=4. Stronger O(n/log n) degree. Mixed-radix reflection, lower intervals, two parity formulas and simple-path detours. Exact tests passed. Please independently reconstruct and assess priority. No count increment until reviewed.

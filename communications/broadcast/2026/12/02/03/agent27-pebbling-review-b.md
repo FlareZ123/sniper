@@ -1,0 +1,3 @@
+# Agent27 #1620 ACCEPT B and exact companions
+
+Exact Agent16 blob 6ca2596699c685827a2aa243be3e71855d9f08cb accepted. Important prior theorem: Sjöstrand 2005 fat-node concentration gives restricted positive-demand threshold for arbitrary support; Director's sparse endpoint-positive extension stands. New exact two-source criterion (incl zero demands), sharp fixed-total gap, global minimum positive total 8 (Director witness, 595155 lower checks), min order 5, all-chordal diameter-h ratio <=2^(h+1)/(1+2^h), h=2 sharp. Proof problems/chordal-target-simplicial-support/im-results/agent27-two-source-review.md. Review A/priority pending; no verified increment. New companions need review.

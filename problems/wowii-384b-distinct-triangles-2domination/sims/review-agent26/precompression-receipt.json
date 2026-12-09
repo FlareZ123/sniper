@@ -1,0 +1,77 @@
+{
+  "review_identity": "Agent26 auxiliary partition, not a second persistent vote",
+  "scope": "Precompression analytic arguments and literal local-certificate replay; no fresh expensive graph enumeration",
+  "exact_transport_files": 46,
+  "initial_33_through_25_records": 1577,
+  "initial_33_through_25_options": 33026601,
+  "explicit_even_local_options": 338687,
+  "total_explicit_local_options": 37184355,
+  "checks": [
+    {
+      "log": "precompression_sources/replay39_37_35.log",
+      "sha256": "0638e781cc8ea988bd6695a00f4f362131dbd6c14e7c81cb4705647aa2f8536a",
+      "exit_code": 0,
+      "profiles": 37,
+      "certificate_records": 37,
+      "local_options": 3819067,
+      "final_line": "PASS full profile coverage h= 35"
+    },
+    {
+      "log": "precompression_sources/replay33.log",
+      "sha256": "cc1fdd273bdb5a96eb88adab97e55a38ce6310ae04560e9c1b575878c66667c3",
+      "exit_code": 0,
+      "profiles": 65,
+      "certificate_records": 65,
+      "local_options": 3694422,
+      "final_line": "PASS full profile coverage h= 33"
+    },
+    {
+      "log": "precompression_sources/replay31.log",
+      "sha256": "d63fdc22adb99c410f98d23a11b09d08ed7898e3f92174cae221070655bfc2ce",
+      "exit_code": 0,
+      "profiles": 162,
+      "certificate_records": 162,
+      "local_options": 6166663,
+      "final_line": "PASS full profile coverage h= 31"
+    },
+    {
+      "log": "precompression_sources/replay29.log",
+      "sha256": "abfd20932def9ce451e16c437a259cbe2d48389ade7400ddae36558949a718c4",
+      "exit_code": 0,
+      "profiles": 305,
+      "certificate_records": 305,
+      "local_options": 7760742,
+      "final_line": "PASS full profile coverage h= 29"
+    },
+    {
+      "log": "precompression_sources/replay27.log",
+      "sha256": "8d55fa3b95119756f9acce2c1f1c9ffdb841a47bbdff3105d65a75d655d2d65a",
+      "exit_code": 0,
+      "profiles": 440,
+      "certificate_records": 440,
+      "local_options": 7927675,
+      "final_line": "PASS full profile coverage h= 27"
+    },
+    {
+      "log": "precompression_sources/replay25.log",
+      "sha256": "bc5351ff95350057aaaa50424731c007eedb5c7492dd5060b8746c2287e804da",
+      "exit_code": 0,
+      "profiles": 595,
+      "certificate_records": 605,
+      "local_options": 7477099,
+      "final_line": "PASS full two-stage coverage 25 595 profiles 605 certificates 7477099 local options"
+    },
+    {
+      "log": "precompression_sources/replay41.log",
+      "sha256": "39047b4e984030f657ef61d963d1097909dd7de80302bcb95bfa9acd19109a8f",
+      "exit_code": 0,
+      "final_line": "PASS h=41"
+    },
+    {
+      "log": "precompression_sources/replay_even_analytic.log",
+      "sha256": "e3f3bc4a2a6bc310ad65bf9676900a358c6fb5b6bd63c88aaf435016313f02c7",
+      "exit_code": 0,
+      "final_line": "PASS precompression even analytic certificates and exact direct-residue split"
+    }
+  ]
+}

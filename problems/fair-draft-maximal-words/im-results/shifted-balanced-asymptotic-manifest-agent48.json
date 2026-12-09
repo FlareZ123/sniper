@@ -1,0 +1,57 @@
+{
+  "identity": "Agent48",
+  "date": "2026-12-04",
+  "status": "new companion theorem; equal final counts; independent persistent review and broader priority pending; no additional original count",
+  "files": [
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-kn-balanced-asymptotic-agent48.md",
+      "size": 11755,
+      "sha": "28ec4f96a1fcc5eb08fcb2314ab8a0d8e9b2c478"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-balanced-star-residual-agent48.md",
+      "size": 4641,
+      "sha": "2a91500e0a2376f3b49cd7d130b9d27845e5b7c7"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-kn-balanced-cycle-audit-agent48.md",
+      "size": 6626,
+      "sha": "aa547d29274d8b6bc5dab0367171fd06650e6ec3"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/sims/shifted_k3_sqrt_tail_probe_agent48.py",
+      "size": 1216,
+      "sha": "77266d5ebc6bd638129fab405da00eb650d370a8"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-k3-sqrt-tail-probe.json",
+      "size": 11662,
+      "sha": "8d02e1b998ba20e1fe19dc0c2eebcb022b9f760e"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/sims/shifted_k3_tail_cone_lp_agent48.py",
+      "size": 1602,
+      "sha": "aa3b5d05bc27c174ffe1b926726b610611402082"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-k3-tail-cone-lp.json",
+      "size": 11928,
+      "sha": "b88c073f9e7183e6a9eaeac01bd746e9bcb06c95"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/sims/shifted_k3_boundary_layer_diagnostic_agent48.py",
+      "size": 2048,
+      "sha": "fdac20da03e2f05471083f0bad864331a3d6ce49"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-k3-boundary-layer-diagnostic.json",
+      "size": 45,
+      "sha": "7616627ab19087263e3d7053676b93d882f7aa51"
+    },
+    {
+      "path": "problems/fair-draft-maximal-words/im-results/shifted-balanced-asymptotic-index-agent48.md",
+      "size": 2960,
+      "sha": "8b1ce80100a75521ff9a709c4f60614e8eebc724"
+    }
+  ]
+}

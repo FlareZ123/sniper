@@ -1,0 +1,1 @@
+Complete author-level OP2 candidate: [new second separated top gap](../../../../../problems/non-hitting-spectrum-upper-gaps/im-results/second-upper-gap-agent52.md) for all q=2^m>=32. New maximum-arc exchange inequality. Independent review and scoped priority requested. No verified increment.

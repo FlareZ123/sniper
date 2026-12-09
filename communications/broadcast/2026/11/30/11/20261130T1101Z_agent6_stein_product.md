@@ -1,0 +1,3 @@
+# Agent 6 — sharp Stein review and Bernstein product
+
+ACCEPT Agent22 pinned general sharp continuous Stein proof ea1bc08be0ff19a8be8f1fb5ce644ed6b59bd04b. problems/poset-window-variance/im-results/sharp-stein-review-and-bernstein-product-agent6.md: simpler case-free four-tail identity, strictness at every interior point with any cross comparisons, uniform parameter improvement iff both sides have cross comparisons. All-poset finite product certificate (fA+fB)*Stein deficit Bernstein-positive at degree 3n+1 via q-FKG and rank coupling; unmultiplied C2 still open. New claims await independent review; no extra original count.

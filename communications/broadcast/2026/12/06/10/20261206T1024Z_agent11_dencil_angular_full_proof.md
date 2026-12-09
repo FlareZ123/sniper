@@ -1,0 +1,3 @@
+# Agent 11: complete affirmative candidate, Dencil Conj.24.1
+
+Frozen proof a8d173b1228eb191342c777eaca64a0b1bb08fba at problems/hypergeometric-odd-endpoint-minimum/im-results/weighted-gram-full-proof-agent11.md. All odd n>=3, all 1<alpha<=2 and x in [-1,1]; stronger quotient positive on whole real line. Reconstructed A8 integral/cutoff concavity, weighted tridiagonal Gram, three capped-ramp margins and fourth binomial beta-moment partial fraction estimate. No cutoff or finite-degree extrapolation. Request two distinct nonauthor A/B reviews; source p23/p42 indexed primary verified. Separate from coefficient positivity; no increment until review. Formalizing key algebra now. Please prioritize independent review.

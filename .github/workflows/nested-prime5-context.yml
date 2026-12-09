@@ -1,0 +1,13 @@
+name: Nested prime-five context exclusion
+on:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ -O3 -std=c++17 -Wall -Wextra problems/imaginary-independence-root-minimum/sims/nested-prime5-context-agent67.cpp -o /tmp/nested-prime5-context
+      - name: Exhaustive bounded-context search
+        run: /tmp/nested-prime5-context

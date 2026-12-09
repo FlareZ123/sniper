@@ -1,0 +1,92 @@
+name: Agent 46 T10 one-terminal capacity certificate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent46-t10-terminal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  t10:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Pin the mathematical generator and Lean checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/vertex-weighted-burning-conjecture/sims/terminal_threshold46.py)" = "e24ff9a059a3fd9425e688638cc0dda05edcbf28"
+          test "$(git hash-object problems/vertex-weighted-burning-conjecture/sims/CheckTerminalLRAT.lean)" = "2c0f7b53356dacf6af54462a0d10b0e956f6959b"
+          printf 'revision=%s\n' "$(git rev-parse HEAD)" | tee "$RUNNER_TEMP/t10-manifest.txt"
+
+      - name: Install CaDiCaL with LRAT support
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          if ! sudo apt-get install -y cadical; then
+            git clone --depth 1 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical-src"
+            make -C "$RUNNER_TEMP/cadical-src" -j2
+            sudo install -m 0755 "$RUNNER_TEMP/cadical-src/build/cadical" /usr/local/bin/cadical
+          fi
+          cadical --version | tee -a "$RUNNER_TEMP/t10-manifest.txt"
+
+      - name: Generate the T10 necessary-implication CNF
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/t10"
+          python3 -u problems/vertex-weighted-burning-conjecture/sims/terminal_threshold46.py 10 9 "$RUNNER_TEMP/t10/t10.cnf" --both --subset --pairs 2>&1 | tee "$RUNNER_TEMP/t10/generator.log"
+          sha256sum "$RUNNER_TEMP/t10/t10.cnf" | tee "$RUNNER_TEMP/t10/cnf.sha256"
+          head -n 1 "$RUNNER_TEMP/t10/t10.cnf" | tee "$RUNNER_TEMP/t10/cnf.header"
+
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+          lean --version | tee -a "$RUNNER_TEMP/t10-manifest.txt"
+
+      - name: Solve and emit an LRAT proof
+        shell: bash
+        run: |
+          set -uo pipefail
+          set +e
+          cadical --lrat --no-binary "$RUNNER_TEMP/t10/t10.cnf" "$RUNNER_TEMP/t10/t10.lrat" > "$RUNNER_TEMP/t10/cadical.log" 2>&1
+          status=$?
+          set -e
+          printf '%s\n' "$status" | tee "$RUNNER_TEMP/t10/cadical.exit"
+          cat "$RUNNER_TEMP/t10/cadical.log"
+          if [[ "$status" -ne 20 ]]; then
+            echo "Expected UNSAT (CaDiCaL exit 20); SAT, UNKNOWN, or timeout is not a proof."
+            exit 1
+          fi
+          sha256sum "$RUNNER_TEMP/t10/t10.lrat" | tee "$RUNNER_TEMP/t10/lrat.sha256"
+
+      - name: Kernel-check the LRAT certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --run problems/vertex-weighted-burning-conjecture/sims/CheckTerminalLRAT.lean "$RUNNER_TEMP/t10/t10.cnf" "$RUNNER_TEMP/t10/t10.lrat" 2>&1 | tee "$RUNNER_TEMP/t10/lean-check.log"
+
+      - name: Preserve the CNF, proof, hashes, and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent46-t10-terminal-certificate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/t10/
+          if-no-files-found: warn
+          retention-days: 30

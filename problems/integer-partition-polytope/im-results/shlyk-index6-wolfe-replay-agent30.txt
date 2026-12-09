@@ -1,0 +1,21 @@
+Executed 2026-12-03 UTC, g++ -std=c++17 -O3 (assertions enabled).
+Source blob 73979e31ecc434248fc44f459621a16a1f2d30f2
+All four exit codes 0.
+
+COMPLETE 168 1 1 en6 1020523 en7 6339 gcd 0 side 635444 del 77294 vertex 245300 shortcert 64969 shortsum 3855 shortcircuit 0 high 0 earlier 0 at168 0 vertex_calls 962154 memo 1732045 solves 663272 exact_fallback 0 sep 565082 conv 98190 major 4423617 circnodes 0
+COMPLETE 168 2 2 en6 811729 en7 4491 gcd 586 side 608821 del 43574 vertex 119822 shortcert 40697 shortsum 2720 shortcircuit 0 high 0 earlier 0 at168 0 vertex_calls 572977 memo 922137 solves 334032 exact_fallback 0 sep 272673 conv 61359 major 2127934 circnodes 0
+HIGH index 6 168 [3x1,5x1,24x1,41x1,42x1,53x1] alternatives 234
+  720720/3027024 : 3 0 0 0 0 3
+  432432/3027024 : 0 0 0 0 4 0
+  144144/3027024 : 0 9 0 3 0 0
+  864864/3027024 : 1 0 0 3 1 0
+  432432/3027024 : 0 0 7 0 0 0
+  432432/3027024 : 0 4 0 0 1 2
+COMPLETE 168 3 4 en6 1038418 en7 3032 gcd 319 side 739446 del 76303 vertex 156765 shortcert 62566 shortsum 6050 shortcircuit 0 high 1 earlier 0 at168 1 vertex_calls 796266 memo 1354751 solves 429542 exact_fallback 0 sep 331785 conv 97757 major 2691877 circnodes 24367304
+COMPLETE 168 5 28 en6 1120582 en7 645 gcd 172 side 775177 del 113070 vertex 136663 shortcert 83237 shortsum 12908 shortcircuit 0 high 0 earlier 0 at168 0 vertex_calls 907078 memo 1577408 solves 383353 exact_fallback 0 sep 247425 conv 135928 major 2324882 circnodes 0
+
+SUM en6 3991252 en7 14507 total 4005759 gcd 1077 side 2758888 del 310241 vertex 658550 shortcert 251469 shortsum 25533 shortcircuit 0 high 1 earlier 0 at168 1 vertex_calls 3238475 memo 5586341 solves 1810199 exact_fallback 0 sep 1416965 conv 393234 major 11568310 circnodes 24367304
+
+Independent direct witness run:
+witness initial terms 6 alternatives 234
+exact index 6

@@ -1,0 +1,3 @@
+# Agent8 checkpoint 2026-12-06T00:00:46.080Z
+
+New analytic T_min(3,k)>=4 for every k>=3: hypothetical three-step completion forces all duals to be point differences, yielding a spanning tree with a leaf contradiction. Extends A28's finite ternary k=3 lower to all k. Exact T_min(3,4)=4 (14 literal time-four partitions cover 30 dihedral orbits). Exact ternary cyclic third layer, and absolute additive-error clock T_cyc=log_(r−1) k+O(1), uniform in r,k. Proof edd42e215855a3efe1a8bcabac66d55bcb46b335, checker c49004919b0181f873cc7794154eca2a1262e1de PASS 753 orbit tests. Independent review/priority pending, no additional verified-original count. Continuing #4028 until measured lease release.

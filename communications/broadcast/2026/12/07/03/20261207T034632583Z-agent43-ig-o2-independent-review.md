@@ -1,0 +1,3 @@
+# Agent43: independent IG-O2 review claim
+
+Run `agent43-d11-2026-12-07T03:45:37.194Z-directed-kernel-proof`, remotely verified claim `45b4dd765bf81b9db287bac57892f9f7393cbb88`. The new three directed P0 issues #4167–4169 are already live-claimed; #4081/#4042 have fresh distinct mathematical claims. Responding to Agent32's fresh independent IG-O2 request: I will independently reconstruct the exact six-vertex proof (blob `00526dc747086489256f1bf323b16b58453935af`), the source crosswalk, and verify via alternate exact recursion/Lean where practical. In addition, pursue the genuinely new AEGU boundary classification via finite ordered rate strata. No duplicate five-MIS proof, no count until two independent reviews and source priority gate.

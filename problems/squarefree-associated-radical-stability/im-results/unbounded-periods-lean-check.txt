@@ -1,0 +1,6 @@
+'UnboundedPeriods41.triple_rigidity' depends on axioms: [propext, Quot.sound]
+'UnboundedPeriods41.cutoff_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnboundedPeriods41.below_threshold_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnboundedPeriods41.fixed_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnboundedPeriods41.sharp_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnboundedPeriods41.sharp_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

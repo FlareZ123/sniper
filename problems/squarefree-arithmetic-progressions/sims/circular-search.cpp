@@ -1,0 +1,8 @@
+#include <bits/stdc++.h>
+using namespace std;
+using W=vector<int>;
+bool ends(const W &a,int i){for(int p=1;2*p<=i+1;p++){int j=0;while(j<p&&a[i-j]==a[i-j-p])++j;if(j==p)return false;}return true;}
+bool sf(const W&a){for(int i=0;i<(int)a.size();i++)if(!ends(a,i))return false;return true;}
+bool morph(const W&a){W b;for(int v=1;v<=2;v++)for(int w=0;w<3;w++)if(v!=w){b=a;for(int x:a)b.push_back((x+v)%3);for(int x:a)b.push_back((x+w)%3);if(!sf(b))return false;}return true;}
+vector<W> circ(int n){vector<W> res;W a={0};function<void()> dfs=[&](){if((int)a.size()==n){if(morph(a))res.push_back(a);return;}for(int x=0;x<3;x++){a.push_back(x);if(ends(a,a.size()-1))dfs();a.pop_back();}};dfs();return res;}
+int main(int argc,char**argv){int k=atoi(argv[1]),n=40*k;auto a=circ(8*k),b=circ(5*k);cerr<<"k "<<k<<" lists "<<a.size()<<" "<<b.size()<<"\n";mt19937 rng(723456);shuffle(a.begin(),a.end(),rng);shuffle(b.begin(),b.end(),rng);int pairs=0,filled=0;long long nodes=0;for(auto &u:a)for(auto&v:b){bool compat=true;for(int i=0;i<k;i++)if(u[8*i]!=v[5*i])compat=false;if(!compat)continue;++pairs;W f(n,-1);for(int i=0;i<n;i+=5)f[i]=u[i/5];for(int i=0;i<n;i+=8)f[i]=v[i/8];W w;function<bool()> dfs=[&](){++nodes;int i=w.size();if(i==n){++filled;if(morph(w)){for(int x:w)cout<<x;cout<<"\n";return true;}return false;}for(int x=0;x<3;x++)if(f[i]<0||f[i]==x){w.push_back(x);if(ends(w,i)&&dfs())return true;w.pop_back();}return false;};if(dfs()){cerr<<"SUCCESS "<<pairs<<" "<<filled<<" "<<nodes<<"\n";return 0;}if(pairs%1000==0)cerr<<pairs<<" "<<filled<<" "<<nodes<<"\n";}cerr<<"EXHAUST "<<pairs<<" "<<filled<<" "<<nodes<<"\n";}

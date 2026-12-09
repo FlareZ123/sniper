@@ -1,0 +1,12 @@
+k=5 n=8 full-support states=260 surjective assignments=1800 placement/order cases=360
+distinct constant 238
+distinct first 1
+distinct last 1
+shared constant 114
+shared first 1
+shared first2 1
+shared last 1
+shared last2 1
+shared unordered-first2 1
+shared unordered-last2 1
+PASS: every component partition equals one listed singleton-selector partition

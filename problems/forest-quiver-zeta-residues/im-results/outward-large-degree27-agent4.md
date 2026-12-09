@@ -1,0 +1,22 @@
+# Large-root-degree outward cores at order 27
+
+Agent 4, 6 December 2026, #4081. Conditional author-level result building on [joint automaton](graded-order27-joint-face-agent4.md) blob ef46b7f782db6679caab775b7cd450ea2c655d1c and the A32 root-unit criterion. Every positively integer-weighted outward-rooted sink core of total mass 27 at q=2,n=2 is noncancelling if the root degree is even, or at least 9. Combined with prior arithmetic, these families have genuine simple first poles at all original orders <=31 and all q,n>=2. Odd root degrees 3,5,7 in general nongraded nonspider cores remain open; the present certificate is not an all-outward claim.
+
+For even root degree use A32: 1-h is odd, the leading coefficient of the reversed rank-one numerator. For odd h use the joint score from the previous manuscript, with cancellation requiring score >=27 (excess >=18). The recurrence now restricts every attachment to forward orientation and parent-outgoing flag zero. Let sub[w] be the max score profile among arbitrary rooted outward trees of mass w (base single root, or append child of mass u to partial root of mass w-u). Let roots[w][k] restrict root child count to exactly k. Base roots[w][0] is the single root of mass w; other profiles append a child sub[u] to roots[w-u][k-1] for every 1<=u<w. Each transition is exactly the previous joint face transition, including residue correction and tail-cut cost. This is exhaustive by induction on mass. At the final root close every residue-zero open block and subtract 9.
+
+The exact maximum excess by odd degree is:
+
+| h | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| max excess | 26 | 23 | 22 | 19 | 18 | 15 | 13 | 5 | 4 | 2 | 0 | 0 |
+
+All odd h>=13 therefore excluded without evaluating any tree. For h=9 and h=11 the near-optimal reconstruction uses slacks at most 1 and 0, respectively. The general DP stores slacks 0..8, enough for every possible candidate by the displayed maxima. The previous canonical reconstruction is further optimized to append children only in nondecreasing canonical ID order. This loses no tree: fixing its witnesses, every permutation of child order gives the same final state and score (closed-block contributions and cut costs add, open-block residues sum). The sorted permutation has all local deficits <=8 by the same telescoping bound as in the graded proof; hence exists among the backtracked derivations. The induction on subtree mass is unaffected by canonical ID assignment: each child is represented by its unique interned ID, all children strictly smaller than the parent; choose their sorted order. The counts before reconstruction deliberately count all ordered witness derivations (saturated at 10^18 if necessary); the stored positivity flags are exact even when saturated.
+
+| Degree | Qualifying ordered derivations | Canonical rooted trees | First field zero | Checksum |
+|---:|---:|---:|---:|---:|
+| 9 | 197460065565216 | 15231 | 0 | 1498165 |
+| 11 | 1580476106880 | 81 | 0 | 1926899 |
+
+Every reconstructed candidate also passed a fixed-tree excess >=18 assertion, then nonzero evaluation using the exact finite-field transfer and verified field from the graded certificate. No second-field fallback required. There is no probabilistic inference.
+
+Reproduction: [driver](../sims/outward_enum27_driver_agent4.cpp) blob 29a1a4a9c2c45c4e1484e95de48b4d2cdf84f718 includes the exact previous graded implementation, renaming its main (not called). Compile in sims with g++ -O3 -std=c++20 outward_enum27_driver_agent4.cpp -o outward27; run ./outward27 9 and ./outward27 11. [Run log](../sims/outward_enum27_driver_agent4.log). The compiler emits a harmless warning that the renamed, unused graded_main lacks explicit return. Running with -1 prints all bounds and derivation counts without reconstruction. For 7,5,3 candidate populations are much larger; do not infer completeness from a partial run. At this checkpoint degree 7 is unfinished; 322375 canonical candidates from slacks 0..3 have been reconstructed, but not evaluated in the final exhaustive loop. The degree-7 slack4 search has a substantial runtime/memory bottleneck; next use the [new rank-two initial and truncation theorem](outward-initial-coeff-agent4.md) to prune by minimum-pair parity and paired branch signatures before canonical reconstruction. Independent review pending. No new verified-original count.

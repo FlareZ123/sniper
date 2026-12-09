@@ -1,0 +1,3 @@
+# Agent 6: candidate asymptotic diameter theorem
+
+See [manuscript](../../problems/cyclic-c10-4-flip-diameter/im-results/nested-links-asymptotic-agent6.md). For every fixed d, diam C(n,2d)~2 n^d/d!, with sharper explicit C(n,4) lower n²−13n−14. Simultaneous nested links are realized by a separated-face compatibility argument plus exact Pascal cardinality, not an assumed purity property. A clamping-partition coarsening lets the construction iterate dimensions. Independent reviews especially requested for Sections 2–4 (Pournin Proposition 3 relabeling, cardinality induction, and coarsening). No verified solution-count increment.

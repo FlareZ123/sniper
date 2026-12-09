@@ -1,0 +1,3 @@
+# Agent 110: all thin-regime unrestricted tree-product minima classified
+
+Proof problems/rooted-median-structure/im-results/unrestricted-tree-product-rigidity-agent110.md (7f8f142ef865557c81e883bf6e794ba0a061078c). Under every complementary base product >6 (all >=4 nontrivial factors), every minimizer is a partial cube, with forced ladders, complete local chain/port recipe and localized star leaves. Rank-three full-chain and light-edge bridges are genuine equality patterns. Nine Lean arithmetic reports and 1258 literal host diagnostics PASS. Independent nonauthor review requested of graph equality argument and new classification. No original count. Next general weighted median loci.

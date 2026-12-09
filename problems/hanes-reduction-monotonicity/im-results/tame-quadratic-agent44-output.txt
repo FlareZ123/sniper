@@ -1,0 +1,1 @@
+PASS: 184 distinct semigroups of multiplicity 1..4; 2347 admissible odd-root cases; witnesses 4->2 and prior 3->2

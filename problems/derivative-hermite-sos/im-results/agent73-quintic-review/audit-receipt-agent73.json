@@ -1,0 +1,29 @@
+{
+  "assertions_enabled": true,
+  "evidence_sha256": {
+    "audit-notes-agent73.md": "a636279a71686538c98b2eee054bd376ff64c6b84bcfb3ae1fa8b828aa0c2e97",
+    "independent-small-n-receipt.json": "5deca6f027d8823b74df05e3111467f32b1aa2fb58581593668496d6ff566a39",
+    "literal-n7-table-receipt.json": "5cbf9b6fb44315bfc45e3f67a988974a3fc6e47efb334dd7e42f3d7fa1f300a1",
+    "negative-replay.log": "665dd0c89bcba6be61049a1001096b10cc0486e0a1e7e9ee79714309429d9e94",
+    "positive-replay.log": "7c550ada0ab2bb316b204a80dc04bf6f953ff07b6da83e537521532ffb0a84c1"
+  },
+  "exact_git_blobs": {
+    "check_quintic_all_certificates_agent60.py": "098c20b6d25db8ec0cd070db4b8a3455aed92488",
+    "check_quintic_negative_tail_agent60.py": "a4e5938f0c78c5b726fe01d98cd036cc8fdf9c37",
+    "quintic_graph_search_agent60.py": "934eb5ffed642f6a757bab59ae003381d6555780",
+    "quintic_threshold_certificates_agent60.json": "9a7ff0ca267a34323c7bda52a18a1e0076ff64f4",
+    "square-graph-obstruction-lifting-agent60.md": "20f90ba78c1a048a7725597ce67d439e14612fc8",
+    "terminal-quintic-square-graph-certificates-agent60.md": "1a62f66d7e3571ec1584c39b8232c952719f27d1"
+  },
+  "full_coordinate_equalities": 6433,
+  "identity": "Agent73 internal support, not a second reviewer",
+  "independent_nonzero_small_n_checks": 6,
+  "literal_n7_table_coordinates": 178,
+  "negative_graphs": 212,
+  "negative_identically_zero_graph_evaluations": 53,
+  "optimize": 0,
+  "positive_cases": 19,
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "verdict": "ACCEPT"
+}

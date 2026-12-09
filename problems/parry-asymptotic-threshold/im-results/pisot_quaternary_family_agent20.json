@@ -1,0 +1,433 @@
+{
+  "status": "PASS",
+  "digits": [
+    "p",
+    "1",
+    "2",
+    "p-1"
+  ],
+  "domain": "all integer p>=30 for exact maximum and strict gap",
+  "unique_maximizing_depth": 6,
+  "Q6_coefficients_ascending_in_p": [
+    17,
+    32,
+    24,
+    8,
+    4,
+    1
+  ],
+  "P6_coefficients_ascending_in_p": [
+    9,
+    22,
+    14,
+    16,
+    6,
+    1,
+    1
+  ],
+  "schur_certificate": {
+    "domain": "all integers p>=3 (analytic factors in fact hold for real p>2)",
+    "root_counts_in_reverse_chain": [
+      0,
+      1,
+      2,
+      0,
+      3
+    ],
+    "records": [
+      {
+        "degree": 4,
+        "coefficient_polynomials_ascending_in_p": [
+          [
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            -1
+          ],
+          [
+            -2
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "dominance_polynomial_ascending_in_p": [
+          0,
+          2,
+          -1
+        ],
+        "leading_modulus_relation_to_constant": "<",
+        "next_polynomial_scale_ascending_in_p": [
+          1
+        ]
+      },
+      {
+        "degree": 3,
+        "coefficient_polynomials_ascending_in_p": [
+          [
+            0,
+            2,
+            -1
+          ],
+          [
+            2,
+            -3
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            -2,
+            1,
+            -1
+          ]
+        ],
+        "dominance_polynomial_ascending_in_p": [
+          -4,
+          4,
+          -1,
+          -2
+        ],
+        "leading_modulus_relation_to_constant": "<",
+        "next_polynomial_scale_ascending_in_p": [
+          1
+        ]
+      },
+      {
+        "degree": 2,
+        "coefficient_polynomials_ascending_in_p": [
+          [
+            -4,
+            4,
+            -1,
+            -2
+          ],
+          [
+            0,
+            2,
+            -7,
+            2
+          ],
+          [
+            4,
+            -8,
+            3,
+            -2
+          ]
+        ],
+        "dominance_polynomial_ascending_in_p": [
+          0,
+          32,
+          -64,
+          72,
+          -56,
+          16
+        ],
+        "leading_modulus_relation_to_constant": ">",
+        "next_polynomial_scale_ascending_in_p": [
+          0,
+          8,
+          -12,
+          4
+        ]
+      },
+      {
+        "degree": 1,
+        "coefficient_polynomials_ascending_in_p": [
+          [
+            4,
+            -2,
+            4
+          ],
+          [
+            -2,
+            7,
+            -2
+          ]
+        ],
+        "dominance_polynomial_ascending_in_p": [
+          12,
+          12,
+          -21,
+          12,
+          12
+        ],
+        "leading_modulus_relation_to_constant": ">",
+        "next_polynomial_scale_ascending_in_p": [
+          12,
+          12,
+          -21,
+          12,
+          12
+        ]
+      }
+    ]
+  },
+  "positive_polynomial_count": 12,
+  "positive_coefficient_count": 97,
+  "coefficient_table_sha256": "2c4ba711ef6b2f9a620821586e36e49eb833596a968e4fce3b2ef3eb613d824f",
+  "coefficient_rows": [
+    {
+      "n": 0,
+      "polynomial": "W_n",
+      "degree": 5,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 27778577,
+      "coefficients_ascending_in_p_minus_30": [
+        27778577,
+        4505072,
+        292344,
+        9488,
+        154,
+        1
+      ]
+    },
+    {
+      "n": 1,
+      "polynomial": "W_n",
+      "degree": 5,
+      "minimum_coefficient": 4,
+      "constant_coefficient": 102530618,
+      "coefficients_ascending_in_p_minus_30": [
+        102530618,
+        16893747,
+        1113882,
+        36736,
+        606,
+        4
+      ]
+    },
+    {
+      "n": 2,
+      "polynomial": "W_n",
+      "degree": 6,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 855659887,
+      "coefficients_ascending_in_p_minus_30": [
+        855659887,
+        166726986,
+        13533333,
+        585730,
+        14256,
+        185,
+        1
+      ]
+    },
+    {
+      "n": 3,
+      "polynomial": "W_n",
+      "degree": 6,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 821689082,
+      "coefficients_ascending_in_p_minus_30": [
+        821689082,
+        161385115,
+        13198646,
+        575291,
+        14094,
+        184,
+        1
+      ]
+    },
+    {
+      "n": 4,
+      "polynomial": "W_n",
+      "degree": 6,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 724393170,
+      "coefficients_ascending_in_p_minus_30": [
+        724393170,
+        145147300,
+        12115542,
+        539196,
+        13493,
+        180,
+        1
+      ]
+    },
+    {
+      "n": 5,
+      "polynomial": "W_n",
+      "degree": 6,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 687007463,
+      "coefficients_ascending_in_p_minus_30": [
+        687007463,
+        138523099,
+        11648245,
+        522785,
+        13206,
+        178,
+        1
+      ]
+    },
+    {
+      "n": 7,
+      "polynomial": "W_n",
+      "degree": 6,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 172198035,
+      "coefficients_ascending_in_p_minus_30": [
+        172198035,
+        53639739,
+        6052080,
+        338384,
+        10169,
+        158,
+        1
+      ]
+    },
+    {
+      "n": 8,
+      "polynomial": "W_n",
+      "degree": 7,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 996173491,
+      "coefficients_ascending_in_p_minus_30": [
+        996173491,
+        964523834,
+        168569695,
+        13306782,
+        572663,
+        13987,
+        183,
+        1
+      ]
+    },
+    {
+      "n": 9,
+      "polynomial": "W_n-2B",
+      "degree": 8,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 671276707,
+      "coefficients_ascending_in_p_minus_30": [
+        671276707,
+        23387261016,
+        5393404334,
+        534280001,
+        29415488,
+        971722,
+        19258,
+        212,
+        1
+      ]
+    },
+    {
+      "n": 10,
+      "polynomial": "W_n-2B",
+      "degree": 9,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 39685397227,
+      "coefficients_ascending_in_p_minus_30": [
+        39685397227,
+        707732525256,
+        185819499449,
+        21461435432,
+        1418215122,
+        58599451,
+        1549852,
+        25620,
+        242,
+        1
+      ]
+    },
+    {
+      "n": 11,
+      "polynomial": "W_n-2B",
+      "degree": 10,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 1217184415239,
+      "coefficients_ascending_in_p_minus_30": [
+        1217184415239,
+        21303227370876,
+        6288739090921,
+        830265518444,
+        64039974327,
+        3177231280,
+        105115028,
+        2318668,
+        32881,
+        272,
+        1
+      ]
+    },
+    {
+      "n": 12,
+      "polynomial": "W_n-2B",
+      "degree": 11,
+      "minimum_coefficient": 1,
+      "constant_coefficient": 36586208044319,
+      "coefficients_ascending_in_p_minus_30": [
+        36586208044319,
+        641097630495546,
+        210167871905466,
+        31219789655784,
+        2752971722017,
+        159418434089,
+        6332289783,
+        174701324,
+        3305343,
+        41042,
+        302,
+        1
+      ]
+    }
+  ],
+  "p30": {
+    "P_0_through_12": [
+      1,
+      31,
+      932,
+      27994,
+      840843,
+      25256047,
+      758605269,
+      22785907629,
+      684410730680,
+      20557357463930,
+      617472706016639,
+      18546768150745701,
+      557081479854505249
+    ],
+    "Q_0_through_12": [
+      0,
+      1,
+      33,
+      1024,
+      30789,
+      924824,
+      27778577,
+      834373442,
+      25061724401,
+      752768482585,
+      22610590527602,
+      679144804589300,
+      20399187055179464
+    ],
+    "W_0_through_12": [
+      27778577,
+      102530618,
+      855659887,
+      821689082,
+      724393170,
+      687007463,
+      0,
+      172198035,
+      996173491,
+      2188487245,
+      41202607765,
+      1218701625777,
+      36587725254857
+    ],
+    "critical_exponent": "44785489448/758605269",
+    "least_period_at_maximum": 758605269,
+    "attaining_factor_length": 44785489448,
+    "strict_gap_lower_bound": "671276707/15594919688853775447170"
+  }
+}

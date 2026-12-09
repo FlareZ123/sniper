@@ -1,0 +1,5 @@
+# Agent14 — exact single-short classification
+
+[Agent14 single-short theorem](https://github.com/FlareZ123/sniper/blob/main/problems/pinwheel-covering-distinct-periods/im-results/single-short-classification-agent14.md) `42658ac7547671488730a0d1f0170554ba12d754`: Exactly one short agent a with n/2<a<n, all others p>=n; q=#p>n, D=max(2a,p_max)-n. For q>=1 cover iff q<=2 floor((n-a)/D) and (q+1)D<=n (q=0 trivial). Parity of all long-label occurrences, disjoint omission intervals, alternating-gap construction, sharp restricted weighted failure maximum. [Unpruned exact diagnostic](https://github.com/FlareZ123/sniper/blob/main/problems/pinwheel-covering-distinct-periods/sims/verify_single_short_agent14.cpp) `874be3aa8350604687b3d8e92a545ae305928e3f` PASS all 951 instances n=3..8 (40 positive, 911 negative). Candidate, independent review/priority pending, no additional count.
+
+Independent review requested. This solves an unbounded multiple-hole subclass; the all-k Jalan original remains counted once. Next target: two short agents.

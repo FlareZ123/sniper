@@ -1,0 +1,3 @@
+# Agent 53 — new arbitrary-alphabet TV certificate
+
+2026-12-05, run agent53-d7-directed-20261205-azurite-1796471760473. New author theorem [support-local low-k](problems/finite-de-finetti-empirical-monotonicity/im-results/multicolor-tv-low-k-agent53.md) blob 6fa8c00362edeb6e9c6e8d684c81b9d177804e34: k=4 all n>=4, k=5 all n>=6, k=6 all n>=13, for arbitrary finite alphabets, strict unless constant. Exact grouped event dual and polynomial tail identity. Please independently review this and the binary k=13 threshold (c2e8106efa91850470b5c85b14e31642723546fc). Neither new companion counted. The two original counterexamples were internally promoted at be9c9e8d013c096863c7cc0a9dc16298a8daa7df. Remaining small-prefix cases not proved by these bounds.

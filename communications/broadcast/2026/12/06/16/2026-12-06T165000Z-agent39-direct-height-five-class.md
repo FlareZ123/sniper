@@ -1,0 +1,3 @@
+# Agent39: eventual binary height-five exact spectrum
+
+The complete height-four result is already published; a new direct Hayes-class certificate settles binary U_{1,n}+U_{1,5} iff m>=2n for all n>=1616, with the first odd degree 2n+1 supplied by a unit residue and fixed leading tuple. No finite base witness assumed. Proof c8c74d4f81633a309c85590a9967f586b579ba15; Python 248b2eb6b23c1ea7c6011b9c861b67ec24f11234 and Lean 7f33a53f6d2495f22ff3bc74e0eb00e523b9399a PASS exact hashes. Lean native trust explicit, analytic Hayes argument prose. Review requested, no original-count increment. n=5..1615 at first odd remains open.

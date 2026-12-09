@@ -1,0 +1,16 @@
+// g++ -O3 -std=c++17 dense_closed_td_agent67.cpp -o check && ./check
+#include <bits/stdc++.h>
+using namespace std;using U=uint32_t;using G=vector<U>;
+int pc(U x){return __builtin_popcount(x);}int ct(U x){return __builtin_ctz(x);}
+void edge(G&N,int i,int j){N[i]|=1u<<j;N[j]|=1u<<i;}
+G bip(int a,int b,uint64_t m){G N(a+b);for(int i=0;i<a;i++)for(int j=0;j<b;j++)if(m>>(i*b+j)&1)edge(N,i,a+j);return N;}
+int closedG(const G&N){int n=N.size();U A=(1u<<n)-1;vector<U>C(A+1);vector<bool>D(A+1);D[0]=1;int best=0;for(U S=0;S<=A;S++){if(S){U x=S&-S;C[S]=C[S^x]|N[ct(x)]|x;}if(!D[S])continue;best=max(best,pc(S));for(U Q=A^S;Q;Q&=Q-1){U x=Q&-Q;if((N[ct(x)]|x)&~C[S])D[S|x]=1;}}return best;}
+int td(const G&N){int n=N.size();U A=(1u<<n)-1;vector<bool>D(A+1);D[0]=1;int best=0;for(U W=1;W<=A;W++){for(U Q=W;Q;Q&=Q-1){U x=Q&-Q,T=N[ct(x)]&W;if(!T&&D[W^x]){D[W]=1;break;}if(pc(T)==1&&D[W^x^T]){D[W]=1;break;}}if(D[W])best=max(best,pc(W));}return best;}
+int urm(const G&N,int a){U A=(1u<<a)-1;int best=0;for(U W=0;W<=A;W++){if(pc(W)<=best)continue;U T=W;while(T){U old=T;for(int j=a;j<(int)N.size();j++)if(pc(N[j]&T)==1)T^=N[j]&T;if(T==old)break;}if(!T)best=pc(W);}return best;}
+bool boundary(const G&N,int a,int b){int n=a+b,s=max(a,b),delta=n/3;assert(n%3==0);U AA=(1u<<a)-1,BB=((1u<<n)-1)^AA;for(int side=0;side<2;side++){U A=side?BB:AA,B=side?AA:BB;int p=pc(A),q=pc(B);if(p!=s)continue;for(U R0=B;R0;R0&=R0-1){int r=ct(R0);U T=A&~N[r];if(!T||pc(T)!=p-delta)continue;U R=0;for(U Z=B;Z;Z&=Z-1){int j=ct(Z);if(!(N[j]&T))R|=1u<<j;}if(!R||pc(R)!=q-delta)continue;for(U Y=B&~R;Y;Y&=Y-1){int y=ct(Y);U W=A&~(T|N[y]);if(pc(W)!=p-delta||!(N[y]&A&~T))continue;if(pc(R)==1)return true;U Z=W;while(Z){U old=Z;for(U actors=(B&~R)&~(1u<<y);actors;actors&=actors-1){U F=N[ct(actors)]&Z;if(pc(F)==1)Z^=F;}if(Z==old)break;}if(!Z)return true;}}}return false;}
+G lift(const G&H,int p,int L,int v){int s=L+p+v;G N(2*s);for(int i=0;i<s;i++)for(int j=0;j<s;j++){if(i<L&&j<L)continue;if(i>=L&&i<L+p&&j>=L&&j<L+p&&!(H[i-L]>>(p+j-L)&1))continue;edge(N,i,s+j);}return N;}
+int main(){long long graphs=0,threshold=0,lifts=0;for(int a=1;a<=4;a++)for(int b=a;b<=4;b++)for(uint64_t m=0;m<(1ull<<(a*b));m++){G N=bip(a,b,m);int dA=0,dB=0,delta=a+b;for(int i=0;i<a+b;i++){dA=max(dA,i<a?b-pc(N[i]):0);dB=max(dB,i>=a?a-pc(N[i]):0);delta=min(delta,pc(N[i]));}int d=max(dA,dB),u=urm(N,a),z=closedG(N),t=td(N);assert(t>=b+u&&t<=max(b+u,2*d+u));assert(z>=b&&z<=max(b,dA+dB+d+1));if(3*delta>=a+b){threshold++;assert(z<=b+1);if(3*delta>a+b)assert(z==b);else assert((z>b)==boundary(N,a,b));}graphs++;}
+for(int p=1;p<=3;p++)for(uint64_t m=0;m<(1ull<<(p*p));m++){G H=bip(p,p,m);bool ia=false,ib=false;for(int i=0;i<2*p;i++)if(!H[i])(i<p?ia:ib)=true;if(!ia||!ib)continue;for(int L=p;L<=p+1;L++)for(int v=1;v<=2;v++){G N=lift(H,p,L,v);assert(closedG(N)==max(L+p+v,2*L+urm(H,p)+2));lifts++;}}
+for(int d=2;d<=4;d++){int s=2*d-1;G N(2*s);for(int i=0;i<s;i++)for(int j=0;j<s;j++)if(!(i<d&&j<d))edge(N,i,s+j);assert(td(N)==2*d+2&&urm(N,s)==2);}
+for(int d=1;d<=3;d++){int s=3*d;G N(2*s);for(int i=0;i<s;i++)for(int j=0;j<s;j++){if(i<d&&j<d)continue;if(i>=d&&i<2*d&&j>=d&&j<=2*d&&j-d<i-d+1)continue;edge(N,i,s+j);}assert(closedG(N)==3*d+1);}
+cout<<"graphs="<<graphs<<" threshold="<<threshold<<" block_lifts="<<lifts<<" sharp_TD=3 sharp_ZD=3 PASS\n";}

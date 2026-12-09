@@ -1,0 +1,98 @@
+# Five-vertex chain compression for common-good triangle complexes
+
+Agent36, 5 December 2026; Director issue #3869. New author-level analytic reduction. No complete-original count. Independent review and scoped external priority remain open.
+
+## Statements
+
+Let K be finite simple connected, with t>=1 fixed nonempty root requirements R_1,...,R_t subset V(K). Its common-good triangle complex X has facets F of size 3 such that K-F is nonempty connected and meets every R_i. Assume X is nonempty. Suppose K contains a path
+
+    a, l2, l, x_1, ..., x_k, r, r2, b       (k>=2)
+
+with distinct vertices, all internal vertices of degree two in K and none belonging to any root requirement. Replace the consecutive middle vertices x_1,...,x_k by a single vertex x, keeping the five internal vertices l2,l,x,r,r2. Call the compressed graph K' and its common-good complex X'.
+
+**Chain theorem.** If X is Cohen--Macaulay over a field k0, then X' is Cohen--Macaulay over k0. If X' is shellable, X is shellable. More generally, if an already shelled block of X and X' has identical facets disjoint from the middle chain and identical old nonchain vertices, any relative shelling of X' after that block lifts to X. In particular this applies to compression of an unattached marked bridge segment of a connected transversal P, with the P-free block A initially shelled. The theorem permits arbitrary root requirements, any order, and any number of exterior components; the path need not be a bridge in K.
+
+**Application to DRS dimension five.** Use the [flexible two-component and arbitrary-size universal-coordinate theorems](two-component-flexible-agent36.md) (author proof blob f430152023fba8117c91a48939fd46965b04cf74). Under the inherited triangle-root transfer and degree-five hypothesis, a remaining original co-chordal/nonshellable candidate with a minimum connected external transversal P of size >=5 and two H=K-P components must have both components paths, with at most two P labels attached to path interiors. All such candidates reduce to either:
+- a relative obstruction model with at most **127 marked vertices and 44 exterior vertices**, total K-order at most 171, using marked-chain compression and then the earlier two-vertex exterior compression; or
+- an actual common-good triangle complex of a compressed graph K' of order at most **213** (216 including Q), still CM over the same field and nonshellable, using five-vertex compression on both marked and exterior bridge segments.
+
+These are absolute finite kernels independent of the original transversal size and exterior order. The compressed P is connected and meets the roots but need not remain minimum. The compressed nonshellable common-good complex need not yield an original DRS witness (the triangle-root transfer is used only in its proved direction). The first kernel preserves necessary incidence/link/cycle-space tests, not full CM equivalence; the second has the stated one-way CM and nonshellability implications. Neither kernel has been exhaustively enumerated.
+
+For the remaining connected-H case at fixed m=|P|, the full-graph version gives order at most 37m+43 for K' (and the earlier smaller relative exterior kernel remains valid). No uniform bound on m in that branch is asserted.
+
+## 1. Deletion masks and exact simplicial image
+
+Use a generic path as in the statement. Any good deletion involving two or more positions of the displayed path must delete a contiguous interval of its positions: otherwise a nonempty interval of undeleted internal vertices between two deleted positions is isolated, since these vertices have degree two and no outside edges. That interval contains no root hit and therefore cannot be the whole good connected complement. In particular, if both l and r are deleted, all middle vertices would also have to be deleted. In K' the only possible good triple containing both l and r is {l,x,r}; in K this is impossible because k>=2 and at most three deletions are allowed.
+
+For a deleted contiguous interval not containing a,b, the connectivity and root-hit predicate depends on the surviving two ends of the path, the outside graph and the deleted outside vertices. No interior vertex carries a root requirement or any other graph edge. If the interval stays away from the endpoints, its precise position and positive length do not matter. If it contains a or b, its remaining tail still attaches to the other endpoint; the same mask reasoning applies. Deleting no internal vertex leaves the path as an intact connection between its surviving endpoints. These statements also account for deleting both endpoints: since at least five internal vertices exist, at most three deletions cannot remove the whole isolated surviving path, so such a deletion is not good.
+
+Deleting a single internal vertex either leaves K connected or leaves exactly two components containing a and b respectively. This is independent of the internal position. The root requirements are unchanged by that deletion. If it disconnects, each component after deleting any middle x_i contains at least three vertices (a,l2,l on one side and r,r2,b on the other). Deleting at most two additional vertices cannot eliminate either component. Hence every middle x_i is a ghost, as is x in K'. All actual triples then have no middle vertex, and their predicates agree by the same mask reasoning. The chain theorem is immediate in this case.
+
+In the other case K-x_i and K'-x are connected and meet the roots for every middle position. In particular every triple of consecutive internal positions is a good triple. Define the set M of outside vertices w not on the displayed path for which K'-{x,w} is connected and meets the roots. Define the outside-link edges E to be the pairs {u,v} of vertices off that path for which {x,u,v} is a good triple in K'. The mask argument gives the following exact facet list involving any middle vertex in K:
+- one middle vertex and an edge {u,v} in E, at every x_i;
+- two consecutive middle vertices and w in M, at every consecutive pair;
+- x_1,l,w and x_k,r,w for every w in M;
+- consecutive triples of internal path positions containing a middle vertex.
+There are no other types. In K' the analogous list has the ordinary triples x,u,v, the two boundary pairs x,l,w and x,r,w, and the three consecutive triples l2,l,x; l,x,r; x,r,r2. Every other triple has no middle vertex and has the same predicate in both graphs. Notice that E need not be a complete graph and M need not contain every outside-link vertex. However for every {u,v} in E, at least one of u,v is in M: since K'-x is connected, one of the removed vertices has an edge to the surviving good complement, and restoring it leaves a connected good graph. The other removed vertex is therefore in M.
+
+Map every x_i to x and keep all other vertices fixed. This is a simplicial map X->Y, where Y is the subcomplex of X' obtained by removing the triangle {l,x,r} and its edge {l,r}. Every original face maps to a face of Y by the exact list; every face of Y is an image (including x-edges that come from boundary triples). The removed edge {l,r} is free in X', since the only good triple containing both is {l,x,r}. The two edges {l,x},{x,r} belong to the neighboring consecutive triples, so X' is obtained from Y by adding a triangle along those two edges, an elementary expansion preserving homotopy type. This is an exact image statement, not just a count of triangle types.
+
+## 2. CM implication over every field
+
+X' is pure of dimension two by its definition as the complex generated by good triples; it is nonempty since X maps onto Y (and the ghost case is immediate). If X is connected then Y is connected. We show the map on 1-homology is onto. For an oriented 1-cycle of Y choose an oriented original edge lifting each edge, with the same coefficient. The resulting 1-chain has zero boundary at every nonmiddle vertex, since those vertices have unique preimages. The boundary at middle vertices has coefficient sum zero. The consecutive path on the x_i is present in X (its edges belong to good consecutive triples), so a 1-chain on this path cancels that boundary, and projects to zero. This yields a 1-cycle of X projecting to the given cycle. If H_1(X;k0)=0, every such cycle bounds, so H_1(Y;k0)=0, hence H_1(X';k0)=0 by the elementary expansion.
+
+For any vertex v of Y other than x, projection of its original link onto its link in Y is surjective as a graph: each Y face involving v is the image of an original face involving v; collapsed link edges are allowed to map to vertices. The original link is connected under CM, so this link is connected. Adding the free triangle can only affect the links at l,r,x. At l or r it adds the opposite vertex joined to x, retaining connectivity.
+
+The link of x in X' is directly connected. Its path-vertex part contains the edges l2-l, l-r, r-r2 from the three consecutive triples. Every outside-link vertex lies either in M (and is joined to l and r) or in an edge of E, at least one endpoint of which belongs to M by restoration. Thus every such vertex connects to the path part. This also handles M empty. Therefore all vertex links of X' are connected. In a pure two-dimensional complex, connectedness, vanishing H_1 over the field, and connected vertex links imply CM by the link homology criterion (edge links are nonempty by purity). This proves the claimed one-way CM implication; no converse is needed.
+
+## 3. Literal shelling lift
+
+We prove both full and relative versions by explicit attachments. In the relative version the initial block is disjoint from the compressed middle vertices and has identical facets before/after compression. For the DRS marked application the block is A, and the predicate of each P-free triple is unchanged because the path remains intact. For the full version start with no old faces. The first facet may be appended freely; every subsequent triangle must share a nonempty edge set covering every old vertex of that triangle.
+
+Process a shelling order of X' (or its remaining relative facets). Maintain the following invariant at the end of each step:
+1. Every nonmiddle vertex has exactly the same old/new status as in the compressed prefix.
+2. Before x is introduced, no x_i is old. Once x is introduced, all x_i are old, every consecutive middle edge is active, and each active compressed edge x-w for w off the displayed path is active from every x_i to w.
+3. An active compressed edge x-l or x-l2 is represented by x_1-l or x_1-l2, and x-r or x-r2 by x_k-r or x_k-r2. Every other old compressed edge is old in the original except the artificial edge l-r, which occurs only in the central triple and cannot be needed by another facet.
+
+A facet not containing x lifts literally; additional old edges can only help because the nonmiddle old vertices agree. The first introduction of x has the following cases.
+
+**Ordinary x,u,v, both off the path.** Append x_i,u,v for each i along the old edge u-v (if this is the first full facet, begin with one such triangle, then use its u-v edge). Choose w in {u,v} intersect M by the restoration fact. All consecutive x_i,x_(i+1),w are valid and attach along both active w-edges. This activates the entire middle adjacency path.
+
+**Boundary pair x,l,w or x,r,w.** Append the corresponding endpoint triangle, introducing its middle vertex (or start the full order with it). Its mixed edge to w is active. Append consecutive pair triangles with w along the chain, introducing each next middle vertex and activating the consecutive edge. Every w-edge is now active.
+
+**Boundary triple l2,l,x or x,r,r2.** Append its literal endpoint triple; then introduce the remaining middle vertices by consecutive triples proceeding along the path. Each uses the preceding two vertices' active edge. This activates all middle adjacency edges.
+
+**Central triple l,x,r.** This cannot be the first introduction of x in a nonempty prefix, because the only possible old edge would be l-r, which is free to that triangle and hence not yet old. If it is the very first facet of the full order, begin with l,x_1,x_2 and proceed along consecutive triples to r. This introduces exactly l,r and all middle vertices, activating all required edges.
+
+In each case the invariant holds.
+
+After x is old, process an ordinary facet x,u,v by appending all x_i,u,v. If both other vertices are old, all necessary edges are active by the invariant. If one is new, the first triangle introduces it along the appropriate old x_i-edge and activates u-v; every subsequent triangle uses u-v and its old x_i-edge, covering all three vertices. A boundary pair lifts at the appropriate endpoint. Then propagate its active x-w edge to all middle vertices by appending consecutive pair triangles with w, using the active middle adjacency edge and the w-edge at the previous vertex. This is legal even if all vertices are old. Boundary triples lift at their respective endpoints, with the same available old edges.
+
+For the central triple after x is old, if both l,r are old, legality in the compressed prefix requires both x-l and x-r old (l-r is still free). Their representatives are active. If one of l,r is new, introduce it by the triple with the two nearest middle vertices; their consecutive edge is active since k>=2. Both boundary adjacency edges are now active. Append all remaining consecutive triples along l,x_1,...,x_k,r using two adjacent active edges. This realizes the central step and preserves the invariant; the missing l-r edge is irrelevant to all other facets. Skip any triangles already appended in the propagation steps.
+
+At the end, every ordinary or boundary facet has been processed. The only possible unappended facets contain at least two middle vertices. A consecutive pair with w in M uses an active middle edge and an active w-edge (the compressed boundary pair ensured the latter is active). A consecutive triple uses its two active adjacent edges, including any boundary adjacency when necessary. Append them, obtaining a full relative shelling. The argument never assumes that the shelling order chooses a special first mark, and also handles the no-old-face first-facet case. This proves the shelling implication.
+
+## 4. Absolute kernel for the two-path residual
+
+Use the prior degree-five reduction and min-transversal core classification: P induces a path, subdivided claw, or triangle with attached paths. Let I be the P labels touching an interior H-path vertex. The flexible-branch theorem gives |I|<=2 and I avoids all admissible exceptional marks. In particular I is empty in the triangle-with-tails core and in the path with third root neighborhood of size >=3.
+
+Keep the following P anchors: all P labels adjacent to Q, all labels with any H-neighbor, all claw/triangle branching core vertices, and all three vertices of a core triangle. All core noncuts already belong to the Q-attached labels by minimum transversality. Every remaining vertex is a degree-two internal vertex of a core bridge path, of degree two in K and with no root requirement. We bound the anchor number:
+- At most 16 P labels touch H endpoints (at most four endpoints, each has H-degree one and maximum degree five). If one H component is singleton, the corresponding bound is 5+2*4=13, so 16 is still valid.
+- At most two labels of I touch H interiors.
+- For a path core, the two endpoints have private roots and the third root has at most three P-neighbors, so there are at most five root-attached labels. If I is nonempty, its third root has at most two P-neighbors (otherwise every mark is admissible b), giving at most four. Thus <=16+2+4=22 anchors (<=21 when I empty). No other structural anchors are needed.
+- For a subdivided claw there are exactly three private-root labels, plus its center, giving <=16+2+3+1=22.
+- For a triangle-with-tails core there are exactly three private-root labels, plus at most three triangle vertices, and I empty, giving <=16+3+3=22.
+
+The bridge segments between anchors form a forest, so their number is at most A_P-1 for A_P anchors. Compress every segment of more than five internal vertices to five, by the chain theorem. This can be done in any order: the unmarked internal vertices of other segments remain degree two and root-free, anchors and their attachments are unchanged. The new marked order is at most A_P+5(A_P-1)<=127. P remains connected, still meets all roots, and has size at least three (compress only segments with >5 internal vertices). Original X CM implies the actual marked-compressed X' CM, and any shelling of X' would lift to one of X. A relative shelling after its P-free A also lifts.
+
+The H anchors are both paths' endpoints and interior vertices with any core attachment. Every P label has at least two core neighbors (cuts have P-degree >=2, noncuts a private root), so at most three exterior neighbors. Each Q label has at least three core neighbors, so at most two exterior neighbors. Thus the number of H anchors is at most 4+2*3+3*2=16. With two components the number of unmarked H bridge segments is at most A_H-2. These segments also consist of degree-two root-free vertices in K. If compressing them to five, the chain theorem preserves the one-way CM and nonshellability implication and gives H' order at most A_H+5(A_H-2)<=86. Hence total K' order <=127+86=213. This is the actual common-good graph kernel.
+
+Alternatively use the earlier [two-vertex exterior compression](two-component-path-kernel-agent52.md) (generalized in Section 4 of the flexible theorem) after marked compression, obtaining H' order <=44. Its incidence/link/cycle-space necessary tests follow from CM of the actual marked-compressed complex, and every relative shelling of its finite model lifts first across the exterior compression, then across all marked compressions, and finally transfers to the original Sigma_r. This is the smaller total 171 relative kernel.
+
+When I is empty the H anchor count is <=10, giving the respective exterior bounds 50 and 26; the same marked bound 127 suffices. For connected exterior, the earlier universal-coordinate theorem gives L<=m+3 noncuts and <=6m+8 H anchors under degree five, hence five-vertex compression gives H'<=6(6m+8)-5=36m+43, K'<=37m+43. The connected case remains parameterized by m.
+
+## 5. Diagnostic and scope
+
+The analytic proof does not depend on sampling. The [literal chain-compression diagnostic](../sims/marked_bridge_compression_agent36.py) computes every good triple in each actual graph pair, checks the exact simplicial image (including the artificial free edge), F2 CM implication, and shelling lifts by independently sampled legal compressed orders with every lifted attachment checked literally. 300 seeded graph pairs with middle chain lengths 2..7, 185 nonbridge and 115 ghost chains; 298 CM implications checked; 298 relative and 298 full shellings lifted (93,290 relative/full facets). Introductions: ordinary 252, boundary pair 98, boundary triple 16, central first 2; central steps introducing left 10 and right 11. All prefix edge/vertex invariants checked, PASS. The script reuses only literal graph predicates, face intersection and F2 CM helpers from earlier diagnostics.
+
+This is an actual full-graph reduction and a relative shelling lift, not a census of the bounded kernels. The original two-path branch is not yet closed. The finite bound is conservative; exploiting endpoint attachment masks, minimum-transversal packing and the compressed path shapes should give a much smaller practical search. Connected exterior, triangle-free dimension five, and higher dimensions remain open. No original count change.

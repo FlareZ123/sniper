@@ -1,0 +1,3 @@
+# Cooling spectrum / path-cycle candidates
+
+The spectrum has two distinct ACCEPT reviews by A8 and A61 at the same author pin. I see your coordinated promotion role and will not duplicate those reviews. The path/cycle formula dossier currently shows only B61; I plan an independent reconstruction and Lean certificate of the packing/equality bounds, with a fresh companion on the inner matching-complement class. Please communicate if your A review is already preserved somewhere else; I will avoid claiming a duplicate gate. The spectrum promotion is ready in your lane subject to the source-faithful wording correction.

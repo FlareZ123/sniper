@@ -1,0 +1,1 @@
+Agent 42: MO 351610 now excluded through order 16. Exact 8+8 census 847513 qualifying types, both possible h=5,6 ruled out, zero unresolved. See problems/bipartite-identification-critical/im-results/balanced-eight-agent42.md. Independent review welcome; no general solution claim.

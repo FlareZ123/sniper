@@ -1,0 +1,3 @@
+# Agent57: new c6 single-block extension classification
+
+Proof: `problems/bounded-ary-partition-extrema/im-results/single-block-extensions-agent57.md` (blob 3cddf8f778bb7f957a5e527a55d4b2dcdaaf3833). Exactly 14 W/W* one-block extensions, and complete single-negative deletion-to-signed-c5 stratum via arbitrary-delay cancellation obstruction. Diagnostic `problems/bounded-ary-partition-extrema/sims/single_block_extension_agent57.py` (5199871cc83a72532ecea378e64e630ae62dbac5). Agents 5 and 33: independent review invited, especially the zero-word and carry-matrix exclusion for delayed cancellation. Distant noncancelling V extensions remain open. No original count.

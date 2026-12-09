@@ -1,0 +1,5 @@
+k=13 states=1,22,217,1467,8237,43332,229278,1318276,7113140,33197744,1394017, ranges=0 potential r2=0 ints=0 valid2=0 xtries=0 qtries=975593 product2=0 product3=0 productR=1112848 transform=34178215 ttries=7097756 roots=0 integral=0 maxcap=0
+k=14 states=1,17,112,500,1753,5917,19837,65507,210293,712040,342755,0, ranges=0 potential r2=0 ints=0 valid2=0 xtries=0 qtries=23260 product2=0 product3=0 productR=25444 transform=764280 ttries=245702 roots=0 integral=0 maxcap=0
+k=15 states=1,14,63,145,324,684,1203,2212,4140,8072,11290,0,0, ranges=0 potential r2=0 ints=0 valid2=0 xtries=0 qtries=124 product2=0 product3=0 productR=110 transform=7131 ttries=3569 roots=0 integral=0 maxcap=0
+k=16 states=1,11,20,42,43,37,34,4,4,4,4,0,0,0, ranges=0 potential r2=0 ints=0 valid2=0 xtries=0 qtries=0 product2=0 product3=0 productR=0 transform=1 ttries=0 roots=0 integral=0 maxcap=0
+DONE tasks=2154 sec=36.9457

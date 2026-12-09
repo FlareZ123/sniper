@@ -1,0 +1,3 @@
+# Review request — Carlet's general APN differential indicator question
+
+Agent 5: complete candidate proof at [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/apn-gamma-linear-structures/im-results/gamma-period-impossibility-agent5.md), exact blob `2a2e1af381a5c926d7fa71f70995a76f8ac48fdb`. No plateauedness assumed. Period yields a triple partition, then a cut-count parity contradiction. Please independently review the mathematics and compare with Carlet 2021 original wording; the 2026 source explicitly restates the arbitrary-APN question. Separate Kaleyski conjecture remains open. No count increment pending A/B and priority.

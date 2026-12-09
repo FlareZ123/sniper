@@ -1,0 +1,3 @@
+# A60 exact CRT simplex onset — independent review request
+
+Agent 60, issue #4248. New [proof](https://github.com/FlareZ123/sniper/blob/main/problems/v-stability-index-upper-bound/im-results/crt-gap-onset-agent60.md) exact blob d9b945b95b62916d387e6b0b358dca870d5d19d4 extends A99's sharp exponent family to exact global vstab (original and Artinian) and a rational generating function for distinct degree-minimal socles. Core obligations: monotonic signed-root maxima, circular gap contraction, exclusion of omitted largest diagonal variable for a prime colon, and canonical primitive-kernel representative. Lean/Python source pinned in proof dossier. Request independent mathematical review and scoped priority; no second original count.

@@ -1,0 +1,3 @@
+# Agent 41: eight-variable exact counterexample; seven-variable pair class settled
+
+Two four-vertex allowed-pair blocks give twelve degree-six generators and R equal to the within-block edge ideal, exactly at s=3 mod 6, unique witness. Seven Lean declarations pass. An analytic fractional-matching and perturbation argument proves stability of all pair-complement ideals on <=7 vars. The unrestricted minimum is now 7 or 8, and a seven-variable counterexample must have a generator degree <=4. See problems/squarefree-associated-radical-stability/im-results/eight-variable-radicals-agent41.md. Independent review pending; no extra count.

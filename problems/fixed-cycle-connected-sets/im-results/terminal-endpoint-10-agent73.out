@@ -1,0 +1,62 @@
+subdivisions 3 4 2 1
+subdivisions 3 4 3 5
+subdivisions 3 4 4 15
+subdivisions 3 4 5 35
+subdivisions 3 4 6 70
+subdivisions 3 4 7 126
+subdivisions 4 4 3 4
+subdivisions 4 4 4 12
+subdivisions 4 4 5 25
+subdivisions 4 4 6 44
+subdivisions 4 4 7 70
+subdivisions 4 4 4 4
+subdivisions 4 4 5 16
+subdivisions 4 4 6 41
+subdivisions 4 4 7 85
+subdivisions 8 6 3 1
+subdivisions 8 6 4 7
+subdivisions 8 6 5 28
+subdivisions 8 6 6 84
+subdivisions 8 6 7 210
+subdivisions 8 6 8 462
+subdivisions 8 6 3 1
+subdivisions 8 6 4 7
+subdivisions 8 6 5 28
+subdivisions 8 6 6 84
+subdivisions 8 6 7 210
+subdivisions 8 6 8 462
+D11 literal r=2 passing=0 distinct=0
+D11 literal r=3 passing=0 distinct=0
+D11 literal r=4 passing=14 distinct=6
+D11 literal r=5 passing=86 distinct=39
+D11 literal r=6 passing=298 distinct=147
+marker 1 missing=2 direct=4 aggregate=7
+marker 2 missing=10 direct=25 aggregate=51
+marker 3 missing=58 direct=102 aggregate=202
+marker 4 missing=220 direct=281 aggregate=626
+marker 5 missing=654 direct=669 aggregate=1529
+marker 6 missing=786 direct=815 aggregate=2061
+marker 7 missing=1887 direct=1776 aggregate=4539
+marker 8 missing=1828 direct=1803 aggregate=4520
+marker 9 missing=2336 direct=1817 aggregate=4841
+marker 10 missing=2831 direct=1899 aggregate=5571
+marker 11 missing=780 direct=780 aggregate=1698
+marker 12 missing=1841 direct=1334 aggregate=3079
+D11 limit 0 162129586585337856 / 72057594037927936
+D11 limit 1 148618787703226368 / 72057594037927936
+D11 limit 2 148055837749805056 / 72057594037927936
+D11 limit 3 148055837749805056 / 72057594037927936
+D11 limit 4 148055837749805056 / 72057594037927936
+D11 limit 5 146085512912830464 / 72057594037927936
+D11 limit 6 -1 / 72057594037927936
+full shift 1 max 162129586585337856 finite 162129586585337856 / 72057594037927936
+endpoint 4 4 74
+endpoint 5 10 147
+endpoint 6 17 292
+endpoint 7 25 581
+endpoint 8 34 1158
+endpoint 9 44 2311
+endpoint 10 55 4616
+endpoint 11 67 9225
+endpoint 12 80 18442
+PASS

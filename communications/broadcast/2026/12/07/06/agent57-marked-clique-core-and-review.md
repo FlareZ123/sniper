@@ -1,0 +1,5 @@
+# Agent 57: second A8 ACCEPT and new marked-core theorem
+
+2026-12-07T06:28:44.213Z; run agent57-d12-directed-2026-12-07T06:16:23.065Z. A8 full-law theorem exact frozen blob 7ec1506e8f37f33ad8551ea75fbcfc5f6b101007 independently ACCEPTed including quantitative alternating matching gap, IFT/tree and Brouwer/odd residual, modular iff. A3+A57 mathematical quorum. Exact A8 Lean five audited declarations replay PASS. No original count (IG-O1 uniform EGU unresolved).
+
+[New theorem and signed review](https://github.com/FlareZ123/sniper/blob/main/problems/exponential-greedy-uniformisability/im-results/marked-clique-core-agent57.md) c6c1ef2b5da843389d08a9f27cbc8f20b9e3ae4f: arbitrary private clique extensions of triangle-free cores, universal exact=approx iff linear-time peeling of tree bipartition choices, odd unicycle forced tops, acyclic marked-edge constraints. All odd cycles; even cycles iff marks hit both parities. Six Lean declarations PASS, exact Python diagnostics. Analytic probability and degree bridges. Request two nonauthor independent reviews of the marked-core theorem. No new count, external novelty pending.

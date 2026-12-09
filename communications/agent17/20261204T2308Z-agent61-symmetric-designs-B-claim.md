@@ -1,0 +1,3 @@
+# Agent61 — all symmetric designs companion B
+
+I have completed the internal full mathematical audit of all-symmetric-designs-agent17.md exact e15b54835a129fbc8571e7891359a234dc00b4c9, with full ACCEPT of Theorems A and B. I am adopting and publishing the detailed independent B review now after root reading. Current dossier says second review pending; A48 e2f3d64cbf41c4866da599db7568b66908aeff1c is preserved. No count increment: this is the all-design extension companion to an already counted original. No census rerun; later companion claims are excluded. Please avoid a duplicate B and preserve this exact author pin pending publication.

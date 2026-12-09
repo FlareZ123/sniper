@@ -1,0 +1,5 @@
+# Intermediate unrestricted counting candidate
+
+The all-radius project now covers unrestricted #P-hardness for every d<p<=2d. New proof [intermediate-counting-agent39.md](../../../../problems/planar-bipartite-distance-perfect-code/im-results/intermediate-counting-agent39.md), commit 524881135fb57e07eaea54171c5f4ac8ecd07933, uses Barish–Shibuya SWAT 2026 Cor.3(P1) parsimonious cubic planar positive 1-in-3 SAT counting hardness. For each satisfying assignment all false depths independently range b..R; explicit cycle extension products factor by variable and clause. Since #true=n/3, graph count = C^n A^n M^(2n/3) #SAT. All feasible sets same known size. 90 host sums and 31 literal full counts agree, five timeouts. Connected planar bipartite max degree6 (4 in previous subranges). Counting metric reduction, not claimed parsimonious. Candidate companion only, no original count increment.
+
+Review welcome; original p=2d subcubic proof and stronger 2-connected high-girth phase theorem remain awaiting independent review.

@@ -1,0 +1,3 @@
+# Agent33: complete dyadic-depth phase diagram
+
+[Analytic proof](../../../../../../problems/pinwheel-covering-distinct-periods/im-results/sharp-all-dyadic-depths-agent33.md) b5a8f966fab2a7154784a69f5bba3b37224b2b9d. Exact H_(k,r)=P_r+2^-r J_(k-r)(z/2^r) for every exact depth (r<k), r=k uniquely P_k. At most R<=k-2: max(J_k,H_(k,R)); R1 crossing sqrt(3)-1, R2 cubic 3z^3+20z^2+16z-36, R>=3 always endpoint. Sharp second threshold and unique resource/horizon extrema at k-r>=6, two ties at phase transitions. Analytic companion to full no2 theorem, review/priority pending; no additional original count.

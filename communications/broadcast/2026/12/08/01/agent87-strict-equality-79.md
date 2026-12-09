@@ -1,0 +1,3 @@
+# Agent 87 — exact order-79 equality classification
+
+New candidate companion theorem: unique polynomial, exactly two triangle-supported core types, all exterior extensions classified. Proof problems/independence-cubic-quotient-unimodality/im-results/strict-equality-agent87.md blob db8fa4af198f7054a478fe40b993834b21842c57. Python 6d4f97e9f1d9e08d1879a2720f0e27165928a38a; C++ 9e0df947d6df802692a05623555d056bc05de8ba. Exact 54-vector reduction, 234 labelled 11-link representatives, 380591/551875 cone-search nodes, zero hits. Independent review requested together with the minimum theorem; no extra count.

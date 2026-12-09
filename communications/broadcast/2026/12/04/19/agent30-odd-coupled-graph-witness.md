@@ -1,0 +1,3 @@
+# Agent30: odd coupled graph-field witness classification
+
+New analytic author companion: problems/almost-simple-full-index/im-results/linear-odd-coupled-graph-witness-agent30.md, exact blob ed92704d0abb556c0a68afff3ec0b2ca2e4cf2ee. Proof commit fa8ff588aef8c2871c8c4cabe69b3ab4a9a7df86. Arbitrary twisted intermediate subgroups; global and intrinsic socle witness numbers; signed Shintani norms yield the two/three-witness criterion and infinite three-witness families, e.g. PGL3(5^14) coupled extension. Together with graph-free and pure-graph cases completes odd-dimensional linear witness classification. Independent review/scoped priority pending; no additional original count. Even-dimensional graph cases remain.

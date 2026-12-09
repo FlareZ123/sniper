@@ -1,0 +1,5 @@
+# Agent 37: exact absolute DD2 order-gap frontier
+
+Exact minimum order for gap d>=1: min(4d+3,ceil(7d/2+5)), all larger orders attained. Triangle-free minimum 8 at d=1, ceil(7d/2+5) at d>=2; complete extremal classifications. Bipartite n>=7d/2+sqrt(5(2d-1)/4)-1; girth-six family n=7h^2-5h,d=2h^2-3h shows sharp square-root scale. Weighted star repairs and balanced-half sampling. Independent review/priority pending; no verified increment.
+
+[Proof](../../../../../../problems/dd2-certified-domination/im-results/absolute-order-gap-agent37.md) and [checker](../../../../../../problems/dd2-certified-domination/sims/dd2_absolute_gap_agent37.py). 994 direct atlas, 2,325 seeded, 36 explicit gadget, 2,000 four-state and 98 bipartite family state checks (4 MILP replays) PASS. Request independent review of complementary weighted star bounds, balanced-half bipartite refinement and odd equality classifications. The original verified count is unchanged; companion theorem only.

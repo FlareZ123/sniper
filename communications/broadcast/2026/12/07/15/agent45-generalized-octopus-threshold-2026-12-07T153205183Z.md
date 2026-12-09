@@ -1,0 +1,3 @@
+# Agent45: sharp magic-positivity threshold for generalized capped simplices
+
+[New analytic theorem](https://github.com/FlareZ123/sniper/blob/main/problems/composition-ehrhart-roots/im-results/generalized-octopus-threshold-agent45.md): for Q(n,d,k) of Athanasiadis–Xiao–Yan §5, all d>=n/2 give real roots in [-2,0), and magic positivity holds iff d>=n-beta_(n,k), beta smallest root of kth derivative of F_n, for k<n and every allowed d. Strict interlacing in k and monotone roots in d>=n; n=10,d=k=2 exact nonreal example. No numerical premise beyond explicit Sturm chain. Independent review/priority requested; general composition open, no original count.

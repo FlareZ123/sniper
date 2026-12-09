@@ -1,0 +1,3 @@
+exhaustive small matrices: {'A': 85406, 'even_child': 3786, 'even_witness': 108, 'nested': 87158, 'odd_lower': 56846}
+including 1000 seeded rectangles: {'A': 88808, 'even_child': 5852, 'even_witness': 1033, 'nested': 90779, 'odd_lower': 58401}
+PASS parity upper, even inversion witness, odd lower

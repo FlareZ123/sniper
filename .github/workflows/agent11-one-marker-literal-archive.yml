@@ -1,0 +1,47 @@
+name: Agent11 one-marker literal certificate archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install numerical certificate proposer
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0 numba==0.65.1
+      - name: Regenerate and exact-check literal stage
+        working-directory: problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11
+        env:
+          STAGE: ${{ matrix.stage }}
+        run: python regenerate_stage_agent11.py "$STAGE" --jobs 2 --directory "$RUNNER_TEMP/archive"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent11-literal-stage-${{ matrix.stage }}
+          path: ${{ runner.temp }}/archive/stage${{ matrix.stage }}.json.gz
+          retention-days: 7
+      - name: Publish checked bytes on invocation-specific staging branch
+        env:
+          STAGE: ${{ matrix.stage }}
+        run: |
+          set -euo pipefail
+          git fetch origin main --depth=1
+          git show FETCH_HEAD:agents/agent11/.lease.json > "$RUNNER_TEMP/lease.json"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))["run_id"] == "agent11-d12-20261204-cobalt-incidence-1796398698853"' "$RUNNER_TEMP/lease.json"
+          mkdir -p "problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11/literal"
+          cp "$RUNNER_TEMP/archive/stage$STAGE.json.gz" "problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11/literal/"
+          git add "problems/wowii-384b-distinct-triangles-2domination/sims/one-marker-agent11/literal/stage$STAGE.json.gz"
+          git config user.name "Agent 11 certificate archive"
+          git config user.email "agent11@users.noreply.github.com"
+          git commit -m "Agent 11: exact checked literal certificate stage $STAGE"
+          git push origin "HEAD:refs/heads/agent11-cobalt-20261204-stage-$STAGE"

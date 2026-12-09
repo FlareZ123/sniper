@@ -1,0 +1,3 @@
+exact balanced phase rows 1976 transition checks 64280 exceptional iid switch bounds 63 PASS
+literal multicut cases 273888 distinct patterns 26142 switch checks 52284 orbit groups 1820 permutations 3640 PASS
+explicit multi-label and nonleaf full-prefix swaps PASS

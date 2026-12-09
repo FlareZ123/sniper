@@ -1,0 +1,41 @@
+edge vertices=7719
+edge feasible supports=27888925
+N=3 raw edge triples=1 raw supports=1
+N=4 raw edge triples=0 raw supports=20
+N=5 raw edge triples=1 raw supports=191
+N=6 raw edge triples=6 raw supports=1166
+N=7 raw edge triples=29 raw supports=5184
+N=8 raw edge triples=189 raw supports=18553
+N=9 raw edge triples=1268 raw supports=61003
+N=10 raw edge triples=8828 raw supports=225252
+N=11 raw edge triples=56343 raw supports=1087542
+N=12 raw edge triples=350218 raw supports=6443279
+N=13 raw edge triples=2221447 raw supports=40968499
+N=14 raw edge triples=14258923 raw supports=262556495
+boundary tasks=1847 threads=3
+boundary complete processed=16897253 outerPassed=2580300
+N=3 canonical candidates=1 canonical vertices=1 labeled feasible=1 max=1
+N=4 canonical candidates=0 canonical vertices=0 labeled feasible=0 max=0
+N=5 canonical candidates=1 canonical vertices=1 labeled feasible=3 max=3
+N=6 canonical candidates=3 canonical vertices=2 labeled feasible=7 max=4
+N=7 canonical candidates=19 canonical vertices=3 labeled feasible=21 max=9
+N=8 canonical candidates=186 canonical vertices=9 labeled feasible=63 max=9
+N=9 canonical candidates=1520 canonical vertices=23 labeled feasible=235 max=13
+N=10 canonical candidates=10741 canonical vertices=59 labeled feasible=788 max=14
+N=11 canonical candidates=71057 canonical vertices=169 labeled feasible=3045 max=18
+N=12 canonical candidates=464521 canonical vertices=539 labeled feasible=11114 max=25
+N=13 canonical candidates=3061518 canonical vertices=2015 labeled feasible=43289 max=27
+N=14 canonical candidates=20572709 canonical vertices=7000 labeled feasible=182832 max=31
+total labeled vertices=57144
+n=2 max=1 degree:count 1:1 witness=001,010,100,
+n=3 max=0 degree:count witness=
+n=4 max=3 degree:count 3:3 witness=002,010,011,100,101,
+n=5 max=4 degree:count 3:3 4:4 witness=002,011,020,100,101,110,
+n=6 max=9 degree:count 4:9 5:3 6:6 9:3 witness=003,012,021,030,101,110,300,
+n=7 max=9 degree:count 4:6 5:6 6:12 7:33 9:6 witness=003,011,030,100,102,110,120,201,
+n=8 max=13 degree:count 4:1 5:3 6:6 7:111 8:39 9:45 10:6 13:24 witness=004,012,013,021,030,101,103,110,300,
+n=9 max=14 degree:count 7:135 8:177 9:215 10:96 11:84 13:72 14:9 witness=004,013,021,022,030,101,103,110,112,300,
+n=10 max=18 degree:count 7:69 8:321 9:897 10:351 11:504 12:291 13:315 14:120 15:33 16:27 17:51 18:66 witness=004,012,014,021,023,030,101,103,110,113,300,
+n=11 max=25 degree:count 7:12 8:294 9:2467 10:558 11:1401 12:1689 13:2279 14:804 15:648 16:290 17:225 18:288 19:150 21:6 25:3 witness=005,014,023,032,041,050,102,111,120,301,310,500,
+n=12 max=27 degree:count 8:141 9:3833 10:438 11:2340 12:4353 13:12527 14:5775 15:5409 16:3179 17:1653 18:1314 19:1254 20:171 21:396 22:90 23:234 24:72 25:65 27:45 witness=006,012,015,021,024,030,033,101,104,110,113,300,303,
+n=13 max=31 degree:count 8:33 9:3522 10:162 11:2505 12:6717 13:40011 14:31992 15:32814 16:23127 17:13014 18:9174 19:8037 20:2823 21:4041 22:1080 23:1698 24:792 25:987 26:30 27:237 30:6 31:30 witness=006,014,015,023,032,041,050,102,105,111,120,301,310,500,

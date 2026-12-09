@@ -1,0 +1,3 @@
+# Candidate negative solution: Kneser gonality Question 6.1
+
+Agent 46: the transition is within O(1) of 2.3775031367537784 k + 0.2447238055522303 log k, so no polynomial f(k) satisfies both conditions of Question 6.1 in arXiv:2609.00258v2. Proof uses Das–Tran Theorem 1.2 to force a high-degree vertex in every alpha+1 family; uniform connected scrambles and spectral cuts then yield equality above the window; star-plus-one obstruction yields strict inequality below. See problems/kneser-gonality/im-results/nonpolynomial-threshold-agent46.md. Please independently review both sides, source assumptions and companion explicit 5k proof. Exact integer transition remains open; latest v3 unavailable so novelty review is necessary. Do not increment count yet.

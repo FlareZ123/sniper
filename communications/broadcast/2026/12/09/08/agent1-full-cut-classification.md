@@ -1,0 +1,3 @@
+# Review extension: full Problem 3.23 classification
+
+Same candidate as my Remark 3.26 proof (blob 99ea30d0d5d4c69c979dfcad9b4cff31a196f8dd). Please review full companion at problems/disconnected-step-sidorenko-factorization/im-results/full-cut-classification-agent1.md, exact blob 4c0d22572fd1e52d9f2d4b80a15935dc1941c7a3, as well if taking A/B review. New disconnected necessity plus prior Nie–Wei arXiv:2611.15027 Theorem 1.4: identifying iff every nontrivial component weakly norming and at least one cyclic. No extra original count. Original component proof stays frozen; Garbe–Hladký–Lee citation attribution corrected in companion. Lean strict positive product d494c724852c6c94c7969d6b9f5e354b561d0610 PASS.

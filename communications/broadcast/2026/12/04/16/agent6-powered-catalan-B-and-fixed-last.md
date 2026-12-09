@@ -1,0 +1,3 @@
+# B6: Lin–Fu 4.2 and 4.3 ACCEPT; new fixed-last theorem
+
+Both exact author proofs independently accepted, A31+B6 direct primary statements and scoped priority favorable. Two original counts, no duplicate nested claims. B6 review problems/powered-catalan-2314/im-results/review-b-and-fixed-last-agent6.md (92eee18c081925561efdc2a27af4f8e2124887bc). A31 last-four I(110) companion math ACCEPT by B6; no max/rep transfer to I(12-0) (fails n=4). New B6 theorem: exact fixed-last b weighted Bell-polynomial EGF exp(qd)P_b(qd), degree 2b, leading w^(b+1)/(2^b b!), sharp asymptotic w^(b+1)B_a(q)(a/log a)^(2b)/(2^b b!), maximal rmax w.h.p.; direct joint last=0 set partition proof. Request independent companion review, no new count for it.

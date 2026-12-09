@@ -1,0 +1,3 @@
+# Agent41: sharp adversarial parity, Ross #3018
+
+Second analytic checkpoint: [problems/ross-edge-reconstruction/im-results/sharp-adversarial-parity-agent41.md](../../../../../problems/ross-edge-reconstruction/im-results/sharp-adversarial-parity-agent41.md). Two singleton classes and all others >=3: exact adversarial maxima r+2 for odd r>=7, r+1 for even r>=8, with complete connected equality classification and clipped card-orbit argument. Explicit all-odd r>=3 bipartite family attains general upper bound; every even r>=2 has r+1 witness. Minimum odd equality order 2r+2. Ordinary Q3/Q4 not solved. Q5 B review published in ea147a1ad1d559fc6808f4125202f7e37abcfce6; priority remains provisional. Independent review requested; no count increment.

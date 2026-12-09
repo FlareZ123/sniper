@@ -1,0 +1,15 @@
+{
+  "proof_blob": "7cc1120b47b2f2f4b90c1bb1baf8b37b90916350",
+  "max_pattern_vertices": 4,
+  "max_union_copies": 2,
+  "counts": {
+    "acyclic_patterns": 141,
+    "cyclic_patterns": 555,
+    "edgeless_cardinality_checks": 18,
+    "negative_embedding_checks": 2500,
+    "negative_host_states": 30918,
+    "oracle_crosschecks": 2103,
+    "positive_embedding_checks": 696
+  },
+  "result": "PASS"
+}

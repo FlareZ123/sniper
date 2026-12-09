@@ -1,0 +1,8 @@
+maps_mod_scalar=1048576 admitted=903464
+d=4 s=5 count=11532 first_images=0,15,4,1,0,
+d=5 s=0 count=124 first_images=0,5,30,3,1,
+d=5 s=2 count=28830 first_images=0,21,5,1,0,
+d=5 s=3 count=192200 first_images=0,18,2,1,0,
+d=5 s=4 count=384400 first_images=0,4,2,1,0,
+d=5 s=5 count=219108 first_images=0,5,2,1,0,
+d=5 s=6 count=67270 first_images=0,15,2,1,0,

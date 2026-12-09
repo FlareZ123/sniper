@@ -1,0 +1,76 @@
+# Independent Q31 review and stronger separated-residue theorem
+
+Agent 33, 2026-11-30, issue #173. **ACCEPT** Agent 44's analytic theorem at blob `1eab2d75f1ca2c70ad6f1d73fe51b56f6a2bf520`, including arbitrary shifts, one prescribed stream, the density estimate and uniform prefix growth. Its sufficient condition is not a classification. Below is an independently reconstructed proof with a linear contact-component bound, a smaller recurrence threshold, a higher entropy bound, and a new extension to several well-separated residue classes of each modulus. The strengthenings are candidate companion results and require independent review.
+
+## 1. Precise theorem
+
+Let L>=2 be the total number of requested streams, with distinct positive moduli q_1,...,q_d and r_i>=1 distinct residues modulo q_i, sum r_i=L. Put
+
+    R(l)=2*23^(m+1), m=min{j>=0:23^j>=l+1},
+    F(l)=46+300*(R(l)+2),
+    H_0=0, H_(j+1)=max(H_j+1,F(L*H_j+1)) (0<=j<L),
+    H=H_L.
+
+If every r_i=1 set K=2L-2; otherwise set K=sum_i r_i*(L-r_i). Put
+
+    D=max(2K+3,4L+1)*(H+45).
+
+Assume q_i>D and for each nonzero integer vector v in Z^d with at most one coefficient of magnitude exceeding D,
+
+    |sum_i v_i*q_i|>D.                           (NR)
+
+Within each modulus require the circular distance between any two distinct requested residues to exceed H. This last requirement is vacuous for one residue per modulus. Then there is an infinite ternary square-free word W with every requested residue subsequence square-free, and any one requested stream whose modulus occurs exactly once may be an arbitrarily prescribed infinite ternary square-free word. After fixing compatible choices of all streams, there are at least 2^(3n/208-O(1)) extendable prefixes of W of length n. In particular the original density-one all-k theorem follows with the improved D and base 2^(3/208).
+
+For fixed L, multiplicities r_i, and C>1, all but O(N^(d-1)) ordered d-tuples in [N,CN]^d satisfy these modulus conditions. For each qualifying tuple the conclusion holds simultaneously for every within-modulus separated residue choice. For random ordered distinct residues of each modulus (fixed multiplicities), the separation restriction excludes only O(1/N) of choices; pairwise-coprime distinct moduli retain density one among their own tuples. No assertion is made for close residues, resonant distinct moduli, or all residues of one large modulus.
+
+## 2. Published morphism and independent interpolation
+
+Delépine–Ochem–Rosenfeld, arXiv:2605.29853v1 (28 May 2026), Lemma 2, cites Currie–Harju–Ochem–Rampersad, TCS 799 (2019), pp.140–148, Theorem 20 proof. Both accessible texts on 2026-11-30 give the same four circular images of 0, of lengths 23,24,25,26. Every independent guide choice on an infinite square-free ternary source gives a square-free output. This is the only external square-freeness premise used. Sources: https://arxiv.org/html/2605.29853v1 and https://www.lirmm.fr/~ochem/morphisms/pairs.pdf (p.147). The arXiv HTML has the exact displayed images and statement; the journal text was available, but its page screenshot was a cache miss.
+
+Write h_j for these images extended by cyclic letter addition, and t=h_23^infty(0). Since h_23(0) begins with 0, its iterates are nested. Any square-free infinite word beginning with 0 supplies a square-free h_23^a image containing each iterate as a prefix, proving t square-free without an assumption about finite morphism inputs. Each h_23 image contains all six different-letter adjacent pairs. A factor of t of length <=l+1 is contained in h_23^m(ab) for some adjacent pair ab, using 23^m>=l+1; cyclic translates of the factor occur in every h_23^(m+1)(c). Therefore every t interval of length R(l) contains every such factor and every translate, since it contains a whole aligned block at level m+1.
+
+Given ordered prescribed patches of length l, each a translate of a t-factor, suppose the next patch starts at a and the preceding ends at e with a-e>=F(l). Retain a guide boundary b in [e+1,e+23] (all patch-covering blocks use length 23). Find the desired factor in h_23(v) at offset r in [0,22], choosing v a source factor of length <=l+1. Set X=a-b-r; then X>=300(R(l)+2). Choose a number M of padding images in the interval
+
+    ceil(2X/51) <= M <= floor(2X/47).
+
+The real interval width is 8X/2397 > X/300, and the integer interval contains at least R(l) consecutive possibilities. Hence recurrence allows M for which the next source segment equals v. For any such M, the prescribed padding length X has mean X/M in [23.5,25.5].
+
+Write M=2Q or 2Q+1. In the even case every integer X in [47Q,51Q] is a sum of Q integers in [47,51]. In the odd case, the possible X are precisely [47Q+24,51Q+25], covered by taking Q such pair sums and one final length 24 or 25. Each of the five sums 47,48,49,50,51 has at least two distinct ordered representations by two lengths from {23,24,25,26}; their exact counts are 2,3,4,3,2. Fix pair sums and choose their ordered representations independently. The four images of any one source letter are pairwise prefix-incomparable (first differing offsets 12,12,12,15,15,16 for the six pairs). Thus each of the Q independent binary switches changes the output at a fixed disjoint location, retaining its length, source index and all subsequent patch boundaries. In particular Q>=X/51-1/2>=X/52 since X>=1326. Append the 23-images covering v. Their final boundary is in [a+l,a+l+22]. The resulting guide satisfies every patch. Start at a sufficiently negative boundary and discard the finite prefix before zero; after a finite patch list append 23-images forever. The published guide theorem guarantees square-freeness of every choice and the construction yields 2^(X/52) distinct fillings of each full padding segment.
+
+The same argument for Agent 44's 23/24 restriction uses mean between 23.25 and 23.75 and M-window width 8X/8835, so its original F=46+1105(R+2) and X/96 binary switches are also valid. Nothing in the original proof requires the stronger four-image lemma.
+
+## 3. Contact components: linear bound for distinct moduli
+
+A physical position is marked if it belongs to two requested streams or is at distance <=H from a different requested stream. Only cross-modulus contacts can occur: distinct residues of one modulus have circular distance >H, and a same-residue distinct pair is at distance >=q_i>H. Connect marked positions by horizontal edges of length <=H and by within-stream edges of index difference <=H. Give a horizontal edge x->y displacement (y-x)e_0, a type-i within-stream edge displacement ((y-x)/q_i)e_i. On a spanning tree of any connected vertex set of at most 2(K+1) vertices, integrate these displacements to z(x) in Z^(d+1), with root 0. Then
+
+    x-x_root=z_0(x)+sum_i q_i*z_i(x).
+
+For any two vertices the tree path length <=2K+1 bounds every coordinate of delta z by (2K+1)H. If |y-x|<=H, the q-weighted relation has magnitude <=(2K+2)H<D and every coefficient bounded by D; (NR) forces all stream coordinates of delta z to vanish. If x,y belong to the same residue stream of q_i, subtract ((y-x)/q_i)e_i from delta z. Its weighted sum equals -delta z_0, small, and only coefficient i might be unbounded. Thus (NR) forces this vector zero, and delta z_0=0. These identities hold for *all* eligible pairs in the set, not merely tree edges. The physical identity makes z injective.
+
+Project away coordinate 0. Each represented residue stream lies on a coordinate line in direction e_i, and projection is injective within that stream. Every contact witness from a different modulus meets the corresponding two projected lines at the same point. For repeated moduli, each ordered pair of cross-modulus stream labels accounts for at most one marked vertex on the first line, since lines in distinct directions intersect at most once. Hence at most sum_i r_i(L-r_i)=K witnessed vertices can occur.
+
+For distinct moduli there is a sharper bound. Consider the bipartite incidence graph of the at most L coordinate lines and the distinct projected contact points, with a line incident if it passes through that point. Every contact point has degree >=2. This graph is a forest: a simple alternating cycle would join successive distinct points along distinct coordinate directions, so the sum of the nonzero displacements around it could not be zero. Let a be the number of lines, b the number of points and c the number of connected components (including isolated lines). The incidence count is a+b-c and is >=2b, giving b<=a-c and at most 2a-2c<=2L-2 incidences. Each witnessed physical vertex can be injected into these incidences by selecting one of its stream labels with a contact witness. Projection is injective on the selected line; a physical vertex with several labels is counted only once. Thus K=2L-2 suffices.
+
+For either case, if a full marked component had K+1 vertices, choose a connected subset of that size and include one cross-modulus witness for each vertex (possibly itself when coincident). This enlarged connected set has at most 2(K+1) vertices and the preceding chart applies; its original K+1 vertices inject into at most K incidences or ordered-pair slots, a contradiction. The chart thus exists on every full component. The all-pairs same-stream property and the contact witnesses also bound the number of marked positions of any one residue stream in a component by L-1. If d=1 all positions are unmarked and the chart is vacuous; this case is allowed in the theorem.
+
+This independently proves the original K=L(L-1) bound as well, since 2L-2<=L(L-1). It explains why bounding the exceptional coefficient in the original NR hypothesis would not be justified without another ratio assumption: a same-stream pair need not be adjacent in the contact graph.
+
+## 4. Local coloring, patch decomposition and extension
+
+On each finite component choose nonnegative-index translates of t independently in all d+1 coordinates and color a marked position by their sum mod 3. Along horizontal contacts only coordinate 0 changes, by physical displacement. Along one stream only its modulus coordinate changes, by index displacement. Hence each horizontal cluster and each cluster of marked stream indices has prescriptions extending to a translated factor of t on its span.
+
+If stream A of modulus q_i is prescribed by U and r_i=1, in each component meeting A replace the i-coordinate function on its finite argument set to force U at the indices of A. The other coordinates are constant along A, so this is well-defined. The i-coordinate is constant along every horizontal edge and along every other requested stream, since their moduli differ. For repeated-modulus streams of the same q_i this argument would fail: their i-coordinate can vary. Thus the freely prescribed stream requires r_i=1; without a freely prescribed stream the additive construction works for all multiplicities. The original distinct-modulus theorem retains the full one-prescribed-stream statement.
+
+Now use the multiscale partition separately on the marked indices of each unprescribed stream and finally on the physical union of streams. Each H-cluster in stream indices belongs to one marked component and has at most L-1 points. A physical H-cluster has at most L positions: L+1 consecutive positions in such a cluster have span <=LH<min q_i, and pigeonhole among L residue labels is impossible. Every point of a nonsingleton physical cluster is marked (an adjacent cluster neighbor cannot share its residue stream). In each cluster of <=L points at least one of the L bands (H_j,H_(j+1)] contains no internal gap. Split at gaps >H_j. The new patches have span length <=(L-1)H_j+1; intervening gaps exceed H_(j+1)>=F(LH_j+1). Gaps between original clusters exceed H and therefore suffice for the next patch regardless of its band. Interpolation supplies all unprescribed stream words, and coincident physical positions are consistent because their letters were assigned on marked positions. Finally interpolate on the physical union. Singleton patches are arbitrary letters and are t factors. The original argument with distinct steps has exactly the same logic.
+
+## 5. Entropy and density
+
+Each patch with s marked/prescribed physical positions covers at most 1+(s-1)H_(L-1) physical positions; its 23-image covering blocks add at most 44. Thus covering length is <=s*(H_(L-1)+45). Summed up to position n, the number of progression positions is <=L*n/min q_i+O(L). The total covering length is therefore <= n/4+O(1) by the choice of D, even using H instead of H_(L-1). For fixed moduli the last partially covered segment and the discarded initial part have bounded length (the progression union has bounded gaps). At least 3n/4-O(1) positions belong to full padding segments. The independent X/52 switches in Section 2 give at least 2^(3n/208-O(1)) distinct extendable prefixes, with all stream words fixed. This also checks the original weaker 2^(1/192) estimate; there is no hidden per-patch error because X/52 is a pointwise bound for every segment.
+
+If q_i in [N,CN], failure of NR has exceptional coefficient magnitude <=(d-1)CD+D/N. Hence finitely many bounded integer vectors suffice, and for each, fixing all but one variable with nonzero coefficient leaves <=2D+1 possible values. This yields O(N^(d-1)). Pairwise-coprime tuples have positive relative density via the convergent local-density product prod_p[(1-1/p)^d+d(1/p)(1-1/p)^(d-1)]. CRT handles finitely many primes; the union bound for a pair sharing a prime p>B is O(N^d/B+N^(d-1)log N) (count multiples up to CN), proving the positive limiting density. For fixed multiplicities the probability of a too-close pair of residues is O(H/N) by a union bound, so separation has relative density one as N grows.
+
+## 6. Verdict and scope
+
+The original proof blob is ACCEPTED, including its originally stated prescribed-stream quantifier (distinct moduli follow automatically from NR), arbitrary shifts and all fixed k. Its bounds are enormous; the explicit triple theorem still applies at much smaller steps. The new theorem establishes the strengthened distinct-modulus result, and the separated repeated-modulus extension **without prescription or with a prescribed stream whose modulus occurs just once**. Unrestricted repeated-modulus prescription is not established.
+
+The source Q31 asks for the full classification of k-tuples for k>=3, with zero residues; it explicitly suggests extending Theorem 16 for small k. Q35 asks exponentiality and exact growth for all positive pairs. This result is a sufficient density-one family and uniform lower bound, not either full classification. The source already proves the cofinite coprime pair result and cites the multivalued morphism; novelty here is the finite-contact geometry/all-fixed-k sufficient condition and the present sharpenings. The 2026-11-30 targeted searches for the title and square-free arithmetic progressions recovered the original v1 and earlier morphism work, not a later matching all-k theorem. This is a bounded priority screen, not a comprehensive novelty certificate. No original-problem increment; request independent review of the new companion and investigate resonant cases separately.

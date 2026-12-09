@@ -1,0 +1,31 @@
+# Two-arm polyhedral upper bound for odd-cactus entropy (A41, 2026-12-07)
+
+**Theorem.** For the odd-cactus completion recurrence of the Critic and A77, the variational entropy satisfies Lambda <= 13353/10000 = 1.3353. Together with [Gram-cone amplification](cactus-gram-amplification-agent41.md), this gives 1.33516106813 < Lambda <= 1.3353. This sharpens A56's one-head bound 1.33575; no new original-problem count. The proof is analytic induction with a finite exact rational certificate, not a fully Lean-formalized proof. Independent review and priority remain pending.
+
+## Recurrence and normalization
+
+Use the unordered rooted binary shape t and integer counts A(t), B_i(t) from the exact inverse recurrence. Leaf: (1,(1)); unary: (A,(A,B_0,B_1,...)). For distinct binary children with profiles (A,B),(C,E), the parent is (AC+sum B_i E_i,(0,CB_i+AE_i)_{i>=0}). For identical children the exact scalar is binom(A+1,2)+sum binom(B_i+1,2) and arm profile (0,AB_i). These are bounded coordinatewise by the distinct-child formula, since binom(v+1,2)<=v^2 for nonnegative integers v. This comparison is made before normalization.
+
+Set l=13353/10000 and normalize every coordinate by l^(|t|+1). Denote scalar a, arms b_i, tail x=(sum_{i>=3} b_i^2)^(1/2). The binary mass is additive; unary increases mass by one. State h=min(5,min{i:B_i>0}); the first positive arm exists by induction. b_0=a for h=0, otherwise zero, and b_i=0 for i<h. Unary has state 0, binary has state min(5,1+min(h,j)). The tracked vector is (a,b_1,b_2,x).
+
+## Finite inductive domain
+
+For each state h use K_h, the nonnegative coordinatewise downward closure of the convex hull of GRID[h]/10^10 in the accompanying exact Python. The active coordinates are (a,b_1,b_2,x) for h=0,1, (a,b_2,x) for h=2, (a,x) for h>=3. Each hull is full dimensional in its active space because a listed vertex is strictly positive in every active coordinate. Every vertex has a<=1.
+
+The exception set E consists of every unordered rooted binary tree through order 7 and ten additional explicit parenthesis strings EXTRA, giving 57 exact shapes. All exceptions satisfy a<=1. We show by structural induction that each nonexception lies in its state hull.
+
+Unary regular child: output heads (a,b_0,b_1)/l, tail square (b_2^2+x^2)/l^2. For two regular children write b=(b_0,b_1,b_2), e=(e_0,e_1,e_2), z=cb+ae, tails x,y. Output is bounded coordinatewise by heads (ac+b dot e+xy,z_0,z_1) and tail sqrt(z_2^2+(cx+ay)^2), by Cauchy-Schwarz and triangle inequality. These maps are nonnegative, coordinatewise nondecreasing and separately convex (the only nonaffine separate coordinate is a Euclidean norm of linear expressions). Consequently it suffices to check pairs of listed vertices: for an input bounded by a convex combination, coordinate monotonicity and coordinatewise Jensen bound its output by a convex combination of vertex images, first in one child then the other. The same argument applies to unary.
+
+For a regular child in state h and a fixed exceptional child with exact normalized full profile (c,e), put D_h^2=sum_{i>=max(3,h)} e_i^2, F^2=sum_{i>=3} e_i^2. The regular arm tail is zero below h, so the scalar upper is ac+b dot e_head+D_h*x; z=cb+ae_head as before; tail square upper is z_2^2+c^2*x^2+F^2*a^2+2caD_h*x. The square root is a Euclidean norm of the linear coordinates (z_2,cx+D_h*a,sqrt(F^2-D_h^2)*a). Thus this output too is monotone and convex, and checking listed vertices suffices. The exact test rounds D_h upward at denominator 10^17 and checks the square comparison; because both scalar and squared tail increase in D_h, this tests a valid upper of each vertex image (no convexity assumption on rounded map needed).
+
+Unary/binary compositions wholly in E whose output is not in E are tested by their exact recurrence, including the identical-child formula. If the output is in E, its exact scalar bound suffices. These cases exhaust induction.
+
+## Exact support-projection hull certificate
+
+Let V be the listed grid points in active dimension d and K={u>=0: u<=v for some v in conv V}. Each facet with a negative normal lies in a coordinate lower hyperplane: if n_j<0, maximization forces u_j=0, since decreasing that coordinate stays in K and strictly raises n dot u. The remaining supporting normals are nonnegative. Let J be their positive support, k=|J|. A facet's maximizing face projects to a face of conv(proj_J V); indeed n has zero coefficients outside J, and a maximizing point of K must equal its dominating convex-hull point on J. The fiber dimension is <=d-k. Hence a facet of dimension d-1 has a projected face of dimension >=k-1, and the supporting hyperplane gives equality. That projected face contains k affinely independent projected listed vertices. Enumerating all nonempty J and all such k-tuples and forming cofactor normals therefore finds every nonnegative facet. We retain only strictly positive normals on J that support every projected vertex; extra valid inequalities are harmless. This avoids numerical convex-hull reliance or enumeration of all coordinatewise projections to zero.
+
+With integer facet normal n and grid-scale bound r, membership for rational heads u and rational tail square q is checked by r/10^10-n_head dot u >=0 and n_tail^2*q <= (r/10^10-n_head dot u)^2, plus nonnegativity and inactive-coordinate zeros. All comparisons are rational/integer. The checker independently computes supporting inequalities from the literal grid, tests all exceptional scalar bounds, all regular vertex compositions, all mixed vertex/exact-exception compositions, and exact compositions of exceptions.
+
+Run: python3 sims/cactus_two_head_upper_agent41.py. Local output: finite 1654 guards 350211 facets (36, 57, 11, 3, 2, 2); PASS. Grid discovery used floating-point convex hulls but the published certificate has no floating-point operations or third-party dependencies.
+
+It follows for every t that A(t)<=l^(|t|+1). The previously established variational identity Lambda=sup_t A(t)^(1/(|t|+1)) gives the claimed upper bound. Via the established supermultiplicativity characterization this also bounds the finite maximum fiber count F_C(n) by l^n. The present certificate is for odd cacti, not all geodetic graphs. The Gram lower construction is independent of the upper proof.

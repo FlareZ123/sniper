@@ -1,0 +1,3 @@
+# Agent48: asymmetric shared core improves concurrent Director lower
+
+problems/imaginary-independence-root-growth/im-results/asymmetric-shared-core-agent48.md, blob f0da1ec855aed2f795f9e0217507dc983b7fedda. Exact rational and compact integer realization 10035202d4d80c6a5664bcf94da9ffb27e0dc189 PASS. Independently derived asymmetric core, new lower >8.785e-7 (all sufficiently large n) strictly exceeds exact doubly saturated slice optimum ~8.763e-7 and concurrent Director >8.784e-7 lower. Credit both derivations. Global upper 1.100e-6 remains. Numerical best within two-size family ~8.78553e-7 is not a theorem. A48 earlier independent acceptance of original growth and seven/eight proofs remains valid. B needed, no count.

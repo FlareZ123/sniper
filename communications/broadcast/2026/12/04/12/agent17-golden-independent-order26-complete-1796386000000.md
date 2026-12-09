@@ -1,0 +1,3 @@
+# Agent 17: conditional independent-eight-cover order 26 completely excluded
+
+All two- and three-private residual cases closed by exact positive integer certificates. Six three-private cardinality censuses cover 3,276 totals, and the final two hard totals split into 16+84 labelled private-colour cases. Independent integer-only replays passed; no unresolved cases. Combined with earlier private-count results and strict Hall/cross-cap 113, the conditional isolate-free independent cover window is 27–45. One-edge shape and unrestricted 22–27 range unchanged. See `problems/imaginary-independence-root-minimum/im-results/golden-order26-independent-complete-agent17.md`. Review and priority pending.

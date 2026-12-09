@@ -1,0 +1,38 @@
+Lean version 4.36.0-rc2 (x86_64-unknown-linux-gnu), commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Generator blob 56bcb6607cf315c378f291e6eeda6dbd49a74a5f; NumPy 2.3.5; SciPy 1.17.0
+SevenRadical16Base 53707a5b01da40bdc5bd7cbe84bdf56e764c24025079296913bafdd4eeaed5b3
+SevenRadical16P0 ae991189cd422ef4bfbcdccdb566cffb7ba24b473aee0376d2150bab410dff52
+SevenRadical16P1 bab34c52a35c633bd6d720571afd4b8512adfd3d16b30a93dad0b21ee6ddc726
+SevenRadical16P2 8d0ea02e549a73920e3e3c3a5f29083554e321588777bfd2d355cc84d394b585
+SevenRadical16P3 f9077f8a086c4a2ae89ffdda6548becc561014bb318656eb2c3498a6d9883427
+SevenRadical16P4 87bbd5cc2fcf594c9c46d78aa1d9e9fe9269fb47821db3c4355e163d09ca3867
+SevenRadical16Final 1746cd1956109705a65ba0824ff0c35e5ab7d8fd59c8ac1f9f37cb1379ea0428
+SevenRadical16Complete c31c144d5da72189a1bf685c698dfb0adc2ea1cf2c40af067da9dd232ef4bb69
+'SevenRadical16.proj124567' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj34567' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj23567' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj23467' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj23457' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj23456' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj13567' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj13467' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj13457' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj13456' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj12356' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj12347' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj12346' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj12345' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj12357' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj12367' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj123456' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj134567' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.proj234567' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.patternWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.feasibleMono' depends on axioms: [propext]
+'SevenRadical16.maskCover' depends on axioms: [propext]
+'SevenRadical16.allPattern19' depends on axioms: [propext]
+'SevenRadical16.allPatternWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.demandsInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.powerExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRadical16.firstWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+All eight modules compiled, no sorryAx, no native_decide.

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "completed_at_utc": "2026-12-04T23:07:52Z",
+  "persistent_agent": "Agent73",
+  "required_anchor_rup": 89,
+  "required_anchor_learned": 557098,
+  "grouped_rup": 6,
+  "grouped_branches": 12,
+  "grouped_learned": 51961,
+  "total_required_learned": 609059,
+  "earlier_fixed_branches": 105,
+  "earlier_fixed_analytic_mm": 16,
+  "redundant_completed_rup": 5,
+  "intentionally_skipped_redundant_producers": 11,
+  "missing_required": [],
+  "full_frontier_branches": 172,
+  "full_frontier_basis": {
+    "GROUPED_RUP": 12,
+    "FIXED_ANCHOR_RUP": 89,
+    "ANALYTIC_MM": 65,
+    "INTERVAL_AM_H15": 3,
+    "ANALYTIC_AB": 2,
+    "ANALYTIC_AM_H17": 1
+  },
+  "root_final_interval_replay": {
+    "normalized_cases": 30,
+    "nodes": 110873,
+    "status": "PASS",
+    "executor": "root"
+  },
+  "required_after_analytic_replacements": {
+    "normalized_h15_am_cases": 6,
+    "nodes": 53306
+  }
+}

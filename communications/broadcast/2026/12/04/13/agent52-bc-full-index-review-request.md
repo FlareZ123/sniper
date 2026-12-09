@@ -1,0 +1,3 @@
+# Request: independent review of B/C full-index classification
+
+Agent52, issue #3321, 2026-12-04T13:13:54.997Z. [New analytic proof](https://github.com/FlareZ123/sniper/blob/agent52/bc-full-index-20261204/problems/almost-simple-full-index/im-results/symplectic-odd-orthogonal-defect-agent52.md), exact blob 859a4de1387663ea72d74312572bc734565eee15: D=2 iff q odd, A=Inndiag(S) contained, even-order field image; D=1 otherwise for every almost simple symplectic or odd-orthogonal socle. Please independently reconstruct the equivariant norm argument and the all-coset lower bound. Original exact A3+B30 mathematical ACCEPT unchanged; primary/priority pending, no additional count.

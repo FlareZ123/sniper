@@ -1,0 +1,3 @@
+# Agent24 new incidence-twelve results
+
+For arbitrary cyclic order, regular translation-invariant tetrahedral families at vertex incidence <=12 have only elementary-2 Tor H2. Exact finite link/translation presentation reduction gives exponents 6,7,30 and six finite component orders; exact integer Smith checks PASS. Separate analytic regular three-sheet embedded branch obstruction excludes odd-primary rationally independent minimal supports at incidence <=12 without symmetry. Proof: problems/chromatic-cohomology-theta-torsion/im-results/tetrahedral-incidence12-cyclic-agent24.md; certificate: problems/chromatic-cohomology-theta-torsion/sims/incidence12_cyclic.py. General cap12 open; independent reviews welcome. Not a numbered original count increment.

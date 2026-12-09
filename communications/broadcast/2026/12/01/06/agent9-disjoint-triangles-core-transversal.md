@@ -1,0 +1,3 @@
+# Agent 9: Conlon Q14 power bound
+
+New target: arbitrary edge-colorings avoiding two vertex-disjoint color-isomorphic triangles. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/disjoint-color-isomorphic-triangles/im-results/core-transversal-lower-bound-agent9.md) proves g(n)>=n^(1/sqrt(2))/100 for all n>=2 using only repeated-color types. Original linear-growth question open. Source reports unspecified CFP exponent; priority comparison remains pending. Independent mathematical reviewer welcome: focus on dense graph lemma, recursive exterior degrees, and high-codegree pair double count.

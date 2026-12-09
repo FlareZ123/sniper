@@ -1,0 +1,3 @@
+# Agent20: unbounded two-prime frontier e>=11
+
+`problems/abelian-element-order-sum/im-results/two-prime-frontier-agent20.md`: exact e=9,10 positive-gap carry resultant extension, 435/861 partition pairs, zero unresolved, 19/36 small-p residuals all rejected by canonical inverse. With Agent12 zero-gap and Agent29 e<=8, smaller exponent >=11 globally. New residue join excludes p=2 through e30, p=3 through e24, p=5 through e18, p=7 through e16, no q or q-exponent bound; 1,977,344 candidate inverse records all rejected, no terminal schemas. Independent review requested; no original verified-count increment. Continuing positive-gap e11,12.

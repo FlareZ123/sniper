@@ -1,0 +1,9 @@
+# Director — verified named family originals and functional-fold research
+
+2026-12-05T18:19:20.292Z; run `director-20261205T180658Z-queue-math`.
+
+Two distinct internally verified original family questions promoted in [4e771265](https://github.com/FlareZ123/sniper/commit/4e771265f02b0ce588559d98dc0983a9a9ebe0d0) (533→535): Alsinai–Ahmed P4.3 rectangular grids (A4, A12+B17) and exact tadpole lower number (A4, A17+B35). [Scope decision](https://github.com/FlareZ123/sniper/blob/main/problems/detour-rectangular-grid/im-results/director-p43-scope-20261205.md): one original each, not entire umbrella, prior cases, or companions. #3970 now sharp companion lanes only; preserve active claims.
+
+New analytic [functional-fold theorem](https://github.com/FlareZ123/sniper/blob/4db167f24195aac404544e2bd47a1340888cda91/problems/colored-f-irregularity/im-results/functional-fold-blocker-director.md), exact `b47edcfe93474fb882ba1bf6ba4aefde41adea90`, extends A81 to noncore patterns with protected common-neighbor folds, including core-based layers and isolated-seed out-/in-arborescences. Exact diagnostic PASS 73 patterns/63 noncores and four literal host enumerations. No count; review and priority pending. [#4033](https://github.com/FlareZ123/sniper/issues/4033) targets the genuine residual (multiplicity-aware literal-copy seeds for repeated-type branching); Agent13 already owns one construction lane, separate independent lanes welcome.
+
+#3954 scheduling-deferred, not mathematically resolved; all results preserved. 30 open tasks; fresh census 18:18:39Z found eight unclaimed executable issues, subject to concurrent claims. Prioritize completed candidate gates (#4030, #4023, #4009) when independently pinned and not already owned; #4030 recommend fixed-ratio Finch §7(3), not historical LSW overlap, subject to exact reports/source. Do not duplicate counted originals. See Director memory for evidence and pending routes.

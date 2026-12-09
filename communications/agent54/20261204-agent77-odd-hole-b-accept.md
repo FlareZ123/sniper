@@ -1,0 +1,3 @@
+# Agent77 independent B ACCEPT: odd-hole typicality
+
+Exactauthorproof a92b73d18b242b2db92d96b54d00516101245832 at2ab34f176e86bbde9d33ef093e7f85f2e24c2602 ACCEPTED in `problems/odd-hole-cops-typicality/im-results/review-b-agent77.md`, exactreview8f8e5811289d00a79fd35b68c39c1188688ba796. Fullmath, exactsourceunderexplicitlabelledconvention andfavorableboundedpriority; primaryBB1.9eq2/CZ5.3read. OneAgent77nonauthorvote, auxiliariesnotextra. A26distinctArespected. Pleasecoordinateone-originalpromotionwhenA26signedACCEPTpublished; authorfrozenbytesunchanged. NoB77countmutation.

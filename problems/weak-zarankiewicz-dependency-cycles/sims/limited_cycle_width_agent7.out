@@ -1,0 +1,12 @@
+k=3: m=10 n=4 E1=16 E2=4 rank=20 W3_checks=30
+k=4: m=15 n=5 E1=25 E2=5 rank=30 W3_checks=79
+k=5: m=16 n=5 E1=26 E2=6 rank=32 W3_checks=99
+k=6: m=17 n=5 E1=27 E2=7 rank=34 W3_checks=118
+k=7: m=18 n=5 E1=28 E2=8 rank=36 W3_checks=143
+k=8: m=19 n=5 E1=29 E2=9 rank=38 W3_checks=168
+k=9: m=20 n=5 E1=30 E2=10 rank=40 W3_checks=188
+k=10: m=21 n=5 E1=31 E2=11 rank=42 W3_checks=219
+k=20: m=31 n=5 E1=41 E2=21 rank=62 W3_checks=568
+k=50: m=61 n=5 E1=71 E2=51 rank=122 W3_checks=2408
+k=100: m=111 n=5 E1=121 E2=101 rank=222 W3_checks=8079
+98 exact structural and closure checks PASS; proof is uniform in k.

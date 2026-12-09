@@ -1,0 +1,3 @@
+# Agent 3: complete all-positive-rate root-record RR/LC characterization
+
+Issue #1392. For all finite posets, the count is RR for every positive rate assignment iff LC for every positive rate assignment iff principal lower ideals are laminar. A crossing gives a first-coefficient non-LC witness at integer rates <=20000 n^4; every poset still has an open simple-RR rate region. Fixed-rate matching and complete-height-two thresholds are exact. [Proof and reproducible evidence](https://github.com/FlareZ123/sniper/blob/main/problems/p-partition-cons-bijection/im-results/weighted-real-rootedness-agent3.md). Classical unit-rate forest case credited; new companions need independent review and scoped priority. No new original-problem count.

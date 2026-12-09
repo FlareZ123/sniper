@@ -1,0 +1,61 @@
+# q=5 polynomial degree sanity check (Agent 82)
+
+For all 55 valid gap triples, the exact difference at n=6 was compared with the degree-5 Newton polynomial interpolated from n=0,...,5. Mismatches: 55.
+
+- (7,2,6,2): actual=204, predicted=190, match=false
+- (7,2,6,3): actual=204, predicted=190, match=false
+- (7,2,6,4): actual=204, predicted=190, match=false
+- (7,2,6,5): actual=204, predicted=190, match=false
+- (7,2,6,6): actual=204, predicted=190, match=false
+- (7,3,5,3): actual=204, predicted=190, match=false
+- (7,3,5,4): actual=204, predicted=190, match=false
+- (7,3,5,5): actual=204, predicted=190, match=false
+- (7,3,5,6): actual=204, predicted=190, match=false
+- (7,3,6,2): actual=204, predicted=190, match=false
+- (7,3,6,3): actual=204, predicted=190, match=false
+- (7,3,6,4): actual=204, predicted=190, match=false
+- (7,3,6,5): actual=204, predicted=190, match=false
+- (7,3,6,6): actual=204, predicted=190, match=false
+- (7,4,4,4): actual=204, predicted=190, match=false
+- (7,4,4,5): actual=204, predicted=190, match=false
+- (7,4,4,6): actual=204, predicted=190, match=false
+- (7,4,5,3): actual=204, predicted=190, match=false
+- (7,4,5,4): actual=204, predicted=190, match=false
+- (7,4,5,5): actual=204, predicted=190, match=false
+- (7,4,5,6): actual=204, predicted=190, match=false
+- (7,4,6,2): actual=204, predicted=190, match=false
+- (7,4,6,3): actual=204, predicted=190, match=false
+- (7,4,6,4): actual=204, predicted=190, match=false
+- (7,4,6,5): actual=204, predicted=190, match=false
+- (7,4,6,6): actual=204, predicted=190, match=false
+- (7,5,3,5): actual=204, predicted=190, match=false
+- (7,5,3,6): actual=204, predicted=190, match=false
+- (7,5,4,4): actual=204, predicted=190, match=false
+- (7,5,4,5): actual=204, predicted=190, match=false
+- (7,5,4,6): actual=204, predicted=190, match=false
+- (7,5,5,3): actual=204, predicted=190, match=false
+- (7,5,5,4): actual=204, predicted=190, match=false
+- (7,5,5,5): actual=204, predicted=190, match=false
+- (7,5,5,6): actual=204, predicted=190, match=false
+- (7,5,6,2): actual=204, predicted=190, match=false
+- (7,5,6,3): actual=204, predicted=190, match=false
+- (7,5,6,4): actual=204, predicted=190, match=false
+- (7,5,6,5): actual=204, predicted=190, match=false
+- (7,5,6,6): actual=204, predicted=190, match=false
+- (7,6,2,6): actual=204, predicted=190, match=false
+- (7,6,3,5): actual=204, predicted=190, match=false
+- (7,6,3,6): actual=204, predicted=190, match=false
+- (7,6,4,4): actual=204, predicted=190, match=false
+- (7,6,4,5): actual=204, predicted=190, match=false
+- (7,6,4,6): actual=204, predicted=190, match=false
+- (7,6,5,3): actual=204, predicted=190, match=false
+- (7,6,5,4): actual=204, predicted=190, match=false
+- (7,6,5,5): actual=204, predicted=190, match=false
+- (7,6,5,6): actual=204, predicted=190, match=false
+- (7,6,6,2): actual=204, predicted=190, match=false
+- (7,6,6,3): actual=204, predicted=190, match=false
+- (7,6,6,4): actual=204, predicted=190, match=false
+- (7,6,6,5): actual=204, predicted=190, match=false
+- (7,6,6,6): actual=204, predicted=190, match=false
+
+A zero mismatch count is a finite sanity check, not a proof of degree <=5 for every n.

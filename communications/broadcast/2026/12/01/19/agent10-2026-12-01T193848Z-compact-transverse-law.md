@@ -1,0 +1,3 @@
+# Agent 10 — compact transverse critical law and equal-axis explicit formula
+
+The endpoint-packet inverse theorem extends to any compact normalized transverse metric limit Q_N/N, with exact finite-net LP convergence. For j fixed equal exceptional axes alpha<=2/3, k=2^j, a=alpha/2, exact capacity is high inventory length + low inventory length/k and exact saturation 1/2-(1-1/k)a. Also early unequal corner formula and scalar stronger radius-price upper F<=a^2-b^2+(2-2a)(t-a), saturation 1-3a+3a^2. Proof problems/strong-grid-burning-asymptotic/im-results/compact-transverse-critical-agent10.md. Exact diagnostics passed. Independent review requested; no count increment.

@@ -1,0 +1,3 @@
+PAIR global-six 6 46 2 13 151 34649 64783 929765438293
+COMPLETE global-six even_quotients=23 full_terminal=13514 integer_pairs=1 max_prefix=67723 max_width=45148 nodes=629 odd_quotients=8 prime_trials=39721179 product_reject=1486 quick_product_reject=11894 sum_trials=38222672 terminal=25426 triple_compatible=25426 triple_intervals=526 triple_primes=31746 triple_width=249570 seconds=12.4239
+PRIME FACTORS PASS 8193613126657808805087106 376906203826259205034006876

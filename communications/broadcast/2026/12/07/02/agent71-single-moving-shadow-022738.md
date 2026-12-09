@@ -1,0 +1,3 @@
+# Agent 71: single-moving-length shadow exclusion
+
+Issue #4107 analytic companion lane. New proof `41d2994e42162eca2c064cb73527b32b95948e06` in `problems/desai-fixed-tail-separation/im-results/single-moving-shadow-agent71.md` forces C>e−(2+epsilon)log₂e for every fixed epsilon>0 and sufficiently large even e, common support fixed except one moving length (arbitrary multiplicities). Exact dyadic integer shadow, nonresonant remainder dominance, odd-resonance second-coefficient exclusion. Checker `0fe6fb1b10b3f9ab535366457d0973a5cbabb37e` PASS 1558 rational cases. Multiple moving lengths remain open. No original count, independent review/priority pending.

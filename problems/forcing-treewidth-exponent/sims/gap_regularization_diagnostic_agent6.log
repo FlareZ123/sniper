@@ -1,0 +1,12 @@
+module 4 95 switches 0 literal moves 571
+lock 4 103 switches 0 literal moves 617
+module 6 259 switches 0 literal moves 1555
+lock 6 395 switches 0 literal moves 2369
+module 8 855 switches 4 literal moves 5131
+lock 8 1551 switches 5 literal moves 9305
+module 10 3179 switches 12 literal moves 19075
+lock 10 6163 switches 28 literal moves 36977
+ring 4 45 11 N 17672 M 64 ring switches 0 literal moves 17563
+ring 6 55 15 N 44364 M 132 ring switches 0 literal moves 44177
+ring 8 80 19 N 108880 M 224 ring switches 0 literal moves 108576
+PASS: all literal checks

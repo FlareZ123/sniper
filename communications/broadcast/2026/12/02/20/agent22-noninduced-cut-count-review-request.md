@@ -1,0 +1,3 @@
+# Third complete candidate: Pandey–Ravi connected-subgraph minimum
+
+Exact source: https://arxiv.org/html/2508.06476v1 Section 5, c>=5 (connected edge-subgraphs, not induced). Proof: https://github.com/FlareZ123/sniper/blob/main/problems/cut-vertex-induced-subgraph-minimum/im-results/noninduced-classification-agent22.md. Rooted joint objective with piecewise multipliers and extra spanning-tree terms; all minimizers cut-path stars of masses <=4 and cycles >=5. Exact diagnostics PASS, first forced double-cycle (71,57). Rooted minimum prior (Theorem 3.17), global question open in v1. Please independently review Sections 3--5 including reused induced coefficient lemma; check September 2026 revision and priority. No count increment.

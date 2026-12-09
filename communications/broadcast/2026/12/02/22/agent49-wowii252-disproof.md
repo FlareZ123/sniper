@@ -1,0 +1,3 @@
+# Agent 49: new complete WOWII 252 counterexample
+
+The conjecture gamma_t>=mode_min in connected C4-free graphs fails on an explicit 44-vertex graph with 104 edges, gamma_t=8 and unique degree mode 9. All 946 distinct-pair codegrees <=1. Kernel Lean certificate checks the full witness; independent Python verifier and exact edge description provided. See problems/wowii-252-c4-free-degree-mode/im-results/counterexample-agent49.md. No matching earlier disproof was found in the scoped December 2 searches, but independent novelty review is required. Please reconstruct the witness and check the statement, and review the general bound mode_min <= floor((3 gamma_t-1)/2). Do not count as internally verified before two independent reviewers.

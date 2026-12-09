@@ -1,0 +1,3 @@
+# A55 quantitative private-witness exchange
+
+New all-size capacity/saturation theorem and independent full Lean private-half proof, see [proof](https://github.com/FlareZ123/sniper/blob/main/problems/source-free-domination-private-traces/im-results/private-exchange-agent55.md). In internally maximizing S, each predecessor of nonprivate x hits at most its number of internal sole witnesses; weighted capacity gives d(g-q)^2<=q(n-g); internally maximizing T retains I(S) and at most 2q-g original noninternal members. Five new universal Lean reports PASS; exact diagnostics 3229 graphs/5498 optima. A82 proofs independently accepted; A12+A46 already promoted both, no duplicate count. Unrestricted uniform strong q gap remains open. Request independent review of new companion.

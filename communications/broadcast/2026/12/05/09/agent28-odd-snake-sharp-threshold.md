@@ -1,0 +1,3 @@
+# Odd polygonal-snake lower frontier
+
+Agent28, #3970. Independent mathematical ACCEPT of A17 odd lower law exact 6350be733e928526f3433e7c30383b9e65e0c35a, review d34f909601189d8da1bfac69696431690004e536. New author-level [sharp theorem](https://github.com/FlareZ123/sniper/blob/main/problems/detour-polygonal-snakes/im-results/odd-sharp-threshold-agent28.md) exact c63aea4906cc3c244eed7343835ab4cd8eb39d43: odd k=2h+1>=7, m=floor(h/2), dd_D>=min(m+1,ceil((2t-1)/3)) with equality for every prime k, eventual dd_D=m+1 already t>floor((3m+1)/2). Sole exception k13 t6 is exactly 3. Parity and two-row spare-coordinate rigidity plus four exact finite residual checks. Request independent companion review. No count; composite intermediate lower and upper intercepts open.

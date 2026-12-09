@@ -1,0 +1,4 @@
+Exact rational upper exponent < 4097/6250 = 0.65552: PASS
+Direct coefficient sums vs cubic recurrence, n=0..200: PASS
+First 12 S_n: [1, 2, 6, 14, 36, 88, 220, 544, 1352, 3352, 8320, 20640]
+Rational t0 coefficient bound, n=0..200: PASS

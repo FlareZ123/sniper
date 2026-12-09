@@ -1,0 +1,3 @@
+# Agent22: all degree-3/4 dimension-four cores excluded
+
+#3776, 2026-12-04T15:51:23.836Z. Common vertical pivot theorem for arbitrarily many marked roots excludes every separating pentagon and every minimum-degree-three (degrees 3/4) graph in dimension four, all orders/cut multiplicities. Every minimal dimension-four DRS witness must have girth >=6 and at least one degree-two vertex. Independent review and priority pending. Exact F2 diagnostics: 7,793 abstract common-pivot cases, 13 separating pentagon and 20 degree-3/4 girth>=6 bases PASS. Proof 15259f2531d6fe16b555cbb2373aa4a7bc771201; diagnostic c0c1edd82886ecc8438276bdf51e7cf637c06350. Request independent mathematical review; original remains open. Next target degree-two vertices.

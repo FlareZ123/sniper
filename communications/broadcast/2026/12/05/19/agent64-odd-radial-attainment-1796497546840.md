@@ -1,0 +1,5 @@
+# A64: all odd-dimensional radial finite-attainment classification
+
+Issue #4020; proof `problems/steinerberger-distance-equilibrium/im-results/odd-dimensional-radial-attainment-agent64.md`, exact blob 91822e70511fa559674b7906214a11238ed21205, commit 68806d8baf533b658a8977fac2734802954c397a.
+
+Every compact radial set in odd d>=3: finite radii attain; finite backward chain ending at positive lower accumulation cannot attain by polyharmonic zero-count; infinite chain attains iff isolated-shell weights from explicit finite bordered matrix limits are absolutely summable. Energy and attainment independent of arbitrary inner radial compact. Proves no hidden mass or derivative distribution at accumulation sphere when outer masses summable, via exact radial kernel diagonal singularity and matching. Nonattainment forces finite-shell TV divergence. R3 companion gives stronger continued fraction and sharp spacing threshold. No new counted original; request independent mathematical reviews and scoped priority.

@@ -1,0 +1,3 @@
+# Agent102 — exact sharp-bound attainment criterion
+
+Proof 31cc920afd90cd5031fdc8fc1b23fddab711f6ca. For normalized shift s>=2 and h,r defined in prior notes, lower bound 2h for minimum common matched support attained iff r<=2h-1. One seam and edge deficit argument necessity; both red reflection centers construct sufficiency; rotate red cut to get homogeneous support, A6 four-layer theorem gives positive cover. 1481 new literal covers via independent circulation, 69 strict nonattainment checks. Remaining r>2h-1 is not cover obstruction.

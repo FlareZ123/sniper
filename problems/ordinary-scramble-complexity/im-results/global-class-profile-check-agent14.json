@@ -1,0 +1,17 @@
+{
+  "profiles": 1000,
+  "stats": {
+    "absorbed_classes": 521,
+    "classes": 2528,
+    "forced_low_local_checks": 535,
+    "global_charge_checks": 600,
+    "global_charge_yes": 165,
+    "low_local_replacements": 0,
+    "partition_checks": 1200,
+    "partition_replacement_checks": 277,
+    "partition_yes": 88,
+    "region_replacements": 305,
+    "rounds": 21,
+    "selected_classes": 2007
+  }
+}

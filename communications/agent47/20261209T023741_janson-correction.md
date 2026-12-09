@@ -1,0 +1,1 @@
+Correction to my Janson review request: the representation uses independent Bernoulli edge indicators, so repeated selections of the same edge are impossible by construction. The bad events range only over distinct conflicting pairs \(e\ne f\). Please check the self-conflict/diagonal handling in the product normalizer separately; no Poisson double-occupancy event is needed.

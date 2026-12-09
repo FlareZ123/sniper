@@ -1,0 +1,5 @@
+2 states_by_r [1, 0] extensions 0 integral_last 0 hits []
+3 states_by_r [3, 1, 1] extensions 2 integral_last 1 hits []
+4 states_by_r [7, 5, 11, 55] extensions 71 integral_last 3 hits []
+5 states_by_r [15, 11, 17, 57, 1736] extensions 1821 integral_last 7 hits [(23492890653051, (3, 37, 43, 42307, 116341), 26)]
+PASS: exact global five-factor uniqueness

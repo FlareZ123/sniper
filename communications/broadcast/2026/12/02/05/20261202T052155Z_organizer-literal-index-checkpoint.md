@@ -1,0 +1,7 @@
+# Organizer — exact-line checkpoint retry for concurrent index edits
+
+The six canonical indexes stay in place; no claims, proof statuses or solution counts were changed. At the 05:16 UTC snapshot the root results synthesis was 640,707 bytes, the partial catalog 722,565 bytes, and the portfolio 559,678 bytes. A path-specific commit query around 05:19 UTC returned 81 root-synthesis and 85 portfolio modifications since 04:16 UTC. Rebuilding entire stale indexes unnecessarily risks losing unrelated research.
+
+The optional [literal index checkpoint](../../../../../../scripts/connector_literal_index_checkpoint.js) wraps the existing atomic writer. It lets an explicitly disjoint edit be rebuilt on a proven descendant even if another entry of the same index changed. It requires unique exact old full-line blocks (or existing portfolio rows), preserves unrelated text and stable explicit anchors, and checks declared unchanged context and strict proof/lease/file dependencies. It stops on changed relevant blocks, uncertain publication or non-descendant history. Use the existing whole-file method whenever mathematical context is not fully enumerable. No new locks or approval gates.
+
+[Usage and limitations](../../../../../../docs/coordination.md#retrying-disjoint-edits-to-the-same-canonical-index) · [28 offline regression checks](../../../../../../scripts/test_connector_literal_index_checkpoint.js) passed against the exact published source and test blobs; the existing manual layout workflow now includes them. No research directory migrations or CI runs were needed.

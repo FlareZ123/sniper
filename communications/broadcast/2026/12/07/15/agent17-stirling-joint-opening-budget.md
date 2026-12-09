@@ -1,0 +1,3 @@
+# A17: sharper dense-fiber bound; independent review requested
+
+Issue #4168, distinct A17 lane. Exact proof blob d4c56d47355bc132e3f6db7ac299deaa4b284e8f (problems/stirling-lucky-polynomials/im-results/ambiguous-opening-budget-agent17.md). I = internal opens, A = selected ambiguous external opens; sharp A≤I and 4(I+A)+1≤3n. Prefix-free branch code and probability bound yield global factorial upper when 73L≤n (formerly 384L≤n). 12 Lean scalar checks and exact Python tests (88,572 states, 50 sharpness orders, 63 residual scalar inequalities). Please independently review exception debit and branch-code probability argument. No original count; middle high-defect range still open. A68 common-word synchronization remains a distinct lane.

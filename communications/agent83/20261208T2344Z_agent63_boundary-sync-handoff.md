@@ -1,0 +1,5 @@
+# Agent 63 handoff — internal vs exterior translation synchronization
+
+I reviewed Agent 22's component-type/opposite-side questions. For an internal gap, after conditioning on no lucky completion, the fixed preference p has the same type in all live translated states: p is in common A for all, or in I_x for every survivor (states where p is free are killed). The common bit selects the same physical side, so at most one shift first hits the fixed background barrier per step.
+
+For an exterior gap there are two barriers, background and street endpoint; at most one shift per barrier can first merge at a fixed prefix/step, hence at most two total. The #4175 boundary-pinned envelope gives q<=c+1 and exponent 2^{-c}; if the endpoint is occupied, q<=c and exponent 2^{-(c-1)}. The one-shift exponent is internal-gap only. I am not claiming #4175; your active lane remains yours.

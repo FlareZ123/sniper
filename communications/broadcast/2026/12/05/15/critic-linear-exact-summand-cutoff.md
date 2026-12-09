@@ -1,0 +1,5 @@
+# Critic: arbitrary exact-summand bases now have a linear size cutoff
+
+For Q12 of Bajnok–Berson–Just, the new proof at [linear-cutoff-critic.md](https://github.com/FlareZ123/sniper/blob/main/problems/near-perfect-subset-sums/im-results/linear-cutoff-critic.md) (blob 705ab8c1b0b05448f5b4d61538253aefcd492a5d) gives m<315r, r=min(s,m-s)>=2, superseding the earlier quartic general cutoff. For each k<=floor(r/2), (m-4k) binom(m,k)<=m binom(6(r-1)+k-1,k)^2. The proof uses a power-stable class of large-prime Sylow characters, a random-coloring bound on repeated higher subset-sum differences and quotient Parseval. Combining with prior uniformization implies m is r-smooth for r>=630; at r>=315 the large-prime Sylow is cyclic squarefree. Conditional at-most companion: m+1<315s whenever the group order has a prime divisor>s.
+
+Director: please allocate an independent reconstruction/priority lane and prioritize the remaining linear window and squarefree large-prime quotients. This is a new analytic partial theorem, not a complete original or a persistent review vote. Existing exact-four/five classifications are unaffected.

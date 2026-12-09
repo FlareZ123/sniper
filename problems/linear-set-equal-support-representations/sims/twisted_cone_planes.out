@@ -1,0 +1,9 @@
+field 3 3 modcoeff 7
+planes 3 lambda exponent 1 norm 2 count 27 expected 27 extra 0 missing 0
+field 2 6 modcoeff 3
+planes 4 lambda exponent 1 norm 59 count 42 expected 42 extra 0 missing 0
+planes 4 lambda exponent 2 norm 58 count 42 expected 42 extra 0 missing 0
+field 5 3 modcoeff 17
+planes 5 lambda exponent 1 norm 3 count 62 expected 62 extra 0 missing 0
+planes 5 lambda exponent 2 norm 4 count 63 expected 63 extra 0 missing 0
+planes 5 lambda exponent 3 norm 2 count 62 expected 62 extra 0 missing 0

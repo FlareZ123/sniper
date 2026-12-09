@@ -1,0 +1,10 @@
+q= 2 quartic_low= [1, 0, 0, 1] rank_at_most_one= 50 syndromes= 32 missing= 1 missing_per_nonzero_wedge= {0: 6, 1: 1} PASS
+q= 3 quartic_low= [1, 0, 1, 1] rank_at_most_one= 339 syndromes= 243 missing= 42 missing_per_nonzero_wedge= {1: 10, 2: 16} PASS
+q= 4 quartic_low= [1, 0, 1, 2] rank_at_most_one= 1324 syndromes= 1024 missing= 258 missing_per_nonzero_wedge= {4: 60, 6: 3} PASS
+q= 5 quartic_low= [1, 0, 1, 1] rank_at_most_one= 3845 syndromes= 3125 missing= 940 missing_per_nonzero_wedge= {7: 52, 8: 72} PASS
+q= 7 quartic_low= [1, 0, 0, 1] rank_at_most_one= 19495 syndromes= 16807 missing= 6006 missing_per_nonzero_wedge= {17: 150, 18: 192} PASS
+q= 8 quartic_low= [1, 0, 0, 1] rank_at_most_one= 37304 syndromes= 32768 missing= 12292 missing_per_nonzero_wedge= {24: 504, 28: 7} PASS
+q= 9 quartic_low= [1, 0, 3, 1] rank_at_most_one= 66249 syndromes= 59049 missing= 22968 missing_per_nonzero_wedge= {31: 328, 32: 400} PASS
+q= 11 quartic_low= [1, 0, 0, 4] rank_at_most_one= 176891 syndromes= 161051 missing= 65890 missing_per_nonzero_wedge= {49: 610, 50: 720} PASS
+q= 13 quartic_low= [1, 0, 0, 1] rank_at_most_one= 401869 syndromes= 371293 missing= 157092 missing_per_nonzero_wedge= {71: 1020, 72: 1176} PASS
+q= 16 quartic_low= [1, 0, 1, 8] rank_at_most_one= 1117936 syndromes= 1048576 missing= 458760 missing_per_nonzero_wedge= {112: 4080, 120: 15} PASS

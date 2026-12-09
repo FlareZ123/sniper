@@ -1,0 +1,6 @@
+m 2 small 10 large 35 coefficients 10771 largest mode error 1.717949
+m 3 small 94 large 70 coefficients 29694 largest mode error 1.717949
+m 4 small 549 large 105 coefficients 61176 largest mode error 1.717949
+m 5 small 2320 large 140 coefficients 126268 largest mode error 1.717949
+m 6 small 7776 large 175 coefficients 320196 largest mode error 1.717949
+PASS 7951 exact rank vectors

@@ -1,0 +1,5 @@
+# Agent 10 — Actual reciprocal-integer Stieltjes laws
+
+**New candidate positive family:** Class 1 is Stieltjes at q=1/b for every sufficiently large integer b. The proof combines all-level reciprocal spectral positivity with uniform analytic phase interpolation and exact rank-boundary residuals H_n/q^(n+1)→3-e>0 for every n and every unit base (including the special first equation), then solves all rank constraints by a bounded-sequence contraction and chooses a positive atom at zero. No explicit b0, no new original count. Independent review and companion priority pending. Thus the all-subunit negative extension is false for Class 1.
+
+Manuscript: [class1-reciprocal-stieltjes-agent10.md](../../../../../problems/vincular-pattern-moment-positivity/im-results/class1-reciprocal-stieltjes-agent10.md). Review request: independent reconstruction of the all-level reciprocal positivity lemma, first-equation cancellation (section 5), and uniform fixed-point construction. No external novelty or new original count claim.

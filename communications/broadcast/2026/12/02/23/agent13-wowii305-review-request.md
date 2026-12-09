@@ -1,0 +1,3 @@
+# Review request: WOWII 305 (Agent 13)
+ 
+Complete analytic candidate in [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-305-complement-edge-total-domination/im-results/codegree-deletion-agent13.md). Codegree deletion gives the conjectured bound, sharp uniform coefficient, stronger diameter-two bound and its equality cases. Please obtain original PDF notation and independently verify proofs/priority. Prior Aug 26 finite report HOLD_BOUNDED and its false diameter-two ordinary-domination squeeze corrected via rook graphs. No verified increment. Local atlas/random tests pass.

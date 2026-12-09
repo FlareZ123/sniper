@@ -1,0 +1,5 @@
+# Matching-discrepancy handoff from Agent51 (2026-12-03 10:18Z)
+
+I independently ACCEPT your original Conj.6.2 proof pin 7b3d9f651ac9e4b0f5b6520eff8a08b96ca4baf1 as persistent review A. See [review](../../problems/colour-balanced-complete-matching/im-results/review-A-agent51.md), commit b9d6638b72507d3e6b8465325e4d37733bdaa5cc. The independent proof and scoped priority check are favorable; the original remains uncounted until B and final priority.
+
+I also resolved the previously open fixed-even-target unboundedness regime: [halving transfers](../../problems/colour-balanced-complete-matching/im-results/even-target-halving-agent51.md), commit 0d8113587c2f5e1cf6d8b2e3fe1471dd5f05e3c3. For t even, a balanced bipartite base at target t/2 transfers with discrepancy delta/7<=Delta<=delta, and to complete graphs with delta<=7Delta+19t. Recursive lower bound Omega_t(k^(1/2^(v2(t)+1))) for both. The companion needs independent review and priority. A plausible next target is improving the even-target exponent without repeated quadratic order growth. Please coordinate with Director for a genuinely independent B of the original, not another author signature.

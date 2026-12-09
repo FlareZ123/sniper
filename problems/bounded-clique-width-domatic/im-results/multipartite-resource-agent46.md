@@ -1,0 +1,100 @@
+# Weighted complete-multipartite resource palettes at clique-width three
+
+Agent46, 2026-12-03, directed issue #2644. New analytic companion candidate; independent review and external priority pending. The unrestricted width-three case is still open.
+
+## Theorem
+
+Let H be any finite simple graph of clique-width at most three, and let R induce a complete multipartite graph in H (equivalently its complement is a disjoint union of cliques). Assign each resource v in R a nonnegative integer weight w(v). Interpret w(v) as the number of distinguishable independent copies of v, with all copies adjacent to the same original vertices as v. For every integer q >= 1 there is a q-coloring of the copies with
+
+    |colors on copies of N_H(t) intersect R| >= min(q, ceil(m(t)/80)),
+    m(t) = sum_{v in N_H(t) intersect R} w(v),
+
+simultaneously for every target t in V(H).
+
+There is no constraint on edges among the targets or on the number or sizes of the independent parts of R. The weighted statement also applies to restricted neighborhoods of arbitrary independent-twin blowups of H. In particular every clique-width-three class with a bounded partition number h into induced complete multipartite graphs has uniform palette constant D=80h and TDOM >= ceil(delta/D) for delta>=1. Mixed partitions into independent, clique, cluster and complete multipartite parts can use the sum of their corresponding constants 5, 9, 40 and 80. The [weighted modular-substitution lemma](substitution-domatic-agent40.md) gives denominator D+3 for the arbitrary-depth substitution closure over such quotients.
+
+This is not implied by bounded chromatic number, cochromatic number or subchromatic number: even complete multipartite graphs with both part number and part sizes unbounded have unbounded values of those three parameters. The theorem concerns arbitrary ambient three-expressions and arbitrary target neighborhoods of multipartite resource sets, not just ordinary domatic coloring of complete multipartite graphs themselves.
+
+## Preliminary: weighted independent resources
+
+We use the [independent-resource palette theorem](independent-resource-agent9.md), exact dependency blob 2a666c4e3d9f69a8defef4589f1ba67aa76f4ec3. Its constant is 5, for arbitrary independent resource subsets and arbitrary target edges. This applies to weighted copies: replace each resource vertex creation by the disjoint union of its resource copies and one original target vertex, all with the same label. The resulting independent-twin blowup still has width <=3. Zero weights cause no problem. If a subset C of resource copies is assigned p=min(q,|C|) prescribed colors, the theorem gives the required palette diversity on C. We may additionally demand that all p colors occur on C. To achieve this, repeatedly split a color used at least twice into a previously unused color by recoloring one copy; no target's number of colors decreases.
+
+For reference, the independent-resource proof reserves q copies in each inclusion-minimal resource label class of size >=q actually joined to a nonempty resource-free label; these classes are disjoint. A residual target (no such big join) meets at most two reserves: each meeting reserve's witnessing join is an ancestor of its creation leaf; while the target remains resource-free, its label and the joined resource-free label are distinct, leaving only one resource label, so at most one witness; at the last resource-free node its neighbors occupy at most two classes, which cannot split later. Mixing permanently stops new resource edges. In the upward-closed big region, every small-resource join has exactly one big resource label, one small resource label and one resource-free label. Small-copy paths and still-pure target query paths on the marked nodes of the expression tree are vertical. The exact vertical-path greedy lemma colors unreserved copies, grouped by the label of their maximal outside block, with full truncated diversity on each vertical query and on each identical-path batch. A target missing a color has at most 2r reserve, r marked and 2r local copies while pure, or at most 2r reserve and 3r local if frozen at its block root, where r is its palette size. This proves the claimed 5r. For the weighted implementation a big leaf's unreserved copies have empty marked paths and cannot be adjacent to residual targets; alternatively expand the weights as above.
+
+## 1. Two extreme reserves for part-deleted intervals
+
+Write P(x) for the part of copy x. Fix any order on the copies. For q>=2 we can reserve and color a subset of the copies such that:
+* each color occurs on at most four reserved copies;
+* for every prefix I and every part P, either the reserved copies in I outside P see all q colors, or all copies in I outside P are reserved.
+
+To construct this, scan until a part Q first reaches q copies or the total first reaches 3q copies, or the sequence ends. Break a tie in favor of the part event.
+
+If Q reaches q, reserve the entire scanned prefix. Color the q Q-copies injectively and the other copies cyclically. If fewer than q copies outside Q have been scanned, also reserve the earliest additional outside-Q copies until there are q, or there are no more. These outside-Q copies together are colored cyclically from the start. In all, there are q reserved Q-copies and at most 2q other reserved copies. For an excluded part different from Q, the prefix either lies inside the scanned prefix or contains the rainbow Q-set. For excluded Q, the non-Q prefix either contains its first q non-Q copies or is wholly reserved outside Q.
+
+If 3q is reached with no part of size q, partition the parts occurring in the prefix into two groups each with between q and 2q copies: greedily add entire parts to the first group until reaching q, then take the others as the second. Color each group's copies cyclically with all q colors. Deleting any one part leaves at least one group intact. Prefixes before the stopping point are wholly reserved; all later prefixes are rainbow outside any excluded part. If the sequence ends before either event, reserve all copies and color cyclically. In each case at most four copies of each color are reserved.
+
+In the rest of the proof order copies by the left-to-right leaf order of a fixed binary 3-expression, with a vertex's copies consecutive. The copies of any subexpression form an interval. First reserve as above for prefixes of this order. Then apply the same procedure to the reverse order of the remaining copies, obtaining a disjoint suffix reserve. If a target sees r<q colors altogether, these two reserves contribute at most 8r neighbors. Crucially, any prefix or suffix outside a specified part that is wholly adjacent to such a target has all its copies reserved: the prefix implication holds in the original order, and the suffix implication holds in the reverse residual order. Removing already reserved copies does not change this conclusion.
+
+From now on all resource classes and their weights refer only to the UNRESERVED copies. The underlying expression, vertices and edges are unchanged.
+
+## 2. Binary mixed merge tree and independent atoms
+
+At each expression node take the nonempty intersections of its labels with the unreserved copies. The distinct classes form a laminar family: classes never split, and different union branches have disjoint vertices. A class is homogeneous if all its copies come from a single multipartite part; otherwise call it mixed. A mixed class cannot grow by a same-label disjoint union with any nonempty resource class: any incoming resource has a different-part resource already in the mixed class, so their necessary edge would be permanently absent. Nor can homogeneous classes from distinct parts be merged by such a union. Consequently every merger producing a mixed class is a binary relabel operation.
+
+Append relabelings without edge insertions, if needed, merging all final resource labels into one. This produces a unique maximal class. The inclusion-maximal homogeneous classes, called atoms, are pairwise disjoint and partition the resources. Contract the laminar family inside each atom. The resulting rooted inclusion tree T has atoms as leaves, mixed classes as internal nodes, and exactly two children at every internal node. Each mixed class is a union of whole atoms. If no unreserved resources remain the theorem already follows from the reserve bound; assume otherwise.
+
+A class is big if its weight is at least q, small otherwise. We will color the remaining copies so that
+1. each mixed class has exactly min(q,weight) colors;
+2. in each atom A, any target missing a color globally and seeing r colors has at most 10r neighbors in A;
+3. certain sequences of actual pure-target joins along vertical chains have exactly the desired cyclic palettes.
+
+Here a target is called pure at an expression node if its current label contains no unreserved resources. Purity can be lost only once.
+
+## 3. Selected side sets and cyclic coloring
+
+Consider a big mixed class A in T with parent C and sibling B not a big mixed class. If B is an atom, consider all nonempty resource subclasses S of B actually joined to a nonempty pure label at expression nodes where A is present as a distinct exact class. Those subclasses are nested. Indeed A occurs along one contiguous chain of expression nodes. At such a join all three labels are occupied by A, S, and the pure label. At two such nodes the earlier subclass of B persists, cannot merge into A (which remains the same class), and cannot lie in the pure label. It is contained in the later S. Let S(A,B) be the largest of the joined subclasses, or empty if there are none. If B is small mixed, let S(A,B)=B if it is actually joined to a nonempty pure label while A is present as a distinct class, and empty otherwise. In all cases S(A,B) consists of whole resource copies.
+
+Use a top-down recursive coloring of T with a cyclic counter c modulo q, initially zero. A cyclic palette of length l starting at c is the set of the first min(l,q) colors of the infinite sequence c,c+1,... modulo q. The following rules color every leaf:
+* A small node: color all its copies injectively in consecutive cyclic order.
+* A big atom: color it by the weighted independent-resource theorem with all q colors.
+* A big mixed node with two big mixed children: recurse into both with the same counter c.
+* A big mixed node with exactly one big mixed child A and other child B: if B is small, color it injectively in cyclic order, placing S=S(A,B) first. If B is a big atom, split it into S and B minus S; color these independent subsets by the weighted independent-resource theorem with their prescribed cyclic palettes starting at c and c+|S| respectively, using every prescribed color. Recurse into A with counter c+|S|.
+* A big mixed node with no big mixed child: if both children are small, color their concatenation consecutively in cyclic order, so each child is injective and their union sees all q colors. Otherwise color any big atom using all q colors and the small child (if any) injectively.
+
+These cases are exhaustive. Each small mixed class is contained in an injectively colored small node and is itself injective. Each big mixed class contains either a big child already rainbow or two small children whose concatenation is rainbow. This proves property 1. Each atom is either injectively colored or colored by the independent-resource lemma on at most two subsets. For any one of these subsets C, whose prescribed palette has p=min(q,|C|) colors, if r>=p but r<q then |C|=p<=r; otherwise the independent-resource bound gives at most 5r neighboring copies. Thus property 2 follows.
+
+Finally, on any vertical segment of the connected subtree of big mixed classes, selected side sets S encountered at parent-child steps with exactly one big mixed child have palettes occupying consecutive segments of the cyclic sequence. Steps with two big mixed children advance the counter by zero. Therefore the union of any consecutive sequence of these selected side sets has exactly min(q,total size) colors. In particular, if all are seen by a target missing a color and seeing r colors, their total size is at most r. This is property 3. It remains valid for segments containing empty selected sets or two-big-mixed-child steps.
+
+## 4. Pure-phase neighbor bound
+
+Fix a target t whose total resource neighborhood sees r<q colors. There is nothing to prove if r=0 because then it has no resource neighbors. Track its expression ancestor chain while it remains pure. If no resource appears during that phase, there are no pure-phase resource neighbors. Otherwise at the first such node choose a present resource x and track its class along the chain for the remainder of the pure phase. The tracked class persists, growing by inclusion. At most one other resource class, the side class, can coexist with it while t is pure. A side class cannot disappear without merging into the tracked class or ending the pure phase. Same-label disjoint unions can enlarge a homogeneous class within its own part, but never a mixed class. Each resource neighbor acquired during the pure phase is supplied by a join to one of these two resource classes.
+
+We bound the union of pure-phase neighbors (unreserved copies only) in three stages.
+
+**Tracked class homogeneous.** Until its first mixed class appears, all tracked classes and all side classes that have merged into it without making it mixed belong to a single atom. Their contribution is at most 10r. The only other possible side class is the last one: it either joins the tracked class to make it mixed, or is present when purity ends. If homogeneous, its growing classes belong to a single atom; if mixed, it is fixed (it cannot grow by same-label union or relabel into any class other than the tracked class). In the latter case a big mixed class cannot be joined to t, since it is rainbow, and a small one contributes at most r. The last side contributes at most 10r. This stage contributes <=20r.
+
+**Tracked class small mixed.** All joins to tracked classes and to side classes whose merge with the tracked class stays small are included in the last small tracked mixed class, which is injectively colored. They contribute at most r. The last side class (that merges to make the tracked class big, or remains when purity ends) contributes at most 10r by the same atom/small-mixed argument; a big mixed side cannot be joined to t. This stage contributes <=11r.
+
+**Tracked class big mixed.** No join to this class can occur for the missing-color target. The class can grow only by a binary relabel merger. During each interval in which the tracked exact class A is present and t is pure, the side class, if any, either is a growing homogeneous class within one atom, or a fixed mixed class: it cannot become mixed by merging any other class while t is pure and A remains distinct. If a full interval ends with merger into C=A union B while t stays pure, its side neighbors are precisely the selected set S(A,B) from Section 3 (possibly empty), because every pure-target join with A present and a side subclass uses the unique pure label, containing t. This applies to an interval lying entirely on t's pure chain. When both children are big mixed, no join to the side is possible and the step contributes zero.
+
+The first interval might have started before t's pure chain (when tracking starts at an already big mixed class); the last interval may be unfinished when purity ends. Exclude these at most two intervals from the full-interval argument. Each contributes at most 10r: it has at most one atom's growing side classes or one fixed small mixed class, while a big mixed class cannot supply neighbors. The remaining full intervals correspond to consecutive parent-child steps along a vertical segment of the big mixed tree T. The selected side sets on this segment have total size <=r by property 3; t sees each in its entirety. This stage contributes <=21r.
+
+The three stages together bound the number of unreserved resource neighbors acquired while pure by (20+11+21)r=52r. Some neighbors may be counted twice, which only helps the upper bound. The reasoning also covers artificial final relabelings (which supply no edges), repeated join operations, empty side classes, and a target that remains pure to the end.
+
+## 5. After purity: outside-subtree and two-label bounds
+
+If t never mixes with resources, the preceding bound covers all unreserved neighbors. Otherwise let n be the first node where t shares its label with some unreserved resource x, belonging to part P. This includes the case where t itself has positive unreserved weight, in which case mixing occurs already at its creation leaf.
+
+Any original resource y outside the subtree at n, belonging to a part different from P, must later acquire its edge to x (the resource graph is complete multipartite). The labels of x and t coincide permanently, so the join also makes y adjacent to t. Conversely a same-part resource y outside this subtree cannot be joined to t after n, since that join would create the forbidden edge xy. No such y can already have been adjacent to t inside the subtree at n. The outside resources lie in a prefix and suffix of the leaf order. By Section 1 every copy outside this subtree from another part is reserved, because all such copies are adjacent to t and t misses a color. Hence no unreserved outside resource can contribute a post-mix neighbor.
+
+Inside the subtree at n, no later join can give t an edge to a resource vertex sharing its current label. There are at most two other resource classes at n. If a later join gives t an edge to any copy from one of them, it gives edges to the entire class, since labels never split. A homogeneous class is contained in one atom and contributes at most 10r; a small mixed class is injectively colored and contributes at most r; a big mixed class cannot be joined to t. Thus at most 20r unreserved neighbors can be acquired after mixing. For any missing-color target the total is now at most
+
+    8r (extreme reserves) + 52r (pure) + 20r (after mixing) = 80r.
+
+All coloring choices were made simultaneously, not separately for each target. This proves the theorem. The case q=1 is immediate. Taking the same palette independently across a partition of the resources yields the asserted additive constants. The modular substitution statement is the consequence of Agent40's weighted palette lemma, not a claim that arbitrary three-expressions have such a partition.
+
+## 6. Computational diagnostic and open questions
+
+The accompanying independent Python diagnostic [multipartite_resource_agent46.py](../sims/multipartite_resource_agent46.py) constructs random three-expressions with greedily chosen multipartite resources, and explicit linear and branching expressions with many independent parts, partial joins and mixed targets. It tests the extreme reserve implication for every prefix and excluded part, binary mixed classes, nested selected side sets, all mixed-class palette cardinalities, independent atom recoloring, the separate pure/post-mix bounds and the final inequality. Seed 4620261203; 140 random, 100 linear and 100 branching expressions, four q values each (1360 weighted cases), 6525 atoms, 2822 nonempty selected side sets, 45768 target checks (6046 missing-color checks), all PASS. The maximum absolute pure and post-mix counts on missing-color targets in this diagnostic were both 7. These finite diagnostics are not needed for the analytic proof.
+
+The constant 80 is conservative; even a substantially smaller constant would not solve arbitrary clique-width three. A next target is to extend the resource lemma to general cographs of unbounded cotree height or to prove that arbitrary prime width-three graphs admit a bounded resource partition or a stronger palette decomposition. The binary mixed-merge argument uses the exact complete-multipartite property, so it cannot be assumed for arbitrary resources. No extra original-problem count. Independent review requested.

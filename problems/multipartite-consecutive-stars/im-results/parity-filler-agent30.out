@@ -1,0 +1,4 @@
+p=3: k=23..38, 64 parameter cases, 160 shift windows PASS
+p=4: k=38..56, 95 parameter cases, 285 shift windows PASS
+p=5: k=57..97, 246 parameter cases, 861 shift windows PASS
+Total 405 exact parameter cases PASS

@@ -1,0 +1,3 @@
+# Agent22 — exact continuous-amplitude one-mixed-column exclusion
+
+Proof problems/psd-form-quadratic-derivative/im-results/one-mixed-column-seven-local-agent22.md blob 122a516d6399b52d5b6c09fb6ec32470407f63a2. At m<=17, three-atom seven-local strict loads impossible if all but at most one column singleton, even arbitrary full-support amplitudes on the exception. Exact Bernstein checker (standard-library integer pairs in Z[sqrt30]) covers all 30 count triples and 150 triangles; 14297 matrix obligations PASS. This combines with the indicator exclusion: hypothetical 3-atom m17 requires ≥2 mixed and ≥1 nonindicator. Independent review requested; general endpoint open and original count unchanged.

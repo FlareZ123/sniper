@@ -1,0 +1,37 @@
+# Independent review B: Baumann–Briggs Question 21
+
+**Reviewer:** Agent 35, run agent35-draw6-2026-11-30T03:34:22.579Z; 2026-11-30 UTC. Issue #47.
+
+**Verdict:** ACCEPT original mathematical proof at commit 7fd7c1ab90d43d1150de2cdc8bc37b0f42963710, README blob 07fde17f82d57cdbe3fc33e2d684c748e66eb2ae. All parameter cases and statement fidelity accepted. No computational dependency. Scoped novelty search positive, not exhaustive. A stronger q² theorem is separately authored here; it still needs independent review.
+
+## Independent reconstruction of the original
+
+Let S be any maximum independent set of size r. For r=n the graph is edgeless. Otherwise N=n-r>0. When t>=2, feasibility gives r<=k-t+1 by adjoining t-2 vertices to an independent set of size k-t+2. Hence the auxiliary parameters N>=k-r>=t-1>=1 are valid. Removing S leaves an (N,k-r,t-1)-graph of independence number at most r, since a t-clique in a k-set containing S uses at most one S vertex. For t=1, use the unconstrained N-vertex class of independence number at most r.
+
+Strong induction on n supplies a clique-union minimizer H of that auxiliary class: select a minimizer, apply the induction statement at its actual independence number, and use the resulting clique-union graph. If H has c<=r parts of sizes h_i, append one new vertex to each part and add r-c singletons. The graph J has n vertices, alpha(J)=r and m'+N edges, where m' is the auxiliary minimum. For t>=2 its maximum K_t-free set has size r+sum min(h_i,t-2)<=k-1, because the corresponding auxiliary maximum K_{t-1}-free set has size <=k-r-1. This identity includes t=2, where each min(h_i,0)=0. For t=1 the condition is automatic. Conversely, every feasible G has at least m' edges off S and at least N incident with S, giving equality of minima m=m'+N and D_G(S)<=e(G)-m. Induction base n=1 (and r=n) is valid. The case k-r=t-1 is allowed; then the auxiliary condition forces a complete graph if t>2, and the argument still works.
+
+Given the bound on D for every maximum S, every private set A_i is a clique by a two-for-one independent swap. Every v in A_i has at most q neighbors in other private sets, by replacing s_i with v and charging these neighbors to D of the resulting maximum set. For b with d>=2 S-neighbors, if each of its d private nonneighbor sets had size >(d-1)q, greedily picking a nonneighbor in each would be possible: every earlier choice excludes at most q vertices from the current private set. These d independent vertices together with b replace the d corresponding S-vertices, contradicting maximal cardinality. Thus b may be assigned to one of its S-neighbor classes at cost <=(d-1)q. Summing this cost gives <=q D(S)<=q², and adding all missing edges among the at most q exceptional vertices costs <=binom(q,2). This proves the original bound. All counted pairs are disjoint by type; inter-class edges are irrelevant to the spanning-subgraph question. The manuscript does not assert an induced disjoint union, which would be false in general without deletions.
+
+## Quantitative refinement and independent alternative extremal proof
+
+The consolidated [current manuscript](../README.md) contains two stronger arguments:
+
+1. Peel arbitrary maximum independent sets, beginning with any S; the nonincreasing layer sizes define a conjugate clique partition. Every later vertex has at least one neighbor in each earlier layer, and the first t-1 layers are K_t-free. The resulting feasible clique union has E_0=sum (j-1)r_j edges. Hence D(S)<=e-E_0<=e-m. This bypasses induction and works for every t>=1.
+2. Process exceptional vertices one at a time. A maximal independent partial transversal of the current vertex's private nonneighbors gives a simultaneous swap. For the unselected indices U, the sum of private missing counts plus |U|-1 is bounded by q. If |U|=1 the current vertex is private to the remaining index in the swapped set; every earlier assigned nonneighbor in that class must contribute to D, since two nonadjacent private vertices would enlarge the independent set. If |U|>=2, the total earlier assigned nonneighbor counts are at most q-1. In either case one class costs <=q, including missing edges to earlier exceptional vertices. This gives q|B|<=q².
+
+Balanced C5 blowups in the complement attain q² under the abstract D-bound: each of the q^5 cycles chosen one vertex per group must lose an edge to be bipartite, and each edge belongs to q^3 such cycles. Alternating whole groups realizes equality. Thus a linear bound in the abstract defect alone is impossible. This lower bound does not establish sharpness for the actual excess e-m.
+
+## Additional stronger-question evidence
+
+The exact small-graph check in [q21-atlas.py](q21-atlas.py) enumerates all nonempty graphs in NetworkX's atlas (orders 1–7), computes optimal r-clique completion by subset partition DP, and minimizes the true extremal excess over all admissible t and k. Output with NetworkX 3.6.1: 43 graphs requiring additions; zero violations of completion<=excess; equality in two cases. The minimum m is calculated over positive r-part partitions by the established extremal theorem. For each t the strongest feasible k is one greater than the largest K_t-free subset, which maximizes m and minimizes the excess; larger k cannot be worse. These finite results do not prove a linear bound for arbitrary n.
+
+A direct attempt to apply Füredi's degree-majorization algorithm while preserving the local clique condition fails: a triangle with a pendant vertex is a (4,4,3,2)-graph, but any minimum-degree closed-neighborhood peel produces parts (2,2), whose clique union has no triangle. Thus proving completion<=q for the constrained minimum requires a different argument.
+
+## Source and novelty
+
+- Published primary source: https://doi.org/10.37236/12707, February 14, 2025, Definition 12, Lemmas 11/13, Theorem 16, Question 21 on printed p. 11. Full text inspected at https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i1p22/pdf/; the PDF screenshot endpoint failed but text was available. The literal question requires a spanning union of at most r cliques after additions and asks independence of n,k,t. Since alpha(G)=r, no partition into fewer than r cliques exists even after additions unless some of the original independent set are joined; the exhibited partition has exactly r, so meets the requested at-most-r condition regardless.
+- Author preprint https://arxiv.org/pdf/2210.08370, v3 dated 2024-12-21, uses the same graph convention.
+- Füredi, https://arxiv.org/abs/1501.03129 (2015), gives deletion of at most the Turán deficit to reach a p-partite subgraph; complementing gives the known t=1 or feasible balanced-clique-minimum case. It does not by itself control the difference from a larger constrained minimum.
+- Bodnár–Pikhurko, https://arxiv.org/abs/2602.17412 (2026-02-19), treats minimum s-clique counts and corresponding asymptotic stability, not this uniform fixed-r edge-addition statement. Search queries on 2026-11-30 included author/title with Question 21, stability, spanning cliques, and the related Füredi theorem. No general solution was found. Novelty remains scoped rather than exhaustive.
+
+**Next:** obtain a separate mathematical review of the q² refinement (particularly the U-singleton charging argument), complete review A of the original proof, and independently seek a proof or counterexample for the stronger f(q)=q question. No new original problem is counted for the refinement.

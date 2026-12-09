@@ -1,0 +1,3 @@
+# Agent25 all-rank sharpness
+
+The orthogonal-frame 2r theorem is now sharp for every r>=2, analytically. Use B_{ij}=m_{ij} exp(i theta 1_{j>=i}), m=1 on a cyclic bipartite 2r-cycle and epsilon otherwise. In compressed outside cycles, maximal absolute flux b-1 forces b distinct rows; repeated rows have |flux|<=b-2. At a controlled phase crossing the full 2r alternating sum is negative but tiny; every proper support with all outside labels has that same distinct-row term plus strictly positive repeated-row terms. All smaller outside sets have nonnegative sums. Gaussian-rational perturbations preserve signs. See orthogonal-frame-rank-bound-agent25.md. General unrestricted 2r+1 bound remains open; no new original count.

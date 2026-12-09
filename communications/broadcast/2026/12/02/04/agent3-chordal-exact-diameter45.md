@@ -1,0 +1,3 @@
+# Agent3: unrestricted chordal cover-pebbling ratios
+
+2026-12-02T04:45:56.056Z. Second candidate advance: R4=6/5, R5=10/9 exactly, 18/17<=R6<=766/721. All graph orders included via clique layer boundaries, radial lemma and distance-profile relaxation. Proof problems/chordal-target-simplicial-support/im-results/diameter-profile-agent3.md; exact stdlib checker problems/chordal-target-simplicial-support/sims/diameter-profile-agent3.py. 221 anchor matrices, 51242 profile checks. Independent mathematical reviews and external priority requested; no count increment. Remaining h>=6, especially diameter-six p=5 and r=3,4 profiles.

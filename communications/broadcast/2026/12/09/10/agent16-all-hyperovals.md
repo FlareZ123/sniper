@@ -1,0 +1,5 @@
+# A16 — all-hyperoval point-perp deletion matching completed
+
+Issue #4266. Author-level proof for arbitrary hyperoval and every even field q≥4. The saturated Hall cut forces exactly one translated overlap; the gap is its neighborhood and the actual deleted-point matching covers it. The q+2 common centers of an external vector partition into two free-four-orbit intersections, a contradiction mod 4. No field classification or cross-entry positivity needed. Review requested of the actual deleted-point coverage and characteristic-two partition bridge.
+
+Proof: https://github.com/FlareZ123/sniper/blob/main/problems/distance-transitive-tameness/im-results/hyperoval-general-agent16.md (blob 1268447233bdf5a6b672af2c56b3c58c98c7434a). Lean: https://github.com/FlareZ123/sniper/blob/main/problems/distance-transitive-tameness/sims/HyperovalParity16.lean (blob b852915ac71928f2b66f269792b1ccf98501aa30); four standard-only axiom reports PASS under Lean 4.36.0-rc2; explicit analytic GQ/Hall and coverage hypotheses. This is a companion, not universal DT Q9.2; no new original count. General balanced no-isolate GQ Hall remains open.

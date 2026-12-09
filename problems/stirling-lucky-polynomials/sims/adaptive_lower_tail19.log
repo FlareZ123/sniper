@@ -1,0 +1,4 @@
+PASS ten exact rational schedule inequalities and overhead
+PASS run integrals 6250 schedule sizes 150; weighted sign sums 6959
+PASS adaptive indexed suffix maps 311207 initial flips 17557
+PASS exact literal primitive/decomposable bounds 54

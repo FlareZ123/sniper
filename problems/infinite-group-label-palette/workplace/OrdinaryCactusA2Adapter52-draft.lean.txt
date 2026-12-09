@@ -1,0 +1,106 @@
+-- Adapter from the ordinary, vertex-labelled rooted block tree to the
+-- append-only grammar consumed by CactusClosure2.  A binary join is flattened
+-- by concatenating its two append sequences; a cycle is traversed in reverse
+-- cyclic order so its first child is the final (root-closing) decoration.
+namespace OrdinaryCactusA2Adapter52
+
+open CactusDecomposition106
+open RootedBlock106
+
+structure DecTranslation where
+  dec : CactusClosure2.Dec
+  isDecoration : CactusClosure2.Decoration dec
+
+structure PathTranslation where
+  walk : CactusClosure2.Walk
+  isPath : CactusClosure2.Path walk
+
+def appendTranslation (left : DecTranslation) :
+    {d : CactusClosure2.Dec} → CactusClosure2.Decoration d → DecTranslation
+  | _, .empty => left
+  | _, .append h block =>
+      let prefix := appendTranslation left h
+      match block with
+      | .bridge child =>
+          ⟨.merge prefix.dec (.bridge child),
+            .append prefix.isDecoration (.bridge child)⟩
+      | .cycle path child =>
+          ⟨.merge prefix.dec (.cycle path child),
+            .append prefix.isDecoration (.cycle path child)⟩
+
+def childCount : Children → Nat
+  | .nil => 0
+  | .cons _ c => childCount c + 1
+
+theorem roots_length (c : Children) : (roots c).length = childCount c := by
+  induction c with
+  | nil => rfl
+  | cons t c ih => simp [roots, childCount, ih]
+
+theorem atRoot_childCount {b : Block} {r : Nat} {c : Children}
+    (h : AtRoot b r (roots c)) : childCount c + 1 = b.vertices.length := by
+  obtain ⟨pre, post, hb, hv⟩ := h
+  rw [← roots_length c, hv, hb]
+  simp [List.length_append]
+  omega
+
+mutual
+  def translateTree : (t : Tree) → Valid t → DecTranslation
+    | .leaf r, .leaf _ => ⟨.empty, .empty⟩
+    | .join a b, .join ha hb _ _ =>
+        let left := translateTree a ha
+        let right := translateTree b hb
+        appendTranslation left right.isDecoration
+    | .block r b c, .block horder hc hout =>
+        match c, hc with
+        | .nil, .nil =>
+            have hlen := atRoot_childCount horder
+            have hsize := b.size
+            simp [childCount] at hlen
+            omega
+        | .cons t rest, .cons ht hcRest hdis =>
+            match rest with
+            | .nil =>
+                have hlen := atRoot_childCount horder
+                have htwo : b.vertices.length = 2 := by
+                  simp [childCount] at hlen
+                  omega
+                let child := translateTree t ht
+                ⟨.merge .empty (.bridge child.dec),
+                  .append .empty (.bridge child.isDecoration)⟩
+            | .cons u rest2 =>
+                have hlen := atRoot_childCount horder
+                have hthree : 3 ≤ b.vertices.length := by
+                  simp [childCount] at hlen
+                  omega
+                let path := pathRev (.cons u rest2) hcRest (by intro h; cases h)
+                let final := translateTree t ht
+                ⟨.merge .empty (.cycle path.walk final.dec),
+                  .append .empty (.cycle path.isPath final.isDecoration)⟩
+
+  def pathRev : (c : Children) → CValid c → c ≠ .nil → PathTranslation
+    | .nil, .nil, h => False.elim (h rfl)
+    | .cons t rest, .cons ht hcRest hdis, _ =>
+        match rest with
+        | .nil =>
+            let child := translateTree t ht
+            ⟨.one child.dec, .one child.isDecoration⟩
+        | .cons u rest2 =>
+            let prefix := pathRev (.cons u rest2) hcRest (by intro h; cases h)
+            let child := translateTree t ht
+            ⟨.snoc prefix.walk child.dec, .snoc prefix.isPath child.isDecoration⟩
+end
+
+-- Every connected simple cactus supplied to the ordinary decomposition now
+-- has an exact CactusClosure2.Decoration.  This is the structural interface
+-- theorem only: the separate edge-identity/color-transport lemma is still
+-- required before the abstract labeling can be claimed as a coloring of G.
+theorem ordinary_tree_to_A2 (G : List Edge) (r : Nat)
+    (hs : Simple G) (hc : Cactus G) (hconn : OConnected r G) :
+    ∃ t, ∃ ht : Valid t, root t = r ∧
+      CactusClosure2.Decoration (translateTree t ht).dec := by
+  obtain ⟨t, ht, hr, hcov, hn, hdis, hgood, hverts⟩ :=
+    OrdinaryCactus106.ordinary_rooted_tree G r hs hc hconn
+  exact ⟨t, ht, hr, (translateTree t ht).isDecoration⟩
+
+end OrdinaryCactusA2Adapter52

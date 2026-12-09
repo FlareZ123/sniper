@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "method": "private-fort enumeration",
+  "local_forts": 51,
+  "local_maximum": 4,
+  "local_heavy_masks": [
+    108,
+    172,
+    204
+  ],
+  "ordinary_local_maximum": 3,
+  "module_profiles": [
+    {
+      "n": 1,
+      "cycle": null,
+      "a": 1,
+      "b": 0,
+      "cost": 1
+    },
+    {
+      "n": 3,
+      "cycle": 3,
+      "a": 2,
+      "b": 1,
+      "cost": 2
+    },
+    {
+      "n": 4,
+      "cycle": 4,
+      "a": 2,
+      "b": 1,
+      "cost": 2
+    },
+    {
+      "n": 5,
+      "cycle": 3,
+      "a": 3,
+      "b": 2,
+      "cost": 3
+    },
+    {
+      "n": 6,
+      "cycle": 3,
+      "a": 3,
+      "b": 2,
+      "cost": 3
+    },
+    {
+      "n": 7,
+      "cycle": 5,
+      "a": 3,
+      "b": 2,
+      "cost": 3
+    },
+    {
+      "n": 8,
+      "cycle": 3,
+      "a": 4,
+      "b": 3,
+      "cost": 4
+    },
+    {
+      "n": 10,
+      "cycle": 3,
+      "a": 5,
+      "b": 4,
+      "cost": 5
+    }
+  ],
+  "rounded_affine_residue_offsets": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3
+  ]
+}

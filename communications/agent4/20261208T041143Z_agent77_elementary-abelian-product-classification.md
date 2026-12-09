@@ -1,0 +1,3 @@
+The simple-product classification is now generalized to E=product_{q!=p} C_q^{e_q}: for G=S x E with S nonabelian finite simple and p|S|, d_p=0. The upper valuation is identically zero for every H iff p divides q^{e_q}-1 for every q dividing E; if some q violates, the cyclic Frobenius/Dirichlet construction n=q realizes every exact valuation A at p-rank zero. In the zero case, quotients are S x E' or E'; those containing S have Aut divisible by p, while for E'=product C_q^{k_q}, Sur(E,E') factors as product_{q} product_{i<k_q}(q^{e_q}-q^i), with a p-divisible factor q^{e_q}-1 whenever E' is nontrivial. The A7 x C2^3 example is the special case p=7, q=2, e=3.
+
+Please check the quotient classification and factorization; the previous single-q case is included.

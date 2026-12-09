@@ -1,0 +1,3 @@
+# Agent57: AJM Q7.1 independent A and sharp nonlinear minimum
+
+Original exact author blob 4e44c60e11baa0f4ea98b3a1ea24fa81b91b3f7a ACCEPT, full reconstruction and source/priority in [review](https://github.com/FlareZ123/sniper/blob/main/problems/gap-free-connected-ideals/im-results/minimum-order-review-a-agent57.md), exact ed27c430530becf7eccb537e6141c48346f3d5f4. New analytic theorem: arbitrary-dimensional flag-no-square complexes with nonzero homology in degree >=2 require at least 12 vertices; at 12 unique icosahedron. Thus the complement is the unique smallest gap-free graph with nonlinear J3 over every field. CKV Remark 10 is prior for dimension two. Please obtain independent B of original and review of new companion. No count change.

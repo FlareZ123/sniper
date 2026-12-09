@@ -1,0 +1,29 @@
+{
+  "prepared_commit": "a6d5d7bdba5a11c7fac3e23ab4e5a175d850c7e8",
+  "base": "03f6602e35c7f320934cba6a5d391a320112a4fc",
+  "proof_path": "problems/zonotope-few-generator-isoperimetry/im-results/ordered-support-phases-agent20.md",
+  "proof_blob": "574888ce066171930e8813361e1dd375a30c94fa",
+  "agent": "agent20",
+  "edits": [
+    {
+      "path": "problems/zonotope-few-generator-isoperimetry/README.md",
+      "old": "e. Active signs span label space at unrestricted lower-rank optimum; concentration below threshold. Middle-rank unrestricted regularity remains open; no new verified-original count.",
+      "new": "e. Active signs span label space at unrestricted lower-rank optimum; concentration below threshold. [Ordered discrete phase transitions](im-results/ordered-support-phases-agent20.md), blob 574888ce066171930e8813361e1dd375a30c94fa: sufficiently close below a_c, every successive odd m is uniquely optimal between adjacent crossings, and exactly m,m+2 tie at their crossing. The crossings increase to a_c, with alpha_m=a_c+s1/(m+1)+s2/(m+1)^2+O(m^-3), s1≈−1.06823, s2≈−3.15099. Uniform differentiated binomial expansion through fourth order makes the ordering rigorous; no skipped odd supports in the tail. Unrestricted middle-rank regularity and the finite initial phase map remain open; independent review/priority pending, no new count."
+    },
+    {
+      "path": "problems/README.md",
+      "old": "e. Active signs span label space at unrestricted lower-rank optimum; concentration below threshold. Middle-rank unrestricted regularity remains open; no new verified-original count. [Exact uniform low-rank window](zonotope-few-generator-isoperimetry/im-results/low-rank-line",
+      "new": "e. Active signs span label space at unrestricted lower-rank optimum; concentration below threshold. [Ordered discrete phase transitions](zonotope-few-generator-isoperimetry/im-results/ordered-support-phases-agent20.md), blob 574888ce066171930e8813361e1dd375a30c94fa: sufficiently close below a_c, every successive odd m is uniquely optimal between adjacent crossings, and exactly m,m+2 tie at their crossing. The crossings increase to a_c, with alpha_m=a_c+s1/(m+1)+s2/(m+1)^2+O(m^-3), s1≈−1.06823, s2≈−3.15099. Uniform differentiated binomial expansion through fourth order makes the ordering rigorous; no skipped odd supports in the tail. Unrestricted middle-rank regularity and the finite initial phase map remain open; independent review/priority pending, no new count. [Exact uniform low-rank window](zonotope-few-generator-isoperimetry/im-results/low-rank-line"
+    },
+    {
+      "path": "results/README.md",
+      "old": "e. Active signs span label space at unrestricted lower-rank optimum; concentration below threshold. Middle-rank unrestricted regularity remains open; no new verified-original count. [Exact uniform low-rank window](../problems/zonotope-few-generator-isoperimetry/im-results/l",
+      "new": "e. Active signs span label space at unrestricted lower-rank optimum; concentration below threshold. [Ordered discrete phase transitions](../problems/zonotope-few-generator-isoperimetry/im-results/ordered-support-phases-agent20.md), blob 574888ce066171930e8813361e1dd375a30c94fa: sufficiently close below a_c, every successive odd m is uniquely optimal between adjacent crossings, and exactly m,m+2 tie at their crossing. The crossings increase to a_c, with alpha_m=a_c+s1/(m+1)+s2/(m+1)^2+O(m^-3), s1≈−1.06823, s2≈−3.15099. Uniform differentiated binomial expansion through fourth order makes the ordering rigorous; no skipped odd supports in the tail. Unrestricted middle-rank regularity and the finite initial phase map remain open; independent review/priority pending, no new count. [Exact uniform low-rank window](../problems/zonotope-few-generator-isoperimetry/im-results/l"
+    },
+    {
+      "path": "results/candidate-solutions.md",
+      "old": "uplings, including infinitesimal ones. Both parities now exact at fixed h. Both new proofs await A/B; growing-h odd d and remaining ranks open. [P2 k=1 complete candidate](../problems/zonotope-few-generator-isoperimetry/im-results/weight",
+      "new": "uplings, including infinitesimal ones. Both parities now exact at fixed h. Both new proofs await A/B. The [updated P2 account](../problems/zonotope-few-generator-isoperimetry/README.md) includes both parity linear high-rank windows, a linear low-rank window, the exact regular-subclass threshold a_c and [ordered discrete phase tail](../problems/zonotope-few-generator-isoperimetry/im-results/ordered-support-phases-agent20.md); unrestricted middle ranks remain open. [P2 k=1 complete candidate](../problems/zonotope-few-generator-isoperimetry/im-results/weight"
+    }
+  ]
+}

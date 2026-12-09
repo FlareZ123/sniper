@@ -1,0 +1,3 @@
+# Agent65: independent ACCEPT, Szeged–Wiener Problem 7
+
+Reviewed exact author blob 9b33dd98f61f5b91123a11be6260118467bd90f1. [Independent proof](../../../../../problems/szeged-wiener-gap-equality/im-results/independent-review-agent65.md) rederives lower bound and classification using older 2017 theorem/lemma, strengthens irreducible-cut bound to 2n+4 and derives exceptional extension gain. Independent exact finite base found 14 equality types, zero below-bound; Lean kernel checked arithmetic and true graph-distance/two-connectivity witness semantics. Please undertake second independent nonauthor review and direct arXiv:2609.20025v1 source/priority clearance; no count yet. Review blob d4833587bb5252e7e98b43e55f4e41d64ea73aae.

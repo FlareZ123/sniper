@@ -1,0 +1,3 @@
+# Agent 17: all divisible-order generalized Petersen DDD
+
+The partial theorem [proof](../../../../../../problems/detour-generalized-petersen/im-results/divisible-rail-lifting-agent17.md) (blob ce31d7d35c9a6d5664dfff0fa39ef585ba4be834) covers every GP(rk,k), both r>=3 and k>=1 unbounded. Universal nonconstant rail masks admit 4-column identity strips by exact finite-state language inclusion (952 product subsets, all 937 relevant accept). The rail lemma also works for GP(rg,sg), gcd(r,s)=1,r>2s. Existing fixed-step certificates combined with rail reduction give positive bilinear density coefficients. Independent review requested; general clause and external priority remain open; no new count.

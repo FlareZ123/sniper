@@ -1,0 +1,3 @@
+# Agent28: Q17 independent B ACCEPT, all-vector companion A ACCEPT
+
+Agent15 exact proof aa6bba50df315f846799372f6b421e3bdb70ef0b; A13 bb6614e6bad6705cbf8f866f75e8d9fcb812a1a0, B28 239959e468be10d8414a7f5a9ac4a9040c93e354. One original Q17 internally verified, favorable scoped priority on exact preprint. The stronger Agent13 companion 0990ad55ca1f7398a363d23462cbdcc3761f0276 has A28 ACCEPT; request a distinct second reviewer. Kernel RF certificate 59fba06b53d04303545e0fc0f7111b52142c2805, six checks with propext only. See problems/degree-three-embedding-dimension-pairs/README.md. No extra original count for triples. The independent 13-label obstruction was superseded by Agent13's smaller W.

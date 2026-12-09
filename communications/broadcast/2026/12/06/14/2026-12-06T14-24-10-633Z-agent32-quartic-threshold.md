@@ -1,0 +1,3 @@
+# Agent 32: geometric degree companion
+
+Independent A74 mathematical ACCEPT of exact mixed-volume formula, explicit small-plane and quadratic conclusions; full labeled census not replayed. A14's independently obtained stronger Whitney theorem credited. New all-r>=3 unrestricted quartic threshold B_r(4r)=binom(r+3,3), extending A74's high-r stabilization. Proof: problems/ml-simplex-geometric-degree/im-results/quartic-threshold-agent32.md (f1f9c62ab1a0b226ddd558325a2ac41be8da7218); Lean arithmetic PASS, geometry analytic. Request nonauthor review, especially exceptional m=4 cubic classification and blowup degree. No verified increment.

@@ -1,0 +1,4776 @@
+{
+  "run": 47541643101,
+  "revision": "75a8d202fcf7c96418d268ce7d0a060cc510c048",
+  "rows": [
+    {
+      "index": 0,
+      "gaps": [
+        2,
+        2,
+        4,
+        4,
+        6,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=1210 states=14998582 packprune=0 rotprune=375 cutprune=24",
+      "job": 145741003425
+    },
+    {
+      "index": 1,
+      "gaps": [
+        2,
+        2,
+        4,
+        4,
+        7,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=1139 states=12558998 packprune=0 rotprune=45 cutprune=114",
+      "job": 145741003133
+    },
+    {
+      "index": 2,
+      "gaps": [
+        2,
+        2,
+        4,
+        4,
+        8,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=4740 states=14924421 packprune=228 rotprune=329 cutprune=453",
+      "job": 145741003460
+    },
+    {
+      "index": 3,
+      "gaps": [
+        2,
+        2,
+        4,
+        5,
+        4,
+        9
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=60633 states=27662726 packprune=7288 rotprune=22303 cutprune=1050",
+      "job": 145741003445
+    },
+    {
+      "index": 4,
+      "gaps": [
+        2,
+        2,
+        4,
+        5,
+        5,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=8246 states=19435021 packprune=178 rotprune=2963 cutprune=69",
+      "job": 145741003446
+    },
+    {
+      "index": 5,
+      "gaps": [
+        2,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=16725 states=24189268 packprune=794 rotprune=3500 cutprune=327",
+      "job": 145741003401
+    },
+    {
+      "index": 6,
+      "gaps": [
+        2,
+        2,
+        4,
+        5,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=3327 states=20882426 packprune=33 rotprune=567 cutprune=230",
+      "job": 145741003403
+    },
+    {
+      "index": 7,
+      "gaps": [
+        2,
+        2,
+        4,
+        5,
+        8,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=13783 states=19646654 packprune=708 rotprune=2404 cutprune=1548",
+      "job": 145741003415
+    },
+    {
+      "index": 8,
+      "gaps": [
+        2,
+        2,
+        4,
+        6,
+        4,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=7663 states=25078176 packprune=860 rotprune=3390 cutprune=66",
+      "job": 145741003447
+    },
+    {
+      "index": 9,
+      "gaps": [
+        2,
+        2,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=3637 states=18733719 packprune=179 rotprune=1179 cutprune=77",
+      "job": 145741003405
+    },
+    {
+      "index": 10,
+      "gaps": [
+        2,
+        2,
+        4,
+        6,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12712 states=29190054 packprune=251 rotprune=1985 cutprune=328",
+      "job": 145741003437
+    },
+    {
+      "index": 11,
+      "gaps": [
+        2,
+        2,
+        4,
+        6,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=23990 states=19854619 packprune=136 rotprune=3439 cutprune=1632",
+      "job": 145741003408
+    },
+    {
+      "index": 12,
+      "gaps": [
+        2,
+        2,
+        4,
+        6,
+        8,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=8967 states=17533437 packprune=287 rotprune=2542 cutprune=1164",
+      "job": 145741003425
+    },
+    {
+      "index": 13,
+      "gaps": [
+        2,
+        2,
+        4,
+        7,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=7275 states=21104343 packprune=118 rotprune=3501 cutprune=161",
+      "job": 145741003133
+    },
+    {
+      "index": 14,
+      "gaps": [
+        2,
+        2,
+        4,
+        7,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=11667 states=16938589 packprune=559 rotprune=3232 cutprune=234",
+      "job": 145741003460
+    },
+    {
+      "index": 15,
+      "gaps": [
+        2,
+        2,
+        4,
+        7,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=37705 states=21132711 packprune=130 rotprune=6077 cutprune=1659",
+      "job": 145741003445
+    },
+    {
+      "index": 16,
+      "gaps": [
+        2,
+        2,
+        4,
+        7,
+        7,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=7570 states=14137471 packprune=9 rotprune=2103 cutprune=230",
+      "job": 145741003446
+    },
+    {
+      "index": 17,
+      "gaps": [
+        2,
+        2,
+        4,
+        8,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=24712 states=23077173 packprune=1970 rotprune=10274 cutprune=937",
+      "job": 145741003401
+    },
+    {
+      "index": 18,
+      "gaps": [
+        2,
+        2,
+        4,
+        8,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=54806 states=19701108 packprune=2110 rotprune=18621 cutprune=1370",
+      "job": 145741003403
+    },
+    {
+      "index": 19,
+      "gaps": [
+        2,
+        2,
+        4,
+        9,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=147227 states=26910946 packprune=25354 rotprune=57488 cutprune=5520",
+      "job": 145741003415
+    },
+    {
+      "index": 20,
+      "gaps": [
+        2,
+        2,
+        5,
+        4,
+        4,
+        9
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=26500 states=21527020 packprune=2768 rotprune=6402 cutprune=1220",
+      "job": 145741003447
+    },
+    {
+      "index": 21,
+      "gaps": [
+        2,
+        2,
+        5,
+        4,
+        5,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=80721 states=30928181 packprune=3930 rotprune=27082 cutprune=1214",
+      "job": 145741003405
+    },
+    {
+      "index": 22,
+      "gaps": [
+        2,
+        2,
+        5,
+        4,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=28821 states=27791378 packprune=233 rotprune=5677 cutprune=1943",
+      "job": 145741003437
+    },
+    {
+      "index": 23,
+      "gaps": [
+        2,
+        2,
+        5,
+        4,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=20568 states=25732513 packprune=816 rotprune=3981 cutprune=1274",
+      "job": 145741003408
+    },
+    {
+      "index": 24,
+      "gaps": [
+        2,
+        2,
+        5,
+        4,
+        8,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=25591 states=26450903 packprune=935 rotprune=6374 cutprune=1054",
+      "job": 145741003425
+    },
+    {
+      "index": 25,
+      "gaps": [
+        2,
+        2,
+        5,
+        5,
+        4,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=41040 states=21746937 packprune=1034 rotprune=9445 cutprune=4610",
+      "job": 145741003133
+    },
+    {
+      "index": 26,
+      "gaps": [
+        2,
+        2,
+        5,
+        5,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=31224 states=28227664 packprune=2284 rotprune=11551 cutprune=695",
+      "job": 145741003460
+    },
+    {
+      "index": 27,
+      "gaps": [
+        2,
+        2,
+        5,
+        5,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=17551 states=26187436 packprune=328 rotprune=3416 cutprune=1175",
+      "job": 145741003445
+    },
+    {
+      "index": 28,
+      "gaps": [
+        2,
+        2,
+        5,
+        5,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=17289 states=21871565 packprune=518 rotprune=4066 cutprune=1119",
+      "job": 145741003446
+    },
+    {
+      "index": 29,
+      "gaps": [
+        2,
+        2,
+        5,
+        6,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=18045 states=21883284 packprune=524 rotprune=3912 cutprune=2538",
+      "job": 145741003401
+    },
+    {
+      "index": 30,
+      "gaps": [
+        2,
+        2,
+        5,
+        6,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=14847 states=25352337 packprune=743 rotprune=3775 cutprune=1119",
+      "job": 145741003403
+    },
+    {
+      "index": 31,
+      "gaps": [
+        2,
+        2,
+        5,
+        6,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=29589 states=24068631 packprune=9 rotprune=5984 cutprune=1673",
+      "job": 145741003415
+    },
+    {
+      "index": 32,
+      "gaps": [
+        2,
+        2,
+        5,
+        7,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=33764 states=20788228 packprune=1158 rotprune=7346 cutprune=4311",
+      "job": 145741003447
+    },
+    {
+      "index": 33,
+      "gaps": [
+        2,
+        2,
+        6,
+        4,
+        4,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=18759152 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 34,
+      "gaps": [
+        2,
+        2,
+        6,
+        4,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=23409808 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 35,
+      "gaps": [
+        2,
+        2,
+        6,
+        4,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=25936033 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 36,
+      "gaps": [
+        2,
+        2,
+        6,
+        5,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=62445 states=20742991 packprune=5868 rotprune=13309 cutprune=2",
+      "job": 145741003425
+    },
+    {
+      "index": 37,
+      "gaps": [
+        2,
+        2,
+        6,
+        5,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=39693 states=26753816 packprune=2939 rotprune=10792 cutprune=4",
+      "job": 145741003133
+    },
+    {
+      "index": 38,
+      "gaps": [
+        2,
+        2,
+        7,
+        4,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=10115 states=16817575 packprune=95 rotprune=4227 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 39,
+      "gaps": [
+        2,
+        3,
+        2,
+        5,
+        6,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=2128 states=15629694 packprune=120 rotprune=323 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 40,
+      "gaps": [
+        2,
+        3,
+        2,
+        5,
+        7,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=10732990 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 41,
+      "gaps": [
+        2,
+        3,
+        2,
+        5,
+        8,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=10372496 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 42,
+      "gaps": [
+        2,
+        3,
+        2,
+        5,
+        9,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=1 learned=1 probes=0 pathnodes=22 states=14831898 packprune=2 rotprune=16 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 43,
+      "gaps": [
+        2,
+        3,
+        2,
+        6,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=9590935 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 44,
+      "gaps": [
+        2,
+        3,
+        2,
+        6,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=1 learned=1 probes=0 pathnodes=3 states=8292093 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 45,
+      "gaps": [
+        2,
+        3,
+        3,
+        5,
+        5,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=40478 states=21912987 packprune=3616 rotprune=10955 cutprune=3",
+      "job": 145741003405
+    },
+    {
+      "index": 46,
+      "gaps": [
+        2,
+        3,
+        3,
+        5,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=8383 states=16137387 packprune=469 rotprune=2640 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 47,
+      "gaps": [
+        2,
+        3,
+        3,
+        5,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=9794 states=13814447 packprune=49 rotprune=2329 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 48,
+      "gaps": [
+        2,
+        3,
+        3,
+        5,
+        8,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=11910 states=16348709 packprune=87 rotprune=3565 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 49,
+      "gaps": [
+        2,
+        3,
+        3,
+        6,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=9400 states=15736312 packprune=721 rotprune=2320 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 50,
+      "gaps": [
+        2,
+        3,
+        3,
+        6,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1728 states=10976934 packprune=86 rotprune=474 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 51,
+      "gaps": [
+        2,
+        3,
+        3,
+        6,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=9427 states=12678111 packprune=71 rotprune=1526 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 52,
+      "gaps": [
+        2,
+        3,
+        3,
+        7,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=7793 states=15496612 packprune=313 rotprune=2095 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 53,
+      "gaps": [
+        2,
+        3,
+        3,
+        7,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6285 states=14574926 packprune=147 rotprune=2057 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 54,
+      "gaps": [
+        2,
+        3,
+        3,
+        8,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=34212 states=20739830 packprune=1514 rotprune=10110 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 55,
+      "gaps": [
+        2,
+        3,
+        4,
+        3,
+        6,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6785 states=15560046 packprune=494 rotprune=2775 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 56,
+      "gaps": [
+        2,
+        3,
+        4,
+        3,
+        7,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1645 states=13788486 packprune=116 rotprune=703 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 57,
+      "gaps": [
+        2,
+        3,
+        4,
+        3,
+        8,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=4148 states=16330804 packprune=447 rotprune=1566 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 58,
+      "gaps": [
+        2,
+        3,
+        4,
+        4,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=15243 states=20784485 packprune=1463 rotprune=2688 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 59,
+      "gaps": [
+        2,
+        3,
+        4,
+        4,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=8648 states=20005844 packprune=717 rotprune=1470 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 60,
+      "gaps": [
+        2,
+        3,
+        4,
+        5,
+        4,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=2 cats=4 learned=5 probes=19 pathnodes=187994 states=35443758 packprune=7220 rotprune=51630 cutprune=6822",
+      "job": 145741003425
+    },
+    {
+      "index": 61,
+      "gaps": [
+        2,
+        3,
+        4,
+        5,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=153719 states=41002573 packprune=10379 rotprune=22931 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 62,
+      "gaps": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=175189 states=47622017 packprune=6208 rotprune=22094 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 63,
+      "gaps": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=181985 states=37639272 packprune=5755 rotprune=24478 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 64,
+      "gaps": [
+        2,
+        3,
+        4,
+        6,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=13790 states=30587556 packprune=453 rotprune=3048 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 65,
+      "gaps": [
+        2,
+        3,
+        4,
+        6,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=113666 states=37082420 packprune=4648 rotprune=11294 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 66,
+      "gaps": [
+        2,
+        3,
+        4,
+        6,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=172338 states=44080288 packprune=2935 rotprune=19671 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 67,
+      "gaps": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=24856 states=29773562 packprune=1141 rotprune=5310 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 68,
+      "gaps": [
+        2,
+        3,
+        4,
+        7,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=14225 states=30586950 packprune=733 rotprune=4222 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 69,
+      "gaps": [
+        2,
+        3,
+        4,
+        7,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=206527 states=38568090 packprune=6794 rotprune=30488 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 70,
+      "gaps": [
+        2,
+        3,
+        4,
+        7,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=36265 states=30650421 packprune=821 rotprune=6554 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 71,
+      "gaps": [
+        2,
+        3,
+        4,
+        8,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=71971 states=31573157 packprune=7672 rotprune=15816 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 72,
+      "gaps": [
+        2,
+        3,
+        5,
+        3,
+        5,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6939 states=17209964 packprune=672 rotprune=2898 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 73,
+      "gaps": [
+        2,
+        3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=945 states=17266969 packprune=31 rotprune=361 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 74,
+      "gaps": [
+        2,
+        3,
+        5,
+        3,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=936 states=15259535 packprune=28 rotprune=382 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 75,
+      "gaps": [
+        2,
+        3,
+        5,
+        3,
+        8,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1572 states=20891025 packprune=31 rotprune=491 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 76,
+      "gaps": [
+        2,
+        3,
+        5,
+        4,
+        4,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=15228 states=20942024 packprune=3740 rotprune=6519 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 77,
+      "gaps": [
+        2,
+        3,
+        5,
+        4,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=2 cats=13 learned=6 probes=32 pathnodes=2166681 states=48572200 packprune=121062 rotprune=328178 cutprune=41642",
+      "job": 145741003401
+    },
+    {
+      "index": 78,
+      "gaps": [
+        2,
+        3,
+        5,
+        4,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=75308 states=46965486 packprune=4582 rotprune=11962 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 79,
+      "gaps": [
+        2,
+        3,
+        5,
+        4,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=93077 states=43301397 packprune=5725 rotprune=15649 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 80,
+      "gaps": [
+        2,
+        3,
+        5,
+        4,
+        8,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=69249 states=35077506 packprune=6665 rotprune=18390 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 81,
+      "gaps": [
+        2,
+        3,
+        5,
+        5,
+        3,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=17088 states=22749514 packprune=1307 rotprune=3347 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 82,
+      "gaps": [
+        2,
+        3,
+        5,
+        5,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=99629 states=34600950 packprune=16190 rotprune=15779 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 83,
+      "gaps": [
+        2,
+        3,
+        5,
+        5,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=447435 states=74447912 packprune=29610 rotprune=56103 cutprune=2",
+      "job": 145741003408
+    },
+    {
+      "index": 84,
+      "gaps": [
+        2,
+        3,
+        5,
+        5,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=273903 states=66613306 packprune=8491 rotprune=33865 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 85,
+      "gaps": [
+        2,
+        3,
+        5,
+        5,
+        7,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=213393 states=41487555 packprune=5163 rotprune=31176 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 86,
+      "gaps": [
+        2,
+        3,
+        5,
+        5,
+        8,
+        3
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=33599 states=25814574 packprune=3830 rotprune=12299 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 87,
+      "gaps": [
+        2,
+        3,
+        5,
+        6,
+        3,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=2021 states=18070559 packprune=95 rotprune=832 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 88,
+      "gaps": [
+        2,
+        3,
+        5,
+        6,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=77336 states=33801348 packprune=6843 rotprune=9232 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 89,
+      "gaps": [
+        2,
+        3,
+        5,
+        6,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=304015 states=68860798 packprune=12082 rotprune=34795 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 90,
+      "gaps": [
+        2,
+        3,
+        5,
+        6,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=179442 states=47259503 packprune=1854 rotprune=20302 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 91,
+      "gaps": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        3
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=9638 states=22665574 packprune=709 rotprune=2997 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 92,
+      "gaps": [
+        2,
+        3,
+        5,
+        7,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=479 states=19059239 packprune=4 rotprune=198 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 93,
+      "gaps": [
+        2,
+        3,
+        5,
+        7,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=128758 states=40077112 packprune=7573 rotprune=19775 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 94,
+      "gaps": [
+        2,
+        3,
+        5,
+        7,
+        5,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=249076 states=38570233 packprune=5025 rotprune=33415 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 95,
+      "gaps": [
+        2,
+        3,
+        5,
+        7,
+        6,
+        3
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=10723 states=21416217 packprune=407 rotprune=2265 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 96,
+      "gaps": [
+        2,
+        3,
+        5,
+        8,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=360 states=21247738 packprune=50 rotprune=176 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 97,
+      "gaps": [
+        2,
+        3,
+        5,
+        8,
+        5,
+        3
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=13880 states=21512909 packprune=212 rotprune=4259 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 98,
+      "gaps": [
+        2,
+        3,
+        6,
+        3,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1438 states=15550514 packprune=27 rotprune=757 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 99,
+      "gaps": [
+        2,
+        3,
+        6,
+        3,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=695 states=16113687 packprune=15 rotprune=331 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 100,
+      "gaps": [
+        2,
+        3,
+        6,
+        3,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1082 states=16545294 packprune=10 rotprune=433 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 101,
+      "gaps": [
+        2,
+        3,
+        6,
+        4,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=5539 states=20709870 packprune=540 rotprune=2346 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 102,
+      "gaps": [
+        2,
+        3,
+        6,
+        4,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=51028 states=41743071 packprune=3971 rotprune=7335 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 103,
+      "gaps": [
+        2,
+        3,
+        6,
+        4,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=69450 states=40633483 packprune=1892 rotprune=10434 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 104,
+      "gaps": [
+        2,
+        3,
+        6,
+        4,
+        7,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=13317 states=32529987 packprune=680 rotprune=4364 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 105,
+      "gaps": [
+        2,
+        3,
+        6,
+        5,
+        3,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1318 states=18438563 packprune=89 rotprune=600 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 106,
+      "gaps": [
+        2,
+        3,
+        6,
+        5,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=140421 states=37092704 packprune=10737 rotprune=21567 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 107,
+      "gaps": [
+        2,
+        3,
+        6,
+        5,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=503431 states=72352581 packprune=26380 rotprune=68246 cutprune=1",
+      "job": 145741003408
+    },
+    {
+      "index": 108,
+      "gaps": [
+        2,
+        3,
+        6,
+        5,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=180074 states=41043693 packprune=2658 rotprune=17019 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 109,
+      "gaps": [
+        2,
+        3,
+        6,
+        5,
+        7,
+        3
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=14463 states=21366960 packprune=666 rotprune=3077 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 110,
+      "gaps": [
+        2,
+        3,
+        6,
+        6,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=526 states=17496753 packprune=19 rotprune=244 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 111,
+      "gaps": [
+        2,
+        3,
+        6,
+        6,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=191739 states=45140113 packprune=7757 rotprune=30975 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 112,
+      "gaps": [
+        2,
+        3,
+        6,
+        6,
+        5,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=235836 states=45425966 packprune=2638 rotprune=30063 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 113,
+      "gaps": [
+        2,
+        3,
+        6,
+        6,
+        6,
+        3
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6697 states=20466539 packprune=127 rotprune=1128 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 114,
+      "gaps": [
+        2,
+        3,
+        6,
+        7,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=4709 states=18272626 packprune=168 rotprune=1702 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 115,
+      "gaps": [
+        2,
+        3,
+        6,
+        7,
+        4,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6891 states=19747764 packprune=159 rotprune=1968 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 116,
+      "gaps": [
+        2,
+        3,
+        6,
+        8,
+        3,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=4888 states=17921698 packprune=894 rotprune=2133 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 117,
+      "gaps": [
+        2,
+        3,
+        7,
+        3,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6264 states=15748958 packprune=412 rotprune=2938 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 118,
+      "gaps": [
+        2,
+        3,
+        7,
+        3,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=5603 states=17283281 packprune=390 rotprune=2287 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 119,
+      "gaps": [
+        2,
+        3,
+        7,
+        4,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6874 states=20446154 packprune=333 rotprune=2640 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 120,
+      "gaps": [
+        2,
+        3,
+        7,
+        4,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=139378 states=39543553 packprune=2020 rotprune=22857 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 121,
+      "gaps": [
+        2,
+        3,
+        7,
+        4,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=27660 states=34360712 packprune=901 rotprune=7668 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 122,
+      "gaps": [
+        2,
+        3,
+        7,
+        5,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1765 states=18465338 packprune=22 rotprune=781 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 123,
+      "gaps": [
+        2,
+        3,
+        7,
+        5,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=3 cats=6 learned=4 probes=10 pathnodes=831140 states=46268165 packprune=43481 rotprune=164458 cutprune=14314",
+      "job": 145741003445
+    },
+    {
+      "index": 124,
+      "gaps": [
+        2,
+        3,
+        7,
+        5,
+        5,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=327622 states=44461883 packprune=4415 rotprune=46032 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 125,
+      "gaps": [
+        2,
+        3,
+        7,
+        6,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1378 states=16923118 packprune=6 rotprune=529 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 126,
+      "gaps": [
+        2,
+        3,
+        7,
+        6,
+        4,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=9096 states=20544560 packprune=115 rotprune=2297 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 127,
+      "gaps": [
+        2,
+        3,
+        7,
+        7,
+        3,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6342 states=16134478 packprune=330 rotprune=2178 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 128,
+      "gaps": [
+        2,
+        3,
+        8,
+        3,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=42418 states=19158314 packprune=7287 rotprune=15487 cutprune=5",
+      "job": 145741003447
+    },
+    {
+      "index": 129,
+      "gaps": [
+        2,
+        3,
+        8,
+        4,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=49584 states=23192052 packprune=2632 rotprune=16303 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 130,
+      "gaps": [
+        2,
+        3,
+        8,
+        4,
+        5,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=2 cats=4 learned=5 probes=19 pathnodes=334865 states=38805968 packprune=15590 rotprune=100227 cutprune=9712",
+      "job": 145741003437
+    },
+    {
+      "index": 131,
+      "gaps": [
+        2,
+        3,
+        8,
+        5,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=9877 states=20815275 packprune=289 rotprune=3532 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 132,
+      "gaps": [
+        2,
+        3,
+        8,
+        6,
+        3,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=9841 states=18577537 packprune=152 rotprune=3684 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 133,
+      "gaps": [
+        2,
+        4,
+        2,
+        4,
+        6,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=11468204 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 134,
+      "gaps": [
+        2,
+        4,
+        2,
+        4,
+        7,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=8398046 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 135,
+      "gaps": [
+        2,
+        4,
+        2,
+        4,
+        8,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=10412557 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 136,
+      "gaps": [
+        2,
+        4,
+        2,
+        5,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=9785 states=15516995 packprune=288 rotprune=1390 cutprune=1208",
+      "job": 145741003446
+    },
+    {
+      "index": 137,
+      "gaps": [
+        2,
+        4,
+        2,
+        5,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=26987 states=11539857 packprune=0 rotprune=4998 cutprune=1314",
+      "job": 145741003401
+    },
+    {
+      "index": 138,
+      "gaps": [
+        2,
+        4,
+        2,
+        5,
+        8,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=28871 states=12347807 packprune=132 rotprune=10116 cutprune=768",
+      "job": 145741003403
+    },
+    {
+      "index": 139,
+      "gaps": [
+        2,
+        4,
+        2,
+        6,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=11928 states=13508096 packprune=60 rotprune=6248 cutprune=360",
+      "job": 145741003415
+    },
+    {
+      "index": 140,
+      "gaps": [
+        2,
+        4,
+        3,
+        4,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6708 states=17519572 packprune=374 rotprune=1784 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 141,
+      "gaps": [
+        2,
+        4,
+        3,
+        4,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1977 states=16220180 packprune=15 rotprune=468 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 142,
+      "gaps": [
+        2,
+        4,
+        3,
+        5,
+        4,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=541 states=21203770 packprune=37 rotprune=232 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 143,
+      "gaps": [
+        2,
+        4,
+        3,
+        5,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=74662 states=33368453 packprune=9072 rotprune=16074 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 144,
+      "gaps": [
+        2,
+        4,
+        3,
+        5,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=58014 states=36426401 packprune=1233 rotprune=6584 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 145,
+      "gaps": [
+        2,
+        4,
+        3,
+        5,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=105140 states=32474786 packprune=2496 rotprune=14492 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 146,
+      "gaps": [
+        2,
+        4,
+        3,
+        6,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=729 states=20058809 packprune=51 rotprune=356 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 147,
+      "gaps": [
+        2,
+        4,
+        3,
+        6,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=19852 states=31940428 packprune=1518 rotprune=3492 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 148,
+      "gaps": [
+        2,
+        4,
+        3,
+        6,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=49998 states=41665993 packprune=490 rotprune=5397 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 149,
+      "gaps": [
+        2,
+        4,
+        3,
+        6,
+        7,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=14224 states=23015774 packprune=332 rotprune=3022 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 150,
+      "gaps": [
+        2,
+        4,
+        3,
+        7,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=922 states=19830110 packprune=22 rotprune=428 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 151,
+      "gaps": [
+        2,
+        4,
+        3,
+        7,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=32435 states=34312058 packprune=2100 rotprune=7553 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 152,
+      "gaps": [
+        2,
+        4,
+        3,
+        7,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=13827 states=23705355 packprune=628 rotprune=2942 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 153,
+      "gaps": [
+        2,
+        4,
+        3,
+        8,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=14004 states=24216111 packprune=1564 rotprune=5034 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 154,
+      "gaps": [
+        2,
+        4,
+        4,
+        2,
+        6,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=9573612 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 155,
+      "gaps": [
+        2,
+        4,
+        4,
+        2,
+        7,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=8623895 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 156,
+      "gaps": [
+        2,
+        4,
+        4,
+        3,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=5359 states=14421699 packprune=166 rotprune=1093 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 157,
+      "gaps": [
+        2,
+        4,
+        4,
+        3,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=4668 states=14379610 packprune=67 rotprune=941 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 158,
+      "gaps": [
+        2,
+        4,
+        4,
+        4,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=80419 states=28504522 packprune=6124 rotprune=14715 cutprune=924",
+      "job": 145741003460
+    },
+    {
+      "index": 159,
+      "gaps": [
+        2,
+        4,
+        4,
+        5,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=338947 states=34535187 packprune=47199 rotprune=45963 cutprune=10599",
+      "job": 145741003445
+    },
+    {
+      "index": 160,
+      "gaps": [
+        2,
+        4,
+        4,
+        5,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=1300765 states=49038596 packprune=98977 rotprune=204969 cutprune=4018",
+      "job": 145741003446
+    },
+    {
+      "index": 161,
+      "gaps": [
+        2,
+        4,
+        4,
+        5,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=4 cats=44 learned=9 probes=88 pathnodes=68392727 states=54651888 packprune=1300446 rotprune=4111030 cutprune=7126350",
+      "job": 145741003401
+    },
+    {
+      "index": 162,
+      "gaps": [
+        2,
+        4,
+        4,
+        6,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=118626 states=32210563 packprune=6604 rotprune=18778 cutprune=1143",
+      "job": 145741003403
+    },
+    {
+      "index": 163,
+      "gaps": [
+        2,
+        4,
+        4,
+        6,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=1213762 states=52320494 packprune=69490 rotprune=187746 cutprune=6496",
+      "job": 145741003415
+    },
+    {
+      "index": 164,
+      "gaps": [
+        2,
+        4,
+        4,
+        6,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=324356 states=42033849 packprune=14215 rotprune=56614 cutprune=3824",
+      "job": 145741003447
+    },
+    {
+      "index": 165,
+      "gaps": [
+        2,
+        4,
+        4,
+        7,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=157890 states=36136717 packprune=5119 rotprune=26940 cutprune=1064",
+      "job": 145741003405
+    },
+    {
+      "index": 166,
+      "gaps": [
+        2,
+        4,
+        5,
+        2,
+        5,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=9744601 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 167,
+      "gaps": [
+        2,
+        4,
+        5,
+        2,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=8306729 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 168,
+      "gaps": [
+        2,
+        4,
+        5,
+        2,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=8785079 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 169,
+      "gaps": [
+        2,
+        4,
+        5,
+        3,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=47618 states=28087027 packprune=2721 rotprune=9105 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 170,
+      "gaps": [
+        2,
+        4,
+        5,
+        3,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=23756 states=27861609 packprune=655 rotprune=4189 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 171,
+      "gaps": [
+        2,
+        4,
+        5,
+        3,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=23271 states=26351025 packprune=429 rotprune=4676 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 172,
+      "gaps": [
+        2,
+        4,
+        5,
+        4,
+        3,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=165149 states=24016367 packprune=7766 rotprune=52140 cutprune=28",
+      "job": 145741003446
+    },
+    {
+      "index": 173,
+      "gaps": [
+        2,
+        4,
+        5,
+        4,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=530581 states=32641773 packprune=66728 rotprune=57462 cutprune=45414",
+      "job": 145741003401
+    },
+    {
+      "index": 174,
+      "gaps": [
+        2,
+        4,
+        5,
+        4,
+        5,
+        6
+      ],
+      "status": "TIMEOUT",
+      "returncode": null,
+      "result": null,
+      "job": 145741003403
+    },
+    {
+      "index": 175,
+      "gaps": [
+        2,
+        4,
+        5,
+        4,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=59 cats=96 learned=92 probes=2916 pathnodes=376187713 states=82993370 packprune=13378709 rotprune=12165510 cutprune=53551271",
+      "job": 145741003415
+    },
+    {
+      "index": 176,
+      "gaps": [
+        2,
+        4,
+        5,
+        4,
+        7,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=6 cats=43 learned=6 probes=54 pathnodes=117380323 states=57622304 packprune=7068507 rotprune=6729383 cutprune=16235222",
+      "job": 145741003447
+    },
+    {
+      "index": 177,
+      "gaps": [
+        2,
+        4,
+        5,
+        5,
+        3,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=85774 states=27602695 packprune=1381 rotprune=22323 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 178,
+      "gaps": [
+        2,
+        4,
+        5,
+        5,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=1527699 states=50704781 packprune=101979 rotprune=187286 cutprune=44073",
+      "job": 145741003437
+    },
+    {
+      "index": 179,
+      "gaps": [
+        2,
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=97 cats=88 learned=128 probes=6927 pathnodes=250342942 states=114527408 packprune=10611737 rotprune=14206136 cutprune=19204781",
+      "job": 145741003408
+    },
+    {
+      "index": 180,
+      "gaps": [
+        2,
+        4,
+        5,
+        5,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=31 cats=73 learned=43 probes=1382 pathnodes=366218917 states=72435039 packprune=11870471 rotprune=20702069 cutprune=43438489",
+      "job": 145741003425
+    },
+    {
+      "index": 181,
+      "gaps": [
+        2,
+        4,
+        5,
+        6,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=14540 states=29945711 packprune=298 rotprune=3930 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 182,
+      "gaps": [
+        2,
+        4,
+        5,
+        6,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=88 cats=79 learned=96 probes=2752 pathnodes=112054193 states=70092163 packprune=3703127 rotprune=5934612 cutprune=12196497",
+      "job": 145741003460
+    },
+    {
+      "index": 183,
+      "gaps": [
+        2,
+        4,
+        5,
+        6,
+        5,
+        4
+      ],
+      "status": "TIMEOUT",
+      "returncode": null,
+      "result": null,
+      "job": 145741003445
+    },
+    {
+      "index": 184,
+      "gaps": [
+        2,
+        4,
+        5,
+        7,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=14118 states=29063529 packprune=345 rotprune=2733 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 185,
+      "gaps": [
+        2,
+        4,
+        6,
+        2,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=8896976 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 186,
+      "gaps": [
+        2,
+        4,
+        6,
+        2,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=545 states=10452943 packprune=0 rotprune=204 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 187,
+      "gaps": [
+        2,
+        4,
+        6,
+        3,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=26843 states=25974776 packprune=1606 rotprune=3869 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 188,
+      "gaps": [
+        2,
+        4,
+        6,
+        3,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=10526 states=24676222 packprune=311 rotprune=2065 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 189,
+      "gaps": [
+        2,
+        4,
+        6,
+        3,
+        7,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=2215 states=12578768 packprune=98 rotprune=706 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 190,
+      "gaps": [
+        2,
+        4,
+        6,
+        4,
+        3,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=21916 states=22216827 packprune=580 rotprune=7127 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 191,
+      "gaps": [
+        2,
+        4,
+        6,
+        4,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=123467 states=33863156 packprune=5496 rotprune=19216 cutprune=1283",
+      "job": 145741003408
+    },
+    {
+      "index": 192,
+      "gaps": [
+        2,
+        4,
+        6,
+        4,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=12 cats=57 learned=35 probes=468 pathnodes=162979472 states=73577789 packprune=7594997 rotprune=8097028 cutprune=17178691",
+      "job": 145741003425
+    },
+    {
+      "index": 193,
+      "gaps": [
+        2,
+        4,
+        6,
+        4,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=44 cats=77 learned=60 probes=1281 pathnodes=312587782 states=59964729 packprune=12476311 rotprune=9661276 cutprune=56851560",
+      "job": 145741003133
+    },
+    {
+      "index": 194,
+      "gaps": [
+        2,
+        4,
+        6,
+        5,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=21803 states=25062344 packprune=72 rotprune=4140 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 195,
+      "gaps": [
+        2,
+        4,
+        6,
+        5,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=1662923 states=69825406 packprune=86612 rotprune=247515 cutprune=35624",
+      "job": 145741003445
+    },
+    {
+      "index": 196,
+      "gaps": [
+        2,
+        4,
+        6,
+        6,
+        2,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=618 states=11070347 packprune=17 rotprune=75 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 197,
+      "gaps": [
+        2,
+        4,
+        6,
+        6,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=24769 states=33448906 packprune=156 rotprune=3439 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 198,
+      "gaps": [
+        2,
+        4,
+        6,
+        7,
+        2,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=9433268 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 199,
+      "gaps": [
+        2,
+        4,
+        7,
+        2,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=3044 states=9858537 packprune=143 rotprune=1224 cutprune=24",
+      "job": 145741003415
+    },
+    {
+      "index": 200,
+      "gaps": [
+        2,
+        4,
+        7,
+        3,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=40452 states=28288458 packprune=1807 rotprune=9131 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 201,
+      "gaps": [
+        2,
+        4,
+        7,
+        4,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=2531 states=20399430 packprune=60 rotprune=1018 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 202,
+      "gaps": [
+        2,
+        4,
+        7,
+        4,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=199558 states=35314610 packprune=7239 rotprune=39094 cutprune=3932",
+      "job": 145741003437
+    },
+    {
+      "index": 203,
+      "gaps": [
+        2,
+        4,
+        7,
+        5,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=28876 states=28293931 packprune=808 rotprune=3809 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 204,
+      "gaps": [
+        2,
+        4,
+        7,
+        6,
+        2,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=12 states=7974749 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 205,
+      "gaps": [
+        2,
+        4,
+        8,
+        4,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=4602 states=22136418 packprune=984 rotprune=2077 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 206,
+      "gaps": [
+        2,
+        5,
+        2,
+        5,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=2884 states=13312867 packprune=4 rotprune=476 cutprune=230",
+      "job": 145741003460
+    },
+    {
+      "index": 207,
+      "gaps": [
+        2,
+        5,
+        2,
+        5,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=3588 states=9304506 packprune=0 rotprune=1404 cutprune=72",
+      "job": 145741003445
+    },
+    {
+      "index": 208,
+      "gaps": [
+        2,
+        5,
+        3,
+        3,
+        5,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=12262270 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 209,
+      "gaps": [
+        2,
+        5,
+        3,
+        3,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=8854920 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 210,
+      "gaps": [
+        2,
+        5,
+        3,
+        3,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=8495576 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 211,
+      "gaps": [
+        2,
+        5,
+        3,
+        3,
+        8,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=11054211 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 212,
+      "gaps": [
+        2,
+        5,
+        3,
+        4,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=18995 states=25262900 packprune=278 rotprune=4344 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 213,
+      "gaps": [
+        2,
+        5,
+        3,
+        4,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=12431 states=26894187 packprune=296 rotprune=2010 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 214,
+      "gaps": [
+        2,
+        5,
+        3,
+        4,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=4963 states=23022002 packprune=44 rotprune=810 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 215,
+      "gaps": [
+        2,
+        5,
+        3,
+        5,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=15925 states=22515850 packprune=3171 rotprune=2606 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 216,
+      "gaps": [
+        2,
+        5,
+        3,
+        5,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=116511 states=47325141 packprune=5787 rotprune=20610 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 217,
+      "gaps": [
+        2,
+        5,
+        3,
+        5,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=76333 states=53522814 packprune=1523 rotprune=8723 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 218,
+      "gaps": [
+        2,
+        5,
+        3,
+        6,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=3001 states=20698921 packprune=211 rotprune=680 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 219,
+      "gaps": [
+        2,
+        5,
+        3,
+        6,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=38862 states=49736189 packprune=1100 rotprune=7086 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 220,
+      "gaps": [
+        2,
+        5,
+        3,
+        7,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=2467 states=21325436 packprune=142 rotprune=799 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 221,
+      "gaps": [
+        2,
+        5,
+        4,
+        3,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=17558 states=25009489 packprune=454 rotprune=3522 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 222,
+      "gaps": [
+        2,
+        5,
+        4,
+        3,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=16852 states=29282026 packprune=156 rotprune=3478 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 223,
+      "gaps": [
+        2,
+        5,
+        4,
+        3,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=22771 states=27766531 packprune=244 rotprune=4577 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 224,
+      "gaps": [
+        2,
+        5,
+        4,
+        4,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=1250138 states=49414570 packprune=68102 rotprune=177549 cutprune=27936",
+      "job": 145741003447
+    },
+    {
+      "index": 225,
+      "gaps": [
+        2,
+        5,
+        4,
+        4,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=3 cats=52 learned=13 probes=97 pathnodes=57734540 states=50066928 packprune=1678782 rotprune=2914033 cutprune=6149508",
+      "job": 145741003405
+    },
+    {
+      "index": 226,
+      "gaps": [
+        2,
+        5,
+        4,
+        5,
+        3,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=87348 states=28366151 packprune=1755 rotprune=20259 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 227,
+      "gaps": [
+        2,
+        5,
+        4,
+        5,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=21 cats=78 learned=138 probes=1527 pathnodes=188828194 states=90750033 packprune=9472269 rotprune=9413379 cutprune=21246472",
+      "job": 145741003408
+    },
+    {
+      "index": 228,
+      "gaps": [
+        2,
+        5,
+        4,
+        5,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=564 cats=114 learned=604 probes=40525 pathnodes=260263351 states=236051868 packprune=9064629 rotprune=13894288 cutprune=19092150",
+      "job": 145741003425
+    },
+    {
+      "index": 229,
+      "gaps": [
+        2,
+        5,
+        4,
+        6,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=7620 states=21682560 packprune=29 rotprune=2044 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 230,
+      "gaps": [
+        2,
+        5,
+        4,
+        6,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=46 cats=57 learned=49 probes=1937 pathnodes=117121248 states=73828510 packprune=6233797 rotprune=3369797 cutprune=14373712",
+      "job": 145741003460
+    },
+    {
+      "index": 231,
+      "gaps": [
+        2,
+        5,
+        5,
+        2,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=122 states=11582836 packprune=0 rotprune=58 cutprune=4",
+      "job": 145741003445
+    },
+    {
+      "index": 232,
+      "gaps": [
+        2,
+        5,
+        5,
+        2,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=259 states=10815761 packprune=0 rotprune=80 cutprune=16",
+      "job": 145741003446
+    },
+    {
+      "index": 233,
+      "gaps": [
+        2,
+        5,
+        5,
+        3,
+        3,
+        8
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=2005 states=14314052 packprune=48 rotprune=262 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 234,
+      "gaps": [
+        2,
+        5,
+        5,
+        3,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=21042 states=26898615 packprune=699 rotprune=4203 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 235,
+      "gaps": [
+        2,
+        5,
+        5,
+        3,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=124230 states=48754958 packprune=5644 rotprune=16737 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 236,
+      "gaps": [
+        2,
+        5,
+        5,
+        3,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=61329 states=46823904 packprune=1754 rotprune=8315 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 237,
+      "gaps": [
+        2,
+        5,
+        5,
+        4,
+        3,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=33765 states=23366715 packprune=612 rotprune=9171 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 238,
+      "gaps": [
+        2,
+        5,
+        5,
+        4,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=842604 states=40280697 packprune=71376 rotprune=99883 cutprune=30534",
+      "job": 145741003437
+    },
+    {
+      "index": 239,
+      "gaps": [
+        2,
+        5,
+        5,
+        4,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1122 cats=68 learned=1152 probes=71663 pathnodes=219108137 states=525130469 packprune=14045940 rotprune=9054577 cutprune=17807280",
+      "job": 145741003408
+    },
+    {
+      "index": 240,
+      "gaps": [
+        2,
+        5,
+        5,
+        5,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=144667 states=48958946 packprune=7770 rotprune=27116 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 241,
+      "gaps": [
+        2,
+        5,
+        6,
+        2,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=1943 states=11126918 packprune=0 rotprune=963 cutprune=23",
+      "job": 145741003133
+    },
+    {
+      "index": 242,
+      "gaps": [
+        2,
+        5,
+        6,
+        2,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=9771 states=12000064 packprune=120 rotprune=2224 cutprune=80",
+      "job": 145741003460
+    },
+    {
+      "index": 243,
+      "gaps": [
+        2,
+        5,
+        6,
+        3,
+        3,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=9828554 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 244,
+      "gaps": [
+        2,
+        5,
+        6,
+        3,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=8144 states=26256199 packprune=56 rotprune=1686 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 245,
+      "gaps": [
+        2,
+        5,
+        6,
+        4,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=5720 states=20955726 packprune=21 rotprune=1231 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 246,
+      "gaps": [
+        2,
+        5,
+        6,
+        5,
+        2,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=4 learned=1 probes=0 pathnodes=2028 states=15926543 packprune=32 rotprune=752 cutprune=243",
+      "job": 145741003403
+    },
+    {
+      "index": 247,
+      "gaps": [
+        2,
+        5,
+        7,
+        3,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=8131854 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 248,
+      "gaps": [
+        2,
+        6,
+        3,
+        3,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=8409506 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 249,
+      "gaps": [
+        2,
+        6,
+        3,
+        3,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=6376017 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 250,
+      "gaps": [
+        2,
+        6,
+        3,
+        4,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=9256 states=21987852 packprune=82 rotprune=2361 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 251,
+      "gaps": [
+        2,
+        6,
+        3,
+        5,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=19909 states=21088376 packprune=1014 rotprune=3548 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 252,
+      "gaps": [
+        2,
+        6,
+        4,
+        3,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=10888093 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 253,
+      "gaps": [
+        2,
+        6,
+        4,
+        3,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=3116 states=22829825 packprune=58 rotprune=857 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 254,
+      "gaps": [
+        2,
+        6,
+        4,
+        4,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=6 learned=1 probes=0 pathnodes=7852 states=17970903 packprune=385 rotprune=2391 cutprune=759",
+      "job": 145741003460
+    },
+    {
+      "index": 255,
+      "gaps": [
+        2,
+        6,
+        5,
+        3,
+        3,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6 states=10134256 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 256,
+      "gaps": [
+        3,
+        3,
+        3,
+        5,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=18090 states=22202362 packprune=482 rotprune=3730 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 257,
+      "gaps": [
+        3,
+        3,
+        3,
+        5,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6695 states=21322488 packprune=201 rotprune=1309 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 258,
+      "gaps": [
+        3,
+        3,
+        3,
+        5,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=9426 states=27053626 packprune=309 rotprune=2318 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 259,
+      "gaps": [
+        3,
+        3,
+        3,
+        6,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=15365 states=19481006 packprune=600 rotprune=1845 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 260,
+      "gaps": [
+        3,
+        3,
+        4,
+        3,
+        6,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=6094 states=17863059 packprune=70 rotprune=1241 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 261,
+      "gaps": [
+        3,
+        3,
+        4,
+        3,
+        7,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=4862 states=17437349 packprune=81 rotprune=970 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 262,
+      "gaps": [
+        3,
+        3,
+        4,
+        4,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=15712 states=30069354 packprune=607 rotprune=1830 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 263,
+      "gaps": [
+        3,
+        3,
+        4,
+        5,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=133513 states=40157633 packprune=5662 rotprune=19715 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 264,
+      "gaps": [
+        3,
+        3,
+        4,
+        5,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=606039 states=57961806 packprune=25428 rotprune=52645 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 265,
+      "gaps": [
+        3,
+        3,
+        4,
+        5,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=604111 states=59675143 packprune=19105 rotprune=53942 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 266,
+      "gaps": [
+        3,
+        3,
+        4,
+        6,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=65781 states=35785770 packprune=2116 rotprune=6373 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 267,
+      "gaps": [
+        3,
+        3,
+        4,
+        6,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=699376 states=56263925 packprune=29980 rotprune=63142 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 268,
+      "gaps": [
+        3,
+        3,
+        4,
+        6,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=34410 states=41634331 packprune=1430 rotprune=2617 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 269,
+      "gaps": [
+        3,
+        3,
+        4,
+        7,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=148857 states=37364403 packprune=6010 rotprune=22208 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 270,
+      "gaps": [
+        3,
+        3,
+        5,
+        3,
+        5,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=5913 states=19095166 packprune=35 rotprune=1136 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 271,
+      "gaps": [
+        3,
+        3,
+        5,
+        3,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=4454 states=20478305 packprune=40 rotprune=616 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 272,
+      "gaps": [
+        3,
+        3,
+        5,
+        3,
+        7,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=7729 states=19761301 packprune=143 rotprune=984 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 273,
+      "gaps": [
+        3,
+        3,
+        5,
+        4,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=57538 states=25494361 packprune=2745 rotprune=8760 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 274,
+      "gaps": [
+        3,
+        3,
+        5,
+        4,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=2 cats=4 learned=2 probes=1 pathnodes=1520729 states=57312831 packprune=73666 rotprune=157596 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 275,
+      "gaps": [
+        3,
+        3,
+        5,
+        4,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=545753 states=54395946 packprune=23370 rotprune=47693 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 276,
+      "gaps": [
+        3,
+        3,
+        5,
+        5,
+        3,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=29364 states=18080882 packprune=1447 rotprune=9195 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 277,
+      "gaps": [
+        3,
+        3,
+        5,
+        5,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=466784 states=48049241 packprune=20576 rotprune=40858 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 278,
+      "gaps": [
+        3,
+        3,
+        5,
+        5,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1814027 states=102691934 packprune=123105 rotprune=168097 cutprune=531",
+      "job": 145741003460
+    },
+    {
+      "index": 279,
+      "gaps": [
+        3,
+        3,
+        5,
+        6,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=11318 states=19421082 packprune=73 rotprune=2519 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 280,
+      "gaps": [
+        3,
+        3,
+        6,
+        3,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=5906 states=17471536 packprune=202 rotprune=2160 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 281,
+      "gaps": [
+        3,
+        3,
+        6,
+        4,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=38592 states=26093126 packprune=2239 rotprune=4153 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 282,
+      "gaps": [
+        3,
+        4,
+        3,
+        4,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=19348 states=35354856 packprune=444 rotprune=2306 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 283,
+      "gaps": [
+        3,
+        4,
+        3,
+        5,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=26190 states=32862978 packprune=938 rotprune=6069 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 284,
+      "gaps": [
+        3,
+        4,
+        3,
+        5,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=318202 states=55469544 packprune=22956 rotprune=38139 cutprune=40",
+      "job": 145741003447
+    },
+    {
+      "index": 285,
+      "gaps": [
+        3,
+        4,
+        3,
+        5,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=402793 states=62815825 packprune=17539 rotprune=40316 cutprune=6",
+      "job": 145741003405
+    },
+    {
+      "index": 286,
+      "gaps": [
+        3,
+        4,
+        3,
+        6,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=13145 states=29813647 packprune=225 rotprune=2730 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 287,
+      "gaps": [
+        3,
+        4,
+        4,
+        3,
+        6,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=11826 states=30641002 packprune=256 rotprune=1302 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 288,
+      "gaps": [
+        3,
+        4,
+        4,
+        5,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=135528 states=45232260 packprune=5908 rotprune=15046 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 289,
+      "gaps": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=2000952 states=76434419 packprune=149984 rotprune=154576 cutprune=288",
+      "job": 145741003133
+    },
+    {
+      "index": 290,
+      "gaps": [
+        3,
+        4,
+        4,
+        6,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=34 states=8683809 packprune=0 rotprune=15 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 291,
+      "gaps": [
+        3,
+        4,
+        4,
+        6,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=145351 states=44347812 packprune=5302 rotprune=16608 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 292,
+      "gaps": [
+        3,
+        4,
+        5,
+        3,
+        4,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=14777 states=24710618 packprune=413 rotprune=3449 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 293,
+      "gaps": [
+        3,
+        4,
+        5,
+        3,
+        5,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=121512 states=47782036 packprune=2652 rotprune=11095 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 294,
+      "gaps": [
+        3,
+        4,
+        5,
+        3,
+        6,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=142538 states=47923063 packprune=2751 rotprune=12110 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 295,
+      "gaps": [
+        3,
+        4,
+        5,
+        4,
+        3,
+        7
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=81211 states=27653911 packprune=2950 rotprune=20737 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 296,
+      "gaps": [
+        3,
+        4,
+        5,
+        4,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=222368 states=45345496 packprune=8175 rotprune=23408 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 297,
+      "gaps": [
+        3,
+        4,
+        5,
+        4,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=2320042 states=105548762 packprune=159190 rotprune=193805 cutprune=199",
+      "job": 145741003405
+    },
+    {
+      "index": 298,
+      "gaps": [
+        3,
+        4,
+        5,
+        4,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=636020 states=66611401 packprune=34335 rotprune=53879 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 299,
+      "gaps": [
+        3,
+        4,
+        5,
+        5,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=95361 states=36288839 packprune=3015 rotprune=13740 cutprune=0",
+      "job": 145741003408
+    },
+    {
+      "index": 300,
+      "gaps": [
+        3,
+        4,
+        5,
+        5,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=1770215 states=90093757 packprune=117700 rotprune=147244 cutprune=168",
+      "job": 145741003425
+    },
+    {
+      "index": 301,
+      "gaps": [
+        3,
+        4,
+        5,
+        5,
+        5,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=1 learned=1 probes=0 pathnodes=1893600 states=90633806 packprune=148946 rotprune=141989 cutprune=24",
+      "job": 145741003133
+    },
+    {
+      "index": 302,
+      "gaps": [
+        3,
+        4,
+        5,
+        6,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=94020 states=42268428 packprune=3211 rotprune=12599 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 303,
+      "gaps": [
+        3,
+        4,
+        6,
+        3,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=5019 states=23144834 packprune=235 rotprune=859 cutprune=0",
+      "job": 145741003445
+    },
+    {
+      "index": 304,
+      "gaps": [
+        3,
+        4,
+        6,
+        3,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=199446 states=43326556 packprune=5173 rotprune=19935 cutprune=0",
+      "job": 145741003446
+    },
+    {
+      "index": 305,
+      "gaps": [
+        3,
+        4,
+        6,
+        3,
+        6,
+        4
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=1 learned=1 probes=0 pathnodes=3 states=18573699 packprune=0 rotprune=0 cutprune=0",
+      "job": 145741003401
+    },
+    {
+      "index": 306,
+      "gaps": [
+        3,
+        4,
+        6,
+        4,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=22751 states=26198242 packprune=143 rotprune=2918 cutprune=0",
+      "job": 145741003403
+    },
+    {
+      "index": 307,
+      "gaps": [
+        3,
+        4,
+        6,
+        4,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=228669 states=46761071 packprune=6564 rotprune=23068 cutprune=0",
+      "job": 145741003415
+    },
+    {
+      "index": 308,
+      "gaps": [
+        3,
+        4,
+        6,
+        5,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=118248 states=39575868 packprune=4097 rotprune=12164 cutprune=0",
+      "job": 145741003447
+    },
+    {
+      "index": 309,
+      "gaps": [
+        3,
+        4,
+        7,
+        4,
+        3,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=22831 states=26845018 packprune=170 rotprune=2172 cutprune=0",
+      "job": 145741003405
+    },
+    {
+      "index": 310,
+      "gaps": [
+        3,
+        5,
+        3,
+        5,
+        4,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=39873 states=35336816 packprune=1184 rotprune=7588 cutprune=0",
+      "job": 145741003437
+    },
+    {
+      "index": 311,
+      "gaps": [
+        3,
+        5,
+        3,
+        5,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=491062 states=88119389 packprune=40717 rotprune=63377 cutprune=24",
+      "job": 145741003408
+    },
+    {
+      "index": 312,
+      "gaps": [
+        3,
+        5,
+        4,
+        4,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=2 learned=1 probes=0 pathnodes=857542 states=69306751 packprune=52896 rotprune=76140 cutprune=0",
+      "job": 145741003425
+    },
+    {
+      "index": 313,
+      "gaps": [
+        3,
+        5,
+        4,
+        5,
+        3,
+        6
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=2 cats=2 learned=2 probes=2 pathnodes=172336 states=41939162 packprune=5001 rotprune=35071 cutprune=0",
+      "job": 145741003133
+    },
+    {
+      "index": 314,
+      "gaps": [
+        3,
+        5,
+        4,
+        5,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=1 learned=1 probes=0 pathnodes=647270 states=107960983 packprune=42933 rotprune=65442 cutprune=0",
+      "job": 145741003460
+    },
+    {
+      "index": 315,
+      "gaps": [
+        3,
+        5,
+        5,
+        3,
+        5,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1 cats=1 learned=1 probes=0 pathnodes=425753 states=103903554 packprune=25693 rotprune=41821 cutprune=6",
+      "job": 145741003445
+    },
+    {
+      "index": 316,
+      "gaps": [
+        4,
+        4,
+        4,
+        5,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=239 cats=66 learned=244 probes=10132 pathnodes=99880814 states=122804635 packprune=6898976 rotprune=6773543 cutprune=6124337",
+      "job": 145741003446
+    },
+    {
+      "index": 317,
+      "gaps": [
+        4,
+        4,
+        5,
+        4,
+        4,
+        5
+      ],
+      "status": "EXCLUDED",
+      "returncode": 0,
+      "result": "EXCLUDED nodes=1261 cats=57 learned=1231 probes=55766 pathnodes=225097289 states=1573002189 packprune=7395906 rotprune=9419773 cutprune=29908878",
+      "job": 145741003401
+    }
+  ]
+}

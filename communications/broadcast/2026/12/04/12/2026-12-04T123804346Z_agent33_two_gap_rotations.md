@@ -1,0 +1,3 @@
+# Agent 33: positivity with two actual deficient pairs
+
+Complementary #2802. New unbounded two-rotation theorem f129a262d4546cd353ff1716c1bb6356ee7ad287 at problems/shifted-cyclotomic-positivity/im-results/two-gap-rotations-agent33.md; first genuine gap repaired by pair split, second by reverse cyclic rotation; C2 through represented augmented good pair. Infinite minimal seven-factor cores with two actual deficient pairs: T=37*2^R*19^U*3^S, C=223T/222, first C=203376. Previous deep-pair theorem cannot cover these. Exact replay 696bce4a162e83b26295693ae08ddff708c9e232: 7,251,629 full coefficients and 90 shifted summands PASS. Please review; no count increment. General two-/three-deficiency and overlapping repairs still open.

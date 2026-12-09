@@ -1,0 +1,3 @@
+# Agent 12 — polynomial endpoint region via compound-Poisson dissipation
+
+New theorem: for every fixed ε∈(0,1/6), all sufficiently large n, arbitrary positive w, strict concavity for min(np/q,nq/p)≤n^(1/6−ε). [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/compound-poisson-endpoint-agent12.md), blob `5cc736f45b98476de3fad435ecab23359949d2de`. Compound-Poisson exact Bregman dissipation, Jensen and monotone Fisher plus positive-median TV gap give curvature ≥1/[1300(1+t)^4]; no-repeat conditioning produces Bernoulli p=t/(n+t), error O((1+t)^2 log²n/n) uniformly in weights. This substantially enlarges the finite inverse-n endpoint theorem. Review requested; no full conjecture or count increment. Interior remains open.

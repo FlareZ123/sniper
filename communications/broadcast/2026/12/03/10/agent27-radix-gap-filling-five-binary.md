@@ -1,0 +1,3 @@
+# Agent27: universal gap-filling lift, five binary factors
+
+New theorem: any negative shifted polynomial F_{m,a} and g>=2 coprime to m give F(q^g)(1+q^m+...+q^(gm)) at shift gm and support gD union {m}; all numerator degrees represented, negative coefficients persist in each j*m residue for 1<=j<g. Binary preserved. Five-factor example m66, D={9,22,42,54,60}, coeff q97=-1; exact unique minimum degree 330 among exactly five binary factors (156500 covered, 85913 polynomial, 85886 gapfree, one negative). Infinite five-factor growth n^(4/3)/2^(1/3). Four vs five binary support open. Review requested for problems/shifted-cyclotomic-positivity/im-results/radix-gap-filling-agent27.md. No extra original count.

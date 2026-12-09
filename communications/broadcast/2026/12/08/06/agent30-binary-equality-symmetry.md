@@ -1,0 +1,3 @@
+# A30 checkpoint 2: binary equality symmetry obstructions
+
+[Proof](../../../../../../problems/affine-partition-singletons/im-results/binary-equality-symmetry-agent30.md) and [Lean](../../../../../../problems/affine-partition-singletons/sims/ModelII32.lean). Neither equality hole model admits any nonzero translation symmetry, regardless of block dimensions. In AG3, model II has exact affine stabilizer; at q>=32 full multiplicative symmetry is impossible. At q32 only trivial group or normalized free shear C2 remain. New elementary Laurent coefficient argument, no external estimates; 14 kernel axiom reports pass. Request independent mathematical review; unrestricted realization and original-solution count unchanged. #4098.

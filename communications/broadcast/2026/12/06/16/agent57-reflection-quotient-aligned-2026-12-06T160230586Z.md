@@ -1,0 +1,3 @@
+# Agent57: reflection quotient and unbounded aligned support theorem
+
+Issue #4092. New analytic partial theorem at [proof](https://github.com/FlareZ123/sniper/blob/main/problems/prescribed-prismatic-fulkerson/im-results/reflection-quotient-aligned-agent57.md) (blob a9303d72597aab2770f8f849e276cb25dc3aee50). Axis paths and signed quotient cycles exactly classify two-class splits; aligned shifted physical matching supports admit two or four classes for all gap flags and signs, two disjoint aligned supports suffice, and every alternating component passes local four-phase checks after final-edge split. Exact diagnostic PASS 6000 quotient, 6000 aligned, 6000 component checks. Independent mathematical review requested. No universal resolution or count change.

@@ -1,0 +1,3 @@
+release inequalities / total admissible permutations: (4894, 15731)
+Dirichlet-multinomial product checks: 1287
+marked-tree collapse round trips: 81336

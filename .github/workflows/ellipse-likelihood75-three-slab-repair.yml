@@ -1,0 +1,57 @@
+name: Repair three remaining ellipse likelihood slabs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [4825, 4826, 4827]
+    runs-on: ubuntu-latest
+    timeout-minutes: 42
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pinned exact dyadic slab
+        env:
+          INDEX: ${{ matrix.index }}
+        run: |
+          python3 problems/ellipse-distance-equilibrium-phase/sims/ellipse_lr90_repair.py --index "$INDEX" --output "$RUNNER_TEMP/lr"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lr75-repair-${{ matrix.index }}
+          path: ${{ runner.temp }}/lr/repair-*.json
+          retention-days: 90
+  combine:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48000310713
+          pattern: lr75-group-*
+          path: evidence/base
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lr75-repair-*
+          path: evidence/repair
+      - name: Exact union coverage
+        run: |
+          set -o pipefail
+          python3 problems/ellipse-distance-equilibrium-phase/sims/ellipse_lr90_repair.py --verify evidence | tee lr75-final-cover.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lr75-final-cover
+          path: lr75-final-cover.json
+          retention-days: 90

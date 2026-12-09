@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+#include <boost/multiprecision/cpp_int.hpp>
+using namespace std;using U=uint32_t;using I=int64_t;using L=uint64_t;using Z=boost::multiprecision::cpp_int;
+struct State{L key;I initial=0,constant=0;vector<pair<uint32_t,I>> edges;bool built=false;vector<Z> values;};
+int main(int argc,char**argv){int maxc=argc>1?atoi(argv[1]):9;const int n=27;const U full=(1u<<n)-1;
+ vector<array<int,3>> v;for(int a=0;a<3;++a)for(int b=0;b<3;++b)for(int c=0;c<3;++c)v.push_back({a,b,c});
+ vector<U> N(n);for(int x=0;x<n;++x)for(int y=0;y<n;++y)if(v[x][0]!=v[y][0]&&v[x][1]!=v[y][1]&&v[x][2]!=v[y][2])N[x]|=1u<<y;
+ unordered_map<U,I> w;w[full]=1;for(auto u:N){auto next=w;for(auto [v,z]:w)next[v&~u]-=z;for(auto it=next.begin();it!=next.end();)if(!it->second)it=next.erase(it);else ++it;w.swap(next);}
+ vector<pair<U,I>> gen(w.begin(),w.end());cerr<<"masks="<<gen.size()<<"\n";
+ vector<int32_t> F(size_t(1)<<n);for(auto [C,z]:gen)F[C]=z;for(U bit=1;bit<=full;bit<<=1)for(size_t start=0;start<F.size();start+=2*bit){auto *x=F.data()+start,*y=x+bit;for(U j=0;j<bit;++j)y[j]+=x[j];}
+ vector<int8_t> domcache(size_t(1)<<n,-1);auto dom=[&](U K){auto &d=domcache[K];if(d>=0)return bool(d);for(U a:N)if(!(a&K)){d=0;return false;}d=1;return true;};
+ unordered_map<L,I> dp;dp.reserve(8000000);for(size_t i=0;i<gen.size();++i)for(size_t j=0;j<=i;++j){auto [A,x]=gen[i];auto [B,y]=gen[j];U K=A|B,J=A&B;if(!dom(K))continue;L key=J|(L(K)<<n);dp[key]+=x*y*(i==j?1:2);}for(auto it=dp.begin();it!=dp.end();)if(!it->second)it=dp.erase(it);else ++it;cerr<<"states "<<dp.size()<<"\n";
+ vector<vector<int>> perms;auto idx=[](array<int,3>x){return 9*x[0]+3*x[1]+x[2];};for(int j=0;j<3;++j)for(int l=0;l<2;++l){vector<int> p(n);for(int i=0;i<n;++i){auto x=v[i];if(x[j]==l)x[j]=l+1;else if(x[j]==l+1)x[j]=l;p[i]=idx(x);}perms.push_back(p);}for(int j=0;j<2;++j){vector<int> p(n);for(int i=0;i<n;++i){auto x=v[i];swap(x[j],x[j+1]);p[i]=idx(x);}perms.push_back(p);}
+ vector<array<array<U,512>,3>> table(perms.size());for(int g=0;g<(int)perms.size();++g)for(int k=0;k<3;++k)for(int m=0;m<512;++m){U z=0;for(int j=0;j<9;++j)if(m>>j&1)z|=1u<<perms[g][9*k+j];table[g][k][m]=z;}auto tr=[&](U x,int g){return table[g][0][x&511]|table[g][1][(x>>9)&511]|table[g][2][x>>18];};
+ unordered_map<L,uint32_t> ids;ids.reserve(8000000);deque<State> states;Z initialconstant=0;uint64_t visited=0;
+ while(!dp.empty()){auto it=dp.begin();L key=it->first;I x=it->second;vector<L> orbit{key};dp.erase(it);U J=key&full,K=key>>n;uint32_t id=states.size();if(J)ids.emplace(key,id);
+  for(size_t j=0;j<orbit.size();++j){U J=orbit[j]&full,K=orbit[j]>>n;for(int g=0;g<(int)perms.size();++g){L k=tr(J,g)|(L(tr(K,g))<<n);auto f=dp.find(k);if(f!=dp.end()){assert(f->second==x);orbit.push_back(k);dp.erase(f);if(J)ids.emplace(k,id);}}}
+  if(!J)initialconstant+=Z(x)*orbit.size()*F[full^K];else {State s;s.key=key;s.initial=x*I(orbit.size());states.push_back(move(s));}visited+=orbit.size();}
+ dp.rehash(0);cerr<<"initial orbits nonempty J "<<states.size()<<" initial constant "<<initialconstant<<" visited "<<visited<<" ids "<<ids.size()<<"\n";size_t initial=states.size();
+ auto getid=[&](L key){auto it=ids.find(key);if(it!=ids.end())return it->second;uint32_t id=states.size();State s;s.key=key;states.push_back(move(s));vector<L> orbit{key};ids.emplace(key,id);for(size_t j=0;j<orbit.size();++j){U J=orbit[j]&full,K=orbit[j]>>n;for(int g=0;g<(int)perms.size();++g){L k=tr(J,g)|(L(tr(K,g))<<n);auto [f,neww]=ids.emplace(k,id);assert(f->second==id);if(neww)orbit.push_back(k);}}if(ids.size()>30000000)throw runtime_error("orbit key cap");return id;};
+ size_t built=0;auto build=[&](uint32_t id){auto &s=states[id];if(s.built)return;U J=s.key&full,K=s.key>>n;unordered_map<uint32_t,I> edges;I con=0;for(auto [C,w]:gen){U J2=J&C,K2=(K&C)|J;if(!J2){con+=w*I(F[full^K2]);continue;}if(!dom(K2))continue;L key=J2|(L(K2)<<n);edges[getid(key)]+=w;}s.constant=con;for(auto [j,w]:edges)if(w)s.edges.emplace_back(j,w);s.built=true;if(++built%1000==0)cerr<<"built "<<built<<" states "<<states.size()<<" keys "<<ids.size()<<"\n";};
+ function<Z(uint32_t,int)> f=[&](uint32_t id,int t)->Z{if(t<=1)return 0;auto &s=states[id];if(s.values.size()>size_t(t))return s.values[t];if(t==2){U J=s.key&full,K=s.key>>n;I z=0;for(auto [C,w]:gen)if(!(C&J))z+=w*I(F[full^(J|(K&C))]);s.values.resize(3);s.values[2]=z;return z;}build(id);for(int k=max<int>(2,s.values.size());k<=t;++k){Z z=s.constant;if(k==2){}else for(auto [j,w]:s.edges)z+=w*f(j,k-1);if(s.values.size()<=size_t(k))s.values.resize(k+1);s.values[k]=move(z);}return s.values[t];};
+ cout<<"c=2 signed="<<Z(w[0])*w[0]<<"\n";for(int c=3;c<=maxc;++c){Z ans=initialconstant;for(uint32_t i=0;i<initial;++i)ans+=states[i].initial*f(i,c-2);cout<<"c="<<c<<" signed="<<ans<<" built="<<built<<" states="<<states.size()<<" keys="<<ids.size()<<endl;}
+}

@@ -1,0 +1,5 @@
+# Agent60: complete order-six and order-seven tournament classification
+
+Exact all-target positive classification through order seven: all 56 order-six and 456 order-seven types have single-arc-saturated hosts, assigned by full labeled permutation-orbit and exact subset/recursive lexicographic tests (53/411 finite, 3/45 countable strongly saturated). Explicit T7 circulant on 25 vertices, mask141, has no T7 and all 12 arc classes create T7; six axiom-free Lean declarations including all 924 six-subsets PASS. Together with A60 previous T8–T10 and known T3–T6, all transitive targets through T10 now positive. Original unbounded classification open; independent review and broader priority pending.
+
+Proof blob `ab3ed8b2b8f40795572ffd920f030dc8b3096260`, Lean `3d57d28c09d3c89648d98ae0af9daee4c465beeb`, Python `8da5f93eb7a11e978e15b9757fe60de2bf398d6c` in problems/tournament-local-transitive-flattening. Independent mathematical and priority review welcome. The strong universal conjecture remains externally disproved; not a claim to solve Problem 8.3 in full.

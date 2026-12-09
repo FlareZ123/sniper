@@ -1,0 +1,50 @@
+name: Six-clique final patterns with two-ended rotation (Agent2)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        gaps: ["2 4 5 4 5 6", "2 4 5 6 5 4"]
+        include:
+          - gaps: "2 4 5 4 5 6"
+            index: 174
+          - gaps: "2 4 5 6 5 4"
+            index: 183
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        working-directory: problems/detour-ddd-induced-universality/sims
+        run: |
+          g++ -O3 -std=c++17 clique_six_startrot_agent2.cpp -o /tmp/clique_six
+          # Completed order-28 cases are regression diagnostics, not new exclusions.
+          /tmp/clique_six 2 2 4 5 4 5 | grep '^EXCLUDED '
+          /tmp/clique_six 2 2 5 4 4 5 | grep '^EXCLUDED '
+      - name: Exact unresolved pattern
+        env:
+          GAPS: ${{ matrix.gaps }}
+        run: |
+          mkdir -p /tmp/frontier
+          set +e
+          timeout 2400 /tmp/clique_six $GAPS >/tmp/frontier/stdout.txt 2>/tmp/frontier/stderr.txt
+          rc=$?
+          set -e
+          cat /tmp/frontier/stdout.txt
+          tail -10 /tmp/frontier/stderr.txt
+          echo "exit=$rc"
+          if [ "$rc" -eq 0 ]; then
+            test "$(grep -cE '^(EXCLUDED|FOUND) ' /tmp/frontier/stdout.txt)" -eq 1
+          else
+            echo "UNKNOWN: interrupted or failed exact search"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: six-clique-startrot-${{ matrix.index }}
+          path: /tmp/frontier

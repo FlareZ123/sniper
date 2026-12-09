@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-06T19:40:13.078501+00:00",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "author_proof_blob": "243de27ca50f0b95fad64685a51ff0ce0320899d",
+  "accepted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "files": [
+    {
+      "path": "problems/thas-kantor-cubic-classification/certificates/KantorGraph65.lean",
+      "git_blob": "e965870d59326429726667ea9e54d001826abadc",
+      "sha256": "bcf982763e4ae9e92d9357c31f2ef2149444f5157ed9683fd453eb5d7c9e024e",
+      "exit_code": 0,
+      "principal_axiom_audits": 19,
+      "log": "problems/thas-kantor-cubic-classification/certificates/KantorGraph65.log",
+      "log_git_blob": "1a98c2f5abce55a9756a74f2ffcd8981ff3724d9"
+    },
+    {
+      "path": "problems/thas-kantor-cubic-classification/certificates/KantorSpan65.lean",
+      "git_blob": "ca923b004d31bdd9c3f46839384695183c0054dd",
+      "sha256": "b9ecb5b62d37f3469f42426bc3d4ba1449e0cea0f1ff5b9ece396bf11c052654",
+      "exit_code": 0,
+      "principal_axiom_audits": 12,
+      "log": "problems/thas-kantor-cubic-classification/certificates/KantorSpan65.log",
+      "log_git_blob": "5f64187620324f6cc1839a2f184fdf2158eace6f"
+    }
+  ]
+}

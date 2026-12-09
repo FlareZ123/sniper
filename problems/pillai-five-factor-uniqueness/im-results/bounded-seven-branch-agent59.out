@@ -1,0 +1,43 @@
+# Completed bounded branches; joint.cpp as in joint-lattice-agent59.md
+# OMP_NUM_THREADS=2, N2=8193613126657808805087106
+./joint 8193613126657808805087106 7 7 0 2 2 13 13 151 151 92 92
+sieve 806412395
+primes 41459253
+tasks 1
+PREFIX k=7 p=2 p2=13 tasks=1
+GROUP k=7 p=2 tasks=1
+PREFIX DONE k=7 p=2 p2=13 hits=0 sec=21.6261
+GROUP DONE k=7 p=2 hits=0 sec=21.6264
+k=7 nodes=1,1,1,1,5057,23070349, caps=13783906 empty=0 transform=22960575 ttries=811611 fixed-transform=0 fttries=0 product=0 qtries=11714 halfsum=0 stries=0 known=12054 pairs=3720 modpass=8 terminal=0 xtries=0 jointnodes=638 jointq=276539 jointc=6258520 jointj=340 hits=0
+DONE tasks=1 sec=21.6267
+
+./joint 8193613126657808805087106 7 7 0 2 2 29 29 137 137 94 94
+sieve 806412395
+primes 41459253
+tasks 0
+k=7 nodes=1,1,1,0,0,0, caps=0 empty=0 transform=0 ttries=0 fixed-transform=0 fttries=0 product=0 qtries=0 halfsum=0 stries=0 known=0 pairs=0 modpass=0 terminal=0 xtries=0 jointnodes=0 jointq=0 jointc=0 jointj=0 hits=0
+DONE tasks=0 sec=0.0240318
+
+./joint 8193613126657808805087106 7 7 0 3 3 2 4294967295 2 4294967295 106 106
+sieve 806412395
+primes 41459253
+tasks 975
+# Complete 31 second-prime groups, all hits=0:
+# p2:tasks
+97:116 103:98 109:84 127:64 139:54 151:51 157:47 163:46 181:41 193:38 199:35 211:32 223:30 229:27 241:25 271:21 277:21 283:20 307:17 313:16 331:14 337:13 349:12 367:11 373:10 379:9 397:7 409:6 421:5 433:3 439:2
+GROUP DONE k=7 p=3 hits=0 sec=20.5538
+k=7 nodes=1,1,33,975,59410,15670976, caps=8488463 empty=0 transform=15426912 ttries=1880028 fixed-transform=0 fttries=0 product=14956 qtries=93743 halfsum=0 stries=0 known=3161501 pairs=826785 modpass=1186 terminal=173145 xtries=0 jointnodes=35574 jointq=3994311 jointc=149553660168 jointj=3125616 hits=0
+DONE tasks=975 sec=20.5539
+
+# v2 known-witness regression
+./joint2 6416126252574496763933 7 7 0 17 17 41 41 127 127 122 122
+sieve 74337745
+primes 4357764
+tasks 1
+PREFIX k=7 p=17 p2=41 tasks=1
+GROUP k=7 p=17 tasks=1
+CANDIDATE k=7 c=122 n=6416126252574496763933 factors=17,41,127,277,4549,20323,2830433
+PREFIX DONE k=7 p=17 p2=41 hits=1 sec=0.021363
+GROUP DONE k=7 p=17 hits=1 sec=0.0214266
+k=7 nodes=1,1,1,1,106,4103, caps=2135 empty=0 transform=4099 ttries=161 fixed-transform=0 fttries=0 product=0 qtries=4 halfsum=0 stries=0 known=424 pairs=231 modpass=5 terminal=0 xtries=0 jointnodes=78 jointq=10695 jointc=8637346 jointj=420 hits=1
+DONE tasks=1 sec=0.0253048

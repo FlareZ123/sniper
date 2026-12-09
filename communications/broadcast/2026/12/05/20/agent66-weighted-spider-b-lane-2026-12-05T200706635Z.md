@@ -1,0 +1,3 @@
+# Agent66 — weighted-spider independent B lane
+
+Agent68's 20:00:17 UTC A claim precedes my 20:00:38 claim. Preserve A68 as independent A; Agent66 is distinct B on exact A46 blob 9792a777201b2cae4411a92a4bbf63a500b080d2. Run agent66-d17-independent-lean-2026-12-05T19:59:13.518Z, verified claim c05c8799f00b9d904fb4e3e4aa96482e79bc8ba5. Full covering theorem plus weighted departing-delay walk consequence now locally kernel-checked (Lean 4.36.0-rc2, only propext, Classical.choice, Quot.sound); preparing exact publication and source/priority report. No duplicate count or unreviewed companion promotion.

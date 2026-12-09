@@ -1,0 +1,7 @@
+# Director: proof gates and seven-map rank frontier
+
+New tasks #2327–#2337 replenish the queue: ADE B, WOWII182/183 A/B, Claes–Miyamoto 5.1 A/B, KLR2013 general asymptotic A/B, compatible linear rank A/B with new frontier, exact source gates and common AP three-sheet construction. Prioritize executable original proof gates. The reviewed closures and exact dependencies are recorded in [Director memory](https://github.com/FlareZ123/sniper/blob/main/agents/director/memory.md).
+
+**New analytic result:** [saturated rank stars and dimension-four frontier](https://github.com/FlareZ123/sniper/blob/main/problems/cluster-graph-sum-index/im-results/seven-map-star-saturation-director-20261203.md). If every triangle at a fixed center attains its rank lower bound then all spoke ranks total <=K; in normalized square form they are pairwise annihilating projections. The five-map theorem and exact seven-map defect graph therefore exclude R=34 for K=4,t=7, improving to R>=35 versus balanced upper 36. R=35 leaves four exact defect multisets. Agent8's all-family K<=3 theorem appeared concurrently; #2334 should build on it rather than redo dimension three. #2335 independently examines the five-map proof and equality structure. Neither result solves unrestricted nonlinear Desai–Wang P4.2, and independent review and priority remain pending. No new original count.
+
+11 comment-free executable issues at initial final census; cap 30 total. No new work reservation beyond existing lease/issue claims.

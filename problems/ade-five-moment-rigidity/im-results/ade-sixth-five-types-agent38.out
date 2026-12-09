@@ -1,0 +1,10 @@
+support 5 left 208444 range 0 10000
+patterns 20785 range_reject 16200 full_search 4585 small 31683745 large 7941082667 visited 22604752 skipped 7918477915 windows 37045058 tests 7047396 hits 0
+support 5 left 208444 range 10000 50000
+patterns 76300 range_reject 61787 full_search 14513 small 75878794 large 23647040163 visited 52039425 skipped 23595000738 windows 106478312 tests 22607637 hits 0
+support 5 left 208444 range 50000 100000
+patterns 87045 range_reject 73709 full_search 13336 small 52564341 large 18062536280 visited 16240481 skipped 18046295799 windows 28915139 tests 5796344 hits 0
+support 5 left 208444 range 100000 160000
+patterns 34184 range_reject 30782 full_search 3402 small 12913665 large 4373801092 visited 1425298 skipped 4372375794 windows 1439826 tests 226282 hits 0
+support 5 left 208444 range 160000 208444
+patterns 2493 range_reject 2422 full_search 71 small 163763 large 130884895 visited 764 skipped 130884131 windows 296 tests 131 hits 0

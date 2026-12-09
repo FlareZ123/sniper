@@ -1,0 +1,292 @@
+{
+  "status": "PASS",
+  "counts": {
+    "comb_assignments": 597870,
+    "comb_deletion_comparisons": 10920,
+    "comb_lengths": 6,
+    "patterns": 14,
+    "core_assignments": 12833802,
+    "core_legal_budget_states": 1149876,
+    "profile_entries": 62
+  },
+  "cases": [
+    {
+      "signs": [
+        -1
+      ],
+      "R": 2,
+      "d": 5,
+      "W": 191,
+      "p0": 128,
+      "N0": 48901,
+      "profile": [
+        160,
+        176,
+        191
+      ],
+      "assignments": 243,
+      "legal_budget_states": 106
+    },
+    {
+      "signs": [
+        1
+      ],
+      "R": 2,
+      "d": 5,
+      "W": 193,
+      "p0": 128,
+      "N0": 49413,
+      "profile": [
+        160,
+        176,
+        193
+      ],
+      "assignments": 243,
+      "legal_budget_states": 106
+    },
+    {
+      "signs": [
+        -1,
+        -1
+      ],
+      "R": 3,
+      "d": 9,
+      "W": 645,
+      "p0": 288,
+      "N0": 371529,
+      "profile": [
+        540,
+        576,
+        611,
+        645
+      ],
+      "assignments": 19683,
+      "legal_budget_states": 3808
+    },
+    {
+      "signs": [
+        -1,
+        1
+      ],
+      "R": 3,
+      "d": 9,
+      "W": 647,
+      "p0": 288,
+      "N0": 372681,
+      "profile": [
+        540,
+        576,
+        611,
+        647
+      ],
+      "assignments": 19683,
+      "legal_budget_states": 3808
+    },
+    {
+      "signs": [
+        1,
+        -1
+      ],
+      "R": 3,
+      "d": 9,
+      "W": 649,
+      "p0": 288,
+      "N0": 373833,
+      "profile": [
+        540,
+        576,
+        613,
+        649
+      ],
+      "assignments": 19683,
+      "legal_budget_states": 3808
+    },
+    {
+      "signs": [
+        1,
+        1
+      ],
+      "R": 3,
+      "d": 9,
+      "W": 651,
+      "p0": 288,
+      "N0": 374985,
+      "profile": [
+        540,
+        576,
+        613,
+        651
+      ],
+      "assignments": 19683,
+      "legal_budget_states": 3808
+    },
+    {
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "R": 4,
+      "d": 13,
+      "W": 1530,
+      "p0": 384,
+      "N0": 1175053,
+      "profile": [
+        1280,
+        1344,
+        1407,
+        1469,
+        1530
+      ],
+      "assignments": 1594323,
+      "legal_budget_states": 141804
+    },
+    {
+      "signs": [
+        -1,
+        -1,
+        1
+      ],
+      "R": 4,
+      "d": 13,
+      "W": 1532,
+      "p0": 384,
+      "N0": 1176589,
+      "profile": [
+        1280,
+        1344,
+        1407,
+        1469,
+        1532
+      ],
+      "assignments": 1594323,
+      "legal_budget_states": 141804
+    },
+    {
+      "signs": [
+        -1,
+        1,
+        -1
+      ],
+      "R": 4,
+      "d": 13,
+      "W": 1534,
+      "p0": 384,
+      "N0": 1178125,
+      "profile": [
+        1280,
+        1344,
+        1407,
+        1471,
+        1534
+      ],
+      "assignments": 1594323,
+      "legal_budget_states": 141804
+    },
+    {
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "R": 4,
+      "d": 13,
+      "W": 1536,
+      "p0": 384,
+      "N0": 1179661,
+      "profile": [
+        1280,
+        1344,
+        1407,
+        1471,
+        1536
+      ],
+      "assignments": 1594323,
+      "legal_budget_states": 141804
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "R": 4,
+      "d": 13,
+      "W": 1536,
+      "p0": 384,
+      "N0": 1179661,
+      "profile": [
+        1280,
+        1344,
+        1409,
+        1473,
+        1536
+      ],
+      "assignments": 1594323,
+      "legal_budget_states": 141804
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        1
+      ],
+      "R": 4,
+      "d": 13,
+      "W": 1538,
+      "p0": 384,
+      "N0": 1181197,
+      "profile": [
+        1280,
+        1344,
+        1409,
+        1473,
+        1538
+      ],
+      "assignments": 1594323,
+      "legal_budget_states": 141804
+    },
+    {
+      "signs": [
+        1,
+        1,
+        -1
+      ],
+      "R": 4,
+      "d": 13,
+      "W": 1540,
+      "p0": 384,
+      "N0": 1182733,
+      "profile": [
+        1280,
+        1344,
+        1409,
+        1475,
+        1540
+      ],
+      "assignments": 1594323,
+      "legal_budget_states": 141804
+    },
+    {
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "R": 4,
+      "d": 13,
+      "W": 1542,
+      "p0": 384,
+      "N0": 1184269,
+      "profile": [
+        1280,
+        1344,
+        1409,
+        1475,
+        1542
+      ],
+      "assignments": 1594323,
+      "legal_budget_states": 141804
+    }
+  ]
+}

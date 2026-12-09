@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-12-04T05:50:59.388597+00:00",
+  "source_file": "BinaryPathAreas.lean",
+  "source_sha256": "8c2b03c03efff2296a57b2ab09cf04219caf488291a6c98bfaabe811e44c4fdd",
+  "source_git_blob_sha1": "ea7b6d279241642d17ca88cd4ecbf4a11d6a9ab8",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "command": [
+    "/workspace/scratch/20248f93a60d/toolchains/lean-4.36.0-rc2-linux/bin/lean",
+    "--trust=0",
+    "-o",
+    "/workspace/scratch/20248f93a60d/research/BinaryPathAreas.olean",
+    "/workspace/scratch/20248f93a60d/research/BinaryPathAreas.lean"
+  ],
+  "trust_level": 0,
+  "imports": [
+    "Std"
+  ],
+  "exit_code": 0,
+  "named_axiom_audit_output": [
+    "'BinaryPathAreas.finalHeight_eq' depends on axioms: [propext, Quot.sound]",
+    "'BinaryPathAreas.heights_sum' depends on axioms: [propext, Quot.sound]",
+    "'BinaryPathAreas.triangular_eq' depends on axioms: [propext, Quot.sound]",
+    "'BinaryPathAreas.upper_endpoint_eq' depends on axioms: [propext, Quot.sound]",
+    "'BinaryPathAreas.realize_excess' depends on axioms: [propext, Quot.sound]",
+    "'BinaryPathAreas.area_bounds' depends on axioms: [propext, Quot.sound]",
+    "'BinaryPathAreas.exists_path_iff' depends on axioms: [propext, Quot.sound]",
+    "'BinaryPathAreas.exists_shifted_path_iff' depends on axioms: [propext, Quot.sound]",
+    "'BinaryPathAreas.exists_fixed_endpoints_iff' depends on axioms: [propext, Quot.sound]"
+  ],
+  "scope": "Exact attainable integer areas of binary paths; exact successive-height sums and endpoints; minimum and maximum closed formulas; fixed nonnegative initial and final heights. No formalization of real rounding, infinite discrepancy, Abel convergence, or asymptotics."
+}

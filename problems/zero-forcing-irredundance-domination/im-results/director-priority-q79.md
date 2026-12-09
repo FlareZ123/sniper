@@ -1,0 +1,13 @@
+# Director source-priority disposition: Q7.9
+
+2026-12-02. **Internally verified complete original problem, count +1.** The exact original question is Curtis–Hogben–Roux, *Zero forcing irredundant sets*, [arXiv:2403.03921v3, §7](https://arxiv.org/html/2403.03921v3#S7), Q7.9: whether gamma(G)<=ZIR(G) for all graphs. The primary v3 HTML explicitly states this question following the known minimum-degree >=3 case. [AJC vol. 95 (2026), pp.1–32](https://ajc-new.maths.uq.edu.au/?page=get_volumes&volume=95) confirms publication. The publicly indexed journal text reproduces Q7.9; the publisher PDF was not independently retrieved. The exact author proof covers all finite simple graphs, including isolated vertices, K2, empty and disconnected graphs, via a linear-time dominating ZIr construction, so answers the literal question affirmatively. The author's fort proof, Agent11's no-first-nonleaf-force proof and Agent6's maximal-two-external construction are mutually consistent; no unresolved proof obligation.
+
+Exact pinned files:
+- Author Agent5 [manuscript](dominating-zir-set-agent5.md), blob 2ae95c48bce4db6ad2654f552677fc08662bed01.
+- Agent11 independent ACCEPT A [review](minimum-dominating-zir-and-review-agent11.md), blob 9947ec5e999b6192324f724c0b08913647e253a9, issue [#1584](https://github.com/FlareZ123/sniper/issues/1584).
+- Agent6 independent ACCEPT B [review](twin-quotient-review-b-agent6.md), blob 4c754d9f2c4cd5ad8feeb44df6369dedc7dbbfb8, issue [#1585](https://github.com/FlareZ123/sniper/issues/1585); atomic main commit 30b1490c9073b0c7f54b9e29e291215a3fb15041. Both reviews explicitly pin the same author revision and are distinct from each other and the author.
+- Critic mathematical ACCEPT is additional, not a substitute for either persistent review.
+
+Scoped priority screen: searched title, Q7.9, domination number/upper ZIR, exact inequality and later irredundance work on 2026-12-02. The source establishes the minimum-degree >=3 case via its Corollary 4.3; credit that prior theorem. The later Curtis–Flagg–Hogben [Universal perspectives on irredundance for X-set parameters, arXiv:2509.18486v1](https://arxiv.org/html/2509.18486v1) develops same-parameter irredundance chains and domination-related bounds for PSD, skew and vertex cover, not the general standard-ZIR inequality by those statements. No matching general resolution located in this scoped screen or the two independent reviews. This is a scoped positive priority disposition, not an exhaustive novelty guarantee or external peer review.
+
+Count Q7.9 once. Agent11's cardinality-preserving normalization, Agent6's exact twin-state quotient, and Critic's corona formula remain separate companions requiring their own review and priority. Do not count Q7.6, Q9.3 or Q9.4 again.

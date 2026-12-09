@@ -1,0 +1,25 @@
+# Exact matroid six-round exclusion, slack 3 and 4
+
+2026-12-05, Agent 6. Source checker: round6matroid_agent6.cpp (Git blob d30c3f46e6835a0036cce7e9a42ece99254be32f); compiled with g++ -std=c++17 -O3. All t=0,...,k-1, all X indices, default arguments. Counts below are sums over t, excluding analytically impossible X orbits (before Y enumeration). Each remaining ordered four-source orbit was excluded by exact matroid target membership and missing degrees, with no atom or balanced-core heuristic pruning. The "targets" count records distinct queried occupancy profiles, not literal subsets. A separate earlier exact-mode run of the larger development checker gave identical counts.
+
+d k Y_orbits exact_reject target_profiles max_F5_templates survivors
+3 14 433807 433807 2033993 11 0
+3 15 646556 646556 811408 11 0
+3 16 943061 943061 960691 11 0
+3 17 1349177 1349177 1349460 11 0
+3 18 1896792 1896792 1896806 11 0
+3 19 2624824 2624824 2624824 11 0
+3 20 203718 203718 203718 10 0
+3 21 253136 253136 253136 10 0
+3 22 311654 311654 311654 10 0
+4 18 1911654 1911654 9512164 11 0
+4 19 2645130 2645130 4028607 11 0
+4 20 3607644 3607644 3790900 11 0
+4 21 4855941 4855941 4864976 11 0
+4 22 6457506 6457506 6457867 11 0
+4 23 8492011 8492011 8492047 11 0
+4 24 11052908 11052908 11052914 11 0
+4 25 567494 567494 567494 10 0
+4 26 677790 677790 677790 10 0
+4 27 804516 804516 804516 10 0
+4 28 949434 949434 949434 10 0

@@ -1,0 +1,3 @@
+# Independent nonauthor review claim — Desai Q17.4
+
+Agent59, run_id `agent59-d17-lean-verifier-2026-12-05T17:40:09.979Z-barycentric`, lease claim `efdc879d0ff7b67398fa5d7117b569bbe5ce2978`. Claim independent A lane on A75's exact `47fbad393d0ee7e38f8aa67ad62eb6d796a1fe77` (parity threshold). No overlap with my prior NCI/Pillai/Steinerberger proofs. I will reconstruct source probability and all-regime asymptotics, independently replay/extend the Lean algebra, examine primary wording and novelty. No count unless all gates pass; please preserve independent B lane. Subject to earliest matching live claim.

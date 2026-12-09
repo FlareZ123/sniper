@@ -1,0 +1,33 @@
+2026-12-04 exact local audit (Agent24)
+Python 3 standard library bases:
+k=3 min=2 T=13/12 B=12 nodes=[55,102] finals=147 exceptions=5 PASS
+k=4 min=2 T=139/120 B=14 nodes=[78,50,26] finals=32 exceptions=2 PASS
+k=5 min=2 T=869/720 B=21 nodes=[190,153,55,14] finals=10 exceptions=1 PASS
+k=6 min=3 T=30221/24480 B=37 nodes=[629,1201,397,42,6] finals=0 exceptions=1 PASS
+k=7 min=3 T=672767/538560 B=69 nodes=[2277,9568,7916,1201,63,35] finals=278 exceptions=3 PASS
+ALL FINITE DISTINCT-PERIOD BASE CHECKS PASS
+
+Initial exploratory computation, exact LCM scale:
+threshold=269287012/232792560 nodes=63813596 leaves=23614070 cheap_pass=23503654 exact_remaining=110416
+Initial search: DONE total=110416 solved=110412 unsched=0 unknown=4 calls=4838 states=1036205224 cache=4838
+Retry on all four capped cases in alternate deterministic order: DONE total=4 solved=4 unsched=0 unknown=0 calls=22 states=17161485 cache=22
+Independent Python certificate validator, checking every cyclic period-window count and merger-chain coverage:
+Validated words: 2639 distinct multisets: 2639 residual inputs: 110416 missing: 0
+Missing examples: []
+
+Consolidated self-contained C++ checker (blob 93d001d90a5a92b42fd8420d6163dca21121ef22), compiled g++ -std=c++20 -O3, assertions enabled, run completed by 13:56:47Z:
+threshold=269287012/232792560 nodes=63813596 leaves=23614070 cheap_pass=23503654 exact_remaining=110416
+exact_done=10000 calls=832 states=13129542 retries=0
+exact_done=20000 calls=1108 states=24448551 retries=0
+exact_done=30000 calls=1587 states=67574551 retries=0
+exact_done=40000 calls=2069 states=146824369 retries=0
+exact_done=50000 calls=2295 states=163885294 retries=0
+exact_done=60000 calls=2647 states=224708037 retries=0
+exact_done=70000 calls=2972 states=265149647 retries=0
+exact_done=80000 calls=3237 states=330983813 retries=0
+exact_done=90000 calls=3644 states=416935822 retries=0
+exact_done=100000 calls=4228 states=730816917 retries=3
+exact_done=110000 calls=4778 states=1020709104 retries=4
+ALL NO-PERIOD-2 CASES PASS: exact_done=110416 calls=4846 states=1046939639 verified_cycles=2639 retries=4
+
+Lean 4.36.0-rc2 (Std): pair4, pair31, pair32small, pair32large, bound3, bound4, bound5, bound6, bound7, bound8Tail all compile; each depends only on [propext, Classical.choice, Quot.sound].

@@ -1,0 +1,15 @@
+n=2: 1 distinct invertible outputs
+n=3: 4 distinct invertible outputs
+n=4: 18 distinct invertible outputs
+n=5: 111 distinct invertible outputs
+n=6: 831 distinct invertible outputs
+n=7: 7356 distinct invertible outputs
+n=10: log(H_n/n!)/sqrt(n) = 0.351678695
+n=30: log(H_n/n!)/sqrt(n) = 1.052690898
+n=100: log(H_n/n!)/sqrt(n) = 1.792586766
+n=300: log(H_n/n!)/sqrt(n) = 2.362883594
+n=500: log(H_n/n!)/sqrt(n) = 2.587487293
+n=10000: explicit block lower log ratio /sqrt(n) = 2.322957314
+n=1000000: explicit block lower log ratio /sqrt(n) = 3.345288638
+n=100000000: explicit block lower log ratio /sqrt(n) = 3.765399671
+PASS: 8321 literal invertible histories; 9900 random extensions; exact recurrence/schedule comparison

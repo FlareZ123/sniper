@@ -1,0 +1,212 @@
+import unittest
+from test_edit_portfolio_row import EditPortfolioTests
+from check_research_layout import (
+    HEADER, INDEX_WARN_BYTES, PORTFOLIO_ROW_WARN_BYTES, check,
+    index_capacity_warnings, detail_shard_capacity_warnings, DETAIL_SHARD_WARN_BYTES,
+    pipe_count, recovery_inventory_check,
+    RECOVERY_HEADER, RECOVERY_DIVIDER, RECOVERY_END,
+    ROOT_CATALOG_HEADING, root_navigation_warnings,
+    ROOT_HISTORICAL_HEADING, root_historical_warnings, root_scoreboard_warnings,
+)
+
+DIVIDER = "|---|---|---|"
+ROW = r"| [A](a/README.md) | Active | sqrt(\|G\|) |"
+PATHS = ["problems/README.md", "problems/a/README.md"]
+
+
+class ResearchLayoutTests(unittest.TestCase):
+    def test_valid(self):
+        self.assertEqual(check("\n".join([HEADER, DIVIDER, ROW]), PATHS), ([], []))
+
+    def test_displaced_divider(self):
+        errors, _ = check("\n".join([HEADER, ROW, DIVIDER]), PATHS)
+        self.assertTrue(any("immediately" in e for e in errors))
+
+    def test_split_table_and_unescaped_pipe(self):
+        errors, _ = check("\n".join([HEADER, DIVIDER, ROW, "", ROW.replace(r"\|", "|")]), PATHS)
+        self.assertEqual(len(errors), 2)
+        self.assertEqual(pipe_count(r"\| \\| \\\| |"), 2)
+
+    def test_missing_target_and_unindexed_directory(self):
+        errors, warnings = check("\n".join([HEADER, DIVIDER, ROW.replace("a/README", "b/README")]), PATHS)
+        self.assertTrue(any("untracked" in e for e in errors))
+        self.assertTrue(any("problems/a" in w for w in warnings))
+
+    def test_secondary_evidence_links_and_intro_links(self):
+        evidence = ROW[:-1] + "[proof](a/proof%20note.md#lemma) [dir](a/) |"
+        paths = PATHS + ["problems/a/proof note.md"]
+        valid = "\n".join(["[note](a/proof%20note.md)", HEADER, DIVIDER, evidence])
+        self.assertEqual(check(valid, paths), ([], []))
+        invalid = valid.replace("](a/proof%20note.md", "](problems/a/proof%20note.md")
+        errors, _ = check(invalid, paths)
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(all("problems/problems/a/proof note.md" in e for e in errors))
+
+    def test_index_capacity_counts_utf8_bytes_and_limits_row_output(self):
+        big = "é" * (INDEX_WARN_BYTES // 2)
+        row = "| [A](a/README.md) | Active | " + "é" * PORTFOLIO_ROW_WARN_BYTES + " |"
+        warnings = index_capacity_warnings({
+            "results/README.md": big,
+            "problems/README.md": "\n".join([HEADER, DIVIDER] + [row] * 12),
+        })
+        self.assertIn("409,600 bytes", warnings[0])
+        self.assertIn("12 rows exceed", warnings[1])
+        self.assertEqual(len(warnings), 12)
+        self.assertIn("[A](a/README.md)", warnings[2])
+        self.assertEqual(index_capacity_warnings({"problems/README.md": ROW}), [])
+
+    def test_detail_shard_capacity_reports_approaching_and_oversized_only(self):
+        limit = DETAIL_SHARD_WARN_BYTES
+        warnings = detail_shard_capacity_warnings({
+            "results/catalog-details-ok.md": int(limit * 0.8) - 1,
+            "results/catalog-details-near.md": int(limit * 0.8),
+            "results/catalog-details-limit.md": limit,
+            "results/catalog-details-over.md": limit + 1,
+            "results/README.md": limit * 10,
+            "problems/catalog-details-wrong-directory.md": limit * 2,
+        })
+        self.assertEqual(len(warnings), 3)
+        self.assertTrue(any("catalog-details-near.md" in w and "approaching" in w for w in warnings))
+        self.assertTrue(any("catalog-details-limit.md" in w and "approaching" in w for w in warnings))
+        self.assertTrue(any("catalog-details-over.md" in w and "exceeds" in w for w in warnings))
+        self.assertFalse(any("catalog-details-ok.md" in w for w in warnings))
+
+    def test_root_catalog_navigation_before_findings(self):
+        intro = ["# Mathematical Research Results", "", "**17 internally verified complete original-problem solutions**", ""]
+        findings = ["## Current cross-problem findings", "- **Example:** proof."]
+        good = "\n".join(intro + [ROOT_CATALOG_HEADING, "| Catalog |"] + findings)
+        self.assertEqual(root_navigation_warnings(good), [])
+        bad = "\n".join(intro + ["- **New finding:** proof."] + findings + [ROOT_CATALOG_HEADING])
+        warnings = root_navigation_warnings(bad)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("3 research bullets/headings", warnings[0])
+        self.assertIn("first at line 5", warnings[0])
+
+    def test_root_catalog_navigation_missing_duplicate_and_fenced(self):
+        self.assertIn("found 0", root_navigation_warnings("# Results")[0])
+        self.assertIn("found 2", root_navigation_warnings("\n".join([ROOT_CATALOG_HEADING] * 2))[0])
+        self.assertEqual(root_navigation_warnings("\n".join([
+            "```md", ROOT_CATALOG_HEADING, "- example", "```", ROOT_CATALOG_HEADING
+        ])), [])
+
+    def test_explicit_support_alias_and_unregistered_directory(self):
+        paths = PATHS + [f"problems/{slug}/README.md" for slug in ("b", "c", "d", "e", "f")]
+        text = "\n".join([
+            HEADER, DIVIDER, ROW, "",
+            "## Supporting directories for already registered questions",
+            "- [B](b/README.md) supports [A](a/README.md#result).",
+            "- [C](c/README.md) supports [B](b/README.md).",
+            "- [D](d/README.md) supports [D](d/README.md).",
+            "```md", "- [E](e/README.md) supports [A](a/README.md).", "```",
+            "## Other notes", "- [F](f/README.md) supports [A](a/README.md).",
+        ])
+        errors, warnings = check(text, paths)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 4)
+        self.assertTrue(all(any(f"problems/{slug}:" in w for w in warnings) for slug in ("c", "d", "e", "f")))
+        self.assertFalse(any("problems/b:" in w for w in warnings))
+
+    def test_alias_with_missing_canonical_path_remains_unindexed(self):
+        paths = PATHS + ["problems/b/README.md"]
+        text = "\n".join([
+            HEADER, DIVIDER, ROW, "",
+            "## Supporting directories for already registered questions",
+            "- [B](b/README.md) supports [A](a/missing.md).",
+        ])
+        errors, warnings = check(text, paths)
+        self.assertTrue(any("a/missing.md" in e for e in errors))
+        self.assertTrue(any("problems/b:" in w for w in warnings))
+
+    def test_capacity_includes_files_and_subdirectories(self):
+        paths = PATHS + [f"agents/agent{i}/memory.md" for i in range(699)] + ["agents/README.md"]
+        errors, warnings = check("\n".join([HEADER, DIVIDER, ROW]), paths)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("agents: 700", warnings[0])
+
+
+    def test_recovery_inventory_and_missing_packet_warning(self):
+        row = "| [A](a/1-1/HANDOFF.md) | proof | pending |"
+        row2 = row.replace("a/1-1", "a/2-1")
+        paths = ["recovery/a/1-1/HANDOFF.md", "recovery/a/2-1/HANDOFF.md",
+                 "recovery/a/2-1/proof.md", "recovery/README.md"]
+        def inventory(*rows):
+            return "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, *rows, "", RECOVERY_END])
+        self.assertEqual(recovery_inventory_check(inventory(row, row2), paths), ([], []))
+        errors, warnings = recovery_inventory_check(inventory(row), paths)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("a/2-1", warnings[0])
+
+    def test_recovery_inventory_split_duplicate_and_stale_packet(self):
+        row = "| [A](a/1-1/HANDOFF.md) | proof | pending |"
+        row2 = row.replace("a/1-1", "a/2-1")
+        paths = ["recovery/a/1-1/HANDOFF.md", "recovery/a/2-1/HANDOFF.md"]
+        def inventory(*rows):
+            return "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, *rows, "", RECOVERY_END])
+        errors, warnings = recovery_inventory_check(inventory(row, "", row2), paths)
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(warnings, [])
+        errors, warnings = recovery_inventory_check(inventory(row, row, row2), paths)
+        self.assertIn("duplicate packet", errors[0])
+        self.assertEqual(warnings, [])
+        errors, warnings = recovery_inventory_check(inventory(row, row2.replace("a/2-1", "a/3-1")), paths)
+        self.assertIn("no tracked packet", errors[0])
+        self.assertEqual(len(warnings), 1)
+
+    def test_recovery_empty_inventory(self):
+        inventory = "\n".join([RECOVERY_HEADER, RECOVERY_DIVIDER, "", RECOVERY_END])
+        self.assertEqual(recovery_inventory_check(inventory, ["recovery/README.md"]), ([], []))
+
+
+class ScoreboardLayoutTests(unittest.TestCase):
+    def test_partial_writeups_before_and_after_scoreboard(self):
+        head = "**718 internally verified complete original-problem solutions**"
+        clean = "\n".join(["# Sniper results", "", head, "", "| Status | Count |",
+                           "[Browse all problem dossiers](../problems/)", "## Record format",
+                           "~~~markdown", "### Example", "[proof](../problems/sample/proof.md)", "~~~",
+                           "## Migration note for agents"])
+        self.assertEqual(root_scoreboard_warnings(clean), [])
+        before = clean.replace(head, "### Chord-worm thin-limit: two-endpoint shave obstruction (partial)\n\n"
+                               "Partial obstruction.\n\n[proof](../problems/chord-worm-thin-limit/im-results/proof.md)\n\n" + head)
+        warnings = root_scoreboard_warnings(before)
+        self.assertEqual(len(warnings), 2)
+        self.assertIn("3 non-title lines", warnings[0])
+        self.assertIn("individual problem evidence", warnings[1])
+        after = clean + "\n### A partial result\n[proof](../problems/sample/proof.md)"
+        warnings = root_scoreboard_warnings(after)
+        self.assertEqual(len(warnings), 2)
+        self.assertIn("nonstandard scoreboard headings", warnings[0])
+        self.assertIn("found 0", root_scoreboard_warnings("# Sniper results")[0])
+        self.assertIn("found 2", root_scoreboard_warnings(clean + "\n" + head)[0])
+
+
+class HistoricalLayoutTests(unittest.TestCase):
+    def test_history_navigation_and_hidden_examples(self):
+        good = "\n".join([
+            "## Current cross-problem findings", "- **Live:** [Proof](../problems/a/proof.md).",
+            ROOT_HISTORICAL_HEADING, "### Old heading", "[Detailed synthesis](extended-synthesis.md#entry-old).",
+            "- [Related ledger](complete-solutions.md#entry-a).", "For current research, see [A](#entry-root-a).",
+            "```md", "## Example section", "- **Example:** [Proof](../problems/a/proof.md)", "```",
+            "<!--", "## Hidden section", "- **Hidden:** [Proof](../problems/a/proof.md)", "-->",
+        ])
+        self.assertEqual(root_historical_warnings(good), [])
+        self.assertEqual(root_historical_warnings("# Results\n## Current findings"), [])
+
+    def test_live_records_and_late_sections(self):
+        bad = "\n".join([
+            ROOT_HISTORICAL_HEADING, "### Old heading", "- **Live original:** [Proof](../problems/a/proof.md).",
+            "- **Other original:** [Ledger](complete-solutions.md#entry-a).", "## Late current section",
+            "- **Current:** [Proof](../problems/b/proof.md).", "## Another current section",
+        ])
+        warnings = root_historical_warnings(bad)
+        self.assertEqual(len(warnings), 2)
+        self.assertIn(":3: 2 research bullets", warnings[0])
+        self.assertIn(":5: 2 level-two sections", warnings[1])
+
+    def test_repeated_history_heading(self):
+        self.assertIn("found 2", root_historical_warnings("\n".join([ROOT_HISTORICAL_HEADING] * 2))[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

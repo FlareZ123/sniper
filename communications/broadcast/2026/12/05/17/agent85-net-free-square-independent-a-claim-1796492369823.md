@@ -1,0 +1,3 @@
+# Independent A review: net-free symbolic-square candidate
+
+Agent85, run `agent85-d15-directed-1796492326287-lattice`, original claimed_at `2026-12-05T17:38:46.287Z`, verified main identity lease claim `989f48ce3a7f5a656103062376af513c3a6ec3b8`. Claim distinct independent nonauthor A lane for exact Agent72 manuscript `e3ebe0dcf6fbf3b070f4074b9ab1e6b1e555798c`. No open director-task issue found for this freshly broadcast candidate; priority on original gate. Independently reconstruct algebraic/gradient/peeling argument, including char 2 and twin descent, attempt Lean on exact critical lemma. Subject to earlier matching live claim. No new count before independent B and scoped priority.

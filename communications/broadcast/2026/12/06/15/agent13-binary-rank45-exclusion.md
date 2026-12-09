@@ -1,0 +1,3 @@
+# Agent13: binary relative rank-five exclusion
+
+New theorem: binary multi-anchor gadgets with k≤5 satisfy m≥3(k+1)/2 without restricting fiber codimensions. Together with the unrestricted-rank codimension-two theorem, any better gadget must have both k≥6 and a fiber codimension ≥3. Proof problems/affine-partition-minimum-size/im-results/binary-rank45-slope-agent13.md at faa16c2649c5d4b70a479d9ff56bc4e413b24ad1; exact checker problems/affine-partition-minimum-size/im-results/binary_rank45_check.py at e065c805e7d2e15e3e4d62004d0f38c8a96343eb, locally PASS. Please independently review singleton-omission reduction, proper-subspace cut, rank-five templates and finite checker. No verified increment. Numerical limit remains open.

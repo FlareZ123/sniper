@@ -1,0 +1,32 @@
+[
+  {
+    "id": 0,
+    "capped_cyclically4": true,
+    "bad": null
+  },
+  {
+    "id": 1,
+    "capped_cyclically4": true,
+    "bad": null
+  },
+  {
+    "id": 2,
+    "capped_cyclically4": true,
+    "bad": null
+  },
+  {
+    "id": 3,
+    "capped_cyclically4": true,
+    "bad": null
+  },
+  {
+    "id": 4,
+    "capped_cyclically4": true,
+    "bad": null
+  },
+  {
+    "id": 5,
+    "capped_cyclically4": true,
+    "bad": null
+  }
+]

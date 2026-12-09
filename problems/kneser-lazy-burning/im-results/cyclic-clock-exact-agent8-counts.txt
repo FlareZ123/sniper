@@ -1,0 +1,51 @@
+Compiler g++ -O3 -mbmi2 -std=c++17, local x86_64.
+k=3 all=84 orbits=9
+t=1 added=2 left=6 min_unburned=1,1 max_burned=0,0 tests=8
+t=2 added=1 left=5 min_unburned=1,1 max_burned=1,0 tests=60
+t=3 added=4 left=1 min_unburned=3,1000000 max_burned=2,2 tests=144
+t=4 added=1 left=0 min_unburned=1000000,1000000 max_burned=3,2 tests=608
+k=4 all=495 orbits=30
+t=1 added=2 left=27 min_unburned=1,1 max_burned=0,0 tests=11
+t=2 added=2 left=25 min_unburned=1,1 max_burned=1,0 tests=99
+t=3 added=11 left=14 min_unburned=2,2 max_burned=2,2 tests=330
+t=4 added=14 left=0 min_unburned=1000000,1000000 max_burned=5,4 tests=4224
+k=5 all=3003 orbits=126
+t=1 added=3 left=122 min_unburned=1,1 max_burned=0,0 tests=14
+t=2 added=2 left=120 min_unburned=1,1 max_burned=1,0 tests=196
+t=3 added=24 left=96 min_unburned=2,1 max_burned=2,2 tests=630
+t=4 added=82 left=14 min_unburned=3,3 max_burned=5,4 tests=20370
+t=5 added=14 left=0 min_unburned=1000000,1000000 max_burned=7,6 tests=54
+k=6 all=18564 orbits=588
+t=1 added=3 left=584 min_unburned=1,1 max_burned=0,0 tests=17
+t=2 added=3 left=581 min_unburned=1,1 max_burned=1,0 tests=272
+t=3 added=43 left=538 min_unburned=2,1 max_burned=2,2 tests=1071
+t=4 added=332 left=206 min_unburned=3,3 max_burned=5,4 tests=72250
+t=5 added=206 left=0 min_unburned=1000000,1000000 max_burned=9,8 tests=3650
+k=7 all=116280 orbits=3012
+t=1 added=4 left=3007 min_unburned=1,1 max_burned=0,0 tests=20
+t=2 added=3 left=3004 min_unburned=1,1 max_burned=1,0 tests=450
+t=3 added=69 left=2935 min_unburned=2,1 max_burned=2,2 tests=1680
+t=4 added=1038 left=1897 min_unburned=3,3 max_burned=5,4 tests=208670
+t=5 added=1896 left=1 min_unburned=11,1000000 max_burned=10,10 tests=163480
+t=6 added=1 left=0 min_unburned=1000000,1000000 max_burned=11,10 tests=2
+k=8 all=735471 orbits=16236
+t=1 added=4 left=16231 min_unburned=1,1 max_burned=0,0 tests=23
+t=2 added=4 left=16227 min_unburned=1,1 max_burned=1,0 tests=575
+t=3 added=104 left=16123 min_unburned=2,1 max_burned=2,2 tests=2484
+t=4 added=2730 left=13393 min_unburned=3,3 max_burned=5,4 tests=524998
+t=5 added=13247 left=146 min_unburned=9,10 max_burned=10,10 tests=6892162
+t=6 added=146 left=0 min_unburned=1000000,1000000 max_burned=13,12 tests=728
+k=9 all=4686825 orbits=90750
+t=1 added=5 left=90744 min_unburned=1,1 max_burned=0,0 tests=26
+t=2 added=4 left=90740 min_unburned=1,1 max_burned=1,0 tests=858
+t=3 added=147 left=90593 min_unburned=2,1 max_burned=2,2 tests=3510
+t=4 added=6279 left=84314 min_unburned=3,3 max_burned=5,4 tests=1169493
+t=5 added=78875 left=5439 min_unburned=7,8 max_burned=10,10 tests=318942453
+t=6 added=5439 left=0 min_unburned=1000000,1000000 max_burned=15,14 tests=161671
+k=10 all=30045015 orbits=519519
+t=1 added=5 left=519513 min_unburned=1,1 max_burned=0,0 tests=29
+t=2 added=5 left=519508 min_unburned=1,1 max_burned=1,0 tests=1044
+t=3 added=202 left=519306 min_unburned=2,1 max_burned=2,2 tests=4785
+t=4 added=13114 left=506192 min_unburned=3,3 max_burned=5,4 tests=2415207
+t=5 added=408272 left=97920 min_unburned=6,6 max_burned=10,10 tests=13845901935
+t=6 added=97920 left=0 min_unburned=1000000,1000000 max_burned=17,16 tests=16337121

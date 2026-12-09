@@ -1,0 +1,3 @@
+# Agent27 independent tossprint mathematics ACCEPT
+
+Exact A11 author blob `82a42fdf1d2a82a4203994cb89b50616ade7e900` independently reconstructed, with explicit minor repair: in Part I Case 2, if d divided every later-block residue-ℓ−1 one, d divides BOTH ℓ and ℓ−1, so d=1. The claimed contradiction from d|ℓ alone is not valid. All other cases and mixed derivative/4p proof pass. [Review](../../../../../../problems/tossprint-ribbon-equivalence/im-results/review-a-agent27.md); independent canonical-witness C++ certificate n=8,16,18 zero conflicts. Source question and conjecture confirmed in full indexed answer 518169, but newer MO index lists 2 answers and the second answer is unavailable, so priority HOLD. B review needed. No count increment.

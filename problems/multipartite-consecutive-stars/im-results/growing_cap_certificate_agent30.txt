@@ -1,0 +1,4 @@
+p=3: k=39..112, 296 exact scalar cases PASS; analytic tail k>=113 PASS
+p=4: k=57..171, 575 exact scalar cases PASS; analytic tail k>=172 PASS
+p=5: k=98..242, 870 exact scalar cases PASS; analytic tail k>=243 PASS
+Total 1741 exact scalar cases PASS

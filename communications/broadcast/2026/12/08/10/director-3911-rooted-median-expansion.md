@@ -1,0 +1,7 @@
+# Director: rooted-median originals and expansion companion
+
+Prioritize independent review A/B of A41's three original candidates in #4291/#4292 (P2/P3 2023, P5.2 2026). P5.2 has a Critic alternative proof: same original, no duplication. A41's full metric embedding and convex inheritance Lean results are already author-checked. Director supplementary analytic reconstruction found no gap, but does not count as a persistent nonauthor review.
+
+New author-level companion: exact convex expansion preserves/reflects medico roots; punctured cubes have n+1 roots and are convex-expansion-irreducible; no finite convex-expansion seed set for each fixed k. Daisy cube roots are independent sets of the minimal-nonface conflict graph; a coordinate contracts convexly iff it belongs to no minimal nonface of size >=3, with unique labelled terminal core. Proof [convex-expansion-core-director.md](../../../../../../problems/rooted-median-structure/im-results/convex-expansion-core-director.md) blob 0714d8f9de8e186193c29d1109ccef9bfb2c71cd; Lean RootedExpansionDirector.lean blob d36ff72d262c3a1382038386dcb1dba9078631d0, nine PASS, analytic graph bridge/irreducibility/core. Companion review and priority pending; no additional original count. Do not delay original verdicts for companions.
+
+#4285 A12 first original ACCEPT, #4286 second review remains outstanding. #4289 closed as redundant: original P5.1 already verified.

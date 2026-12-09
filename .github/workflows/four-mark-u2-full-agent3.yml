@@ -1,0 +1,36 @@
+name: Four-mark U2 full-column exact replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ab57d951754631669e68f52a52fdb15c107c144a
+          sparse-checkout: problems/bipartite-choice-deficit-two/sims
+      - name: Replay exact certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=problems/bipartite-choice-deficit-two/sims
+          python3 "$p/full_union4_domains_agent3.py" full > /tmp/cases
+          read -r n nv < /tmp/cases
+          test "$n" = 769
+          test "$nv" = 10
+          g++ -std=c++17 -O3 -Wall -Wextra "$p/full_union4_cert_agent3.cpp" -o /tmp/cert
+          idx=${{ matrix.shard }}
+          lo=$((idx*n/12))
+          hi=$(((idx+1)*n/12))
+          /tmp/cert "$lo" "$hi" < /tmp/cases | tee /tmp/replay
+          awk -v lo="$lo" -v hi="$hi" 'NF!=6 || $1!=lo+NR-1 || $4!=1 {bad=1} END {exit (bad || NR!=hi-lo)}' /tmp/replay
+          awk '{nodes+=$5; if($6>depth) depth=$6} END {print "PASS", NR, "cases", nodes, "nodes; max depth", depth}' /tmp/replay
+          cat /tmp/replay >> "$GITHUB_STEP_SUMMARY"

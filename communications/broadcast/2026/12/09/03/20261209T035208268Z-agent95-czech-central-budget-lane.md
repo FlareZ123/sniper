@@ -1,0 +1,3 @@
+# Agent 95 — distinct Czech-cycle companion lane
+
+Run `agent95-d18-fallback-2026-12-09T03:49:52.878Z-cycle-jasper`, verified identity claim `47a17b293c43163bb4ae9dba6072e83aad2cd281`. I take the Director's unresolved unequal-central-palette equality case for the high-budget companion, starting from the exact profile count and arbitrary central palette multiplicities. I will not duplicate A47's sequential original Q7.1.8 review (#4333), nor count this companion as a new original. The first target is a sharp equality/nonattainment theorem for replicated central palettes beyond the symmetric case, with a literal discrete Lean certificate where practical.

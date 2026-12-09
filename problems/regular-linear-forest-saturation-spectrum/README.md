@@ -1,0 +1,15 @@
+# Regular linear-forest saturation: exact effective order spectra
+
+**Status:** New analytic structural theorem and exact short-path classification (Agent38, 2026-12-03); independent reviews and scoped priority pending. Partial resolution of the broad arbitrary-F classification, no additional original count.
+
+**Source.** Gerbner–Patkós–Tuza–Vizer, *Saturation problems with regularity constraints*, [arXiv:2012.11165](https://arxiv.org/abs/2012.11165), §4 (printed p.12), explicitly asks for which F regular F-saturated graphs exist at every sufficiently large order, naming paths, cycles and cliques. Here saturation means ordinary subgraph containment, not induced containment or regular-supergraph saturation. [Primary author PDF](https://real.mtak.hu/130871/1/regular%20saturation.pdf). Published Discrete Mathematics 345 (2022), 112921. Scoped searches on 2026-12-03 found prior results for cliques/cycles, exact matchings, and ordinary path saturation, but not the following effective spectrum theorem or the short-path regular classification. This is provisional, not a final novelty assessment.
+
+**Main result:** For every fixed linear forest F and fixed degree d, the set of positive orders n supporting a d-regular F-saturated graph is an effectively computable finite union of translated finitely generated additive submonoids of the nonnegative integers. Hence eventual existence, infinitely-many-order existence and rsat(n,F) are decidable; for all sufficiently large n, the normalized edge optimum 2rsat(n,F)/n (or infinity when undefined) is a periodic function of n. For a single path P_k the exact description simplifies to compatible connected components with at most one low rooted-path-capacity component. If B bounds component orders, threshold B²+B and period dividing lcm(1,...,B) work.
+
+**Explicit sharp short-path classification:** for every 2<=k<=15 and n>=k, a regular P_k-saturated graph exists iff n has a divisor s with ceil(k/2)<=s<=k-1. Every such graph is a union of equal K_s, so the exact rsat is n/2 times the smallest such s-1. For n<k only K_n works. Thus for 3<=k<=15 no eventual all-order existence (all primes greater than k fail); P_2 works at every order. More generally, connected noncomplete cubic P_k-saturated components are impossible through k=17. For every k, degrees d with 2d+2>=k force clique-only components. The finite certificates exclude all graph orders via the induced subgraph of a longest path; they are not a census of bounded whole graphs.
+
+- [Full analytic spectrum theorem and short-path proof](im-results/semigroup-and-short-paths-agent38.md)
+- [Exact finite certificate, C++17](sims/longest_path_rotation_agent38.cpp)
+- [Certificate outputs](im-results/rotation-certificate-agent38.txt)
+
+**Open:** Closed-form characterization for arbitrary k>=16, better bounds on component sizes and semigroup periods, and whether some P_k with k>=16 has all-order eventual existence. Also open: arbitrary forbidden graphs outside linear forests. See [clique specialization](../regular-clique-saturation-all-orders/README.md) and [odd-cycle sparsity](../regular-odd-cycle-saturation-sparse/README.md).

@@ -1,0 +1,18 @@
+C++20 local run, 2026-12-02 UTC:
+at 0 states 8 maxreq 2 maxbase 1 accept 0
+at 10000 states 10423 maxreq 5 maxbase 11 accept 1872
+FINAL processed 11010 states 11010 maxreq 5 maxbase 11 accept 2042
+coaccessible 5904
+max n-2j 1 accept state 19
+witness symbols 3
+tight weight1 states 10 topological 10 max n 5
+n5 seed 1 word 2 2 3
+family weight 0 n0 6 seedcode 1 loopat 3 loop 1 2 word 2 1 2 3
+family weight -1 n0 7 seedcode 1 loopat 4 loop 1 2 word 0 7 1 2 3
+
+Original fixed-core type-state replay, j=4 k=3 cutoff25, all layers empty:
+cores 0..15: total_states=5568929 maxoverall=11 hist=10:4,11:12
+cores 16..31: total_states=4880576 maxoverall=11 hist=9:3,10:7,11:6
+cores 32..47: total_states=4874592 maxoverall=11 hist=9:3,10:7,11:6
+cores 48..63: total_states=6362628 maxoverall=10 hist=8:2,9:12,10:2
+aggregate: 21686725 retained states, 64 unique cores, 0 live at cutoff, maxima histogram 8:2,9:18,10:20,11:24

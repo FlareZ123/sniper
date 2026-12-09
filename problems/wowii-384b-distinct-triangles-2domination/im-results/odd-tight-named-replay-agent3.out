@@ -1,0 +1,22 @@
+13 1 loop (1, 1, 2, 1) cap 15 cert 7 PASS
+13 1 loop (1, 1, 2, 2) cap 6 cert 12 PASS
+13 1 loop (2, 0, 0, 3) cap 7 cert 1 PASS
+13 1 loop (2, 0, 0, 4) cap 0 cert 2 PASS
+13 2 path (1, 1, 2, 1) cap 38 cert 6 PASS
+13 2 path (1, 1, 2, 2) cap 24 cert 12 PASS
+13 2 path (2, 0, 0, 3) cap 16 cert 0 PASS
+13 2 path (2, 0, 0, 4) cap 4 cert 0 PASS
+15 1 loop (1, 1, 2, 2) cap 6 cert 12 PASS
+15 1 loop (2, 0, 0, 4) cap 0 cert 2 PASS
+15 2 path (1, 1, 2, 1) cap 30 cert 14 PASS
+15 2 path (1, 1, 2, 2) cap 12 cert 24 PASS
+15 2 path (2, 0, 0, 3) cap 14 cert 2 PASS
+15 2 path (2, 0, 0, 4) cap 0 cert 4 PASS
+17 1 loop (2, 0, 0, 4) cap 0 cert 2 PASS
+17 2 path (1, 1, 2, 2) cap 12 cert 24 PASS
+17 2 path (2, 0, 0, 4) cap 0 cert 4 PASS
+19 1 loop (2, 0, 0, 4) cap 0 cert 2 PASS
+19 2 path (1, 1, 2, 2) cap 12 cert 24 PASS
+19 2 path (2, 0, 0, 4) cap 0 cert 4 PASS
+21 2 path (2, 0, 0, 4) cap 0 cert 4 PASS
+PASS 21 profiles; 358 branches; 196 cap exclusions; 162 integer certificates; 434816 options; worst 1/4

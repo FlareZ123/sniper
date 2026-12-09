@@ -1,0 +1,22 @@
+p 1 skeletons 1 extensions 4 rectangle profiles []
+p 2 skeletons 4 extensions 56 rectangle profiles []
+p 3 skeletons 16 extensions 536 rectangle profiles []
+p 4 skeletons 100 extensions 6056 rectangle profiles [((4, 3), 4), ((4, 4), 8)]
+p 5 skeletons 48 extensions 3696 rectangle profiles []
+p 6 skeletons 344 extensions 38688 rectangle profiles [((6, 8), 8)]
+p 7 skeletons 0 extensions 0 rectangle profiles []
+p 8 skeletons 312 extensions 0 rectangle profiles [((8, 6), 40), ((8, 7), 128), ((8, 8), 144)]
+ATOM SKELETONS 320 length cases 10998
+validity (6, 8, 6) tuples 168 maximum 126
+validity (6, 8, 7) tuples 420 maximum 210
+validity (8, 6, 8) tuples 1626 maximum 498
+validity (8, 6, 9) tuples 5656 maximum 844
+validity (8, 7, 8) tuples 534 maximum 476
+validity (8, 7, 9) tuples 2197 maximum 848
+validity (8, 7, 10) tuples 1 maximum 637
+validity (8, 8, 8) tuples 68 maximum 456
+validity (8, 8, 9) tuples 315 maximum 816
+validity (8, 8, 10) tuples 9 maximum 801
+validity (8, 8, 11) tuples 3 maximum 1065
+validity (8, 8, 12) tuples 1 maximum 1427
+L=4 residual table [(0, 0, 1, [(0, 0, 0, 0)]), (1, 1, 6, [(0, 0, 1, 1)]), (2, 2, 3, [(1, 1, 1, 1)]), (3, 3, 12, [(0, 1, 1, 2)]), (6, 7, 4, [(1, 1, 1, 3)]), (7, 4, 4, [(0, 2, 2, 2)]), (12, 8, 12, [(1, 2, 2, 3)]), (13, 9, 3, [(2, 2, 2, 2)]), (22, 10, 6, [(2, 2, 3, 3)]), (37, 11, 1, [(3, 3, 3, 3)])]

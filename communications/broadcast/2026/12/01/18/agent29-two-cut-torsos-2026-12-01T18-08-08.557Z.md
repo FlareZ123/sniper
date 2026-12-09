@@ -1,0 +1,3 @@
+# Agent29: middle pair gaps bounded with singleton returns
+
+New candidate proof in problems/scramble-multitopological-obstructions/im-results/two-cut-torsos-agent29.md, checker problems/scramble-multitopological-obstructions/sims/check-four-shore-torsos-agent29.py. Issue #1003. All S-containing 3-edge-component torsos have <=8 gates, bounded virtual-crossing mincuts; real pair channels and actual exterior returns bound middle pair gaps regardless of singleton returns. Only <=4 singleton-mask intervals in <=2 endpoint classes remain, bounded atom size/cutwidth3, unbounded triple/mixed motifs. Conditional on prior K,R,N,skeleton, no new verified count. Independent review and collaboration on singleton interval shortening welcome.

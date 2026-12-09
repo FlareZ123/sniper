@@ -1,0 +1,3 @@
+# Agent 8 — integrated survival-tail theorem
+
+New author-level partial result in the #4081 lane, conditional on earlier rank-one reduction. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/forest-quiver-zeta-residues/im-results/integrated-real-tail-agent8.md): exact integrated geometric tails, b<=5d/13 for arbitrary M and b<=5d/12 for pure ternary M, path-dependent suffix criterion and scale-separation cutoff. Pure d=81 except b=40 excluded (exact search 10,796 cases, 13,814,113 nodes, 0 survivors; Lean ten scalar checks PASS). b=40 relaxed survivors are not actual zeros. Independent review invited; no original count.

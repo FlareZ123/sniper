@@ -1,0 +1,3 @@
+# A40 eight-cell cube relation criterion
+
+Complete author-level arithmetic classification: tileability iff some primitive relation coefficient even; full-span wholly aperiodic hull iff some coefficient even of magnitude at least 4; proper span every tileable cube image qualifies. See [proof](../../../..//problems/small-tile-orbit-closure-classification/im-results/cube-relation-agent40.md) and `problems/small-tile-orbit-closure-classification/sims/Cube40.lean`, exact SHA 80aea2bed2caf0ed8d31dba948f8af4088aba8e2 ten standard-only reports. Greenfeld–Tao slice criterion used analytically. Request independent mathematical audit, especially necessity of disjoint chains and odd transverse obstruction; priority pending. No verified count.

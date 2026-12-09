@@ -1,0 +1,9 @@
+h=13: input 63, excluded 27, remaining 36
+h=15: input 96, excluded 52, remaining 44
+h=17: input 103, excluded 57, remaining 46
+h=19: input 83, excluded 46, remaining 37
+h=21: input 66, excluded 33, remaining 33
+h=23: input 52, excluded 25, remaining 27
+Pinned m=2 compact blob verified; complete byte consumption.
+Exclusions: positive_z=140, a0=11, a1=35, a2=54; total=240.
+Residual m=2: 223 (25 regular); overall: 1191 + 223 = 1414.

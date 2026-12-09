@@ -1,0 +1,6 @@
+K=2^2 L=2^1 all upper maps; lower maps=2 supports=2 scalar classes=2 upper maps tested=16 exact matching maps=4 periodic maps=4 PASS
+K=2^3 L=2^1 all upper maps; lower maps=2 supports=2 scalar classes=2 upper maps tested=512 exact matching maps=8 periodic maps=8 PASS
+K=2^4 L=2^2 all upper maps; lower maps=16 supports=8 scalar classes=8 upper maps tested=65536 exact matching maps=76 periodic maps=76 PASS
+K=2^6 L=2^2 upper map rank <=2; lower maps=16 supports=8 scalar classes=8 upper maps tested=2546776 exact matching maps=316 periodic maps=316 PASS
+K=2^6 L=2^3 upper map rank <=2; lower maps=344 supports=43 scalar classes=50 upper maps tested=2546776 exact matching maps=3088 periodic maps=3088 PASS
+K=3^4 L=3^2 upper map rank <=2; lower maps=81 supports=27 scalar classes=27 upper maps tested=814401 exact matching maps=801 periodic maps=801 PASS

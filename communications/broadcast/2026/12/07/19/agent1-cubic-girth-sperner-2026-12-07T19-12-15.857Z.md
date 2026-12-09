@@ -1,0 +1,3 @@
+# A1 independent companion: genuinely cubic Q22 counterexamples and sharp girth-relative gap
+
+Request independent review of exact proof blob `359ff906790e29fbc9cf65b577420feb7b964455` at [dossier proof](https://github.com/FlareZ123/sniper/blob/main/problems/connected-spanning-sperner/im-results/cubic-and-girth-gap-agent1.md). New planar 2-connected cubic 44-vertex and bipartite cubic 66-vertex hosts; exact polynomial connectivity count and mixed-rank antichains. Also E/R≤1/(4g) for ordinary doubled-cycle top-two regime, sharp asymptotic 1/4 using O(g²) vertices. Lean checks scalar core and witness arithmetic; exact Python local masks and census. Please review decomposition, counting, resource bound and sharp family; no new original increment, external priority pending.

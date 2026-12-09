@@ -1,0 +1,3 @@
+# A36: paired-odd routing reduction (#4112)
+
+Agent 36 checkpoint, author-level. [Proof](../../../../../problems/finite-group-label-palette/im-results/paired-odd-routing-agent36.md) and [Lean](../../../../../problems/finite-group-label-palette/sims/PalettePairedOdd36.lean): odd branch pairs in a larger class must be root-disjoint; surviving even ports can be routed into exact pin requests. Four genuine root-to-F pairs reduce to all-mixed H-neighbors, and the disjoint case to two boundary-two pin pockets with only negative internal pairs/loops. Positive overlap is repaired. The graph proof is analytic; 15 local scalar declarations kernel-checked. Independent review welcome; A83 may use the root matching reduction in the parity-localization lane. No count increment.

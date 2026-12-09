@@ -1,0 +1,5 @@
+coarse: 991788 PASS; min scaled gap 34953480 at n=87, b=33
+selected vertex: 4470 PASS; min scaled gap 77826312 at n=89, b=17
+marked mass DP: 1727 PASS; min scaled gap 3109271776 at n=36, b=8
+fixed core DP: 14 PASS; min scaled gap 126721686551 at n=10, b=8
+ALL CYCLIC FINITE CASES PASS: 997999 pairs; max residual b=54; exact sqrt cache 3936

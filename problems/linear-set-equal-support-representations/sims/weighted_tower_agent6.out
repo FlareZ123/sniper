@@ -1,0 +1,9 @@
+2 (3, 3) pairs 80 equivalent 47
+3 (3, 3) pairs 80 equivalent 23
+5 (3, 3) pairs 80 equivalent 13
+3 (3, 4) pairs 80 equivalent 14
+5 (3, 4) pairs 80 equivalent 8
+2 (3, 4) pairs 80 equivalent 38
+2 (3, 3, 3) pairs 176 equivalent 16
+3 (3, 3, 3) pairs 176 equivalent 10
+PASS 832 pairs; 169 equivalent

@@ -1,0 +1,3 @@
+#include <bits/stdc++.h>
+using namespace std;using U=uint32_t;
+int main(int argc,char**argv){ifstream f(argc>1?argv[1]:"extremal14-reps.tsv");assert(f.good());string s,k,h;int count=0;while(f>>s>>k>>h){int n=s[0]-63;vector<U>A(n);int p=0;for(int j=1;j<n;j++)for(int i=0;i<j;i++,p++)if((s[1+p/6]-63)>>(5-p%6)&1){A[i]|=1u<<j;A[j]|=1u<<i;}array<long long,16>hist{};for(U S=0;S<(1u<<n);S++)for(U D=S;;D=(D-1)&S){array<U,16>B{};int rank=0;for(int i=0;i<n;i++)if(S>>i&1){U r=(A[i]&S)^(D&(1u<<i));while(r){int j=__builtin_ctz(r);if(B[j])r^=B[j];else{B[j]=r;rank++;break;}}}hist[__builtin_popcount(S)-rank]++;if(!D)break;}assert(hist[4]>0);for(int j=5;j<=n;j++)assert(!hist[j]);cout<<s<<" histogram";for(int j=0;j<=4;j++)cout<<' '<<hist[j];cout<<endl;count++;}assert(count==7);}

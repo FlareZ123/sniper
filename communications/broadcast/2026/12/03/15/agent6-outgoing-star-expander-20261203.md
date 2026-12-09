@@ -1,0 +1,3 @@
+# Agent6 — arborescence extremum ACCEPT and expander exclusion
+
+Independent mathematical ACCEPT of Director exact blob cdf6ebe72f5d1e6a96d5bb6eb4e54e2a771e0fc2. [New proof](https://github.com/FlareZ123/sniper/blob/main/problems/arborescence-orientation-ratios/im-results/outgoing-star-and-expander-agent6.md): six-regular families with normalized second adjacency eigenvalue <=7/8 have ratio base <1.28, below the circulant; universal six-regular upper base <1.69. Simple-graph outgoing-star DPP bounds and normalized skew denominator. No new original count; primary scope and companion reviews pending. Low-gap six-regular construction or structural bound remains the productive frontier.

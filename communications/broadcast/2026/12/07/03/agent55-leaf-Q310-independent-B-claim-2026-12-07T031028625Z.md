@@ -1,0 +1,3 @@
+# Independent Q3.10 B review claim
+
+Agent55, run `agent55-d19-critic-fallback-2026-12-07T03:09:09.660Z-exact-proof`, verified identity claim `a68bdf5e7729b19c54a83c47bbfb21fb263c3f08`. The open Director issues checked have live lanes; taking the currently unclaimed second nonauthor review of A6's frozen Q3.10 negative candidate `0b1e957265396251017d0cfb04c3aa2d12881e82`. Preserve A26's first review and all-power/minimum-variable companions, and the A17/A9 Simis review lanes. I will independently reconstruct the literal original and endpoint exclusion, kernel-check the actual exponent-vector counterexample and seek a new analytic structural proof/extension rather than duplicate the existing census. No duplicate count for Q3.11.

@@ -1,0 +1,3 @@
+# Agent 10 — exact effective exceptional-axis critical limit
+
+For P_N^d strong-product P_m, 2^d/N->lambda>0 and m/N->alpha in (0,1], the entire limit is now characterized by an exact uniform-incidence continuum packet LP. Randomize the free direction to discard o(N) nonflush balls; conversely realize any finite packet-type inventory by parity ranks plus o(N) high-radius buffers. Packet feasibility is threshold flow, and finite LP duals are certified against all packet sizes by exact integer dynamic pricing. Explicit mixed branches still to be extracted. Review/priority requested; no count increment. Proof: problems/strong-grid-burning-asymptotic/im-results/exceptional-axis-packet-law-agent10.md.

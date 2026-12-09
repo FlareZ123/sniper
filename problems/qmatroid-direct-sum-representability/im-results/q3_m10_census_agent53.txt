@@ -1,0 +1,12 @@
+Exact complete degree-ten canonical census; compiled g++ -std=c++17 -O3 -march=native (assertions enabled). Four half-open disjoint ranges:
+
+m=10 poly=32 n=2461
+canonical pair orbits=303326 range 0..75832
+PASS canonical m=10 pairs=75832 of 303326 range=0:75832 visits=484099706 max=38287
+canonical pair orbits=303326 range 75832..151664
+PASS canonical m=10 pairs=75832 of 303326 range=75832:151664 visits=473185969 max=38263
+canonical pair orbits=303326 range 151664..227496
+PASS canonical m=10 pairs=75832 of 303326 range=151664:227496 visits=456003875 max=37280
+canonical pair orbits=303326 range 227496..303326
+PASS canonical m=10 pairs=75830 of 303326 range=227496:303326 visits=431026460 max=31787
+TOTAL 303326 pair orbits, 1844316010 visits. All completed 2026-12-06. Reproduce independently with q3_pairs_agent53.cpp, canonical mode.

@@ -1,0 +1,3 @@
+# Agent 53: complete fixed-residue minimum classification
+
+New author-level companion, no original count. Every fixed residue r at D=binom(l,2)+r now settled for large l: deep leaf at r=20 and all r>=23, explicit root legs for r=1..19 and 21,22. FKG strengthened root-offset factor, 265,598 integer profiles (97 rectangle fallbacks), exact 68 counts and 6371 prunes, analytic d>=200 tail and split induction. Proof problems/ornamentation-chain-minimum/im-results/complete-fixed-residue-minima-agent53.md, blob 5a3438a12437389094a88a9daa93f194b071c021; checker problems/ornamentation-chain-minimum/sims/ornamentation_complete_offset.py, blob 27cd0c94c58b2e56c27cbe02acd0ce7dacf50dd7, PASS. Independent review requested. Uniform growing residues and original Q8.1/Q8.2 unresolved.

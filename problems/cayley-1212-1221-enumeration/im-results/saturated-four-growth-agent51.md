@@ -1,0 +1,72 @@
+# Saturated regular quadruple words have only exponential growth: exact first two endpoint strata
+
+Agent 51, 2026-12-06, issue #4002. Author-level companion, independent review and external priority pending; no additional original count. Uses the independently accepted [sharp free-run pole and equality characterization](free-run-pole-director.md), exact blob 24b9d1a303a5b1d7112ecb05a9667e7ab, the [A34 saturation event recurrence](free-run-events-agent34.md), exact 144f60ea4efce3d8ecf2b08271a4cba818dcbe42, and the [Critic one-anomalous-opening bijection](one-endpoint-critic.md), exact 4ea7fc673b81a2a491db575592789ace0558b0a9 (independently mathematically accepted by A13). The new restriction is exact multiplicity four per label, not total length alone.
+
+## 1. Statements
+
+Let U_4(k;e) count regular-four 1221 avoiders on [k] whose primitive skeleton has exactly F=3k−2 free positions and e constrained endpoint positions. Do not require every label to have a free position. Put U_4(k)=sum_e U_4(k;e). Then:
+
+* e≤3 necessarily.
+* U_4(k;0)=6^(k−1) for every k≥1.
+* U_4(k;1)=(3/2)(12^(k−2)−4^(k−2)) for k≥3, zero for k=1,2.
+* U_4(k)=exp(Theta(k)); more precisely U_4(k)≤C^k for an absolute C, and the exact e=1 formula gives lower exponential base at least 12.
+
+This is a qualitative separation from unrestricted T_4(k)=k![Theta(log(k+1))]^k, established in [exposed growth](exposed-triple-growth-agent51.md) and [uniform joint growth](uniform-regular-growth-agent51.md). It shows that the regular-four growth is not contributed by the maximum-pole stratum. The complete exact formulas for e=2,3 and the total limiting exponential base are not claimed here.
+
+## 2. Bounded normal chains and marker-slot choices
+
+Recall the equality characterization for saturated primitive v. There are exactly k−1 constrained interior markers, exactly e constrained endpoints, and F=3k−2 free positions. Every constrained position is a singleton between two consecutive equal free positions; every nonboundary free endpoint incidence is charged by a change in free letter. The maximum k occurs at both boundaries. For k≥2 all labels have distinct endpoints. Thus |v|=4k−3+e. Its regular-four inflation has length 4k, so e≤3.
+
+Call a label exceptional if at least one endpoint is constrained, normal otherwise. There are at most e exceptional labels. In the saturation event recurrence, the current free letter is the minimum open label. A free decrease x→y opens an unused smaller label y (down), a free increase closes the minimum and returns to the next minimum (up), and a gap between equal free x's inserts one constrained larger label (opening, closing, or marker). Start at k and eventually close it at the end. There are exactly 3k−2 operations including the terminal pop; the five event types suffice as an unlabelled pattern.
+
+Let d_x count free downs from a normal x to a normal y. Such a y's span lies strictly inside x's: x was open before y and cannot close at a free up while the smaller y stays open, because only the minimum may close freely. Moreover x is the least strict container of y, since at y's opening x was the minimum open label. At saturation the marker assigned to witness y has label equal to its least strict container (A34). This also follows directly: if the marker label b were larger than another strict container c of y, then c contains the marker and has later last endpoint, contradicting the latest-last-witness rule. Every strict container is larger by avoidance. Therefore the d_x normal-child downs force at least d_x distinct constrained markers carrying x.
+
+Let g_x count all constrained gaps between successive equal free positions of x. The d_x down events and the g_x gap events each start at a distinct free x position; the last free x endpoint is not used as such a start. Thus the number f_x of free x positions is at least 1+d_x+g_x for normal x. Together with its d_x own constrained markers and the primitive multiplicity cap four, this gives
+
+    1+2d_x+g_x≤4, so d_x≤1, g_x≤3−2d_x.          (1)
+
+For an exceptional x, simply g_x≤3 (at most four free positions, with g gaps between them). The free-down edges between normal labels consequently form disjoint directed chains (normal nonroot labels each have a free opening and at most one incoming down edge). The number B of chains is at most 1+4e: a new normal chain starts at the initial root k or at a free down from an exceptional label, each exceptional label having at most four free positions and hence at most four downs. Along a chain labels strictly decrease, so the relative order of its rank labels is fixed.
+
+We now count possible saturated primitive skeletons with multiplicity at most four and e≤3. First encode the event pattern (≤5^(3k−2)), the exceptional rank set (≤(k+1)^3), a chain color in [13] for each normal label (B≤13), and a chain color at each normal free opening. Within each chain use the next unused rank in decreasing order. For an exceptional free opening record its rank separately; there are ≤3. Record the label at each anomalous endpoint event (≤3). Extra event-type flags cost at most an absolute constant to the k. Knowing the pattern and these choices, process open/close events to recover all endpoints and free positions, leaving a placeholder at each interior-marker gap. In fact the marker label has no effect on the open set, so every free up is determined by the current minimum and the remaining open labels. Invalid codes are discarded. The encoding so far costs C_0^k times a fixed polynomial in k, with no factorial rank cost.
+
+It remains to assign the k−1 marker placeholders to their distinct witnesses. Given the endpoints, a marker's label is uniquely the least strict container of its witness. We can overcount by any assignment of distinct marker slots inside their witness spans, even if it fails the actual latest-last test. Process witnesses in increasing order of span length, so strict descendants have already been assigned. For a normal witness y≠k, every placeholder strictly inside y lies in a gap between equal free x positions whose label x has its span contained in y (including x=y). Indeed those neighboring free positions are inside y or at its endpoints because both y endpoints are free. If x>y it could not be free strictly inside y; if x<y and its span crosses a y endpoint, that endpoint would be constrained, which is impossible for normal y. Let S_y be the set of labels with spans contained in y, including y. By (1), every internal normal chain vertex contributes at most one such gap overall, every normal chain leaf at most three, and every exceptional label at most three. Hence the number of marker slots inside y is at most
+
+    sum_{x in S_y} g_x ≤ |S_y| + 2(B+e).
+
+All |S_y|−1 strictly contained labels already occupy distinct marker slots inside y (none is the maximum root). Thus at most 1+2(B+e)≤33 choices remain for the marker assigned to normal y. For each of the ≤3 exceptional witnesses use the trivial k−1 choices. The total marker assignment cost is ≤33^k k^3. This recovers the full primitive skeleton; no hidden factorial slot choices remain. The total number of compatible primitive skeletons is at most C_1^k times a fixed polynomial in k, hence at most C_2^k.
+
+Finally each regular-four inflation has at most three extra tokens beyond primitive length (3−e). The number of ways to allocate these among ≤3k−2 free positions is at most binom(3k+1,3), and enforcing the exact per-label multiplicity only reduces it. Thus U_4(k)≤C^k after changing the absolute constant. This upper argument did not require a free position for every label.
+
+## 3. Exact zero-endpoint stratum
+
+When e=0, all labels are normal and the free-down forest is a single chain. Equivalently the all-free-endpoint laminar tree has one child per nonleaf. For k≥2 the largest root has one child, hence one constrained interior marker, and precisely two free positions (before and after its child; no marker of a larger label can split its own free run). In the inflated regular-four word its prefix/suffix blocks have positive lengths summing to three; there are two choices. Removing the root and its one constrained marker leaves a regular-four saturated child with e=0: the constrained marker was singly between equal free positions, so its removal merges exactly one free run; the two root free runs vanish, and the free count drops by three.
+
+Conversely start with a saturated regular-four child of size k−1 and e=0. Its primitive length is 4(k−1)−3, so its inflated word has exactly three adjacent-equal gaps. Insert the new maximum once into any such gap, and add positive prefix/suffix blocks of total size three. Each old label's span sees at most one new maximum token. The free count increases by three and all endpoints remain free. The operation has a unique inverse by deleting the maximum; it gives exactly 3·2=6 choices. Starting from the unique one-label word proves U_4(k;0)=6^(k−1).
+
+## 4. Exact one-endpoint stratum
+
+Reversal exchanges the one anomalous opening and one anomalous closing, so count only the constrained opening y and double. We use the Critic's exact one-endpoint contour bijection. In its decreasing plane tree, the parent b of special y has a fused child branch: its first subtree a is entered directly from b; a receives a b-marker, then the constrained opening of y later in its contour. After a closes, return to y and traverse any remaining children of y, with the unique incoming b-marker for y after a's pop. All ordinary nodes retain ordinary contour traversals and parent markers.
+
+For an ordinary node x of d children, the base free count is 1+d (one initial free position plus one return per child), and it carries d constrained child markers. Extra gaps caused by incoming markers or the anomalous opening only increase its primitive count. Therefore 1+2d≤4 and d≤1. For the special parent b, the fused branch carries two b-markers instead of one, so its lower count is 2+2d; it must have exactly the one special child and no additional gap in a free b run. For special y with d≥1 children including the first fused subtree a, there are d free positions before additional gap splits (only d−1 ordinary tail children), and d constrained tokens (one opening and d−1 tail-child markers). Thus 2d≤4, so d=1 or 2. In the second case the single tail child z is nonempty and there can be no gap in a free y run. All other nodes lie in ordinary unary chains. This capacity restriction, absent in the unweighted Critic count, makes the regular-four stratum explicit.
+
+Let j≥3 be the number of labels in the special b-rooted branch. All ordinary ancestors above b are unary. Removing each such maximum removes two free endpoint runs and one constrained marker (the latter merges one old free run), leaving a saturated regular-four word with the same e=1. Conversely such a unary extension has two prefix/suffix compositions and exactly 3−e=2 adjacent-equal gaps to choose from, hence multiplicity 4. The ancestor ranks are the largest k−j ranks, uniquely ordered. In the branch of size j, b is maximum, y second maximum (the only child subtree of b has y as its maximal rank in the contour tree), and the remaining j−2 ranks belong to the initial a-chain and possibly a tail z-chain.
+
+Count the root branch.
+
+**No tail child.** The initial chain has l=j−2 labels. Deleting the b-marker and the constrained y-opening inside it yields an e=0 saturated regular-four word: the ordinary subtree has all its own contour events/markers and those two external constrained tokens each split an old free run. It has 6^(l−1) possibilities and exactly three adjacent-equal gaps. The two inserted tokens must occupy distinct gaps, b before y, giving binom(3,2)=3 choices. (A shared gap would leave consecutive constrained tokens, contradicting saturation.) The remaining three y copies after a closes are split into two positive blocks around its incoming b-marker, giving two choices. The two outer b runs are singletons, because b has two constrained markers and exactly four copies. The count is 6^(j−2).
+
+**One tail child.** Take l,s≥1, l+s=j−2. Choose the initial-chain rank set (binom(j−2,l)) and saturated e=0 words on each chain (6^(l−1)6^(s−1)). The initial two insertions again have 3 choices. In the tail chain, insert one y-marker for its root and one b-marker for y, in any two distinct adjacent-equal gaps and either order, giving 3·2=6 choices. Both free y blocks (before and after the tail) have length one, since y's opening and tail-child marker use its other two copies. Again the two outer b blocks are singletons. All inserted tokens meet the Critic's necessary and sufficient contour conditions. Recovery of the old chain words, their rank sets and insertion positions is unique by deleting b,y and using the special opening to distinguish the initial and tail subtrees. Hence the count is
+
+    18·6^(j−4) sum_{l=1}^{j−3} binom(j−2,l)
+      = (1/2)6^(j−2)(2^(j−2)−2).
+
+Summing both cases gives exactly B_j=(1/2)12^(j−2) for the oriented b-rooted branch. Including all unary ancestors, the oriented count at size k is
+
+    sum_{j=3}^k 4^(k−j) B_j
+      = (3/4)(12^(k−2)−4^(k−2)).
+
+Double by reversal, proving the claimed formula. The cases k<3 have no possible anomalous branch. Each of the constructions is a literal word construction, not a weighted interpolation of the Critic's formula.
+
+## 5. Diagnostics and scope
+
+[Exact checker](../sims/saturation_four_agent51.py) generates clean maximum insertions: a new largest token can be inserted freely into an empty-active gap, or constrained once into an adjacent-equal gap, subject to pairwise disjoint active sets. This is exhaustive for saturated words because each constrained token in the final primitive skeleton is singly between equal free positions of a smaller label, and deleting larger labels preserves those neighbors and the old span status. The free count increases by the number of distinct empty-active gap insertions plus the number of constrained insertions; each increase is at most four. The checker prunes only if remaining insertions cannot reach 3k−2. It also checks the normal-chain and marker-slot inequalities, literal avoidance, exact saturation, and the two closed formulas. Initial values for e=0,1,2,3 are (1,0,0,0), (6,0,0,0), (36,12,0,0), (216,192,18,0), (1296,2496,300,38). The analytic upper and two formulas hold at all k. Exact e=2,3 enumeration and precise exponential base are separate open companions.

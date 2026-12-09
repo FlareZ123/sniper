@@ -1,0 +1,19 @@
+Pruefer n=6 PASS; words 1296, extremal 360, other 936, gap 61494951139 / 1000000000000
+Pruefer n=7 PASS; words 16807, extremal 840, other 15967, gap 5983064139 / 1000000000000
+single kernel n=6..1999 PASS; minimum integer gap 5983064139 / 1000000000000 at 7
+kernel block 8..8 PASS; minimum integer gap 131005652 / 1000000000000 at 8
+kernel block 9..9 PASS; minimum integer gap 15855318036 / 1000000000000 at 9
+kernel block 10..10 PASS; minimum integer gap 16548341258 / 1000000000000 at 10
+kernel block 11..11 PASS; minimum integer gap 49829914251 / 1000000000000 at 11
+kernel block 12..12 PASS; minimum integer gap 17905248087 / 1000000000000 at 12
+kernel block 13..13 PASS; minimum integer gap 79537595831 / 1000000000000 at 13
+kernel block 14..14 PASS; minimum integer gap 21273952542 / 1000000000000 at 14
+kernel block 15..15 PASS; minimum integer gap 105435353709 / 1000000000000 at 15
+kernel block 16..16 PASS; minimum integer gap 25185814307 / 1000000000000 at 16
+kernel block 17..17 PASS; minimum integer gap 128137479756 / 1000000000000 at 17
+kernel block 18..100 PASS; minimum integer gap 1735894373 / 1000000000000 at 18
+kernel block 101..300 PASS; minimum integer gap 13702431979 / 1000000000000 at 102
+kernel block 301..600 PASS; minimum integer gap 16820094358 / 1000000000000 at 302
+kernel block 601..1200 PASS; minimum integer gap 11923545719 / 1000000000000 at 602
+kernel block 1201..1999 PASS; minimum integer gap 11042188654 / 1000000000000 at 1202
+ALL EXACT FINITE CHECKS PASS

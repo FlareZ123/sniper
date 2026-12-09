@@ -1,0 +1,12 @@
+symbolic recurrence 4 4 PASS -4*j*(n - 4)*(n - 3)*(2*n - 9)*(2*n - 7)*(6070*j*n**2 - 14340*j*n + 4400*j + 6596*n**3 - 42863*n**2 + 62785*n + 17600)
+symbolic recurrence 5 6 PASS 8*j*(5462112154*j**3*n**4 - 92719536143*j**3*n**3 + 537752120636*j**3*n**2 - 1244914386607*j**3*n + 944881096650*j**3 + 2438511442*j**2*n**5 - 48839798439*j**2*n**4 + 273526620718*j**2*n**3 - 96782732031*j**2*n**2 - 2726468661260*j**2*n + 4753600043340*j**2 - 3732193478*j*n**6 + 55948741283*j*n**5 - 65164922541*j*n**4 - 3267695419538*j*n**3 + 23332369277699*j*n**2 - 60250157382375*j*n + 50655304552590*j - 7543924646*n**7 + 249555136335*n**6 - 3521213359781*n**5 + 27350084449101*n**4 - 125359595023931*n**3 + 334655225569044*n**2 - 469774160933022*n + 252546658760700)
+symbolic recurrence 5 4 PASS -4*j*(n - 5)*(n - 4)*(n - 3)*(2*n - 9)*(248*j*n**2 - 961*j*n + 638*j + 234*n**3 - 1618*n**2 + 2019*n + 3190)
+uniform recurrence PASS
+odd-prime period witnesses and upper shifts PASS 4001
+p=3, r= 3 n= 9 s=2 normalized difference= 2
+p=3, r= 4 n= 10 s=2 normalized difference= 2
+p=3, r= 5 n= 11 s=2 normalized difference= 2
+p=3, r= 6 n= 9 s=2 normalized difference= 2
+p=3, r= 7 n= 10 s=2 normalized difference= 1
+p=3, r= 8 n= 10 s=2 normalized difference= 1
+2-adic exact-period diagnostics PASS 160

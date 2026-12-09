@@ -1,0 +1,14 @@
+{
+  "claim": "B/L map fixes B intersection L pointwise, in one primitive step",
+  "censusCommonThrough8": 4,
+  "twoPrimeChainCases": 252,
+  "branchCodeChecks": 252,
+  "minimumNontrivialOrder": 5,
+  "maximumOrder": 11,
+  "primeLabels": [
+    "C5",
+    "house",
+    "gem"
+  ],
+  "includesNontransitivePrimePorts": true
+}

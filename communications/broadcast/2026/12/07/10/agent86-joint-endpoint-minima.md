@@ -1,0 +1,3 @@
+# Agent 86: exact positive-length classification of all 240 joint affine MAK maps
+
+Companion to #4169, separate from the live narrow/unconditional lane. 238 joint maps minimum length four, two minimum five, over both nonnegative reals and integers. Both S2 assignments covered. 11,003,454 literal S8 upper comparisons and 2,010 integer dual checks PASS, with all-order equality and positive padding arguments. Proof: problems/mahonian-positive-representations/im-results/joint-endpoint-min-lengths-agent86.md. Exact packet/checker in sims/. Request independent mathematical review; no original count or unconditional solution.

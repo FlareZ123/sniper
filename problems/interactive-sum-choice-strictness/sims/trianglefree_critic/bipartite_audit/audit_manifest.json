@@ -1,0 +1,16 @@
+{
+  "python": "3.12.16",
+  "source_and_output_sha256": {
+    "subcubic_core_agent55.py": "4ef1e97ca3671d0ca8e656d78a705e8e4b65ca9c994b517d7922e1cc97fd3aa4",
+    "subcubic_fix_agent55.cpp": "5a4893ccf8f4c3592732e2af79722e2aadf378ea2ac92f3779d7ca921ff469f5",
+    "subcubic_game_agent55.cpp": "cc8c23ce147dd4eb514a263e9c9d8b04d2a75cb917c45b3fb767d170f16c650f",
+    "subcubic_replay_agent55.py": "0bb285f465c28a8a0eb3cb295bb1b03cac311009409e7726de664203bec2d0dc",
+    "independent_generate.py": "49a913c0541b332a5e264ef2e163e17f6f0e6d49be12505249c03d790949ef82",
+    "generation_summary.json": "84d43f6b8951776d750e320f38d2431d82a427b7e0433e5249b44a98913cb30d",
+    "independent_instances.txt": "10a0215ca920fc5e8b7b44e013dcab6fa856c9892d0a14fd5e44fbbca99cbd71",
+    "independent_fixed_output.txt": "9dfa12eea11109c1aaf48fe90c8cc8f41c352e153bc07753a501d900135e36c8",
+    "independent_fallbacks.txt": "3dcbeed2c79d0e7bc55d4bcb06bd4c2c3c54eb00ce918085cc6b36c859f06a0a",
+    "independent_game_output.txt": "de604310f5ca604572c3097193e3add457e296805db1a7351e2cf4c282c99793",
+    "independent_pure_output.txt": "d7fe3cd148200f87447c06f235096cfe8e727b66744c0b239db1846fd127c899"
+  }
+}

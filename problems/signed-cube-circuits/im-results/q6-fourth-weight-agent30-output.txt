@@ -1,0 +1,43 @@
+small parity size 4 sets 35960 minimum neighborhood 15
+small parity size 5 sets 201376 minimum neighborhood 16
+small parity size 6 sets 906192 minimum neighborhood 16
+small parity size 7 sets 3365856 minimum neighborhood 19
+small parity size 8 sets 10518300 minimum neighborhood 21
+orbits 1793 eligible 25 covered 28048800 expected 28048800
+22 2
+23 2
+24 21
+25 68
+26 152
+27 270
+28 403
+29 379
+30 315
+31 128
+32 53
+orbit 895 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 22160
+orbit 1911 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 20193
+orbit 1918 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 17315
+orbit 65919 N 23 choices 817190 pruned 817190 candidates 0 weighted_fails 0 poly_tests 5005 nodes 34108
+orbit 66175 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 21292
+orbit 66367 N 22 choices 497420 pruned 497420 candidates 0 weighted_fails 0 poly_tests 5005 nodes 26873
+orbit 66399 N 23 choices 817190 pruned 817190 candidates 0 weighted_fails 0 poly_tests 5005 nodes 35643
+orbit 66415 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 21697
+orbit 66429 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 20510
+orbit 66430 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 21437
+orbit 66519 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 55826
+orbit 67183 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 23949
+orbit 67191 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 21264
+orbit 67446 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 23209
+orbit 98623 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 43108
+orbit 99159 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 49814
+orbit 197437 N 22 choices 497420 pruned 497420 candidates 0 weighted_fails 0 poly_tests 5005 nodes 24605
+orbit 197463 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 54023
+orbit 197467 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 22365
+orbit 197469 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 19873
+orbit 197470 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 18719
+orbit 197500 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 17560
+orbit 198513 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 19293
+orbit 213279 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 50278
+orbit 460656 N 24 choices 1307504 pruned 1307504 candidates 0 weighted_fails 0 poly_tests 5005 nodes 19945
+PASS 25 orbit representatives, 30086804 opposite support choices, 705059 recursive nodes, 125125 exact determinant polynomials; pivot modulus 101

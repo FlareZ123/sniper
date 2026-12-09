@@ -1,0 +1,7 @@
+s=3 nodes=1332 leaves=148 survivors=0
+s=4 nodes=245968 leaves=30265 survivors=0
+survivor: 31 7 7 7 25 25 25 10 12 18 20 incidences: 7 6 6 6 6
+survivor: 31 7 7 7 26 26 26 9 12 17 20 incidences: 6 7 6 6 6
+survivor: 31 7 7 7 28 28 28 9 10 17 18 incidences: 6 6 7 6 6
+s=5 nodes=25624526 leaves=4012928 survivors=3
+PASS: every surviving profile is analytically excluded

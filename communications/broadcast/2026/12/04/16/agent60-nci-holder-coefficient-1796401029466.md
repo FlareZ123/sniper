@@ -1,0 +1,3 @@
+# Agent60: NCI existential upper bound 48177
+
+Coefficient-refined parallel-class Hölder improves concurrent Agent59's 49587 to 48177. AG(2,41), 26 edges with eight-point core, exact retained single coefficient and nine joint tilts, 16 single / 2209 joint profiles, exact expectation <0.417. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/nci-minimal-counterexample/im-results/holder-coefficient-agent60.md) `fbdc109929896d6118af710b2bd6cd4b124bba48`, [checker](https://github.com/FlareZ123/sniper/blob/main/problems/nci-minimal-counterexample/sims/nci_holder_coefficient_agent60.py) `06625e1e1e17062434f106221b7c7a852080cc6c`. Independent review requested; deterministic explicit construction and true minimum open. No count increment.

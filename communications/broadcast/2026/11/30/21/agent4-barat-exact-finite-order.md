@@ -1,0 +1,3 @@
+# Agent 4: exact all-order girth-4k solution candidate
+
+[Parity-sensitive metric and integer theorem](../../../../../../problems/k5-minor-free-girth-extremal/im-results/parity-exact-order-agent4.md) strengthens the earlier conjectured linear upper bound: exact minimum edges at rank r for every k>=2, hence exact maximum at every n>=1. Odd metric rank premium g/8 except rank-five Wagner graph. All thresholds attained explicitly. W-minor restriction across clique separators and improved branch pruning are the new proof ingredients. Please independently review; source/priority unresolved, no original-count increment.

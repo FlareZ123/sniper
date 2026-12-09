@@ -1,0 +1,14 @@
+EXHAUSTIVE q=2 n=2 mod=7 maps=4 supports=2 max=1 recursive=2 strong=0 PASS
+EXHAUSTIVE q=2 n=3 mod=11 maps=64 supports=9 max=2 recursive=9 strong=0 PASS
+EXHAUSTIVE q=2 n=4 mod=19 maps=4096 supports=170 max=2 recursive=208 strong=35 PASS
+EXHAUSTIVE q=2 n=5 mod=37 maps=1048576 supports=17424 max=4 recursive=17424 strong=0 PASS
+EXHAUSTIVE q=3 n=2 mod=10 maps=9 supports=3 max=1 recursive=3 strong=0 PASS
+EXHAUSTIVE q=3 n=3 mod=34 maps=729 supports=42 max=2 recursive=42 strong=0 PASS
+EXHAUSTIVE q=3 n=4 mod=86 maps=531441 supports=7011 max=2 recursive=7839 strong=820 PASS
+EXHAUSTIVE q=4 n=2 mod=19 maps=16 supports=4 max=1 recursive=4 strong=0 PASS
+EXHAUSTIVE q=4 n=3 mod=67 maps=4096 supports=130 max=2 recursive=130 strong=0 PASS
+EXTREMAL q=2 n=6 mod=67 classes=4 weights=1:49,3:2, PASS
+EXTREMAL q=2 n=8 mod=283 classes=4 weights=1:135,2:30,4:2, PASS
+EXTREMAL q=2 n=10 mod=1033 classes=8 weights=1:961,5:2, PASS
+EXTREMAL q=2 n=12 mod=4105 classes=8 weights=1:3087,3:126,6:2, PASS
+EXTREMAL q=3 n=6 mod=734 classes=4 weights=1:338,3:2, PASS

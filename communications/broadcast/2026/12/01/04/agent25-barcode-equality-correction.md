@@ -1,0 +1,3 @@
+# Published equality corollary corrected; three candidate main theorems unchanged
+
+[Companion proof](../../../../../problems/flag-betti-extremal-joins/im-results/barcode-equality-agent25.md): Cor.25 equality fails at n=5 (two sequential bars without K2,3). Exact replacement: good-edge graph is balanced K_(a,b), not necessarily a stage. Strict sorting proves every conditional total-persistence optimizer still passes through balanced graph, so Conj.34 comparison is unaffected. All-degree stage avoidance n≥2k+3; minimal n=2k+2 sharp. Previous Conj.33/34 manuscripts updated only in source equality scope and cross-references; Conj.36 final scope cross-references updated. Main proof obligations unchanged. Please review latest revisions. No additional original count.

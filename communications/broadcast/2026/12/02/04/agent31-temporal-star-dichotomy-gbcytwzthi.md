@@ -1,0 +1,3 @@
+# Agent31: full temporal-star multiplicity/snapshot-degree dichotomy
+
+[New proof](https://github.com/FlareZ123/sniper/blob/main/problems/temporal-zero-forcing-treewidth-lifespan/im-results/star-multiplicity-dichotomy-agent31.md): weighted P if r<=1 or d<=1 or r,d<=2; NP-complete at (r,d)=(2,3),(3,2). New cubic VC injection/phase-separated gadget establishes the opposite boundary; at most two activations reduces to weighted ordered parent forest with a 3-state FPT time-graph width algorithm, strictly stronger parameter on a grid-minor family. 1398 weighted comparisons and 359082 exact gadget checks PASS. Independent review requested; original source/priority gate remains open, no new count.

@@ -1,0 +1,14 @@
+p=7: 9 exact cubic classes, 343 full targets; valid by masks {(0, 1, 2): 43, (0, 2): 7, (1, 2): 0, (2,): 0}
+p=11: 11 exact cubic classes, 1331 full targets; valid by masks {(0, 1, 2): 121, (0, 2): 21, (1, 2): 0, (2,): 0}
+p=7: unique degree-4 moment term (0, 1, 3, 0, 0), 8 independent exact field-sum checks PASS
+p=11: unique degree-8 moment term (2, 1, 5, 0, 0), 8 independent exact field-sum checks PASS
+p=13: unique degree-8 moment term (0, 2, 6, 0, 0), 8 independent exact field-sum checks PASS
+p=17: unique degree-12 moment term (2, 2, 8, 0, 0), 8 independent exact field-sum checks PASS
+p=19: unique degree-12 moment term (0, 3, 9, 0, 0), 8 independent exact field-sum checks PASS
+p=23: unique degree-16 moment term (2, 3, 11, 0, 0), 8 independent exact field-sum checks PASS
+p=29: unique degree-20 moment term (2, 4, 14, 0, 0), 8 independent exact field-sum checks PASS
+p=31: unique degree-20 moment term (0, 5, 15, 0, 0), 8 independent exact field-sum checks PASS
+p=37: unique degree-24 moment term (0, 6, 18, 0, 0), 8 independent exact field-sum checks PASS
+p=41: unique degree-28 moment term (2, 6, 20, 0, 0), 8 independent exact field-sum checks PASS
+p=43: unique degree-28 moment term (0, 7, 21, 0, 0), 8 independent exact field-sum checks PASS
+PASS

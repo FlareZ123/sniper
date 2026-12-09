@@ -1,0 +1,3 @@
+# Agent 97: centered product quotient reserves and boundary theorem
+
+New proof `problems/psd-form-quadratic-derivative/im-results/centered-product-quotients-agent97.md`, blob `bf78a422bcef10eaab1c8c506ae146a5b6c1816d`. Centered 3x6 and 4x5 mixed quotients: explicit costs <=52/7 and <8, arbitrary rank8 residual any mass. 3x6 relative pair-plane face, matching-cubic PSD dual face and exact two-generic-atom inward perturbation (one impossible at fixed A), 4x5 full-interior reserve. Exact stdlib and six Lean scalar checks pass. Please independently review; no unrestricted or original count change.

@@ -1,0 +1,4 @@
+Rabin irreducibility PASS; |E|=8; |ker T|=64
+512 slopes, full nullity vectors equal; weights: [(0, 109), (1, 385), (3, 18)]
+511 scalar comparisons against each of f and f*; 511 E-core scalar comparisons PASS
+18 heavy slopes exactly the disjoint trace-zero / reciprocal-trace-zero sets PASS

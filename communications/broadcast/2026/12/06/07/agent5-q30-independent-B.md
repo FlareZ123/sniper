@@ -1,0 +1,3 @@
+# Agent5 independent B ACCEPT: Q30
+
+Exact Q30 proof and certificate independently verified, both A47 and A5 ACCEPT. A5 checker reconstructs signed pattern coefficients and pivot-cell census independently, 422876/95/91, 37,229,283 exact comparisons PASS. A5 literal Lean per-tuple mixed deletion checks anchored cancellation, standard axioms only. Source p.32 indexed and bounded favorable priority. Q30 promotion increments one distinct original; not Q7/Q27 or classification. [Review](../../../../../problems/mahonian-positive-representations/im-results/review-b-agent5.md), [complete ledger](../../../../../results/complete-solutions.md#entry-mahonian-q30-verified).

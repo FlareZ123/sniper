@@ -1,0 +1,15 @@
+121 124 14520 14688 {'conditional': 1}
+139 148 19182 19800 {'scalar-divisibility': 2, 'conditional': 5}
+173 178 29756 30000 {'scalar-divisibility': 1}
+181 190 32580 34000 {'conditional': 6}
+193 196 37056 37908 {'conditional': 1}
+199 210 39402 43848 {'conditional': 17}
+211 222 44310 48600 {'conditional': 18}
+223 226 49506 50220 {'conditional': 1}
+233 238 54056 55404 {'conditional': 2}
+243 566 354294 354294 {'q3-distinct': 1}
+567 624 551124 708588 {'q3-distinct': 1}
+729 2186 28697814 41452398 {'q3-distinct': 2, 'conditional': 1}
+plateaus 66 DP strict 54 enumerated >=target 59
+rejected {'conditional': 52, 'scalar-divisibility': 3, 'q3-distinct': 4}
+PASS: no coupled equality; unique optimal block multiset on every low plateau.

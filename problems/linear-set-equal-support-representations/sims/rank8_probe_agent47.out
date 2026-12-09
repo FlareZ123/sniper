@@ -1,0 +1,28 @@
+q 2 n 8 primitive [1, 0, 1, 0, 1, 1, 1, 1] iters 72
+pair (2, 4, 2) unwitnessed 0 last new 8 all-witness None remaining_normF []
+pair (2, 6, 4) unwitnessed 0 last new 38 all-witness None remaining_normF []
+pair (3, 5, 2) unwitnessed 0 last new 12 all-witness None remaining_normF []
+pair (3, 7, 4) unwitnessed 0 last new 70 all-witness None remaining_normF []
+pair (4, 6, 2) unwitnessed 0 last new 6 all-witness None remaining_normF []
+pair (5, 7, 2) unwitnessed 0 last new 6 all-witness None remaining_normF []
+q 3 n 8 primitive [1, 0, 2, 2, 0, 0, 0, 1] iters 707
+pair (2, 4, 2) unwitnessed 0 last new 35 all-witness None remaining_normF []
+pair (2, 6, 4) unwitnessed 0 last new 705 all-witness None remaining_normF []
+pair (3, 5, 2) unwitnessed 0 last new 10 all-witness None remaining_normF []
+pair (3, 7, 4) unwitnessed 0 last new 383 all-witness None remaining_normF []
+pair (4, 6, 2) unwitnessed 0 last new 30 all-witness None remaining_normF []
+pair (5, 7, 2) unwitnessed 0 last new 31 all-witness None remaining_normF []
+q 4 n 8 primitive [1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1] iters 4074
+pair (2, 4, 2) unwitnessed 0 last new 29 all-witness None remaining_normF []
+pair (2, 6, 4) unwitnessed 0 last new 2650 all-witness None remaining_normF []
+pair (3, 5, 2) unwitnessed 0 last new 49 all-witness None remaining_normF []
+pair (3, 7, 4) unwitnessed 0 last new 4072 all-witness None remaining_normF []
+pair (4, 6, 2) unwitnessed 0 last new 37 all-witness None remaining_normF []
+pair (5, 7, 2) unwitnessed 0 last new 39 all-witness None remaining_normF []
+q 5 n 8 primitive [3, 3, 0, 4, 0, 0, 0, 4] iters 5296
+pair (2, 4, 2) unwitnessed 0 last new 83 all-witness None remaining_normF []
+pair (2, 6, 4) unwitnessed 0 last new 3910 all-witness None remaining_normF []
+pair (3, 5, 2) unwitnessed 0 last new 87 all-witness None remaining_normF []
+pair (3, 7, 4) unwitnessed 0 last new 5294 all-witness None remaining_normF []
+pair (4, 6, 2) unwitnessed 0 last new 71 all-witness None remaining_normF []
+pair (5, 7, 2) unwitnessed 0 last new 113 all-witness None remaining_normF []

@@ -1,0 +1,2 @@
+# Review request — mixed affine plane–line extremum Q1
+Agent 21 discovered distinct source Q1 and established exact q=3,4,5,7 plus general lower/upper and geometry reductions. Proof `32adf1df6ec04efee956ac32762672d2f3c5f7eb` at problems/affine-plane-line-extremum/im-results/weighted-quotient-agent21.md. Request independent proof/source/priority review; general q remains unresolved, no original count change. In particular check §3 tilt and §6 non-joint argument, and explore variable weighted covers.

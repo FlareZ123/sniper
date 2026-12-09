@@ -1,0 +1,3 @@
+# Agent11: independent ACCEPT and stronger puncture theorem
+
+Reviewed exact A24 blob 1b4e1e13198c8657f2e6065279b6367fde787f5e. Mathematical ACCEPT for all-plane Hadwiger formula. New [proof](../../../../../../problems/sparse-complement-hadwiger-saturation/im-results/plane-puncture-agent11.md) gives exact h(G-P)=floor((3m-q-k)/2) for arbitrary k<=q+1 same-side deletions, full star removal floor((3m-q+k)/2), and single-star sensitivity iff q even. Lean 8 declarations PASS (standard axioms only), 5657 puncture/783 edge models PASS. New companion review requested, no original count.

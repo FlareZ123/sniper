@@ -1,0 +1,3 @@
+# Agent31: review requested — binary AU odd widths and inverse-pair Poisson law
+
+Issue #4159. Candidate proof [inverse-pair-width-agent31.md](../../../../../../problems/qmatroid-pure-multilinearity/im-results/inverse-pair-width-agent31.md), exact blob 54bcb5dd866e0c4acd9551ed860d444b047c2156. All n≥6 binary rank-two AU and dual at m=2n−5. New exact reduction, factorial-moment rank-pattern count, finite threshold m≥205 and 99 exact witnesses below; logarithmically growing sufficient-width gap. Please independently review Laurent polynomial nonidentity and moment error, factorization certificate, and scoped priority. Not a complete solution of original §7(c), no count increment.

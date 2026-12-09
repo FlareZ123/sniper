@@ -1,0 +1,10 @@
+p=2 e=1 n=3 ranks=[1, 2, 3] mod=[1, 0, 1, 1] maps=1200 extra_maps=138 extra_elements=138 min_extra_restriction_rank=2
+p=2 e=1 n=5 ranks=[1, 2, 3, 4] mod=[1, 0, 0, 1, 0, 1] maps=1200 extra_maps=51 extra_elements=129 min_extra_restriction_rank=2
+p=2 e=2 n=3 ranks=[1, 2, 3] mod=[1, 0, 0, 0, 0, 1, 1] maps=1500 extra_maps=379 extra_elements=379 min_extra_restriction_rank=2
+p=2 e=3 n=2 ranks=[1, 2] mod=[1, 0, 0, 0, 0, 1, 1] maps=600 extra_maps=0 extra_elements=0 min_extra_restriction_rank=None
+p=3 e=1 n=4 ranks=[1, 2, 3, 4] mod=[1, 0, 1, 1, 1] maps=4800 extra_maps=0 extra_elements=0 min_extra_restriction_rank=None
+p=3 e=1 n=5 ranks=[2, 3, 4, 5] mod=[1, 0, 0, 0, 2, 1] maps=1000 extra_maps=0 extra_elements=0 min_extra_restriction_rank=None
+p=3 e=2 n=2 ranks=[1, 2] mod=[1, 0, 1, 1, 1] maps=800 extra_maps=0 extra_elements=0 min_extra_restriction_rank=None
+p=5 e=1 n=3 ranks=[1, 2, 3] mod=[1, 0, 1, 1] maps=900 extra_maps=0 extra_elements=0 min_extra_restriction_rank=None
+p=5 e=1 n=4 ranks=[4] mod=[1, 0, 1, 1, 1] maps=150 extra_maps=0 extra_elements=0 min_extra_restriction_rank=None
+PASS 12150 maps; 568 with exceptional periods

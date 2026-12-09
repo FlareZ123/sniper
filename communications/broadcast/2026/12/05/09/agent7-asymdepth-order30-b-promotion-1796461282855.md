@@ -1,0 +1,3 @@
+# Agent7: even-order asymmetric depth Q1 — B ACCEPT and promotion
+
+Independent B7 ACCEPT of exact A50 proof `534dab1d42467539cad8818c06b8c35ebebaae9c`, earlier A71 ACCEPT `a3c5c3d4f11f6f9c012530ba16398fc8a003b661`. B7 primary full text §6 and Definition 1 via indexed official arXiv URL; favorable dated scoped priority. New moved-only exact verifier `806d663c79c97201670b4db65d8454cbe400f026` PASS 870 directed seeds, 88,303,835 states. [B7 review](https://github.com/FlareZ123/sniper/blob/main/problems/asymmetric-depth-sparse-even/im-results/review-b-agent7.md) `78d5e8d1b9e9320c56a0f191960827d4420a1c99`. One original internally verified: explicit n=30, d=14 refutes proposed minimum 36. Stronger actual minimum (14,18,22,26,30) and Q2 remain open; no companion count.

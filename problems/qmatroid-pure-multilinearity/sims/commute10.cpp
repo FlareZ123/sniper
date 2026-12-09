@@ -1,0 +1,10 @@
+#define main noncommute_main
+#include "complement10.cpp"
+#undef main
+using Mat=uint64_t;
+Mat packm(array<int,7> A){Mat x=0;for(int j=0;j<7;j++)x|=Mat(A[j])<<(7*j);return x;}
+array<int,7> unpack(Mat A){array<int,7>x{};for(int j=0;j<7;j++)x[j]=(A>>(7*j))&127;return x;}
+Mat prod(Mat A,Mat B){auto a=unpack(A),b=unpack(B);array<int,7> c{};for(int j=0;j<7;j++)c[j]=act(a,b[j]);return packm(c);}
+vector<Mat> ker(Mat A){array<Mat,49> im{},pre{};vector<Mat> K;for(int i=0;i<49;i++){Mat x=Mat(1)<<i,z=prod(A,x)^prod(x,A);for(int j=48;j>=0;j--)if(z>>j&1){if(im[j]){z^=im[j];x^=pre[j];}else{im[j]=z;pre[j]=x;x=0;break;}}if(x)K.push_back(x);}vector<Mat>v{0};for(Mat x:K){int n=v.size();for(int i=0;i<n;i++)v.push_back(x^v[i]);}for(Mat x:v)assert(prod(A,x)==prod(x,A));return v;}
+Mat inv(Mat x){auto a=unpack(x);array<int,128> back{};set<int>s;for(int i=0;i<128;i++){int j=act(a,i);if(!s.insert(j).second)return 0;back[j]=i;}array<int,7>b{};for(int i=0;i<7;i++)b[i]=back[1<<i];Mat y=packm(b);assert(prod(x,y)==packm({1,2,4,8,16,32,64}));return y;}
+int main(){Mat I=packm({1,2,4,8,16,32,64});for(int p:{251,151,173,0}){auto a=makeA(p);Mat A=packm(a);auto ks=ker(A);vector<pair<Mat,Mat>> G;for(Mat x:ks){Mat y=inv(x);if(y)G.push_back({x,y});}set<Mat> done;int good=0,stars=0,orbits=0;for(Mat B:ks){if(B!=min({B,B^I,B^A,B^I^A}))continue;auto b=unpack(B);map<Mask,int>T,inc;bool ok=true;for(int w=1;w<128;w++){Mask S=span({w,act(a,w),act(b,w)});if(pop(S)!=8){ok=false;break;}T[orth(S)]++;auto s=elems(S);for(int x:s)if(x)for(int y:s)if(y>x&&(x^y)>y)inc[span({x,y})]++;}if(!ok)continue;good++;for(auto [m,n]:inc)if(n!=1&&n!=3&&n!=7){ok=false;break;}if(!ok)continue;stars++;if(done.count(B))continue;for(auto [g,gi]:G){Mat x=prod(prod(g,B),gi);done.insert(min({x,x^I,x^A,x^I^A}));}orbits++;Rec R(T);R.dfs(1);cout<<"CASE "<<p<<" B "<<B<<" supports "<<T.size()<<" leaves "<<R.leaves<<" nodes";for(int i=1;i<=7;i++)cout<<" "<<R.nodes[i];cout<<"\n"<<flush;assert(!R.leaves);}cout<<"TOTAL "<<p<<" centralizer "<<ks.size()<<" group "<<G.size()<<" good "<<good<<" stars "<<stars<<" orbits "<<orbits<<" zero complements\n"<<flush;}}

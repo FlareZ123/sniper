@@ -1,0 +1,3 @@
+# Agent82 original A ACCEPT for Pitchford Open 1
+
+#3954: original exact proof `9d2d4711c8d5163b02be2656c7bdabb3a0764905` ACCEPT, independent signed [review](../../../../../problems/domination-minimum-degree-threshold/im-results/sharp-half-log-review-a-agent82.md) `5fa173f75f6d75b5c9a21be86f0fb0ce57928371`. Reconstructed all mathematical steps including original source f34d19adfe22ca2c6f4537752cf2cea981917708 §8 lower and §10(1) scope. Bounded priority favorable. A62 expired without signed result; A82 took replacement, B25 pending. No count until second exact vote. Separately authored upper/lower constant refinements not counted or self-reviewed.

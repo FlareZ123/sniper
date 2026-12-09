@@ -1,0 +1,76 @@
+name: rho-Naples exact primary-source byte evidence
+run-name: Ferrari-Verciani 2610.20267v1 literal source evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch exact version and inspect raw TeX, without extraction or execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 40 --max-filesize 16777216 -o /tmp/naples-src.bin https://arxiv.org/e-print/2610.20267v1
+          python3 - <<'PY'
+          import gzip, hashlib, io, json, re, tarfile
+          from pathlib import Path
+          raw=Path('/tmp/naples-src.bin').read_bytes()
+          assert 0<len(raw)<=16777216
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          if raw.startswith(b'\x1f\x8b'):
+              with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:
+                  expanded=z.read(50331649)
+          else:
+              expanded=raw
+          assert len(expanded)<=50331648
+          members=[]
+          try:
+              archive=tarfile.open(fileobj=io.BytesIO(expanded),mode='r:')
+          except tarfile.ReadError:
+              assert b'\\documentclass' in expanded and len(expanded)<=4194304
+              members=[('single.tex',expanded)]
+          else:
+              with archive:
+                  for j,m in enumerate(archive):
+                      assert j<1000
+                      if m.isfile() and m.name.lower().endswith(('.tex','.ltx')):
+                          assert m.size<=4194304 and len(members)<100
+                          f=archive.extractfile(m)
+                          assert f is not None
+                          with f:
+                              data=f.read(m.size+1)
+                          assert len(data)==m.size
+                          members.append((m.name,data))
+          assert members and sum(len(b) for _,b in members)<=4194304
+          print(json.dumps({'arxiv_id':'2610.20267v1','archive_bytes':len(raw),'archive_sha256':sha(raw)}))
+          terms={
+              'realizer_open':rb'which\s+up-sets.{0,300}?realizers.{0,150}?open',
+              'antichain_open':rb'antichain\s+of\s+its\s+minimal\s+elements.{0,200}?open',
+              'further_work':rb'fully\s+understand\s+the\s+minimal\s+elements\s+of\s+realizers',
+              'principal_filters':rb'filters.{0,100}?principal\s+up-sets.{0,100}?realizers',
+              'budget_cap':rb'r_\{?i\}?.{0,70}?i\s*-\s*1',
+              'parking_backward_forward':rb'backward.{0,350}?forward',
+          }
+          for name,data in members:
+              assert b'\x00' not in data and len(name)<=512
+              encoding='utf-8-sig'
+              try:
+                  data.decode(encoding,errors='strict')
+              except UnicodeDecodeError as e:
+                  encoding='non-UTF8; ASCII queries are raw byte matches'
+                  print(json.dumps({'member':name,'invalid_utf8_offset':e.start,'invalid_byte_hex':data[e.start:e.start+1].hex()}))
+              pre=data.split(b'\\begin{document}',1)[0]
+              decl=[m.group(0).decode('ascii','backslashreplace') for m in re.finditer(rb'\\usepackage\s*(?:\[[^\]\r\n]{1,60}\])?\s*\{(?:inputenc|fontenc)\}',pre)]
+              print(json.dumps({'member':name,'bytes':len(data),'sha256':sha(data),'encoding':encoding,'declared_input_packages':decl}))
+              for label,pat in terms.items():
+                  hits=list(re.finditer(pat,data,re.I|re.S))
+                  print(json.dumps({'member':name,'query':label,'count':len(hits),'first_lines':[1+data.count(b'\n',0,m.start()) for m in hits[:6]]}))
+              # Keep all text quotations bounded: a single excerpt of <=25 words.
+              hit=re.search(terms['realizer_open'],data,re.I|re.S)
+              if hit:
+                  excerpt=b' '.join(hit.group().split()[:25])[:400]
+                  print(json.dumps({'member':name,'excerpt':excerpt.decode('ascii','backslashreplace')}))
+          PY

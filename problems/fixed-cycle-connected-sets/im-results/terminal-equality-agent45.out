@@ -1,0 +1,6 @@
+n=2: admissible=1, weighted optimum records=6
+n=3: admissible=2, weighted optimum records=12
+n=4: admissible=16, weighted optimum records=62
+n=5: admissible=328, weighted optimum records=720
+n=6: admissible=14064, weighted optimum records=22740
+PASS networks=14411, weighted optimum records=23540, neutral exceptions=913, sterile exceptions=81, B=0 core-three records=63

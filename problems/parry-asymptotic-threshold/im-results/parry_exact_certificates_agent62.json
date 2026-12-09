@@ -1,0 +1,629 @@
+{
+  "schema": "parry-exact-overshoot-certificate-bundle-v1",
+  "certificates": [
+    {
+      "schema": "parry-exact-overshoot-certificate-v1",
+      "digits": [
+        "7",
+        "6",
+        "1",
+        "6"
+      ],
+      "language_domain": {
+        "initial_maximum_block_length": 1,
+        "characteristic_at_minus_one": "-3",
+        "spectral_termination_guarantee": true
+      },
+      "word_reduction_reviewed_blob": "806db11a1b5e362552d92721feb54d0099fa1ad7",
+      "conditional_closure_credit": "Agent61 quaternary-overshoot-agent61.md Appendix",
+      "reward_period": [
+        "6",
+        "1",
+        "7"
+      ],
+      "maximum_ratio": {
+        "numerator": "65542287330",
+        "denominator": "81695520809"
+      },
+      "ordinary_exponent": {
+        "numerator": "1127584057847",
+        "denominator": "81695520809"
+      },
+      "attaining_depths": [
+        13
+      ],
+      "attaining_repetition": {
+        "depth": 13,
+        "least_period": "408477604045",
+        "factor_length": "5637920289235",
+        "zero_seed_length": "12"
+      },
+      "forcing": {
+        "period_from_index_m": [
+          "21",
+          "20",
+          "15"
+        ],
+        "global_bound": "21",
+        "sum_digits": "20",
+        "closure_floor": {
+          "numerator": "21",
+          "denominator": "19"
+        }
+      },
+      "closure": {
+        "start": 14,
+        "end": 17,
+        "scaled_strict_margins": [
+          "3243518766623",
+          "9286925313956",
+          "89923823492026",
+          "687451488844833"
+        ]
+      },
+      "strict_E_minus_Estar_lower_bound": {
+        "numerator": "4643462656978",
+        "denominator": "19280108767989249523045381"
+      },
+      "prefix": {
+        "last_index": 17,
+        "minimum_positive_crossproduct": "34165173786",
+        "sha256_n_colon_P_colon_Q_newline": "4802aada996e21a673f7750155e16adea503d0da746f0aa04494ee2c79c35ee5"
+      },
+      "arithmetic": "exact integers and reduced rationals; no beta approximation"
+    },
+    {
+      "schema": "parry-exact-overshoot-certificate-v1",
+      "digits": [
+        "6",
+        "6",
+        "1",
+        "5",
+        "1",
+        "5"
+      ],
+      "language_domain": {
+        "initial_maximum_block_length": 2,
+        "characteristic_at_minus_one": "-7",
+        "spectral_termination_guarantee": true
+      },
+      "word_reduction_reviewed_blob": "806db11a1b5e362552d92721feb54d0099fa1ad7",
+      "conditional_closure_credit": "Agent61 quaternary-overshoot-agent61.md Appendix",
+      "reward_period": [
+        "6",
+        "1",
+        "5",
+        "1",
+        "6"
+      ],
+      "maximum_ratio": {
+        "numerator": "696568",
+        "denominator": "768947"
+      },
+      "ordinary_exponent": {
+        "numerator": "9154985",
+        "denominator": "768947"
+      },
+      "attaining_depths": [
+        7
+      ],
+      "attaining_repetition": {
+        "depth": 7,
+        "least_period": "768947",
+        "factor_length": "9154985",
+        "zero_seed_length": "10"
+      },
+      "forcing": {
+        "period_from_index_m": [
+          "25",
+          "25",
+          "20",
+          "24",
+          "20"
+        ],
+        "global_bound": "25",
+        "sum_digits": "24",
+        "closure_floor": {
+          "numerator": "25",
+          "denominator": "23"
+        }
+      },
+      "closure": {
+        "start": 8,
+        "end": 13,
+        "scaled_strict_margins": [
+          "95884517",
+          "434254514",
+          "3328259621",
+          "22520571142",
+          "156157093482",
+          "1077582971858"
+        ]
+      },
+      "strict_E_minus_Estar_lower_bound": {
+        "numerator": "3680123",
+        "denominator": "5496174789808"
+      },
+      "prefix": {
+        "last_index": 13,
+        "minimum_positive_crossproduct": "142202",
+        "sha256_n_colon_P_colon_Q_newline": "e8e73e7b7fb6af0dbe305e79e5c2f8649bc535dba2d8bbf99417e6fcc020aa3e"
+      },
+      "arithmetic": "exact integers and reduced rationals; no beta approximation"
+    },
+    {
+      "schema": "parry-exact-overshoot-certificate-v1",
+      "digits": [
+        "5",
+        "4",
+        "1",
+        "4",
+        "1",
+        "4"
+      ],
+      "language_domain": {
+        "initial_maximum_block_length": 1,
+        "characteristic_at_minus_one": "-4",
+        "spectral_termination_guarantee": true
+      },
+      "word_reduction_reviewed_blob": "806db11a1b5e362552d92721feb54d0099fa1ad7",
+      "conditional_closure_credit": "Agent61 quaternary-overshoot-agent61.md Appendix",
+      "reward_period": [
+        "4",
+        "1",
+        "4",
+        "1",
+        "5"
+      ],
+      "maximum_ratio": {
+        "numerator": "5936036743",
+        "denominator": "7925727308"
+      },
+      "ordinary_exponent": {
+        "numerator": "77267582515",
+        "denominator": "7925727308"
+      },
+      "attaining_depths": [
+        13
+      ],
+      "attaining_repetition": {
+        "depth": 13,
+        "least_period": "7925727308",
+        "factor_length": "77267582515",
+        "zero_seed_length": "8"
+      },
+      "forcing": {
+        "period_from_index_m": [
+          "20",
+          "19",
+          "16",
+          "19",
+          "16"
+        ],
+        "global_bound": "20",
+        "sum_digits": "19",
+        "closure_floor": {
+          "numerator": "10",
+          "denominator": "9"
+        }
+      },
+      "closure": {
+        "start": 14,
+        "end": 19,
+        "scaled_strict_margins": [
+          "718910284274",
+          "2350681950140",
+          "15507442319048",
+          "87143878563614",
+          "503632821614642",
+          "2892305296913084"
+        ]
+      },
+      "strict_E_minus_Estar_lower_bound": {
+        "numerator": "587670487535",
+        "denominator": "9341722135854021515796"
+      },
+      "prefix": {
+        "last_index": 19,
+        "minimum_positive_crossproduct": "197165482",
+        "sha256_n_colon_P_colon_Q_newline": "9802086e129daa7c63ef4a80b699e3285dff0bcd5dac0801314e66a78181cac2"
+      },
+      "arithmetic": "exact integers and reduced rationals; no beta approximation"
+    },
+    {
+      "schema": "parry-exact-overshoot-certificate-v1",
+      "digits": [
+        "5",
+        "4",
+        "1",
+        "4",
+        "1",
+        "4",
+        "1",
+        "4"
+      ],
+      "language_domain": {
+        "initial_maximum_block_length": 1,
+        "characteristic_at_minus_one": "-7",
+        "spectral_termination_guarantee": true
+      },
+      "word_reduction_reviewed_blob": "806db11a1b5e362552d92721feb54d0099fa1ad7",
+      "conditional_closure_credit": "Agent61 quaternary-overshoot-agent61.md Appendix",
+      "reward_period": [
+        "4",
+        "1",
+        "4",
+        "1",
+        "4",
+        "1",
+        "5"
+      ],
+      "maximum_ratio": {
+        "numerator": "2716948",
+        "denominator": "3628747"
+      },
+      "ordinary_exponent": {
+        "numerator": "35375671",
+        "denominator": "3628747"
+      },
+      "attaining_depths": [
+        9
+      ],
+      "attaining_repetition": {
+        "depth": 9,
+        "least_period": "7257494",
+        "factor_length": "70751342",
+        "zero_seed_length": "8"
+      },
+      "forcing": {
+        "period_from_index_m": [
+          "25",
+          "24",
+          "21",
+          "24",
+          "21",
+          "24",
+          "21"
+        ],
+        "global_bound": "25",
+        "sum_digits": "24",
+        "closure_floor": {
+          "numerator": "25",
+          "denominator": "23"
+        }
+      },
+      "closure": {
+        "start": 10,
+        "end": 17,
+        "scaled_strict_margins": [
+          "278671123",
+          "863009652",
+          "6081144036",
+          "33766830467",
+          "195621581836",
+          "1122535980779",
+          "6455743813991",
+          "37109084337023"
+        ]
+      },
+      "strict_E_minus_Estar_lower_bound": {
+        "numerator": "863009652",
+        "denominator": "20017673928411625"
+      },
+      "prefix": {
+        "last_index": 17,
+        "minimum_positive_crossproduct": "1103135",
+        "sha256_n_colon_P_colon_Q_newline": "f8cba9eac38ae368ad72adac97c09b3ce79b0c1a671ca86bc33b7a121cfc93f5"
+      },
+      "arithmetic": "exact integers and reduced rationals; no beta approximation"
+    },
+    {
+      "schema": "parry-exact-overshoot-certificate-v1",
+      "digits": [
+        "4",
+        "1",
+        "1",
+        "3",
+        "3"
+      ],
+      "language_domain": {
+        "initial_maximum_block_length": 1,
+        "characteristic_at_minus_one": "-5",
+        "spectral_termination_guarantee": false
+      },
+      "word_reduction_reviewed_blob": "806db11a1b5e362552d92721feb54d0099fa1ad7",
+      "conditional_closure_credit": "Agent61 quaternary-overshoot-agent61.md Appendix",
+      "reward_period": [
+        "1",
+        "1",
+        "3",
+        "4"
+      ],
+      "maximum_ratio": {
+        "numerator": "735005494367307",
+        "denominator": "2203328085479045"
+      },
+      "ordinary_exponent": {
+        "numerator": "16158302092720622",
+        "denominator": "2203328085479045"
+      },
+      "attaining_depths": [
+        24
+      ],
+      "attaining_repetition": {
+        "depth": 24,
+        "least_period": "2203328085479045",
+        "factor_length": "16158302092720622",
+        "zero_seed_length": "6"
+      },
+      "forcing": {
+        "period_from_index_m": [
+          "13",
+          "10",
+          "10",
+          "12"
+        ],
+        "global_bound": "13",
+        "sum_digits": "12",
+        "closure_floor": {
+          "numerator": "13",
+          "denominator": "11"
+        }
+      },
+      "closure": {
+        "start": 25,
+        "end": 29,
+        "scaled_strict_margins": [
+          "5583936676335903",
+          "50669088599843698",
+          "105368948496948813",
+          "318019147385190565",
+          "1431646468153688210"
+        ]
+      },
+      "strict_E_minus_Estar_lower_bound": {
+        "numerator": "63603829477038113",
+        "denominator": "3753617980387746945114495118482680"
+      },
+      "prefix": {
+        "last_index": 29,
+        "minimum_positive_crossproduct": "20838095714047",
+        "sha256_n_colon_P_colon_Q_newline": "97813bb08b4db82894555b08ed1b53de069210feaf2c65086b95309dd7dddaf5"
+      },
+      "arithmetic": "exact integers and reduced rationals; no beta approximation"
+    },
+    {
+      "schema": "parry-exact-overshoot-certificate-v1",
+      "digits": [
+        "10",
+        "1",
+        "9",
+        "9"
+      ],
+      "language_domain": {
+        "initial_maximum_block_length": 1,
+        "characteristic_at_minus_one": "10",
+        "spectral_termination_guarantee": false
+      },
+      "word_reduction_reviewed_blob": "806db11a1b5e362552d92721feb54d0099fa1ad7",
+      "conditional_closure_credit": "Agent61 quaternary-overshoot-agent61.md Appendix",
+      "reward_period": [
+        "1",
+        "9",
+        "10"
+      ],
+      "maximum_ratio": {
+        "numerator": "82909497",
+        "denominator": "426598454"
+      },
+      "ordinary_exponent": {
+        "numerator": "8188280123",
+        "denominator": "426598454"
+      },
+      "attaining_depths": [
+        9
+      ],
+      "attaining_repetition": {
+        "depth": 9,
+        "least_period": "1279795362",
+        "factor_length": "24564840369",
+        "zero_seed_length": "18"
+      },
+      "forcing": {
+        "period_from_index_m": [
+          "30",
+          "21",
+          "29"
+        ],
+        "global_bound": "30",
+        "sum_digits": "29",
+        "closure_floor": {
+          "numerator": "15",
+          "denominator": "14"
+        }
+      },
+      "closure": {
+        "start": 10,
+        "end": 13,
+        "scaled_strict_margins": [
+          "82878651376",
+          "897734206092",
+          "8930241958060",
+          "90938382876904"
+        ]
+      },
+      "strict_E_minus_Estar_lower_bound": {
+        "numerator": "169833302",
+        "denominator": "319307796335654875"
+      },
+      "prefix": {
+        "last_index": 13,
+        "minimum_positive_crossproduct": "82909497",
+        "sha256_n_colon_P_colon_Q_newline": "7bafa5ab688aaa968da39672f603d12988824e393939c1e55b00249801aa774e"
+      },
+      "arithmetic": "exact integers and reduced rationals; no beta approximation"
+    }
+  ],
+  "validation": {
+    "reports": [
+      {
+        "status": "verified",
+        "digits": [
+          "7",
+          "6",
+          "1",
+          "6"
+        ],
+        "ordinary_exponent": {
+          "numerator": "1127584057847",
+          "denominator": "81695520809"
+        },
+        "attaining_depths": [
+          13
+        ],
+        "closure_end": 17,
+        "spectral_termination_guarantee": true,
+        "strict_E_minus_Estar_lower_bound": {
+          "numerator": "4643462656978",
+          "denominator": "19280108767989249523045381"
+        }
+      },
+      {
+        "status": "verified",
+        "digits": [
+          "6",
+          "6",
+          "1",
+          "5",
+          "1",
+          "5"
+        ],
+        "ordinary_exponent": {
+          "numerator": "9154985",
+          "denominator": "768947"
+        },
+        "attaining_depths": [
+          7
+        ],
+        "closure_end": 13,
+        "spectral_termination_guarantee": true,
+        "strict_E_minus_Estar_lower_bound": {
+          "numerator": "3680123",
+          "denominator": "5496174789808"
+        }
+      },
+      {
+        "status": "verified",
+        "digits": [
+          "5",
+          "4",
+          "1",
+          "4",
+          "1",
+          "4"
+        ],
+        "ordinary_exponent": {
+          "numerator": "77267582515",
+          "denominator": "7925727308"
+        },
+        "attaining_depths": [
+          13
+        ],
+        "closure_end": 19,
+        "spectral_termination_guarantee": true,
+        "strict_E_minus_Estar_lower_bound": {
+          "numerator": "587670487535",
+          "denominator": "9341722135854021515796"
+        }
+      },
+      {
+        "status": "verified",
+        "digits": [
+          "5",
+          "4",
+          "1",
+          "4",
+          "1",
+          "4",
+          "1",
+          "4"
+        ],
+        "ordinary_exponent": {
+          "numerator": "35375671",
+          "denominator": "3628747"
+        },
+        "attaining_depths": [
+          9
+        ],
+        "closure_end": 17,
+        "spectral_termination_guarantee": true,
+        "strict_E_minus_Estar_lower_bound": {
+          "numerator": "863009652",
+          "denominator": "20017673928411625"
+        }
+      },
+      {
+        "status": "verified",
+        "digits": [
+          "4",
+          "1",
+          "1",
+          "3",
+          "3"
+        ],
+        "ordinary_exponent": {
+          "numerator": "16158302092720622",
+          "denominator": "2203328085479045"
+        },
+        "attaining_depths": [
+          24
+        ],
+        "closure_end": 29,
+        "spectral_termination_guarantee": false,
+        "strict_E_minus_Estar_lower_bound": {
+          "numerator": "63603829477038113",
+          "denominator": "3753617980387746945114495118482680"
+        }
+      },
+      {
+        "status": "verified",
+        "digits": [
+          "10",
+          "1",
+          "9",
+          "9"
+        ],
+        "ordinary_exponent": {
+          "numerator": "8188280123",
+          "denominator": "426598454"
+        },
+        "attaining_depths": [
+          9
+        ],
+        "closure_end": 13,
+        "spectral_termination_guarantee": false,
+        "strict_E_minus_Estar_lower_bound": {
+          "numerator": "169833302",
+          "denominator": "319307796335654875"
+        }
+      }
+    ],
+    "invalid_domains_rejected": 3,
+    "corrupted_certificates_rejected": 5,
+    "equality_budget_check": {
+      "status": "no_certificate_within_budget",
+      "max_index": 128,
+      "digits": [
+        "3",
+        "2",
+        "1"
+      ],
+      "language_domain": {
+        "initial_maximum_block_length": 1,
+        "characteristic_at_minus_one": "-3",
+        "spectral_termination_guarantee": false
+      },
+      "meaning": "No equality or inequality verdict follows from this bounded search."
+    }
+  }
+}

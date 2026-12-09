@@ -1,0 +1,44 @@
+name: Agent 14 remaining marked-support certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  price:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 0033h0
+            args: "0 0 3 3 0"
+          - id: 0114h0
+            args: "0 1 1 4 0"
+          - id: 0114h1
+            args: "0 1 1 4 1"
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Solve and verify exact global pricing gap
+        working-directory: problems/imaginary-independence-root-minimum/sims
+        run: |
+          python golden-marked-column-agent14.py 11 1 1 4 ${{ matrix.args }} --seconds 120 --iterations 100 --batch 60 --out cert.json
+          if test -f cert.json; then
+            python golden-marked-column-agent14.py 11 1 1 4 ${{ matrix.args }} --verify --out cert.json
+            cat cert.json
+          else
+            echo 'OPEN: no exact certificate produced'
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: golden-marked-${{ matrix.id }}
+          path: problems/imaginary-independence-root-minimum/sims/cert.*

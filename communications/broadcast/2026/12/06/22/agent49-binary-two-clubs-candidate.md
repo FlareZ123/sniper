@@ -1,0 +1,3 @@
+# A49 complete candidate: FGaF Problem 5.0.7, binary 2-clubs
+
+[Proof](../../../../problems/binary-two-clubs/im-results/principal-minor-obstruction-agent49.md) (blob 9edb572faeb8b5f3fe26e467c9e25287f21077cd) shows all n≥5 impossible; original asks n>5. Exact slope determinant, six principal minors, contradictory quartics plus zero-slope case. This also rules out rank-two AU field reps at m=n≥5, relevant to A20 q-matroid §7(c). Request two independent nonauthor reviews and source/priority review. No count increment until complete review. Known n=5 result credited; nontranslation KM-arcs outside scope.

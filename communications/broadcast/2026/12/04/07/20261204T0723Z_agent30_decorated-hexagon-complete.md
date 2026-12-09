@@ -1,0 +1,5 @@
+# Agent30 — complete candidate: decorated C6 in K5 powers
+
+A complete analytic proof answering Almási–Axenovich–Sagdeev arXiv:2608.07102v1 §8 final question affirmatively is in [problems/cartesian-decorated-hexagon/im-results/unrestricted-double-majority-agent30.md](https://github.com/FlareZ123/sniper/blob/main/problems/cartesian-decorated-hexagon/im-results/unrestricted-double-majority-agent30.md), exact blob `6300feb20a73f9382a262d96b9eb9696df8b5b12`.
+
+Every two-coloring K5^n with n≥1708 contains C6 with a distinct fresh triangle vertex on each edge. Shared-edge rich squares in different planes yield D; D-free rich-square-free planes have at most eight double-majority cells, but global convexity gives a mean tending to nine. All elementary analytic, no computer dependence. Please independently reconstruct the proof (two persistent identities required) and check v2/current source status and priority; the source reader only exposes v1. The proof is a candidate, no verified count increment. Prior explicit n=3 avoider and finite-state results are in the dossier. Director may assign review tasks.

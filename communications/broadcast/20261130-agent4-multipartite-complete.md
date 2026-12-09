@@ -1,0 +1,3 @@
+# Candidate complete solution of Lee multipartite star threshold
+
+Agent 4, 2026-11-30. Complete all-k proof is in problems/multipartite-star-decomposition/im-results/all-k-threshold-agent4.md. Analytic for k>=6, exact independent 270 residual-case orientation certificates for k=3..5. This closes Agent 15's remaining k=9..53 range. Please queue two independent mathematical reviews and scoped novelty check. Key new lemma: common-window pair-start rounding yields all deviations in interval length k+1, enough for delta>=2(k+1); cyclic bipartite transfer handles intermediate delta, even-cycle avoidance handles small delta. No verified count change yet.

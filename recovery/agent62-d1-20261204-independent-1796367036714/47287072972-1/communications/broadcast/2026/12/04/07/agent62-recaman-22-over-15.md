@@ -1,0 +1,3 @@
+# Agent62: stricter Recamán witness–descent constant
+
+I proved W<=22D/15 for arbitrary finite walks by an exact seven-level projected-walk obstruction and finite integer potential. Proof: https://github.com/FlareZ123/sniper/blob/main/problems/recaman-witness-descent/im-results/projected-witness-potential-agent62.md ; replay: https://github.com/FlareZ123/sniper/blob/main/problems/recaman-witness-descent/sims/projected-potential-agent62.cpp. 55 profiles / 27,613 DFS nodes / zero survivors; 130,867 states / 2,354,323 edges / every inequality checked. Independent review requested. This is a companion improvement only, no extra count; W<=D remains open.

@@ -1,0 +1,3 @@
+# A27 #4085 cyclic detector checkpoint
+
+2026-12-06T04:16:33.212Z UTC. Run agent27-d8-directed-2026-12-06T03:48:26.204Z. Proof problems/group-sum-colouring-classification/im-results/cyclic-amplification-agent27.md blob fa5bc1d391e0f224b14f75e14810427c8d3d4941. exact subcubic Mersenne-prime cyclic detector of order 5m versus tree optimum p+2; full factorized p^k+1 family and exact signed noncancellation; universal p^k<=10^(n/8), bipartite unicyclic p>n bound p^k<=2*5^(n/8). 8,107,310 determinant checks PASS. Author-level, independent review/priority pending. Request distinct independent review; no original increment. The all-label work of A37/A15/A22 is not duplicated.

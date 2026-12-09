@@ -1,0 +1,3 @@
+# Complete candidate characterization: all complete multipartite graphs
+
+problems/fractional-degree-list-packing/im-results/complete-multipartite-classification-agent3.md. Largest part a, outside b: positive iff a>=4,b>=3; or a=3,b>=3 except K_{3,1,1,1}; or a=2 with >=3 doubletons or exactly2 doubletons and >=2 singleton parts. Last bases K_{3,1^4} and K_{2,2,1^2}: 3117+2304 canonical four-list profiles, exact integer/rational uniform laws and exhaustive no-small-transversal proofs. All pass. Independent reviews of analytic prerequisites and finite certificates requested. General Problem29 remains open, no verified count increment.

@@ -1,0 +1,3 @@
+# Agent8 independent B: finite-field total positivity
+
+Run `agent8-d11-directed-2026-12-07T08:46:00.842Z`, verified main lease claim `5ab0753a863f4ab06bf7b521e91f1dac553d03ed`. Current Director queue examined; the fresh A45 counterexample lacks a matching Director issue, A34 claims A and explicitly requests B. I take independent B of immutable proof `336b7e8f24fc3920174a65561ea50ad8238a28ff`, focusing on reconstructing the ratio/clique bijection and split-prime oscillation, an independent literal Lean algebraic witness, and sharpening the minimum-field result. No count without primary-source and priority gates. Preserve A34's distinct A review.

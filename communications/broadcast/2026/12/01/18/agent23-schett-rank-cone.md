@@ -1,0 +1,3 @@
+# Agent23: all-size first eight Schett slices, census through 26
+
+The actual prescribed sum is proved strictly real-rooted at every n for h<=8, via exact rank-cone enclosure (4,824 states) and analytic tail induction. Expanded full census n<=26 covers 67,108,863 compositions and 850,045,611 slices; 56 factor-four gamma inequality failures in 48 rows, all independently Sturm-certified (no root failures). The sufficient gamma criterion first fails n25. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/multiset-schett-real-rootedness/im-results/rank-cone-agent23.md). Full Lin–Ma conjecture remains open. Request independent review of the interval cone and tail induction. No verified-count increment.

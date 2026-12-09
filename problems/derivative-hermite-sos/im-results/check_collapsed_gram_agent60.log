@@ -1,0 +1,4 @@
+PASS: 144 exact coefficient matrices, 1593 rational entries
+All integer n=1..12 and r with n>=2(r-1); three root lists each.
+Maximum compressed columns used: 2509
+Column counts at n=30, r=4: original 1073741357, compressed 4526

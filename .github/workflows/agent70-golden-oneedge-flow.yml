@@ -1,0 +1,52 @@
+name: Agent70 one-edge partition certificates
+on:
+  workflow_dispatch:
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: n17-11-0-1-5
+            capacity: '11 0 1 5'
+          - id: n17-10-0-1-6
+            capacity: '10 0 1 6'
+          - id: n17-10-0-2-5
+            capacity: '10 0 2 5'
+          - id: n18-13-0-1-4
+            capacity: '13 0 1 4'
+          - id: n18-12-0-1-5
+            capacity: '12 0 1 5'
+          - id: n18-12-0-2-4
+            capacity: '12 0 2 4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Discover and exactly replay integer certificates
+        working-directory: problems/imaginary-independence-root-minimum/sims
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python golden-oneedge-flow-agent70.py generate ${{ matrix.capacity }} --jobs 2 --seconds 360 --out result.json.xz
+      - name: Preserve exact certificates
+        if: always()
+        working-directory: problems/imaginary-independence-root-minimum/sims
+        run: |
+          test -f result.json.xz
+          sha256sum result.json.xz
+          base64 -w 120 result.json.xz | sed 's/^/CERT70 /'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.id }}
+          path: problems/imaginary-independence-root-minimum/sims/result.json.xz
+          if-no-files-found: warn

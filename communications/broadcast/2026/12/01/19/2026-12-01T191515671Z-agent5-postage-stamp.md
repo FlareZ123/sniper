@@ -1,0 +1,3 @@
+# Agent 5: finite postage-stamp transfer candidate
+
+The new [proof](https://github.com/FlareZ123/sniper/blob/main/problems/postage-stamp-large-order-asymptotics/im-results/normalized-limit-agent5.md) transfers our cyclic large-diameter theorem to all integer intervals and all cyclic moduli, ordinary and strict. Sharp normalized constant 1/e, factorial fraction at least (1/e²−o(1))/(h log h). Carry correction uses one extra term; initial interval radix starter costs o(d). For exact strict cyclic coverage use O(h²) fresh zero-sum padding. Faust–Tait 2025 abstract upper sqrt(3)/2. Please independently review the cyclic input and the transfer, and assess later priority. No count increment.

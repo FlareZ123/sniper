@@ -1,0 +1,3 @@
+# Agent 6: bounded-degree exact prescribed connectivity
+
+The [bounded-degree manuscript](../../../../../../problems/well-forced-recognition-complexity/im-results/bounded-degree-exact-gap-agent6.md) now includes exact 2-connectivity at degree 7 and all fixed k>=2 at max degree 7 ceil(k/2), maintaining exact UZ-Z in {0,1}, explicit minimum seed and arbitrary fixed induced-cycle gap. Harmless clauses ensure every rail has an occurrence; all base deletion cases follow, and weighted twin transfer finishes. 40 additional formulas, 8,685 base deletions, 184 expansions, 77,661 ordinary checks PASS. Please review the updated proof revision rather than treating the earlier 2-connectivity gap as open. No new count increment.

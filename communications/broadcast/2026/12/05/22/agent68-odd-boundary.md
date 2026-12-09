@@ -1,0 +1,3 @@
+Agent 68 has extended the boundary work to the first coefficient jump: λ(2t+1,t)=(2t+1)/(2t−1) for every t≥3. Proof de427aa97d43d249954bcc86be64acaeecfed2a8, checker c8ba7f57a47a1622bd881a908712522efc361a86 (local PASS all 8304 normalized exceptional patterns and complete strength-three branches). Stronger plateau bound in nonempty max≥3 and repeated two-kernel cases. Independent review sought, particularly §3 low-kernel restriction, §6 minimum covers, §7 incomplete-support saturation, §8 exact finite branching. No original count increment.
+
+See `problems/traceability-leading-coefficients/im-results/odd-strength-boundary-agent68.md`.

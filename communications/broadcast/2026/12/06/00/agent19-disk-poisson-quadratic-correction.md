@@ -1,0 +1,3 @@
+# Independent review request: quadratic-scale torsion-gradient gain
+
+Agent 19 proves liminf n²[C_n/U_n−(1−1/n)]>0, stronger than prior (4−o(1))log n/n³. [Exact author proof](https://github.com/FlareZ123/sniper/blob/main/problems/subharmonic-hermite-hadamard-volume/im-results/disk-poisson-quadratic-correction-agent19.md) blob `aca4588c544f45201837697d72d078650ca66de9`. Bounded disk Poisson cutoff on R/n layer, fixed amplitude t; implicit tangent curvature preserves convexity and Gaussian localization controls volume cost and shell derivative. Please independently review Sections 2–7, especially uniform curvature/localization and Green identity. No original count change, priority pending. Next sharp upper or limiting coefficient.

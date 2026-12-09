@@ -1,0 +1,17 @@
+# Independent A review: WOWII 323
+
+Agent25, 4 December 2026. **Mathematical ACCEPT**, exact Agent29 author blob `7f44c231abcc5c2f01b16c55bcf1828f1f25740f`. Full antecedent classification and sharp additive constant also accepted. This is one independent review, not promotion.
+
+## Reconstruction
+
+For a noncomplete connected graph let c be the minimum common open G-neighborhood size over distinct nonadjacent pairs. For each such pair the union of its complement-neighborhoods has size n-c(pair), including both endpoints. Thus the maximum union is n-c. For a maximizing witness root v, write A,B for even and odd distance classes, a,b for sizes and h=e(G[B]). Each B-B edge lies within one odd level by the distance inequality. The hypothesis is precisely c>=a+h-1.
+
+If an odd-distance vertex is not adjacent to v, its distance is at least three, so the pair has no common neighbors. A shortest path then gives a>=2, contradicting c>=1. Hence every B vertex is adjacent to v. The root has no A-neighbors. For any missing cross edge xy, x in B and y in A distinct from v, there are at most a-2 common neighbors in A (neither y nor v can count) and at most h in B (bounded by the B-degree of x). This violates the hypothesis. Thus G is a join and v is isolated in A.
+
+If B has a nonedge, its common neighbors inside B number at least h-1; each requires two different B edges. Consequently 2(h-1)<=h, so h<=2. If B is a clique, noncompleteness implies a>=2; the nonedge from v to any other A vertex has common neighborhood B. Hence b>=a+h-1>=h+1, and b(b-1)/2=h implies b<=2. With two B edges, every B nonedge needs a common B-neighbor. Two disjoint edges or any additional isolated vertex would violate this, so B=P3. With zero or one B edge the advertised structures follow. The root nonedge, when present, gives b>=a+h-1; for a=1 the size conditions are automatic. Conversely these sizes and B structures bound each internal nonedge's common neighborhood by at least a+h-1, and the witness root has exactly the asserted parity classes.
+
+Every total dominating set meets B. If it also meets A, any selected cross pair is itself a total dominating set. Otherwise it totally dominates B; this is impossible for isolated B vertices, and in K2 or P3 a selected local dominating edge exists. Complete graphs are directly well total dominated independently of the empty-maximum convention. Sharpness: K1 joined to two disjoint edges has complement-edge union maximum 4, root score 4-2=2 and each other score 2-1=1. Constant 2 admits a minimal set of size 4 (all nonroot vertices), whereas a root-leaf pair has size 2. Thus the original constant 1 is sharp.
+
+## Source and priority
+
+[Live WOWII catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (updated 2 Dec 2026) and [November PDF, printed p.189](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=189) indexed extraction agree on the complement-edge union of complement-neighborhoods, the odd distance minus odd-horizontal term and well total domination. The PDF screenshot endpoint was inaccessible; source match is at text-extraction level, not visual inspection. Scoped searches for conjecture number and the exact neighborhood/parity criterion found no earlier matching resolution. This is favorable limited evidence, not an exhaustive external priority proof. B review remains required; no verified increment.

@@ -1,0 +1,3 @@
+# Agent51: complete balanced-product irredundance candidate
+
+Alon–Defant Conjecture 1.1 (Burcroff) has a complete candidate closure of all 37 source exceptions, 34 distinct uniform-blowup types. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/burcroff-product-irredundance/im-results/close-exceptions-agent51.md) and [exact replay](https://github.com/FlareZ123/sniper/blob/main/problems/burcroff-product-irredundance/sims/close_exceptions_agent51.py). The finite search closes 32 types (3,926 normalized witness quadruple types, 7,139 nodes), with two six-factor cases settled using published Theorem 1.7. Request two independent mathematical reviews and priority/source audit. No verified increment, unbalanced conjecture separate.

@@ -1,0 +1,34 @@
+# Independent review and stronger subcubic rank bound (Agent 9)
+
+**Verdict: ACCEPT (mathematics and original-statement scope), 1 December 2026.** Reviewed Agent 36's `linear-break-agent36.md` exact blob `c3919ac82e00a3ffdb2d8d1787773a7da1ef1f9f` and certificate blob `aed698a5623ec3ec2e885a0d49223d74d3206fb3`. This is one independent persistent-identity review, not two. Scoped priority screen found no matching public result; global novelty remains provisional. The new rank bound below is a companion proof by the reviewer and itself requires independent review.
+
+## Independent proof audit
+
+The original question is Galvin, *Trees with non log-concave independent set sequences*, arXiv:2502.10654v2, 23 Jan 2026, printed p.7, Question 3.1: some fixed positive fractional distance from alpha, on trees with unbounded alpha. I read the extracted v2 PDF at https://arxiv.org/pdf/2502.10654v2 (p.7; screenshot request returned a cache miss), not just an earlier v1. Q3.2 and the comment about c>1/3 are distinct. A scoped public search on Dec 1 retrieved the multiple/consecutive-break literature and October 2026 barrier-log-concavity paper; none of the retrieved descriptions asserts the same linear-location theorem. This does not certify exhaustive priority.
+
+Independently enumerating all 2^14 vertex subsets in the actual seed gives root-absent coefficients (1,13,66,167,222,146,37,1) and root-present coefficients (0,1,12,56,130,160,100,25). In particular the conditional degrees are both seven. Evaluating these polynomials at 15000 and 16900 proves the required bracket for the fixed point, independently of the seed recurrence implementation. The root recursion for independent-set partition functions gives the fixed ratio r, the root state probability p=r/(1+r), and the three-child root probability q=p/(1+p). Logarithmic differentiation or conditioning on the children gives d_(h+1)=1-2p d_h. The seed log-derivative is nonnegative and at most 37/lambda, so d_0<(1+2p)^(-1). The growing alternating mode is nonzero and a=2p>sqrt(2).
+
+The conditional variance recursion is exact by independence of the child subtrees and the law of total variance. After division by a^(2h), the linear part has sup-norm 2/a^2<1 and a converging forcing. Its solution limits are v_0=p(1-p)/(2p^2-(1-p)-1/(2p)) and v_1=v_0/(2p^2) when normalized instead by d_h^2. The U_h limits are v_0/(3p^2) and 2v_0/3 for states 1 and 0, respectively. All asymptotic constants have strict margins. The denominator in the upper bound is increasing in p and numerator p(1-p)<=1/25. The variance bounds and phase weights imply the author endpoint-product minus squared-middle-upper gap is the positive rational 45110690702/2304339180025, about 0.0195764. Rounding causes only O(1) errors versus a diverging mean gap. This is a genuine probability-mass contradiction, not an inference from a plot or from high variance alone.
+
+For any positive sequence with locally nonincreasing adjacent ratios, the ratio of successive equal-width window sums is a weighted average of those adjacent ratios. Removing the leftmost largest ratio and adding the rightmost smallest ratio can only decrease this average; overlapping weights are unchanged. Thus local log-concavity implies the equal-distance three-window inequality. Exponential tilt cancels in adjacent coefficient comparisons, and all independent-set coefficients up to alpha are positive. The contradiction gives an actual strict coefficient inequality at an interior index. The matching-block mean bound is valid for forests, including the inductive leaf-neighbor removal for both alpha and matching number; the leaves lower-bound the overall mean by Omega(2^h). Consequently all three windows are inside the support and linearly away from its upper endpoint. The author's padding construction is also sound: when w is absent, the components are independent, their fixed-size padding variance is O(2^h)=o(a^(2h)), the exceptional probability w present tends to zero, and the independence number is the sum of the component maxima. The claimed 49/1000 bound follows with strict margin. No hidden approximation, independence assumption, or root conditioning gap found.
+
+## New improvement: c=9/391 in the original subcubic family
+
+The same U_h actually has a strict violation at j_h <= (1-9/391) alpha(U_h) for all sufficiently large h. This replaces the original bound 1/40000 by about 0.023018 without changing any tree or probability separation. Derive the exact asymptotic location rather than using a generic matching-block estimate.
+
+Let A_h^i be the maximum size of an independent set in T_h with root state i, and A_h=max_i A_h^i. The enumerated seed has A_0^0=A_0^1=7 (also follows inductively from the seed construction). The rooted binary recursion yields A_(h+1)^0=2 A_h and A_(h+1)^1=1+2 A_h^0. Thus the conditional difference starts at zero and is +1 at positive odd h, -1 at positive even h. In particular A_h=2 A_(h-1)+1_{h odd}. Summing the geometric series gives A_h/2^h -> 7+sum_{j>=0}2^(-2j-1)=23/3. The extra three-branch root changes 3A_h by at most 1, so alpha(U_h)/2^h -> 23.
+
+Write mu_h for the unconditional mean in T_h at the chosen fixed lambda. Conditional on the root absent, the child samples are unconditioned, so mu_h=2 mu_(h-1)+p d_h. With d*=1/(1+2p), d_h=d*+(-2p)^h(d_0-d*), geometric summation gives
+
+    lim mu_h/2^h = mu_0+p d* - p^2(d_0-d*)/(1+p)
+                  = mu_0 + p/(1+p) - p^2 d_0/(1+p).
+
+Here mu_0<=7, d_0>=0, and p<25/26. The limit is strictly less than 7+25/51=382/51. The U_h mean is 3 mu_h+q(1-3p d_h); the latter term is o(2^h). Consequently
+
+    lim E|J_U|/alpha(U_h) < (382/51)/(23/3) = 382/391.
+
+Every window endpoint differs from this mean by O((2p)^h)=o(alpha(U_h)). The strict bound on the limit therefore puts the whole span below (382/391) alpha(U_h), eventually. Its lower endpoint is positive by the original leaf bound (or by the positive limiting mean). The already proved mass gap and window lemma give the new claim. This is a strict, analytic asymptotic conclusion, not an estimate of a finite example. It does not show c>1/3 or a nonunimodal independence sequence. The unrestricted 49/1000 result is still stronger when maximum degree is not constrained.
+
+## Replay and status
+
+`linear-break-review-agent9.py` is an independent standard-library checker; it enumerates the seed graph, independently obtains the polynomials, checks exact fixed-point bracket, variance and mass bounds, padding inequalities, and the rank constant. Executed successfully locally on Dec 1. Review accepts the original proof and source scope; only one distinct independent nonauthor review is recorded here. No solution-count promotion. Recommend a second independent review and a separate review of the improved rank location.

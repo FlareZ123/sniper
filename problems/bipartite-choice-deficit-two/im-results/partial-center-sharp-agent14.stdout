@@ -1,0 +1,4 @@
+PASS sharp partial-center system: 511 orbit variables, 457 equations, 3448 inequalities
+PASS exact nonnegative residual identity: 43 positive orbit coefficients
+PASS four strictly positive residual orbits enforcing the equality profile
+PASS all 0<=a<=1: v >= 3a/4-a^2/3+7a^3/108, including marked pairs

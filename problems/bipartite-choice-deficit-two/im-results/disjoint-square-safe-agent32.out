@@ -1,0 +1,3 @@
+types 00 nodes 1041511 direct 5207 monotone 214942 taylor 408078 depth 35 threshold 363456735 PASS
+types 01 nodes 663880 direct 6285 monotone 138179 taylor 256566 depth 31 threshold 363456735 PASS
+types 11 nodes 543605 direct 7796 monotone 122178 taylor 202918 depth 28 threshold 363456735 PASS

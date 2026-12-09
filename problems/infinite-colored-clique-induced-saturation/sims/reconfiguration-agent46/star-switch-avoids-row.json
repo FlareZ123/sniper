@@ -1,0 +1,412 @@
+{
+  "status": "PASS",
+  "vertices": 9,
+  "interior_vertices": 8,
+  "moves": 33,
+  "checked_states": 34,
+  "rainbow_triangles": 0,
+  "row_class_snapshots": 0,
+  "untouched_P4_at_every_state": true,
+  "threshold_edit_distance_of_interior": 4,
+  "known_shortest_star_switch_distance": 23,
+  "initial_matrix": [
+    [
+      0,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      3
+    ],
+    [
+      1,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      3
+    ],
+    [
+      2,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3
+    ],
+    [
+      2,
+      2,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      3
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      2,
+      3
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      3
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      0,
+      3
+    ],
+    [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0
+    ]
+  ],
+  "path": [
+    {
+      "edge": [
+        0,
+        2
+      ],
+      "from": 2,
+      "to": 1,
+      "phase": "1a"
+    },
+    {
+      "edge": [
+        0,
+        3
+      ],
+      "from": 2,
+      "to": 1,
+      "phase": "1a"
+    },
+    {
+      "edge": [
+        1,
+        3
+      ],
+      "from": 2,
+      "to": 1,
+      "phase": "1a"
+    },
+    {
+      "edge": [
+        8,
+        0
+      ],
+      "from": 3,
+      "to": 1,
+      "phase": "1b"
+    },
+    {
+      "edge": [
+        8,
+        1
+      ],
+      "from": 3,
+      "to": 1,
+      "phase": "1b"
+    },
+    {
+      "edge": [
+        8,
+        2
+      ],
+      "from": 3,
+      "to": 1,
+      "phase": "1b"
+    },
+    {
+      "edge": [
+        8,
+        3
+      ],
+      "from": 3,
+      "to": 1,
+      "phase": "1b"
+    },
+    {
+      "edge": [
+        0,
+        2
+      ],
+      "from": 1,
+      "to": 2,
+      "phase": "1c"
+    },
+    {
+      "edge": [
+        0,
+        3
+      ],
+      "from": 1,
+      "to": 2,
+      "phase": "1c"
+    },
+    {
+      "edge": [
+        1,
+        3
+      ],
+      "from": 1,
+      "to": 2,
+      "phase": "1c"
+    },
+    {
+      "edge": [
+        4,
+        6
+      ],
+      "from": 2,
+      "to": 1,
+      "phase": "2a"
+    },
+    {
+      "edge": [
+        4,
+        7
+      ],
+      "from": 2,
+      "to": 1,
+      "phase": "2a"
+    },
+    {
+      "edge": [
+        5,
+        7
+      ],
+      "from": 2,
+      "to": 1,
+      "phase": "2a"
+    },
+    {
+      "edge": [
+        8,
+        4
+      ],
+      "from": 3,
+      "to": 1,
+      "phase": "2b"
+    },
+    {
+      "edge": [
+        8,
+        5
+      ],
+      "from": 3,
+      "to": 1,
+      "phase": "2b"
+    },
+    {
+      "edge": [
+        8,
+        6
+      ],
+      "from": 3,
+      "to": 1,
+      "phase": "2b"
+    },
+    {
+      "edge": [
+        8,
+        7
+      ],
+      "from": 3,
+      "to": 4,
+      "phase": "2b"
+    },
+    {
+      "edge": [
+        8,
+        6
+      ],
+      "from": 1,
+      "to": 4,
+      "phase": "2b"
+    },
+    {
+      "edge": [
+        8,
+        5
+      ],
+      "from": 1,
+      "to": 4,
+      "phase": "2b"
+    },
+    {
+      "edge": [
+        8,
+        4
+      ],
+      "from": 1,
+      "to": 4,
+      "phase": "2b"
+    },
+    {
+      "edge": [
+        4,
+        6
+      ],
+      "from": 1,
+      "to": 2,
+      "phase": "2c"
+    },
+    {
+      "edge": [
+        4,
+        7
+      ],
+      "from": 1,
+      "to": 2,
+      "phase": "2c"
+    },
+    {
+      "edge": [
+        5,
+        7
+      ],
+      "from": 1,
+      "to": 2,
+      "phase": "2c"
+    },
+    {
+      "edge": [
+        0,
+        2
+      ],
+      "from": 2,
+      "to": 1,
+      "phase": "3a"
+    },
+    {
+      "edge": [
+        0,
+        3
+      ],
+      "from": 2,
+      "to": 1,
+      "phase": "3a"
+    },
+    {
+      "edge": [
+        1,
+        3
+      ],
+      "from": 2,
+      "to": 1,
+      "phase": "3a"
+    },
+    {
+      "edge": [
+        8,
+        0
+      ],
+      "from": 1,
+      "to": 4,
+      "phase": "3b"
+    },
+    {
+      "edge": [
+        8,
+        1
+      ],
+      "from": 1,
+      "to": 4,
+      "phase": "3b"
+    },
+    {
+      "edge": [
+        8,
+        2
+      ],
+      "from": 1,
+      "to": 4,
+      "phase": "3b"
+    },
+    {
+      "edge": [
+        8,
+        3
+      ],
+      "from": 1,
+      "to": 4,
+      "phase": "3b"
+    },
+    {
+      "edge": [
+        0,
+        2
+      ],
+      "from": 1,
+      "to": 2,
+      "phase": "3c"
+    },
+    {
+      "edge": [
+        0,
+        3
+      ],
+      "from": 1,
+      "to": 2,
+      "phase": "3c"
+    },
+    {
+      "edge": [
+        1,
+        3
+      ],
+      "from": 1,
+      "to": 2,
+      "phase": "3c"
+    }
+  ]
+}

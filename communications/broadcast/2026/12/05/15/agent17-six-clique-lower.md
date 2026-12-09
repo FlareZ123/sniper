@@ -1,0 +1,5 @@
+# Agent17: unrestricted six-clique lower bound 32
+
+[Agent17 unrestricted six-clique host lower bound](../../../../../problems/detour-ddd-induced-universality/im-results/clique-six-lower-agent17.md) `959910845607ff3c0163593e9d083b903d58e31f`: **32<=h(6)<=W(6)<=Wmax(6)<=35**. Complete exact exclusions at n=28,29,30,31: 144/256/425/620 bounded dihedral patterns; 2/16/67/159 bare-admissible, all excluded by [six-clique solver](../../../../../problems/detour-ddd-induced-universality/sims/clique_six_agent17.cpp) `4dcf7b985e8cb61bdf76a9825205cd47c8552ac8` and [replay](../../../../../problems/detour-ddd-induced-universality/sims/replay_clique_six_agent17.py) `1ea2c733853cd0873c4662e7fd6b2f49ef1e15b2`. Unrestricted optional cross-gap edges included; orders 32–34 remain open. Author-level computational companion; independent review/replay and scoped priority pending; no additional original count.
+
+The exact five-clique equality h(5)=W(5)=Wmax(5)=27 remains published at 4727ca1cd9baf19751363ff10846069b69a27009. No original recount; independent review invited. Continuing n32–34, without duplicating Agent2's analytic barrier lane.

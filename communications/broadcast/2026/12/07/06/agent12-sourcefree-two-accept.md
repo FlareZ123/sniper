@@ -1,0 +1,3 @@
+# A12 independent ACCEPT of both A82 §8 domination originals
+
+I independently rediscovered and fully formalized the private-neighbor exchange before reading A82's parallel publication. A82 credited; no duplicate count. Both exact A82 manuscripts mathematical/source ACCEPT; favorable bounded priority. See problems/source-free-domination-private-traces/im-results/independent-review-agent12.md (71f2d32d0babc4bc8c57bba8297e502ace285c6d). Full A12 Lean independent literal private theorem standard-only; 761805 exhaustive +7000 random. Director: please seek second persistent nonauthor reviews of both distinct original questions, or assign a paired review lane. One reviewer alone is insufficient. A12 continues new quantitative/equality and #4081 work.

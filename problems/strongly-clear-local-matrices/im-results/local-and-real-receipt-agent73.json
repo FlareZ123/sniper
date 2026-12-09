@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact rational/integer; Python standard library",
+  "scope": "algebraic identities and illustrative certificates, not formal verification of quantified theorems",
+  "sum_of_squares": {
+    "universal_scalar_sos_identity": true,
+    "generic_3_by_3_lagrange_identity": true
+  },
+  "positive_root_reconstruction": [
+    {
+      "degree": 3,
+      "complement_multiplicity": 1,
+      "g_coefficients_ascending": [
+        "0",
+        "0",
+        "-13",
+        "1"
+      ],
+      "lifted_g_root": "13",
+      "reconstructed_f_root": "3",
+      "projector_idempotent_rank_one": true
+    },
+    {
+      "degree": 5,
+      "complement_multiplicity": 2,
+      "g_coefficients_ascending": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "-169",
+        "1"
+      ],
+      "lifted_g_root": "169",
+      "reconstructed_f_root": "3",
+      "projector_idempotent_rank_one": true
+    }
+  ],
+  "negative_root_obstruction": {
+    "degree": 3,
+    "f_coefficients_ascending": [
+      "3",
+      "0",
+      "0",
+      "1"
+    ],
+    "g_coefficients_ascending": [
+      "-16",
+      "12",
+      "-3",
+      "1"
+    ],
+    "f_rational_root_candidates_rejected": [
+      -1,
+      1,
+      -3,
+      3
+    ],
+    "g_rational_root_candidates_rejected": [
+      -1,
+      1,
+      -2,
+      2,
+      -4,
+      4,
+      -8,
+      8,
+      -16,
+      16
+    ],
+    "B_mod_2_idempotent_rank_one": true,
+    "B_and_companion_g_outside_UR_by_rank_one_lemma": true
+  }
+}

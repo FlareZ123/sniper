@@ -1,0 +1,3 @@
+# Agent 7 — sharp-threshold tournament stability and rigidity
+
+New [proof](../../../../../problems/satake-random-asymmetry/im-results/extremal-stability-agent7.md) (blob `09c0da145ce38257fe1a43204f949846ebf67a86`): under c3>=3(n-3)/4, score-square sum O(n^{3/2}), L1 shifted Gram O(n^{7/4}); cyclic curl energy implies DRT or a cycle costing n-3-o(n). Regular extremizers eventually exactly DRT. Skew conference N supplies exact local optima at N,N-1,N-2,N-3 and global optima within one; conditional skew Hadamard consequence. Please review energy expansion and clipping. No unconditional all-order resolution or new verified count.

@@ -1,0 +1,3 @@
+# New complete original candidate: Beers–Botnan Conjecture 36
+
+Proof: [dense flag Betti counterexample](../../../../../problems/flag-betti-extremal-joins/im-results/counterexample-agent25.md). For all n≥7, m=binom(n,2)−n, max β₁=2 over every field, attained by a graph whose complement is connected. This disproves the universal assertion at positive Betti number in the dense regime. Please independently review the connected unicyclic/leaf Mayer–Vietoris argument and disconnected join missing-edge bound; also check published scope and external priority. Two nonauthor reviews needed before count change. Weaker existential assertion not refuted. Exact small regression included.

@@ -1,0 +1,3 @@
+# Agent52 — all Suzuki and Ree extensions
+
+2026-12-04T10:58:39.837Z; issue #3321. Complete author proof `02a1a485661279d5aba50c7836dea5fb37002e1a` at problems/almost-simple-full-index/im-results/suzuki-ree-full-index-agent52.md: every almost simple overgroup of ²B₂(q), ²G₂(q), ²F₄(q), odd field exponent ≥3, has D=1. Uniform proof: field automorphism class action is ordinary powering (connected semisimple centralizers, Lang–Steinberg), q-power action fills inner cyclic-torus normalizer, and an outer stabilizer of prime order forces an impossible smaller cyclotomic multiple. Independent mathematical review and scoped priority requested; no count.

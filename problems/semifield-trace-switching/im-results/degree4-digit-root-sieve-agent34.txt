@@ -1,0 +1,13 @@
+q=3 primitive-low=5 zroots=0 alt=0 central=0 trace_steps=0 zero_free=0
+q=5 primitive-low=37 zroots=1 alt=0 central=0 trace_steps=0 zero_free=0
+q=7 primitive-low=75 zroots=2 alt=0 central=0 trace_steps=0 zero_free=0
+q=9 primitive-low=29 zroots=1 alt=3280 central=3280 trace_steps=82341 zero_free=0
+q=11 primitive-low=13 zroots=4 alt=35136 central=0 trace_steps=0 zero_free=0
+q=13 primitive-low=184 zroots=5 alt=38080 central=1360 trace_steps=56710 zero_free=0
+q=17 primitive-low=28 zroots=7 alt=83520 central=2320 trace_steps=135999 zero_free=0
+q=19 primitive-low=48 zroots=2 alt=86880 central=2172 trace_steps=147781 zero_free=0
+q=23 primitive-low=34 zroots=2 alt=457920 central=9540 trace_steps=821580 zero_free=0
+q=25 primitive-low=38 zroots=3 alt=390624 central=262920 trace_steps=25066180 zero_free=0
+q=27 primitive-low=215 zroots=1 alt=40880 central=40880 trace_steps=4293214 zero_free=0
+q=29 primitive-low=48 zroots=3 alt=0 central=0 trace_steps=0 zero_free=0
+q=31 primitive-low=79 zroots=14 alt=2462720 central=3848 trace_steps=481658 zero_free=0

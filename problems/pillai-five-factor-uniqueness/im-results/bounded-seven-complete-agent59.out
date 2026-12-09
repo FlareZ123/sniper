@@ -1,0 +1,39 @@
+# Completed bounded k7 final branches, author run (OMP_NUM_THREADS=2)
+./joint 8193613126657808805087106 7 7 0 11 11 2 4294967295 2 4294967295 122 122
+sieve 806412395
+primes 41459253
+tasks 39338
+# 203/203 second-prime groups complete, hits=0.
+PREFIX DONE k=7 p=11 p2=379 hits=0 sec=1410.19
+PREFIX DONE k=7 p=11 p2=373 hits=0 sec=1410.75
+GROUP DONE k=7 p=11 hits=0 sec=1410.75
+k=7 nodes=1,1,204,39338,9532775,0, caps=3813787 empty=0 transform=0 ttries=0 fixed-transform=0 fttries=0 product=0 qtries=0 halfsum=0 stries=0 known=995475716 pairs=2863 modpass=7 terminal=0 xtries=0 jointnodes=6741199 jointq=1986395 jointc=1325301538738 jointj=995472851 hits=0
+DONE tasks=39338 sec=1410.75
+
+./joint3 8193613126657808805087106 7 7 0 13 13 2 4294967295 2 4294967295 122 122
+sieve 806412395
+primes 41459253
+tasks 2443
+# 45/45 second-prime groups complete, hits=0.
+PREFIX DONE k=7 p=13 p2=67 hits=0 sec=74.6319
+PREFIX DONE k=7 p=13 p2=61 hits=0 sec=180.681
+GROUP DONE k=7 p=13 hits=0 sec=180.681
+k=7 nodes=1,1,46,2443,344181,122162977, caps=133828 empty=0 transform=0 ttries=0 fixed-transform=0 fttries=0 product=53487 qtries=116292 halfsum=0 stries=0 known=24115459 pairs=4507604 modpass=15833 terminal=122132711 xtries=0 jointnodes=192554 jointq=44657254 jointc=208868791018 jointj=24115454 hits=0
+DONE tasks=2443 sec=180.682
+
+# v3 known-witness regression, OMP_NUM_THREADS=1
+./joint3 6416126252574496763933 7 7 0 17 17 41 41 127 127 122 122
+CANDIDATE k=7 c=122 n=6416126252574496763933 factors=17,41,127,277,4549,20323,2830433
+PREFIX DONE k=7 p=17 p2=41 hits=1 sec=0.00801072
+GROUP DONE k=7 p=17 hits=1 sec=0.00805803
+k=7 nodes=1,1,1,1,106,4103, caps=34 empty=0 transform=0 ttries=0 fixed-transform=0 fttries=0 product=3 qtries=3 halfsum=0 stries=0 known=420 pairs=233 modpass=5 terminal=4101 xtries=0 jointnodes=78 jointq=10695 jointc=8637346 jointj=420 hits=1
+DONE tasks=1 sec=0.00807451
+
+# v4 known-witness regression, OMP_NUM_THREADS=1
+./joint4 6416126252574496763933 7 7 0 17 17 41 41 127 127 122 122
+CANDIDATE k=7 c=122 n=6416126252574496763933 factors=17,41,127,277,4549,20323,2830433
+PREFIX DONE k=7 p=17 p2=41 hits=1 sec=0.00732378
+GROUP DONE k=7 p=17 hits=1 sec=0.00744251
+TASK DONE k=7 p=17 p2=41 p3=127 c=122:122 hits=1
+k=7 nodes=1,1,1,1,106,0, caps=34 empty=0 transform=0 ttries=0 fixed-transform=0 fttries=0 product=1 qtries=1 halfsum=0 stries=0 known=30 pairs=1 modpass=1 terminal=395 xtries=0 jointnodes=81 jointq=14799 jointc=9664077 jointj=425 hits=1
+DONE tasks=1 sec=0.0075077

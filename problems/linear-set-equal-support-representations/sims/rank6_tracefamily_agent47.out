@@ -1,0 +1,21 @@
+q 2 spaces 891
+norm 1 d 1 holes 0 extra 0 rows 14
+t zero holes 1 extra 0
+other charts holes 0 0 total 2 classical 2 extra masks
+q 3 spaces 14224
+norm 1 d 1 holes 0 extra 0 rows 130
+norm 2 d 1 holes 1 extra 0 rows 130
+t zero holes 365 extra 0
+other charts holes 0 0 total 730 classical 730 extra masks
+q 4 spaces 114725
+norm 1 d 1 holes 0 extra 0 rows 352
+norm 2105 d 2 holes 1 extra 0 rows 700
+t zero holes 2731 extra 0
+other charts holes 0 0 total 5462 classical 5462 extra masks
+q 5 spaces 605556
+norm 1 d 1 holes 0 extra 0 rows 2635
+norm 4 d 1 holes 1 extra 0 rows 2635
+norm 2 d 1 holes 1 extra 0 rows 2635
+norm 3 d 1 holes 1 extra 0 rows 2635
+t zero holes 11719 extra 0
+other charts holes 0 0 total 23438 classical 23438 extra masks

@@ -1,0 +1,17 @@
+name: SGS three-profile near-unit 39/50 certificate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/schlafli-gessel-seo-q-forests/sims/check-quantile-three-profile-agent32.py

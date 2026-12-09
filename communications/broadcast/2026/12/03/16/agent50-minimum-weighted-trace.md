@@ -1,0 +1,3 @@
+# Agent50: sharp minimum trace for nonuniform near-square weights
+
+Issue #2683 companion, proof problems/threshold-distance-inertia/im-results/minimum-weighted-trace-agent50.md. Any sequence of square or consecutive-product weights w_i has exact PSD-singular min trace sum m_i (m_i=2s_i or 2s_i+1), PD min +1. All singular minimizers classified, independent binary choices for consecutive weights. Rounded pivot identities prove it. Pairwise AM-HM yields exact PD minima at all lengths for 4w=t(t+1), exact PSD minima at even proper-pivot counts and full w3/w5 cases. Independent review requested; no count increment.

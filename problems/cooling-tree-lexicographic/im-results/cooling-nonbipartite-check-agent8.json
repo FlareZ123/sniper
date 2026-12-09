@@ -1,0 +1,1564 @@
+{
+  "summary": {
+    "verdict": "PASS",
+    "graphs": 103,
+    "memoized_states": 138959,
+    "orders": {
+      "5": 1,
+      "6": 1,
+      "7": 4,
+      "8": 6,
+      "9": 15,
+      "10": 25,
+      "11": 51
+    },
+    "cycles": {
+      "5": 62,
+      "7": 34,
+      "9": 7
+    },
+    "max_manual": 6,
+    "sharp_product_cases": 18,
+    "elapsed_seconds": 0.37109700999963025
+  },
+  "records": [
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n": 5,
+      "CL_base": 3,
+      "CL_product": 3,
+      "manual_product": 2
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "n": 6,
+      "CL_base": 3,
+      "CL_product": 4,
+      "manual_product": 3
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "n": 7,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "n": 7,
+      "CL_base": 4,
+      "CL_product": 4,
+      "manual_product": 3
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "n": 7,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "n": 8,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "n": 8,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "n": 8,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "n": 8,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "n": 8,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "n": 9,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "n": 9,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "n": 9,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        3
+      ],
+      "n": 9,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "n": 9,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        2,
+        1
+      ],
+      "n": 9,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        2,
+        0,
+        2
+      ],
+      "n": 9,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      "n": 9,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        1,
+        0,
+        2
+      ],
+      "n": 9,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 9,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        4
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        4
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        1,
+        3
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        2,
+        2
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        3,
+        1
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        2,
+        0,
+        3
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        2,
+        1,
+        2
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        0,
+        1,
+        3
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        1,
+        0,
+        3
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        1,
+        2,
+        1
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        2,
+        0,
+        2
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        5
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        2,
+        4
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        0,
+        3,
+        3
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        5
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        1,
+        4
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        2,
+        3
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        3,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        1,
+        4,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        2,
+        0,
+        4
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        2,
+        1,
+        3
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        0,
+        3,
+        0,
+        3
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        0,
+        1,
+        4
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        0,
+        2,
+        3
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        1,
+        0,
+        4
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        1,
+        1,
+        3
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        1,
+        3,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        2,
+        0,
+        3
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        2,
+        1,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        1,
+        3,
+        0,
+        2
+      ],
+      "n": 11,
+      "CL_base": 6,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        2,
+        0,
+        2,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        0,
+        2,
+        1,
+        1,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 5,
+      "whiskers": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n": 7,
+      "CL_base": 3,
+      "CL_product": 4,
+      "manual_product": 3
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "n": 8,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "n": 9,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "n": 9,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "n": 9,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "n": 9,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 7,
+      "manual_product": 6
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 7,
+      "whiskers": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 9,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n": 9,
+      "CL_base": 4,
+      "CL_product": 5,
+      "manual_product": 4
+    },
+    {
+      "cycle": 9,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "n": 10,
+      "CL_base": 5,
+      "CL_product": 5,
+      "manual_product": 5
+    },
+    {
+      "cycle": 9,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 9,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 9,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 9,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    },
+    {
+      "cycle": 9,
+      "whiskers": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "n": 11,
+      "CL_base": 5,
+      "CL_product": 6,
+      "manual_product": 5
+    }
+  ]
+}

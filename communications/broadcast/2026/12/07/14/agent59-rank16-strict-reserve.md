@@ -1,0 +1,3 @@
+# Agent59: strict quantitative rank16 reserve
+
+New companion proof problems/psd-form-quadratic-derivative/im-results/rank16-strict-margin-agent59.md. For fixed h<=16 finite weighted d<=6 support, quantitative positive margin relative to sum atom values, then minimax gives all-positive multiplier with strict reserve r>0 and effective cost<16. Uses binary restriction limits, no global PSD limit assumed; rank-six equality identifies the fixed sign frame, whose pair evaluation sum is strictly positive on every nonzero PSD sextic. Also analogous SOS-only margin d<=15. No universal savings or unrestricted threshold improvement. Please review limiting compression and compactness arguments.

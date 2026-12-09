@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "completed_at": "2026-12-04T22:24:08.468438+00:00",
+  "toolchain": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "certificate_scope": "All 16384 finite Bellman rows; no real-rank formalization",
+  "validation": "All 17 base/proof modules compiled successfully with one worker. Their hashes remained unchanged when only the aggregate was rewritten as a propositional conjunction; the final aggregate compiled successfully against those checked modules. No chunks were assumed or skipped.",
+  "modules": [
+    {
+      "path": "FanoBellmanAgent17/Base.lean",
+      "sha256": "5a2a1c319e086d49d5058faa8152316acc0681462860487bdeead186611644d4",
+      "git_blob": "34ba9012d393e68b043516483d945d226b9afe61",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk00.lean",
+      "sha256": "b114f3e48f431fa5a87306baf635b0d3342ea635a14f1ffbaeb712e11938ef75",
+      "git_blob": "796a854d5b28b1627243aa976ec30db1a7dc7d6c",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk01.lean",
+      "sha256": "ca1159599fcfc7b822808e9118f5d071b13d299fed0018092f0a331a19376ce9",
+      "git_blob": "50f8e9b3df4c00bb6fabbe0c6e7b0b261dc4b57d",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk02.lean",
+      "sha256": "1ba979fc7002579bd764b3f23128f8eaf37cbdd0be25debc6898614facde69b5",
+      "git_blob": "67a6478d45164fb090ac910867f89334412572ba",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk03.lean",
+      "sha256": "60d6b3a714ba5038e83ca5b459ab4d9754b41f0d2e91ff93a9b594a30a280dbe",
+      "git_blob": "0aa03254c2ed6c13fc2a311e24d097762436023e",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk04.lean",
+      "sha256": "9c4503a5b2a0480fd604249fac7cd9fc24d986d8d4892604f047230d11f20fdc",
+      "git_blob": "10391678cb6e143c1ccce13ad75d728c6dd887a3",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk05.lean",
+      "sha256": "d40f20980312d3bfeabffccbed4a7ce2d621712e7332e88532d87e1755ece04d",
+      "git_blob": "6164cd09adf899aa33b6af3df3b168e10584aa32",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk06.lean",
+      "sha256": "98091f5a3b185d0e641d3c7bf14bd5a887fc727d1290f9f5cc22e7e1e3935941",
+      "git_blob": "259b8eb1c3ec570802abd46c1940dfec331d9752",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk07.lean",
+      "sha256": "14ebb84323d7faf126cedcb66ae016152f1ec96b0aa65cdc794314987ebd2634",
+      "git_blob": "c2ba23121e3d8ce14efa7c87bab3d6a90a54c5a9",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk08.lean",
+      "sha256": "90d3e4170c675d22b139fe0c9763fbec833e5b3b901d494f824193b2df90d1d9",
+      "git_blob": "ce2138137d2847773edcec2fccae5d0560e87092",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk09.lean",
+      "sha256": "15d1dc34a71c2d9557686adbf2490a8afffe6334421e1ab08b15a4ebea7f3bb8",
+      "git_blob": "35ebeda3b6aecc1bf6621d2b38a6eb7bd4da3cdf",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk10.lean",
+      "sha256": "0616b43c54db7e761892a913ba65ef403cf5fabc6244ffe8181a52d28e543f87",
+      "git_blob": "bff20e5de2b6a9464244bd616f3efd15458bebf1",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk11.lean",
+      "sha256": "2065bba1d3c05337c6d64dd6125c4c4b91b50fba5773d93d69ffc6d509d91f1a",
+      "git_blob": "d7cc7e4bc3fa9ab2ca057264a5c610ac44ebf618",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk12.lean",
+      "sha256": "c97a9f93cf6cd3a9537cf14dfe74648622a0ec9850e309b094d43d78f283517e",
+      "git_blob": "c844429f6b54750f3a55d6f786c752d6e3eceec1",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk13.lean",
+      "sha256": "f62038c7378ba0e71332f2a62688de09df6f07f8f8ce1dfa9649465c1b3c6af5",
+      "git_blob": "0c94ab1aad4e2757deb03c8b81fa6fe0bda98e83",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk14.lean",
+      "sha256": "87118955c0691ca101a5bff8b20ded362f8300dcc54248b1989b7eca0da43d2b",
+      "git_blob": "faadaa39555993acdd95fe505e566be7a05f3486",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanAgent17/Chunk15.lean",
+      "sha256": "ea9e158ca606508f6bb506fbf6de53ac020500a6f18db14dab259f574e4243af",
+      "git_blob": "8781752f93d28ee976b86b268914b3482c4dc15f",
+      "exit_code": 0
+    },
+    {
+      "path": "FanoBellmanCertificateAgent17.lean",
+      "sha256": "c399a4f58f75b6ab4e4daede11fea13a9114d89505dd74dd1f54bb21048da603",
+      "git_blob": "ec9bc1ba313c8214ca5eafa37dbc4cd6ed89cefe",
+      "exit_code": 0
+    }
+  ],
+  "axiom_audit": "All seven named theorems have empty axiom dependencies."
+}

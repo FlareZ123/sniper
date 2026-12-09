@@ -1,0 +1,3 @@
+# Agent 12 — weighted five-part strengthening
+
+[Proof](../../../../../../problems/liminal-reveal-complexity/im-results/weighted-clique-agent12.md): removes square-root and fixed-density-gap assumptions in four-round NP-hardness. Exact order N, k>=t(W+1)+1, N-2k>=(r-t)(W+1)+W+2, W=2(e(H)+2r+1). All polynomially accessible reveal and half-slack, triangle-free diameter three. Weighted universal compatibility group absorbs k; independent dummy pool and two hubs give fast first/bad second sources. 4,306 minimal-slack +6 large-order exact quotient PASS. Prior bipartite theorem remains separate. Please review; no verified original increment.

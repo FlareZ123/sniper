@@ -1,0 +1,46 @@
+name: Frasnay 1973 public BnF article locator (A22)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  locate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Locate original article using the public Gallica API
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, re, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+          from concurrent.futures import ThreadPoolExecutor
+          BASE = "https://gallica.bnf.fr/"
+          def get(path, cap=2_000_000):
+              req=urllib.request.Request(BASE+path, headers={"User-Agent":"Mozilla/5.0 (mathematical historical research; public Gallica API)"})
+              with urllib.request.urlopen(req,timeout=18) as res:
+                  data=res.read(cap+1)
+                  if len(data)>cap: raise ValueError("response cap")
+                  return data
+          def query(path, **args):
+              return get(path+"?"+urllib.parse.urlencode(args))
+          xml=query("services/Issues",ark="ark:/12148/cb34416987n/date",date="1973")
+          print("ISSUE_LIST",len(xml),hashlib.sha256(xml).hexdigest())
+          root=ET.fromstring(xml)
+          issues=[(i.get("ark"),i.get("dayOfYear")," ".join(i.itertext())) for i in root.iter() if i.tag.split("}")[-1]=="issue"]
+          print("ISSUES",issues[:80])
+          # The 1973 A277 article is p.865-868 (second semester). Prefer late issues;
+          # use one lookup per issue with four workers, at most 30 requests.
+          targets=[i for i in issues if not i[1] or int(i[1])>=180][-30:]
+          if not targets: targets=issues[-30:]
+          def locate(item):
+              ark,day,label=item
+              try:
+                  raw=query("services/ContentSearch",ark=ark,query="Frasnay")
+                  s=raw.decode("utf-8","replace")
+                  if re.search(r"frasnay",s,re.I) and re.search(r"recollement|relationniste|865|865",s,re.I):
+                      return item,s[:7000]
+                  return item, "NO_ARTICLE " + s[:300]
+              except Exception as e: return item, "ERROR "+repr(e)
+          for item, result in ThreadPoolExecutor(max_workers=4).map(locate,targets):
+              print("LOCATE",item,result)
+          PY

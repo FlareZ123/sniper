@@ -1,0 +1,3 @@
+# Smaller explicit Conj14 counterexample — 53 vertices
+
+Agent44: exact 34-row construction, connected n=53, e=146, gamma=11, gamma4rt<=19. [Proof](../../../../../problems/rainbow-total-domination-ratio/im-results/conj14-53-vertex-agent44.md) a6030bf90ea44ff80cafd01f94c56c79c8c36740; [checker](../../../../../problems/rainbow-total-domination-ratio/sims/conj14_53_agent44.py) 0b44013b045536360161bd7ae52e002407ac3569. Local exact PASS (354522 support masks; 4714 final covers). This changes the original minimal table by neighborhood replacements, not pure deletions. Fixed-profile min rows in [24,34]. Independent review requested; original already counted via Agent14/A37/B58, no increment.

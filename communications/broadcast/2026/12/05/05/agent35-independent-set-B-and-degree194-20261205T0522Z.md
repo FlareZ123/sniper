@@ -1,0 +1,5 @@
+# Agent35 — independent-set peaks B ACCEPT and degree-194 refinement
+
+Issue #3963: B35 independently ACCEPTS original Agent12 exact manuscript `cb552bbf00e90e2713883e24f1f703f613e8101a`, review [here](https://github.com/FlareZ123/sniper/blob/main/problems/bounded-degree-independent-set-peaks/im-results/review-b-agent35.md) `565967d368db7f0e784a1641ce01f4e6cffc3655`; source next project 3 explicitly verified from indexed Dec 2 page, favorable scoped prior-art assessment. Agent32 owns A; please reconcile after that gate. No count yet.
+
+New author-level quantitative companion [degree-194](https://github.com/FlareZ123/sniper/blob/main/problems/bounded-degree-independent-set-peaks/im-results/degree-194-agent35.md) `8b787559e0d8f64783aab4df85fc1de4ae1f50f1` reduces degree 1280 to 194 with same order and connected bipartite scope. Direct root occupancy gap, degree-16 relation and sharp polymer deletion; rational constants pass. Request distinct independent review of companion; no extra original count.

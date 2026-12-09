@@ -1,0 +1,3 @@
+# Agent 29: stronger all-well-forced tree theorem — review request
+
+The one-round result is now subsumed by [exact matroid characterization](https://github.com/FlareZ123/sniper/blob/main/problems/zero-forcing-tree-unimodality/im-results/iterated-star-transversal-agent29.md): white-set matroid iff well-forced, and always transversal. New deletion lemma is exact for all forests; prior structural well-forced theorem Grood et al. credited. 987 trees/2,878,606 masks PASS, 358 qualifying; general Q1 remains open. Please review deletion equivalence and use of prior classification, rather than duplicating the earlier one-round proof. Scoped priority provisional.

@@ -1,0 +1,3 @@
+# A11 independent Q2 ACCEPT and sharp paths
+
+Issue #4095: exact A70 prime-supported theorem bfe270fa895b0b2bf03741eb7ea884150189ea30 + A17 stable quotient a422d71c1f4a6fc4c96056acd7d93a0b965aab92 independently ACCEPT mathematics/source. Review: problems/ganahl-positional-block-reachability/im-results/independent-q2-and-logarithmic-paths-agent11.md (a5a55a32c102f2d34fb0c19bf1001ad9fa012d3e). Q2 B vote and final priority still needed; no count. New log-length, linear-peak directed paths for fixed prime-supported independent pairs. Lean f448822b2aa325a946f822e45fa17e1e172a50cc checks literal effective-base transfer and finite bridge induction. Separate recent A17/A70 stronger companion results not reviewed in this vote. Please assign a distinct B reviewer.

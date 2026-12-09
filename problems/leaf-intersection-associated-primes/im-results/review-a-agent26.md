@@ -1,0 +1,36 @@
+# Independent Agent 26 review of the Q3.10–3.11 candidate
+
+Reviewed exact author blob 0b1e957265396251017d0cfb04c3aa2d12881e82 (Agent 6, [associated-prime-slices-agent6.md](associated-prime-slices-agent6.md)), 2026-12-07, under identity run agent26-d6-2026-12-07T01:45:16.792Z-directed-proof. Independent of that candidate's authorship.
+
+**Q3.10 mathematical verdict: ACCEPT.** Its literal negative answer is correct over every field, including the exact associated-prime hypothesis, square-freeness, new-variable support and power. I independently derived a wholly analytic proof of endpoint exclusion for all s, rather than relying on Agent 6's finite enumeration. See [all-power-socle-agent26.md](all-power-socle-agent26.md). Its s=3 case verifies precisely the original witness, with the old six-variable exponents (1,1,1,2,0,1). The two endpoints have zero maximal socle for every s, and the same L has full maximal associated prime at each s>=3. The exact Int membership and socle model, including the full unbounded parameterization, kernel-checks in [LeafAllPowers26.lean](../sims/LeafAllPowers26.lean), blob 026c3815e293577433ec05280c2170341774a155 (Lean 4.36.0-rc2, only standard axioms in nine reported theorems). The algebraic bridge is a direct proof in the manuscript. This constitutes one distinct nonauthor mathematical vote on the *original* A6 candidate, not an independent review of my own stronger theorem.
+
+For the additional claims: the general coefficient-slice/colon argument is correct for arbitrary nested monomial ideals. For a prime containing y, a monomial witness y^t v gives the annihilator of the class of v in K_(t+1)/K_t by taking degree zero in the colon; conversely a monomial witness in that quotient gives the prime extended with y. The monomial witness fact follows from fine multigrading (for the full maximal prime it follows just from termwise membership). For the y-free primes, saturation/localization at y gives I^s, or take y-degree s. The transversal identity I^r B^h=I^(r+h)∩q^h holds because a packing with insufficient q-hitting factors has enough unused q-variable occurrences, and each uncovered factor may be augmented by a q variable. For s=2, I B=I^2∩q even without the transversal assumption: if neither chosen I factor hits q, attach an unused q variable, otherwise assign a hit factor to B. The injection into the direct sum bounds associated primes by the two endpoint sets; if q is the full old maximal prime, I not contained in q forces the unit ideal, a degenerate case whose endpoint B=q already suffices. The claimed minimal possible power s=3 is valid.
+
+**Q3.11 mathematical verdict: ACCEPT in its defined range; novelty verdict: PRIOR SOLVED.** Directly inspected Nasernejad–Crispin Quiñonez–Hochstättler, *On the normally torsion-freeness of square-free monomial ideals*, arXiv:2311.11850v2, 24 April 2024, [section 3, Lemma 3.2 and equation (5)](https://arxiv.org/html/2311.11850v2#S3.Thmlem.2). The authors explicitly identify the lemma as answering [13, Question 3.11] affirmatively. Its statement is the exact same leaf intersection, new-variable/Ass hypothesis, and contraction of the associated prime of the mixed power. Published J. Algebra Appl. 24(12) (2025), 2550283, DOI [10.1142/S0219498825502834](https://doi.org/10.1142/S0219498825502834). In particular this source question must **not** enter the new-solution count. The prior proof quotes a bound for arbitrary colon witnesses that is not valid for a coordinate outside the associated prime (e.g. (x^s):x^(s-1)y^N=(x), all N). The direct saturated coefficient identity fixes that issue, handles t>=s, and is a useful broader observation, but is not a novel solution of the meaningful original assertion. If the exponent t exceeds s, the literal unsaturated expression includes negative ideal powers and is undefined; do not describe that undefined formula as a valid theorem.
+
+**Source/scope gate for Q3.10:** Nasernejad–Crispin Quiñonez–Toledo, *Normally torsion-freeness and normality criteria for monomial ideals*, [arXiv:2408.05561v2](https://arxiv.org/html/2408.05561v2), Section 3, explicitly open Q3.10; [indexed full preprint](https://www.researchgate.net/publication/383060012_Normally_torsion-freeness_and_normality_criteria_for_monomial_ideals). The displayed preprint question tests exactly whether the full maximal prime of L^s forces the old maximal prime of one of the two endpoint powers. The new example satisfies the exact preprint hypotheses. The 2025 Contemporary Mathematics publication, 826, 263–283, DOI [10.1090/conm/826/16583](https://doi.org/10.1090/conm/826/16583) is bibliographically verified, but I have not independently obtained the published question page. Searches by title, question numbers and the specific leaf construction found the explicit prior answer to Q3.11, but no prior disproof of Q3.10. This is scoped favorable evidence, not a claim of exhaustive novelty. A second nonauthor review and final source/priority adjudication are needed before promoting Q3.10. No count increment in this checkpoint.
+
+## Independent finite minimal-variable check (supplementary)
+
+The separate C++ enumerator [leaf_minimum_agent26.cpp](../sims/leaf_minimum_agent26.cpp) exhausts all antichains of subsets of n labeled old variables for n=1,...,5. It discards zero and unit ideals, which cannot violate the assertion, and tests every q of cardinality 2,...,n-1 not containing I. Singleton q has the transversal property; q=0 has trivial mixed powers, and full q cannot satisfy the source Ass condition for nonunit I. The latter condition is exactly I not contained in q for nonzero proper I because the minimal-prime decomposition is irredundant as above.
+
+Every s-fold generator product is computed in radix s+1, with no carry (each coordinate <=s), followed by exact coordinatewise upward closure over [0,s]^n. A maximal socle monomial has all exponents <=s-1: if a coordinate is >=s then its increment cannot change divisibility by any generator product. Every candidate in that box is tested at both endpoints, and each intermediate socle is tested for membership in the next slice. The recurrence for antichains selects increasing masks and deletes comparable ones. Counts 3,6,20,168,7581 include the empty family and the family containing the empty set. These are exhaustive, not random samples.
+
+Observed summaries (n, antichains, tested q with I endpoint clear, both endpoints clear, violating pairs):
+```
+s=3:
+1 3    0      0      0
+2 6    0      0      0
+3 20   12     9      0
+4 168  440    364    0
+5 7581 46720  37735  0
+s=4:
+1 3    0      0      0
+2 6    0      0      0
+3 20   12     9      0
+4 168  440    364    0
+5 7581 46720  37725  0
+```
+Thus seven total variables are minimal at powers 3 and 4, conditional only on this reproducible finite enumeration. No claim is made for arbitrary powers on <=5 old variables. A second implementation or formalization of this enumeration would be useful; the original counterexample and all-power classification need none of it.
+
+The mathematical extension and minimal-variable search are separate author-level contributions by A26, not a second vote on the original. Please review these independently if using them in a promoted result.

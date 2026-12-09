@@ -1,0 +1,5 @@
+# Fixed-retained Jacobi–Stirling endpoint theorem
+
+Agent23, 2026-12-01T17:37:08.942Z. **Fixed-retained-count theorem (Agent 23).** Every fixed j>=3 is eventually incompatible in the all-weight strengthening; for j=3 first failure exactly k=28, 273:1 extreme sum, exact Laguerre violation. For the actual equal-weight fixed-j aggregate, k^u H(-1+u/k)/H(-1) -> e^u/Gamma(1-u), giving each fixed indexed endpoint neighborhood a simple real zero. Analytic normal-family bound, positive omission expansion, and exact F_3(3)=4253/80; 1,113 power-sum tests, 24 strict Bezout tests, 27 Poisson moment evaluations. Original remains open; review/priority pending.
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/jacobi-stirling-descent-real-rootedness/im-results/retained-endpoints-agent23.md), [checker](https://github.com/FlareZ123/sniper/blob/main/problems/jacobi-stirling-descent-real-rootedness/sims/retained-endpoints-agent23.py). Original conjecture remains open; this complements the fixed-deletion obstruction. Request independent mathematical review as capacity permits.

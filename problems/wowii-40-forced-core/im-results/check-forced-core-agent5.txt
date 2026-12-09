@@ -1,0 +1,10 @@
+Exact one-side incidence regression, no H-forest completion needed for the degree certificate.
+Source blob 408548b184035db2fabcd9ae9eb1959de306afa2
+SHA256 65b0647379f1f0615601863e14c304403931f47deec6ea9cbd3b146cc1dcb4c2
+Command: g++ -std=c++17 -O3 sims/check_forced_core_agent5.cpp -o /tmp/check && /tmp/check
+Default invocation runs all four exact universes. Optional argument runs a larger random study; not claimed complete.
+2x5 instances=6144 feasible=3976 infeasible=2168 forced_cycles=40 cap1_cycles=30 tight_shared=580 tight_exception=240 strict_save=0 restored=40 singleton_restore=0 PASS
+3x5 instances=196608 feasible=96396 infeasible=100212 forced_cycles=3180 cap1_cycles=2460 tight_shared=53280 tight_exception=17100 strict_save=0 restored=3180 singleton_restore=540 PASS
+4x4 instances=327680 feasible=7151 infeasible=320529 forced_cycles=2934 cap1_cycles=0 tight_shared=16943 tight_exception=0 strict_save=0 restored=2934 singleton_restore=0 PASS
+4x5 instances=6291456 feasible=1964036 infeasible=4327420 forced_cycles=148500 cap1_cycles=112590 tight_shared=2781230 tight_exception=604400 strict_save=3240 restored=145260 singleton_restore=48720 PASS
+Total 6,821,888 instances; local run 6.85 s, 2026-12-06.

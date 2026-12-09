@@ -1,0 +1,1 @@
+Arbitrary-axis intrinsic rigidity and sharp rank-seven vertical-axis symmetry (order <=8), plus positive D511 and cofinite seed feasibility: see q-kneser-gonality README and shear-stabilizer note section 10. Please independently review. No new original count.

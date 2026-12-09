@@ -1,0 +1,19 @@
+#include <bits/stdc++.h>
+using namespace std;using U=__uint128_t;using U64=uint64_t;
+const int D=2;vector<int> Q,qb;int t,A,pad,base2,qmax,G,NS;vector<vector<vector<int>>> guesses;vector<array<U,2>> tr;U acceptMask;
+void genGuess(int j,int budget,vector<vector<int>>&x){if(j==t){guesses.push_back(x);return;}for(int l=1;Q[j]*(l-1)<=budget;l++)for(int w=0;w<(1<<l);w++){vector<int>b(l);for(int k=0;k<l;k++)b[k]=(w>>k)&1;x.push_back(b);genGuess(j+1,budget-Q[j]*(l-1),x);x.pop_back();}}
+int idx(int g,int l,int o){return 6*g+l*(l+1)/2+o;}
+void init(){A=4+t;pad=A-1;base2=A*A;vector<vector<int>> x;genGuess(0,D,x);G=guesses.size();NS=6*G;assert(NS<=128);tr.resize(A*A*A*NS);for(int g=0;g<G;g++)acceptMask|=U(1)<<idx(g,D,0);for(int buf=0;buf<A*A*A;buf++){int s[3]={buf%A,(buf/A)%A,buf/(A*A)};for(int g=0;g<G;g++)for(int l=0;l<=D;l++)for(int o=0;o<=l;o++)for(int b=0;b<2;b++){int q=s[l];U v=0;if(q<2){if(!o&&q==b)v=U(1)<<idx(g,l,0);}else if(q==2){v=U(1)<<idx(g,l,0);if(l<D)v|=U(1)<<idx(g,l+1,o+1);}else if(q!=pad){auto& w=guesses[g][q-3];if(o<(int)w.size()&&w[o]==b){if(o+1==(int)w.size())v=U(1)<<idx(g,l,0);else if(l<D)v=U(1)<<idx(g,l+1,o+1);}}tr[buf*NS+idx(g,l,o)][b]=v;}}cerr<<"guesses "<<G<<" NFA states "<<NS<<'\n';}
+U step(U s,int buf,int b){U v=0;U64 lo=s,hi=s>>64;for(;lo;lo&=lo-1)v|=tr[buf*NS+__builtin_ctzll(lo)][b];for(;hi;hi&=hi-1)v|=tr[buf*NS+64+__builtin_ctzll(hi)][b];return v;}
+bool advance(const vector<U>&S,int buf,int p,vector<U>&T){T.clear();for(U s:S)for(int b=0;b<2;b++)if(p==2||b==p){U v=step(s,buf,b);if(!v)return false;T.push_back(v);}sort(T.begin(),T.end());T.erase(unique(T.begin(),T.end()),T.end());return true;}
+bool accept(const vector<U>&S){for(U s:S)if(!(s&acceptMask))return false;return true;}
+struct Node{vector<U>s;int prev,qc,d0,d1;};struct Edge{int dst;int8_t w;uint8_t q,p;};
+string key(const Node&n){string s(5+16*n.s.size(),'\0');s[0]=char(n.prev);s[1]=char(n.prev>>8);s[2]=char(n.qc);s[3]=char(n.d0);s[4]=char(n.d1);memcpy(s.data()+5,n.s.data(),16*n.s.size());return s;}
+bool permit(int c,int j){return (c/qb[j])%(Q[j]+1)<Q[j];}
+int main(int argc,char**argv){if(argc<2)return 2;for(char c:string(argv[1]))if(c>='2'&&c<='9')Q.push_back(c-'0');t=Q.size();int x=1;for(int z:Q){qb.push_back(x);x*=z+1;}qmax=x-1;assert(qmax<256);init();int maxnodes=argc>2?atoi(argv[2]):2000000;unordered_map<string,int> ids;vector<Node> ns;vector<array<int,3>> pred;vector<U>T,V;long long E=0;int maxnodes2=maxnodes;
+ auto get=[&](Node n,array<int,3> par){string k=key(n);auto it=ids.find(k);if(it!=ids.end())return it->second;int id=ns.size();if(id>=maxnodes2){cerr<<"ABORT node limit "<<maxnodes2<<'\n';exit(3);}ids.emplace(move(k),id);ns.push_back(move(n));pred.push_back(par);return id;};U st=0;for(int g=0;g<G;g++)st|=U(1)<<idx(g,0,0);get({{st},pad+A*pad,0,0,0},{-1,-1,-1});
+ for(size_t i=0;i<ns.size();i++){Node n=ns[i];for(int q=0;q<pad;q++){if(q>=3&&!permit(n.qc,q-3))continue;int qc=n.qc+(q>=3?qb[q-3]:0),buf=q+A*n.prev,prev=buf%base2;int c0=(q==0)+(n.prev%A==0),c1=(q==1)+(n.prev%A==1);for(int p=0;p<3;p++){int d0=n.d0+(q==0)-(p==0),d1=n.d1+(q==1)-(p==1);if(d0<0||d1<0||d0>c0||d1>c1)continue;if(!advance(n.s,buf,p,T))continue;get({T,prev,qc,d0,d1},{(int)i,q,p});E++;}}
+ if(n.qc==qmax){int b1=pad+A*n.prev,b2=pad+A*(b1%base2);for(int p=0;p<3;p++)for(int r=0;r<3;r++)if(n.d0==(p==0)+(r==0)&&n.d1==(p==1)+(r==1)&&advance(n.s,b1,p,T)&&advance(T,b2,r,V)&&accept(V)){string qs,ps;ps+=char('0'+r);ps+=char('0'+p);for(int j=i;j;){auto par=pred[j];qs+=char('0'+par[1]);ps+=char('0'+par[2]);j=par[0];}reverse(qs.begin(),qs.end());reverse(ps.begin(),ps.end());cout<<"CANDIDATE q="<<qs<<" p="<<ps<<'\n';return 0;}}
+ if(i%100000==99999)cerr<<"processed "<<i+1<<" reached "<<ns.size()<<" edges "<<E<<'\n';}
+ cout<<"profile "<<argv[1]<<" states "<<ns.size()<<" edges "<<E<<" NO EQUAL-TERMINAL-COUNT INCLUSION\n";
+}

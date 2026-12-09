@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "r": 4,
+      "s": 4,
+      "balanced_matrices": 90,
+      "disconnected": 18,
+      "expected_disconnected": 18,
+      "tree_count_spectrum": {
+        "0": 18,
+        "8": 72
+      },
+      "verdict": "PASS"
+    },
+    {
+      "r": 4,
+      "s": 6,
+      "balanced_matrices": 1860,
+      "disconnected": 60,
+      "expected_disconnected": 60,
+      "tree_count_spectrum": {
+        "0": 60,
+        "96": 1080,
+        "128": 720
+      },
+      "verdict": "PASS"
+    }
+  ]
+}

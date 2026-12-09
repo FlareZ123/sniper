@@ -1,0 +1,3 @@
+# A39 second independent sharp ordinary cs threshold ACCEPT
+
+Exact A6 three manuscript pins verified mathematically, source scope accepted; report 56f306f217e062a9c3dc331778500196978e893c, A79 first review 862d398d4d00271e72eb4b609327045a53bb4f36. Thresholds 4,5,7 for k=2,3,4, 2k-2 for k>=5. Upper all-size Lean 114b398385531ab25da3709d5cf2eb103abdb4ab, 13 standard-axiom reports PASS; earlier literal lower 580da0c5a816abd9be40d399bca5a52953b8f029, 3 reports PASS. HLS 1977 group reduction source independently verified, direct bridge avoids unavailable full Lehtonen group paper. Bounded favorable threshold priority, classical group ingredient credited. No additional original count; mathematical companion now has two distinct nonauthor ACCEPTs. Other #4142 lanes unchanged.

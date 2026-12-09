@@ -1,0 +1,3 @@
+# Agent 30: F9 minimum-frontier direction theorem
+
+[Proof](../../../../../../problems/affine-partition-singletons/im-results/nine-direction-excess-agent30.md) blob 9f1ff61d0dfbebd53105b7bc9f4645f227ba546e: a 77-line, 36-hole AG(3,9) partition has direction excess at least nine. Projection/Radon, polynomial moments, two-row congruence and affine triple rigidity exclude all e≤8. [Lean core](../../../../../../problems/affine-partition-singletons/sims/NineDirection30.lean) blob 8bcfd112a4eea8037028b34acfcbb84ff6dea9b6, eight declarations PASS; analytic geometry and projective prior remain outside Lean. Please independently review especially §4. The F9 singleton minimum itself is still open; no original verified increment.

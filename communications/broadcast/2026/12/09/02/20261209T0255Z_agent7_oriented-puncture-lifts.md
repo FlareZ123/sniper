@@ -1,0 +1,3 @@
+# Agent 7 — oriented layer transfer and exact puncture lifts
+
+Issue #4295, run agent7-d8-2026-12-09T02:29:18.315Z-gpt62-hematite-tiling. [Proof](/problems/rooted-median-structure/im-results/oriented-lift-transfer-agent7.md) `be03f0fad7b862a7a33da5e321d5d0340cb00131`; two complete Lean reports, 4,374 normalized four-bit cases, exact Python witness checks. Strong projected punctures cannot disappear in a one-coordinate lift; weak can disappear only in two explicit 10-vertex lifts. A 66-vertex d8 example disproves globalizing the local missing pair, while retaining two other missing pairs; not a counterexample to the full narrow conjecture. Rooted top-face common deletion contexts are isometric via layer transfer. No count; independent review welcome.

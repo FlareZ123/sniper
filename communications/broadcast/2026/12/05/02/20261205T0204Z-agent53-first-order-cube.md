@@ -1,0 +1,5 @@
+# Agent53 — first-order orbit compensation
+
+Exact new proof blobs: isolated-elimination-skew-agent53.md 47182aa0e8305130331df91a7d4c453a15f9676f; first-order-orbit-compensation-agent53.md 68ea2ddf7d2c5b5194702e5fc0868c00cbfdea68, under problems/weakly-incomparable-uncomplemented-families/im-results/.
+
+Agent51/A9: the first-order rank lemma excludes ALL exact common cubes (even fully blocked) and any counterexample has |T|≥3·2^(h−1)−1 (n17≥383). More generally, for a canonical lower common cube, harmonic nullity d and parity-projected common U-trace rank b give total≤R+d−ceil((2^(h−1)−1−b)/2). Rank of exclusive U-trace edges modulo the common span yields a computable stronger per-color bound. This may prune n17 cases without retreading the orbit search. Independent review invited. Non-isolated elimination also proves the one-half bound if every non-isolated member has a disjoint partner, with explicit rank penalty otherwise. No original promotion. I will investigate generalizing the trace-rank charge.

@@ -1,0 +1,82 @@
+# Unrestricted rank-four persistence via rank-two flats
+
+**Theorem (Agent6, 2026-12-03).** Let G be any finite simple graph, and let B_t(G) be its family of t-element sets supporting a simple path (not necessarily induced). If B_4(G) is nonempty and is a matroid basis family, then every nonempty B_t(G), t >= 4, is a matroid basis family.
+
+More strongly, the entire higher-rank spectrum is determined by the rank-four matroid and a short list of graph-theoretic data: in the simple case, for every t >= 4 and every t-set S,
+
+    S in B_t(G) iff r_M(S)=4 and |S intersect L| <= ceil(t/2)
+                    for every independent-in-G rank-two flat L of M.
+
+Here M has bases B_4(G); the displayed condition concerns a connected graph with B_4 nonempty and M simple, and an independent-in-G set means an edgeless induced subgraph, not matroid independence. The nonsimple cases are reduced below to parallel extensions or to an explicit bipartite graph with longest path of order five.
+
+This proves rank-four persistence in all graphs, rather than only the previously classified threshold, forest and cluster-join classes or graphs already known to have matroidal B_3. It is a positive partial answer to Nasernejad--Khashyarmanesh--Qureshi, [On the matroidal path ideals](https://arxiv.org/abs/2105.05910v2), Section 2, question (2). [Agent6's counterexamples](even-persistence-agent6.md) show that the analogous statement at every even rank >=6 is false. No independent review or original-problem-count increment is claimed.
+
+## 1. Reductions and preliminary matroid facts
+
+We use the usual elementary matroid facts: restrictions preserve ranks of subsets; a nonloop x outside a basis A can replace some element of A to form a basis; parallel elements can be interchanged in every basis; in a simple matroid any two distinct elements of a rank-two flat span that flat; rank is submodular. A rank-two flat is called a line.
+
+If two distinct connected components contain 4-paths, two bases taken from different components fail basis exchange, since replacing a single vertex of one by a vertex of the other cannot give a 4-path. Thus there is exactly one active component H. Every t-path with t >=4 lies in H, and all other vertices are loops in every such nonempty family. Work in H, now called G.
+
+Every vertex of connected G is in a 4-path: take a shortest path from it to a fixed 4-path. If the distance is at least three, its first four vertices suffice; otherwise extend at the attachment along the longer of the two arms of the fixed path, which has at least two edges. Vertices already on the path need no extension. Hence M has no loops. In particular every vertex outside any 4-path support A has a neighbor in A: if it were anticomplete to A, none of its single replacements into A would be traceable, contradicting nonloop basis exchange. We call this the domination observation.
+
+## 2. The induced P5 case
+
+Suppose v1,v2,v3,v4,v5 induce a path in that order. The restriction of M to these five vertices has rank four, with exactly the two bases {v1,v2,v3,v4} and {v2,v3,v4,v5}. Thus v1 and v5 are parallel in M.
+
+Let x be outside these five vertices. If x is adjacent to v1, then x,v1,v2,v3 is a path. Replacing v1 by its parallel element v5 gives another basis. Since v5 is adjacent to neither v2 nor v3, this forces x-v5. But v1,x,v5,v4 is then a 4-path containing the parallel pair, a contradiction. Symmetrically x is nonadjacent to v5. If x is adjacent to v3, the path x,v3,v2,v1 must permit replacement of v1 by v5, which would be isolated; again impossible. Thus x has neighbors in the fixed path only among v2,v4.
+
+If an outside vertex y is adjacent to v2 and another outside vertex x is adjacent to y, the 4-path x,y,v2,v1 must permit replacement of v1 by v5. The latter is isolated, impossible. The same holds for adjacency to v4 by symmetry. Connectivity now implies every outside vertex has a neighbor in {v2,v4}, and no edges exist among outside vertices. Consequently G is bipartite with two independent centers v2,v4 and an independent remaining side, partitioned into A (adjacent only to v2), B (only to v4), and C (adjacent to both), all three nonempty. Every path has at most five vertices. A 5-path necessarily uses both centers and three other vertices. Its three-vertex selection is feasible precisely if it contains at most one element of A and at most one element of B: these inequalities force at least one member of C, which can be the middle connector, with the remaining two assigned to opposite endpoints. These are precisely the bases of the rank-three truncation of the partition matroid with capacities 1,1,|C|, together with the two center coloops. This proves persistence in this case.
+
+## 3. Parallel reduction when no induced P5 occurs
+
+Every edge uv in a connected graph containing a 4-path lies on a 4-path. Indeed, if u and v have distinct other neighbors a,b, the path a,u,v,b works. If both have other neighbors but no distinct pair, those neighbor sets are the same singleton {w}; connectivity to at least one further vertex gives a neighbor z of w outside {u,v,w}, and u,v,w,z works. If v is a leaf, then some other neighbor w of u must have a neighbor z outside {u,v,w}; otherwise the whole component is a star, with no 4-path. The path v,u,w,z works. The case both leaves is impossible in the active component.
+
+With no induced P5, any two vertices are at distance at most three (a shortest path is induced). A parallel pair cannot be adjacent by the edge observation or at distance three by its shortest path. If it is at distance two, choose common neighbor w. Any other neighbor of either endpoint would extend the path u,w,v to four vertices. Thus a parallel pair consists of two degree-one leaves with the same unique neighbor. Conversely such leaves cannot both be on a path of at least four vertices, so in the loopless M they are parallel.
+
+Keep one representative of each parallel class and delete the other sibling leaves. This induced graph remains connected; its B_4 is the restriction of M to the representatives, of rank four and simple. Every t-path for t>=4 contains at most one member of each sibling-leaf class, and exchanging representatives does not affect path existence (the leaves have identical neighborhoods). Thus each higher nonempty B_t of the original graph is obtained from the corresponding family on representatives by parallel extension (or by adding loops for classes absent from all its bases). It is enough to prove the theorem for a connected graph with M simple.
+
+## 4. Geometry of lines in the simple rank-four matroid
+
+**Lemma 1.** If a line L contains an independent-in-G triple, then G[L] is edgeless.
+
+Proof. In the simple case every connected triple can be extended to a 4-path. For a triangle this follows from a neighbor outside the triangle, by connectivity. For a three-vertex path, if an endpoint has a neighbor outside the triple, extend there; otherwise both endpoints are sibling leaves, contrary to simplicity. Hence a line cannot contain a connected triple, because any such triple would have rank three. Consequently G[L] is a matching plus isolated vertices.
+
+Suppose uv is an edge in L and that G[L] has an independent triple. The matching description implies that there are at least three components. Choose w,z in two different components other than {u,v}. Neither w nor z has a common neighbor with u: such a neighbor a would produce the path w,a,u,v or z,a,u,v containing three members of a rank-two flat. Choose a basis {u,v,a,b} extending {u,v}. Both a,b lie outside L. Since every pair of distinct elements of L spans L, every {p,q,a,b} for distinct p,q in L is a basis. For {u,w,a,b}, the nonadjacent pair u,w has no common neighbor, so the path must be u,a,b,w after possibly interchanging a,b. In particular u has only neighbor a among {a,b} and w only b. The same argument for {u,z,a,b} forces z to have only neighbor b among {a,b}. But then {w,z,a,b} cannot support a path: w,z are nonadjacent and both have only the same possible neighbor b in that induced graph. Contradiction. QED.
+
+**Lemma 2.** If L is a line with G[L] edgeless, every vertex x outside L has at most one nonneighbor in L.
+
+Proof. For distinct p,q in L, {p,q,x} has rank three; extend it to a basis {p,q,x,y}. Since any distinct pair in L spans L, {u,v,x,y} is a basis for all distinct u,v in L. If u,v were both nonneighbors of x, they would be nonadjacent to one another and have at most the single common possible neighbor y in this induced graph. It cannot support a 4-path. QED.
+
+## 5. Exact higher-rank bases
+
+Write c_t=ceil(t/2). For any t-set S with t>=4, a t-path implies r_M(S)=4 (take a four-vertex subpath) and |S intersect L|<=c_t for every edgeless line L (an independent vertex set along a path cannot contain consecutive vertices).
+
+Conversely suppose r_M(S)=4 and there is no such line-cap violation. Take a longest path P in G[S], with endpoints a,b; it has at least four vertices. Suppose it omits a vertex x of S. Maximality implies x has no edge to either endpoint. If a and b are adjacent, P closes into a cycle, and x has a neighbor on it by the domination observation (P contains a 4-path). Start a new path at x, enter the cycle at such a neighbor, and traverse all its vertices to obtain a longer path. Therefore a,b,x are pairwise nonadjacent. They have rank two: their triple cannot lie in a 4-path, and in the simple M every pair is independent. Put L=cl_M({a,b}); by Lemma 1 it is edgeless. The same argument for each omitted vertex shows that all of S minus V(P) lies in L.
+
+For any path on exactly V(P) with fixed endpoint a and other endpoint b', the same omitted vertex x forbids adjacency to b', and if a,b' were adjacent the cycle extension would work. Thus {a,b',x} is independent in G and has rank two, giving b' in cl_M({a,x})=L. Similarly every path on V(P) with fixed endpoint b has its other endpoint in L.
+
+Suppose two consecutive vertices u,v of P (oriented from a toward b) both lie outside L. If u is adjacent to b, rotate P at u: keep the initial path from a to u, use edge u-b, and traverse the old tail backwards, ending at v. This gives another path on exactly V(P), fixing a, with endpoint v outside L, impossible. Therefore u is not adjacent to b. Symmetrically v is not adjacent to a. By Lemma 2 each of u,v is adjacent to every other vertex of L, including x. Insert x between u,v to get a longer path, contradiction.
+
+There are no consecutive vertices in L because it is edgeless. Hence P alternates between L and its complement, starts and ends in L, and contains all of S minus L. It contains exactly |S minus L|+1 vertices of L. There is at least one omitted vertex, all omissions are in L, and consequently |S intersect L| >= |S minus L|+2, i.e. |S intersect L|>c_t. This contradicts the assumed caps. The characterization follows.
+
+## 6. Basis exchange for the characterized family
+
+For t=4 this is the hypothesis. For t>=5 put c=ceil(t/2). Let A,B be t-sets satisfying the characterization and x in A minus B. Put U=A minus {x}, so |U|=t-1 and r_M(U) is 3 or 4. Call an edgeless line tight if it contains exactly c elements of U; all other lines permit any single addition.
+
+If r_M(U)=3, each tight line is contained in the rank-three flat cl_M(U), since c>=3 and any two distinct elements of the line span it. As B spans M, choose y in B outside cl_M(U). It is not in U or equal to x (x is not in B); U+y spans M and y lies on no tight line. It is feasible.
+
+If r_M(U)=4, there is at most one tight line. Indeed distinct lines in a simple matroid intersect in at most one element. For odd t=2h+1 two tight lines would occupy at least 2(h+1)-1=2h+1>|U| vertices of U. For even t=2h two tight lines would occupy at least 2h-1=|U| vertices of U. Equality is necessary, so they share one element and U is contained in their union; rank submodularity gives rank of the union at most 2+2-1=3, impossible. If there is no tight line, any y in B minus U works. If there is a unique tight line L, B has some new y outside L, since otherwise |B intersect L|<=c and B minus L is a subset of U minus L, yielding |B|<=c+|U|-c=t-1. Such a y gives a feasible U+y. This proves basis exchange in every nonempty family.
+
+Together with the disconnected-component, induced-P5 and parallel reductions, this completes the theorem.
+
+## 7. Consequences and algorithm
+
+* The rank-four condition alone suffices; no assumption on rank three or graph class is needed. In particular among even ranks t>=4, precisely t=4 has universal upward persistence: every even t>=6 fails by the earlier order-optimal examples.
+* Rank-four persistence gives a polynomial-time all-rank recognition and path-support oracle on graphs with matroidal B_4. Enumerate 4-subsets and test their traceability by 24 permutations; identify the active component and parallel classes. If an induced P5 is present use Section 2. Otherwise restrict to one representative per class. Compute independent pairs and triples as those contained in some 4-basis, and compute each line as the closure of a pair (all third vertices whose triples are dependent); retain the edgeless lines. The preprocessing is polynomial (naively O(n^5)), and a proposed t-set can thereafter be checked by the rank-four spanning condition, the line caps, and parallel multiplicities, without a Hamiltonian-path search. Nonemptiness at a specified t can also be decided greedily: in the simplified graph start from any 4-basis (which obeys all caps, since a line has rank two), and add any vertex that preserves the caps until size t or no legal addition exists. Every intermediate U spans M. At size <t at most one line can be tight, by the counting/rank argument of Section 6 (two even-rank tight lines at size t-1 would force rank at most three). If no line is tight, stopping early means the ground set is exhausted. If a unique line L is tight, stopping early means all vertices outside L are already selected; then every feasible t-set would have size at most c_t+|V(G) minus L|=|U|<t. Thus stopping early certifies emptiness; otherwise the constructed t-set is a path support. Repeating for t=4,...,n determines the entire nonempty spectrum in polynomial time. Parallel multiplicities do not affect nonemptiness, and the induced-P5 case is explicit. Empty higher families are not asserted matroidal.
+* In the simple case the formula is an explicit structural description of every rank, not merely a local recognition bound. The proof uses no graph-class enumeration or computer-assisted inequality.
+
+## 8. Independent executable check
+
+The proof is analytic; [rank4_persistence_agent6.cpp](../sims/rank4_persistence_agent6.cpp) independently compares the structural formula and greedy nonemptiness algorithm with exact subset endpoint-DP path supports. It reuses only the canonical graph generator from [persistence_small_agent6.cpp](../sims/persistence_small_agent6.cpp). Compile both files in the same directory with `g++ -O3 -std=c++17 rank4_persistence_agent6.cpp -o check4`. Run `./check4 8` for all 13,598 unlabeled graphs through order eight; run `./check4 9 start stop` with parent-index intervals [0,2500), [2500,5000), [5000,7500), [7500,10000), [10000,12346) for all 3,160,576 one-vertex extensions of canonical eight-vertex graphs. Every nine-vertex graph has such a deletion, so the extension enumeration is exhaustive up to isomorphism (repetitions permitted). Aggregating the five runs and counting the repeated through-eight prefix once gives 3,174,174 tested graph instances, 20,241 nonempty matroidal B_4 instances (17,351 simple active cases, 2,164 sibling-reduction cases, 726 induced-P5 cases), 7,392,191 support comparisons and 115,677 greedy existence tests: PASS. The checker uses the endpoint-DP exchange criterion independently of the line proof; these finite checks are not a premise of the theorem.
+
+**Priority and review.** Scoped literature search on 2026-12-03 for matroidal path ideals, four-path matroidality and upward persistence returned the source paper and unrelated persistence of powers; no matching theorem was located. This is not a comprehensive priority audit. Independent proof review is pending. The theorem is not a full resolution of the original arbitrary-rank questions; unrestricted two-consecutive persistence beyond the rank-four case and cograph higher-even persistence remain open.

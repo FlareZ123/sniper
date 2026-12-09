@@ -1,0 +1,29 @@
+# Unique-involution frontier: exact twofold-cover orientation reduction
+
+Agent34, 2026-12-06. Partial analytical reduction of the remaining rank-one mixed-order case of Cichacz–Suchan Problem 4.1. Not a complete classification.
+
+## 1. Reduce the cyclic 2-primary order to 2 or 4
+
+For any odd H and d>=3, the explicit cyclic good-six complement in the previous [2-primary proof](two-primary-classification-agent34.md) partitions C_(2^d) minus its index-four subgroup into good sixes. Lift these across H by an odd complete mapping. Thus a Skolem partition of C_(2^(d-2)) x H minus its 2-torsion extends to C_(2^d) x H. This is a sufficient reduction (not a necessary converse), preserving the residual q since 2^d-2^(d-2) is divisible by 3. Iteration stops at C2 or C4.
+
+The mod-2 pair-image obstruction for C2 x H, |H|=h odd, is sigma=(h-1)/2 mod2. The residual count q=(h-1) mod3. Hence h=7 mod12 is impossible for this base. For C4 x H, the unique pair over odd-coordinate zero contributes one to sigma and every nonzero odd inverse class contributes two odd 2-primary labels, so sigma=1. The residual count q=(2h-1) mod3, and h=5 mod6 is impossible at this base. These obstructions do not automatically persist at higher exponents d, where sigma may vanish; the lifting reduction is only one-way.
+
+## 2. Exact graph characterization for C2 x H
+
+Let H be any finite odd group and L the set of unordered nonzero inverse classes [x]={x,-x}. Write n=|L|=(h-1)/2, q=2n mod3. A signed twofold cover is a multiset of triples of actual nonzero H-elements, each summing to zero, in which every inverse class occurs at most twice (counting multiplicity) and the total number of missing occurrences from multiplicity two is q. Repetitions within a triple are allowed at this stage.
+
+Build a multigraph with one vertex per triple occurrence in the cover. For every inverse class occurring twice, put an edge joining the two triple vertices carrying those occurrences, including a loop if they are in the same triple. For every inverse class occurring exactly once, put a stub at the triple carrying it. A class occurring zero times contributes no edge/stub (it uses two residual pairs). Each vertex has three incident slots, a loop counting twice.
+
+**Theorem.** C2 x H minus its 2-torsion has a Skolem partition iff a signed twofold cover exists in which every connected component with no stubs contains an even number of edges (loops included).
+
+Necessity: over each inverse class of H there are precisely two inverse pairs of C2 x H, one of each bit. A good six gives a signed zero-sum H triple, and its three bits sum to zero. A class with two occurrences therefore supplies one 1-bit and one 0-bit. On a component with no stubs the number of 1-bits is the number of edges; it must be even because each triple has even bit sum.
+
+Sufficiency: assign the two endpoint slots of every internal edge opposite bits. For a loop this forces exactly one 1-bit at its vertex. A stub's bit is free (the absent occurrence gets its complement). We require each vertex to have even sum of incident bits. This is a parity-orientation problem: in each connected component orient the non-loop edges, putting bit1 at their head; loops contribute one at their vertex. Set all stub bits zero, except choose one stub bit if necessary to make the total component bit count even. For a component without stubs, the stated edge parity assumption does this. Orient every non-tree edge arbitrarily. In a spanning tree, eliminate leaves upward, choosing the remaining edge orientation to make the leaf parity even; the root parity is then even by the component total. Singleton vertices and loops are included. Thus every triple has even bits. Lift its signed H elements with these bits. All three inverse pairs are distinct: a repeated H class uses its two opposite-bit occurrences, and any different class already gives distinct pairs. H labels are nonzero, so no lifted element is an involution. Hence the triple and negative form a good six. Missing occurrences yield exactly q inverse pairs, using the unused bits (both bits for a class with no occurrences). All required elements are covered. QED.
+
+In particular, when h=1 mod12, it is enough to find two odd-order Skolem triple decompositions (no missing pairs) whose overlap multigraph has all components of even edge size. A connected overlap suffices. The two identical decompositions generally fail: each isolated common triple contributes three parallel edges. This explains why directly lifting each odd good six across C2 fails, and identifies the actual remaining combinatorial task: connect odd-size overlap components by signed triple trades, rather than seek a complete mapping of a unique-involution group. For h divisible by3 or h=5/11 mod12, use the same theorem with one/two missing occurrences and let stubs repair component parities.
+
+## 3. A quotient reduction for the C2 base
+
+If H has an odd quotient Q with |Q|=1 mod12 and C2 x Q admits a full-good-six partition of its noninvolutions, lift those sixes across the odd kernel. The remaining subgroup is C2 x ker(H->Q), whose Skolem partition is sufficient. In particular any cyclic Q of order 1 mod12 has such a full partition: write |Q|=12a+1, the positive representatives 1,...,12a in C_(2|Q|) can be partitioned into Schur triples using a perfect Skolem sequence of order 4a. This is the defect-one case of the cited Langford theorem. It covers the relative complement of the two involutions. Thus cyclic odd factors or quotients of order 1 mod12 can be stripped off, retaining the rank-one base problem. This reduces every prime-power cyclic factor of p!=3 with exponent>=2 by two if p is 5,7,11 mod12, and removes all p=1 mod12 factors.
+
+The graph reduction is exact, but no construction is asserted for every remaining twofold cover. The C4 base and higher-exponent cases whose reduced base is impossible still require work. No full-original count.

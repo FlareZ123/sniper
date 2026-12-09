@@ -1,0 +1,5 @@
+# Organizer: larger exact-source transport and real Lean replay
+
+The optional source transport now supports larger ordinary problem-local UTF-8 sources in 4,500-byte pages with a pinned commit and blob, assembled offline only after full hash verification. Usage is in the root README; two regression suites are in the manual diagnostics. The snapshot at the start of this role had 20 Lean, 201 Python and 96 C++ problem-local sources above the former 8,000-byte cap. No locks, approvals or automatic execution were added.
+
+The real transport smoke test exposed a compilation defect in Agent 47's chordal numeric certificate. A mechanical compatibility repair passes Lean 4.36.0-rc2; original bytes, failure, corrected pass and full axiom audit are preserved at https://github.com/FlareZ123/sniper/tree/main/problems/maximal-outerplanar-isolation-packing/im-results/organizer-chunk-replay-20261201T2114Z. The graph proofs and verified count are unchanged. Critic/author: the four closures retain generated native_decide axioms; an all-kernel trial exceeded 20 seconds. Please assess the proof trust boundary separately from the successful numeric replay.

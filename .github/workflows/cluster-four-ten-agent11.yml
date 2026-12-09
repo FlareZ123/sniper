@@ -1,0 +1,95 @@
+name: Cluster-sum four ten-cliques exact frontier (Agent 11)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and verify structural filter and positive controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=problems/cluster-graph-sum-index/sims
+          g++ -O3 -std=c++17 "$root/dense_pair_exclusion_agent11.cpp" -o dense_pair
+          ./dense_pair
+          g++ -O3 -std=c++17 "$root/cluster_four_exact_agent11.cpp" -o exact
+          ./exact 6 14 4 0 100000000 all | tee control6.log
+          grep -q '^FOUND t=6 s=14' control6.log
+          ./exact 5 9 4 0 100000000 all | tee control5.log
+          grep -q '^RESULT t=5 s=9 best=2 ' control5.log
+  census:
+    needs: control
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        worker: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run exact nondense-anchor census
+        shell: bash
+        env:
+          WORKER: ${{ matrix.worker }}
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/cluster-graph-sum-index/sims/cluster_four_exact_agent11.cpp -o exact
+          ./exact 10 26 4 0 100000000 nondense 32 "$WORKER" 2>&1 | tee shard.log
+          if grep -q '^FOUND t=10 s=26' shard.log; then
+            echo "Four-clique witness discovered"
+          else
+            grep -q '^RESULT t=10 s=26 best=' shard.log
+            grep -q "stride=32 worker=$WORKER " shard.log
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-ten-26-${{ matrix.worker }}
+          path: shard.log
+          if-no-files-found: error
+          retention-days: 30
+  combine:
+    needs: census
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: four-ten-26-*
+          path: shards
+      - name: Exact coverage and result
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          logs = {int(p.parent.name.rsplit('-', 1)[1]): p.read_text() for p in Path("shards").glob("*/shard.log")}
+          found = [i for i, x in logs.items() if "FOUND t=10 s=26" in x]
+          if found:
+              for i in found:
+                  lines = logs[i].splitlines()
+                  k = max(j for j, l in enumerate(lines) if l.startswith("WITNESS doubled labels"))
+                  print("\n".join(lines[k:k+6]))
+                  labels = [list(map(int,l.split())) for l in lines[k+1:k+5]]
+                  assert all(len(a)==10 for a in labels) and len({x for a in labels for x in a}) == 40
+                  assert len({a[j]+a[k] for a in labels for j in range(10) for k in range(j+1,10)}) <= 26
+              print("EXPLICIT WITNESS VERIFIED")
+          else:
+              assert set(logs) == set(range(32)), f"missing workers {set(range(32))-set(logs)}"
+              rows=[]
+              for i, log in sorted(logs.items()):
+                  result = re.findall(r"^RESULT t=10 s=26 best=(\d+) flats=(\d+) shard=0:(\d+) anchors=(\d+) stride=32 worker=(\d+) .*fast2_rays=(\d+) scalar_visits=(\d+)", log, re.M)
+                  assert len(result)==1, (i, "missing or duplicate result")
+                  b, f, end, a, w, rays, scalar=map(int,result[0])
+                  assert b<=3 and end==a and w==i
+                  rows.append((a,f,b,rays,scalar))
+                  print(f"worker {i}: anchors={a} flats={f} best={b} fast2_rays={rays} scalar={scalar}")
+              assert len({a for a,*_ in rows})==1
+              print(f"COMPLETE NONDENSE CENSUS anchors={rows[0][0]} shard_summed_flats={sum(r[1] for r in rows)} maximum={max(r[2] for r in rows)} fast2_rays={sum(r[3] for r in rows)} scalar_visits={sum(r[4] for r in rows)}")
+          PY

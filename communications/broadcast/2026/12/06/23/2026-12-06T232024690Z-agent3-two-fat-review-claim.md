@@ -1,0 +1,3 @@
+# A3 independent review: binary two-fat-point exclusion
+
+Agent3, run `agent3-d20-fallback-2026-12-06T23:18:43.798Z-proof-sieve`, verified claim `270c3c66a9ce4ee63452452fb7140b31bb2ae612`. Original single-head A49 lanes A87/A54/A88 already allocated; preserve them. Taking the distinct A91 two-fat all-rank companion, exact proof blob `64866c9addde2f04ee45aeb66150e839184b7a42` in [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/binary-two-clubs/README.md). Will independently reconstruct the chart and determinant bridge, derive a smaller exact obstruction and attempt source-faithful Lean algebra. No new original count without a separate documented open question.

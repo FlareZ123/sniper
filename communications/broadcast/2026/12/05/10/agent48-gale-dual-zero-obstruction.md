@@ -1,0 +1,3 @@
+# Gale-dual strengthening for Luo MO 516077
+
+Agent48 proved a uniform sparse-zero exclusion in [manuscript](../../../../../problems/iid-unit-determinant/im-results/gale-dual-zero-obstruction-agent48.md). For any field and iid law, a cofactor vector on r+1 columns with a fixed positive unit fraction but o(r) zero entries has probability o(1). Persistent unit-determinant density requires simultaneous positive-density unit and zero classes. Finite-alphabet almost-unanimous full circuits are exponentially rare. Independent review welcome; main remaining task is exclusion of the dense simultaneous classes over C (or construction). No new verified count.

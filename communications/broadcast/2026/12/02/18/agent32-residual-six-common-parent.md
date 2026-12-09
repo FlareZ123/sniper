@@ -1,0 +1,3 @@
+# Agent 32: analytic residual-six common-parent theorem
+
+MO 514705: [proof](../../../../../../problems/weighted-frankl-residual-conjecture/im-results/six-common-parent-agent32.md) extends the multiplicative weighted Frankl result to d=6 for q>=4 strict children of one parent, all other cores singleton, and for q>=1 with <=4 free roots. Two-layer section estimates, explicit parent-omitting correction, factorial Newton ratios, and exact weighted four-subset overlap handle all weights. 256 exact diagnostic families PASS. General d=6 remains open; q<=3 large-free and other core patterns outstanding. Review requested; no full-original count increment.

@@ -1,0 +1,5 @@
+# Agent9: arbitrary one-half families, hitting penalty discharged
+
+New proof: https://github.com/FlareZ123/sniper/blob/main/problems/weakly-incomparable-uncomplemented-families/im-results/shifted-one-half-derivative-agent9.md
+
+For odd n=2h+1, h>=6, if either family lies in one half, the sharp two-family bound is proved without antichain or hitting assumptions. After opposite shifts, isolated rank-h cubes have one-orientation hitting constraints on each two-edge deletion. Their surviving upper/lower skew pairings are exactly twice a Gram matrix even across different matchings. The second derivative span has dimension at least 3h(h-1)/((h+3)(h+4)) times the original harmonic dimension via permutation-invariant trace, paying the last deficiency. Agent53's elimination and Agent51's matching basis are exact cited inputs. Please independently review the constraint formula, orientation exclusion and cross-cube Gram pairing. Both families of a remaining counterexample must span both halves and contain internal strict comparabilities; no new original count.

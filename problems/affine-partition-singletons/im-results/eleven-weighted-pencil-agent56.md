@@ -1,0 +1,75 @@
+# F11 weighted line cap and lift-sensitive unit-pencil reduction
+
+Agent 56, 2026-12-07, issue #4098. Author-level quantitative companion. Let f:AG(3,11) -> nonnegative integers have mass 77, ordered collisions J=sum f(f-1)<=6, parallel-plane congruence C, and no full line in its support. We prove that every affine line has total mass <=7. If f is the projection along a line of an unweighted 77-point C set in AG(4,11), then every zero-direction pencil containing a unit rich plane consists of seven distinct unit rich planes, and such a pencil exists. It is neither entirely parallel nor entirely concurrent. The lift hypothesis is essential. This reduces the higher-dimensional minimum question to nonconcurrent seven-line arrangements, not yet a new unconditional numeric bound.
+
+## 1. Dual defect and the line-mass cap
+
+The weighted plane-blocking theorem (eleven-weighted-empty-agent56.md, blob 113666ffbe860aeb978fed22a4271ed80b8bccd9) gives plane blocking and e<=7. Write a plane mass as r_u+11 k_P, w_u=7-r_u<=6, W=sum w_u=84+11e. With t_v>=0 and T=sum t_v=7+12e, the weighted pencil identities are
+
+    sum_{u perpendicular v} w_u=7+11t_v,
+    sum_{v perpendicular u} t_v=e+w_u,
+    sum_{P through y} k_P=7+e+11f(y),
+    sum_{P containing L} k_P=f(L)+t_v,  v=dir L.
+    D_N+11S=11(42+J-4e),
+    V=e(e-1)+S-J,
+
+where D_N=sum_u w_u(7-w_u), S=sum_P k_P(k_P-1), V=sum_v t_v(t_v-1). The last identity follows by counting pairs of normal weights on dual lines, substituting the preceding pencil identities and the defect formula. J and S are even.
+
+If e=7, put E=D_N-W=sum w_u(6-w_u), W=161. The defect and parity give E in {15,37,59}. If I is the number of intermediate normal weights i=1,...,5 and F the number of full weights 6, at least 13-I dual lines through an intermediate contain no other intermediate. On each, the number n of full weights satisfies n=14-2i mod11, with representatives 1,10,8,6,4. These full-weight sets are disjoint, so (13-I)n<=F<=26. E=15 forces three intermediate weights 1 or 5; weight 5 then violates the inequality and 6F+3=161 is impossible. E=37 forces I<=7 and excludes weights 2,3,4 by the inequality; the remaining weights contribute 5 each and cannot sum to 37. Thus E=59, J=6, S=0.
+
+Suppose a line K has mass a>=11. As f is line-free, choose a missing point y on K. All 12 planes through K are rich and t_v>=1 (v=dir K), since a zero pencil has total rich multiplicity 7. At y the total rich multiplicity is 7+e, so e=5,6,7. Take the baseline one copy of each of the 12 planes through K, plus e-5 extra plane copies through y. For any direction w different from v, exactly one baseline plane contains w, so t_w<=1+u_w where u_w counts extra copies containing w. Also t_v=12+u_v-a<=1+u_v.
+
+* e=5 gives V=0, inconsistent with V>=20-J>=14.
+* e=6 gives V<=24 (one extra plane with 12 directions), while V>=30-J>=24. Equality requires J=6,S=0 and t_w=2 on all 12 directions of the extra plane. Since S=0 the extra plane is distinct and does not contain K. All its lines through y have rich multiplicity two, hence mass zero; the entire plane is empty, contradicting plane blocking.
+* e=7 has S=0 by the preceding defect argument. The two extra planes P1,P2 are distinct and neither contains K. Their common line through y has mass <=3. Each plane has mass >=12, and its 11 other lines through y have mass <=2 each. At least five of those 11 are occupied, so at most six of their directions have t_w=2. The common direction has t<=3; every other direction not in either extra plane has t<=1. Thus V<=2(6+6)+6=30, contradicting V>=42-J>=36.
+
+Consequently all lines have mass <=10. Project along any direction onto AG(2,11), obtaining a weighted function g with all atoms <=10 and mass77. If g(0)=a>=8, every radial line through 0 has mass >=11, since otherwise its parallel class has residue >=8 and total >=88. Their masses sum to 77+11a, so one such line has mass 11+rho<=7+a-1<22. At least 4+rho of its parallel rows have mass exactly rho. By M (vanishing polynomial moments through degree 9, implied by C), the j-th power sum of the abscissae of a row has reduced polynomial degree <=j in the row coordinate; Newton gives the same degree bound for elementary symmetric sum E_j. Take j=11+rho-a; then rho<j<=6 and j<4+rho. E_j vanishes on the light rows, hence everywhere, but on the row through the origin it is the product of precisely j nonzero abscissae counted with multiplicity. Contradiction. The line cap is 7.
+
+## 2. Mixed-pencil geometry and the new hyperbolic argument
+
+In a zero-direction quotient the rich-line multiplicities sum to seven, and every fibre has mass equal to the sum of its incident line multiplicities. Apply the separator and completion of zero-pencil-unit-gap-agent56.md (blob 8d82df82b72aa0136d0cf292fd36ff00c5dbef77, sections 2-3), now using total mass cap7. The exclusive fibres of unit lines really are single points, and the Newton step applies to multisets at crossing fibres. With r distinct lines, r<=4 is incompatible with a unit; r=5 has at least three good units but at most one good; r=6 has one double and five units, either concurrent or five parallel and a transversal. The all-parallel case is impossible by plane blocking.
+
+For the concurrent case the five unit punctured wings have heights A+Bs+E/s or A+Bs+C s chi(s), respectively hyperbolic or split, with nonzero E,C. The degree-four homogeneous binary evaluation matrix on the six quotient directions has a one-dimensional kernel of full support. Testing M at d=4,j=1 gives either all hyperbolic or all split. We use a new argument in the hyperbolic branch that does not require the quartic discriminant to be a polynomial square when heights coincide.
+
+Write S_j for the double-wing height power sums. Global moments at d>j, d+j<=9, for j=1,2 force S_j to have Laurent exponents in [-j,j] modulo 10. Let E_1,E_2 in an algebraic closure be the virtual pair with sum equal to the s^(-1) coefficient of S_1 and second power sum equal to the s^(-2) coefficient of S_2. The recurrence for two-height power sums implies that S_j has Laurent exponents in [-j,j] and its s^(-j) coefficient is E_1^j+E_2^j for 1<=j<=4. These exponents do not wrap modulo 10. The global degree d=j moment identities give vanishing homogeneous moments through degree4 of the seven vectors comprising the five distinct nonzero unit vectors E_i d_i and two virtual vectors E_1 d_D,E_2 d_D (possibly zero or repeated). Here d_i,d_D are quotient direction representatives.
+
+Fix a unit vector. The double direction line through the origin kills both virtual vectors and the origin, while avoiding every unit vector. Unless all five unit vectors are collinear, the other four unit vectors can be covered by at most three lines avoiding the chosen point (pair two from different radial groups through it). Multiplying these lines with the double direction line gives a degree<=4 separator with zero constant, contrary to the homogeneous moments. If all five are collinear, their line avoids the origin. A linear form equal to 1 on that line forces the two virtual scalar values to have first, second, and third power sums all equal to -5=6 in F11. For two roots with those three power sums all c, Newton gives c(c-1)(c-2)=0, impossible at c=6. This excludes the hyperbolic branch even with arbitrary coincident double heights.
+
+## 3. Mixed concurrent split branch
+
+The weighted split analysis of weighted-pencil-agent56.md (blob 537042b93f7584f5613dfe97e0b12fa099ddca05, section 4) at h=5 gives a common unit intercept, removed by translation. Then
+
+    S_1=A+B s+C s chi(s), C!=0,
+    S_2=A^2+U s+V s^2+W s^2 chi(s).
+
+Indeed the s chi(s) coefficient of S_2 is zero by d=4,j=2; the corresponding coefficient of S_3=(3S_1 S_2-S_1^3)/2 is zero by d=4,j=3, implying the constant coefficient A^2. The same coefficient restrictions follow from the homogeneous direction moments, including the case of repeated heights.
+
+The exact finite quadratic lemma (ElevenWeightedPencil56.lean, quadratic_on_class) says a degree<=2 polynomial with square constant and square values (zero allowed) on one of the nonzero quadratic classes is a square polynomial or pure linear. Apply to Delta=2S_2-S_1^2 on each class. If A!=0, both are squares with square roots chosen to have constant A. The A-intercept branch has the same slope on both classes by the class-independent coefficient U of s in S_2. This gives ten points on one affine line, contradicting cap7. If A=0 the two discriminants have common linear coefficient 2U. A nonzero U would force both to be the same pure linear, impossible to take square values on both classes. Thus all heights are proportional to s on each class.
+
+The central vertical fibre has mass seven. Its moments vanish except possibly degree five, since sums on the other half-rays vanish in degrees 1..9 other than five. On nonzero heights its weight is therefore constant on each of the two quadratic classes, by Laurent interpolation. J<=6 gives each atom weight<=3. Hence 5a+5b+c=7 with c<=3 forces c=2 and one class of five unit points. There are exactly fifteen signed half-rays, with distinct projective directions by cap7. This is precisely the classified mixed concurrent cone family in eleven-weighted-half-cone-agent56.md (blob 3fe44f1a9e77c6d24ee9fb0db22e778ba9e5ed4b), proved there nonliftable. We are not claiming this branch impossible as a weighted function.
+
+## 4. Mixed parallel-plus-transversal branch
+
+For a unit transversal the completion and signed residual of zero-pencil-unit-gap-agent56.md section 5 apply verbatim with multisets. A quadratic unit wing gives a full quadratic graph residual by the first two moments, contradicting its fifth pure height moment. A split wing gives signed crossing fibre [a]+[b]-[c] with first five moments matching the half-mass pair at two distinct heights A+C,A-C. Vandermonde on their at most five combined support points forces identical weights, impossible since 1/2=6 is not in [-1,2] modulo11.
+
+For a double transversal y=0 and the five parallel units x in S, the same Vandermonde tests force all quadratic or all split. For quadratic wings the virtual pair obtained by subtracting the missing graph value from the central fibre moments has affine sum and quadratic product, and coincides with the remaining pair even at heavy x by Newton identities (no distinctness is needed). Its discriminant is square-valued on the entire field, hence a square polynomial by the finite lemma quadratic_entire. The virtual roots are affine, and either root supplies a full support line. Contradiction.
+
+For split wings, after common affine shear their punctured heights are B_x y+C_x chi(y), C_x!=0. The virtual pair has power sums F_j of degrees<=j, j<=5, as in section 5 of the previous manuscript. It agrees with the actual light pairs and the heavy triple minus the half-mass pair at +/-C_x. The check triple_repetitions exhausts all 286 nondecreasing triples (repetitions allowed) after scaling by C_x. Only {0,3,8} works, with virtual sum zero, product8 and discriminant1. Hence F_1 identically zero and the discriminant at every heavy x equals C_x^2; at light x it is a square (possibly zero). By quadratic_entire it is L(x)^2 for an affine L. C_x belongs to the one-dimensional kernel of the moments x^r, 0<=r<=3, on the five heavy sites. If L is constant, C_x=+/-L cannot have sum zero (five terms, characteristic11). If L is nonconstant, translate its root to zero and scale heights so L(x)=x. The root must be light. Then C_x=epsilon_x x on five nonzero distinct x. The kernel equations give sum epsilon_x x^j=0 for j=1,...,4. If both signs occur, pad the smaller group by zeros and use Newton identities on two lists of the same size <=4; they would be identical, impossible. If one sign occurs, the first four power sums vanish, so S is the root set of X^5-c, c!=0, i.e. a nonzero quadratic class. Changing a common vertical sign makes C_x=x.
+
+Test x^a y^4 z^2, 0<=a<=3: it gives sum_{x in S} x^a B_x C_x=0. Thus B_x is constant by the one-dimensional kernel and may be removed by shear. In these coordinates f has the following support, with the origin of weight two and all other points of weight one:
+* x in S, y!=0: z=x chi(y).
+* y=0, x in S: z=0,3x,-3x.
+* y=0, x nonzero outside S: z=6x,-6x.
+This really is a weighted C counterexample, not a contradiction at the weighted level. Write eps=chi(S). It consists of the fifteen signed half-rays with representatives
+    (1,t,eps chi(t)), t!=0, sign eps;
+    (1,0,0),(1,0,3),(1,0,-3), sign eps;
+    (1,0,6),(1,0,-6), sign -eps.
+The fifteen projective directions are on three projective lines (each with five sites, no shared sites). Any other projective line intersects their union in at most three sites. The exact degree-five evaluation rank is fourteen for both eps choices (ElevenParallelCone56.py). The script also verifies C and the collision count. The separator-and-height proof in section 4 of eleven-weighted-half-cone-agent56.md depends only on these two properties (maximum secant five and evaluation rank fourteen), the half-ray structure and C. It therefore applies unchanged and excludes every such lift to an unweighted 77-point C set, including larger kernel dimension. This eliminates the last mixed parallel possibility **for liftable f**, not for arbitrary f.
+
+## 5. Existence of a full unit pencil
+
+Suppose f is liftable and every zero pencil is nonunit-only. Since T<=91<133, a zero direction exists, so the smallest positive normal weight a<=3 (all w<=6). Its incident zero lines number >=12-e-a. They force every rich-plane multiplicity at this normal to be at least two; hence a>=2. For a=2 the disjoint partner sets on its zero lines give S>=2+5(10-e). This exceeds the permitted budget because D_N>=W=84+11e and D_N+11S<=11(48-4e). For a=3 each zero line through a weight3 normal contains one weight4 normal, and reciprocally at weight4; the partner counts give S>=4(9-e)+3(8-e), again impossible for e<=7. Thus some zero pencil has all seven units. Entirely parallel violates blocking, and entirely concurrent is excluded by concurrent-unit-gap-agent56.md (blob bdcc4c8b7bb1d590ebd561fe429f2bb2dd6996ca), whose proof uses only punctured unit wings and not distinct central heights. The remaining arrangements are genuinely nonconcurrent seven-line arrangements, with possible repeated heights at intersection fibres.
+
+## Scope and reproducibility
+
+ElevenWeightedPencil56.lean was checked with Lean 4.36.0-rc2: all fourteen declarations PASS, three axiom-free finite tests, eleven arithmetic tests using only the ordinary Lean axioms. ElevenParallelCone56.py is exact integer modular arithmetic, no random search. The geometric arguments are written mathematics, not formalized. The prior plane-blocking, half-plus-one, and concurrent proofs are explicit dependencies. Independent review requested. No new original problem count, and the numeric all-dimensional F11 lower bound remains 77 until the nonconcurrent arrangements are excluded.

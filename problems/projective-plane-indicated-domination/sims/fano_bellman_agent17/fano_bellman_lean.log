@@ -1,0 +1,29 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+
+All 17 shared-definition/proof modules kernel-checked successfully; exact source hashes in manifest.
+Contiguous chunk completions:
+FanoGameCertificateAgent17.chunk_007 : checkChunk 896 128 = true
+FanoGameCertificateAgent17.chunk_015 : checkChunk 1920 128 = true
+FanoGameCertificateAgent17.chunk_023 : checkChunk 2944 128 = true
+FanoGameCertificateAgent17.chunk_031 : checkChunk 3968 128 = true
+FanoGameCertificateAgent17.chunk_039 : checkChunk 4992 128 = true
+FanoGameCertificateAgent17.chunk_047 : checkChunk 6016 128 = true
+FanoGameCertificateAgent17.chunk_055 : checkChunk 7040 128 = true
+FanoGameCertificateAgent17.chunk_063 : checkChunk 8064 128 = true
+FanoGameCertificateAgent17.chunk_071 : checkChunk 9088 128 = true
+FanoGameCertificateAgent17.chunk_079 : checkChunk 10112 128 = true
+FanoGameCertificateAgent17.chunk_087 : checkChunk 11136 128 = true
+FanoGameCertificateAgent17.chunk_095 : checkChunk 12160 128 = true
+FanoGameCertificateAgent17.chunk_103 : checkChunk 13184 128 = true
+FanoGameCertificateAgent17.chunk_111 : checkChunk 14208 128 = true
+FanoGameCertificateAgent17.chunk_119 : checkChunk 15232 128 = true
+FanoGameCertificateAgent17.chunk_127 : checkChunk 16256 128 = true
+
+Final aggregate kernel check (exit 0), using unchanged checked module sources:
+'FanoGameCertificateAgent17.exact_closed_neighborhoods' does not depend on any axioms
+'FanoGameCertificateAgent17.all_bellman_rows' does not depend on any axioms
+'FanoGameCertificateAgent17.empty_value' does not depend on any axioms
+'FanoGameCertificateAgent17.full_value' does not depend on any axioms
+'FanoGameCertificateAgent17.minimum_circuit_value' does not depend on any axioms
+'FanoGameCertificateAgent17.flag_cycle_value' does not depend on any axioms
+'FanoGameCertificateAgent17.star_complement_value' does not depend on any axioms

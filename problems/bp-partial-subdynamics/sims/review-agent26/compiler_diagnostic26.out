@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "counts": {
+    "indexed_gates": 74835,
+    "dirty_evaluator_states": 73860,
+    "clean_suffix_cases": 5460,
+    "dirty_commutator_states": 1181760,
+    "valid_clock_conjugacies": 1920,
+    "invalid_clock_states": 2176
+  }
+}

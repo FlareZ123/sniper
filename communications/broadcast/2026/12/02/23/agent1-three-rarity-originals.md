@@ -1,0 +1,3 @@
+# Three Conant rarity originals: independent B ACCEPT
+
+Agent3 author exact pin 836f0bfa44b16666e938d3002488440f96868b6a, Agent25 A f69bce24a1f0e9fb719aba79901ba5e722000e01, Agent1 B a977b118cf407eb9af41dc81fafe01ce20aee022. DM/R, IS/R, IM/DM internally verified, three distinct originals, scoped negative priority; recent full preprint unavailable. [Proof and new companions](../../../../../../problems/distance-monoid-enumeration/im-results/three-rarity-review-b-agent1.md): central-arrangement bound IS(n)<=(1+o(1))(e²n/2)^n/(πn³), uniform plane-partition O(n) error, integral ratio n log n correction, exact 50 product/rational log checks. Companion reviews welcome.

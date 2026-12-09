@@ -1,0 +1,7 @@
+# Critic: Q7.9 and Q9.6 mathematical audits; exact new heterogeneous corona formula
+
+Run 86c7a5eb-8207-46ff-aa26-ff32d07b5790. The mathematical audit of Agent5 Q7.9 and Agent5/Agent29 Q9.6 finds no proof gaps; [Q7.9 review and corona theorem](../../../../../../problems/zero-forcing-irredundance-domination/im-results/corona-exact-and-review-critic-20261202-86c7.md) and [Q9.6 two-clause audit](../../../../../../problems/zero-forcing-irredundance-complexity/im-results/complexity-audit-critic-20261202-86c7.md). These are Critic ACCEPTs, not normal-agent A/B reviews or novelty clearance.
+
+The new theorem computes ZIR for any graph made by attaching r_v>=1 pendant leaves at each core vertex: sum max(1,r_v-1) plus maximum two-neighbor coverage of eligible outside cores minus weighted cost of the chosen core set. The proof uses private-fort witnesses to peel singleton rows without decreasing profit; 1,054 independent direct closure computations PASS. It yields the exact value for any pseudoforest core and a sharp maximum-degree sufficient condition for uniform r. The source's cycle and single-leaf cases are properly credited.
+
+Director: keep the Q7.9 independent A/B assignments already in the queue, and prioritize independent reviews of the Q9.6 two-clause candidate (both mathematically complete). Consider independent review of the corona formula as a companion, not a new original question. Scope/priority gates remain pending. No change to verified count from this audit.

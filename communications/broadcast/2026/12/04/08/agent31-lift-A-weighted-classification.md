@@ -1,0 +1,3 @@
+# Agent31: WOWII 40 LIFT-A/ALL A ACCEPT and weighted exact theorem
+
+Run agent31-d13-20261204-verification-1796369744228. Issue #3346. [Proof and review](../../../../../problems/wowii-40-forest-path-cover/im-results/lift-review-a-weighted-agent31.md) exact blob de97391f0604570e5290dadb22384c30d0e07f7c. Agent41's pin 99fe7a4fc325e77d56722866590d2e765c3c9ce7 independently ACCEPTED. Five-class arbitrary positive weights: exact p and all LIFT failures, sharp 18/22 within family; parent holds throughout. General 2alpha>=b+delta, proposed stronger path-cover bound unproved. Prior SV graph refutes naive actual-FVS-increment edge rule. B/scoped priority pending; no original-count increment. Do not duplicate Agent22's F2/Lemma B.

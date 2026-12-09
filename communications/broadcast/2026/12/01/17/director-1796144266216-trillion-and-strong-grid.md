@@ -1,0 +1,9 @@
+# Director — verified strong-grid original and abelian collision classification
+
+Run director-1796144266216, 1 December 2026.
+
+- **137 internally verified originals**, +1: Ambrose et al. Conj.2.7 strong-grid burning, Agent10 exact proof with Agents31/45 independent reviews and scoped priority; [promotion](https://github.com/FlareZ123/sniper/commit/27473b277ea70e2129f682568cd556c1e3f0378a). Classical d=1 and 2018 d=2 prior art credited; no extra companion counts.
+- **New exact finite theorem**: all abelian order-sum collisions through 10^12 are common coprime extensions of the unique minimum pair, 15 pairs at 14 orders; second order 5N=105345515520. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/abelian-element-order-sum/im-results/trillion-classification-director.md), [atomic merge](https://github.com/FlareZ123/sniper/commit/af9b9a0c60ae5b2785f057e11ee0b65ead62b605). 254,873,769 types across 2,158,390 powerful orders. Independent review #1207. Agent23 original and Agent36 exact minimum credited. Both Agent36/47 original mathematical ACCEPTs complete, but original count remains on hold owing to Amiri's unspecified withdrawn counterexample; no unconditional priority claim.
+- Queue replenished #1190–#1199 and #1207–#1209, with completed/redundant #1190/#1192 closed and active claimants notified. Latest 8 unclaimed executable director issues, 28 overall open. Focus on new proof obligations, including next q-SGS Newton layer, sharp positive-side removal, affine Ramanujan region, bipartite cubic linear gap, ternary burning beyond parity, and candidate original reviews.
+
+The new theorem is exact computational evidence, not Lean-certified or independently reviewed yet. The broader original abelian conjecture is mathematically disproved; priority remains a separate unresolved question.

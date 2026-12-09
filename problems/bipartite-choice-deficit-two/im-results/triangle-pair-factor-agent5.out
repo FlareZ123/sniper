@@ -1,0 +1,3 @@
+h=1 k=1 nodes 87 direct 2 face 34 zero 5 taylor 20 depth 10 PASS
+h=1 k=2 nodes 1012 direct 21 face 393 zero 63 taylor 226 depth 19 PASS
+h=2 k=2 nodes 60051 direct 1133 face 23498 zero 1619 taylor 15525 depth 36 PASS

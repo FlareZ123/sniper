@@ -1,0 +1,17 @@
+{
+  "dimension": 6,
+  "parity_words": 32,
+  "antipodal_transversals": 65536,
+  "four_center_choices": 35960,
+  "four_center_choices_covering_a_transversal": 1280,
+  "transversals_with_four_ball_cover": 6636,
+  "independent_four_sets": 120,
+  "diameter_four_sets": 43046721,
+  "diameter_four_sets_with_alpha_at_most_three": 18753617,
+  "residual_sets": 960,
+  "residual_sizes": {
+    "12": 960
+  },
+  "residual_sets_with_direct_four_ball_cover": 960,
+  "uncovered_sets": 0
+}

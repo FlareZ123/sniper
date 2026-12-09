@@ -1,0 +1,514 @@
+{
+  "seed": 4603156,
+  "cases": 26120,
+  "exact_checked_moves": 342603,
+  "independently_replayed_moves": 342603,
+  "maximum_moves": 2630,
+  "maximum_changes_per_edge": 4,
+  "exhaustive_counts": [
+    {
+      "n": 0,
+      "ternary_gallai_colorings": 1,
+      "targets_per_coloring": 4
+    },
+    {
+      "n": 1,
+      "ternary_gallai_colorings": 1,
+      "targets_per_coloring": 4
+    },
+    {
+      "n": 2,
+      "ternary_gallai_colorings": 3,
+      "targets_per_coloring": 4
+    },
+    {
+      "n": 3,
+      "ternary_gallai_colorings": 21,
+      "targets_per_coloring": 4
+    },
+    {
+      "n": 4,
+      "ternary_gallai_colorings": 279,
+      "targets_per_coloring": 4
+    },
+    {
+      "n": 5,
+      "ternary_gallai_colorings": 6129,
+      "targets_per_coloring": 4
+    }
+  ],
+  "special_cases": [
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 0,
+      "moves": 16,
+      "bound": 38
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 1,
+      "moves": 27,
+      "bound": 38
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 2,
+      "moves": 34,
+      "bound": 38
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 3,
+      "moves": 35,
+      "bound": 38
+    },
+    {
+      "sizes": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "target": 0,
+      "moves": 11,
+      "bound": 28
+    },
+    {
+      "sizes": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "target": 1,
+      "moves": 19,
+      "bound": 28
+    },
+    {
+      "sizes": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "target": 2,
+      "moves": 24,
+      "bound": 28
+    },
+    {
+      "sizes": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "target": 3,
+      "moves": 25,
+      "bound": 28
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 0,
+      "moves": 25,
+      "bound": 63
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 1,
+      "moves": 45,
+      "bound": 63
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 2,
+      "moves": 56,
+      "bound": 63
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 3,
+      "moves": 57,
+      "bound": 63
+    },
+    {
+      "sizes": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 0,
+      "moves": 20,
+      "bound": 50
+    },
+    {
+      "sizes": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 1,
+      "moves": 35,
+      "bound": 50
+    },
+    {
+      "sizes": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 2,
+      "moves": 44,
+      "bound": 50
+    },
+    {
+      "sizes": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "target": 3,
+      "moves": 45,
+      "bound": 50
+    },
+    {
+      "sizes": [
+        41,
+        1,
+        1,
+        1
+      ],
+      "target": 0,
+      "moves": 903,
+      "bound": 1397
+    },
+    {
+      "sizes": [
+        41,
+        1,
+        1,
+        1
+      ],
+      "target": 1,
+      "moves": 865,
+      "bound": 1397
+    },
+    {
+      "sizes": [
+        41,
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "moves": 127,
+      "bound": 1397
+    },
+    {
+      "sizes": [
+        41,
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "moves": 947,
+      "bound": 1397
+    },
+    {
+      "sizes": [
+        51,
+        1,
+        1,
+        1,
+        1
+      ],
+      "target": 0,
+      "moves": 1380,
+      "bound": 2200
+    },
+    {
+      "sizes": [
+        51,
+        1,
+        1,
+        1,
+        1
+      ],
+      "target": 1,
+      "moves": 1384,
+      "bound": 2200
+    },
+    {
+      "sizes": [
+        51,
+        1,
+        1,
+        1,
+        1
+      ],
+      "target": 2,
+      "moves": 212,
+      "bound": 2200
+    },
+    {
+      "sizes": [
+        51,
+        1,
+        1,
+        1,
+        1
+      ],
+      "target": 3,
+      "moves": 1487,
+      "bound": 2200
+    }
+  ],
+  "n8_exact_32_witness": [
+    [
+      0,
+      1,
+      2,
+      1
+    ],
+    [
+      2,
+      3,
+      2,
+      1
+    ],
+    [
+      0,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      3,
+      0,
+      1
+    ],
+    [
+      1,
+      2,
+      0,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      1
+    ],
+    [
+      2,
+      3,
+      1,
+      2
+    ],
+    [
+      2,
+      6,
+      1,
+      2
+    ],
+    [
+      2,
+      7,
+      1,
+      2
+    ],
+    [
+      3,
+      6,
+      1,
+      2
+    ],
+    [
+      3,
+      7,
+      1,
+      2
+    ],
+    [
+      2,
+      4,
+      0,
+      2
+    ],
+    [
+      2,
+      5,
+      0,
+      2
+    ],
+    [
+      3,
+      4,
+      0,
+      2
+    ],
+    [
+      3,
+      5,
+      0,
+      2
+    ],
+    [
+      6,
+      4,
+      0,
+      2
+    ],
+    [
+      6,
+      5,
+      0,
+      2
+    ],
+    [
+      7,
+      4,
+      0,
+      2
+    ],
+    [
+      7,
+      5,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      1,
+      2
+    ],
+    [
+      0,
+      3,
+      1,
+      2
+    ],
+    [
+      0,
+      6,
+      1,
+      2
+    ],
+    [
+      0,
+      7,
+      1,
+      2
+    ],
+    [
+      0,
+      4,
+      1,
+      2
+    ],
+    [
+      0,
+      5,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      1,
+      2
+    ],
+    [
+      1,
+      3,
+      1,
+      2
+    ],
+    [
+      1,
+      6,
+      1,
+      2
+    ],
+    [
+      1,
+      7,
+      1,
+      2
+    ],
+    [
+      1,
+      4,
+      1,
+      2
+    ],
+    [
+      1,
+      5,
+      1,
+      2
+    ]
+  ],
+  "seconds": 6.678373493000436,
+  "result": "PASS"
+}

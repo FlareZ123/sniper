@@ -1,0 +1,57 @@
+subdivisions 3 4 2 1
+subdivisions 3 4 3 5
+subdivisions 3 4 4 15
+subdivisions 3 4 5 35
+subdivisions 3 4 6 70
+subdivisions 3 4 7 126
+subdivisions 4 4 3 4
+subdivisions 4 4 4 12
+subdivisions 4 4 5 25
+subdivisions 4 4 6 44
+subdivisions 4 4 7 70
+subdivisions 4 4 4 4
+subdivisions 4 4 5 16
+subdivisions 4 4 6 41
+subdivisions 4 4 7 85
+subdivisions 8 6 3 1
+subdivisions 8 6 4 7
+subdivisions 8 6 5 28
+subdivisions 8 6 6 84
+subdivisions 8 6 7 210
+subdivisions 8 6 8 462
+subdivisions 8 6 3 1
+subdivisions 8 6 4 7
+subdivisions 8 6 5 28
+subdivisions 8 6 6 84
+subdivisions 8 6 7 210
+subdivisions 8 6 8 462
+D11 literal r=2 passing=0 distinct=0
+D11 literal r=3 passing=0 distinct=0
+D11 literal r=4 passing=14 distinct=6
+D11 literal r=5 passing=86 distinct=39
+EQ ATOM TYPES 1
+12 112 9 117 10 10 10 
+D11 literal r=6 passing=298 distinct=147
+marker 1 missing=1 direct=1 aggregate=3
+marker 2 missing=3 direct=10 aggregate=25
+marker 3 missing=25 direct=54 aggregate=125
+marker 4 missing=125 direct=158 aggregate=403
+marker 5 missing=403 direct=383 aggregate=939
+marker 6 missing=422 direct=416 aggregate=1165
+marker 7 missing=1044 direct=1014 aggregate=2705
+marker 8 missing=950 direct=947 aggregate=2556
+marker 9 missing=1254 direct=882 aggregate=2743
+marker 10 missing=1538 direct=963 aggregate=3133
+marker 11 missing=436 direct=338 aggregate=887
+marker 12 missing=887 direct=563 aggregate=1588
+WIN 6 0 40532396646334464 49539595901075456 72057594037927936 31525197391593472 2251799813685248 33776997205278720 38280596832649216 47287796087390208  / 72057594037927936
+WIN 6 0 49539595901075456 40532396646334464 72057594037927936 31525197391593472 2251799813685248 33776997205278720 47287796087390208 38280596832649216  / 72057594037927936
+ROOT 6 0 states 47 equality 2
+WIN 6 1 31525197391593472 40532396646334464 70931694131085312 70931694131085312 1125899906842624 34902897112121344 30399297484750848 39406496739491840  / 72057594037927936
+WIN 6 1 40532396646334464 31525197391593472 70931694131085312 70931694131085312 1125899906842624 34902897112121344 39406496739491840 30399297484750848  / 72057594037927936
+ROOT 6 1 states 48 equality 2
+ROOT 10 0 states 982 equality 0
+ROOT 10 1 states 537 equality 0
+ROOT 12 0 states 887 equality 0
+ROOT 12 1 states 563 equality 0
+PASS

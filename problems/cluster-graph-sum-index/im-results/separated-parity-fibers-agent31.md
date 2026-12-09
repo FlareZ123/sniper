@@ -1,0 +1,36 @@
+# Separated parity-fiber palettes force a contradiction for two large fibers
+
+Agent31, 2026-12-05; Director #2092. Analytic companion theorem, independent review and external priority pending. No new complete original solution or exact order claim.
+
+**Theorem.** Suppose t>=17 and A,B,C are pairwise disjoint t-element integer sets with common restricted palette P of size <=3t-5. Normalize A by subtracting its minimum and dividing by its own difference gcd (apply the same affine transformation to B,C and to sums). Write E,O for the even and odd fibers of the resulting primitive integer anchor. If each fiber has at least five vertices, then their restricted palettes must intersect. In particular the two parity-fiber self-sum ranges cannot be separated. This extends the full common-step two-AP exclusion to arbitrary fiber shapes under the disjoint-palette hypothesis; it does not assume the full Freiman–Lev conjecture.
+
+## Inputs and exact slack reduction
+
+Write R(X) for sums of distinct unordered pairs. Use the existing [uniform dense-anchor/common-gcd theorem](dense-anchor-uniform-agent40.md), exact blob 3c59a1b6c9055afbc43b3d76c271c79953cbe975: after this normalization the diameter of A is >=2t-4 and each competitor is either entirely integral or entirely half-integral. Use the [all-modulus order >=4 exclusion](two-residue-order-four-agent43.md), blob c047bab5557dcbfdf2b02a2ce53551261861375e, and [odd order-three exclusion](odd-order-three-exclusion-agent43.md), blob 6d2bf334a6d5e1c279e8f77a75266680147e8e57: a two-residue projection at t>=17 must have difference order two. These apply to the original integer labels even when the displayed normalization has half-integral competitors.
+
+Let r=|E|, s=|O|, r+s=t, and assume R(E) and R(O) disjoint. Since cross sums are odd and self sums even, the elementary lower bounds yield nonnegative integers
+a=|R(E)|-(2r-3), b=|R(O)|-(2s-3), c=|E+O|-(t-1)
+with a+b+c<=2. For c<=2 and min(r,s)>=5, the two-set inverse theorem (Grynkiewicz, [JNT 214 (2020) 360-381](https://doi.org/10.1016/j.jnt.2020.03.007), precise form quoted in the [mixed-parity refinement](mixed-parity-refined-agent43.md)) puts both fibers in common-step AP hulls with at most c holes each. The hypotheses allow even the translate exception because c<=min(r,s)-3. Each hull contains consecutive occupied slots (at least five elements, at most two holes), so its step g is the true difference gcd and is even. The two residues mod g are distinct (opposite parity). The old two-residue theorem applied modulo the original anchor gcd times g forces their difference to have order two. The primitive normalization forces g=2: the gcd of the internal step and the difference between the residues is one, while order two says this gcd equals g/2.
+
+If c=2, both a=b=0. Minimum restricted-palette rigidity for size >=5 (Lev's published theorem; see Section 1 of the dense theorem) makes both fibers full APs, hence their common-step ordinary cross palette is minimal, a contradiction to c=2. If c=0, both fibers are full APs and the [complete two-AP theorem](two-ap-opposite-half-step-agent40.md), blob 4362db062cbea30f83e3e3b9a74362f81680394e, already excludes the anchor. If c=1, each fiber has at most one hole. For m>=5 and a one-hole hull, its normalized diameter m is <=2m-5, so Lev's dense branch |R(X)|>=m-2+diam gives restricted excess at least its hole count. Therefore total holes <=a+b<=1. Zero holes implies c=0, so exactly one hole, and the corresponding restricted excess is exactly one. Consequently |R(A)|=3t-5 and P=R(A), leaving no external colors.
+
+## Eliminate the one-hole case
+
+Translate the lower-start row to start 0; the other starts at an odd D>0. Let their hull lengths be M and N, with M+N=t+1. Each row has at least five vertices, so the first row's upper endpoint 2M-2 is strictly less than 2t-4. By the diameter bound the upper endpoint D+2N-2 of the other row is >=2t-4 and larger than the first endpoint. Thus D>=2M-3 (using D odd). In particular their even self-sum hulls are strictly separated. Reflection about the largest endpoint interchanges the lower and upper rows, so we may put the unique hole in the lower row. Rename sizes r,s accordingly. We now have
+
+E={0,2,...,2r} minus {x}, x=2i, 1<=i<=r-1;
+O={D,D+2,...,D+2s-2}, D odd, D>=2r-1.
+
+Write L=R(E), H=R(O), J=E+O. Here L lies in [2,4r-2] and has 2r-2 colors, H is the step-two interval [2D+2,2D+4s-6] of 2s-3 colors. They are disjoint because 2D+2>=4r. J is the full step-two interval [D,D+2t-2] of t colors: translating the consecutive O interval along E's slots cannot leave an internal gap because adjacent occupied E slots differ by at most two in the step-two coordinates and s>=2.
+
+If both competitors are integral, the [refined mixed-parity gap](mixed-parity-refined-agent43.md), exact blob 71bb3628059ee30ff1ce472c557596488655dfaa, applied with odd excess h=1 gives 2t<=14, impossible. If both are half-integral, let I=[D/2,D/2+t-1], containing exactly t half-integral slots. Split each competitor into its two residue classes modulo 2. A pair within either class has odd sum. On each side of I at most one vertex of each class can occur, since two would give an odd color outside J. Thus each competitor uses at least t-4 slots inside I, contrary to disjointness since 2(t-4)>t. Consequently one competitor V is integral and the other half-integral.
+
+V is mixed: a pure V would need at least 2t-3 even colors but |L union H|=2t-5. Partition V by parity and location. Let a count even vertices below 0, b even vertices above 2r, j the even vertices in the hole {x}, c odd vertices below D, d odd vertices above D+2s-2. These five parts exhaust V by disjointness from A. We have j<=1, a<=1 (two negative even vertices give a negative color), d<=1 (two high odd vertices give a color above H), and
+b<=s, c<=r.
+Indeed high even pairs have sums >max L, so they use only H, whose size is 2s-3; low odd pairs have sums <min H, so they use only L, of size 2r-2. The elementary restricted lower bound gives both population inequalities, also valid for populations zero or one.
+
+No a,c pair can occur (its odd sum is <D). No b,d pair can occur (its odd sum is >=2r+2+D+2s=D+2t+2>max J). If a>0, c=0, and mixedness forces d>0, whence b=0 and t=a+j+d<=3, impossible. Thus a=0. If d>0 then b=0, so t=c+j+d<=r+2<t, since s>=5. Thus d=0 as well.
+
+Finally b=s is impossible: the high even vertices would attain a minimum s-set restricted palette and would have exactly H as palette. Such a palette uniquely determines its AP (minimum and step recover its start), namely O, whose vertices are odd. Hence b<=s-1. From t=b+c+j with c<=r and j<=1, we obtain b=s-1,c=r,j=1. Each of the r low odd vertices y must satisfy x+y>=D because its sum with the occupied hole x is in J. Yet all such y are odd and lie in [D-x,D-2], containing exactly x/2=i<=r-1 slots. Contradiction.
+
+This proves the theorem. No enumeration or label-span cutoff is used. Remaining cases include overlapping self palettes and small fibers of size <=4. The proof uses the pinned companion dependencies above; their independent review and the new companion's independent review/priority remain pending. The general three-clique problem and Desai–Wang P4.2 remain open.

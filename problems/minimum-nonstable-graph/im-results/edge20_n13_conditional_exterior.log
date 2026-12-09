@@ -1,0 +1,37 @@
+conditional r=6 h=8 cross=35 lower 90 85 41 8
+conditional r=6 h=9 cross=34 lower 86 79 37 7
+conditional r=6 h=10 cross=33 lower 82 73 33 6
+conditional r=6 h=11 cross=32 lower 78 67 29 5
+conditional r=6 h=12 cross=31 lower 74 61 25 4
+conditional r=6 h=13 cross=30 lower 73 55 21 3
+conditional r=6 h=14 cross=29 lower 72 49 17 2
+conditional r=6 h=15 cross=28 lower 71 43 13 1
+conditional r=6 h=16 cross=27 lower 71 40 12 1
+conditional r=6 h=17 cross=26 lower 72 41 11 1
+conditional r=6 h=18 cross=25 lower 73 42 10 1
+conditional r=6 h=19 cross=24 lower 75 47 13 1
+conditional r=6 h=20 cross=23 lower 77 53 19 3
+exterior r=6 labeled_graphs=2097152 omega_at_most_r=2097151
+refined r=6 total=2092546 nonstrict=0 unexcluded=0
+conditional r=7 h=1 cross=36 lower 125 155 111 43 7
+conditional r=7 h=2 cross=35 lower 120 145 101 38 6
+conditional r=7 h=3 cross=34 lower 115 135 91 33 5
+conditional r=7 h=4 cross=33 lower 110 125 81 28 4
+conditional r=7 h=5 cross=32 lower 105 115 71 23 3
+conditional r=7 h=6 cross=31 lower 100 105 61 18 2
+conditional r=7 h=7 cross=30 lower 95 95 51 13 1
+conditional r=7 h=8 cross=29 lower 91 89 47 12 1
+conditional r=7 h=9 cross=28 lower 87 83 43 11 1
+conditional r=7 h=10 cross=27 lower 86 77 39 10 1
+conditional r=7 h=11 cross=26 lower 85 71 35 9 1
+conditional r=7 h=12 cross=25 lower 83 65 31 8 1
+conditional r=7 h=13 cross=24 lower 83 63 27 7 1
+conditional r=7 h=14 cross=23 lower 84 65 28 7 1
+conditional r=7 h=15 cross=22 lower 85 68 31 8 1
+exterior r=7 labeled_graphs=32768 omega_at_most_r=32768
+unexcluded r=7 poly 1,13,58,101,67,47,18,3, hmask=28672
+unexcluded r=7 poly 1,13,58,102,67,47,18,3, hmask=28672
+unexcluded r=7 poly 1,13,58,103,67,47,18,3, hmask=28672
+unexcluded r=7 poly 1,13,58,104,67,47,18,3, hmask=28672
+unexcluded r=7 poly 1,13,58,104,68,47,18,3, hmask=61440
+refined r=7 total=36792131 nonstrict=140 unexcluded=140

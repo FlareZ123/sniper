@@ -1,0 +1,20 @@
+record 0: n=6, positive templates contributing=8, masks=32, enumeration nodes=61 PASS
+record 1: n=10, positive templates contributing=19, masks=512, enumeration nodes=931 PASS
+record 2: n=14, positive templates contributing=191, masks=8192, enumeration nodes=10206 PASS
+record 3: n=18, positive templates contributing=809, masks=131072, enumeration nodes=69731 PASS
+record 4: n=26, positive templates contributing=1000, masks=33554432, enumeration nodes=869271 PASS
+record 5: n=26, positive templates contributing=2551, masks=33554432, enumeration nodes=1312642 PASS
+record 6: n=26, positive templates contributing=979, masks=33554432, enumeration nodes=870194 PASS
+record 7: n=26, positive templates contributing=192, masks=33554432, enumeration nodes=760939 PASS
+record 8: n=26, positive templates contributing=194, masks=33554432, enumeration nodes=762840 PASS
+record 9: n=26, positive templates contributing=958, masks=33554432, enumeration nodes=867232 PASS
+record 10: n=26, positive templates contributing=182, masks=33554432, enumeration nodes=762752 PASS
+record 11: n=26, positive templates contributing=114, masks=33554432, enumeration nodes=772569 PASS
+record 12: n=26, positive templates contributing=186, masks=33554432, enumeration nodes=763303 PASS
+record 13: n=26, positive templates contributing=184, masks=33554432, enumeration nodes=765579 PASS
+record 14: n=26, positive templates contributing=808, masks=33554432, enumeration nodes=870397 PASS
+record 15: n=26, positive templates contributing=199, masks=33554432, enumeration nodes=761799 PASS
+record 16: n=26, positive templates contributing=179, masks=33554432, enumeration nodes=764398 PASS
+record 17: n=26, positive templates contributing=116, masks=33554432, enumeration nodes=772481 PASS
+record 18: n=26, positive templates contributing=187, masks=33554432, enumeration nodes=759826 PASS
+TOTAL 503456288 normalized masks covered; PASS

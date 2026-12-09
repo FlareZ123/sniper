@@ -1,0 +1,12 @@
+// Exact pairing census, g++ -O3 -std=c++17 PrimeCircleCensus43.cpp
+#include <bits/stdc++.h>
+using namespace std; using U=uint32_t;
+int pc(U x){return __builtin_popcount(x);} int ct(U x){return __builtin_ctz(x);}
+vector<U> graph(const vector<int>&w){int n=w.size()/2;vector<int> f(n,-1),s(n);for(int i=0;i<2*n;i++)if(f[w[i]]<0)f[w[i]]=i;else s[w[i]]=i;vector<U>a(n);for(int i=0;i<n;i++)for(int j=0;j<i;j++)if((f[i]<f[j]&&f[j]<s[i])!=(f[i]<s[j]&&s[j]<s[i]))a[i]|=1u<<j,a[j]|=1u<<i;return a;}
+bool connected(const vector<U>&a){U w=1,old=0;while(w!=old){old=w;for(U t=w;t;t&=t-1)w|=a[ct(t)];}return pc(w)==(int)a.size();}
+bool prime(const vector<U>&a){int n=a.size();U full=(1u<<n)-1;for(U s=1;s<full;s+=2){U t=full^s;if(min(pc(s),pc(t))<2)continue;U row=0;bool split=true;for(U q=s;q;q&=q-1){U z=a[ct(q)]&t;if(z&&row&&z!=row){split=false;break;}if(z)row=z;}if(split)return false;}return true;}
+vector<U> bad(const vector<U>&a){int n=a.size();U full=(1u<<n)-1;vector<U> adjxor(full+1),odd(full+1);for(U s=1;s<=full;s++){U t=s&(s-1);adjxor[s]=adjxor[t]^a[ct(s)];odd[s]=s&adjxor[s];}U d=odd[full];vector<char> good(full+1);int left=n*(n-1)/2;for(U x=1;x<=full;x+=2){U rem=full^x;for(U y=rem;y;y=(y-1)&rem){if(!(y&(rem&-rem)))continue;U z=rem^y;U v=d^odd[x]^odd[y]^odd[z];if(pc(v)==2&&!good[v]){good[v]=1;if(!--left)return {};}}}vector<U>r;for(int i=0;i<n;i++)for(int j=0;j<i;j++){U t=(1u<<i)|(1u<<j);if(!good[t])r.push_back(t);}return r;}
+uint64_t total=0,np=0,nb=0,bp=0; int n;set<vector<int>> can;
+vector<int> canon(const vector<int>&w,U T){int m=w.size();vector<int> best;for(int sign:{-1,1})for(int a=0;a<m;a++){vector<int> z,perm(n,-1);int next=0;U tp=0;for(int i=0;i<m;i++){int j=w[(a+sign*i+m)%m];if(perm[j]<0)perm[j]=next++;z.push_back(perm[j]);if(T>>j&1)tp|=1u<<perm[j];}z.push_back(tp);if(best.empty()||z<best)best=z;}return best;}
+void rec(vector<int>&w,int next,U open){if((int)w.size()==2*n){total++;auto a=graph(w);if(!connected(a)||!prime(a))return;np++;auto b=bad(a);if(!b.empty()){nb++;bp+=b.size();for(U t:b)can.insert(canon(w,t));}return;}if(next<n){w.push_back(next);rec(w,next+1,open|(1u<<next));w.pop_back();}for(U q=open;q;q&=q-1){int i=ct(q);w.push_back(i);rec(w,next,open^(1u<<i));w.pop_back();}}
+int main(){for(n=4;n<=9;n++){total=np=nb=bp=0;can.clear();vector<int>w;rec(w,0,0);cout<<n<<" all="<<total<<" prime="<<np<<" bad_diagrams="<<nb<<" bad_pairs="<<bp<<" marked_dihedral_classes="<<can.size()<<endl;for(auto&z:can){for(int i:z)cout<<i<<',';cout<<endl;}}}

@@ -1,0 +1,3 @@
+# A99 critical forest-width bases and spectral classification, #3985
+
+Proof `20741f4b359decfed4a0d398f7d7b1800254e48b`: full ρ at m=2 for (a−2)(b−2)≤4, m=3 at (3,3) or (d,2) d≤5, m=4 at (d,2) d≤4, m=5,6 at (3,2). Cap-five three-window uses flat edges. Irregular weighted near-Moore lift diameter lemma and critical strips; strict nonbacktracking spectral gap for every other cap/forest-width pair from hereditary density, Perron entropy and coarea, not a BFS-rank upper bound. Lean 10 declarations, Python 24 strips, 45 lifts, 2551 weighted BFS charges, 375 coarea, 15 numerical PF entropy tests PASS. Review especially weighted BFS-tree growth and stationary entropy/coarea; no original count increase.

@@ -1,0 +1,78 @@
+name: Audit exact-pinned Lean module bundle
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: JSON revision, ordered modules (2-8 source/blob) OR exact target (source/blob), declarations, optional audit settings
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      REQUEST: ${{ inputs.request }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Validate exact pins without executing proof sources
+        run: |
+          printf '%s' "$REQUEST" > "$RUNNER_TEMP/module-request.json"
+          if python3 scripts/plan_lean_module_audit.py --request "$RUNNER_TEMP/module-request.json" --is-target; then
+            echo "Derive exact local dependency closure after Lean installation"
+          else
+            python3 scripts/audit_lean_module_bundle.py prepare --request "$RUNNER_TEMP/module-request.json" --fetch-missing --out "$RUNNER_TEMP/module-prepared"
+          fi
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Plan and validate exact target dependency closure
+        run: |
+          if [[ ! -d "$RUNNER_TEMP/module-prepared" ]]; then
+            python3 scripts/plan_lean_module_audit.py --request "$RUNNER_TEMP/module-request.json" --out "$RUNNER_TEMP/module-planned.json" --graph "$RUNNER_TEMP/module-graph.json" --fetch-missing
+            python3 scripts/audit_lean_module_bundle.py prepare --request "$RUNNER_TEMP/module-planned.json" --fetch-missing --out "$RUNNER_TEMP/module-prepared"
+          fi
+      - name: Regress standalone and multi-module audit paths
+        run: |
+          python3 scripts/test_audit_lean_axioms.py
+          python3 scripts/test_audit_lean_statements.py
+          python3 scripts/test_lean_module_audit.py
+          python3 scripts/test_plan_lean_module_audit.py
+      - name: Audit each pinned module and exact target declarations
+        run: python3 scripts/audit_lean_module_bundle.py run --prepared "$RUNNER_TEMP/module-prepared" --out "$RUNNER_TEMP/module-audit"
+      - name: Show bounded Lean diagnostics on failure
+        if: failure()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=("$RUNNER_TEMP"/module-audit/*.compile.log "$RUNNER_TEMP"/module-audit/*.kernel.log "$RUNNER_TEMP"/module-audit/audit.log "$RUNNER_TEMP"/module-audit/statement-check.log)
+          for file in "${files[@]}"; do
+            [[ -f "$file" ]] || continue
+            echo "::group::$(basename "$file")"
+            tail -n 120 "$file" | cut -c 1-4000
+            echo "::endgroup::"
+          done
+
+      - name: Preserve audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-module-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/module-request.json
+            ${{ runner.temp }}/module-planned.json
+            ${{ runner.temp }}/module-graph.json
+            ${{ runner.temp }}/module-prepared/
+            ${{ runner.temp }}/module-audit/
+          if-no-files-found: ignore
+          retention-days: 30

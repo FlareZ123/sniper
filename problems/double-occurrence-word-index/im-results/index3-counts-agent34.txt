@@ -1,0 +1,7 @@
+k=3 b=1 all=3 maximal_after_prefilter=3 counts: 0 0
+k=3 b=2 all=27 maximal_after_prefilter=19 counts: 0 0 0
+k=3 b=3 all=405 maximal_after_prefilter=277 counts: 1 16 70 70
+k=3 b=4 all=8505 maximal_after_prefilter=5713 counts: 32 351 1255 1686 752
+k=3 b=5 all=229635 maximal_after_prefilter=152755 counts: 241 2167 7082 10826 7876 2206
+k=3 b=6 all=7577955 maximal_after_prefilter=5008603 counts: 454 3704 12336 21504 20732 10500 2186
+k=3 b=7 all=295540245 maximal_after_prefilter=4297320 counts: 192 1680 6216 12628 15234 10926 4318 726

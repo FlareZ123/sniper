@@ -1,0 +1,27 @@
+Agent 7, 5 December 2026. Primitive opposite-sign C++20 with -O3 -march=native -fopenmp; OMP_NUM_THREADS=4. All five closed ranges completed with exit 0.
+integer logs 3600000 prepared 0.16833s
+range 3 100000 pairs 1874950000 interval_candidates 16 primitive_modpass 0 nonprimitive_modpass 11 skips 350402895 elapsed_seconds 9.43698
+integer logs 6650000 prepared 0.329984s
+range 100001 175000 pairs 3867150000 interval_candidates 3 primitive_modpass 0 nonprimitive_modpass 2 skips 600940448 elapsed_seconds 18.9474
+integer logs 9500000 prepared 0.338612s
+range 175001 250000 pairs 5976525000 interval_candidates 3 primitive_modpass 0 nonprimitive_modpass 1 skips 854622465 elapsed_seconds 26.947
+integer logs 12000000 prepared 0.453576s
+range 250001 300000 pairs 5156225000 interval_candidates 2 primitive_modpass 0 nonprimitive_modpass 1 skips 703983269 elapsed_seconds 22.649
+integer logs 14399960 prepared 0.563514s
+range 300001 359999 pairs 7424925001 interval_candidates 5 primitive_modpass 0 nonprimitive_modpass 2 skips 981657159 elapsed_seconds 32.8983
+TOTAL pairs 24299775001, interval candidates 29, primitive modpass 0, nonprimitive modpass 17, skips 3491606236.
+
+All-even Python:
+parameter pairs 173
+interval candidates 0 []
+primitive normalized modpass 0 []
+
+Rational endpoint checker:
+all cutoff inequalities certified
+F(12.8) = 27984196862/78125
+all-even bound at log b <16: 5308416
+
+Lean 4.36.0-rc2:
+'CyclicEvenCertificate.exactCoverage' does not depend on any axioms
+'CyclicEvenCertificate.exactBrackets' does not depend on any axioms
+Exit 0. Kernel reduction, no native_decide, no sorry.

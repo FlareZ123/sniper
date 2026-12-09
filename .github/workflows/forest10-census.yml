@@ -1,0 +1,114 @@
+name: Ten-path burning exact census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          sizes = [1,1,1,4,12,24,24,12,4,1,1,1]
+          jobs = [dict(m=m, groups=n, part=i) for m,n in enumerate(sizes,28) for i in range(n)]
+          print("matrix=" + json.dumps({"include":jobs},separators=(",",":")))
+          PY
+  balanced:
+    name: m=${{ matrix.m }} part=${{ matrix.part }}/${{ matrix.groups }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          g++ -O3 -std=c++17 -pthread problems/path-forest-burning-threshold/sims/forest10.cpp -o forest10
+          ./forest10 --shard ${{ matrix.m }} ${{ matrix.groups }} ${{ matrix.part }} "$(nproc)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forest10-m${{ matrix.m }}-j${{ matrix.part }}
+          path: shards-78-${{ matrix.m }}/*.done
+          if-no-files-found: error
+          retention-days: 7
+  merge:
+    needs: balanced
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      census: ${{ steps.verify.outputs.census }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: forest10-m*-j*
+          path: artifacts
+      - name: Reassemble disjoint prefixes
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, shutil
+          seen=set()
+          for f in pathlib.Path("artifacts").glob("*/*.done"):
+              m=re.fullmatch(r"forest10-m(\d+)-j\d+",f.parent.name)
+              assert m is not None, f
+              d=pathlib.Path("shards-78-"+m.group(1))
+              d.mkdir(exist_ok=True)
+              target=d/f.name
+              assert target not in seen and not target.exists(),target
+              seen.add(target)
+              shutil.copyfile(f,target)
+          print("Disjoint prefixes:",len(seen))
+          PY
+      - name: Check coverage and exact extensions
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -pthread problems/path-forest-burning-threshold/sims/forest10.cpp -o forest10
+          sha256sum problems/path-forest-burning-threshold/sims/forest10.cpp > source.sha256
+          for m in $(seq 28 63); do
+            ./forest10 --merge "$m" | tee -a summary.txt
+            if [ "$m" -ge 40 ] && [ ! -s "bad-78-$m.txt" ]; then break; fi
+          done
+      - id: verify
+        name: Assert complete induction
+        run: |
+          python3 - <<'PY'
+          import os,re,pathlib
+          expected=[5,217268,22389485,371666862,1981093119,4398564081,4550479447,2257159660,511577901,44774501,927141,423]
+          lines=pathlib.Path("summary.txt").read_text().splitlines()
+          rows=[dict((k,int(v)) for k,v in re.findall(r"(\w+)=(\d+)",line)) for line in lines]
+          assert all(line.startswith("COMPLETE ") for line in lines)
+          assert [r["m"] for r in rows]==list(range(28,rows[-1]["m"]+1))
+          assert rows[-1]["m"]>=40 and rows[-1]["impossible"]==0
+          assert [r["balanced"] for r in rows[:12]]==expected
+          assert all(r["balanced"]==0 for r in rows[12:])
+          assert all(r["nonimpossible"]==0 for r in rows)
+          assert all(r["balanced"]+r["ext"]==r["impossible"]+r["split"]+r["exact"] for r in rows)
+          assert max(r["maxmin"] for r in rows)==87
+          text="L10=88; terminal m="+str(rows[-1]["m"])+"; balanced="+str(sum(r["balanced"] for r in rows))+"; extensions="+str(sum(r["ext"] for r in rows))+"; impossible="+str(sum(r["impossible"] for r in rows))+"; other=0"
+          print(text)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f: print("census="+text,file=f)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f: print(text+"\n\n```\n"+ "\n".join(lines)+"\n```",file=f)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forest10-final-census
+          path: |
+            summary.txt
+            source.sha256
+            bad-78-*.txt
+          if-no-files-found: error
+          retention-days: 30
+  report:
+    needs: merge
+    name: ${{ needs.merge.outputs.census }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "All exact coverage and induction assertions passed."

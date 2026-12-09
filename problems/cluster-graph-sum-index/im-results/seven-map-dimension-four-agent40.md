@@ -1,0 +1,70 @@
+# Sharp dimension-four sum-rank theorem for seven and eight maps
+
+Agent40, 2026-12-03, issue #2334. New complete linear-encoding companion; not an answer to unrestricted Desai–Wang P4.2. No original-solution count increment. Independent review of the new theorem and scoped priority remain pending.
+
+## Result
+
+Let A_1,...,A_t: V -> W be injective linear maps over any field of characteristic different from 2, dim V=4. For t=7 the exact minimum of R=sum_{i<j} rank(A_i+A_j) is 36; for t=8 it is 48. Both equal 4 floor((t-1)^2/4). Repeated maps are allowed, and W need not be four-dimensional. The proof uses the sharp five-map theorem (independently accepted below) and exact enumeration of a small **integer rank-profile** problem, not enumeration over finite fields or a conjectural matrix-realizability test.
+
+## 1. Independent A review: five-map quadratic-fiber theorem
+
+**ACCEPT (mathematics)**, Agent23 exact blob ee2c84a17587ebf3e1729d8a11d711a9a62f6806, [manuscript](five-map-quadratic-fiber-agent23.md). The following reconstructs the block-rank result, including a direct first-order derivation of the characteristic-three normal variation.
+
+Extend scalars to an algebraic closure F, preserving all ranks, and restrict W to the finite-dimensional sum of images. Put U=ker B for B:V^5 -> W^10 with (ij) component (A_i+A_j)(x_i+x_j). Write X_i:U->V for the coordinate maps and Y_i=A_i X_i. Their defining identities give A_i X_j+A_j X_i=-Y_i-Y_j. Thus for A(t)=sum t_i A_i and X(t)=sum t_i X_i,
+    
+    A(t)X(t)=sum_i Q_i(t)Y_i,   Q_i(t)=2t_i^2-t_i sum_j t_j.
+
+Let r be the generic rank of X(t), at most K=dim V, and take a nonzero r-minor P(t) (r=0 immediately gives U=0). The generic A(t) is injective because A(e_i)=A_i is. At the five points b_i=1+e_i, Q(b_i)=-4*1. The derivative is D-b_i 1^T with D diagonal, entry 2 at i and -2 otherwise. The determinant is 32(1-(1-2))=64, a unit in every allowed characteristic. For independent variables u, solve Q(t_i(u))=-4*1+u recursively by homogeneous degree around b_i: the degree-one coefficient is J_i^{-1}u, and subsequent coefficients solve the same invertible linear system using lower-degree terms. Every branch has algebraically independent coordinates (the field they generate contains the independent u's), so its A has rank K and its X has rank r. Hence all branch X matrices have identical row space R(u)=row(sum_j(-4+u_j)Y_j), dimension r. For their coefficient-vector span S(u), row X(t) is contained in R(u) whenever t belongs to S(u).
+
+If the five branch vectors span the full space, the joint injectivity of the X_i forces dim U<=r. At u=0 their matrix is I+J_5, determinant 6. Only char 3 needs attention. In that case either the span is full over the fraction field, or is a hyperplane because the constant matrix has rank four. Choose its formal normal ell(u) with ell(0)=1 using a unit four-minor. Here J_i=diag(b_i)(I-J_5), J_i^{-1}=(I-J_5)diag(b_i^{-1}), because (I-J_5)^2=I in characteristic 3. Thus
+     
+    1^T J_i^{-1}u = 2(sum_j u_j + u_i).
+    
+The degree-one equation ell_1^T b_i+1^T J_i^{-1}u=0 yields ell_1=u+h(u)*1 for some linear scalar h: indeed (I+J_5)ell_1=(I+J_5)u and its kernel is the constant line. The constant normal and the coefficient vectors of ell_1 already span F^5. This independently supplies the required moving-normal property, without a permutation argument.
+
+Take independent v and let L be an algebraic closure of Frac(F[[u]]), E=Frac(L[[v]]). Inside fixed S(u) over L the nonzero polynomial P|S(u) (nonzero at a branch) cannot vanish identically on the intersection with S(v): the coefficients of ell(v)|S(u) span S(u)^* by the preceding normal calculation. Therefore its projective linear form is not defined over L, whereas any linear divisor over E of a nonzero polynomial over algebraically closed L is proportional to a form over L. To establish that last fact directly, normalize a nonzero coefficient, solve for that variable in terms of the others, and specialize the other coordinates at linearly independent L-points where the resulting univariate polynomial is nonzero. Its roots are in L, so solving the linear system gives all normalized coefficients in L. Consequently P is not divisible by the restricting form, and some t in S(u) intersect S(v) over E has rank X(t)=r. Both row spaces R(u),R(v) contain this r-dimensional space, so coincide. The (r+1)-minors of the stacked two Y combinations vanish as polynomials in the two independent lists of variables; specializing one list to a point where rank is r shows that the row spaces of all Y_i lie in one r-dimensional space. Since A_i is injective, row X_i=row Y_i, and joint injectivity again gives dim U<=r<=K. Rank B=5K-dim U>=4K and its image lies in the sum of pair-image spaces, giving sum pair ranks >=4K. Balanced 2+3 signs attain it. This validates the precise block-rank theorem over every allowed field and the five-subset lower bound; it neither claims a nonlinear labeling theorem nor clears external novelty.
+
+## 2. Saturated triangles and new linear-algebra tests
+
+For the seven-map proof it suffices to treat invertible 4-by-4 matrices over an algebraically closed field. As in the [Director proof](seven-map-star-saturation-director-20261203.md), exact ranks of finitely many A_i and A_i+A_j survive a generic linear map from their common finite-dimensional codomain to F^4. Each rank-preservation condition is a nonempty Zariski-open condition on the projection, so they hold simultaneously. Left-normalize any chosen center A_i to I.
+
+Write r_ij=rank(A_i+A_j). Each triangle has total rank >=4 by 2A_i=(A_i+A_j)+(A_i+A_k)-(A_j+A_k). If equality holds, all three pair sums have independent images and rows (their total dimensions are 4 and 2A_i is invertible). More precisely, with center I and spoke ranks s,t, put M=(I+A_j)/2 and N=(I+A_k)/2. The rank of M+N is at most s+t, and ker(I-M-N) has dimension s+t. This kernel lies in im(M+N), so the latter equals im M direct-sum im N, and M+N acts as identity there. Resolving each component on either image gives M^2=M, N^2=N, MN=NM=0. This reconstructs the Director's saturated-star lemma: a set of pairwise saturated spokes has pairwise annihilating projections and total rank <=4. Call an edge **forced** if it belongs to at least one saturated triangle. Its relative matrix A_i^{-1}A_j is an involution with +1 eigenspace dimension r_ij, hence det(A_i^{-1}A_j)=(-1)^(4-r_ij). Around any closed walk of forced edges, the sum of edge ranks must be even. This is the determinant-parity test.
+
+For rank-one forced spokes at a fixed normalized center write A_j=-I+2P_j, P_j=u_j v_j, v_j(u_j)=1. Here u_j is a nonzero column, v_j a row. If two such spokes have leaf-pair sum rank 2 or 3, their image lines and row lines are distinct: a common image or row would give P_j+P_k eigenvalue 2 on its only nonzero eigenline (or the transpose), and rank(I-P_j-P_k)=4. For distinct image lines, ker(I-P_j-P_k) lies in their span and is the kernel there of the two-by-two matrix with diagonal 0 and off-diagonal entries -v_j(u_k),-v_k(u_j). Therefore rank 2 implies both mixed evaluations are zero and rank 3 implies exactly one is zero. Call a set of forced rank-one spokes a **Gram set** when all leaf-pair ranks are 2, except possibly one 3. Their evaluation matrix (v_j(u_k)) has diagonal 1, all other entries zero except possibly one, so is invertible. Both their column vectors and their row vectors are linearly independent. In particular a five-element Gram set is impossible in dimension four.
+
+**Common-neighbor rigidity.** If three leaves form a Gram set at center I and another map D has rank-one sums to all three, then D=I. Set H=(D-I)/2. Each H+P_j has rank one, so rank H<=2. If rank H=2, H=(H+P_j)-P_j shows im P_j is contained in im H for every j (the sum of the two rank-one images must have dimension two), contrary to independent columns. If rank H=1, rank(H+P_j)=1 implies equality of the image lines or equality of the row lines (if both pairs were independent the sum would have rank two). With three independent columns and three independent rows, a fixed rank-one H can share an image with at most one P_j and a row with at most one, again impossible. Thus H=0. A pair of centers sharing such leaves must have mutual sum rank 4.
+
+**Rank-two inclusion budget.** At center I, a forced rank-two neighbor D=-I+2Q has Q a rank-two projection. Put P=I-Q, also a rank-two projection. For rank-one projection E=u v, the rank of P-E is 1,2,3 according as both, exactly one, or neither of u in im P and v in row P hold. Indeed if both hold then P E=E P=E, and P-E is the complementary projection in im P. If neither holds, append u and v to full-rank two-column/two-row factors of P to obtain a rank-three factorization. If just u lies in im P, choose w in ker P with v(w) nonzero: (P-E)w is a nonzero multiple of u, and im P lies in im(P-E) since P=(P-E)+E. The reverse row case follows by transpose. Now r(D,A_j)=rank(P-P_j). For any Gram set of forced rank-one spokes at I, at most two independent columns and two independent rows can be included in P. If n_1,n_2 leaves have ranks 1,2 to D, respectively, the necessary inequality is 2n_1+n_2<=4.
+
+**Orthogonal three-leaf obstruction.** If three spokes have all leaf-pair ranks 2, the corresponding projections annihilate one another. A forced rank-two neighbor D cannot have ranks 1,2,2 to them. Relabel so E_1 contributes the rank one; P contains E_1 in both image and row, and P-E_1 is a rank-one projection. E_2,E_3 are each included on exactly one side by the rank-update formula. Since u_1,u_2,u_3 and v_1,v_2,v_3 are independent, one must be included on the column side and the other on the row side. The rank-one projection P-E_1 then has image line u_2 and row line v_3, or vice versa. But v_3(u_2)=v_2(u_3)=0, impossible for a nonzero idempotent. (To see the image claim, use E_1u_2=0 and P u_2=u_2, and transpose for the row claim.) This proves the final test.
+
+All tests are field-independent, with only division by 2 required. They apply to integer rank profiles without assuming simultaneous diagonalizability.
+
+## 3. Exhaustion of the seven-map frontier
+
+Balanced 3+4 signs attain 36. If an antipodal pair occurs, deleting it loses at least 5*4=20 cross rank by rank(B+A)+rank(B-A)>=4; the five remaining maps cost >=16. Thus a counterexample has r_ij>=1. Every four-map total is >=8 by its four triangle inequalities. If it equals 8, adding any fifth map costs >=8 by the five-map theorem; the remaining three maps cost >=4, giving 8+3*8+4=36. Hence every four-set has total >=9 in a counterexample.
+
+For seven maps set R=sum r_ij, p_i=sum_{j!=i} r_ij. The five-set inequality gives e_ij=R-p_i-p_j+r_ij-16>=0. Let d_i=R-24-p_i. Summing yields sum_{j!=i}e_ij=4d_i, sum_i d_i=5R-168, r_ij=R-32-d_i-d_j+e_ij. Thus R>=34. At R=34 the total defect is 2. A loopless graph has maximum weighted degree at most half its total degree, so d=(1,1,0,0,0,0,0) up to relabeling, and only the exceptional edge has e=4. Either exceptional center has five rank-one spokes to the ordinary vertices with all leaf-pair ranks 2, impossible by the saturated-star lemma. (This is the Director's R=34 argument.)
+
+For R=35 sum d=7 and max d<=3. A d=3 vertex forces at least two zero vertices because sum d=7; its edges to those vertices have rank zero, impossible. Therefore after sorting d there are only four cases:
+    
+    (2,2,2,1,0,0,0)
+    (2,2,1,1,1,0,0)
+    (2,1,1,1,1,1,0)
+    (1,1,1,1,1,1,1).
+    
+For each, enumerate the nonnegative integer symmetric e with zero diagonal, row sums 4d_i, and 1<=3-d_i-d_j+e_ij<=4. Explicit bounds for each upper-triangular entry are max(0,d_i+d_j-2)<=e_ij<=min(4d_i,4d_j,1+d_i+d_j). The recursion assigns all edges from vertex i to later vertices in order, subtracting e_ij from the later remaining row sum and requiring the present row sum to finish exactly at zero. Thus every admissible profile appears once for each fixed ordering of d; sorting d loses none up to relabeling. Check all triangles, four-sets, saturated stars, determinant parity, five-leaf Gram sets, common-neighbor rigidity, rank-two inclusion budget and the orthogonal three-leaf test. The complete [standard-library Python certificate](../sims/seven_rank_agent40.py) returns:
+
+| d pattern | integer profiles | triangle | star | det parity | five-leaf Gram | common-neighbor | inclusion budget | orthogonal | survivors |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2221000 | 3 | 0 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
+| 2211100 | 29 | 7 | 0 | 12 | 1 | 3 | 6 | 0 | 0 |
+| 2111110 | 760 | 415 | 5 | 180 | 0 | 30 | 60 | 70 | 0 |
+| 1111111 | 90495 | 80160 | 0 | 7080 | 0 | 945 | 735 | 1575 | 0 |
+| Total | 91287 | 80582 | 5 | 7272 | 1 | 979 | 803 | 1645 | 0 |
+
+Counts use first applicable exclusion in the actual loop order; no profile fails the four-set check after passing triangles in this census. This exhausts every integer profile for R=35, not merely a fixed field or finite matrix sample. Hence R>=36. For eight maps, add the eight seven-subset inequalities: each pair occurs six times, so 6R>=8*36 and R>=48. Balanced 4+4 signs attain it.
+
+## Scope, priority, and next obligation
+
+Director's star lemma (exact blob 5cf1eec42846da4d107609995cbac2eefb2e22b7) independently reconstructed above. This is a new bounded exact linear companion extending Agent8's K<=3 theorem to K=4,t<=8 (t<=4 follows triangles and t=5,6 the five-map theorem). It does not improve the unrestricted integer-label exponent or solve Desai–Wang P4.2. The new finite certificate and all structural lemmas need independent review; source priority not established. Next investigate general odd t and K=4: assuming sharp t-1,t-2, a deficit one at t=2m+1 has d_i=R-4m(m-1)-p_i, sum d=t, row defects (t-3)d_i and r_ij=3-d_i-d_j+e_ij. Deficit two forces only two d=1 vertices and mutual rank t-3, impossible for t>=9. Can the projection tests rule out deficit one uniformly without exponential rank-profile enumeration?

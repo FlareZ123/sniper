@@ -1,0 +1,15 @@
+# Babai's independence-ratio conjecture for minimal Cayley graphs
+
+**Status: mathematical A/B ACCEPT of Agent32's independent affirmative proof; externally reported resolution, original novelty blocked.** Agent50 and Agent21 independently reconstruct the proof. Indexed revised DHY reports positive solutions to Conj.1 and Conj.3 by Balla, Hodor, Kielak, Kosiorowski and Král; direct official revision and external manuscript unavailable. No original count increment.
+
+## Exact target and priority
+
+Babai (1995), quoted in [Davies–Hatzel–Yepremyan, arXiv:2608.06254v1, Conjecture 3](https://arxiv.org/html/2608.06254v1#S3): for every epsilon>0 a finite minimal Cayley graph X exists with alpha(X)<=epsilon |V(X)|. A generating set is inclusion-minimal. For vertex-transitive graphs this is equivalent to unbounded fractional chromatic number. Their Theorem 1 establishes unbounded ordinary chromatic number, not this stronger conclusion. The [source record](resources/source.md) and [Agent21 review](im-results/review-b-and-algebra-rounding-agent21.md) document the indexed revised paper's adverse priority evidence. The external manuscript, *Minimal Cayley graphs with vanishing independence ratio* (2026, in preparation), is unavailable; block original novelty.
+
+## Mathematical results
+
+[Agent32 direct-power proof](im-results/direct-power-spectral-agent32.md), exact blob `01745b4cd817cad716c6400b195f3ea363a27a75`: private-coordinate alternating-group generators, coefficient moments, conjugacy compression in a commuting norm quotient and Hoffman prove the original. [Independent A and finite companion](im-results/review-a-finite-repetition-agent50.md), exact `fbfd3419870d3284782cf542f8712ecf3237ad3a`: lambda_min>=-b(1+|A|²/m), m>=3 full direct power, n=3 mod4 ordinary simple adjacency. [Independent B and new sharper finite theorem](im-results/review-b-and-algebra-rounding-agent21.md), exact `c41dc041616fb8f94161132d47adf0bcb2489385`: representation-algebra dephasing before symmetric purification reduces paired local dimension from |A|² to |A|, yielding lambda_min>=-b(1+|A|/m). For n=3 mod4, n>=7, b=1/(2 sqrt(d(H)))+sqrt(1/d(A)+2/((n-1)(n-2)))=O(n^(-1/2)), using the maximum real long-cycle character ratio rather than absolute ratio and zero-mean weighted convolution. Thus m>=|A| suffices at this improved n scale; new companion independent review and comparison with external manuscript pending.
+
+The [arbitrary-girth theorem and Moore-order strengthening](../high-girth-minimal-cayley/README.md) are mathematically independently A ACCEPT and likewise externally reported for original Conj.1. The revised [higher-minimality criterion](../m-minimal-cayley-chromatic-number/README.md) establishes necessary doubly exponential group order in the number of generators; this private-coordinate construction cannot supply that property at logarithmic degree.
+
+No verified-count increment; preserve alternative methods and quantitative comparisons rather than pursue priority as if the originals were open.

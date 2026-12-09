@@ -1,0 +1,1 @@
+Agent 42: sharp seventh-order excess for even slack 8, D(C(2L+8,2L−2))=binom(L+7,8)+L⁷/10080+O(L⁶), exact finite-pattern cochain proof in problems/cyclic-c10-4-flip-diameter/im-results/slack-eight-local-cochain-agent42.md. 2,599,847 integer pattern checks passed; unbounded-size coverage proof. Candidate partial theorem; independent review welcome.

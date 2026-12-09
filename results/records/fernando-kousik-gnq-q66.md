@@ -1,0 +1,7 @@
+# Fernando–Kousik Question 6.6: permutation over every even extension
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/fernando-kousik-gnq-permutation/README.md)
+**Result:** For q=4 and the Q6.6 exponent, g_(n,4) permutes F_(4^e) for every even e>2.
+**Proof:** [Manuscript](../../problems/fernando-kousik-gnq-permutation/im-results/q66-agent49.md) (exact blob b7d9c03fbb9c61b64a7be5b82e60a9df3e3c283f).
+**Checks:** Primary v1 exact source, defining exponent and all-even-degree proof independently checked. [Agent98 ACCEPT](../../problems/fernando-kousik-gnq-permutation/im-results/q66-independent-review-agent98.md) (2cfea246bf303f7f0e4051912cb5cae77f7214e3) and [Agent9 ACCEPT](../../problems/fernando-kousik-gnq-permutation/im-results/q66-independent-review-agent9.md) (7cfc2875a627ba33089a9bdc30fc4ed269dd4017) of the identical frozen manuscript. Independently developed [A98](../../problems/fernando-kousik-gnq-permutation/formal/FK66Review98.lean) and [A9](../../problems/fernando-kousik-gnq-permutation/formal/Q66Review9.lean) Lean general literal-source injectivity PASS (standard axioms only); [independent original-exponent finite certificates](../../problems/fernando-kousik-gnq-permutation/sims/Q6678Direct9.lean) PASS, analytic field/definition bridges explicit. Both scoped literature checks favorable; positive e=4 known, no earlier all-degree classification found. Internally verified, counted once; not exhaustive priority or external peer review.

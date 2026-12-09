@@ -1,0 +1,543 @@
+{
+  "status": "PASS",
+  "scope": "New subcubic p=16 theorem; exact integer transfer and core DP; finite corroboration only",
+  "patterns": 14,
+  "coefficient_pairs": 124,
+  "strict_signs": 34,
+  "cases": [
+    {
+      "signs": [
+        -1
+      ],
+      "p": 16,
+      "R": 2,
+      "leading_constants": [
+        4,
+        48,
+        512
+      ],
+      "profile": [
+        160,
+        176,
+        191
+      ],
+      "order": 12234,
+      "coefficient_bit_lengths": [
+        2563,
+        2822,
+        3066
+      ],
+      "coefficient_sha256": [
+        "44bff5901a2a344a5f1738156e92f892e8ca9f5f1e70629b5821866232fea8a1",
+        "24c38c6bb3ce3c74ee8e5670405075d513a2c409a087488f3e7433f093ec24d3",
+        "e898d3b0b065ab3ab8982858254edd35bd7f106c2651f8a7f9dc7dbafd406aff"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        1
+      ],
+      "p": 16,
+      "R": 2,
+      "leading_constants": [
+        4,
+        48,
+        512
+      ],
+      "profile": [
+        160,
+        176,
+        193
+      ],
+      "order": 12362,
+      "coefficient_bit_lengths": [
+        2563,
+        2822,
+        3098
+      ],
+      "coefficient_sha256": [
+        "019aa4bfbaab7162e8d851562d9a5687079b64c2bf8f32c3f8f5c4d46128ac79",
+        "48f16abaf82cb7f9f3ef56e2f7c040315926b6458bacd1067e21799033a08d49",
+        "0244dc59173390448c53b84ebf107f6dd55fe78346c20fe5b67d9fd653c96424"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        -1,
+        -1
+      ],
+      "p": 16,
+      "R": 3,
+      "leading_constants": [
+        8,
+        96,
+        1536,
+        24576
+      ],
+      "profile": [
+        540,
+        576,
+        611,
+        645
+      ],
+      "order": 41298,
+      "coefficient_bit_lengths": [
+        8644,
+        9223,
+        9787,
+        10335
+      ],
+      "coefficient_sha256": [
+        "de809e77d458d251d448a5cb0616876fc45a7a112f4d292c2cfec0323b6c862d",
+        "63b72a691cbe81aa07bf30f76ce88caa3c5cb98d9e54ad89f94dada166af264a",
+        "293efc2d901260c39e6acf529f4bc31d365c759c89480b42e3f1fcf59a9566bb",
+        "b6baf0cf5df928e9f511db48b47e620ae4c3b48f5080cac4fbc344af902f1dc4"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        -1,
+        1
+      ],
+      "p": 16,
+      "R": 3,
+      "leading_constants": [
+        8,
+        96,
+        1536,
+        24576
+      ],
+      "profile": [
+        540,
+        576,
+        611,
+        647
+      ],
+      "order": 41426,
+      "coefficient_bit_lengths": [
+        8644,
+        9223,
+        9787,
+        10367
+      ],
+      "coefficient_sha256": [
+        "d197248b3f216738a51d4d4a92d7537b9182ed8091d40bd99a85f63bd39ecfd8",
+        "a3c9f98f313f261fd4ce59ef749fd9d1a354390c3878ff7b6054e29d3f2de1c4",
+        "08ab5565480fc9adea7df49235c6730012ccc8d632cb4d672a1cb3dbec0ee8e4",
+        "4926b4521d26f6bb79854feb8efa3ce1b085a1c5e0e496251dcde97c0beac440"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        1,
+        -1
+      ],
+      "p": 16,
+      "R": 3,
+      "leading_constants": [
+        8,
+        96,
+        1536,
+        24576
+      ],
+      "profile": [
+        540,
+        576,
+        613,
+        649
+      ],
+      "order": 41554,
+      "coefficient_bit_lengths": [
+        8644,
+        9223,
+        9819,
+        10399
+      ],
+      "coefficient_sha256": [
+        "2e2f1758b820a0c850973b113d53cc866a8b17b8dfbfa6edf3992c4d78d6da2e",
+        "9b5480661b9ae111e64ac381338a79df7f7dc0594fac4dea052cfbfddaf81805",
+        "b4083b1e1a33e29eee58011907fc112ecb27ec74f3417c0e63156602b6e0ff03",
+        "ca699fca0a48977dbec11c07818ea00a08aa4a7657fa0c35aed86f5afe5c2c5b"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        1,
+        1
+      ],
+      "p": 16,
+      "R": 3,
+      "leading_constants": [
+        8,
+        96,
+        1536,
+        24576
+      ],
+      "profile": [
+        540,
+        576,
+        613,
+        651
+      ],
+      "order": 41682,
+      "coefficient_bit_lengths": [
+        8644,
+        9223,
+        9819,
+        10431
+      ],
+      "coefficient_sha256": [
+        "0d02caf8a978bc40ee8eae764ab8dda34a1548e4fb94aa5e85437d630579012b",
+        "eedc07de74a39b0a0a0b067b9895743207b17206ecee87adc65c10c357289992",
+        "6074c7cedd56cd1ff0f5f2f7d4888bc04bc8030c2545c502d092f92055e59035",
+        "1535747d6e95ce4d4ace9ba4952787af0a8bb47ea782c072d8190a4a7a8f9e0b"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "p": 16,
+      "R": 4,
+      "leading_constants": [
+        16,
+        192,
+        3072,
+        73728,
+        1179648
+      ],
+      "profile": [
+        1280,
+        1344,
+        1407,
+        1469,
+        1530
+      ],
+      "order": 97946,
+      "coefficient_bit_lengths": [
+        20485,
+        21512,
+        22524,
+        23521,
+        24501
+      ],
+      "coefficient_sha256": [
+        "e1226e9cf890025a3e948c00062dec765d29a08cb6a404b30c16f1faafe5800d",
+        "4bada78c15c97a5ce642c38672474c1fb7c925b5034204bb9362ba8c6914581b",
+        "dd08910a7fc68911ca2e97e3303f5cdca1421f7c0c2d6e6300ffc76f4fe1b886",
+        "c793d51a7156c110af37c12c4f27fb28d124a57702b5dd20cc9f9961a41154c8",
+        "7f56793f68de02f4ef82bf9c4eecce0ef2da47766725dd6ccd859ada66c1aeb9"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        -1,
+        -1,
+        1
+      ],
+      "p": 16,
+      "R": 4,
+      "leading_constants": [
+        16,
+        192,
+        3072,
+        73728,
+        1179648
+      ],
+      "profile": [
+        1280,
+        1344,
+        1407,
+        1469,
+        1532
+      ],
+      "order": 98074,
+      "coefficient_bit_lengths": [
+        20485,
+        21512,
+        22524,
+        23521,
+        24533
+      ],
+      "coefficient_sha256": [
+        "6bdd0475948e1a9c5ae172b966c0bc29c4ce8baa22240033da297201b6280b7e",
+        "b68ea6c90c33f81dfc836677d84e51444b546321bb2e186dabf171f6eddc5d65",
+        "20cbf8743fa2bca8895963d7c174a7bba608dbeb79dea2fe28b8f9ae3b42a9e9",
+        "5f4ed28185f8788c8bbc4a76e2f1dcaaec5e2bb1bd7e12ba0100eb2b3a5ada27",
+        "b5a90e074ddbf3f997ec942a217176d7ead1d599271d19376a971191b71e542e"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        -1,
+        1,
+        -1
+      ],
+      "p": 16,
+      "R": 4,
+      "leading_constants": [
+        16,
+        192,
+        3072,
+        73728,
+        1179648
+      ],
+      "profile": [
+        1280,
+        1344,
+        1407,
+        1471,
+        1534
+      ],
+      "order": 98202,
+      "coefficient_bit_lengths": [
+        20485,
+        21512,
+        22524,
+        23553,
+        24565
+      ],
+      "coefficient_sha256": [
+        "46ba288b608dda02513127f24cf8cd37a500541bf74f1e24b062522c3abf6252",
+        "724b0adcaa0934015875d885214eb6c67dca099aabc3cb038fc4e3a74214ad37",
+        "914fb795fbad3ce309b965cb03d44bc35a944284bfd17ed957507e8d9a8958b8",
+        "d32ebcf39f42720b7ae93a908de8ba6f643f2ac8b1912feeb20b412fbf9df699",
+        "7a5486895a917a1c7ebcf59ca73ebcb82928be8469d532314451c066d53d921f"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "p": 16,
+      "R": 4,
+      "leading_constants": [
+        16,
+        192,
+        3072,
+        73728,
+        1179648
+      ],
+      "profile": [
+        1280,
+        1344,
+        1407,
+        1471,
+        1536
+      ],
+      "order": 98330,
+      "coefficient_bit_lengths": [
+        20485,
+        21512,
+        22524,
+        23553,
+        24597
+      ],
+      "coefficient_sha256": [
+        "038f5a99f173e0d2ecba950074e6ee5413705bca451c42a90144a70118d57933",
+        "8ee3799f7af193b8bb7e03a9d7638171976432801a2702a6e742055be817a83d",
+        "37ec60c8f7f649f9417d8a22432fa922e39d63126c8d98d8cf230d087999b40e",
+        "b78d1ca048760327c8aa36ae30961c8461b399fca8f649894f570d64aca7562e",
+        "a0ef386399102fb289dda3d572b4245866c058755ecbc2cba722fead54df2f1b"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "p": 16,
+      "R": 4,
+      "leading_constants": [
+        16,
+        192,
+        3072,
+        73728,
+        1179648
+      ],
+      "profile": [
+        1280,
+        1344,
+        1409,
+        1473,
+        1536
+      ],
+      "order": 98330,
+      "coefficient_bit_lengths": [
+        20485,
+        21512,
+        22556,
+        23585,
+        24597
+      ],
+      "coefficient_sha256": [
+        "9bea892cb0a8126ddbe7f64ff00af639f8709ae26f9d893ab1aee84dac123970",
+        "a4de853c323072baa059f7b81cba41d8eb007067b35de50b6b98dbeeebd3b0ae",
+        "f27725c7e42d79c1ea6970dc15d7e9e840d598a1242d9751f05c4ae3bc94a4a3",
+        "66d9ced7ca82c35ca59a717dd9f536f8e67b4c0f8e16af8dd0f8a8c56fb008f9",
+        "6244c1e96b0cba64d54c894bfa42c3d67d8e29bed8081a2d39023abac200c5d2"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        1
+      ],
+      "p": 16,
+      "R": 4,
+      "leading_constants": [
+        16,
+        192,
+        3072,
+        73728,
+        1179648
+      ],
+      "profile": [
+        1280,
+        1344,
+        1409,
+        1473,
+        1538
+      ],
+      "order": 98458,
+      "coefficient_bit_lengths": [
+        20485,
+        21512,
+        22556,
+        23585,
+        24629
+      ],
+      "coefficient_sha256": [
+        "fd47b944753f9c0ab4ae702880d30f8e7c99687b6b086fb2cc984f997e0f10ed",
+        "3541b4cda1faad8bf7c2d2467bbc5183298a409dc7ebbf35d408b7289becd35f",
+        "01525c6bc1ac7ca74345a008bd46573e5c64410917b4273b617966f358891467",
+        "58c239f2b47740dd934e0cd55f316331322e4f6a13bc275b3ee783940062f018",
+        "cff87ffc6fcffb3600de67c9b543152fde46ab39c027ccd18b82630229afd094"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        1,
+        1,
+        -1
+      ],
+      "p": 16,
+      "R": 4,
+      "leading_constants": [
+        16,
+        192,
+        3072,
+        73728,
+        1179648
+      ],
+      "profile": [
+        1280,
+        1344,
+        1409,
+        1475,
+        1540
+      ],
+      "order": 98586,
+      "coefficient_bit_lengths": [
+        20485,
+        21512,
+        22556,
+        23617,
+        24661
+      ],
+      "coefficient_sha256": [
+        "94a6c5adcde63b3e9d3451f3dbab89f480c74e2573d578884727cbab3d3610a0",
+        "0859433a8112a75b444de77b18d9ee89714ef12fe3701730ab92e24f1ec1c1c1",
+        "43e8c2cad23fc81bd2bf162fb414979e6a89886c9ac64f8782dc1d77bbb8bb57",
+        "c322f304ee6c5eaa96d583e9ca44a20e47e5ce6dde806ed1af336588a9d8aa2e",
+        "8034c5d50b71ec716e10e4eaf92d0c4eef55e807b21a8f0f58824de8731cb0fb"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    },
+    {
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "p": 16,
+      "R": 4,
+      "leading_constants": [
+        16,
+        192,
+        3072,
+        73728,
+        1179648
+      ],
+      "profile": [
+        1280,
+        1344,
+        1409,
+        1475,
+        1542
+      ],
+      "order": 98714,
+      "coefficient_bit_lengths": [
+        20485,
+        21512,
+        22556,
+        23617,
+        24693
+      ],
+      "coefficient_sha256": [
+        "e15602927e44c71ef46cb234f89d986ea4f391e003d1437d10a17b746f3362a4",
+        "93d2e4fea1fb66eacaaa4592a4e80a6cda60e4975d892565f78bd422b5d1723a",
+        "41f5cd8b9917258423bc373cd3aa2aea30b792641d74cf4c38ca7ef5ed0e866e",
+        "ce396a3a54481bc108d83afb6b2b667bc27fea5463326049a2f530d71d4f4006",
+        "356f7f121c03c980bfaf8aa230645a55cf816bcaeab525d18fb2b90bbe0b327f"
+      ],
+      "relative_one_sixteenth_bounds": true,
+      "strict_signs": true,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+1 degree after removing q 0 negative real roots 0
+2 degree after removing q 1 negative real roots 1
+3 degree after removing q 2 negative real roots 2
+4 degree after removing q 3 negative real roots 3
+5 degree after removing q 4 negative real roots 4
+6 degree after removing q 5 negative real roots 5
+7 degree after removing q 6 negative real roots 6
+8 degree after removing q 7 negative real roots 7
+9 degree after removing q 8 negative real roots 8
+10 degree after removing q 9 negative real roots 9
+11 degree after removing q 10 negative real roots 10
+12 degree after removing q 11 negative real roots 11
+13 degree after removing q 12 negative real roots 12
+14 degree after removing q 13 negative real roots 13
+15 degree after removing q 14 negative real roots 12
+T(−36), T'(−36), T''(−36): -3205757259126715213619198064 2270665646131844970806202648 -1790971355038220185350004974
+Laguerre witness: -585496945778434891833218941350704566076989874648958432
+PASS: exact recurrence totals, literal enumeration n<=7, independent overflow recurrence n<=9, Sturm counts and Laguerre certificate

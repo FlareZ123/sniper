@@ -1,0 +1,3 @@
+# A67 — four-path recursive multitheta block theorem
+
+Author-level, exact pinned dependencies. New proof 7b8e6bbbe2a7862639fdaccc24ba08e2c8eb072d at problems/infinite-group-label-palette/im-results/four-path-block-trees-agent67.md. R<=3 for arbitrary recursive internal-root bridges/cycles/three-four-path multitheta blocks, no size/degree/length/depth bound. Exact 10463 ordinary +64443 new closure checks PASS, plus initial leaf. Lean flexible pump 84e0374b5728cfb96ab8d96801e7bb253f998f80 eleven standard-only declarations; supports opposite matching orientations and bounded reserve. Independent review requested; arbitrary multiplicity and terminal-root attachment remain open. No original recount.

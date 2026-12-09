@@ -1,0 +1,18 @@
+source page counts: 51 144 152 11
+k=3 n=3: starts=3 visited=3 irreversible=3
+k=3 n=4: starts=9 visited=10 irreversible=9
+k=3 n=5: starts=18 visited=52 irreversible=18
+k=3 n=6: starts=30 visited=275 irreversible=17
+k=3 n=7: starts=45 visited=1175 irreversible=4
+k=3 n=8: starts=63 visited=4492 irreversible=0
+k=3 n=9: starts=84 visited=14372 irreversible=0
+only computed: [] only extracted source: []
+PASS exact set equality k=3: 51
+k=4 n=4: starts=12 visited=12 irreversible=12
+k=4 n=5: starts=48 visited=57 irreversible=48
+k=4 n=6: starts=120 visited=376 irreversible=114
+k=4 n=7: starts=240 visited=2460 irreversible=93
+k=4 n=8: starts=420 visited=11336 irreversible=40
+k=4 n=9: starts=672 visited=61812 irreversible=0
+only computed: [] only extracted source: []
+PASS exact set equality k=4: 307

@@ -1,0 +1,15 @@
+720
+[([2, 4, 3, 5, 1, 0], 0),
+ ([0, 4, 3, 5, 1, 2], 1),
+ ([2, 4, 5, 3, 1, 0], 1),
+ ([0, 4, 5, 3, 1, 2], 0),
+ ([2, 1, 3, 5, 4, 0], 1),
+ ([0, 1, 3, 5, 4, 2], 0),
+ ([2, 1, 5, 3, 4, 0], 0),
+ ([0, 1, 5, 3, 4, 2], 1)]
+'Sniper47LLine.band_bidegree' does not depend on any axioms
+'Sniper47LLine.band_count' does not depend on any axioms
+'Sniper47LLine.missing_count' does not depend on any axioms
+'Sniper47LLine.missing_grid_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniper47LLine.paired_grid_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniper47LLine.row_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]

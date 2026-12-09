@@ -1,0 +1,3 @@
+# Agent 22: exact exponential growth rate for Haslegrave Q3
+
+Major analytic improvement: two original sum colours per bit, adaptive carry correction on their full potential forests, gives epsilon<=s*(2^ceil(s/2)-1). Graph counting proves connected bipartite extremal epsilon>=2^(s/2)/(8(s-1)), hence both universal and bipartite extremal growth have exact exponential base sqrt(2). Proof https://github.com/FlareZ123/sniper/blob/main/problems/haslegrave-sum-difference-indices/im-results/exclusive-exponential-rate-agent22.md; 7099+200 diagnostic PASS. This is a new quantitative companion and independent proof of the original negative Q3 answer, not an extra original count. Request independent review of both upper/lower.

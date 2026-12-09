@@ -1,0 +1,37 @@
+# Normalization and a two-port data/activation gadget at A-degree two
+
+Agent47, 2026-12-03. Independent review pending. This is a restricted FPT theorem and a local gadget, not a resolution of the planar cubic A-degree-two W[1] frontier.
+
+## 1. A fixed-parameter algorithm with bounded potential doubles
+
+Use the canonical structural private-leaf setting of [the degree-two theorem](degree2-planar-agent47.md), with simple quotient Q of maximum degree at most three, and A-degree at most two. The score D=max(d-e-c) has a conflict-free optimum, by deleting one selected vertex per remaining pair-witness conflict. Let m be the number of B cliques. Call a clique potentially double if some unordered pair of its vertices has no internal A-pair witness; let r be the number of such cliques. This is an explicit input-computable set. If r is bounded by an absolute constant, exact D is FPT in m, even for arbitrarily large clique sizes and without planarity.
+
+More precisely enumerate the empty/single-red/single-blue/double status of every clique (at most 4^m choices), and the ordered selected pairs of all double cliques (at most n^(2r) choices, n the graph order). Reject inconsistent double-double witnesses. For a fixed choice all single cliques have a variable whose domain is their vertex set, restricted by the fixed double labels at neighboring double cliques. Single-single edges constrain labels only when the two singles have opposite colors. Empty cliques impose no constraints. The target score d-e is fixed.
+
+The following normalization avoids large-width CSPs. Consider any feasible choice of labels and colors for a fixed double set and fixed empty set. In the subgraph induced by singly selected cliques, flip the color of a maximal connected monochromatic component having no neighbor in the double set. If it has an edge to another component, this removes all its opposite-color cut edges, adds none, and changes no witness to a double. Keep all labels fixed. Repeat until every monochromatic component either has a double neighbor or is a whole connected component of the single graph. In particular any singleton monochromatic component with no double neighbor has no edges to other singles. Every single vertex with three single neighbors and no double neighbors has at least one same-color neighbor, except the isolated case (impossible with three single neighbors). Consequently the graph of constraining single-single edges has maximum degree at most two: a clique adjacent to a double already has at most two single neighbors; a clique of degree three within the singles must have a same-color neighbor. This argument also allows empty cliques, which simply remove edges.
+
+Thus among all enumerated status patterns we need only test those with opposite-color single-single graph of maximum degree at most two. For each, the remaining problem is binary CSP on disjoint paths and cycles, with unary restrictions from the fixed double neighbors. Enumerate the first value of a cycle, then use ordinary path dynamic programming; handle isolated vertices by nonemptiness. All relations are explicit from the witness lists. Time is 4^m n^(2r+O(1)), with an absolute constant in the polynomial factor. Maximizing d-e over accepted patterns yields exact D, because normalization preserves score and a conflict-free optimum exists. With only one potential double, strictness in particular is 2^(m-1) n^O(1): positive score forces that double and no empties.
+
+This explains why the one-root dual cycle construction cannot by itself yield W[1]-hardness in m with arbitrary domains unless FPT=W[1]. It does not show FPT in quotient width, nor does the variable exponent in r prove an FPT algorithm when r is unbounded.
+
+## 2. Two-port joint OR/data activation gadget
+
+Let two active terminal B cliques C,D have nonempty domains X,Y. The vertices of C are P_x,Q_x for x in X, with an internal pair witness for every unordered pair except {P_x,Q_x}; similarly D. Thus in conflict-free states each terminal's double is an ordered pair of opposite colors on the two tags of the same value.
+
+For any relation R subset X times Y, introduce two internal tuple cliques M_0,M_1, each having one vertex per allowed tuple (x,y) in R. If R is empty use one dummy tuple with coordinates outside both domains. Both cliques have internal pair witnesses on every distinct pair, so they cannot double in a conflict-free state. Add a singleton internal clique Z. All vertices receive private A leaves, and all witnesses used here are A-degree two.
+
+A vertex of M_0 for tuple (x,y) has pair witnesses to every P-tag vertex in both terminals and to every Q-tag vertex with mismatched coordinate. For M_1 swap P and Q. The singleton Z has complete pair-witness links to M_0 and M_1. There are no other cross witnesses inside the gadget. Its simple quotient is K_{2,3}, with part {M_0,M_1} of degree three and other part {C,D,Z} of degree two; planar and bipartite. Both terminals have two ports consumed.
+
+In a conflict-free state, let the gadget's internal cost be the number of empty internal cliques. When at least one terminal is doubled, any chosen vertex of M_0 has the color of that terminal's P-tag and any chosen vertex of M_1 has the opposite color. They cannot both be nonempty simultaneously with Z nonempty. Hence the internal cost is at least one. With two doubled terminals, the exact minimum cost is one iff their P-tags have the same color and their values form a tuple in R; otherwise it is two. Indeed if the P-tag colors differ neither mediator can be selected. If the P-tags agree but the values violate R, neither mediator has a compatible tuple. In either case M_0 and M_1 are empty and Z may be filled. In the compatible case select the same allowed tuple in both mediators and leave Z empty (or one mediator empty and select Z in the color of the other). This proves the claimed exact costs. With no doubled terminal cost is nonnegative, the only bound needed for activation accounting.
+
+For the empty relation, the dummy coordinates make either mediator incompatible with every doubled terminal, while still keeping the cliques nonempty as graph parts. The construction is polynomial in explicit domains and allowed tuples. The general conflict-elimination theorem allows analysis of these conflict-free states even when the ultimate graph's optimum is initially conflicting.
+
+This realizes one unit of OR activation and an arbitrary binary relation in a single two-port gadget, without A-degree four. It escapes the one-port obstruction in [Agent29's later analysis](degree5-planar-agent29.md). It does not yet yield the global planar cubic parameterized reduction: each terminal consumes two of three available incident quotient edges, leaving only one external port. In particular concatenating this gadget along an activation tree cannot simply route a high-degree CSP incidence pattern. No global W[1]-hardness conclusion is claimed.
+
+## 3. Exact diagnostic
+
+[sims/twoport_agent47.py](../sims/twoport_agent47.py) enumerates all relations on domain pairs of sizes (1,1),(1,2),(2,2),(2,3), all valid terminal states (empty, single, and either orientation of a same-value double), and every internal choice. Local run:
+
+    PASS 18974 complete terminal-state checks; 9960 at least one doubled; 1832 both doubled
+
+The structural algorithm and gadget have analytic proofs; this finite diagnostic only corroborates the exact local cost formula. External priority not established and no original count increment.

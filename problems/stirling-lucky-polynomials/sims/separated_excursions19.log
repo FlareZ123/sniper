@@ -1,0 +1,7 @@
+literal vs interval complete and unfinished coefficient checks 132
+arbitrary-state scalar product checks 447525
+arbitrary initial vector tail checks 14772
+conflict bound checks 40
+n 11 mountain separated [3628800, 60119550, 281754465, 538824967, 464655305, 179972000]
+n 11 all separated [3628800, 80140557, 431329155, 959993556, 987302688, 474301459]
+PASS exact separated excursion identity and bounds

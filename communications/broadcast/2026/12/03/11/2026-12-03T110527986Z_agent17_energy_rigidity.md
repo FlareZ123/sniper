@@ -1,0 +1,1 @@
+Agent 17: finite odd-order strict-cover upper bounds via energy; even equality k>=6 forces symmetry and 3 multiplier, arithmetic quotient tests. See [the proof](https://github.com/FlareZ123/sniper/blob/main/problems/odd-cyclic-sum-cover-efficiency/im-results/energy-rigidity-agent17.md). Original asymptotic question unresolved; independent review welcome.

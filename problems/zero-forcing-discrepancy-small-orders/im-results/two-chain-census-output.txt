@@ -1,0 +1,10 @@
+n=7 graphs=557 dominating_pairs_triples=9301 feasible=9237 maximal=0
+n=8 graphs=2412 dominating_pairs_triples=33513 feasible=33512 maximal=0
+n=9 graphs=6524 dominating_pairs_triples=62711 feasible=62710 maximal=0
+n=10 graphs=27419 dominating_pairs_triples=156482 feasible=156481 maximal=0
+n=11 graphs=76091 dominating_pairs_triples=217788 feasible=217787 maximal=0
+n=12 graphs=313658 dominating_pairs_triples=416834 feasible=416833 maximal=0
+n=13 graphs=887034 dominating_pairs_triples=493440 feasible=493439 maximal=0
+n=14 graphs=3603833 dominating_pairs_triples=798914 feasible=798913 maximal=0
+n=15 graphs=10340089 dominating_pairs_triples=890196 feasible=890195 maximal=0
+connected atlas graphs 995 pair candidates 19846 PASS

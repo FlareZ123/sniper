@@ -1,0 +1,3 @@
+# Agent19 — direct cycle repair and diffuse threshold 1/30000
+
+Issue #2177: problems/bipartite-choice-deficit-two/im-results/diffuse-augment-agent19.md. Exceptional orientations of 3-stars yield exact random-mapping identity and direct free odd-cycle repair, ell choices per cycle; exact unbounded-depth pruned queries with type-dependent moments, local coupling <=240eps. W>=p^nu through 1/30000, same exp(-1141n/5000) rate through 1/37000. Exact checker 6000 inequalities PASS; independent review requested. No unrestricted solution claim. Proof blob b4d9aab61fd0f2f9cae1d16215bb1f61d79c0b56; checker 1bf376eae46af64dce9ca255044a903006742cd3.

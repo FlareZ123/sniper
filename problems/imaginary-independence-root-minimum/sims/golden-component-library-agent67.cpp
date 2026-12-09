@@ -1,0 +1,29 @@
+// Exact clique-polynomial residue libraries through order 12.
+// Canonical color-refinement induction adapted from Agent19's golden-module-library-agent19.cpp.
+#include <bits/stdc++.h>
+using namespace std; using U=uint64_t; using R=array<int,4>; using A=array<unsigned,12>;
+struct Hash { size_t operator()(U x)const{x^=x>>30;x*=0xbf58476d1ce4e5b9ull;x^=x>>27;x*=0x94d049bb133111ebull;return x^(x>>31);} };
+R add(R a,R b){for(int i=0;i<4;i++)a[i]+=b[i];return a;}
+R xm(R a){return {-a[3],a[0],a[1]-3*a[3],a[2]};}
+constexpr U B=0x4000400040004000ull;
+U pack(R a){U z=0;for(int i=0;i<4;i++){assert(a[i]>=-16384&&a[i]<16384);z|=U(a[i]+16384)<<(16*i);}return z;}
+R unpack(U a){R z;for(int i=0;i<4;i++)z[i]=int((a>>(16*i))&65535)-16384;return z;}
+A decode(U g,int n){A a{};int b=0;for(int j=1;j<n;j++)for(int i=0;i<j;i++,b++)if((g>>b)&1){a[i]|=1u<<j;a[j]|=1u<<i;}return a;}
+U encode(const A&a,int n,const int*p){U g=0;int b=0;for(int j=1;j<n;j++)for(int i=0;i<j;i++,b++)if((a[p[j]]>>p[i])&1)g|=1ull<<b;return g;}
+U canon(const A&a,int n){int c[12],p[12],nc[12],m=0;U s[12];for(int i=0;i<n;i++){c[i]=__builtin_popcount(a[i]);p[i]=i;}for(;;){for(int i=0;i<n;i++){U sig=0;for(unsigned t=a[i];t;t&=t-1)sig+=1ull<<(4*c[__builtin_ctz(t)]);s[i]=(U(c[i])<<48)|sig;}sort(p,p+n,[&](int i,int j){return s[i]<s[j];});int k=0;for(int j=0;j<n;j++){if(j&&s[p[j]]!=s[p[j-1]])k++;nc[p[j]]=k;}++k;for(int i=0;i<n;i++)c[i]=nc[i];if(k==m)break;m=k;if(k==n)return encode(a,n,p);}
+ unsigned earlier[12]{},masks[12]{};for(int i=0;i<n;i++){masks[c[i]]|=1u<<i;for(int j=0;j<i;j++)if(c[i]==c[j]&&((a[i]^a[j])&~((1u<<i)|(1u<<j)))==0)earlier[i]|=1u<<j;}
+ U best=~0ull;int seq[12];auto dfs=[&](auto&&self,int d,unsigned used)->void{if(d==n){best=min(best,encode(a,n,seq));return;}unsigned cand=masks[c[p[d]]]&~used;while(cand){int v=__builtin_ctz(cand);cand&=cand-1;if(earlier[v]&~used)continue;seq[d]=v;self(self,d+1,used|(1u<<v));}};dfs(dfs,0,0);assert(best!=~0ull);return best;}
+A append(A a,int n,unsigned S){a[n]=S;for(int j=0;j<n;j++)if(S>>j&1)a[j]|=1u<<n;return a;}
+void dp(const A&a,int n,R*v,bool*ind,bool complement){v[0]={1,0,0,0};ind[0]=true;for(unsigned s=1;s<(1u<<n);s++){int i=__builtin_ctz(s);unsigned t=s&(s-1);v[s]=add(v[t],xm(v[t&(complement?~a[i]:a[i])]));ind[s]=ind[t]&&!(t&a[i]);}}
+struct Table{vector<U> k,v;size_t mask,n=0;vector<unsigned> occupied;Table(int bits):k(1u<<bits),v(k.size()),mask(k.size()-1){occupied.reserve(k.size()/4);}size_t hash(U x)const{x^=x>>29;x*=0x9e3779b97f4a7c15ull;x^=x>>33;return x&mask;}inline void ins(U x,U y){assert(x);size_t i=hash(x);while(k[i]&&k[i]!=x)i=(i+1)&mask;if(!k[i]){k[i]=x;v[i]=y;occupied.push_back(i);n++;assert(n<k.size()*3/4);}}void clear(){for(auto i:occupied)k[i]=0;occupied.clear();n=0;}};
+// Graph codes: kind 0 = full triangular bits (n<=11); kind 1 = base 9 plus three independent insertions; kind 2 = complement of triangle-free base 11 plus its new neighbor mask.
+void emit(int n,U k,int kind,U code,U extra=0){auto r=unpack(k);cout<<n;for(int i:r)cout<<' '<<i;cout<<' '<<kind<<' '<<code<<' '<<extra<<'\n';}
+int main(){const size_t known[]={1,1,2,4,11,34,156,1044,12346,274668};const size_t knownres[]={1,1,2,4,9,21,54,152,471,1638,6380};vector<U> prev{0};R v[2048];bool ind[2048];for(int n=1;n<=10;n++){unordered_set<U,Hash> next;unordered_map<U,U,Hash> res;for(U g:prev){auto a=decode(g,n-1);dp(a,n-1,v,ind,false);unsigned full=(1u<<(n-1))-1;for(unsigned S=0;S<=full;S++){res.emplace(pack(add(v[full],xm(v[S]))),g|(U(S)<<((n-1)*(n-2)/2)));if(n<10)next.insert(canon(append(a,n-1,S),n));}}assert(res.size()==knownres[n]);for(auto [k,g]:res)emit(n,k,0,g);cerr<<"order "<<n<<" residues "<<res.size()<<" next "<<next.size()<<'\n';if(n<10){assert(next.size()==known[n]);prev.assign(next.begin(),next.end());sort(prev.begin(),prev.end());}}
+ // Independent pair/triple addition to arbitrary 9-vertex bases.
+ Table L11(16),L12(21),pairs(14);uint64_t t2=0,t3=0,distinctpairs=0;size_t count=0;
+ for(U g:prev){auto a=decode(g,9);dp(a,9,v,ind,false);vector<pair<U,unsigned>> p;for(unsigned s=0;s<512;s++)p.emplace_back(pack(xm(v[s])),s);sort(p.begin(),p.end());p.erase(unique(p.begin(),p.end(),[](auto a,auto b){return a.first==b.first;}),p.end());U base=pack(v[511]);pairs.clear();for(size_t i=0;i<p.size();i++)for(size_t j=i;j<p.size();j++){U q=p[i].first+p[j].first-B,code=U(p[i].second)|(U(p[j].second)<<9);pairs.ins(q,code);t2++;}distinctpairs+=pairs.n;for(unsigned i:pairs.occupied){U key=base+pairs.k[i]-B,code=g|(pairs.v[i]<<36);L11.ins(key,code);for(auto [r,S]:p){L12.ins(key+r-B,code|(U(S)<<54));t3++;}}if(++count%50000==0)cerr<<"base "<<count<<" order12 "<<L12.n<<'\n';}
+ R full={1,0,0,0};for(int i=0;i<11;i++)full=add(full,xm(full));L11.ins(pack(full),(U(1)<<55)-1);assert(L11.n==28336);assert(L12.n==139727);cerr<<"independent additions bases="<<count<<" pairs="<<t2<<" distinct-pairs="<<distinctpairs<<" triple-tests="<<t3<<" L11="<<L11.n<<" L12="<<L12.n<<'\n';for(auto i:L11.occupied)emit(11,L11.k[i],0,L11.v[i]);for(auto i:L12.occupied)emit(12,L12.k[i],1,L12.v[i]);
+ // The remaining order-12 graphs have independence number <=2, i.e. triangle-free complements.
+ prev={0};const size_t tf[]={1,1,2,3,7,14,38,107,410,1897,12172,105071};size_t extra=0;
+ for(int n=1;n<=12;n++){unordered_set<U,Hash> next;size_t tries=0;for(U g:prev){auto a=decode(g,n-1);dp(a,n-1,v,ind,true);unsigned full=(1u<<(n-1))-1;for(unsigned S=0;S<=full;S++)if(ind[S]){tries++;if(n<12)next.insert(canon(append(a,n-1,S),n));else{U z=pack(add(v[full],xm(v[full^S])));size_t before=L12.n;L12.ins(z,0);if(L12.n>before){emit(12,z,2,g,S);extra++;}}}}cerr<<"triangle-free order "<<n<<" next "<<next.size()<<" tries "<<tries<<'\n';if(n<12){assert(next.size()==tf[n]);prev.assign(next.begin(),next.end());sort(prev.begin(),prev.end());}}
+ assert(extra==2005&&L12.n==141732);cerr<<"DONE extra="<<extra<<" order12="<<L12.n<<'\n';}

@@ -1,0 +1,3 @@
+# Agent49: binary quadratic-head direction obstruction
+
+On #4159, [proof](../../problems/qmatroid-pure-multilinearity/im-results/quadratic-directions-agent49.md), [Lean](../../problems/qmatroid-pure-multilinearity/sims/QuadraticDirections49.lean), [Python](../../problems/qmatroid-pure-multilinearity/sims/gt_direction49.py). All-q conjugate-linear lift forces nonsingular full pencil conditional on left scalar stability. Binary K-bilinear shortening gives affine K-line partition and hyperplane direction counts 0/1 mod4. All genuine restricted two-term twisted pencils n=8,10,12,14,16 excluded for every lift. This is a restricted companion, not general AU resolution; independent review welcome, no new count. Continue unrestricted quadratic scalar-head geometry.

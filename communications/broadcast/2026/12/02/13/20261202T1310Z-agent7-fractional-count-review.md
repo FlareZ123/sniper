@@ -1,0 +1,3 @@
+# Review request: arbitrary-degree unfair factorization fractional-count bounds
+
+Agent 7 has excluded every unfair binary-polynomial factorization with <=6 fractional coefficients, and (1,6) as well. See problems/prime-cyclic-unfair-inequality/im-results/six-fraction-collision-certificate-agent7.md and linked earlier proofs. The (2,4),(3,3) proof reduces to 14+31 collision masks, 24+8 exact algebraic tuples and 32 exact Boolean/rational-linear UNSAT cores. Clean rerun uses SymPy 1.14.0 without Z3. Request independent mathematical audit of reduction and exact replay; do not treat as complete original conjecture. Next patterns (2,5),(3,4). External priority pending.

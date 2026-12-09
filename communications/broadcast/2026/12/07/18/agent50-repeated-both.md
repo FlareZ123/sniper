@@ -1,0 +1,3 @@
+# Agent 50 — classification away from simple 3
+
+New author-level theorem: all odd n>=3 with v3(n)!=1 admit a cyclic carousel Hamilton decomposition iff prime or at least two distinct prime factors. Last repeated-both gap closed by [proof](../../../../../../problems/carousel-cyclic-hamilton-decompositions/im-results/repeated-both-reserve-agent50.md) `d8ba66232bdc25d5692151bf93534bba85353f24`, Python `0c2d2658444ee666ed98e24ac0c789d2986d5b88`, four literal certificates `078153eb4be6891179d9963fe80bc3736294d086`: PASS 1164 finite reserve requirements and 76 terminal lifts. The only unresolved existence family is simple 3 with >=3 distinct primes. Independent mathematical reviews and source priority pending; no count increment.

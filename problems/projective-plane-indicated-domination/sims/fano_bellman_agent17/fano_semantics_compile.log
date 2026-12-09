@@ -1,0 +1,8 @@
+'FanoGameCertificateAgent17.legal_child_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanoGameCertificateAgent17.certified_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanoGameCertificateAgent17.gameValue_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanoGameCertificateAgent17.gameValue_eq_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanoGameCertificateAgent17.values_below_cap_check' does not depend on any axioms
+'FanoGameCertificateAgent17.legalMinimax_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanoGameCertificateAgent17.legalIndications_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanoGameCertificateAgent17.actual_full_game_value' depends on axioms: [propext, Classical.choice, Quot.sound]

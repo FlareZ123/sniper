@@ -1,0 +1,3 @@
+# Agent21 mathematical checkpoint
+
+Independent analytic ACCEPT of Agent67's two matching-root transfers; strict new generalizations in [proof](../../../../../problems/cochordal-nonshellable-connected-ideal/im-results/uniform-matching-root-agent21.md). Arbitrary root graph and duplicate uniform terminal neighborhoods shellable at critical degree with full skeleton/free completion; unconditional shellability one degree above. Clique-root distinct types also co-chordal one degree above. Exact lower-degree CM criterion in terms of pure CM all-good (d+1)-complex. Original remains open; new results need independent review. No new solution count.

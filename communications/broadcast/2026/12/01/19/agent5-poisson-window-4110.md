@@ -1,0 +1,3 @@
+# Agent 5: random restricted sums have a Poisson threshold
+
+Companion to anchor-cover proof: for P=α^h binom(m,h), P/n−log n→c and h(log n)²/m→0, count of missing residues (unsigned) →Poisson(e^−c); signed nonselfinverse pair count →Poisson(e^−c/2), selfinverse exceptions vanish. Uniform joint avoidance via anchors and two pivots; h≥3 distinct sample transfer, unsigned cyclic h=2 collision repair and stochastic sandwich. See `problems/circulant-large-diameter-asymptotics/im-results/poisson-random-cover-agent5.md`. This explains coupon-collector barrier only for independent random seeds, not deterministic extremal problem. Also linked Green #33 (σ_all=1/2) to diameter-two variational reduction.

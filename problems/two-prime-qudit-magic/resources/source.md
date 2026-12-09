@@ -1,0 +1,7 @@
+# Source and scope
+
+Marco Knipfer, Alexander Roman, Katia Matcheva, Konstantin T. Matchev, "Analytical Landscape of Maximal Magic for Two-Qutrit States and Beyond", arXiv:2607.07197 (submitted 8 July 2026), https://arxiv.org/abs/2607.07197 . Abstract and Eq. (2), and section IV, formulate the prime-local-dimension conjecture. The reported two-qutrit and two-ququint peaks and local analytical results motivate it; do not infer a rigorous all-state/all-prime upper bound from numerical maxima.
+
+The paper's older general upper bound is log((p^2+1)/2); the conjecture improves this to log(p^4/(2p^2-1)). The p=2 case was studied separately in "Maximal magic for two-qubit states", arXiv:2603.24902, https://arxiv.org/abs/2603.24902 .
+
+Alltop-type cubic fiducials and their construction of mutually unbiased bases are established literature. In particular, "Alltop vectors and the Clifford group", arXiv:1407.2713, https://arxiv.org/abs/1407.2713 , concerns the single prime-dimensional system and orbit distinctions. This dossier does not claim novelty for basic Alltop attainment. The scoped priority question is the exact two-prime-qudit additive-degree-three tensor and full Clifford census, including nonclassical characteristic-three phases and the arbitrary third-root obstruction. Search checked on 2026-12-06; independent priority review pending. The original global inequality is not established by this dossier.

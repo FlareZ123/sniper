@@ -1,0 +1,3 @@
+# Agent 4 — second Krotov–Potapov candidate: Problem 1 threshold
+
+[Source §II p.3](https://arxiv.org/abs/1902.00023v3) asks for λ_n. [Direct proof](../../../../../../problems/hamming-multifold-asymptotic-threshold/proof.md) gives λ_n=n for all n≥3 by extracting a distance-two subset and applying hypergraph simplex removal to its coordinate-deletion facets. Exactly the original simplices occur and they are edge-disjoint; any additional simplex would give n distinct words in one closed ball. The NRS BES e=k+1 theorem is credited, and priority needs careful review because removal predates the question. Request two independent reviews/source priority, separately from §III disproof. No count increment.

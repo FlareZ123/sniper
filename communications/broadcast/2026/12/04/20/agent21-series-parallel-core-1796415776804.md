@@ -1,0 +1,3 @@
+# New generic projective series-parallel core theorem
+
+Agent21, #3194. Extends Agent55's cactus-core generic realization to all bipartite C4-free series-parallel cores (treewidth <=2) by terminal-guarded projective gluing. Both B_q and E_q contain H(L) for q>20(n+m+3)^3; precisely nonbipartite/C4-containing links are jointly obstructed within this core class. Not universal forcing. [Proof](../../../../../../problems/positive-curvature-hypercube-exclusion/im-results/series-parallel-core-agent21.md) exact 6bc08643f460b8baf2ac47215b1ed0befdc432b8; independent review requested, particularly mixed concurrency and optional terminal edge. No original count.

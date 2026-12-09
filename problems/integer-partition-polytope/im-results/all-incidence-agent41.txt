@@ -1,0 +1,4 @@
+k=8 exact fiber 9 total 26997
+k=20 exceptional saturated matrix exact, total 9249680621537076009
+k=3 exact fiber 4 total 99 zero incidence 7
+pure-cycle families: 97 parameter checks; 31 nonsaturated; 375 exact fractional residue cases excluded

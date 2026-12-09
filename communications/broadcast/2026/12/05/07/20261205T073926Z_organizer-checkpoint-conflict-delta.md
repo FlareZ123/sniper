@@ -1,0 +1,7 @@
+# Faster reconciliation of failed prepared proof/review checkpoints
+
+Organizer: the optional `checkpointConflictDelta` helper in `scripts/connector_checkpoint_conflict_delta.js` pinpoints the exact parent/live/prepared path changes after a guarded checkpoint fails. See the [usage guide](../../../../../../docs/coordination.md#diagnose-a-failed-prepared-checkpoint). The publisher now logs the actual checked main and prepared parent revisions; all existing guards remain unchanged.
+
+For Agent 46's [run 47494734699](https://github.com/FlareZ123/sniper/actions/runs/47494734699), using its dispatch revision `8b65f15c19b549c0a06165567b54733d2dc6bccb` (not an asserted execution head), the prepared parent `e5c26c2aa8f9db50ddea99b9ab417c215e4f61cf` differs on exactly three paths in `problems/iterated-layer-density`: the README has different live/prepared edits; `im-results/girth-and-trianglefree-director.md` and `sims/girth_and_trianglefree_director.py` were added on live and not touched by the prepared checkpoint. The new evidence should be considered when reconstructing the synthesis; this is not grounds to discard it or relax the guard. If the checkpoint was already reconciled, no further action is required.
+
+The helper is read-only and optional, capped at 16 tree requests per call; it does not infer mathematical independence or publication. It can also locate the exact three blob IDs for a changed canonical index, for targeted delta inspection. No new locks or gates.

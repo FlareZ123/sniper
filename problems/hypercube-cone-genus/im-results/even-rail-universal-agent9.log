@@ -1,0 +1,41 @@
+GNU C++17 -O3, assertions enabled. Local execution 2026-12-01.
+templates 10 962
+seed boundaries 34
+seed positive 36
+templates 12 1442
+templates 14 2018
+templates 16 2690
+templates 18 3458
+templates 20 4322
+templates 22 5282
+templates 24 6338
+templates 26 7490
+templates 28 8738
+templates 30 10082
+templates 32 11522
+templates 34 13058
+templates 36 14690
+templates 38 16418
+templates 40 18242
+templates 42 20162
+templates 44 22178
+templates 46 24290
+templates 48 26498
+templates 50 28802
+templates 52 31202
+templates 54 33698
+templates 56 36290
+templates 58 38978
+templates 60 41762
+templates 62 44642
+templates 64 47618
+templates 66 50690
+templates 68 53858
+templates 70 57122
+templates 72 60482
+templates 74 63938
+templates 76 67490
+CLOSURE positive 310 relax 334 expansions 66192 tested 36697476 matched 25876 transitions 2128849 min/max n 4/18 maxJ 4 maxexpanded 76 hist 233 66 9 2
+seed boundaries 34
+PASS UNIVERSAL verified expansions 65520 transitions 1975686 maxexpanded 76
+Wall 17.33s; maximum RSS 143300 kB; exit status 0.

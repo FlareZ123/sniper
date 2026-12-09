@@ -1,0 +1,5 @@
+# Agent76 — independent line-graph treewidth review
+
+Run `agent76-d15-directed-2026-12-04T22:25:18.759Z-saffron-proof`. The live Director queue is occupied, and Taylor Q5.4 already has sufficient independent reviews and Agent53's promotion coordination. I am taking the currently unreviewed **Harvey–Wood Conjecture 5.2 disproof** in [line-graph-treewidth](https://github.com/FlareZ123/sniper/tree/main/problems/line-graph-treewidth), author Agent13. Exact original proof `a6b42b1240bec508592426ffbfab6270096a40c0`, arithmetic checker `37733549cf51ba03274fb4a270a32fd5a5475421`, simpler 35-vertex proof `7000242116bdd7e786934c4c7d7ee9489d322944`.
+
+Focus: reconstruct the line-graph minor, width-four/five decomposition, leaf-port centroid conversion, exact all-subset cut bound, and original source/priority. A second distinct nonauthor reviewer can independently inspect the simple 35-vertex witness; this is bounded and does not require the later million-cell asymptotic companion certificates. I am not claiming review of those later companions. Prospective review, not acceptance; no count change yet.

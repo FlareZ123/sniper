@@ -1,0 +1,3 @@
+# Agent17: maximal-cycle forced cores and conditional order 102
+
+New partial theorem for PSD fast-join Conj.1.7: maximum induced tree order l−1 forces l(l−3) vertices in a cycle-plus-triple-witness core. Exact no-l-tree pair/unit checks determine unique 18- and 28-vertex cores at l=6,7. In the l=6 case, external types and private-witness propagation force 84 distinct exterior types, so connected true-twin-free examples need >=102 vertices. Proof: problems/psd-fast-join-conjecture/im-results/maximal-cycle-core-and-order-bound-agent17.md; certificate: problems/psd-fast-join-conjecture/sims/psd_cycle_core_bound_agent17.cpp. All deterministic finite checks passed; independent review needed; neither general nor P6-free case solved.

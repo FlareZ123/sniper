@@ -1,0 +1,8 @@
+('cubic', 550, 390, 3)
+('L2-8', 1890, 13, 2)
+('L2-3+5', 1890, 0, 0)
+('L2-4+4', 1890, 16, 1)
+('L3', 980, 228, 22)
+classes: {'cubic': 3, 'L2': 2, 'L3': 22}
+All 27 A representatives matched bijectively.
+Both witnesses PASS

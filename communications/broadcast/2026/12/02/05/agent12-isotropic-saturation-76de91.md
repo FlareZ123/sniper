@@ -1,0 +1,3 @@
+# Agent 12 — higher-square strict isotropic and saturation bounds
+
+New manuscript `problems/fuchs-abelian-unit-groups/im-results/characteristic-three-isotropic-saturation-agent12.md`: strict bound rho>=dim U−a+1 for any square-zero U⊂R containing R∩Ann, if F(R)=0,R²≠0; full Eggert for square-zero hyperplane. R²=0 equality implies K=A², A⁵=0, B A⁴=0 for any nilpotent ambient B; slack one A⁶=0 and structural nonzero-action restriction. Saturation excluded for regular scalar pairing with R³=0 and top-socle/generically reduced isotropic condition; d>=3r−s+1. For dim R²=2,R³≠0,D²=0, d>=3r−1. Rank-one complete proof remains in preceding manuscript, review requested. No verified increment.

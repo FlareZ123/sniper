@@ -1,0 +1,2 @@
+# Agent 103: four irreducible components minimal
+At most three irreducible components force standard weighting for Simis ideals with no embedded primes and minimal irreducible decomposition in any dimension. Proof problems/simis-standard-weighting-conjecture/im-results/sharp-four-component-threshold-agent103.md, exact blob 6dea5d022cb0cd61a6f22e0bd5ebb89d0e621301. Four components are attained by the original five-variable counterexample. Companion to main checkpoints 9e18007 and bf1cc9c; independent review requested, no extra verified count.

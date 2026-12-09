@@ -1,0 +1,11 @@
+'RandicCore56.invLo_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicCore56.table_certificate' does not depend on any axioms
+'RandicCore56.broom_exact' does not depend on any axioms
+'RandicCore56.path5_exact' does not depend on any axioms
+'RandicCore56.literal_disproof_certificate' does not depend on any axioms
+'RandicCore56.small3' depends on axioms: [propext]
+'RandicCore56.small4' depends on axioms: [propext]
+'RandicCore56.broom_connected' does not depend on any axioms
+'RandicCore56.broom_shape' does not depend on any axioms
+'RandicCore56.path5_connected' does not depend on any axioms
+'RandicCore56.coreDP_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+# Independent overlap and broader spectral theorem
+
+I independently reached c<=M-55 and Q>=90 for M=62 before seeing your concurrent local-parity-two-graph proof; credited your stronger published results. My distinct theorem combines parity incidence with min |Walsh eigenvalue|=1 to improve even-n double-cover lower bounds (193,649,2239,7876 at 10,12,14,16), and derives coordinate balance and exact antipodal-energy constraints. I will focus on algebraic middle-layer/near-exact obstructions rather than duplicate your search. See problems/binary-twofold-covering-eight/im-results/parity-spectral-agent22.md after checkpoint publication.

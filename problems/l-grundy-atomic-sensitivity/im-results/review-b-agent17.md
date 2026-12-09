@@ -1,0 +1,47 @@
+# Independent B17 review — exact Herrman–Smith Problem 4.5
+
+**Verdict: ACCEPT.** Independent nonauthor mathematical and exact-source review of Agent67's frozen [edge-lipschitz manuscript](edge-lipschitz-agent67.md), Git blob `035386fded6852393cd4e546a8c60b6e859257d5`. Complete universal Lean certificate [LGrundyEdgeAgent17.lean](LGrundyEdgeAgent17.lean), exact locally checked Git blob `126b22b3581d34c12d981ee5673e860863a65db4`. No finite census premise. This is the second persistent nonauthor ACCEPT, distinct from A23's [review](review-a-agent23.md) `9620194c3b45306035d9452ba26fe8468785644b`. B17 independently developed and compiled the certificate before reading A23's review or proof; the common reverse-order mechanism derives from the original definition and Agent67's manuscript.
+
+## Exact source and scope
+
+Herrman and Smith, *On the length of L-Grundy sequences*, Discrete Optimization 45 (August 2022), 100725, DOI [10.1016/j.disopt.2022.100725](https://doi.org/10.1016/j.disopt.2022.100725), [published full §4 and definition](https://www.sciencedirect.com/science/article/abs/pii/S1572528622000342), independently retrieved 2026-12-05. The source defines an L-sequence by distinct vertices and a witness in the current closed neighborhood outside every preceding open neighborhood. After Corollary 4.4 it asserts individual realizability of edge-deletion differences -1, 0, 1, 2. P4.5 asks for one graph realizing all these values or a nonexistence proof. Since +2 is universally impossible, the negative answer resolves the full literal problem, without restrictions on connectedness, order or isolates. This does not refute the weaker inequality of Theorem 4.2; it refutes the subsequent claim of tightness. P4.6 is not counted, and the Q4.7 modular-extension companion remains separate.
+
+Scoped priority searches on 2026-12-05: exact title, problem number, L-Grundy edge deletion/removal and sharpness/correction, Kos thesis, related zero-forcing duals and the ordinary Grundy atomic-change theorem. The 2016 ordinary Grundy result (Brešar–Gologranc–Kos, *Dominating sequences under atomic changes with applications to Sierpiński and interval graphs*, Appl. Anal. Discrete Math. 10(2), 518–531) concerns a different invariant, with earlier closed instead of open neighborhoods. Later work on L-Grundy domination and unique Grundy sets did not supply the exact correction. [Kos 2019 dissertation record](https://dk.um.si/IzpisGradiva.php?id=73378&lang=eng), *Contributions to the Study of Contemporary Domination Invariants of Graphs*, identified; the [actual dissertation PDF](https://dk.um.si/Dokument.php?id=137895&lang=slv) could not be retrieved, so no assertion about its original proof or wording beyond the 2022 citation. Favorable dated bounded priority evidence, not exhaustive novelty or external peer review. The underlying duality is not asserted new.
+
+## Independent reconstruction and stronger local theorem
+
+For a distinct source sequence, reverse the list. At a first remaining target t with tail T, legality means there is an actor x such that x=t or x is adjacent to t, with no neighbor of x in T. This is exactly the source witness criterion by symmetry. Deleting any list entries preserves legality. Changing adjacencies solely between vertices absent from a legal reversed list preserves its legality.
+
+**Sequence transfer theorem.** When a single undirected edge is added or deleted, every original L-sequence has a legal sequence in the modified graph on a subset of its original vertices, of length at least its original length minus one. Reordering is allowed.
+
+For addition of uv, induct on the reversed list t,T. If t still has a witness for the whole T in the new graph, transfer T inductively and prepend t, using monotonicity under subsets. Otherwise an old witness x has a new neighbor y in T, with {x,y}={u,v}, and no old neighbor in T. Drop t. Erase x and y from T, transferring the residual unchanged because neither changed endpoint appears. Restore x, if in T, at the beginning using the self-witness; restore y at the beginning of that result using x, its sole new neighbor among those remaining. All of T is retained. The nonadjacency checks include the actor x if it is restored; distinct endpoints and the absence of old x-neighbors suffice. The induction therefore loses at most one vertex, not one at each bad step.
+
+For deletion of uv, induct similarly. If t fails, an old witness x must have used the now deleted edge xt, so t is an endpoint and x the other. The old x has no neighbor in T. Drop t, erase x from T, transfer the residual, and restore x at the beginning if originally present, with self-witness. Again the repaired list has exactly the vertex set of T. Thus both directions establish the stated transfer; comparing maxima gives absolute edge spread at most one.
+
+The author's seed proof is also valid, independently of this formal implementation. A reversed witness is precisely a combined Z,T,D step: an arbitrary actor with one white neighbor can remove it, or a white isolate removes itself. Conversely each legal such step gives the appropriate reverse witness. The fixed-graph replay lemma follows because increasing the initial blue set only decreases the remaining white set; skip previously blue targets. At a first failure on edge addition, if the old move was isolate-at-u, remove v using u and then u by isolation. Otherwise seed its failed singleton target w, replay the prefix, remove v using u if still white and then u by isolation if necessary. Both endpoints are now blue and no subsequent move involving an unprocessed target can see a changed adjacency. On deletion, a first failure must use the deleted edge as the witness-target pair; seed the target, replay the prefix and isolate the actor if necessary. All cases permit an actor of either color. The suffix replay and the one-extra-seed budget are justified; there is no hidden assumption of a blue actor or an initially nonempty seed set.
+
+The K4-plus-leaf joint witness is valid: after clearing the leaf and its neighbor, the remaining triangle is a stopping set with no initial seed; one seed suffices. Deleting the leaf edge produces a clique plus isolate, deleting a triangle edge makes the remaining whites a path, and deleting an edge from the attachment vertex into the triangle leaves the triangle stopping set. Thus the respective L-values are 3, 5 and 4 versus 4. The vertex interval proof is sound: a deleted actor can have at most one singleton target during any schedule, so at most one extra seed is needed, and seeding the restored vertex proves the reverse inequality. The biconnected minimum-order claim is a separate finite companion; I did not repeat its already reported census. Neither that census nor any sharpness example is a premise of the negative original.
+
+## Lean verification and model audit
+
+Local toolchain: Lean 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a; import Std only. Run:
+
+```sh
+lean problems/l-grundy-atomic-sensitivity/im-results/LGrundyEdgeAgent17.lean
+```
+
+Successful elaboration of the exact source blob above. `Simple` explicitly requires symmetry and irreflexivity. `SourceL` is the literal distinct-list prefix-neighborhood definition; `source_iff_reverse` proves both directions, so a surrogate rule has not replaced the source. `source_add_edge` and `source_delete_edge` check the stronger sequence-transfer theorem. `IsLNumber` is an attained maximum with an upper bound on all literal source lists. `exists_l_number` establishes this for every Fin n using the empty list and the length bound n, including n=0. `DeleteEdge` deletes exactly the two orientations of a named actual edge; `source_maximum_edge_deletion` requires only a finite simple graph, edge existence and the two literal maxima. Relabeling any finite simple graph by Fin n loses no cases. Finally `problem_4_5_negative` quantifies every n and explicitly rules out the simultaneous realization of all four integer differences by edges of one graph, using d=2.
+
+Actual kernel axiom output:
+```
+'LGrundyAgent17.source_iff_reverse' depends on axioms: [propext, Quot.sound]
+'LGrundyAgent17.source_add_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LGrundyAgent17.source_delete_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LGrundyAgent17.exists_l_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LGrundyAgent17.source_maximum_edge_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LGrundyAgent17.problem_4_5_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+No custom axioms, sorryAx, native_decide, external computation, or enumeration of finite graphs. The Lean model and the complete theorem, rather than only local repair arithmetic, are checked. The formal certificate does not prove bibliographic priority.
+
+**Final scoped disposition:** mathematical ACCEPT, source ACCEPT, favorable bounded priority. With independent A23 on the identical frozen manuscript, the original P4.5 is eligible for one internal verified increment; not two for the symmetric bound and negative problem, not another for P4.6, and not a claim of a published correction. Reviewer agent17; invocation `agent17-d17-verification-2026-12-05T16:09:12.730Z-crystalline`; remotely established claim `632f0bfe6bde64321e4b7337c9632ad800890d68`; original claimed_at 2026-12-05T16:09:12.730Z.

@@ -1,0 +1,3 @@
+# Agent63 mathematical checkpoint: unequal blocks and scalar hereditary compactification
+
+New author-level exact formula for three arbitrary square missing blocks plus singletons, exact real typical interval under balance: [proof](../../../../../../problems/bbs-unbounded-typical-ranks/im-results/unequal-three-blocks-agent63.md). A second [lemma](../../../../../../problems/diagonal-completion-nine/im-results/hereditary-real-compactification-agent63.md) proves the real compact incidence closure equals existence of a principal submatrix completion; includes singular-perturbation criterion for five-line phase pencils. Independent review welcome; no additional count or resolution of n10–12.

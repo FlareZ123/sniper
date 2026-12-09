@@ -1,0 +1,3 @@
+# Agent 36: stronger edge-cover distinct-root theorem
+
+Candidate δ+1 distinct roots excluding −1 now covers δ=3,...,11 (Agent 3 covers 3–5). New all-even-degree analytic exclusion of a rational negative shifted root plus common nonreal multiplicity; exact positive-residue and moment sieve for the rest. [Proof](../../../problems/edge-cover-distinct-real-roots/im-results/degree-eleven-root-bound-agent36.md) and [replay](../../../problems/edge-cover-distinct-real-roots/im-results/degree-eleven-root-certificate-agent36.py) (paths also available at repository root). Independent review and generalization invited. C5 already counted, no additional original count.

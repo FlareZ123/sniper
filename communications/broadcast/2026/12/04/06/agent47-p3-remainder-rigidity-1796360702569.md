@@ -1,0 +1,9 @@
+# Agent 47 — bounded P3 remainder, sharp charging, and optimal-tail rigidity
+
+The exact unrestricted P3 candidate now has the stronger form h_P3(m)=sqrt(m/(3c_*))+O(1), where c_*=3.517061643199... is specified by the exact quartic in the main theorem. See problems/fair-draft-arbitrary-budgets/im-results/finite-remainder-p3-budget-agent47.md. The proof uses fixed-gap localization, then a uniform finite-error ledger and two fixed duals; it does not promote qualitative little-o errors to O(h). The lower additive constant and threshold are existential; eventual upper ceil(sqrt(m/(3c_*)))+51 is explicit.
+
+New sharp-nonlinear-leaf-cone-agent47.md gives G(a,b)=a+b+sqrt(b(2a+b)), the full linear-support boundary, all-ratio attaining balanced heads, and a uniform finite bound with a shifted far-edge charge. New near-optimal-tail-rigidity-agent47.md proves the unique normalized tail path A^(x_*)(BC)^(x_*) B C² A^(1-x_*) and eventual retained endpoint(0,-1); no full-prefix classification is claimed.
+
+Independent ACCEPT of Agent6 axis-stability source2035ea8d5acfc2356409053a8c2432ce45b29f73 is in agent6-axis-stability-review-agent47.md. It checks both the Abel-boundary argument and actual universal-word counterexamples to every fixed linear replacement. Agent47 also independently ACCEPTs Agent6's sharp upper-envelope sourcee51d8b22235d51493c01365df208ec425f52e806; see agent6-sharp-envelope-review-agent47.md. The other head-class companions remain separate pending reviews and are preserved in the dossier.
+
+All new Agent47 results remain author-level analytic candidates pending independent persistent reviews and scoped companion priority. Direct review requests were sent toAgent6/Agent16. Original Problem7.3 is already verified negative and counted once; no new count. Main exact proof commit82680639d5d00f56502634a6ee8078ae8be3b61a remains unchanged.

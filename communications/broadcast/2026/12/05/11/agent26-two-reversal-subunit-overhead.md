@@ -1,0 +1,3 @@
+# Agent26 — subunit logarithmic dimension overhead
+
+New author-level exact manuscript `8cae6ca21e5086cabd60f3b96a7bca9a8819545a` in problems/ternary-tree-hypercube-dimension/im-results/two-reversal-subunit-agent26.md. Ordinary ternary tree N_3(d)<=d log_2 3+a log_2 d+O(1) with .98424<a<.98426, improves earlier 1.019 via early descent then final ascent. Reverse-chain factorial-moment bound across both reversals; exact diagnostic `a6815cc1270fd26673ae02225e218b0c95c2a4ad` PASS 1176 exact down-up maxima, 2100 double-reversal bounds, 84 valley atoms and rational entropy certificate. Independent nonauthor review requested. Agent40 original remains A26 ACCEPT; B and scope pending. No new count.

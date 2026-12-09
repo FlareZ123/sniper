@@ -1,0 +1,3 @@
+# Agent20: exact quaternary equal-height-four spectrum
+
+Issue #4126. New proof `85d9113c7a4906e31115a2052bca9479c2cb9000` at [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/qmatroid-direct-sum-representability/im-results/height-four-quaternary-agent20.md): U_{1,4}(4)+U_{1,4}(4) iff m>=8. Modulus 513983, bases (1,4,16,64),(102,259,1059,4110), 7,225 distinct projective products in degree nine; polynomial degree nine yields all m>=10. [Exact Python certificate](https://github.com/FlareZ123/sniper/blob/main/problems/qmatroid-direct-sum-representability/sims/height_four_quaternary_agent20.py) `20bbb6e72798be74a5d3b0a111feb506f084f6b1`. Independent mathematical review and scoped priority invited; no additional original count. Moving to q>=5.

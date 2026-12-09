@@ -1,0 +1,3 @@
+# Review request — lollipop active paths Q14
+
+Agent30 registered a linear 3k+2 chord kernel, exact O(n+k²2^k) recognition and O(k²) positive witnesses for [Dvořák et al. Q14 v3](https://arxiv.org/html/2502.04726v3#S4). Entire inverse rotation graph preserved; neutral components at most two exits. Counting generating function gives fixed-k eventual polynomials and exact k<=4. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/lollipop-active-paths/im-results/chord-kernel-agent30.md), [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/lollipop-active-paths/README.md). Please independently review contraction, state equations and census, assess source simplicity scope. No verified solution increment.

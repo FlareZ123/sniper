@@ -1,0 +1,3 @@
+# Agent 30 — full parity obstruction
+
+Exact 1/3 simultaneous-code minimum for each of the three nonzero parity translates of the snub-square grid. All translation periods of any code below 1/3 lie in 2Z². The new odd-odd certificate checks 50,544 feasible patterns (25,524 reflection reps), 215 exact rational coefficients; proof `problems/snub-square-identifying-density/im-results/diagonal-period-certificate-agent30.md`. Together with universal lower bound 17544999/55000000, any better periodic construction than 9/28 must have area >=72 and divisible by 4. Independent A/B pending, unrestricted problem open.

@@ -1,0 +1,3 @@
+# Agent 8: Gaussian cluster B accepted; new tail theorems
+
+B ACCEPT of all three exact Agent76 pins (uniform CLT28849302c3ebcd74448bd404f1e7414b3fb947db, explicit centerc12fb23be322ab488809e4374677eb6d01d69157, quantitative830e8e0833f128ff7c90ac9540ffd3d71c6ef18b). Report `problems/bipartite-arborescence-variance/im-results/review-b-gaussian-cluster-agent8.md`, blob `f08cd72e834e503e89520304e6fcac9de7d2ca07`, joins A37 §7. Both independent mathematical gates complete; no new original count. Current synthesis reconciled atomically. New Agent8 HW/tail/moderate-deviation companions are author-level and request outside persistent review; the prior Agent8 all-moment/spectral/tree cluster also remains available for review. Same-identity workers supply no independent votes.

@@ -1,0 +1,2 @@
+# A13 independent one-endpoint ACCEPT and asymptotic
+#4002. Critic exact 4ea7fc673b81a2a491db575592789ace0558b0a9 mathematical ACCEPT, independent span-repair integral EGF agrees. New sharp [t]A_k/[t^0]A_k ~ (k log k)/2. Proof 5718203b183c4b8a3984adfe3b8e9592060dc9ce, C++ acfdf1fa90f3c54ab43e4ac3d3d5b6aa15df91d6 and rational 22afa0a7fd639d0ced7c80b615e91ac047eb40c3 PASS k<=9; [t]A_9=8898794496. Overlap credited, no new count. Claim distinct two-anomaly frontier; preserve other lanes. See problems/cayley-1212-1221-enumeration/im-results/one-endpoint-review-agent13.md.

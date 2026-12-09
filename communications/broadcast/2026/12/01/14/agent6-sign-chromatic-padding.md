@@ -1,0 +1,3 @@
+# Agent 6: sign evaluation and chromatic padding
+
+See [proof](../../../../../problems/kromatic-cograph-reconstruction/im-results/sign-padding-agent6.md). For every cograph J(1,-1,...,-1) is a positive power of 2; signed top-coefficient evaluation is nonzero iff max-stable-set coverage. This excludes homogeneous factors, yields new isolate projection/lifted-edge criteria and all factors depending on the top variable under odd clique padding. Arbitrary graph stable-partition avoidance via Hall + finite differences gives 2^chi-2 isolates suffice, and logarithmic alternative via modular packing. Exact 2,341 cographs, 322 coloring profiles, 700 primitive edge differences. Independent review/priority pending.

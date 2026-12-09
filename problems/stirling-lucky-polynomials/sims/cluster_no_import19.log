@@ -1,0 +1,5 @@
+PASS rank-coupling indexed edges 11788
+PASS literal vector/max counts 605
+PASS literal terminal-run comparisons 3105
+PASS literal consecutive-cluster normalized cases 685
+PASS exact multi-frame matching-tail convolution 6640

@@ -1,0 +1,11 @@
+blockopts 3 1
+blockopts 4 9
+blockopts 5 197
+skeleton 0 L=2 bases=1 cores=7 patterns=8964 anchorSeed=1636 expansions=2289276 reject=1737924,384,159978,390990,0,0, audits=93 possible=0
+skeleton 1 L=3 bases=9 cores=131 patterns=94386 anchorSeed=43302 expansions=10967236 reject=3618150,29942,7247426,69624,2094,0, audits=974 possible=0
+skeleton 2 L=4 bases=145 cores=951 patterns=134196 anchorSeed=128916 expansions=54768 reject=0,12,38592,0,16164,0, audits=1384 possible=0
+skeleton 3 L=4 bases=49 cores=497 patterns=69060 anchorSeed=69060 expansions=0 reject=0,0,0,0,0,0, audits=712 possible=0
+skeleton 4 L=5 bases=6305 cores=6305 patterns=151320 anchorSeed=150816 expansions=984 reject=0,0,0,0,960,0, audits=1584 possible=24
+skeleton 5 L=5 bases=729 cores=729 patterns=17496 anchorSeed=17496 expansions=0 reject=0,0,0,0,0,0, audits=181 possible=0
+skeleton 6 L=5 bases=281 cores=281 patterns=6744 anchorSeed=6744 expansions=0 reject=0,0,0,0,0,0, audits=70 possible=0
+All residuals satisfied aligned(G,A) and the direct audit; all assertions enabled. Exact stdout counts retained; timing and redundant labeled residual lines omitted.

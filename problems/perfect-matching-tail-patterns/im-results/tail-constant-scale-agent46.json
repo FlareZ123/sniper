@@ -1,0 +1,354 @@
+{
+  "status": "PASS",
+  "scale": 3,
+  "counts": {
+    "nonmaximal_histogram_bins": 4714,
+    "sharp_coefficient_bounds": 124,
+    "strict_signs": 34,
+    "patterns": 14,
+    "core_assignments_examined": 1443906,
+    "legal_budget_states": 333722
+  },
+  "cases": [
+    {
+      "signs": [
+        -1
+      ],
+      "R": 2,
+      "gap": 5,
+      "core_size": 5,
+      "weight": 127,
+      "tree_order": 772,
+      "leading_multiplicities": [
+        1,
+        2,
+        1
+      ],
+      "coefficient_bitlengths": [
+        289,
+        338,
+        382
+      ]
+    },
+    {
+      "signs": [
+        1
+      ],
+      "R": 2,
+      "gap": 5,
+      "core_size": 5,
+      "weight": 129,
+      "tree_order": 784,
+      "leading_multiplicities": [
+        1,
+        2,
+        1
+      ],
+      "coefficient_bitlengths": [
+        289,
+        338,
+        388
+      ]
+    },
+    {
+      "signs": [
+        -1,
+        -1
+      ],
+      "R": 3,
+      "gap": 9,
+      "core_size": 8,
+      "weight": 429,
+      "tree_order": 2590,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        973,
+        1082,
+        1186,
+        1288
+      ]
+    },
+    {
+      "signs": [
+        -1,
+        1
+      ],
+      "R": 3,
+      "gap": 9,
+      "core_size": 8,
+      "weight": 431,
+      "tree_order": 2602,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        973,
+        1082,
+        1186,
+        1294
+      ]
+    },
+    {
+      "signs": [
+        1,
+        -1
+      ],
+      "R": 3,
+      "gap": 9,
+      "core_size": 8,
+      "weight": 433,
+      "tree_order": 2614,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        973,
+        1082,
+        1192,
+        1300
+      ]
+    },
+    {
+      "signs": [
+        1,
+        1
+      ],
+      "R": 3,
+      "gap": 9,
+      "core_size": 8,
+      "weight": 435,
+      "tree_order": 2626,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        973,
+        1082,
+        1192,
+        1306
+      ]
+    },
+    {
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "R": 4,
+      "gap": 14,
+      "core_size": 11,
+      "weight": 1018,
+      "tree_order": 6130,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        2305,
+        2498,
+        2686,
+        2872,
+        3055
+      ]
+    },
+    {
+      "signs": [
+        -1,
+        -1,
+        1
+      ],
+      "R": 4,
+      "gap": 14,
+      "core_size": 11,
+      "weight": 1020,
+      "tree_order": 6142,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        2305,
+        2498,
+        2686,
+        2872,
+        3061
+      ]
+    },
+    {
+      "signs": [
+        -1,
+        1,
+        -1
+      ],
+      "R": 4,
+      "gap": 14,
+      "core_size": 11,
+      "weight": 1022,
+      "tree_order": 6154,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        2305,
+        2498,
+        2686,
+        2878,
+        3067
+      ]
+    },
+    {
+      "signs": [
+        -1,
+        1,
+        1
+      ],
+      "R": 4,
+      "gap": 14,
+      "core_size": 11,
+      "weight": 1024,
+      "tree_order": 6166,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        2305,
+        2498,
+        2686,
+        2878,
+        3073
+      ]
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "R": 4,
+      "gap": 14,
+      "core_size": 11,
+      "weight": 1024,
+      "tree_order": 6166,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        2305,
+        2498,
+        2692,
+        2884,
+        3073
+      ]
+    },
+    {
+      "signs": [
+        1,
+        -1,
+        1
+      ],
+      "R": 4,
+      "gap": 14,
+      "core_size": 11,
+      "weight": 1026,
+      "tree_order": 6178,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        2305,
+        2498,
+        2692,
+        2884,
+        3079
+      ]
+    },
+    {
+      "signs": [
+        1,
+        1,
+        -1
+      ],
+      "R": 4,
+      "gap": 14,
+      "core_size": 11,
+      "weight": 1028,
+      "tree_order": 6190,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        2305,
+        2498,
+        2692,
+        2890,
+        3085
+      ]
+    },
+    {
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "R": 4,
+      "gap": 14,
+      "core_size": 11,
+      "weight": 1030,
+      "tree_order": 6202,
+      "leading_multiplicities": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "coefficient_bitlengths": [
+        2305,
+        2498,
+        2692,
+        2890,
+        3091
+      ]
+    }
+  ]
+}

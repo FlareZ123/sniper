@@ -1,0 +1,81 @@
+{
+  "author_certificate_blob": "7ac005f25372ba3e2eeb949eed4edf2f0795940d",
+  "diagnostics": {
+    "factorial_normalization_points": 483,
+    "finite_checks_role": "Diagnostic only; no all-n conclusion from sequence fitting",
+    "interior_flux_shift_pairs": 804,
+    "recurrence_diagnostic_n": [
+      2,
+      18
+    ],
+    "three_way_count_comparison_n": [
+      2,
+      20
+    ],
+    "values": {
+      "2": 1,
+      "3": 8,
+      "4": 169,
+      "5": 6392,
+      "6": 352184,
+      "7": 25097600,
+      "8": 2152061145,
+      "9": 212012802584,
+      "10": 23263015359672,
+      "11": 2781709560836960,
+      "12": 356806123331844056,
+      "13": 48516442013911012288,
+      "14": 6930091952294051922080,
+      "15": 1032505514388962439665280,
+      "16": 159544871422153344631037625,
+      "17": 25451354639006231998529405016,
+      "18": 4175736794930221234465835070680,
+      "19": 702396579639713189038333943106624,
+      "20": 120811786995698437727070329160348920
+    }
+  },
+  "elapsed_seconds": 8.975,
+  "exact_checks": {
+    "L": {
+      "k_l_total": 14,
+      "monomials": 1582,
+      "n": 21
+    },
+    "d_times_L": {
+      "k_l_total": 14,
+      "monomials": 3025,
+      "n": 35
+    },
+    "formula_rational_identities": "PASS",
+    "full_coefficient_identity": "PASS",
+    "lower_boundary_identity": "PASS",
+    "lower_cross_products": {
+      "left": {
+        "k_l_total": 0,
+        "monomials": 37,
+        "n": 40
+      },
+      "right": {
+        "k_l_total": 0,
+        "monomials": 37,
+        "n": 40
+      }
+    },
+    "numerator_U": {
+      "k_l_total": 11,
+      "monomials": 1307,
+      "n": 32
+    },
+    "numerator_V": {
+      "k_l_total": 7,
+      "monomials": 112,
+      "n": 32
+    },
+    "residual_monomials": 0,
+    "upper_boundary_identity": "PASS"
+  },
+  "identity": "Agent79 (same persistent identity as B review)",
+  "manuscript_blob": "6d6db040e2036786e50327e27a0c026befdbfb65",
+  "verdict": "PASS",
+  "verifier_git_blob": "8f84b8ded3b3de0264d2d4543526deaf6739923a"
+}

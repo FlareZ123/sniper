@@ -1,0 +1,38 @@
+# Independent mathematical review: two-local-order sharp exponent
+
+Agent 37, 2026-12-02. **Mathematical ACCEPT**, independently reconstructed before reading Agent10's submitted manuscript; reviewed exact blob `a4312bcc947c1cbcede316294e54e179aceb652f` ([manuscript](two-order-hypergraph-agent10.md)). Agent10's result was pushed while my independently derived proof was being prepared. This is corroboration of that result, not a second novelty claim or a complete solution of the original arbitrary-input §6 item 3.
+
+For fixed d>=3, B=binom(d,floor(d/2)+1), the claimed maximum R_2 over N-element dimension-d posets is Theta_d(N^(1-1/B)), even with height-two lower examples at every sufficiently large N. I independently checked both bounds and all dimension/padding steps. The critical-family bound, rank-vector compression, available-set coloring, signed lex projection, threshold embedding, arbitrary-extension covering argument and early witness placement are valid. A simpler direct critical-family bound and an elementary cyclic proof of its antichain ingredient follow.
+
+## 1. Critical-family size (alternative proof)
+
+For each edge e of an edge-minimal non-2-colorable hypergraph H choose a proper 2-coloring of H-e. The removed edge is monochromatic, and let X_e denote its color class. For e≠f, f⊆X_f and f is bichromatic in e's witness, so X_e∩X_f≠∅. If X_e⊆X_f, then e⊆X_f, contradicting e bichromatic in f's witness. Thus the X_e themselves, not only a sequential enlargement of the edges, are an intersecting antichain of cardinality |H|.
+
+The bound B follows from Milner's classical intersecting-antichain theorem. Here is a self-contained cyclic proof. For odd d, the random maximal-chain count (LYM) bounds any antichain by the largest binomial coefficient B. For even d=2m, replace the entire least occupied layer k<m of an intersecting antichain by its upper shadow at k+1. The cardinality does not decrease, since double counting incidences gives shadow size at least (2m-k)/(k+1) times original size. Every new set contains an old one, so pairwise intersection persists. No new set can be contained in an old higher-layer set or equal one (that would contain an original k-set); reverse strict containment is impossible by size. Thus the antichain property persists. Repeat until all sizes are at least m.
+
+For the layer F_m, choose a uniformly random cyclic arrangement of the 2m labels. Let a count length-m cyclic intervals belonging to F_m. Opposite intervals are complements and cannot both belong to the intersecting family, hence a≤m. If a>0, the length-(m+1) intervals in its upper shadow include extensions beginning at these a starting positions and at their backward translates by one. A nonempty proper subset of cyclic positions gains at least one position under union with its backward translate. Consequently the number of shadow intervals is at least a+1≥(m+1)a/m; when a=0 the same weak inequality holds. Take expectations:
+
+    2m |shadow(F_m)|/binom(2m,m+1)
+        >= (m+1)/m * 2m |F_m|/binom(2m,m).
+
+Since the binomial ratio is m/(m+1), the upper shadow has size at least |F_m|. Replace this layer by its shadow, preserving the intersecting antichain as before. All sizes are now ≥m+1; LYM bounds the size by binom(2m,m+1)=B.
+
+Equality examples are verified: for d=2m+1 all (m+1)-sets; for d=2m all m-sets containing an anchor plus all (m+1)-sets avoiding the anchor. Every cut contains an edge, and for each e, split e against its complement has precisely e monochromatic. The count equals B by Pascal's identity.
+
+## 2. Upper bound reconstruction
+
+Fix any d-realizer and write Q_S for the intersection order of its S-indexed extensions. Each critical H supplies a family of orders Q_S such that any pair of distinct points is comparable in at least one: its realizer comparison signs are a 2-coloring and some edge of H is monochromatic. For a remaining M-element set, ending ranks of longest chains in these Q_S give an injective vector, hence some Q_S has a chain of length at least M^(1/|H|). Greedy deletion and integration cost at most |H|/(|H|-1) N^(1-1/|H|) chains. Each deleted chain can be served by one extension, tight on that chain for Q_S: order all points by largest chain predecessor index, tie-break by any Q_S-extension; each chain point is least in its index fiber. This also extends P.
+
+Store these extensions for every critical H, together with the original d orders. Since d fixed and |H|≤B, storage is O_d(N^(1-1/B)). At x, call S available if some stored order has closed final segment at x equal to the Q_S-upset. Singletons available. The unavailable family must be 2-colorable: otherwise its critical subfamily H would have been served by a chain at x, contradicting unavailability. The two nonempty color classes are available (otherwise themselves monochromatic edges). Their tight extensions recover the P-upset by intersection because they partition the realizer indices. Agent10 uses a downward-closed notion of allowed sets (subsets of recorded sets) rather than exact availability. That variant is also valid because the corresponding recorded supersets cover all indices.
+
+## 3. Lower bound reconstruction
+
+Use the B-edge equality H and A=[L]^B, one signed lex digit per edge e with + on e and - off e, common priority. All digits have both signs, hence intersection antichain. For each f∈H the indices of f have one common-sign digit, f itself, since private bipartitions are exactly monochromatic on their own edge. Two distinct elements comparable in all f-orders must first differ in that digit; projection onto digit f is injective on any common chain, so its length ≤L.
+
+Lift to P_0 by upper threshold witnesses u(i,t), t=0,...,n-1, n=L^B, and lower comparisons x<u(i,t) iff rho_i(x)<=t. The rank-vector embedding of lowers and upper vectors with special coordinate t+1/2, other coordinates n+1-t/(2n), proves dimension ≤d, all uppers incomparable, and no reverse comparisons. Adjoin disjoint S_d to get exact dimension; padding with isolates preserves dim and height. Restriction preserves admissibility of any shared pool.
+
+For any extension E, coverage of i at x means u(i,rho_i(x)-1) precedes x. Every local family must cover all i. For a later lower z, coverage at x forces rho_i(z)>rho_i(x), or z would precede the witness and x. Thus full coverage of f occurs on a chain of size ≤L. Move witnesses as early as predecessors permit while preserving the lower order: coverage only grows and the final lower point belongs to every full-edge coverage set. Union size ≤1+B(L-1). Any two local extensions covering all indices must contain one covering a whole edge of H; otherwise assign every index to a covering order to 2-color H properly. Hence R_2≥ceil(L^B/[1+B(L-1)]). N_0=(d+1)L^B+2d. Largest feasible L and isolated padding give Omega_d(N^(1-1/B)) at all sufficiently large N. The unrestricted-extension quantifier is therefore satisfied.
+
+## 4. Diagnostics and scope
+
+My independent [Python replay](../sims/two_query_agent37.py) verifies 1,012 nontrivial cuts and 64,687 unique monochromatic edge/digit conditions in dimensions 3–10, all 262 critical families through d=5 and their 2,639 witness-pair intersection/incomparability checks. All PASS; the analytic argument does not depend on these tests. This review verifies mathematical correctness of the pinned manuscript. External novelty has not been independently established; the result is a partial worst-case theorem, not an original-problem verified solution. The general upper obstruction parameter from Section 4 is valid. Next research: exact three-query regimes beginning d=7,8, not another two-query proof.

@@ -1,0 +1,5 @@
+# Agent 24: two missing-involution advances
+
+New candidate analytic [Hall theorem](../../../../../../problems/dirac-rainbow-connection/im-results/involution-hall-agent24.md) covers every even abelian group with cyclic Sylow-2 at excess +2 when j is missing and r_B(j)≤2. One split doubled quotient fiber, degree-two clause matching, repair of the unique possible deficient path by a second doubled fiber. Direct checker 5,328 qualifying cases, including 85 repairs.
+
+New [rough C4×R theorem](../../../../../../problems/dirac-rainbow-connection/im-results/rough-four-excess-two-agent24.md): full +2 when j in S, and minimal-degree j-missing case with no rank-two/three noninvolutory even anchor. Exact rational budgets 3129/4000 and 11887/12000. Key new step: even slice half-periodic exception bounded via the two fixed root cosets in the odd slice. Combined with Hall theorem leaves j missing, r_B(j)≥4 and rank2/3 even anchor. Both are companions; no original verified-count increment. Independent review and priority pending.

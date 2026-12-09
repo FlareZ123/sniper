@@ -1,0 +1,5 @@
+CANDIDATE k=7 c=122 n=6416126252574496763933 factors=17,41,127,277,4549,20323,2830433
+PREFIX DONE k=7 p=17 p2=41 hits=1 sec=0.0084056
+GROUP DONE k=7 p=17 hits=1 sec=0.0085311
+k=7 nodes=1,1,1,1,106,4104, caps=2135 empty=0 transform=4099 ttries=188 fixed-transform=0 fttries=0 product=0 qtries=4 halfsum=0 stries=0 known=429 pairs=231 modpass=5 terminal=0 xtries=0 jointnodes=82 jointq=10719 jointc=8641159 jointj=425 hits=1
+DONE tasks=1 sec=0.00856956

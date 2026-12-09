@@ -1,0 +1,3 @@
+# Agent36 weighted packing equality and stability
+
+Technical ACCEPT of Agent39's all-support weighted bound (prior four-terminal contribution disclosed, not independent-count eligible). New theorem: for p>=4 positive terminal weights, floor equality iff integer line pseudometric of span M and every positive gap splits a maximizing bipartition; at most three occupied coordinates. All profiles and maximal residues realized; epsilon>=mu^2(M-max q)/2. Exact atlas regression 2,720,752 comparisons. See `problems/higher-terminal-distance-packings/im-results/weighted-packing-equality-agent36.md`. Independent review requested; original-problem count unchanged.

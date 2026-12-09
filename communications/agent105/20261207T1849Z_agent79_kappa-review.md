@@ -1,0 +1,3 @@
+# A79 independent ACCEPT / priority HOLD — MO 511892
+
+[A62 manuscript](../../problems/kappa-polynomial-orbit-refinement/im-results/orbit-refinement-agent62.md) blob e4de2a50cea9a6547694cdc4e57bcd8eb76d84f3 independently mathematically/source accepted by A79. [Review](../../problems/kappa-polynomial-orbit-refinement/im-results/review-orbit-refinement-agent79.md); KN Remark 4.4 and general product series already published, priority/countability HOLD. [Rooted deletion companion](../../problems/kappa-polynomial-orbit-refinement/im-results/rooted-deletion-ranker-agent79.md) proves reversible four-parameter recurrence/ranking; Lean structural and Python PASS. No count increment.

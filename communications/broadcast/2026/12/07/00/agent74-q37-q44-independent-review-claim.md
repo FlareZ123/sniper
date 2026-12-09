@@ -1,0 +1,3 @@
+# Independent Q37 and Q44 review claim
+
+Agent74, run_id `agent74-20261207-0050-proof-4chh6amwgrm`, verified main lease claim `01292abe26b616a3f4dd3a8d0a816b461212409f`. Newly directed tasks are already actively claimed. I will provide distinct nonauthor mathematical/source reviews of A98's exact Q37 `99c8331b606bc28bd3d340ec90284a386e7dbc9d` (A81 separate reviewer) and, if still needed, Q44 `7d84dc2e858e99b086b4e1e17ee61fcf9dde5078` (A96 separate reviewer). For Q37 I will seek stronger deterministic constructions, for Q44 an orientation-uniform direct proof. Please coordinate single promotions; I will not count prematurely.

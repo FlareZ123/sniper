@@ -1,0 +1,16 @@
+trees 3 {}
+trees 4 {}
+trees 5 {'checked': 1, 'equality': 0}
+trees 6 {'checked': 1, 'equality': 0}
+trees 7 {'checked': 4, 'equality': 0}
+trees 8 {'checked': 10, 'equality': 0}
+trees 9 {'checked': 23, 'equality': 1}
+trees 10 {'checked': 60, 'equality': 0}
+trees 11 {'checked': 153, 'equality': 2}
+trees 12 {'checked': 390, 'equality': 0}
+trees 13 {'checked': 994, 'equality': 2}
+trees 14 {'checked': 2560, 'equality': 0}
+trees 15 {'checked': 6586, 'equality': 4}
+trees 16 {'checked': 17060, 'equality': 0}
+{'atlas': {'checked': 879, 'equality': 1}, 'trees': {'checked': 27842, 'equality': 9}, 'random-connected': {'checked': 1483, 'equality': 1}, 'spiders': {'checked': 537, 'equality': 234}}
+ALL PASS

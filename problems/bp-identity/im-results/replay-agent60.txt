@@ -1,0 +1,5 @@
+Agent60, 2026-12-04. Exact source blob 48bdcf772208dbbdd28d13f5dc22d805796e4a9b; Python standard library, local execution.
+commutator states: 26440
+QBF evaluator checks: 1440
+full clock cycles: 2048
+Exit status 0. No claim of unbounded verification from these finite checks.

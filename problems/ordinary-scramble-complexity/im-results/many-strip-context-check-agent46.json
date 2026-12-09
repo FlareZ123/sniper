@@ -1,0 +1,125 @@
+{
+  "claim": "core cut budget allows at most one transitioning strip",
+  "cases": [
+    {
+      "name": "two long ladders",
+      "k": 5,
+      "r": 2,
+      "coreOrder": 3,
+      "coreConnectivity": 1,
+      "vertices": 19,
+      "strips": 2,
+      "cutsExamined": 262143,
+      "cheapCoreSplitCuts": 18,
+      "cheapCoreSplitBonds": 18,
+      "maxTransitioningStrips": 1,
+      "witness": {
+        "mask": 25,
+        "capacity": 3
+      },
+      "sufficientCoreConnectivity": true,
+      "theoremHypothesis": true,
+      "result": "PASS"
+    },
+    {
+      "name": "three ladder strips",
+      "k": 5,
+      "r": 2,
+      "coreOrder": 3,
+      "coreConnectivity": 1,
+      "vertices": 15,
+      "strips": 3,
+      "cutsExamined": 16383,
+      "cheapCoreSplitCuts": 6,
+      "cheapCoreSplitBonds": 6,
+      "maxTransitioningStrips": 1,
+      "witness": {
+        "mask": 25,
+        "capacity": 4
+      },
+      "sufficientCoreConnectivity": true,
+      "theoremHypothesis": true,
+      "result": "PASS"
+    },
+    {
+      "name": "two width-three strips",
+      "k": 7,
+      "r": 3,
+      "coreOrder": 3,
+      "coreConnectivity": 1,
+      "vertices": 21,
+      "strips": 2,
+      "cutsExamined": 1048575,
+      "cheapCoreSplitCuts": 50,
+      "cheapCoreSplitBonds": 50,
+      "maxTransitioningStrips": 1,
+      "witness": {
+        "mask": 57,
+        "capacity": 4
+      },
+      "sufficientCoreConnectivity": true,
+      "theoremHypothesis": true,
+      "result": "PASS"
+    },
+    {
+      "name": "six-vertex doubled core",
+      "k": 6,
+      "r": 2,
+      "coreOrder": 6,
+      "coreConnectivity": 2,
+      "vertices": 18,
+      "strips": 2,
+      "cutsExamined": 131071,
+      "cheapCoreSplitCuts": 11,
+      "cheapCoreSplitBonds": 11,
+      "maxTransitioningStrips": 1,
+      "witness": {
+        "mask": 258247,
+        "capacity": 4
+      },
+      "sufficientCoreConnectivity": true,
+      "theoremHypothesis": true,
+      "result": "PASS"
+    },
+    {
+      "name": "disconnected core certified by extension cuts",
+      "k": 5,
+      "r": 2,
+      "coreOrder": 6,
+      "coreConnectivity": 0,
+      "vertices": 18,
+      "strips": 3,
+      "cutsExamined": 131071,
+      "cheapCoreSplitCuts": 0,
+      "cheapCoreSplitBonds": 0,
+      "maxTransitioningStrips": 0,
+      "witness": null,
+      "sufficientCoreConnectivity": false,
+      "theoremHypothesis": true,
+      "result": "PASS"
+    },
+    {
+      "name": "disconnected core outside hypothesis",
+      "k": 5,
+      "r": 2,
+      "coreOrder": 2,
+      "coreConnectivity": 0,
+      "vertices": 14,
+      "strips": 2,
+      "cutsExamined": 8191,
+      "cheapCoreSplitCuts": 16,
+      "cheapCoreSplitBonds": 16,
+      "maxTransitioningStrips": 2,
+      "witness": {
+        "mask": 781,
+        "capacity": 4
+      },
+      "sufficientCoreConnectivity": false,
+      "theoremHypothesis": false,
+      "result": "PASS"
+    }
+  ],
+  "totalCutsExamined": 1597434,
+  "totalCheapCoreSplitBonds": 101,
+  "result": "PASS"
+}

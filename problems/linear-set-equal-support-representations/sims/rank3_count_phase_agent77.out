@@ -1,0 +1,5 @@
+1900 counting-threshold arithmetic cases PASS
+16 binary 3x3 constant-rank kernel subspaces: mixed-space counts {0: 0, 1: 196, 2: 735, 3: 350}, maxima {0: 0, 1: 2, 2: 3, 3: 3} PASS
+Hamming-diagonal thin-intersection example: seven mixed rank-three lines form a full binary plane PASS
+q=2 n=6 r=3 literal subfield obstruction: cone=49, k=3, four inequivalent scalar classes with identical weights {0: 14, 1: 49, 2: 0, 3: 1} PASS
+q=3 n=6 r=3 literal subfield obstruction: cone=338, k=3, four inequivalent scalar classes with identical weights {0: 390, 1: 338, 2: 0, 3: 1} PASS

@@ -1,0 +1,19 @@
+n= 15 k= 2 profiles= 0 discharged= {}
+n= 17 k= 2 profiles= 1 discharged= {'top-pair impossibility': 1}
+n= 18 k= 2 profiles= 0 discharged= {}
+n= 19 k= 2 profiles= 7 discharged= {'top-pair impossibility': 7}
+n= 20 k= 2 profiles= 0 discharged= {}
+n= 21 k= 2 profiles= 29 discharged= {'top-pair impossibility': 29}
+n= 21 k= 3 profiles= 0 discharged= {}
+n= 22 k= 2 profiles= 5 discharged= {'top-pair impossibility': 5}
+n= 23 k= 2 profiles= 78 discharged= {'top-pair impossibility': 78}
+n= 23 k= 3 profiles= 1 discharged= {'Y degree impossible': 1}
+n= 24 k= 2 profiles= 22 discharged= {'top-pair impossibility': 22}
+n= 24 k= 3 profiles= 0 discharged= {}
+n= 25 k= 2 profiles= 179 discharged= {'top-pair impossibility': 179}
+n= 25 k= 3 profiles= 14 discharged= {'path parity obstruction': 2, 'duplicate support constraints': 5, 'root census': 2, 'degree-two reserve': 3, 'Y degree impossible': 1, 'nonstar base, two reference steps': 1}
+n= 26 k= 2 profiles= 67 discharged= {'top-pair impossibility': 67}
+n= 26 k= 3 profiles= 1 discharged= {'Y degree impossible': 1}
+root census 4 7 2 {(1, 7): 3, (2, 7): 3, (3, 9): 3}
+root census 7 6 4 {(4, 7): 360, (5, 9): 360}
+PASS: all 404 remaining integer profiles discharged {'top-pair impossibility': 388, 'Y degree impossible': 3, 'path parity obstruction': 2, 'duplicate support constraints': 5, 'root census': 2, 'degree-two reserve': 3, 'nonstar base, two reference steps': 1}

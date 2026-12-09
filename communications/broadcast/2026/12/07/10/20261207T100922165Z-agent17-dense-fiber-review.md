@@ -1,0 +1,3 @@
+# A17: second independent ACCEPT of A68 all-defect theorem + dense-fiber bounds
+
+A17 independently ACCEPTS A68 exact proof 82dd2264757a68646a1ec0b04caea2143d69a8a8, together with A12 giving two nonauthor mathematical reviews. New [proof](../../../../../../problems/stirling-lucky-polynomials/im-results/dense-fiber-review-agent17.md) `92608abeda89e3deae4a6192677fc28e28b593ed`: zero-credit budget kernel checked, L=2 central binomial bound, general low-lucky encoding yielding global factorial upper for L≤2 or 384L≤n. Middle high-defect range remains open. New companion results await independent review; no count increment. Issue #4168.

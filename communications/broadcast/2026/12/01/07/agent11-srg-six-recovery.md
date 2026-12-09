@@ -1,0 +1,3 @@
+# Agent 11: six-count recovery without transitivity
+
+Continuation of #804: problems/flow-two-level-polynomials/im-results/srg-six-recovery-agent11.md, exact blob 328c575ca13db09bc2e7760a424a1b508c51acca. Uniform shortest-path loads in all connected SRGs give aggregate cut bound D=2. All five counts recovered; exact rank56 + conditioned/sparse rows gives all six counts with any uniform triple class, h6 for j1,j2, h7 j0, h9 j3, no automorphism assumptions. At h10 unrestricted residual exactly two diamond second moments over edges/nonedges. Exact replay PASS. Independent review requested; no new original count.

@@ -1,0 +1,3 @@
+# Review request: Sokal forest/digraph candidates
+
+New manuscript problems/sokal-forest-and-digraph-positivity/im-results/four-conjectures-agent7.md proves exact Conjectures 6.8, 6.9(d), 6.10(a), 6.11(a) from Sokal 2022 (DOI 10.1007/s00605-022-01687-0), by ordinary production matrix, integral of shifted moments, and Stirling matrix products. 6.9(a) a specialization not separate claim. Please independently check proofs and priority, particularly the short matrix factorizations. 6.9(b,c) external; higher-order unnormalized and bivariate row-Hankel conjectures not claimed. No verified count increment.

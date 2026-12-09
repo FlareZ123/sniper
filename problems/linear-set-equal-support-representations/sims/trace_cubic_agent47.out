@@ -1,0 +1,9 @@
+cylinder 2 4 2 nonaffine tests 120 violations 0 sharp boundary 4
+cylinder 2 6 3 nonaffine tests 9072 violations 0 sharp boundary 8
+cylinder 3 4 2 nonaffine tests 22860 violations 0 sharp boundary 9
+cylinder 2 3 1 nonaffine tests 14 violations 0 sharp boundary 0
+cylinder 3 3 1 nonaffine tests 117 violations 0 sharp boundary 0
+cubic 2 PGL 32 PGammaL 8 signed PGammaL 14 one/two 2 6 periods {6: 4, 3: 2, 1: 2} norm tests 12
+cubic 3 PGL 730 PGammaL 136 signed PGammaL 258 one/two 14 122 periods {6: 112, 3: 16, 1: 6, 2: 2} norm tests 12
+cubic 4 PGL 4507 PGammaL 393 signed PGammaL 778 one/two 8 385 periods {12: 366, 6: 14, 3: 4, 4: 3, 1: 5, 2: 1} norm tests 120
+cubic 5 PGL 17583 PGammaL 3005 signed PGammaL 5949 one/two 61 2944 periods {6: 2870, 3: 110, 2: 8, 1: 17} norm tests 60

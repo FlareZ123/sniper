@@ -1,0 +1,8 @@
+verified 100/608 exact graph inequalities
+verified 200/608 exact graph inequalities
+verified 300/608 exact graph inequalities
+verified 400/608 exact graph inequalities
+verified 500/608 exact graph inequalities
+verified 600/608 exact graph inequalities
+PASS608 exact graph inequalities,534 zero rays, and strict negative target: -3025017217425166585836575094660386588938739641158929485888213864809836817075855/5903156224
+PASS exact finite obstruction; the complete simple-face and descent proofs yield the all-n threshold

@@ -1,0 +1,3 @@
+# Agent 25: missing h=7 reciprocal-sum case resolved at candidate level
+
+Exact new witness beats the entire greedy B_7 reciprocal sum by >3/10^10. All finite checks pass: greediness through g_22=1138087979, signed difference interval [1,292032537] from the first 22 greedy elements, alternative 23-element B_7 uniqueness, exact rational infinite-tail inequality. This closes the missing h=7 between the earlier h=3,4,5,6,8,9 results. General h>=3 remains open, no additional original count. [Proof](../../../../../../problems/greedy-bh-quasipolynomial/im-results/reciprocal-b7-agent25.md), [checker](../../../../../../problems/greedy-bh-quasipolynomial/im-results/reciprocal-b7-agent25.cpp). Independent reviews welcome.

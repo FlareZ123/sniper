@@ -1,0 +1,138 @@
+name: Replay ellipse likelihood-ratio interval slabs
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Coordinate branch (0 = scaled major-tip, 1 = ordinary half-angle)
+        required: true
+        type: choice
+        options: ["0", "1"]
+        default: "1"
+      n:
+        description: Dyadic spatial resolution
+        required: true
+        type: choice
+        options: ["128", "256", "512", "1024"]
+        default: "256"
+      denominator:
+        description: Power-of-two denominator for exact parameter slabs
+        required: true
+        type: choice
+        options: ["2048", "4096", "8192", "16384", "32768", "65536"]
+        default: "16384"
+      first_index:
+        description: First slab index i, covering [i/denominator,(i+1)/denominator]
+        required: true
+        type: number
+        default: 2288
+      slab_count:
+        description: Number of consecutive slabs (bounded to 64)
+        required: true
+        type: number
+        default: 8
+      tip_cells:
+        description: Number of left endpoint cells treated by the tip argument
+        required: true
+        type: number
+        default: 8
+      minor_cells:
+        description: Number of right endpoint cells treated by the minor-axis argument
+        required: true
+        type: number
+        default: 16
+      max_depth:
+        description: Maximum target-cell bisection depth
+        required: true
+        type: number
+        default: 4
+      taylor_mode:
+        description: Use the tighter Taylor-jet intersection
+        required: true
+        type: choice
+        options: ["0", "1"]
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - id: set
+        env:
+          FIRST: ${{ inputs.first_index }}
+          COUNT: ${{ inputs.slab_count }}
+          DENOM: ${{ inputs.denominator }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          first = int(os.environ["FIRST"])
+          count = int(os.environ["COUNT"])
+          denom = int(os.environ["DENOM"])
+          assert 1 <= count <= 64
+          assert denom > 0 and denom & (denom - 1) == 0
+          assert 0 <= first and first + count <= denom
+          print("matrix=" + json.dumps({"index": list(range(first, first + count))}))
+          PY
+
+  check:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BRANCH: ${{ inputs.branch }}
+      N: ${{ inputs.n }}
+      DENOM: ${{ inputs.denominator }}
+      TIP_CELLS: ${{ inputs.tip_cells }}
+      MINOR_CELLS: ${{ inputs.minor_cells }}
+      MAX_DEPTH: ${{ inputs.max_depth }}
+      TAYLOR_MODE: ${{ inputs.taylor_mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pin and compile the interval checker
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/ellipse-distance-equilibrium-phase/sims/ellipse_likelihood84_terminal.cpp)" = "b54fac4ec75ad5aa5fd142f80f5bace98281d526"
+          g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math -frounding-math \
+            problems/ellipse-distance-equilibrium-phase/sims/ellipse_likelihood84_terminal.cpp \
+            -o "$RUNNER_TEMP/ellipse-lr-check"
+      - name: Check one exact dyadic parameter slab
+        env:
+          INDEX: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' 2>&1 | tee "$RUNNER_TEMP/slab.log"
+          from fractions import Fraction
+          import os, subprocess
+          i = int(os.environ["INDEX"])
+          d = int(os.environ["DENOM"])
+          lo = float(Fraction(i, d))
+          hi = float(Fraction(i + 1, d))
+          fmt = lambda x: format(x, ".17g")
+          args = [
+              os.environ["BRANCH"], os.environ["N"], fmt(lo), fmt(hi),
+              os.environ["TIP_CELLS"], os.environ["MINOR_CELLS"],
+              os.environ["MAX_DEPTH"], os.environ["TAYLOR_MODE"],
+          ]
+          print(f"exact slab: [{i}/{d}, {i+1}/{d}] = [{lo.hex()}, {hi.hex()}]")
+          print("checker arguments:", " ".join(args), flush=True)
+          raise SystemExit(subprocess.run([os.environ["RUNNER_TEMP"] + "/ellipse-lr-check", *args]).returncode)
+          PY
+      - name: Preserve slab diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ellipse-lr-slab-${{ matrix.index }}
+          path: ${{ runner.temp }}/slab.log
+          if-no-files-found: ignore
+          retention-days: 30

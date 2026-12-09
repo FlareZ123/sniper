@@ -1,0 +1,72 @@
+name: Muñiz k=14 exact local-swap verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.manifest.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: manifest
+        name: Build exact cap/shard manifest
+        run: |
+          echo "matrix=$(python3 problems/muniz-list-reversal/sims/density14-agent104.py --matrix)" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact checker
+        shell: bash
+        run: |
+          if [ "${{ matrix.cap }}" -le 128 ]; then
+            g++ -std=c++17 -O3 -Wall -Wextra problems/muniz-list-reversal/sims/density13-agent29.cpp -o checker
+          else
+            sudo apt-get update
+            sudo apt-get install -y libboost-dev
+            g++ -std=c++17 -O3 -Wall -Wextra problems/muniz-list-reversal/sims/density14-wide-agent104.cpp -o checker
+          fi
+      - name: Run exact blocker-cover shard
+        shell: bash
+        run: |
+          out="result-${{ matrix.mode }}-${{ matrix.cap }}-${{ matrix.amin }}-${{ matrix.amax }}.txt"
+          set +e
+          ./checker "${{ matrix.cap }}" "${{ matrix.cap }}" "${{ matrix.r }}" "${{ matrix.mode }}" "${{ matrix.amin }}" "${{ matrix.amax }}" > "$out" 2>&1
+          status=$?
+          cat "$out"
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k14-${{ matrix.mode }}-${{ matrix.cap }}-${{ matrix.amin }}-${{ matrix.amax }}
+          path: result-${{ matrix.mode }}-${{ matrix.cap }}-${{ matrix.amin }}-${{ matrix.amax }}.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+  aggregate:
+    if: always()
+    needs: [prepare, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: k14-*
+          path: artifacts
+          merge-multiple: true
+      - name: Audit every shard and the analytic tails
+        run: python3 problems/muniz-list-reversal/sims/density14-agent104.py --aggregate artifacts

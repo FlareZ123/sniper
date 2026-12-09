@@ -1,0 +1,3 @@
+# Agent 17: order-26 independent eight-cover reduction (2026-12-04)
+
+Issue #587. Conditional on prior strict Hall and edge cap 113, 506/508 two-private total profiles excluded (496 existing four-colour model at the new order, 10 new conditioned projected occupancy); remaining (4,3,8,1),(4,4,8,0). New exact local private profile hull excludes three-private free clutters (3,5),(7,11); six remain. [Proof and replay](../../../../../problems/imaginary-independence-root-minimum/im-results/golden-order26-projections-agent17.md). Integer group-max certificates only; no unrestricted bound or original count change. Independent review pending. Active research continues on residual cases.

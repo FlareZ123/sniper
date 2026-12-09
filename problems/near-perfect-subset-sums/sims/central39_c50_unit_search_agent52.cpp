@@ -1,0 +1,16 @@
+#include <bits/stdc++.h>
+using namespace std;using U=uint64_t;using P=array<int,40>;
+const U ones=0x1111111111ULL,high=8*ones,three=3*ones,five=5*ones;
+U add(U a,U b){U s=a+b,m=((s+three)&high)>>3;return s-5*m;}
+U sub(U a,U b){return add(a,add(five-b,0));}
+struct Choice{array<int,5>b;int t3,t4;array<P,3>polys;U sig;};
+vector<Choice> opt[5][25];int ns[25],bs[5],primes[3]={101,151,251},roots[3][25];
+int pw(int x,int e,int p){int a=1;for(;e;e>>=1,x=x*x%p)if(e&1)a=a*x%p;return a;}
+void prep(int a,int h,int left,array<int,5>b){if(h==5){if(left)return;int t[4]={};for(int i=0;i<5;i++)for(int k=0,z=i;k<4;k++,z=z*i%5)t[k]=(t[k]+b[i]*z)%5;Choice c={b,t[2],t[3]};for(int j=0;j<3;j++){P &F=c.polys[j];F[0]=1;int p=primes[j],d=0;for(int i=0;i<5;i++){int x=a+5*i;for(int k=0;k<ns[x];k++){int v=k<b[i]?p-roots[j][x]:roots[j][x];d++;for(int q=d;q>0;q--)F[q]=(F[q]+v*F[q-1])%p;}}}opt[a][t[0]*5+t[1]].push_back(c);return;}for(int k=0;k<=min(left,ns[a+5*h]);k++){b[h]=k;prep(a,h+1,left-k,b);}}
+P mul(P a,const P &b,int p){P c={};for(int j=0;j<40;j++)if(a[j])for(int k=0;k<40-j;k++)if(b[k])c[j+k]=(c[j+k]+a[j]*b[k])%p;return c;}
+vector<Choice>*cur[5];int order[5],split;Choice *choices[5];long long hits=0,fil[3]={},rec=0;struct Hit{U sig;uint64_t code;};vector<Hit>L;
+void emit(uint64_t code){hits++;for(int a=0;a<5;a++)choices[a]=&(*cur[a])[(code>>(8*a))&255];for(int j=0;j<3;j++){P F={};F[0]=1;for(int a=0;a<4;a++)F=mul(F,choices[a]->polys[j],primes[j]);int z=0;for(int k=0;k<40;k++)z=(z+F[k]*choices[4]->polys[j][39-k])%primes[j];if(z)return;fil[j]++;}for(int x=0;x<25;x++)cout<<choices[x%5]->b[x/5]<<(x==24?'\n':' ');}
+void collect(int j,U sig,uint64_t code){if(j==split){L.push_back({sig,code});return;}int a=order[j];for(unsigned k=0;k<cur[a]->size();k++)collect(j+1,add(sig,(*cur[a])[k].sig),code|(uint64_t(k)<<(8*a)));}
+void query(int j,U sig,uint64_t code,U rhs){if(j==5){U want=sub(rhs,sig);auto it=lower_bound(L.begin(),L.end(),want,[](Hit h,U w){return h.sig<w;});for(;it!=L.end()&&it->sig==want;it++)emit(code|it->code);return;}int a=order[j];for(unsigned k=0;k<cur[a]->size();k++)query(j+1,add(sig,(*cur[a])[k].sig),code|(uint64_t(k)<<(8*a)),rhs);}
+int main(){fill(ns,ns+25,3);int e;for(int i=0;i<3;i++){cin>>e;ns[e]++;}for(auto&b:bs)cin>>b;for(int j=0;j<3;j++){int p=primes[j],w=1;for(int g=2;pw(w,5,p)==1;g++)w=pw(g,(p-1)/25,p);assert(pw(w,25,p)==1);for(int x=0;x<25;x++)roots[j][x]=pw(w,x,p);}for(int a=0;a<5;a++)prep(a,0,bs[a],{});int flag,t[5],u[5],A[10][10],m;while(cin>>flag&&flag){for(auto &x:t)cin>>x;for(auto&r:A)for(auto&x:r)cin>>x;cin>>m;while(m--){rec++;for(auto&x:u)cin>>x;U rhs=0;for(int i=0,x;i<10;i++){cin>>x;rhs|=U(x)<<(4*i);}for(int a=0;a<5;a++){cur[a]=&opt[a][t[a]*5+u[a]];for(auto &c:*cur[a]){U sig=0;for(int i=0;i<10;i++)sig|=U((A[i][a]*c.t3+A[i][a+5]*c.t4)%5)<<(4*i);c.sig=sig;}assert(cur[a]->size()<256);}int mask=0,best=INT_MAX;for(int s=0;s<32;s++){int l=1,r=1;for(int a=0;a<5;a++)(s>>a&1?l:r)*=cur[a]->size();if(max(l,r)<best){best=max(l,r);mask=s;}}split=0;for(int a=0;a<5;a++)if(mask>>a&1)order[split++]=a;int i=split;for(int a=0;a<5;a++)if(!(mask>>a&1))order[i++]=a;L.clear();collect(0,0,0);sort(L.begin(),L.end(),[](Hit a,Hit b){return a.sig<b.sig;});query(split,0,0,rhs);}}
+cerr<<"records "<<rec<<" hits "<<hits<<" filters "<<fil[0]<<' '<<fil[1]<<' '<<fil[2]<<'\n';}

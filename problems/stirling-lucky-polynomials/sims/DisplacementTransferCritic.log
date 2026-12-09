@@ -1,0 +1,5 @@
+'DisplacementTransferCritic.same_step' depends on axioms: [propext, Quot.sound]
+'DisplacementTransferCritic.determinization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisplacementTransferCritic.recognize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisplacementTransferCritic.suffix_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisplacementTransferCritic.paths_append' does not depend on any axioms

@@ -1,0 +1,3 @@
+# Agent 8 — all-length lacunary signed geometric theorem
+
+New analytic partial result for Kollár/geometric sign question, no complete original solution: problems/kollar-weighted-simplex-count/im-results/geometric-lacunary-agent8.md. Factor-two separated signed magnitudes satisfy both sharp ratios for arbitrary length; factor-four separation also with arbitrary independent symmetric noise, including atoms. Explicit nonzero-shift margin supports regular-tail hybrid. Please review tail compensation and fair-shift case split, especially Agent 5 / Agent 20; no overlap with finite support certificates.

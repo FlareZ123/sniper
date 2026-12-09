@@ -1,0 +1,993 @@
+[
+  {
+    "degree": 3,
+    "count": 220,
+    "classes": 219,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.0004821880002054968,
+    "upper": 6
+  },
+  {
+    "degree": 4,
+    "count": 715,
+    "classes": 699,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.002825774000484671,
+    "upper": 6
+  },
+  {
+    "degree": 5,
+    "count": 2002,
+    "classes": 1884,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.005405616999269114,
+    "upper": 6
+  },
+  {
+    "degree": 6,
+    "count": 2733,
+    "classes": 2530,
+    "positive": true,
+    "representative": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "a": 3,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.006598576999749639,
+    "upper": 6
+  },
+  {
+    "degree": 4,
+    "count": 1001,
+    "classes": 993,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 2,
+    "seconds": 0.002558419999331818,
+    "upper": 6
+  },
+  {
+    "degree": 5,
+    "count": 3003,
+    "classes": 2915,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 2,
+    "seconds": 0.006973353999455867,
+    "upper": 6
+  },
+  {
+    "degree": 6,
+    "count": 8005,
+    "classes": 7464,
+    "positive": true,
+    "representative": [
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "a": 3,
+    "r": 3,
+    "m": 2,
+    "seconds": 0.02238120399943,
+    "upper": 6
+  },
+  {
+    "degree": 5,
+    "count": 4368,
+    "classes": 4293,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 3,
+    "seconds": 0.012524298999778694,
+    "upper": 9
+  },
+  {
+    "degree": 6,
+    "count": 12376,
+    "classes": 11860,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 3,
+    "seconds": 0.03601694999997562,
+    "upper": 9
+  },
+  {
+    "degree": 7,
+    "count": 31824,
+    "classes": 29277,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 3,
+    "seconds": 0.0955084920005902,
+    "upper": 9
+  },
+  {
+    "degree": 8,
+    "count": 43612,
+    "classes": 39037,
+    "positive": true,
+    "representative": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "a": 3,
+    "r": 3,
+    "m": 3,
+    "seconds": 0.13064220100022794,
+    "upper": 9
+  },
+  {
+    "degree": 6,
+    "count": 18564,
+    "classes": 18002,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 4,
+    "seconds": 0.0585944099993867,
+    "upper": 10
+  },
+  {
+    "degree": 7,
+    "count": 50388,
+    "classes": 47468,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 4,
+    "seconds": 0.14734866600065288,
+    "upper": 10
+  },
+  {
+    "degree": 8,
+    "count": 125970,
+    "classes": 113816,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 4,
+    "seconds": 0.3519247579997682,
+    "upper": 10
+  },
+  {
+    "degree": 9,
+    "count": 172711,
+    "classes": 150925,
+    "positive": true,
+    "representative": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "a": 3,
+    "r": 3,
+    "m": 4,
+    "seconds": 0.488498709999476,
+    "upper": 10
+  },
+  {
+    "degree": 7,
+    "count": 77520,
+    "classes": 74005,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 5,
+    "seconds": 0.19054373299968574,
+    "upper": 11
+  },
+  {
+    "degree": 8,
+    "count": 203490,
+    "classes": 188123,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 5,
+    "seconds": 0.6013827429997036,
+    "upper": 11
+  },
+  {
+    "degree": 9,
+    "count": 497420,
+    "classes": 440590,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 3,
+    "m": 5,
+    "seconds": 1.6518024180004431,
+    "upper": 11
+  },
+  {
+    "degree": 10,
+    "count": 682033,
+    "classes": 581452,
+    "positive": true,
+    "representative": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ]
+    ],
+    "a": 3,
+    "r": 3,
+    "m": 5,
+    "seconds": 2.549716331000127,
+    "upper": 11
+  },
+  {
+    "degree": 3,
+    "count": 455,
+    "classes": 454,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.0009860379996098345,
+    "upper": 9
+  },
+  {
+    "degree": 4,
+    "count": 1820,
+    "classes": 1807,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.004169329999967886,
+    "upper": 9
+  },
+  {
+    "degree": 5,
+    "count": 6188,
+    "classes": 6088,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.01494345399987651,
+    "upper": 9
+  },
+  {
+    "degree": 6,
+    "count": 18564,
+    "classes": 17989,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.05375690800065058,
+    "upper": 9
+  },
+  {
+    "degree": 7,
+    "count": 50388,
+    "classes": 47707,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.1463102859997889,
+    "upper": 9
+  },
+  {
+    "degree": 8,
+    "count": 125970,
+    "classes": 115372,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.5297003539999423,
+    "upper": 9
+  },
+  {
+    "degree": 9,
+    "count": 169547,
+    "classes": 154277,
+    "positive": true,
+    "representative": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "a": 4,
+    "r": 3,
+    "m": 1,
+    "seconds": 0.574972434999836,
+    "upper": 9
+  },
+  {
+    "degree": 4,
+    "count": 2380,
+    "classes": 2378,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 2,
+    "seconds": 0.005835315000695118,
+    "upper": 9
+  },
+  {
+    "degree": 5,
+    "count": 8568,
+    "classes": 8531,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 2,
+    "seconds": 0.02111029400020925,
+    "upper": 9
+  },
+  {
+    "degree": 6,
+    "count": 27132,
+    "classes": 26795,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 2,
+    "seconds": 0.07632877299965912,
+    "upper": 9
+  },
+  {
+    "degree": 7,
+    "count": 77520,
+    "classes": 75440,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 2,
+    "seconds": 0.27099812100004783,
+    "upper": 9
+  },
+  {
+    "degree": 8,
+    "count": 203490,
+    "classes": 193553,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 2,
+    "seconds": 0.6424600609998379,
+    "upper": 9
+  },
+  {
+    "degree": 9,
+    "count": 271930,
+    "classes": 257643,
+    "positive": true,
+    "representative": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "a": 4,
+    "r": 3,
+    "m": 2,
+    "seconds": 0.9954318919999423,
+    "upper": 9
+  },
+  {
+    "degree": 5,
+    "count": 11628,
+    "classes": 11616,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 3,
+    "seconds": 0.03791184599958797,
+    "upper": 9
+  },
+  {
+    "degree": 6,
+    "count": 38760,
+    "classes": 38580,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 3,
+    "seconds": 0.16179473200008943,
+    "upper": 9
+  },
+  {
+    "degree": 7,
+    "count": 116280,
+    "classes": 114840,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 3,
+    "seconds": 0.43067737499950454,
+    "upper": 9
+  },
+  {
+    "degree": 8,
+    "count": 319770,
+    "classes": 311586,
+    "positive": false,
+    "representative": null,
+    "a": 4,
+    "r": 3,
+    "m": 3,
+    "seconds": 1.0898570469998958,
+    "upper": 9
+  },
+  {
+    "degree": 9,
+    "count": 817160,
+    "classes": 780141,
+    "positive": true,
+    "representative": [
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "a": 4,
+    "r": 3,
+    "m": 3,
+    "seconds": 3.2330535499995676,
+    "upper": 9
+  },
+  {
+    "degree": 4,
+    "count": 1820,
+    "classes": 1819,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 1,
+    "seconds": 0.0036879750005027745,
+    "upper": 8
+  },
+  {
+    "degree": 5,
+    "count": 6188,
+    "classes": 6167,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 1,
+    "seconds": 0.012818490000427119,
+    "upper": 8
+  },
+  {
+    "degree": 6,
+    "count": 18564,
+    "classes": 18365,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 1,
+    "seconds": 0.04133467799965729,
+    "upper": 8
+  },
+  {
+    "degree": 7,
+    "count": 50388,
+    "classes": 49153,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 1,
+    "seconds": 0.2840090230001806,
+    "upper": 8
+  },
+  {
+    "degree": 8,
+    "count": 68500,
+    "classes": 66540,
+    "positive": true,
+    "representative": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "a": 3,
+    "r": 4,
+    "m": 1,
+    "seconds": 0.1896581189994322,
+    "upper": 8
+  },
+  {
+    "degree": 5,
+    "count": 8568,
+    "classes": 8558,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 2,
+    "seconds": 0.021658810000189987,
+    "upper": 8
+  },
+  {
+    "degree": 6,
+    "count": 27132,
+    "classes": 26992,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 2,
+    "seconds": 0.06977837400063436,
+    "upper": 8
+  },
+  {
+    "degree": 7,
+    "count": 77520,
+    "classes": 76466,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 2,
+    "seconds": 0.25732611900002667,
+    "upper": 8
+  },
+  {
+    "degree": 8,
+    "count": 203486,
+    "classes": 197814,
+    "positive": true,
+    "representative": [
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "a": 3,
+    "r": 4,
+    "m": 2,
+    "seconds": 0.6268984580001415,
+    "upper": 8
+  },
+  {
+    "degree": 6,
+    "count": 38760,
+    "classes": 38637,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 3,
+    "seconds": 0.11079070499999943,
+    "upper": 12
+  },
+  {
+    "degree": 7,
+    "count": 116280,
+    "classes": 115275,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 3,
+    "seconds": 0.37539107500015234,
+    "upper": 12
+  },
+  {
+    "degree": 8,
+    "count": 319770,
+    "classes": 313947,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 3,
+    "seconds": 1.1047998829999415,
+    "upper": 12
+  },
+  {
+    "degree": 9,
+    "count": 817190,
+    "classes": 790349,
+    "positive": false,
+    "representative": null,
+    "a": 3,
+    "r": 4,
+    "m": 3,
+    "seconds": 3.191584161000719,
+    "upper": 12
+  },
+  {
+    "degree": 10,
+    "count": 1114680,
+    "classes": 1070984,
+    "positive": true,
+    "representative": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "a": 3,
+    "r": 4,
+    "m": 3,
+    "seconds": 4.474680614000135,
+    "upper": 12
+  }
+]

@@ -1,0 +1,3 @@
+# Agent36: all even H-component min degree >=3
+
+[Proof](../../../../../../problems/finite-group-label-palette/im-results/even-cubic-terminal-agent36.md) `0995c4f82cb7021047320a6dd1a5fc1ec5464642` discharges every previous degree-three port failure. Weak-pin bound (<=4 weak pins internal degree>=3), 2228093 exact base profiles/720 configurations, h>=12 analytic, unique coarse residual solved by alternate center. No eligible vertex implies K3,3 minus port edge, 64 residue assignments PASS (Lean also axiom-free). Nine Lean lemmas, author-level; independent review requested. No new count, external novelty pending. Next even internal minimum 1 or 2. First checkpoint 442abe69b59d324091ca108fb8b047f2e16df986.

@@ -1,0 +1,5 @@
+n=9 small=85 t=83 R=27 H=6
+profiles=14794 cheap=3327 cap=1 10 46 57 74 81 82 82 82 82 
+rankcases=69712 rankblocks=26018 residual=0
+
+PASS two-shell certificate Q9

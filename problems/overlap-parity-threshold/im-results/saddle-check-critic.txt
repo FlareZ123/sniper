@@ -1,0 +1,43 @@
+exact complement identities: 456
+n = 400
+  c = 36 K error 0.00273274 S error 0.0166403
+  c = 40 K error 0.00280715 S error 0.0195152
+  c = 57 K error 0.0591822 S error 0.278968
+  c = 80 K error 0.00354142 S error 0.00857044
+  c = 133 K error 0.000376886 S error 0.0301174
+  c = 200 K error 0.00124921 S error 0.0332674
+n = 1600
+  c = 84 K error 0.00100784 S error 0.00320703
+  c = 160 K error 0.000706951 S error 0.00493586
+  c = 228 K error 0.0215408 S error 0.0987938
+  c = 320 K error 0.00118224 S error 0.00518189
+  c = 533 K error 2.10354e-7 S error 0.0074212
+  c = 800 K error 0.000312451 S error 0.008407
+n = 6400
+  c = 192 K error 0.000435064 S error 0.000887295
+  c = 640 K error 0.000177075 S error 0.00123765
+  c = 914 K error 0.00719543 S error 0.0321957
+  c = 1280 K error 0.000283268 S error 0.00135732
+  c = 2133 K error 8.11695e-5 S error 0.000771607
+  c = 3200 K error 7.81219e-5 S error 0.00210746
+central k = 400 S normalized -2.98324655 target -3
+central k = 401 S normalized 3.977640372 target 4
+central k = 402 S normalized 2.983329304 target 3
+central k = 403 S normalized -3.977750924 target -4
+central k = 1600 S normalized -2.99578889 target -3
+central k = 1601 S normalized 3.994383822 target 4
+central k = 1602 S normalized 2.995794137 target 3
+central k = 1603 S normalized -3.994390822 target -4
+Airy n = 400 t = -1.0286 K error 0.000533904 S error 0.00111236
+Airy n = 400 t = 0.057187 K error 0.0409 S error 0.048691
+Airy n = 400 t = 1.0072 K error 0.0638549 S error 0.14764
+Airy n = 400 t = 1.9573 K error 0.0080678 S error 0.639617
+Airy n = 1600 t = -0.96738 K error 0.000551739 S error 0.000859077
+Airy n = 1600 t = -0.026896 K error 0.0277617 S error 0.0279926
+Airy n = 1600 t = 0.99909 K error 0.0420035 S error 0.0719054
+Airy n = 1600 t = 2.0251 K error 0.013226 S error 0.155564
+Airy n = 6400 t = -0.98341 K error 0.000322009 S error 0.000434431
+Airy n = 6400 t = -0.013912 K error 0.017539 S error 0.0169969
+Airy n = 6400 t = 1.0094 K error 0.0302395 S error 0.0430892
+Airy n = 6400 t = 1.9789 K error 0.0272687 S error 0.110517
+PASS: exact identities and numerical saddle diagnostics (not proof)

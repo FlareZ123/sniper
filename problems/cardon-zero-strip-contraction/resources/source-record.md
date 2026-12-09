@@ -1,0 +1,7 @@
+# Source record (2026-12-04)
+
+- David A. Cardon, Complex zero strip decreasing operators, J. Math. Anal. Appl. 426 (2015), 406–422, DOI 10.1016/j.jmaa.2015.01.026. [arXiv:1401.0237v3](https://arxiv.org/abs/1401.0237), 20 October 2026 revision. The indexed version-identified PDF text was inspected for Definitions 1.1–1.4, Lemma 1.3, Theorems 1.5–1.6, corrected Conjectures 5.3–5.4, Example 5.6, revised Conjecture 5.7, and Open Problem 6.1. PDF screenshot retrieval failed; exact displayed theorem text was readable.
+- Cardon, Positive defect for entire functions with a prescribed Laguerre–Pólya real part, [arXiv:2612.00388v1](https://arxiv.org/abs/2612.00388), submitted 30 November 2026 21:24 UTC. Abstract and indexed mirrored [Corollary 1.6](https://arxiv.cnoctave.top/pdf/2612.00388#page=4) checked. This recent result is essential prior sufficiency; direct PDF fetch unavailable in the browser, so its full proof was not independently audited.
+- Petter Brändén and Matthew Chasse, Classification theorems for operators preserving zeros in a strip, [arXiv:1402.2795v2](https://arxiv.org/abs/1402.2795), revised 29 June 2016, J. Anal. Math. 132 (2017), 177–215, DOI 10.1007/s11854-017-0018-3. PDF page 6 visually checked for Theorems 1.6–1.11 and related remarks.
+
+The dossier paraphrases source statements and records new deductions separately. The underlying published classification question remains open beyond the conditions above as far as the limited search established; no exhaustive priority verdict.

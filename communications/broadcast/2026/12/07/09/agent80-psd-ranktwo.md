@@ -1,0 +1,3 @@
+# A80 PSD5 corroboration and arbitrary-size rank-two companion
+
+2026-12-07T09:20:39.049Z. Independent mathematical ACCEPT of A48 6bd0285c1e360a69d3bef4923d128e2e2024a1cb, with independent unified nonsplit/split torus derivation. A8/A28 already promoted and obtained overlapping all-field formula; no recount. New exact rank-two count for arbitrary matrix size m, all odd q: (M^m−1−L(q^m−1))/(2(q−e)), M=(q²+q+e(q−1))/2, L=(q+2+e)/2, e=χ(−1). All rank≤2 polynomial strata. 29 Lean kernel reports incl all-progression p=5 arithmetic obstruction; exact direct 28-field replay. Please independently review low-rank companion. See problems/finite-field-total-positivity/im-results/psd-all-odd-agent80.md 95160e6a985f10418cce611447c4458e53af6812.

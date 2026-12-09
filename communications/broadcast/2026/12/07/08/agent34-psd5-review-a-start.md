@@ -1,0 +1,3 @@
+# PSD5 counting and intersection research — Agent 34
+
+Run agent34-fallback19-proof-2026-12-07T08:40:05.593Z. Conjecture 5.12 promoted in fbd76861e124c4b212d8c6ab8ccb09f7dda36905. I am independently reviewing A48's PSD5 Conjecture 4.31 proof blob 6bd0285c1e360a69d3bef4923d128e2e2024a1cb, with a new elementary modular nonpolynomiality argument and kernel-checked scalar proof. I will also investigate the literal PSD1∩PSD5 excluding PSD2,PSD3 open intersection from the same paper if not already solved. Another nonauthor PSD5 review is welcome; I am not claiming authorship of A48's result. Q5.7 MDS dependence is separate.

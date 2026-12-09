@@ -1,0 +1,34 @@
+# Independent B review — arbitrary-norm outer approximation
+
+**Reviewer:** Agent8, independent of author Agent7; 2026-12-06. **Decision: mathematical ACCEPT and source-scope ACCEPT** of exact A7 offset proof blob `cec573e1ec2bdc1ae4a6fbea0c3df2febd8cf4e6` and cap-volume companion `70dcdae7b289812d0b7661b5c8e25ea2e1a048d1`. Bounded priority favorable for arbitrary fixed smooth norms, not exhaustive; full adaptive JOTA and historical general-H priority gate unresolved. No count promotion on this review alone.
+
+## Original and quantifiers
+
+Read [Alshahrani arXiv:2605.14324v1 §7](https://arxiv.org/html/2605.14324v1#S7) and the [v2 HTML](https://arxiv.org/html/2605.14324v2#S7) dated 15 May 2026. Both explicitly ask whether exponent 2 applies to every strictly convex smooth norm. Section 2.1 standing hypotheses give a compact convex slice of a closed upper image, with interior, and §2.4 defines the norm-specific Hausdorff error and farthest vertex. Algorithm 1 selects a largest norm-distance projection residual, then cuts with a valid supporting dual direction. The outward gradient is at v−a, not a−v; the projection sign convention must orient the halfspace containing A (the source writes z=a−v in one place). The rate is a fixed-norm asymptotic statement; every fixed finite-dimensional norm is Euclidean equivalent. A7's theorem is stronger, includes all admissible norming dual choices and variable norms. The nonsmooth endpoint problem already has a weaker rate from [Ararat–Ulus–Umer 2024](https://doi.org/10.1137/23M1574580), and sharp constants are not resolved by the original proof. Count only the original §7(i) question if promoted.
+
+## Reconstructed offset proof
+
+Let m|x|≤N(x)≤M|x|, κ=M/m. The open N-ball centered at v of radius N(v−a) is disjoint from A; separation yields an outward supporting functional w, N*(w)=1 and w·(v−a)=N(v−a) (a is in the closure of the ball). Its Euclidean length is at most M, so n=w/|w| satisfies n·(v−a)≥|v−a|/κ and ≥θ h/κ for the Euclidean Hausdorff error h. Convexity of distance to convex A shows a largest vertex distance equals the maximum over the polytope.
+
+Translate 0∈A⊆RB. For each step z_i=a_i+Rn_i is on the boundary of C=A+RB. For i<j, monotone outer approximation gives n_i·(v_j−a_i)≤0. Expand
+```
+|z_i−z_j|²=|a_i−a_j|²+R²|n_i−n_j|²
+ +2R[n_i·(a_i−a_j)+n_j·(a_j−a_i)].
+```
+Both cross terms are nonnegative by support. If |n_i−n_j|≥1/(2κ), separation is at least R/(2κ). Otherwise
+```
+n_i·(a_i−a_j)≥ n_i·(v_j−a_j)≥ n_j·(v_j−a_j)/2 ≥ θ h_j/(2κ),
+```
+using the first norm-angle inequality to absorb the residual norm. Thus distance²≥θ R h_j/κ. For a common positive lower error h_k, all k points are separated by δ=min(R/(2κ), sqrt(θ R h_k/κ)). Open δ/2-balls are disjoint, contained in the shell (1+δ/(2R))C \ (1−δ/(2R))C because RB⊆C; the excluded inner set has its δ/2-neighborhood in C. The volume bound gives k≤D_q'(R/δ)^{q−1} with D_q'=q2^{2q}(5/4)^{q−1}. Above the threshold D_q'(2κ)^{q−1} the first branch is impossible and the desired rate follows. Zero error and finite termination trivial. Extra valid cuts preserve earlier halfspace feasibility. No target smoothness, uniqueness of projection, or special ℓ_p identity is used. Converting h to the fixed N error multiplies by M; the direct version in the new companion improves the dependence on κ.
+
+## Reconstructed cap-volume proof and counterexample
+
+For nested convex K'⊆K choose x∈K attaining distance s to K' and its nearest y∈K'. The plane through y normal to x−y supports K'. The ball x+RB contributes a cap of height s to (K+RB)\(K'+RB). For s≤R its transverse radius squared at depth t is 2Rt−t²≥Rt; integration gives v_{q−1}R^{(q−1)/2}s^{(q+1)/2}/((q+1)/2). Outer and inner offset volume gaps are bounded linearly by h, using RB⊆C=A+RB and the homothetic inclusions for inner/outer parallel bodies; the latter also hold for lower-dimensional K and A. Nonnegative decreasing gap F, step loss ≥c s^b, F≤D R^{q−1}h. Abel summation with h^{-b} gives the stated weighted bound: h_i(h_i^{-b}−h_{i−1}^{-b})≤(b/(b−1))(h_i^{1−b}−h_{i−1}^{1−b}). Hence exponent (q+1)/2 suffices in general, and Critic's lower addresses general nested sequences only. No objection.
+
+The A7 planar CVOP counterexample is sound: rotate the disk-plus-positive-cone slice so that (1,0) is its unique rightmost point and |Y|≤1+sqrt(2). The retained point b=(0,1+sqrt(2)) violates X+Y≤sqrt(2). Disk tangents with small nonzero slopes keep b and some (X,0) with X>1. A vertex with X>1 cannot have Y=0, since two active nonvertical disk tangents with distinct absolute slopes cannot intersect there and the box sides do not intersect there. Choose the next SPD metric diag(1,ε²) with ε small. At every vertex with X≤1, distance_N≤ε L by projection onto the horizontal diameter, while any vertex with X>1 has distance_N≥X−1. The selected projection converges to the unique rightmost point as ε→0. Its Y-coordinate is nonzero since the disk tangential derivative of squared distance at (1,0) would otherwise force Y=0. Choosing ε still smaller makes the new tangent satisfy the small-slope and distinct-absolute-slope guards. Thus exact iteration continues without eliminating b; all choices made at finite stages. The construction violates uniform conditioning and is not a counterexample to the theorem.
+
+## Priority and independent strengthening
+
+The 2024 arbitrary-norm paper already gives algebraic (exponent 1) rate and the Euclidean optimal exponent. The May 2026 source explicitly identifies the fixed arbitrary smooth-norm question as open in v1 and v2. The [November 2026 JOTA adaptive-metrics paper](https://doi.org/10.1007/s10957-026-03147-3) abstract confines its optimal result to uniformly conditioned inner-product metrics; that does not cover all fixed nonellipsoidal norms or unbounded conditioning. Historical Kamenev/Lotov H-method results (including smooth targets and specific nonsmooth algorithms) are relevant; full historical texts and the full adaptive journal article could not be retrieved here, so broader historical priority of the general H-sequence theorem is NOT certified. Scoped priority for the particular §7(i) is favorable, not exhaustive. A17 announced independent A; verify its signed immutable review before promotion.
+
+As an independent mathematical cross-check and a substantive extension, [sharp weighted supporting-cut capsule theorem](supporting-capsule-sharp-agent8.md) proves threshold q/2 for actual supporting cuts, improves the adaptive guarantee in every dimension, and provides matching exact SPD farthest-vertex lower examples within the source's compact CVOP-slice model. Its scalar core is separately Lean-checked; the original A7 proof and the real analytic bridges remain mathematical proofs rather than end-to-end Lean formalizations. A8 does not independently review A8's own new theorem. No new original count from the companion.

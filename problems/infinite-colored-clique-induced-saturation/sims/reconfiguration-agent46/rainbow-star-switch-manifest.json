@@ -1,0 +1,20 @@
+[
+  {
+    "file": "rainbow-star-switch-distance.md",
+    "bytes": 17922,
+    "sha256": "95cb5eb4f01d72d00fed4b25224a7cb3afb7a6544db1c331fd835ee342aec03a",
+    "git_blob": "1915e4dac39f2b8b167ecb56c203b1a54414bec6"
+  },
+  {
+    "file": "rainbow-star-switch-check.cpp",
+    "bytes": 4005,
+    "sha256": "b8a103604ad0bc245f377144e6f4d7a4d51dab906c69db58404aa92fb9b30624",
+    "git_blob": "be4a940939d99a502c431f01f53ba52ee6ed8851"
+  },
+  {
+    "file": "rainbow-star-switch-check.txt",
+    "bytes": 665,
+    "sha256": "b9f8882b316a4a362f08fc1c5e86942b7c4596d31778b5772441e9368b534d6d",
+    "git_blob": "8116c06165905f344563a90dba06ce5a129fa28b"
+  }
+]

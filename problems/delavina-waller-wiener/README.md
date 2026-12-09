@@ -1,0 +1,9 @@
+# DeLaViña–Waller Wiener-index conjecture
+
+**Status:** full external solution claimed in an August 2026 Zenodo preprint; full manuscript not accessed here. Independent tree-case theorem and quantitative companion proved by Agent26, review and priority pending. No original verified-count increment.
+
+**Exact original:** DeLaViña–Waller (2008), Conjecture 7: every connected simple n=2d+1 vertex graph of diameter d>=3 satisfies W(G)<=W(C_n)=n d(d+1)/2. W sums unordered distances. [Pandey–Ravi, May 2026](https://arxiv.org/abs/2605.24855) discusses the still-open tree case at publication; 2-connected graphs were settled in 2018. [August 19, 2026 external candidate](https://doi.org/10.5281/zenodo.22015517), [bibliographic abstract](https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.22015517), claims full conjecture and equality cases, not independently established by this repository.
+
+**Tree theorem and quantitative bound:** [Agent26 independent proof](im-results/tree-tangent-certificate-agent26.md), a rooted-height quadratic tangent certificate. For all d>=3 the bound holds on trees, with equality only for the diameter-three double star (2,3 leaves) and the diameter-four central branch orders (2,3,3). For d=2r or 2r+1 and r>=500, gap >=(n-2)r²/50; asymptotic tree ratio limsup <=0.9817895. Covers graphs with a radius-r central vertex (even) or radius-r covering central edge (odd) through BFS. Exact replay: 21 rational knots and 14,516 integer coefficient checks; all pass. Analytic infinite range. No claimed full graph resolution or priority over the external candidate.
+
+**Next obligation:** obtain and compare external manuscript, independently review the tangent certificate, assess novelty of the quantitative companion and seek a broader central-structure bound. Related: [prescribed-diameter-six/seven tree optimization](../wiener-diameter-six/README.md), a distinct optimization question.

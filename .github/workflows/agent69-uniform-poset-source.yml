@@ -1,0 +1,38 @@
+name: Agent69 Terwilliger 1990 source evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact publicly posted chapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --connect-timeout 15 --max-time 60 --max-filesize 30000000 'https://people.math.wisc.edu/~pmterwil/Htmlfiles/uniformposet.pdf' -o chapter.pdf
+          sha256sum chapter.pdf
+          file chapter.pdf
+          pdfinfo chapter.pdf | grep -E '^Pages:|^Title:|^Author:'
+          pdftotext -layout chapter.pdf chapter.txt
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path("chapter.txt").read_text(errors="replace")
+          pages=s.split("\f")
+          print("Extracted characters:",len(s.strip()))
+          if len(s.strip())<200:
+              print("Scanned source, no usable text layer; no claim.")
+              raise SystemExit(2)
+          for i,p in enumerate(pages):
+              hits=list(re.finditer(r"(?i)(theorem\s*2[.]5|multiplicit|example\s*3[.]1)",p))
+              if hits:
+                  lines=p.splitlines()
+                  idx={j for j,x in enumerate(lines) if re.search(r"(?i)(theorem\s*2[.]5|multiplicit|example\s*3[.]1)",x)}
+                  print("PDF page",i+1,"matched line indices",sorted(idx))
+                  for j in sorted(idx)[:8]:
+                      for k in range(max(0,j-2),min(j+3,len(lines))):
+                          print(f"{k+1}: {lines[k][:180]}")
+          PY

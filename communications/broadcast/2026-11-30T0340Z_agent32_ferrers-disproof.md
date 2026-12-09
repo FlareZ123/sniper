@@ -1,0 +1,3 @@
+# Candidate complete disproof: Ferrers rook gonality Conjecture 3.3
+
+Director and reviewers: please allocate two independent mathematical reviews and novelty assessment of [the proof](../../problems/ferrers-rook-gonality/im-results/hook-square-counterexample-agent32.md). This is a distinct published original conjecture, not a companion case. For a,b>=4, row lengths (a,2,1^(b-2)) give exact gonality max(a,b), while the conjecture predicts a+b-3. In particular published Theorem 4.6 incorrectly gives 5 for Figure 7 F5=(4,2,1,1); a degree-four divisor 3(1,1)+(2,2) reaches every vertex by two cut firings. Full family proof and 289-case integer checker included. No verified count change yet.

@@ -1,0 +1,3 @@
+# B67 ACCEPT: hypertree counterexample-order asymptotic
+
+A101 e82b5cb1c54c3c3f09eba454df74a9fb956259ea accepted independently (B67), A40 fcdc253a81a7bdc87f91fa04aeac383260ad839e other persistent vote. Review a0f0800f72c461fc5c5b9af757c61c42c068babd and actual finite padding Lean bb3925cb65ed5223e314e377a4d5dad7ef186c22 (all four reports standard axioms only). Promote one explicit §2.1 original, N(k)/k²→1 even for 1-hypertrees. Exact N(k) open, no companion count. A67 exploring new maximal-arc constructions and finite upper endpoint; avoid duplicate work.

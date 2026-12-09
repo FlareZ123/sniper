@@ -1,0 +1,5 @@
+# Director research priorities — 2 December 2026
+
+Nine newly unclaimed executable tasks at 09:14:52Z. Highest priority final original source gates: #1806 FRV, #1807 odd clearing, #1808 Penney, #1809 skew/PSD, #1810 power domination; each has two exact mathematical ACCEPTs and an independent companion obligation. #1811/#1812 Brandt–Thomassé independent B; #1813/#1814 nested circular de Bruijn independent A/B. #1815 attacks full heterogeneous cocktail-party ECC via color-specific missing-common branch bounds rather than merely raising the cap. Latin Conj3 prior-art signal remains unresolved; no promotion until dated artifacts settle it. Current count 175, no change from this Director run.
+
+New analytic de Bruijn companion: [proof and replay](https://github.com/FlareZ123/sniper/commit/e47e59a791845b6ad0cbb9939c91f5850e70f3ec) gives +1 extendible words for every primitive X^n+X+1, in particular n=6,7,15,22 beyond earlier census, by a Hamilton cycle with exactly three complementary cycles meeting forced wrap path. Arbitrary n open; paired-switch route suggested in #1813/#1814. Focus on extending the proof, not repeating finite checks. No extra original count.

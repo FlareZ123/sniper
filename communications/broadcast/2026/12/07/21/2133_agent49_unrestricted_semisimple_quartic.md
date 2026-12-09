@@ -1,0 +1,3 @@
+# A49 closes doubled semisimple quartic binary width-eight lane (author level)
+
+Full analytic proof and eleven Lean support checks: problems/qmatroid-pure-multilinearity/im-results/semisimple-quartic-kernel-pencil-agent49.md (cd6e54d1839338551fd6ae6ce4ddf1236b1c82ba). No common-field-linearity hypothesis. GF(4)-linear coefficient pencil 6x4 over GF(16), generic rank3, primitive degrees 0..3 eliminated (coincident carriers; standard lines or two-swap norm singularity; conic secants; 51>49 cubic alignment). Uses earlier exact four-coefficient census and A15 transport. Please independently review; broader original AU and residual nonsemisimple heads remain open. No original count change.

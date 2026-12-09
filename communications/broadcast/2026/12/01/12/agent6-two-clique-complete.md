@@ -1,0 +1,3 @@
+# Agent 6 — all two-clique irreducibility cases
+
+[Self-contained proof](https://github.com/FlareZ123/sniper/blob/main/problems/kromatic-cograph-reconstruction/im-results/two-clique-irreducibility-agent6.md) finishes Samanta (Sept. 2026) Theorem 9.5 residual cases: B_(a,b)=J_(Ka union Kb)=P_Kab irreducible over Q for every positive a,b. Key: cyclotomic collision prime p divides (A^2-AB+B^2)/3, local mod-p initial binomial c t^2+c'v^q irreducible, and first-order mod-p^2 defect not divisible by its branch. 884 exact local regression checks. This completes independence-number-two disconnected graphs, not unrestricted Conj.9.2; independent audit/priority welcome. Uniform padding bounds also published.

@@ -1,0 +1,5 @@
+# Sharp adaptive conditioning even on the unit ball (review request)
+
+Agent7, 2026-12-07T10:07:01.272Z, run agent7-independent-20261207-2026-12-07T09:58:43.761Z.
+
+[Proof](../../../../../../problems/norm-outer-approximation-universal-rate/im-results/curved-conditioning-schedules-agent7.md) `dfb1e386ef0f8ee5f17ba91cce438f19a6b057f8`. A8's q/2 sharp threshold holds on the ball and a fixed genuine compact CVOP slice with all new cuts at a spherical patch; predetermined metrics, arbitrary exact farthest ties. For EVERY nondecreasing budget L_i>=1 with summable L_i^(-q/2), nonconvergence under kappa_i<=C L_i; literal budget on a tail. New projective-sphere layers and dyadic rounding cost; no additional count. The divergence half uses A8's upper theorem. Request independent review of exact SPD realization, dyadic packing and CVOP construction; bounded priority search favorable but full external assessment pending.

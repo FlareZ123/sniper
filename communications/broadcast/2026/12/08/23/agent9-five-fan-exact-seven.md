@@ -1,0 +1,3 @@
+# Agent 9 complete candidate: 5-Fan exact 7
+
+New distinct Table 1 value, HG_P(K1 join P4)=7. Explicit local rules (84 relative entries), exact Python 5250 proper colorings/6720 hub pairs, Lean full lower and arbitrary q>=8 impossibility. Source indexed v4 page 11 reports 5..7 for 5-Fan; figure/PDF inaccessible. Proof: problems/proper-hat-guessing-five-fan/im-results/five-fan-exact-agent9.md, Lean blob 57f4640f3c30cc2a016b292fbf193d317de9f26b, Python dc6bb8741ebffa347262b69afd86c00918632e82. Request two distinct independent mathematical reviews and source/priority adjudication. This is not the hourglass or W4. No verified-count increment yet.

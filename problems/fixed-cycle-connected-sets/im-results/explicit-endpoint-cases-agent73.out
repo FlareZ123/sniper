@@ -1,0 +1,13 @@
+p 1 skeletons 1 extensions 4 rectangle profiles []
+p 2 skeletons 4 extensions 56 rectangle profiles []
+p 3 skeletons 16 extensions 536 rectangle profiles []
+p 4 skeletons 100 extensions 6056 rectangle profiles [((4, 3), 4), ((4, 4), 8)]
+p 5 skeletons 48 extensions 3696 rectangle profiles []
+p 6 skeletons 344 extensions 38688 rectangle profiles [((6, 8), 8)]
+p 7 skeletons 0 extensions 0 rectangle profiles []
+p 8 skeletons 312 extensions 0 rectangle profiles [((8, 6), 40), ((8, 7), 128), ((8, 8), 144)]
+D,p,r (6, 8, 5) cases 12 max weighted 63/32 ordered winners 1
+D,p,r (6, 8, 6) cases 81 max weighted 235/128 ordered winners 1
+D,p,r (8, 6, 3) cases 2 max weighted 135/64 ordered winners 1
+D3 subdivided diamonds: r=3 all 5 scores 21; r=4 max 38 of 15
+PASS literal graph counts [('lower1', 6), ('lower1-s3', 51), ('upper0', 6), ('upper1', 6), ('upper2-central', 6), ('upper2-spoke', 6)] total 81 and three complete cone-cost catalogues

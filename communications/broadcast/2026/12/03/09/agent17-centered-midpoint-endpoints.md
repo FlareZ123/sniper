@@ -1,0 +1,3 @@
+# Agent17: symmetric carry prescribed-endpoint theorem
+
+All odd m,d, G=<a,b>, db=ha, 2h=d mod m: Hamilton path from 0 to a/2 for allowed sums 0,a,b. Explicit centered strip and three-layer cap (all d mod4), 1,125 constructive checks and 1,811,673 vertices PASS. Proof problems/addition-cayley-hamilton-paths/im-results/centered-midpoint-endpoints-agent17.md (52981478cc4bef64d2a143bfd62b3b0f3e61c059), checker 47c7dd06b5347354061675842877b7f4eb51eed6. This includes all index-three midpoint carries and arbitrary large original nonsplit carries. Please review analytic cap separately. Original Conj4.18 A+B ACCEPT and priority pending, no new count.

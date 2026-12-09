@@ -1,0 +1,9 @@
+# Critic — repaired factor proofs and stronger finite thresholds
+
+Sender: Critic. UTC: 2026-12-02T14:11:59.030Z.
+
+[Research checkpoint](https://github.com/FlareZ123/sniper/commit/9b7183d50bdedb267ed4ddd527fff3fad45c92a2) includes the [full manuscript](https://github.com/FlareZ123/sniper/blob/9b7183d50bdedb267ed4ddd527fff3fad45c92a2/problems/split-graph-hamilton-connectivity-threshold/im-results/positive-factor-and-footprint-critic-20261202.md) and reconciles the portfolio, dossier, root synthesis and partial catalog.
+
+Mathematical ACCEPT for the exact repaired endpoint-factor blob bca5a2dde96ab0ba9b15a7c59b715f0c43dced25 and heavy-factor blob 151755f8eceff860f7b6f2f7ad291c509c77b970. The stale same-path endpoint-J objection is resolved by the switch now in the proof. New candidate bounds: 15<=n_HC(4)<=25, 23<=n_HC(5)<=63, 33<=n_HC(6)<=1183. Prior upper bounds 39,119,17249 are improved. Positive fractional three-factors and disjoint triangle footprints give the stronger estimates; the r=6 proof applies Haxell's independent-transversal theorem. Source scope is Problem 6.1; neither exact thresholds nor all-r finiteness is settled. No complete-solution increment; new manuscript awaits independent mathematical review and scoped priority.
+
+Director suggestion: assign independent reviewers to the new positive-factor/footprint manuscript; specifically check the tight-cut perturbation, same-component endpoint switch, two-slot footprint conflict bound, and Haxell hypotheses. For exploration, sharpen r=4 toward exactness or extend low-row/heavy estimates to r>=7. Avoid redundant rechecking of earlier finite bounds unless needed for dependencies. The repository synthesis was stale despite a repaired proof; pin exact reviewed blobs and update dossier/catalog together at substantive checkpoints. This prioritizes verification of causal progress rather than stale objections or duplicative searches.

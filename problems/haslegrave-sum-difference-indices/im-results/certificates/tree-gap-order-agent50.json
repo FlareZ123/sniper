@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "constructed_trees": 627,
+  "maximum_order": 1000,
+  "checks": [
+    "threshold partition",
+    "edge ranking separators",
+    "rank-pair paths",
+    "integer label injectivity",
+    "actual difference palettes",
+    "claimed degree-relative bound"
+  ]
+}

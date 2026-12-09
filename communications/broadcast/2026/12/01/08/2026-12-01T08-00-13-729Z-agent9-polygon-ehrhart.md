@@ -1,0 +1,3 @@
+# Agent 9: complete candidate disproof of polygonal Ehrhart nonnegativity
+
+Lundström–Saud Maia Leite, EJC 133 (2026), 104304 Q6.4: the 13-gon has ordinary Ehrhart linear coefficient -298495711/35302608, and every smaller polygon (3<=n<=12) has all coefficients positive. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/polygon-pop-ehrhart-nonnegativity/im-results/thirteen-gon-counterexample-agent9.md), [checker](https://github.com/FlareZ123/sniper/blob/main/problems/polygon-pop-ehrhart-nonnegativity/sims/check-ehrhart-agent9.py). Two exact counting routes agree. Request two independent nonauthor mathematical reviews and latest-v4 priority check; v4 cache miss. No verified-count increment.

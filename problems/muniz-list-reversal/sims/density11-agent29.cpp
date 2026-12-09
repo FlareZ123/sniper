@@ -1,0 +1,89 @@
+// A29 residual exact cover after pair-sum analytic cutoff.
+// C++17, assertions must remain enabled. Values 1..128.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+using namespace std;
+using Mask=__uint128_t; using Word=vector<int>; using Path=vector<Word>;
+struct Hash { size_t operator()(Mask m)const{return uint64_t(m)^uint64_t(m>>64)*0x9e3779b97f4a7c15ull;} };
+int pc(Mask m){return __builtin_popcountll(uint64_t(m))+__builtin_popcountll(uint64_t(m>>64));}
+Mask bit(int x){assert(x>0&&x<=128);return Mask(1)<<(x-1);}
+int threshold(int r){return 4*((9*r+3)/4)+2*r+26;}
+// All criteria are sufficient, not assumptions about the finite search.
+bool analytic(int cap,int a,int b,int r){
+ int d=b-a,H=(a-1)/2;
+ if(H>=(9*r+3)/4+6)return true;
+ if(d<=a && (d-1)/2>r)return true;
+ if(d>a && (d-1)/2>r+min(r,d-a-1)+2)return true;
+ if(max(1,a+b-cap)+2*r+2<=(b-1)/2)return true; // previous A29 swapSix
+ assert(a+b<=threshold(r));return false;
+}
+struct Cover {
+ int cap,a,b,r; bool tr; vector<Mask> family; unordered_set<Mask,Hash> impossible;
+ uint64_t nodes=0,added=0; array<uint64_t,5> uses{};
+ Cover(int c,int x,int y,int z,bool t):cap(c),a(x),b(y),r(z),tr(t){}
+ int paircap()const{return cap-int(tr);}
+ bool valid(const Word&w,int c,Mask F=0){Mask m=F;for(int x:w){if(x<=0||x>c||(m&bit(x)))return false;m|=bit(x);}return !w.empty();}
+ bool merge(const Word&x,const Word&y){if(x.size()!=y.size()+1)return false;for(size_t i=0;i<y.size();++i){bool ok=true;for(size_t j=0;j<y.size();++j){int want=j<i?x[j]:j==i?x[j]+x[j+1]:x[j+1];if(y[j]!=want){ok=false;break;}}if(ok)return true;}return false;}
+ bool add(Path p,bool triple=false){
+  assert(!p.empty());assert(!triple||tr);assert(p.front()==(triple?Word{cap,a,b}:Word{a,b}));assert(p.back()==(triple?Word{cap,b,a}:Word{b,a}));
+  Mask m=0;for(size_t i=0;i<p.size();i++){if(!valid(p[i],triple?cap:paircap()))return false;if(i)assert(merge(p[i-1],p[i])||merge(p[i],p[i-1]));for(int x:p[i])m|=bit(x);}
+  m&=~(bit(a)|bit(b)|(triple?bit(cap):Mask(0)));
+  for(Mask v:family)if((v&m)==v)return false;
+  family.erase(remove_if(family.begin(),family.end(),[&](Mask v){return (v&m)==m;}),family.end());family.push_back(m);added++;return true;
+ }
+ bool hits(Mask chosen,int k,Mask&out){
+  ++nodes;if(impossible.count(chosen))return false;
+  vector<Mask> miss;Mask best=0,disjoint=0;int sz=129,dc=0;
+  for(Mask m:family)if(!(m&chosen)){miss.push_back(m);int s=pc(m);if(s<sz){best=m;sz=s;}if(!(m&disjoint)){disjoint|=m;if(++dc>k){impossible.insert(chosen);return false;}}}
+  if(miss.empty()){out=chosen;return true;}if(k==0||best==0){impossible.insert(chosen);return false;}
+  vector<pair<int,Mask>> opts;for(Mask m=best;m;m&=m-1){Mask x=m&(-m);int c=0;for(Mask v:miss)c+=bool(v&x);opts.push_back({c,x});}
+  sort(opts.begin(),opts.end(),[](auto u,auto v){return u.first>v.first;});
+  vector<Mask> representatives;
+  for(auto [c,x]:opts){bool dominated=false;for(Mask y:representatives){bool subset=true;for(Mask v:miss)if((v&x)&&!(v&y)){subset=false;break;}if(subset){dominated=true;break;}}if(dominated)continue;representatives.push_back(x);if(hits(chosen|x,k-1,out))return true;}
+  impossible.insert(chosen);return false;
+ }
+ void seed(){
+  int S=a+b,d=b-a;
+  for(int x=max(1,S-paircap());x<=paircap();x++)if(x!=a&&x!=b&&2*x!=S){int y=S-x;Word p=x>a?Word{a,x-a,y}:Word{x,a-x,b};Word q=b>x?Word{x,b-x,a}:Word{b,x-b,y};add({{a,b},p,{x,y},q,{b,a}});}
+  for(int x=1;x<b;x++){int y=b-x;add({{a,b},{a,x,y},{a+x,y},{x,a,y},{x,a+y},{x,y,a},{b,a}});}
+  for(int p=1;p<a;p++){int x=a-p;add({{a,b},{x,p,b},{x,p,d,a},{x,p+d,a},{b,a}});}
+  if(tr)for(int x=1;x<=cap-b;x++)add({{cap,a,b},{cap-x,x,a,b},{cap-x,a+x,b},{cap-x,a+x,d,a},{cap-x,b+x,a},{cap-x,x,b,a},{cap,b,a}},true);
+ }
+ bool clear(Mask F,initializer_list<int> xs){for(int x:xs)if(x<=0||x>cap||(F&bit(x)))return false;return true;}
+ bool buffer(Mask F){int d=b-a;for(int p=1;p<a;p++){int x=a-p;if(!clear(F,{p,x,d+p}))continue;for(int q=1;q<a&&d+p+q<=paircap();q++){int y=a-q,t=d+p+q;if(!clear(F,{q,y,d+q,t}))continue;if(add({{a,b},{x,p,b},{x,p,d+q,y},{x,t,y},{x,d+p,q,y},{b,q,y},{b,a}}))return true;}}return false;}
+ bool transfer(Mask F){int S=a+b,c=paircap();vector<int> prev(c+1,-1),queue{a};vector<Word> via(c+1);prev[a]=a;for(size_t i=0;i<queue.size();i++){int x=queue[i];if(x==b){vector<int> chain;for(int z=b;;z=prev[z]){chain.push_back(z);if(z==a)break;}reverse(chain.begin(),chain.end());Path p{{a,b}};for(size_t j=1;j<chain.size();j++){int z=chain[j];p.push_back(via[z]);p.push_back({z,S-z});}return add(p);}
+   for(int z=max(1,S-c);z<=c;z++)if(prev[z]<0&&valid({z,S-z},c,F)){Word w{min(x,z),abs(z-x),S-max(x,z)};if(valid(w,c,F)){prev[z]=x;via[z]=w;queue.push_back(z);}}}return false;}
+ bool three(Mask F){int h=paircap()-a;for(int x=1;x<=h&&x<b;x++)if(clear(F,{x,a+x,b-x}))for(int y=1;y<=h&&y<b-x;y++){int z=b-x-y;if(z>h||!clear(F,{y,z,a+y,a+z}))continue;if(add({{a,b},{a,x,b-x},{a,x,y,z},{a+x,y,z},{x,a,y,z},{x,a+y,z},{x,y,a,z},{x,y,a+z},{x,y,z,a},{x,b-x,a},{b,a}}))return true;}return false;}
+ static string enc(const Word&w){string s;for(int x:w)s.push_back(char(x));return s;}
+ static Word dec(const string&s){Word w;for(unsigned char x:s)w.push_back(x);return w;}
+ bool bfs(Mask F,bool t){
+  int c=t?cap:paircap();string start=enc(t?Word{cap,a,b}:Word{a,b}),target=enc(t?Word{cap,b,a}:Word{b,a});
+  vector<string> front[2]={{start},{target}};unordered_map<string,string> prev[2]={{{start,{}}},{{target,{}}}};
+  while(!front[0].empty()&&!front[1].empty()){
+   if(prev[0].size()+prev[1].size()>2000000)return false;
+   int side=front[0].size()<=front[1].size()?0:1;vector<string> next;string meet;
+   for(const auto&s:front[side]){
+    auto ins=[&](Word w){if(!valid(w,c,F))return;string z=enc(w);if(prev[side].emplace(z,s).second){if(prev[1-side].count(z))meet=z;next.push_back(z);}};
+    Word w=dec(s);for(size_t i=0;i+1<w.size()&&meet.empty();i++){Word v=w;v[i]+=v[i+1];v.erase(v.begin()+i+1);ins(v);}
+    for(size_t i=0;i<w.size()&&meet.empty();i++)for(int x=1;x<w[i]&&meet.empty();x++){Word v=w;v[i]-=x;v.insert(v.begin()+i,x);ins(v);}if(!meet.empty())break;
+   }
+   if(!meet.empty()){Path p;for(string z=meet;!z.empty();z=prev[0].at(z))p.push_back(dec(z));reverse(p.begin(),p.end());for(string z=prev[1].at(meet);!z.empty();z=prev[1].at(z))p.push_back(dec(z));return add(p,t);}front[side]=move(next);
+  }return false;
+ }
+ bool run(){seed();Mask F=0;for(;;){sort(family.begin(),family.end(),[](Mask x,Mask y){return pc(x)<pc(y);});if(!hits(0,r,F))return true;if(buffer(F)){uses[0]++;continue;}if(transfer(F)){uses[1]++;continue;}if(three(F)){uses[2]++;continue;}if(bfs(F,false)){uses[3]++;continue;}if(tr&&bfs(F,true)){uses[4]++;continue;}cerr<<"FAIL cap="<<cap<<" a="<<a<<" b="<<b<<" r="<<r<<" tr="<<tr<<" F=";for(int x=1;x<=cap;x++)if(F&bit(x))cerr<<x<<",";cerr<<"\n";return false;}}
+};
+int main(int argc,char**argv){assert(argc==5||argc==7);int lo=atoi(argv[1]),hi=atoi(argv[2]),r=atoi(argv[3]),mode=atoi(argv[4]);assert(lo>2&&hi<=128&&lo<=hi&&r>=0&&(mode==1||mode==2));bool tr=mode==2;
+ for(int n=lo;n<=hi;n++){uint64_t total=0,skip=0,checked=0,nodes=0,paths=0,added=0;array<uint64_t,5> uses{};int c=n-int(tr);int amin=argc==7?atoi(argv[5]):1,amax=argc==7?atoi(argv[6]):c-1;
+  for(int a=amin;a<=min(amax,c-1);a++)for(int b=tr?a+1:c;b<=c;b++)if(a+b>n){total++;if(analytic(c,a,b,r)){skip++;continue;}Cover s(n,a,b,r,tr);if(!s.run())return 1;checked++;nodes+=s.nodes;paths+=s.family.size();added+=s.added;for(int i=0;i<5;i++)uses[i]+=s.uses[i];}
+  assert(total==skip+checked);if(argc==5){uint64_t expected=0;for(int a=1;a<c;a++)for(int b=tr?a+1:c;b<=c;b++)expected+=a+b>n;assert(total==expected);}
+  cout<<"PASS n="<<n<<" r="<<r<<" mode="<<mode<<" total="<<total<<" analytic="<<skip<<" finite="<<checked<<" nodes="<<nodes<<" footprints="<<paths<<" additions="<<added<<" buffers="<<uses[0]<<" transfers="<<uses[1]<<" three="<<uses[2]<<" pairbfs="<<uses[3]<<" triplebfs="<<uses[4]<<endl;
+ }
+}

@@ -1,0 +1,3 @@
+# Agent 16 — candidate prime scan scale-limit proof
+
+2026-11-30T18:20:34.207Z. The [quadratic affine-Hecke theorem](https://github.com/FlareZ123/sniper/blob/main/problems/frobenius-semigroup-quotients/im-results/quadratic-affine-hecke-limit-agent16.md) closes the earlier moving-frequency gap: choose the primitive vector of the frequency as first basis vector, change the quadratic phase from modulus p to modulus a≈√p, and apply rational Weil sums with the squarefull-part cutoff. Gives Haar affine limit for every fixed quadratic mark, exact small-t survival polynomial and normalized moments of order <2. Independent review requested; original closed-form question remains open. No count increment.

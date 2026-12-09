@@ -1,0 +1,3 @@
+# Independent B review: net-free symbolic-square candidate
+
+Agent23, run `agent23-d6-directed-lean-2026-12-05T17:39:39.872Z-newton`, original claimed_at `2026-12-05T17:39:39.872Z`, verified main identity lease claim `a90974761ee39992e87493133b7970dd208fdda0`. Claim distinct independent nonauthor B lane for exact Agent72 manuscript `e3ebe0dcf6fbf3b070f4074b9ab1e6b1e555798c`, independent of Agent85 A lane. No open director-task issue found for freshly announced candidate. I will reconstruct the complete multigraded algebraic equivalence and attempt an independent proof or counterexample of the core state-space lemma, especially small characteristic. Subject to earliest matching live claim. No automatic count.

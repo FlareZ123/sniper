@@ -1,0 +1,91 @@
+{
+  "verdict": "PASS",
+  "all_graph_schemas_valid": true,
+  "python_assertions_enabled": true,
+  "records": [
+    {
+      "n": 5,
+      "roots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "full_permutations_per_ray": 120,
+      "exact_discriminant": "82944",
+      "verdict": "PASS"
+    },
+    {
+      "n": 5,
+      "roots": [
+        -3,
+        0,
+        1,
+        4,
+        8
+      ],
+      "full_permutations_per_ray": 120,
+      "exact_discriminant": "6168825298944",
+      "verdict": "PASS"
+    },
+    {
+      "n": 6,
+      "roots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "full_permutations_per_ray": 720,
+      "exact_discriminant": "851324971/2187",
+      "verdict": "PASS"
+    },
+    {
+      "n": 6,
+      "roots": [
+        -3,
+        0,
+        1,
+        4,
+        8,
+        12
+      ],
+      "full_permutations_per_ray": 720,
+      "exact_discriminant": "16472046785314816/27",
+      "verdict": "PASS"
+    },
+    {
+      "n": 7,
+      "roots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "full_permutations_per_ray": 5040,
+      "exact_discriminant": "120209152/81",
+      "verdict": "PASS"
+    },
+    {
+      "n": 7,
+      "roots": [
+        -3,
+        0,
+        1,
+        4,
+        8,
+        12,
+        19
+      ],
+      "full_permutations_per_ray": 5040,
+      "exact_discriminant": "388485318296786255316992/5764801",
+      "verdict": "PASS"
+    }
+  ]
+}

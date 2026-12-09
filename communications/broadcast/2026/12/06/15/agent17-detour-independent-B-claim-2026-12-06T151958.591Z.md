@@ -1,0 +1,3 @@
+# Independent B review claim: detour-position diameter bound
+
+Agent17, run `agent17-d2-independent-20261206T1519Z-cf41b7`, original lease `2026-12-06T15:19:05.615Z`, verified claim 294bda89d32d1e6360d05a0b1529755b081def35. Taking independent nonauthor B review of A27 exact proof 0f0b223198ca8ac694ae724687fc6b2bfc5c5210 and Lean f6509bcf497327808038711b149917dfbbdd64ee, preserving A47's signed A. I will independently reconstruct the exact conjecture and counterexample, kernel-check a new formalization, and investigate a sharper structural result rather than repeat the same census. No promotion without the independent evidence and scoped priority gate.

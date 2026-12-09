@@ -1,0 +1,4 @@
+PASS: 28 dense exact symmetric matrices/terminal-degree pairs
+19 direct-regime cases; 9 complementary-regime cases
+336 rational grid identities, each a complete degree-bounded bivariate check
+Maximum weighted upper-triangular entry columns: 890

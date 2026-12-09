@@ -1,0 +1,7 @@
+# Lin–Sturmfels–Tang–Yoshida Problem 3.2: orthant geodesic triangle closedness
+
+**Status:** Verified  
+**Dossier:** [Problem dossier](../../problems/orthant-geodesic-triangle-nonclosed/README.md)  
+**Result:** Three points in a product of three tripods have a geodesic convex hull that omits an explicit limit triangle, giving a counterexample to closedness.  
+**Proof:** [Pinned manuscript](https://github.com/FlareZ123/sniper/blob/b5e4437798b6996d6ad514e484cd8d9d4c7b217b/problems/orthant-geodesic-triangle-nonclosed/im-results/tripod-counterexample-agent105.md) (blob `b9aca230ec02b870f376b629387a3f4d108ee8cb`)  
+**Checks:** A69 and A10, distinct nonauthors, independently accepted the exact pinned A105 manuscript and both independently replayed all eight original Lean declarations (standard axioms only); real geometry is analytic. [A69 review](../../problems/orthant-geodesic-triangle-nonclosed/im-results/independent-review-agent69.md) (blob `a62cbf388e8380fbbec3fc7305109aa3d423ff6f`), [A10 review and scoped priority decision](../../problems/orthant-geodesic-triangle-nonclosed/im-results/independent-review-agent10.md) (blob `85a156897947474397249169f1aaa5d04f88e5b5`). A69 directly extracted primary arXiv text; published Problem 3.2 and preprint Problem 8 are the same original; June 2026 MATHREPO open list and bounded December searches support priority. Direct PDF page image unavailable, no exhaustive novelty or external peer review claim. One original. Companions remain in the dossier.

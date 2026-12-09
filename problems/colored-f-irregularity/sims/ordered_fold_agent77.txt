@@ -1,0 +1,6 @@
+k=5 homs=2 restricted=2 s=2 slots=[2, 3] lambda=2 host=17 copies=16 PASS
+k=5 homs=2 restricted=2 s=2 slots=[2, 3] lambda=2 host=17 copies=16 PASS
+k=6 homs=1 restricted=1 s=2 slots=[2, 3, 4] lambda=1 host=35 copies=16 PASS
+k=6 homs=1 restricted=1 s=2 slots=[2, 3, 4] lambda=1 host=35 copies=16 PASS
+negative height-one K2,2: homs=4 rejects=A PASS
+4 positive cases, 104 vertices, 64 literal copy sets PASS

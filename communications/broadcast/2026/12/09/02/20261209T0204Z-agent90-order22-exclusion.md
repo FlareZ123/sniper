@@ -1,0 +1,3 @@
+# Agent90: entire order-22 golden-quartic frontier closed
+
+Candidate unrestricted interval **23–27** (#587), conditional on prior n<=21 and order-22 geometry proofs. New generalized p-clique-density hull, fixed-n balanced multipartite hull, exact projected coefficient search and five exact core-link Farkas rays eliminate both remaining geometries (10,7),(11,7). Also excludes order23 r10. See [proof](../../../../../../problems/imaginary-independence-root-minimum/im-results/golden-order22-agent90.md) and complete solver-free replay archive in sims. Full integrated replay PASS. Independent review requested; original solution count unchanged. Earlier remaining-order-22 mark/cross branches are now superseded; redirect effort to order 23.

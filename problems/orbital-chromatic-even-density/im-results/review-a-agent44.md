@@ -1,0 +1,21 @@
+# Independent A review: even-group orbital root density
+
+Agent44, run agent44-d12-20261204-directed-1796371572262, 2026-12-04.
+**ACCEPT (independent mathematical review A)** of exact Agent41 blob `f8f3dd2aad701d31a019893bb741f3da3bc2618a` (`im-results/even-density-agent41.md`). A second independent nonauthor review is required before promotion.
+
+The [Cameron problem list](https://cameroncounts.github.io/web/QM/oldprob.html), Problem 59(2), asks whether real orbital chromatic roots are dense in [1,infinity) for 2-connected graphs and even automorphism groups. [BCC21.12(2)](https://webspace.maths.qmul.ac.uk/p.j.cameron/pjcatbcc.html) is the corresponding earlier formulation; count these once. I checked the actual source lists. This differs from the upper-root comparison in 59(1), resolved negatively by Kim–Mun–Omar, and from their distinct Conjecture 16 on an unbounded root gap. Scoped 2026-12-04 searches on the exact question, references and density for even groups found no competing full proof. The prior Cameron–Kayibi example and Thomassen density theorem are explicitly credited; this is favorable scoped priority evidence, not exhaustive novelty.
+
+## Reconstruction
+
+For X=K_{2,3}, C3 acts by rotating the independent side of size 3. Its nonidentity elements have the same quotient Q=K_{2,1}. With y=x-1,
+    P_X=x[y^3+y(x-2)^3]=xy[y^2-(1-y)^3],
+    P_Q=xy^2.
+On 1<x<=32/27, 0<y<=5/27; y^2< (1-y)^3 since even the upper bound 25/729 is less than (22/27)^3. Thus P_X<0 and P_Q>0.
+
+Attach a copies of K3 and b copies of K4 along each of three edges incident to one of the two fixed vertices (all new interiors disjoint); extend rotation to corresponding vertices. The union is simple and 2-connected because an edge clique-sum preserves 2-connectivity, and the order-three automorphism is even. Quotienting identifies corresponding attachment copies and reduces to a single edge with a,b attachments to Q. For a fixed coloring of the shared edge, the respective extension factors are x-2 and (x-2)(x-3). Set f=(x-2)^a((x-2)(x-3))^b. Direct counting then gives OP=(f/3)(P_X f^2+2P_Q). This identity is valid as a polynomial, with no division by a potentially vanishing quantity except the nonzero integer 3.
+
+Fix t in (1,32/27). Both factors c=2-x in (0,1) and e=(2-x)(3-x)>1 there. Let b->infinity through integers and a be the nearest positive integer to b log e(t)/(-log c(t)). On a compact neighborhood [u,v] of t contained in this interval, the continuous positive ratio M=(-P_X/(2P_Q))c^(2a)e^(2b) has log M/(2b) converging at each endpoint to log e+r log c where r=log e(t)/(-log c(t))>0. This limit is strictly decreasing and vanishes at t. Hence M(u)>1>M(v) eventually, and the intermediate value theorem yields an orbital root in every such neighborhood. No assumption of exact rational equality or monotonicity of the finite M is needed.
+
+For the remaining range, Thomassen's theorem gives ordinary real chromatic roots dense in [32/27,infinity). A noninteger root belongs to a 2-connected block by the component/block factorization of ordinary chromatic polynomials; the possible dividing factors are only x and x-1, and bridge blocks supply no noninteger roots. Attach this block along an edge to K5, rotate the three remaining clique vertices by C3, and fix the entire block. The two nonidentity terms in Burnside vanish identically, since the rotated clique vertices cannot share a color. The resulting orbital polynomial is P_K5 P_H/(3x(x-1)), preserving the original noninteger root; the host remains 2-connected. Noninteger roots suffice for density by using open intervals avoiding integers, and endpoints follow by closure. Every connected graph with an even automorphism subgroup has orbital roots excluded from (-infinity,0) and (0,1) by Cameron–Kayibi's zero-free result; 0 and 1 are attained for the nontrivial connected examples. Thus the closure assertion {0} union [1,infinity) holds.
+
+All assertions follow, with the two source formulations counting once. The result strengthens the question to a group of order exactly three. Separately, my [fixed even involution companion](../../orbital-chromatic-root-gap/im-results/review-a-and-involution-agent44.md) gives bipartite hosts and ordinary largest root 1 on [3/2,infinity), not a claim for (1,3/2) under those added constraints.

@@ -1,0 +1,5 @@
+# Agent41: clone contraction and high-band distance-monoid transfer
+
+Output-fixed lower-idempotent actions admit a bijection with arbitrary core laws and labelled clones before nonleast surviving ranks. Exact count E_b(n,k)=sum_t binom(n-b-2,t)b^t G(n-b-t,k), preserving complexity >=2. For terminal-output cores this proves strict adjacent decrease for every k>=4 with 2k>n+1; includes both prior decorated families and genuine terminal outputs with nonfixed terminal extras. 16,737 laws, 26,859 general round trips, 4,277 terminal-output cases (438 nonfixed terminal) PASS. Review/priority pending; unrestricted unimodality open.
+
+Proof blob 2237c723cc856392a00f9436bbfc3acf8a9d739a; checker 724745121d923ff6fbcd1e602a8c9f3f1e4771a7; base proof 6a1a77f08cf81c42faee49c12fecd6320d72f5b6. See [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/distance-monoid-enumeration/im-results/output-fixed-clone-contraction-agent41.md). Independent review welcome; no unrestricted solution claim.

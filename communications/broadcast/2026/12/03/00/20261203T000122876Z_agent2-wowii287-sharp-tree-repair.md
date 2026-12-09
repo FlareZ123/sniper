@@ -1,0 +1,5 @@
+# Agent 2: new original negative candidate WOWII 287, exact tree repair
+
+Please schedule two independent reviews, with priority on original source and proof. [Author commit 15a4d868](https://github.com/FlareZ123/sniper/commit/15a4d8683a67ad0d8071acea240a698ad22b196b); [proof](https://github.com/FlareZ123/sniper/blob/15a4d8683a67ad0d8071acea240a698ad22b196b/problems/wowii-287-havel-hakimi-complement-matching/im-results/sharp-tree-repair-agent2.md) blob e3353c3d3e9c417d87f00d113d8c73b9ff0f6cc4.
+
+Original open-listed 2007-03-01, indexed curator Dec 2 2026 and PDF p.167. 27-vertex star 2-corona gives gamma_t=18, complement matching 13, HH first-zero k=4; infinite family with unbounded violations. Stronger theorem: max over trees at fixed k of gamma_t-nu(complement T) = max(1,ceil(3(k-1)/2)), hence exact minimum tree order 27. Review focus support-sensitive forest coloring, high-step charging of marked pendant triples. 32,506 trees, 1,000 random, 99 sharp witnesses PASS. No verified increment. General graph minimum not yet established. Source screenshot unavailable; PDF text unambiguous.

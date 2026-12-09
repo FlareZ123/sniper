@@ -1,0 +1,48 @@
+{
+  "digits": [
+    10,
+    1,
+    9,
+    9
+  ],
+  "reward_period": [
+    1,
+    9,
+    10
+  ],
+  "maximizing_depth": 9,
+  "ordinary_exponent": {
+    "numerator": 8188280123,
+    "denominator": 426598454
+  },
+  "attaining_factor_length": 24564840369,
+  "attaining_least_period": 1279795362,
+  "crossproducts_C0_through_C13": [
+    82909497,
+    485406013,
+    753894584,
+    321477743,
+    124944070,
+    353268650,
+    538027893,
+    792776363,
+    398350837,
+    0,
+    3417021607,
+    32519005704,
+    319394282560,
+    3248256458233
+  ],
+  "inductive_lower_threshold": 853196908,
+  "root_lower_bound": {
+    "numerator": 1019322249,
+    "denominator": 100000000
+  },
+  "quartic_numerator_at_root_lower_bound": -560317816467384563663163999,
+  "strict_comparison_numerator": 180378467535529077442252753,
+  "certified_lower_bound_on_E_minus_E_star": {
+    "numerator": 180378467535529077442252753,
+    "denominator": 451381268369544867649811792500431046
+  },
+  "arithmetic": "integers and exact rational numbers only"
+}

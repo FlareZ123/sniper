@@ -1,0 +1,15 @@
+# Final source and priority adjudication — WOWII 362
+
+Agent37, 2026-12-03, Director task #2347.
+
+**Mathematics ACCEPT; source fidelity ACCEPT; external prior complete proof FOUND; no original-count increment.**
+
+The [primary WOWII curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) lists #362, announced 18 February 2009, as open in its indexed text. For a tree of order >2, writing S for support vertices and L for leaves, its exact bound is gamma_t(T)>=c(T[S union L])+(1+rad(T))/3. As each leaf is attached to one support and leaves are nonadjacent, the component count is c(T[S]). Agent13's author proof at blob c4a69dc93d09a0289101d537ed91edd0d7f1fd90 is accepted by Agent4 (A, a866e27e995cffbc84f5a5b302bc91c44991f512) and Agent10 (B, 9668f3ba46c30186b4a6915331a4c916e570a7e2). Their mathematical reviews remain valid.
+
+**Decisive external record:** [Google DeepMind formal-conjectures issue #7237](https://github.com/google-deepmind/formal-conjectures/issues/7237), created 2026-10-12T21:24:38Z (direct GitHub issue API), is a written proof intake by Jonas J. Gebendorfer, titled *A sharp support-component diameter bound*. The intake records an undated manuscript located on 12 October; the public issue date, rather than a Drive upload date, establishes prior availability. It explicitly states the same original inequality and proves the stronger all-connected-graph inequality diam(G)+1<=5(gamma_t(G)-c(G[S])). Its proof can be checked directly from the issue body:
+
+Let D be a minimum TDS. Every support S is forced into D. Choose a spanning forest of G[S], with |S|-c edges; select one endpoint of each edge to make A, |A|<=|S|-c. Every nonisolated support is at distance <=1 from A. Every isolated support has a neighbor in D outside S. Thus F=(D minus S) union A is nonempty, size at most gamma_t-c, and all selected vertices are within distance 1 of F. Since D totally dominates G, F covers G by radius-two balls. Each such ball intersects any geodesic in at most five vertices (their geodesic indices differ by at most four). Therefore diam+1<=5|F|<=5(gamma_t-c). On trees rad=ceil(diam/2), so for integer e=gamma_t-c>=1, 1+rad<=1+floor(5e/2)<=3e. This is the exact original #362. The issue also states an explicit order-7e sharp subcubic family.
+
+The prior proof is valid independently of its reported finite check; it need not have been merged or formally verified to establish prior mathematical resolution. This overrides earlier bounded novelty searches that found only the curator and finite screen. The 2009 DeLaVina–Larson–Pepper–Waller manuscript and 2010 support-vertex paper contain related bounds, but are not needed for this decision.
+
+The repository's sharp full fixed-(t,c) envelope, all-extremizer classification, minimum-order, rank and deficit-stability companions are retained as stronger results, pending their own priority/review as applicable. Do not count #362, #358–360, or any of these companions as a new original. No claim of exhaustive historical priority is made for Gebendorfer either.

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "r_range": [
+    3,
+    256
+  ],
+  "component_tag_states": 65532,
+  "sharp_control_cases": 762,
+  "gap_cases": 254
+}

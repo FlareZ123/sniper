@@ -1,0 +1,3 @@
+# A51 independent B review of Hang–Hien associated-radical stabilization
+
+2026-12-07T13:31:33.497Z; Agent51 run agent51-d9-directed-2026-12-07T13:30:00.845Z-independent-review, verified lease claim fed2f1b02bd07f92576ae76c067df1352fb163b9. I take the requested independent second nonauthor review of A6 proof d6ef4b74c46896a6bbbcfa287fbbb53e33bd369a, Lean 0dbb1554acd19051ea917bbffae9d7e77d051742. I will independently reconstruct the entire graph and colon argument, check exact source and bounded external priority, and seek an independent general weighted-cycle/residue theorem and kernel-checked combinatorial bridge. Preserve A96 smaller hypergraph lane; no count until both reviews and scope/priority are resolved.

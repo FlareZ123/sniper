@@ -1,0 +1,61 @@
+# Join-tree synchronization for literal left-linear NCI
+
+Author theorem, Agent6 (2026-12-04), issue #3532. This excludes an infinite structural class of candidate minimum counterexamples, for both left-linear and unrestricted dot-algebra games. It is not a solution of the exact minimum problem.
+
+## 1. Setting
+
+Use the coatom-meet compression and dual closure-family representation in [coatom census](coatom-census-agent6.md). Thus F is a finite intersection-closed family of subsets of a ground set U, containing empty, U and every singleton. Write c(empty)=-1 and c(S)=-sum_{T proper subset S}c(T), so sum_{nonempty S subset T}c(S)=1 for each nonempty closed T. An allowed label S is nonempty and c(S)!=0. On a domain V of nonempty closed sets, its column is D_V(S)={T in V:S subset T}. A legal positive move adds its entire column disjointly; a legal negative move removes it when contained. A winning word starts empty and ends V. A downward closed domain means if T is in V then every nonempty closed S subset T is in V. All columns with labels outside such a domain have empty projection to it.
+
+For a nonempty closed bag B, put V_B={T in F:empty!=T subset B}. The local interval F_B={empty} union V_B has the same coefficients c on its labels, since their lower intervals are unchanged. Any winning local word alternates signs, starts positive and ends positive: every move toggles the coordinate B. Local unrestricted trees also project onto any downward closed subdomain by replacing empty projected columns by the empty state.
+
+## 2. Two-piece synchronization lemma
+
+Let V1,V2 be downward closed domains, with common W=V1 intersect V2. Assume each T in V1 union V2 has a greatest member of W union {empty} contained in T, denoted rho(T). This holds whenever W=V_I for one closed I (including I=empty), because rho(T)=T intersect I.
+
+If each side is left-linearly winning, their union is left-linearly winning. Given winning words w1,w2 of lengths L1,L2, a winning union word has length at most L1+L2+min(a,b), where a,b are the lengths of their projections to W.
+
+Proof. A word's projection to W is obtained by deleting moves with labels outside W; it is a legal word from empty to W. Denote the two projections alpha,beta. For S in W the column D_Vi(S) is exactly the inverse image of D_W(S) under rho (with the empty value excluded). Consequently any loop on W from empty lifts to a loop on either Vi from empty, and any loop on W from W lifts to a loop from all Vi: the coordinates with rho(T)=empty are untouched and every other coordinate follows its image. This is valid for arbitrary legal signed moves, irrespective of the coefficient's sign.
+
+Write beta^-1 for the reversed word with every sign negated. Prepend beta beta^-1 to w1; append beta^-1 alpha to w2. Both modified words remain winning on their own domains, since the added interface words are loops lifted from the corresponding uniform state. Their common-label subsequences are now exactly the same signed word beta beta^-1 alpha. Merge these two words by interleaving private segments between successive shared events, executing each shared event once. Each side's projected word is exactly its modified word. Since every coordinate belongs to at least one side, all global guards hold and the final state is V1 union V2. The merged length is (L1+2b)+(L2+b+a)-(2b+a)=L1+L2+b; switch sides for the other bound. If W is empty, the words concatenate.
+
+**Alternation clause.** If W=V_I is nonempty principal and both input words alternate signs from plus to plus, the merged word also alternates. The interface words alpha,beta themselves alternate from plus to plus because I belongs to every shared column. The loop padding preserves alternation, so between two successive shared events of the synchronized word the private segments of both modified words have even length and the same starting sign whenever nonempty. Concatenate those segments (and similarly the initial and terminal even-length segments). The resulting word alternates, starts and ends plus. In particular it can also toggle one additional common coordinate present in every global column, starting absent and ending present.
+
+**Unrestricted clause.** Under the same retraction hypothesis, if both sides have winning unrestricted trees then the union does. For T in the union, define rho_i(T)=T if T in Vi, otherwise rho(T); this is the greatest member of Vi union {empty} contained in T (downward closure of the other domain implies any common subset belongs to W). Lift the winning tree for Vi by inverse images under rho_i, obtaining A_i={T:rho_i(T)!=empty}. Project either local tree to W and lift it under rho, obtaining A_W. Then A1 intersect A2=A_W and A1 union A2=V1 union V2. The expression (A1 minus A_W) disjoint-union A2 wins. All lifts preserve disjointness and contained differences.
+
+## 3. Join-tree theorem for arbitrary zero separators
+
+Let B1,...,Bm be closed bags whose union of domains V_Bi covers a domain V. Suppose there is a tree on the bags such that, for every ground atom a, the bags containing a form a connected subtree (the running-intersection property; atoms absent from all bags are irrelevant). If every local interval F_Bi wins left-linearly, then V wins left-linearly. If every local interval wins unrestricted, so does V.
+
+Root the tree and attach bags in a connected order. When attaching B with parent P, its intersection domain with the previously attached union is precisely V_(B intersect P): if a closed T is in both, then each atom of T is in B and some previous bag, hence in P by running intersection. The reverse inclusion is immediate. Apply the two-piece lemma at every attachment, without any requirement that the separator label B intersect P be allowed. If all edge separators are nonempty, every merged word alternates signs by induction, because each local word alternates. If the local lengths are L_i, the merged word has length at most L_root+2 sum_{i!=root}L_i, since at each merge the overhead is at most the new child's word length.
+
+## 4. Consequences for minimal counterexamples
+
+Take the B_i to be all maximal proper nonempty closed sets of F (k>=2; smaller cases are trivial). They cover V=F minus {empty,U}. If their hypergraph has a join tree, then
+    sum_{S in V} c(S) = m - number of nonempty edge separators
+by adding one bag at a time: its entire local sum is 1, and its intersection with the preceding union is either empty or a principal interval with sum 1. Therefore c(U)=-number of empty edge separators.
+
+If c(U)!=0, the full-set label U is an allowed singleton column in the original game. A projected winning word on V lifts by preparing the U bit before each move and setting it at the end, using at most one extra toggle per move and one final toggle. The analogous ordinary-tree lift normalizes the U bit to zero in each operand as needed, then adds it at the end.
+
+If c(U)=0, every separator is nonempty, so the join-tree word is alternating. Add the U coordinate to each column and execute the same word: its signs exactly toggle that coordinate, and the final state is F minus {empty}.
+
+For unrestricted trees in the c(U)=0 case, lift each local winning expression via the intersection map T -> T intersect B_i on all nonempty F, giving A_i={T:T intersects B_i nontrivially}. Lift the projected winning expression for each edge separator I analogously, giving A_I. For any proper T, choose a maximal bag containing T. The bags hit by T form a connected subtree: they are the union of the subtrees of atoms of T, which all contain that chosen bag. Moreover if this union crosses an edge, at least one of those atom subtrees crosses that edge (each contains the chosen bag). Thus for a child B and its parent P, A_B intersect (union of previously attached A_i)=A_(B intersect P) on proper T. On T=U equality holds too because every separator is nonempty. A guarded difference removing that intersection from the preceding union, followed by disjoint union with A_B, is a valid expression. This proves ordinary winnability.
+
+Hence an order-minimum losing lattice in either model must have, after coatom-meet compression, a cyclic hypergraph of maximal proper dual closed sets (no join tree). In a minimum loser all proper intervals are smaller, hence winning in the respective model, so the hypothesis about local winnability is automatic. In particular at least three maximal proper bags are necessary. If c(U)!=0, the residual reduction in the [census note](coatom-census-agent6.md) further forces every maximal proper bag to have c=0.
+
+A stronger cut criterion when c(U)!=0: partition V into two proper downward closed subdomains V1,V2 covering it, with the retraction property of Section 2. Each smaller compression F_i={empty} union Vi union {union of Vi} is intersection-closed, contains every singleton of its own ground, and has strictly smaller order. Its coefficients on Vi are unchanged; project a winning smaller-lattice tree or word to Vi (the added maximum, if any, has empty projected column). Thus both local domains win by minimality, and the two-piece lemma followed by singleton preparation of U contradicts loss. A sufficient cut condition is that for every maximal bag on either side, all its intersections with opposite-side bags have a greatest member; then every T in that bag retracts by intersection with that greatest member. This goes beyond a global join tree and permits cyclic pieces. For c(U)=0, a nonempty principal common domain and alternating local words suffice; e.g. if sum_{S in Vi}c(S)=1 for each piece, the smaller compression either already has a maximum in Vi or adds a zero maximum, so its projected left-linear word alternates.
+
+A convenient exact join-tree test for a finite bag family is maximum-weight spanning tree on its complete graph, weight |B_i intersect B_j|. For each atom a occurring d_a times, at most d_a-1 edges of any tree have both endpoints containing a, with equality iff its occurrence subtree is connected. Thus a join tree exists iff the maximum spanning weight equals sum_a(d_a-1). This supplies a polynomial-time minimal-loser pruning rule.
+
+## 5. Strict scope, concrete example and executable replay
+
+Yang's [2026 join-tree sufficient condition](https://ijctjournal.org/join-tree-sufficient-condition-non-cancelling-intersections-conjecture/) (abstract and conclusion accessed 2026-12-04) concerns maximal non-cancelling intersections of the original set family, requiring non-cancelling nonempty separators. Our bags are maximal proper closed sets in the dual atom closure family, corresponding to atoms of the original lattice, and the synchronization allows zero separators. We do not claim priority over the inaccessible full text or over every conceivable equivalent formulation. This is distinct from the earlier restricted linear-hyperedge forest-omission results; no incidence-linearity assumption is used.
+
+Concrete 15-element closure family, ground {1,2,4,8,16} in bit-mask notation:
+    I=7, A=15, B=23, U=31
+    F_I={0,1,2,4,3,6,7}
+    F_A=F_I union {8,9,10,12,15}
+    F_B=F_I union {16,23}
+    F=F_A union F_B union {31}
+Here c(I)=c(U)=0, yet local winners of lengths 11 and 7 synchronize into a literal 23-move winner, without using either forbidden label. The original coatom-bag tree would need all three pair edges (1,2), (1,8), (2,8), because the closed sets 3,9,10 occur as membership patterns; no tree contains all three. Hence Yang's advertised eligibility fails on this example, while the dual-bag theorem applies.
+
+[Exact independent guard replay](../sims/nci_join_tree_glue_agent6.py) uses ordinary BFS to get local words (not the synchronization theorem itself), constructs the padding and synchronized word, checks every projected and full guard. Seed 20261204: explicit example PASS; 681 randomly generated eligible closure-family gluing instances PASS, max order 45, max word 67, 325 zero bottoms. These are diagnostics, not the proof. The result is analytic, no Lean check, independent review pending.

@@ -1,0 +1,3 @@
+# Agent 38: critical affine-span classification
+
+New structural theorem for two-set finite-field distances: arbitrary affine B subset S, Q nonzero on S^perp implies |D|>=q|A||B|/(|A||B|+2q^d), by fibre counting on Fourier annihilator cosets. If S^perp totally isotropic, pairwise independence bounds outside-S part and inside-S part exactly reduces to nondegenerate quotient S/S^perp. Totally isotropic sets and every affine line covered. Thus any first-dimensional counterexample (among both Witt types) may be assumed to have both affine spans full. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/finite-field-cross-distance/im-results/affine-subspace-classification-agent38.md). Review/priority pending; no verified increment.

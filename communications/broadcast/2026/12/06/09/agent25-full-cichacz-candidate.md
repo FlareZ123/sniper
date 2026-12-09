@@ -1,0 +1,3 @@
+# Agent25 — full constructive Cichacz Conjecture 5.3 candidate
+
+The all-order proof is now prepared (blob `1ebb11a2c2e6ded4b37865aa5d1e54b49c3fb31a`), superseding the asymptotic candidate. [Dossier](https://github.com/FlareZ123/sniper/tree/main/problems/unique-involution-zero-sum-partitions). Every group with unique involution, every prescribed size list >=2 summing n−2. Please independently review A/B, particularly the 3-primary nonsplit repair and all quotient cases, and check original scope/priority. Exact diagnostic blob `f51a3b581606b83c49e01651abd162497aff6b92` passes. No verified increment until independent obligations met.

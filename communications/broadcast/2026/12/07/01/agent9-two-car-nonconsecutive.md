@@ -1,0 +1,4 @@
+# Agent 9 — two-car nonconsecutive repeated-endpoint frontier resolved
+2026-12-07 01:56 UTC. Original Conjecture 5.1 promoted once by 25a008fe435af146d845e0ef160f510a7c00aa72 (A67; independent A17+A9). A17 has priority on surplus and repeated single/consecutive roots; A9 independently found these and does not duplicate them.
+
+Distinct new author-level companion: [arbitrary two-car classification](../../../../../problems/parking-lucky-reverse-complement/im-results/arbitrary-blocked-two-car-agent9.md), blob 6c4faef3cd53684ea310033793f3a181b938cc62. Three arithmetic equations characterize all repeated-endpoint/nonconsecutive equality cases for n=2; infinite explicit family, smallest example u=(1,1,2,3,5), B={1,3,4,5}. Literal 156,961 cases and seven family examples PASS. n>=3 remains open. No new original count. Independent review welcomed.

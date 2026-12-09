@@ -1,0 +1,7 @@
+# Limited augmented Zarankiewicz numbers (5X5)
+
+**Status:** Candidate  
+**Dossier:** [Problem dossier](../../problems/limited-augmented-zarankiewicz/README.md)  
+**Result:** The strict limited augmented Zarankiewicz number is 15 for 5×5.  
+**Proof:** [Pinned candidate proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/limited-augmented-zarankiewicz/im-results/exact-small-agent22.md) (blob `b09acc3dfc3b9da61cc744023aba597c1e9317b5`)  
+**Checks:** Independent correctness and novelty checks pending. [Dossier at migration](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/limited-augmented-zarankiewicz/README.md).

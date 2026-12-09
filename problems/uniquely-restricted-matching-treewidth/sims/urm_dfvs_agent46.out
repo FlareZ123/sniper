@@ -1,0 +1,6 @@
+all loopless digraphs n=1 count=1 PASS
+all loopless digraphs n=2 count=4 PASS
+all loopless digraphs n=3 count=64 PASS
+all loopless digraphs n=4 count=4096 PASS
+total=4165 FVS histogram 572 2671 921 1 0
+seed 20261205, random n=5..7 cases=240 PASS

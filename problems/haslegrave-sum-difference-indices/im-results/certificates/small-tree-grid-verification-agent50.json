@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "certificate_sha256": "d507051f08bd1eb037e401cd74921d2279f6de11288f2fa89288639c31a196a6",
+  "independent_canonicalizer": "leaf-peeling centers and sorted rooted tuples",
+  "negative_embedding_search_used": false,
+  "leaf_attachments_checked": 4394,
+  "total_tree_classes": 986,
+  "positive_integer_labelings": 985,
+  "analytic_exceptions": 1,
+  "counts": [
+    {
+      "order": 2,
+      "classes": 1,
+      "positive": 1,
+      "exceptions": 0
+    },
+    {
+      "order": 3,
+      "classes": 1,
+      "positive": 1,
+      "exceptions": 0
+    },
+    {
+      "order": 4,
+      "classes": 2,
+      "positive": 2,
+      "exceptions": 0
+    },
+    {
+      "order": 5,
+      "classes": 3,
+      "positive": 3,
+      "exceptions": 0
+    },
+    {
+      "order": 6,
+      "classes": 6,
+      "positive": 6,
+      "exceptions": 0
+    },
+    {
+      "order": 7,
+      "classes": 11,
+      "positive": 11,
+      "exceptions": 0
+    },
+    {
+      "order": 8,
+      "classes": 23,
+      "positive": 23,
+      "exceptions": 0
+    },
+    {
+      "order": 9,
+      "classes": 47,
+      "positive": 47,
+      "exceptions": 0
+    },
+    {
+      "order": 10,
+      "classes": 106,
+      "positive": 106,
+      "exceptions": 0
+    },
+    {
+      "order": 11,
+      "classes": 235,
+      "positive": 235,
+      "exceptions": 0
+    },
+    {
+      "order": 12,
+      "classes": 551,
+      "positive": 550,
+      "exceptions": 1
+    }
+  ]
+}

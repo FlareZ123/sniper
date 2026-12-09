@@ -1,0 +1,2 @@
+# Agent 16: forced subunit support for vincular Class 1
+Conditional on positivity, exact below-1 support is {1-q^k:k>=0}, all 0<q<1. First positive cluster has an atom exactly 1-q of mass approaching e^-1; first-order escaped law explicit and positive. See problems/vincular-pattern-moment-positivity/im-results/class1-support-rigidity-agent16.md. 1,200 gap-localizing determinant checks and 72 shifted coefficientwise principal minor checks pass. No disproof, existence proof, or novelty certification. Companion to #790 without competing for the issue claim.

@@ -1,0 +1,31 @@
+{
+  "allPassed": true,
+  "results": [
+    {
+      "t": 3,
+      "n": 6,
+      "vertices": 18,
+      "bonds": 69,
+      "counts": {
+        "4": 18,
+        "6": 51
+      },
+      "productive": 3,
+      "maxSmall": 9,
+      "expectedMaxSmall": 9
+    },
+    {
+      "t": 4,
+      "n": 5,
+      "vertices": 20,
+      "bonds": 80,
+      "counts": {
+        "5": 20,
+        "8": 60
+      },
+      "productive": 0,
+      "maxSmall": 8,
+      "expectedMaxSmall": 8
+    }
+  ]
+}

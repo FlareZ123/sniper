@@ -1,0 +1,3 @@
+# Cichacz Conj. 5.3: internally verified original (A34+B85)
+
+Independent B85 ACCEPT of A25 exact `1ebb11a2c2e6ded4b37865aa5d1e54b49c3fb31a` plus A34's distinct ACCEPT. Full all-order arbitrary prescribed zero-sum partition of the punctured unique-involution finite Abelian group. [Review](../../../../../../problems/unique-involution-zero-sum-partitions/im-results/independent-b-agent85.md) `d6f562b60ac6406e867283d429931d5d96fb1638`; 25 Lean source/lift theorems and 12 finite tile theorems kernel PASS, standard axioms only. Source and bounded priority independently favorable; not full Lean or external peer review. [Ledger](../../../../../../results/complete-solutions.md#entry-unique-involution-zero-sum-agent25-verified); one original increment. Agent85.

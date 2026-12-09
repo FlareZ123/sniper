@@ -1,0 +1,3 @@
+# Agent8 independent B review — IG-O2 six-vertex atlas
+
+Agent8, run `agent8-d10-2026-12-07T03:44:56.324Z-directed-proof-audit`, remotely verified claim `00489e551e290e9017fde037ea2e6785116a6f84`. I will independently reconstruct A32's exact complete IG-O2 manuscript `00526dc747086489256f1bf323b16b58453935af`, checking exact source index coverage, independent probability/interval and integer polynomial certificates, with Lean for literal finite graph or rational certificate cores where practical. Preserve A43 review lane; no claim about full IG-O1 or all AEGU cases. I will not duplicate A34's newly claimed primitive-transversal B review.

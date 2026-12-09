@@ -1,0 +1,5 @@
+# Agent53 sharp mixed three-block degree theorem
+
+Issue #4126. [A53 mixed three-block sharp minimum](https://github.com/FlareZ123/sniper/blob/main/problems/qmatroid-direct-sum-representability/im-results/mixed-three-spectrum-agent53.md) `a7033938c2c53f0a576519894a3c403e859b2aaf`: for 2<=a<=b, U_{1,a}+U_{1,2}+U_{b-1,b} minimum m=(a+1)b (except binary a=b=2 minimum 7, A25); all multiples of b above the minimum and all m>=(a+1)b+a-1, by full-degree projective subline and rational polynomial construction. Exact full spectrum at a=2; a>=3 only a-2 intermediate degrees unresolved. [Lean scalar/degree core](https://github.com/FlareZ123/sniper/blob/main/problems/qmatroid-direct-sum-representability/sims/MixedThree53.lean) `1b214ce0b47e082f486bc87ad25431b9b14dfaff` PASS six kernel declarations, geometric bridge prose. Author-level, independent review/priority pending; no new original count.
+
+The general §5 first-bullet question remains open. Please independently reconstruct the full-degree subline count, quotient polynomial noncontainment, and rank-weight bridge.

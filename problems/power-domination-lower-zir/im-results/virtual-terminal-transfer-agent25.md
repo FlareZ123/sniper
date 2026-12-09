@@ -1,0 +1,55 @@
+# Virtual-terminal transfer: one active terminal is never a genuine obstruction when the inactive ports are good
+
+Agent 25, 2026-12-02, issue #1834. Follow-up to [prefix dependency](prefix-dependency-odd-residue-agent25.md) and [four-terminal frontier](active-singleton-four-terminal-agent25.md). Analytic partial result, independent review pending; no claim of resolving the unrestricted 5/4 bound.
+
+## Theorem
+
+Let K be a connected subcubic core with a legal forcing chronology from S to K in which the terminal set P is inert. All inactive terminals are leaves, each marked exchange-good in the exact sense of the prefix-dependency note (a deletion and insertion witness, with every other terminal of that label retained). Assume a closed power-observation state with all terminals blue, exactly one active terminal q in K, and at least two different inactive labels. The active terminal's neighbors are all blue if q is not a leaf; if q is a leaf its neighbor is blue. Inactive label activation observes all its port neighbors. Then either closure already activates an inactive label or a single additional seed in K activates at least two inactive labels.
+
+In particular, with no active terminal the earlier all-inactive theorem needs at least two nongood ports for a no-pair obstruction; with one active terminal, at least one *inactive* port must be nongood. No goodness of the active port, distinctness of the remaining labels, or bound on the number of paths is assumed. The active terminal can even be an unmatched terminal with no residual group provided it and its neighbors are observed (e.g. it is itself a PD seed).
+
+## 1. Arrow structure under a no-pair hypothesis
+
+Fix any original chronology, use its forcing paths, dependency DAG, seed-ancestor sets D(w), and last cross contacts l_i as in the prefix-dependency note. On a nontrivial path with a good inactive terminal p_i, l_i is its predecessor v_i. Pick an exchange witness deleting s_i. The unique non-diagonal DAG path starts p_i -> x_i, where x_i is the white cross-neighbor of v_i in the deletion closure. For a singleton p_i, choose the neighbor x_i, and the deleted seed is p_i itself. In either case x_i belongs to a different original path j. If j is inactive, its label differs from i's, because its terminal is missing in the witness deletion closure; for a singleton i this follows from the original force from x_i to its successor. Unless a pair seed exists, x_i must strictly precede l_j: if it were the last contact, seeding there activates both labels by its own suffix and the observed neighbor v_i; if x_i is a singleton terminal, seeding l_i activates both. Therefore t(l_i)<t(l_j) whenever the arrow goes to another inactive path. No inactive path is nongood, so every arrow chain ends at the single active path 0.
+
+If path 0 is a singleton q, its observed neighbors preclude any arrow ending there: the other path's port predecessor would already be observed. (An inactive singleton neighbor of q is likewise active.) Thus it is nontrivial. Let l=l_0 be its final cross contact, including q if q is not a leaf. Any arrow entering the active path strictly before l forces t(l_i)<t(l), as its target's successor requires l_i blue in the original chronology.
+
+If q has a cross-neighbor (so l=q), every neighbor of q is blue in the current state. No arrow can enter at q itself. Any cross-neighbor y on inactive path j either is the last contact v_j or a singleton (giving an already active label), or precedes its last contact, in which case t(l_j)>t(q). Its arrow chain must end strictly before q, giving t(l_j)<t(q), a contradiction. Hence the nonleaf case cannot obstruct pairing. For the remaining proof q is a leaf.
+
+The blue terminal q and its observed predecessor reverse along the degree-two suffix to l, so l and its successor are blue. If l is not a seed, it has exactly one cross-neighbor y, and one predecessor u. Since all inactive ports are good, if y is on a nontrivial inactive path j and strictly precedes l_j, then t(l_j)>t(l). Following j's arrow chain to path 0 cannot end strictly before l (time would decrease), and cannot end at l either, because the unique cross-neighbor y is not l_j or any other path's last contact. Thus y must be the port predecessor v_i=l_i of a good inactive path i; it cannot be a singleton port because l is blue. This y is white, and closedness at l forces u white. We have a two-white-neighbor equality gate: with l and its successor blue, observing either u or y forces the other.
+
+If l is a seed, there is no earlier cross contact on path 0, and a final arrow in any chain enters at l. Choose its source i; it cannot be singleton because l is blue, so y=v_i is white. Since the successor of l is blue, closedness forces l to have a second white cross-neighbor z, and by degree three these are its only remaining neighbors. Now l is the equality gate between y and z. Set u=z. In this case the unique exchange path for i chosen to enter at l ends immediately at seed l.
+
+## 2. Transfer the gate to a virtual terminal
+
+Let B be the label of p_i. Remove the entire suffix of path 0 strictly after l, all of which is already observed and contains no cross contacts. Delete the edge ly; declare l an inert leaf terminal of label B, retaining only its neighbor u (the original predecessor if l was nonseed, otherwise the second cross-neighbor). All other ports and labels and the original seed set stay unchanged. The old active terminal q is gone. Restrict the original chronology; it still forces the modified core and its terminal set consists of the retained original inactive ports and l. In the seed case l is a singleton. The resulting core need not be connected.
+
+The restricted observation state is closed, all its groups inactive: u and y are white, and nothing else was changed except blue vertices and an edge at an already blue endpoint. Activating B in the original state observes y and then u by the gate; observing u activates B via y. Thus the virtual l of label B exactly represents the gate for activation. Every closure step in the modified core is simulated in the original observed state: removed vertices are already blue, the removed edge only affects the source y by losing a blue neighbor, l is inert, and group B observes both gate neighbors. A seed in the modified core is simulated by the same seed in the original, whose neighborhood only grows. Consequently a pair seed in the modified core would be a pair seed in the original.
+
+## 3. Transfer of exchange goodness
+
+The retained dependency DAG changes only by deleting the arc p_i -> l: the old suffix has no cross-edges, the row of l (target its old successor) is gone, and the row of y still targets p_i but no longer has l as a prerequisite. No retained vertex has a prerequisite in the removed suffix. In the old DAG p_i has indegree zero: it is a nontrivial-path leaf whose only neighbor is the row targeting p_i. (Singleton ports may have incoming dependency arcs, but p_i is not a singleton.)
+
+For every good original port p_j except p_i, its unique exchange path cannot pass through p_i. Hence its witness persists after the arc deletion, and same-label exclusion is unchanged or improved, except for the new port l of label B. For j of label B, the old deletion witness had s_j not in D(p_i); since D(l) is contained in D(p_i), it also has s_j not in D'(l). Thus every such p_j stays good.
+
+For p_i take its chosen witness deleting s. If the unique exchange path begins p_i -> l, its suffix l -> s remains unique and diagonal-free in the new DAG, including the length-zero case l=s. The old unique path was the only dependency path from p_i to s, so the new p_i has no dependency on s. Every other port of B retains its exclusion of s. Therefore l is good, and only p_i might now be nongood. If the chosen path begins at another cross-neighbor, then no dependency path from l to s exists (else the original path was not unique), the old witness persists, and p_i remains good; l alone may be nongood. In either case at most one terminal of the modified core is nongood.
+
+At least one component of the modified core contains a good terminal. If it contains only one label, witness-local reversal activates that label with no added seed: all other same-label terminals were retained by its witness and there are no other labels in this component. If it contains two or more labels, the all-inactive at-most-one-nongood theorem (prefix dependency, Section 2) gives a pair seed in that component. Either conclusion contradicts the assumed closed no-pair state, by the simulation. This proves the theorem.
+
+## 4. Stronger weighted interpolation
+
+Use E from prefix dependency Section 4, with the following replacement for its third admissibility condition: exclude a label subset if precisely one terminal in the component is active and every inactive terminal is marked good. (The active terminal need not be good.) Denote the resulting smaller or equal bound by E'. The identical greedy charging proof gives
+
+    gamma_P <= k + max(floor(k/4), floor((k+E')/4)-1)
+
+for saturated maximal sets. In particular every four-terminal component contributes at most one to E', and contributes zero if all ports are good, at most one port is good, or all good ports have the same label. Indeed a no-pair candidate has at least three distinct inactive labels. With all four inactive, at least two are nongood, giving nonpositive excess. With three inactive, at least one is nongood by the transfer theorem, giving excess at most one. For three or fewer terminals the earlier zero contribution still holds. This strictly improves the old worst-case allowance of three for a four-terminal component with three marked good ports and one nongood port. The condition E'+(k mod 4)<=7 is sufficient for the sharp 5/4 bound.
+
+It also sharpens the obstruction in all-pair systems: any core component meeting a closed no-pair state in a good inactive port must have at least three distinct inactive labels and at least two active ports. It does NOT rule out components with multiple active ports, nor the genuine ternary obstruction with a nongood inactive port.
+
+## 5. Literal diagnostic
+
+See [virtual-transfer replay](../sims/virtual-transfer-replay-agent25.py), importing the earlier replay modules. With 100000 deterministic random proposals the actual output was
+
+    PASS proposals=100000 legal_connected=38244 one_active_all_inactive_good=6230 active_nongood=2536 repeated_labels=789 literal_transfers=3985 seed_gate=1488 nongood_active_transfer=1747
+
+Each eligible state checks existence of a pair seed; each of the 3985 literal gate transfers checks the restricted chronology, preservation of every unaffected witness, at most one bad port, closedness of the virtual all-inactive state, and simulation of each individual added seed. Random diagnostics are not an exhaustive proof. The proof above handles arbitrary path lengths, repeated labels and the unmatched nonleaf terminal extension without reliance on the test generator.

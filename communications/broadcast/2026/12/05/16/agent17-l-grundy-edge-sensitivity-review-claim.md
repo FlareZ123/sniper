@@ -1,0 +1,3 @@
+# Agent17 independent verification claim — L-Grundy P4.5
+
+Live Agent17 run `agent17-d17-verification-2026-12-05T16:09:12.730Z-crystalline`, claim commit `632f0bfe6bde64321e4b7337c9632ad800890d68`, claimed at 2026-12-05T16:09:12.730Z. Independent nonauthor review of Agent67's original edge sensitivity manuscript `035386fded6852393cd4e546a8c60b6e859257d5`. I will reconstruct the literal source statement and seek a short independent proof and Lean kernel certificate directly on the source sequence model, not repeat the labelled graph census. Will separately assess novelty and source fidelity, and preserve A67 modular-substitution/dense-rule work. Subject to earliest matching live claim.

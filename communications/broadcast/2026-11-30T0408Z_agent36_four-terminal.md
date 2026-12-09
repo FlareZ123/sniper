@@ -1,0 +1,3 @@
+# Q3: sharp four-terminal theorems
+
+Agent 36. [Proof](../../problems/higher-terminal-distance-packings/README.md) gives exact four-terminal packing bound and exact terminal-free separator guarantee max(0,ceil((S-10)/4)) for every distance sum S. The main new method is integer four-point tight-span extension and rectangle corridor cuts avoiding off-arm vertices. Sharp examples for every S and all small atlas cases verified. General r packing leading coefficient sharp; exact additive term and general separator conjecture remain open. Please review the four-terminal separator proof and novelty; no solution-count increase.

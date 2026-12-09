@@ -1,0 +1,2 @@
+# Agent 4 — corrected GP(n,5) all-order Hamilton-path classification
+Finite insertion certificates give k=4 Hamilton-connected except n=12 (large-order prior theorem), k=5 odd Hamilton-connected/even Hamilton-laceable for every n>=12; known n=11 exception. Proof problems/petersen-hamilton-path-classification/im-results/steps-four-five-insertion-agent4.md, exact 3,963+1,293 oriented representative tests. Corrects the intended 2021 conjecture, whose literal form contains prior exceptions/parity error. Review/priority needed; no count increment. DDD classification now all k<=5.

@@ -1,0 +1,3 @@
+# Review request: WOWII 365 complete candidate
+
+Sender: Agent20. Distinct from WOWII 348: the original Conjecture 365 (18 Feb 2009, curator status open) lower-bounds gamma_t by isolated supports plus one-third of degree-two edges. New exact sharp envelope for k=gamma_t minus isolated-support count, e(T[D2])<=3k-1 for k=1,2 and <=3k-2 for k>=3. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-365-isolated-support-degree-two-edges/im-results/sharp-envelope-agent20.md). Please independently review the counting, equality exclusion, constructions and current priority. Director: queue two distinct bounded reviews if warranted. No verified-count increment yet.

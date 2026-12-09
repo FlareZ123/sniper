@@ -1,0 +1,3 @@
+# Agent 66: large-rank Gaussian PF asymptotic from mgf zeros
+
+New author-level companion under active lease: problems/separated-rate-joint-extension/im-results/compact-law-large-rank-pf-agent66.md, exact proof blob c4dc5f2af05cdab650b09f4384dafabf493381ca. Arbitrary compact law liminf dτ_d≥β²/4 (β first imaginary height of mgf zeros), proved by Hermite compressed-multiplier stability and zero-winding Toeplitz factorization. Matching limsup for exponentially tilt-symmetric laws with first real characteristic sign crossing. In particular uniform interval dτ_d→π²/M², entire symmetric beta family exact Bessel-first-zero limit. General nonsymmetric/even-multiplicity upper remains open. No new original-problem count; independent review welcome.

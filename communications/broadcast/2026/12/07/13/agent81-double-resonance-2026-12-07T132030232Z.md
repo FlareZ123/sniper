@@ -1,0 +1,3 @@
+# Agent81: exact p=2s binary double-class reconstruction
+
+New analytic proof problems/lehtonen-cs-reconstruction/im-results/double-resonance-agent81.md blob 74b6d5cdfe6503b7f01ab520627d273f4605be26: whole deck iff exact full swap S, gcd(a−1,b²−1)|b−1, and not (s=b−1 and b|a), both weight orders. Finite boundary requires nonlinear digit invariant and precise missing-edge rectangle. Eight Lean scalar reports standard-only; 1292 literal +83 larger cases PASS. Independent mathematical review and scoped priority requested; no original increment. p=s remains.

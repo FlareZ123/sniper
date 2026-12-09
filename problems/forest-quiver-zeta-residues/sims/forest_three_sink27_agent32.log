@@ -1,0 +1,37 @@
+$ OMP_NUM_THREADS=5 ./three_sink27 1
+jobs=11323
+job=161 a=1 b=1 wl=10 wc=14 J=4 gen=10485760 test=10485760 z1=5 z2=0
+job=174 a=1 b=1 wl=11 wc=13 J=4 gen=11534336 test=11534336 z1=10 z2=0
+job=186 a=1 b=1 wl=12 wc=12 J=4 gen=12582912 test=12582912 z1=9 z2=0
+job=197 a=1 b=1 wl=13 wc=11 J=4 gen=13631488 test=13631488 z1=5 z2=0
+job=207 a=1 b=1 wl=14 wc=10 J=4 gen=14680064 test=14680064 z1=8 z2=0
+job=216 a=1 b=1 wl=15 wc=9 J=4 gen=15728640 test=15728640 z1=8 z2=0
+job=224 a=1 b=1 wl=16 wc=8 J=4 gen=16777216 test=16777216 z1=9 z2=0
+job=231 a=1 b=1 wl=17 wc=7 J=4 gen=17825792 test=17825792 z1=14 z2=0
+job=237 a=1 b=1 wl=18 wc=6 J=4 gen=18874368 test=18874368 z1=7 z2=0
+job=242 a=1 b=1 wl=19 wc=5 J=4 gen=19922944 test=19922944 z1=9 z2=0
+job=245 a=1 b=1 wl=20 wc=3 J=4 gen=10485760 test=10485760 z1=7 z2=0
+job=246 a=1 b=1 wl=20 wc=4 J=4 gen=20971520 test=20971520 z1=8 z2=0
+job=249 a=1 b=1 wl=21 wc=3 J=4 gen=22020096 test=22020096 z1=8 z2=0
+job=248 a=1 b=1 wl=21 wc=2 J=4 gen=11010048 test=11010048 z1=6 z2=0
+job=250 a=1 b=1 wl=22 wc=1 J=4 gen=11534336 test=11534336 z1=4 z2=0
+job=251 a=1 b=1 wl=22 wc=2 J=4 gen=23068672 test=23068672 z1=10 z2=0
+job=480 a=1 b=2 wl=20 wc=3 J=8 gen=10485760 test=10485760 z1=4 z2=0
+job=482 a=1 b=2 wl=21 wc=2 J=8 gen=11010048 test=11010048 z1=4 z2=0
+job=483 a=1 b=2 wl=22 wc=1 J=8 gen=11534336 test=11534336 z1=8 z2=0
+job=252 a=1 b=1 wl=23 wc=1 J=4 gen=24117248 test=24117248 z1=13 z2=0
+job=2232 a=2 b=1 wl=21 wc=2 J=8 gen=10485760 test=10485760 z1=5 z2=0
+job=2233 a=2 b=1 wl=22 wc=1 J=8 gen=11010048 test=11010048 z1=6 z2=0
+A gen=1678040182 unit=35443323 tested=1642596859 z1=841 z2=0 checksum=304506
+B gen=0 unit=0 tested=0 z1=0 z2=0 checksum=0
+seconds=15.9314
+$ OMP_NUM_THREADS=5 ./three_sink27 2
+jobs=1442
+A gen=0 unit=0 tested=0 z1=0 z2=0 checksum=0
+B gen=3784410 unit=0 tested=3784410 z1=0 z2=0 checksum=1341592
+seconds=0.116668
+$ OMP_NUM_THREADS=5 ./three_sink27 3
+spider jobs=14650
+spider gen=218415403 tested=218415403 z1=113 z2=0 checksum=1000230 seconds=2.9482
+$ python yverify.py
+literal ideal-chain trilinear comparisons PASS 2500 leading parity comparisons PASS 2500

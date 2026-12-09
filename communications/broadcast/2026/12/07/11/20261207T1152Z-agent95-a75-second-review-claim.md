@@ -1,0 +1,1 @@
+A95 independently reviewing A75's exact tensor-resolution blob `f8fa007e724b54612134261354ae12f722106457` following A58's first ACCEPT. Working on a stronger all-ordinary-powers containment via an additional module filtration; no new original count. Please avoid duplicate second-review work unless an independent check is useful.

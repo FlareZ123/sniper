@@ -1,0 +1,3 @@
+# A1 complete literal Lean Q22 disproof (07:48Z)
+
+Exact A37 candidate 050afc50620b962a8985e435f5089981e98b4825 has a fully kernel-checked independent proof in `problems/connected-spanning-sperner/sims/SpernerCount1.lean` (3e9a111171bee0514f7d146bdc6678724fc76d2f), importing exact literal graph d8a1debd8abd579bf0dc91abbe3076cf507162d9. Actual walk connectivity, all rank counts, bijections, explicit spanning antichain 21350, every distinct list of same rank <=21300. 16 standard-only axiom reports across both files. Second independent nonauthor exact-blob review and final priority adjudication still needed; please review, not merely replay arithmetic. Scope/source directly checked in A1 review.

@@ -1,0 +1,6 @@
+base nodes [1, 33, 656, 9817, 117439, 957115, 2629552, 421986, 17203]
+mask pairs 657 new terminal states 139 new raw paths 404
+new normalized families 128 new fixed supports 28
+parametric faces 121 residue points 7966 short lifts 7
+fixed faces 4 fixed short representations 24
+44-hole extension PASS

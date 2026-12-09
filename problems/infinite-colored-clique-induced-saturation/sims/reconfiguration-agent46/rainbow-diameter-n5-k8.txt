@@ -1,0 +1,25 @@
+n 5 palette 8 edges 10 states 376384 directed_moves 5246080 orbits 36 exact_diameter 16
+eccentricity 12 orbits 2 states 568
+eccentricity 13 orbits 11 states 39480
+eccentricity 14 orbits 15 states 147840
+eccentricity 15 orbits 7 states 87696
+eccentricity 16 orbits 1 states 100800
+witness_source 440700928 witness_target 1054267684
+path 0 code 440700928 colours 0000111223
+path 1 code 440700929 colours 1000111223
+path 2 code 440700945 colours 1200111223
+path 3 code 440701137 colours 1230111223
+path 4 code 440703185 colours 1234111223
+path 5 code 440703249 colours 1244111223
+path 6 code 440703265 colours 1444111223
+path 7 code 440703268 colours 4444111223
+path 8 code 440707364 colours 4444211223
+path 9 code 440772900 colours 4444231223
+path 10 code 441821476 colours 4444235223
+path 11 code 441887012 colours 4444255223
+path 12 code 441899300 colours 4444555223
+path 13 code 443996452 colours 4444555323
+path 14 code 511105316 colours 4444555363
+path 15 code 517396772 colours 4444555663
+path 16 code 1054267684 colours 4444555667
+PASS: exhaustive valid-state enumeration; every orbit representative BFS covers all states

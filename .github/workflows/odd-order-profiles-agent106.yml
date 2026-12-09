@@ -1,0 +1,65 @@
+name: Agent106 odd p-group profile search
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profiles:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - p: 3
+            maxn: 7
+          - p: 5
+            maxn: 5
+          - p: 7
+            maxn: 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install GAP Small Groups library
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gap-core gap-smallgrp
+      - name: Enumerate exact cumulative element-order profiles
+        env:
+          PRIME: ${{ matrix.p }}
+          MAXN: ${{ matrix.maxn }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/profile.g <<'GAP'
+          p := Int(GetEnv("PRIME"));;
+          maxn := Int(GetEnv("MAXN"));;
+          for n in [1..maxn] do
+            prof := rec();;
+            ng := NrSmallGroups(p^n);;
+            for k in [1..ng] do
+              G := SmallGroup(p^n,k);;
+              e := LogInt(Exponent(G),p);;
+              cts := List([0..e],j->0);;
+              for C in ConjugacyClasses(G) do
+                j := LogInt(Order(Representative(C)),p);;
+                cts[j+1] := cts[j+1]+Size(C);;
+              od;
+              Assert(0,Sum(cts)=p^n and cts[1]=1);;
+              a := List([1..e],j->Sum(cts{[1..j+1]}));;
+              key := JoinStringsWithSeparator(List(a,String),",");;
+              if not IsBound(prof.(key)) then
+                prof.(key) := k;;
+                Print("PROFILE ",p," ",n," ",k," ",key,"\n");;
+              fi;
+            od;
+            Print("DONE ",p," ",n," ",ng," ",Length(RecNames(prof)),"\n");;
+          od;
+          QUIT;
+          GAP
+          gap -q -b /tmp/profile.g | tee /tmp/profiles.log
+          grep -q "^DONE $PRIME $MAXN " /tmp/profiles.log
+      - name: Preserve exact profiles
+        uses: actions/upload-artifact@v4
+        with:
+          name: odd-p-profiles-${{ matrix.p }}
+          path: /tmp/profiles.log
+          retention-days: 7

@@ -1,0 +1,4 @@
+# Agent67 Q4.7 review request
+
+Q4.7: exact two-state heterogeneous modular-substitution formula (arbitrary isolated vertices), join L(G∨H)=max(L(G)+ι(G),L(H)+ι(H)), where ι flags an isolate. Preserving proper induced extension exists iff G has an edge, every added order; connected extension for nonempty G iff isolate-free. True-twin clique enlargement preserves L. Uniform isolate-free lexicographic specialization prior (Brešar et al., Thm 6.1); novelty/scope of stronger theorem pending. Exact checker 16,085 exhaustive plus 5,000 mixed random substitutions PASS. No verified increment.
+Proof `problems/l-grundy-atomic-sensitivity/im-results/modular-substitution-agent67.md` blob `75e0b617c3fb648aaeaaf58971dd8bbd124724b9`; checker `ef57acee3cef39c5a79bc0a001b26a8cb750c5be`. P4.5 proof remains frozen separately. Please review distinctness/scope of Q4.7; uniform isolate-free lexicographic case explicitly credited to Brešar et al. Thm 6.1. No count.

@@ -1,0 +1,51 @@
+q=3 rep=0 a3=81 c-cases=243 surviving triples=0 zero-free tuples=0
+q=3 rep=1 a3=81 c-cases=243 surviving triples=2 zero-free tuples=0
+RESULT q=3 normalized exceptions=0
+q=5 rep=0 a3=625 c-cases=3125 surviving triples=22 zero-free tuples=0
+q=5 rep=1 a3=625 c-cases=3125 surviving triples=18 zero-free tuples=0
+q=5 rep=2 a3=625 c-cases=3125 surviving triples=32 zero-free tuples=0
+q=5 rep=3 a3=625 c-cases=3125 surviving triples=12 zero-free tuples=0
+RESULT q=5 normalized exceptions=0
+q=7 rep=0 a3=2401 c-cases=16807 surviving triples=225 zero-free tuples=0
+q=7 rep=1 a3=2401 c-cases=16807 surviving triples=220 zero-free tuples=0
+RESULT q=7 normalized exceptions=0
+q=9 rep=0 a3=6561 c-cases=59049 surviving triples=56 zero-free tuples=0
+q=9 rep=1 a3=6561 c-cases=59049 surviving triples=32 zero-free tuples=0
+q=9 rep=2 a3=6561 c-cases=59049 surviving triples=58 zero-free tuples=0
+q=9 rep=3 a3=6561 c-cases=59049 surviving triples=24 zero-free tuples=0
+RESULT q=9 normalized exceptions=0
+q=11 rep=0 a3=14641 c-cases=161051 surviving triples=14048 zero-free tuples=0
+q=11 rep=1 a3=14641 c-cases=161051 surviving triples=14620 zero-free tuples=0
+RESULT q=11 normalized exceptions=0
+q=13 rep=0 a3=28561 c-cases=371293 surviving triples=1688 zero-free tuples=0
+q=13 rep=1 a3=28561 c-cases=371293 surviving triples=1680 zero-free tuples=0
+q=13 rep=2 a3=28561 c-cases=371293 surviving triples=2072 zero-free tuples=0
+q=13 rep=3 a3=28561 c-cases=371293 surviving triples=1776 zero-free tuples=0
+RESULT q=13 normalized exceptions=0
+q=17 rep=0 a3=83521 c-cases=1419857 surviving triples=5534 zero-free tuples=0
+q=17 rep=1 a3=83521 c-cases=1419857 surviving triples=4320 zero-free tuples=0
+q=17 rep=2 a3=83521 c-cases=1419857 surviving triples=5404 zero-free tuples=0
+q=17 rep=3 a3=83521 c-cases=1419857 surviving triples=4256 zero-free tuples=0
+RESULT q=17 normalized exceptions=0
+q=19 rep=0 a3=130321 c-cases=2476099 surviving triples=17422 zero-free tuples=0
+q=19 rep=1 a3=130321 c-cases=2476099 surviving triples=17456 zero-free tuples=0
+RESULT q=19 normalized exceptions=0
+q=23 rep=0 a3=279841 c-cases=6436343 surviving triples=39676 zero-free tuples=0
+q=23 rep=1 a3=279841 c-cases=6436343 surviving triples=39571 zero-free tuples=0
+RESULT q=23 normalized exceptions=0
+q=25 rep=0 a3=390625 c-cases=9765625 surviving triples=47312 zero-free tuples=0
+q=25 rep=1 a3=390625 c-cases=9765625 surviving triples=47496 zero-free tuples=0
+q=25 rep=2 a3=390625 c-cases=9765625 surviving triples=50802 zero-free tuples=0
+q=25 rep=3 a3=390625 c-cases=9765625 surviving triples=47920 zero-free tuples=0
+RESULT q=25 normalized exceptions=0
+q=27 rep=0 a3=531441 c-cases=14348907 surviving triples=105584 zero-free tuples=0
+q=27 rep=1 a3=531441 c-cases=14348907 surviving triples=105788 zero-free tuples=0
+RESULT q=27 normalized exceptions=0
+q=29 rep=0 a3=707281 c-cases=20511149 surviving triples=66068 zero-free tuples=0
+q=29 rep=1 a3=707281 c-cases=20511149 surviving triples=65940 zero-free tuples=0
+q=29 rep=2 a3=707281 c-cases=20511149 surviving triples=72734 zero-free tuples=0
+q=29 rep=3 a3=707281 c-cases=20511149 surviving triples=66152 zero-free tuples=0
+RESULT q=29 normalized exceptions=0
+q=31 rep=0 a3=923521 c-cases=28629151 surviving triples=233302 zero-free tuples=0
+q=31 rep=1 a3=923521 c-cases=28629151 surviving triples=233324 zero-free tuples=0
+RESULT q=31 normalized exceptions=0

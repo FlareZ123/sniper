@@ -1,0 +1,31 @@
+{
+  "ground": 15,
+  "middle_rank": 7,
+  "claim": "W(15,2)=16384",
+  "kind": "complete finite integer certificate; independent review pending",
+  "source": "verify_cube_orbits_agent51.cpp",
+  "source_sha256": "f47756a64e75e6aafee839c49c9a1cebd7b89666b31be00829b16059e73fec63",
+  "source_git_blob": "2ba4876c00fc8e453f713af4a4888e2368b92ee0",
+  "compile": "g++ -O3 -march=native -std=c++17 -DGROUND=15 -DMATCH_LIMIT=32768 verify_cube_orbits_agent51.cpp -o check15",
+  "execution": "./check15",
+  "exit_code": 0,
+  "pivot_range": [
+    0,
+    32767
+  ],
+  "expected_ballot_pivots": 1430,
+  "completed_distinct_ballot_pivots": 1430,
+  "search_nodes": 61346,
+  "prunes": [
+    559,
+    0,
+    2631,
+    0,
+    0,
+    0,
+    0,
+    28198
+  ],
+  "stdout": "PASS nodes=61346 maxdiff=-1 prunes=559,0,2631,0,0,0,0,28198,",
+  "completed_date_utc": "2026-12-05"
+}

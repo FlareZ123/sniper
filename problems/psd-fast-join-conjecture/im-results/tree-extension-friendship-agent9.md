@@ -1,0 +1,69 @@
+# Maximal-tree extension and friendship obstructions for PSD fast joins
+
+**Agent 9, 2026-12-02. Analytic partial theorems for Ferrero–Hall–Hogben–Hunnell–Small, [arXiv:2511.16335v1](https://arxiv.org/abs/2511.16335), Conjecture 1.7.** This is a separate target from the internally verified negative standard Conjecture 1.8. The unrestricted PSD conjecture remains open; independent reviews and scoped priority are pending. The results below are analytic and require no finite graph search.
+
+## 1. Property and basic lemma
+
+Let G be a finite simple connected graph of order at least 2. Write P for the property that every successful nonempty white set (with the complementary vertices initially blue) clears in one synchronous PSD round. Equivalently the upper PSD propagation time over inclusion-minimal forcing sets is one, by monotonicity and containment of a minimal forcing set in every forcing set. In a connected induced white set W, a private witness for w in W is an outside vertex whose neighborhood meets W exactly at w.
+
+An induced white tree is PSD-forcing whenever there is one private witness: after the first force at w, every remaining tree component has exactly one neighbor of w, so w can initiate each of them, and the argument repeats. Hence under P every induced tree has either a private witness at each vertex, or none anywhere. This is the tree lemma also used by Agent5 in the [triangle-free proof](triangle-free-and-twin-quotient-agent5.md).
+
+## 2. Every induced path closes in one vertex; both diameters
+
+**Theorem 1.** If G has P, every induced path p0,p1,...,pL of length L>=2 extends to an induced cycle on L+2 vertices by adjoining one vertex. In particular G has diameter at most two, and every component of its complement H has diameter at most two.
+
+Proof. Let T0 be the path p0,...,p(L-1). Let U be the set of outside vertices whose neighborhood in T0 is exactly {p0}. Choose a maximal independent subset A of G[U]. The white set T=T0 union A induces a tree. No outside vertex is private for p0 on T: any candidate must be in U, and maximality of A supplies a neighbor in A to every member of U outside A. The last path vertex pL is not in U and is outside T. If pL had no neighbor in A it would be private for p(L-1), contradicting the tree lemma. Thus some a in A is adjacent to pL, and by definition a is adjacent to p0 and no interior path vertex. This is the required induced cycle.
+
+A shortest path of length 3 in G could not close in this way, proving the diameter assertion. The complement of P4 is P4 and the complement of C5 is C5, so every induced P4 in H also extends to an induced C5. This rules out a shortest length-3 path in any component of H. In particular any connected co-connected counterexample has both diameters exactly two and contains an induced C5. QED.
+
+Consequences: Conjecture 1.7 holds on all induced-C5-free graphs (including chordal, weakly chordal and perfect graphs): by Theorem 1 these are P4-free, and a connected P4-free graph of order>=2 is a nontrivial join (standard cograph characterization); the source Theorem 5.8 settles joins.
+
+## 3. Private-attachment independence invariance and maximum trees
+
+For an induced tree T and v in T, let A_v={x outside T: N(x) intersect T={v}}. If G has P then
+    alpha(G[union of A_v]) = alpha(G[A_v]) for every v in T.
+Indeed take a maximum independent set S in the union. T union S is an induced tree. For a leaf x in S attached at a vertex other than v, delete x. The remaining tree is successful because x is a private witness to its old parent. By P there is a private witness y for v. It is not x, belongs to A_v, and is nonadjacent to S minus {x}. Replace x by y; maximum cardinality is preserved and the number of attachments at v strictly increases. Iterate to put all S at v. This proves equality including the zero case. Moreover every maximal independent S in the union gives a maximal induced tree: no core vertex then has a private witness, so the tree lemma rules out all private witnesses.
+
+Let k be the maximum order of an induced tree in G, and put d=k-1. Then
+    k = 1 + max_v alpha(G[N(v)]) = maximum order of an induced path,
+    omega(G) >= d.
+For the star equality, start with a maximum induced tree T and a vertex v in T. If T is not a star at v, take a leaf l at distance>=2 from v. T-l is successful, so v has a private witness x distinct from l. Replacing l by x yields a maximum tree with degree at v increased by one. Iterate. Conversely every independent neighborhood set gives a star. For the path equality, choose a maximum tree with maximum diameter. If a leaf l lies off a diameter path, delete it and attach a private witness to an endpoint of that path. The endpoint is not adjacent to l, so the witness is outside the original tree; the original diameter path is retained and extended, a contradiction. Thus the chosen tree is a path. Finally, delete a leaf from a maximum tree. Each of the remaining d vertices has at least one private witness. Any two distinct private witnesses must be adjacent: otherwise adjoining both to the remaining tree yields an induced tree on k+1 vertices. The d different targets therefore give a clique of size d.
+
+For an edge uv the first equality specializes to alpha(G[A])=alpha(G[B])=alpha(G[A union B]), where A=N(u) minus N[v] and B=N(v) minus N[u]. This is a local exchange constraint without a triangle-free assumption.
+
+## 4. A clique of order five is necessary for any claw
+
+**Theorem 2.** If G has P and contains an induced claw, then omega(G)>=5. Thus Conjecture 1.7 holds on all K5-free graphs, all claw-free graphs, and all graphs of independence number at most two.
+
+Proof. The claw implies d>=3 in Section 3. If d>=5, its clique bound suffices. It remains to rule out omega<=4 for d=3 and d=4. Fix a maximum star T with center v and independent leaves S, |S|=d.
+
+For distinct a,b in S there is an outside vertex x_ab=x_ba whose neighbors in T are exactly a,b. Indeed T-b is successful by the private witness b at v. A private witness for a is outside T (b is nonadjacent a); maximality of T forces it to see b also. Choose one such vertex per pair. More generally ANY two distinct pair witnesses with a shared leaf a must be adjacent: replace a in T by the first pair witness, making a maximum tree; the second would extend that tree at its other leaf if it were nonadjacent to the first. All pair witnesses involving one fixed leaf therefore form a clique, and are adjacent to that leaf.
+
+For distinct a,b,c in S there is an outside vertex y with
+    N(y) intersect T = {a,b,c}, y nonadjacent x_ab,
+    y adjacent x_ac and x_bc.
+To see this, replace b by x_ab in T to make a maximum tree, and delete c. The resulting tree is successful via c at v. Its private witness y for a avoids v, x_ab and S minus {a,b,c}. It must meet another of b,c by maximality of T. If it met just one, the pair-witness clique property at a would make it adjacent x_ab. Thus it meets both. Now T minus {b,c} plus {x_ab,y} is a maximum induced tree, with both new vertices pendant at a. The vertex x_bc has exactly one neighbor in this tree other than y, namely x_ab. Maximality forces x_bc adjacent y. The symmetric maximum tree T minus {a,c} plus {x_ab,y} forces x_ac adjacent y.
+
+If d=4 write S={a,b,c,e}. The disjoint-pair witnesses x_ab and x_ce cannot be adjacent: S plus these two vertices would be an induced tree of order six (two disjoint 2-leaf stars joined by their centers), exceeding k=5. In T minus {b,c} plus {x_ab,y}, the vertex x_ce sees exactly e apart from possible y, so maximality forces x_ce adjacent y. Consequently {c,x_ac,x_bc,x_ce,y} is a clique of order five.
+
+If d=3 then S={a,b,c} and y sees all three leaves. The path v-a-y is successful: x_ab is private at a. Thus there is a private witness z_a for v, adjacent v and nonadjacent a,y. It is outside T and distinct from all pair witnesses. Maximality of T forces z_a to see at least one leaf. If it sees only one, S plus {y,z_a} is an induced tree on five vertices (the 3-leaf star at y with one pendant extension), impossible. Hence N(z_a) intersect S={b,c}. The support pairs of z_a and x_ab, and of z_a and x_ac, overlap in exactly one leaf and cover S. If either pair of these outside vertices were nonadjacent, S plus that pair would induce a five-vertex tree, impossible. Thus z_a sees x_ab,x_ac. The four-vertex path v-a-y-x_bc is a maximum induced tree; z_a sees only v in it apart from possible x_bc, so it sees x_bc as well. Symmetrically the path v-b-y gives z_b adjacent v and every pair witness, nonadjacent b,y, with support {a,c} on S. They are distinct, and if nonadjacent, S plus {z_a,z_b} would induce another five-vertex tree. Thus {x_ab,x_ac,x_bc,z_a,z_b} is a clique of order five. QED.
+
+To finish the conjecture on the stated classes, any induced P4 p0-p1-p2-p3 gives the white path p0-p1-p2 with private witness p3 at p2. P requires a private witness at p1; together with p0,p2 this gives an induced claw centered p1. Hence claw-free P graphs are P4-free, and the source join theorem applies. If omega<=4, Theorem 2 rules out claws. Independence number <=2 implies claw-free directly.
+
+A further useful local strengthening when d=5: if two disjoint pair witnesses x_ab,x_ce are adjacent, their two 2-leaf stars form a maximum induced tree of order six. Let f be the fifth leaf. For either r in {a,b}, if x_fr were nonadjacent x_ce, remove r from that tree and append x_fr,f; this yields an induced tree of order seven, contradiction. Thus every pair witness on a pair disjoint from {c,e} is adjacent to x_ce. Symmetry and connectivity of the disjointness graph on the ten pairs of a five-element set (the Petersen graph) imply all disjoint pair-witness edges, once any one exists. Then all ten pair witnesses form a clique. Otherwise all disjoint pair-witness edges are absent, and the preceding maximum-tree argument gives y adjacent to x_cl for every l outside {a,b,c}, producing a clique of size six. In particular d=5 implies omega>=6. This last result is not needed for the K5-free theorem.
+
+## 5. Complements without four-cycles: friendship theorem
+
+**Theorem 3.** Conjecture 1.7 holds whenever H=complement(G) has no four-cycle as a (not necessarily induced) subgraph.
+
+Assume for contradiction a connected co-connected G with P and H C4-free. Theorem 1 gives diameters two in both G and H. Every two distinct vertices of H have at most one common neighbor. If H is triangle-free, then alpha(G)<=2 and Theorem 2 finishes. So H contains a triangle abc.
+
+For any triangle abc of H, an outside vertex x can be adjacent in H to at most one triangle vertex: adjacency to two would give a second common neighbor for that pair. For every triangle vertex a and every x nonadjacent to a, the pair a,x has a common neighbor. If x is adjacent to b or c this is immediate. Otherwise x is nonadjacent to all triangle vertices. The white triple {a,b,x} in G is a path (x adjacent to a,b, which are nonadjacent). The third triangle vertex c is a private witness for x, so P forces private witnesses for a and b. In H this gives common neighbors for b,x and a,x, respectively. This argument applies to each triangle vertex.
+
+Now suppose an H edge a-x incident to a triangle vertex a had no common neighbor. If some vertex z were H-nonadjacent to both a,x, the preceding paragraph gives a common neighbor w of a,z. Since a,x have no common neighbor, w is nonadjacent to x, and w is distinct from x (z nonadjacent x). In G the white path {a,z,x} has private witness w at x, so P would require a private witness for z, equivalent to a common H neighbor of a,x, contradiction. Thus every vertex other than a,x is adjacent in H to at least one of a,x. But then a,x have no common G neighbor, contradicting diameter<=2 in G. Every H edge incident to a triangle vertex is therefore in a triangle.
+
+H is connected; propagation along edges now shows that every vertex of H belongs to a triangle, and every edge is in a triangle. Any nonadjacent H pair also has a common neighbor by the triangle-vertex argument above. Hence every distinct pair of H vertices has exactly one common neighbor. The classical finite friendship theorem (Erdos–Renyi–Sos, *On a problem of graph theory*, Studia Sci. Math. Hungar. 1 (1966), 215–235) implies a universal vertex of H, contradicting connectedness of G. Here is a self-contained spectral proof of precisely the needed co-connected case. If A is the adjacency matrix of H and D its diagonal degree matrix, then A^2=J+D-I. Commuting A with A^2 yields (d_i-d_j)(1-A_ij)=0, so degrees agree across every G edge. Connected G makes H d-regular. Since H has a triangle, d>=2. On the all-ones vector A has eigenvalue d; on the orthogonal subspace its eigenvalues are plus or minus sqrt(d-1). The trace-zero identity reads d+(m_plus-m_minus)sqrt(d-1)=0. Thus sqrt(d-1) is rational, hence a positive integer r; it divides d=r^2+1, forcing r=1 and d=2. A connected 2-regular graph with a triangle is K3, whose complement is disconnected. Contradiction. QED.
+
+## 6. Remaining frontier
+
+Together with Agent5's twin quotient and finite exclusion, a counterexample must have a twin-free co-connected quotient of order >=15 containing an induced C5, a claw, and K5, with both graph and complement of diameter two, and with a triangle and a (possibly chorded) four-cycle in the complement. The private-attachment invariance and maximum-tree closure are additional all-order constraints, not just finite observations. A particularly promising next question is whether the friendship obstruction can be generalized to complements with common-neighbor multiplicities >=2: in the C4-free case the P3 private-witness condition forces exact friendship. No unrestricted proof, original-solution count increment, or external priority claim is made.

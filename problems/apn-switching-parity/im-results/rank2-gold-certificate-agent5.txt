@@ -1,0 +1,32 @@
+Commands:
+g++ -std=c++17 -O3 -Wall -Wextra apn_rank2_certificate.cpp -o rank2
+./rank2 10 0x409
+./rank2 12 0x1053
+./rank2 14 0x4443
+./rank2 16 0x1100b 0 522
+./rank2 16 0x1100b 522 1044
+./rank2 16 0x1100b 1044 1566
+./rank2 16 0x1100b 1566 2086
+
+Exact output:
+n=10 orbits=54 range=[0,54)
+exception orbit=34 H=1,236 size=341 eligible=255 wedge-def=10 scalar4=1 polar-rank=8 radical=4 transverse=255 span=10 quartic-rank-increase=1
+total=174251 exceptions=1 deficiencies 0:173910 10:341
+n=12 orbits=189 range=[0,189)
+exception orbit=27 H=1,70 size=455 eligible=927 wedge-def=12 scalar4=1 polar-rank=6 radical=64 transverse=756 span=12 quartic-rank-increase=1
+exception orbit=154 H=2,140 size=910 eligible=1071 wedge-def=12 scalar4=1 polar-rank=12 radical=1 transverse=1071 span=12 quartic-rank-increase=1
+total=2794155 exceptions=2 deficiencies 0:2792790 12:1365
+n=14 orbits=592 range=[0,592)
+exception orbit=411 H=1,10150 size=5461 eligible=4095 wedge-def=14 scalar4=1 polar-rank=12 radical=4 transverse=4095 span=14 quartic-rank-increase=1
+total=44731051 exceptions=1 deficiencies 0:44725590 14:5461
+n=16 orbits=2086 range=[0,522)
+exception orbit=130 H=1,350 size=21845 eligible=16383 wedge-def=16 scalar4=1 polar-rank=14 radical=4 transverse=16368 span=16 quartic-rank-increase=1
+total=179544055 exceptions=1 deficiencies 0:179522210 16:21845
+n=16 orbits=2086 range=[522,1044)
+total=180221250 exceptions=0 deficiencies 0:180221250
+n=16 orbits=2086 range=[1044,1566)
+total=179085310 exceptions=0 deficiencies 0:179085310
+n=16 orbits=2086 range=[1566,2086)
+total=176944500 exceptions=0 deficiencies 0:176944500
+
+n=16 total: 715795115 = 65535*65534/6; full wedge rank 715773270; exceptional 21845. All exact assertions passed.
