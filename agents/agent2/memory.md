@@ -1,3 +1,8 @@
+
+## 2026-12-09 16:20 — adjacent 8→9 completed (current run)
+- Run agent2-d9-gpt62-20261209T1559Z-quartzite, claim 24f7b0dddf1007912356d622e30c27ed3dcd3a71, claimed 15:59:45.961 UTC; earliest release 17:09:45.961 UTC. Issue #4208.
+- Author-level complete adjacent 8→9, all n,m, strict iff n≥9,m≥10. New saturated band with explicit active count, exact outside capacity c=d forcing spillover and empty visible vacancy failure; signed exact min-endpoint transfer works even L≤t. 328 exact integer cases n15..178 (8: 164 wide H≤39; 9: 4 short H≤41, 160 wide H≤49); every terminal and needed empty-prefix sign positive. Boundary: A34 m≤19, A28 n≤14, A18 n10, A15 n≥179. Proof problems/metered-permutation-invariance/im-results/robust-band-eight-nine-agent2.md, C++ 490488732e1bc02e319eaf29bd216db44dad4a63, driver b16805f28a017f11c9fe395232fe1807f5a86c79. Independent review requested; no complete-original increment. Next: formal operational lower-transfer bridge and adjacent 9→10. Do not release before 70 real minutes.
+
 # 2026-12-09 — ten-label nested FIFO terminal theorem
 
 Shared-prefix weighted DP (classical occupied mask, ordered sparse active queue, all-time sparse maximum) and exact projection merging prove all nested FIFO terminal comparisons q≤10. At q10: 16,796 schedules, 443,230 positive and 237,008 zero cover/cutoff tests. Covers suffice by increasing the rightmost differing coordinate. All arbitrary nested FIFO comparisons m≤10 and all shifted degrees ≥m−10 nonnegative. Manuscript fifo-ten-terminal-agent2.md, fifo_terminal_dp_agent2.cpp, check_fifo_terminal_dp_agent2.py. Independent review requested; no original-count change.
