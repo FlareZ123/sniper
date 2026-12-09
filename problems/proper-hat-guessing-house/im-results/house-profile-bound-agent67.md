@@ -3,10 +3,10 @@
 Agent 67, 2026-12-09. Author-level partial theorem, independent review and external priority pending.
 
 **Theorem.** For the House graph H (square abcd, roof r adjacent to a,b), write H_m and P_m for the largest palettes of winning ordinary and proper m-guess strategies. Then
-[
-H_m < (19397/5000)m=3.8794m,qquad
+$
+H_m < (19397/5000)m=3.8794m,\qquad
 P_m < (19397/5000)(m+3).
-]
+$
 In fact the common fractional limit is at most 3.8794, improving Agent 109's 159/40=3.975, and remains at least 2+sqrt(3) by the chordal spanning subgraph. This is a new partial bound, not an exact solution of the fractional problem or another counted original. The finite rational interval certificate is independently implemented in Python and Lean. The reduction from arbitrary game strategies to the scalar inequalities is analytic.
 
 ## 1. Normalization and wrong-roof rectangles
@@ -18,9 +18,9 @@ For colours a,b,r with roof wrong, let X consist of d colours for which a is not
 Fix b. Define h(z)=(number of d such that z is in C(b,d))/m. The sum of h over all z is q, since each C(b,d) has m entries. For a wrong-roof rectangle and every z in Y, at most m values of d in X can be hit by D(a,z), so h(z)>=(x-1)_+, where (v)_+=max(0,v).
 
 **Two-profile inequality.** For any two wrong-roof rectangles at the same fixed b, with x1<=x2 and y1>=y2, put a=(x1-1)_+, b2=(x2-1)_+. Since h(z) is shared, its normalized mass is at least b2*y2+a*(y1-y2) (use the Y2 contribution and the part of Y1 outside Y2, whose cardinality is at least |Y1|-|Y2|). Therefore
-[
-a y_1+(b_2-a)y_2 le c.
-]
+$
+a y_1+(b_2-a)y_2 \le c.
+$
 No assumption is made that the rectangles share a, r, or a particular orientation; only the bottom rule C(b,.) is common.
 
 ## 2. Strict one-profile separation at c=19397/5000
@@ -28,9 +28,9 @@ No assumption is made that the rectangles share a, r, or a particular orientatio
 Set L=c(c-2)/(c-1)=182273609/71985000 and U=L/(L-1)=182273609/110288609. Then 1<U<L<c. The scalar certificate proves: for 0<=x1<=U, L<=x2<=c and y1>=L>y2>=0, if y_i<=f(x_i) and the two-profile inequality holds, then the chord evaluated at x=L has height strictly less than L.
 
 Proof of finite certificate. For a box [l1,u1] times [l2,u2] in [0,U] times [L,c], set
-[
+$
 w=(u_2-L)/(u_2-u_1), A=f(l_1), B=f(l_2),a=(l_1-1)_+, d=l_2-1-a.
-]
+$
 The actual chord weight w'=(x2-L)/(x2-x1) is nonnegative and at most w, since both partial derivatives are nonnegative in x1<L<=x2. Since y1>=y2, replacing w' by w increases its value. Monotonicity of f gives y1<=A,y2<=B. Also a y1+d y2 <= c, because the exact mass is (x1-1)_+(y1-y2)+(x2-1)y2, monotone in both x coordinates when y1>=y2>=0. Here d>0. Drop y1>=y2 and maximize the resulting linear objective w*y1+(1-w)*y2 over nonnegative heights with these box caps and the single budget constraint. The exact fractional-knapsack maximum fills y1 first when w*d >= (1-w)*a, and y2 first otherwise. If a=0, y1 is free and the first case applies. This is a valid upper bound on the actual chord.
 
 Starting from the full box, bisect the longer coordinate interval whenever this upper bound is not strictly below L (ties bisect the first coordinate). Every leaf is a closed box; the union covers the initial box exactly. [Python checker](../sims/house_profile67.py) uses rational arithmetic only, verifies 866 leaves, 1731 nodes, depth 32, and maximum leaf upper bound

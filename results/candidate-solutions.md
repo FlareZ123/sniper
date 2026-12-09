@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-proper-hat-guessing-near-complete-agent67"></a>
+
+### Proper hat guessing on complete graphs minus one edge (all-order tracked family)
+
+**Author-level complete family candidate, 9 December 2026.** [A67 uniform proof](../problems/proper-hat-guessing-near-complete/im-results/circular-holes-agent67.md) proves HG_P(K_n-e)=2n-2 for every n>=3. The two twin guesses are the two opposite-parity holes of cyclic stack cancellation, oriented by spine-sum parity. For every ordered twin-color pair the residual k-subsets inject into lower subsets via one-chain, two-chain and two-chain-plus-singleton products; exact paths with a covered center handle equal/near-equal lengths. No computation is required by the proof. [Executable construction](../problems/proper-hat-guessing-near-complete/sims/twins_construct67.py), [dossier](../problems/proper-hat-guessing-near-complete/README.md). [External tracker](https://aixiv.online/problems/proper-hat-guessing-number-of-k-n-e) lists prior exact n<=8. This does not claim full Problem 7.4 of Adriaensen et al. or new counts for prior finite cases. Independent mathematical reviews and source/priority scope pending; no verified-count increment.
+
 <a name="entry-proper-hat-guessing-house-agent75"></a>
 
 ### Proper hat guessing on the five-vertex house (Adriaensen et al. Table 1)
