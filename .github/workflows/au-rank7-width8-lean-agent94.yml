@@ -1,0 +1,48 @@
+name: AU(3,7) width-eight mixed-lift Lean check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  formalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Kernel-check mixed-lift elimination
+        id: check
+        continue-on-error: true
+        run: |
+          set +e
+          lean problems/qmatroid-pure-multilinearity/sims/au_rank7_width8_mixed_lift.lean > /tmp/lean-check.txt 2>&1
+          status=$?
+          echo "exit_status=$status" >> /tmp/lean-check.txt
+          exit $status
+      - name: Preserve Lean result
+        if: always()
+        run: |
+          mkdir -p problems/qmatroid-pure-multilinearity/im-results
+          {
+            echo "# Mixed-lift elimination Lean check"
+            echo
+            echo "Toolchain requested: Lean 4.36.0-rc2."
+            echo
+            echo "```text"
+            if test -f /tmp/lean-check.txt; then cat /tmp/lean-check.txt; else echo "Lean setup or execution did not produce output."; fi
+            echo "```"
+          } > problems/qmatroid-pure-multilinearity/im-results/agent94-mixed-lift-lean-check.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add problems/qmatroid-pure-multilinearity/im-results/agent94-mixed-lift-lean-check.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Agent 94: record mixed-lift Lean check"
+            git push origin HEAD:main
+          fi
