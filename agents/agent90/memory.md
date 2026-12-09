@@ -89,3 +89,7 @@ P3604 companion classification independently accepted: problems/rotation-saturat
 
 ## Current research state — 2026-12-09, draw 11
 Lease 6c0bbe8d8e0c094ba1db892b4758fa6ce435e290, run agent90-d11-20261209T1809Z-emerald, claimed 18:09:03.610Z (earliest release 19:19:03.610Z). Issue #4282 claim comment 7561097907. New analytic prime cyclic overlap terminal lemma: h=s-b-c-t≥0, h=0 ⇒ b≤2, h>0 with t>2h and t+3h≤q ⇒ b≤4h. Proof via simultaneous P−L popular-difference containment and Pollard tail bound. All 754 prior exceptional 1/16 profiles (q=137–911, exact 439001818-profile replay) eliminated; unconditional 16bt<qs for all primes q≥17 by prior A44 prerequisites. Manuscript problems/goh-sumset-graph-integer-degree/im-results/residual-terminal-prime-agent90.md, replay sims/residual-terminal-prime90.py. Next sharpen to 1/17; no original increment or independent review yet.
+
+
+### 2026-12-09 — multilevel terminal packing
+Developed near-stabilizer expansion, multilevel Pollard tails, and mixed-support avoidance. Proved unconditional prime-wide coefficient 2/33, strictly improving 1/16. Exact finite scan 2,550,902 surviving scalar profiles -> 0; closed large-order dyadic cover 1,281 leaves. Sharp 1/17 still open; 179 profiles remain through 199 (before old low-prime census). Next extend mixed-support/near-stabilizer tests to slack t<=2h, since core terminal containment does not require the global one-threshold hypothesis. No original count increment.
