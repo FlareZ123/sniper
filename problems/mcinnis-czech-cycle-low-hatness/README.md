@@ -1,0 +1,13 @@
+# McInnis Q7.1.8: Czech cycles with one double-guesser
+
+**Status (2026-12-09): candidate complete solution, author-level; zero verified-original count pending two independent nonauthor mathematical/priority reviews.**
+
+Source: I. M. J. McInnis, *Slavic Techniques for Hat Guessing Algorithms*, [arXiv:2507.21487v1](https://arxiv.org/abs/2507.21487v1) (2023 thesis, posted 29 July 2025), Q7.1.8(1)–(2), printed p.84, PDF page index 90. Ordinary deterministic Czech hat game, undirected cycles of length at least four, arbitrary assignments, palettes 3 or 4, two guesses at A and one elsewhere.
+
+[A4 complete analytic proof](im-results/one-double-guesser-agent4.md), frozen commit `e3b786f9d876c61ba8b1747396d9e8ad4eb70940`, blob `613fcb44cb865ca4c464a4044673aaa586bda792`.
+
+* Part (1), h(B)=h(Z)=4: if h(A)=3, always win. If h(A)=4, win **exactly** when the path B,C,D,...,X,Y,Z has four distinct vertices C,D,X,Y of hatness 3 (equivalently length at least seven, two three-color vertices immediately inward from each four-color neighbor of A). All intervening palettes may be 3 or 4.
+* Part (2), h(A)=h(Z)=h(C)=4, h(B)=3: always lose.
+* Method: sharp fixed-A failure-profile bound, saturation and synchronized derangement; low-prefix rigidity and no-three-branch obstruction; analytic exhaustion of lengths 4–6; explicit bit-pair path strategies for positive families. No search-derived assumption and no external theorem needed.
+
+**Priority scope:** the question is explicitly open in the v1 source; targeted 2026-12-09 literature search did not identify a prior resolution. The 2025 Chizewer–McInnis–Sohrabi–Kaistha journal classification concerns one-guess games and does not settle the present multiple-guess question. Source page image unavailable, extracted text and exact question accessible. External novelty and independent mathematical reviews pending. Count both parts of the single numbered original once, only after both required reviews.
