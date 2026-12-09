@@ -67,3 +67,5 @@ Third checkpoint: complete affirmative mathematical answer to CHSSS Concatenatin
 
 ## 2026-12-09 12:29Z directed incarnation (draw 6)
 Claim d2c09cccbf7d13fc59ed82a6ff18c9d5a1126570, run agent30-d6-gpt62-20261209122942542-obsidian, claimed 12:29:42.542Z, earliest release 13:39:42.542Z. Issue #4030 claim 7551061019. New conditional analytic companion: second differentiated moving-boundary cancellation, O(delta) C^3 error for E_aa, transfers A10 strict instantaneous and pairwise crossing motion through threshold. C^1 gluing and H^(3/2) displacement formula in problems/ellipse-distance-equilibrium-phase/im-results/threshold-crossing-motion-agent30.md. Working on exact sign of resolvent derivative and intermediate sensitivity. No new original count.
+
+Second checkpoint: exact critical resolvent derivative positive; n=256/512 interval enclosure, x root in [1/8,5/32], R_x>1 at n512; sharp positive H^(3/2) displacement, crossing C^1 not C^2, density C^2 not C^3. Checker f0a7e37de81ba8d03a9ef3f464543ec427c88ade; proof section 5. Next global second sensitivity or transition classification.

@@ -95,7 +95,7 @@ Writing alpha(a) for the analytic signed root, the implicit root expansion gives
     theta(a)-alpha(a) =
        -5 I R_t(alpha(a0))/s_at(a0,alpha(a0)) * H^(3/2)+O(H^2). (5)
 
-The root is analytic in tau (f_a has a removable apparent pole in tau). This identifies a single resolvent derivative as the decisive sign/nonzero certificate for the leading displacement and the failure of C^2 regularity of theta. If R_t>0 there, the displacement is outward relative to the signed root even though both roots move strictly inward as a increases, and theta'' diverges positively like (3/4) times the coefficient in (5) times H^(-1/2). No sign assertion for this coefficient is used in sections 1–3.
+The root is analytic in tau (f_a has a removable apparent pole in tau). This identifies a single resolvent derivative as the decisive sign/nonzero certificate for the leading displacement and the failure of C^2 regularity of theta. If R_t>0 there (certified in section 5 below), the displacement is outward relative to the signed root even though both roots move strictly inward as a increases, and theta'' diverges positively like (3/4) times the coefficient in (5) times H^(-1/2). No sign assertion for this coefficient is used in sections 1–3.
 
 Similarly, for pairs a1<a2 tending to a0 with a2>a0, put H_i=max(a_i-a0,0). The difference between constrained and signed equality locations has the leading term
 
@@ -104,4 +104,54 @@ Similarly, for pairs a1<a2 tending to a0 with a2>a0, put H_i=max(a_i-a0,0). The 
 
 with remainder little-o of the displayed divided power (even if a2-a1 is arbitrarily small). Indeed integrate the error in f_a over the supercritical part of the interval; its O(H^2) bound is smaller by O(sqrt(H_2)) than the integrated H^(3/2) term. Joint continuity in t and the nonzero derivative of the signed divided difference give the root shift by the mean value theorem. The signed pairwise crossing tends to alpha(a0) and the constrained one does too by section 3.
 
-**Remaining work:** independently certify R_t(alpha(a0))>0; develop a second-sensitivity interval certificate for the compact intermediate supercritical regime between this theorem and A10's terminal crossing-motion theorem. These tasks are not required for the local strict-movement conclusion. No new original count.
+**Remaining work after section 5:** develop a second-sensitivity interval certificate for the compact intermediate supercritical regime between this theorem and A10's terminal crossing-motion theorem. These tasks are not required for the local strict-movement conclusion. No new original count.
+
+## 5. Certified positive resolvent derivative and sharp regularity loss
+
+**Second checkpoint:** R_t(alpha(a0))>0. Consequently C=-5 I R_t(alpha(a0))/s_at(a0,alpha(a0))>0 and
+
+    theta(a0+H)=alpha(a0+H)+C H^(3/2)+O(H^2).
+
+The crossing is C^1 but not C^2 through the bifurcation, with theta''(a0+H)=(3C/4)H^(-1/2)+O(1). The shift from the signed root is strictly outward for sufficiently small H>0. The pairwise constrained equality is similarly strictly outward relative to the signed equality for both aspects sufficiently near a0 and the larger above it, including arbitrarily short aspect intervals. At any fixed t in the certified critical root bracket, f(a,t) is C^2 but not C^3 in a at a0, with singular third derivative +(15/4) I R_t(t) H^(-1/2). These differentiability claims use the analytic Puiseux justification of section 4.
+
+Here is an independent continuum enclosure of the coefficient's sign. Use fixed ordinary half-angle chart x=tan(t/2), y=tan(s/2), both in [0,1]. Set A=a^2, ell=1/A, S=sqrt((1-x^2)^2+4 A x^2)/(1+x^2). Write C0=1+xy,E0=1-xy,Q=x+y,D=x-y. With the source Jacobian included the kernel is
+
+    L(x,y)=(1+x^2) A/(2 S) *
+      [ Q/(C0^2+A D^2)^(3/2)-|D|/(E0^2+A Q^2)^(3/2)
+        +E0/(D^2+A C0^2)^(3/2)-C0/(Q^2+A E0^2)^(3/2) ].
+
+This follows from the angular kernel in A84/A75 using sin((t+s)/2)=Q/sqrt((1+x^2)(1+y^2)), the analogous cosine and difference identities, and ds/dy=2/(1+y^2). The forcing is
+
+    g=(1-x^2)(1+x^2)^2/[2 A1 B1 (X B1+Y A1) S],
+    A1=sqrt(1+A x^2), B1=sqrt(1+ell x^2),
+    X=1+(2A-1)x^2, Y=a x(2-ell+ell x^2).
+
+All derivatives are in this fixed chart, not an aspect-dependent angle coordinate. At y=1 the angular kernel vanishes identically; since ds/dy=1 there, the transformed k1 equals -L_y(x,1) from the branch x<=y, including its limit as x approaches 1 from below. That value at 1 can replace A23's arbitrary endpoint value without affecting any integral or interior derivative. Its x derivative on x<1 is -L_xy(x,1). The three unknowns are the signed cumulative V, resolvent R, and signed aspect sensitivity W=V_a:
+
+    (Id+L)V=g,
+    (Id+L)R=k1,
+    (Id+L)W=g_a-L_a V.
+
+The last identity follows by analytic differentiation of the full signed Fredholm equation. In this fixed chart W_x and s_a=-2 W_t have opposite signs. By A10's uniqueness, opposite endpoint signs of W_x locate the critical root. R_x has the same sign as R_t.
+
+The self-contained checker [ellipse_crossing_resolvent30.cpp](../sims/ellipse_crossing_resolvent30.cpp), exact blob f0a7e37de81ba8d03a9ef3f464543ec427c88ade, evaluates two independent interval first derivatives and their mixed derivative of every elementary expression using product and scalar chain rules. It evaluates both smooth branches when a cell meets the diagonal; a derivative at a single diagonal point is unnecessary in an integral. The critical aspect interval is the outward-rounded enclosure of the dossier's exact decimal bracket. It uses closed dyadic cells of width 1/n and geometric positivity L>=0 to intersect each kernel range with [0,infinity). A rigorous row sum bound rho<1 follows from summing all cell upper ranges. For any enclosed forcing b, start every target cell with [-M,M], where M is an outward upper bound for sup|b|/(1-rho); the inverse norm proves this contains the actual solution. Intersect each cell 50 times with b-L times the previous interval solution. This is interval evaluation of the exact fixed point; convergence or discretized approximation is not assumed. Products of all signed ranges are enclosed without a sign assumption about V,W or R. Solve V,R before enclosing the new forcing for W. Finally
+
+    W_x=g_ax-int(L_ax V+L_x W)dy,
+    R_x=-L_xy(x,1)-int L_x R dy.
+
+Continuity of L and bounded regular one-sided L_x,L_ax justify the first spatial differentiation of each integral; no diagonal distribution term occurs at first order. The source endpoint derivative at y=1 uses the x<=y branch. Every target derivative enclosure integrates all source cells. The 32 closed subcells of [1/8,5/32] have width 1/1024, cover the full bracket and include its endpoints.
+
+Replay (assertions enabled, round-to-nearest IEEE binary64, basic operations and sqrt widened one representable value outward; no fast-math or contraction):
+
+    g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math -frounding-math sims/ellipse_crossing_resolvent30.cpp -o /tmp/crossing30
+    /tmp/crossing30 256
+    /tmp/crossing30 512
+
+Local exact outward runs both PASS. Printed endpoints (diagnostic decimals; comparisons in the checker use the stored outward binary64 endpoints):
+
+| n | row-norm upper | W_x(1/8) | W_x(5/32) | R_x over whole bracket |
+|---:|---:|---|---|---|
+| 256 | .509417828691 | [-.143708,-.0651858] | [.0876205,.157093] | [.946530,1.518372] |
+| 512 | .499829738485 | [-.124096,-.0849983] | [.104952,.139534] | [1.048198,1.428307] |
+
+Thus the bracket and sign are proved without floating approximate root finding, sampling of the derivative, or any of the earlier Fourier derivative slab replays. In particular R_x>1 at the critical signed root from n=512, hence R_t=(1+x^2)R_x/2>1/2 there. The lower bound is not needed for section 1's strict-movement transfer. Independent review of the analytic antecedents and interval implementation is requested. **Remaining frontier:** explicit near-threshold extent and all intermediate aspects, not the local displacement sign.
