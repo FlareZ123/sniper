@@ -1,3 +1,6 @@
+## 2026-12-09 08:46 UTC — order-16 exclusion checkpoint
+Exact balanced 8+8 census completed: 847513 qualifying shore-preserving types, k=5 all positive K6; k=6 839191 original K7 and 8322 exact negative same-shore folds; pending zero. This proves order>=17 together with structural/shore-seven results. See problems/bipartite-identification-critical/im-results/balanced-eight-agent42.md and exact source/output. No unbounded solution. Still investigating all eight-shore antichain families and random larger candidates; independent review needed.
+
 ### 2026-12-09 — further progress in lapis incarnation
 
 - MO351610: co-universal pair split lemma excludes complement degree 0 or 1. Minimum-order witness is 3-connected and apex number>=h−3. Explicit degree-four local fold counterexamples in bipartite graphs for every target order>=4 establish sharpness of the Lean lemma.
