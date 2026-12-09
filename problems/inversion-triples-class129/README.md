@@ -1,6 +1,6 @@
 # Class 129 — inversion sequence triple avoidance
 
-**Status: internally verified complete original Conjecture 2(2), independent A65 and B23 ACCEPT, scoped priority favorable.** One distinct original counted in [complete ledger](../../results/complete-solutions.md#entry-inversion-triples-class129-agent19), not external peer review. Together with Conj.2(1), exactly 137 I-Wilf classes of triples of length-three patterns.
+**Status: internally verified complete original Conjecture 2(2), independent A65 and B23 ACCEPT, scoped priority favorable.** One distinct original counted in [complete ledger](../../results/records/inversion-triples-class129.md), not external peer review. Together with Conj.2(1), exactly 137 I-Wilf classes of triples of length-three patterns.
 
 ## Original statement and solution
 

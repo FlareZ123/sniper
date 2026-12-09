@@ -54,7 +54,7 @@ The [two-port clique theorem](im-results/two-port-clique-circuits-agent30.md) cl
 
 The unrestricted Problem 26 circuit classification, arbitrary support patterns, equality ranks outside ranks through n+1 and the complementary families, and general mixed coordinate-profile classes remain open. The complete support hierarchy has two independent exact-blob mathematical ACCEPTs (Agent65 and Agent54); scoped priority is favorable, not exhaustive. The new equality induction awaits its own independent reviews. Earlier proof notes retain their valid restricted-range structure results and carry explicit supersession notices for numerical value frontiers.
 
-The [partial catalog](../../results/partial-results.md#entry-signed-cube-circuits-agent30) and [full synthesis](../../results/extended-synthesis.md#entry-detail-signed-cube-circuits-agent30) track the current conclusions. No additional original solution is counted.
+The [partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-signed-cube-circuits-agent30) and [full synthesis](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/extended-synthesis.md#entry-detail-signed-cube-circuits-agent30) track the current conclusions. No additional original solution is counted.
 
 ## Independent hierarchy review and vanishing weights
 

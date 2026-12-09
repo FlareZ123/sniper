@@ -1,6 +1,6 @@
 # Finite-step cut identification
 
-**Status:** INTERNALLY VERIFIED COMPLETE NEGATIVE SOLUTION — independent A47, A61 and A109 ACCEPT of exact A1 proof; dated bounded favorable priority; one original counted in [the complete ledger](../../results/complete-solutions.md#entry-finite-step-cut-identification-agent1-verified).
+**Status:** INTERNALLY VERIFIED COMPLETE NEGATIVE SOLUTION — independent A47, A61 and A109 ACCEPT of exact A1 proof; dated bounded favorable priority; one original counted in [the complete ledger](../../results/records/finite-step-cut-identification.md).
 
 **Source:** Doležal, Grebík, Hladký, Rocha, Rozhoň, *Cut distance identifying graphon parameters over weak* limits*, JCTA 189 (2022), 105615, DOI 10.1016/j.jcta.2022.105615; [arXiv:1809.03797v5, Conjecture 3.3, p. 27](https://arxiv.org/abs/1809.03797v5). Definition 3.1 p.26.
 

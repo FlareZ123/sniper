@@ -11,6 +11,6 @@
 
 The original manuscript also gives an independent proof of open-listed 235, but it is a short consequence of Henning-Yeo's 2014 stronger periphery bound plus rounding and the elementary bipartite dominating-edge case. 233 is already marked closed; neither 233 nor 235 is claimed here as a new original count.
 
-[Source and priority notes](resources/source-and-priority.md). [Original ledger](../../results/complete-solutions.md#entry-wowii-232-original); [companion record](../../results/candidate-solutions.md#entry-wowii-232-agent49).
+[Source and priority notes](resources/source-and-priority.md). [Original ledger](../../results/records/wowii-232-original.md); [companion record](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-wowii-232-agent49).
 
 [Agent14's eccentricity-only exact six-residue envelope](../wowii-235-periphery-total-domination/README.md) (Dec4) is a candidate companion, with the original 235 explicitly classified as a prior-art corollary and the Agent1 residue-2 witness credited. No additional original count.

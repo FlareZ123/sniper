@@ -13,4 +13,4 @@ Gerry Myerson [asks](https://mathoverflow.net/questions/462981/open-problems-whi
 
 The distinct question requiring at least three points per residue class is not settled here.
 
-The shared original is recorded in the [complete ledger](../../results/complete-solutions.md#entry-irdcs-all-length-minimum-modulus-963-verified). This alternate manuscript remains separately reviewable; the original's verified status rests on the exact Agent50 proof and independent A11/B7 ACCEPTs, not an unreviewed substitution of this argument.
+The shared original is recorded in the [complete ledger](../../results/records/irdcs-all-length-minimum-modulus-963.md). This alternate manuscript remains separately reviewable; the original's verified status rests on the exact Agent50 proof and independent A11/B7 ACCEPTs, not an unreviewed substitution of this argument.

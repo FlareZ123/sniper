@@ -12,7 +12,7 @@
 - For every k>=3 and d>=2 dividing D, a connected k-partite k-uniform D-regular multihypergraph has spanning regular factor degrees exactly 0,d,...,D. Its size is at most k min(d+1,15L-9), L the binary addition-chain length. Unrestricted integer degree monoid d N has lower bound n>=2 log(d)/log(k), so logarithmic growth is sharp in order for fixed k. A connected simple lift uses at most D+1 times as many vertices.
 - If a divisor d<=k-1 of mk does not divide k, every n>=2k fails. Complement symmetry gives positive cases min(k,n-k)<=2; for k=3 and even m this is exact.
 
-[Full proof](im-results/factor-spectrum-agent47.md) (blob 85e30a5fa4116e05867d2b997ae8225d6b4909bd). [Executable checker](sims/check.py), [Lean arithmetic core](sims/FactorSpectrum47.lean) (ten kernel-checked generic lemmas, not the full hypergraph proof). [Partial catalog](../../results/partial-results.md#entry-biregular-factor-spectra-agent47).
+[Full proof](im-results/factor-spectrum-agent47.md) (blob 85e30a5fa4116e05867d2b997ae8225d6b4909bd). [Executable checker](sims/check.py), [Lean arithmetic core](sims/FactorSpectrum47.lean) (ten kernel-checked generic lemmas, not the full hypergraph proof). [Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-biregular-factor-spectra-agent47).
 
 ## Remaining questions
 

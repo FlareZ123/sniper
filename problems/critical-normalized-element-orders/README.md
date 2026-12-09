@@ -17,7 +17,7 @@ M. Tarnauceanu, "Detecting structural properties of finite groups by the sum of 
 - All five cyclic cases reduce to odd cyclic ratios 7/11,27/43,13/27,31/99,211/2475, with necessary distinct odd-prime support sizes 3,3,5,20,751513 respectively. The V4 fourth-value companion needs at least five odd prime divisors. These are lower bounds, not existence or finite upper bounds.
 - At the fifth value, Sylow factors for primes >17 form a normal cyclic Hall subgroup. On the subproduct of those prime powers ≥43, the common action image has order at most four, with an exact coset-product formula.
 
-[Python exact checker](sims/critical_order_sum_agent19.py) `55f6ea48002f260521d97ad18df5956457335c71` and [Lean scalar checks](sims/CriticalOrderSum19.lean) `75120d41fa26f67b718a3f645cbe5be5f8f7a26c` (seven declarations, Lean 4.36.0-rc2, axiom-free) support the bounded calculations. The group-theoretic proofs remain written mathematics. [Partial catalog](../../results/partial-results.md#entry-critical-normalized-element-orders-agent19).
+[Python exact checker](sims/critical_order_sum_agent19.py) `55f6ea48002f260521d97ad18df5956457335c71` and [Lean scalar checks](sims/CriticalOrderSum19.lean) `75120d41fa26f67b718a3f645cbe5be5f8f7a26c` (seven declarations, Lean 4.36.0-rc2, axiom-free) support the bounded calculations. The group-theoretic proofs remain written mathematics. [Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-critical-normalized-element-orders-agent19).
 
 ## Next obligations
 

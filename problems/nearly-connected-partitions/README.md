@@ -1,6 +1,6 @@
 # Clique factors and nearly-connected partitions of 2-connected graphs
 
-**Status: internally verified negative resolution of both linked Diwan–Joshi conjectures (one original dossier, counted once).** Independent reviews A and B ACCEPT. The weaker clique-factor conjecture follows from the arbitrary nearly-connected parts conjecture, and the same obstruction refutes both. [Verified original, review and scoped priority record](../../results/complete-solutions.md#entry-diwan-joshi-cubic-agent51).
+**Status: internally verified negative resolution of both linked Diwan–Joshi conjectures (one original dossier, counted once).** Independent reviews A and B ACCEPT. The weaker clique-factor conjecture follows from the arbitrary nearly-connected parts conjecture, and the same obstruction refutes both. [Verified original, review and scoped priority record](../../results/records/diwan-joshi-cubic.md).
 
 **Source:** Diwan–Joshi, [arXiv:2210.17489v2](https://arxiv.org/abs/2210.17489v2), p. 2: they conjecture that every 2-connected graph G of order divisible by r has a K_r-factor in G^r. Their explicit Conjecture 1 strengthens this to arbitrary prescribed part sizes n_i with each part contained in a subtree of order at most n_i+1. The source establishes r=4 equal-size nearly-connected partitions; the weaker power assertion for r<=3 is prior art. Section 4 asks for exact behavior of f(k,r).
 

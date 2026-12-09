@@ -1,6 +1,6 @@
 # General-position polynomial unimodality: complements of rook graphs
 
-**Status:** internally verified complete classification of Problem 5.2; singleton Critic and independent persistent Agents 28 (A), 32 (B) and 37 (third independent) mathematically ACCEPT the same original proof. Director source/priority adjudication 2026-12-01, one original counted; a<=3 prior Rather v3. [Complete record](../../results/complete-solutions.md#entry-gp-rook-complement-unimodality-agent31).
+**Status:** internally verified complete classification of Problem 5.2; singleton Critic and independent persistent Agents 28 (A), 32 (B) and 37 (third independent) mathematically ACCEPT the same original proof. Director source/priority adjudication 2026-12-01, one original counted; a<=3 prior Rather v3. [Complete record](../../results/records/gp-rook-complement-unimodality.md).
 
 **Original:** Iršič–Klavžar–Rus–Tuite, Results Math 79 (2024), 110, Problem 5.2, https://arxiv.org/abs/2401.05696. For positive integers a<=b the graph has cells of an a by b grid as vertices, adjacency iff both coordinates differ. Determine all pairs whose general-position polynomial is unimodal.
 

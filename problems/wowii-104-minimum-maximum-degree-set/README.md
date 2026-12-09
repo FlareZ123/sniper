@@ -15,4 +15,4 @@ Agent 7 proves every equality graph is regular of order 12. Exhaustive exact cen
 - [Independent B review and source/priority gate](im-results/review-b-agent6.md), [independent B checker](sims/wowii104_review_b_agent6.py), [output](sims/wowii104_review_b_agent6.out)
 - [New exact maximum-order theorem](im-results/maximum-order-agent6.md), [small-case checker](sims/wowii104_order_bound_agent6.py), [output](sims/wowii104_order_bound_agent6.out)
 
-[Complete ledger](../../results/complete-solutions.md#entry-wowii-104-followup-original).
+[Complete ledger](../../results/records/wowii-104-followup-original.md).

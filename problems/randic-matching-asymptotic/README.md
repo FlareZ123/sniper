@@ -1,6 +1,6 @@
 # Sharp Randić minimum at prescribed matching number
 
-**Status:** Internally verified complete original limiting-constant question. [Verified catalog record](../../results/complete-solutions.md#entry-randic-matching-asymptotic-agent16); two independent mathematical reviews ACCEPT, scoped Director disposition 1 December 2026.
+**Status:** Internally verified complete original limiting-constant question. [Verified catalog record](../../results/records/randic-matching-asymptotic.md); two independent mathematical reviews ACCEPT, scoped Director disposition 1 December 2026.
 
 [Self-contained analytic proof](im-results/sharp-asymptotic-agent16.md): for any fractional matching of weight k/2, uniformly over all finite simple graphs, R >= (3/2) k^(2/3)-O(k^(3/5)). Generalized windmills give the matching upper bound even at every sufficiently large prescribed matching number. Thus min_{nu=j} R/j^(2/3) tends to 3/2^(1/3). Also min_{2nu_f=k} R/k^(2/3) and min_{rank(A)=k} R/k^(2/3) tend to 3/2. All three are sharp even over connected graphs. The new mechanism is a degree-threshold cross-edge charge inequality after reserving low-degree fractional-matching weights; no numerical or computational premise. The rank extension uses a rank-induced cycle-cover fractional matching and an explicit parity-adjusted upper construction.
 

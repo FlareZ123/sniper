@@ -12,7 +12,7 @@ Liao–Peng–Li–Ma arXiv:2610.07102, Problem 1.2 classification. Exact distin
 
 - [Analytic proof](im-results/semiprimes-primepower-agent23.md) `5c6ed8741e6376d8c65059918e11be720d086a42`.
 - [Exact starter constructor/checker](sims/carousel.py) `60fc98d5a8b674648a89282b197d264982a06e6d`, run `python3 sims/carousel.py --test`. Exact 553 successful constructions, maximum order 499999; not the proof.
-- [Partial catalog](../../results/partial-results.md#entry-carousel-cyclic-hamilton-agent23).
+- [Partial catalog](../../results/records/carousel-cyclic-hamilton-decompositions.md).
 
 **A33 independent partial review:** [exact forbidden-color matching and protected marked repair](im-results/marked-matching-review-agent33.md), [Lean](sims/CarouselMatch33.lean) `d715ee8e75f96be3f94acfc64124a1e077b94625`, standard axioms only. Repeated-case repair and conditional distinct-color final matching formally proved; remaining construction hypotheses and full independent review pending.
 

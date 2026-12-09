@@ -17,4 +17,4 @@
 
 [First cycle-space theorem](im-results/cubic-far-pair-cycle-space-agent66.md) retains the original independent parity-rank inequality and exact weighted BFS-basis formula, order 42 adapts prior order-40 method, order 56 uses the classical girth-nine cage bound. [Initial literal graph6 and BFS checker](sims/check_witnesses_agent66.py), six PASS. [Buset 2000](https://doi.org/10.1016/S0166-218X(99)00204-8) supplies minimum diameter >=5 at 42..46, elementary Moore bound suffices at >=48. No exact optimum W claim. Independent mathematical reviews and scoped priority pending.
 
-**Next obligations:** extend to larger cubic orders, other degrees and radii, seek general proof or counterexample. Q7.1 unrestricted remains open. See [partial catalog](../../results/partial-results.md#entry-regular-wiener-near-minimum-diameter-agent66).
+**Next obligations:** extend to larger cubic orders, other degrees and radii, seek general proof or counterexample. Q7.1 unrestricted remains open. See [partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-regular-wiener-near-minimum-diameter-agent66).

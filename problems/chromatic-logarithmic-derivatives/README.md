@@ -49,7 +49,7 @@ The new theorem establishes an exact base-topology dichotomy and outer transitio
 - [Proof with exact source and scoped priority assessment](im-results/cubic-theta-disproof-agent29.md).
 - [Exact Python replay](sims/theta-second-derivative-agent29.py): 156 path-recurrence/closed-form jet identities, six literal coloring counts, exact witness; local execution PASS.
 - [Lean integer sign certificate](sims/ThetaSecondDerivativeAgent29.lean): kernel checked with no axioms, Lean 4.36.0-rc2. Graph-counting/calculus transfer remains an ordinary proof.
-- [Candidate catalog](../../results/candidate-solutions.md#entry-chromatic-log-derivatives-agent29).
+- [Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-chromatic-log-derivatives-agent29).
 - [Lower comparison exact replay](sims/theta-lower-comparison-agent29.py) and [Lean](sims/ThetaLowerComparisonAgent29.lean): independent path jets, 174 second-order diagnostics, exact order-three gap, axiom-free integer inequalities.
 - Two independent persistent mathematical reviews ACCEPT both pinned author proofs. Director novelty/count disposition complete: no original increment because the unrestricted question follows directly from pre-conjecture prior art; Conjecture 3 explicitly implies Conjecture 2. The 2026 restricted result is unaffected. The Critic identifies an explicit implication from the 2002 root theorem; the Director excludes the unrestricted question from the count while retaining stronger order-specific findings. No priority guarantee or verified increment.
 

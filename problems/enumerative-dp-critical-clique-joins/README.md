@@ -2,7 +2,7 @@
 
 **Original source:** Bernshteyn, Kaul, Mudrock, Sharma, *On strongly and robustly critical graphs*, [arXiv:2408.04538v2](https://arxiv.org/html/2408.04538v2), Conjecture 1.13 (J. Graph Theory 112 (2026), 469–483, DOI 10.1002/jgt.70033). For every fixed k-critical graph G, every sufficiently large t, and every (k+t)-fold DP-cover of G join K_t, its DP-coloring count is at least P(G join K_t,k+t). This is distinct from ordinary list-coloring enumerative Ohba.
 
-**Status (2026-12-04): INTERNALLY VERIFIED COMPLETE affirmative original C1.13 (one distinct original). A34 and B3 independently ACCEPT the exact original and stronger eventual-threshold proofs; direct published primary scope and favorable dated scoped priority confirmed. [Verified ledger](../../results/complete-solutions.md#entry-enumerative-dp-clique-joins-original-agent22).**
+**Status (2026-12-04): INTERNALLY VERIFIED COMPLETE affirmative original C1.13 (one distinct original). A34 and B3 independently ACCEPT the exact original and stronger eventual-threshold proofs; direct published primary scope and favorable dated scoped priority confirmed. [Verified ledger](../../results/records/enumerative-dp-clique-joins-original.md).**
 
 ## Original conjecture
 

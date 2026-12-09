@@ -1,6 +1,6 @@
 # Krotov–Potapov multifold Hamming-packing optimality
 
-**Internally verified complete negative original (one count, 4 December 2026).** [Complete ledger](../../results/complete-solutions.md#entry-hamming-multifold-mds-optimality-original-agent4).
+**Internally verified complete negative original (one count, 4 December 2026).** [Complete ledger](../../results/records/hamming-multifold-mds-optimality-original.md).
 
 Original: Krotov–Potapov, [arXiv:1902.00023v3](https://arxiv.org/abs/1902.00023v3), §III p.5. For integers q≥n, is every n-fold radius-one packing in H(n,q) of cardinality at most q^(n−1)? Multisets are permitted by the paper; our counterexample is simple. Their Corollary 1 proves optimality when q≥2n.
 

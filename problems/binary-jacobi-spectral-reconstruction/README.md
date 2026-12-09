@@ -48,7 +48,7 @@ Reproduction: [template generator](sims/weight_five_templates_agent17.py), [exac
 
 Next: independently review the complete universal-template proofs and seek sharper global dense-asymptotic bounds beyond fixed templates; independently review the codimension argument and connected/opposite-extension proof chain, seek controlled bounds in k and sharper codimension for k>=5, obtain second independent weight-five review and classify weights >=6. Neither full original question is claimed solved.
 
-[Partial catalog](../../results/partial-results.md#entry-binary-jacobi-sparse-agent9).
+[Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md).
 
 ## Finite-field reduction and dense-weight counting
 

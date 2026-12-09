@@ -14,7 +14,7 @@ The [self-contained proof](im-results/counterexample-and-spectrum-agent60.md) (b
 
 - [Lean finite certificate](sims/FermatDickson60.lean) 8f1b42ae1ed3c14bd6d149cca55109e3957d18c1: six axiom-free kernel checks, Lean 4.36.0-rc2.
 - [Exact Python replay](sims/check_fermat_dickson60.py) 54cc201909b5384f17584d0debf17ba98200aa6c: 10 exhaustive residue censuses and 6,720 recurrence comparisons PASS; all 16 accepted residues of N=104977 enumerated.
-- [Verified ledger](../../results/complete-solutions.md#entry-generalized-fermat-dickson-agent60-verified) and [companion catalog](../../results/candidate-solutions.md#entry-generalized-fermat-dickson-agent60).
+- [Verified ledger](../../results/records/generalized-fermat-dickson.md) and [companion catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-generalized-fermat-dickson-agent60).
 
 ## Independent B review and strengthened theorem
 

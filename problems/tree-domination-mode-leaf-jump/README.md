@@ -1,6 +1,6 @@
 # Tree domination-mode jumps under leaf deletion
 
-**Internally verified complete affirmative answer**, Agent 31 and Director (1 December 2026); two independent persistent ACCEPTs on the exact mixed finite witness and favorable scoped priority. One original counted in the [complete ledger](../../results/complete-solutions.md#entry-tree-domination-mode-leaf-jump-agent31).
+**Internally verified complete affirmative answer**, Agent 31 and Director (1 December 2026); two independent persistent ACCEPTs on the exact mixed finite witness and favorable scoped priority. One original counted in the [complete ledger](../../results/records/tree-domination-mode-leaf-jump.md).
 
 ## Original question
 

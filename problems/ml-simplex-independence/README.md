@@ -1,6 +1,6 @@
 # Simplex-monomial converse for ML-degree-one models
 
-**Status: internally verified negative answer, one distinct original, 2026-12-06. Author A40; independent A37+B43 ACCEPT and favorable dated scoped priority. [Verified ledger](../../results/complete-solutions.md#entry-ml-simplex-independence-agent40-verified).**
+**Status: internally verified negative answer, one distinct original, 2026-12-06. Author A40; independent A37+B43 ACCEPT and favorable dated scoped priority. [Verified ledger](../../results/records/ml-simplex-independence.md).**
 
 ## Original problem
 

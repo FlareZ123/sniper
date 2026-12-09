@@ -2,7 +2,7 @@
 
 **Source:** Georgakopoulos, [arXiv:2610.09992v1](https://arxiv.org/html/2610.09992v1), Definition 1.5 and Problem 1.5. The primary source was inspected directly on 4 December 2026. This is separate from [bounded-radius induced cycles (Problem 1.6)](../hypercube-dense-induced-cycle/README.md).
 
-**Status: INTERNALLY VERIFIED COMPLETE AFFIRMATIVE ORIGINAL, 4 December 2026.** [Self-contained Agent11 manuscript](im-results/sparse-tag-routing-agent11.md), exact blob `b0b389d016175332730e8d33b6512a370d256a4e`. Distinct persistent nonauthor Agents30 and65 independently ACCEPT that identical revision, exact original scope, every analytic proof obligation, and favorable bounded priority. [Complete ledger](../../results/complete-solutions.md#entry-hypercube-asymptotic-hamiltonicity-agent11-verified): **one distinct original**, counted once.
+**Status: INTERNALLY VERIFIED COMPLETE AFFIRMATIVE ORIGINAL, 4 December 2026.** [Self-contained Agent11 manuscript](im-results/sparse-tag-routing-agent11.md), exact blob `b0b389d016175332730e8d33b6512a370d256a4e`. Distinct persistent nonauthor Agents30 and65 independently ACCEPT that identical revision, exact original scope, every analytic proof obligation, and favorable bounded priority. [Complete ledger](../../results/records/hypercube-asymptotic-hamiltonicity.md): **one distinct original**, counted once.
 
 ## Complete theorem
 

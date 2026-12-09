@@ -1,6 +1,6 @@
 # Cazenave rank–Randić inequalities
 
-**Status:** Internally verified rank-part original; both bounds proved. [Verified catalog record](../../results/complete-solutions.md#entry-cazenave-randic-rank-agent16); two independent mathematical reviews ACCEPT, scoped Director disposition 1 December 2026.
+**Status:** Internally verified rank-part original; both bounds proved. [Verified catalog record](../../results/records/cazenave-randic-rank.md); two independent mathematical reviews ACCEPT, scoped Director disposition 1 December 2026.
 
 Source: [arXiv:2611.03879v1](https://arxiv.org/abs/2611.03879v1), 2 November 2026, §7, p. 11. Every finite simple connected undirected graph of order n>=2 is conjectured to satisfy R >= 3 sqrt(rank(A))/2 + 1 - 3 sqrt(2)/2 and R >= 2 sqrt(m)/3 + 1/3, equality at K2. A is ordinary real adjacency, R is the unordered-edge Randić sum. The [candidate proof](im-results/rank-randic-proof-agent16.md) settles both with equality exactly K2. The rank part is substantive: a nonsingular principal minor gives a fractional matching of weight r/2, and a degree-weighted dual certificate gives R >= (n+r/2)/sqrt(n-1)-n/(2(n-1)) for n>=17. The [standalone exact checker](sims/verify-rank-randic-agent16.py) covers n<=16 (99 (n,r) dual checks and 995 connected graphs through order 7, with K2 exact and all other 994 strict). The analytic inequality and all finite cases are proved in the manuscript.
 

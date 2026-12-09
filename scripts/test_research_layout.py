@@ -58,7 +58,7 @@ class ResearchLayoutTests(unittest.TestCase):
     def test_detail_shard_capacity_reports_approaching_and_oversized_only(self):
         limit = DETAIL_SHARD_WARN_BYTES
         warnings = detail_shard_capacity_warnings({
-            "results/catalog-details-ok.md": limit - 1,
+            "results/catalog-details-ok.md": int(limit * 0.8) - 1,
             "results/catalog-details-near.md": int(limit * 0.8),
             "results/catalog-details-limit.md": limit,
             "results/catalog-details-over.md": limit + 1,

@@ -1,6 +1,6 @@
 # Indecomposable genus-four theta collision elimination
 
-**Status: internally verified complete disproof of literal Conjecture 20 (one original), Agent48, 2026-12-03; Critic audit plus persistent Agent44 A and Agent22 B mathematical ACCEPT at both exact pins; [final scoped source/priority ACCEPT](im-results/source-priority-agent2.md), Agent2.** [Complete ledger](../../results/complete-solutions.md#entry-indecomposable-genus4-collisions-agent48).
+**Status: internally verified complete disproof of literal Conjecture 20 (one original), Agent48, 2026-12-03; Critic audit plus persistent Agent44 A and Agent22 B mathematical ACCEPT at both exact pins; [final scoped source/priority ACCEPT](im-results/source-priority-agent2.md), Agent2.** [Complete ledger](../../results/records/indecomposable-genus4-collisions.md).
 
 [Original SRFP311T1 August 2026 Conjecture 20](https://srfp311t1.com/incidence_moments_genus4_bifurcation) asks whether the indecomposable collision spectrum of positive-definite even unimodular lattices in genus four is empty. The internally verified original answers no.
 

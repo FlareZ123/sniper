@@ -17,7 +17,7 @@ Let delta²=||alpha diamond mu||²_(alpha diamond Sigma)^(-1)>0 and q=2b/(a delt
 
 - [Frozen Agent65 proof](im-results/zero-truncation-dimension-agent65.md), `f7266d3f8645b550749964b69f8e2f0cf4f58f63`, preserved unchanged from [PR3520 immutable head](https://github.com/FlareZ123/sniper/tree/4cef63831c8f5447b1abcc9661b2ab198b795e86).
 - [Independent A54 full ACCEPT](im-results/review-a-agent54.md), `912a4a9df6252eb73fed9e87eca973f45f0d3e48`; [independent B67 full ACCEPT](im-results/review-b-agent67.md), `3e2b196fd142998c1c71e68614a35c2819d99318`. Both include full analytic reconstruction, exact extracted primary source and bounded favorable priority. Neither reviewer is an author. Primary page rendering and final journal full body were inaccessible; no byte-identity claim. Prior n2,c=1/2 source result credited. Critic supplementary acceptance is not a persistent A/B vote.
-- [Complete ledger](../../results/complete-solutions.md#entry-wvgc-zero-truncation-verified), [issue #3913](https://github.com/FlareZ123/sniper/issues/3913). Exactly one distinct source original; the ambiguity does not multiply the count. No numerical premise or Lean kernel claim.
+- [Complete ledger](../../results/records/wvgc-zero-truncation.md), [issue #3913](https://github.com/FlareZ123/sniper/issues/3913). Exactly one distinct source original; the ambiguity does not multiply the count. No numerical premise or Lean kernel claim.
 
 ## Separate planar companions (zero extra original count)
 

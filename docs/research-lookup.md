@@ -1,10 +1,12 @@
 # Targeted research lookup and review pins
 
+> **Current results are individual files in `results/records/`.** Tool examples below that name a result catalog, root synthesis entries, or detail shards are historical only. Run them on an explicit [pre-migration revision](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/docs/research-lookup.md); do not use their output as the live review queue.
+
 [Repository conventions and navigation](../README.md). Run shell commands from the repository root unless noted otherwise.
 
 ## Targeted research lookup
 
-The seven authoritative portfolio and results documents are maintained in place: the portfolio, root synthesis, three catalogs, extended synthesis and current-findings detail. Both companions are included in evidence lookup when present; older committed revisions may not contain them. To retrieve evidence linked to one exact problem directory without loading all catalogs into context, run the read-only [research lookup](../scripts/research_lookup.py) against a committed revision:
+Start with the exact problem row in [the portfolio](../problems/README.md), then its dossier. The individual record in [`results/records/`](../results/records/) identifies the distinct original, precise proof revision, and status. Older catalog excerpts are available historically; the commands immediately below describe the legacy lookup and should use an explicitly pinned old checkout for catalog coverage.
 
 ```sh
 python3 scripts/research_lookup.py ferrers-rook-gonality
@@ -51,6 +53,7 @@ Catalog and synthesis compaction can forward secondary evidence and exact link-t
 ```js
 // Paste problemDossier and, for large indexes, the canonicalIndexReader helpers.
 text(await problemDossier({slug:"ross-edge-reconstruction",scope:"candidate",
+  revision:"c42b82b4b055bbfdbaa92e3b62843de8a421db2d",
   includeDetails:true,detailFiles:["catalog-details-20261204-organizer-capacity-0253.md"]},
   canonicalIndexReader(tools)));
 ```
@@ -65,7 +68,7 @@ With detail following enabled, different canonical source scopes can reach overl
 
 For exact **catalog anchor** handoffs (including promotions and historical synthesis), the optional read-only [connector catalog excerpt](../scripts/connector_catalog_entry.js) avoids dumping a giant catalog or guessing line boundaries. Paste `catalogEntry` into Code Mode and call `text(await catalogEntry({catalog:"candidate",anchor:"entry-short-spider-agent31"}))`. Choose `complete`, `candidate`, `partial`, `extended` or `current` from the linked filename; the helper reads only that catalog at a single resolved commit, rejects absent or ambiguous explicit anchors, and returns a bounded structural excerpt, its line range, catalog blob SHA, pinned URL and any simple anchored cross-catalog links (such as promotion redirects). For long entries, pass the returned `revision` and `page.nextOffset` as `offset`; the default page is 4,000 Unicode code points, with `limit` up to 8,000. The locator recognizes both canonical `name` and legacy `id` markers at pinned revisions; `anchorAttribute` identifies the spelling, and a duplicate name across either spelling is ambiguous. New and corrected records still use `<a name="entry-…"></a>`; the navigation audit continues to flag noncanonical `id` markers. The boundaries use visible headings, anchors and top-level bullets, not mathematical semantics: surrounding unanchored material can be relevant, and the excerpt is not a completeness or review claim. Full catalog content is fetched inside the tool execution, but only the bounded excerpt enters the conversation. If history pruning removes the discovery commit, omit `revision` and pass the previously returned full `blob` as `expectedBlob`, retaining the exact catalog, anchor or slug and offset. A fresh revision is usable only if the catalog blob is identical; otherwise rediscover. Later pages require a revision or expected blob. Fresh-head reads retry a disappearing commit up to twice; an explicitly requested revision is never silently replaced. No writes, locks or CI runs. Offline regression tests: `node scripts/test_connector_catalog_entry.js`. To discover exact anchors when only a problem slug is known, call `text(await catalogEntry({catalog:"candidate",slug:"square-pi-extremal"}))` instead of supplying `anchor`. This returns at most 20 structural entries by default (up to 40), their exact anchors, pinned line ranges and direct matching-link locations. Choose the next page using the returned `revision` and `page.nextOffset` (offset counts entries, not characters). Then pass a returned `anchor` and the same revision to the excerpt mode. Discovery matches simple relative links to the exact problem directory, skips fenced examples, and separately reports unassigned matching lines and ambiguous matching anchors; inspect those manually. No match is not evidence that no proof or review exists.
 
-For bounded detail shards, use the exact linked basename as the catalog selector (for example `catalogEntry({catalog:"catalog-details-20261204-organizer-0018-partial.md",anchor:"entry-overflow-partial-bounded-clique-width-domatic-partial-scope",revision})`). `catalogLinks` in canonical excerpts and root synthesis excerpts includes simple same-directory detail-shard anchor links; follow them at the same revision and paginate as usual. The detail excerpt exposes its canonical backlink and proof links. The `all` selector still scans only the five canonical detailed catalogs: shards are linked continuations, not additional result records or counts. No directory-wide shard scan is needed.
+For bounded detail shards, use the exact linked basename as the catalog selector (for example `catalogEntry({catalog:"catalog-details-20261204-organizer-0018-partial.md",anchor:"entry-overflow-partial-bounded-clique-width-domatic-partial-scope",revision:"c42b82b4b055bbfdbaa92e3b62843de8a421db2d"})`). `catalogLinks` in canonical excerpts and root synthesis excerpts includes simple same-directory detail-shard anchor links; follow them at the same revision and paginate as usual. The detail excerpt exposes its canonical backlink and proof links. The `all` selector still scans only the five canonical detailed catalogs: shards are linked continuations, not additional result records or counts. No directory-wide shard scan is needed.
 
 If you know a problem slug but not which catalog contains its records, call `text(await catalogEntry({catalog:"all",slug:"integer-partition-polytope"}))`. This searches the five detailed catalogs at one immutable revision, returns at most four records per catalog by default (set `limit` to 1–8), and reports per-catalog matching-entry counts, unassigned matching lines, ambiguous anchors and continuation offsets. Each catalog is read once per scan. Use an individual catalog selector with its `page.nextOffset`, the same slug and the returned `revision` for later pages; if that revision is pruned, the individual catalog's returned `blob` can be used as `expectedBlob`. `all` accepts slug discovery only, no nonzero offset or expectedBlob. A missing catalog fails the scan; if a fresh head disappears, the entire scan retries without mixing revisions. Counts are structural navigation records, never distinct solutions. Pass `canonicalIndexReader(tools)` as the second argument when the indexes require immutable blob reads.
 
@@ -85,19 +88,14 @@ At a 2 December 2026 survey, `problems/` had 581 direct entries and the reposito
 
 ### Targeted connector-only results synthesis
 
-The authoritative [results index](../results/README.md) contains both anchored and unanchored cross-problem summaries. To read only the entries linked to an exact problem directory, paste the optional read-only [synthesis locator](../scripts/connector_synthesis_entries.js) into Code Mode:
+Pin the branch revision first. Use [direct Git-tree navigation](#connector-only-direct-directory-navigation) on `results/records/` and fetch the matching Markdown record(s) at that same revision. A suffix may identify a source question distinct from others in the same dossier. If the filename is not obvious, find the source question in the portfolio or dossier and check record titles and dossier links. Exact proof and reviews come from the record and dossier, not from a root synthesis paragraph.
 
-```js
-text(await synthesisEntries({slug:"minimal-fort-exponential-growth"}));
+Local example (the literal revision must identify the snapshot you intend to use):
+
+```sh
+git ls-tree --name-only "$revision:results/records"
+git show "$revision:results/records/example-q2.md"
 ```
-
-Discovery returns up to 20 structural blocks (maximum 40) with pinned line ranges, headings and counts. Use the returned `revision`, `slug` and exact entry `line` to retrieve a bounded excerpt:
-
-```js
-text(await synthesisEntries({slug:"minimal-fort-exponential-growth",revision:"<returned SHA>",line:9}));
-```
-
-Use the actual returned line rather than the illustrative number above. Continue using the same revision, line and `page.nextOffset` for up to 8,000 Unicode code points per page (4,000 default). The locator matches simple relative links to the exact problem directory, ignores fenced examples, handles unanchored bullets and paragraphs, and includes direct catalog anchor links. If a pinned commit is pruned, omit `revision` and pass its returned full `blob` as `expectedBlob` with the same slug, line and offset; the helper accepts a fresh revision only when the root synthesis blob is identical, and otherwise requires rediscovery. Later pages require a revision or expected blob. It fetches the root synthesis internally but emits bounded results; it does not search arbitrary name mentions, prove completeness or infer mathematical status. For a complete evidence inventory or exact catalog record, use the existing dossier and catalog helpers. Offline tests: `node scripts/test_connector_synthesis_entries.js` (also included in manual layout diagnostics). Keep the results count and catalog navigation at the top of `results/README.md`; put new or revised cross-problem summaries under the appropriate findings heading, not above navigation. Preserve existing anchor and evidence links.
 
 ### Find a problem before its exact slug is known
 
@@ -137,6 +135,7 @@ For a known exact evidence path, use `targetPath` instead of a directory prefix.
 ```js
 text(await canonicalNavigationAudit({
   source:"catalog-details-20261206-organizer-heading-accounts.md",
+  revision:"c42b82b4b055bbfdbaa92e3b62843de8a421db2d",
   targetPath:"results/README.md"
 }, canonicalIndexReader(tools)));
 ```
@@ -163,77 +162,15 @@ Live example: at commit `0d0224ce2796a9ed5c02baa89867a511038a1c77`, arXiv:2404.0
 
 ## Candidate review leads without a known problem slug
 
-The candidate catalog includes pending originals, already-promoted anchors, prior-resolved questions and independent companions; a search for `pending` anywhere in it is not a review queue. The optional [candidate review lead locator](../scripts/connector_candidate_review_leads.js) makes **literal**, bounded searches of unique visible anchored records, with a separate leading-text scope to reduce matches to later companion discussion. It reads the canonical candidate catalog at an immutable revision through the existing hash-checked blob reader. It creates no generated index, assignment, approval gate, review verdict or verified count.
+Read status lines in the current record directory, not arbitrary mentions of “candidate” or “ACCEPT”. For a local checkout, search the pinned revision without changing it:
 
-Paste `isCanonicalIndexPath`, `gitTextBlobIdentity` and `canonicalIndexSnapshot` from [the canonical reader](../scripts/connector_index_snapshot.js), followed by `candidateLeadSearch` and `candidateReviewLeads` from the new helper into Code Mode. For example:
-
-```js
-const q = {
-  terms: ["ACCEPT", "pending"],
-  exclude: ["internally verified", "prior-resolved"],
-  scope: "lead",
-  limit: 10
-};
-const r = await candidateReviewLeads(q);
-text(r);
-if (r.page.nextOffset !== null) {
-  text(await candidateReviewLeads({...q, revision: r.revision,
-    expectedBlob: r.blob, offset: r.page.nextOffset}));
-}
+```sh
+git grep -l '^\*\*Status:\*\* Candidate[[:space:]]*$' "$revision" -- results/records/
 ```
 
-- `scope: "lead"` searches the heading (if present) plus a bounded first explicit status field, leading bold span or plain-body prefix. It reports which form was used; a bold title or plain prefix is **not** an interpreted status. `leadCodePoints` defaults to 320 and may be 80–640.
-- `scope: "opening"` is the intermediate choice when the leading bold span is merely a title and the main status follows it. It searches the heading plus the first visible body line, bounded by `openingCodePoints` (default 640, range 80–1200 Unicode code points). For documented compacted records it stops before the exact generated evidence-inventory markers; it does not search forwarded accounts or later body lines. Results include `opening`, `openingTruncated`, and `inventoryExcluded`. Use the same query above with `scope: "opening"`; inspect the full original record and distinguish original versus companion obligations before assigning or reviewing. The prefix is literal Markdown, including any inline links before the boundary, and can still mention companions or prior resolutions. No candidate classification is inferred.
-- `scope: "record"` requires all terms to occur together on one visible structural line; exclusions apply to that line, not all other claims in the record. Use it for deeper textual discovery, not to infer the status of an original from a companion.
-- Search terms and exclusions are literal substrings, case-insensitive by default; `caseSensitive: true` distinguishes uppercase review identifiers from ordinary prose. Multiple terms must all match the selected scope. Output is bounded to 30 records per page, with exact revision/blob, anchor, line range, leading text and up to six literal problem-relative links. Those links are navigation hints, not checked proof identities.
-- Ambiguous, consecutive/empty alias anchors and unrecognized records are counted and skipped; fenced examples are ignored. Unanchored text, alternative notation, forwarded detail accounts and longer leads can contain additional evidence. No match is not evidence that an obligation is absent. Use the existing exact catalog locator, dossier, review-pin census and current Issues/leases to check a promising record; do not treat search hits as distinct problems or promote a candidate from search results. The Director still coordinates assignment, and independent reviews must reconstruct the actual proof and source/priority evidence.
+Connector-only readers can page the complete direct results-record tree at the same revision and read individual record files. Open the dossier and inspect the proof pin and the exact outstanding check; `Candidate` may mean both mathematical reviews accepted and only a literature check remains. For duplicate detection compare the original question and the proof revision rather than a title or a shared file alone.
 
-For a local copy of catalog text, `candidateLeadSearch(markdown, query)` is pure and makes no network calls. Run `node scripts/connector_candidate_review_leads.js` for offline regression checks (lead versus later companion, explicit status, case sensitivity, Unicode/CRLF, malformed/alias anchors, literal co-occurrence, opening status/inventory separation and Unicode bounds, pagination and pinned reader arguments).
-
-### Batch portfolio-to-candidate review navigation
-
-The optional [portfolio/candidate navigation helper](../scripts/connector_candidate_portfolio_navigation.js) joins literal status-column queries in the portfolio to uniquely anchored visible candidate records at one hash-checked immutable revision. It uses exact normalized relative file paths shared by the portfolio row and candidate record (restricted to the row's own problem directory; README and resources links excluded), or an explicit candidate catalog fragment in the row. This avoids comparing titles or assuming one problem directory equals one original. It does not infer a review verdict, priority, novelty, distinct problem count or assignment.
-
-Paste `candidatePortfolioNavigation` and `candidatePortfolioReviewNavigation` with the canonical reader and index-session functions into Code Mode. For example, find written complete-candidate statuses mentioning ACCEPT, then inspect the linked records, their exact proof manuscripts and independent reviews:
-
-```js
-const s = await openCanonicalIndexSession();
-const q = {statusTerms: ["complete", "candidate", "accept"], limit: 10};
-const r = await candidatePortfolioReviewNavigation(q, s);
-text(r);
-if (r.page.nextOffset !== null) text(await candidatePortfolioReviewNavigation(
-  {...q, revision: r.revision, expectedPortfolioBlob: r.blobs.portfolio,
-   expectedCandidateBlob: r.blobs.candidate, offset: r.page.nextOffset}, s));
-```
-
-Use `statusExclude` for literal exclusions and `linkFilter: "unlinked"` or `"multiple"` for navigation gaps/ambiguities. Unlinked does **not** mean an absent candidate or stale status. A shared path is not a proof identity or reviewed blob match; cross-references, companion results and several distinct originals may share it. The result retains separate portfolio rows (even within one slug), exact candidate anchor and evidence line witnesses, counts of multiple matches, clipped previews, explicit unresolved anchors and skipped structural layouts. The portfolio status is quoted, not reclassified. Simple relative links only; fragments are ignored for file-path equality, percent escapes decoded, complex/reference links, fenced examples, HTML comments, unanchored text and forwarded accounts excluded. Direct anchor links are literal navigation even if they refer to a different slug. Use exact catalog and dossier locators for those accounts; no hit proves absence. `maxRecords` (1–12), `maxEvidence` (1–8) and `limit` (1–30 rows) bound output; totals are navigation counts, not solution counts. Reuse the same session/revision on later pages, with both returned blob IDs where possible. If history pruning removes the revision, rediscover; never silently mix snapshots.
-
-Offline: `node scripts/connector_candidate_portfolio_navigation.js`. The pure join also works on local text with `candidatePortfolioNavigation(portfolioText, candidateText, query)`. Live smoke at `ec736de09c96ea0579fb1d5d372feab8c2730851`: the literal `complete` + `candidate` + `accept` status query selected 63 of 885 parsed rows; 61 had exact navigation matches, two had none, and seven had multiple matches (615 recognized of 618 visible candidate anchors). These are snapshot navigation measurements, not judgments on those candidates.
-
-### Candidate-to-complete ledger artifact overlap
-
-The optional [candidate-to-complete navigation helper](../scripts/connector_candidate_complete_navigation.js) helps a reviewer distinguish a genuinely separate pending artifact from a candidate that already references a complete-ledger record. It joins **literal** direct links in the two canonical catalogs at one immutable revision, not titles or inferred mathematical identity. Paste its first two functions with `connector_index_snapshot.js` and `connector_index_session.js` into Code Mode. Use a single session for discovery and follow-up queries:
-
-```js
-const session = await openCanonicalIndexSession({transport:"blob"});
-text(await candidateCompleteNavigation({
-  revision:session.revision,
-  anchor:"entry-apn-triplicate-differential-sets-agent5",
-  relation:"related",limit:5,maxMatches:3,maxArtifacts:3
-},session));
-```
-
-For batch navigation, omit `anchor`. Use `terms` and `exclude` (up to eight literal strings each) to restrict the case-insensitive title/first-body-line opening preview (first 640 Unicode code points); this is not semantic status classification. For example, `terms:["B pending"],exclude:["internally verified"],relation:"exact-pin"` finds literal opening leads that share a path and hash with the complete ledger. A shared review file may concern a different original or a pending companion. Do not interpret that query as a list of completed or redundant reviews.
-
-Choose `relation:"related"` (default: any exact cross-catalog fragment or common local artifact path), `"crosslink"` (direct candidate-to-complete or complete-to-candidate anchored link), `"exact-pin"` (same path and at least one common literal hash), `"disjoint-pins"` (both catalogs give hashes for the same path but the two sets are disjoint), `"unpinned-path"` (at least one side has no recognized adjacent hash), `"same-path"` or `"none"` (no recognized relation). The output preserves link direction, exact fragment spelling, path, source line, literal hash syntax and bounded occurrences from both records. An explicit `blob SHA` and an unlabeled adjacent code-span hash are distinguished; neither is checked against the live artifact here. Check the actual proof and its reviewed revision with the [review-pin census](#bulk-connector-review-pin-census) or [exact revision delta](#inspect-a-reviewed-to-current-text-revision-without-rereading-unchanged-lines), then inspect the source statement and independent reviews.
-
-The parser recognizes unique explicit heading and top-level bullet anchors (including trailing anchors) and groups consecutive unique standalone markers before the same record as navigation aliases. It reports alias and skipped-anchor coverage and unresolved explicit links; these are structural records, **not counts of distinct originals**. Fenced/commented/inline-code examples, external and complex links, resources and README paths, unanchored material, and forwarded detail-shard text are out of scope. An unmatched record is not evidence that no proof or review exists. Follow exact detail links through the problem dossier when needed.
-
-Use `offset` and the returned `page.nextOffset` at the same `revision` or session (limit 1–30, `maxMatches` 1–12, `maxArtifacts` 1–8). Returned catalog blob IDs can be supplied as `expectedCandidateBlob` and `expectedCompleteBlob` to guard an exact handoff. The session verifies the canonical index bytes and reuses them; no proof contents are downloaded by this locator. No write, review verdict, research gate, assignment, originality conclusion or verified-count decision is made. Offline regression: `node scripts/connector_candidate_complete_navigation.js`; the manual repository-layout diagnostic includes it.
-
-### Check for potentially misplaced candidate evidence
-
-When a catalog review bullet appears under an unrelated problem, run the optional `candidateForeignEvidenceLeads(markdown, {offset: 0, limit: 15})` from the same helper on a pinned candidate snapshot. For example, obtain `const snap = await canonicalIndexSnapshot({path: "results/candidate-solutions.md"});` and then `text({revision: snap.revision, blob: snap.sha, ...candidateForeignEvidenceLeads(snap.content)});`. Use the same revision for later pages. It reports labeled evidence bullets whose simple problem-local links all point to one different problem, only when source and unique possible destination are both recognized standalone slug-owned headings. It skips fenced examples, ambiguous anchors and mixed-problem links. This is a conservative navigation hint, not a proof review or automatic relocation: legitimate cross-problem links can match, and many record layouts are deliberately skipped. Inspect the complete source and destination and preserve the literal evidence, pins and anchors in an ordinary guarded checkpoint if a real misplacement is confirmed. No new research gate, task or count. The existing offline tests include the routing fixtures.
+[Archived catalog review and overlap tools](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/docs/research-lookup.md#candidate-review-leads-without-a-known-problem-slug) still apply to snapshots with those catalogs. They do not describe the live queue.
 
 ## Proof revision checks
 

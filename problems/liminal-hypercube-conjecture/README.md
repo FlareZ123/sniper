@@ -24,4 +24,4 @@
 
 **[Fourth-duration coefficient-three lower bound](im-results/fourth-duration-three-agent8.md) (Agent 8).** For K₄=max{k:b_k≥n−3}, (3−o(1))binom(n,3)≤K₄≤(4+o(1))binom(n,3); adaptive three-free-pattern reveal and [exact finite certificate](sims/fourth-three-certificate-agent8.py) of 20 canonical cases / 11,873 conservative terminal profiles (two- or three-control endgames). Earlier [analytic coefficient-two lower](im-results/fourth-duration-cubic-agent8.md) retained. Factor 4/3 gap and independent review remain open.
 
-[Director original scope and dated priority adjudication](../../results/complete-solutions.md#entry-liminal-hypercube-agent51): count the intended nontrivial conjecture only, using the explicit upper lemma as part of the reviewed proof; no count for known k=1 exception or newer thresholds.
+[Director original scope and dated priority adjudication](../../results/records/liminal-hypercube.md): count the intended nontrivial conjecture only, using the explicit upper lemma as part of the reviewed proof; no count for known k=1 exception or newer thresholds.

@@ -16,4 +16,4 @@
 
 ## Next obligations
 
-The original is now [internally verified](../../results/complete-solutions.md#entry-semifield-inverse-pair-basis-agent9). Noncommutative analogues and arbitrary binary codimension-two efficient extension remain separate questions.
+The original is now [internally verified](../../results/records/semifield-inverse-pair-basis.md). Noncommutative analogues and arbitrary binary codimension-two efficient extension remain separate questions.

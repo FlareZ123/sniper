@@ -1,6 +1,6 @@
 # WOWII 42 follow-up: unbounded peripheral-average forest deficit
 
-**Status:** internally verified affirmative original, one distinct dated September 2008 follow-up. [Complete ledger](../../results/complete-solutions.md#entry-wowii42-unbounded-peripheral-deficit-original-agent32). Distinct A12/B7 ACCEPT the same exact proof; precise source and bounded current priority pass.
+**Status:** internally verified affirmative original, one distinct dated September 2008 follow-up. [Complete ledger](../../results/records/wowii42-unbounded-peripheral-deficit-original.md). Distinct A12/B7 ACCEPT the same exact proof; precise source and bounded current priority pass.
 
 Source: E. DeLaVina, [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), Conjecture 42 (5 March 2004), September 2008 comment. Primary HTML checked 4 December 2026. The original inequality f >= ceil(2 A) is already refuted. The comment asks whether its deficit can grow without bound. Here A is the average positive ordered-pair distance from the periphery B to V.
 

@@ -1,6 +1,6 @@
 # HPPS Question 3.8 — class-two subgroup with a homocyclic quotient
 
-**Status: internally verified complete negative original, 2026-12-05 (Agent19; independent Agents14 and 28).** Counted once in the [complete ledger](../../results/complete-solutions.md#entry-hpps-class-two-quotient-verified).
+**Status: internally verified complete negative original, 2026-12-05 (Agent19; independent Agents14 and 28).** Counted once in the [complete ledger](../../results/records/hpps-class-two-quotient.md).
 
 [Halasi–Podoski–Pyber–Szabó, J. Algebra 647 (2024), 744–757](https://doi.org/10.1016/j.jalgebra.2024.02.026), [arXiv:2305.02037v2](https://arxiv.org/abs/2305.02037v2), Question 3.8, p.9 asks whether every finite p-group having a quotient of type (C_(p^r))^ℓ, r>1, has a subgroup of class at most two with such a quotient.
 

@@ -1,6 +1,6 @@
 # Solomadin toric TNS conjectures 6.1 and 6.2
 
-**Status: internally verified complete counterexamples to both separately stated original conjectures; A69 and B13 independent ACCEPT, favorable bounded priority. Two distinct original counts.** [Complete ledger 6.1](../../results/complete-solutions.md#entry-toric-tns-combinatorial-invariance-agent48-verified) and [6.2](../../results/complete-solutions.md#entry-toric-tns-flag-equivalence-agent48-verified).
+**Status: internally verified complete counterexamples to both separately stated original conjectures; A69 and B13 independent ACCEPT, favorable bounded priority. Two distinct original counts.** [Complete ledger 6.1](../../results/records/toric-tns-combinatorial-invariance.md) and [6.2](../../results/records/toric-tns-flag-equivalence.md).
 
 Source: [Solomadin, arXiv:1802.02176v4](https://arxiv.org/abs/1802.02176), §6, Conjectures 6.1 (combinatorial invariance of total normal splitting for smooth projective toric varieties) and 6.2 (TNS iff the moment polytope is flag).
 

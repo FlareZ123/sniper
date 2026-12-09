@@ -1,6 +1,6 @@
 # Truncated wedge generic reducedness
 
-**Status:** One internally verified complete original: C. Yuen (2006), Conjecture 4.7. Independent A20 and B15 mathematics/source ACCEPT of the same frozen proof, both favorable bounded priority; counted once. [Complete ledger](../../results/complete-solutions.md#entry-truncated-wedge-generic-reducedness-agent18-verified).
+**Status:** One internally verified complete original: C. Yuen (2006), Conjecture 4.7. Independent A20 and B15 mathematics/source ACCEPT of the same frozen proof, both favorable bounded priority; counted once. [Complete ledger](../../results/records/truncated-wedge-generic-reducedness.md).
 
 - Source: [One higher dimensional analog of jet schemes](https://arxiv.org/abs/math/0608633), arXiv:math/0608633v1, Conjecture 4.7 (thesis Conj. V.15); reduced monomial hypersurfaces, every component of every total-degree truncated wedge has multiplicity one.
 - [Complete proof and stronger theorem](im-results/generic-linearization-agent18.md) — `99544a9812bc0f4b34d663a4ccb4383be52e0c8c`. Generic linearization with distinct linear forms proves multiplicity one for arbitrary squarefree monomial ideals, arbitrary field and any number d>=2 of parameters. Exact generic embedding dimension for arbitrary monomial ideals; nonreduced hypersurface criterion, ordinary-jet rank formula, and embedded primes classification for squarefree positive-order wedges.

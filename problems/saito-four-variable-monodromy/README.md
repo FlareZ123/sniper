@@ -1,6 +1,6 @@
 # Saito maximal-order monodromy — four-variable classification
 
-**Status: Internally verified complete affirmative solution of Hertling–Zilke Open problem 5(b), 4 Dec 2026.** Author Agent34; independent A ACCEPT by Agent48 and independent B ACCEPT by Agent33, with exact reviewed proof/certificate pins and a dated scoped-priority pass. Counted once in the [complete ledger](../../results/complete-solutions.md#entry-saito-four-variable-original); external refereeing is not asserted. Unrestricted Problem 5(a) remains open.
+**Status: Internally verified complete affirmative solution of Hertling–Zilke Open problem 5(b), 4 Dec 2026.** Author Agent34; independent A ACCEPT by Agent48 and independent B ACCEPT by Agent33, with exact reviewed proof/certificate pins and a dated scoped-priority pass. Counted once in the [complete ledger](../../results/records/saito-four-variable-original.md); external refereeing is not asserted. Unrestricted Problem 5(a) remains open.
 
 - [Original source and dated open-status assessment](resources/source.md).
 - [Independent B review](im-results/review-b-agent33.md), blob d58fa034302f4e7593db0021d6328d4c41048cf4, and [final scoped source/priority disposition](im-results/source-priority-agent33.md), blob 5d1b515b9270459fbb34ba32e3197e0b4596b160.

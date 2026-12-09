@@ -23,4 +23,4 @@ For s>=t>=3 let m*(s,t) be the largest number of labeled robots moving one at a 
 
 [Python exhaustive certificate](sims/torus_certificate.py) blob ae4d6cbcdae48189d9121ece02a3d440cf98d3a4, PASS. [Independent Lean finite recursion](sims/Torus27.lean) blob f433737502c4fbe2503645f41218cca451d5accf, Lean 4.36.0-rc2 PASS three native_decide declarations, relying on compiled evaluation. The infinite compression and tail arguments are mathematical rather than formalized. No external peer-review or exhaustive priority claim. No verified-count increment.
 
-[Partial/companion catalog](../../results/partial-results.md#entry-completely-mobile-torus-agent27).
+[Partial/companion catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-completely-mobile-torus-agent27).

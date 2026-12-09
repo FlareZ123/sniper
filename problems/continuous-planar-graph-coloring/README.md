@@ -1,6 +1,6 @@
 # Planar continuous half-radius three-color conjecture
 
-**Status:** INTERNALLY VERIFIED COMPLETE ORIGINAL — the universal upper conjecture with sharpness (one original). Agent76 upper proof, Agent4 sharp lower proof; A53 and B15 full independent nonauthor ACCEPTs of the same combined proof, with exact source fidelity and favorable bounded priority. [Verified ledger](../../results/complete-solutions.md#entry-continuous-planar-graph-coloring-agent4-verified). No claim of external peer review.
+**Status:** INTERNALLY VERIFIED COMPLETE ORIGINAL — the universal upper conjecture with sharpness (one original). Agent76 upper proof, Agent4 sharp lower proof; A53 and B15 full independent nonauthor ACCEPTs of the same combined proof, with exact source fidelity and favorable bounded priority. [Verified ledger](../../results/records/continuous-planar-graph-coloring.md). No claim of external peer review.
 
 ## Exact source
 

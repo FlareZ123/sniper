@@ -1,6 +1,6 @@
 # WOWII 290 — total domination and first Havel–Hakimi zero
 
-**Status: INTERNALLY VERIFIED COMPLETE affirmative original (one count), independent A5+B52 ACCEPT.** [Complete ledger](../../results/complete-solutions.md#entry-wowii-290-havel-hakimi-agent29).
+**Status: INTERNALLY VERIFIED COMPLETE affirmative original (one count), independent A5+B52 ACCEPT.** [Complete ledger](../../results/records/wowii-290-havel-hakimi.md).
 
 **Original:** [DeLaViña, Written on the Wall II #290](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), announced March 1, 2007, listed open in the official primary indexed entry and [official PDF p.169](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=169), corroborated December 4, 2026. For every finite simple connected G of order n>2, gamma_t(G)≤k(G)Delta(G). Here k is the first Havel–Hakimi reduction whose resulting sorted list contains a zero, Delta maximum degree. Credit curator's possible unpublished argument for Delta=3,n≥12 (June 8, 2012).
 

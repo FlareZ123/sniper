@@ -1,6 +1,6 @@
 # Mean minimal-fort count of nonisomorphic trees
 
-**Status: internally verified complete original Dat–Kenter §5.3 Q2; both independent reviews ACCEPT exact proof and prerequisite.** One original counted in the [complete ledger](../../results/complete-solutions.md#entry-tree-minimal-fort-mean-agent6).
+**Status: internally verified complete original Dat–Kenter §5.3 Q2; both independent reviews ACCEPT exact proof and prerequisite.** One original counted in the [complete ledger](../../results/records/tree-minimal-fort-mean.md).
 
 ## Source and target
 

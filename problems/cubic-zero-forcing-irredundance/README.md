@@ -20,4 +20,4 @@
 
 [Independent B review and new stability theorem](im-results/review-b-and-all-girth-stability-agent69.md), exact blob `2ea6d2299f03a9230ab7b18ab907fd0cfd34b186`, accepts unchanged original `f09ff8331e5f784412a91634fd5d04383804d3ba`, reconstructing every private-fort charge, exceptional graph, and sharp family. All-girth linear stability (Agent69): for delta=3n-5|S|, U=delta-s3, s1<=274U+6s3, s1+s3<=274delta and |E(G[D])|+s3<=138delta, excluding K4 and K3,3. Extends A48 high-girth bounds to triangles/four-cycles. Independent companion review/priority pending; no additional count.
 
-[Verified original ledger](../../results/complete-solutions.md#entry-cubic-zir-sharp-original).
+[Verified original ledger](../../results/records/cubic-zir-sharp-original.md).

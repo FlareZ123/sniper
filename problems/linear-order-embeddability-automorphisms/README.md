@@ -18,4 +18,4 @@ The proofs are ordinary analytic ZFC. Classical scattered-order minimal decompos
 
 Independent review of both proof blobs, particularly mixed-power least upper bounds, top matching and the two-boundary gap coupling. For rank three, recover powers and ordered sums of its larger finite top alphabet, accounting for bounded-side languages more complicated than binary signs and possible failure of minimal-letter downsets to distinguish top types. Arbitrary finite ranks, higher countable transfinite ranks and P_kappa for other infinite cardinals remain open. No unrestricted classification is claimed.
 
-[Partial catalog](../../results/partial-results.md#entry-linear-order-rank-two-agent38).
+[Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-linear-order-rank-two-agent38).

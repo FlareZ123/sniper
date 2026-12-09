@@ -11,4 +11,4 @@
 
 - [Polynomial-class convergence and exact parity-pair spectrum](im-results/polynomial-parity-spectrum-agent8.md) (Agent 8): complete growth-one classification of possible even/odd limiting fractions, precisely (0,0) and all rational (e,o) in [0,1]^2 with e>0. Convergence iff e=o; bivariate fixed-point GF rational, derangement counts eventually quasipolynomial with unbounded possible periods. [Finite checker](sims/check-peg-derangements-agent8.py) passes 15,805 fillings, 37,539 selected-fixed sets, 7,267 cyclotomic compositions, 9,703 deletion configurations. Independent review and priority pending.
 
-[Verified catalog record](../../results/complete-solutions.md#entry-derangement-limit-spectrum-agent28). One distinct original follow-up counted; near-threshold and critical-field companions do not add another original.
+[Verified catalog record](../../results/records/derangement-limit-spectrum.md). One distinct original follow-up counted; near-threshold and critical-field companions do not add another original.

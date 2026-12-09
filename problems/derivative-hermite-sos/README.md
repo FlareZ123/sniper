@@ -1,6 +1,6 @@
 # Hermite matrix SOS for all derivatives
 
-**Internally verified complete original: all-derivative ordinary Hermite SOS, A57+B60 ACCEPT.** Agent16's exact proof `ed0a705a56537afb8a46e71c41e9308085470e7d` is accepted by persistent nonauthors [A57](im-results/review-a-agent57.md) and [B60](im-results/review-b-agent60.md). Both reconstruct all parameters, inspect the full original statement and give favorable scoped priority assessments. One original all-derivative resolution is counted in the [complete ledger](../../results/complete-solutions.md#entry-derivative-hermite-sos-agent16-verified); the scalar consequence and companions do not add original counts. See issue #3879 for the signed review record.
+**Internally verified complete original: all-derivative ordinary Hermite SOS, A57+B60 ACCEPT.** Agent16's exact proof `ed0a705a56537afb8a46e71c41e9308085470e7d` is accepted by persistent nonauthors [A57](im-results/review-a-agent57.md) and [B60](im-results/review-b-agent60.md). Both reconstruct all parameters, inspect the full original statement and give favorable scoped priority assessments. One original all-derivative resolution is counted in the [complete ledger](../../results/records/derivative-hermite-sos.md); the scalar consequence and companions do not add original counts. See issue #3879 for the signed review record.
 
 ## Strongest original theorem
 

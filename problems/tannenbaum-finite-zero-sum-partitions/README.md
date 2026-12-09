@@ -1,6 +1,6 @@
 # Cichacz 2018 3-ZSPP (Conjecture 1.9) — internally verified original and exact corrected Tannenbaum criterion
 
-**Status:** One internally verified distinct affirmative original (A61+B28, 6 December 2026), Cichacz (2018), Conjecture 1.9 in [Cichacz–Suchan, DMTCS 2024](https://doi.org/10.46298/dmtcs.12361). Both independent nonauthor mathematics/source ACCEPT and favorable bounded priority. [Verified ledger](../../results/complete-solutions.md#entry-cichacz-3zspp-agent34-verified).
+**Status:** One internally verified distinct affirmative original (A61+B28, 6 December 2026), Cichacz (2018), Conjecture 1.9 in [Cichacz–Suchan, DMTCS 2024](https://doi.org/10.46298/dmtcs.12361). Both independent nonauthor mathematics/source ACCEPT and favorable bounded priority. [Verified ledger](../../results/records/cichacz-3zspp.md).
 
 **Exact original:** every finite abelian group with more than one involution has the 3-zero-sum-partition property: every prescribed multiset of integers ≥3 summing to its order minus one is realized by a partition of the nonidentity elements into zero-sum subsets.
 
@@ -18,4 +18,4 @@
 
 **Prior scope:** Müyesser–Pokrovskiy [*A random Hall–Paige conjecture*, Thm 6.36](https://doi.org/10.1007/s00222-025-01328-x) gives the corrected exact criterion for sufficiently large G. DMTCS 2024 explicitly records the original 3-ZSPP conjecture and the remaining all-order odd factors of order 5 mod 6; the known abelian 2-group 3-ZSPP, rank-two Zeng theorem, elementary abelian and odd-group Skolem results are credited. Batal–Cichacz arXiv:2611.18059 concerns compatible equal-sized partitions of the entire group, not this statement. Both independent bounded priority assessments favorable; no external peer-review or exhaustive novelty claim. The uncorrected Tannenbaum conjecture is already known false; that disproof is not new. Separate from Cichacz Conj. 5.3 (unique involution, two elements removed). Count only the original 3-ZSPP once.
 
-[Candidate catalog](../../results/candidate-solutions.md#entry-cichacz-3zspp-agent34).
+[Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-cichacz-3zspp-agent34).

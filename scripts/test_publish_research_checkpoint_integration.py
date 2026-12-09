@@ -102,7 +102,7 @@ class PublishIntegrationTest(unittest.TestCase):
             if patch_transport:
                 idx = author / 'results/README.md'
                 idx.write_text(idx.read_text() + 'large UTF-8 line ' + 'α' * (2 * 1024 * 1024 + 128) + '\n')
-            for f in p.SELF:
+            for f in (*p.SELF, "scripts/result_records.py"):
                 (author / f).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source / f, author / f)
             base = commit('base')
@@ -158,7 +158,7 @@ class PublishIntegrationTest(unittest.TestCase):
                 git(root, 'clone', '--depth=1', '--filter=blob:none', '--no-checkout',
                     remote.as_uri(), str(runner))
                 git(runner, 'sparse-checkout', 'init', '--no-cone')
-                (runner / '.git/info/sparse-checkout').write_text('/' + p.SELF[0] + '\n')
+                (runner / '.git/info/sparse-checkout').write_text('/' + p.SELF[0] + '\n/scripts/result_records.py\n')
                 git(runner, 'checkout', 'main')
                 self.assertEqual(git(runner, 'config', 'remote.origin.partialclonefilter'), 'blob:none')
                 self.assertTrue((runner / p.SELF[0]).is_file())

@@ -1,6 +1,6 @@
 # Rational Dyck valley complexes: f- and h-triangles
 
-**Status:** internally verified original enumerative solution for all positive endpoint pairs (A18+B17 independent mathematical ACCEPT of frozen A53, A55 signed independent source/priority ACCEPT, 6 December 2026). One original counted in the [verified ledger](../../results/complete-solutions.md#entry-rational-dyck-valley-triangles-agent53-verified); real-rootedness and topology companions are separate, with review/priority pending.
+**Status:** internally verified original enumerative solution for all positive endpoint pairs (A18+B17 independent mathematical ACCEPT of frozen A53, A55 signed independent source/priority ACCEPT, 6 December 2026). One original counted in the [verified ledger](../../results/records/rational-dyck-valley-triangles.md); real-rootedness and topology companions are separate, with review/priority pending.
 
 ## Original question and evidence
 

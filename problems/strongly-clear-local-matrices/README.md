@@ -1,6 +1,6 @@
 # Strongly clear matrices over local rings with binary residue field
 
-**Status: Q3 internally verified complete, one distinct original.** A77+B4 independently accept the four frozen Agent73 theorems; A77+B17 independently accept Agent4's arbitrary-matrix UR criterion and arithmetic decision theorem. Source adequacy and bounded priority accepted. [Verified original ledger](../../results/complete-solutions.md#entry-strongly-clear-local-matrices-q3-verified). Q1 and Q4 remain separate.
+**Status: Q3 internally verified complete, one distinct original.** A77+B4 independently accept the four frozen Agent73 theorems; A77+B17 independently accept Agent4's arbitrary-matrix UR criterion and arithmetic decision theorem. Source adequacy and bounded priority accepted. [Verified original ledger](../../results/records/strongly-clear-local-matrices-q3.md). Q1 and Q4 remain separate.
 
 ## Original question and exact scope
 

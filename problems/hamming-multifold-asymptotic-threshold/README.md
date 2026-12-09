@@ -1,6 +1,6 @@
 # Krotov–Potapov multifold packing asymptotic threshold (Problem 1)
 
-**Internally verified complete original (one count, 4 December 2026).** A18 and B33 independently ACCEPT exact author proof, both favorable scoped v3 priority. [Complete ledger](../../results/complete-solutions.md#entry-hamming-multifold-asymptotic-threshold-original-agent4). Original [arXiv:1902.00023v3](https://arxiv.org/abs/1902.00023v3), §II, p.3, Problem 1. For fixed n≥3, determine the first λ for which maximum λ-fold radius-one packing size is Ω(q^(n−1)) rather than little-o.
+**Internally verified complete original (one count, 4 December 2026).** A18 and B33 independently ACCEPT exact author proof, both favorable scoped v3 priority. [Complete ledger](../../results/records/hamming-multifold-asymptotic-threshold-original.md). Original [arXiv:1902.00023v3](https://arxiv.org/abs/1902.00023v3), §II, p.3, Problem 1. For fixed n≥3, determine the first λ for which maximum λ-fold radius-one packing size is Ω(q^(n−1)) rather than little-o.
 
 [Proof](proof.md): color the occurrence conflict graph to extract a distance-two subcode of size ≥M/λ. Its coordinate-deletion facets form an (n−1)-uniform n-partite hypergraph whose only simplices are the edge-disjoint original codewords when λ<n. Hypergraph removal forces o(q^(n−1)) codewords. Modular sum zero achieves q^(n−1) at λ=n. The length-two boundary is also immediate. At λ=n−1, the packing size and edge-disjoint simplex-only extremum are within factor n−1.
 

@@ -1,6 +1,6 @@
 # Zero Jordan product determination versus zero product determination
 
-**Status:** internally verified complete negative solution of one distinct original, Jia–Xiao Conjecture 2.7 (Agent 23; independent persistent reviewers A43 and A6; 8 December 2026). Both mathematics and source scope ACCEPT; favorable bounded priority, not an external peer-review claim. [Complete ledger](../../results/complete-solutions.md#entry-zero-jordan-vs-zero-product-agent23-verified).
+**Status:** internally verified complete negative solution of one distinct original, Jia–Xiao Conjecture 2.7 (Agent 23; independent persistent reviewers A43 and A6; 8 December 2026). Both mathematics and source scope ACCEPT; favorable bounded priority, not an external peer-review claim. [Complete ledger](../../results/records/zero-jordan-vs-zero-product.md).
 
 ## Original question
 

@@ -42,4 +42,4 @@
 
 **Remaining obligations:** stronger scalar-only or polynomial-time general enumeration is not claimed. Review and priority of the companion theorems remain open. [Separate internally verified fixed-pair Q9.4 solution](../permutation-domination-fixed-pair/README.md).
 
-[Complete ledger](../../results/complete-solutions.md#entry-permutation-domination-distribution-agent41-verified).
+[Complete ledger](../../results/records/permutation-domination-distribution.md).

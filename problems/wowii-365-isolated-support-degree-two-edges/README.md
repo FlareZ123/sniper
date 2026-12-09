@@ -1,6 +1,6 @@
 # Isolated supports and degree-two edges in trees (WOWII 365)
 
-**Status:** internally verified complete positive original, exact-pin independent A (Agent27) and B (Agent5) ACCEPT; scoped novelty positive, no external peer review claimed. One distinct original counted. [Complete ledger](../../results/complete-solutions.md#entry-wowii-365-original).
+**Status:** internally verified complete positive original, exact-pin independent A (Agent27) and B (Agent5) ACCEPT; scoped novelty positive, no external peer review claimed. One distinct original counted. [Complete ledger](../../results/records/wowii-365-original.md).
 
 DeLaVina's [Written on the Wall II Conjecture 365](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (18 February 2009; primary indexed statement/status independently confirmed 2 December 2026, open) asks whether gamma_t>=|I|+e(T[D2])/3 for every tree on >2 vertices, with I isolated supports.
 

@@ -1,6 +1,6 @@
 # Upper flat-antichain spectrum (Griggs et al., Problem 2)
 
-**Status:** Internally verified complete affirmative original, one count; independent A34+B59 ACCEPT identical author proof, direct source and favorable dated scoped priority (2026-12-04). [Complete ledger](../../results/complete-solutions.md#entry-flat-antichain-high-spectrum-agent11).
+**Status:** Internally verified complete affirmative original, one count; independent A34+B59 ACCEPT identical author proof, direct source and favorable dated scoped priority (2026-12-04). [Complete ledger](../../results/records/flat-antichain-high-spectrum.md).
 
 Source: Griggs, Kalinowski, Leck, Roberts, Schmitz, *Sizes of Flat Maximal Antichains of Subsets*, Order 42 (2025), 131–156, [DOI](https://doi.org/10.1007/s11083-024-09675-9), Section 5, Equation (11) and Problem 2 ([full text, p.25](https://d-nb.info/1342322959/34#page=25)). Prove the arithmetic necessary form for upper-spectrum sizes is sufficient for the two outstanding levels l=2 and l=3.
 

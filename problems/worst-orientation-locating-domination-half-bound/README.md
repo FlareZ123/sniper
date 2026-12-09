@@ -1,6 +1,6 @@
 # Worst-orientation locating-domination: universal factor-two bound (Q38)
 
-**Status:** Internally verified complete affirmative Q38 (A70+A35 independent mathematical/source ACCEPTs, favorable scoped priority). One distinct original counted; [verified ledger](../../results/complete-solutions.md#entry-worst-orientation-locating-domination-half-bound-agent98-verified). Companion results remain separate and author-level unless independently reviewed.
+**Status:** Internally verified complete affirmative Q38 (A70+A35 independent mathematical/source ACCEPTs, favorable scoped priority). One distinct original counted; [verified ledger](../../results/records/worst-orientation-locating-domination-half-bound.md). Companion results remain separate and author-level unless independently reviewed.
 
 ## Original question
 

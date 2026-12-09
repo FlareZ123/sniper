@@ -31,4 +31,4 @@ A universal labeling of a finite simple graph G assigns positive integer weights
 
 Independent mathematical and scoped priority reviews of the new degree-eight arithmetic transfer and other strengthened quantitative bounds, especially the weighted transfer and frugal coloring. Seek improved exponents or nontrivial universal lower bounds; the original existence problem needs no renewed novelty promotion.
 
-[Former candidate record](../../results/candidate-solutions.md#entry-universal-graph-labeling-agent80).
+[Former candidate record](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-universal-graph-labeling-agent80).

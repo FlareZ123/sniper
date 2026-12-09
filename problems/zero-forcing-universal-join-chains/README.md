@@ -16,7 +16,7 @@ Source: Brimkov–Carlson, *Minimal zero forcing sets*, AJC 90(3), 2024, pp.369,
 
 [Fort-based proof and review](im-results/review-b-and-component-factor-agent14.md), exact blob c87b3092be7ded49eeaa39a5ea3f0d0b35638010, ACCEPT. Primary pp.369,375 support intended maximal-chain scope; scoped priority search found no explicit prior first-join stabilization (not exhaustive); Bong et al. (2023), Prop.3.6 on independent twins credited. For a base with r isolates, nontrivial components with minimal-forcing polynomials M_i and minimal forcing-and-saturation polynomials C_i, put M=product M_i and C=sum C_i product_{j≠i} M_j. The join polynomial equals z^t M+t z^(t−1)C for r=0, (t+1)z^t M+t z^(t−1)C for r=1, and rt z^(t+r−2)M for r≥2. Exact gap decomposition follows. Simultaneous mixed twin blowups with block sizes r_i≥2 have minimal-size support translated by sum(r_i−2). [Exact diagnostic](sims/fort_join_components_agent14.py): 208 bases, 624 joins, 11943 minimal sets, 42 mixed-type comparisons PASS. Companion reviews/priority pending; no additional count.
 
-[Verified ledger](../../results/complete-solutions.md#entry-zero-forcing-universal-join-chains-original).
+[Verified ledger](../../results/records/zero-forcing-universal-join-chains-original.md).
 
 ## Supplemental Agent21: minimal-fort polynomials and heterogeneous inflation
 

@@ -1,6 +1,6 @@
 # Certified domination and DD2 decomposition
 
-**Status:** complete negative candidate for Miotk (2025) Conjecture 4.1, and internally verified original for Problem 4.3 (reviews A/B ACCEPT, scoped priority complete; subsequent base-two, bounded-pivot and sub-base-two endpoint theorems are companions); Conj.4.1 independent reviews A/B ACCEPT, source-priority gate pending. One original P4.3 counted. [Complete record](../../results/complete-solutions.md#entry-dd2-endpoint-agent10).
+**Status:** complete negative candidate for Miotk (2025) Conjecture 4.1, and internally verified original for Problem 4.3 (reviews A/B ACCEPT, scoped priority complete; subsequent base-two, bounded-pivot and sub-base-two endpoint theorems are companions); Conj.4.1 independent reviews A/B ACCEPT, source-priority gate pending. One original P4.3 counted. [Complete record](../../results/records/dd2-endpoint.md).
 
 Source: Mateusz Miotk, [On a class of graphs with equal domination and certified domination numbers](https://doi.org/10.47443/dml.2025.085), DML 16 (2025) 29–34, §4. The conjecture equates gamma=gamma_cer for a tree with a spanning minimal-DD2 decomposition using only stars and subdivided coronas of K1/K2.
 

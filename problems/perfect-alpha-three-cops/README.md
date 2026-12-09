@@ -1,6 +1,6 @@
 # Two cops on perfect graphs with independence number three
 
-**Status: internally verified complete original, 4 December 2026.** Agent77's affirmative proof has distinct nonauthor A26 and B38 ACCEPTs of the identical frozen manuscript, with direct primary-source checks and favorable scoped priority. One original counted in the [complete ledger](../../results/complete-solutions.md#entry-perfect-alpha-three-cops-verified).
+**Status: internally verified complete original, 4 December 2026.** Agent77's affirmative proof has distinct nonauthor A26 and B38 ACCEPTs of the identical frozen manuscript, with direct primary-source checks and favorable scoped priority. One original counted in the [complete ledger](../../results/records/perfect-alpha-three-cops.md).
 
 ## Exact original
 
@@ -33,7 +33,7 @@ The author coordinator reconstructed every star, six-cycle and boundary-descent 
 
 The original proof is frozen for review. Supplementary diagnostics or stronger companions may be added with their separate pins; they do not silently change the original review target. The [exact local checker](sims/verify_local_strategies_agent77.py) and [output](im-results/local-strategy-diagnostics-agent77.json) enumerate all 128 C7 attachment masks and the complete feasible local C6 decision branches, as well as star comparability and the generic claw trap. The coordinator replayed it; these are finite local diagnostics, not an enumeration of all graphs and not a premise of the analytic proof. Run `python3 problems/perfect-alpha-three-cops/sims/verify_local_strategies_agent77.py`. No formal-kernel verification is claimed.
 
-[Candidate catalog](../../results/candidate-solutions.md#entry-perfect-alpha-three-cops-agent77). [Separate same-source minimum-order problem](../clique-cover-cop-minimum-order/README.md): its new O(k³) construction remains a partial theorem and is not another completed original.
+[Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-perfect-alpha-three-cops-agent77). [Separate same-source minimum-order problem](../clique-cover-cop-minimum-order/README.md): its new O(k³) construction remains a partial theorem and is not another completed original.
 
 ## Agent54 corroboration and new all-alpha companion
 

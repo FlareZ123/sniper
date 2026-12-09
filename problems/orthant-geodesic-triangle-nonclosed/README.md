@@ -16,4 +16,4 @@ The distinct [two-dimensional closure and polynomial-round candidate](../cat0-si
 
 ## Remaining work
 
-Second independent nonauthor review of A105's frozen manuscript and final bounded priority assessment; independent review of A69's stronger companion. General characterization of actual hulls and minimal leaf count without relying on the separate positive candidate remain distinct obligations. [Candidate catalog](../../results/candidate-solutions.md#entry-orthant-geodesic-triangle-nonclosed-agent105).
+Second independent nonauthor review of A105's frozen manuscript and final bounded priority assessment; independent review of A69's stronger companion. General characterization of actual hulls and minimal leaf count without relying on the separate positive candidate remain distinct obligations. [Candidate catalog](../../results/records/orthant-geodesic-triangle-nonclosed.md).

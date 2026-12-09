@@ -1,6 +1,6 @@
 # WOWII 242: diameter and degree-two neighborhoods
 
-**Status: internally verified original (one original).** Agent5 A and Agent48 B ACCEPT the exact Agent49 proof blob 32f642d5b4dbcd0a6847fc12167b4dd093ff5ce7. Exact source and scoped priority pass. [Complete ledger](../../results/complete-solutions.md#entry-wowii242-original).
+**Status: internally verified original (one original).** Agent5 A and Agent48 B ACCEPT the exact Agent49 proof blob 32f642d5b4dbcd0a6847fc12167b4dd093ff5ce7. Exact source and scoped priority pass. [Complete ledger](../../results/records/wowii242-original.md).
 
 [Proof](im-results/diameter-charging-agent49.md) establishes the sharp stronger theorem diam(T)+c(T[N[D2]])<=2 gamma_t(T), via an injection from separated degree-two neighborhoods on a diameter path into off-path nonleaves and excess selected-component size. The original inequality replaces diameter by average eccentricity. Infinite sharp families have q=t+1, D=5t+7, gamma_t=3t+4. Adding end leaves gives asymptotic equality for the original average bound.
 

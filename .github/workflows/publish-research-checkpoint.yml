@@ -35,7 +35,7 @@ on:
         default: '[]'
         type: string
       promotion_replay:
-        description: Optional explicit prepared count delta and new ledger anchors (JSON, default null)
+        description: Retired on the record layout; leave null and prepare the record and counters together
         required: false
         default: 'null'
         type: string
@@ -55,7 +55,9 @@ jobs:
         with:
           fetch-depth: 1
           # The publisher uses immutable Git objects and index plumbing only.
-          sparse-checkout: /scripts/publish_research_checkpoint.py
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:

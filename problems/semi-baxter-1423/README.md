@@ -1,6 +1,6 @@
 # Semi-Baxter 14-2-3 conjecture
 
-**Status: internally verified complete original (one distinct problem).** Baxter–Shattuck Conj.22(2) and stronger all-n record equidistribution, A74+B29 ACCEPT of exact Agent19 proof; source faithful and favorable scoped priority 2026-12-04. [Complete ledger](../../results/complete-solutions.md#entry-semi-baxter-1423-agent19).
+**Status: internally verified complete original (one distinct problem).** Baxter–Shattuck Conj.22(2) and stronger all-n record equidistribution, A74+B29 ACCEPT of exact Agent19 proof; source faithful and favorable scoped priority 2026-12-04. [Complete ledger](../../results/records/semi-baxter-1423.md).
 
 - Original: [Baxter–Shattuck, *Some Wilf-equivalences for vincular patterns*, arXiv:1309.7111v2](https://arxiv.org/abs/1309.7111v2), Conjecture 22(2), PDF p.18.
 - Related prior enumeration: [Bouvel–Guerrini–Rechnitzer–Rinaldi, arXiv:1702.04529v3](https://arxiv.org/abs/1702.04529v3), plane permutations (2-14-3) enumerated by the semi-Baxter numbers; first pattern's equality stated as conjecture, not proved there. Scoped searches 2026-12-03/04 found no prior all-length resolution. A74 inspected original and related PDF text; screenshot extraction unavailable.

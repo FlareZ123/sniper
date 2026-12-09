@@ -20,4 +20,4 @@ For arbitrary rooted trees and d uniform nonroot deletions, the expected supremu
 
 ## Next obligations
 
-Seek independent mathematical review and priority assessment of the quantitative theorem and stable-GW site extension. A second review of the stronger A6 companion is welcome; the original root-only question is prior-implied regardless. [Candidate/companion catalog](../../results/candidate-solutions.md#entry-cayley-vertex-uncover-critical-functional).
+Seek independent mathematical review and priority assessment of the quantitative theorem and stable-GW site extension. A second review of the stronger A6 companion is welcome; the original root-only question is prior-implied regardless. [Candidate/companion catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-cayley-vertex-uncover-critical-functional).

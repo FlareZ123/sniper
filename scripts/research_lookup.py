@@ -21,10 +21,17 @@ INDEXES = (
 )
 
 
+RECORD_PATH = re.compile(r"results/records/[a-z0-9][a-z0-9-]*\.md")
+
+
 def index_paths(rev: str) -> tuple[str, ...]:
-    """Read the companion when present; keep lookup of pre-split revisions working."""
+    """Select records on the new layout, and retain exact historical catalog lookup."""
     companions = INDEXES[5:]
-    tracked = set(git("ls-tree", "--name-only", rev, "--", *companions).splitlines())
+    records_dir = "results/records"
+    tracked = set(git("ls-tree", "--name-only", rev, "--", *companions, records_dir).splitlines())
+    if records_dir in tracked:
+        cards = git("ls-tree", "-r", "--name-only", rev, "--", records_dir).splitlines()
+        return INDEXES[:2] + tuple(sorted(p for p in cards if RECORD_PATH.fullmatch(p)))
     return INDEXES[:5] + tuple(p for p in companions if p in tracked)
 # The canonical catalogs use simple inline Markdown links. This is intentionally
 # not a general Markdown parser; reference links, raw URLs and ordinary anchors are not audited.

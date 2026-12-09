@@ -10,4 +10,4 @@
 
 **Next obligations.** Generalize bounded-leaf profiles to other 2-connected block classes; resolve the remaining weaker inequality ft<=M; independently review the block, M<=2 and degree-two theorems; handle overlapping-neighbor pivots. No original-solution count increment.
 
-[Partial-results catalog](../../results/partial-results.md#entry-fractional-zero-forcing-nullity-agent32).
+[Partial-results catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-fractional-zero-forcing-nullity-agent32).

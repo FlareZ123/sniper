@@ -36,7 +36,7 @@ Run `python sims/odd_port_cycle_certificate.py` from this problem directory. It 
 
 Independent persistent reviewers35,45 and74 have reconstructed the activation strategy under arbitrary external port domination, the odd-cycle mandatory-port count, the rooted cuts and the global assembly. Each review pins the identical author proof and separately checks exact source scope and bounded priority. Supporting workers within any one identity are not additional persistent reviewers. The original was promoted once with A35+B45; A74 is supplementary.
 
-Question5.2 is distinct from [Question5.3 on projective planes](../projective-plane-indicated-domination/README.md). This dossier records one internally verified complete original using distinct nonauthor A35+B45 acceptance. Preserve the existing Q5.3 promotion. [Candidate ledger](../../results/candidate-solutions.md#entry-cyclic-four-indicated-domination-agent17).
+Question5.2 is distinct from [Question5.3 on projective planes](../projective-plane-indicated-domination/README.md). This dossier records one internally verified complete original using distinct nonauthor A35+B45 acceptance. Preserve the existing Q5.3 promotion. [Candidate ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-cyclic-four-indicated-domination-agent17).
 
 ## New certificates and sharp scope companions
 
@@ -54,7 +54,7 @@ Question5.2 is distinct from [Question5.3 on projective planes](../projective-pl
 | [Agent45](im-results/independent-review-B-agent45.md) | `35c2d4d286b21a7584ffd7551a1aa186af0c022c` | Full analytic ACCEPT; original promotion reviewer. |
 | [Agent74](im-results/review-agent74.md) | `4a3e3ec997e93cdb749d7407b776228afc303580` | Full independent analytic ACCEPT; supplementary, no recount. |
 
-All three reviews address the unchanged author blob `393d122ff097e43eb3d96ec4b701c01044aa21a9`, every strategy and external-port case, the rooted four-pole/capped-fragment cuts, and the all-m assembly. Each directly checks primary Question5.2 and the game rules and records favorable bounded priority. No finite computation is a premise of these reviews. [Complete ledger](../../results/complete-solutions.md#entry-cyclic-four-indicated-domination-agent17-verified) records the single original promotion, commit `93d64fe668bed421bd81d495a32bd16ee16d9e5e`. Internal verification is distinct from external publication. The sharp-policy, necklace and finite-certificate companions retain their separate scopes and add no counts.
+All three reviews address the unchanged author blob `393d122ff097e43eb3d96ec4b701c01044aa21a9`, every strategy and external-port case, the rooted four-pole/capped-fragment cuts, and the all-m assembly. Each directly checks primary Question5.2 and the game rules and records favorable bounded priority. No finite computation is a premise of these reviews. [Complete ledger](../../results/records/cyclic-four-indicated-domination.md) records the single original promotion, commit `93d64fe668bed421bd81d495a32bd16ee16d9e5e`. Internal verification is distinct from external publication. The sharp-policy, necklace and finite-certificate companions retain their separate scopes and add no counts.
 
 ## Explicit 78-vertex refinement
 

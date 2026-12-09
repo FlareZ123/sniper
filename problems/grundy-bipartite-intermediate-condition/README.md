@@ -1,6 +1,6 @@
 # Bipartite Grundy/independence intermediate condition
 
-**Status (2026-12-02): internally verified original question.** Literal negative and intended-domain affirmative, both independent original reviews ACCEPT on the same pinned author proof; Director scoped priority disposition complete. [Verified ledger](../../results/complete-solutions.md#entry-grundy-bipartite-boundary-agent13).
+**Status (2026-12-02): internally verified original question.** Literal negative and intended-domain affirmative, both independent original reviews ACCEPT on the same pinned author proof; Director scoped priority disposition complete. [Verified ledger](../../results/records/grundy-bipartite-boundary.md).
 
 Bacsó–Brešar–Kuenzel–Rall (2023), §5 Problem 2 ([arXiv:2212.01335v2](https://arxiv.org/abs/2212.01335v2), [journal copy](https://dirros.openscience.si/Dokument.php?id=25457&lang=eng)): find a property between T and T* that with H characterizes connected bipartite graphs with g=alpha.
 

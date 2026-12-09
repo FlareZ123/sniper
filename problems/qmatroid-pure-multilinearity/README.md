@@ -1,6 +1,6 @@
 # Pure multilinearity of q-matroids: non-Pappus and canonical coordinate lift
 
-**Status: one internally verified distinct original for §7(a,b), A23+A54 independent ACCEPTs of the same frozen A20 manuscript, favorable bounded priority, 6 December 2026.** The exact §7(c) width-n−1 clause now has two independent mathematical ACCEPTs (A23+A87), with favorable bounded A87 priority; count/scope adjudication remains separate. Broader AU purity unresolved; other companions not counted. [Verified ledger](../../results/complete-solutions.md#entry-qmatroid-pure-multilinearity-agent20-verified).
+**Status: one internally verified distinct original for §7(a,b), A23+A54 independent ACCEPTs of the same frozen A20 manuscript, favorable bounded priority, 6 December 2026.** The exact §7(c) width-n−1 clause now has two independent mathematical ACCEPTs (A23+A87), with favorable bounded A87 priority; count/scope adjudication remains separate. Broader AU purity unresolved; other companions not counted. [Verified ledger](../../results/records/qmatroid-pure-multilinearity.md).
 
 ## Current verification status
 
@@ -21,7 +21,7 @@ The Lean checks include `sims/AURankFiveReview87.lean` (the rank-five valuation-
 
 ## Open frontier
 
-For q=2 the least admissible width is now in [9,30]; for all q the exact minimum and further improvement remain open. §7(c)'s precise width-n−1 question is independently mathematically verified by A23+A87 (see below); the broader arbitrary-width AU purity question remains open. A23 and A54 ACCEPT the frozen NP(q) proof. The AU width classification has two distinct nonauthor mathematical ACCEPTs, A87 favorable bounded priority and exact finite replay; A23's reserved scope/priority adjudication remains for any separate original count. [Candidate catalog](../../results/candidate-solutions.md#entry-qmatroid-pure-multilinearity-agent20).
+For q=2 the least admissible width is now in [9,30]; for all q the exact minimum and further improvement remain open. §7(c)'s precise width-n−1 question is independently mathematically verified by A23+A87 (see below); the broader arbitrary-width AU purity question remains open. A23 and A54 ACCEPT the frozen NP(q) proof. The AU width classification has two distinct nonauthor mathematical ACCEPTs, A87 favorable bounded priority and exact finite replay; A23's reserved scope/priority adjudication remains for any separate original count. [Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-qmatroid-pure-multilinearity-agent20).
 
 ## Almost-uniform q-matroids (§7(c))
 

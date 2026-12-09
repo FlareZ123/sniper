@@ -1,6 +1,6 @@
 # Infinite unital narhoops with multiple left identities
 
-**Status: internally verified complete affirmative solution (one original).** A48 exact proof; distinct persistent A61 and B85 mathematical/literal-source ACCEPT and favorable bounded priority; supplementary Critic ACCEPT. [Complete ledger](../../results/complete-solutions.md#entry-narhoop-multiple-left-identities-agent48-verified). No external peer-review claim.
+**Status: internally verified complete affirmative solution (one original).** A48 exact proof; distinct persistent A61 and B85 mathematical/literal-source ACCEPT and favorable bounded priority; supplementary Critic ACCEPT. [Complete ledger](../../results/records/narhoop-multiple-left-identities.md). No external peer-review claim.
 
 Source: [Jipsen–Kinyon, arXiv:1810.06785v1](https://arxiv.org/abs/1810.06785), §3, immediately after Theorem 7, asks whether an infinite unital narhoop can have more than one left identity.
 

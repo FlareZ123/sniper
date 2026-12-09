@@ -33,6 +33,7 @@ LABELS = (
     "Partial results", "Extended synthesis", "Detailed current findings",
     "Open problem portfolio",
 )
+RESULT_RECORD = re.compile(r"results/records/[a-z0-9][a-z0-9-]*\.md")
 SHARD = re.compile(r"results/catalog-details-[0-9]{8}-[a-z0-9-]+\.md\Z")
 ANCHOR = re.compile(r'<a (?:name|id)="(entry-[A-Za-z0-9._-]+)"></a>')
 LINK = re.compile(r"\[([^\]\n]+)\]\(([^()\s]+)\)")
@@ -81,7 +82,11 @@ def read_snapshot(rev: str) -> tuple[str, dict[str, bytes]]:
     if not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("Expected full Git commit SHA")
     names = git("ls-tree", "-z", "--name-only", revision, "results/").decode().split("\0")
-    paths = [*CANONICAL, *sorted(p for p in names if SHARD.fullmatch(p))]
+    if "results/records" in names:
+        candidates = git("ls-tree", "-r", "-z", "--name-only", revision, "results/records").decode().split("\0")
+        paths = ["results/README.md", PORTFOLIO, *sorted(p for p in candidates if RESULT_RECORD.fullmatch(p))]
+    else:
+        paths = [*CANONICAL, *sorted(p for p in names if SHARD.fullmatch(p))]
     documents = {}
     for path in paths:
         # Historical snapshots may precede the two companion indexes.
@@ -427,10 +432,17 @@ class Edition:
                         '<a href="problem-directory.html">Browse every direct problems/ entry</a> '
                         'even beyond the GitHub Contents API limit; includes exact Git object metadata '
                         'and links to matching portfolio views.</p>')
-        home.append('<h2>Linked detailed accounts</h2><ul>')
-        for path in self.documents:
-            if SHARD.fullmatch(path):
-                home.append('<li><a href="' + filename(path) + '">' + ESC(path.rsplit("/", 1)[-1]) + '</a></li>')
+        if any(RESULT_RECORD.fullmatch(path) for path in self.documents):
+            home.append('<h2>Result records</h2><ul>')
+            for path, text in self.documents.items():
+                if RESULT_RECORD.fullmatch(path):
+                    title = text.split("\n", 1)[0].removeprefix("# ")
+                    home.append('<li><a href="' + filename(path) + '">' + ESC(title) + '</a></li>')
+        else:
+            home.append('<h2>Linked detailed accounts</h2><ul>')
+            for path in self.documents:
+                if SHARD.fullmatch(path):
+                    home.append('<li><a href="' + filename(path) + '">' + ESC(path.rsplit("/", 1)[-1]) + '</a></li>')
         home.append("</ul>")
         (destination / "index.html").write_text(self.page("Research reading edition", "".join(home)), encoding="utf-8")
         for path, text in self.documents.items():

@@ -20,7 +20,7 @@ Together with the frozen upper construction below, this gives
 
 Thus f_conn=Omega(k³/log k) and O(k³), and the **least real beta with f_conn=O(k^beta) is exactly3**. The earlier logarithmic gap is closed by the stronger companion below; sharp constants and exact small orders remain open. The manuscript's state quantifiers and each transfer were independently reconstructed within the author team; these checks are all Agent77 and are not persistent independent votes.
 
-The original-review package consists of BOTH lower `561e4691469e93b5c73df14056ee9afd3ef72301` and upper `b8e03c78211c6c84d12f205076df2ce9e9125bdb`. Reviewers must decide correctness, priority and the explicit source-scope issue together. [Candidate catalog](../../results/candidate-solutions.md#entry-clique-cover-cop-exponent-agent77).
+The original-review package consists of BOTH lower `561e4691469e93b5c73df14056ee9afd3ef72301` and upper `b8e03c78211c6c84d12f205076df2ce9e9125bdb`. Reviewers must decide correctness, priority and the explicit source-scope issue together. [Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-clique-cover-cop-exponent-agent77).
 
 ## Stronger complete cubic-order theorem
 
@@ -60,7 +60,7 @@ python3 problems/clique-cover-cop-minimum-order/sims/verify_quadratic_clique_gra
 
 The (k,q)=(3,4),(3,5) checks exhaust all 4,026 two-cop multisets and 262,269 unoccupied robber states, finding a safe legal move in every state. The coordinator independently replayed these endpoint and odd-characteristic instances. This is author-team validation, not a second persistent identity and not the proof's premise.
 
-Independent reviewers should reconstruct the symmetry, polynomial intersection bounds, robber invariant after simultaneous cop moves, repeated cop positions, endpoint strict inequality, independence transversal and connected source scope. Current focused search found no earlier cubic bound, but priority remains provisional. [Partial catalog](../../results/partial-results.md#entry-clique-cover-cop-cubic-agent77).
+Independent reviewers should reconstruct the symmetry, polynomial intersection bounds, robber invariant after simultaneous cop moves, repeated cop positions, endpoint strict inequality, independence transversal and connected source scope. Current focused search found no earlier cubic bound, but priority remains provisional. [Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-clique-cover-cop-cubic-agent77).
 
 ## Remaining questions
 

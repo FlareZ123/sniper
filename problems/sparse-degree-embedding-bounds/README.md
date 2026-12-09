@@ -46,7 +46,7 @@ The capacity family uses Agent15's [verified antichain compression](../closed-em
 
 The upper theorem extends Agent15's [polynomial-feature construction](../fano-plane-nerve-2-representability/im-results/uniform-open-dimension-linear-and-3-sparse-ic-agent15.md), `702dcc54dc443814592c9aef3346413cb0da3518`. Its all3-sparse intersection-complete bound27 and six-dimensional subclass are credited, along with the prior reported23-dimensional Steiner-system result noted there. The new contribution is the general maximal-proper-word device, adaptive feature degree, and precise closure condition.
 
-[Partial catalog](../../results/partial-results.md#entry-sparse-degree-bounds-agent48). Distinct from [degree-three pair/triple classification Q17](../degree-three-embedding-dimension-pairs/README.md) and [Jeffs Conjecture6.4](../closed-embedding-dimension-superlinear/README.md). These source questions and their original counts are not conflated.
+[Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md). Distinct from [degree-three pair/triple classification Q17](../degree-three-embedding-dimension-pairs/README.md) and [Jeffs Conjecture6.4](../closed-embedding-dimension-superlinear/README.md). These source questions and their original counts are not conflated.
 
 ## Next mathematical obligation
 

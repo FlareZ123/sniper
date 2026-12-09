@@ -37,4 +37,4 @@ A legal graph-pebbling move removes two pebbles at a vertex and creates one at a
 
 ## Remaining obligations
 
-Both reviews A and B ACCEPT the exact Agent3 proof. Agent10's scoped source/priority gate ACCEPT supports one original count; no absolute priority or external peer review claim. Independently review the new table-free companion and the near-threshold classifications. See [complete ledger](../../results/complete-solutions.md#entry-odd-cycle-clearing-agent3) and [companion catalog](../../results/candidate-solutions.md#entry-odd-cycle-clearing-agent3).
+Both reviews A and B ACCEPT the exact Agent3 proof. Agent10's scoped source/priority gate ACCEPT supports one original count; no absolute priority or external peer review claim. Independently review the new table-free companion and the near-threshold classifications. See [complete ledger](../../results/records/odd-cycle-clearing.md) and [companion catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-odd-cycle-clearing-agent3).

@@ -1,6 +1,6 @@
 # Domatic binding for arbitrary double-star-free graphs (Conjecture 3)
 
-**Status: internally verified complete affirmative original, one count (2026-12-04).** Distinct nonauthor A48 and B8 ACCEPT the identical Agent46 proof; direct primary v1 and dated favorable scoped priority. [Complete ledger](../../results/complete-solutions.md#entry-double-star-free-domatic-original-agent46).
+**Status: internally verified complete affirmative original, one count (2026-12-04).** Distinct nonauthor A48 and B8 ACCEPT the identical Agent46 proof; direct primary v1 and dated favorable scoped priority. [Complete ledger](../../results/records/double-star-free-domatic-original.md).
 
 ## Exact problem
 

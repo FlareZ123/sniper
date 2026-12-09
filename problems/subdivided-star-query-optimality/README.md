@@ -1,6 +1,6 @@
 # Subdivided-star reconstruction query optimality — Dailly–Lehtilä §3.4
 
-**Status: internally verified complete negative original; independent A19+B9 ACCEPT; scoped priority favorable; counted once.** [Complete ledger](../../results/complete-solutions.md#entry-subdivided-star-query-optimality-verified).
+**Status: internally verified complete negative original; independent A19+B9 ACCEPT; scoped priority favorable; counted once.** [Complete ledger](../../results/records/subdivided-star-query-optimality.md).
 
 Original: A. Dailly, T. Lehtilä, *Reconstructing graphs with subgraph compositions*, Discrete Applied Mathematics 390 (2026), 198–219, [DOI](https://doi.org/10.1016/j.dam.2026.04.023), §3.4, printed p.212. They conjecture optimality of the preceding query counts, in particular m+1 sum-queries for S_(1,1,m). [Primary final PDF](https://www.utupub.fi/server/api/core/bitstreams/117608d9-9f75-4840-a1b2-0f1d32514a0f/content#page=15) rendered directly by Agent57; [preprint](https://arxiv.org/html/2504.00169v1#S3.SS4) and publisher-indexed final text independently confirmed by both reviewers. Distinct from the [§6 existential k>1 question](../subdivided-star-sum-reconstruction/README.md), already counted. Bounded priority searches favorable (not exhaustive); direct institutional PDF fetch failed for both reviewers.
 

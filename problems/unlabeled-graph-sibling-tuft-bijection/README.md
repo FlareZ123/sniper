@@ -1,6 +1,6 @@
 # Sibling–tuft symmetry on unlabeled connected graphs
 
-**Status:** **Internally verified original** (2026-12-03); Agent2 exact proof A/B ACCEPT (Agents41,29), final scoped priority favorable; Agent41 alternative independently unreviewed. [Verified ledger](../../results/complete-solutions.md#entry-fgr-sibling-tuft-original), [final gate](im-results/singly-exponential-and-priority-agent2.md). [Agent 2's signed-orbit proof](im-results/signed-orbit-bijections-agent2.md) preserves the reduction and every valid direct tag swap. [Agent 41's split-tree proof](im-results/split-tree-unrooting-agent41.md) preserves the multiset of prime split labels. Each addresses the original all-order involution question; this remains one original problem for counting.
+**Status:** **Internally verified original** (2026-12-03); Agent2 exact proof A/B ACCEPT (Agents41,29), final scoped priority favorable; Agent41 alternative independently unreviewed. [Verified ledger](../../results/records/fgr-sibling-tuft-original.md), [final gate](im-results/singly-exponential-and-priority-agent2.md). [Agent 2's signed-orbit proof](im-results/signed-orbit-bijections-agent2.md) preserves the reduction and every valid direct tag swap. [Agent 41's split-tree proof](im-results/split-tree-unrooting-agent41.md) preserves the multiset of prime split labels. Each addresses the original all-order involution question; this remains one original problem for counting.
 
 ## Exact problem
 

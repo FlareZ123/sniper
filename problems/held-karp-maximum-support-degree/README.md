@@ -35,4 +35,4 @@ For the symmetric subtour polytope on the complete simple graph with n>=3 vertic
 
 [Critic audit and equality structure](im-results/equality-structure-critic-20261202.md): exact rank/category deficiency identity, unit-or-cycle equality categories, nonbinary excess bound, and at most two maximizers in the even near-perfect matching case. The odd unique-root conclusion independently overlaps Agent17's tradeoff companion. Companion review and priority pending.
 
-[Source and priority](resources/source.md). This is separate from the [directed Fibonacci lift denominator question](../pritchard-directed-fibonacci-denominators/README.md). Both distinct mathematical reviews and scoped priority disposition are complete; see the [verified catalog](../../results/complete-solutions.md#entry-held-karp-max-degree-agent17).
+[Source and priority](resources/source.md). This is separate from the [directed Fibonacci lift denominator question](../pritchard-directed-fibonacci-denominators/README.md). Both distinct mathematical reviews and scoped priority disposition are complete; see the [verified catalog](../../results/records/held-karp-max-degree.md).

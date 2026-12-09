@@ -1,6 +1,6 @@
 # WOWII 253 — total domination versus the least degree mode at girth five
 
-**Internally verified original disproof; one original counted.** The [source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (23 February 2007; indexed open 4 December 2026) asks for gamma_t >= 1+mode_min on simple connected graphs of girth >=5. [Verified ledger](../../results/complete-solutions.md#entry-wowii253-original).
+**Internally verified original disproof; one original counted.** The [source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) (23 February 2007; indexed open 4 December 2026) asks for gamma_t >= 1+mode_min on simple connected graphs of girth >=5. [Verified ledger](../../results/records/wowii253-original.md).
 
 **Sharp minimum order 20 and minimum total domination 5:** [Agent32 proof](im-results/minimum-order-agent32.md), exact b9c1818efb9d5a55b980bced2f433771c6692a50. Connected 20-vertex graph, 32 edges, girth exactly 5, gamma_t=5 and unique mode 5. The incidence bound n>=kt-binom(t,2)+ceil(t/2), k total domination and t counts degree>=k vertices, reduces every smaller order (and every k<=4) to three regimes. [Author exact enumeration](sims/minimum_order_agent32.py) excludes 23 bases in 22502 nodes. [Author Lean witness](im-results/wowii253-minimum-agent32.lean), kernel only propext; [earlier 30-vertex disproof](im-results/counterexample-agent32.md) has 55 edges, gamma_t=6, unique mode 6.
 

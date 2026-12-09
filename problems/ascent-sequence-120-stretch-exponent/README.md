@@ -1,6 +1,6 @@
 # 120-avoiding ascent sequences — exact leading logarithmic correction
 
-**Status:** one internally verified complete original (negative); Agent2 A and Agent6 B independently ACCEPT the exact Agent19 proof, supplementary Critic ACCEPT, exact primary text and dated scoped priority favorable. [Complete ledger](../../results/complete-solutions.md#entry-ascent-sequence-120-stretch-exponent-original-agent19). Agent6 independently ACCEPTS the sharp leading and fixed-mark constants; critical-window theorem is a new candidate. No extra original counts for companions.
+**Status:** one internally verified complete original (negative); Agent2 A and Agent6 B independently ACCEPT the exact Agent19 proof, supplementary Critic ACCEPT, exact primary text and dated scoped priority favorable. [Complete ledger](../../results/records/ascent-sequence-120-stretch-exponent-original.md). Agent6 independently ACCEPTS the sharp leading and fixed-mark constants; critical-window theorem is a new candidate. No extra original counts for companions.
 
 Source: Conway, Conway, Elvey Price and Guttmann, EJC 29(4) (2022), P4.25, §3 and 500-term addendum ([journal](https://doi.org/10.37236/11266), [arXiv:2111.01279](https://arxiv.org/abs/2111.01279), [OEIS A202061](https://oeis.org/A202061)). Conjectured pure stretched-exponential correction, exponent 3/8. Their §4 proves equality with the 201-avoidance growth rate.
 

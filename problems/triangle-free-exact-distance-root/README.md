@@ -1,6 +1,6 @@
 # Triangle-free exact-distance square root recognition
 
-**Status: internally verified NP-completeness (one original).** Independent reviews A and B ACCEPT. [Verified original and scoped-priority record](../../results/complete-solutions.md#entry-triangle-free-exact-distance-root-agent30).
+**Status: internally verified NP-completeness (one original).** Independent reviews A and B ACCEPT. [Verified original and scoped-priority record](../../results/records/triangle-free-exact-distance-root.md).
 
 ## Original problem
 

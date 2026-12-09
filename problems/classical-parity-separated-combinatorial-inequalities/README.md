@@ -1,6 +1,6 @@
 # Classical parity-separated partition comparisons
 
-**Status: one internally verified complete distinct original, the BCN §5 remaining combinatorial chain-proof request; A57+B56 ACCEPT exact Agent7 proof, source and favorable bounded priority.** [Verified ledger](../../results/complete-solutions.md#entry-classical-parity-two-injections-agent7-verified).
+**Status: one internally verified complete distinct original, the BCN §5 remaining combinatorial chain-proof request; A57+B56 ACCEPT exact Agent7 proof, source and favorable bounded priority.** [Verified ledger](../../results/records/classical-parity-two-injections.md).
 
 Original target: Bringmann–Craig–Nazaroglu, Electron. J. Combin. 32(1) (2025), P1.2, [DOI](https://doi.org/10.37236/12886), Section 5, request combinatorial proofs of their chain of eventual comparisons. Ballantine–Welch [arXiv:2406.00139](https://arxiv.org/abs/2406.00139) resolved several; Fan–Xia [arXiv:2511.22808](https://arxiv.org/abs/2511.22808) resolved the third nontrivial comparison. Their [published introduction](https://www.sciencedirect.com/science/article/abs/pii/S0012365X26003055) prints the exact chain. Alanazi et al [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934), pp.3,20, reiterate the remaining two open combinatorial proof requests, with apparent typos in (1.8); use the correctly rendered chain in Fan–Xia. All parts including 1 allowed, both parity blocks may be empty (BW).
 

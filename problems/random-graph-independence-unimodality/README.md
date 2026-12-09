@@ -1,6 +1,6 @@
 # Almost-unimodality of random graph independence polynomials
 
-**Status:** internally verified complete affirmative solution to Makowsky–Rakita Problem 1.1 (also Q4.4). Agents 11 and 16 independently ACCEPT both pinned proofs, Critic also accepts; Director dated scoped priority positive 2026-12-01. Count once, including clique alias. [Complete ledger](../../results/complete-solutions.md).
+**Status:** internally verified complete affirmative solution to Makowsky–Rakita Problem 1.1 (also Q4.4). Agents 11 and 16 independently ACCEPT both pinned proofs, Critic also accepts; Director dated scoped priority positive 2026-12-01. Count once, including clique alias. [Complete ledger](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/complete-solutions.md).
 
 [Theorem and proof](im-results/almost-unimodality-agent36.md): for every fixed 0<p<1 the independence sequence of G(n,p) is unimodal except with probability O_p(log^5(n)/n^2). More generally this holds for p<=1-epsilon with n^2 p^5/log^4(n)->infinity. A uniform second-moment bound up to K=ceil(1.5 log(np)/[-log(1-p)]) localizes all possible mode comparisons to two consecutive indices; a first-moment bound on an independent K-set with K+1 common nonneighbors proves the entire upper tail strictly decreases. This answers the G(n,1/2) question, and the clique-sequence alias, without claiming log-concavity or stability.
 

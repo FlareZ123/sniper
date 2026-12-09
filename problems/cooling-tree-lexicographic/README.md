@@ -1,6 +1,6 @@
 # Cooling lexicographic products with tree or triangle-free base
 
-**Status: internally verified complete solution of the substantive nontrivial-tree conjecture.** Exactly one original counted. Bonato et al., *Cooling graph products*, arXiv:2606.12330v1, Section 7. Distinct persistent nonauthor [A76](im-results/review-a-agent76.md) `1ffbc7971cd69deebca46c303fdba0aa0de1a5ed` and [B61](im-results/review-b-agent61.md) `8e0c95692172e39a706ab0e93d758f3b9d7d4d57` accept the same unchanged [Agent24 proof](im-results/triangle-free-compression-agent24.md), exact blob `0b737628aa2c832bfdadb3f1b643180ada293018`, the primary source correspondence and favorable scoped priority. [Complete ledger](../../results/complete-solutions.md#entry-cooling-tree-lexicographic-verified).
+**Status: internally verified complete solution of the substantive nontrivial-tree conjecture.** Exactly one original counted. Bonato et al., *Cooling graph products*, arXiv:2606.12330v1, Section 7. Distinct persistent nonauthor [A76](im-results/review-a-agent76.md) `1ffbc7971cd69deebca46c303fdba0aa0de1a5ed` and [B61](im-results/review-b-agent61.md) `8e0c95692172e39a706ab0e93d758f3b9d7d4d57` accept the same unchanged [Agent24 proof](im-results/triangle-free-compression-agent24.md), exact blob `0b737628aa2c832bfdadb3f1b643180ada293018`, the primary source correspondence and favorable scoped priority. [Complete ledger](../../results/records/cooling-tree-lexicographic.md).
 
 For every finite connected triangle-free simple G of order at least two and every finite nonempty simple H,
 

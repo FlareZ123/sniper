@@ -30,6 +30,9 @@ jobs:
       - name: Check research portfolio and repository capacity
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/check_research_layout.py
+      - name: Check result record layout and scoreboard
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/result_records.py
       - name: Test literal portfolio editors
         if: ${{ always() && !cancelled() }}
         run: |
@@ -52,7 +55,7 @@ jobs:
       - name: Test guarded prepared research publication
         if: ${{ always() && !cancelled() }}
         run: |
-          python3 -m unittest scripts.test_publish_research_checkpoint scripts.test_publish_research_checkpoint_integration
+          python3 -m unittest scripts.test_publish_research_checkpoint scripts.test_publish_research_checkpoint_integration scripts.test_result_record_publication scripts.test_result_record_recovery
           node scripts/connector_checkpoint_conflict_delta.js
           node scripts/connector_checkpoint_preflight.js
       - name: Test bounded connector direct directory navigation

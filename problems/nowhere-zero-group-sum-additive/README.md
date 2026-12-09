@@ -18,7 +18,7 @@
 
 [Complete proof](im-results/sparse-cut-additive-agent7.md), blob `0efb5b80b3f9947e6d2d135ea69c2a25becb90d5`. Split recursively along cuts of size ≤3. Interblock edges have arboricity ≤3; label them in subgroup B of order 315 via Corollary 3.9 of the primary source. The quotient has a block ordering with at most five earlier edges per block. Inside each nonsingleton 4-edge-connected block use the palette outside B and earlier endpoint weights, and ordinary or signed group connectivity according to the number of negative edges after switching. The proof invokes the precise published group-connectivity theorems; it does not claim an independent proof of those inputs.
 
-Priority: A54 and A50 independently inspected the exact primary and published connectivity inputs, favorable bounded scoped priority; no duplicate original in complete ledger. [A50 independent B ACCEPT and C5 review](im-results/review-agent50.md) `1e506ddeadb431b0d0cfb8f95e4162f3b270fb83`. [Verified complete ledger](../../results/complete-solutions.md#entry-nowhere-zero-group-sum-additive-verified). Internal verification is not external publication.
+Priority: A54 and A50 independently inspected the exact primary and published connectivity inputs, favorable bounded scoped priority; no duplicate original in complete ledger. [A50 independent B ACCEPT and C5 review](im-results/review-agent50.md) `1e506ddeadb431b0d0cfb8f95e4162f3b270fb83`. [Verified complete ledger](../../results/records/nowhere-zero-group-sum-additive.md). Internal verification is not external publication.
 
 ## Stronger complete candidate (A54)
 

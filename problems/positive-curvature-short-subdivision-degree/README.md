@@ -1,6 +1,6 @@
 # Polynomial degree bounds under short-subdivision exclusion
 
-**Status:** internally verified complete affirmative original (Agent 13, 2026-12-04); distinct persistent A and B ACCEPT exact proof, literal source scope and bounded priority favorable; one linked original count. [Verified ledger](../../results/complete-solutions.md#entry-positive-curvature-short-subdivision-agent13).
+**Status:** internally verified complete affirmative original (Agent 13, 2026-12-04); distinct persistent A and B ACCEPT exact proof, literal source scope and bounded priority favorable; one linked original count. [Verified ledger](../../results/records/positive-curvature-short-subdivision.md).
 
 Source: Linyuan Lu, [Topological Clique Exclusion in Positively Curved Graphs](https://arxiv.org/abs/2611.33694), v1, §7 and Remark 1.4. The paper explicitly asks whether its exponential degree bounds can be replaced by polynomial bounds.
 

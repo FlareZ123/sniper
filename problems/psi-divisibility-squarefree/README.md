@@ -16,4 +16,4 @@ The universal integer obstruction is [kernel-checked Lean](sims/PsiDivisibility1
 
 The same argument excludes every nontrivial Frobenius group with a p-group kernel and more generally any normal Sylow p-group acted upon so that each complement element either centralizes the whole kernel or fixes only the identity. The unrestricted existence of nonabelian ψ-divisible groups remains open. Scoped priority search on 2026-12-06 found no exact prior ZM classification, but independent reviews and final priority are still required. One candidate original only; no duplicate count for stronger companions.
 
-[Candidate catalog](../../results/candidate-solutions.md#entry-psi-divisibility-squarefree-agent19).
+[Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md).

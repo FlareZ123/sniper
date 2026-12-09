@@ -1,6 +1,6 @@
 # Proper hat guessing on the five-vertex fan
 
-**Internally verified, one distinct original (A13+B92, 9 December 2026).** HG_P(K_1 join P_4)=7. [Complete manuscript](results/proper-hat-guessing-five-fan.md), [A9 original proof](im-results/five-fan-exact-agent9.md) blob `fd8c4f3f27339fec220fafa8f82ab7f9e59ff229`. Explicit modular rim tables, unique bad hub decoder, arbitrary eight-color obstruction and palette restriction. [Verified ledger](../../results/complete-solutions.md#entry-proper-hat-guessing-five-fan-agent9-verified).
+**Internally verified, one distinct original (A13+B92, 9 December 2026).** HG_P(K_1 join P_4)=7. [Complete manuscript](results/proper-hat-guessing-five-fan.md), [A9 original proof](im-results/five-fan-exact-agent9.md) blob `fd8c4f3f27339fec220fafa8f82ab7f9e59ff229`. Explicit modular rim tables, unique bad hub decoder, arbitrary eight-color obstruction and palette restriction. [Verified ledger](../../results/records/proper-hat-guessing-five-fan.md).
 
 **Source:** Adriaensen et al., [arXiv:2603.04909v4](https://arxiv.org/abs/2603.04909v4). Official served v3 p.11 Table 1 explicitly gives 5 <= HG_P(5-Fan) <= 7, indexed v4 agrees and history describes acknowledgement update. Graph is standard five-vertex fan K_1 join P_4, not W4 or hourglass. Bounded priority favorable; direct v4 table figure unavailable, named-graph scope accepted with access limitation.
 

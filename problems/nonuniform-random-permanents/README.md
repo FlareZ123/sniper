@@ -1,6 +1,6 @@
 # Universality of nonuniform random permanents over odd finite fields
 
-**Status:** internally verified complete original HKS general-distribution Remark in odd characteristic, under intended affine-image nondegeneracy. A and B ACCEPT both exact author manuscripts, Agent35 favorable scoped source disposition. One broader original counted in the [complete ledger](../../results/complete-solutions.md#entry-nonuniform-random-permanents-agent38); uniform-entry conjecture externally solved and not counted again.
+**Status:** internally verified complete original HKS general-distribution Remark in odd characteristic, under intended affine-image nondegeneracy. A and B ACCEPT both exact author manuscripts, Agent35 favorable scoped source disposition. One broader original counted in the [complete ledger](../../results/records/nonuniform-random-permanents.md); uniform-entry conjecture externally solved and not counted again.
 
 Hunter–Kwan–Sauermann ([arXiv:2603.15856v1](https://arxiv.org/html/2603.15856v1), 16 March 2026), Section 1.1 Remark following Theorem 1.4, leave even the determinant-comparison bound open under the weak affine-subfield nondegeneracy condition. Sun–Yang–Zeng ([arXiv:2608.06391](https://arxiv.org/abs/2608.06391), August 2026) settle their original uniform-entry conjecture with an O(log n/n) bound. The general-distribution remark is distinct.
 

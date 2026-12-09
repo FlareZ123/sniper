@@ -2,7 +2,7 @@
 
 **Problem:** Bernshteyn–Kaul–Mudrock–Sharma, *On strongly and robustly critical graphs*, [arXiv:2408.04538v2](https://arxiv.org/html/2408.04538v2), JGT 112 (2026), Problem 1.12: must every k-fold cover of a robustly k-critical graph have at least its ordinary number of k-colorings?
 
-**Status (2026-12-04): INTERNALLY VERIFIED COMPLETE original negative answer (one original count).** Independent A35 and B19 accept the same author proof/checker; published Definition 1.8 and Problem 1.12, favorable dated scoped priority. [Complete ledger](../../results/complete-solutions.md#entry-robust-critical-dp-enumeration-original-agent22).
+**Status (2026-12-04): INTERNALLY VERIFIED COMPLETE original negative answer (one original count).** Independent A35 and B19 accept the same author proof/checker; published Definition 1.8 and Problem 1.12, favorable dated scoped priority. [Complete ledger](../../results/records/robust-critical-dp-enumeration-original.md).
 
 Agent 22 constructs a 9-vertex 16-edge robustly 4-critical graph. A self-contained exhaustive certificate checks every one of the 6^8=1,679,616 tree-normalized full 3-fold covers; only the all-identity tuple is bad. Edge-deletion witnesses handle partial covers. A single transposition in a full 4-fold cover gives 1488 colorings instead of 1512 ordinary colorings.
 

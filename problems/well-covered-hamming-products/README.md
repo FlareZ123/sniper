@@ -1,6 +1,6 @@
 # Well-covered powers of mixed-alphabet Hamming products
 
-**Status:** Internally verified complete affirmative original Conjecture 5.6 (one count). Agent 30 exact consolidated necessity; distinct nonauthor A8 and wholly independent B66 ACCEPT, including exact source statement and scoped priority. [Complete record](../../results/complete-solutions.md#entry-well-covered-hamming-products-original-agent30).
+**Status:** Internally verified complete affirmative original Conjecture 5.6 (one count). Agent 30 exact consolidated necessity; distinct nonauthor A8 and wholly independent B66 ACCEPT, including exact source statement and scoped priority. [Complete record](../../results/records/well-covered-hamming-products-original.md).
 
 ## Original conjecture
 

@@ -24,4 +24,4 @@ Earlier [weighted defect and hierarchy](im-results/weighted-defect-hierarchy-age
 
 ## Frontier
 
-Independent mathematical reviews and scoped priority, especially of the regular cluster repair and contraction bound. Resolve the common optimum; no claim that the improved lower bound is optimal. The exact complete-graph monotonicity question (source 7.3) remains open in the sources checked. [Partial catalog](../../results/partial-results.md#entry-random-mst-optimum-agent10).
+Independent mathematical reviews and scoped priority, especially of the regular cluster repair and contraction bound. Resolve the common optimum; no claim that the improved lower bound is optimal. The exact complete-graph monotonicity question (source 7.3) remains open in the sources checked. [Partial catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/partial-results.md#entry-random-mst-optimum-agent10).

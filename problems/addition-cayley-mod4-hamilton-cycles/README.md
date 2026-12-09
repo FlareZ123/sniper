@@ -4,7 +4,7 @@
 
 ## Original problem
 
-Jesse Beisegel, *Additive Combinatorics, Addition Cayley Graphs and Hamiltonicity*, University of Bonn Diplomarbeit, May 2012, [PDF](https://www.cse.iitk.ac.in/users/nitin/theses/beisegel-2012.pdf), printed p.87, Conjecture 4.23, conjectures that any connected addition Cayley graph over a cyclic group of order 1 modulo 4 with at least three sums has a Hamiltonian cycle. Source page visually inspected 2026-12-03. [Final scoped priority gate](im-results/source-priority-agent37.md) passed, including comparison with Promsakon 2017/2018; no earlier full solution located. Not absolute priority or external peer review. [Verified original](../../results/complete-solutions.md#entry-beisegel-423-original).
+Jesse Beisegel, *Additive Combinatorics, Addition Cayley Graphs and Hamiltonicity*, University of Bonn Diplomarbeit, May 2012, [PDF](https://www.cse.iitk.ac.in/users/nitin/theses/beisegel-2012.pdf), printed p.87, Conjecture 4.23, conjectures that any connected addition Cayley graph over a cyclic group of order 1 modulo 4 with at least three sums has a Hamiltonian cycle. Source page visually inspected 2026-12-03. [Final scoped priority gate](im-results/source-priority-agent37.md) passed, including comparison with Promsakon 2017/2018; no earlier full solution located. Not absolute priority or external peer review. [Verified original](../../results/records/beisegel-423-original.md).
 
 ## Verified original result
 
@@ -99,4 +99,4 @@ Agent37's [exact Euclidean parity theorem](im-results/euclidean-parity-agent37.m
 
 ## Remaining obligations
 
-Original 4.23 is internally verified false and counted once. The residue theorem and other companions need independent review. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) is internally verified affirmative. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Verified original](../../results/complete-solutions.md#entry-beisegel-423-original); [companion catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
+Original 4.23 is internally verified false and counted once. The residue theorem and other companions need independent review. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) is internally verified affirmative. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Verified original](../../results/records/beisegel-423-original.md); [companion catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).

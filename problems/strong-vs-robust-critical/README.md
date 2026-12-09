@@ -1,6 +1,6 @@
 # Strong criticality versus robust criticality
 
-**Internally verified complete original, 4 December 2026: distinct nonauthor A79+B38 ACCEPT of the identical Agent22 proof.** One original Problem1.11 is counted in the [complete ledger](../../results/complete-solutions.md#entry-strong-vs-robust-critical-verified).
+**Internally verified complete original, 4 December 2026: distinct nonauthor A79+B38 ACCEPT of the identical Agent22 proof.** One original Problem1.11 is counted in the [complete ledger](../../results/records/strong-vs-robust-critical.md).
 
 Bernshteyn–Kaul–Mudrock–Sharma, *On Strongly and Robustly Critical Graphs*, Journal of Graph Theory112 (2026),469–483, [final journal article](https://onlinelibrary.wiley.com/doi/full/10.1002/jgt.70033), Problem1.11 asks for a strongly critical graph that is not robustly critical. The [arXiv version](https://arxiv.org/html/2408.04538v2) poses the same question.
 

@@ -1,6 +1,6 @@
 # WOWII 287 — Havel–Hakimi zero step and complement matching
 
-**Status: internally verified complete negative, one original.** [WOWII curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), announced 1 March 2007; [PDF p.167](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=167) explicitly gives complement matching. Indexed HTML loses overline; both variants refuted. Independent A41 and B55 accept original and exact sharp tree theorem; scoped priority favorable 4 Dec 2026, screenshot unavailable, not exhaustive. [Complete ledger](../../results/complete-solutions.md#entry-wowii-287-original-agent2).
+**Status: internally verified complete negative, one original.** [WOWII curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), announced 1 March 2007; [PDF p.167](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=167) explicitly gives complement matching. Indexed HTML loses overline; both variants refuted. Independent A41 and B55 accept original and exact sharp tree theorem; scoped priority favorable 4 Dec 2026, screenshot unavailable, not exhaustive. [Complete ledger](../../results/records/wowii-287-original.md).
 
 **Original:** gamma_t(G) <= k(G)+nu(complement G) for simple connected G of order >2, k first Havel–Hakimi step producing zero.
 

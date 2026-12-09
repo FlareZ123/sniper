@@ -1,6 +1,6 @@
 # Fixed-size index minimizers and weak regularity
 
-**Status: internally verified original negative answer; A47 and A12 independent nonauthor ACCEPT; one original counted.** [Verified ledger](../../results/complete-solutions.md#entry-fixed-partition-weak-regularity-agent1-verified).
+**Status: internally verified original negative answer; A47 and A12 independent nonauthor ACCEPT; one original counted.** [Verified ledger](../../results/records/fixed-partition-weak-regularity.md).
 
 [Doležal–Hladký, arXiv:1705.09160v5, §7.3 Conjecture 17 and §3.2](https://arxiv.org/html/1705.09160v5), published JCTB 137 (2019), 232–263. For every continuous strictly concave f:[0,1]→R and every ε>0, the conjecture asserts existence of M,n0 such that every minimizing exactly-M-part partition of every graph of order n≥n0 is weakly ε-regular. Here the index is the average f of the rectangle densities, and the weak-regularity test is the induced-edge count for every subset.
 
