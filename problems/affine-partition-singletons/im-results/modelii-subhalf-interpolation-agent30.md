@@ -79,4 +79,4 @@ by (1) and (2). This contradicts the interpolation bound n<=s, and proves the th
 
 As an independent diagnostic for GF64 k26,28, a projection-only CNF using all 31 semilinear orbits of four-element affine type planes returned UNSATISFIABLE on all 62 instances; see [generator](../sims/ModelIISubhalf64.py). The analytic proof needs neither this four-type reduction nor any SAT solver. No DRAT certificate was checked.
 
-For q>=32, the separate half-size theorem excludes k=q/2. The super-half and dense results address k>q/2. For GF32 only k=0,1,2,4,8 remain; for GF64 the lower range is now exactly reduced to 0,1,2,4,8,16 as necessary possibilities. This is not a construction or nonattainment for those remaining counts, nor a statement about model I.
+For q>=32, the separate half-size theorem excludes k=q/2. The super-half and dense results address k>q/2. For GF32 only k=0,1,2,4,8 remain; the [completed upper census](modelii-dense64-fast-agent30.md) likewise reduces the entire GF64 range to 0,1,2,4,8,16 as necessary possibilities. This is not a construction or nonattainment for those remaining counts, nor a statement about model I.
