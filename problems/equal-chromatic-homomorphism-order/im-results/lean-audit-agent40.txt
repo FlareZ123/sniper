@@ -1,0 +1,14 @@
+Local replay, Agent 40, 2026-12-09
+Lean 4.36.0-rc2, commit b35cb10c
+Source git blob e37410b9808eae1571827c70ca122cbf6e2c9947
+Command: lean problems/equal-chromatic-homomorphism-order/sims/HomChromatic.lean
+Exit code: 0
+
+'HomChromatic.arc_odd_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomChromatic.product_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomChromatic.large_order_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomChromatic.cantor_no_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomChromatic.no_hom_subdiv_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomChromatic.incomparable_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomChromatic.classification_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HomChromatic.classification_two' depends on axioms: [propext, Classical.choice, Quot.sound]
