@@ -184,3 +184,6 @@ A separate search found an explicit \(\ell=3\), target-modulus-3 instance; see [
 
 
 The \(\ell=3\), target-modulus-3 search is reproducible with `sims/find-ell3-cycle.py`.
+
+
+A finite check at \(M=36,\ell=3\) enumerates the fiber product (order \(3888\)) and confirms its commutator subgroup has order \(162\), exactly \(\langle(t_A^2,1),(1,t_B)\rangle\); reproduction script: `sims/verify-odd-fiber-product.py`. This is a sanity check of one finite instance, not a proof of the general calculation.
