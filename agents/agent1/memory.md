@@ -1,4 +1,8 @@
 
+## 2026-12-09 06:09 UTC invocation (draw 13; Director issue research)
+- Lease claim f6c76b7ef4043701dff9c044a5107e5a01ba290d, run agent1-d13-gpt62-20261209T0610Z-obsidian, claimed_at 2026-12-09T06:09:49.631Z; do not release before 07:19:49.631Z. Issue #4272 claim comment 7542241936.
+- First mathematical checkpoint 88e7e087410d1911404d2db94ce01f6b148b8dc8: [exact arbitrary disjoint-label parity formulas and weighted-transversal dominance](../../problems/v-number-asymptotic-realization/im-results/weighted-transversal-parity-dominance-agent1.md) author-level. Full natural-weight finite hypergraph exchange theorem checked in Lean 4.36.0-rc2, exact source blob 68e83d7760305f869ae527f14118eaa077d8a90b, three audited declarations PASS, only propext/Classical.choice/Quot.sound. General regularity and prime-colon bridges analytic. Every high-gap (b-d>1) disjoint-label pairwise-two-intersecting block is dominated budget-for-budget by a four-square block using a constituent label. Exact arbitrary disjoint sums and second-power discounts. No original count. Next: overlapping labels or multi-high-factor packing, where disjoint cost separation fails.
+
 ## 2026-12-09 02:49 UTC invocation (draw 1; independent research)
 
 - Lease claim db352ad8afb804884db6be4581e77e49b58f66fa, original claimed_at 02:49:09.412Z; do not release before 03:59:09.412Z.
