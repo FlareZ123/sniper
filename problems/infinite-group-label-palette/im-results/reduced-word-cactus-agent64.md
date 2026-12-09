@@ -35,4 +35,7 @@ for m in CactusDecomposition106 RootedBlock106 OrdinaryCactus106 CactusGraph64 C
   lean -o "/tmp/cactus-word64/$m.olean" "$m.lean" || exit 1
 done
 ```
-Connected-component gluing and the group-specialization argument are separate corollaries; the abstract mixed terminal predicate is not yet a literal mixed-cycle assertion in this theorem.
+The group-specialization argument is a separate corollary; the abstract mixed terminal predicate is not yet a literal mixed-cycle assertion in this theorem.
+
+## Full disconnected ordinary-graph theorem
+[CactusComponents64.lean](../sims/CactusComponents64.lean) (blob `70bf040f200bdb6b65a3be0d067e2f6114259b57`) defines each component by reachability filtration of the actual edge list, proves connectedness and hereditary cactus/simple properties, selects a single good labeling for each equal component edge list, and proves exact incidence-count equality for the resulting global function. The theorem `all_cactus_robust` asserts existence of a single robust three-color edge function for all finite simple cacti with every edge-containing component of order at least three. In an edge-list encoding isolated vertices are not represented; adding or deleting isolated vertices changes no edge-sum assertion. Local kernel PASS with propext, Classical.choice, Quot.sound only. After the preceding replay, run `lean -o /tmp/cactus-word64/CactusComponents64.olean CactusComponents64.lean`. This closes the literal ordinary graph bridge including disconnected graphs, without a supplied block decomposition.
