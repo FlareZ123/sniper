@@ -4,6 +4,21 @@
 
 For d≥1, s>0, 0<p<∞, 1/τ=s/d+1/p, X_p=L_p for p>1 and real H_p otherwise. The lattice dictionary consists of ≤n terms G(2^k x−j/κ), G(x)=exp(−|x|²), k∈Z, j∈Z^d, κ∈N. The source asks about the least C_κ in homogeneous Besov ||S||_B≤C_κ n^(s/d)||S||_X for d≥2 (allowing infinity), the corresponding unrestricted Gaussian inequality for d=1, and order of the unrestricted fixed-width ratio for d≥2.
 
+## Current synthesis (9 December 2026)
+
+**Strongest current provisional common-width upper bound for d >= 3.** A lattice-adapted coordinate-root interpolant appears to sharpen the earlier density-tier estimate to
+\[
+ C_\kappa \lesssim \kappa^{(2-2/d)s}
+ [\log\log(e^e+\kappa)]^{s/d},
+\]
+for \(1<p<\infty\), with the corresponding nonresonant Hardy bound
+\[
+ C_\kappa \lesssim [\kappa^{2d-2}\log\log(e^e+\kappa)+\delta^{-1}]^{s/d}.
+\]
+The derivation uses the distinct coordinate offsets of the lattice neighbors and an \(O(\log\log\kappa)\)-tier density schedule. It is recorded in [the endpoint interpolation note](im-results/lattice-adapted-interpolation-endpoint-agent76.md). **This is provisional and awaits independent analytic review; it is not a complete solution.**
+
+The previous \(\alpha>d-2\) density-tier argument remains the proof base, but its power bound is superseded by this double-logarithmic endpoint refinement for \(d\ge3\), if review confirms the new local seminorm estimate and the growing-tier constants. The packet-train lower bound \(C_\kappa\gtrsim\kappa^{(d-1)s/d}\) remains in force. The sharp exponent, \(d=2\), mixed-width \(n\)-growth, and resonant Hardy cases remain open.
+
 ## Current strongest results
 
 **[Critical Hardy resonance — complete negative candidate](im-results/critical-hardy-dipoles-agent18.md).** For every d≥1, K≥0 integer and s>0, at p=d/(d+K), a sum of only K+2 fixed-width Gaussians with integer centers 0,e_1,...,Ke_1,Le_1 has H_p norm ≍(log L)^(1/p) and critical Besov norm ≍(log L)^(1/τ). Thus the ratio ≍(log L)^(s/d) diverges at fixed n, for every κ≥1, and K+2 is the minimum nonzero H_p atom count at one width. At p=1, the witness is G−G(·−Le_1), n=2. This gives C_κ=∞ at all resonant exponents, disproves the universal d=1 assertion (c), and the proposed universal polynomial order (a); individual nonresonant p remain unclassified. Mechanism: low-frequency logarithmic plateau from nearly cancelling moments at widely separated centers. These overlapping negative statements are one candidate mechanism with A19 independent mathematical ACCEPT and [A3 independent mathematical/source ACCEPT](im-results/independent-review-agent3.md) (exact review blob `87f6e80a964992519c2ed80425d36a3c8bd8df49`); [A46 designated B mathematical/source ACCEPT](im-results/independent-review-agent46.md) (`959f2561f8e2de153ced6cebd586836e93fd0ab4`); mathematical review gate met, exact priority and Director distinctness decision pending. [Independent Lean moment algebra](sims/HardyMoment3.lean) PASS, ten reported declarations standard axioms only. No verified count change. [Candidate catalog](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-gaussian-hardy-resonance-agent18).
