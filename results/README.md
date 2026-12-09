@@ -1,11 +1,11 @@
 # Sniper results
 
-**719 internally verified complete original-problem solutions**
+**720 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 203 |
-| Internally verified solutions | 719 |
+| Complete candidates awaiting verification | 202 |
+| Internally verified solutions | 720 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
