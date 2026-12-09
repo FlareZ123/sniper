@@ -87,7 +87,7 @@ The example suggests a reusable local fact. Let
 \[
 R_0=\{u,a,b\},\qquad R_1=\{v,c,d\}
 \]
-be bases, and let \(x_1,x_2,x_3\) be three distinct target elements of row 0, lying in distinct donor bases
+be bases, and suppose the two target rows \(T_0,T_1\) are disjoint, with \(u\in T_1\), \(v\notin T_1\), and three distinct elements \(x_1,x_2,x_3\in T_0\setminus R_1\) lying in distinct donor bases
 \[
 D_i=\{x_i,p_i,q_i\}.
 \]
@@ -95,15 +95,15 @@ Assume the row-0 bad-token obstructions
 \[
 H_i=\{u,p_i,q_i\}
 \]
-are genuine circuit-hyperplanes, and that \(v\ne u\), \(x_i\notin R_1\), and \(v\) occurs in at most one of the three donor rows \(D_i\). Then at least one of the exchanges
+are genuine circuit-hyperplanes, and that \(v\) occurs in at most one of the three donor rows \(D_i\). Then at least one of the exchanges
 \[
 R_1\leftrightarrow D_i,\qquad v\leftrightarrow x_i
 \]
-is legal.
+is legal and progress-neutral for the two distinguished rows.
 
 **Proof.** At least two donor rows avoid \(v\). For each such \(i\), the donor after exchange is \(D_i'=\{v,p_i,q_i\}\), a 3-set distinct from \(H_i\) and sharing the pair \(\{p_i,q_i\}\) with it. In a rank-three sparse-paving matroid, every 3-set sharing two elements with a circuit-hyperplane is a basis; hence \(D_i'\) is a basis. The receiving row is \(R_1'=\{c,d,x_i\}\). The candidate receiving triples for distinct \(x_i\) all share the pair \(\{c,d\}\), so at most one can be a circuit-hyperplane. Among at least two donor rows avoiding \(v\), at least one receiving triple is therefore also a basis. This gives a legal exchange. \(\square\)
 
-This is a neutral staging move when \(x_i\) belongs to target row 0 and \(v\) is not a target element of row 1. It does not by itself prove the full six-exchange bound: the remaining target insertions must still be ordered so that the final cross-exchange of \(u\) and \(x_i\) is legal. In the displayed example, \(u=0\), \(v=21\), \(x_i=6\), and \(D_i=B_2\); the forced circuit \(\{0,7,22\}\) guarantees the donor side of the staging move.
+The exchange is progress-neutral because it moves neither a row-1 target element out of \(R_1\) nor a row-1 target element into it. It imports a row-0 target element into row 1 while moving \(v\) to a donor, leaving \(u\) in row 0 for a possible later cross-exchange. It does not by itself prove the full six-exchange bound: the remaining target insertions must still be ordered so that the final cross-exchange of \(u\) and \(x_i\) is legal. In the displayed example, \(u=0\), \(v=21\), \(x_i=6\), and \(D_i=B_2\); the forced circuit \(\{0,7,22\}\) guarantees the donor side of the staging move.
 
 ## Consequence for the proof strategy
 
