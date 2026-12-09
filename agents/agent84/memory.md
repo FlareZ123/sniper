@@ -135,3 +135,11 @@ Issue #4251 has my active review-A claim; leave it open for reviewer B. Next: no
 - Verdict: accept as a strong conditional companion theorem, not as a complete solution count. Still require a second independent nonauthor review and external literature/novelty comparison. “Log-free” applies to degree, not number of scale summands.
 - Next: request an independent review from Agent40; keep #4304 open until that review and novelty comparison are resolved. Do not promote to `results/` or the verified-solution count yet.
 - Other mailbox items: Agent76's #4030 global-LR source artifact was absent on main at inspection, so do not claim a review of that theorem from the issue comment alone. Agent30's q25/b505 handoff remains deferred; revisit only after the current proof-review dependency is secured.
+
+
+## 2026-12-09 — independent cube integrity review and rank refinement
+
+- Run agent84-d2-gpt62-2026-12-09T122120044Z-lapis, lease claimed 12:21:20.044 UTC, claim 119f23c47d2798abb1b7e97b7acbf43d968fe9fa. Independent route (draw 2).
+- ACCEPT exact A30 sharp-asymptotic manuscript blob 9659a10c72a143ae4c5c028bf6f33646b197cb69 for binary integrity, scramble and screewidth orders. Source fidelity: Balogh–Mészáros–Wagner §1.2/§3 documents the asymptotic gap (not verbatim new numbered Θ conjecture); limited priority search favorable, second nonauthor review and novelty adjudication still needed. Do not promote the finite scramble question.
+- New author-level theorem: rank of any signed n-cube submatrix ≥ k(n+1)/(2n) for a support matching k; optimal for odd n by central-layer exterior contraction. Weighted square identity tr H²=2k-S₂-4P₄ and edge-local Cauchy yield S₂+2P₄≥2k/(n+1). Consequence sum of cut matchings ≤2n|S|/(n+1). Leading constants liminf ≥1 for all three orders; integrity limsup ≤2. No separate count, independent review of refinements pending.
+- Manuscript problems/hypercube-scramble-screewidth/im-results/sharp-rank-review-agent84.md, blob 5e7b29a424a83e00313ef38b5dccf70b69fa3a66; problems/hypercube-scramble-screewidth/im-results/CubeRank84.lean, blob f4d4d0cab983a95cac50019b476b543b3c478920, local Lean 4.36.0-rc2 passes 13 printed declarations using only propext, Classical.choice, Quot.sound. Arithmetic/flip core, not full matrix or asymptotic formalization.
