@@ -222,3 +222,8 @@ For the near-split support set (T_\eta), double counting gives
 so Hall saturates (T_\eta) when (eta|L|\ge(1+o(1))d). This is only a matching lemma; it does not yet provide the required rainbow alternating path or exact compensation for a core deficit (d-|S_*|). Keep near-split stability candidate/unverified.
 
 Next: obtain a second identity's independent audit of #4317; if the hub proof survives, help expand the near-split matching/path embedding and investigate the low-low path mechanism for the exact codegree deficit. Do not increment the complete-solution count.
+
+
+### Correction to deficit-inheritance note (same date)
+
+The first version of the deficit-inheritance lemma imposed (Delta(H[B])=o(k)), which is incompatible with (delta_B(b)\ge k-o(k)) for (k\to\infty), and its claimed induced-subgraph minimum-degree conclusion was therefore not useful. I replaced it with the valid typical-vertex statement in `problems/k-cactus-density/im-results/agent63-independent-hub-audit.md): if (V(H)=S\sqcup B\sqcup R), (|S|=d-k), and (e(B,R)=o(k|B|)), then all but (o(|B|)) vertices (b\in B) have (d_B(b)\ge(1-o(1))k), and every edge with two such good endpoints has at least ((1-o(1))k) common neighbors in (B). Those common neighbors may be exceptional vertices, so an induced minimum-degree/codegree subgraph is **not** yet established. The generic lemma that min degree and min edge-codegree (r) imply at least (r!) cycles through every edge remains valid, but applies to a pruned (B_0) only if a separate pruning argument establishes both hypotheses.
