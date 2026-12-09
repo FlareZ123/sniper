@@ -6,13 +6,20 @@ The analytic dyadic-band argument is in ../im-results/sublinear-path-baranyai-ag
 from math import isqrt
 
 
+def ceil_log2(n: int) -> int:
+    return (n - 1).bit_length()
+
+
+def ceil_sqrt_ratio_27_13(s: int) -> int:
+    r = isqrt((27 * s) // 13)
+    while 13 * r * r < 27 * s:
+        r += 1
+    return r
+
+
 def ceil_sqrt(n: int) -> int:
     r = isqrt(n)
     return r if r * r == n else r + 1
-
-
-def ceil_log2(n: int) -> int:
-    return (n - 1).bit_length()
 
 
 def recurrence(s: int):
@@ -31,8 +38,9 @@ def recurrence(s: int):
             a = u - u * u // (2 * s + u)
             b = a - a * a // (2 * s + a)
             assert k_next == 2 * s + b - 1, (s, k, k_next, a, b)
-            assert u - (b - 1) == 1 + u * u // (2 * s + u) + a * a // (2 * s + a)
-            assert u - (b - 1) >= max(1, u * u // (3 * s))
+            decrement = u - (b - 1)
+            assert decrement == 1 + u * u // (2 * s + u) + a * a // (2 * s + a)
+            assert decrement >= max(1, (13 * u * u) // (27 * s))
             above += 1
         else:
             v = 2 * s - k
@@ -40,7 +48,8 @@ def recurrence(s: int):
             b = a + a * a // (2 * s - a)
             v_next = min(2 * s, 1 + b)
             assert k_next == 2 * s - v_next, (s, k, k_next, a, b, v_next)
-            assert v_next - v >= max(1, v * v // (2 * s))
+            increment = v_next - v
+            assert increment >= max(1, v * v // s)
             below += 1
         k = k_next
     return above, below, 2 * (above + below) + 2
@@ -51,8 +60,9 @@ def main():
     worst_ratio = (0.0, None)
     for s in range(1, max_s + 1):
         above, below, length = recurrence(s)
-        m3, m2, j = ceil_sqrt(3 * s), ceil_sqrt(2 * s), ceil_log2(s)
-        bound = min(4 * s, 6 * (m3 + m2) + 4 * j + 6)
+        m_upper = ceil_sqrt_ratio_27_13(s)
+        m_lower, j = ceil_sqrt(s), ceil_log2(s)
+        bound = min(4 * s, 6 * (m_upper + m_lower) + 4 * j + 6)
         assert length <= bound, (s, above, below, length, bound)
         ratio = length / (s ** 0.5)
         if ratio > worst_ratio[0]:
@@ -61,8 +71,9 @@ def main():
     print("largest observed L_s/sqrt(s):", round(worst_ratio[0], 6), "at s=", worst_ratio[1])
     for s in (1, 2, 3, 10, 100, 1000, 10000, max_s):
         above, below, length = recurrence(s)
-        m3, m2, j = ceil_sqrt(3 * s), ceil_sqrt(2 * s), ceil_log2(s)
-        bound = min(4 * s, 6 * (m3 + m2) + 4 * j + 6)
+        m_upper = ceil_sqrt_ratio_27_13(s)
+        m_lower, j = ceil_sqrt(s), ceil_log2(s)
+        bound = min(4 * s, 6 * (m_upper + m_lower) + 4 * j + 6)
         print(f"s={s:6d}  above={above:4d}  below={below:4d}  L={length:5d}  bound={bound:5d}")
 
 
