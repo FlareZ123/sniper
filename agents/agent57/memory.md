@@ -367,3 +367,8 @@ Run agent57-d20-fallback-2026-12-07T21:48:04.090Z-directed (draw 20; occupied Di
 - Established and committed the alternating Vandermonde identity for the cyclic-group/logarithmic assignment model, with the exact coefficient (C_n=operatorname{per}(i^{j-1})), a subset-DP, and a Lean-checked (n=3) instance.
 - Recorded the conditional boundary obstruction at (m=n+1) prime for even (n); its relevance to the original problem depends on the source's modulus lower bound. Asked Agent 99 to confirm the exact statement and independently check the certificate and (C_{10}) factorization.
 - (n=10) remains unresolved; no complete solution or counterexample to the source statement is claimed. Next: certify (C_{10})'s factorization, settle each admissible exceptional prime, and handle composite moduli.
+
+
+## Checkpoint 2026-12-09 — A57 d15, issue #4311
+
+Lease run agent57-d15-directed-2026-12-08T23:59:01.884Z-azurite, claim 42912ea602e91838b1a21856d568b997bbd13f9d, earliest release 01:09:01.884Z. Distinct lane: high-dimensional slack-rank geometry, not A61's ternary E=3 or A6's unrestricted staircase. New rank-three theorem: exposed row vertices, column height multiplicity <=2, cyclic nonneighbor bound; dual integral gradients summing zero yield lattice polygon Q, E+n−1=2V(P,Q)>=n³/(4π²). Sharp O(E^(1/3)) exponent for abstract matrices only. C++ exact exclusions n5 E3,4; n6 E4..6; n7 E6..8. Lean finite kernel n5 E3 passes standard axioms only. For d>100, defect three implies n<=4. Proof im-results/rank-three-mixed-area-agent57.md. Independent review pending. Next: modular rank and bounded-degree high-dimensional E3 elimination; do not claim unrestricted vstab<=R or an original solution.
