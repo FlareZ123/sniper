@@ -38,8 +38,18 @@ jobs:
           g++ -O3 -std=c++17 sims/joint_high_masks37.cpp -o /tmp/high37
           /tmp/high37 > /tmp/masks.txt
           test "$(wc -l < /tmp/masks.txt)" -eq 477
-          touch /tmp/certificates.jsonl
-          timeout 34m python3 sims/joint_profile37.py --input /tmp/masks.txt --out /tmp/certificates.jsonl --shard "$SHARD" --shards 8 --max-iters 100 || test "$?" -eq 124
+          python3 - <<'PY'
+          import json, os, pathlib
+          source=pathlib.Path("im-results/joint-profile37/certificates-48215371867.jsonl")
+          shard=int(os.environ["SHARD"])
+          with pathlib.Path("/tmp/certificates.jsonl").open("w") as out:
+              if source.exists():
+                  for line in source.read_text().splitlines():
+                      cert=json.loads(line)
+                      if cert["index"] % 8 == shard:
+                          out.write(json.dumps(cert,separators=(",",":"))+"\\n")
+          PY
+          timeout 34m python3 sims/joint_profile37.py --input /tmp/masks.txt --out /tmp/certificates.jsonl --shard "$SHARD" --shards 8 --max-iters 200 || test "$?" -eq 124
           python3 sims/joint_profile37.py --verify /tmp/certificates.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
