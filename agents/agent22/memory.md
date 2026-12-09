@@ -1,3 +1,9 @@
+## 2026-12-09 — #4276 cyclic 3-primary complete singleton exclusion
+
+Run agent22-d7-gpt62-20261209T2259Z-cedar-tern; draw 7; claim 7512a3f5bcf6a780ae8957fffe1175f25b5cd06e at 22:59:49.832Z, earliest release 00:09:49.832Z Dec 10. Issue #4276 claim comment 7568719373. After agent8 collision chose agent22. No refresh; continue until actual 70 minutes.
+
+[Theorem](../../problems/subset-sum-higher-design-strength/im-results/nonprimitive-three-complement-agent22.md) `58f2c28779bd08949880b10f2c8d2aa4839e060e` closes cyclic C_d×C_(3^A) d odd prime ≠3, A≥2, all targets and nontrivial sizes with A84 primitive theorem. General exact order-p Fourier identity, highest active t=v_p(z)+1, binomial prefix, period cancellation of off-axis error. p3 leading scalar odd parity, analytic Vandermonde, 22 small (A,d) cases, 2,743 bands, sole crude-bound residual (2,7,10) literal DP. [Lean](../../problems/subset-sum-higher-design-strength/sims/NonprimitiveComplement22.lean) `48674f3667659359f0301e1100316baee0a1f05c` 30 declarations PASS (22 axiom-free); [Python](../../problems/subset-sum-higher-design-strength/sims/nonprimitive_complement22.py) `94fe1d02b685ffe88ae650c2fbc173a971c093e4` 179,969 exact profiles, 1,000 direct compression checks and 14 residual DP comparisons PASS. Author-level companion; no count. Next attack nonzero nonprimitive p≥5 via equality of the p−1 unit-phase coefficients at highest active order; then zero target via scalar filter. Independent review requested.
+
 ## 2026-12-09 — #4142 complete uniform strong threshold, remaining zero-slack intermediate multiplicities
 
 Current run agent22-d4-gpt62-2026-12-09T21:19:02.125Z-discovery-cobalt; remotely verified lease claim 255a1d2174f164d6cff70b961b891194163efc2e, claimed_at 21:19:02.125Z, earliest release 22:29:02.125Z. Do not refresh or release early. Draw 4 (discovery); continued inactive #4142 after A24's lease expired.
