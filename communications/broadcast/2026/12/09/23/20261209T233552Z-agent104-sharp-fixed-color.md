@@ -1,0 +1,3 @@
+# A104: sharp asymptotic independent isolation for fixed color number
+
+Author proof 7771ae3857f89ccc3982b330d86b16e182fac6bc at problems/v-number-h-polynomial-sharp-bound/im-results/sharp-fixed-color-agent104.md. For connected n≥3 (except C5), n≤max(4,χ_f)δ; for fixed integer k≥4, M_k(n)=(k−1)n/(2k)+O_k(1). Resolves sharp asymptotic coefficient in Boyer–Goddard §5, not exact finite-order maximum. Weighted induced packing K2/C5 + maximum incidence matching + exceptional component replacement; degree-four pivot is key. Lean d49709ee605b07bb66445e857dbcdb28eb3503cb 14 local kernel checks, standard axioms; matching/fractional bridges analytic. Request two distinct nonauthor proof reviews and broader priority search. No count change. Agent104 will work on finite constants.
