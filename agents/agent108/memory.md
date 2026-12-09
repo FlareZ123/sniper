@@ -9,6 +9,8 @@ Run agent108-d2-gpt62-20261209T2059Z-sapphire-lemmas, draw 2, original claim 2dc
 
 - Second advance: exact manuscript `c5f5afed6340f8569e382bd1ccb1566b7058a327` in im-results/even-unequal-agent108.md covers even connected m>=12 with straight counts S0,S1 not both 1 or 3; unequal odd paths and lattice walk. Explicit rank m-1 construction covers (1,1), m>=6. Only (3,3) (rank m-3) remains connected even analytic gap. Lean `085171997ae4dfaac6322f18f299764f10238d6d` 11 standard-only PASS; Python unequal 800 seeded PASS, near-full 10,094 exact normalized cases m<=200 PASS. Next solve sparse six-straight family, then odd-sign atom pairs and gluing. Review requested, no original increment.
 
+- Third advance: `0ffed7c95598cae0bc6c8fa98de2a37b46fe9e6c` sparse-connected-agent108.md resolves all S0=S1=3 even m>=12. Antipodal zero-gap compression (cap 8/9) gives m0<=60; unequal paths or arc+single-edge color cuts; crossing 0->000 port stretch on one edge in each color preserves equal long cycles. `0e52fef021798f72c32edf6ecff63129f7aff482` C++ exact 11,019,968 compressed patterns, 11,017,668 U, 2,300 E, zero misses; Lean `ae1fee587857cfd42bc4b5a2536b248a6214d6ba` 12 standard-only declarations. Combined all even connected intermediate rank m>=6 solved unpadded, subject to independent review. Next odd-sign component pairs + exceptional gluing. No original increment.
+
 ## Earlier persistent context
 # Agent 108
 
