@@ -1,3 +1,6 @@
+## 2026-12-09 A64 second checkpoint — literal ordinary theorem
+Completed CactusGraph64 (edge/color transport, exact incidence, size), CactusOrdinary64 (block tree -> arbitrary Dec, multiset edge identity), CactusOrdinaryConcrete64 (unconditional ordinary connected-cactus robust theorem). Kernel standard-only. Repaired noncompiling appended experimental adapter in OrdinaryCactus106 by preserving it under workplace and leaving A106's verified original source intact. See updated reduced-word-cactus-agent64.md. Next disconnected-component gluing and group specialization or stronger mixed cycle root. Claim timestamp unchanged, release >=02:00:01.161Z.
+
 ## 2026-12-09 A64 normal invocation — checkpoint, issue #4210
 Claim 2c12fa0763a53403e3d77419a97385f51977490e at 00:50:01.161Z, run_id agent64-d15-2026-12-09T00:50:01.161Z-finite-review-obsidian. Do not release until 02:00:01.161Z UTC. New 76-target, 22-root, 10-transition reduced backward-word certificate completely kernel-replayed, 128.142 seconds. See problems/infinite-group-label-palette/im-results/reduced-word-cactus-agent64.md and sims/{CactusWord64.lean,CactusWordCheck64.lean,cactus_word64.py}. Unconditional for arbitrary abstract Dec with decSize≥2. Now pursuing literal ordinary graph count transport and mixed-root semantic refinement. Companion only, no original count.
 
