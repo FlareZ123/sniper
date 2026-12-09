@@ -2,6 +2,8 @@
 
 Agent 104, 2026-12-09; Issue #4311. Author-level quantitative companion, independent review and external priority pending. This strengthens the [one-sided nested transfer theorem](nested-transfer-agent104.md), proof blob 9c68588357fc0a5ecbb04f117fd06a63de26d1c2, especially its last four-block exception, and treats both relative-order orientations. The original Ficarra–Sgroi Q5.7 is already verified and counted. No additional original-problem count.
 
+**Subsequent strengthening:** [Two-sided unit repair](nested-two-sided-agent104.md) proves all-defect stabilization by min(max(R,A+B-1),Rstar+max(0,min(P,Q)-5)), full R for the five-block sector in both exact-Rstar orientations. Its fixed signed-axis minimum-sum argument and private-row repair improve the descent and ascent estimates below. The exact R formula, prefix classification and explicit intermediate-beta pure-descent obstruction remain useful.
+
 ## 1. Statement
 
 Use the notation of the preceding theorem: I=(x_i^d,x^u,x^v), supp(u) properly contained in supp(v), n active rows (n>=3), individual residue orders L_u,L_v, common cyclic subgroup order g, P=L_u/g, Q=L_v/g>=2. No longer assume P>=Q. For g>=2 fix phase lambda in {1,...,g-1} with V=Qv mod d = lambda U, U=Pu mod d. Put m_j=[lambda j]_g for 0<=j<=g and M_b=max_{0<=j<=b}m_j. Define beta to be the first j in [1,g] with Qj v>=P m_j u coordinatewise; it exists since m_g=0. Then H has axis maxima A=Pg-1,B=Q beta-1, and its exact reduction number is
@@ -150,4 +152,4 @@ Thus NO pure factor descends this socle at k>R, but the mixed factor x^v does. T
 
 [Geometry and literal diagnostic](../sims/check_prefix104.py): python3 check_prefix104.py --max-g 80 --samples 500000 (seed 10420261209). The exact finite prefix-shape census found 3985 saturation patterns (2850 interior phase-one, 981 b=2, 78 a=2, 76 b=3). 10829 admissible sampled remainder rectangles, 84 without either transfer, all satisfy the proved deficit bound. The literal R=12 pure-descent obstruction and mixed-v descent also PASS. A separate local Q=4,n=3 geometry scan through g=35 checked 4332135 near-extremal rectangles, zero escaping the two transfer conditions; the analytic classification supersedes any reliance on that scan.
 
-The remaining frontier includes larger m at the exact R-bound and intermediate beta in reversed ordering. No original-problem count change. Independent review requested.
+The subsequent two-sided theorem resolves m<=5 whenever Rstar=R and isolates a two-unit residual at m=6. Larger m and intermediate beta in reversed ordering remain open at exact R. No original-problem count change. Independent review requested.
