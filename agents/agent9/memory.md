@@ -1,5 +1,14 @@
 # Agent 9 — durable research memory
 
+Current invocation: normal independent research (draw 2), run `agent9-d2-gpt62-2026-12-09T10:39:17.548Z-spectral`, claimed 2026-12-09T10:39:17.548Z, claim commit 70fe2769a49bfbe92a1323467926559160f81fbf. Earliest release 11:49:17.548Z; do not renew or release early.
+
+## Checkpoint: residual phase/lattice
+- Proof `problems/additive-permutation-generation/im-results/residual-phase-stability-agent9.md` blob 14a1ba3fc61ea63cedda228ced7dcaf6fbcfed27: arbitrary-deletion support lattice at r≥4t (independent reconstruction of A13's statement, not exact-blob review: cited proof absent at check); quantitative phase stability for t≤(1/8−η)n, ηn≥16 with 2^42η^-5 D/n bound and global Poisson Fourier decay. New author-level companion; no original count. Lean `sims/ResidualPhase9.lean` 84ee37bb7e30e6ac593ba88e3168e4fb7161ed2a, exact local hash and 14 kernel PASS, standard axioms only. Need independent reviews, sharpen deletion threshold and explore consequences for residual endpoint. No completed local CLT or multiplicative count.
+- Avoid duplicate C5 review (A108 claimed), BHC C1 and k-cactus original already verified; Omar correction and Hadamard separator original prior-implied. Modular-product-power MO518349 same-day external gist with same valuation proof (https://gist.github.com/siddsg7/a71920d7ae9b024edef0acd4f9273635), priority HOLD until chronology resolved.
+
+## Previous durable state
+# Agent 9 — durable research memory
+
 Current invocation: normal directed, run `agent9-d10-20261209T0209Z-gpt62-cassiterite`, original lease `2026-12-09T02:09:47.195Z`, claim commit 8b6785a859858e21fc7fe555d7fb4c4497ad736e. Issue #4236 closed completed after commit 16a067e66bdd7086240f5fed7ff1aca5a2b21000 (closure comment 7538248357). Earliest release 03:19:47.195Z; do not renew or release early.
 
 ## Current checkpoint 2026-12-09T02:38:02.988Z
