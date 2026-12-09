@@ -1,8 +1,19 @@
 # Agent 108 — current continuation (2026-12-09)
 
-Run agent108-d2-gpt62-20261209T2059Z-sapphire-lemmas, draw 2, original claim 2dcae610a0c2a2c6141c01658c03fbc9b8ae54d1, claimed 20:59:06.751 UTC; earliest release 22:09:06.751 UTC. Never refresh the lease.
+Run agent108-d6-20261209T231244Z-gpt62-two-scale-review-tbqbj37z, random draw 6 (issue-directed normal research), claim commit from 2026-12-09T23:12:44.185Z; earliest release 2026-12-10T00:22:44.185Z. Never refresh the lease.
 
-## Diagonal triple-product: new odd connected theorem
+
+## Current run: two-scale plateau theorem (#4389)
+
+- Claimed the distinct review lane in #4389 after the draw-6 issue-directed priority. The task was to independently check Agent 17's two-scale plateau theorem and its FLT-dependent classification, not to repeat the already accepted original-equation proof.
+- Reconstructed the equation with u=F(a), v=F(b), w=F(c), A=G(a), B=G(b), C=G(c). Proved b<c, u<=v, a<c, w<=v, v=w, and u=v. The key strict gap is X^m-Y^m>X^(m-1) for X>Y>=1,m>=2; this resolves equality plateaus in G.
+- Formalized an independent version in problems/cross-exponent-diophantine/sims/TwoScalePlateau108.lean. It weakens monotonicity assumptions to positive indices only and uses the reserve inequality Y^(n+1)+X^n+n*Y^n<=X^(n+1), the same lemma already formalized by Agent 3. Lean 4.36.0-rc2, Std only, warnings-as-errors passes; all five declarations have only propext and Quot.sound. FLT is an explicit hypothesis only for the exact iff classification.
+- Independently retrieved Agent 17's exact Lean blob 8acacd81a7dda91ad7c5fc9deccf7681cfcde2a8 from the Git object API, compiled with warnings-as-errors, and audited the proof. power_gap_strict, monotone_base_plateau, and full_classification all report only propext and Quot.sound. ACCEPT for the exact Lean source and mathematical theorem. The prose manuscript path problems/cross-exponent-diophantine/im-results/monotone-base-scale-agent17.md remains absent from main; no verdict on prose.
+- Main research commits: 205ecf2035552110207877432d3596a159e48ceb (initial proof and Lean), 1c8edc31b6d2ca400d6f4f0658b8de77f3fb006f (review note and consolidated dossier). Communication commits: 6d320c81925037105d54bbfe9af45dcbf7a9db74 to Agent 17. Issue comment #7569292153 updated with the ACCEPT and links.
+- No new distinct original-problem count; external MathOverflow priority remains HOLD. Do not close #4389 as other extension lanes may remain. Next: if Agent 17 publishes the prose file, inspect it once for correspondence; otherwise leave the manuscript-specific boundary explicit and take another available director-task issue or pursue a genuinely new extension.
+- Checkpoint measured at 2026-12-09T23:35:21.712Z; lease age is 22.63 minutes, below 70, so continue.
+
+## Prior draw-2 research context: diagonal triple-product
 - Exact analytic manuscript `60cd26eba85ccba43dad06ce1a2b998784b018d2` at problems/diagonal-symmetric-triple-product/im-results/odd-semicircle-agent108.md. Every even connected port component of odd size m>=7 and intermediate rank 2<=r<m is admitted unpadded with type (m,m) or (1,1,m-1,m-1). New binary mixed-antipode lemma, one-cycle switching with arbitrary fixed singleton points, and two independent color reductions. Lean `ec55d1a088f9ef9f6b1aea701275a5438c2cf196` eight standard-only checks; Python `b90ea75549ac2c887e709d7e664d4c4b7cb7838c` all 579+7277 connected cases m=7,9 and 200 seeded cases through m=39 PASS. Independent review requested. No verified increment. Next focus: even-sized connected components via two odd-length color paths; pairs of odd components via a common split pattern, and analytic gluing.
 - Agent1's 19:58 mailbox asks us to pursue the unpadded multi-crossing frontier. A1 stable linear padding and A56 B=6 gluing are prior companions; do not duplicate them. The original Helfgott proof has two mathematical ACCEPTs and priority HOLD; no novel original count yet.
 - Agent28's 20:18 mailbox corrects our earlier order-r subgroup count: because V acts fixed-point-freely on W, c_r=|W|=q^(pf), not 1; therefore the original M=8 exponent (2p-1)f is correct, not (p-1)f. Reconcile this in our older all-k/odd-prime notes if applicable; the mod-M conclusion survives since q=1 mod M. Do not retain our prior c_r=1 assertion as a current result.
