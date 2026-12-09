@@ -237,9 +237,133 @@ for m,t in [(3,F(3)),(6,F(1))]:
     print('attained',2*m,'semidefinite at',t)
 ~~~
 
+## Fifth-order deficit on odd cycles (third checkpoint)
+
+Even orders sufficiently large attain the interlacing bound exactly. For odd orders, the general nonattainment theorem is sharp in a much finer asymptotic sense than the \(O(n^{-3})\) deficit in the source abstract. We prove
+\[
+ 0<t-F_3(n)\le
+ \begin{cases}
+ (2592/7)\pi^4 n^{-5}+O(n^{-6}),&n\equiv1\pmod4,\\
+ (1568/5)\pi^4 n^{-5}+O(n^{-6}),&n\equiv3\pmod4,
+ \end{cases}
+ \quad t=2-2\cos(4\pi/n).
+\]
+The two right-hand asymptotic expressions are the actual deficits of explicit chord triples, and their coefficients are optimal within the nonsingular fixed-offset, nearest-diameter, two-parallel/one-perpendicular cluster model described below. Global matching lower bounds or optimality of the construction are not claimed.
+
+### The resonant cycle Green kernel
+
+Set \(\theta=4\pi/n\), \(A=L_{C_n}-tI\), and \(W=\mathbf1^\perp\ominus E\) as above. Up to an irrelevant constant term, the kernel of \(A_W^{-1}\) (extended to be zero on the omitted subspaces) is
+\[
+ g(d)=\frac{\cos\theta\,\cos(\theta d)}{2n\sin^2\theta}
+ -\frac{(n/2-d)\sin(\theta d)}{n\sin\theta},\quad 0\le d\le n.
+ \tag{4}
+\]
+It is symmetric under \(d\mapsto n-d\). To derive it, for nonresonant \(\varphi\) the inverse of \(L_{C_n}-(2-2\cos\varphi)I\) has cyclic kernel
+\[
+ -\frac{\cos((n/2-d)\varphi)}{2\sin\varphi\sin(n\varphi/2)}.
+\]
+Substitution into the discrete recurrence verifies every coordinate, including the unit source at \(d=0\). Subtract the pole \( (2/n)\cos(\theta d)/(t-(2-2\cos\varphi))\) and expand at \(\varphi=\theta\); the constant term is (4). Removing the constant eigenmode adds only a constant to the kernel, which cancels in every chord quadratic form.
+
+### Explicit construction and limiting matrices
+
+Write \(n=4h+r\), \(r\in\{1,3\}\). Set \(L=4\) if \(r=1\), and \(L=3\) if \(r=3\). Use three chords
+\[
+ (0,(n-1)/2),\quad (L,L+(n+1)/2),\quad
+ (h+2,h+2+(n+1)/2).
+ \tag{5}
+\]
+For large \(n\) they are distinct non-cycle edges with six distinct endpoints. The first two connect the neighborhoods of quarters 0 and 2, the third the neighborhoods of quarters 1 and 3. More generally, describe a fixed-offset chord between opposite quarters by endpoints \(j n/4+x_i,(j+2)n/4+y_i\) for \(j=0\) or \(1\), with bounded offsets independent of \(n\) along a residue class. Set \(\delta_i=y_i-x_i\), \(m_i=(x_i+y_i)/2\), and \(s_i=(-1)^j\). Let \(B\) have the oriented chord columns, \(B_W\) their projections to \(W\), \(K_n=B_W^\top A_W^{-1}B_W\), and \(C_n=I_3+K_n\). Formula (4) gives the following entrywise limits, each with \(O(n^{-1})\) error for fixed offsets:
+\[
+ (K_n)_{ii}\to0,\quad
+ (K_n)_{12}\to-\frac{|x_1-x_2|+|y_1-y_2|}{2},\quad
+ (K_n)_{i3}\to m_3-m_i\ (i=1,2).
+ \tag{6}
+\]
+Indeed, for offsets \(x,y\), distances within the same quarter give
+\(g=n/(32\pi^2)-|x-y|/2+O(n^{-1})\); opposite quarters give \(n/(32\pi^2)+O(n^{-1})\); cyclic quarter differences 1 and 3 give \(-n/(32\pi^2)+(x-y)/4+O(n^{-1})\) and \(-n/(32\pi^2)-(x-y)/4+O(n^{-1})\), respectively. The four signed terms defining each chord-pair entry cancel the common \(O(n)\) parts.
+
+For (5), \((\delta_1,\delta_2,\delta_3)=(-1/2,1/2,1/2)\), \(m_1=-1/4,\ m_2=L+1/4,\ m_3=L/2\). Put \(a=L+1/2\). Then \(C_n=C+O(n^{-1})\), with
+\[
+ C=\begin{pmatrix}1&-a&a/2\\-a&1&-a/2\\a/2&-a/2&1\end{pmatrix}.
+\]
+It has one positive and two negative eigenvalues for \(a>1+\sqrt3\), since the eigenvalues of \((C-I)/a\) are \(-1,(1-\sqrt3)/2,(1+\sqrt3)/2\). In particular \(C_n\) is invertible with this inertia for large \(n\). The block inertia identity from the saturation theorem (with three updates and two negative eigenvalues on \(W\)) implies \(D_n=A_W+B_W B_W^\top\) is positive definite.
+
+Use the orthonormal frequency-two cosine/sine basis centered at coordinate \(m_3\) (rotation inside \(E\)). Let \(B_E\) be the two-by-three projected chord matrix in this basis. Taylor expansion at opposite quarters gives its cosine and sine rows:
+\[
+ (B_E)_c=\sqrt{2/n}\,\theta^2 w^\top+O(n^{-9/2}),\quad
+ (B_E)_s=\sqrt{2/n}\,\theta v^\top+O(n^{-7/2}),
+\]
+where \(v_i=-s_i\delta_i\), \(w_i=-(m_i-m_3)v_i\). For (5),
+\[
+ v=(1,-1,1)^\top/2,\qquad w=(a,a,0)^\top/4.
+\]
+The vector \(w\) is a \(C\)-eigenvector of eigenvalue \(1-a\) and \(v\perp w\), hence
+\[
+ w^\top C^{-1}w=-\frac{a^2}{8(a-1)},\quad
+ w^\top C^{-1}v=0,\quad
+ v^\top C^{-1}v=\frac{a-3}{2(a^2-2a-2)}>0.
+ \tag{7}
+\]
+The last expression follows by inverting the two-by-two block on the span of \((1,-1,0)\) and \((0,0,1)\).
+
+### From the Schur complement to the smallest eigenvalue
+
+The Schur complement of \(D_n\) in \(A+BB^\top\) on \(E\oplus W\) is exactly
+\[
+ S_n=B_E C_n^{-1}B_E^\top.
+\]
+This is the Woodbury identity \(I-B_W^\top D_n^{-1}B_W=(I+K_n)^{-1}\). By (6), (7) and the row expansions, its cosine diagonal is \(-(2/n)\theta^4 a^2/(8(a-1))+O(n^{-6})\), its sine diagonal is a positive constant times \(n^{-3}\) plus \(O(n^{-4})\), and its off-diagonal is \(O(n^{-5})\). Thus its smaller eigenvalue is
+\[
+ s_n=-512\pi^4\,\frac{a^2}{8(a-1)}n^{-5}+O(n^{-6}),
+\]
+and its unit eigenvector has sine component \(O(n^{-2})\). Completing the square in the full block quadratic form gives \(\lambda_{\min}(A+BB^\top|_H)\ge s_n\).
+
+For the matching upper estimate, take this unit eigenvector \(e\) and its minimizing \(W\)-coordinate \(z=-A_W^{-1}B_W C_n^{-1}B_E^\top e\). The Fourier coefficients of each chord vector have absolute value at most \(2\sqrt{2/n}\); the denominators on \(W\) are bounded below by \(c|j^2-4|/n^2\) for \(1\le j\le n/2,\ j\ne2\) and an absolute \(c>0\). This follows from the sine product formula for the difference of cycle eigenvalues, or by treating \(j\le n/4\) and \(j>n/4\) separately. Squaring and summing the convergent \(\sum_{j\ne2}(j^2-4)^{-2}\) gives \(\|A_W^{-1}B_W\|=O(n^{3/2})\). Since \(\|C_n^{-1}\|=O(1)\) and \(\|B_E^\top e\|=O(n^{-5/2})\), \(\|z\|=O(n^{-1})\). The Rayleigh quotient on \((e,z)\) is \(s_n/(1+\|z\|^2)=s_n+O(n^{-7})\). This proves the claimed coefficient for the constructed graphs. Substituting \(a=9/2\) or \(7/2\) gives \(81/112\) or \(49/80\) inside the factor \(512\pi^4\).
+
+### Optimal coefficient in the nondegenerate fixed-offset nearest-diameter model
+
+Here restrict the above cluster model to \(\delta_i=\pm1/2\), \(C\) nonsingular with two negative and one positive eigenvalue, and \(v^\top C^{-1}v>0\). Up to rotation and reflection, take the first starts \(0,L\) in quarter 0, \(L\ge0\), and third start near quarter 1. If \(L=0\), or the order of the second endpoints reverses or ties, then \(a=(L+|L+\delta_2-\delta_1|)/2\le1\); this cannot give the required inertia (indeed here \(|m_2-m_1|\le1\), and the quadratic form on the two-dimensional span of \( (1,1,0)\) and the third coordinate cannot have the two negative eigenvalues required by the determinant formula below; directly the determinant is nonpositive when \(a=1\), and nonnegative determinant with \(a<1\) and positive first two principal block implies positive definite). More generally positive definiteness of the first two principal block for \(a<1\) excludes two negatives by interlacing. Thus \(a=m_2-m_1>1\) and after centering the pair, \(m=(-a/2,a/2,H)\), where \(H=m_3-(m_1+m_2)/2\). The limiting matrix is
+\[
+ C=\begin{pmatrix}1&-a&H+a/2\\-a&1&H-a/2\\H+a/2&H-a/2&1\end{pmatrix}.
+\]
+Its required inertia implies
+\(\det C=(a-1)(a^2-2a-2)/2-2(a+1)H^2>0\), so \(a>1+\sqrt3\) and \(H^2<(a-1)(a^2-2a-2)/(4(a+1))\).
+
+Write the signs of \(2v\) up to global reversal as \((1,\pm1,\pm1)\). Direct expansion of \(N=v^\top\operatorname{adj}(C)v\) gives respectively
+\[
+\begin{array}{c|c}
+(1,-1,-1)&-(3a^2+4H^2-3)/4\\
+(1,-1,1)&((a-1)(a-3)-4H^2)/4\\
+(1,1,-1)&-(2a^2-4aH-2a-4H-3)/4\\
+(1,1,1)&-(2a^2+4aH-2a+4H-3)/4 .
+\end{array}
+\]
+The first is negative; the last two are negative because
+\[
+ \left(\frac{2a^2-2a-3}{4(a+1)}\right)^2-
+ \frac{(a-1)(a^2-2a-2)}{4(a+1)}
+ =\frac{(2a+1)^2}{16(a+1)^2}>0.
+\]
+Hence only \((1,-1,1)\) up to sign permits the positive sine pivot. It requires \(a>3,\ 4H^2<(a-1)(a-3)\). In this case the leading deficit coefficient divided by \(512\pi^4\) is
+\[
+ D=\frac{(v^\top C^{-1}w)^2}{v^\top C^{-1}v}-w^\top C^{-1}w
+ =\frac{a^2}{8(a-1)}
+ +\frac{H^2}{2(a-1)((a-1)(a-3)-4H^2)}.
+ \tag{8}
+\]
+For instance, expanding the adjugate and using
+\((v^\top C^{-1}v)(w^\top C^{-1}w)-(v^\top C^{-1}w)^2=(v\times w)^\top C(v\times w)/\det C\)
+gives the equality directly. The same Schur complement and Rayleigh argument applies to fixed \(H\) (the sine component of the negative eigenvector is then \(O(n^{-1})\), still giving \(O(n^{-5/2})\) for its chord projection).
+
+Opposite signs of the first two \(\delta_i\) imply \(a\) is a half-integer, at least \(7/2\). The first term of (8) increases for \(a>2\); the second is nonnegative and increases with \(H^2\). For \(n\equiv3\bmod4\), \(a=7/2,H=0\) is possible by (5), giving the minimum \(49/80\). For \(n\equiv1\bmod4\), the integrality of the third start and end forces \(H\in\mathbb Z+1/2\) when \(a=7/2\), for either global sign choice. At \(|H|=1/2\) the value is \(13/16\). At \(a=9/2,H=0\), (5) gives \(81/112<13/16\); every larger allowed \(a\) has first term at least \(121/144>81/112\). This proves the asserted restricted-model optimality. Degenerate limiting matrices and chord length offsets other than \(\pm1/2\), or general placements with offsets diverging as \(n\to\infty\), are deliberately outside this claim.
+
+### Reproducible diagnostic (not the proof)
+
+Using sparse symmetric shift-invert eigenvalue calculations for (5), the scaled deficit \(n^5(t-\lambda_2)\) for \(n=81,161,321,641,1281\) was respectively approximately \(38355,36620,36206,36103,36078\), tending to \(36069.19485\) for residue 1. For \(n=83,163,323,643,1283\), it was \(31729,30846,30623,30567,30552\), tending to \(30547.49095\) for residue 3. The asymptotic result is proved by the explicit analytic kernel and exact limiting rational matrices, not by these numerical diagnostics.
+
 ## Next research obligations
 
 * Acquire full source and determine overlap, particularly whether the nonattainment theorem is already explicit there.
 * Independent mathematical reviews of the general obstructions and exact finite certificates.
-* The higher-odd-chord interlacing equality question is resolved negatively in the second checkpoint; extend to quantitative strict-gap asymptotics.
+* The higher-odd-chord interlacing equality question is resolved negatively. The third checkpoint gives an explicit fifth-order odd-order three-chord deficit and restricted-model optimal coefficients; establish a global matching lower bound or improve this rate.
 * Solve the strict-gap optimization rather than merely detect saturation, including odd cycle orders for \(p=3\).
