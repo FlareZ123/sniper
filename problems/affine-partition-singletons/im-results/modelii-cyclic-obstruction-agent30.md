@@ -153,3 +153,7 @@ The standalone [cyclic color checker](../sims/ModelIICyclicColor30.py) enumerate
 [Lean](../sims/ModelIICyclic30.lean), replayed in Lean 4.36.0-rc2, proves seven supporting declarations (the characteristic-two elimination, final contradiction, paired reciprocal and two coefficient numerator identities, mass saturation and odd-cycle count); only propext, Classical.choice, Quot.sound or subsets occur. The geometric reasoning, Fourier and Boolean degree bounds, and root counting are explicit analytic arguments, not claimed fully formalized.
 
 This resolves the full infinite two-zero half-size branch outside GF16 and replaces a huge spatial search by a strong primitive-cycle obstruction. It does not settle GF16 spatial feasibility, the one-zero or higher-zero branches, unrestricted equality, or original Q5 novelty.
+
+## GF16 follow-up
+
+The [new exact residual check and unrestricted pure-tangent theorem](modelii-pure-tangent-agent30.md) closes the GF16 full multiplier exception: all 20 proper cross-span pairs have zero compatible mixed representative for either possible crossing-set coset. Full multiplier symmetry is now excluded for all q>=16. Proper subgroups remain open.
