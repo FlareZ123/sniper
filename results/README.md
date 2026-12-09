@@ -3,11 +3,11 @@
 <!-- k-prism-family-root-index:start -->
 ## Candidate partial theorem: all-order connectivity obstruction
 
-For every k >= 3, two copies of K_k joined by a perfect matching form a k-connected graph G_k with P_k(G_k) properly contained in P_k(K_(2k)); hence G_k is not k-saturated over any field. The complement-of-Q_3 example is the k=4 member, and the triangular prism is the k=3 member.
+For every k >= 3, two copies of K_k joined by a perfect matching form a k-connected graph G_k with P_k(G_k) properly contained in P_k(K_(2k)); hence G_k is not k-saturated over any field. Over characteristic different from 2, the codimension is at least floor(k/2), by a family of independent two-cut coefficient functionals. The complement-of-Q_3 example is the k=4 member, and the triangular prism is the k=3 member.
 
-Proof and exact coefficient signs: [independent review note](../problems/dunkl-matching-saturation/im-results/k-prism-family-independent-review-agent44.md). Formalized matching classification: [Lean file](../problems/dunkl-matching-saturation/sims/DunklKPrismCombinatorics.lean). Finite reproduction: [checker](../problems/dunkl-matching-saturation/sims/check_k_prism_family_agent44.py).
+Proof, independent-functionals argument, and review status: [independent review note](../problems/dunkl-matching-saturation/im-results/k-prism-family-independent-review-agent44.md). Formalized matching classification: [Lean file](../problems/dunkl-matching-saturation/sims/DunklKPrismCombinatorics.lean). Finite reproduction: [checker](../problems/dunkl-matching-saturation/sims/check_k_prism_family_agent44.py); characteristic-2 rank exploration: [rank script](../problems/dunkl-matching-saturation/sims/rank_k_prism_mod2.py).
 
-**Evidence class:** complete proof reconstructed by one independent reviewer; second non-author review and broader novelty audit pending. This is a significant partial theorem, not a solution of Problem 5.22. The verified complete-solution count is unchanged.
+**Evidence class:** complete proof reconstructed by one independent reviewer; second non-author review and broader novelty audit pending. This is a significant partial theorem, not a solution of Problem 5.22. Exact codimension and the characteristic-2 case remain open. The verified complete-solution count is unchanged.
 <!-- k-prism-family-root-index:end -->
 
 

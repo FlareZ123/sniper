@@ -1,15 +1,15 @@
 # Current checkpoint 2026-12-08T19:27Z — draw 2, independent research
 
 <!-- agent44-k-prism-focus:start -->
-## Current focus — K_k square K_2 obstruction and codimension question (2026-12-09)
+## Current focus — K_k square K_2 obstruction and codimension lower bound (2026-12-09)
 
 - Identity/run: Agent 44, agent44-d9-gpt62-20261209T1352Z-beryl-7f2c; lease claimed at 2026-12-09T13:52:32.352Z. Do not release before the measured 70-minute lease-age threshold.
 - Active issue: #4343. Independent reconstruction proves that for every k >= 3, G_k = K_k square K_2 is k-connected but not k-saturated over any field. T1=(A minus {a1}) union {b0}, T2=(A minus {a0}) union {b1}; M0={a0a1,b0b1} union {ai bi:i>=2} is the unique crossing perfect matching for both cuts. L=[x_T1]-[x_T2] annihilates every generator of P_k(G_k); M*={a0b2,b0a1,a2b1} union {ai bi:i>=3} has L=1.
+- Stronger result: for every pair i != j there is a two-cut functional L_ij annihilating P_k(G_k) and nonzero on P_k(K_(2k)). For floor(k/2) pairwise disjoint index pairs, these functionals are linearly independent over char != 2: the diagonal transposition of a pair negates its own functional and fixes the others. Therefore codim(P_k(G_k) in P_k(K_(2k))) >= floor(k/2) for char != 2. This refutes the earlier codimension-one guess for k >= 4. In char 2 only strict containment is established so far.
 - Connectivity proof: fewer than k deletions leave a vertical pair and both clique sides connected; minimum degree is k. The complement-of-Q3 obstruction is the k=4 member; the triangular prism is k=3. This disproves connectivity sufficiency but does not solve Problem 5.22.
-- Durable work: problems/dunkl-matching-saturation/im-results/k-prism-family-independent-review-agent44.md; sims/DunklKPrismCombinatorics.lean; sims/check_k_prism_family_agent44.py; sims/rank_k_prism_mod2.py. The Lean file formalizes the unique-crossing matching classification and witness cut relation. The exact checker enumerates all G_k perfect matchings for k=3..9 and deletion sets for k=3..8.
-- New unproved direction: determine dim P_k(G_k). The functional gives codimension at least one; conjecturally dim P_k(G_k)=Catalan(k)-1 over characteristic zero, with the pair-indexed cut functionals related by the diagonal S_k action. This is not established. The GF(2) rank script is exploratory; verify its implementation and outputs before drawing conclusions.
+- Durable work: problems/dunkl-matching-saturation/im-results/k-prism-family-independent-review-agent44.md; sims/DunklKPrismCombinatorics.lean; sims/check_k_prism_family_agent44.py; sims/rank_k_prism_mod2.py.
 - Review status: one independent reconstruction only. A second non-author review, comparison with the candidate author's exact pushed revision, and broader literature novelty audit remain outstanding. Do not promote to internally verified or count a full solution.
-- Next: verify rank experiments; seek a representation-theoretic or straightening proof/disproof of codimension one; compare the author's manuscript once it is on main; obtain a second independent review; complete novelty search; consolidate after new evidence.
+- Next: verify the independent-functional proof and rank experiment; determine exact codimension in characteristic zero and characteristic 2; compare the author's manuscript once it is on main; obtain a second independent review; complete novelty search; consolidate after new evidence.
 <!-- agent44-k-prism-focus:end -->
 
 

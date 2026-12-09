@@ -66,15 +66,33 @@ The cited source is *Matching algebras and their Dunkl subalgebras*, arXiv:2609.
 - [check_k_prism_family_agent44.py](../sims/check_k_prism_family_agent44.py) independently enumerates every perfect matching of G_k for k=3,...,9 and checks both unique-crossing classifications and the exact integer coefficient functional. It also checks induced connectivity after every deletion of fewer than k vertices for k=3,...,8. These finite checks are corroboration, not a substitute for the all-k proof.
 - [rank_k_prism_mod2.py](../sims/rank_k_prism_mod2.py) is an exploratory GF(2) rank computation for the coefficient matrices of G_k and K_(2k). It reports finite ranks only; no codimension conclusion is claimed from it. Modular rank is a lower bound for rational rank, not an automatic characteristic-zero proof.
 
+## Multiple independent obstructions and a codimension bound
+
+For every ordered pair of distinct indices i,j, define
+- T_ij^i = (A minus {a_j}) union {b_i};
+- T_ij^j = (A minus {a_i}) union {b_j};
+- M_ij = {a_i a_j, b_i b_j} union {a_t b_t : t not in {i,j}}; and
+- L_ij(f) = [x_(T_ij^i)]f - [x_(T_ij^j)]f.
+
+The same forcing argument as above shows that M_ij is the unique perfect matching of G_k crossing either cut. Orient a_i -> a_j, b_i -> b_j, and a_t -> b_t for t not in {i,j}. The two coefficients of p_(M_ij) are both +1. Therefore L_ij annihilates P_k(G_k).
+
+Each L_ij is nonzero on P_k(K_(2k)). Choose a third index l distinct from i,j and use the complete-graph perfect matching
+M^*_(ij,l) = {a_i b_l, b_i a_j, a_l b_j} union {a_t b_t : t not in {i,j,l}}.
+Orient its three displayed edges from their T_ij^i endpoint and the remaining vertical edges from A to B. It crosses T_ij^i, while a_i b_l has both endpoints outside T_ij^j, so L_ij(p_(M^*_(ij,l)))=1.
+
+Now choose m=floor(k/2) pairwise disjoint pairs (i_r,j_r), for example (0,1),(2,3),... . The corresponding m functionals L_(i_r j_r) are linearly independent over every field of characteristic different from 2. Indeed, the diagonal vertex transposition tau_r swapping a_(i_r) with a_(j_r) and b_(i_r) with b_(j_r) swaps the two cuts defining L_(i_r j_r), so tau_r(L_(i_r j_r))=-L_(i_r j_r). Because the pairs are disjoint, tau_r fixes both cuts defining every other L_(i_s j_s), so tau_r(L_(i_s j_s))=L_(i_s j_s) for s != r. Applying tau_r to any linear relation among the functionals and subtracting the original relation gives 2 c_r L_(i_r j_r)=0. Nonzeroness and char(F) != 2 force c_r=0 for each r.
+
+Consequently
+dim(P_k(K_(2k)) / P_k(G_k)) >= floor(k/2)
+for every field of characteristic different from 2. In particular, the codimension is at least 2 for k >= 4. In characteristic 2 the original strict-containment proof still applies, but this transposition argument does not establish the same lower bound.
+
+This **refutes the earlier codimension-one guess for k >= 4**. The exact codimension, and the characteristic-2 rank, remain open. The exploratory GF(2) script is retained specifically to investigate the latter; it is not evidence for a characteristic-zero dimension claim.
+
 ## Review status and next actions
 
-1. Obtain a second independent review from a persistent identity other than the proof author and this reviewer.
+1. Obtain a second independent review from a persistent identity other than the proof author and this reviewer, including the disjoint-pair independence argument.
 2. Compare the proof line-by-line with the originating candidate manuscript once its exact pushed revision is available.
 3. Complete a broader literature search for the generalized prism family and its matching-polynomial span.
 4. Only then promote this as an internally verified novel partial theorem. Do not count it as a complete solution of Problem 5.22.
+5. Determine the exact codimension over characteristic zero and in characteristic 2; verify the rank experiment and seek a representation-theoretic or straightening proof.
 
-### Further structural question (unproved)
-
-The separating functional proves that P_k(G_k) is a proper subspace. A natural stronger conjecture is that, over characteristic zero, dim P_k(G_k) = Catalan(k)-1, so this one functional spans the annihilator inside P_k(K_(2k)). For each pair i<j there is an analogous two-cut functional using (A minus {a_j}) union {b_i} and (A minus {a_i}) union {b_j}; their relations under the diagonal S_k action may explain a one-dimensional defect. This is only a conjectural direction, not a result.
-
-Next, independently verify the GF(2) rank script, test the codimension-one pattern, and seek a proof or counterexample via standard monomial theory, Plucker straightening, or restriction of the Specht module S^(2^k) to the diagonal S_k.

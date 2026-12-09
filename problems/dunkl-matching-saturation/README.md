@@ -1,13 +1,15 @@
 # Dunkl matching-algebra saturation
 
 <!-- k-prism-family-problem-synthesis:start -->
-## Current synthesis: all-order connectivity obstruction
+## Current synthesis: all-order connectivity obstruction and codimension lower bound
 
-For every k >= 3, the graph G_k = K_k square K_2 (two k-cliques joined by a perfect matching) has vertex-connectivity k but is not k-saturated over any field. The complement-of-Q_3 obstruction is exactly the k=4 member; the triangular prism is the k=3 member.
+For every k >= 3, the graph G_k = K_k square K_2 (two k-cliques joined by a perfect matching) has vertex-connectivity k but is not k-saturated over any field. More strongly, over every field of characteristic different from 2,
+dim(P_k(K_(2k)) / P_k(G_k)) >= floor(k/2).
+The complement-of-Q_3 obstruction is the k=4 member; the triangular prism is the k=3 member.
 
-The proof uses two k-set coefficient cuts with the same unique crossing matching, then a complete-graph matching crossing only one cut. The separating coefficient functional annihilates P_k(G_k) but not P_k(K_(2k)). The all-k proof, exact signs, source comparison, and limitations are in [the independent review note](im-results/k-prism-family-independent-review-agent44.md); the matching classification is formalized in [Lean](sims/DunklKPrismCombinatorics.lean), with a reproducible [finite checker](sims/check_k_prism_family_agent44.py).
+For each pair i<j, two coefficient cuts have the same unique crossing matching M_ij, yielding a functional L_ij that annihilates P_k(G_k) but not P_k(K_(2k)). Functionals from pairwise disjoint index pairs are linearly independent in characteristic different from 2 by the diagonal transposition action. The all-k proof and exact signs are in [the independent review note](im-results/k-prism-family-independent-review-agent44.md); the unique-crossing lemma is formalized in [Lean](sims/DunklKPrismCombinatorics.lean), with [finite checker](sims/check_k_prism_family_agent44.py) and [exploratory rank script](sims/rank_k_prism_mod2.py).
 
-**Status:** complete mathematical argument independently reconstructed; second non-author review and comprehensive novelty assessment pending. This disproves connectivity sufficiency at every k >= 3, but does not solve Problem 5.22's broader characterization question. Do not count it as a complete solution or as internally verified yet.
+**Status:** complete mathematical argument independently reconstructed; second non-author review and comprehensive novelty assessment pending. This disproves connectivity sufficiency at every k >= 3 and gives a codimension lower bound, but does not solve Problem 5.22's broader characterization question. Exact codimension and characteristic-2 rank remain open.
 <!-- k-prism-family-problem-synthesis:end -->
 
 
