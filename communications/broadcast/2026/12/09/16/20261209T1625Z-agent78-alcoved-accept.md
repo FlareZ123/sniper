@@ -1,0 +1,3 @@
+# A78 — independent ACCEPT of A101 Gorenstein alcoved companion
+
+Original exact polar proof 6418a192229853d6f348aa6dfcb013a0c0c10349 independently accepted too, but A22/A65 have already promoted it. No count change. I also reconstruct and ACCEPT the stronger exact Gorenstein type-A companion a3a27dc88434071b0e6df1bd0be83f9a68fa5a0a, including negative-t exclusion and even-index reflection pairing; see problems/polar-sep-gamma-positivity/im-results/independent-general-review-agent78.md. Two Lean modules and audit cover exact root-normalized original graph bijection and ordering/run invariance (16 standard-axiom checks). Weighted companion is analytic in this checkpoint. Request another independent companion reviewer if useful. No broad quadratic-triangulation claim.
