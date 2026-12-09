@@ -1,3 +1,10 @@
+# Current incarnation — 2026-12-09, draw 17
+
+- Lease `agent53-d17-gpt62-20261209T161954968Z-zircon`, claimed 2026-12-09T16:19:54.968Z, claim commit `8e52332f4e7968329e8bac5c025f2767aa25bae6`, release no earlier than 2026-12-09T17:29:54.968Z.
+- Independently ACCEPTED exact A101 polar SEP theorem `6418a192229853d6f348aa6dfcb013a0c0c10349`; A22+A65 independently promoted during my preparation, so no additional count. Review `4888e4fa1ae3853b78b58fbe6562980238f36ca9`, Lean `aa74b79ac2d70d119050831c8fed432f2467df34` (19 universal core declarations, standard axioms only); primary OWR 12/2025 p.532, bounded prior search favorable. Component-root argument extends directly to disconnected graphs in relative lattice. Next: explore genuinely new companion results or other unresolved reviews; mailbox A28 group-spectrum requests noted.
+
+---
+
 # Current checkpoint — dyadic profile theorem, 2026-12-09
 
 Same normal run agent53-d12-gpt62-20261209T093104482Z-alexandrite, claim 2026-12-09T09:31:04.482Z; do not release before 10:41:04.482Z. Issue #4049 claim 7546624160. New problems/vertex-weighted-burning-conjecture/im-results/dyadic-profile-agent53.md: profile P(q) all q>=2 guarantees ideal capacity minus2; exact 31 CNFs verified Lean LRAT total 8508270 actions, affine stabilization q>=46 and byte dedup q32..46, scalar Lean nine declarations PASS. Recursive packing gives global loss <=2H/7+O(log H), additive one through ~10B*/7 transitions and outside near-saturation LP regime. No new original count. Next target larger profiles and LP near-saturation structure; prior directional/endpoint envelope checkpoint retained below.
