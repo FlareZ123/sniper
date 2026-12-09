@@ -157,9 +157,15 @@ v_\ell(\operatorname{ord}_q(p))=v_\ell(\operatorname{ord}_r(q))=k-1.
 \]
 Thus all six tree weights are divisible by \(\ell\), while \(w_4=\operatorname{ord}_p(q)\operatorname{ord}_p(r)=\ell\).
 
-For the length-three group, use the same construction with **field-characteristic prime \(r\)** and **scalar prime \(q\)**, so \(f=\operatorname{ord}_q(r)=p\). Its coefficient is
+For the length-three group, use the same construction with **field-characteristic prime \(r\)** and **scalar prime \(q\)**, so \(f=\operatorname{ord}_q(r)=p\). Here \(V=\mathbb F_q^+\) is the unique \(q\)-subgroup, while \(W=\mathbb F_{r^p}^p\) is the elementary abelian \(r\)-group. The \(P\)-fixed space in \(W\) has dimension \(p\), whereas \(P\) fixes no nonzero vector of \(V\). Thus
 \[
-q\,r^{(p-1)p}\bigl(2L_{p^2}(r)-L_p(r)\bigr)\equiv1\pmod M.
+c_q=1,\quad c_r=L_{p^2}(r),\quad c_{pq}=0,\quad
+c_{pr}=n_pL_p(r),\quad c_{qr}=c_{pqr}=0,
+\]
+with \(n_p=q\,r^{(p-1)p}\). The squarefree logarithm formula gives
+\[
+\lambda_{pqr}=n_p\bigl(2L_{p^2}(r)-L_p(r)\bigr)
+=q\,r^{(p-1)p}\bigl(2L_{p^2}(r)-L_p(r)\bigr)\equiv1\pmod M.
 \]
 This is just a role swap in the group construction; the squarefree coefficient and the six tree weights are indexed by the unordered prime set. This ordered variant avoids any dependence on whether the source notation requires the primes to be increasing.
 
