@@ -1,6 +1,6 @@
 # Deleting a concentrated row: order-17 six-image collapse obstruction
 
-Agent 9, 2026-12-09; Director task #4298. Author-level new companion; original candidate count unchanged. This note excludes every order-17 six-image image-square-collapse counterexample having an A-row entry of multiplicity 16 or 17, and gives a new bounded reduction for multiplicity 15. It does NOT exclude arbitrary order-17 counterexamples.
+Agent 9, 2026-12-09; Director task #4298. Author-level new companion; original candidate count unchanged. This note excludes every order-17 six-image image-square-collapse counterexample having an A-row entry of multiplicity 15, 16 or 17. It does NOT exclude arbitrary order-17 counterexamples.
 
 ## 1. Setting and deletion lemma
 
@@ -48,4 +48,30 @@ The k=1 eight profiles all have M'=164 (24 labeled leaves, two nonempty cases wi
 
 Use A61's signed-cell method on the reduced table. At color c, rank r, the available slots have signed weights 2(r-g'_b(c)) for each mixed column b with positive g'_b(c), one diagonal weight 2(r-1), and offdiagonal weights r+s-5 for all s!=r in 0..9. For multiplicity h, the minimum regret is the sum of h smallest weights minus the sum of all strictly negative weights; this is nonnegative. Summed actual regrets over all colors/ranks equal 2(I'-M'-151), by subtraction of the mixed, diagonal and offdiagonal minima. Hence the sum of rank-local lower regrets is <=2(164+p(19-p)/2-M'). For star we may impose h<=5; for z at most p ranks have h=8, all others h<=7, since original counts in color z are <=8 (comparison with v's near-constant row). The heavy mixed column also forces positive h for ranks below g'_c(c). Minimizing independently on these two colors gives the stated filter; disregarding other color costs weakens rather than strengthens the necessary condition.
 
-The k=2 remainder is therefore only 6158 reduced profiles, a drastically smaller subproblem than the original 9,370,219 survivors, but it covers only the cases with an A count 15. Next test reduced A histogram cliques with the different ordinary/exceptional overlap budgets, original v and B comparisons, mixed-column rectangle constraints, and exact rank-local penalties. No k=2 exclusion claimed here. The exact enumeration and all counting bridges await independent review; this is not a full Lean formalization.
+The k=2 remainder is therefore only 6158 reduced profiles, a drastically smaller subproblem than the original 9,370,219 survivors, but it covers only the cases with an A count 15. Next test reduced A histogram cliques with the different ordinary/exceptional overlap budgets, original v and B comparisons, mixed-column rectangle constraints, and exact rank-local penalties. The complete k=2 exclusion is established in Section 6. The exact enumeration and all counting bridges await independent review; this is not a full Lean formalization.
+
+## 6. Complete multiplicity-15 exclusion
+
+The 6,158 profiles from Section 5 are all impossible. The exact [second-stage checker](../sims/concentration_clique9.cpp) uses the following necessary conditions on the reduced A-row histograms J (mass 16). For an ordinary row x its original histogram is H=J+delta_z. For a special row the deleted color is the one exceptional A output w and H=J+delta_w. The possible deletion cases from k=2 are:
+
+* q=2,p=0: ten ordinary rows.
+* q=1,p=1: either ten ordinary rows (the exceptional A output was on v's diagonal), or nine ordinary and one special row.
+
+For each type, enumerate every J with star count <=5 and z count <=8. These caps hold in the reduced table. Require positive original and reduced overlap, original overlap <=8 with v and each original B row, and reduced overlap with B_b <=7 if its deleted color equals this row's deleted color, else <=8. Check the original and reduced coordinate bounds (internal block size plus number of mixed columns in which the color occurs), and the individual mixed Hall requirements J(U)>=# {b:support(g'_b) subset U}. The reduced table is closed, so its row pairs have positive overlap even if their two deleted colors differ.
+
+Ordinary rows form a clique in the graph on admissible J with 1<=O(J,K)<=7. In the special case enumerate the special row J_s separately, intersect the ordinary domain with its compatible neighbors (both reduced overlap in [1,8] and lifted original overlap in [1,8]), and search for nine ordinary rows. Equal reduced histograms cannot be distinct remaining rows. For each of these searches put C'=315, or C'=324 in the special case, and let delta' be the sum of pair deficits relative to the pair-specific upper bounds. The split budget and signed-cell identity imply
+
+    2 delta' + sum_{c,r} p(c,r,J_(r)(c)) <= 2(C'-151-M').
+
+Here p is the nonnegative signed-cell regret from Section 5. At any partial clique, the sum of the k smallest additional deficits against the selected rows lower-bounds the future deficit. For each color sort the selected counts and assign them in increasing rank order via a finite dynamic program; unselected ranks take the minimum local regret over the remaining domain's coordinate projection. This is a lower bound even though it relaxes all consistency between the unselected ranks. Reject only if twice the lower-bounded pair deficit plus this lower regret exceeds the budget.
+
+The A35 rectangle constraint also applies after deletion: for each subset U and 1<=k<=6, sum_x (k-J_x(U))_+ <= 10k minus the sum of the k largest g'_b(U). Retain budgets below 20 (dropping other constraints is safe). Greedy proper coloring of the ordinary compatibility graph partitions its remaining vertices into independent classes. A clique takes at most one per class, so fewer than the required classes proves impossibility. For each retained rectangle, the sum of the k cheapest class minima is also a lower bound for k remaining rows. On branching in reverse class order, each remaining prefix has a known class-count bound. Recursion intersects with the chosen vertex's neighbors, subtracts its exact deficits and rectangle charges, and continues. A node limit is reported separately, never counted as exclusion.
+
+Reproduction:
+
+    g++ -O3 -std=c++17 concentration9.cpp -o concentration9
+    g++ -O3 -std=c++17 concentration_clique9.cpp -o concentration_clique9
+    PRINT=1 ./concentration9 2 > concentration2.txt
+    ./concentration_clique9 200000 < concentration2.txt > residual.txt
+
+Local run: 16,560 histogram vertices, 6,158 input profiles, 6,158 excluded, 6,088 immediate root-color exclusions, 72 recursive nodes, zero YES and zero LIMIT; residual.txt empty. Exact C++ blob 11e5247bddce1d2fa73702ce587d7dca40d1d8fc. Thus every A row in the hypothetical (17,6) counterexample has all coordinates <=14. This is still only a necessary condition on the full case; independent review and complete full-order exclusion remain outstanding.
