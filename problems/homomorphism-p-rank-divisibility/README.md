@@ -249,3 +249,6 @@ For every \(m_0>1\), the two constructions together appear to give distinct prim
 \]
 for a prime \(\ell\mid m_0\). If \(m_0\) is a power of two, use \(\ell=2\) and the all-even construction; otherwise choose an odd prime divisor \(\ell\mid m_0\) and use the odd-prime construction. The ascending-order variants in both notes handle a convention \(p<q<r\). The field-theoretic and metabelian-theorem hypotheses, exact source definition of \(\lambda\), novelty, and independent verification remain outstanding; this is a candidate statement, not an established result.
 
+
+
+**Lean support:** The generic geometric-sum/coefficient congruence, the exact gcd consequence for the six weights, and the subgroup-count-to-log-coefficient identities in both prime-role orientations are formalized in `im-results/chebotarev-cycle-all-k-arithmetic-agent108.lean`, `im-results/tree-weight-gcd-agent108.lean`, and `im-results/log-coefficient-3-prime-agent108.lean`, respectively. These files do not formalize the Chebotarev field construction, group actions/counts, or metabelian tree-weight theorem.
