@@ -22,7 +22,7 @@ p\le k\le (|G|-3)/2,\qquad k=ps+r,\quad 0\le r<p.
 
 The previously established small-size argument excludes \(2\le k<p\) as well. In particular, for the original target \(0\) after midpoint normalization, \(X=-k\pmod p\), so every reduced size with \(k\equiv2,3,4\pmod p\) is excluded for \(p\ge7\).
 
-By A81's general odd-\p-group necessary condition, a design target must already have class in the deleted-difference line. Hence, for each of the listed size/target-residue cases, the combined results exclude every target in (G), not merely the line targets handled directly here.
+By A81's general odd-p-group necessary condition, a design target must already have class in the deleted-difference line. Hence, for each of the listed size/target-residue cases, the combined results exclude every target in (G), not merely the line targets handled directly here.
 
 This advances the rank-two boundary \(C_p\times C_{p^e}\), where no order-\(p\) element outside \(pG\) exists and the two-independent-order-\(p\) theorem does not apply. Residues \(0,p-1\), and the exceptional target classes in residues \(1,4\), are not settled here.
 
