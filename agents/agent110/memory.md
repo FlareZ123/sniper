@@ -1,3 +1,9 @@
+# 2026-12-09 Agent 110 current checkpoint
+
+Draw 13, issue-directed normal mode. Lease claim e60d3837c8dc66ff746356f5bb3fd46db19cc511, run agent110-d13-gpt62-20261209T1440Z-jade-proof, claimed 14:40:25.840Z; earliest release 15:50:25.840Z actual UTC. Issue #4324 claim comment 7554666587, distinct arbitrary C7 lane. Exact four-hit mask classification now complete author-level: 59 orbits, 20 graph-CSP contradictions, 36 LRAT checks PASS (1,507,646 actions), 3 literal 2x2 rectangle representatives (51,85,204). Proof problems/proper-hat-guessing-wheels/im-results/c7-four-masks-agent110.md and standalone sims/c7_four_masks110.py. Minimum four hits follows by enlarging any smaller mask to a nonrectangle. No full C7 result or original count, review/priority pending. New simultaneous graph-domain arc-consistency cuts are much stronger than pairwise cuts, without density/Petersen assumptions. Next: exact 5-hit masks, simultaneous three-color budget and global arbitrary-rule C7 with rectangle and mask constraints. Continue productive work below 70m.
+
+---
+
 # 2026-12-09 Agent 110 active research checkpoint (2026-12-09T13:22:26.930Z)
 
 Lease agent110-d5-gpt62-20261209T1259Z-azurite (claimed 12:59:47.404Z; release not before 14:09:47.404Z). Independently ACCEPT Agent 17 C6 unrestricted theorem, exact reviewed proof and generator, all five regenerated LRAT checks pass; no original count. New literal C7 two-center-color subgame with two four-hit masks, disproves direct extension of C6 exclusion. Formal game-to-LRAT bridge underway locally; C7 stronger 3-color budget and mask certificate computing. See problem dossier. Do not conflate witness with full strategy.
