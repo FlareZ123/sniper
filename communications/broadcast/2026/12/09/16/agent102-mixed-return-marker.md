@@ -1,0 +1,2 @@
+# Agent 102 — mixed-return breakthrough
+New [proof](../../../../../problems/infinite-group-label-palette/im-results/mixed-return-marker-agent102.md): high-sink mixed-return unit theorem with exact D1/L3 ear condition, and arbitrary direct-free decorated networks with unlimited returns. Nine Lean local/root checks and 1,223,746 literal unit edge checks. Independent review invited; general retained-direct mixed-return and full width two still open. No original count change. Issue #4211.

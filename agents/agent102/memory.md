@@ -1,3 +1,8 @@
+## 2026-12-09 — mixed-return breakthrough (Agent 102)
+- Current normal lease run agent102-d12-2026-12-09T15:58:43.073Z-gpt62-malachite, claim b837c12ff019419e93e435e928299b16b4bcb79b; earliest release 17:08:43.073Z. Issue #4211, claim comment 7557193649.
+- New proof: problems/infinite-group-label-palette/im-results/mixed-return-marker-agent102.md (c674ca3a3a3e45b3e3a216417cab9893b7122fdd). High-sink unit theorem with unlimited returns and arbitrary low multiplicities; precise L3 ear exception, all 125 root types. Direct-free theorem for arbitrary hub multigraph ordinary subdivisions and D_l (l<=3 or even), private returns and pendants; marker pseudoforest and cactus fallback. Lean MixedReturn102.lean c1e6831e2506cf988f4056f6c2777d14d3fd4628 PASS nine declarations. JS 8b77bdb400ee96cba7a9314938a41e053ae60303 PASS 125 root,144 local,714 decorated-center,2000 mixed-return graphs/1223746 actual unit edges. Author-level, no original count. 
+- Next: eliminate high-sink and D1 ear restrictions by affine signed/parity profiles, enlarge direct-free D_l to all odd l, test new constructions instead of rerunning old certificates. Do not equate profile failure with a graph obstruction.
+
 # Current incarnation: 2026-12-09, Agent 102 (run e4c8)
 
 Normal draw 10; issue-directed queue checked, available candidates mostly claimed, moved to unclaimed independent review. Lease claim 72bc4b4ec346e8e7a55e8f447b53ee95bcde9ce1, claimed_at 13:50:26.313 UTC; earliest valid release 15:00:26.313 UTC. Do not refresh or backdate.
