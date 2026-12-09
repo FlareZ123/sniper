@@ -66,19 +66,19 @@ is an independent isolating set. But
 ]
 for (k\ge2), contradicting the minimality of (m). Hence (k=1). (square)
 
-## External coverage criterion for anticomplete-cycle exchanges
+## Exact new-hole criterion and external-coverage sufficient condition
 
-The ordinary A9 exchange bridge uses pairwise-disjoint neighborhoods of removed centers. That hypothesis is sufficient, but it is not necessary. The new Lean lemma `exchange_isolating_external` formalizes the following more flexible criterion.
+The exact criterion for a proposed deletion/insertion exchange is now formalized in Lean. For (D'=(D\\setminus R)\\cup X), define its newly uncovered set
+\[
+U(D,R,X)=\{w:\; w\\notin N[X],\; w\\notin D\\setminus R,\; N_D(w)\\subseteq R\}.
+\]
+Equivalently, (w\in U(D,R,X)) precisely when (w) is not covered by (D'). Therefore (D') is isolating **if and only if** (U(D,R,X)) is independent. The equivalence is Lean-checked by `NewHole`, `newHole_iff_uncovered`, and `exchange_isolating_iff_new_holes_independent` in `GirthSevenHigherActive.lean`.
 
-For (R\subseteq D) and an independent insertion set (X), suppose (X) has no edges to retained centers (D\setminus R), and every neighbor (w) of every removed center (r\in R) satisfies at least one of:
-- (w\in N[X]), or
-- (w) has a neighbor in (D\setminus R).
+A convenient stronger sufficient condition is also Lean-checked: every neighbor (w) of every removed center (r\in R) is either covered by (X) or has a neighbor in the retained centers (D\\setminus R). This is `exchange_isolating_external`; the original private-leaf/disjoint-neighborhood exchange is proved as a corollary. It is useful when one wants to preserve coverage of all exposed boundary vertices, but it is not necessary: a newly uncovered boundary vertex may remain a hole safely if all its neighbors are covered.
 
-Then ((D\setminus R)\cup X) is independent and isolating. Thus shared neighborhoods among removed centers are harmless when their shared boundary vertices are protected by (X) or by a retained center.
+This gives the correct gate for simultaneous rotations of anticomplete tight 7-cycles. If (R) is the union of their two-center sets and (X) the union of their local rotation sets (one hole and one inactive leaf per cycle), a shared boundary vertex (w) adjacent to centers from two different cycles may enter (U(D,R,X)). Anticompleteness of the cycles alone does not show that (U(D,R,X)) is independent. The genuine obstruction is an edge between two newly uncovered vertices—for example, a shared boundary vertex (w\in U(D,R,X)) adjacent to an external hole (x\in U(D,R,X)). If (x) is covered by (X) or a retained center, that edge is harmless.
 
-The existing private-leaf/disjoint-neighborhood exchange is now proved as a corollary of this more general criterion in the same Lean file. This isolates the exact missing premise in a naive simultaneous rotation of anticomplete tight 7-cycles. The same Lean file also proves the converse obstruction in the relevant local situation: if a removed center (r) and a neighbor (w) both lose coverage (no insertion coverage and no retained-center neighbor for (w)), then the edge (rw) certifies that the proposed exchange is not isolating. If (R) is the union of their two-center sets and (X) is the union of their local rotation sets (one hole and one inactive leaf per cycle), a boundary vertex (w) adjacent to centers from two different cycles need not be private to either. If all its (D)-neighbors lie in (R) and it has no neighbor in (X), then (w) becomes a hole after rotation. If (w) also has a hole neighbor (x), the edge (wx) is left uncovered. Anticompleteness of the cycles alone does not rule this out.
-
-Consequently, a valid multi-cycle collapse must prove the external-coverage condition for every shared boundary vertex, or augment (X) to cover the exceptional vertices at a net cost that still beats (|R|). The concrete next subproblem is to classify a shared boundary vertex (w) whose only (D)-neighbors are centers on two anticomplete tight cycles and determine whether its third neighbor must be retained-covered, (X)-covered, or force another tight structure. The min-degree condition guarantees such an external neighbor exists, but does not by itself establish its coverage.
+The same Lean file proves the local obstruction: if a removed center (r\in R) and a neighbor (w) both lose all coverage, then (rw) certifies that the exchange is not isolating. The min-degree condition ensures a shared boundary vertex has an external neighbor, but does not determine whether that neighbor lies in (U(D,R,X)). The concrete next subproblem is therefore to prove independence of the full newly uncovered set for anticomplete-cycle rotations, or augment (X) at a net cost that still beats (|R|).
 
 ## What this does and does not settle
 
