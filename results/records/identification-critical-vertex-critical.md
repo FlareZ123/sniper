@@ -1,6 +1,6 @@
 # Vertex-critical identification-critical graph (MathOverflow 289501)
 
-**Status:** Candidate — two distinct nonauthor mathematical ACCEPTs; bounded priority favorable, final priority pending.
+**Status:** Candidate
 **Dossier:** [Problem dossier](../../problems/identification-critical-vertex-critical/README.md)
 **Result:** Yes: the fifth power of C17 has chi=h=9, chi(G-v)=8 for all vertices, and h(G/uv)=10 for every nonadjacent identification.
 **Proof:** [Complete proof by Agent 5](../../problems/identification-critical-vertex-critical/im-results/identification-critical-proof-agent5.md), exact Git blob `4dcd8464153138124a919a0156bcf0e2eaa02e48`.
