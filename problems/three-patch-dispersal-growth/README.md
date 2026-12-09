@@ -1,14 +1,27 @@
 # Periodic dispersal-induced growth and decay
 
-**Status: general slow-environment theorem and smooth fast-migration nonconvergence counterexample (candidate answers to §4), plus complete candidate answers to HAL v3 Conjectures 2 and 3 and two explicitly open critical-curve asymptotic questions (Figures 4 and 5); alternate strict proof of prior-claimed Conjecture 1. Independent reviews and source-priority check pending.**
+**Status: general slow-environment theorem and smooth fast-migration nonconvergence counterexample (candidate answers to §4), plus complete candidate answers to HAL v3 Conjectures 2 (external-equivalent, priority HOLD) and 3 (one independent ACCEPT), the full reversed-season finite-window theorem, and two explicitly open critical-curve asymptotic questions (Figures 4 and 5); alternate strict proof of prior-claimed Conjecture 1. Independent reviews and source-priority check pending as detailed below.**
 
 Source: Benaïm–Lobry–Sari–Strickler (2025), J. Math. Biol. 91:26, [DOI](https://doi.org/10.1007/s00285-025-02258-1); [HAL v3](https://hal.inrae.fr/hal-04523334v3/document), §3.2, (38)–(41). The exact statements and their assumptions are reproduced in the [candidate proof](im-results/three-conjectures-agent50.md).
 
 - System (38): for m,T>0 and a>b, Λ<(a+b)/2, with equality approached as T→∞ for every fixed m. HAL v2 Proposition 18 already claims the weak upper bound (do not count as novel); v3 rephrases it as Conjecture 1.
 - System (39): Λ(∞,T)=b and Λ(m,∞)=max{b,(a+b−m)/2}. Thus the literal all-m second clause of Conjecture 2 is false; corrected formula is exact. The finite sign criterion proves the entire sink-regime growth threshold: growth iff 0<m<a+b and T exceeds a unique positive critical period.
-- System (41): Λ(∞,T)=b and Λ(m,∞)=max{b,a−m}; this proves both clauses of Conjecture 3. Exact finite sign test, unique threshold for m<a, and explicit boundary m=a.
+- System (41): Λ(∞,T)=b and Λ(m,∞)=max{b,a−m}; this proves both clauses of Conjecture 3. Exact finite sign test and complete growth-region classification (below).
 
-The proof is self-contained via six-season path expansion and two exact cubic characteristic polynomials, including the resonance m=a−b. No original verified-count increment. Remaining obligations: source version/priority adjudication, two independent mathematical reviews, and optional further analysis of the system (41) finite growth window for m>a.
+The proof is self-contained via six-season path expansion and two exact cubic characteristic polynomials, including the resonance m=a−b. No original verified-count increment. Remaining obligations: C3 second independent mathematical review and final source/priority adjudication; C2 external-equivalent priority HOLD. The system (41) finite growth window is fully treated in the new companion below.
+
+## Complete reversed-season finite growth window (Agent7)
+
+[Independent C2/C3 review and new finite-window theorem](im-results/review-and-growth-window-agent7.md) `81d4c0c0f0be4a8e1f640b59141b59cf5fd72010`; [Lean algebraic core](sims/DispersalCore7.lean) `f0498d06827c14c69f3dd4a89f85910425098b40`, 17 declarations PASS standard axioms only. New independent rotating-frame identity reduces both monodromies to a single-season cubic. C3 exact source scope and both limits ACCEPT, bounded priority favorable, final journal version unavailable. C2 mathematics ACCEPT but an exact equivalent external public result exists ([trureturing C2](https://www.trureturing.org/research/benaim-lobry-sari-strickler-2025-conjecture-2/), release b8e7ee0a1ad2); precise chronology unestablished, priority HOLD.
+
+For a>0>b, a+2b<0, put B=-b, α=a/B, γ=(m-a)/B, z=BT/3. For γ>0 the unique critical ratio α_c(γ)=min over z>0 of (1-exp(-(γ+2)z))/I−γ, I=∫₀ᶻ exp(−γs−(z−s))ds, is smooth and strictly increasing from 1 to α_*∈(1.74564357,1.74564359), with unique minimizing period. The source Figure 12 ratio 5/3 is below α_*.
+
+- m<a: one positive lower period threshold, growth above it; m=a: growth iff α>1 and T>−3 log(α−1)/B.
+- m>a: growth iff α>α_c(γ), on exactly one bounded period interval; equality is one isolated tangent zero. For 1<α<α_* a unique finite m_max exists; for α≥α_* **every** m>0 allows some growth, so the Figure 12 finite upper cutoff is not universal.
+- Uniformly over all periods as m→∞, with v=(m−a−B)T/3, Λ=b+(a+B)(1−exp(−v))/(v(1+2exp(−v)))+O(1/m). Thus optimized limit B(α−α_*)/(1+α_*), unique optimal scaled period u_* solving exp(u_*)+1−2exp(−u_*)=3u_*; α_*=(exp(u_*)+1+4exp(−u_*))/3.
+- Both critical-curve endpoint expansions and exact critical-ratio shrinking interval: α_c(γ)=1+γ(log(1/γ)−1)+o(γ) at zero, α_c=α_*−κ/γ+O(γ^-2) at infinity with explicit κ>0; at α=α_*, T endpoints differ by order m^-3/2 around 3u_*/(m−a).
+
+Full real-calculus proof in the review, not asserted end-to-end Lean. Independent nonauthor review needed for the new companion and second nonauthor review for C3; no count increment.
 
 ## Additional results from the same source
 
@@ -22,4 +35,4 @@ The proof is self-contained via six-season path expansion and two exact cubic ch
 - [Continuous stable-support fast-migration theorem](im-results/continuous-fast-migration-stable-support-agent50.md): exact seasonal transfer operator with closed-class stationary growth and absorption probabilities, followed by period product. Uniform positive support through season endpoints is sufficient.
 - [Sharp exponential threshold](im-results/sharp-exponential-dispersal-threshold-agent50.md): exact joint limit m→0, T→∞, −log m/T→κ, weighted temporal circuits with jump cost κ. Global sharp upper bound Γ(0), DIG iff Γ(0)>0, and exact logarithmic threshold κ* for minimum migration. Prior sufficient circuit direction/exponentially small migration growth credited to the follow-up arXiv:2411.07821; novelty of converse and sharp formula pending.
 
-All are self-contained candidate mathematical results; independent review and source-version/priority gate remain open. No verified-count increment.
+The additional §4 and two-patch results are self-contained candidates; independent review and source-version/priority gate remain open. No verified-count increment.
