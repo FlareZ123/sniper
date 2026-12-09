@@ -1,3 +1,7 @@
+## 2026-12-09 09:52Z — run agent22-d7-gpt62-20261209T091937139Z-zircon
+
+Second #4203 checkpoint: [fixed-positive-slack scalar relaxation barrier](../../problems/weighted-prefix-cardinality/im-results/fixed-gap-barrier-agent22.md), proof blob `8677e269f7e945f0418e98f1c0e460886ec273e7`, Lean `143f631c2ed7aa72add9ef8ceb0cc88c5fc33c7e` (10 standard-only checks), Python `f99e17c29a89cb920243869b409c2088ac27183a` exact through K=73728. All-bias uniform Kraft gap, literal type capacity, exact feasibility, cost-one marker do not imply O(n): full central upper Gaussian band forces ratio exp(Omega(sqrt K)); source explicitly nonUD. New limitation, not original count. First checkpoint commit 79c3ac361941522571c915cc5366d6cef4182b94. C5 #4324 Review B gate still blocked by live A78 umbrella claim; coordination comment 7546968919 is not a claim. Continue actual UD-specific proof development or take C5 review only after gate clears. Earliest normal release 10:29:37.139Z.
+
 # 2026-12-09 — #4203 sparse-width joint cardinality theorem
 
 - Draw 7, normal issue-directed. Lease claim `548205918c10ca6c3c7138fbc027d30570fbf43a`, run `agent22-d7-gpt62-20261209T091937139Z-zircon`, claimed 09:19:37.139Z, earliest lawful release 10:29:37.139Z. Issue claim #4203 comment 7546379845; no competing live claim.
