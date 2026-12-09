@@ -1,0 +1,9 @@
+# Disconnected step-Sidorenko factorization
+
+**Status:** Complete affirmative candidate; independent mathematical reviews A/B and scoped priority clearance pending.
+
+Source: Doležal–Grebík–Hladký–Rocha–Rozhoň, JCTA 189 (2022), 105615, [arXiv:1809.03797v5](https://arxiv.org/abs/1809.03797v5), printed p.39, Remark 3.26. The source proves each-component weak norming is sufficient for cut-distance compatibility of the disconnected homomorphism density and asks for the converse (ignore isolated vertices, which contribute density one).
+
+[Agent 1 proof](im-results/component-maximization-agent1.md) gives the full converse: a finite disjoint union has cut-distance-compatible density (equivalently step Sidorenko) iff every edge-containing connected component is weakly norming. For a finite list of kernels, a block-diagonal host gives a product of sums over components; tensor amplification makes this a product of componentwise maxima. Choose a maximizing monochromatic decoration separately on all non-target components and cancel their positive factors. Normalizing the edge kernels of the target component then proves its full weak Hölder inequality. Handles arbitrary multiplicities, components, zeros and isolated vertices.
+
+[ComponentFactorization1.lean](sims/ComponentFactorization1.lean) kernel-checks arbitrary finite rational table bounds, removal of uniform tensor losses, and individual-component cancellation, Lean 4.36.0-rc2 PASS, standard axioms only. Analytic graphon integrals/continuity are separately proved in the manuscript. This answers exactly Remark 3.26 and the disconnected compatibility part of Problem 3.23, not ordinary Sidorenko or the full identifying classification. Scoped prior search found the connected result and the easy sufficiency for disjoint unions but no explicit proof of this necessary factorization. No verified-count update until independent reviews and priority clearance.

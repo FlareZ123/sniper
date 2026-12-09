@@ -23,7 +23,7 @@ The family and its partial extensions are companion findings, not separate origi
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 203 |
+| Complete candidates awaiting verification | 204 |
 | Internally verified solutions | 723 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
