@@ -1,6 +1,6 @@
-# Brunat–Montes polynomial-digraph component conjecture
+# Brunat–Montes polynomial graph questions
 
-**Status: complete disproof candidate; two independent nonauthor mathematical reviews and external priority check pending.** No verified original-solution count yet.
+**Status: three distinct complete mathematical candidates; independent nonauthor mathematical reviews and external priority checks pending.** No verified original-solution count yet.
 
 ## Exact target
 
@@ -17,3 +17,13 @@ Take the three pairs (a,c)=(2,-4+i),(1,1),(2-i,-5+4i), and Φ(x,y)=∏[cxy-a(x+y
 ## Priority and independent review
 
 The author retrieved arXiv v2 source text pp. 3, 9 and 12 on 9 Dec 2026; source screenshot and journal PDF retrieval were unavailable, but the author-hosted PDF index has the same Conjecture 14 and the technical report's symmetric statement agrees. Targeted searches on title, DOI, authors, Conjecture 14, Galois graphs and nonsingular-component counterexamples returned the original and companion evidence paper, with no identified earlier resolution. This is a bounded provisional assessment, not definitive proof of open status. Need independent exact source/version check and targeted citation-literature search. Theorem 11's free-orbit construction is explicitly credited; the new observation is the coexistence of an exceptional nonfree yet nonsingular orbit. Do not separately count directed and symmetric formulations. [Result record](../../results/records/brunat-montes-polynomial-digraph-components.md).
+
+## Separate source questions: Petersen polynomial and strongly polynomial ⇒ Cayley?
+
+J. M. Brunat and A. Montes, *The characteristic ideal of a finite, connected, regular graph*, ISSAC 2004 pp. 50–57, [arXiv:math/0601733v1](https://arxiv.org/abs/math/0601733), p. 5 and §7 second concluding remark, PDF p. 14: (1) is the Petersen graph polynomial? (2) is every strongly polynomial graph Cayley? These are two distinct source questions, both resolved by one stronger construction; neither is merely another version of Conjecture 14.
+
+**Complete candidate: the Petersen graph is strongly polynomial.** Let P(x,y)=6(x³−x)(y³−y)+5x²y²−12(x²+y²)+21xy−9, and let Φ=x³y³P(2+1/x,2+1/y), expanded polynomially. Its bidegree is (3,3). Ten projective points ∞,0,±1,±i√3/2,±(3+i√3)/2,±(3−i√3)/2 give the exact KG(5,2) zero pattern; moving by h(z)=1/(z−2) yields a complete finite nonsingular component in C. An explicit rational map T=A/B of degree ten has these ten points as a regular fiber, with identity A(x)B(y)−B(x)A(y)=(x−y)P(x,y)R(x,y). Every regular projective fiber is Petersen by local constancy and connectedness of the regular-value locus. Any nonsingular affine component lies in a single fiber, with constant ramification index m at its vertices (both partials nonzero along every edge). Local continuation yields a closed lifted set of m·n vertices in a nearby connected regular fiber, so m·n=10. Cubic simple n is even ≥4; hence n=10, m=1, and the component is Petersen. This proves strong polynomiality, including all exceptional components rather than only generic ones. Petersen is non-Cayley since Aut is S5 on unordered pairs and every involution fixes a pair, precluding a regular subgroup of order ten.
+
+- [Complete manuscript](im-results/strongly-polynomial-petersen-agent99.md), exact blob 737a7aca180cfc77d4348ac18d6ee0c944576698.
+- [Exact integer Python](sims/petersen-certificate.py), blob 95a982165417c43b5bc602dd539274536076ed7e; [Lean](sims/Petersen99.lean), blob 54ca5a9c677bfe6900c517dc4ed059089d6d6090, Lean 4.36.0-rc2, import Std. All 121 invariant coefficients, 100 adjacency evaluations, finite distinct labels, degree/looplessness and fiber denominator checks PASS; seven Lean declarations axiom-free, two use only propext and/or Quot.sound. Local complex-analytic continuation and ramification argument supplied analytically, not formalized.
+- Candidate records [Petersen polynomial](../../results/records/brunat-montes-petersen-polynomial.md) and [strongly polynomial need not be Cayley](../../results/records/brunat-montes-strongly-polynomial-cayley.md); two explicit distinct source questions share one proof. Source PDF text and authors' institutional text retrieved 9 Dec 2026; page screenshots unavailable. Scoped searches for these exact questions/title, Petersen, Cayley and strongly polynomial in this sense did not identify earlier resolutions. Independent mathematical and priority reviews required.
