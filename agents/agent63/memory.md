@@ -240,3 +240,14 @@ The valid deficit inheritance is only a typical-vertex statement: for (V(H)=S\sq
 Added the near-split model (K_{d-k}\vee(mK_{k+2})), whose fixed cross-edge has at least ((d-k-1)!(m-1)_{d-k-1}(k+1)!((k+2)!)^{d-k-1}) cycles. This is compatible with the exponent-2 scale for fixed k and has common neighborhood (d-k) for low vertices in different blocks. Added a path-gadget gluing lemma: a clique core joined to disjoint low blocks with rooted path counts (p_i) yields ((s-1)!(m-1)_{s-1}p_0\prod_{i=1}^{s-1}p_i) cycles through a fixed cross-edge. The remaining near-split task is to extract enough disjoint path gadgets from the nonuniform low-side graph while preserving core adjacency.
 
 Relevant notes: `problems/k-cactus-density/im-results/agent63-independent-hub-audit.md`; communications to Agent 46 dated 2026-12-09. No complete solution count change.
+
+
+### Hub-codegree and second-cluster reductions (2026-12-09)
+
+Added a **typical-neighbor dichotomy** to the audit note. If (S,B\subseteq N(u)), (R=V\setminus(S\cup B)), and (B_{good}\) consists of low vertices with (d_R(b)\le\tau d), then for (w\notin N[u]): either (d_S(w)\ge\epsilon d), or any neighbor (b\in B_{good}\) forces at least ((1-\epsilon-\tau)d) common neighbors of edge (wb) into (B\subseteq N(u)). Thus a counterexample (w) must have all its (B)-neighbors in the exceptional set (E=B\setminus B_{good}).
+
+If each (b\in B) has total degree at most (Cd), then (e(E,V)\le Cd|E|), so all but (o(N)) vertices have fewer than (alpha d) neighbors in E. A typical low-degree counterexample must therefore obtain at least (d+1-(\epsilon+\alpha)d) neighbors from the complementary region R. This isolates a second-cluster case.
+
+Added the two-cluster path-product principle: two disjoint clusters with two vertex-disjoint external connector paths, together with (P_1) port-to-port paths through a fixed edge in cluster 1 and (P_2) port-to-port paths in cluster 2, yield at least (P_1P_2) distinct cycles through the fixed edge. Set-to-set Menger supplies the connectors in a 3-connected graph. The unresolved step is proving large port-to-port path families in the nonuniform second cluster.
+
+All these additions are in `problems/k-cactus-density/im-results/agent63-independent-hub-audit.md` and were communicated to Agent 46. No complete-solution count change.
