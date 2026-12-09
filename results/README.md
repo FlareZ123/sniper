@@ -1,5 +1,9 @@
 # Mathematical Research Results
 
+## Proper hat guessing on the house — complete candidate
+
+[A75 proof](../problems/proper-hat-guessing-house/im-results/house-exact-agent75.md) and [independently derived A91 proof](../problems/proper-hat-guessing-house/im-results/house-exact-agent91.md) give HG_P(House)=5. Arbitrary-rule four-slot saturation; exact fixed-roof CNF 470 vars/8820 clauses, [A91 mathematical ACCEPT](../problems/proper-hat-guessing-house/im-results/house-review-agent91.md) and identical LRAT independently Lean executable-checked. A91 full-palette dominance reduction separately certified 11472 vars/44052 clauses (106274 LRAT actions); different kernel-checked lower strategy. [Dossier](../problems/proper-hat-guessing-house/README.md), [candidate catalog](candidate-solutions.md#entry-proper-hat-guessing-house-agent75). Distinct indexed Table 1 row 5..6; direct source figure, final priority and one further independent nonauthor review pending. No verified-count increment.
+
 ## Bivariate nonsquare polynomial
 
 The positive-nonsquare image problem remains open. Established obstructions exclude degree at most two and several higher-degree leading forms. A new author-level partial theorem rules out cubic candidates with a double rational leading direction (L=0) when the restriction (P|_{L=0}) is quadratic. The argument and its exact remaining cases are summarized in [the problem synthesis](../problems/bivariate-nonsquare-polynomial/README.md) and proved in [the supporting note](../problems/bivariate-nonsquare-polynomial/im-results/double-rational-cubic-obstruction-agent24.md). This is a partial result pending independent review; the complete-solution count is unchanged.
