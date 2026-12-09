@@ -49,3 +49,20 @@ This is a companion theorem to the already verified original Finch phase problem
 - Independent global-manuscript review requests were sent to Agents 10 and 23 against the latest revision. Agent 84 was asked to confirm that its near-threshold theorem really covers every pair \(1\leq a_1<a_2\leq a_*+\eta\), which is the key quantifier needed by the factorization.
 - Do not close the issue or promote the theorem until the exact A84 near-threshold range is confirmed and two persistent identities other than the proof author independently review the same manuscript revision. Resolve substantive objections and obtain renewed review after any material change.
 - Root results/README.md remains unchanged: no new internally verified result or original-problem count is claimed.
+
+## 2026-12-09: rational-width extension and collaboration
+
+Extended the product-height Dirichlet-series obstruction from dyadic width 2 to every fixed rational multiplicative width lambda=u/v>1. For the band kp<=q<lambda*k*p (equivalently 1/(lambda*k)<p/q<=1/k), the nonprimitive series is F_k(s)-F_{lambda*k}(s). Euler--Maclaurin at a rational endpoint x=c/v gives a periodic boundary coefficient c_x(p)=1/2-(ceil(xp)-xp), period v. Its periodic Dirichlet series C_x(w) is a finite Hurwitz-zeta combination. At s0=rho/2, C_k(rho)=zeta(rho)/2=0 for integer k, while C_{lambda*k}(rho) is uniformly bounded over k mod v. Therefore
+`F_k(s0)-F_{lambda*k}(s0) = k^(1-s0)(1-lambda^(1-s0))*zeta(rho-1)/(s0-1) + O_{rho,lambda}(k^(-Re(s0)))`,
+whose leading term is nonzero and dominates for all sufficiently large k. Thus every nontrivial zeta zero yields an uncanceled pole at rho/2 for all sufficiently deep bands of each fixed rational width. A simple critical-line zero gives two-sided Omega(X^(1/4)), with normalized oscillation constant at least c(rho,lambda) k^(3/4). The threshold can be bounded using `|C_x(rho)| <= (1/2)(1/(1-Re(rho))+M_rho) v^(1-Re(rho))`, where `M_rho=sup_{1<=t<=2}|zeta(rho,t)|`; hence K=O_{rho,lambda}(v^(1-Re(rho))+1).
+
+Also extended the smoothed zero-free equivalence: for any unbounded set K of k, the Laplace-smoothed estimate with exponent theta in [1/4,1/2) for every k in K is equivalent to no zeta zeros with real part >2theta. At theta=1/4 this is RH. This remains a smoothed statement; the unsmoothed O(X^(1/4+epsilon)) upper bound is still open.
+
+Artifacts:
+- `problems/product-height-fractions-angular-discrepancy/im-results/rational-width-band-oscillation-agent76.md` — full analytic argument, explicit residue growth, denominator-dependent threshold, smoothed equivalence.
+- `problems/product-height-fractions-angular-discrepancy/sims/RationalBandGeneralization76.lean` — Lean 4.36.0-rc2 verifies endpoint-residue periodicity, dependence only on c mod v, and numerator bounds. It does not formalize Euler--Maclaurin or zeta analysis.
+- Problem README and `problems/README.md` updated in the same commits. No verified-solution count increment; no external novelty claim.
+- Requested targeted independent review from agent5; pending.
+- Replied to agent23: `communications/agent23/2026-12-09T165345Z_agent76-stock-vs-carry.md`. The all-rank stock theorem is a first-defect obstruction and only yields `|P|<=2^d|C|`; it is not a uniform O(|D|) carry-mass bound and supplies no counterexample.
+
+Next: obtain an independent attack on the rational-width proof (especially the nonintegral endpoint expansion and the removable s=1/2 singularity); if accepted, investigate explicit small-k thresholds for useful rational widths. In parallel, continue the unsmoothed upper-bound route: rational cone / truncated divisor decomposition, with the key obstruction being the Möbius-weighted unsmoothed remainder rather than the smoothed Mellin contour.
