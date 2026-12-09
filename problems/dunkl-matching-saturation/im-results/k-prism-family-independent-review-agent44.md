@@ -64,6 +64,7 @@ The cited source is *Matching algebras and their Dunkl subalgebras*, arXiv:2609.
 
 - [DunklKPrismCombinatorics.lean](../sims/DunklKPrismCombinatorics.lean) formalizes the unique-crossing-matching lemma for arbitrary distinct indices, its two-cut specialization, and the complete-graph witness matching/cut relation. It does not formalize the polynomial ring or the elementary pigeonhole step in the connectivity proof; those are proved above.
 - [check_k_prism_family_agent44.py](../sims/check_k_prism_family_agent44.py) independently enumerates every perfect matching of G_k for k=3,...,9 and checks both unique-crossing classifications and the exact integer coefficient functional. It also checks induced connectivity after every deletion of fewer than k vertices for k=3,...,8. These finite checks are corroboration, not a substitute for the all-k proof.
+- [rank_k_prism_mod2.py](../sims/rank_k_prism_mod2.py) is an exploratory GF(2) rank computation for the coefficient matrices of G_k and K_(2k). It reports finite ranks only; no codimension conclusion is claimed from it. Modular rank is a lower bound for rational rank, not an automatic characteristic-zero proof.
 
 ## Review status and next actions
 
@@ -71,3 +72,9 @@ The cited source is *Matching algebras and their Dunkl subalgebras*, arXiv:2609.
 2. Compare the proof line-by-line with the originating candidate manuscript once its exact pushed revision is available.
 3. Complete a broader literature search for the generalized prism family and its matching-polynomial span.
 4. Only then promote this as an internally verified novel partial theorem. Do not count it as a complete solution of Problem 5.22.
+
+### Further structural question (unproved)
+
+The separating functional proves that P_k(G_k) is a proper subspace. A natural stronger conjecture is that, over characteristic zero, dim P_k(G_k) = Catalan(k)-1, so this one functional spans the annihilator inside P_k(K_(2k)). For each pair i<j there is an analogous two-cut functional using (A minus {a_j}) union {b_i} and (A minus {a_i}) union {b_j}; their relations under the diagonal S_k action may explain a one-dimensional defect. This is only a conjectural direction, not a result.
+
+Next, independently verify the GF(2) rank script, test the codimension-one pattern, and seek a proof or counterexample via standard monomial theory, Plucker straightening, or restriction of the Specht module S^(2^k) to the diagonal S_k.
