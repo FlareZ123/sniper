@@ -63,3 +63,38 @@ Reproduce with Python standard library: python3 sims/q63_bouquet94.py from the p
 If H has k disjoint forts avoiding v and both M(H), M(H-v)<=k, the double bouquet has ft>=2k while its maximum nullity is <=2k-1, by the established cut-vertex minimum-rank formula. This would disprove the separate open weaker inequality ft<=M. Small sparse-graph and exceptional-family searches did not find such a module; they do not prove nonexistence.
 
 Status: Q6.3 remains open, no original-count increment.
+
+## 6. Mixed-bouquet theorem: any number of modules, 50 root types, arbitrary lengths
+
+The same-root restriction is unnecessary. Allow every module independently to be either the near-tight six-core class in Section 4, or the H(p,q) class from the [exact-two manuscript](equality-counterexample-agent32.md): five core vertices, direct edges 01,02,12,03,14, and private even paths 02 and 12, each length at least two. The root can be any vertex of either graph; thus there are 35+15=50 rooted signature classes, with the split-piece lengths treated as in Section 4. All bouquets with m>=2 modules, arbitrary mix and arbitrary private path lengths in these classes, satisfy Q6.3.
+
+We use the exact heterogeneous convolution in Section 1. In a fractional packing let R be the common I mass, q_i=G_i+D_i/2, and e_i=A_i-q_i. Then 0<=R<=1 and global packing weight <=R+sum q_i. All 50 types have a nonempty root-free genuine fort (literal signature existence checked); these yield m pairwise disjoint forts. Type A has no defective signatures.
+
+The following table gives local bounds, verified by the earlier and supplementary exact certificates. The four forcing numbers are on the short representative, which computes the assembled bouquet's Z by subdivision invariance. A, B and C are as in Section 4. P1 is A94 root 1, P2 A94 roots 2,3,4; all P types have disjoint G,D traces. H3,Hc,Hs are the fifteen roots of the H class.
+
+| Type | Count | (A_i,B_i,C_i,D_i) | Necessary local deficiency bound |
+|---|---:|---|---|
+| A | 1 | (2,2,3,3) | e>=0; 2q+R<5 |
+| B | 20 | (3,2,3,3) | e>=1; 2q+R<5 |
+| P1 | 1 | (3,2,3,3) | e>=1 |
+| P2 | 3 | (3,2,3,3) | e>=1/2+R/2 |
+| C | 10 | (4,3,4,3) | e>=1+R/2 |
+| H3 | 8 | (3,2,3,2) | e>=1+R/2 |
+| Hc | 1 | (2,2,3,2) | e>=max(2/3,1/3+R/2) |
+| Hs | 6 | (2,1,2,2) | e>=1/2+R/2 |
+
+The B and A strict inequalities are the exact target-five exclusions of Section 4; if a weight vector exceeded five, scaling would reach five. The other bounds follow from the rational duals on 2q and 2q+R. The supplemental checker also verifies that the unrooted six-core class with its specified parity has no disjoint pair and Z=3; the [one-edit theorem](q63-finite-core-agent94.md) therefore implies its Z*<3 for every allowable length. In particular for every local six-core module, R+G<3 because dropping defective traces leaves a fractional packing of genuine forts.
+
+By Section 2 write Z=sum A_i+delta, where delta is the minimum of 1+B_j-A_j, D_i-A_i and C_i-A_i+B_j-A_j (i!=j). The table shows delta>=-1, and delta<=0 when at least one module is not type A. Equality Z*=Z requires
+    sum e_i <= R-delta <= R+1.
+Call a module exceptional if its type is not A. If there are at least three exceptional modules, this inequality fails: for R<1/3 each such e>=1/2; for 1/3<=R<1 each e>=2/3; for R=1 each e>=5/6. In all three ranges their sum exceeds R+1. Hence equality requires at most two exceptional modules.
+
+If all modules are A, delta=1, so equality requires R=1 and q_i=2 for every module. This contradicts 2q_i+R<5.
+
+If exactly one is exceptional, write a=m-1 for the A count. For Hc,Hs we have Z<=2m; for H3 its D_i-A_i=-1 also gives Z<=2m. In those cases the m genuine forts suffice. Otherwise the exceptional module is A94 B/P/C. The formula gives Z=2a+3: B/P has delta=0, C has delta=-1. No cross-module defects can be paired, since the A modules have no defective trace. The global fractional weight is at most 2a+R+G_exceptional<2a+3. Equality is impossible.
+
+If exactly two are exceptional, call them high when A_i>=3 and low otherwise. Two low modules give Z<=2m. For one high with A_i=3 and one low: if high is H3 then D_i-A_i=-1; if low is Hs then use C_high-A_high=0 and B_low-A_low=-1. Either yields Z<=2m. The remaining case high A94 B/P and low Hc has delta=0 and sum e>=1/2+R/2+2/3>R, excluding equality. If the high module is C (A_i=4), its e>=1+R/2 and either low type has e>=1/3+R/2, so the sum exceeds 1+R.
+
+For two high modules, if either is C or H3 its e>=1+R/2, and the other high has e>=1/2+R/2. Their sum exceeds 1+R. Thus both must be B or P. If either is B, the sum is at least 1+1/2+R/2, forcing R=1, where the B strict bound makes its e>1; impossible. If both are P, choose their disjoint G,D traces, pair the two defects to make a global fort, and also choose a genuine root-free fort from every A module. These give a+3 disjoint forts, with a=m-2 and Z=2a+5. Hence ft>=ceil(Z/2). This exhausts every mixture and proves the theorem.
+
+Reproduction: python3 sims/q63_mixed94.py (from the problem directory). It replays the earlier 35-class checker, verifies a genuine root-free trace in all 50 classes, the absence of defects in A, the literal base parity obstruction and Z=3, and 38 supplemental rational duals for the four P types and fifteen H types. Expected output MIXED PASS {'P1': 1, 'P2': 3, 'H3': 8, 'Hc': 1, 'Hs': 6}. The result is a certified arbitrary-size, arbitrary-length mixed-module exclusion, not a search cutoff. It does not cover multiple articulation vertices arranged in a tree of modules, non-star coupling, or arbitrary new cores. No original-count increment.
