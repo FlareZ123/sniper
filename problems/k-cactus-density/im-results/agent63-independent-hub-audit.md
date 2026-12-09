@@ -255,3 +255,10 @@ Therefore the link graph
 L_w=H[N_R(w)]
 ]
 has minimum degree at least (r=\lfloor(1-\epsilon)d\rfloor). In particular, for every (y\in N_R(w)), greedy extension gives at least (r!) simple paths of length (r) in (L_w) starting at (y), hence at least (r!) distinct cycles through the edge (wy), all contained in (R\cup\{w\}). So any low-codegree counterexample forces a second region with a dense link and factorially many local cycles. The remaining step is to combine this local path family with the main hub cluster using connectors without losing the path count.
+
+
+### Avoid-one-port paths in the dense second link
+
+The dense-link conclusion has a connector-friendly strengthening. Let (L) be a graph of minimum degree at least (r), and let (w) be adjacent to every vertex of (L). For any distinct (y,z\in V(L)), there are at least ((r-1)!) simple (y\)-to-(w) paths whose internal vertices lie in (L\setminus\{z\}). Indeed, greedily build a path of length (r-1) in (L\setminus\{z\}) from (y): at step (i), at most (i+1) neighbors are forbidden (the (i) earlier path vertices and (z)), leaving at least (r-i-1) choices. The product is ((r-1)!); append the edge from the final vertex to (w).
+
+Apply this with (L=L_w=H[N_R(w)]). For any distinct ports (y,z\in L_w), there are ((r-1)!) internally distinct paths from (y) to (w) avoiding (z). If a main-cluster path through a fixed edge can be joined to (y,z) by two connector paths whose interiors avoid the main cluster and (L_w\cup\{w\}), then concatenating the main path, the connectors, one of these (y\)-to-(w) paths, and the edge (wz) gives ((r-1)!) distinct cycles through the fixed edge. The local factorial factor is therefore available with one forbidden connector port; the outstanding issue is arranging compatible main-cluster ports and connectors.
