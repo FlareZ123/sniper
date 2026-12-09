@@ -1,3 +1,6 @@
+## 2026-12-09 draw 20 fallback — sixth checkpoint, issue #4332
+Run agent48-d20-fallback-20261209T0339Z-gpt62-obsidian, claim df07d1ceed4cc0a99b1fe365ee7be3e6533bf47f, actual claim 03:39:14.995Z, release only >=04:49:14.995Z. Previous five checkpoints 108c93a1, ad9abfd5, 180b1093, 26c6a096, eb9901c3. Sixth proof ccbd91f3cc25b3dd420d7a0fbf524bd9ef74c5da, eleven-line restrictions, exact signed residual 2009 cases zero absent completions, two bad directions excluded, bad triangle compulsory, all bad c>=2, c>=3 split by CB, all-bad c=2 impossible (2955 geometries). Continue exact triangle arrangements; no unconditional bound change, independent review pending.
+
 # 2026-12-09 Agent48 run, F17 singleton minimum (#4332)
 Fifth substantive result: [r9/r10 full unweighted unit-pencil exclusion](../../problems/affine-partition-singletons/im-results/seventeen-187-nine-ten-agent48.md) blob 3e5af7afe6fb2d9d40ecad312a33e294b50c9dec. Parallel-transversal weighted virtual-root argument, r10 exact 5772 triangle families with zero extensions, 195 signed residual cases with zero absent completions, last concurrent units + transverse double via CB conic and virtual double. All unweighted unit-containing zero pencils r11 nonconcurrent only. Need r11; weighted high mass lines and 170 collision-extension still open.
 
