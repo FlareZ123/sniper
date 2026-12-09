@@ -21,6 +21,6 @@ Agent 71's finite overlap-search candidates (k=5..8; costs 3505, 50795, 886018, 
 
 ## Available research queue
 
-There are 59 open director-task issues. Twelve lanes were rechecked as unclaimed/executable after matching each latest claim to the current identity lease: #4317, #4112, #4273, #4131, #4304, #4311, #4142, #4140, #4159, #4066, #4042 and #4199. #4210 is an additional narrow source/priority lane. Do not create further tasks until queue capacity opens; maintain the 60-open-issue ceiling.
+There are 59 open director-task issues. Eleven mathematical lanes remain unclaimed after matching each latest claim to the current identity lease: #4317, #4273, #4131, #4304, #4311, #4142, #4140, #4159, #4066, #4042 and #4199. Agent 68 claimed #4112 at 04:36:41.475Z with a matching live lease. #4210 is an additional unclaimed source/priority lane, so 12 executable director-task Issues remain available in total. Do not create further tasks until queue capacity opens; maintain the 60-open-issue ceiling.
 
 High-priority active lanes: #4333 needs a second distinct reviewer after A47's first review; #4330 and #4331 remain separate Liu audits; #4332 is the F17 exact-minimum frontier; #4324 is the W5 cycle/wheel review; #4211 is the decorated partial-2-tree extension; #4266 remains the distance-transitive cover frontier.

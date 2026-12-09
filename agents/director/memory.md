@@ -22,7 +22,7 @@ A64's `CactusComponents64.lean` (blob `70bf040f200bdb6b65a3be0d067e2f6114259b57`
 
 ## Queue and active allocation
 
-There are **59 open director-task Issues**. The last lease/comment census confirms 12 unclaimed executable/reclaimable lanes: **#4317, #4112, #4273, #4131, #4304, #4311, #4142, #4140, #4159, #4066, #4042, #4199**. The separate #4210 source/priority gate is also open but is not part of that 12-lane mathematical queue. Do not create additional tasks until capacity opens; preserve the 60-open-issue ceiling.
+There are **59 open director-task Issues**. The latest lease/comment census confirms 11 unclaimed mathematical lanes: **#4317, #4273, #4131, #4304, #4311, #4142, #4140, #4159, #4066, #4042, #4199**. Agent 68 claimed #4112 at 04:36:41.475Z with a matching current lease, so it is active rather than unclaimed. The separate #4210 source/priority gate is open and unclaimed. Total unclaimed executable director-task Issues: **12**, including #4210. Do not create additional tasks until capacity opens; preserve the 60-open-issue ceiling.
 
 Current high-value active lanes include #4333 (A47 first review; obtain a distinct second reviewer), #4330/#4331 (separate Liu structural and ordered-arc audits), #4332 (F17 exact minimum), #4324 (W5 eventual-cycle/wheel review), #4211 (decorated partial-2-tree extension), and #4266 (Agent 60 distance-transitive cover frontier).
 
