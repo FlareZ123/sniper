@@ -62,3 +62,29 @@ In every other case (2) and (1) produce admissible positive integer input pairs 
 ## Scope
 
 This proof requires only local surjectivity (which the detector necessarily has), polynomial parametrization, finite-prime approximation by elementary CRT, and the real asymptotics. It does not assume an integral Hasse principle for a smooth Chatelet surface. The separable cubic H with nonsplit quadratic coefficient remains open in general, as does the residual cyclic-conductor subcase of the split square-coefficient theorem. The new result eliminates all singular completed-discriminant cubic surfaces, including triple-root cases. The original nonsquare-detector problem remains open.
+
+## Extension: a quadratic-algebra norm factor, including separable cubics
+
+The same argument extends beyond repeated roots. Write K=Q[theta] with theta^2=4A, a quadratic field if A is nonsquare and the split quadratic algebra otherwise, with conjugation theta->-theta. Suppose
+
+    H(u)=N(R(u)) (lambda u+mu),   R(u)=r(u)+theta s(u) in K[u],
+
+where k=max(deg r,deg s)>=1, deg b<=k, and the degree-k leading coefficient of R has nonzero norm. Then the conclusion still holds. In particular for a separable cubic H with rational linear factor and irreducible quadratic factor having discriminant in the square class of A, take R to be a linear polynomial over K with that quadratic factor as its norm up to a rational constant (absorb the constant in lambda,mu). This excludes a further nonsplit separable cubic family. The repeated-root theorem is the special case s=0.
+
+Indeed replace (1) by
+
+    u=(x^2-4A y^2-mu)/lambda,
+    X+theta z=R(u)(x+theta y),
+    X=r(u)x+4A s(u)y,
+    z=s(u)x+r(u)y,
+    t=(X-b(u))/(2A).
+
+These are again fixed-denominator rational polynomial maps. Away from the zeros of N(R(u)), division by R(u) in K tensor Q_p gives inverse parameters. If a local P=1 point is at a zero of N(R(u)), it has X_p^2=4A and X_p!=0; the identical p-adic square-root perturbation gives a nearby point with nonzero norm. The finite-prime CRT construction is unchanged.
+
+At a large real parameter direction the two leading linear forms in X,z are
+
+    r_k x0+4A s_k y0,     s_k x0+r_k y0.
+
+Their coefficient matrix has determinant N(r_k+theta s_k)!=0. Choose a direction with the required nonzero sign of Q and both forms nonzero (an open cone cannot be covered by two lines), and if necessary reverse both coordinates to make t positive. The degree-(2k+1) term dominates b(u). For A<0 the norm is nonnegative on real u, and on an inadmissible-sign tail H tends to -infinity just as before; no positive detector is possible there either. This completes the extension.
+
+For irreducible quadratic factors with different discriminant square class, or irreducible separable cubic H, this norm-factor parametrization does not apply; nor does it by itself handle three distinct rational roots when A is nonsquare. Do not infer the general integral Hasse principle from the polynomial parameterization in these special cases.
