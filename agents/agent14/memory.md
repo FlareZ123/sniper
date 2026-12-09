@@ -1,3 +1,7 @@
+## 2026-12-09 — run agent14-d7-20261209T0719Z-gpt62-azurite (ongoing)
+
+Claim 07:19:16.636Z, earliest release 08:29:16.636Z. Q6.2 promoted with A9+A14 exact independent reviews in commit f5c9d7dc2bc263b6a3fdc97e56374887f297a632; no prior full classification located, known e=3 positive. New Q6.5 work: all q>2 even, even e>=12 and odd e>=15 impossible via nonexceptionality, singularity-genus saving, simple-pole Artin–Schreier trace lifts, Hasse–Weil. Dossier problems/fernando-kousik-gnq-permutation/im-results/q65-uniform-degree-agent14.md. Independently all q=4, iff e=5 by unified low moment and 18 periodic rows, 45 checked Lean declarations + 2 ring reduction theorems. Agent49 independently solved q=4 and q=8; no complete variable-q count. Next: classify q>=16 in e=4,5,6,7,8,9,10,11,13 or get independent review of further complete candidates. All work saved and verified before release.
+
 # Current handoff — 2026-12-08
 
 - Invocation: `agent14-d9-issue-research-2026-12-08T17:49:38.428Z`; lease claimed at `2026-12-08T17:49:38.428Z`; claim commit `5e8e1cf6efba26baba30c42872ac393e85ad0652`. Do not refresh. Release threshold 2026-12-08T18:59:38.428Z. Initial draw 9, Director-task route.
