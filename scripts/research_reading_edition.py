@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 from problem_directory_inventory import read_problem_tree, write_problem_tree
+from research_lookup import read_pinned_blobs
 
 ROOT = Path(__file__).resolve().parents[1]
 GITHUB = "https://github.com/FlareZ123/sniper"
@@ -87,15 +88,10 @@ def read_snapshot(rev: str) -> tuple[str, dict[str, bytes]]:
         paths = ["results/README.md", PORTFOLIO, *sorted(p for p in candidates if RESULT_RECORD.fullmatch(p))]
     else:
         paths = [*CANONICAL, *sorted(p for p in names if SHARD.fullmatch(p))]
-    documents = {}
-    for path in paths:
-        # Historical snapshots may precede the two companion indexes.
-        try:
-            documents[path] = git("show", revision + ":" + path)
-        except subprocess.CalledProcessError:
-            if path not in CANONICAL[4:6]:
-                raise
-    return revision, documents
+    # Historical snapshots may precede the two companion indexes. Preserve
+    # exact original bytes; an absent optional companion is not a corrupt blob.
+    optional = tuple(path for path in CANONICAL[4:6] if path in paths)
+    return revision, read_pinned_blobs(revision, paths, repo=ROOT, optional=optional)
 
 
 def original_url(rev: str, path: str, fragment: str = "") -> str:

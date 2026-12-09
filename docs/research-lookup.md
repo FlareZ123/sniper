@@ -304,6 +304,8 @@ python3 scripts/test_bounded_research_lookup.py
 ```
 
 
+The generic exact-slug and literal lookup, link audit, and offline reading edition share a revision-pinned Git blob batch reader (128 requested paths per process). The reader checks the object type, byte count, SHA-1 and complete batch framing, preserving canonical order, historical linked-detail scope and original reading-edition bytes. Text lookup retains universal-newline behavior. It does not interpret mathematical status or require valid result-card fields; malformed evidence remains discoverable by literal/slug lookup. The result-status mode below retains its independent strict card parser and corpus byte limits. The batch size is a request-count bound, not a byte ceiling.
+
 ### Filter current result records by status and Checks
 
 The same **Bounded research lookup** workflow has a modern-layout-only `kind: result-status` mode. Set `query: Candidate` or `query: Verified` for the written status, or use `Candidate:priority pending` (case-insensitive literal substring of the **Checks** field only). To locate proof artifacts without scanning the entire queue, use `Candidate@Proof:.lean` for the **Proof** field, or `Candidate@Evidence:.lean` to search **Proof or Checks** independently. `Candidate@Checks:.lean` is the explicit equivalent of `Candidate:.lean`; all selectors also work with Verified. Explicit selectors require a nonempty literal, and matching never crosses field boundaries or reads Result/dossier prose. The query is not a regular expression and does not infer a review verdict from the words ACCEPT, Lean, or priority. Reuse the full revision, query and returned `next_offset` for each page (limit 1–20). Example:

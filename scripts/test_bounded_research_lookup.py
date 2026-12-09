@@ -254,6 +254,59 @@ class TestBoundedLookup(unittest.TestCase):
         self.git("commit", "-qm", "modern records")
         self.rev = self.git("rev-parse", "HEAD")
 
+    def test_literal_lookup_batches_modern_records(self):
+        self.make_records(1005)
+        path = "results/records/card-1004.md"
+        text = (self.repo / path).read_text(encoding="utf-8").replace(
+            "**Result:** priority pending", "**Result:** café priority pending")
+        (self.repo / path).write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
+        self.git("add", ".")
+        self.git("commit", "-qm", "CRLF record")
+        self.rev = self.git("rev-parse", "HEAD")
+        with mock.patch.object(subprocess, "check_output",
+                               wraps=subprocess.check_output) as git:
+            page = self.page("literal", "**Result:**", offset=1004, limit=1)
+            calls = [call.args[0] for call in git.call_args_list]
+        self.assertEqual(page["total_matching_lines"], 1005)
+        self.assertEqual(page["result_record_source_count"], 1005)
+        self.assertEqual(page["rows"][0]["source"], path)
+        self.assertIn("café", page["rows"][0]["preview"])
+        self.assertIsNone(page["next_offset"])
+        self.assertEqual(sum(call == ["git", "cat-file", "--batch"] for call in calls), 8)
+        self.assertFalse(any(call[:2] == ["git", "show"] for call in calls))
+
+    def test_pinned_blob_batch_integrity_and_optional_sources(self):
+        path = "results/README.md"
+        raw = "café\r\n\r\nlast😀".encode("utf-8")
+        (self.repo / path).write_bytes(raw)
+        self.write("results/empty.md", "")
+        self.git("add", ".")
+        self.git("commit", "-qm", "exact blob batch fixture")
+        rev = self.git("rev-parse", "HEAD")
+        absent = "results/absent.md"
+        expected = {path: raw, "results/empty.md": b""}
+        self.assertEqual(lookup.read_pinned_blobs(
+            rev, [path, absent, "results/empty.md"], repo=self.repo, optional=[absent]), expected)
+        self.write(path, "new HEAD")
+        self.git("add", ".")
+        self.git("commit", "-qm", "later revision")
+        self.assertEqual(lookup.read_pinned_blobs(rev, expected, repo=self.repo), expected)
+        for names, optional in (([absent], []), (["results"], []),
+                                ([path, path], []), ([path], [absent]), (["bad\npath"], [])):
+            with self.subTest(names=names), self.assertRaises(ValueError):
+                lookup.read_pinned_blobs(rev, names, repo=self.repo, optional=optional)
+        with self.assertRaises(ValueError):
+            lookup.read_pinned_blobs("HEAD", [path], repo=self.repo)
+        pin = hashlib.sha1(b"blob 0\0").hexdigest().encode("ascii")
+        valid = pin + b" blob 0\n\n"
+        for payload in (b"", b"0" * 40 + b" blob 0\n\n",
+                        pin + b" blob 2\nX\n", valid + b"extra",
+                        pin + b" tree 0\n\n"):
+            with self.subTest(payload=payload), mock.patch.object(
+                    subprocess, "check_output", return_value=payload):
+                with self.assertRaises(ValueError):
+                    lookup.read_pinned_blobs(rev, [path], repo=self.repo)
+
     def test_result_status_exact_fields_and_paging_past_contents_cap(self):
         self.make_records(1005)
         with mock.patch.object(lookup, "research_documents", side_effect=AssertionError("unnecessary corpus read")):

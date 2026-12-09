@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import posixpath
 import re
 import subprocess
@@ -119,12 +120,75 @@ def linked_detail_paths(documents: dict[str, str], tracked: set[str]) -> tuple[s
                          if DETAIL_SHARD.fullmatch(target) and target in tracked}))
 
 
+BLOB_BATCH_SIZE = 128
+
+
+def read_pinned_blobs(revision: str, paths, *, repo: Path | None = None,
+                      optional=()) -> dict[str, bytes]:
+    """Read exact Git blobs in bounded request batches, preserving source bytes.
+
+    Callers select paths and pin the commit; optional paths may be absent, but
+    malformed objects and unexpected responses are not skipped.
+    No checkout files, filters, shell interpolation or research code execution.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("blob batch requires a full lowercase commit SHA")
+    names = tuple(paths)
+    if any(not isinstance(p, str) or not p or any(c in p for c in "\r\n\0") for p in names):
+        raise ValueError("invalid blob batch path")
+    allowed_missing = set(optional)
+    if len(set(names)) != len(names) or not allowed_missing.issubset(names):
+        raise ValueError("duplicate blob paths or unrequested optional path")
+    result = {}
+    for i in range(0, len(names), BLOB_BATCH_SIZE):
+        group = names[i:i + BLOB_BATCH_SIZE]
+        specs = [f"{revision}:{p}".encode("utf-8") for p in group]
+        stream = subprocess.check_output(
+            ["git", "cat-file", "--batch"], cwd=ROOT if repo is None else repo,
+            input=b"\n".join(specs) + b"\n",
+        )
+        pos = 0
+        for path, spec in zip(group, specs):
+            end = stream.find(b"\n", pos)
+            if end < 0:
+                raise ValueError(f"missing batch header for {path}")
+            header = stream[pos:end]
+            pos = end + 1
+            if header == spec + b" missing":
+                if path in allowed_missing:
+                    continue
+                raise ValueError(f"missing committed source: {path}")
+            match = re.fullmatch(rb"([0-9a-f]{40}) blob (0|[1-9][0-9]*)", header)
+            if not match:
+                raise ValueError(f"unexpected batch header for {path}")
+            oid, size_text = match.groups()
+            size = int(size_text)
+            blob = stream[pos:pos + size]
+            if len(blob) != size or stream[pos + size:pos + size + 1] != b"\n":
+                raise ValueError(f"incomplete batch blob for {path}")
+            actual = hashlib.sha1(b"blob " + size_text + b"\0" + blob).hexdigest().encode("ascii")
+            if actual != oid:
+                raise ValueError(f"Git blob identity mismatch for {path}")
+            result[path] = blob
+            pos += size + 1
+        if pos != len(stream):
+            raise ValueError("unexpected trailing data from Git blob batch")
+    return result
+
+
 def research_documents(rev: str, tracked: set[str], *, include_details: bool = False) -> dict[str, str]:
-    """Load canonical documents and, optionally, complete directly linked shards at one revision."""
-    documents = {p: git("show", f"{rev}:{p}") for p in index_paths(rev)}
+    """Load canonical documents and optional directly linked shards at one revision."""
+    if not re.fullmatch(r"[0-9a-f]{40}", rev):
+        rev = git("rev-parse", "--verify", "--end-of-options", rev + "^{commit}").strip()
+
+    def read(paths):
+        # Match the universal-newline behavior of the former text-mode git show.
+        return {p: blob.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+                for p, blob in read_pinned_blobs(rev, paths).items()}
+
+    documents = read(index_paths(rev))
     if include_details:
-        for p in linked_detail_paths(documents, tracked):
-            documents[p] = git("show", f"{rev}:{p}")
+        documents.update(read(linked_detail_paths(documents, tracked)))
     return documents
 
 
@@ -192,7 +256,7 @@ def main() -> int:
             problem_readme = f"problems/{args.slug}/README.md"
             if problem_readme in paths:
                 documents[problem_readme] = git("show", f"{rev}:{problem_readme}")
-    except subprocess.CalledProcessError as exc:
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         parser.exit(2, f"Unable to read committed indexes: {exc}\n")
     print(f"Revision: {rev}")
     if args.include_details:

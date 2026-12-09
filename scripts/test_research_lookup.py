@@ -33,13 +33,16 @@ class ResearchLookupTests(unittest.TestCase):
         self.assertEqual(linked_detail_paths(docs, {shard, unrelated}), (shard,))
         canonical = {p: docs.get(p, "") for p in INDEXES[:5]}
         content = canonical | {shard: docs[shard], unrelated: "not reachable"}
+        revision = "a" * 40
         with patch("research_lookup.index_paths", return_value=INDEXES[:5]), patch(
-            "research_lookup.git", side_effect=lambda *args: content[args[-1].split(":", 1)[1]]
-        ) as git:
-            self.assertEqual(research_documents("rev", set(content)), canonical)
-            loaded = research_documents("rev", set(content), include_details=True)
+            "research_lookup.read_pinned_blobs",
+            side_effect=lambda rev, paths: {p: content[p].encode("utf-8") for p in paths},
+        ) as read:
+            self.assertEqual(research_documents(revision, set(content)), canonical)
+            loaded = research_documents(revision, set(content), include_details=True)
             self.assertEqual(loaded, canonical | {shard: docs[shard]})
-            self.assertNotIn(("show", f"rev:{unrelated}"), [c.args for c in git.call_args_list])
+            self.assertEqual([call.args for call in read.call_args_list],
+                             [(revision, INDEXES[:5]), (revision, INDEXES[:5]), (revision, (shard,))])
             self.assertIn(("results/partial-results.md", 1, missing), audit(loaded, set(content)))
 
     def test_expanded_anchor_scope_and_backlinks(self):
