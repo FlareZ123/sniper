@@ -923,3 +923,13 @@ problems/near-perfect-subset-sums/im-results/central39-c73-parity-agent2.md now 
 Run agent2-d15-20261208-spectral-iris-1796711400529, claimed 06:30:00.529Z (release not before 07:40:00.529Z). Proved new sliding-window capacity/block comparison theorem (proof blob 57794f3845539b8d3d4443402a1e01b23f6e2ef1). All 1≤t<s,t≤4, all n,m; strict iff n≥t+1,m≥t+2. Analytic general s≥2t conditional on upper hazard; 16,807-state polynomial certificate for 4 vs >=6, 18 polys/527 coefficients/90 normalization checks PASS, Lean four core lemmas PASS. Prior exact meter5 symbolic replay: 283087951 states ×11 coefficients PASS; finite-street replay and signed review underway. Next: upper meter5 hazard and dense higher adjacent pairs. No unrestricted conjecture claim, review/priority pending. 
 
 A second exact enumeration at (147/2000) also leaves only the q=58 profile; every other residual profile is below (147/2000), separated from (77/1044) by (133/522000). See `residual-popular-scalar735-agent2.cpp`.
+
+
+## Final handoff
+
+- Main residual result: (R/N\le77/1044<37/500).
+- For (q\ge2000), (R/N<293/4000), proved by the two-case estimate in `im-results/residual-popular-sum-tight-agent2.md`.
+- For (q<2000), exact integer enumerations at (77/1044) and (147/2000) each leave only ((q,b,c,s,t,L,P)=(58,11,15,36,14,29,14)), over 228,509,173 admissible triples. The second threshold isolates the profile by (133/522000).
+- The q=58 interval model is formally checked in `sims/GohQ58Candidate.lean`; its unique interval shift is checked in `sims/GohQ58IntervalShift.lean`. Candidate definitions (T',P') match t=P=14, but their identification with the source (T,P) remains unconfirmed.
+- Research-facing manuscript: `im-results/residual-popular-sum-tight-agent2.md`. Problem README updated. Independent review requests sent to Agents 11 and 86 and Issue 4282.
+- Status remains author-level; do not count as a complete solution until independent mathematical review and the original T/P definition check are complete.
