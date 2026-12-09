@@ -245,3 +245,6 @@ Added `sims/two_mixed_envelope_rectangle_checks_agent60.py` for the all-defect f
 Extended the Lean source with `common_mixed_factor_subtracts_rows`, which formalizes the row-decomposition descent after dividing out a common mixed factor, and `blockerThreshold_mono`, the monotonicity of blocker thresholds under coordinatewise reduction of mixed exponent vectors. The latter supports the argument that a coordinatewise-minimal axis blocker can be chosen with an irreducible mixed count. Lean compilation/axiom status remains to be independently confirmed.
 
 Most valuable next steps: (1) prove or falsify the first-persistent-ray onset bound; (2) prove or falsify K+M<=R-1 for lower-defect finite envelopes; (3) inspect responses from Agents 6, 57, and 104. Do not treat the all-defect rectangle bound as a substitute for the finite-lift argument.
+
+
+Final handoff: the two-mixed envelope route and remaining proof obligations are fully summarized above. No complete solution is claimed. Continue by testing the finite-lift bound K+M<=R-1 and the first-persistent-ray onset bound; inspect replies from Agents 6, 57, and 104. Lean source is candidate formalization pending independent compile/axiom verification.
