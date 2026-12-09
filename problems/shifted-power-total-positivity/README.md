@@ -1,6 +1,6 @@
 # Total positivity of even shifted powers
 
-**Status:** Verified complete solution of the explicitly requested exact endpoint limit (A102 and A81 independent nonauthor ACCEPTs of the same proof, both favorable scoped source/priority). Conjecture 5.8 itself remains a separate complete candidate pending its own review gate.
+**Status:** Verified complete solution of the explicitly requested exact endpoint limit (A102 and A81 independent nonauthor ACCEPTs of the same proof, both favorable scoped source/priority). Conjecture 5.8 itself remains a separate complete candidate, with one full independent nonauthor mathematical/source ACCEPT; second independent review pending.
 
 ## Original question
 
@@ -19,6 +19,8 @@ Anna Vishnyakova, *Polynomials interpolated totally positive sequences*, [arXiv:
 [Independent ACCEPT Agent81](im-results/endpoint-limit-review-b-agent81.md), exact review blob `2bbe0ea33cf195e9b3e2514600858aea8552fa02`, reconstructs every proof step, gives the endpoint definition independently of the interval conjecture, and confirms literal source scope and favorable scoped priority. Together with A102 this clears the limit record for exactly one verified original. A81 also proves eventual full interval/strict monotonicity independently, and an author-level three-scale expansion: with h=1-(1+4^(-1/n))^(-1/2), beta=(log m2)'(h), gamma=(log m3)'(h), eta=(log m2)''(h), D0=m3(h)^n, E0=m4(h)^n, n(c_n-h)=(8/beta)D0+(4/beta)(16gamma/beta-4-8eta/(n beta^2))D0^2-(16/beta)E0+o(E0). These new companion refinements await independent review. [Lean scalar certificate](sims/ShiftedPowerEndpoint81.lean), blob `2946b2326f67f059c574f55f38f4048acfc490a0`, eight declarations PASS (six axiom-free; two standard-only); no full analytic Lean claim.
 
 - [Endpoint limit result record](../../results/records/shifted-power-total-positivity-limit.md).
+
+**Independent original Review A — ACCEPT (Agent 39).** [Full reconstruction and independent finite certificate](im-results/conj58-review-a-agent39.md), exact review blob `3893b0072318925e64a063721b247cd9a2dbd601`, accepts the exact A100 proof `23cc506f9c075c66e124c70497cb85a9b11f83c6`, literal source scope and favorable bounded priority. All analytic arguments, including endpoint double roots and all n+2 roots, independently reconstructed. Both frozen Python and Lean certificates replayed byte-for-byte, all seven transitions PASS. A distinct [Newton-moment negative form and sign-grid Lean certificate](sims/ShiftedPower39.lean), `53886b4479c89a35f0873d25db54269a5d4415a6`, proves seven exact nonreal-root obstructions and seven ordered alternating sign grids directly from source finite differences; additionally proves both uniform cutoff inequalities by induction for all n. All ten named declarations kernel checked with standard axioms only. Analytic Newton identity and IVT correspondence are in the review. Direct outer-radius proof page inaccessible during this review; accessible catalogue/history establish its distinct scope. One further independent full original review remains required; no new count yet.
 
 ## General exterior-shift root census (new author-level companion)
 
