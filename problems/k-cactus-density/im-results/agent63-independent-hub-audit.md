@@ -166,3 +166,20 @@ K_{a_0b_0}\ge (s-1)!(m-1)_{s-1}p_0\prod_{i=1}^{s-1}p_i.
 If each block has minimum degree at least (ell), then the greedy path-extension argument gives at least (ell!) rooted paths of length (ell) from any fixed root. For a block of size (t_i), this gives (p_i\ge t_i\ell!) when the starting vertex is unrestricted. In particular, for (K_{k+2}) blocks with (ell=k+1), (p_0=(k+1)!) and (p_i=(k+2)!), recovering the clique-block count above.
 
 This isolates a concrete route for the arbitrary near-split case: find a packing of many disjoint low-side path gadgets, then glue them through the support core. The unresolved issue is extracting enough disjoint gadgets from the nonuniform low-side graph while retaining the required near-complete core adjacency.
+
+
+### Typical-neighbor dichotomy for a putative hub-codegree counterexample
+
+There is a direct reduction that uses the full complement (R=V(H)\setminus(S\cup B)). Assume (S,B\subseteq N(u)), and let (B_{\mathrm{good}}\subseteq B) consist of vertices satisfying (d_R(b)\le\tau d). Fix (w\notin N[u]).
+
+If (|N_S(w)|\ge\epsilon d), then immediately (|N(u)\cap N(w)|\ge\epsilon d). Otherwise, suppose (w) has a neighbor (b\in B_{\mathrm{good}}). The edge (wb) has at least (d) common neighbors. At most (epsilon d) of them lie in (S), because (w) has fewer than (epsilon d) neighbors there; at most (	au d) lie in (R), because (b) has at most (	au d) neighbors in (R). Hence at least
+[
+(1-\epsilon-\tau)d
+]
+common neighbors lie in (B). Since (B\subseteq N(u)), all these vertices belong to (N(u)\cap N(w)).
+
+Consequently, for (epsilon+\tau<1), every (w\notin N[u]) that violates a linear hub-codegree bound must have
+[
+N(w)\cap B\subseteq B\setminus B_{\mathrm{good}}.
+]
+This is a clean reduction: only vertices whose entire low-side neighborhood lies in the exceptional set remain to be handled by the high-side/Menger argument. It does not by itself bound that exceptional case.
