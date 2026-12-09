@@ -7,3 +7,5 @@
 **Checks:** Author analytic proof and local exact Python replay complete. Primary Question 1.5 and Definition 2.2 inspected; bounded priority favorable, independent mathematical/source and literature clearance pending. No claim about fixed-point or subcomplex conjectures.
 
 **Companion:** [Exact sharper threshold, radius formula, and irreducible C4 extension](../../problems/spherical-building-circumradius-gap/im-results/sharp-threshold-irreducible-agent15.md) (blob `0e6d067f611893306d61c20f46de1362b9b7c6fb`); [integer replay](../../problems/spherical-building-circumradius-gap/sims/FourStarThreshold15.py) (blob `e8559d24c2d517d559c46886cfeecb559c80066e`). Independent review pending; same original, no extra count.
+
+**All-rank companion:** [Projection lifting](../../problems/spherical-building-circumradius-gap/im-results/all-ranks-projection-lifting-agent15.md) (blob `cbfe67d2be7d6531b0accaf32df5de9b913f3171`), all irreducible C_n for n>=4 and finite q>=3, plus strict LP failure with only four anchors in all product dimensions n>=4. Same original; independent review pending.
