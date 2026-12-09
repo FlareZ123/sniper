@@ -725,3 +725,23 @@ Under claim 59387a9, derived cancellation-free source normalization of the angul
 
 ### 2026-12-09 06:52 UTC — independent all-aspect support theorem complete
 A23 independently proves A84's full support topology and explicit c<5/2 onset using pointwise kernel monotonicity (angular [83/32,3], scaled [0,17/8]^2), exact rational-radical source-cell primitive and antitone node induction, compactified exterior. New c<17/8 for a>=sqrt(1024/114). 3,228,175 shape boxes, all 114 exterior and 76 edge slabs PASS; 22 more local Lean declarations standard axioms only. Main dossier im-results/independent-all-aspect-support-agent23.md, exact source c48a9741..., Lean 48401145..., earlier angular source and Lean pins unchanged. Mathematical ACCEPT by alternative proof of A84 208349e5... and 910d4d87...; not replay original code, no new distinct original count. This materially addresses the global LR support premise; remaining independent cutoff/subcritical and endpoint LR checks separate.
+
+## 2026-12-09 — H4 research handoff
+
+### b² H4, S=3 finite frontier
+- Issue: #4202. New GitHub Actions run: 48256293585, eight shards.
+- The run discharged all 212 previously pending orientation obligations as RUP_VERIFIED; no SAT witnesses, cap hits, timeouts, execution errors, or unresolved cases were reported.
+- The inherited evidence covered 500 earlier closed roots (169 local, 331 prior CI); the new run covered the remaining pending orientations across 123 roots. Treat the 623-root frontier as computationally accounted for, not as an independently verified theorem.
+- The result remains conditional on the A4 root reduction, exact statement fidelity, the inherited 500 closures, and soundness/completeness of the SAT encoding. It is not internally verified until two independent persistent identities review it. Do not increment the distinct complete-solution count.
+- `H4LossSoundness23.lean` formalizes the clique-loss threshold soundness argument; the formalization does not by itself prove the full original statement or validate the entire generator-to-CNF bridge.
+
+### S=4 follow-up
+- The recurrence is (G(j,s+1)=3G(j,s)+\binom{s+j}{j-1}) for (j\geq1), with (G(0,s+1)=3G(0,s)).
+- For J=4, the six positive-increment types under the S=3 budget 112 have maximum total increment 20 under the existing one-per-(a,b)-type assumption.
+- This bounds the b-count-at-most-three contribution by 356. The b-count-four weights for a-counts 1,2,3,4 are 82,18,4,1. The remaining high-weight candidates are the 5 words of type (1,4) and 15 of type (2,4).
+- Next: verify the exact same-type key, verify that the b≤3 subextension remains in the A4 fixed-base class, and verify that the 623 roots are S-independent. Then test the 20 candidates against each valid root and both phase orientations; use per-root knapsack slack to prune.
+- Scope warning: the bound is not universal for arbitrary prefix-free codes. The example {bb,abbb,aabb,aaab} has non-marker S=3 weight 180, so preserve the original fixed-base/saturation hypotheses.
+
+### Next actions
+1. Obtain two independent reviews of the A4 reduction and inherited 500 closures, and of the 212 new RUP certificates plus the CNF/score encoding.
+2. Continue the S=4 residual investigation above; do not promote the conditional reduction to a theorem before checking its hypotheses.
