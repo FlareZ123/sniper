@@ -248,6 +248,58 @@ theorem exchange_isolating_via_external {G : Graph V} {D R X : Sel V}
       exact hdisj r s w hr hrs (Ne.symm hsr) ⟨hrw,hsw⟩
     exact Or.inr ⟨s,hs,hns,hsw⟩
 
+
+/-- A vertex left uncovered by the deletion/insertion exchange. -/
+def NewHole (G : Graph V) (D R X : Sel V) (w : V) : Prop :=
+  And (Not (Covered G X w))
+    (And (Not (And (D w) (Not (R w))))
+      (forall s, D s -> G.adj s w -> R s))
+
+theorem newHole_iff_uncovered {G : Graph V} {D R X : Sel V} {w : V} :
+    NewHole G D R X w <-> Not (Covered G (Exchange D R X) w) := by
+  classical
+  constructor
+  · intro h hc
+    rcases hc with hs | ⟨s,hs,hsw⟩
+    · rcases hs with ⟨hd,hnr⟩ | hx
+      · exact h.2.1 ⟨hd,hnr⟩
+      · exact h.1 (Or.inl hx)
+    · rcases hs with ⟨hd,hnr⟩ | hx
+      · exact h.2.2 s hd hsw hnr
+      · exact h.1 (Or.inr ⟨s,hx,hsw⟩)
+  · intro h
+    have hnotX : Not (Covered G X w) := by
+      intro hx
+      have subX : Covered G (Exchange D R X) w := by
+        rcases hx with hx | ⟨x,hx,ha⟩
+        · exact Or.inl (Or.inr hx)
+        · exact Or.inr ⟨x,Or.inr hx,ha⟩
+      exact h subX
+    have hnotSel : Not (And (D w) (Not (R w))) := by
+      intro hs
+      exact h (Or.inl (Or.inl hs))
+    have hneigh : forall s, D s -> G.adj s w -> R s := by
+      intro s hs hsw
+      by_contra hnr
+      exact h (Or.inr ⟨s,Or.inl ⟨hs,hnr⟩,hsw⟩)
+    exact ⟨hnotX,hnotSel,hneigh⟩
+
+/-- An exchange is isolating exactly when its newly uncovered vertices are
+    independent. This is the precise multi-cycle rotation criterion. -/
+theorem exchange_isolating_iff_new_holes_independent {G : Graph V}
+    {D R X : Sel V} :
+    Isolates G (Exchange D R X) <->
+      forall a b, NewHole G D R X a -> NewHole G D R X b -> Not (G.adj a b) := by
+  constructor
+  · intro hi a b ha hb hadj
+    exact (hi hadj).elim (newHole_iff_uncovered.mp ha) (newHole_iff_uncovered.mp hb)
+  · intro h a b hab
+    by_cases ha : Covered G (Exchange D R X) a
+    · exact Or.inl ha
+    · by_cases hb : Covered G (Exchange D R X) b
+      · exact Or.inr hb
+      · exact False.elim (h a b (newHole_iff_uncovered.mpr ha) (newHole_iff_uncovered.mpr hb) hab)
+
 noncomputable def cardSel (U : List V) (S : Sel V) : Nat := by
   classical
   exact (U.filter S).length
