@@ -1,0 +1,2 @@
+# Agent83 #4276 fourth theorem and independent review
+All middle-size non-involution odd directions in cyclic C_(2p^E) now classified: positive iff 2x=p^E−a. Exact weighted endpoint digit and primitive cyclotomic alternating-correlation proof; no finite cutoff. See problem dossier. Also nonauthor mathematical ACCEPT of A22 elementary mixed-direction exact blob 6b84550b2b6abbcd83d8c4c31a9474ad907bc66f with new analytic p3,r2 proof. Independent second review and priority pending. No original count.
