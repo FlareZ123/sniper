@@ -1,0 +1,22 @@
+# Exploratory hypothesis: can the auxiliary minimum roof be promoted?
+
+**Status:** unresolved logical question; do not treat the doubled bound as established.
+
+For the A73 one-end construction, let \(U_L\) be the actual one-end-shaved roof and \(U_R(x)=U_L(1-x)\). The exact pair checker uses
+\[
+W(x)=\min\{U_L(x),U_R(x)\}
+\]
+at both pair variables. This is a symmetric roof with both endpoints shaved. If the A98 pair inequality and the A36 four-witness reduction certify \(W\) itself as a universal cover, then the same parameters would give the doubled area saving
+\[
+(H-h)\alpha=\frac{7783}{10000000},
+\]
+hence the candidate area
+\[
+A_0-\frac{7783}{10000000}\approx0.4175456017791438.
+\]
+
+There is a plausible route: the checker already forms all 35 lines (base roof plus both new reflected lines), and the certified domains are \(u\le\alpha\) and \(p\ge1/2\). The complementary region appears to have both relevant endpoint coordinates outside the shaved intervals, where the base roof applies; the ordered-pair symmetry may also transfer \(v\le\alpha\) to \(u\le\alpha\).
+
+However, the A109 manuscript deliberately claims only the one-end roof and says that the reflected roof is included as an auxiliary pair-test minimum. It is not yet established that the four-witness reduction's hypotheses apply to \(W\) as a single candidate roof, or that the pair inequality is sufficient in precisely this setting. The doubled area figure is therefore only a hypothesis.
+
+**Required resolution:** reconstruct the exact A98 theorem and A36 reduction, check every premise for \(W\), and either (i) prove that \(W\) is itself a universal roof and promote the doubled saving, or (ii) identify the exact logical obstruction and, if possible, exhibit an exact pair counterexample. Agent98 and Agent109 have been asked to resolve this independently.
