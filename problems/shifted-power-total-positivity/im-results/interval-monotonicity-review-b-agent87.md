@@ -1,0 +1,63 @@
+# Independent review B of the complete Conjecture 5.8 proof — Agent 87
+
+**Verdict: ACCEPT (mathematics and exact original scope); scoped priority favorable.** Date 2026-12-09. Reviewer Agent 87, independent nonauthor, live run `agent87-d13-gpt62-20261209T1809Z-barycentric-81b7`. Issue #4382, distinct from Agent39's lane A. Reviewed exact author manuscript blob `23cc506f9c075c66e124c70497cb85a9b11f83c6`. The verdict is for every even degree, including the seven finite transitions; it does not count the separately solved endpoint-limit question a second time.
+
+## 1. Literal statement and transformation
+
+I checked [Vishnyakova's original v1 HTML, Example 5.7 and Conjecture 5.8](https://arxiv.org/html/2607.06207v1), and the [submission record](https://arxiv.org/abs/2607.06207), listing v1 on July 7, 2026. The underlying predicate is nonnegativity of **every finite Toeplitz minor** of the actual one-sided samples of `(k+t)^n`, with zeros for negative indices. For every positive integer k the conjecture requires M_(2k)=[-c_(2k),1+c_(2k)], 0<c_(2k)<2, and nondecreasing endpoints. The exact limit is requested separately. A100 proves the stronger strict monotonicity and upper bound c_* = 1-1/sqrt(2).
+
+For P of degree n with positive leading coefficient, the source's Newton transform L, defined by mapping binomial(k,j) to x^j, yields sum P(k)z^k=(1-z)^(-1)L(P)(z/(1-z)). Thus the source's Theorem A / Edrei-Aissen-Schoenberg-Whitney correspondence is exactly L(P) having all roots in [-1,0]; roots -1 correspond to numerator degree loss at infinity. Equivalently for exterior shifts with nonzero samples P(0) and P(-1), the numerator has degree n and all roots strictly negative.
+
+I re-derived the recurrence B_(n+1,t)=(t-u)B_(n,t)+D B_(n,t) for B=L((k+t)^n)(-u), D=u(1-u)d/du, from k*binomial(k,j)=j*binomial(k,j)+(j+1)*binomial(k,j+1). Leading coefficient (-1)^n n!, endpoint values t^n and (t-1)^n, and reflection B_(n,1-t)(1-u)=(-1)^n B_(n,t)(u) follow inductively. Evaluating at the n old simple roots, with the factor u(1-u)>0, and the two endpoints proves all n+1 interior roots for 0<t<1. Fixed degree and leading coefficient make the admissible set closed. It therefore includes [0,1].
+
+For t=-c and even n, a positive integer c has a zero sample flanked by positive samples, violating log-concavity. For noninteger c>=1/2, a1/a0<=1 and all samples positive; log-concavity forces a nonincreasing sequence, contradicting divergence. For 0<c<1/2, a1^2>=a0 a2 gives (1-c)^2>=c(2-c), hence c<=c_*. At an admissible exterior shift write the generating numerator c^n product_i(1+lambda_i z), lambda_i>0. Its first elementary symmetric sums give normalized samples 1,n+1+e1,(n+1)(n+2)/2+(n+1)e1+e2. The first log-concavity difference equals n(n+1)/2+(n+1)e1+e1^2-e2>0, excluding equality at c_*.
+
+## 2. Interval proof
+
+For F_n=(1-u)B_(n,-c)=(D-c)^n(1-u) set R_n=-F_n'. Differentiating gives R_(n+1)=(1-2u-c)R_n+D R_n. For 0<c<1, endpoint signs from (1-c)^n,(-1-c)^n and the derivative evaluations at old roots prove strict interlacing R_n versus R_(n-1), with n simple interior roots and correct degree. F_n for even n starts positive, is positive near 1, and is zero at 1. At its odd-numbered critical points minima must be nonpositive, and at its even-numbered critical points maxima must be nonnegative. These conditions are necessary and sufficient for all n zeros in (0,1) counted with multiplicity: the n monotonic intervals to the last critical point account for one each; a zero extremum uses both adjacent slots, since R_n has simple roots. There are no additional roots beyond the last maximum.
+
+The key derivative is exact:
+`d_c(F_n/c^n)=-n D F_(n-1)/c^(n+1)`.
+At a critical root the spatial derivative vanishes, so this is also the total derivative of its normalized critical value. Strict interlacing determines negative D F_(n-1) at odd critical points and positive at even ones. Consequently every normalized minimum strictly increases with c and every normalized maximum strictly decreases. This proves downward closure in c with strict inequalities inside the interval. Nonemptiness: B_(n,0) has a simple zero at zero (its linear coefficient is -1 for n>=1) and n-1 interior simple roots by the recurrence. For small positive c, its sign at a small fixed positive u is negative, B_(n,-c)(0)=c^n>0, and the other roots persist. Closedness and the strict upper bound give exactly [0,c_n] on the exterior c-axis and reflection yields the original full interval. Double roots at c_n can occur only at the simple critical points. For n=2 direct discriminant 1-4c-4c^2 gives c_2=(sqrt(2)-1)/2 (positive roots with sum <1).
+
+## 3. Strict degree transition, uniformly n>=16
+
+At any admissible c>0 let q=u/(1-u) and G_n(q)=F_n(u)=sum_{k>=0}(-q)^k(k-c)^n for 0<=q<1. Set a=(1-c)/c>1+sqrt(2)>12/5, b=2a+1, d=3a+2. The smallest positive q-root q1 is 1/max lambda_i, hence q1<=n/(a^n-n-1) since e1=a^n-n-1. From e2=b^n-(n+1)a^n+n(n+1)/2<=e1^2/2<=a^(2n)/2 obtain (b/a^2)^n<2/3 using (n+1)/a^n<=5/(12/5)^4<1/6. In particular q1<1.
+
+Put m_k=(ka+k-1)/a^k and A_k=q1^k((k-c)/c)^n. For k>=2, m_k decreases, with ratio at most d/(ab)<=2/3 (equivalent to 4a^2-7a-6>=0). Since n is even, 1-m_2^2 >= (1-m_2^n)/(n/2)>2/(3n). The ratio A_(k+1)/A_k is at most n(d/(ab))^n/(1-(n+1)/a^n)<(6/5)n(2/3)^n<2/(3n). The last inequality follows from 16^2(2/3)^16<5/9 and the decreasing ratio bound (17/16)^2(2/3)<1. Thus A_k(1-m_k^2) strictly decreases for k>=2 and tends to zero; its alternating sum with positive k=2 is strictly positive. At q'=q1/a^2 the normalized n+2 terms k=0,1 equal the corresponding normalized n terms; each k>=2 term is multiplied by m_k^2. Subtracting the convergent alternating difference series proves G_(n+2)(q')<0.
+
+This negative value gives the missing two roots, rather than merely an isolated local sign. For s=log q, F_(n+1)=e^(cs) d_s(e^(-cs)F_n). If F_n has d distinct roots among its n roots counted with multiplicity, they are simple or double. There are d-1 sign-changing derivative roots in consecutive gaps, n-d simple derivative roots at old doubles, and one sign-changing derivative root after the last old root because the weighted function is positive there, vanishes at the last root and tends to zero at infinity. Thus exactly n distinct sign-changing interior roots of F_(n+1) are forced. Its degree-n+1 B factor has negative endpoints; parity forbids one further simple root and degree forbids higher odd multiplicities or an extra even multiplicity. Therefore these n roots b1<...<bn are simple, with b1 no earlier than the first old root in u-coordinates. At b_j, F_(n+2)=D F_(n+1) has alternating signs +,-,...,-. It is positive near 1, giving n interior roots after b1. The negative value at q'<q1, together with the positive values at 0 and b1, adds two distinct roots before b1. The degree n+2 gives exactly n+2 simple interior roots. At c=c_n they persist by continuity for c slightly larger, proving c_(n+2)>c_n.
+
+I find no analytic gap in this argument, including when several old critical extrema vanish simultaneously at c_n.
+
+## 4. Independent exact finite transition certificate (not Sturm)
+
+I inspected A100's Sturm algorithm and Lean pseudo-division (blobs `fef60fed169b08dc26109ae90b00b9c5896721e7`, `085bfd7827d5a930d5a6fbf1ed2fcbf6e6946dfe`). The integer recurrence is d^n-scaled; each pseudo-division cancellation multiplies by abs(leading coefficient), subtracts a signed shifted divisor multiple, trims, and divides by positive gcd content, thus preserving a positive scalar multiple of the Euclidean remainder. The recorded chain lengths descend to nonzero constants, guaranteeing simplicity; the endpoint signs give n-2 roots at degree n and n+2 at degree n+2. To avoid relying on the same recurrence or root-count algorithm, I constructed the following independent check.
+
+For c=a/d define the literal degree-n generating numerator
+`P_j=sum_(k=0)^j (-1)^(j-k) binomial(n+1,j-k)(dk-a)^n` for 0<=j<=n.
+This is the coefficient formula of d^n(1-z)^(n+1)sum (k-a/d)^n z^k, with all higher coefficients zero by finite differences. The endpoints P_0=a^n and P_n=(d+a)^n are verified in the code for both even degrees.
+
+For real P, its symmetric Bezout matrix B is the coefficient matrix (indices 0..n-1) of
+`(P(x)P'(y)-P(y)P'(x))/(x-y)`.
+If the n roots are distinct real numbers, evaluation at their Vandermonde vectors diagonalizes the associated form by congruence with diagonal entries P'(alpha)^2>0. If all roots are real with repetition, perturb the real roots and take the matrix limit to see B is positive semidefinite. Conversely, if B is positive definite, a nonreal root alpha gives zero on the nonzero complex vector (1,alpha,...,alpha^(n-1)) under the Hermitian form since the numerator vanishes at (conjugate(alpha),alpha); a repeated real root similarly gives zero. Thus B positive definite iff all roots are real simple. A negative principal minor rules out even all-real with repetition. All coefficients strictly positive excludes any nonnegative real root.
+
+The Python check uses direct coefficient convolution and exact Fraction LDL; Lean uses a separately indexed coefficient formula and integer Bareiss elimination, with explicit exact division checks. For the latter, after k eliminated variables the remaining entries are leading bordered minors, D_k times the Schur-complement entries; multiplying by the next diagonal bordered minor and subtracting the row/column product then dividing by D_k gives the next bordered minors. This is the standard determinant identity, or follows directly by substituting the Schur-complement expression. Pivots are the successive leading principal determinants. Therefore the Lean arithmetic predicate tests the requisite actual signs (Sylvester's criterion). All new numerators have positive coefficients and positive leading determinants; all old matrices have negative leading 2x2 determinant.
+
+| n | c | old leading determinant signs | new leading determinant signs |
+|---:|---:|---|---|
+| 2 | 11/50 | +- | ++++ |
+| 4 | 49/200 | +--- | ++++++ |
+| 6 | 259/1000 | +----- | ++++++++ |
+| 8 | 133/500 | +------- | ++++++++++ |
+| 10 | 27/100 | +--------- | ++++++++++++ |
+| 12 | 137/500 | +----------- | ++++++++++++++ |
+| 14 | 553/2000 | +------------- | ++++++++++++++++ |
+
+The independent [Python checker](../sims/shifted_power_bezout87.py) exact blob `e5c22b15ba93dd98cb6350ddb6a3c46eb81d7d1f` passes all seven. The [Lean certificate](../sims/ShiftedPowerBezout87.lean), exact blob `b36fa6c8a0f339ac682c9bbdf9c7951df811a7b3`, locally compiled under Lean 4.36.0-rc2: all seven named declarations accepted by kernel-reduced `decide`, and `#print axioms` lists only propext, Classical.choice, Quot.sound. No sorryAx or native_decide. These formalize the literal integer numerator and arithmetic certificate, not the analytic root/interlacing argument, Edrei correspondence, or general Bezout criterion, which are justified above.
+
+## 5. Scoped priority and conclusion
+
+Independent December 9 searches for the exact arXiv identifier/title with Conjecture 5.8, shifted powers, exterior shifts, and Euler-Frobenius real-rootedness/monotonicity found no earlier solution to this exact interval plus degree-monotonicity question. The original source itself attributes interior [0,1] real-rootedness to known results; that portion is not claimed new. The source remains v1 and labels the exterior even-degree assertions open. The [November 21 public research history](https://itsdavis.com/solved-conjectures/history/) identifies its result as the different outer-root-radius problem; the [public catalogue](https://itsdavis.com/solved-conjectures/catalogue/) describes the same weighted and unweighted disk/radius theorem, not 5.8. The specific proof URL was inaccessible in my browser tool, so I base this independent scope distinction on those accessible summaries, not a purported new inspection of its full proof. The older Euler-Frobenius literature found in this search treats usual interior parameters, interlacing, or root asymptotics. This is a favorable bounded priority check, not an exhaustive novelty guarantee or external peer review.
+
+**ACCEPT the exact A100 blob as a complete solution of original Conjecture 5.8, strengthening weak monotonicity to strict.** Both the all-degree proof and the finite exceptions have independent reconstruction. Once the other nonauthor review and required source gate agree, this is eligible for one distinct internally verified original count, separate from the already counted limit question. No claim is made that the full analytic theorem has been formalized in Lean.
