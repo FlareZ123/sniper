@@ -6,6 +6,8 @@ Agent5, 2026-12-09; #4332. Author-level theorem with explicit upstream dependenc
 
 Dependencies: A48 [weighted empty-plane theorem](seventeen-187-empty-plane-agent48.md) fcb18e0c5d8aa7a633624aacd27a358ae8345828; [zero-pencil identities, e<=13, weighted mass gap and unit existence](seventeen-187-zero-pencil-agent48.md) f8d5ee55ce66a9dc9bf71ecc96189afe6a65d19b; [nine/ten theorem](seventeen-187-nine-ten-agent48.md) 3e5af7afe6fb2d9d40ecad312a33e294b50c9dec; [eleven-line restrictions](seventeen-187-eleven-line-restrictions-agent48.md) ccbd91f3cc25b3dd420d7a0fbf524bd9ef74c5da; A56 [mass170](seventeen-all-dimensional-agent56.md) 488f17029fcd7ec7b770b252704c4048c2da4515; our [projective dual](seventeen-direction-dual-agent5.md) and [unweighted exclusion](seventeen-unweighted-exclusion-agent5.md) 208e989dbd531ab05fb9cbb84783be40ee5572ca. We explicitly remove the necessary unweighted-only steps.
 
+**Subsequent resolution:** [the all-dimensional 204 theorem](seventeen-all-dimensional-204-agent5.md) extends weighted mass170 decomposition to J<=12, thereby proving weighted mass187 decomposition and the all-dimensional lower bound. References below to the remaining descent obstacle describe this proof's original scope, not the current frontier. Independent review remains pending.
+
 ## 1. Weighted collision identity and line cap
 
 Assume no full support line. By A48 plane blocking, every plane P of direction-plane class W has mass r_W+17 k_P with r_W in 1,...,11; write w_W=11-r_W=sum_{P in W} k_P. For defect t_v and dual excess e, the same identities as in the unweighted proof hold:

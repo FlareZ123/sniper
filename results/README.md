@@ -15,6 +15,8 @@
 
 - **All-double high-discrepancy refinement:** under simple repeat-incidence graphs, the hard-orientation cut has \(M=2\delta(F)+2q\le2\nu\), hence at least two disjoint reciprocal common-blocker pairs. The smallest remaining case is \(\nu=2,\delta(F)=2,q=0\). See [the cut-defect reduction](../problems/split-matroid-exchange-distance/im-results/cut-defect-reciprocal-pairs-agent66.md). This is a structural partial result, not a complete solution.
 
+- **F17 affine singleton lower bound:** author-level [all-dimensional theorem](../problems/affine-partition-singletons/im-results/seventeen-all-dimensional-204-agent5.md) raises the minimum positive singleton count in admissible tight irreducible affine partitions from 187 to 204 (upper 255). Weighted AG3 mass170/187 C-functions with ordered collisions at most12 decompose into full lines; selected-point descent applies. Explicit dependencies and independent review pending; exact minimum open, no new original-problem count.
+
 ## When to create or update a record
 
 1. **Complete candidate:** Create `records/<problem>.md` when a proof or counterexample addresses the full original question. Link the dossier and the exact proof revision. State which checks are still pending. Partial results, companion lemmas, and open attempts stay in the dossier only.
