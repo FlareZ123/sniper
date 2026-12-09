@@ -98,3 +98,22 @@ The reduction is useful when the (B\)-to-(R) error is (o(k|B|)), not merely (o(d
 Put (r=\lfloor(1-o(1))k\rfloor\), so (delta(H[B_0])\ge r) and every edge of (H[B_0]) has at least (r) common neighbors in (B_0). For a fixed edge (xy\in E(H[B_0])), the link graph (H[B_0][N_{B_0}(x)]) therefore has minimum degree at least (r): each vertex (z\in N_{B_0}(x)) has at least (r) neighbors there because (xz) has at least (r) common neighbors in (B_0). Starting at (y), greedily construct a simple path of length (r) in this link. At step (i), at least (r-i) unused neighbors remain, so there are at least (r!) such paths. Closing each path through (x) gives (r!) distinct cycles through (xy).
 
 This is only a (k!)-scale lower bound, but it is a certified consequence of the inherited structure and may be a useful factor in a future gluing argument.
+
+
+### Quantitative matching form (even below the Hall threshold)
+
+The same double count gives a useful bound when (eta|L|<(1+\epsilon)d). Put
+[
+q=\frac{\eta|L|}{(1+\epsilon)d}.
+]
+Then (|N_L(X)|\ge q|X|) for every (X\subseteq T_\eta). By the bipartite matching deficiency formula,
+[
+|T_\eta|-\nu(G[T_\eta,L])
+=\max_{X\subseteq T_\eta}(|X|-|N_L(X)|)
+\le(1-q)|T_\eta|
+]
+when (q\le1). Hence
+[
+\nu(G[T_\eta,L])\ge\min\{1,q\}|T_\eta|.
+]
+So even below the saturating-Hall threshold, a matching covers at least the fraction (eta|L|/((1+\epsilon)d)) of the support set. This is a quantitative resource bound for the near-split path construction.
