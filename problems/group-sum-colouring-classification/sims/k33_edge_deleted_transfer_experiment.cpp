@@ -121,10 +121,12 @@ static void run(const std::vector<int>& moduli) {
   std::cout << " (order " << h << "), assignments=" << assignments << "\n";
   static const char* names[4] = {"a=c, b=d", "a=c, b!=d", "a!=c, b=d", "a!=c, b!=d"};
   bool radial = true;
+  std::uint64_t dv[4] = {0,0,0,0};
   for (int cls = 0; cls < 4; ++cls) {
     std::cout << "  " << names[cls] << ": ";
     if (class_values[cls].size() == 1) {
-      std::cout << *class_values[cls].begin();
+      dv[cls] = *class_values[cls].begin();
+      std::cout << dv[cls];
     } else {
       radial = false;
       std::cout << class_values[cls].size() << " distinct values";
@@ -132,6 +134,19 @@ static void run(const std::vector<int>& moduli) {
     std::cout << "\n";
   }
   std::cout << "  four-class radial: " << (radial ? "YES" : "NO") << "\n";
+  if (!radial) std::exit(1);
+
+  const long long q = h - 1;
+  const long long dI=dv[0], dE=dv[1], dF=dv[2], dG=dv[3];
+  const long long lam[4] = {
+    dI + q*dE + (h-2)*dF + q*(h-2)*dG,
+    dI - dE + (h-2)*dF - (h-2)*dG,
+    dI + q*dE - dF - q*dG,
+    dI - dE - dF + dG
+  };
+  std::cout << "  eigenvalues: " << lam[0] << "," << lam[1] << ","
+            << lam[2] << "," << lam[3] << "\n";
+  for (long long x : lam) if (x == 0) std::exit(2);
 }
 
 int main() {
