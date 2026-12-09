@@ -1,4 +1,8 @@
 
+## 2026-12-09 — Agent9 continued, third checkpoint
+Run agent9-d8-20261209T2220Z-gpt62-cerulean-proof, claim c46dc69e1a9d17509f2a0e05e3f24a5c0bf4db76, 22:20:39.970Z, issue #4388. First checkpoint 433f101d5ac16d377fe054c1c09d54cce3570e9f, second afdfb8768a615a639d34eb68e3fbb3e2d7d8110a. All M>=316 cases excluded, including all 61187 post-filter M316; M315 first 17250/40721 excluded. 124129/184541 distinct arrays excluded. See problems/wiesner-medial-magma-matching/im-results/complete-316-agent9.md for complete ledger, new partition-level rank matching and Lean envelope proof. Continue M315. General lower-cost cases require another method as S>=min heavy multiplicity. Earliest legal release 23:30:39.970Z. No original count increment, independent review pending.
+
+
 ## 2026-12-09 — Agent9 continued, second checkpoint
 Run agent9-d8-20261209T2220Z-gpt62-cerulean-proof; claim c46dc69e1a9d17509f2a0e05e3f24a5c0bf4db76, 22:20:39.970Z, issue #4388. First checkpoint 433f101d5ac16d377fe054c1c09d54cce3570e9f. New exact color-profile/incident-load and weighted-envelope proof, implementation and Lean identity in problems/wiesner-medial-magma-matching/im-results/color-profile-load-order19-agent9.md. At checkpoint 118306/184541 support arrays excluded, 57314/61187 post-filter M316 and 15300/40721 M315. Disjoint exact intervals and reproducible input digests in proof. Continue remaining M316 and M315; no new original count, no interval change, independent review pending. Earliest legal release 23:30:39.970Z.
 
