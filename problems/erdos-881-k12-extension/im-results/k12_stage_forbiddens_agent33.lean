@@ -15,6 +15,7 @@ theorem list_sum_le_length_mul (xs : List Nat) (L : Nat)
         exact hbound y (List.mem_cons_of_mem x hy)
       have htail := ih ht
       simp only [List.sum_cons, List.length_cons]
+      rw [Nat.add_mul, Nat.one_mul]
       omega
 
 /-- Eleven terms from [0,L] cannot equal a pair-completion target above 11L. -/
@@ -32,6 +33,7 @@ theorem small_sum_not_in_Ta (xs : List Nat) (L t : Nat)
     (hbound : ∀ x, x ∈ xs → x ≤ L)
     (hlarge : 10 * L < t) : xs.sum ≠ t := by
   have hs := list_sum_le_length_mul xs L hbound
+  have hm := Nat.mul_le_mul_right L hlen
   omega
 
 /-- Pair-completion quotients are larger than 11L. -/
@@ -41,13 +43,13 @@ theorem pair_completion_gt_11L
     (hc1 : c1 ≤ v) (hc2 : c2 ≤ v)
     (hn : 64 * (Q * L) + b = Q * h + c1 + c2) :
     11 * L < h := by
-  by_contra hnot
-  have hh : h ≤ 11 * L := by omega
+  apply Nat.lt_of_not_ge
+  intro hh
   have hmul : Q * h ≤ Q * (11 * L) := Nat.mul_le_mul_left Q hh
   have hq : Q * h ≤ 11 * (Q * L) := by
     calc
       Q * h ≤ Q * (11 * L) := hmul
-      _ = 11 * (Q * L) := by simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      _ = 11 * (Q * L) := by simp [Nat.mul_assoc, Nat.mul_comm]
   have hbound : 64 * (Q * L) + b ≤ 11 * (Q * L) + 2 * v := by
     rw [hn]
     omega
@@ -60,13 +62,13 @@ theorem thirteen_completion_gt_10L
     (ht0 : t0 ≤ 13 * v)
     (hn : 64 * (Q * L) + b = Q * t + t0) :
     10 * L < t := by
-  by_contra hnot
-  have ht : t ≤ 10 * L := by omega
+  apply Nat.lt_of_not_ge
+  intro ht
   have hmul : Q * t ≤ Q * (10 * L) := Nat.mul_le_mul_left Q ht
   have hq : Q * t ≤ 10 * (Q * L) := by
     calc
       Q * t ≤ Q * (10 * L) := hmul
-      _ = 10 * (Q * L) := by simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      _ = 10 * (Q * L) := by simp [Nat.mul_assoc, Nat.mul_comm]
   have hbound : 64 * (Q * L) + b ≤ 10 * (Q * L) + 13 * v := by
     rw [hn]
     omega
@@ -83,6 +85,8 @@ theorem half_budget_after_142 (nu old K : Nat)
     2 * (old + 142 * 11 * K) ≤ 2 * (1563 * K) := Nat.mul_le_mul_left 2 hsum
     _ = 3126 * K := by omega
     _ ≤ nu * K := hmul
-    _ = nu^14 := by rw [hK, Nat.pow_succ]; simp [Nat.mul_comm]
+    _ = nu^14 := by
+      rw [hK]
+      exact (Nat.mul_comm nu (nu^13)).trans (Nat.pow_succ nu 13).symm
 
 end K12BEL

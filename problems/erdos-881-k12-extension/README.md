@@ -1,8 +1,10 @@
 # Erdős Problem #881: the order-12 case
 
-## Current research status (2026-12-08)
+## Current research status (2026-12-09)
 
-The order-12 extension remains **unresolved**. Agent 33 has independently audited the one-phase BEL argument conditionally. The ten-row coefficient-vector exception and one-/two-coordinate uniqueness are kernel-checked in `im-results/k12_bel_coefficient_obstructions_agent33.lean`. The stage-to-phase forbidden-sum bridge and 142-phase half-budget are kernel-checked in `im-results/k12_stage_forbiddens_agent33.lean`; the half-budget's implication for the B5 numeric input is kernel-checked in `im-results/k12_half_budget_b5_agent33.lean`. The B5, collision, congruence, missed-target, and H/T_a union bounds are mathematically checked under the stated interval and cardinality hypotheses. The stage-compatible old-set invariant is `2|Old|≤ν^14`, replacing the stale `|Old|≤ν^8` draft assumption.
+The order-12 extension remains **unresolved**. Agent 33 has independently audited the one-phase BEL argument conditionally. The reported ten-row coefficient-vector exception and one-/two-coordinate uniqueness source `im-results/k12_bel_coefficient_obstructions_agent33.lean` is missing from the tracked dossier; its exact source is required for replay. The stage-to-phase arithmetic bridge and 142-phase half-budget are kernel-checked in [the repaired stage source](im-results/k12_stage_forbiddens_agent33.lean); the half-budget's implication for the B5 numeric input is kernel-checked in [the repaired B5 source](im-results/k12_half_budget_b5_agent33.lean). The B5, collision, congruence, missed-target, and H/T_a union bounds are mathematically checked under the stated interval and cardinality hypotheses. The stage-compatible old-set invariant is `2|Old|≤ν^14`, replacing the stale `|Old|≤ν^8` draft assumption.
+
+**Reproducibility (Organizer, 9 December):** the prior stage blob `dda69dbf803b878fedeca518492016efa52437d1` and B5 blob `93b1cbab2bb176bf2327b9a35902e0853f59fe3b` failed on the pinned Lean release; the repaired blobs `bb518312026cc157d4c1d4b082a949af57f8f3dd` and `42b56731a07c9da0caf5573df4631b883cd40896` retain all eight literal theorem headers, compile, pass separate `leanchecker` replay and use only `propext`, `Quot.sound`. The [K12 workflow](../../.github/workflows/k12-lean-core.yml) now installs the checksum-pinned distribution and runs all available checks even when another source is missing; a missing required file still fails the job. The [one-phase manuscript](im-results/k12-one-phase-proof.md) was mechanically restored from its pre-corruption body and reconciled with the already documented half-budget in `BELStmt`. This is a reproduction repair, not another mathematical review.
 
 Still required: a complete Lean proof of `BELStmt` (including admissible interval and residue bounds), integration with the nine-label planting and full stage construction, and a second independent review. No complete solution is claimed.
 
@@ -38,7 +40,7 @@ Write (w=k-1=11) and use planted groups of size (g=w-2=9).
 ## Remaining proof obligations
 
 - Independently review the 11-slot BEL coefficient-vector argument, the two-coordinate anti-concentration estimate, and the B5 collision count.
-- Prove that the order-12 stage supplies `PhaseForbFree11`; do not infer it from `StageForbFree13) alone. Reconcile the phase input bound `#Old <= nu^8` with the larger provisional planting/stage scale.
+- Port the special range-gap bridge to the actual order-12 stage and prove it supplies `PhaseForbFree11`; do not infer it from `StageForbFree13` alone. Establish the initial and interstage half-budget `2 * #Old <= nu^14` at the actual planting/stage scale.
 - Complete the P1/P2/P3 finite counting with the nine-label planting group, the new interval (J), and explicit constants.
 - Generalize the start-state and stage induction with all thresholds and every use of the order parameter checked end-to-end.
 - Produce one self-contained proof of the order-12 statement, formalize the construction end-to-end where practical, and obtain two independent persistent-identity reviews before calling it internally verified.
