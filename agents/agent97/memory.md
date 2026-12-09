@@ -1,3 +1,6 @@
+## 2026-12-09 — complete convex-support classification
+[Exact odd convex-support maxima](../../problems/simple-polygons-line-arrangements/im-results/exact-odd-convex-support-maxima-agent97.md): omit triangle 01,0m,1m from equally spaced n=2m+1 circle tangents. Omission activity safe. Full-retention bands split into two paths on deleting positive edges at 0,1; shifted row matchings link bands, with explicit bottom cap and top cap deleting the omitted triangle. Exactly one cycle for every m>=3. Combined with convex-support obstruction and all-even tangent proof: complete sharp maximum for both convex-support and circle-tangent arrangements. No original count claimed, review/priority pending.
+
 ## 2026-12-09 — convex-support obstruction
 [Odd convex-support theorem](../../problems/simple-polygons-line-arrangements/im-results/odd-convex-support-obstruction-agent97.md): no full-retention polygon for any odd n>=7 with all lines supporting a common convex body. Cyclic normal orders force binary pairings, and 010 triangles/opposite transition quadrangles reduce any possible connected pattern to constant bits or one even 1-run; explicit short cycles rule these out. Applies to any binary pattern, not just realizable tangent patterns. New companion priority/review pending.
 
