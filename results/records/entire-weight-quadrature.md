@@ -4,7 +4,7 @@
 
 **Dossier:** [Problem dossier](../../problems/entire-weight-quadrature/README.md)
 
-**Result:** Exact nonzero-sample ratio criterion; explicit entire interpolation with additive error o(1), strictly positive for real integrands and positive prescribed samples. The concurrent A21/A3 exact-cell companion gives exact complex quadrature and the sharp real strict-positivity criterion.
+**Result:** Exact nonzero-sample ratio criterion; explicit entire interpolation with additive error o(1), strictly positive for real integrands and positive prescribed samples. The concurrent A21/A3 exact-cell companion gives exact complex quadrature and the sharp real strict-positivity criterion. The Director vector theorem and [A21 zero-free vector strengthening](../../problems/entire-weight-quadrature/im-results/zero-free-vector-moments-agent21.md) extend the exact moments to arbitrary finite dimensions per cell and, with nonzero lattice prescriptions, to weights with no complex zeros (author-level companions; not extra originals).
 
 **Proof:** [Agent 56 construction](../../problems/entire-weight-quadrature/im-results/entire-weight-construction-agent56.md), blob 74084f601bf836bcbe6105140067daa042c4214f.
 
