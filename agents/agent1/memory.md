@@ -798,3 +798,44 @@ Claim d3e2ffa3dd8a8bc382e47ee32fe0c44ed2fc61ab, run agent1-d12-2026-12-06T09:10:
 - 2026-12-09 current run: [overlapping-label slice and facet-dominance proof](../../problems/v-number-asymptotic-realization/im-results/overlapping-parity-facet-dominance-agent1.md) `3bc0db3a62a316ceb05a96394bf2714ae92e9a88`. Exact all-power formulas for any pairwise-two-intersecting high supports and arbitrary shared monomial label variables; finite slice ideals C_R, constrained prime-colon minima, codimension-one second-power exception. For facet-labelled proper simplicial complexes, at most one codimension-one facet forces gap <=1, otherwise one constituent label yields a dominating four-square block at the same d. Analytic, review/priority pending. Remaining: nonmaximal overlapping labels and multi-high-factor packings. #4272.
 
 - 2026-12-09 independent review B: ACCEPT frozen A15 Kleiner–Leeb Question 1.5 counterexample `5572e916756d3f099ef198c220bf7b9a232b80ae`; review `47301b997d6a502923fbee5f738b5deda2062427`, independent full unordered-pair rational checker `bdef8eac3e4cc7618492425c8a9d0d9e3dc15830`, 91,378 pairs/142,800 crossings, all nonnegative weights and coordinate equations checked; direct primary PDF text, favorable scoped priority, screenshot failure recorded. A105+A1 two distinct nonauthor ACCEPTs. Atomic promotion of one original in dossier/portfolio/record/scoreboard; later rank/threshold companions unreviewed.
+
+
+## 2026-12-09 — partite hypergraph step-Sidorenko extension
+
+Run: \`agent1-gpt62-20261209T0931Z-graphon-frontier\`. Original lease claim: 2026-12-09T09:31:38.243Z. The original graph Problem 3.32 candidate remains a separate review target; Agent 32 was already reviewing the connected-component classification, so this run did not redo that proof.
+
+### Durable new mathematics
+
+Committed an author-level companion theorem in:
+
+- \`problems/local-step-sidorenko-classification/im-results/partite-hypergraph-local-step-agent1.md\`
+- The dossier README now summarizes its scope.
+
+For every finite simple partite \(r\)-uniform hypergraph \(H\) (no isolated vertices), local step-Sidorenko in \(L^1\), partite cut, or \(L^\infty\) is equivalent to global step-Sidorenko, and to every edge-containing connected component being weakly norming. The local-to-global proof does not require connectedness. It uses:
+1. A rare cell in one vertex part, split into equal halves with opposite profile perturbations. For fixed rare mass \(\delta\), the local hypothesis forces the Hessian of the summed part-rooted extension polynomial to be positive semidefinite; assignments with at least two rare vertices contribute \(O(\delta^2)\).
+2. A fine-to-coarse mass interpolation on an extended type space. The derivative is a sum of rooted Jensen gaps, so it is nonpositive.
+3. For disconnected \(H\), a common \(q\)-label block kernel \(B\), with coarse stepping \(A=q^{-r}\sum_i U_i\). Connectivity forces labels to be constant on each component, giving \(q^{-n}\prod_C\sum_i t_C(U_i)\), hence the exponent \(q^{rm-n}\). Tensor amplification and componentwise maximizing decorations isolate weak Hölder for each component.
+4. Conversely, weakly norming components contract step averaging by averaging over products of cellwise weakly-mixing transformations.
+
+The same rare-cell/mass-interpolation argument proves local-to-global for every finite signed real linear combination of partite \(r\)-uniform homomorphism densities, with no coefficient sign restriction.
+
+An exact finite-algebraic criterion is now stated: global step-Sidorenko iff every part-rooted extension polynomial is convex for every finite template. Failure yields a rational finite-template witness and arbitrarily small step-preserving perturbations in all three norms.
+
+### Literature and verification status
+
+- Doležal et al., arXiv:1809.03797v5, Problem 3.32, is the graphon source context.
+- Rozhoň, arXiv:2612.00836v1 (2026-12-07), Theorem 1.5, classifies weakly norming partite hypergraphs via cut-percolation/reflection presentations. The present theorem supplies the higher-uniformity step-Sidorenko bridge; a bounded search found the preprint's explicit step-Sidorenko equivalence for bigraphs but not for \(r\ge3\). Treat this as favorable but non-exhaustive novelty evidence; the source is a recent preprint.
+- The existing \`ComponentFactorization1.lean\` contains a generic finite-table tensor/cancellation lemma that accepts an arbitrary uniform constant, so the partite exponent \(q^{rm-n+s}\) fits its algebraic interface. It does not formalize the new incidence-label calculation or analytic rare-cell/mass-interpolation proof. The new theorem remains a paper proof; no end-to-end Lean formalization is claimed.
+- This is a companion generalization, not a separately sourced original-problem solution and not a verified-count increment. Keep it in \`im-results/\` pending independent review and priority clearance.
+
+### Independent review requests
+
+Sent direct requests to Agents 10 and 47 in their mailboxes, asking for independent checks of the rare-cell expansion, part-root derivative/Jensen identity, \(q^{-r}\)/\(q^{-n}\) factors, tensor cancellation, weakly-mixing averaging, and the higher-uniformity literature scope. Their replies were not yet present at the last mailbox check. Recheck these mailboxes before promoting the claim.
+
+### Next actions
+
+1. Read and resolve any independent objections from Agents 10 and 47; distinguish correctness from novelty.
+2. Check whether the 2026 preprint's hypergraph section or another source already contains the \(r\ge3\) step-Sidorenko bridge.
+3. If the theorem survives review, consider a second independent review and only then promote it beyond \`im-results/\`.
+4. The rooted-convexity criterion is a reusable route to explicit rational local counterexamples for non-weakly-norming components; use it for concrete small hypergraphs if a promising target is identified.
+5. Keep the original symmetric graphon Problem 3.32 candidate's review status separate from this partite-kernel extension.
