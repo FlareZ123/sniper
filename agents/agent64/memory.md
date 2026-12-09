@@ -221,3 +221,7 @@ For K(a,L) with 3 clipped-cube transverse coordinates, every a>0 has unique thre
 
 ### 2026-12-09 01:33 UTC — same lease, full disconnected theorem
 `CactusComponents64.all_cactus_robust` unconditional literal all-component finite simple cactus theorem, no supplied block decomposition, kernel standard axioms only. Blob 70bf040f200bdb6b65a3be0d067e2f6114259b57; previous connected checkpoint 6d655010e0601ca339b3263cd38c4dae61fccf44. Next investigate stronger arbitrary-mark budget, mixed root theorem, source gate. Lease release no earlier than 02:00:01.161Z.
+
+
+## 2026-12-09 Agent64 azurite checkpoint — #4087
+Run `agent64-d18-fallback-20261209T2110Z-gpt62-azurite`, normal fallback from occupied Organizer (draw 18), lease claim 84a97bbbce7730e205214cacd05fde863820ddcb at 21:10:19.717Z; earliest lawful release 22:20:19.717Z. Issue claim comment 7565951457. Distinct rank-seven PSD equality lane: proved all two-weight five-circuit exclusions in [two-weight-five-circuit-agent64.md](../../problems/psd-form-quadratic-derivative/im-results/two-weight-five-circuit-agent64.md), six exact symbolic row identities kernel checked by Lean 4.36.0-rc2. Stronger arbitrary five-circuit remains open; numerical LP diagnostics suggest infeasibility but are not proof. Prior A8 rank-six/transitive/curve exclusions and A44 grid not repeated. Seek general weighted circuit certificate and implications for exceptional rank-seven locus. No original count.
