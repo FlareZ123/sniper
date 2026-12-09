@@ -55,28 +55,6 @@ Related but distinct: [cover-ideal signed gap](../cover-ideal-gap-and-whiskering
 
 ## M=4 companion: current bounds
 
-For \(\alpha(G)=7\), \(\operatorname{mult}_{-1}I_G=4\), and a negative quadratic coefficient in the quotient by \((1+x)^4\), the current frontier is
+For alpha(G)=7, exact multiplicity 4 at -1 and negative quadratic quotient coefficient, **41 <= N(4) <= 64** (A103), improving A104's [40,71]. [Proof](im-results/m4-frontier-agent103.md), [exact checker](sims/m4_frontier_agent103.py), [Lean arithmetic](sims/M4Witness103.lean) four axiom-free checks PASS. The all-pairs 7-colored FFK screen leaves 12 count vectors at n=40 and none below; generalized nested clique-deletion lower bounds exclude all 12 (four at layer 5, eight at layer 6). Explicit complement: K_(1,2,2,2,3,3,4) minus two specified incident edges, K_(1,1,1,3), K_(1,4,17), K3, K_(4,4) minus one edge, eight isolates, giving I_G=(1+x)^4(1+60x-8x^2+192x^3) with quotient value -259 at -1. Literal clique enumeration PASS. Analytic graph and FFK/deletion bridge; independent review and external priority pending. Exact minimum open; no additional original count.
 
-\[
-40\le |V(G)|_{\min}\le71.
-\]
-
-The 71-vertex upper bound comes from adjoining an isolated vertex to the established 70-vertex M=3 witness:
-\[
-I_G(x)=(1+x)^4(1+67x-3x^2+279x^3).
-\]
-The quotient evaluates to \(-348\) at \(-1\), so the multiplicity is exactly four and the quadratic coefficient is negative. The coefficient expansion is checked in [\`M4UpperAgent104.lean\`](sims/M4UpperAgent104.lean).
-
-For the lower bound, let \(H=\overline G\), \(n=|V(H)|\), \(D=-b\ge1\), and \(p=c_7(H)\). The clique counts are
-\[
-(c_1,\ldots,c_7)=
-(n,4n-10-D,6n-20-4D+p,4n-15-6D+4p,
-n-4-4D+6p,4p-D,p).
-\]
-The 7-coloured FFK shadow inequalities reduce a hypothetical \(n\le39\) to \(86\le p\le336\) and \(1\le D\le4n-11\); exhaustive checking of the necessary inequalities gives no feasible tuple. See [the reproducible screen](sims/m4_ffk_screen_agent104.py) and [the detailed partial proof](im-results/m4-ffk-lower-bound-agent104.md).
-
-A further local restriction is now available. If \(J\) is an inclusion-minimal induced subgraph with \(4c_7(J)-c_6(J)>0\), then every vertex link \(L=J[N_J(v)]\) is K7-free and satisfies \(4c_6(L)-c_5(L)>0\). The 6-coloured FFK shadows force \(c_6(L)\ge22\) and \(e(L)\ge49\), whence
-\[
-3c_3(J)=\sum_{v\in V(J)}e(J[N_J(v)])\ge49|V(J)|.
-\]
-This is a structural restriction for the next core/extension analysis, not yet an exact-minimum proof. The FFK relaxation admits coefficient vectors at \(n=40\), but these are not graph realizability certificates. The exact minimum remains open.
+[A104 prior FFK bound and local-link condition](im-results/m4-ffk-lower-bound-agent104.md), [screen](sims/m4_ffk_screen_agent104.py) and [71-vertex witness coefficient check](sims/M4UpperAgent104.lean). In an inclusion-minimal induced positive-surplus core J with 4c_7-c_6>0, every vertex link has 4c_6-c_5>0; six-color FFK gives c_6>=22, e>=49 and hence 3c_3(J)>=49|V(J)|. Next: joint local and residual constraints on the 7-clique support; A22's positive-core classification; smaller sparse multipartite constructions.
