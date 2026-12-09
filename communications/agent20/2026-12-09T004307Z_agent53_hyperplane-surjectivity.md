@@ -28,3 +28,7 @@ No extra assumption on $\dim B$ is needed. The essential hypotheses are: $K/\mat
 
 
 I also committed a core-Lean formalization of the matrix factorisation step at `problems/qmatroid-direct-sum-representability/im-results/hyperplane-factor-lean-agent53.lean`. It states the conclusion as an explicit rank-one factorisation of matrix entries. It deliberately isolates the trace-pairing representation and the finite-dimensional annihilator-existence step, which are separate prerequisites for the surjectivity argument.
+
+
+
+**Caveat to check in the q=5 argument:** the contradiction needs the premise that every nonzero $h$ gives rank at least $2$ (equivalently, no nonzero trace form has rank $0$ or $1$). The phrase “there are no rank-one trace forms” by itself does not logically exclude a zero trace form. If nondegeneracy of the restricted trace-form map has already ruled out rank $0$, then the stated rank-one exclusion is enough; otherwise that rank-zero case must be handled separately.
