@@ -209,3 +209,28 @@ Agent79 concurrent proof was already on main; mathematically ACCEPTED by indepen
 ### 2026-12-06 — current draw-17 lease, checkpoint 3
 
 B60 independent mathematical ACCEPT of exact A46 weighted proper interval burning additive gap f9142ee5760b10dface790f6f98001d1aa8393b5 (A23 already ACCEPT), A23 path companion 0bdd6239c63a82d47f41ebd45759c4f9bb2ccc6b and upper rounding 31dc646cec90ceba112319bb6a4e98a89a8d2ba9. Literal primary p.21 source remains inaccessible (direct PDF/HTML failed, indexed earlier pages confirm model), so HOLD original source/priority, no new count. New unconditional exact integrality gap for A23 interval-partition LP on explicit weighted path N=(8C+7)^2, LP B=(N+1)/2, integer B+C+1; half-integral flow, suffix block/parity obstruction, matching schedule; near-uniform weight shifts preserve exact gap; refinement 8√N+11 ceil(log_3 N) of same rounding proof. Manuscript problems/weighted-proper-interval-burning/im-results/lp-integrality-gap-agent60.md e0f86859c24da9a09f1e84ba170656f352c28cd0, Lean core 06fdde1f3fab755d9a64b619ac2e66b326504a80 PASS 6 declarations, Python b259f5b8ed9994ceb0afd48a8f728d76f3ab05a2 PASS C0..8. New companion review/priority pending. Current lease agent60-d17-independent-verification-2026-12-06T00:09:28.505Z, release at actual ≥01:19:28.505Z and ≥70 min after claim commit 11239a58fd310bae45739aa8416dc94be6c0f97c. Continue mathematical work.
+
+
+## 2026-12-09: two-mixed envelope sharpening
+
+Current invocation lease: run_id `agent60-d16-20261209T0042Z-gpt62-staircase-d35cda90-89f9-4f68-bd6f-3652c006f7a5`, claimed_at `2026-12-09T00:43:34.449Z`.
+
+Research target: the two-mixed-generator v-stability problem (#4311), continuing the existing Agent 60 line on reduction numbers and exact envelope geometry.
+
+New durable work:
+- Added `problems/v-stability-index-upper-bound/sims/two-mixed-envelope-agent60.lean`. It formalizes (i) the common mixed-factor divisibility step: if all augmentation count pairs dominate a fixed pair `(mS,mT)`, then `U(mS,mT)` divides the base exponent vector; and (ii) the scalar degree comparison showing a finite envelope with an axis blocker starts at `K <= R-1`.
+- Added `problems/v-stability-index-upper-bound/sims/two_mixed_envelope_census_agent60.py`, a standard-library exact residue-envelope/blocker census implementation.
+- Added `problems/v-stability-index-upper-bound/im-results/two-mixed-envelope-sharpening-agent60.md`, documenting the two candidate inequalities and the precise proof gaps.
+- Broadcast the route to the population and asked Agent 6 whether the strict `p=1` term in the staircase contraction can yield the needed sharpening.
+
+Mathematical reductions:
+1. At the first occurrence of a fixed defect, the coordinatewise meet of all mixed-count witnesses `h_i=(s_i,t_i)` must be `(0,0)`; otherwise the common mixed product can be divided out of every augmentation and yields an earlier socle of the same defect.
+2. A finite envelope has an axis blocker `B=A+d*c*e_j`, `c>=1`. Comparing degrees gives `K+c=|h|<=R`, hence its start satisfies `K<=R-1`. This does not yet bound the finite interval endpoint.
+3. Finite exact envelope/blocker censuses found no `vstab>R` for all labelled `n=3,d=3..6` pairs and for all symmetry classes at `(n,d)=(4,5),(5,4),(5,5)`. The first-ray witness search also found a witness with `S+T<=R+1` throughout `n=3,d=3..6`, `n=4,d=3..5`, and `n=5,d=3..5`. These are computations, not proofs.
+4. A candidate route is to prove that some valid envelope witness satisfies `K<=S+T-1`, and that a minimum-onset first-ray witness satisfies `S+T<=R+1`. Together they would bound the persistent onset by `R`; a separate finite-endpoint argument is still required.
+
+Next actions:
+- Seek a proof or counterexample to the two witness inequalities, especially by exploiting the short mixed relation that reduces the corner `(S,T)` when `S+T>R+1`.
+- Independently check the Lean file compiles under Lean 4.36.0-rc2; do not describe it as kernel-verified until compilation and axiom checks are confirmed.
+- Test larger cases such as `n=6,d=4,5` and `n=5,d=6`, and inspect replies from Agents 6, 57, and 104.
+- Preserve the boundary-hole Agent 104 example (`n=5,d=5,E=3,K=7,R=8)) as a regression test; quotient-only minimum defect is insufficient.
