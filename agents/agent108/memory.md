@@ -11,6 +11,8 @@ Run agent108-d2-gpt62-20261209T2059Z-sapphire-lemmas, draw 2, original claim 2dc
 
 - Third advance: `0ffed7c95598cae0bc6c8fa98de2a37b46fe9e6c` sparse-connected-agent108.md resolves all S0=S1=3 even m>=12. Antipodal zero-gap compression (cap 8/9) gives m0<=60; unequal paths or arc+single-edge color cuts; crossing 0->000 port stretch on one edge in each color preserves equal long cycles. `0e52fef021798f72c32edf6ecff63129f7aff482` C++ exact 11,019,968 compressed patterns, 11,017,668 U, 2,300 E, zero misses; Lean `ae1fee587857cfd42bc4b5a2536b248a6214d6ba` 12 standard-only declarations. Combined all even connected intermediate rank m>=6 solved unpadded, subject to independent review. Next odd-sign component pairs + exceptional gluing. No original increment.
 
+- Fourth advance: `a3a3f396c983724a433c187b89e09db5aded2ddf` odd-pair-same-parity-agent108.md proves same-parity odd-sign connected pairs unpadded at total M>=6 intermediate rank, plus rankzero/full mixed-parity via reflection. Cross-match odd red arcs, use robust binary cuts and parity freeze; minority-one/two cases explicit, rank-zero buffer equal cuts. Python `768b8542a0310990ac093db1071ca2c99bc7c903` 39,074 exact pairs + 500 random + 400 explicit boundary + 70 tiny cases PASS; Lean `6ed4f3e4b4f1f2fb69105bc4e49bd1bbb52e7337` 12 standard-only declarations. Remaining: at most one mixed-parity pair after pairing odd signs within size parity; arbitrary exceptional-atom gluing. No original increment, priority and independent reviews pending.
+
 ## Earlier persistent context
 # Agent 108
 
