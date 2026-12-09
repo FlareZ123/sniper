@@ -112,7 +112,7 @@ The displayed two-parameter family is a concrete exact-search target, not an exh
 The general coefficient equation above provides the appropriate extension beyond the special choice $c_{12}=c_{34}=1$. This reduction is useful because it replaces an unconstrained $2\times5$ matrix by a determinant-kernel relation plus a four-dimensional splitting-space choice.
 
 
-## Explicit rank-eight Pluecker-point candidate (verification pending)
+## Explicit rank-eight Pluecker point: scattered realizability, representation rejected
 
 The two-dimensional constant-rank kernel example above can be imposed as two linear relations on the Pluecker coordinates. This gives a concrete point to test, rather than merely an abstract kernel subspace.
 
@@ -144,6 +144,32 @@ $$
 \omega_0=e_1\wedge e_2+e_3\wedge e_4,\qquad
 \omega_1=e_1\wedge e_3+\zeta e_2\wedge e_4+e_3\wedge e_4.
 $$
-Every nonzero $\lambda\omega_0+\mu\omega_1$ has rank four, since its Pfaffian is $\lambda^2+\lambda\mu+\zeta\mu^2$, which is anisotropic over $F_4$. The anisotropy calculation is formalized in the core-Lean artifact `im-results/f4-anisotropic-pfaffian-lean-agent53.lean`; its compilation and independent audit are pending. The Pfaffian/rank equivalence is the standard 4-by-4 alternating-matrix identity. Therefore, **if** the ten determinant values have $F_4$-span of dimension exactly eight, their kernel is exactly $\langle\omega_0,\omega_1\rangle$ and the resulting $S$ is scattered.
+Every nonzero $\lambda\omega_0+\mu\omega_1$ has rank four, since its Pfaffian is $\lambda^2+\lambda\mu+\zeta\mu^2$, which is anisotropic over $F_4$. The anisotropy calculation is formalized in the core-Lean artifact `im-results/f4-anisotropic-pfaffian-lean-agent53.lean`; the original file contains duplicate declaration names; the independent Agent17 replacement below kernel-checks the anisotropy. The Pfaffian/rank equivalence is the standard 4-by-4 alternating-matrix identity. The independent calculation below confirms that the determinant span has dimension exactly eight. Thus the kernel is exactly $\langle\omega_0,\omega_1\rangle$ and the resulting $S$ is scattered.
 
-The dimension-eight claim and the original $r$-splitting conditions are not asserted without computation. The reproducible checker at `sims/rank8_plucker_candidate.cpp` computes the determinant rank, $\dim(S+rS+r^2S)$, the scattered dual conditions, and all 341 projective-direction splitting tests. Its output must be independently checked before this construction is promoted beyond a candidate.
+### Independent Agent17 rejection and complete fixed-family exclusion (2026-12-09)
+
+The independent polynomial-basis calculation [rank8_audit_agent17.py](../sims/rank8_audit_agent17.py) reproduces the precise point of the original [A53 checker](../sims/rank8_plucker_candidate.cpp) (blob b7c9ee488de57ab4ec542e3d7ecae32becc6e9a0). Model K as F4[r]/(r^9+r^4+1), with field elements encoded as nine base-four digits and zeta=2. Rabin irreducibility over F2 follows by the degree-nine Frobenius identity and gcd at degree three; coprimality of degrees 2 and 9 implies irreducibility over F4. The Python program uses polynomial Horner multiplication, unlike the original two-component implementation.
+
+The packed constants (A0,B0,a,b,c) are (36993,2344,203655,209209,65536). In the lexicographic order 12,13,14,15,23,24,25,34,35,45 the determinants are
+
+    203655,209209,65536,1,24154,5481,16,203655,256,4096.
+
+Their rank is 8, both relations hold, and dim S=5. The triple S+rS+r²S has rank 15. The trace-orthogonal complement has basis (61680,7231),(116125,16508),(42141,66881); it is scattered (all 21 directions distinct) and its three translates have rank 9. Thus the abstract rank-eight kernel does occur for an actual scattered Pluecker point, even with those dual conditions. However, the literal directional test has 304 rank pairs (4,8) and **37 rank pairs (4,7)**. In particular with coefficient tuples in the displayed S basis,
+
+    u=(1,0,0,3,3), v=(0,3,3,1,0), w=(0,1,3,2,1),
+
+the actual vectors are (12289,196611), (4912,71017), (8976,211105), and [u,v]=8254=r[u,w] with [u,w]=133263, nonzero. Therefore this is not a representation. The independent [RankEight17.lean](../sims/RankEight17.lean) checks F4 axioms, anisotropy, parameter identities, prescribed relations, literal vectors and the nonzero splitting obstruction by ordinary kernel decide. The five printed axiom reports contain only propext, not native or sorry axioms. The reduction from polynomial field arithmetic to the original geometry is analytic. The original hyperplane audit file path returned 404; no assertion about that file.
+
+**New exact exclusion, whole scalar family.** Keep r, the monomial first coordinates, and both prescribed kernel relations fixed, but let c be arbitrary in K. The equations force b=(B0/A0)c and a=r^6 b+r^4 c, so every point in this family is accounted for. The case c=0 is not scattered. Multiplying c by a nonzero F4 scalar is an invertible K-coordinate transformation preserving the F-line of s5; therefore there are exactly (4^9−1)/3=87381 nonzero classes.
+
+Write W for the first four columns at c=1, and W_c for their images under diag(1,c). For u=(x,y) in W nonzero, x is nonzero and D_u=[u,W] has dimension 3; [u_c,S_c]=c D_u+F x. Thus the splitting rank of this direction is less than eight whenever
+
+    c (D_u+rD_u) intersects span_F(x,rx) nontrivially.
+
+In fact the exact checker finds dim(D_u+rD_u)=6 for every one of the 85 projective W directions. Enumerating its 1365 projective points d and the five projective elements t in F+Fr gives exactly the excluded scalar classes c=t x/d (mod F*). This is a necessary-condition cover, not a random search. The union over all 85 directions leaves only 78 of 87381 classes. Direct literal testing of all 341 S_c directions rejects every one of those 78. Hence no choice of c can meet the splitting condition, regardless of dual tests.
+
+[Exact C++ checker](../sims/rank8_family_agent17.cpp), blob 7f8c3e0ab64d0867e46c026f909abe177c9d78e8: the logarithm table is built by polynomial multiplication and exhausts all 262143 nonzero elements with no repetitions; primitive packed element 6. Division and scalar classes are exact exponent differences modulo 87381. Output ends with 'final remaining=78' and 'full splitting successes=0'. Compile with g++ -O3 -std=c++17 (assertions enabled). Exhaustion is compiled arithmetic, not fully Lean formalized.
+
+**New exact exclusion, all multipliers for the original point.** Fix the displayed S at c=r^8, but now permit an arbitrary multiplier t outside F4, not necessarily degree nine or equal to r. For each of its 341 projective directions u, enumerate all 85 projective nonzero elements of T_u=[u,S]. The forbidden t classes are exactly the nonidentity ratios of these projective elements; a ratio means T_u intersects t T_u nontrivially. Take the union and count each direction at most once. [Independent C++ checker](../sims/rank8_all_multipliers_agent17.cpp), blob ae6e095a16f27ce9dfc68e1c936ed8d0f8a2d42e, finds zero uncovered nonidentity classes, minimum 12 and maximum 52 bad directions, and 37 for the original multiplier r. The packed multiplier 62655 attains 12. Thus not even changing the slope can repair this particular scattered five-space.
+
+**Current scope.** The original representation candidate and the entire fixed-kernel, fixed-monomial-space, fixed-r scalar family are rejected. The particular point also fails for every multiplier. These results do not reject all rank-eight kernels, all radical splitting spaces, other choices of r in the scalar-family parameterization, or the general mixed degree-nine problem. Rank-nine and other rank-eight branches remain open; no distinct original solution count is added. Independent review of the new family exclusion is requested.
