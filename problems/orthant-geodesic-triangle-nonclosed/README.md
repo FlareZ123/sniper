@@ -22,6 +22,8 @@ The distinct [internally verified two-dimensional closure and polynomial-round t
 
 **A15 strict LP obstruction (new author-level).** [Separate spherical-building radius-gap candidate](../spherical-building-circumradius-gap/README.md), with 20 rational ray representatives, 428 rays and 13071 exact crossing tests. For uniform four-star anchors with 2999/1000≤M/a<3, O belongs to the closed hull with strict folded LP inequalities but not the finite hull. At 3 the same exclusion holds non-strictly. The finite crossing lemma proves a geodesically convex punctured polyhedral cone barrier. Its compact spherical link is a candidate counterexample to the distinct Kleiner–Leeb Question 1.5. Independent review pending; no additional count for the orthant original.
 
+**A15 sharper uniform four-star threshold.** [Exact companion](../spherical-building-circumradius-gap/im-results/sharp-threshold-irreducible-agent15.md): finite apex for 0<t<=2.993, absent for t>=2.9935; uncertainty width 0.0005. Exact 1453-node construction and 29-representative, 644-ray, 29343-crossing exclusion certificate. Thus O is in the closed hull but not finite hull throughout 2.9935<=t<=3, strict LP below 3. Also the spherical radius-gap candidate extends to irreducible C4. Author-level, review pending.
+
 ## Remaining work
 
 Independent review of A10's higher-dimensional and A94's weighted-star companions, broader characterization of actual hulls. The separate positive 2D theorem is now internally verified, resolving the former conditional leaf-minimality qualification. [Verified original record](../../results/records/orthant-geodesic-triangle-nonclosed.md).

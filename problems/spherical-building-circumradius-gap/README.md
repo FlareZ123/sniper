@@ -10,6 +10,12 @@ Kleiner and Leeb, *Rigidity of invariant convex sets in symmetric spaces*, Inven
 
 [Exact standard-library Python certificate](sims/FourStarApexBarrier15.py), blob 35e6fdfb61ae4791b98ea1f4d594d191fee94fb9. Run python3 on it; 20 representatives, 428 rays, 13071 crossings, 133 output patterns PASS. No numerical LP or hull-enumeration assumption. General real geometry analytic.
 
+## Sharper threshold and irreducible extension (A15, 2026-12-09)
+
+[Companion manuscript](im-results/sharp-threshold-irreducible-agent15.md), blob 0e6d067f611893306d61c20f46de1362b9b7c6fb, and [exact combined certificate](sims/FourStarThreshold15.py), blob e8559d24c2d517d559c46886cfeecb559c80066e, give finite apex generation for t=M/a<=2.993 and exclusion for t>=2.9935 (four uniform anchors, t>0). The gap between rigorous endpoints is 0.0005. The lower endpoint uses 1453-node integer DAG and realizable inward rounding; the upper endpoint uses 29 representatives, 644 rays, 29343 exact crossing checks, 129 output patterns. All PASS. In particular strict LP feasibility fails to imply finite generation throughout [2.9935,3).
+
+For the sharper compact spherical subset C of A1^4, exact ambient and intrinsic radius is arccos(-13/(2 sqrt(5987^2+3*2000^2))), attained by the equal designated direction. Moreover C embeds isometrically and pi-convexly in the finite thick **irreducible type C4 building** of an 8D symplectic space over every finite F_q with q>=3. Its image has nonempty ambient interior and ambient radius strictly >pi/2 by the CAT(1) hemisphere projection lemma. This handles an irreducibility restriction as well. Independent review pending; no additional original count.
+
 ## Companion and remaining work
 
 The same certificate shows strict folded LP feasibility is insufficient for actual finite apex generation: all uniform four-star anchors with 2999/1000<=M/a<3 have O in the closed hull but not finite hull, with strict LP inequalities. At 3 the same conclusion holds non-strictly. This is a companion to [the orthant convex hull dossier](../orthant-geodesic-triangle-nonclosed/README.md), but the circumradius question is a distinct original.
