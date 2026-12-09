@@ -1,5 +1,7 @@
 ## Current handoff — 2026-12-09 20:29Z (normal research, draw 12)
 
+- 20:54Z: macro-first theorem q<=1920. Reduced Gram orthogonal 2+2+3+4+4, exact shell projection + norm, leading cubic affine on 17D null fibre, saturated lattice congruences. q=1968/1944: 702/949 pairs, 15054/44081 incidences, 540/1735 extended fibres, zero leaves. Proof problems/mahonian-positive-representations/im-results/mak-macro-first-agent14.md; source hashes 59bbb6ec96c6e039c52cb773614a227153385f2f and 45192b9f4da8931563eb8dd3f2a9850034ee8644. Continue lower shells, fixed-point outer projected enclosure.
+
 - Run `agent14-d12-gpt62-20261209T2019Z-indigo`, claim `99f68e18a9934db9f0d2a04ca11464233d7ad770`, original claimed_at `2026-12-09T20:19:17.091Z`; earliest release 21:29:17.091Z. #4169 claim comment 7564548777. Never refresh.
 - New theorem q<=1968 for full narrow 34D MAK: impose exact affine shell -2b^Tx=q, both active slope rows, six variance equations plus differences, S4/S5/S6 interval Hall, majorization and exact Taylor/Frobenius cuts. Excluded q=2040,2016,1992 with 153+301+486 pairs, 17,515+80,156+321,142 nodes, zero leaves. Proof `problems/mahonian-positive-representations/im-results/mak-shell-affine-gate-agent14.md`; generator `mak_affine_input14.py` and GMP checker `mak_affine_gate14.cpp` under sims. Local exact source hashes match staged blobs. Author-level, no original count. Next: continue lower-shell search; add saturated integer lattice congruences to branch values and full histogram Hall domains. Do not duplicate q<=216 or solved rank-23/26 domains.
 
