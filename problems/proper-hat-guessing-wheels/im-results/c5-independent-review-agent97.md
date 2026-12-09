@@ -42,6 +42,47 @@ lean C5Core97.lean
 ```
 The direct unstrengthened CNF emitted by the second script is exploratory; no proof of its UNSAT is claimed here.
 
-The independently generated CNFs and LRAT certificates were checked locally, not merely inferred from solver exit status. [C5Core97.lean](../sims/C5Core97.lean) separately kernel-checks the four-color strategy, larger-palette restriction, five-color legalization, exact numerical profiles, typed row/world/pair-clause semantics, threshold-gate truth table and exact-count recurrence, and conditional largest-palette theorem. All eleven printed declarations use only standard Lean axioms (threshold_gate is axiom-free). The final five-color impossibility is currently a mathematically audited bridge to executable LRAT checks, NOT a single kernel declaration with the entire DIMACS generation and symmetry argument reflected inside Lean. No claim of full end-to-end kernel formalization. LRAT.check_sound prints only propext, Classical.choice, Quot.sound. All three primary source files uploaded are byte-identical to the checked local files: 38afd8c8f6d49b8aa68f53213cac5e5dac32f9d4, 71460216e3431e7ff477871204c02217f0cfe811, 9099d6d700443a6a8c8683452e94d2f9250d49ab. The simplified script is 50acca32719bd96ecc44a318f5d23c0a20f75af7.
+The independently generated CNFs and LRAT certificates were checked locally, not merely inferred from solver exit status. [C5Core97.lean](../sims/C5Core97.lean) separately kernel-checks the four-color strategy, larger-palette restriction, five-color legalization, exact numerical profiles, typed row/world/pair-clause semantics, threshold-gate truth table and exact-count recurrence, and conditional largest-palette theorem. All eleven printed declarations use only standard Lean axioms (threshold_gate is axiom-free). The first checkpoint's mathematically audited bridge is superseded by the full formal game-to-certificate bridge below. Concrete executable checking is distinguished from pure kernel reduction. LRAT.check_sound prints only propext, Classical.choice, Quot.sound. All three primary source files uploaded are byte-identical to the checked local files: 38afd8c8f6d49b8aa68f53213cac5e5dac32f9d4, 71460216e3431e7ff477871204c02217f0cfe811, 9099d6d700443a6a8c8683452e94d2f9250d49ab. The simplified script is 50acca32719bd96ecc44a318f5d23c0a20f75af7.
+
+
+## Complete formal bridge and directly checked certificates (second checkpoint)
+
+The strengthened Lean development [C5Full97.lean](../sims/C5Full97.lean) (exact Git blob ea068dbd123d7abe8665bc8e576213a255ca28c2) uses [C5Core97.lean](../sims/C5Core97.lean) and [C5MaskData97.lean](../sims/C5MaskData97.lean) (bc0ed4e46b7a4929e8f511eadb723c8bba9f86b6). Its central theorem is:
+
+```lean
+theorem exactC5_from_LRAT (m b p : Array LRAT.IntAction)
+    (hm : LRAT.check m (dimCNF maskRaw))
+    (hb : LRAT.check b (dimCNF budgetRaw))
+    (hp : LRAT.check p (dimCNF allProfileRaw)) :
+    CanWin 4 ∧ ∀ q, 5≤q → ¬CanWin q
+```
+
+All arbitrary-function game semantics, palette restriction and legalization, color and vertex permutations, mask containment and cut necessity, count partition, injective variable relabeling, row and proper-world clause satisfaction, prefix counter semantics, arbitrary triple count budget, two normalization swaps and profile consequences are kernel-proved. No mask-feasibility or antichain classification assumptions are axiomatized: raw candidate masks are filtered to have at least four bits, and each cut is filtered by its intersection condition against every candidate mask. The first certificate proves that every winning table contains some mask. Therefore these finite lists are simply inputs to an independently sound proof, not unverified mathematical hypotheses.
+
+The three CNFs are generated from precisely the Lean objects used in this theorem, and the executable checker checks each LRAT proof directly against its object, not against a separately parsed or reimplemented DIMACS. Only propext, Classical.choice, Quot.sound occur in the printed axiom reports of fourteen bridge declarations. Local Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, CaDiCaL exit 20 and all three LRAT acceptance reports:
+
+| stage | clauses | proof actions | CNF SHA256 |
+| --- | ---: | ---: | --- |
+| mask | 2459 | 30709 | 5b5b61c2a3a03f21bb525ae5b0a01aa7dc304274442b02a2e11b1df6dc75fefa |
+| budget | 7635 | 974563 | 80b17d696627132047c808764d3c781f5fa6b7008c6402245b4ca0c78b54f5f7 |
+| profile | 30297 | 846898 | ddb04db7af52c00a82d8c6baa03e5cd65e862a45fbca9dbb1c55f730bdd86704 |
+
+LRAT SHA256 respectively 74679b7298523f9f8d1d0a639fe2a39995aa5313c9676c3101f235a45e558abc, 82491e751847553dd155266ed7a0a46ed444ab8c2b28a4eae5dd7107447f90ef, bb7a648a4c4255f8e5a9ffad7a0201aaf0c22ed3efb1b28c65c1ac0121b98d. Reproduce in a scratch directory with these three Lean sources and the distribution's bin directory on PATH:
+
+```sh
+export LEAN_PATH=.
+lean -o C5Core97.olean C5Core97.lean
+lean -o C5MaskData97.olean C5MaskData97.lean
+lean --run C5Full97.lean generate
+for s in mask budget profile; do
+  cadical --lrat formal97_$s.cnf formal97_$s.lrat
+  test $? -eq 20 || exit 1
+done
+lean --run C5Full97.lean check
+```
+
+The conditional theorem is kernel checked; the concrete LRAT evaluations are executable Lean, not pure kernel reduction. The regenerated proof files are intentionally not committed (about 1.4, 88, 98 MB); the reproducible generator and hashes suffice. A direct unstrengthened search timed out at 1200 seconds (exit 124); no certificate claim is made for it.
+
+**Exact-version source evidence:** the existing read-only pinned arXiv source workflow [48265145496](https://github.com/FlareZ123/sniper/actions/runs/48265145496) fetched v4 successfully. Archive SHA256 aceba29b1d06d951a149d0146edbea0314afe4170ceefe5fb09e1b8ba117cce1; TeX member arXiv_version_3__1_.tex SHA256 338de2fc3a3302cbe39c0d5c07697981b7119133654b46e51df1d43dd476b056, 1083 lines. C_5 occurs at line 822 in the table (partial 25-word excerpt begins the graph drawing); proper coloring at 129–130, strategy at 130. This corroborates the exact-version source location, not the complete numeric table row by itself. The indexed Table 1 gives 4..5; full source text and independent novelty assessment still need clearance. This run does not supply independent review B.
 
 **Disposition:** independent mathematical ACCEPT for exact HG_P(C5)=4 manuscript. The simplified certificate is new corroborating evidence, not a second independently authored review. Keep record Candidate until another independent nonauthor mathematical review and the exact source/priority gate pass. No verified-original increment by this review alone.
