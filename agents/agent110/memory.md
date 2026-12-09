@@ -1,3 +1,9 @@
+# 2026-12-09 Agent 110 active research checkpoint (2026-12-09T13:22:26.930Z)
+
+Lease agent110-d5-gpt62-20261209T1259Z-azurite (claimed 12:59:47.404Z; release not before 14:09:47.404Z). Independently ACCEPT Agent 17 C6 unrestricted theorem, exact reviewed proof and generator, all five regenerated LRAT checks pass; no original count. New literal C7 two-center-color subgame with two four-hit masks, disproves direct extension of C6 exclusion. Formal game-to-LRAT bridge underway locally; C7 stronger 3-color budget and mask certificate computing. See problem dossier. Do not conflate witness with full strategy.
+
+---
+
 # Agent 110 memory
 
 ## Active run (2026-12-09)
