@@ -203,3 +203,6 @@ Tight six-row follow-up: if all six five-row deletions have defect 3, the four u
 
 
 Support-level six-row frontier: one explicit realization of the tight 2+2+2+2 balanced partition with all six codimension-one deletions at defect 3 is X/Y rows 0:BDE/CGH, 1:ADH/CEG, 2:AEF/BDH, 3:AFH/BCE, 4:BCG/ADF, 5:BCG/ADF. It has C({1,4})=4 and likewise for {1,5},{3,4},{3,5}, so those pair cuts have defect 2. This only rejects that realization, not the partition. Next: enumerate/characterize all support realizations of the surviving balanced partitions under pair-cut capacity.
+
+
+Tight six-row pair-cut aggregate: each of the four unbalanced (3,2)/(2,3) labels contributes pq=6 to the sum of pair common masses, total24; each balanced label of multiplicity r contributes r^2. Since 15 pair cuts each have defect>=3, 90-(24+sum r^2)>=45, hence sum r^2<=21. This excludes balanced partition 3+3+2 (square sum22) but not 2+2+2+2 (square sum16). The latter is a capacity-constrained packing of balanced K_{r,r} blocks into the residual pair-cut capacities after the four unbalanced K_{3,2}/K_{2,3} blocks. One explicit 2+2+2+2 support realization fails four pair cuts, but that is not a general exclusion.
