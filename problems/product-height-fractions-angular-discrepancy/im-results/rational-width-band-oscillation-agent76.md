@@ -30,14 +30,16 @@ has a pole at s=s0 of exactly the multiplicity of rho. Consequently, for every d
 E_{k,lambda}(X)\ne O(X^{sigma0-delta}).
 \]
 
-If rho is simple, the same Landau oscillation argument used for the dyadic bands gives constants c_{k,lambda,rho}>0 with
+If rho is simple, the Landau residue gives the explicit bound
 
 \[
-\limsup_{X\to\infty}\frac{E_{k,lambda}(X)}{X^{sigma0}}\ge c_{k,lambda,rho},\qquad
-\liminf_{X\to\infty}\frac{E_{k,lambda}(X)}{X^{sigma0}}\le-c_{k,lambda,rho}.
+\limsup_{X\to\infty}\frac{E_{k,lambda}(X)}{X^{sigma0}}
+\ge \left|\frac{F_k(s_0)-F_{lambda k}(s_0)}{2s_0\zeta'(rho)}\right|,\qquad
+\liminf_{X\to\infty}\frac{E_{k,lambda}(X)}{X^{sigma0}}
+\le-\left|\frac{F_k(s_0)-F_{lambda k}(s_0)}{2s_0\zeta'(rho)}\right|.
 \]
 
-In particular, fixing the certified simple critical-line zero used in the existing all-integer-band theorem, every rational lambda>1 has all sufficiently deep bands (1/(lambda k),1/k] with unconditional two-sided Omega(X^(1/4)) discrepancy.
+By (3), this lower-bound constant is \(\gg_{rho,lambda} k^{1-sigma0}\). In particular, fixing the certified simple critical-line zero used in the existing all-integer-band theorem, every rational lambda>1 has all sufficiently deep bands (1/(lambda k),1/k] with unconditional two-sided Omega(X^(1/4)); the normalized oscillation constant is \(\gg_{rho,lambda}k^{3/4}\).
 
 ## Proof
 
