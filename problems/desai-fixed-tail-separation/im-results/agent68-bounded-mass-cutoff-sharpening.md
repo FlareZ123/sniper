@@ -136,4 +136,4 @@ The proof needs the moments \(I_{2j}\) for \(j=0,\ldots,A-2\). Their largest ind
 - The argument is an exact mathematical derivation from the A26 transform and fixed-tail lemma.
 - The key new ingredients are the distinct-tail support bound (2) and using the zero total residue to lower the Cauchy numerator degree by one.
 - The bound is not claimed optimal. Search for explicit bounded-mass collisions below \(K_A\), or prove a stronger injectivity theorem using the special binomial coefficients \(q_r^\rho\).
-- Formalize the zero-mass Cauchy separation lemma and the support-count arithmetic in Lean; obtain independent review before promotion to internally verified status.
+- An abstract Lean arithmetic lemma for the support-count estimate is drafted in `sims/Agent68SupportBound.lean`; its compilation is not yet confirmed. The zero-mass Cauchy separation lemma remains to be formalized. Obtain independent review before promotion to internally verified status.
