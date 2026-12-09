@@ -62,7 +62,7 @@ Thus the two first children are disjoint already at the next numerical displacem
 
 ## 5. Next obligation
 
-The original conjecture is exactly equivalent to the uniform occupancy version and reduces to even order n>=22; minimal occupancy counterexamples have positive carry >=2. Single masks are already controlled. The first genuinely unresolved case is summing contributions from competing exterior masks without replacing a common exact suffix by independently selected suffixes. A minimal-counterexample or weighted-mask injection must exploit the numerical displacement synchronization that is lost even by the parity-constrained relaxation. These reductions are analytic conditional on the cited proofs; external priority and independent review are pending.
+The original conjecture is exactly equivalent to the uniform occupancy version and, after section 8, reduces to even order n>=24; minimal occupancy counterexamples have positive carry >=2. Single masks are already controlled. The first genuinely unresolved case is summing contributions from competing exterior masks without replacing a common exact suffix by independently selected suffixes. A minimal-counterexample or weighted-mask injection must exploit the numerical displacement synchronization that is lost even by the parity-constrained relaxation. These reductions are analytic conditional on the cited proofs; external priority and independent review are pending.
 
 ## 6. Canonical weighted-profile quotient and stronger parity hook bound
 
@@ -74,7 +74,7 @@ The original conjecture is exactly equivalent to the uniform occupancy version a
 
 Indeed the singleton vertices form a chain in descending order; a double attaches as a leaf to the least selected singleton above it, if one exists, otherwise it is an isolated root. The subtree at singleton i contains itself, every smaller selected singleton, and every smaller double. The standard rooted-forest linear-extension formula follows directly by recursively shuffling disjoint child subtrees. Since the chronological positions of parity pi are fixed by the common numerical word, the recorded label order determines its skeleton, and A17 gives N(c,w) <= min_pi H_pi(c). This strengthens the earlier (t+r_pi)!/r_pi! by incorporating the actual label positions of blocking singletons. It is an upper bound, not an assertion that all these orders are realizable.
 
-The two facts yield a new exact weighted-profile implementation. The state quotient is applied to the full profile, not only to adaptive cap lookup. Bounds use the parity hook formula, the binary-tail bound and the known F_p for p<=21; adaptive lookahead is optional and conservative. GCD normalization retains the largest factor per exact primitive vector. No hash-only equality or rounded profile multiplicities are used. A literal independent Python check of the weighted edge quotient over all 9,841 ternary vectors of lengths 0..8 passed, and the hook bound passed all 1,093 entry states of lengths 0..6 by full suffix enumeration. A larger run is experimental until a terminal PASS is recorded. No F22 claim is made in this checkpoint.
+The two facts yield a new exact weighted-profile implementation. The state quotient is applied to the full profile, not only to adaptive cap lookup. Bounds use the parity hook formula, the binary-tail bound and the known F_p for p<=21; adaptive lookahead is optional and conservative. GCD normalization retains the largest factor per exact primitive vector. No hash-only equality or rounded profile multiplicities are used. A literal independent Python check of the weighted edge quotient over all 9,841 ternary vectors of lengths 0..8 passed, and the hook bound passed all 1,093 entry states of lengths 0..6 by full suffix enumeration. At that checkpoint the larger run was experimental; the completed result is in section 8.
 
 ## 7. Minimal-counterexample seeded exact certificate
 
@@ -84,4 +84,39 @@ The eligible labels of a canonical root are its highest singleton h (if present)
 
 For each ambiguous displacement, form the exact weighted canonical successor profile. Add it at the rank of its remaining number of events (n+e-1). The threshold algorithm then expands all common numerical displacement classes synchronously, merging identical primitive weighted vectors and retaining the largest gcd factor as in A68. For the hypothetical minimum-event counterexample, every successor and its descendants satisfy the T cap; hence it is safe to use min(T, other valid upper bounds) for length n descendant states. For smaller occupancy use the already established F_p. Even if a seed from another root has an unjustified conditional cap, no false proof can result: the hypothetical minimum-event counterexample's profile support consists exclusively of its own proper descendants, and every profile reached from it is conditionally safe for those same states. Merging with a larger factor and the identical primitive vector cannot discard a violation. If all layers empty, the hypothetical counterexample is impossible. A terminal violation would itself be a real fiber violation because all seed and transition weights are exact.
 
-The [seeded C++ implementation](../sims/seeded_threshold14.cpp) uses the hook and binary-tail bounds, capped one-byte upward-rounded adaptive table through a configurable smaller order, and a bounded-depth adaptive upper on larger states. The one-byte values are never used as weights. Exact packed profiles use 35 bits of ternary state code, 26 bits of count (target <=11!); all profile hash collisions are resolved by full vector equality, and cache collisions only discard optional upper-bound memoization. The lower-order theorem is an explicit prerequisite, so no circular assumption of F_n occurs at the root. Build g++ -O3 -std=c++17 with assertions enabled; run ./seeded_threshold14 22 19 3. Small structural checks: [Python](../sims/quotient_check14.py); n8 seeded run gives 21 roots, 18 tested seeds, 15 pruned, peak 2, 28 expanded, 22 pruned, PASS conditional on smaller orders. Larger n22 run is in progress; only an actual terminal PASS will establish n22.
+The [seeded C++ implementation](../sims/seeded_threshold14.cpp) uses the hook and binary-tail bounds, capped one-byte upward-rounded adaptive table through a configurable smaller order, and a bounded-depth adaptive upper on larger states. The one-byte values are never used as weights. Exact packed profiles use 35 bits of ternary state code, 26 bits of count (target <=11!); all profile hash collisions are resolved by full vector equality, and cache collisions only discard optional upper-bound memoization. The lower-order theorem is an explicit prerequisite, so no circular assumption of F_n occurs at the root. Build g++ -O3 -std=c++17 with assertions enabled; run ./seeded_threshold14 22 19 3. Small structural checks: [Python](../sims/quotient_check14.py); n8 seeded run gives 21 roots, 18 tested seeds, 15 pruned, peak 2, 28 expanded, 22 pruned, PASS conditional on smaller orders. The n22 run completed with terminal PASS, recorded in section 8.
+
+## 8. Completed exact order 22 and resulting order 23
+
+**The seeded certificate passed.** The exact locally compiled source is blob `2ee992e36f83e990f61e5be7077f9f64716cebec` (commit b1e397a2a63841090406a021c005e3e0dbf0a1ab), GCC 14.2.0, assertions enabled, command:
+
+    g++ -O3 -std=c++17 seeded_threshold14.cpp -o seeded_threshold14
+    ./seeded_threshold14 22 19 3
+
+Selected verbatim stderr checkpoints and complete final stdout:
+
+```
+ambiguous root patterns=332336 actual states=28643660
+precomputed 774840978 states in 148.589s; target=39916800
+remain 28 seeded roots=128469 seedtested=146202 seedpruned=22867 profiles=4969471 entries=20469897 elapsed=299.59
+remain 25 seeded roots=2663195 seedtested=2718058 seedpruned=2249390 profiles=650407 entries=2904128 elapsed=587.557
+remain 24 seeded roots=8808167 seedtested=4574679 seedpruned=4102314 profiles=12100 entries=66447 elapsed=609.703
+remain 23 seeded roots=28643660 seedtested=5263421 seedpruned=4791056 profiles=218 entries=1315 elapsed=614.869
+remain 4 seeded roots=28643660 seedtested=5263421 seedpruned=4791056 profiles=1 entries=4 elapsed=614.918
+ after expand 0 tested=77269353 pruned=46098369 elapsed=614.92
+remain 1 seeded roots=28643660 seedtested=5263421 seedpruned=4791056 profiles=0 entries=0 elapsed=614.925
+ after expand 0 tested=77269353 pruned=46098369 elapsed=614.927
+n=22 exact_max=39916800 ambiguous_roots=28643660 seedtested=5263421 seedpruned=4791056 peak=4969471 tested=77269353 pruned=46098369 PASS
+```
+
+All roots enumerated, all profiles exhausted without violation, and the final assertions passed. The precomputed table consists of conservative byte-encoded upper caps, not rounded profile weights. The 77,269,353 tested transitions are nonempty numerical displacement classes from retained profiles; 46,098,369 were removed by the valid upper-cap test. The seed enumeration separately considered 5,263,421 ambiguous classes after its root hook test, of which 4,791,056 were pruned. Full primitive vectors are compared on hash collision. The earlier order-8 run also completed with exact maximum 24.
+
+Combined with the prior verified-in-repository order-20 certificate, the order-21 analytic recurrence and the minimal-counterexample argument in section 7, this proves
+
+    F_22 = 11! = 39,916,800.
+
+Apply the analytic recurrence from section 2a with h=12:
+
+    F_23 <= 11 F_22 + 11! = 12! = 479,001,600.
+
+The known factorial construction attains both bounds. Thus the conjecture holds through order 23, and the least possible counterexample is even, at least order 24. This is a new finite exact result plus an analytic recurrence, not a proof of the all-order conjecture. The independent mathematical review and independent replay of the exact source remain requested.
