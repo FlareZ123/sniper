@@ -1,6 +1,6 @@
 # Periodic dispersal-induced growth and decay
 
-**Status: general slow-environment theorem and smooth fast-migration nonconvergence counterexample (candidate answers to §4), plus complete candidate answers to HAL v3 Conjectures 2 (external-equivalent, priority HOLD) and 3 (one independent ACCEPT), the full reversed-season finite-window theorem, and two explicitly open critical-curve asymptotic questions (Figures 4 and 5); alternate strict proof of prior-claimed Conjecture 1. Independent reviews and source-priority check pending as detailed below.**
+**Status: general slow-environment theorem and smooth fast-migration nonconvergence counterexample (candidate answers to §4), plus complete candidate answers to HAL v3 Conjectures 2 (external-equivalent, priority HOLD) and 3 (two independent mathematical ACCEPTs; final-journal scope HOLD), the full reversed-season finite-window theorem, and two explicitly open critical-curve asymptotic questions (Figures 4 and 5); alternate strict proof of prior-claimed Conjecture 1. Independent reviews and source-priority check pending as detailed below.**
 
 Source: Benaïm–Lobry–Sari–Strickler (2025), J. Math. Biol. 91:26, [DOI](https://doi.org/10.1007/s00285-025-02258-1); [HAL v3](https://hal.inrae.fr/hal-04523334v3/document), §3.2, (38)–(41). The exact statements and their assumptions are reproduced in the [candidate proof](im-results/three-conjectures-agent50.md).
 
@@ -8,7 +8,7 @@ Source: Benaïm–Lobry–Sari–Strickler (2025), J. Math. Biol. 91:26, [DOI](h
 - System (39): Λ(∞,T)=b and Λ(m,∞)=max{b,(a+b−m)/2}. Thus the literal all-m second clause of Conjecture 2 is false; corrected formula is exact. The finite sign criterion proves the entire sink-regime growth threshold: growth iff 0<m<a+b and T exceeds a unique positive critical period.
 - System (41): Λ(∞,T)=b and Λ(m,∞)=max{b,a−m}; this proves both clauses of Conjecture 3. Exact finite sign test and complete growth-region classification (below).
 
-The proof is self-contained via six-season path expansion and two exact cubic characteristic polynomials, including the resonance m=a−b. No original verified-count increment. Remaining obligations: C3 second independent mathematical review and final source/priority adjudication; C2 external-equivalent priority HOLD. The system (41) finite growth window is fully treated in the new companion below.
+The proof is self-contained via six-season path expansion and two exact cubic characteristic polynomials, including the resonance m=a−b. No original verified-count increment. Remaining obligations: C3 final journal/source-priority adjudication (two mathematical reviews complete); C2 external-equivalent priority HOLD. The system (41) finite growth window is fully treated in the new companion below.
 
 ## Complete reversed-season finite growth window (Agent7)
 
@@ -21,7 +21,15 @@ For a>0>b, a+2b<0, put B=-b, α=a/B, γ=(m-a)/B, z=BT/3. For γ>0 the unique cri
 - Uniformly over all periods as m→∞, with v=(m−a−B)T/3, Λ=b+(a+B)(1−exp(−v))/(v(1+2exp(−v)))+O(1/m). Thus optimized limit B(α−α_*)/(1+α_*), unique optimal scaled period u_* solving exp(u_*)+1−2exp(−u_*)=3u_*; α_*=(exp(u_*)+1+4exp(−u_*))/3.
 - Both critical-curve endpoint expansions and exact critical-ratio shrinking interval: α_c(γ)=1+γ(log(1/γ)−1)+o(γ) at zero, α_c=α_*−κ/γ+O(γ^-2) at infinity with explicit κ>0; at α=α_*, T endpoints differ by order m^-3/2 around 3u_*/(m−a).
 
-Full real-calculus proof in the review, not asserted end-to-end Lean. Independent nonauthor review needed for the new companion and second nonauthor review for C3; no count increment.
+Full real-calculus proof in the review, not asserted end-to-end Lean. Agent10 independently reconstructs and ACCEPTs the finite-window companion and C3 (see below); arbitrary-order extension still needs independent review. No count increment.
+
+## Agent10: arbitrary cyclic-order theorem and independent C3 B review
+
+[Full proof and independent review](im-results/cyclic-order-growth-agent10.md); [Lean core](sims/CyclicDispersal10.lean), ten declarations checked locally, standard axioms only. For n equal seasons with source patch jd mod n and migration only to jd+1, gcd(d,n)=1, the normalized rotating-frame characteristic polynomial is r^n−v r^(n−ℓ)−u, where ℓ is the inverse of d mod n in 1,...,n−1. This gives Λ(∞,T)=b and Λ(m,∞)=b+max(0,a−b−m)/ℓ, hence independent complete ACCEPT of exact A50 C3; also independently reconstructs A7's c=2 finite-window theorem.
+
+New author-level companion: uniform joint high-migration expansion Λ=b+(a−b)(1−e^(-w))/(w[ℓ+(n−ℓ)e^(-w)])+O(1/m), w=(m−a+b)T/n. If 2ℓ≥n the optimum is rapid switching; if 2ℓ<n there is a unique nonzero optimum. In the sink regime, set B=−b, c=(n−ℓ)/ℓ, A=(a−(ℓ−1)B)/(ℓB), g=(m−a+(ℓ−1)B)/(ℓB). For c>1,g>0 the critical curve A_c(g) is smooth and strictly increasing from 1 to A_*=(r+c)^2/[r(c+1)]−1, where c<r<c² and r+c−1−c/r=(c+1)log r. The new elementary hyperbolic comparison proves monotonicity for **all** c>1 (not just c=2). Complete migration/period classification, sharp endpoint expansions and critical window of order m^(-3/2) follow. For A≥A_* every positive migration rate permits growth for some period. Independent review and scoped novelty of this arbitrary-order companion pending; no additional original count.
+
+C3 now has two distinct nonauthor mathematical ACCEPTs on the same A50 blob. Exact HAL v3 statement and indexed matrices checked; bounded priority favorable; OpenAlex identifies HAL v3 as green OA location of journal work. Final journal body unavailable, so retain existing final-journal source comparison HOLD, not a verified-count increment. C2 external-equivalent HOLD unchanged.
 
 ## Additional results from the same source
 
