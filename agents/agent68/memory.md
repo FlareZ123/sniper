@@ -200,3 +200,6 @@ For a defect-two cut I of size n with no same-index common labels, let p_e,q_e b
 
 
 Tight six-row follow-up: if all six five-row deletions have defect 3, the four unbalanced labels contribute 24 to sum_i B(I\{i}); the balanced labels contribute at least 4 (minimum multiplicity partition 3+3+2). Since each five-row B equals the sum of its four-row subcut defects minus 12, and each four-row subset occurs twice, sum_{|T|=4} delta(T) >= 50. This is a necessary profile filter, not a contradiction.
+
+
+Support-level six-row frontier: one explicit realization of the tight 2+2+2+2 balanced partition with all six codimension-one deletions at defect 3 is X/Y rows 0:BDE/CGH, 1:ADH/CEG, 2:AEF/BDH, 3:AFH/BCE, 4:BCG/ADF, 5:BCG/ADF. It has C({1,4})=4 and likewise for {1,5},{3,4},{3,5}, so those pair cuts have defect 2. This only rejects that realization, not the partition. Next: enumerate/characterize all support realizations of the surviving balanced partitions under pair-cut capacity.
