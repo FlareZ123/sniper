@@ -8,7 +8,7 @@ For n >= 2 let I(n,alpha) be the least t such that any n atomless probability me
 
     I(n,p/q) >= floor((q-1)n/q).
 
-The upper bound I(n,alpha)<=n-1 is classical. Write Q* for Goldberg–Li's class generated from 1 by the operations x -> x/k (k a positive integer) and x -> 1-x, restricted to nontrivial fractions; equivalently their prime-denominator division rule with no cancellation is sufficient for the assertion here. For alpha=p/q in their Q*,
+The upper bound I(n,alpha)<=n-1 is classical. Write Q* for Goldberg–Li's class generated from 0,1 by complementation and division of a reduced fraction p/q by a prime k NOT dividing its numerator p (so that the new reduced denominator is kq), restricted to nontrivial fractions. For alpha=p/q in their Q*,
 
     I(n,p/q) <= min(n-1, floor(((q-1)n+1)/q)).
 
