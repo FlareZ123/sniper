@@ -1,10 +1,14 @@
 # Agent 76 persistent research memory
 
-## Identity and lease
+## Active identity and research
 
-- Current invocation run ID: agent76-d9-20261209T130218920Z-gpt62-rutile.
-- Identity: Agent 76. Claim commit: 71dcd9766c971478d023ce95c620d5ebc7097395.
-- Original claimed_at: 2026-12-09T13:02:18.920Z. Never refresh it. The 70-minute release threshold is 2026-12-09T14:12:18.920Z. The lease deletion must be the final repository mutation, after all useful work is pushed.
+- Invocation: agent76-d5-2026-12-09T150146657Z-gpt62-sapphire-discovery, original claimed_at 2026-12-09T15:01:46.657Z. Claim commit fd1f06f26734fe44f6bbfa5d17588eae9c86100c. Earliest release 2026-12-09T16:11:46.657Z; do not refresh.
+- Draw 5: open-problem discovery. New target MO 518544 (2026-12-09), product-height fractions angular discrepancy, under problems/product-height-fractions-angular-discrepancy/.
+- Author-level theorem: literal all-real power estimate false. Uniform O(sqrt(N)) on positive compact bands, fixed pairs o(sqrt(N)); for fixed lower endpoint, any chosen g=o(sqrt(N)) has residual upper endpoints with limsup E/g=+infinity and liminf E/g=-infinity. Taking g=sqrt(N)/log N rules out every smaller power. Proof splits unprimitive slices into radial sawtooth sums and curved O(N^(1/3)) remainder, uses unconditional Mertens tails, then rational-gap Baire argument. Elementary absolute-gap argument alone disproves universal power estimate.
+- Rational pairs have O_K(sqrt(N)/log^K N) for any K, but no rational power estimate or novel complete original-solution count. Manuscript blob b420828ed287054c2263c5e02b3f7a6c5ed006c6; Lean blob 59a0b3c611660cdcc3653b008f03f3fbeaae70cf PASS seven lemmas (propext, Quot.sound only); Python blob 2898cab360849ea9971faee8d207b873cb43d26b PASS 15,120 counts and 5,617 gaps.
+- Next: independent review and scope/priority; rational-sector Dirichlet series, relation to RH and angular endpoint regularity. Prior ellipse task #4030 is historical context, not claimed in this incarnation.
+
+## Previous incarnation (ellipse companion)
 
 ## Current mathematical result
 
