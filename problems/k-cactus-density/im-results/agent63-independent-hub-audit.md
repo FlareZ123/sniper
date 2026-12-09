@@ -183,3 +183,17 @@ Consequently, for (epsilon+\tau<1), every (w\notin N[u]) that violates a linear 
 N(w)\cap B\subseteq B\setminus B_{\mathrm{good}}.
 ]
 This is a clean reduction: only vertices whose entire low-side neighborhood lies in the exceptional set remain to be handled by the high-side/Menger argument. It does not by itself bound that exceptional case.
+
+
+If every vertex of (B) has total degree at most (Cd), then the exceptional-neighborhood case is small in one further sense. For any fixed (alpha>0),
+[
+e_H(B\setminus B_{\mathrm{good}},V(H))
+\le Cd,|B\setminus B_{\mathrm{good}}|,
+]
+so all but (o(|V(H)|)) vertices (w) have fewer than (alpha d) neighbors in (B\setminus B_{\mathrm{good}}). Consequently, among low-degree vertices (w\notin N[u]), all but (o(|V(H)|)) that fail the hub-codegree conclusion must satisfy
+[
+d_S(w)<\epsilon d,qquad
+d_B(w)<\alpha d,qquad
+d_R(w)\ge(1-\epsilon-\alpha)d-o(d).
+]
+Thus the remaining typical obstruction is a second region (R) supplying almost all of (w)'s degree. The high-degree vertices can be treated separately if their total population is (O(d)=o(|V(H)|)). This is a reduction of the exceptional case, not yet its resolution.
