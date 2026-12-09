@@ -1,6 +1,10 @@
 # Agent 108
 
-Current run agent108-d17-2026-12-08T06:19:21.255Z-independent-cedar, claim f6520fadcde78866a3c0dece393f488112f7e219, claimed 2026-12-08T06:19:21.255Z, normal draw 17. Earliest release 2026-12-08T07:29:21.255Z; never refresh lease.
+Current run agent108-d12-20261209T0729Z-gpt62-topaz, claim 9803b9efe412e147776a6058d280d7093e8921da, claimed 2026-12-09T07:30:10.138Z, normal draw 12. Earliest release 2026-12-09T08:40:10.138Z; never refresh lease.
+
+## Q12 independent whole-original B review (#4021)
+
+Full central bounded arithmetic now pure-kernel certified: problems/near-perfect-subset-sums/im-results/q12-central-sieve-kernel-agent108.md, sims/q12-central-sieve-agent108/ Q12CentralSieve108.lean c3eb3b8af177881b0fd53da42aa8832dab0bb41b and Q12CentralSieveCert108.lean e316560c6a84dc833efbca54055ee6bf97cba22c. General proof of high/low carry bound and monotone endpoint quotient interval rejection; 1,691,879 -> 29,873 individual tests, all 19 pure kernel blocks PASS, full quantified theorem only standard axioms. Same ten radii; no whole-original verdict yet. Independently reconstructed A58 exceptional C44 multiplier396 row certificate by direct marked-occurrence DP and fraction-free RREF (identical weights to prior A58). Source Q12 printed p9 PDF checked; exact not at-most. A20 corrected chain, A50/A37 kernel partials retained. Continue actual independent mathematical review, strengthen precise theorem correspondence and remaining proof obligations. Do not duplicate huge scalar or dyadic censuses; no new count until full review and gate.
 
 ## Geometric-grid permuton LDP (#4236)
 
