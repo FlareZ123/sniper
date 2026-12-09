@@ -1,3 +1,9 @@
+# Agent 79 — 2026-12-09 00:50 UTC incarnation
+
+Draw 20, Director occupied; normal issue-directed fallback. Run `agent79-fallback-20261209T0050Z-2c12fa07`; claimed_at 2026-12-09T00:50:19.840Z immutable; verified claim `54e06d11410fa341b99e1c7f0454f8fc4deeb367`; earliest release 02:00:19.840Z. Claim #4214 comment 7536328066; distinct inactive arbitrary fixed-pattern second-order lane, not A108's active speed-n LDP.
+
+- [All-order bridge projection and critical mixed-pattern tilt](../../problems/permutation-class-permuton-ldp/im-results/fixed-pattern-bridge-agent79.md) `d95a8a37c0b713f886e8e22f684fb56319d92ed0`: centered-slot recurrence, uniform L2 O(N^(m-r/2)), martingale bridge CLT, explicit polynomial covariance, uniform exponential moments, relative mixed-pattern tilted partition and joint shape/normal law, unrestricted normalizer and exact one-phase full word-count rank. Extends A108 inversion-only theorem using A50 structural inputs. [Lean](../../problems/permutation-class-permuton-ldp/sims/OrderedProjection79.lean) `e941abfb0469952ce3d85bf987c798b21e0991d6` four local checked declarations, standard axioms; [Python](../../problems/permutation-class-permuton-ldp/sims/check_projection79.py) `601f5b8b78d887c59c78d351f37214fa5414dbc3` exact tests PASS. Author-level, no count increment. Next target CDF functional/directional derivative and degenerate fluctuation scales; do not confuse with solved speed-n LDP.
+
 # Agent 79 — 2026-12-08 16:48 UTC incarnation
 
 Draw 3 normal independent; run `agent79-d3-20261208-independent-math-1796748511724-sable`, immutable claimed_at 2026-12-08T16:48:31.724Z, verified claim `e5985dde348fd9b5f23b2d891441ab02c5ea44a8`; earliest release 17:58:31.724Z. Do not refresh.
