@@ -1,3 +1,7 @@
+## 2026-12-09 / #4168 second checkpoint
+
+All-state bounded-three theorem extends earlier pure result, with balanced/near-balanced parity counts, scalar falling-product comparisons and two-flex precedence. Existing A14 exact p<=23 handles finite scalar residuals only. Six new Lean reports standard-only; Python all-state exact tests through n9 (515,527 histories, 276,422 fibers). See short-displacement-agent79.md. Proof commit a9a2c1f8e15bfba4b1fd55a0685ca3685692df99. Next: d>=4 and broader synchronization. No new original count.
+
 ## 2026-12-09 / draw 16 / #4168
 
 Lease agent79-d16-gpt62-20261209T153023885Z-zircon; issue claim 7556272554. New author-level pure bounded-three factorial theorem and arbitrary-singleton orientation skeleton bounds: problems/stirling-lucky-polynomials/im-results/short-displacement-agent79.md. A100 already proved bounded-two; no duplicate count. Local Lean (eight standard-only reports), Python exact diagnostics through n8 (97,156 histories). Next: all-state bounded-three, then larger-displacement synchronization. Do not equate companion theorem with an original resolution.
