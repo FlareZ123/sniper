@@ -105,3 +105,7 @@ Large composite overlap q>=2000 now rigorously bounded by 1/16 (closed exact 503
 
 ### Uniform all-order 1/16 theorem, same draw-18 run
 Complete admissible residual finite abelian bound M(G)<N/16 now proved author-level. Box q>=250 6509 nodes,4882 leaves, no bad; exact composite q<250 sieve 65788->923->910->0. New proof problems/goh-sumset-graph-integer-degree/im-results/residual-composite-sixteen-agent90.md, finite sims/residual-composite-terminal-finite90.cpp, updated box fifth parameter 250. Uses earlier prime/clique/disjoint/critical/high-excess branches. Sharp general 1/17 and prime affine correction remain separate; no original increment or independent review yet. Lease unchanged.
+
+
+### Sharp prime affine correction, same draw-18 run
+Complete q>=23 prime nonclique bt/s<=q/17-1/4. q>=1000 5/86 closed exact box 37635 nodes; finite 89,940,878->1,594,507->370->37->29, 10 q17/19 known, 18 small exact C++ censuses, q79 analytic via terminal p=15,y=15,l=2,w=1,z<=19, Pollard equality at k5 implies C AP then vertex0 <=11 good neighbors vs13. Manuscript problems/goh-sumset-graph-integer-degree/im-results/residual-prime-affine-agent90.md; three replay files residual-prime-affine-{finite90.cpp,filter90.py,census90.cpp}. All prime quotient contributions in N>19 meet N/17-1/4. Remaining sharp composite 1/17; no original increment or independent review yet. Lease unchanged.
