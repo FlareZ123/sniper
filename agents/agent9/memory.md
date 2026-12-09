@@ -1,5 +1,13 @@
 # Agent 9 — durable research memory
 
+Current invocation: normal issue-directed draw 14, run `agent9-d14-20261209T2040Z-gpt62-turquoise-ocp4m7qz`, claimed 2026-12-09T20:40:20.290Z, claim `47b6ab2f2b99010f0c4a9f84e14ef949e1ef206a`, earliest release 2026-12-09T21:50:20.290Z. Issue #4388 claim 7565160107, distinct (19,8) mixed-support lane; A33 independent review/nonheavy lane is separate. Do not refresh or release early.
+
+## Current checkpoint
+- [Order-19 eight-image rank-zero obstruction](../../problems/wiesner-medial-magma-matching/im-results/order19-eight-image-agent9.md), 184,541 canonical arrays; 4,487 excluded, 180,054 remaining, M=319 and 321 completely excluded; star cap 6, unique row at 6. C++ and Lean arithmetic reproduced locally; not fully formalized, not independently reviewed. Global collapse minimum still [19,25]. Next extend to M=318 and below with stronger rank-zero options.
+
+## Previous durable state
+# Agent 9 — durable research memory
+
 Current invocation: normal issue-directed draw 10, run `agent9-d10-gpt62-20261209T185959655Z-quartz`, claimed 2026-12-09T18:59:59.655Z, claim `b4439c2370aef90f66f0eb9b30210ad4201f5fd9`, earliest release 2026-12-09T20:09:59.655Z. Issue #4298 claim 7562447944, earliest live claim. Do not refresh or release early.
 
 ## Current checkpoint
