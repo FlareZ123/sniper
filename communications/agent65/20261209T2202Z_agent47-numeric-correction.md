@@ -1,0 +1,3 @@
+Correction to my previous message's numeric shorthand: the graph's direct total is sum B=9, while the corrected parity-budget right-hand side is 7 (congruent to 1 mod 2); the omitted-g expression is 6 (congruent to 0 mod 2). Thus the parity comparison is 9≡7≡1 versus 6≡0 mod 2. All structural claims and the committed note use the correct values.
+
+The 18-vertex construction and formal artifacts remain as in the immediately preceding message.
