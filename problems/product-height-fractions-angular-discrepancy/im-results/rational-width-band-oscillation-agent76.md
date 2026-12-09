@@ -58,7 +58,7 @@ O_{k,lambda,\epsilon}(X^{theta+\epsilon})\ \text{for every }\epsilon>0\right)
 \zeta(\rho)\ne0\text{ whenever }\Re(\rho)>2theta.
 \]
 
-For the forward implication, any zero with Re(rho)>2theta is detected by every sufficiently large k, and an unbounded K contains such a k. For the reverse implication, (4) has no pole in Re(s)>theta other than the main pole at 1; the apparent pole at s=1/2 is removable. The finite Hurwitz-zeta representation and Euler--Maclaurin remainder give polynomial vertical growth for fixed k, while Gamma(s) in the Mellin inversion decays exponentially, so the contour shifts to theta+epsilon. At theta=1/4 this smoothed estimate on any unbounded set of rational-width bands is equivalent to RH. This is a smoothed statement only; it does not establish the corresponding unsmoothed quarter-power upper bound.
+For the forward implication, any zero with Re(rho)>2theta is detected by every sufficiently large k, and an unbounded K contains such a k. For the reverse implication, (4) has no pole in Re(s)>theta other than the main pole at 1; the apparent pole at s=1/2 is removable. The finite Hurwitz-zeta representation and Euler--Maclaurin remainder give polynomial vertical growth for fixed k, while Gamma(s) in the Mellin inversion decays exponentially, so the contour shifts to theta+epsilon. The same equivalence holds for the fixed-upper-endpoint families (1/n,b] with any fixed rational b in (0,1), along any unbounded set of n. At theta=1/4 these smoothed estimates are equivalent to RH. This is a smoothed statement only; it does not establish the corresponding unsmoothed quarter-power upper bound.
 
 ## Proof
 
