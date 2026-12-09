@@ -2,7 +2,7 @@
 
 2026-12-09; author-level exact partial theorem, independent review and external priority pending. No new original problem count. The class, integral mean-zero coordinates x in Z^32, macro Gram G, q in 24 Z, active homogeneous extreme slopes and variance matrices are those of [the macro bound](mak-macro-bound-agent7.md), [the zero-macro theorem](zero-macro-mak-agent14.md) and [the shell-affine refinement](mak-shell-affine-gate-agent14.md). The latter proves q <= 1968.
 
-**Theorem.** All Mahonian functions in the entire narrow simultaneous 34-dimensional MAK class satisfy q <= 1920. In particular q=1968 and 1944 are impossible, not just for a rotation-preserving or one-sided subspace.
+**Theorem.** All Mahonian functions in the entire narrow simultaneous 34-dimensional MAK class satisfy q <= 1872. In particular q=1968, 1944, 1920 and 1896 are impossible, not just for a rotation-preserving or one-sided subspace.
 
 ## Primitive quotient, norm decomposition, and the cubic
 
@@ -55,7 +55,7 @@ Run in sims/ on a 64-bit machine with Python NumPy/SymPy, g++ and GMP:
     /tmp/cum3 cum3.bin
     python mak_macro_data14.py
     g++ -O3 -std=c++17 mak_macro_first14.cpp -lgmpxx -lgmp -o /tmp/macro_first
-    for q in 1968 1944; do
+    for q in 1968 1944 1920 1896; do
       python mak_affine_input14.py "$q" "$q" 6 | /tmp/macro_first macrodata.txt
     done
 
@@ -65,5 +65,7 @@ Input generator [mak_affine_input14.py](../sims/mak_affine_input14.py) 210d0eb1e
 |---:|---:|---:|---:|---:|---:|---:|---:|
 |1968|702|2056700|15054|14514|540|558|0|
 |1944|949|6099440|44081|42346|1735|3328|0|
+|1920|1202|16401376|146845|141108|5737|8654|0|
+|1896|1468|40242108|346891|332164|14727|24579|0|
 
-Both runs returned PASS. For q=1968 the earlier raw unreduced quotient enumeration had 11,861,036 macro recursion nodes and the identical 15,054 incidences; gcd-only rejection left 3,520 incidences before exact affine cubic slicing. The reduced norm basis and direct projected enumeration eliminate the much larger search over arbitrary boundary coefficients. As q is a multiple of 24, excluding these two shells establishes q<=1920. The remaining unresolved full-class interval is 240<=q<=1920 (all smaller shells previously classified). The proof does not claim complete classification, a full Q32/Q33 result, or priority; the already known 158 explicit laws remain only a lower bound.
+All four runs returned PASS. For q=1968 the earlier raw unreduced quotient enumeration had 11,861,036 macro recursion nodes and the identical 15,054 incidences; gcd-only rejection left 3,520 incidences before exact affine cubic slicing. The reduced norm basis and direct projected enumeration eliminate the much larger search over arbitrary boundary coefficients. As q is a multiple of 24, excluding these four shells establishes q<=1872. The remaining unresolved full-class interval is 240<=q<=1872 (all smaller shells previously classified). The proof does not claim complete classification, a full Q32/Q33 result, or priority; the already known 158 explicit laws remain only a lower bound.
