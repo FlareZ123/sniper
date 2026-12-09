@@ -447,6 +447,10 @@ theorem exchange_minimality_contradiction {G : Graph V}
   omega
 
 
+#print axioms newHole_partition
+#print axioms old_holes_independent
+#print axioms removed_centers_independent
+#print axioms removed_centers_antiholes
 #print axioms newHole_iff_uncovered
 #print axioms exchange_isolating_iff_new_holes_independent
 #print axioms exchange_isolating_external
