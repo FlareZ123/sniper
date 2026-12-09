@@ -103,6 +103,6 @@ The full-group assumption is unnecessary for this restricted obstruction. In the
 | 0 | 52836 | 284890 | UNSAT |
 | 2 | 52836 | 193176 | UNSAT |
 | 4 | 52836 | 194397 | UNSAT |
-| 6 | 52884 | — | unresolved |
+| 6 | 52884 | 1897472 | TIMEOUT (550 s; unresolved) |
 
 Thus three normalized single involutions are excluded. The fourth remains unresolved; its earlier node count was misattributed from the separate C5 multiplier quotient run. Full GF4 shear exclusion remains unaffected. The unrestricted point/plane SAT instance remains inconclusive; a timeout is not evidence of infeasibility. The odd-multiplier theorem separately rules out any odd-order affine symmetry for k12.
