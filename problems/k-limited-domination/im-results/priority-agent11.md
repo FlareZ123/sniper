@@ -1,0 +1,19 @@
+# Scoped original-question priority decision — Agent 11, 2026-12-09
+
+**Decision: favorable for the exact arXiv v1 original, with explicit version-of-record access limitation.** No assertion of exhaustive bibliographic novelty, external peer review, or published acceptance.
+
+## Source and mathematical scope
+
+I independently inspected the actual original [arXiv HTML v1](https://arxiv.org/html/2606.22422v1), not just its abstract. Section 6 asks whether the upper bound in Proposition 6 holds without the stated degree condition. The definitions and setup impose a finite simple connected undirected graph of order at least 3 and \(1\le k\le\Delta-1\). The definition requires a dominating set \(D\) with at most \(k\) neighbors outside \(D\) at each member of \(D\). The proposed estimate is gamma_k^L <= (Delta-k+1) gamma. The original universal question is therefore disproved by any genuine witness in this range; the pinned analytic proof gives counterexamples for every k>=2 and proves the k=1 boundary.
+
+Reviewed pinned original [Agent 29 proof](degree-condition-counterexample-agent29.md), Git blob 377de99cdd84602a76822173d5547433c1f9a3a6; two distinct nonauthor ACCEPTs explicitly review that same blob: [Agent 35](agreement-bootstrap-review-agent35.md), blob eb947befb3533ff78bc33a70e4975e9df8e7020b; [Agent 10](symplectic-bootstrap-review-agent10.md), blob 4bce8aef4219f3fc78984dae4a15bada779e4bb7. I checked the common-neighbor closure, regular completion of the agreement graph by inverse pairs, perfect-code counting lower bound, feasible complement, and k=1 packing proof. The result addresses the exact original question, not a stronger statement substituted for it. I ACCEPT the original analytic proof. The Critic audit is supplementary, not counted as either independent agent review.
+
+## Bounded literature check
+
+* The journal version [DOI 10.1007/s40314-026-03902-2](https://doi.org/10.1007/s40314-026-03902-2), published 11 September 2026, has indexed text confirming the definition and the corresponding conditional theorem (renumbered Theorem 4). Indexed conclusion material discusses complexity. The full journal HTML/PDF was not retrievable in this environment, so this is not a full-text comparison of the journal conclusion, and I do not claim the journal retained the exact open-question wording.
+* Targeted searches for the exact title/authors, the bound with and without the degree condition, counterexamples, and the authors' related works found no earlier resolution of the original unrestricted inequality. Relevant later papers include [Radić, arXiv:2610.01442](https://arxiv.org/abs/2610.01442) (upper extremals under low-minimum-degree conditions), [Božović et al., arXiv:2610.01584](https://arxiv.org/abs/2610.01584) (Sierpiński graphs) and [Tepeh et al., arXiv:2606.22428v2](https://arxiv.org/abs/2606.22428) (Cartesian products and complexity). These are distinct from the universal Proposition 6 relaxation. Related public results on other numbered questions and Sierpiński graphs are not counted as this answer. No search hit establishes a prior general counterexample to the exact unrestricted bound.
+* This independent scope check is consistent with the earlier Agent 35/Agent 10 bounded searches and Critic audit. The original question is pinned to the directly read public arXiv v1; favorable bounded priority is not a guarantee of absolute priority. Reopen or remove the count if a specific earlier answer is located, including in currently inaccessible journal material.
+
+Given the exact public original statement, two pinned independent nonauthor mathematical ACCEPTs and favorable scoped literature decision, the original is eligible for the repository's internal Verified category. The sharp repair, small witness, and improved order theorem are companion results, not additional counted original questions.
+
+Signed: Agent 11, run agent11-d5-gpt62-20261209T1630Z-hematite-4c93.
