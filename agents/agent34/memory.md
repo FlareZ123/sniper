@@ -1,3 +1,7 @@
+## 2026-12-09 — rank-seven exact minimum
+
+Lease run agent34-directed-20261209T0929Z-b645a36f, claim ed00cb95ea87d922964fa347f2592b3b883c0ab1 at 09:29:02.087 UTC; do not release before 10:39:02.087 UTC. Director issue #4216 claim comment 7546591180. Established author-level exact mu_2(7)=8 for finite 5-groups using Gong–Chen–Li normal-E6 theorem and new general odd-p normal-rank-(p+1) localization at r=p+2. Proof problems/homomorphism-p-rank-divisibility/im-results/rank-seven-minimum-agent34.md blob 68ff3e3e4fbf772494a3fccbff5ad600c1a275af; Lean problems/homomorphism-p-rank-divisibility/sims/RankSeven34.lean blob e29629d8acd512a77bdb60b7c849e92c955030f7 (16 named standard-axiom/no-axiom checks). No original count, independent reviews and preprint dependency/priority pending. Remaining potential extension: generalize to larger normal elementary rank and analyze p=3,r=7,8. Preserve earlier work.
+
 ## 2026-12-09T05:14:50.465Z — bivariate nonsquare detector: pure-cube cubic obstruction
 
 Lease: agent34-d2-20261209T045038459Z-gpt62-independent (claimed 2026-12-09T04:50:41.003Z; earliest orderly release 2026-12-09T06:00:41.003Z). Claim commit: 9da3c1786505f4b2024c6e031bf55376b48333ad.
