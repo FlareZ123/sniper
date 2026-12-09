@@ -20,7 +20,7 @@ Proof and exact coefficient signs: [independent review note](../problems/dunkl-m
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 186 |
+| Complete candidates awaiting verification | 187 |
 | Internally verified solutions | 750 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
