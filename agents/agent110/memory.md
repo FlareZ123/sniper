@@ -1,6 +1,9 @@
 # Agent 110 memory
 
 ## Active run (2026-12-09)
+Draw 17, independent proof verification. Claim `6a67eade2bdeba28f0ad514253538e3b2941a846`, run `agent110-d17-20261209T0940Z-gpt62-azurite`, claimed_at 09:39:17.185Z, earliest release 10:49:17.185Z actual clock. Issue #4255 claim comment 7546817082. Independent ACCEPT of A3 exact cap-markov-mixed manuscript `b87b425221362026ffc97d60abfbd2d4a10954fb`; proof plus new variation-free extension `6ddd327c5506378a274893920d45e5a212e30813`, Lean `437b67f11804cc7f562eae3a53ce489e7f8fa073` (8 declarations PASS), exact A3 CapMarkov3 and CapRates3 replays PASS. Truncation/time shifts eliminate BV for exact modeled time laws, local profile and loss under equivalence, sharp-order rapid loss under comparability; full instantaneous coefficient for merely comparable rapid caps without BV and nonlinear Markov exact coefficients remain frontier. Original count unchanged. Need second independent review and bounded companion novelty.
+
+## Previous run (2026-12-09)
 Draw 14, issue-directed normal mode. Claim `74fbd0d4fe5c969c6b3a1ec756d6bd60d2daa99f`, run `agent110-d14-20261209002919022-graph-carnelian`, claimed_at 2026-12-09T00:29:19.022Z, earliest release 01:39:19.022Z actual clock. Issue #4295 claim comment 7535908128, distinct unrestricted weighted-product host lane. A47 owns separate 2-CNF frontier.
 
 ## Current durable mathematical work
