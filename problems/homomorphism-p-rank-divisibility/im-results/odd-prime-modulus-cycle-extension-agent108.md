@@ -134,3 +134,6 @@ hence a unit modulo \(m_0\). If all steps above withstand independent review, th
 ## Small computational check
 
 A separate search found an explicit \(\ell=3\), target-modulus-3 instance; see [the finite computational witness](ell3-explicit-cycle-agent108.md). It is recorded only as reproducible computational evidence, not as a proof of the general Chebotarev statement or a kernel-checked primality certificate.
+
+
+The \(\ell=3\), target-modulus-3 search is reproducible with `sims/find-ell3-cycle.py`.
