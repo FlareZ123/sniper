@@ -19,12 +19,12 @@ for arbitrary \(t\ge0\) under the same \(n\)-range. The matching lower construct
 The family and its partial extensions are companion findings, not separate original counts; their reported second review and priority requirements remain separate from the fixed witness.
 
 
-**724 internally verified complete original-problem solutions**
+**723 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 202 |
-| Internally verified solutions | 724 |
+| Complete candidates awaiting verification | 203 |
+| Internally verified solutions | 723 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
