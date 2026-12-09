@@ -135,7 +135,7 @@ The residue at s=1 is log(lambda)/(2 zeta(2))=3 log(lambda)/pi^2, yielding the s
 
 ## Formal and computational scope
 
-[Lean support](../sims/RationalBandGeneralization76.lean) checks the exact endpoint-residue facts used above: the boundary coefficient is periodic with period v, and its numerator lies between -v and v. It compiles with Lean 4.36.0-rc2; all reported dependencies are standard propext, Classical.choice, and Quot.sound. This is a formalization of the discrete periodicity/boundary arithmetic only, not of Euler--Maclaurin, zeta continuation, the nonzero zeta value, or Landau's lemma.
+[Lean support](../sims/RationalBandGeneralization76.lean) checks the exact endpoint-residue facts used above: the boundary coefficient is periodic with period v, depends only on c mod v, and its numerator lies between -v and v. It compiles with Lean 4.36.0-rc2; all reported dependencies are standard propext, Classical.choice, and Quot.sound. This is a formalization of the discrete periodicity/boundary arithmetic only, not of Euler--Maclaurin, zeta continuation, the nonzero zeta value, or Landau's lemma.
 
 ## What this does not settle
 

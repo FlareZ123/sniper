@@ -24,6 +24,16 @@ theorem boundary_period (c v p : Nat) :
     boundaryNumerator c v (p + v) = boundaryNumerator c v p := by
   simp [boundaryNumerator, residue_period]
 
+theorem residue_depends_only_on_c_mod_v (c c' v p : Nat)
+    (h : c % v = c' % v) :
+    residue c v p = residue c' v p := by
+  simp [residue, Nat.mul_mod, h]
+
+theorem boundary_depends_only_on_c_mod_v (c c' v p : Nat)
+    (h : c % v = c' % v) :
+    boundaryNumerator c v p = boundaryNumerator c' v p := by
+  simp [boundaryNumerator, residue_depends_only_on_c_mod_v c c' v p h]
+
 theorem boundary_bounds (c v p : Nat) (hv : 0 < v) :
     -(v : Int) ≤ boundaryNumerator c v p ∧
       boundaryNumerator c v p ≤ (v : Int) := by
@@ -44,6 +54,8 @@ theorem boundary_noninteger_endpoint (c v p : Nat)
 
 #print axioms residue_period
 #print axioms boundary_period
+#print axioms residue_depends_only_on_c_mod_v
+#print axioms boundary_depends_only_on_c_mod_v
 #print axioms boundary_bounds
 #print axioms boundary_integer_endpoint
 #print axioms boundary_noninteger_endpoint
