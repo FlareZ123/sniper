@@ -40,3 +40,30 @@ This is a clean matching lemma that can be used in expanding the near-split proo
 - Hub concentration: suitable to record as an established partial theorem after the regularity/connector proof is kept explicit; not a complete solution of the original problem.
 - Near-split stability: keep as candidate/unverified until the support-core matching and the exact deficit compensation are fully proved.
 - No complete-solution count should be incremented from this work.
+
+
+## Sharpness test for the exponent 2
+
+Let (G_{d,n}=K_{d+1}\vee\overline{K_n}): a core clique (A) of size (d+1), an independent set (B) of size (n), and every cross-edge present. Take (n=d r_d), where (r_d\to\infty) but \(\log r_d=o(\log d)\) (for example (r_d=\lfloor\log d\rfloor)).
+
+This family satisfies all the local hypotheses:
+
+- \(\delta(G_{d,n})=d+1\);
+- every cross-edge (ab) has exactly (d) common neighbors, namely (A\setminus\{a\}); every core edge has at least (n+d-1\ge d) common neighbors;
+- deleting at most two vertices leaves at least two core vertices, so the graph is 3-connected;
+- \(|V(G_{d,n})|/d\to\infty\).
+
+For a fixed cross-edge (e=a_0b_0), cycles through (e) correspond bijectively to simple (b_0\)-to-(a_0) paths in (G-e). Such a path uses (j\) additional core vertices and (k\) additional independent-set vertices, with (1\le j\le d) and (0\le k\le j). The exact count is
+\[
+K_e=\sum_{j=1}^{d}\sum_{k=0}^{j}
+\binom{j}{k}(d)_j(n-1)_k,
+\]
+where ((q)_r=q(q-1)\cdots(q-r+1)). The term (j=k=d) gives the lower bound (d!(n-1)_d), while the whole sum is at most (4^d(d+1)^2d^d n^d). Consequently
+\[
+\log K_e=d\log d+d\log n+O(d)
+=2d\log d+d\log r_d+O(d)
+=(2+o(1))d\log d.
+\]
+The same upper bound applies to a fixed core edge (there are at most (d) independent-set vertices in any cycle and at most (d) other core vertices), so \(\log K(G_{d,n})=(2+o(1))d\log d\).
+
+Thus the coefficient (2) is sharp at the stated logarithmic scale. Moreover, any two distinct vertices of (B) have exactly (d+1) common neighbors, so the linear hub-concentration scale is also attained up to its constant.
