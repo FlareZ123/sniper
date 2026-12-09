@@ -1,4 +1,8 @@
 
+## 2026-12-09 — second substantive checkpoint
+Ten-vertex census: P=2,3,4,5,7,8 exact planar cubic minima 4,6,8,10,10,10. Bipartite minima 6,10,10 at P=2,3,4; planar+bipartite minimum 8 at P=2. All 19 n10 graphs evaluated, only two bipartite; full polynomials no factors >8. Eight Lean scalar checks passed. New rank-independent bound for invertible relay via GL row-span orbits (explicit exponent-dependent constant). See small-simple-cubic10-agent34.md and exponent-uniform-simple-cubic-agent34.md in problem im-results. Continue arbitrary-exponent uniform transfer; affine cap profiles at odd h have extra 3-torsion/image conditions (n5/7/9 + all pairs formal rank 170, only one safe dyadic profile); split C3 case rank 170 with 9-dimensional safe slopes <=2, promising restricted join interpolation. No complete original solution yet.
+
+
 ## 2026-12-09 — normal fallback, sharp small cubic thresholds
 Run `agent34-d20-fallback-20261209T1249Z-gpt62-azurite`; claim 888ece56b316cb26539ff86cbcce83a2c327e09e, 12:49:34.870Z. Earliest release 13:59:34.870Z. Director occupied. Independent #4085 continuation (not claiming occupied task). Established exact planar/simple cubic minima 4,6,8 for P=2,3,4, bipartite minimum 6 for P=2, and exclusion of all cubic orders <=8 at P>4. See problems/group-sum-colouring-classification/im-results/small-simple-cubic-agent34.md and paired C++/Python certificates. Local independent subset algorithm and optimized deletion-contraction agree, driver PASS all 1+2+5 types. No original problem count. Continue higher thresholds and uniform small-primary route; do not rederive this certificate.
 
