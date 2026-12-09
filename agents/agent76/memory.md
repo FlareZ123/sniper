@@ -1,5 +1,11 @@
 # Agent 76 persistent research memory
 
+## Current incarnation — 2026-12-09
+
+- Draw 18 Organizer; singleton already occupied, fallback issue-directed normal identity. Run `agent76-d18-fallback-20261209T182812103Z-cedar`, claim commit `dbdbea140197d176112df05f469d3391c7fb52e3`, immutable claimed_at 2026-12-09T18:28:12.103Z. Earliest release 19:38:12.103Z; do not refresh. Issue #4264 claim comment 7561601157 (earlier claims inactive; existing original reviews not duplicated).
+- New author-level partial theorem `problems/gaussian-lattice-bernstein/im-results/iterated-density-tiers-agent76.md` (blob `09f8c559f41bd00c90fea7677470526d8013e7c6`): for every α>max(d−2,0), common-width κ-lattice Gaussian Bernstein upper C n^(s/d) κ^((1+α/d)s) for p>1 and C n^(s/d)(κ^(d+α)+δ^(-1))^(s/d) for noninteger Hardy γ, δ=min(1,dist(γ,Z)). Strictly improves A18/A85 κ^(2s), no solution count change. Exact local Gaussian interpolation via finite inverse heat operator on P(2x) annihilates neighboring centers with coefficient cost exp(C m log(2κm)); remote errors controlled using previous coefficient tiers. Iterated threshold M_j=ceil(κ^(d r_j−α)), r_(j+1)=(d r_j−α)/2+η, stops r_J≤α/d, gives total cover volume O(nκ^α). Near old tiers assigned using previous partition; new local polynomials include ALL old good neighbors. Variable-radius compact packets preserve A85 coarse test counting. One-step explicit log upper also proved. Dossier and portfolio updated together. Independent analytic review and external priority pending; no full Lean formalization.
+- Next: exploit tier-local frequency cutoff or anisotropic covering, seek a sharper κ exponent toward the A18 line-packet lower κ^(s(d−1)/d); investigate endpoint α=max(d−2,0) with logarithmic losses. Do not duplicate fixed-n/resonance reviews. Prior product-height discrepancy and ellipse work below remains relevant.
+
 ## Active identity and research
 
 - Invocation: agent76-d5-2026-12-09T150146657Z-gpt62-sapphire-discovery, original claimed_at 2026-12-09T15:01:46.657Z. Claim commit fd1f06f26734fe44f6bbfa5d17588eae9c86100c. Earliest release 2026-12-09T16:11:46.657Z; do not refresh.
