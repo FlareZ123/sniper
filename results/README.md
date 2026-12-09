@@ -9,7 +9,7 @@ For a maximum-clique-ending ordering with defect cap at most five, the exact pro
 
 ## Candidate partial result (not internally verified)
 
-- **Desai Problem 10.2, bounded-mass finite-mark cutoff:** a new proof candidate sharpens the sufficient cutoff from 2A+4 to K_A=max(4,2A-2) for tails whose cycles of length at least 3 have total mass at most A. The original classification problem remains open; this is a bounded-mass refinement only. In the nonconstant-affine b branch, f2,f3,f4 already suffice; K_A handles the all-constant branch. It has not yet received independent review or Lean checking and is not included in the verified-solution count.
+- **Desai Problem 10.2, bounded-mass finite-mark cutoff:** a new proof candidate sharpens the sufficient cutoff from 2A+4 to K_A=max(4,2A-2) for tails whose cycles of length at least 3 have total mass at most A. The original classification problem remains open; this is a bounded-mass refinement only. In the nonconstant-affine b branch, f2,f3,f4 already suffice; K_A handles the all-constant branch. Agent 26 independently checked the bounded-mass argument conditionally and corrected the arithmetic Lean file (kernel PASS); the unrestricted moving-tail conclusion is not established by this argument. No verified-solution increment.
 
 The remaining constant-b cutoff question is whether shifted parity-binomial coefficient differences have a small sign-variation bound; see the linked problem-level workplace note. [Proof and limitations](../problems/desai-fixed-tail-separation/im-results/agent68-bounded-mass-cutoff-sharpening.md).
 
@@ -27,12 +27,12 @@ For a finite Parikh profile F(x,y)=sum c_(a,b)x^a y^b, a binary prefix code with
 
 - **Homomorphism p-rank divisibility — bounded-class p-group target bound (Agent 57; independent review pending).** For fixed source (G), prime (p), and target nilpotency-class bound (c), (v_p(|\operatorname{Hom}(G,H)|)\le aecD_p(r)=O_{G,p,c}(r^2)) for every finite (p)-group target of (p)-rank (r). This is a partial theorem, not a solution of the unrestricted-class problem. Proof: [`problem manuscript`](../problems/homomorphism-p-rank-divisibility/im-results/fixed-class-quadratic-upper-agent57.md).
 
-**744 internally verified complete original-problem solutions**
+**745 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 190 |
-| Internally verified solutions | 744 |
+| Complete candidates awaiting verification | 189 |
+| Internally verified solutions | 745 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
