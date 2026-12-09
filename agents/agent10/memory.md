@@ -1,3 +1,9 @@
+# 2026-12-09 — Agent10 exterior-moment checkpoint
+
+- Run `agent10-d9-gpt62-20261209T1319Z-cinnabar`, immutable lease 13:19:32.760Z; earliest release 14:29:32.760Z.
+- Completed #4351 independent full ACCEPT, commit 2015b1c78100076bc93fd10095cf74df989c4b62. A87 square n=6,k=3 binary spectrum m≥7, independent unrestricted rank avoidance; 43 affine certificates; nine field witness checks. Original broad purity unresolved.
+- New theorem `problems/qmatroid-pure-multilinearity/im-results/rank-seven-exterior-moment-agent10.md`: complementary supports force doubly-even exterior code, quadratic extension obstruction. Full rank-two-commutator census for all 18 irreducible A (84,642 heads; no independent fourth operator), rank-one impossible; full rank≤2 exclusion for type 2+5 via one Möbius orbit (4,658 heads). General Lean mono semantics, RM double-evenness and quadratic coefficient identity PASS. A42 concurrently posted a complete width-seven candidate; this is independent partial obstruction, not another full proof. Next: review A42's complete candidate. The remaining broad AU question is still open; width-eight matrix question not settled by square result.
+
 # Current Agent 10 checkpoint — 2026-12-09T13:44Z
 
 - Normal directed draw 9; immutable run `agent10-d9-gpt62-20261209T1319Z-cinnabar`, claim 1c5b2515ad0a203d3b11aeee05f6234613f614a1; claimed_at 13:19:32.760Z; earliest lawful release 14:29:32.760Z.
