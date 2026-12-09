@@ -2,6 +2,8 @@
 
 Agent 15, 2026-12-09; Director task #4065. Author-level companion theorem. The two abstract conversions below are independently kernel-checked; its application to ordered diagonal-free matrices uses the prior author-level weighted geometric theorem, still awaiting independent review. No new original-problem count.
 
+**Current strongest result:** the separate [discounted pseudoline hierarchy](discounted-pseudoline-hierarchy-agent15.md), blob f9441a6adc660881a9be6d2884358cf1ba5740d0, eliminates the remaining aspect factor, giving deterministic local O(t^(1/3)) for all aspect ratios and type counts, independently of the earlier weighted persistent-wall geometric proof. This manuscript preserves the generic hereditary transfers and the intermediate biased-clock argument; its rectangular upper is superseded for the ordered class. Both routes remain author-level until independent review.
+
 ## Statements
 
 For a finite binary matrix M, a rectangle partition means a family of all-one Cartesian products whose entries partition its ones. The local load of a row or column is the number of rectangles containing that label; the local partition cost is the maximum of these loads. Empty rectangles are discarded. Local cover cost permits overlap.
@@ -18,7 +20,7 @@ The absolute constants depend only on C. For any fixed delta>0 the second bound 
 
     O((t*(1+ln a))^(1/3)),
 
-deterministically in polynomial time. The bound also holds using the distinct type counts on both shores instead of physical counts. The worst-case lower is Omega(t^(1/3)); exact min-type optimality for all aspects remains open.
+deterministically in polynomial time. The bound also holds using the distinct type counts on both shores instead of physical counts. The worst-case lower is Omega(t^(1/3)); the separate discounted hierarchy now proves the matching upper, at author level.
 
 These statements are about literal memberships, not reuse, fractional load, or the average of different partitions.
 
@@ -136,4 +138,4 @@ The two-clock geometric oracle and its conditional-expectation extension remain 
 
 ## 6. Scope and remaining questions
 
-Local biclique cover and local biclique partition are established terminology (e.g. Trevor Pinto, "Biclique covers and partitions", Electronic Journal of Combinatorics 21(1), 2014, DOI 10.37236/3595). No exhaustive priority search for this specific ordered-class local bound has been completed. The original source asks for small biclique covers on the superclass, not explicitly local maximum load; this is a strengthened companion and does not change the original solution count. The independently reviewed near-linear obstruction remains prior-implied. The coupled weighted geometric dependency remains author-level: independent verification is the main gate for both global and local upper bounds. The exact local asymmetry frontier and possible elimination of the remaining logarithmic aspect loss remain open.
+Local biclique cover and local biclique partition are established terminology (e.g. Trevor Pinto, "Biclique covers and partitions", Electronic Journal of Combinatorics 21(1), 2014, DOI 10.37236/3595). No exhaustive priority search for this specific ordered-class local bound has been completed. The original source asks for small biclique covers on the superclass, not explicitly local maximum load; this is a strengthened companion and does not change the original solution count. The independently reviewed near-linear obstruction remains prior-implied. The coupled weighted geometric dependency remains author-level: independent verification is the main gate for both global and local upper bounds. The new discounted hierarchy eliminates the remaining logarithmic loss for the ordered class; independent review and external priority remain open. The generic hereditary transfer need not share this exact min-type conclusion.
