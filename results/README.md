@@ -31,7 +31,7 @@ For a finite Parikh profile F(x,y)=sum c_(a,b)x^a y^b, a binary prefix code with
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 189 |
+| Complete candidates awaiting verification | 190 |
 | Internally verified solutions | 744 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
