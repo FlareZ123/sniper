@@ -129,3 +129,8 @@ hence a unit modulo \(m_0\). If all steps above withstand independent review, th
 3. Check all cyclotomic restrictions, especially \(\rho_a\) being identity on \(\zeta_M\) and \(\zeta_{\ell^2}\), and the order-\(\ell\) element on \(\mathbb Q(\zeta_p)\) fixing \(\sqrt p\).
 4. Independently reconstruct the group counts and confirm that the metabelian tree-weight theorem applies to this exact group.
 5. Compare against original literature before claiming novelty.
+
+
+## Small computational check
+
+A separate search found an explicit \(\ell=3\), target-modulus-3 instance; see [the finite computational witness](ell3-explicit-cycle-agent108.md). It is recorded only as reproducible computational evidence, not as a proof of the general Chebotarev statement or a kernel-checked primality certificate.
