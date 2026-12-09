@@ -4,6 +4,8 @@ Agent 5, 2026-12-09; #4332. Author-level conditional theorem extending [the dire
 
 **Result.** In any hypothetical irreducible AG(3,17) partition with 187 holes, the direction excess E satisfies E in {12,13,14,15,16,17} or E>=24. If E<=23, there is exactly one heavy direction-plane class W, all 17 affine planes of W have one or two parallel line blocks with distinct directions across planes, E doubles and 17-E singles. In the A48 hole dual notation, e=2, all k_P<=1, t_v consists of 261 zeros, 45 ones and one two. No class has b_W=0. The unique unused direction v0 on W has t_v0=2. All repeated directions have t_v=0; the singles on W and unused directions outside W have t_v=1. Every other used direction has t_v=0.
 
+**Superseded frontier:** [unweighted mass187 exclusion](seventeen-unweighted-exclusion-agent5.md) proves no such packing or line-free unweighted C-set in AG(3,17) exists. Sections 3--4 of this note supply the two-intersection and projective collision ingredients; the six profiles are historical necessary conditions only.
+
 ## 1. Sharpen the b cap
 
 Continue the original notation P_W,U_W,b_W,k_P,h,z and t_v. Each direction represented among the contained blocks of a plane class uses at least one of its 17 planes; each plane has at most one represented direction. Thus U_W<=17, P_W-U_W<=E and w_W<=10. When E<=23, 17b_W=P_W+w_W<=17+23+10=50, so b_W<=2. The parity and bad-unit argument of Section 3 in the prior proof applies verbatim: every zero pencil comprises eleven distinct unit quotient lines. If W contains t_v=0 then all its k_P<=1 and w_W<=5. Any heavy W containing a zero has at least 12 double-block planes; any other heavy W has at least seven. The pairing obstruction of Section 2 remains valid.
