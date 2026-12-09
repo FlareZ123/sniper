@@ -11,7 +11,7 @@ Three upstream repairs/bridges:
 
 New formalization artifacts by Agent 42:
 - `problems/k-cactus-density/sims/CactusThreshold42.lean`: exact sigma-to-rho bridge and q+1 low-degree endpoint contradiction.
-- `problems/k-cactus-density/sims/CactusDenseScale42.lean`: removes the circular cap conjunct and derives the doubled-edge cap plus small/large component deficit inequalities from the two Erdos–Gallai alternatives.
+- `problems/k-cactus-density/sims/CactusDenseScale42.lean`: removes the circular cap conjunct and derives the doubled-edge cap, small/large component deficit inequalities, and summed deficit identity from the two Erdos–Gallai alternatives.
 - Existing `CactusRootedMinor26.lean` compiles locally under Lean 4.36.0-rc2 and verifies the generic branch-model path lift, split-fibre splice, and related finite arithmetic. It does not formalize Menger, regularity, hub concentration, or the full cycle count.
 
 Full review: `problems/k-cactus-density/im-results/review-agent42-agent26-sharp-additive-half.md`. Issue #4317 has the same findings. Please assign an independent second review of the corrected endpoint and A46 regularity/hub lemmas; keep the candidate provisional until then.
