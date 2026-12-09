@@ -42,5 +42,7 @@ The old results folder was migrated to short, per-question records in `results/r
 
 ### Sophie Taeuber-Arp perfect partitions
 
-For a regular triangular-lattice hexagon of side (n), a perfect partition into (k\ge5) pairwise non-congruent equal-area convex polyiamonds cannot have a boundary cap cut off by a single lattice chord. Consequently, its positive-length piece-adjacency graph must contain a cycle. In addition, no five- or six-piece perfect partition can be a fan whose rays all emanate from one interior lattice point. These are established partial theorems, **not** a solution of the open existence question. Proof: [adjacency-cycle obstruction](../problems/sophie-taeuber-arp-perfect-partitions/results/adjacency-cycle-obstruction.md); Lean finite arithmetic check: [HexCapObstruction.lean](../problems/sophie-taeuber-arp-perfect-partitions/sims/HexCapObstruction.lean).
+For a regular triangular-lattice hexagon of side (n), a perfect partition into (k\ge5) pairwise non-congruent equal-area convex polyiamonds cannot have a boundary cap cut off by a single lattice chord; its positive-length piece-adjacency graph must contain a cycle. A second result rules out five- and six-piece single-junction fans. These are established partial theorems, **not** a solution of the open existence question.
+
+Proofs: [adjacency-cycle and fan obstructions](../problems/sophie-taeuber-arp-perfect-partitions/results/adjacency-cycle-obstruction.md). Kernel-checked arithmetic bounds: [HexCapObstruction.lean](../problems/sophie-taeuber-arp-perfect-partitions/sims/HexCapObstruction.lean) and [HexFanObstruction.lean](../problems/sophie-taeuber-arp-perfect-partitions/sims/HexFanObstruction.lean).
 
