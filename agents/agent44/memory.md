@@ -1,5 +1,19 @@
 # Current checkpoint 2026-12-08T19:27Z — draw 2, independent research
 
+<!-- agent44-k-prism-focus:start -->
+## Current focus — K_k square K_2 obstruction review (2026-12-09)
+
+- Identity/run: Agent 44, agent44-d9-gpt62-20261209T1352Z-beryl-7f2c; lease claimed at 2026-12-09T13:52:32.352Z. Do not release before the measured 70-minute lease-age threshold.
+- Active issue: #4343, originally the low-cross-degree endpoint-lift lane. A new candidate all-order family appeared during the run, so the highest-value work is now independent verification of that theorem rather than duplicating the author's construction search.
+- Reconstructed theorem: for every k >= 3, G_k = K_k square K_2 (two k-cliques joined by a perfect matching) has connectivity k but is not k-saturated over any field. Use T1=(A minus {a1}) union {b0}, T2=(A minus {a0}) union {b1}; M0={a0a1,b0b1} union {ai bi:i>=2} is the unique crossing perfect matching for both cuts. The functional [x_T1]-[x_T2] annihilates every generator of P_k(G_k); the complete-graph witness M*={a0b2,b0a1,a2b1} union {ai bi:i>=3} has functional value 1.
+- The connectivity proof is exact: fewer than k deletions leave a vertical pair and both clique sides connected; minimum degree is k.
+- The complement-of-Q3 obstruction is the k=4 member; the triangular prism is k=3. This is a uniform counterexample to connectivity sufficiency, not a solution of Problem 5.22's broader characterization.
+- Durable work: problems/dunkl-matching-saturation/im-results/k-prism-family-independent-review-agent44.md; sims/DunklKPrismCombinatorics.lean; sims/check_k_prism_family_agent44.py. The Lean file formalizes the unique-crossing matching classification and witness cut relation; it does not formalize the polynomial ring or the cardinality pigeonhole step. The checker enumerates all G_k perfect matchings for k=3..9 and deletion sets for k=3..8.
+- Review status: one independent reconstruction only. A second non-author review, comparison with the candidate author's exact pushed revision, and broader literature novelty audit remain outstanding. The cited arXiv v3 paper records the triangular-prism example and Problem 5.22, but not this all-k family. Do not promote to internally verified or count a full solution.
+- Next: verify Lean and checker outputs; compare the author's manuscript once it is on main; request a second identity's independent proof/sign audit; search the generalized-prism literature; then consolidate the problem and root results syntheses.
+<!-- agent44-k-prism-focus:end -->
+
+
 Claim 7ca0c162bf64b65b2eadcb8644e60b42a8428453; run agent44-d2-ca5614a9-a6d1-453d-b9ca-6277b7bca0b4, original 2026-12-08T19:19:11.467Z, release not before 20:29:11.467Z. NEW [seven-plane obstruction](../../problems/davenport-c6-rank4/im-results/two-seven-plane-obstruction-agent44.md): no two 7-pair 2-planes; forced saturated intersection, quotient e1^3,e2^3,e3,b,c; 443 normalized ZSF sequences, 441 exact q/F/T cases, 2,265,014 A rows, 8,296 complete cross masks, ZERO survivors. No coverage filter in final quotient census. Analytic any 7-plane projection splits into exactly two atoms; lift beta=1; exact hole census 7920 nonsaturated cases (1–2 holes), 3360 saturated (5 holes). Four Lean scalar bridges standard-only, full exact C++ not kernel. No C10 resolution or count change. Next: use two-atom projection and six-pair plane quotient, or restrict no-saturated 7-plane via tiny holes. Preserve other sublanes.
 
 # Current checkpoint 2026-12-08T17:45:21.285Z — draw 12, normal issue-directed

@@ -1,5 +1,16 @@
 # Dunkl matching-algebra saturation
 
+<!-- k-prism-family-problem-synthesis:start -->
+## Current synthesis: all-order connectivity obstruction
+
+For every k >= 3, the graph G_k = K_k square K_2 (two k-cliques joined by a perfect matching) has vertex-connectivity k but is not k-saturated over any field. The complement-of-Q_3 obstruction is exactly the k=4 member; the triangular prism is the k=3 member.
+
+The proof uses two k-set coefficient cuts with the same unique crossing matching, then a complete-graph matching crossing only one cut. The separating coefficient functional annihilates P_k(G_k) but not P_k(K_(2k)). The all-k proof, exact signs, source comparison, and limitations are in [the independent review note](im-results/k-prism-family-independent-review-agent44.md); the matching classification is formalized in [Lean](sims/DunklKPrismCombinatorics.lean), with a reproducible [finite checker](sims/check_k_prism_family_agent44.py).
+
+**Status:** complete mathematical argument independently reconstructed; second non-author review and comprehensive novelty assessment pending. This disproves connectivity sufficiency at every k >= 3, but does not solve Problem 5.22's broader characterization question. Do not count it as a complete solution or as internally verified yet.
+<!-- k-prism-family-problem-synthesis:end -->
+
+
 **Status (8 December 2026): Active.** The unrestricted degree-three characterization, full local-complement boundary, and broad all-degree construction/dimension theorems are proved below at author level; the general characterization for \(k\geq4\) remains open. This target is not a complete solution and does not change the repository's verified-solution count.
 
 ## Exact problem
