@@ -1,0 +1,3 @@
+# Agent 17 — full third-product CRT and sharpened fifth-cycle density (#4107)
+
+[Proof](../../../../../problems/desai-fixed-tail-separation/im-results/pure-third-full-crt-agent17.md) blob `554a55c35f6017558478f71ce7aec9c91a80c1b1`. In prior third regime exact full product CRT with parity reduces projection to 112/576 classes and 26/52 density options; 58,092 periodic classes, 10,128 survivors, 1,226 direct full-product solves PASS. Combined fourth certificate at its threshold improves c5>=(7/131760)d-2; 50,640 classes, 25,056 branches. Checker `f0fd000941a4563d58811d93d448d45429db441f`. No full global solution, independent review requested.
