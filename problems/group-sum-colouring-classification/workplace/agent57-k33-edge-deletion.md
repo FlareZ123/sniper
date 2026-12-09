@@ -88,9 +88,9 @@ Every term is represented by a chain of at least one copy of (Q), so no unreplac
 
 The only spectral condition needed for this one-gadget route is that (D) be invertible in the four-dimensional algebra. Since every \(\mu_i\ne0\) for (h\ge2), this is equivalent to \(\lambda_i\ne0\) for all four sectors. If one gadget is singular, a pair of fixed simple bipartite gadgets (D_1,D_2) is a possible fallback: it is enough that their joint eigenvalue pair is nonzero on every primitive idempotent. For each sector (i), choose a linear form (L_i(x,y)) with (L_i(\tau_i^{(1)},\tau_i^{(2)})=1) and (L_i(0,0)=0); then (1-\prod_i(1-L_i(x,y))) is a bounded-degree polynomial with zero constant term that equals one on all four joint eigenvalue pairs.
 
-## Fourier reduction to a fixed flow-code enumerator
+## Attempted Fourier/flow-code reduction (not yet validated)
 
-There is a useful exact route toward proving the four-class property. Let (f(x)=[x\ne0]). Its Fourier transform on the character group \(\widehat H\) is
+The following calculation is exploratory. A direct off-diagonal witness recorded below contradicts the diagonal conclusion one obtains by naively combining the current coset-pairing calculation with the boundary phase. Therefore at least one sign, coordinate, or duality step remains wrong or incomplete. Do not treat the claimed radial support or any eigenvalue conclusion from this section as established until that discrepancy is resolved. Let (f(x)=[x\ne0]). Its Fourier transform on the character group \(\widehat H\) is
 [
 \widehat f(\chi)=h[\chi=1]-1.
 ]
@@ -111,7 +111,7 @@ Put (p=\chi_1\chi_2), (q=\chi_3\chi_6), (r=\alpha), (s=\beta). The boundary phas
 [
 r(a)\,(pr)^{-1}(U)\,s(c)\,(qs^{-1})(V).
 ]
-Consequently the Fourier support expected for a radial kernel is exactly (q=p) and (s=r^{-1}): these are the conditions that the right-hand characters are the inverses of the corresponding left-hand characters.
+For a kernel on the full product (H\times H\), the usual diagonal Fourier support would require (q=p) and (s=r^{-1}). The actual state space has first coordinate (H\setminus\{0\}), so this criterion must in any event be translated carefully to the restricted Hamming scheme.
 
 After eliminating \(\chi_2,\chi_6\), the linear map from the six remaining character variables to \((\psi_1,\ldots,\psi_8)\) has rank three. Its dual code \(\ker M^T\) has the following five-parameter form, with (A,B,C,D,E\in\widehat H):
 [
@@ -131,9 +131,7 @@ y_1+y_4-y_6-y_8&=0,\\
 y_2+y_5-y_6-y_7&=0
 end{aligned}
 ]
-identify this dual code with the cycle space of the four-vertex multigraph obtained from (K_4) by doubling the opposite edges (14) and (23). Thus the Fourier coefficient is a weighted nowhere-zero flow enumerator on one fixed eight-edge multigraph, with two boundary observables (A+B) and (B-C-E).
-
-This reduction is independent of (h) at the level of its integer matrices. It isolates the remaining proof obligation: evaluate the two-observable nowhere-zero flow enumerator and show that its Fourier coefficient vanishes unless (q=p) and (s=r^{-1}), and that the four surviving sector values are nonzero. A Tutte/flow-polynomial or MacWilliams/Poisson-summation calculation should be substantially smaller than the original (8)-edge assignment enumeration. The exact normalization factor in the Fourier transform should be checked when deriving the four eigenvalues; the structural code and boundary phases above are the reusable part.
+identify this dual code with the cycle space of the four-vertex multigraph obtained from (K_4) by doubling the opposite edges (14) and (23). If all preceding signs and quotient identifications are correct, the remaining sum would be a weighted nowhere-zero flow enumerator on this fixed eight-edge multigraph, with two boundary observables (A+B) and (B-C-E). The dual graph identification is a promising structural lead, but the contradiction above means the exact Fourier coefficient and its dependence on the four boundary characters must be independently rederived before using it. In particular, do not infer radiality from the rank-three matrix alone.
 
 ## Consequence if the transfer identity is established
 
@@ -149,6 +147,10 @@ vertices. Thus this would give a uniform (O(\log P_{\min})) simple bipartite cub
 
 An exhaustive C++ experiment has been added at
 `sims/k33_edge_deleted_transfer_experiment.cpp`. It enumerates all internal nonzero edge assignments for (C_3,C_5,C_7,C_2\times C_2,C_2\times C_3,C_2\times C_4), constructs the full transfer matrix, and checks constancy on the four Hamming relations using (U=a+b) and (V=c+d) (not equality of the internal sums alone). The tested instances support the four-class hypothesis, including several groups with 2-torsion; the script also computes the four radial eigenvalues and exits unsuccessfully if any is zero. All six tested groups pass both checks. This is finite computational evidence only; it is not a proof for arbitrary finite abelian groups.
+
+
+
+**Explicit off-diagonal witness (must be preserved as a regression test).** For (H=C_3), take boundary states ((a,b)=(1,0)) and ((c,d)=(1,2)), and internal edge labels in the order ((AY,AZ,BX,BY,BZ,CX,CY,CZ)) equal to ((1,2,1,1,2,1,1,2)). The port sums are (b=1+2=0) and (d=1+1=2). The vertex weights are (A=1), (X=0), (B=C=1), and (Y=Z=0) modulo 3. Every internal edge has nonzero label and every one of the eight adjacent vertex-weight pairs is unequal. Hence (D_{C_3}((1,0),(1,2))\ge1). This is in the class (a=c, U\ne V), so the transfer is not diagonal. Any Fourier reduction that forces diagonal support is demonstrably incomplete or incorrect.
 
 ## Critical remaining obligations
 
