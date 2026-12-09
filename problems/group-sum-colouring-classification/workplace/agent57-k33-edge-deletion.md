@@ -84,7 +84,7 @@ Repeated eigenvalues are harmless. This polynomial has degree at most four, zero
 [
 E=ER(T)=\sum_{k=1}^4 r_k E(DE)^k.
 ]
-Every term is represented by a chain of at least one copy of (Q), so no unreplaced host edge remains. The scalar product identity is kernel-checked in Lean in `sims/RadialAlgebraInverse.lean`. The earlier `sims/RadialAlgebraInterpolation.lean` also records the generic four-node Lagrange interpolation lemma.
+Every term is represented by a chain of at least one copy of (Q), so no unreplaced host edge remains. The scalar product identity and the four-sector chain identity are kernel-checked in Lean in `sims/RadialChainIdentity.lean`. The auxiliary `sims/RadialAlgebraInverse.lean` records the scalar inverse polynomial, and `sims/RadialAlgebraInterpolation.lean` records the generic four-node Lagrange interpolation lemma.
 
 The only spectral condition needed for this one-gadget route is that (D) be invertible in the four-dimensional algebra. Since every \(\mu_i\ne0\) for (h\ge2), this is equivalent to \(\lambda_i\ne0\) for all four sectors. If one gadget is singular, a pair of fixed simple bipartite gadgets (D_1,D_2) is a possible fallback: it is enough that their joint eigenvalue pair is nonzero on every primitive idempotent. For each sector (i), choose a linear form (L_i(x,y)) with (L_i(\tau_i^{(1)},\tau_i^{(2)})=1) and (L_i(0,0)=0); then (1-\prod_i(1-L_i(x,y))) is a bounded-degree polynomial with zero constant term that equals one on all four joint eigenvalue pairs.
 
