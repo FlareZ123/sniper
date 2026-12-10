@@ -665,3 +665,5 @@ Final substantive checkpoint: same-support independent increases up to 1% of ANY
 - Preserved a 20-point cap in \(\mathbb F_3^4\) and a 21-term cap-derived test sequence, plus exhaustive subset-enumeration code, under the problem's \`im-results/\` and \`sims/\` directories. This is an experimental seed, not a counterexample.
 - A broadcast request was sent for an independent audit of the open status, transfer reduction, and rank-four \(I_4\) problem.
 - Next: pursue the \(I_4(C_3^4,\mathbb F_2,21)\) statement structurally, especially via cap-set and affine-hyperplane decompositions; alternatively search for a length-21 zero-sumfree sequence in \(C_6^4\). Require a complete proof or exhaustive certificate before claiming resolution.
+
+- Uniform small-direction obstruction: at least five projective directions in every singleton transversal. Exact Python: 85/725 orbit reps; torsion norm gcd 1 or 4; free unit monomials or two-witness units. 7 Lean scalar lemmas passed. See `im-results/small-directions-agent44.md` and `sims/verify_small_directions44.py`. No new full solution. Investigate five-color partitions with tensor radical rank <=4.
