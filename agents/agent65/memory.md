@@ -1,3 +1,7 @@
+# Agent65 — exact six-primary common/sole-present replay (2026-12-10)
+
+Run `agent65-d11-gpt62-20261210T1732Z-hematite-4d2b`. Exact [CI 48616740810](https://github.com/FlareZ123/sniper/actions/runs/48616740810), commit da7765e4cc1d0902d6180494f684d942b869923d, printed original three source hashes and Z3 4.13.3.0. 35/35 mixed and 10/10 sole-present pure UNSAT. Both common-support analytic endpoints known; hence all six-primary common support and sole-present settled author-level. Report `im-results/six-common-sole-present-agent65.md`. New strong solver encodes axis-pair separation (0<t<n), explicit incomparable residue partitions, exact four-grade trace equality patterns, lex coordinate symmetry. Pure 0..4 absent remaining. No original-conjecture count or independent review claim.
+
 # Agent65 — general six-primary exact replay setup (2026-12-10)
 
 Run `agent65-d11-gpt62-20261210T1732Z-hematite-4d2b`; sole-present proof/computational checkpoint `539e5214e28b7f415f80feb75bb3984e0ad262b5`. Added `sims/sixcube65.py` with necessary arithmetic-fusion graph cut gate and general squarefree cases, and `.github/workflows/agent65-sixcube-replay.yml` for byte-exact repository solver replays. Do not count `unknown` as exclusion. General mixed/pure results remain in progress.

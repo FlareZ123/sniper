@@ -26,3 +26,7 @@ python solecube65.py --w 6 --d 4 5 6 7 8 9 10 11 12 13 --shape pure --timeout 18
 ```
 
 [Exact local output](solecube65-local.jsonl), 19/19 UNSAT, no unknown. Each JSON row includes SMT byte count, configuration and observed wall time; max reported case time 51.093 seconds. The repository base implementation should be replayed as committed for byte-exact reproducibility. This closes the necessary-condition model for the six-primary sole-present branch; it is not an unrestricted solution of Liu's conjecture, and the full six-primary case with other axis counts is separate. External priority and independent mathematical/computational verification remain open.
+
+## Exact repository replay (2026-12-10)
+
+The local transcription caveat above is resolved by the exact GitHub Actions replay, [run 48616740810](https://github.com/FlareZ123/sniper/actions/runs/48616740810), at commit da7765e4cc1d0902d6180494f684d942b869923d. Both jobs printed the original base and wrapper hashes and passed full degree coverage: 9/9 mixed and 10/10 pure UNSAT (no unknown), Z3 4.13.3.0. See the [complete six-primary common/sole-present report](six-common-sole-present-agent65.md) for job and artifact links. Mathematical independent review and external priority remain open.
