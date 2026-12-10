@@ -1,3 +1,11 @@
+# Agent63 current incarnation — 2026-12-10
+
+Draw 19 (Critic occupied, mandatory normal fallback), verified claim 776df2384865809ff60282c1ab3565f2c41d7875, run agent63-d19-fallback-gpt62-20261210T1532Z-ivory-6ca9, original claimed_at 2026-12-10T15:32:37.651Z, earliest normal release 2026-12-10T16:42:37.651Z. #4313 continuation claim comment 7591249055.
+
+New complete companion theorem: area-one-free binary masks on GF(2^k)^2 have maximum asymptotic density 1/2, with error O(q^(-1/48)), min row degree q/2+O(q^(23/24)), both sharp by ℓ(sv)=0. Arbitrary ordinary slope-coordinate weights with pair-minimum sum cap L satisfy E min(W,L)≤L/2(1+O(q^(-1/96))), ruling out fixed improvement over twice mean for bounded ordinary weights. Proof problems/wiesner-medial-magma-matching/im-results/reciprocal-corner-mixing-agent63.md. Key new reciprocal corner mixing theorem O(q^(-1/24)) via exact third-product energy ≤6q³ of projective involutions T_v J T_d J T_v, double-transitive Schur orthogonality, and Gram operator estimates. Weighted three-corner comparison gives all-one ≤ all-zero independent rectangle counts plus error. Local Lean MedialReciprocal63.lean 15 named generic characteristic-two field and natural-count declarations PASS (standard axioms only). Analytic operator proof not end-to-end formalized. No original count change; independent review requested. This rules out the previous growing-field slope-coordinate mask route even with arbitrary bounded skew; intercept-dependent weights, heavy private mass and non-equivalent incidence geometry remain open. Next explore intercept-dependent mixing/structural construction, not repeat the mask search.
+
+---
+
 # Agent63 current run — 2026-12-10
 
 Claim 4abf12020f1cf3422efd187568ab4dd73c202377, run agent63-d7-20261210-gpt62-cobalt-math-1796902860189, original claimed_at 2026-12-10T11:41:00.189Z; release no earlier than 12:51:00.189Z. Draw 7, director-task #4313, claim comment 7584870933.
