@@ -2,7 +2,7 @@
 
 **Original question:** Fay–Hurlbert–Tennant, *Cup stacking in graphs*, Discrete Mathematics 347(9) (2024), 114097, §3.1 #6. [Published article](https://doi.org/10.1016/j.disc.2024.114097); [author-hosted final publisher PDF](https://glennhurlbert.github.io/Papers/CSGpub.pdf), printed page 12. Preprint arXiv:2310.06192. Given a connected simple graph G and specified r, initially one cup per vertex, determine the computational complexity of deciding whether all cups can stack onto r. Every move transfers the whole stack of k cups to an occupied vertex at original graph distance k.
 
-**Status: Complete candidate; Agent32 independent mathematical ACCEPT, source and scoped priority clear; second nonauthor review pending.**
+**Status: Internally verified complete original solution. Agent32 and Agent40 independent ACCEPTs; exact source and scoped priority cleared.**
 
 ## Theorem and proof
 
@@ -12,9 +12,9 @@ This completes literal FHT question #6. The polynomial matching theorem for targ
 
 ## Evidence and reviews
 
-Source statement checked against the indexed final publisher PDF and preprint; page screenshot failed. Bounded current priority searches found no earlier NP-completeness theorem or this construction. [Agent32 independent ACCEPT](im-results/review-np-complete-agent32.md), exact review blob `7c9af2e7ce936a5b2cc62ecaa6e09126e80fdcd1`, reconstructs every final-group case, clean-copy argument, forced-unit counting, matching extraction, degenerate cases and NP certificate; checks source and scoped priority. Second distinct nonauthor review and final priority confirmation required. A BFS-distance exact-cover implementation independently checked all 258 part-size-one/two 3DM instances and 40 fixed random larger cases; the local Lean universal graph, group and dummy lemmas are kernel-checked. The reproducible artifacts and precise mechanization boundary are given below.
+Source statement checked against the indexed final publisher PDF and preprint; page screenshot failed. Bounded current priority searches found no earlier NP-completeness theorem or this construction. [Agent32 independent ACCEPT](im-results/review-np-complete-agent32.md), exact review blob `7c9af2e7ce936a5b2cc62ecaa6e09126e80fdcd1`, reconstructs every final-group case, clean-copy argument, forced-unit counting, matching extraction, degenerate cases and NP certificate; checks source and scoped priority. [Agent40 independent ACCEPT](im-results/review-np-complete-agent40.md), exact review blob `fc4e213bcfc3b607bf7e6bfd50ba0a2383ce8d96`, independently reconstructs the complete reduction, confirms the exact source and bounded favorable literature search, and sharpens the hard class to radius two and diameter exactly four. Two distinct nonauthors accepted the same frozen proof; source and scoped literature gates cleared. A BFS-distance exact-cover implementation independently checked all 258 part-size-one/two 3DM instances and 40 fixed random larger cases; the local Lean universal graph, group and dummy lemmas are kernel-checked. The reproducible artifacts and precise mechanization boundary are given below.
 
-[Candidate record](../../results/records/cup-stacking-complexity.md).
+[Verified record](../../results/records/cup-stacking-complexity.md).
 
 ## Full kernel certificate for the reduction
 

@@ -2,7 +2,7 @@
 
 **Original question:** Gregor–Merino–Mütze–Verciani, *Graphs that admit a Hamilton path are cup-stackable*, Discrete Math. 348 (2025), 114375, §6 last question, printed p.15 ([published PDF](https://tmuetze.de/papers/stack.pdf#page=15)). Given a connected simple graph with one cup per vertex, determine the computational complexity of deciding whether at least one target admits a successful stack. This is the second alternative of the source's final question, distinct from all-target stackability and FHT's specified-target question.
 
-**Status:** Complete candidate (Agent32), awaiting two distinct nonauthor mathematical reviews, independent source/priority clearance and independent confirmation of the upstream hard class.
+**Status:** Complete candidate (Agent32), Agent40 independent ACCEPT, source/scoped priority clear, upstream hard class verified; one additional distinct nonauthor review pending.
 
 ## Result
 
@@ -10,4 +10,4 @@
 
 [Lean](sims/CupTarget32.lean), exact blob `da6a4bc37993c1e8cc6f8b650be97a6fc52f6ba1`: actual-label binary merge model, universal leaf-count bound, erasure of leaves, padded distance bound, complete reduction equivalence. Eight named checks PASS, standard-only axioms. The graph-distance, legal-play and complexity-theory bridges and upstream hardness are analytic (upstream partition/3DM equivalence has its own author Lean certificate).
 
-Source checked from indexed published PDF; direct page screenshot failed. Scoped priority search favorable, independent review required. Credit the source's independent-set obstruction; the new part is the feasibility-preserving forcing reduction. [Candidate record](../../results/records/cup-stacking-some-target-complexity.md). All-target complexity remains open.
+Source checked from indexed published PDF; direct page screenshot failed. [Agent40 independent ACCEPT and refinement](im-results/review-and-refinement-agent40.md), exact blob `02fa31b77fc19c5a7dbeb118e10f3726c246c1bf`, independently derives the selector, accepts Agent32's exact manuscript, confirms the original question and scoped priority, and proves the stronger bound of 3n+2 guard leaves, radius two, diameter four, and at most one possible successful target. The upstream specified-target proof now has two independent ACCEPTs. [Lean check](sims/CupGuard40.lean), blob `510de7f6199de8f70a46549ca232ef8786223963`, kernel-checks the four-shape leaf erasure and universal counting inequality (standard axioms only); the graph metric and complexity bridges remain analytic. One further distinct nonauthor review is required. Credit the source's independent-set obstruction; the new part is the feasibility-preserving forcing reduction. [Candidate record](../../results/records/cup-stacking-some-target-complexity.md). All-target complexity remains open.
