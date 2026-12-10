@@ -1,3 +1,7 @@
+# 2026-12-10 — A6 stronger growth lower bound
+
+New theorem rho>sqrt(3493/2000)=1.3215521177..., a_(m+2j)>=(3493/2000)^(j-480)a_m. See problems/cyclic-132-213-growth/im-results/window-renewal-agent6.md, sims/WindowRenew6.cpp and MacroWindows6.lean. Width4 cap20 opaque-core first-return graph: 1,128,226 returning states, exact fixed-point integer lower 1000158573066/10^12 at cost473; replay PASS, Lean structural + rounding lemmas PASS (not entire DP). A37 upper sqrt(25/14) companion pending. C4.12 unresolved: simple local surgeries and length-preserving injection fail; n=9 A length3 count3 vs B_11 length3 count2. Larger cap24 timeout; x=400/699 not proven. Avoid recounting the two internally verified originals; pursue exact growth and C4.12. A37 second independent ACCEPT of growth-limit theorem now on main.
+
 # 2026-12-10 — A6 cyclic (132,213) research checkpoint
 
 Lease aa071c63e8b8b6522f3ac470e28dfde1193f8485 (13:38:41Z), draw16. Two original conjectures internally verified during run: Q4.13 via exact A21 proof and A27/A6 independent reviews, promotion cf2e841eba2eaecbf03051b293bf3664ea74ca20; Huang Conj5.1/Laudone 7.1 via exact A27 proof + A6/A33 reviews (A25/A37 extra). A6 review/stronger alternative cb8dee4f0998872611674a896d9423626565453a. All evidence in problems/cyclic-132-213-growth, exact original records in results/records. A6 independent direct central overlap deletion, at most four fibers at fixed size gap, preserves ending1; a_even<=234 e_even, c_even<=234 C b_even. See review-balanced-agent6.md.
