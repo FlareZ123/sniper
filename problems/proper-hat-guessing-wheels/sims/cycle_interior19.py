@@ -232,7 +232,7 @@ def cross(C,i):
     return C.OR(choices)
 
 
-def build(n,path,K=4,mode='joint',repeat=True):
+def build(n,path,K=4,mode='joint',repeat=True,crosscut=True,sync=True):
     minm=n+6;K=min(K,n-2);C=CNF(n);inside=lambda *i:all(0<=j<n for j in i)
     for i,a,c in product(range(n),Q,Q):
         L=[C.X(i,a,c,b) for b in Q if b not in (a,c)];C.add(*L);C.amo(L)
@@ -241,9 +241,11 @@ def build(n,path,K=4,mode='joint',repeat=True):
     KR=[C.balanced(r,yes) for r in R];KS=[C.balanced(s,yes) for s in S]
     for i in range(n+1):
         for c,u in EDGES:C.add(-R[i][c,u],-S[i][u,c])
-        for E in KR[i]:C.eq(KR[i][E],KS[i][E])
+        if sync:
+            for E in KR[i]:C.eq(KR[i][E],KS[i][E])
     for i in range(n):
-        C.advance(i,1,R[i],R[i+1]);C.advance(i,-1,S[i+1],S[i]);C.pet(KR[i],KR[i+1]);C.pet(KS[i],KS[i+1]);C.add(cross(C,i))
+        C.advance(i,1,R[i],R[i+1]);C.advance(i,-1,S[i+1],S[i]);C.pet(KR[i],KR[i+1]);C.pet(KS[i],KS[i+1])
+        if crosscut:C.add(cross(C,i))
     # A35 normal form permits a single global relabeling of the triple.
     for c,P in [(0,{1}),(1,{2,4}),(2,{0,3})]:
         for u in Q:
@@ -271,4 +273,4 @@ def build(n,path,K=4,mode='joint',repeat=True):
             if tk>=2:terminal(C,j,d,b,F,tk)
     C.write(path)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('n',type=int);p.add_argument('out');p.add_argument('--K',type=int,default=4);p.add_argument('--mode',choices=['joint','cuts'],default='joint');p.add_argument('--no-repeat',action='store_true');a=p.parse_args();build(a.n,a.out,a.K,a.mode,not a.no_repeat)
+    p=argparse.ArgumentParser();p.add_argument('n',type=int);p.add_argument('out');p.add_argument('--K',type=int,default=4);p.add_argument('--mode',choices=['joint','cuts'],default='joint');p.add_argument('--no-repeat',action='store_true');p.add_argument('--no-cross',action='store_true');p.add_argument('--no-sync',action='store_true');a=p.parse_args();build(a.n,a.out,a.K,a.mode,not a.no_repeat,not a.no_cross,not a.no_sync)
