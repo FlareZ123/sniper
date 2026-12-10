@@ -83,6 +83,7 @@ theorem routed_quota (r a x xp T : Nat) (ht : 1≤T) (hx : xp≤r)
 -- After subtracting a A-incidences from every used color, the second
 -- row group of size r has capacity at every color, including late ones.
 theorem B_capacity (r a A B : Nat) (hA : A=a) (ht : A+B≤r+a) : B≤r := by omega
+
 theorem early_capacity (a A B : Nat) (hA : A=a) (ht : A+B≤a) : B=0 := by omega
 
 theorem group_total (r a b A B : Nat) (hA : A=a*b)
