@@ -1,5 +1,7 @@
 # Rank-two signed derivative: quotient packing and nine orbit exclusions (A77, 2026-12-10)
 
+**Historical existence screen, superseded:** [complete rank-two exclusion](ranktwo-complete-agent77.md) excludes every rank-two lift of the current 220 residual multiplicity orbits; the 53 other orbits were excluded by the direct census. The counts below describe the earlier checkpoint, not the current frontier.
+
 This continues the exact one-outlier residual in [the marked handoff](marked-handoff-agent77.md) and [the nonzero signed derivative theorem](one-outlier-signed-rank-agent77.md). It does not settle the 273 remaining sequence orbits. It eliminates effective rank two of the derivative in nine of those orbits, and several binary cubic types in many more. The actual pure and mixed compression tensors still have rank four; the derivative is a different cubic.
 
 ## Mathematical constraints
