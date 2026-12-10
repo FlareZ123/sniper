@@ -224,7 +224,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Random broken-cycle mean asymptotics](broken-cycle-mean-asymptotics/README.md) | Open for research | Significant partial theorem; review and priority pending |
 | [Random MST optimal pair-correlation constants (Gupta Problems 7.1/7.2)](random-mst-correlation-optimum/README.md) | Open for research | Open exact constant |
 | [Rational circular consensus division](circular-consensus-rational-arcs/README.md) | Open for research | finite-order exact Q* outside one residue |
-| [Rational-kernel Bernstein order (Nielsen P5.3.1(b))](rational-bernstein-tail-resonance/README.md) | Open for research | The unrestricted fixed-width, arbitrary-center rational frontier remains open. |
+| [Rational-kernel Bernstein order (Nielsen P5.3.1(b))](rational-bernstein-tail-resonance/README.md) | Open for research | Exact resonant support thresholds and logarithmic obstructions now cover circles and affine ellipses; the unrestricted off-resonance arbitrary-center frontier remains open. |
 | [Real Golomb rulers: equality of real and integer optima (Notik §10)](real-golomb-ruler-equality/README.md) | Open for research | The general equality question is open on the bounded literature screen as of 2026-12-08. Notik proves n&lt;=10; Genkin subsequently proves n=11,12; Park–Ara… |
 | [Real parts of chromatic roots (Dong–Koh–Teo 2005)](chromatic-real-part-bound/README.md) | Open for research | Open in general |
 | [Real trinomial and Chebyshev-trinomial closure](real-trinomial-closure/README.md) | Open for research | original open |
