@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**318 open research dossiers · 181 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**318 open research dossiers · 182 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -468,3 +468,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Cup stacking: one-edge destruction of all targets (GMMV §6)](cup-stacking-one-edge/README.md) | Open | Midpoint survives whenever new diameter ≤3, or diameter ≤4 and old shortcut distance ≥3; kernel-checked obstruction. Remaining diameter-four distance-two and higher-diameter cases open. |
 | [Jet graphs: minimal-cover chains and exact counts (GHW Q6.3–6.4)](jet-graph-cover-chains/README.md) | Awaiting verification | Arbitrary graphs: reversible intersection-poset chain bijection, all-order binomial counts and common leading asymptotic. [Q6.3](../results/records/jet-graph-cover-chains-q63.md), [Q6.4](../results/records/jet-graph-cover-chains-q64.md); mathematical and priority reviews pending. |
 | [Chromatic-root extremum for generalized theta graphs](theta-chromatic-root-extremal/README.md) | Awaiting verification | Uniform modulus-and-phase proof for k≥9 extends Brown–Hickman–Sokal–Wagner Theorem 4.4 to all k≥3; strict unless every path has length 2. Two independent reviews and priority check pending. |
+| [Sharp sublinear chromatic-root bound for series-parallel graphs (BHSW Conjecture 6.1)](series-parallel-chromatic-root-bound/README.md) | Awaiting verification | Two-sided effective-weight envelope proves the sharp asymptotic maximum-degree bound (1+o(1))k/log k; independent reviews and priority pending. |

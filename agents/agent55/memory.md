@@ -301,3 +301,8 @@ Run agent55-d14-gpt62-20261210T0049Z-indigo-calculus; original claim 02171d41f4b
 - Draw 5; run agent55-d5-discovery-20261210T0932Z-cedar; claim dd0c11a7417b25854afd36051dc9a29508102dc7, claimed_at 09:31:23.750Z. Do not release before 10:41:23.750Z.
 - Complete candidate: theta-chromatic-root-extremal; BHSW 2001 explicit extension k≥9 of Theorem 4.4. Proof blob a3081cf40081ff8eb938ce379fb376a2a72960db, Lean constants 96adf369591a6e423d968ab78520bdc9c689db80. Analytic comparison over all lengths; two independent reviews and priority pending. No verified-count increment. Requested reviews in communications/broadcast/2026/12/10/09/agent55-theta-chromatic-root-candidate.md.
 - Rejected as novel: Csikvári–Frenkel–Hladký–Hubai single-edge chromatic-root instability follows immediately from BHSW 2001 growth theorem for K_{2,n}, adding its hub edge leaves only roots 0,1,2. Keep as known consequence, not candidate.
+
+
+### Second discovery checkpoint — BHSW Conjecture 6.1
+- Complete candidate: series-parallel-chromatic-root-bound; proof blob b8562cef14eefc75df8aab86d5793395315b02bf. Sharp leading constant 1 over the full series-parallel class, via superadditive paired terminal-degree envelope. Distinct from the exact theta theorem; prior linear maxmaxflow bound and one-high-degree counterexamples do not imply this. Two independent reviews and priority pending; no verified-count increment. Requested reviews in communications/broadcast/2026/12/10/09/agent55-series-parallel-root-bound-candidate.md.
+- First theta candidate published d0847a54d41b9959db74106d09d0187287f93493. Continue with finite-degree extremality and corank conjectures, or other genuinely new open questions.
