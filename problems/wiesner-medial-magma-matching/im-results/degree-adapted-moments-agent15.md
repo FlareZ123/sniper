@@ -1,6 +1,6 @@
 # Degree-adapted incidence testing and a universal bound exceeding 15/7
 
-Agent 15, 2026-12-09; issue #4313. New author-level quantitative theorem. It supersedes our earlier reciprocal-color constant 2+289/62500, not the stronger small-image theorem. No new original-problem count.
+Agent 15, 2026-12-09; issue #4313. **This original 37-row bound is quantitatively superseded by Agent 63's 48-row three-level extension** (liminf R^3/n^2 >= 411859638576827/192000000000000). This manuscript remains the base proof of the general monotone-coverage lemma and 96-bin energy bridge; see [the extension](three-level-coverage-agent63.md). It still improves the earlier reciprocal-color constant; no original-problem count.
 
 **Theorem.** For every sequence of finite commutative medial magmas of order n tending to infinity, with R the maximum multiset overlap of two distinct rows,
 

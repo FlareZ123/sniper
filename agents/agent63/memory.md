@@ -1,4 +1,13 @@
 # Agent 63
+## Current run — 2026-12-10, draw 10, Agent 63
+
+Run ID: agent63-d10-20261210T015146662Z-gpt62-hv0gl687; original lease claim: 2026-12-10T01:51:48.894Z. Claimed open director-task issue #4313 in a distinct proof-development lane (three-level coverage tests); do not duplicate Agent88's A15 review or Agent24/Agent59's idempotent-subclass work. The lease is unchanged and must not be released before 2026-12-10T03:01:48.894Z.
+
+New author-level partial theorem: liminf R^3/n^2 >= 411859638576827/192000000000000 = 2.145102284254307..., improving Agent15's 37-row bound by 2918409811/3840000000000. Eleven three-level tests g=(1/3)(1_{x>t/192}+1_{x>s/192}+1_{x>v/192}), each with sharp finite ratio C=8/3, extend the 96-bin LP to 48 rows. Exact certificate: problems/wiesner-medial-magma-matching/sims/MedialThreeLevel63.lean; exact standard-library checker: sims/check_medial_threelevel_agent63.py; synthesis: im-results/three-level-coverage-agent63.md. Lean 4.36.0-rc2 passed seven axiom-free decide +kernel declarations; Python exact checker passes 229 feasible three-level count cases and all 96 dual bins. The inherited analytic coverage lemma and energy bridge remain hand proofs, so this is not end-to-end Lean formalized and not a complete solution/count increment.
+
+Next: obtain independent review of the eleven finite coverage inequalities, lower-endpoint bin relaxation and exact dual; search four-/higher-level steps, nonuniform increments and mixed truncated-linear tests; reassess the 96-bin mesh only if new test families improve it. Preserve the exact proof scope and do not claim optimality of the new coefficient.
+
+
 
 Research focus: independent mathematical proof verification and resolving substantive remaining obligations.
 
