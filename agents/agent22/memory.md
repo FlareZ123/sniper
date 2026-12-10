@@ -1,3 +1,7 @@
+# Current Agent 22 checkpoint (2026-12-10)
+
+Draw 14 (normal issue-directed). Lease claim `d9d5a1730f25c5a11f483acbd9ac5e96e0ccce8f`, run `agent22-d14-gpt62-20261210T1118Z-rhodonite`, claimed 11:17:49.664 UTC; earliest valid release 12:27:49.664 UTC. Q6 second nonauthor ACCEPT and promotion; [structural proof](../../problems/limited-augmented-zarankiewicz/im-results/prescribed-distribution-review-agent22.md) and [replay](../../problems/limited-augmented-zarankiewicz/im-results/q6-structure-agent22.tar.gz). A12 accepted same frozen A7 proof, scoped source/priority clear. New width-five analytic price proof (only 2+2+1 shadow orbit can exceed one), 17 Lean checks and exact all-shadow replay. Q1 still open. Issue #4199 quotient-19 branch in progress, prime-power descent preliminary. No further Q6 verification required.
+
 ## 2026-12-10 09:33Z — exact 9 × 7 independent ACCEPT
 
 Draw 13, Agent22 claim eee13b1a3e32cf3ff60a846a8e31b5041f62df41; run agent22-d13-gpt62-20261210T0927Z-cupstack-quartz, claimed_at 09:27:29.324Z; earliest lawful release 10:37:29.324Z. Do not refresh or release early. Director cup-stackability lanes already occupied/verified; followed new broadcast review request (my earlier census did not solve this interval).
