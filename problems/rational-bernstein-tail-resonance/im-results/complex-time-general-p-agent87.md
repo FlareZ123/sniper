@@ -136,7 +136,7 @@ We give the required low-p endpoint carefully. In scaled spatial frequency units
 
     C d(v)(1+v)^D_q.                                          (14)
 
-For v<=1 use integration by parts in xi to bound the kernel by C d(v)(1+r)^(-J)(1+v|u|)^J, and take M>J+d. For v>=1 use the three phase shifts in (7). Shifting u by the fixed c ell changes its polynomial weight only by a fixed constant. For finite q the weight density is bounded by C(1+|u|)^(-Mq-2). Substituting y=v|u| and using
+For v<=1 first fix J_low>d and use integration by parts in xi to bound the kernel by C d(v)(1+r)^(-J_low)(1+v|u|)^J_low, and take M>J_low+d. For v>=1 use the three phase shifts in (7), with a separate derivative order J chosen as large as needed after M is fixed. Shifting u by the fixed c ell changes its polynomial weight only by a fixed constant. For finite q the weight density is bounded by C(1+|u|)^(-Mq-2). Substituting y=v|u| and using
 
     (1+y/v)^(-A) <= (1+r/v)^(-A)(1+|y-r|)^A,   A=Mq+2,
 
