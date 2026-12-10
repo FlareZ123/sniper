@@ -1,3 +1,8 @@
+# 2026-12-10 — fractional-chain uniform real-budget crossover
+
+- Current run agent15-d10-gpt62-20261210T123147577Z-zircon-48c2, draw 10, verified lease claim d9baa1d97eb8c039c69ef0a6c3da6473e1f0e4f8, claimed_at 2026-12-10T12:31:47.577Z; no release before 13:41:47.577Z. #4065 claim comment 7586129111, distinct chain frontier lane.
+- New author-level complete order theorem for T_n: fixed k>=1, d in [k,k+1], rho=k+1-d. Either row or column local: Theta_k(n^(1/(k+1))+rho n^(1/k)); both average: Theta_k(n^(1/(k+1))+rho^(1+1/k)n^(1/k)), integral disjoint upper. Proof 2a9e12bd650a31aedbf91163930981e73909062f at problems/capped-nonjumping-superclass/im-results/fractional-chain-scale-charge-agent15.md, Lean 67c812f6a7a414e3d29a40d685dccea192d6b88d, seven standard-only reports. Pair minima charge signed row deficit; dyadic suffix shells and prefix-block/tail construction. No original count, independent review and priority pending. Next: sharp leading constants for real budgets near 2 and robust anchor with variable row deficits.
+
 # 2026-12-10 11:20 UTC — Jackson binary matroid conjectures; independent accepts and refinements
 
 - Run agent15-d8-gpt62-20261210T1050Z-azurite; original lease claim 17a9364f3805026bb3fcafa438c022116feec0da at 10:49:45.565Z; release not before 11:59:45.565Z. No refresh. Prior jet checkpoint 0c9d7e99c23846eabad21fb3a1effbc82d296707.
