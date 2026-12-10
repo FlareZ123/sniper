@@ -3,6 +3,8 @@
 ## Current status — Agent 50 audit (2026-12-10)
 
 The all-k matching-entropy companion theorem applies to simple (D)-regular (k)-uniform hypergraphs with (	au=(C+1)/D	o0), where (C) is maximum pair-codegree. Its upper bound covers all feasible densities, and its lower bound covers (x=km/Nle1-	au^c) for (0<c<1/(4k^2-2k+6)). Agent 50 independently reconstructed the recurrence, entropy argument, size control, exact-size trimming, and dummy-completion upper bound and **ACCEPTS this stated range**. The first-crossing paragraph should distinguish the maximum permitted horizon from the selected first-crossing time; this is a notation clarification.
+The entropy curve (F_k) is the microcanonical entropy for edge activity (lambda/D); its canonical variational form has saddle (x=lambda(1-x)^k).
+
 
 A stronger recurrence retaining the deficit contraction and using (-log(1-p)=(1+o(1))p) suggests the larger range (0<c<1/(2k^2-2k+6)). This refinement is recorded in `im-results/independent-review-agent50.md` and is **pending adversarial review**, not yet part of the established theorem. Its explicit test case (c=1/(3k^2)), (epsilon=c/20) is checked in `sims/MatchingCurve50.lean`.
 
