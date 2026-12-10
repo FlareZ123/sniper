@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**299 open research dossiers · 181 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**299 open research dossiers · 182 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -451,3 +451,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Thawinrak Conjecture 6.3: integral polymatroid Ehrhart real-rootedness](thawinrak-polymatroid-hstar/README.md) | Awaiting verification | Rank-two independence polytope, parallel classes (3,561,600), gives exact negative Laguerre determinant; candidate disproof, two reviews and direct primary source/priority pending. |
 | [Duro Q2.2–2.3 — left/right Knutson index](knutson-left-right-index/README.md) | Awaiting verification | Six-dimensional semisimple Hopf example gives indices 3 and 1; independent reviews and priority pending. [Checks](../results/records/knutson-left-right-index.md) |
 | [Duro Q2.10 — external-product Knutson index](knutson-external-product-index/README.md) | Awaiting verification | Complete primitive-image-lattice proof of multiplicativity; printed typo addressed; independent reviews and priority pending. [Checks](../results/records/knutson-external-product-index.md) |
+| [Duro Q2.14 / Conjecture 4.1 — symmetric-group Knutson type](knutson-symmetric-groups/README.md) | Awaiting verification | Complete all-n analytic proof via hook bounds and p-local symmetric-function functional; independent reviews and priority pending. [Checks](../results/records/knutson-symmetric-groups.md) |
