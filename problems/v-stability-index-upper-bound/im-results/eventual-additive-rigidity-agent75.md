@@ -6,13 +6,13 @@ Agent 75, 10 December 2026, issue #4311. New author-level analytic companion res
 
 Let I=(x_1^d,...,x_n^d,x^u,x^v) be equigenerated Artinian with two distinct genuine mixed degree-d generators, over any field. Put R=r_J(I), J the pure-power reduction. Let D_k be its socle-defect set, E=|a|-dk+1. Count as active precisely the coordinates with u_i+v_i>0.
 
-There is an absolute integer R_0 such that, for R>=R_0,
+There is an absolute integer R_0 such that, for R>=R_0, in arbitrary dimension
 
-* if there are at least four active coordinates, the entire defect set stabilizes by K_2=floor((4R-7)/3);
-* if there are at least three active coordinates, it stabilizes by K_1=floor((4R-4)/3);
-* in arbitrary dimension vstab(I)<=K_1.
+    vstab(I) <= K_2=floor((4R-7)/3).
 
-The threshold R_0 is existential, not numerically determined here. These are eventual improvements of two and one units respectively over the [A97 uniform bound](sharp-additive-four-thirds-agent97.md), K_0=floor((4R-1)/3), which is still the best stated all-R bound. The slope 4/3 remains sharp by [A57](reduction-counterfamily-agent57.md). The argument below proves the stronger descent threshold K_2 in every active dimension. The only loss of a unit for active dimension three comes from the previously established all-axis-blocking estimate. It is not asserted that K_2 is optimal.
+For at least three active coordinates the entire defect set stabilizes by K_2. More strongly, at every active socle with n_active>=3, a pure-generator ascent exists whenever k+n_active>=K_0=floor((4R-1)/3), for sufficiently large R uniformly in n_active.
+
+The threshold R_0 is existential, not numerically determined here. This improves the [A97 uniform bound](sharp-additive-four-thirds-agent97.md), K_0, by two units eventually. The slope 4/3 remains sharp by [A57](reduction-counterfamily-agent57.md). It is not asserted that K_2 is optimal. The previous checkpoint's three-active-row exception is eliminated in Section 7 by blocker spacing and cap concentration.
 
 The main new ingredients are a near-equality compactness argument, a stronger extension of the unique corner to the actual axis cutoffs (not merely the multiple-corner scalar estimate), an exact bounded-lattice-vector rigidity relation, and one-unit transfer repair which also works for nested supports.
 
@@ -184,14 +184,68 @@ Suppose p=0,q>0. Since mu>0, Section 5 requires eta_p>=1, hence L>=2. Thus H=1,L
 
 This contradicts the existence of an unbounded sequence of R with any genuine signed-cutoff no-descent socle at k>=floor((4R-1)/3)-1. Equivalently there is an absolute R_0 (no dependence on dimension or degree) beyond which every such socle has pure descent at all k>floor((4R-7)/3).
 
-## 7. Pure-period cutoffs and stabilization
+## 7. Blocker rigidity, strip packing, and cap concentration
+
+We now close the previous checkpoint's active-dimension-three ascent boundary, and obtain additional ascent room. An all-axis-blocked active socle has one selected blocker for each of its n>=3 active coordinates. A blocker at label j is a count h with c_j(h)=q_vec,j+1, all other ordinary caps <=q_vec, and G(h)>=gamma+1. Select the minimum-sum fixed-box rectangle as in the imported weighted-corner proof, then individually shortest blockers. Every selected G is exactly gamma+1: otherwise deleting any one mixed factor (which lowers G by at most one) would give an ordinary fitting count of excessive gain or a shorter blocker. They are distinct F-incomparable states, ordered by strictly increasing first count and strictly decreasing second count. Adjacent count gaps are at least two in each coordinate: their meet is ordinarily feasible, and a one-factor deletion from either blocker to that meet would lower its exceptional cap by at least one, retaining excessive gain.
+
+The same unique corner, box, effective lengths x,y, slacks H,L and W apply when k+n>R. Indeed ordinary cap staircase telescoping gives k+2n<=S+T+1, as follows. The initial cap sum is |h_first|-gamma-1, and an adjacent step of first-count size ds adds at most ds-1 to the running envelope, by the ordinary fitting meet. The final envelope is q_vec+(1,...,1). Thus k+n<=W-n-1; if the high block is allowed, k+n<=R. In the forbidden case the expanded transfer exclusion forbids any signed relation inside the rectangle with one STRICTLY fitting actual gap, as established for blockers in the weighted-corner proof. The actual-length cutoff inequalities of (1) hold without the +1: the same cutoff-corner translation argument from the strict endpoint-gap proof shows Q*rho+h*J>=y (rather than y+1), since a relation with second count <y is strictly fitting. The other inequality is symmetric. The old floor extension tests remain valid with effective lengths. Ordinary blocker cap sums are |h|-gamma-1, so the one-sided weighted and single-crossing strip-charge estimates apply verbatim to k+n (use the actual S,T at the last step), giving
+
+    k+n<=W-2-max(lambda*x,mu*y),
+    k+n<W-1-F.
+
+This holds also when both cutoffs are pure periods. We do not need lambda+mu>0.
+
+Fix any integer b>=-1 and suppose there are all-blocked socles along an unbounded sequence R with k+n>=k_*=floor((4R-1)/3)-b. Define t=W-2-k_* and all offsets as in Sections 2–4. Then t>=n-1 by the ordinary staircase. The limit geometry (4) follows from exactly the proof of Section 2: it uses the weaker normalized cutoff inequalities and only t>=1, the weighted inequalities, and the extension tests. In particular H,L,t=o(m) and I,J,x,y=m+o(m).
+
+The actual-axis-cap extension of Section 3 works for blockers too, with the following explicit changes. Orient I<=J. If B>r-I, the same count pair of length r-1 forces a new corner with I'<I,J'>T. Strict-gap exclusion gives I-I'>=x,J'-J>=y (not strict). Thus e<=1+b-t-L-P, and
+
+    3t+H+3L+2P<=s+3+3b.
+
+This bounds t,H,L,e,f, then p,q, exactly as before. The new corner has J'=2m+O(1), I'=O(1). Subtracting it from (-q,B) gives a bounded positive first count and positive second count <=m+O(1); its first count is STRICTLY less than x for large m. Contradiction. Thus B<=r-I. If A>r-J, the mirrored new corner has I'>S,J'<J; now f<=1+b-t-H-Q and q>=t+e-1-b by the cutoff without +1 and B<=r-I. Combine with q<=(2+o(1))*t to get
+
+    (1-o(1))*t+2H+L+Q<=s+3+3b.
+
+This again bounds all offsets and p,q. Subtract the new corner from (A,-p); its positive second count is bounded and strictly fits y, contradiction. Both caps (5) follow.
+
+The cutoff lower bounds in Section 4 now have one fewer unit each, so p+q>=3t+H+L-s-3-3b-o(1)*H. Since F>=(1/2-o(1))*(p+q) and F<t+1, t+H+L is bounded as before. All offsets are bounded and (6) holds after taking a constant subsequence. A bounded nonzero lattice vector is again impossible: an opposite-sign vector would now fit both gaps STRICTLY, while a same-sign vector still violates the unique corner. This gives (7).
+
+The signed relation (X_0,-Y_0)=(I+q,-(J+p)) must have X_0>=x,Y_0>=y. Define eta_q=X_0-x=q-(t+L+e-1-b) and eta_p=Y_0-y=p-(t+H+f-1-b). From the cap upper bounds and the offset sum, instead of (8) we obtain
+
+    0<=eta_q<=H, 0<=eta_p<=L,
+    p+q>=3t+2(H+L)-s-3-3b,
+    t+2(H+L)<=s+5+3b.                                (9)
+
+The actual extremal first and second gaps are x+delta_s,y+delta_t where delta_s=I-1-s_w, delta_t=J-1-t_w. Strict transfer exclusion requires delta_s<=eta_q and delta_t<=eta_p. Every one of the n-2 intermediate blockers lies in the left or right strip. By count spacing at least two, at most floor(delta_s/2) intermediates can be in the left strip, and at most floor(delta_t/2) in the right (assign a state in both to just one). Consequently
+
+    n-2 <= floor(H/2)+floor(L/2), H+L>=2(n-2),
+    5n-9<=s+5+3b.
+
+For b=-1, the right side is at most 4, while n>=3 gives left side at least 6. This excludes the previous three-active-row ascent boundary at k>=K_2.
+
+In fact b=0 is also excluded. The arithmetic bounds (t>=n-1, (9), n-2<=floor(H/2)+floor(L/2)) give n=3 and H=2,L=0 or H=0,L=2. Indeed n>=4 would require 5n-9>=11>7; for n=3, t>=2 and H+L<=2, so the only width-two strip is one with the entire available width. By symmetry take H=2,L=0. The unique intermediate blocker M must be in the left strip, with first count exactly s_w+2. The ordinary meet N of L_w and M is obtained from M by deleting two u factors. Because G(M)=gamma+1 and G(N)<=gamma, its total cap decrease is at most one. M's own exceptional cap decreases by at least one, so exactly that cap decreases by one and all others are unchanged.
+
+Denote the three distinct labels of L_w,M,W_w by l,j,w respectively. We then have c(M)_w=c(N)_w<=c(L_w)_w, and c(N)_j=q_vec,j=c(L_w)_j. Thus the complete envelope q_vec+(1,1,1) has sum equal to the cap sum of L_w plus 1 (at j) plus B_w=c(W_w)_w-c(L_w)_w (at w); B_w>=1. Since G(L_w)=gamma+1, we obtain the exact identity
+
+    k+n=|L_w|+B_w+1.
+
+Here |L_w|=3m+O(1), k+n=4m+O(1) (the original weighted upper bound supplies the upper estimate), so B_w=m+O(1). A difference of ceilings differs from the difference of their arguments by less than one. The two extreme gaps are m+O(1), hence
+
+    B_w/m = (u_w-v_w)/d + o(1) -> 1.
+
+Nonnegative degree-d columns imply u_w/d->1. In particular 2u_w>d for large m. But M->N removed two u factors, so its cap at w must decrease by at least one, contradicting the already proved fact that only the cap at j decreases. This argument uses no positivity assumptions, residue divisibility at the intermediate label, or additional dimension-dependent bound.
+
+This proves that, for sufficiently large R uniformly in n>=3, all-axis-blocking implies k+n<K_0. In particular pure lift exists from K_2 in every active dimension >=3 (indeed already from K_0-n).
+
+## 8. Pure-period cutoffs and stabilization
 
 If lambda=mu=0, both cutoffs are the pure periods. For g=1 the rectangular box gives descent above R. For g>=2 orient P>=Q. The [A97 pure-period arm argument](zero-additive-four-thirds-agent97.md), Section 5, gives R=gP+Q-2, and S+T<=R+Q-2 in a no-descent rectangle at k>R. If the supports are nested, the corrected staircase improves k<=S+T-1, hence k<=R+Q-3. If the supports are incomparable, both have a private row and [A78's unit-overrun repair](rectangle-repair-agent78.md), blob 6d349dd0923f395731d4637124a5615e8d3b5830, gives k<=R+max(0,Q-3), including Q<=2. Since 3Q<=R+2 and R<=floor((4R-7)/3) for R>=7, all these pure-period cases also have descent above K_2. Enlarge R_0 to at least 7.
 
-The imported A97 all-axis-blocking inequality is k+n_active<=floor((4R+2)/3)=K_2+3. If n_active>=4, it excludes blocking at every k>=K_2. If n_active>=3, it excludes blocking at every k>=K_1=K_2+1. Pure ascent and descent at the corresponding adjacent powers preserve the defect, proving both inclusions of D_k and D_(k+1) and the asserted stabilization.
+Section 7 excludes all-axis-blocking at k>=K_2 for n_active>=3. Pure ascent and descent at the adjacent powers preserve the defect, proving both inclusions of D_k and D_(k+1) and stabilization by K_2.
 
-For two active variables the [A104 bivariate reduction theorem](bivariate-reduction-defects-agent104.md) gives vstab<=R (mathematically established at author level; the full defect sets need not stabilize at R). Pure-only variables split the socle capacity and add a fixed defect, taking a prefix union of active defect sets. For active dimension at least three this does not increase the proved all-defect stabilization threshold. For active dimension two, the minimum of the prefix union is already constant by the active v-stability index: all active minima after that index are equal, and the prefix includes every earlier one. Thus vstab<=K_1 also in this case. This proves the claimed universal eventual bound.
+For two active variables the [A104 bivariate reduction theorem](bivariate-reduction-defects-agent104.md) gives vstab<=R (mathematically established at author level; the full defect sets need not stabilize at R). Pure-only variables split the socle capacity and add a fixed defect, taking a prefix union of active defect sets. For active dimension at least three this does not increase the proved all-defect stabilization threshold. For active dimension two, the minimum of the prefix union is already constant by the active v-stability index: all active minima after that index are equal, and the prefix includes every earlier one. Thus vstab<=K_2 also in this case. This proves the claimed universal eventual bound.
 
-## 8. Scope and next obligation
+## 9. Scope and next obligation
 
-This is an analytic proof, with an existential absolute threshold from compactness. No finite scalar census is required for its validity. The new near-equality rigidity and unit repair apply to fixed distances b more generally, and (6)–(8) give a finite bounded-offset frontier for further improvements. The immediate remaining obligation is the three-active-row top ascent boundary at K_2; beyond that, sharpen the finite extremal coefficient or construct a family approaching the best possible eventual additive constant. A57's lower family has additive gap -19/3, so K_2 is not shown optimal. Independent review and scoped priority requested. No new original-problem count.
+This is an analytic proof, with an existential absolute threshold from compactness. No finite scalar census is required. The [Lean finite arithmetic core](../sims/EventualAdditive75.lean), blob f52a0240ec4e9f7edac6fa8a919be99558e694e1, passed nine named checks on Lean 4.36.0-rc2; only propext, Quot.sound and Classical.choice as applicable. It proves the finite offset deductions, both-top-descent contradiction, blocker packing and residual profile, and exact floor arithmetic. The analytic compactness, monomial-capacity, lattice, and transfer arguments are not claimed formally verified.
+
+The new rigidity and unit repair apply to fixed distances b more generally, and (6)–(9) give a finite bounded-offset frontier for further improvements. The next obligation is either another signed-cutoff descent step or a sharper actual-vstab bound in the pure-period g=2 class. A57's lower family has additive gap -19/3, so K_2 is not shown optimal. Independent review and scoped priority requested. No new original-problem count.
