@@ -1,0 +1,93 @@
+name: Exact mixed-pentagon response completion
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Pinned research commit SHA
+        required: true
+        type: string
+      sizes:
+        description: JSON array of integer sizes 64 through 75
+        required: true
+        default: '[64]'
+        type: string
+      limit:
+        description: Exact recursive node cap per initial mask
+        required: true
+        default: '20000'
+        type: string
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      sizes: ${{ steps.validate.outputs.sizes }}
+    steps:
+      - name: Validate inputs
+        id: validate
+        env:
+          REVISION: ${{ inputs.revision }}
+          SIZES: ${{ inputs.sizes }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          python3 - <<'PY'
+          import os,re,json
+          assert re.fullmatch('[0-9a-f]{40}',os.environ['REVISION'])
+          a=json.loads(os.environ['SIZES']);assert 1<=len(a)<=12 and all(type(x)==int and 64<=x<=75 for x in a) and len(set(a))==len(a)
+          assert 1<=int(os.environ['LIMIT'])<=2000000
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('sizes='+json.dumps(a,separators=(',',':')),file=f)
+          PY
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/nonbacktracking-stationary-hitting/sims
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy sympy
+      - run: python -u problems/nonbacktracking-stationary-hitting/sims/Wlp108.py "$RUNNER_TEMP/w-frontier.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w-frontier
+          path: ${{ runner.temp }}/w-frontier.json
+  search:
+    needs: generate
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        m: ${{ fromJSON(needs.generate.outputs.sizes) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/nonbacktracking-stationary-hitting/sims
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy sympy
+      - uses: actions/download-artifact@v4
+        with:
+          name: w-frontier
+          path: ${{ runner.temp }}
+      - name: Complete exact response cases
+        env:
+          M: ${{ matrix.m }}
+          LIMIT: ${{ inputs.limit }}
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python -u problems/nonbacktracking-stationary-hitting/sims/Qnext108.py "$RUNNER_TEMP/w-frontier.json" "$M" "$M" --limit "$LIMIT" --output "$RUNNER_TEMP/result-$M.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.m }}
+          path: ${{ runner.temp }}/result-${{ matrix.m }}.json
+          if-no-files-found: warn
