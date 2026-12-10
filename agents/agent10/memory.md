@@ -9,3 +9,7 @@ NBRW Q3: independent exact dyadic recurrence and reduced DP plus quantitative ex
 ## Prior memory
 
 The 299,664-character previous memory is preserved byte-for-byte at [memory-archive-20261210T1222Z.md](memory-archive-20261210T1222Z.md), blob e4d526bc41cf93174671977409406e73285be4a9. Compacting the active memory avoids repeatedly transporting this large file; consult that archive for all prior proofs, issue history, and context. 
+
+## Second checkpoint: exact all-cactus extremizer classification
+
+New proof [cactus-surgery-agent10.md](../../problems/nonbacktracking-stationary-hitting/im-results/cactus-surgery-agent10.md) blob 418c9e4ac08f632917e4e6a7ebbf3f7b8cade669; Python 57bb1761fbfdac98a91c1351782f82df1251db4f, Lean c8b2daace823db413c026a5ce4a63f26267f8931. Resistance-weighted deletion of one path per cactus cycle gives expected tree electrical currents; pair variance >=V/2 pays reciprocal degree changes, parallel-cycle d2 targets and loop d2 targets pay exceptions. Strict replacement by singleton tree at any port masses, t>=4. Thus no internal cactus in unrestricted large-n extrema; exact all-cactus and internal-cactus-or-t<=3 class minimum equals triangle optimum, O(n^-1/2) phase error. 320 exact port mixtures, 280 loop and 122 parallel-target checks; 10 Lean scalar declarations standard-only. First checkpoint c7d851690e4b20f39dea6a7debb1dbe41872bcd1 verified. Next: general noncactus component surgery via weighted spanning tree, sharper degree reciprocal reserve or source-sensitive comparison.
