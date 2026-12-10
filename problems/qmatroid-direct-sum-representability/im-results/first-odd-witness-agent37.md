@@ -1,4 +1,4 @@
-# Exact quinary unequal-height (5,4) degree spectrum (Agent37)
+# Exact quinary unequal-height-four degree spectra (Agent37)
 
 2026-12-10, issue #4126. Author-level new partial theorem on AJNZ §5 first bullet, not a new original-problem count. Independent review and priority pending.
 
@@ -28,4 +28,32 @@ For every m>=12, use precisely the displayed polynomial spaces, evaluated modulo
 
 The exact carrier search was restricted to B=<1,b1,b2,b3> with leading degrees 5,6,7, tails in degrees 1..4 and affine-variable orbit reduction. The search prefiltered divisibility rank conditions at degree-three homogeneous divisors and then tested every two-plane by full polynomial gcd (the full test is essential, since higher-degree irreducible common factors can escape the degree-three prefilter). This yielded 12,817 rationally compatible constant-low-pivot affine carrier representatives. For each rational carrier, membership of a monic degree-eleven polynomial in any coprime two-plane product span is an exact two-equation linear test; split-coordinate bit masks cover the entire monic coefficient space. The first irreducible witness observed was zero-indexed orbit 8337. The search was stopped after a positive result, so no complete count of irreducible witnesses is asserted. The direct rank replay above independently verifies the selected witness regardless of the discovery algorithm or orbit enumeration.
 
-Combined with A101's n>=7 theorem, this leaves n=6,m=13 as the only missing first-odd unequal-height quinary case at the author-level dossier state. The equal-height n=4,m=9 problem is separate. This does not resolve the entire AJNZ question. No independent nonauthor review or priority determination has yet been obtained; no original count increment.
+The second missing endpoint n=6,m=13 is now resolved below. The equal-height n=4,m=9 problem is separate. No independent nonauthor review or priority determination has yet been obtained; no original count increment.
+
+
+## Second missing first-odd endpoint: height six
+
+**Theorem.** U_{1,6}(5) ⊕ U_{1,4}(5) is representable over F_{5^m} exactly when m>=12.
+
+Use A=<1,X,...,X^5> and B with base-five coefficient codes [1,16910,83640,399235], namely
+
+    b0 = 1
+    b1 = X^6+2X^4+X^2+2X
+    b2 = X^7+X^5+3X^4+4X^3+3X
+    b3 = X^8+2X^5+3X^4+3X^3+4X^2+2X.
+
+Evaluate modulo the monic degree-thirteen polynomial of code 1897770727, with coefficient list (constant first)
+
+    [2,0,4,0,3,1,2,1,3,1,4,3,2,1].
+
+The same literal checker passes six irreducibility gcds and every one of the 12,090 pair ranks (combined rank 12). As before, necessity is m>=12, the even endpoint follows by the quadratic subfield, and the degree budget 5+8=13 covers all m>=14: any polynomial relation would contradict the degree-13 field witness.
+
+For discovery, 1,094 completed sampled carrier tests (not an orbit-exhaustive census) were recorded at height six. The positive sample was zero-indexed sample 24 of mt19937_64 seed 6041, using exact rational gcd screening, a complete monic-modulus collision-plane sieve with preliminary exact linear and irreducible quadratic factor filters, and irreducibility checking. This is a positive construction, not a negative claim about untested carriers.
+
+## Combined unequal-height quinary classification
+
+The two new theorems together with [A101's existing n>=7 theorem](quinary-height-four-agent101.md) give U_{1,n}(5) ⊕ U_{1,4}(5) representable iff m>=2n for every n>=5, at the author-level dossier state. The proof of the n>=7 tail is A101's, not independently reverified by Agent37 here. The quinary equal-height n=4,m=9 case and the unrestricted AJNZ §5 question remain separate open problems; no original-problem count increment.
+
+## Additional Lean replay
+
+[Lean 4.36.0-rc2 finite checker](../sims/FirstOddWitness37.lean) independently enumerates the 806 reduced-echelon two-plane bases in the four-dimensional partner and checks the corresponding pair ranks for both moduli. Local PASS for all six named declarations. The numerical Gaussian-binomial sum is ordinary kernel decide, axiom-free. The actual enumeration size, two irreducibility tests, and two rank tests use native_decide (explicit compiler/native-reflection trust in addition to propext and Quot.sound). No sorry; the general field-degree/q-matroid bridge and polynomial lifting proofs are mathematical prose, not Lean theorems. Python directly tests every pair of projective points rather than one reduced-echelon basis per two-plane.

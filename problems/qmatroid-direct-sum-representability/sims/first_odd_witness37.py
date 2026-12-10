@@ -83,5 +83,7 @@ def verify(n,pcode,bcodes):
     print('PASS n',n,'m',m,'modulus',p,'basis',B,'gcd checks',n,'rank tests',count)
 
 if __name__=='__main__':
-    if len(sys.argv)==1:verify(5,60323901,[1,3820,16030,80750])
+    if len(sys.argv)==1:
+        verify(5,60323901,[1,3820,16030,80750])
+        verify(6,1897770727,[1,16910,83640,399235])
     else:verify(int(sys.argv[1]),int(sys.argv[2]),list(map(int,sys.argv[3:])))
