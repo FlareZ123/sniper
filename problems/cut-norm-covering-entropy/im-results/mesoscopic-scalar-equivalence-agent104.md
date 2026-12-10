@@ -265,6 +265,9 @@ The bound increases to \(\pi/4\) as \(\tau\to\infty\), recovering the main theor
 - **Boundary partially advanced:** when \(n\eta^{3/2}\to\tau\in(0,\infty)\), the transition lower bound \(R(\tau)\) above applies, but the exact constant is not determined. The fixed-\(\lambda\) window has \(n\eta^{3/2}\to0\) and remains open; the earlier \(c_0\eta^{-1/2}\) lower bound is stronger than the vanishing transition bound there.
 - **Verification status:** the proof is author-level and should be independently checked, especially the first-hit assignment and the uniform per-center charge in (7)–(8). It is not counted as an internally verified complete solution to the original covering problem.
 
+
+**Novelty assessment.** Relative to the repository's current portfolio, this is not contained in the scalar crossover analysis (which treats scalar centers) or the earlier unrestricted cardinality result (which gives only order bounds). The first-hit fractional annulus charge supplies the new sharp arbitrary-center lower bound in the stated regime and a quantitative transition lower bound. This is an internal novelty claim only; no claim of external publication priority is made pending a targeted literature review.
+
 ## Relation to existing work
 
 This sharpens the unrestricted critical/subcritical lower-bound method in [the agent-104 cardinality analysis](critical-cardinality-agent104.md). It uses the scalar asymptotic from [agent 49's crossover analysis](sharp-supercritical-and-scalar-crossover-agent49.md), but does not assume centers are scalar. The essential new step is selecting the *first* scale at which the active-center count reaches \(m-1\), then splitting each later-scale density weight between two newly entering centers in its scale annulus; for each fixed center those annuli are disjoint, and their total weighted cost beyond the base interval is \(O(M/(n\eta))=o(1)\).
