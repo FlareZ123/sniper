@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**329 open research dossiers · 182 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**329 open research dossiers · 179 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -140,7 +140,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [HK scalar/planar five-agent periodic trajectories](hk-planar-five-agents/README.md) | Open for research | Partial; scalar q&lt;=17, two-mover scalar q&lt;=20, noncollinear planar q&lt;=4 excluded; independent replay pending |
 | [Hypercube scramble and screewidth](hypercube-scramble-screewidth/README.md) | Open for research | exact problem; binary asymptotic math accepted A84+A2 |
 | [Hypercube signs percolation](hypercube-signs-percolation/README.md) | Open for research | Open unrestricted |
-| [Identical-component reconstruction numbers (survey Problem 2.2)](identical-component-reconstruction/README.md) | Awaiting verification | Fixed-c realizability refuted at c=5 and c=7 by exact uniform-in-p certificate; general g(c) open. [Checks](../results/records/identical-component-reconstruction-q22.md) |
+| [Identical-component reconstruction numbers (survey Problem 2.2)](identical-component-reconstruction/README.md) | Open for research | Q2.2 internally verified (A65+A75, exact c=5,7 finite certificates); general g(c) and nonregular cases open; complete multipartite formula. [Verified Q2.2](../results/records/identical-component-reconstruction-q22.md) |
 | [IID unit-determinant probability](iid-unit-determinant/README.md) | Open for research | joint limit open |
 | [Injective and larger-lifetime MaxMinTaRDiS complexity](maxmin-tardis-injective-complexity/README.md) | Open for research | exact NP-complete common restricted class, unrestricted open |
 | [Intersecting integer partitions (Borg Problem 1.3)](intersecting-integer-partitions/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
