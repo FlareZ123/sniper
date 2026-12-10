@@ -25,6 +25,18 @@ theorem one_sixth_lt_rho5 : (1 : Rat) / 6 < rho5 := by decide
 theorem rho5_lt_lambda5 : rho5 < lambda5 := by decide
 
 /-- The cap value is the dual line evaluated at (q,k)=(6,1). -/
+theorem rho5_gap_exact :
+    rho5 - (1 : Rat) / 6 = (90638 : Rat) / 4605315 := by decide
+
+theorem lambda5_minus_rho5_exact :
+    lambda5 - rho5 = (83830 : Rat) / 4605315 := by decide
+
+theorem rho4_gap_exact :
+    rho4 - (1 : Rat) / 5 = (1999 : Rat) / 73260 := by decide
+
+theorem lambda4_minus_rho4_exact :
+    lambda4 - rho4 = (208 : Rat) / 6105 := by decide
+
 theorem cap5_anchor : cap5 = 6 * rho5 - lambda5 := by decide
 
 /-- After clearing the common denominator 4,605,315, the D=5
