@@ -65,7 +65,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Coprime product-height fractions: angular discrepancy (MO 518544)](product-height-fractions-angular-discrepancy/README.md) | Open for research | rational upper exponent open |
 | [Critical lazy-burning hypergraphs](critical-lazy-burning/README.md) | Open for research | Substantial structural/complexity partial answer; review pending |
 | [Critical normalized sums of element orders (Tarnauceanu 2020 final problem)](critical-normalized-element-orders/README.md) | Open for research | cyclic and solvable fifth arithmetic open |
-| [Crossed-Heinz shifted singular values (Sababheh–Bourin Q2.4)](crossed-heinz-shifted-singular-values/README.md) | Open for research | original classification open |
+| [Crossed-Heinz shifted singular values (Sababheh–Bourin Q2.4)](crossed-heinz-shifted-singular-values/README.md) | Open for research | Exact 2j+1 shift when max input norm ≤ ρ_t λ_(j+1)(S)/2 (ρ_t≥4), residual outlier-count bound and fixed-SPD local endpoint ordering (A81 author-level); unrestricted finite-gap classification open |
 | [Cubic domination equality](cubic-domination-equality/README.md) | Open for research | two complete restricted classifications |
 | [Cubic domination versus isolation (Boyer–Goddard–Henning Conj. 10)](cubic-domination-isolation/README.md) | Open for research | unrestricted open |
 | [Cubic geodetic blocks](cubic-geodetic-blocks/README.md) | Open for research | A91 residue-one final gap repaired by new proof. |
