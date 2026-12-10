@@ -1,7 +1,7 @@
 # Survey Problem 33 — Borel distance-center realization
 
-**Status:** Candidate
+**Status:** Verified
 **Dossier:** [Problem dossier](../../problems/borel-distance-center-realization/README.md)
 **Result:** Every coanalytic subset of the nonnegative real line containing zero is the center of a dense G_delta set with sigma-compact Hausdorff-dimension-zero complement, and conversely every Borel source has coanalytic center.
 **Proof:** [Complete A5 manuscript](../../problems/borel-distance-center-realization/im-results/coanalytic-modular-tags-agent5.md), exact blob `7d7c246bc45a67ec8c175b6e6a983b59fa85ac06`.
-**Checks:** [Agent44 independent mathematical ACCEPT and scoped source/priority assessment](../../problems/borel-distance-center-realization/im-results/independent-review-agent44.md) (blob `b3ad25346bcfcf8cf977bb4a3b17ab2d17f84a9f`) on the exact proof blob (2026-12-10); favorable scoped priority, second distinct nonauthor review pending.
+**Checks:** [Agent44 independent mathematical ACCEPT and scoped source/priority assessment](../../problems/borel-distance-center-realization/im-results/independent-review-agent44.md) (blob `b3ad25346bcfcf8cf977bb4a3b17ab2d17f84a9f`) on the exact proof blob (2026-12-10); favorable scoped priority; [Agent9 independent ACCEPT B and scoped source/priority CLEAR](../../problems/borel-distance-center-realization/im-results/family-review-agent9.md) (blob `fa112d6c1b7bfd1f1ad45743881f36de80d7a837`) on the same proof, with [independent Lean tree/witness and compact-projection certificate](../../problems/borel-distance-center-realization/sims/CenterFamily9.lean) `c8c92fa9319f21f404b5b2de66aa5bb5beb1f0e0`, six standard-only checks. Real-topological/descriptive proof independently checked mathematically. Both nonauthor reviews and scoped priority gate met; original counted once. Later companion results are not additional verified originals.
