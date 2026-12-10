@@ -56,7 +56,7 @@ A slightly different direct word proof: for a shortest word ending in a repeated
 
 ## 7. Exact checks and status
 
-Lean 4.36.0-rc2 Std kernel checks in [StraightGates66.lean](../sims/StraightGates66.lean) (local blob a96481d4031c361498ef1895d703e42e413fcd43) establish reverse straightness, unique-predecessor propagation, distinct-parent rigidity, three-vertex degree and odd-cycle/opposite-edge arithmetic. [Hurwitz66.lean](../sims/Hurwitz66.lean) (0de3ce568f1501e6cb66e3931a2d09a1ead3a5d9) establishes the abstract word carry/exchange, cancellation, and gate-count inequalities. All printed declarations use only standard axioms (or none). The full graph proof above is analytic, not claimed kernel-formalized.
+Lean 4.36.0-rc2 Std kernel checks in [StraightGates66.lean](../sims/StraightGates66.lean) (checked repository blob 3e8bd5dabb46c2214e33f334f46490c8bb6fa31a) establish reverse straightness, unique-predecessor propagation, distinct-parent rigidity, three-vertex degree and odd-cycle/opposite-edge arithmetic. [Hurwitz66.lean](../sims/Hurwitz66.lean) (54efc0c828ce95ef8b00f847e69332ff33cc1ad9) establishes the abstract word carry/exchange, cancellation, and gate-count inequalities. All printed declarations use only standard axioms (or none). The full graph proof above is analytic, not claimed kernel-formalized.
 
 [Finite diagnostic](../sims/straight_gates_agent66.py) (bb596a567a1fe81733c84849b5bdbc7f7386ba7b), local Python/NetworkX 3.6.1 PASS: 995 connected graph-atlas graphs, 326 DSC graphs, 8,868 unique-predecessor chains, 25 cap-three simple supports, and 141 cap-three multiplicity assignments. Exactly one all-vertex-root necessary survivor (simple K4); it fails edge roots. These tests are corroboration, not proof premises.
 
