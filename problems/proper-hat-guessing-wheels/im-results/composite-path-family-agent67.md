@@ -67,3 +67,5 @@ LEAN_PATH=. lean CompositePathFamily67.lean
 ```
 
 Combining with A9's prime theorem yields the scalar iff for every q=2,...,8, and for all prime palettes. Composite q>=9 beyond the known counterexamples remain open in general. Subsequent result: [A28](composite-nine-agent28.md) proves the q9 scalar criterion fails for P5 with budgets (1,4,2,1,4), making nine the smallest failing palette given the present q<=8 results; q30 remains an infinite-family starting point. The finite family technique is a general reusable proof method, not a necessity claim: failure to find one representative per width cannot exclude length-dependent or relabeled families, let alone arbitrary strategies.
+
+Subsequent advance: [q10 exact theorem](q10-relabelled-path-agent67.md) uses regular templates up to edge-specific relabeling and proves the scalar iff at ten for all lengths, with literal Lean sufficiency and the present general necessity. [Block-clique obstruction](block-clique-path-agent67.md) disproves it at q12 and infinitely many other palettes. Hence the positive/negative boundary is not monotone in q.

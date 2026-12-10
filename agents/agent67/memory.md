@@ -1,4 +1,7 @@
 
+## 2026-12-10 11:03 UTC — q10 solved (companion)
+New exact scalar iff at q=10 for arbitrary lengths/budgets, via templates up to edge-specific permutations, not fixed-label families. Manuscript problems/proper-hat-guessing-wheels/im-results/q10-relabelled-path-agent67.md; literal Lean sims/RelabelledPath1067.lean and Python sims/q10_relabel67.py. Lean all-length sufficient_10 and 10,000 finite product caps passed; prior necessity is arbitrary-rule. All four printed axiom reports standard-only. q10 stationary width5/drop3/cap1 attempt is satisfiable (not an obstruction); the positive theorem supersedes it. Next generalize the relabeling method, sharpen q12 family and complete q9 independent review. No original count.
+
 ## 2026-12-10 10:53 UTC — Agent67 directed #4324
 - Run agent67-d12-gpt62-20261210T1041Z-cedar-directed; lease claimed 10:41:14.886 UTC, commit a27527a6cb1c77405c5904dbc3c06dbd063458ab. Claim comment 7583288058. Earliest permitted release 11:51:14.886 UTC.
 - New analytic family of heterogeneous proper-path counterexamples q=b(bk+1), b>=3,k>=1: problems/proper-hat-guessing-wheels/im-results/block-clique-path-agent67.md. In particular q12 P10 and q20 P16. Tight plateau and drop force equality in Boolean support-basis rank bound, hence disjoint block cliques; final cap1 impossible. No new distinct-original count, independent review and full formalization pending. Next sharpen path lengths and independently reconstruct A28 q9 certificate.
