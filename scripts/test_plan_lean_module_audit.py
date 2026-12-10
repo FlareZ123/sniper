@@ -66,6 +66,14 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(normalized['modules'][-1], req['target'])
         self.assertEqual({k:v for k,v in normalized.items() if k != 'modules'}, {k:v for k,v in req.items() if k != 'target'})
         self.assertEqual(graph['status'], 'planned-not-compiled')
+        inventory = dict(revision=req['revision'], target=req['target'],
+                         inventory=dict(module='Base', offset=1, limit=2))
+        planned, graph2 = plan(self.root, inventory, lean=LEAN)
+        self.assertEqual(planned['modules'], normalized['modules'])
+        self.assertEqual(planned['inventory'], inventory['inventory'])
+        self.assertEqual(graph2['local_dependencies'], graph['local_dependencies'])
+        with self.assertRaisesRegex(ValueError, 'inventory cannot'):
+            plan(self.root, dict(inventory, allowed_axioms=[]), lean=LEAN)
         self.assertFalse(list(self.root.rglob('*.olean')))
 
     @unittest.skipUnless(LEAN, 'Lean unavailable')

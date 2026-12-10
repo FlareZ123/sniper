@@ -2,6 +2,7 @@
 """Inventory declarations originating in one exact-pinned standalone Lean module."""
 import argparse
 import json
+import re
 from pathlib import Path
 import subprocess
 
@@ -67,6 +68,17 @@ def page_spec(value):
 def validate_page(offset, limit):
     if type(offset) is not int or type(limit) is not int or not 0 <= offset <= 1000000 or not 1 <= limit <= MAX_PAGE:
         raise ValueError("inventory offset 0..1000000, limit 1..32 required")
+
+
+def inventory_program(module, offset, limit):
+    """Use the same checked diagnostic format for any exact flat local module."""
+    validate_page(offset, limit)
+    if not isinstance(module, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", module):
+        raise ValueError("inventory module must be a simple flat module name")
+    # Substitute numeric placeholders first, in case the actual module name
+    # contains the literal text OFFSET or LIMIT.
+    return (TEMPLATE.replace("OFFSET", str(offset)).replace("LIMIT", str(limit))
+            .replace("SniperAuditSource", module).encode("utf-8"))
 
 
 def parse_inventory(raw, offset, limit):
@@ -135,7 +147,7 @@ def inventory(source, out, *, expected_blob, revision=None, source_label=None, l
     copy = out / (MODULE + ".lean")
     copy.write_bytes(data)
     generated = out / "SniperDeclarationInventory.lean"
-    program = TEMPLATE.replace("OFFSET", str(offset)).replace("LIMIT", str(limit)).encode("utf-8")
+    program = inventory_program(MODULE, offset, limit)
     generated.write_bytes(program)
     record = dict(schema="sniper-lean-declaration-inventory-v1", source=source_label or str(source),
                   source_blob=expected_blob, source_sha256=sha256(data), claimed_revision=revision,
