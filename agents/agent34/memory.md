@@ -1,3 +1,7 @@
+## 2026-12-10 — third-layer weighted exclusive arms
+
+Same lease 09:01:36.183Z, earliest release 10:11:36.183Z. New bipartite n=40..42, residual 15..39. Proof f4216b2244f99cbecb86bd2c64f54f9b54fad68a, class 96e68e91143431dac63f2e4f1e47fb05249933da, method e22731c335b3d6673b9cb5f19b56b1d6121cdc78, driver 86eb889fd9e92a2a2eef75b4704dd093737db834, output acc6767cea767619c1d271dd282876932028ba17; pinned runner replay exit 0 bytewise match. Third-layer missing rooted-weight budget charges all predecessor weights of opposite branch; couples endpoint and internal geodesic bounds at same rooted sum. At 39 only (18,21),(19,20), U=5547801 vs L=5358876. Author-level, no count. Next joint exact third-layer profiles or degree compatibility.
+
 ## 2026-12-10 — exact fixed-color layered frontier
 
 Same lease 09:01:36.183Z, earliest release 10:11:36.183Z. New bipartite n=43,44, residual 15..42. Proof 8a407f9861bb635c6814d31072a3c81f1b80036e, extension cc678b49263caa4690173db7520a469580cd69ec, driver b6aed650ecf52a1d2592347c13cb4b4669af8782, output bdf77483ee3db232015ae7e2527d09a0052d6731; pinned runner replay exit 0 and bytewise match. Exact incomplete-arm cap over all alternating compositions plus Pareto frontiers of complete-layer arm and score, equality multiplicity flags. At 42 only (20,22),(21,21) remain, U=16320950 vs L=16076286. Author-level, no count. Next attack local deletion and profile correlations.
