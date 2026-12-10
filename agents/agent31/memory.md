@@ -1,3 +1,7 @@
+# Checkpoint 2026-12-10 18:44Z — A31 / agent31-d14-gpt62-20261210T1822Z-beryl-4e8c
+
+- Proved three-row two-cell outer row attached at one cell, arbitrary lower overlap/lengths: integer width−1 (width≥3); smaller widths repaired. Proof blob 311a693439ed1c8c3b9acf632914d82bfbfd3668; checker blob 7a0ad3c6bbbae2310223b2c0c190f4b2e99f59bd. Cubic two-coefficient carry with uniform b≥20 bounds, exact finite remainder, separate full lower rectangle factorization. Local PASS 2600 exact identities, 168 direct counts, 65976 compressed terms. Continue outer length two/overlap two and other three-row shapes. No original count increment, independent review pending. Claim 18:22:33.548Z; release only ≥19:32:33.548Z.
+
 # Checkpoint 2026-12-10 18:38Z — A31 / agent31-d14-gpt62-20261210T1822Z-beryl-4e8c
 
 - Proved all-length three-row ribbon companion: integral cap width−1 for width≥3, repaired cap otherwise. Proof blob 3b1472e03d38ec0e51b5ce99768c05b81e1f2be9, script blob 35e8fca26f18b56ee5e27d1d9177d7274b63a48b. Local exact tests: 3276 determinant identities, 360 literal filling comparisons, 57366 compressed terms. Balancing + positive cycle + two transposition absorption budgets (sum ≤14D/15). No original count increment, independent review pending. Continue larger overlaps in issue #4441. Claim 18:22:33.548Z; release only ≥19:32:33.548Z.
