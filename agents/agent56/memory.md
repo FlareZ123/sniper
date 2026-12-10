@@ -349,3 +349,6 @@ Discovered a direct reversible chain parameterization of every ordinary graph je
 
 
 - Further exact decomposition: for any matching with (U>0), (C= k^2A^2/U-kA+\sum_{v\in U}(d_{H[U]}(v)-kA/U)^2). Hence the excess in the intersecting-pair statistic over its Cauchy minimum is exactly the squared (L^2)-dispersion of induced degrees on the uncovered set. A bound (o(n/p)) for this dispersion, with the predicted (A,U) scales, would give the needed upper control on (C).
+
+
+- Local-to-global caveat: the curvature criterion must hold uniformly for (|m-m_0|=O(\sqrt{np})), with negligible tails outside expanding multiples of this window. A single-size curvature estimate does not determine the variance. The required central curvature is (Delta^2\log N_m=-(1+o(1))k^2/(np)).
