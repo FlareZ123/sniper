@@ -89,3 +89,14 @@ For h≤1/2, use the preceding [sharp profile ratio theorem](cubic-trace-local-d
 ## 3. Scope and future directions
 
 This closes the earlier clique-number-four uniform-density dust gap and proves a substantially wider nonuniform, non-dust, support-bounded theorem. It does not settle general W, including W>27/40 with K5-free support or arbitrary K6-free support. The flag certificate suggests a viable route to increasingly large signed classes and possibly a graphon inequality replacing copositivity by a small number of local constraints. No original count claimed; independent review invited.
+
+## 4. Stronger second certificate: top interval W≤7/10, all intervals W≤279/400
+
+A second 17-term rational flag certificate, in [check_k5_free_flag_7_5.py](../sims/check_k5_free_flag_7_5.py), proves
+```
+1−(21/5)e(A)+(196/25)S(A)−(686/125)T(A)
+≥ 1/500 − (23261797/500000) t(K5,A).
+```
+The flag indexing, sampling and expectation proof are identical to Section 1; the executable lists all integer directions and positive weights with common denominator 1000000. Exact standard-library rational enumeration gives 1023 noncomplete labelled graphs, 33 distinct residuals, minimum 16169/7500000>1/500, and K5 residual −23260797/500000. This second certificate has not been separately formalized in Lean. Taking A=10W/7 gives H=(7/5)A, so the top-interval conjecture holds for every K5-free-support W≤7/10 (indeed with margin 1/500 in 32q−12τ+1).
+
+For all lower intervals we sharpen the previous profile ratio to g(h)/h²≤107/100 whenever h≤1/2. With t=b/a∈[0,1] and k≥2, monotonicity of k/(k+t²)² reduces the excess ratio to 2t(1−t)²/(2+t²)². If t≤6/25, the numerator factor t(1−t)² is increasing up to 1/3 and the denominator is at least 4, giving excess≤2166/31250<7/100. If t≥6/25, use t(1−t)²≤4/27 and denominator≥(2+36/625)²; the resulting bound (8/27)/(2+36/625)² is <7/100 by direct rational arithmetic. Thus for W≤279/400 with K5-free support, weighted Turán yields T(H)≤(4/3)(279/400)S(H)=(93/100)S(H). Consequently 16q≥(107/100)h²≥g(h). Together with the new top certificate this improves the all-density theorem to **W≤279/400**. The unrestricted problem is still open; the remaining k=2 interval for 279/400<W≤7/10 is not claimed solved.
