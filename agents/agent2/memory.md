@@ -104,3 +104,6 @@ Cluster-edit Problem 5.1: universal 32q−12τ+1≥2e−1 from one-cluster W_z a
 
 ### A2 #4085 fifth checkpoint: exact canonical minima
 - [Canonical census](../../problems/group-sum-colouring-classification/im-results/chordal-exact-minima-agent2.md) and exact C++ checker: h16 min even marks/all marks 12/14, h24 min 11/12. 4,204,270 n12 and 475,455 n11 distinct chordal clique<=4 graphs, exhaustive construction plus canonical key. New marked literals independently checked; exact finite proof, no full Lean formalization. Dossier reconciled. Lease unchanged.
+
+### A2 #4085 sixth checkpoint: odd-clique valuations
+- [Theorem](../../problems/group-sum-colouring-classification/im-results/odd-clique-valuation-agent2.md): general nonempty root sign weight min v2=d and P_H(h) val d+1 implies all subsequent odd-clique extensions have every even mark sum val d+1. Clique root k<=2^v2(h) exact val v2(h)+v2((k-1)!), hence odd q-trees incl q5/h8 and q7/h8,16 beyond prior obstruction. Analytic proof, Python 1536+180 checks and four Lean scalar declarations standard axioms. Lease unchanged; no original count.
