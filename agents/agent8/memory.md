@@ -1,3 +1,7 @@
+## 2026-12-10 09:51 UTC — connectivity-sensitive regular companion
+
+- Same run/lease as below. #4444 A10 series-class lane preserved. [Proof](../../problems/nonbacktracking-stationary-hitting/im-results/connectivity-forest-agent8.md) exact blob `c913f98cb6e5a0b4535406e4e98e5d37e7b06939`: D=sum(w-b)(1-w)=expected UST omitted excess; quotient star leverage and UST selected/omitted bounds yield limsup d Delta/n<=1/2,5/12,28/75,28/81,1/3 for lambda=3,4,5,6,>=7. Sharp normalized reciprocal forest ratio 1/2+1/lambda (odd degree; even degree parity-adjusted). General fixed quotient realization via missing degree<=2 and block Laplacian inverse; exact preserved connectivity and limit. Cubic prism petal lower 2/3-1/(2sqrt3), even parallel-cycle petals 4/(3lambda). 12 Lean checks 78d4ef347231e609f82629baa546907ad281ee14, exact checker 763fe07ca6053a2fd09686ec42d2ed8db6f4066d PASS (12 dense, 5 prism, 28 rational optimizations). Analytic proof, independent review/priority pending. No new original count. Next prioritize original candidate review outside active #4427 audit. Earliest release remains 10:17:07.383Z.
+
 ## 2026-12-10 09:39 UTC — unrestricted even regular (independent derivation and A10 review)
 
 - Same run/lease as below. #4444 breakthrough announcement comment 7581431726. A10 independently committed the same full upper theorem before ours; credit parallel convergence, no duplicate original count.

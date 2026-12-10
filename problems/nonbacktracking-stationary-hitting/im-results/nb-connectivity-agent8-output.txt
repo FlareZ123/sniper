@@ -1,0 +1,18 @@
+path quotient k=3 lambda=2 d=8 n=27: Fscaled=0.88567883 good=0.60493827 expected-cut=1.55555556 centered=0.12184554
+path quotient k=3 lambda=3 d=9 n=32: Fscaled=0.75305946 good=0.42507743 expected-cut=1.30398940 centered=0.07367055
+path quotient k=3 lambda=4 d=12 n=39: Fscaled=0.70372389 good=0.38503616 expected-cut=1.24102564 centered=0.06526696
+path quotient k=3 lambda=5 d=13 n=44: Fscaled=0.66104994 good=0.30791509 expected-cut=1.10981139 centered=0.04936215
+path quotient k=3 lambda=6 d=16 n=51: Fscaled=0.64107216 good=0.30243727 expected-cut=1.09988594 centered=0.04612657
+path quotient k=3 lambda=7 d=17 n=56: Fscaled=0.61969271 good=0.25753782 expected-cut=1.01496728 centered=0.03796687
+path quotient k=2 lambda=3 d=11 n=26: Fscaled=0.71532671 good=0.69966517 expected-cut=0.69966517 centered=0.05354496
+path quotient k=2 lambda=3 d=21 n=46: Fscaled=0.70053795 good=0.82850484 expected-cut=0.82850484 centered=0.06737585
+path quotient k=2 lambda=3 d=41 n=86: Fscaled=0.68708065 good=0.90768163 expected-cut=0.90768163 centered=0.07514003
+path quotient k=2 lambda=4 d=12 n=26: Fscaled=0.68347785 good=0.62051282 expected-cut=0.62051282 centered=0.04274755
+path quotient k=2 lambda=4 d=24 n=50: Fscaled=0.66198929 good=0.78370370 expected-cut=0.78370370 centered=0.05338156
+path quotient k=2 lambda=4 d=48 n=98: Fscaled=0.64582190 good=0.88395358 expected-cut=0.88395358 centered=0.05822867
+prism l=3: W/n=0.46444444 Z/n=0.17407407 root/(n-1)=0.38311111
+prism l=4: W/n=0.51041667 Z/n=0.15104167 root/(n-1)=0.37797619
+prism l=8: W/n=0.58763818 Z/n=0.11811756 root/(n-1)=0.37640306
+prism l=16: W/n=0.62916849 Z/n=0.10105001 root/(n-1)=0.37688697
+prism l=32: W/n=0.65066497 Z/n=0.09227305 root/(n-1)=0.37736534
+PASS: 12 exact parity-compatible dense graphs, connectivity and expected omission bounds; five exact prism diagnostics; 28 exact connectivity optimizations.
