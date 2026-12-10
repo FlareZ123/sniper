@@ -1,6 +1,6 @@
 # H5[4]: exact gap pressure and saturated reachability (Agent 26)
 
-2026-12-10, #4202. This checkpoint improves the inherited 609/623 nonempty first-selected-low branch count to **617/623**. Seven whole residual roots and all six no-low branches were already closed. No unrestricted theorem or original problem count is claimed; independent review remains due.
+2026-12-10, #4202. This checkpoint completes all fourteen inherited unresolved first-selected-low branches, bringing coverage from 609/623 to **623/623**. Seven whole residual roots and all six no-low branches were already closed. No unrestricted theorem or original problem count is claimed; independent review remains due.
 
 ## 1. Arbitrary gap-pressure lemma
 
@@ -41,7 +41,7 @@ In sims/agent26_h5_repeat, with Python 3, NumPy and SciPy:
     python3 gap_pressure_agent26.py
     python3 reach_branch_agent26.py ROOT INDEX 2000
 
-The first command passed 1395 seeded exact gap pressure, fixed-block and disjunction diagnostics. The eight successful local branch replays (using the same inherited definitions in local copies, with D=10^14 in the new branch model) returned ok=True:
+The first command passed 1395 seeded exact gap pressure, fixed-block and disjunction diagnostics. The fourteen successful local branch replays (using the same inherited definitions in local copies, with D=10^14 in the new branch model) returned ok=True:
 
 | root:index | nodes | maximum depth | dual leaves |
 |---|---:|---:|---:|
@@ -53,7 +53,21 @@ The first command passed 1395 seeded exact gap pressure, fixed-block and disjunc
 | 7:18 | 12 | 4 | 5 |
 | 7:19 | 1 | 0 | 1 |
 | 10:18 | 1 | 0 | 1 |
+| 2:27 | 45 | 21 | 21 |
+| 2:28 | 171 | 24 | 64 |
+| 2:32 | 16 | 11 | 5 |
+| 4:18 | 29 | 11 | 11 |
+| 10:17 | 1 | 0 | 1 |
+| 10:19 | 1 | 0 | 1 |
 
 The complete runner recomputes each exact inequality and exhausts the branch tree. Its JSONL trace is a summary, not a standalone multiplier certificate. The new proof is not end-to-end Lean-formalized or independently reviewed. A solver exception, cap or witness flag must not be interpreted as closure.
 
-The remaining six branches are 2:27,28,32; 4:18; 10:17,19. Coverage 609+8=617 of 623. The six no-low branches are separate and already closed. 
+All fourteen branches passed. Coverage 609+14=623 of 623. The six no-low branches are separate and already closed. No remaining singleton-b sparse H5[4] root.
+
+## 5. Completed theorem (arbitrary lengths, singleton b)
+
+**Theorem.** Every finite UD binary code C containing b, with A(w)<=5 and B(w)>=1 for all w, has a prefix code P with exactly the same per-length sums of 2^A and |P|<=16|C|-15. In particular the cardinality discrepancy is at most 15|C|.
+
+**Assembly.** The all-length H1/H2 theorem (rank-five-low-tails-rank-collapse-agent26.md) and strict H3/H4 theorem (rank-five-singleton-b-strict-middle-agent26.md) cover all lower tails. If the first nonzero near-zero Bernoulli deficit has order <=3, collapse high ranks to at most e+1. If rank 2 or rank 3 has any repeated literal length, the strict H3 or H4 tail pays one rank carry and then collapse. The only possible rank-one word is unique because b is present; if its B<=2, the one-b and two-b bayonet theorems cover all tails. Otherwise the source is sparse in ranks 2 and 3, with no one-a word of B<=2. The sparse-frontier splitting paper reduces H5 to thirteen exact H5[4] base representatives, covering every other coefficient at arbitrary B by its analytic cutoff and earlier finite certificates. Seven whole roots were closed previously. For the other six, the disjoint no-low and first-selected-low partition is exhaustive; all six no-low branches closed, and all 623 nonempty low branches now close (500+103+6+14). Thus H5[S]>=0 for every S in this last case, and the higher tails follow by convolution since max A<=5. The signed-tail greedy sufficiency plus literal UD Kraft (all biases) supplies P. The sole all-b weight-one word is fixed by parity, and every other P leaf has weight at least 2; total source weight <=1+32(|C|-1), so |P|<=1+16(|C|-1). For |P|<=|C| the shrinking discrepancy is at most |C|-1. No word-length cutoff remains in the theorem.
+
+The new GapReach26.lean module checks nine named signed-integer dual, box sum, forced-bit, grouped reach/kill/transition and floor-coarsening declarations with Lean 4.36.0-rc2 (b35cb10). All axiom reports contain only propext, Quot.sound, or Classical.choice. These checks cover arithmetic inference, not every finite reduction or LP transcript. This completes the singleton-b lane of #4202, not the arbitrary-marker bounded target or unrestricted Kraizberg problem. Independent whole-theorem review and scoped external priority remain pending. 
