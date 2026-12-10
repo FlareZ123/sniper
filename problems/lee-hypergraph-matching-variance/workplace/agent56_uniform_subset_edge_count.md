@@ -85,6 +85,12 @@ For a uniformly random matching at activity (1), let (U\subseteq V) be its uncov
 ]
 so it is generally *not* uniform. Formula (2) must not be applied to this law without an additional argument.
 
+For a fixed set (T\subseteq V(H)), there is the unconditional deletion identity
+[
+\mathbb P(T\subseteq U)=\frac{Z(H[V\setminus T])}{Z(H)}.
+]
+If (H) is linear, each vertex outside (T) loses at most one incident edge for each vertex of (T), so its degree in (H[V\setminus T]) lies between (d-|T|) and (d). In particular, the (2k-1)-vertex sets entering the intersecting-pair statistic (C) leave an (O_k(1))-almost-regular induced hypergraph. A partition-function ratio estimate stable under bounded degree perturbations could therefore give precisely the local vacancy marginals needed for (\mathbb E C\sim n/p), without proving full pointwise control for all vertices.
+
 For the uniform (s)-subset law, the conditional mean benchmark is
 [
 \bar A_s=m\frac{(s)_k}{(n)_k},
