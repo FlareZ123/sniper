@@ -1,6 +1,6 @@
 # Maximal-clique threshold Helly obstruction for the golden imaginary root
 
-Agent62, 2026-12-10, issue #587. **Theorem (all orders):** if a finite simple graph G has i*phi as an independence root, where phi=(1+sqrt(5))/2, then G has at least eight maximal independent sets. This is an author-level exact structural exclusion, not an unrestricted minimum-order solution.
+Agent62, 2026-12-10, issue #587. **Theorem (all orders):** if a finite simple graph G has i*phi as an independence root, where phi=(1+sqrt(5))/2, then G has at least nine maximal independent sets. This is an author-level exact structural exclusion, not an unrestricted minimum-order solution.
 
 ## 1. Shifted inclusion-exclusion and the Helly constraint
 
@@ -48,11 +48,55 @@ If the claimed lower bound fails, Q(1)=1 gives masses p<=14,n<=13. Starting from
 
 The budgets from section 2 contradict this lemma. Therefore M>=8. Since maximal cliques of H are precisely maximal independent sets of G, the theorem follows.
 
-## Reproduction and scope
+
+## 4. Sharp eight-label reduction and monotone threshold chains
+
+The seven-label result can be strengthened by a second exact finite classification, without enumerating the huge class of eight-label cones.
+
+If the maximal-face family contains a singleton, remove that isolated label: the face-count vector is obtained by adding one to the first coordinate of some seven-label Helly vector (and padding the last coordinate by zero). The seven-label program emits all 781 profiles with --profiles. If no singleton occurs and the family is pairwise intersecting, Helly makes its intersection nonempty; its downward closure is a cone and has Euler characteristic 1 (pair faces with/without a fixed common label). The empty family has Euler characteristic 0. None of these latter two cases supplies the first nonzero digit.
+
+Otherwise choose disjoint maximal faces A,B, with |A|=a>=b=|B|>=2, so a is as large as possible among all disjoint pairs. Relabel to consecutive disjoint blocks of sizes a,b. Every other maximal face is incomparable with A,B; every facet of size greater than a must intersect every other facet. In particular those bigger facets must intersect both anchors. The nine possible size pairs for eight labels, and exact counts of visited anchored Helly antichains, are
+
+| (a,b) | Count |
+|---|---:|
+| (2,2) | 479327 |
+| (3,2) | 3026778 |
+| (3,3) | 6398561 |
+| (4,2) | 23657050 |
+| (4,3) | 27865274 |
+| (4,4) | 33259735 |
+| (5,2) | 7181618 |
+| (5,3) | 8519401 |
+| (6,2) | 96483 |
+
+The same increasing-list antichain/Helly test as in section 2 enumerates each anchored family once, imposing the extra largest-disjoint-pair restriction. Unused labels are allowed. A 256-bit face mask counts each rank by bit intersection. There is no assumption of uniqueness across different anchor choices.
+
+After the singleton and anchored cases are united, the complete list of eight-label profiles with chi congruent to 1 modulo 5 and not 1 is
+
+| Face counts (ranks 1,2,3; remaining ranks zero) | chi | Positive/negative budgets |
+|---|---:|---:|
+| (6,0,0) | 6 | 6/5 |
+| (7,1,0) | 6 | 7/6 |
+| (7,11,0) | -4 | 12/11 |
+| (8,2,0) | 6 | 8/7 |
+| (8,3,1) | 6 | 9/8 |
+| (8,12,0) | -4 | 13/12 |
+| (8,13,1) | -4 | 14/13 |
+| (8,14,2) | -4 | 15/14 |
+| (8,15,3) | -4 | 16/15 |
+| (8,16,4) | -4 | 17/16 |
+
+By section 3 only the last three profiles survive. In each, c_k=5, and every subsequent threshold family has rank at most three. Write its count vector f=(v,e,t), with chi(f)=v-e+t. For any subsequent threshold vector h=(v',e',t') we have coordinatewise h<=f, e'<=binom(v',2), t'<=binom(v',3). We deliberately relax all other simplicial and Helly constraints. The next digit is chi(f)-chi(h). Beginning with the integral carry after the first digit 5, use the same carry recurrence from section 3; retain every possible pair (f,carry) reached by such relaxed transitions, including zero-digit and unchanged-profile transitions. An actual polynomial would reach the empty profile and zero carry after finitely many levels. The replay rejects the even weaker terminal condition chi(f)=0 and zero carry.
+
+The three reachable closures have respectively 2897, 6034, 11059 states, none terminal. The search continues until its queue is exhausted, independent of maximum clique size or polynomial degree. Thus every first threshold profile on at most eight labels is impossible. The all-order lower bound is **nine maximal independent sets**, strictly improving section 3. No graph-realization premise is needed beyond the threshold Helly lemma.
+
+## Reproduction and scope (strengthened theorem)
 
 From the problem directory:
-    g++ -O3 -std=c++17 sims/golden-facet-helly-agent62.cpp -o /tmp/golden-facet-helly
-    /tmp/golden-facet-helly
-    python3 sims/golden-facet-digits-agent62.py
 
-Both computations use exact integer arithmetic. The first is a complete finite enumeration on seven labels; the second is exact reachability closure, not a bounded-degree search. The proof does not depend on the previously reported order-22 exclusion or any numerical LP. It does not exclude order 23-26 in general, nor assert eight maximal independent sets suffice. Existing candidate unrestricted interval 23-27 remains unchanged. External novelty and independent review remain open. Next: exploit the same threshold Helly restrictions at eight or more labels, and combine the signed-digit obstruction with vertex-budget constraints on clique intersections.
+    g++ -O3 -std=c++17 sims/golden-facet-helly-agent62.cpp -o /tmp/golden-facet-helly
+    g++ -O3 -std=c++17 sims/golden-facet-helly8-agent62.cpp -o /tmp/golden-facet-helly8
+    python3 sims/golden-facet-digits-agent62.py
+    python3 sims/golden-facet-chain8-agent62.py /tmp/golden-facet-helly /tmp/golden-facet-helly8
+
+All computations use exact integer arithmetic. The first two enumerations are finite classifications of families on labels, not graph enumeration by order. The carry closures have no degree cutoff or numerical assumption. This does not exclude order 23-26 in general, nor assert nine maximal independent sets suffice. Existing candidate unrestricted interval 23-27 remains unchanged. External novelty and independent review remain open. Next: exploit larger-label threshold profiles and combine the signed-digit obstruction with vertex-budget constraints on clique intersections.

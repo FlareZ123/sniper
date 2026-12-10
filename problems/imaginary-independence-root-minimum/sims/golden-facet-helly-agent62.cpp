@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <iostream>
 #include <set>
+#include <string>
 #include <vector>
 using namespace std;
 using U=uint64_t;
@@ -46,7 +47,7 @@ void rec(int start,Q face) {
         for(int j=0;j<i;++j) adj[j] &= ~(U(1)<<i);
     }
 }
-int main() {
+int main(int argc,char** argv) {
     for(int s=1;s<L;++s) for(int t=s;t;t=(t-1)&s) down[s]|=Q(1)<<t;
     rec(1,0);
     assert(total==60793728 && profiles.size()==781);
@@ -62,6 +63,9 @@ int main() {
     for(const auto& f:filtered) {
         for(int a:f) cout<<a<<' ';
         cout<<'\n';
+    }
+    if(argc>1 && string(argv[1])=="--profiles") for(const auto& f:profiles) {
+        cout<<"P"; for(int a:f) cout<<" "<<a; cout<<"\n";
     }
     cout<<"PASS\n";
 }
