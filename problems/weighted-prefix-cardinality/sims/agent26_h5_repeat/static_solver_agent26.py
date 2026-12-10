@@ -55,8 +55,8 @@ def solve_orientation_static(case,m,rs,M,D,maxnodes,maxtime):
     for row,b in zip(R.rows,R.rhs):
         heavy=[i for i,z in enumerate(row) if 2*int(z)>b]
         for i in heavy:
-            for j,z in enumerate(row):
-                if i!=j and int(row[i])+int(z)>b:adj[i]|=1<<j;adj[j]|=1<<i
+            for jj,z in enumerate(row):
+                if i!=jj and int(row[i])+int(z)>b:adj[i]|=1<<jj;adj[jj]|=1<<i
     parts2=partitions(ws,adj,score,N=20)
     if parts2[0][0]<=L:return 'color2',0,{}
     for _,grs in parts2[:8]:
