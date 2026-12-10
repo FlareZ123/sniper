@@ -1,0 +1,27 @@
+# Independent Agent109 exact group census
+# Dense 128-bit version for all rows except F20; same recurrence and edge enumeration.
+# Compact replay of all <=16 and first two order18 cases matched all counters.
+# F20: compact version, exit 0. No claim for unfinished F21.
+M(3,2,2,0) order 6 max 1/1 autos 6 prefix-orbits 9 gaps 17 candidates 71 edges 57 improvements 0
+M(4,2,3,0) order 8 max 1/1 autos 8 prefix-orbits 20 gaps 117 candidates 1855 edges 1681 improvements 2
+M(4,2,3,2) order 8 max 1/1 autos 24 prefix-orbits 14 gaps 58 candidates 1132 edges 1073 improvements 1
+M(5,2,4,0) order 10 max 1/1 autos 20 prefix-orbits 23 gaps 250 candidates 11281 edges 10787 improvements 3
+M(6,2,5,0) order 12 max 1/1 autos 12 prefix-orbits 91 gaps 3007 candidates 360130 edges 352165 improvements 32
+M(6,2,5,3) order 12 max 1/1 autos 12 prefix-orbits 91 gaps 2936 candidates 441117 edges 435866 improvements 21
+A4 order 12 max 1/1 autos 24 prefix-orbits 55 gaps 1433 candidates 174203 edges 170807 improvements 7
+M(7,2,6,0) order 14 max 1/1 autos 42 prefix-orbits 73 gaps 5331 candidates 1388861 edges 1377392 improvements 25
+M(8,2,7,0) order 16 max 1/1 autos 32 prefix-orbits 332 gaps 59972 candidates 35907040 edges 35750739 improvements 318
+M(8,2,7,4) order 16 max 1/1 autos 32 prefix-orbits 332 gaps 60835 candidates 48498904 edges 48399593 improvements 234
+M(8,2,3,0) order 16 max 1/1 autos 16 prefix-orbits 558 gaps 116949 candidates 75639252 edges 75412263 improvements 461
+M(8,2,5,0) order 16 max 1/1 autos 16 prefix-orbits 555 gaps 116649 candidates 89191662 edges 89017970 improvements 378
+M(4,4,3,0) order 16 max 1/1 autos 32 prefix-orbits 438 gaps 70438 candidates 57953746 edges 57792061 improvements 449
+M(4,2,3,0)xM(2,1,1,0) order 16 max 1/1 autos 64 prefix-orbits 300 gaps 39421 candidates 27065321 edges 26915451 improvements 494
+M(4,2,3,2)xM(2,1,1,0) order 16 max 1/1 autos 192 prefix-orbits 162 gaps 15177 candidates 13418537 edges 13362784 improvements 178
+V4:C4 order 16 max 1/1 autos 32 prefix-orbits 411 gaps 68789 candidates 49529017 edges 49342167 improvements 505
+D8oC4 order 16 max 1/1 autos 48 prefix-orbits 300 gaps 45747 candidates 33563142 edges 33431184 improvements 416
+M(9,2,8,0) order 18 max 1/1 autos 54 prefix-orbits 433 gaps 254994 candidates 278881784 edges 278364700 improvements 333
+Dih(C3^2) order 18 max 1/1 autos 432 prefix-orbits 172 gaps 39813 candidates 50044914 edges 49852032 improvements 148
+M(3,2,2,0)xM(3,1,1,0) order 18 max 1/1 autos 12 prefix-orbits 1727 gaps 1165891 candidates 1668067012 edges 1666632878 improvements 811
+M(10,2,9,0) order 20 max 1/1 autos 40 prefix-orbits 1820 gaps 2896086 candidates 6556119659 edges 6551929267 improvements 2238
+M(10,2,9,5) order 20 max 1/1 autos 40 prefix-orbits 1820 gaps 2995199 candidates 9159883220 edges 9157694205 improvements 1035
+M(5,4,2,0) order 20 max 1/1 autos 20 prefix-orbits 2963 gaps 5779742 candidates 12640596103 edges 12634633388 improvements 1266
