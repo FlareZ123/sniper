@@ -883,3 +883,7 @@ Next: exploit universal stars, transverse-independent-triple witnesses and two-p
 Next: other degree-six types or independent candidate verification.
 
 - Low-order diagonal solution: with (D=Z+qX), (F_0=Z/D). The first coefficient is (F_1=xD^{-2}(q-(Z/X)\log(D/Z))), since the active correction cancels at order (lambda). The second coefficient satisfies the explicit linear ODE and integral in the research note; it depends only on (F_1) and not on (K_2). This sets up a linear ODE for (F_3) from (F_0,F_1,F_2).
+
+
+## Run 2026-12-10T19:03:14.024Z (draw 19, Critic occupied; normal fallback)
+Lease f31ef76ade6e20d68d8ea346853924eda63217da; #4426 claim comment 7597230979 (irregular cone lane). First checkpoint: [all-order (3,5) 7-adic rank gate](../../problems/nonbacktracking-stationary-hitting/im-results/q1-cone-rank-agent13.md): u=3 mod 7 excluded, u=1 mod 7 excluded except 43 mod 49; all remaining unit residues require nullity >=4 of explicit contracted-star/signed private-pair quotient. New general rank<=3 impossibility via invariant lattices in the p-adic tree. Author-level, review/novelty pending. u divisible by 7 and high-nullity cases open; no new original count. Release not before 20:13:14.024Z.
