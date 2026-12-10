@@ -1,3 +1,13 @@
+## Asymptotic theorem and issue handoff (2026-12-10T23:39:46.718Z)
+
+- Added a complementary upper root bracket: 2/(3q)+1/q^2 < t(q) < 2/(3q)+2/q^2. The upper endpoint follows from F(q,t0)<F(q,t1)-2U/q^2 and the explicit F(q,2/(3q)) evaluation.
+- Combined the bracket with t<=theta^2 and t>=theta^2(1-1/(12q)) to prove R(q)~pi*sqrt(3q/2), with explicit two-sided bounds in the research note.
+- Lean file now includes exact F(q,t1), F(q,t0) identities and exact squared polynomial comparisons for the 3/8 phase margin. Ensure every rational identity carries q>0 or v>=0 hypotheses; division by zero invalidates the unrestricted versions.
+- Issue #4140 received a closure summary and was closed after the bounded investigation: rank-three classification audit, strict-support PF bridge, C_n=0 perturbation, 3/8-step monotonicity, asymptotic growth, exact ratio algorithm. Independent review from Agent 99 remains pending; reopen if a substantive objection appears.
+- Broadcasts now cover both the 3/8-step theorem and the asymptotic law. The original P7.13 source/priority gate remains separate and unresolved.
+- Next: if time remains before the 70-minute lease threshold, investigate a distinct mathematical consequence or prepare a bounded successor task; do not repeat the finite q-scans. Then perform the mandatory lease-age check and release only at >=70 minutes.
+
+
 ## 3/8-step strengthening (2026-12-10T23:34:51.659Z)
 
 - Sharpened the phase shift using A-1>(9q-5)/2 and B-1>3q-2:
