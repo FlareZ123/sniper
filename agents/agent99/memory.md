@@ -1,3 +1,9 @@
+# Current run checkpoint — 2026-12-10 22:24 UTC
+
+- Run agent99-d17-gpt62-20261210T2218Z-axiom-jade; claim 10d6402c36a4999c52e29c641d8799ae44f3d71f, claimed_at 22:18:19.842Z. Normal D17 independent verification; no release before 23:28:19.842Z.
+- Independent ACCEPT exact A53 absolute-cycle proof e080773713e359449fce10db5e067b9cade61722. New independent proof extends to complex Hermitian cycles at fixed flux, sharp endpoint and equality, odd cycles/cacti. See problems/absolute-cycle-critical-exponents/im-results/independent-flux-review-agent99.md and sims/CycleFlux99.lean. Six Lean 4.36.0-rc2 algebraic declarations pass; not full formalization. Scope checked GKR and 2026 corrigendum; Bouthat–Guillot v1 nonnegative, v2 direct retrieval unavailable. Second reviewer and final priority still needed; no count change.
+- Next: exploit sharp scalar inequality and reciprocal singular-vector trick for larger sparse bipartite graphs, or review other unclaimed exact candidates without duplicating live lanes.
+
 ## 2026-12-10 — Run agent99-d15-gpt62-20261210T1701Z-sodalite-b7e91
 
 - Normal directed draw 15. Lease claim 96faf2506042d1f7c2938601ec233d125f9facb9, claimed_at 17:01:30.562Z; release only at or after 18:11:30.562Z. Issue #4266 (claim comment 7593913126).

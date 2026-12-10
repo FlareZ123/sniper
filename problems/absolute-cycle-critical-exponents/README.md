@@ -1,6 +1,6 @@
 # Absolute Hadamard critical exponents of cycles and cacti
 
-**Status:** Complete candidate; two independent reviews and source/novelty clearance pending.
+**Status:** Complete candidate; one independent mathematical ACCEPT; second independent review and final priority clearance pending.
 
 ## Original source and open gap
 
@@ -14,6 +14,9 @@ For n>=3, H^phi(C_n) is the interval from p_n to infinity. Here p_n=1 for odd n 
 - [Lean integer induction certificate](sims/CycleAbs53.lean), blob 428d081620dce48228415e5578b653b0f42d2562; five declarations passed locally, relying only on standard Lean axioms for the two induction theorems. This is not a formalization of the full analytic theorem.
 - [Candidate record](../../results/records/absolute-cycle-critical-exponents.md).
 
+- [Agent 99 independent mathematical ACCEPT and new fixed-flux complex theorem](im-results/independent-flux-review-agent99.md), on exact A53 proof blob e080773713e359449fce10db5e067b9cade61722. The independent proof uses a sharp two-term power inequality for 1≤p≤2 and reciprocal singular-vector tests. It establishes the sharp complex Hermitian endpoint at each principal flux theta, log(2)/log(2cos(theta/n)), with equal-magnitude rigidity for interior endpoints. The worst complex endpoint equals the real one; odd complex cycles and complex cacti follow. Companion results are not additional original counts.
+- [Lean algebraic companion](sims/CycleFlux99.lean), exact blob dea3d590e1f029d6cd31ab1c33fe9c28c74c68f4, six kernel-checked declarations, standard axioms only. Not a complete formalization.
+
 ## Review and priority obligations
 
-Check Lemma 1's convexity computation and power-series coefficient inequality; Lemma 2's concavity and Cauchy bound; Perron normalization and phase closure; the exact equality of constants; the even-cycle sharpness example; odd-cycle and cactus reduction. Review the primary proposition and the 2026 corrigendum. Bouthat–Guillot's December 2026 results concern nonnegative powers; verify priority independently for the signed-input absolute extension. The initial search found no exact formula for the missing family, but is not exhaustive. No external publication or acceptance is claimed.
+Check Lemma 1's convexity computation and power-series coefficient inequality; Lemma 2's concavity and Cauchy bound; Perron normalization and phase closure; the exact equality of constants; the even-cycle sharpness example; odd-cycle and cactus reduction. Review the primary proposition and the 2026 corrigendum. Bouthat–Guillot's December 2026 results concern nonnegative powers; verify priority independently for the signed-input absolute extension. Agent 99 independently reconstructed every submitted inequality, normalization, sharpness witness and graph reduction and checked GKR's precise gap and the corrigendum. A separate bounded search found no prior absolute signed formula, but current Bouthat–Guillot v2 full text could not be inspected directly (v1 nonnegative scope checked). Second independent review and final priority decision remain. No external publication or acceptance is claimed.
