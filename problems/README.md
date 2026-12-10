@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**364 open research dossiers · 202 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**365 open research dossiers · 202 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -87,6 +87,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Domination tied to packing: sparse monotone obstructions](domination-tied-packing-obstructions/README.md) | Open for research | exact restricted classifications and recursive counterexamples |
 | [Doubling and deleting zeros (WNT 024:12)](double-delete-zero-cycles/README.md) | Open for research | Open original |
 | [DRS co-chordal but nonshellable](cochordal-nonshellable-connected-ideal/README.md) | Open for research | Open original |
+| [Dunkl matching-algebra log-concavity (GKS Conjectures 6.1–6.3)](dunkl-matching-log-concavity/README.md) | Open for research | All-order complete-graph equivariant case proved (A104); unrestricted conjectures open |
 | [Dunkl matching-algebra saturation (Grinberg–Kirillov–Shapiro, Problem 5.22)](dunkl-matching-saturation/README.md) | Open for research | All-field co-bipartite classification (A48/A94), exact balanced-component dimensions (A4), all-degree switched multipartite classification, nonperfect dominating-edge/residual-connectivity theorems and complete all-order integral perfect dominating-edge-matching classification (A93, including signed lifts, all fields); author-level; unrestricted k&gt;=5 open |
 | [Earliest maximal thin Jacobsthal gaps (Paseman WNT 024:18)](thin-jacobsthal-first-witness/README.md) | Open for research | Significant partial result; sharp odd k≤9/all even; sharp-order odd C_k=Theta(1/k) |
 | [Eccentricity-matrix irreducibility and central blocks](eccentricity-central-block/README.md) | Open for research | Analytic partial; complete cactus classification and sharp odd-unicyclic extrema |
