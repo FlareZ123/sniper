@@ -5,6 +5,7 @@ from sharp_multitrack67 import widths,get_perm
 from sharp_prime67 import inverse,conjugate
 from sharp_tight_bridge67 import bridge,cols,complement,cap
 from sharp_reverse_bridge67 import reverse_bridge
+from sharp_c2_bridge67 import bridge_c2
 # s, original width w, blocked width d, chosen source width, gcd tracks,
 # reduced modulus, then one phase offset per track.
 DATA='''
@@ -92,6 +93,9 @@ def schedule(s):
             out.append((i,'forward',a));i+=2;continue
         if tri and a%2 and a>=7 and w==a*a+2 and t==a*a and i+2<len(W) and q-1-W[i+2]==(a-1)**2:
             out.append((i,'reverse',a));i+=2;continue
+        b=(isqrt(1+4*s)-1)//2; a2=b+1
+        if b*a2==s and ((b%2 and b>=9) or (b%2==0 and b>=12)) and w==2*a2*a2 and d==2*b*b and i+2<len(W) and W[i+2]==t-2:
+            out.append((i,'c2',a2));i+=2;continue
         if ordinary(s,w,d):out.append((i,'gcd',None))
         elif (s,w,d) in CERT:out.append((i,'phase',None))
         else:out.append((i,'missing',(w,d)))
@@ -104,8 +108,8 @@ def coverage():
     for s in range(1,181):
         W,steps=schedule(s);bad=[x[2] for x in steps if x[1]=='missing']
         if bad:missing.append((s,bad))
-    assert missing==[(132,[(288,242)]),(156,[(338,288)])],missing
-    print('PASS 36 phase certificates; exact p_s for every s<=180 except uncovered 132,156. First contiguous range 1..131.')
+    assert not missing,missing
+    print('PASS 36 phase certificates plus c=1 and c=2 bridges; exact p_s for every s<=180.')
 
 def selected_templates(q,needed):
     F={};O={};U=(1<<q)-1
@@ -124,8 +128,8 @@ def chain(s):
     F,O=selected_templates(q,set(W)|{q-1-w for w in W});L=[F[W[0]]];perm=list(range(q))
     for i,typ,a in steps:
         r,t=W[i:i+2];d=q-1-t
-        if typ in ('forward','reverse'):
-            A,p=(bridge if typ=='forward' else reverse_bridge)(a,F,O);L.append(conjugate(A,perm));perm=[perm[x] for x in p];L.append(conjugate(F[W[i+2]],perm));continue
+        if typ in ('forward','reverse','c2'):
+            A,p={'forward':bridge,'reverse':reverse_bridge,'c2':bridge_c2}[typ](a,F,O);L.append(conjugate(A,perm));perm=[perm[x] for x in p];L.append(conjugate(F[W[i+2]],perm));continue
         p=get_perm(s,r,d,O) if typ=='gcd' else phase_perm(s,r,d,O)
         perm=[perm[x] for x in p];L.append(conjugate(F[t],perm))
     pi=[0]*q;r=2*s
