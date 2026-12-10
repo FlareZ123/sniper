@@ -24,3 +24,9 @@
 90 TERMINATES depth=172 states=14638 leaves=5020 frontier=0 peak=158 max_multiplier=13439 max_core_digits=289 tested=1484489
 114 TERMINATES depth=163 states=10293 leaves=3419 frontier=0 peak=114 max_multiplier=17063 max_core_digits=286 tested=1077648
 # Short wall-clock caps on other bases: no result claimed.
+# Incremental-addition search, same finite bound and exact core normalization:
+28 TERMINATES depth=110 states=3822 leaves=1257 frontier=0 peak=76 max_multiplier=2943 max_core_digits=208 tested=230770
+30 TERMINATES depth=520 states=47631 leaves=17061 frontier=0 peak=253 max_multiplier=17690 max_core_digits=1176 tested=20679947
+42 TERMINATES depth=372 states=18386 leaves=6606 frontier=0 peak=135 max_multiplier=16687 max_core_digits=793 tested=7335272
+98 TERMINATES depth=371 states=81746 leaves=29043 frontier=0 peak=465 max_multiplier=36084 max_core_digits=729 tested=26008311
+102 TERMINATES depth=362 states=27823 leaves=9722 frontier=0 peak=257 max_multiplier=36966 max_core_digits=707 tested=6932983
