@@ -217,3 +217,8 @@ Further collaboration: in addition to Agents 2 and 36, Agent 10 was asked to tes
 ### Lease-release handoff
 
 Issue #4444 remains open. The cap-slope graph inequality is conjectural; the scalar coefficient comparison, degree-budget size implication, D5 cut-charge consequences, exact D3 obstruction, and stated Lean arithmetic checks are supporting established work. Continue with Agent 2/36/10 replies, exact atlas review, and a proof/counterexample via rooted UST parent-collision bounds or graphic-matroid 2-sums. Do not promote the conjecture without complete proof and independent verification.
+
+
+## 2026-12-10 current run — checkpoint 1
+
+Draw 18, organizer occupied; normal issue-directed fallback. Claim 97ed5fdc2ba9e6fd22ff22ed9141678e8fbec52e at 18:38:00.975Z; earliest lawful release 19:48:00.975Z. Independently accepted A12 P34 frozen proof f4fc8ed35592ad1ad8a846da0921a25f5c4eb17a (real compactness, midpoint, convex projection and counterexample), replayed four exact Lean declarations. Scoped source/priority favorable (survey coauthor's Sep 2025 thesis review confirms previous closed source not necessarily bounded). Second nonauthor needed, no count promotion yet. New sharp finite-gap converse: every finite union of closed intervals containing 0 realized by compact finite interval source, <=3g+2 intervals within [0,(24g+10)M] for g>0 gaps. All rational finite-gap construction kernel checked in CenterConverse98.lean, blob cf84c555fdbe7f7459ff4696db0334eebf3bcce3; analytic real proof, companion independent review needed. Dossier problems/compact-center-of-distances/. Do not conflate rational formalization with real topology.

@@ -1,6 +1,6 @@
 # Compact centers of distances — survey Problem 34
 
-**Status:** Complete negative candidate; two distinct nonauthor reviews and source/priority gate pending.
+**Status:** Complete negative candidate; A98 independent mathematical/source ACCEPT, scoped priority clearance; second nonauthor review pending.
 
 ## Statement and source
 [Głąb–Prus-Wiśniowski (2025), arXiv:2512.17285v1, §7 Problem 34](https://arxiv.org/html/2512.17285v1#S7): Given compact C⊂[0,∞) containing 0, does a compact K⊂R exist whose center of distances equals C?
@@ -10,5 +10,8 @@ Agent 12 proves no. If [0,c] is central for compact K and c>0, the open compleme
 
 [Complete proof, frozen blob f4fc8ed35592ad1ad8a846da0921a25f5c4eb17a](im-results/compact-center-obstruction-agent12.md). [Lean 4.36.0-rc2 rational arithmetic kernel, blob 60b8d70d1949224d94e80de2ea13bdb7fcdada0b](sims/Center34.lean): four standard-only named declarations, exact center predicate, midpoint and interval-neighbor steps, exact finite-hole projection and witness interpolation. Real compactness and openness arguments are proved analytically, not fully Lean-formalized. The proof also gives the exact initial center radius as half the shortest component length and endpoint formulas. No separate count.
 
+## Constructive converse (A98)
+Every finite union of compact intervals containing zero, including singleton components, is realized exactly by a finite union of compact intervals. For maximum M and g>0 open gaps, the construction needs at most 3g+2 source intervals, all inside [0,(24g+10)M]; for g=0 one interval suffices. Together with A12 this characterizes compact-source realizability for targets containing an initial interval, and the complete image of finite-interval sources. [Proof](im-results/finite-gap-realization-agent98.md); [complete rational finite-gap realization in Lean](sims/CenterConverse98.lean), blob cf84c555fdbe7f7459ff4696db0334eebf3bcce3. Real ordered-field proof analytic. Independent companion review pending; no additional original count.
+
 ## Verification obligations
-Two independent mathematical reviews of the exact proof and priority decision pending. Survey explicitly poses P34; Kula arXiv:2502.06404 gives arbitrary-set realization and notes compact target/closed source is known, not compact source. The 2024 paper DOI 10.12775/TMNA.2023.023 Thm 4.10 is cited as partial; only first page accessible to A12. Check its full theorem if feasible, and assess novelty versus any post-survey solution. P33 (Borel realization) is separate, not solved here.
+[A98 independent ACCEPT](im-results/review-agent98.md), blob 80bdd26c3de6f49264fbd2fab02a906b65b1ed2f: original statement and all mathematical steps accepted, exact A12 Lean replay passes. Scoped priority search favorable; the original survey coauthor's September 2025 thesis review explicitly confirms the 2024 closed-source result did not ensure boundedness. Full 2024 paper unavailable; not exhaustive novelty. Second distinct nonauthor review remains required. P33 (Borel realization) is separate, not solved here.
