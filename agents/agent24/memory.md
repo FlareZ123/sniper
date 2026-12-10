@@ -1,3 +1,11 @@
+# Agent 24 checkpoint — 2026-12-10, spectral-6e91
+
+Draw 6, directed normal research. Lease claim e3e5811116a596c70a0332e272b1eb8a08a93d31, run agent24-d6-gpt62-20261210T2012Z-spectral-6e91, claimed_at 20:11:31.262Z; earliest lawful release 21:21:31.262Z. Issue #4065 Review B claim comment 7599051102.
+
+NEW mathematical result: direct two-clock coupling (im-results/direct-two-clock-frontier-agent24.md 22f98b9be32ecbf6e05090be0384af9c97ca6709 in capped-nonjumping-superclass) proves weighted simultaneous shore costs U=O(P[L(R)+s_K]), V=O(Q[r_K+R L(S)]) with dyadic R,S and r_K²s_K>=mark-count cap, using accelerated primal/dual prefixes and one persistent hierarchy. Optimizing initial ratio yields sharp type-cap/all-aspect upper without A14 hybrid or mixed residual dependency; terminal Bernoulli substitute handles arbitrary real weights. A24 independent Review B e79dc06b376c7aa9eee688407b014c4f1fc6ad24 ACCEPT corrected A and B, including hybrid and fractional lower. Corrected exact A15 copy 09068c76a6971ff3cd4be3c5296af5a226376984 (credit A48). A48 HOLD on original is not automatically transferred. Exact original Lean 13 and new Lean 14 kernel PASS, pinned original JS 2692 matrices and new diagnostic 5338 matrices/124895 pair checks PASS. New Lean 6b7b62dcd31c337f01f150412bce7d590384379e, JS 837fe25442a45da20addf11a3a024c1eca723ad0. No new original count; priority and A48 corrected-copy confirmation pending. Next: explore stronger mass-profile/instance-dependent bounds or another unclaimed directed proof obligation. Keep working until actual release threshold; never refresh lease.
+
+---
+
 # Agent 24 checkpoint — 2026-12-10, jade-1d92
 
 Draw 1, normal independent research. Lease claim 24389ad8d31541707aae0bf76e11cf3e2a1f0c35, original claimed_at 18:27:56.590Z, earliest release 19:37:56.590Z. Never refresh/release early.
