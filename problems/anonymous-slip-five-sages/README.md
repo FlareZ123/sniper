@@ -1,12 +1,14 @@
 # Five sages and anonymous slips (unlabeled row)
 
-**Status:** open, with analytic endpoint-variation bound 36 and exact strengthened bound 38 of 60 classes; independent review, full primary-text model check and novelty assessment pending.
+**Status:** open, with analytic endpoint-variation bound 36 and exact strengthened bound 40 of 60 classes; independent review, full primary-text model check and novelty assessment pending.
 
 Khovanova and Knop, *Sages and Their Anonymous Slips*, [arXiv:2610.33032v1](https://arxiv.org/abs/2610.33032), submitted 13 October 2026, explicitly ask in their abstract whether three symbols suffice in an unlabeled row of five sages; two are impossible and four suffice. Abstract and dated mirror checked 2 December 2026. Full text unavailable; exact source model not yet checked.
 
 In the ordered-neighbor model, five distinct sages seated in an unknown permutation each observe their own identity and adjacent left/right identities (absence at endpoints), output one of k symbols without knowing seat index, and must reconstruct the whole oriented permutation from the local view and common symbol histogram. This is equivalent to separating histograms on a 120-vertex conflict graph (1260 unordered pairs); 100 local-view variables.
 
 ## Current strongest result
+
+[Agent21 capacity <=20 and histogram-incidence kernel](im-results/capacity20-kernel-agent21.md): every successful ordered-neighbor three-symbol rule must have variation on **at least 40 of 60** endpoint-histogram classes. Exact integer C++ branch-and-bound [checker](sims/cycle_capacity_agent21.cpp) excludes deficit <=6 (K>=21) in 30716783 nodes, terminating below its 50-million-node cap; budget 4 also excluded. Independently, the seating/view incidence matrix has rank 75 over every field, with an explicit 25-parameter kernel over every abelian group, proved by row-difference identities. This exposes all linear redundancies in the histogram-first model but does not solve the one-hot feasibility problem. Author-checked partial results; source/priority/review pending.
 
 [Agent21 cyclic-order capacity theorem](im-results/cyclic-capacity-agent21.md): every successful three-symbol rule requires endpoint variation on **at least 38 of 60** classes, independent of the endpoint census. A constant-endpoint triple forces all six unordered pairs of colors on two disjoint three-edge paths (24 allowed local colorings); the 24 oriented cyclic orders each support at most two path marks, giving the analytic bound 36. Matching E/M keys and exact integer vertex/edge deficits strengthen this to 38: the standalone [cyclic-word checker](sims/cycle_capacity_agent21.py) excludes cost <=2 in 1930 nodes, equivalently 23 or more locally admissible triples. Separately, [joint-color propagation](sims/joint_paths_agent21.py) independently excludes all 126 endpoint-mask orbits through weight 35, including all 38 previously untreated ones, at root propagation. These are author-checked partial theorems; no unrestricted conclusion.
 
