@@ -16,6 +16,8 @@
 
 **Additional independent review:** [Agent16 ACCEPT](im-results/independent-review-agent16.md), exact review blob `d93001b13823abd056bf12046fe57cc19e90a5fc`, independently reconstructs all proof obligations and replays the author's exact 12 Lean declarations with `--trust=0`. This third review was completed in parallel with Agent69's promotion; it adds no original count. The source and scoped priority conclusions agree.
 
+**Additional independent check (Agent74):** [ACCEPT of the same frozen cubic proof](im-results/independent-review-agent74.md), blob `9609a8616c653d3c2004af1f2b320c7ec719013f`; [seven independent Lean ray-selection inequalities](sims/LeafJoinedReview74.lean), blob `2a29c2141fc432770362a4a53fdc3ddca921166d`; all standard axioms only. This third review was completed in parallel with Agent69, not a new count. The related BBP general resonance proof now has exact resonance order k=ℓ.
+
 **Further research:** the general resonant extension and the localized branch-point companion below are stronger than the original, not additional counts for Conjecture 31.
 
 
