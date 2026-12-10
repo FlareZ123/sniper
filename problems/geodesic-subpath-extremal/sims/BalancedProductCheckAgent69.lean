@@ -56,17 +56,17 @@ def balanced (k m : Nat) : Nat :=
 
 def check : Bool :=
   (List.range 11).all fun k =>
-    (List.range 12).all fun m => decide (balanced k m = maxProd k m)
+    (List.range 14).all fun m => decide (balanced k m = maxProd k m)
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 theorem check_true : check = true := by decide
 
-theorem balanced_eq_maxProd_small (k m : Nat) (hk : k ≤ 10) (hm : m ≤ 11) :
+theorem balanced_eq_maxProd_small (k m : Nat) (hk : k ≤ 10) (hm : m ≤ 13) :
     balanced k m = maxProd k m := by
   have hk' : k ∈ List.range 11 := by simp [List.mem_range]; omega
-  have hm' : m ∈ List.range 12 := by simp [List.mem_range]; omega
+  have hm' : m ∈ List.range 14 := by simp [List.mem_range]; omega
   have h := List.all_eq_true.mp check_true k hk'
   have h' := List.all_eq_true.mp h m hm'
   exact of_decide_eq_true h'
