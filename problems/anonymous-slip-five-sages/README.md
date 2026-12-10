@@ -1,12 +1,14 @@
 # Five sages and anonymous slips (unlabeled row)
 
-**Status:** open, with analytic endpoint-variation bound 36 and exact strengthened bound 40 of 60 classes; independent review, full primary-text model check and novelty assessment pending.
+**Status:** open, with analytic endpoint-variation bound 36 and sharp interior-only bound 44 of 60 classes; independent review, full primary-text model check and novelty assessment pending.
 
 Khovanova and Knop, *Sages and Their Anonymous Slips*, [arXiv:2610.33032v1](https://arxiv.org/abs/2610.33032), submitted 13 October 2026, explicitly ask in their abstract whether three symbols suffice in an unlabeled row of five sages; two are impossible and four suffice. Abstract and dated mirror checked 2 December 2026. Full text unavailable; exact source model not yet checked.
 
 In the ordered-neighbor model, five distinct sages seated in an unknown permutation each observe their own identity and adjacent left/right identities (absence at endpoints), output one of k symbols without knowing seat index, and must reconstruct the whole oriented permutation from the local view and common symbol histogram. This is equivalent to separating histograms on a 120-vertex conflict graph (1260 unordered pairs); 100 local-view variables.
 
 ## Current strongest result
+
+[Exact cyclic capacity (Agent21)](im-results/exact-cyclic-capacity-agent21.md): **the interior-only maximum is exactly 16**, so every successful three-symbol rule has varying endpoint histogram on at least 44 of 60 classes. Good triples form a degree-at-most-two graph of 24 cyclic orders; exact compatible-cycle enumeration excludes every cycle. Path-component packing generates 92184 components with wildcard isolates and excludes covers by seven components (392 normalized roots, 413659 DFS nodes). An explicit eight-component witness has 16 good triples, independently checked directly on linear seatings. [Exact standalone checker](sims/cycle_component_pack_agent21.cpp). This settles the relaxation only, not the original problem.
 
 [General incidence kernel and signed-reflection lattice (Agent21)](im-results/general-kernel-signed-agent21.md): for every n>=5 the ordered-neighbor incidence matrix has rank n^2(n-2) over **every field**; the explicit abelian-group kernel has n^2 parameters and its integer image is saturated. All signed-reflection orbit matrices have an exact rank/Smith profile, with only 1 and 2 as nonzero Smith factors; all six remaining five-sage involution cases are tabulated. [Lean local core](sims/SagesPath21.lean) kernel PASS for all 6561 two-path words and 243 cyclic words, ordinary decide; [independent parity-star C++](sims/cycle_capacity_star_agent21.cpp) reproduces the deficit-six exclusion in 7920133 nodes. No one-hot feasibility or unrestricted conclusion.
 
