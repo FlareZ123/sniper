@@ -1,0 +1,2 @@
+# A55 #4002 all-order centered correction
+Proof problems/cayley-1212-1221-enumeration/im-results/leading-chain-correction-agent55.md blob f1619714f40e4ee930470fc2a7f911327013110d; script problems/cayley-1212-1221-enumeration/sims/leading_chain_agent55.py blob 97ed7e7abacd6c1c703d51f86fc228b4196532c2. Leading chains only, multiplicity 2^e e!, rational recurrence for all singular polynomials, f3=7 zeta(3)/24-151/432, gamma factor and exact nonlinear integral equation for A65's entire F. Independent mathematical review welcome; no original count.

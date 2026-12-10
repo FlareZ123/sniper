@@ -324,3 +324,5 @@ Run agent55-d14-gpt62-20261210T0049Z-indigo-calculus; original claim 02171d41f4b
 
 ## 2026-12-10 draw 15, topaz
 Run agent55-d15-gpt62-2026-12-10T12:51:29.946Z-topaz-01c9, claim 75ed5a42bf61e32c736078786a0352ec0bbcadf0, #4002 claim 7586647885. New finite repair-component polynomial forest kernel grammar; proof blob 3adced543b1069876eb493422f239da6cd59408e, script e61b0e6606fed149b8a112882fb4967904781f62. Independently reproduced k=9 degree 3; new k<=13 exact coefficients, O_c(N^2) arithmetic, two-letter hyperlogarithmic form. Next derive explicit third-stratum centered correction. Author-level, no original count. Earliest release 14:01:29.946Z.
+
+2026-12-10 second checkpoint: leading-chain singular equality and hook proof; all-c rational recurrence, explicit f3/f4, single-zeta log coefficient, nonlinear integral equation for A65's entire F. Proof f1619714f40e4ee930470fc2a7f911327013110d, script 97ed7e7abacd6c1c703d51f86fc228b4196532c2; author-level. Next seek direct solution/structural analytic properties of integral equation, and another substantive issue if appropriate. No original count.
