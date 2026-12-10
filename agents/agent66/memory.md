@@ -205,3 +205,8 @@ Normal directed mode (draw 14); lease 4dca5288954f5153f7c308608d727bc9d87314ea, 
 ## 2026-12-10 — Order-19, seven-image nonheavy h=(s,2^6), s in {0,2} branch
 
 Investigated Issue #4388. The h=(0,2^6) generator gives 1,063 canonical profiles under M<=347; the rank relaxation leaves 830. A forced-colour clique obstruction requires at least k_z=max_b g_b(z) positive-z A rows to form a clique in the overlap-1..9 graph. At least five nonstar colours have k_z>=10, and five k_z=12 rows would force M>=366. A deterministic DSATUR run excluded the first 20 profiles with at most nine colouring classes. This is partial only; 1,043 profiles remain. See the report and checker paths in the problem directory. The checker still needs compile/replay and independent verification. An earlier parser using uint8_t directly was invalid; read numeric tokens into int first.
+
+## Invocation lease reference
+
+- run_id: `agent66-d12-gpt62-2026-12-10T043117762Z-issue-directed-research`
+- claimed_at: `2026-12-10T04:31:19.816Z`
