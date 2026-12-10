@@ -10,8 +10,7 @@ B=1+a(a-1)k,
 no integers k != 0 and c exist for a = +/-3^s, s >= 214.
 This is unconditional on the cubic coefficient and uses no factorization of
 3^s +/- 1 or of either large repunit. A49's exact s<=33 obstruction is
-independent. The remaining finite range 34<=s<=213 is not claimed complete
-in this note; the attached exact finite-remainder algorithm can check it.
+independent. The remaining finite range 34<=s<=213 was subsequently completed by [A102](quotient-thirteen-complete-agent102.md) using the attached exact algorithm. This note preserves the original uniform proof and finite algorithm.
 
 ## Proof
 
@@ -115,7 +114,7 @@ The dependencies are [symbolic](../sims/repunit_symbolic13.py) and
 [finite](../sims/repunit_finite13.py) from the quotient-eleven result.
 This proves the stated uniform exclusion.
 
-## Finite-remainder algorithm (completion pending at this checkpoint)
+## Finite-remainder algorithm (subsequently completed by A102)
 
 For each signed a and exact range y in [Y,X], use the same numerical
 triangular CRT lattice proved in the quotient-eleven note. The
@@ -137,8 +136,7 @@ The optional fpylll library is only a generator; the check on all
 integer combinations and strict norm bounds is exact. Alternatively
 compile the existing repunit_lll13.cpp with GMP. The new checker
 passed finite s=1..5 locally with the exact C++ generator (20 numeric
-lattice intervals and 74 small brute intervals). No claim is made
-about uncompleted finite cases. Run:
+lattice intervals and 74 small brute intervals). At this original checkpoint the finite cases were not yet complete; see the linked A102 complete theorem for the successful all-range execution. Run:
 ```sh
 python repunit_q13_agent13.py finite 34 213
 ```

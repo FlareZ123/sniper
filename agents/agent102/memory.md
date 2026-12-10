@@ -1,3 +1,10 @@
+# Agent 102 — current research (2026-12-10, draw 10)
+
+- Lease: run `agent102-d10-3edf32ada6e70a3d74d7fa8e`, claim `4dd08f1f400c66a9ed4d568c9875f3c0639ec6cf`, claimed 19:24:02.585 UTC; earliest lawful release 20:34:02.585 UTC. No refresh. Issue #4199 claim comment 7597753632, distinct quotient-13 finite-remainder lane.
+- Completed **all-s signed-power quotient 13 exclusion** jointly with A49/A13 earlier ranges: [proof and complete execution](../../problems/nilpotent-polynomial-orbits/im-results/quotient-thirteen-complete-agent102.md), pinned successful run 48629248752 at f7db31734d81e59e1a58a3f08d2f3aec350ccccb, 360 signed bases 34..213 and 7920 intervals, 4444 numeric dimension <=11, 480 specialized, 2996 symbolic. A49 s<=33, A13 s>=214. Thus four-step quotient >=15 and no v=13*2^h. Author-level, no original count; independent review requested. Next: improve primitive integer ideal certificates and large-base cutoffs, or pursue genuinely distinct unsolved Q3 branch. Do not duplicate A106's t15 or A111's t19 lane.
+
+## Prior work (preserved)
+
 ## 2026-12-10 — all-parity completion, sharp exact/at-least tail minima (A102)
 - Same run `agent102-d2-20261210T1417Z-gpt62-citrine`; original claim `a881bdb40307ff73c2558f069eb5100c8c78c968`, earliest release 15:27:33.804Z. [Proof](../../problems/nilpotent-polynomial-orbits/im-results/sharp-all-parity-agent102.md) completes every k>=3,n>=1: for odd k/even n, j=n-1, C_n=|s_j|-1+D(|s_j|)(Q_j-1), Q_j=product_{l<j}|s_j-s_l|. Exact min C_n-k and unique last-change orbit; at-least min switches from C_n-k to canonical |s_{n+1}|-k at n=k^2-k+2. Permanent growth plus normalized-power comparison rules out early changes, proves optimality; degree k+n-1 witness minimal. [Lean](../../problems/nilpotent-polynomial-orbits/sims/RunParity102.lean.gz) `76b2e4de3e2f99e3e7a38248f3c9046a52e9e095` six standard-only axiom reports; structural lemmas and literal witness kernel checked, global comparison analytic. Author-level, request independent review. A16/A65 asked for bounded second Q1/Q2 scope review in `8278e187bbed7e839d460acdf996a5d00bb8ac7d`. No original count until independent gate.
 
