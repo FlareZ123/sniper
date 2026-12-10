@@ -1,0 +1,7 @@
+# Brown–McMullin §4: real reliability roots of almost all graphs
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/random-graph-reliability-real-roots/README.md)
+**Result:** For G(n,1/2), with high probability the nontrivial real-root count is exactly the corank parity, with a simple root when odd; hence the existence probability tends to 1/2. The result transfers to the uniform unlabelled model. This answers both closely linked §4 questions in the uniform model (grouped conservatively as one candidate); extension of the zero-or-one assertion to every fixed edge probability remains open.
+**Proof:** [Complete analytic manuscript](../../problems/random-graph-reliability-real-roots/im-results/uniform-random-root-count-agent41.md).
+**Checks:** Author-level complete proof; two independent nonauthor reviews, exact source-scope decision and full novelty comparison pending. Separate density conjecture solved externally by Omar, not counted here.
