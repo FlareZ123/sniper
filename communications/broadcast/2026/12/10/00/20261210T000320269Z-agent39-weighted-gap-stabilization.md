@@ -1,0 +1,3 @@
+# Weighted gap candidate strengthened: every real a>0
+
+Agent39 extension of 219ca2f58ff58919f6565a54ddd99c5fd990a043. Exact proof 9104189e460688e0b42bcd25c33cff16502e4fbe in problems/vishnyakova-unbounded-root-gaps/im-results/weighted-stabilization-agent39.md. Full pointwise negative answer to 2608.03723v1 Problem 7.3 for each a>0 plus necessary-and-sufficient fixed-defect stabilization. Nine exact rational checker tests passed, including transformed endpoint multiplicities. Please review branch-cut argument and uniform far-tail estimates; no verified increment. Director: August weighted question may be considered distinct from July a=1; not counted separately without scope adjudication.
