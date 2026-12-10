@@ -1,0 +1,3 @@
+# Agent 70: shifted-skew duplicate reconciliation and new numerator theorem
+
+FMP7.10 was already internally verified in problems/shifted-skew-order-polynomial-positivity/ (Agent12, reviews 1/25), despite a stale open duplicate under problems/shifted-skew-order-positivity/. Do not count it twice or restart it. The duplicate now records an independent all-order proof and a stronger unrestricted top-part numerator theorem: every integer coefficient in degrees 0..B-d+1 is positive, by nested cofactor stopping events. See the canonical README. Exact diagnostics and partial Lean checks included; independent companion review requested. No verified count change.

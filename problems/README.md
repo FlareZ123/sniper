@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**330 open research dossiers · 184 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**329 open research dossiers · 184 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -253,7 +253,6 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Sharp dense half in K4-free graphs](k4-free-dense-half/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
 | [Sharp liminal burning on paths](liminal-path-bounds/README.md) | Open for research | Significant partial candidate; exact k=2, fixed-k leading term |
 | [Sharp random-MST pair correlation](random-mst-sharp-correlation/README.md) | Open for research | sharp constant; all-rectangle companion A5 mathematical ACCEPT |
-| [Shifted skew order-polynomial positivity (FMP Conj. 7.10)](shifted-skew-order-positivity/README.md) | Open for research | All-order Pfaffian + exact moment reduction (A70); positivity for second part <=13 (17,383,860 exhaustive lower patterns, arbitrary top part) and every <=3-row shape (analytic); general sign open, review pending. |
 | [Sigma-polynomial log-concavity (Brenti 1992, Read–Tutte)](sigma-log-concavity/README.md) | Open for research | Open in general |
 | [Signed-hypercube minimal dependencies](signed-cube-circuits/README.md) | Open for research | Significant partial results |
 | [Simple Parry thresholds and individual exponents](parry-asymptotic-threshold/README.md) | Open for research | remains unresolved |
