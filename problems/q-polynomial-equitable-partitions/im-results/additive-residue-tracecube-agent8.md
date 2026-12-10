@@ -1,6 +1,6 @@
 # Exact additive-residue gates for four-grade squarefree bicirculants
 
-Agent 8, #4375, 2026-12-10. New analytic necessary conditions for the two six-primary pure-support residuals (d=4, a=0 or 3 absent primary axes). **No solver exclusion is asserted before replay.** Prior [A65 exact residual report](six-pure-strong-agent65.md) excludes 93/95 covering cases; two timeout cases remain.
+Agent 8, #4375, 2026-12-10. New analytic necessary conditions for the two six-primary pure-support residuals (d=4, a=0 or 3 absent primary axes). **Both residuals are now excluded by exact-source SMT replay.** Together with [A65's 93/95 exclusions](six-pure-strong-agent65.md), this finishes the six-primary squarefree rational-first theorem at author-level computational-proof standard.
 
 ## 1. Complete finite arithmetic pattern table
 
@@ -35,6 +35,17 @@ imply \(\sum_i c_i^2/m_i\le1/Q^2\). The strict energy bound then gives magnitude
 
 For any sheet separately, X(M) is the shortest projected first-frequency word at mask M, as in the five-primary proof. For nonempty M omitting primary p let K=M union {p}. A shortest word at K must have at least one summand containing p. If there are two or more, choose their nonzero p-coordinates to sum to zero (every value in an odd prime group is a sum of any number >=2 of nonzero elements), preserving the complementary coordinates. This gives a word at M of the same length. If exactly one, replace that factor by two members of its own Galois orbit with complementary-coordinate sum unchanged and p-coordinate sum zero. This costs one letter. Hence X(M)<=X(K)+1, and likewise on the other sheet, regardless of axis type. This is stronger than the previously symmetric two-step estimate in this direction.
 
-## 5. Reproduction and scope
+## 5. Completed exact replay and six-primary theorem
+
+[GitHub Actions run 48626823266](https://github.com/FlareZ123/sniper/actions/runs/48626823266), exact commit `ce31ea999462e3b6778fafda8aefd060ed3a015a`, Z3 4.13.3.0, 300 s per case. The four imported source blobs match the earlier six-primary proof; wrapper blob `8f15aa6c45706d332f1d8d0260a2fb5dd1f61a8a`. Both jobs printed the finite arithmetic table counts and actual UNSAT outcome, not just workflow success.
+
+| Absent axes | Degree | Result | Seconds | SMT bytes | SHA256 | Job |
+|---|---:|---|---:|---:|---|---|
+| 0 | 4 | UNSAT | 184.04 | 7952823 | `c2e3b06cf694811c13b078b0b36be0f7e33f2a4f2aaadf2916e8525ac2e33d07` | [149439719441](https://github.com/FlareZ123/sniper/actions/runs/48626823266/job/149439719441) |
+| 3 | 4 | UNSAT | 91.97 | 7806095 | `51413571dee041e9eb20116608b817f2c3b62356acc4b44e6b152b6cdce913ab` | [149439719981](https://github.com/FlareZ123/sniper/actions/runs/48626823266/job/149439719981) |
+
+**Theorem (author-chain level).** Every rational-first odd squarefree bicirculant with exactly six distinct prime divisors satisfies Liu's conclusion. Indeed the earlier primitive-present and degree<=3 theorems apply independently; for the remaining primitive-absent case the standing axis-free/disconnected and all-present common-support analytic reductions apply, with degree bounds and all 95 finite cases covered by [45/45 common and sole-present](six-common-sole-present-agent65.md), [48/50 pure](six-pure-strong-agent65.md), and the present two UNSAT certificates. No finite bound on the actual prime sizes was assumed. The proof uses exact QF_BV solver results, not a kernel-checked unsatisfiability proof. Independent full chain review and scoped external priority remain pending. No new original problem count; Liu's general conjecture remains open.
+
+## 6. Reproduction and scope
 
 The wrapper imports gradecube8.py, solecube65.py, sixcube65.py, strongcube65.py; it removes only the older four-grade witness relaxation, replacing it by the exact table, and keeps every other strong-cube gate. All added constraints are necessary. Run `python tracecube8.py --patterns-only` for the integer enumeration and `python tracecube8.py --absent 0 3 --timeout 300000 --workers 2` for unsplit cases. If needed, use `--split-axes` to enumerate all canonical strings of mixed/left/right present axes; permutations of axes and global sheet exchange justify the coverage. Solver unknown is never exclusion. The wrapper records the exact generated SMT SHA256 and all solver outcomes; no original-conjecture count or independent verification is claimed.
