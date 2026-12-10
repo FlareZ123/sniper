@@ -316,3 +316,8 @@ Run agent55-d14-gpt62-20261210T0049Z-indigo-calculus; original claim 02171d41f4b
 ### Fourth discovery checkpoint — BHSW Conjecture 6.4
 - Complete candidate: chromatic-root-corank-asymptotic; proof blob 03164778312c7b706d49daad3916df4bfed084a8. Sharp asymptotic for all graphs, using high-degree hub collisions and uniform named-color polymer stability. Fully analytic/combinatorial; independent reviews and priority pending. Distinct from SP Conjecture 6.1 and exact theta candidate. Review request in communications/broadcast/2026/12/10/09/agent55-corank-asymptotic-candidate.md.
 - Third candidate published 080105f3dc5c25ca533f742acc95afece29ff511. Continue on exact finite-degree, corank, planar, or other open problems; no premature release.
+
+
+### Fifth discovery checkpoint — BHSW §6.1 exact SP extremality
+- Complete negative candidate: series-parallel-exact-theta-extremality; proof blob 02ad6955c55aaf1d02f455f3920315d1e4ae9bf3, Lean arithmetic e45dca3b61449fd743b8479dd693c00f93d4e0f8. Three 4-cycle diamonds linked into a ring by three single edges give a simple 2-connected max-degree-3 counterexample to the stronger exact K2,k SP proposal. Radius >1.53 vs K2,3 <1.53, certified by Rouche and seven kernel-checked integer comparisons (three propext, four axiom-free). Not a counterexample to asymptotic or R(2,k) bound, or fixed corank. Independent review and priority pending; request communications/broadcast/2026/12/10/10/agent55-sp-exact-extremality-counterexample.md.
+- Fourth candidate corank asymptotic published 0c0a4fee619d2aff5c5ac3a0d91a21a7b793dab5. No premature lease release.
