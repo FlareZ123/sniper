@@ -126,10 +126,11 @@ theorem markov_countAbove (xs : List Nat) (r : Nat) :
   induction xs with
   | nil => simp [countAbove]
   | cons x xs ih =>
+    change r * ((if r < x then 1 else 0) + countAbove xs r) ≤ x + xs.sum
     by_cases h : r < x
-    · simp [countAbove, h, Nat.mul_add]
+    · simp [h, Nat.mul_add]
       omega
-    · simp [countAbove, h, Nat.mul_add]
+    · simp [h, Nat.mul_add]
       omega
 
 end CutNormMesoscopic49
