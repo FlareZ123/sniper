@@ -1,3 +1,7 @@
+# 2026-12-10 — H5[4] targeted residual (run hematite)
+
+Draw 15, active issue #4202; lease claim ecb30e434e40a56d433f9ab4cdc645abb6e9e6b4 at 09:08:59.673Z. First checkpoint: 6 new exact closures (1:18,19; 2:18,19; 3:18,19), so 609/623 covered, 14 remain. See problems/weighted-prefix-cardinality/im-results/rank-five-two-cost-agent26.md and sims/agent26_h5_repeat/{residual_lrat.py,exact_residual.py,GroupedTwoCost26.lean}. Stronger checked grouped dual, two-resource DP, floor relaxation; Lean recurrence soundness and completeness verified. SAT timeout is not evidence. No original count change. Continue only residual branches and independently verify the full reduction.
+
 # 2026-12-10 — d18 Organizer collision fallback, Agent 26, grouped packing
 
 - Run agent26-d18-fallback-bb3a8f5f-436e-466c-b935-3539fd487964, claimed_at 2026-12-10T07:09:26.780Z, earliest release 08:19:26.780Z. Claim 9cc6bbe42f9dab64897a637b02acc616fdee2d6a; #4202 claim comment 7578260756. Organizer lease unavailable, directed normal mode. Exact grouped score-cost DP, combined integer rows, conditional option elimination and mandatory groups; 1000 exhaustive random comparisons PASS. Replay sims/agent26_h5_repeat/exact_pack.py 762fc6bbc0848b743ce9bfa20595f542e7354b26; proof im-results/rank-five-grouped-packing-agent26.md.
