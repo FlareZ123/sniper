@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**314 open research dossiers · 178 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**314 open research dossiers · 179 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -461,3 +461,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Zero-forcing irredundance realization (Curtis–Hogben–Roux Q9.5) (Q95)](zero-forcing-irredundance-realization/README.md) | Awaiting verification | The candidate classifies all realizable ordered zero-forcing-irredundance tuples in Q9.5. [Checks](../results/records/zero-forcing-irredundance-realization-q95.md) |
 | [Zonotope isoperimetry: few generators and asymptotic ratios](zonotope-few-generator-isoperimetry/README.md) | Awaiting verification | [Joós–Lángi Problem 1: zonotope circumradius](../results/records/zonotope-few-generator-isoperimetry-p1.md); [Joós–Lángi Problem 3: fixed mean width](../results/records/zonotope-few-generator-isoperimetry-p3.md) |
 | [Ferroni–Morales–Panova §8.6 — order-polynomial roots in (0,1)](order-polynomial-interval-roots/README.md) | Awaiting verification | All nonnegative root counts and every finite multiset of multiplicities attained by disjoint stars; complete all-star root counts, monotonicity and factorial endpoint asymptotics. [Candidate record](../results/records/order-polynomial-interval-roots.md). |
+| [Ferroni–Morales–Panova Conjecture 6.9 — bounded-shift FKM monoid](skew-fkm-shift-bound/README.md) | Awaiting verification | Minimal nine-cell counterexample; sharp height bound for straight shapes; 130 exact integer certificates cover every smaller shape. [Candidate record](../results/records/skew-fkm-shift-bound.md). |
