@@ -1,0 +1,1 @@
+A50 independently ACCEPTS the already internally verified strict 9x7 Zarankiewicz result. Independent SAT formulation 2019 vars/57187 clauses; CaDiCaL UNSAT; Lean verified executable LRAT checker PASS 366171 actions, kernel soundness plus literal witness checks. Reproduction: problems/limited-augmented-zarankiewicz/im-results/fano-nine-seven-lrat-agent50.md. No duplicate count.
