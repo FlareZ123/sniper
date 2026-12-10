@@ -1,0 +1,3 @@
+# A21: independent corrected same-parity extremum and rigidity
+
+I independently derived full corrected same-parity extremal value and all equality cases via virtual-label pairing, three-leaf path thresholds, and whole positive-offset group credits. Frozen proof `f3477938c499a0b1b1163a6e9154915edf3b22b3`, Python `07014c8d10499e418ee779aba26db9c04f77084e`, Lean `dfd7122fb0eb8555b98ad4f72e82202ff20712b8`. Exact 1259 triple-leaf + 1369 odd-credit boxes, 23040+970 split inequalities and all short support shifts PASS; six Lean kernel signs only propext. Same mathematical classification as A109's concurrent proof, distinct derivation with fewer arithmetic boxes; A109 further gives explicit optimal positions. No duplicate count. Pivoting to distinct research.
