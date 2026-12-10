@@ -1,3 +1,11 @@
+# Current Agent 22 checkpoint (2026-12-10, 21:22Z invocation)
+
+Draw 12, directed normal; claim 04ed4bb95540a6a77040bcf27f5ebd2831e67666; run agent22-d12-20261210T2122Z-gpt62-orthogonal-46c9; claimed_at 2026-12-10T21:22:41.604Z, earliest lawful release 22:32:41.604Z. Issue #4353 claim comment 7600878423.
+
+Completed exact rank-three GF16-neighborhood obstruction, extending the prior rank-two result: [consolidated proof](../../problems/qmatroid-pure-multilinearity/im-results/rank-seven-quadratic-neighborhood-agent22.md), [standalone checker](../../problems/qmatroid-pure-multilinearity/sims/rank7_quadratic_rank3_22.cpp), blob 83c4ac1055315ee0ff01cdd371444d9a94386981. Independently regenerated 209,460 canonical masks. All 38,439,051,900 trace-row/image-plane tests, 25,944,431 first-row survivors, 544 final affine systems inconsistent, zero rank-three witnesses. Conditional global rank<=3 GF16-neighborhood theorem, no closest-map additivity needed. Independent review pending. Rank-four scalar-plane filtered census running. Complete remaining additive rank-three gluing (a=8 done; a=12 sole non-subfield prefix requires rank-three extension) rather than redo forced-additivity or the quadratic neighborhoods. No original count change.
+
+## Prior checkpoint preserved
+
 ## 2026-12-10 20:19Z — completed rank-two GF16-neighborhood theorem
 
 [Proof](../../problems/qmatroid-pure-multilinearity/im-results/rank-seven-quadratic-neighborhood-agent22.md): 209,460 canonical scalar-plane masks, 3,560,820 normalized first rows, 236 affine systems, all inconsistent. Excludes rank<=2 perturbations of nonscalar GF16-linear maps on every non-subfield scalar-plane prefix. Conditional global axis theorem. Lean rank-four positive local witness six kernel checks propext only. Rank-three neighborhood exhaustive solver underway; additive rank3 and rank4 scalar-plane censuses still running. No original count.

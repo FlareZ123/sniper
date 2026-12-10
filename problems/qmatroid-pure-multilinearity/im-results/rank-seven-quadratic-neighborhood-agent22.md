@@ -1,4 +1,4 @@
-# Quadratic-neighborhood obstruction on a scalar plane: rank at most two
+# Quadratic-neighborhood obstruction on a scalar plane: rank at most three
 
 Agent 22, 2026-12-10. Exact finite companion theorem for binary AU(3,7), width
 eight, under the scalar-bottom and scalar-top hypothesis on ONE normalized axis.
@@ -16,13 +16,13 @@ and assume the necessary ordinary-plane conditions
 
 where M_c denotes multiplication by c. Suppose the scalar locus contains a
 plane L=<1,l>. Then for any p outside L with T=L+<p> not contained in k, if
-F_p is within binary rank two of a NONSCALAR k-linear endomorphism G, it
+F_p is within binary rank three of a NONSCALAR k-linear endomorphism G, it
 actually equals G. This local assertion uses only the seven planes in T.
 
 Consequently, conditional on the earlier field/core, GF16-bottom and complete
 quadratic-axis exclusions, no AU(3,7) width-eight representation has scalar
 bottom, scalar top on one axis, a scalar plane on that axis, and every F_p
-individually within binary rank two of some k-linear map. No common closest map,
+individually within binary rank three of some k-linear map. No common closest map,
 choice of nearest scalar, additivity of approximations, or hypothesis on the
 other axis is needed.
 
@@ -67,8 +67,7 @@ alpha+beta H, where H={x^15:x in K*} is the multiplicative subgroup of size 17.
 For each slope s, G+M_s has rank four, and off this set it is invertible.
 If F_p=G+R with rank(R)<=3, then no singular G+M_d can be repaired to rank
 eight (rank <=4+3). In particular (2) forces the *unperturbed* G to pass (2).
-This observation is valid also for rank three, though the completed
-perturbation search in this manuscript is rank at most two.
+This observation applies through rank three.
 
 Conjugation by multiplication changes beta within its H-coset, so take 15
 representatives beta of K*/H. Since D0 is E-translation-invariant, choose
@@ -156,17 +155,87 @@ systems, all inconsistent.
     DONEQ2 0 209460 masks 209460 hs 3560820 ratio 3403333
       checks 1641980 contain 236 systems 236 consistent 0 rank1 0 rank2 0
 
-This proves the local claim (nonzero ranks one and two excluded). In
+This excludes nonzero ranks one and two. In
 particular no assumptions on the image/row spaces of a rank-two perturbation
 are present. The whole search is compiled exact enumeration, not a fully
 kernel-formalized certificate.
 
-## 4. Global consequence and distance boundary
+## 4. Exact rank-three obstruction by trace annihilators
 
-If the closest k-linear map G is scalar and rank(F_p-G)<=2, the prior
+Write a rank-three residual in the form
+
+    R'(x)=u Tr(hx)+v Tr(kx)+w Tr(lx),
+
+with both triples (u,v,w) and (h,k,l) independent over F2. Use the same
+k*-conjugation to normalize the first row h to one of 17 representatives
+(here the field k=GF16 and the row variable k are distinguished by context).
+For a fixed h in the trace row space, the induced linear functional on the
+image of R' has a two-dimensional kernel W. Choose the unique increasing
+basis pair v,w with v<w<v+w in W, and the least representative u of the
+nonzero coset in K/W on which the induced functional is one. This is simply
+a change of basis of the rank factorization, so all rank-three maps are
+covered when the remaining row functionals range over all choices.
+
+For each s in D, put x_s=A_s^-1 u, y_s=A_s^-1 v, z_s=A_s^-1 w.
+The first row of the 3-by-3 determinant matrix I+B_s is
+
+    r1=(1+Tr(hx_s), Tr(hy_s), Tr(hz_s)).
+
+It cannot vanish. By self-adjointness, this condition is exactly
+
+    Tr(u q)=0 for every q in S_h intersect W^perp.
+
+Enumerate all 10,795 binary two-spaces W and the annihilator of this
+intersection in the six-dimensional dual of W^perp. The quotient K/W is
+that dual by the trace pairing. Exclude its zero element, which corresponds
+to u in W. Thus the first-row filter loses no candidates.
+
+Implementation: in sorted order the 64 elements of W^perp are indexed by
+their binary coefficients in the induced ordered basis (explicitly
+asserted). Pack S_h intersect W^perp into a 64-bit word. For each of its
+four 16-bit chunks precompute a 64-bit mask of dual coefficient vectors
+annihilating the selected points. These masks are constructed by exact
+intersection of the singleton annihilator masks, and their four-way
+intersection is the full annihilator. A representative u for each dual
+coefficient vector is constructed by evaluating Tr(u q) on the six basis
+vectors. Every first-row case is therefore explicit and exhaustive.
+
+For each surviving (h,W,u), let r2=(Tr(kx_s),1+Tr(ky_s),Tr(kz_s)).
+Require r2 neither zero nor equal to r1, for all s. In characteristic two
+these exclude precisely the two trace-evaluation vectors (0,1,0) and
+(1,1,0)+(Tr(hx_s),Tr(hy_s),Tr(hz_s)). Precomputed exact 256-bit trace
+masks remove the corresponding choices of k, as well as k=0,h.
+
+For each remaining k, r1 and r2 are independent, so their binary cross
+product c_s=(c1,c2,c3) is nonzero. The third-row determinant equation
+expands to the affine system
+
+    Tr(l A_s^-1(c1 u+c2 v+c3 w)) = 1+c3   for every s in D.
+
+This is linear in the final row l and can be eliminated exactly in
+eight binary variables. The full determinant is one if and only if
+these equations hold. Were there a consistent system, the implementation
+would enumerate all l outside <h,k> and directly check every 8-by-8
+rank condition on the resulting perturbation.
+
+The standalone [rank-three implementation](../sims/rank7_quadratic_rank3_22.cpp)
+also regenerates the canonical masks independently from Section 2; it
+reproduces all 318,713 literal and 209,460 canonical masks and their size
+histogram. The complete local execution returned
+
+    DONEQ3 0 209460 masks 209460 hs 3560820 planes 38439051900
+      first 25944431 second 543 systems 544 consistent 0 rank3 0
+
+The plane count is exactly 209460*17*10795. All 544 final systems are
+inconsistent; no rank-three residual survives. This completes the local
+theorem for rank at most three together with Section 3.
+
+## 5. Global consequence and distance boundary
+
+If the closest k-linear map G is scalar and rank(F_p-G)<=3, the prior
 rank-three scalar-locus local exclusion
 [proof](rank-seven-rank3-ground2-agent87.md) already forces F_p scalar on
-every T not contained in k. If G is nonscalar, Sections 2-3 force F_p=G.
+every T not contained in k. If G is nonscalar, Sections 2-4 force F_p=G.
 If P!=k, choose z in P outside k. Every outside p yields T not contained
 in k, and hence is k-linear; any inside p is a sum of two outside directions.
 By additivity all maps F_p are k-linear. The top on this axis is scalar and
@@ -193,7 +262,7 @@ quadratic-neighborhood theorem reaches examples not covered by a
 rank-four scalar-distance hypothesis. The argument does not assert such
 examples pass the AU conditions.
 
-## 5. Reproduction
+## 6. Reproduction
 
 From sims/ with g++ supporting C++17, with assertions enabled:
 
@@ -201,6 +270,9 @@ From sims/ with g++ supporting C++17, with assertions enabled:
     g++ -O3 -march=native -std=c++17 -pthread rank7_quadratic_rank2_22.cpp -o q2
     ./qneighbor qmasks.bin
     ./q2 qmasks.bin 0 209460 2
+    g++ -O3 -march=native -std=c++17 -pthread rank7_quadratic_rank3_22.cpp -o q3
+    ./q3 generate qmasks3.bin
+    ./q3 qmasks3.bin 0 209460 4
 
 The mask file is regenerated locally; the second program sorts the
 fixed-size 32-byte records before processing, so unordered-set iteration
@@ -212,5 +284,7 @@ The related positive rank-four GF16-local witness has independent Lean
 arithmetic checks in ScalarPlane4Certificate22.lean (blob
 dd58a245ed0cb8a34c92d4311cb6894bfed908b7), six ordinary-kernel declarations
 with only propext; this is a check of that concrete witness, not a formal
-certificate of the perturbation census. Rank-three perturbations are being
-tested separately; this manuscript claims only the completed rank<=2 result.
+certificate of the perturbation census. The new rank-three source blob is
+83c4ac1055315ee0ff01cdd371444d9a94386981. Its complete local run passed;
+the rank-three search is compiled exact enumeration, not a fully kernel-
+formalized certificate.
