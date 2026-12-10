@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**349 open research dossiers · 180 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**350 open research dossiers · 180 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -512,3 +512,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Aydinian–Blinovsky two-valued extremizer](aydinian-blinovsky-two-valued-extremizer/README.md) | Open for research | Exact all-three-valued search through n=100 (all k); no counterexample |
 | [Borel distance-center realization — survey P33](borel-distance-center-realization/README.md) | Open for research | A5: Borel realization if central or missing span proper; F_sigma/G_delta sources for F_sigma subspaces; bounded rank-two sources with coanalytic-complete centers; analytic witness-hull reduction. Full-span case open, companion review pending. |
 | [Quadratic APN Walsh spectra (Bénéteau et al. VI.1–VI.4)](quadratic-apn-walsh-spectrum/README.md) | Awaiting verification | Two complete candidate answers: [VI.2](../results/records/quadratic-apn-walsh-spectrum-vi2.md) doubled uniform bound (2^(h+1)+1), [VI.4](../results/records/quadratic-apn-walsh-spectrum-vi4.md) impossible 11/8 weight. VI.1 i=4–12 remains open; two reviews and priority HOLD. |
+| [Borbényi–Csikvári clique minimization (Conj. 1.1)](regular-graph-matching-clique-minimization/README.md) | Open for research | A66 author-level strict high-degree interval z≤c d^(-2/3); full even/odd intermediate activity and independent review remain open. |
