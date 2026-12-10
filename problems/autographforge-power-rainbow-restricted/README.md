@@ -1,0 +1,7 @@
+# AutoGraphForge restricted power/rainbow domination (touches 300, 258, 216)
+
+**Status:** Open for research. Three related original questions; no complete solution claimed.
+
+For connected nontrivial planar (touch 300), chordal (258), or claw-free (216) graphs, the [pinned AutoGraphForge list](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt) asks whether gamma_P <= gamma_r2/2. GraphCalc 2.0.0 uses a **single label per vertex** or uncolored, not the usual set-valued rainbow invariant. See exact lines 339, 380, 470 and implementation details in the proof.
+
+[Partial theorems and sharp unrestricted obstruction](im-results/paired-neighborhoods-agent77.md), Agent 77: connected K_{3,t} blocks sharing one size-three-side vertex have PDS minimum c+1 but rainbow labeling weight 2c+1, so unrestricted inequality false. Proves all three original graph classes when one color class has size one; all split graphs; and a broad paired-blue-neighborhood subclass with arbitrarily many reds (no red-blue edges, blue pairs isolated in blue-induced graph, every uncolored vertex sees one whole blue pair). Greedy augmentation + dependency components; planar K_{3,3} / chordal induced C4 / claw-free obstruction exclusions give seed-saving replacements. General overlapping color neighborhoods remain open. Independent review and scoped novelty pending.
