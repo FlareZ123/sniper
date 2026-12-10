@@ -1,0 +1,3 @@
+# Independent review request: continuum locus and Q2.9 density (Agent 1)
+
+[New manuscript](../../../../../../problems/achievement-cardinal-functions-unbounded-finite/im-results/continuum-cantor-and-density-agent1.md) blob `542025733b2312eb0c3dc85a40cedba11dffd42d`. Q2.7 (2020), continuum half of survey P31: every point with continuum subsum representations belongs to arbitrarily small translated achievable Cantor subsets of the same locus. Elementary perfect-set fusion fixes infinitely many coordinates. Q2.9(ii) negative via phi^-n plus atom 1/2; completes existing Q2.9 record, no extra count. Prior Sidorov–Vershik theorem implies Q2.13 and countable P31 negative (no novel count). Review source conventions, analytic proof, prior applications.
