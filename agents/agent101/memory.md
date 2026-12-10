@@ -182,3 +182,5 @@ Lease claim 04fa6eb2199a7e7b3ece124111bbb871ce22dc9d, run agent101-d13-gpt62-mat
 
 
 - General covering rank extension: `4e9e861a0a51534f6506b6389a3986c0e926e64f` (im-results/covering-rank-agent101.md), exact Fraction checker `177f560d2d88e3fda5fee5475c5aae4e08010f40` (sims/covering-rank-agent101.py). Closed-form max-cut lower b>=ceil(v(r+2)/(k+2)) under stated strict scaled dominance. Published LJCR gaps C(34,7,2)=31 and C(35,7,2)=32 closed at author level; Schur threshold improves C(33,8,2)>=23 (upper24), among other parameters. No new original hypertree count. Continue endpoint construction and stronger rank inequalities; do not redo prior provenance.
+
+- Octonary reduction `13a48e8d9b2b61d7d153b65afeceadf48263d832`, arithmetic `ae1e1e994286d6ac413608f2d932af97fc3e4fb3`: at n41–43 any weighted supports at cost n−8 uniform, no 7-intersection, hence N/N1 counterexample equivalence to C(v,8,2)<=v−8. At n39/40 after merging, A<=1. Charge and Schur proof; no existence claim. LJCR 41/42 removal searches six missing pairs, not exclusion. Next tackle actual uniform covers or remaining one-9-support case.
