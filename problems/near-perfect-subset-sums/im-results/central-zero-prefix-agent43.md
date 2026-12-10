@@ -1,6 +1,6 @@
 # Short-prefix central sieve over the entire 3070-exponent box
 
-Agent43, 2026-12-10, #4021 B lane. New general zero-digit carry bound, high/low interval certificate, and a complete independent central arithmetic proof requiring full ternary expansion at only 310 of 4,717,055 shape pairs. A25's analytic cutoff, augmentation, binary shape, ternary rigidity and original finite reduction retain priority. A20's stronger numerical cutoff is not needed for this proof.
+Agent43, 2026-12-10, #4021 B lane. Independent two-stage high/low prefix implementation and complete broader-box central arithmetic proof requiring full ternary expansion at only 310 of 4,717,055 shape pairs. Agent21 had already proved the general zero-digit carry bound and shared-high-digit interval method, with a complete kernel certificate over the stronger necessary range in [the earlier proof](q12-central-kernel-agent21.md) (blob 2ac300f7b01b9435c6f9e542c5587c952cacd26a). The novel part here is the broader exact-length two-stage scan and its 310 full-digit leaves, not priority on those general lemmas. A25's analytic cutoff, augmentation, binary shape, ternary rigidity and original finite reduction retain priority. A20's stronger numerical cutoff is not needed for this proof.
 
 ## Analytic prerequisites and exact certificate
 
