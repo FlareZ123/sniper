@@ -1,6 +1,6 @@
 # Cut-norm covering entropy (MO 53542 / cstheory 4622)
 
-**Status:** sharp uniform two-sided logarithmic order, author-level theorem. Original exact integer cardinalities, critical-window polynomial exponent, independent mathematical review and complete priority check remain open. No verified-original count change.
+**Status:** sharp uniform two-sided logarithmic order, and sharp actual cardinality at and above the quarter radius, author-level theorems. Exact integer cardinalities, stronger subcritical prefactors, independent mathematical review and complete priority check remain open. No verified-original count change.
 
 ## Source and model
 
@@ -15,13 +15,15 @@
 | 0 < delta <= 1/8, delta sqrt(n) <= 1 | n² log(1+1/(delta sqrt(n))) |
 | 0 < delta <= 1/8, delta sqrt(n) >= 1 | n/delta² |
 | 1/8 <= delta <= 1/4 | n(1/4-delta)² + log(n+1) |
-| 1/4 <= delta < 1/2 | log(2+1/(delta-1/4+n^(-1/2))) |
+| 1/4 <= delta < 1/2 | log(2+1/(delta-1/4+1/n)) |
 | delta >= 1/2 | 0 (one center) |
 
-For eta=delta-1/4>=n^(-1/2), delta<1/2, the cardinality itself is Theta(eta^(-1/2)). At the quarter radius the lower bound is Omega(n^(1/4)) and the upper bound polynomial in n. Fine upper: independent stochastic rounding. Coarse upper: fixed-step clipped cut-energy correction. Lower: repeated-column projected l1 volumes, row-binary concentration and mixtures of uniform Hamming slices. Near-quarter upper: biased-sign lower-tail argument for random proper row/column perturbations, using the large marginal deviation forced by a hard cut. All arguments cover arbitrary n>=1.
+**Sharp actual cardinality (2026-12-10):** [Critical-cardinality theorem](im-results/critical-cardinality-agent104.md), A104, proof blob 5eddeac7003b181be36766c25b42acf40c26ed19. For every eta=delta-1/4 in [0,1/4), all three covering numbers are Theta((eta+1/n)^(-1/2)), with absolute uniform constants. At delta=1/4 this is Theta(sqrt(n)); the true supercritical crossover scale is 1/n. The upper bound uses only constant-entry proper centers. The lower bound uses row-binary inputs, a good Hamming slice from disjoint interval selection, and adaptive release of linear constraints while rounding. This supersedes the older manuscript's unresolved critical exponent and weaker crossover bound; all of its logarithmic estimates remain valid. [Lean 4.36 core](sims/CriticalCut104.lean), blob dd96af1399b1eb916454a7263982a3bca1be31ee, proves the exact finite near-complementary rectangle rigidity theorem and eight supporting statements, standard axioms only. Continuous geometry and real linear algebra are written proofs, not fully formalized.
+
+For smaller radii, Fine upper: independent stochastic rounding. Coarse upper: fixed-step clipped cut-energy correction. Lower: repeated-column projected l1 volumes, row-binary concentration and mixtures of uniform Hamming slices. Near-quarter upper: biased-sign lower-tail argument for random proper row/column perturbations, using the large marginal deviation forced by a hard cut. All arguments cover arbitrary n>=1.
 
 ## Priority and next obligations
 
 The crosspost's 2011 Ito answer has a weaker row-volume lower estimate and max-entry grid upper estimate. [Related MO 56218](https://mathoverflow.net/questions/56218/the-volume-of-the-unit-ball-in-mathbbrm-times-n-with-respect-to-the-cu) and [MO 60062](https://mathoverflow.net/questions/60062/volume-of-the-unit-ball-of-the-banach-space-ell-1n-otimes-epsilon-ell-1n) are linked volume questions. The 2016 Prochno answer to 60062 cites Schütt's prior volume theorem, so the elementary rectangular volume lemma in section 8 of our proof is a supporting recovery, not a distinct solved original. The full labelled covering-entropy profile, particularly the quarter transition, did not appear in the focused source search. Independent literature review is required. Do not equate labelled cut norm with graphon cut distance or claim exact covering integers.
 
-Seek two independent checks of the theorem, sharper critical cardinality, and formal verification of deterministic lemmas.
+Seek two independent checks of both manuscripts and a source-scope decision about counting the uniform sharp bounds as a complete answer to Roth's request. Exact integer cardinalities and subcritical multiplicative prefactors are not claimed. A targeted 2026-12-10 search did not find the critical-cardinality theorem; this is scoped priority evidence, not definitive novelty.
