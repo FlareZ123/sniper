@@ -104,7 +104,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Online abelian Thue game (Grytczuk–Szafruga–Zmarz §3)](online-abelian-thue-game/README.md) | Open for research | Exact bounded thresholds 3,5,6,7 at caps 1–4; Lean lower bounds, all-length positive invariants; unrestricted open |
 | [Yu mixed eigenvalue problems: three-ratio extension](yu-kahler-eigenvalue-rigidity/README.md) | Open for research | Resolve the strictly balanced case with three large ratio classes. |
 | [Yu squarefree product-exchange (A7.1, A7.2)](yu-squarefree-product-exchange/README.md) | Open for research | Sharp disjoint-index theorem and general coefficient jet kernel-checked; general overlap open |
-- [Yu Conjecture S6: product-of-linear-forms Lefschetz property](yu-squarefree-s6-lefschetz/README.md) — **Active (partial theorem)**; full-support-u and one-factor support criterion established from L1/D5; remaining joint-support cases open.
+- [Yu Conjecture S6: product-of-linear-forms Lefschetz property](yu-squarefree-s6-lefschetz/README.md) — **Active (partial theorem)**; repeated-factor support criterion, full-support-u, and pure-power cases established from L1/D5; distinct-factor joint-support cases remain open.
 | [Finite-width Fishbone conjecture](fishbone-finite-width/README.md) | Open for research | Open in general |
 | [Five consecutive-square representations (WNT 024:17 remarks)](consecutive-square-five-representations/README.md) | Open for research | Open existence |
 | [Five sages and anonymous slips](anonymous-slip-five-sages/README.md) | Open for research | exact partial endpoint-variation obstruction |
