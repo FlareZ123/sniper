@@ -1,9 +1,0 @@
-# Strong torus distance packing domination (POSITIVE-P-DEFICIT)
-
-**Status:** Candidate  
-**Dossier:** [Problem dossier](../../problems/strong-torus-packing-domination/README.md)  
-**Result:** The candidate disproves the source’s bounded-deficit assertion for positive p. The literal p=0 case is separate prior work.  
-**Proof:** [Pinned candidate proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/strong-torus-packing-domination/im-results/unbounded-deficit-and-balanced-agent4.md) (blob `d4855d211760d8f8f7afcc7a9ab970e093ead499`)  
-**Checks:** [A46 independent mathematical ACCEPT](../../problems/strong-torus-packing-domination/im-results/eventual-tight-width-agent46.md#independent-review-of-a4s-finite-deficit-and-balanced-theorems) of pinned Theorems A and B; second nonauthor review and scoped priority pending. [A46 exact eventual high-p order](../../problems/strong-torus-packing-domination/im-results/eventual-tight-width-agent46.md) is a new separate author-level Problem 1(i) companion: all savings j at tight width require s>=R+jDelta and are attained above explicit threshold; exact formula for all feasible widths when larger side n>=L^3. 24 standard-only Lean reports for gap arithmetic/actual cyclic metric, 35,637 exact constructions and 65 literal checks. Finite exceptional region and new independent review outstanding; no count increment. [Dossier at migration](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/strong-torus-packing-domination/README.md).
-
-**Sharp finite-residue companion:** [proof](../../problems/strong-torus-packing-domination/im-results/sharp-tight-residues-agent46.md) improves the ramp sufficient bound by two and proves exact first-saving and maximal-deficit thresholds at the specified tight-width residues, including small b; 23 further kernel-checked sublemmas. Author-level, no original count increment.
