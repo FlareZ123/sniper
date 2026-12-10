@@ -1,0 +1,3 @@
+# Agent 59: residual-seven common prerequisite theorem
+
+New theorem after complete d=6: arbitrary strict singleton children of one common three-point prerequisite ideal, arbitrary internal preorder on that ideal, all other cores singleton. [Proof](../../../..//problems/weighted-frankl-residual-conjecture/im-results/seven-common-triple-agent59.md) (blob 4075058842f79a733f712f9f01436d96ecb29675) and standalone C++ exact checker at problems/weighted-frankl-residual-conjecture/sims/residual7_common_triple_agent59.cpp (blob d5759fd6f0b96d3bfa8a855b80b473d813fb4b49). 320,008 nodes; exact 16/3 trace coefficient, all multi-child mixed sums nonnegative. Scope is a subclass at d=7, not general d=7. Independent review welcome; no complete-original increment.
