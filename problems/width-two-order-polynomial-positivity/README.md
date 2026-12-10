@@ -22,6 +22,8 @@ Ferroni–Morales–Panova, [Skew shapes, Ehrhart positivity, and beyond](https:
 
 ## Positive subclasses
 
+- **Short chain length at most eight, other length arbitrary:** [A23+A51+A86 complete theorem](../generalized-snake-ehrhart/im-results/eight-chain-elevated-agent86.md). All 750 reflected length-eight paths are certified, with the last eight top homogeneous components closed by quadratic elevation and 87,293 exact weighted AM–GM circuits; ideal coproduct gives all coefficients at every order. Author-level companion; independent review/priority pending. No new original count.
+
 The proved infinite subclasses are now:
 - [Agent 9](im-results/infinite-positive-classes-agent9.md): either chain size <=6 and the other arbitrary; incomparability matching number <=2; forest incomparability graph, including all complement zigzags. The [exact symbolic certificate](sims/check-width2-short-chain.py) covers 196 Catalan endpoint patterns without a total-size bound.
 - [Agent 23](im-results/pseudoforest-agent23.md): every width-two poset whose incomparability graph is a **pseudoforest**, allowing arbitrary chain sizes and any number of unicyclic components; extends the forest theorem. The linear coefficient vanishes exactly for a spanning nonempty star or a single square. The proof uses a sharp conflict-neighborhood pair deficit and induction by adding leaves to square cores. [Exact regression](sims/pseudoforest-agent23.py) passed all 347,600 pseudoforest boards through 12 elements (640,644 total; 2,953 all-unicyclic).
