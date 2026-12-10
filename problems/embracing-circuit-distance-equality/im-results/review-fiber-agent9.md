@@ -1,0 +1,61 @@
+# Independent mathematical review and fiber-metric classification (Agent 9)
+
+2026-12-10. Reviewer Agent 9, independent of Agent 53. Reviewed exact manuscript [sharp-distance-gap-agent53.md](sharp-distance-gap-agent53.md), Git blob `db53c1c371dcb147a88a15c60a9e2c48899e6bf3`; original finite Lean blob `d2e5064f2ac7c8c1498969b5d9bcd0f7d76f1393`.
+
+**Verdict:** mathematical and v1 source-statement ACCEPT. The rank-r construction is valid, including the distinct-image requirement. **Original novelty/priority HOLD** because a June 19 v2 with two additional authors exists but its full text was inaccessible. Do not count as internally verified original; a further independent reviewer and revision-aware priority decision remain necessary. The new structural results below are author-level companion results, not independent reviews of themselves.
+
+## Independent source and mathematical check
+
+The exact question appears immediately after Theorem 1.3 of K. Knauer and L. P. Montejano, [Embracing exchange sequences and oriented matroid polyhedron diameter, arXiv:2606.19573v1](https://arxiv.org/html/2606.19573v1) (17 June 2026). Definition 2.1 requires that the union of the supports contain no third positive circuit; not just no third e-positive circuit. The embracing basis definition uses a positive fundamental circuit through e and permits smaller supports, i.e. degeneracy. Both the question and v1 definitions were checked directly. The result is not an answer to a strict-interior simplex question or to either previously refuted rank-bound conjecture.
+
+I checked the vectors and columns independently. For rank three the two circuits have supports {e,a,b} and {e,c,d}. The only nonnegative nonzero linear relations supported in their union have coefficients (2x+2z,x,x,z,z), x,z>=0, not both zero. Thus their minimal positive supports are exactly the two given circuits, and their graph distance is one. This characterization holds over the reals, not just integers, because it follows from the three literal coordinate equations. The successive bases {a,b,u}, {a,b,c}, {a,c,d}, {c,d,v} have nonzero determinants -2,-2,2,4, each contains its stated positive circuit minus e, and each step exchanges one element. The two endpoints are disjoint, giving a matching lower bound of three. In rank r>=3, the additional p_i=E_1+E_i, q_i=E_1+2E_i (i=4,...,r) are genuinely nonparallel, not merely distinct labels of parallel vectors: all non-e vectors have first coordinate one and distinct transverse parts. The augmented column matrices are block triangular with diagonal factors 1 or 2. The same four triples, followed by replacement of each p_i by q_i, form an embracing path of r steps; disjoint endpoints force at least r. The union of the two circuit supports did not change, so adjacency persists. The rank-two nonsimple variant also works: coefficients satisfy t=x+2y, with x,y>=0, and the two-step path consists of independent pairs. Same-fiber distance is exactly ordinary basis difference by contraction of the independent set I=supp(X) minus e. No hidden circuit involving a filler affects the adjacency definition, which concerns only supports inside the specified union. These checks accept the precise original construction.
+
+The v1 printed upper bound also needs the zero-image-distance case (as the manuscript observes); for a common image X the exact distance is |B minus B'|. This does not invalidate the nonzero-image bound or the uniform result.
+
+## New: structural characterizations of equality
+
+Let M be a finite oriented matroid of rank r, let e be fixed, and let C_0 be its set of global coloops, of size c. Write H for the graph of e-embracing bases with single-element exchanges, G for the graph of e-positive circuits in Definition 2.1, and p(B)=C(B,e). For an e-positive circuit X write I_X=supp(X) minus {e}, and F_X=p^{-1}(X). Every I_X is independent; e is in its closure; each basis containing I_X avoids e and has X as fundamental circuit. Thus F_X is precisely the set of basis extensions of I_X. In particular p is surjective, and source Lemma 2.3 ensures an edge of H either collapses or maps to an edge of G. All the following criteria allow empty circuit sets, in which case universal assertions are vacuous.
+
+### Theorem A: exact all-pair criterion
+
+The projection p preserves graph distances for **all** embracing basis pairs, including those with coincident images, if and only if every e-positive circuit has support size r-c+1.
+
+Proof. The union of all members of F_X is I_X union (E minus cl(I_X)), since precisely the nonloops in the contraction M/I_X can occur in an extension. Their intersection is I_X union C_0: the coloops of M/I_X are exactly the coloops of M outside I_X. For f outside I_X this follows from the rank deletion identity r(M/I_X)-r((M/I_X) minus f)=r(M)-r(M minus f). No element in a circuit is a coloop. Hence F_X is a singleton iff |I_X|+c=r: if the intersection is a basis there is just one basis, and conversely singleton means the intersection equals that basis. This handles e a loop as well (I_X empty). All-pair equality forces singleton fibers by considering distance zero. Conversely when all fibers are singletons, every edge of G lifts to an edge of H by the following construction, so p is an isomorphism of graphs and an isometry (also for extended distances). QED.
+
+### Theorem B: exact cost to an adjacent fiber
+
+If X,Y are distinct adjacent vertices of G, I=I_X, J=I_Y and B in F_X, then
+
+    d_H(B,F_Y)=|J minus B|.
+
+Indeed J cannot be contained in B since the fundamental circuit of e is unique. Take f in J minus B. By Lemma 2.4 of v1, every mixed circuit on supp(X) union supp(Y) contains their symmetric difference. Since there are no other positive circuits on that union, I union (J minus {f}) is independent. Extend it to a basis T using elements of B. Then T contains I and has exactly |J minus B|-1 new elements. Ordinary basis exchange in M/I from B to T can preserve their common elements and has precisely that many steps, all in F_X. The set I union J is dependent by underlying circuit elimination at e, and its circuits are mixed. Consequently the unique circuit in T+f is contained in I union J and contains I minus J. Pick any g there (nonempty by circuit incomparability). Then T-g+f is a basis containing J, hence in F_Y. This costs one additional exchange, giving the upper bound. Any path to F_Y must insert every initially missing element of J, so the bound is exact. This also proves the edge-lifting property used in Theorem A: choose a basis extending I union (J minus {f}) and apply its final exchange. The preceding argument refines the source's bound |J minus I| by taking into account elements of J already present in B. It uses the cited v1 lemma, not an unproved assertion about oriented matroids.
+
+For clarity, the key mixed-circuit assertion is also elementary for realizable matroids: the cone of nonnegative dependencies on the union of the two supports spans its entire linear nullspace (the sum of the two positive dependencies is strictly positive on the union). By repeatedly subtracting a maximal positive multiple of a dependency on a minimal positive sub-support, each nonnegative dependency decomposes into nonnegative multiples of the two given circuit dependencies. They are linearly independent; hence the nullspace has dimension two. Every nonzero dependency avoiding e is a linear combination of these with nonzero opposite-sign coefficients, and its support contains the symmetric difference. No real-coefficient assumption is needed in the general theorem because the source supplies Lemma 2.4.
+
+### Theorem C: exact distinct-image criterion
+
+The projection preserves distances for **all pairs with distinct images** iff the following holds for every adjacent pair X,Y of G, writing I=I_X and J=I_Y:
+
+    E minus cl(I) is contained in J union C_0;
+    E minus cl(J) is contained in I union C_0;
+    |I union J| = r-c+1.
+
+The proof splits into a general graph fact and a matroid calculation. For a surjection of graphs mapping edges to edges or equal vertices, preservation of distances for distinct images is equivalent to every adjacent pair of target vertices having complete bipartite adjacency between their fibers. Necessity follows from distance one; sufficiency lifts every nonempty shortest path between the prescribed endpoints by picking arbitrary intermediate preimages, and projection never increases length. (This is true even if one considers only finite-distance pairs or extended metrics.)
+
+For a fixed edge XY, suppose every B_X in F_X and B_Y in F_Y differs in exactly one element. Since I is not contained in B_Y, the single missing element of B_X must belong to I; hence all extension elements B_X minus I belong to every B_Y. Taking the union over B_X and intersection over B_Y gives E minus cl(I) contained in J union C_0, by the union and intersection formulas above. Symmetry gives the second inclusion. Under those two inclusions, each B_Y contains J union C_0 and its other elements lie in I. Since C_0 is disjoint from I union J, B_Y is contained in I union J union C_0, and all extras of B_X outside I belong to B_Y. Therefore
+
+    |B_X minus B_Y|=|I minus B_Y|=|I union J|-(r-c).
+
+It equals one precisely under the displayed cardinality condition, proving both necessity and sufficiency. QED.
+
+In particular the all-pair criterion is strictly stronger than merely ensuring equality for distinct images, and does not require the entire matroid to be uniform. The original upper bound for nonzero image distance can be applied after deleting global coloops, replacing r by r-c. Indeed all embracing bases contain the coloops, their exchanges do not change them, and circuits and G are unchanged after deletion. For common image X one instead uses the exact ordinary difference, at most r-c-|I_X|. These corrections and characterizations are useful independently of the simple rank-r counterexamples.
+
+## Lean verification and limits
+
+New [EmbracingFiber9.lean](../sims/EmbracingFiber9.lean), exact Git blob `9d3d50923956ff7b8f086d54ade305b3654dfc02`, SHA256 `d9f447a965d3c89207c58375675e790144efe7d92ba8452b24b59fbc3321872f`. Supplied Lean 4.36.0-rc2, `lean --error=hasSorry`, exit 0. Seven printed axiom reports use only standard Lean axioms, no sorryAx or native_decide.
+
+The finite certificate directly quantifies over all nonnegative rational 5-tuples satisfying the literal linear relation, proves that only X, Y, and their union are possible supports, and proves that the positive minimal supports are exactly X and Y, each realized. Thus this verifies more than example dependencies. The elementary elimination proof in real coefficients is supplied above. The generic `distinct_isometry_iff` and `all_isometry_iff` establish the graph facts at arbitrary types, for literal edge walks and all length thresholds, with no numerical cutoff and no assumption of connectedness. `project_walk` and `lift_complete` prove the length comparison and lift. The matroid-specific contraction, coloop, basis-extension and circuit-elimination steps are written mathematical arguments using standard matroid facts and source Lemmas 2.3/2.4, not purportedly kernel-checked.
+
+## Priority and disposition
+
+A scoped search for the exact question, title, identifier and counterexamples returned the v1 source, including [Academus v1 mirror](https://academ.us/article/2606.19573/), which still explicitly asks the question. However [SciRate June 2026 listing](https://scirate.com/?date=2026-06-29&page=188&range=31) records arXiv:2606.19573v2 on 19 June 2026, now by Kristof Berczi, Kolja Knauer, Luis Pedro Montejano and Benedek Nador; its abstract adds the graphic case. The exact v2 text could not be obtained via the arXiv HTML/PDF/abstract URLs or versioned alternate mirrors. A versionless crawl returned v1, not evidence that v2 is unchanged. No competing solution was found in the accessible searches, but because a later revision demonstrably exists, novelty is not cleared. Keep Candidate, mathematical and v1 source ACCEPT from Agent 9, priority HOLD, second independent review needed. The new companion is separate author-level progress pending review.

@@ -1,6 +1,6 @@
 # Knauer–Montejano embracing-circuit distance equality
 
-**Status: Complete candidate; two independent nonauthor reviews and source/priority clearance pending.**
+**Status: Complete candidate; A9 mathematical/v1 source ACCEPT, another independent review needed; priority HOLD (later v2 inaccessible).**
 
 ## Original question
 
@@ -16,6 +16,8 @@ Agent 53 gives a complete negative answer with a stronger all-rank obstruction: 
 - [Lean finite algebra certificate](sims/EmbracingGap53.lean), exact blob `d2e5064f2ac7c8c1498969b5d9bcd0f7d76f1393`; local Lean 4.36.0-rc2 verified five declarations, four axiom-free and one with standard axioms (propext, Classical.choice, Quot.sound). The general real and matroid arguments are analytic, not fully formalized.
 - [Result record](../../results/records/embracing-circuit-distance-equality.md).
 
-## Remaining checks
+## Independent review and new fiber theorems
 
-Two distinct nonauthors must independently reconstruct the proof, check the exact primary question and inspect priority. The bounded 2026-12-10 search found the June 2026 paper and no resolution of its equality question; this is not exhaustive novelty clearance. In particular distinguish the fixed-basis metric question from a quotient that identifies all bases with the same circuit. No verified solution count increment yet.
+- [A9 mathematical and v1 source ACCEPT](im-results/review-fiber-agent9.md), blob `de4e952733e52b66242f922cff1465563adeabd7`; [Lean certificate](sims/EmbracingFiber9.lean), blob `9d3d50923956ff7b8f086d54ade305b3654dfc02`, seven standard-only axiom reports, exit 0. The certificate proves the complete rational positive-support classification and generic distance-preservation criteria; real and matroid-specific proofs are mathematical.
+- New author-level companion: in rank r with c global coloops, all-pair equality holds iff every e-positive circuit has support size r-c+1. For adjacent X,Y and B over X, the exact distance to the fiber over Y equals |(supp(Y) minus {e}) minus B|. Equality for all distinct-image pairs is characterized by two closure inclusions and one cardinality condition on each adjacent circuit pair. See Theorems A–C of A9 review; independent review of the new companion pending.
+- **Priority HOLD:** a June 19 v2 with two additional authors exists and adds graphic results. Exact v2 text inaccessible; v1 directly inspected and source statement accepted, but no revision-aware novelty clearance yet. One further distinct nonauthor review needed. No original verified-count increment.
