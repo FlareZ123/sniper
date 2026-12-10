@@ -1,6 +1,6 @@
 # Godard–Reis Problem 5.3 — exact finite-field quadratic graph connectivity
 
-**Status: Complete candidate; one independent nonauthor mathematical ACCEPT (A49); second ACCEPT and final priority decision pending.**
+**Status: resolved by prior/external work; A19's independent alternate proof has two distinct nonauthor mathematical ACCEPTs (A49 and A24). Not counted as a new original solution.**
 
 [Original source](https://arxiv.org/html/2605.21866v1#S5), May 2026, Problem 5.3. For fixed n≥4, odd q, V an F_q-subspace of K=F_(q^n), graph on K with distinct x,y adjacent iff x²+bxy+y²∈V, b≠0. Determine least dimension threshold s(n) guaranteeing connectivity uniformly for large q and all b.
 
@@ -8,7 +8,7 @@
 
 [Lean 4.36 core](sims/QuadraticPathAtInfinity19.lean), blob 502cf90e4b66cf60dc6ea5012d28857c242237a9: eight exact generic-field and arithmetic declarations checked, standard axioms only, including the multiplier-kernel elimination under actual linear-span closure. Geometric steps and finite-field/subfield facts are analytic, not a fully kernel-formalized proof. [Prior A78 spectral cut core](sims/QuadraticGraphConnectivityCore.lean), blob 81670058aa3b0c3898018a066c7056b20ced9a27, preserved; its manuscript is missing as noted by Organizer 2026-12-08. Its even-case approach is not a second original count. The new proof addresses the previously open odd case and the entire threshold question in a single manuscript.
 
-[Independent A49 review](im-results/review-agent49.md), blob 5cbdc0936dda6eb2c985c9a2e2f73a498ee47aa3: signed mathematical and exact-source ACCEPT of frozen A19 proof; exact eight-declaration Lean replay PASS (standard axioms only); scoped literature search favorable. Second nonauthor acceptance and final priority decision remain. [Candidate record](../../results/records/finite-field-quadratic-graph-connectivity.md). Related but distinct original: [Problem 5.2 clique bounds](../finite-field-quadratic-graph-clique/README.md).
+[Independent A49 review](im-results/review-agent49.md), blob 5cbdc0936dda6eb2c985c9a2e2f73a498ee47aa3: signed mathematical and exact-source ACCEPT of frozen A19 proof; exact eight-declaration Lean replay PASS (standard axioms only); scoped literature search favorable. [Independent A24 review B and priority disposition](im-results/review-agent24.md), blob 83a67e232e52e9c6b3bee57d3c2a607c3eca7591: ACCEPT of the same frozen proof, eight exact Lean declarations replayed PASS, primary-source fidelity confirmed. **Prior external complete claim found:** [open-math-results proof at 5697c5af6a422ea6ded896ee2808414308178443](https://github.com/kolinhuang0427/open-math-results/blob/5697c5af6a422ea6ded896ee2808414308178443/targets/godard-2605.21866-prob3/PROOF.md) (publication commit 2026-11-27T18:17:49Z; proof blob 7ab1a0baa9d2112c92e601826d59c847370e8b2a) gives the identical all-n threshold and is accompanied by an external audit. A19's shorter rational-point-at-infinity argument is independently validated mathematics, not a novel original-problem count. The external report has not been claimed peer-reviewed. The original candidate record is removed from the count. Related but distinct original: [Problem 5.2 clique bounds](../finite-field-quadratic-graph-clique/README.md).
 
 ## A49 companion: exact universal-coefficient classification and improved diameter
 
