@@ -1,0 +1,13 @@
+$ python sims/nb_global_density36.py
+PASS 577 weighted bridgeless graphs, 3944 rooted forest identities, 1737 tree cut budgets, 4812 packing bounds, 13 dense cases
+
+$ lean sims/NBGlobalDensity36.lean
+'NBGlobalDensity36.forest_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBGlobalDensity36.rooted_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBGlobalDensity36.cut_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBGlobalDensity36.chain_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBGlobalDensity36.combine_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBGlobalDensity36.small_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBGlobalDensity36.dense_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBGlobalDensity36.dense_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBGlobalDensity36.large_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
