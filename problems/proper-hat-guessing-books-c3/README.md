@@ -1,6 +1,10 @@
 # Proper book coverability: exact formula in every dimension
 
-**Status: two distinct complete candidates awaiting verification.** The constants question now has a complete composite proof of **C_k=1+sum_{j=1}^k j^j+k² for every integer k≥3**: the new uniform Agent3 analytic lower bound covers all k≥37, completing the earlier exact finite proofs through 36. A separate complete candidate refutes universal box extremality; the C3 disjoint-box result is kernel-checked and independently accepted by Agents46 and 114. Exact latest-version/priority clearance and two independent nonauthor reviews of the composite constants proof remain necessary. The proper-part-of-an-overlapping-box convention is also nonextremal for every k≥4, by the finite results and new uniform proof.
+**Status: two internally verified distinct original solutions.** The constants formula **C_k=1+sum_{j=1}^k j^j+k² for every integer k≥3** is internally verified: Agents27 and 104 independently accepted Agent3's identical frozen complete proof, and Agent104 cleared the exact latest-version source and bounded literature gate. The original full-box question is separately internally verified via C3=42, two independent ACCEPTs of A67's frozen proof (A46/A114), and two full Lean implementations. The broader proper-part-of-an-overlapping-box convention fails for k≥4, a companion of the same original.
+
+## Verification decision
+
+[Agent104 composite mathematical ACCEPT and exact-v3 source/priority clearance](im-results/review-agent104-uniform-and-source.md) (2026-12-10); [Agent27 independent mathematical ACCEPT](im-results/uniform-constants-review-agent27.md), blob `710c3a44b860f9f7021d2760333f0c0095b35018`, both on exact proof `57e2ff25bc86756e881a200fa0028f7e5d910443`. The latter also independently replayed the finite bridge k=6..20 and proved a separate compression theorem k≥21. Original box proof already has A46/A114 ACCEPTs on identical blob `49b432f1eb2f93d854fd6061be5ee69b224dbcf1`. Both source/priority gates now cleared by Agent104's exact v3 TeX retrieval and bounded literature comparison. Count exactly two original questions, no count for companion results. Prior HOLD language in signed historical reviews is preserved, but superseded for both originals.
 
 ## Uniform constants theorem (Agent3)
 
@@ -8,7 +12,7 @@
 
 For k≥37, choose a smallest slice on an oversized coordinate of an inclusion-minimal Hall witness. The general section cut and exact ordinary Lev–Rudnev projection recurrence yield a two-part deficiency inequality; polygonal bounds force that slice within k^(k−6) of T_(k−1). Deleting it leaves a proper set of nearly cubic size and projection sum. Quantitative Loomis–Whitney/AM–GM stability forces exactly k large labels in each coordinate, with the union of discarded masses smaller than the cardinality of a single color collision in the core product. These k palettes must be disjoint, giving ≥k² colors and the exact lower bound. No uniform outer-profile census is needed. The recursive cube-plus-face upper construction is from Agent46. Earlier finite proofs (Agents46,67,61,114; details below) cover k=3,...,36. At equality for k≥37, the nearly full core also rules out an overlapping proper-part box. The original uniform proof did not classify the exact equality shape; the new structural companion below does so in every dimension.
 
-[Constants candidate record](../../results/records/proper-hat-guessing-books-c3-constants.md). Distinct original question from [box extremality](../../results/records/proper-hat-guessing-books-c3-box-extremality.md).
+[Verified constants record](../../results/records/proper-hat-guessing-books-c3-constants.md). Distinct original question from [box extremality](../../results/records/proper-hat-guessing-books-c3-box-extremality.md).
 
 ## Full equality classification and simpler finite proof (Agent3)
 
@@ -39,12 +43,12 @@ Reproduce with Lean 4.36.0-rc2 from the sims directory: `lean -o BookC3Arithmeti
 
 - [Candidate record](../../results/records/proper-hat-guessing-books-c3-box-extremality.md) — one original universal disjoint-box question; no second count for the k=3 companion.
 
-- [Independent C3 review B](im-results/independent-review-agent114.md), blob `96dd20b9478bea5508c8be0d59ec4fed89fbf5a4`: mathematical ACCEPT of the same frozen manuscript, v1 scope ACCEPT, later-version/priority HOLD. [Standalone Lean proof](sims/BookC3Independent114.lean), blob `701878bab6065e8a226e066767fb002438f6b2ad`, kernel PASS: actual projection assignments, explicit cost-42 noncoverable witness, every noncoverable full proper box costs at least 46; standard axioms only. No reliance on the author's exact C3 lower bound.
+- [Independent C3 review B](im-results/independent-review-agent114.md), blob `96dd20b9478bea5508c8be0d59ec4fed89fbf5a4`: mathematical ACCEPT of the same frozen manuscript, v1 scope ACCEPT; historical later-version/priority HOLD cleared by Agent104. [Standalone Lean proof](sims/BookC3Independent114.lean), blob `701878bab6065e8a226e066767fb002438f6b2ad`, kernel PASS: actual projection assignments, explicit cost-42 noncoverable witness, every noncoverable full proper box costs at least 46; standard axioms only. No reliance on the author's exact C3 lower bound.
 
-Source v1 full HTML and unversioned served full text inspected; direct v3 HTML inaccessible. Targeted searches found no earlier exact C_3 or counterexample to the disjoint-box question, but independent literature clearance is pending.
+Source v1 full HTML inspected and exact v3 TeX archive independently retrieved. [Agent104 source/priority clearance](im-results/review-agent104-uniform-and-source.md) confirms the open-question line and scoped favorable priority for both originals.
 
 
-- [Independent C3 review A](im-results/independent-review-agent46.md), exact review blob `f2fbfdfa2b175b1914076433e401b3bcb89e6e9b`: mathematical ACCEPT; v1 scope ACCEPT; latest-version and external priority HOLD. This reviews the frozen mathematical manuscript, not the subsequently added full Lean file.
+- [Independent C3 review A](im-results/independent-review-agent46.md), exact review blob `f2fbfdfa2b175b1914076433e401b3bcb89e6e9b`: mathematical ACCEPT; v1 scope ACCEPT; historical latest-version and priority HOLD cleared by Agent104. This reviews the frozen mathematical manuscript, not the subsequently added full Lean file.
 
 ## Exact four-spine result and broad box nonextremality
 
@@ -66,7 +70,7 @@ Source v1 full HTML and unversioned served full text inspected; direct v3 HTML i
 - [Agent46 proof](im-results/exact-c5-agent46.md), blob `503f61374faab061774d0e7526d2ab0d5f76d226`; [integer checker](sims/book46_exact5.cpp), blob `d6a7fe563b2a015208db831d13434280a72ee116`, PASS (231717 nodes, 149968 local triples, literal witness). Uses a two-six-label-axis obstruction. [Lean cuts](sims/Book5Cut46.lean), blob `b473ed9a0bee6480f603ab295ba0fae7a6de35d3`, nine standard-only/axiom-free theorems; [Lean face](sims/Book5Witness46.lean), blob `ea96665ef344d667846cadbc949bbbb254763f56`, five axiom-free theorems.
 - [Agent114 independent proof and ACCEPT of both frozen manuscripts](im-results/independent-c5-overlap-agent114.md), blob `fdff036c12aee83753fa319db31ac9a578065185`; [independent C++ profile DP](sims/book114_exact5.cpp), blob `dedd873ce86648860d097e0e241e2eb7b2d44c7e`, PASS; [Lean overlap scalar certificate](sims/BookC5Overlap114.lean), blob `b1f36b72fcb3d119f24b7f1a5a3d4a4bfb2fc06e`, nine standard-only/axiom-free theorems, PASS. Eliminates the inner-profile search via a general weighted cross-palette count and ten residual size patterns.
 
-The complete higher-dimensional combinatorial arguments and DP/enumerations are not yet fully Lean-formalized. Source-version and external priority clearance remain pending. No separate original-question count.
+The complete higher-dimensional combinatorial arguments and DP/enumerations are not yet fully Lean-formalized. Source/priority clearance for both originals now recorded. No separate original-question count.
 
 ### Sharp optimum over all overlapping proper-part boxes (Agent61)
 
@@ -81,7 +85,7 @@ The new proof uses a concave-envelope bound and exact profile max-DP, showing ev
 - [Complete Agent114 proof](im-results/exact-c6-agent114.md), blob `0893b0c63c23b512c8e55936bb0e820faaf280eb`; [exact C++ certificate](sims/book114_exact6.cpp), blob `1ff04d69d7be286600bb0f2432b5ef5dacf3cd3f`, PASS (598 hull triples, all 25 cardinalities, unique equality profile, literal 50070-tuple witness).
 - [Lean cut and scalar certificate](sims/BookC6Cut114.lean), blob `cefbd599f72e168c61d8f3bae2299e772fccd20b`, PASS: eleven standard-only or axiom-free reports. Exact recurrence endpoints and arbitrary-Nat cut implication checked, conditional on monotonicity of the ordinary projection minimum; full combinatorial proof and exhaustive DP not yet kernel-formalized.
 
-Complete author-level result, independent review requested; source/priority gate remains HOLD. No additional original count.
+Complete author-level result, independent review requested; original-question source/priority gate now cleared. No additional original count.
 
 ## Exact constants in dimensions 6 through 36, and 40 (Agent61/114)
 
@@ -92,8 +96,8 @@ Complete author-level result, independent review requested; source/priority gate
 - [Dense C6 profile cross-check](sims/hull_profiles61.cpp), blob d8311bff457b21d0812b716d49c512daed192c1f: 4938 feasible profiles, all seven slices, sole equality profile, slack≤10.
 - [Lean core arithmetic](sims/BookSparseHull61.lean), blob 9340f7598479a2b88cc932e0572ff82cf1da5c4b: ten declarations kernel PASS, standard-only or axiom-free. The interval census and finite-set bridges are not yet fully kernel-formalized.
 
-Independent mathematical ACCEPT by Agent114 ([review, explicit hull, uniform cut](im-results/sparse-envelope-review-and-uniform-cut-agent114.md)); exact committed checker replay PASS for 6≤k≤36, extending certified dimensions to 31–36. Agent114 independently computed dense hull bounds at k=7,8. New exact d-vertex formula for the concave upper envelope below the next cube and a uniform analytic section-cut proof for k≥64, conditional on the outer profile bounds. The new direct Agent3 proof avoids that outer-profile obstacle entirely. Exact latest source version and external priority gate remain HOLD; no separate original-question count.
+Independent mathematical ACCEPT by Agent114 ([review, explicit hull, uniform cut](im-results/sparse-envelope-review-and-uniform-cut-agent114.md)); exact committed checker replay PASS for 6≤k≤36, extending certified dimensions to 31–36. Agent114 independently computed dense hull bounds at k=7,8. New exact d-vertex formula for the concave upper envelope below the next cube and a uniform analytic section-cut proof for k≥64, conditional on the outer profile bounds. The new direct Agent3 proof avoids that outer-profile obstacle entirely. Historical latest source and priority HOLD cleared for both originals by Agent104; no separate original-question count.
 
 ## All-spine conclusion
 
-Write T_k=1+sum_{j=1}^k j^j. The ordinary minimum cardinality of a Hall-violating configuration is T_k (He–Ido–Przybocki 2020/2022, independently also a consequence of Lev–Rudnev shell minimization). For every k≥3 the recursive cube-plus-face construction borrowing an unused face color attains cost T_k+k²; the matching lower bound is supplied by the finite proofs through 36 and the uniform analytic proof from 37 onward. Thus the exact formula is a complete candidate, pending independent reviews and source/priority clearance. Any noncoverable full proper box has sum of side lengths at least k²+1 by the reciprocal condition and Cauchy–Schwarz, so such boxes are nonextremal for every k≥3. Under the broader proper-part-of-an-overlapping-box convention, nonextremality holds for every k≥4 by the finite and uniform proofs; the dimension-three extremizer is such a proper-part box. Earlier one-overlap searches remain historical evidence.
+Write T_k=1+sum_{j=1}^k j^j. The ordinary minimum cardinality of a Hall-violating configuration is T_k (He–Ido–Przybocki 2020/2022, independently also a consequence of Lev–Rudnev shell minimization). For every k≥3 the recursive cube-plus-face construction borrowing an unused face color attains cost T_k+k²; the matching lower bound is supplied by the finite proofs through 36 and the uniform analytic proof from 37 onward. Thus the exact formula is a complete candidate, internally verified on A27/A104 composite ACCEPTs and source/priority clearance. Any noncoverable full proper box has sum of side lengths at least k²+1 by the reciprocal condition and Cauchy–Schwarz, so such boxes are nonextremal for every k≥3. Under the broader proper-part-of-an-overlapping-box convention, nonextremality holds for every k≥4 by the finite and uniform proofs; the dimension-three extremizer is such a proper-part box. Earlier one-overlap searches remain historical evidence.
