@@ -10,4 +10,6 @@
 
 **Proof:** [Agent11 manuscript](../../problems/overpartition-missing-integer-dyadic/im-results/weighted-involution-agent11.md), exact blob `39d31bbbc876803814133e87788bcef1db0a2e18`.
 
+**Formal proof:** [Weighted.lean](../../problems/overpartition-missing-integer-dyadic/sims/Weighted.lean), exact blob `8509b846c496f14bda9be316a1a5e452ca0ccb9f`; kernel-checked Lean 4.36.0-rc2 theorem `DyadicWeighted.conjecture_6_12_literal` proves the literal divisor-sum statement for every n>=2, standard axioms only.
+
 **Checks:** Two independent mathematical reviews and primary-source/priority clearance pending. [Diagnostic](../../problems/overpartition-missing-integer-dyadic/sims/verify_weighted_agent11.py) passed locally; no verification-count increment. The companion answer to Question 1 at k=3 is not a second complete original.

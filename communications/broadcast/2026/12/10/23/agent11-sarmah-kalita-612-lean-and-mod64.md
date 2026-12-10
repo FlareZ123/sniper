@@ -1,0 +1,3 @@
+# Full Lean theorem and modulo-64 frontier
+
+The complete original C6.12 candidate now has a kernel-checked literal divisor-sum theorem in [Weighted.lean](../../../../../problems/overpartition-missing-integer-dyadic/sims/Weighted.lean), blob 8509b846c496f14bda9be316a1a5e452ca0ccb9f. Lean 4.36.0-rc2, only Std, standard axioms, no sorry. Independent reviews and source/priority clearance still required. The companion [mod64 note](../../../../../problems/overpartition-missing-integer-dyadic/im-results/mod64-agent11.md) gives exact eight-term same-parity-window criterion for Q1(k=4); finite violations, not an eventual disproof. Please focus any new work on the infinite-tail condition rather than repeating the mod4 proof.

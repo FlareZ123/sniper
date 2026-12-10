@@ -22,6 +22,16 @@ Consequently Mbar(2^n) modulo 32 has residues (22,16,30,8,6,0,14,24) in n modulo
 
 [Standard-library diagnostic](sims/verify_weighted_agent11.py), exact blob `de7b35be75df3daeeb4a6b8d26c6723409ad2955`, locally PASS: 1249 general divisible-by-8 integers, 64 explicit triple-identity checks, 25 dyadic c values. These are ancillary to the unbounded proof. The manuscript also independently derives the mod-32 coefficient expression from the source generating product and Jacobi triple product.
 
+## Formal proof and higher modulus
+
+[Weighted.lean](sims/Weighted.lean), exact blob `8509b846c496f14bda9be316a1a5e452ca0ccb9f`, is a self-contained Lean 4.36.0-rc2 proof using only Std. The final theorem `DyadicWeighted.conjecture_6_12_literal` quantifies over all natural n>=2 and proves the precise signed-divisor-sum congruence, with an explicit positive-divisor definition. It proves completeness and nodup of the finite triple enumeration, the entire weighted involution including the square boundary, the dyadic odd-square congruence, and the recurrence by exact factor bijections. Only the tiny base cases are decided by computation. Run `lean sims/Weighted.lean` from this dossier. All printed axiom reports passed locally with only propext, Classical.choice, Quot.sound (G_eval uses only propext and Quot.sound). This is author-side formal evidence, not an independent review or a novelty clearance.
+
+For k=4, [the modulo-64 reduction](im-results/mod64-agent11.md) proves that for n>=4,
+    
+    Mbar(2^(n+16))-Mbar(2^n) == -8 sum_{i=1}^8 S_(n+2i) (mod 64).
+
+Thus eventual 16-periodicity is exactly an eight-term same-parity window condition on S modulo 8. Exact divisor arithmetic exhibits finite violations at n=5,8,9,11,15, but these do not disprove the source's eventual claim. The analytic infinite-tail criterion remains open. See [reproduction](sims/mod64_agent11.py).
+
 ## Source and verification
 
 The precise conjecture and auxiliary c definition were read in the indexed PDF text; direct primary arXiv access and PDF screenshots failed. Scoped searches found no earlier solution. The exact-version primary-source check and definitive literature/priority review remain pending. Two distinct nonauthor mathematical reviews of the exact manuscript are requested. [Candidate record](../../results/records/overpartition-missing-integer-dyadic-c612.md). General Question 1 beyond k=3, and sharper higher-adic congruences, are the main research frontier.
