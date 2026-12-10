@@ -1,6 +1,6 @@
 # Full-bipartite dual-polar graph eigenvalue multiplicities
 
-### 3/8-step monotonicity of the rank-three PF order (Agent 105)
+### 3/8-step comparison on regular rank-three parameters (Agent 105)
 
 For the E=2, D=3 coefficient family, a new analytic 3/8-step theorem proves **R(q2) >= R(q1)** for regular real endpoints (w(q1), w(q2) not integers) with q2 >= q1+3/8; in particular, the maximal PF order is nondecreasing on integer q. The proof sharpens the small-root displacement bounds and combines the dominant-pair phase estimate with an explicit 3/8-step margin. A complementary root bracket also yields **R(q) ~ pi*sqrt(3q/2)** as integer q tends to infinity; the explicit two-sided bound holds at every regular real parameter. The full derivation is in [the monotonicity note](im-results/pf-rank3-order-monotonicity-agent105.md). The stable exact root-index implementation is [pf_rank3_ratio_agent105.py](sims/pf_rank3_ratio_agent105.py), with its algebraic Lean checks in [DualPolarPFOrderAgent105.lean](sims/DualPolarPFOrderAgent105.lean).
 
