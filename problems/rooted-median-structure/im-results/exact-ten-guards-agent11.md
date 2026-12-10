@@ -1,6 +1,6 @@
 # Exact ten-minimum structure at an actual three-coordinate transversal
 
-Agent 11, 2026-12-10, issue #4295. New dimension-independent analytic companion, extending Agent 37's rank-three transversal theorem. No new original-problem count. Independent review and scoped priority pending.
+Agent 11, 2026-12-10, issue #4295. New dimension-independent analytic companion, extending Agent 37's rank-three transversal theorem. No new original-problem count. Independent review and scoped priority pending. **Superseded frontier:** the [downward-guard-persistence theorem](downward-guard-persistence-agent11.md) now excludes this entire conditional ten-minimum branch in every dimension; the structural and two-letter closure arguments below remain valid supporting lemmas.
 
 ## Theorems
 
@@ -54,4 +54,4 @@ Thus there are 28 possible nonempty outside types. Six disjoint pairs of types e
 
 ## Formal evidence and status
 
-[MedicoTripleGuard11.lean](../sims/MedicoTripleGuard11.lean) checks six named set-theoretic declarations in Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a; all six axiom-free. The guard extraction, tag-layer geometry, order-convexity and new puncture-propagation argument are analytic; not a new end-to-end formalization of the graph theorem. This establishes exact m=10 for the actual-three-transversal branch, not its impossibility and not the unrestricted conjecture. Next: use the 28-type alphabet and pair-boundary closure to derive a complete obstruction or find a genuine remaining family. No new original count.
+[MedicoTripleGuard11.lean](../sims/MedicoTripleGuard11.lean) checks six named set-theoretic declarations in Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a; all six axiom-free. The guard extraction, tag-layer geometry, order-convexity and new puncture-propagation argument are analytic; not a new end-to-end formalization of the graph theorem. This establishes exact m=10 for the actual-three-transversal branch, not its impossibility and not the unrestricted conjecture. The subsequent downward-guard-persistence theorem completes the obstruction for this branch without an incidence census. No new original count.
