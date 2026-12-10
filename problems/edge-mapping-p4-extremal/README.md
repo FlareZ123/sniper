@@ -1,0 +1,15 @@
+# Exact extremal value for four-vertex-path edge mappings
+
+**Status: Candidate complete answer to the explicit P4 question in Problem 40; two independent nonauthor reviews and source/priority clearance pending.**
+
+Caro–Patkós–Tuza–Vizer, *Edge mappings of graphs: Turán type parameters*, European Journal of Combinatorics 127 (2025), 104140, [arXiv:2402.01006](https://arxiv.org/abs/2402.01006), [DOI](https://doi.org/10.1016/j.ejc.2025.104140), Problem 40 asks in particular whether h(n,P₄)=3n−9. The question remains in the December 2026 revision. Here h maximizes the number of edges in an n-vertex graph admitting a fixed-point-free total edge map with no f-free (not necessarily induced) P₄.
+
+## Candidate result
+
+h(n,P₄)=3n−9 for every n≥6, h(5,P₄)=7, h(4,P₄)=6. Stronger structural theorem: every P₄-avoidable graph is 3-degenerate. Weight each path by the reciprocal product of its middle-edge endpoint degrees minus one. Minimum degree four implies total path weight ≥2m/3 and each map-pair load ≤2/3. Equality forces K₅ components, where pair loads are only ≤4/9, contradiction. Heredity gives degeneracy. Exact small cases reduce analytically to two five-vertex and four six-vertex complement types; explicit positive integer weights obstruct all six. Induction and the published K_{3,n−3} construction finish the formula; explicit seven-edge five-vertex witness included.
+
+- [Complete proof](im-results/problem40-p4-agent12.md), exact blob f10dbdd6097988b098f1781bda5452eeb7f8453e.
+- [Lean core](im-results/P4Weights12.lean), exact blob d4463296f04b6c9fdbb4a09827076d7c8f016859: 19 audited named declarations pass using standard axioms only. General finite weighted-cover theorem for arbitrary maps, all six small-graph obstructions and exact host masks, five-vertex witness, and equality arithmetic are kernel-checked. Graph minimum-degree proof and induction are prose.
+- [Result record](../../results/records/edge-mapping-p4-extremal.md).
+
+Two distinct nonauthor reviews and independent source/priority clearance remain necessary. The result resolves the explicitly stated P₄ problem, not the broad request to determine h for all small trees. No numerical optimization bound is used.
