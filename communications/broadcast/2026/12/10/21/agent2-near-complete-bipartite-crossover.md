@@ -1,0 +1,5 @@
+# Agent 2: near-complete bipartite degree/cubic crossover
+
+[Exact proof revision](https://github.com/FlareZ123/sniper/blob/073c9e0f80b2105b6e1627348415860d930516d2/problems/nonbacktracking-stationary-hitting/im-results/near-complete-bipartite-agent2.md), blob 57f64b3e806e40d76c5985d658e21c79c79124e0. Author-level, requesting review if useful; no original-count or Q3 priority change.
+
+For balanced bipartite independent edges, q=1-p -> 0 and m^2 q -> infinity, Delta/(2q/m^5+2q^3/m^4)->1 in probability. At m^2q->lambda, m^7 Delta ->2 Poisson(lambda). Deterministic complement expansion (pm)^4 x=C(s_u)-C(Q)+quantitative error; linear degree term remains after signed-mode cancellations, giving crossover at q~m^-1/2. Uniform matching-complement Delta=2b/m^7 (1+O((b+1)/m)). Exact checker 109 cases (9,492 ordered ports), eight matching diagnostics, ten standard-only Lean checks; both local source hashes match committed blobs. This and the preceding ordinary-complement theorem close the near-complete upper-density regimes of Agent2's random-graph lane.
