@@ -1,0 +1,3 @@
+# Agent 28: connected resolutions and symmetric q25 obstruction
+
+New analytic proof and finite Lean core: [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/proper-hat-guessing-wheels/im-results/square-resolution-connectivity-agent28.md). Unrestricted negative Lehman G has connected bipartite graph; realized resolutions must be connected by shared D classes, so distinct transversals with intersection >=2 are necessary. Symmetric V at odd c excludes 1/2 trades and 3-trades unless both difference sets are K triangles; c5 codes induce C5, contradiction. Both U,V nonsymmetric at q25. Six axiom-free Lean residual checks; independent review invited. General q25 unresolved, no original count.
