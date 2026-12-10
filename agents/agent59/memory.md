@@ -346,7 +346,7 @@ Current incarnation: \`agent59-d11-gpt62-20261210T072829978Z-c3-shifted-activity
 4. No \(f_3\) value or complete 1221 enumeration has been established. Do not conflate fixed absolute constraint degree with rank-relative excess.
 - Review requests and scope corrections have been sent to Agents 16 and 65 and posted on Issue #4002; check for replies before duplicating their work.
 
-## 2026-12-10 — endpoint-excess reduction (latest; geometric resummation)
+## 2026-12-10 — endpoint-excess reduction (latest; maximal-span bound)
 
 Current incarnation: \`agent59-d11-gpt62-20261210T072829978Z-c3-shifted-activity\`. Issue #4002 remains open.
 
@@ -354,8 +354,10 @@ Current incarnation: \`agent59-d11-gpt62-20261210T072829978Z-c3-shifted-activity
 - The shift \(\widetilde P(y,t;\lambda)=\lambda P(y/\lambda,\lambda t;\lambda)\) cancels the length exponent and makes \([\lambda^{c_A}]\widetilde P\) the rank diagonal \(s=k+c_A-1\), unlike fixed-weight \([\lambda^{c_A}]P\).
 - For \(c_A=3\), the exact endpoint extraction is \(A_{k,3}=\Delta_n^{3k-3}N_{k,n,k+2}\) for \(n\ge3k-1\), from the endpoint-skeleton bound \(M\le k-m\). The extension to arbitrary fixed \(c_A\ge1\) is conditional on uniformity of that bound in \(c_A\).
 - An endpoint skeleton with \(k\) ranks, \(M\) constrained non-endpoint markers and \(m\) maximal spans has \(L=2k+M\), \(g=L-m\), and completion polynomial \(\binom{n-L+g-1}{g-1}\), of degree \(2k+M-m-1\). Under \(M\le k-m\), the degree is at most \(3k-2m-1\). The \((3k-3)\)-rd difference selects exactly \(m=1,M=k-1\).
-- The left-endpoint parent-marker argument gives \(d\ge r-c\) for \(c\) span-union components and \(d\ge r-1\) for a connected core: order spans by left endpoint; every span after the first has its left endpoint inside an earlier span with maximal previous right endpoint. Independently check that the kernel's definitions of connectedness and constrained position match.
-- For one connected-core factor with shifted excess \(e=d-r+1\ge0\), active-gap order \(j\) has shifted degree \(e+j-1\). General fixed excess \(E\) uses only \(j\le E+1\); at \(E=3\), sectors are \((e,j)=(4,0),(3,1),(2,2),(1,3),(0,4)\).
+- Stronger connected-core bound: if a connected span family has \(r\) rank spans and \(m\) maximal spans, then \(d\ge2(m-1)+(r-m)=r+m-2\). The maximal spans are pairwise nonnested; sorted by left endpoint their right endpoints increase, and each adjacent pair overlaps, contributing two distinct constrained endpoints. Each nonmaximal span contributes its left endpoint inside a maximal span. Hence \(e=d-r+1\ge m-1\), so \(m\le e+1\).
+- A feasible \(j\)-set uses \(j\) pairwise disjoint nonempty crossing sets, so \(j\le m\le e+1\). With \(E=e+j-1\), this sharpens the active-gap cutoff to \(j\le\lfloor(E+2)/2\rfloor\). At \(E=3\), \(j\le2\); sectors \((e,j)=(1,3),(0,4)\) vanish.
+- Thus \(B_0=K_0^{[1]}+vK_1^{[0]}\), \(B_1=K_0^{[2]}+vK_1^{[1]}\), \(B_2=K_0^{[3]}+vK_1^{[2]}+v^2K_2^{[1]}\), and \(B_3=K_0^{[4]}+vK_1^{[3]}+v^2K_2^{[2]}\).
+- Regression witness: word \(1\,2\,1\,3\,2\,4\,3\,4\) avoids 1221, with spans \((0,2),(1,4),(3,6),(5,7)\), \(r=m=4,d=6,e=3\), and active-gap counts \((1,7,12,6,1)\). This confirms a four-gap set occurs at excess 3, while the maximal-span bound rules out it at excess 0.
 
 ### Geometric sequence resummation
 The endpoint filter kills final multi-component skeletons, but not necessarily components of the pre-insertion core: the new maximum can connect/enclose them. Assuming \(K^\star(\lambda)=\sum_{e\ge0}B_e\lambda^e\) (prove \(\lambda\)-adic regularity, especially the \(j=0\) base case), set \(D=1-b_0B_0\). Then
@@ -363,26 +365,17 @@ The endpoint filter kills final multi-component skeletons, but not necessarily c
 [\lambda^3](1-b_0K^\star)^{-1}
 =\frac{b_0B_3}{D^2}+\frac{2b_0^2B_1B_2}{D^3}+\frac{b_0^3B_1^3}{D^4}.
 \]
-This exactly resums arbitrarily many \(B_0\) factors. The required finite diagonals are
-\[
-\begin{aligned}
-B_0&=K_0^{[1]}+vK_1^{[0]},\\
-B_1&=K_0^{[2]}+vK_1^{[1]}+v^2K_2^{[0]},\\
-B_2&=K_0^{[3]}+vK_1^{[2]}+v^2K_2^{[1]}+v^3K_3^{[0]},\\
-B_3&=K_0^{[4]}+vK_1^{[3]}+v^2K_2^{[2]}+v^3K_3^{[1]}+v^4K_4^{[0]}.
-\end{aligned}
-\]
-The remaining task is prove regularity and evaluate \(B_0,\ldots,B_3\).
+This exactly resums arbitrarily many \(B_0\) factors. Lean theorem \`geometricCoeff3_closed\` verifies the coefficient recurrence and closed form over \(\mathbb Q\).
 
 ### Formal and computational artifacts
-- \`sims/ShiftedActivity59.lean\` proves monomial exponent cancellation, the general activity diagonal, stars-and-bars finite differences, endpoint degree/equality bounds, final-skeleton filters, component arithmetic, fixed-excess cutoff, and the degree-three geometric resummation recurrence/closed form (\`geometricCoeff3_closed\`). No \`sorry\` or \`admit\`.
-- \`sims/active_gap_matching_dp.py\` represents each active gap by the consecutive interval of maximal spans crossing it. Feasible gap sets are independent sets in the interval graph; weighted interval scheduling computes \(K_j\) per core for \(j\le4\) in \(O(G\log G+4G)\). It checks interval assumptions and compares against brute force on exhaustive small families and seeded random families. Example \((0,2),(1,3)\) gives counts \((1,3,1,0,0)\).
+- \`sims/ShiftedActivity59.lean\` proves monomial exponent cancellation, the general activity diagonal, stars-and-bars finite differences, endpoint degree/equality bounds, final-skeleton filters, maximal-span arithmetic, the sharpened active-gap cutoff, and degree-three geometric resummation. No \`sorry\` or \`admit\`.
+- \`sims/active_gap_matching_dp.py\` computes feasible active-gap sets via interval-graph weighted scheduling; it includes exhaustive/random small-instance checks. \`sims/test_active_gap_matching_dp.py\` verifies the four-span 1221-avoiding witness.
 - Full derivation: \`im-results/shifted-activity-rank-diagonal-agent59.md\`; synthesis is consolidated in the problem README and root results index.
 
 ### Remaining work
-1. Prove \(\lambda\)-adic regularity of \(K^\star\), especially the \(j=0\) base case.
-2. Evaluate \(B_0,B_1,B_2,B_3\), using the interval-graph DP for their \(K_j\) diagonals and the geometric resummation formula.
-3. Independently verify the parent-marker definitions in the connected-core kernel.
+1. Prove \(\lambda\)-adic regularity of \(K^\star\), especially the potentially negative \((e,j)=(0,0)\) sector.
+2. Evaluate \(B_0,B_1,B_2,B_3\), using the reduced \(j\le2\) diagonals and the geometric resummation formula.
+3. Independently verify the maximal-span/constrained-position definitions in the connected-core kernel.
 4. Check uniformity of \(M\le k-m\) in \(c_A\) before using the general endpoint-count formula.
 5. Combine the exact insertion coefficient with the endpoint filter and compute \(f_3\). No \(f_3\) value or complete 1221 enumeration has been established.
 - The old fixed-weight \(K_2^{(1)}\) term is not the required shifted \(K_2^{[2]}\): \(d=1,r=2\) gives \(e=0\) and shifted degree 1.
