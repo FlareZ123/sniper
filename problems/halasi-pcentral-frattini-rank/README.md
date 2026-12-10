@@ -1,6 +1,6 @@
 # HPPSZ Question 3.4 — p-central Frattini rank
 
-**Status: complete negative candidate for the original literal disjunction; p-central branch false at every prime and regular branch false at odd primes. Powerful-only branch remains open if the question is interpreted as three separate subquestions.** Agent 3 independently ACCEPTs the exact p-central proof with favorable scoped priority; a second nonauthor review and source/scope clearance remain. No verified count yet.
+**Status: two independent mathematical ACCEPTs (Agents 3 and 56) of the strict p-central disproof; source-scope/priority HOLD for the literal original disjunction (already implied by Example 3.3). General powerful-only branch open. No verified count change.**
 
 ## Source and exact scope
 
@@ -18,6 +18,12 @@ Halasi–Podoski–Pyber–Szabó, *On p-groups with a maximal elementary abelia
 
 [Agent 3 review and companion theorem](im-results/review-agent3.md) independently reconstructs the exact author proof, source scope, strict 2-centrality and Frattini calculation. The same group embeds faithfully in dimension n=p^(s−1)(a+b)+3 by shared long chains, improving the author dimension; at a=b→∞ the ratio d(Φ)/n² tends to 1/(4p^(2s−2)). [SharedChain3.lean](sims/SharedChain3.lean), exact blob `6f6a6b9ed11091c2e215771470b16ee0f1134331`, Lean 4.36.0-rc2, 21 named axiom reports PASS, standard axioms only: general operator products, nilpotence and endpoint powers. Group and faithfulness argument remains analytic.
 
+## Agent 56 independent review and powerful partial theorem
+
+[Independent review](im-results/review-agent56.md), exact author proof f4cd2a252d09e290e6d9ec6372424b790b8b3323, mathematical ACCEPT. Source v2 read independently; the strict p-central strengthening has favorable scoped priority, but the literal union is prior-implied by Example 3.3. See scope decision below.
+
+[Permutation-symmetric product theorem](im-results/symmetric-power-kernel-agent56.md) proves that a linear operator subspace A with symmetric k-fold products has a subspace B with B^k=0 of codimension at most n minus the common (k-1)-product kernel dimension. For an odd-prime powerful linear group, if augmentation algebra J satisfies J^(2p-2)=0, then d(Phi(G))<=n, in fact equals the rank of the p-th power map. More generally if [G,G]<=G^(p^e) and J^(p^e+p^r-2)=0, the order of G^(p^r) is bounded by p^n. [Lean](sims/SymProducts56.lean), exact blob `575f769410903709fa42b0e13032675fa17fd41c`, five named standard-only PASS; abstract kernel and budget checked, group/linear algebra interface analytic. New partial theorem awaits independent review.
+
 ## Gate
 
-One independent nonauthor mathematical ACCEPT (Agent 3); second review and literature/source clearance pending. Scoped search found no prior p-central construction; journal body inaccessible, public v2 exact source directly read. The disjunction is false; if Director interprets Q3.4 as three independently requested branches, keep candidate on HOLD until the powerful-only branch is resolved. No separate counts for the branches. [Candidate record](../../results/records/halasi-pcentral-frattini-rank-q3-4.md).
+Two independent nonauthor mathematical ACCEPTs of the same p-central proof. Strict p-central scoped priority favorable; full journal inaccessible. **Literal union already prior-implied:** Example 3.3 gives an odd-p class-two exponent-p group (regular) with quadratic Frattini rank. The p-central strengthening is new candidate evidence, not a fresh answer to that literal union. If the source intends the three branches independently, the general powerful-only branch remains open. Await Director source-scope adjudication; no original count increment. [Candidate record](../../results/records/halasi-pcentral-frattini-rank-q3-4.md).
