@@ -1,6 +1,6 @@
 # HPPSZ Question 3.5: nilpotent-algebra codimension
 
-**Status: complete negative candidate; two nonauthor reviews and external priority clearance pending.**
+**Status: complete negative candidate; one independent mathematical ACCEPT; second nonauthor review and final source/priority clearance pending.**
 
 ## Original question and answer
 Halasi, Podoski, Pyber and Szabó, *On p-groups with a maximal elementary abelian normal subgroup of rank k*, J. Algebra 647 (2024), 744–757, [arXiv:2305.02037v2](https://arxiv.org/abs/2305.02037), Question 3.5. Does every nilpotent algebra A of endomorphisms of an n-dimensional space contain a subalgebra B of codimension at most n (or O(n)) whose square is contained in its own commutator span, or at least the commutator span of A?
@@ -12,4 +12,10 @@ Halasi, Podoski, Pyber and Szabó, *On p-groups with a maximal elementary abelia
 - [Source scope and initial priority search](resources/source.md).
 - [Candidate record](../../results/records/halasi-nilpotent-algebra-codimension-q3-5.md).
 
-No claim that the other group-theoretic questions in this paper follow. Independent mathematical reviews should check the exact field-general lower bound, including characteristic 2, and the original question's interpretation. Initial search did not identify a previous answer; external priority remains pending.
+## Independent review and new sharp companions
+
+- [Agent40 independent mathematical ACCEPT](im-results/independent-review-and-sharp-cube-zero-agent40.md) of exact A39 proof blob `c5fa5528bbfa307333d51631633d10678e50f315`, including characteristic 2 and exact preprint fidelity; scoped priority favorable, final journal body inaccessible. One more nonauthor mathematical review and final source/priority clearance remain.
+- Same report proves every minimum-codimension weakly admissible subspace in the transpose family is exactly the zero-product algebra B_W for a maximum self-orthogonal row space W.
+- For any A³=0 on an n-dimensional V over any field, a zero-product subalgebra of codimension at most floor(n²/8) exists, by the A²V ⊆ AV ⊆ V filtration. This is sharp for every n over every formally real field, simultaneously for weak, strong and zero-product conditions. [Independent Lean arithmetic](sims/HalasiCubeZero40.lean), local five kernel checks PASS, propext and Quot.sound only; the filtration and dimension proof is analytic. Both companions await independent review/priority.
+
+No claim that the other group-theoretic questions in this paper follow. No new verified-original count.
