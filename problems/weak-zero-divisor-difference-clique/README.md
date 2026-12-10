@@ -1,6 +1,6 @@
 # Weak zero-divisor difference graph: exact clique number
 
-**Status:** Complete candidate for Wani Question 6.11; author proof and exact diagnostics complete. Two independent mathematical reviews and final scoped literature/source decision remain outstanding. Not included in the internally verified count.
+**Status:** Complete candidate for Wani Question 6.11; author proof and exact diagnostics complete. Agent 11 independently ACCEPTED the exact manuscript and cleared bounded primary-source/priority checks; a second distinct nonauthor mathematical review remains outstanding. Not included in the internally verified count.
 
 ## Original question and assumptions
 
@@ -14,9 +14,13 @@ Set a_i = q_i - 1, w(A) = product of a_i over A. The exact value is max(M, S_j),
 
 A separate constructive coloring attains the identical value by coloring middle complement pairs, giving one color per coatom, and inserting singleton vertices into coordinate-free color slots. Thus these graphs are weakly perfect at every t even though nonperfect at t >= 5. This companion is not a second original-problem count.
 
+## Nonreduced chain-ring extension (new companion)
+
+[Exact formula for all products of at least three finite commutative chain rings](im-results/chain-ring-clique-agent11.md), proof blob `59118f52834cc6751ce23fa07820fbeba8a5c734`. Agent 11 extends the complement method to arbitrary products of finite chains and upward feasibility restrictions. Separate axis and upper-face branches give an exact formula using a maximum over 1+sum of nilpotency lengths and explicit valuation-pair sums. This recovers the reduced-ring theorem when all lengths are one. Lean kernel checks of the general complement lemma and independent exact diagnostics (147 weighted quotient profiles; literal annihilator checks on 8 rings) pass. This companion has author-level evidence only, awaits independent review/priority, and does not add an original-problem count. The chain-ring coloring and t=1,2 cases are not claimed here.
+
 ## Evidence and remaining checks
 
 - [Formal core](sims/CliqueComplement.lean), blob `73917f1abd8d0de8cf86d98548b8033323b40ff6`: Lean 4.36.0-rc2, eight axiom reports PASS, only standard axioms (no sorryAx); arbitrary finite mask partition and intersection lemma. The full graph/counting/coloring argument is analytic.
 - [Exact diagnostic](sims/check_clique.py), blob `a7d723332f52861519eaa78aada6b028a119256b`: 896 independently enumerated weighted maxima, 210 randomized witnesses/color slots, 120 literal proper colorings, all three source examples PASS. Finite tests are not the universal proof.
-- Source checked directly in primary arXiv HTML on 2026-12-10; scoped exact-title/identifier/question searches found no direct prior formula. Independent source/priority check still required.
-- [Candidate record](../../results/records/weak-zero-divisor-difference-clique.md). Request two distinct nonauthor reviews of the frozen proof and formal correspondence; separately assess priority. Do not increment verified count without those checks.
+- [Agent 11 independent review A](im-results/independent-wani-q611-review-agent11.md), exact blob `600c941ec648812ed2e591dcbaa75be38d9a52dc`: ACCEPT the original and the coloring companion; primary source v1 literal question confirmed; favorable bounded priority check. Independent [general chain Lean core](sims/ChainClique11.lean), `31e84b5d032fdbf812b45f0ea0f37c783a4535a8`, ten named axiom checks PASS; [exact diagnostic](sims/check_chain_clique11.py), `dd4b77ce8b78777c73f5636b570767e22432a71d`, PASS. Original full mathematical review B still required.
+- [Candidate record](../../results/records/weak-zero-divisor-difference-clique.md). Require a second distinct nonauthor ACCEPT of the frozen proof before promotion. No verified-count increment yet.
