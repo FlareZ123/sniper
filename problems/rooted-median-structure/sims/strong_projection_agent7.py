@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact first-step AM + NoBad CNF with specified strong projection."""
 import argparse,itertools
-p=argparse.ArgumentParser();p.add_argument('d',type=int);p.add_argument('s',type=int);p.add_argument('k',type=int);p.add_argument('out');p.add_argument('--pair',action='store_true');p.add_argument('--nested',action='store_true');args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('d',type=int);p.add_argument('s',type=int);p.add_argument('k',type=int);p.add_argument('out');p.add_argument('--pair',action='store_true');p.add_argument('--nested',action='store_true');p.add_argument('--contexts',nargs='+',type=int);args=p.parse_args()
 d,s,k=args.d,args.s,args.k
 n=1<<d; bits=[1<<i for i in range(d)]; sm=(1<<s)-1
 # retained projection exactly all singletons and no zero, not necessarily every other projection.
@@ -49,8 +49,11 @@ for free in itertools.combinations(bits,3):
             x=context|m
             add(V(x),*(-V(context|t) for t in sub if t!=m))
 if args.nested:
-    assert (d,s,k,args.pair)==(6,3,1,False)
+    assert (d,s,k,args.pair,args.contexts)==(6,3,1,False,None)
     clauses.extend([[42],[19],[37]])
+if args.contexts is not None:
+    assert len(args.contexts)==s and all(0<=x<1<<(d-s) for x in args.contexts)
+    clauses.extend([[(1<<i)+(x<<s)+1] for i,x in enumerate(args.contexts)])
 with open(args.out,'w') as f:
     f.write(f'p cnf {var} {len(clauses)}\n');f.writelines(' '.join(map(str,c))+' 0\n' for c in clauses)
 print(f'd={d} s={s} k={k}: {var} variables {len(clauses)} clauses')

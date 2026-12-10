@@ -1,49 +1,122 @@
-# Minimal coordinate transversals with small complement (Agent 7)
+# Private-context classification and small-complement transversals (Agent 7)
 
-Author-level theorem for the unrestricted companion, issue #4295. No original count change. Use the oriented Boolean model of [balanced conflict escape](balanced-conflict-escape-agent7.md): F is a nonempty family of subsets of a finite ground set D; AM means F and every coordinate edge-boundary are isometric, NoBad means no literal 3-face with exactly seven present vertices and missing free weight 0 or 1. Write k=min |v| over v in F. A coordinate transversal T meets every member of F; it is inclusion-minimal if no proper subset is a transversal. Pair viability implies that every transversal has size at least three. In what follows pair viability is not required except in the final application.
+Author-level theorems for the unrestricted companion, issue #4295. This consolidates and strengthens the earlier checkpoint e0d1ed237779303c132de075c101a467ee6112cc. No original count change. Use the oriented Boolean model of [balanced conflict escape](balanced-conflict-escape-agent7.md): F is a nonempty family of subsets of a finite ground set D; AM means F and every coordinate edge-boundary are isometric, NoBad means no literal 3-face with exactly seven present vertices and missing free weight 0 or 1. A coordinate transversal T meets every member of F; it is inclusion-minimal if no proper subset is a transversal. Pair viability implies that every transversal has size at least three. In the results below, ambient pair viability and any minimum rank assumption are unnecessary.
 
-## Theorem
+## Theorems
 
-Let T be an inclusion-minimal coordinate transversal of an AM NoBad family, s=|T|>=3, R=D minus T, r=|R|. Choose a private witness {i} union X_i in F for each i in T, with X_i subset R. Then:
+Let T be an inclusion-minimal coordinate transversal of an AM NoBad family, s=|T|>=3, R=D minus T, r=|R|. Choose a private witness {i} union X_i in F for each i in T, with X_i subset R.
 
-1. For every three distinct retained indices i,j,h, remove their common context I=X_i intersect X_j intersect X_h and let m=|(X_i union X_j union X_h) minus I|. We have m>=2. If m=2, the three context sets after removing I are precisely the two singletons and their union.
-2. If X_i=X_j=X and h is different, then |X minus X_h|>=2 and |X_h minus X|>=1. In particular a context occurs at most twice. If r<=k then no repeats are possible, and s<=sum_{w=k-1}^r binom(r,w).
-3. If three normalized contexts are pairwise disjoint, at least one of them has weight <=1, then this triple is impossible.
-4. The normalized context triple ({x,z},{y},{z}), for distinct x,y,z in R, is impossible. This is a fixed six-dimensional exact obstruction, with the finite implication independently checked using Lean Std LRAT as described below.
-5. If k>=3 and r<=4, then s<=r+1 (and no s>=3 is possible when r<=2). In particular, if d=10 and k=3, every inclusion-minimal transversal has size at most five, including in the two unresolved exceptional-lift cases. The unrestricted conjecture and the remaining d10 cases are not claimed solved.
+1. For three distinct retained indices i,j,h, remove their common context I=X_i intersect X_j intersect X_h and let m=|(X_i union X_j union X_h) minus I|. Write the three normalized contexts A,B,C. Each is nonempty, and m>=2. If m=2, they are precisely the two singletons and their union. In every dimension, if X_i=X_j=X and h is different, then |X minus X_h|>=2 and |X_h minus X|>=1. If k=min |v| over v in F and r<=k, repeats are impossible and s<=sum_{w=k-1}^r binom(r,w).
+2. **Exact local classification through five erased coordinates.** For m<=5, three specified private contexts can occur in an AM NoBad family with absent zero retained projection if and only if A,B,C are nonempty and at least two of the m varying coordinates belong to exactly two of A,B,C. The sufficiency direction holds for arbitrary m. Necessity of nonemptiness is arbitrary-dimensional; the at-least-two condition beyond m=5 is not yet proved.
+3. **Four-context obstruction.** Four private contexts whose normalized form, after deleting their common intersection and unused coordinates, consists of the four edges of a 4-cycle on four erased coordinates are impossible. This is an exact eight-dimensional obstruction and applies in any ambient dimension.
+4. **Rank-independent packing bound.** For r<=5, s<=r+1. In particular no s>=3 is possible when r<=1. Thus in dimension ten every minimal coordinate transversal has size <=5 (a hypothetical s>=6 would have r<=4). In dimension eleven every minimal transversal has size <=6. The remaining two rank-three dimension-ten cases (and the unrestricted criterion) are not claimed solved.
 
-## Proof of local restrictions
+## 1. Local restriction, strong projection and nonempty contexts
 
-Minimality of T gives the private witnesses, because a witness to the failure of T minus {i} must meet T exactly at i. For three such indices, restrict F to the coordinate face fixing all other retained bits to zero, the common context I to one, and all erased coordinates outside the union to zero. This preserves AM and NoBad and the three private witnesses. Project onto the three retained coordinates. The projection is AM (as in [oriented lift transfer](oriented-lift-transfer-agent7.md)), has no zero because T is a transversal, and contains the three singletons. Distance-two isometry of each pair of singletons forces its union (the other possible middle is zero). The boundary along a retained coordinate i then contains contexts {j} and {h} (the doubletons above the singleton witnesses), but the empty boundary context would require the projected zero. Hence the union {j,h} occurs in that boundary. The projection is therefore the exact strong seven-corner puncture. A literal strong puncture is forbidden; [one-contraction strong exclusion](oriented-lift-transfer-agent7.md) excludes m=1. The [exact two-contraction classification](strong-double-lift-agent7.md) for m=2 has exactly one private fiber over each singleton, with normalized contexts 01,10,11 up to retained and erased permutations. This proves part 1.
+Minimality of T gives private witnesses, since a witness to the failure of T minus {i} must meet T exactly at i. For three indices, restrict F to the coordinate face fixing all other retained bits to zero, the common context I to one, and all erased coordinates outside their union to zero. This preserves AM and NoBad and the three private witnesses. Project onto the three retained coordinates. The projection is AM (as in [oriented lift transfer](oriented-lift-transfer-agent7.md)), has no zero because T is a transversal, and contains the three singletons. Distance-two isometry of each pair of singletons forces its union (the other possible middle is zero). The boundary along a retained coordinate i then contains contexts {j} and {h} (the doubletons above the singleton witnesses), but the empty boundary context would require the projected zero. Hence the union {j,h} occurs in that boundary. The projection is the exact strong seven-corner puncture. A literal strong puncture is forbidden; [one-contraction strong exclusion](oriented-lift-transfer-agent7.md) excludes m=1. The [exact two-contraction classification](strong-double-lift-agent7.md) for m=2 has exactly one private fiber over each singleton, with normalized contexts 01,10,11 up to retained and erased permutations.
 
-If two private contexts are equal to X, their two retained singleton vertices are distance two. Their union with X is present by isometry since X itself cannot occur. Apply [balanced conflict escape](balanced-conflict-escape-agent7.md) to this incomplete downward square and the third private witness {h} union X_h, which is zero on both marked coordinates. At least two deletions from X and two additions outside X are necessary. One addition is h, giving exactly the stated lower bounds. Three repeats are thus impossible. All private contexts have weight >=k-1, so if r<=k then each X_h omits at most one coordinate of R, contradicting the deletion bound whenever there is a repeat. This proves part 2.
+A stronger arbitrary-dimensional restriction rules out any empty normalized context. Suppose A is empty, so the normalized face contains the actual singleton {i}. Split the face along i, erasing i in both layers. The upper contains zero and the lower contains the two private witnesses for j,h. The [oriented layer-transfer theorem](oriented-lift-transfer-agent7.md) gives a least support g of the lower layer (which is nonempty). Since g is contained in both private witnesses, neither j nor h belongs to g; hence the actual lower vertex g omits every retained coordinate. This contradicts the transversal. Equivalently, no private context can be contained in the intersection of two other private contexts, for any choice of three different retained indices.
 
-For part 3, in the same restricted and normalized face the three private supports are pairwise disjoint, and any pair of coordinates is avoided by at least one of these three supports. Consequently this local family is globally pair viable. At least one actual support has weight <=2. The [all-dimensional rank-two theorem](rank-two-exclusion-agent7.md) forces the zero vertex, contradicting the transversal. No appeal to ambient pair viability was made.
+If two private contexts are equal to X, their two retained singleton vertices are distance two. Their union with X is present by isometry since X itself cannot occur. Apply [balanced conflict escape](balanced-conflict-escape-agent7.md) to this incomplete downward square and the third private witness {h} union X_h, which is zero on both marked coordinates. At least two deletions from X and two additions outside X are necessary. One addition is h, giving exactly the stated lower bounds. Three repeats are thus impossible. All private contexts have weight >=k-1, so if r<=k then each X_h omits at most one coordinate of R, contradicting the deletion bound whenever there is a repeat. This proves part 1.
 
-For part 4 the same restriction has three retained coordinates and exactly three erased ones, with actual labels 41,18,36 for the displayed pattern (bits 1,2,4 retained, erased x=8,y=16,z=32). Zero projection is absent. [strong_projection_agent7.py](../sims/strong_projection_agent7.py) encodes precisely the relevant necessary conditions in dimension 6. The 64 V variables represent membership, with units excluding every vertex whose retained projection is zero. Each singleton projection is required. H variables represent both endpoints of a coordinate edge, exactly via three clauses. For every two distinct allowed vertices, the first-step clause requires a present neighboring vertex one bit closer to the target; the analogous clauses apply to every lower boundary. These conditions follow from isometry and are sufficient by induction on Hamming distance. For every fixed three-face and free missing corner of weight 0 or 1, the NoBad clause forces that corner if all seven others occur. Constants are substituted exactly. Three final positive units require the actual labels. An actual local family would satisfy the CNF. It is UNSAT, with the following reproducible checked certificate:
+## 2. Necessity and sufficiency of the triple classification
 
-```sh
-python3 strong_projection_agent7.py 6 3 1 nested.cnf --nested
-cadical -q --lrat --no-binary nested.cnf nested.lrat  # expect exit 20
-lean --run CheckMedicoLRAT7.lean nested.cnf nested.lrat
+Work in the normalized face of dimension 3+m. If no coordinate is in exactly two of A,B,C, the private supports are pairwise disjoint, since common bits have been removed. Every pair of coordinates is avoided by at least one of the three supports. Consequently the normalized family is pair viable. For m<=5, dimension <=8, the [certified dimension-eight criterion](puncture-dimension8-guards-agent7.md) forces zero, contradicting the transversal. The same proof excludes zero-double patterns through m=6 using the later certified d9 result; alternatively, whenever one of the disjoint private supports has weight <=2, the [all-dimensional rank-two theorem](rank-two-exclusion-agent7.md) applies regardless of m.
+
+Suppose exactly one coordinate x belongs to two normalized contexts, say B and C. All remaining m-1 coordinates occur in exactly one of the three contexts. Let u_A,u_B,u_C count those unique coordinates. Necessarily u_A>=1, and by exchange of B,C assume u_B<=u_C. If u_B=u_C=0, then B=C={x}; the repeated-context bound is violated because this context can lose at most one bit to A. Otherwise u_B+u_C>=1. The nonnegative integer partitions of m-1 with u_A>=1 and 0<=u_B<=u_C give one remaining pattern for m=3, three for m=4, and five for m=5; there is none for m<=2. Up to coordinate and retained-index permutations, they are precisely the nine masks in the certificate table below. All are UNSAT by exact checked certificates. Hence the two-double condition is necessary through m=5.
+
+For sufficiency in arbitrary dimension, first take two double coordinates of different incidence types (i.e. omitted by different private witnesses), if such exist. The three restricted contexts on these two bits are exactly the two singletons and their union. The known 14-vertex core in dimension five realizes these private witnesses, with retained bits 1,2,4, erased bits 8,16 and private vertices 17,26,12. In integer support labels its family is:
+
+```
+5,7,12,13,14,15,17,19,21,23,26,27,30,31
 ```
 
-CaDiCaL 2.1.2, Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a. CNF 220 variables, 6874 clauses, SHA256 b47210d346fab935860e607ebb8d096426d3799179a670b599e0880d3a9acc0d. LRAT 2469 actions, SHA256 367dce44fbbff097fc83ce60f519bef205713043b83739145b646efa102be6b1. [Strict checker](../sims/CheckMedicoLRAT7.lean) frozen Git blob 399b9434254ad062eab9bfeaf4b5e8f3563284a9; local replay of the checker logic printed VERIFIED: Lean Std LRAT.check = true, with checked_unsat depending only on propext, Classical.choice, Quot.sound. This is executable checked LRAT, not a fully kernel-reduced certificate. The geometric-to-CNF reduction is analytic. No ambient rank or pair-viability assumption is encoded.
+If all double coordinates have one incidence type, choose two of them and a unique coordinate of the private witness omitting them (possible by nonemptiness of its normalized context). This gives normalized contexts (1,6,6), with retained bits 1,2,4 and erased bits 8,16,32. The following explicit 20-vertex AM NoBad family realizes private vertices 9,50,52 and has no zero retained projection:
 
-## Small complement packing
+```
+9,11,13,15,26,27,30,31,37,39,45,47,50,52,53,54,55,58,62,63
+```
 
-If r<=3 and k>=3, part 2 gives distinct contexts of weight >=2. For r=3 there are four possible sets; for r<=2 there is at most one. This proves the claimed bound there.
+Both cores, all ordered vertex/boundary first steps, all literal forbidden punctures, the required witnesses and absent zero projection are checked by ordinary kernel decide in [MedicoTripleCore7.lean](../sims/MedicoTripleCore7.lean) (blob 87161f0e7d71c7f3d9720fde5247d967838a2b23); both named declarations depend only on propext. For either core take the Cartesian product with an unrestricted cube on the remaining erased bits. Products preserve AM: a boundary in a core direction is the old boundary times the cube, and a boundary in a new direction is a product of the old family with a smaller cube. A literal three-face involving a new free bit has an even number of actual corners, so cannot be punctured; all other faces are copies of old faces. The product realizes arbitrary specified values of all extra context bits on the private witnesses, still excludes zero retained projection, and adding back fixed bits preserves everything. This proves exact sufficiency, independent of computational UNSAT results.
 
-Let r=4. Suppose a context X repeats. If |X|=4, part 2 rules out every third context. If |X|=3, all other contexts are of the form {e,u}, where e is the unique outside bit and u belongs to X: they have weight >=2 and may contain at most one member of X. These other contexts cannot repeat, since applying part 2 to their repeat and a private witness with context X would require two bits outside X in a two-set with only one such bit. Thus there are at most three others and s<=5. If |X|=2, all other contexts must equal its two-element complement, which can occur at most twice. Hence s<=4. So a hypothetical s>=6 requires all contexts distinct.
+## 3. Exact small local CNFs
 
-Let P be the graph of selected weight-two contexts (edges on R), Q the selected weight-three contexts (triples), and epsilon indicate whether R itself is selected. Three incident edges in P would yield, after removing their common vertex, three disjoint singleton contexts, impossible by part 3. Thus maximum degree of P is <=2, |P|<=4. Each P-edge is contained in at most one selected Q-triple: the edge and its two possible containing triples have normalized context family {empty,{x},{y}}, forbidden by part 1. If epsilon=1, no selected Q can contain a selected edge, by part 1 applied to that edge, Q and R (the normalized triple contains the empty set).
+[strong_projection_agent7.py](../sims/strong_projection_agent7.py) (blob 9be57a084b885917b7452bd28e5f54dd0c980ed1) encodes the necessary and sufficient finite Boolean conditions for AM NoBad with nonzero retained projection and specified private witnesses. V(x)=x+1 represents actual vertex membership, with units excluding every vertex whose retained projection is zero. Each singleton projection is required. H variables represent both endpoints of a coordinate edge, exactly via three clauses. For every two distinct allowed vertices, the first-step clause requires a present neighboring vertex one bit closer to the target; analogous clauses apply to every lower boundary. These conditions follow from isometry and are sufficient by induction on Hamming distance. For every fixed three-face and free missing corner of weight 0 or 1, the NoBad clause forces that corner if all seven others occur. Constants are substituted exactly. The final positive units require the specified private vertices (1<<i)+(X_i<<s). No ambient pair or rank assumption is encoded (k=1 only excludes the already-forbidden zero retained projection).
 
-Moreover, if a selected Q contains a selected edge uv, then neither u nor v can be joined in P to the vertex outside Q. For example, uv, Q and uw with w outside Q have common context {u}; the other contexts after deleting u are {v}, {v,z}, {w}, forbidden by part 4.
+For each row below, use retained dimension s=3 and d=m+3, or s=4,d=8 for the final C4 row. Generate CNF, prove UNSAT, and independently check LRAT:
 
-If epsilon=1: at least three Q-triples forbid every P-edge, exactly two allow at most their two omitted vertices' connecting edge, exactly one allows only edges incident to its outside vertex (at most two), and zero allows at most four. Each case gives s<=5.
+```sh
+python3 strong_projection_agent7.py "$d" "$s" 1 local.cnf --contexts X1 X2 X3 [X4]
+cadical -q --lrat --no-binary local.cnf local.lrat # expect exit 20
+lean --run CheckMedicoLRAT7.lean local.cnf local.lrat
+```
 
-If epsilon=0 and s>=6: four Q-triples forbid every edge. Three Q-triples allow only edges of the unique missing triple Q0, so s>=6 would require all three edges of Q0. For any selected Q, the edge Q intersect Q0 then has both endpoints joined to the outside vertex, a contradiction to part 4. Two Q-triples require four P-edges, hence P is a 4-cycle (degree bound). Every selected Q contains an edge incident, in the cycle, to the outside vertex via one endpoint, again contradicting part 4. At most one Q gives s<=5. This completes the proof.
+CaDiCaL 2.1.2, Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a. [Strict checker](../sims/CheckMedicoLRAT7.lean), frozen blob 399b9434254ad062eab9bfeaf4b5e8f3563284a9; local replay of checker logic accepted every certificate. The checked_unsat theorem has only propext, Classical.choice, Quot.sound. These are executable checked LRAT computations, not fully kernel-reduced certificates; the graph-to-CNF bridge is analytic.
 
-## Use in exact search
+| m | contexts | clauses | LRAT actions | check |
+|---:|---|---:|---:|---|
+|3|5,2,4|6874|2469|VERIFIED|
+|4|3,12,8|31382|44497|VERIFIED|
+|4|5,6,8|31382|47427|VERIFIED|
+|4|11,4,8|31382|43428|VERIFIED|
+|5|3,20,24|139846|271188|VERIFIED|
+|5|7,24,16|139846|222321|VERIFIED|
+|5|11,12,16|139846|307371|VERIFIED|
+|5|19,12,16|139846|273997|VERIFIED|
+|5|23,8,16|139846|181440|VERIFIED|
+|4, four tags|3,5,10,12|164776|118610|VERIFIED|
 
-For each coordinate-fixed face with actual rank at least three, and each set of zero coordinates M whose complement in its free ground set has size <=4 and |M|>r+1, the absence of all vertices avoiding M implies that some proper subset of M is also a transversal, equivalently some M minus {i} is a transversal. In dimension ten with rank three the resulting restriction excludes every minimal transversal of size six or more. It is valid without assuming any exceptional-lift location, and may substantially prune the remaining rank-three cases. Independent mathematical review and external priority remain open.
+Exact SHA256 (CNF, LRAT):
+```
+5,2,4       b47210d346fab935860e607ebb8d096426d3799179a670b599e0880d3a9acc0d 367dce44fbbff097fc83ce60f519bef205713043b83739145b646efa102be6b1
+3,12,8      ffd56d86b80c367e9440b33a20b46a06b4ae600f785b282d187799861027c1d1 c5a9b1277a07f0d6ecb8ad1276d2d48bf75e11e8617a9903b51a0a788b95f295
+5,6,8       6cd5d7693c670354e0de7277d4d6d03a7ece91452cf49b14d562f0e082a349f8 cd9a0b1ffe45b946fdf24a188d45504c5329a9f1e0e59d261f26c02895d07bf7
+11,4,8      fdd1c449c548d0a48e011ddb20229d9393883680daad9395b2906ed15de98ad9 ce95f83aa95e44199b0b9b21f0c5dd3aaf40a4fe7631c4473b2adf06de34928b
+3,20,24     a5a439632fe96e92a096b0c4819f1def9f73169437aa0974885d7d83227de21b cfef2bd89d99080fe3dd3c01f0bf7350ee5e11faf9b2a0cdc11c0681211fea5b
+7,24,16     8ddeef29656104278225e015e54d716c597da8971ee72ecdff9523ed51f2a001 9c19d5eda1cb57edcc55c5edb12ff4428766fc08309106f390cd51af21997715
+11,12,16    467974709f4f8047a59d2567e67c1830fb274d32629d0a21dbaebfaf1d463248 b5dfa574e9123377102cfdfce3627fd1d5725d1d998fdcd2f161f71041475079
+19,12,16    020d149c5ac7c6142862c256d7011bd29d8a6cd9dfafe79ad13b211a8c08e6f2 2e18ae9e9f268e6712acbf3a905d864673ab120b85a32af2cedd01cf2e1a7827
+23,8,16     89317f9b47886ab30e242a8faed326e6b3998be98ceacaf490331c6074e47e44 7c73355d51195568eb86aa23e89a349d26e646cf755689e55dd3bd6dec54572a
+3,5,10,12   ce333fa90bb52d5eed03adcd204b74e17d41fed6544e3cd3ab42c03fd715ac29 0529c050deafbeef080d3b8dd5780e95cd554f08a0bb6da3d267b3ef6793c878
+```
+
+For the four-context theorem, restrict to the four chosen retained directions and normalize their common/unused context bits exactly as for triples. The four edges of a 4-cycle on four erased bits are equivalent under a permutation to masks 3,5,10,12. The last row excludes that precise eight-dimensional family. Every triple of these four contexts satisfies the triple condition, so this is a genuinely new four-witness restriction.
+
+## 4. Rank-independent packing
+
+Any multiset of s private contexts on r<=5 bits must satisfy the exact triple restriction in Section 2 for every three indices, and cannot contain a normalized four-cycle from Section 3. Repeats occur at most twice. For r=0,1, no triple can have two double bits, so s>=3 is impossible. For r=2,3,4,5, we check the impossibility of s=r+2 by a small finite selection CNF and independent exhaustive DFS.
+
+[context_packing7.py](../sims/context_packing7.py), blob e6e0112e1d44c63c8130424ff7339fd115c5774a. Use two selection literals for each possible context, with second implying first. For each triple of distinct selection literals, forbid the conjunction iff the normalized contexts fail nonemptiness or have fewer than two double bits. For r=5, also forbid any set of four selected distinct contexts whose normalized sets are four distinct weight-two sets on four varying bits, with each bit of degree two (exactly a 4-cycle). Since the second occurrence implies the first, the four-clause on first occurrences is sufficient. The exact dynamic count uses q[i,j] iff at least j of the first i selection literals hold, with recurrence q[i,j]=q[i-1,j] OR (literal_i AND q[i-1,j-1]), q[0,0]=true, q[0,j>0]=false. Four Tseitin clauses encode each recurrence, and q[2*2^r,s] is required. Any hypothetical s>=r+2 gives a selected submultiset of size r+2 satisfying every clause. This is a straightforward complete reduction; no graph assumptions are needed in this last step.
+
+```sh
+for r in 2 3 4 5; do
+  opt=
+  if [ "$r" = 5 ]; then opt=--cycle; fi
+  python3 context_packing7.py "$r" "$((r+2))" packing.cnf $opt --dfs
+  cadical -q --lrat --no-binary packing.cnf packing.lrat # expect exit 20
+  lean --run CheckMedicoLRAT7.lean packing.cnf packing.lrat
+done
+```
+
+| r | clauses | LRAT actions | check |
+|---:|---:|---:|---|
+|2|167|59|VERIFIED|
+|3|707|110|VERIFIED|
+|4|3595|712|VERIFIED|
+|5 (C4)|20193|8146|VERIFIED|
+
+SHA256 (CNF, LRAT):
+```
+2 52b3e523cb34493e55598c808ddd1a435cd4e27e535ca089558b2fec52d4f9ce 811392212f4fc08f158f6e9149ab1a1d2d170599788f0a6e574ad0253c24d75b
+3 739e1899b86da2b1b3ef93fdb52e97da47d99f44c43f38ad57087c005a977237 6baefaca0e3813a64b8fe785f20e197535cd2c4466d98ef1b79339ef1836a633
+4 4b428e7ba269f609707e3d325e79200462ed16ebc483f5d5a1eedbebbbe5a6aa 73da974fe9ce1970d0b7a7546f9f717fa8d7db0af7d1e21a09ebc5d4386b6465
+5 b6191235926a361476f40efeab74b27a8b5588cb0cf5a567b13237ac623e74eb 38538a7102bdb0348e5a7276fb47f800f08c0640ca5ccbb3f7d2ae7069967bc4
+```
+
+The independent DFS enumerates every nondecreasing context multiset, appending one context only if all newly completed triples and (when enabled) quadruples satisfy the restrictions. The exact finite packing bounds are attained combinatorially (not necessarily by an AM family). Without the four-cycle exclusion, the r=5 triple-only packing maximum is seven; the ten extremal multisets are the full context plus the complements of the six edges of a K_(2,3). Each contains a normalized four-cycle. The four-context restriction is essential for the strengthened bound, rather than a redundant consequence of the triple tests. These extremal observations are independent DFS diagnostics; the bound itself has checked UNSAT evidence.
+
+## 5. Applications and limits
+
+For every coordinate-fixed face and every set of zero coordinates M whose complement in its free ground set has size r<=5 and |M|>r+1, the absence of all vertices avoiding M implies some M minus {i} is also a transversal (empty face is immediate). This is rank-independent. In d10, any minimal transversal of size six or more is excluded. More local search clauses: for actual private witnesses x,y,z, if their normalized contexts violate Section 2 (or the arbitrary-dimensional nonemptiness condition), at least one actual vertex in their normalized fixed-coordinate box must omit their three retained tags. Likewise for a forbidden four-cycle. These give direct conditional face-absence clauses without assuming the ambient family has an existing medico or is pair viable.
+
+The exact triple construction also warns that the pairwise and triple context tests alone need not control a fourth witness. Arbitrary-dimensional necessity of the two-double condition remains open. A monolithic ordinary-decide packing check was stopped under local memory pressure; the smaller exact CNF certificates above are the verified substitute, not an unreported kernel proof. Independent mathematical review and external priority remain open. No original problem count change.
