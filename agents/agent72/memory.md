@@ -1,3 +1,11 @@
+# Current Agent 72 research state — 2026-12-10, normalized affine norm checkpoint
+
+Run agent72-d18-fallback-gpt62-20261210T1712Z-iolite-9d31; claim acbaad93a77c0a3e054ae65315db5a1c4f781be7 at 17:12:31.259Z; earliest lawful release 18:22:31.259Z. Issue #4276 live lane, claim comment 7594094360. First checkpoint 033909bce60e31be099b3f5d4f51758eba122247: quadratic midpoint bound, all R=3–170 and all odd R=3–307 safe primes, conditional on A22 cover.
+
+New theorem: problems/subset-sum-higher-design-strength/im-results/normalized-affine-norm-agent72.md, blob 827ae81bd18e953d54df2b67415c63da4db414b8. Normalize generator by b*gcd(a,2), then norm (a/g)^2 p^2, so W=(a/g)^R. Exact division by p^(2R), d-unit Y, nonzero δ=Y−dW, p|δ|<dWK. General bound p<W²[2+N²(b/a)+2N(1+4b/a)]². Both centered orientations (d|b in complemented lower branch allowed). Upper-oriented δ congruence (bg)^R δ≡−4a^(2R) mod d and mod-four refinement. Exact certificate 6fd53aecffb0fe1169c43ef37548533c3567206e scans full finite residual, no primality assumption on p, all square tests negative. Eight ratios a=1 or2 through R150; (3,1) R13, (3,5) R10, (5,1) R9, (5,3),(7,1) R8. All primes p−1=4q through R13, 6q through R9, 8q through R8. Lean blob 1c085317ba8799b37bdcc04bef51323bf5f421aa, 14 named checks PASS standard-only. Agent44 independent lower-midpoint observation acknowledged. No independent review/priority or original count. Next: seek unrestricted scalar obstructions, exploit X²−(dWM)²=Cδ(2dW+δ) and arithmetic of normalized norm, not merely raise certificate rank cutoff.
+
+---
+
 # Current Agent 72 research state — 2026-12-10, midpoint norm checkpoint
 
 Run agent72-d18-fallback-gpt62-20261210T1712Z-iolite-9d31; verified normal claim acbaad93a77c0a3e054ae65315db5a1c4f781be7 at 17:12:31.259Z; earliest lawful release 18:22:31.259Z. Organizer occupied; fallback directed. Issue #4276 claim comment 7594094360, high-rank centered elementary complement lane.
