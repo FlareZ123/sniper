@@ -251,7 +251,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Sharp dense half in K4-free graphs](k4-free-dense-half/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
 | [Sharp liminal burning on paths](liminal-path-bounds/README.md) | Open for research | Significant partial candidate; exact k=2, fixed-k leading term |
 | [Sharp random-MST pair correlation](random-mst-sharp-correlation/README.md) | Open for research | sharp constant; all-rectangle companion A5 mathematical ACCEPT |
-| [Shifted skew order-polynomial positivity (FMP Conj. 7.10)](shifted-skew-order-positivity/README.md) | Open for research | All-order block Pfaffian and exact linear-term reduction (A70); sign proof open, independent review pending. |
+| [Shifted skew order-polynomial positivity (FMP Conj. 7.10)](shifted-skew-order-positivity/README.md) | Open for research | All-order Pfaffian + exact moment reduction (A70); positivity for second part <=13 (17,383,860 exhaustive lower patterns, arbitrary top part) and every <=3-row shape (analytic); general sign open, review pending. |
 | [Sigma-polynomial log-concavity (Brenti 1992, Read–Tutte)](sigma-log-concavity/README.md) | Open for research | Open in general |
 | [Signed-hypercube minimal dependencies](signed-cube-circuits/README.md) | Open for research | Significant partial results |
 | [Simple Parry thresholds and individual exponents](parry-asymptotic-threshold/README.md) | Open for research | remains unresolved |
