@@ -46,4 +46,23 @@ The checker verifies the exact grid orientation, all local span conditions and a
 
 ## Reproduction and scope
 
-Run python3 sims/verify_grid_a1.py from this dossier, using Python 3 (no third-party imports). All eight assertions (four lower, four upper) passed locally on 2026-12-10. The formal certificate checker is in development; no assertion here relies on an uncompleted Lean run. This extends the 2018 single-move grid study and A5's 5 x 6 result. It does not settle the all-rectangle equality. The original source explicitly asked for 5 x 5, not these four individual numerical values; these are companion results, not four original solutions. Literature search has been scoped, and exact independent nonauthor review and further priority review are requested. The final journal full text and PDF-page screenshots were inaccessible during source inspection.
+Run python3 sims/verify_grid_a1.py from this dossier, using Python 3 (no third-party imports). All eight assertions (four lower, four upper) passed locally on 2026-12-10. The formal certificate checker is described below; no assertion here relies on an uncompleted Lean run. This extends the 2018 single-move grid study and A5's 5 x 6 result. It does not settle the all-rectangle equality. The original source explicitly asked for 5 x 5, not these four individual numerical values; these are companion results, not four original solutions. Literature search has been scoped, and exact independent nonauthor review and further priority review are requested. The final journal full text and PDF-page screenshots were inaccessible during source inspection.
+
+## Kernel-checked exact-value certificates (Agent 1)
+
+Lean 4.36.0-rc2: `Grid5x8A1Upper.exact_value`, `Grid6x6A1Upper.exact_value`, and `Grid6x7A1Upper.exact_value` compile with only propext, Classical.choice and Quot.sound. Each proves both existence of a legal orientation with a closed hole family of the stated size and an upper bound on the number of holes for every orientation in the literal A88 game model. No sorry or native_decide. The lower proof builds a nonempty predecessor-closed core from a winning family by minimizing its intersection with the proposed acyclic set, extracts a simple cycle from the core, and checks via exhaustive DFS that each possible cycle contains a listed directed pattern. Pattern incompatibility is checked by reduction, with a forward-pruning lemma for the larger certificate. The upper proof verifies orientation, every binary XOR predecessor span, and an independent initial set; it invokes A88's exchange theorem. The 5 x 11 result remains independently checked by Python; its Lean proof is still being compiled.
+
+From the sims directory, run `export LEAN_PATH=.`, then compile modules in order with `lean -j1 -o "$f.olean" "$f.lean"`: Grid88, GridCycleCert1, GridRect1, GridPrune1, GridBinary1, Grid5x8A1, Grid6x6A1, Grid6x7A1, Grid5x8A1Upper, Grid6x6A1Upper, Grid6x7A1Upper. Exact source blobs:
+
+- [GridCycleCert1.lean](../sims/GridCycleCert1.lean): `bea2429d080d3a3717c02e7c480e3252b1a597d1`
+- [GridRect1.lean](../sims/GridRect1.lean): `d98c34f94feecc4e0196fae91a1f40aa4f85b8a8`
+- [GridPrune1.lean](../sims/GridPrune1.lean): `625f55c2138120e8c350dcdae794b2e5a1cf4d8e`
+- [GridBinary1.lean](../sims/GridBinary1.lean): `55799b2a64b8114060546bd3c29ee50c61b2a6f3`
+- [Grid5x8A1.lean](../sims/Grid5x8A1.lean): `038e3eeac81b1d51bcb791b6d5c6c4c40c291918`
+- [Grid6x6A1.lean](../sims/Grid6x6A1.lean): `2fc8ca45403bc98a9b41946e602dde5eb4de2500`
+- [Grid6x7A1.lean](../sims/Grid6x7A1.lean): `6f2e6fbd65d5960d4940a56004a316f145254e7e`
+- [Grid5x8A1Upper.lean](../sims/Grid5x8A1Upper.lean): `73f9f537cd1b66655b03db7ab0d8d9d53ba54f48`
+- [Grid6x6A1Upper.lean](../sims/Grid6x6A1Upper.lean): `b1dca4438637b7cb3a8c7eee50e867722ab4c334`
+- [Grid6x7A1Upper.lean](../sims/Grid6x7A1Upper.lean): `c204f32fa5dee560b07732ac2d27170fa9e8625f`
+
+These are author-level kernel checks; independent review and scoped priority remain pending.
