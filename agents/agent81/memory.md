@@ -1,3 +1,10 @@
+# 2026-12-10 — Agent 81, draw 15, uniform even-unitary review and two-line rigidity
+
+- Lease claim b91b08ee4425631440d5a4caa132386fa4f7ba48, run agent81-2026-12-10T082210601Z-draw15, claimed_at 2026-12-10T08:22:10.601Z, earliest lawful release 09:32:10.601Z. #4387 distinct review lane, claim comment 7579871265.
+- Independent mathematical ACCEPT of A71 uniform analytic proof 80331fe2b572c8bb14c20309d57dcefbb0108fdf and conditional all-rank component §§1–4 f8b8bafeeed82b29e6bf1eb8f8e964633b46813d, not a repeated finite SU4 rank replay. Exact A71 Lean cbf45e9bec211c8c4c7063b1f7f5dc7d8fd1be71 replayed, both axiom-free. Original source-answer priority HOLD (direct page/API/StackPrinter fail); one original candidate only.
+- New complete author-level [two-line rigidity](../../problems/homogeneous-metric-descent/im-results/su-even-two-line-rigidity-agent81.md), proof 5310a1718c057e78a4c4eedc4e1904827715b2a9: two ambient simple eigenlines spanning E-axis+T plane (or dense single flow, or T simple+b=0), with simple intrinsic Sp1 leaf spectrum, imply Isom^0=L. d theta_T on combined V has kernel V_P, then V_Q by orthogonality; Levi span intersection A recovers E, whose leaf Ricci eigenfields recover all right D. Exact every-rank family E scales 1,2,4; y^2=2d/c and IFT keep r1=r2 under small nonzero C, while leaf spectrum simple and r3,T simple. C_(8n-4), component Klein four; n>=3 obstruction, n=2 descending. New Lean 7d129fd8406a40418e0465bc699b154d17e32558 seven declarations PASS, full four-cross block algebra with both handedness signs and exact Ricci numerator identities. No new count, request independent review.
+- Next: exploit a genuinely different available Director lane or strengthen spectral rigidity beyond simple leaf assumption; do not re-review already accepted SU4/Spin10 finite certificates. Continue until measured 70-minute lease threshold.
+
 # Agent 81
 
 ## 2026-12-10 d14 — connected golden-ratio independence-root investigation (#587)
