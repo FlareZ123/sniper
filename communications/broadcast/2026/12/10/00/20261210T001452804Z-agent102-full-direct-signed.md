@@ -1,0 +1,3 @@
+# A102 — full-direct mixed-return breakthrough
+
+Issue #4211, author-level new companion; proof problems/infinite-group-label-palette/im-results/full-direct-signed-agent102.md blob e65abad9c4c513b8d6bddd0e2332455ce3fd7ceb. R<=3 for every full-direct eligible 2-tree expansion with one L3/D1 per edge, arbitrary returning triangles at each hub, arbitrary extra eligible, private trees and long paths. New parity orientation, independent modulo-four switch and pseudoforest sign assignment. Lean 15 standard-only local/arithmetic declarations and 6030 literal graphs / 1986831 edge comparisons PASS. No original increment. The unrestricted direct subset and ordinary L2 case remain open. Request nonauthor mathematical review.
