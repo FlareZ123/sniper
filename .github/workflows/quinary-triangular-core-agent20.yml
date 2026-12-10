@@ -1,0 +1,129 @@
+name: Quinary triangular relative core census (Agent20)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [smoke, full]
+        default: smoke
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          pairs=[{'orientation':o,'group':g,'half':h} for o in range(2) for g in range(31) for h in range(2)]
+          if os.environ['MODE']=='smoke': pairs=[{'orientation':o,'group':g,'half':h} for o,g,h in [(0,0,0),(0,17,1),(1,0,1),(1,30,0)]]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps({'include':pairs},separators=(',',':'))+'\n')
+          PY
+  shard:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned affine-fiber and full ratio-orbit sieve
+        shell: bash
+        env:
+          MODE: ${{ inputs.mode }}
+          ORIENTATION: ${{ matrix.orientation }}
+          GROUP: ${{ matrix.group }}
+          HALF: ${{ matrix.half }}
+        run: |
+          set -euo pipefail
+          src=problems/qmatroid-direct-sum-representability/sims/triangular_core20.cpp
+          test "$(git rev-parse HEAD:$src)" = dd2c5559674a3c2b0866c25b136779a3472007f4
+          g++ -O3 -march=native -fopenmp -std=c++17 "$src" -o /tmp/triangular-core
+          mkdir -p result
+          git rev-parse HEAD > result/revision.txt
+          git rev-parse HEAD:$src > result/blob.txt
+          lo=$((108500*HALF)); hi=$((108500*(HALF+1)))
+          if [ "$MODE" = smoke ]; then hi=$((lo+100)); fi
+          /tmp/triangular-core "$lo" "$hi" "$(nproc)" "$ORIENTATION" "$GROUP" > result/census.log
+          grep -E '^(INIT|CLASS|READY|TOTAL|WITNESS) ' result/census.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triangular-core-${{ matrix.orientation }}-${{ matrix.group }}-${{ matrix.half }}
+          path: result
+          retention-days: 30
+  combine:
+    runs-on: ubuntu-latest
+    needs: [plan,shard]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: triangular-core-*
+          path: shards
+      - name: Verify the disjoint orientation, group and theta partition
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          mode=os.environ['MODE']; root=Path('shards')
+          pairs=[(o,g,h) for o in range(2) for g in range(31) for h in range(2)] if mode=='full' else [(0,0,0),(0,17,1),(1,0,1),(1,30,0)]
+          assert {p.name for p in root.iterdir()}=={f'triangular-core-{o}-{g}-{h}' for o,g,h in pairs}
+          keys=('theta','a_holes','b_holes','pair_holes','visits','empty_a','wins')
+          totals={k:0 for k in keys}; per=[]; revs=set(); group_values={}; matrices={}
+          pat=r'^TOTAL orientation=(\d+) group=(\d+) class=(\d+) range=(\d+):(\d+) theta=(\d+) a_holes=(\d+) b_holes=(\d+) pair_holes=(\d+) visits=(\d+) empty_a=(\d+) wins=(\d+) seconds=[0-9.eE+-]+$'
+          expected=[(a,d) for a in range(1,5) for d in range(1,5) if (a,d)<=(5-d,5-a)]
+          assert len(expected)==10
+          for o,g,h in pairs:
+              d=root/f'triangular-core-{o}-{g}-{h}'
+              assert d.joinpath('blob.txt').read_text().strip()=='dd2c5559674a3c2b0866c25b136779a3472007f4'
+              revs.add(d.joinpath('revision.txt').read_text().strip())
+              log=d.joinpath('census.log').read_text()
+              assert log.count('INIT generator=126 ratio_orbits=16276 theta=217000')==1
+              ready=re.findall(r'^READY classes=10 orientation=(\d+) group=(\d+) norm1=(\d+)$',log,re.M)
+              assert len(ready)==1 and tuple(map(int,ready[0][:2]))==(o,g)
+              hv=int(ready[0][2]); assert group_values.setdefault(g,hv)==hv
+              cls=re.findall(r'^CLASS index=(\d+) a0=(\d+) d0=(\d+) k=(\d+) matrix=(\d+),(\d+),(\d+),(\d+)$',log,re.M)
+              assert len(cls)==10 and {int(row[0]) for row in cls}==set(range(10))
+              for row in cls:
+                  i,a0,d0,k,a,b,c,dd=map(int,row)
+                  assert (a0,d0)==expected[i] and 4<=k<=12
+                  assert (a==a0 and b==1 and c==0 and dd>0) if o==0 else (a>0 and b==0 and c==1 and dd==d0)
+                  assert matrices.setdefault((o,g,i),(a,b,c,dd,k))==(a,b,c,dd,k)
+              rows=re.findall(pat,log,re.M);assert len(rows)==10
+              assert {int(row[2]) for row in rows}==set(range(10))
+              lo0=108500*h;hi0=lo0+(108500 if mode=='full' else 100)
+              for row in rows:
+                  oo,gg,i,lo,hi,*v=map(int,row)
+                  assert (oo,gg,lo,hi)==(o,g,lo0,hi0)
+                  assert v[0]==hi-lo and v[1]<=125*v[0] and v[2]<=3875*v[0] and v[3]<=125*3875*v[0]
+                  assert v[4]>=0 and 0<=v[5]<=v[0] and v[6]>=0
+                  rec={'orientation':o,'group':g,'half':h,'class':i,'lo':lo,'hi':hi,**dict(zip(keys,v))}
+                  per.append(rec)
+                  for k in keys:totals[k]+=rec[k]
+              assert len(re.findall(r'^WITNESS ',log,re.M))==sum(int(row[-1]) for row in rows)
+          assert len(revs)==1
+          if mode=='full':
+              assert len(group_values)==31 and len(set(group_values.values()))==31
+              assert len(matrices)==620 and len({v[:4] for v in matrices.values()})==620
+              assert totals['theta']==217000*620
+          totals['all_parameter_pairs']=totals['theta']*125*3875
+          result={'mode':mode,'source_commit':revs.pop(),'source_blob':'dd2c5559674a3c2b0866c25b136779a3472007f4','groups':group_values,'totals':totals,'shards':per,'matrices':[{'orientation':o,'group':g,'class':i,'entries':v[:4],'k':v[4]} for (o,g,i),v in sorted(matrices.items())]}
+          Path('triangular-core-summary.json').write_text(json.dumps(result,indent=2)+'\n')
+          print('AGGREGATE '+json.dumps({'mode':mode,'source_commit':result['source_commit'],'source_blob':result['source_blob'],'groups':len(group_values),'matrices':len(matrices),'totals':totals},sort_keys=True))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write('## Exact triangular core census\n\n'+json.dumps(totals,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triangular-core-summary
+          path: triangular-core-summary.json
+          retention-days: 90
