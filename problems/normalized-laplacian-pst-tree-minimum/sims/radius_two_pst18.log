@@ -1,0 +1,6 @@
+center 2 {'fraction_profiles': 93710, 'spectral': 293501, 'integer_degrees': 39, 'witness': 1} [(1155840, [(840, 1, 29), (344, 41, 45)], 2, [3, 1682], [662, 686], 1350)]
+center 3 {'fraction_profiles': 3875, 'spectral': 6898} []
+center 4 {'fraction_profiles': 1, 'spectral': 1} []
+off 2 {'fraction_profiles': 2880, 'spectral': 7347, 'integer_degrees': 1, 'witness': 1} [(36480, [(152, 17, 21), (40, 9, 11)], 3, [18], 4131, [1797], 5929)]
+off 3 {'fraction_profiles': 61, 'spectral': 80} []
+EXACT THRESHOLD CERTIFICATES PASS

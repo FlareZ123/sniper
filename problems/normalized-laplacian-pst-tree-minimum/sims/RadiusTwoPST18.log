@@ -1,0 +1,15 @@
+'RadiusTwoPST18.frac_mem' depends on axioms: [propext, Quot.sound]
+'RadiusTwoPST18.spectra_complete' depends on axioms: [propext, Quot.sound]
+'RadiusTwoPST18.center_degrees_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusTwoPST18.centered_residue_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusTwoPST18.off_witness_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusTwoPST18.centered_witness_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusTwoPST18.off_witness_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadiusTwoPST18.centered_cardinality' does not depend on any axioms
+'RadiusTwoPST18.off_cardinality' does not depend on any axioms
+'RadiusTwoPST18.support_count_bounds' does not depend on any axioms
+true
+true
+true
+true
+true
