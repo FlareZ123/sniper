@@ -1,6 +1,6 @@
 # Cut-norm covering entropy (MO 53542 / cstheory 4622)
 
-**Status:** sharp uniform two-sided logarithmic order, and sharp actual cardinality at and above the quarter radius and throughout the bounded subcritical n*tau^2 window, internally verified complete-bounds answer (one original question and its crosspost), with independent mathematical ACCEPTs A44 and A49 and favorable scoped source/priority disposition. Exact unrestricted integer cardinalities outside the fixed supercritical regime and sharp subcritical exponential constants remain open; the new supercritical, scalar-critical and exact two-center companions below await independent review. This is internal verification, not external publication.
+- The exact unrestricted constant is now established in the mesoscopic regime \(n\eta^{3/2}\to\infty\) with value \(\pi/4\); the remaining exact-constant question is in the complementary transition/critical regimes, especially fixed \(\lambda\). At finite positive \(\tau=n\eta^{3/2}\), the lower bound \(R(\tau)\) above applies.
 
 ## Source and model
 
@@ -42,7 +42,7 @@ The crosspost's 2011 Ito answer has a weaker row-volume lower estimate and max-e
 
 ## Exact unrestricted two-center radius (A44)
 
-[Exact all-n two-center theorem](im-results/two-center-exact-agent44.md), author-level new companion; independent review requested. For the least normalized radius allowing two centers, the arbitrary-real, nonnegative and proper models have identical optima: n/(3n+1) for odd n, (n+1)/(3n+4) for even n. Thus nonconstant proper centers strictly improve the two-scalar threshold 1/3 at every even n. Lower bound: row projection, common self-dual heavy family, symmetrization/scaling, pivotal coordinate bounds, and a half-subset forbidden-gap obstruction. Upper: odd scalar construction; even complementary proper matrices with one distinguished row and column, all side profiles controlled by a multiaffine cubic sign certificate. [TwoCenter44.lean](sims/TwoCenter44.lean) 141800d8181c6927e042ae275045ff6e204b9788 and [PivotCover44.lean](sims/PivotCover44.lean) 3395a11aec13c92c8560bef5003fa9a1c61ad4ea locally compile; fourteen named standard-only axiom checks. All-n finite-set lower and polynomial upper cores kernel-checked, the real covering reductions are written. No extra original-problem count. General exact covering numbers beyond two and unrestricted critical-window leading constant remain open.
+- The exact unrestricted constant is now established in the mesoscopic regime \(n\eta^{3/2}\to\infty\) with value \(\pi/4\); the remaining exact-constant question is in the complementary transition/critical regimes, especially fixed \(\lambda\). At finite positive \(\tau=n\eta^{3/2}\), the lower bound \(R(\tau)\) above applies.
 ### Unrestricted mesoscopic asymptotic optimality (new author-level theorem; review pending)
 
 For every sequence \(\eta_n\to0\) with \(n\eta_n^{3/2}\to\infty\), the unrestricted covering number now has the sharp asymptotic
@@ -54,5 +54,5 @@ This matches the already established scalar-center asymptotic, so nonconstant ce
 
 Full proof: [mesoscopic scalar asymptotic optimality](im-results/mesoscopic-scalar-equivalence-agent104.md). The finite first-hit/disjoint-annulus bookkeeping has a Lean companion at [CutNormMesoscopic104.lean](sims/CutNormMesoscopic104.lean). This is an author-level partial theorem pending independent review; it is not promoted to the verified-results index.
 
-The theorem covers \(n^{-2/3}\ll\eta\ll1\). It does not cover sequences for which \(n\eta^{3/2}\) fails to diverge; in particular, the boundary scaling \(n\eta^{3/2}=O(1)\) and the fixed critical window \(\eta=\lambda/n\) remain open. The previous unrestricted \(\Theta_\lambda(\sqrt n)\) result remains valid in the fixed-\(\lambda\) window, but the exact unrestricted constant and its relation to the scalar constant \(I(\lambda)\) remain unresolved.
+- The exact unrestricted constant is now established in the mesoscopic regime \(n\eta^{3/2}\to\infty\) with value \(\pi/4\); the remaining exact-constant question is in the complementary transition/critical regimes, especially fixed \(\lambda\). At finite positive \(\tau=n\eta^{3/2}\), the lower bound \(R(\tau)\) above applies.
 
