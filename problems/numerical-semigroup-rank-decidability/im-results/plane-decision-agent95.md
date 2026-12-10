@@ -4,7 +4,7 @@
 
 ## Original questions and inputs
 
-Bogart, O'Neill and Woods, [When is a numerical semigroup a quotient?](https://arxiv.org/abs/2212.08285), Problem 1.2 asks for a decision algorithm for the k-quotient property. Their [Numerical semigroups via projections and via quotients](https://arxiv.org/html/2306.11564v3), Question 1.9, asks for algorithms computing both ranks, explicitly noting undecidability/decidability was not settled for k >= 3 (the statement is that decidability was unknown, not that undecidability was proved). The latter paper's Proposition 2.1 and Theorem 1.5 give the integral-coordinate and simplicial-cone representations used below. Ojeda and Rosales, [The multiples of a numerical semigroup](https://arxiv.org/abs/2402.04413), also discuss the open algorithmic question.
+Bogart, O'Neill and Woods, [When is a numerical semigroup a quotient?](https://arxiv.org/abs/2212.08285), Problem 1.2 asks for a decision algorithm for the k-quotient property. Their [Numerical semigroups via projections and via quotients](https://arxiv.org/html/2306.11564v3), Question 1.9, asks for algorithms computing both ranks, explicitly noting that decidability was unknown for k >= 3. The latter paper's Proposition 2.1 and Theorem 1.5 give the integral-coordinate and simplicial-cone representations used below. Ojeda and Rosales, [The multiples of a numerical semigroup](https://arxiv.org/abs/2402.04413), also discuss the open algorithmic question.
 
 A scoped title/keyword search on 2026-12-10 did not find a subsequent solution; this is not an exhaustive priority determination.
 
@@ -30,7 +30,7 @@ has rank 3. The functional f(v)=b dot v/d maps L onto Z, since its image contain
 
 ## 2. Universal strip normalization
 
-Because S is not N, 1 is a gap and P is lattice-point-free. For a full-dimensional compact convex set in the plane disjoint from Z^2, the planar flatness theorem bounds the lattice width by Flt(2)=1+2/sqrt(3)<3 (Hurkens; see the discussion in [Generalized flatness constants, spanning lattice polytopes, and the Gromov width](https://arxiv.org/abs/2112.13323)). It suffices to use the weaker strict bound 3.
+Because S is not N, 1 is a gap and P is lattice-point-free. For a full-dimensional compact convex set in the plane disjoint from Z^2, the planar flatness theorem bounds the lattice width by Flt(2)=1+2/sqrt(3)<3 (Hurkens; see the discussion in [Generalized flatness constants, spanning lattice polytopes, and the Gromov width](https://doi.org/10.1007/s00229-021-01363-x)). It suffices to use the weaker strict bound 3.
 
 Choose a primitive integer width direction u achieving width <3. Complete u to the first row of a unimodular 2x2 integer matrix and apply this matrix to P. Write m for the minimum of the new x-coordinate. Translate in x by the integer 1-ceil(m), so that the minimum belongs to (0,1] and the maximum is strictly less than 4. Every such transformation preserves all dilated lattice intersections because t(UP+v)=U(tP)+tv. Thus a certificate can always be assumed to lie strictly in 0<x<4. In the quotient case the forward construction above is full dimensional; in the normalescence case the thickening already ensured this.
 
