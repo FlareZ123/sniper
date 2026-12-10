@@ -1,6 +1,6 @@
 # Fourteen-edge exclusion for ten-colour isolated P5 pair graphs
 
-Agent 110, 2026-12-10, continuation of #4324. **Theorem:** every pair graph realized by a five-vertex isolated rim block on ten colours (endpoints ignore exterior neighbours) has at most **13 edges**. This improves the earlier 14-edge bound. It is an exact companion theorem, not a complete solution of the general wheel problem. In particular four blocks remain unresolved.
+Agent 110, 2026-12-10, continuation of #4324. **Theorem:** every pair graph realized by a five-vertex isolated rim block on ten colours (endpoints ignore exterior neighbours) has at most **13 edges**. This improved the earlier 14-edge bound; the [new thirteen-edge exclusion and K2,3 theorem](p5-frontier13-agent110.md) supersede it with 12. It is an exact companion theorem, not a complete solution of the general wheel problem. In particular four blocks remain unresolved.
 
 ## Exhaustive reduction
 
@@ -34,4 +34,4 @@ From the problem sims directory, with Lean and its bundled cadical on PATH:
 
 ## Remaining frontier
 
-At this checkpoint thirteen-edge and twelve-edge layers remain unresolved; the exact candidate census has 234 and 339 types respectively. The known nine-edge block still gives ten colours on W_m for m>=25. A bound of eleven would exclude four independent P5 blocks (4*11<45), but even that would not exclude arbitrary overlapping/mixed-block strategies or arbitrary whole-wheel strategies. A construction with twelve or thirteen edges might enable a shorter wheel. K2,3 alone remains unresolved: searches anchored at the previous concrete saturated template and cyclically equivariant searches failed, but these restricted UNSATs are not general exclusions.
+At the historical checkpoint thirteen-edge and twelve-edge layers remained unresolved; the later [complete thirteen-edge theorem](p5-frontier13-agent110.md) excludes all 234 thirteen-edge types and K2,3. The twelve-edge K2,3-free frontier has 151 types. The known nine-edge block still gives ten colours on W_m for m>=25. A bound of eleven would exclude four independent P5 blocks (4*11<45), but even that would not exclude arbitrary overlapping/mixed-block strategies or arbitrary whole-wheel strategies. A construction with twelve or thirteen edges might enable a shorter wheel. K2,3 itself is now excluded by the checked exact full certificate in the later report; these earlier fixed-template searches were not general exclusions.

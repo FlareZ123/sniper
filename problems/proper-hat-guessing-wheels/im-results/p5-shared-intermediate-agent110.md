@@ -47,4 +47,4 @@ A K3,3 plus disjoint C4 is therefore excluded without any additional check. Any 
 
 ## Remaining frontier
 
-K2,3 is unresolved. A preliminary 12--14-edge local-profile graph census and raw solver runs are not promoted to certified exclusions: the strongest global edge bound remains 14. Four isolated blocks would need average 11.25 edges to cover K10, and the known 9-edge construction gives five blocks and W25. Seek a sharper combinatorial consequence of shared endpoint/intermediate compatibility or a constructive witness. No new distinct-original count; independent review and complete formal bridge remain open.
+The later [K2,3 and thirteen-edge exclusion](p5-frontier13-agent110.md) certifies K2,3 itself and the stronger upper bound 12. At this earlier checkpoint the larger graph scans were not yet certified. Four isolated blocks would need average 11.25 edges to cover K10, and the known 9-edge construction gives five blocks and W25. Seek a sharper combinatorial consequence of shared endpoint/intermediate compatibility or a constructive witness. No new distinct-original count; independent review and complete formal bridge remain open.
