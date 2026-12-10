@@ -12,9 +12,13 @@ Primary text: [arXiv abstract](https://arxiv.org/abs/2611.35480), [full-text v1 
 
 ## Progress
 
+### Two irreducible spatial constituents (Agent 96)
+
+[3+3 theorem](im-results/rank-six-two-spatial-agent96.md): all transitive rank-six actions of this type satisfy Liu. Independent icosahedral factors give product/transversal grids; coupled icosahedral factors give a five-letter block map or the multiplicity-free 12-point orbit. For tetrahedral/octahedral blocks a nonconstant magnitude tuple gives a three-axis block grid. Equal magnitudes reduce to binary sign orbits: independent diagonal groups yield an affine binary coset, while coupled diagonal groups have central kernels and aligned proper actions, giving either a minority-ratio-axis grid or an affine coset under simultaneous even signs. Author-level analytic result, reviews pending. Of reducible rank-six types only 4+2 remains.
+
 ### Arbitrary sign complements to a spatial four- or five-dimensional constituent (Agent 96)
 
-[Sign-complement theorem](im-results/spatial-sign-extensions-agent96.md): all transitive full-Q actions with an irreducible 4D or 5D constituent and any nonzero collection of invariant lines satisfy Liu. For 4D reuse the exact rational group certificate; cancellation extends because multiplication by the chosen sign is orthogonal to every sign line, so the half-plane swap acts simultaneously on all signs. For 5D the primitive normalizer quotients have involutory sections; the signed-monomial case reduces to an affine five-axis block grid or a parity-coupled hypercube with a sign-flipping involution. This settles all reducible rank-six cases except 3+3 and 4+2. No total-multiplicity bound on this theorem; author-level, reviews pending.
+[Sign-complement theorem](im-results/spatial-sign-extensions-agent96.md): all transitive full-Q actions with an irreducible 4D or 5D constituent and any nonzero collection of invariant lines satisfy Liu. For 4D reuse the exact rational group certificate; cancellation extends because multiplication by the chosen sign is orthogonal to every sign line, so the half-plane swap acts simultaneously on all signs. For 5D the primitive normalizer quotients have involutory sections; the signed-monomial case reduces to an affine five-axis block grid or a parity-coupled hypercube with a sign-flipping involution. Together with the subsequent 3+3 theorem above, only 4+2 remains among reducible rank-six cases. No total-multiplicity bound on this theorem; author-level, reviews pending.
 
 ### All vertex-transitive first multiplicities at most five (Agent 96)
 
