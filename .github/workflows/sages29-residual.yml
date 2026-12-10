@@ -1,0 +1,82 @@
+name: Five-sage residual root replay
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact source revision
+        required: true
+        default: "8e83946bfb8bb38ea9ec86f24f669865a75d3f5c"
+        type: string
+      layer:
+        description: Constant-class count (0 or 1)
+        required: true
+        default: "1"
+        type: choice
+        options:
+          - "0"
+          - "1"
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        word: ${{ fromJSON(inputs.layer == '1' && '[4,15,34,36,44,46]' || '[0,1,4,5,10,11,14,16,32]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Build exact joint solver
+        working-directory: problems/anonymous-slip-five-sages/sims
+        run: |
+          set -euxo pipefail
+          for variant in fast dsu joint pairarc sym word; do
+            case "$variant" in
+              fast) parent=coupled_matching_agent29.cpp ;;
+              dsu) parent=coupled_matching_agent29_fast.cpp ;;
+              joint) parent=coupled_matching_agent29_dsu.cpp ;;
+              pairarc) parent=coupled_matching_agent29_joint.cpp ;;
+              sym) parent=coupled_matching_agent29_pairarc.cpp ;;
+              word) parent=coupled_matching_agent29_sym.cpp ;;
+            esac
+            patch --batch -o "coupled_matching_agent29_${variant}.cpp" "$parent" < "coupled_matching_agent29_${variant}.patch"
+          done
+          g++ -O3 -march=native -std=c++17 coupled_matching_agent29_word.cpp -o "${RUNNER_TEMP}/sages-word"
+      - name: Replay one exact root
+        env:
+          LAYER: ${{ inputs.layer }}
+          ROOT_WORD: ${{ matrix.word }}
+        run: |
+          set -euxo pipefail
+          mkdir -p result
+          git rev-parse HEAD > result/revision.txt
+          echo "layer=${LAYER} root_word=${ROOT_WORD}" > result/parameters.txt
+          set +e
+          timeout 18m "${RUNNER_TEMP}/sages-word" "$LAYER" 0 1 0 1 "$ROOT_WORD" 0 > result/search.log 2>&1
+          rc=$?
+          set -e
+          cat result/search.log
+          if [ "$rc" = 124 ]; then
+            echo "UNKNOWN timeout" | tee result/status.txt
+          elif [ "$rc" != 0 ]; then
+            echo "ERROR $rc" | tee result/status.txt
+            exit "$rc"
+          elif grep -q '^UNSAT RANGE 0 1 .*joint_unknown 0 ' result/search.log; then
+            echo "UNSAT" | tee result/status.txt
+          elif grep -q '^SAT' result/search.log; then
+            echo "SAT candidate; independently validate assignment" | tee result/status.txt
+          else
+            echo "UNKNOWN incomplete or unexpected output" | tee result/status.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sages-layer-${{ inputs.layer }}-word-${{ matrix.word }}
+          path: result/
+          retention-days: 7
+          if-no-files-found: warn
