@@ -1,0 +1,53 @@
+name: Agent33 remaining 20-edge kernel cells
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    name: n=${{ matrix.n }} k=${{ matrix.k }} V=${{ matrix.v }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {n: 14, k: 7, v: 7}
+          - {n: 14, k: 7, v: 8}
+          - {n: 14, k: 7, v: 9}
+          - {n: 14, k: 7, v: 10}
+          - {n: 14, k: 7, v: 11}
+          - {n: 14, k: 7, v: 12}
+          - {n: 15, k: 6, v: 8}
+          - {n: 15, k: 6, v: 9}
+          - {n: 15, k: 6, v: 10}
+          - {n: 16, k: 5, v: 7}
+          - {n: 16, k: 5, v: 8}
+          - {n: 17, k: 4, v: 6}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 52d5a12eb7564ed7b4bf2e79453e5d8fc2611e68
+          persist-credentials: false
+      - name: Compile pinned checker
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/minimum-nonstable-graph/sims/agent50_polystate_longpath.cpp)" = e3aa77098853d175a4b45b0c4023c210e7d830a1
+          g++ -std=c++17 -O3 -ffp-contract=off -march=native problems/minimum-nonstable-graph/sims/agent50_polystate_longpath.cpp -o /tmp/census
+      - name: Certify single kernel size
+        env:
+          N: ${{ matrix.n }}
+          K: ${{ matrix.k }}
+          V: ${{ matrix.v }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          /tmp/census "$N" "$K" "$V" "$V" 2>&1 | tee "evidence/n${N}-v${V}.txt"
+          grep -E "^RESULT n=$N k=$K Vmin=$V Vmax=$V kernels=[0-9]+ tested=[0-9]+ distinct=[0-9]+ fallback=[0-9]+ zeros=0 negative=0 seconds=" "evidence/n${N}-v${V}.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edge20-n${{ matrix.n }}-v${{ matrix.v }}
+          path: evidence/*.txt
+          retention-days: 90
