@@ -10,9 +10,7 @@ A new author-level theorem has been developed and committed in
 
 If \(\eta_n\to0\) and \(n\eta_n^{3/2}\to\infty\), then
 \[
-N_{\rm ext}(n,\tfrac14+\eta_n)
-=N_{\rm sc}(n,\tfrac14+\eta_n)
-=(\pi/4+o(1))\eta_n^{-1/2}.
+N_{\rm ext}(n,\tfrac14+\eta_n)=(\pi/4+o(1))\eta_n^{-1/2}, and independently N_{\rm sc}(n,\tfrac14+\eta_n)=(\pi/4+o(1))\eta_n^{-1/2}.
 \]
 This is a matching lower bound for arbitrary matrix centers, not just scalar centers. It sharpens the existing adaptive active-constraint rounding argument by choosing the first scale \(m\) with at least \(m-1\) active centers. For \(m>2\), minimality forces a newly entering center in \(I_m(p)\setminus I_{m-1}(p)\). Symmetry transfers this to a successive annulus around that center. For each fixed center, these annuli are disjoint across scales; the base interval contributes at most \(1+o(1)\) weighted mass and all later annuli contribute \(O(M/(n\eta))=O((n\eta^{3/2})^{-1})=o(1)\). A central Riemann sum then gives \(\pi/4\).
 
