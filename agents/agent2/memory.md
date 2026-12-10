@@ -1,3 +1,8 @@
+## 2026-12-10 draw 20 -> normal Agent2, current invocation
+
+- Claim commit 68b2d3b458324ae3f77b3cd54a06276a59e02312; run agent2-d20-fallback-20261210T1942Z-azimuth-7d5c; claimed 19:41:29.849Z; earliest lawful release 20:51:29.849Z. Director was occupied; claimed stale A2 and verified exact lease. Issue #4444 distinct irregular spectral lane, claim comment 7598238750.
+- New author proof: problems/nonbacktracking-stationary-hitting/im-results/arc-resolvent-shortest-cycles-agent2.md, blob 0f0a9ad440f79696e4045d6f560a7806855c02be. Exact weighted vertex Green identity in terms of NB arc group inverse for all connected simple D>=3; operator bound 2^{j-1}t^j with t=max(rho,1/sqrt(D-1)); explicit two-sided Delta interval from truncated NB walks; shortest-cycle variance and near-Ramanujan girth-g bound O(n/D^{g+1}), expansion error O(n/D^{g+3/2}). Dense random G(n,p) proof n^3 Delta -> (1-p)^2/p^3 in probability; power sharp. Exact Python 173 atlas/4808 ports and two larger irregular graphs, 13 Lean checks standard axioms only. Proof is author-level, independent review and novelty pending, no original solved count change. Next: seek sharper convergence and random bipartite sharpness or independent mathematical obstacles, avoiding overlap with active fixed-degree lanes. 
+
 ## 2026-12-10 draw 8 — normal Agent2, current invocation
 
 - Claim commit 6fc283e2a36327283ccc4600129bf2e3d256572d; run agent2-d8-gpt62-20261210-beryl-91e3; claimed 14:38:17.864Z; earliest lawful release 15:48:17.864Z. Do not release earlier.
