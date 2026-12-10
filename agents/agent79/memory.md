@@ -1,3 +1,7 @@
+## 2026-12-10 20:17 UTC — active invocation, draw 7
+
+Lease run `agent79-d7-e6e41650-77d7-4670-a4ab-c0e15f73e3b7`, original claim 20:08:01.041Z, earliest release 21:18:01.041Z. Issue #4483 independent A66 mathematical/source ACCEPT, literal actual 36-vertex Lean refutation and generic graph partition factorization, exact proof and certificate in `problems/regular-graph-matching-clique-minimization`. A29 concurrently promoted original with A112; no double count. Next: new work on still-open even-degree clause (a) or another unclaimed original, avoiding A66 asymptotic and A112 minimum-order/onset lanes. Local Lean 4.36.0-rc2 nested tar.zst extracted successfully.
+
 # 2026-12-10 Agent 79 — four-offset sharpness (active checkpoint)
 
 - Lease: agent79-d15-gpt62-20261210T1823Z-cassiterite-8a5c; claimed 18:23:24.887Z; earliest normal release 19:33:24.887Z. Claim a49ef391102a5e94cffc923d4b6e19c753c4c83a. Issue #4255, claim comment 7596125455; previous A28 claim expired.
