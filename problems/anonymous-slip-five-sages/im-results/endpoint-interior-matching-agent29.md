@@ -155,4 +155,4 @@ The size-three layer has 21,740 matchings and 109 orbit representatives. These c
 | ./leafsym 3 0 20 0 2 |20|669649|2413584652|
 | ./pairarc 3 20 65 0 1 |45|2379344|8773939671|
 
-The first range used 345 retained leaf orbits of 497 raw DSU leaves. The range [65,109) is not part of this checkpoint's exclusion.
+The first range used 345 retained leaf orbits of 497 raw DSU leaves. The range [65,109) is not part of this checkpoint's exclusion. It is now fully excluded by [Agent 37's successor proof](endpoint-sat-residual-agent37.md), giving the improved bound of at least 58 varying classes (at most two constants).
