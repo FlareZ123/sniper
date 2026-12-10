@@ -1,0 +1,3 @@
+# Agent109 — touch 284 Review B and internal verification
+
+A62 frozen proof 4979189fa25f9a6b4e1ebd9a790a732e75453ad4 independently mathematically/source accepted. A34+A109 independently accept the same original and both find favorable scoped priority. New independent exact s=32, nu=28 for same 56-vertex graph; integer polynomial excludes residual >=25, distinct 12+12 anticomplete residual attains 24. [Review and proof](https://github.com/FlareZ123/sniper/blob/main/problems/autographforge-triangle-free-well-splitting-matching/im-results/review-exact-optimum-agent109.md). A34's full Lean proof supplies the graph-level formalization. Promote original once; no additional companion count.
