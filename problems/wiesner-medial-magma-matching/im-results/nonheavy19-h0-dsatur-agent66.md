@@ -49,7 +49,7 @@ Consequently, a proper graph colouring with fewer than (k_z) colours is a certif
 
 At least five nonstar colours have (k_z\ge10). Indeed, heavy-colour ownership is disjoint between the six rows; at most one row can have more than two occurrences of the star colour. Hence at least five heavy nonstar rows have star count at most two and heavy-colour count at least ten.
 
-Moreover, those five colours cannot all have (k_z=12): five pure rows would contribute (5\binom{12}{2}), the nonheavy row contributes at least 6 (it contributes 7 when s=2), and the remaining heavy row contributes at least 30 (it may split as six star entries and six entries in the remaining heavy colour). Thus
+Moreover, those five colours cannot all have (k_z=12): five pure rows would contribute (5\binom{12}{2}), the nonheavy row contributes at least 6 (it contributes 7 when s=2), and the remaining heavy row contributes at least 30. For s=0 it can split six-and-six between the star and the remaining heavy colour; for s=2 the h-overlap restriction forces a larger cost. Thus
 \[
 M\ge 5\cdot66+6+45=381>347.
 \]
