@@ -10,10 +10,11 @@ Use the order-19 split (S=A\sqcup B), with \(|A|=12\), \(|B|=7\), and the counte
 \]
 Commutativity supplies the common cell, so a pair with matching number at most eight must have overlap in \([1,9]\).
 
-Fix the nonheavy mixed row
+Fix the nonheavy mixed-row type
 \[
-h=(0,2,2,2,2,2,2).
+h=(s,2,2,2,2,2,2),\qquad s\in\{0,2\},
 \]
+with coordinate 0 distinguished as the star colour. The 1,063-profile stream covers both star placements.
 Each full (B)-row has histogram (B_b=g_b+7e_0), since (B*B=\{0\}). The six other mixed rows have mass 12, pairwise mixed overlap at most 2, and each has a coordinate greater than 2. The existing split bound gives
 \[
 M=\sum_{b,z}\binom{g_b(z)}2\le 347.
