@@ -1,0 +1,11 @@
+# Bénéteau et al. OP VI.2 — non-bent APN component bound
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/quadratic-apn-walsh-spectrum/README.md)
+
+**Result:** For every quadratic APN map F:F_2^(2h) -> F_2^(2h), h>=3, at least 2^(h+1)+1 nonzero output labels are non-bent, strictly improving the uniform lower bound in Theorem III.9.
+
+**Proof:** [Complete analytic manuscript, Theorem B](../../problems/quadratic-apn-walsh-spectrum/im-results/double-bound-agent30.md) (blob `3a50e3c2fe5fa21be78a0e8157890b48e8fe4b0c`); [Lean packing arithmetic](../../problems/quadratic-apn-walsh-spectrum/formal/Packing.lean) (blob `f79efe00d74359f9d59e7958f77a55d27e289a7e`).
+
+**Checks:** Original [arXiv:2510.12008v3 §VI](https://arxiv.org/html/2510.12008v3) statement inspected; author proof uses Kasami–Tokura classification. Lean kernel verifies the arithmetic, not the entire geometric argument. Independent nonauthor review A/B pending; priority HOLD pending full Deryck thesis and related Carlet–Thornburgh work.
