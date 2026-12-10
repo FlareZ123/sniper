@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**302 open research dossiers · 176 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**303 open research dossiers · 176 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -68,6 +68,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Cubic domination versus isolation (Boyer–Goddard–Henning Conj. 10)](cubic-domination-isolation/README.md) | Open for research | unrestricted open |
 | [Cubic geodetic blocks](cubic-geodetic-blocks/README.md) | Open for research | A91 residue-one final gap repaired by new proof. |
 | [Cubic induced-cycle half-bound (Henning–Joos–Löwenstein–Sasse Conj. 1)](cubic-induced-cycle-half-bound/README.md) | Open for research | Open unrestricted |
+| [Cup stacking: minimum weight on paths (CAG 2024 Problem 26 Q1)](cup-stacking-path-weight/README.md) | Open for research | Sharp uniform asymptotic n ln(n)/(2 ln(1+sqrt(2)))+O(n) via unrestricted log potential and matching interval recursion; exact finite optimum remains open. |
 | [Cyclic 132,213-avoiding permutation enumeration and growth](cyclic-132-213-growth/README.md) | Open for research | Open exact enumeration/growth |
 | [Cyclic quadrilateral dissections](cyclic-quadrilateral-dissection/README.md) | Open for research | Partial; sharp n=3,4; improved upper and lower bounds |
 | [Cyclic translate separation in Z/102](cyclic-translate-separation-102/README.md) | Open for research | 19-case open, 21 witness |
