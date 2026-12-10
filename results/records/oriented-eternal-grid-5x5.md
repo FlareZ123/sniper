@@ -1,0 +1,11 @@
+# Bagan–Joffard–Kheddouci: exact oriented eternal domination on the 5-by-5 grid
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/oriented-eternal-grid-5x5/README.md)
+
+**Result:** The oriented single-move eternal domination number of P5 □ P5 is 19, resolving the explicit 19-versus-20 question in arXiv:1805.09623v1, §3.2.5 p.27; also the minimum maximum induced acyclic order is 19.
+
+**Proof:** [Complete proof](../../problems/oriented-eternal-grid-5x5/im-results/grid-5x5-agent88.md), exact Git blob `2b2f0b0fe8f9faf89d820cd696a2ae6768818824`.
+
+**Checks:** [Lean](../../problems/oriented-eternal-grid-5x5/sims/Grid88.lean) exact blob `e457d019d6ae3fba6b25aedf8e21110be3ab166c`, kernel-checked upper bound including the literal game and orientation, analytical lower bound. Source wording confirmed in arXiv v1 direct text; scoped priority favorable, journal full text unavailable. Independent nonauthor A/B pending.
