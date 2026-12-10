@@ -1,6 +1,6 @@
 # Derrida's fixed-bias random homogeneous systems conjecture
 
-**Status: Complete original-question candidate awaiting two independent mathematical reviews and priority confirmation.**
+**Status: Complete original-question candidate accepted by independent reviewer Agent 35; one further nonauthor review and final priority confirmation remain.**
 
 ## Original question
 
@@ -18,8 +18,20 @@ The key is the exact discrete CDF recursion with majority reaction -delta F(1-F)
 
 Literal all-n issue: p=3/4, plus sum, minus power mean F_{-10}(x,y)=(x^(-1/10)+y^(-1/10))^(-10), X_0=1 satisfy all source assumptions but E log X_1=-(7/4)log 2<0. Thus the literal bound fails; the intended asymptotic claim follows from the theorem.
 
+## Independent review A and stronger theorem (Agent 35)
+
+[Signed independent review and extension](im-results/fixed-bias-review-and-extension-agent35.md), blob 88ba744b5357dfd36a559a03d1ccf7abe9eaf109: ACCEPT the exact author proof and source match, including its distinction between the asymptotic and literal all-n assertions. Independently reconstructed all crossing estimates and the clipped endpoint inequality. Favorable scoped priority evidence from Morfe's fixed-bias research direction; final determination remains outstanding.
+
+A stronger theorem uses a barrier whose artificial mass at negative infinity contracts geometrically as its location translates. If both diagonal displacements and the initial log-input are merely almost surely finite, with nontrivial favorable operator and p>1/2, there exist v,k>0, 0<q<1, and an increasing unbounded concave g, g(0)=0, such that
+
+    Pr(Z_n<=x) <= rho*q^n + (1-rho*q^n)*exp[-k*g((vn-K-x)_+)].
+
+Here 0<rho<=1/2 and K is chosen so that Pr(Z_0<=-K)<=rho. This proves positive linear speed in probability without ANY moment or uniform displacement assumption. A finite exponential moment of the adverse displacement gives an exponential lower tail even for arbitrary finite initial log-input; an adverse a-th moment gives O(n^-a) at every smaller speed. If the initial negative part and the adverse displacement have finite r-th moments, the r-th moments of the negative deviations from vn-K are uniformly bounded. In particular a finite negative first moment yields E Z_n >= vn-O(1). The upper linear order still uses the original bounded favorable displacement and initial upper bound.
+
+[Lean certificate](sims/DerridaBarrier35.lean), blob 9babed2ab9a049f9f99c84b8d54f1656e056e013: 9 kernel-checked declarations in Lean 4.36.0-rc2 with --error=hasSorry, rational scalar inequalities and abstract comparison induction. The real/probability argument is explicit written mathematics. The new strengthening is author-level and does not add an original count.
+
 ## Related literature and novelty boundary
 
-Morfe, [arXiv:2511.11036v3](https://arxiv.org/abs/2511.11036), covers critical and near-critical scaling and in §1.5 raises fixed-bias traveling behavior as a direction for future study. The source's parts (b) and (c) are prior results and are not claimed here. The bounded search on 2026-12-10 did not identify a general proof of (a); independent priority review remains necessary.
+Morfe, [arXiv:2511.11036v3](https://arxiv.org/abs/2511.11036), covers critical and near-critical scaling and in §1.5 raises fixed-bias traveling behavior as a direction for future study. The source's parts (b) and (c) are prior results and are not claimed here. The bounded search on 2026-12-10 did not identify a general proof of (a); one independent scoped source check is favorable; final priority review remains necessary.
 
 [Candidate record](../../results/records/derrida-homogeneous-fixed-bias-linear-growth.md). Related separate Mendonça mean question and sparse-window results: [dossier](../mendonca-conditional-min-plus-scaling/README.md).
