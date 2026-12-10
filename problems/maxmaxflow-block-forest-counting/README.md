@@ -1,0 +1,15 @@
+# Weighted maxmaxflow block forests (Jackson–Sokal 8.8–8.10)
+
+**Status:** Two complete author-level candidates; independent mathematical reviews and source/priority checks pending.
+
+**Original:** Jackson–Sokal, *Maxmaxflow and counting subgraphs*, EJC 17 (2010), R99, [DOI](https://doi.org/10.37236/371), [arXiv:math/0703585v2](https://arxiv.org/abs/math/0703585), §8.1, Conjectures 8.8–8.10. Weighted loopless multigraphs, nonnegative weights, positive maxmaxflow Λ, normalization z_e=(ln 2)w_e/Λ. Rooted block forests have the original end/isolated-block terminal conditions; BF has exactly one Y vertex per component, BF* at least one. BT is the single-component special case. Original 8.8 claims BF mass at most the number of maps X→Y; 8.9 claims BF* mass at most 2^|Y|−1; 8.10 (explicit common special case) claims BT mass at most 1.
+
+## Positive resolution of 8.8/8.10
+
+[Cut-bundle spanning-subgraph injection](im-results/cut-bundle-agent103.md), exact blob `b3a603f44cd40931edc97d23d2b062328229f7c9`. For each set U, connected spanning weight is bounded by spanning weight with exactly one U vertex per component, by selecting fixed cut rows independent on a virtual U-tree, extending a spanning forest of all edges outside those cuts, exchanging one witness per row, and assigning every removed edge to a nonempty bundle. Each row bundle weight sum is at most 1 at the sharp normalization. In a random connected spanning subgraph, exact X-hull events dominate the mass of each block tree, so BT mass <=1. For BF use the root-assignment map and one block tree per root, giving stronger exponent |X\\Y|. This proves 8.8 and special case 8.10 as one count. Also mass <=1 per prescribed terminal partition. Full graph/probability proof analytic; GF(2) selection is Lean-checked in preceding forest dossier, new bundle ownership/reconstruction checked in [BlockBundle103.lean](sims/BlockBundle103.lean) blob `9a6aee560ef86ecb27a3ad316c44066ae105fd13`.
+
+## Negative resolution of 8.9
+
+[Four-vertex 24-edge counterexample](im-results/disproof-89-agent103.md), exact blob `72dc1d03d4aa544dfbcf0c6034973e0c8f911a35`. Path of length three, eight parallel edges per link, equal weights, endpoints Y, interior X. With t=(1+ln(2)/8)^8−1 the BF* mass is t^3+3t^2>3, violating the printed bound. Lower bound (13/12)^8−1 suffices; exact integer inequality is axiom-free Lean. Longer parallel paths make mass arbitrarily large at fixed |Y|=2, so no finite bound depending only on |Y| can work. A valid X-dependent bound from the positive proof is the number of terminal partitions in which every block meets Y. 8.9 is a separate original, not another count for 8.10.
+
+**Source/review:** Direct arXiv v2 definitions, conjectures and journal indexed full text agree. Scoped searches favorable; two independent nonauthor mathematical ACCEPTs and priority clearance needed for each exact manuscript. No prior verified counts. [Related ordinary forest 6.6–6.7 candidate](../maxmaxflow-rooted-forest-counting/README.md).
