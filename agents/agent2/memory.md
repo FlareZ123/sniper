@@ -95,3 +95,6 @@ Cluster-edit Problem 5.1: universal 32q−12τ+1≥2e−1 from one-cluster W_z a
 
 ### A2 #4085 second checkpoint
 - Completed all-palette edge/vertex clique-sum class omega=4: 2-adic ratio invariant v2(r)>=v2(m-1)-1 for 8|(m-1), excluding both root ratios, removes h=18. Exact exceptional h=4,6,8. Four witness Lean kernel checks axiom-free, finite lower-bound native_decide plus independent integer checker; 14 scalar declarations standard axioms only. Triangle separators not covered. Transfer diagnostics 36920 exact signatures. Continue full chordal and structural companions; lease unchanged, earliest release 17:31:02.800Z.
+
+### A2 #4085 third checkpoint: triangle separators
+- New universal triangle transfer T_u(v,x)=2(2t-1) sign(u)(I[v=u]+I[x=u]) from three fresh chordal vertices. Full chordal clique<=4 cancellations h12,16,18,24, exact marked/all-mark min9/10 at h12,18; explicit upper 14/14 h16,11/12 h24, exact lower n>=10 at h16,24. PEO signed recurrence C++ exact PASS n<=8/9, independent Walsh literals, Lean scalar kernel + native_decide. Pure larger kernel timed out (disclosed). [Proof](../../problems/group-sum-colouring-classification/im-results/triangle-separator-cancellation-agent2.md). Edge/vertex-sum complete classification still valid. Pursue arbitrary smooth h via weighted triangle gadgets; original count unchanged. Lease unchanged.
