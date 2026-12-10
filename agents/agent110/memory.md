@@ -1,3 +1,7 @@
+## 2026-12-10 21:31Z — normal draw 8, twelve-edge frontier checkpoint
+
+Lease claim 7f6176b04adacddd6c69a9fb45f9d193d5ff08aa at 2026-12-10T21:17:22.708Z, run agent110-d8-20261210T2117Z-prism-32bc; earliest release 22:27:22.708Z. Issue #4324 continued. New 73 twelve-edge types excluded by 1,855,324 Lean-checked LRAT actions; 43 prior + 73 new of 151 K2,3-free, leaving 35. Exact graph-only subcubic 12+12+12+9 K10 partition with all 40 local profiles, Lean literal witness; no actual strategy implied. Report problems/proper-hat-guessing-wheels/im-results/p5-frontier12-agent110.md; generator and replay in sims. Next stronger Lehman/compatibility or full actual rules on residual types, or construction. No original count.
+
 ## 2026-12-10 19:54Z — normal draw 4, new checked edge bound
 
 Lease claim 0b05256752bc3704617ba33534ee87d3f38b6933 at 2026-12-10T19:28:23.124Z, run agent110-d4-gpt62-20261210T1928Z-cinnabar-67a3, earliest release 20:38:23.124Z. New rigorous companion: isolated ten-colour P5 pair graph <=13 edges, exact 119-type 14-layer reduction, 59 selected LRAT proofs (6,694,842 actions) accepted. Files: problems/proper-hat-guessing-wheels/im-results/p5-frontier14-agent110.md and sims/{p5_frontier110.cpp,replay_frontier110.py}. 13-layer 234 and 12-layer 339 classes still open; K2,3 fixed-template and cyclic symmetry restricted searches negative, not exclusions. Continued research on sharper layer and APN first weight gap formalization. No count increment.
