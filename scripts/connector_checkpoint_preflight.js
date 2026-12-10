@@ -51,7 +51,8 @@ function inspectPortfolioSyntax(content) {
 }
 
 async function preparedPortfolioSyntax({prepared,parent},reader,client=tools) {
-  // The supplied canonical snapshot reader verifies full Git blob identity.
+  // The reader must pin the revision and complete blob; the canonical reader
+  // also verifies full Git blob identity. Bounded fallback integrity is explicit.
   const path="problems/README.md",sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
   if(!sha(prepared)||!sha(parent)||typeof reader!=="function")throw Error("Use exact prepared/parent commits and the canonicalIndexSnapshot reader");
   async function load(revision){
@@ -60,10 +61,11 @@ async function preparedPortfolioSyntax({prepared,parent},reader,client=tools) {
     return snapshot;
   }
   const next=await load(prepared),bad=inspectPortfolioSyntax(next.content);
-  const report={status:"pass",preparedBlob:next.sha,parentBlob:null,newDefectCount:0,legacyDefectCount:0,defects:[]};
+  const report={status:"pass",preparedBlob:next.sha,parentBlob:null,newDefectCount:0,legacyDefectCount:0,defects:[],...(next.integrity?{preparedRead:next.integrity}:{})};
   if(!bad.length)return report;
   const before=await load(parent),counts=new Map();
   report.parentBlob=before.sha;
+  if(before.integrity)report.parentRead=before.integrity;
   for(const d of inspectPortfolioSyntax(before.content))counts.set(d.key,(counts.get(d.key)??0)+1);
   const introduced=[],legacy=[];
   for(const {key,...d} of bad){
@@ -88,10 +90,10 @@ async function livePortfolioSyntax({revision},reader,client=tools) {
     throw Error("Incomplete pinned live portfolio snapshot");
   const defects=inspectPortfolioSyntax(snapshot.content);
   return {status:defects.length?"defects":"pass",revision,blob:snapshot.sha,
-    defectCount:defects.length,defects:defects.slice(0,8).map(({key,...d})=>d)};
+    defectCount:defects.length,defects:defects.slice(0,8).map(({key,...d})=>d),...(snapshot.integrity?{read:snapshot.integrity}:{})};
 }
 
-async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,checkPortfolioSyntax=false,expandIndexPatches=false,resultRecordsLayout=true,checkResultRecords=true}={},client=tools,portfolioReader=null) {
+async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,expandIndexPatches=false,resultRecordsLayout=true,checkPortfolioSyntax=resultRecordsLayout,checkResultRecords=true}={},client=tools,portfolioReader=null) {
   const repository="FlareZ123/sniper", api="https://api.github.com/repos/"+repository;
   const sha=x=>typeof x==="string"&&x.length===40&&/^[0-9a-f]{40}$/.test(x);
   const object=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
@@ -187,8 +189,8 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   const get=async p=>JSON.parse((await client.mcp__GitHub__fetch({url:api+p})).result.content);
   const errors=[],warnings=[],changes=[],guardsChecked=[],guardsUnchecked=[];
   const fail=(kind,path,extra={})=>errors.push({kind,...(path?{path}:{}),...extra});
-  const commits=new Map(),trees=new Map(),layoutTrees=new Map();
-  let treeReads=0,layoutTreeReads=0,liveRevision=null,portfolioSyntaxReport=null,livePortfolioSyntaxReport=null,resultRecordReport=null;
+  const commits=new Map(),trees=new Map(),layoutTrees=new Map(),portfolioTrees=new Map(),portfolioBodies=new Map();
+  let treeReads=0,layoutTreeReads=0,portfolioTreeReads=0,portfolioContentReads=0,liveRevision=null,portfolioSyntaxReport=null,livePortfolioSyntaxReport=null,resultRecordReport=null;
   async function commit(s){
     if(!commits.has(s)){
       require(sha(s),"Invalid commit reference");
@@ -267,7 +269,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   }
   // Early rejection deliberately avoids fetching live trees or leasing data
   // when the immutable prepared object cannot pass basic input/path checks.
-  const note="Read-only comparison-metadata preflight, not publication or proof review. Does not check exact Git file modes, non-replayed related-file guards outside checked dependencies, index bodies or replay contexts (except the explicitly requested prepared/live portfolio syntax checks, including literal portfolio reconstruction in patch mode), nonportfolio patch base/mode or reconstructed blob checks, scoreboard deltas, result records outside the bounded syntax report, mathematical dependency completeness, or prior publication reachability. Reconcile ambiguous prior writes before dispatch. The trusted publisher rechecks its full guards and literal replay on fresh main.";
+  const note="Read-only comparison-metadata preflight, not publication or proof review. Does not check exact Git file modes, non-replayed related-file guards outside checked dependencies, index bodies or replay contexts (except the separately reported prepared/live portfolio syntax checks, including literal portfolio reconstruction in patch mode), nonportfolio patch base/mode or reconstructed blob checks, scoreboard deltas, result records outside the bounded syntax report, mathematical dependency completeness, or prior publication reachability. Reconcile ambiguous prior writes before dispatch. The trusted publisher rechecks its full guards and literal replay on fresh main.";
   function report(original=null){
     if(validLease(original)){
       const age=(Date.now()-Date.parse(original.claimed_at))/1000;
@@ -275,7 +277,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
       else if(age>=4200)warnings.push("Lease is at least 70 minutes old; follow orderly release rather than starting new work.");
     }
     const metadataChecksPassed=errors.length===0&&validLease(original);
-    return {repository,prepared,parent,liveRevision,checkedAt:new Date().toISOString(),metadataChecksPassed,errors,warnings,changes,treeReads,layoutTreeReads,resultRecordsLayout,guardsChecked,guardsUnchecked,
+    return {repository,prepared,parent,liveRevision,checkedAt:new Date().toISOString(),metadataChecksPassed,errors,warnings,changes,treeReads,layoutTreeReads,portfolioTreeReads,portfolioContentReads,resultRecordsLayout,guardsChecked,guardsUnchecked,
       ...(patchTransport===null?{}:{patchTransport}),
       ...(resultRecordReport===null?{}:{resultRecords:resultRecordReport}),
       ...(portfolioSyntaxReport===null?{}:{portfolioSyntax:portfolioSyntaxReport}),
@@ -313,6 +315,49 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     }
     return layoutTrees.get(s);
   }
+  // A compact portfolio now fits in bounded Contents transport. Avoid
+  // requiring a second pasted helper just to catch obvious table syntax.
+  // Never rely on a partial directory listing or read an oversize body.
+  async function portfolioTree(s){
+    if(layoutTrees.has(s))return layoutTrees.get(s);
+    if(trees.has(s))return trees.get(s);
+    if(!portfolioTrees.has(s)){
+      require(portfolioTreeReads<6,"Portfolio syntax tree-read budget exceeded");
+      portfolioTreeReads++;
+      portfolioTrees.set(s,await readDirectTree(s));
+    }
+    return portfolioTrees.get(s);
+  }
+  async function boundedPortfolioReader({path,revision}){
+    require(path==="problems/README.md"&&sha(revision),"Expected exact portfolio path and revision");
+    const dir=(await portfolioTree((await commit(revision)).tree.sha)).get("problems");
+    require(dir?.type==="tree","Missing pinned problems directory");
+    const entry=(await portfolioTree(dir.sha)).get("README.md"),limit=512*1024;
+    require(entry?.type==="blob"&&["100644","100755"].includes(entry.mode)&&Number.isSafeInteger(entry.size)&&entry.size>0,"Portfolio is not an ordinary nonempty tracked blob");
+    require(entry.size<=limit,"Portfolio exceeds bounded 512 KiB transport; paste canonicalIndexSnapshot for hash-verified large reads");
+    if(!portfolioBodies.has(entry.sha)){
+      require(portfolioContentReads<3,"Portfolio content-read budget exceeded");
+      portfolioContentReads++;
+      const {result:f}=await client.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:revision});
+      require(f?.sha===entry.sha&&f.encoding==="utf-8"&&typeof f.content==="string"&&!f.git_lfs_pointer&&!f.content.includes("\0")&&!f.content.startsWith("version https://git-lfs.github.com/spec/v1"),"Pinned portfolio path/blob or UTF-8 transport mismatch");
+      require(f.content.length<=limit,"Portfolio text exceeds bounded transport");
+      let bytes=0;
+      for(const ch of f.content){
+        const cp=ch.codePointAt(0);
+        require(cp<0xd800||cp>0xdfff,"Invalid UTF-8 portfolio transport");
+        bytes+=cp<0x80?1:cp<0x800?2:cp<0x10000?3:4;
+        require(bytes<=limit,"Portfolio text exceeds bounded transport");
+      }
+      require(bytes===entry.size,"Portfolio UTF-8 byte length differs from pinned tree");
+      const hashVerified=typeof gitTextBlobIdentity==="function";
+      if(hashVerified)require(gitTextBlobIdentity(f.content,{maxBytes:limit}).sha===entry.sha,"Portfolio Git blob mismatch");
+      portfolioBodies.set(entry.sha,{content:f.content,integrity:{method:"bounded-pinned-contents",bytes,hashVerified}});
+    }
+    const body=portfolioBodies.get(entry.sha);
+    require(body.integrity.bytes===entry.size,"Inconsistent size for pinned portfolio blob");
+    return {path,revision,sha:entry.sha,...body};
+  }
+  const syntaxReader=()=>portfolioReader??(typeof canonicalIndexSnapshot==="function"?canonicalIndexSnapshot:boundedPortfolioReader);
   async function hasResultRecords(revision){
     const root=await layoutTree((await commit(revision)).tree.sha);
     const results=root.get("results");
@@ -404,7 +449,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
      }
     else{
       try{
-        const reader=portfolioReader??(typeof canonicalIndexSnapshot==="function"?canonicalIndexSnapshot:null);
+        const reader=syntaxReader();
         if(portfolioPatch){
           // A transport leaves its target unchanged. Validate the actual
           // literal reconstructed portfolio against the pinned parent.
@@ -416,7 +461,7 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
             const revised=applyPortfolioPatch(before.content,portfolioPatch);
             const id=gitTextBlobIdentity(revised,{maxBytes:16*1024*1024});
             require(!portfolioPatch.expected_blob||id.sha===portfolioPatch.expected_blob,"Reconstructed portfolio blob mismatch");
-            portfolioSyntaxReport=await preparedPortfolioSyntax({prepared,parent},async ({revision})=>revision===parent?before:{path,revision:prepared,sha:id.sha,content:revised},client);
+            portfolioSyntaxReport=await preparedPortfolioSyntax({prepared,parent},async ({revision})=>revision===parent?before:{path,revision:prepared,sha:id.sha,content:revised,integrity:{method:"literal-reconstruction",bytes:id.size,hashVerified:true}},client);
             portfolioSyntaxReport.transportReconstruction=true;
           }catch(e){
             fail("invalid-portfolio-patch","problems/README.md",{reason:String(e).slice(0,240)});
@@ -431,6 +476,10 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
       }
     }
     if(errors.length){for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"immutable prepared portfolio rejected"});return report();}
+  }
+  if(!checkPortfolioSyntax&&changed.has("problems/README.md")){
+    portfolioSyntaxReport={status:"disabled"};livePortfolioSyntaxReport={status:"disabled"};
+    if(resultRecordsLayout)warnings.push("Portfolio syntax diagnostic disabled; the publisher still requires a valid destination.");
   }
   liveRevision=(await get("/git/ref/heads/main")).object?.sha;
   require(sha(liveRevision),"Invalid main ref");
@@ -449,11 +498,11 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
     for(const [path,g] of guards)guardsUnchecked.push({path,...g,reason:"result layout rejected"});
     return report(original);
   }
-  // Probe live syntax only for the opt-in portfolio-changing case, after a valid lease.
+  // Probe live syntax for portfolio-changing checkpoints after a valid lease.
   // Prepared-only syntax cannot detect an unrelated malformed row introduced on main.
   if(checkPortfolioSyntax&&changed.has("problems/README.md")){
     try{
-      const reader=portfolioReader??(typeof canonicalIndexSnapshot==="function"?canonicalIndexSnapshot:null);
+      const reader=syntaxReader();
       livePortfolioSyntaxReport=await livePortfolioSyntax({revision:liveRevision},reader,client);
       if(livePortfolioSyntaxReport.status==="defects")
         warnings.push("Pinned live portfolio has syntax defects; unrelated record replay can fail. Repair exact rows on fresh main or reconcile an explicit prepared repair before dispatch. No publisher guard is relaxed.");
@@ -492,6 +541,7 @@ async function testCheckpointPreflight(){
   addTree(33,[f("proof.md",120)]);addTree(35,[f("proof.md",122)]);
   addCommit(1,10,[]);addCommit(2,11,[1]);addCommit(3,12,[1]);addCommit(4,13,[1]);addCommit(5,14,[1]);addCommit(6,11,[1],"Review proof without prefix");addCommit(7,15,[1]);addCommit(8,11,[1,3]);addCommit(9,11,[1]);
   let transportFiles=null,manifestText=null;
+  const fallbackTexts=new Map();let fallbackReads=0,badPortfolioTransport=false;
   const card="# Sample\n\n**Status:** Candidate\n**Dossier:** [Problem dossier](../../problems/sample/README.md)\n**Result:** theorem\n**Proof:** proof\n**Checks:** pending\n";
   let beforeCard=card,afterCard=card,recordReads=0,badRecordTransport=false;
   const files=[{filename:"problems/sample/review.md",status:"added"},{filename:"problems/README.md",status:"modified"},{filename:"results/README.md",status:"modified"}];
@@ -505,7 +555,7 @@ async function testCheckpointPreflight(){
     reads++;
     const extra=head===id(5)?[{filename:".github/workflows/new.yml",status:"added"}]:head===id(9)?[{filename:"problems/sample/old.md",previous_filename:".github/workflows/old.yml",status:"renamed"}]:[];
     return {result:{base,head,base_commit:{sha:base},merge_base_commit:{sha:base},status:"ahead",ahead_by:1,behind_by:0,total_commits:1,too_large:comparisonTooLarge,files:[...(transportFiles??files),...extra]}};
-  },mcp__GitHub__fetch_file:async ({ref,path})=>{reads++;if(path==="agents/agent8/.checkpoint-patches.json")return {result:{content:manifestText,sha:gitTextBlobIdentity(manifestText,{maxBytes:1024*1024}).sha}};if(path==="results/records/sample.md"){recordReads++;const content=ref===id(1)?beforeCard:afterCard;return {result:{content,encoding:"utf-8",sha:badRecordTransport?id(999):gitTextBlobIdentity(content,{maxBytes:1024*1024}).sha}};}return {result:{sha:id(ref===id(7)?101:100),content:JSON.stringify(ref===id(7)?{...lease,run_id:"other-run"}:lease)}};}};
+  },mcp__GitHub__fetch_file:async ({ref,path})=>{reads++;if(path==="problems/README.md"&&fallbackTexts.has(ref)){fallbackReads++;const content=fallbackTexts.get(ref);return {result:{content:badPortfolioTransport&&ref===id(2)?content.slice(0,-1):content,encoding:"utf-8",sha:gitTextBlobIdentity(content).sha}};}if(path==="agents/agent8/.checkpoint-patches.json")return {result:{content:manifestText,sha:gitTextBlobIdentity(manifestText,{maxBytes:1024*1024}).sha}};if(path==="results/records/sample.md"){recordReads++;const content=ref===id(1)?beforeCard:afterCard;return {result:{content,encoding:"utf-8",sha:badRecordTransport?id(999):gitTextBlobIdentity(content,{maxBytes:1024*1024}).sha}};}return {result:{sha:id(ref===id(7)?101:100),content:JSON.stringify(ref===id(7)?{...lease,run_id:"other-run"}:lease)}};}};
   const args={resultRecordsLayout:false,prepared:id(2),agent:"agent8",runId:"test-run",readDependencies:{"problems/sample/proof.md":id(120)},replayIndexes:["problems/README.md","results/README.md"],recordReplayIndexes:["problems/README.md"]};
   const good=await checkpointPreflight(args,client);
   req(good.metadataChecksPassed&&good.changes.length===3&&good.guardsChecked.length===2&&good.guardsChecked.every(x=>x.matches)&&good.guardsUnchecked.length===0,"valid metadata and checked guards");
@@ -661,11 +711,18 @@ async function testCheckpointPreflight(){
   transportFiles=[files[0],files[1],files[2]];
   const legacyOnMain=await checkpointPreflight({...args,maxTreeReads:0},client);
   req(legacyOnMain.errors.some(e=>e.kind==="legacy-layout-on-record-main")&&!legacyOnMain.dispatchInputs,"explicit obsolete mode cannot emit a live dispatch after migration");
-  addTree(10,[d("problems",30),d("results",50)]);
+  // Current compact-layout fixtures: exact tracked size and blob metadata.
+  const setPortfolio=(revision,rootTree,problemTree,content,sizeOverride)=>{
+    const pin=gitTextBlobIdentity(content);fallbackTexts.set(id(revision),content);
+    addTree(problemTree,[d("sample",33),{path:"README.md",sha:pin.sha,type:"blob",mode:"100644",size:sizeOverride??pin.size}]);
+    addTree(rootTree,[d("problems",problemTree),d("results",50)]);
+  };
+  setPortfolio(1,10,36,compactValid);setPortfolio(2,11,37,compactValid.replace("Candidate","Verified"));setPortfolio(3,12,38,compactValid);
   transportFiles=[files[0],files[1],files[2],{filename:"results/records/sample.md",status:"added"}];
   const current=await checkpointPreflight(currentArgs,client);
   req(current.metadataChecksPassed&&current.resultRecordsLayout&&current.layoutTreeReads===2&&current.treeReads===0&&current.dispatchInputs,"default current layout accepts a modern parent and new result record");
   req(current.resultRecords.status==="pass"&&current.resultRecords.reads===1&&current.resultRecords.records[0].prepared.status==="Candidate","default checks added card at exact prepared revision");
+  req(current.portfolioSyntax.status==="pass"&&current.livePortfolioSyntax.status==="pass"&&current.portfolioSyntax.preparedRead?.hashVerified===true&&current.portfolioContentReads===2&&current.portfolioTreeReads<=6,"default bounded compact-portfolio prepared and live checks use pinned bytes, independent of guard budget");
   transportFiles=[files[0],files[1],files[2],{filename:"results/records/sample.md",status:"modified"}];
   beforeCard=card.replace("Candidate","Internally verified");afterCard=beforeCard;
   recordReads=0;
@@ -714,6 +771,30 @@ async function testCheckpointPreflight(){
   req(removedCard.metadataChecksPassed&&recordReads===1&&removedCard.resultRecords.records[0].prepared===null,"deletion validates only parent");
   beforeCard=card;afterCard=card;
 
+  // Default diagnostics catch the observed concurrent live-only corruption.
+  transportFiles=[files[0],files[1]];
+  const invalidCompact=compactValid.replace("d\\|M","d|M");
+  setPortfolio(3,12,38,invalidCompact);fallbackReads=0;
+  const defaultLiveBad=await checkpointPreflight(currentArgs,client);
+  req(defaultLiveBad.metadataChecksPassed&&defaultLiveBad.portfolioSyntax.status==="pass"&&defaultLiveBad.livePortfolioSyntax.status==="defects"&&defaultLiveBad.warnings.some(w=>w.includes("Pinned live portfolio"))&&fallbackReads===2,"default detects unrelated live-only malformed row without changing guard semantics");
+  setPortfolio(3,12,38,compactValid);setPortfolio(2,11,37,invalidCompact);fallbackReads=0;
+  const defaultPreparedBad=await checkpointPreflight(currentArgs,client);
+  req(!defaultPreparedBad.dispatchInputs&&defaultPreparedBad.portfolioSyntax.status==="new-defects"&&defaultPreparedBad.errors.some(e=>e.kind==="prepared-portfolio-syntax")&&fallbackReads===2,"default detects new prepared malformed row before dispatch");
+  setPortfolio(2,11,37,compactValid.replace("Candidate","Verified"));
+  badPortfolioTransport=true;
+  const truncatedPortfolio=await checkpointPreflight(currentArgs,client);
+  req(truncatedPortfolio.metadataChecksPassed&&truncatedPortfolio.portfolioSyntax.status==="unavailable"&&truncatedPortfolio.portfolioSyntax.reason.includes("byte length"),"truncated pinned Contents text is unavailable, not pass");
+  badPortfolioTransport=false;
+  setPortfolio(2,11,37,compactValid,512*1024+1);fallbackReads=0;
+  const largePortfolio=await checkpointPreflight(currentArgs,client);
+  req(largePortfolio.portfolioSyntax.status==="unavailable"&&largePortfolio.portfolioSyntax.reason.includes("512 KiB")&&fallbackReads===1,"oversized prepared body not downloaded; live check remains separate");
+  setPortfolio(2,11,37,compactValid);fallbackReads=0;
+  const cachedPortfolio=await checkpointPreflight(currentArgs,client);
+  req(cachedPortfolio.portfolioSyntax.status==="pass"&&cachedPortfolio.livePortfolioSyntax.status==="pass"&&fallbackReads===1,"same pinned blob read once");
+  fallbackReads=0;
+  const disabledPortfolio=await checkpointPreflight({...currentArgs,checkPortfolioSyntax:false},client);
+  req(disabledPortfolio.metadataChecksPassed&&disabledPortfolio.portfolioSyntax.status==="disabled"&&disabledPortfolio.livePortfolioSyntax.status==="disabled"&&fallbackReads===0,"explicit syntax opt-out preserves metadata-only behavior");
+
   transportFiles=[files[0],files[1],files[2]];
   const oldOption=await checkpointPreflight({...args,maxTreeReads:0},client);
   req(oldOption.errors.some(e=>e.kind==="legacy-layout-on-record-parent")&&!oldOption.dispatchInputs,"legacy mode cannot reinterpret a modern parent");
@@ -722,7 +803,7 @@ async function testCheckpointPreflight(){
   objects.get("/git/trees/"+id(50)).truncated=true;
   let incompleteLayout=false;try{await checkpointPreflight(currentArgs,client);}catch(e){incompleteLayout=/Incomplete direct Git tree/.test(String(e));}
   req(incompleteLayout,"truncated layout probe is inconclusive, never dispatch");
-  return "PASS: bounded parent/prepared result-record syntax and same-dossier transitions; current result-record default and exact migration guards; literal patch transport and prepared/live portfolio syntax; dispatch inputs, metadata, lease and dependency guards, bounded tree probes, merge and oversized/truncated responses.";
+  return "PASS: default bounded compact-portfolio transport, concurrent defects and explicit opt-out; bounded parent/prepared result-record syntax and same-dossier transitions; current result-record default and exact migration guards; literal patch transport and prepared/live portfolio syntax; dispatch inputs, metadata, lease and dependency guards, bounded tree probes, merge and oversized/truncated responses.";
 }
 
 if(typeof module!=="undefined"){
