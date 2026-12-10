@@ -1,0 +1,128 @@
+# Joint radius-frequency estimate for the circular angular symbol
+
+**Status:** proved analytic reduction for the active off-resonance lane; not a full Besov upper bound. The remaining step is a cancellation-preserving L^tau estimate for the sum of angular modes.
+
+## Exact coefficient and hypergeometric factor
+
+For a radius-R circle, write x=(r cos(theta),r sin(theta),y),
+\[
+ C=1+r^2+R^2+|y|^2,\quad
+ \Delta=(C^2-4R^2r^2)^{1/2},\quad
+ z=\frac{2Rr}{C+\Delta}\in[0,1).
+\]
+Set b_m=(N)_m/m! and
+\[
+ S_m(v)=\sum_{\ell\ge0}\frac{(N+m)_\ell}{(m+1)_\ell}\frac{(N)_\ell}{\ell!}v^\ell
+ ={}_2F_1(N+m,N;m+1;v).
+\]
+The m-th angular coefficient of the common-width kernel is, up to Fourier normalization,
+\[
+ K_m(r,y)=C^{-N}b_m z^m S_m(z^2). \tag{1}
+\]
+
+## Uniform joint estimate
+
+For each fixed N>1 there are m_0(N),c,C>0 such that for every real m>=m_0 and 0<=v<1, with delta=1-v,
+\[
+ c\,\delta^{-N}(1+(m\delta)^{-1})^{N-1}
+ \le S_m(v)\le
+ C\,\delta^{-N}(1+(m\delta)^{-1})^{N-1}. \tag{2}
+\]
+For fixed nonnegative i,j, the continuous-m extension also satisfies
+\[
+ |\partial_m^i\partial_v^jS_m(v)|
+ \le C_{N,i,j}m^{-i}\delta^{-j}S_m(v). \tag{3}
+\]
+
+**Proof.** Euler's transformation gives
+\[
+ S_m(v)=\delta^{1-2N}{}_2F_1(1-N,m+1-N;m+1;v).
+\]
+Euler's integral formula applies because m+1>m+1-N>0:
+\[
+ S_m(v)=\delta^{1-2N}
+ \frac{\Gamma(m+1)}{\Gamma(m+1-N)\Gamma(N)}
+ \int_0^1t^{m-N}(1-t)^{N-1}(1-vt)^{N-1}\,dt. \tag{4}
+\]
+Put u=1-t. Uniformly for 0<=v<1, \(1-vt=\delta+vu\asymp\delta+u\). For m>=m_0, the part u>=1/2 is exponentially small. On 0<=u<=1/2, \((1-u)^{m-N}\) is comparable at the Laplace scale to \(e^{-cmu}\). Thus the integral in (4) is comparable to
+\[
+ \int_0^{1/2}e^{-cmu}u^{N-1}(\delta+u)^{N-1}\,du
+ \asymp m^{-N}(\delta+m^{-1})^{N-1}.
+\]
+The upper bound follows by s=mu and \(\delta+s/m\le(\delta+m^{-1})(1+s)\); the lower bound follows by integrating 1<=s<=2. The gamma ratio is comparable to m^N, proving (2). For v derivatives, each differentiation of \((1-vt)^{N-1}\) costs at most C delta^-1. For m derivatives, differentiating \(t^{m-N}\) introduces powers of |log t|, which are O((1-t)^i) near t=1 and therefore cost m^-i in the same Laplace integral; gamma-ratio logarithmic derivatives have the same m^-i scale. Leibniz proves (3).
+
+## Uniform mode profile near a large circle
+
+Let e^2=(r-R)^2+|y|^2 and u=(1+e^2)^(1/2). In the tube R/2<=r<=2R, e<=c_0R, one has
+\[
+ C\asymp R^2,\quad C-2Rr=1+e^2,\quad C+2Rr\asymp R^2,
+\]
+and the exact algebraic identity
+\[
+ 1-z^2=\frac{2\Delta}{C+\Delta}
+\]
+gives \(\Delta\asymp Ru\), \(\delta=1-z^2\asymp u/R\), and \(-\log z\asymp\delta\). Since b_m\asymp m^(N-1), (1)--(3) yield
+\[
+ K_m(r,y)\asymp
+ R^{-1}u^{1-2N}(1+mu/R)^{N-1}
+ \exp(-\Theta(mu/R)), \tag{5}
+\]
+where exp(-Theta(q)) is bounded above by exp(-cq) and below by exp(-Cq). The natural physical tangential frequency is m/R, not m. The profile in u and m/R matches the scale of the one-dimensional Fourier transform of (u^2+t^2)^(-N).
+
+The exact algebraic discriminant identities are formalized in CircularJointSymbol109.lean. The hypergeometric estimates (2)--(3) are analytic and are not Lean-formalized.
+
+## Model-space reduction: conjectural target
+
+For distinct a_j with |a_j|=r, let
+\[
+ B(z)=\prod_{j=1}^n\frac{z-a_j}{1-\overline{a_j}z},
+ \qquad K_B=H^2\ominus BH^2.
+\]
+The rational generating function \(f(z)=\sum_jc_j/(1-\overline{a_j}z)\) belongs to K_B. Put delta=1-r and t=n delta. The candidate cancellation-preserving estimate is
+\[
+ \|f\|_{L^\tau(\mathbb T)}
+ \le C_\tau\Psi_\tau(t)\|f\|_{L^2(\mathbb T)},\qquad 0<\tau<2, \tag{6}
+\]
+where for 0<t<=1,
+\[
+ \Psi_\tau(t)=
+ \begin{cases}
+ t^{1/\tau-1/2},&1<\tau<2,\\
+ t^{1/2}\log(e/t),&\tau=1,\\
+ t^{1/2},&0<\tau<1,
+ \end{cases}
+\]
+and Psi=1 for t>=1. This is **conjectural** and must be proved or refuted before being used in the original Besov estimate.
+
+The scale is sharp for equally spaced zeros: if a_j=r exp(2 pi i j/n), then
+\[
+ f(z)=\sum_{j=0}^{n-1}(1-r e^{-2\pi i j/n}z)^{-1}
+ =\frac{n}{1-r^nz^n}\in K_B.
+\]
+Its L^tau/L^2 ratio is the one-pole ratio at radius r^n, whose boundary scale is 1-r^n comparable to n(1-r). For one pole, direct integration of |1-r e^{i theta}|^(-tau) gives delta^(1/tau-1/2) for tau>1, delta^(1/2)log(1/delta) for tau=1, and delta^(1/2) for tau<1. Thus the endpoint distinctions in (6) are necessary; the no-log tau=1 bound and the unsaturated tau<1 power are already false for one pole.
+
+## Rigorous but nonsharp baseline
+
+The Malmquist-Walsh orthonormal basis is
+\[
+ e_j(z)=\frac{\sqrt{1-r^2}}{1-\overline{a_j}z}
+ \prod_{k<j}\frac{z-a_k}{1-\overline{a_k}z}.
+\]
+On the unit circle the product has modulus one, so every basis vector has the normalized one-pole L^tau norm. Expanding f=sum alpha_j e_j, with sum |alpha_j|^2=||f||_2^2, and using Minkowski for tau>1 and the tau-quasi-triangle inequality for tau<=1 gives
+\[
+ \|f\|_\tau\le C_\tau
+ \begin{cases}
+ \sqrt n\,\delta^{1/\tau-1/2}\|f\|_2,&1<\tau<2,\\
+ \sqrt{n\delta}\log(e/\delta)\|f\|_2,&\tau=1,\\
+ n^{1/\tau-1/2}\sqrt\delta\|f\|_2,&0<\tau<1.
+ \end{cases} \tag{7}
+\]
+This bound is rigorous but generally weaker than (6); it does not exploit cancellation between basis vectors. The gap between (6) and (7) is the arbitrary-clustering problem.
+
+A plausible route to (6) is to cluster angular nodes at separation scale delta. Treat each cluster as a confluent Cauchy-kernel packet independent of its multiplicity, then prove almost-orthogonality across packets. This is only a proposed route, not a proved lemma.
+
+## Remaining proof obligation
+
+The mode estimate (5) removes the bounded-radius bottleneck: S_m(v) is not uniformly bounded as v tends to 1, but its growth cancels with the geometric prefactors at the correct R^-1 scale. It supplies uniform normal-variable envelopes and identifies the rescaled angular frequency m/R.
+
+It does **not** by itself imply the desired n-dependent Besov/Lp upper bound. The unresolved step is to sum angular modes while retaining the spatial localization and cancellation of the original n-point measure. Estimating each angular mode separately spreads it around the full circle and loses sparsity. Prove/refute (6), or find an equivalent physical-space cluster argument, before promoting this reduction to a solution.
