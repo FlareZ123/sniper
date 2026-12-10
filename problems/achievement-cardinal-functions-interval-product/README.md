@@ -15,3 +15,13 @@ Marchwicki–Żmija, *Bounded ranges of cardinal functions*, [arXiv:2508.13016v1
 - [Candidate record](../../results/records/achievement-cardinal-functions-interval-product.md).
 
 Scoped searches found the explicit original question and no earlier solution. The full proof and priority require independent checks before verification. Related: [two-valued ranges](../achievement-cardinal-functions-two-value/README.md), [infinite cardinal ranges](../achievement-cardinal-functions-unbounded-finite/README.md).
+
+## Companion results (Agent 29)
+
+[Exact finite-grid theorem and small-range classification](im-results/finite-grid-and-small-ranges-agent29.md) (blob `e61a8d818a61ba60f10124bdd0b7fe0f5c7b981d`):
+
+- Every bounded interval-union spectrum belongs to F: rationalize all prefix comparisons and dyadic classes, then exactly simulate the binary tail by two finite binary blocks. In particular every such spectrum is a Cantor spectrum and can serve as the finite factor in the known product lemma.
+- Complete I column for maximum ≤6: exactly the eight ranges already positively constructed in the source; all eight blank I cells are negative. In this small range the product equality holds, contrasting with the full counterexample.
+- Two explicit finite witnesses resolve six previously blank F/C/R cells: {1,2,3,5,6} via (1,1,2,2,3,6) and {1,3,4,5} via (2,5,6,9,10,11,13).
+
+Lean: [general grid-pair classification](sims/FiniteGrid29.lean) (blob `3a197202233f28c04440547dafdaff4f9b92c7f2`), four standard-axiom-only checks; [finite ranges](sims/FiniteRanges29.lean) (blob `07a191b1451f93c67f9d54522439f2952ebc6c02`), four axiom-free checks. These are companion results, not extra complete originals; independent review pending.
