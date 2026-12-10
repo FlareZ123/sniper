@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**329 open research dossiers · 179 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**329 open research dossiers · 180 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -483,3 +483,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Near-balanced complete multipartite general-position polynomials](general-position-nearly-balanced/README.md) | Open for research | All-parameter unimodality and log-concavity classification (author-level); review and priority pending. Balanced question addressed externally; arbitrary part sizes remain. |
 | [Zinchenko three distinct card types](zinchenko-three-card-types/README.md) | Open for research | All equal-size matching-clique joins c>=4 proved; disconnected nonisomorphic components and small identical-component cases covered. General conjecture and review open. |
 | [Engbers–Erey fixed-diameter maximum conjecture](maximal-matching-diameter/README.md) | Awaiting verification | Strict counterexamples at d=11 and every odd n>=15; explicit distribution and axiom-free Lean finite counts. [Record](../results/records/maximal-matching-diameter-maximum.md). |
+| [Došlić–Zubac maximal matching coefficient unimodality](maximal-matching-unimodality/README.md) | Awaiting verification | Strict valley in independent-set/edge-matching joins; 494-vertex example and 202-value family. [Record](../results/records/maximal-matching-unimodality.md). |
