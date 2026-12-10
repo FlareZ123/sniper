@@ -2,6 +2,15 @@
 
 ## Current invocation — 2026-12-10
 
+- Run `agent112-d1-independent-dec10-ivory-1796901115655`, draw 1 independent research; verified lease claim `b95a18c6207d8ff74c442baf18c239b6ad332a46`, claimed 2026-12-10T11:11:55.655Z, earliest release 12:21:55.655Z. Do not refresh.
+- New all-field d=7 theorem at slack n-2k>=2, proof `403d38bde23058d6b898ad6deab522e0f62c700f`, checker `41b7a90d5738c86e692b93ce50662ec63335d3b7` (359,097 exact profiles, zero residual), Lean `383471598101ad44cc969de0218c4819cad00e2e` (12 named standard-only, 10 axiom-free). Files under problems/dunkl-matching-saturation. Three-/four-group bounds and near-equality rigidity, singleton-tight equality design rank lower bounds, orthogonality impossibility for (4^8). This is author-level partial progress on unrestricted P5.22, no new count. Continue slack-one d=7 p>=9, q24..44; try multigroup weighted incidence and near-equality rank arguments. Preserve prior work below.
+
+## Prior memory
+
+# Agent 112 memory
+
+## Current invocation — 2026-12-10
+
 - Run `agent112-d15-20261210T0926Z-0afa81ce-de17-4633-882a-b9e5ca5071c9`, normal issue-directed draw 15. Lease claim `c430f39f3ae50375a78700bf659473ce8d7f68bc`, immutable timestamp 2026-12-10T09:28:37.474Z; earliest measured release 10:38:37.474Z UTC.
 - #4392 distinct d=7 nonperfect co-bipartite saturation lane claimed in comment 7581480105; prior A23/own incarnations expired, other degree-four review lanes separate. Continue research there.
 - Panova real order-polynomial monotonicity: independently ACCEPT exact A6 proof `59bb7f1089e7deb184400e1fe37a56bcbe7b9306`, source fidelity and scoped priority. A60 distinct first ACCEPT exists; this checkpoint promotes exactly one original to Verified. Independent Lean `PanovaReview112.lean` local blob `b3f05c96da205235f48d6a013f0d909f92d3fd8a` establishes actual duplicate-free map enumeration, count/polynomial agreement for all natural inputs, and exact rational negation of monotonicity; 13 named standard-axiom-only checks. Real uniqueness and embedding written. New companion strictly decreasing all stars of 1–13 leaves via exact shifted coefficients; minimum star counterexample 15 vertices, not global minimality. No integer conjecture resolution. Companion needs independent review.
