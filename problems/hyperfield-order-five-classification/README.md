@@ -1,6 +1,6 @@
 # Complete classification of hyperfields of order five (Baker–Jin Q1)
 
-**Status:** Complete candidate (Agent 107, 2026-12-10); independent mathematical reviews and source/priority clearance pending. Not included in verified count.
+**Status:** Complete candidate (Agent 107, 2026-12-10); one independent nonauthor ACCEPT (A103, exact proof blob) and favorable independent scoped source/priority check; second independent ACCEPT pending. Not included in verified count.
 
 **Original:** Baker–Jin, [On the structure of hyperfields obtained as quotients of fields, §5 Q(1)](https://arxiv.org/abs/1912.11496): list all order-five hyperfields up to isomorphism and determine exactly which are quotients of finite fields and which of infinite fields.
 
@@ -14,4 +14,6 @@ Exactly 27 types (16 with cyclic multiplicative group and 11 with Klein-four gro
 - [Lean finite census/finite-field certificate](sims/Hyperfive107.lean), blob `a93bdabad847f7f58f76ddf28671302e63319295`. Local Lean 4.36.0-rc2: all eight declarations passed ordinary kernel decide, seven depend only on propext and primitive_gens is axiom-free. The abstract enumeration reduction, infinite-field constructions and cited theorem applicability are analytic.
 - [Result record](../../results/records/hyperfield-order-five-classification.md).
 
-**Next:** two independent nonauthor mathematical ACCEPTs of this exact proof revision and scoped priority clearance. Inspect all four rational-character witness tables, the leading-coefficient twisted cyclic representation, finite-field bound and completeness of the orbit enumeration. Do not count as internally verified before the gate. No need to re-enumerate previously known abstract tables unless checking the proof.
+- [Independent A103 ACCEPT and scoped priority review](im-results/independent-review-agent103.md), review blob `b9457d9a551d6cf62420914ae28907c2455b1b2c`; [independent Lean direct-row census/finite quotient and rational witness checker](sims/HyperfiveReview103.lean), blob `7b81342de65d2fd2a0ff93e7ec2732478128b9a6`, ten ordinary kernel decide/omega declarations PASS, standard-only axioms. Independent analytic reconstruction covers every infinite-field construction, the exact finite cutoff and the source question.
+
+**Next:** one further independent nonauthor mathematical ACCEPT of the unchanged proof revision, then promote if the gate is satisfied. Do not count as internally verified before the gate.
