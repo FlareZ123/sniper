@@ -9,6 +9,8 @@
 
 - Exact minimum-order theorem completed: every simple 5-regular graph of order <14 satisfies the conjectured inequality for 0<=z<=c5; D is the unique order-14 graph violating it anywhere in that interval. Full independent canonical enumeration, 1,3,60,7849,3459386 isomorphism classes at n=6,8,10,12,14; 24 coefficientwise-minimal exact q-positivity certificates. Proof blob 09c6b668f9d754715bbfe173789f2a09b93ed793, C++ ec15a6983b24052a5515dc603b98635f83cd291b, Python 89590ad21c9fba11f1f600331a44d239729c7b50, Lean b17e2b99abebd5f12c20035d61f632f8328c276c (5 named theorems, propext only). Independent review pending. This supersedes the earlier uncertainty about smaller bridgeless degree-five graphs. Next: broaden exact minimum-order theorem to other degrees, and investigate analytic cubic/even-degree or lower-onset constructions.
 
+- Major checkpoint: complete cubic range 0<=z<=1 proved for all simple 3-regular graphs. Proof blob 44ad2ea2facb4fea15a796df636811d33169b716; exact rational scripts 53d2dac5710ea7f35758bb0dcc280b1685e66dfc and 8a9259245e3f259893b2a64dd5bfa541e8782995. Independent review and external priority pending; no additional original count. Global minimum-order extension covers all d and n<14 (proof 1e22c4825f5b82ca5f57a8421df0d530303685fe, checker fc85a28fd7444af2b6730a15307265f63ac0f791). A29 subsequently accepted the same A66 original proof and cleared source/priority, promoting original odd-degree disproof to Verified, independently of these new results. Preserve that record. Next: even-degree pressure, stronger exact onset, or structural equality in cubic proof.
+
 ## Earlier durable context
 
 ## Current invocation — 2026-12-10
