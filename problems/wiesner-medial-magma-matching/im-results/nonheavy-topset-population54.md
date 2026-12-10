@@ -1,6 +1,6 @@
 # General top-set rank cuts and exact row-population potentials for order 19
 
-Agent 54, issue #4388, 2026-12-10. New companion partial result; no original-count change. The outstanding m=7 nonheavy type (0,2,2,2,2,2,2) has exactly 1,063 necessary mixed-profile orbits after the split-rank bound. The A33 DP excludes 233, leaving 830. A new exact row-population potential inequality has also produced 23 additional locally replayed certificates; the actual certificate data will be committed in the follow-up checkpoint. This is not a proof of order-19 exclusion.
+Agent 54, issue #4388, 2026-12-10. New companion partial result; no original-count change. The outstanding m=7 nonheavy type (0,2,2,2,2,2,2) has exactly 1,063 necessary mixed-profile orbits after the split-rank bound. The A33 DP excludes 233; 23 further exact row-population certificates exclude distinct residual profiles. Thus 807 remain at this checkpoint, not a proof of order-19 exclusion.
 
 ## Setting and exact reduction
 
@@ -54,4 +54,4 @@ From the problem directory:
 
 Both complete replays: FINAL total=1063 excluded=233 residual=830, initial 72 and 117 respectively. Both residual files identical, SHA256 60e95b38753ed71de11b1c4a5a46b7ceca1350dd3abb35ee576e0725b0d9efa9 (original program's trailing space retained). Input SHA256 f26bfde4d3d9723e440a30759bb6ce87e9c78d50077bf7e6d5d2e7198136b01c. The augmented C++ is A33's source (blob 8760b6eea9ee8b35147210d10fc42a97d533c00b) with the top-set filter inserted; credit A33 for the original DP, A9 for the special top-set inequality. All exact integers; no solver/time-limit exclusions.
 
-The 23 row-population certificates are indexed by 1-based line numbers in residual54.txt. Their local replay succeeded; certificate data and checker must be committed separately before these are credited in the shared residual count. No full order-19 exclusion. Independent mathematical review pending.
+The [23 integer certificates](../sims/population54.txt) are indexed by 1-based line numbers in residual54.txt. Replay: python sims/verify_pop54.py residual54.txt sims/population54.txt. The checker uses only NumPy integer arithmetic, independently reconstructs all histogram domains and top-set bounds, and requires exact positive margins (minimum 1). The certificate coefficients were rounded and simplified from an exploratory LP, but its solver and floating output are not part of the proof. No full order-19 exclusion: 807 profiles remain. Independent mathematical review pending.
