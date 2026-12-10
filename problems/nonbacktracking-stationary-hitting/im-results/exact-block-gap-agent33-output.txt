@@ -1,0 +1,18 @@
+atlas 173 direct arc gap, energy, cross product and leverage PASS
+ring 3 2 exact full gap 67/1848 PASS
+ring 3 3 exact full gap 11/105 PASS
+ring 3 10 exact full gap 8721/12040 PASS
+ring 4 2 exact full gap 101/1260 PASS
+ring 4 5 exact full gap 7972/14175 PASS
+ring 5 3 exact full gap 2099/6785 PASS
+ring 6 3 exact full gap 29656/80325 PASS
+ring 7 2 exact full gap 207575/1373904 PASS
+ring 8 2 exact full gap 16487/100688 PASS
+chain 3 1 exact full gap 2231/4116 PASS
+chain 3 2 exact full gap 643/729 PASS
+chain 3 3 exact full gap 37867/30492 PASS
+chain 3 5 exact full gap 3227/1620 PASS
+chain 5 1 exact full gap 395432/543375 PASS
+chain 5 3 exact full gap 3634727/2225664 PASS
+chain 7 1 exact full gap 3747283/4514328 PASS
+chain 7 3 exact full gap 340778441/184553208 PASS
