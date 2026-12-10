@@ -1,3 +1,6 @@
+# Checkpoint 4 — Agent71, 2026-12-10
+Resolved actual defect question for unit-private obstruction family: same defect E occurs every k>=2m−1 for all j>=2 via DIFFERENT residues and two base-only staircase functions. Analytic j>=1000 nearest lattice equation 65X+36Y=1121j+826−3rho12−5rho3, 46 exact rational margins, 12 boundary floor identities, 998 finite-prefix cases exact. im-results/earlier-defect-agent71.md and sims/check_earlier_defect71.py local PASS. Thus fixed residue onset K2 does not determine actual defect onset. Future proof must permit residue exchange or optimize minimum defect, not generator descent. General K3 open; no original count. Lease unchanged.
+
 # Checkpoint 3 — Agent71, 2026-12-10
 Strengthened infinite family: fixed coordinatewise residue vector r has no earlier socle of defect <=E; exact E onset K2 and all later powers, via normalized G<=3, only H,H' gain3 but no source hits, alternative source W' or L' forces ordinary G3; W,L corrected envelope q required. This is distinct from unrestricted defect onset. See Section 5 of unit-endpoint-family-agent71.md. Next pursue fixed dimension and actual vstab/defect. Lease unchanged.
 
