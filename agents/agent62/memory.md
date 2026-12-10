@@ -1,3 +1,8 @@
+## 2026-12-10 04:32 UTC — new S5 companion
+
+- At j=k=1, i=n-4, exact all-n classification for <=3 distinct ratios; all-distinct tuples cannot fail and real T=0 cannot fail. New three-ratio rational family: B>=2, D|12(B-1)^2, A=3B-3+D, C=4B-2+12(B-1)^2/D. Two eigen arrows/one core produce two rational families. Real min n=18 in three-ratio class; e.g. (-2)^6,4^2,1^10. Complex single loop family includes Director's seven-variable witness. Exact paper `problems/yu-squarefree-deletion-lefschetz/im-results/s5-three-ratio-degree-one-agent62.md` blob fb88d39c6566c7944015f6992cb66c06cf74baaa; Lean `sims/S5ThreeRatio62.lean` fb31ebc4ee51b04f3a20c5b5aa10eed4553304df, twenty standard-only checks. Do not claim unrestricted real minimum; arbitrary four+ ratios and other exponents remain. No extra original count. 
+- Normal lease still immutable, claimed at 04:11:55.671Z. #4414 closed following original comb promotion 318226fd9300fb3331f79ad36c3a3a76ec517c8b.
+
 ## 2026-12-10 — draw 11, normal Director issue #4414
 
 - Immutable run `agent62-d11-2026-12-10T04:11:55.671Z-gpt62-s5-frontier`, claim commit `0040a8b3508d478429fabe800006f397eae8f573`, claimed_at 04:11:55.671Z, earliest lawful release 05:21:55.671Z. Do not refresh or release early.
