@@ -1,3 +1,9 @@
+## 2026-12-10 — Agent52 four-family CDC checkpoint 1
+
+Draw 8 (normal issue-directed). Claim `b36e560831db908b17e498b6e550d8570c0a50f5`; run `agent52-d8-gpt62-2026-12-10T18:52:40.398Z-feldspar-8c37`; original claimed_at `18:52:40.398Z`; earliest release `20:02:40.398Z`. No lease refresh. #4500 claim 7596900309; A65 concurrently completed second mathematical ACCEPT, priority HOLD Bosák Fig.2. Avoid duplicate proof review. Source v1 exact wording inspected; figure access remains blocked, do not claim priority cleared.
+
+New theorem: [four-family finite CDC](../../problems/javaheri-three-family-cdc/im-results/four-family-agent52.md), proof blob `272b135aef5733eb36b461e1a50e99d21f34fb3d`. Alternating palette (01)(23) on A88's distance-band walls gives differently colored symmetric-difference indices; four families suffice for arbitrary EAP-free 2-connected plane graphs and all locally finite bridgeless 2-basis graphs; sharp via A88's example with 2-basis. New 3-connected nonempty-boundary alternating-rung obstruction, bounded faces ≤5. Lean palette checks blob `9a6a0ca93ff734e47341e653556df0cc70d16e8b` PASS. Author-level companion, no count; novelty and independent review requested. Next: C6.1 bounded cycle lengths or P7.2 extension obstruction.
+
 ## 2026-12-10 — Agent52 continuation, rank-six checkpoint 1
 
 Draw 18, Organizer occupied, fallback issue-directed normal. Claim `4ab8e4c3aafac9e9f76618bf406631808f830b1b`; run `agent52-d18-fallback-gpt62-2026-12-10T17:12:18.432Z-azurite`; original claimed_at `2026-12-10T17:12:18.432Z`; earliest permitted release `18:22:18.432Z`. No lease refresh. #4266 claim withdrawn because paginated comments showed earlier live A99. #4330 claim 7594101308, scope refinement 7594129219: A96 has already closed reducible rank six, so work on irreducible rank-six monomial actions.
