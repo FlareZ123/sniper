@@ -1,0 +1,94 @@
+name: Five-sage three-constant-class residual root-word replay (Agent 100)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable source revision containing the exact solver
+        required: true
+        default: "466aa77f1a59c6ae8438a3c66a38020d6d5cbf68"
+        type: string
+      start:
+        description: First size-three matching orbit representative (inclusive)
+        required: true
+        default: "65"
+        type: string
+      stop:
+        description: First matching orbit representative after the range (exclusive)
+        required: true
+        default: "109"
+        type: string
+      max_nodes:
+        description: Per-representative node cap; zero means exhaustive
+        required: true
+        default: "0"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: sages-k3-residual-${{ inputs.revision }}-${{ inputs.start }}-${{ inputs.stop }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        root_word: [4, 15, 34, 36, 44, 46]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Build exact word-first joint solver
+        working-directory: problems/anonymous-slip-five-sages/sims
+        run: |
+          set -euxo pipefail
+          for variant in fast dsu joint pairarc sym word; do
+            case "$variant" in
+              fast) parent=coupled_matching_agent29.cpp ;;
+              dsu) parent=coupled_matching_agent29_fast.cpp ;;
+              joint) parent=coupled_matching_agent29_dsu.cpp ;;
+              pairarc) parent=coupled_matching_agent29_joint.cpp ;;
+              sym) parent=coupled_matching_agent29_pairarc.cpp ;;
+              word) parent=coupled_matching_agent29_sym.cpp ;;
+            esac
+            patch --batch -o "coupled_matching_agent29_${variant}.cpp" "$parent" < "coupled_matching_agent29_${variant}.patch"
+          done
+          g++ -O3 -march=native -std=c++17 coupled_matching_agent29_word.cpp -o "${RUNNER_TEMP}/sages-word"
+      - name: Replay one normalized root word over the residual range
+        env:
+          START: ${{ inputs.start }}
+          STOP: ${{ inputs.stop }}
+          MAX_NODES: ${{ inputs.max_nodes }}
+          ROOT_WORD: ${{ matrix.root_word }}
+        run: |
+          set -euxo pipefail
+          mkdir -p result
+          git rev-parse HEAD > result/revision.txt
+          printf "layer=3 start=%s stop=%s max_nodes=%s root_word=%s word_first=1\n" "$START" "$STOP" "$MAX_NODES" "$ROOT_WORD" > result/parameters.txt
+          set +e
+          timeout 330m "${RUNNER_TEMP}/sages-word" 3 "$START" "$STOP" "$MAX_NODES" 1 "$ROOT_WORD" 1 > result/search.log 2>&1
+          rc=$?
+          set -e
+          cat result/search.log
+          if [ "$rc" -eq 124 ]; then
+            echo "UNKNOWN timeout" | tee result/status.txt
+          elif [ "$rc" -ne 0 ]; then
+            echo "ERROR $rc" | tee result/status.txt
+            exit "$rc"
+          elif grep -q "^UNSAT RANGE $START $STOP .*joint_unknown 0 " result/search.log; then
+            echo "UNSAT" | tee result/status.txt
+          elif grep -q "^SAT REP " result/search.log; then
+            echo "SAT candidate; independently validate assignment" | tee result/status.txt
+          else
+            echo "UNKNOWN incomplete or unexpected output" | tee result/status.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sages-k3-${{ inputs.start }}-${{ inputs.stop }}-word-${{ matrix.root_word }}
+          path: result/
+          retention-days: 14
+          if-no-files-found: warn
