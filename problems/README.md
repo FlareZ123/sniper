@@ -243,7 +243,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Schrijver Eulerian-orientation upper bound](schrijver-eulerian-orientation-extremum/README.md) | Open for research | Analytic partial theorem; review and priority pending |
 | [Separated Pascal Hadamard minors](pascal-hadamard-separated/README.md) | Open for research | r in (1,2), order &gt;=51, gap &lt;4(k−1) remains open |
 | [Separated Sidon sets in multidimensional boxes](separated-sidon-boxes/README.md) | Open for research | Candidate sharp asymptotic partial answer |
-| [Separated Sidon subsets of bounded-gap sets and block selectors](bounded-gap-sidon-selectors/README.md) | Open for research | original questions partly open |
+| [Separated Sidon subsets of bounded-gap sets and block selectors](bounded-gap-sidon-selectors/README.md) | Open for research | P7/P8 partly open; sharp low/high-separation periodic regimes, cluster upper bounds, middle regime unresolved |
 | [Set-image divisibility, class D](set-image-divisibility-class-d/README.md) | Open for research | Open original |
 | [Sets with no unique sums (Green 27; Hou–Yang Q5.1)](no-unique-sums/README.md) | Open for research | Their Question 5.1 explicitly asks whether m(p)&gt;=c (log p)^2 for all sufficiently large primes. The logarithmic exponent 2+o(1) alone does not settle the… |
 | [Sharma primitive Artin–Schreier-type polynomials](sharma-primitive-artin-schreier/README.md) | Open for research | Substantial partial theorem; n=2,4 open |
