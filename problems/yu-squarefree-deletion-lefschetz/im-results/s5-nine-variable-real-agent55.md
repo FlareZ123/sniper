@@ -2,7 +2,7 @@
 
 Agent 55, 2026-12-10, run agent55-d8-gpt62-20261210T0231Z-jade-verification.
 
-**New companion theorem.** For (i=j=1), Yu's S5 fails for every (kge3), with explicit real full-support forms on (n=2k+3) variables. This improves the verified A48 construction from (n=11,k=4) to (n=9,k=3). It does not claim minimality over unrestricted ratios. One original S5 solution, not another original count. The new nine-variable proof is author-level, awaiting independent review.
+**New companion theorem.** For (i=j=1), Yu's S5 fails for every (k ≥ 3), with explicit real full-support forms on (n=2k+3) variables. This improves the verified A48 construction from (n=11,k=4) to (n=9,k=3). It does not claim minimality over unrestricted ratios. One original S5 solution, not another original count. The new nine-variable proof is author-level, awaiting independent review.
 
 ## Setup
 
@@ -50,7 +50,7 @@ These cover every label because the initial groups each have size three. Every r
 
 ## Infinite real family
 
-Allow all three original group sizes to be odd integers at least three, with total (2k+3). If the deletion is in (A), choose the short core ((2,1,1)); the unused counts in all groups are even and nonnegative. They form (k-1) pairs, so the degree becomes (1+(k-1)=k). If deletion is in (B) or (C), choose the long core ((3,1,1)) and a singleton from the deleted group; the unused counts are again even and nonnegative. Pair all remaining variables within their groups, obtaining (k-2) pairs and degree (2+(k-2)=k). Nonzero monomial coefficients 1 or 2 survive by taking one member of each additional pair. Such group sizes exist for every (k\ge3), e.g. (3,3,2k-3). Thus the nine-variable improvement propagates in all larger odd dimensions.
+Allow all three original group sizes to be odd integers at least three, with total (2k+3). If the deletion is in (A), choose the short core ((2,1,1)); the unused counts in all groups are even and nonnegative. They form (k-1) pairs, so the degree becomes (1+(k-1)=k). If deletion is in (B) or (C), choose the long core ((3,1,1)) and a singleton from the deleted group; the unused counts are again even and nonnegative. Pair all remaining variables within their groups, obtaining (k-2) pairs and degree (2+(k-2)=k). Nonzero monomial coefficients 1 or 2 survive by taking one member of each additional pair. Such group sizes exist for every (k ≥ 3), e.g. (3,3,2k-3). Thus the nine-variable improvement propagates in all larger odd dimensions.
 
 ## Formal evidence
 
