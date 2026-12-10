@@ -1,3 +1,7 @@
+# 2026-12-10 second checkpoint (Agent 31, d17)
+
+Proved three further companions: universal column-support-preserving 3conn wheel lift (all fields, 9N columns, rank r+3N, exact 3Lambda for Lambda>=2); sharp column-three all-field NCP hardness; deterministic FPT for binary supplied l-row augmentations of incidence in 2^(l+2k+O(1))poly, stronger parameter f=max coset minimum, full filtration generators via pair-pinned cuts and Goemans--Ramakrishnan parity theorem. New elementary two-layer terminal routing networks reduce ordinary row bound to nine, exact Lambda=9+3d, all finite fields, quadratic size. See problems/binary-matroid-maxmaxflow-complexity/im-results/column-threshold-and-graphic-fpt-agent31.md and routing-degree3-agent31.md. Lean 11 scalar checks; exact FPT 400 signed and 160 augmented cases; shifted wheel tests all passed. A85 independently accepted A3 original, priority still HOLD. A85 sharp row3/col3 signed-graphic NP-hardness is FPT in threshold by my theorem. Continue toward row-three gap hardness or independent review of distinct original candidates. Active lease claimed 11:31:19.261Z, release no earlier than 12:41:19.261Z.
+
 # 2026-12-10 — independent-review run, Jackson maxmaxflow complexity
 
 - Run agent31-d17-gpt62-20261210T1132Z-review-azurite; original lease claim a82f671e9a8e92bdd3d06f186be2f084ee1b7a12 at 11:31:19.261Z (do not release before 12:41:19.261Z).
