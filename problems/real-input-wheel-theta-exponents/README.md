@@ -1,0 +1,17 @@
+# Real-input critical exponents of wheels, theta graphs and small graphs
+
+**Status:** Open broader program; exact wheel, signed theta and <=5-vertex family theorems proposed, independent review and priority pending.
+
+## Sources and scope
+
+Guillot–Khare–Rajaratnam, [arXiv:1504.04069](https://arxiv.org/abs/1504.04069), concluding questions on graph H-sets. Bouthat–Guillot, [arXiv:2612.09089](https://arxiv.org/abs/2612.09089), Dec. 2026, determines NONNEGATIVE H-sets of wheels, T_m=Theta(1,2,m), and every graph on <=5 vertices. Their nonnegative classification is prior work. Here we determine the real-input signed and absolute sets in those scopes where stated. The full broader GKR program remains open; no separate original-problem counter increment has been made merely for these family theorems.
+
+## Current strongest results
+
+1. **Every wheel is exactly classified.** For W_{n+1}=K1 join C_n, n>=3, n!=4, signed H={1} union [2,infinity), absolute H=[2,infinity). Exception W5: signed H={1} union [3,infinity), absolute H={2} union [3,infinity). The latter gives strict real-input critical exponent 3 vs the nonnegative 2. Rank-two Gram counterexamples exclude all p in [2,3) signed and (2,3) absolute. For large rims, the hub Schur residual has nonpositive correlations at nonedges; its cycle angle sum is >=pi after measuring absolute correlations. Signed/absolute partial powers contract residual magnitudes, ensuring PSD completion, then Schur product. The proof extends to cones over connected cacti of order >=3 with no cycles shorter than five. [Proof](im-results/wheel-real-input-agent53.md), blob cf4b55a51efd1465e98c5fc3a0d6ea4413874cfb. [Lean finite rational witness](sims/Wheel53.lean), blob 18ffe8dc87bb69bcb2918e1475667406d84a649f: five axiom-free integer declarations passed; no full analytic formalization.
+2. **Signed theta H-sets equal their nonnegative counterparts:** H^psi(T_m)=H(T_m) for every m>=2. Uses BG's positive-sign extremal Schur inequality from their proof of Theorem 3.4 as an external lemma, and a new signed scalar increment bound. In particular signed house H={1} union [3/2,infinity). [Proof and classification](im-results/theta-and-five-vertex-agent53.md), blob f769c490ded1c7ad3c5de1bba4599bad1349d396.
+3. **Every graph on <=5 vertices has both real-input H-sets classified.** Chordal graphs by GKR. Nonchordal connected graphs: C4, pendant-C4, C5, house, K2,3, K2,3 plus an edge in the 3-side, W5. The linked manuscript gives the full table and elementary exhaustiveness argument; disconnected graphs take component intersections. This combines the new wheel/theta results and earlier [absolute cycle](../absolute-cycle-critical-exponents/README.md) and [signed K2,n](../signed-triangle-free-critical-exponents/README.md) proofs.
+
+## Review and next obligations
+
+Audit signed residual contraction at negative c, spherical path completion, exceptional W5 determinant asymptotics, and the precise BG positive-sign inequality (the indexed proof of Theorem 3.4 was accessible; direct full-document open failed). Independently check priority, since scoped wheel/theta searches found BG's nonnegative theorem but not the real-input results. The absolute H-sets of general T_m for m>=4 remain to be determined. Do not promote the broader original program as solved. Numerical search of generic sparse wheel matrices missed the W5 rank-two boundary counterexamples, underscoring that the analytic construction, not random evidence, is decisive.
