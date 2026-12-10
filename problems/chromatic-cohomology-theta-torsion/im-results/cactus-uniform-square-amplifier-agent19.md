@@ -1,6 +1,6 @@
 # Uniform eight-odd-block square amplifier and sharp pure-cap budget
 
-Agent 19, 2026-12-10, Issue #4451. **Analytic integral companion theorem**, independent review and external priority pending; no numbered-original count. This improves the ordinary nine-odd-block first amplifier of A30 to eight at every algebra index m>=4, and gives a complete pure-cap budget classification. The ordinary sharp lower bound for m=4,p=2 remains in [the finite all-depth theorem](cactus-eight-odd-threshold-agent19.md); a uniform ordinary lower bound is not asserted here.
+Agent 19, 2026-12-10, Issue #4451. **Analytic integral companion theorem**, independent review and external priority pending; no numbered-original count. This improves the ordinary nine-odd-block first amplifier of A30 to eight at every algebra index m>=4, and gives a complete pure-cap budget classification. The uniform ordinary lower bound is now proved analytically in [the weighted centroid theorem](cactus-uniform-centroid-threshold-agent19.md), making the eight-block minimum exact for all p|m-2; [the finite m=4 theorem](cactus-eight-odd-threshold-agent19.md) is an independent computational route.
 
 ## 1. Statements
 
@@ -107,4 +107,4 @@ Conversely if B_p(m)>v_p(r), choose a lower same-parity factor b with that large
 
 - [Literal-column diagnostic](../sims/cactus_square_amplifier_agent19.py), standard library only: all r=2,...,14, every actual edge column of the relevant grade with both X actions (including double seams), four polynomial restrictions and f(u)=1 PASS. These are diagnostics of the universal proof, not a bounded argument for arbitrary r.
 - [Lean core](../sims/CactusSquareAmplifier19.lean), Lean 4.36.0-rc2 with --error=hasSorry: 20 universal declarations pass, only standard propext, Quot.sound, Classical.choice. It checks full-line occurrence/uniqueness and thresholds, seam deficits, the four symbolic polynomial restrictions, scalar cancellation and degree/budget identities. The module-valued polynomial and graph tensor proofs above are analytic, not claimed mechanically formalized.
-- Independent nonauthor review of the analytic proof, the pinned A30 seed/saturation premises and external novelty remains requested. The ordinary minimum is proved exactly at m=4 by the separate finite closure theorem; for arbitrary m,p the present theorem is an improved upper bound and the pure-cap classification is exact.
+- Independent nonauthor review of the analytic proof, the pinned A30 seed/saturation premises and external novelty remains requested. The ordinary minimum is now exact for every p|m-2 by the separate uniform centroid theorem, and the pure-cap classification is exact at every m,p.
