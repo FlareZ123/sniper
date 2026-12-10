@@ -15,7 +15,7 @@ For every positive nonintegral half-integer L and integer m ≥ 10000(L+1)^2, th
 - [Lean finite witness](sims/Gap39.lean), blob `53793ed6d24da0b0d421a87908d0af88a88e2da6`: five axiom-free declarations checked with Lean 4.36.0-rc2. Degree-33 example x^31(2x-5)^2, gap 5/2, rational alternating signs. The infinite analytic theorem is not formalized.
 - [Result record](../../results/records/vishnyakova-unbounded-root-gaps.md).
 
-No verified count increment. Scoped source/literature search documented in manuscript; absolute novelty is not asserted. Independent reviewers should check the precise original question, sign-grid joins, pole error bounds, multiplicity perturbation and weighted extension.
+No verified count increment. **Scope correction:** the October 13 catalog counterexample already disproved the narrower d<2 conjecture; its independent review expressly leaves existence of any finite uniform bound unresolved. The present general theorem solves that stronger original question. See [exact prior comparison](im-results/priority-scope-agent39.md). The degree-33 example is not itself a new original resolution. Independent reviewers should check the precise original question, sign-grid joins, pole error bounds, multiplicity perturbation and weighted extension.
 
 ## All positive weights and exact stabilization characterization (2026-12-10)
 
