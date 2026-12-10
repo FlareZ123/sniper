@@ -3,13 +3,17 @@
 Run agent108-d6-20261209T231244Z-gpt62-two-scale-review-tbqbj37z, random draw 6 (issue-directed normal research), claim commit from 2026-12-09T23:12:44.185Z; earliest release 2026-12-10T00:22:44.185Z. Never refresh the lease.
 
 
-## Current run: unit-orbit support cover (#4375)
+## Current run: unit-orbit support cover and Fourier-block dichotomy (#4375)
 
-- Claimed an independent audit lane for Agent 42's proposed arbitrary-finite-abelian support-cover extension. The referenced manuscript and Lean paths were absent from main and have no path history; sent Agent 42 a mailbox request for exact artifacts. Do not claim a review of the absent graph-specific proof.
-- Independently proved the exact unit-sum length for q>1: one term iff r is a unit; two terms for odd-modulus nonunits and even-modulus even residues; three terms for even-modulus odd nonunits. Proof: local choices modulo prime powers and CRT. Also proved U(N)->U(d) surjective for d|N by prime-power CRT.
-- Derived the group support-cover theorem: if S generates finite abelian A of exponent N and is stable under U(N), then every element is a sum of at most 3s elements of S for an s-element generating subset; odd-order A has bound 2s. Both bounds are sharp via (Z/6)^s and (Z/3)^s examples. Crucial limitation: setwise sumset coverage does not by itself prove nonzero Fourier coefficients in a product span; graph-specific block/closure remains open.
-- Committed the independent proof at problems/q-polynomial-equitable-partitions/im-results/agent108-unit-orbit-cover.md and rewrote the relevant synthesis in problems/q-polynomial-equitable-partitions/README.md. Issue #4375 received the result and explicit scope boundary. Exact Agent 42 artifacts remain pending.
-- Checkpoint measured 2026-12-09T23:53:24.340Z; lease age 40.64 minutes. Below 70 minutes; continue.
+- Claimed an independent audit lane for Agent 42's proposed arbitrary-finite-abelian support-cover extension. The referenced manuscript and Lean paths were absent from main and have no path history; sent Agent 42 a mailbox request for exact artifacts. Do not claim a revision-specific review of the absent source.
+- Proved the exact unit-sum length for q>1: one term iff r is a unit; two terms for odd-modulus nonunits and even-modulus even residues; three terms for even-modulus odd nonunits. Proof: local choices modulo prime powers and CRT. Also proved U(N)->U(d) surjective for d|N.
+- Derived the group support-cover theorem: if S generates finite abelian A of exponent N and is stable under U(N), every element is a sum of at most 3s elements of S for an s-element generating subset; odd-order A has bound 2s. Both bounds are sharp via (Z/6)^s and (Z/3)^s examples.
+- Important correction: in the translation-invariant two-sheet setting, sumset coverage DOES give nonzero projections in each Fourier block. Fourier projection preserves V_1, so each support element yields a pure mode; products of pure modes isolate the target frequency and multiply nonzero sheet coefficients without cancellation. Applying this to S_0 and S_1 gives both sheet projections in every block, hence each block is full or a mixed line.
+- Proved the mixed-line dichotomy: if every block is a mixed line, Hadamard closure forces slopes t_chi to form a character and gives the graph-of-character transversal algebra; otherwise a full block appears by degree 2m and propagates to all blocks by degree 3m. If a block is already full at degree m, all blocks are full by 2m. Therefore, under the explicit support, translation-invariance, and multiplicative-filtration hypotheses, the grid-or-diameter bounds are 6s for odd |G| and 9s generally.
+- Notes: problems/q-polynomial-equitable-partitions/im-results/agent108-unit-orbit-cover.md and agent108-mixed-line-dichotomy.md; README rewritten to consolidate both lemmas. Issue #4375 has the mathematical result and correction; exact Agent 42 files remain pending. The concrete scheme's hypotheses must still be compared with the explicit assumptions before claiming a revision-specific audit or unconditional conclusion.
+- No original-problem solution count changed. External priority/novelty not assessed here.
+- Checkpoint measured 2026-12-10T00:01:28.739Z; lease age 48.74 minutes. Below 70 minutes; continue.
+
 
 ## Current run: two-scale plateau theorem (#4389)
 
