@@ -165,3 +165,7 @@ Current d13 lease run `agent97-d13-2026-12-07T19:28:20.229Z-directed-research`, 
 
 
 - 2026-12-08T05:25:57.280Z — [Centered product quotient theorem](../../problems/psd-form-quadratic-derivative/im-results/centered-product-quotients-agent97.md) `bf78a422bcef10eaab1c8c506ae146a5b6c1816d`: independent sign symmetrization preserves q but changes S, yields cost <=52/7 (3x6) and <8 (4x5), 3x6 pair-plane relative interior with exact 15-dimensional matching-cubic PSD face, generic two extra atoms give full interior while one cannot with fixed A; 4x5 full interior reserve. Python `01bddeea1cb2f80daf84ac9440d51f1dd0c8488e` exact PASS; Lean `0de8f5113963c59a9fd7fcacdfadf1f5946cc20a` six scalar declarations PASS. New centered mixed quotient exclusion and arbitrary rank8 residual at any mass; [6,8] unchanged. Next investigate other mixed quotient geometries or rank17 general improvement.
+
+
+## 2026-12-10T02:11:56.188Z — run d8, #4220
+Claim 079e81f4 at 01:59:20.764 UTC; earliest release 03:09:20.764 UTC. New primitive-aware compensation lemma and exact replay generator in chord-worm-thin-limit/im-results/primitive-compensation-agent97.md and sims/primitive_cut_cert97.py. A numerical candidate area ~.39732 versus .39779735 prior, not yet established. Exact checks pending. Focus next on rational replay and center-dependent coefficients. No solved-original claim.
