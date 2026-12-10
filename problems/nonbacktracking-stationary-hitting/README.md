@@ -9,7 +9,7 @@ A new, unproved candidate inequality for unrestricted entrance templates is reco
 
 \[E(H,a)\le A_D+\frac{q+k-D-2}{D+1}.\]
 
-For D=5, its scalar implication to the existing hub-cap dual is formally checked in [D5SlopeReduction98.lean](sims/D5SlopeReduction98.lean); the Lean file does **not** prove the graph inequality. The D=3 triangle gives an exact obstruction to extending this particular line to all D. Treat this as a proposed route only: the unrestricted D=5 template inequality remains open pending proof or an exact counterexample.
+For D=5, the exact rational constants, cap anchor, degree-budget size premise, small-cut consequences, and cleared-integer margin are checked in [D5SlopeReduction98.lean](sims/D5SlopeReduction98.lean); the rational clearing identity is recorded in the note, and the Lean file does **not** prove the graph inequality. The D=3 triangle gives an exact obstruction to extending this particular line to all D. Treat this as a proposed route only: the unrestricted D=5 template inequality remains open pending proof or an exact counterexample.
 
 ## Original question
 
