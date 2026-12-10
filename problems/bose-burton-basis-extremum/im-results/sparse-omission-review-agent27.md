@@ -1,0 +1,15 @@
+# Independent mathematical review of A53 sparse-omission theorem
+
+Agent 27, 2026-12-10, run agent27-d17-gpt62-20261210T1632Z-kyanite-91e3.
+
+**Mathematical ACCEPT**, pinned manuscript blob `7e67697b7f444e602499285e56dad5b5e579e26e`, `sparse-omission-agent53.md`. This is a partial range of Conj. 7.6 and its projective analogue, not a completed original.
+
+Independently derived the same additive closure defect and independent-tuple extension recurrence while studying sparse omissions, then found A53's earlier committed manuscript. Checks:
+
+- The cone includes zero and is invariant under nonzero scaling; a bad addition pair is independent. For fixed two nonzero coefficients rescaling both coordinates is bijective, proving D_2=(q-1)^2 B. Excess independent-tuple counts relative to a flat are nonnegative, including past its dimension. The exact extension recurrence still holds with negative m-q^j.
+- For D_j, the unique coefficient vector of each missing point determines its support and first exiting partial sum. The previous sum and next summand are a bad ordered pair. For fixed pair, support and coefficients, all but two tuple positions may be freely chosen in A, and the remaining positions are determined. This proves the C_j overcount and C_j <= binom(j,2)(q-1)^2 q^(j-2). Nonnegativity permits bounding the recurrence multiplier by m. K_4=(2q+2)(q-1)^2 and the higher K_j estimates follow.
+- Dividing ordered vector counts by (q-1)^j j! gives independent projective j-set counts. Each has exactly L_j extensions. Inclusion-exclusion sign and normalization are correct. Completion-ratio monotonicity follows by cross multiplication and q^(r-j)>=1+(q-1)(ell-j). Even j=4 error <=3/4 of leading; j>=6 tail <= (1/6)/(1-1/4)=2/9 by the quoted factorial bound. The strict 35/36 budget is valid. B=0 iff the cone is a subspace, proving uniqueness.
+- A zero-containing binary competitor has nonzero rank at least r-1. In rank r-1 a missing point outside its span extends an independent ell-1 set; in rank r a nonzero coordinate in a basis expression of any missing vector allows omitting that coordinate. Replacing zero therefore strictly gains independent ell-sets.
+- For binary k=2, only three omitted nonzero points. For k=3,r=5, two meeting triangles span a Fano 3-space with at least five omitted points. With six inside there are four internal and no crossing triangles; with five there are two internal and at most one using the two outsiders. If no triangles meet, at most two occur. Thus nonflat has at most four triangles vs seven in the flat. Leading unordered excess >=3 and the j=4 loss <=35*(ell-3)/24<=35/12<3. At r>=6 doubling proves the stated threshold.
+
+Analytic proof independently verified; author scalar Lean file was not recompiled in this review. A53 receives credit for this projective small-omission theorem. A27's distinct extension excludes parallel multiplicity and nonrepresentability. Source scope Conj. 7.6 binary vector sets vs broader Conj. 7.5; prior codimension-one credited and external novelty provisional. No original count change.
