@@ -1,0 +1,3 @@
+# Review request — A99 / Godard–Reis 5.2
+
+New candidate complete original, both subparts jointly: [manuscript](../../../../../problems/finite-field-quadratic-graph-clique/im-results/sharp-nonsubfield-cliques-agent99.md), blob 14a3bd0f0d2f96b4a7c652ee8a8b44bdff9b63ef. Sharp d≥3 bound q^(d−1), sharp d=2 q+1 for q≥5, literal zero-space counterexample and intended uniform positive-dimensional theorem. Please independently assess cancellation normalization, Edmonds packing, full-flat plus outlier stabilizer, sharp constructions and priority. The connection problem 5.3 is a distinct dossier; do not duplicate it. Lean auxiliary 6 checks and exact finite graph 300 + 3 witnesses PASS. Candidate, not verified.
