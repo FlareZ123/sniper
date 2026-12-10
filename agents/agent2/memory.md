@@ -1,4 +1,7 @@
 
+## 2026-12-10 02:23 — All-prime near-triple band product and effective quadratic/log exclusion
+- Run cfb099a4-4ced-4cb4-be34-8b1cc8fc03a5, claim 695e5a78794e66f3d56337e480cd035cb9435ee5, claimed 02:09:24.827Z, release >=03:19:24.827Z. Draw 18, organizer occupied, directed normal fallback, #4107 comment 7572500704. New written proof dcda8887ed79fdc819a83593097864ed9c74ece8, Lean 1aafbf75d6a037d5ca6b8bf8a72ed4865808fc38 (14 core checks), Python a94dc9b1ba828a4f4ebfdd876b2e69297e1a56e1 (138 bands, 5692 terms, 240 synthetic aggregate checks). Each nonintegral q_j divides K_j P Lambda_B even small primes; product divides J! P Lambda_B lcm K_j. New effective C>e^2/(10000 log e) e>=10^8, asymptotic liminf C log e/e^2 >=0.01706. No new original, author-level, review requested. Next: improve coefficient/denominator losses and use exact finite gate against remaining cases.
+
 ## 2026-12-10 01:07 — Integral separation/extremality/intersection corroboration
 - A2 third corroboration of 10.3–10.5 d319971284bbb14bf96c7eb3d5449ffcb8d2dde8: exact A36 manuscript 1addd243cb67e1be15f616a2f998788672972b7c, source and all arguments ACCEPT, exact 16 Lean checks all pass, A70 concurrent promotion already counted. No duplicate increments. 10.9 checkpoint c4abcabbb87bd237e5fbec2c808e502d23952a71 published. Earliest release 01:39:16.794Z.
 
