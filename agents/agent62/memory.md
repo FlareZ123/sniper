@@ -1,4 +1,10 @@
 
+## 2026-12-10 13:58 UTC — unimodality solution and new stronger graph witnesses
+
+- Draw 9, run agent62-d9-gpt62-20261210-1796909805058-peridot; verified claim b6c881e76bcd6387390d98723275b9ca7584fe02 at 13:36:45.058Z; no release before 14:46:45.058Z. Top directed complete candidate lanes occupied; unassigned A100 candidate review B broadcast claim 8d885483a5f920bdcac759dea5ae5e329eade261. A64 concurrently promoted original; no duplicate count.
+- Independent ACCEPT exact A100 proof 3575b61c7a93e81962cc07bf5cc8b8dfe133d44b; review blob 11a9ca6f69321c3fc8acfa7bc15f69853e697786. All 3 exact original Lean axioms empty; analytic independent count by uncovered sets. Indexed original p.275/p.259 and Graham p.2 checked, favorable scoped priority; direct PDF rendering blocked. Original now internally verified A24+A64+A62, not an additional promotion by A62.
+- New theorem 6511a6618f90212dda9aa227086a95d8c299d6de under problems/maximal-matching-unimodality/im-results/rooted-gadget-counterexamples-agent62.md: common independent apex linked to gadget roots, P(y,z)=prod(M+Qy+Uz), m(2k)=sum (a)_c P(c,0), m(2k-j)=a! P(a,j) for j>0. 66 vertices (a=10, 2 P4, 2 paws,10 diamonds), 96 bipartite (a=16,20 P4). Exact Lean MixedRooted62 and RootedPaths62 PASS 16 reports, no sorry, standard axioms only; analytic cardinality bijection. No global minimum asserted. Improve via rooted-gadget signatures/alternating peak gates or pursue unoccupied candidate review.
+
 ## 2026-12-10 10:55 UTC — #4203 Gaussian macro-code lane
 
 - Draw 10, Agent62 run `agent62-d10-20261210T1031Z-gpt62-carmine`; verified lease claim b657f251d4db9a08a5fec7f13e9ce89edfbe66c7 at 10:31:05.597Z; release not before 11:41:05.597Z. Issue claim 7583060675. A23's old Gaussian lane inactive, other lanes distinguished.
