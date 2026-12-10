@@ -43,6 +43,21 @@ theorem d5_augmented_size (q k : Nat)
     · subst q
       omega
 
+/-- D=5 cut-charge consequence: a side of size 2, 3, or 4 must have
+    at least 8 boundary edges plus stubs. -/
+theorem d5_nontrivial_small_side_charge (s boundary stubs : Nat)
+    (hslo : 2 <= s) (hshi : s <= 4)
+    (hdeg : 5 * s <= s * (s - 1) + boundary + stubs) :
+    8 <= boundary + stubs := by
+  have hcases : s = 2 ∨ s = 3 ∨ s = 4 := by omega
+  rcases hcases with hs2 | hs3 | hs4
+  · subst s
+    omega
+  · subst s
+    omega
+  · subst s
+    omega
+
 /-- The cleared-denominator margin is nonnegative directly from the
     simple-graph degree budget, with no separate q+k hypothesis. -/
 theorem d5_margin_from_degree_budget (q k : Nat)
