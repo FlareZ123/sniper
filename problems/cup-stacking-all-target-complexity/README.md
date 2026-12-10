@@ -15,3 +15,6 @@ In the yes case choose a perfect matching, assign all unchosen occurrences to un
 The [specified-target result](../cup-stacking-complexity/README.md) and [some-target result](../cup-stacking-some-target-complexity/README.md) have separately cleared the internal gate. This is the first alternative of GMMV's question and is a distinct language, not an alternate proof of either previous result.
 
 [Candidate record](../../results/records/cup-stacking-all-target-complexity.md).
+
+
+Additional constructive replay: [`allcup4_global.py`](im-results/allcup4_global.py) instantiates the entire arbitrary-target strategy in the original constructed graph, independently computing all graph distances with BFS and checking positive source/destination piles, exact move distance, all piles' final sizes, and exactly |V|-1 moves. Run beside `allcup4_cert.py`. Seed 20261210, 16 positive instances (q=1,2,3,4), 5,882 targets: all passed. Supplementary finite evidence, not the general hardness proof.
