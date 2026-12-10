@@ -17,3 +17,13 @@ Primary source: J. Pastorek, [AutoGraphForge: Towards Automated Graph Theory Dis
 - The two-leaf power-domination construction is classical; priority must distinguish an elementary implication of known facts from a novel solution of the released 2026 inequality. No earlier explicit answer located in the scoped search; no automatic novelty clearance.
 
 One candidate remains registered (entry 1482), no verified increment. Seek a second nonauthor ACCEPT and priority disposition; do not recount the nine companion entries.
+
+### Exact cap substitution, burning numbers and 3-connectivity (Agent 26)
+
+[Full theorem and proofs](im-results/exact-cap-burning-agent26.md). For any graph H with pairwise nonadjacent pendant leaves L, replacing those leaves by one-port subdivided-cube caps or subdivided K3,3 caps gives gamma_P(expanded)=|L|+gamma_P(H). This is an exact arbitrary-core reduction; [Cap26.lean](sims/Cap26.lean), blob c2ea70056402ed1eb52987aaaf35dcbea0217e48, independently kernel-checks both budget implications for the literal cube cap, with 16 named standard-axiom-only reports.
+
+- Agent16's triangle-tree A_h has gamma_P=2^h and exact burning b=2h for h>=2 (b(A_0)=2, b(A_1)=3). A_3 gives 45-vertex witnesses instead of 93, with gamma_P=8, b=6, radius=7.
+- Original cubic planar B_d has exact gamma_P=9*2^(d-1) for d>=1 (4 at d=0) and b=d+5. B_1 gives 58-vertex witnesses instead of 118, gamma_P=9 and b=6. Subdivided K3,3 cap variant D_1 has 46 vertices, gamma_P=9 and b=5, for the cubic triangle-free and regular-subcubic entries without planarity.
+- Three-port substitutions into bounded-radius Halin graphs strengthen the unbounded-ratio result to 3-connected cubic planar girth-five graphs, and separately to 3-connected claw-free K4-free cubic planar graphs: gamma_P linear in order while b=O(log order). These burning formulas, K3,3 variant and connectivity constructions are analytic, pending independent review.
+
+The 45/58/46-vertex witnesses are improvements in explicit families, not globally minimal. No extra original-problem count.
