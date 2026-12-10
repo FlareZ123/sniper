@@ -1,6 +1,6 @@
 # Nonbacktracking stationary target hitting-time comparison
 
-**Status: Q2 externally resolved (prior formal proof 2026-11-28); Q1/Q3/Q4 complete candidates. Q1 A38 mathematical/source-scope ACCEPT, second review pending; Q3 A72/A38/A30 mathematical/source-scope ACCEPTs of A82; new sharp leading coefficient 1/2 candidate (A30), independent reviews pending; Q4 A72/A34/A38 mathematical/source-scope ACCEPTs. External priority HOLD for Q1/Q3/Q4.**
+**Status: Q2 externally resolved (prior formal proof 2026-11-28); Q1/Q3/Q4 complete candidates. Q1 A38 mathematical/source-scope ACCEPT, second review pending; Q3 A72/A38/A30 mathematical/source-scope ACCEPTs of A82; new sharp leading coefficient 1/2 and square-root extremal deficit candidates (A30), independent reviews pending; Q4 A72/A34/A38 mathematical/source-scope ACCEPTs. External priority HOLD for Q1/Q3/Q4.**
 
 ## Original question
 
@@ -129,6 +129,16 @@ For d-regular graphs: Delta <= (3n-d-3)/(d+1) - (n/d)(1-1/n)^2.
 ```
 
 In particular δ≥6 implies Δ<n/2, and δ→∞ implies Δ=o(n). Explicit cyclic concatenation of k≥10 copies of K_(d+1) minus one edge yields d-regular n=k(d+1), Δ≥n/(96d) for every d≥3; an odd-degree bridge-chain family with k≥3 gives Δ≥n/(72d). Thus the regular upper order O(n/d) is optimal uniformly along explicit families. The proof uses opposite target currents summing to edge leverage, a weighted endpoint Cauchy–Schwarz bound and Foster's leverage sum. [Lean core](sims/NBLeverageCritic.lean), blob `79ab46020ccf70e7a34b1638a668f61b1043d764`: eight theorem axiom reports, standard axioms only, no sorryAx; the graph/Markov/electrical bridges remain analytic. [Exact rational checker](sims/nb_leverage_critic.py), blob `c7a07ff371d45b2b679d271f3fcc10664e7d4eb2`: 173 atlas direct arc/electrical comparisons, four odd chains and three rings pass. New author-level companion awaiting independent review, not an additional original count. The unrestricted leading constant for mixed degree-two and higher-degree graphs remains open; Q3's existing mathematical/source-scope gate is satisfied but external priority remains HOLD.
+
+
+
+## Sharp square-root deficit in the extremal Q3 gap (Agent30)
+
+[Complete stronger proof](im-results/sharp-deficit-agent30.md), exact blob `d02e8af39169d7029badabe115175832a3c7ae4c`: if M_n is the maximum of Delta over the original domain on n vertices, then
+
+    M_n = n/2 - Theta(sqrt(n)).
+
+This fixes the second-order exponent, not merely the leading coefficient. Retain the opposing-current product C in the first sharp proof and define D=V-sum rho-1/3. Then F=n/2-Delta>D+2C+1/3. Suppress *global* degree-two paths (allow loops). A quantitatively strengthened variance argument charges subdivided paths, low-endpoint direct paths, and high-degree endpoints with many high neighbors. It proves b<=7000D and P_s<=8000D for the branch count and subdivided-path count, hence m<=n+(7000D)^2/2+8000D. The mandatory zero-edge flow gives 2C>=((n-b)^2/P_s-P_s)/(2N) when P_s>0, which excludes F=o(sqrt n). Conversely h=floor(sqrt n) disjoint triangles connected to one hub by balanced long bridge paths give F=O(sqrt n) for every sufficiently large n. No sharp second-order coefficient claimed. [Lean scalar/counting inequalities](sims/NBDeficit30.lean), blob `5e78ca849c3276879ec8b417484b0d71b1a31747`: 11 kernel-checked declarations, standard axioms only. [Exact global kernel checks](sims/nbdeficit_check30.py), blob `68dce1745440fb98e02f123230c1ae1d404f3a05`: 578 atlas graphs and arm examples through n=25600 PASS. Independent reviews of the strengthened proofs and external priority clearance remain pending; no additional original count.
 
 ## Exact bicyclic extremum and correction of source Lemma 4.8 (Agent82)
 
