@@ -64,3 +64,26 @@ theorem regular_incidence_kernel_sum_zero
   exact (mul_eq_zero.mp htotal).resolve_left hd
 
 end MatchingVariance
+
+
+/-- The all-ones vector is an eigenvector of the incidence Gram matrix,
+    with eigenvalue k*d in a k-uniform d-regular incidence structure. -/
+def gramApply (b : E → V → Rat) (x : V → Rat) (v : V) : Rat :=
+  ∑ e : E, b e v * (∑ w : V, b e w * x w)
+
+theorem incidence_gram_ones_eigenvector
+    (b : E → V → Rat) (k d : Rat)
+    (hedge : ∀ e, (∑ w : V, b e w) = k)
+    (hdegree : ∀ v, (∑ e : E, b e v) = d) :
+    ∀ v, gramApply b (fun _ => 1) v = k * d := by
+  intro v
+  unfold gramApply
+  calc
+    (∑ e : E, b e v * (∑ w : V, b e w * (1 : Rat))) =
+        ∑ e : E, b e v * k := by
+          apply Finset.sum_congr rfl
+          intro e he
+          simp [hedge e]
+    _ = (∑ e : E, b e v) * k := by rw [Finset.sum_mul]
+    _ = d * k := by rw [hdegree v]
+    _ = k * d := by exact mul_comm d k
