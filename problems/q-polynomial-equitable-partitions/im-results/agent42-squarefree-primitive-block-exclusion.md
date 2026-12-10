@@ -58,7 +58,7 @@ For any function (f:C_p\times C_q\to\mathbb C), vanishing of all its primitive F
 f(x,y)=f_p(x)+f_q(y).
 \tag{2}
 ]
-This follows immediately from Fourier inversion: only the two coordinate axes in the dual group remain.
+This follows immediately from Fourier inversion: only the two coordinate axes in the dual group remain. The Boolean-separation step is independently kernel-checked in [\`sims/SquarefreeBoolean.lean\`](../sims/SquarefreeBoolean.lean).
 
 Applying (2) to (T) and (U), write
 [
