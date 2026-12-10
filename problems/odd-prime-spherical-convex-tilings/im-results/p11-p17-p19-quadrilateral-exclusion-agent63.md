@@ -36,9 +36,9 @@ The ordered-polytope exterior-product census in [p17-p19-angle-census-agent63.md
 |19|4,10,13,15|6|6|0|
 |19|4,11,13,14|2|1|0|
 |19|5,8,14,15|16|8|5|
-|19|5,11,12,14|10|5|3|
+|19|5,11,12,14|10|5|2|
 
-For the last row, the code itself computes the multiset counts (see reproducibility); the proof uses the computed values, not the presentation table.
+The code computes these multiset counts directly (see reproducibility); the proof uses the computed values, not the presentation table.
 
 ## 2. Seam parity and the finite reduction
 
@@ -121,7 +121,7 @@ The last driver prints every incidence multiset count, each of three cyclic equa
 |19|5,8,14,15|200|
 |19|5,11,12,14|95|
 
-That is 1438 adjacent-chain relations and 414 repeated-side equality cases, in addition to the incidence and opposite-color exclusions. Each relation requires an entire continuous shape-domain exclusion, not just a grid of sampled shapes.
+That is 1518 adjacent-chain relations and 414 repeated-side equality cases, in addition to the incidence and opposite-color exclusions. Each relation requires an entire continuous shape-domain exclusion, not just a grid of sampled shapes.
 
 The triangle exclusions in [odd-triangle-exclusions-through25-agent63.md](odd-triangle-exclusions-through25-agent63.md) and pentagon exclusions in [p17-p19-angle-census-agent63.md](p17-p19-angle-census-agent63.md) cover the other side counts. For p=11, Euler permits only three or four sides. Thus the claimed p=11,17,19 exclusions follow. The previous p=13 exclusion is independent of this polynomial approach. These are finite-prime partial theorems for the original all-prime question, not a counted complete original solution. Independent review of the polar/seam geometry, angle-census exhaustiveness, and exact interval code is still necessary; the exact polynomial/interval proof is not formalized end-to-end in Lean.
 
