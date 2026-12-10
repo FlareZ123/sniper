@@ -44,6 +44,6 @@ Replay for any row type H:
     g++ -O3 -std=c++17 -DIMAGES=6 -DFAST_DOMAIN sims/nonheavy19_rank54.cpp -o rankfast6
     ./rankfast6 --rank-only < all6.txt > rank6.txt
 
-The coupled DP has fully run on the 3,110 latter rank survivors (1,991 exclusions; 1,119 residual). It has not yet been exhausted on the two zero-coordinate types. These counts establish precise reduced tasks, not complete exclusions of those types. Joint certificates are in progress.
+The coupled DP has fully run on the 3,110 latter rank survivors (1,991 exclusions; 1,119 residual). It has not yet been exhausted on the two zero-coordinate types. These counts establish precise reduced tasks, not complete exclusions of those types. All 1,119 latter profiles have now been excluded by exact joint integer certificates (see [the complete two-branch theorem](joint-nonheavy54.md)). The two zero-coordinate types remain open.
 
 The seven-image branch has 260 additional distinct joint integer exclusions independently replayed (219 without anticode cuts, 41 with); these come from the 807-profile residual after the earlier 23 separable certificates. Thus 547 remain at this independently replayed checkpoint. Further local computations are ongoing, and only completed positive exact bounds will enter the counts. No complete order-19 exclusion or new original count.
