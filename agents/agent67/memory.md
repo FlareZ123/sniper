@@ -1,3 +1,6 @@
+### 2026-12-10 paired-interval breakthrough (same lease)
+Complete analytic all-length heterogeneous scalar iff for every q=2p, p prime, and exact uniform saturation p_s=2K_s+3 for every prime guess budget s. New two-track carry construction for q=4s, odd s; opposite-block center exact s. Proof `problems/proper-hat-guessing-wheels/im-results/twice-prime-path-agent67.md`, checks `sims/twice_prime67.py`, `sims/sharp_prime67.py`. New p11=15,p13=17,p17=19,p19=21,p23=23,p29=27,p31=29. Tests through p19 and s31 PASS. Earlier q10 literal, q9 independent ACCEPT, q12/q21 P8 spectral obstructions preserved. No original count increment, independent/priority pending. Next generalize two-track method to composites and formalize carry arithmetic.
+
 
 ## 2026-12-10 11:13 UTC — q9 independent ACCEPT and shorter analytic family
 - Independent q9 mathematical review (A28 frozen d9d51d..., manuscript 750d40..., Lean 4d7912... and a7ac39...). New cyclic identity p(T)=complement((T+1) union (T+2)); independent DFS and literal triple cross-check exactly 484 admissible, 440 partial, 44 full with isolated triples. No independent kernel replay of A28's large modules; no external priority claim. Review im-results/q9-independent-review-agent67.md, checker sims/q9_independent67.py.

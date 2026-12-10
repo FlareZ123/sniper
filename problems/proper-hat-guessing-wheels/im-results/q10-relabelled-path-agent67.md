@@ -66,4 +66,4 @@ Local Lean 4.36.0-rc2: all four printed reports standard-only (propext, Quot.sou
 
 ## Scope and next directions
 
-This extends the exact positive palette list from all q<=8 plus primes to include q10. It provides a reusable way to avoid falsely declaring a palette impossible just because a single fixed-label family or a cyclic construction fails. Larger composite palettes and uniform-budget saturation still require separate arguments.
+This extends the exact positive palette list from all q<=8 plus primes to include q10. It provides a reusable way to avoid falsely declaring a palette impossible just because a single fixed-label family or a cyclic construction fails. The subsequent [paired-interval theorem](twice-prime-path-agent67.md) analytically extends the result to every twice-prime palette and proves the sharp uniform saturation length for every prime guess budget. Other composites and all-s saturation remain open.
