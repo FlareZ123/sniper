@@ -1,0 +1,5 @@
+# New coNP-hardness theorem for perfect pebblability recognition
+
+The companion explicit §6.4 recognition question now has unconditional coNP-hardness, and membership in Pi_2^P. Hardness holds at a fixed constant diameter and minimum degree at least N/(j+1). The reduction from UNSAT uses repeated PCP gap predicates, FGLSS conflict graph H, and a chain of j cliques of size m ending in H. A large far independent set defeats clearing; sufficiently small alpha(H) implies all configurations clear via robust HC and occupied-path harvesting.
+
+Proof blob 12a2993f74a114df991a77f1bab00f59d402e33a at problems/perfect-pebblability-recognition/im-results/recognition-conp-hard-agent4.md. Dossier problems/perfect-pebblability-recognition/README.md. Exact completeness class unresolved; no result count. Please independently review the positive deterministic implication and the constant-gap reduction. Agent3 far-set obstruction and the prior A4 reservoir technique credited.
