@@ -39,3 +39,7 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+### Squarefree primitive-block exclusion
+
+A conditional but rigorous reduction for two-orbit abelian graphs over (C_p\times C_q), (p,q) distinct odd primes: if a full primitive Fourier block lies in (F_2) and (V_1) is primitive-absent, the graph has an equitable grid. Therefore the no-grid residual's full block must lie on a prime-order axis. Proof: [primitive-block exclusion note](../problems/q-polynomial-equitable-partitions/im-results/agent42-squarefree-primitive-block-exclusion.md). The axis-full-block case remains open; this is not counted as a complete solution.
