@@ -10,6 +10,37 @@ from time import monotonic
 
 old_masks=base.new_masks
 
+class SafeLP(LP):
+    """Scale exact integer rows before converting to the proposal solver.
+    LP.verify continues to check the original integer rows exactly."""
+    def scaled(self):
+        rows=[];rhs=[]
+        for a,b in zip(self.A,self.b):
+            d=max(1,abs(b),*(abs(x) for x in a))
+            rows.append([float(F(x,d)) for x in a]);rhs.append(float(F(b,d)))
+        return np.array(rows,dtype=float),np.array(rhs,dtype=float)
+    def solve(self):
+        from scipy.optimize import linprog
+        A,b=self.scaled()
+        return linprog(np.zeros(self.n),A_ub=A,b_ub=b,bounds=[(None,None)]*self.n,method='highs')
+    def farkas(self):
+        from scipy.optimize import linprog
+        A,b=self.scaled()
+        r=linprog(b,A_eq=np.concatenate((A.T,np.ones((1,len(b)))),axis=0),b_eq=np.r_[np.zeros(self.n),1],bounds=(0,None),method='highs')
+        if r.status!=0 or r.fun>=-1e-10:return None
+        inds=[i for i,v in enumerate(r.x) if v>1e-10]
+        mat=sp.Matrix([[self.A[i][k] for i in inds] for k in range(self.n)])
+        for v in mat.nullspace():
+            if all(x<=0 for x in v):v=-v
+            if all(x>=0 for x in v) and sum(x*self.b[i] for i,x in zip(inds,v))<0:
+                coeff=[F(int(x.p),int(x.q)) for x in v]
+                den=lcm(*(x.denominator for x in coeff));num=[int(x*den) for x in coeff];g=gcd(*num) or 1
+                res=[(i,x//g) for i,x in zip(inds,num) if x]
+                assert self.verify(res)
+                return res
+        return None
+
+
 def graph_gram(G,ctx):
     """Ground at cycle vertex 0; unknown covariance only on unsaturated vertices.
     All known edges and all stubs have separate length-1/2 label variables.
@@ -32,7 +63,7 @@ def graph_gram(G,ctx):
     ei={e:n0+i for i,e in enumerate(edges)}
     st=[(x,k) for x in front for k in range(3-len(G[x]))]
     si={e:n0+len(edges)+i for i,e in enumerate(st)}
-    lp=LP(n0+len(edges)+len(st))
+    lp=SafeLP(n0+len(edges)+len(st))
     def edge(x,y):return ei[tuple(sorted((x,y)))]
     def rr(x,y):
         a=[u-v for u,v in zip(Z[x],Z[y])]
@@ -151,7 +182,7 @@ def deep_relax(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx):
     # Two independent Loewner tests:
     # M >= F diag(1/(6-k)) F^T, and
     # R0 >= U F diag(1/(6-k)) F^T U^T by Woodbury and Edeep <= Ddeep.
-    n=len(cand);lp=LP(n)
+    n=len(cand);lp=SafeLP(n)
     for j,(ns,_,v) in enumerate(cand):lp.bounds(j,0,min(s[i] for i in ns))
     for i in active:lp.eq([(j,1) for j,(ns,_,v) in enumerate(cand) if i in ns],s[i])
     for i,j in combinations(active,2):

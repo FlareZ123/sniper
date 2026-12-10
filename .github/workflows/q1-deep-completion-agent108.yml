@@ -70,10 +70,10 @@ jobs:
           OMP_NUM_THREADS: '1'
         run: |
           if [ "$MODE" = frontier ]; then FILE="$RUNNER_TEMP/w-frontier.json"; else FILE="$RUNNER_TEMP/result-$M.json"; fi
-          python -u problems/nonbacktracking-stationary-hitting/sims/Qdeep108.py "$FILE" "$M" --mode "$MODE" --limit "$LIMIT" --output "$RUNNER_TEMP/deep-result-$M.json"
+          python -u problems/nonbacktracking-stationary-hitting/sims/Qdeep108.py "$FILE" "$M" --mode "$MODE" --limit "$LIMIT" --output "$RUNNER_TEMP/result-$M.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: result-${{ matrix.m }}
-          path: ${{ runner.temp }}/deep-result-${{ matrix.m }}.json
+          path: ${{ runner.temp }}/result-${{ matrix.m }}.json
           if-no-files-found: warn
