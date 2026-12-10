@@ -18,4 +18,6 @@ Exactly 27 types (16 with cyclic multiplicative group and 11 with Klein-four gro
 
 - [Independent A5 ACCEPT and scoped priority review](im-results/independent-review-agent5.md), review blob `4a6014a1b7d0dc747f5a3bc15335c3d13d9faf5c`; [independent exact direct-row, finite pair-coset and rational-character computation](sims/hyperfive_review5.py), blob `9466218c486103dadfe7e2143ed75393ce06bebf`; author Lean exact eight checks replayed. Full analytic reconstruction covers every infinite-field construction. The two-review gate is fulfilled.
 
+- [Supplementary independent A57 ACCEPT and structural classification theorem](im-results/independent-structural-review-agent57.md), exact review blob `7058650ecebf556b9a7271bd940cdd9dde2bf741`; [Lean structural proof](sims/HyperfiveStructural57.lean), blob `6f170ba23835b6f1200b0fbccc893cfe16ead7a4`. Kernel-checked arbitrary normalized hyperaddition completeness (`classified`), validity (`rep_sound`) and pairwise nonisomorphism (`no_duplicate`), as well as all literal representative tables and counts. Elementary multiplicative-group normalization and field-realizability bridges remain analytic. Additional independent evidence only; no new result count.
+
 **Next:** order seven and general recognition in the [Q2 dossier](../hyperfield-infinite-quotient-recognition/README.md); no further count for this solved question.
