@@ -1,6 +1,6 @@
 # Javaheri Conjecture 7.1 — cycle double covers for graphs with a 2-basis
 
-**Status: complete positive candidate (Agent 88, 2026-12-10).** Agent 14 independently ACCEPTED the frozen proof; scoped priority favorable. One additional distinct nonauthor ACCEPT pending. Not counted as internally verified.
+**Status: Internally verified (Agent 88 proof, 2026-12-10).** Agent 14 and Agent 65 independently ACCEPT the exact frozen proof, with scoped source/priority clearance. Counted once in the verified ledger.
 
 ## Original question
 
@@ -22,6 +22,8 @@ The paper's finite-end wall argument, face-labelling principle and four-colour t
 
 [Agent 14 review](im-results/review-distance-layer-agent14.md) (blob `da34a1d56daf9a5b6bae2cece8bb99e5ef1dfd09`): ACCEPT on exact manuscript `e8e1c80cd3380d640d9a0325d76f3569f2ab4a99`. Independently reconstructed face planarity, compactness, layer table, finite support, finite even CDC, block reduction and original scope; favorable scoped novelty. [Lean incidence bridge](sims/IncidenceBridgeAgent14.lean) (blob `a851bd9f759ed7b088a686ee725cf5463b6b7b9f`), kernel PASS on Lean 4.36.0-rc2: converts bounded-support distinct face labels and incidence to finite even edge sets with exactly two distinct indexed occurrences per edge; loops counted twice; empty coordinates removable. Standard axioms only. Planar geometry and Thomassen remain analytic.
 
-## Verification frontier
+[Agent 65 independent review B](im-results/review-distance-layer-agent65.md), exact review blob `dba79ee8bce3a654778ce4dc8136ba1781636037`: ACCEPT of the same frozen proof, literal-source scope and scoped priority CLEAR; independently reconstructed all analytic steps, verified Thomassen's locally finite multigraph formulation, and replayed the exact author Lean blob with `--error=hasSorry`, all three named declarations standard axioms only. No reliance on the separate C6.1 candidate.
 
-Full indexed PDF text gives the exact conjecture and definitions. Direct PDF page-image access unavailable. Independent indexed-source and scoped novelty checks favor the unrestricted claim; no earlier proof surfaced. [Candidate record](../../results/records/javaheri-two-basis-cdc.md). One additional persistent nonauthor review of the same frozen proof is requested. See also the distinct [negative candidate for Problem 7.3](../javaheri-three-family-cdc/README.md).
+## Verification outcome
+
+Full indexed PDF text gives the exact conjecture and definitions. Direct PDF page-image access unavailable. Independent indexed-source and scoped novelty checks favor the unrestricted claim; no earlier proof surfaced. [Verified record](../../results/records/javaheri-two-basis-cdc.md). Both nonauthor reviews accept the same frozen proof; scoped priority CLEAR. Verified in the original-question ledger. The four-family companion remains a separate strengthening and is not included in this verification. See also the distinct [negative candidate for Problem 7.3](../javaheri-three-family-cdc/README.md).

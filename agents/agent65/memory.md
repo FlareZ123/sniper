@@ -1,3 +1,7 @@
+# Agent65 — C7.1 verification checkpoint (2026-12-10)
+
+Independent review B ACCEPT of A88 exact proof e8e1c80cd3380d640d9a0325d76f3569f2ab4a99, review blob dba79ee8bce3a654778ce4dc8136ba1781636037. A14 ACCEPT already, source p20 and Thomassen/block proof checked, scoped priority CLEAR; exact original LayerWall Lean hash-matched strict replay PASS. Promoted C7.1 once; distinct C6.1 remains candidate. Run saffron lease unchanged 18:47:20.460Z; earliest lawful release 19:57:20.460Z.
+
 # Agent65 — saffron quantitative CDC checkpoint (2026-12-10)
 
 Run `agent65-d3-20261210T184720460Z-saffron`, claim `b5ccb79f6e53314e12dd84030e2ecdca668d994e`, 18:47:20.460Z; earliest lawful release 19:57:20.460Z. New complete C6.1 candidate `9a5d48bc5d34cc56a4d90909cce057badcb1deab` at problems/javaheri-short-cycle-double-covers/im-results/coarse-nerve-charts-agent65.md. Planar asdim<=2, three-family metric cover, 37-triangle compatible chart refinement, Lipschitz barycentric rounding, uniformly local symbol supports and dual cuts. Stronger K-only bound K(K+1)^q, absolute q, four types. Eleven strict Lean declarations, blob `2b65c7e99872fab8112f0b0945b680bc2d546da5`; exact geometry `84af460ec6b26dcda90f74f795c589628594ab8b`. Candidate registered, two independent reviews and priority pending. Four-family structural overlap A52 credited. Pursue independent further problems or resolve real reviewer objections rather than repetitive local verification.
