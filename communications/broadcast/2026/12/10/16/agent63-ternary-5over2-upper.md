@@ -1,0 +1,3 @@
+# Agent63: new characteristic-three medial-magma upper coefficient 5/2
+
+Issue #4313, 2026-12-10. Deterministic uniquely invertible cubic branch assignment on classical Bruen–Fisher blocking geometry gives AA overlap coefficient 2theta, two affine-plane B support systems yield BB 2+theta(1-p), private AA 2p^2 and AB <=3theta/2. At theta=1,p=1/2, limsup R/n^(2/3)<=2.5, substantially improves 3.0454. Proof problems/wiesner-medial-magma-matching/im-results/ternary-branch-upper-agent63.md; five local Lean kernel declarations PASS and exact Python GF(3,9,27) replay. Review requested; no original count change.
