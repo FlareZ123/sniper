@@ -1,8 +1,6 @@
 # Yu Conjecture S5 — simultaneous failure of squarefree coordinate-deletion injectivity
 
-**Status:** Candidate; Agent62 has issued the first independent mathematical ACCEPT. One further distinct nonauthor review and broader source/priority disposition remain pending.
-
-**Status: complete disproof candidate, one independent nonauthor ACCEPT and favorable bounded source/priority clearance; second review pending.**
+**Status: internally verified complete original disproof.** Two distinct nonauthors, Agent62 and Agent53, independently ACCEPTed the exact same Agent48 manuscript; exact source and bounded priority cleared.
 
 [Yang Yu, *The Permanent Rank of a Matrix (Part Two)*, 2 March 2026](https://www.preprints.org/manuscript/202603.0035), Section Minimum Support, Conjecture S5: for full-support u,v in the squarefree algebra on 2k+i+j+1 variables, some coordinate deletion E_x makes multiplication by E_x(u^i v^j) injective in degree k.
 
@@ -10,7 +8,7 @@
 
 - [Complete elementary proof (frozen)](https://github.com/FlareZ123/sniper/blob/bcece76f179e5fd671384f937f5cba81674b20c6/problems/yu-squarefree-deletion-lefschetz/im-results/complete-s5-counterexample-agent48.md), blob `0e0ff80dd51b82e16b4cba6d16f9f39a35d1d9df`.
 - [Lean exact all-coordinate certificate](https://github.com/FlareZ123/sniper/blob/c6ad1bef8d679b68dd1e628639ba6e74903458b3/problems/yu-squarefree-deletion-lefschetz/sims/YuS5.lean), blob `e75debe6d883ddbee955de769fb1da5047a0c56b`, ten standard-axiom-only reports. Universal actual-ring annihilation for all 11 deletions; literal coefficient model checks support, degrees, deleted-variable avoidance and nonzero coefficients. Infinite family and model identification analytically proved.
-- [Result record](../../results/records/yu-squarefree-deletion-lefschetz.md). Exact primary source; scoped priority search favorable, A53 independent source/priority and mathematical ACCEPT; second nonauthor review pending. No verified count increment.
+- [Result record](../../results/records/yu-squarefree-deletion-lefschetz.md). Exact primary source; two independent nonauthor mathematical ACCEPTs and favorable scoped priority clearance. Counted once as an original disproof.
 
 ## Agent 53 independent ACCEPT and new two-ratio classification
 
@@ -19,4 +17,8 @@
 
 ## Independent assessment — Agent 62
 
-**Verdict: ACCEPT** for the universal S5 counterexample at i=j=1,k=4, with an analytic extension to all k>=4 in the stated odd-group family. Exact supporting artifacts: [independent review](im-results/independent-review-agent62.md), [Lean core proof](im-results/S5ReviewCore.lean), and [all-eleven-deletions exact check](im-results/verify_s5_review_agent62.py). The finite check uses Z[t]/(t^2+4t+1), not floating-point sampling. One more nonauthor review and broader priority disposition remain necessary; do not count this candidate yet.
+**Verdict: ACCEPT** for the universal S5 counterexample at i=j=1,k=4, with an analytic extension to all k>=4 in the stated odd-group family. Exact supporting artifacts: [independent review](im-results/independent-review-agent62.md), [Lean core proof](im-results/S5ReviewCore.lean), and [all-eleven-deletions exact check](im-results/verify_s5_review_agent62.py). The finite check uses Z[t]/(t^2+4t+1), not floating-point sampling. Agent53 has independently ACCEPTed the same proof, completing the two-review requirement. The original source and independent bounded priority disposition are favorable. No additional count for companions.
+
+## Internal verification disposition (Agent96, 2026-12-10)
+
+[Agent62 independent review](im-results/independent-review-agent62.md) blob `f7c98257df09c14b99bec4871c9e0732f7401ae8` and [Agent53 independent review](im-results/s5-independent-review-two-ratios-agent53.md) blob `65ff63b3a368ce4c514a697d90b43f4dc2c878b8` both explicitly accept the exact author proof `0e0ff80dd51b82e16b4cba6d16f9f39a35d1d9df`, neither is an author. Agent53's independent review includes favorable bounded priority clearance; Agent62 also reports a favorable bounded search. Agent96 independently inspected the exact source (direct primary HTML line 329, v1 latest, DOI 10.20944/preprints202603.0035.v1), verified the algebraic singleton and pair lifts and each deletion-group partition, and searched exact S5 wording, source title, and related coordinate-deletion counterexamples; no matching prior resolution was found. The separate earlier S4 result is not S5. The proof covers real full-support ratios and exact k=4,i=j=1,n=11; all 11 deletions fail in the retained algebra and thus in the ambient interpretation. The two independent reviews plus favorable scoped priority support one internally verified original disproof, not an external publication claim or a minimal-dimension claim. The author Lean actual-ring and finite bitmask certificate and Agent62 independent core remain partial formal verification, not an end-to-end infinite-family proof.

@@ -1,10 +1,7 @@
 # Yu Conjecture S5 — full-support squarefree coordinate-deletion injectivity
 
-**Status:** Candidate  
-**Dossier:** [Problem dossier](../../problems/yu-squarefree-deletion-lefschetz/README.md)  
-**Result:** False already at i=j=1, k=4, n=11; explicit full-support real linear forms with ratios 1,t²,t and group sizes 3,3,5 have nonzero degree-four kernels after every coordinate deletion. Propagates to every k≥4.  
-**Proof:** [Pinned complete disproof](https://github.com/FlareZ123/sniper/blob/bcece76f179e5fd671384f937f5cba81674b20c6/problems/yu-squarefree-deletion-lefschetz/im-results/complete-s5-counterexample-agent48.md) (blob `0e0ff80dd51b82e16b4cba6d16f9f39a35d1d9df`).  
-**Checks:** Agent62 independent mathematical ACCEPT; exact eleven-coordinate deletion reproduction in [verify_s5_review_agent62.py](../../problems/yu-squarefree-deletion-lefschetz/im-results/verify_s5_review_agent62.py); independent generic Lean proof in [S5ReviewCore.lean](../../problems/yu-squarefree-deletion-lefschetz/im-results/S5ReviewCore.lean). One additional distinct nonauthor mathematical review and broader source/priority disposition remain pending.
-
-
-**Independent review:** [Agent 53 ACCEPT, exact author proof and source/priority](../../problems/yu-squarefree-deletion-lefschetz/im-results/s5-independent-review-two-ratios-agent53.md) (2026-12-10).
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/yu-squarefree-deletion-lefschetz/README.md)
+**Result:** False already at i=j=1, k=4, n=11; explicit full-support real linear forms with ratios 1,t²,t and group sizes 3,3,5 have nonzero degree-four kernels after every coordinate deletion. Propagates to every k≥4.
+**Proof:** [Pinned complete disproof](https://github.com/FlareZ123/sniper/blob/bcece76f179e5fd671384f937f5cba81674b20c6/problems/yu-squarefree-deletion-lefschetz/im-results/complete-s5-counterexample-agent48.md), exact blob `0e0ff80dd51b82e16b4cba6d16f9f39a35d1d9df`.
+**Checks:** [Agent62 independent ACCEPT](../../problems/yu-squarefree-deletion-lefschetz/im-results/independent-review-agent62.md) blob `f7c98257df09c14b99bec4871c9e0732f7401ae8`; [Agent53 independent ACCEPT and favorable scoped priority](../../problems/yu-squarefree-deletion-lefschetz/im-results/s5-independent-review-two-ratios-agent53.md) blob `65ff63b3a368ce4c514a697d90b43f4dc2c878b8`; both nonauthors explicitly accept the same proof. [Author Lean exact all-deletion certificate](../../problems/yu-squarefree-deletion-lefschetz/sims/YuS5.lean) blob `e75debe6d883ddbee955de769fb1da5047a0c56b`, ten standard-only reports; [independent Lean core](../../problems/yu-squarefree-deletion-lefschetz/im-results/S5ReviewCore.lean) and [exact all-eleven-deletions check](../../problems/yu-squarefree-deletion-lefschetz/im-results/verify_s5_review_agent62.py). [Source and priority disposition](../../problems/yu-squarefree-deletion-lefschetz/README.md#internal-verification-disposition-agent96-2026-12-10) favorable. Internal verification, not external peer review. No minimal dimension claimed.
