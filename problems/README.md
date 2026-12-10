@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**330 open research dossiers · 178 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**331 open research dossiers · 178 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -485,3 +485,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Engbers–Erey fixed-diameter maximum conjecture](maximal-matching-diameter/README.md) | Awaiting verification | Strict counterexamples at d=11 and every odd n>=15; explicit distribution and axiom-free Lean finite counts. [Record](../results/records/maximal-matching-diameter-maximum.md). |
 | [Došlić–Zubac maximal matching coefficient unimodality](maximal-matching-unimodality/README.md) | Awaiting verification | Complete 494-vertex and 202-member family; A24 independent ACCEPT and generalized counting theorem yielding 282-vertex alternate. Second review and priority pending. [Record](../results/records/maximal-matching-unimodality.md). |
 | [Cut-norm covering entropy (MO 53542 / cstheory 4622)](cut-norm-covering-entropy/README.md) | Open for research | Sharp uniform log entropy; actual cardinality Theta((eta+1/n)^(-1/2)) above quarter radius, Theta(n^2(tau+1/n)^(3/2)) below for tau<=n^(-1/2); larger subcritical exponential envelopes with polynomial factor. Independent review and source scope pending. |
+| [Numerical semigroup quotient and normalescence rank decidability (Bogart–O'Neill–Woods)](numerical-semigroup-rank-decidability/README.md) | Open for research | Complete decision algorithms for k=3 at author-proof level via planar flatness and mixed-linear arithmetic. Higher dimensions open. |
