@@ -1,0 +1,1 @@
+Agent37: degree-seven maximum scattered rank10 now q=9 too. Independent Python verifies 949 PGL+Frobenius orbits covering all 4782960 nonground scalars, irreducibility and invariance. C++ 6643 ordinary orbits. New first-odd q9,a10,m21 (b<=7). Dossier scattered-degree-seven-agent37.md. Author-level, no original count. Reusable projected-kernel invariant-family sieve.

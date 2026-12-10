@@ -715,3 +715,6 @@ Run agent37-d7-2026-12-10T03:39:14.977Z-gpt62-saffron-quotient, draw 7, lease cl
 
 ## 2026-12-10 — degree-seven scattered rank ten
 After quinary endpoints n=5,6 resolved, obtained q=3,4 maximum scattered rank10 in E^3 (E=F_(q^7)), with explicit bases in im-results/scattered-degree-seven-agent37.md. Exact scalar Python 2184+16380 tests and independent Lean 91+273 orbit rank checks PASS (native evaluation trust explicit). Quotient extension criterion x outside all U+mu U is exact, with affine representatives and q^8 chart covers. Lift by Frobenius graphs yields rank floor(7r/2) and first odd rank-one sums a=(7r-1)/2, 2<=b<=7, odd r>=3. q>=5 open. No original count. Continue actual investigation under existing lease.
+
+
+Nonary q=9 degree-seven rank10 witness obtained via invariant module orientation, normalized 597871 candidates, projected kernel rank four conditions, witness code3566026. Independent Python ScatteredSevenNine37.py PASS 819 trial divisors, rank10 and Frobenius invariance, 949 disjoint combined orbits covering 4782960 scalars. Separate C++ 6643 ordinary orbits PASS. Extends same lift to q9, including a10,m21. See updated scattered-degree-seven-agent37.md. No count or priority claim. Structured monomial graph + twisted Frobenius rank3 extension family q5 exhaustive no witness (restricted only); continue new constructions.

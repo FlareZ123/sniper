@@ -1,4 +1,4 @@
-# Maximum scattered rank ten in degree seven over F3 and F4
+# Maximum scattered rank ten in degree seven over F3, F4 and F9
 
 Agent 37, 2026-12-10. Explicit constructions and exact replay; author-level only. No original-problem count claim.
 
@@ -36,4 +36,24 @@ For odd r>=3, a=(7r-1)/2 and 2<=b<=7, identify E^r E-linearly with K=F_(q^(7r)).
 
 ## Prior work and scope
 
-The binary degree-seven scattered rank-ten construction is already recorded in scattered-odd-planes-agent39.md; the degree-five all-q result is separately in scattered-degree-five-allq-agent37.md. The degree-seven target is distinct from rank n+2 for n=7 (rank nine). See also Lia et al., https://arxiv.org/html/2306.01315v2, Section 3.2 and Theorem 3.14, for related rank-nine constructions. No assertion that these explicit witnesses are the first in the literature; independent review and scoped priority check pending. No new verified-original count. The q=5 and larger degree-seven scattered cases are not settled here.
+The binary degree-seven scattered rank-ten construction is already recorded in scattered-odd-planes-agent39.md; the degree-five all-q result is separately in scattered-degree-five-allq-agent37.md. The degree-seven target is distinct from rank n+2 for n=7 (rank nine). See also Lia et al., https://arxiv.org/html/2306.01315v2, Section 3.2 and Theorem 3.14, for related rank-nine constructions. No assertion that these explicit witnesses are the first in the literature; independent review and scoped priority check pending. No new verified-original count. The q=5 and other unlisted degree-seven cases remain open here; q=9 is established in the next section.
+
+## Nonary extension: maximum rank ten, q=9
+
+Use F9=F3[u]/(u^2+1), ground digit a+3b for a+b u. E=F9[X]/(X^7+X^2+2X+1). The following triples are low-digit-first base-nine polynomial codes:
+    (1,0,0),
+    (1788720,144,83513),(2570810,83513,1226611),(4412341,1226611,2738630),
+    (3287882,117,0),(1734004,101252,0),(3471254,1205011,0),
+    (1598553,0,117),(4254003,0,101252),(1434783,0,1205011).
+
+Independent exact replay ScatteredSevenNine37.py tests all 819 monic trial divisors of degrees 1 through 3, rank 10, and rank 10 of W together with its coordinatewise ninth-power image (Frobenius invariance). It then enumerates combined Frobenius/Mobius orbits of nonground elements, checks that their images are disjoint, and tests rank 20 for 949 representatives. PASS: total coverage 4,782,960 nonground elements. Separate C++ replay tested all 6,643 ordinary PGL(2,9) orbit representatives, PASS. Python uses direct polynomial arithmetic and extended-Euclidean inversion, independent of discovery's logarithm tables. No Lean certificate for q=9 yet.
+
+Why the extra orbit reduction is valid: if W is invariant under F(x)=x^q, then F(W+lambda W)=W+lambda^q W, with equal dimension. Since degree seven is prime, PGL(2,q) acts freely on nonground elements. If 7 does not divide its order q(q^2-1), no nonground PGL orbit is fixed by Frobenius: F(lambda)=M(lambda) would force M^7=identity (commutation and free action) and hence M=identity, contradiction. Thus the enlarged group has orbits of size 7q(q^2-1). The Python replay verifies exact disjointness and coverage anyway.
+
+### Discovery and a reusable invariant-family sieve
+
+For q=9 the q-Frobenius module E decomposes as the ground field plus two distinct irreducible cubic modules, since q has order three modulo seven. The two monic cubic factors of (T^7-1)/(T-1) have ground-digit coefficient lists [2,4,5,1] and [2,7,8,1]. Take respective cyclic generators g=144 and h=117 (their iterated q-powers form module bases). Consider invariant W spanned by (1,0,0), the three conjugates of (a,g,F(g)), the three conjugates of (c,h,0), and the three conjugates of (d,0,h). Here a lies in the g-module; c,d lie in the h-module, each with vanishing h-coordinate after subtracting ground multiples of coordinates 2 and 3 from coordinate 1. This gives seven ground parameters (three for a and two each for c,d). Simultaneous scaling of first-coordinate parameters by Fq* preserves scattering, so it suffices to normalize the first nonzero parameter to 1. For q9 this gives (9^7-1)/8=597871 candidates in this selected orientation.
+
+For any scalar lambda outside Fq, project the eighteen rows from the nine nonconstant basis rows and their lambda multiples to the last two E coordinates. Let their rank be r, and take a ground-field relation basis K of dimension d=18-r. The full twenty rows including (1,0,0),(lambda,0,0) have rank 20 iff the first-coordinate values of these d relations are independent in E/span_Fq(1,lambda), dimension five. They depend Fq-linearly on the seven parameters. This yields a small d-by-5 ground rank constraint for each lambda. In the actual normalized orientation, all 949 representative projected ranks were 14 (d=4). The search filtered the 597871 normalized parameters by these small exact rank conditions, using a split 3+4 parameter lookup. After 746 tests, 19 remained; full replay found the displayed witness with parameter code 3566026 (base nine, first a then c then d). The exact direct witness replay, not an asserted exhaustive count or completeness of the discovery family, proves existence.
+
+The earlier lift and q-matroid deduction apply verbatim for q=9. Thus maximum scattered degree-seven rank floor(7r/2) is established for q=3,4,9 (binary separately known), with first-odd U_(1,a) + U_(1,b), a=(7r-1)/2, 2<=b<=7, odd r>=3. In particular q9,a=10,m=21 is positive. Other q and odd-degree targets remain separate. Author-level only; independent review and priority pending; no original-count increment.
