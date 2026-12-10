@@ -159,6 +159,16 @@ jobs:
       - name: Run independent exact-pinned named audits (120-second timeout per phase)
         if: env.LEAN_AUDIT_BATCH != ''
         run: python3 scripts/lean_ci_batch.py run --prepared "$RUNNER_TEMP/lean-batch-input" --out "$RUNNER_TEMP/lean-batch"
+      - name: Show bounded named, strict, inventory and batch audit diagnostics
+        if: always() && (env.LEAN_AUDIT_BATCH != '' || env.LEAN_AUDIT_DECLARATIONS != '')
+        continue-on-error: true
+        shell: bash
+        run: |
+          if [[ -n "$LEAN_AUDIT_BATCH" ]]; then
+            python3 -B scripts/lean_audit_diagnostics.py "$RUNNER_TEMP/lean-batch" --batch
+          else
+            python3 -B scripts/lean_audit_diagnostics.py "$RUNNER_TEMP/lean-audit"
+          fi
       - name: Preserve independent audit results even on partial batch failure
         if: always() && env.LEAN_AUDIT_BATCH != ''
         uses: actions/upload-artifact@v4
