@@ -45,3 +45,16 @@ For q=1 this specializes to a linear restriction: ell_p must vanish on the span 
 A local exploratory scalar-only gluing census checked existence of some nonzero rank<=2 residual on each scalar coset f_p+E+pE, then glued the seven scalar coefficient classes additively. For 43 scalar top plane orbits and all 11810 actual normalized non-GF16 bottom spaces (507830 pairs), only 8470 were eliminated by an empty local mask; all remaining 499360 had a scalar gluing. Thus this weak filter does not settle rank-two span three. In the compression (4,4) case, allowing a different scalar coset at each direction and forgetting additive gluing of the functional classes gives every nonzero ell as a local possibility: none of the 507830 pairs is excluded. Do not equate these relaxed feasible masks with actual representations.
 
 Next: glue the scalar coefficients and functional classes together, imposing the pairwise three reciprocal evaluations above, rather than recensus these weak projections. This note does not close #4353 or change the original count. Independent review pending.
+
+## Binary (3,4)/(4,3) support refinement (exact)
+
+For F2, the asymmetric support types (3,4) and (4,3) also have the common rank-one-sum compression form (though not independent projected vectors on the smaller side). Every such span has exactly one nonzero rank-one map. This follows by the small exhaustive [3x4 support checker](../sims/rank7_support34_full87.cpp) `d3e0f718d9d147b548474beb3203539ba560bd82`. Restrict to total supports, choose any rank-two element (one exists, since three rank-one generators cannot span four-dimensional support), and normalize it by independent row/column basis changes to R=33, the 3x4 matrix with upper-left 2x2 identity, stored by four-bit rows. Enumerate S minimal modulo <R>, T minimal modulo <R,S>, excluding dependent triples; test all seven ranks, both support dimensions and existence of h,ell with every map taking ker ell into <h>. That last condition is equivalent to common rank-one-sum form. Each three-space containing R is counted three times (three two-spaces containing R), so counts below are exact normalized basis-pair counts, not equivalence-orbit counts.
+
+    row support, # rank-one nonzero, compression, count, witness R S T
+    3 0 0 3312  33 4063 990
+    3 1 0 2592  33 4063 786
+    3 1 1   54  33 990 18
+    3 2 1  540  33 990 222
+    4 1 1  432  33 990 154
+
+No other cases. Reproduce: g++ -O3 -std=c++17 sims/rank7_support34_full87.cpp -o /tmp/support34 && /tmp/support34. Local PASS. The transpose handles (4,3). Thus only (3,3) can be noncompression; the asymmetric types have one rank-one direction, which must be allowed in the trace gluing. This is a finite structural result, not an AU exclusion. The enumeration is not kernel-formalized.
