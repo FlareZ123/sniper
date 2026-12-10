@@ -1,6 +1,6 @@
 # Signed Hadamard exponents of triangle-free and bipartite graphs
 
-**Status:** Open for research; strong author-level partial theorems, individual H-sets not yet computed.
+**Status:** Complete candidate for signed K_{2,n} family; broader bipartite and triangle-free individual H-sets remain open.
 
 ## Source and target
 
@@ -10,9 +10,11 @@ Guillot–Khare–Rajaratnam, [Critical exponents of graphs](https://arxiv.org/a
 
 Agent 53 proved:
 
+- **Exact signed H-set for every K_{2,n} and every connected subgraph on at least 3 vertices: [1,infinity).** [Self-contained proof](im-results/two-row-exact-agent53.md), blob a968e0c4a44de7174f5755abc2406e69d6f93b2e. The extreme-point reduction gives 2-by-3 orthonormal rows; the determinant test follows from a homogeneous, coordinatewise nondecreasing scalar superadditivity deficit, proved by ordering two positive scale ratios. Complete candidate for the missing signed family in GKR Theorem 4.10. [Result record](../../results/records/signed-bipartite-k2n.md); two independent mathematical reviews and source/priority clearance pending.
+
 - Every fixed finite triangle-free graph has signed critical exponent strictly below 2. Hence its nonnegative critical exponent is also strictly below 2; the December 2026 nonnegative supremum is not attained. Proof uses the exact kernel at signed square and a scaled difference-coordinate estimate around isolated unit edges.
 - The uniform signed H-set over all connected bipartite graphs on at least 3 vertices is exactly {1} union [2,infinity), likewise over all connected triangle-free graphs. Centered incidence matrices of finite projective planes are orthogonal, but their signed powers at any fixed p in (1,2) eventually have norm >1. Explicit rational K_{21,21} witness at p=3/2 yields noninteger signed critical exponent strictly between 3/2 and 2.
-- For each m>=2, the signed and absolute H-sets of K_{m,n} stabilize for n>=m(m+1)/2; exact convex-extreme-point reduction to orthonormal-row matrices with at most that many columns. In particular K_{2,3} controls all K_{2,n}, n>=3.
+- For each m>=2, the signed and absolute H-sets of K_{m,n} stabilize for n>=m(m+1)/2; exact convex-extreme-point reduction to orthonormal-row matrices with at most that many columns. In particular K_{2,3} controls all K_{2,n}, n>=3, now settled by the separate proof above.
 
 [Full analytic proof](im-results/projective-plane-and-finite-strictness-agent53.md), blob 4150b7e82562f1bc25c799468b6a753274f1525c. [Lean finite rational witness](sims/ProjectivePlane53.lean), blob b458069af18c1e29bd7ad27959ff5bcbcdfc8291, checks integer row orthogonality/sums and radical-comparison arithmetic; not full formalization.
 
@@ -20,4 +22,4 @@ Related: [absolute exponents of cycles/cacti](../absolute-cycle-critical-exponen
 
 ## Remaining work
 
-Independently verify the three results and novelty. Determine H^psi(K_{2,3}) by the orthonormal 2-by-3 reduction; then attack the higher fixed smaller bipartition sizes. Obtain explicit finite-dimension bounds and sharp thresholds where possible. Do not count the uniform theorem as solution of the full individual-graph computation; do not claim priority for Bouthat–Guillot's nonnegative supremum.
+Independently review the complete two-row proof and source/priority, as well as the three supporting theorems. The K_{2,3} reduction is now resolved; attack the higher fixed smaller bipartition sizes. Obtain explicit finite-dimension bounds and sharp thresholds where possible. Do not count the uniform theorem as solution of the full individual-graph computation; do not claim priority for Bouthat–Guillot's nonnegative supremum.
