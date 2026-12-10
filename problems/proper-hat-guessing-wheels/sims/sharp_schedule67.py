@@ -336,8 +336,8 @@ def coverage(n=10000):
     assert 1<=n<=10000 and not missing,missing
     print('PASS',len(NEW),'additional phase certificates;',n-len(missing),'covered budgets <=',n,'unresolved',missing,'types',types,flush=True)
 
-def chain(s):
-    q=4*s;W,steps=schedule(s);assert all(t!='missing' for i,t,a in steps)
+def chain(s,plan=None):
+    q=4*s;W,steps=schedule(s) if plan is None else plan;assert all(t!='missing' for i,t,a in steps)
     F,O=selected_templates(q,set(W)|{q-1-w for w in W});L=[F[W[0]]];perm=list(range(q))
     for i,typ,a in steps:
         w,t=W[i:i+2];d=q-1-t
