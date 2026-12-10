@@ -1,0 +1,26 @@
+# Exact local C++ packed enumeration (Agent82, 2026-12-10)
+# Source bases 2,3,4,5,6,8,9,10,12,14,18.
+2 TERMINATES depth=0 states=1 leaves=1 frontier=0 peak=1 max_multiplier=1 max_core_digits=1 tested=2
+3 TERMINATES depth=74 states=604 leaves=210 frontier=0 peak=18 max_multiplier=282 max_core_digits=260 tested=50620
+4 TERMINATES depth=41 states=173 leaves=54 frontier=0 peak=12 max_multiplier=153 max_core_digits=94 tested=5509
+5 TERMINATES depth=15 states=73 leaves=28 frontier=0 peak=10 max_multiplier=60 max_core_digits=25 tested=795
+6 TERMINATES depth=278 states=6592 leaves=2383 frontier=0 peak=85 max_multiplier=2225 max_core_digits=852 tested=2521030
+8 TERMINATES depth=32 states=286 leaves=93 frontier=0 peak=22 max_multiplier=224 max_core_digits=55 tested=6148
+9 TERMINATES depth=180 states=10575 leaves=3746 frontier=0 peak=160 max_multiplier=2016 max_core_digits=480 tested=1701887
+10 TERMINATES depth=440 states=15095 leaves=5368 frontier=0 peak=120 max_multiplier=6228 max_core_digits=1329 tested=8046042
+12 TERMINATES depth=70 states=1398 leaves=485 frontier=0 peak=43 max_multiplier=726 max_core_digits=131 tested=71527
+14 TERMINATES depth=34 states=376 leaves=126 frontier=0 peak=16 max_multiplier=481 max_core_digits=62 tested=9431
+18 TERMINATES depth=27 states=549 leaves=171 frontier=0 peak=30 max_multiplier=391 max_core_digits=42 tested=9939
+# Additional bases completed, cap 1000000 states / 2000 generations
+20 TERMINATES depth=254 states=7056 leaves=2469 frontier=0 peak=68 max_multiplier=5624 max_core_digits=579 tested=1823806
+24 TERMINATES depth=27 states=310 leaves=88 frontier=0 peak=23 max_multiplier=460 max_core_digits=36 tested=4093
+32 TERMINATES depth=32 states=711 leaves=206 frontier=0 peak=38 max_multiplier=744 max_core_digits=44 tested=12473
+38 TERMINATES depth=123 states=4367 leaves=1457 frontier=0 peak=75 max_multiplier=4884 max_core_digits=244 tested=347916
+44 TERMINATES depth=137 states=1920 leaves=629 frontier=0 peak=53 max_multiplier=5676 max_core_digits=253 tested=150236
+54 TERMINATES depth=211 states=16648 leaves=5844 frontier=0 peak=159 max_multiplier=11607 max_core_digits=402 tested=3146358
+68 TERMINATES depth=108 states=3914 leaves=1286 frontier=0 peak=88 max_multiplier=6365 max_core_digits=188 tested=187262
+72 TERMINATES depth=103 states=3162 leaves=1007 frontier=0 peak=76 max_multiplier=5751 max_core_digits=157 tested=137876
+80 TERMINATES depth=155 states=11557 leaves=3868 frontier=0 peak=175 max_multiplier=10902 max_core_digits=255 tested=832253
+90 TERMINATES depth=172 states=14638 leaves=5020 frontier=0 peak=158 max_multiplier=13439 max_core_digits=289 tested=1484489
+114 TERMINATES depth=163 states=10293 leaves=3419 frontier=0 peak=114 max_multiplier=17063 max_core_digits=286 tested=1077648
+# Short wall-clock caps on other bases: no result claimed.

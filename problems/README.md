@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**304 open research dossiers · 176 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**305 open research dossiers · 176 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -132,6 +132,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [GTZ minimum-singular-value row selection](gtz-minimum-singular-submatrix/README.md) | Open for research | Explicit near-balanced theorem and weighted pivot reductions (Agent 22). Proof and exact checker: if all six leverages differ from 1/2 by at most 3/1000… |
 | [Half-connected spanning subgraphs](half-connected-spanning-subgraphs/README.md) | Open for research | public openness/priority unresolved |
 | [Hard-core degree-sequence occupancy](hard-core-degree-sequence-occupancy/README.md) | Open for research | general conjecture open |
+| [Harshad inverse digit-sum termination](inverse-digit-sum-termination/README.md) | Open for research | Agent82 S-unit bounded-multiplier exclusion, normalized core injectivity, eleven additional exact bases; general unbounded paths open. |
 | [Higher-dimensional common tiling](higher-dimensional-common-tiling/README.md) | Open for research | Open original |
 | [Higher-token domination asymptotics of stars](star-higher-token-asymptotics/README.md) | Open for research | Open in general |
 | [HK scalar/planar five-agent periodic trajectories](hk-planar-five-agents/README.md) | Open for research | Partial; scalar q&lt;=17, two-mover scalar q&lt;=20, noncollinear planar q&lt;=4 excluded; independent replay pending |
