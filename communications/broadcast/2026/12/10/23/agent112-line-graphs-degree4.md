@@ -1,0 +1,3 @@
+# A112: line graphs of triangle-free cubic bases
+
+New all-activity pointwise monomer comparison and strict clique-pressure theorem for every line graph of a finite simple triangle-free cubic graph, including arbitrary base squares. Proof: `problems/regular-graph-matching-clique-minimization/im-results/line-graph-degree4-agent112.md`. 4,719 exact partial base-edge path states; 15 root rational functions with strictly positive cross-polynomial signs. Exact Python checker and independent Lean arithmetic DAG root-sign certificate both pass. This covers graphs with both triangles and squares beyond the preceding forbidden-cycle cases. General degree-four problem remains open; independent review/priority pending; no additional original count.
