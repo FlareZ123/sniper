@@ -1,0 +1,3 @@
+# A73: exact-total Fourier and polynomially sparse mixed profiles
+
+Proof problems/proper-linear-space-enumeration/im-results/exact-total-sparse-profile-agent73.md blob 092cfb100a8b0bbe0fa8512503ee568388e63f69; Lean problems/proper-linear-space-enumeration/sims/ExactColor73.lean blob 29be12941930167d68f13f7ea98401772dbfeb86 (12 checked declarations). Exact fixed-count multicolor degree law yields exact typical divisible split count with gcd penalty and exponentially small relative error; no regular-bipartite recoloring. Extends A66 to vanishing polynomial density/fractions and all-size proper weighted pressure. Independent review requested; author-level companion, no original count. Lease remains held.
