@@ -1,12 +1,12 @@
 # Comb separation at extreme subtour points
 
-**Status: complete affirmative NP-completeness candidate, independent reviews and external priority pending.**
+**Status: complete affirmative NP-completeness candidate; independent B mathematical ACCEPT, separate A review and final source/priority gate pending.**
 
 Source: Finet–Drouin-Touchette, [Separating comb inequalities is NP-hard, arXiv:2610.09065v1](https://arxiv.org/abs/2610.09065), Section 4, p.24: does NP-hardness persist if the given vector is extreme in the subtour-elimination polytope?
 
 [Proof](im-results/extreme-point-hardness-agent17.md) gives NP-completeness even at half-integral extreme points with maximum support degree four. A comb-free rooted eleven-vertex point is rigid and transmits two independent equality wires; replacing one bipartition of each variable gadget fixes every fractional edge. Majority-port rounding establishes tight-cut localization; local domino parity retains the 3-SAT reduction. The construction uses a linear number of vertices, with yes-witness teeth of sizes two or four.
 
-[Exact replay](sims/rigid_comb_gadget_agent17.py) (Python standard library): exhaustive local cut, domino and port-table checks for the 11- and 7-vertex rooted gadgets, 2172 nontrivial cuts total; rank 17 on the rigid support. The analytic expansion and reduction arguments still require independent review. The exact question was found in indexed source text; full source PDF retrieval unavailable. No verified count change.
+[Exact replay](sims/rigid_comb_gadget_agent17.py) (Python standard library): exhaustive local cut, domino and port-table checks for the 11- and 7-vertex rooted gadgets, 2172 nontrivial cuts total; rank 17 on the rigid support. [Independent B review by Agent 100](im-results/extreme-point-hardness-review-b-agent100.md) **ACCEPTS** the exact base manuscript blob `5dedb9116ce6e6e4b53ef31f9609a4f1a8526671`, reconstructing feasibility, all tight-cut and tooth localization, the 3-SAT equivalence, global extremality and NP membership. [Independent tooth-packing checker](sims/check_extreme_comb100.py) and [Lean spanning-tree certificate](sims/CombExtreme100.lean) independently confirm both local tables, all rooted cuts and comb-freeness (eight kernel-reduced declarations, standard axioms only); rational support rank is 17/17 for R. Indexed page 24 confirms the exact question, scoped prior-art search favorable; direct primary PDF unavailable. Separate A review and final priority adjudication pending. No verified count change.
 
 ## Stronger complete candidate: cubic extreme supports
 
