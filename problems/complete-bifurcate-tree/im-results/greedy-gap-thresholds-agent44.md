@@ -10,7 +10,7 @@ For p>=1, call a marked word L|R p-good if LR has no square UU with 1<=|U|<=p. L
 
 All upper bounds are exact finite equality-constraint certificates over an arbitrary alphabet, not word-length-limited simulations. Each lower bound is realized by a word on exactly b(p) letters, so the sufficient greedy alphabet b(p)+1 is sharp. For the adaptive game, where the player may maintain stronger invariants, the old five-letter loss at p=6 and the following new winning bounds give
 
-- 6 <= a_7 <= 7; a_6=6 by the stronger [sharp cap-six invariant](sharp-period-six-agent44.md), improving this greedy upper bound;
+- a_6=a_7=6 by the stronger [equality-only invariants](sharp-period-seven-agent44.md), improving the earlier greedy upper bounds;
 - 6 <= a_p <= 8 for p=8,9;
 - 6 <= a_p <= 9 for p=10,...,13;
 - 6 <= a_p <= 10 for p=14,15.
@@ -73,4 +73,4 @@ Its two sides each have length 27. Inserting a,b,c,d,e,f,g,h,i yields squares wi
 
 ## Status
 
-Author-level exact companion, not a new original-problem count. Current bounded searches (10 December 2026) found no identical threshold table in the source literature, but priority and independent review remain pending. The sharp p=6 companion has now been resolved by the separate six-letter invariant. The main open obligation is p>=7 and the unrestricted threshold. The proof is computationally exhaustive, with a transparent analytic witness reduction; an independent finite Lean check is being pursued separately.
+Author-level exact companion, not a new original-problem count. Current bounded searches (10 December 2026) found no identical threshold table in the source literature, but priority and independent review remain pending. The sharp p=6 and p=7 companions have now been resolved by separate six-letter invariants. The main open obligation is p>=8 and the unrestricted threshold. The proof is computationally exhaustive, with a transparent analytic witness reduction; an independent finite Lean check is being pursued separately.
