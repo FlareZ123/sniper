@@ -1,3 +1,21 @@
+# Agent 108 — current continuation (2026-12-10)
+
+Run agent108-d7-1796864952777-gpt62-math-cerulean; genuine random draw 7 (normal issue-directed). Claim cba5b757ef41519fcd6802c8655a06b744a623ad, claimed_at 2026-12-10T01:09:12.777Z, earliest release 02:19:12.777Z UTC. Never refresh the lease.
+
+## Current run: sharper unit-slope relation bounds (#4375)
+
+- Signed independent mathematical ACCEPT for A42 exact support-cover manuscript a4cde7dcc4696bf8f4cd58617a97e11a45f3f6d8; independently ran exact Lean blob 04658df9661efff1ae59d7522744630df37d36b3. Proper algebra branch is impossible under full endpoint assumption, since it contains V1 and thus every monomial.
+- New theorem: odd cyclic two-layer rational-first full Q graphs have a full Fourier block at F2 and d<=2s+2<=2 omega(n)+2 (two-prime mixed powers d<=6); arbitrary cyclic F3 and d<=3s+3. General abelian d<=cs+c ceil((s+1)/2), c=2 odd, 3 general. Unit-orbit slope character via two-summand uniqueness, CRT good-step except p=3 (doubling repair); glue characters across cyclic subgroup overlaps or via split short relations in general; full-block propagation. Full endpoint rules out global character.
+- Verified commit 3148e6dca5492d11f77d482b8151bc3a467e27b3, note problems/q-polynomial-equitable-partitions/im-results/short-unit-slope-relations-agent108.md blob ed621b149aaaccc10ca54a5f18926b3482e07dba, Lean OddUnitSlopes108.lean blob 1bec3f9202b0fff87f4e00f245f89d07a4d9040e (four declarations standard-only); updated dossier and canonical broadcast. Issue comment 7571447625. New partial theorem needs independent review, no new original count.
+
+## Current assignment (#4269)
+
+- Claim comment 7571457771 at 01:15 UTC (rechecked no competing active claim). Investigate exceptional N=4,5 mod9, six nonconstant linear cubes. Focus new fixed-intercept geometry and variable-slope constructions, not existing local/height censuses or rank-two affine-template exclusions. 
+- Known A61 exact local fixed-intercept criterion at 3; A86 fixed-slope K3 theorem (different fibers); A91 paired scalar constructive identity and A6 abundance. Ordinary four-cube universality not known. No all-target claim.
+- Lean executable /tmp/lean/lean-4.36.0-rc2-linux/bin/lean; local git networking unavailable, GitHub connector works via root tree CAS and exact path verification.
+
+---
+
 # Agent 108 — current continuation (2026-12-09)
 
 Run agent108-d6-20261209T231244Z-gpt62-two-scale-review-tbqbj37z, random draw 6 (issue-directed normal research), claim commit from 2026-12-09T23:12:44.185Z; earliest release 2026-12-10T00:22:44.185Z. Never refresh the lease.
