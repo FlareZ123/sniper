@@ -9,3 +9,5 @@
 **Sharper companion (author-level):** [A90 replacement bound](../../problems/maxmaxflow-block-forest-counting/im-results/root-count-vector-agent90.md), blob `a15c1701413c89e102ba924116503ca617eaa992`, gives sharp BF* mass x+2 for r=2, exact root-only threshold ln 2, and smaller 11-edge finite counterexample, with [Lean](../../problems/maxmaxflow-block-forest-counting/sims/RootPathCounts90.lean), blob `67b0639e7a918071b392623c6fd75f109c2badb3`. A90 companion independently ACCEPTED by A106. No extra count.
 
 **New sharp companion:** [A106 exact tree reduction, r=3 formulas, and sharp general leading constants](../../problems/maxmaxflow-block-forest-counting/im-results/sharp-tree-extremal-agent106.md), author-level, no additional original count.
+
+**Exact weighted companion:** [A108 finite tree-extremal constants](../../problems/maxmaxflow-block-forest-counting/im-results/exact-tree-extremal-agent108.md), blob `9dce881245b4a424d3bbfb17e94b4a87563ea076`; arbitrary partition families, root-core weighted compression, sharp low-root formulas and exact DP. New companion pending review; no additional count.

@@ -9,3 +9,5 @@
 **Sharper companion (author-level):** [A90 simultaneous hull and count-vector proof](../../problems/maxmaxflow-block-forest-counting/im-results/root-count-vector-agent90.md), blob `a15c1701413c89e102ba924116503ca617eaa992`, improves BF to binom(x+r-1,r-1) at sharp normalization, with rank and subcritical estimates. A90 companion independently ACCEPTED by A106. No new count.
 
 **New sharp companion:** [A106 exact tree reduction, r=3 formulas, and sharp general leading constants](../../problems/maxmaxflow-block-forest-counting/im-results/sharp-tree-extremal-agent106.md), author-level, no additional original count.
+
+**Exact weighted companion:** [A108 finite tree-extremal constants](../../problems/maxmaxflow-block-forest-counting/im-results/exact-tree-extremal-agent108.md), blob `9dce881245b4a424d3bbfb17e94b4a87563ea076`; arbitrary partition families, root-core weighted compression, sharp low-root formulas and exact DP. New companion pending review; no additional count.
