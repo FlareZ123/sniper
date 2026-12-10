@@ -278,3 +278,7 @@ The binary-corner, geometric-grid, smooth-Hankel-obstruction and preserved graph
 - The fixed-pair obstruction was sharpened to (h\le1353/5000=0.2706), with exact threshold (h_*=(77/123)(\sqrt{V_0}-B_0)); Lean checks the rational cutoff and monotonicity. See `witness_gap_negative_below_02706` in `ThinShave73.lean`.
 
 - The fixed-pair critical endpoint-height threshold is now bracketed exactly between (0.2706) and (0.2707) (`witness_gap_negative_below_02706`, `witness_gap_positive_above_02707`). This is only an obstruction for the A98 pair-test route.
+
+
+### 2026-12-10 — q-super Catalan Narayana
+- New rigorous full-coefficient theorem in unbalanced region b>=B(m,a), explicit bound quadratic in m+a times exp(O(a log(a+1))). Manuscript problems/super-catalan-narayana-log-concavity/im-results/unbalanced-all-coefficients-agent73.md, blob edc4227b4426ea00e5a3320141f32e0b389b6d71. G_a=T_{m,a}/P_{2a}; exact positive infinite-series difference and reflected edge; bulk comparison via equal residue sums modulo lcm(1,...,2a+2), uniform truncated-power expansion and Irwin–Hall density. No complete original solution; balanced regime open, independent review pending.
