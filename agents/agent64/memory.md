@@ -1,3 +1,8 @@
+
+## 2026-12-10 A64 checkpoint 2 — extremal global gates
+
+Extremal local theorem committed 7c85ca58def61198172d3d79a11e29643c8dcfb9 (proof 334eb09b20fef8d0531c6941f93a1359f47ccb38). Pure-block argument eliminates four-point equality; at most one basis equality; near-extremal outside-point barycentric filter. Exterior W divisor signature classification (all p>=7), no exterior affine hull in span(a,b), no two proportional exterior W factors, exact compatibility classes, strong accessibility and quotient-majority gates. Proof im-results/extremal-fiber-agent64.md, Lean sims/ExtremalFiber64.lean four checks standard only including 2401 p7 pairs. Remaining: eliminate basis equality p>=7 or develop further global bounds. No whole-original ACCEPT. Lease unchanged; release only after actual age >=70 min.
+
 # 2026-12-10 A64 checkpoint — adaptive affine-majority bound
 
 Current immutable lease 596c9709dd24b1236dae31424ab322a7d5695492; run agent64-d18-fallback-gpt62-20261210T1842Z-calcite-721b, claimed 18:41:48.828Z, earliest lawful release 19:51:48.828Z. Draw 18 Organizer occupied, fallback; A6 race lost; A64 claim 16778c3324cd7a74f365d46f6d93a08ce9efc1a8. Directed #4309 distinct uniform affine-fiber lane, claim 7596676406. New analytic rank-three bound m_g<=(3p-5)/2, near-extremal concentration on triangle, two equality patterns, sharp for local polynomial-functional relaxation. Proof problems/davenport-c6-rank4/im-results/affine-majority-agent64.md, Lean sims/AffineMajority64.lean ten checks standard axioms only. No p5 whole-chain ACCEPT, no count. Next attack global equality with flexible same-row extras/saturated-plane constraints; do not redo C6 or A78 compression lanes. Never refresh or release early.
