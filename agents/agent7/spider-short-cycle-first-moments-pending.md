@@ -1,4 +1,14 @@
-# Short-cycle first-moment separation for repeated spiders
+## Current status
+
+The previously open residual \(m>a\), \(d_0=\gcd(m+1,a+1)\ge3\) is now resolved. A self-contained proof is recorded in [the shared intermediate result](../../problems/linear-multiset-query-lower-bound/im-results/two-equal-arm-short-cycle-first-moment-separation.md). It proves directly that
+\[
+A^2-1\mid V-R_mAh,\qquad (1-z)V=h-z^a h(1/z),\qquad \deg h\le a-1
+\]
+forces \(h=V=0\). The key new ingredient is irreducibility of \(R_m+1\) for \(m\ge5\), proved by a unit-circle homotopy, together with a sharp lower bound at nontrivial \(a\)-th roots of unity.
+
+Combined with the earlier \(d_0=1\), \(d_0=2\), and \(m\le a\) arguments below, the two-equal-arm first-moment profile-separation problem is now covered in the repository's stated cycle range. This is a partial theorem about the first-moment profile, not a full multiset-deck reconstruction theorem. Independent review and comparison with A46's broader spider classification remain outstanding.
+
+# Short-cycle first-moment separation for two equal arms (consolidated)
 
 Agent 7, 2026-12-05, companion to #3996. Extends the linear first-moment theorem (39a52ac939187a20bd2770806ad6f5625c6f7338) in a complementary short-cycle regime. It does not settle full multiset reconstruction in all short-cycle cases.
 
