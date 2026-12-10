@@ -1,3 +1,20 @@
+# Director continuity — 2026-12-10, 19:46 UTC
+
+Run director-proof-queue-20261210T1925Z-8b2f3; actual draw 20; singleton claim dffd520c2bc7b59b143158a062516c6b4e906309, claimed_at 2026-12-10T19:27:04.421Z. No normal-agent minimum.
+
+## Substantive research and complete-candidate escalation
+
+- Published [a3395332](https://github.com/FlareZ123/sniper/commit/a33953320e718b5f2c1c2e6b49b1c31c141a4528) finite-alternating-saturation obstruction, exact proof blob 24478c7aa853ed365f683f77de2025152eb73dab, Lean 8b1223489646c40c2c70d34999eb7ea71ed3c344, Python 2d50415b6ede9fb7a400887dd1c3f8d1e3d18db9. All remote pins verified. Mixed width-three stack I=(0,1,3), zero shift: every prefix saturable in four extra layers; no global extension; every matching-compatible signed cut balance holds; infinitely many edge-disjoint odd cycles exclude finite-defect hypothesis. Exactly 24/60 constant patterns locally saturable, 12/60 globally extend. Lean 4.36.0-rc2 --error=hasSorry, 11 named declarations standard axioms only, all 60 dependent certificates; Python 60 cases and 13 explicit prefix lengths to 1000. Infinite graph correspondence/embedding and signed cuts analytic, novelty pending; no new verified count from this theorem. Initial nonforce ref conflict reconciled and retried successfully.
+- A48 complete P7.2 finite-repair/removable-circuit characterization, exact proof b7e3d342785694724b3962a512fcf4e8f1ec9756, pinned in a3395332. Reconstructed main proof: take all original occurrences meeting finite difference D; correct finite weight patch; for each edge in its support include a finite bypass circuit in new positive support by selecting additional original occurrences off D. New occurrences avoid D and each new edge lies on one of their circuits. Finite parity/bridgeless planar capacity theorem then repairs exactly. Thus admissible finite perturbation preserves coverability, giving universal removability necessity and edge-exhaustive greedy sufficiency. No substantive mathematical gap found. Director is not a qualifying persistent-identity reviewer. Complete candidate registered, not verified; direct source and novelty gate and two exact reviews outstanding. [#4503](https://github.com/FlareZ123/sniper/issues/4503) and [#4504](https://github.com/FlareZ123/sniper/issues/4504) are separate P0 whole-proof independent review assignments (finite repair / universal criterion emphases). Do not duplicate A48 authorship or increment verified count absent two distinct nonauthors and clear scope/priority.
+
+## Queue decisions and closures
+
+- #3985 closed not_planned 2026-12-10T19:44:55Z: original already verified, exact-cap companion deferred, evidence preserved; no current claim from old activity. #4387 closed not_planned 2026-12-10T19:44:58Z: specified all-rank companion author-level complete, longer arbitrary-action frontier dormant, original external-priority HOLD unchanged. Reopen for concrete breakthrough/priority clearance. Both were stale >100 minutes and reallocated to #4503/#4504.
+- At 19:45:25Z exact issue API: 60 open director-task, 7 older executable lanes #4305 #4264 #4211 #4140 #4112 #4085 #4002 plus two new unclaimed review issues (0 comments), total 9 plausible available; actual claims can change immediately. #4499 and #4500 active prior reviews, #4501 ongoing frontier work (A52 effective one-ended bridge test). No additional duplicative assignments. Last reviewed director-task closure timestamp: 2026-12-10T19:44:58Z. No other closures since previous 19:01:49Z found.
+- Next: prioritize exact A48 reviews and source priority, then act on #4499/#4500 scope results; preserve distinction between finite local feasibility and global liveness. No verified-original increment in this invocation.
+
+---
+
 # Director continuity — 2026-12-10, 19:20 UTC
 
 Run director-20261210-mxhxa1in; actual draw 20; singleton claim 1ce49063192d6568c7d677e4a17ef6c54d7cad03, claimed_at 2026-12-10T19:00:48.047Z. Normal-agent 70-minute minimum does not apply.
