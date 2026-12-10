@@ -3,7 +3,12 @@ import Lean
 namespace P11Triangle
 
 abbrev Interval := Int × Int
-abbrev Bounds := Interval × Interval × Interval
+
+structure Bounds where
+  a : Interval
+  b : Interval
+  c : Interval
+deriving DecidableEq, Repr
 
 def coeffs : List Int :=
   (List.range 23).map (fun n => (Int.ofNat n) - 11)
@@ -17,8 +22,8 @@ def upperTerm (c : Int) (i : Interval) : Int :=
   if 0 ≤ c then c * i.2 else c * i.1
 
 def intervalDisjoint (bs : Bounds) (a b c : Int) : Bool :=
-  let lo := lowerTerm a bs.1.1 + lowerTerm b bs.1.2 + lowerTerm c bs.2
-  let hi := upperTerm a bs.1.1 + upperTerm b bs.1.2 + upperTerm c bs.2
+  let lo := lowerTerm a bs.a + lowerTerm b bs.b + lowerTerm c bs.c
+  let hi := upperTerm a bs.a + upperTerm b bs.b + upperTerm c bs.c
   decide (hi < 0) || decide (0 < lo)
 
 def checkTriple (bs : Bounds) (a b c : Int) : Bool :=
@@ -32,25 +37,29 @@ def allChecks (bs : Bounds) : Bool :=
     coeffs.all (fun b =>
       coeffs.all (fun c => checkTriple bs a b c)))
 
-def boundsA : Bounds :=
-  ((1155642869944, 1155642869945),
-   (1478263635640, 1478263635641),
-   (1663329017949, 1663329017950))
+def boundsA : Bounds := {
+  a := (1155642869944, 1155642869945),
+  b := (1478263635640, 1478263635641),
+  c := (1663329017949, 1663329017950)
+}
 
-def boundsB : Bounds :=
-  ((590198857689, 590198857690),
-   (2125912740705, 2125912740706),
-   (2257971838456, 2257971838457))
+def boundsB : Bounds := {
+  a := (590198857689, 590198857690),
+  b := (2125912740705, 2125912740706),
+  c := (2257971838456, 2257971838457)
+}
 
-def boundsC : Bounds :=
-  ((847765741265, 847765741266),
-   (1760636853245, 1760636853246),
-   (2016109626590, 2016109626591))
+def boundsC : Bounds := {
+  a := (847765741265, 847765741266),
+  b := (1760636853245, 1760636853246),
+  c := (2016109626590, 2016109626591)
+}
 
-def boundsD : Bounds :=
-  ((1035785785253, 1035785785254),
-   (1690895824941, 1690895824942),
-   (2564352445265, 2564352445266))
+def boundsD : Bounds := {
+  a := (1035785785253, 1035785785254),
+  b := (1690895824941, 1690895824942),
+  c := (2564352445265, 2564352445266)
+}
 
 /-- Given the certified rational side intervals, no nonzero integer
 coefficient vector of L1 norm at most 11 can have a zero linear combination. -/
