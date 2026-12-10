@@ -8,7 +8,7 @@ from pathlib import Path
 from collections import Counter
 from global_skeleton98 import Model
 from midpoint98 import MidBox as OriginalMidBox
-import argparse,base64,hashlib,json,zlib
+import argparse,base64,bz2,hashlib,json,zlib
 Q=10**10
 
 class RangeBox(OriginalMidBox):
@@ -42,7 +42,7 @@ def reconstruct(data,base,m):
  if 'tree' in data:raw=decode(data['tree'])
  else:
   old=decode(base['tree']);assert sha(old)==data['base_sha256']==base['sha256']
-  delta=decode(data['leaf_replacements']);assert sha(delta)==data['replacement_sha256'];i=0;out=bytearray()
+  delta=(bz2.decompress(base64.b64decode(data['leaf_replacements'],validate=True)) if data.get('replacement_codec')=='bz2' else decode(data['leaf_replacements']));assert sha(delta)==data['replacement_sha256'];i=0;out=bytearray()
   def replacement():
    nonlocal i
    assert i<len(delta);t=delta[i];i+=1;out.append(t)

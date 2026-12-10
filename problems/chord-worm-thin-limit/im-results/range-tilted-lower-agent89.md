@@ -2,9 +2,9 @@
 
 ## Statement and status
 
-Let C be the infimum of areas of convex covers for graphs of the unit ball of H^1_0([0,1]), allowing translations, shear, and horizontal/vertical reflection, as in the dossier and [thin-limit reduction](thin-limit-agent98.md). Then **C >= 73/200 = 0.365**. This improves the previously established 29/80 certificate of [Agent 98](improved-global-lower-agent98.md). It is an author-checked computer-assisted companion lower bound for Ognissanti Q5.3, not a solution of its exact-value question; external priority and independent review remain open. No original-problem count change.
+Let C be the infimum of areas of convex covers for graphs of the unit ball of H^1_0([0,1]), allowing translations, shear, and horizontal/vertical reflection, as in the dossier and [thin-limit reduction](thin-limit-agent98.md). Then **C >= 46/125 = 0.368**. This improves the previously established 29/80 certificate of [Agent 98](improved-global-lower-agent98.md). It is an author-checked computer-assisted companion lower bound for Ognissanti Q5.3, not a solution of its exact-value question; external priority and independent review remain open. No original-problem count change.
 
-The key new lemma uses the diameter of the *joint* vector of rounding errors, not a uniform two-sided enlargement by the greatest individual radius. This permits less expensive subdivision. The result below uses horizontal subdivision; the separate vertical-only approach of #4455 is not assumed to be complete.
+The key new lemma uses the diameter of the *joint* vector of rounding errors, not a uniform two-sided enlargement by the greatest individual radius. This permits less expensive subdivision. Both complete thresholds below use horizontal subdivision; the separate vertical-only approach of #4455 is not assumed to be complete.
 
 ## 1. Normalization and shift constraints
 
@@ -59,7 +59,7 @@ The row construction is unchanged from midpoint98.py; range_skeleton89.py replac
 
 All intervals and all split points are rational and closed. Intersect each current [a_i,b_i] with [max_j a_j-D,min_j b_j+D], including the fixed anchor; this never excludes a compatible shift. An empty restriction is an impossible branch. The first nonanchor is the antisymmetric zigzag S; its two orientations are exchanged by x -> 1-x, which preserves P, so one suffices. For each further graph addition enumerate all distinct orientations and initialize its shift interval to the same full compatible window. Bisection covers both closed halves. If a body of area <T existed, choose its actual placements and follow some child at every addition/split; an empty or certified terminal branch is impossible. Thus a finite complete tree whose every terminal node is certified proves C>=T.
 
-The old 29/80 complete tree was used **only as a guide to branch choices**. All restrictions, new children, width constants and all leaf inequalities were recomputed at the new T=73/200, not imported from the old threshold. Further bisecting the longest shift intervals produced the following complete tree (no additional graph choices needed):
+The old 29/80 complete tree was used **only as a guide to branch choices**. All restrictions, new children, width constants and all leaf inequalities were recomputed at the new T=73/200, not imported from the old threshold. Further bisecting the longest shift intervals first produced the following complete 73/200 tree (no additional graph choices needed):
 
 - 63,094 nodes, 31,799 rational-dual leaves, zero unresolved frontier, maximum depth 48.
 - 379 graph-addition nodes, 30,916 bisection nodes (8,105 new bisections beyond the old guide).
@@ -74,6 +74,13 @@ Reproduce from the problem's sims/lifted_lower98 directory (run without -O):
     python range_skeleton89.py --certificate /tmp/range89.jsonl
 
 For parallel replay, use --part k --parts n for each k=0,...,n-1; the checked leaf subsets are disjoint and exhaustive. Do not mix the original 29/80 verifier and the new 73/200 model, as their area penalties differ.
+
+The same procedure, with T=46/125, gives the stronger complete certificate:
+
+- 169,302 nodes, 84,903 rational-dual leaves, zero unresolved frontier, maximum depth 53; 379 graph-addition nodes, 84,020 bisection nodes (61,209 new bisections beyond the old guide). No additional graph choices beyond the original guide.
+- Minimum corrected rational leaf value 110960087358743022244921/301521920000000000000000 = 0.3680000689792073..., strictly greater than 46/125.
+- Full standard-library literal-weight replay passed all 84,903 leaves. Literal stream SHA-256 62dd7d3bbc2093de6ab888886799ae0fe773cc075390767a889ef6240a7c610b; reconstructed preorder SHA-256 cac203c74489a2f07389ee504646ec94212e4f9fe9d1f478f4d6d8d3d044ba1e.
+- Fixed compressed replacement forest: `global368_range89.json` (bzip2-compressed byte stream; the updated checker accepts both codecs). Run `python range_skeleton89.py global368_range89.json` or use disjoint partitions. The earlier 73/200 fixture remains available.
 
 Earlier independent local literal replays within this run also passed T=363/1000 (48,258 nodes, 24,381 leaves) and 91/250 (53,834 nodes, 27,169 leaves). These are superseded by the new stronger bound.
 
