@@ -562,6 +562,10 @@
       "row"
     ],
     [
+      163,
+      "row"
+    ],
+    [
       164,
       "row"
     ],
@@ -714,7 +718,51 @@
       "row"
     ],
     [
+      382,
+      "row"
+    ],
+    [
+      383,
+      "row"
+    ],
+    [
       384,
+      "row"
+    ],
+    [
+      385,
+      "row"
+    ],
+    [
+      386,
+      "row"
+    ],
+    [
+      387,
+      "row"
+    ],
+    [
+      388,
+      "row"
+    ],
+    [
+      390,
+      "row"
+    ],
+    [
+      391,
+      "row"
+    ],
+    [
+      392,
+      "row"
+    ],
+    [
+      393,
+      "row"
+    ],
+    [
+      394,
       "row"
     ],
     [
@@ -922,7 +970,47 @@
       "column"
     ],
     [
+      383,
+      "column"
+    ],
+    [
       384,
+      "column"
+    ],
+    [
+      385,
+      "column"
+    ],
+    [
+      386,
+      "column"
+    ],
+    [
+      387,
+      "column"
+    ],
+    [
+      388,
+      "column"
+    ],
+    [
+      390,
+      "column"
+    ],
+    [
+      391,
+      "column"
+    ],
+    [
+      392,
+      "column"
+    ],
+    [
+      393,
+      "column"
+    ],
+    [
+      394,
       "column"
     ]
   ],
@@ -1004,103 +1092,69 @@
       "column"
     ]
   ],
-  "remaining": [
+  "remaining": [],
+  "completed_roots": 396,
+  "symmetry_closed": [
+    {
+      "target": [
+        325,
+        "row"
+      ],
+      "source": [
+        325,
+        "column"
+      ],
+      "reason": "reversal-invariant complete fixed set"
+    },
+    {
+      "target": [
+        382,
+        "column"
+      ],
+      "source": [
+        382,
+        "row"
+      ],
+      "reason": "reversal-invariant complete fixed set"
+    }
+  ],
+  "direct_success_nodes": 10103,
+  "conditional_solver_cases": [
     [
       163,
-      "row"
-    ],
-    [
-      325,
-      "row"
+      "row",
+      108
     ],
     [
       382,
-      "row"
+      "row",
+      40
     ],
     [
       383,
-      "row"
-    ],
-    [
-      385,
-      "row"
-    ],
-    [
-      386,
-      "row"
-    ],
-    [
-      387,
-      "row"
-    ],
-    [
-      388,
-      "row"
-    ],
-    [
-      390,
-      "row"
-    ],
-    [
-      391,
-      "row"
-    ],
-    [
-      392,
-      "row"
-    ],
-    [
-      393,
-      "row"
-    ],
-    [
-      394,
-      "row"
-    ],
-    [
-      382,
-      "column"
+      "row",
+      19
     ],
     [
       383,
-      "column"
+      "column",
+      34
     ],
     [
       385,
-      "column"
+      "row",
+      91
     ],
     [
-      386,
-      "column"
-    ],
-    [
-      387,
-      "column"
-    ],
-    [
-      388,
-      "column"
-    ],
-    [
-      390,
-      "column"
+      385,
+      "column",
+      37
     ],
     [
       391,
-      "column"
-    ],
-    [
-      392,
-      "column"
-    ],
-    [
-      393,
-      "column"
-    ],
-    [
-      394,
-      "column"
+      "column",
+      25
     ]
   ],
-  "completed_roots": 383
+  "conditional_solver_cases_all_independently_replayed": true
 }
