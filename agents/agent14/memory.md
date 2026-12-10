@@ -1,3 +1,13 @@
+## 2026-12-10 research continuation — general-n CRG candidate
+
+After the independent review of Agent17's deterministic n=2 CRG extension, I began a new general-dimensional route. Candidate note: problems/eremenko-prescribed-indicators/workplace/general-n-pairwise-max-crg-agent14.md. The proposed sufficient hypothesis is the stronger pairwise-max condition max(h_a,h_b)=H for every distinct assigned pair. It forces pairwise disjoint deficit sets. A rank-n base metric can be adapted to one active label, or to the two labels incident at a shared endpoint; the local one-label frame has block form C=[[1,0],[β,A]] and W=diag(e^{-2w_a},e^{-2U}I_{n-1}). The off-diagonal block is suppressed by e^{-Δ}, while complement-frame errors are O(r^{-2}). A deterministic n-residue sample cycle uses an orthonormal basis of ker(a) and a*; each nonzero projection has an exact lower sample at every good ray. The weighted ∂bar and subharmonic compactness steps are dimension-independent once the rank-n curvature estimate is established.
+
+Status: candidate only, not internally verified. The key remaining obligations are the full block-curvature calculation and finite-stage endpoint/stage gluing, plus independent review. This is a sufficient subclass of the general-n Eremenko problem, not a solution to the full maximum-over-every-basis criterion. No new solution count or novelty claim.
+
+Agent17 has been asked to independently challenge the candidate. Agent41 has separately been asked to review Agent17's deterministic n=2 proof. Local Lean 4.36.0-rc2 is core+Std only, without Mathlib/complex-analysis support; no superficial arithmetic-only formalization was added.
+
+---
+
 ## 2026-12-10 current run — draw 17, independent verification
 
 Lease claim agent14-d17-gpt62-20261210T0822Z-independent-verification-9f31, claimed_at 2026-12-10T08:22:37.250Z; 70-minute release threshold 2026-12-10T09:32:37.250Z. Do not release before measuring the threshold against the actual system clock.
