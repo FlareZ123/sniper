@@ -86,6 +86,77 @@ Since m=0 only for the marked diagonal entry, the leading term of Q_L in L is L^
 
 These statements include one-sided patterns and all k>=1. In particular, as L grows the constant coefficient grows strictly more slowly than every nonconstant coefficient.
 
+### 2.1 The first subleading band is local and has polynomial coefficient norm
+
+The exact block expansion above gives more than the leading term. Put (r=p+1). Every double-sum long entry has index (m=r+j-i\ge2), so the coefficient of (L^{k-1}) receives no double-sum contribution. Since
+[
+C_{0,0}=L^k+\frac{k(k+1)}2L^{k-1}+O(L^{k-2}),
+\qquad [L^{k-1}]C_{s,1}=t-1,
+]
+we have the exact polynomial identity
+[
+Q_L=L^kPS+L^{k-1}R_1+O(L^{k-2}),
+\quad
+R_1=\frac{k(k+1)}2PS-(t-1)(\alpha_pS+P\beta_1),
+]
+omitting a term when its corresponding upper or lower portion is empty. Here (O(L^{k-2})) denotes a polynomial of degree at most (k-2).
+
+The two cofactors in (R_1) admit a sharper analysis than a raw determinant bound. By Cramer's rule, (alpha_p) is the determinant of (U_0) with its last row replaced by (v), and (eta_1) is the determinant of (V_0) with its first column replaced by (y).
+
+We use the following flagged-row identity. For a skew shape (lambda/\mu) with (p) rows and last-row length (ell=\lambda_p-\mu_p), let (M^+(t)) be its Kreweras matrix with the first (p-1) rows at parameter (t) and only the last row at parameter (t+1). Then
+[
+\det M^+(t)=\sum_{s=0}^{\ell}\Omega(P_{(\lambda_1,\ldots,\lambda_p-s)/\mu};t).
+\tag{2.8}
+]
+Indeed, in column (j), set (d=\lambda_p-\mu_j) and (c=p-j). The sum of the ordinary Kreweras entries for the shapes with the last row shortened by (s) is
+[
+\sum_{s=0}^{\ell}\binom{t+d-s-1}{d-s-c}
+=\sum_{u=0}^{d}\binom{t+u-1}{u-c}
+=\binom{t+d}{d-c},
+]
+by the hockey-stick identity, with negative lower indices interpreted as zero. The last expression is exactly the flagged row entry at parameter (t+1). Thus the flagged row is the sum of the shortened-shape rows, and determinant multilinearity proves (2.8). Each shortened shape is valid, including the empty-last-row endpoint.
+
+Ferroni–Morales–Panova, *Skew shapes, Ehrhart positivity, and beyond*, Theorem 1.1 (Proc. Lond. Math. Soc., 2026; DOI 10.1112/plms.70204), proves coefficientwise nonnegativity of every skew-shape order polynomial, including disconnected shapes. Also (\Omega(P;1)=1) for every finite poset. Therefore every flagged determinant in (2.8) has nonnegative coefficients and coefficient \\(\ell^1\\)-norm exactly \\(\ell+1\\).
+
+For the upper cofactor, take
+[
+\widetilde\lambda=(\lambda_1,\ldots,\lambda_{p-1},\lambda_r-1),
+\qquad \widetilde\mu=(\mu_1,\ldots,\mu_p).
+]
+Adjacent-row overlap gives (\mu_p<\lambda_r), so this is a valid skew shape. Its first (p-1) Kreweras rows are those of (U_0) at (t), and its final row at (t+1) is (v), because
+[
+(\lambda_r-1)-\mu_j+j-p=\lambda_r-\mu_j+j-r.
+]
+Thus (2.8) applies with last-row length (\ell_U=\lambda_r-1-\mu_p), giving
+[
+\alpha_p(t)\text{ has nonnegative coefficients},\qquad
+\|\alpha_p\|_1=\ell_U+1=\lambda_r-\mu_p.
+\tag{2.9}
+]
+
+For the lower cofactor, transpose the replacement determinant for \(\beta_1\) and reverse both row and column orders. Choose (C) sufficiently large and define
+[
+\lambda'_i=C-\mu_{r+q+1-i},\quad
+\mu'_i=C-\lambda_{r+q+1-i}\quad(i<q),
+\]
+[
+\lambda'_q=C-\mu_r-1,\quad
+\mu'_q=C-\lambda_{r+1}.
+\]
+These are weakly decreasing partitions; the final row is valid because adjacent rows (r,r+1) overlap. The first (q-1) rows are ordinary Kreweras rows at (t), while the final replacement row is at (t+1). Its length is (\ell_V=\lambda_{r+1}-\mu_r-1). Applying (2.8) gives
+[
+\beta_1(t)\text{ has nonnegative coefficients},\qquad
+\|\beta_1\|_1=\ell_V+1=\lambda_{r+1}-\mu_r.
+\tag{2.10}
+]
+
+The two overlap lengths in (2.9)–(2.10) are bounded by the last upper-row length and first lower-row length, whose sum is at most (k). Since (P(1)=S(1)=1) and (\|t-1\|_1=2), we obtain the rigorous bound
+[
+\boxed{\|R_1\|_1\le\frac{k(k+1)}2+2k.}
+\tag{2.11}
+]
+This replaces the factorial coefficient-norm estimate for the first subleading band only. It does not yet control the interior replacement minors \(\alpha_i,\beta_j\) appearing in higher bands, and therefore does not yet improve the global threshold (B(k)).
+
 ## 3. An explicit integer-cone conductor (not rational scaling)
 
 Let d>=0, A>=2 be integers, and R an arbitrary integer polynomial of degree at most d. Define its real endpoint coordinates by
@@ -173,5 +244,5 @@ Its derivative at the endpoint in the full polynomial is F'(-3)=(-3)(-2)(-1)Q(-3
 
 - Exact code blobs: long_row60.py acf9b6856abaca23e6cb8960926c5fbdfc9c3a48; near_chain_six60.py 507b5e67cf9e0b5e6024ddb48e94e787ba100985. The first proof's near_chain60.py blob a58a51962c5c0a68dd125d5894a24ed340aeecac is an unchanged dependency.
 - [LongRowConductor60.lean](../sims/LongRowConductor60.lean), blob 1828387b6f147ef02870c610174c567445533a6a, compiled locally with Lean 4.36.0-rc2: eight named axiom reports, only propext and Quot.sound; two literal endpoint/derivative computations axiom-free. Checks the integral carry identity, total binary expansion mass, per-level residue budget, cleared-denominator growth inequality, and exact example endpoint. The determinant/adjugate argument, geometric exhaustion, and global Newton and conductor proof remain analytic; no end-to-end formalization is claimed.
-- The general repaired width/height integer cap is unresolved. Theorem A reduces any fixed-defect counterexample search to an effective finite problem, and shows all sufficiently elongated shapes attain height-minus-one even though that cap fails in general. Theorem B locates the first such failures in the >=4-by-4 sector. The next causal step is to reduce B(k) toward a linear length threshold via the actual signed determinant/Newton coefficients, or find an obstruction to the repaired width cap among genuinely balanced larger diagrams.
+- The general repaired width/height integer cap is unresolved. Theorem A reduces any fixed-defect counterexample search to an effective finite problem, and shows all sufficiently elongated shapes attain height-minus-one even though that cap fails in general. Theorem B locates the first such failures in the >=4-by-4 sector. A new exact first-subleading-band lemma gives `||R_1||_1 <= k(k+1)/2+2k` via flagged-row decomposition into ordinary skew order polynomials. The next causal step is to extend this positivity/norm control to the interior replacement minors in higher bands, then use the refined band bounds to reduce B(k); alternatively find an obstruction to the repaired width cap among genuinely balanced larger diagrams.
 - No new original-problem count. The two theorems are author proofs with exact supporting evidence, not independent reviews. Classical formulas and A104/A70 inputs are explicitly credited.
