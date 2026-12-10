@@ -1,0 +1,121 @@
+name: Quinary line-component scalar-normal core census (Agent20)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [smoke, full]
+        default: smoke
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          pairs=[{'group':g,'half':h} for g in range(31) for h in range(2)]
+          if os.environ['MODE']=='smoke': pairs=[{'group':0,'half':0},{'group':17,'half':1}]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps({'include':pairs},separators=(',',':'))+'\n')
+          PY
+  shard:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned affine-fiber and ratio-orbit sieve
+        shell: bash
+        env:
+          MODE: ${{ inputs.mode }}
+          GROUP: ${{ matrix.group }}
+          HALF: ${{ matrix.half }}
+        run: |
+          set -euo pipefail
+          base=problems/qmatroid-direct-sum-representability/sims/affine_core_census20.cpp
+          test "$(git rev-parse HEAD:$base)" = 095022776330b86d0cdf92ddfe6c8949af85c7e4
+          src=problems/qmatroid-direct-sum-representability/sims/affine_line_scalar20.cpp
+          test "$(git rev-parse HEAD:$src)" = de4a0a569cceadfb4c93a5990c2342e423d73a7f
+          g++ -O3 -march=native -fopenmp -std=c++17 "$src" -o /tmp/affine-core
+          mkdir -p result
+          git rev-parse HEAD > result/revision.txt
+          git rev-parse HEAD:$src > result/blob.txt
+          lo=$((108500*HALF)); hi=$((108500*(HALF+1)))
+          if [ "$MODE" = smoke ]; then hi=$((lo+100)); fi
+          /tmp/affine-core "$lo" "$hi" "$(nproc)" 31 "$GROUP" > result/census.log
+          grep -E '^(INIT|READY|TOTAL|WITNESS) ' result/census.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: affine-line-${{ matrix.group }}-${{ matrix.half }}
+          path: result
+          retention-days: 30
+  combine:
+    runs-on: ubuntu-latest
+    needs: [plan,shard]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: affine-line-*
+          path: shards
+      - name: Verify the disjoint group and theta partition
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          mode=os.environ['MODE']; root=Path('shards')
+          pairs=[(g,h) for g in range(31) for h in range(2)] if mode=='full' else [(0,0),(17,1)]
+          assert {p.name for p in root.iterdir()}=={f'affine-line-{g}-{h}' for g,h in pairs}
+          keys=('theta','a_holes','b_holes','pair_holes','visits','empty_a','wins')
+          totals={k:0 for k in keys}; per=[]; revs=set(); group_values={}
+          pat=r'^TOTAL group=(\d+) class=(\d+) range=(\d+):(\d+) theta=(\d+) a_holes=(\d+) b_holes=(\d+) pair_holes=(\d+) visits=(\d+) empty_a=(\d+) wins=(\d+) seconds=[0-9.eE+-]+$'
+          for g,h in pairs:
+              d=root/f'affine-line-{g}-{h}'
+              assert d.joinpath('blob.txt').read_text().strip()=='de4a0a569cceadfb4c93a5990c2342e423d73a7f'
+              revs.add(d.joinpath('revision.txt').read_text().strip())
+              log=d.joinpath('census.log').read_text()
+              assert log.count('INIT generator=126 ratio_orbits=16276 theta=217000')==1
+              ready=re.findall(r'^READY classes=5 group=(\d+) d0=(\d+)$',log,re.M)
+              assert len(ready)==1 and int(ready[0][0])==g
+              hv=int(ready[0][1]);assert group_values.setdefault(g,hv)==hv
+              rows=re.findall(pat,log,re.M);assert len(rows)==5
+              assert {int(row[1]) for row in rows}==set(range(5))
+              lo0=108500*h;hi0=lo0+(108500 if mode=='full' else 100)
+              for row in rows:
+                  gg,i,lo,hi,*v=map(int,row)
+                  assert (gg,lo,hi)==(g,lo0,hi0)
+                  assert v[0]==hi-lo and v[1]<=125*v[0] and v[2]<=3875*v[0] and v[3]<=125*3875*v[0]
+                  assert v[4]>=0 and 0<=v[5]<=v[0] and v[6]>=0
+                  rec={'group':g,'half':h,'class':i,'lo':lo,'hi':hi,**dict(zip(keys,v))}
+                  per.append(rec)
+                  for k in keys:totals[k]+=rec[k]
+              assert len(re.findall(r'^WITNESS ',log,re.M))==sum(int(row[-1]) for row in rows)
+          assert len(revs)==1
+          if mode=='full':
+              assert len(group_values)==31 and len(set(group_values.values()))==31
+              assert totals['theta']==217000*155
+          totals['all_parameter_pairs']=totals['theta']*125*3875
+          result={'mode':mode,'source_commit':revs.pop(),'source_blob':'de4a0a569cceadfb4c93a5990c2342e423d73a7f','groups':group_values,'totals':totals,'shards':per}
+          txt=json.dumps(result,indent=2);Path('affine-line-summary.json').write_text(txt+'\n')
+          # Short aggregate in the combine log; all per-shard rows in the artifact.
+          print('AGGREGATE '+json.dumps({'mode':mode,'source_commit':result['source_commit'],'source_blob':result['source_blob'],'groups':len(group_values),'totals':totals},sort_keys=True))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write('## Exact scalar-normal line-component core census\n\n'+json.dumps(totals,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: affine-line-summary
+          path: affine-line-summary.json
+          retention-days: 90
