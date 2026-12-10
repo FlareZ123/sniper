@@ -341,8 +341,9 @@ def chain(s,plan=None):
     F,O=selected_templates(q,set(W)|{q-1-w for w in W});L=[F[W[0]]];perm=list(range(q))
     for i,typ,a in steps:
         w,t=W[i:i+2];d=q-1-t
-        if typ in ('gcd','phase','split'):
-            p={'gcd':get_perm,'phase':ph.phase_perm,'split':get_split_perm}[typ](s,w,d,O)
+        if typ in ('gcd','phase','split','floor_phase'):
+            from sharp_floor_phase67 import relabel as floor_relabel
+            p={'gcd':get_perm,'phase':ph.phase_perm,'split':get_split_perm,'floor_phase':floor_relabel}[typ](s,w,d,O)
             perm=[perm[x] for x in p];L.append(conjugate(F[t],perm));continue
         D=q-1-W[i+2]
         if typ in ('c1f','c1r','c2'):

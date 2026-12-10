@@ -17,7 +17,7 @@ Then K_s/sqrt(2s) -> I, and
 liminf p_s/sqrt(s) >= 2 sqrt(2) I,
 liminf c_s/sqrt(s) >= sqrt(2) I.
 ```
-I is approximately 1.8600. These constants are lower bounds, not asserted optimal constants.
+I is approximately 1.8600. The analysis in this manuscript gives lower bounds. Subsequent [Agent 67 universal non-tight relabeling](sharp-floor-phase-agent67.md) proves the path constant is optimal over all integer budgets; the cycle constant remains open.
 
 **Theorem 2 (sharp twelve-colour gadget).** p_3=7. In particular H_3(P_m)=12 and H_3(C_m)=12 for every m>=7. The construction below is a non-translation-invariant pair of three-step incidence designs with orthogonal center. The nonexistence on P6 is unrestricted. No claim is made here about C5 or C6 at twelve colors.
 
@@ -117,4 +117,4 @@ For the center, L_2=(J_6-I_6-A) tensor J_2. With M the 6x6 intersection-count ma
 - [PathLength19.lean](../sims/PathLength19.lean), blob c1024b26674f1527123f69daa562c4ef7938953f, standalone Std, Lean 4.36.0-rc2: all ten reported theorems pass, standard axioms only. Includes arbitrary-rule next-density, exact Reach semantics, two-sided join, square-root unit band, restricted-support bootstrap and terminal count. The cycle edge averaging and real asymptotic analysis are analytic, not claimed formalized.
 - [PathSevenAgent19.lean](../sims/PathSevenAgent19.lean), blob f48f6302d84622bc08cdeb20cec2fa501cafec2b: seven finite budget caps and the literal proper-path win kernel-checked (8 standard-only reports).
 - [saturation19.py](../sims/saturation19.py), blob d0969feb03aca5b71ec6cf5cf87419f057669ead: exact scalar recurrence and known balanced construction comparison; integer evaluation, no solver. For s=3,4,5,10,100,1000,10000 the path lower lengths are 7,9,9,15,51,165,525 and the cycle lower lengths are 5,5,6,9,27,84,264. Balanced construction upper lengths are respectively 11,15,15,23,83,264,840; the explicit P7 improves the first to 7, A110's P5 improves s=2 to 5. Cycle lower script returns only a trivial 3 for s<3.
-- Exact optimal path lengths for s>=4 and sharp optimal asymptotic constants are unresolved here. The original source asks broader proper multi-guess questions; no claim that these companions solve an entire distinct source question or add to the verified-original count.
+- Exact optimal path lengths for all s and the sharp cycle asymptotic constant remain unresolved in general. The sharp path asymptotic constant is now proved by [Agent 67's non-tight construction](sharp-floor-phase-agent67.md); the exact finite ranges and other companion results are synthesized in the problem dossier. The original source asks broader proper multi-guess questions; no claim that these companions solve an entire distinct source question or add to the verified-original count.
