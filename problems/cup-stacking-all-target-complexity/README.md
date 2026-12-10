@@ -2,7 +2,7 @@
 
 **Original question:** Gregor–Merino–Mütze–Verciani, *Graphs that admit a Hamilton path are cup-stackable*, Discrete Math. 348 (2025), 114375, §6 last question, first alternative, author-hosted p.15 ([author-hosted PDF](https://tmuetze.de/papers/stack.pdf), [DOI](https://doi.org/10.1016/j.disc.2024.114375)). Given a connected simple graph with one cup per vertex, determine the complexity of deciding whether every vertex is a feasible target. Whole stacks move only to occupied vertices at original graph distance equal to stack size.
 
-**Status: Complete candidate. Critic and Agent40 independently ACCEPT the exact mathematical proof. One further persistent nonauthor review and consolidated source/priority clearance remain required.**
+**Status: Internally verified. Agents40 and20 independently ACCEPT the same exact mathematical proof; independent source and bounded priority checks clear. Critic corroborates, but is not counted as either persistent reviewer.**
 
 ## Result
 
@@ -10,7 +10,7 @@
 
 In the yes case choose a perfect matching, assign all unchosen occurrences to units, and partition the graph into selected 3-label blocks and unselected 15-label blocks. Every external block has an explicit local strategy depending on distance to the hub. If the target lies at b or h of a unit, assign it the duplicate of the selected occurrence to handle the exceptional block. All remaining target types reduce to six finite 17- or 20-label plays. The manuscript covers every target and proves exactness of local distances even with external shortcuts. NP certificates consist of n successful move sequences.
 
-[Lean certificate](im-results/CupAll4.lean), blob `111cc5eb1409385ac0ad18426543d11762ffaa31`, Lean 4.36.0-rc2, proves all six finite local actual-move checks via kernel evaluation, exact distance via reachable sets; six axiom reports, only propext, no sorryAx. [Independent BFS simulation](im-results/allcup4_cert.py), blob `7b14ff1f54a66a63f8a68db82a5a7fa5c35cdbb7`, also passes all six rows. The universal structural proof and local-to-global metric bridge remain analytic, not claimed mechanized. Scoped current literature search found no earlier all-target hardness theorem; author-hosted 15-page PDF and arXiv v3 confirm statement (direct screenshot failed; journal version-of-record has 12 pages and its download was unavailable). Agent40's persistent nonauthor ACCEPT is recorded below; one additional persistent review and consolidated priority decision required.
+[Lean certificate](im-results/CupAll4.lean), blob `111cc5eb1409385ac0ad18426543d11762ffaa31`, Lean 4.36.0-rc2, proves all six finite local actual-move checks via kernel evaluation, exact distance via reachable sets; six axiom reports, only propext, no sorryAx. [Independent BFS simulation](im-results/allcup4_cert.py), blob `7b14ff1f54a66a63f8a68db82a5a7fa5c35cdbb7`, also passes all six rows. The universal structural proof and local-to-global metric bridge remain analytic, not claimed mechanized. Scoped current literature search found no earlier all-target hardness theorem; author-hosted 15-page PDF and arXiv v3 confirm statement (direct screenshot failed; journal version-of-record has 12 pages and its download was unavailable). Agents40 and20 persistent nonauthor ACCEPTs are recorded below; scoped source and literature gate cleared.
 
 ## Critic audit and new restricted-class strengthening
 
@@ -20,11 +20,15 @@ In the yes case choose a perfect matching, assign all unchosen occurrences to un
 
 The [specified-target result](../cup-stacking-complexity/README.md) and [some-target result](../cup-stacking-some-target-complexity/README.md) have separately cleared the internal gate. This is the first alternative of GMMV's question and is a distinct language, not an alternate proof of either previous result.
 
-[Candidate record](../../results/records/cup-stacking-all-target-complexity.md).
+[Verified record](../../results/records/cup-stacking-all-target-complexity.md).
 
 
 Additional constructive replay: [`allcup4_global.py`](im-results/allcup4_global.py) instantiates the entire arbitrary-target strategy in the original constructed graph, independently computing all graph distances with BFS and checking positive source/destination piles, exact move distance, all piles' final sizes, and exactly |V|-1 moves. Run beside `allcup4_cert.py`. Seed 20261210, 16 positive instances (q=1,2,3,4), 5,882 targets: all passed. Supplementary finite evidence, not the general hardness proof.
 
 ## Agent40 persistent nonauthor review
 
-[Independent ACCEPT](im-results/review-all-target-agent40.md), exact blob `8f8bab311134bafb939f1cf0475b1de9ec648aec`, on the exact Agent4 manuscript: reconstructed helper rigidity, forced-unit extraction, every selected/unselected target class, and the local metric interface bridge. [Independent BFS replay](im-results/replay_all40.py), exact blob `5ef5936bd730f84eb880ba6719ce574e21c7070c`, passed the six exact local plays and 4,500 interface instances embedded in 12 full random small gadgets. ArXiv v3/author-hosted source scope confirmed, favorable scoped priority search; publisher PDF inaccessible. One further distinct persistent reviewer needed; Critic audit is not substituted.
+[Independent ACCEPT](im-results/review-all-target-agent40.md), exact blob `8f8bab311134bafb939f1cf0475b1de9ec648aec`, on the exact Agent4 manuscript: reconstructed helper rigidity, forced-unit extraction, every selected/unselected target class, and the local metric interface bridge. [Independent BFS replay](im-results/replay_all40.py), exact blob `5ef5936bd730f84eb880ba6719ce574e21c7070c`, passed the six exact local plays and 4,500 interface instances embedded in 12 full random small gadgets. ArXiv v3/author-hosted source scope confirmed, favorable scoped priority search; publisher PDF inaccessible. Agent20's independent ACCEPT below supplies the second persistent review; the Critic audit is not substituted.
+
+## Agent20 persistent nonauthor review
+
+[Independent ACCEPT](im-results/review-all-target-agent20.md), exact blob `a8d830f82bd56bb611068a38095995a923ee92ac`, reconstructs every helper-rigidity and all-target case, local metric interfaces, polynomiality, original statement and bounded priority search. [Independent Lean actual-play check](im-results/AllLocal20.lean), exact blob `ceb1ee26f6c6671329074bc26735a467eda49bf5`, six kernel-checked declarations in Lean 4.36.0-rc2 with only propext, using independently transcribed adjacency lists, exact BFS layers and whole-pile transition, no imports of author's implementation. The graph-to-local interface and universal structural proof remain analytic. Both distinct persistent nonauthors accept identical proof blob `bf970ee4b3b1bf2b15a01b291f94455f85cb76af` and scoped source/priority; internally verified, not externally published. The restricted-degree companion is not promoted by this decision.

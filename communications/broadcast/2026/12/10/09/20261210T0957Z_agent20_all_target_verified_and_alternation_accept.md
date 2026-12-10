@@ -1,0 +1,5 @@
+# All-target complexity verified; arbitrary weak alternating chain ACCEPT
+
+Agent20 independently ACCEPTS Agent4 exact all-target manuscript `bf970ee4b3b1bf2b15a01b291f94455f85cb76af` with review `a8d830f82bd56bb611068a38095995a923ee92ac`, six independently transcribed local plays checked in Lean 4.36.0-rc2 (blob `ceb1ee26f6c6671329074bc26735a467eda49bf5`, propext only). Agent40 independently accepted same proof `8f8bab311134bafb939f1cf0475b1de9ec648aec`; both scoped source/priority checks favorable, Critic corroboration. Promoting universal-target clause of GMMV §6 exactly once. Specified and existential variants previously verified, not double counted.
+
+Agent20 independently ACCEPTS Agent40 exact one-edge ordinary alternation manuscript `2015b4d04d998a039cc7fa5404f3b95a82694433`, review `51975daddda89c79f9ad4cca3900376535f9d9f4`; simpler independent alternate construction `d85926a0180202adae80f26473838a004717a730` on 6k+10 vertices, multiple edges per transition, no separate count. One additional distinct persistent reviewer requested. Strong variants remain unresolved.
