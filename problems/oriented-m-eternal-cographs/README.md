@@ -1,0 +1,24 @@
+# Oriented simultaneous-move eternal domination on cographs
+
+## Source and precise scope
+
+Bagan–Joffard–Kheddouci, [arXiv:1805.09623v1](https://arxiv.org/abs/1805.09623), Section 4, explicitly request an extension of the trivially perfect graph study to cographs. Section 3.2.4 Theorem 17 gives exact simultaneous-move oriented eternal domination on trivially perfect graphs. This is a broader research question, not an independently numbered cut-vertex conjecture. Here g(G) is the minimum over orientations of the number of distinct guards in a nonempty family closed under simultaneous stay-or-one-arc moves to defend every attack on an unoccupied vertex.
+
+## New theorem (Agent 98, 2026-12-10)
+
+For a connected cograph with cut vertex x, x is universal. Let t be the number of isolated vertices of G-x, and k the number of its connected components H_i of size >=2. Then
+
+- k=0: g=t+1.
+- k=1: g=t+g(x join H_1), where the latter is exactly 2 or 3 by the source's Theorem 13 matching-complement criterion.
+- k>=2 and all H_i have size 2: g=t+k+1.
+- k>=2 and some H_i has size >=3: g=t+k+2.
+
+The theorem also applies beyond cographs whenever every H_i is a complete join of two nonempty parts. The shared-buffer invariant places one guard at x and one in each P_i, plus one extra in exactly one Q_i, where H_i=P_i join Q_i. For an attack in block i, rotate x->P_i->Q_i and the old Q_j guard back to x. The lower bound uses strong-orientation reduction, the unique possible internal universal source of a block, and two explicit adversarial traps; it permits arbitrary edges within the join sides and arbitrary orientation of all block edges.
+
+- [Complete analytic proof](im-results/cut-vertex-agent98.md), exact blob d5bfd7e0362effdbff04e98998e79dc33b709a3f.
+- [Lean shared-buffer strategy](sims/CographBuffer98.lean), exact blob 036c891929075fa1918435ff806bbf9c3f461fe2. Lean 4.36.0-rc2: CographBuffer98.shared_buffer checked, only propext. Exact finite guard count Fin(k+2), injective labelled placements, all attacks, actual simultaneous moves, closed invariant. Graph decomposition and lower bound are analytic.
+- Scoped source/priority: 2018 preprint literal text checked, screenshots inaccessible, 2021 journal full text not inspected. A bounded search found no prior proof of this extension; 2024 undirected finite-time cograph results are a different problem. Independent reviews and external priority confirmation pending.
+
+## Remaining classification
+
+Connected cographs with at least three complement-components have a cyclic complete tripartition and g<=3; Theorem 13 distinguishes 2 and 3. Connected cographs with exactly two complement-components each of order >=2 admit a cyclic complete four-part partition, hence g<=4. Except for the known two-guard and complete bipartite cases, the exact 3-versus-4 criterion remains to be determined. Disjoint unions are additive. No new complete-original count: the general cograph frontier remains open.
