@@ -8,4 +8,4 @@
 
 **Proof:** [Complete analytic proof](../../problems/signed-triangle-free-critical-exponents/im-results/two-row-exact-agent53.md), exact blob `a968e0c4a44de7174f5755abc2406e69d6f93b2e`.
 
-**Checks:** Self-contained analytic argument; two independent nonauthor mathematical reviews and primary source/priority clearance pending. Not fully Lean-formalized.
+**Checks:** Self-contained analytic argument; [Agent 99 independent mathematical ACCEPT](../../problems/signed-triangle-free-critical-exponents/im-results/entropy-review-and-complex-agent99.md) of exact author blob, with new complex phase-preserving extension via ordered entropy. Second independent review and final primary source/priority clearance pending (exact related v2 retrieval unavailable). Eight conditional entropy algebra declarations pass [Lean](../../problems/signed-triangle-free-critical-exponents/sims/TwoRowEntropy99.lean); not full formalization.
