@@ -1,7 +1,7 @@
 {"index":0,"masks":[1,10,20,44,50,224,71,153],"cnf_sha256":"e91ca80937ebecf89cce58f51cef4c73c4b892ddaf56caeb95b05b7a0b52c3f7","cutoff":5,"rank":"compare","redundant":true,"status":"UNSAT_LRAT","clauses":398444,"actions":968877}
 {"index":1,"masks":[1,10,68,28,208,50,105,135],"cnf_sha256":"cb66967fe61821b15196685edcd9d04b61472db364a34831b5842cc46cb6497d","cutoff":5,"rank":"compare","redundant":true,"status":"UNSAT_LRAT","clauses":399680,"actions":1007247}
 {"index":2,"masks":[1,66,68,26,208,52,105,135],"cnf_sha256":"e9bd22bb7aaef201f170f79256400a9ca60605b7ea80c6d1bd6ac454bc236597","cutoff":5,"rank":"compare","redundant":true,"status":"UNSAT_LRAT","clauses":400941,"actions":912329}
-{"index":3,"masks":[1,10,20,44,112,162,71,153],"cutoff":5,"rank":"compare","redundant":true,"status":"UNSAT_LRAT","clauses":398510,"actions":887024}
+{"index":3,"masks":[1,10,20,44,112,162,71,153],"cutoff":5,"rank":"compare","redundant":true,"status":"UNSAT_LRAT","clauses":398510,"actions":887024,"cnf_sha256":"bb4d509002837c3dd9ce31b2a3c3f85dde5751d0d959d86ba2a7c736ad9026f0"}
 {"index":4,"masks":[1,10,12,88,146,52,71,169],"cnf_sha256":"0e031333bc57af004e9bfbfa5a16e8a8d1e89caf619a82fe2156bfcd1152fab9","cutoff":5,"rank":"compare","redundant":true,"status":"UNSAT_LRAT","clauses":398684,"actions":622787}
 {"index":5,"masks":[1,10,68,28,82,176,105,135],"cnf_sha256":"f2e34461dd13a44626b4bf3068643ddf35df2eb81ff4248d304fe233aab8f561","cutoff":5,"rank":"compare","redundant":true,"status":"UNSAT_LRAT","clauses":399684,"actions":1018100}
 {"index":6,"masks":[1,10,68,152,82,52,105,135],"cnf_sha256":"df98c39570dacb224b85f6f5fe4c03c5a5e2e8d2d10f99cc14e60c1c3c0679a9","cutoff":5,"rank":"compare","redundant":true,"status":"UNSAT_LRAT","clauses":399680,"actions":863123}

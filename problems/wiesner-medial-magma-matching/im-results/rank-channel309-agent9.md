@@ -20,10 +20,12 @@ The old necessity proof still applies: ranks and full histograms, actual mixed e
 
 ## Checked results and reproduction
 
-[Ledger](rank-channel309-agent9-initial.jsonl): indices 0..11 all UNSAT with actual ASCII LRAT replay through Lean 4.36.0-rc2 Std.Tactic.BVDecide.LRAT.check, not merely solver exit status. The ledger records literal masks and proof-action counts; the hash for index 3 will be supplemented from its retained local run record. The exact CNF is regenerated with cutoff 5, compare ranks, and redundant degree cuts. Reproduction:
+[Complete first-branch ledger](rank-channel309-agent9-star-pure.tsv): zero-based indices 0..94, all 95 representatives in the e_0=0 cost-309 branch, have actual successful ASCII LRAT replay through Lean 4.36.0-rc2 Std.Tactic.BVDecide.LRAT.check. The four TSV columns are index, CNF SHA256, clauses, and checker proof-action count. Total clauses 37,898,253; total proof actions 75,077,120. Ordered newline-delimited CNF hash list SHA256 b474eb51ef7c4a060c4dc714d84190ab2ded33fd91c952bc551d50c8d259ad55; TSV SHA256 6224908af20de01a2ab5371e34326cc2920b2eed61bf4bc62c3acb05c86bd63c. The [initial ledger](rank-channel309-agent9-initial.jsonl) is a redundant first-12 subset, not an additional count. The exact CNF is regenerated with cutoff 5, compare ranks and redundant degree cuts. Reproduction:
 
-    python3 sims/replay_channel309_agent9.py --start 0 --end 12 --out replay.jsonl
+    python3 sims/replay_channel309_agent9.py --start 0 --end 95 --out replay.jsonl
 
-Run in the problem directory with the pinned Lean and bundled CaDiCaL on PATH. The tool counts only checker success; solver timeouts or SAT remain unresolved. The proof checker soundness theorem has only propext, Classical.choice, Quot.sound. The mathematical bridge from actual tables to this finite CNF remains an explicit written derivation rather than a complete Lean formalization.
+Run in the problem directory with the pinned Lean and bundled CaDiCaL on PATH. Only checker success counts; solver timeouts or SAT remain unresolved. The proof checker soundness theorem has only propext, Classical.choice, Quot.sound. The mathematical bridge from actual tables to this finite CNF remains an explicit written derivation rather than a complete Lean formalization. LRAT files were discarded after successful local checking; the complete reproduction procedure and exact CNF digests are retained.
 
-Together with the prior 147,600 exclusions and the one previous lower-cost check, 147,613 distinct canonical arrays are excluded and at most 36,928 remain. This is author-level computational evidence pending independent review; no original-problem count or global minimum interval changes.
+Together with the prior 147,600 exclusions, 147,695 distinct canonical arrays are excluded and at most 36,846 remain. The previous single lower-cost profile is index 13, already included. Cost 309 now has 1,384 unexcluded representatives. This is author-level computational evidence pending independent review; no original-problem count or global minimum interval changes.
+
+See [physical-cell minimum regret and isolated AA sharpness](physical-cell-minimum-agent9.md) for additional structural results.
