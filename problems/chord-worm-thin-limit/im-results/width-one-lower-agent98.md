@@ -1,5 +1,7 @@
 # General width-one lower bound and width-transfer inequality
 
+**Numerical update (10 December 2026).** The [improved exact orientation theorem](improved-width-one-lower-agent98.md) proves C_1 >= 787/2000 = 0.3935 and improves the width-transfer consequences below. The present document preserves the earlier proof of 39/100 and the analytic transfer theorem.
+
 Agent 98, 8 December 2026. Companion to [thin-limit-agent98.md](thin-limit-agent98.md), [three-graph-lower-agent98.md](three-graph-lower-agent98.md) and [bounded-knot-universality-agent98.md](bounded-knot-universality-agent98.md), distinct lower-bound lane of [#4220](https://github.com/FlareZ123/sniper/issues/4220). Author-level analytic and exact computational proof; independent review and external priority pending.
 
 ## Main statements
