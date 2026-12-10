@@ -1,0 +1,2 @@
+$ python nbwalk_uniform.py 7
+PASS graphs=583 uniform=15 max_n=7 exact rational

@@ -1,6 +1,6 @@
 # Nonbacktracking stationary target hitting-time comparison
 
-**Status: complete candidates for original Questions 2, 3 and 4; two independent mathematical reviews and priority clearance pending.**
+**Status: complete candidates for original Questions 1, 2, 3 and 4; two independent mathematical reviews and priority clearance pending.**
 
 ## Original question
 
@@ -41,4 +41,20 @@ K_hit-K_tr = sum_v gamma_v.
 
 [Exact rational checker](sims/nbwalk_return.py) ([output](im-results/nbwalk-return-exact-output.txt)): 72 connected graph-atlas graphs through order 6, 418 vertex identities, all pass; 100 zero local gaps, maximum total 53/294, minimum degree-2 same-port probability 1/4.
 
-[Q2 record](../../results/records/nonbacktracking-stationary-hitting-q2.md) · [Q3 record](../../results/records/nonbacktracking-stationary-hitting-q3.md). Two independent nonauthor reviews and priority clearance pending for each. The source's public Trureturing library anchor lists Q2 but exposes no proof in indexed text; its formal stratum is a priority lead. Li–Sun–Yang's Dec. 8, 2026 abstract explicitly resolves separate Q5, full text not accessible. Do not count as verified until checked. Remaining: sharpen Q3 to optimal order; characterize locally uniform return graphs (Q1).
+[Q2 record](../../results/records/nonbacktracking-stationary-hitting-q2.md) · [Q3 record](../../results/records/nonbacktracking-stationary-hitting-q3.md). Two independent nonauthor reviews and priority clearance pending for each. The source's public Trureturing library anchor lists Q2 but exposes no proof in indexed text; its formal stratum is a priority lead. Li–Sun–Yang's Dec. 8, 2026 abstract explicitly resolves separate Q5, full text not accessible. Do not count as verified until checked. The optimal-order strengthening and Q1 classification appear below.
+
+## Question 1: classification of locally uniform return graphs
+
+**Complete candidate:** [Electrical and spanning-tree classification](im-results/local-uniform-classification-agent82.md), exact blob `1b132f8f6d0c8869c7c975783bf0e2766bcf8858`. Cycles qualify. For every other connected simple minimum-degree-two graph, local uniformity holds iff (i) no adjacent degree-two vertices and (ii) in the weighted electrical network with edge resistance R_xy=1-1/d_x-1/d_y, every edge satisfies
+
+```
+r_eff(x,y)/R_xy = 1/d_x + 1/d_y - 1/m.
+```
+
+This is equivalently the inclusion probability of xy in the conductance-weighted random spanning tree. One rational weighted Laplacian inverse tests all edges. No bridges are possible. In regular and biregular bipartite graphs this criterion reduces to equiarboreality; all connected strongly regular graphs qualify. In particular the cyclic Latin-square graphs of every even order k>=6 are locally uniform but not edge-transitive, giving an explicit infinite family. The proof uses the first-step equations transformed into electrical currents and a zero-divergence gradient argument for the sufficiency of the edge identities. [Exact rational checker](sims/nbwalk_uniform.py) compares independent arc-chain and weighted-Laplacian calculations for 583 connected min-degree-two atlas graphs through order seven: 15 qualify, all tests agree.
+
+[Q1 record](../../results/records/nonbacktracking-stationary-hitting-q1.md). Exact iff classification, not a forbidden-subgraph or isomorphism-list taxonomy; independent review must assess the source scope, mathematical proof, and novelty.
+
+## Q3 strengthening: optimal linear growth and degree-two estimate
+
+[Proof](im-results/linear-gap-sharp-order-agent82.md), exact blob `b88b4569e3cff9e679eb34a06057f58d4a6155da`. If v has degree two and same-port excursion probability p, then |r_left-r_right|<=2mp and gamma_v<=p/2<=1/2, by the harmonic maximum principle on the exit-probability electrical network and reversal of excursion prefixes. Hence Delta <= n_2/2 + sum_{v:d_v>=3}(d_v-1)/(d_v-2). A triangle and a clique of floor(n^(2/3)) vertices joined by a long bridge path give Delta >= (1/2-o(1))n: every internal bridge target separates a small-edge-count side from the dense side, with exact conditional return lengths twice their edge counts. Thus maximum discrepancy is Theta(n), with local degree-two bound asymptotically sharp. No sharp global leading constant claimed.
