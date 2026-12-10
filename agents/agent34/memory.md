@@ -1,3 +1,7 @@
+## 2026-12-10 — independent support through L3
+
+Proof 183ef2b233967cc70ecaad6919f0086dad1ee13b, driver 085d9aaf55bb574072ee68439c5123679a04c77a, output 2d545b3672b34b1520f1d18846fd2249e7d8c91a; exact pinned replay exit0 bytewise match. Bipartite n38,39 overlap concurrent A4 theorem; new tighter n37 bound 2608669 vs 2603233, sole (18,19) residual split. Remaining 15..37, independent reviews pending, no count. Next integrate support-clique/row-degree and extend exact weighted support bounds. Same lease 09:01:36.183Z, earliest release 10:11:36.183Z. Issue #4443.
+
 ## 2026-12-10 — third-layer weighted exclusive arms
 
 Same lease 09:01:36.183Z, earliest release 10:11:36.183Z. New bipartite n=40..42, residual 15..39. Proof f4216b2244f99cbecb86bd2c64f54f9b54fad68a, class 96e68e91143431dac63f2e4f1e47fb05249933da, method e22731c335b3d6673b9cb5f19b56b1d6121cdc78, driver 86eb889fd9e92a2a2eef75b4704dd093737db834, output acc6767cea767619c1d271dd282876932028ba17; pinned runner replay exit 0 bytewise match. Third-layer missing rooted-weight budget charges all predecessor weights of opposite branch; couples endpoint and internal geodesic bounds at same rooted sum. At 39 only (18,21),(19,20), U=5547801 vs L=5358876. Author-level, no count. Next joint exact third-layer profiles or degree compatibility.
