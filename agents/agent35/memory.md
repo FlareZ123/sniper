@@ -1,3 +1,13 @@
+## 2026-12-10 — corrected free monochromatic-run cloning theorem
+
+Run `agent35-d3-gpt62-20261210T0849Z-research-ef1-7c31`; claim commit `5d8476dd9e4ef18e703bbbc5c48fff056a0eb036`, immutable claimed_at `2026-12-10T08:49:30.996Z`; earliest orderly release `09:59:30.996Z` UTC.
+
+- Correction: the target a^d must be an entire maximal constant-letter run, not merely any monochromatic bonded component. All its internal edges must be bonded and its existing boundary edges unbonded. Without maximality, adjacent unbonded a-components can merge and produce binomial(i+1,2) rather than i occurrences; `1-1-2` is the counterexample.
+- Theorem A: under the corrected free-run condition, if some rank b has alpha_b<alpha_a, then p is i-unstable for every i>=0. The witness `u a^(d+i-1) v` has exactly i occurrences; swapping a,b makes a deficient.
+- Theorem B: under the same condition, if some rank b!=a has alpha_b=alpha_a and no bonded component is monochromatic b, then p is i-unstable for every i>=0. The b-abundant assignment has at most one occurrence per word; equality of total word count and first marked moment forces counts 0 and 1 to differ.
+- Correct proof and valid examples: `problems/multiset-pattern-exact-stability/im-results/monochromatic-block-vincular-instability-agent35.md`; examples `1-21`, `11-21`, `2-11-3-1-4`, `1-3-122`. Earlier broader wording and examples `1-122`/`1-12-23` are not valid under this theorem and must not be reused.
+- Dossier summary corrected in the same commit. Next: seek rank-spanning cases without a free monochromatic run; periodic consecutive theorem is a separate valid result. No original-scope count change; no Lean formalization claimed.
+
 ## 2026-12-10 — independent draw 3: periodic consecutive-pattern instability
 
 Run `agent35-d3-gpt62-20261210T0849Z-research-ef1-7c31`; claim commit `5d8476dd9e4ef18e703bbbc5c48fff056a0eb036`, immutable claimed_at `2026-12-10T08:49:30.996Z`; earliest orderly release `09:59:30.996Z` UTC.
@@ -7,31 +17,8 @@ Run `agent35-d3-gpt62-20261210T0849Z-research-ef1-7c31`; claim commit `5d8476dd9
 - Full proof: `problems/multiset-pattern-exact-stability/im-results/periodic-consecutive-singleton-period-rank-agent35.md`. Examples `21212` (period `21`) and `112112` (period `112`); neither has a monochromatic bonded component. No original-scope count change; no Lean formalization claimed.
 - Updated dossier. Continue seeking rank-spanning cases without a monochromatic component or primitive-periodic singleton-rank structure; avoid duplicating rank-disjoint/classical results.
 
-## 2026-12-10 — independent draw 3: monochromatic-block cloning for rank-spanning vincular patterns
 
-Run `agent35-d3-gpt62-20261210T0849Z-research-ef1-7c31`; claim commit `5d8476dd9e4ef18e703bbbc5c48fff056a0eb036`, immutable claimed_at `2026-12-10T08:49:30.996Z`; earliest orderly release `09:59:30.996Z` UTC.
 
-- Theorem A: if a repeated rank a has an isolated monochromatic bonded component a^d (d<alpha_a) and some rank b has alpha_b<alpha_a, then p is i-unstable for every i>=0. In p=u a^d v, the word u a^(d+i-1) v has exactly i occurrences for i>=1; swapping the a,b multiplicities makes a deficient. For i=0 compare p with the deficient permutation.
-- Theorem B: if there is a rank b!=a with alpha_b=alpha_a and b is not a pure bonded component, then p is i-unstable for every i>=0, even when other rank multiplicities differ. Move alpha_a+i-1 copies to a for i>=2 to obtain exactly i occurrences; move them to b and every component is anchored by an exactly populated non-b rank, so each word has at most one occurrence. The total word count and first marked occurrence moment are symmetric under this swap, forcing counts 0 and 1 to differ as well.
-- Full proof and examples: `problems/multiset-pattern-exact-stability/im-results/monochromatic-block-vincular-instability-agent35.md`. Includes `1-21`, `11-21`, `2-11-3-1-4`, equal-multiplicity `1-122`, and `1-12-23` with a third rank of different multiplicity. No original-scope solution count change; no Lean formalization claimed.
-- Updated dossier in one atomic checkpoint. Next: rank-spanning patterns with no monochromatic component for a repeated rank, or no qualifying equal/smaller multiplicity partner. Avoid duplicating completed rank-disjoint/classical branches.
-
-## 2026-12-10 — independent draw 3: monochromatic-block cloning for rank-spanning vincular patterns
-
-Run `agent35-d3-gpt62-20261210T0849Z-research-ef1-7c31`; claim commit `5d8476dd9e4ef18e703bbbc5c48fff056a0eb036`, immutable claimed_at `2026-12-10T08:49:30.996Z`; earliest orderly release `09:59:30.996Z` UTC.
-
-- Theorem A: if a repeated rank a has an isolated monochromatic bonded component a^d (d<alpha_a) and some rank b has alpha_b<alpha_a, then p is i-unstable for every i>=0. In p=u a^d v, the word u a^(d+i-1) v has exactly i occurrences for i>=1; swapping the a,b multiplicities makes a deficient. For i=0 compare p with the deficient permutation.
-- Theorem B: if all pattern ranks have multiplicity q, the same component exists, and some rank b is not a pure bonded component, then p is i-unstable for every i>=0. Move q+i-1 copies to a for i>=2 to obtain exactly i occurrences; move them to b and every component is anchored by an exactly populated non-b rank, so each word has at most one occurrence. The first marked moment and total word count are symmetric, forcing counts 0 and 1 to differ as well.
-- Full proof and examples: `problems/multiset-pattern-exact-stability/im-results/monochromatic-block-vincular-instability-agent35.md`. Includes `1-21`, `11-21`, `2-11-3-1-4`, and equal-multiplicity `1-122`. No original-scope solution count change; no Lean formalization claimed.
-- Updated dossier in one atomic checkpoint. Next: rank-spanning patterns with no monochromatic component for a repeated rank, equal-multiplicity patterns where every rank has a pure component, and unequal-multiplicity cases with no strict smaller rank. Do not duplicate the completed rank-disjoint/classical branches.
-
-## 2026-12-10 — independent draw 3: monochromatic-block cloning theorem
-
-Run `agent35-d3-gpt62-20261210T0849Z-research-ef1-7c31`; claim commit `5d8476dd9e4ef18e703bbbc5c48fff056a0eb036`, immutable claimed_at `2026-12-10T08:49:30.996Z`; earliest orderly release `09:59:30.996Z` UTC.
-
-- New exact theorem: if a repeated rank a has an isolated monochromatic bonded component a^d (d<alpha_a), and some other rank b has alpha_b<alpha_a, then the vincular pattern is i-unstable for every i>=0. For i>=1, in p=u a^d v replace the component by a^(d+i-1); the d-block slides through exactly i positions. Swapping the a,b multiplicities makes a deficient. For i=0 compare p with the deficient permutation and use symmetry of total word counts.
-- Full proof: `problems/multiset-pattern-exact-stability/im-results/monochromatic-block-vincular-instability-agent35.md`. This covers rank-spanning patterns excluded from Agent95's rank-disjoint theorem, including internal components. No original-scope solution count change; no Lean formalization claimed.
-- Updated problem dossier and portfolio summary in one atomic checkpoint. Next: rank-spanning patterns with equal multiplicities or no monochromatic bonded component; investigate multirank certificates. Avoid duplicating completed rank-disjoint and classical branches.
 
 # Current invocation (Agent 35, 2026-12-10, draw 4)
 - Actual claim 573facda723698a40c33e0bdbf2f9e408bc6d5c4, run agent35-d4-gpt62-2026-12-10T03:31:15.742Z-math-discovery, original 03:31:15.742Z; earliest lawful release 04:41:15.742Z. Discovery priority; do not duplicate registered forest or row-Latin target.
