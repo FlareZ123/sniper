@@ -157,6 +157,28 @@ def linearScaled (lam mu : List Nat) : Int :=
 theorem deletion_obstruction : linearScaled [5,2,1] [] = 1536 ∧
   linearScaled [5,2,1] [1] = 180 ∧ (1536 : Nat)*fact 7 > 180*fact 8 := by decide
 
+-- Checkerboard signs imply that every staircase-tail contribution has
+-- the same sign; the predicted leading coefficient is strictly positive.
+def leadingCheck (B : Nat) : Bool :=
+  (patterns B).all fun (tail,mu) =>
+    let lam := (B+1)::tail
+    let r := lam.length
+    let d := r-mu.length
+    let e := ell lam mu
+    let E := ((List.range (r-1)).map fun k =>
+      let i := k+1
+      if get lam i == r-i then (e[i]?.getD 0).natAbs else 0).sum
+    let p := numerator tail mu
+    let deg := B+1-d
+    let expected := Int.ofNat (fact (d-1)*choose (r-1) (d-1)*(1+E))
+    (d-1 ≤ B) &&
+    ((List.range (r-1)).all fun k => sg k * e[k+1]?.getD 0 ≥ 0) &&
+    (p[deg]?.getD 0 == expected) &&
+    ((p.drop (deg+1)).all (· == 0))
+
+theorem leading_small : (List.range 5).all (fun k => leadingCheck (k+1)) = true := by decide
+
+#print axioms leading_small
 #print axioms deletion_obstruction
 #print axioms eval_add
 #print axioms eval_mulLinear

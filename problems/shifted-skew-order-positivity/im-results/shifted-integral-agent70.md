@@ -281,16 +281,110 @@ all coefficients nonnegative for the entire three-row class.
 This analytic theorem is independent of the finite second-part
 bound B<=13.
 
-## 7. Formal checks and scope
+## 7. Exact leading coefficient and eventual positivity for every fixed lower pattern
 
-Lean 4.36.0-rc2, Std/Lean only: seven printed named declarations
+This is an all-orders structural strengthening of (6), without any
+restriction on B or r. Let m=d-1, and define the staircase-tail quantity
+\[
+ E_0=\sum_{\substack{2\le i\le r\\\lambda_i=r-i+1}}|\ell_i|\ge0.
+\]
+Then the numerator N in (6) has **exact degree \(B-d+1\)** and leading
+coefficient
+\[
+ (d-1)!\binom{r-1}{d-1}(1+E_0)>0. \tag{9}
+\]
+In particular, for every fixed lower-row and inner-part pattern, the
+linear coefficient is strictly positive for every sufficiently large top
+part a. This does not yet prove positivity for all a.
+
+Proof. The unit lower-triangular bottom block of D is totally
+nonnegative, not merely entrywise nonnegative. At t=0 it is a
+lattice-path count matrix with fixed starts \(a_j=(\mu_j,j)\)
+followed by starts \((1,j)\), j=s+1,...,r-1, and endpoints
+\(b_i=(\lambda_i,i-1)\) for i=2,...,r. All these points have the
+same weakly decreasing horizontal and increasing vertical source
+order used in the original Pfaffian proof. For any ordered subsets
+of the sources and endpoints, the same inversion argument forbids
+a nonidentity matching of disjoint paths. LGV gives nonnegative
+minors, including where sources coincide in horizontal coordinate.
+The inverse of this square determinant-one matrix has entry signs
+\((-1)^{j+k}\), by the cofactor formula (zero is allowed).
+Multiplying by the prescribed row of alternating signs defining ell
+therefore shows \((-1)^{i-2}\ell_i\ge0\) for every i>=2.
+
+The first d-1 variable columns of D give
+\(g(-s-1-u)=(-1)^{s+u}\) for u=0,...,d-2.
+For an auxiliary formal variable w, the definition of J gives
+\[
+ (1-w)^{-s-1}J(1/(1-w))
+ =\sum_{u\ge0}\binom{s+u}{u}(-1)^s
+                         g(-s-1-u)w^u. \tag{10}
+\]
+To verify, expand the left as
+\(\sum_j J_j(1-w)^{-s-j-1}\), take the coefficient of w^u,
+and use
+\(\binom{s+j}{j}\binom{s+j+u}{u}
+ =\binom{s+u}{u}\binom{s+u+j}{j}\)
+and the negative-upper-index Newton identity.
+The formal comparison function \(J_*=(2z-1)^{-s-1}\) gives
+\((1+w)^{-s-1}\) on the left of (10). The two series therefore
+agree through order d-2.
+
+At the next coefficient u=m=d-1, the evaluation in (10) is
+\(g(-r)\). In its defining sum, the binomial upper index is
+\(\lambda_i+i-2-r\). It vanishes unless \(\lambda_i=r-i+1\):
+strictness ensures \(\lambda_i\ge r-i+1\), and for greater
+parts the upper index is nonnegative but strictly below the
+lower index \(\lambda_i-1\). For the minimal staircase parts
+it is -1, giving \((-1)^{r-i}\). By the checkerboard sign above,
+all surviving summands have sign \((-1)^{r-2}\); hence
+\(g(-r)=(-1)^{r-2}E_0\).
+Thus the first nonzero Taylor coefficient of \(J-J_*\) at z=1
+is in degree m, and is
+\[
+ \alpha=(-1)^{m-1}\binom{s+m}{m}(1+E_0).
+\]
+Here (10) transfers the leading coefficient unchanged, since
+\(1/(1-w)-1=w+O(w^2)\) and the outside prefactor has constant 1.
+
+The operator in (5) kills J*. It follows that
+\[
+ K(z)=\kappa(1-z)^{d-2}+O((1-z)^{d-1}),\qquad
+ \kappa=(d-1)\binom{r-1}{d-1}(1+E_0)>0.
+\]
+This is an exact polynomial Taylor statement, not an asymptotic
+assumption. For \(l=d-2\), the beta moments
+\(\int_0^1 z^a(1-z)^k dz=k!/((a+1)\cdots(a+k+1))\)
+now show \(b/M\sim\kappa l!a^{-(l+1)}\). Multiplying by the
+degree-B monic denominator in (6) proves (9), since shifting
+a by B+1 does not change leading coefficients.
+
+There is also an explicit sufficient top-length bound. Write
+\(K(z)=\sum_{k=l}^{B-1}\kappa_k(1-z)^k\), with \(\kappa_l=\kappa>0\).
+For k>l the ratio of the kth beta moment to the lth is at
+most \(k!/(l!(a+1))\). Hence positivity holds whenever
+\[
+ a+1>\frac{1}{\kappa_l}\sum_{\substack{k>l\\\kappa_k<0}}
+                                    |\kappa_k|k!/l!.
+\]
+For each lower pattern, only finitely many smaller top lengths
+need any further sign analysis. The exact degree and leading
+coefficient were checked independently on all 19,448 lower
+patterns through B=8; the added Lean declaration leading_small
+kernel-checks them through B=5. The general proof is analytic,
+and intermediate numerator coefficients remain the unrestricted
+conjectural obstruction.
+
+## 8. Formal checks and scope
+
+Lean 4.36.0-rc2, Std/Lean only: eight printed named declarations
 kernel-check. The general evaluation-of-sum, multiplication
 by a linear factor, positive-polynomial evaluation and finite
 product-evaluation lemmas are checked for all integer inputs.
 Literal enumeration of lower patterns through B=5 gives
 counts 1,4,16,63,246 and verifies all their numerator coefficients
 independently, with no cached row basis. The literal deletion
-obstruction also kernel-checks. Only standard axioms or none,
+obstruction and exact leading coefficient formula through B=5 also kernel-check. Only standard axioms or none,
 no sorry/native_decide. The general analytic moment reduction,
 geometric ideal bridge, and larger Python certificate are not
 fully formalized. This result is an infinite family of Conj. 7.10,
