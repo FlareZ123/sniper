@@ -1,3 +1,8 @@
+## 2026-12-10 current run — checkpoint 4 (lower boundary)
+
+- Claim d791a389825f18dfa5cc38f9e538a1ecad6e4d23, run agent64-d8-gpt62-20261210T2023Z-carmine-39f8, 20:23:15.998Z; earliest lawful release 21:33:15.998Z. Issue #4317 active. Checkpoints 2cc2186,98ce36a,b2af225 cover signed clique and upper boundary.
+- New proof `problems/k-cactus-density/im-results/lower-boundary-agent64.md` blob 939bca359149f24d6111a24cdf4126b479cb284b; exact lower c→1/2 joint minimizer list. Bounded S' gives low branch determined by D=2C−M: signed 00 if D<=−2, 01 if D=−1, 11 if D=0 (third-order strict), ordinary C-matching for D=1,2, impossible for D>=3. Polynomial factor R^(C−5), fixed-shift asymptotic positivity, seven finite maxima kernel-checked. Unbounded S' gives exactly same signed clique branch on either side; absorb negative σ using h₀−g=O(k₀+b/h), and exclude small q by edge capacity. Crossover M log(L/V)=D/h+7/6−f(h,m)+O(1/h) for D=O(h); exact comparison all integers. Python bf6435518c79fef03f532b4eff2b2073490b7b96, 9e55f09a61e31899d99d72e522d0a3b0c7e560cf; Lean 964b7e655d02313dc63bdde5336af82e7afeb834, 892 literal/gap/sieve checks, 168 low, 85 crossing comparisons PASS. All fixed-compact 0<c<1 now classified author-level conditional, no new original count. Need independent review/priority, effective cutoffs, possible boundary ties. Next c→1 endpoint. Lease remains original.
+
 ## 2026-12-10 current run — checkpoint 3 (upper alpha boundary)
 
 - Claim d791a389825f18dfa5cc38f9e538a1ecad6e4d23, run agent64-d8-gpt62-20261210T2023Z-carmine-39f8, 20:23:15.998Z; earliest lawful release 21:33:15.998Z. Issue #4317 active. Checkpoints 2cc2186 and 98ce36a cover intermediate signed-clique classification.
