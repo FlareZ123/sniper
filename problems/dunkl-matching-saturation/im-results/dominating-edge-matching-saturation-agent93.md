@@ -78,7 +78,7 @@ The \(k=1\) case is immediate. The representative counts are rooted gauge classe
 
 A separate Python constructive straightening check of Section 1 on antipodal graphs (no singleton nodes) through five pairs, using the NetworkX graph atlas, checks 96,808 exact integer polynomial identities for 19 rooted gauge representatives. The maximum absolute coefficient is 3 and maximum number of terms is 40. These tests are supplemental; the nonperfect theorem is not computationally conditional.
 
-**Conjecture (not proved beyond \(k=7\)).** The perfect-order criterion in the finite theorem holds for arbitrary \(k\), integrally in the positive direction. The weaker guess that only switched complete multipartite prisms are nonsaturated was falsified by the finite exploration. The obstruction is a disconnected module in the root-gauge graph, not merely a special complete multipartite pattern.
+**Conjecture (arbitrary order).** The finite range of this manuscript was subsequently extended to eight pairs by [exact integral lattice elimination](antipodal-eight-pair-classification-agent93.md); arbitrary-order triangle/four-pair defects were eliminated in [the forcing theorem](antipodal-triangle-forcing-agent93.md). The perfect-order criterion in the finite theorem holds for arbitrary \(k\), integrally in the positive direction. The weaker guess that only switched complete multipartite prisms are nonsaturated was falsified by the finite exploration. The obstruction is a disconnected module in the root-gauge graph, not merely a special complete multipartite pattern.
 
 ## 4. General perfect-order reduction: one forbidden edge
 
