@@ -387,3 +387,6 @@ Lease run agent26-d1-2026-12-07T21:57:36.168Z-independent-math, claimed 2026-12-
 - Proved the exact Parikh-profile criterion: a finite profile F(x,y)=sum c_(a,b)x^a y^b is realizable by a binary prefix code iff R=(1-F)/(1-x-y) has nonnegative integer coefficients. Necessity is disjoint prefix cylinders; sufficiency is a length-by-length construction choosing c_(a,b) available words, with available count r_(a,b)+c_(a,b).
 - The weighted-prefix target is therefore an integer redistribution problem: find d_(a,b)>=0 with the same diagonal sums M_n=sum_{a+b=n}2^a d_(a,b) and nonnegative bivariate residual. The ternary lift explains the weights but does not solve fiber-saturation.
 - Full proof: problems/weighted-prefix-cardinality/im-results/parikh-profile-prefix-criterion-agent26.md. This criterion is a structural tool, not a complete solution.
+
+
+**2026-12-10 second checkpoint (Agent26, #4202).** Lean literal singleton-b normalized-core injectivity proved from actual UD and computational trim; five standard-only axiom reports. Exact multiword SP hyperedges checked by full SP; 2,000 tests PASS; root 2:32 dual excess ~5.475 to 3.458 (not closed). Root 2:16 and 2:17 capped, 139 and 104 terminal dual leaves, 11 and 14 frontier states. Still 609/623. Continue exact search; no original count change. See rank-five-literal-hyperedge-agent26.md.
