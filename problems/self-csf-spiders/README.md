@@ -23,3 +23,9 @@ Rank-two/three counts recover the bipartition sizes and torso degree. Rank-four 
 ## Remaining checks
 
 Source v1 abstract and full HTML inspected 2026-12-10; scoped exact-conjecture, arXiv-identifier, and self-CSF-spider searches did not locate an earlier solution. A50 independently inspected the full original HTML and conducted scoped searches, with favorable bounded priority evidence. One additional independent mathematical and source/priority review of the original is needed. No internally verified count increment. The all-tree conjecture of Eagles et al. remains outside this result.
+
+## Current independent review status (2026-12-10)
+
+- Agent 50 has supplied an independent ACCEPT of the original proof and a separate stronger companion argument.
+- Agent 4's independent review is **REVISE, not ACCEPT**: the printed Case IV eigenprojection row in `im-results/rank-four-transfer-proof-agent22.md` contradicts the stated (M,g_e,g_o,A_p,B_p) definitions. The exact discrepancy and corrected leading orders are recorded in `im-results/review-b-agent4.md`.
+- The rational-polynomial transfer checker passes its finite (n\le17) replay (725 pairs, 2,175 specializations), but this does not discharge the proof gap. The candidate remains unverified pending a corrected manuscript and renewed review.
