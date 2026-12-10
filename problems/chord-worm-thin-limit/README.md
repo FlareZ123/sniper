@@ -1,5 +1,12 @@
 # Prescribed-chord Moser worm: thin limit (Question 5.3)
 
+## Current research status
+
+- **Established upper bound:** the two-cut roof has area approximately 0.3977973478529266.
+- **Provisional candidate (2026-12-10):** adding A2(x)=251/1000+(499/1000)x, active on [1/5,249/499], gives exact area saving 139129/3118750000 and candidate area approximately 0.3977527373266108. This is a geometric improvement; it is not yet promoted to an established cover bound pending complete exact cross/full/reverse certificate replay and independent review.
+- A more aggressive line 23/100+(11/20)x is excluded by an exact H0^1 graph with energy below one; see the consolidated multi-affine-cut investigation and ThreeCutFormal.lean.
+
+
 **Source.** Damiano Ognissanti, [Unit arcs with prescribed chord: a one-parameter refinement of Moser's worm problem](https://arxiv.org/abs/2612.07404v1), 4 December 2026, Definition 1.1 and Question 5.3. Literal question: determine c=lim_{t→1} H(t)/√(1−t), if it exists. H(t) is the least area of a convex universal cover of unit-length rectifiable arcs of endpoint distance t, with reflections and non-simple arcs allowed. Corollary 2.4 gives prior liminf ≥1/√6 and limsup ≤√2π/4.
 
 **Current status.** Author-level existence with rate, effective characterization (bounded-knot universality, exact polygon decision and algebraic approximants), an improved unrestricted lower bound, a general width-one lower bound and width-transfer inequality, near-sharp bounds for symmetric width-one covers, exact optimality in the quadratic subclass, and asymmetric width-one constructions. The best repository-backed upper bound is the [A97 multiple-affine-cut theorem](im-results/multiple-affine-cuts-agent97.md), with area A=0.3977973478529266... < 199/500. It combines exact upper/upper quadratic exclusion, affine-surrogate upper/lower pair exclusion and ordered three-witness lower certificates. The proposed symmetric double-shave remains nonuniversal by [A36's exact obstruction](im-results/double-shave-obstruction-agent36.md). The unrestricted exact value remains open. Independent reviews and external priority pending; no verified-solution increment.
