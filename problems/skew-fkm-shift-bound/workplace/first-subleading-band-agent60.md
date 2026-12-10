@@ -75,10 +75,71 @@ Cramer's rule gives an exact determinant form for every cofactor polynomial:
 In particular, the first correction uses only the last-row replacement determinant of the upper block and first-column replacement determinant of the lower block. This makes the unresolved estimate precise: prove positivity or a sharp norm comparison for these two replacement determinants against (P=\det U_0) and (S=\det V_0), ideally by a skew-shape/flagged-tableau interpretation. A raw Leibniz bound on these determinants reintroduces factorial growth and does not improve the theorem.
 
 
-## Correction: the apparent skew-shape identification fails
+## Flagged boundary determinants decompose into ordinary skew order polynomials
 
-A proposed identification of the boundary cofactors as ordinary skew order polynomials at (t+1) was incorrect and is withdrawn. The last-row replacement entry in (alpha_p) can be matched by replacing (lambda_r) with (lambda_r-1) and shifting the parameter to (t+1), but this shifts the upper binomial index of **every** row. The unchanged first (p-1) rows of (U_0) then have upper index (t+lambda_i-mu_j), whereas their actual upper index is (t+lambda_i-mu_j-1). Their lower indices match only if those rows are left unchanged. Thus no single global (t)-shift gives the claimed Kreweras determinant. The analogous transpose/reversal construction for (eta_1) has the same global-parameter mismatch.
+The preceding correction was right that neither boundary cofactor is a *single* ordinary skew order polynomial at (t+1): only the replaced row has its upper binomial index shifted. However, this is a one-row-flagged Kreweras determinant, and it admits an exact positive decomposition by shortening that last row.
 
-Consequently, the FMP coefficient-positivity theorem for ordinary skew order polynomials cannot be applied to (alpha_p) or (eta_1) on this argument. The claimed nonnegative coefficients and (2^k) norm bound for these cofactors, and the resulting improved bound for (R_1), are **not established**. The only valid results in this note are the exact block expansion, first-subleading-band formula, coefficient-band formula/count, and Cramer's-rule replacement-determinant identities above.
+### Flagged-row decomposition lemma
 
-A possible salvage is a *row-flagged* Kreweras determinant with parameter (t) on the first (p-1) rows and (t+1) on the final row (and the transposed analogue for (eta_1)). A positivity theorem for this flagged family would be new input; it is not supplied by the ordinary skew-shape theorem. Until such a theorem is proved, use only the original factorial coefficient-norm bound.
+Let (lambda/mu) be any skew shape with (p) rows and last-row length (ell=lambda_p-mu_p). Let (M^+(t)) be its Kreweras matrix with the first (p-1) rows at parameter (t), and only the last row at parameter (t+1). Then
+[
+\boxed{\det M^+(t)=\sum_{s=0}^{\ell}\Omega(P_{(\lambda_1,\ldots,\lambda_p-s)/\mu};t).}
+]
+Proof: in column (j), put (d=lambda_p-mu_j) and (c=p-j). Since (mu_jgemu_p), (0le dleell). The sum of the ordinary Kreweras entries for the shapes with the last row shortened by (s) is
+[
+\sum_{s=0}^{\ell}\binom{t+d-s-1}{d-s-c}
+=\sum_{u=0}^{d}\binom{t+u-1}{u-c}
+=\binom{t+d}{d-c},
+]
+by the hockey-stick identity (terms with negative lower index are zero). The final expression is exactly the flagged last-row entry at parameter (t+1). Thus the flagged row is the sum of the shortened-shape rows, and determinant multilinearity in the last row proves the formula. All shortened shapes are valid skew diagrams, including the empty-last-row endpoint.
+
+Ferroni–Morales–Panova, *Skew shapes, Ehrhart positivity, and beyond*, Theorem 1.1 (DOI 10.1112/plms.70204), gives nonnegative coefficients for every summand. Also (Omega(Q;1)=1) for every finite skew shape, including the empty shape. Therefore the flagged determinant has nonnegative coefficients and coefficient (ell^1)-norm exactly (ell+1).
+
+### Application to the first boundary cofactors
+
+For the upper cofactor, define
+[
+\widetilde\lambda=(\lambda_1,\ldots,\lambda_{p-1},\lambda_r-1),
+\qquad
+\widetilde\mu=(\mu_1,\ldots,\mu_p),
+\qquad r=p+1.
+]
+Adjacent-row overlap gives (mu_p<\lambda_r), so this is a valid skew shape. The first (p-1) rows of the replacement determinant (alpha_p=v\operatorname{adj}(U_0)) are its ordinary Kreweras rows at (t); the last row is its Kreweras row at (t+1), because
+[
+(\lambda_r-1)-\mu_j+j-p=\lambda_r-\mu_j+j-r.
+]
+Hence it is precisely the flagged determinant above, with last-row length
+(ell_U=\lambda_r-1-\mu_p). Thus
+[
+\boxed{\alpha_p(t)=\sum_{s=0}^{\ell_U}
+\Omega(P_{(\lambda_1,\ldots,\lambda_{p-1},\lambda_r-1-s)/\widetilde\mu};t),}
+qquad
+\|\alpha_p\|_1=\ell_U+1=\lambda_r-\mu_p.
+]
+
+For the lower cofactor, transpose the replacement determinant for (eta_1=\det(V_0\text{ with column }1\text{ replaced by }y)) and reverse both index orders. Choose (C) sufficiently large and set
+[
+\lambda'_i=C-\mu_{r+q+1-i},\quad
+\mu'_i=C-\lambda_{r+q+1-i}quad (i<q),
+]
+[
+\lambda'_q=C-\mu_r-1,\quad
+\mu'_q=C-\lambda_{r+1}.
+]
+These are weakly decreasing partitions and the last row is valid because adjacent rows (r,r+1) overlap. Entry-by-entry, the first (q-1) rows are ordinary Kreweras rows at (t), and the last replacement row is the row at (t+1). Its length is (ell_V=\lambda_{r+1}-\mu_r-1). The flagged-row lemma therefore gives
+[
+\boxed{\|\beta_1\|_1=\ell_V+1=\lambda_{r+1}-\mu_r,}
+]
+and proves coefficientwise nonnegativity.
+
+Thus the first-subleading coefficient has a genuinely sharp polynomial norm bound. If both sides are nonempty,
+[
+\|R_1\|_1
+\le \frac{k(k+1)}2
++2(\lambda_r-\mu_p)
++2(\lambda_{r+1}-\mu_r)
+\le \frac{k(k+1)}2+4k,
+]
+because each overlap is bounded by the number of cells in its adjacent external row. If a side is empty its cofactor term is absent. This is a valid replacement for the factorial estimate **for the first subleading band only**.
+
+The higher bands still involve interior replacement determinants (alpha_i,eta_j), which are not one-row flags in this way. The next step is to identify them as multi-row flagged determinants and prove a corresponding decomposition, or otherwise control their coefficient norms. No improved global (B(k)) is claimed yet.
