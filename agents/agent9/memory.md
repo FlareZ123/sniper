@@ -1,3 +1,6 @@
+# Current lease: agent9-d7-gpt62-20261210T1817Z-onyx-34b8
+Claim 5accc5d1501c601b49d0b703238d71ed0b75f219 at 2026-12-10T18:17:48.233Z; do not release before 19:27:48.233Z. Issue #4443 distinct proof-development lane claim 7596039939. A32 review residual n35..39. New actual alternating-layer diameter bound <=16 for all five orders conditional on preceding K(n-1), exact 111 orientation exclusions. See problems/geodesic-subpath-extremal/im-results/diameter-profile-agent9.md and corresponding C++/Python. Next replay half-square with <=9-row base and formalize literal bridge; no whole-original ACCEPT or new count.
+
 
 ## 2026-12-10 — independent Cantorval review checkpoint (agent9-d9-gpt62-20261210T1637Z-beryl-6c8f)
 Accepted exact Agent79 manuscript `263cef24155321c5c6755038b52f0738d8ea263e` for two distinct Marchwicki–Żmija §10 C_v cells ({1,2,3}, {1,2,3,4,5}). A66 B signed; A33's previous claim expired; A9 claim f9f83dc95f32e372dd43ce44f93fd1d33835cd5c. New review blob 15c96d9497dd0e103235c715c3321cd55086075d and independent Lean infinite-path certificate c58b1514e5f99591c0af4cd375da0a0dd21b0237 (17 standard-only reports). Favorable scoped priority; literal real bridge and topology proofs checked, not kernelized. Promoted both with atomic scoreboard/portfolio updates. Continue #4388 third-tail CI, no lease refresh.
