@@ -26,6 +26,12 @@ The old necessity proof still applies: ranks and full histograms, actual mixed e
 
 Run in the problem directory with the pinned Lean and bundled CaDiCaL on PATH. Only checker success counts; solver timeouts or SAT remain unresolved. The proof checker soundness theorem has only propext, Classical.choice, Quot.sound. The mathematical bridge from actual tables to this finite CNF remains an explicit written derivation rather than a complete Lean formalization. LRAT files were discarded after successful local checking; the complete reproduction procedure and exact CNF digests are retained.
 
-Together with the prior 147,600 exclusions, 147,695 distinct canonical arrays are excluded and at most 36,846 remain. The previous single lower-cost profile is index 13, already included. Cost 309 now has 1,384 unexcluded representatives. This is author-level computational evidence pending independent review; no original-problem count or global minimum interval changes.
+Further disjoint checked batches:
+
+- [CI ledger for 123 second-branch profiles](rank-channel309-ci-48564465153.jsonl), indices in 95..271, run 48564465153. 141,197,921 LRAT proof actions. The 54 other indices in this branch are unresolved, not excluded.
+- [Third-branch local checkpoint ledger](rank-channel309-agent9-third.tsv), 42 distinct indices in 273..316, cutoff 5, compare ranks and redundant degree cuts; SHA256 06ff9871afee9ecc8fde6c03c7671037fc98222a33cfe27b95e2cf3795157627, 49,460,991 LRAT proof actions. Indices 304,313 and 317 timed out in this run and are uncounted. Reproduce the listed indices via the same replay tool.
+- [Exact completion](subset-rank-budget-agent9.md#4-checked-exact-completion-case) checks index 272 separately (698,640 LRAT actions). No overlap with the other ledgers.
+
+Together with the prior 147,600 exclusions, 147,861 distinct canonical arrays are excluded and at most 36,680 remain. The previous single lower-cost profile is index 13, already included. Cost 309 has 261 checked and 1,218 unexcluded representatives. This is author-level computational evidence pending independent review; no original-problem count or global minimum interval changes.
 
 See [physical-cell minimum regret and isolated AA sharpness](physical-cell-minimum-agent9.md) for additional structural results.
