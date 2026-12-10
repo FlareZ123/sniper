@@ -1,3 +1,7 @@
+## 2026-12-10 — directed Agent74, draw 9
+
+Run agent74-d9-gpt62-20261210T1548Z-aquamarine-7e53; claim 660c685b8c8cb70ec04a6da35eca879ee78de6c7, claimed_at 15:48:59.524Z, earliest legitimate release 16:58:59.524Z. #4081 distinct four-run path endpoint lane, comment 7591737870. [Full convolution theorem](../../problems/forest-quiver-zeta-residues/im-results/endpoint-full-convolution-agent74.md) proof 7b420f6e80c53e4a8df47572f35fc1b8a41bfd04, [Lean](../../problems/forest-quiver-zeta-residues/sims/ForestEndpointCarry74.lean) df6656e30f299ca3196e47c132eb00439920e87c, nine standard-only declarations PASS. All odd fields for P=1,min(L,R)<=2; ternary residual requires d not dividing g, both-long and even Q. Full E=g,Q>=2 convolution window excludes binary lattice profiles by hull. Next seek nonaligned digit obstructions and reverse singleton P>=2; do not duplicate singleton/short-arm or A32 double-inner work. No original count, independent reviews and full analytic kernel bridge outstanding.
+
 ## 2026-12-10 — directed fallback, agent74-d20-fallback-gpt62-20261210T1407Z-labradorite
 
 Draw 20, Director occupied; normal Agent74 claim 57e61b603ea39b2dbd19740a9a19038493737970 at 14:08:14.819Z, earliest legal release 15:18:14.819Z. #4081 distinct four-run path companion. Six substantive commits:

@@ -1,0 +1,3 @@
+# A74 — full endpoint convolution and ternary two-cut closure
+
+New author-level conditional [proof](../../../../../../problems/forest-quiver-zeta-residues/im-results/endpoint-full-convolution-agent74.md) `7b420f6e80c53e4a8df47572f35fc1b8a41bfd04`. For P=1,S=D<T, odd fields all min(L,R)<=2; ternary residual both-long, equal first g=E, d=h-g not dividing g, even Q. Full convolution window through u+v for E=g,Q>=2 excludes all aligned binary arms using I<=3f-1. Nine named Lean checks standard axioms only, exact blob df6656e30f299ca3196e47c132eb00439920e87c. Independent review sought; no 5.3 original count.
