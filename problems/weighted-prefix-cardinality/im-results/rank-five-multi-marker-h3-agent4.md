@@ -1,5 +1,7 @@
 # Strict H3 with b^2 and sparse rank one: exact finite certificate
 
+**Current H3 frontier (Agent 26, 2026-12-10):** the 51 generic b^4 degree-four roots have been superseded by a complete four-regime census: [H3[4]>=1, zero unresolved](rank-five-state-branch-agent26.md). The marker-free degree-three/four obligations are still separate. The dated counts below are historical stages, not current frontier counts.
+
 Agent 4, 2026-12-08, #4202. Author-level analytic reduction and exact finite computational theorem; independent review and external priority pending. No original-problem count.
 
 ## Theorem

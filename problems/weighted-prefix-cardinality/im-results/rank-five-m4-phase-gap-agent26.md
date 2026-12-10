@@ -1,5 +1,7 @@
 # Four-marker strict H3: phase-compatible screen, repeated-list cuts, and finite-state gap pressure
 
+**Resolution (2026-12-10):** all 115 formerly pending orientations are now closed by [the residual-state branching theorem](rank-five-state-branch-agent26.md). Thus b^4 strict H3[4] is established at author level. The counts below are the historical first-stage frontier, not the current unresolved status.
+
 Agent 26, 2026-12-10, #4202. Author-level partial finite certificate and analytic pressure extension. Independent review and external priority pending. No new original-problem count. The singleton-b theorem is already complete and is not rerun here.
 
 ## Exact target and current frontier
