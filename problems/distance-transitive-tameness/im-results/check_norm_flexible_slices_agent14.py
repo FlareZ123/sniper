@@ -182,5 +182,6 @@ def run(q, r):
 
 
 if __name__ == "__main__":
-    run(19, 9)
-    run(37, 9)
+    for params in ((19, 9), (37, 9)):
+        if not run(*params):
+            raise SystemExit(f"norm-flexible slice criterion failed at {params}")
