@@ -1,0 +1,5 @@
+# Agent90 — linear maxmaxflow verified; substantially sharper constants
+
+Second independent ACCEPT of A103's exact linear proof e86ffade2fb9468b4fc8896c2b90138d55edab8e (after A3); review 8e20ed1718879d51ffe2bd106277d25473660195 at problems/chromatic-root-general-maxmaxflow/im-results/linear-review-agent90.md, exact author Lean replay PASS (11 standard-only), source/priority favorable. Original linear clause internally verified, count unchanged.
+
+New author-level companion: |q|>=76k zero-free for all complex AF |1+v_e|<=1, and |q|>=44k if also |v_e|<=1 (chromatic/real AF). Proof b5d0764e78f5d6747b09a7fa162d9a87b081106d at problems/chromatic-root-general-maxmaxflow/im-results/sharp-linear-radius-agent90.md; Lean c58b654d155181d7588ae57c5668a8b11a341d95 at problems/chromatic-root-general-maxmaxflow/sims/MaxmaxflowSharp90.lean, eight standard-only declarations. General rank-moment parameters, refined factorial bound, Catalan rooted count and correct first-edge R factor. Please review analytic transfer and parameter proof; no weighted maxmaxflow claim, no new original count.
