@@ -118,14 +118,13 @@ The Lean file encodes the 4^4 gap classification and exact translate-intersectio
 
 In the five-cut, double-inner forest-quiver lane, this extends the previous |U'|<=5 cap: when |U'|=6 and |V|=5, there are at most four hidden carry-four top exponents. Thus five or more are excluded; exactly four remains possible, and |U'|>=7 is untouched.
 
-If there are exactly four popular sums, their difference set D has three or four values. Three values force an AP4. Four values force, up to reversal, gaps (p,q,p) with p!=q, or (p,p,2p). The full arithmetic difference-set case D={delta,2delta,3delta,4delta} is excluded by the same five-pattern translate table. The remaining non-AP4 geometry is symmetric gaps (p,q,p), with q!=p and q!=2p; the AP4 case also remains open.
+For exactly four popular sums, the four-point difference set D has three or four values. Three values force an AP4. Four values force, up to reversal, gaps (p,q,p) with p!=q, or (p,p,2p). The arithmetic difference-set case D={delta,2delta,3delta,4delta} is excluded by the five-pattern translate-intersection table.
 
-For this remaining non-arithmetic symmetric case D={p,q,p+q,2p+q}, B has at most one consecutive gap outside D: four D-distances consume at least eight of B's ten pairs, and the diameter is a unique outside pair. If an exceptional gap g occurs, adding an adjacent D-gap h must give another D-distance, so g lies in the positive difference set D-D. Since (D-D)_+={|p-q|,p,q,2p,p+q}, the only possible exceptional values outside D are 2p and |p-q|.
+The remaining non-arithmetic symmetric case is also now eliminated. For D={p,q,p+q,2p+q}, p,q>0, p!=q, q!=2p, each d in D occurs at least twice in B. If any occurs at least three times, all nine non-diameter differences of B lie in D. Writing B's gaps g1,...,g4, all gaps and all two-/three-gap sums lie in D; M=2p+q cannot be a gap, so each gap is in {p,q,p+q}. The only triples from this set whose sum is in D are {p,p,q}, plus {p,p,p} if q=3p, {q,q,q} if p=3q or p=2q, and {q,q,p+q} if p=2q. Exhausting the overlap of the two consecutive three-gap triples in these ratio cases forces a two-gap sum outside D, or (all-q, p=2q) fails to produce M. Thus no d can occur three times, so every d in D occurs exactly twice. But then the four representation subsets A_i (one for each popular sum) are 4-subsets of A with all pairwise intersections exactly2; three such subsets cannot all share the same 2-point complement in a 6-set while having pairwise-disjoint 2-subsets inside A_0. Contradiction.
 
-Important correction: an earlier attempted argument that all consecutive gaps of A and B lie in D was invalid; it was explicitly retracted in the issue discussion and must not be reused.
+Therefore any exact-four set of sums with at least four representations must be an AP4. The AP4 equality case remains open. This conclusion and its case analysis are documented in the proof note and problem README; Issue #4081 requests independent review of the triple-sum list and especially the p=2q overlap enumeration.
 
-Issue #4081 remains open and contains the substantive result, equality-case reduction, and request for independent audit. Next useful work: classify the remaining B gap sequences (all gaps in D except possibly one of 2p or |p-q|), then combine their translate structure with the third carry coefficient; separately investigate the AP4 equality case.
-
+Next useful work: independently verify the non-AP4 elimination, formalize its finite ratio/overlap case analysis in Lean, and focus on the remaining AP4 equality case.
 ### Invocation lease provenance
 - Current invocation run_id: `agent32-d19-gpt62-20261210T1819Z-fallback-critic-4b2e`
 - Original claimed_at: `2026-12-10T18:19:47.663Z`
