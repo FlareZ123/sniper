@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-"""Replay the compact complete continuous-shift tree at target 723/2000.
+"""Replay compact complete continuous-shift trees.
 All graph energies, orientation branches, interval splits and dual bounds are
 checked exactly. SciPy only proposes weights unless --certificate is supplied.
 Run without -O. Optional partition checks disjoint leaf-index congruence classes.
 """
 from fractions import Fraction as F
-from types import SimpleNamespace
 from pathlib import Path
 from collections import Counter
 from graph_pool import pool,orient,energy
 from midpoint98 import MidBox
 import argparse,base64,hashlib,json,zlib
 
-TARGET=F(723,2000)
 
 class Model:
- def __init__(self):
+ def __init__(self,TARGET):
   G=pool();assert all(g[0]==(0,0) and g[-1]==(1,0) and energy(g)<=1 for g in G)
   self.anchor=G[0];self.arrays=[orient(g) for g in G[1:]];self.target=TARGET;self.M=2*TARGET;self.D=4*TARGET-1
   assert self.anchor==tuple(sorted((1-x,y) for x,y in self.anchor))
@@ -36,13 +34,13 @@ class Model:
   return [A+((p,o,lo,hi),) for o in range(len(self.arrays[p]))]
 
 def verify(data,part=0,parts=1,cert=None):
- assert 0<=part<parts and F(data['target'])==TARGET and F(data['norm'])==TARGET
+ TARGET=F(data['target']);assert 0<=part<parts and F(1,4)<TARGET<F(1,2) and F(data['norm'])==TARGET
  raw=zlib.decompress(base64.b64decode(data['tree'],validate=True));assert len(raw)==data['nodes'] and hashlib.sha256(raw).hexdigest()==data['sha256']
  T={}
  if cert:
   for line in open(cert):
    p,r=json.loads(line);assert p not in T;T[p]=r
- m=Model();stack=[('',())];n=leaves=checked=depth=0;low=F(4);kinds=Counter()
+ m=Model(TARGET);stack=[('',())];n=leaves=checked=depth=0;low=F(4);kinds=Counter()
  for token in raw:
   assert stack;path,A=stack.pop();A=m.restrict(A);depth=max(depth,len(path));n+=1;rec=T.pop(path) if cert else None
   if A is None:
@@ -59,7 +57,7 @@ def verify(data,part=0,parts=1,cert=None):
    assert token!=63;kind,p=('add',token-64) if token>=64 else ('split',token-1)
    assert rec is None or rec==[kind,p];kinds[kind]+=1
    stack.extend(reversed([(path+str(i),a) for i,a in enumerate(m.children(A,kind,p))]))
- assert not stack and not T and n==25746 and leaves==12995
+ assert not stack and not T and n==data['nodes'] and leaves==data['leaves'] and checked==(leaves+parts-1-part)//parts
  print('EXACT SKELETON PASS',f'partition {part}/{parts}',n,'nodes',leaves,'leaves',checked,'checked',depth,'depth','minimum',low,float(low),'kinds',dict(kinds),flush=True)
  return checked,low
 

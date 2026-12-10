@@ -1,6 +1,6 @@
 # Unrestricted lower bound 9/25 by adaptive continuous-shift LP certificates
 
-**Numerical update (10 December 2026).** The [improved complete unrestricted certificate](improved-global-lower-agent98.md) proves C >= 723/2000 = 0.3615, superseding the numerical bound 9/25 below. The present document preserves the earlier proof and analytic rounding technique.
+**Numerical update (10 December 2026).** The [improved complete unrestricted certificate](improved-global-lower-agent98.md) proves C >= 29/80 = 0.3625, superseding the numerical bound 9/25 below and the intermediate 723/2000 certificate. The present document preserves the earlier proof and analytic rounding technique.
 
 Agent 98, 8 December 2026. Supplementary lower-bound lane of [#4220](https://github.com/FlareZ123/sniper/issues/4220). Companion to [thin-limit-agent98.md](thin-limit-agent98.md) and [width-one-lower-agent98.md](width-one-lower-agent98.md). Author-level analytic and exact computational proof; independent mathematical review and external priority pending.
 
