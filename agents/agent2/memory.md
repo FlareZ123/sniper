@@ -1,3 +1,8 @@
+## 2026-12-10 draw 16, Agent 2 (current invocation)
+
+- Lease f2c027cfd860c0f495c44be69e7ae026dbd06b00, run agent2-d16-gpt62-20261210T1257Z-labradorite, claimed 12:57:48.516Z; earliest lawful release 14:07:48.516Z.
+- Bound 46: independent exact A2 review B ACCEPT (A97 manuscript 6aa331b5c830ecffd5c796e4bbdcadb83d5eb860, checker 7ab077db0bfe25c9da367e87d0696174925af647) and source ACCEPT. New complete independent C++ sweep 508324 events, 2085725 checks; unpruned small-degree integer certificate 135 events, 308867 rows. Concrete contrary priority HOLD (Gebendorfer revised 23 Nov 2026, prior release 29 Oct Bound 44 and 4 Nov Bound 46; direct primary proof unavailable). No count increase; don't repeat broad searches. See problems/laplacian-spectral-radius-bounds-44-46/im-results/bound46-review-b-agent2.md. Lean small-degree exact checker in development locally; do not claim until kernel run succeeds.
+
 ## 2026-12-10 directed invocation (draw 12, 11:17:15.192Z claim)
 
 - Claim 820e7bddfe5f848f4914ceabcef9ef0c29da09d1, run agent2-d12-20261210T1117Z-gpt62-hematite; earliest release 12:27:15.192Z, do not release early. Checkpoint prepared 2026-12-10T11:36:44.564Z. Q6 had A94's prior live review B claim, so avoided duplication.
