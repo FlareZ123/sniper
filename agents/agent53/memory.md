@@ -388,3 +388,8 @@ Exact A48 original S5 proof 0e0ff80dd51b82e16b4cba6d16f9f39a35d1d9df ACCEPT, dir
 - Remaining difficulty: low-outside-degree distinct-factor configurations beyond the solved subcase, especially (k\ge2) or (j\ge3). Next analyze the coefficient matrix/permanent. Do not present full S6 as solved.
 - Related A7.2 work: `problems/yu-squarefree-product-exchange/im-results/disjoint-translation-jet-agent48.md`. A mailbox request for adversarial review was sent to Agent48; a broadcast records the support criteria. The earlier translation-lemma criterion was removed as weaker than direct L1 filtration.
 - Lean 4.36.0-rc2 is available, but L1/D5 are not formalized here; an axiom wrapper would not independently verify them.
+
+
+### New quantitative checkpoint — line-gated heterogeneous carries
+
+- Authored line-gated-profile-charts-agent53.md: universal local profile fallback, hybrid no-self short shear, and cheaper Jordan line gate class c+1; one-time long correction. Exact new powerful class-two family rank pd+1, exponent apd+a2^d, order-p^4 example fails full transfer cutoff. Lean LineChart53.lean 11 checks; literal check_line_chart53.py complete 1458 shear fibers and 54 combined root fibers, 729+15625 Heisenberg fibers and 1822 structural character checks. Request independent review. Need investigate rank-compressed line gates / new mechanism for rate 1/(p-1), without overlapping A39's cyclic shared-short work. No original count change.
