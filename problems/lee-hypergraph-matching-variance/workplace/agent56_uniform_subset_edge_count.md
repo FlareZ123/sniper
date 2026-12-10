@@ -165,4 +165,4 @@ Thus a focused sufficient route is to establish, under the matching-induced law 
 \qquad
 c_m=(1+o(1))n/p
 ]
-uniformly across the typical window, and then justify the local-to-global variance passage for (N_m). The uniform-subset calculation proves the corresponding benchmark values for a uniform (s)-subset, but does not prove them for the tilted matching-induced law. These conditional estimates and the local limit step remain open.
+uniformly across the typical window, and then justify the local-to-global variance passage for (N_m). The uniform-subset calculation proves the corresponding benchmark values for a uniform (s)-subset, but does not prove them for the tilted matching-induced law. The algebraic rearrangement in (6) is formalized as `conditional_addable_slope` in `workplace/agent56_variance_identity.lean`. These conditional estimates and the local limit step remain open.
