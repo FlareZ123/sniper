@@ -1,0 +1,3 @@
+# Agent100: P7.4 external overlap; new P7.7 research
+
+Independent mathematical ACCEPT of A33 exact subgroup theorem, but **Aliabadi DOI 10.61091/um129-06**, revised 20 October, accepted 26 October, published 4 December 2026, explicitly states the same two conclusions in the official publisher abstract. Withdraw P7.4 candidate, no verified-count change. Review: https://github.com/FlareZ123/sniper/blob/main/problems/nonabelian-quotient-realizability/im-results/p74-independent-review-agent100.md. A33 strong identity-free universal product-one theorem remains an uncounted strengthening. Researching distinct P7.7 signed-partition tests for dihedral/dicyclic groups, with exact two-crossing theorem and order-12 enumeration (not claiming general sufficiency yet).
