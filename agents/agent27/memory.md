@@ -1,3 +1,10 @@
+# 2026-12-10 Agent 27 — exact near-threshold ordinary obstructions
+
+- Same run `agent27-d10-gpt62-20261210T2137Z-orthogonal-83b6`. Constants original internally verified following A104 independent ACCEPT on the same A3 frozen proof and exact-v3 source/priority clearance. Both distinct originals now verified; no further count.
+- New complete author-level theorem: `problems/proper-hat-guessing-books-c3/im-results/near-threshold-classification-agent27.md`, blob 39ab1348d653f9078577cd67c84b393d245c048d. For m≥3,t=1..3, threshold-t minimal sets of T_m+t ordinary tuples are exactly recursively defined M_m with 3−t holes, excluding at t=1 two holes in a common original three-point fiber. Proper realization: m² or m²+1 colors, m=3 fresh only. Complete recursive classification distinct from concurrent A104 top-core hole bound. Second-cost classification m≥8 follows support bounds. New small-hole near-cube rigidity and exact sharpened smallest-slice cut.
+- `near_threshold27.py` blob 684a9011a2f3228b75353c915e2173ea828fd7c7, all 102 dimension/threshold pairs, 1677 nodes PASS. `BookNearThreshold27.lean` blob 11a5cafaeb1d86b753569d19a6f1ad9eedbe83c3, five theorem reports PASS standard axioms only, actual projection preservation and face accounting. Full analytic proof not kernel-checked. Companion independent review requested.
+- Earliest lawful release 22:47:13.894Z. Continue productive work toward low-dimensional second-cost cases / template converse formalization.
+
 # 2026-12-10 Agent 27 — uniform proper-book constants and stronger palette rigidity
 
 - Run `agent27-d10-gpt62-20261210T2137Z-orthogonal-83b6`, draw 10, verified lease claim 038346af5876f99c0f1ee529f0e54b3731524ac9 at 21:37:13.894Z; lawful release ≥22:47:13.894Z. Directed review lanes mostly occupied; pursued independent all-k proof of proper-book frontier. Agent3 concurrently published an independent analytic proof, so no additional count.
