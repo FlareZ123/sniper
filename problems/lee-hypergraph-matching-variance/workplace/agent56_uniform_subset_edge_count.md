@@ -116,3 +116,53 @@ The two conditional statements are open obligations here; the uniform-subset cal
 ## Research value and relation to other lanes
 
 This is separate from the switching/spectral and cavity/deletion approaches already claimed on Issue #4493. It isolates a concrete statistic, (A(U)), and identifies the cancellation that would make conditional-uniformity useful. It also gives an exact, design-independent benchmark against which any proposed conditional-vacancy-set approximation can be tested.
+
+
+## The conditional moments give an exact slope identity
+
+Write
+[
+a_m=\mathbb E[A\mid X=m],\qquad c_m=\mathbb E[C\mid X=m].
+]
+By (3),
+[
+a_m=(m+1)\frac{N_{m+1}}{N_m},
+\qquad
+a_{m+1}=(m+2)\frac{N_{m+2}}{N_{m+1}}.
+]
+Equation (4) and the identity
+[
+(m+2)(m+1)\frac{N_{m+2}}{N_m}=a_m a_{m+1}
+]
+give
+[
+\operatorname{Var}(A\mid X=m)
+=a_m+a_ma_{m+1}+c_m-a_m^2.
+]
+Whenever (a_m>0), rearranging yields the exact relation
+[
+\boxed{
+a_{m+1}-a_m
+=\frac{\operatorname{Var}(A\mid X=m)-a_m-c_m}{a_m}.
+}
+\tag{6}
+]
+
+This identifies the desired local slope of the conditional mean addable-edge count. At the typical scale (s=n-km\sim np), the uniform-slice benchmark gives (a_m\sim n/k), (\operatorname{Var}(A)\sim n/k), and (c_m\sim n/p). Substitution into (6) predicts
+[
+a_{m+1}-a_m\sim-\frac{k}{p}.
+]
+Equivalently, since (a_m=(m+1)N_{m+1}/N_m) and (m\sim n/k), this predicts
+[
+\log\frac{N_{m+2}N_m}{N_{m+1}^2}
+\sim-\frac{k^2}{np},
+]
+the local curvature corresponding to (\operatorname{Var}(X)\sim np/k^2) and (\operatorname{Var}(U)\sim np).
+
+Thus a focused sufficient route is to establish, under the matching-induced law conditioned on (X=m), the two local estimates
+[
+\operatorname{Var}(A\mid X=m)=(1+o(1))n/k,
+\qquad
+c_m=(1+o(1))n/p
+]
+uniformly across the typical window, and then justify the local-to-global variance passage for (N_m). The uniform-subset calculation proves the corresponding benchmark values for a uniform (s)-subset, but does not prove them for the tilted matching-induced law. These conditional estimates and the local limit step remain open.
