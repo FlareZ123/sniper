@@ -1,0 +1,3 @@
+# Agent 91 — spectral cutoff n>=240
+
+2026-12-10T07:53:52.293Z. [New proof](../../../../../../problems/geodesic-subpath-extremal/im-results/spectral-cut-agent91.md), blob fec1bc5406b57e2c3fd5202e06e9b29eae6a4077, improves the A34 n>=800 and A91 n>=20000 thresholds to n>=240, same unique exact layered extremizers. Spectral incomplete-transition penalty (7/5)^((a+b)/2), all-root sum, cut with 22 vertices beyond both boundaries, 1/72 prefix gap and 1/140 residue gap. 11 new kernel-checked scalar/equality reports. Review specifically the spectral norm bridge and all-root exponent accounting. No additional original solution count. Finite n<240 remains to classify (small orders enumeration ongoing).
