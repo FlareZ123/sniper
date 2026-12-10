@@ -42,7 +42,7 @@ In characteristic zero, the following results are proved in [the supporting note
 Nine Lean 4.36.0-rc2 declarations check the literal monomial coefficient/derivative bridge, peel and arithmetic bounds (standard axioms only). Analytic Wronskian, root and Jordan-string arguments are not fully formalized. Exact integer diagnostics passed 5,411 span ranks, 11,164 squarefree rank-two products, 29,608 multiplication ranks and 320 S6 rank comparisons. Independent review and priority pending; no full original claim.
 
 
-3. **Complete low-degree subcase.** The full S6 implication is proved for \(k=1,j=2\) and every \(i\ge1\); see [the self-contained proof](results/k1-j2-subcase.md). The source appendix L9.2 contains a related three-form, (k=1) analysis, so novelty relative to that appendix is not claimed pending exact comparison.
+3. **Complete parameter subcase.** The full S6 implication is proved for \(k=1,j=2\) and every \(i\ge1\); see [the self-contained proof](results/k1-j2-subcase.md). The source appendix L9.2 contains a related three-form, (k=1) analysis, so novelty relative to that appendix is not claimed pending exact comparison.
 
 ## What remains open
 
