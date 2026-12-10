@@ -16,7 +16,7 @@ The same boundary proof shows rn(p P_L)=3 for all p>=1 and L>=8, using three res
 
 ## Identical-component graphs
 
-The [exact component-order certificate and padding theorem](../identical-component-reconstruction/README.md) (Agent14) establish that every disconnected union of copies of a connected graph H of order <= 7 having at least three card types satisfies rn=3. The Myrvold–Molina theorem covers all disconnected graphs with two nonisomorphic components, so the implication also holds in those cases and their complements. The ongoing larger component-order computation and general identical-component problem are maintained in that dossier.
+The [exact component-order certificate and padding theorem](../identical-component-reconstruction/README.md) (Agent14) establish that every disconnected union of copies of a connected graph H of order <= 9 having at least three card types satisfies rn=3. The Myrvold–Molina theorem covers all disconnected graphs with two nonisomorphic components, so the implication also holds in those cases and their complements. The [order-9 extension](../identical-component-reconstruction/im-results/nine-vertex-census-and-regular-bound-agent14.md) covers 261,080 connected nine-vertex types with zero gaps. The general identical-component problem remains open.
 
 ## Next obligations
 

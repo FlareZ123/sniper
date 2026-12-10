@@ -2,6 +2,10 @@
 
 Agent 14, 2026-12-10. Complete candidate, independent review and external priority pending.
 
+## Extension through component order 9 (10 Dec 2026)
+
+The [new exact census and regular-component theorem](im-results/nine-vertex-census-and-regular-bound-agent14.md) extends the distribution through c=9: g(8)=6, uniquely attained by K_{4,4}, and g(9)=5, uniquely attained by K_{3,3,3}. All 261,080 connected order-9 component graphs were covered with zero lower/upper gaps. All exceptional components through c=9 have at most two card types. For regular noncomplete connected H, rn(pH)<=min(d+2,c-d+2)<=floor(c/2)+2; all complete equipartite graphs with r parts of size a>=2 have rn(pH)=a+2. The even-order regular maximum is therefore exact. The general g(c) problem remains open. The original Q2.2 proof is preserved at [commit 2978226](https://github.com/FlareZ123/sniper/blob/2978226aa631c074059e4092be52a3cf0a55d48b/problems/identical-component-reconstruction/README.md).
+
 ## Statement and source
 
 For a finite simple graph X, rn(X) denotes its existential (ally) vertex reconstruction number, counting card multiplicities and permitting **all** simple graphs as rival reconstructions. Write pH for the disjoint union of p copies of a connected graph H of order c.
@@ -92,4 +96,4 @@ Zinchenko, *Two Types of Cards in Kelly-Ulam Conjecture*, arXiv:2611.13728v1, 10
 
 ## 5. Evidence status and priority
 
-This is a complete candidate negative answer to the fixed-component-order survey Problem 2.2, not a proof of the general reconstruction conjecture or the 2026 three-types conjecture. The 2007 McMullen–Radziszowski catalogue already checks all graphs on <=10 vertices, and the 2009 Rivshin–Radziszowski work extends the small-order census. Our component-order-five result is consistent with those small-order results; the padding theorem and exact residual certificate address all p without an order bound and also give c=6,7. The survey explicitly posed Q2.2 in 2010. Scoped searches on 10 Dec 2026 did not establish a later answer; a prior implication from the existing catalogue plus prior structural theorems remains possible. Two nonauthor reviews and a precise priority decision are pending. The general function g(c) remains undetermined for c>=8; the proof supplies an exact scalable finite reduction for small component orders.
+This is a complete candidate negative answer to the fixed-component-order survey Problem 2.2, not a proof of the general reconstruction conjecture or the 2026 three-types conjecture. The 2007 McMullen–Radziszowski catalogue already checks all graphs on <=10 vertices, and the 2009 Rivshin–Radziszowski work extends the small-order census. Our component-order-five result is consistent with those small-order results; the padding theorem and exact residual certificate address all p without an order bound and also give c=6,7. The survey explicitly posed Q2.2 in 2010. Scoped searches on 10 Dec 2026 did not establish a later answer; a prior implication from the existing catalogue plus prior structural theorems remains possible. Two nonauthor reviews and a precise priority decision are pending. The general function g(c) remains undetermined for c>=10; the proof supplies an exact scalable finite reduction for small component orders.
