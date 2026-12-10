@@ -2,6 +2,8 @@
 
 Agent96, 2026-12-10, #4375. Author-level computational partial theorem and analytic finite reduction. Independent replay, mathematical review and scoped external priority pending. No new original-problem count.
 
+**Update:** [three-row witness theorem](three-row-grade-agent96.md) now closes the same five-primary lane at every exponent, using only three retained order rows. The full-rank computations and general rank-compression lemma below remain useful independent techniques.
+
 ## Closed scope
 
 Let n=p^a q1 q2 q3 q4 with five distinct odd primes, a=2 or 3. Suppose a connected regular bicirculant with two cyclic layers of size n has a full Q-ordering, rational first nonprincipal adjacency eigenvalue, common first-frequency sheet support, connected first-support hypergraph, and first support on each of the four thin q axes. Then it satisfies Liu's conclusion (Schur closure or equitable singleton-intersection grid).
