@@ -2,6 +2,16 @@ import Lean
 
 namespace NonbacktrackingD5
 
+/-- D=4 scalar coefficients and cap anchor, useful for the neighbouring
+    threshold case being investigated by another identity. -/
+def cap4 : Rat := 1457 / 1665
+def rho4 : Rat := 16651 / 73260
+def lambda4 : Rat := 19147 / 73260
+
+theorem one_fifth_lt_rho4 : (1 : Rat) / 5 < rho4 := by decide
+theorem rho4_lt_lambda4 : rho4 < lambda4 := by decide
+theorem cap4_anchor : cap4 = 5 * rho4 - lambda4 := by decide
+
 /-- Exact cap value for the one-port K_6 template. -/
 def cap5 : Rat := 88571 / 96954
 /-- Exact fixed-D=5 density coefficient from the hub-cap dual. -/
