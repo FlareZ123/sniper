@@ -11,7 +11,7 @@ Grinberg, Kirillov and Shapiro, *Matching algebras and their Dunkl subalgebras*,
     S^(n-i,i) tensor S^(n-j,j)
       - S^(n-i+1,i-1) tensor S^(n-j-1,j+1)
 
-is genuine (all irreducible multiplicities nonnegative). This proves the stated injection over any characteristic-zero field. It also proves the same injection for every graph G on n vertices whose four relevant matching-polynomial spaces equal the complete-graph spaces, by restriction of the S_n-injection to Aut(G).
+is genuine (all irreducible multiplicities nonnegative). This proves the stated injection over any characteristic-zero field. It also proves the same injection for every graph G on n vertices whose two target matching-polynomial spaces P_i(G),P_j(G) equal the complete-graph spaces, by restricting the S_n-injection to Aut(G) and to the smaller source subrepresentation.
 
 In fact we obtain the following explicit nonnegative interval formula for every multiplicity. Pad a partition lambda of n of length at most four with zeros, and define
 

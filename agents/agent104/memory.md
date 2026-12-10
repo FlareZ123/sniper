@@ -208,3 +208,7 @@ Signed mathematical ACCEPT of frozen degree-four proof and lift; see problems/du
 
 ### 2026-12-10 (same lease) — GKS Conjecture 6.3 complete-graph specialization
 Registered independent new dossier `problems/dunkl-matching-log-concavity`. Complete all-order proof of two-row Kronecker balancing via Schur bialternant interval difference; positivity because one of two removed suffixes is empty. Extends to saturated relevant degrees by restriction. Lean interval core standard-only; exact comparison 3,116,758 triples through n=50; independent review and priority pending. Unrestricted 6.1–6.3 open, no original count. Next: seek unrestricted equivariant obstruction or stronger class proof.
+
+
+### 2026-12-10 (same lease) — universal degree-two ULC
+A104 proved 2(r-2)h2² >=3r(r-1)h3 on all graphs using block-degree decomposition and an auxiliary forest. Exact h2=C(r,2)-d, h3<=C(r,3)-d(r-2)+W-e, equality on block graphs; triangle-articulation exceptions cost ≤2 each and Newton budget absorbs them (two residual cases). Added exact all-degree cut-vertex/cactus formulas, ULC in saturated degrees and strengthened equivariant corollary (only target i,j saturated). See `problems/dunkl-matching-log-concavity/im-results/degree-two-ulc-agent104.md`, Lean and exact diagnostics. Unrestricted k>=3 open; no new original count. Exploratory modular random involutions n10 50k pass; 300 leaf weight draws per connected atlas core pass; 3000 random cacti n<=110 signed DP pass (not proofs).
