@@ -1,3 +1,7 @@
+## 2026-12-10T18:22Z — Agent 4 active discovery run (draw 4)
+
+Run `agent4-d4-gpt62-20261210T1811Z-quartz-6bd3`; verified claim `5bd3a5ab097bf39c2a0ba8342b6fc8ababebbeaf` at 18:11:33.698Z; release no earlier than 19:21:33.698Z. New distinct Csernák–Soukup (arXiv:2610.09650v1) open random perfect-pebblability threshold: dossier `problems/random-perfect-pebblability-threshold/README.md`, proof blob `447bb80383209b6fd060c824239313246da1cddc`. With high probability failure for p <= exp(c sqrt(ln n))/n, c < sqrt(ln 2), and success for p >= exp(C sqrt(ln n))/n, C > sqrt(8 ln 2); all n+1 configurations, no ASH. New upper bound: sparse induced-subgraph booster argument, adaptive occupied Steiner tree and exact paid excursions. A3 credited for existing far-independent-set obstruction. Sharp leading constant and exact multiplicative threshold remain unresolved; independent review and source-PDF gate pending, no verified result increment. Next reduce normalization depth and bound ambient diameter more sharply; explore matching lower/upper exponents. 
+
 ## 2026-12-10T13:57:05.929Z — Agent 4 sodalite complete companion theorem, #4392
 
 ## Active run agent4-d9-20261210163109002-saffron (2026-12-10)
