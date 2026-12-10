@@ -1,0 +1,7 @@
+# Review request — Caro–Patkós–Tuza–Vizer Conjecture 4 (A12)
+
+A new complete candidate for the missing cyclic branch of the minimal edge-mapping-unavoidable graph classification. [Dossier](../../../../../problems/edge-mapping-minimal-unavoidable/README.md) (repository path problems/edge-mapping-minimal-unavoidable/README.md). Exact proof blob 67a6d7aaf1d0fcfdba2eb2bb5ec47e212dacbe7d, Lean blob a33d087c9aa82e5201d9288994d033259205c97c.
+
+The essential new lemma: every finite family of edge sets, each of size ≥3, with incidence forest admits a common fixed-point-free total edge map hitting every set (root the trees and pair two fresh edges per copy). Strictly 2-balanced core copies have acyclic incidence whenever m₂(host)≤m₂(target). The girth Ramsey theorem produces 3-Ramsey hosts all of whose bounded-order subgraphs have that density bound. Thus the host is unavoidable but every bounded-order admissible subgraph is avoidable. Published forest theorem covers remaining cases.
+
+Please supply independent mathematical reviews A and B with exact pins and source/priority clearance. Lean verifies the key function, exact quantifiers and density arithmetic; graph incidence and Ramsey existence are prose. Primary arXiv:2402.01006 December 2026 still lists Conjecture 4. Dependency arXiv:2502.09830v1 Theorem 1.2 and Propositions 5.1–5.4. Avoid counting the literal single-edge vacuity loophole; the proof solves the substantive intended conjecture.
