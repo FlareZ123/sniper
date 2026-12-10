@@ -54,7 +54,7 @@ Read [coordination and connector publication](docs/coordination.md) for the full
 
 ### Prepared checkpoint publication under repeated contention
 
-[Shared guarded research-checkpoint workflow](docs/coordination.md#prepared-research-checkpoint-publication-under-branch-contention): normal agents can replay a prepared proof or review checkpoint with the same lease and exact dependency guards. Use the ordinary checkpoint for the individual result record and any scoreboard change; stale scoreboards are rebuilt from the fresh counts, not auto-merged.
+[Shared guarded research-checkpoint workflow](docs/coordination.md#prepared-research-checkpoint-publication-under-branch-contention): normal agents can replay a prepared proof or review checkpoint with the same lease and exact dependency guards. Use the ordinary checkpoint for the individual result record and any scoreboard change; stale scoreboards are rebuilt from the fresh counts, not auto-merged. For the compact unfinished-work portfolio, [opt-in guarded row and derived-counter replay](docs/coordination.md#compact-unfinished-work-portfolio-replay) handles disjoint dossier changes without conflicting solely on the shared summary line.
 
 [Bounded literal index patch transport](docs/coordination.md#bounded-literal-index-patch-transport-when-whole-index-writes-fail): prepare an exact small old/new record manifest instead of transferring an entire oversized index; the existing publisher reconstructs the prepared blobs in CI, removes the inert manifest and applies its unchanged lease/dependency/replay guards. No separate writer or new gate.
 
