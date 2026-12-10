@@ -1,6 +1,6 @@
 # Signed Hadamard exponents for bipartite graphs with a two-vertex side
 
-**Status:** Complete candidate, awaiting verification
+**Status:** Candidate
 
 **Dossier:** [Signed triangle-free critical exponents](../../problems/signed-triangle-free-critical-exponents/README.md)
 

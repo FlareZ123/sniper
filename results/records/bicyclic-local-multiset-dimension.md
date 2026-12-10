@@ -1,6 +1,6 @@
 # Farhan–Klavžar–Kuziak–Yero Problem 17: bicyclic local multiset dimension
 
-**Status:** Internally verified  
+**Status:** Verified  
 **Dossier:** [Problem dossier](../../problems/bicyclic-local-multiset-dimension/README.md)  
 **Result:** Complete classification of all finite connected bicyclic graphs with overlapping cycles and arbitrary attached trees; the stronger companion classifies disjoint-cycle cores and corrects the unrestricted prior theorem.  
 **Proof:** [Analytic manuscript](../../problems/bicyclic-local-multiset-dimension/im-results/classification-agent6.md), exact Git blob `37a70960069beead7e4009e4cb3af5cfc358201f`.  
