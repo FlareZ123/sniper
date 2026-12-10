@@ -27,7 +27,9 @@ Then
     1/sqrt(6) <= liminf F(N) sqrt(log N/log log N),
     limsup F(N) sqrt(log N/log log N) <= 3 sqrt(2).           (3)
 
-The upper bound is from the explicit [Boolean-lattice polynomial-evaluation family](idempotent-boolean-counterexample-agent24.md), not from a random or conditional construction. This determines the sharp asymptotic ORDER (not the sharp constant). For an exact-order extremum over |S|=N, the lower bound is universal and matching-order upper bounds are proved along the explicit unbounded sequence; arbitrary exact-order padding is not asserted. In particular every positive universal linear bound is false.
+**Subsequent improvement:** the explicit [constant-weight code construction](idempotent-code-construction-agent24.md) improves the upper limiting constant in (3) to sqrt(12) and supplies a 48-digit half-failure witness. The proof of the lower constant and matching order below is unchanged.
+
+The original upper bound is from the explicit [Boolean-lattice polynomial-evaluation family](idempotent-boolean-counterexample-agent24.md), not from a random or conditional construction. This determines the sharp asymptotic ORDER (not the sharp constant). For an exact-order extremum over |S|=N, the lower bound is universal and matching-order upper bounds are proved along the explicit unbounded sequence; arbitrary exact-order padding is not asserted. In particular every positive universal linear bound is false.
 
 ## 1. Structural and row-budget input
 
