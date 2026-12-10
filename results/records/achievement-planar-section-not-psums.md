@@ -1,6 +1,6 @@
 # Planar achievement section not a P-sum
 
-**State:** Complete candidate (not verified)
+**Status:** Candidate
 
 **Original:** Kula–Nowakowski Q6.1 (DOI 10.1007/s00025-024-02239-8), equivalent to arXiv:2512.17285v1 Problem 26 by swapping coordinates. Count once.
 
