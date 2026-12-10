@@ -87,3 +87,5 @@ Earlier independent local literal replays within this run also passed T=363/1000
 ## 5. Scope
 
 This is an unrestricted lower bound, no width-one or symmetry assumption on K. It does not determine the exact constant. The proof uses the existing thin-limit normalization and A98 graph-pool/LP structure with a new error-range estimate. The geometric reasoning above is analytic; the finite calculation is an exact rational computer-assisted proof, not a full Lean formalization. Independent review, a stronger threshold, and an efficient all-vertical branching certificate remain worthwhile.
+
+Formal scalar supplement: [`ThinRangeVertical89.lean`](../sims/ThinRangeVertical89.lean) checks the joint rounding error inequality in Lean 4.36.0-rc2, with no `sorry`; full geometric and certificate proof remains analytic and exact computational.

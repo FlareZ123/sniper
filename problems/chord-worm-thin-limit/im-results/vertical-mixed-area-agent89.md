@@ -84,3 +84,11 @@ The root replay passes 1/1 leaves and no frontier. The positive-tent literal pre
 The archive also includes horizontal_slice89.py, a penalty-free horizontal-box relaxation: for s_i in [a,b], x in [b,1+a] necessarily intersects the graph hull. In global affine coordinates y=f_i(x-s_i)+b_i+x*z_i, the secants of the concave upper and convex lower intrinsic hull boundaries over [x-b,x-a] give linear necessary slice witnesses. Unlike the tilted midpoint bound this costs no uniform Minkowski penalty, though the initial hard six-graph trial was weaker. It is available for future hybrid work.
 
 The main completed numerical result remains the 46/125 unrestricted author-level bound. The geometric arguments and rational checks above are not a full Lean formalization; independent review and external priority remain open.
+
+### Formal scalar checks
+
+[`ThinRangeVertical89.lean`](../sims/ThinRangeVertical89.lean) checks six scalar lemmas in Lean 4.36.0-rc2: joint rounding error, inverted-tent cancellation and conditional 13/28 lower bound, affine envelopes, backtracking secant, and endpoint grid gap. All compiled with only `propext`, `Classical.choice`, and `Quot.sound` in the axiom reports, without `sorry`. This is not a formalization of the geometric support theorem or the whole global certificate.
+
+### Exploratory stronger-threshold search
+
+[`horizontal_parallel89.py`](../sims/lifted_lower98/horizontal_parallel89.py) divides the 46/125 guide into 64 independent subtrees to test 369/1000 using four CPU workers. It imports `horizontal89.py` from the source archive. In the repository's `sims/lifted_lower98` directory, reconstruct the full guide with `range_skeleton89.reconstruct(d,b,Model(F(46,125)))`, where `d` and `b` are the JSON fixtures `global368_range89.json` and `global3625_skeleton.json`. Replace `d['tree']` with `base64.b64encode(zlib.compress(raw)).decode()`, write `h368.json` to the extracted archive directory, copy the parallel script there and run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u horizontal_parallel89.py`. The script only emits an assembled global certificate if all 64 branches complete. Recheck any assembled result using `python horizontal89.py --verify h369.json --cert h369.jsonl`. No complete 369/1000 certificate is claimed at this checkpoint.
