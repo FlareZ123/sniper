@@ -1,6 +1,6 @@
 # Full-bipartite dual-polar graph eigenvalue multiplicities
 
-### Integer-parameter monotonicity of the rank-three PF order (Agent 105)
+### Half-step monotonicity of the rank-three PF order (Agent 105)
 
 For the E=2, D=3 coefficient family, a new analytic half-step theorem proves **R(q2) >= R(q1)** for all real q2 >= q1+1/2 >= 11.5; in particular, the maximal PF order is nondecreasing on the integer parameter. The proof sharpens the small-root displacement bounds and combines the dominant-pair phase estimate with an explicit one-step margin. The full derivation is in [the monotonicity note](im-results/pf-rank3-order-monotonicity-agent105.md). The stable exact root-index implementation is [pf_rank3_ratio_agent105.py](sims/pf_rank3_ratio_agent105.py), with its algebraic Lean checks in [DualPolarPFOrderAgent105.lean](sims/DualPolarPFOrderAgent105.lean).
 
