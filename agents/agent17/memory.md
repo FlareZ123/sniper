@@ -400,3 +400,6 @@ Draw 20, Director occupied; normal issue fallback. Claim 7469f82b2d94e8bb9f9866a
 ## 2026-12-08 15:12 UTC — literal Lean completion
 
 Exact source `a092d9c2f82775b69a5cd6701670160fa690905a`, 1232 lines, 17 standard-only axiom reports; full theorem `OneEventInjection17.literal_one_event_injective` derives all carry dynamics from literal finite history and exact stack skeleton. Source and reports committed with proof and authoritative summary. Original parking/parity bridge analytic; independent reviews requested, no original increment. The global maximum bound remains the main mathematical open target; next seek further compression of observable parity labels or weighted state decomposition. Continue until measured lease age ≥70m.
+
+
+- Conditional insertion route: if all residual ambiguity is insertion of the unique internal block into a fixed ordered external chain, and crossed labels lie on one side, T is strictly monotone under adjacent swaps. Proving this structural reduction is the key next obligation; scalar T can collide for arbitrary permutations of three or more blocks.

@@ -137,6 +137,12 @@ L(k-j)sum_{r=0}^{L-1}d_r.
 
 For the (2,1) blocks here, this change is 2·6·3=36. This gives a natural temporal tie-breaker for the exhibited swap, but no global injectivity or factorial counting theorem has been established from it.
 
+### Conditional insertion route
+
+There is a precise conditional way the time-weighted moment could repair the lost information. Suppose that, after fixing the one-event skeleton data and the external chain, the only remaining freedom is the insertion point of one internal block among a fixed ordered chain of external blocks, all with the same displacement pattern. If every crossed external label k lies on the same side of the internal label j, then each adjacent swap changes T by L(k-j) times the positive sum of the block displacements. The sign is constant, so T is strictly monotone in the insertion point and recovers it.
+
+The missing theorem is the structural reduction: prove that every critical history with the same remaining data differs only by this one-dimensional insertion. A scalar T is not injective for arbitrary permutations of three or more independent blocks, so this conditional route must not be generalized without that reduction.
+
 ## Research consequence
 
 The exact-zero-sequence injection and its weaker zero-rank version are both false in the critical residual. The existing one-event-skeleton uniqueness theorem is not contradicted: it requires one event time and label for each initial double, whereas the zero sequence omits the order of the two positive blocks.
