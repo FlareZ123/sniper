@@ -1,0 +1,2 @@
+$ python nbwalk_energy.py 6
+PASS graphs=142 interpolated_target_energy_identities=4200 local_trace_and_gap_identities=418 max_n=6; rational arithmetic

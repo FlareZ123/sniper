@@ -73,3 +73,29 @@ Two triangles joined by an L-edge path give the lower bound L(L-1)(L-2)/(6(L+6)^
 **Q1 companion:** local uniformity is equivalent to no adjacent degree-two vertices and, for every edge xy, effective resistance divided by edge resistance R_xy=1-1/d_x-1/d_y being exactly 1/d_x+1/d_y-2/q in the weighted electrical graph with conductance 1/R_xy. Equivalently a weighted random spanning tree has those exact edge-inclusion probabilities. In regular graphs this is equivalent to every edge belonging to the same number of spanning trees. The graph-only equivalence is proved; independent review of its scope as an answer to Q1 remains pending. No third record.
 
 [Lean algebra](sims/NBGap72.lean), exact blob `c87da1013ad5552acfc8705f6e24c874d4ecba4b`: Lean 4.36.0-rc2, seven reported named declarations pass, standard axioms only. General finite matrix identity plus local scalar and flux identities; probability, spectral and graph bridges remain analytic. [Independent exact rational checker](sims/nb_gap72.py), blob `2daccb3c7d0edd1d6c1079b6611ddafb41fb71d4`: 72 connected minimum-degree-two noncycle graphs through 6 vertices, 418 target-specific comparisons, 65 strict gaps, twelve triangle-barbell sizes, all pass including Q1 criterion. A82's Q2/Q3/Q4 originals independently ACCEPTed in the review above. Priority unresolved (public Trureturing Q2 anchor, Li–Sun–Yang full text, final journal); no verified count change.
+
+## Stronger independent electrical identities for Q2–Q4
+
+[Electrical energy representation](im-results/electrical-energy-agent82.md), exact blob `cdcb7e03eade359c15e52ed90dc5c7f9475a3a8e`. For all 0<=t<=1, interpolate the walk between SRW and NBRW. Set c_x(t)=t/(d_x-1+t) (0 at forced-return leaves). For target set A, collapse A to sink, inject d_x at each x outside A, and assign resistance 1-c_x-c_y to internal edges, 1-c_x to sink edges. The stationary hitting time is exactly (minimum electrical energy + sum_{x outside A} d_x c_x)/(2m). Nonnegative/zero resistances allowed by contraction. Thomson's principle yields another proof of strict Q4 and the bound
+
+```
+H_SRW(A)-H_NBRW(A) >= (1/(2m)) sum_{xy internal} 4/(d_x+d_y)
+```
+
+for minimum degree two, and K_SRW-K_hit >= (2/m) sum_edges 1/(d_x+d_y)-1/m, supplementary to the earlier 1/(2m) bound.
+
+For connected min-degree-two noncycle graphs use a single base network R_xy=1-1/d_x-1/d_y (zero edges contract). With r_base its effective resistances,
+
+```
+K_tr = m sum_{u,v} pi_u pi_v r_base(u,v) + sum_v 1/d_v - n/(2m).
+gamma_v = pi_v/(2m) [E_v^+ - E_v - (2m/d_v-1)^2].
+```
+
+E_v is the base-network energy for divergence d-2m e_v; E_v^+ increases resistances at v by 1/d_v. This is a second analytic proof of Q2, and choosing a nonnegative inward base-optimal current at the sink gives
+
+```
+0 <= gamma_v <= (1-1/d_v)(1-pi_v)^2,
+0 <= K_hit-K_tr <= sum_v (1-1/d_v)(1-pi_v)^2 < n.
+```
+
+The previous sharp-order lower construction remains >=(1/2-o(1))n. The trace formula also gives cubic growth on a chain of branching blocks joining dense cliques, an independent explanation for Q5 (already externally resolved per Li–Sun–Yang abstract, not counted as new). [Exact checker](sims/nbwalk_energy.py): 142 graphs, 4,200 interpolated target-time identities, 418 trace/gap identities, all pass.
