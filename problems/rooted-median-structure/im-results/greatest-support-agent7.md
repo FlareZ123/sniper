@@ -70,3 +70,6 @@ Standalone Lean source [MedicoTop7.lean](../sims/MedicoTop7.lean), exact Git blo
 Reproduce: lean problems/rooted-median-structure/sims/MedicoTop7.lean
 
 The general unrestricted existence question remains open. This is an author-level companion; independent mathematical review and scoped external priority are pending. No new original solution count.
+
+
+**Strengthening (same research lane):** the [five-minimum theorem](five-minimum-agent7.md) now excludes exactly four inclusion minima as well, using the clean pair/triple results proved here. Thus every remaining counterexample has at least five minima.
