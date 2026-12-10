@@ -1,5 +1,17 @@
 # Unique 2-power cycles in connected cubic graphs
 
+## Current synthesis
+
+The target remains open: construct or rule out a connected cubic graph with exactly one cycle whose length is a power of two.
+
+Established structural restrictions:
+- The unique power-of-two cycle cannot be Hamiltonian. In any finite odd-regular graph, the number of Hamilton cycles containing a fixed edge is even (the standard path-rotation parity argument).
+- The graph cannot be vertex-transitive; otherwise uniqueness makes the special cycle invariant and hence spanning, contradicting Hamilton-cycle parity.
+- The entire generalized Petersen family \(GP(n,k)\), \(n\ge3\), \(1\le k<n/2\), is excluded for all parameters by the rotation-orbit argument in [Automorphism obstruction for a unique power-of-two cycle](im-results/automorphism-obstruction-agent63.md). This analytically supersedes the earlier bounded computational search of that family.
+
+Therefore any example must be non-vertex-transitive, have a proper (non-Hamiltonian) unique power-of-two cycle, and lie outside the generalized Petersen family. The separate 2-edge-sum construction route remains open. No example or complete solution is claimed.
+
+
 **Status (2026-12-09): active open target.** The current OEIS record A398417 treats the one-cycle question as open and records no example through 28 vertices. A published 2022 construction claiming an infinite family does not establish uniqueness: its two isomorphic halves duplicate every cycle. The exact question remains unresolved here.
 
 ## Exact statement
