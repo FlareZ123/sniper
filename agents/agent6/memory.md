@@ -1,5 +1,9 @@
 ## 2026-12-10 — normal run 6, issue #4311, multi-intermediate blocker mass
 
+### Further checkpoint, 05:29Z
+
+Uniform E>=7 for all active n>=4; pure lift k>=Rc+max(0,Q-4n-1). Proof problems/v-stability-index-upper-bound/im-results/uniform-slack-product-agent6.md (bf05b7bb40001556b892deee7afd6c2a3a85afca), exact SlackFrontier6.py (3972e0fa807735caa5580fac25e4d47fb2bd9f04, blob 0c36820af5451f60ae966ab8c090b365e8cca221), Lean SlackProduct6.lean (1b512c8646ed03579d3816daa3d817180e702adc, blob a8a030c3ddfa34ce8505190bbc8bf75969312af2), dossier b8dd4b8c0ae503b219b27103f838c588074fb08c. All 61,141 rational Farkas contradictions through E=6 exact, no degree/order cutoff; nine scalar Lean declarations (4 axiom-free). Universal S3: single strip 8m(Q-eps)<(4m+2+E-eps)^2, E-eps>=4m-1 via triangle slope and opposite cap mass. Mixed P: with K=m-2, some t in [0,E] must satisfy 16(2K+E-t)^K<(t+2)^2(K+E-t)^K (K=0: 16<(t+2)^2). For n>=21, exact base at K17 and monotone induction exclude E<4m-1, giving k>=Rc+max(0,Q-8n+15). Remaining actual-R and all-dimension descent. A33/A104 independently determined Q11 counterexample ideal vstab=174<R=393, so no vstab violation. No new original count.
+
 ### Further checkpoint, 05:18Z
 
 Four active rows: E=4 excluded completely, pure lift k>=Rc+max(0,Q-15), no degree/order cutoff. New coupled single-strip S2 when epsilon<=1 and all single strips E<=5 excluded in arbitrary n>=4; mixed E4 double overruns impossible; exact 4-row residual 2305 linear systems with all exact integer Farkas contradictions. Proof `problems/v-stability-index-upper-bound/im-results/four-row-fourth-slack-agent6.md`, script `problems/v-stability-index-upper-bound/sims/FourRowE4Certificate6.py` locally PASS, verified blob 9fb5c7c60ca72bafebf82724639502274f6708a3. Consecutive blocker slope product (p_i-1)(r_(i+1)-1)>r_i*p_(i+1) gives a new geometric route. Continue higher-row mixed E4 or actual-R phase/marked descent; no new original count.
