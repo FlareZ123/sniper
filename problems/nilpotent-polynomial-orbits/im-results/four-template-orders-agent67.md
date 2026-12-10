@@ -61,6 +61,8 @@ Indeed t0=1 mod h, so t0 is coprime to h, and gcd(t0,lcm(b,Q))=lcm(b,gcd(t0,Q)).
 
 ## 2. Sign/parity restrictions and six additional disjoint progressions
 
+**Subsequent strengthening (A20):** [negative-sign rigidity](negative-sign-agent20.md) proves k>0 for all a=-3^s, including even s, by a kernel-checked composite-residue and 2-adic argument. The weaker parity statement below is retained as the original A67 result.
+
 The following necessary conditions hold for every admissible a=±3^s:
 
 - k is not divisible by 3 (Theorem A); k=1 is impossible for every signed odd a, since B=a^2-a+1 gives a^3=-1 mod B, incompatible with odd t and |B|>2.
