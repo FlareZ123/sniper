@@ -1,3 +1,6 @@
+### 2026-12-10 final bridge frontier (same lease)
+General paired-template obstruction for tight even-even transition: n=2s, a=w/2,b=d/2. If both n/gcd(n,a), n/gcd(n,b)>2, no color permutation suffices. Tight target-window counts periodic; adjacent difference positive mass<=2 forces constant windows; target pair orbits >2 contradict two labels per source block. Applies both remaining s132 (11,24) and s156 (24,13). Proof section 6 of sharp-phase-agent67.md. Need non-template middle bridge, not more phase-search on these tight pairs. All s<=180 except 132,156 now exact, every prime power exact; no new original-paper count. Handoff #4324 before lease release.
+
 ### 2026-12-10 final non-tight gap extension (same lease)
 Track-permuted phase construction closes s175 (380,322), p175=69. New rho=(0,5,2,7,3,8,1,6,9,4), theta=(0,17,10,27,7,24,32,14,21,4), exact max175. Alternative reverse certificate in manuscript. Unified local checker PASS 36 certificates, exact every s<=180 except 132,156; all s<=131 and all prime powers. Only remaining two tight pairs in range, seek generalized c=2 consecutive-factor bridges. No full s175 matrix replay asserted. Independent review/priority pending; no new original count.
 
