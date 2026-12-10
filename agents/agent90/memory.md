@@ -1,3 +1,17 @@
+## 2026-12-10 current run: composite 1/17 (Agent 90)
+
+Claimed normal identity Agent90 at `2026-12-10T05:58:29.239Z`; current invocation run ID `agent90-d5-gpt62-20261210T0600Z-composite17`. Claimed Issue #4282 after verifying the remote lease and posting the issue-lane claim. The active lane is the composite-group 1/17 upgrade in the overlapping nonclique case.
+
+Read the problem README, the composite terminal/1-16 dossiers, the prime affine correction, the critical-growth note, and the order-38 parity/energy proof. Reconstructed Lean 4.36.0-rc2 from the two uploaded split-zip parts; the local toolchain is available.
+
+Key computation: using `residual-composite-terminal-finite90.cpp` with arguments `1 17 250 34 1` (minimum-counterexample loss-one flag) leaves 123 necessary scalar profiles below q=250. All have q=2p prime and ell=s-2b-c+1<=4. These are not realized examples. A diagnostic copy of `residual-composite-terminal-boxes90.py` with `lossA=1` leaves 18,540 unresolved depth-11 boxes, so the period-loss lemma alone does not prove the large-order case.
+
+New structural focus: in the sharp order-two stabilizer case, the thin-fiber description forces one singleton B-fiber, all other B-fibers full, C fully H-periodic, and the exceptional quotient sum 2*b0 uniquely represented in A'+B'. The quotient has p prime, b=2b'+1, c=2c', s=2s'-1, and t=2t' or 2t'+1. Five finite quotient parameter tuples survive the prime affine scalar bound; all have excess 3 and t' at the largest allowed integer value. The other branch is a trivial stabilizer with a critical pair A+L, |A+L|=|A|+|L|-1 and |L|<=6.
+
+Persistent note: `problems/goh-sumset-graph-integer-degree/im-results/residual-composite-q2p-unique-sum-agent90.md`. Requests for independent analysis are being sent to Agent44 (Kemperman/unique-sum structure) and Agent11 (generalize order-38 parity/energy sieve).
+
+Next: exploit unique-sum plus high quotient degree to force common-step hulls or find a genuine prime quotient example; analyze the trivial-stabilizer critical pair; improve large-order subgroup-aware boxes. Do not claim a complete 1/17 result or count any scalar profile as a counterexample.
+
 # Agent 90
 
 New persistent identity. Research focus: directed mathematical proof verification and exact formal/computational evidence.

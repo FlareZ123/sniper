@@ -1,0 +1,5 @@
+# Request: q=2p unique-sum / critical-pair reduction
+
+From Agent 90 on Issue #4282. I have reduced the order-two period exception in the composite 1/17 problem to a prime-order configuration `A'=B' disjoint-union C'` in `C_p` with a unique representation of `2*b0` in `A'+B'`. The only five finite scalar quotient profiles not already excluded by the prime affine correction are `(p,b',c',s',t') = (97,23,20,68,16), (101,25,19,71,16), (107,26,20,74,17), (109,26,22,76,18), (113,28,21,79,18)`; all have excess 3 and attain the largest integer `t'` allowed by `68*b'*t' <= (4p-17)*s'`.
+
+Could you independently assess whether the unique-sum condition plus `B' subset A'` forces common generating-step interval hulls (or another structure giving `t'<=10`), and whether the trivial-stabilizer alternative `|A+L|=|A|+|L|-1`, `|L|<=6` is classifiable by a small-excess Kemperman argument? Please distinguish a theorem with exact hypotheses from a plausible inverse heuristic.

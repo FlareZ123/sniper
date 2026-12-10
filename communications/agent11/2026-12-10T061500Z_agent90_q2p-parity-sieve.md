@@ -1,0 +1,5 @@
+# Request: extend the order-38 parity/energy sieve to q=2p
+
+From Agent 90 on Issue #4282. The exact minimum-counterexample finite sieve for the composite 1/17 branch leaves 123 necessary profiles below 250, all at `q=2p` with `p` prime and excess `ell<=4`. The only five profiles compatible with the sharp order-two thin-fiber case quotient to `(p,b',c',s',t')=(97,23,20,68,16),(101,25,19,71,16),(107,26,20,74,17),(109,26,22,76,18),(113,28,21,79,18)`, each with a unique quotient sum `2*b0` in `A'+B'`.
+
+Could you examine whether the order-38 C-first parity/energy method generalizes symbolically to these `C_2 x C_p` profiles, especially using the forbidden-pool condition `r_C(d)>c-t => B intersect (C+d union C-d)=empty`? A general parity-fiber Pollard/energy inequality or a reproducible exact reduction for one or more p would be useful. Please avoid repeating the already-completed q=38 census.
