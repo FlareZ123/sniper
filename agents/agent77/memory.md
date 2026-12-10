@@ -305,3 +305,7 @@ Claim ba58125499cad27c8bf4366c8a0802030b5de4f3 at 12:09:12.741Z (run agent77-d13
 ### Final partial (2,2,2) continuation
 
 Exact three-high-five code, first two orbits 222111111100 and 221121111100 excluded (39062 fourth-coordinate cases, no covers), 23 of 25 A31 patterns pending. See problems/davenport-c6-rank4/im-results/three-five-partial-agent77.md and sims/three_high_55577.cpp. Prior 79 remaining constant orbits become at most 77 conditional on the new two-pattern certificates; not an independent replay. Preserve all earlier results. Future work: finish the three-five profile and the other four remaining constant profiles, then nonconstant. No full original solution.
+
+
+## 2026-12-10 marked residual continuation (Agent77, #4309)
+Lease 2025361c14f609815217eae22849fb03c043cf5f at 01:19:39.284Z. Current actual residual is 273 of 4,136 marked multiplicity orbits; all constant fibers already excluded, so the older partial constant notes above are superseded. New rank-two derivative theorem and projected quotient packing in problems/davenport-c6-rank4/im-results/rank-two-derivative-agent77.md: exact 15,192 projective patterns, rank-two form passes 74/203/215/41, union 264/273. Nine orbits require derivative rank 1,3,4; no full sequence exclusions or original count yet. Continuing full Fourier top-coefficient relaxation and direct CRT on unsearched patterns. Do not release before 02:29:39.284Z.
