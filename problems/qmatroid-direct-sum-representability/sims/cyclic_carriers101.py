@@ -110,5 +110,16 @@ def check9():
     assert len(disc)==11 and disc[0] and E.gcd(disc,E.pd(disc))==[1]
     print('q9: 6724 literal projective point checks PASS; discriminant',disc,'squarefree PASS')
 
+def check11():
+    E=Field(11,[1,0,1]);d=10;c=[11,0,3,0,110]
+    assert d and E.pow(d,11)==d and c[0] and c[4]
+    assert all(E.pow(c[i],11)==c[4-i] for i in range(5))
+    T={(0,0):1,(4,4):d};T.update({(i,4-i):c[i] for i in range(5)})
+    pw={x:[E.pow(x,i) for i in range(5)] for x in range(E.Q)};pw[E.Q]=[0]*4+[1]
+    assert all(E.total(E.mul(z,E.mul(pw[x][i],pw[y][j])) for (i,j),z in T.items()) for x in pw for y in pw)
+    disc=E.pm(c,c);disc[4]=E.sub(disc[4],E.mul(4,d))
+    assert disc==[10,0,66,0,4,0,55,0,10] and E.gcd(disc,E.pd(disc))==[1]
+    assert E.pa(E.pm(disc,[10,0,66,0,1]),E.pm(E.pd(disc),[0,1,0,88,0,4]))==[1]
+    print('q11: 14884 literal projective point checks PASS; discriminant',disc,'squarefree PASS')
 if __name__=='__main__':
-    check7();check9()
+    check7();check9();check11()
