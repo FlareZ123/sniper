@@ -67,6 +67,6 @@ All cases contradict S=3. Thus S>=4.
 
 For E=12, the tangent excess at e=12-h >=7 is at least 15: binom(12-e,2)+10e-65>=15. The other excesses and off-heavy double contributions are nonnegative. Hence M>=455-120+15=350 if any h<=5, impossible. Thus all heavy counts are >=6 when E=12 and the theorem applies to every E=12 profile, establishing M<=343.
 
-The result also excludes any slack <=3 profile with all h>=6 at other E. It is not a full exclusion of order 19 or of E=12 with larger slack. The lower bound [19,25] is unchanged.
+The result also excludes any slack <=3 profile with all h>=6 at other E. The [analytic slack-four follow-up](seven-image-slack-four-agent106.md) improves this to S>=5 under the same hypothesis, excluding all E=12 profiles of slack <=4. It is not a full exclusion of order 19 or of E=12 with larger slack. The lower bound [19,25] is unchanged.
 
 Optional independent exact replay of the finite high-star population claims is in `../sims/seven_high_star_verify106.py`. The weighted negative-slot enumeration `../sims/seven_star_penalty106.cpp` checks the four upper envelopes and permits stronger numerical charges; it is not required by the analytic proof. `../sims/MedialSevenTight106.lean` checks the arithmetic/deficit ingredients using ordinary kernel proofs. The full combinatorial argument above is analytic, not claimed end-to-end formalized.
