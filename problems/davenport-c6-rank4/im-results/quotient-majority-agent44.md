@@ -72,6 +72,50 @@ Since E_g>=binom(2b_g+1,2)=2b_g^2+b_g whenever b_g>0, the full-space bound sum b
 
 This supersedes the earlier p>=11 flag threshold and square-merge excess estimate; the direct matching argument is both simpler and stronger. The flag is an affine-coset concentration theorem, not a claim that the last three majority cosets consist of identical labels in V. It does not by itself establish the all-prime homogeneous conjecture or rule out exponent ten. Theorem 1 is stronger than the p=5 numerical result in scope, not at p=5.
 
+## Theorem 3: characteristic-five strict majority and full flag
+
+At p=5, **every** hypothetical family-B minimal sequence has a strict-majority actual label (multiplicity at least m_g+2 in some type). Moreover the full flag conclusion of Theorem 2 extends to p=5. This uses (4), the uniform rank and triple-repeat obstructions, and a small exact projective/cubic certificate; it does not use the p=5 rank-four compression, one-double, or zero-double enumeration.
+
+### First strict majority
+
+Suppose no actual label in a type occurs more than m_g+1 times. Choose the unequal-label matchings of Theorem 2 and their twelve singletons. Since every label is nonzero (G1), the sum of C_g over all 156 projective functionals on F5^4 is at most 25*13=325: an independent unequal pair gives 25 same-nonzero values, a distinct proportional pair none. For each functional put
+
+    Z(ell)={g:ell(s_g)=0}, h(ell)=max_(J good) |J intersect Z(ell)|.
+
+From (4), sum h<=325-156=169. The 28 good triples contain every pair of indices. Hence h=min(|Z|,2)+1_{Z contains a good triple}.
+
+The normalized compressed symmetric tensor T=16*Psi obeys G1--G4 (see [A9](uniform-rank-two-obstruction-agent9.md), [A29](two-double-rows-agent29.md)). A9's standalone effective-rank theorem applied to the restriction of T to the singleton span implies that span has rank >=3. G1 says no two unequal proportional labels occur within a row (compare their evaluations with the other two row positions); [A44 uniform triple-repeat exclusion](uniform-triple-repeat-agent44.md) therefore permits at most two positions of a given projective direction in any row. Let k be the number of projective directions and r the number occurring at least twice. Necessarily 3<=k<=12.
+
+If k>=6, cap each direction multiplicity at two. This retains k+r positions, does not change min(|Z|,2), and leaves exactly r equal-direction pairs. For the resulting count z, the 156 functionals give sum z=31(k+r) and sum binom(z,2)=6 binom(k+r,2)+25r (two independent directions have six common annihilators; equal directions 31). The integer inequality min(z,2)>=z-binom(z,2)/3 implies
+
+    sum min(|Z|,2) >= (k+r)(32-k-r)-25r/3.
+
+If r>=1, a pair with equal direction belongs to a good triple, so the triple span has dimension at most two, and at least six functionals contribute the extra 1. For 6<=k<=12, 1<=r<=k, k+r<=12, the displayed bound plus six is strictly greater than 169 (finite integer check in Lean). If r=0 all 12 positions have different directions and the bound is 240. Thus only k=3,4,5 remain.
+
+The exact projective certificate enumerates all rank>=3 geometry types of k labelled distinct directions: choose an ordered basis of r0=3 or 4 of them, send it to coordinate basis, enumerate all remaining distinct projective points of that r0-space, then allow every color permutation. For a projective functional on the r0-space there are 5^(4-r0) projective extensions to V, and (5^(4-r0)-1)/4 functionals annihilate the whole r0-space. Thus the resulting mask-count tables exhaust the configurations, without classifying or assuming a generic matroid. There are 1,6,47 distinct labelled count tables at k=3,4,5. For each partition of the 12 positions into k directions, enumerate its unique restricted-growth string, disallow a third equal direction within a row, and evaluate h on every mask with its exact multiplicity in every table. The output is:
+
+| k | allowed partitions | least score | partitions with some score <=169 |
+|---:|---:|---:|---:|
+|3|26,136|163|1,752|
+|4|327,546|173|0|
+|5|971,568|188|0|
+
+Only three projective directions could fail the score test. In fact **no** three-direction singleton configuration over F5 obeys G1--G4. Since the span has rank >=3, the three directions form a basis of their span. For each of the 26,136 partitions, write each label as a nonzero scalar times its basis direction, with the scalar identical within one row for that direction by G1. Normalize the first row occurrence of each direction to scalar 1 (independent basis rescaling); exhaust all other row/direction scalars in {1,2,3,4}. There are 45,342,720 assignments. For the 28 G1/G2 triples, the corresponding symmetric tensor coefficient is uniquely prescribed as the inverse product of the three scalars. Keep precisely the 26,208 assignments with consistent prescriptions. Impose all sixteen G3 sums (representatives with first low index zero) and all 72 G4 sums (one orientation of the two pair rows for each singleton row, all three nonzero differences, both pair cosets, all four singleton positions). These are affine linear equations on the remaining coefficients of the ten-entry symmetric tensor of the three-space. Exact modular elimination leaves zero consistent assignments. This is a separate full three-direction exclusion, not just the 1,752 low-score cases.
+
+The geometry and cubic screens therefore exclude every score <=169 under the stated necessary constraints, proving a strict actual majority.
+
+### Completion of the full flag at p=5
+
+After choosing a majority type g_1, put its label in U_1. It now has a strict **zero** quotient class, so the minimum-equality matching construction selects a singleton in that zero class. If there are no nonzero strict-majority classes in the 3-dimensional quotient, all pairs are unequal or equal zero there, giving sum C over the 31 projective functionals at most 5*13=65. Choose a good triple containing g_1; its zero-singleton count sums to at least 31+2*6. Inequality (4) requires at least 31+31+2*6=74, contradiction.
+
+Select a new nonzero majority class, choose its representative and adjoin it to U_2. Both used types have a strict zero class in the 2-dimensional quotient; choose their zero singletons as above. Every pair of types belongs to a good triple. If no nonzero strict majority remains, the six projective functionals give sum C<=13. A good triple containing both used types requires sum C>=6+2*6+1=19, contradiction. In the final one-dimensional quotient (4) forces sum b>=1, even without the zero-singleton correction. The four selected types are distinct by the counting argument of Theorem 2.
+
+Thus for every prime p>=5 a family-B counterexample would require a four-step independent affine-majority flag. In particular at p=5 the at-most-two actual label multiplicity regime is impossible for **all** candidates, not only support-minimal/smoothed ones. At p=5 the new theorem supplies a structural obstruction, not a standalone proof of D(C10^4)=37.
+
 ## Reproduction and limitations
 
-Run Lean 4.36.0-rc2 on [QuotientMajority44.lean](../sims/QuotientMajority44.lean). The file verifies universal scalar binomial surplus, square-merge identities (retained from the initial weaker estimate), threshold and numerator arithmetic, and the arbitrary-list matching surplus bound. It does not formalize finite-field projective counting, affine capacity, or the flag construction. All nine declarations kernel-check using only standard Lean axioms (propext, Classical.choice, Quot.sound), with the Boolean pair inequality axiom-free. The preceding arguments are direct mathematical proofs, pending independent review; no external novelty or original count claimed.
+Run Lean 4.36.0-rc2 on [QuotientMajority44.lean](../sims/QuotientMajority44.lean) (nine scalar/list checks, standard axioms only) and [ProjectiveMajority44.lean](../sims/ProjectiveMajority44.lean) (six declarations, axiom-free or propext only). For Theorem 3 run
+
+    python3 sims/verify_projective_majority44.py
+
+from the problem directory. The standard-library Python driver generates the exact labelled geometry tables and builds/runs [projective_score44.cpp](../sims/projective_score44.cpp) and [three_direction44.cpp](../sims/three_direction44.cpp), checking all table, partition, scalar-assignment and survivor counts. Clean local replay completed PASS. The Lean files kernel-check the pair count/surplus, large-support numerical inequality, good-triple coverage and quotient flag arithmetic. The projective table generation and complete F5 cubic scan are exact executable certificates, not kernel formalized. The affine capacity, projective completeness and flag arguments are mathematical proofs. All results remain author-level, pending independent review; no external novelty or new original count claimed.
