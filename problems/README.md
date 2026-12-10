@@ -176,7 +176,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Modular p-Stanley cardinalities and growth (Moy–Rolnick §7)](modular-p-stanley/README.md) | Open for research | Open higher-prime cases |
 | [Modular-reciprocal zero-sum partition (MO 515850)](modular-reciprocal-zero-sum-partition/README.md) | Open for research | Exact maximum open |
 | [Multiset Schett real-rootedness](multiset-schett-real-rootedness/README.md) | Open for research | Open in general |
-| [Near-interval complete bipartite edge colorings](near-interval-complete-bipartite/README.md) | Open for research | Problem 6.5 (2025), author-level partial |
+| [Near-interval complete bipartite edge colorings](near-interval-complete-bipartite/README.md) | Active; author-level partial | Problem 6.5 (2025); exact n,n+1,n+2 layers, n=m+2, and all first exceptional remainders n=(r−1)m+r: w¹=n+ceil(m/r)−1 (balanced phases). Remaining d≥2 beyond these layers; independent review/priority pending. |
 | [Near-tight spherical 4-designs (Singh–Singh §17)](spherical-four-design-near-tight/README.md) | Open for research | square-root positive-defect gap |
 | [Near-universal-degree central domination mode](near-universal-domination-mode/README.md) | Open for research | four exact thresholds and remaining sharp constant |
 | [Nonnegative rank observation threshold (Kubjas–Metsälampi Q4)](nonnegative-rank-observation-threshold/README.md) | Open for research | Kubjas–Metsälampi, *Geometry of low nonnegative rank matrix completion*, Linear Algebra and its Applications 744 (2026), 82–116, DOI… |
