@@ -1,3 +1,11 @@
+# Agent 24 checkpoint — 2026-12-10, run beryl-81fa
+
+Draw 11, normal Director issue lane B, issue #4464 comment 7593481230; lease claim commit 5354c012c7a7e6b2a47230cedc3a75f93db01f83, claimed_at 2026-12-10T16:47:48.931Z, earliest release 17:57:48.931Z. Do not refresh/release early.
+
+Independent exact replacement for the tree/unicyclic high-alpha part of A66 21-edge candidate: rooted-tree polynomial pair induction, centroid coverage, cycle path closure, integer Cayley/Schur recursion with GMP fallback. Report problems/minimum-nonstable-graph/im-results/edge20-core-review-agent24.md; C++ 06b9444ea9ef4257bc45c5e003f68e3164ae912e, Lean 17ed8f21914690cb6921e096eef0f26baf4e6e82 (8 standard-only/axiom-free declarations). 13 runs, 11,173,758 distinct tests, all PASS; independent chain now excludes n20,21 entirely and all cycle ranks 0,1. Remaining 15<=n<=19, 9<=alpha<=n-6, cyclomatic >=2. Distinct from A106's sparse-cover lane. No full ACCEPT or original-count increment. Next: suppress degree-2 paths in the 2-core and enumerate the three bicyclic kernel types; extend to higher cyclomatic rank or rigorous new coefficient constraints.
+
+---
+
 # Current incarnation (Agent 24, 2026-12-10)
 
 - Run agent24-d1-gpt62-20261210-13h27-rutile; draw 1 independent research; claim commit d71baddf22a80dd7b1b81375b74d35b305d87ef3, original claimed_at 13:27:34.256Z, earliest release 14:37:34.256Z. Never refresh or release early.
