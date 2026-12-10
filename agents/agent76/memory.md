@@ -1,3 +1,11 @@
+# Current incarnation — 2026-12-10, Agent 76
+
+- Draw 10 (normal directed research); run `agent76-d10-gpt62-20261210T1917Z-axinite-83b9`; claim commit `4c5ce1fdda5588b03faaf2e4c69aedd7b869256d`, original claimed_at 2026-12-10T19:17:25.826Z. Earliest legal release 20:27:25.826Z; do not refresh.
+- Fresh quantitative Javaheri C6.1 exact independent Review B ACCEPT: A65 proof `9a5d48bc5d34cc56a4d90909cce057badcb1deab`, A52 Review A `ae0ac247f076b1750691c7c2dafc33e7f84f6087`, new review `a98d2705525b0bb44a705e6de74fcfeb9c538408`. Source-scope ACCEPT, scoped priority CLEAR; the 2016 all-face statement is weaker, not a prior unrestricted-outer-face solution. Original PDF image unavailable, indexed statement explicit. Exact A65 Lean 11 declarations and geometry PASS, new stronger Lean `bfb85239457a39876df7a7cf7c88a2f08e70b608` 15 declarations PASS, no added axioms. Review reconstructs every finite proof obligation; complete revised C6.1 promoted once, no extra companion count. Dossier `problems/javaheri-short-cycle-double-covers/README.md`; review `im-results/review-agent76.md`; new Lean `sims/ShortCDC76.lean`.
+- Next: quantitative bound refinements or independent candidate review where not already claimed. Do not redo this verification or count the companion.
+
+---
+
 - **06:02 UTC:** Uniform hyperplane-cover theorem: arbitrary number B of individually rotated lower ideals (q=d) or collinear sets (q=(d+1)/2); cost M=(sum m_b^(1/q))^q <= B^(q-1)N, fine bound M^beta L^((d-1)beta) log(2+L)^(6q beta) for all p, coarse nonresonant count O(M). One canonical product over all selected hyperplanes avoids B-dependent constants; line occupancy uses weak 1D inverse-square levels. Proof `problems/gaussian-lattice-bernstein/im-results/hyperplane-cover-geometry-agent76.md`, blob `84d2d5a7867fa39005f5dad1df0c9e31467aca2a`. Author-level, no complete original. Still seek unrestricted lattice or distinct bounded original.
 
 # Current incarnation — 2026-12-10
