@@ -1,0 +1,47 @@
+--- coupled_matching_agent29_pairarc.cpp
++++ coupled_matching_agent29_sym.cpp
+@@ -188,7 +188,31 @@
+  if(small){++jHall;for(unsigned sub=small;sub;sub=(sub-1)&small){unsigned h=0;for(U z=sub;z;z&=z-1)h|=d.hm[ss[low(z)]];int a=__builtin_popcount(h),b=__builtin_popcount(sub);if(a<b){++jFailures;++seatWeight[ss[low(sub)]];return false;}if(a==b)for(int i=0;i<6;i++)if(!(sub>>i&1))forbid[i]|=h;}
+   for(int i=0;i<6;i++)if(forbid[i]&d.hm[ss[i]]){++jCuts;Bits b=d.se[ss[i]];b.subtract(maskUnion(seatHist.data(),forbid[i]));if(!setSeat(d,q,ss[i],b))return false;}}
+  if(v>=P){int e=v-P;if(selected>>e&1){unsigned m=63;for(int s:ss)m&=d.pm[s];if(!m){++jFailures;return false;}for(int s:ss)if(!setSeat(d,q,s,maskUnion(seatPair.data(),m)))return false;}else{unsigned one=0;int fixed=0,last=-1;bool diff=false;for(int s:ss){unsigned m=d.pm[s];if(__builtin_popcount(m)==1){if(!one)one=m;else if(one!=m)diff=true;++fixed;}else last=s;}if(!diff&&fixed==6){++jFailures;return false;}if(!diff&&fixed==5){Bits b=d.se[last];b.subtract(maskUnion(seatPair.data(),one));if(!setSeat(d,q,last,b))return false;}}}return true;}
+-bool jProp(JState&d,Queue&q){while(!q.q.empty()){int x=q.pop();if(x<V){if(!processCycle(d,q,x))return false;}else if(x<V+NS){if(!processSeat(d,q,x-V))return false;}else if(x<V+NS+P){if(!processEP(d,q,x-V-NS))return false;}else if(!processClique(d,q,x-V-NS-P))return false;}return true;}
++// Lex-leader symmetry breaking under the stabilizer of the exact constant
++// matching and arbitrary global color permutations. The first cycle is the
++// first five coordinates of the lex order; all other physical views follow.
++struct SymAction{array<int,100> inv;int source;array<int,5> pos;};
++vector<SymAction> symActions;
++array<array<int,W>,V> symRank;
++array<bool,V> symPresent;
++int symFirst;uint64_t jSymTests=0,jSymCuts=0,jLexTests=0;
++int normalizeWord(const Word&w){array<int,3> ren{-1,-1,-1};int n=0,s=0;for(int c:w){if(ren[c]<0)ren[c]=n++;s=3*s+ren[c];}return s;}
++void prepareSym(){symFirst=0;while(symFirst<V&&port[symFirst]<0)symFirst++;if(symFirst==V)symFirst=0;symActions.clear();symPresent.fill(false);for(auto&a:symRank)a.fill(W);
++ Word p{0,1,2,3,4};map<Pair,int> D;for(int i=0;i<20;i++)D[pairs[i]]=i;int id=0;do{for(int rev=0;rev<2;rev++,id++){const auto&a=actions[id];U m=0;for(U z=selected;z;z&=z-1)m|=1ull<<a[low(z)];if(m!=selected)continue;SymAction g;for(int e=0;e<E;e++)g.inv[P+a[e]]=P+e;for(int side=0;side<2;side++)for(int i=0;i<20;i++){auto t=pairs[i];if(rev)swap(t[0],t[1]);for(int &x:t)x=p[x];int target=(side^rev)*20+D.at(t);g.inv[target]=20*side+i;}
++  int x=g.inv[P+edgeid[symFirst][0]]-P;g.source=-1;for(auto[u,i]:incidence[x]){bool ok=true;array<int,5> pos;for(int j=0;j<5;j++){int z=g.inv[P+edgeid[symFirst][j]]-P;int k=0;while(k<5&&edgeid[u][k]!=z)k++;if(k==5){ok=false;break;}pos[j]=k;}if(ok){assert(g.source<0);g.source=u;g.pos=pos;}}assert(g.source>=0);symPresent[g.source]=true;
++  for(int s=0;s<W;s++){Word w;for(int j=0;j<5;j++)w[j]=states[s].w[g.pos[j]];symRank[g.source][s]=min(symRank[g.source][s],normalizeWord(w));}symActions.push_back(g);
++ }}while(next_permutation(p.begin(),p.end()));assert(id==240);assert(symPresent[symFirst]);}
++unsigned viewMask(const JState&d,int x){if(x<P)return d.ep[jointD->r[x]];auto[v,i]=incidence[x-P][0];return project(d.cy[v],colorMask[i].data(),3);}
++bool setView(JState&d,Queue&q,int x,unsigned m){if(x<P)return setEP(d,q,jointD->r[x],m);auto[v,i]=incidence[x-P][0];return setCy(d,q,v,posMasks[i][m]);}
++bool symmetry(JState&d,Queue&q){++jSymTests;Bits b=d.cy[symFirst];for(int j=0;j<B;j++)for(U z=b.a[j];z;z&=z-1){int s=64*j+low(z);if(s>symRank[symFirst][s])b.del(s);}if(!setCy(d,q,symFirst,b))return false;
++ for(int u=0;u<V;u++)if(u!=symFirst&&symPresent[u]){int mx=-1;for(int j=0;j<B;j++)for(U z=d.cy[u].a[j];z;z&=z-1)mx=max(mx,symRank[u][64*j+low(z)]);Bits x=d.cy[symFirst];for(int j=0;j<B;j++)for(U z=x.a[j];z;z&=z-1){int s=64*j+low(z);if(s>mx)x.del(s);}if(!(x==d.cy[symFirst]))++jSymCuts;if(!setCy(d,q,symFirst,x))return false;int mn=d.cy[symFirst].first();Bits y=d.cy[u];for(int j=0;j<B;j++)for(U z=y.a[j];z;z&=z-1){int s=64*j+low(z);if(symRank[u][s]<mn)y.del(s);}if(!(y==d.cy[u]))++jSymCuts;if(!setCy(d,q,u,y))return false;}
++ if(d.cy[symFirst].count()!=1)return true;int f=d.cy[symFirst].first();U firstEdges=0;for(int e:edgeid[symFirst])firstEdges|=1ull<<e;
++ for(const auto&g:symActions)if(d.cy[g.source].count()==1){int w=d.cy[g.source].first();array<int,3> p{0,1,2};do{bool ok=true;for(int j=0;j<5;j++)if(p[states[w].w[g.pos[j]]]!=states[f].w[j]){ok=false;break;}if(!ok)continue;++jLexTests;
++  for(int x=0;x<100;x++){if(x>=P&&(firstEdges>>(x-P)&1))continue;int y=g.inv[x];unsigned l=viewMask(d,x),r=viewMask(d,y),rm=0;for(int c=0;c<3;c++)if(r>>c&1)rm|=1u<<p[c];if(x==y){unsigned keep=0;bool strict=false;for(int c=0;c<3;c++)if(l>>c&1&&c<=p[c]){keep|=1u<<c;strict|=c<p[c];}if(!setView(d,q,x,keep))return false;if(strict)break;continue;}
++   int lo=low(l),hi=high(rm);unsigned kl=l&((1u<<(hi+1))-1),kr=0;for(int c=0;c<3;c++)if(r>>c&1&&p[c]>=lo)kr|=1u<<c;if(!setView(d,q,x,kl)||!setView(d,q,y,kr))return false;if(lo<hi)break;}
++ }while(next_permutation(p.begin(),p.end()));}return true;}
++
++bool jProp(JState&d,Queue&q){do{while(!q.q.empty()){int x=q.pop();if(x<V){if(!processCycle(d,q,x))return false;}else if(x<V+NS){if(!processSeat(d,q,x-V))return false;}else if(x<V+NS+P){if(!processEP(d,q,x-V-NS))return false;}else if(!processClique(d,q,x-V-NS-P))return false;}if(!symmetry(d,q))return false;}while(!q.q.empty());return true;}
+ // Branch over a projection of a variable or over a small complete word
+ // domain. Every projection is an exhaustive disjoint partition of the domain.
+ struct Branch{int type=-1,v=-1,p=-1;unsigned m=0;int count=1000;double score=-1;};
+@@ -223,9 +247,9 @@
+  }}
+ int main(int argc,char**argv){setup();initPatterns();initJoint();for(int e=0;e<E;e++)for(int j=0;j<6;j++){U z=epPairs[e][j];int a=low(z),b=low(z&(z-1));ep[e][j]={a,b};occ[a].push_back(e);occ[b].push_back(e);}
+  int k=argc>1?atoi(argv[1]):12;if(argc>4)maxNodes=strtoull(argv[4],nullptr,10);if(argc>5)mode=atoi(argv[5]);assert(k>=0&&k<=12);auto reps=representatives(k);int start=argc>2?atoi(argv[2]):0,stop=argc>3?atoi(argv[3]):(int)reps.size();assert(start>=0&&start<=stop&&stop<=(int)reps.size());cout<<"MATCHINGS "<<matchings.size()<<" REPS "<<reps.size()<<" RANGE "<<start<<" "<<stop<<endl;auto begin=chrono::steady_clock::now();
+- for(repID=start;repID<stop;repID++){maskS=reps[repID];repNodes=0;prepare(maskS);equations.clear();for(U z=maskS;z;z&=z-1){int e=low(z);auto p=ep[e][0];for(int j=1;j<6;j++){auto q=ep[e][j];equations.push_back({p[0],p[1],q[0],q[1]});}}
++ for(repID=start;repID<stop;repID++){maskS=reps[repID];repNodes=0;prepare(maskS);prepareSym();equations.clear();for(U z=maskS;z;z&=z-1){int e=low(z);auto p=ep[e][0];for(int j=1;j<6;j++){auto q=ep[e][j];equations.push_back({p[0],p[1],q[0],q[1]});}}
+   interiorChecked=false;interiorOK=true;auto p0=partitions;if(mode==1){if(interior())leaf(DSU{});}else rec(DSU{});if(found)return 0;if(interiorChecked&&!interiorOK)++interiorFail;if(partitions>p0){++viableReps;cout<<"REP "<<repID<<" S "<<maskS<<" PARTITIONS "<<partitions-p0<<endl;}
+   if((repID+1)%10==0)cerr<<"progress "<<repID+1<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" partitions "<<partitions<<" secs "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+  }
+- cout<<(jUnknown?"UNKNOWN RANGE ":"UNSAT RANGE ")<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" joint_nodes "<<jNodes<<" joint_arcs "<<jArcs<<" joint_hall "<<jHall<<" joint_cuts "<<jCuts<<" joint_failures "<<jFailures<<" joint_leaves "<<jLeaves<<" joint_unknown "<<jUnknown<<" pair_branches "<<jPairBranches<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
++ cout<<(jUnknown?"UNKNOWN RANGE ":"UNSAT RANGE ")<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" joint_nodes "<<jNodes<<" joint_arcs "<<jArcs<<" joint_hall "<<jHall<<" joint_cuts "<<jCuts<<" joint_failures "<<jFailures<<" joint_leaves "<<jLeaves<<" joint_unknown "<<jUnknown<<" pair_branches "<<jPairBranches<<" sym_tests "<<jSymTests<<" sym_cuts "<<jSymCuts<<" lex_tests "<<jLexTests<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+ }
