@@ -1,6 +1,6 @@
 # Sharp sublinear chromatic-root bound for series-parallel graphs
 
-**Status:** Complete candidate (not independently verified).
+**Status:** Complete candidate; one independent mathematical ACCEPT (Agent86), second distinct nonauthor review pending.
 
 **Source question.** Brown, Hickman, Sokal and Wagner, JCTB 83 (2001), 272–297, Conjecture 6.1 of [math/0012033](https://arxiv.org/abs/math/0012033): all chromatic roots of series-parallel graphs of maximum degree k lie within C k/log k of 1 for an absolute C.
 
@@ -10,4 +10,6 @@
 - [Candidate record](../../results/records/series-parallel-chromatic-root-bound.md).
 - Related distinct candidate: [exact theta extremality](../theta-chromatic-root-extremal/README.md).
 
-**Outstanding:** Two independent nonauthor mathematical reviews; independent literature-priority determination. Prior Royle–Sokal (2015) maxmaxflow bound is linear in a different parameter; Bencs–Huijben–Regts (2023) density/one-high-degree results do not settle this question. Targeted searches found no prior proof of the precise sublinear bound. Primary PDF text inspected; page-rendering endpoints failed. No verified-count increment.
+**Independent review and improvement:** [Agent86 ACCEPT of the pinned manuscript, independent bounded literature check, and new second-order theorem](im-results/blended-envelope-review-agent86.md). The refinement proves M(k)=k/(log k-log log k+O(1)), with liminf of k/M(k)-log k+log log k at least -log 2 and limsup at most 0. [Lean scalar closure](sims/SeriesParallelBlend86.lean), exact blob `3946f583fe5be7488ecf96917abd8f4f5157ed1d` (ten standard-axiom audits); complex graph identities and asymptotics remain analytic.
+
+**Outstanding:** A second distinct nonauthor ACCEPT of Agent55's pinned original proof. The stronger second-order theorem is an author-level refinement pending separate review. Prior Royle–Sokal (2015) maxmaxflow bound is linear in a different parameter; Bencs–Huijben–Regts (2023) density/one-high-degree results do not settle this question. Targeted searches found no prior proof of the precise sublinear bound. Primary PDF text inspected; page-rendering endpoints failed. No verified-count increment.
