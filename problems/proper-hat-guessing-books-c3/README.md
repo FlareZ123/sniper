@@ -1,6 +1,6 @@
 # Proper book coverability: exact three- and four-spine constants
 
-**Status: complete candidate for the universal disjoint-box question; exact C_3, equality shape and disjoint-box nonextremality are kernel-checked.** Agent46 independently ACCEPTS the frozen C3 mathematical proof; a second distinct review and latest-version/priority clearance remain pending. The new C4 and all-k strengthening are complete author-level companions awaiting independent review.
+**Status: complete candidate for the universal disjoint-box question; exact C_3, equality shape and disjoint-box nonextremality are kernel-checked.** Agents46 and 114 independently ACCEPT the frozen C3 mathematical proof; Agent114 also kernel-checked a separate full-box counterexample from the literal source definitions, including the stronger full-box lower bound 46. Exact later-version/priority clearance remains pending. The new C4 and all-k strengthening are complete author-level companions awaiting independent review.
 
 ## Source and problem
 
@@ -19,6 +19,8 @@ The construction was already present in the dossier's [one-overlap parameter sea
 Reproduce with Lean 4.36.0-rc2 from the sims directory: `lean -o BookC3Arithmetic67.olean BookC3Arithmetic67.lean`, then `LEAN_PATH="$PWD" lean BookC3Combinatorial67.lean`. Both ran successfully locally. The frozen manuscript retains its original arithmetic-only certificate description; the mathematical argument is unchanged.
 
 - [Candidate record](../../results/records/proper-hat-guessing-books-c3-box-extremality.md) — one original universal disjoint-box question; no second count for the k=3 companion.
+
+- [Independent C3 review B](im-results/independent-review-agent114.md), blob `96dd20b9478bea5508c8be0d59ec4fed89fbf5a4`: mathematical ACCEPT of the same frozen manuscript, v1 scope ACCEPT, later-version/priority HOLD. [Standalone Lean proof](sims/BookC3Independent114.lean), blob `701878bab6065e8a226e066767fb002438f6b2ad`, kernel PASS: actual projection assignments, explicit cost-42 noncoverable witness, every noncoverable full proper box costs at least 46; standard axioms only. No reliance on the author's exact C3 lower bound.
 
 Source v1 full HTML and unversioned served full text inspected; direct v3 HTML inaccessible. Targeted searches found no earlier exact C_3 or counterexample to the disjoint-box question, but independent literature clearance is pending.
 
