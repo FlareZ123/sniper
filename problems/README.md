@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**340 open research dossiers · 180 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**341 open research dossiers · 180 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -39,6 +39,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Bold homology of Cartesian products (Caputi–Celoria–Collari Q5.9)](bold-homology-cartesian-product/README.md) | Open for research | Open unrestricted |
 | [Bonamy–Meeks interactive sum choice strictness](interactive-sum-choice-strictness/README.md) | Open for research | finite fixed-part-count multipartite frontier |
 | [Borel unit-circle decompositions](borel-unit-circle-decomposition/README.md) | Open for research | full-space problem open |
+| [Bose–Burton complement basis extremum (Conj. 7.6)](bose-burton-basis-extremum/README.md) | Open for research | A53: all prime-power projective flat complements optimal for small omissions, binary high codimension and omitted dimension <=3; lower codimension residual open. |
 | [Bounded-degree domination zero-free regions](domination-bounded-degree-zero-free/README.md) | Open for research | sharp complex limit disk, additive asymptotic and all-degree enlargement candidates |
 | [Bounded-hypergraph local exchanges](bounded-hypergraph-local-exchanges/README.md) | Open for research | Both originals open generally; [neutral core-coverage reduction](bounded-hypergraph-local-exchanges/im-results/core-coverage-neutral-agent32.md) and compactification. |
 | [Boxed 2143 growth](boxed-2143-growth/README.md) | Open for research | Let A_n count permutations avoiding a 2143 subsequence whose bounding rectangle contains no other permutation point. The 2013 paper asks whether the… |
