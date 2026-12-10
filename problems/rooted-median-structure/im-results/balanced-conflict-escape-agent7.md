@@ -107,7 +107,7 @@ Only necessary clauses are needed for UNSAT; the optional other-lift, meet and b
 
 ### Further rank-four certificate
 
-The same oriented-facet generator and flags (replace 5 4 by 4 4 in the command above) yield 90334 variables, 2513576 clauses and 1582057 LRAT actions for d10 (k,r)=(4,4). CaDiCaL exit 20 after 399.87 real seconds; strict executable Lean Std LRAT checker VERIFIED. DIMACS SHA-256 `5b99f0ff7d5495bf6fe76c39135ccbc88b738b613d065411b89029bb18c914f8`; LRAT SHA-256 `1ffaa63bd2376569cc883e36f82a470f0a51bf2ee160adc895178ca52708a20e`. Only (3,2),(3,3),(3,4),(4,3) remain. Rank four is not wholly eliminated yet.
+The same oriented-facet generator and flags (replace 5 4 by 4 4 in the command above) yield 90334 variables, 2513576 clauses and 1582057 LRAT actions for d10 (k,r)=(4,4). CaDiCaL exit 20 after 399.87 real seconds; strict executable Lean Std LRAT checker VERIFIED. DIMACS SHA-256 `5b99f0ff7d5495bf6fe76c39135ccbc88b738b613d065411b89029bb18c914f8`; LRAT SHA-256 `1ffaa63bd2376569cc883e36f82a470f0a51bf2ee160adc895178ca52708a20e`. At this intermediate checkpoint (3,2),(3,3),(3,4),(4,3) remained; see the subsequent certificates below.
 
 ## Exact compact face-crossing characterization of AM
 
@@ -119,4 +119,37 @@ Apply the same theorem to each edge boundary H_i in its own (d-1)-dimensional cu
 
 [Alternative generator](../sims/medico_face_crossing_agent7.py), blob `1d069ce0cde50418e426a96d66344bd5a3debdeb`, shares exact E[A,B] variables for vertex absence. L_i[A,B] encodes absence of an i-edge in the fixed face (i free). Its recursion is the conjunction of two subface absences, terminating at not H_i(A). For each i and face, add not L_i[A,B] OR E[A+i,B] OR E[A,B+i]. Likewise M_ij[A,B] encodes square absence by the same recursion, base not(H_i(A) AND H_i(A+j)), and add not M_ij OR L_i[A+j,B] OR L_i[A,B+j] and its symmetric version. A redundant necessary square-crossing clause follows directly from isometry and boundary isometry: if all four quadrants of a face meet F, paths along i in each j-layer supply i-edges on both sides, hence a square. All these conditions are exact on the membership variables. The alternative retains the old first-step option via --firststep.
 
-The optional symmetry refinement is sound: permute the coordinates within the fixed outside-one set B or its outside-zero complement, preserving all normalized lift constraints and k. Choose the lexicographically least membership word on this orbit, ordered by increasing numerical vertex label. More precisely, for a transposition of a<b, the generator scans pairs x with a present and b absent in increasing numerical x, and enforces V(x)<=V(x^a^b) at the first differing pair. This agrees with the single global lex order on the ordinary increasing numerical membership word, since x<x^a^b, and scanning x in increasing order also scans the first positions at which that transposition can differ. The prefix flag starts true and is forced true whenever the preceding flag was true and the compared memberships agree; after the first difference it may be set false. Thus one orbit representative satisfies all pair-transposition constraints simultaneously. --no-sym disables the refinement. Neither this generator nor the new symmetry clauses were used for the certified rank-five or rank-four case above; other runs are unresolved so far.
+The optional symmetry refinement is sound: permute the coordinates within the fixed outside-one set B or its outside-zero complement, preserving all normalized lift constraints and k. Choose the lexicographically least membership word on this orbit, ordered by increasing numerical vertex label. More precisely, for a transposition of a<b, the generator scans pairs x with a present and b absent in increasing numerical x, and enforces V(x)<=V(x^a^b) at the first differing pair. This agrees with the single global lex order on the ordinary increasing numerical membership word, since x<x^a^b, and scanning x in increasing order also scans the first positions at which that transposition can differ. The prefix flag starts true and is forced true whenever the preceding flag was true and the compared memberships agree; after the first difference it may be set false. Thus one orbit representative satisfies all pair-transposition constraints simultaneously. --no-sym disables the refinement. Neither this generator nor the new symmetry clauses were used for the certified rank-five or first rank-four case above; they are used for the subsequent (3,2) certificate below.
+
+## Two further certified d10 cases: rank four complete, rank three context two excluded
+
+The remaining rank-four case (4,3) uses exactly the oriented-facet generator and flags as the other rank-four case, with arguments 10 4 3. CaDiCaL exit 20. The original textual LRAT was large; direct executable checking was killed by the memory limit. The earlier untrusted [dependency trimmer](../sims/trim_lrat7.cpp) retained 257407 of 1918456 additions, emitting a compact binary LRAT. The strict Lean Std checker independently verified that trimmed certificate against the original CNF.
+
+The compact face-crossing generator, with symmetry enabled and `--no-lift --no-boundary --no-meet`, eliminated (3,2), exit 20 in 925.40 real seconds. The trimmer retained 691825 of 9483817 additions; the binary LRAT was independently verified against the original CNF. The exact geometric-to-CNF reduction and lex-orbit argument are above.
+
+| d | k | r | variables | clauses | checked LRAT actions | result |
+|---|---|---|---:|---:|---:|---|
+| 10 | 4 | 3 | 90658 | 2555786 | 953762 | VERIFIED |
+| 10 | 3 | 2 | 593693 | 3975371 | 1741117 | VERIFIED |
+
+Exact SHA-256:
+
+| case | DIMACS | raw textual LRAT | trimmed binary LRAT |
+|---|---|---|---|
+| 43 | d7b90c372b7c9ed045f48f169a57bedaf87a90e5c624ada400c2b8f0ec478710 | d12cdc9a2fb8d320996de6eae0e6e265aee691ad46ced94626ce8f0e6243dd6b | 73f2d2853305261591bf79e7154ca163d1ef44173bff673c0d853704d8bfbdf6 |
+| 32 | 642f9a0e4f47632d3c9564549c5df5460650d6697f9a2afc4f514ef8aebc8e43 | 49f3d8909d5ed1b92218cef9fb212a3750d08814ed9f2b4c6b484392c91d2ff6 | f3d30e3c7289244cd78a101a8e9ff03df9cdfa14a707e230618b074944627165 |
+
+Reproduce from sims:
+
+    python medico_oriented_facets_agent7.py 10 4 3 f10-43.cnf --no-lift --no-boundary --no-meet
+    python medico_face_crossing_agent7.py 10 3 2 c10-32.cnf --no-lift --no-boundary --no-meet
+    g++ -O3 -std=c++17 trim_lrat7.cpp -o trim_lrat7
+    for c in f10-43 c10-32; do
+      cadical --lrat --no-binary -t 2900 --realtime "$c.cnf" "$c.lrat"
+      test $? = 20 || exit 1
+      nc=$(awk 'NR==1 {print $4}' "$c.cnf")
+      ./trim_lrat7 "$c.lrat" "$c-trim.lrat" "$nc" || exit 1
+      lean --run CheckMedicoLRAT7.lean "$c.cnf" "$c-trim.lrat" || exit 1
+    done
+
+Thus every d10 counterexample would have minimum support rank 3, and every contracted coordinate's normalized exceptional lift would have context weight 3 or 4 (weight 2 now excluded for the entire family). The only remaining normalized cases are (3,3) and (3,4). The unrestricted problem is still open; independent review and external priority remain pending.
