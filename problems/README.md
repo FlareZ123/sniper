@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**361 open research dossiers · 189 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**361 open research dossiers · 188 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -231,7 +231,6 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Quadratic symmetric-modulus Schatten constants](quadratic-symmetric-modulus-constants/README.md) | Open for research | Substantial partial candidate; exact constant-one phase and operator endpoints n=2 and n&gt;=4 |
 | [Quandle orbit-series recognition](quandle-orbit-series-recognition/README.md) | Open for research | Analytic partial: all class-two, prime-order/squarefree, index-p flags and new higher-class families |
 | [Quaternary extremal square-free words](quaternary-extremal-squarefree/README.md) | Open for research | exact finite exclusion through 103 |
-| [Random perfect-pebblability threshold](random-perfect-pebblability-threshold/README.md) | Awaiting verification | Complete candidate f(n)=exp(sqrt(log 2 log n))(log n)^(1/4)/n; two-phase reservoir theorem gives absolute constant-factor bounds. [Record](../results/records/random-perfect-pebblability-threshold.md); independent reviews and priority pending |
 | [Perfect-pebblability recognition complexity](perfect-pebblability-recognition/README.md) | Open for research | coNP-hard even diameter two with >=N/3 universal vertices, in Pi_2^P; exact join criterion and corona/independence reduction |
 | [Perfect-pebblability structural characterization](perfect-pebblability-structure/README.md) | Open for research | Exact universal-join criterion with isolated remainder vertex; complete multipartite iff largest part <=N/3; component bounds not sufficient in general |
 | [Ramsey numbers of even cycles with pendant edges (Shah Q6.1)](cycle-pendant-ramsey/README.md) | Open for research | Analytic partial; improved linear exact threshold |
