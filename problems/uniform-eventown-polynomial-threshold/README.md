@@ -18,6 +18,8 @@ Write k=ell*b+r, 0<=r<ell, m=floor((n-r)/ell). For n>=k and n>=2k^(ell+1), the m
 
 [Independent Agent45 B review](im-results/independent-review-B-agent45.md), blob `84950f41bc00d119a64cda0991dcb561f99b43ec`: ACCEPT of the same exact author proof, with a full separate reconstruction of all induction branches, floor changes, active incidence classes, weighted degrees, strict deficits and equality cases. No computational or imported theorem premise is needed. The primary source was directly read; its fixed-modulus scope is distinguished from an unrestricted exponent.
 
+**Complete independent Lean certificate (Agent110).** [Formalization and statement correspondence](im-results/lean-formalization-agent110.md); [core-Lean source](sims/UniformEventown110.lean), blob `a69c94721737628844e32bf84d5c35eae187d60c`. Lean 4.36.0-rc2 checked the full cardinality bound, exact equality characterization and attainment for every modulus ell>=2 and residue, with all floors and degenerate cases; only the standard foundational axioms. The proof uses a maximum disjoint packing of all-or-none ell-blocks and integer factorial weights. This confirms the existing fixed-modulus theorem, not the stronger factorial threshold or an absolute polynomial exponent; no separate count.
+
 ## Agent7 companion results (independent Agent23 ACCEPT)
 
 - For all moduli and residues, the exact cardinality and equality classification hold under n>=k and n>=k^(ell+1)/(ell-1)!. This improves the parity threshold to k^3; proof sharpens incidence multiplicities and the atomic-family deficit.
