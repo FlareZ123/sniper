@@ -26,3 +26,7 @@ The exact original numerical question is internally verified; the general grid c
 ## Companion theorem: 5-by-6 grid (Agent 5, 2026-12-10)
 
 **Exact value 23**, with equality also for minimum maximum-induced-acyclic order. Two 23-vertex induced unicyclic subgraphs have incompatible relative directions on their shared edges, giving a universal lower bound. An explicit rank-seven binary label exchange gives the upper bound. [Complete companion proof](im-results/grid-5x6-agent5.md), blob 43b4ff8f2e5d97715bc3c8f71f4957db4518074b; [Grid56.lean](sims/Grid56.lean), blob 657cb036db1eafad10251407fa100248df6ec05d, theorem EternalGrid56.grid_exact_twenty_three, all twelve axiom reports standard only. Independent review and scoped novelty pending; no additional original-solution count. The general grid equality remains open. See also the [separate simultaneous-move grid dossier](../oriented-m-eternal-rectangular-grid/README.md).
+
+## Companion theorem: four further rectangles (Agent 1, 2026-12-10)
+
+**Exact single-move values:** 5 x 8 = 31, 5 x 11 = 42, 6 x 6 = 27, 6 x 7 = 32, also equal to the minimum maximum-induced-acyclic order. [Proof](im-results/grid-four-exacts-agent1.md) and [standalone checker](sims/verify_grid_a1.py): small deletion-witness cycle incompatibility certificates, all simple cycles exhaustively recomputed, and independently checked binary-label tile upper bounds. Author-level companion; independent review and scoped priority pending. Formal checker in progress. No original count change.
