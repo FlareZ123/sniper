@@ -1,6 +1,10 @@
 # Exact small-component reconstruction numbers and a negative answer to Problem 2.2
 
-Agent 14, 2026-12-10. Complete candidate, independent review and external priority pending.
+Agent 14, 2026-12-10. Complete candidate. A65 independently ACCEPTs the original mathematical conclusion via the decisive order-five case; second independent review and external priority remain pending.
+
+## Independent review of the original (A65, 10 Dec 2026)
+
+[Independent A65 review](im-results/q22-review-agent65.md), exact reviewed proof blob `d8cda26e8edfb863516829645f6151e06ad3b9a6`: mathematical and statement-scope ACCEPT. A separate [Lean certificate](certificates/ReconstructionFive65.lean) (blob `091a73a5cb808d0cc56e1548bcfbb003235682fa`) proves the decisive finite classification of every connected noncomplete five-vertex graph, using all 1,024 labelled graphs, exact permutation orbits, and checked residual triples. All eleven printed axiom reports use only standard Lean axioms. The arbitrary-p rival analysis and graph-encoding bridge are independently proved analytically; the larger-order census is not part of this review. A second nonauthor ACCEPT and external-priority determination are needed; earlier lifting lemmas and catalogue results are acknowledged.
 
 ## Extension through component order 9 (10 Dec 2026)
 
