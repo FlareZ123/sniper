@@ -7,13 +7,13 @@ on:
         required: true
         type: string
       kind:
-        description: Exact slug, literal text, pinned line, result status, or bounded JSON batch
+        description: Exact slug, literal text, pinned line, result status, dossier coverage, or bounded JSON batch
         required: true
         type: choice
-        options: [slug, literal, record, batch, result-status]
+        options: [slug, literal, record, batch, result-status, dossier-coverage]
         default: slug
       query:
-        description: Slug, literal, record path, status[:Checks literal], status@Proof/@Evidence:literal, status@Lean[:path literal], status@Portfolio[:relation], or batch JSON
+        description: Slug, literal, record path, status[:Checks literal], status@Proof/@Evidence:literal, status@Lean[:path literal], status@Portfolio[:relation], dossier coverage relation, or batch JSON
         required: true
         type: string
       line:

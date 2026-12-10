@@ -22,6 +22,8 @@ CHECKS_CHARS = 240
 PORTFOLIO_PATH = "problems/README.md"
 MAX_PORTFOLIO_BYTES = 16 * 1024 * 1024
 PORTFOLIO_RELATIONS = {"all", "linked", "unlinked", "cross-dossier-only", "not-linked"}
+DOSSIER_RELATIONS = {"all", "both", "record-only", "portfolio-only", "unindexed",
+                     "unindexed-with-results", "missing-directory"}
 
 
 def parse_query(query: str) -> tuple[str, str, str]:
@@ -347,6 +349,143 @@ def portfolio_status_page(repo: Path, corpus: dict, query: str, status: str, ter
                        "is not a mathematical verdict; mixed open/verified dossiers and cross-links may be "
                        "intentional. Missing links do not establish an absent proof, stale mathematical status, "
                        "or an unclaimed task. No dossier or proof was read and no counts or files were changed."),
+    }
+
+
+def load_dossier_coverage(repo: Path, corpus: dict) -> dict:
+    """Join direct dossier trees, compact portfolio rows and parsed result cards.
+
+    Read only Git metadata for the dossiers themselves. A directory not indexed
+    by either source is a navigation lead, not an unregistered open problem.
+    """
+    revision = corpus["revision"]
+    if "_portfolio_index" not in corpus:
+        corpus["_portfolio_index"] = load_portfolio_index(repo, revision)
+    index = corpus["_portfolio_index"]
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=repo)
+
+    tree = git("rev-parse", "--verify", revision + ":problems").decode("ascii").strip()
+    if not SHA.fullmatch(tree) or git("cat-file", "-t", tree) != b"tree\n":
+        raise ValueError("expected tracked problems tree")
+
+    def entries(raw):
+        if raw and not raw.endswith(b"\0"):
+            raise ValueError("incomplete dossier tree listing")
+        seen = set()
+        for item in raw.split(b"\0")[:-1]:
+            meta, name = item.split(b"\t", 1)
+            mode, kind, oid = meta.decode("ascii").split()
+            path = name.decode("utf-8")
+            if not path or path in seen or not SHA.fullmatch(oid):
+                raise ValueError("invalid or duplicate dossier tree metadata")
+            seen.add(path)
+            yield path, mode, kind, oid
+
+    directories = {}
+    for name, mode, kind, oid in entries(git("ls-tree", "-z", tree)):
+        if "/" in name or name in (".", ".."):
+            raise ValueError("invalid direct problem tree path")
+        if kind == "tree" and mode == "040000":
+            directories["problems/" + name + "/README.md"] = oid
+    cards = {}
+    for entry in corpus["records"]:
+        cards.setdefault(entry["dossier"], []).append(entry)
+    all_dossiers = sorted(set(directories) | set(index["by_dossier"]) | set(cards))
+    relations = {}
+    for dossier in all_dossiers:
+        in_portfolio, in_records = dossier in index["by_dossier"], dossier in cards
+        relations[dossier] = (
+            "missing-directory" if dossier not in directories else
+            "both" if in_portfolio and in_records else
+            "portfolio-only" if in_portfolio else
+            "record-only" if in_records else "unindexed")
+    # Exact canonical names contain no Git pathspec metacharacters. Query only
+    # their two immediate paths, in bounded batches; never read proof blobs.
+    # Noncanonical directory names remain visible, with metadata marked unknown.
+    roots = sorted(d.removesuffix("/README.md") for d, relation in relations.items()
+                   if relation == "unindexed"
+                   and re.fullmatch(r"problems/[a-z0-9][a-z0-9-]*", d.removesuffix("/README.md")))
+    metadata = {}
+    for start in range(0, len(roots), 64):
+        batch = roots[start:start+64]
+        paths = {root + suffix for root in batch for suffix in ("/README.md", "/results")}
+        found = {}
+        for path, mode, kind, oid in entries(git("ls-tree", "-z", "--full-tree", revision,
+                                                 "--", *sorted(paths))):
+            if path not in paths:
+                raise ValueError("unexpected path in exact dossier metadata lookup")
+            found[path] = (mode, kind, oid)
+        for root in batch:
+            readme = found.get(root + "/README.md")
+            results = found.get(root + "/results")
+            metadata[root + "/README.md"] = {
+                "readme_blob": readme[2] if readme and readme[:2] in
+                (("100644", "blob"), ("100755", "blob")) else None,
+                "results_tree": results[2] if results and results[:2] == ("040000", "tree") else None,
+            }
+    return {"problem_tree": tree, "directories": directories, "cards": cards,
+            "relations": relations, "unindexed_metadata": metadata}
+
+
+def dossier_coverage_page(repo: Path, corpus: dict, query: str, offset: int, limit: int) -> dict:
+    if query not in DOSSIER_RELATIONS or not 0 <= offset <= 1_000_000 or not 1 <= limit <= 20:
+        raise ValueError("invalid dossier-coverage relation or paging")
+    if "_dossier_coverage" not in corpus:
+        corpus["_dossier_coverage"] = load_dossier_coverage(repo, corpus)
+    coverage = corpus["_dossier_coverage"]
+    index = corpus["_portfolio_index"]
+    revision = corpus["revision"]
+    root_url = "https://github.com/FlareZ123/sniper/"
+    counts = dict.fromkeys(sorted(DOSSIER_RELATIONS - {"all", "unindexed-with-results"}), 0)
+    counts["unindexed-with-results"] = 0  # subset, not an extra relation
+    total, rows = 0, []
+    for dossier, relation in coverage["relations"].items():
+        counts[relation] += 1
+        meta = coverage["unindexed_metadata"].get(dossier)
+        has_results = meta is not None and meta["results_tree"] is not None
+        counts["unindexed-with-results"] += int(has_results)
+        if query not in ("all", relation) and not (query == "unindexed-with-results" and has_results):
+            continue
+        total += 1
+        if not offset < total <= offset + limit:
+            continue
+        cards = coverage["cards"].get(dossier, [])
+        portfolio = index["by_dossier"].get(dossier, [])
+        tree = coverage["directories"].get(dossier)
+        rows.append({
+            "dossier": dossier, "relation": relation, "dossier_tree": tree,
+            "directory_url": root_url + "tree/" + revision + "/" +
+                quote(dossier.removesuffix("/README.md"), safe="/") if tree else None,
+            "portfolio_row_count": len(portfolio), "portfolio_rows": portfolio[:3],
+            "record_count": len(cards),
+            "candidate_count": sum(c["status"] == "Candidate" for c in cards),
+            "verified_count": sum(c["status"] == "Verified" for c in cards),
+            "record_examples": [{k: c[k] for k in ("source", "blob", "status")} for c in cards[:3]],
+            "unindexed_metadata_checked": meta is not None,
+            **(meta or {}),
+        })
+    issues = corpus["issues"]
+    return {
+        "schema": "sniper-dossier-coverage-page-v1", "revision": revision,
+        "kind": "dossier-coverage", "query": query,
+        "problem_tree": coverage["problem_tree"], "record_tree": corpus["record_tree"],
+        "portfolio_blob": index["blob"], "portfolio_row_count": index["row_count"],
+        "directory_count": len(coverage["directories"]),
+        "parsed_counts": corpus["parsed_counts"], "unclassified_count": len(issues),
+        "unclassified_examples": issues[:5], "relation_counts": counts,
+        "offset": offset, "limit": limit, "total_matching_dossiers": total,
+        "next_offset": offset + limit if offset + limit < total else None, "rows": rows,
+        "scope_note": ("Exact direct problem directories, literal compact portfolio rows and "
+                       "successfully parsed result cards at one revision. Unindexed means neither "
+                       "a row nor a parsed card, not necessarily unregistered or unresolved; closed, "
+                       "shelved and support directories can be intentional. Unclassified cards may "
+                       "hide further links. Unindexed-with-results is a metadata-only subset with "
+                       "a tracked direct results tree, not evidence of a complete proof. Metadata "
+                       "for noncanonical directory names is not probed. Missing-directory means a "
+                       "row or parsed card names a nonpresent direct tree. No dossier or proof bodies read, "
+                       "verdicts inferred, or changes made."),
     }
 
 

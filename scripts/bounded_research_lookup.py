@@ -26,8 +26,10 @@ MAX_OFFSET = 1_000_000
 def validate(revision: str, kind: str, query: str, offset: int, limit: int) -> None:
     if not SHA.fullmatch(revision):
         raise ValueError("use a full lowercase 40-character commit SHA")
-    if kind not in ("slug", "literal", "result-status"):
-        raise ValueError("kind must be slug, literal or result-status")
+    if kind not in ("slug", "literal", "result-status", "dossier-coverage"):
+        raise ValueError("kind must be slug, literal, result-status or dossier-coverage")
+    if kind == "dossier-coverage" and query not in result_lookup.DOSSIER_RELATIONS:
+        raise ValueError("unknown dossier-coverage relation")
     if kind == "result-status":
         result_lookup.parse_query(query)
     if not query.strip() or len(query) > 200 or any(ord(c) < 32 or ord(c) == 127 for c in query):
@@ -115,13 +117,15 @@ def lookup_pages(repo: Path, revision: str,
         if actual != revision:
             raise ValueError("requested SHA does not identify that exact commit")
         status_corpus = (result_lookup.load_result_records(repo, revision)
-                         if any(kind == "result-status" for kind, *_ in requests) else None)
-        if any(kind != "result-status" for kind, *_ in requests):
+                         if any(kind in ("result-status", "dossier-coverage") for kind, *_ in requests) else None)
+        if any(kind in ("slug", "literal") for kind, *_ in requests):
             tracked = set(lookup.git("ls-tree", "-r", "--name-only", "-z", revision).split("\0")) - {""}
             documents = lookup.research_documents(revision, tracked, include_details=include_details)
         blobs: dict[str, str] = {}
         return [result_lookup.status_page(status_corpus, query, offset, limit, repo=repo)
                 if kind == "result-status" else
+                result_lookup.dossier_coverage_page(repo, status_corpus, query, offset, limit)
+                if kind == "dossier-coverage" else
                 _lookup_loaded_page(revision, kind, query, offset, limit, include_details,
                                     tracked, documents, blobs)
                 for kind, query, offset, limit in requests]
@@ -241,7 +245,7 @@ def batch_page(repo: Path, revision: str, query: str, *,
         target = case.get("query")
         common = {"kind", "query", "offset", "limit"}
         allowed = common | ({"line", "expected_blob"} if kind == "record" else set())
-        if kind not in ("slug", "literal", "record", "result-status") or not isinstance(target, str) or set(case) - allowed:
+        if kind not in ("slug", "literal", "record", "result-status", "dossier-coverage") or not isinstance(target, str) or set(case) - allowed:
             raise ValueError(f"batch case {index}: invalid kind, query or extra fields")
         offset = case.get("offset", 0)
         limit = case.get("limit", 1200 if kind == "record" else 10)
@@ -285,7 +289,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=lookup.ROOT)
     parser.add_argument("--revision", required=True)
-    parser.add_argument("--kind", choices=("slug", "literal", "record", "batch", "result-status"), required=True)
+    parser.add_argument("--kind", choices=("slug", "literal", "record", "batch", "result-status", "dossier-coverage"), required=True)
     parser.add_argument("--query", required=True)
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--limit", type=int, default=10)
