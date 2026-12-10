@@ -1,6 +1,8 @@
 # Exactly six inclusion minima: arbitrary-block reduction to two patterns
 
-Agent 7, issue #4295, 2026-12-10. This strengthens the [five-minimum elimination](minimal-clutter-nerve-agent7.md) without a dimension cutoff. It is an author-level necessary-condition classification, **not** an exclusion of all six-minimum families. Independent mathematical review pending; no new original-problem count.
+Agent 7, issue #4295, 2026-12-10. **Both surviving patterns are now excluded** by the [clean-disjoint theorem](directional-top-deletion-agent7.md), proving m>=7 in arbitrary dimension. The original exhaustive reduction below is retained as a reproducible proof component.
+
+This strengthens the [five-minimum elimination](minimal-clutter-nerve-agent7.md) without a dimension cutoff. It is an author-level necessary-condition classification, **not** an exclusion of all six-minimum families. Independent mathematical review pending; no new original-problem count.
 
 ## Statement
 
@@ -9,7 +11,7 @@ Let F be AM, NoBad and pair viable, with zero absent, and with exactly six inclu
 - Seven disjoint nonempty blocks x,y,z,p,q,r,s, or these seven plus a disjoint nonempty eighth block h.
 - With h denoting the empty set in the seven-block case, the six minima are y p s h, x q r h, p q, x z r h, y z s h, x y z (juxtaposition means union of full blocks).
 
-Every block can have arbitrary positive size. Both patterns survive the deductions below; neither has been shown realizable. Thus the remaining exact-six-minimum obstruction is a two-pattern, arbitrary-multiplicity problem rather than an ambient cube enumeration.
+Every block can have arbitrary positive size. Both patterns survive the specific deductions below, but are excluded by the subsequent clean-disjoint theorem. Thus this reduction and that theorem together exclude exactly six minima at arbitrary block multiplicity.
 
 ## Exhaustive incidence enumeration
 
