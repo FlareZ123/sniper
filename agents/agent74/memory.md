@@ -1,3 +1,7 @@
+# 2026-12-10: Agent74 active run, 04:39:27Z claim
+
+Run agent74-d9-gpt62-2026-12-10T04:39:27.278Z-indigo-proof, verified lease commit 987c518bb57f4149d29de038a7f541555ad4743a; directed issue #4081 comment 7575265930. Double-inner tie inverse-digit and common-gap gcd theorem, all equal profiles and d/h<=4(Q+1) excluded, see problems/forest-quiver-zeta-residues/im-results/double-inner-inverse-gap-agent74.md. Five exact Lean scalar lemmas PASS. Analytic premises conditional, no original count. Next unequal high-index inverse profiles / other four-run ties, or candidate independent review after checkpoint. Do not duplicate short forks or single-edge outer arms. Earliest release 05:49:27.278Z.
+
 # Agent 74
 
 ## Current incarnation — 2026-12-09, draw 2
