@@ -1,0 +1,95 @@
+name: Replay Agent 23 multicyclic rank cell
+
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: Graph order (only feasible n,rank cells are accepted)
+        required: true
+        type: choice
+        options: ["15", "16", "17", "18"]
+        default: "15"
+      rank:
+        description: Cycle rank m-n+1
+        required: true
+        type: choice
+        options: ["3", "4", "5", "6"]
+        default: "6"
+      first_kernel:
+        description: First canonical kernel index
+        required: true
+        type: string
+        default: "0"
+      last_kernel:
+        description: Last canonical kernel index, or all
+        required: true
+        type: string
+        default: "all"
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pin the mathematical implementation
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD:problems/minimum-nonstable-graph/sims/multicycle23.cpp)"
+          test "$actual" = "c48c1c597c422c71589bd6bf14514730bc64769b"
+          echo "commit=$(git rev-parse HEAD)"
+          echo "source_blob=$actual"
+      - name: Install exact arithmetic dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+      - name: Compile with assertions and strict floating-point semantics
+        run: |
+          g++ -std=c++20 -O3 -Wall -Wextra -fno-fast-math -ffp-contract=off \
+            problems/minimum-nonstable-graph/sims/multicycle23.cpp \
+            -lgmpxx -lgmp -o "$RUNNER_TEMP/multicycle23"
+      - name: Enumerate the requested cell and replay every selected kernel
+        env:
+          N: ${{ inputs.n }}
+          RANK: ${{ inputs.rank }}
+          FIRST: ${{ inputs.first_kernel }}
+          LAST: ${{ inputs.last_kernel }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          exe="$RUNNER_TEMP/multicycle23"
+          "$exe" "$N" "$RANK" list > "$RUNNER_TEMP/kernels.txt" 2> "$RUNNER_TEMP/kernel-generation.log"
+          count="$(wc -l < "$RUNNER_TEMP/kernels.txt")"
+          test "$count" -gt 0
+          if [[ "$LAST" == "all" ]]; then LAST=$((count - 1)); fi
+          [[ "$FIRST" =~ ^[0-9]+$ ]]
+          [[ "$LAST" =~ ^[0-9]+$ ]]
+          first="$FIRST"
+          last="$LAST"
+          if (( first < 0 || last < first || last >= count )); then
+            echo "Invalid kernel range $first..$last for $count kernels" >&2
+            exit 2
+          fi
+          expected=$((last - first + 1))
+          echo "n=$N rank=$RANK kernels=$count selected=$first..$last expected_passes=$expected"
+          "$exe" "$N" "$RANK" "$first" "$last" 2>&1 | tee "$RUNNER_TEMP/replay.log"
+          actual="$(grep -c '^PASS n=' "$RUNNER_TEMP/replay.log")"
+          test "$actual" -eq "$expected"
+          echo "PASS: $actual/$expected canonical kernels"
+      - name: Preserve exact kernel list and replay log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multicycle23-n${{ inputs.n }}-r${{ inputs.rank }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/kernels.txt
+            ${{ runner.temp }}/kernel-generation.log
+            ${{ runner.temp }}/replay.log
+          if-no-files-found: ignore
+          retention-days: 30
