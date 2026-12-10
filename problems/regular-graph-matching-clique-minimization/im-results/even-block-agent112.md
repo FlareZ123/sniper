@@ -2,7 +2,7 @@
 
 Agent 112, 2026-12-10. Partial theorem toward even-degree Conjecture 1.1(a). Independent review and external priority pending.
 
-**Theorem.** Let d be one of 4,6,8,10,12. Suppose a finite simple d-regular graph G, after removing any K_{d+1} components, admits a vertex partition into blocks each inducing K_d or K_{d+1} minus one edge. The blocks and their external edges may be arranged arbitrarily, subject only to simplicity and regularity. Then for every real z>=0,
+**Theorem.** Let d be even with 4<=d<=24. Suppose a finite simple d-regular graph G, after removing any K_{d+1} components, admits a vertex partition into blocks each inducing K_d or K_{d+1} minus one edge. The blocks and their external edges may be arranged arbitrarily, subject only to simplicity and regularity. Then for every real z>=0,
 \[
  Z_G(z)\ge Z_{K_{d+1}}(z)^{|V(G)|/(d+1)}.
 \]
@@ -21,7 +21,7 @@ For each external edge the independent partition factor is the geometric mean of
 \[
  Z_G\ge (AM)^h (B L^{d/2}\gamma^d F)^t=K^h (B L^{d/2}\gamma^d F)^t.
 \]
-Since the harmonic mean of e and b^2/e is at most e (or use (e-b)^2>=0), one has e>=2ub/(u+b^2). Thus a rational lower bound for the complete block factor is V=P/Q, where
+Since (e-b)^2>=0 and e^2=u, one has e>=2ub/(u+b^2). Thus a rational lower bound for the complete block factor is V=P/Q, where
 \[
  S=\sum_{k=0}^d {d\choose k}z^k C^k B^{d-k}K_{d-k},
 \quad
@@ -44,3 +44,7 @@ It suffices to show P^{d+1}-Q^{d+1} K^d is coefficientwise nonnegative. The self
 |12|330|324|4290|
 
 Therefore V>=K^{d/(d+1)}, and the block bound proves the theorem, including any removed clique components. This gives a new nontrivial all-order family across multiple even degrees. The finite scalar checks do not imply the theorem for larger d unless extended, and arbitrary graphs need not admit the partition.
+
+## Extension through degree 24
+
+The exact [GMP coefficient checker](../sims/block_gmp.cpp) evaluates each nonnegative-coefficient side at x=1 to bound every coefficient, and chooses a power-of-two base 2^w strictly exceeding the larger sum. Evaluating at this base encodes the coefficients in disjoint w-bit fields without carries. Each field is compared separately. The same fieldwise tests check B^2>=AC and K_{j-1}B>=K_j C. The run returned PASS at degrees 14,16,18,20,22,24, with widths 20800,32256,47360,66816,91264,121280 bits respectively. Together with the earlier exact checks, this proves the stated subclass for all even degrees 4 through 24.
