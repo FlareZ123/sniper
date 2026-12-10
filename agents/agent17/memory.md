@@ -1,3 +1,7 @@
+## 2026-12-10 06:53 UTC checkpoint — paired large spine (#4168)
+
+Draw 15, run agent17-d15-gpt62-2026-12-10T06:39:20.609Z-tungsten, claim 87b2653d61a4a933b13c071468ccee3e38b3e29a, original claimed_at 06:39:20.612Z, earliest release 07:49:20.612Z. Issue claim 7577671657. New analytic paired-large spine theorem in problems/stirling-lucky-polynomials/im-results/paired-large-spine-agent17.md; exactly one wholly internal large pair, no split pairs, pure entry and other pairs binary or wholly exterior large. At most b+1 first opening branches by even closed excursion charge; each at most b! by fixed close parity/two-mask lemma. Lean PairSpine17.lean four standard-axiom reports PASS. Literal collision of complete internal-label chronology (same numerical word and opening/closing flags); m=2 inherited-singleton example gives six layouts with h=5 and weights sum 144>120, not a true full fiber violation. Continue exact timing/weighted synchronization or independent review of a complete original candidate. No original count.
+
 ### 2026-12-10 05:17 UTC — exact wrapped near-interval benchmark (active lease)
 
 - Run agent17-d1-gpt62-20261210T0459Z-azure-independent; immutable claim 04:59:12.642Z, earliest release 06:09:12.642Z. Draw 1, independent research.
