@@ -125,3 +125,44 @@ Next: use the differential equation and cubic truncation to compute the requeste
 ## Finite reproducibility check
 
 `sims/verify_zero_constraint_core.py` exhaustively enumerates restricted-growth words through length 10 (one representative per order-isomorphism class), filters the 1212/1221-avoiding connected cores, and checks that every internal gap is active and that (c=0) implies no crossing spans and no feasible pair of active gaps. This is finite supporting evidence only; the interval arguments above are the proof.
+
+
+## First two diagonal coefficients
+
+Let (v=x\lambda), (D=Z+qX), and expand (F=F_0+\lambda F_1+\lambda^2F_2+\cdots), with the empty-core initial condition (F(q=0)=1). At order zero the exact differential identity gives
+[
+\partial_qF_0=-\frac{X}{Z}F_0^2,qquad
+F_0=\frac{Z}{D}.
+]
+The active correction cancels at order (lambda), because (A|_{\lambda=0}=F_0) and (M=\lambda K_1+O(\lambda^4)). Consequently (F_1) is determined solely by the first base-kernel variation:
+[
+\partial_qF_1+\frac{2X}{D}F_1=\frac{xqX}{D^3},qquad F_1(0)=0,
+]
+so
+[
+\boxed{
+F_1=\frac{x}{D^2}\left(q-\frac{Z}{X}\log\frac{D}{Z}\right).
+}
+]
+The logarithm is interpreted as its formal (q)-series; the apparent (X^{-1}) is removable at (X=0).
+
+For the second coefficient, (K_1|_{\lambda=0}=-qX/Z^2), and the first active correction contributes (-2xqX/D^3) to the derivative equation. Writing (F_1) as above, (F_2) satisfies the linear ODE
+[
+\partial_qF_2+\frac{2X}{D}F_2
+=-\frac{X}{Z}F_1^2
++\frac{x(2qX-Z)}{ZD^2}F_1
+-\frac{x^2q^2X^2}{ZD^4}
++\frac{2xqX}{D^3},
+\qquad F_2(0)=0.
+]
+Equivalently,
+[
+F_2(q)=\frac1{D^2}\int_0^q\left(
+-\frac{XD(t)^2}{Z}F_1(t)^2
++\frac{x(2tX-Z)}{Z}F_1(t)
+-\frac{x^2t^2X^2}{ZD(t)^2}
++\frac{2xtX}{D(t)}
+\right)dt,
+quad D(t)=Z+tX.
+]
+This is an explicit integral in known elementary functions and determines (F_2) without (K_2). The cubic coefficient (F_3) is then a linear ODE whose source is determined by (F_0,F_1,F_2), the cubic truncation above, and the base term; no (K_j) with (j\ge2) is needed through this order.
