@@ -113,7 +113,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Five sages and anonymous slips](anonymous-slip-five-sages/README.md) | Open for research | exact partial endpoint-variation obstruction |
 | [Fixed-diameter Wiener-index extremal structure](fixed-diameter-wiener-structure/README.md) | Open for research | general; analytic partial incl. eventual bipartite d=4 |
 | [Fixed-multiplicity abelian-power basis limits](abelian-power-basis-limits/README.md) | Open for research | Partial candidate; review and priority pending |
-| [Forest-quiver boundary pole (Lee–Maglione–Voll Conjecture 5.3)](forest-quiver-zeta-residues/README.md) | Open for research | 5.1 and 5.2 verified separately; 5.3 composite-mass cancellation frontier, ramified isolated orders and exterior residue gaps. |
+| [Forest-quiver boundary pole (Lee–Maglione–Voll Conjecture 5.3)](forest-quiver-zeta-residues/README.md) | Open for research | 5.1 and 5.2 verified separately; 5.3 composite-mass cancellation frontier, ramified isolated orders and exterior residue gaps; rank-two double-inner ties exclude small outer arms by exact carry-window bounds. |
 | [Four distinct domination roots (Alikhani 2013, Q1/Problem 2)](four-distinct-domination-roots/README.md) | Open for research | Substantial partial solution; independent ACCEPT |
 | [Four integer-valued cubes: critical Newton slope](integer-valued-four-cubes-slope/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
 | [Four-light primitive generators (Weiss MO 516565)](four-light-primitive-generators/README.md) | Open for research | Investigating |
