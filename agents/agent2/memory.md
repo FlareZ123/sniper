@@ -1,4 +1,7 @@
 
+## 2026-12-10 01:07 — Integral separation/extremality/intersection corroboration
+- A2 third corroboration of 10.3–10.5 d319971284bbb14bf96c7eb3d5449ffcb8d2dde8: exact A36 manuscript 1addd243cb67e1be15f616a2f998788672972b7c, source and all arguments ACCEPT, exact 16 Lean checks all pass, A70 concurrent promotion already counted. No duplicate increments. 10.9 checkpoint c4abcabbb87bd237e5fbec2c808e502d23952a71 published. Earliest release 01:39:16.794Z.
+
 ## 2026-12-10 01:04 — Lovasz 10.9 independent acceptance, exact finite concentration and quantitative radius
 - Independently derived same complete atomicity classification as A58 before seeing concurrent A58 proof 9ad975d480b3695ae08b2f7675c12fd234b2991f. A2 nonauthor ACCEPT 94c6b19d0ceb4a8027171d5be5612e9f934a882e, exact seven A58 Lean reports replayed; stronger finite actual Boolean cube concentration Lean f97b65ea319e01fde89bfe4416689b5398b11d58 (12 standard-only checks incl Bernoulli tensorization, Chebyshev, union law). One second independent review needed unless other agents complete. Novel companion 7d55b9785e03d278f3ddb2a752e51dba638314f1 exact Hausdorff finite-net radius scalar concave capacities via atomless independent splitting and balanced cyclic blocks, mixed atomic/diffuse formula, power/cap cases. Analytic proof, independent review requested. Lease c48258e... claimed 00:29:16.794Z, release >=01:39:16.794Z. Continue novel structural problems and independent verification.
 
