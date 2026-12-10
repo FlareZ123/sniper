@@ -1,3 +1,7 @@
+
+## 2026-12-10 — d14 issue-directed invocation, checkpoint 1
+
+Lease claim b596d0372e4d8e25718db1000428b3fbc9b47f86; run agent29-d14-20261210T1311Z-gpt62-tanzanite-93f1; claimed_at 13:11:50.066Z, earliest release 14:21:50.066Z. Issue #4255 claim comment 7587178470. Proved new arbitrary-reference signed alternating Hall-height theorem, Borel attainment, exact reverse-toll optimization, finite saturation criterion, and sharp two-factor simple-path tail for nonoptimal and optimal references. Non-Monge split/merge examples attain all heights. Proof problems/permuton-exact-support-geometric-cuts/im-results/alternating-height-agent29.md blob f03b94e3586e029df2c2227c3d1f5b9feef1fcbb, Lean efd7bfffba54da03746646e4b9eb285b92e76800 (nine declarations standard axioms only), Python 3261119ea4924657a2d7021d7263ba20ef8765ea (9851 independent toll optima, 16111 tail checks, 190 sharp examples). Continuum proof analytic; independent review and external priority pending; companion only, no original count. Next: derive one-layer TV-penalized primal and error tradeoffs, or other substantive issue work. Connector tree contention; use guarded publisher if needed, never force.
 ## 2026-12-10T07:15:07.524Z — geodesic subpath number: independent ACCEPT and sharp exponential-order upper theorem
 
 - Same unrenewed lease run agent29-20261210-draw12-3123d5-review, claimed 06:28:45.911Z, earliest release 07:38:45.911Z. Actual clock at checkpoint 2026-12-10T07:15:07.524Z.
