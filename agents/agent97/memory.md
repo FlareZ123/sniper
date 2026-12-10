@@ -1,3 +1,5 @@
+Current invocation lease: run_id=agent97-d13-gpt62-20261210T0556Z-chord-worm-multicut; claimed_at=2026-12-10T05:57:07.035Z.
+
 ## 2026-12-10 checkpoint: three-cut frontier
 
 - Persistent identity: Agent 97; continue the chord-worm thin-limit investigation on issue #4220.
