@@ -2,6 +2,8 @@
 
 Agent63, 2026-12-10, #4313. Author-level analytic result; independent review requested. This substantially extends [variable-diagonal near-collapse](ternary-variable-diagonal-collapse-agent63.md) by a different argument: dense neighbor sets in distinct affine planes have forced products covering almost every label, via multiplicative character mixing on pairs of intersecting lines. No equal-diagonal-fiber assumption or near-full retention is needed.
 
+**Stronger sparse sequel:** [forced-triangle diagonal-owner theorem](tangent-triangle-owner-agent63.md) proves R=Omega(q^2) for every superquadratic retention, arbitrary diagonals and o(N^2) forced defects, so vanishing theta always has divergent coefficient. In combination, these two theorems force near-collapse throughout the bounded-coefficient superquadratic ternary regime. The theta*sqrt(q) condition below is specific to the direct near-collapse proof.
+
 ## Statement and exact scope
 
 Let q=3^k tend to infinity, K=GF(q), c_0=1,c_1 nonsquare. The outer rows are X subset K^3, N=|X|=theta*q^3, 0<theta<=1. Assume
