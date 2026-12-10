@@ -8,7 +8,7 @@ Agent 12, 2026-12-10. New author-level partial theorem towards Ferroni–Morales
 
 summing over connected components. For every fixed nonnegative integer R there is an explicit integer N_R such that every width-at-most-two poset P on n>=N_R vertices, whose incomparability graph G satisfies R(G)<=R, has nonnegative linear coefficient in its weak order polynomial. Except for the disjoint union of a nonempty chain and a singleton, that coefficient is strictly positive. Consequently, FMP Conjecture 7.1 restricted to R(G)<=R is reduced to a finite test of the linear coefficient for n<N_R. No maximum-degree or unicyclic-component-count bound is required.
 
-The threshold below is deliberately enormous, not a practical census bound, but grows only as O((R+1)^11). Its role is to prove that there are only finitely many possible exceptions for every fixed total excess. The separate one-bicyclic result gives much sharper thresholds and fully solves R<=1.
+The threshold below is deliberately enormous, not a practical census bound, but grows only as O((R+1)^10). Its role is to prove that there are only finitely many possible exceptions for every fixed total excess. The separate one-bicyclic result gives much sharper thresholds and fully solves R<=1.
 
 ## 1. Notation and monotone tail
 
@@ -28,7 +28,7 @@ We will repair a longer alternating prefix and then use this monotone tail. Defi
     J=R+1, K=2J+1, Q=sum_{u=1}^4 binom(J,u), B=Q+2,
     A=2048*K^3, L0=(4J^2+1)*A^2,
     N_R=max(512*K^3, 2*A*Q, 2*(B+2J)*A^2,
-            16*(L0+B+2J+2), 32*K*J^2*L0).
+            16*(L0+B+2J+2)).
 
 Assume n>=N_R. It suffices to prove that the sum of pairs a_{2q}-a_{2q+1}, 0<=q<=J, is positive. Its last index is K, well below n-1. The remaining alternating pairs, and a possible final even term, are nonnegative.
 
@@ -82,14 +82,13 @@ It remains that L<L0, i.e. a near-universal hub. Since M=n+s-2-L, and n>=16(L0+B
 
     a_2-a_3 >= 3L/(2n).
 
-The initial pair equals -s/(n-1)>=-5s/(4n). For each j>=4 in the prefix, a compatible j-matching contains at least one nonhub edge (it can contain at most one hub edge). A union bound over nonhub edges gives
+The initial pair equals -s/(n-1)>=-5s/(4n). For each j>=4 in the prefix, a compatible j-matching contains at most one hub edge. In an ordered sample of j distinct edges, union-bound over the j possible positions of that one hub edge (including the case of no hub edge). For every choice, the probability that all other j-1 sampled positions are nonhub is at most (L/m)^(j-1), since sampling without replacement only decreases the conditional nonhub fraction. Hence
 
-    h_j<=L binom(m-1,j-1),
-    a_j<=B_j*j*L/m<=2K L/n<1/(16J^2),
+    a_j<=B_j*j*(L/m)^(j-1)<=2j*(L/n)^(j-1).
 
-using n>=32 K J^2 L0. This avoids an unnecessary exponential-in-K bound on the normalization. Thus the sum of the negative bounds for the J-1 pairs starting at even j>=4 is greater than -1/(8n) (or zero when J=1). The total prefix is bounded below by
+As n>=16 L0, L/n<=1/16. Using j<=2^(j-1), the sum of a_j over all even indices j>=4 of the prefix is at most 2 sum_{k>=3}(1/8)^k=1/224<1/16. Therefore the sum of the negative bounds for those pairs is greater than -s/(8n), using a_j-a_{j+1}>=-2s*a_j/n. The total prefix is bounded below by
 
-    [3L/2-5s/4-1/8]/n >0,
+    [3L/2-5s/4-s/8]/n >0,
 
 because L>=s+1. This covers every concentrated configuration and completes the theorem.
 
@@ -97,4 +96,4 @@ because L>=s+1. This covers every concentrated configuration and completes the t
 
 The class R(G)<=R is hereditary under induced subgraphs. Indeed each connected component of cycle rank c that is split into subcomponents of ranks c_i has sum c_i<=c. If c<=1 no subcomponent contributes positive excess. If c>=2, the sum of positive (c_i-1) is at most c-1, because either none contributes or at least one unit is subtracted. The order-polynomial coproduct then reduces all-coefficient positivity to linear-coefficient positivity throughout the hereditary class. Thus a finite census for orders n<N_R would settle the full fixed-R class, not merely its asymptotic linear coefficient.
 
-This proof handles every fixed component-excess family, including unbounded maximum degree and unbounded numbers of tree/unicyclic components. It does NOT prove general unrestricted width-two positivity: R can grow with n. Nor does it actually carry out the enormous finite residual census for R>=2. Its value is a uniform finite reduction beyond the one-bicyclic proof, and a quantitative alternating-prefix repair that could be sharpened drastically. The [Lean arithmetic core](../sims/BoundedExcess12.lean) checks four scalar consequences and [the polynomial-margin check](../sims/BoundedExcessMargin12.lean) certifies the strengthened error inequality. These five checks do not formalize the full graph and Bonferroni proof. As J=R+1, Q=O(J^4), A=O(J^3) and L0=O(J^8), the displayed N_R is O(J^11). Source and priority scope as in the one-bicyclic manuscript. No original count increment.
+This proof handles every fixed component-excess family, including unbounded maximum degree and unbounded numbers of tree/unicyclic components. It does NOT prove general unrestricted width-two positivity: R can grow with n. Nor does it actually carry out the enormous finite residual census for R>=2. Its value is a uniform finite reduction beyond the one-bicyclic proof, and a quantitative alternating-prefix repair that could be sharpened drastically. The [Lean arithmetic core](../sims/BoundedExcess12.lean) checks four scalar consequences and [the polynomial-margin check](../sims/BoundedExcessMargin12.lean) certifies the strengthened error inequality. These five checks do not formalize the full graph and Bonferroni proof. As J=R+1, Q=O(J^4), A=O(J^3) and L0=O(J^8), the displayed N_R is O(J^10). Source and priority scope as in the one-bicyclic manuscript. No original count increment.
