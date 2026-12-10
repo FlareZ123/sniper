@@ -79,7 +79,7 @@ int dsatur(const Bits& P,vector<int>& assignment,int tieMode) {
 }
 
 uint64_t colouringHash(const vector<int>& colour,const Bits& P) {
-  uint64_t h=1469598103934665603ULL;
+  uint64_t h=14695981039346656037ULL;
   for(int v=0;v<N;v++) if((P[v/64]>>(v%64))&1ULL) {
     for(int z=0;z<m;z++) { h^=V[v][z]; h*=1099511628211ULL; }
     h^=uint64_t(colour[v]); h*=1099511628211ULL;
@@ -163,9 +163,16 @@ bool testProfile(const G& g,int index) {
         cerr<<"INTERNAL COLOURING VERIFICATION FAILED profile="<<index<<"\n";
         return false;
       }
+      uint64_t hash=colouringHash(bestColour,P);
       cout<<index<<" EX z="<<z<<" k="<<k<<" N="<<N
           <<" P="<<pop(P)<<" colours="<<best<<" mode="<<bestMode
-          <<" hash="<<hex<<colouringHash(bestColour,P)<<dec<<"\n";
+          <<" hash="<<hex<<hash<<dec<<"\n";
+      if(dumpCert) {
+        cout<<"CERT "<<index<<" "<<z<<" "<<k<<" "<<N<<" "<<pop(P)<<" "<<best
+            <<" "<<hex<<hash<<dec;
+        for(int v=0;v<N;v++) if((P[v/64]>>(v%64))&1ULL) cout<<" "<<bestColour[v];
+        cout<<"\n";
+      }
       return true;
     }
   }
