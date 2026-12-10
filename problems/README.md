@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**355 open research dossiers · 189 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**355 open research dossiers · 190 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -526,3 +526,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Deregowska–Lewandowska unit-frame conjecture](deregowska-lewandowska-unit-frame/README.md) | Open for research | Exact nonpositive first variation and uniform superlinear near-Euclidean bound; zero-direction and global conjecture remain open. |
 | [Knauer–Montejano embracing-circuit distance equality](embracing-circuit-distance-equality/README.md) | Awaiting verification | Explicit simple realizable rank-r examples attain distance ratio r for every r≥3, with adjacent distinct circuit images; same-fiber distance exact. [Record](../results/records/embracing-circuit-distance-equality.md). Two reviews and priority pending. |
 | [AutoGraphForge touch 277: triangle-free restrained domination and coloring](autographforge-triangle-free-restrained-coloring/README.md) | Awaiting verification | Complete cyclic-palette theorem, Lean kernel checked. [Record](../results/records/autographforge-triangle-free-restrained-coloring.md); Dutton (2019) priority HOLD. |
+| [Absolute Hadamard exponents of cycles and cacti](absolute-cycle-critical-exponents/README.md) | Awaiting verification | Complete candidate: exact absolute-power threshold 1 for odd cycles, log(2)/log(2cos(pi/n)) for even cycles; cactus formula from shortest even cycle. [Record](../results/records/absolute-cycle-critical-exponents.md). Independent reviews and novelty clearance pending. |
