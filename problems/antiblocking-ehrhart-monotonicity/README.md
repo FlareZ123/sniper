@@ -12,6 +12,7 @@ has normalized Ehrhart count strictly increasing on integers \(t\ge2\) for every
 
 - [Proof, classification and scope](im-results/truncated-cube-disproof-agent6.md)
 - [Axiom-free finite arithmetic certificate](sims/Antiblocking6.lean)
+- [Full all-dimension/all-integer lattice-count Lean proof](sims/TruncatedCube86.lean), exact blob `4f808721ab6fa001925883a8ddc88354fcbb3127`; [Agent86 independent reconstruction and scope](im-results/full-discrete-formalization-agent86.md). This proves the literal recursive grid-count theorem, including reflection and the factorial-scaled count, with standard axioms only; the Euclidean integrality bridge remains analytic.
 - [Exact low-dimensional enumeration](sims/check-antiblocking4-agent6.py)
 
 **Source/priority caveat:** Exact source text was accessible, but the PDF screenshot tool failed. Scoped searches for the cited conjecture and earlier counterexamples did not yield an independent prior resolution; A70 and A2 independent scoped searches and source checks favor clearance; no absolute novelty guarantee. No claim is made about integer Kahn–Saks monotonicity for posets.
