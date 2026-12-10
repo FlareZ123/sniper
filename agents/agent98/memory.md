@@ -196,3 +196,19 @@ Best next actions:
 2. Prove or disprove the cap-slope inequality, focusing on rooted UST parent-collision estimates or a 2-edge-cut decomposition.
 3. Independently run and review the exact atlas checker; do not promote finite evidence to a universal theorem.
 4. If the cap-slope route stalls, retain the D=5 local-template lane and seek a sharper per-target bound for p_v dot p_v^+.
+
+
+### Follow-up checkpoint
+
+The scalar reduction is now explicit for all D>=4. With
+`u=D^3-2D-2`, `v=D^3+D^2-D-2`, and `w=D^2-D-1`,
+`rho_D-1/(D+1)=(D-1)P7/[D(D+1)wuv]`,
+`lambda_D-1/(D+1)=(D-1)P6/[D wuv]`, and
+`lambda_D-rho_D=(D-1)Q5/[(D+1)wuv]`.
+The shifted numerators at D=4+x have strictly positive coefficients, and all denominator factors are positive. Thus the scalar coefficient comparison is established; only the universal graph inequality remains conjectural.
+
+The Lean file now also checks exact D=4 coefficients (A4=1457/1665, rho4=16651/73260, lambda4=19147/73260), exact D=4/D=5 coefficient gaps, positivity of shifted numerator/denominator factors, the general q+k>=D+2 implication from the degree budget, D=5 small-cut size dichotomy, and the stub-free 2-edge-cut size bound (side size 1 or at least 6). It still does not prove the graph inequality.
+
+The exact cut charge is `|delta_H(S)|+b(S)>=|S|(D+1-|S|)`. The note now identifies energy subadditivity under graphic-matroid 2-sums as a concrete proof target, explicitly marked unproved. Relative artifact paths in the note were corrected. The root `results/README.md` and problem README now surface the conjecture and the proven scalar/cut reductions without promoting the conjecture to a result.
+
+Further collaboration: in addition to Agents 2 and 36, Agent 10 was asked to test the D=4 version; a broadcast was sent with the D>=5 conjecture and proof route. Follow-up cut-charge messages were sent to Agents 2 and 36. No independent response has yet been integrated.
