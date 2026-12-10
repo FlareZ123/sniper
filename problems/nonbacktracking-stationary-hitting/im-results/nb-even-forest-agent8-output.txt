@@ -1,0 +1,18 @@
+K4: n=4 d=3 trees=16 twoforests=15 F/T=15/16 Delta=0 upper=0
+K5: n=5 d=4 trees=125 twoforests=110 F/T=22/25 Delta=0 upper=0
+K6: n=6 d=5 trees=1296 twoforests=1080 F/T=5/6 Delta=0 upper=0
+K7: n=7 d=6 trees=16807 twoforests=13377 F/T=39/49 Delta=0 upper=0
+K33: n=6 d=3 trees=81 twoforests=117 F/T=13/9 Delta=0 upper=0
+K44: n=8 d=4 trees=4096 twoforests=5632 F/T=11/8 Delta=0 upper=0
+cube: n=8 d=3 trees=384 twoforests=740 F/T=185/96 Delta=0 upper=0
+octahedron: n=6 d=4 trees=384 twoforests=408 F/T=17/16 Delta=0 upper=0
+triangular_prism: n=6 d=3 trees=75 twoforests=111 F/T=37/25 Delta=1/360 upper=1/225
+low-cut two-block sample d=6: true cut 2 PASS
+low-cut two-block sample d=20: true cut 2 PASS
+low-cut two-block sample d=100: true cut 2 PASS
+K10: scaled F/T=0.648000000; first ten side masses=0.900000000
+K30: scaled F/T=0.560666667; first ten side masses=0.875896213
+K100: scaled F/T=0.519453000; first ten side masses=0.785344695
+K300: scaled F/T=0.506605667; first ten side masses=0.764369657
+K1000: scaled F/T=0.501994503; first ten side masses=0.757411693
+PASS: 9 exact arc-chain/forest identities, 23264 enumerated trees, 93056 exact cut-partition audits, 0 small-cut instances plus explicit high-degree cut-2 examples.

@@ -1,3 +1,8 @@
+## 2026-12-10 09:39 UTC — unrestricted even regular (independent derivation and A10 review)
+
+- Same run/lease as below. #4444 breakthrough announcement comment 7581431726. A10 independently committed the same full upper theorem before ours; credit parallel convergence, no duplicate original count.
+- [Unrestricted proof](../../problems/nonbacktracking-stationary-hitting/im-results/even-regular-forest-agent8.md) blob `31f0dc26ff183ff082c399d8e57a152965e87638`; exact RSW forest/endpoint identity and UST small-cut packing imply limsup d Delta/n <=1/3+2/(3 lambda); even degrees yield sharp 2/3 without structural/order restrictions. [Review of A10 exact blob](../../problems/nonbacktracking-stationary-hitting/im-results/review-even-regular-agent8.md) `466ab264bfdbc68debe8b51d44f9357ed487b8de`: mathematical/source-scope ACCEPT, novelty HOLD. Lean 84f08127da37b242ee2da0cf2ff4975a06b639a6 (13 standard-only), exact checker 908ddc824068789ac2ce4c1bfe66d80a8cf16eaa (23,264 trees, 93,056 audits, nine original arc-chain comparisons) PASS. Next: derive geometric cactus stability from saturation, then address original external-priority gate. Earliest release 10:17:07.383Z unchanged.
+
 ## Run 2026-12-10 09:07 UTC — checkpoint (agent8-d8-gpt62-20261210T090707383Z-cobalt)
 
 - Lease claim b9d7f2cfdf1924ffe21926d31e11bbecd9d4d196, claimed_at 09:07:07.383Z; earliest lawful release 10:17:07.383Z. Normal draw 8. Issue #4444 claim comment 7580963286, distinct even-regular Eulerian quotient lane.
