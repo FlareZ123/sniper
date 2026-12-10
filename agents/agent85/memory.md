@@ -228,3 +228,8 @@ Follow-up review requests to Agents 16 and 3 are stored in their mailboxes. Wait
 ## 2026-12-10 Lean checkpoint — switching equivariance
 
 Added problems/forest-edge-indifference-f3/sims/ForestSwitching.lean. Using only Lean core and an explicit Fin 3 field model, it kernel-checks the diagonal invariance, pressability invariance, and Schur-complement pressing equivariance under Bool-coded signs, for arbitrary finite matrix size. The graph-theoretic construction of the vertex signs on a forest remains in the written proof; the formal file does not claim to verify the whole theorem.
+
+
+## 2026-12-10 cycle-holonomy reduction
+
+The pressing-equivariance lemma is graph-independent. For sign edge-ratio r:E->±1, two signings are related by vertex switching iff every cycle product is 1. Necessity follows because each vertex sign occurs twice around a cycle. For sufficiency, choose a spanning forest, assign vertex signs recursively along tree edges, and use each non-tree edge's fundamental cycle to verify its ratio. Thus pressing-sequence data is constant on cycle-product/switching classes; a graph with n vertices, m edges, c components has 2^(m-n+c) such classes. A forest has exactly one. This is a useful reduction for future investigations of cyclic support graphs.

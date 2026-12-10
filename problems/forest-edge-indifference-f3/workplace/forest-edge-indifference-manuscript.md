@@ -100,7 +100,21 @@ Cooper, Liming, and Whitlatch prove that every finite simple graph containing a 
 
 **Corollary 3.** A finite simple graph is edge-indifferent over \(\mathbb F_3\) if and only if it is a forest.
 
-## 6. Independent determinant identity
+## Switching classes on graphs with cycles
+
+The pressing-equivariance lemma applies to every support graph, not only forests. For a finite graph \(G\), two signings are related by vertex switching if their edge-ratio signing \(r:E(G)\to\{\pm1\}\) has the form \(r_{uv}=s_us_v\) for vertex signs \(s_v\in\{\pm1\}\).
+
+**Lemma 4 (cycle-product criterion).** Such vertex signs exist if and only if
+\[
+\prod_{e\in C}r_e=1
+\]
+for every cycle \(C\) of \(G\).
+
+If \(r_{uv}=s_us_v\), the cycle product is \(1\) because each vertex sign occurs twice. Conversely, choose a spanning forest and construct the signs recursively along its edges from one root in each component. For a non-tree edge \(uv\), its fundamental cycle consists of that edge and the unique tree path from \(u\) to \(v\). The cycle-product condition forces \(r_{uv}\) to equal the product along that tree path, which by the recursive construction is \(s_us_v\). Thus every edge ratio is realized by vertex switching.
+
+It follows that, for arbitrary support graphs, the pressing-sequence set is constant on each cycle-product (switching) class. If \(G\) has \(n\) vertices, \(m\) edges, and \(c\) components, there are \(2^{m-n+c}\) such classes. A forest has \(m-n+c=0\), hence exactly one class; this is the structural reason all its F3 edge colorings are equivalent.
+
+## 7. Independent determinant identity
 
 The switching proof is sufficient for Theorem 1. There is also a useful independent certificate. For \(S\subseteq V\), let \(A[S]\) be the principal submatrix and let \(\mathcal M(T[S])\) denote the matchings of its induced forest. The Leibniz expansion gives
 \[

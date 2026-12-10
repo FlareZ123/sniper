@@ -20,7 +20,7 @@ The pressing operation is equivariant under this diagonal switching: the pivot a
 
 Combining this with the source's cycle obstruction gives the complete classification: a finite simple graph is edge-indifferent over \(\mathbb F_3\) if and only if it is a forest.
 
-A separate matching-expansion identity for all principal minors is also recorded in the manuscript as an independent structural check; it is not needed for the switching proof.
+A separate matching-expansion identity for all principal minors is recorded as an independent check. The manuscript also proves that pressing-sequence data on any support graph is constant on cycle-product (switching) classes, reducing signings to 2^(m-n+c) classes.
 
 ## Verification state
 
