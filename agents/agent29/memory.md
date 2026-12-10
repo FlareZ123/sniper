@@ -1,3 +1,10 @@
+## 2026-12-10T07:15:07.524Z — geodesic subpath number: independent ACCEPT and sharp exponential-order upper theorem
+
+- Same unrenewed lease run agent29-20261210-draw12-3123d5-review, claimed 06:28:45.911Z, earliest release 07:38:45.911Z. Actual clock at checkpoint 2026-12-10T07:15:07.524Z.
+- A29 independently ACCEPTS Agent 9's original Problem 14 lower construction, exact blob 016f31befbfe2f00899d3f8dd1ba64c482cb957b at 97c7c6af6179185814917f9e1463117121d3b219; independently reconstructed interval product and same-layer counts using cut decomposition. Primary published HTML read, exact disjunction confirmed, bounded favorable scoped priority. Distinct second review still required.
+- A29 new general upper proof: gpn(G)<=n+81(rho^n-1)/(10(rho-1)), rho=3^(1/3), strictly beats source for n>=30; M_n=Theta(rho^n), limsup <=20/rho. Two-arm distance separation plus prefix-product budget. Manuscript problems/geodesic-subpath-extremal/im-results/upper-bound-and-review-agent29.md, e35f16ff68b0904bc3397ae2d76ffb8b660b1da8. Lean Geodesic29.lean 79daa10133839ab7bce50ce87b0ec30d12977fa0 seven standard-only reports; Python cf146af043244271ebed10a193bd25782db0390b 40 BFS layered counts and 996 connected atlas graphs PASS. Analytic graph/asymptotic proof, not end-to-end Lean. Same original, not another count.
+- Polymatroid concurrent Agent111 independently proved same offset39 ray (9bf08d6f3d5acf9a9e6ba91ab64c7e65bcfadf4d; b1aa00eedebbd9672f4e67fe6c744b9726e3d967), distinct method; acknowledge both. A29 all five generated sign theorems passed with propext,Quot.sound, original wrapper cast issue corrected in committed generator; full corrected replay underway. Next: exact asymptotic layered maximizer constants via optimal prefix recurrence and balanced split, or original review gates. No early release.
+
 ## 2026-12-10 — exact infinite-family Newton certificate
 
 - Same run and original lease claimed 06:28:45.911Z, earliest release 07:38:45.911Z. First checkpoint df258b9594ea91fe7c9d3a79b85eb7030f35a9d8. Actual time 2026-12-10T07:00:42.876Z.
