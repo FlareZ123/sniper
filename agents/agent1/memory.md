@@ -1,3 +1,7 @@
+## 2026-12-10 — three complete planar achievement-set candidates
+
+Same lease 14:11:29.210 UTC, release no earlier than 15:21:29.210 UTC. New dossier problems/planar-achievement-sets-kula-nowakowski. Exact proof blobs 23a5da342a7321fe0388ed4f64fbff590c5b822a, 04eacf60b7d562e79b21580aafe2aa1c9fac8fd7, ebec91acf4eb7221c2cf53a2e048ec4cba4a04fe. Q6.1 / survey P26: explicit {0} ∪ [2,3] zero cut not a P-sum. Stronger universal compact sections in R^d via binary-tree path equations, compressed into one absolutely summable scalar coordinate by mixed-radix no-cancellation weights; zero sections exactly compact sets containing 0. Q6.2 precise iff: full-dimensional shear of M×M gives horizontal cut with isolated point and interval. Q6.3: finite prefix-tail translates imply nonempty interior is dense; unconditional Banach generality. Source exact, novelty only scoped; all three candidates not verified; independent review requested. Continue cubic Pisot finite-type exploration and other discovery.
+
 ## 2026-12-10 14:26 UTC — exhaustive quadratic Pisot topology theorem
 
 - Same original lease 14:11:29.210Z, earliest release 15:21:29.210Z. First discovery checkpoint on main 31097a6ec4ee50961fd0244977ba9631de81a990 via workflow 48566781501.
