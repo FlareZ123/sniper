@@ -1,0 +1,82 @@
+name: Five-sage size-two residual LRAT batch (Agent 37)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable source revision with exact CNF and Lean checker
+        required: true
+        default: "5312483f8015fa9e8fc9be2cbac6fe54a7d83479"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: sages37-k2-lrat
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        rep: [4, 5, 6, 7, 8, 9, 12]
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      REP: ${{ matrix.rep }}
+      REV: ${{ inputs.revision }}
+    steps:
+      - name: Validate source revision
+        run: '[[ "$REV" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/anonymous-slip-five-sages/sims
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact formula and bounded solver
+        working-directory: problems/anonymous-slip-five-sages/sims
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sages-result"
+          D="$RUNNER_TEMP/sages-result"
+          git rev-parse HEAD | tee "$D/revision.txt"
+          lean --version | tee "$D/lean-version.txt"
+          cadical --version | tee "$D/cadical-version.txt"
+          python3 table_sat37.py 2 "$REP" "$((REP+1))" "$D" | tee "$D/manifest.txt"
+          sha256sum "$D/2-$REP.cnf" | tee "$D/cnf.sha256"
+          lean -c "$RUNNER_TEMP/StreamCore37.c" StreamCore37.lean | tee "$D/kernel.txt"
+          leanc -O3 -o "$RUNNER_TEMP/stream37" "$RUNNER_TEMP/StreamCore37.c"
+          set +e
+          cadical -t 1200 --lrat --binary "$D/2-$REP.cnf" "$D/2-$REP.lrat" > "$D/solver.log" 2>&1
+          rc=$?
+          set -e
+          echo "SOLVER_EXIT=$rc" | tee "$D/status.txt"
+          if [[ "$rc" == 20 ]]; then
+            sha256sum "$D/2-$REP.lrat" | tee "$D/lrat.sha256"
+            "$RUNNER_TEMP/stream37" "$D/2-$REP.cnf" "$D/2-$REP.lrat" | tee "$D/checker.log"
+            echo "CHECKED_UNSAT rep=$REP" | tee -a "$D/status.txt"
+            zstd -1 --rm "$D/2-$REP.lrat"
+          elif [[ "$rc" == 10 ]]; then
+            grep '^v ' "$D/solver.log" > "$D/model.txt"
+            echo "SAT requires independent literal rule check" | tee -a "$D/status.txt"
+            rm -f "$D/2-$REP.lrat"
+          else
+            echo "UNKNOWN_OR_ERROR; no exclusion" | tee -a "$D/status.txt"
+            rm -f "$D/2-$REP.lrat"
+          fi
+          tail -30 "$D/solver.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sages37-k2-rep-${{ matrix.rep }}
+          path: ${{ runner.temp }}/sages-result/
+          retention-days: 7
+          if-no-files-found: warn
