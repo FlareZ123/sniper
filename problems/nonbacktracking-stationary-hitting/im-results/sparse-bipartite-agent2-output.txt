@@ -1,0 +1,14 @@
+moments 2 2 p 1/2 low terms 3/32 Q 1/64 U 1/128 PASS
+moments 2 2 p 1/3 low terms 2/81 Q 8/729 U 64/6561 PASS
+moments 2 2 p 2/3 low terms 16/81 Q 8/729 U 64/6561 PASS
+moments 2 3 p 1/2 low terms 7/32 Q 1/32 U 1/64 PASS
+moments 2 3 p 1/3 low terms 40/729 Q 16/729 U 128/6561 PASS
+moments 2 3 p 2/3 low terms 352/729 Q 16/729 U 128/6561 PASS
+moments 3 3 p 1/2 low terms 1/2 Q 1/16 U 3/64 PASS
+moments 3 3 p 1/3 low terms 88/729 Q 32/729 U 320/6561 PASS
+moments 3 3 p 2/3 low terms 832/729 Q 32/729 U 320/6561 PASS
+moments 3 4 p 1/2 low terms 27/32 Q 3/32 U 9/128 PASS
+moments 3 4 p 1/3 low terms 16/81 Q 16/243 U 160/2187 PASS
+moments 3 4 p 2/3 low terms 160/81 Q 16/243 U 160/2187 PASS
+cubic covariance patterns 6+6, 6+7, 7+7: 57 48 35 PASS
+arbitrary weighted occupied-edge cancellation 2304 PASS
