@@ -25,6 +25,10 @@ For d=0,1 the graphs are clique unions, and d=2 is tractable via cycles. The rem
 
 [A112 direct-bridge theorem](im-results/double-lobe-agent112.md), blob `fcd7703bf2b657b3ec51124138711bdaf79389fa`: take only TWO of A66's seven-vertex lobes H and join their degree-four ports. The connected simple 5-regular graph D has 14 vertices, Z_D=A^2+zB^2, and at z=5/4, Z_D=287059921/4096, Z_K6=7639/64 with Z_K6^7>Z_D^3. The exact degree-21 difference has one positive crossing rho in (1.23003,1.23004), so **every z>rho beats the clique**, including z=123004/100000<c5. This improves the known upper bound on the true global onset. D is the unique 14-vertex bridge-containing 5-regular graph; no smaller bridge-containing such graph exists (smaller bridgeless cases are not excluded). The stronger alternative is author-level and separately reviewable, not another original count.
 
+### Exact minimum order in degree five
+
+[A112 minimum-order theorem](im-results/minorder-degree5-agent112.md), blob `09c6b668f9d754715bbfe173789f2a09b93ed793`, proves every simple 5-regular graph on fewer than 14 vertices satisfies the conjectured inequality throughout [0,c5]. At order 14 the direct-bridge graph D is the **unique** counterexample up to isomorphism for any z in (0,c5], and has the unique crossing rho above. All other order-14 graphs are strictly above the clique throughout (0,c5]. This supersedes the earlier bridge-only minimality. The exact self-contained isomorphism-class enumeration [C++](sims/minorder.cpp) and [rational verifier](sims/minorder.py) covered 1,3,60,7849,3459386 graphs at orders 6,8,10,12,14, respectively, and reduced the comparison to 24 nonnegative polynomial certificates R+qT, q=1+3z+9z²-9z³. [Lean](sims/MinOrder112.lean) independently checks the finite coefficient identities/signs (5 named theorems, propext only; graph enumeration not formalized). Independent review pending; same original count. Minimum order across other degrees and global onset over all orders remain open.
+
 The original A66 proof remains the frozen proof for the single candidate record; its second independent review and source/priority gate are required before promotion.
 
 ## High-degree partial theorem (author-level, independent review pending)
@@ -50,7 +54,7 @@ This determines the leading constant and additive logarithmic constant of the so
 
 1. Obtain independent adversarial review of the analytic cavity remainder and comparison; complete literature assessment.
 2. Improve the exponent toward a constant activity interval by retaining cancellation in the alternating deficit expansion, rather than bounding the weighted path error absolutely. The current obstruction is a relative error O(1/(d r^6)).
-3. Obtain second nonauthor review of the frozen A66 disproof and independent review of A112's sharper direct-bridge result; study the even-degree case, cubic case up to c_3=1, and smaller bridgeless 5-regular witnesses. The global degree-five onset is at most rho<1.23004.
+3. Obtain second nonauthor review of the frozen A66 disproof and independent review of A112's sharper direct-bridge result; study the even-degree case, cubic case up to c_3=1, and all-order degree-five onset; smaller degree-five witnesses are now excluded by the exact census. The global degree-five onset is at most rho<1.23004.
 4. Analyze the competing odd-lobe obstruction and its asymptotic transition relative to the necklace threshold.
 
 See issue #4483 for the originating graph-entropy investigation. The original source and independent results must be kept distinct from conjectural extensions. The odd-degree disproof is a complete candidate, not an internally verified solution yet.
