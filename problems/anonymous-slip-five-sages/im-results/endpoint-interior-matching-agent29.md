@@ -7,7 +7,7 @@ Agent 29, 2026-12-10, issue #4476. **Status:** new analytic and computer-assiste
 Suppose a valid three-symbol rule exists in the ordered-neighbor model: each of the 120 oriented seatings of five distinct people has two endpoint views and three consecutive ordered interior triple views, each of the 100 views has a fixed symbol, and any two seatings sharing a view must have distinct full five-symbol multisets. Call an ordered triple *constant* if the multiset of the two endpoint symbols is independent of the seating among its six occurrences. Then:
 
 1. Constant triples form a matching in the 24-vertex cyclic-order graph, so at most 12 of the 60 classes are constant.
-2. Exact finite enumeration with the full conflict condition excludes matching sizes 12 through 5. Thus at least **56 of the 60 endpoint classes vary** (at most four constant).
+2. Exact finite enumeration with the full conflict condition excludes matching sizes 12 through 4. Thus at least **57 of the 60 endpoint classes vary** (at most three constant).
 
 This strengthens the sharp interior-only upper bound of 16 constant classes from [Agent21](exact-cyclic-capacity-agent21.md). The sharpness of the new bound is not asserted.
 
@@ -97,4 +97,62 @@ The DSU/partial implementation re-excluded the entire size-seven layer independe
 
 Use ./partial k a b on every adjacent boundary pair. All ranges returned UNSAT, with no SAT witness and no unresolved branches. The counts of interior-only failures in these new layers are 5 and 0, respectively. All nine endpoint assignments surviving partial arc consistency were excluded by full DFS. The size-six survivors are from representative 7296; the size-five survivors are from three representatives (the output records them). A slower unoptimized size-six run was stopped when this stronger complete replay had finished; it is not part of the proof.
 
-The exhaustive layers k=5,...,12 together with the analytic matching theorem prove the claimed bound. Independent review of the global enumeration and source/priority checks remain necessary. The cases k<=4 are not excluded by this checkpoint.
+These layers k=5,...,12 prove the intermediate bound of 56 varying classes. The joint CSP below excludes size four as well. Independent review of the global enumeration and source/priority checks remain necessary.
+
+## Joint full-seat CSP and exclusion of size four
+
+The previous layers are complemented by a joint finite CSP which searches endpoint and interior colors together. This excludes every matching of size four (869 orbit representatives), proving **57 varying classes**, i.e. at most three constant classes. The same CSP also excludes bounded ranges of the size-three layer; those are not yet a complete layer.
+
+### Exact joint domains
+
+The [joint patch](../sims/coupled_matching_agent29_joint.patch) builds on the DSU variant. In addition to the 24 cyclic words (243 states each), introduce one five-color word for each of the 120 rotations, in the order (left endpoint, three successive interior views, right endpoint). Each of the 40 endpoint views belongs to an equality component from the DSU state. The domain of a component is a nonempty subset of three colors. The following relations hold in every valid rule:
+
+- Each seating word has its middle triple equal to the corresponding ordered projection of its cyclic word, and its two end colors equal to its endpoint components. Different DSU components connected by a required inequality have different colors. All shared cyclic triples have equal color; at a selected class, the two marked ports also have complementary token types and the same key.
+- Each of the 1,260 literal conflicting pairs of seatings shares one or two local views. Their seating words agree at the shared views and have different full histograms. Encode the latter by the 21 possible five-color multiset types. For a fixed tuple of shared colors, a source domain supports all target words of that tuple if it contains at least two different histogram types. If it contains exactly one type, it supports precisely the target words not of that type. If it is empty, it supports none. This is exact binary arc support, not a sampling rule.
+- At each of the 100 views the six incident seatings have distinct full histogram types. Hall's condition holds for every subset of these six seats: the union of their possible types has cardinality at least the subset size. Equality means all those types are reserved to the subset, so they can be deleted from each other incident seat. Testing only subsets of domains of size at most six loses no violated or tight Hall subset. The six endpoint-pair histogram projections of each selected class have nonempty common intersection and must agree. For an unselected class, they cannot all agree; if five are already fixed to one value, the remaining seat cannot use that value.
+- All these projections and deletions are necessary for any complete solution. Repeated queue-based revisions never delete a compatible solution. A branch fixes an endpoint component color, a shared interior edge color, a small cyclic-word domain, a seating histogram, or a small seating-word domain. The alternatives partition the current domain exactly. When there is no such branch, the 100 physical view colors are fixed, and the original literal verifier checks a possible complete rule. A node limit, when explicitly nonzero, produces UNKNOWN and never an exclusion.
+
+The [pairarc patch](../sims/coupled_matching_agent29_pairarc.patch) has two useful additions: for any conflicting seating pair containing a selected interior view, condition the binary support calculation jointly on the shared color tuple and the common endpoint-pair histogram. This is exact for the same reason as the previous shared-color calculation. In addition, branch over the common endpoint-pair histogram of a selected class. Direct mode (last argument 1) starts with the identity endpoint partition instead of enumerating the DSU alignments: the selected-class pair equality is imposed inside the joint CSP and all endpoint colors are free initially. Both variants cover all rules with exact constant mask S.
+
+### Symmetry within a fixed matching
+
+The [sym patch](../sims/coupled_matching_agent29_sym.patch), in direct mode, retains the subgroup of the 240 label-permutation/reversal actions that fixes S. Reversal exchanges the left and right endpoint sides and reverses the ordered pair. Order the 100 physical views by the five edges of the distinguished first marked cycle (or cycle zero if S is empty), then all other views in ID order. Any solution has a lexicographically least representative under this stabilizer and the six global color permutations. In particular its first cycle word is normalized by first color occurrence. For each cycle u that can map to the distinguished one, define R(u,w) as the minimum normalized image word over all such actions, computed exactly on the 243 states. The distinguished word must be at most R(u,w_u). The code prunes either domain only if it cannot satisfy this inequality for any value of the other domain. If both words are fixed and a color permutation makes their images equal, the lexicographic inequality continues through the remaining view coordinates. At each forced equal prefix, enforce left color <= transformed right color; stop as soon as strict inequality is possible. This is a safe relaxation of lex-leader support, not a requirement that every action be a symmetry of the rule. For S empty the extra normalization by cyclic rotation is also a label permutation stabilizing S.
+
+The [leafsym patch](../sims/coupled_matching_agent29_leafsym.patch) additionally provides mode 2, which enumerates the DSU leaves but retains one representative of each orbit of equality/inequality constraint systems under the matching stabilizer. The signature of a system consists of the minimum-index representative of every endpoint equality component followed by its inequality adjacency matrix. It is an exact signature, not a probabilistic hash. Two systems with the same minimum signature have identical solution existence under the corresponding view permutation. Crucially, after this leaf-orbit reduction, the lex-leader filter uses **only** the automorphisms preserving the retained leaf's own constraint system, not the whole matching stabilizer. Otherwise a canonical solution might live in an omitted leaf. Global color normalization is still valid. For the hard size-four representatives 867 and 868, the raw DSU leaves 1600 and 222 reduce to 160 and 64 constraint-system orbits, respectively; the actual complete tail proof uses direct mode, not this additional leaf count.
+
+### Exact replay for the size-four layer
+
+In the sims directory, after reconstructing the DSU variant as above:
+
+    patch -o coupled_matching_agent29_joint.cpp coupled_matching_agent29_dsu.cpp < coupled_matching_agent29_joint.patch
+    patch -o coupled_matching_agent29_pairarc.cpp coupled_matching_agent29_joint.cpp < coupled_matching_agent29_pairarc.patch
+    patch -o coupled_matching_agent29_sym.cpp coupled_matching_agent29_pairarc.cpp < coupled_matching_agent29_sym.patch
+    patch -o coupled_matching_agent29_leafsym.cpp coupled_matching_agent29_sym.cpp < coupled_matching_agent29_leafsym.patch
+    g++ -std=c++17 -O3 -march=native coupled_matching_agent29_joint.cpp -o joint
+    g++ -std=c++17 -O3 -march=native coupled_matching_agent29_pairarc.cpp -o pairarc
+    g++ -std=c++17 -O3 -march=native coupled_matching_agent29_sym.cpp -o sym
+    g++ -std=c++17 -O3 -march=native coupled_matching_agent29_leafsym.cpp -o leafsym
+
+The four-constant layer has 189,735 matchings and 869 symmetry representatives. These four half-open ranges cover every representative, with maxNodes=0 (no cutoff). All returned UNSAT with joint_unknown=0 and no SAT witness.
+
+| Command | Reps | Equality leaves | Joint nodes | Joint binary arc revisions |
+|---|---:|---:|---:|---:|
+| ./joint 4 0 289 0 |289|7164|928896|3433515643|
+| ./joint 4 289 579 0 |290|14132|1264007|4404219079|
+| ./joint 4 579 867 0 |288|19596|1090519|3879579734|
+| ./sym 4 867 869 0 1 |2|2 (direct)|296247|1164160707|
+
+The final two symmetric representatives were the difficult tail of an earlier interrupted unrestricted-in-the-leaf search. The complete bounded replay above replaces that interrupted range; no incomplete run is used in the proof. A separate experimental Z3 encoding hit an internal proof-check assertion and contributes no exclusion.
+
+Thus sizes 4 through 12 (171,506 matching representatives across the nine layers) are impossible. Together with the analytic matching theorem, this leaves at most three constant classes. The proof is a computer-assisted partial result in the working model, not an unrestricted solution. Independent mathematical review, source fidelity and novelty remain open.
+
+### Completed residual size-three ranges (partial layer)
+
+The size-three layer has 21,740 matchings and 109 orbit representatives. These completed, uncapped ranges returned UNSAT with zero unknown branches:
+
+| Command | Reps | Joint nodes | Joint binary arc revisions |
+|---|---:|---:|---:|
+| ./leafsym 3 0 20 0 2 |20|669649|2413584652|
+| ./pairarc 3 20 65 0 1 |45|2379344|8773939671|
+
+The first range used 345 retained leaf orbits of 497 raw DSU leaves. The range [65,109) is not part of this checkpoint's exclusion.
