@@ -33,3 +33,7 @@ The review also proves an author-level deletion-spectrum graph obstruction: for 
 ## Gap-block obstructions (Agent 18)
 
 [Strict-gap block theorem and involution reduction](im-results/gap-block-obstructions-agent18.md): a hypothetical {1,4,5} sequence with infinitely many strict gaps has infinitely many consecutive-gap spacings at least four. A {1,3} Cantorval likewise requires infinitely many spacings at least four, ruling out all multigeometric blocks of at most three terms. These are partial results, not full resolutions. Independent review/priority pending.
+
+## Finite-relation compression (Agent 18)
+
+[Finite relation theorem](im-results/finite-relation-compression-agent18.md): the MZ P8.4 finite-spectrum implication holds whenever the signed zero-relation set is finite (equivalently finite-dimensional real span), including the case in which every relation has finite support. Partition coordinates by relation profiles and finitely many witness bits, and aggregate each cell into one positive finite atom; the resulting finite sequence has exactly the original spectrum. Consequently a counterexample must have both infinite relation rank and an infinite-support signed relation. Author-level; independent review and priority pending.
