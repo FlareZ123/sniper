@@ -48,7 +48,7 @@ def check(g,cert,allH,L):
  assert all(np.minimum(g[i],g[j]).sum()<=9-m for i in range(m) for j in range(i))
  H,K=domain_caps(g,allH,L);need=g.max(axis=0)
  lam=np.zeros((m,20,1<<m),dtype=np.int64);mu=np.zeros((m,m),dtype=np.int64);nu=np.zeros((m,a),dtype=np.int64);theta=np.zeros((m,a-1,20),dtype=np.int64)
- etaD=etaO=bi=bp=0;pack=[];seen=set()
+ etaD=etaO=bi=bp=0;pack=[];hall=[];seen=set()
  assert len(cert)<100000
  for lab,v in cert:
   assert type(v) is int and 0<v<=10**7 and tuple(lab) not in seen;seen.add(tuple(lab));neg=lab[-1]=='neg';w=-v if neg else v;key=lab[:-1] if neg else lab
@@ -67,6 +67,8 @@ def check(g,cert,allH,L):
    _,z,r,l=key;assert not neg and 0<=z<m and 0<=r<a-1 and 1<=l<=K[z,r+1];theta[z,r,l]+=w
   elif typ in ('U','D'):
    assert not neg and len(key)==m+1 and all(type(x) is int and x>=0 for x in key[1:]);t=key[1:];assert (sum(t)==10 if typ=='U' else sum(t)==28);pack.append((typ,t,v))
+  elif typ in ('HU','HD'):
+   assert not neg and len(key)==m+2 and all(type(x) is int and x>=0 for x in key[1:]);U=key[1];t=key[2:];assert 0<U<(1<<m) and max(t)<=19;assert (10<=sum(t)<=19 if typ=='HU' else 19<=sum(t)<=28);hall.append((typ,U,t,v))
   else:raise ValueError(lab)
  low=0
  for z in range(m):
@@ -90,11 +92,19 @@ def check(g,cert,allH,L):
  pscore=np.zeros(len(H),dtype=np.int64)
  for typ,t,v in pack:pscore+=v*((H>=t).all(axis=1) if typ=='U' else (H<=t).all(axis=1))
  rowmin=None
+ hc=[]
+ for typ,U,t,v in hall:
+  zz=[z for z in range(m) if U>>z&1]
+  if typ=='HU':grp=(H>=t).all(axis=1);nb=np.minimum(H,t).sum(axis=1)<=9
+  else:grp=(H<=t).all(axis=1);nb=np.maximum(H,t).sum(axis=1)>=29
+  hc.append((zz,grp,nb,v,H[:,zz].sum(axis=1)))
  for ass in product(*[list(np.flatnonzero(g[b])) for b in range(m)]):
   masks=[sum(1<<b for b in range(m) if ass[b]==z) for z in range(m)];cnt=np.array([u.bit_count() for u in masks]);ok=(H>=cnt).all(axis=1)&(H<=cnt+a).all(axis=1);HH=H[ok]
   if len(HH)==0:continue
   score=pscore[ok].copy()
   for z in range(m):score-=lam[z,HH[:,z],masks[z]]
+  for zz,grp,nb,w,hs in hc:
+   q=hs[ok]-cnt[zz].sum();score+=w*(grp[ok]*np.maximum(q-1,0)-nb[ok]*(q>0))
   v=int(score.min());rowmin=v if rowmin is None else min(rowmin,v)
  assert rowmin is not None;low+=a*rowmin
  high=int((mu*g).sum())+etaD*a+etaO*comb(a,2)+bi*C+bp*2*(S-C)+sum(v for _,_,v in pack)

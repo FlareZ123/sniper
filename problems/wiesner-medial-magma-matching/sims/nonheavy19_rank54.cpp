@@ -14,9 +14,21 @@ struct Choice{int mass,diag,rank,cost,ov0;};
 vector<H> hist;
 #include "topcap54.hpp"
 TopCuts top;
-int main(int argc,char** argv){bool rank_only=argc>1 && string(argv[1])=="--rank-only";ios::sync_with_stdio(false);cin.tie(nullptr);H tmp;comps(n,0,tmp,hist);G g;int t=0,ex=0,initial=0;while(cin>>g[0][0]){for(int b=0;b<m;b++)for(int z=(b==0);z<m;z++)cin>>g[b][z];t++;
+#ifdef FAST_DOMAIN
+#include "fastdom54.hpp"
+#endif
+int main(int argc,char** argv){bool rank_only=argc>1 && string(argv[1])=="--rank-only";ios::sync_with_stdio(false);cin.tie(nullptr);H tmp;comps(n,0,tmp,hist);
+#ifdef FAST_DOMAIN
+ FastDomain fast(hist);
+#endif
+ G g;int t=0,ex=0,initial=0;while(cin>>g[0][0]){for(int b=0;b<m;b++)for(int z=(b==0);z<m;z++)cin>>g[b][z];t++;
 G B=g;array<int,m> cap{},required{},masks{};int M=0;for(int b=0;b<m;b++){B[b][0]+=m;for(int z=0;z<m;z++)if(g[b][z]){cap[z]++;masks[b]|=1<<z;required[z]=max(required[z],g[b][z]);M+=g[b][z]*(g[b][z]-1)/2;}}for(int z=0;z<m;z++)cap[z]+=a;
-vector<pair<int,int>> cuts;for(int U=1;U<(1<<m)-1;U++){int K=0,V=0;for(int b=0;b<m;b++)if(!(masks[b]&~U)){K++;V|=masks[b];}if(K&&V==U)cuts.emplace_back(U,K);}array<array<bool,20>,m> dom{};for(const auto&h:hist){bool ok=true;for(int z=0;z<m;z++)if(h[z]>cap[z]){ok=false;break;}if(!ok)continue;for(int b=0;b<m;b++){int s=ov(h,B[b]);if(s<1||s>R){ok=false;break;}}if(!ok)continue;for(auto [U,k]:cuts){int s=0;for(int z=0;z<m;z++)if(U>>z&1)s+=h[z];if(s<k){ok=false;break;}}if(ok){for(int z=0;z<m;z++)dom[z][h[z]]=true;}}
+vector<pair<int,int>> cuts;for(int U=1;U<(1<<m)-1;U++){int K=0,V=0;for(int b=0;b<m;b++)if(!(masks[b]&~U)){K++;V|=masks[b];}if(K&&V==U)cuts.emplace_back(U,K);}array<array<bool,20>,m> dom{};
+#ifdef FAST_DOMAIN
+ fast.project(B,cap,cuts,dom);
+#else
+ for(const auto&h:hist){bool ok=true;for(int z=0;z<m;z++)if(h[z]>cap[z]){ok=false;break;}if(!ok)continue;for(int b=0;b<m;b++){int s=ov(h,B[b]);if(s<1||s>R){ok=false;break;}}if(!ok)continue;for(auto [U,k]:cuts){int s=0;for(int z=0;z<m;z++)if(U>>z&1)s+=h[z];if(s<k){ok=false;break;}}if(ok){for(int z=0;z<m;z++)dom[z][h[z]]=true;}}
+#endif
 int p[m][a][20],sum=0;int rankcap[m][a];for(int z=0;z<m;z++){rankcap[z][0]=n;for(int r=1;r<a;r++){int k=r+1,den=k*(k-1)/2,cost=0;for(int b=0;b<m;b++)for(int w=0;w<m;w++)if(w!=z){int c=max(0,g[b][w]-(a-k));cost+=c*(c-1)/2;}rankcap[z][r]=R-(cost+den-1)/den;}}
 for(int z=0;z<m;z++){int maxh=-1;for(int h=0;h<20;h++)if(dom[z][h])maxh=h;for(int r=0;r<a;r++)rankcap[z][r]=min(rankcap[z][r],maxh);top.tighten(g,z,required[z],rankcap[z]);}
 int base[m][a];for(int z=0;z<m;z++)for(int r=0;r<a;r++){vector<int>w;for(int b=0;b<m;b++)if(g[b][z])w.push_back(2*(r-g[b][z]));w.push_back(2*(r-ld));for(int s=0;s<a;s++)if(s!=r)w.push_back(r+s-lp);sort(w.begin(),w.end());int bs=0;for(int x:w)bs+=min(0,x);int cur=-bs;int b=INF;for(int h=0;h<20;h++){if(h>0&&h<=(int)w.size())cur+=w[h-1];p[z][r][h]=h<=(int)w.size()&&dom[z][h]&&(h>0||r>=required[z])&&h<=rankcap[z][r]?cur:INF;b=min(b,p[z][r][h]);}base[z][r]=b;sum+=b;}

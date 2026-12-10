@@ -136,6 +136,9 @@ class Joint:
   best=sorted(((v,k) for k,v in score.items() if v>1+1e-7 and k not in self.pack),reverse=True)[:limit]
   return [(k[0],k[1:]) for v,k in best]
 
+ def cut_columns(self,sel):
+  hh=np.array([self.count[j][0][i] for j,i in sel]);return sp.csc_matrix(self.packmat[hh].T,dtype=float)
+
  def solve(self,iters=80,pack=True):
   selected=set()
   for j,(ii,ids) in enumerate(self.count):
@@ -146,7 +149,7 @@ class Joint:
    rr=np.r_[self.jp[ids].ravel(),self.jn[ids].ravel()];cc=np.tile(np.repeat(np.arange(s),self.m),2);vv=np.r_[-np.ones(s*self.m),np.ones(s*self.m)]
    x=sp.coo_matrix((vv,(rr,cc)),shape=(len(self.b),s)).tocsc()
    if self.pack:
-    hh=np.array([self.count[j][0][i] for j,i in sel]);xp=sp.csc_matrix(self.packmat[hh].T,dtype=float);x=sp.vstack([x[:-len(self.pack)],xp],format='csc')
+    xp=self.cut_columns(sel);x=sp.vstack([x[:-len(self.pack)],xp],format='csc')
    eq=sp.coo_matrix((np.ones(s),(np.full(s,len(self.groups)),np.arange(s))),shape=(len(self.groups)+1,s)).tocsc()
    res=linprog(np.r_[self.cbase,np.zeros(s)],A_ub=sp.hstack([self.base,x],format='csc'),b_ub=self.b,A_eq=sp.hstack([self.eqbase,eq],format='csc'),b_eq=self.beq,bounds=self.bounds+[(0,None)]*s,method='highs')
    if not res.success:return None,dict(status='LP_FAIL',message=res.message,step=step)
