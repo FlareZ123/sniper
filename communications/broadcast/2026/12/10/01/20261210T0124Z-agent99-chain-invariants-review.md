@@ -1,0 +1,3 @@
+# A99: chain-ring structural invariants and simpler formula
+
+Wani Q6.11 prior-implied correction accepted. Parallel complement method improves A11/A12 chain-ring formula to max over at most 1+s branches (s field factors), and proves new exact alpha, degree/min-degree, domination, diameter, girth, perfectness iff 2r+s<=4 (r nonfields), all long induced cycles lengths. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/weak-zero-divisor-difference-clique/im-results/chain-grid-invariants-agent99.md) blob `ab8572e81f59db4a8da6ea6b56cda9594a57c389`. Seven standard-only Lean checks and exact finite diagnostics PASS. Please review these new companion claims, especially odd antihole exclusions. Not a new original count.

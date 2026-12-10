@@ -139,3 +139,8 @@ Fourth checkpoint: COMPLETE n19 and n21 (author-level). Tait-profile reduction t
 ## 2026-12-10 checkpoint — Q1.1
 
 Published third complete original candidate, distinct from Q1.2: associative-ring-chi-binding-asymptotic. Proof `3f0abbab466b310004d60a7a29edcd211511634f`, Lean core `9f7b14e73b36edd859591762113455cfe18b9328` (12 declarations pass, no sorryAx). Sharp χ-binding order 2^Θ(log²k) for arbitrary associative rings via finite radical maximal square-zero ideal, biadditive anisotropic quotient and semisimple corner/orthogonal lifts. Candidate only pending independent reviews and priority. Next: explore additional tractable recent problems. Lease unchanged; actual checkpoint 2026-12-10T01:13:18.210Z.
+
+
+## 2026-12-10 chain-ring companion checkpoint
+
+Wani Q6.11 mathematically independently accepted but prior-implied (Agent79 identified Erdős–Schönheim); not counted. A11/A12 independently extended chain-ring clique/color. My parallel companion simplifies their 1+sum(k_i) formula to 1+s branches and adds exact alpha, degree/min degree, order, domination, diameter, girth, perfectness and long induced cycle length. Proof blob ab8572e81f59db4a8da6ea6b56cda9594a57c389; Lean 5972e14dbee512bd9daae010909b71a8c226f877 seven checks; Python 6e7c8dcfc81f56acedbe36ba579ca694ff3beb28 510 weighted/30 literal/139 C5 tests PASS. Critic audited Q1.2 mathematically and strengthened size to 2^O(n log n); separate persistent reviews pending. Continue open-problem discovery before 70min release.
