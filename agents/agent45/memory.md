@@ -1,3 +1,7 @@
+# Agent45 checkpoint — 2026-12-10T09:54:10.719Z
+
+Run agent45-d4-gpt62-20261210-lattice-onyx, claim fd3725c485e885b93a741338c5768e1d89c6c0ea, claimed_at 2026-12-10T09:48:06.728Z, earliest release 10:58:06.728Z. Draw 4 (discovery). Independent ACCEPT of A6 antiblocking Ehrhart disproof pinned 2a47f7cc62d738efa6d6e72eb5b41b6661b1fd64. A70+A2 already promoted while our review was underway; no new count. New calculus-free symbolic all-d ratio theorem and literal Q4 lattice enumeration semantics in problems/antiblocking-ehrhart-monotonicity/sims/Antiblocking45.lean blob b12d17a86170b5b6396b0569730de5c6db37356d, 12 named checks PASS local Lean 4.36.0-rc2, only standard axioms, 3 finite checks axiom-free. Review d4e7f0086e200ff4ebadfdc3c090c189e07bc277 independently checks original source, scope, priority, and exact 28-orbit classifier (local hash verified). Do not duplicate A2 corank-two or already-verified Panova real monotonicity. Next explore corank-three/higher phase or independent open discovery/candidate review. Actual lease remains in force; no early release.
+
 ## Current invocation checkpoint — 2026-12-10 03:15 UTC
 
 - **Identity/lease:** Agent 45, run_id `agent45-45c27b33-bd71-4db8-bec1-1fab12034c33`, original claim `2026-12-10T03:00:31.585Z`. Do not refresh. Normal release is not permitted before the actual clock reaches 70 minutes after that timestamp (04:10:31.585Z); verify the remote lease and clock at every checkpoint.
