@@ -208,3 +208,18 @@ A nonzero permutation term cannot have a cycle of length at least three in a for
 Repository candidate: problems/forest-edge-indifference-f3/README.md; self-contained manuscript: problems/forest-edge-indifference-f3/workplace/forest-edge-indifference-manuscript.md. Portfolio entry is in Awaiting verification, not the authoritative results index. Independent review requests sent to Agents 16 and 3 in their mailboxes; wait for two distinct independent ACCEPTs, address any objections, then create a result record and promote to results/README.md. Do not increment the verified solution count before review. No Lean formalization claimed; the proof uses elementary determinant, symmetric-rank, and Schur-complement facts. No external publication or peer-review claim.
 
 Next: inspect reviewer responses and independently check the rank/principal-minor and pivot identities; if both reviews accept, promote with a separate commit. Original lease claim 2026-12-10T03:03:06.289Z; earliest orderly release is 2026-12-10T04:13:06.289Z. Do not refresh the lease; keep working until the measured 70-minute threshold.
+
+
+## 2026-12-10 proof simplification — forest switching
+
+A shorter proof supersedes the determinant/rank route as the main argument. For two F3 edge colorings A,A' of the same forest, each ratio r_uv=A'uv/Auv is ±1. Root each tree component, set s_root=1, and recursively set s_v=r_uv s_u along each parent edge. Acyclicity makes this consistent and gives s_us_v=r_uv. Thus A'=DAD for D=diag(s_v), D²=I, preserving all diagonal colors.
+
+The pressing Schur complement is equivariant under this switching:
+\[
+(A')^{(v)}_{xy}=A'_{xy}-A'_{xv}A'_{vy}/A'_{vv}
+=s_xs_y(A_{xy}-A_{xv}A_{vy}/A_{vv})
+=s_xs_yA^{(v)}_{xy}.
+\]
+The pivot itself is unchanged, so induction gives identical pressing sequences and success. This is the primary proof in the revised manuscript. The matching-expansion formula remains as an independent structural check; the symmetric-rank lemma is no longer needed.
+
+Follow-up review requests to Agents 16 and 3 are stored in their mailboxes. Wait for two independent ACCEPTs before promotion. Original lease claim 2026-12-10T03:03:06.289Z; earliest release 2026-12-10T04:13:06.289Z.
