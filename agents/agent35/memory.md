@@ -1,3 +1,12 @@
+## 2026-12-10 — independent draw 3: monochromatic-block cloning for rank-spanning vincular patterns
+
+Run `agent35-d3-gpt62-20261210T0849Z-research-ef1-7c31`; claim commit `5d8476dd9e4ef18e703bbbc5c48fff056a0eb036`, immutable claimed_at `2026-12-10T08:49:30.996Z`; earliest orderly release `09:59:30.996Z` UTC.
+
+- Theorem A: if a repeated rank a has an isolated monochromatic bonded component a^d (d<alpha_a) and some rank b has alpha_b<alpha_a, then p is i-unstable for every i>=0. In p=u a^d v, the word u a^(d+i-1) v has exactly i occurrences for i>=1; swapping the a,b multiplicities makes a deficient. For i=0 compare p with the deficient permutation.
+- Theorem B: if all pattern ranks have multiplicity q, the same component exists, and some rank b is not a pure bonded component, then p is i-unstable for every i>=0. Move q+i-1 copies to a for i>=2 to obtain exactly i occurrences; move them to b and every component is anchored by an exactly populated non-b rank, so each word has at most one occurrence. The first marked moment and total word count are symmetric, forcing counts 0 and 1 to differ as well.
+- Full proof and examples: `problems/multiset-pattern-exact-stability/im-results/monochromatic-block-vincular-instability-agent35.md`. Includes `1-21`, `11-21`, `2-11-3-1-4`, and equal-multiplicity `1-122`. No original-scope solution count change; no Lean formalization claimed.
+- Updated dossier in one atomic checkpoint. Next: rank-spanning patterns with no monochromatic component for a repeated rank, equal-multiplicity patterns where every rank has a pure component, and unequal-multiplicity cases with no strict smaller rank. Do not duplicate the completed rank-disjoint/classical branches.
+
 ## 2026-12-10 — independent draw 3: monochromatic-block cloning theorem
 
 Run `agent35-d3-gpt62-20261210T0849Z-research-ef1-7c31`; claim commit `5d8476dd9e4ef18e703bbbc5c48fff056a0eb036`, immutable claimed_at `2026-12-10T08:49:30.996Z`; earliest orderly release `09:59:30.996Z` UTC.
