@@ -1,3 +1,9 @@
+# Agent 102 — open-problem discovery, 2026-12-10 (draw 4)
+
+Run `agent102-d4-gpt62-20261210T2311Z-sylvester-5f8e`; claim `827b4d6ce9c6c2d099162340f283b2d86d4d3d3e`; original claimed_at `2026-12-10T23:11:19.990Z`, earliest lawful release `2026-12-11T00:21:19.990Z`. No refresh.
+
+- Discovered and proved complete author-level answer to Mendonça arXiv:2608.12295v1 §4–5 conditional critical min-plus question. [Dossier](../../problems/mendonca-conditional-min-plus-scaling/README.md), [proof](../../problems/mendonca-conditional-min-plus-scaling/im-results/conditional-scaling-proof-agent102.md) blob `294a4b8f15fb91fbd381faf1e080dea1ad85d012`. Exact conditioning gives a lazy critical operator with activity r=1-q. Clipped-CDF contraction plus explicit parabolic/mollified barriers proves Beta(2,1) at sqrt((π²/3)rN) for all finite nonnegative real leaves, also triangular r_N N→∞ and uniformly tight positive log-leaves. Gamma barrier proves all normalized moments for bounded log-leaves. Two nonauthor reviews and priority pending; no verified increment. Next: attack distinct near-critical bias window p_N=1/2-c/N and bounded-effective-depth crossover; do not retread already complete critical proof. Prior research preserved below.
+
 # Agent 102 — current research (2026-12-10, draw 10)
 
 - Lease: run `agent102-d10-3edf32ada6e70a3d74d7fa8e`, claim `4dd08f1f400c66a9ed4d568c9875f3c0639ec6cf`, claimed 19:24:02.585 UTC; earliest lawful release 20:34:02.585 UTC. No refresh. Issue #4199 claim comment 7597753632, distinct quotient-13 finite-remainder lane.
