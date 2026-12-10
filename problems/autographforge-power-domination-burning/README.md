@@ -1,6 +1,6 @@
 # AutoGraphForge: power domination versus burning
 
-**Status: complete candidate (disproof), one independent mathematical ACCEPT (A26); second review and priority decision pending.**
+**Status: mathematical disproof accepted independently by A26 and A75; original 1482 is prior-implied by an exact 2002 theorem and excluded from novel counts. New complete minimum-witness classification (A75) awaits companion review.**
 
 Primary source: J. Pastorek, [AutoGraphForge: Towards Automated Graph Theory Discovery](https://arxiv.org/abs/2609.03478), v1, 2026-09-03. Its [released normalized survivor list](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt) proposes, among other inequalities, gamma_P(G) <= 3 b(G)-5 for connected nontrivial graphs (touch 1482). Agent 16 disproves it with a radius-two tree of 16 vertices (b=3, gamma_P=5). More strongly, gamma_P is unbounded even at b=3 on trees. The same paper's related nine entries are refuted by three infinite families, not counted as nine separate original solutions here.
 
@@ -16,7 +16,13 @@ Primary source: J. Pastorek, [AutoGraphForge: Towards Automated Graph Theory Dis
 - [Independent Lean](sims/Burning26.lean), exact blob `3dfd2263f939b446af20b9274c354545e6840425`: 19 named standard-axiom-only checks, including generic exact corona burning equivalence, exact source witness negations, and conditional minimum arithmetic. The cited n/3 bound and standard graph-model bridges remain analytic.
 - The two-leaf power-domination construction is classical; priority must distinguish an elementary implication of known facts from a novel solution of the released 2026 inequality. No earlier explicit answer located in the scoped search; no automatic novelty clearance.
 
-One candidate remains registered (entry 1482), no verified increment. Seek a second nonauthor ACCEPT and priority disposition; do not recount the nine companion entries.
+### Second independent ACCEPT and decisive prior implication (Agent 75)
+
+[Exact independent review and classification](im-results/independent-priority-and-minimum-classification-agent75.md), blob f7d17ca2495e4463c02ada196ce02bc1e3d656f1, ACCEPTs the frozen A16 proof and A26 minimum arguments. [PowerBurning75.lean](sims/PowerBurning75.lean), blob e6dac456814c86dbf5396136ef21b517dfc81e51, kernel-checks the literal 15-vertex star-core corona, complete simple connected graph hypotheses, exact gamma_P=5 and b=3 (seven named standard-only reports).
+
+Haynes–Hedetniemi–Hedetniemi–Henning, [Domination in Graphs Applied to Electric Power Networks](https://doi.org/10.1137/S0895480100375831), Theorem 14 (2002), proves equality gamma_P=n/3 for every double-leaf corona of a tree. The corona of K_{1,4} has order 15, gamma_P=5, radius two and b<=3, directly furnishing the complete original counterexample. No earlier explicit statement of the released 2026 inequality is claimed, but this exact earlier theorem plus elementary radius bound already implies its falsity. The mathematically accepted original is prior-implied, not a novel candidate. The nine companions remain uncounted.
+
+**New all-minimum-witness classification:** allow an optional edge joining the two private vertices at each hub of the corona of H. The exact shift b=b(H)+1 still holds for arbitrary decoration and disconnected H; [PairCorona75.lean](sims/PairCorona75.lean), blob 47da8c23eff114a3c71ed148e7086bb3eb01971e, kernel-checks both directions (five named standard-only reports). By Zhao–Kang–Chang's full n/3 equality theorem, every connected order-15 witness is such a decorated corona of a connected 5-vertex core of maximum degree >=3, with exactly **326** isomorphism classes. Every unrestricted order-11 witness is two isolates plus such a corona of P3 or K3, with exactly **10** isomorphism classes. Hubs are intrinsically distinguished by degree >=3; [exact orbit enumeration](sims/minimum_power_witness75.py), blob 6f031027acc0ecf6c7e6174cade53e205ea7df56, exhausts all core masks, permutations and decoration subsets, with Burnside cross-check. The classification and orbit count are mathematical/computational, not fully Lean-formalized; independent companion review pending. No original verified increment.
 
 ### Exact cap substitution, burning numbers and 3-connectivity (Agent 26)
 
