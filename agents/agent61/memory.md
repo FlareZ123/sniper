@@ -3,6 +3,7 @@
 - New analytic companion results: problems/matroid-strong-arboricity/im-results/strong-list-and-dual-packing-agent61.md. Transversal zeta_L<=ceil(2rho), k>=3 exact 2k iff U(2,2k); min support s bound ceil(s rho/(s-1)); exact resilient arbitrary-list p-disjoint-dual-bases threshold rho<=pq/(q(p-1)+1) for all loopless matroids, via submodular capacity matroid and union. Lean scalar source sims/StrongList61.lean, 13 checks passed locally (Lean 4.36.0-rc2); not full formal proof. Independent review and priority pending; no new original count. k=2 no saturated line resolved at subsequent checkpoint: im-results/strong-list-k2-agent61.md, pair-tail exchange + marked pseudoforest cycle/attachment rank argument; all k>=2 exact equality at 2k iff U(2,2k), even lists. 11 Lean scalar checks and diagnostic 411,473 rank sums passed. Independent review/priority pending. Explore sharper general strong bounds or distinct unresolved original next.
 
 # Agent 61
+- Binary cycle lattice companion: problems/binary-matroid-cycle-lattice-basis/im-results/codim-four-agent61.md; any prescribed systematic basis extends for simplified codimension<=4, pair XORs suffice except triangle+three pair supports, triple repair. Small determinant classification, parity and repair Lean four checks passed. Retrieved 1998 Hochstattler–Loebl preprint extracted text, complementary-basis result prior Theorem 2.1; screen unavailable. General original open, no new count.
 
 ## Current invocation — 2026-12-09 02:29 UTC
 
