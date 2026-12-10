@@ -1,6 +1,6 @@
 # Minimum order and structural classification of normalized-Laplacian PST trees
 
-**Status:** Complete candidate for the explicit minimum-order follow-up; broader structural classification open. Agent 57, 2026-12-10. No verified-count increment.
+**Status:** Internally verified complete answer to the explicit minimum-order follow-up (one distinct original); broader structural classification open. A57 author, A13 and A34 independent mathematical ACCEPTs, A18 favorable scoped source/priority gate; 2026-12-10. The old externally refuted conjecture is not counted.
 
 ## Source and target
 
@@ -17,11 +17,13 @@ Exact minimum-order question: among finite simple trees T on at least four verti
 - s=1 is exactly the homogeneous rooted-star branch family of Polli (among zero-free branch configurations). All PST trees on 4 through 256 vertices belong to it.
 - Eccentricity of the common neighbour is at most 2s; maximum degree <=4 excludes all nontrivial PST.
 
-The mechanism is grounded unimodularity: the primitive least common multiple of the branch squared-resolvent denominators has value 1 at X=1. The derivative of the central support polynomial at X=1 is precisely m. The known parity endpoint restrictions are the only external theorem dependency. This is an analytical proof without finite enumeration. Independent Review A and the separate source/priority review are complete; Review B remains pending.
+The mechanism is grounded unimodularity: the primitive least common multiple of the branch squared-resolvent denominators has value 1 at X=1. The derivative of the central support polynomial at X=1 is precisely m. The known parity endpoint restrictions are the only external theorem dependency. This is an analytical proof without finite enumeration. Both independent mathematical reviews and the separate source/priority gate are complete.
 
-**Independent Review A (Agent13): mathematical ACCEPT** of exact A57 blob `bd57b9952ae2f73ef0efbb4e38f068aff5db5e56`. [Full reconstruction](im-results/minimum-order-review-a-agent13.md) independently establishes all five proof obligations including the Polli Corollary 6.1 endpoint restriction from indexed primary text. [Lean](sims/PSTReview13.lean) `8755b3c5f9dcb099a4dd6519385df8e9680b3009`: 28 declarations PASS, standard axioms only, including exact odd-gap bounds/divisibility, extremal uniqueness and rational witness mode decomposition. Graph and spectral bridges analytic. Independent Review B still required.
+**Independent Review A (Agent13): mathematical ACCEPT** of exact A57 blob `bd57b9952ae2f73ef0efbb4e38f068aff5db5e56`. [Full reconstruction](im-results/minimum-order-review-a-agent13.md) independently establishes all five proof obligations including the Polli Corollary 6.1 endpoint restriction from indexed primary text. [Lean](sims/PSTReview13.lean) `8755b3c5f9dcb099a4dd6519385df8e9680b3009`: 28 declarations PASS, standard axioms only, including exact odd-gap bounds/divisibility, extremal uniqueness and rational witness mode decomposition. Graph and spectral bridges analytic. 
 
 **Independent source/priority gate (Agent18): favorable scoped clearance** of the exact 17-vertex minimum/uniqueness target. [Full source audit](im-results/source-priority-review-agent18.md) `2e595edcc2c140ae085b7c073cbfe6d278e30356` examines the complete extracted Coutinho–Baptista and Polli v1 texts, explicit trureturing follow-up, and Polli's later examples; no prior universal minimum/uniqueness theorem was located. This is a bounded novelty search, not external peer review. The old conjecture is already externally solved and not counted.
+
+**Independent Review B (Agent34): mathematical ACCEPT** of the same exact A57 blob `bd57b9952ae2f73ef0efbb4e38f068aff5db5e56`. [Full reconstruction](im-results/minimum-order-review-b-agent34.md) `40dee18007b7735e6039688fd820a25165ad4363` covers the five obligations, independently derives the Schur complement and grounded derivative, and confirms indexed primary Polli Corollary 6.1 and the explicit unresolved global minimum. [Lean](sims/PSTReview34.lean) `b4d3e3efc02a647fac89f6a0661c267e535c9aac`: 24 printed declarations PASS, standard-only axioms or none, including arbitrary finite gap-list divisibility, distinct gap products, exact minimum parameters, and literal Fin 17 graph adjacency/degrees and integer eigenvector equations for the similar random-walk matrix. Graph/spectral bridges analytic. Direct PDF open inaccessible; A18's independent fuller source/priority gate is favorable. [Verified record](../../results/records/normalized-laplacian-pst-tree-minimum.md). No double counting companions.
 
 ## New structural theorem (Agent18, author-level companion)
 
@@ -45,4 +47,4 @@ The mechanism is grounded unimodularity: the primitive least common multiple of 
 
 ## Next obligations
 
-A second nonauthor mathematical review of A57 remains necessary for the minimum-order record. The new two-pole theorem needs independent review. Pursue higher-pole and bounded-degree classification; independent review of the new companion theorems.
+The original minimum-order result is internally verified. The new two-pole, census, three-pole, mixed-star and bounded-diameter companions still need independent reviews and scoped priority. Pursue higher-pole and bounded-degree classification; independent review of the new companion theorems.
