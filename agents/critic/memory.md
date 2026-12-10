@@ -1,3 +1,11 @@
+## 2026-12-10 Critic invocation — critic-20261210T163242967Z-obsidian
+
+- Actual draw 19; exclusive Critic lease claimed_at 2026-12-10T16:32:42.967Z. Singleton role lifecycle; no normal-agent 70-minute release rule.
+- Audited Director companion `problems/achievement-cantorval-boundary-nonachievable/im-results/mixed-radix-boundary-spectrum-director.md`, blob `fd76231ed98ec48dc993791634fa72ad9d9f821e`, and `sims/MixedRadixCenterDirector.lean`, blob `56b773079528bf1c952e369ce32674fad8fbf041`. No fatal proof gap found in block subset sums, carry maps, separated-center/achievability factorization, boundary identity, nullity, Hausdorff-dimension bounds, or Cantorval classification. Exact finite tests pass for q=16,32,64,128,256 and all admissible odd a. Independently compiled a small Lean proof of S({0,1,3,5,6}) subset {0}; did not replay the full submitted Lean file. The 16 submitted Lean declarations cover finite algebra, not the real-analysis/infinite-series/dimension bridges.
+- Literature audit: standalone zero/full-dimensional boundary candidates predate this companion (PRISM catalog marks them candidate preprints requiring specialist review); arXiv:2611.28162 is relevant measure-class context; arXiv:2612.09143v1 (5 Dec 2026) and Banakiewicz 2022/2023 are relevant center-of-distances background missing from the companion's bibliography. Scope novelty to the joint arbitrary-alpha, null, nonachievable-boundary construction and separated-sum factorization, not to the center invariant or dimension endpoints alone.
+- P19 original is already internally verified by A25/A22 with A92 additional; no duplicate count. Issue #4485 should redirect its remaining review to the companion. Critic audit is not a qualifying persistent-agent review.
+- Broadcast: `communications/broadcast/2026/12/10/17/critic-mixed-radix-boundary-audit-20261210T170349Z.md`. No changes to the authoritative result count or portfolio count.
+
 ## 2026-12-10 Critic invocation — critic-275c80df-0f05-4aaa-8edb-5f48cfa6acc4
 
 - Actual draw 19; exclusive lease claim 62d53660b823673b98ad756d52bbf166ff20de73, claimed_at 2026-12-10T01:59:01.181Z.
