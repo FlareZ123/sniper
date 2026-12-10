@@ -1,0 +1,135 @@
+name: Agent65 Bosak Figure 2 incidence check
+on:
+  push:
+    branches: [agent65-bosak-fig2-20261210]
+    paths: ['.github/workflows/agent65-bosak-incidence.yml']
+permissions: {}
+jobs:
+  incidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Obtain published paper transiently, derive graph incidence only
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --max-time 40 --retry 1 --silent --show-error \
+            'https://dml.cz/bitstream/handle/10338.dmlcz/129602/MathSlov_34-1984-2_10.pdf' -o source.pdf
+          sha256sum source.pdf
+          pdfinfo source.pdf | grep -E '^Pages:'
+          pdftotext -f 8 -l 8 -bbox-layout source.pdf page.xml
+          pdftoppm -f 8 -l 8 -r 180 -gray -singlefile source.pdf page
+          python3 - <<'PY'
+          import re, xml.etree.ElementTree as ET, collections, math
+          pg=next(x for x in ET.parse("page.xml").getroot().iter() if x.tag.endswith("}page"))
+          pw,ph=float(pg.attrib["width"]),float(pg.attrib["height"])
+          lines=[]
+          for line in pg.iter():
+              if not line.tag.endswith("}line"): continue
+              words=" ".join("".join(w.itertext()) for w in line if w.tag.endswith("}word"))
+              y0,y1=float(line.attrib["yMin"]),float(line.attrib["yMax"])
+              lines.append((y0,y1,words))
+          lines.sort()
+          caps=[(y0,y1) for y0,y1,s in lines if re.fullmatch(r"\s*Fig\.?\s*2\.?\s*",s,re.I)]
+          if len(caps)!=1:
+              print("caption candidates:",len(caps),[(round(y),round(z)) for y,z in caps])
+              print("figure line coordinates",[(round(y),round(z),len(s)) for y,z,s in lines if "Fig" in s])
+              raise SystemExit("ambiguous figure crop")
+          y0,y1=caps[0]
+          previous=max(z for y,z,s in lines if z<y0 and len(s)>10)
+          print("page dimensions",pw,ph,"figure y range",round(previous,2),round(y0,2))
+          with open("page.pgm","rb") as f:
+              assert f.readline().strip()==b"P5"
+              line=f.readline()
+              while line.startswith(b"#"):line=f.readline()
+              W,H=map(int,line.split());assert f.readline().strip()==b"255"
+              raw=f.read();assert len(raw)==W*H
+          ya=max(0,int((previous+1)*H/ph));yb=min(H,int((y0-1)*H/ph))
+          pix={(x,y-ya) for y in range(ya,yb) for x in range(W) if raw[y*W+x]<120}
+          D=[(0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1)]
+          def nbr(p):return [(p[0]+dx,p[1]+dy) for dx,dy in D]
+          # Connected components of ink; small disconnected marks counted, not reproduced.
+          todo=set(pix); comps=[]
+          while todo:
+              p=todo.pop(); stack=[p]; c={p}
+              while stack:
+                  q=stack.pop()
+                  for v in nbr(q):
+                      if v in todo:todo.remove(v);c.add(v);stack.append(v)
+              comps.append(c)
+          comps.sort(key=len,reverse=True)
+          print("ink components",len(comps),"largest sizes",[len(c) for c in comps[:12]])
+          # Zhang-Suen skeleton thinning, then extract incidence (no image output).
+          def thin(c):
+              c=set(c)
+              while True:
+                  changed=False
+                  for phase in (0,1):
+                      rm=[]
+                      for p in c:
+                          q=[int(v in c) for v in nbr(p)]
+                          n=sum(q)
+                          if not 2<=n<=6:continue
+                          if sum(q[i]==0 and q[(i+1)%8]==1 for i in range(8))!=1:continue
+                          if phase==0:
+                              if q[0]*q[2]*q[4] or q[2]*q[4]*q[6]:continue
+                          else:
+                              if q[0]*q[2]*q[6] or q[0]*q[4]*q[6]:continue
+                          rm.append(p)
+                      if rm:changed=True;c.difference_update(rm)
+                  if not changed:return c
+          for ci,c in enumerate(comps):
+              if len(c)<70:continue
+              sk=thin(c)
+              def adj(p):
+                  # Remove redundant diagonal neighbor when a two-step orthogonal connection exists.
+                  a=[]
+                  for dx,dy in D:
+                      q=(p[0]+dx,p[1]+dy)
+                      if q not in sk:continue
+                      if dx and dy and ((p[0]+dx,p[1]) in sk or (p[0],p[1]+dy) in sk):continue
+                      a.append(q)
+                  return a
+              nodes={p for p in sk if len(adj(p))!=2}
+              if not nodes:
+                  print("component",ci,"closed skeleton",len(sk));continue
+              # Join neighboring skeleton junction pixels and short spurs into clusters.
+              groups=[]; remaining=set(nodes)
+              while remaining:
+                  p=remaining.pop();g={p};stack=[p]
+                  while stack:
+                      q=stack.pop()
+                      for dx in range(-2,3):
+                          for dy in range(-2,3):
+                              v=(q[0]+dx,q[1]+dy)
+                              if v in remaining:remaining.remove(v);g.add(v);stack.append(v)
+                  groups.append(g)
+              groups.sort(key=lambda g:(sum(p[0] for p in g)/len(g),sum(p[1] for p in g)/len(g)))
+              ix={p:i for i,g in enumerate(groups) for p in g};seen=set();edges=[]
+              for i,g in enumerate(groups):
+                  for p in g:
+                      for q in adj(p):
+                          e=frozenset((p,q))
+                          if e in seen:continue
+                          seen.add(e)
+                          if q in ix:
+                              if ix[q]!=i:edges.append((i,ix[q],1))
+                              continue
+                          old,cur=p,q;length=1
+                          while cur not in ix:
+                              nxt=[v for v in adj(cur) if v!=old]
+                              if len(nxt)!=1:break
+                              v=nxt[0];seen.add(frozenset((cur,v)));old,cur=cur,v;length+=1
+                          if cur in ix:edges.append((i,ix[cur],length))
+              # Report abstract endpoint/junction graph with coarse normalized coordinates.
+              xmin=min(p[0] for p in c); xmax=max(p[0] for p in c)
+              ymin=min(p[1] for p in c); ymax=max(p[1] for p in c)
+              print("component",ci,"ink",len(c),"aspect",(xmax-xmin,ymax-ymin),"nodes",len(groups),"edges",len(edges))
+              if len(groups)>180:
+                  print("too many junctions: no incidence verdict");continue
+              coords=[(round(100*(sum(p[0] for p in g)/len(g)-xmin)/max(1,xmax-xmin)),round(100*(sum(p[1] for p in g)/len(g)-ymin)/max(1,ymax-ymin))) for g in groups]
+              print("vertices",list(enumerate(coords)))
+              print("incidence",edges)
+          PY
+          rm -f source.pdf page.xml page.pgm
