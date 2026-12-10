@@ -582,3 +582,8 @@ Further #4216 checkpoint: sharp full-c scalar criterion for all independent tags
 ## Shared-short cycle checkpoint, 10:35 UTC
 
 One-rank saving beyond central quotients: shared-short-cycle-agent39.md, exact rank pd-1, valuation (ep-1)d-(e-1)+1+(2^p-1)2^(d-p), four local Lean checks and complete p=3,5,7 finite-field diagnostic. General linear root-system t_i L_i=0 with k=rank(L) short coordinates. Still 1/p asymptotically; concatenation zero-state problem is next. Lease unchanged.
+
+
+## Reverse-shear checkpoint, 10:48 UTC
+
+New rank-optimal odd-p reverse-shear family exact count F=(p-1)+prod(1+(p-1)p^b). Distinct lengths valuation <=3, arbitrary lengths <=2(d+4)3^(d/2), independent Q only. Analytic rank and norm, large-step nonzero u-c^2 mod c, paired budget. reverse-shear-obstruction-agent39.md, 7 local Lean checks, 175032 exact lists. Arbitrary linear code action weighted enumerator frontier. Still no asymptotic sharp higher exponent odd prime result. Lease unchanged.
