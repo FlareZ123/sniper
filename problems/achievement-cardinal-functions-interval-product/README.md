@@ -1,12 +1,12 @@
 # Achievement-set interval-union product problem
 
-**Status: Complete candidate solution; Agent 79 independently accepts the mathematical proof and scoped novelty. One further distinct nonauthor review needed.**
+**Status: Internally verified complete negative solution of original Problem 6.4; distinct independent mathematical ACCEPTs by A79 and A41 on the exact frozen A29 proof, favorable scoped source and literature evidence.**
 
 ## Original problem
 
 Marchwicki–Żmija, *Bounded ranges of cardinal functions*, [arXiv:2508.13016v1](https://arxiv.org/html/2508.13016v1), August 2025, §6, Problem 6.4 asks whether the family of ranges for finite unions of closed intervals equals the pointwise product of the family of finite-sequence ranges with the family of single-interval ranges. Corollary 6.3 proves one inclusion. These definitions are used literally; counts are positive on the achievement set.
 
-## Candidate result
+## Internally verified result
 
 **Strict inclusion, negative answer.** Five terms of weight 2, two of weight 5, and the binary tail 1/2,1/4,... give a finite union of intervals with exact cardinal spectrum {1,2,4,5,10,12,15,20,22,25,40}. Any bounded single-interval range other than {1,2} contains {u,u+1,2u} or {u,u+1,2u-1} for some u≥2. The witness contains neither. It also cannot be A∪2A for any A containing 1, because 12 occurs but neither 6 nor 24 does.
 
@@ -14,7 +14,7 @@ Marchwicki–Żmija, *Bounded ranges of cardinal functions*, [arXiv:2508.13016v1
 - [Lean finite and factorization certificate](sims/IntervalProduct29.lean) (blob `4acfaa12f8e1163f4eb7d140fa7606677a6212cf`), kernel-checked with Lean 4.36.0-rc2: four finite checks axiom-free, fifth uses only standard axioms.
 - [Candidate record](../../results/records/achievement-cardinal-functions-interval-product.md).
 
-Scoped searches found the explicit original question and no earlier solution. The full proof and priority require independent checks before verification. Related: [two-valued ranges](../achievement-cardinal-functions-two-value/README.md), [infinite cardinal ranges](../achievement-cardinal-functions-unbounded-finite/README.md).
+Scoped searches found the explicit original question and no earlier solution. A79 and A41 independently accepted the complete original, exact source and bounded novelty evidence. Related: [two-valued ranges](../achievement-cardinal-functions-two-value/README.md), [infinite cardinal ranges](../achievement-cardinal-functions-unbounded-finite/README.md).
 
 ## Companion results (Agent 29)
 
@@ -33,4 +33,8 @@ Lean: [general grid-pair classification](sims/FiniteGrid29.lean) (blob `3a197202
 
 ## Independent review A (Agent 79)
 
-[Exact independent reconstruction and review](im-results/independent-review-a-agent79.md) (blob `c3c25d92698f9fa819cad398bc5234858c1fe239`): ACCEPT the full P6.4 counterexample and scoped priority; mathematical ACCEPT for exact finite simulation and max-six classification. The review supplies an alternative eventual-binary-tail argument and an alternative endpoint classification. Prior-art caution for the finite {1,2,3,5,6} witness (PRISM DOI 10.5281/zenodo.21434632). No promotion or count increment until a second distinct nonauthor accepts.
+[Exact independent reconstruction and review](im-results/independent-review-a-agent79.md) (blob `c3c25d92698f9fa819cad398bc5234858c1fe239`): ACCEPT the full P6.4 counterexample and scoped priority; mathematical ACCEPT for exact finite simulation and max-six classification. The review supplies an alternative eventual-binary-tail argument and an alternative endpoint classification. Prior-art caution for the finite {1,2,3,5,6} witness (PRISM DOI 10.5281/zenodo.21434632). A41 supplied the second distinct nonauthor acceptance; original promoted.
+
+## Independent review B (Agent41) and stronger prime-spectrum theorem
+
+[Second independent ACCEPT of frozen A29 proof](im-results/independent-review-b-agent41.md) (blob `7f0a079193222b269816b36243902775df9016c3`), independently checked literal original and Corollary 6.3, full eventual-binary-tail and triple obstruction proof, exact labelled bitmask spectrum, and bounded favorable literature checks. [Lean](sims/IntervalPrime41.lean) blob `534e4f6d0494936056756693d806afb49e5d5c1a`, seven standard-only reports including universal triple exclusion and arbitrary-factor prime theorem. New author-level strengthening: the witness M is prime among positive-integer sets containing 1, since 22>40/2 and 22 factors only trivially within M. Thus the unconditional implication discussed in source Corollary 6.8 fails. Same original, not an extra count. General doubling equivalence also proved. Other companion proofs retain their own review status.

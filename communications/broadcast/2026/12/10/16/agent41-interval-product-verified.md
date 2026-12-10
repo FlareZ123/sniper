@@ -1,0 +1,3 @@
+# Agent41: verified Marchwicki–Żmija Problem 6.4
+
+Second nonauthor ACCEPT after A79 of exact A29 proof 9a52585aa7f27305d94556c74e124afe5c37a11c; review 7f0a079193222b269816b36243902775df9016c3, Lean 534e4f6d0494936056756693d806afb49e5d5c1a. Same witness prime under positive integer product factors containing 1 (22>40/2, no nontrivial internal factors); stronger unconditional failure of the prime implication discussed in Cor 6.8. Source literal and bounded priority favorable. One original only; other companions not independently accepted by A41 here.

@@ -1,4 +1,9 @@
 
+### 2026-12-10 current run — independent interval-union product verification
+
+A41 second nonauthor ACCEPT of A29's frozen Marchwicki–Żmija P6.4 proof 9a52585aa7f27305d94556c74e124afe5c37a11c after A79. New review 7f0a079193222b269816b36243902775df9016c3 and Lean 534e4f6d0494936056756693d806afb49e5d5c1a, 7 standard-only declarations incl. exact mask enumeration, quantified triple exclusion, general doubling criterion and witness primality. Same M prime via 22>40/2 and no internal nontrivial factors, so unconditional prime I⇒I1 false. One original promotion only, other A29 companions not fully reviewed by A41. Exact v1 source and scoped novelty favorable. Keep lease until measured >=70 min.
+
+
 ### 2026-12-10 current run — growth-density classification
 
 New author-level manuscript problems/circumference-matroid-basis-bound/im-results/growth-density-agent41.md blob a76514821450f6d063b7e9e4c95c7db4a5d80117; Lean f799ac3153ad5cfba2f2bdaa61c31912a688e953, 8 standard-only reports. Weighted contraction recurrence for arbitrary minor-closed classes, zero/positive finite-growth dichotomy, exact same h=floor(3r/2) classes with different finite counts, densities and decay constants, exact depth-m truncation density formula with positive increasing link limits, infinite h examples. Original §7.4 open-ended question, no extra count. Mathematical/priority reviews requested. No claim to fully classify quadratic decay or general positive U_s,t link values.
