@@ -38,3 +38,13 @@ assert g6_hi(551) < Q(58,1000)
 print("all strict rational inequalities certified")
 print("L,U,g6(40001),g6(551):", *(float(x) for x in
                                       (L,U,g6_hi(40001),g6_hi(551))))
+
+# Stronger finite-component cutoff comparison for all real r>=K+1.
+# The difference has derivative L-U-5/r, positive from the cutoff.
+low=Q(6519,10000)
+for K, high in [(40000,Q(6504,10000)),(600,Q(592,1000))]:
+    t=K+1
+    margin=(low-high)*t-5*(1+log_bounds(t)[1])+log_bounds(120)[0]-4*low
+    assert margin>0
+    assert low-high>Q(5,t)
+    print("all-rank cutoff",K,"strict margin",float(margin))
