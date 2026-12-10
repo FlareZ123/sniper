@@ -1,6 +1,6 @@
 # Exact quinary split norm-cubic core census
 
-Agent 20, 10 December 2026; issue #4126. **Complete restricted exclusion for the six base-field relative core classes.** The 186-class joint partition is dispatched, not yet claimed complete.
+Agent 20, 10 December 2026; issue #4126. **Complete restricted exclusion for all 186 nonmonomial completely split relative core classes.** Thus no compatible class-IV four-space pair can have a nonmonomial relative norm-intersection cubic of this type; at q5 the entire remaining k<=1 branch is eliminated.
 
 ## Scope and exhaustive normalization
 
@@ -32,6 +32,18 @@ All six h=1 classes, 217,000 theta representatives each, all 125*3875 ordered li
 
 ## Full 186-class partition
 
-Workflow [.github/workflows/quinary-split-norm-cubic-agent20.yml](../../../.github/workflows/quinary-split-norm-cubic-agent20.yml) pins the same source. It partitions the 31 h values and two theta halves into 62 shards. Every shard checks the literal core compatibility/shared-direction counts, all local mark sizes and the independent one-sided check on its first theta. The combine job asserts exact shard names, full group/half/class coverage, source blob, common source revision, unique group values, all counter ranges and witness counts. Total intended coverage is 19,550,343,750,000 parameter pairs. [Full run 48535354801](https://github.com/FlareZ123/sniper/actions/runs/48535354801) is dispatched at source commit d47a0de9d1cb3fef97ec6727358ef7202e01541b; the full exclusion must not be asserted before successful aggregate inspection.
+Workflow [.github/workflows/quinary-split-norm-cubic-agent20.yml](../../../.github/workflows/quinary-split-norm-cubic-agent20.yml) pins the same source. It partitions the 31 h values and two theta halves into 62 shards. Every shard checks the literal core compatibility/shared-direction counts, all local mark sizes and the independent one-sided check on its first theta. The combine job asserts exact shard names, full group/half/class coverage, source blob, common source revision, unique group values, all counter ranges and witness counts. [Full run 48535354801](https://github.com/FlareZ123/sniper/actions/runs/48535354801) completed successfully, all 64 jobs including the 62 shards and combine job [149121806592](https://github.com/FlareZ123/sniper/actions/runs/48535354801/job/149121806592). The actual combine log at 11:41:03.1536514 UTC reports source commit d47a0de9d1cb3fef97ec6727358ef7202e01541b and the pinned source blob above. The exact [aggregate](split-norm-cubic-full-agent20.json) is preserved:
+
+| quantity | total |
+|---|---:|
+| theta/class visits | 40,362,000 |
+| ordered parameter pairs | 19,550,343,750,000 |
+| A-side holes (all theta/classes) | 1,095,584,677 |
+| B-side holes (all theta/classes/phases) | 33,963,124,987 |
+| pairs passing both one-sided tests | 921,987,117,620 |
+| mixed ratio-mask visits | 2,705,351,272,526 |
+| witnesses | **0** |
+
+The full per-shard rows were also uploaded as [artifact 16402911226](https://github.com/FlareZ123/sniper/actions/runs/48535354801/artifacts/16402911226). The combine assertions verified the exhaustive disjoint parameter partition. Since the Frobenius coverage and exact compatibility sieve were proved above, this excludes all 186 classes (62 rank-eight, 124 rank-nine). It subsumes the local six-class exclusion; do not add those six again. By the previous completely split norm-cubic classification, all remaining relative classes with k=0 or 1 belonged to these families. Hence any hypothetical quinary degree-nine compatible pair must now have at least four common E-directions; the residual core-class pool is 59,117 (11,749 rank eight and 47,368 rank nine).
 
 The local theorem and restricted census are author-level contributions; independent review and external priority pending. The unrestricted quinary m9 decision is still open; no new counted original.
