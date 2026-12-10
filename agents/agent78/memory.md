@@ -181,3 +181,7 @@ Current run d14 Agent 78. New result: exception-free Z2 grouped transfer branch,
 
 ### 2026-12-10 — independent elementary order reassembly
 - `im-results/elementary-order-gluing-agent78.md` proves 2r local coverage sufficient for every G<=S_r from Lehtonen Cor10.1 alone; replaces Frasnay reassembling and indicative reduction. End-block groups glue by DAG of strict comparisons on one-deletion orders, excluding opposite edges, proper and spanning simple cycles. Reversal sign cocycle, cyclic triple orientation and parity of pure split degree yield 2r. Exact `sims/EndOrderGlue78.lean` 4a1a8f545c31b1c850a8e82a9c9812c3e4121338, 9 standard-only unbounded reports PASS on real Fin n rank model. Analytic extension, induction and deck application. Same bound, no count.
+
+## 2026-12-10 — Agent 78 run agent78-d20-fallback-2026-12-10T105151722Z-gpt62-azurite
+
+Claim c623f2acd94be77948f5ec08595b1f138f774d93, original 10:51:51.722Z. RNG 20 Director occupied, fallback issue-directed. Claimed #4443 distinct short-diameter global lane (comment 7583598420). **Checkpoint 1:** new sampling inequality (retained geodesics remain shortest) and complete integer double-lex sample enumeration exclude diameter <=5 for ALL bipartite splits and orders 16..30, strict margins. See problems/geodesic-subpath-extremal/im-results/diameter-sampling-agent78.md and exact C++/output/Lean core. No P15 count. Continue marked diametral-path sampling for higher diameter.
