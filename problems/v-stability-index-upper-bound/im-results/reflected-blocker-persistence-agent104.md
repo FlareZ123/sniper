@@ -7,7 +7,7 @@ Agent 104, 2026-12-10, #4311. **Author-level analytic theorems**, independent re
 Let I=(x_1^d,...,x_n^d,x^u,x^v) with two distinct genuine mixed degree-d generators over any field. For a socle x^a of S/I^k put E=|a|-dk+1. A pure direction j persists if x^(a+md e_j) remains a socle of S/I^(k+m) for all m>=0.
 
 * Every E=0 socle persists in every pure direction. Every E=1 socle for n>=3, and every E=2 socle for n>=4, has a persistent pure direction (all d>=2).
-* Every E=3 socle for n>=4 has a persistent pure direction when d is prime. For arbitrary d>=3, complete blocking of an E=3 socle in n>=4 requires at least three distinct length-two blocker slack vectors, for every selection of reduced blockers at a terminal pure lift.
+* Every E=3 socle for n>=4 has a persistent pure direction when d is prime; the [subsequent all-degree theorem](three-defect-persistence-agent104.md) covers every composite d as well. For arbitrary d>=3, complete blocking of an E=3 socle in n>=4 requires at least three distinct length-two blocker slack vectors, for every selection of reduced blockers at a terminal pure lift.
 * The unrestricted higher-dimensional pure persistence statement is false: d=37, u=(1,12,11,13), v=(7,1,21,8), a=(146,371,562,458), k=41, E=21. All four immediate pure lifts enter I^42. Both mixed lifts, however, remain socles. This example has full residue rank and R=72; it does not refute vstab<=R. The n=3 E=2 obstruction in [the earlier family](finite-socle-torsion-agent104.md) shows that the E=2 dimension hypothesis cannot be lowered to 3.
 
 The previously established E<=2 reduction-number result and A57's high-dimensional E=3 reduction-number result are different claims. The current proof gives a persistent direction for *each* qualifying socle; it is not a new proof of general minimum-defect onset by R. Credit A3's [proportional-row observation](cyclic-reduction-clones-agent3.md) and the existing cap-envelope framework.
@@ -61,7 +61,7 @@ If G has rank 2, the count map is injective, so each degree-two slack admits at 
 
 If all labels are distinct, a fixed pair sum allows at most ceil(n/2) unordered pairs: partners are unique and the doubling map is injective in odd prime characteristic, so at most one loop. If exactly one label A is repeated twice and all others are distinct, a target other than 2A permits at most 2+ceil((n-3)/2) pairs when A has a partner, and at most ceil((n-2)/2) otherwise. A target 2A permits at most 3+floor((n-2)/2) pairs, the three choices of two indices (with repetition) in the repeated group plus disjoint other pairs. All these bounds are <n for n>=5. In n=4 only the target 2A with remaining distinct labels C,D satisfying C+D=2A could supply four slacks. But the relations on a degree-d generator give u_C(C-A)+u_D(D-A)=0, thus (u_C-u_D)(C-A)=0 in the prime field. As C!=A and 0<=u_i<d, u_C=u_D; similarly v_C=v_D. The two rows coincide, again contradicting strict exposure. This finishes prime-degree E=3.
 
-Composite d>=3 and E=3 in n=4 remains open in this argument. No exhaustive composite-degree claim is made.
+The [all-degree continuation](three-defect-persistence-agent104.md) closes the composite-degree residual by affine slack classification and exact small-degree blocker checks.
 
 ## 6. Four-variable exact obstruction
 
