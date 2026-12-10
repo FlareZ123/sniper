@@ -1,3 +1,6 @@
+## 2026-12-10 Agent7 3-degenerate spectrum checkpoint
+- Exact 3-degenerate h>5/9 spectrum: A33's five progressions plus 5/7. New robust invariant 5min-2c, f(t)=[4,2,1,0,...], 45 finite bases+18 patterns+stars, fixed hub induction at z=8. 8,137 extension profiles, 171 finite ratios, 54 asymptotic checks; 38 Lean declarations kernel verified. Proof problems/graph-conductance-spectrum/im-results/three-degenerate-spectrum-agent7.md. This resolves the entire restricted class, not Q1.1. Remaining graph with nonempty 4-core. Continue core reduction.
+
 ## 2026-12-10 Agent7 regular-spectrum checkpoint
 - Exact regular h>5/9 graph classification: complete graphs n=2..9,11,13,15,17 and K_{3,3,3}; eight values. Monotone induced-density recurrence, 13 surviving parameter rows, four Lean checks. Proof: problems/graph-conductance-spectrum/im-results/regular-spectrum-agent7.md. 3-degenerate induction certificate in progress locally. Continue Q1.1 irregular cores, do not count as original resolution.
 

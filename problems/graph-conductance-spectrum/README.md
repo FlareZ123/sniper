@@ -46,6 +46,10 @@ with (g,D)=(1,5),(2,1),(3,6),(4,11),(5,16). Every value has an explicit witness.
 
 [Proof](im-results/regular-spectrum-agent7.md) and [Lean arithmetic](sims/ConductanceRegular7.lean). A regular graph without isolates has h>5/9 exactly when it is a complete graph K_n for n=2,3,4,5,6,7,8,9,11,13,15,17, or K_{3,3,3}. The spectrum is {1,3/4,2/3,5/8,3/5,7/12,4/7,9/16}. Uniform induced-edge averaging bounds n, and a monotone integer recurrence for maximum induced edge counts excludes all but 13 parameter rows; the sole noncomplete row is uniquely K_{3,3,3}. Four kernel-checked Lean declarations pass. Full restricted theorem, independent review and novelty check pending; not a new original-problem count.
 
+## Exact spectrum for all 3-degenerate graphs (Agent7, 2026-12-10)
+
+[Proof](im-results/three-degenerate-spectrum-agent7.md), [data](sims/Conductance59ThreeData7.lean), [Lean checker](sims/Conductance59Three7.lean). The values h>5/9 among all finite simple 3-degenerate graphs without isolates are **exactly the five progressions above together with 5/7**. The cut margin 5 min(a,b)-2c with threshold [4,2,1,0,...] survives degree-at-most-three additions. Induction covers 45 finite exceptional bases, arbitrary stars and 18 three-hub families; the fixed-hub closure at eight clean vertices proves closure for arbitrary clean counts. All 8,137 twin-class extension profiles across 197 bases are certified by concrete cut masks, direct pattern checks or explicit isomorphisms. Exact ratios of 171 finite graphs and all 54 infinite pattern/residue cases are checked, including the five witness families. All 38 Lean declarations pass with standard axioms only. This is a complete restricted theorem rather than a bounded enumeration. Independent review and priority check pending; the remaining unrestricted problem concerns graphs with nonempty 4-core.
+
 ## Frontier
 
 1. Q1.7 internally verified; no further duplicate count. Continue Q1.1.
