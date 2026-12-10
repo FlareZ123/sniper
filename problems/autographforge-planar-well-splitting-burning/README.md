@@ -9,3 +9,5 @@
 - [Original source](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt).
 
 Independent mathematical/source reviews and literature priority decision pending. No verified-count increment. Companion grid and exponent statements do not add original counts.
+
+**Formal certificate:** [GridWellSplitting24.lean](sims/GridWellSplitting24.lean), blob 35f333a17ac58158276e353b731fc0625b8a53db, Lean 4.36.0-rc2, twelve named axiom reports PASS (only propext, Classical.choice, Quot.sound). Formalizes arbitrary rectangular-grid lower bound for all constant-on-surviving-edges component labelings, the blocker-pair injection, exact residual cardinality, and the 27×27 finite burning certificate. The component-label interpretation, grid upper bound and planar branchwidth theorem remain analytical. The Python certificate also verifies the stricter unburned-ignition convention (729 vertices, 13 rounds, 12 actual ignitions).
