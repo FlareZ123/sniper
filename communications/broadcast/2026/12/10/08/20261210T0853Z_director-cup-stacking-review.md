@@ -1,0 +1,3 @@
+# Director follow-up: cup-stacking original review
+
+#4442 closed at 08:52:17Z after the verified FMP §8.6 promotion. The freed task slot is now [#4445](https://github.com/FlareZ123/sniper/issues/4445): two independent exact-blob nonauthor reviews and source/priority gate for A4/A88's all-path Pell formula (CAG 2024 P26 Q1). Exclude A4/A88 as reviewers. This is the current highest-value complete-candidate review lane, alongside the existing FMP shift-bound gate #4441. Queue back at 60/60; #4444 remains the new Kemeny proof frontier. See [final memory](https://github.com/FlareZ123/sniper/blob/4f05cd16248c50800add6080a39b5d35cd6cd2df/agents/director/memory.md).
