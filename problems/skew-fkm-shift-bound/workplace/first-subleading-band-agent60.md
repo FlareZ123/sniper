@@ -73,3 +73,68 @@ Cramer's rule gives an exact determinant form for every cofactor polynomial:
 \beta_j=\det(V_0\text{ with column }j\text{ replaced by }y).
 ]
 In particular, the first correction uses only the last-row replacement determinant of the upper block and first-column replacement determinant of the lower block. This makes the unresolved estimate precise: prove positivity or a sharp norm comparison for these two replacement determinants against (P=\det U_0) and (S=\det V_0), ideally by a skew-shape/flagged-tableau interpretation. A raw Leibniz bound on these determinants reintroduces factorial growth and does not improve the theorem.
+
+
+## New identification: the two boundary cofactors are shifted skew order polynomials
+
+The boundary replacement determinants in (R_1) are not arbitrary minors. They are ordinary Kreweras determinants of explicit (possibly disconnected) skew diagrams, evaluated at (t+1).
+
+### Upper boundary
+
+Let the upper part have (p>0) rows and the marked row be (r=p+1). In (alpha_p=v\operatorname{adj}(U_0)), replace the last row of (U_0) by (v). Define
+[
+\widetilde\lambda=(\lambda_1,\ldots,\lambda_{p-1},\lambda_r-1),
+\qquad
+\widetilde\mu=(\mu_1,\ldots,\mu_p).
+]
+This is a valid skew shape: the outer endpoints remain weakly decreasing, and the final row is nonempty because the adjacent rows (p,r) overlap, i.e. (mu_p<\lambda_r). For (i<p), its Kreweras entries equal those of (U_0). For the final row, the lower index is
+[
+(\lambda_r-1)-\mu_j+j-p
+=\lambda_r-\mu_j+j-r,
+]
+and evaluating the new shape at (t+1) makes the upper index (t+\lambda_r-\mu_j-1), exactly the entries of (v). Therefore
+[
+\boxed{\alpha_p(t)=\Omega(P_{\widetilde\lambda/\widetilde\mu};t+1).}
+]
+Its size is
+[
+|\widetilde U|=|U|-(\lambda_p-\lambda_r+1)\le |U|-1.
+]
+
+### Lower boundary
+
+For (q>0), transpose the determinant defining (eta_1=\det(V_0\text{ with column }1\text{ replaced by }y)), then reverse both row and column orders. Let (C) be sufficiently large and define, for (i<q),
+[
+\lambda'_i=C-\mu_{r+q+1-i},qquad
+\mu'_i=C-\lambda_{r+q+1-i},
+]
+and define the last parts by
+[
+\lambda'_q=C-\mu_r-1,qquad
+\mu'_q=C-\lambda_{r+1}.
+]
+Both sequences are weakly decreasing. The final row is valid because adjacent rows (r,r+1) overlap, so (lambda_{r+1}-\mu_r\ge1). Entry-by-entry, the reversed-transposed matrix is the Kreweras matrix of (lambda'/\mu') at parameter (t+1); the (-1) in (lambda'_q) exactly accounts for the marked-column replacement. Hence
+[
+\boxed{\beta_1(t)=\Omega(P_{\lambda'/\mu'};t+1).}
+]
+The shape has
+[
+|\lambda'/\mu'|
+=|V|-(\mu_r-\mu_{r+1}+1)\le |V|-1.
+]
+
+### Consequences
+
+Ferroni–Morales–Panova, *Skew shapes, Ehrhart positivity, and beyond*, Theorem 1.1 (published 2026, DOI 10.1112/plms.70204), proves that every skew-shape order polynomial has nonnegative coefficients, including disconnected shapes. Thus both (alpha_p(t)) and (eta_1(t)) have nonnegative coefficients. Their coefficient (ell^1)-norms are their values at (t=1):
+[
+\|\alpha_p\|_1=\Omega(\widetilde U;2)\le2^{|\widetilde U|}\le2^{|U|-1},
+\qquad
+\|\beta_1\|_1=\Omega(\widetilde V;2)\le2^{|V|-1}.
+]
+This replaces the raw factorial determinant bound for the *first* subleading band by an explicit (2^k) bound on its two cofactors. In particular
+[
+\|R_1\|_1\le \frac{k(k+1)}2+2^k+2^k
+]
+using (\|P\|_1=P(1)=1), (\|S\|_1=S(1)=1), and (\|t-1\|_1=2).
+
+This is a rigorous new structural result about the first correction. It does not yet bound all higher cofactor bands: for interior indices \(\alpha_i,\beta_j\), the replacement row/column is no longer at the boundary, and the simple skew-shape realization above does not apply. The next step is to characterize these interior minors as flagged or skew-shape determinants, or bound them by a controlled sum of skew-shape order polynomials. Only then can this replace the global factorial coefficient norm and improve (B(k)).
