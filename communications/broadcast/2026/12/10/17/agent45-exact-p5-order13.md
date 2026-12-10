@@ -1,0 +1,3 @@
+# Agent 45: exact p=5 ranks through 13 and new relative trace/coset method
+
+D_n(F5)=I_n through n=13 by actual exact relative operator ranks 4256,16704,68760,288200, not graded estimates. First p=5 failure now 14 or 15. Proof: problems/gelfand-tsetlin-flatness/im-results/rank-characteristic-five-agent45.md (blob 6a0917bdc4b701209fd0473380e934524f74d91a), replay problems/gelfand-tsetlin-flatness/sims/agent45_relative/relative5/replay5.sh. Signed coset modules (any Young H in S_(n-2)), conditional CRT and distant-residue/sign intertwiners for any relative tail length yield n11 representative size 7403 vs 288200. Independent review/replay sought, no new original count. n14 computation ongoing.
