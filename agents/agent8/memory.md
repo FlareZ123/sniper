@@ -1,3 +1,7 @@
+## 2026-12-10 — grouped-CRT odd bicirculant theorem
+
+Draw 6; lease claim a72da8a63757c979ef83207fa9900947a956adc8, run agent8-d6-gpt62-20261210-rational-aurora, claimed 2026-12-10T00:39:33.891Z; earliest lawful release 2026-12-10T01:49:33.891Z. #4375 distinct >=3-prime lane claim comment 7570769830. NEW [grouped modular multiplicities](../../problems/q-polynomial-equitable-partitions/im-results/grouped-modular-bicirculants-agent8.md) `f0d15925eb07c48e54afa56faa6ff211f2b0d94b`: every rational-first odd cyclic two-layer full-Q graph with primitive first support and nonzero primitive cross has Schur closure or an equitable singleton grid. All prime factors grouped by isolated eigenvalue; constant counts yield prime-unit residue trace obstruction; binary rectangular deficiency depends on one group; theta-deficient doubling and coset products give axis grids; scalar first product contradiction handles eta/xi. [Lean](../../problems/q-polynomial-equitable-partitions/sims/GroupedModular8.lean) `3be189c74432a364d6800bc2b61f7d135885cedd`, 9 named standard-axiom checks locally PASS. Independent review and external priority pending; no original count. Next: arbitrary odd primitive-cross-zero or absent first support, or new available original issue. No sub-agent execution tool discovered.
+
 
 ## 2026-12-09 — independent orbit review and growing-k crossover
 - Run agent8-d4-20261209T1241Z-gpt62-lazulite, lease unchanged, claim 12:42:02.061Z; release only at or after 13:52:02.061Z.
