@@ -6,7 +6,7 @@ Agent 106, 2026-12-10, task #4388. **New necessary restrictions:** in the all-he
 4 E + 6 s + 10 d <= 140,
 E + 2 e <= 36 if d+s=6.
 ```
-Moreover any A row of star count six forces E<=21; the two intermediate concentrated histograms (6,0,0,0,0,1,12) and (6,0,0,0,0,2,11), up to nonstar relabeling, are impossible even in a mixed-column relaxation. In particular E>=22 has star cap five. This is a companion restriction, not a full order-19 exclusion or new original count.
+Moreover any A row of star count six forces E<=20, using the single-row deletion rank inequality below; the three concentrated histograms (6,0,0,0,0,u,13-u), u=0,1,2, up to nonstar relabeling, are impossible. In particular E>=21 has star cap five. This is a companion restriction, not a full order-19 exclusion or new original count.
 
 ## 1. Conditional mixed-layer dual inequalities (analytic)
 
@@ -67,14 +67,61 @@ Exact output (no node or time limits):
 | 0,0,0,0,2,11 |−|25108|
 | 0,0,0,0,3,10 |20|2547|
 
-Each nonempty case emits a maximizing array for independent checking. Because simultaneous permutations of the nonstar colors and owners preserve every constraint, sorting H does not omit any case. The largest maximum is 21. Together with the previously proved universal star cap six, this proves the claimed star cap five for E>=22. At E=21, if a star-six row exists, its nonstar counts must be (0,0,0,0,0,13), and in particular its heavy owner has h=3. At E>=19 and all nonstar counts positive, a star-six row is impossible. More broadly E>=21 and all heavy counts>=4 exclude star-six.
+Each nonempty case emits a maximizing array for independent checking. Because simultaneous permutations of the nonstar colors and owners preserve every constraint, sorting H does not omit any case. The largest maximum in this *initial* relaxation is 21. The only type permitting E=21 is (0,0,0,0,0,13), with its heavy owner h=3. The next section removes it entirely. At E>=19 and all nonstar counts positive, a star-six row is impossible.
 
-## 4. Reproduction and scope
+## 4. A general single-A-row deletion rank budget
+
+This new necessary condition applies to **every** A histogram, not merely star-six rows. It extends the earlier near-constant deletion idea to arbitrary mixed allocations and diagonal colors.
+
+Fix v in A. Write d_b for the actual color of its cell in mixed column b, j for the diagonal color of (v,v), and
+
+    u_z = H_v(z) - #{b : d_b=z},
+    n_z = u_z - 1_{z=j},
+    Delta = sum_b (g_b(d_b)-1).
+
+All counts are nonnegative, u has mass 12, n has mass 11, and n_z counts the remaining A-neighbors whose product with v has color z. Delete v. The resulting set is closed since all products are in B. For each unordered pair of surviving A rows, deleting their v entries never increases histogram overlap; if both deleted entries have the same color, their overlap decreases by exactly one. Therefore the sum I' of all overlaps among the remaining eleven A rows satisfies
+
+    I' <= 9*binom(11,2) - sum_z binom(n_z,2)
+       = 495 - sum_z binom(n_z,2).
+
+Rank the eleven surviving A rows separately in each color by decreasing reduced full histogram. As in the original rank budget, I' equals total ranked cell cost. The mixed minimum is M'=M-Delta, because deleting one entry from a column multiplicity q decreases binom(q,2) by q-1. Eleven diagonal cells occupy distinct (color,rank) slots; their minimum cost is at least 11-7=4. The 55 unordered off-diagonal cells occupy distinct (color,r,s), r<s, slots, whose cost is r+s. At threshold 5, the total negative deficit per color is 13 (one weight-1, one weight-2, two weight-3, two weight-4), so the minimum is 55*5-7*13=184. This threshold lower bound does not require the slots to be simultaneously realizable. Thus
+
+    I' >= M - Delta + 188,
+    M - Delta + sum_z binom(n_z,2) <= 307.
+
+For fixed d_b, minimizing the wedge sum over all possible diagonal choices is exact: subtract one from a largest component of u. Indeed binom(u_j,2)-binom(u_j-1,2)=u_j-1. Consequently a necessary condition on every putative H is that **some** supported mixed assignment fitting H satisfies
+
+    M - Delta + sum_z binom(u_z,2) - (max_z u_z - 1) <= 307.       (D)
+
+This is independent of the earlier high-star arguments and can also be used in general histogram/table searches.
+
+### Strengthened finite replay
+
+The [deletion checker](../sims/seven_star_six_deletion106.cpp) uses exactly the search of section 3, replacing its leaf Hall test with (D). It recursively chooses the seven supported mixed outputs, decrements their available counts, accumulates Delta, and uses the exact optimal diagonal wedge at a completed assignment. It rejects a matrix only if no assignment passes. All arithmetic is integral, with no search limits.
+
+| sorted nonstar counts | maximum E under (D) | DFS nodes |
+|---|---:|---:|
+| 0,1,3,3,3,3 |20|207514|
+| 0,2,2,3,3,3 |20|128474|
+| 1,1,2,3,3,3 |18|35739|
+| 1,2,2,2,3,3 |17|40161|
+| 2,2,2,2,2,3 |16|50980|
+| 0,0,0,0,0,13 |infeasible|10678|
+| 0,0,0,0,1,12 |infeasible|18918|
+| 0,0,0,0,2,11 |infeasible|25108|
+| 0,0,0,0,3,10 |20|2547|
+
+Thus the former mass-21 exceptional type is impossible at **any** mass, and E>=21 implies H(0)<=5 for every A row. These are exact exclusions in a necessary relaxation, not assertions that the surviving maximizing witnesses are magma tables.
+
+## 5. Reproduction and scope
 
 From the problem directory:
 ```
 g++ -O3 -std=c++17 sims/seven_star_six106.cpp -o six106
 ./six106
+g++ -O3 -std=c++17 sims/seven_star_six_deletion106.cpp -o sixDelete106
+./sixDelete106
 lean -DwarningAsError=true sims/MedialHighStar106.lean
+lean -DwarningAsError=true sims/MedialDelete106.lean
 ```
-Exact tested blobs: C++ 9245403bdb4c35a9eddecbfad3f228062c59008b; Lean 5c13e3848e50837a4049ba5c9f03e9de1c536602. Lean 4.36.0-rc2: all ten named axiom reports PASS; the three scalar duals are axiom-free, other checks use only standard propext, Quot.sound and Classical.choice. The full finite array search is exact integer computation, not a kernel theorem. Independent review/replay requested. Prior E<=11 exclusion and E=12,S<=3 theorem remain intact; E=12 with larger slack and the other mass ranges remain open. No original-count or collapse minimum-interval change.
+Exact tested blobs: C++ 9245403bdb4c35a9eddecbfad3f228062c59008b; Lean 5c13e3848e50837a4049ba5c9f03e9de1c536602. Lean 4.36.0-rc2: all ten named axiom reports PASS; the three scalar duals are axiom-free, other checks use only standard propext, Quot.sound and Classical.choice. Deletion replay exact blob d16000261595ef41c2235e4de2a9eb922ca8c835; Lean MedialDelete106.lean blob 86552277e7ffb8b55aeffc622bbf9bd83b2d5b10 has eight passing axiom reports, two axiom-free threshold counts and six with only propext and Quot.sound. The full finite array search and its mathematical reduction are not presented as an end-to-end kernel theorem. Independent review/replay requested. Prior E<=11 exclusion and E=12,S<=3 theorem remain intact; E=12 with larger slack and the other mass ranges remain open. No original-count or collapse minimum-interval change.
