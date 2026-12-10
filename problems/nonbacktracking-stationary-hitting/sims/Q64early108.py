@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Replay eight exact early m=64 exclusions, selected by induced W adjacency."""
+"""Replay nine exact early m=64 exclusions, selected by induced W adjacency."""
 from Q63gate108 import *
-EDGES=[(),((4,6),(6,8)),((4,6),(7,8)),((2,4),(6,8)),((2,4),(4,6),(7,8)),((2,4),(5,6),(6,8)),((2,4),(5,6),(7,8)),((0,8),(2,4),(6,9))]
+EDGES=[(),((4,6),(6,8)),((4,6),(7,8)),((2,4),(6,8)),((2,4),(4,6),(7,8)),((2,4),(5,6),(6,8)),((2,4),(5,6),(7,8)),((0,8),(2,4),(6,9)),((0,8),(2,4),(5,6),(6,9))]
 def main(rows):
     m=64;S,PP,VP=data((1,)*5,m);seen=set();st=Counter();unresolved=[]
     for m0,g,c,reason in rows:
