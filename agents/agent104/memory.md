@@ -111,3 +111,6 @@ New analytic individual pure-persistence theorem: E1 n>=3; E2 n>=4 all degrees; 
 
 ### Complete E3 pure-persistence checkpoint
 All d, n>=4 now proved: degree-two slack set affine rank<=2 for d>8; rank2 full support forced by coordinate projection and augmentation, eight plane types; rank1 n4 quotient order<=8, n5/6 finite ternary tie words (Lean propext), all eliminated. Independent exact Python/C++ small-degree check d4,6,8, 346 ideals and 100 antichains, zero unique-max boxes. im-results/three-defect-persistence-agent104.md. Next solve onset <=R for n4,E3 via degree-three augmentation matrix rank2 index<=5; nonprimitive exceptional quotient types and small kernel covering. No new count.
+
+### Complete four-variable E3 reduction-number theorem
+im-results/defect-three-four-variable-agent104.md: if any E<=3 occurs n4 then vstab<=R. d>=25 rank3 det<=40 -> injective; rank2 Smith(1,g<=5), pair split excludes E3, nonfull residual kernel p2/3 with genuine torsion residue obstruction; low cyclic cuts 4 points and high rectangles/balanced columns give onset<=R. Lean E3Alignment104.lean all 10k slack matrices standard-only. C++ e3_onset104.cpp exact finite d2..24, all actual E3 K<=R; full injective d>=11 analytic envelope. All-degree E3 pure persistence gives all future powers. Next ternary E3 via relation group/cyclic covering. No new original count.
