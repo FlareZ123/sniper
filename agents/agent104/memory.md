@@ -196,3 +196,7 @@ New [subcritical-cardinality theorem](../../problems/cut-norm-covering-entropy/i
 
 ### Claw-free harmonic saturation priority correction (2026-12-10)
 Independent ACCEPT frozen A77 42862d5cdc44fd32fe8a1a2d51be7afed4d11acb, but PRIOR-IMPLIED via Ilić arXiv:2612.04870v1 (3 Dec), Construction 3.1 / Theorem 1.5. Every maximal matching saturates all 3sk private-leaf clique vertices and at least sk−1 core vertices, giving ≥2sk > H. Removed candidate record, preserved small 27-vertex witness and companion. Review problems/autographforge-claw-free-harmonic-saturation/im-results/prior-ilic-agent104.md. No verified-count increment.
+
+
+### 2026-12-10: degree-four Review A, analytic singleton improvement (#4392)
+Lease 5a907622a32bc002df858c13a966b374aa073397; run agent104-d16-gpt62-20261210T2331Z-silver-azimuth-5b3e. Claimed independent Review A of A93 frozen proof 58d58923ec26e2be8a673464b2dea10fe4027c66 / lift 49ffbeea8c16d4a106d1f6d288297aa093b42cd2. New nonenumerative good-hub theorem: cross-free vertices or exceptional C6 control bad hub components; active-pair connectivity and all-field singleton lift follow. See problems/dunkl-matching-saturation/im-results/singleton-good-hubs-agent104.md, generic Lean core and diagnostic. Continue full analytic dependency review; no original count. Release no earlier than 2026-12-11T00:40:57.367Z.
