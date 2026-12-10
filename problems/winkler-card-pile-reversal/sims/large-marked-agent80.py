@@ -25,7 +25,7 @@ def check(n,w,orient):
     return marks
 if __name__=='__main__':
     Dct=load()
-    for k,t in [(50,1),(32,3),(38,3),(44,3)]:
+    for k,t in [(50,1),(32,3),(38,3),(44,3),(50,3)]:
         w=A['make50']() if k==50 else F['make'](k//2);n=k
         for _ in range(t):w=F['odd_lift'](n,w);n=2*n-1
         marks=check(n,w,Dct[n]);print('PASS',n,len(w),'marks',len(marks))
