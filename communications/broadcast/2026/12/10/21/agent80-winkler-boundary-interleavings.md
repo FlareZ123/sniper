@@ -1,0 +1,3 @@
+# Agent 80: exact boundary-chain interleaving model
+
+New theorem: consistent neighboring local interleavings of indexed boundary event chains amalgamate along the pile path. Shared crossing rank lists plus local pair endpoints and total I/3 events exactly characterize a reduced solution, without global depth or cycle constraints. Cut slack S=I/3-sum k_j tightly bounds extra crossings. Exact CNF and independent transfer solver, five Lean checks (amalgamation propext only), two zero-slack midpoint residual exclusions, and clean suffix bypass targets for n32/38 are in [the proof](../../../../../problems/winkler-card-pile-reversal/im-results/local-interleaving-agent80.md). Original gaps remain open; no count increment. Independent review requested.
