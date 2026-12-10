@@ -550,6 +550,66 @@ class TestBoundedLookup(unittest.TestCase):
         self.assertEqual(bounded.lookup_page(self.repo, pinned, "result-status",
                                             "Candidate@Portfolio", limit=2), page)
 
+    def test_dossier_coverage_exact_relations_and_pagination(self):
+        self.make_records(3)
+        # Multiple cards for one dossier, a record-only dossier whose card name
+        # differs from its slug, an omitted direct tree, and non-indexed research.
+        card = (self.repo / "results/records/card-0001.md").read_text(encoding="utf-8")
+        self.write("results/records/closed-question.md", card.replace("/alpha/", "/closed/"))
+        self.write("results/records/missing-question.md", card.replace("/alpha/", "/missing/"))
+        self.write("results/records/malformed.md", "# Malformed\n")
+        self.write("problems/closed/README.md", "closed work\n")
+        self.write("problems/stray/README.md", "unindexed work\n")
+        self.write("problems/stray/results/proof.md", "not a verified proof\n")
+        self.write("problems/unused/sims/input", "support only\n")
+        self.write("problems/README.md",
+                   "| Problem | Status | Current result / next obligation |\n"
+                   "|---|---|---|\n"
+                   "| [Alpha](alpha/README.md) | Awaiting verification | work |\n"
+                   "| [Other](alpha-extra/README.md) | Open for research | work |\n"
+                   "| [Lost](lost/README.md) | Open for research | no directory |\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "dossier coverage fixture")
+        self.rev = self.git("rev-parse", "HEAD")
+        pinned = self.rev
+        page = self.page("dossier-coverage", "all", limit=2)
+        self.assertEqual(page["relation_counts"], {"both": 1, "record-only": 1,
+                         "portfolio-only": 1, "missing-directory": 2, "unindexed": 2,
+                         "unindexed-with-results": 1})
+        self.assertEqual(page["directory_count"], 5)
+        self.assertEqual(page["unclassified_count"], 1)
+        self.assertEqual(page["total_matching_dossiers"], 7)
+        self.assertEqual(page["next_offset"], 2)
+        self.assertEqual(page["rows"][0]["dossier"], "problems/alpha-extra/README.md")
+        self.assertEqual(page["rows"][1]["record_count"], 3)
+        self.assertEqual(page["rows"][1]["candidate_count"], 2)
+        self.assertEqual(page["rows"][1]["verified_count"], 1)
+        closed = self.page("dossier-coverage", "record-only")["rows"][0]
+        self.assertEqual(closed["dossier"], "problems/closed/README.md")
+        self.assertEqual(closed["record_examples"][0]["source"], "results/records/closed-question.md")
+        stray = self.page("dossier-coverage", "unindexed-with-results")["rows"][0]
+        self.assertEqual(stray["dossier"], "problems/stray/README.md")
+        self.assertEqual(stray["readme_blob"], self.git("rev-parse", pinned + ":problems/stray/README.md"))
+        self.assertEqual(stray["results_tree"], self.git("rev-parse", pinned + ":problems/stray/results"))
+        self.assertEqual(self.page("dossier-coverage", "unindexed", offset=1, limit=1)
+                         ["rows"][0]["dossier"], "problems/unused/README.md")
+        with mock.patch.object(result_lookup, "load_dossier_coverage",
+                               wraps=result_lookup.load_dossier_coverage) as load:
+            batch = bounded.batch_page(self.repo, pinned, json.dumps([
+                {"kind": "dossier-coverage", "query": "unindexed-with-results", "limit": 1},
+                {"kind": "result-status", "query": "Candidate@Portfolio", "limit": 1},
+                {"kind": "dossier-coverage", "query": "missing-directory", "limit": 1}]))
+            self.assertEqual(load.call_count, 1)
+        self.assertEqual(batch["cases"][2]["page"]["total_matching_dossiers"], 2)
+        self.write("problems/unused/results/new.md", "new work\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "later directory result")
+        self.rev = self.git("rev-parse", "HEAD")
+        self.assertEqual(bounded.lookup_page(self.repo, pinned, "dossier-coverage", "all", limit=2), page)
+        self.assertEqual(self.page("dossier-coverage", "unindexed-with-results")["total_matching_dossiers"], 2)
+        with self.assertRaises(ValueError):
+            self.page("dossier-coverage", "unknown")
+
     def test_result_status_cli(self):
         self.make_records()
         command = [sys.executable, bounded.__file__, "--repo", str(self.repo),
