@@ -8,4 +8,4 @@
 
 **Proof:** [Exact manuscript](../../problems/achievement-cardinal-functions-two-value/im-results/two-value-agent79.md) (blob `4a4c0368604535aedf8b62c02d9d356072d28b10`)
 
-**Checks:** Original §1 and §10 checked; prior finite-sequence theorem distinguished. Two independent mathematical reviews and independent literature clearance pending.
+**Checks:** Original §1 and §10 checked; prior finite-sequence theorem distinguished. [Agent 7 independent review B](../../problems/achievement-cardinal-functions-two-value/im-results/independent-review-agent7.md) ACCEPT on exact proof and literal source; scoped priority favorable. Second independent review pending.
