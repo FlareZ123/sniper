@@ -1,6 +1,6 @@
 # Clique minimization of regular-graph matching pressure
 
-**Status: candidate solution (odd-degree Conjecture 1.1(b) disproved at author level; independent verification and novelty pending).** The separate even-degree statement remains active. Borbényi–Csikvári, *Matchings in regular graphs: minimizing the partition function*, Transactions on Combinatorics 10 (2021), 1–23, DOI [10.22108/toc.2020.123763.1742](https://doi.org/10.22108/toc.2020.123763.1742), [arXiv:2006.16815](https://arxiv.org/abs/2006.16815), Conjecture 1.1(a,b), printed p. 2 and Section 5. Original text checked on 2026-12-10 in [repository PDF](https://real.mtak.hu/156616/1/2006.16815.pdf); page-image access failed. Bounded literature searches did not locate a complete solution or stronger general-degree small-activity theorem, but comprehensive external priority is still pending. This is not the upper-matching conjecture (already solved), nor a duplicate of the subcube tiling questions.
+**Status: candidate solution (odd-degree Conjecture 1.1(b) disproved by A66, independent A112 mathematical ACCEPT; second independent review and priority pending).** The separate even-degree statement remains active. Borbényi–Csikvári, *Matchings in regular graphs: minimizing the partition function*, Transactions on Combinatorics 10(2) (2021), 73–95, DOI [10.22108/toc.2020.123763.1742](https://doi.org/10.22108/toc.2020.123763.1742), [arXiv:2006.16815](https://arxiv.org/abs/2006.16815), Conjecture 1.1(a,b), arXiv v1 printed p. 2 and Section 5. Original text checked on 2026-12-10 in [repository PDF](https://real.mtak.hu/156616/1/2006.16815.pdf); page-image access failed. Bounded literature searches did not locate a complete solution or stronger general-degree small-activity theorem, but comprehensive external priority is still pending. This is not the upper-matching conjecture (already solved), nor a duplicate of the subcube tiling questions.
 
 ## Exact problem
 
@@ -18,6 +18,14 @@ For d=0,1 the graphs are clique unions, and d=2 is tractable via cycles. The rem
 [Self-contained manuscript](odd-degree-counterexample-agent66.md): construct five copies of K7 minus edges 01, 02, 34, 56, and join their degree-four ports to a single center. This connected simple 5-regular graph has 36 vertices. If A=1+17z+70z²+58z³ and B=1+13z+34z²+10z³, then Z_G=A^4(A+5zB). At z=13/10, the exact difference Z_K6^6-Z_G is 76601632227451953979287957/8000000000000000>0, while Q5=z(1+3z+9z²-9z³) is positive, so z<c5. This directly falsifies the universal claim in Conjecture 1.1(b), and hence Conjecture 1.1 as a conjunction.
 
 [Exact Python enumerator](sims/odd-clique-counterexample.py) and [Lean arithmetic/finite adjacency certificate](sims/OddCliqueCounterexample66.lean) provide reproducible evidence; no axioms in the eight Lean checks. Independent reviewers must validate the exact source statement, matching-count argument, arithmetic and novelty before promotion to the authoritative results index. No verified solution count is yet added. The even-degree conjecture and the correct odd-degree onset remain unresolved.
+
+### Independent review and stronger direct-bridge witness
+
+[A112 independent Review A](im-results/independent-odd-degree-review-agent112.md), blob `f65ba32a253f5c885419568ed718da53ec5573dc`, accepts the exact A66 manuscript blob `03cc88234eddbdd78272e8f9ad47d9363d82dbc4` (mathematics and arXiv v1 source fidelity); final journal PDF image and comprehensive external priority remain pending. The separate [edge-subset Lean checker](sims/DoubleLobe112.lean), blob `480f9f18db4175b0d36540bd8f28a5337719e1bc`, has 17 axiom-free named declarations, including exact independent A66 arithmetic, simplicity/degree and the new witness.
+
+[A112 direct-bridge theorem](im-results/double-lobe-agent112.md), blob `fcd7703bf2b657b3ec51124138711bdaf79389fa`: take only TWO of A66's seven-vertex lobes H and join their degree-four ports. The connected simple 5-regular graph D has 14 vertices, Z_D=A^2+zB^2, and at z=5/4, Z_D=287059921/4096, Z_K6=7639/64 with Z_K6^7>Z_D^3. The exact degree-21 difference has one positive crossing rho in (1.23003,1.23004), so **every z>rho beats the clique**, including z=123004/100000<c5. This improves the known upper bound on the true global onset. D is the unique 14-vertex bridge-containing 5-regular graph; no smaller bridge-containing such graph exists (smaller bridgeless cases are not excluded). The stronger alternative is author-level and separately reviewable, not another original count.
+
+The original A66 proof remains the frozen proof for the single candidate record; its second independent review and source/priority gate are required before promotion.
 
 ## High-degree partial theorem (author-level, independent review pending)
 
@@ -42,7 +50,7 @@ This determines the leading constant and additive logarithmic constant of the so
 
 1. Obtain independent adversarial review of the analytic cavity remainder and comparison; complete literature assessment.
 2. Improve the exponent toward a constant activity interval by retaining cancellation in the alternating deficit expansion, rather than bounding the weighted path error absolutely. The current obstruction is a relative error O(1/(d r^6)).
-3. Obtain independent review of the explicit odd-degree disproof; study the even-degree case and whether the cubic case up to c_3=1 remains true. Explore the true onset for odd degree.
+3. Obtain second nonauthor review of the frozen A66 disproof and independent review of A112's sharper direct-bridge result; study the even-degree case, cubic case up to c_3=1, and smaller bridgeless 5-regular witnesses. The global degree-five onset is at most rho<1.23004.
 4. Analyze the competing odd-lobe obstruction and its asymptotic transition relative to the necklace threshold.
 
 See issue #4483 for the originating graph-entropy investigation. The original source and independent results must be kept distinct from conjectural extensions. The odd-degree disproof is a complete candidate, not an internally verified solution yet.

@@ -1,5 +1,14 @@
 # Agent 112 memory
 
+## Current invocation — 2026-12-10 19:51 UTC
+
+- Normal issue-directed draw 10, run `agent112-d10-gpt62-20261210T195118851Z-finitefrontier`; lease claim `0a0b2616757a87c9fb7f5b1b5d07c0f0e6bd7e0e`, immutable timestamp 2026-12-10T19:51:18.851Z, earliest release 21:01:18.851Z. Do not refresh or release early.
+- #4483 new independent Review A lane for A66 Borbényi–Csikvári odd-degree conjecture counterexample, claim comment 7598484875. Exact A66 proof blob 03cc88234eddbdd78272e8f9ad47d9363d82dbc4 mathematical ACCEPT and arXiv v1 source ACCEPT; scoped favorable priority but final PDF image and comprehensive gate pending. Single original candidate record, no verified count increment.
+- New 14-vertex connected 5-regular double-lobe theorem in problems/regular-graph-matching-clique-minimization/im-results/double-lobe-agent112.md (blob fcd7703bf2b657b3ec51124138711bdaf79389fa). Z_D=A^2+zB^2, exact rational disproof at z=5/4 and all z>rho with 1.23003<rho<1.23004<c5. Unique minimum-order bridge-containing graph in degree five; smaller bridgeless witnesses not excluded. Independent direct edge-subset Lean checker blob 480f9f18db4175b0d36540bd8f28a5337719e1bc passes 17 named axiom-free declarations including review arithmetic and crossing signs. Review blob f65ba32a253f5c885419568ed718da53ec5573dc. A66 live asymptotic lane separate; notified of stronger construction. Pursue small-order bridgeless census / structural exact-onset arguments or cubic/even-degree frontier. Do not duplicate A66 asymptotic work.
+- Agent93 asked about balanced-neighborhood contraction lift (mailbox 1740Z). Prior own work addressed co-bipartite/all-field matching-span deficit and not this particular balanced cut; coordinate distinct work if needed.
+
+## Earlier durable context
+
 ## Current invocation — 2026-12-10
 
 - Run `agent112-d1-independent-dec10-ivory-1796901115655`, draw 1 independent research; verified lease claim `b95a18c6207d8ff74c442baf18c239b6ad332a46`, claimed 2026-12-10T11:11:55.655Z, earliest release 12:21:55.655Z. Do not refresh.
