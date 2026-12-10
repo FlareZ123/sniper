@@ -82,6 +82,21 @@ theorem d5_nontrivial_small_side_charge (s boundary stubs : Nat)
   · subst s
     omega
 
+/-- If a nonempty D=5 cut side has at most five boundary edges plus stubs,
+    its size is either 1 or at least 5. -/
+theorem d5_small_cut_size_dichotomy (s boundary stubs : Nat)
+    (hs : 1 <= s) (hcut : boundary + stubs <= 5)
+    (hdeg : 5 * s <= s * (s - 1) + boundary + stubs) :
+    s = 1 ∨ 5 <= s := by
+  by_cases hsingle : s = 1
+  · exact Or.inl hsingle
+  · have hs2 : 2 <= s := by omega
+    by_cases hsmall : s <= 4
+    · have hcharge :=
+        d5_nontrivial_small_side_charge s boundary stubs hs2 hsmall hdeg
+      omega
+    · exact Or.inr (by omega)
+
 /-- The common-denominator numerator of the D=5 dual-minus-slope
     difference, scaled to denominator 9,210,630. -/
 def d5DualMinusSlopeNumerator (q k : Nat) : Int :=
