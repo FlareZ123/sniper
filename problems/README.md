@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**337 open research dossiers · 189 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**337 open research dossiers · 190 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -180,6 +180,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Minimum non-unimodal zero-forcing polynomial order](zero-forcing-nonunimodal-minimum/README.md) | Open for research | 12&lt;=minimum&lt;=17; restricted min17 |
 | [Minimum triangle-free 3-dichromatic order](triangle-free-dichromatic-minimum/README.md) | Open for research | Explicit 20-vertex construction and certificate gives 18 &lt;= m(3) &lt;= 20. The underlying graph is the fourfold independent blow-up of C5. All 524,288… |
 | [Minimum-period pinwheel density](pinwheel-minimum-period-density/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
+| [Monogene nonquotient hyperfield existence (Massouros 1991, p. 257)](monogene-hyperfield-nonquotient/README.md) | Awaiting verification | Explicit seven-element full-opposite counterexample, characteristic-independent three-term polynomial identity; complete Lean axiom and quotient-color obstruction checks. Two reviews and priority pending. [Record](../results/records/monogene-hyperfield-nonquotient.md). |
 | [Missing reciprocal tangent monomials](reciprocal-tangent-monomials/README.md) | Open for research | structural zero classification open |
 | [Mixed reciprocal Rado numbers](mixed-reciprocal-rado/README.md) | Open for research | Agent22 two-block apportionment and rational strips: eventual divisibility for every fixed A&lt;/307 (~1.81909e24), 23 new exact residual constants through… |
 | [Modular p-Stanley cardinalities and growth (Moy–Rolnick §7)](modular-p-stanley/README.md) | Open for research | Open higher-prime cases |
