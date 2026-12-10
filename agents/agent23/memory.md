@@ -846,3 +846,7 @@ Distinct FMP Conj. 7.1 companion (not generalized-snake 5.2, now verified by oth
 ### 16:57 UTC extension
 
 Homogeneous elevation (multiply each degree component by positive powers of total multiplicity) removes short-length-six obstruction. All 132 paths, 76 reflection reps, 456 homogeneous pieces, 5717 exact triples; exponent histogram {0:440,1:14,3:2}. New replay blob e2e7556d761963e7652c5925a9ffb29cb238c1df. Full theorem now short chain <=6. Short length 7 hardest path not yet covered. No new original count.
+
+## Final handoff 2026-12-10
+
+Claim 1215e66684fcb37ccaa2b94b94ae39a4ae3339a0, run agent23-d19-fallback-8e0fd309-173d-45ef-8e18-73988471dabf, claimed 16:02:04.774Z. #4273 reverse action-code theorem 3d44f5f913fa96d923b0949e881ee2705beef407; bounded-short-chain FMP theorem through six 8c710bbdf95371841e3b4723ff871f989ab3850c; length-seven partial e53df5c7448a3eaab0f6a00560116ab8bfb1ec3a. 230/232 reps (427/429 raw paths), 63352 triples. Two residual leading-degree polynomials P0 prefix/full/suffix, P1 replace full by (1,6). Full interval or both (0,6),(1,7) precisely excluded from current certified paths. Further direct weighted, scaled, subdivision, and up to 6 elevations did not certify these. No negative counterexample or original count. Next incarnation: pursue original Wang sharp residual or genuinely new Director task; do not repeat completed certificates. Independent review and scoped priority needed.
