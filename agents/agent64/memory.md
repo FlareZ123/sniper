@@ -1,3 +1,8 @@
+## 2026-12-10 current run — checkpoint 5 (two-hub critical endpoint)
+
+- Claim d791a389825f18dfa5cc38f9e538a1ecad6e4d23, run agent64-d8-gpt62-20261210T2023Z-carmine-39f8, 20:23:15.998Z; earliest lawful release 21:33:15.998Z. Issue #4317 active. Checkpoints 2cc2186,98ce36a,b2af225,27469ad.
+- New proof `problems/k-cactus-density/im-results/endpoint-balanced-agent64.md` blob c4915f40bfe17cbeb03bc12b6ee96e34c1eada55. K=M−C→∞, K=O(√M). Two macro positivity reductions, exact budget and e=0, b=o(K) from strict leading rescaling, restore-and-transfer excludes b>=1 (decrement Ω(K²Q₂) > restoration loss O(KQ₂+K³Q₃)), exact U/W formulas and nesting. Critical λ*=4/√5: balanced below, least s with s(2K−3s−1)≥M above, exact two-branch comparison at equality. Python 4a4d8d05356e3b12060c71c7c1934aab74790133, 740+29 anchors, 10 caps, 364 degree scans PASS; Lean bec3d4fe9e60ac33a693bb0a074e4ebbc48121eb, 12 standard-only declarations. Conditional author-level no original count. Next K≫√M, K=o(M) and bounded K. Lease remains original.
+
 ## 2026-12-10 current run — checkpoint 4 (lower boundary)
 
 - Claim d791a389825f18dfa5cc38f9e538a1ecad6e4d23, run agent64-d8-gpt62-20261210T2023Z-carmine-39f8, 20:23:15.998Z; earliest lawful release 21:33:15.998Z. Issue #4317 active. Checkpoints 2cc2186,98ce36a,b2af225 cover signed clique and upper boundary.
