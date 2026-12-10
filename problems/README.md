@@ -269,7 +269,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Square-path liminal threshold](liminal-square-path-threshold/README.md) | Open for research | sharp linear order, exact constant open |
 | [Steady words from lists of size four](steady-list-words/README.md) | Open for research | Candidate partial theorem |
 | [Stein row-Latin transversals (MO 518350)](row-latin-transversal/README.md) | Open for research | Order-independent deficiency bound: affirmative answer to the simpler task preceding BCS Problem 5.3. For arbitrary bipartite perfect matchings with… |
-| [Stirling-permutation lucky polynomial (Colmenarejo et al. P46–51)](stirling-lucky-polynomials/README.md) | Open for research | P47 unimodality open |
+| [Stirling-permutation lucky polynomial (Colmenarejo et al. P46–51)](stirling-lucky-polynomials/README.md) | Open for research | P47 unimodality open; displacement-image growth companion: log(M_n/n!)=O(n^(3/4) log^(3/4) n), exact scale open |
 | [Strong rainbow connection near Dirac density](dirac-strong-rainbow/README.md) | Open for research | Partial; review/priority pending |
 | [Strongly clear matrices over binary local rings](strongly-clear-local-matrices/README.md) | Open for research | Romaniv and Sagan, *Strongly clear rings and strongly clear matrices over local rings and integral domains*, arXiv:2612.05413v1, submitted 3 December 2026… |
 | [Strongly pseudoperfect powers (Wang–Zelinsky Q19 v1/Q21 v3)](strongly-pseudoperfect-powers/README.md) | Open for research | Open unrestricted |
