@@ -1,0 +1,8 @@
+'SimultaneousRenewal51.selected_is_tracked_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimultaneousRenewal51.marked_start_separated' depends on axioms: [propext, Quot.sound]
+'SimultaneousRenewal51.pure_component_charge' depends on axioms: [propext, Quot.sound]
+'SimultaneousRenewal51.type_comp' depends on axioms: [Quot.sound]
+'SimultaneousRenewal51.type_composition' does not depend on any axioms
+'SimultaneousRenewal51.disjoint_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimultaneousRenewal51.restriction_recovers' does not depend on any axioms
+'SimultaneousRenewal51.mark_balanced' depends on axioms: [propext, Quot.sound]

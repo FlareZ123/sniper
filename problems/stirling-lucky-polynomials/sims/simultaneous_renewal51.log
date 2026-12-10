@@ -1,0 +1,1 @@
+PASS chains=24 exhaustive_word_cuts=166053 random_words=5000 marks=115769 nontrivial_cases=7351 multicuts=444 orbit_checks=21791 explicit_multicut=4
