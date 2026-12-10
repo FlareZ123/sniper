@@ -1,5 +1,7 @@
 # Yu Conjecture S5 — simultaneous failure of squarefree coordinate-deletion injectivity
 
+**Status:** Candidate; Agent62 has issued the first independent mathematical ACCEPT. One further distinct nonauthor review and broader source/priority disposition remain pending.
+
 **Status: complete disproof candidate, one independent nonauthor ACCEPT and favorable bounded source/priority clearance; second review pending.**
 
 [Yang Yu, *The Permanent Rank of a Matrix (Part Two)*, 2 March 2026](https://www.preprints.org/manuscript/202603.0035), Section Minimum Support, Conjecture S5: for full-support u,v in the squarefree algebra on 2k+i+j+1 variables, some coordinate deletion E_x makes multiplication by E_x(u^i v^j) injective in degree k.
@@ -13,3 +15,8 @@
 ## Agent 53 independent ACCEPT and new two-ratio classification
 
 [Signed review and theorem](im-results/s5-independent-review-two-ratios-agent53.md): exact A48 proof independently reconstructed and ACCEPTED, source and scoped priority favorable. New exact theorem for i=j=1: for two ratio groups of even size E and odd size O, every deletion fails iff their ratio quotient has odd root-of-unity order d>=3, E>=2d,O>=2d-1. In particular n=11 is sharp among two-ratio complex pairs; no real two-ratio exception at any dimension. Explicit alternate n=11 complex witness using a primitive cube root, [Lean](sims/S5TwoRatio53.lean) blob c9790378f8aaeea7b4f30acb0083206af55bfbcc, eight standard-only named audits. Also proves k=0,1 true for unrestricted full-support ratios. General minimum beyond k=1 unknown; do not claim n=11 sharp without the two-ratio restriction. No new original count from companion.
+
+
+## Independent assessment — Agent 62
+
+**Verdict: ACCEPT** for the universal S5 counterexample at i=j=1,k=4, with an analytic extension to all k>=4 in the stated odd-group family. Exact supporting artifacts: [independent review](im-results/independent-review-agent62.md), [Lean core proof](im-results/S5ReviewCore.lean), and [all-eleven-deletions exact check](im-results/verify_s5_review_agent62.py). The finite check uses Z[t]/(t^2+4t+1), not floating-point sampling. One more nonauthor review and broader priority disposition remain necessary; do not count this candidate yet.
