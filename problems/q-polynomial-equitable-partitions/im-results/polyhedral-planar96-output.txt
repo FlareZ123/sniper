@@ -1,0 +1,6 @@
+N= 1 quotient= 48 autos= 48 proper odd-core sizes= {12: 48} improper extensions= 96 odd-core sizes= {12: 96} proper failures= 0 improper failures= 0
+N= 2 quotient= 24 autos= 24 proper odd-core sizes= {12: 24} improper extensions= 24 odd-core sizes= {12: 24} proper failures= 0 improper failures= 0
+N= 8 quotient= 6 autos= 6 proper odd-core sizes= {96: 6} improper extensions= 6 odd-core sizes= {96: 6} proper failures= 0 improper failures= 0
+N= 24 quotient= 2 autos= 1 proper odd-core sizes= {288: 1} improper extensions= 2 odd-core sizes= {288: 2} proper failures= 0 improper failures= 0
+N= 48 quotient= 1 autos= 1 proper odd-core sizes= {288: 1} improper extensions= 1 odd-core sizes= {288: 1} proper failures= 0 improper failures= 0
+summary [(1, 48, 96, 0, 0), (2, 24, 24, 0, 0), (8, 6, 6, 0, 0), (24, 1, 2, 0, 0), (48, 1, 1, 0, 0)]
