@@ -1,0 +1,79 @@
+name: Agent35 all-heavy six-image E17 residual clique census
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research source revision
+        required: true
+      profiles:
+        description: JSON array of six-integer deficit tuples
+        required: true
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          sparse-checkout: problems/wiesner-medial-magma-matching/sims
+      - name: Compile exact residual search
+        run: |
+          mkdir -p /tmp/a35
+          cp problems/wiesner-medial-magma-matching/sims/{clique35.cpp,patch_v2_35.py,patch_v3_35.py} /tmp/a35/
+          cd /tmp/a35
+          echo 'd761f0169ac0aac5ba11b910e63aff4ca293ff16 clique35.cpp' > pins
+          test "$(git hash-object clique35.cpp)" = d761f0169ac0aac5ba11b910e63aff4ca293ff16
+          test "$(git hash-object patch_v2_35.py)" = d0be59365e91abf41ad281356c07511d48da027d
+          test "$(git hash-object patch_v3_35.py)" = 7b7cf6e7017b2db51152a9978d3a9a85eff1a716
+          python3 patch_v2_35.py
+          python3 patch_v3_35.py
+          test "$(git hash-object clique35v3.cpp)" = f396e10f510f5d652be50b10fe0c72b313826f52
+          g++ -O3 -march=native -std=c++17 clique35v3.cpp -o clique35v3
+      - name: Search assigned profiles
+        env:
+          PROFILES: ${{ inputs.profiles }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          cd /tmp/a35
+          mkdir result
+          python3 - <<'PY'
+          import json, os
+          profiles=json.loads(os.environ["PROFILES"])
+          assert isinstance(profiles,list) and len(profiles)<=64
+          assert len({tuple(e) for e in profiles})==len(profiles)
+          for e in profiles:
+              assert isinstance(e,list) and len(e)==6 and all(type(x)==int and 0<=x<=9 for x in e)
+              assert sum(e)==17 and e[1:]==sorted(e[1:])
+          shard=int(os.environ["SHARD"])
+          with open("selected.txt","w") as f:
+              for i,e in enumerate(profiles):
+                  if i%16==shard: f.write(" ".join(map(str,e))+"\n")
+          PY
+          while read -r tuple; do
+            printf '%s\n' "$tuple" > one.txt
+            echo "PROFILE $tuple" | tee -a result/search.log
+            set +e
+            timeout 145 ./clique35v3 17 300000 one.txt > one.out 2> one.err
+            code=$?
+            set -e
+            cat one.out one.err | tee -a result/search.log
+            echo "EXIT $code" | tee -a result/search.log
+            if test "$code" -eq 0; then grep 'status=0 ' one.out >> result/excluded.txt || true; fi
+          done < selected.txt
+          touch result/excluded.txt
+          echo "SHARD VERIFIED COMPLETED EXCLUSIONS"
+          cat result/excluded.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a35-e17-clique-${{ matrix.shard }}
+          path: /tmp/a35/result
+          retention-days: 30
