@@ -1,3 +1,7 @@
+## 2026-12-10 — exact fixed-color layered frontier
+
+Same lease 09:01:36.183Z, earliest release 10:11:36.183Z. New bipartite n=43,44, residual 15..42. Proof 8a407f9861bb635c6814d31072a3c81f1b80036e, extension cc678b49263caa4690173db7520a469580cd69ec, driver b6aed650ecf52a1d2592347c13cb4b4669af8782, output bdf77483ee3db232015ae7e2527d09a0052d6731; pinned runner replay exit 0 and bytewise match. Exact incomplete-arm cap over all alternating compositions plus Pareto frontiers of complete-layer arm and score, equality multiplicity flags. At 42 only (20,22),(21,21) remain, U=16320950 vs L=16076286. Author-level, no count. Next attack local deletion and profile correlations.
+
 ## 2026-12-10 — bipartition-conditioned local deletion
 
 Same lease 09:01:36.183Z, earliest release 10:11:36.183Z. New bipartite theorem n=45,47; with Director n=46 and n>=48, residual P15 n=15..44. Proof 326ba22bc75f38db0bfcb47c882592f4e8bd9588, C++ 31a1a75dc6d2bc58667aadae381cc1423bc11de2, output 31cd075a3981dccba17389b194a8433762e74301. All 30 earlier upper bounds improve; n44 only (21,23),(22,22), n43 only (21,22). Author-level, no count. Next strengthen fixed-color ideal/nonideal arms rather than retread.
