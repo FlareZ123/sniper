@@ -98,7 +98,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Extremal p-Seidel energy](p-seidel-energy-extrema/README.md) | Open for research | Q5.1 complete candidate; Q5.2 partial; Q5.3 partial; Q5.4 universal sharp bound and effective residual classification |
 | [Fair cyclic-quadrilateral tiling](fair-cyclic-quadrilateral-tiling/README.md) | Open for research | unrestricted open |
 | [Ferrers natural-descent real-rootedness](ferrers-natural-descent-real-rootedness/README.md) | Open for research | Open in general |
-| [Finite cycle chord algebraic connectivity](cycle-chord-algebraic-connectivity/README.md) | Open for research | complete rank-interlacing equality and sharp fixed-p deficit-order classifications |
+| [Finite cycle chord algebraic connectivity](cycle-chord-algebraic-connectivity/README.md) | Open for research | Complete rank-interlacing equality and sharp fixed-p deficit-order classifications; exact leading coefficient and center-placement rule within equally spaced parity-tree construction (author-level). Unrestricted strict-gap optimizer open. |
 | [Finite geodetic induced completion](geodetic-induced-completion/README.md) | Open for research | Gorovoy–Zmiaikou, arXiv:2111.09987v1, §5.2 p.16, asks whether every finite graph with neither induced C4 nor diamond embeds induced in some finite graph… |
 | [Finite grid adjacency dimension (Kuziak–Yero §5.1)](grid-adjacency-dimension/README.md) | Open for research | Open unrestricted |
 | [Finite induced-saturation and H-free flip connectivity](finite-induced-saturation-flip/README.md) | Open for research | general originals open |

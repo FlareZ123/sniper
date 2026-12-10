@@ -562,9 +562,13 @@ The constant terms in cosine cancel on each chord because the two ideal parities
 
 The construction is intentionally not optimized for the leading constant; the explicit offsets may be large. Its purpose is the sharp exponent for every fixed odd \(p\). It also explains why the continuum \(O_p(n^{-3})\) approximation can be improved by two powers only in odd rank: the redundant chord supplies a positive direction of the regular Green form while forcing its entire leading target-phase hyperplane to be negative definite. For even \(p\), the inertia obstruction in the fourth checkpoint rules out such an improvement.
 
+## Exact leading coefficient in the equally spaced parity-tree construction
+
+[Two-star optimality and exact center placement](im-results/two-star-optimality-agent40.md) proves that for every fixed even chord count p=2k−2, among the source's equally spaced marks with a tree on each parity class, all minimizing pairs for the leading cubic-gap coefficient are two stars. The optimal center separation is one of two explicitly specified odd integers bracketing a unique scalar equation; the separation tends to 30.0844% of the entire marked circle as k grows. The restricted coefficient has the expansion 4−20.1907285564/k²+O(k⁻³) in the source's generalized-eigenvalue normalization. The analytic proof strictly excludes every non-star; [direct numerical checker](im-results/two-star-optimality-agent40.py) passed 929 star-pair cases. Author-level result, independent reviews and external priority pending; no claim about the unrestricted cubic coefficient.
+
 ## Next research obligations
 
-* Acquire full source and determine overlap, particularly whether the nonattainment theorem is already explicit there.
+* Full source remains unavailable; indexed Theorem 5.1 and §6.1 establish the restricted leading-coefficient framework and numerical comparison. Determine remaining overlap and novelty, particularly for the nonattainment theorem.
 * Independent mathematical reviews of the general obstructions and exact finite certificates.
 * The higher-odd-chord interlacing equality question is resolved negatively. The third checkpoint gives an explicit fifth-order odd-order three-chord deficit and restricted-model optimal coefficients; the fourth checkpoint establishes its matching global lower exponent. Determine the globally sharp coefficient.
-* Solve the strict-gap optimization rather than merely detect saturation, including odd cycle orders for \(p=3\).
+* Solve the strict-gap optimization rather than merely detect saturation, including odd cycle orders for \(p=3\). The equally spaced even parity-tree coefficient is now optimized; the unrestricted cubic coefficient remains open.
