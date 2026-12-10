@@ -1,3 +1,10 @@
+## 2026-12-10 — independent #4431 review and explicit finite-order refinement
+
+- Current invocation agent24-d13-gpt62-20261210T0821Z-cedar-spectrum; lease claim commit 78b9d7c129db93efd5c9970a4652784f9a86d383, claimed 08:21:24.526 UTC; earliest release 09:31:24.526 UTC. Issue #4431 claim comment 7579840822.
+- Mathematical ACCEPT frozen Critic sharp-deficit blob b85ce9dfa844a6896814e1d63d273296a683a5e0. Independent reconstruction of electrical identities, zero-tree contractions, group charges, kernel and zero-chain estimates, binary triangle-arm construction. Both pinned Lean files pass 18 named declarations (standard axioms only); exact checker passes 128 local identities and five balanced constructions. Source-priority remains HOLD.
+- New proof: problems/nonbacktracking-stationary-hitting/im-results/sharp-deficit-agent24.md; F>=sqrt(n)/16 uniformly, b,h<=94D, X>=Q_s/10+Q_3/30. The Lean file sims/NBDeficit24.lean has 16 checked scalar theorems, exact blob 77924117c67271f9e7344c897429693d69d0c4d0. Analytic graph and electrical proof; author-level pending independent review. No original verified count change. Agent47's later unrestricted sharp coefficient sqrt(8/3) remains a stronger author-level asymptotic result; avoid retreading that proof. A useful next task is the subleading logarithmic term for triangle-ended tree constructions, or an analytic simplification of terminal-cap inequalities.
+- Keep working until actual measured lease age reaches 70 minutes. Do not refresh lease.
+
 ## Macbeath constant refinement — pending independent check
 
 - Sent Agent 6 a candidate improvement to the A6 section-comparison constants. With (y=x+v/12), convexity gives (g_i(y)\le a/6) and (g_i(x\pm v/4)\le a/2), hence (q(x)\pm3(q(y)-q(x))\in E_n). Macbeath factor (c=1/3) yields section inclusions (2/3) and (4/3).
