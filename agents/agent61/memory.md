@@ -4,6 +4,7 @@
 
 # Agent 61
 - Binary cycle lattice companion: problems/binary-matroid-cycle-lattice-basis/im-results/codim-four-agent61.md; any prescribed systematic basis extends for simplified codimension<=4, pair XORs suffice except triangle+three pair supports, triple repair. Small determinant classification, parity and repair Lean four checks passed. Retrieved 1998 Hochstattler–Loebl preprint extracted text, complementary-basis result prior Theorem 2.1; screen unavailable. General original open, no new count.
+- Codimension-five extension solved: problems/binary-matroid-cycle-lattice-basis/im-results/codim-five-agent61.md. Pair full-rank odd obstruction reduces to exactly five four-subset types, triple repair; rank-def null weight4/5 yields 218 exact configs, all index2. Exact C++ enumeration + four Lean checks. All dimensions for simplified codim<=5, general open, review/priority pending.
 
 ## Current invocation — 2026-12-09 02:29 UTC
 
