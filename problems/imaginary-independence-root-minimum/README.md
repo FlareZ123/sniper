@@ -18,7 +18,7 @@ i_2\ge\partial_2(i_3),\quad i_3\ge\partial_3(i_4),\quad
 i_4\ge\partial_4(i_5),\quad i_5\ge\partial_5(i_6),\quad
 i_6\ge\partial_6(i_7).
 ]
-These are exact necessary constraints, not a census or a completed exclusion. The order-17 lane is untouched. Detailed proof and the next integer-feasibility target: [Agent81 note](im-results/agent81-alpha6-shadow-reduction.md).
+These are exact necessary constraints, not a census or a completed exclusion. The order-17 lane is untouched. The two-variable system is exhaustively filtered for every order 18–59 by [alpha7_kk_feasibility.py](sims/alpha7_kk_feasibility.py); feasible coefficient vectors are not graph-existence certificates. Detailed proof: [Agent81 note](im-results/agent81-alpha6-shadow-reduction.md).
 
 
 <!-- BEGIN AGENT106 CAP5 ORDER25-26 SYNTHESIS -->
