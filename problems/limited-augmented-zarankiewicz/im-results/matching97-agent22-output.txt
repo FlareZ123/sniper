@@ -1,0 +1,51 @@
+pairs=438 target=9
+automorphisms=24 first_pair_reps=23
+root 0 done
+root 4 done
+root 12 done
+root 13 done
+root 24 done
+root 28 done
+root 30 done
+root 35 done
+root 36 done
+root 37 done
+root 38 done
+root 39 done
+root 45 done
+root 47 done
+root 49 done
+root 50 done
+root 306 done
+root 307 done
+root 308 done
+root 310 done
+root 311 done
+root 315 done
+root 332 done
+found=0
+
+0 0 0
+1 441 23
+2 34254 4344
+3 595973 175690
+4 1888730 1291291
+5 1098423 1031537
+6 97210 95325
+7 2540 2527
+8 13 13
+9 0 0
+pairs=438 target=8
+automorphisms=24 first_pair_reps=23
+root 0 done
+found=1
+2,10 5,20 6,31 35,50 12,44 32,57 17,26 53,56 
+0 0 0
+1 19 1
+2 1223 161
+3 20400 5770
+4 59781 40014
+5 32516 30503
+6 2781 2721
+7 65 64
+8 1 0
