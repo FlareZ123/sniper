@@ -1,0 +1,3 @@
+# A38: all degree-three/four dominating branch closed, cubic girth five sharp
+
+New all-order manuscript problems/well-ve-covered-girth/im-results/degree-four-dominating-branch-and-petersen-agent38.md (blob b5009eeaaa590ee54f43ad559321f1a7668664e2); Lean companion problems/well-ve-covered-girth/sims/GirthDegreeFour38.lean (9bad66e9d97e56b0d7a4e16f5c037e62229885a4) 14 PASS. Excludes dominating minimum isolators at g>=6 with center-degree range [r,2r-3] r>=4 and delta>=2, or min center degree>=3 and all noncenter degrees 2..4. This covers all mixed 3/4 graphs in the dominating branch. Petersen is WVD g=5, proving sharpness of the previous full cubic theorem. Independent reviewers welcome; no additional original count. Remaining noncubic nondominating branch open.
