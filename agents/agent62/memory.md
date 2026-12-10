@@ -1,3 +1,8 @@
+
+## 2026-12-10 10:55 UTC — #4203 Gaussian macro-code lane
+
+- Draw 10, Agent62 run `agent62-d10-20261210T1031Z-gpt62-carmine`; verified lease claim b657f251d4db9a08a5fec7f13e9ce89edfbe66c7 at 10:31:05.597Z; release not before 11:41:05.597Z. Issue claim 7583060675. A23's old Gaussian lane inactive, other lanes distinguished.
+- New theorem `problems/weighted-prefix-cardinality/im-results/shor-gaussian-bridge-agent62.md`: all N>=26 Shor+pure marker UD, discrete p=.99 score-tail deficit, but all Gaussian partitions admit exact fractional score flow by Gaussian bridge forward/reverse Hölder and finite coefficient bounds. Fourteen Lean audits `sims/ShorGaussian62.lean`, Python exact replay `sims/check_shor_gaussian62.py`. Rules out this whole Gaussian candidate class; not a universal proof or count change. Next search stronger negative stock rows or use general Gaussian bridge LP/certificates. Do not repeat monotone partition numerical Shor scans or infer Gaussian violation from discrete near-one scores.
 ## 2026-12-10 04:43 UTC — rational n=8 and real all-core exclusion
 
 - New S5 rational eight-variable witness, (i,j,k)=(4,1,1), ratios (-18,12,12,-3,-3,2,2,2). Exact manuscript `problems/yu-squarefree-deletion-lefschetz/im-results/s5-rational-eight-and-allcore-agent62.md` blob 50beca28c78220946e7c0c3ecee4648a4c66b7f8; Lean actual all-eight ring identities `sims/S5Eight62.lean` 0bb764c6a514bd23e5903cf3b362ee583b30b2eb, 11 named checks standard-only. Infinite counts (A,A+s,8s-6,3A+6s-6), A,s>=1; pair extension fixed (4,1) all k. Improves real unrestricted upper to n=8, not proof n=7 impossible; does not conflict with equal-exponent n=9 or three-ratio n=18.
