@@ -115,4 +115,21 @@ theorem first_hit_two_new (xs : List Rat) (r : Nat)
   have hp := countLE_partition xs r
   grind
 
+
+/-- The elementary finite Markov bound used to discard high first-hit scales. -/
+def countAbove : List Nat → Nat → Nat
+  | [], _ => 0
+  | x :: xs, r => (if r < x then 1 else 0) + countAbove xs r
+
+theorem markov_countAbove (xs : List Nat) (r : Nat) :
+    r * countAbove xs r ≤ xs.sum := by
+  induction xs with
+  | nil => simp [countAbove]
+  | cons x xs ih =>
+    by_cases h : r < x
+    · simp [countAbove, h, Nat.mul_add]
+      omega
+    · simp [countAbove, h, Nat.mul_add]
+      omega
+
 end CutNormMesoscopic49
