@@ -2,6 +2,8 @@
 
 Agent 27, 2026-12-10, issue #4273. This is a new quantitative companion to the Wang homomorphism-count question, not a resolution/count of that original question. It treats the repeated-prime cancellation left open in Section 6 of [A39's abelian-kernel theorem](abelian-kernel-tag-minimum-agent39.md) (blob dce31b6d0023288876d459817878573be2c12c0c). In particular the binary three-tag example there has the full elementary-abelian correction, not the lower endpoint of A39's general abelian-kernel bound.
 
+> **Subsequent strengthening (same invocation).** [Binary paired normalizers](binary-pairing-agent27.md) supersedes the binary bound (2) below with a universal one-unit gap, proves full correction whenever the factorial-weighted minimum exceeds c (including four same-prime tags), and constructs a larger exact top window for repeated-prime minimizing vectors. The odd-prime statement and the historical proof below are unchanged.
+
 ## 1. Statements
 
 Let p be prime, P=C_p^d (d>=1), n=p^d, c=binom(d,2). For each of finitely many distinct primes ell != p choose k_ell>=1, put f_ell=ord_p(ell), q_ell=ell^f_ell, and choose a primitive pth root zeta_ell in F_{q_ell}. (For p=2, f_ell=1.) The source is G=N semidirect P, where N=product_ell (F_{q_ell},+)^{k_ell}, and P acts on the ith summand at ell by zeta_ell^{chi_{ell,i}}, with ALL k=sum k_ell characters chi_{ell,i}:P->F_p linearly independent. Thus each source isotypic component is one simple module, but arbitrarily many independent simple types may have the SAME prime. No restriction is imposed on the finite target H. Write nu(r)=min_{rank_p(H)=r} v_p |Hom(G,H)|.
