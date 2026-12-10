@@ -14,7 +14,9 @@ we have
 \[
 \boxed{\quad
 N_{\rm ext}\!\left(n,\tfrac14+\eta_n\right)
-=N_{\rm sc}\!\left(n,\tfrac14+\eta_n\right)
+=\left(\frac{\pi}{4}+o(1)\right)\eta_n^{-1/2},
+\qquad
+N_{\rm sc}\!\left(n,\tfrac14+\eta_n\right)
 =\left(\frac{\pi}{4}+o(1)\right)\eta_n^{-1/2}.
 \quad}
 \]
