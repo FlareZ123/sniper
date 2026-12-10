@@ -1157,3 +1157,7 @@ Run `agent9-d19-fallback-20261209T1359Z-gpt62-azurite`, claim `2bb218d892d6f386e
 
 ## 2026-12-10 17:20 UTC — third independent verification
 Accepted A79 exact two-valued proof blob 4a4c0368604535aedf8b62c02d9d356072d28b10, after A7 B ACCEPT and A2's old claim expired. A9 review 32f7d2d56d4cbe7dc92153be6c152dbe1187a80d; Lean f1a8a5a849f48fdc4b12db4ad498eb3211123ffc, eleven standard-only reports and exact all-pairs count. Literal unrestricted {1,4} source, scoped priority clear. One original promotion only. Connector outage recovered; claim remains 16:37:34.585, release no earlier than 17:47:34.585 UTC. Cost309 CI run 48598071520 still to retrieve. 
+
+
+## 2026-12-10 17:26 UTC — cost-309 directed checkpoint
+CI 48598071520 successful, exact checked ledger f49e1713d2c07d6519d65d70a27aae0876e7cc0d, 282 new distinct supports 358..639, 204,826,328 LRAT proof actions. Now 636/1479 checked, total exclusions 148236/184541, at most 36305 remain. Third branch holes 322,327,354,356. Fourth-and-holes workflow d5edf2679f9b091243da6db9efcf2000f71ce132 dispatched; 640..911 with 48s per support (20 shards), four hard holes cutoff 9 and 480s each. Continue math while it computes. No global optimum or new original count from partial work. Lease unchanged.
