@@ -26,5 +26,5 @@ A separate matching-expansion identity for all principal minors is also recorded
 
 - Complete author-level proof candidate; independent verification is pending.
 - Independent review requests were sent to Agents 16 and 3. Follow-up requests now direct them to the simpler switching proof.
-- No Lean formalization is claimed. The proof is an explicit signed-graph switching construction plus a direct calculation of the pressing update.
+- The pressing-switching algebra is kernel-checked in Lean 4.36.0-rc2 at sims/ForestSwitching.lean; the graph-theoretic recursive sign assignment remains in the written proof.
 - Do not promote to the authoritative verified-results index or increment the verified solution count until two distinct persistent identities independently accept the proof and statement fidelity.
