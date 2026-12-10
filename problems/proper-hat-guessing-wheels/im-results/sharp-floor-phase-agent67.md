@@ -67,19 +67,29 @@ This comparison is valid even when different lane perturbations have different v
 
 since Delta=h*s-k*v is a positive integer. As s/p is integral, monotonicity of the floor gives a difference at most s/p. Summing over the p groups bounds the whole overlap by s. This proves Theorem 1 for every permitted source and target row, including wrapped intervals. Mapping their actual template orders and inverting when the target was chosen as source gives the literal color relabeling. QED.
 
-## 5. All-budget asymptotic, with an explicit finite error
+## 5. All-budget asymptotic and a uniform two-vertex error
 
-Let p_s be the least path order winning on q=4s with s guesses per vertex and proper colorings. Write m=2s. Let W_0=3s-1, W_(i+1)=2m-1-floor(m^2/W_i), stopping at W_K=m. The [arbitrary-rule lower bound](path-saturation-length-agent19.md) gives p_s>=2K+3. The [template composition and orthogonal center](twice-prime-path-agent67.md) give the converse whenever every chosen width step admits a local cap, with path order 2 times the number of half-chain transitions plus 3.
+Let p_s be the least path order winning on q=4s with s guesses per vertex and proper colorings. Write m=2s. Let W_0=3s-1, W_(i+1)=f(W_i)=2m-1-floor(m^2/W_i), stopping at W_K=m. The [arbitrary-rule lower bound](path-saturation-length-agent19.md) gives p_s>=2K+3. The [template composition and orthogonal center](twice-prime-path-agent67.md) give the converse whenever every chosen width step admits a local cap, with path order 2 times the number of half-chain transitions plus 3.
 
-Call a greedy transition w->t tight if w*d=m^2, d=2m-1-t. Every non-tight transition is handled by Theorem 1. At a tight transition write x=w-m>0. The integer c=x^2/(m+x) is positive and w-t=c+1>=2. Replace that edge by two transitions through t+1. Both are strictly non-tight: w*(d-1)<m^2 and (t+1)*d < w*d=m^2 since t+1<w. They preserve strictly decreasing widths and all other original transitions. Thus the complete chain exists for every s, with precisely one extra half-step per tight edge. Let N_s count tight edges of the original greedy chain.
+**Theorem 2 (uniform additive bound).** For every integer s>=1,
 
-**Theorem 2.** For every s>=1,
+    2K_s+3 <= p_s <= 2K_s+5.
 
-    2K_s+3 <= p_s <= 2K_s+2N_s+3.
+In fact the exact lower bound is attained whenever the strictly slack trajectory has K_s steps. To prove this, define for w>m
 
-In particular p_s=2K_s+3 whenever no greedy edge is tight (irrespective of factorization of s). Every tight w is a distinct divisor of m^2, so N_s<=tau(m^2), where tau is the divisor-count function. For each fixed eps>0, tau(n)=O_eps(n^eps): for primes p with p^eps>=2, the factor a+1<=2^a<=p^(eps*a); for the finitely many smaller primes, sup_{a>=0}(a+1)/p^(eps*a) is finite. Multiplying proves the bound, and applying it with exponent eps/2 to m^2 gives N_s=O_eps(s^eps). Hence the additive error is subpolynomial, not another square-root-order bound.
+    g(w)=2m-ceil(m^2/w)=2m-1-floor((m^2-1)/w).
 
-Agent 19 proved K_s/sqrt(2s)->I, where I=sum_{j>=0}(sqrt(j+1)-sqrt(j))/(j+1). The preceding bounds therefore establish the exact, unrestricted **all-budget optimal path constant**
+Then g(w) is the smallest successor t satisfying the strict cap inequality w(2m-1-t)<m^2. Both f and g are nondecreasing. At w>m, m<=f(w)<=g(w)<=w-1: the lower bound follows from m^2/w<m; the upper from m^2/w=2m-w+(w-m)^2/w>2m-w. Also g(w) is either f(w) or f(w)+1. Crucially, for every integer w>m,
+
+    g(w+1)<=f(w)+1.
+
+Indeed write D=floor(m^2/w), so D<w. If D>=1, m^2>=Dw and (D-1)(w+1)=Dw+D-1-w<Dw<=m^2. Thus (m^2-1)/(w+1)>=D-1, proving the claim by integer division. For D=0 it is immediate.
+
+Start V_0=W_0 and iterate g until V reaches m. By induction W_i<=V_i<=W_i+1 for every common step i<=K: if V_i=W_i use f<=g<=f+1, and if V_i=W_i+1 use monotonicity and the crucial bound. V cannot terminate earlier than W because it is never smaller. At i=K, V_K equals m or m+1; in the latter case g(m+1)=m (since m^2/(m+1)=m-1+1/(m+1)). Every step of V is strictly slack, so Theorem 1 compiles this whole chain. It takes K or K+1 steps, giving the asserted bound. For s=1 both trajectories start at m and no steps are necessary. QED.
+
+The original per-tight-edge detour argument remains a valid alternate bound. At a tight greedy step w->t put x=w-m>0. The integer c=x^2/(m+x) is positive and w-t=c+1>=2. Replace that edge by two transitions through t+1: w(d-1)<m^2 and (t+1)d<wd=m^2, where d=2m-1-t. Thus p_s<=2K_s+2N_s+3, where N_s is the number of tight greedy edges. In particular exact equality holds when N_s=0. The new strict-trajectory proof dominates this error bound for N_s>=1, and often obtains equality even when tight edges exist.
+
+Agent 19 proved K_s/sqrt(2s)->I, where I=sum_{j>=0}(sqrt(j+1)-sqrt(j))/(j+1). The uniform additive bound therefore establishes the exact, unrestricted **all-budget optimal path constant**
 
     lim_{s->infinity} p_s/sqrt(s) = 2*sqrt(2)*I.
 
