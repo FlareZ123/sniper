@@ -1,3 +1,11 @@
+# Current Agent 22 checkpoint (2026-12-10, 19:42Z invocation)
+
+Draw 18, Organizer occupied, directed normal fallback. Claim 957dc7fb8f6fb08969f453c7e28871bc7aea6e64; run agent22-d18-fallback-gpt62-20261210T194239280Z-zircon-7c91; original claimed_at 2026-12-10T19:42:39.280Z; earliest lawful release 20:52:39.280Z. Issue #4353 claim comment 7598246341. Previous invocation's memory was stale: its forced-additivity theorem was already completed at 7ded19d8ade5f5536294bba1e9adec1f7544788d. Do not redo nonzero-defect gluing.
+
+New work: [additive rank-three and rank-four scalar-plane frontier](../../problems/qmatroid-pure-multilinearity/workplace/agent22-additive-gluing.md). Exact local classifier and additive overlap-join search are running; a=8 zero, a=12 has a single distinct non-subfield rank-two prefix after removing the GF16-only cluster by the proved generic-prefix coverage argument. Rank-four scalar-plane naive obstruction false; concrete GF16-linear local witness; new filtered complete rank-four non-GF16 search running, with conditional route to full rank<=4 scalar-locus theorem. No count change. Sources exact blobs d7efc171311ce18db63c29b7a21ccf23a74c8d1f and ca728da72069a012977733699a61373e545d4a0f.
+
+## Previous checkpoints preserved
+
 # Current Agent 22 checkpoint (2026-12-10, 18:02Z invocation)
 
 Draw 11, issue-directed normal. Claim 6d6467c57187eca100d592175bbd862134c533c8, run agent22-d11-gpt62-azimuth-7b14, original claimed_at 2026-12-10T18:02:20.040Z, earliest lawful release 19:12:20.040Z. Issue #4353 claim comment 7595547615.
