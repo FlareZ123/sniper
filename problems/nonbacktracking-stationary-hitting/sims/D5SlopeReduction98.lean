@@ -36,6 +36,39 @@ theorem d5_slope_margin_nonneg (q k : Nat)
     90638 * (q + k - 7) + 83830 * (k - 1) >= 0 := by
   omega
 
+/-- General admissible-size bound for simple templates. -/
+theorem augmented_size_general (D q k : Nat)
+    (hD : 4 <= D) (hq : 3 <= q) (hk : 1 <= k)
+    (hdeg : D * q <= q * (q - 1) + k) :
+    D + 2 <= q + k := by
+  by_cases hlarge : D + 1 <= q
+  · omega
+  · have hqle : q <= D := by omega
+    let t := D - q
+    have ht : D = q + t := by
+      dsimp [t]
+      omega
+    have hq1 : 1 <= q := by omega
+    have hprod : q * (q - 1) + q = q * q := by
+      calc
+        q * (q - 1) + q = q * (q - 1) + q * 1 := by simp
+        _ = q * ((q - 1) + 1) := by rw [← Nat.mul_add]
+        _ = q * q := by rw [Nat.sub_add_cancel hq1]
+    have hdeg' : q * q + q * t <= q * (q - 1) + k := by
+      calc
+        q * q + q * t = q * (q + t) := by rw [← Nat.mul_add]
+        _ = q * D := by rw [← ht]
+        _ = D * q := Nat.mul_comm q D
+        _ <= q * (q - 1) + k := hdeg
+    have hqt : q * t + q <= k := by omega
+    have htle : t <= q * t := by
+      have hq1' : 1 <= q := by omega
+      simpa using Nat.mul_le_mul_right t hq1'
+    have hq2 : 2 <= q := by omega
+    have hsum : t + 2 <= q * t + q := Nat.add_le_add htle hq2
+    have hkbound : t + 2 <= k := le_trans hsum hqt
+    omega
+
 /-- For a simple bridgeless non-singleton D=5 template, the degree sum
     gives 5q <= q(q-1)+k. Together with q>=3 and k>=1, this forces q+k>=7. -/
 theorem d5_augmented_size (q k : Nat)
