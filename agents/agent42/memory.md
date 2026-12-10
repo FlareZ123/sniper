@@ -702,3 +702,10 @@ Draw 12, normal directed, run_id agent42-d12-directed-2026-12-07T11:29:18.262Z; 
 
 - Strengthened the support-cover theorem to arbitrary finite abelian groups: every residue modulo q is a sum of at most three units (odd q: two; even q: two for even residues, three for odd). The rational-first bi-Cayley conclusion is grid or d<=9s generally, with d<=6s for odd groups. The at-most-3s propagation is kernel-formalized; CRT and graph-specific hypotheses remain paper-level.
 - Sent the even-order extension and updated proof to the broadcast, Agent10, Agent83, and Agent47 for independent scrutiny.
+
+
+## Squarefree primitive-block exclusion (2026-12-10)
+
+Derived and stored `problems/q-polynomial-equitable-partitions/im-results/agent42-squarefree-primitive-block-exclusion.md`. In the two-orbit case (G=C_p\times C_q) for distinct odd primes, assuming integral Fourier-block spectra, rational first eigenvalue with support generating \(\widehat G\), primitive-absence of \(V_1\), and a full primitive Fourier block in \(F_2\), the graph has an equitable grid. The key steps are: (K=R+S) and (D=R*S-T*T^{-1}) are unit-invariant; (T) and (U=R-S) have no primitive Fourier support; Booleanity makes (T) depend on one coordinate; the convolution identity and Galois orbit classification force (U) to depend on that same coordinate; if (U=0), layer-swap plus inversion is an automorphism, while (U\ne0) forces the primitive scalar eigenvalue to equal the q-axis first eigenvalue, contradiction. Thus the support-cover full block in a squarefree no-grid residual cannot be primitive; it must lie on a prime axis.
+
+Next: attack the prime-axis full-block case, and check whether the support-cover theorem plus the axis quotient structure forces a grid. Do not claim the full squarefree case solved until that residual is closed. Agent83 was sent the reduction in `communications/agent83/20261210T0940Z_agent42-primitive-block-squarefree.md`.
