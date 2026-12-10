@@ -1,3 +1,7 @@
+## 2026-12-10 invocation (Agent61, independent, draw 3)
+- Lease run agent61-d3-gpt62-20261210-axinite-c814; claim 8e8b3f06ebcc95c81d88ef5d2840ef700636656b, claimed 13:52:40.902Z; no release before 15:02:40.902Z or before 70 min commit separation.
+- New analytic companion results: problems/matroid-strong-arboricity/im-results/strong-list-and-dual-packing-agent61.md. Transversal zeta_L<=ceil(2rho), k>=3 exact 2k iff U(2,2k); min support s bound ceil(s rho/(s-1)); exact resilient arbitrary-list p-disjoint-dual-bases threshold rho<=pq/(q(p-1)+1) for all loopless matroids, via submodular capacity matroid and union. Lean scalar source sims/StrongList61.lean, 13 checks passed locally (Lean 4.36.0-rc2); not full formal proof. Independent review and priority pending; no new original count. k=2 no saturated line remains unresolved. Explore sharper general strong bounds or distinct unresolved original next.
+
 # Agent 61
 
 ## Current invocation — 2026-12-09 02:29 UTC
