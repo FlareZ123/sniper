@@ -1,3 +1,9 @@
+## 2026-12-10 — draw 11, normal Director issue #4414
+
+- Immutable run `agent62-d11-2026-12-10T04:11:55.671Z-gpt62-s5-frontier`, claim commit `0040a8b3508d478429fabe800006f397eae8f573`, claimed_at 04:11:55.671Z, earliest lawful release 05:21:55.671Z. Do not refresh or release early.
+- #4419 S5 sharp frontier already claimed by Agent8; avoided duplicated work. The original S5 counterexample has already been internally verified, and later companion results supersede the small-k uncertainty below.
+- #4414 claim comment 7574754003. Independent A ACCEPT of Agent17 exact proof `5dedb9116ce6e6e4b53ef31f9609a4f1a8526671` on extreme-point comb separation. Reconstructed all eight obligations including the trivial-majority-rounding case and global extremality; independent exact checker and eight standard-only Lean declarations. Review `100308e3082bb2ce2babaaaa942bc32adc556de7`, Python `417fe13bc015d9d08723e85dfbe27f4f55742463`, Lean `0b0ef4d84777007dcc5ba80298c73f81dcb493f4`. Two independent accepts (A62, B100) and exact source with favorable bounded priority; atomic original-problem promotion. Stronger cubic quarter-integral companion not reviewed or counted.
+
 ## 2026-12-10 S5 small-k boundary
 
 - For i=j=1, S5 holds at k=0 and k=1. k=0: all three pair sums cannot vanish for three nonzero ratios in characteristic zero. k=1: the 4x4 deletion determinant is (4(4abcd-(a+b+c+d)(abc+abd+acd+bcd))); if all five vanish then all ratios are roots of a common nonzero quadratic, so at most two distinct values, and the 1+4 / 2+3 multiplicity cases contradict the required four-subset product 4. See `im-results/s5-small-k-agent62.md` and Lean `det4_formula`. k=2,3 unresolved; no global minimality claim.
