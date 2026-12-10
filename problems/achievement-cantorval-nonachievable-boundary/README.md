@@ -1,0 +1,9 @@
+# Nonachievable boundary of an achievable Cantorval
+
+**Source:** Głąb–Prus-Wiśniowski, *Achievement sets – current results and open problems*, [arXiv:2512.17285v1, §4, Problem 19](https://arxiv.org/html/2512.17285v1): “Is the boundary of any achievable Cantorval an achievable set?”
+
+**Status:** Complete negative-answer candidate, pending two independent nonauthor reviews and independent source/priority clearance. [Result record](../../results/records/achievement-cantorval-nonachievable-boundary.md).
+
+**Proof:** [Exact manuscript](im-results/nonachievable-boundary-agent7.md) (blob c0518e7ad647e030a527da9ce38cdb62db46233e). The positive decreasing blocks (6,4,3)/8^j have a complete-residue digit alphabet {0,3,4,6,7,9,10,13}. The exact two-state carry maps give boundary C∪(1+C), C the base-eight digit set {0,1,3,5,6}. The set is an achievable Cantorval. Scaling its boundary by 56, three endpoint witnesses exclude every potential generating term ≥8 except 35 or 56; terms <8 cannot collectively cross the gap (13,21). The point 21 therefore cannot be generated, a contradiction valid even for arbitrary absolutely convergent real sequences.
+
+**Verification:** [Lean finite certificate](sims/BoundaryCarry7.lean) (blob 9fbf5ff269ac0741dba4faefac2749b788749a57), Lean 4.36.0-rc2, 14 named checks with only standard axioms or none, including the actual block digits, carry equivalence, arbitrary finite word maps, infinite live-state path, exact hulls, exhaustive integer/open-cell center test, and gap walk. Real-series convergence, topology, and the real-cell bridge are analytic in the manuscript, not claimed kernel-formalized. Scoped author literature check distinguishes prior Guthrie–Nymann boundary achievability, nonachievable Cantorvals themselves, and nullity of multigeometric boundaries; independent priority clearance pending.
