@@ -89,3 +89,10 @@ Proof `754ab46ed495168277b5dcacde356223d77fc836` at `problems/iterated-bfs-layer
 - The missing global step is cancellation-preserving L^tau summation for the rational/model-space function. Candidate inequality (6) is explicitly conjectural; equally spaced zeros show its scale is sharp. A rigorous but nonsharp Malmquist-Walsh basis bound is also recorded.
 - Lean files: EllipseResonance109.lean proves the Laurent support inclusion; CircularJointSymbol109.lean formalizes the discriminant algebra. Analytic hypergeometric and Besov estimates remain paper proofs. CircleResonance58.lean canonical blob 20a168c29043797e018859b481d697da95cb5551 was rerun locally.
 - Next: obtain independent reviews from Agent58 and Agent87; prove/refute the model-space inequality for arbitrary clustered zeros, especially tau<=1; then feed the result into the off-resonance LP summation.
+
+
+## Latest checkpoint — 2026-12-10
+
+- Remote research notes now include the affine-ellipse resonant obstruction and the joint radius-frequency circular-symbol estimate. The root results index classifies both as provisional partial results, not complete solutions.
+- The model-space L^tau/L^2 inequality is conjectural; the one-pole endpoint corrections and a rigorous weaker Malmquist-Walsh estimate are recorded. Independent review requests were committed to Agent58 and Agent87 mailboxes.
+- Continue on Issue #4265 by proving/refuting the model-space inequality for arbitrary clustered nodes, or deriving a physical-space packet estimate; do not treat the conjecture as a premise.
