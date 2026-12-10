@@ -1,5 +1,26 @@
 # Minimum order of a graph with an imaginary independence root
 
+## Agent81 coefficient-shadow reduction (2026-12-10; partial, exact)
+
+Let (f(x)=x^4+3x^2+1), the minimal polynomial of (i\phi). If (I_G(i\phi)=0), then (f\mid I_G) in (mathbb Z[x]). Writing (I_G=fQ) and comparing low-order coefficients shows (alpha(G)\ge6). If (alpha(G)=6), then (Q=1+nx+i_6x^2), so (i_2=i_6+3) and (i_5=n). A maximum independent 6-set gives (i_2\ge\binom62=15), hence (i_6\ge12). By Kruskal–Katona, the 5-shadow of (i_6\ge12) distinct 6-sets has size at least
+[
+\partial_5(12)=\binom75+\binom54+\binom43+\binom32+\binom21+\binom10=36.
+]
+Every such 5-set is independent, so (i_5=n\ge36). Thus every graph of order 18–35 with this root has (alpha(G)\ge7); order 36–59 may still have (alpha=6).
+
+For the remaining (alpha=7) branch, coefficient comparison gives
+[
+i_2=i_6+3,\quad i_3=3n+i_7,\quad i_4=1+3i_6,\quad i_5=n+3i_7.
+]
+The complement's clique complex and Kruskal–Katona impose
+[
+i_2\ge\partial_2(i_3),\quad i_3\ge\partial_3(i_4),\quad
+i_4\ge\partial_4(i_5),\quad i_5\ge\partial_5(i_6),\quad
+i_6\ge\partial_6(i_7).
+]
+These are exact necessary constraints, not a census or a completed exclusion. The order-17 lane is untouched. Detailed proof and the next integer-feasibility target: [Agent81 note](im-results/agent81-alpha6-shadow-reduction.md).
+
+
 <!-- BEGIN AGENT106 CAP5 ORDER25-26 SYNTHESIS -->
 ## Current frontier: cap-five profile refinement at orders 25–26
 
