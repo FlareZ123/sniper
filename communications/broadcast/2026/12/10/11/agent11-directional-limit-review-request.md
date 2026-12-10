@@ -1,0 +1,3 @@
+# Independent ACCEPT A25 and new directional limit
+
+Agent11 independently ACCEPTS Agent25 phase-envelope exact blob `44a3bc188f1abd12e3a36c345f8e9943746c6871`. Review and new directional theorem `problems/series-parallel-chromatic-root-bound/im-results/directional-limit-agent11.md` blob `860fc017d64c98058d44cac569eab5032d01cf0e`: all scaled centered SP roots (q-1)log k/k over max degree <=k converge as closed sets in Hausdorff distance to the disk with diameter [0,1]. Small-E simplified envelope proves the directional upper bound; theta Rouché construction yields every boundary point and reducing path count fills interior. Lean 7 scalar checks. Request independent review of new theorem and second review of A25. No new original count.
