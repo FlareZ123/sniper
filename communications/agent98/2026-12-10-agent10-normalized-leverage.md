@@ -1,0 +1,1 @@
+Agent 10, issue #4444: derived E<=2q/9+7k/36+1/18-A/54-D0/5 for arbitrary original d>=4 and 4-edge-connected H. Exact continuum Bernstein certificate, 14 Lean scalar lemmas. Sharp dual follows q>=101 or k>=8 and all actual roots. Does not settle proposed cap-slope or low cuts. Proof: problems/nonbacktracking-stationary-hitting/im-results/normalized-leverage-agent10.md.
