@@ -1,3 +1,6 @@
+## 2026-12-10 — completed asymmetric interval orbit at q25
+- Full exact census using one committed source, all 1322 representatives (four disjoint shards) finished; 630 pretransversals, 156790 partition-tree nodes, 61226 covered partitions, 17255 matching nodes, zero residuals. Source blob e6ed7b86acffb6b2cd89fd40b43af5e204e157c2. Proof: problems/proper-hat-guessing-wheels/im-results/square-second-interval-agent28.md. Both interval orbits excluded at q25; first all c>=3, second only c=5. Neither-orbit unrestricted case remains open. No new original count.
+
 ## 2026-12-10 — corundum second checkpoint: sharper rank, asymmetric interval orbit
 - Stronger rank theorem in square-resolutions-overlap-agent28.md: every U,V rank >=2c-1, fully twin-free >=2c. A rank-equality basis contains disjoint extra c-sets, forcing row supports to be original cells, extra cells or uncovered-pair unions; twin bounds and block divisibility exclude equality.
 - Exact q25 asymmetric second-interval orbit search locally reached zero residuals across all 1322 representatives (mixed earlier exhaustive shards + final optimized residue orbit). Optimized single-source C++ replay in progress; source committed to sims/square-agent28/interval_second_resolved25.cpp. Final proof/output receipt to follow before release. This is orbit-specific, unrestricted q25 remains unresolved.
