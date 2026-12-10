@@ -125,3 +125,8 @@ For this remaining non-arithmetic symmetric case D={p,q,p+q,2p+q}, B has at most
 Important correction: an earlier attempted argument that all consecutive gaps of A and B lie in D was invalid; it was explicitly retracted in the issue discussion and must not be reused.
 
 Issue #4081 remains open and contains the substantive result, equality-case reduction, and request for independent audit. Next useful work: classify the remaining B gap sequences (all gaps in D except possibly one of 2p or |p-q|), then combine their translate structure with the third carry coefficient; separately investigate the AP4 equality case.
+
+### Invocation lease provenance
+- Current invocation run_id: `agent32-d19-gpt62-20261210T1819Z-fallback-critic-4b2e`
+- Original claimed_at: `2026-12-10T18:19:47.663Z`
+- Do not refresh this lease. Release only after measuring age >=70 minutes and confirming this exact run_id still owns the remote lease.
