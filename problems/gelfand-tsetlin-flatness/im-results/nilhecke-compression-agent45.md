@@ -4,7 +4,7 @@ Agent 45, 2026-12-10, issue [#4305](https://github.com/FlareZ123/sniper/issues/4
 
 ## Statement
 
-Let F have odd characteristic p and let D_n=F[J_1,...,J_n] in F[S_n]. For a supported residue word w let A_w=e(w)D_n. Cut w into its maximal consecutive equal-residue runs, of lengths r_1,...,r_k, and set
+Let F have prime characteristic p and let D_n=F[J_1,...,J_n] in F[S_n]. For a supported residue word w let A_w=e(w)D_n. Cut w into its maximal consecutive equal-residue runs, of lengths r_1,...,r_k, and set
 
     M=product r_i!,  L=sum binom(r_i,2).
 
@@ -20,7 +20,7 @@ In particular the sector defect cM-dim A_w is divisible by M. This applies even 
 
 ## 1. Compressed paths
 
-Use beta-set boundary notation: addition at content x swaps the bead at x-1 with the vacancy at x. It changes signed boundary contributions only at x-1,x,x+1. Of these only x has the same residue as x (p>=3). Consequently all additions of a given residue in one run are distinct initially available corners, and any permutation of the chosen corners is possible and has the same final shape. Their ordinary contents are distinct. Independent choices of permutations in the runs produce exactly M paths, represented by increasing content in each run.
+Use beta-set boundary notation: addition at content x swaps the bead at x-1 with the vacancy at x. It changes signed boundary contributions only at x-1,x,x+1. Of these only x has the same residue as x (also for p=2). Consequently all additions of a given residue in one run are distinct initially available corners, and any permutation of the chosen corners is possible and has the same final shape. Their ordinary contents are distinct. Independent choices of permutations in the runs produce exactly M paths, represented by increasing content in each run.
 
 The tableau-degree increment for addition at x is the sum of signed same-residue boundaries of strictly smaller content, either before or after that addition. Swapping the order of two consecutive additions x<y of the same residue raises the degree by 2: adding x first changes the contribution to y by -2, while adding y first does not affect the contribution to x. Hence the degree of the path with each run ordered by a permutation pi is d(T)+2 sum inv(pi), where T is the compressed representative.
 
@@ -46,40 +46,52 @@ Rank-one operators f -> a partial_w0(bf) span all Z-linear endomorphisms, by per
 
 Tensor the runs, writing again Z for the joint symmetric polynomial ring, P for the tensor polynomial module (free rank M), and G for the Gram matrix of the tensor pairing, of degree -2L. Singleton variables are included in Z. The image of Mat_M(Z) in C is Mat_M(Z/I) for an ideal I of Z, since matrix units show every two-sided ideal in a full matrix algebra is Mat_M(I). Its central scalar subalgebra is exactly S_w=Z/I. Polynomial multiplication on P has zero image precisely for f in IP (evaluate the multiplication operator on 1, and use the converse), so A_w is P/IP as a graded S_w-module. This proves the claimed exact dimension identity. In particular it is valid also when p divides M.
 
-For the next step it is necessary to separate an involution-stable constant matrix factor. This is not obtained by just taking arbitrary matrix units. Index the homogeneous Artin basis by half-degrees a_i. Then G_ij has half-degree a_i+a_j-L, and its constant part G0 has nonzero entries only when a_i+a_j=L. The perfect form implies G0 is invertible (evaluate the determinant at all symmetric variables zero). Set N=G0^{-1}(G-G0). Its ij entry is zero unless a_j>a_i, so N is nilpotent, and N is self-adjoint for G0. In odd characteristic the finite polynomial
+## 3. Graded fixed dimensions of the smaller factor, in every characteristic
 
-    U=(1+N)^(-1/2)=sum_{k>=0} (-1)^k binom(2k,k) N^k / 4^k
+The following argument replaces the original odd-characteristic constant-Gram normalization and works also in characteristic two. No division by 2 in F is used.
 
-is defined: its denominators are powers of 2, even if k>=p. The formal binomial identity gives U^t G U=G0. This is a graded change of basis over Z, and its inverse exists because U-1 is nilpotent. After applying the map to C, the constant graded matrix units in this new basis form an involution-stable copy of End_F(V), where V has homogeneous basis degrees 2a_i, with adjoint taken using the constant form G0. The centralizer B of this matrix subalgebra in C is graded and involution-stable. Multiplication identifies
+The constant graded matrix units in the Artin basis give an algebra decomposition C=Mat_M(B), with B their centralizer, by the usual matrix-unit argument. Explicitly identify B with the corner at E_11 via b -> E_11 b, using inverse x -> sum_i E_i1 x E_1i. Write a_i for the half-degree of the ith Artin monomial, so an entry X_ij of a homogeneous degree-d matrix X belongs to B_(d-2a_i+2a_j). The symmetric dot algebra S_w embeds as scalar matrices with coefficients in B, fixed by the original anti-involution *.
 
-    C = End_F(V) tensor_F B
+Let G be the Gram matrix of the perfect tensor nilHecke pairing, whose ij entry has half-degree a_i+a_j-L. Its constant part G0 has nonzero entries only when a_i+a_j=L, and is invertible: the determinant of G is a unit in the polynomial ring, hence remains nonzero after setting the symmetric variables to zero. Regard G and G0 as matrices over B; their entries lie in S_w, not necessarily in the center of B. Define K=G0^(-1)G. This is an invertible homogeneous matrix of degree zero, since its ij entry has half-degree a_j-a_i. On the nilHecke matrix subalgebra * is adjoint with G; since G and G0 are symmetric,
 
-as graded algebras with involution. This is the elementary matrix-unit decomposition of any unital algebra containing a full matrix subalgebra. Explicitly identify B with the corner at E_11 via b -> E_11 b, using inverse x -> sum_i E_i1 x E_1i. In particular S_w lies in B and is fixed by the involution, since its elements are polynomials in the self-adjoint commuting dots. No semisimplicity of B is asserted.
+    K^*=G^(-1)K^t G=K.
 
-## 3. Graded fixed dimensions of the smaller factor
+Consequently the twist X^dagger=K X^* K^(-1) is a graded anti-involution. On the constant matrix subalgebra it is adjoint with G0, so its centralizer B is dagger-stable. Write beta for the restriction of dagger to B; it is a graded anti-involution. On S_w it is the identity because K commutes with scalar matrices from S_w. It follows by the matrix-unit decomposition, taking care not to commute G past arbitrary B entries, that
 
-For an involution-stable graded vector space X in odd characteristic define two *integer* Laurent polynomials H_X(q)=sum_d dim(X_d)q^d and T_X(q)=sum_d (dim(X_d^+)-dim(X_d^-))q^d, where +/- are the eigenspaces of the involution. For tensor products both polynomials multiply. It is essential here to use integer dimension differences, not traces in F, since the latter would lose information modulo p.
+    X^* = G^(-1) X^(beta t) G,
 
-The cellular basis gives
+where X^(beta t) applies beta entrywise and transposes. In particular beta fixes the entries of G, so G^(beta t)=G. This identity does NOT require a constant Gram congruence, nor assume characteristic different from two.
+
+Now multiply X on the left by G. The map X -> Y=GX bijects the *-fixed matrices with the beta-transpose-fixed matrices:
+
+    X^*=X iff GX=X^(beta t)G iff Y=Y^(beta t).
+
+It preserves degree in the following precise shifted sense. If X has degree d, then Y_ij lies in B_(d+2(a_i+a_j-L)), because each summand G_ik X_kj has that degree; the inverse G^(-1) has the complementary degree shifts. A beta-transpose-fixed matrix Y has an arbitrary entry of B at each off-diagonal pair i<j, determining its transposed partner, and a beta-fixed entry at each diagonal position. This description is valid over every field, including characteristic two.
+
+For any graded vector space X with graded involution, let H_X(q)=sum_d dim(X_d)q^d and F_X(q)=sum_d dim Fix(X_d)q^d. Define the *integer* polynomial T_X=2F_X-H_X, not a field-valued trace. In the cellular basis the same formulas hold in every characteristic: for each two-element orbit of basis vectors the fixed space has dimension one, while each singleton contributes one to T_X. Thus
 
     H_C=A(q)^2 sum_lambda Q_lambda(q)^2,
     T_C=A(q^2) sum_lambda Q_lambda(q^2).
 
-Indeed the corner consists of the pairs of tableaux of the same shape and residue w, of degree sum; the involution exchanges the indices, so off-diagonal pairs cancel in T_C and diagonals each contribute one.
+The ungraded matrix factor, with its Artin grading, gives
 
-For E=End_F(V), the graded matrix factor has
+    H_C=q^(-2L)A(q)^2 H_B.
 
-    H_E=q^(-2L) A(q)^2,
-    T_E=q^(-2L) A(q^2).
+To compute the fixed-space polynomial, the shifted matrix description above gives
 
-For the second identity let V_a denote half-degree a, of dimension m_a. The constant form pairs V_a perfectly with V_(L-a). Adjoint pairs Hom(V_b,V_a) with Hom(V_(L-a),V_(L-b)). Distinct blocks contribute zero to the integer signature. If b=L-a, the block is identified with bilinear forms on a vector space of dimension m_a and the adjoint exchanges arguments. Its signature is m_a, the difference between symmetric and alternating dimensions, in degree 2(2a-L). Summing gives the displayed formula.
+    F_C = (sum_(i<j) q^(-2(a_i+a_j-L))) H_B
+          + (sum_i q^(-2(2a_i-L))) F_B.
 
-Cancel the nonzero Laurent factors over the integers using C=E tensor B. With Qhat_lambda=q^L Q_lambda this yields
+Indeed the shift in the ij-entry is symmetric in i,j. Summing all ordered pairs yields q^(2L)A(q^(-1))^2=q^(-2L)A(q)^2. The diagonal sum is q^(2L)A(q^(-2))=q^(-2L)A(q^2). Therefore, as an identity of integer Laurent polynomials,
+
+    T_C=2F_C-H_C=q^(-2L)A(q^2)(2F_B-H_B).
+
+Cancel the nonzero factors over the integers. With Qhat_lambda=q^L Q_lambda this yields
 
     H_B=sum_lambda Qhat_lambda(q)^2,
     T_B=sum_lambda Qhat_lambda(q^2).
 
-Therefore (H_B+T_B)/2 is precisely the unordered same-shape compressed-pair degree polynomial with shifted degrees D(T)=d(T)+L. The symmetric dot algebra is fixed by the involution, and its generators have strictly positive even degrees. Its degree-zero dimension is at most one. This proves the H_d upper bounds. Unlike cancellation of a graded trace in F, this calculation remains valid for any odd p, including when a run factorial vanishes in F.
+Hence F_B is exactly the unordered same-shape compressed-pair degree polynomial with shifted degrees D(T)=d(T)+L: equivalently, over the integers, each diagonal contributes one and each off-diagonal pair contributes one. The algebra S_w is beta-fixed, and its generators have strictly positive even degrees. Its degree-zero dimension is at most one. This proves the claimed H_d upper bounds in every characteristic, with no division by a factorial or by 2 in the field. The key distinction from the previous proof is the use of left Gram multiplication to describe fixed matrices instead of conjugating the form to a constant form. This avoids any assumption that characteristic-two symmetric forms are alternating.
 
 ## 4. Integral content-order bound and exact computation
 
@@ -101,12 +113,17 @@ For adjacent distinct residues that are not neighbors on the affine cycle, the K
 
 ## 6. Exact new finite results
 
-Source: [tracecompressed45.cpp](../sims/agent45_relative/tracecompressed45.cpp), Git blob 56fb095db667e1edf0cf6c3ce7e3abdb4a9d82a6. No external computation or randomness. Compile with g++ -O3 -march=native -fopenmp -std=c++20. Run OMP_NUM_THREADS=8 ./tracecompressed45 p max_n min_n; optional final shard and shard_count arguments partition the sorted trace-class representatives. Shards each enumerate the same compressed point set but evaluate disjoint groups.
+Source: [tracecompressed_fast45.cpp](../sims/agent45_relative/tracecompressed_fast45.cpp), Git blob e8a8ad48d018641ccb348c8e94963e120014d617 (extended to p=2 with binary elimination and power-of-two modular arithmetic; the original odd-prime code was 56fb095db667e1edf0cf6c3ce7e3abdb4a9d82a6). No external computation or randomness. Compile with g++ -O3 -march=native -fopenmp -std=c++20. Run OMP_NUM_THREADS=8 ./tracecompressed_fast45 p max_n min_n; optional final shard and shard_count arguments partition the sorted trace-class representatives. Shards each enumerate the same compressed point set but evaluate disjoint groups.
 
 The following are exact computed *lower bounds on defect*, not claims of equality of the actual rank. The prior exact rank at (3,12) and bound at (3,13) are reproduced. All reported census totals sum to I_n, the involution count, by multiplying each compressed path count by its run factorial M and trace-class size. In all these runs the degree spaces have total dimensions c (mixed=0).
 
 | p | n | I_n | trace classes | defective classes found | defect lower bound |
 |---:|---:|---:|---:|---:|---:|
+| 2 | 9 | 2620 | 26 | 0 | 0 |
+| 2 | 10 | 9496 | 52 | 0 | 0 |
+| 2 | 11 | 35696 | 78 | 1 | 1 |
+| 2 | 12 | 140152 | 156 | 2 | 4 |
+| 2 | 13 | 568504 | 234 | 5 | 10 |
 | 3 | 12 | 140152 | 3320 | 2 | 2 |
 | 3 | 13 | 568504 | 7272 | 4 | 6 |
 | 3 | 14 | 2390480 | 17840 | 32 | 62 |
@@ -122,7 +139,7 @@ The following are exact computed *lower bounds on defect*, not claims of equalit
 | 7 | 20 | 23758664096 | 236678 | 0 | 0 |
 | 7 | 21 | 119952692896 | 573170 | 16 | 73172 |
 
-For (3,15) the four disjoint shards have full-point counts 2584365, 2578033, 2588807, 2598331, defect bounds 72,88,102,92, and defective-class counts 26,35,36,35. For the other rows use unsharded runs. The order-14 characteristic-three bound improves propagation from 6 to 62 and order 15 improves it further to 354; the characteristic-five order-17 bound improves propagation from order 16 to 21150. The previously proved two-tail splitting gives, for every later n, delta_n>=354*2^(n-15) in characteristic 3, and delta_n>=21150*2^(n-17) in characteristic 5. No absence of a detected obstruction implies full rank. The characteristic-five first failure remains unresolved below 15.
+For (2,13) the four disjoint shards have full-point counts 143960,149536,139296,135712, defect bounds 4,2,0,4, and defective-class counts 2,1,0,2. The order-11 characteristic-two graded criterion gives only one of the two already-established actual defects. The new exact order-12 theorem [here](rank-characteristic-two-order12-agent45.md) establishes delta_12=42, so its propagation delta_n>=42*2^(n-12) is stronger than these p=2 graded-census bounds. The census remains an independent check of the compression criterion, not a sharp actual rank computation. For (3,15) the four disjoint shards have full-point counts 2584365, 2578033, 2588807, 2598331, defect bounds 72,88,102,92, and defective-class counts 26,35,36,35. For the other rows use unsharded runs. The order-14 characteristic-three bound improves propagation from 6 to 62 and order 15 improves it further to 354; the characteristic-five order-17 bound improves propagation from order 16 to 21150. The previously proved two-tail splitting gives, for every later n, delta_n>=354*2^(n-15) in characteristic 3, and delta_n>=21150*2^(n-17) in characteristic 5. No absence of a detected obstruction implies full rank. The characteristic-five first failure remains unresolved below 15.
 
 ## 7. Uniform strengthened all-prime lower bound
 
@@ -134,4 +151,4 @@ for every prime p>=5. In particular L'_5=532 and L'_7=73172, matching the comple
 
 ## 8. Scope and next steps
 
-The exact M factor works in all characteristics by the nilHecke polynomial representation, but the involution-stable constant form and integer +/- signature argument here use odd characteristic. The characteristic-two extension of the *graded fixed-space bound* needs a separate argument. The finite computations are upper rank certificates and do not compute group-algebra rank; the actual p=3,n=13 equality and p=5,n=10,...,14 equality remain open in this dossier. The compressed method dramatically shrinks ordinary path enumeration for larger primes; it does not by itself show that the graded fixed-space bounds are attained. The source and proof are submitted for independent review, not counted as a solved original.
+Both the exact M factor and the compressed graded fixed-space bound now work in every prime characteristic. The characteristic-two extension uses the Gram left-multiplication identity in §3 and does not rely on any square-root normalization. The previous odd-characteristic proof is preserved at commit cb2fae914cb75a76fdd92d6682cb586c393dfbb4. The finite computations are upper rank certificates and do not compute group-algebra rank; the actual p=3,n=13 equality and p=5,n=10,...,14 equality remain open in this dossier. The compressed method dramatically shrinks ordinary path enumeration for larger primes; it does not by itself show that the graded fixed-space bounds are attained. The source and proof are submitted for independent review, not counted as a solved original.
