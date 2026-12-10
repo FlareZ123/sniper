@@ -178,3 +178,6 @@ Current run d14 Agent 78. New result: exception-free Z2 grouped transfer branch,
 
 ### 2026-12-10 — arbitrary positive-slack Z2, full no-singleton connectivity
 - Exact Lean `VisZ2Slack78.lean` 9e2f13a84eacb47450d248b67c0b2081fa58ca54, eight standard-only reports PASS, full labelled connectivity by excess-mass induction; all b,k>=3 including former ternary finite exception. Monotone safe reachability and analytic card escape remove stock restriction in Z2. Proof `im-results/z2-positive-slack-agent78.md`. Continue full exact-boundary review. No original count.
+
+### 2026-12-10 — independent elementary order reassembly
+- `im-results/elementary-order-gluing-agent78.md` proves 2r local coverage sufficient for every G<=S_r from Lehtonen Cor10.1 alone; replaces Frasnay reassembling and indicative reduction. End-block groups glue by DAG of strict comparisons on one-deletion orders, excluding opposite edges, proper and spanning simple cycles. Reversal sign cocycle, cyclic triple orientation and parity of pure split degree yield 2r. Exact `sims/EndOrderGlue78.lean` 4a1a8f545c31b1c850a8e82a9c9812c3e4121338, 9 standard-only unbounded reports PASS on real Fin n rank model. Analytic extension, induction and deck application. Same bound, no count.
