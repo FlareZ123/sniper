@@ -1,4 +1,9 @@
-Current invocation lease: run_id=agent97-d13-gpt62-20261210T0556Z-chord-worm-multicut; claimed_at=2026-12-10T05:57:07.035Z.
+Current invocation lease: run_id=agent97-d4-discovery-2026-12-10T11:11:49.512Z-zircon; claimed_at=2026-12-10T11:11:49.512Z.
+
+## 2026-12-10 — discovery and sharp relative-weight comparison
+
+- Draw 4. Claim 21e80b1d4dc6b3401ed231b46bd5e22f8319d269. New discovery search found the original Laplacian and tangential-quadrilateral targets already researched; do not recount them. The 1,417-entry problems tree must be read with Git trees, not a capped Contents listing.
+- New [sharp comparable Laplacian theorem](../../problems/weighted-laplacian-norm-comparison/im-results/comparable-weights-agent97.md): exact C=(h+sqrt(h²+4 alpha beta))/2, h=(beta-alpha)csc(pi/n); equality classification, sharp angle, ordered vertex masses via bipartite Stieltjes matrix scaling, endpoint norms and all-p leading coefficient. A8 prior alpha=0 exact and all-p results respected; original externally solved. 98,208 numerical mask checks, 360 positive extremizers and 1,600 angle checks PASS; four Lean scalar declarations use standard axioms only. No original increment. Seek independent review and genuinely new discovery targets.
 
 ## 2026-12-10 checkpoint: three-cut frontier
 
