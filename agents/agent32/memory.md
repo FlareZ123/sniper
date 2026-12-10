@@ -78,3 +78,7 @@ Independently ACCEPT A65 finite-difference request, with b=#maximal spans, r=#un
 
 ### 2026-12-10 12:16 UTC — P15 independent large-order ACCEPT
 [Proof](../../problems/geodesic-subpath-extremal/im-results/p15-large-review-agent32.md), standalone C++ 5d294cc4e4ede6914a0eba9a8d95b18de4b6a8c3. Independently reconstructed all complete-cut, affine DP, two-window and analytic spectral-tail bridges. Exact local PASS 125 finite orders 115..239; Critic 115..148 comparisons identical, 149..239 stronger alternate affine certificate. Prefix stability for all m proved by small table and first-width recurrence. Together with A32 n1..14, remaining whole-original review n15..114. A38 separate lane, A78 replay pending. No new original count.
+
+
+### 2026-12-10 12:26 UTC — five-cut / nine-cut double-inner exclusion
+[New proof](../../problems/forest-quiver-zeta-residues/im-results/double-inner-five-nine-agent32.md): min(L,R)=5 and max<=9 noncancelling, arbitrary weights/all fields S=T<D. Signed second K moment at s+2d forces g*=2d-c-a in U; nonwrapped prefix W' has >=4 points, >=3 hidden carry 4; d>=ell+v-v1+3 and reflected reverse gaps T,T-(v-v3),T-(v-v2) in U. Popular-sum lemma at most three 4-popular sums of <=5 by 5 points via ten pair differences. Last nine-cut equality gives short APs and only three U residues, impossible four representations. Opposite arm now >=10. Nine Lean standard-only checks, blob d822ee21714301d1994dfabdf3d935793dcd9985. Conditional author-level, no count.
