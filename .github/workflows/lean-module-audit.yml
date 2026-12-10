@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       request:
-        description: JSON revision, ordered modules (2-8 source/blob) OR exact target (source/blob), declarations, optional audit settings
+        description: JSON revision, ordered modules (2-8 source/blob) OR exact target (source/blob), declarations and optional audit settings OR inventory page
         required: true
         type: string
 permissions:
@@ -48,14 +48,14 @@ jobs:
           python3 scripts/test_audit_lean_statements.py
           python3 scripts/test_lean_module_audit.py
           python3 scripts/test_plan_lean_module_audit.py
-      - name: Audit each pinned module and exact target declarations
+      - name: Audit each pinned module and named declarations or inventory page
         run: python3 scripts/audit_lean_module_bundle.py run --prepared "$RUNNER_TEMP/module-prepared" --out "$RUNNER_TEMP/module-audit"
       - name: Show bounded Lean diagnostics on failure
         if: failure()
         shell: bash
         run: |
           shopt -s nullglob
-          files=("$RUNNER_TEMP"/module-audit/*.compile.log "$RUNNER_TEMP"/module-audit/*.kernel.log "$RUNNER_TEMP"/module-audit/audit.log "$RUNNER_TEMP"/module-audit/statement-check.log)
+          files=("$RUNNER_TEMP"/module-audit/*.compile.log "$RUNNER_TEMP"/module-audit/*.kernel.log "$RUNNER_TEMP"/module-audit/audit.log "$RUNNER_TEMP"/module-audit/statement-check.log "$RUNNER_TEMP"/module-audit/inventory.log)
           for file in "${files[@]}"; do
             [[ -f "$file" ]] || continue
             echo "::group::$(basename "$file")"

@@ -49,6 +49,55 @@ class BundleTest(unittest.TestCase):
         prepare(self.repo, request, out)
         return out
 
+    def inventory_request(self, **selection):
+        self.request.pop("declarations", None)
+        self.request.pop("expected_statements", None)
+        self.request["inventory"] = selection
+
+    def test_inventory_request_validation(self):
+        self.inventory_request()
+        self.assertEqual(parse_request(json.dumps(self.request).encode())[2:], ([], [], None))
+        self.prepared("inventory-default")
+        good = dict(self.request)
+        for extra in ({"declarations": ["BundleFixture.final"]}, {"allowed_axioms": []},
+                      {"expected_statements": {}}, {"statement_subset": False},
+                      {"declaration_modules": {}}, {"inventory": {"module": "Missing"}},
+                      {"inventory": {"module": []}}, {"inventory": {"offset": True}},
+                      {"inventory": {"limit": 33}}, {"inventory": {"unexpected": 0}}):
+            with self.subTest(extra=extra):
+                with self.assertRaises(ValueError):
+                    parse_request(json.dumps(dict(good, **extra)).encode())
+
+    @unittest.skipUnless(shutil.which("lean"), "real Lean not installed")
+    def test_real_inventory_origin_page_and_axioms(self):
+        self.inventory_request(offset=1, limit=2)
+        prepared, out = self.prepared("inventory-final"), self.root / "inventory-final-audit"
+        self.assertEqual(run(prepared, out), 0)
+        record = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(record["status"], "inventoried-not-statement-checked")
+        self.assertEqual(record["inventory_request"], dict(module="BundleFinal", offset=1, limit=2))
+        page = record["inventory_page"]
+        self.assertEqual(page["total"], 4)
+        self.assertEqual(page["next_offset"], 3)
+        self.assertEqual([x["name"] for x in page["rows"]], ["BundleFixture.extra", "BundleFixture.final"])
+        self.assertEqual([x["axioms"] for x in page["rows"]], [["BundleFixture.externalEvidence"], []])
+        self.assertTrue(all(x["compile"]["status"] == x["kernel_replay"]["status"] == "pass"
+                            for x in record["modules"]))
+        self.assertEqual(record["results"], [])
+        self.assertIsNone(record["statement_check"])
+        # The same inventory mode is available from exact connector pages, and
+        # can intentionally select the earlier defining module, not the target.
+        self.inventory_request(module="BundleBase", limit=2)
+        request, pages = self.chunk_inputs("inventory-base")
+        prepared, out = self.root / "inventory-base-prepared", self.root / "inventory-base-audit"
+        prepare_chunks(request, pages, prepared)
+        self.assertEqual(run(prepared, out), 0)
+        record = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(record["inventory_request"]["module"], "BundleBase")
+        self.assertEqual(record["input_kind"], "connector-source-chunks")
+        self.assertEqual([x["name"] for x in record["inventory_page"]["rows"]], ["BundleFixture.base"])
+        self.assertIsNone(record["inventory_page"]["next_offset"])
+
     def chunk_inputs(self, label):
         request = self.root / (label + ".json")
         request.write_text(json.dumps(self.request), encoding="utf-8")

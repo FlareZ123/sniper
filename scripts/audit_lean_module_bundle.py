@@ -13,13 +13,14 @@ from audit_lean_statements import (unique_object, parse_statements, generate,
 from replay_lean import SOURCE_PATH
 from lean_ci_audit import git
 from materialize_source_chunks import assemble
+from inventory_lean_declarations import MAX_LOG, inventory_program, parse_inventory, validate_page
 
 SCHEMA = "sniper-lean-module-audit-v1"
 MAX_REQUEST = 65536
 MAX_SOURCE = 2 * 1024 * 1024
 MAX_MODULES = 8
 MODULE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-RESERVED = {"Init", "Lean", "Std", "SniperBundleAudit", "SniperStatementCheck", "SniperAuditSource"}
+RESERVED = {"Init", "Lean", "Std", "SniperBundleAudit", "SniperStatementCheck", "SniperAuditSource", "SniperDeclarationInventory"}
 
 
 def names(values, minimum):
@@ -30,13 +31,32 @@ def names(values, minimum):
     return values
 
 
+def inventory_spec(obj, modules):
+    """Select one exact supplied module, defaulting to the final import target."""
+    if "inventory" not in obj:
+        return None
+    if set(obj) != {"revision", "modules", "inventory"}:
+        raise ValueError("inventory cannot be combined with named/strict audit settings")
+    spec = obj["inventory"]
+    if not isinstance(spec, dict) or not set(spec) <= {"module", "offset", "limit"}:
+        raise ValueError("inventory accepts only module, offset and limit")
+    module = spec.get("module", modules[-1]["module"])
+    if not isinstance(module, str) or module not in {m["module"] for m in modules}:
+        raise ValueError("inventory module must be an exact supplied module")
+    offset, limit = spec.get("offset", 0), spec.get("limit", 16)
+    validate_page(offset, limit)
+    return dict(module=module, offset=offset, limit=limit)
+
+
 def parse_request(raw):
     if len(raw) > MAX_REQUEST:
         raise ValueError("request exceeds 64 KiB")
     obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
-    required = {"revision", "modules", "declarations"}
-    if not isinstance(obj, dict) or not required <= set(obj) <= required | {"allowed_axioms", "expected_statements", "statement_subset", "declaration_modules"}:
-        raise ValueError("invalid bundle request fields")
+    required = {"revision", "modules"}
+    optional = {"declarations", "allowed_axioms", "expected_statements", "statement_subset", "declaration_modules", "inventory"}
+    if (not isinstance(obj, dict) or not required <= set(obj) <= required | optional
+            or ("declarations" in obj) == ("inventory" in obj)):
+        raise ValueError("invalid bundle request fields; supply declarations OR inventory")
     rev, entries = obj["revision"], obj["modules"]
     if not isinstance(rev, str) or not SHA.fullmatch(rev):
         raise ValueError("revision must be one full lowercase commit SHA")
@@ -58,6 +78,8 @@ def parse_request(raw):
         modules.append(dict(source=path, blob=blob, module=name))
     if len(slugs) != 1:
         raise ValueError("modules must belong to one problem")
+    if inventory_spec(obj, modules) is not None:
+        return rev, modules, [], [], None
     declarations = names(obj["declarations"], 1)
     declaration_origins(obj, modules, declarations)
     allowed = names(obj.get("allowed_axioms", []), 0)
@@ -209,7 +231,8 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
     raw = read_request(prepared / "request.json")
     rev, modules, declarations, allowed, statements = parse_request(raw)
     request = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
-    origins = declaration_origins(request, modules, declarations)
+    selection = inventory_spec(request, modules)
+    origins = declaration_origins(request, modules, declarations) if selection is None else {}
     if timeout <= 0:
         raise ValueError("positive per-phase timeout required")
     lean = str(Path(lean).resolve()) if "/" in lean else lean
@@ -247,7 +270,10 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
     if transport is not None:
         write_pages(out, pages)
     target = modules[-1]["module"]
-    sources["SniperBundleAudit.lean"] = audit_source(target, declarations, origins)
+    if selection is None:
+        sources["SniperBundleAudit.lean"] = audit_source(target, declarations, origins)
+    else:
+        sources["SniperDeclarationInventory.lean"] = inventory_program(**selection)
     if statements is not None:
         strict, locations = generate(statements, module=target,
                                      local_modules=[m["module"] for m in modules],
@@ -262,6 +288,8 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
                                 compile=None, kernel_replay=None) for spec in modules],
                   generated_sources={n: sha256(v) for n, v in sources.items() if n.startswith("Sniper")},
                   status="compiling", audit=None, statement_check=None, results=[])
+    if selection is not None:
+        record.update(inventory_request=selection, inventory=None, inventory_page=None)
     mixed = statements is not None and set(statements) != set(declarations)
     if statements is not None:
         record["statement_scope"] = "proper-subset" if mixed else "all"
@@ -318,6 +346,22 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
         if item["kernel_replay"]["status"] != "pass" or not stable():
             return fail("kernel-replay-failed-or-input-changed")
         save()
+    if selection is not None:
+        record["status"] = "inventorying"
+        save()
+        record["inventory"] = execute(lean, ["SniperDeclarationInventory.lean"],
+                                      out, "inventory.log", timeout)
+        if record["inventory"]["status"] != "pass" or not stable():
+            return fail("inventory-failed-or-input-changed")
+        try:
+            with (out / "inventory.log").open("rb") as stream:
+                record["inventory_page"] = parse_inventory(
+                    stream.read(MAX_LOG + 1), selection["offset"], selection["limit"])
+        except (ValueError, OSError) as exc:
+            return fail("inventory-unparsed", exc)
+        record["status"] = "inventoried-not-statement-checked"
+        save()
+        return 0
     record["status"] = "auditing"
     save()
     record["audit"] = execute(lean, ["SniperBundleAudit.lean"], out, "audit.log", timeout)
@@ -388,6 +432,8 @@ def main():
             "named_only_declarations": report.get("named_only_declarations"),
             "matched_declarations": report.get("matched_declarations"),
             "audit": report.get("audit"), "statement_check": report.get("statement_check"),
+            **({key: report[key] for key in ("inventory_request", "inventory", "inventory_page")}
+               if "inventory_request" in report else {}),
             "error": report.get("error")}, indent=2))
         return code
     except (ValueError, OSError, subprocess.SubprocessError) as exc:

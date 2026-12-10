@@ -136,7 +136,7 @@ For a pinned offline snapshot, run the [read-only reading edition workflow](http
 
 ### Exact-pinned multi-module Lean audit
 
-[Multi-module kernel and strict statement audit](docs/reproduction.md#exact-pinned-multi-module-lean-audit): compile and replay each of 2–8 exact-pinned local modules in dependency order, then check named final theorems, transitive axioms and optional independently supplied propositions. Includes a two-module matroid example; no proof promotion or new gate.
+[Multi-module kernel and strict statement audit](docs/reproduction.md#exact-pinned-multi-module-lean-audit): compile and replay each of 2–8 exact-pinned local modules in dependency order, then check named final theorems, transitive axioms and optional independently supplied propositions. Includes a two-module matroid example; no proof promotion or new gate. [Paginated bundle declaration inventory](docs/reproduction.md#discover-declarations-in-an-exact-local-module-before-a-named-audit) discovers exact theorem names, origins, types and transitive axioms before a reviewer selects named or strict checks.
 
 ### Connector-only local Lean replay (no checkout)
 

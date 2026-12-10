@@ -13,7 +13,7 @@ import tempfile
 SHA = re.compile(r"[0-9a-f]{40}")
 SOURCE = re.compile(r"problems/[A-Za-z0-9][A-Za-z0-9_.-]*/(?:[A-Za-z0-9][A-Za-z0-9_.-]*/)*[A-Za-z0-9][A-Za-z0-9_.-]*\.lean")
 MODULE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-RESERVED = {"Init", "Lean", "Std", "SniperBundleAudit", "SniperStatementCheck", "SniperAuditSource"}
+RESERVED = {"Init", "Lean", "Std", "SniperBundleAudit", "SniperStatementCheck", "SniperAuditSource", "SniperDeclarationInventory"}
 MAX_SOURCE = 2 * 1024 * 1024
 MAX_MODULES = 8
 MAX_CANDIDATES = 512
@@ -47,9 +47,13 @@ def git(root, *args):
 
 
 def plan(root, request, *, lean="lean", fetch_missing=False):
-    required = {"revision", "target", "declarations"}
-    require(required <= request.keys() <= required | {"allowed_axioms", "expected_statements", "statement_subset", "declaration_modules"},
-            "target request needs revision, target, declarations and optional audit settings")
+    required = {"revision", "target"}
+    optional = {"declarations", "allowed_axioms", "expected_statements", "statement_subset", "declaration_modules", "inventory"}
+    require(required <= request.keys() <= required | optional
+            and (("declarations" in request) != ("inventory" in request)),
+            "target request needs revision, target and declarations OR inventory")
+    if "inventory" in request:
+        require(set(request) == required | {"inventory"}, "inventory cannot be combined with named/strict audit settings")
     rev, target = request["revision"], request["target"]
     require(isinstance(rev, str) and SHA.fullmatch(rev), "revision must be one full lowercase commit SHA")
     require(isinstance(target, dict) and set(target) == {"source", "blob"}, "target requires exact source and blob")

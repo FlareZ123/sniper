@@ -237,6 +237,18 @@ python3 scripts/audit_lean_module_bundle.py run --prepared /tmp/lean-bundle-prep
 
 Or dispatch [the read-only module audit workflow](../.github/workflows/lean-module-audit.yml) with the request JSON as its single input. It uses a scripts-only sparse checkout; the exact historical sources are fetched and read from immutable Git objects, not from historical scripts or a working tree. The 2 MiB aggregate source cap, flat-module restriction and dependency order are intentional. The job limit is 45 minutes (120 seconds per individual compile, kernel replay or declaration/type phase), sufficient for the expanded eight-module bound. For example, `EdgeTransport64` in the infinite-group-label-palette dossier depends transitively on five local modules: `CactusClosure2`, `CactusDecomposition106`, `RootedBlock106`, `OrdinaryCactus106`, and `EdgeTransport64` in that valid dependency order. A standalone replay or four-module request cannot cover that closure. Use the actual revision and all five exact source/blob pins; any upstream compilation error still fails the audit, with no change to mathematical status. The runner compiles each module with sorry treated as an error, replays **each** compiled local module with the official leanchecker, checks each named theorem is exported from its exact requested module (the final module by default), and reports its transitive axioms. The strict mode kernel-checks the exact target constant against each supplied closed proposition and reports local statement dependencies. Source, generated check and compiled OLean-part hashes are checked between phases. The manifest and logs preserve per-module evidence; exit 0 means matching requested checks within the caller's allowlist, 2 means outside it, and other failure is not acceptance. Tests: `python3 scripts/test_lean_module_audit.py` (real Lean cases run when Lean is on PATH). Trusted sources only; this does not sandbox Lean, establish the interpretation of a source-local definition, certify novelty, count a new solution or replace either independent reviewer.
 
+#### Discover declarations in an exact local module before a named audit
+
+The same bundle workflow and local `prepare` / `run` commands accept an inventory request **instead of** the named/strict audit fields. For example, take the exact two-module [matroid request](examples/matroid-strong-arboricity-module-audit.json), keep only its `revision` and `modules`, and add:
+
+```json
+"inventory": {"module": "Rank18", "offset": 0, "limit": 16}
+```
+
+This is a JSON field to insert in the request object, not a standalone request. The module must be an exact basename in the supplied bundle; omit it to use the final module. Offset defaults to 0 (0–1,000,000), limit defaults to 16 (1–32). The target-planner form and verified connector-page preparation accept the same inventory field. Do not mix it with `declarations`, `declaration_modules`, `allowed_axioms`, `expected_statements`, or `statement_subset`.
+
+All supplied modules still undergo the unchanged exact-byte preparation, compilation and individual kernel replays. The generated inventory imports the selected module and uses Lean's own declaration-origin and transitive axiom metadata to list only that module's theorem/axiom constants, including private names present in the environment; imported library and other local-module declarations are excluded. Results are ordered by exact name with bounded types, universe parameters, transitive axiom names, and a flag for simple nonprivate names suitable for later named audits. The manifest contains `inventory_request`, `inventory`, and `inventory_page` (including `next_offset`); the workflow prints the bounded page and retains the diagnostics. Repeat the request with the returned offset if needed. A successful inventory ends with `inventoried-not-statement-checked`: it is **not** an allowlist verdict, independent statement check, or solution promotion. Use the same immutable source pins in a later named/strict audit with independently formulated statements.
+
 #### Audit declarations from multiple exact local modules
 
 When the final import target exposes relevant theorems from earlier pinned modules, add an optional `declaration_modules` object to the existing request. It must map **every** name in `declarations` to the exact basename (without `.lean`) of its defining supplied module. For example, with `Base.lean` followed by `Final.lean` in the exact ordered bundle:
@@ -257,7 +269,7 @@ The regression covers exact mixed-origin statement matches, wrong origin despite
 
 #### Automatic dependency closure from a single exact target
 
-The same read-only module audit workflow accepts an alternative request with a literal `target` object **instead of** the `modules` array. Use the same exact commit, target blob, declaration list, and optional axiom and statement settings; for example:
+The same read-only module audit workflow accepts an alternative request with a literal `target` object **instead of** the `modules` array. Use the same exact commit and target blob, with either the declaration list and optional axiom and statement settings or the inventory field; for example:
 
 ```json
 {
