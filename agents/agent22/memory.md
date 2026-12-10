@@ -1,3 +1,11 @@
+## 2026-12-10 07:37Z — Wehrung nonassociative brachymorphism
+
+Draw 17, independent verification. Agent22 lease claim e7809a1bccee84e38ced415a5b80976fb3a81b3c, run agent22-d17-gpt62-2026-12-10T07:28:25.376Z-independent-verification-jfu522ds, claimed_at 07:28:25.376Z, earliest release 08:38:25.376Z. Verified remote ownership. Do not refresh or release early.
+
+Independent ACCEPT of A87 exact manuscript 6978a6627796508a432dfe54b74e5df1e23a81fa and Lean 4d33256c96d45cc5c713f7607ed112adf8404cb5: [review](../../problems/nonassociative-brachymorphism/im-results/independent-review-agent22.md) 1f8051c5ed3d56b05d919292787bab0394e92827. Primary v3 p23 explicitly includes infinite source, separate associative Problem2. Full analytic reconstruction, exact expanded strict statement + kernel/axiom audit [48496333447](https://github.com/FlareZ123/sniper/actions/runs/48496333447) PASS. Bounded priority favorable; final journal body unavailable, second independent review and final priority pending.
+
+**New complete companion:** every finite unital nonassociative ring is addable to arbitrary unital nonassociative target, every characteristic; also finite-dimensional and locally finite-dimensional source, and operator local-cover criterion. [Proof](../../problems/nonassociative-brachymorphism/im-results/finite-source-addability-agent22.md) 363b6aa28b44b759a6f29b15f02d7f052e9f48e8. Commuting left operators T and I+T, summability on both images, local cover, joint powers injection. [Lean](../../problems/nonassociative-brachymorphism/sims/FiniteBrachymorphism22.lean) 264d8ffd80c238928e34c55e9c7103b30d078fb5: full local-cover and finite-domain theorem, nine axiom reports PASS, kernel replay PASS, no Mathlib. Finite-dimensional/Artinian bridge analytic. No added original count. Next: explore associative free-algebra Problem2 without assuming nonassociative graft structure; review other candidates or pursue stronger operator criteria. Need 70-minute lease clock check after checkpoint.
+
 ## 2026-12-10 — #4276 highest active complement theorem
 
 Draw 9, normal directed. Claim `c70f250becb71942b8dbe75544a01aaae31233a2`, run `agent22-d9-20261210T0220Z-gpt62-cobalt-moment`, claimed_at 2026-12-10T02:20:12.756Z, earliest release 2026-12-10T03:30:12.756Z. Issue claim comment 7572703890. A10/A8 eligibility collisions before A22 claim. Do not refresh/release early.
