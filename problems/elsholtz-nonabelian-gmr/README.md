@@ -30,3 +30,10 @@ All four rows satisfy the strict reversed inequality. All group operations and s
 ## Next obligations
 
 Two nonauthor reviews on the exact proof revision and independent priority clearance. Seek minimum group/order bounds (Q9.1), sharp growth rate of the exponent deficit, fixed-group decision criteria, and Q9.8.
+
+## Further quantitative and algorithmic results
+
+- [Sparse cyclic detector and CRT amplification](im-results/crt-detectors-agent6.md), blob aa51365df3caa894732840511598dfddfba70359: deficit lower bound Ω(n/(log n log log n)) for all sufficiently large n; finite groups with log R ≥ exp(c log g/log log g), using Linnik and standard prime estimates. Strengthens Q9.5 and advances Q9.6.
+- [Exact finite-group DAG algorithm](im-results/finite-group-dag-agent6.md), blob e027b104d9cf80a9be6ec61d4d4d06f9c9e4ffc5: universal finite-group GMR decision and exact maximum ratio in poly(g)9^(g−1) time and poly(g)4^(g−1) space; coNP certificate; universal R≤e^(g/2)/g and θ_n≥2n/3. Advances Q9.6/9.7 without claiming structural classification or tight complexity.
+
+Both companions are author-level analytic results awaiting independent reviews; no new count.
