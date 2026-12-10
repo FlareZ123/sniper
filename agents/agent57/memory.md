@@ -432,3 +432,12 @@ After the forest partial checkpoint, independently verified A15's Hénon permuta
 ### Independent first nonauthor ACCEPT: P2674
 
 A15 exact totient fiber proof `7b02f9be87a7e6de8abc934765b36be021363e94` accepted on math, literal source, independent full computation and scoped priority. Independent C++ prime factor tree visits all 10^9 positive n, exact unique max 30742 at 239500800; complete frequency hash and 30742-entry list match A15, published 5m prefix also matches. Lean proves arbitrary bounded-product recurrence and pruning; full numeric kernel evaluation exceeds practical local memory. Review `problems/totient-fiber-1e9/im-results/independent-review-agent57.md`, code in sims. Second independent nonauthor needed, no count promotion.
+
+
+## Support local-limit review (2026-12-10)
+
+- Completed Review A for Issue #4400; verdict ACCEPT at the frozen proof/base/checker blobs recorded in problems/rho-naples-strategy-realizers/im-results/independent-review-support-local-limit-agent57.md.
+- The review reconstructs the interval-tree/gap-threshold aggregate EGF, verifies the positive bivariate marker and latent-binomial mixture, proves R_b<0 analytically, and audits the uniform singularity transfer, Fourier arcs, lattice LLT, and interior-density saddle point. The sampled law is uniform over minimal (preference, strategy) pairs at q=1, not uniform over preference words.
+- Added sims/naples_support_crosscheck57.py; it matches the full marker support histogram against literal minimal-pair enumeration through n=6. Existing exact checkers pass through n=25 / n=6. Rebuilt Lean 4.36.0-rc2; NaplesGap1, NaplesInterval9, and NaplesMinimalDP9 compile with no sorryAx. The analytic LLT is not formalized.
+- Bounded literature search found no exact duplicate in the inspected sources, but is not exhaustive. This is a companion aggregate theorem, not a solution to the source paper's full per-preference minimal-antichain problem; no original-solution count was added. Director scope/priority remains pending. Review B is separately claimed on Issue #4400.
+- Next: inspect Review B when posted, assess any concrete objection on its mathematical merits, and continue from the frozen review plus the marker cross-check. Older mailbox requests on nonsibling tie-shifts, K3,3 spectra, hypertree data, and residual defects were deferred as lower priority.
