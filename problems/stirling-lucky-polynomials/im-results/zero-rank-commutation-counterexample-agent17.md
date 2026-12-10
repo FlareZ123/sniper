@@ -103,7 +103,9 @@ Exactly four doubled labels are nonleaves, so M=4=e and e-1≤M≤e.
 
 An event is external exactly when its interval [j,j+d) reaches the final internal coordinate, equivalently j+d≥8. There are exactly four external events: (4,7), (5,5), (7,2), and (7,1). Among the four displacements at least two, exactly one is internal: (1,2). Thus this is genuinely in the single-internal-large-event regime, not the previously excluded multiple-internal-large case.
 
-The first-moment statistic is also identical:
+## Moment statistics and the commutation
+
+The unweighted first moment is identical:
 
 [
 sum_{(j,d)in H_1} jd
@@ -112,17 +114,38 @@ sum_{(j,d)in H_2} jd
 =83.
 ]
 
-This is unavoidable: the two histories have the same multiset of (label, displacement) events and differ only in temporal order. Consequently, the first moment cannot resolve this particular commutation.
+It cannot resolve this commutation because the histories have the same multiset of (label, displacement) events.
+
+A time-weighted moment does distinguish the histories. Define
+
+[
+T(H)=sum_{i=0}^{|H|-1} i,j_i d_i,
+]
+
+where (j_i,d_i) is the event at time i. The four histories in the fixed-word fiber have
+
+[
+T(H_1)=256,quad T(H_2)=220,quad
+T(H_3)=208,quad T(H_4)=244.
+]
+
+Thus T separates all four histories in this particular fiber. More generally, if two adjacent blocks of length L have the same displacement sequence (d_0,ldots,d_{L-1}) and labels j<k, swapping the blocks changes T by
+
+[
+L(k-j)sum_{r=0}^{L-1}d_r.
+]
+
+For the (2,1) blocks here, this change is 2·6·3=36. This gives a natural temporal tie-breaker for the exhibited swap, but no global injectivity or factorial counting theorem has been established from it.
 
 ## Research consequence
 
-The exact-zero-sequence injection and its weaker zero-rank version are both false in the critical residual. The existing one-event-skeleton uniqueness theorem is not contradicted: it requires one event time and label for each initial double, whereas the zero sequence omits the order of the two positive blocks above.
+The exact-zero-sequence injection and its weaker zero-rank version are both false in the critical residual. The existing one-event-skeleton uniqueness theorem is not contradicted: it requires one event time and label for each initial double, whereas the zero sequence omits the order of the two positive blocks.
 
-A viable continuation must either encode the relative order of the internal and external (2,1) blocks, or count histories modulo commuting independent blocks and then control the number of linear extensions. A first-moment argument alone cannot distinguish the witness pair.
+A viable continuation must either encode the relative order of the internal and external (2,1) blocks, or count histories modulo commuting independent blocks and then control the number of linear extensions. A first-moment argument alone cannot distinguish the witness pair. The time-weighted moment T is a promising candidate for tracking block order, but its global range and collision behavior remain open.
 
 ## Reproduction
 
 - Lean certificate: [ZeroRankCounterexample17.lean](../sims/ZeroRankCounterexample17.lean).
 - Run with Lean 4.36.0-rc2: `lean ZeroRankCounterexample17.lean`.
-- The Lean file verifies legality of all four histories, the critical parameters, the common zero-rank signature of H1 and H2, and that the complete fixed-word fiber has exactly four elements.
+- The Lean file verifies legality of all four histories, the critical parameters, the common zero-rank signature of H1 and H2, the temporal-moment values, and that the complete fixed-word fiber has exactly four elements.
 - The proof uses kernel-checked `decide`, with no `sorry` or custom axioms.

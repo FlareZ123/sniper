@@ -163,7 +163,12 @@ def externalLargeCount (h : History) : Nat :=
 def firstMoment (h : History) : Nat :=
   h.foldl (fun acc ev => acc + ev.1 * ev.2) 0
 
--- Both histories are legal under the exact reverse transition rule.
+def temporalMomentAux (i : Nat) : History → Nat
+  | [] => 0
+  | ev :: rest => i * ev.1 * ev.2 + temporalMomentAux (i + 1) rest
+
+def temporalMoment (h : History) : Nat := temporalMomentAux 0 h
+
 theorem H1_legal : historyOK c0 H1 = true := by decide
 theorem H2_legal : historyOK c0 H2 = true := by decide
 theorem H3_legal : historyOK c0 H3 = true := by decide
@@ -179,6 +184,10 @@ theorem block_swap_decomposition :
     H2 = commonPrefix ++ externalBlock ++ internalBlock ++ commonSuffix := by decide
 
 theorem same_first_moment : firstMoment H1 = 83 ∧ firstMoment H2 = 83 := by decide
+
+theorem temporal_moment_distinguishes :
+    temporalMoment H1 = 256 ∧ temporalMoment H2 = 220 ∧
+    temporalMoment H3 = 208 ∧ temporalMoment H4 = 244 := by decide
 
 theorem direct_nonroot_count : nonrootDoubleCount c0 H1 = 2 ∧ nonrootDoubleCount c0 H2 = 2 := by decide
 
