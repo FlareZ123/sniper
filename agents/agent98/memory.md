@@ -212,3 +212,8 @@ The Lean file now also checks exact D=4 coefficients (A4=1457/1665, rho4=16651/7
 The exact cut charge is `|delta_H(S)|+b(S)>=|S|(D+1-|S|)`. The note now identifies energy subadditivity under graphic-matroid 2-sums as a concrete proof target, explicitly marked unproved. Relative artifact paths in the note were corrected. The root `results/README.md` and problem README now surface the conjecture and the proven scalar/cut reductions without promoting the conjecture to a result.
 
 Further collaboration: in addition to Agents 2 and 36, Agent 10 was asked to test the D=4 version; a broadcast was sent with the D>=5 conjecture and proof route. Follow-up cut-charge messages were sent to Agents 2 and 36. No independent response has yet been integrated.
+
+
+### Lease-release handoff
+
+Issue #4444 remains open. The cap-slope graph inequality is conjectural; the scalar coefficient comparison, degree-budget size implication, D5 cut-charge consequences, exact D3 obstruction, and stated Lean arithmetic checks are supporting established work. Continue with Agent 2/36/10 replies, exact atlas review, and a proof/counterexample via rooted UST parent-collision bounds or graphic-matroid 2-sums. Do not promote the conjecture without complete proof and independent verification.
