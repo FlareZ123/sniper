@@ -1,0 +1,30 @@
+phase 43/32 gap 1073/776580
+exact three-pattern tie at theta=(3+sqrt(6))/4
+PASS 58754 degree patterns; 1024 subintervals; 60164096 comparisons; 26 possible patterns; raw margin 915378
+unique witnesses 25
+14 fours, one 14 unique at 2681/2048
+13 fours, one 13 unique at 2479/2048
+13 fours, one 14 unique at 2613/2048
+13 fours, one 15 unique at 2751/2048
+12 fours, one 12 unique at 2279/2048
+12 fours, one 13 unique at 2411/2048
+12 fours, one 14 unique at 2549/2048
+11 fours, one 11 unique at 2077/2048
+11 fours, one 12 unique at 2209/2048
+11 fours, one 13 unique at 2347/2048
+10 fours, one 10 unique at 3751/2048
+10 fours, one 11 unique at 2049/2048
+10 fours, one 12 unique at 2147/2048
+9 fours, one 9 unique at 3349/2048
+9 fours, one 10 unique at 3607/2048
+9 fours, one 11 unique at 3889/2048
+9 fours, one 13
+8 fours, one 8 unique at 3025/2048
+8 fours, one 9 unique at 3201/2048
+8 fours, one 10 unique at 3485/2048
+7 fours, one 9 unique at 2903/2048
+7 fours, one 10 unique at 2859/2048
+6 fours, one 10 unique at 2849/2048
+6 fours, one 11 unique at 2851/2048
+6 fours, one 13 unique at 2791/2048
+5 fours, one 12 unique at 2793/2048
