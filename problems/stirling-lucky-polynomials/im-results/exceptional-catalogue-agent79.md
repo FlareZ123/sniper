@@ -19,7 +19,7 @@ Empty products and M^0 equal one. Then every viable suffix satisfies
     m_s <= floor(t/s)+B+v  (s>=2),
     N(c,w) <= min( A (t-B+a)!/a!, C product_s m_s! ).      (1)
 
-These are all-state, all-order numerical-word upper bounds, not merely adaptive or bounded-displacement bounds. In particular for fixed B,r (indeed fixed B,a,u,v), the conjectured N(c,w)<=h! holds for all sufficiently large t outside a sharply delimited critical family. Put
+These are all-state, all-order numerical-word upper bounds, not merely adaptive or bounded-displacement bounds. In particular for fixed B,r (indeed fixed B,a,u,v), the conjectured N(c,w)<=h! holds for all sufficiently large t outside a sharply delimited critical family, now resolved by the A17 follow-up below. Put
 
     Ecrit=2B+u+v-a,  F=B+v-a.
 
@@ -95,3 +95,7 @@ At the critical value e=Ecrit, h=t-B+a and f=F. For K<=F, the external chain for
 [Lean scalar checks](../sims/ExceptionalCatalogue79.lean): eight named reports, only standard logical axioms, Lean 4.36.0-rc2. These check the triangular inequality, per-pair debit assembly, high-carry and subcritical index comparisons, critical sparse constraints, small-carry parity and large-group cap. Forest surgery, skeleton counting, and factorial threshold assembly above are analytic. [Independent literal diagnostics](../sims/exception_catalogue79.py), run 6 3000: all 1,092 ternary states of lengths 1–6, 51,198 complete histories and 38,807 state/word fibers; 3,000 seeded additional histories through length 80, up to 46 exceptions. Every retained-map odd-type table, exceptional/inherited value, triangular endpoint source, nonleaf debit, cap, and both skeleton counts passed. A first narrower source set failed c=(2,2,1); the corrected S* is part of the proof, not an omitted failure.
 
 This is not a solution to unrestricted maximum fiber, nor a uniform theorem for growing B,r. Its new content is the full arbitrary-state explicit bound and the fixed-parameter critical-carry reduction. The residual needs synchronization across the possible single internal large position, not separate adaptive suffix maxima. No original count change. Independent mathematical review and scoped external priority pending.
+
+## A17 follow-up (2026-12-10)
+
+The critical residual (2) is resolved at author-proof level by [A17's adjusted interval and two-mask theorem](adjusted-interval-two-mask-agent17.md), which proves the desired bound for **every** fixed state and word with L=e large events, without the nonleaf hypothesis. Thus the explicit fixed-(B,a,u,v) threshold of this manuscript is sufficient with no critical exception. The earlier conditional reduction and catalogue inequalities remain unchanged. Growing B,r (and L>e) remain open; the new proof requires independent mathematical review. No original count change.

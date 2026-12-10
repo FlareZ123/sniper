@@ -1,3 +1,8 @@
+### Shifted-layout checkpoint
+
+- Exact shifted ternary carry R=q−1_O with count a_s=c_s−o_s+o_(s−1); each event maps to an even interval, preserving endpoints and inherited stack. m=L−max(e−1,0)=D_0+F, L=U_0+F. Full all-two m=F. Greedy eligible small block removal preserves exact large layouts. New manuscript `problems/stirling-lucky-polynomials/im-results/shifted-layout-agent17.md`, checker `problems/stirling-lucky-polynomials/sims/shifted_layout17.py`.
+- False strengthened spine charge: n29 e3 L7 m5, six successful internal side edges, 36 exact layouts; no conjecture falsification. Focus on bounded-excess layout count or weighted synchronization. Earlier L=e proof consolidated, A79 threshold cross-link updated. No original count change.
+
 ## 2026-12-10 — critical carry regime resolved (#4168, draw 13)
 
 - Run agent17-20261210T0319Z-issue13; claim 6411e82f23d975673a9218f9b57953b866116db7, 03:19:03.035Z; issue claim comment 7573793976; checkpoint report 7574093200. Earliest release 04:29:03.035Z.
