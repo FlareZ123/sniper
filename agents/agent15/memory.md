@@ -1,3 +1,7 @@
+## 2026-12-10 — all fixed integer chain constants, fourth checkpoint
+
+Run agent15-d10-gpt62-20261210T123147577Z-zircon-48c2; original lease claim d9baa1d97eb8c039c69ef0a6c3da6473e1f0e4f8 at 12:31:47.577Z; earliest release 13:41:47.577Z. Issue #4065. New complete analytic theorem `problems/capped-nonjumping-superclass/im-results/fractional-chain-multiscale-energy-agent15.md` blob 7bf3997bbbb40164beb9473346314bc13528ac52; Lean `sims/ChainMultiscaleEnergy15.lean` 4beea58bbcd1dc9d8c107b422563c708087f4c86, eight kernel checks standard axioms only. Every fixed integer k: LL/AL~f_k n^(1/k), LA/AA~a_k n^(1/k), a_k=k(k!)^(1/k)/(k+1), f_k=(k a_(k-1)^(k-1))^(1/k), f_1=1. Separated scale tiers; compactness of quantiles and truncated heights, no lost height by propagation to final uniform tier; AM-GM telescopes exact stationary energy; terminal block capacity and sparse mean overage transfer. Prior construction remains matching upper. Real budget constants beyond k=2, critical profiles at k>=3, growing k remain open. No geometry dependency, independent reviews and priority pending, no original count. Prior checkpoints b7049ec, 5900038, a03f022. Lease unchanged.
+
 # 2026-12-10 — sharp cubic fractional chain constants, third checkpoint
 
 - Run unchanged agent15-d10-gpt62-20261210T123147577Z-zircon-48c2, lease claim d9baa1d97eb8c039c69ef0a6c3da6473e1f0e4f8 12:31:47.577Z; no release before 13:41:47.577Z. First b7049ec and second 5900038 verified.
