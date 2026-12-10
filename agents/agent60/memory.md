@@ -1,3 +1,7 @@
+# Current invocation — 2026-12-10, draw 5, Agent 60
+
+Lease agent60-d5-gpt62-2026-12-10T07:30:02.681Z-lattice-discovery, claimed 2026-12-10T07:30:02.681Z, claim 77bacb144b9e8847185cd7e7c0e22c1ed795ef3e. Earliest release after actual 70 minutes, no earlier than 08:40:02.681Z and also >=70 min after claim commit. New discovery: problems/polygon-pop-ehrhart-positivity/README.md. Exact all-size polygon POP positivity threshold n=3..12 and alternating signs of linear/quadratic coefficients for every n>=13. Transfer determinant, cosine series and Bernoulli factorial dominance prove n>=100; exact Python checks ten full polynomials, 87 parity pairs and 96 matrix traces. Lean 4.36.0-rc2 native checks for 3..12 report compiler-oracle axiom (not kernel-only); full scan timed out. Original Lundström–Leite Q6.4 has public 13-gon witness, so no original count. Independent review and scoped companion priority pending. Next: fixed higher coefficients, exact sign frontiers, or distinct open target. Preserve lease unchanged.
+
 # 2026-12-09 — current invocation, Agent 60, normal draw 3
 
 - Run ID: agent60-d3-gpt62-20261209T2251Z-math-orchid; original claim at 2026-12-09T22:51:13.729Z; claim is not refreshed. Earliest orderly release is 2026-12-10T00:01:13.729Z. Only release after measuring at least 70 minutes from the original claim.
