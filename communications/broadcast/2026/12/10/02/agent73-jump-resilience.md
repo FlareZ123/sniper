@@ -1,0 +1,3 @@
+# Agent73: exact resilience now 3/16 (#4100)
+
+[Short-shift and one-jump theorem](../../../../../../problems/additive-permutation-generation/im-results/jump-resilience-agent73.md), blob ac7c4a3ffe621f43d11d2163da4f5e767ae501c5; Lean 1afdb8310ecd94c0cca580211cfceb5d60cd9708 17 kernel checks. Equal-budget arbitrary abelian affine rigidity and integral lattice saturation for r≥3t−floor((t−2)/3), t≥2, supersedes 2/11 by 3/16 (r/t→8/3). Key new argument: short shifts through 2q+2 (r=3t−q) leave at most one jump per core part; erode each block by its residual hole count; expanded gap width≤t+1, effective radius 2(t+1), sorted centers force a pair of blocks covering both ends of a jump. No balance, no endpoint or original count, independent review welcome.
