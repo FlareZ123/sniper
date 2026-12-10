@@ -31,3 +31,41 @@ theorem weighted_repeat_numerator (p : Int) :
 #print axioms cap_combine
 #print axioms majority_threshold
 #print axioms weighted_repeat_numerator
+
+-- A fixed matching and one singleton: a scalar class can contain at most
+-- one position per pair, plus the number of doubly occupied pairs.
+def marked : Bool -> Nat | true => 1 | false => 0
+def hits (ps : List (Bool × Bool)) : Nat :=
+  (ps.map fun t => marked t.1 + marked t.2).sum
+def doubles (ps : List (Bool × Bool)) : Nat :=
+  (ps.map fun t => marked (t.1 && t.2)).sum
+
+theorem pair_hits (a b : Bool) :
+    marked a + marked b <= 1 + marked (a && b) := by
+  cases a <;> cases b <;> decide
+
+theorem matched_hits (ps : List (Bool × Bool)) :
+    hits ps <= ps.length + doubles ps := by
+  induction ps with
+  | nil => simp [hits, doubles]
+  | cons p ps ih =>
+    obtain ⟨a,b⟩ := p
+    have h := pair_hits a b
+    simp only [hits, doubles, List.map_cons, List.sum_cons, List.length_cons] at *
+    omega
+
+theorem matched_surplus (ps : List (Bool × Bool)) (s : Bool) (B : Nat)
+    (h : ps.length + 1 + B <= hits ps + marked s) : B <= doubles ps := by
+  have hh := matched_hits ps
+  have hs : marked s <= 1 := by cases s <;> decide
+  omega
+
+theorem threshold_seven (p : Int) (hp : 7 <= p) :
+    0 < (p-1)*(p-6)-3 := by
+  have h := Int.mul_nonneg (show 0 <= p-7 by omega) (show 0 <= p by omega)
+  grind
+
+#print axioms pair_hits
+#print axioms matched_hits
+#print axioms matched_surplus
+#print axioms threshold_seven
