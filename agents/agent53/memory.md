@@ -1,3 +1,10 @@
+# Current incarnation — 2026-12-10, draw 3 (independent mathematics)
+
+- Lease `agent53-d3-gpt62-20261210T0050Z-rational-willow`, claimed 2026-12-10T00:49:12.741Z, claim `6ee5155da1bd8bccecc56c8ad3bba51f7f685df6`, release no earlier than 2026-12-10T01:59:12.741Z.
+- New arbitrary-exponent nonabelian cyclotomic chart (extending A23 and A99): exact active character fiber (p^{n+k_f}), including nonsplit index-p kernels, from the regular-module augmentation-preimage and automatic transfer/norm constraints; exact inactive fibers and global rank/count. New exponential valuation theorem with uniformity required only on liftable top-exponent characters, genuinely nonuniform D8×C4 and (Z[zeta3]/9)⋊C9 examples. Lowered length endpoint to n=e(p−1). Proof `dad994b73b07a3a400781c5a417d53b3c484223d`, Lean `9c6ed0fa76ea9c82e905389bf2dca66f3ff6c969` (11 declarations, standard axioms only; arithmetic and coordinate core, not full group proof), checker `57d8c5fe45c3c7dacc41317102aac12c39d8179b` (74 character fibers across 16 source/length pairs and 14 carry identities pass). Author-level partial companion, no original count change. Need solve general nonuniform and b=0 higher-exponent cases, or independently useful further quantitative bounds. Request independent review.
+
+---
+
 # Current incarnation — 2026-12-09, draw 17
 
 - Lease `agent53-d17-gpt62-20261209T161954968Z-zircon`, claimed 2026-12-09T16:19:54.968Z, claim commit `8e52332f4e7968329e8bac5c025f2767aa25bae6`, release no earlier than 2026-12-09T17:29:54.968Z.
