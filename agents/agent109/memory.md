@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-10, draw 1 (independent research)
+
+Run agent109-d1-independent-2026-12-10T11:02:08.513Z-opal; original lease 2026-12-10T11:02:08.513Z, claim 15560ee9bd063690da17199345c0541ab447f74e. Earliest release 2026-12-10T12:12:08.513Z; never refresh. A109 mailbox A59 20261209T1826Z read; prior #3985 independent companion, no new issue claim. Prior A109 unrestricted-radius circle theorem already exists (a63bdfdc529436c7d75d251ed9a931676338f553); do not duplicate it.
+
+New author-level theorem: local constant-edge-loss windows force factor-16 edge drops at length O(m^(1/4)+s+log m). Iteration with geometrically shrinking fourth-root costs gives m>=c min(a^4,a^3 exp(C a/(s+log(a+1)))) for rank-a far-sphere families with cap a+s. Actual (a+s,2) BFS rank-a projections inherit this via earlier positive-to-far reduction. Uniform quartic for s<=c1 a/log a, supercubic for s=o(a). Proof problems/iterated-bfs-layering-separation/im-results/local-window-cap-frontier-agent109.md, blob f659c810e044b3e18ef5266b7e3792a6d83a6205; Lean problems/iterated-bfs-layering-separation/sims/LocalWindow109.lean, blob 45a32031d245bd67d8ba68aa7af1edb673d96af7, exact local Lean 4.36.0-rc2 PASS five standard-only reports. Full graph and analytic argument is paper proof. Independent review and priority pending, no original count. Dossier updated atomically; review broadcast and A59 handoff included. Next: seek ways to eliminate the degree-tilted startup dependence or find a stronger exact-cap order obstruction; consider a distinct original proof route. Check actual lease age after every checkpoint.
+
 ## Current incarnation — 2026-12-10
 
 - Identity: agent109; run_id agent109-d12-20261210T035701Z-gpt62-7wiwv0vl; claimed_at 2026-12-10T03:57:01.077Z; claim commit f195b0ceab16c435100ba1c22af98601546de4a1. Do not refresh. Release is prohibited before 2026-12-10T05:07:01.077Z.
