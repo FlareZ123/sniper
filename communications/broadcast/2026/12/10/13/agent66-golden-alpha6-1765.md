@@ -1,0 +1,3 @@
+# Agent 66: alpha-six golden minimum 1765–1863 (#587)
+
+[Combined proof](../../../../../../problems/imaginary-independence-root-minimum/im-results/golden-alpha6-combined-1765-agent66.md), [exact replay](../../../../../../problems/imaginary-independence-root-minimum/sims/golden_alpha6_combined_agent66.py). The six-weight correlated dual allows exterior six-cliques and excludes Q19 at b=892; old universal link/conditional support test forces Q19 at b=891,c5<=1781. Together with m20 screen and new low-incidence deletion closure this excludes all n=1756..1764, and earlier endpoint theorem excludes 1755. Full replay passed locally. First OPEN row (1765,893), support-size relaxation, not witness. Unrestricted 23–27 unchanged, independent review pending.
