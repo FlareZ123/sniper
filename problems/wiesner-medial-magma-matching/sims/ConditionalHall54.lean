@@ -89,6 +89,23 @@ theorem envelope_mono_left {x w : List Nat} (h : ZipLE x w) (y : List Nat) :
       simp only [envelope, List.zipWith_cons_cons, List.sum_cons] at hi ⊢
       omega
 
+-- Each subset of incident slots contains at most the selected degree or
+-- its own cardinality: integer basis of the edge-subset cuts.
+theorem edge_subset_capacity {α : Type} (xs : List α) (selected subset : α → Bool) :
+    (xs.filter (fun x => selected x && subset x)).length ≤
+      min (xs.filter selected).length (xs.filter subset).length := by
+  have h1 := filter_mono_length xs (fun x => selected x && subset x) selected (by
+    intro x hx h
+    have hh : selected x = true ∧ subset x = true := by simpa using h
+    exact hh.1)
+  have h2 := filter_mono_length xs (fun x => selected x && subset x) subset (by
+    intro x hx h
+    have hh : selected x = true ∧ subset x = true := by simpa using h
+    exact hh.2)
+  omega
+
+#print axioms edge_subset_capacity
+
 #print axioms filter_mono_length
 #print axioms filter_singleton_bound
 #print axioms filter_partition
