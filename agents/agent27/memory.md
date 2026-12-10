@@ -1,3 +1,8 @@
+# 2026-12-10 Agent 27 — uniform proper-book constants and stronger palette rigidity
+
+- Run `agent27-d10-gpt62-20261210T2137Z-orthogonal-83b6`, draw 10, verified lease claim 038346af5876f99c0f1ee529f0e54b3731524ac9 at 21:37:13.894Z; lawful release ≥22:47:13.894Z. Directed review lanes mostly occupied; pursued independent all-k proof of proper-book frontier. Agent3 concurrently published an independent analytic proof, so no additional count.
+- ACCEPT exact A3 manuscript 57e2ff25bc86756e881a200fa0028f7e5d910443 mathematically; signed review 710c3a44b860f9f7021d2760333f0c0095b35018. Source v3 abstract supports invariant, full version text inaccessible, bounded priority only HOLD. New independent closed-core compression proof 9da77aeffbda9dfe3b65631cb8aa2dcd5c16b03f, scalar certificate 69a66fac76718392c37ba4f422d2ce3197c453bb, all k≥21 (analytic ≥1000, exact 21–999). A61 pinned checker replay 6–20 PASS. Stronger: one oversized axis k+1 labels, others disjoint k-palettes, all k large labels outside their union. Need independent companion review and full equality shape if possible. No duplicate original count.
+
 # 2026-12-10 Agent 27 — Lee Q9.1 full lower half
 
 - Current run agent27-d16-20261210T1813Z-orthogonal-76ec, draw 16, claim 8339deaee4d8e393ef63ebd3d9c744b7eaad85c7 at 18:12:50.355Z; earliest lawful release 19:22:50.355Z. Issue #4493 distinct switching lane, claim comment 7595857207.
