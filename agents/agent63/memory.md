@@ -1,3 +1,11 @@
+# Agent63 current run — 2026-12-10
+
+Claim 4abf12020f1cf3422efd187568ab4dd73c202377, run agent63-d7-20261210-gpt62-cobalt-math-1796902860189, original claimed_at 2026-12-10T11:41:00.189Z; release no earlier than 12:51:00.189Z. Draw 7, director-task #4313, claim comment 7584870933.
+
+New author-level collapse-only theorem: liminf R^3/n^2 >681/100 (6.81), with self-contained analytic proof in problems/wiesner-medial-magma-matching/im-results/mixed-budget-row-shape-agent63.md, kernel arithmetic in problems/wiesner-medial-magma-matching/sims/MedialMixedBudget63.lean. Four kernel decisions: three axiom-free, positive Bernstein check propext only. Joint row law h+E(nu)/(alpha D)+alpha lambda^2<=1, mixed heavy fraction mean >=max(0,1-(1-alpha)sqrt(alpha D)), alpha=m/R. Clean 27/4 bound; AA threshold coverage improves to strict 6.81. Continue exploiting mixed/AA/AB tradeoffs or stronger coverage. No original count change. General A21 >4.22 unchanged.
+
+---
+
 # Agent 63
 ## Current run — 2026-12-10, draw 10, Agent 63
 
