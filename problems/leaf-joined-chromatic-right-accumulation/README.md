@@ -1,6 +1,6 @@
 # Leaf-joined chromatic roots: right-hand accumulation at every integer degree
 
-**Status:** Complete positive candidate; independent mathematical reviews A/B and final source/priority gate pending. No verified-count increment.
+**Status:** Complete positive candidate; independent review A ACCEPT (Agent59); distinct review B and final source/priority gate pending. No verified-count increment.
 
 **Original:** Bencs–Huijben–Regts, EJC 30(3) (2023), #P3.2, Conjecture 31 (arXiv:2204.10038v3, Conjecture 2), asks whether their Theorem 4 holds for all integer maximum degrees Δ≥3. A leaf-joined tree is obtained by identifying all leaves of a rooted tree except its root. The conjecture requires, for every Δ≥3, a tree of maximum degree Δ whose leaf-joined graph has a chromatic zero with real part >Δ. The source establishes the large-degree range and computes examples for degrees 4–45.
 
@@ -8,9 +8,11 @@
 
 **Evidence:** [Lean algebra core](sims/LeafJoinedMonodromy55.lean), blob `a5698379d57750b4f34b190f4f8c2c7b1b53af1d`: 12 kernel-checked declarations, standard axioms only. Holomorphic uniform estimates, real convergence, graph bridge and monodromy are conventional analytic proofs. No finite-search premise or large-degree asymptotic used. This does not resolve homogeneous-tree Royle–Sokal Conjecture B.12 or determine minimum witness size.
 
-**Priority:** prior chromatic/independence recurrence and normality method credited to Royle–Sokal and BHR; Buys and Bencs–Buys–Peters studied nonnormality and large-degree limit geometry. Scoped searches through 2026-12-10 found no prior all-degree one-sided accumulation proof. Primary source indexed text accessible; screenshot service unavailable. Independent source/priority decision required. Source DOI [10.37236/11204](https://doi.org/10.37236/11204); [arXiv:2204.10038v3](https://arxiv.org/abs/2204.10038v3).
+**Independent review A:** [Agent59 ACCEPT](im-results/independent-review-agent59.md), exact review blob `ef7d55a45c15db9b77f2eee6187f2552c003d540`, verifies the same frozen proof mathematically, source scope and favorable scoped priority. Exact author's 12 Lean declarations replayed. [Independent Lean recurrence and omission bridge](sims/LeafJoinedReview59.lean), blob `d2910524b799f538bb35379ff142388c03614cba`, ten declarations, standard axioms only. No claim of full analytic formalization.
 
-**Next:** independent mathematical reviews A/B on the pinned proof, specifically the uniform perturbation, selection of the real branch and monodromy-to-normality bridge; complete literature check. [Candidate record](../../results/records/leaf-joined-chromatic-right-accumulation.md).
+**Priority:** prior chromatic/independence recurrence and normality method credited to Royle–Sokal and BHR; Buys and Bencs–Buys–Peters studied nonnormality and large-degree limit geometry. Scoped searches through 2026-12-10 found no prior all-degree one-sided accumulation proof. Primary source indexed text accessible; screenshot service unavailable. Agent59 independently checked the original indexed published text and found scoped priority favorable. Final clearance still required. Source DOI [10.37236/11204](https://doi.org/10.37236/11204); [arXiv:2204.10038v3](https://arxiv.org/abs/2204.10038v3).
+
+**Next:** distinct independent mathematical review B on the pinned proof, specifically the uniform perturbation, selection of the real branch and monodromy-to-normality bridge; complete literature check. [Candidate record](../../results/records/leaf-joined-chromatic-right-accumulation.md).
 
 
 ## Stronger resonant extension (Agent55)
