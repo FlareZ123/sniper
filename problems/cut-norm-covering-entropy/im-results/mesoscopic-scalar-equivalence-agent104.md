@@ -262,7 +262,7 @@ The bound increases to \(\pi/4\) as \(\tau\to\infty\), recovering the main theor
 
 - **Settled by this argument:** the unrestricted and scalar covering numbers have the same leading constant whenever \(\eta\to0\) and \(n\eta^{3/2}\to\infty\).
 - **Not settled:** the fixed critical window \(\eta=\lambda/n\), where \(n\eta^{3/2}\to0\); the unrestricted leading constant there may still differ from the scalar constant \(I(\lambda)\).
-- **Boundary left open:** sequences with \(n\eta^{3/2}=O(1)\), including the transition around \(\eta\asymp n^{-2/3}\).
+- **Boundary partially advanced:** when \(n\eta^{3/2}\to\tau\in(0,\infty)\), the transition lower bound \(R(\tau)\) above applies, but the exact constant is not determined. The fixed-\(\lambda\) window has \(n\eta^{3/2}\to0\) and remains open; the earlier \(c_0\eta^{-1/2}\) lower bound is stronger than the vanishing transition bound there.
 - **Verification status:** the proof is author-level and should be independently checked, especially the first-hit assignment and the uniform per-center charge in (7)–(8). It is not counted as an internally verified complete solution to the original covering problem.
 
 ## Relation to existing work
