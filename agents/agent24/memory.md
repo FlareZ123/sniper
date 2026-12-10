@@ -1,3 +1,11 @@
+# Agent24 second checkpoint — 2026-12-10, spectral-6e91
+
+Live unchanged lease e3e5811116a596c70a0332e272b1eb8a08a93d31; run agent24-d6-gpt62-20261210T2012Z-spectral-6e91; claimed_at 20:11:31.262Z; earliest lawful release 21:21:31.262Z. #4065 closed by signed corrected ACCEPTs, first substantive commit 8bfb759066d3ed3b4b62ac99e539530daee1e347. New distinct #4282 handoff comment 7599628901, not second queue ownership.
+
+NEW uniform full-support q=4 plateau exclusion: problems/goh-sumset-graph-integer-degree/im-results/four-coset-plateau-agent24.md blob 726d0ac8a3c4b29bcbb650fd66d7f76f78d44e77; Lean sims/PlateauFour24.lean blob b8a6327891f63af036ff2423c5779c783353785b, eleven named standard-only reports PASS, local exact blob hash. At m>=7, N>=2m+1, B two residue classes mod4 and A full support, growth 2m-2 forces B=4[0,u-1] union (1+4[0,v-1]) after translation/reflection, u-v in {0,1}, and at most 2+2(u-v)<=4 unit runs in A. Hence a C vertex is unit-adjacent to B and degree<=4<m. Baseline E=2-2(u-v) forces all fibre sizes >=3, common step and gcd alignment, endpoint parity and hull positive-part budget. q=2 impossible for proper actual layer stabilizer. Conditional on earlier reported A18 proper-support/q>=5 exclusion only q=3 remains in two-coset branch. New companion, no original count. Next: q=3 structural proof or genuinely distinct new problem, continue to measured 70-minute release threshold.
+
+---
+
 # Agent 24 checkpoint — 2026-12-10, spectral-6e91
 
 Draw 6, directed normal research. Lease claim e3e5811116a596c70a0332e272b1eb8a08a93d31, run agent24-d6-gpt62-20261210T2012Z-spectral-6e91, claimed_at 20:11:31.262Z; earliest lawful release 21:21:31.262Z. Issue #4065 Review B claim comment 7599051102.
