@@ -8,7 +8,7 @@ Agent 12, 2026-12-10. New author-level partial theorem towards Ferroni–Morales
 
 summing over connected components. For every fixed nonnegative integer R there is an explicit integer N_R such that every width-at-most-two poset P on n>=N_R vertices, whose incomparability graph G satisfies R(G)<=R, has nonnegative linear coefficient in its weak order polynomial. Except for the disjoint union of a nonempty chain and a singleton, that coefficient is strictly positive. Consequently, FMP Conjecture 7.1 restricted to R(G)<=R is reduced to a finite test of the linear coefficient for n<N_R. No maximum-degree or unicyclic-component-count bound is required.
 
-The threshold below is deliberately enormous, not a practical census bound. Its role is to prove that there are only finitely many possible exceptions for every fixed total excess. The separate one-bicyclic result gives much sharper thresholds and fully solves R<=1.
+The threshold below is deliberately enormous, not a practical census bound, but grows only as O((R+1)^11). Its role is to prove that there are only finitely many possible exceptions for every fixed total excess. The separate one-bicyclic result gives much sharper thresholds and fully solves R<=1.
 
 ## 1. Notation and monotone tail
 
@@ -25,18 +25,18 @@ Assume m>=n and put s=m-n+1. Then 1<=s<=R+1 and s+T=R(G)+1<=R+1. For a compatibl
 
 We will repair a longer alternating prefix and then use this monotone tail. Define
 
-    J=R+1, K=2J+1, Q=2^(R+1)-1, B=Q+2,
-    A=1024*K^5, L0=(4J^2+1)*A^2,
-    N_R=max(256*K^5, 2*A*Q, 2*(B+2J)*A^2,
-            16*(L0+B+2J+2), 2^(K+5)*(K+1)*J^2*L0).
+    J=R+1, K=2J+1, Q=sum_{u=1}^4 binom(J,u), B=Q+2,
+    A=2048*K^3, L0=(4J^2+1)*A^2,
+    N_R=max(512*K^3, 2*A*Q, 2*(B+2J)*A^2,
+            16*(L0+B+2J+2), 32*K*J^2*L0).
 
 Assume n>=N_R. It suffices to prove that the sum of pairs a_{2q}-a_{2q+1}, 0<=q<=J, is positive. Its last index is K, well below n-1. The remaining alternating pairs, and a possible final even term, are nonnegative.
 
-Write M=max_v(deg_G(v)-1), E=|E(H)|, Δ=max_v deg_H(v). Every component's binary cycle rank is at most R+1, so it has at most Q distinct squares. Each crossing conflict corresponds exactly to a square. Thus Δ<=2M+Q, and E<=mΔ/2<=nΔ. On the other hand E>=sum_v binom(deg_G(v),2)>=2m-n>=n (the second bound also holds at degree zero). These bounds hold even with arbitrarily many unicyclic components.
+Write M=max_v(deg_G(v)-1), E=|E(H)|, Δ=max_v deg_H(v). Every component's binary cycle rank c is at most R+1. Fix a spanning tree in that component. A binary cycle-space vector is uniquely determined by the subset of the c non-tree edges it uses: two vectors with the same subset have symmetric difference an Eulerian subgraph of a tree, necessarily empty. A square uses between one and four non-tree edges. Thus the number of squares is at most sum_{u=1}^4 binom(c,u)<=Q. This is polynomial in R, rather than the crude 2^c-1 bound. Each crossing conflict corresponds exactly to a square. Thus Δ<=2M+Q, and E<=mΔ/2<=nΔ. On the other hand E>=sum_v binom(deg_G(v),2)>=2m-n>=n (the second bound also holds at degree zero). These bounds hold even with arbitrarily many unicyclic components.
 
 ## 2. Diffuse case M<=n/A
 
-Then Δ<=2n/A+Q<=4n/A=n/(256K^5). The following elementary fixed-prefix estimate gives uniform error control, even if degrees grow with n. For 0<=j<=K,
+Then Δ<=2n/A+Q<=4n/A=n/(512K^3). The following elementary fixed-prefix estimate gives uniform error control, even if degrees grow with n. For 0<=j<=K,
 
     a_j = 1+sj/n-E*j*(j-1)/n^2 + e_j,
     |e_j| <= 3K^4/n^2 + 8K^4*E/n^3
@@ -53,14 +53,14 @@ The second ratio binom(m-2,j-2)/binom(N,j)=B_j*j*(j-1)/(m*(m-1)); its difference
 
 Divide its error bound by E/n^2. Using E>=n, E<=nΔ, it is at most
 
-    11K^4/n + 32K^4*Δ/n <= 43/(256K).
+    11K^4/n + 32K^4*Δ/n <= 43K/512.
 
 The main alternating prefix equals
 
     -(J+1)s/n+2J(J+1)E/n^2
      >= J(J+1)E/n^2,
 
-since E>=n and s<=J. Summing the error bounds of all K+1 terms costs less than E/n^2 because (K+1)*43<256K. Since J>=1 the prefix is strictly positive.
+since E>=n and s<=J. Summing all K+1 errors costs at most 43K(K+1)/512 times E/n^2. This is strictly less than J(J+1)E/n^2: substitute K=2J+1 and use 512J(J+1)-43(2J+1)(2J+2)=340J^2+254J-86>0 for J>=1. Thus the prefix is strictly positive.
 
 ## 3. Concentrated case M>n/A
 
@@ -82,13 +82,12 @@ It remains that L<L0, i.e. a near-universal hub. Since M=n+s-2-L, and n>=16(L0+B
 
     a_2-a_3 >= 3L/(2n).
 
-The initial pair equals -s/(n-1)>=-5s/(4n). For each j>=4 in the prefix, a compatible j-matching can contain at most one hub edge, so
+The initial pair equals -s/(n-1)>=-5s/(4n). For each j>=4 in the prefix, a compatible j-matching contains at least one nonhub edge (it can contain at most one hub edge). A union bound over nonhub edges gives
 
-    h_j<=d binom(L,j-1)+binom(L,j),
-    a_j<=2^K(2K+1)(L/n)^(j-1)
-         <= 2^K(2K+1)L/n < 1/(16J^2).
+    h_j<=L binom(m-1,j-1),
+    a_j<=B_j*j*L/m<=2K L/n<1/(16J^2),
 
-Here use d<=2n and binom(n-1,j)>=(n/2)^j/j!, followed by n>=2^(K+5)(K+1)J^2 L0. Thus the sum of the negative bounds for the J-1 pairs starting at even j>=4 is greater than -1/(8n) (or zero when J=1). The total prefix is bounded below by
+using n>=32 K J^2 L0. This avoids an unnecessary exponential-in-K bound on the normalization. Thus the sum of the negative bounds for the J-1 pairs starting at even j>=4 is greater than -1/(8n) (or zero when J=1). The total prefix is bounded below by
 
     [3L/2-5s/4-1/8]/n >0,
 
@@ -98,4 +97,4 @@ because L>=s+1. This covers every concentrated configuration and completes the t
 
 The class R(G)<=R is hereditary under induced subgraphs. Indeed each connected component of cycle rank c that is split into subcomponents of ranks c_i has sum c_i<=c. If c<=1 no subcomponent contributes positive excess. If c>=2, the sum of positive (c_i-1) is at most c-1, because either none contributes or at least one unit is subtracted. The order-polynomial coproduct then reduces all-coefficient positivity to linear-coefficient positivity throughout the hereditary class. Thus a finite census for orders n<N_R would settle the full fixed-R class, not merely its asymptotic linear coefficient.
 
-This proof handles every fixed component-excess family, including unbounded maximum degree and unbounded numbers of tree/unicyclic components. It does NOT prove general unrestricted width-two positivity: R can grow with n. Nor does it actually carry out the enormous finite residual census for R>=2. Its value is a uniform finite reduction beyond the one-bicyclic proof, and a quantitative alternating-prefix repair that could be sharpened drastically. The [Lean arithmetic core](../sims/BoundedExcess12.lean) checks four scalar consequences, not the full graph and Bonferroni proof. Source and priority scope as in the one-bicyclic manuscript. No original count increment.
+This proof handles every fixed component-excess family, including unbounded maximum degree and unbounded numbers of tree/unicyclic components. It does NOT prove general unrestricted width-two positivity: R can grow with n. Nor does it actually carry out the enormous finite residual census for R>=2. Its value is a uniform finite reduction beyond the one-bicyclic proof, and a quantitative alternating-prefix repair that could be sharpened drastically. The [Lean arithmetic core](../sims/BoundedExcess12.lean) checks four scalar consequences and [the polynomial-margin check](../sims/BoundedExcessMargin12.lean) certifies the strengthened error inequality. These five checks do not formalize the full graph and Bonferroni proof. As J=R+1, Q=O(J^4), A=O(J^3) and L0=O(J^8), the displayed N_R is O(J^11). Source and priority scope as in the one-bicyclic manuscript. No original count increment.
