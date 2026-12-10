@@ -15,7 +15,7 @@ Replace the countable sign branches by ternary letters 0,−,+, all contracting 
 - Hausdorff, packing, and lower/upper box dimensions all equal log(3)/(2 log(1/q*)) ≈ 0.483459250593.
 - The closure is a compact Cantor set containing precisely N, q0, and the endpoints of accepted intervals, and has zero Hausdorff measure at the critical exponent.
 - Local dimension at every q in the closure equals log(3)/(2 log(1/q)).
-- The total interval-component length is rigorously in [0.003282972139, 0.003283065676], via 29,524 exact dyadic root brackets and a geometric tail estimate (companion, not needed for the original answer).
+- The total interval-component length is rigorously in [0.003282972139, 0.003283065676], via 59,048 exact dyadic endpoint root brackets for 29,524 components and a geometric tail estimate (companion, not needed for the original answer).
 
 [Lean rational algebra](sims/CantorvalItinerary43.lean) (exact blob `f6151c8bb77b7f6de2d8bb5e61939386097d550a`): 12 named declarations, all passed Lean 4.36.0-rc2 with --error=hasSorry and standard axioms only. [Exact length script](sims/cantorval_itinerary_length.py), [output](im-results/length-enclosure-agent43.txt). The dimension argument is ordinary real analysis, using the source's itinerary characterization as a dependency, and is not end-to-end Lean verified.
 
