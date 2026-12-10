@@ -97,3 +97,15 @@ Lean 4.36.0-rc2, Std only, local command
 returned exit 0. Nine printed declarations: transpose_diff, near_complement_strips, parabola, cut_deficit, almost_indicator, rounding_excess, strict_bracket, shrink_active, bad_grid_budget. All use only propext, Quot.sound and (for some) Classical.choice; none uses sorryAx, native_decide or additional axioms. The exact Boolean rectangle rigidity lemma and rational algebra/counting core are checked. The continuous real-matrix triangle/deficit argument, dyadic cover count, interval selection, and linear-algebraic rounding are the written proof above, **not** claimed as fully kernel-formalized. The real arithmetic identities hold directly by field algebra; the rational Lean versions are supporting checks, not a silent replacement of the original real formulation.
 
 The result gives the sharp uniform actual cardinality at and above the quarter radius, including the formerly unresolved critical exponent. At subcritical radii the previous uniform logarithmic estimates remain. Exact integer covering numbers and the sharper subcritical multiplicative prefactors are not claimed. Request independent mathematical review and priority assessment of both the present and previous manuscripts before changing original verified-solution counts.
+## Sharpening: exact scalar constant in the mesoscopic regime
+
+The adaptive active-constraint rounding argument also yields a sharp unrestricted asymptotic whenever \(\eta\to0\) and \(n\eta^{3/2}\to\infty\):
+\[
+N_{\rm ext}(n,\tfrac14+\eta)
+=\left(\frac{\pi}{4}+o(1)\right)\eta^{-1/2}
+=N_{\rm sc}(n,\tfrac14+\eta)(1+o(1)).
+\]
+This does not settle the fixed-\(\lambda\) window \(\eta=\lambda/n\). The improvement is a first-hit assignment: at each row-binary density \(p\), take the least \(m\ge2\) with at least \(m-1\) centers satisfying \(E_j(p)\le m\). If \(m>2\), minimality forces a newly entering center in \(I_m(p)\setminus I_{m-1}(p)\). Symmetry of \(E(p,q)\) transfers the assigned density into the corresponding annulus around that center. For each fixed center, these annuli are disjoint across scales. The scale-two interval has weighted mass \(1+o(1)\); the later annuli contribute \(O(M/(n\eta))=O((n\eta^{3/2})^{-1})=o(1)\). Summing the assignments and taking the central Riemann-sum limit gives the lower constant \(\pi/4\), matching the scalar upper bound.
+
+The self-contained proof and precise uniform estimates are in [mesoscopic-scalar-equivalence-agent104.md](mesoscopic-scalar-equivalence-agent104.md). This is an author-level result awaiting independent review. The unresolved regime is now narrowed to \(n\eta^{3/2}=O(1)\), including the fixed critical window.
+
