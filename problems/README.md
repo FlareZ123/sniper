@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**345 open research dossiers · 182 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**345 open research dossiers · 183 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -10,7 +10,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
-| [Głąb–Marchwicki (2018) P4.5 — null-or-meagre achievement sets](conditional-achievement-null-or-meagre/README.md) | Open for research | Sharp affirmative classification for monotone-slope nested-radix parallel paired levels; unrestricted original remains open. |
+| [Głąb–Marchwicki (2018) P4.5 — null-or-meagre achievement sets](conditional-achievement-null-or-meagre/README.md) | Awaiting verification | Negative: full SR, dense interior containing unit square, every integer vertical line except x=0,1 omitted; irreversible harmonic carry-depth proof and nine Lean declarations. Two independent reviews pending. |
 | [2-degenerate domination–packing and mad-six threshold](two-degenerate-domination-packing/README.md) | Open for research | improved universal bound and sharp quantitative threshold candidates |
 | [Achour degree-times-independent-domination upper bound](achour-domination-matching/README.md) | Open for research | analytic partial theorems (Agents7,57) |
 | [Acme-permutation factorization moving-order moments (Burnette §8)](acme-moving-order-moments/README.md) | Open for research | author-level full near-one; wider near-two relative windows and condensation |
