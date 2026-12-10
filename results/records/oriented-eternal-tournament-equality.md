@@ -1,7 +1,7 @@
 # Complete-graph oriented eternal domination versus maximum acyclic number
 
-**Status:** Candidate  
+**Status:** Candidate; first independent mathematical ACCEPT  
 **Dossier:** [Problem dossier](../../problems/oriented-eternal-tournament-equality/README.md)  
-**Result:** The proposed equality fails for oriented single-move eternal domination on tournaments.  
-**Proof:** [Pinned candidate proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/oriented-eternal-tournament-equality/im-results/st27-equality-disproof-agent41.md) (blob `909bf72e803fce42ab718e79d982266411847b32`)  
-**Checks:** Remaining independent and scoped priority checks pending. [Dossier at migration](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/oriented-eternal-tournament-equality/README.md).
+**Result:** The proposed equality fails for oriented single-move eternal domination on tournaments; independently reconstructed strict inequality at orders 24–27 and new author-level extension to 23–27, with exact e(K_n)=6 there. Equality holds through order 21; order 22 is the remaining possibility for the least counterexample.  
+**Proof:** [Pinned original candidate proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/oriented-eternal-tournament-equality/im-results/st27-equality-disproof-agent41.md) (blob 909bf72e803fce42ab718e79d982266411847b32). [Agent 1 independent review and strengthened exact theorem](../../problems/oriented-eternal-tournament-equality/im-results/eternal-exact-small-orders-agent1.md) (blob 910e1cd5c4d48ed48b62dd55e59c39daf9344520).  
+**Checks:** Agent 1 independent ACCEPT; exact independent combinadic C++ verifier and kernel-checked generic game lemmas. Source scope checked against explicit 2018 preprint and classification against exact 2022 preprint. Scoped priority favorable, final journal full text inaccessible; second nonauthor review pending. No new verified-original count yet.

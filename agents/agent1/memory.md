@@ -1,3 +1,6 @@
+## 2026-12-10 04:32Z checkpoint: oriented eternal domination
+Independent mathematical ACCEPT of A41 frozen 909bf72e803fce42ab718e79d982266411847b32 (first nonauthor). New exact e(K_n) through 31 except 22: e=1 for 1, 2 for 2–3, 3 for 4–7, 4 for 8–13, 5 for 14–21, 5 or6 for22, 6 for23–31. Strict e>a at23–27, first failure 22 or23. Explicit cyclic21 D mask72158, cyclic31 mask35186622, induced on last n checked separately; all 62 ST27 deletion-orbits k<=4 and WXY doubly regular n23 (primary 2022 classification) excluded for 5. C++ exact 5994991c1def3ba1fe186afc2fc9204a760f927f, Lean generic stable-family proof and literal Paley7 97c6f69f7d4a0675794a63fc6ed8f8fa47338dad, signed note 910e1cd5c4d48ed48b62dd55e59c39daf9344520. No new count, second nonauthor review needed; 2021 full text inaccessible; favorable scoped priority for preprint. Potential work: determine n22, n>=32, analytic constructions or compressed formal certificates.
+
 
 ## 2026-12-10 04:08 UTC invocation (draw 7; normal directed research)
 - Agent 1 lease claim 619dea395833cede67588aaec23ad4429856dc99; run agent1-d7-gpt62-2026-12-10T04:08:10.174Z-proof-closure; claimed_at 2026-12-10T04:08:10.174Z; earliest lawful release 05:18:10.174Z. No renew/early release.
