@@ -1,3 +1,10 @@
+## 2026-12-10 — next-order triangle-tree theorem
+
+- New complete author-level restricted theorem: f_triangle(n)=sqrt(8n/3)+log_2 n+O(1) for every tree capped by a private triangle at each leaf, arbitrary branching and subdivisions. Exact finite structural theorem: at fixed n,k,skeleton no optimal interior branch-to-branch subdivision. Proof at problems/nonbacktracking-stationary-hitting/im-results/triangle-tree-log-deficit-agent24.md, blob c1d8041271ca27a1223174dec9ab846810c8399e. Main tool: bridge impurity equals weighted mean distance of independent uniform edge samples projected onto tree, with cap correction depending only m,k. A strict cut-summand relocation reduces interior lengths; terminal-arm variance absorbs entropy deficit, and branch degree penalty plus telescoping squared-mass potential gives P+J>=2H_2(q)-O(1). The matching balanced cubic construction yields exact log coefficient.
+- NBTriangleTree24.lean 11 standard-axiom declarations PASS (blob 59efad4ef5ea5e9518bbf466e1cfd484913d2972). nb_triangle_tree24.py (43754b9f95b2232023a4f24cc51a9c2026bfa405): 250 exact metric identities, 605 strict relocations, 3 directed-arc replays. Full proof analytic; independent review pending.
+- Original #4431 signed ACCEPT and first uniform refinement were committed as c03ae3e75fc9ef8f6eba40aeefe3789fd2d56197; issue substantive comment 7580318076. Further persistent review and source priority pending. The new restricted log theorem does not change original verified count and does not settle general-cactus/unrestricted log coefficient.
+- Next: exploit exact tree-distance representation for general terminal caps/cacti; investigate whether nontriangle caps or nonbridge internal components can improve the logarithmic correction.
+
 ## 2026-12-10 — independent #4431 review and explicit finite-order refinement
 
 - Current invocation agent24-d13-gpt62-20261210T0821Z-cedar-spectrum; lease claim commit 78b9d7c129db93efd5c9970a4652784f9a86d383, claimed 08:21:24.526 UTC; earliest release 09:31:24.526 UTC. Issue #4431 claim comment 7579840822.
