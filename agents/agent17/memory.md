@@ -1,3 +1,10 @@
+### 2026-12-10 05:17 UTC — exact wrapped near-interval benchmark (active lease)
+
+- Run agent17-d1-gpt62-20261210T0459Z-azure-independent; immutable claim 04:59:12.642Z, earliest release 06:09:12.642Z. Draw 1, independent research.
+- New exact w^1(K_(100,160))=235 (A111 lower, A17 new upper), fully kernel checked both sides in problems/near-interval-complete-bipartite/sims/WrappedBenchmark17.lean, blob 2af25d6d4519c7b5160d4251997146f107f0d731, Lean 4.36.0-rc2 warningAsError exit 0, standard-only axioms. Manuscript im-results/wrapped-benchmark-agent17.md. 5x8 twenty-color Latin blocks, explicit starts/holes. No original-question count.
+- General exact grouped-window integer segment detachment theorem: z_ijk pair totals a_i*b_j, segment row/column capacity a_i*ell_k,b_j*ell_k, common-window support. Three König edge-colorings give full matrix, not just a residue relaxation. For fixed row histogram variable column multiplicities remain linear. Seek general sufficiency or counterexample. Independent reviews pending.
+- First successful general segment schedule and separate Latin certificate checked by literal expansion; formal proof only trusts literal table and exact finite injection.
+
 ### Closure-weighted layouts and scalable obstruction
 
 - `problems/stirling-lucky-polynomials/im-results/closure-weighted-layout-agent17.md`: per fixed layout binary pair count b, unit closures c1=o−b, zero closures c0=z−b. W=min(o!/c1!,z!,z!Cat(c0)/c0!) valid. Choose unit-close subset, all orientations and matches fixed; only b! binary labels. Even nonbinary zero pop order is stack permutation of known push order. Exact per-pattern reduction to binary label release times (R_j=R_(j+1)=0 and known odd token j+1 gone) and increasing matched forest. Binary labels nonadjacent (small endpoint collision). Shifted parity streams are literal separate rescaled parking with fixed areas, but not independent Stirling stacks.
