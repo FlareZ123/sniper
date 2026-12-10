@@ -1,0 +1,10 @@
+{"absent":0,"axes":null,"bytes":7794616,"common":false,"d":12,"result":"unsat","seconds":14.194,"w":6}
+{"absent":1,"axes":null,"bytes":7791886,"common":false,"d":12,"result":"unsat","seconds":11.475,"w":6}
+{"absent":2,"axes":null,"bytes":7739130,"common":false,"d":12,"result":"unsat","seconds":4.837,"w":6}
+{"absent":3,"axes":null,"bytes":7668830,"common":false,"d":12,"result":"unsat","seconds":4.241,"w":6}
+{"absent":4,"axes":null,"bytes":7588220,"common":false,"d":12,"result":"unsat","seconds":10.414,"w":6}
+{"absent":0,"axes":null,"bytes":7918960,"common":false,"d":13,"result":"unsat","seconds":5.143,"w":6}
+{"absent":1,"axes":null,"bytes":7918636,"common":false,"d":13,"result":"unsat","seconds":5.228,"w":6}
+{"absent":2,"axes":null,"bytes":7867338,"common":false,"d":13,"result":"unsat","seconds":12.2,"w":6}
+{"absent":3,"axes":null,"bytes":7797524,"common":false,"d":13,"result":"unsat","seconds":4.81,"w":6}
+{"absent":4,"axes":null,"bytes":7716428,"common":false,"d":13,"result":"unsat","seconds":10.528,"w":6}
