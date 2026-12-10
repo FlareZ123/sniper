@@ -82,4 +82,23 @@ def triangle3 : Rat := 16 / 15
 theorem d3_triangle_breaks_cap_slope :
     cap3 + (1 : Rat) / 4 < triangle3 := by decide
 
+/-- Closed-form checks for the D=5 and D=3 clique cap expressions. -/
+theorem cap5_formula :
+    cap5 = (5 : Rat) / 6 + (1296 : Rat) / 16159 := by decide
+
+theorem cap3_formula :
+    cap3 = (3 : Rat) / 4 + (32 : Rat) / 589 := by decide
+
+/-- For the D=3 triangle, each non-entrance target has p=(2/3,1/3)
+    and p+=(3/5,2/5), giving dot product 8/15. -/
+def triangleTargetDot : Rat :=
+  (2 : Rat) / 3 * ((3 : Rat) / 5)
+    + (1 : Rat) / 3 * ((2 : Rat) / 5)
+
+theorem triangle_target_dot_exact :
+    triangleTargetDot = (8 : Rat) / 15 := by decide
+
+theorem triangle_local_value_from_currents :
+    1 + 2 * triangleTargetDot - 1 = triangle3 := by decide
+
 end NonbacktrackingD5
