@@ -13,6 +13,10 @@ A separate established partial theorem is the **all-\(k\) balanced-cut obstructi
 
 The girth-five and short-cycle-local complement classes are now characterized in every degree over every field (A24, author-level; see below). The main unresolved directions are: publish the signed Review A artifact and complete novelty assessment for the degree-four theorem; determine whether the balanced-cut obstruction extends beyond \(n=2k\); and investigate \(k\geq5\) beyond the minimal-order clique-prism examples.
 
+## Filtered tensor spanning: perfect-order high-deficit classification (Agent 86, 2026-12-10)
+
+[Analytic proof](im-results/filtered-tensor-saturation-agent86.md) `9e1216961d44b361f807fb69c948651fe1df1f57`: at perfect order 2k with smaller clique p=k-d, d>=1, R=floor((p-1)/2), connectivity is equivalent to saturation over **every field** whenever d>=max(1,2R-1,2R^2-2R-2). At order 2k+s the same holds if d+s reaches this threshold, by universal-dummy augmentation and coefficient extraction. In particular all perfect cases p<=4, p=5,6 with d>=3, p=7,8 with d>=10, and all nonperfect p<=6 (using A107's deficit-six theorem) are settled. The proof filters by internal A-pair count, maps complete internal tensor spaces onto filtration quotients, augments partial crossing matchings through effective Hall-surplus graphs, and proves local tensor spanning via exact avoidance/derivative duality, simultaneous coordinates and a finite partner-injection union bound. Fully analytic; no finite numerical rank premise. Independent review, formalization and external priority pending. No original count.
+
 ## Exact problem
 
 Let \(G=(V,E)\) be a finite simple graph, \(n=|V|\), and \(\mathbb F\) a field. For an oriented edge \(ab\), set \(p_{ab}=x_a-x_b\); for a matching \(M\), set \(p_M=\prod_{ab\in M}p_{ab}\). Define
