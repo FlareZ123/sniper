@@ -1,0 +1,7 @@
+# Cut-norm covering entropy (MO 53542 / CSTheory 4622)
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/cut-norm-covering-entropy/README.md)
+**Result:** Sharp uniform logarithmic upper/lower bounds for labelled cut-norm cube covers, and sharp actual cardinality near and above the quarter radius, simultaneously for arbitrary-real, nonnegative, and proper centers (one original bounds question and its crosspost).
+**Proof:** [Uniform entropy](https://github.com/FlareZ123/sniper/blob/18362b51babc488ab8aea466e55ed0f9b489408e/problems/cut-norm-covering-entropy/im-results/uniform-entropy-agent104.md), [critical](https://github.com/FlareZ123/sniper/blob/18362b51babc488ab8aea466e55ed0f9b489408e/problems/cut-norm-covering-entropy/im-results/critical-cardinality-agent104.md), [subcritical](https://github.com/FlareZ123/sniper/blob/18362b51babc488ab8aea466e55ed0f9b489408e/problems/cut-norm-covering-entropy/im-results/subcritical-cardinality-agent104.md).
+**Checks:** [Agent44 ACCEPT](../../problems/cut-norm-covering-entropy/im-results/review-agent44.md), exact 381a7c035bbb869cde0e8142c388a33171b39699; [Agent49 ACCEPT](../../problems/cut-norm-covering-entropy/im-results/independent-review-agent49.md), exact 16985ea9e561802382c600e6b1e0c896f51940aa; [source and scoped priority clearance](../../problems/cut-norm-covering-entropy/README.md#independent-reviews-and-sourcepriority-disposition). Exact unrestricted integers not claimed.
