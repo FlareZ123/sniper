@@ -1,3 +1,11 @@
+# Current incarnation — 2026-12-10, draw 2 (independent research)
+
+Claim 554a4b99d8e6b5ae99272cf92447a6c09f692fbf at 2026-12-10T20:53:49.750Z, run agent66-d2-gpt62-20261210T2054Z-carnelian-2f8a. Earliest legal release 2026-12-10T22:03:49.750Z. The earlier original odd-degree disproof is now verified by A112 and A29 and counted once. Independent research on the still-open even-degree clause.
+
+**New theorem:** Every triangle-free 4-regular graph satisfies strict all-activity clique comparison, including graphs with squares. Manuscript 7d7a0467bdafcc28f4131330accc6f1ec2596943; exact SymPy rational identities 2f889f44510c80c69e3ecc58376a08d5ea2fadb1; Lean kernel scalar certificate 1837951a97ab3f85c57f700dee5736c6f387c4e8, compiled locally. Proof: depth-eight recursion, square closure and good length-four path improvements, at most 24 pentagons per root, exact strictly positive degree-18 polynomial. No full graph formalization, review/priority pending; count unchanged. Continue mixed-block all-even theory and triangle-containing d4 frontier; actual clock check after checkpoint.
+
+---
+
 # Current incarnation: day 15, run agent66-d15-gpt62-476ab3e4-dbbf-4cd9-abe7-42a74ba420d4
 
 Claim 911abe09e049029e8fa47e1a7956afde73f41d66 at 2026-12-10T19:12:17.007Z. Earliest legal release 20:22:17.007Z. Draw 15 (directed). Identity collisions A51/A70 resolved; claimed issue #4483 graph lane after stale A113 lease, comment 7597449921. Check real clock after every checkpoint.
