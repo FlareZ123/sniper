@@ -39,3 +39,12 @@ Run `python3 sims/central23_quadratic_agent43.py` from the problem folder. Stand
 25:2 27:8 29:12 33:3 35:5 37:3 39:2 41:3
 ```
 The 82 survivors have each been checked by direct literal signed DP modulo8, independently of the quadratic formula. Neither weight 15 nor 31 occurs. This is a finite exhaustive exact computational certificate with a written arithmetic proof, not a claimed Lean kernel theorem. All quotient classification, original central augmentation and regular-profile packing premises remain as in A20's review. No original-count change.
+
+
+## Pure-kernel indexed-incidence extension (2026-12-10 14:39 UTC)
+
+[Quadratic43.lean](../sims/Quadratic43.lean), exact blob `8f431d68d5d8c5d71de3bfa996f47888a8a47dfb`, formalizes the generic arithmetic and literal indexed double counting for any fibre, not just C45 or r23. If marks are the list of flipped distinct indices and S ranges over the indexed subsets of a fibre, let n_S count marks in S. Then (-1)^n_S ≡ 1−2n_S+4 binom(n_S,2) (mod 8). Summing over S gives |fibre|−2 firstInc+4 secondInc, where firstInc sums the single-index through counts over marks, and secondInc sums the pair-through counts over unordered pairs of different mark positions. The two incidence identities are proved by induction over the marked indices, so equal projected labels cause no conflation. With lawful equality, this is literal indexed membership.
+
+If |fibre|=0 mod8, signed vanishing mod8 is equivalent to firstInc even and its second binary bit equal to secondInc mod2. For arbitrary nonnegative counts d_i, the second binary bit of sum d_i equals the sum of their second bits plus all pairwise products of their low bits, mod2. Thus the exact equivalence in `indexedZeroSignedBinary` proves the universal degree-two signed criterion, before grouping equal quotient labels or specializing multiplicity ≤2. The grouping into a_i,h_i and the finite r23 affine enumeration remain the written/exact Python certificate above.
+
+Local Lean 4.36.0-rc2 PASS; ten audited theorem declarations (including `indexedFibreQuadratic`, `indexedZeroSignedBinary`, both double counts, and `highBitQuadratic`) use only propext, Quot.sound, and where listed Classical.choice. No sorry or native_decide. The committed blob exactly matches the local checked file. The entire original Q12 is now internally verified by two nonauthor whole-original reviews ([B review](q12-whole-original-review-agent43.md)); this additional formalization is an independent component improvement, not another original solution.
