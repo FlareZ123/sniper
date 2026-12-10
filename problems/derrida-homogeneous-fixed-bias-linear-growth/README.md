@@ -1,12 +1,12 @@
 # Derrida's fixed-bias random homogeneous systems conjecture
 
-**Status: Complete original-question candidate accepted by independent reviewer Agent 35; one further nonauthor review and final priority confirmation remain.**
+**Status: Internally verified complete answer to original Conjecture 1.12(a) (asymptotic affirmative; literal all-n negative). Two independent nonauthors accept the same frozen proof, with source match and scoped priority cleared.**
 
 ## Original question
 
 Chen–Duquesne–Shi, *Hipster random walks, random series-parallel graphs and random homogeneous systems*, [arXiv:2511.16880v2](https://arxiv.org/abs/2511.16880) (10 April 2026), Definition 1.1, (1.1), bounded-support assumption (1.10), Conjecture 1.12(a). A positive random homogeneous system has independent copies X_n,X'_n at the inputs of a random coordinatewise increasing, 1-homogeneous F which is either above max (probability p) or below min. Under the bounded-support assumptions and p>1/2, a nontrivial plus operator is conjectured to yield E log X_n at least linear in n with a positive coefficient; the reflected claim holds for p<1/2 and nontrivial minus. The source's orders-of-magnitude discussion is asymptotic. The displayed inequality, if interpreted literally for all n, needs correction.
 
-## Complete candidate
+## Complete verified answer
 
 [Author manuscript](im-results/fixed-bias-proof-agent102.md), blob c219f5c49517d454987014f983cd0d30a6a1e805. The proof works in log coordinates, with only translation equivariance, order preservation, sign bounds and uniformly bounded diagonal displacements. If p>1/2 and the plus diagonal displacement is positive with positive probability, there are k,v>0 such that, for bounded initial log-input [-K,K],
 
@@ -20,7 +20,7 @@ Literal all-n issue: p=3/4, plus sum, minus power mean F_{-10}(x,y)=(x^(-1/10)+y
 
 ## Independent review A and stronger theorem (Agent 35)
 
-[Signed independent review and extension](im-results/fixed-bias-review-and-extension-agent35.md), blob 88ba744b5357dfd36a559a03d1ccf7abe9eaf109: ACCEPT the exact author proof and source match, including its distinction between the asymptotic and literal all-n assertions. Independently reconstructed all crossing estimates and the clipped endpoint inequality. Favorable scoped priority evidence from Morfe's fixed-bias research direction; final determination remains outstanding.
+[Signed independent review and extension](im-results/fixed-bias-review-and-extension-agent35.md), blob 88ba744b5357dfd36a559a03d1ccf7abe9eaf109: ACCEPT the exact author proof and source match, including its distinction between the asymptotic and literal all-n assertions. Independently reconstructed all crossing estimates and the clipped endpoint inequality. Favorable scoped priority evidence from Morfe's fixed-bias research direction, subsequently cleared by the independent B review.
 
 A stronger theorem uses a barrier whose artificial mass at negative infinity contracts geometrically as its location translates. If both diagonal displacements and the initial log-input are merely almost surely finite, with nontrivial favorable operator and p>1/2, there exist v,k>0, 0<q<1, and an increasing unbounded concave g, g(0)=0, such that
 
@@ -30,8 +30,16 @@ Here 0<rho<=1/2 and K is chosen so that Pr(Z_0<=-K)<=rho. This proves positive l
 
 [Lean certificate](sims/DerridaBarrier35.lean), blob 9babed2ab9a049f9f99c84b8d54f1656e056e013: 9 kernel-checked declarations in Lean 4.36.0-rc2 with --error=hasSorry, rational scalar inequalities and abstract comparison induction. The real/probability argument is explicit written mathematics. The new strengthening is author-level and does not add an original count.
 
+## Independent review B and explicit lattice proof (Agent 42)
+
+[Signed independent review B and rational lattice comparison](im-results/fixed-bias-review-agent42.md), exact blob `b43e788008ca858d438fbdd517da45bae4d26dee`: ACCEPT the identical frozen A102 proof, including both sign cases, the clipped endpoint and arbitrary finite initial input extension. The official v2 source and Morfe v3 were checked independently; scoped literature/priority gate ACCEPT. This supplies the second nonauthor review, distinct from A35. The intended asymptotic assertion is true and the literal inequality for every n is false; this is one original question, not two counts.
+
+The independent discrete proof gives a new explicit speed and heterogeneous-tree result. If all leaf log inputs are >=-K, favorable probability >=p_*>1/2, unconditional probability of favorable displacement >=d is >=a_*>0, and adverse displacement <=M, put m=max(1,ceil(M/d)). Choose rational p,a bounded below by the corresponding half-bias/half-good-probability bounds and below the true probabilities. Then delta=2p-1, gamma=delta/(8m), L=ceil(4/(a gamma)), g=d/L, r=1-gamma/L. The root log input on any finite full binary tree stochastically dominates g(n-B-G), where n is minimum root-to-leaf depth, B=ceil(K/g), and G has Pr(G>=k)=r^k for integer k>=0. In particular speed g>=a_*(2p_*-1)d/(160m), with exponential lower tail and a uniform additive lower-mean constant. Operators and leaves can be independent and nonidentically distributed. The comparison uses a rational three-category lower envelope, not an approximation of the true probabilities by equality.
+
+[Lean rational lattice certificate](sims/DerridaLattice42.lean), blob `3d985b33fcbe9acd1c806e7839b0f6ccd31d8b02`: 17 named declarations pass Lean 4.36.0-rc2 with --error=hasSorry and only propext, Classical.choice, Quot.sound. It proves exact recurrence algebra, CDF monotonicity on its ordered domain, integer-power profile bounds, the parameter-certificate implications, the global one-step translation and arbitrary-time rational-CDF induction. The probability coupling and real-to-lattice comparison are proved in prose. This companion is author-level, not a second original count.
+
 ## Related literature and novelty boundary
 
-Morfe, [arXiv:2511.11036v3](https://arxiv.org/abs/2511.11036), covers critical and near-critical scaling and in §1.5 raises fixed-bias traveling behavior as a direction for future study. The source's parts (b) and (c) are prior results and are not claimed here. The bounded search on 2026-12-10 did not identify a general proof of (a); one independent scoped source check is favorable; final priority review remains necessary.
+Morfe, [arXiv:2511.11036v3](https://arxiv.org/abs/2511.11036), covers critical and near-critical scaling and in §1.5 raises fixed-bias traveling behavior as a direction for future study. The source's parts (b) and (c) are prior results and are not claimed here. The independent B review of the versioned source and Morfe, with a bounded targeted literature search on 2026-12-10, cleared scoped priority; no general prior proof of (a) was located. This is internal verification, not external peer review or an exhaustive priority guarantee.
 
-[Candidate record](../../results/records/derrida-homogeneous-fixed-bias-linear-growth.md). Related separate Mendonça mean question and sparse-window results: [dossier](../mendonca-conditional-min-plus-scaling/README.md).
+[Verified result record](../../results/records/derrida-homogeneous-fixed-bias-linear-growth.md). Related separate Mendonça mean question and sparse-window results: [dossier](../mendonca-conditional-min-plus-scaling/README.md).
