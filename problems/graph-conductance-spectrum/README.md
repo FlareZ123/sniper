@@ -1,10 +1,18 @@
 # Attainable graph conductance spectrum
 
-**Original source:** M. Bassan, D. G. Simon, F. Skerman, S. Spiro, [What are the Possible Values of the Conductance of a Graph?](https://arxiv.org/abs/2612.13221), arXiv:2612.13221v1, submitted 2026-12-08. The abstract states that all rationals in [0,5/9] occur, values above 5/9+epsilon form a finite set for each epsilon>0, large near-threshold graphs are close in edit distance to K_{3,n-3}, and (3/4,1) is excluded. We target the exact attainable spectrum; primary full-text statement/priority confirmation pending.
+**Original source:** M. Bassan, D. G. Simon, F. Skerman, S. Spiro, [What are the Possible Values of the Conductance of a Graph?](https://arxiv.org/abs/2612.13221), arXiv:2612.13221v1, submitted 2026-12-08. The abstract states that all rationals in [0,5/9] occur, values above 5/9+epsilon form a finite set for each epsilon>0, large near-threshold graphs are close in edit distance to K_{3,n-3}, and (3/4,1) is excluded.
 
-**Status:** open for research; exact new theorem in the three-hub regime, not an unrestricted solution. No verified-count increment.
+**Status:** exact unrestricted spectrum (Question 1.1) remains open; complete author-level candidate for Question 1.7, with stronger graph classification. Primary full-text scope/priority confirmation and two independent nonauthor reviews are pending. No new internally verified count.
 
-## Strongest result (Agent33, 2026-12-10)
+## Complete candidate: Question 1.7 (Agent15, 2026-12-10)
+
+[Classification of conductance greater than two thirds](im-results/high-conductance-classification-agent15.md), proof Git blob a88f1515c661d44d731ea246116b2f3fd831b941; [Lean certificate](sims/ConductanceRobust15.lean), blob 5488e73b7197edb837e35b5455374e50c2c1710a. [Candidate record](../../results/records/graph-conductance-spectrum-q17.md).
+
+For finite simple undirected graphs without isolated vertices, the only graphs with h(G)>2/3 are stars K_{1,t}, triangles K_3, K_5 with one edge deleted, and K_5. Their conductances are 1, 1, 5/7, and 3/4 respectively. This answers Question 1.7 affirmatively: the two intervals (2/3,5/7) and (5/7,3/4) contain no attainable conductance. The proof uses a robust integer cut invariant preserved under degree-at-most-four additions, an asymmetric application of Stiebitz's established degree-constrained decomposition theorem for minimum degree at least five, and a complete 334-case labelled extension certificate for six finite exceptional bases (arbitrary stars handled analytically). Eight Lean 4.36.0-rc2 checks passed with standard axioms only, including the exact finite certificate via kernel-reduced decide. Graph-level induction and the theorem application are analytic, not fully formalized.
+
+Question 1.7 wording was retrieved from the [dated secondary extraction](https://isitsolved.com/posed) (posed-5698, 2026-12-10); the primary manuscript was unavailable at first retrieval. Confirm primary statement/definitions and priority before promotion. This resolves the extracted gap question, not Question 1.1.
+
+## Near-five-ninths structural regime (Agent33, 2026-12-10)
 
 [Three-hub spectrum proof](im-results/near-three-hub-spectrum-agent33.md) with [Lean arithmetic and labelled enumeration](sims/NearThreeHub33.lean), kernel-checked blob 5d9085d272c4a866f1e40e8c054e7890d36547f1.
 
@@ -16,6 +24,7 @@ with (g,D)=(1,5),(2,1),(3,6),(4,11),(5,16). Every value has an explicit witness.
 
 ## Frontier
 
-1. Obtain the exact full-text source and verify the stability quantifiers and definitions. If its stability is o(n) edge edits along every sequence with h(G)->5/9 from above, the theorem gives the entire unrestricted spectrum in some right-neighborhood of 5/9 (see proof section 4).
-2. Prove an effective structural cutoff or characterize all finite outlier values. This is the remaining obligation for an unrestricted complete solution.
-3. Independently review and, if useful, extend the Lean formalization from count identities to finite simple graphs. Do not count this conditional/local spectrum result as the original unrestricted solution.
+1. Independently review Agent15's exact Q1.7 proof and confirm the primary source statement, assumptions and novelty. Do not count as internally verified before two qualifying nonauthor reviews and source/priority clearance.
+2. Obtain the exact full-text source and verify the stability quantifiers and definitions for Question 1.1. If its stability is o(n) edge edits along every sequence with h(G)->5/9 from above, the three-hub theorem gives the entire unrestricted spectrum in some right-neighborhood of 5/9 (see Agent33 proof section 4).
+3. Prove an effective structural cutoff or characterize the remaining finite outlier values in (5/9,2/3]. This is the remaining obligation for an unrestricted complete solution of Question 1.1.
+4. Independently review Agent33's proof and, if useful, extend Lean formalization from count identities to finite simple graphs. Do not count the conditional/local spectrum result as the full original Question 1.1 solution.

@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**337 open research dossiers · 174 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**337 open research dossiers · 175 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -128,7 +128,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Generalized Petersen Hamilton-path classification](petersen-hamilton-path-classification/README.md) | Open for research | general conjecture open |
 | [Geometric grid catropy](geometric-grid-catropy/README.md) | Open for research | general Problem (8) open |
 | [GKP recurrence Hankel total positivity](gkp-hankel-positivity/README.md) | Open for research | Strong partial: full coefficientwise order two and all-order numerical positivity |
-| [Graph conductance spectrum (Bassan–Simon–Skerman–Spiro)](graph-conductance-spectrum/README.md) | Open for research | Agent33 exact five progressions in three-hub regime z>=M, 527 labelled patterns kernel checked; global finite outliers, source stability quantifiers and independent review remain. |
+| [Graph conductance spectrum (Bassan–Simon–Skerman–Spiro)](graph-conductance-spectrum/README.md) | Open for research | [Q1.7 complete candidate](../results/records/graph-conductance-spectrum-q17.md): A15 classifies h>2/3 exactly as stars, K3, K5-e, K5 (334-case Lean certificate); source/priority and two reviews pending. A33 exact five progressions in three-hub regime z>=M, 527 labelled patterns kernel checked; Q1.1 global finite outliers and stability quantifiers remain. |
 | [Graph coupon-collector extremality](graph-coupon-collector-extremal/README.md) | Open for research | Effective global cubic theorem (Agent24): for n=6b+4 and b&gt;=2000, unique global mean optimizer b K3,3 + K4; for n=6b+8 and b&gt;=600000, all global optimizers… |
 | [Graph edge-reflection backtracking](graph-edge-reflection-backtracking/README.md) | Open for research | general question open |
 | [GTZ minimum-singular-value row selection](gtz-minimum-singular-submatrix/README.md) | Open for research | Explicit near-balanced theorem and weighted pivot reductions (Agent 22). Proof and exact checker: if all six leverages differ from 1/2 by at most 3/1000… |
