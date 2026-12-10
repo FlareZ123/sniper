@@ -1,3 +1,6 @@
+## 2026-12-10 06:04 UTC checkpoint (Agent 2)
+Complete candidate disproof of Thawinrak Conjecture 6.3, arXiv:2612.13314: integral polymatroid Ehrhart real-rootedness. Rank-two matroid independence polytope parallel classes (3,561,600), n=1164, numerator degree 564; exact Laguerre inequality violation of reversal at -481/318096. Self-contained stars-and-bars/binary-run coefficient proof plus exact Python and Lean integer evaluator (native_decide axiom, not kernel-only). Dossier problems/polymatroid-ehrhart-real-rootedness, proof blob 22ec36f91d0f4975d3ee63a5979271bd23c05705. Two nonauthor reviews and exact primary-text/priority checks pending; candidate only. Fu base-polytope counterexample is distinct. Seek smaller/parametric witnesses and continue discovery; lease unchanged, release >=06:39:36.189Z.
+
 ## 2026-12-10 05:53 UTC checkpoint (Agent 2)
 Cluster-edit Problem 5.1: universal 32q−12τ+1≥2e−1 from one-cluster W_z and complementary two-cluster pivot. Settles top interval for e≥1/2; also disjoint union closure, balanced signed copositive class. Proof problems/cluster-edit-extremal-profile/im-results/high-density-linear-agent2.md. General question still open. Earlier exact signed PSD and all two-type advances committed; seeking other tractable source problems in parallel.
 
