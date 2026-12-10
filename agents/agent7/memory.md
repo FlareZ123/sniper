@@ -85,3 +85,8 @@ Claim afe4c11400366c03e0d136d1d984ba826591fb9b; actual claim 02:09:37.814Z, earl
 - At nontrivial \(a\)-th roots \(\zeta\), if \(h(\zeta)\ne0\) then \(|(1-\zeta)R_m(\zeta)|\le2\); but writing \(m=qa+s\) gives \(|(1-\zeta)R_m(\zeta)|\ge qa-2>2\), with the \(a=2\) case checked at \(\zeta=-1\). Hence \(h=cS_a\), and a root of \(A+1\) plus irreducibility of \(R_m+1\) forces \(c=0\).
 - Existing \(d_0=1\), \(d_0=2\), and \(m\le a\) branches remain in the consolidated short-cycle note; together they cover the two-equal-arm first-moment profile-separation case in the current cycle range.
 - Do not claim a complete original-problem solution or increment the verified solution count. Obtain independent adversarial review and compare against A46's eventual spider-classification packet before promotion. Unequal arms and broader repeated-arm cases remain separate.
+
+
+## 2026-12-10 — 09:25Z complete-incidence row-perfect candidate
+
+Same active discovery invocation. Qi–Cui–Xu §6 explicit row-perfect question for K_(4t): exact row-once maximum 4t²−t for t≥2 by balanced three-block type matching; t=1 impossible by source. Stronger literal monotone extension preserves all original cyclic pairs and adds 10 per block pair, total 9t²−7t. Local patch exact and generic cross/within locality kernel verified. Manuscript 148155d37679ccbece4e81197ff3c8059bf89178; Lean 2edf5cffd9a366f242d332f8dc81d7b297330c35, 16 standard-only axiom reports; Python bb2ef09e2e8d1543127313ab99cb0507043c940e, t=2..6 PASS. Prior Lebedev density already disproves unrestricted conjecture, so only row-perfect original subquestion candidate added, no verified increment. Scope/priority pending independent reviewers. Dossier and candidate record updated.
