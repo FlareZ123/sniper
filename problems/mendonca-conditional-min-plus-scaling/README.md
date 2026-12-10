@@ -35,6 +35,21 @@ For all-one leaves, the original mean limit M(c)=∫Q_{2c}(1,u)du satisfies
 
 The joint zero-mass extension gives a logistic activity r(t), effective time ∫r(t)dt, and the same Q at that time. In the sparse-positive regime r₀→0, Nr₀→∞, the Beta(2,1) scale is sqrt((π²/3)Nr₀∫₀¹exp(−λt)dt). [Quantitative mean candidate record](../../results/records/mendonca-near-critical-min-plus-window.md).
 
+## Complete arbitrary-depth/near-critical activity crossover
+
+[Author manuscript](im-results/all-activity-near-critical-crossover-agent102.md), blob 527254c3f453fd4cfdf77148a15e838229fa9c64. For deterministic unary/binary activities R_j in [0,1], put A=sum R_j and b=1-2p ->0. For unit or uniformly bounded-log positive leaves, the following limits (and all positive absolute log-moments at their respective scales) hold:
+
+- A->tau finite and max R_j->0: critical Wild law at time tau (for converging input laws).
+- A->infinity, b A->lambda finite: log X / sqrt(A) tends to Q_lambda(1,U), including critical Beta(2,1) at lambda=0.
+- b>0, b A->infinity: sqrt(b) log X tends to the law with CDF sin^2(x/(2 sqrt(a))) on [0,pi sqrt(a)], a=pi^2/12; mean pi^2/(4 sqrt(3)).
+- b<0, |b| A->infinity: log X/(A sqrt(|b|)) tends to the constant sqrt(a).
+
+New exact one-step inequalities, uniform over R and arbitrary depth, give the last two regimes. The subcritical stationary subsolution is a sine-squared CDF joined to an exponential upper tail, controlled by the tilted crossing-kernel integral. Above criticality, exponential lower-tail and sine-squared/exponential upper-tail translating barriers give both sharp ballistic bounds. Thus the usual stationary law D_infty(p) as p rises to 1/2 has the subcritical sine-squared scaled-log limit, and the long supercritical joint limit is ballistic with sharp coefficient; no exchange of depth and bias limits is assumed.
+
+For the conditional positive law of ordinary min-plus, R_j=r_j^2/r_(j+1) and q_(j+1)=q_j(1+b r_j). If q_0>0, log(q_out/q_0)=b A(1+O(|b|)) uniformly in depth and q_0. In particular with fixed q_0 in (0,1) on the subcritical side and b*depth->infinity, b A->-log q_0: the conditional extinction-side law is the finite-time quantile Q_1(-log q_0,U), not the all-positive stationary law. Bounded A and diverging depth force the small-mesh condition. The classification therefore applies to joint vanishing-bias and zero-mass sequences far beyond the original 1/N bias window.
+
+Priority scope: Morfe already proved fixed-data weak PDE convergence; Ding–He–Liang–Zheng (arXiv:2609.23802, Sep 2026) announce fixed-p distance/resistance speeds and equality with the annealed distance rate. The present uniform arbitrary-activity/depth limits and stationary scaled distribution are different statements, but full-text review of the September work and other literature is pending. No new original record asserted.
+
 ## Verification
 
 The proofs are author-level. Two distinct nonauthor reviews and independent original-source/priority confirmation of the NEW scopes remain pending. The 2025–April 2026 prior results are directly located above; do not promote the fixed-q or near-critical PDE weak convergence as novel. Review stability/corner comparisons, characteristic shooting and amplitude asymptotes, the moment envelopes, and finite-activity Wild-series bound. No claim is made to an exchange of the fixed-p and scaling-window limits. No original verified increment.
