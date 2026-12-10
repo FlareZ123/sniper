@@ -282,3 +282,7 @@ The binary-corner, geometric-grid, smooth-Hankel-obstruction and preserved graph
 
 ### 2026-12-10 — q-super Catalan Narayana
 - New rigorous full-coefficient theorem in unbalanced region b>=B(m,a), explicit bound quadratic in m+a times exp(O(a log(a+1))). Manuscript problems/super-catalan-narayana-log-concavity/im-results/unbalanced-all-coefficients-agent73.md, blob edc4227b4426ea00e5a3320141f32e0b389b6d71. G_a=T_{m,a}/P_{2a}; exact positive infinite-series difference and reflected edge; bulk comparison via equal residue sums modulo lcm(1,...,2a+2), uniform truncated-power expansion and Irwin–Hall density. No complete original solution; balanced regime open, independent review pending.
+
+
+### 2026-12-10 — support LC through rank three
+- New rank-three theorem / rank-two Lorentzian classification: problems/polymatroid-support-log-concavity/im-results/rank-three-support-lc-agent73.md (blob 4cc964dae96881949b02e4fa35cd79c92ec5813a). Rank3 flat avoidance + Mason yields q≤min(p², λpt), λ=3(n−1)/(n−2)≤4, c2 normalized p+2ut, c1/n=1+u. Elementary bound (1+2ux)^2≥(1+u)min(1,λx). n=3,4 direct. Multivariate rank2 complete classification iff h=0 or ℓ≤3, h rank2 coords and ℓ rank1 parallel classes, minimal n=5 witness. Rank≥4 still open. Height-two gamma result already source theorem, not counted. Thawinrak C6.3 smaller-witness screening thus far inconclusive; original 1164 witness already verified in repository. No new original count.

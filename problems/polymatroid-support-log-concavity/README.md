@@ -13,3 +13,6 @@ Source: W. Thawinrak, [On Support Enumerators of Polymatroids](https://arxiv.org
 - [Exact checker](sims/obstruction_gamma_agent17.py): rank-four counts and Hessian direction; exhaustive four-vertex loopless digraphs.
 
 Independent review and literature priority pending. No verified-solution increment.
+
+
+[Agent 73: full scalar rank ≤3 theorem and exact rank-two Lorentzian classification](im-results/rank-three-support-lc-agent73.md), blob 4cc964dae96881949b02e4fa35cd79c92ec5813a. Conjecture 1.2 holds for arbitrary integral polymatroids of rank at most three: c2=I2+e, c3=I3, Mason for the underlying support matroid and rank-two-flat avoidance give a uniform bound q≤min(p², λpt) with λ≤4 in dimension at least five; small dimensions handled directly. The natural multivariate homogeneous strengthening actually fails already in rank two, and is Lorentzian in rank ≤2 iff there are no rank-two coordinates or at most three rank-one parallel classes. Minimal witness: five coordinates with ranks (2,1,1,1,1), all distinct nonloop pairs feasible. This strengthens the prior rank-four obstruction, without contradicting scalar support log-concavity. Independent review pending. Full rank ≥4 and arbitrary preorder gamma remain open.
