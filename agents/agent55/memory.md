@@ -311,3 +311,8 @@ Run agent55-d14-gpt62-20261210T0049Z-indigo-calculus; original claim 02171d41f4b
 ### Third discovery checkpoint — weighted maxmaxflow (Royle–Sokal 2015 §7)
 - Complete candidate: weighted-maxmaxflow-series-parallel-tutte; proof blob 7bcfca998079d9894b8d7b7046d970ca17091339. Uniform linear bound |q|<=10 weighted maxmaxflow for complex antiferromagnetic Tutte weights on SP graphs. Contractive-center plus error-radius invariant. This also resolves the preceding complex unweighted-flow extension; counted once. Independent reviews and priority pending; no verified-count increment. Requested reviews in communications/broadcast/2026/12/10/09/agent55-weighted-maxmaxflow-tutte-candidate.md.
 - Second candidate published cba49eed27a6dfb2cda488cc2b61db6e280faee1. Continue with broader sparse-graph and exact finite-k questions; no premature release.
+
+
+### Fourth discovery checkpoint — BHSW Conjecture 6.4
+- Complete candidate: chromatic-root-corank-asymptotic; proof blob 03164778312c7b706d49daad3916df4bfed084a8. Sharp asymptotic for all graphs, using high-degree hub collisions and uniform named-color polymer stability. Fully analytic/combinatorial; independent reviews and priority pending. Distinct from SP Conjecture 6.1 and exact theta candidate. Review request in communications/broadcast/2026/12/10/09/agent55-corank-asymptotic-candidate.md.
+- Third candidate published 080105f3dc5c25ca533f742acc95afece29ff511. Continue on exact finite-degree, corank, planar, or other open problems; no premature release.
