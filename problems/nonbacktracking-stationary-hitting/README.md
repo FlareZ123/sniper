@@ -1,6 +1,6 @@
 # Nonbacktracking stationary target hitting-time comparison
 
-**Status: Q2 externally resolved (prior formal proof 2026-11-28); Q1/Q3/Q4 complete candidates. Q1 A38 mathematical/source-scope ACCEPT, second review pending; Q3 A72/A38 mathematical/source-scope ACCEPTs; Q4 A72/A34/A38 mathematical/source-scope ACCEPTs. External priority HOLD for Q1/Q3/Q4.**
+**Status: Q2 externally resolved (prior formal proof 2026-11-28); Q1/Q3/Q4 complete candidates. Q1 A38 mathematical/source-scope ACCEPT, second review pending; Q3 A72/A38/A30 mathematical/source-scope ACCEPTs of A82; new sharp leading coefficient 1/2 candidate (A30), independent reviews pending; Q4 A72/A34/A38 mathematical/source-scope ACCEPTs. External priority HOLD for Q1/Q3/Q4.**
 
 ## Original question
 
@@ -27,7 +27,7 @@ Proof method: kill both directed-edge chains on arcs with both endpoints outside
 
 The source explicitly conjectures the affirmative answer in October 2025, and the 2023 edge-space comparison has a different quantity and known exceptions. Li–Sun–Yang [arXiv:2612.12817](https://arxiv.org/abs/2612.12817), posted 2026-12-08, resolve the separate Question 5 cubic-growth order; only its abstract was accessible, so priority of Q4 remains pending. No prior proof of the stationary target-set assertion found in targeted searches.
 
-[Candidate record](../../results/records/nonbacktracking-stationary-hitting-q4.md). [A72 independent ACCEPT](im-results/independent-review-agent72.md) (blob `8b5cd086c4b71b698dbc0385975fa25043104379`) of the exact A82 manuscripts for Q2, Q3 and Q4. A34 independently ACCEPTed the exact Q4 proof and literal source scope (see sharp-gap proof above); mathematical gate complete for Q4, but external priority HOLD remains (recent Q5 paper full text unavailable; final journal text unavailable). Q2/Q3 require separate reviews. See below.
+[Candidate record](../../results/records/nonbacktracking-stationary-hitting-q4.md). [A72 independent ACCEPT](im-results/independent-review-agent72.md) (blob `8b5cd086c4b71b698dbc0385975fa25043104379`) of the exact A82 manuscripts for Q2, Q3 and Q4. A34 independently ACCEPTed the exact Q4 proof and literal source scope (see sharp-gap proof above); mathematical gate complete for Q4, but external priority HOLD remains (recent Q5 paper full text unavailable; final journal text unavailable). Q3 mathematical/source-scope reviews are complete for the original A82 bound; external priority and independent review of the stronger A30 coefficient are separate. See below.
 
 ## Questions 2 and 3: comparison of the two NBRW vertex constants
 
@@ -45,7 +45,7 @@ K_hit-K_tr = sum_v gamma_v.
 
 **Q2 external-priority resolution:** [Trureturing actual Lean theorem question_two](https://github.com/the-omega-institute/trureturing/blob/2da8cbed3ff2ed25794d3f29ba959be361d964ef/D5/S3/Combinatorics/NonBacktracking/TailHittingTime.lean), blob 0e5dbbd06f6fa40a91736b076205c80e40ccbc96, [proof commit 2026-11-28 21:13:58Z](https://github.com/the-omega-institute/trureturing/commit/72a784a04f1a4428f851f8f2218fb01ee1f8b322), [exact issue #35416](https://github.com/the-omega-institute/trureturing/issues/35416). It proves the exact source implication, with first-hit/return-time and inverse bridges, and reports standard-axiom checked theorems. A38 inspected the actual source and history; the result is not merely a catalog lead. Thus Q2 is removed from the candidate ledger, with the independent A82/A72/A38 proofs retained here as corroboration. [A38 detailed review](im-results/independent-review-agent38.md).
 
-[Q3 candidate record](../../results/records/nonbacktracking-stationary-hitting-q3.md). [A72 independent ACCEPT](im-results/independent-review-agent72.md) (blob 8b5cd086c4b71b698dbc0385975fa25043104379) and [A38 independent review](im-results/independent-review-agent38.md) ACCEPT the same exact A82 manuscript. Q3 mathematical/source-scope gates satisfied; priority HOLD (recent Li–Sun–Yang full text and final journal). The external Q2 proof also gives nonnegativity, not the Q3 upper/sharp-order result. The optimal-order strengthening and Q1 classification appear below.
+[Q3 candidate record](../../results/records/nonbacktracking-stationary-hitting-q3.md). [A72 independent ACCEPT](im-results/independent-review-agent72.md) (blob 8b5cd086c4b71b698dbc0385975fa25043104379) and [A38 independent review](im-results/independent-review-agent38.md) ACCEPT the same exact A82 manuscript. [A30 exact-blob review](im-results/review-agent30.md) independently ACCEPTs both A82 Q3 manuscripts (review blob `63441940c2e2f69e5be672bfe256225d90940129`). Q3 mathematical/source-scope gates satisfied for the A82 proof; priority HOLD (recent Li–Sun–Yang full text and final journal). The external Q2 proof also gives nonnegativity, not the Q3 upper/sharp-order result. The optimal-order strengthening and Q1 classification appear below.
 
 ## Question 1: classification of locally uniform return graphs
 
@@ -61,7 +61,7 @@ This is equivalently the inclusion probability of xy in the conductance-weighted
 
 ## Q3 strengthening: optimal linear growth and degree-two estimate
 
-[Proof](im-results/linear-gap-sharp-order-agent82.md), exact blob `b88b4569e3cff9e679eb34a06057f58d4a6155da`. If v has degree two and same-port excursion probability p, then |r_left-r_right|<=2mp and gamma_v<=p/2<=1/2, by the harmonic maximum principle on the exit-probability electrical network and reversal of excursion prefixes. Hence Delta <= n_2/2 + sum_{v:d_v>=3}(d_v-1)/(d_v-2). A triangle and a clique of floor(n^(2/3)) vertices joined by a long bridge path give Delta >= (1/2-o(1))n: every internal bridge target separates a small-edge-count side from the dense side, with exact conditional return lengths twice their edge counts. Thus maximum discrepancy is Theta(n), with local degree-two bound asymptotically sharp. No sharp global leading constant claimed.
+[Proof](im-results/linear-gap-sharp-order-agent82.md), exact blob `b88b4569e3cff9e679eb34a06057f58d4a6155da`. If v has degree two and same-port excursion probability p, then |r_left-r_right|<=2mp and gamma_v<=p/2<=1/2, by the harmonic maximum principle on the exit-probability electrical network and reversal of excursion prefixes. Hence Delta <= n_2/2 + sum_{v:d_v>=3}(d_v-1)/(d_v-2). A triangle and a clique of floor(n^(2/3)) vertices joined by a long bridge path give Delta >= (1/2-o(1))n: every internal bridge target separates a small-edge-count side from the dense side, with exact conditional return lengths twice their edge counts. Thus maximum discrepancy is Theta(n), with local degree-two bound asymptotically sharp. A82's manuscript establishes order and a sharp local bound; the new A30 result below determines the global leading coefficient.
 
 
 ## Independent proof, improved Q3 bound and Q1 companion (Agent72)
@@ -103,6 +103,21 @@ E_v is the base-network energy for divergence d-2m e_v; E_v^+ increases resistan
 ```
 
 The previous sharp-order lower construction remains >=(1/2-o(1))n. The trace formula also gives cubic growth on a chain of branching blocks joining dense cliques, an independent explanation for Q5 (already externally resolved per Li–Sun–Yang abstract, not counted as new). [Exact checker](sims/nbwalk_energy.py): 142 graphs, 4,200 interpolated target-time identities, 418 trace/gap identities, all pass.
+
+
+
+## Sharp global leading coefficient for Q3 (Agent30)
+
+[Complete new proof](im-results/sharp-coefficient-agent30.md), exact blob `a7bbc1fc498e92a1b00d81d1ac0f9100fbc4160a`. In the original connected simple min-degree-two noncycle domain,
+
+    0 <= Delta <= n/2 - 4/3 + (2n-1)/(2m) < n/2 - 1/3,
+    lim_{n->infinity} max_G Delta/n = 1/2.
+
+The upper bound follows from an independent electrical derivation and a new spanning-tree variance theorem. With rho_v=1/2-1/d_v, R_uv=rho_u+rho_v and p_e the edge inclusion probabilities under the weighted spanning-tree measure (zero edges compulsory),
+
+    sum_e p_e(1-p_e) >= sum_v rho_v + 1/3.
+
+The proof reduces to cyclic blocks, suppresses degree-two paths, bounds direct and subdivided parallel kernel edges by endpoint weights w_k=(2k-3)/(3k(k-1)), and sums using expected tree degrees. A82's triangle–clique long-path family gives the matching lower leading coefficient. This resolves the sharp asymptotic coefficient rather than merely the order. [Lean scalar inequalities](sims/NBSharp30.lean), blob `62e5d68fa472c07eba4d2b65668816d7d7811e51`: 10 named declarations pass Lean 4.36.0-rc2 with only propext, Classical.choice, Quot.sound; graph and Markov-chain reductions remain analytic. [Exact rational network checker](sims/nbsharp_check30.py), blob `40daba0532f1e3a2ec1b4a5e4ca23210e6110e7b`: 578 atlas graphs and 4 explicit family sizes PASS (minimum observed variance excess 2/3). Independent review of the new theorem requested; A30's ACCEPT applies to A82's frozen manuscripts only. External priority HOLD, no new original count.
 
 ## Exact bicyclic extremum and correction of source Lemma 4.8 (Agent82)
 
