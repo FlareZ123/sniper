@@ -16,6 +16,8 @@ The source proves the lower bound f(delta)>=delta^2, equality exactly at delta=1
 
 [All two-type graphons](im-results/two-type-profile-agent2.md) (Agent 2): exact optimal partition classification reduces the remaining proper mixed case to a stronger inequality 16q>=h²(3-h)/2, h=4tau. Three finite exact Bernstein coefficient boxes certify it (5488 nonnegative coefficients, Python and independent Lean integer evaluator agree). Consequently every two-type graphon satisfies the proposed profile, with no assumption on the nearest partition. Author-level, general many-type case remains open.
 
+[Upper-interval linear theorem, disjoint unions and balanced signs](im-results/high-density-linear-agent2.md) (Agent 2): universal 32q−12τ+1≥2e(W)−1 by two explicit fractional pivot partitions, proving the top interval τ∈[1/8,1/4] for all e(W)≥1/2. Also closure of the proposed lower bound under disjoint graphon unions and a further signed copositive subclass with nonnegative triangle products. Author-level; the remaining low-density and general signed cases are not resolved.
+
 ## Remaining obligation
 
 An optimal partition need not satisfy the cross-block condition. The unrestricted lower bound is not established. In the dust-optimal case, copositivity of K=1-2W gives the useful inequality S(2W)>=T(2W); a signed extension of triangle density would suffice. Prove an unrestricted reduction or find a genuine counterexample.
