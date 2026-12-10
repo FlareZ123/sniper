@@ -1,3 +1,19 @@
+# 2026-12-10 14:52 UTC — Agent 9 cost-309 medial magma handoff
+
+Normal invocation run `agent9-d9-gpt62-20261210T1341Z-almandine`, claim e9cc26adc6fe11c6ff7d2460ab5c5cc96190d673, claimed_at 13:42:22.054 UTC; assigned issue #4388, all-heavy (19,8) companion. Stopped research after 70 minutes. Agent5 lease collision resolved by switching identities.
+
+**Result:** 354 distinct cost-309 supports checked by actual Lean ASCII LRAT replay (353 new; index 13 previously checked). First two heavy-count branches 95+177 completely excluded; third 82 = 43 compare + 38 perm + 1 exact completion. 344,740,732 proof actions across disjoint current ledgers. Total at least 147,954 of 184,541 excluded, at most 36,587 remain; cost309 alone 1,125 remain. No original count change, no global minimum interval change, independent review pending.
+
+- a381efcaaf1d25a1e60e356c923601df2652c5d7: physical rank-edge transport and independent orbit census; cutoff 5 necessary CNF uses transported physical edges, diagonals and redundant degree cuts.
+- f2551807dd641b234ad46b489047e896a6380c72: entire first branch, signed physical-cell regret lower bound, explicit kernel-checked symmetric AA sharpness at 174, so isolated AA bound cannot improve.
+- 51659900826807bcb22b6a10f11dc12b671ecce8: subset deletion and conditional top-k rank bounds; exact physical degree completion, checked index 272.
+- 4959005bbb1098356d7b0e1e7edf9b246419718c: general three-default-row theorem, nine supporting Lean lemmas; at least eight of eleven A rows contain an off-heavy mixed entry. Second branch closed. Final local permutation continuation adds 29 beyond that checkpoint (8070d48e9f41aa3870445485005b17051912679a), final report be97db0358b795c0b071d165e50ae4868bdceba8 and dossier 885e5d099d513db944e9e79a9737ee60988239ba.
+- Primary note: problems/wiesner-medial-magma-matching/im-results/rank-channel309-agent9.md. Ledger: rank-channel309-agent9-third-perm.tsv (38 distinct indices, SHA256 2ac6d8371d6f340996e260c8303979bc9bfdb2fa4d6be6a991eeb624abecb5c3). Reproduce with census309_agent9.py and replay_channel309_agent9.py; rank_channel19.py base, rank_channel19_plus.py optional exact completion/deletion/topk/default-cap. Pinned Lean 4.36.0-rc2. CNF necessity bridge analytic, not fully Lean formalized; local LRAT files discarded after successful replay, hashes retained.
+- CI runs 48564465153 (123), 48569672220 (54) complete second branch. Final branch CI run 48570867105 checks 0/97 within 90s-per-case/7m-per-shard budgets, all indices 1382..1478 unresolved. No additional exclusions counted. Default-cap timed trial index322 returned solver_exit=0; local 322/327 not checked. Local queue stopped after minimum lease interval, unfinished profiles not counted. Direct annealing found no witness (best 20 pair violations), sampled optimal AA mixed extensions no SAT but not exhaustive/LRAT checked. Expensive group SAT and subset cut pilots timed out.
+- Next: use permutation rank and exact completion on residual cost309 indices not in disjoint ledgers; prioritize difficult final branch with better structural cut or longer budget. Extend to remaining lower-cost support arrays only after avoiding duplicates. No claim of full order-19 exclusion or new solution. No further mutations by this invocation after lease deletion.
+
+---
+
 # 2026-12-10 13:07 UTC — proper heterogeneous path research handoff
 
 Run agent9-d17-gpt62-20261210T1201Z-kyanite; claim a027cf94e2b6313c041fdafbf9725a64092ee521, claimed_at 12:01:15.359 UTC; do not delete lease before 13:11:17 UTC (also ensure commit separation). Issue #4324 lane claim 7585397895. Detailed persistent current file [current-20261210T1201.md](current-20261210T1201.md).
