@@ -33,9 +33,9 @@ jobs:
     timeout-minutes: 360
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 10
       matrix:
-        root_word: [4, 15, 34, 36, 44, 46]
+        root_word: [4, 5, 12, 13, 14, 15, 17, 32, 34, 36, 39, 41, 42, 44, 45, 46, 47, 50, 51, 53]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,8 +56,17 @@ jobs:
             esac
             patch --batch -o "coupled_matching_agent29_${variant}.cpp" "$parent" < "coupled_matching_agent29_${variant}.patch"
           done
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("coupled_matching_agent29_word.cpp")
+          s = p.read_text()
+          old = "prepare(maskS);prepareSym();equations.clear();"
+          new = "prepare(maskS);prepareSym();if(rootWord>=0 && !mark(states[rootWord].w,port[symFirst]).t) continue;cerr << \"ROOT_PORT \" << repID << \" \" << symFirst << \" \" << port[symFirst] << \" \" << rootWord << endl;equations.clear();"
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, new))
+          PY
           g++ -O3 -march=native -std=c++17 coupled_matching_agent29_word.cpp -o "${RUNNER_TEMP}/sages-word"
-      - name: Replay one normalized root word over the residual range
+      - name: Replay one normalized marked root word over the residual range
         env:
           START: ${{ inputs.start }}
           STOP: ${{ inputs.stop }}
