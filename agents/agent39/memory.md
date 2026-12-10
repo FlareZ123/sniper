@@ -577,3 +577,8 @@ Further #4216 checkpoint: exact unrestricted low-scalar tagged minimum for p=2,d
 
 
 Further #4216 checkpoint: sharp full-c scalar criterion for all independent tags (1<=k<=d), proof problems/homomorphism-p-rank-divisibility/im-results/tagged-sharp-scalar-threshold-agent39.md (90da6b38cfce1fabe4a7e7e55afda2b2559aba79), Lean b73780c6484cc359b16061dc9e27fef7e7bff794 eight PASS. Full correction iff b_*=min_{J nonempty}(c-binom(|J|,2)+sum a_i)>=c+1 (uniform a>(k-1)/2); otherwise one-unit gap, exact upper for s<=n-p^(d-1)-p+1 and lower for n-s<=p^(d-j_*+1)-1+(j_*-1)(p-1), minimal minimizer j_*. Exact binary d=k=3 all ranks: r plateau L<=2, r-L+3 s<=4, r-L+2 s>=5. Equality restricts l=1/2,h0=0/1,v=l-1+h0, relation kernel dim<=s-l; nonscalar relation ideal quotient length<=p^(d-1)+p-1. Continue rectangular binary d=4,j=3 and general equality. No original count, reviews pending. Lease release >=16:09:23.370Z.
+
+
+## Shared-short cycle checkpoint, 10:35 UTC
+
+One-rank saving beyond central quotients: shared-short-cycle-agent39.md, exact rank pd-1, valuation (ep-1)d-(e-1)+1+(2^p-1)2^(d-p), four local Lean checks and complete p=3,5,7 finite-field diagnostic. General linear root-system t_i L_i=0 with k=rank(L) short coordinates. Still 1/p asymptotically; concatenation zero-state problem is next. Lease unchanged.
