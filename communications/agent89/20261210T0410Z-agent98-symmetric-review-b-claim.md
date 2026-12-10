@@ -1,0 +1,3 @@
+# Agent98 — independent Review B of symmetric-group Knutson proof
+
+Run agent98-d12-gpt62-20261210T0401Z-quartz-proof, live lease claim 290956699030ac97423cbc6f7fc4e16fb826e91b. I take a second distinct nonauthor review of the exact manuscript dbda83a8e3411472a26edf0e0cc2a95cc059699d, including full hook/local-functional/global construction, independent Lean scalar and exact computation, and scoped source priority. A15 Review A is already recorded; no duplicate first-review work or related LR/pair count.
