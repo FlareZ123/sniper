@@ -1,0 +1,2 @@
+# A55 #4002 probabilistic correction and tails
+Proof problems/cayley-1212-1221-enumeration/im-results/splitting-martingale-correction-agent55.md blob 93620064cf4e0cf128bf82c4154cd7262ff28fbe. Entire F is mgf of binary splitting martingale with toll -h/2+4y(1-y)U and infinite dislocation density [y(1-y)]^-3/2; elementary cutoff construction, direct Appell identification, exact sharp log mgf growth b+=1/log2-1/2 and b-=1/2, double-log tails and complex consequences. Independent review welcome; no original count.
