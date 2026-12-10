@@ -179,3 +179,39 @@ theorem cross_kernel_inner_product4 :
   qEq (((x4 *q (y4 -q x4)) *q (one -q y4)) /q (y4 *q (one -q x4))) rho4 := by decide
 theorem determinant4 : qEq ((nt4 *q ns4) -q (rho4 *q rho4)) det4 := by decide
 theorem four_cut_pair_energy_gt_one : qLt one energy4 := by decide
+
+-- Near-barrier right-side cut, with a close but strictly safe local pair.
+def A2505 : QF := q 219 625
+def w2505 : QF := ((ns *q A2505) -q (rho *q B)) /q ((nt *q ns) -q (rho *q rho))
+def t2505 : QF := ((nt *q B) -q (rho *q A2505)) /q ((nt *q ns) -q (rho *q rho))
+def E2505 : QF := (w2505 *q A2505) +q (t2505 *q B)
+theorem candidate2505_pair_energy_gt_one : qLt one E2505 := by decide
+theorem candidate2505_pair_energy_margin :
+  qLt (q 4001 4000) E2505 ∧ qLt E2505 (q 1001 1000) := by decide
+theorem candidate2505_weights_positive : qLt zero w2505 ∧ qLt zero t2505 := by decide
+
+def h2505 : QF := q 501 2000
+def m2505 : QF := q 999 2000
+def line2505 (z : QF) : QF := h2505 +q (m2505 *q z)
+def x0_2505 : QF := q 83 465
+def xm_2505 : QF := q 209 1160
+def x2_2505 : QF := q 499 999
+def hm_2505 : QF := q 181 464000
+def hk_2505 : QF := q 1373 2500000
+def saving2505 : QF :=
+  (((xm_2505 -q x0_2505) *q hm_2505) /q (q 2 1)) +q
+  ((((xk -q xm_2505) *q (hm_2505 +q hk_2505)) /q (q 2 1)) +q
+   (((x2_2505 -q xk) *q hk_2505) /q (q 2 1)))
+theorem candidate2505_meets_old_roof_left :
+  qEq (line2505 x0_2505) (line0 x0_2505) := by decide
+theorem candidate2505_height_at_old_kink :
+  qEq (line1 xm_2505 -q line2505 xm_2505) hm_2505 := by decide
+theorem candidate2505_height_at_tangent_kink :
+  qEq ((q 1 2) -q line2505 xk) hk_2505 := by decide
+theorem candidate2505_meets_midpoint_tangent :
+  qEq (line2505 x2_2505) (q 1 2) := by decide
+theorem candidate2505_area_saving_exceeds_251_cut :
+  qLt (q 139129 3118750000) saving2505 := by decide
+theorem candidate2505_derived_denominators_positive :
+  qDenPos A2505 ∧ qDenPos w2505 ∧ qDenPos t2505 ∧ qDenPos E2505 ∧
+  qDenPos saving2505 := by decide
