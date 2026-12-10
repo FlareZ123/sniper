@@ -4,6 +4,8 @@ from collections import Counter
 from sharp_split67 import split_ok
 from sharp_deficit67 import deficit_kind
 from sharp_group_deficit67 import group_kind
+from tight_word67 import kind as tight_word_kind
+from tight_class67 import class_kind
 from sharp_pair_rounding67 import widths,fwd_kind,reverse_ok
 from sharp_full_rounding67 import full_kind,full_reverse_ok
 from sharp_double_block67 import double_kind
@@ -45,6 +47,8 @@ def bridge_kind(s,w,t,u):
     if sp is not None:return sp
     if deficit_kind(s,w,d,D) is not None:return 'deficit',None
     if group_kind(s,w,d,D) is not None:return 'group',None
+    if tight_word_kind(s,w,d,D) is not None:return 'tight_word',None
+    if class_kind(s,w,d,D) is not None:return 'tight_class',None
     return None
 
 

@@ -4,7 +4,7 @@ Agent 67, 2026-12-10, #4324. Analytic companion theorem and constructive arithme
 
 ## Theorem
 
-Use the paired-forward notation: (m=2s), even (m<w<2m), (s<d<D<m), (wd\le m^2), ((2m-1-d)D\le m^2). Put (h=m-d, H=m-D, x=w-m, a=h-x/2, b=h-H-1, J=(m-x)/2). Assume (h\ge6, 1\le a\le h/2, b\ge0). The distinguished bit (o) is either 0 or 1, but must be 1 when d is odd.
+Use the paired-forward notation: m=2s, even m<w<2m, s<d<D<m, wd<=m^2, (2m-1-d)D<=m^2. Put h=m-d, H=m-D, x=w-m, a=h-x/2, b=h-H-1, J=(m-x)/2. Assume h>=6, 1<=a<=h/2, b>=0. The distinguished bit o is either 0 or 1, but must be 1 when d is odd.
 
 Define the nonnegative slack quantities
 ```
@@ -58,7 +58,7 @@ All constraints on a fixed quotient/parity are integer linear, so one interval e
 
 ## New positive certificates and reproducibility
 
-A genuine three-group example is s=827,w=2410,d=1135,D=1259, o=1, ell=3,P=1,R=0,C=2; the exact paired-word solver above found no ell=2 grouped certificate, but the displayed triple grouping passes every literal bit-window. This is a new local mechanism, not a new finite-budget count (s=827 was already covered by other bridges).
+A genuine three-member-group example is s=827,w=2410,d=1135,D=1259, o=1, ell=3,P=1,R=0,C=2; the exact grouped sufficient-predicate solver found no ell=2 grouped certificate, but the displayed triple grouping passes every literal bit-window. This is a new local mechanism, not a new finite-budget count (s=827 was already covered by other bridges).
 
 The previous analytic predicate implementation was independently reproduced locally and the additive grouped predicate used only on previously missing arcs. Three additional sparse budgets above 100000 have full optimal-length greedy schedules:
 | s | K_s | p_s=2K_s+3 | new arc index (zero-based) | (w,d,D) | (o,ell,P,R,C) |

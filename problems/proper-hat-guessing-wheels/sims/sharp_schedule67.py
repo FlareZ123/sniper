@@ -355,6 +355,12 @@ def chain(s,plan=None):
         elif typ=='group':
             from sharp_group_deficit67 import group_word
             A,p=cw.pair_forward(s,w,d,D,F,O,group_word(s,w,d,D))
+        elif typ=='tight_word':
+            from tight_word67 import word as tight_word
+            A,p=cw.pair_forward(s,w,d,D,F,O,tight_word(s,w,d,D))
+        elif typ=='tight_class':
+            from tight_class67 import bridge as class_bridge
+            A,p=class_bridge(s,w,d,D,F,O)
         elif typ in ('band1','word_pair','word_full'):
             fn=cw.full_forward if typ=='word_full' else cw.pair_forward
             A,p=fn(s,w,d,D,F,O,word_for(s,i,typ,W))
