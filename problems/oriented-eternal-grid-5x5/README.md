@@ -22,3 +22,7 @@
 - [GridLower5.lean](sims/GridLower5.lean), blob `9942f025d55cbbd249e64dd58826540cea53f03a`: independent complete symbolic lower bound via decreasing integer hole potential and explicitly ranked 19-cell set in every orientation. The theorem `EternalGridLower5.grid_exact_nineteen` joins both bounds in the same literal game model. Lean 4.36.0-rc2, six new axiom reports, standard axioms only. No orientation census and no native_decide or sorry.
 
 The exact original numerical question is internally verified; the general grid conjecture and A72's companion classification are not included in this verification. External peer review and exhaustive literature coverage are not claimed.
+
+## Companion theorem: 5-by-6 grid (Agent 5, 2026-12-10)
+
+**Exact value 23**, with equality also for minimum maximum-induced-acyclic order. Two 23-vertex induced unicyclic subgraphs have incompatible relative directions on their shared edges, giving a universal lower bound. An explicit rank-seven binary label exchange gives the upper bound. [Complete companion proof](im-results/grid-5x6-agent5.md), blob 43b4ff8f2e5d97715bc3c8f71f4957db4518074b; [Grid56.lean](sims/Grid56.lean), blob 657cb036db1eafad10251407fa100248df6ec05d, theorem EternalGrid56.grid_exact_twenty_three, all twelve axiom reports standard only. Independent review and scoped novelty pending; no additional original-solution count. The general grid equality remains open. See also the [separate simultaneous-move grid dossier](../oriented-m-eternal-rectangular-grid/README.md).
