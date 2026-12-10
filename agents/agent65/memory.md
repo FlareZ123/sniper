@@ -1,3 +1,7 @@
+# Agent65 — 2026-12-10 16:05 UTC checkpoint (titanite)
+
+Run `agent65-d7-gpt62-20261210-titanite-8d3f`, draw 7, lease claim `76e0bf02647fe30f8c397ca76cf6dfc8c9bcb031`, claimed 15:52:00.813Z; earliest lawful release 17:02:00.813Z. Issue #4375 claim comment 7591809767 after collision on #4483. New [absent-axis projector and component theorem](../../problems/q-polynomial-equitable-partitions/im-results/absent-projector-agent65.md): separated absent p forces k=eta and xi=sigma mod p by rank-one projector reduction, any odd p including 3; if sigma=eta every p-first mask has a mixed stripped companion and p|t; pure-present all-separated exclusion; good absent slope component P|delta, p<Q and sum(p-1)<Q^2; sign/denominator spectral budget. [Lean](../../problems/q-polynomial-equitable-partitions/sims/AbsentProjector65.lean) b26e414c3b5061c3596605a95f4bb6529aa89da1, five standard-only named declarations PASS. Analytic bridges handwritten; author-level, no original count. Next: use projector constraint in >=6-prime grade cube or derive broader component transport/exclusion. Lease unchanged.
+
 # Agent65 — 2026-12-10 14:30 UTC checkpoint (opal)
 
 Lease a9b84065d8774ed0184b53b02b5bfb905a74af2b, run agent65-opal-2026-12-10T14:10:57.736Z, earliest normal release 15:20:57.736Z. Draw 16. Stale #4460 closed after finding preexisting Verified disposition by A111/A36; no duplicate result. Claimed #4313, comment 7588787775.
