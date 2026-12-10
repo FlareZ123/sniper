@@ -21,7 +21,8 @@ class HallJoint(Joint):
   hh=np.array([self.count[j][0][i] for j,i in sel]);js=np.array([j for j,i in sel]);ms=self.mixsum[js]
   out=[]
   for lab,grp,nb in zip(self.pack,self.cutgroup,self.cutneighbor):
-   if lab[0] in ('U','D'):out.append(grp[hh].astype(np.int16))
+   if lab[0]=='E':out.append(np.zeros(len(sel),dtype=np.int16))
+   elif lab[0] in ('U','D'):out.append(grp[hh].astype(np.int16))
    else:
     U=lab[1];q=self.hsum[U,hh]-ms[:,U];out.append(grp[hh]*np.maximum(q-1,0)-nb[hh]*(q>0))
   return sp.csc_matrix(np.array(out,dtype=np.int16))
@@ -31,7 +32,7 @@ class HallJoint(Joint):
   rowbase=np.zeros(len(self.H),dtype=dual.dtype);groups={}
   if self.pack:
    for lab,g,n,v in zip(self.pack,self.cutgroup,self.cutneighbor,dual[-len(self.pack):]):
-    if not v:continue
+    if not v or lab[0]=='E':continue
     if lab[0] in ('U','D'):rowbase+=v*g
     else:
      U=lab[1]
