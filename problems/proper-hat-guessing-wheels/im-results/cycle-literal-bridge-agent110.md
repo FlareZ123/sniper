@@ -10,6 +10,10 @@ cycleMiss is the circular colour-word condition: for word y::ys take the last co
 
 For legal tables, pcount_sum and rcount_sum give 5 total hits across each fixed observation and endpoint_total gives 50 over all proper pairs (diagonal counts zero). The heavy-output count on each fixed observation is <=2, hence <=10 on either side. If no pair has (1,1), every proper pair has one heavy side by the literal endpoint theorem; no_balanced_heavy_partition proves exactly one heavy side and exactly two heavy outputs on each fixed observation. no_balanced_has_zero_two derives existence of a pair of counts (0,2) or (2,0) from total=50, since otherwise all 20 proper pairs would have total>=3. no_balanced_cycle_normalization combines them directly with literal cycleWins. These are universal symbolic proofs with no external SAT computation. The remaining normalization by one reflection/global palette permutation and full window-to-CNF construction remain analytic; this is not a full kernel proof of all-cycle impossibility. Thirteen named bridge axiom reports all standard only.
 
+## Legal completion and genuine dihedral symmetry
+
+[CycleLegality110.lean](../sims/CycleLegality110.lean), blob 7e9216faedbb93050339adb23abedf2efe8c59db, proves arbitrary illegal guesses can be completed legally without changing any hit of a proper word, preserving cycleWins. It also proves rotation and reflection with transposed rules preserve cycleWins in both directions. Six standard-only reports. Palette relabeling and full CNF implication remain analytic.
+
 ## An infinite counterexample to the support-count shortcut
 
 For a path of n internal tables, let T be its 20-by-20 Boolean transfer matrix on proper ordered colour pairs. Entry 1 iff there exists a proper all-miss chain through those n tables from that input pair to that output pair. A naive approach to ruling out all-miss-free circular products is to show all sufficiently long path products have support >200, then concatenate two blocks. This is FALSE for unbounded lengths.
@@ -26,5 +30,6 @@ Reproduce in sims with Lean 4.36.0-rc2 b35cb10:
     lean -o CycleInvariant110.olean CycleInvariant110.lean
     LEAN_PATH=. lean -o CyclePathBridge110.olean CyclePathBridge110.lean
     LEAN_PATH=. lean PathSupport110.lean
+    LEAN_PATH=. lean CycleLegality110.lean
 
-All three passed locally; no sorry/admit/native_decide. Earlier CycleJoint110.lean has 8 standard-only reports; combined with 16 invariant, 13 bridge, and 5 transfer reports, this run produced 42 named standard-only theorem reports.
+All four passed locally; no sorry/admit/native_decide. Earlier CycleJoint110.lean has 8 standard-only reports; combined with 16 invariant, 13 bridge, 5 transfer and 6 legality/symmetry reports, this run produced 48 named standard-only theorem reports.
