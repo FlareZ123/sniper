@@ -1,0 +1,21 @@
+Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a
+Frozen source FKMObstruction60.lean 173b1942dc3d90800dfe5c9e1a6c0c8b46ad9625:
+nonzero_at_minus_A_minus_one PASS [propext, Quot.sound]
+Original cert blob c265ff114425b61ef27a50171d82039a113fdcf9:
+Independent BigInt determinant replay PASS (251 shapes, 130 certificates);
+per-size [(1,1),(1,1),(3,2),(5,4),(13,7),(26,15),(65,31),(137,69)].
+New FKMTwoRow2.lean 19694cf7366d69c6c1e5128989585538fcb5442c:
+bounded_sum, linear_rep, chain_rep, pascal_step, initial_rep, choose_adjacent_int,
+choose_lower, choose_upper, middle_step, middle_initial, middle_terminal, bin_chain,
+cap_end, two_row_monoid, factor_determinant, cleared_determinant_monoid, six_cell_rep:
+all 17 PASS, only [propext, Classical.choice, Quot.sound] or subset.
+New Python fkm_two_row2.py 8921eff66ec4855961cd4969b19f45fce7eb7ebf:
+Two-row exact polynomial and determinant witnesses: 680 PASS
+Six-cell minimal shift 3, not height-1=2: exact cone separator and integer witness PASS
+Repaired REAL cone scan 9 332 PASS
+Repaired REAL cone scan 10 728 PASS
+Repaired REAL cone scan 11 1725 PASS
+Repaired REAL cone scan 12 3864 PASS
+Repaired REAL cone scan 13 9045 PASS
+Repaired REAL cone scan 14 20498 PASS
+Repaired REAL cone scan 15 47664 PASS
