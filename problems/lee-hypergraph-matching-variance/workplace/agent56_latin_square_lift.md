@@ -80,6 +80,30 @@ where (P) is orthogonal projection and (p=d^{-1/3}). If true in the total direct
 ]
 This is only a heuristic matrix-level strengthening of Q9.1, not a proved covariance approximation. It suggests that the key distinction is between exact incidence-kernel directions (which are forbidden) and fluctuations inside the incidence row space. The Latin-square lift has only the two partwise-constant kernel directions, so its total mode is fully feasible.
 
+## Convexity of the leading cavity system
+
+The leading lift heuristic used above can be written more transparently as
+[
+c_v\sum_{e\ni v}\prod_{u\in e\setminus\{v\}}c_u=\lambda^{-1},
+quad	ext{equivalently}quad
+\sum_{e\ni v}\prod_{u\in e}c_u=\lambda^{-1}.
+]
+Set (x_v=\log c_v), let (B) be the base incidence matrix, and define
+[
+F(x)=\sum_{e\in E_0}\exp\!\left(\sum_{v\in e}x_v\right)
+-\lambda^{-1}\sum_{v\in V_0}x_v.
+]
+The cavity equations are exactly (\nabla F(x)=0), and
+[
+\nabla^2F(x)=B^T\operatorname{diag}(e^{Bx})B,
+qquad
+z^T\nabla^2F(x)z
+=\sum_e e^{(Bx)_e}\left(\sum_{v\in e}z_v\right)^2\ge0.
+]
+Thus this finite-dimensional leading system is convex. For a (d_0)-regular base, the symmetric point (x_v=-k^{-1}\log(\lambda d_0)) is stationary. Every other minimizer can differ only along \(\ker B\): the objective depends on (x) through (Bx), and regularity gives \(\sum_v z_v=0\) for (z\in\ker B\). If (B) has full column rank, the symmetric stationary point is unique.
+
+This is a rigorous statement about the *leading cavity system*, not a derivation of that system from the finite matching model. Combined with the exact feasible-vacancy kernel constraint above, it says that the apparent flat directions are gauge directions rather than physical vacancy fluctuations. It rules out nontrivial symmetry breaking within this particular convex mean-field approximation; finite-size corrections and the actual variance remain unresolved.
+
 ## Research questions
 
 1. For a non-vertex-transitive base (H_0), do clone vacancy probabilities have different leading constants as (t\to\infty)?
