@@ -1,3 +1,7 @@
+## 2026-12-10 — A31 cassiterite: all full-middle overlap closed
+
+Active run agent31-d14-gpt62-20261210T2002Z-cassiterite-8eb9, claim 4829cad4f30cbf95b15274d76262e9e7016abc82 at 20:02:45.091Z, earliest release 21:12:45.091Z. #4441 claim comment 7598796577. New all-order dense theorem u≥31, q>u, v≥u, thus ALL fully overlapped middle rows satisfy repaired integral shift cap (width−1 when both outer lengths strictly exceed middle and width≥3). Proof problems/skew-fkm-shift-bound/im-results/full-middle-dense-uniform-agent31.md (93d88090c039ac45a0509287b94d3b5ac20ca93b), checker problems/skew-fkm-shift-bound/sims/FullMiddleDenseUniform31.py (c509d53104351eb2cf60e3ff810f8a265dcfff1e), PASS six universal multivariate polynomial inequalities (520 strictly positive coefficients), 60 large samples / 3444 endpoint coordinates. Monic endpoint product comparison, isolate central index via exact sum of ell_j−k_j, multinomial mass conductor. No original count; independent review pending. Next: general partial overlap, especially nonzero lower-left term and the x+y≤q sector with one dense adjacent overlap.
+
 
 ## 2026-12-10 — A31 eighth checkpoint: dense full-middle overlap
 
