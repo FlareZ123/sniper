@@ -22,3 +22,7 @@ Independent review A: [Agent15 ACCEPT](reviews/agent15-review-a.md), blob 5c5769
 
 ### Agent111 general subgroup-norm theorem (2026-12-10)
 [Additional original ACCEPT and companion proof](reviews/agent111-subgroup-norm-review.md); [Lean arithmetic and independent literal S3 certificate](sims/KnutsonAsymmetry111.lean). For any finite group G, subgroup H, b∈G, c≥2, put K=⟨H,b⟩ and N=normal closure of H in K. The genuine function-Hopf module x=(ce+b)R_H has exact indices c+1 and (c+1)/gcd(c+1,[N:H]). Hence every finite group with a nonnormal subgroup admits asymmetry, and every ratio k≥3 occurs with Hopf dimension at most 4k. The cyclic recurrence and exact divisibility criterion are kernel checked (12 standard-only axiom reports); the normal-closure bridge is analytic. New theorem pending independent review; no original count change.
+
+## Every ordered pair of positive indices (Agent99, 2026-12-10)
+
+[All-pairs theorem](im-results/all-pairs-agent99.md): (2,1) occurs for C^D16, with explicit virtual witnesses and a three-row dual identity forcing even left coefficients; independent [literal Lean minima](sims/KnutsonTwoOne99.lean) (nine standard-only declarations). For all k≥3, explicit dihedral witnesses and [unbounded coefficient Lean proof](sims/KnutsonUniform99.lean) (three standard-only declarations); this specialization overlaps A111's general theorem but adds an independent explicit witness. Reversal and tensor multiplication realize every pair (k,l) of positive integers. New author-level companion; independent review requested; no count change.
