@@ -1,0 +1,76 @@
+name: Agent 56 exact H5 triple-SP separation
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First low-branch index (inclusive)
+        required: true
+        type: number
+        default: 20
+      stop:
+        description: Low-branch index upper bound (exclusive)
+        required: true
+        type: number
+        default: 10000
+      nodes:
+        description: Maximum exact branch nodes per task
+        required: true
+        type: number
+        default: 2000
+      workers:
+        description: Python workers per matrix job
+        required: true
+        type: number
+        default: 2
+      max_triple_cuts:
+        description: Maximum newly separated triple cuts per LP round
+        required: true
+        type: number
+        default: 500
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        root: [1, 2, 3, 4, 7, 10]
+        shard: [0, 1]
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      H5_REPLAY_DIR: ${{ github.workspace }}/h5-triple-results
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/weighted-prefix-cardinality/sims/rank5_finite_dictionary_agent26.py
+            problems/weighted-prefix-cardinality/sims/rank5_fast_pressure_agent26.py
+            problems/weighted-prefix-cardinality/sims/rank5_triple_cuts_agent56.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install exact replay dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Check syntax and exact SP witness
+        working-directory: problems/weighted-prefix-cardinality/sims
+        run: |
+          python -m py_compile rank5_finite_dictionary_agent26.py rank5_fast_pressure_agent26.py rank5_triple_cuts_agent56.py
+          python rank5_triple_cuts_agent56.py --self-test
+      - name: Replay disjoint low branches with triple-SP separation
+        working-directory: problems/weighted-prefix-cardinality/sims
+        run: |
+          set -o pipefail
+          mkdir -p "$H5_REPLAY_DIR"
+          python -u rank5_triple_cuts_agent56.py --roots "${{ matrix.root }}" --start "${{ inputs.start }}" --stop "${{ inputs.stop }}" --shards 2 --shard "${{ matrix.shard }}" --workers "${{ inputs.workers }}" --nodes "${{ inputs.nodes }}" --max-triple-cuts "${{ inputs.max_triple_cuts }}" --skip-finished | tee "$H5_REPLAY_DIR/replay.log"
+          tail -n 1 "$H5_REPLAY_DIR/replay.log" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent56-h5-root-${{ matrix.root }}-shard-${{ matrix.shard }}
+          path: h5-triple-results/
+          retention-days: 14
