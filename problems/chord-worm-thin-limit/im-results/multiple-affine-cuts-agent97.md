@@ -68,3 +68,25 @@ is active on [159/910,1/5] and saves exactly 529/42224000. Its endpoint value at
 =\frac{3762200823}{65843050000000}.
 \]
 At the mixed point x=7/40, y=7/10, the four-cut combination also passes an exact two-constraint energy test: the thresholds are 23681/70000 and 1555461/5588000, the Gram data are 21/160, 21/110, 21/440, and the resulting minimum energy is strictly greater than one. This single-pair check does not establish the global four-cut cover.\n\nThis is only a stronger candidate roof. It requires a fresh mixed-obstruction search and complete four-cut certificate; no universal-cover claim is made for it.
+
+The exact coefficient transformation used by the local checker is:
+
+```python
+def elevate_nonnegative(coeff, keys, degree, max_power=4):
+    for _ in range(max_power):
+        next_keys = list(monomials(degree + 1))
+        loc = {e: i for i, e in enumerate(next_keys)}
+        nxt = [0] * len(next_keys)
+        for exp, value in zip(keys, coeff):
+            if value:
+                for j in range(DIMS):
+                    e = list(exp)
+                    e[j] += 1
+                    nxt[loc[tuple(e)]] += value
+        coeff, keys, degree = nxt, next_keys, degree + 1
+        if all(value >= 0 for value in coeff):
+            return True
+    return False
+```
+
+Each new coefficient is obtained by multiplying by the coordinate sum. For any simplex point, that sum is exactly one, so the represented polynomial is unchanged. The coefficient test is therefore a rigorous sufficient condition for nonnegativity; it does not rely on numerical sampling. The same test is applied to the scalar disjunction polynomial before subdivision.
