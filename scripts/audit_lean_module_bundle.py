@@ -35,13 +35,13 @@ def parse_request(raw):
         raise ValueError("request exceeds 64 KiB")
     obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
     required = {"revision", "modules", "declarations"}
-    if not isinstance(obj, dict) or not required <= set(obj) <= required | {"allowed_axioms", "expected_statements", "statement_subset"}:
+    if not isinstance(obj, dict) or not required <= set(obj) <= required | {"allowed_axioms", "expected_statements", "statement_subset", "declaration_modules"}:
         raise ValueError("invalid bundle request fields")
     rev, entries = obj["revision"], obj["modules"]
     if not isinstance(rev, str) or not SHA.fullmatch(rev):
         raise ValueError("revision must be one full lowercase commit SHA")
     if not isinstance(entries, list) or not 2 <= len(entries) <= MAX_MODULES:
-        raise ValueError(f"supply 2-{MAX_MODULES} modules in dependency order; last is the theorem module")
+        raise ValueError(f"supply 2-{MAX_MODULES} modules in dependency order; last is the import target")
     modules, slugs, seen = [], set(), set()
     for entry in entries:
         if not isinstance(entry, dict) or set(entry) != {"source", "blob"}:
@@ -59,6 +59,7 @@ def parse_request(raw):
     if len(slugs) != 1:
         raise ValueError("modules must belong to one problem")
     declarations = names(obj["declarations"], 1)
+    declaration_origins(obj, modules, declarations)
     allowed = names(obj.get("allowed_axioms", []), 0)
     subset = obj.get("statement_subset", False)
     if type(subset) is not bool:
@@ -77,6 +78,18 @@ def parse_request(raw):
     elif subset:
         raise ValueError("statement_subset requires expected_statements")
     return rev, modules, declarations, allowed, statements
+
+
+def declaration_origins(obj, modules, declarations):
+    """Require a complete exact origin map, or keep the historical final-module default."""
+    if "declaration_modules" not in obj:
+        return {name: modules[-1]["module"] for name in declarations}
+    origins = obj["declaration_modules"]
+    local = {m["module"] for m in modules}
+    if (not isinstance(origins, dict) or set(origins) != set(declarations)
+            or not all(isinstance(m, str) and m in local for m in origins.values())):
+        raise ValueError("declaration_modules must map every declaration to its exact supplied module")
+    return origins
 
 
 def source_bytes(root, rev, spec):
@@ -174,27 +187,29 @@ def ordinary_bytes(path, bounded=True):
     return path.read_bytes()
 
 
-def audit_source(target, declarations):
+def audit_source(target, declarations, origins):
     lines = ["import Lean", "import " + target]
     for name in declarations:
         lines.extend([f"#check @{name}", f"#print axioms {name}"])
     lines += [
         "open Lean Elab Command",
-        'elab "#sniper_bundle_theorem " id:ident : command => do',
+        'elab "#sniper_bundle_theorem " id:ident " from " origin:ident : command => do',
         "  let env ← getEnv",
         "  let name := id.getId",
         '  let some (.thmInfo _) := env.find? name | throwError "not an exact theorem: {name}"',
         '  let some idx := env.getModuleIdxFor? name | throwError "missing theorem module: {name}"',
-        "  unless env.header.moduleNames[idx]! == " + chr(96) + target + " do",
-        '    throwError "not from target module: {name}"',
+        "  unless env.header.moduleNames[idx]! == origin.getId do",
+        '    throwError "not from requested module {origin.getId}: {name} (actual: {env.header.moduleNames[idx]!})"',
     ]
-    lines.extend("#sniper_bundle_theorem " + name for name in declarations)
+    lines.extend(f"#sniper_bundle_theorem {name} from {origins[name]}" for name in declarations)
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
 def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=120):
     raw = read_request(prepared / "request.json")
     rev, modules, declarations, allowed, statements = parse_request(raw)
+    request = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+    origins = declaration_origins(request, modules, declarations)
     if timeout <= 0:
         raise ValueError("positive per-phase timeout required")
     lean = str(Path(lean).resolve()) if "/" in lean else lean
@@ -232,15 +247,17 @@ def run(prepared, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=1
     if transport is not None:
         write_pages(out, pages)
     target = modules[-1]["module"]
-    sources["SniperBundleAudit.lean"] = audit_source(target, declarations)
+    sources["SniperBundleAudit.lean"] = audit_source(target, declarations, origins)
     if statements is not None:
         strict, locations = generate(statements, module=target,
-                                     local_modules=[m["module"] for m in modules])
+                                     local_modules=[m["module"] for m in modules],
+                                     declaration_modules={n: origins[n] for n in statements})
         sources["SniperStatementCheck.lean"] = strict
     for name, data in sources.items():
         (out / name).write_bytes(data)
     record = dict(schema=SCHEMA, revision=rev, request_sha256=sha256(raw), lean_version=version,
-                  target_module=target, declarations=declarations, allowed_axioms=allowed,
+                  target_module=target, declarations=declarations, declaration_modules=origins,
+                  allowed_axioms=allowed,
                   modules=[dict(spec, source_sha256=sha256(sources[spec["module"] + ".lean"]),
                                 compile=None, kernel_replay=None) for spec in modules],
                   generated_sources={n: sha256(v) for n, v in sources.items() if n.startswith("Sniper")},
@@ -365,6 +382,7 @@ def main():
         print(json.dumps({"status": report["status"], "modules": [
             {"module": m["module"], "compile": m["compile"], "kernel_replay": m["kernel_replay"]}
             for m in report["modules"]], "results": report["results"],
+            "declaration_modules": report["declaration_modules"],
             "statement_scope": report.get("statement_scope"),
             "statement_declarations": report.get("statement_declarations"),
             "named_only_declarations": report.get("named_only_declarations"),

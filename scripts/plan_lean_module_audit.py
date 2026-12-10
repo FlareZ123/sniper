@@ -48,7 +48,7 @@ def git(root, *args):
 
 def plan(root, request, *, lean="lean", fetch_missing=False):
     required = {"revision", "target", "declarations"}
-    require(required <= request.keys() <= required | {"allowed_axioms", "expected_statements", "statement_subset"},
+    require(required <= request.keys() <= required | {"allowed_axioms", "expected_statements", "statement_subset", "declaration_modules"},
             "target request needs revision, target, declarations and optional audit settings")
     rev, target = request["revision"], request["target"]
     require(isinstance(rev, str) and SHA.fullmatch(rev), "revision must be one full lowercase commit SHA")

@@ -57,6 +57,7 @@ class PlanTests(unittest.TestCase):
         self.put('problems/a/other/Unused.lean', 'import Missing\n')
         self.put('problems/b/Base.lean', 'import Missing\n')
         req = self.commit()
+        req['declaration_modules'] = {'Target.answer': 'Target'}
         self.put('problems/a/Target.lean', 'import Missing\n')
         self.commit()
         normalized, graph = plan(self.root, req, lean=LEAN)

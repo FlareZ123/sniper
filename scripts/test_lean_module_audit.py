@@ -177,6 +177,50 @@ class BundleTest(unittest.TestCase):
             self.prepared("bad")
         self.assertFalse((self.root / "bad-prepared").exists())
 
+    def test_explicit_declaration_origins_parser(self):
+        self.request["declarations"].append("BundleFixture.base")
+        self.request.pop("expected_statements")
+        good = {"BundleFixture.final": "BundleFinal", "BundleFixture.base": "BundleBase"}
+        for bad in (None, [], {}, {"BundleFixture.final": "BundleFinal"},
+                    dict(good, foreign="BundleBase"),
+                    dict(good, **{"BundleFixture.base": "Lean"}),
+                    dict(good, **{"BundleFixture.base": []})):
+            self.request["declaration_modules"] = bad
+            with self.assertRaisesRegex(ValueError, "declaration_modules"):
+                parse_request(json.dumps(self.request).encode())
+        self.request["declaration_modules"] = good
+        self.prepared("explicit-origins")
+
+    @unittest.skipUnless(shutil.which("lean"), "real Lean not installed")
+    def test_real_explicit_declaration_origins(self):
+        self.request["declarations"].append("BundleFixture.base")
+        self.request["declaration_modules"] = {
+            "BundleFixture.final": "BundleFinal", "BundleFixture.base": "BundleBase"}
+        self.request["expected_statements"]["BundleFixture.base"] = {
+            "universes": [], "proposition": "forall n : Nat, n = n"}
+        out = self.root / "multi-origin-strict"
+        self.assertEqual(run(self.prepared("multi-origin-strict"), out), 0)
+        record = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(record["status"], "statements-match-within-allowlist")
+        self.assertEqual(record["declaration_modules"], self.request["declaration_modules"])
+        self.assertEqual(set(record["matched_declarations"]), set(self.request["declarations"]))
+        self.assertTrue(all(x["kernel_replay"]["status"] == "pass" for x in record["modules"]))
+
+        # A supplied module is not interchangeable with another supplied module.
+        self.request["declaration_modules"]["BundleFixture.base"] = "BundleFinal"
+        out = self.root / "multi-origin-wrong"
+        self.assertEqual(run(self.prepared("multi-origin-wrong"), out), 1)
+        self.assertEqual(json.loads((out / "manifest.json").read_text())["status"],
+                         "audit-failed-or-input-changed")
+
+        # Restore the correct origin, but do not weaken the exact type check.
+        self.request["declaration_modules"]["BundleFixture.base"] = "BundleBase"
+        self.request["expected_statements"]["BundleFixture.base"] = "True"
+        out = self.root / "multi-origin-type"
+        self.assertEqual(run(self.prepared("multi-origin-type"), out), 1)
+        self.assertEqual(json.loads((out / "manifest.json").read_text())["status"],
+                         "statement-check-failed-or-input-changed")
+
     def test_explicit_empty_universe_request(self):
         self.request["expected_statements"]["BundleFixture.final"] = {
             "universes": [], "proposition": "forall n : Nat, n = n"}

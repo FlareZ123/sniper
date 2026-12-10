@@ -141,7 +141,7 @@ def statement_parts(value):
     return (value["universes"], value["proposition"]) if isinstance(value, dict) else ([], value)
 
 
-def generate(statements, *, module=MODULE, local_modules=None):
+def generate(statements, *, module=MODULE, local_modules=None, declaration_modules=None):
     """Generate an exact theorem check for a standalone or pinned bundle target."""
     local_modules = [module] if local_modules is None else list(local_modules)
     if (module not in local_modules or len(set(local_modules)) != len(local_modules)
@@ -151,9 +151,27 @@ def generate(statements, *, module=MODULE, local_modules=None):
     local_test = " || ".join(f"env.header.moduleNames[idx]! == `{m}" for m in local_modules)
     source = source.replace("| some idx => env.header.moduleNames[idx]! == `SniperAuditSource",
                             "| some idx => " + local_test)
-    source = source.replace("unless env.header.moduleNames[idx]! == `SniperAuditSource do",
-                            f"unless env.header.moduleNames[idx]! == `{module} do")
-    source = source.replace("theorem is not from SniperAuditSource:", f"theorem is not from {module}:")
+    if declaration_modules is None:
+        source = source.replace("unless env.header.moduleNames[idx]! == `SniperAuditSource do",
+                                f"unless env.header.moduleNames[idx]! == `{module} do")
+        source = source.replace("theorem is not from SniperAuditSource:", f"theorem is not from {module}:")
+    else:
+        if (not isinstance(declaration_modules, dict) or set(declaration_modules) != set(statements)
+                or not all(isinstance(m, str) and m in local_modules for m in declaration_modules.values())):
+            raise ValueError("invalid strict declaration module map")
+        # Carry the exact declared origin into each command, rather than allowing
+        # any theorem in the imported environment or merely any local module.
+        source = source.replace("checkStatement (name : Name) (levels",
+                                "checkStatement (name : Name) (origin : Name) (levels")
+        source = source.replace("unless env.header.moduleNames[idx]! == `SniperAuditSource do",
+                                "unless env.header.moduleNames[idx]! == origin do")
+        source = source.replace("theorem is not from SniperAuditSource:",
+                                "theorem is not from requested module {origin}:")
+        source = source.replace('id:ident " : " expected:term',
+                                'id:ident " from " origin:ident " : " expected:term')
+        source = source.replace('id:ident " (" us:ident+',
+                                'id:ident " from " origin:ident " (" us:ident+')
+        source = source.replace("checkStatement id.getId ", "checkStatement id.getId origin.getId ")
     locations = {}
     for name, value in statements.items():
         levels, ty = statement_parts(value)
@@ -161,10 +179,11 @@ def generate(statements, *, module=MODULE, local_modules=None):
             # Isolate each declaration's reviewer names from all other statements.
             source += "section\nuniverse " + " ".join(levels) + "\n"
         locations[source.count("\n") + 1] = MARKER + name
+        target = name if declaration_modules is None else f"{name} from {declaration_modules[name]}"
         if levels:
-            source += f"#sniper_statement_poly {name} ({' '.join(levels)}) : (\n"
+            source += f"#sniper_statement_poly {target} ({' '.join(levels)}) : (\n"
         else:
-            source += f"#sniper_statement {name} : (\n"
+            source += f"#sniper_statement {target} : (\n"
         source += "\n".join("  " + line for line in ty.splitlines()) + "\n)\n"
         if levels:
             source += "end\n"
