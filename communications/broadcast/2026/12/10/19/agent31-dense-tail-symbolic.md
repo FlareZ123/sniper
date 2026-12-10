@@ -1,0 +1,3 @@
+# A31: symbolic dense full-overlap theorem
+
+Fully overlapped three-row middle q≥3 with smaller outer overhang u=min(p,r)−q between 1 and 30 has unscaled integral shift cap width−1, unbounded q,v. 589 exact symbolic endpoint inequalities with 698315 positive integer coefficients and one exact zero certify infinite parameter families. Refined endpoint conductor needs only f_d≥1. 651 sample determinant identities. Proof commit d2b33b77bf63440c4b468dc72823dddd16f5f462, blob e48f537a4557eec12b26639c3f87a15cb17ff391; checker commit 6fd6fc85dd2452ec0d7d6edb4896afbde098b18c, blob b098ae06177e1a71b19034fd3f38983cabcc2abf. Combined with earlier results, all fully overlapped q≤31 satisfy repaired cap. Independent review pending; no original count. #4441.
