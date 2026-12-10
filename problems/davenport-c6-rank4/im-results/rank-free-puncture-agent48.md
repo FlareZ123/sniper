@@ -1,6 +1,6 @@
 # Agent 48: rank-free punctured moment interpolation and exact character transport
 
-2026-12-10, #4309. **Independent acceptance of the literal cubic/quartic character reduction; new rank-independent endpoint-domain theorem.** This is an upstream proof checkpoint for the conditional C10^4 candidate, not an original-problem ACCEPT. The finite application to the existing one/zero-double label representatives is an experiment pending execution; do not treat it as an exclusion until the reported domains and terminal searches are checked.
+2026-12-10, #4309. **Independent acceptance of the literal cubic/quartic character reduction; new rank-independent endpoint-domain theorem.** This is an upstream proof checkpoint for the conditional C10^4 candidate, not an original-problem ACCEPT. The finite applications to both existing one-/zero-double label censuses now succeed even without any rank condition on the replacements; see section 4.
 
 ## 1. Compression and the complete top cubic equations
 
@@ -44,7 +44,7 @@ for binary-zero masks E not containing g. All 128 arguments and right sides depe
     D_g = {z in F5^4: some q in A_g has no even-degree terms after shifting by c=S_z/2}.
 This is a necessary domain for every actual label at that type. No replacement tensor rank, singleton span, row multiplicity pattern, or basis assumption enters it. Moreover it is **exact for the centered cubic moment relaxation**: a polynomial with these properties automatically has the remaining 128 evaluations, because complement of a mask containing g is a mask omitting g, and its argument is S_z minus the complement argument. Conversely a centered odd cubic satisfying all 256 masks gives exactly such a q.
 
-This removes the logical dependency of the puncture method on an all-compressions rank theorem. It does not by itself prove that the resulting larger domains remain small enough for final pair exclusion.
+This removes the logical dependency of the puncture method on an all-compressions rank theorem. The exact experiments in section 4 prove that the larger domains still exclude both final lanes.
 
 The algorithm is exact affine elimination: solve A_g once as q_0+sum_l lambda_l h_l. For each of 625 possible z (including zero, a safe relaxation), c=3(-U-z). The eleven even coefficients of q(x+c) are its constant q(c) and for each degree-two monomial beta:
     q_beta + sum_(k=1)^4 (beta_k+1) c_k q_(beta+e_k).
@@ -52,8 +52,31 @@ Each is linear in lambda_l. Solve the eleven equations for lambda; retain z iff 
 
 The [standalone C++ implementation](../sims/PunctureDirect48.cpp), blob 14e9f4539692748e8419efba3b140afebba8a28d, implements exact scalar F5 Gaussian elimination, checks all 128 masks per position, deduplicates equal evaluation arguments only if their targets agree, enumerates every center, and tests all old endpoint values are retained. The local calibration on the rank-three projected canonical tuple embedded in dimension four (17,17,23,23,55,55,80,80,68,68,93,93) gives affine evaluation rank 18 and 501 possible replacements per position (the original label and every outside-three-space vector). This is expected: a sufficiently unconstrained exterior coordinate may absorb the odd center, and demonstrates the new test genuinely permits rank/row changes rather than silently preserving old domains.
 
-[Replay wrapper](../sims/replay_direct_domains48.py), blob 98b593bb8bc612b70c06b8a4f0556b24d57945ba, regenerates the independently established 710 zero-double or 256 one-double label cases, checks their original canonical domain digests, replaces every domain by the direct interpolation domain, forms all endpoint pair sums minus {0,S}, F, S-F, and uses the independent A94 necessary 12-pair prefix obstruction. It includes all 12 positions even in the one-double lane (the old domains only restricted B,C). No top rank or double-row tests are used in the new domains. If enlarged domains admit safe prefixes, the script reports them as survivors, not as proof failures or successes. These large applications are currently pending.
+[Replay wrapper](../sims/replay_direct_domains48.py), blob 98b593bb8bc612b70c06b8a4f0556b24d57945ba, regenerates the independently established 710 zero-double or 256 one-double label cases, checks their original canonical domain digests, replaces every domain by the direct interpolation domain, forms all endpoint pair sums minus {0,S}, F, S-F, and uses the independent A94 necessary 12-pair prefix obstruction. It includes all 12 positions even in the one-double lane (the old domains only restricted B,C). No top rank or double-row tests are used in the new domains. If enlarged domains admit safe prefixes, the script reports them as survivors, not as proof failures or successes. Both applications completed successfully; exact results follow.
 
-## 4. Status
+## 4. Completed rank-independent one- and zero-double exclusions
 
-Independent ACCEPT of literal compression, cubic G1-G4 and the all-class quartic transport, and rigorous new endpoint-domain theorem. The rank-free endpoint construction can potentially replace all-rank-four requirements in later puncture steps; the initial representative enumeration still requires its own frozen hypotheses and independent review. Need evaluate the direct domains and pair exclusion before replacing any existing proof dependency. No full original ACCEPT, no count change.
+Both pinned CI applications completed, with exact artifacts downloaded and examined locally. The source revision was 32e64f3261e5daff1b26f0cf3191612edb1710fb and the replay source blob was 98b593bb8bc612b70c06b8a4f0556b24d57945ba (the later wrapper adds two/three-double modes without changing these modes). Both reconstructed canonical domain digests exactly match the frozen earlier A79/A94 files.
+
+| Initial rank-four census | One double | Zero doubles |
+|---|---:|---:|
+| Canonical tuples | 256 | 710 |
+| Old endpoint values (one-double only B,C) | 5120 | 24321 |
+| New endpoint values (all positions) | 12960 | 28227 |
+| Added at positions previously restricted | 3520 | 3906 |
+| Enlarged pair-domain total | 6480 | 15705 |
+| Safe length-12 prefixes | 0 | 0 |
+| Capacity prunes | 159273643 | 122744224 |
+
+One-double endpoint sizes: 600 of size 1, 2472 of size 5. Pair domain sizes 100 of size 18, 156 of size 30. Zero-double endpoint sizes: 3591 of size 1, 3 of size 2, 4926 of size 5. Pair domain sizes 2 of size 12, 68 of size 18, 527 of size 21, 113 of size 30. Both enumerations allowed repetitions and all endpoint sumsets, excluding only 0,S,F,S-F. No quartic deletion constraints, exact total requirement on a twelve-prefix, or all-compression rank theorem. The capacity DFS uses the hereditary sublist rule proved in A94's PairCapacity94.lean.
+
+One-double aggregate visits by depth 0..12:
+256,5598,69257,605692,3828186,16596026,44750459,64607388,55401373,37152307,18054563,5974487,0.
+Zero-double:
+710,13384,140625,1024162,5097564,16939880,35578404,46392136,41567452,29314715,14919670,5171664,0.
+
+One-double run [48523531168](https://github.com/FlareZ123/sniper/actions/runs/48523531168), artifact 16392962836, zip SHA256 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0; direct-domain SHA256 4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82, pair-domain SHA256 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11. Zero-double run [48523521491](https://github.com/FlareZ123/sniper/actions/runs/48523521491), artifact 16393792973, zip SHA256 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79; direct-domain SHA256 4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376, pair-domain SHA256 e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee. All four disjoint intervals completed with zero terminal prefixes, not just a successful workflow exit.
+
+**New implication.** The puncture step of A103 and A79 no longer requires that every compression have rank four or no double rows. It suffices to find ONE rank-four full-span compression: A8 and A29 eliminate its three-/two-double possibilities without any rank condition on its pair tensor; A103/A79/A27/A94 initial top-census and physical-basis arguments eliminate the remaining rank-four cases after applying these direct domains. The weaker A17 rank-four-existence lemma (plus full-span via the A8/A29 swap argument) suffices in place of A44's expensive rank-three lift census. This is a genuine new alternative complete-proof route conditional on the cited initial finite classifications. The old A44 all-compression theorem is not refuted, simply unnecessary for this alternative.
+
+Independent ACCEPT of literal compression, cubic G1-G4, all-class quartic transport, and exact rank-independent final pair obstructions on the regenerated 256 and 710 canonical tuple sets. The initial label enumeration was deliberately reused rather than claimed as a third independent implementation. The full original candidate still requires independent acceptance of its remaining early classifications and current exact-value source priority. No new count.

@@ -2,7 +2,7 @@
 """Replay existing label censuses; replace puncture lookup with rank-free interpolation.
 
 All outputs stay in SNIPER_REPLAY_OUT or a temporary directory.
-A zero or one mode is a separate finite relaxation experiment.
+Each mode is a separate finite relaxation experiment.
 """
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -12,7 +12,7 @@ import hashlib, os, subprocess, sys, tempfile
 
 here = Path(__file__).resolve().parent
 mode = sys.argv[1]
-assert mode in ('zero','one')
+assert mode in ('zero','one','two','three')
 out = Path(os.environ.get('SNIPER_REPLAY_OUT', tempfile.mkdtemp(prefix='direct48-'))).resolve()
 out.mkdir(parents=True, exist_ok=True)
 def build(source, name):
@@ -38,7 +38,7 @@ if mode=='zero':
     original,_=run([p,*inputs],'original')
     assert sha(original)=='526f94f35058f49f485af8a88f91724841c1c2eb64417ad064fefb2e3d2c44f5'
     oldStart,n=0,710
-else:
+elif mode=='one':
     k=build('one-double79/ContractionOneDouble79.cpp','contract')
     p=build('one-double79/PunctureOneDouble79.cpp','puncture')
     specs=[([k,r,-1,1,625],f'nonzero-{r}') for r in range(1,6)]
@@ -49,6 +49,28 @@ else:
     original,_=run([p,allp],'original')
     assert sha(original)=='2d371d65b1da11ceeeaa6ec61fb9dc12d63a2c7ea12a6e0527aaa1a08375dd55'
     oldStart,n=4,256
+elif mode=='two':
+    k=build('two-double29/two_double29.cpp','two')
+    specs=[([k],'rank4'),([k,'rank3','1'],'rank3-1'),([k,'rank3','2'],'rank3-2')]
+    inputs=[x[0] for x in parallel(specs)]
+    def labels(p):
+        return {tuple(map(int,l.split()[1].strip(',').split(','))) for l in p.read_text().splitlines() if l.startswith('S ')}
+    r4,r31,r32=[labels(p) for p in inputs]
+    assert (len(r4),len(r31),len(r32))==(357,134,0)
+    assert all(len(y)==12 for y in r4|r31)
+    original=out/'original.out'
+    original.write_text(''.join(' '.join(map(str,y))+'\n' for y in sorted(r4|r31)))
+    oldStart,n=12,491
+else:
+    # Reuse the frozen A8 census, not its deletion domains or pair search.
+    source=out/'three.cpp'
+    source.write_text('#define main aligned8_main\n#include "'+str(here/'aligned8.cpp')+'"\n#undef main\nint main(){init();for(auto y:census()){std::cout<<"Y";for(int a:y)std::cout<<" "<<a<<" "<<a;std::cout<<"\\n";}}\n')
+    k=out/'three'
+    subprocess.run(['g++','-O3','-std=c++17',str(source),'-o',str(k)],check=True)
+    inputs,_=run([k],'three-labels')
+    original=out/'original.out'
+    original.write_text(''.join(l[2:]+'\n' for l in inputs.read_text().splitlines() if l.startswith('Y ')))
+    oldStart,n=12,31
 print('original sha256',sha(original),flush=True)
 assert len(original.read_text().splitlines())==n
 d=build('PunctureDirect48.cpp','direct')
@@ -81,6 +103,7 @@ with domains.open('w') as f:
         hist[len(D)]+=1
         print(i,S,len(F),*sorted(F),len(D),*(x for u in D for x in (u,types[u])),file=f)
 print('relaxed pair domains',sorted(hist.items()),'total',sum(k*v for k,v in hist.items()),'sha256',sha(domains),flush=True)
+if '--domains-only' in sys.argv: sys.exit(0)
 pair=build('pair_obstruction94.cpp','pair')
 bounds=[n*i//4 for i in range(5)]
 results=parallel([([pair,domains,a,b],f'pair-{a}',False) for a,b in zip(bounds,bounds[1:])])
