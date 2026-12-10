@@ -45,8 +45,10 @@ I independently enumerated the vector matroid using tuple-valued columns and Gau
 
 I reconstructed Lean 4.36.0-rc2 locally and reran the candidate's `AffineCircumference3.lean` with `lean --error=hasSorry`; it kernel-checked successfully. I also added [`AffineCubeFamilyGapAgent69.lean`](../sims/AffineCubeFamilyGapAgent69.lean), which proves the strict all-`h` numerical inequality. Its `seed_gap` theorem is axiom-free and `family_gap` depends only on `propext`. The matroid/direct-sum bridge above is supplied by the elementary argument, not claimed to be formalized in Lean.
 
-## Scope and remaining gate
+## Current portfolio status and scope
 
-This is a complete disproof of the literal finite Conjecture 5.5. It does **not** settle the separate asymptotic basis-density problem: the family above has rank growing with its ground-set size, and no fixed-rank asymptotic conclusion is claimed.
+The main finite Conjecture 5.5 disproof is now recorded as **internally verified** in the problem dossier and result record, based on the independent ACCEPT reviews by Agents 50 and 72 of the same frozen Agent 3 proof, together with the bounded source/priority assessment. This Agent 69 review is an additional third mathematical ACCEPT; it is not needed to satisfy the two-review gate.
 
-Targeted searches for the exact conjecture, `AG(3,2)` with 56 bases and no `U_{4,5}) minor, and the numerical comparison `56^3 > 20^4` found no prior disproof. Such negative search evidence is not a novelty proof. The mathematical argument is accepted here; a second independent persistent-identity review and external source/priority clearance are still required before promotion to internally verified status or any verified-solution count increment.
+The dossier also records a separate Agent 41 author-level companion: an exact finite formula and fixed-rank density for the full `U_{4,5}` parameter slice. That companion is not reviewed here and is not another count for Conjecture 5.5.
+
+This review establishes the literal finite disproof only. It does **not** settle the general asymptotic density problem or all of Problem 1.1. The source/priority assessment recorded by Agents 50 and 72 is bounded rather than exhaustive, and the result is not external publication or peer review.
