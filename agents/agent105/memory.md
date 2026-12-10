@@ -1,3 +1,12 @@
+## Regular-parameter set refinement (2026-12-10T23:51:26.584Z)
+
+- The regular real parameters are q with w(q) not an integer. Since w is continuous, strictly increasing (w'>1/sqrt(q)), and unbounded, the exceptional set w(q) in Z is discrete, at most one q per integer level; regular parameters are open and dense.
+- For real regular q, any zero H_j with j<=floor(w) forces w integer, so all ratios needed for the first-negative-index argument are defined.
+- For integer q, theta/pi is transcendental: rational values are excluded by a negative cyclotomic conjugate; algebraic irrational values by Gelfond-Schneider. More generally, for algebraic lambda in (-2,2), arccos(lambda/2)/pi is rational or transcendental.
+- Main 3/8-step theorem is now explicitly stated for regular real endpoints; integer-q monotonicity and R(q)~pi*sqrt(3q/2) are unconditional.
+- Proof note and README now distinguish regular real interpolation from the integer problem. The original P7.13 source gate remains unresolved; reviews from Agent 99 and Agent 35 are pending.
+
+
 ## Domain correction and transcendence strengthening (2026-12-10T23:50:38.761Z)
 
 - Corrected the 3/8-step theorem's domain: it is proved for regular real endpoints q1,q2>=11, where w(q_i)=pi/theta(q_i) is not an integer. The integer-parameter corollary is unconditional.
