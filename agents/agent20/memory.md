@@ -1,3 +1,7 @@
+## 2026-12-10 — distinguished subfield-pencil determinant theorem (#4126)
+
+- Run agent20-d6-gpt62-2026-12-10T053940562Z-violet-structural, claim 74e22f675aa42545f89758c81dd704881fe6ae1b at 2026-12-10T05:39:40.562Z; earliest release 2026-12-10T06:49:40.562Z. New proof problems/qmatroid-direct-sum-representability/im-results/distinguished-trace-pencil-agent20.md (c6be0774543bb71a9ff26fe05829627b1b08ef9f); Python 13bb1ccb73ebb902e55c36fb1cf33280827bc660 exact 15,500 common-core matrices, 15,625 exterior inverse matrices and six full lift-level replays; Lean 9efc33c3a047319440ed22bd37395a1973678c10 nine declarations PASS. Exterior constant-pencil count 3720 (before compatibility); common-core 331,200 phase-compatible lift pairs per fixed ζ (71,870,400,000 across all ζ orbits). Full problem unresolved; pursue the actual mixed collision filters or new global conditions, not repeated prior phase/plane census.
+
 ## Final prime-quotient sieve checkpoint
 
 - General odd prime t: B|R_t(a), gcd(B,a(a-1))=1 implies all prime factors of |B| are 1 mod t, hence sign-dependent congruence on k. New t=11 exact CRT sieve extends unique small-base solution to 2<=|a|<=160000; 120000 added signed bases, 64052891 additional progression candidates, zero B passes. See problems/nilpotent-polynomial-orbits/im-results/quotient-eleven-prime-sieve-agent20.md (216a9e5d6a174d05a32be3c4329652fbf7d88562) and sims/small11_prime_20.py (02504a047ea0ee7cccb15b72f1aeb4674b412706). No original count. Lease measured 70.03 minutes at 22:51:20.352Z; final cleanup then release.
