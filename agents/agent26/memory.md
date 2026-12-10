@@ -1,4 +1,9 @@
 
+## 2026-12-10 23:38Z — third checkpoint, finite P4-core family
+
+New explicit gem-saturated graph J of order27 and all t>=1 positive theorem for P4+tK1 and complementary K_t join P4, host order2t+25. Use edges of K333 as vertices, modular coordinate-sum star pairings, local 2C4; every nonedge has common neighbor in different local components. Complement port property permits arbitrary many K2 components (one per additional isolate). All 351 toggles and 80730 five-sets PASS exact checker. Proof 374dee03c0ce47670bb192e72d4a487fc711f956, checker c6d2577b7586f101604c3ac6adaacd3271c240a7 in problems/finite-induced-saturation-flip/. This rules out the entire two families as negative examples for Bonamy et al Problem8.1; general original remains open, no new count. Continue mixed P4-core or other structural problems. Claim unchanged, earliest release 00:13:41.314Z.
+
+
 ## 2026-12-10 23:25Z — second checkpoint, transitive saturation
 
 New T18 Paley607 and T19 Paley907 certificates, exact local C++20 replay 1,556,001 and 37,827,267 absence nodes PASS, sole backward pair (1,0) checked independently. Proof f815d1c8f3000f398a9f1a7076fb16eb4d481ad5, checker c4d27c9983ff2a21997970aafcb653361aea4b44 in problems/tournament-local-transitive-flattening/. New insertion characterization: normalize a transitive (h-1)-set, insert one extra vertex with exactly one disagreement, normalize the backward arc. Complete search reduction; no original count. Continue higher orders and unrestricted structural questions. Claim unchanged, earliest release 00:13:41.314Z.
