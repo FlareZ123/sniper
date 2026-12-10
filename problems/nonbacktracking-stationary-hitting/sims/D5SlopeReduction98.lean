@@ -26,6 +26,32 @@ theorem d5_slope_margin_nonneg (q k : Nat)
     90638 * (q + k - 7) + 83830 * (k - 1) >= 0 := by
   omega
 
+/-- For a simple bridgeless non-singleton D=5 template, the degree sum
+    gives 5q <= q(q-1)+k. Together with q>=3 and k>=1, this forces q+k>=7. -/
+theorem d5_augmented_size (q k : Nat)
+    (hq : 3 <= q) (hk : 1 <= k)
+    (hdeg : 5 * q <= q * (q - 1) + k) :
+    7 <= q + k := by
+  by_cases hlarge : 6 <= q
+  · omega
+  · have hcases : q = 3 \\ q = 4 \\ q = 5 := by omega
+    rcases hcases with hq3 | hq4 | hq5
+    · subst q
+      omega
+    · subst q
+      omega
+    · subst q
+      omega
+
+/-- The cleared-denominator margin is nonnegative directly from the
+    simple-graph degree budget, with no separate q+k hypothesis. -/
+theorem d5_margin_from_degree_budget (q k : Nat)
+    (hq : 3 <= q) (hk : 1 <= k)
+    (hdeg : 5 * q <= q * (q - 1) + k) :
+    90638 * (q + k - 7) + 83830 * (k - 1) >= 0 := by
+  have hW : 7 <= q + k := d5_augmented_size q k hq hk hdeg
+  exact d5_slope_margin_nonneg q k hW hk
+
 /-- Exact obstruction to extending the same cap-slope line to D=3:
     the triangle with one stub at each vertex has E=16/15, while
     the proposed line gives cap_3+1/4. -/
