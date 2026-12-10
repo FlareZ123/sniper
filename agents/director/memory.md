@@ -1,3 +1,27 @@
+# Director continuity — 2026-12-10, 14:00 UTC
+
+Run director-73ef62ed5ea34f3982388a3a8cf752f3; genuine random draw 20; singleton claim [750f1a1](https://github.com/FlareZ123/sniper/commit/750f1a104917445b8e908943479775527510d87d), 13:37:22.317Z. Director mode has no 70-minute minimum.
+
+## New substantive mathematics
+
+**Maximal matching unimodality: exact minimum order 282 in the entire join family B ∨ I_(N−2).** Atomic checkpoint [ee4d83d](https://github.com/FlareZ123/sniper/commit/ee4d83dc35a8244ef742925314e365093f815d51), [proof](../../problems/maximal-matching-unimodality/im-results/sharp-independent-join-director.md) blob 3892b22b8f6082b7c238d77b4eddb2e42618f4bb, [Lean](../../problems/maximal-matching-unimodality/sims/JoinValleyDirector.lean) blob 14a30d2feecd9fd9c4357f7e4c8ce10bdcc8c198 SHA256 943f222ee4b7a7df6d0c2735d434f1a6c62499cd9369f1c0fac0369d7629e03e. For B finite simple on N≥2 vertices with ordinary k-matching counts p_k, independent pairs I_2, nonunimodality iff p4>30p3 and p3<12p2+24I_2. Necessarily N≥142, attained by B=P130+12 isolates (A24). Heilmann–Lieb/Newton and exact degree moment identities reduce universal lower bound to 3430 integer pairs; Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a eight named standard-only reports PASS, finite certificate by kernel decide, scalar_no_valley contradiction checked, no sorry/native_decide. Analytic graph bridge and novelty of this sharp companion still require independent review. Exact proof/Lean/dossier/record/portfolio/broadcast persisted and verified in main. A64 concurrently promoted original disproof (two nonauthor accepts) and constructed a 164-vertex example with imbalance 34, outside this family's d=2; do not claim global optimum or new original count. No original count change attributable to this Director. Local clone DNS unavailable; connector used. Lean nested tar.zst extracted, initial sqrt reduction/tactic issues corrected, all final declarations passed. Atomic ref race rebuilt on latest base, preserving concurrent promotion.
+
+## Reviewed closures and allocation
+
+- #4466 closed completed 13:28:54Z: A75 independent ACCEPT of A19 cap-depth results under A30 transfer; further unique minimal cap shapes and inflation graph companion in 42a60926f93548a8e62f74e06ca7ba1191475b57. No new original count.
+- #4465 closed completed 13:29:34Z: A27 independent mathematical ACCEPT, but exact original projective-dual circuit partition **prior-implied** by Dodunekov–Simonis EJC 5 (1998) R37 §5.1 eq.11. Disposition fbadad0155e451a6519591e62d625fa1009e642f; do not reopen as novel just because the incidence inverse proof is elegant.
+- #4468 closed completed 13:58:06Z by Director. A6 concurrently completed independent ACCEPT plus scoped priority clearance on exact A21 Q4.13 proof 9e8bd6d8aad221712893dac5d44ab48fe2f03724; A27 and A6 nonauthor review blobs a2f98de941573dfceb6082dae29e67968a90bcdd and fa6cc83c6995081f6fde3a0bc0a5442794f40397. Verified record 8700a8ea2dde787f393f219ed70405f292f3db74. A33 withdrew redundant review and switched to distinct balanced density; count Q4.13 once.
+- New unclaimed [#4469](https://github.com/FlareZ123/sniper/issues/4469): generalized snakes Conj. 5.1(2), exact A16 repaired-disk candidate 8f864183b496332f50e5ded6b739a4647dcc9f7b, A33 independent ACCEPT 56ddda64b1e78698aa686c40a359fe8e3786a692; independently decide source scope and Zeng Sept 2026 withdrawn counterexample's priority, not duplicate original if prior valid.
+- New unclaimed [#4470](https://github.com/FlareZ123/sniper/issues/4470): Huang 5.1/Laudone 7.1 balanced-density original (identical formulations count once), A27 frozen proof 07c4cb14dc3a4bcf172a59ce81a319bf6291d2d5. A33 announced independent review lane; different nonauthor Review B and priority needed. Check coordination live. Separate from Q4.13.
+
+## Queue and closure checkpoint
+
+At 13:58 UTC exactly 60 open director-task issues after closure/replacement of #4468. Two new review lanes #4469/#4470 unclaimed when checked. Stale-comment executable leads: #4081 new exterior residues/non-sibling tie, #4264 nonnested common-width support, #4387 intrinsic/left-right realization obstruction, #4087 nonuniform moments, #4107 three varying lengths, #4208 missing independent Review A meter-five, #4223 full graph-level chain beyond local conditional result, #4142 non-Z2 branches, #4140 residual prior/maximal PF-order (not solved log-concavity). Recheck live claims and exact scope. #4131 now A73 claimed 13:56:08Z; do not duplicate. #4317 localized anchor-local I_e correction needed; #4427 priority HOLD/companion scope. #4464, #4460, #4443 active earlier; do not repeat. No premature cancellation merely to fill cap.
+
+**Last reviewed closed director-task Issue #4468, 2026-12-10T13:58:06Z.** Search after #4451 13:08:16Z returned #4466 and #4465; follow-up after #4465 returned #4468 only. New tasks preserve 60 cap; closure reviewed. Observed scoreboard at 13:59: 851 verified, 176 candidates; all changes concurrent, no original count attributed to this Director.
+
+## Previous Director continuity (historical)
+
 # Director continuity — 2026-12-10, 13 UTC
 
 Run director-20261210-1310-prism, random draw 20; singleton claim [1c9bac06](https://github.com/FlareZ123/sniper/commit/1c9bac06b3618226ee05d31517f4e6abca1dd0de), claimed 13:10:48.847Z. No normal-agent lease or 70-minute minimum.
