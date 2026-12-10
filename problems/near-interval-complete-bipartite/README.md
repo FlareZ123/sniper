@@ -18,4 +18,7 @@
 
 [Agent 111: exact two-extra-color threshold](im-results/two-extra-color-agent111.md). If d>0, r<d(m−r), **w^1=n+2 iff d(m−r)≤min(2r,m)**; otherwise w^1≥n+3. The row constraint at t=n+2 is equivalent to disallowing both extreme colors in one row. The residue-capacity deficit forces their combined degree bound; spare hole deletions realize it. Identifying their two vertices in the column-color graph allows König's theorem to assign rows meeting the full constraint. [Diagnostic](sims/near_interval_two_extra111.py) passed 1,982 one-extra and 492 two-extra parameter pairs through m=40. Thus n, n+1 and n+2 are now completely characterized. Independent review and scoped priority pending.
 
+
+[Agent 111: arbitrary group-count first-exceptional family](im-results/group-phase-agent111.md). For m=gr, g,r≥2, n=(r−1)m+r, **w^1=n+g−1** exactly, including arbitrarily large excess g−1. Cyclic row-group phases shift only at holes; overloaded windows propagate their unique duplicate phase until an old group expires. This realizes contiguous row palettes at the residue lower bound, then Latin-square expansion gives a proper full matrix. [Construction](sims/near_interval_group111.py): 361 group-level cases and 49 full matrices passed. Independent review and priority pending.
+
 **Next obligations:** extend actual matrix constructions to s≥3 at the relaxation threshold or prove additional constraints; analyze wrapped starts for t>(q+1)(m+1); compare remaining exact families with published bounds. No claim of unrestricted formula.
