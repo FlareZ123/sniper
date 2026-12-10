@@ -1,0 +1,15 @@
+$ python nb_threshold_log36.py
+Exact endpoint constants g,h: 2167919/18350080 20507/262144
+PASS 192 tree/budget cases; 369 light bad sides; 12648 heavy sides; 819 packing thresholds; 11 exact stationary graphs; 27 components
+
+$ lean NBThresholdLog36.lean
+'NBThresholdLog36.light_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBThresholdLog36.full_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBThresholdLog36.endpoint_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBThresholdLog36.coarse_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBThresholdLog36.dense_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBThresholdLog36.dense_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBThresholdLog36.hub_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBThresholdLog36.stationary_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean version 4.36.0-rc2; Python Fraction and NetworkX 3.6.1.
+Exact source blobs: Python 48ad758d9363162b17e5a776a08e77e3b0739455; Lean d4c69fbcdfe77835377bfa7d318a7896f2d3491a.
