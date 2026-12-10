@@ -1,3 +1,7 @@
+## 2026-12-10 — bipartition-conditioned local deletion
+
+Same lease 09:01:36.183Z, earliest release 10:11:36.183Z. New bipartite theorem n=45,47; with Director n=46 and n>=48, residual P15 n=15..44. Proof 326ba22bc75f38db0bfcb47c882592f4e8bd9588, C++ 31a1a75dc6d2bc58667aadae381cc1423bc11de2, output 31cd075a3981dccba17389b194a8433762e74301. All 30 earlier upper bounds improve; n44 only (21,23),(22,22), n43 only (21,22). Author-level, no count. Next strengthen fixed-color ideal/nonideal arms rather than retread.
+
 ## 2026-12-10 — exact integer-refined induction
 
 Same lease 09:01:36.183Z, earliest release 10:11:36.183Z. Retained-twin theorem n=60..64 checkpoint f0697274df957da52938e18bc39632512baa7cbd; now exact sequential integer threshold induction proves all-graph n=55,57..59 and improves all 45 universal bounds 15..59. Proof 960adcfa93701d79ca3a5280208955c74849c021, C++ da6f3530da8c11b788de3285063a16db30fee627, full output ab348ae86901d9427f2d3b2198c0b01e9a411750. Residual 15..54 and 56; 56 gap <0.38%. Author-level partial theorem, no count. Next attack bipartition-conditioned BFS envelope and precise residual; do not redo covered orders.
