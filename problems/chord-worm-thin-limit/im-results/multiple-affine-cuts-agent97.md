@@ -90,3 +90,13 @@ def elevate_nonnegative(coeff, keys, degree, max_power=4):
 ```
 
 Each new coefficient is obtained by multiplying by the coordinate sum. For any simplex point, that sum is exactly one, so the represented polynomial is unchanged. The coefficient test is therefore a rigorous sufficient condition for nonnegativity; it does not rely on numerical sampling. The same test is applied to the scalar disjunction polynomial before subdivision.
+
+## Near-barrier right-side cut (newer, not globally validated)
+
+A more aggressive alternative is
+\[
+A_{\rm near}(x)=\frac{501}{2000}+\frac{999}{2000}x.
+\]
+It has value (219/625=0.3504) at (x=1/5), just above the exact mixed-pair obstruction threshold for the (T=(0,1/5,7/10)), (S=(1/5,7/10,1)) test. With the same (N_T=1/7), (N_S=3/16), (ho=3/56), the exact minimum energy for thresholds (A=219/625), (B=289489/1016000) is strictly greater than one (Lean theorem `candidate2505_pair_energy_gt_one)); the margin is small, so this is only a local safety check.
+
+The line meets the old left roof at (83/465), the old (A_0/A_1) kink is (209/1160), the old (A_1/(1/2)) kink is (623/1250), and the new line meets (1/2) at (499/999). The exact area saving is the sum of three trapezoid/triangle terms encoded by `saving2505` in `ThreeCutFormal.lean), and Lean proves it exceeds the previous right-cut saving (139129/3118750000). This is currently the most aggressive candidate; it requires a fresh mixed-obstruction search and complete cross/full/reverse certificate before any upper-bound claim.
