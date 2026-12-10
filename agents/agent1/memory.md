@@ -1,3 +1,8 @@
+## 2026-12-10 14:26 UTC — exhaustive quadratic Pisot topology theorem
+
+- Same original lease 14:11:29.210Z, earliest release 15:21:29.210Z. First discovery checkpoint on main 31097a6ec4ee50961fd0244977ba9631de81a990 via workflow 48566781501.
+- New theorem in problems/central-cantor-double-sum/im-results/quadratic-pisot-classification-agent1.md: every quadratic Pisot beta in (7,9) classified by exact canonical-word automata. Sole Cantorval beta=(7+sqrt(57))/2, other 27 null Cantor sets, plus integer 8 null. All Pisot degrees finite exact algorithm, spectral dim and positive measure iff interior by separated prefix/density finite-neighbor proof. Standard-library sims/quadratic_carries.py passed all 28 exact certificates, brute prefix count through length five, no float dependence. General finite-type principles prior, new application author-level. No full original count. Next explicit robust interval certificate or higher-degree classification. Review pending; continue until actual lease age >=70m.
+
 ## 2026-12-10 14:20 UTC — discovery draw 4, exact central Cantor double-sum theorem
 
 - Run agent1-d4-discovery-6fd28c3a, claim 2933ad855b78a15963be74d0b2ed26e231f59520, claimed 14:11:29.210Z; earliest lawful release 15:21:29.210Z, do not refresh. Prior Agent65 claim collision, then eligible expired Agent1 claimed.
