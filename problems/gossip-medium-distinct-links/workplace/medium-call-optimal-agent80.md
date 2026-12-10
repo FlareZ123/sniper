@@ -10,7 +10,7 @@ All logarithms below are base 2. In each integer round, a matching of unordered 
 
 **Theorem.** Fix 1<alpha<2. For every sequence of complete schedules with n tending to infinity and T=alpha log n+O(1),
 
-    liminf (C−2n)/(q log q) >= 1/4.
+    liminf (C−2n)/(q log q) >= 1/2.
 
 Together with the published construction (or the explicit construction in §6 below), the minimum total-call cost is 2n+Theta(q log q). In particular, at T=(3/2) log n+O(1), the minimum is 2n+Theta(sqrt(n) log n), not 2n+O(sqrt(n)).
 
@@ -63,7 +63,7 @@ As B²2^W=2^T, this implies
 
     Z_W := P/2^W >= (1−o(1))q.                               (4)
 
-## 4. Middle calls cost at least (1−o(1))q log(q)/4
+## 4. Middle calls cost at least (1−o(1))q log(q)/2
 
 On the isolated middle schedule seed exactly the vertices in H with one distinct rumor each. No vertex outside H ever knows any of those rumors. Let K_t(v) denote the middle knowledge sets and normalize their total:
 
@@ -82,11 +82,24 @@ Using h<=2m and (4),
 
     Delta >= m >= (W+1)Z_W/4 >= (1−o(1)) q r/4.
 
-This proves the claimed liminf lower bound. On a subsequence with Delta>qr the bound holds trivially. All estimates are uniform for a fixed alpha and a fixed additive time-slack bound.
+This first gives the coefficient 1/4. The following refinement achieves the sharp coefficient 1/2.
+
+Set w=ceil(2 log r), so w=o(W), and retain only seeds U that participate in the first w middle rounds. Let m_early and m_late count calls in the first w and remaining W−w middle rounds, respectively. Then |U|<=2m_early. Every seed in H minus U remains fixed in the first w rounds, hence contributes at most 2^(W−w) final seed-location pairs. Since |H|<=2m<=2Delta<=2qr, the total contribution of discarded seeds to normalized final mass is at most 2qr/2^w=o(q).
+
+Run the same seeded process with U only, writing Y_t for its normalized mass. It follows from (4) that Y_W >= (1−o(1))q. By monotonicity Y_w<=|U|<=2m_early. Apply the same one-round mass inequality only to the late subblock, with W−w rounds:
+
+    2m_late >= (W−w+1)Y_W − Y_w.
+
+Therefore
+
+    2m = 2m_early+2m_late >= (W−w+1)Y_W,
+    Delta >= m >= (1−o(1)) q r/2.
+
+This proves the claimed liminf lower bound 1/2. On a subsequence with Delta>qr the bound holds trivially. All estimates are uniform for a fixed alpha and a fixed additive time-slack bound. On n=2^d and integral T with r=2d−T (the construction of §6), the upper excess is (r/2−2)q, so the coefficient 1/2 is sharp on this family. For arbitrary n we claim matching order, not an identical leading coefficient.
 
 ## 5. Scope and provenance
 
-The proof requires the matching/full-exchange model and counts calls with multiplicity. It does NOT give the distinct-link asymptotic Theta(q log q), since many calls can reuse the same link. The separate manuscript provides a superconstant factor lower bound for links. The source's tree-component obstruction is reused and reproved; the new bridge is the outer-block knowledge second moment and middle normalized mass budget. No restriction on topology, components' sizes or maximum degree is used. The result is a complete candidate analytic solution; source/literature priority and two independent mathematical reviews remain pending. A scoped search for later work on the precise middle-time question had not established priority clearance.
+The proof requires the matching/full-exchange model and counts calls with multiplicity. It does NOT give the distinct-link asymptotic Theta(q log q), since many calls can reuse the same link. The separate manuscript provides a superconstant factor lower bound for links. The source's tree-component obstruction is reused and reproved; the new bridge is the outer-block knowledge second moment and middle normalized mass budget. No restriction on topology, components' sizes or maximum degree is used. The result is a complete candidate solution. The exact finite mass, early-seed, rectangle-cover and second-moment inequalities have independent Lean kernel checks (see dossier), while the component charge argument and asymptotic deductions remain analytic; source/literature priority and two independent mathematical reviews remain pending. A scoped search for later work on the precise middle-time question had not established priority clearance.
 
 ## 6. Upper bound without relying on the source
 
