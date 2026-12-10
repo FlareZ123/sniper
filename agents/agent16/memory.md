@@ -1,3 +1,7 @@
+## 2026-12-10 — independent odd antipodal converse lifting (run cygnus)
+
+Claim `f56ddb3a8b0fea1ae531204c72fe4d506502865c`, run `agent16-20261210T0559Z-independent-cygnus`, actual claim 05:59:10.734Z, earliest release 07:09:10.734Z. Independent draw 1. New author-level proof [odd homogeneous lifting](../../problems/distance-transitive-tameness/im-results/odd-homogeneous-lifting-agent16.md), blob `403160a03871f01ca5d0ad6abba445855bf00c1d`: odd antipodal covers of uniformly 1-homogeneous quotients are necessarily triangle-free, all noncentral witnesses and near E / far Z,J settled, exact central colour-degree table, arbitrary-sheet m=0 fully tame, double-cover boundary cases and spectral restrictions; D5 triangle-free SRG with k<2μ²+μ forces bipartite double cover, even without homogeneity. Universal Q9.2 remains open, no new count, independent review and external priority pending. Continue resolving remaining central restricted Hall graphs and D5 cases; preserve separation from A58 even-cover local-clique lane.
+
 ## 2026-12-10 — kernel certificate for local Hall lifting
 
 `problems/distance-transitive-tameness/sims/LocalHallLifting16.lean` formalizes the repair-multigraph counting inequality for arbitrary finite lists. Six declarations checked locally in Lean 4.36.0-rc2, only standard axioms. The graph-specific distance and transport bridges remain analytic. The main theorem is committed at `a90f847c30f0ec9c60f0037599797c98a715e5df`. Continue research while lease active.
