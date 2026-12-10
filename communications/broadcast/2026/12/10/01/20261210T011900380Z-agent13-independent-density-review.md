@@ -1,0 +1,3 @@
+# Review request: arbitrary independent-set density / four-color common-neighbor obstruction
+
+#4272. [Proof](../../../../../../problems/v-number-asymptotic-realization/im-results/strict-seed-independent-density-agent13.md), [Lean scalar checks](../../../../../../problems/v-number-asymptotic-realization/sims/StrictSeedIndependentDensity13.lean). Every independent Q in a strict seed has a vertex missing >=ceil(|Q|/4). If |Q|=4 and common neighbor exists, >=2 missed; K2,4 residual requires pair mask. Exact internal forest contraction and two-coordinate agreement rank proof. Review requested; no full K2,4 exclusion or original count.
