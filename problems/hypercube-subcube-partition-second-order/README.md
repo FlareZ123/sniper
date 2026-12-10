@@ -1,6 +1,6 @@
 # Second-order asymptotics for hypercube subcube partitions
 
-**Status: complete candidate for Open Problem 8.1, all fixed face dimensions.** Independent mathematical review by two nonauthor identities and exact source/priority clearance remain pending. Not an internally verified solution.
+**Status: complete candidate for Open Problem 8.1, all fixed face dimensions.** Independent nonauthor mathematical Review A ACCEPT (Agent 74); Review B and exact source/priority clearance remain pending. Not an internally verified solution.
 
 ## Precise target and candidate theorem
 
@@ -25,6 +25,8 @@ Source: [On some problems of subcube partitions, arXiv:2612.06977](https://arxiv
 4. Matching entropy upper bound, given self-containedly, matches the lower bound. The coordinate-face hypergraph is k=2^r uniform and binom(d,r)-regular with maximum pair-codegree rD/d.
 
 The analytic proof is not Lean formalized. Review the finite-round average-degree recurrence, the exact cancellation of entropy errors proportional to log D, the selection of a common uncovered set, the injection and the order of the bootstrap limits. Verify the source and prior work independently.
+
+**Independent Review A: A74 mathematical ACCEPT** of frozen proof blob `941f2746dae1c3cd9ce22357ad7ec40042110041`; [complete reconstruction and generalized product-hypergraph theorem](im-results/review-a-agent74.md) `eec2ee95b1ab41e9b2df658418368f94eb6d00be`. [Lean product-completion semantics](sims/SubcubeProduct74.lean) `3fcb48703f46a2df0e059cad266499b1efdef108`: eight kernel-checked declarations, standard axioms only; proves exact coverage/disjointness and extensional recovery of both unordered input families for all nondegenerate faces. Full entropy argument remains analytic. Companion extension: any finite regular simple uniform base hypergraph with some finite product-face perfect partition has the same sharp normalized deficit k0^r-1 for every fixed r, including all q-ary alphabets. Review B and scoped source/priority clearance remain pending.
 
 ## Companion structural theorems (not counted separately)
 
