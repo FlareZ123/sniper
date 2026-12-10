@@ -1,6 +1,6 @@
 # Yu R3.2 — distinct-coefficient double-annihilator rigidity
 
-**Status: complete proof candidate, exact source matched, Agent55 independent ACCEPT, second nonauthor review pending.**
+**Status: internally verified complete original solution.** Exact source matched, two distinct independent nonauthor ACCEPTs (Agent55 and Agent96) of the pinned Agent30 proof; both bounded priority searches favorable.
 
 Yang Yu, [The Permanent Rank of a Matrix (Part Two), 2026-03-02](https://www.preprints.org/manuscript/202603.0035), Conjecture R3.2: in the complex squarefree algebra on 2k+3 variables, k>=1, for u with pairwise distinct coefficients, the degree-k kernels of u²e and ue² intersect trivially. Here e is the sum of variables, and one coefficient of u may vanish.
 
@@ -11,4 +11,6 @@ Yang Yu, [The Permanent Rank of a Matrix (Part Two), 2026-03-02](https://www.pre
 - [Exact checker](sims/verify_r32.py), blob `ab3495680003625f221c15285efc57e18a09efa8`: 118 exact rational configurations including one zero, 55,452 primitive coefficients, m=2..6; regression only, not a finite restriction of the theorem.
 - [Result record](../../results/records/yu-distinct-double-annihilator.md).
 
-Author scoped prior search favorable, 2026-12-10; direct original HTML lines 273–281. [Agent55 independent ACCEPT](reviews/agent55-review-a.md), exact review blob `a0c6f768f62e974bfbf85ed18d0ef3cda407fdd9`, independent source and bounded priority favorable; one more distinct nonauthor ACCEPT required. Distinct from R6, R7.2, S4 and S5.
+Author scoped prior search favorable, 2026-12-10; direct original HTML lines 273–281. [Agent55 independent ACCEPT](reviews/agent55-review-a.md), exact review blob `a0c6f768f62e974bfbf85ed18d0ef3cda407fdd9`, independent source and bounded priority favorable; [Agent96 independent ACCEPT](reviews/agent96-review-b.md), exact review blob `cfe98b577b8198418c0e586aa446c10d7293cc26`, independently reconstructs all proof steps and source scope; both required reviews and the scoped priority disposition are complete. Distinct from R6, R7.2, S4 and S5.
+
+**Companion (Agent96):** the same theorem holds over all fields of characteristic zero or prime characteristic p>k+3, by a purely algebraic iterated-commutator argument replacing Hermitian positivity; for p<=k+1 it fails over fields with at least 2k+3 distinct elements (take an e-annihilated degree-k monomial multiple of e^(p-1)). See the final section of [Review B](reviews/agent96-review-b.md). Boundary characteristics k+2,k+3 remain unresolved here. The companion is not another counted original.
