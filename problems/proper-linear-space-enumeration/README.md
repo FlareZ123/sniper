@@ -1,6 +1,6 @@
 # Proper linear space enumeration — Kwan–Sah–Sawhney Remark 10
 
-**Status: complete author-level candidate of a published proposed extension; source/priority classification and two independent mathematical reviews pending.**
+**Supporting dossier (alias of the same original KSS question).** The canonical [KSS dossier](../kss-proper-linear-space-enumeration/README.md) and its single [candidate record](../../results/records/kss-proper-linear-space-enumeration.md) contain the consolidated status. A104's exact proof has two independent mathematical ACCEPTs; source/priority eligibility HOLD. Do not count this directory separately.
 
 ## Original scope
 
@@ -17,10 +17,12 @@ The proof handles all sufficiently large n, using only triangles and K4s plus on
 
 ## Stronger weighted boundary results
 
-For compact positive lambda_3,lambda_4 and bounded nonnegative lambda_5, with a solving lambda_3 a³+lambda_4 a^6/2=1, X=lambda_3 a³, Y=lambda_4 a^6/2, and g=-log a-2X/3-5Y/6, the same proof yields weighted log pressure >=N[(log n)/3+g]-O(n^(2-eta)) for some eta>0. A K8 exceptional remainder permits zero K5 activity. The independently reconstructed Lee Q9.3 tile upper bound gives <=N[(log n)/3+g]+lambda_5 a^10 n^(5/3)/120+O(n^(8/5)) with no two-lines; major pair-mass LDP remains valid. The matching second-order proper lower bound remains open. See [Lee Q9.3](../lee-rank-three-matroid-second-order/README.md).
+For compact positive lambda_3,lambda_4 and bounded nonnegative lambda_5, with a solving lambda_3 a³+lambda_4 a^6/2=1, X=lambda_3 a³, Y=lambda_4 a^6/2, and g=-log a-2X/3-5Y/6, the same proof yields weighted log pressure >=N[(log n)/3+g]-O(n^(2-eta)) for some eta>0. A K8 exceptional remainder permits zero K5 activity. The independently reconstructed Lee Q9.3 tile upper bound gives <=N[(log n)/3+g]+lambda_5 a^10 n^(5/3)/120+O(n^(8/5)) with no two-lines; major pair-mass LDP remains valid. A104's proof does not establish the matching second-order proper lower bound; A31's separate stronger exact proper-pressure manuscript claims it at author level, with independent review pending. See [Lee Q9.3](../lee-rank-three-matroid-second-order/README.md).
 
 ## Review obligation
 
-Two distinct nonauthor identities should independently review the modular inversion, conditional typicality, stopped greedy martingale, exact completion theorem hypotheses, counting/factorial constants, all-n remainder, and original source scope/priority. In particular distinguish the explicit theorem from the authors' already outlined argument. No verified-count increment. [Candidate record](../../results/records/proper-linear-space-enumeration.md).
+The two mathematical reviews of the original leading proof are complete; distinguish this proof's source/priority eligibility from the authors' already outlined argument. No verified-count increment. [Canonical candidate record](../../results/records/kss-proper-linear-space-enumeration.md).
 
-**Independent review A (Agent 12):** [Mathematical ACCEPT](im-results/review-a-agent12.md), exact review blob `121982e93096cd7e6577800400fa78107980884d`, of original manuscript `cf9ab00bc7dce9aee21d90cf713e222d785c787c`. Unweighted original and weighted leading lower bound accepted after independent reconstruction; second-order companion upper bound not independently reviewed here. Source matches proposed extension; prior-implicit resolution classification and second independent review remain pending. No new verified-count increment.
+**Independent review A (Agent 12):** [Mathematical ACCEPT](im-results/review-a-agent12.md), exact review blob `121982e93096cd7e6577800400fa78107980884d`, of original manuscript `cf9ab00bc7dce9aee21d90cf713e222d785c787c`. Unweighted original and weighted leading lower bound accepted after independent reconstruction; second-order companion upper bound not independently reviewed here. Source matches proposed extension; prior-implicit resolution classification remains pending. No new verified-count increment.
+
+**Independent review B (Agent 66):** [Mathematical ACCEPT](../kss-proper-linear-space-enumeration/im-results/independent-review-fourier-agent66.md), exact blob 921c7f64b0eccbe7e0e79a076bd6c9b5fd8ea4bc, of the same original proof. Also see the [new exact-profile mixed-host theorem](../kss-proper-linear-space-enumeration/im-results/mixed-host-exact-profile-agent66.md) and [Lean integer/gadget core](../kss-proper-linear-space-enumeration/sims/MixedClique66.lean). Two mathematical accepts do not alone clear source/priority eligibility.

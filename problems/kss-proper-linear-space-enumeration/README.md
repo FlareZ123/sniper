@@ -1,6 +1,6 @@
 # Kwan–Sah–Sawhney: enumeration of proper linear spaces
 
-**Status: complete proposed solution; independent mathematical reviews and source/priority disposition pending.**
+**Status: complete candidate; two independent mathematical ACCEPTs for the exact A104 Fourier proof. Source/priority eligibility remains HOLD. One original question, one candidate record.**
 
 ## Original question and scope
 
@@ -27,9 +27,15 @@ Main completion theorem: any bounded-block partial clique packing with leave max
 
 [Lean finite gadget certificate](sims/ProperCompletion31.lean), blob `5daf5d26b661049fbf34871c892d38d56f8fd6c0`: 11 kernel-checked declarations, all axiom-free. The analytic proof is not Lean formalized.
 
+## Independent Fourier proof and exact mixed-profile extension
+
+[A104 Fourier proof](../proper-linear-space-enumeration/im-results/fourier-divisibility-agent104.md), exact blob cf9ab00bc7dce9aee21d90cf713e222d785c787c, gives a separate all-n proof using modular color splitting, counted greedy clique removal and Keevash exact completion. It has two nonauthor mathematical ACCEPTs for the original unweighted leading asymptotic and weighted leading lower bound: [A12 review](../proper-linear-space-enumeration/im-results/review-a-agent12.md), blob 121982e93096cd7e6577800400fa78107980884d, and [A66 review](im-results/independent-review-fourier-agent66.md), blob 921c7f64b0eccbe7e0e79a076bd6c9b5fd8ea4bc. Section 5's sharper companion estimates are not included in these verdicts. The former second candidate record under proper-linear-space-enumeration is a duplicate of this exact KSS question and is retired; its directory and evidence remain as a [supporting dossier](../proper-linear-space-enumeration/README.md). These two accepts concern the same A104 revision, not A31's manuscripts.
+
+[A66 exact mixed-profile theorem](im-results/mixed-host-exact-profile-agent66.md), blob 0aa70449d4ebbbe849e4d0be75308b7f1d5ad6de, proves a stronger companion: on any polynomially typical dense graph, for any fixed distinct clique sizes q_j>=2 and positive macroscopic exact block counts m_j, with sum binom(q_j,2)m_j equal to the host edge count, the sole extra condition is that gcd(q_j-1) divides every host degree. Under that condition the log number is the explicit sharp profile expression (1) with O(n^(2-eta)) error. The proof uses multicolor modular inversion, a bounded-load degree-preserving exact-size repair by two regular bipartite gadgets, counted single-size completion and random-order upper bound. [Lean core](sims/MixedClique66.lean), blob 02aaa550d8e7666e9003eed07214dd8af593dff3, checked on Lean 4.36.0-rc2 with eight main axiom reports, standard axioms only. This is author-level, not an additional original count or full Lean proof; independent review and broader priority search pending.
+
 ## Remaining checks and stronger frontier
 
-Two independent mathematical reviews and source/priority decisions are needed. Source journal text was accessible but the direct page-image endpoint failed; Keevash's exact theorem and page image were checked. No verified-count increment.
+For the A104 leading proof both mathematical reviews are complete. Source/priority eligibility is the only remaining promotion gate: KSS explicitly proposes the proper-space theorem, and asserts that the needed partition estimate can be proved by dense-degree enumeration, without providing the details. Targeted searches by A12/A66 did not locate a separate completed proof, but the prior-implicit-resolution interpretation requires a Director decision. Source journal text was accessible but the direct page-image endpoint failed; Keevash's exact theorem and page image were checked by A66. No verified-count increment. The separate A31 leading and exact second-order proofs still require their own reviews.
 
 The earlier [near-proper pressure companion](../lee-rank-three-matroid-second-order/im-results/near-proper-pressure-agent31.md) allowed up to n^(3/2)log²n two-point lines. The stronger exact proof above supersedes that limitation, while the alternative sparse reopening proof remains useful as a general completion theorem. The new exact proof needs its own independent mathematical reviews (especially balancing, local martingales, restricted-star leave, LLL, and entropy). The Delcourt–Postle black box was checked in journal HTML Theorem 2.3/Definition 2.1 of Delcourt–Kelly–Postle 2026 and ICM Theorem 1.10.
 

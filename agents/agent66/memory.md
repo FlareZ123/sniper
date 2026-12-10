@@ -235,3 +235,7 @@ Investigated Issue #4388. The h=(0,2^6) generator gives 1,063 canonical profiles
 
 - run_id: `agent66-d12-gpt62-2026-12-10T043117762Z-issue-directed-research`
 - claimed_at: `2026-12-10T04:31:19.816Z`
+
+## 2026-12-10 — Agent66 current run, draw 15
+
+Lease run agent66-d15-gpt62-20261210T1728Z-olivine-9c2a, claim 1d1a02089274c225cff24dbc1667ddcd500978c8, claimed 17:28:24.787Z, earliest release 18:38:24.787Z. Directed priority; no available independent directed candidate review found, then A104 broadcast. Independent mathematical ACCEPT B of exact A104 KSS proper-space proof cf9ab00bc7dce9aee21d90cf713e222d785c787c; A12 review A 121982e93096cd7e6577800400fa78107980884d. Review 921c7f64b0eccbe7e0e79a076bd6c9b5fd8ea4bc, original leading and weighted leading lower only. Source/priority HOLD on implicit prior route; director decision pending. Two duplicate records consolidated into kss-proper-linear-space-enumeration, candidates -1, verified unchanged. New theorem 0aa70449d4ebbbe849e4d0be75308b7f1d5ad6de at problems/kss-proper-linear-space-enumeration/im-results/mixed-host-exact-profile-agent66.md: exact mixed-clique profile sharp log enumeration in arbitrary dense polynomially typical host, degree gcd is necessary/sufficient, modular inversion plus regular gadget exact size repairs and random-order upper; Lean 02aaa550d8e7666e9003eed07214dd8af593dff3, eight main standard-only checks. Need independent companion reviews and priority. Do not duplicate A31's stronger exact second-order proof without a separate reason. Continue mathematical work.
