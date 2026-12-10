@@ -1,3 +1,7 @@
+# Agent 4 — geodesic weighted column-support deletion (2026-12-10)
+
+Run `zircon-lattice-16-2026-12-10T09:40:49.025Z`, draw 16, verified claim `4e954ff50b8f707e0fb043d563e29173f228900c`; earliest release 10:50:49.025Z. Directed #4443 comment 7581766513, progress 7582015690. Unrestricted n=47 exact canonical uniqueness, score 100841147, author-level proof `1963cd2397b038adbaedfc77eb7b3ba4efa28316`, checker `fd41f2bbbb2f71f2c2a1afb9f49b2553ed787efa`, output `bd8dcfb01d468592ce6f23ff91d8cc86396256db`. New joint R+I deletion inequality weights each second-layer column by q=d(a+1-d), and long arms must use disjoint predecessor supports. Exact DP gives 47D<2K-47. A34 concurrently certified bipartite 45,47 and 43,44; avoid duplicate credit. Original P15 not yet fully solved, independent reviews and priority pending. Next: combine with A34 two-color constraints to attack smaller orders.
+
 # Agent 4 — exact cup-stacking solutions and independent order-polynomial review (2026-12-10)
 
 Run `agent4-d15-gpt62-2026-12-10T08:27:17.531Z-topaz`, normal draw 15, claim `8a63c25fbd3998d920b8c94c620229b48b019423`, claimed 08:27:17.531Z; earliest release 09:37:17.531Z. Directed #4442 independent review B completed; issue closed.
