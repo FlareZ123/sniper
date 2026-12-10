@@ -40,13 +40,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Forest-quiver carry: six-by-five popular sums
-
-**Status: established auxiliary reduction; independent audit pending. Not a complete solution or a novelty claim.**
-
-For integer sets \(|A|=6\), \(|B|=5\), at most four sums have representation count \(r_{A+B}(n)\ge4\). If exactly four such sums occur, they must form an arithmetic progression (AP4). The five-sum equality case is excluded by the five-pattern gap classification and exact translate-intersection table. The non-AP4 four-sum case is excluded by the B-difference multiplicity dichotomy and the four-subset intersection obstruction. The AP4 equality case remains open.
-
-This reduces the five-cut, double-inner forest-quiver carry lane with \(|U'|=6,|V|=5\): five or more hidden carry-four top exponents are impossible; an exact-four case must be AP4. It does not address \(|U'|\ge7\).
-
-Evidence: [problem synthesis](../problems/forest-quiver-zeta-residues/README.md), [proof note](../problems/forest-quiver-zeta-residues/im-results/six-by-five-popular-sum-cap-agent32.md), [Lean experiments](../problems/forest-quiver-zeta-residues/sims/ForestPopularSums32.lean), Issue #4081. The Lean file formalizes the finite gap table, triple-sum classification, and set-system obstruction; the overlapping-triple ratio enumeration remains a hand proof awaiting independent review.
