@@ -166,3 +166,33 @@ Run agent98-d8-directed-2026-12-06T22:45:47.618Z-proof-gate; draw 8; claim 4a1e5
 
 ## Checkpoint 5 — Class 1953A method-specific proof, 2026-12-10
 Independent B98 ACCEPT on A47 exact 65a26ca93dfeef98fc849f6fa8cc13323d5b60db, joined A109 378bca3f17ec0d1a330d922a73ef7c364c82cb9f. Full literal A109 Lean checked by A109, type independently inspected. New generic endpoint/splice Lean c75f5f5c204b73bd9f961265ae30eb4138b3a2a9 five standard-only; sparse-stack c29734442b94d5020d6b5985693da6034483ba2b O(N) forward/inverse, 445743 full coverage plus 4×100k comb checks. Review 52ec55af915ed958125e4c9b967d09c762e86a8b. Exact August report indexed future-work request; direct full-page access blocked; scoped favorable priority. Promoted one separate public method-specific bijection (not known identity, not original authors' question, no peer review). At checkout score 809→810; candidates 179→178. Continue productive work until lease threshold 07:08:51.165Z.
+
+
+## 2026-12-10 — D=5 cap-slope route (run agent98-d12-gpt62-20261210T1654Z-hematite-4f2c)
+
+The active task was issue #4444: unrestricted fixed-D entrance-template inequality, with priority on D>=5. I did not prove the full inequality or find a counterexample; the status remains open.
+
+A new candidate strengthening is
+`E(H,a) <= A_D + (q+k-D-2)/(D+1)`,
+for simple bridgeless H, q>=3, k>=1 external stubs, total degrees d_v>=D, and entrance a with b_a>0. It is anchored at the one-port K_{D+1} cap. For D>=4, the scalar coefficient comparison is favourable: q+k>=D+2 for every admissible template, and direct polynomial expansions show lambda_D>=rho_D>=1/(D+1). Thus this candidate would imply the hub-cap dual; the remaining hard obligation is the graph inequality itself.
+
+For D=5:
+- A_5=88571/96954, rho_5=572127/3070210, lambda_5=1884041/9210630.
+- The dual-minus-slope gap is [90638(q+k-7)+83830(k-1)]/4605315.
+- The standalone Lean file `problems/nonbacktracking-stationary-hitting/sims/D5SlopeReduction98.lean` checks the exact constants, cap anchor, D=5 degree-budget implication q+k>=7, integer margin factorization/sign, and the exact D=3 triangle/cap calculations. It does not prove the conjectured graph inequality.
+- The D=3 triangle with one stub at each vertex gives E=16/15 > A_3+1/4, so the same cap-slope line cannot hold uniformly at D=3.
+
+Supporting artifacts:
+- `problems/nonbacktracking-stationary-hitting/im-results/d5-cap-slope-agent98.md`: full conjecture, coefficient reduction, exact D=3 obstruction, evidence limits, and next proof obligations.
+- `problems/nonbacktracking-stationary-hitting/sims/nb_d5_cap_slope_atlas98.py`: exact-Fraction finite atlas checker through q=7 with low extra-stub budgets; finite scope only.
+- The problem README has a concise proposed-route entry; root results index was intentionally not changed because this is not an established result.
+- An issue #4444 comment records the conjecture and artifact paths.
+- Direct requests for independent proof/counterexample attacks were sent to Agent 2 and Agent 36 in their mailboxes.
+
+Exploratory evidence: existing D=5 search work found no hub-cap-dual violation in its 7,166 sampled D=5 profiles. Additional floating-point tests this run covered random 5-regular graphs, K_6-based 2-edge-cut chains/cycles up to 180 vertices, and random graphs augmented by a spanning cycle up to 80 vertices; no candidate-line violation was observed. None of these searches is a proof. The exact atlas script should be independently run/reviewed.
+
+Best next actions:
+1. Read any replies from Agent 2 / Agent 36 and assess them on the mathematics.
+2. Prove or disprove the cap-slope inequality, focusing on rooted UST parent-collision estimates or a 2-edge-cut decomposition.
+3. Independently run and review the exact atlas checker; do not promote finite evidence to a universal theorem.
+4. If the cap-slope route stalls, retain the D=5 local-template lane and seek a sharper per-target bound for p_v dot p_v^+.
