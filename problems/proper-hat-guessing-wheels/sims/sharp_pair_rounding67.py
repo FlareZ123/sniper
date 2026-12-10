@@ -36,19 +36,38 @@ def fwd_kind(s,w,d,D):
     m=2*s;t=2*m-1-d;delta=m*m-t*D;h=m-d
     if w%2 or not (m<w<2*m and s<d<D<m) or w*d>m*m or delta<0:return None
     if delta>=D:return 'slack'
-    if D%2==0 and gcd(D//2,s)==1 and delta>=2*gcd(d,s)-2:return 'blocks'
-    if gcd(D,m)==1:
-        g=gcd(d,m)
-        if delta+1<g:return None
+    if D%2==0:
+        G=gcd(D//2,s);g=gcd(d,s)
+        if g%G==0 and delta//2-G+2>=g:return 'blocks'
+    else:
+        G=gcd(D,m);g=gcd(d,m);length=delta-G+2
+        if g%G or length<g:return None
         if d%2==0:return 'colors'
-        if delta+1>=h+g:return 'colors'
-        inv=pow(D,-1,m)
-        if len({p%g for p in range(-delta,1) if p*inv%m>=h})==g:return 'colors'
+        if length>=h+g:return 'colors'
+        if offsets_ok(m,D,h,d,g,length,False):return 'colors'
     return None
 
 def reverse_ok(s,r,w,d):
     m=2*s;e=2*m-1-w;delta=m*m-r*e
     return d%2==0 and m<w<r<2*m and 0<d<m and w*d<=m*m and delta>=r-m
+
+def phase_fn(n,L,h,d):
+    G=gcd(L,n);H=n//G;l=L//G;R=(h//G*l)%H;inv=pow(l,-1,H)
+    assert d%G==h%G==0 and R>0 and G*R<H
+    return lambda j:G*(inv*(j//G-(j%G)*R)%H)+j%G
+
+def clustered_phases(n,L,h,d):
+    # G divides d,h and the target threshold. Tile the high arcs.
+    G=gcd(L,n);l=L//G;f=phase_fn(n,L,h,d)
+    return [f(j) for j in range(n)],lambda i:(-G*l*(d*i//G))%n
+
+def offsets_ok(n,L,h,d,g,length,want_omitted):
+    f=phase_fn(n,L,h,d);seen=set()
+    for k in range(0,-length,-1):
+        if (f(k%n)<h)==want_omitted:
+            seen.add(k%g)
+            if len(seen)==g:return True
+    return False
 
 def _permutation(order,labels):
     p=[0]*len(labels)
@@ -70,10 +89,10 @@ def forward(s,w,d,D,F,O,check=True):
     pairs=[O[w][2*i:2*i+2] for i in range(m)]
     A=[0]*q
     if kind=='blocks':
-        L=D//2;g=gcd(d,s);inv=pow(L,-1,s)
-        theta=[inv*j%s for j in range(m)];labels=[[] for _ in range(m)];pairpos=[];used={}
+        L=D//2;g=gcd(d,s);theta0,tau_of=clustered_phases(s,L,h,d)
+        theta=theta0*2;labels=[[] for _ in range(m)];pairpos=[];used={}
         for i,(x0,x1) in enumerate(pairs):
-            tau=(-L*d*i)%s;n=used.get(tau,0);used[tau]=n+1
+            tau=tau_of(i);n=used.get(tau,0);used[tau]=n+1
             j=(tau-n//2)%s;labels[j].append(x0);labels[j+s].append(x1);pairpos.append((j,j+s))
         assert all(len(v)==2 for v in labels)
         for i,(x0,x1) in enumerate(pairs):
@@ -98,15 +117,15 @@ def forward(s,w,d,D,F,O,check=True):
         if kind=='slack':
             phase=[d*j%m for j in range(q)];positions=[(-i-1)%m for i in range(m)]
         else:
-            g=gcd(d,m);inv=pow(D,-1,m);phase=[inv*j%m for j in range(q)]
+            g=gcd(d,m);phase0,tau_of=clustered_phases(m,D,h,d);phase=phase0*2;length=delta-gcd(D,m)+2
             offsets={}
-            for k in range(0,-delta-1,-1):
-                if d%2==0 or k*inv%m>=h: offsets.setdefault(k%g,k)
+            for k in range(0,-length,-1):
+                if d%2==0 or phase0[k%m]>=h: offsets.setdefault(k%g,k)
                 if len(offsets)==g:break
             assert len(offsets)==g
             offsets=[offsets[i] for i in range(g)];used={};positions=[]
             for i in range(m):
-                tau=(-D*d*i)%m;n=used.get(tau,0);used[tau]=n+1
+                tau=tau_of(i);n=used.get(tau,0);used[tau]=n+1
                 positions.append((tau+offsets[n])%m)
         assert sorted(positions)==list(range(m))
         order=[-1]*q
