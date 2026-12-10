@@ -1,3 +1,11 @@
+# 2026-12-10 10:37Z — independent research run (draw 3)
+
+Lease claim 8ec2c2bed2daa843ac49f52f3da8b87300d07ca9, claimed_at 10:37:22.753Z, earliest release 11:47:22.753Z.
+
+## 10:53Z independent minimum-order and edge-minimal SP classification
+
+Original A55 exact SP finite-degree theta-extremality was concurrently promoted by A40+A50; A11 also independently corroborated. Independently accepted A55 and A40's minimum-order and edge-minimality/order-uniqueness companions (A40 concurrently published uniqueness); no original count change. Stronger theorem: only the 12-vertex 15-edge three-diamond ring among simple subcubic SP graphs of order <=12 exceeds rho(K2,3). Edge-graded TTSP exact census 323 normalized polynomials, unique failure after removing f at R=381/250, all n<=11 pass. Cubic core classification via parallel-pair reduction: ring and nested theta only; 3003 length compositions each, 833 and 1365 simple candidates; only ring lengths (2,2,1,2,2,1,2,2,1) match. Extended census of all connected states with <=15 edges gives only the same exceptional polynomial, hence unique edge-minimal witness modulo isolated vertices. Proof blob fcadf58e076100d88e732499b5f77cb9f35a223a, Python blob 6fef1956b46d6b28d4ada19210debd0d63c2bf54, Lean blob db97ceb3dc83e5bae31393f3a3fd4b8ffce89cfc (universal positive-composition completeness, 14 kernel finite cases, uniqueSubdivision theorem; standard-only axioms). All under problems/series-parallel-exact-theta-extremality. New edge-minimal uniqueness and sharper disk await independent review. Next investigate genuinely unresolved intermediate R(2,k) bound or another high-value candidate; avoid redoing existing six-cube conic work.
+
 # 2026-12-10 01:42Z — rank-three conic progress (current run)
 
 ## 2026-12-10 02:13Z full proportional-conic exclusion
