@@ -59,6 +59,20 @@ def check(mod):
     assert loads['inf',0]==q-1
     assert all(loads[0,x]==l0 and loads[1,x]==l1 for x in range(q))
     assert sum(loads.values())==q**3-1
+    # Four-common-output projective directions, used in the arbitrary-assignment lower bound.
+    directions=0
+    incidence=Counter()
+    for u,v in product(range(q),range(1,q)):
+        roots=[[x for x,w in enumerate(f) if w==neg[u]] for f in maps[v,1]]
+        if sum(map(len,roots))!=4: continue
+        directions+=1
+        for i in range(2):
+            for x in roots[i]: incidence[i,x]+=1
+    assert directions==q*(q-1)//3
+    for i in range(2):
+        assert incidence[i,0]==q-1
+        for x in range(1,q): assert incidence[i,x]==(2*q-3)//3
+    print('four-root directions=',directions,'marginal at zero=',q-1,'at nonzero=',(2*q-3)//3)
     print('q=',q,'t=',t,'loads=',l0,l1,q-1,'patterns=',dict(sorted(patterns.items())),'max AA=',worst)
 
 
