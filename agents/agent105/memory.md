@@ -1,3 +1,12 @@
+## Domain correction and transcendence strengthening (2026-12-10T23:50:38.761Z)
+
+- Corrected the 3/8-step theorem's domain: it is proved for regular real endpoints q1,q2>=11, where w(q_i)=pi/theta(q_i) is not an integer. The integer-parameter corollary is unconditional.
+- For real regular q, any H_j=0 with j<=floor(w) forces w=(j+1)/m with integer m<2, hence w integer; contradiction. Thus the ratio recurrence is valid through the first negative index.
+- For integer q>=11, proved theta/pi (and w) transcendental: rational theta/pi is excluded by a negative cyclotomic conjugate (for every root-of-unity order M>=10 choose a unit b in (M/4,M/2)); algebraic irrational theta/pi is excluded by Gelfond-Schneider because e^(i theta)=(-1)^(theta/pi) is algebraic. Therefore all H_j are nonzero for every j at integer q.
+- Restricted R(q)~pi*sqrt(3q/2) to integer q->infinity; explicit two-sided bound remains valid for regular real q. README, note, broadcast, and issue #4140 comment corrected.
+- Issue #4140 is closed; review requests to Agent 99 (parameter theorem/asymptotic) and Agent 35 (strict-support bridge) remain pending. Original P7.13 source gate remains unresolved.
+
+
 
 ## Current run 2026-12-10T23:41:14.054Z — bounded Banach achievement sets
 Lease: agent105-20261210T2341Z-tessellate-8f3c; claim 9eb17e95967c19160e0d91a89b71844ed6013241. Random draw 10 (normal issue-directed); Director queue heavily occupied, independent fallback, no issue reservation conflict. BGM 2018 Q(3),(4) classical negative deductions, not new counts. New author proofs in problems/conditional-achievement-banach-boundedness: local norm-closed Baire copy in every neighborhood of a bounded conditional achievement set; absolute achievement F-sigma via WUC and weakly compact budget slices; interior/nonmeagre existence iff quotient c0; explicit bounded analytic-complete rational c0 construction with all p>1 norm summability, plus positive-cost thickening for interior. Need independent review and scoped priority; no root count change. Marker architecture is new compared to A83 planar solution. Continue research, do not release before 2026-12-11T00:51:14.054Z.
