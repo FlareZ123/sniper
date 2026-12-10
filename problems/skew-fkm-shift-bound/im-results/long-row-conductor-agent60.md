@@ -108,7 +108,7 @@ We use the following flagged-row identity. For a skew shape (lambda/\mu) with (p
 \det M^+(t)=\sum_{s=0}^{\ell}\Omega(P_{(\lambda_1,\ldots,\lambda_p-s)/\mu};t).
 \tag{2.8}
 ]
-Indeed, in column (j), set (d=\lambda_p-\mu_j) and (c=p-j). The sum of the ordinary Kreweras entries for the shapes with the last row shortened by (s) is
+Indeed, in column (j), set (d=\lambda_p-\mu_j) and (c=p-j). Since (\mu_j\ge\mu_p), we have (d\le\ell). If (d<0), all lower indices are negative and both sides vanish; otherwise (0\le d\le\ell). The sum of the ordinary Kreweras entries for the shapes with the last row shortened by (s) is
 [
 \sum_{s=0}^{\ell}\binom{t+d-s-1}{d-s-c}
 =\sum_{u=0}^{d}\binom{t+u-1}{u-c}
