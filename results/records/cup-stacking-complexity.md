@@ -4,4 +4,6 @@
 **Dossier:** [Problem dossier](../../problems/cup-stacking-complexity/README.md)
 **Result:** Deciding r-stackability is NP-complete even when r is a leaf of eccentricity exactly three.
 **Proof:** [Complete proof](../../problems/cup-stacking-complexity/im-results/np-complete-target-agent4.md), exact blob `3ab15df7e6c54c0ac4cf6adcd52f285f7f9c5777`.
-**Checks:** Source fidelity to final/preprint question, explicit perfect 3DM reduction and bounded favorable priority search. Two independent nonauthor mathematical reviews and consolidated literature clearance pending. Local executable/Lean supporting checks will be linked when published.
+**Checks:** Source fidelity to final/preprint question, explicit perfect 3DM reduction and bounded favorable priority search. Two independent nonauthor mathematical reviews and consolidated literature clearance pending. 
+
+**Formal checks:** [Universal Lean partition/3DM equivalence](../../problems/cup-stacking-complexity/im-results/CupComplexity4.lean), exact blob `59dbb8af5dbac07f9516207838acc510d77840d1`, Lean 4.36.0-rc2, only standard axioms; [independent BFS/exact-cover checker](../../problems/cup-stacking-complexity/im-results/cup_np4.py), exact blob `cc80243addf90641b6d537ae7b37f69d22b07bc4`, all 298 cases pass. The written proof supplies the game/partition and NP-completeness bridges.
