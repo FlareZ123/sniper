@@ -1,0 +1,14 @@
+$ python sims/nb_clique_tree36.py
+PASS analytic comparisons 24486 finite exceptional pairs 42 degree profiles 138 root choices 319 root leaf cases 4
+minimum strict finite slack (Fraction(17525003410418744871337, 280353499141317191618424), 15, 16, 2, (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1), 14)
+
+$ lean sims/NBCliqueTree36.lean
+'NBCliqueTree36.dual_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBCliqueTree36.hub_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBCliqueTree36.rational_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBCliqueTree36.reciprocal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBCliqueTree36.cap_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBCliqueTree36.reciprocal_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBCliqueTree36.small_q_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBCliqueTree36.small_q_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBCliqueTree36.tree_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
