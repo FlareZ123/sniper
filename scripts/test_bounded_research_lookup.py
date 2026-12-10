@@ -246,7 +246,7 @@ class TestBoundedLookup(unittest.TestCase):
             checks = "priority pending" if i % 4 == 0 else "second review pending"
             self.write(f"results/records/card-{i:04d}.md",
                        f"# Card {i}\n\n**Status:** {status}  \n"
-                       "**Dossier:** [Problem dossier](../../problems/alpha/README.md)  \n"
+                       "**Dossier:** [Alpha problem dossier](../../problems/alpha/README.md)  \n"
                        "**Result:** priority pending (not a Checks match)  \n"
                        "**Proof:** proof link  \n"
                        f"**Checks:** {checks}\n")

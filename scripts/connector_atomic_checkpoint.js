@@ -237,8 +237,9 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
         };
         function identity(text,path){
           const status=[...text.matchAll(/^\*\*Status:\*\* (Candidate|Verified)[ \t]*\r?$/gm)];
-          const dossier=[...text.matchAll(/^\*\*Dossier:\*\* \[Problem dossier\]\(\.\.\/\.\.\/(problems\/[a-z0-9][a-z0-9-]*)\/README\.md\)[ \t]*\r?$/gm)];
-          if(!text.startsWith("# ")||status.length!==1||dossier.length!==1||
+          const dossierFields=text.split("\n").filter(line=>line.startsWith("**Dossier:**"));
+          const dossier=dossierFields.map(line=>/^\*\*Dossier:\*\* \[[^\[\]\\\x00-\x20\x7f][^\[\]\\\x00-\x1f\x7f]*\]\(\.\.\/\.\.\/(problems\/[a-z0-9][a-z0-9-]*)\/README\.md\)[ \t]*\r?(?![\s\S])/.exec(line)).filter(Boolean);
+          if(!text.startsWith("# ")||status.length!==1||dossier.length!==1||dossierFields.length!==1||
              !["Result","Proof","Checks"].every(field=>[...text.matchAll(new RegExp("^\\*\\*"+field+":\\*\\* \\S[^\\r\\n]*","gm"))].length===1))
             throw Error("Malformed result record: "+path);
           return {status:status[0][1],dossier:dossier[0][1]};

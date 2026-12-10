@@ -320,11 +320,12 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   function inspectResultRecord(content) {
     const lines=content.split("\n");
     const statuses=lines.map(line=>/^\*\*Status:\*\* (Candidate|Verified)[ \t]*\r?(?![\s\S])/.exec(line)).filter(Boolean);
-    const dossiers=lines.map(line=>/^\*\*Dossier:\*\* \[Problem dossier\]\(\.\.\/\.\.\/(problems\/[a-z0-9][a-z0-9-]*)\/README\.md\)[ \t]*\r?(?![\s\S])/.exec(line)).filter(Boolean);
+    const dossierFields=lines.filter(line=>line.startsWith("**Dossier:**"));
+    const dossiers=dossierFields.map(line=>/^\*\*Dossier:\*\* \[[^\[\]\\\x00-\x20\x7f][^\[\]\\\x00-\x1f\x7f]*\]\(\.\.\/\.\.\/(problems\/[a-z0-9][a-z0-9-]*)\/README\.md\)[ \t]*\r?(?![\s\S])/.exec(line)).filter(Boolean);
     const defects=[];
     if(!content.startsWith("# "))defects.push({field:"title",expected:"Leading # title"});
     if(statuses.length!==1)defects.push({field:"Status",expected:"Exactly one Candidate or Verified status line",count:statuses.length,lines:lines.filter(s=>s.startsWith("**Status:**")).slice(0,3).map(s=>s.slice(0,120))});
-    if(dossiers.length!==1)defects.push({field:"Dossier",expected:"Exactly one [Problem dossier](../../problems/<slug>/README.md) line",count:dossiers.length});
+    if(dossiers.length!==1||dossierFields.length!==1)defects.push({field:"Dossier",expected:"Exactly one [nonempty unambiguous label](../../problems/<slug>/README.md) line",count:dossiers.length,fieldCount:dossierFields.length});
     for(const field of ["Result","Proof","Checks"]){
       const prefix="**"+field+":** ";
       const count=lines.filter(line=>line.startsWith(prefix)&&/^[^ \t\r\n\v\f]/.test(line.slice(prefix.length))).length;
@@ -633,7 +634,19 @@ async function testCheckpointPreflight(){
   beforeCard=card;
   const promotion=await checkpointPreflight(currentArgs,client);
   req(promotion.metadataChecksPassed&&promotion.resultRecords.status==="pass"&&promotion.resultRecords.records[0].parent.status==="Candidate"&&promotion.resultRecords.records[0].prepared.status==="Verified","ordinary valid status transition");
-  afterCard=afterCard.replace("problems/sample/","problems/other/");
+  beforeCard=card.replace("[Problem dossier]","[Jet graph cover chains]");
+  afterCard=card.replace("Candidate","Verified").replace("[Problem dossier]","[Problem dossier and scoped source/priority decision]");
+  const alternateLabels=await checkpointPreflight(currentArgs,client);
+  req(alternateLabels.metadataChecksPassed&&alternateLabels.resultRecords.status==="pass"&&alternateLabels.resultRecords.records[0].prepared.dossier==="problems/sample","display labels are not dossier identity");
+  for(const invalidLabel of ["[]","[ ]","[nested [x]]","[bad\\]"]){
+    afterCard=card.replace("[Problem dossier]",invalidLabel);
+    const invalid=await checkpointPreflight(currentArgs,client);
+    req(!invalid.dispatchInputs&&invalid.errors.some(e=>e.defects?.some(d=>d.field==="Dossier")),"ambiguous or empty label rejected");
+  }
+  afterCard=card+"**Dossier:** malformed duplicate\n";
+  const duplicateDossier=await checkpointPreflight(currentArgs,client);
+  req(!duplicateDossier.dispatchInputs&&duplicateDossier.errors.some(e=>e.defects?.some(d=>d.field==="Dossier"&&d.fieldCount===2)),"malformed duplicate dossier rejected");
+  afterCard=card.replace("Candidate","Verified").replace("[Problem dossier]","[alternate]").replace("problems/sample/","problems/other/");
   const changedDossier=await checkpointPreflight(currentArgs,client);
   req(!changedDossier.dispatchInputs&&changedDossier.errors.some(e=>e.kind==="result-record-dossier-changed"),"same dossier required");
   afterCard=card.replace("**Proof:** proof","**Proof:** \t");

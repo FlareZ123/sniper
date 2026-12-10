@@ -9,7 +9,7 @@ ROOT = "results/README.md"
 PREFIX = "results/records/"
 RECORD_PATH = re.compile(r"results/records/[a-z0-9][a-z0-9-]*\.md")
 STATUS = re.compile(rb"(?m)^\*\*Status:\*\* (Candidate|Verified)[ \t]*\r?$")
-DOSSIER = re.compile(rb"(?m)^\*\*Dossier:\*\* \[Problem dossier\]\(\.\./\.\./(problems/[a-z0-9][a-z0-9-]*)/README\.md\)[ \t]*\r?$")
+DOSSIER = re.compile(rb"(?m)^\*\*Dossier:\*\* \[[^\[\]\\\x00-\x20\x7f][^\[\]\\\x00-\x1f\x7f]*\]\(\.\./\.\./(problems/[a-z0-9][a-z0-9-]*)/README\.md\)[ \t]*\r?$")
 PATTERNS = (
     re.compile(rb"(?m)^(\*\*)(0|[1-9][0-9]*)( internally verified complete original-problem solutions\*\*)[ \t]*\r?$"),
     re.compile(rb"(?m)^(\| Complete candidates awaiting verification \| )(0|[1-9][0-9]*)( \|)[ \t]*\r?$"),
@@ -22,7 +22,10 @@ def record(blob, path):
     blob.decode("utf-8")
     statuses = STATUS.findall(blob)
     dossiers = DOSSIER.findall(blob)
-    if (len(statuses) != 1 or len(dossiers) != 1 or not blob.startswith(b"# ")
+    # The display label is cosmetic; the exact canonical relative path is identity.
+    dossier_fields = re.findall(rb"(?m)^\*\*Dossier:\*\*", blob)
+    if (len(statuses) != 1 or len(dossiers) != 1 or len(dossier_fields) != 1
+            or not blob.startswith(b"# ")
             or any(len(re.findall(rb"(?m)^\*\*" + field + rb":\*\* \S[^\r\n]*", blob)) != 1
                    for field in (b"Result", b"Proof", b"Checks"))):
         raise ValueError(f"Malformed result record: {path}")

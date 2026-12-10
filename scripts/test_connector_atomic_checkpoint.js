@@ -396,6 +396,16 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     await expectError(mock({modern:true}),{...input,changes:[dossier,cardChange,{...tally,content:scoreboard(2,0)}]},/matching record status/);
     await expectError(mock({modern:true}),{...input,changes:[{path:"results/complete-solutions.md",expectedBlob:null,content:"legacy"}]},/Retired or unsupported/);
     await expectError(mock({modern:true}),{...input,changes:[dossier,{...cardChange,content:card("Verified")+"**Status:** Candidate\n"},tally]},/Malformed result record/);
+    const relabelled=card("Verified").replace("[Problem dossier]","[Problem dossier and scoped source/priority decision]");
+    {
+      const m=mock({modern:true}),r=await commitResearchFiles({...input,changes:[dossier,{...cardChange,content:relabelled},tally]},m.client);
+      equal(r.status,"published","display-label-only variation preserves exact target");count++;
+    }
+    for(const bad of ["[]","[ ]","[nested [x]]","[bad\\]"]){
+      await expectError(mock({modern:true}),{...input,changes:[dossier,{...cardChange,content:card("Verified").replace("[Problem dossier]",bad)},tally]},/Malformed result record/);
+    }
+    await expectError(mock({modern:true}),{...input,changes:[dossier,{...cardChange,content:relabelled+"**Dossier:** malformed duplicate\n"},tally]},/Malformed result record/);
+    await expectError(mock({modern:true}),{...input,changes:[dossier,{...cardChange,content:relabelled.replace("problems/example/","problems/other/")},tally]},/Record cannot change dossier/);
   }
   return count;
 }

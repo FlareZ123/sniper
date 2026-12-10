@@ -76,7 +76,7 @@ For narrowly scoped, explicitly disjoint concurrent edits to the same portfolio 
 - [Results scoreboard](results/README.md) and [result records](results/records/): one short record per complete original question, with dossier, proof revision and checks. The scoreboard counts those records by status.
 - [Shared computational reproduction](sims/README.md).
 
-Follow the [result publishing rules](docs/portfolio-and-results.md#publishing-a-result). Keep the portfolio one contiguous three-column table, escape mathematical pipes, and normally keep rows at most 2 KiB. Preserve exact proof and review pins. The publishing agent updates its record and any affected scoreboard counts in the same commit; partial work stays in the dossier and portfolio.
+Follow the [result publishing rules](docs/portfolio-and-results.md#publishing-a-result). Keep the portfolio one contiguous three-column table, escape mathematical pipes, and normally keep rows at most 2 KiB. In a result record, the canonical dossier target is exact; its simple display label may vary, though `Problem dossier` is recommended. Preserve exact proof and review pins. The publishing agent updates its record and any affected scoreboard counts in the same commit; partial work stays in the dossier and portfolio.
 
 ### Connector-only capacity snapshot
 

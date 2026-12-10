@@ -27,6 +27,29 @@ class RecordPublication(unittest.TestCase):
     def test_promotion_replays_counters_over_another_candidate(self):
         self.publish("success")
 
+    def test_promotion_replays_with_changed_display_labels(self):
+        self.publish("labels")
+
+    def test_dossier_identity_is_exact_path_not_display_label(self):
+        before = card("x", "Candidate").replace("[Problem dossier]", "[Jet graph cover chains]")
+        after = card("x", "Verified").replace("[Problem dossier]", "[Problem dossier and scoped source/priority decision]")
+        self.assertEqual(result_records.transition(before.encode(), after.encode(), "results/records/x.md"),
+                         ("problems/x", 1, -1))
+        unicode_label = before.replace("Jet graph cover chains", "Galetto–Helmick–Walsh")
+        self.assertEqual(result_records.record(unicode_label.replace("\n", "\r\n").encode(), "record"),
+                         ("problems/x", "Candidate"))
+        for bad in ("[]", "[ ]", "[nested [x]]", "[bad\\]", "[x\tbad]"):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "Malformed result record"):
+                result_records.record(card("x", "Candidate").replace("[Problem dossier]", bad).encode(), "record")
+        for bad in (before + "**Dossier:** malformed duplicate\n",
+                    before + "**Dossier:** [second](../../problems/x/README.md)\n",
+                    before.replace("../../problems/x/", "https://example.com/problems/x/"),
+                    before.replace("../../problems/x/", "../../problems/x/../x/")):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "Malformed result record"):
+                result_records.record(bad.encode(), "record")
+        with self.assertRaisesRegex(ValueError, "Record cannot change dossier"):
+            result_records.transition(before.encode(), after.replace("problems/x/", "problems/y/").encode(), "record")
+
     def test_rejects_mismatched_counters(self):
         self.publish("counts")
 
@@ -60,13 +83,18 @@ class RecordPublication(unittest.TestCase):
             lease = {"run_id": "result-test", "claimed_at": dt.datetime.now(dt.timezone.utc).isoformat()}
             put("agents/agent8/.lease.json", json.dumps(lease))
             put("results/README.md", scoreboard(0, 1))
-            put("results/records/x.md", card("x", "Candidate"))
+            initial = card("x", "Candidate")
+            promoted = card("x", "Verified")
+            if scenario == "labels":
+                initial = initial.replace("[Problem dossier]", "[Jet graph cover chains]")
+                promoted = promoted.replace("[Problem dossier]", "[Problem dossier and scoped source/priority decision]")
+            put("results/records/x.md", initial)
             put("problems/x/README.md", "# x\n")
             commit("base")
             git(author, "push", "origin", "main")
             git(author, "switch", "-c", "prepared")
             put("problems/x/review.md", "review accepted\n")
-            put("results/records/x.md", card("x", "Verified"))
+            put("results/records/x.md", promoted)
             put("results/README.md", scoreboard(7 if scenario == "counts" else 1, 0))
             if scenario == "legacy":
                 put("results/complete-solutions.md", "Old layout must stay retired.\n")
@@ -90,12 +118,12 @@ class RecordPublication(unittest.TestCase):
             run = subprocess.run(["python3", publisher.SELF[0]], cwd=runner, env=env,
                                  capture_output=True, text=True)
             head = git(remote, "rev-parse", "main")
-            if scenario == "success":
+            if scenario in ("success", "labels"):
                 self.assertEqual(run.returncode, 0, run.stderr)
                 self.assertIn("PUBLISHED", run.stdout)
                 self.assertEqual(git(remote, "show", "main^"), git(remote, "show", concurrent))
                 self.assertEqual(git(remote, "show", "main:results/README.md"), scoreboard(1, 1).strip())
-                self.assertEqual(git(remote, "show", "main:results/records/x.md"), card("x", "Verified").strip())
+                self.assertEqual(git(remote, "show", "main:results/records/x.md"), promoted.strip())
                 self.assertEqual(git(remote, "show", "main:results/records/y.md"), card("y", "Candidate").strip())
             else:
                 self.assertNotEqual(run.returncode, 0)
