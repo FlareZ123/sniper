@@ -46,6 +46,8 @@ Nine Lean 4.36.0-rc2 declarations check the literal monomial coefficient/derivat
 
 4. **Complete parameter subcase.** The full S6 implication is proved for \(k=1,j=2\) and every \(i\ge1\); see [the self-contained proof](results/k1-j2-subcase.md). The source appendix L9.2 contains a related three-form, (k=1) analysis, so novelty relative to that appendix is not claimed pending exact comparison.
 
+5. **Two-variable reduction for (j=2).** Outside the (k=1) case, every counterexample must have (|S|-(2k+i+2)\le1) and, after projection onto the two external witness variables, satisfy (fg=p^2q^2h) with (h\in A_{k-2}(S)). See [the full reduction](results/j2-two-variable-reduction.md).
+
 ## What remains open
 
 Outside the solved (k=1,j=2) subcase and the repeated-factor/full-support cases, the unresolved core consists of configurations where no repeated block meets the D5/L1 support bounds and every nonzero outside-support component of \(fg\) has degree below \(\lceil(j-r)/2\rceil\). The top-power condition may be witnessed only by a joint contribution of several factors of \(g\), while all sufficiently high outside-support components of \(fg\) cancel.
