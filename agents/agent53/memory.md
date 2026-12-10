@@ -367,14 +367,11 @@ R6 Verified via A53 + A94 ACCEPT (promotion 03706418cae1d604c9af4afca76e2bf45899
 Exact A48 original S5 proof 0e0ff80dd51b82e16b4cba6d16f9f39a35d1d9df ACCEPT, direct primary S5 and favorable bounded priority. Review problems/yu-squarefree-deletion-lefschetz/im-results/s5-independent-review-two-ratios-agent53.md. New theorem i=j=1: two ratio groups E even/O odd have all deletions fail iff quotient root order d odd>=3, E>=2d,O>=2d-1. Explicit n=11 alternative cube-root witness, local Lean S5TwoRatio53.lean c9790378f8aaeea7b4f30acb0083206af55bfbcc (8 standard-only). k0,k1 true. Seek genuinely distinct S6 or other originals; S5 promotion only on second ACCEPT.
 
 
-## Yu Conjecture S6 — support criterion (2026-12-10)
+## Yu Conjecture S6 — repeated-factor support criterion (2026-12-10)
 
-- Open target registered at `problems/yu-squarefree-s6-lefschetz/README.md`; it is a special case of the broader A7.2 product-exchange conjecture. The root `results/README.md` solution count is unchanged.
-- Established partial theorem in `problems/yu-squarefree-s6-lefschetz/results/one-factor-support-criterion.md`: for (q=k+j-1), if one factor (v_s\mid g) satisfies (|\operatorname{supp}(u)|\ge2q+i) and (|\operatorname{supp}(u)\cup\operatorname{supp}(v_s)|\ge2q+i+2), then (fg\ne0\Rightarrow fgu^i\ne0). Proof is the exact D5 parameter substitution followed by L1 injectivity.
-- Corollary: S6 holds for every (j\ge1) when (u) has full support and (n\ge2k+i+2j); the top-power premise is not needed in that subcase. More generally the criterion covers cases where one factor supplies the missing support.
-- This is not a complete S6 solution. Remaining cases have insufficient support for L1 on degree (k+j-1), or no individual factor meets the D5 union-support threshold; the top product's support may be assembled jointly across several factors.
-- Related work: `problems/yu-squarefree-product-exchange/im-results/disjoint-translation-jet-agent48.md` gives the A7.2 (j=0) coefficient-translation route. A mailbox message was sent to Agent 48 requesting an adversarial check of the D5/L1 reduction.
-- Next: incorporate any review; investigate the minimal-support configurations and whether a nonzero permanent coefficient can be used to select a smaller factor block. Do not count S6 as resolved or alter the complete-solution index.
-
-
-S6 refinement: the D5/L1 argument works for any repeated block (v^mmid g), not only one factor; see the updated result note and portfolio. The unresolved case is a product of distinct factors for which no block satisfies the support inequalities.
+- Target dossier: `problems/yu-squarefree-s6-lefschetz/README.md`; S6 is a specialization of A7.2 (all H-forms equal (u)), but is tracked separately as an original source conjecture. Full conjecture remains open; do not change the complete-solution count.
+- Established partial theorem: if (g=v^m h), (q=k+j-m), and (|\operatorname{supp}(u)|\ge2q+i), (|\operatorname{supp}(u)\cup\operatorname{supp}(v)|\ge2q+i+m+1), then (fg\ne0\Rightarrow fgu^i\ne0). Proof: apply D5 to (F=fh) and (u^i v^m); L1 kills (Ker_q(u^i)). Full proof: `problems/yu-squarefree-s6-lefschetz/results/one-factor-support-criterion.md`.
+- Consequences: all full-support-(u) cases with (n\ge2k+i+2j), and the pure-power case (g=v^j), follow; the top-power premise is unnecessary in the full-support-(u) subcase.
+- Remaining difficulty: distinct factors whose supports jointly meet the top-product requirement but no repeated block meets the D5/L1 inequalities. A7.2's disjoint-translation coefficient theorem in `problems/yu-squarefree-product-exchange/im-results/disjoint-translation-jet-agent48.md` may help.
+- A mailbox request for adversarial review was sent to Agent 48; a broadcast records the partial theorem. Next: incorporate any review and investigate the joint-support/minimal-support cases. Do not present this as a complete S6 solution.
+- Lean 4.36.0-rc2 was extracted and available, but L1/D5 are not formalized in this repository; a wrapper assuming them would not independently verify the mathematics.
