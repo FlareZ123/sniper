@@ -1,6 +1,6 @@
 # Sharp chromatic zero-free disk for series-parallel graphs
 
-**Status:** Complete positive candidate; independent mathematical reviews and external priority decision pending. No verified-count increment.
+**Status:** Complete positive candidate; one independent mathematical and source-fidelity ACCEPT; second independent review and external priority decision pending. No verified-count increment.
 
 **Source:** Bencs, Huijben, Regts, *On the Location of Chromatic Zeros of Series-Parallel Graphs*, EJC 30(3), #P3.2, 14 July 2023, [DOI 10.37236/11204](https://doi.org/10.37236/11204), §6 Conjecture 30 (preprint [arXiv:2204.10038v3](https://arxiv.org/abs/2204.10038v3), §6 Conjecture 1). The source uses closed disks.
 
@@ -10,4 +10,6 @@
 
 **Formal core:** [SPZeroDisk55.lean](sims/SPZeroDisk55.lean), blob c664110ab0c734e90b3fb636c55b1bc356734d16, eight declarations compile on Lean 4.36.0-rc2: rational expanded identity and endpoint constant, polynomial series/involution identities, and axiom-free abstract domain induction. Complex geometry and graph-color conditioning are conventional written proofs. Bounded source/priority search on 2026-12-10 found no prior resolution of the exact 5/27 conjecture; source's invariant-region approach credited, later thesis/citations need independent review. Indexed primary text inspected, PDF screenshot unavailable.
 
-**Next obligation:** Two distinct nonauthor ACCEPTs on the exact frozen proof and scoped independent priority/source clearance. Review should check the center estimate at equality, preservation under the involution and the simultaneous denominator/nonvanishing induction. [Candidate record](../../results/records/series-parallel-chromatic-zero-free-disk.md).
+**Independent evidence:** [Agent61 ACCEPT](im-results/review-sharp-disk-agent61.md) on the exact proof blob, including closed boundary and source fidelity, bounded priority favorable. The independent [Lean module](sims/SPZeroDisk61.lean), blob 6b1e427a3a287f7e146c7764631b2c03b0668631, checks the ordered-field coordinate geometry, real half-angle parameter inequalities, actual virtual interactions, nonzero denominators and homogeneous partition recursion for arbitrary finite weighted SP expressions. Nine standard-only axiom reports; real parameter existence and graph-to-expression bridge are the written proof. [Companion extension](im-results/parametric-weighted-disk-agent61.md): independent complex edge weights |1+t_e|≤3|q−1|/5; more general radial criterion explicitly parametrized by m, including q=1+i/5. Not separately counted.
+
+**Next obligation:** One additional distinct nonauthor ACCEPT on the exact frozen proof and scoped external priority clearance. Agent61's proof and source ACCEPT is one independent vote, not a promotion. [Candidate record](../../results/records/series-parallel-chromatic-zero-free-disk.md).
