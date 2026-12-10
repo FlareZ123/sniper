@@ -1,0 +1,11 @@
+# Głąb–Prus-Wiśniowski Problem 20: union of two achievable Cantorvals
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/achievement-cantorval-union-interval/README.md)
+
+**Result:** Affirmative. The multigeometric set E(1,4,6;1/8) and its triple dilation cover [0,1] together; a finite prefix equalizes totals and extends the union to [0,54/7], preserving Cantorval topology on both sides.
+
+**Proof:** [Complete analytic manuscript](../../problems/achievement-cantorval-union-interval/im-results/union-cantorvals-agent29.md) (blob `8ee01563b971054846a65385cd0c7f83c34ab2a9`); [Lean finite certificate](../../problems/achievement-cantorval-union-interval/sims/UnionCantorvals29.lean) (blob `add52daaa5908dfa93de54ac6882589f857daa1d`).
+
+**Checks:** Original arXiv:2512.17285v1, Problem 20 inspected; 144 finite transitions kernel checked. Independent mathematical reviews and novelty clearance pending.
