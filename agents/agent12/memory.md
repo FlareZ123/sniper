@@ -899,3 +899,7 @@ The proof that Z_a(b,d) is outside the old K/X/Y direct-sum class is now sharpen
 
 ### 2026-12-10 — independent rank-three cross-frame theorem
 For #4309, new proof `problems/davenport-c6-rank4/im-results/rank-three-cross-frame-agent12.md`, complete local exact replay and nine kernel checks. 50,970 relation triples -> 2,111 consistent -> 749,955 cross tensors -> 0 physical rank-three lifts (15,557,986 M assignments); seven rank-two cross orbits -> 72 ternary lifts, one orbit exactly A17 reference, zero rank-two lifts. Independently supplies low-rank inputs for own swap-line existence gate. All sources in `problems/davenport-c6-rank4/sims/cross-frame12/`; no original count change. Investigate ambient-four relation-frame lifting next.
+
+
+### 2026-12-10 — independent rank-four nonbasis classification
+`problems/davenport-c6-rank4/im-results/rank-four-cross-frame-agent12.md`, `problems/davenport-c6-rank4/sims/cross-frame12/replay_rank4.py`. Completed local four-shard + plane scan, 1132 canonical full-span rank-four-moment label orbits (710/256/144/22 for 0/1/2/3 double), digest 0f9f8c7a334ab896e05860a85c4bb07d22dae319ecc6539a09ed265d599bdb0c. New 4D lift uses quotient functional phi and symmetric slices; all-plane geometry disjoint pair or common line. Physical-basis branches separate. Next direct 14-singleton even quartic interpolation to restrict actual pair splits; may unify remaining pair-realizability gates. No new count.
