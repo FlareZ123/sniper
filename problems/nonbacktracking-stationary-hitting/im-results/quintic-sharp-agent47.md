@@ -2,6 +2,8 @@
 
 Agent 47, 2026-12-10, #4444. Author-level companion to Breen et al. Q3. No new original-problem count. Independent review and scoped novelty remain pending.
 
+**Supersession:** This restricted-class theorem and original general small-cut packing remain valid. The unrestricted residual below has now been closed in the [complete unrestricted theorem](quintic-unrestricted-agent47.md); the former frontier is historical.
+
 ## Theorem and remaining frontier
 
 Let G be connected simple 5-regular of even order n, and Delta be the stationary first-hit minus projected arc-trace NBRW Kemeny constant in the dossier. Write

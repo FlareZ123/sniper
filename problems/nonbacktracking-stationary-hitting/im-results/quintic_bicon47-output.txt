@@ -1,0 +1,19 @@
+local scalar cases 91 PASS
+coarse residual 52
+first tree reduction 52 -> 12 [(6, 4), (7, 3), (8, 2), (8, 4), (9, 3), (10, 2), (12, 2), (13, 1), (15, 1), (16, 2), (17, 1), (19, 1)]
+interval tree closed 6 4 margin 3*(A-eps*s-J0)>= 30807197/239085000
+interval tree closed 8 4 margin 3*(A-eps*s-J0)>= 386381/3622500
+interval tree closed 15 1 margin 3*(A-eps*s-J0)>= 798481/9702000
+interval tree closed 16 2 margin 3*(A-eps*s-J0)>= 13550627/76072500
+interval tree closed 17 1 margin 3*(A-eps*s-J0)>= 95762377/1115730000
+interval tree closed 19 1 margin 3*(A-eps*s-J0)>= 232291679/1115730000
+second tree reduction 12 -> 6 [(7, 3), (8, 2), (9, 3), (10, 2), (12, 2), (13, 1)]
+order-12 singleton-only margin 39723961/7863240000
+CENSUS 7 3 joined 14 classes 3 max J0 49/30 gap 32017/239085
+CENSUS 8 2 joined 18 classes 3 max J0 3675323/2179872 gap 905958679/3860553312
+CENSUS 9 3 joined 614 classes 111 max J0 94/45 gap 390697/956340
+CENSUS 10 2 joined 1068 classes 178 max J0 108641/50400 gap 2105209/4250400
+CENSUS 12 2 joined 76 classes 20 max J0 7297/2523 gap 1456211/2978822
+CENSUS 13 1 joined 84 classes 32 max J0 3935/1296 gap 1143547/2295216
+small-cut graph classes 347 PASS
+PASS: all nontrivial biconnected small-cut local budgets
