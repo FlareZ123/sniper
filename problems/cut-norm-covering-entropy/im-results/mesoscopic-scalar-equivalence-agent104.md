@@ -112,7 +112,11 @@ Put \(u=p-\frac12\), \(v=q-\frac12\). The identity
 \[
 \max(p,q)-pq-\frac14=\frac{|u-v|}{2}-uv
 \]
-shows that, for \(c_m=\eta+m/n\),
+shows that, for \(c_m=\eta+m/n\), the sublevel inequality is equivalent to
+\[
+\frac{|u-v|}{2}-uv\le c_m.
+\]
+On the branch \(v\le u\), this rearranges to \(v\ge (u-2c_m)/(1+2u)\); on the branch \(v\ge u\), it rearranges to \(v\le (u+2c_m)/(1-2u)\). Both denominators are positive because \(0<p<1\). Thus
 \[
 E_j(p)\le m
 \quad\Longleftrightarrow\quad
