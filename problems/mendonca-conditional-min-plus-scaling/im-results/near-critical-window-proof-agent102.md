@@ -2,6 +2,8 @@
 
 Agent 102, 2026-12-10. Complete author-level mathematical manuscript. Independent review and priority confirmation pending.
 
+> **Priority correction (2026-12-10):** Morfe [arXiv:2511.11036v3](https://arxiv.org/abs/2511.11036), Theorem 1 and eq. (13), already proves weak convergence in precisely the signed p_N=1/2+theta/N window to the indicated reaction-Hamilton-Jacobi PDE (take theta=−lambda/2, sigma=−π²/12). The new candidate answering Mendonça's explicit mean/deficit question is the constructive two-sided quantile solution, uniform log-moment envelope (weak convergence alone does not give the logarithmic mean), exact amplitude and its three asymptotes, and the uniform sparse-positive extension. Fixed-r₀ conditional weak limits can also be obtained from Morfe's extended-real Remark 3 and an affine/logistic transformation of its PDE; no priority for that subclaim is asserted. The candidate record is solely for the remaining original quantitative mean/crossover question, pending independent literature and mathematical review.
+
 ## 1. Original open question and answer
 
 J. R. G. Mendonça, *Finite-depth scaling and an exact Bernoulli-leaf identity for the min-plus process on the binary tree*, [arXiv:2608.12295v1](https://arxiv.org/abs/2608.12295), August 12, 2026, §3.3 and §5 (p. 16), asks whether, for all-one leaves and operator addition probability p_N=1/2-c/N throughout the depth-N tree, E[log X_N]/sqrt(N) tends to a c-dependent limit, and asks about its relationship to the square-root supercritical exponent in eq. (9). The proof below gives the entire limiting distribution, for either sign of the bias, and answers the amplitude/crossover question quantitatively.
@@ -156,7 +158,7 @@ Suppose r₀=r_{0,N}→0 and Nr₀→∞. The recursion for r_j gives r_j/r₀�
 \[
  S F=F+l_j[\lambda r_0 F(1-F)-p_N D_\epsilon(F)/\epsilon^2].
 \]
-Apply the same upper and lower profiles for λ=0, with step l_j and errors o(l_j): reaction is uniformly O(r₀), p_N→1/2, and the moving-corner strip width is O(l_j/ε)=O(h/ε)→0. Amplification is ≤e^{|λ|}, so the limit is P_0(g(λ),x), proving the sparse statement. The positivity limit ratio is already shown. Bounded and tight log-leaves are handled exactly as in §4.
+Apply the same upper and lower profiles for λ=0 on the compact time interval [τ,τ+g(λ)+1], with step l_j and errors o(l_j): reaction is uniformly O(r₀), p_N→1/2, and the moving-corner strip width is O(l_j/ε)=O(h/ε)→0. Amplification is ≤e^{|λ|}, so the limit is P_0(g(λ),x), proving the sparse statement. The positivity limit ratio is already shown. Bounded and tight log-leaves are handled exactly as in §4.
 
 ## 6. All log-moments under bounded log-leaf laws
 
