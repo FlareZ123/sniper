@@ -36,3 +36,19 @@ def selftest():
                 x,y=V[i],V[j];typ=lambda w:(w.count('a'),w.count('b'));b=(typ(x)==typ(y) and typ(x)[0]<=3) or not row_functional(F+[x,y]);assert b==bool(A[i]>>j&1);k+=1
     print('PASS 6000 graph checks and',k,'pair comparisons')
 if __name__=='__main__':selftest()
+
+L.phase_state_count.argtypes=[C.c_int];L.phase_state_count.restype=C.c_int
+L.phase_states.argtypes=[C.c_int,C.c_int,P];L.phase_states.restype=C.c_int
+L.phase_guarded.argtypes=[C.c_int,C.c_int,P,C.c_int,P,C.c_int,P,C.c_int,P,P,Q,Q,Q];L.phase_guarded.restype=C.c_int
+
+def states(S):
+    n=L.phase_state_count(S);assert n>0;a=np.zeros((n,7),dtype=np.int32);m=L.phase_states(S,n,a.ctypes.data_as(P));assert m==n
+    return [()]+[(int(d),tuple(map(int,g[:k])),int(r)) for d,r,k,*g in a[1:]]
+
+def guarded(F,V,S,Y=(),Z=(0,)):
+    A=np.array(list(map(enc,F)),dtype=np.int32);B=np.array(list(map(enc,V)),dtype=np.int32);Y=np.array(Y,dtype=np.int32);Z=np.array(Z,dtype=np.int32)
+    cap=len(V);m=L.phase_state_count(S);ids=np.empty(cap,dtype=np.int32);bad=np.empty(cap*cap,dtype=np.uint8);reach=np.empty((cap,m),dtype=np.uint8);kill=np.empty((cap,m),dtype=np.uint8)
+    n=L.phase_guarded(S,len(A),A.ctypes.data_as(P),len(B),B.ctypes.data_as(P),len(Y),Y.ctypes.data_as(P),len(Z),Z.ctypes.data_as(P),ids.ctypes.data_as(P),bad.ctypes.data_as(Q),reach.ctypes.data_as(Q),kill.ctypes.data_as(Q))
+    if n==-1:return None
+    assert n>=0,n
+    V=[dec(int(i)) for i in ids[:n]];A=bad[:n*n].reshape((n,n));return V,[int.from_bytes(np.packbits(a,bitorder='little').tobytes(),'little') for a in A],reach[:n],kill[:n]
