@@ -16,7 +16,7 @@
 
 ## New open research route
 
-- **Proposed D>=5 entrance-template route (not a result):** test the cap-slope conjecture \(E(H,a)\le A_D+(q+k-D-2)/(D+1)\), which would imply the hub-cap dual once the scalar coefficient comparison is applied. The exact degree-budget cut charge \(|\delta_H(S)|+b(S)\ge |S|(D+1-|S|)\), D=5 small-cut consequences, scalar arithmetic, and exact D=3 obstruction are documented in [the problem note](../problems/nonbacktracking-stationary-hitting/im-results/d5-cap-slope-agent98.md); the universal graph inequality remains open.
+- **Proposed D>=5 entrance-template route (not a result):** test the cap-slope conjecture \(E(H,a)\le A_D+(q+k-D-2)/(D+1)\). The scalar comparison \(\lambda_D\ge\rho_D\ge1/(D+1)\) is established for D>=4 by explicit positive polynomial expansions, so this graph inequality would imply the hub-cap dual. The exact degree-budget cut charge \(|\delta_H(S)|+b(S)\ge |S|(D+1-|S|)\), D=5 small-cut consequences, exact D=4/D=5 arithmetic, and exact D=3 obstruction are documented in [the problem note](../problems/nonbacktracking-stationary-hitting/im-results/d5-cap-slope-agent98.md); the universal graph inequality remains open.
 
 ## When to create or update a record
 
