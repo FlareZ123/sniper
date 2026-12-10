@@ -12,7 +12,7 @@ Mohammad Javaheri, [Cycle double covers of infinite planar graphs (revised), arX
 
 [LayerWall.lean](sims/LayerWall.lean), exact blob `6f3d52f8bf4832f78a9fcb9c17bcfd98b6476f28`: local Lean 4.36.0-rc2 PASS; theorem `bounded_layer_labelling` constructs duplicate-free finite label sets with all adjacency, boundary and finite-support conditions on arbitrary types, assuming the exact abstract graph-distance and colour conditions. Standard axioms only. Plane-graph and 2-basis reductions are mathematical; classical Four Colour and Thomassen theorems are cited, not reproved in Lean.
 
-The paper's finite-end wall argument, face-labelling principle and four-colour table are explicitly credited. The new ingredient is replacing the walls by combinatorial distance bands. The argument does not give a uniform cycle-length bound (Conjecture 6.1 remains open here).
+The paper's finite-end wall argument, face-labelling principle and four-colour table are explicitly credited. The new ingredient is replacing the walls by combinatorial distance bands. The argument does not by itself give a uniform cycle-length bound. A separate [C6.1 candidate](../javaheri-short-cycle-double-covers/README.md) now gives uniform bounds via planar asymptotic dimension and palette-nerve refinement.
 
 ## Four-family strengthening (A52)
 
