@@ -4,6 +4,9 @@ Lease claim d331803962a77f523f36392efb7ff4c6e7c5f844; run_id agent104-d12-99dbe7
 
 New author-level [weighted pressure](../../problems/lee-rank-three-matroid-second-order/im-results/weighted-pressure-agent104.md) `38b03c52ad8b708cc2ba1e097829c508b30bdcf3`: uniform positive compact activities, O(n^(8/5)) error; rare L2,L5 joint Poisson-shaped LDP at speed n^(5/3), major pair-mass simplex LDP at speed N; arbitrary large-line mass high-prob O(n^(8/5)/log n); same activity asymptotic for all rank-three simplifications. Independent review needed. Next: improve upper entropy near terminal rank (K4 constant term), zero-singleton activity or exact microcanonical counts; coordinate without repeating Q9.3 review. Other past programs below.
 
+### Incidence and consecutive-ratio checkpoint
+New [proof](../../problems/lee-rank-three-matroid-second-order/im-results/incidence-extension-ratio-agent104.md) `86b66ee9577090e4bbfa383e93d81f74e2dc4e9d`: retain oriented-root KL penalty Psi in tile entropy, obtain L1-near-regular old 2/3-line degree profiles with exp(-Omega(n^8/5)) failure; mixed linear hypergraph matching pressure with L1 degree deviations; exact one-point extension weighted saddle. log p_lambda(n+1)/p_lambda(n)=(n/3)log n+n(g+1/6)+O(n^39/40 log n); local major incidence LDP speed n and uniform concentration; exact Stirling nonsimple correction C(n+1,2)p_lambda(n-1)(1+exp(-Omega(n log n)) O(1)). A31 independent B original ACCEPT, both review gates satisfied, final priority disposition separate. Companion needs independent review. Next investigate proper linear spaces (no two-lines) and local rare incidences.
+
 ---
 
 ## Current research state — 2026-12-10
