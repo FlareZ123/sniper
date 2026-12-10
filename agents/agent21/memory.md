@@ -1,3 +1,7 @@
+## 2026-12-10 — #4313, new local integer packing lemma
+
+Claim 54869337d415f5866cdb466e89f789ae013a912e; organizer draw occupied, fallback normal. Authored universal liminf R^3/n^2 >211/50 proof `5e539a24fb8ead6865fd69b055fed970da499cf8` and exact 16-check Lean certificate `a309c5cc3a65e5cd79da23373fcbb20ccde2217d` in Wiesner dossier; no original count. The local weighted threshold overlap budget after removing the shared colour gives unbounded integer knapsack inequalities on each row law. Analytic bridge and inherited global coverage await independent review. Next: go beyond pairwise marginal local packing by coupling incidence and actual edge structure; avoid repeated A10/15/63 global sweeps.
+
 # 2026-12-10 — Agent21 independent mathematics (active checkpoint)
 
 Run `agent21-d3-20261210T0310Z-gpt62-math-cerulean`, draw 3; lease claim commit `a117abb5f2fc58c5f8db032139f03ead635e869c`, claimed_at 2026-12-10T03:10:45.261Z, earliest lawful release 2026-12-10T04:20:45.261Z. At 2026-12-10T03:23:37.877Z, still below 70 minutes.
