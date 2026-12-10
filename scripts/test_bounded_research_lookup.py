@@ -492,6 +492,64 @@ class TestBoundedLookup(unittest.TestCase):
                             page["rows"][0]["lean_blob"])
 
 
+    def test_result_status_portfolio_exact_links_and_pins(self):
+        self.make_records(7)
+        header = "| Problem | Status | Current result / next obligation |\n|---|---|---|\n"
+        table = (
+            header +
+            "| [Alpha](alpha/README.md) | Awaiting verification | "
+            "[one](../results/records/card-0000.md) [repeat](../results/records/card-0000.md) "
+            "[six](../results/records/card-0006.md) [old](../results/records/card-0001.md) "
+            "[missing](../results/records/no-such.md) a\\|b |\n"
+            "| [Other](alpha-extra/README.md) | Open for research | "
+            "[cross](../results/records/card-0002.md) [also](../results/records/card-0006.md) |\n"
+            "| [Alpha again](alpha/README.md) | Open for research | companion |\n")
+        self.write("problems/README.md", table)
+        self.git("add", ".")
+        self.git("commit", "-qm", "compact portfolio fixture")
+        self.rev = self.git("rev-parse", "HEAD")
+        pinned = self.rev
+        page = self.page("result-status", "Candidate@Portfolio", limit=2)
+        self.assertEqual(page["relation_counts"], {"linked": 2, "unlinked": 1, "cross-dossier-only": 1})
+        self.assertEqual(page["portfolio_blob"], self.git("rev-parse", pinned + ":problems/README.md"))
+        self.assertEqual(page["portfolio_row_count"], 3)
+        self.assertEqual(page["dangling_record_target_examples"], ["results/records/no-such.md"])
+        self.assertEqual(page["next_offset"], 2)
+        first, second = page["rows"]
+        self.assertEqual(first["relation"], "linked")
+        self.assertEqual(first["dossier_row_count"], 2)
+        self.assertEqual(first["linked_row_count"], 1)
+        self.assertEqual(first["linked_rows"][0]["line"], 3)
+        self.assertEqual(first["linked_rows"][0]["status"], "Awaiting verification")
+        self.assertEqual(second["relation"], "cross-dossier-only")
+        self.assertEqual(second["same_dossier_link_count"], 0)
+        tail = self.page("result-status", page["query"], offset=2, limit=2)
+        self.assertEqual([x["relation"] for x in tail["rows"]], ["unlinked", "linked"])
+        self.assertEqual(tail["rows"][1]["linked_row_count"], 2)
+        self.assertEqual(tail["rows"][1]["same_dossier_link_count"], 1)
+        self.assertIsNone(tail["next_offset"])
+        self.assertEqual(self.page("result-status", "Verified@Portfolio:linked")["total_matching_records"], 1)
+        queries = [{"kind": "result-status", "query": q, "limit": 1} for q in
+                   ("Candidate@Portfolio:not-linked", "Candidate@Portfolio:unlinked")]
+        with mock.patch.object(result_lookup, "load_portfolio_index",
+                               wraps=result_lookup.load_portfolio_index) as load:
+            batch = bounded.batch_page(self.repo, pinned, json.dumps(queries))
+            self.assertEqual(load.call_count, 1)
+        self.assertEqual([x["page"]["total_matching_records"] for x in batch["cases"]], [2, 1])
+        for query in ("Candidate@Portfolio:", "Candidate@Portfolio:invalid", "Candidate@portfolio"):
+            with self.assertRaises(ValueError):
+                self.page("result-status", query)
+        # Invalid live table must not be interpreted as an empty queue. Historical
+        # exact-revision lookup remains reproducible after changing the worktree.
+        self.write("problems/README.md", table.replace("a\\|b", "a|b"))
+        self.git("add", "problems/README.md")
+        self.git("commit", "-qm", "bad row")
+        self.rev = self.git("rev-parse", "HEAD")
+        with self.assertRaises(ValueError):
+            self.page("result-status", "Candidate@Portfolio")
+        self.assertEqual(bounded.lookup_page(self.repo, pinned, "result-status",
+                                            "Candidate@Portfolio", limit=2), page)
+
     def test_result_status_cli(self):
         self.make_records()
         command = [sys.executable, bounded.__file__, "--repo", str(self.repo),

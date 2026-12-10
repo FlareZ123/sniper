@@ -12,13 +12,16 @@ from pathlib import Path
 from urllib.parse import quote
 
 from result_records import RECORD_PATH, record
-from research_lookup import local_targets, unfenced_lines
+from research_lookup import local_targets, unfenced_lines, read_pinned_blobs
 
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 MAX_RECORD_BYTES = 64 * 1024
 MAX_TOTAL_BYTES = 64 * 1024 * 1024
 TITLE_CHARS = 120
 CHECKS_CHARS = 240
+PORTFOLIO_PATH = "problems/README.md"
+MAX_PORTFOLIO_BYTES = 16 * 1024 * 1024
+PORTFOLIO_RELATIONS = {"all", "linked", "unlinked", "cross-dossier-only", "not-linked"}
 
 
 def parse_query(query: str) -> tuple[str, str, str]:
@@ -27,13 +30,15 @@ def parse_query(query: str) -> tuple[str, str, str]:
     The legacy Status[:literal] syntax searches Checks only. Evidence
     searches Proof and Checks independently, never across their boundary.
     Status@Lean[:literal] searches tracked Lean paths in those dossiers.
+    Status@Portfolio[:relation] joins records to exact current portfolio rows.
     """
     head, sep, term = query.partition(":")
     status, at, field = head.partition("@")
     if (status not in ("Candidate", "Verified") or (sep and not term.strip())
-            or (at and (field not in ("Proof", "Checks", "Evidence", "Lean")
-                        or (field != "Lean" and not sep)))):
-        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal]")
+            or (at and (field not in ("Proof", "Checks", "Evidence", "Lean", "Portfolio")
+                        or (field not in ("Lean", "Portfolio") and not sep)
+                        or (field == "Portfolio" and sep and term not in PORTFOLIO_RELATIONS)))):
+        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal] or @Portfolio[:relation]")
     if len(query) > 200 or any(ord(c) < 32 or ord(c) == 127 for c in query):
         raise ValueError("result-status query must be single-line text of at most 200 characters")
     return status, field if at else "Checks", term
@@ -228,6 +233,123 @@ def lean_status_page(repo: Path, corpus: dict, query: str, status: str, term: st
     }
 
 
+
+def load_portfolio_index(repo: Path, revision: str) -> dict:
+    """Read and validate the one compact portfolio table at the record revision."""
+    if not SHA.fullmatch(revision):
+        raise ValueError("portfolio lookup requires a full lowercase commit SHA")
+    meta = subprocess.check_output(
+        ["git", "ls-tree", "-l", "-z", "--full-tree", revision, "--", PORTFOLIO_PATH],
+        cwd=repo)
+    match = re.fullmatch(rb"(100644|100755) blob ([0-9a-f]{40}) +([0-9]+)\tproblems/README\.md\0", meta)
+    if not match or int(match[3]) > MAX_PORTFOLIO_BYTES:
+        raise ValueError("portfolio is not an ordinary tracked file within the 16 MiB bound")
+    oid = match[2].decode("ascii")
+    blob = read_pinned_blobs(revision, [PORTFOLIO_PATH], repo=repo)[PORTFOLIO_PATH]
+    if (len(blob) != int(match[3])
+            or hashlib.sha1(f"blob {len(blob)}\0".encode("ascii") + blob).hexdigest() != oid):
+        raise ValueError("portfolio blob identity mismatch")
+    markdown = blob.decode("utf-8")
+    if "\0" in markdown:
+        raise ValueError("portfolio is not ordinary text")
+    lines = markdown.splitlines()
+    header = "| Problem | Status | Current result / next obligation |"
+    headers = [n for n, line in unfenced_lines(markdown) if line == header]
+    if len(headers) != 1:
+        raise ValueError("expected one visible compact portfolio table")
+    start = headers[0]  # 1-based header line, 0-based separator index
+    if start >= len(lines) or not re.fullmatch(r"\|(?:\s*:?-{3,}:?\s*\|){3}\s*", lines[start]):
+        raise ValueError("missing compact portfolio table separator")
+    by_dossier, by_record = {}, {}
+    row_count = 0
+    i = start + 1
+    while i < len(lines) and lines[i].startswith("|"):
+        line = lines[i]
+        pipes = [m.end() - 1 for m in re.finditer(r"(\\*)\|", line)
+                 if len(m[1]) % 2 == 0]
+        first = re.match(r"^\|\s*\[[^\]]+\]\(([a-z0-9][a-z0-9-]*)/README\.md\)", line)
+        if (len(pipes) != 4 or pipes[-1] != len(line) - 1 or first is None
+                or first.end() > pipes[1]):
+            raise ValueError(f"malformed or noncanonical compact portfolio row at line {i+1}")
+        status = line[pipes[1] + 1:pipes[2]].strip()
+        if not status:
+            raise ValueError(f"empty compact portfolio status at line {i+1}")
+        dossier = "problems/" + first[1] + "/README.md"
+        row = {"line": i + 1, "dossier": dossier, "status": status[:120],
+               "status_truncated": len(status) > 120}
+        by_dossier.setdefault(dossier, []).append(row)
+        # One witness per row even if it links the same card more than once.
+        # Only the result cell is scanned; the first column identifies its dossier.
+        result_cell = line[pipes[2] + 1:pipes[3]]
+        links = {path for _, path in local_targets(PORTFOLIO_PATH, result_cell)
+                 if RECORD_PATH.fullmatch(path)}
+        for path in links:
+            by_record.setdefault(path, []).append(row)
+        row_count += 1
+        i += 1
+    if not row_count or any(line.startswith("|") for line in lines[i:]):
+        raise ValueError("empty or detached compact portfolio table")
+    return {"blob": oid, "row_count": row_count, "by_dossier": by_dossier, "by_record": by_record}
+
+
+def portfolio_status_page(repo: Path, corpus: dict, query: str, status: str, term: str,
+                          offset: int, limit: int) -> dict:
+    """Join literal current result cards to portfolio links, without changing status."""
+    if "_portfolio_index" not in corpus:
+        corpus["_portfolio_index"] = load_portfolio_index(repo, corpus["revision"])
+    index = corpus["_portfolio_index"]
+    revision = corpus["revision"]
+    selected = term or "all"
+    counts = {"linked": 0, "unlinked": 0, "cross-dossier-only": 0}
+    base = "https://github.com/FlareZ123/sniper/blob/" + revision + "/"
+    rows = []
+    total = 0
+    for entry in corpus["records"]:
+        if entry["status"] != status:
+            continue
+        docket = index["by_dossier"].get(entry["dossier"], [])
+        links = index["by_record"].get(entry["source"], [])
+        same = [row for row in links if row["dossier"] == entry["dossier"]]
+        relation = "linked" if same else "cross-dossier-only" if links else "unlinked"
+        counts[relation] += 1
+        if selected not in ("all", relation) and not (selected == "not-linked" and not same):
+            continue
+        total += 1
+        if not offset < total <= offset + limit:
+            continue
+        rows.append({
+            "source": entry["source"], "blob": entry["blob"], "dossier": entry["dossier"],
+            "status": status, "title": entry["title"][:TITLE_CHARS],
+            "url": base + quote(entry["source"], safe="/") + "#L" + str(entry["line"]),
+            "relation": relation, "dossier_row_count": len(docket),
+            "linked_row_count": len(links), "same_dossier_link_count": len(same),
+            "dossier_rows": docket[:5], "linked_rows": links[:5],
+        })
+    issues = corpus["issues"]
+    present = {entry["source"] for entry in corpus["records"]} | {issue["source"] for issue in issues}
+    dangling = sorted(set(index["by_record"]) - present)
+    return {
+        "schema": "sniper-result-portfolio-link-page-v1", "revision": revision,
+        "record_tree": corpus["record_tree"], "kind": "result-status", "query": query,
+        "status": status, "field_selector": "Portfolio", "relation_filter": selected,
+        "direct_entries": corpus["direct_entries"], "parsed_counts": corpus["parsed_counts"],
+        "unclassified_count": len(issues), "unclassified_examples": issues[:5],
+        "portfolio_blob": index["blob"], "portfolio_row_count": index["row_count"],
+        "portfolio_url": base + PORTFOLIO_PATH, "relation_counts": counts,
+        "dangling_record_target_count": len(dangling), "dangling_record_target_examples": dangling[:5],
+        "offset": offset, "limit": limit, "total_matching_records": total,
+        "next_offset": offset + limit if offset + limit < total else None, "rows": rows,
+        "scope_note": ("Literal simple local result-record links in the third cell of the canonical compact "
+                       "portfolio table at the same commit, joined by exact dossier and record paths. "
+                       "A linked record has at least one same-dossier witness; cross-dossier-only has links "
+                       "but none in its dossier; unlinked has no witness. Not-linked includes both latter cases. "
+                       "Rows and link witnesses are bounded previews, with full counts. Written row status "
+                       "is not a mathematical verdict; mixed open/verified dossiers and cross-links may be "
+                       "intentional. Missing links do not establish an absent proof, stale mathematical status, "
+                       "or an unclaimed task. No dossier or proof was read and no counts or files were changed."),
+    }
+
+
 def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path | None = None) -> dict:
     status, selector, term = parse_query(query)
     explicit = "@" in query.partition(":")[0]
@@ -238,6 +360,10 @@ def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path
         if repo is None:
             raise ValueError("Lean path lookup requires the pinned research repository")
         return lean_status_page(repo, corpus, query, status, term, offset, limit)
+    if selector == "Portfolio":
+        if repo is None:
+            raise ValueError("portfolio link lookup requires the pinned research repository")
+        return portfolio_status_page(repo, corpus, query, status, term, offset, limit)
     pattern = re.compile(re.escape(term), re.IGNORECASE) if term else None
     rows = []
     total = 0
