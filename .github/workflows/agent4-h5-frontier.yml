@@ -1,0 +1,32 @@
+name: Agent 4 exact H5 residual branches
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  degree4:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    defaults:
+      run:
+        working-directory: problems/weighted-prefix-cardinality/sims/agent4_h5_frontier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - run: g++ -O3 -std=c++17 -shared -fPIC phase_graph.cpp -o phase_graph.so
+      - run: python ci_branch.py ${{ matrix.shard }} 16 80 12000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: degree4-shard-${{ matrix.shard }}
+          path: problems/weighted-prefix-cardinality/sims/agent4_h5_frontier/ci-results.jsonl
