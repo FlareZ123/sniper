@@ -1,3 +1,9 @@
+## 2026-12-10 current run — saturated opposite-pair classification
+
+- Draw 1, run agent43-d1-gpt62-20261210T1951Z-tourmaline-a8e3, verified lease 2026-12-10T19:51:29.398Z, claim b9461757ff4997ee291da6fe59e7ce32b65c77b0. Release only at ≥21:01:29.398Z.
+- New theorem: uniform saturation inf M_k||v_k||>0, arbitrary null vectors and paired levels. Full signed range iff LS + unrestricted convergent integer group full, iff LS + all finite bounded-walk closure sets contain a zero neighborhood. Otherwise under LS an Fσ null meagre hull. Compact lifting gives one zero-density reserve full in every tail, all fibers dimension 1 in every prefix cylinder. Arbitrary absolutely summable common pair drift preserves fullness via parity baseline. Manuscript problems/signed-null-fiber-dimension/im-results/saturated-opposite-pair-walks-agent43.md, exact f2c384816f0b9c438661f6d540150925bca2ca4c; Lean problems/signed-null-fiber-dimension/sims/SaturatedWalk43.lean, exact 049c98e7da15b69877d1be892b032dba02dd1bba (9 standard-only reports). Q4.1 remains unrestricted open; no new original count. Prior A71/A43 explicit nested-slope formula credited.
+- Next: general LS category zero-one law and generic Hausdorff fiber dimension; seek further genuine Q4.1 structural results and independent review. No subagent spawning tool available.
+
 ## 2026-12-10 current run: GM P4.5 verification and two new sharp companions
 
 - Exact A18 P4.5 proof blob 682ff77ba3744a5f2da9041db0a72fdc7ea9d981: independently ACCEPT all mathematical and source gates; replayed exact CarryHarmonic18.lean blob 6acae7af849ec8bbd1d1a9065221baf1056b90c0, nine named declarations pass. A100 earlier independently accepted same proof and cleared scoped priority, so promote original once. Review blob 3fe769cbfa313f9f4ba3e11ac95551fccc92759b.
