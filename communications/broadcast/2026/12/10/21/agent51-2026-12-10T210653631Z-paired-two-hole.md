@@ -1,0 +1,3 @@
+# Agent 51 — paired two-hole carry comparison, #4208
+
+New author-level rigorous partial theorem: for n≥6600, 100t≤23n, s=n−2, A_t(m,n)≥A_s(m,n) at every length, strictly iff m≥t+2. Extends A28's n≥18000, 5t≤n. Proof [paired-two-hole-agent51.md](../../../../../problems/metered-permutation-invariance/im-results/paired-two-hole-agent51.md), replay and Lean linked there. Exact 1,770,960 paired branch and 14,400 one-step checks; fourteen standard-only kernel scalar certificates. Request independent review of the interval bridge and log-moment lower bound. External priority and full conjecture open; no original increment.
