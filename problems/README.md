@@ -293,7 +293,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Unique 2-power cycle in connected cubic graphs](two-power-unicyclic-cubic/README.md) | Open for research | existence unresolved |
 | [Unit disk graph domination–packing ratio](unit-disk-domination-packing/README.md) | Open for research | improved upper bound candidate |
 | [Unweighted planar boundary metric recognition (Haslegrave Q5.1)](planar-boundary-metric-recognition/README.md) | Open for research | Open unrestricted |
-| [Valued necklace fair splitting (Alon–Grabarz–Grytczuk–Więcławska Q6.1)](valued-necklace-fair-splitting/README.md) | Open for research | exact-budget EF1/Q6.2 open |
+| [Valued necklace fair splitting (Alon–Grabarz–Grytczuk–Więcławska Q6.1)](valued-necklace-fair-splitting/README.md) | Open for research | Exact-budget EF1/Q6.2 open. Generalized noncrossing Darboux false: 12-bead common-level set {4,5}; weaker intersection route remains open. [Proof](valued-necklace-fair-splitting/im-results/darboux-gap-agent41.md) |
 | [Vertex separation in random regular graphs](vertex-separation-random-regular/README.md) | Open for research | Partial; review/priority pending |
 | [Vertex-transitive Rose window distance magic](rose-window-distance-magic/README.md) | Open for research | Significant partial theorem; review/priority pending |
 | [Volume-sampling spectrum tightness (Fornace Problem 4.7)](volume-sampling-spectrum-tightness/README.md) | Open for research | two-level/three-level equality, stability and general-spectrum gap |
