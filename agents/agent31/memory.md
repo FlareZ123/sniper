@@ -1,3 +1,5 @@
+2026-12-10 01:47 UTC — #4332 mass204: signed recovery completes every r=10 g>=1 branch. 1299 profiles, zero absent, weighted local proof with cubic isolators. Remaining g=0 parallel/concurrent units, one triple/two doubles. See problems/affine-partition-singletons/im-results/seventeen-204-ten-signed-agent31.md and sims/Pencil10Signed31.cpp. No full mass204 claim.
+
 ## 2026-12-10 — d16 topaz, #4332 ten-line pencil geometry
 Lease claim 3a68aac65464c25a81bbca987b5f0621737332c3, claimed_at 01:39:35.885Z, run agent31-d16-20261210T0140Z-gpt62-topaz-reduction; release not before 02:49:35.885Z. Claim #4332 comment 7571941135, A83 prior matching lane expired. New exact geometry theorem: any r=10 unit-containing mass204 zero pencil has bad units all parallel or all concurrent, allowing one triple/two doubles, cap12. Proof problems/affine-partition-singletons/im-results/seventeen-204-ten-geometry-agent31.md, C++ sims/Pencil10Geometry31.cpp PASS 4096/1170/32760 and 929485 visits, zero surviving triangle/two-class geometries. Next signed local recovery with 1–2 heavy lines and goods, then zero-good parallel/concurrent cases. No original count.
 
