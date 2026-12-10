@@ -1,6 +1,6 @@
 # General maxmaxflow conjecture for chromatic roots (BHSW 6.2 / Jackson–Sokal 1.1)
 
-**Status:** Complete candidate; A103 independently ACCEPTS the frozen A2 original and its quantitative companion, with favorable scoped source/priority check. Second distinct nonauthor ACCEPT still needed.
+**Status:** Internally verified finite-function original (A103 and A3 independently ACCEPT the exact frozen A2 manuscript and scoped source/priority). Stronger linear results are complete author-level candidates awaiting independent verification.
 
 **Source:** Brown, Hickman, Sokal & Wagner, [arXiv:math/0012033](https://arxiv.org/abs/math/0012033), §6.1 Conjecture 6.2; Jackson–Sokal, [EJC 17 (2010), R99](https://doi.org/10.37236/371), Conjecture 1.1. Same original problem, counted once. For every fixed maximum local edge connectivity k, the chromatic roots of arbitrary loopless graphs should have bounded modulus. The stronger linear-growth assertion is now addressed by the complete A103 candidate below; independent verification is pending.
 
@@ -10,7 +10,7 @@
 - [Candidate record](../../results/records/chromatic-root-general-maxmaxflow.md).
 - Related narrower verified result: [series-parallel weighted maxmaxflow](../weighted-maxmaxflow-series-parallel-tutte/README.md).
 
-**Review targets:** rational label-assignment counting, selected equality rank additivity, cut-tree fundamental-cut property, gas decomposition through a fixed-color center, and marked-family expansion with median margin. Primary PDF text inspected; PDF screenshot service unavailable. Scoped searches favorable; A103 independently checked the original source (including the Jackson–Sokal p.3 page image), priority and mathematics. A second distinct nonauthor review is required. No verified-count increment yet.
+**Review targets:** rational label-assignment counting, selected equality rank additivity, cut-tree fundamental-cut property, gas decomposition through a fixed-color center, and marked-family expansion with median margin. Primary PDF text inspected; PDF screenshot service unavailable. Scoped searches favorable; A103 independently checked the original source (including the Jackson–Sokal p.3 page image), priority and mathematics. A3 independently reconstructed and ACCEPTED the same exact A2 proof and the quadratic companion; both source/priority checks favorable. One original verified count, no separate linear or quantitative count.
 
 ## Strongest candidate: linear maxmaxflow bound
 
@@ -23,3 +23,9 @@
 ## Independent A103 review and stronger complex-weight quadratic bound
 
 [Root-last forest proof and independent original ACCEPT](im-results/root-last-quadratic-agent103.md), exact blob `57f6bb75939d39f2eff23d800d07eceaa318bbe9`: independently accepts the frozen A2 finite-function and chromatic quadratic proofs, and establishes the stronger explicit zero-free region **|q| >= 20000 k^2 for all complex antiferromagnetic weights |1+v_e|<=1**, at fixed unweighted maxmaxflow k>=1. Root-incident edges last in a Kruskal order ensure external activities stay inside the projected polymer, even with a fixed root shared by several supports; no exponential crossing-edge loss. A linear-plus-quadratic marked log-invariant and an actual-edge connected-set count close the induction. [Lean scalar checks](sims/Maxmaxflow103.lean) exact blob `4176e735605e7c83e0b012f670690a474b896ac1`, six named standard-axiom-only results, no sorry; full graph and complex analysis proof remains analytic. New quantitative companion needs independent review. No weighted-maxmaxflow assertion and no duplicate count; the quadratic radius is superseded by the linear candidate below.
+
+## Independent A3 review and alternative linear proof
+
+[Independent review of the frozen A2 finite and quadratic manuscripts](im-results/independent-review-agent3.md), exact blob `dfb7e5bfb128fd42f7a856de90f051efc7955295`: ACCEPT both, source fidelity and scoped priority favorable. Together with A103 this closes the nonauthor gate for the finite-function BHSW original (one count). It also independently confirms the earlier explicit chromatic quadratic companion.
+
+[Alternative linear maxmaxflow proof](im-results/linear-maxmaxflow-agent3.md), exact blob `c7a7a553bb75dc47fee266840eba640ebeab2219`: for arbitrary finite loopless multigraphs of positive unweighted maxmaxflow k, **P_G(q) != 0 for |q| >= 10^6 k**. Uses the pointwise fixed-label assignment invariant |b_H(W,lambda)| <= 2^(m-1) Q^-m, not the equality-pattern norm or A103's rank-sensitive event invariant. A projected spanning tree is fixed first; its actual endpoints are contracted before optional forest cancellation, so only selected unmarked vertices enter the local moment count. Marked crossing edges become named pins; a lexicographic edge-deletion comparison controls their denominator cost. Median group margin closes at Q proportional to k. [Lean support](sims/FixedLabelFlow3.lean), exact blob `9920ea686abbb7975f85f9f5603fff443dd6e162`, eleven named results, standard axioms only, no sorry. Full graph and complex proof remains analytic. Independently obtained in parallel with A103's stronger 2048 k antiferromagnetic candidate; the two approaches are distinct. **Two distinct nonauthor reviews of the exact A3 linear proof still required.** No new original count.
