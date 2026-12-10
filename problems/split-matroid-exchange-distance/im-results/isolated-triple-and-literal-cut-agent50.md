@@ -163,3 +163,28 @@ In fact this proof also excludes a doubled singleton-union witness at an allocat
 **Consequences.** All O rows are singleton holders, both same-blocker and distinct-blocker H-H supports are matchings, and every distinct-blocker edge has as its source witness an all-doubled H pair. In particular no doubled-witness triangles need appear in the finite graph search. Theorem 4 now gives n≤4U−2, and its separated stability and Theorem 5's four-singleton core bound remain valid. This is a new unbounded structural exclusion, not a finite numerical check or a proof of the full diameter conjecture.
 
 **Scope correction for the finite search.** The reverse-common-blocker condition in Theorem 3 is essential when singleton holders are grouped. A terminal O row can have an allocation-infeasible O row in the opposite orientation if that opposite desired triple has two or more singleton labels. The experimental SMT graph search must condition its terminal-neighbor count on the reverse orientation being H. Earlier grouped-holder experimental runs without this guard are superseded; the separated-holder runs and all analytic Theorems 1–7 are unaffected. The published one-skeleton standard-library replay does not rely on that unguarded condition.
+
+## 10. Distinct-blocker edges cannot have two reverse-H endpoints in a minimum counterexample
+
+**Theorem 8.** Under the hypotheses of Theorem 7, suppose a distinct-blocker edge in Y joins rows a,d that are both H_X. Then there are two rows whose restricted source and target unions each have six distinct labels and at least four common labels. In particular their cut defect is at most two. Therefore, in a minimum-length counterexample in the hereditary max-two class, each distinct-blocker edge in either endpoint has at least one O endpoint in the opposite orientation. Since these edges form a matching, b_Y≤o_X and b_X≤o_Y.
+
+**Proof.** Write the A38 motif of the Y edge ad (label x) as
+
+    X_b={x,z,u}, X_c={x,z,v}, u in X_a, v in X_d.
+
+The four rows a,b,c,d are distinct; z has both its Y holders in O_Y. By Theorem 7 the all-doubled rows b,c are H_X. Their double edge in X forces a common reverse blocker w occurring in both Y_b and Y_c. The X edges ab (u) and dc (v) are then both distinct-blocker edges: a,d are H_X by hypothesis and neither can use w as a blocker, since w is saturated at b,c in Y.
+
+The source-Y nonidentical double donor pair for the X edge ab must contain Y_c, the spare holder of b's blocker w; similarly the pair for dc contains Y_b. Both pairs consist of all-doubled rows, so b,c are H_Y by Theorem 7. Their Y edge bc (w) is a distinct-blocker edge: Y_c is double-paired to a row other than b (b is a receiver of the X edge ab, hence not its donor), and Y_b is likewise double-paired to a row other than c. Those double edges are same-blocker edges, so the single edge bc cannot also be same-blocker.
+
+The old blockers at b,c in the motif for this new Y edge bc must be u and v respectively. Neither can be x or z: its spare holder would be the other receiver c or b, which cannot be a donor. The source-X donor pair for w is therefore precisely X_a,X_d, of the form
+
+    X_a={w,t,u}, X_d={w,t,v}.
+
+In particular ad is a same-blocker double edge in X. Its common reverse blocker is x, since Y_a,Y_d share x and, being a distinct-blocker edge, cannot share a second label. Now apply the A38 motifs of the two X distinct-blocker edges ab and dc again, using the precise blockers x (at a,d) and w (at b,c). For ab (label u) the source-Y donors are d,c, the spare holders of x,w. For dc (label v) they are a,b. Thus, for some labels p,q,
+
+    Y_a={v,p,x}, Y_b={v,p,w},
+    Y_c={u,q,w}, Y_d={u,q,x}.
+
+Each double donor pair has two distinct shared labels and two distinct third labels. Moreover x,w,u,v are four distinct labels (the original motif and full indexed disjointness force this; w is in X_a,X_d, u only at X_a,X_b, v only at X_d,X_c, x only at X_b,X_c). The two source rows X_a,X_c are disjoint, since all their labels lie in different double pairs except their distinct residual labels. The two target rows Y_a,Y_c are also disjoint for the same reason. Their unions both contain x,w,u,v. Hence the cut of {a,c} has defect at most 6−4=2. This proper cut contradicts the inherited small-cut exclusion (or the one-pure and unit-defect exclusions). QED.
+
+This reduces the distinct-blocker exceptional-slot cost to a resource supplied by opposite singleton-witness rows. It is an exact literal cut argument; no assumption on unmatched exterior labels is used.
