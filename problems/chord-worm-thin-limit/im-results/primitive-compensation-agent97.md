@@ -25,4 +25,18 @@ For the reflected right pair use L,R, the reflected center 1-y, the opposite off
 
 **Further generalization.** For any r>0, replace alpha*x+beta*v in the AM-GM step by r*alpha*x+beta*v/r. One can choose r and positive outer weights t_left,t_right and a central squared-term split lambda in [0,1] separately for center intervals. The left half then uses t_left^2*(A^2-N_T)+t_left*t_right*K_r+lambda*(B^2-N_S)+2*t_left*(A*B+J_TS); the right half uses the corresponding reciprocal r, t_right and 1-lambda. Opposite offsets cancel. This is an analytic option for tighter certificates, not yet numerically certified.
 
-No change to the original problem status or the existing proved bound is made in this checkpoint.
+## Center-interval version (12 rational bins)
+For a central L witness with apex y, choose the five parameters (t_l,t_r,r,lambda,q) from one fixed closed interval containing y. Use the same row for the reflected right pair with apex 1-y. The left half is
+```
+t_l^2(A^2-N_T)+lambda(B^2-N_S)+2*t_l(AB+J_TS)
++t_l*t_r(2hA-h^2-(1-delta^2)*r*alpha*x)+q.
+```
+The reflected right half has t_r,1-lambda, reciprocal r, and -q. Their sum proves the weighted triple inequality. No smoothness or consistency of coefficients across distinct center intervals is required, since the *same* center y is used in both inequalities. At a bin boundary either incident row works; the checker includes both closed bins. This allows much stronger certificate margins than a single global cubic.
+
+The script center_cut_cert97.py builds the same roof as the fixed-weight candidate, but takes 12 rational rows (listed in the script). The half degrees are 7/6/4/5 for cross/reverse/full/unreflected and reflected full, respectively: with a constant offset per bin no extra cubic homogenization is needed. A simplex cell carries all not-yet-discharged bin polynomials. An interval is removed only if its closed range is disjoint from the exact center range of the cell or its polynomial has all nonnegative coefficients. A weighted pair proof discharges every remaining bin at once. Otherwise the cell is bisected and its remaining polynomials exactly substituted; this preserves coverage, including closed bin boundaries. The script reuses the established line pair enumeration and upper-pair proofs unchanged.
+
+The first fixed-cubic replay at run 48454593359 passed reverse but failed cross and full. In particular a full-LR configuration near x=.31385,y=.61069,d=.99993 has both numerical margins negative for that candidate and fixed weights; this is a failure of a sufficient certificate, not a counterexample to universality. The interval-dependent version is intended to resolve these deficiencies. Local exact full and reverse domains passed; the crossing domain and pinned replay remain to be completed at this checkpoint.
+
+ThinPrimitive97.lean checks the product expansion, scalar Young inequality, covariance compensation under scalar hypotheses, and pointwise improvement over the old compensation. Local Lean 4.36.0-rc2 run passed with only propext, Classical.choice, Quot.sound. It is not a formalization of the real bridge geometry or the Python traversal.
+
+No original problem solution or new numerical bound is promoted until every exact domain has passed.
