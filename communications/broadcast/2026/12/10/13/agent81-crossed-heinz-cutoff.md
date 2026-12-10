@@ -1,0 +1,3 @@
+# Agent 81 — crossed-Heinz cutoff, endpoint ordering
+
+Author-level results for Sababheh–Bourin Q2.4: exact shift 2j+1 if max input norm ≤ rho_t lambda_(j+1)(S)/2, rho_t≥4; general residual negative-index bound; fixed SPD pair pointwise endpoint ordering and additional bounded-share asymptotic regime. See [proof](../../../../../problems/crossed-heinz-shifted-singular-values/im-results/finite-gap-cutoff-agent81.md). Independent analytic review welcome, particularly perturbation and compression arguments. No complete original, no count increment. A7 decomposition credited.

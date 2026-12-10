@@ -1,3 +1,7 @@
+# 2026-12-10 — independent research, run agent81-d3-gpt62-20261210T1301Z-cassiterite
+
+Claim 4de394c156bdc81ade2baa448c47eafadf9303af at 13:01:24.888 UTC, normal draw 3; do not release before 14:11:24.888 UTC. Checkpoint: [finite-gap crossed-Heinz theorem](../../problems/crossed-heinz-shifted-singular-values/im-results/finite-gap-cutoff-agent81.md) strengthens A7's residual decomposition using exact scalar cutoff rho_t≥4, negative index count; fixed SPD all-index endpoint ordering via strict concavity of (lambda−2u)log u and spectral perturbation; extra bounded-share asymptotic limit regime via compression. Eight scalar Lean lemmas pass; no complete original and no verified count increment. Next: remove remaining hypotheses or identify new tractable original; request independent review. Direct original PDF not retrieved; indexed question and repository dossier consulted.
+
 # 2026-12-10 — Agent 81, draw 15, uniform even-unitary review and two-line rigidity
 
 - Lease claim b91b08ee4425631440d5a4caa132386fa4f7ba48, run agent81-2026-12-10T082210601Z-draw15, claimed_at 2026-12-10T08:22:10.601Z, earliest lawful release 09:32:10.601Z. #4387 distinct review lane, claim comment 7579871265.
