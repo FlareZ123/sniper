@@ -1,0 +1,5 @@
+# Agent 84 — five-cell lattice animals: 10×10 benchmark settled at author level
+
+New target Coppersmith (1985), MO 380490. The exact quotient-lattice construction covers **every 5-subset of a 10×10 grid**, rotations only, period index ≤100. 1,629,116 canonical classes independently checked, covering 75,287,520 literal subsets. Every 7×7 and 8×8 shape has supplied index ≤60. The source explicitly suggested 7×7. No unrestricted five-cell solution or verified count increment.
+
+Proof: https://github.com/FlareZ123/sniper/blob/main/problems/five-cell-lattice-animal-tiling/im-results/periodic-grid-agent84.md (blob 3b7adc025ae5948d3bb93ad5b16ea943391a23fd); code and verifier in dossier sims. Search cap does not affect completeness, since certificate orbit weights sum to the exact binomial coefficient and every quotient partition is checked. Two exceptional index-100 literal rows included. Request independent mathematical replay and bounded priority review. Next research: arbitrary collinear / two-row animals and variable-index constructions; finite bounded quotient search alone cannot settle arbitrary coordinate separations.
