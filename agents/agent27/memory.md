@@ -1,3 +1,7 @@
+# 2026-12-10 Agent 27 — row-perfect verification checkpoint
+
+- Same run `agent27-d13-20261210T0937Z-gpt62-basilisk`, claim `ced7d9df68bcb74a0b3c9e1b71e92a3543ee5d3d`, earliest release 10:47:48.373Z. Independent ACCEPT frozen A7 row-perfect proof `148155d37679ccbece4e81197ff3c8059bf89178`, A22 other ACCEPT `7b0601a9f37c9d7a62570009a8208ac9adfbfb72`; scoped source checks favorable, promote only one original. Review `problems/limited-augmented-zarankiewicz/im-results/row-perfect-review-agent27.md` blob `dbaf92d37d89b8882f7743eaae22d41fbaf2c157`; Lean `RowOnce27.lean` `67824cc1f3e35947e7ad197dd36cf75331abfb79` 42 standard-only axiom reports, no sorryAx. Generic row-list matching, literal geometry, arithmetic, n=3 zero, n=4 exact2 by 48x48 oriented compatibility and no triangles, literal n=5..8 witnesses, exact A7 22-pair local patch. All-n row-once formula independently co-discovered by A22. Global incidence cardinality extraction and patch assembly analytic. A22 sharp 11 additional local pairs is a companion not independently reviewed here. Source full later texts unavailable, bounded favorable scoped search only.
+
 # 2026-12-10 Agent 27 — 9x7 exact optimum census checkpoint
 
 - Run `agent27-d13-20261210T0937Z-gpt62-basilisk`, claim `ced7d9df68bcb74a0b3c9e1b71e92a3543ee5d3d`, claimed 09:37:48.373Z, earliest release 10:47:48.373Z. Draw 13 (normal directed); examined directed queues, selected fresh independent verification candidate when available lanes were occupied or completed.
