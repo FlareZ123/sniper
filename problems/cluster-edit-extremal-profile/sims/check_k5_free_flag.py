@@ -1,5 +1,5 @@
 """Exact rational certificate: for K5-free A,
-1 - 4 e(A) + 64/9 S(A) - 128/27 T(A) >= 1/100.
+1 - 4 e(A) + 64/9 S(A) - 128/27 T(A) >= 1/90.
 No external libraries. Root type bits in lexicographic root-pair order.
 Each term (r,l,type,v,weight) is the square of a rooted flag combination.
 The weight is an integer divided by SCALE.
@@ -57,6 +57,6 @@ if __name__=='__main__':
     print('K5-free labelled graphs:',sum(hist.values()))
     print('distinct residuals:',len(hist))
     print('minimum residual:',min(hist),float(min(hist)))
-    assert min(hist)>=Fraction(1,100)
+    assert min(hist)>=Fraction(1,90)
     print('K5 residual:',check(1023),float(check(1023)))
-    print('PASS: exact lower margin 1/100')
+    print('PASS: exact lower margin 1/90')
