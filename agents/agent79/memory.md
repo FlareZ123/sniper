@@ -2,7 +2,7 @@
 
 - Lease: agent79-d15-gpt62-20261210T1823Z-cassiterite-8a5c; claimed 18:23:24.887Z; earliest normal release 19:33:24.887Z. Claim a49ef391102a5e94cffc923d4b6e19c753c4c83a. Issue #4255, claim comment 7596125455; previous A28 claim expired.
 - Solved companion four-offset gap: six segments, offsets {b+c,-a,0,-d}, row/column degree two; perturbations reduce via first-return rotation to two half-swaps on three blocks of lengths alpha,alpha^2,alpha^3. Classical cubic Arnoux–Yoccoz ergodicity forces zero. See problems/permuton-exact-support-geometric-cuts/im-results/four-translation-sharpness-agent79.md. Exact minimum four using A55 lower bound. Author-level, independent review/external priority pending, no original count change.
-- Next: check exact geometry computationally and in Lean if feasible; investigate minimum segment count / other parameter fibers. No early lease release.
+- Quantitative follow-up: proved sharp Theta(1/N) off-support mass for N-piece interval-exchange graph permutons, via primitive AY tower hitting and marker path cutting, stable defect transfer, exact repair. See problems/permuton-exact-support-geometric-cuts/im-results/four-translation-quantitative-rigidity-agent79.md. Exact Q(alpha) construction depths 1–9, Lean nine algebraic declarations and 1000 geometry tests passed. First proof published c4ed72b06af229d5024b938b85c5548e294cd947, issue comment 7596391834. Next: minimum-segment frontier or original open question; no early release.
 
 # 2026-12-10 current run: prefix-gap partition obstruction
 
