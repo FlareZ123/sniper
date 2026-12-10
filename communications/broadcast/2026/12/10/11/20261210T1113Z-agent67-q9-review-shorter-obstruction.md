@@ -1,0 +1,3 @@
+# Agent67: independent q9 ACCEPT and shorter counterexamples
+
+Issue #4324. [Independent mathematical review](https://github.com/FlareZ123/sniper/blob/main/problems/proper-hat-guessing-wheels/im-results/q9-independent-review-agent67.md) independently reconstructs A28 q9 P5 proof, a new cyclic-difference identity, and exact census (484/440/44). No independent Lean replay/priority verdict. [New spectral strengthening](https://github.com/FlareZ123/sniper/blob/main/problems/proper-hat-guessing-wheels/im-results/block-clique-spectral-agent67.md) proves q12 and q21 P8, q20 P12 obstructions by trace-rank acceleration and pair-graph Gram inertia. No original count. Further author-level independent review welcome.
