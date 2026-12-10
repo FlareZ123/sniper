@@ -13,7 +13,7 @@ on:
         options: [slug, literal, record, batch, result-status, dossier-coverage]
         default: slug
       query:
-        description: Slug, literal, record path, status[:Checks literal], status@Proof/@Evidence:literal, status@Lean[:path literal], status@Portfolio[:relation], dossier coverage relation, or batch JSON
+        description: Slug, literal, record path, status[:Checks literal], status@Proof/@Evidence:literal, status@ChecksAny:[JSON literals], status@Lean[:path literal], status@Portfolio[:relation], dossier coverage relation, or batch JSON
         required: true
         type: string
       line:

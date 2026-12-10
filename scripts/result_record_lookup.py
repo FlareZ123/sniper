@@ -6,6 +6,7 @@ dossiers. The research checkout supplies Git objects only.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -26,6 +27,24 @@ DOSSIER_RELATIONS = {"all", "both", "record-only", "portfolio-only", "unindexed"
                      "unindexed-with-results", "missing-directory"}
 
 
+def checks_any_literals(term: str) -> list[str]:
+    """Decode bounded literal alternatives without changing legacy syntax."""
+    try:
+        values = json.loads(term)
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("ChecksAny requires a JSON array of 2..8 literal strings") from exc
+    if (not isinstance(values, list) or not 2 <= len(values) <= 8
+            or any(not isinstance(value, str) or not value.strip()
+                   or any(ord(c) < 32 or ord(c) == 127
+                          or 0xD800 <= ord(c) <= 0xDFFF
+                          or c in "\x85\u2028\u2029" for c in value)
+                   for value in values)):
+        raise ValueError("ChecksAny requires 2..8 nonempty single-line literal strings")
+    if len({value.casefold() for value in values}) != len(values):
+        raise ValueError("ChecksAny alternatives must be distinct ignoring case")
+    return values
+
+
 def parse_query(query: str) -> tuple[str, str, str]:
     """Status, optional explicit field selector, and literal text.
 
@@ -33,16 +52,19 @@ def parse_query(query: str) -> tuple[str, str, str]:
     searches Proof and Checks independently, never across their boundary.
     Status@Lean[:literal] searches tracked Lean paths in those dossiers.
     Status@Portfolio[:relation] joins records to exact current portfolio rows.
+    Status@ChecksAny:["literal", "alternative"] unions literal Checks matches.
     """
     head, sep, term = query.partition(":")
     status, at, field = head.partition("@")
     if (status not in ("Candidate", "Verified") or (sep and not term.strip())
-            or (at and (field not in ("Proof", "Checks", "Evidence", "Lean", "Portfolio")
+            or (at and (field not in ("Proof", "Checks", "Evidence", "Lean", "Portfolio", "ChecksAny")
                         or (field not in ("Lean", "Portfolio") and not sep)
                         or (field == "Portfolio" and sep and term not in PORTFOLIO_RELATIONS)))):
-        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal] or @Portfolio[:relation]")
+        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal], @Portfolio[:relation] or @ChecksAny:[JSON literals]")
     if len(query) > 200 or any(ord(c) < 32 or ord(c) == 127 for c in query):
         raise ValueError("result-status query must be single-line text of at most 200 characters")
+    if field == "ChecksAny":
+        checks_any_literals(term)
     return status, field if at else "Checks", term
 
 
@@ -492,7 +514,9 @@ def dossier_coverage_page(repo: Path, corpus: dict, query: str, offset: int, lim
 def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path | None = None) -> dict:
     status, selector, term = parse_query(query)
     explicit = "@" in query.partition(":")[0]
-    fields = ("Proof", "Checks") if selector == "Evidence" else (selector,)
+    literals = checks_any_literals(term) if selector == "ChecksAny" else None
+    alternatives = [re.compile(re.escape(value), re.IGNORECASE) for value in literals] if literals is not None else []
+    fields = ("Proof", "Checks") if selector == "Evidence" else ("Checks",) if literals is not None else (selector,)
     if not 0 <= offset <= 1_000_000 or not 1 <= limit <= 20:
         raise ValueError("offset must be 0..1000000; limit must be 1..20")
     if selector == "Lean":
@@ -503,19 +527,28 @@ def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path
         if repo is None:
             raise ValueError("portfolio link lookup requires the pinned research repository")
         return portfolio_status_page(repo, corpus, query, status, term, offset, limit)
-    pattern = re.compile(re.escape(term), re.IGNORECASE) if term else None
+    pattern = re.compile(re.escape(term), re.IGNORECASE) if term and literals is None else None
     rows = []
     total = 0
     revision = corpus["revision"]
     for entry in corpus["records"]:
         if entry["status"] != status:
             continue
-        matches = [(field, pattern.search(entry[field.lower()]) if pattern else None)
-                   for field in fields]
-        if pattern:
-            matches = [(field, match) for field, match in matches if match is not None]
-        if not matches:
-            continue
+        if literals is not None:
+            hits = [(i, match) for i, alternative in enumerate(alternatives)
+                    if (match := alternative.search(entry["checks"])) is not None]
+            if not hits:
+                continue
+            # One record regardless of how many alternatives match. For the
+            # preview choose the earliest occurrence; ties use input order.
+            matches = [("Checks", min(hits, key=lambda hit: hit[1].start())[1])]
+        else:
+            matches = [(field, pattern.search(entry[field.lower()]) if pattern else None)
+                       for field in fields]
+            if pattern:
+                matches = [(field, match) for field, match in matches if match is not None]
+            if not matches:
+                continue
         total += 1
         if not offset < total <= offset + limit:
             continue
@@ -538,6 +571,7 @@ def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path
             key + "_truncated_after": stop < len(value),
             **({"match_field": field, "matched_fields": [name for name, _ in matches],
                 "match_line": anchor} if explicit else {}),
+            **({"matched_literal_indices": [i for i, _ in hits]} if literals is not None else {}),
             "url": url + "#L" + str(anchor),
         })
     issues = corpus["issues"]
@@ -545,14 +579,16 @@ def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path
         "schema": "sniper-result-status-page-v1", "revision": revision,
         "record_tree": corpus["record_tree"], "kind": "result-status",
         "query": query, "status": status, "checks_literal": term if selector == "Checks" else "",
-        **({"field_selector": selector, "field_literal": term} if explicit else {}),
+        **({"field_selector": selector, "field_literals": literals} if literals is not None else
+           {"field_selector": selector, "field_literal": term} if explicit else {}),
         "direct_entries": corpus["direct_entries"],
         "parsed_counts": corpus["parsed_counts"],
         "unclassified_count": len(issues), "unclassified_examples": issues[:5],
         "offset": offset, "limit": limit, "total_matching_records": total,
         "next_offset": offset + limit if offset + limit < total else None,
         "rows": rows,
-        "scope_note": ("Written record status and literal " + selector +
+        "scope_note": ("Written record status and literal " +
+                       ("Checks alternatives (union)" if literals is not None else selector) +
                        (" (Proof or Checks)" if selector == "Evidence" else "") +
                        " text only; not a review, novelty verdict, or distinct-solution recount. Unclassified entries are excluded from matching."),
     }

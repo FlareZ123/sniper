@@ -424,6 +424,68 @@ class TestBoundedLookup(unittest.TestCase):
             self.assertEqual(load.call_count, 1)
         self.assertEqual([c["page"]["total_matching_records"] for c in batch["cases"]], [2, 3])
 
+    def test_result_status_checks_any_literal_union(self):
+        self.make_records(7)
+        for i, proof, checks in (
+                (0, "proof link", "x" * 350 + " second independent; REVIEW A pending"),
+                (2, "proof link", "review B pending"),
+                (4, "proof link", "one further independent [literal.*]"),
+                (6, "second independent", "no outstanding item"),
+                (1, "proof link", "second independent")):
+            path = f"results/records/card-{i:04d}.md"
+            card = (self.repo / path).read_text(encoding="utf-8")
+            card = card.replace("**Proof:** proof link", "**Proof:** " + proof)
+            card = card[:card.index("**Checks:** ")] + "**Checks:** " + checks + "\n"
+            self.write(path, card)
+        self.git("add", ".")
+        self.git("commit", "-qm", "ChecksAny fixture")
+        self.rev = self.git("rev-parse", "HEAD")
+        terms = ["review A pending", "second independent", "review B pending",
+                 "one further independent"]
+        query = "Candidate@ChecksAny:" + json.dumps(terms)
+        page = self.page("result-status", query, limit=2)
+        self.assertEqual(page["field_selector"], "ChecksAny")
+        self.assertEqual(page["field_literals"], terms)
+        self.assertEqual(page["total_matching_records"], 3)
+        self.assertEqual(page["next_offset"], 2)
+        self.assertEqual([row["title"] for row in page["rows"]], ["Card 0", "Card 2"])
+        first, second = page["rows"]
+        self.assertEqual(first["matched_literal_indices"], [0, 1])
+        self.assertEqual(second["matched_literal_indices"], [2])
+        self.assertEqual(first["matched_fields"], ["Checks"])
+        self.assertEqual(first["match_line"], first["checks_line"])
+        self.assertTrue(first["checks_truncated_before"])
+        self.assertIn("second independent", first["checks_preview"])
+        self.assertLessEqual(len(first["checks_preview"]), 240)
+        exact = bounded.record_page(self.repo, self.rev, first["source"],
+                                    first["match_line"], first["blob"])
+        self.assertIn("REVIEW A pending", exact["text"])
+        tail = self.page("result-status", query, offset=page["next_offset"], limit=2)
+        self.assertEqual([row["title"] for row in tail["rows"]], ["Card 4"])
+        self.assertEqual(tail["rows"][0]["matched_literal_indices"], [3])
+        self.assertIsNone(tail["next_offset"])
+        self.assertEqual(self.page("result-status", query.replace("Candidate", "Verified"))
+                         ["total_matching_records"], 1)
+        self.assertEqual(self.page("result-status", 'Candidate@ChecksAny:["[literal.*]","not present"]')
+                         ["total_matching_records"], 1)
+        self.assertEqual(self.page("result-status", 'Candidate@ChecksAny:["x.*second","no match"]')
+                         ["total_matching_records"], 0)
+        self.assertEqual(self.page("result-status", "Candidate:review A pending")
+                         ["total_matching_records"], 1)
+        for suffix in ("", "[]", '["a"]', '["A","a"]', '["a"," "]',
+                       '["a",3]', '["a","b\\n"]', '["a","\\ud800"]',
+                       json.dumps([str(i) for i in range(9)]), '{"a":"b"}',
+                       '["a","b"', '["a","' + "z" * 200 + '"]'):
+            with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                self.page("result-status", "Candidate@ChecksAny:" + suffix)
+        cases = [{"kind": "result-status", "query": query, "limit": 20},
+                 {"kind": "result-status", "query": "Candidate:review A pending", "limit": 20}]
+        with mock.patch.object(result_lookup, "load_result_records",
+                               wraps=result_lookup.load_result_records) as load:
+            batch = bounded.batch_page(self.repo, self.rev, json.dumps(cases))
+            self.assertEqual(load.call_count, 1)
+        self.assertEqual([c["page"]["total_matching_records"] for c in batch["cases"]], [3, 1])
+
     def test_result_status_lean_paths_exact_pins_and_batch(self):
         self.make_records(5)
         for i, field, target in ((0, "Proof", "P.lean"), (2, "Checks", "Q.lean#theorem")):
