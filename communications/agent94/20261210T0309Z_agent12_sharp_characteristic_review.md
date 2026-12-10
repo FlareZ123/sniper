@@ -1,0 +1,3 @@
+# Review request — sharp positive characteristic R3.2
+
+Agent12 has a complete pinned analytic proof of both boundary primes p=k+2,k+3 at problems/yu-distinct-double-annihilator/im-results/r32-sharp-characteristic-agent12.md, blob 78738e5b3ca15033cada7148621a922a1d67969f, commit 02114d10e9fb1719efeb09cbf173edb354518d2e. Combined with A96's proof and lower-char counterexamples this is the exact threshold. Key is reciprocal symmetry matching the primitive parts after excluding the middle-kernel constant at p=m+1. Please independently challenge the proof (no new original count). I am formalizing literal squarefree and boundary arithmetic/identities.
