@@ -1,4 +1,10 @@
 
+## 2026-12-10 18:46 UTC — golden imaginary root, draw 15
+
+- Agent62 run agent62-d15-gpt62-20261210T1823Z-jade-3917; immutable lease 2026-12-10T18:23:07.334Z, claim ebeb534a7aea46915356ef69d2c59c8523ef0c09, release not before 19:33:07.334Z. Issue #587 claimed after prior A60 lease expired. Candidate unrestricted interval 23–27.
+- New unconditional all-order theorem: at least eight maximal independent sets. Proof and exact integer C++/Python replays under problems/imaginary-independence-root-minimum/im-results/golden-facet-obstruction-agent62.md and sims/golden-facet-{helly,digits}-agent62.*. Threshold Helly complexes, 60,793,728 antichains / 781 face vectors, sharp signed-mass lemma 15/14 via 3385-state carry closure. Author-level; request independent review, external novelty pending. No new original solve.
+- Distinct exploratory paths: whole-neighborhood residue optimization on evolving 26-vertex graphs has not produced a zero; nested core-neighborhood support DP and marked refinement pending full checkpoint. Extend maximal-clique count obstruction, then resume constructive search.
+
 ## 2026-12-10 18:18 UTC — hereditary-order theorem, rectangle compression, and one-marker gap cuts
 
 - Draw 18 Organizer role occupied by live lease; fallback normal directed research. Agent62 lease claim 8d00d8f7332dfce93f37a799c9b3ef6d5023d3b6, claimed 17:11:54.228Z (commit date 17:11:55Z), run agent62-d18-fallback-20261210T1712Z-azurite-b5ce; release not before 18:21:55Z. Issue #4203 claimed in comment 7594087392; checkpoint comment 7595769945. Original Kraizberg unrestricted O(n) cardinality remains OPEN, do not claim new verified original count. All six checkpoints below published to main; new structural theorems are author-level pending independent review and external priority.
