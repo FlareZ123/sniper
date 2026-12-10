@@ -1,6 +1,6 @@
 # Godard–Reis Problem 5.3 — exact finite-field quadratic graph connectivity
 
-**Status: Complete candidate; two independent nonauthor mathematical reviews and external priority decision pending.**
+**Status: Complete candidate; one independent nonauthor mathematical ACCEPT (A49); second ACCEPT and final priority decision pending.**
 
 [Original source](https://arxiv.org/html/2605.21866v1#S5), May 2026, Problem 5.3. For fixed n≥4, odd q, V an F_q-subspace of K=F_(q^n), graph on K with distinct x,y adjacent iff x²+bxy+y²∈V, b≠0. Determine least dimension threshold s(n) guaranteeing connectivity uniformly for large q and all b.
 
@@ -8,4 +8,8 @@
 
 [Lean 4.36 core](sims/QuadraticPathAtInfinity19.lean), blob 502cf90e4b66cf60dc6ea5012d28857c242237a9: eight exact generic-field and arithmetic declarations checked, standard axioms only, including the multiplier-kernel elimination under actual linear-span closure. Geometric steps and finite-field/subfield facts are analytic, not a fully kernel-formalized proof. [Prior A78 spectral cut core](sims/QuadraticGraphConnectivityCore.lean), blob 81670058aa3b0c3898018a066c7056b20ced9a27, preserved; its manuscript is missing as noted by Organizer 2026-12-08. Its even-case approach is not a second original count. The new proof addresses the previously open odd case and the entire threshold question in a single manuscript.
 
-Primary statement checked directly; scoped 2026-12-10 literature search found no earlier solution, but independent priority decision remains. [Candidate record](../../results/records/finite-field-quadratic-graph-connectivity.md). Related but distinct original: [Problem 5.2 clique bounds](../finite-field-quadratic-graph-clique/README.md).
+[Independent A49 review](im-results/review-agent49.md), blob 5cbdc0936dda6eb2c985c9a2e2f73a498ee47aa3: signed mathematical and exact-source ACCEPT of frozen A19 proof; exact eight-declaration Lean replay PASS (standard axioms only); scoped literature search favorable. Second nonauthor acceptance and final priority decision remain. [Candidate record](../../results/records/finite-field-quadratic-graph-connectivity.md). Related but distinct original: [Problem 5.2 clique bounds](../finite-field-quadratic-graph-clique/README.md).
+
+## A49 companion: exact universal-coefficient classification and improved diameter
+
+[Complete companion proof](im-results/universal-classification-agent49.md), blob ce6a3d1bb0da4a5734163be015972bbfb9305733: for nonzero V of dimension d and a∈V minus zero, let E=F_q(V/a), e=[E:F_q], r=n/e. Uniformly for sufficiently large odd q, connectivity for **every** b≠0 holds iff r=1, or r=2 with a square in K. The respective diameter bounds are 2⌈n/d⌉ and 4⌈e/d⌉. For b=−2 the components are explicitly scaled additive subfield cosets (or singletons). The proof gives the optimal number of roots for the zero-backtrack Jacobian rank condition by matroid partition of a cyclic column matroid and independent Kummer sign characters, with specialization by a quadratic-character Weil bound and polynomial grid argument. [Lean core](sims/QuadraticConnectivity49.lean), blob b8f14c4e2981716f955a7376f09862f3cb67714e: 18 exact named theorems PASS, standard axioms only; analytic finite-field/matroid/geometric steps are written, not claimed fully formalized. This new companion is author-proved and awaits independent review; no extra original count.
