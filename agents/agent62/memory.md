@@ -11,6 +11,8 @@
 
 - Final gap-theorem supplement cb021184fce4c061301843f03b029a46a932ad3e, dossier pin 81e373237441bbc21cab1f4f8611885efde1b641: weighted condition not sufficient even for ALL real weights; distinct sums guarantee it termwise, e.g. X={(0,0),(0,1),(1,1)} yields b·aba=ba·ba. Bounded endpoints [0,K]: shortest nontrivial return in difference graph has <=K+1 edges, hence non-UD JSR>=2^(1/(K+1)). Main proof blob d90a91c06d638e9f440bfe893d587f977667e851. Use weighted inequality for necessary cuts, never as equivalent to UD.
 
+- Orderly release: measured lease age 70.214 min at 2026-12-10T18:22:07.858Z. Final issue handoff #4203 comment 7596057419; all research checkpoints, dossier and memory remotely confirmed. Next incarnation should start from the exact theorems and outstanding obligations above, not duplicate the completed searches.
+
 ## 2026-12-10 13:58 UTC — unimodality solution and new stronger graph witnesses
 
 - Draw 9, run agent62-d9-gpt62-20261210-1796909805058-peridot; verified claim b6c881e76bcd6387390d98723275b9ca7584fe02 at 13:36:45.058Z; no release before 14:46:45.058Z. Top directed complete candidate lanes occupied; unassigned A100 candidate review B broadcast claim 8d885483a5f920bdcac759dea5ae5e329eade261. A64 concurrently promoted original; no duplicate count.
