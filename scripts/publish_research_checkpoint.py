@@ -81,6 +81,25 @@ def read(ref, path):
     return git("show", f"{ref}:{path}").stdout
 
 
+def write_checked_tree(replacement_blobs):
+    """Keep immutable inherited entries lazy; materialize every staged replacement.
+
+    read-tree supplies the complete pinned base/transport tree. The ordinary
+    write-tree existence scan in a partial clone fetches *all* its missing
+    blobs, including unrelated research. Only the replacement blobs need
+    local validation here. The exact changed-path/object checks and non-force
+    push still follow; inherited objects already belong to the pinned tree.
+    """
+    blobs = sorted({sha for sha in replacement_blobs if sha is not None})
+    require(all(SHA.fullmatch(sha) for sha in blobs), "Invalid staged blob SHA")
+    if blobs:
+        actual = git("cat-file", "--batch-check=%(objectname) %(objecttype)",
+                     data=("\n".join(blobs) + "\n").encode("ascii")).stdout.splitlines()
+        expected = [f"{sha} blob".encode("ascii") for sha in blobs]
+        require(actual == expected, "Missing or non-blob staged replacement")
+    return out("write-tree", "--missing-ok")
+
+
 def allowed(path, agent, status):
     safe_path(path)
     if ".lease.json" in path.split("/") or path == f"agents/{agent}/{PATCH_MANIFEST}":
@@ -985,7 +1004,9 @@ def expand_index_patch_commit(parent, transport, agent, message):
     git("update-index", "--force-remove", "--", manifest)
     for path, blob in planned.items():
         git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
-    tree = out("write-tree")
+    # All other entries are inherited from the immutable transport tree;
+    # build_tree will validate each actual replacement before publication.
+    tree = write_checked_tree(planned.values())
     expanded = out("commit-tree", tree, "-p", parent, "-m", message)
     expected = (set(raw_changes) - {("A", manifest)}) | {("M", path) for path in planned}
     require(set(diff_paths(parent, expanded)) == expected and obj(expanded, manifest) is None
@@ -1222,7 +1243,7 @@ def build_tree(head, specs, guards, *, diagnostic_revisions=None):
         else:
             git("update-index", "--add", "--cacheinfo", f"{m1},{new},{path}")
         staged[path] = new
-    tree = out("write-tree")
+    tree = write_checked_tree(staged.values())
     actual = set(git("diff-tree", "--no-commit-id", "--name-only", "--no-renames", "-r", "-z", head, tree).stdout.decode().rstrip("\0").split("\0"))
     require(actual == set(staged), "Unexpected or empty staged change set")
     require(all(obj(tree, p) == s for p, s in staged.items()), "Staged object mismatch")

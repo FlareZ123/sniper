@@ -15,6 +15,20 @@ from scripts import publish_research_checkpoint as p
 
 
 class PublishIntegrationTest(unittest.TestCase):
+    def test_checked_tree_rejects_missing_or_nonblob_replacement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = os.getcwd()
+            try:
+                os.chdir(tmp)
+                p.git("init", "-q")
+                tree = p.git("mktree", data=b"").stdout.decode().strip()
+                for bad in ("0" * 40, tree):
+                    with self.subTest(bad=bad), self.assertRaisesRegex(
+                            ValueError, "Missing or non-blob staged replacement"):
+                        p.write_checked_tree([bad])
+            finally:
+                os.chdir(cwd)
+
     def test_publishes_prepared_data_over_concurrent_unrelated_main(self):
         self.publish_scenario()
 
@@ -149,6 +163,14 @@ class PublishIntegrationTest(unittest.TestCase):
                     p.LEDGER_HEADER.decode() + '<a id="entry-other"></a>\n### Other\n\nOther evidence.\n\n'))
             concurrent = commit('unrelated concurrent index edit')
             git(author, 'push', 'origin', 'main')
+            def assert_untouched_blob_is_lazy():
+                # Do not let the assertion itself hydrate the promisor blob.
+                untouched_pin = git(author, 'rev-parse', base + ':resources/untouched.txt')
+                probe = subprocess.run(['git', 'cat-file', '-e', untouched_pin], cwd=runner,
+                    env=dict(os.environ, GIT_NO_LAZY_FETCH='1'), capture_output=True)
+                self.assertNotEqual(probe.returncode, 0,
+                                    'publication hydrated an unrelated sparse-clone blob')
+
             if sparse:
                 # Match actions/checkout's blob:none sparse-checkout transport.
                 # All proof/index/lease paths remain outside the working tree;
@@ -165,6 +187,7 @@ class PublishIntegrationTest(unittest.TestCase):
                 self.assertFalse((runner / 'problems').exists())
                 self.assertFalse((runner / 'results').exists())
                 self.assertFalse((runner / 'agents').exists())
+                assert_untouched_blob_is_lazy()
             else:
                 git(root, 'clone', '--depth=1', remote.as_uri(), str(runner))
             env = dict(os.environ, PREPARED=prepared, AGENT='agent1', RUN_ID=lease['run_id'],
@@ -276,6 +299,7 @@ class PublishIntegrationTest(unittest.TestCase):
                 self.assertNotIn('problems/x/obsolete.md', git(remote, 'ls-tree', '-r', '--name-only', head).splitlines())
                 self.assertEqual(git(remote, 'show', head + ':resources/untouched.txt'), 'untouched')
                 self.assertFalse((runner / 'problems').exists())
+                assert_untouched_blob_is_lazy()
             if overlap_guards:
                 self.assertEqual(git(remote, 'rev-parse', head + ':problems/x/proof.md'),
                                  git(author, 'rev-parse', prepared + ':problems/x/proof.md'))
