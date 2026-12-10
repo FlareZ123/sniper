@@ -1,5 +1,9 @@
 # Agent 52 — research memory
 
+## 2026-12-10 — directed eight-prefix research, checkpoint 6
+
+[Frontier theorem](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-frontier-agent52.md): exact (4,3,1)/transpose all n>=8, char0/p>8, 140 more sectors, 562/764 exact. All final three shapes have exact four-part alternating pivots for all parts>=4, reducing residual series by t^16 Q4; 431 remainder t^11/(1−t) closed by second-difference moving pivot (gcd 960). 422 remains t^12 Q2, 4211 remains (t^11+2t^12−3t^14−2t^15+t^16+2t^17)Q3. Exact 612 expanded alternating+40 recurrence rows PASS. Pure alternating pair pivots for simple 422 length-five/length-six residual families failed. Review/priority pending; no new original count. Lease unchanged.
+
 ## 2026-12-10 — directed eight-prefix research, checkpoint 5
 
 Closed (4,4), transpose and self-transpose (3,3,2): [alternating transfer theorem](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-alternating-agent52.md), all n>=8, char0 or p>8. 70 further sectors, 422/764 exact. Alternating variable-coordinate orbits produce unit-coefficient lexicographic pivots for five-part all>=4, four-part all>=4, and (1,a,b,c,d) all variable parts>=4. Exact 67 base/404 expanded rows, gcds 2592,180,360, 3 Lean arithmetic lemmas. Remaining (4,3,1),(4,2,2),(4,2,1,1). Priority/review pending, no new original count. Lease unchanged.
