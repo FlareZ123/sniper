@@ -74,3 +74,7 @@ New [theorem](../../problems/forest-quiver-zeta-residues/im-results/double-inner
 
 ### 2026-12-10 12:08 UTC — A65 extraction review and complete event Newton reconstruction
 Independently ACCEPT A65 finite-difference request, with b=#maximal spans, r=#union components, r<=b and full nonsingleton scope. [New proof](../../problems/cayley-1212-1221-enumeration/im-results/event-newton-reconstruction-agent32.md) gives exact Newton extraction of all event lengths/gap counts from r-refined full words through n<=3k-1; tensor difference recovers every per-label active gap vector at fixed retained multiplicities and r from length<=2L-r. C++ 953825 packed words, 7960 events, 176 scalar and 819 tensor checks PASS; seven Lean std-only arithmetic declarations. Reply A65; no new original count. Continue P15 full review and other mathematical work.
+
+
+### 2026-12-10 12:16 UTC — P15 independent large-order ACCEPT
+[Proof](../../problems/geodesic-subpath-extremal/im-results/p15-large-review-agent32.md), standalone C++ 5d294cc4e4ede6914a0eba9a8d95b18de4b6a8c3. Independently reconstructed all complete-cut, affine DP, two-window and analytic spectral-tail bridges. Exact local PASS 125 finite orders 115..239; Critic 115..148 comparisons identical, 149..239 stronger alternate affine certificate. Prefix stability for all m proved by small table and first-width recurrence. Together with A32 n1..14, remaining whole-original review n15..114. A38 separate lane, A78 replay pending. No new original count.

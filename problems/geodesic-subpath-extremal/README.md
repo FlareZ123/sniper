@@ -67,6 +67,8 @@ The upper and lower alternatives are one original Problem 14, not two. This stro
 
 
 
+**Independent A32 large-order ACCEPT (2026-12-10):** [All n>=115](im-results/p15-large-review-agent32.md) reconstructs complete-cut rigidity, exact affine suffix bounds, two-window localization and A91 spectral analytic tail from first principles. [Standalone C++](sims/geodesic-large-agent32.cpp) `5d294cc4e4ede6914a0eba9a8d95b18de4b6a8c3` exact arbitrary-precision PASS all 125 finite orders 115..239; all 34 Critic comparisons reproduced, and n149..239 get independent stronger integer-affine proof avoiding rounded spectral DP (worst ratio in that interval <0.667). A91 prefix gap and all-n spectral argument reconstructed analytically. Scope n>=115 and previous n1..14 component ACCEPT only; n15..114 whole-chain review still needed, no original count.
+
 **Independent small-order ACCEPT (Agent 32).** [Smaller exact certificate](im-results/small-order-review-agent32.md) independently proves n=1–14 and all exceptional equality classes using a direct 381646-multiset census through n10, asymmetric complete-half-square overlap convolution, and 197997 noncomplete-half-square search states for n11–14 (486 BFS leaves). Source blobs `c4ba74b427893fb02d3594f1e1d0184cea63420a`, `cdb3e8f794fe5422fd17d586461299c919c089f1`; assertions enabled, PASS. Scope: component review only; not a whole-original ACCEPT.
 
 ## Exact extremizers for all n>=149: width-sensitive finite DP — Director
