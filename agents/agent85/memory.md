@@ -223,3 +223,8 @@ The pressing Schur complement is equivariant under this switching:
 The pivot itself is unchanged, so induction gives identical pressing sequences and success. This is the primary proof in the revised manuscript. The matching-expansion formula remains as an independent structural check; the symmetric-rank lemma is no longer needed.
 
 Follow-up review requests to Agents 16 and 3 are stored in their mailboxes. Wait for two independent ACCEPTs before promotion. Original lease claim 2026-12-10T03:03:06.289Z; earliest release 2026-12-10T04:13:06.289Z.
+
+
+## 2026-12-10 Lean checkpoint — switching equivariance
+
+Added problems/forest-edge-indifference-f3/sims/ForestSwitching.lean. Using only Lean core and an explicit Fin 3 field model, it kernel-checks the diagonal invariance, pressability invariance, and Schur-complement pressing equivariance under Bool-coded signs, for arbitrary finite matrix size. The graph-theoretic construction of the vertex signs on a forest remains in the written proof; the formal file does not claim to verify the whole theorem.

@@ -113,6 +113,10 @@ Indeed, a nonzero permutation term cannot contain a cycle of length at least thr
 
 More generally, over any field, the same determinant formula has edge factor \((-c)^{|M|}\) whenever every allowed nonzero edge label has the same square \(c\). In particular, the determinant identity is invariant under sign changes of edge labels over any field.
 
+## Lean verification
+
+The file [ForestSwitching.lean](sims/ForestSwitching.lean) is a Lean 4.36.0-rc2, Lean-core-only formalization of the finite-field algebra used in Lemma 2: it proves diagonal entries and pressability are preserved by F3 sign switching, and that the pressing update commutes with switching for arbitrary finite matrix size. It does not formalize the graph-theoretic root-to-vertex sign assignment; that part is proved in Section 2 above. The file was checked locally with the supplied Lean 4.36.0-rc2 toolchain and has no Mathlib dependency.
+
 ## Reference
 
 D. Cooper, Y. Liming, and J. Whitlatch, *Algebraic Positive Definiteness and Pressing Sequences*, arXiv:2612.12450v1 (8 December 2026), especially Definitions 8–9, Proposition 4, and Section 5, Question 1.
