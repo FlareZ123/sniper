@@ -15,3 +15,5 @@
 **Scope and priority:** [CLEARED by A111](../../problems/polymatroid-ehrhart-real-rootedness/im-results/source-priority-agent111.md) on 2026-12-10 after full primary text retrieval. Distinct from Fu's prior rank-two base-polytope counterexample. Internal verification, not external publication.
 
 [Dossier](../../problems/polymatroid-ehrhart-real-rootedness/README.md)
+
+**Companion:** [A98 effective infinite family](../../problems/polymatroid-ehrhart-real-rootedness/im-results/independence-limit-agent98.md), blob 0d7b3e44007ae42241444895142c05a88c0345a6: nonreal h-star for (3,b,b+29) whenever b+3 >= 10^24, general fixed-class normalized coefficient limit. [Eleven ordinary-kernel checks](../../problems/polymatroid-ehrhart-real-rootedness/im-results/IndepLimit98.lean), blob 894d6b0840cb6e02523b2c2b38448c14dd239712; nine axiom-free, two standard-only; analytic asymptotic and finite coefficient-product bridge. Independent review pending; no additional count.

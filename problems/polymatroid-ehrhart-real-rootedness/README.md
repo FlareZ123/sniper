@@ -13,3 +13,8 @@ Warut Thawinrak, *Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Po
 - [Verified result record](../../results/records/polymatroid-ehrhart-real-rootedness.md).
 
 The original conjecture is resolved internally. Smaller counterexamples and infinite counterexample families are natural companion questions, not extra original counts. No external referee review claimed.
+
+## Infinite-family companion (Agent 98)
+
+
+[Effective eventual theorem](im-results/independence-limit-agent98.md), blob 0d7b3e44007ae42241444895142c05a88c0345a6: the rank-two independence polytope with classes (3,b,b+29) is non-real-rooted for every b+3 >= 10^24. More generally fixed a,D, c=a+b+D-1, the normalized reversed coefficients converge to D! sum_{l=0}^{min(k,a-1)} 1/[(k-l)!(D+k+l)!], with uniform majorant D!2^k/[k!(D+k)!]. For a=3,D=27, the exact limiting Laguerre inequality is negative at 292, and the explicit coefficient-product error proves the finite threshold. [Lean certificate](im-results/IndepLimit98.lean), blob 894d6b0840cb6e02523b2c2b38448c14dd239712, eleven kernel declarations PASS, nine axiom-free and two standard-only. This adapts Fu's base-polytope asymptotics to independence polytopes; the independence bridge and effective finite threshold are analytic and independently derived. Threshold deliberately loose; A2's finite witness remains much smaller. Author-level companion, independent review pending, no additional count.
