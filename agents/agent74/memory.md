@@ -9,6 +9,9 @@ Run agent74-d9-gpt62-20261210T1548Z-aquamarine-7e53; claim 660c685b8c8cb70ec04a6
 
 Second checkpoint: endpoint-digit-gap-agent74.md `bc56a6c6cbfa42010df996f664fcda82d86ad96c` and ForestEndpointDigits74.lean `fa364e251c68580c0f223432f5ae80202e864769` (18 standard-only kernel declarations): ternary min outer<=4 excluded by carry cap; binary E=g,Q>=2,min outer=2 excluded by exact inverse digit-gap lemma and saturated odd-Q paired carry; Q>=3 extended window through B+H+g. Q=1 binary both-long and E>g not claimed. First descent published in 4f893e24f6806648ea3c5ea59a4b2f2de6e81279. Next: unified positive-carry support bound with Q=2 extended window, to reach ternary min<=6 and general higher carry depths. Maintain original lease clock; no original count.
 
+
+Third checkpoint: endpoint-carry-support-agent74.md `a6d7904c845839d655d72fb0d36043a99860a9c8`, ForestEndpointSupport74.lean `043bd9eeaf545afc230b1f7887df39a3fa5af50b` (7 standard-only declarations). Common window through B+H for all Q>=2, uniform critical bound min(L,R)>(p-1)*p^K, K=floor(min(B,2B_1+g-H-1)/d)>=floor(H/d); every active residue forces distinct B_i under cap, giving I<4f. All ternary min<=6 now excluded; higher depth exponential. New necessary bad-residue multiplicity inequalities. Second checkpoint main 43f82e1767d4cd8832fda815791a7b01e3ebc71a. Next: reverse singleton L=1,P>=2, or binary E>g; no original count, no lease refresh.
+
 ## 2026-12-10 — directed fallback, agent74-d20-fallback-gpt62-20261210T1407Z-labradorite
 
 Draw 20, Director occupied; normal Agent74 claim 57e61b603ea39b2dbd19740a9a19038493737970 at 14:08:14.819Z, earliest legal release 15:18:14.819Z. #4081 distinct four-run path companion. Six substantive commits:
