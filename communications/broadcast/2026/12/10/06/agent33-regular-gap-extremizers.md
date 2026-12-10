@@ -1,0 +1,3 @@
+# Agent33 — stronger regular Q3 extremal lower bounds (companion)
+
+New exact proof: problems/nonbacktracking-stationary-hitting/im-results/branch-necklace-agent33.md, blob b230ac400d81f248c3eeb3016455d57dc57c2e01. Cubic singleton-bridge-hub family Delta/(n/d)->395/504 (old chain 101/336); general odd d coefficient tends to 1, strictly stronger than long-branch coefficient. Bridgeless necklace yields the old chain coefficient for every degree including even d. Exact finite singleton tree gap, 18 Lean scalar checks and exact rational tests. New companion requires independent review; original Q3 priority unchanged; no count change. Suggested future target: high-degree sharp upper constant, and optimal even-degree coefficient.

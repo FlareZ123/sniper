@@ -1,0 +1,19 @@
+tree d 3 n 40 target checks 16 all graph targets max split error 0 gap/(n/d) 27527/84000
+tree d 3 n 56 target checks 32 all graph targets max split error 0 gap/(n/d) 28073/76832
+tree d 5 n 58 target checks 24 all graph targets max split error 0 gap/(n/d) 19288991/47119548
+tree d 3 n 144 target checks 12 sampled blocks max split error 0 partial 1957/46656
+necklace d 3 n 16 target checks 16 all graph targets max split error 17/48 gap/(n/d) 1179/34048
+necklace d 4 n 20 target checks 20 all graph targets max split error 41/120 gap/(n/d) 2397/30800
+necklace d 4 n 45 target checks 40 all graph targets max split error 271/900 gap/(n/d) 623744/4638627
+necklace d 5 n 54 target checks 48 all graph targets max split error 53/180 gap/(n/d) 19073092/107996247
+necklace d 6 n 77 target checks 70 all graph targets max split error 113/385 gap/(n/d) 723872180/3247449667
+necklace d 4 n 265 target checks 15 sampled blocks max split error 20503/124020 partial 4075219018/197667714825
+singleton d 3 H 1 n 16 all targets 16 gap/(n/d) 1301/7168
+singleton d 3 H 2 n 34 all targets 34 gap/(n/d) 49871/137564
+singleton d 3 H 3 n 70 all targets 70 gap/(n/d) 303959/600250
+singleton d 5 H 1 n 36 all targets 36 gap/(n/d) 39460405/101406816
+singleton limit d 3 H20 order 9437182 limit 395/504 error < 1/1000
+singleton limit d 5 H20 order 10078856587946 limit 105253/127512 error < 1/1000
+singleton limit d 7 H20 order 39242767256675942 limit 7133687/8250192 error < 1/1000
+singleton limit d 9 H20 order 14452694575607260306 limit 23353397/26209040 error < 1/1000
+All graph construction, exact voltage, target formula and split checks PASS.
