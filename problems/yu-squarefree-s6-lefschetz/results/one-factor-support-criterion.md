@@ -1,77 +1,72 @@
-# One-factor support criterion for Yu Conjecture S6
+# Repeated-factor support criterion for Yu Conjecture S6
 
 **Classification:** established partial theorem; characteristic zero. This is not a complete solution of S6.
 
 Let \(A^n_{\mathbb F}=\mathbb F[x_1,\ldots,x_n]/(x_1^2,\ldots,x_n^2)\), with \(\operatorname{char}(\mathbb F)=0\). Let
 \[
 f\in A_k,\qquad
-g=v_1\cdots v_j\in A_j,\qquad
-u,v_1,\ldots,v_j\in A_1,
+g=v^m h\in A_j,\qquad
+u,v\in A_1,
 \]
-where \(i,j\ge1\), \(k\ge0\). Put \(q=k+j-1\).
+where \(m\ge1\), \(h\in A_{j-m}\), \(i\ge1\), and \(k\ge0\). Put \(q=k+j-m\).
 
 ## Proposition
 
-Suppose there is a factor \(v_s\) of \(g\) such that
+Suppose
 \[
 |\operatorname{supp}(u)|\ge 2q+i
 \quad\text{and}\quad
-|\operatorname{supp}(u)\cup\operatorname{supp}(v_s)|\ge 2q+i+2.
-\tag{2}
+|\operatorname{supp}(u)\cup\operatorname{supp}(v)|
+\ge 2q+i+m+1.
+\tag{1}
 \]
 Then
 \[
-fg\ne0\quad\Longrightarrow\quad fgu^i\ne0.
+f g\ne0\quad\Longrightarrow\quad f g u^i\ne0.
 \]
 
-Equivalently, under (2), multiplication by \(u^i\) is injective on the degree-\(k\) part of the principal ideal \((g)\).
+This statement permits arbitrary \(h\); in S6, \(h\) is the product of the remaining \(j-m\) linear factors.
 
 ## Proof
 
-Assume for contradiction that \(fg\ne0\) but \(fgu^i=0\). Define
+Assume for contradiction that \(fg\ne0\) but \(fgu^i=0\). Set
 \[
-h=f\prod_{a\ne s}v_a\in A_q.
+F=fh\in A_q.
 \]
-Then
-\[
-hu^iv_s=0.
-\]
+Then \(F u^i v^m=0\).
 
-Apply the source's D5 kernel-decomposition theorem to the two linear forms \(u,v_s\), with exponents \(i,1\), and degree parameter \(q\). Its support hypothesis is exactly
+Apply the source's D5 kernel-decomposition theorem to \(u,v\), with exponents \(i,m\) and degree parameter \(q\). Its support hypotheses are exactly (1), so
 \[
-|\operatorname{supp}(u)\cup\operatorname{supp}(v_s)|
-\ge 2q+i+1+1,
+F\in\operatorname{Ker}_q(u^i v^m)
+=\operatorname{Ker}_q(u^i)+\operatorname{Ker}_q(v^m).
 \]
-which is the second inequality in (2). Therefore
-\[
-h\in\operatorname{Ker}_q(u^i v_s)
-=\operatorname{Ker}_q(u^i)+\operatorname{Ker}_q(v_s).
-\]
-
-The source's L1 injectivity theorem and the first inequality in (2) give
+The first inequality in (1), together with L1 injectivity, gives
 \[
 \operatorname{Ker}_q(u^i)=0.
 \]
-Consequently \(h\in\operatorname{Ker}_q(v_s)\), so
+Thus \(F\in\operatorname{Ker}_q(v^m)\), whence
 \[
-fg=hv_s=0,
+fg=Fv^m=0,
 \]
-contradicting the hypothesis. Thus \(fgu^i\ne0\). \(\square\)
+a contradiction. Therefore \(fgu^i\ne0\). \(\square\)
 
-## Corollary: full-support multiplier
+## S6 consequences
 
-For the S6 parameters, set
-\[
-n_0=2k+i+2j.
-\]
-If \(u\) has full support in \(A^n\) and the S6 top-power premise \(gu^{2k+i+j}\ne0\) holds, then \(n\ge n_0\). With \(q=k+j-1\),
-\[
-2q+i=n_0-2,\qquad 2q+i+2=n_0.
-\]
-Thus both inequalities in (2) hold for every factor \(v_s\), and S6 follows. In fact, for this full-support subcase the top-power premise is unnecessary: \(fg\ne0\) alone implies \(fgu^i\ne0\), as long as \(n\ge n_0\).
+For S6, write \(n_0=2k+i+2j\).
+
+1. **One-factor criterion.** Taking \(m=1\), if some factor \(v_s\mid g\) satisfies
+   \[
+   |\operatorname{supp}(u)|\ge n_0-2,\qquad
+   |\operatorname{supp}(u)\cup\operatorname{supp}(v_s)|\ge n_0,
+   \]
+   then S6 holds.
+
+2. **Full-support multiplier.** If \(u\) has full support in \(A^n\), the S6 top-power premise implies \(n\ge n_0\), so the one-factor criterion holds. In this subcase the top-power premise is unnecessary: \(fg\ne0\) already implies \(fgu^i\ne0\).
+
+3. **Pure power \(g=v^j\).** Taking \(m=j\), the S6 top-power premise implies both inequalities in (1), so this entire subcase follows from D5 and L1.
 
 ## Scope and limitation
 
-This argument uses only one factor of \(g\), so it cannot settle cases where the support required by \(gu^{2k+i+j}\ne0\) is assembled jointly across several factors and no individual factor satisfies (2). It should not be promoted as a proof of S6.
+The argument uses a repeated block \(v^m\) of factors. It does not settle a product of pairwise distinct factors when no individual factor, or repeated block, meets (1). In particular, the remaining S6 difficulty is the joint-support regime in which the nonzero top product is assembled across several distinct factors.
 
-The input theorems are L1 and D5 in Yang Yu, *The Permanent Rank of a Matrix (Part Two)*, [source manuscript](https://www.preprints.org/manuscript/202603.0035/v1). The proof above spells out their parameter substitution; it does not independently formalize L1 or D5.
+The input theorems are L1 and D5 in Yang Yu, *The Permanent Rank of a Matrix (Part Two)*, [source manuscript](https://www.preprints.org/manuscript/202603.0035/v1). The parameter substitution above is explicit; L1 and D5 themselves have not been formalized in this repository.
