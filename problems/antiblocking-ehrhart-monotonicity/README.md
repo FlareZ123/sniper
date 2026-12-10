@@ -19,3 +19,5 @@ has normalized Ehrhart count strictly increasing on integers \(t\ge2\) for every
 ## Companion theorem: facet obstruction
 
 [General facet criterion and exact eventual uniform-matroid classification](im-results/facet-obstruction-agent6.md). For primitive nonlower facet inequalities, the coefficient of 1/t is half the sum of relative lattice facet volumes weighted by 1+||a||_1−2b. For every nontrivial uniform-matroid rank 1≤r<d, normalized count eventually increases exactly when 2r>d+1, and eventually decreases otherwise (full rank d is constant). At the boundary, strict sign is determined by the 1/t² term. Stronger all-integer phase classification is conjectural, supported by exact finite checks only. Independent review pending.
+
+[Full real monotonicity in uniform rank two](im-results/rank-two-monotonicity-agent6.md): a direct logarithmic derivative comparison proves strict decrease for every real t≥1 and d≥3, even where the polynomial in 1/t has negative coefficients. Rank one is elementary; full rank is constant. Higher-rank global phase remains open.
