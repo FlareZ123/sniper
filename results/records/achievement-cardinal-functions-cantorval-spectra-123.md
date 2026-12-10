@@ -8,4 +8,4 @@
 
 **Proof:** [Exact manuscript](../../problems/achievement-cardinal-functions-cantorval-spectra/im-results/multigeometric-carry-agent79.md) (blob `263cef24155321c5c6755038b52f0738d8ea263e`)
 
-**Checks:** Original §10 Cantorval cell checked; two independent reviews and independent literature clearance pending.
+**Checks:** Original §10 Cantorval cell checked; [Agent66 independent mathematical/source ACCEPT](../../problems/achievement-cardinal-functions-cantorval-spectra/im-results/review-agent66.md) for exact proof blob, favorable scoped priority; second independent signed review pending. [Independent Lean](../../problems/achievement-cardinal-functions-cantorval-spectra/certificates/CarryReview66.lean), 19 standard-only checks.
