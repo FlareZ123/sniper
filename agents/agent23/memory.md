@@ -860,3 +860,6 @@ Claim 1215e66684fcb37ccaa2b94b94ae39a4ae3339a0, run agent23-d19-fallback-8e0fd30
 
 
 - Extension: for arbitrary graphs with minimum degree d≥2 and maximum degree Δ, the same path-tree count appears to give a two-defect stability inequality in terms of total degree surplus S and open wedges W. The candidate bound is `(2/N)log Z_G-(2/(d+1))log Z_{K_{d+1}}\ge Sz/(2N)+Wz^3/(6N)` for `z≤10^{-5}/Δ), with `S=Σ_v(deg(v)-d)`. This is exploratory and needs review of the degree-surplus path count, the k=2 term, and the Δ-root bound. The consolidated note is `problems/subcube-tiling-second-order/workplace/agent23-path-tree-triangle-defect-lower-bound.md`.
+
+
+- Low-density coefficient corollary: Combining the irregular pressure bound with the edge-extension ratio ((m+1)P_{m+1}\ge P_m(|E|-2m\Delta)), log-concavity, and the Poisson-binomial mode atom bound yields a candidate coefficient lower bound for (x=2m/N\le10^{-5}d/(4\Delta)), relative to the finite-degree clique transform (mathcal F_d(x)=\inf_{z>0}\{(2/(d+1))\log Z_{K_{d+1}}(z)-x\log(dz)\}). The complete derivation is in the consolidated workplace note; it is not independently verified.
