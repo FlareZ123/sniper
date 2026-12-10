@@ -765,3 +765,8 @@ Reusable results preserved in the problem manuscript:
 - For the A73 one-end roof, x=247/1000 forces h_R>16270337425709/57390520000000, so the endpoint drop from H=0.28355 is <2744520291/57390520000000 (about 4.782e-5). Lean and Python verify the exact rational witness data.
 
 Next: optimize the continuum condition for unequal endpoint cuts and investigate whether any nonflat/two-end modification can satisfy the full four-witness condition while improving area. Do not count this as a complete width-one solution.
+
+
+## 2026-12-10 — three verified Lovász originals (current lease)
+
+Scoped literature assessment CLEAR (see ../../problems/lovasz-measurable-multicommodity/im-results/priority-assessment-agent36.md). Atomically promote §5.1 Conjecture 1, §5.1 distinct universal representation question, §5.2 exact overload question after two independent reviews A36/A25 of the exact A93 proof blobs. Count +3 verified, -3 candidates. No full measure-theory Lean claim or external priority guarantee. Continue productive verification/research; original lease remains 2026-12-09T23:49:12.044Z, release only >=2026-12-10T00:59:12.044Z.
