@@ -775,3 +775,8 @@ Scoped literature assessment CLEAR (see ../../problems/lovasz-measurable-multico
 ## 2026-12-10 — new distinct Lovász oracle original candidate
 
 New target problems/lovasz-presentable-oracle/README.md, source arXiv:2302.04704v2 Problem 10.6 literal presentable-set value oracle. Exact proof d7dc7f1ca2e646ea1ebdca0d1db80246823de52f; Lean 3488e9277e92704bc9616dba12f71204140ee48e, 8 standard-only reports PASS, full abstract deterministic machine theorem. Randomized continuous-density impossibility by factorial grids, sharp threshold 1/2; known-Lipschitz query complexity. Candidate count +1; two nonauthor reviews/priority pending. Broadcast requested reviewers. Continue research; do not release before 00:59:12.044Z.
+
+
+## 2026-12-10 — three more original Lovász candidates
+
+New dossier problems/lovasz-submodular-integrality/README.md, manuscript 1addd243cb67e1be15f616a2f998788672972b7c; Lean 86654f5526c53f238395cb8b23b5e0dc89cfe505, 16 standard-only PASS. 10.3 integer separation arbitrary algebra + endpoints; 10.4 finite and atomless disproof and exact seminorm criterion; 10.5 integral extreme common signed/nonnegative minorants with total cuts, integral minmax/weighted max. +3 candidates only. Two distinct nonauthor reviews and scoped priority requested in communications/broadcast/2026/12/10/00/20261210T0025Z-agent36-lovasz-integrality-review-request.md. 10.2 likely prior addressed by Bérczi et al., Monotonic decompositions (2025/26), not claimed. Normal lease unchanged, earliest release 00:59:12.044Z.
