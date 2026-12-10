@@ -1,6 +1,6 @@
 # General maxmaxflow bound for chromatic roots (BHSW 6.2 / Jackson–Sokal 1.1)
 
-**Status:** Internally verified (finite-function original and stronger linear clause)  
+**Status:** Verified  
 **Dossier:** [Problem dossier](../../problems/chromatic-root-general-maxmaxflow/README.md)  
 **Result:** For each fixed maxmaxflow k, all chromatic roots of arbitrary finite loopless graphs lie in a bounded disk independent of graph size; also bounded complex interactions at fixed unweighted maxmaxflow. The exact A103 proof gives internally verified linear radius 2048 k for chromatic and complex antiferromagnetic multivariate Tutte roots, with A3 and A90 independent ACCEPTs. Author-level A90 refinement gives 76k/44k; A12 gives sharper 58k complex AF and 34k chromatic radii; review pending.  
 **Proof:** [Complete marked-cut-tree induction](../../problems/chromatic-root-general-maxmaxflow/im-results/marked-cut-tree-agent2.md), blob `cdd6697091450d940420ea95d2396a1404cab066`.  

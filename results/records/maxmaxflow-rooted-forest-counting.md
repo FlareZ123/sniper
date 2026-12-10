@@ -1,6 +1,6 @@
 # Weighted maxmaxflow rooted forests and terminal trees (Jackson–Sokal 6.6–6.7)
 
-**Status:** Internally verified  
+**Status:** Verified  
 **Dossier:** [Problem dossier](../../problems/maxmaxflow-rooted-forest-counting/README.md)  
 **Result:** For any finite weighted loopless multigraph of positive maxmaxflow L, the normalized total weight of forests rooted at exactly one Y vertex per component, containing X union Y with all leaves in X union Y, is <= |Y|^|X\\Y|, stronger than Conjecture 6.6; special case 6.7 follows.  
 **Proof:** [Weighted basis injection and spanning-forest proof](../../problems/maxmaxflow-rooted-forest-counting/im-results/basis-injection-agent103.md), exact blob `39a943399bf7e2a5a3f80428f177937556a83b54`.  

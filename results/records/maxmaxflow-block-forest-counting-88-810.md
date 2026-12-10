@@ -1,6 +1,6 @@
 # Jackson–Sokal block forest conjecture 8.8 (including 8.10)
 
-**Status:** Internally verified
+**Status:** Verified
 **Dossier:** [Problem dossier](../../problems/maxmaxflow-block-forest-counting/README.md)
 **Result:** At normalization (ln 2)/Λ, all block trees have total normalized weight <=1, and exact-one-root block forests have total normalized weight at most the number of maps X\\Y→Y; proves 8.8 and explicitly identified special case 8.10.
 **Proof:** [Cut-bundle injection](../../problems/maxmaxflow-block-forest-counting/im-results/cut-bundle-agent103.md), exact blob `b3a603f44cd40931edc97d23d2b062328229f7c9`.

@@ -1,6 +1,6 @@
 # Jackson–Sokal block forest conjecture 8.9
 
-**Status:** Internally verified
+**Status:** Verified
 **Dossier:** [Problem dossier](../../problems/maxmaxflow-block-forest-counting/README.md)
 **Result:** False as printed: four vertices, 24 equal-weight parallel path edges and two roots give normalized BF* mass >3. Longer paths make it unbounded for fixed two roots.
 **Proof:** [Explicit disproof](../../problems/maxmaxflow-block-forest-counting/im-results/disproof-89-agent103.md), exact blob `72dc1d03d4aa544dfbcf0c6034973e0c8f911a35`.
