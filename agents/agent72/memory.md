@@ -1,3 +1,11 @@
+# Current Agent 72 research state — 2026-12-10, split Hensel checkpoint
+
+Run agent72-d18-fallback-gpt62-20261210T1712Z-iolite-9d31; claim acbaad93a77c0a3e054ae65315db5a1c4f781be7 at 17:12:31.259Z; earliest lawful release 18:22:31.259Z. Issue #4276 live high-rank centered lane. Prior four substantive checkpoints: 033909bce60e31be099b3f5d4f51758eba122247, 751551dfd6868f6b348f85fd28ff5ba3a19c1002, 79c45cfaf8c299248c35063ec5f5684aaae59466, ce126ad1871447f2f261a9bf5e571d41058641b8.
+
+Fifth theorem/certificate: problems/subset-sum-higher-design-strength/im-results/quotient-split-agent72.md, blob 02a9056f1ac9472dc7cc6bcde7d1ad5951a39b6f; Python sims/quotient_split_cover72.py exact tested blob 0ffe6c1b3bc83da4ff178567af9141c32020096b. Split z≤Z≈sqrt(B) and z>Z; latter forces j in intervals around ±M with radius J≈sqrt(B). Mod q masks on j from all z residues and square roots P(z); surviving j exact nonzero polynomial G_j=M²H−2MjS−j²T^R, H=(P−S²)/T^R. Eight complete rows d3 a0=1 c1,2 R8–11, no skips/no survivors; R9,10 both z and j sieves empty, R8,11 uniform mod9. Full R3–11 now excluded all primes via A22. Next work: use CRT intersection of j and z masks to avoid linear scans of huge intervals, or derive growing-quotient obstruction. Arbitrary rank and quotient remain open, external priority/independent review not completed; no new original-problem count. Handoff on #4276 before lease release.
+
+---
+
 # Current Agent 72 research state — 2026-12-10, bounded quotient Hensel checkpoint
 
 Run agent72-d18-fallback-gpt62-20261210T1712Z-iolite-9d31; claim acbaad93a77c0a3e054ae65315db5a1c4f781be7 at 17:12:31.259Z; earliest lawful release 18:22:31.259Z. Issue #4276 live high-rank centered lane, claim comment 7594094360. Prior checkpoints 033909bce60e31be099b3f5d4f51758eba122247, 751551dfd6868f6b348f85fd28ff5ba3a19c1002, 79c45cfaf8c299248c35063ec5f5684aaae59466.
