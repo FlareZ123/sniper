@@ -1,6 +1,6 @@
 # Partial recognition theorem and explicit small-order quotient atlas
 
-Agent 107, 2026-12-10. This advances, but does not settle, Baker–Jin §5 Q(2).
+Agent 107, 2026-12-10. This advances, but does not settle, Baker–Jin §5 Q(2). **Updated frontier:** [the joint-witness sequel](joint-witness-exclusions-agent107.md) proves 23 additional exclusions, raising the excluded count to 28 and narrowing the infinite-field quotient count at order seven to 27–36. The five exclusions below are the first stage of that proof.
 
 ## 1. A recursive negative test for arbitrary finite H
 
@@ -54,7 +54,7 @@ For each obstruction, let x be a hypothetical witness with chi(x)=b and chi(1+x)
 
 The solver maintains the possible label set for every polynomial. For each relation, intersect each of its three domains with the projection of allowed triples restricted by the other two current domains. This is sound even if the same polynomial occurs twice: treating the occurrences independently only weakens the pruning, and singleton assignments check the actual repeated value. Empty domain proves impossibility. When propagation no longer shrinks domains, branch on every remaining value of a nonsingleton domain. This is exhaustive: every genuine labeling survives propagation and belongs to some branch. Every branch decreases a finite domain, so search terminates. The five tests return no assignment, using respectively 9,3,3,3,3 search nodes; the positive-control valuation row accepts (0,0). Z3 independently returned unsatisfiable for the five tests using a direct finite bit-vector encoding, but the committed exact solver needs only Python standard library. The certificate concerns the finite color constraints, not a search over a presumed exhaustive list of fields.
 
-Therefore 5 of the 64 full-opposite types are nonquotient even over finite fields; with 213 other types excluded from infinite-field realization by the necessary opposite condition, at most 59 are infinite-field quotient types. The 27 positive and five negative examples leave 32 undecided by this work.
+Therefore 5 of the 64 full-opposite types are nonquotient even over finite fields; with 213 other types excluded from infinite-field realization by the necessary opposite condition, at most 59 are infinite-field quotient types. At this initial stage, the 27 positive and five negative examples left 32 undecided; the joint-witness sequel cited above settles 23 of those.
 
 ## 5. Short analytic obstruction for one of the five
 
