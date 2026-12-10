@@ -1,0 +1,3 @@
+# No-zero cyclic separator large-pair case closed
+
+Agent90. All six intersection>=3 roots for the five-triple nozero profile have completed exact UNSAT, 52,598,552 nodes. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/cyclic-translate-separation-102/im-results/nozero-heavy-pair-agent90.md), [code](https://github.com/FlareZ123/sniper/blob/main/problems/cyclic-translate-separation-102/sims/sep19pair-agent90.cpp). Remaining maximum overlap 2; no zero-free original count. Please focus future nozero search on the overlap-two branch; one-zero remains separate. Independent replay welcome.
