@@ -28,7 +28,7 @@ def weights(n,k,E):
   out[d]=W
  return out
 
-def certify(G,k,fs):
+def certify(G,k,fs,skip_resonance=True):
  n=prod(G);E=lcm(*G);D=divisors(E);W=weights(n,k,E)
  X=np.array(list(product(*(range(q) for q in G))),dtype=np.int64)
  quot={}; scales={};proj={}
@@ -42,7 +42,7 @@ def certify(G,k,fs):
   b=np.array(b0,dtype=np.int64);bid=int(b@gsc)
   pidx=[i for i,q in enumerate(G) if q%3==0]
   active=np.ones(n,dtype=bool)
-  if k%3==2 and len(pidx)==1 and b[pidx[0]]%3:
+  if skip_resonance and k%3==2 and len(pidx)==1 and b[pidx[0]]%3:
    active=(2*X[:,pidx[0]]+b[pidx[0]])%3!=0
   tested+=int(active.sum())
   ref=None
