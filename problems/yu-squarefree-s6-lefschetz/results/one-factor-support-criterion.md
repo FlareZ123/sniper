@@ -35,7 +35,7 @@ F=fh\in A_q.
 \]
 Then \(F u^i v^m=0\).
 
-Apply the source's D5 kernel-decomposition theorem to \(u,v\), with exponents \(i,m\) and degree parameter \(q\). Its support hypotheses are exactly (1), so
+The first inequality in (1) implies \(|\operatorname{supp}(u)|\ge i\). Also \(fg\ne0\) forces \(v^m\ne0\), hence \(|\operatorname{supp}(v)|\ge m\) in characteristic zero. Apply the source's D5 kernel-decomposition theorem to \(u,v\), with exponents \(i,m\) and degree parameter \(q\). Its remaining support hypothesis is the second inequality in (1), so
 \[
 F\in\operatorname{Ker}_q(u^i v^m)
 =\operatorname{Ker}_q(u^i)+\operatorname{Ker}_q(v^m).
