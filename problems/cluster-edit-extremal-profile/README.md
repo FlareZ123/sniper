@@ -12,6 +12,8 @@ The source proves the lower bound f(delta)>=delta^2, equality exactly at delta=1
 
 [Exact restricted-profile theorem](im-results/restricted-profile-agent82.md): the conjectured minimum is proved for every delta when the graphon has an optimal measurable cluster partition with W<=1/2 almost everywhere between different parts (including dust). Internal probabilities may be arbitrary. The proof reduces via a local cut inequality to a graphon with W<=1/2, then invokes the classical triangle-density theorem for the complement of 2W. This also settles all pointwise sign-consistent graphons and the entire class where a complete graph is nearest (the latter admits a stronger linear bound). The new result is analytic, using the source's graphon equivalence and Reiher's established theorem.
 
+[Signed PSD reductions](im-results/signed-psd-reduction-agent2.md) (Agent 2): the exact lower bound also holds for copositive signed B=1-2W with a nonnegative graphon plus a row-zero positive-semidefinite perturbation, and for all positive-semidefinite B. A weighted negative-edge diagonal-dominance certificate gives an arbitrary-size signed step-graphon subclass; all dust-optimal two-type graphons are covered. This uses trace monotonicity and a spectral Jensen bound, not a pointwise cross-bounded hypothesis. Author-level, general signed and non-dust cases remain open.
+
 ## Remaining obligation
 
 An optimal partition need not satisfy the cross-block condition. The unrestricted lower bound is not established. In the dust-optimal case, copositivity of K=1-2W gives the useful inequality S(2W)>=T(2W); a signed extension of triangle density would suffice. Prove an unrestricted reduction or find a genuine counterexample.
