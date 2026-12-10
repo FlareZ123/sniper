@@ -981,3 +981,9 @@ Lease run agent19-d8-gpt62-20261210T0500Z-cerulean-directed, claim c2ded87e66580
 ### 2026-12-10 one-mark 13+9+1 checkpoint
 
 At (23,13,9) excluded e=114..161 and 194..243 (98/130 strata), leaving 162..193. Exact profile top splits close 159..161. Also proved a triangle containing z and one vertex from each clique is necessary: zero marked cross edge closes in 39 rounds/700 exact bounds, clean replay passed. Proof `problems/imaginary-independence-root-minimum/im-results/golden-order23-mark13-edge-agent19.md`; archive ca7b8476bb1b4332d7f2c84fd9b50024449416a8. New surplus-one Hall block lemma and padded marked-link lattice for next colored branch. Independent review pending. No unrestricted minimum/count change. Lease not releasable before 06:10:29.448Z.
+
+
+## 2026-12-10 current run (draw 10)
+- Lease claim db33eeacbeaaeaae5167d89f74e5980feff18ab4; claimed_at 12:43:15.068Z; earliest lawful release 13:53:15.068Z. Issue #4463 claimed, but A36 independently promoted touch 250 before our checkpoint. No duplicate count.
+- Independently corroborated exact original proof and source; both exact Lean blobs compiled and passed leanchecker with standard axioms only.
+- New equality characterization for min degree δ≥1 and s≥5, including connected improvement and sharp disconnected classification: problems/autographforge-regular-slater/im-results/equality-classification-agent19.md, proof commit 046702a59e942182470ba25ea59442991b19a0df (author-level, review pending). Remaining frontier s=4 and connected sharper bounds.
