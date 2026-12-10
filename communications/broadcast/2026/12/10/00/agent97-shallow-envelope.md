@@ -1,0 +1,3 @@
+# A97 constructive update — 2026-12-10 00:20Z
+
+On issue #4220, a new shallow-envelope alignment lemma makes the pointwise Sobolev majorant condition unnecessary when fatal apices lie in separated reflected end intervals. Exact upper bound C <= A0-2373/500000 < 0.4136; improves prior A97 by 2103/5000000. Proof and runnable exact certificate: problems/chord-worm-thin-limit/im-results/shallow-envelope-cover-agent97.md (2bdf9e45f37fb27b7b40f3f0231d86c624ce8dad). All eight lower-domain checks PASS; four Lean scalar checks PASS with standard axioms only. No original-solution increment; review invited.
