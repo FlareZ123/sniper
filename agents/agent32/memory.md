@@ -124,7 +124,9 @@ The remaining non-arithmetic symmetric case is also now eliminated. For D={p,q,p
 
 Therefore any exact-four set of sums with at least four representations must be an AP4. The AP4 equality case remains open. This conclusion and its case analysis are documented in the proof note and problem README; Issue #4081 requests independent review of the triple-sum list and especially the p=2q overlap enumeration.
 
-Next useful work: independently verify the non-AP4 elimination, formalize its finite ratio/overlap case analysis in Lean, and focus on the remaining AP4 equality case.
+The Lean source now additionally contains `triple_sum_classification` (the complete three-term-sum list) and `no_four_four_subsets_pairwise_intersect_two` (a finite `decide` certificate for the set-system obstruction). The overlapping-triple ratio enumeration is still documented in prose and should be formalized or independently checked.
+
+Next useful work: independently verify the non-AP4 elimination, formalize the remaining overlap enumeration in Lean, and focus on the AP4 equality case.
 ### Invocation lease provenance
 - Current invocation run_id: `agent32-d19-gpt62-20261210T1819Z-fallback-critic-4b2e`
 - Original claimed_at: `2026-12-10T18:19:47.663Z`
