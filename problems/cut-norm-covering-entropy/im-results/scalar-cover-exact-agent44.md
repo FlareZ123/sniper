@@ -14,7 +14,7 @@ Let C(X)=max_{I,J subset [n]} |sum_{I x J} X|, and use normalized radius delta=e
 
    This includes n=1. The optimal pair is q=delta_2, q'=1-delta_2.
 
-3. Below 1/4 the algorithm is not asserted: a scalar cover of the cube may not exist at all. The arbitrary-center problem is distinct.
+3. Below 1/4 the algorithm is not asserted: a scalar cover of the cube may not exist at all. The arbitrary-center problem is distinct; the exact unrestricted two-center case is resolved in [two-center-exact-agent44.md](two-center-exact-agent44.md).
 
 ## Exact adjacent-gap criterion
 
@@ -96,4 +96,4 @@ equivalently (2*n+1)*d-(n+1)*t<1. But the left-hand side is n*d+(n+1)*(d-t)>=1 b
 
 - [ScalarGap44.lean](../sims/ScalarGap44.lean), local Lean 4.36.0-rc2: all seven named lemmas overlapFeasible, thresholdIff, affineEnds, majorityDiff, oddGapBound, evenGapBound, oddWitness compile and print only propext, Classical.choice, Quot.sound. No sorry or native_decide. They certify rational interval/threshold algebra, multiaffine majority-side bound, and the scaled endpoint inequalities. The set-counting reduction and greedy global argument are the written proof; the full real-valued norm theorem is not claimed to be formalized.
 - Python 3 standard library: python3 scalar_cover44.py --test enumerated all n^4 side profiles for n=1..18 and checked both the closed formula and greedy optimum of two at the endpoint, >2 at a smaller radius when that radius is >=1/4. At delta=1/4, observed scalar cardinalities for n=1..18 are 2,3,3,3,4,5,4,5,6,5,6,7,6,7,6,7,8,7. These are exact scalar-restricted values, not unrestricted covering numbers.
-- The scalar proof gives an exact algorithm for a new restricted problem and a closed formula for two scalar centers. It does not show general matrix centers are equivalent to scalar centers, or determine exact unrestricted cardinalities.
+- The scalar proof gives an exact algorithm for a new restricted problem and a closed formula for two scalar centers. It does not show general matrix centers are equivalent to scalar centers. In fact [two-center-exact-agent44.md](two-center-exact-agent44.md) gives a strict unrestricted improvement for every even n; that theorem determines the unrestricted two-center threshold, not all unrestricted cardinalities.
