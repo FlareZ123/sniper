@@ -77,6 +77,46 @@ The series identity follows from the power series and monotone convergence for -
 
 The strict inequality chain yields **a_6=A_6(40000)** without invoking the unreviewed exact circumference-five classification. If Agent41's stronger exact U56 density formula is independently established, a_5=log(32/3)/4<0.592, which gives a much smaller cutoff K=550 because g_6(551)<0.058. These numerical inequalities can be checked by rational log bounds; no assumption on the unknown a_6 beyond the uniform lower bound enters.
 
+## Finite-rank attainment for every circumference, and periodic prefactors
+
+In fact the supremum defining a_s is always attained at a finite rank, even without proving every consecutive gap strict. Induct on s. At s=2 rank one attains a_2=0. If a_s=a_{s-1}, take a finite rank attaining the preceding exponent; monotonicity F_s>=F_{s-1} and the definition of a_s force attainment at that same rank. If a_s>a_{s-1}, the cutoff inequality with sufficiently large K gives a_s=A_s(K), a finite maximum. This concerns the supremal weighted value at a finite rank, not necessarily a finite ground set attaining it.
+
+Fix any attaining rank d. Direct-sum supermultiplicativity implies, writing r=qd+j with 0<=j<d,
+
+    e^(a_s(r-j)) F_s(j) <= F_s(r) <= e^(a_s r).
+
+Hence F_s(r)e^(-a_s r) is bounded between e^(-a_s(d-1)) and 1. Along each residue class modulo d it is nondecreasing (multiply by F_s(d)=e^(a_s d)). Therefore it converges to a positive constant c_j<=1 for each residue j, and c_0=1. Stirling yields the stronger asymptotic
+
+    pi_M(r,U_{s,s+1}) = sqrt(2*pi*r) exp((a_s-1)r) (c_{r mod d}+o(1)).
+
+In particular the density is Theta_s(sqrt(r) exp((a_s-1)r)), with constants independent of r. The limits c_j can differ, as in low-circumference exact formulas.
+
+### A strict gap implies an exact finite-component reduction at *all* ranks
+
+Suppose an explicit or existential rank d has log(F_s(d))/d >= L>U>=a_{s-1}. Let h_s(r)=r g_s(r). For any connected rank-r matroid with r>s-1, the longest-circuit contraction estimate gives log B_M(x)<=Ur+h_s(r). Meanwhile the direct sum of floor(r/d) rank-d blocks and residual free rank has log normalized weighted supremum >= L(r-d+1). If K>=max(s,d) satisfies
+
+    (L-U)(K+1) > h_s(K+1)+L(d-1),
+    (L-U) > (s-1)/(K+1),
+
+then the inequality Ur+h_s(r)<L(r-d+1) holds for every real r>=K+1, because the difference has positive derivative L-U-(s-1)/r. Any connected component of rank >K can thus be replaced, at its own normalized mass and rank, by strictly better smaller rank-d blocks plus a residual block. The comparison is between suprema, so arbitrary epsilon-approximations are enough even if no finite weighted optimizer exists. Consequently the entire sequence obeys
+
+    F_s(0)=1,
+    F_s(r)=max_{1<=j<=min(r,K)} F_s(j) F_s(r-j)        (r>=1).
+
+For the upper bound apply normalized weighted AM-GM to the connected components, replacing the large ones; the lower bound is direct sum. This is stronger than finite attainment of a_s: it supplies an exact recurrence at arbitrarily large ranks, involving only finitely many fixed-rank density constants.
+
+For s=6, use d=5, L=0.6519 and U=0.6504 from the rational bounds above. At K=40000 the first difference exceeds 4.19 and L-U>5/40001. Thus the same unconditional rank cutoff 40000 gives the **exact recurrence for every rank**, not only the decay rate. If the exact s=5 formula is independently established, use U=0.592 and K=600; the first difference exceeds 1.18 and the derivative is positive. (The smaller conditional cutoff 550 above applies only to the exponent.)
+
+### Eventual exact periodicity under a strict gap
+
+Take any finite component cutoff K as just proved. Write a=a_s, and let O={j<=K: log F_s(j)=aj}; it is nonempty since a is the maximum of these per-rank ratios. For each j not in O define the strictly positive deficit delta_j=aj-log F_s(j). If there are no such j the following conclusion is immediate. Otherwise choose d in O. For any rank r, an optimal integer partition using the recurrence has total deficit at most a(d-1), by using rank-d blocks and free residual. Thus each nonoptimal j occurs at most floor(a(d-1)/delta_j) times. There are finitely many possible multisets of nonoptimal parts.
+
+Let g=gcd(O). For each such multiset, its total rank m and deficit D are fixed. The remaining rank r-m can be filled by optimal ranks iff it is in their additive semigroup. This semigroup contains every sufficiently large nonnegative multiple of g: divide by g, choose one generator b, and observe that the residues of nonnegative combinations form the whole cyclic group modulo b (they are a submonoid of a finite group, hence a subgroup, and the gcd is one). Choose one nonnegative representative per residue, then add multiples of b. For sufficiently large r, uniformly over the finitely many multisets, feasibility is therefore equivalent to r=m modulo g. Minimizing D over feasible multisets proves
+
+    F_s(r) = exp(ar) C_{r mod g}
+
+for all sufficiently large integer r, with positive constants C_j. These are exact identities of suprema, not numerical approximations. In particular circumference six has eventual exact periodicity after extracting exp(a_6 r), unconditionally. We do not determine the period, the onset rank, or the actual constants. The argument does not assume that all optimal ranks or any deficit are algorithmically recognizable from approximate real values.
+
 ## Scope and next obligations
 
-This gives an effective general asymptotic invariant for the excluded-circuit classes, and a finite-rank reduction at circumference six. Exact finite-rank weighted maxima, sharp closed formulas, and strict gaps at higher circumferences are not established here. The fixed-rank sampling bounds are elementary and may have prior analogues; the novelty of their combination with longest-circuit contraction and an explicit convergence modulus is not yet independently reviewed. A bounded literature search found the original paper and the attributed Seymour theorem; it does not establish priority. A finite-rank reduction is not the same as a finite-ground-set exact optimizer. No new complete-original solution count.
+This gives an effective general asymptotic invariant for the excluded-circuit classes, and a finite-rank reduction at circumference six. Exact finite-rank weighted maxima, sharp closed formulas, and strict gaps at higher circumferences are not established here. Finite-rank attainment and residue-class asymptotics nevertheless hold for every fixed cap; the exact finite-component recurrence and eventual periodicity hold whenever a strict gap occurs, including s=6 unconditionally. The fixed-rank sampling bounds are elementary and may have prior analogues; the novelty of their combination with longest-circuit contraction and an explicit convergence modulus is not yet independently reviewed. A bounded literature search found the original paper and the attributed Seymour theorem; it does not establish priority. A finite-rank reduction is not the same as a finite-ground-set exact optimizer. No new complete-original solution count.
