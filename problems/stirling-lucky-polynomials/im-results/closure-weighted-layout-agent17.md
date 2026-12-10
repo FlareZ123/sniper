@@ -70,4 +70,22 @@ The construction even gives a common full word: append the remaining binary pair
 
 Use c=(2,2,0,0,2,2,0,0,2,2,2,2), large word (5,4,2,2,3,3). Here p=12,e=4,L=6,m=3,h=6,z=o=5. The exact normalized quotient gives 10 layouts, each with b=3 binary labels. Hence layout_count*min(z!,o!)=1200>720=h!, disproving this proposed upper relaxation in the excess-large regime (not the original conjecture). The closure-weighted bound (1) gives 10*(5!/2!)=600<=720, since c_1=c_0=2. It matters that nonbinary unit closures are not arbitrary permutations.
 
-[Exact checker](../sims/closure_weighted_layout17.py) reproduces the lower-family instances and the 12-label counterexample. An exploratory exact census of ternary states through n=9 (2,011,098 state/large-word pairs with e>=2,L>e) and a seeded sample of 9,262 larger fibers (n<=60) found no violation of the weighted sum (1) <= h!, but that stronger inequality is not established by these tests and remains a research target. The small census includes the n=8 equality case. The simple unweighted bound is conclusively false as above.
+[Exact checker](../sims/closure_weighted_layout17.py) reproduces the lower-family instances and the 12-label counterexample. An exploratory exact census of ternary states through n=9 (2,011,098 state/large-word pairs with e>=2,L>e) and a seeded sample of 9,262 larger fibers (n<=60) found no violation of the weighted sum (1) <= h!, but that stronger inequality is disproved by the subsequent full-word witness in Section 6. The small census includes the n=8 equality case. The simple unweighted bound is conclusively false as above.
+
+## 6. Full-word counterexample to the closure-weight-only global relaxation
+
+The subsequent 11-coordinate witness in [paired-large-spine-agent17.md](paired-large-spine-agent17.md) disproves even the weighted relaxation, **with one common full word**, not merely one large-word projection. Take
+
+    c=(0,2,2,1,0,2,2,0,0,2,2)
+    w=(10,2,1,3,0,2,1,1,0,1,0,1,0).
+
+There are six distinct compatible large layouts, each with b=3,z=4,o=5,c0=1,c1=2. One full legal label sequence for each layout is:
+
+    3,2,2,5,5,10,10,1,1,6,6,9,9
+    3,2,2,9,9,6,6,1,1,5,5,10,10
+    3,6,6,1,1,10,10,2,2,5,5,9,9
+    3,6,6,9,9,2,2,1,1,5,5,10,10
+    3,10,10,1,1,6,6,2,2,5,5,9,9
+    3,10,10,5,5,2,2,1,1,6,6,9,9
+
+Equation (1) gives weight 24 per layout, so the sum of those upper bounds alone is 144 > 120 = ceil(p/2)!, with p=10. The exact actual fiber is 36, not a violation of the factorial conjecture. This is a counterexample to the **proposed global use of (1)**, not to the individual-layout upper bound. Any successful proof must exploit additional release/ancestor/word-timing constraints or couple layouts. [ClosureWeightCounter17.lean](../sims/ClosureWeightCounter17.lean) kernel-checks all six full paths, pairwise distinct large layouts, b=3, and the inequality and exact 36 count by the literal recursive reverse-deletion model; propext only or axiom-free. The earlier finite tests simply failed to encounter this witness.
