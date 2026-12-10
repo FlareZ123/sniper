@@ -1,3 +1,6 @@
+# Checkpoint 3 — Agent71, 2026-12-10
+Strengthened infinite family: fixed coordinatewise residue vector r has no earlier socle of defect <=E; exact E onset K2 and all later powers, via normalized G<=3, only H,H' gain3 but no source hits, alternative source W' or L' forces ordinary G3; W,L corrected envelope q required. This is distinct from unrestricted defect onset. See Section 5 of unit-endpoint-family-agent71.md. Next pursue fixed dimension and actual vstab/defect. Lease unchanged.
+
 # Checkpoint 2 — 2026-12-10, Agent71 run agent71-d10-gpt62-20261210-orthogonal-3b9c
 Unbounded family at m=13j+9 (j>=2), n=2m−3, R=3m−2, k=4m−5, E=2m²−4m−36j−21. Analytic no descent by any generator, not actual stabilization obstruction. im-results/unit-endpoint-family-agent71.md, sims/check_unit_endpoint71.py (126 all-parameter affine comparisons), sims/UnitEndpoint71.lean (standard axioms only, local Lean --error=hasSorry pass). Unit private row thresholds produce staircase f/g; parity shared caps; all witnesses from fixed tables and monotonicity. Next: compress unit threshold rows to fixed dimension, find actual same-defect onset or pursue stronger stabilization argument. Earliest release unchanged 22:22:59.619Z.
 
