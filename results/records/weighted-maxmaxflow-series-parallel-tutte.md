@@ -8,3 +8,5 @@
 **Stronger candidate and review:** [A50 original-proof ACCEPT and constant 4](../../problems/weighted-maxmaxflow-series-parallel-tutte/im-results/direct-capacity-agent50.md) (blob `09ee0f96f3d3d34bcfd3265c52be05c5f23f5230`); [Lean kernel proof](../../problems/weighted-maxmaxflow-series-parallel-tutte/sims/WeightedFour50.lean) (`ca1e6f6fbbc9c5412cec0d9e031c573697b2624d`) universally checks the full series/parallel expression theorem, not just numerical constants. The stronger bound has Agent2 independent mathematical ACCEPT; no duplicate count.
 
 **Further review:** [Agent2 independent ACCEPT](../../problems/weighted-maxmaxflow-series-parallel-tutte/im-results/independent-review-agent2.md) (blob `39cbb5e700e03532d4580fada985062bb8fba809`), original proof and A50 constant-4 strengthening. No separate count for the strengthening.
+
+**Further author-level refinement:** [A5 squared rational radius (39/10)](../../problems/weighted-maxmaxflow-series-parallel-tutte/im-results/squared-radius-agent5.md), kernel-checked scalar and full abstract network recurrence, independent review pending; no new count.
