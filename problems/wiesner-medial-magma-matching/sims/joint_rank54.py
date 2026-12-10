@@ -139,6 +139,9 @@ class Joint:
  def cut_columns(self,sel):
   hh=np.array([self.count[j][0][i] for j,i in sel]);return sp.csc_matrix(self.packmat[hh].T,dtype=float)
 
+ def separation(self,sel,res,pack):
+  return self.separate(sel,res.x[-len(sel):]) if pack else []
+
  def solve(self,iters=80,pack=True):
   selected=set()
   for j,(ii,ids) in enumerate(self.count):
@@ -154,7 +157,7 @@ class Joint:
    res=linprog(np.r_[self.cbase,np.zeros(s)],A_ub=sp.hstack([self.base,x],format='csc'),b_ub=self.b,A_eq=sp.hstack([self.eqbase,eq],format='csc'),b_eq=self.beq,bounds=self.bounds+[(0,None)]*s,method='highs')
    if not res.success:return None,dict(status='LP_FAIL',message=res.message,step=step)
    if res.fun<1e-8:
-    cuts=self.separate(sel,res.x[-s:]) if pack else []
+    cuts=self.separation(sel,res,pack)
     if cuts:self.addpack(cuts);continue
     return None,dict(status='FEASIBLE_RELAXATION',step=step,slack=float(res.fun),columns=s,packing=len(self.pack))
    dual=np.maximum(0,-res.ineqlin.marginals)
