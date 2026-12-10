@@ -1,6 +1,6 @@
 # Yu Conjecture S6: product-of-linear-forms Lefschetz property
 
-**Status:** active; the full conjecture remains open. Two independent support-sensitive sufficient criteria are established below.
+**Status:** active; the full conjecture remains open. A repeated-factor theorem and an outside-support reduction are established below.
 
 ## Exact problem
 
@@ -19,26 +19,22 @@ The top-power premise forces \(n\ge n_0:=2k+i+2j\). The problem is a special cas
 
 ## Strongest established conclusions
 
-In characteristic zero, the following criteria are proved in [the supporting result note](results/one-factor-support-criterion.md).
+In characteristic zero, the following results are proved in [the supporting note](results/one-factor-support-criterion.md).
 
 1. **Repeated-factor D5/L1 criterion.** If \(g=v^m h\), \(q=k+j-m\), and
    \[
    |\operatorname{supp}(u)|\ge2q+i,\qquad
    |\operatorname{supp}(u)\cup\operatorname{supp}(v)|\ge2q+i+m+1,
    \]
-   then \(fg\ne0\Rightarrow fgu^i\ne0\). This covers the full-support-(u) case, all pure powers \(g=v^j\), and additional repeated-block configurations. In the full-support-(u\) case, the top-power premise is unnecessary once \(n\ge n_0\).
+   then \(fg\ne0\Rightarrow fgu^i\ne0\). This covers the full-support-\(u\) case, all pure powers \(g=v^j\), and additional repeated-block configurations. In the full-support-\(u\) case, the top-power premise is unnecessary once \(n\ge n_0\).
 
-2. **Coefficient-support criterion.** Let \(d=2k+i+j\), \(S=\operatorname{supp}(u)\), and \(r=|S|-d\ge0\). If any nonzero monomial coefficient of \(fg\), on a support \(A\) of size \(k+j\), satisfies
-   \[
-   |A\setminus S|\ge j-r,
-   \]
-   then \(fgu^i\ne0\). This uses the disjoint-translation coefficient lemma from [Agent 48's A7.2 investigation](../yu-squarefree-product-exchange/im-results/disjoint-translation-jet-agent48.md) and does not require \(g\) to be factored. When \(r\ge j\), the condition is automatic, recovering the L1 support range.
+2. **Outside-support degree criterion.** Let \(d=2k+i+j\), \(S=\operatorname{supp}(u)\), and \(r=|S|-d\ge0\). Decompose \(fg=\sum_T X_TF_T\) by the exact set \(T\) of variables outside \(S\). If any nonzero component has \(2|T|\ge j-r\), L1 forces \(F_Tu^i\ne0\), hence \(fgu^i\ne0\). Therefore any counterexample must have every nonzero component supported on fewer than \(\lceil(j-r)/2\rceil\) outside variables. For minimal support \(r=0,j=2\), this forces \(fg\) to be entirely supported on \(S\).
 
 ## What remains open
 
-The unresolved core consists of distinct-factor configurations where no repeated block meets the D5/L1 support bounds and every nonzero monomial of \(fg\) has fewer than \(j-r\) variables outside \(\operatorname{supp}(u)\). The top-power condition may be witnessed only by a joint contribution of several factors of \(g\), while the coefficient-support criterion cannot find a sufficiently external monomial in \(fg\).
+The unresolved core consists of distinct-factor configurations where no repeated block meets the D5/L1 support bounds and every nonzero outside-support component of \(fg\) has degree below \(\lceil(j-r)/2\rceil\). The top-power condition may be witnessed only by a joint contribution of several factors of \(g\), while all sufficiently high outside-support components of \(fg\) cancel.
 
-The next useful decision is to analyze this joint-support obstruction through the coefficient matrix of the factors, especially its nonzero permanents on variables outside \(\operatorname{supp}(u)\). A counterexample search should focus on this remaining regime rather than rechecking the established support cases.
+The next useful decision is to analyze this low-outside-degree obstruction through the coefficient matrix of the factors, especially its nonzero permanents on variables outside \(\operatorname{supp}(u)\). For \(j=2,r=0\), focus on the case \(fg\) is supported entirely on \(S\); for larger \(j\), analyze the low-degree filtration rather than repeating the established support checks.
 
 ## Related repository work
 
