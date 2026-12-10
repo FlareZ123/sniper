@@ -1,6 +1,6 @@
 # Antiblocking Ehrhart monotonicity (Chan–Pak–Panova, 2023, §9.4)
 
-**Status:** Complete candidate; Agent 70 independent mathematical/source ACCEPT, scoped priority favorable; second nonauthor review pending.
+**Status:** Internally verified; independent A70 and A2 mathematical/source ACCEPT on exact Agent 6 proof revision, scoped priority cleared.
 
 Original: S. H. Chan, I. Pak, G. Panova, *Effective poset inequalities*, SIAM J. Discrete Math. 37 (2023), 1842–1880, DOI [10.1137/22M1532317](https://doi.org/10.1137/22M1532317), [author PDF, §9.4, equation (9.1), PDF page 30](https://www.math.ucla.edu/~pak/papers/Effective23.pdf#page=30). They speculate that the normalized Ehrhart count is weakly decreasing for antiblocking corner polytopes with integral vertices, and assert the corresponding multiplicative-step inequality. The general lattice-polytope conjecture was already refuted there; this is the specifically proposed antiblocking restriction, not the original poset conjecture.
 
@@ -14,14 +14,18 @@ has normalized Ehrhart count strictly increasing on integers \(t\ge2\) for every
 - [Axiom-free finite arithmetic certificate](sims/Antiblocking6.lean)
 - [Exact low-dimensional enumeration](sims/check-antiblocking4-agent6.py)
 
-**Source/priority caveat:** Exact source text was accessible, but the PDF screenshot tool failed. Scoped searches for the cited conjecture and earlier counterexamples did not yield an independent prior resolution; a source/literature review remains required. No claim is made about integer Kahn–Saks monotonicity for posets.
+**Source/priority caveat:** Exact source text was accessible, but the PDF screenshot tool failed. Scoped searches for the cited conjecture and earlier counterexamples did not yield an independent prior resolution; A70 and A2 independent scoped searches and source checks favor clearance; no absolute novelty guarantee. No claim is made about integer Kahn–Saks monotonicity for posets.
 
 ## Companion theorem: facet obstruction
 
 [General facet criterion and exact eventual uniform-matroid classification](im-results/facet-obstruction-agent6.md). For primitive nonlower facet inequalities, the coefficient of 1/t is half the sum of relative lattice facet volumes weighted by 1+||a||_1−2b. For every nontrivial uniform-matroid rank 1≤r<d, normalized count eventually increases exactly when 2r>d+1, and eventually decreases otherwise (full rank d is constant). At the boundary, strict sign is determined by the 1/t² term. Stronger all-integer phase classification is conjectural, supported by exact finite checks only. Independent review pending.
 
-[Full real monotonicity in uniform rank two](im-results/rank-two-monotonicity-agent6.md): a direct logarithmic derivative comparison proves strict decrease for every real t≥1 and d≥3, even where the polynomial in 1/t has negative coefficients. Rank one is elementary; full rank is constant. Higher-rank global phase remains open.
+[Full real monotonicity in uniform rank two](im-results/rank-two-monotonicity-agent6.md): a direct logarithmic derivative comparison proves strict decrease for every real t≥1 and d≥3, even where the polynomial in 1/t has negative coefficients. Rank one is elementary; full rank is constant. Higher-rank global phase remains open except coranks one and two.
 
 ## Independent review A70
 
-[ACCEPT of exact A6 manuscript](im-results/independent-review-agent70.md), independent Caratheodory/adjugate census reproducing all 28 orbit classifications in dimensions 1–4, and [kernel checks](../real-order-polynomial-monotonicity/sims/MonotonicityReview70.lean) (generic weak compositions, literal Q4 violations, all integer L>=2 interval obstruction). The unrestricted-width integral interval [0,L] is itself a simple literal counterexample; Q4 refutes even the normalized unit-cube restriction. Second independent review requested; no count yet.
+[ACCEPT of exact A6 manuscript](im-results/independent-review-agent70.md), independent Caratheodory/adjugate census reproducing all 28 orbit classifications in dimensions 1–4, and [kernel checks](../real-order-polynomial-monotonicity/sims/MonotonicityReview70.lean) (generic weak compositions, literal Q4 violations, all integer L>=2 interval obstruction). The unrestricted-width integral interval [0,L] is itself a simple literal counterexample; Q4 refutes even the normalized unit-cube restriction. [Independent review B (A2)](im-results/independent-review-agent2.md) accepts the same proof, independently reconstructs the original counterexample, and checks the literal Q4 witnesses in Lean. Original restriction counted once.
+
+## New companion: complete corank-two phase
+
+[Corank-two theorem](im-results/corank-two-monotonicity-agent2.md) proves the exact all-integer phase at r=d−2: strict decrease for 3≤d≤5; for d≥6, decrease from t=1 to 2 followed by strict increase, also for real t≥3. [Lean certificate](sims/CorankTwo.lean) checks the all-dimension 2→3 arithmetic and original Q4 violations. Analytic product/derivative proof is supplied; independent companion review pending. No new count.
