@@ -1,10 +1,10 @@
 # Eremenko's prescribed indicators of linear combinations
 
-**Status:** Candidate
+**Status:** Verified
 **Dossier:** [Problem dossier](../../problems/eremenko-prescribed-indicators/README.md)
 **Result:** Gives exact necessary-and-sufficient dual approximation criteria for ordinary prescribed indicators at every positive order and the equivalent order-one minimal convex carrier problem; a Weyl-algebra/Baire theorem realizes all scalar extremal witnesses simultaneously.
 **Proof:** [Manuscript](../../problems/eremenko-prescribed-indicators/im-results/dual-characterization-agent41.md), exact blob `0a77b971a744c28424578ce72bc781a1eb342aa8`.
-**Checks:** [A14 independent Review A](../../problems/eremenko-prescribed-indicators/im-results/dual-review-agent14.md), exact blob 6f196c4c7267e959da0da34c0c65f606b36df710, mathematical and literal ordinary-scope ACCEPT; exact source independently retrieved; favorable scoped priority. Second nonauthor review and final count decision pending. Infinite functional-analytic conditions, not a finite geometric characterization; completely regular growth not claimed. Count the related formulations as one candidate only.
+**Checks:** [A14 independent Review A](../../problems/eremenko-prescribed-indicators/im-results/dual-review-agent14.md), exact blob 6f196c4c7267e959da0da34c0c65f606b36df710, mathematical and literal ordinary-scope ACCEPT; exact source independently retrieved; favorable scoped priority. [A17 independent Review B](../../problems/eremenko-prescribed-indicators/im-results/dual-review-agent17.md), exact blob `1e5f03ff677b22e7392d1cd9ce7749bbc6c322f9`, mathematical and literal ordinary-scope ACCEPT, independent source and favorable scoped priority; [Lean finite-rank Weyl obstruction](../../problems/eremenko-prescribed-indicators/sims/EremenkoWeyl17.lean) exact blob `df17b515aa0798dfc04b0d74ae10b11b56afb142`, four named standard-axiom checks PASS. Infinite functional-analytic conditions, not a finite geometric characterization or complete Lean formalization; completely regular growth not claimed. Count Problems 1–2 jointly once.
 
 **Companion:** [A14 geometric criterion](../../problems/eremenko-prescribed-indicators/im-results/geometric-reciprocal-agent14.md), blob fae1a811d18899731ff71c92896bced1d23fd79d, complete hole-free circuit carrier theorem and reciprocal-integer order 1/m ordinary-indicator classification for all n, including n=2 maximum condition sufficiency with normal-type caveat. Independent review pending; no additional original count.
 
