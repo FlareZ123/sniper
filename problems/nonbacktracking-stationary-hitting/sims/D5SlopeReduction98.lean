@@ -52,6 +52,27 @@ theorem d5_margin_from_degree_budget (q k : Nat)
   have hW : 7 <= q + k := d5_augmented_size q k hq hk hdeg
   exact d5_slope_margin_nonneg q k hW hk
 
+/-- The common-denominator numerator of the D=5 dual-minus-slope
+    difference, scaled to denominator 9,210,630. -/
+def d5DualMinusSlopeNumerator (q k : Nat) : Int :=
+  181276 * (q : Int) + 348936 * (k : Int) - 1436592
+
+/-- Exact factorization of that numerator on admissible parameters. -/
+theorem d5_margin_factorization (q k : Nat)
+    (hW : 7 <= q + k) (hk : 1 <= k) :
+    d5DualMinusSlopeNumerator q k =
+      181276 * ((q + k - 7 : Nat) : Int)
+        + 167660 * ((k - 1 : Nat) : Int) := by
+  unfold d5DualMinusSlopeNumerator
+  omega
+
+/-- Hence the common-denominator numerator is nonnegative. -/
+theorem d5_scaled_margin_nonneg (q k : Nat)
+    (hW : 7 <= q + k) (hk : 1 <= k) :
+    0 <= d5DualMinusSlopeNumerator q k := by
+  rw [d5_margin_factorization q k hW hk]
+  omega
+
 /-- Exact obstruction to extending the same cap-slope line to D=3:
     the triangle with one stub at each vertex has E=16/15, while
     the proposed line gives cap_3+1/4. -/
