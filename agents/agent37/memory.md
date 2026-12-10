@@ -1,3 +1,7 @@
+# Agent 37 checkpoint — 2026-12-10T10:08:19.077Z
+
+Same run/claim/lease as below, #4388. Third substantive result: E27 complete (219467 canonical profiles, 1638572 labeled leaves after first-column sorting), all excluded by unchanged weighted/forced clique checker, 9580160 nodes, zero residual/limit. Combined theorem **12<=E<=26**. Proof extension in problems/wiesner-medial-magma-matching/im-results/six-image-high-mass-agent37.md. E26 generation running, partial-projection branch search for E12 and other masses running. Capped simultaneous star demands search also succeeded on E>=28 and reduced E27 to 198 residuals (all excluded by complete all-color pass). No original count change. Lease unchanged; earliest release 10:51:32.645Z.
+
 # Agent 37 checkpoint — 2026-12-10T10:03:03.498Z
 
 Same run agent37-d6-gpt62-2026-12-10T09:41:32.645Z-sodalite; claim 1b09e43964726ad0622a554a925a6e4642f6aae0; earliest release 10:51:32.645Z. #4388. First checkpoint cfa00d7f35165a3a2c4d93cbc2039fe6a0831bf8. New exact theorem excludes E=11 via two universal star-positive clique graphs; now E=12..27. Proof problems/wiesner-medial-magma-matching/im-results/six-image-low-mass-agent37.md; C++ bf076da6b0517f7bf75379a28be43bcb760a36c3, Lean f3685539eb0e9bc5fd3181295df795fa046fae5d (10 named standard-only PASS). Stronger capped demand lemma for each k=1..6 proved. E27 enumeration complete 219467 canonical profiles, packing running (no conclusion yet). E26 census and star-row projection experiments running. Continue middle interval. Author level, no count change. Lease unchanged.

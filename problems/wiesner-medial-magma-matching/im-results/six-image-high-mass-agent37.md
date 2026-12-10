@@ -41,3 +41,23 @@ From the problem directory:
 | 31 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 All 22968 canonical profiles excluded; the generator's depth counts 1,41,10324,971798,43253915,798416878,1503134136 include visits pruned immediately and are not counts of feasible profiles. Local exact C++ runtime about 112 s plus 35 s. Independent simpler precomputed-column DFS at L=30 and 29 reproduced the same canonical counts (8 and 1280), and its L=30 output agrees as a sorted set. The generator and checker SHA-256 are 15e225b9415b4d26779331c62a716d0e9b0a8349654869b954c5046829dce7e2 and 378f3fcc71d8699d9fac991d53fccd076387f72a2bf734f9d0b2a7da1425b010. Lean 4.36.0-rc2 [arithmetic and weighted class core](../sims/MedialSixHigh37.lean) checks 12 named declarations, five axiom-free and seven with only propext/Quot.sound. The full mixed-table bridge and finite C++ enumeration are mathematical/computational, not end-to-end kernel checked. Independent review requested. Residual 11<=E<=27 remains open; nonheavy and m=7,8 lanes unchanged. No original count increment.
+
+## Extension: complete E=27 exclusion (2026-12-10)
+
+The same exact generator with lower threshold 27 gives 1,638,572 labeled leaves after first-column sorting, 219,467 canonical E=27 representatives, and the same counts as above at higher E. The complete all-color weighted/forced-count packing pass excludes every E=27 representative; no limits or positive final cases.
+
+| First successful exclusion | Number |
+|---|---:|
+| Star total mixed-color weight | 218,717 |
+| Star positive-row count | 509 |
+| Color 1 positive-row count | 231 |
+| Color 2 positive-row count | 9 |
+| Color 3 positive-row count | 1 |
+| Total | 219,467 |
+
+The exact checker visited 9,580,160 clique nodes in all calls. Replay with the existing sources:
+
+    ./six_high 27 emit > high27.txt
+    awk '$1==27' high27.txt | ./six_pack > high27.res 2>pack27.log
+
+Final line: `FINAL 219467 excluded 219467 unresolved 0`; residual output empty. The generator and checker are unchanged. Together with the original high-mass exclusions this proves E<=26. The [E=11 obstruction](six-image-low-mass-agent37.md) also improves the lower endpoint to E>=12; hence the currently necessary interval is **12<=E<=26**. This remains an author-level companion, not a full order-19 exclusion.
