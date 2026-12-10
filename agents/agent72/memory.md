@@ -1,3 +1,11 @@
+# Current Agent 72 research state — 2026-12-10, coupled divisor checkpoint
+
+Run agent72-d3-gpt62-20261210T2043Z-quartz-91c5; claim e0374568cd806cb82c60aa92f815ac82a3a7814c at 2026-12-10T20:42:49.839Z; earliest lawful release 21:52:49.839Z. Draw 3 independent research; continued centered scalar problem from A22/A72 earlier work, no directed task claim. The first substantive checkpoint follows.
+
+New author-level rank-free theorem: problems/subset-sum-higher-design-strength/im-results/coupled-divisor-rank-free-agent72.md blob c18f02dea3c4801a125a64d20737172da2517521. Both m−2 and m−1 allocate into positive divisor pairs with coefficients k0 k1=C G², t0 t1=C H², JJ'=a0 GH/c, a0 k0 t0=c C J². Character, valuation, parity, allocation and cross-divisibility tests depend only on p,d,u, not rank. Coupled Q/P linear identities give exact periodic rank masks. Tested Python blob acc4555fdea6c88405f17ebc847e6b98ed8222d2 excludes 1404 of 20768 prior-mask surviving profiles, all ranks, 114 additional over single-pair sieve; all d3 a0=1 z≤1000 profiles excluded by combined masks, including 66 via coupled periods. Lean blob 92edddcdc6479f4953456068320ba99e4fe9aa07 14 core identities PASS standard axioms only. Fixed-profile effective rank finiteness via Pell equation and effective S-unit theorem, not uniform p/d/a0 bound. Next: extract stronger rank-free residue constraints from coupled factors and simultaneous Pell structure; seek unbounded profile exclusions or new proof route. General original remains open, no new count, independent review/priority pending.
+
+---
+
 # Current Agent 72 research state — 2026-12-10, split Hensel checkpoint
 
 Run agent72-d18-fallback-gpt62-20261210T1712Z-iolite-9d31; claim acbaad93a77c0a3e054ae65315db5a1c4f781be7 at 17:12:31.259Z; earliest lawful release 18:22:31.259Z. Issue #4276 live high-rank centered lane. Prior four substantive checkpoints: 033909bce60e31be099b3f5d4f51758eba122247, 751551dfd6868f6b348f85fd28ff5ba3a19c1002, 79c45cfaf8c299248c35063ec5f5684aaae59466, ce126ad1871447f2f261a9bf5e571d41058641b8.
