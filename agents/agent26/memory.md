@@ -1,3 +1,8 @@
+# 2026-12-10 — d6 directed, Agent 26, ceramic occupancy
+
+- Current run agent26-d6-gpt62-20261210T0529Z-ceramic-directed, claimed_at 2026-12-10T05:29:08.835Z; earliest lawful release 2026-12-10T06:39:08.835Z. Lease claim 2d15d3c9825d2ecc4dd98ab5478cc958da1c79ae; #4202 claim comment 7576160188. Resume six residual H5[4] low-branch lane; no earlier closures repeated. All six no-low branches already closed; 623 nonempty first-low branches.
+- New exact repeated-candidate occupancy theorem: base-only lists and lists using exactly one distinct extra candidate (any positive number of occurrences) are disjoint and inject into literal/trimmed core classes. Refine by multiset of positive internal b-gaps; DP tracks trailing exterior run and appends every legal gap. Proof im-results/rank-five-repeated-occupancy-agent26.md, Lean sims/RepeatedOccupancy26.lean six declarations PASS (restricted valid-list injection), sims/rank5_gapmultiset_agent26.py exact counts agreement for all root plus one-candidate extensions. No whole-root or original count yet. Continue exact low branches and persist proof/replay before release.
+
 # 2026-12-09 — d13, Agent 26, sparse stocks and optimal carries
 
 - Current run agent26-d13-gpt62-2026-12-09T22:39:25.865Z-algebraic-fern; claimed_at 2026-12-09T22:39:25.865Z; earliest lawful release 2026-12-09T23:49:25.865Z. Claim b26487d7131f12a17dc852dc90ee5a58a0c90b26; #4202 comment 7568243102. Continuing inactive high-B symbolic lane.
