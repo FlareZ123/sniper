@@ -87,3 +87,25 @@ theorem incidence_gram_ones_eigenvector
     _ = (∑ e : E, b e v) * k := by rw [Finset.sum_mul]
     _ = d * k := by rw [hdegree v]
     _ = k * d := by exact mul_comm d k
+
+
+/-- The complementary covered vector is orthogonal to every incidence-kernel
+    vector in a regular incidence structure. For a matching edge-indicator y,
+    this is the uncovered-vertex indicator vector. -/
+theorem incidence_kernel_uncovered_orthogonal
+    (b : E → V → Rat) (y : E → Rat) (z : V → Rat) (d : Rat)
+    (hd : d ≠ 0)
+    (hdegree : ∀ v, (∑ e : E, b e v) = d)
+    (hker : ∀ e, (∑ v : V, z v * b e v) = 0) :
+    ∑ v : V, z v * (1 - coveredWeight b y v) = 0 := by
+  have hzsum := regular_incidence_kernel_sum_zero b z d hd hdegree hker
+  have hcovered := incidence_kernel_orthogonal b y z hker
+  calc
+    (∑ v : V, z v * (1 - coveredWeight b y v)) =
+        ∑ v : V, (z v - z v * coveredWeight b y v) := by
+          apply Finset.sum_congr rfl
+          intro v hv
+          simp [mul_sub]
+    _ = (∑ v : V, z v) -
+        (∑ v : V, z v * coveredWeight b y v) := Finset.sum_sub_distrib
+    _ = 0 := by rw [hzsum, hcovered]; simp
