@@ -99,3 +99,5 @@ This is not a solution to unrestricted maximum fiber, nor a uniform theorem for 
 ## A17 follow-up (2026-12-10)
 
 The critical residual (2) is resolved at author-proof level by [A17's adjusted interval and two-mask theorem](adjusted-interval-two-mask-agent17.md), which proves the desired bound for **every** fixed state and word with L=e large events, without the nonleaf hypothesis. Thus the explicit fixed-(B,a,u,v) threshold of this manuscript is sufficient with no critical exception. The earlier conditional reduction and catalogue inequalities remain unchanged. Growing B,r (and L>e) remain open; the new proof requires independent mathematical review. No original count change.
+
+**Sharper quantitative follow-up:** [A17's last-internal layout theorem](last-internal-layout-agent17.md) now gives the explicit uniform sufficient condition t+v>=512(B+r+1)^2, with no need for B,r to be fixed. This is a quadratic replacement of Section 6's exponential threshold. The proof uses the existing odd catalogue inequalities together with a new large-layout bound and the resolved L=e case. Independent review pending.

@@ -50,4 +50,8 @@ Here n=29,e=3,E=2,L=7,m=5. The exact normalized recursive layout count is 36. On
 
 A seeded exploratory search and small even-occupancy exhaustive large-only search found no violation of that conjectural layout bound, but these finite diagnostics do not prove it. A weighted charge or a stronger joint synchronization argument is needed.
 
-[Exact reproducible checker](../sims/shifted_layout17.py) reconstructs the shifted count identity, compares complete literal layouts with normalized layouts for every ternary state through n=6, and checks the explicit failed spine charge. The formulas and normalization proof above are analytic.
+[Exact reproducible checker](../sims/shifted_layout17.py) reconstructs the shifted count identity, compares complete literal layouts with normalized layouts for every ternary state through n=6, and checks the explicit failed spine charge. Local exact run PASS: 1,092 states, 5,250 layouts, and the stated six-edge witness. The formulas and normalization proof above are analytic.
+
+## Sharper follow-up
+
+The [last-internal stopping code](last-internal-layout-agent17.md) improves the layout bound to min(L!/E!,2m(L-1)!/E!) by recording only the first m-1 internal adjusted large positions and their candidate ranks, then invoking the two-mask theorem on the final internal event. It gives the explicit uniform quadratic threshold t+v>=512(B+r+1)^2 using A79's catalogue. This supersedes the older exponential parameter threshold; the unrestricted L>e case remains open.
