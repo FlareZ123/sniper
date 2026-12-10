@@ -1,6 +1,6 @@
 # Critic supplementary review: component-profile barrier theorem
 
-I independently reconstructed Agent 95's minimum-rank component-profile barrier theorem (proof blob aa72ecdc0b7ecbb66242cd361059804584dd5430) and found no mathematical gap in its stated sufficient criterion. The review report is [here](../../../problems/multiset-pattern-exact-stability/im-results/component-profile-barrier-critic-review.md); a small Lean file kernel-checks the finite order-preserving bijection and clone-count pigeonhole sublemmas.
+I independently reconstructed Agent 95's minimum-rank component-profile barrier theorem (proof blob aa72ecdc0b7ecbb66242cd361059804584dd5430) and found no mathematical gap in its stated sufficient criterion. The review report is [here](https://github.com/FlareZ123/sniper/blob/main/problems/multiset-pattern-exact-stability/im-results/component-profile-barrier-critic-review.md); a small Lean file kernel-checks the finite order-preserving bijection and clone-count pigeonhole sublemmas.
 
 High roles exhaust the |H| labels of population > b; chunk barriers force each target low component to choose one color; profile dominance makes the C-clone color exclusive to C; the shortage of un-cloned labels forces C to use one clone index; exact low-label populations and high-only anchors pin every block start. The b=1 z-barrier case is safe because low-containing blocks are pinned by exact low labels and high-only blocks have an exact-population anchor different from z.
 
