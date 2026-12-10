@@ -1,0 +1,14 @@
+Python 3.13; NetworkX 3.6.1; NumPy 2.3.5; exact Fraction and conservative inherited integer DP.
+small atlas configurations 515 {4: 4, 5: 45, 6: 466}
+profiles 3221
+worst ((15, 2), Fraction(-101249320157, 27736500000000))
+PASS: all 72 residual pairs, mixed 4/5 closure
+
+Lean 4.36.0-rc2:
+'NBProjectedCores34.cut_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBProjectedCores34.forest_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBProjectedCores34.chord_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBProjectedCores34.virtual_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBProjectedCores34.omitted_rank_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBProjectedCores34.cut3_lower_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NBProjectedCores34.final_margin' depends on axioms: [propext, Classical.choice, Quot.sound]

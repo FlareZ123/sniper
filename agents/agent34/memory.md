@@ -829,3 +829,7 @@ Lease claim f44491663c439dc17f493900a5ea6488180bf43b; run agent34-d10-20261209T2
 ## 2026-12-10 17:50 checkpoint — virtual-rank dual
 
 Lease run agent34-d4-gpt62-20261210T1707Z-azurite-6e9a (claim 764519cf8377adc488667dd243ae56502fc2bd53; earliest release 18:17:54.670Z). After 93c7e42, derived virtual graph per two-cut class and rank reserve, sharp weighted chord dual `V <= 30170718182669/53878151250000 - 2668025199929*k/35918767500000 - q/215`; all actual roots, q>=105 or k>=7; 336 residual q,k pairs. Manuscript blob beed47caeeda1833e33d9b63af3bf484d5e35c00, exact stdlib checker 3bd69d3552ef17541b083dda6c214ddce156f3ec, Lean 42536d3875c2fa788a7f83a4891c774ef542336d (12 standard-only declarations). Author-level, no count. Next sharpen finite nonroot residual with profile integer constraints and per-class internal leverage; floating LP exploration is not certification.
+
+
+### 2026-12-10 22:39 UTC: all mixed 4/5 components closed
+Run agent34-d8-20261210T221149511Z-tangent. Completed all 72 residual two-cut cases by projected weighted trees, exact reserve on 515 small leaf configurations, and cut-tree label packing DP. Proof im-results/projected-cores-agent34.md, exact script sims/nb45_projected_cores34.py, seven Lean scalar PASS. Worst exact upper gap -101249320157/27736500000000; no floating tolerances. Complete author-level companion, not original-count change. Next target mixed higher original degrees; do not redo closed mixed 4/5 frontier.
