@@ -10,7 +10,7 @@ For k>=3 divisible by 3, let the **eligible ranks** be V_k={2,3,...,2k-2}. For a
 
 **Theorem.** A clean full-sweep word of size k with a marked triple partition gives a clean full-sweep word of size 2k with a marked triple partition. Thus for every t>=0, a(2^t k)=B(2^t k). The construction is deterministic given the marked word, with only four fixed local move words and no further search.
 
-The explicit Strehler full-sweep seeds k=9,12,15,21 all admit marked triple partitions (see [reproducible generator](../sims/recursive-even-triples-agent80.py)). In particular, the unrestricted lower bound is attained for all n=9*2^t, 12*2^t, 15*2^t, 21*2^t, t>=0. These are infinite even families for t>=1; they also give prefix seeds for the [odd-prefix recursion](agent13-odd-recursion-n30.md). The k=9 and k=12 families overlap neither in their odd factors nor with one another; the k=18 and k=24 seeds are already covered by them. We do not claim the general conjecture.
+The explicit Strehler full-sweep seeds k=9,12,15,21 all admit marked triple partitions (see [reproducible generator](../sims/recursive-even-triples-agent80.py)). In particular, the unrestricted lower bound is attained for all n=9*2^t, 12*2^t, 15*2^t, 21*2^t, t>=0. These are infinite even families for t>=1; they also give prefix seeds for the [odd-prefix recursion](agent13-odd-recursion-n30.md). The four seeds have distinct odd factors. The k=18 and k=24 seeds are already covered by the first two families. We do not claim the general conjecture.
 
 ## 1. Representation after two fine sweeps
 
@@ -77,3 +77,7 @@ Use the Strehler endpoint words from [odd-seeds.txt](odd-seeds.txt); reflect bou
 The standalone generator verifies all seed words and partitions, applies the four explicit local words without search, checks each fine move and each lifted mark, and verifies the output length and exact identity at each level. The local macro table was first discovered by exact finite BFS; all 105 possible local order/equality/bit cases also passed a separate identity-aware check. The algebraic proof above obviates trusting that search.
 
 This is stronger than the previously tested constraint lift: recursion no longer requires finding a new satisfying CSP or new triple cover at each size. It also subsumes finite companion values 48,60,72,84,96,120, and establishes for example 144,168,192,240 and infinitely many more. The 32 and 38 cases are not covered, and the verified distinct-original count remains unchanged. Independent review and prior-art search for this even marked recursion are needed.
+
+## 5. Five additional recursively marked seeds
+
+Applying the established odd-prefix construction to clean full-sweep parent sizes 14,17,20,23,29 gives sizes 27,33,39,45,57. The [additional seed generator](../sims/recursive-even-more-seeds-agent80.py) records explicit marked partitions of each of these five words, not just a successful search. The size-17 parent is the odd lift of size 9 and the size-29 parent is the odd lift of size 15. All nine odd factors 3,9,15,21,27,33,39,45,57 are distinct; hence the theorem gives nine distinct infinite dyadic families. This additional finite seed result does not assert that every odd-prefix output admits a marked partition. Each new seed has a clean word, and the same induction of Sections 1–3 applies without modification.
