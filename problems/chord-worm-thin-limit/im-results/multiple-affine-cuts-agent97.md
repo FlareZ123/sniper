@@ -67,4 +67,4 @@ is active on [159/910,1/5] and saves exactly 529/42224000. Its endpoint value at
 \frac{529}{42224000}+\frac{139129}{3118750000}
 =\frac{3762200823}{65843050000000}.
 \]
-This is only a stronger candidate roof. It requires a fresh mixed-obstruction search and complete four-cut certificate; no universal-cover claim is made for it.
+At the mixed point x=7/40, y=7/10, the four-cut combination also passes an exact two-constraint energy test: the thresholds are 23681/70000 and 1555461/5588000, the Gram data are 21/160, 21/110, 21/440, and the resulting minimum energy is strictly greater than one. This single-pair check does not establish the global four-cut cover.\n\nThis is only a stronger candidate roof. It requires a fresh mixed-obstruction search and complete four-cut certificate; no universal-cover claim is made for it.
