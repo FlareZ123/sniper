@@ -1,20 +1,27 @@
 # Borel distance-center realization — survey Problem 33
 
-**Status:** Active, rigorous substantial partial results; general problem remains open.
+**Status:** Complete positive candidate; independent mathematical reviews and scoped literature clearance pending. The theorem below strengthens the original to all coanalytic targets. No verified-count increment.
 
-## Original statement
-[Głąb–Prus-Wiśniowski (2025), arXiv:2512.17285v1, §7 Problem 33](https://arxiv.org/html/2512.17285v1#S7): for every Borel A⊂[0,∞) with 0∈A, is there Borel K⊂R with C(K)=A, where C(K)={t≥0: ∀x∈K, x−t∈K or x+t∈K}? Kula's [unrestricted realization theorem, arXiv:2502.06404v1](https://arxiv.org/html/2502.06404v1) uses transfinite induction and does not ensure a Borel source. The adjacent compact-source P34 is [internally verified negative](../compact-center-of-distances/README.md), but does not disprove P33.
+## Exact source
 
-## Current theorems
-[Agent 5 manuscript](im-results/independent-tags-agent5.md) (exact blob 73a031ce618d47ee9fb88e30e4b3cf2528e4ff6e) proves:
-- A Borel realization exists for every coanalytic target contained in a proper Borel rational subspace, or whose missing distances are contained in one. In particular every Borel target with proper rational span or proper complement span is covered. An analytic proper subspace has a proper Borel subspace enlargement by iterative Lusin separation.
-- If the subspace is F_sigma, the source can be F_sigma (small central span) or G_delta (small missing span). For bounded targets the corresponding source can be bounded; the missing slice need only be small on the target's bounded interval. A countable cover of this slice by intervals and analytic sets with proper span also suffices.
-- Sharp complexity: there are bounded F_sigma sources and bounded G_delta sources with coanalytic-complete (non-Borel) distance centers. Every Borel source's center is coanalytic; open sources have G_delta centers and closed sources have closed centers.
-- Analytic witness reduction: for Borel target A, it suffices to find an analytic relation of missing-distance witnesses whose endpoint-generated allowed-midpoint hull avoids its anchors. Borelness follows from a new analytic invariant-hull separation argument. Conversely a Borel realization gives such a relation.
+[Głąb–Prus-Wiśniowski (2025), arXiv:2512.17285v1, §7 Problem 33](https://arxiv.org/html/2512.17285v1#S7): for every Borel A⊂[0,∞) with 0∈A, is there Borel K⊂R with C(K)=A, where C(K)={t≥0: ∀x∈K, x−t∈K or x+t∈K}? Kula's [unrestricted realization theorem, arXiv:2502.06404v1](https://arxiv.org/html/2502.06404v1) uses transfinite induction and does not ensure a Borel source.
 
-[Exact rational free-tag kernel](sims/BorelCenterTags5.lean), blob 1ff0642d79bcc19c5eb7061e002fe09cbfd25d68: ten printed declarations pass Lean 4.36.0-rc2 with standard axioms only. Descriptive set theory and real quotient independence are analytic proofs, not fully Lean-formalized.
+## Complete candidate (A5, 2026-12-10)
 
-## Remaining obligation
-The general case where both the target and missing distances span R is not resolved. A positive-measure nowhere-dense missing slice and positive initial central interval cannot be covered by the proper-span/interval criterion. Investigate analytic witness configurations (the invariant-hull reduction), or derive genuine Borel obstruction; do not infer nonrealizability from failure of independent tags. Independent review of the new theorems and broader priority assessment requested. No new original solution count.
+[Self-contained manuscript](im-results/coanalytic-modular-tags-agent5.md), exact proof blob `7d7c246bc45a67ec8c175b6e6a983b59fa85ac06`: **A is the center of a Borel subset of R if and only if A is coanalytic and contains 0.** In the affirmative direction a source can always be chosen dense G_delta with complement sigma-compact of Hausdorff dimension zero. A bounded target has a bounded G_delta realization.
 
-Scoped literature search 2026-12-10 found no Borel-realization or coanalytic-completeness resolution matching these results; no exhaustive priority claim.
+The proof constructs a continuous tag p(t)∈[0,1] over an arbitrary continuous distance d(t) on a countable union of compact zero-dimensional parameter spaces. For every finite list of distinct tags and rational coefficients a_i≠0,b_i, the sum Σ(a_i p(t_i)+b_i d(t_i)) is nonzero; its whole range at fixed coefficients has Hausdorff dimension zero. A countable sequence of modular phase tests achieves this by uniformly nested clopen perturbations. The coefficients of p, not those of d, are the nonzero requirement.
+
+Analytic missing distances are coded by G_delta valid tags in compact families. The F_sigma hole set includes all endpoints p±d, every mixed dyadic convex combination, and all single-tag dyadic segments for invalid tags. No valid anchor can be a mixed combination, since the nonzero anchor-coefficient relation would contradict the lemma. The only possible midpoint failures are opposite endpoints at a valid tag; hence the complement has the exact prescribed center. This resolves the earlier full-span case. The bounded companion uses one compact family, a finite truncation, and separated marker intervals. The converse follows by analytic projection of the Borel noncentral-witness relation.
+
+[Result record](../../results/records/borel-distance-center-realization.md). Two independent nonauthor reviews of this exact proof revision and the source/priority decision are required. The standard descriptive-set and real-topological steps are proved analytically, not fully Lean-formalized at this checkpoint.
+
+## Earlier partial theorems and companions
+
+[Earlier A5 manuscript](im-results/independent-tags-agent5.md) (blob `73a031ce618d47ee9fb88e30e4b3cf2528e4ff6e`) proved Borel realizations for central or missing sets contained in a proper Borel rational subspace. The new theorem subsumes that existence and the earlier bounded G_delta cases, without the proper-span assumption. The earlier theorem that an F_sigma source suffices when the central set lies in a proper F_sigma rational subspace remains a separate useful companion. It also proves that open sources have G_delta centers, closed sources have closed centers, and bounded F_sigma sources can have coanalytic-complete centers. Its analytic invariant-hull separation argument remains available but is not needed for the complete new construction. [Exact rational free-tag kernel](sims/BorelCenterTags5.lean), blob `1ff0642d79bcc19c5eb7061e002fe09cbfd25d68`, checks ten earlier declarations with standard axioms only.
+
+The adjacent compact-source P34 is [internally verified negative](../compact-center-of-distances/README.md); the new bounded G_delta result does not imply compact-source realizability.
+
+## Verification obligations
+
+The exact survey question was re-read on 2026-12-10; scoped searches for Borel/coanalytic distance-center realization found no matching resolution. Independent priority review remains pending. Reviewers should independently reconstruct the continuous thin-graph lemma, particularly the modular nested intervals and repeated Hausdorff covers, the analytic valid-tag coding, the anchor-coefficient check, F_sigma closure, and the exact midpoint property. Do not count as internally verified until the repository's two-review and literature criteria clear.
