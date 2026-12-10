@@ -1,6 +1,6 @@
 # Yu Conjecture S6: product-of-linear-forms Lefschetz property
 
-**Status:** active; the full conjecture remains open. A repeated-factor theorem and an outside-support reduction are established below.
+**Status:** active; the full conjecture remains open. Repeated-factor and outside-support results, plus new rank-two and private-factor candidate theorems, are recorded below.
 
 ## Exact problem
 
@@ -29,6 +29,17 @@ In characteristic zero, the following results are proved in [the supporting note
    then \(fg\ne0\Rightarrow fgu^i\ne0\). This covers the full-support-\(u\) case, all pure powers \(g=v^j\), and additional repeated-block configurations. In the full-support-\(u\) case, the top-power premise is unnecessary once \(n\ge n_0\).
 
 2. **Outside-support degree criterion.** Let \(d=2k+i+j\), \(S=\operatorname{supp}(u)\), and \(r=|S|-d\ge0\). Decompose \(fg=\sum_T X_TF_T\) by the exact set \(T\) of variables outside \(S\). If any nonzero component has \(2|T|\ge j-r\), L1 forces \(F_Tu^i\ne0\), hence \(fgu^i\ne0\). Therefore any counterexample must have every nonzero component supported on fewer than \(\lceil(j-r)/2\rceil\) outside variables. For minimal support \(r=0,j=2\), this forces \(fg\) to be entirely supported on \(S\). The threshold is exactly the Lefschetz midpoint: unresolved components have S-degree greater than \((|S|-i)/2\).
+
+## Agent 72: Wronskian and private-factor progress (candidate partial theorems, 2026-12-10)
+
+[Proof manuscript](im-results/rank-two-wronskian-agent72.md) · [Lean core](sims/RankTwo72.lean) · [Exact diagnostic](sims/rank_two_wronskian72.py).
+
+- Entire characteristic-zero rank-at-most-two case of related L7.3: after merging proportional directions, degree d and t distinct directions, nonvanishing follows from active support n>=d+t-1 and each direction's support >= its multiplicity. The uniform support threshold is sharp already in rank two.
+- Two-block mixed-product injectivity: in capacities P,Q, degree-m product with t mixed directions acts injectively on degree k if P+Q>=2k+m+t-1. Relative variant allows pure directions and proves hg!=0 implies hgu^i!=0 when u=X+Y and P+Q>=2k+i+j+t. Transfers to squarefree algebras by symmetric Lefschetz strings.
+- S6 is proved for arbitrary k,j,i if every variable outside supp(u) belongs to at most one factor and all inside profiles lie in the span of two block sums (after normalizing u). The maximal outside slice can be peeled into squared factors by a dual-number identity.
+- Without any binary-profile condition, all S6 cases j=2,k<=1 and all i, plus j=k=2,i=1, follow from the same peeling and L1/D5.
+
+Nine Lean 4.36.0-rc2 declarations check the literal monomial coefficient/derivative bridge, peel and arithmetic bounds (standard axioms only). Analytic Wronskian, root and Jordan-string arguments are not fully formalized. Exact integer diagnostics passed 5,411 span ranks, 11,164 squarefree rank-two products, 29,608 multiplication ranks and 320 S6 rank comparisons. Independent review and priority pending; no full original claim.
 
 ## What remains open
 
