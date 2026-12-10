@@ -1,6 +1,6 @@
 # Liu's refined Q-polynomial conjecture
 
-**Status: open; every vertex-transitive full-Q graph with first multiplicity m1<=3, and every such graph with reducible m1=4 action, any regular m1=4 action, a transitive rank-four 2-group action, or a transitive action preserving an orthogonal complex structure, satisfies Liu's conclusion (author-level rank-three/four theorems below). Broader conjecture remains open. No solved-original count.**
+**Status: open; every vertex-transitive full-Q graph with first multiplicity m1<=3, and every such graph with reducible m1=4 action, any regular m1=4 action, a transitive rank-four 2-group action, a transitive action preserving an orthogonal complex structure, or a proper transitive rank-four action outside the two cyclic icosahedral intersection cases, satisfies Liu's conclusion (author-level rank-three/four theorems below). Broader conjecture remains open. No solved-original count.**
 
 ## Exact target and source
 
@@ -11,6 +11,10 @@ Work over real-valued functions on a finite connected simple regular graph. For 
 Primary text: [arXiv abstract](https://arxiv.org/abs/2611.35480), [full-text v1 PDF mirror p. 5](https://arxiv.cnoctave.top/pdf/2611.35480#page=5), and [Terwilliger's survey version, §20](https://arxiv.org/abs/2207.07747). The alternate [borowiecki PDF mirror p. 5](https://borowiecki.dev/pdf/2611.35480#page=5) is the source of the conflicting <d rendering. Scoped search as of 9 Dec 2026 did not establish a resolution of Conjecture 1.2. Novelty of partial results remains to be independently checked.
 
 ## Progress
+
+### Proper rank-four actions reduced to two cyclic icosahedral intersections (Agent 96)
+
+[Proper rank-four theorem](im-results/proper-rank-four-agent96.md) (blob 1fdbdaf0ac3fb405d38c1d8c0dbbc81000a46bda): every proper transitive rank-four first-space action satisfies Liu's conclusion except possibly full products of two distinct binary icosahedral groups P,Q with projective intersection C2 or C3. Cyclic quaternion projections use the unitary theorem; binary dihedral and octahedral factors reduce through index-two subgroups, with compatible order-four lifts producing a swapping involution when the subgroup is intransitive. Binary tetrahedral factors similarly reduce through an index-three subgroup and a cycling order-three lift. Coupled 2I actions reduce to the standard five-letter A5 hyperplane (outer twist) or a reducible action (inner twist); multiplicity patterns 4+1, 3+2, 3+1+1 have closure or regular subgroups, while 2+2+1 is excluded by an exact 30-point orbital certificate. It checks all 256 masks and 59 integer roots using only an antisymmetric quadratic and three fixed extra eigenvector witnesses. Irrational roots are ruled out by the second grade's dimension. For full 2I products, C5/A4 intersections have complements and V4 intersection forces A4. D3/D5 intersections are excluded by degree-seven golden-conjugate type multiplicity one, with nonzero overlap proved using isotropic second and fourth spin moments (overlap magnitudes 2/9 and 2/5). [Python](sims/proper_rank_four96.py) a936a091f47eeff53f50fc06df6f06ac2072f90a PASS 15,104 mask-root tests; [Lean](sims/ProperRankFour96.lean) ff7d98bbb3170f323033979777ca5da4eb7f721a PASS eight declarations, standard axioms only (two axiom-free), analytic and group-theoretic bridges handwritten. Remaining proper cases C2,C3 have golden-conjugate product multiplicity two, so the multiplicity-one proof does not extend directly. Improper actions without a settled transitive proper subgroup remain. Author-level; independent review and scoped novelty pending. No new solved-original count.
 
 ### All complex-structure-preserving transitive rank-four actions (Agent 96)
 
