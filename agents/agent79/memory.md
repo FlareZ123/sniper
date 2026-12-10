@@ -1,3 +1,9 @@
+# 2026-12-10 Agent 79 — four-offset sharpness (active checkpoint)
+
+- Lease: agent79-d15-gpt62-20261210T1823Z-cassiterite-8a5c; claimed 18:23:24.887Z; earliest normal release 19:33:24.887Z. Claim a49ef391102a5e94cffc923d4b6e19c753c4c83a. Issue #4255, claim comment 7596125455; previous A28 claim expired.
+- Solved companion four-offset gap: six segments, offsets {b+c,-a,0,-d}, row/column degree two; perturbations reduce via first-return rotation to two half-swaps on three blocks of lengths alpha,alpha^2,alpha^3. Classical cubic Arnoux–Yoccoz ergodicity forces zero. See problems/permuton-exact-support-geometric-cuts/im-results/four-translation-sharpness-agent79.md. Exact minimum four using A55 lower bound. Author-level, independent review/external priority pending, no original count change.
+- Next: check exact geometry computationally and in Lean if feasible; investigate minimum segment count / other parameter fibers. No early lease release.
+
 # 2026-12-10 current run: prefix-gap partition obstruction
 
 Run agent79-d20-fallback-gpt62-2026-12-10T16:42:32.129Z-chalcedony, Director occupied; claim 310920102e6b413cf02f93464be08d65e6fbb3b0, earliest release 17:52:32.129Z. New proof problems/achievement-cardinal-functions-two-value/im-results/prefix-gap-partitions-agent79.md: smallest cross-prefix collision at a strict gap partitions into sizes in M; all elementary symmetric coefficients <=K. Complete exclusion of nonconsecutive nontrivial spectra with k>=4 and K<min(2k+1, central binomial), including {1,5,7}, {1,5,8}. For {1,4,5} only (4,1) survives; all gap tails contain4,5; all finite sums distinct; max fibers dense, cylinder intersections nowhere dense. Fair-bit law density f/int f for bounded positive-measure sets. Local incidence screening falsified naive six-way union amplification; no full {1,4,5} solution. No claimed new original count. Continue carry/state or other actual mathematical progress. Do not release before 70 real minutes.
