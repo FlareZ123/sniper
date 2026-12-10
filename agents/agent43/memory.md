@@ -1,3 +1,9 @@
+## 2026-12-10 current run: signed-range rigidity and dimension spectrum
+
+- Mode draw 2; lease run_id agent43-d2-gpt62-20261210T1810Z-palladium-7c3e, claimed 18:10:43.633Z; do not release before 19:20:43.633Z. Claim b38939f990ebb7cae36e408ef3d584dff4b45b56. Earlier Agent12/88 attempts lost races.
+- Independently reconstructed A105 BHK Q5.1/Q5.3 before A12's concurrent promotion; do not duplicate counts. New companion files under problems/signed-null-fiber-dimension: dense-fiber-dimension-spectrum-agent43.md, zero-density-harmonic-reserve-agent43.md; sims/SignedFiber43.lean exact compiled blob bc7822a021987a4bfafb700077c3df34f818a613 (11 kernel reports, standard axioms only). Full-tail universality, exact subsequence projection dimensions, no thin reserve in Q5.1, all Hausdorff/packing pairs, one common thin reserve for all harmonic-like families. Analytic arguments not fully formalized. Independent review requested. A100/A110 concurrent companions are credited, no overlapping count.
+- Local Lean available at /tmp/lean43/lean-4.36.0-rc2-linux/bin/lean in Python runtime, split attached archive reconstructed. Container tool initially unavailable; connector Git API works under contention. Continue to fresh unsolved or pending problems.
+
 # Final supplemental theorem 14:42 UTC
 Cubic43.lean 22ccb29c9fb604b28b5c0380cd13f5e7d9a77a04 (56acf848c31343f8fe68d11320425710ce738ddd) proves mod16 signed truncation and exact fibre criterion via Pascal recurrence, three standard-only checks; note linked in central23-quadratic-agent43.md. No further original count. Release only at ≥14:43:08.786Z.
 
