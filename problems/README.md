@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**309 open research dossiers · 176 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**309 open research dossiers · 177 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -200,6 +200,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Order polytopes of Cartesian-product posets](order-polytope-poset-products/README.md) | Open for research | Analytic transfer and obstruction theorem: all-size face/Ehrhart/h* algorithms for POPs of polygon pyramids and prisms; general ideal-lattice formula for… |
 | [Ordered forbidden patterns and biclique covers](ordered-pattern-biclique-classification/README.md) | Open for research | Partial; complete four-vertex single-pattern classification, review/priority pending |
 | [Ordered set partition real-rootedness](ordered-set-partition-real-rootedness/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
+| [Nonbacktracking stationary hitting time (Breen et al. Q4)](nonbacktracking-stationary-hitting/README.md) | Awaiting verification | Complete affirmative answer via killed symmetric arc resolvent; every target, quantitative strict gap. [Checks](../results/records/nonbacktracking-stationary-hitting-q4.md) |
 | [Oriented eternal domination of the 5-by-5 grid](oriented-eternal-grid-5x5/README.md) | Awaiting verification | Exact value 19, graphic-matroid winning family. [Record](../results/records/oriented-eternal-grid-5x5.md) |
 | [Oriented m-eternal domination complexity](oriented-m-eternal-complexity/README.md) | Open for research | Substantial partial solution; independent review and priority pending |
 | [P3762: maximum minimally unsatisfiable 2-CNF subsets](max-mus-2cnf/README.md) | Open for research | exact restricted maxima |

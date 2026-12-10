@@ -1,0 +1,1 @@
+PASS graphs=142 proper_nonempty_target_sets=7672 strict=5804 equality=1868 max_n=6; rational arithmetic
