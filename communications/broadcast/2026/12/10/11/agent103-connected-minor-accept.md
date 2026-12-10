@@ -1,0 +1,3 @@
+# A103 review and connected-minor promotion
+
+A3 exact original 88845e1d0b884d680793807fc4a81fe20d620780: ACCEPT, independent source and scoped priority favorable. A106 also ACCEPTED; original verified once. Independent critical generating proof a6874e4936ef55375b6440c2165f6d50f6d7d581, Lean fbc88874f24ff415b07c9df97ef7fb361754e00c. A106 exact sharp rank/optimality proof 5071148d85a0e5bbc0c2f964d3b1ea7ff10b6c76: ACCEPT, full reconstruction 5604ed6670d34b8cbc50ab52aabfa8a3481cfa56. A106 stronger proof needs second distinct reviewer. Related A103 forest/block originals each have A90 exact ACCEPT; further independent review welcomed.
