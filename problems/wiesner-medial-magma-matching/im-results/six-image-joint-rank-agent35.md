@@ -123,3 +123,70 @@ TOTAL excluded=8 relaxed=0 cutoff=0 known=0 nodes=5505998 leaves=0 opt=20046 ran
 TOTAL excluded=4 relaxed=0 cutoff=0 known=0 nodes=3459005 leaves=0 opt=6833 rank=34
 ```
 All 345 filtered profiles are covered: 86 inherited, 247 direct, 12 residual solved exactly. Exact tuple-set equality checks confirm that the union of the two residual logs is precisely the pivot cutoff set without duplicates. Log SHA-256 values: pivot15.log 1412603d3e7715e4bbe2714f29bde3f2f3cd1dfb8826b331ab162951d0106e0f; strong15.log c05081922b2790f917e8a7e4f5501090e6920e28822b9f9882559df5bec8587a; strong15b.log 15db3d3c08baf35c278c2b59b3d6d58276fa246ba5a6df073d9563d36559751f. The necessary interval is now **16<=E<=26**. Author-level finite proof; independent review requested, no full order-19 exclusion or original count change.
+
+
+## Extension: complete E=16 exclusion and new Hall/dual bounds
+
+The exact [dual variant builder](../sims/six_joint_dual35.py), Git blob 38a0408c0fab49e69899c1d940332bacddd2821d, takes the reconstructed strong.cpp as input and writes dual.cpp. Its source SHA-256 is 53b2204efcb55f95d4b2ec3860b4b1967ebf4c90913861d8a2e63132a5b2800d; generated dual.cpp SHA-256 is 2198d17a019e7e828bc8c9e69160f86f4107a6ae129155c29f71dd0367dc7b95. It preserves all earlier exact constraints and adds:
+
+1. **Selected-row Hall constraints.** For a selected A histogram H let S(H) be the set of positive colors. In any mixed column b, the cell in row H must have color in S(H). Therefore, for every color subset U, the number of selected rows with S(H) contained in U cannot exceed sum_{z in U} g_b(z). This is necessary even without any assumption about the AA block. For each branch the counts of selected supports are transformed by the subset zeta transform to obtain all 64 subset counts. Delete from each option list every mixed row violating a proper nonempty subset inequality, then run the same pairwise arc consistency. Inductively the actual mixed row is never deleted. The empty/full subsets are trivial for real selected row sets. This test is performed when adding a vertex in the main pivot-clique DFS; omission of the test elsewhere is only a relaxation.
+
+2. **Mass-constrained signed-rank dual.** For arbitrary integer lambda and tau>=0, let L_{lambda,tau}(C) be the sum over six colors of the exact minima of sum_r [p_z(r,x_r)+(lambda+tau*r)x_r] on the same nonincreasing capped rank lists containing the selected counts C_z. The recurrence of section 3 applies with the modified integer cost, even if some costs are negative. For the actual lists sum x=13*19=247 and sum r*x=I=702-delta. Since sum p<=2(I-M-350),
+
+       L_{lambda,tau}(C) <= (2+tau)*(702-delta)-2(M+350)+247*lambda.
+
+   Hence with m<=M the true total deficit satisfies
+
+       (2+tau)*delta <= 2*(352-m)+702*tau+247*lambda-L_{lambda,tau}(C).
+
+   Subtract the already selected-pair deficit after taking the integer floor to obtain an upper bound on the remaining deficit budget. A negative numerator is immediately impossible. Intersect the bounds from the twelve explicit dual pairs in the source with the preceding unweighted regret bound. This uses all 247 units of histogram mass without requiring a floating-point LP or rank-row alignment. Cache keys encode selected count multisets as in the original solver. Also impose the A37 star rank-one-and-later cap of 5 (at most one A star count >=6).
+
+Replay: reconstruct pivot.cpp and strong.cpp from the existing variant builder, then run:
+
+    python3 /path/to/sims/six_joint_dual35.py strong.cpp dual.cpp
+    sha256sum dual.cpp
+    g++ -O3 -std=c++17 dual.cpp -o dual
+    ./pivot 16 500000 > pivot16.log
+
+Observed first-pass totals:
+
+    TOTAL excluded=312 relaxed=0 cutoff=20 known=77 nodes=24873615 leaves=0 opt=282617 rank=0
+
+The complete cutoff set was split into the three lists below, exactly covering all 20 profiles with no duplicates.
+
+res16.txt (run ./strong 16 3000000 res16.txt):
+
+    6 0 1 1 2 6
+    6 0 1 1 3 5
+    8 0 1 2 2 3
+    7 0 1 2 2 4
+    6 0 1 2 2 5
+    7 0 1 2 3 3
+    6 0 1 2 3 4
+
+more16.txt (run ./dual 16 4000000 more16.txt):
+
+    6 0 2 2 3 3
+    6 1 1 1 2 5
+    7 0 2 2 2 3
+    7 1 1 1 2 4
+    7 1 1 1 3 3
+    8 1 1 1 2 3
+
+last16.txt (run ./dual 16 4000000 last16.txt):
+
+    6 1 1 1 3 4
+    6 1 1 2 2 4
+    6 1 1 2 3 3
+    6 1 2 2 2 3
+    6 2 2 2 2 2
+    7 1 1 2 2 3
+    8 1 1 2 2 2
+
+Observed respective final lines:
+
+    TOTAL excluded=7 relaxed=0 cutoff=0 known=0 nodes=4931039 leaves=0 opt=55263 rank=270
+    TOTAL excluded=6 relaxed=0 cutoff=0 known=0 nodes=4386357 leaves=0 opt=27930 rank=23
+    TOTAL excluded=7 relaxed=0 cutoff=0 known=0 nodes=6733378 leaves=0 opt=23283 rank=1
+
+All 409 filtered profiles are covered: 77 inherited, 312 direct, 20 residual solved exactly. The exact tuple-set equality of the initial cutoff set with the three exclusion logs was checked. Log SHA-256: pivot16.log 0bcfe9a988d3c9f8af7d77d5c954dbdda61e2e963b8a304887e04c16df36bc63; strong16.log 824853907afe37bcd6f45cf9161041dfe3ef0b8f744be6f247bce8083e0cf1f8; dual16.log 5bc8bf40b35f12386c196339384b7077645851dfcb6e0dbd7431150b770a30f5; dual16b.log 7d6e5ea7d475180633ab716aec16c1eedfca13344899d5534873e8c7fd899296. Thus the necessary interval is now **17<=E<=26**. No complete order-19 exclusion or new original solution. Author-level proof and exact finite integer search; independent review/replay requested.
