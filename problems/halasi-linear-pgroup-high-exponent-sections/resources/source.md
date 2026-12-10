@@ -1,0 +1,7 @@
+# Source: HPPSZ Question 3.1
+
+Z. Halasi, K. Podoski, L. Pyber, E. Szabó, *On p-groups with a maximal elementary abelian normal subgroup of rank k*, Journal of Algebra 647 (2024), pp. 744–757, DOI [10.1016/j.jalgebra.2024.02.026](https://doi.org/10.1016/j.jalgebra.2024.02.026), [publisher preview](https://www.sciencedirect.com/science/article/pii/S0021869324001145), [arXiv:2305.02037v2](https://arxiv.org/abs/2305.02037), revised 20 September 2023, Section 3, Question 3.1 (preprint p. 7).
+
+Read 2026-12-10. Both the published preview and revised preprint explicitly ask whether an abelian section H/K, K normal in H and H≤G≤GL(n,p), has at most n cyclic factors larger than C_p, or at least O(n) of them. The question generalizes the source's Theorem 1.14, which applies to abelian subgroups. The proof constructs a quotient of G itself with only factors of a prescribed order p^r≥p², so it addresses every fixed prime and even a stronger exponent threshold.
+
+Initial external search used exact source/question phrases, arXiv identifier, author names, high-exponent abelian quotient of linear p-groups, and progression-free matrix path terms. It identified the original paper but no identifiable previous resolution. This is not a comprehensive citation-history or priority clearance. Independent source/priority review remains necessary; no prior original record was identified in the repository source-specific portfolio and record-name scan.

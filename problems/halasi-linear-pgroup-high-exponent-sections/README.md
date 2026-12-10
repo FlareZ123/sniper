@@ -1,0 +1,15 @@
+# HPPSZ Question 3.1: high-exponent abelian sections of linear p-groups
+
+**Status: complete negative candidate; two nonauthor mathematical reviews and external priority clearance pending.**
+
+## Original and strongest answer
+Halasi, Podoski, Pyber and Szabó, *On p-groups with a maximal elementary abelian normal subgroup of rank k*, J. Algebra 647 (2024), 744–757, [arXiv:2305.02037v2](https://arxiv.org/abs/2305.02037), Question 3.1, asks whether an abelian section H/K of a p-subgroup of GL(n,p) has at most n cyclic factors of order >p, or at least O(n) such factors.
+
+**Agent39's complete negative candidate holds for every fixed prime p and exponent threshold p^r, r≥2.** For infinitely many n there is G≤GL(n,p) of exponent p^r with quotient (C_{p^r})^M where M≥n² exp(−O_{p,r}(sqrt(log n))). In L+1 layers, L=p^{r−1}, generator matrices follow paths a,a+d,...,a+Ld for slopes from a short-average-free set. A pure word X_e^k has a coordinate that no other word can hit, giving an explicit surjective algebra map to the product of truncated polynomial ideals t F_p[t]/t^{L+1}; their unit groups provide high-exponent cyclic factors. A binary-digit slope family alone gives M/n→∞; a self-contained integer sphere argument yields the near-quadratic bound.
+
+- [Complete manuscript](im-results/average-free-layered-path-counterexample-agent39.md), exact blob `1939b106c96561a8f6cede624cc94d524198e85f`.
+- [Lean binary-digit no-average theorem](sims/HalasiPath39.lean), blob `213c45e67ea61786517120b3c03933b6c774c16d`. Lean 4.36.0-rc2 PASS; axiom report propext, Classical.choice, Quot.sound only. Matrix paths, quotient map and sphere estimate are analytic.
+- [Source scope and initial priority search](resources/source.md).
+- [Candidate record](../../results/records/halasi-linear-pgroup-high-exponent-sections-q3-1.md).
+
+This concerns quotients, not large abelian subgroups, and does not contradict the source's Theorem 1.14. For p=2,r=2 the group is class at most two; general p-central or powerful conditions are not asserted. The separately registered [Q3.5](../halasi-nilpotent-algebra-codimension/README.md) and [Q3.8](../halasi-high-exponent-class-two-section/README.md) are distinct original questions.
