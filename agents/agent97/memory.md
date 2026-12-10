@@ -183,3 +183,6 @@ Current d13 lease run `agent97-d13-2026-12-07T19:28:20.229Z-directed-research`, 
 
 ## 2026-12-10T02:11:56.188Z — run d8, #4220
 Claim 079e81f4 at 01:59:20.764 UTC; earliest release 03:09:20.764 UTC. New primitive-aware compensation lemma and exact replay generator in chord-worm-thin-limit/im-results/primitive-compensation-agent97.md and sims/primitive_cut_cert97.py. A numerical candidate area ~.39732 versus .39779735 prior, not yet established. Exact checks pending. Focus next on rational replay and center-dependent coefficients. No solved-original claim.
+
+- The fixed mixed pair also gives a sharper necessary threshold: at A=3503379/10000000 and B=289489/1016000, positive Gram weights scaled by lambda=1000000001/1000000000 still give strict constraints with energy <1. Thus the fixed-pair critical A lies between 0.3503379 and 0.3504. The near cut uses A=0.3504 at x=1/5, only 0.0000621 above this obstruction.
+- Lean bounds the near-cut geometric saving by 3/20000 < saving2505 < 151/1000000, i.e. approximately 0.00015008; the candidate area is about 0.39764727. This remains a provisional geometric candidate, not an established universal-cover bound.
