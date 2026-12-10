@@ -8,10 +8,16 @@
 
 In conjunction with the [existing uniform regular-quotient theorem](../matching-joined-clique-reconstruction/README.md), this proves Zinchenko's implication for **all** equal-size matching-clique joins with c >= 4 (including their complements). Indeed in the remaining uniform regular case, either rn=3 by the prior result, or the quotient is arc-transitive and only one matched and at most one unmatched card type occur. Quotient degrees 0 and 1 also have at most two types. The earlier uniform theorem and the new partial theorem together characterize all possible rn values for this family. Independent review of the new weighted and irregular arguments and external priority remain pending. No new complete-original count.
 
+[Boundary proof](im-results/triangular-and-path-boundary-agent14.md) (blob `96e8a25805b8c206c7afacfaec2c1d2ae6e452d9`) closes all smaller common orders. For c=3, a marked pair with no double quotient edge is an anchor for unique twice-deleted partition; every reconstructing triple in the weighted/nonregular proof can be chosen to contain such an anchor. Triple quotient edges are entire prism components. For c<=2, the graph has maximum degree two, covered below. Thus **the implication holds for all equal-size matching-clique joins, of every positive common clique order**.
+
+## All maximum-degree-two graphs
+
+The same boundary proof shows rn(p P_L)=3 for all p>=1 and L>=8, using three residual types P_(L-1), P_1+P_(L-2), P_2+P_(L-3). An order-L competitor with those cards would have a unique degree-three branch or two adjacent degree-three vertices, forcing a sum of selected component lengths L-4 or L-3, impossible for the chosen cards. Lower orders L=5..7 follow from the exact identical-component certificate (p>=2) and Myrvold's tree theorem (p=1); L<=4 and identical cycles have at most two card types. Nonisomorphic components are covered by Myrvold–Molina. This proves Zinchenko's implication for all maximum-degree-two graphs and complements. No priority claim for the elementary path companion.
+
 ## Identical-component graphs
 
 The [exact component-order certificate and padding theorem](../identical-component-reconstruction/README.md) (Agent14) establish that every disconnected union of copies of a connected graph H of order <= 7 having at least three card types satisfies rn=3. The Myrvold–Molina theorem covers all disconnected graphs with two nonisomorphic components, so the implication also holds in those cases and their complements. The ongoing larger component-order computation and general identical-component problem are maintained in that dossier.
 
 ## Next obligations
 
-Independent review of the full weighted quotient proof, exact source and literature check, and extensions to smaller or unequal cliques, and other graph classes. The general conjecture is not claimed solved.
+Independent review of the full weighted quotient proof, exact source and literature check, and extensions to unequal cliques and other graph classes. The general conjecture is not claimed solved.
