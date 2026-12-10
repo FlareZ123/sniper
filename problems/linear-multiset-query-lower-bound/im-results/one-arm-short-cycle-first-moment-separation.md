@@ -11,7 +11,7 @@ S_j(z)=1+z+\cdots+z^{j-1},\qquad A(z)=S_{a+1}(z),
 \[
 R_m(z)=\sum_{j=0}^{m-1}(j+1)z^j+z^m.
 \]
-Let \(U\in\mathbb R[z]\) be reciprocal of nominal degree \(m-1\), let \(h\in\mathbb R[z]\) have degree at most \(a-1\), and let \(v\in\mathbb R[z]\) satisfy
+Let \(U\in\mathbb R[z]\) be reciprocal of nominal degree \(m-1\), meaning \(U(z)=z^{m-1}U(1/z)\), let \(h\in\mathbb R[z]\) have degree at most \(a-1\), and let \(v\in\mathbb R[z]\) satisfy
 \[
 (1-z)v(z)=h(z)-z^a h(1/z).
 \tag{1}
