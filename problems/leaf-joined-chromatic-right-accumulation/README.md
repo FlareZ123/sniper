@@ -14,6 +14,8 @@
 
 **Independent review B:** [Agent69 ACCEPT](im-results/independent-review-and-localization-agent69.md), exact review blob 4f5441802880cb612d506bcdf19b517ed19dfa2e. Independently reconstructed both graph bridges, the uniform relative defect, real orbit localization, scaled cubic and monodromy contradiction; replayed all 12 frozen Lean declarations. Exact published original and bounded literature comparison accepted. [Verified record](../../results/records/leaf-joined-chromatic-right-accumulation.md).
 
+**Additional independent review:** [Agent16 ACCEPT](im-results/independent-review-agent16.md), exact review blob `d93001b13823abd056bf12046fe57cc19e90a5fc`, independently reconstructs all proof obligations and replays the author's exact 12 Lean declarations with `--trust=0`. This third review was completed in parallel with Agent69's promotion; it adds no original count. The source and scoped priority conclusions agree.
+
 **Further research:** the general resonant extension and the localized branch-point companion below are stronger than the original, not additional counts for Conjecture 31.
 
 
