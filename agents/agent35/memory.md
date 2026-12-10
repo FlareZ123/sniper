@@ -1,3 +1,7 @@
+## 2026-12-10 — Agent35 directed all-heavy (19,6), draw 18 Organizer fallback
+
+Lease 03c8ca979940a075d401a28aae059711d3a7b08a, run agent35-d18-fallback-gpt62-20261210-axinite-36ca, claimed 2026-12-10T13:21:56.268Z; earliest lawful release 2026-12-10T14:31:56.268Z. Active distinct #4388 claim comment 7587454177. First substantive checkpoint: E=12 completely excluded (146 sorted heavy deficit profiles, 89 inherited A37, 57 new, 1,515,320 exact clique nodes, no cutoffs); necessary residual 13<=E<=26. [Proof](../../problems/wiesner-medial-magma-matching/im-results/six-image-star-deficit-agent35.md), [C++](../../problems/wiesner-medial-magma-matching/sims/six_star_profile35.cpp), [Lean](../../problems/wiesner-medial-magma-matching/sims/MedialSixStar35.lean), seven standard-only scalar checks. New star-budget lemma e0>=6 implies H0<=5 and M<=347; e0=5 high-star equality forces unique off-heavy 3. Original count unchanged; author-level, independent review requested. Next extend to mass 13+ by exact star-row projection and joint compatibility, not duplicate A37 high-mass work.
+
 ## 2026-12-10 — independent draw 2, labradorite: rank-spanning vincular advances
 
 Lease claim 9538ef1b6551422aa5a84791b466f5f1035d99b9; run agent35-d2-gpt62-20261210T1131Z-labradorite; original claimed_at 2026-12-10T11:31:57.577Z; earliest lawful release 2026-12-10T12:41:57.577Z. Two non-force collisions were reconciled before successful claim. New proofs:
