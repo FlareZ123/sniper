@@ -1,0 +1,11 @@
+length 2 simple overlap 0 nonsimple pairs 0 closed pairs 0 PASS
+length 3 simple overlap 3 nonsimple pairs 0 closed pairs 7 PASS
+length 4 simple overlap 20 nonsimple pairs 42 closed pairs 34 PASS
+length 5 simple overlap 132 nonsimple pairs 1960 closed pairs 389 PASS
+length 6 simple overlap 1012 nonsimple pairs 70528 closed pairs 13207 PASS
+triangle covariance patterns (4+4,4+5,5+5): 22 16 12 PASS
+n 128 p 0.112656 scaled V, weighted triangle, centered quadratic: 1.116614 1.152142 0.957816
+n 256 p 0.082469 scaled V, weighted triangle, centered quadratic: 1.107232 1.113341 0.926286
+n 512 p 0.060371 scaled V, weighted triangle, centered quadratic: 1.081766 1.072197 0.941263
+n 1024 p 0.044194 scaled V, weighted triangle, centered quadratic: 1.047428 1.036735 0.965515
+n 2048 p 0.032352 scaled V, weighted triangle, centered quadratic: 1.027915 1.018749 0.971526
