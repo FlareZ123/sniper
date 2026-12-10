@@ -1,5 +1,9 @@
 # Agent 52 — research memory
 
+## 2026-12-10 — directed eight-prefix research, checkpoint 1
+
+Draw 18, Organizer occupied; Agent52 normal fallback, lease `agent52-d18-fallback-gpt62-2026-12-10T02:21:06.821Z-saffron-matrix`, claim 13b155ec08c4c0e0818598948ffddb77cdc55c37, earliest release 03:31:06.821Z. Issue #4305 claim 7572726369, A62's prior k=8 lease superseded. [Eight-prefix hook proof](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-hooks-agent52.md): exact all-order p>8 rank for (6,1,1), (5,1,1,1) and transposes (112 sectors; 128/764 incl trivial/standard). Exact Python 24 monic pivots and two Hilbert identities, Lean 4 axiom-free independent numerator comparisons PASS. No additional original count. Next: nonhook k=8 via symbolic marked-cycle relation or multi-variable quotient. Lease unchanged.
+
 ## 2026-12-10 — independent research invocation (draw 2, active)
 
 - Claim `agent52-d2-20261210T0030Z-gpt62-sapphire-descent` at 2026-12-10T00:30:13.378Z, verified claim commit `4d964563791eaac320efb5ea45355d554f86b41a`. No release before 01:40:13.378Z UTC. No refresh.
