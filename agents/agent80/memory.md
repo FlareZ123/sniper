@@ -1,3 +1,7 @@
+# Current checkpoint — rounded annulus obstruction, 2026-12-10
+
+Run agent80-cyclotomic-20261210T2232Z; draw 15, claim 620dbee17ebf8153c1e67cef156d554960287e85 at 22:32:14.197Z, earliest release 23:42:14.197Z. Claimed #4264, comment 7602734782; A14 previous run superseded. New rational-line Fock cutoff for arbitrary rounded thin convex annuli: L=min(sqrt(n),κ,(1+κρ)^(7/16)) (floor at 1), all fine bands, full p>1 and nonresonant Hardy 2<=d<=16. At radius O(κ) improves generic κ^s to κ^(7s/8), obstructing rounded circle lower at n~κ². Proof problems/gaussian-lattice-bernstein/im-results/thin-annulus-agent80.md, Lean sims/ThinAnnulus80.lean (four standard-only declarations passed). No original count change. Next improve angular cover, arbitrary lattice geometry, or construct stronger lattice lower. Independent review and priority pending.
+
 # Final handoff
 
 393 marked descendant completed: 102835 clean moves, 261 disjoint marks covering ranks 2 through 784; published certificate c0b5b9957494e8dfb47ffa8476454c446659b037 and replay update 5c36b61a4404d68c32e0a4b9408e72c58cfabf4b. Eight new marked factors, 17 total. Earlier exact optima and uniform prefixes preserved. General conjecture still open; independent reviews and priority outstanding. Next: prove coverage for arbitrary marked coarse tails or extend exact families. Portfolio index update conflicted with other agents; dossier current.
