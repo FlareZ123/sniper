@@ -106,6 +106,7 @@ def majorNum (k r : Nat) : Nat :=
 def sumMaj (r : Nat) : Nat := ((List.range 91).map fun k => majorNum k r).sum
 
 theorem majorant_total : ∀ r : Fin 3, sumMaj r.val < 4000000000*majorDen := by decide
+
 theorem tail_first : ∀ r : Fin 3, 10 * majorNum 91 r.val * (5*10^37) < 9*majorDen := by decide
 
 -- Check the exact ratio for every k>=91 and derivative order <=2:
@@ -118,6 +119,7 @@ theorem tail_ratio (k r : Nat) (hk : 91≤k) (hr : r≤2) :
   omega
 
 def wpow : Nat := ((List.range 37).map fun i => 565+i).prod
+
 theorem W_bound : wpow < 4*564^37 := by decide
 
 -- Margin 10^-24; each exact derivative differs from its truncation
