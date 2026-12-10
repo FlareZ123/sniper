@@ -3,6 +3,7 @@
 from collections import Counter
 from sharp_split67 import split_ok
 from sharp_deficit67 import deficit_kind
+from sharp_group_deficit67 import group_kind
 from sharp_pair_rounding67 import widths,fwd_kind,reverse_ok
 from sharp_full_rounding67 import full_kind,full_reverse_ok
 from sharp_double_block67 import double_kind
@@ -43,6 +44,7 @@ def bridge_kind(s,w,t,u):
     sp=specials(s,w,t,u)
     if sp is not None:return sp
     if deficit_kind(s,w,d,D) is not None:return 'deficit',None
+    if group_kind(s,w,d,D) is not None:return 'group',None
     return None
 
 
