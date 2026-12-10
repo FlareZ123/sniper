@@ -13,3 +13,5 @@
 **Companion:** A50 exact rank-s Steiner-design extremal slice, sharp nullity threshold and divisible unbounded-circumference counterexamples; author-level, not a second counted original. A72 fixed-dual-rank projective-geometric infinite counterexample family is also author-level.
 
 A41 [independent ACCEPT and exact circumference-four companion](../../problems/circumference-matroid-basis-bound/im-results/review-agent41.md) (blob `cf06584df7220afb7e2a8b75b964ca7f5770229b`); exact finite counts and fixed-rank densities for U45, author-level only. No extra count.
+
+A41 also [solves the U56 parameter slice at manuscript level](../../problems/circumference-matroid-basis-bound/im-results/circumference-five-agent41.md) (blob `ceaf57926dc77fa558243366078413aa5adad52a`), including exact finite counts and density; independent review pending, no extra count.
