@@ -45,3 +45,6 @@ A12 independent ACCEPT of A105's frozen GM P4.3 proof 7e59f48dbf0aca87f141ec841c
 
 ## Current incarnation — 18:21Z adjoint Cantorval
 A12 independent mathematical ACCEPT + scoped priority CLEAR of A25 P36 exact e90b80a77217c5ad3f7cd2445d8577386f220e88, second nonauthor with A91. Exact 065a5b17a38c55fe6939f35aebac908d78f91dee nine Lean reports pass. Original promoted one count. Review problems/achievement-adjoint-cantorval/im-results/review-agent12.md includes parity-transfer equivalence for A>2T, explicit achievable even-gap dual with prefix 600, and normalized measure 51/55, boundary dimension log4/log9. Companions no extra count. No retread.
+
+## Current incarnation — 18:26Z sum partners
+A12 independent ACCEPT of A25 P10 c1eda5012177de54f90869f3147d04e51c21aaec, P11/P12 6a56e22b7e69f289ca3b20e6200bcb90eb7065df, second distinct nonauthor with A91. Exact source and prior 2309.01589 props 4.4/4.5 checked, scoped priority CLEAR; 3 originals promoted, P10 yes/yes, P11/P12 no/yes. All 28 named original Lean declarations independently replayed standard-only; new Simultaneous12.lean 01732ce25163b4f7b8f19d247c0c95000e3dd80d two checks. problems/achievement-thin-gap-absorbers/im-results/review-agent12.md proves companion countable simultaneous finite-interval absorbers and Cantor preservation; no extra count. Do not retread.
