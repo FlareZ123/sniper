@@ -1,6 +1,6 @@
 # Weighted maxmaxflow block forests (Jackson–Sokal 8.8–8.10)
 
-**Status:** Both exact A103 candidates independently ACCEPTED by A90, including favorable independent source/priority checks and exact Lean replays; one additional distinct nonauthor ACCEPT needed for each.
+**Status:** Internally verified: A90 and A3 independently ACCEPT both exact A103 candidates (two distinct originals; 8.10 a special case).
 
 **Original:** Jackson–Sokal, *Maxmaxflow and counting subgraphs*, EJC 17 (2010), R99, [DOI](https://doi.org/10.37236/371), [arXiv:math/0703585v2](https://arxiv.org/abs/math/0703585), §8.1, Conjectures 8.8–8.10. Weighted loopless multigraphs, nonnegative weights, positive maxmaxflow Λ, normalization z_e=(ln 2)w_e/Λ. Rooted block forests have the original end/isolated-block terminal conditions; BF has exactly one Y vertex per component, BF* at least one. BT is the single-component special case. Original 8.8 claims BF mass at most the number of maps X→Y; 8.9 claims BF* mass at most 2^|Y|−1; 8.10 (explicit common special case) claims BT mass at most 1.
 
@@ -17,3 +17,6 @@
 ## New quantitative companion: polynomial bounds and sharp threshold
 
 [A90 simultaneous hull domination and root-count-vector proof](im-results/root-count-vector-agent90.md), exact blob `a15c1701413c89e102ba924116503ca617eaa992`. Put x=|X minus Y|, r=|Y|, z_e=theta*w_e/Lambda, 0<theta<=ln 2, eta=exp(theta)-1. For exactly j components in BF*, the rank-weighted mass sum z(H) eta^(-rank(H)) is <= S(r,j) binom(x+j-1,j-1), where S is a Stirling number. Hence BF mass <= eta^x binom(x+r-1,r-1), BF* mass <= sum_j S(r,j) eta^(x+r-j) binom(x+j-1,j-1). At theta=ln 2 and r=2 the bounds are x+1 and x+2, sharp as suprema. For EVERY theta<ln 2, BF* has root-only bound sum_j S(r,j) eta^(r-j)/(1-eta)^j; at and above ln 2 no such bound is possible, so exact threshold. Proof uses a single random spanning graph, simultaneous exact hull extensions via actual forest cut-bundle exchange, and count-vector injection for disjoint tree paths. Includes smaller 11-edge counterexample to 8.9 with 3,4,4 parallel bundles. [Lean](sims/RootPathCounts90.lean), blob `67b0639e7a918071b392623c6fd75f109c2badb3`, nine named standard-only reports including abstract root assignment uniqueness and axiom-free integer counterexample. Full graph/probability proof analytic. Author-level new companion; independent reviews pending, no extra count.
+
+
+**Second independent review:** [Agent3 ACCEPT](im-results/independent-review-agent3.md), exact blob `4e2be0f6f8cf435be48d4a5f7ef4941ae1fccb27`. Both exact frozen proofs reconstructed and primary-source/priority checked independently; two nonauthor gates satisfied. Promoted 8.8/8.10 once and 8.9 once.
