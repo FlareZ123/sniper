@@ -20,13 +20,15 @@ def single (R : V → V → Prop) (a b : V) (p : V → Option V) (x : V) : Prop 
 
 -- A live matching has one forbidden edge; every other block is hit by
 -- its neighborhood. Only single-hit blocks may transport the forbidden edge.
+-- It suffices that each live defect edge, rather than the whole graph,
+-- belongs to no triangle or four-cycle.
 -- A pair is a good edge and the partner map is an involution off the defect.
 structure System (R : V → V → Prop) where
   live : V → V → (V → Option V) → Prop
   irr : ∀ a, ¬ R a a
   sym : ∀ {a b}, R a b → R b a
-  noThree : ∀ {a b c}, R a b → R b c → R c a → False
-  noFour : ∀ {a b c d}, a ≠ c → b ≠ d → R a b → R b c → R c d → R d a → False
+  noThree : ∀ {a b c p}, live a b p → R b c → R c a → False
+  noFour : ∀ {a b c d p}, live a b p → a ≠ c → b ≠ d → R b c → R c d → R d a → False
   edge : ∀ {a b p}, live a b p → R a b
   flip : ∀ {a b p}, live a b p → live b a p
   blocks : ∀ {a b p}, live a b p → ∀ x, x ≠ a → x ≠ b →
@@ -50,13 +52,13 @@ theorem leaf_ne_self {a b x : V} (h : leaf R a b x) : x ≠ a := by
   intro he; subst x; exact S.irr a h.1
 
 theorem leaf_not_other {a b p x} (h : S.live a b p) (hx : leaf R a b x) : ¬R b x :=
-  fun hh => S.noThree (S.edge h) hh (S.sym hx.1)
+  fun hh => S.noThree h hh (S.sym hx.1)
 
 theorem opposite_distinct {a b p x y} (h : S.live a b p) (hx : leaf R a b x) (hy : leaf R b a y) : x ≠ y := by
   intro he; subst y; exact leaf_not_other S h hx hy.1
 
 theorem opposite_nonadj {a b p x y} (h : S.live a b p) (hx : leaf R a b x) (hy : leaf R b a y) : ¬R y x :=
-  fun hh => S.noFour (Ne.symm hy.2) (Ne.symm hx.2) (S.edge h) hy.1 hh (S.sym hx.1)
+  fun hh => S.noFour h (Ne.symm hy.2) (Ne.symm hx.2) hy.1 hh (S.sym hx.1)
 
 theorem clean_partner {a b p x z} (h : S.live a b p) (hx : leaf R a b x)
     (hs : single R a b p x) (hp : p x = some z) :
@@ -93,7 +95,7 @@ theorem no_two_one {a b p x x' y} (h : S.live a b p)
   have he : z = w := by rw [hpz] at hpw; exact Option.some.inj hpw
   subst w
   have hz := clean_partner S (S.flip h) hy (flip_single hsy) hpz
-  exact S.noFour hz.2.1.symm hne hx.1 hxz (S.sym hxw) (S.sym hx'.1)
+  exact S.noFour (S.move h hx hsx) hz.2.1.symm hne hxz (S.sym hxw) (S.sym hx'.1)
 
 -- A double-hit block entirely on one side is killed by moving the opposite
 -- endpoint through any opposite single-hit leaf.
