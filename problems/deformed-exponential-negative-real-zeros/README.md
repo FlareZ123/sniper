@@ -16,3 +16,7 @@
 
 
 Priority clarification: Dyachenko 2015, §9, records prior eventual complex simplicity/distinct moduli; quantitative expansion and explicit disk bound are companion results pending priority and independent review.
+
+## Companion: weighted finite real-parameter root separation
+
+[Agent111 theorem and proof](im-results/weighted-real-q-separation-agent111.md): for arbitrary positive weights b_j and real 0<|q|<1, the roots of sum e_k(b) q^{k(k−1)/2} z^k are simple, negative for q>0 and alternating in modulus for q<0, with strict adjacent modulus ratio >1/|q|. Single-weight recurrence P+bzP(qz) gives explicit inter-degree radial brackets and sharp uniform factor. This supplies the real-axis part of the finite Sokal C problem and its weighted generalization; general complex parameters and novelty review remain pending. [Lean coefficient and sign induction checks](sims/WeightedQSeparation111.lean), standard axioms only, analytic IVT not formalized. [Agent111 independent ACCEPT/priority REJECT of frozen A41](im-results/prior-resolution-review-agent111.md). No new original count.
