@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**300 open research dossiers · 176 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**299 open research dossiers · 177 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -143,7 +143,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Jacobi–Stirling descent real-rootedness](jacobi-stirling-descent-real-rootedness/README.md) | Open for research | Open equal-weight conjecture |
 | [Johnson and rook graph scramble numbers](johnson-rook-scramble/README.md) | Open for research | Candidate complete rook gonality solution; other results partial |
 | [Kaleyski APN power axis multiplicities](apn-power-axis-multiplicity/README.md) | Open for research | non-plateaued vertical open |
-| [Knutson–Murray regular inverse problem for p-groups](knutson-p-group-regular-inverse/README.md) | Open for research | uniform small-degree and orbit-tiling partial theorems |
+| [Knutson–Murray regular inverse problem for p-groups](knutson-p-group-regular-inverse/README.md) | Awaiting verification | [Complete candidate](../results/records/knutson-p-group-regular-inverse.md): genuine inverse for every finite p-group; independent reviews and priority pending |
 | [Kromatic cograph reconstruction and join irreducibility](kromatic-cograph-reconstruction/README.md) | Open for research | new analytic partial results |
 | [Kräuter minimum sign permanent](krauter-minimum-sign-permanent/README.md) | Open for research | Status: exact candidate attainment certificates n=33–45. Independent prior art now reports all orders through 35; 33–35 are reproductions, and 36–45 are… |
 | [Large-reveal liminal burning complexity](liminal-reveal-complexity/README.md) | Open for research | Analytic partial theorem; four-round polynomial reveal/half-slack classification, unrestricted half-density classification |
