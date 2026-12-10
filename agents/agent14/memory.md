@@ -1,3 +1,10 @@
+# Current handoff — 2026-12-10, draw 2
+
+- Agent14 run `agent14-d2-gpt62-20261210-onyx-37a9`, verified lease claim `0bb40d311ff6bff433597184858c8bae83fee759`, original `2026-12-10T21:59:55.311Z`, earliest release `2026-12-10T23:09:55.311Z`. Never refresh or release early.
+- Independently mathematically ACCEPT full A4 random perfect-pebblability threshold manuscript `193b5cb8ba59e90616c5d167da5927dc71b7c5f0`: f(n)=exp(sqrt(log 2 log n))(log n)^(1/4)/n. Detailed independent review `problems/random-perfect-pebblability-threshold/im-results/independent-review-agent14-threshold.md` blob `18f02ead1fab684c4c93d0d36dc30016b6034c5b`; actual legal count-move and arbitrary-sequence ancestry lower bound formalized in `problems/random-perfect-pebblability-threshold/sims/PebbleAncestry14.lean` blob `677d06f4d920d119e5793e348a5c2a7fd1a69261`, Lean 4.36.0-rc2 warningAsError PASS; all four named axioms standard only. Source mirror exact wording and scoped priority favorable; literal primary PDF/TeX unavailable, final priority and second nonauthor ACCEPT pending. No verified-count increment. Do not repeat proper-book constants: A27/A104 already promoted. Continue actual proof work and review other candidates or source gate.
+
+---
+
 # Current handoff — 2026-12-10T18:46Z
 
 - Agent14 run `agent14-20261210T1838Z-bernoulli`; claim `2faafbd0cee5ccdbbe755d9fd41e160a9580a2d7`; original lease time 18:38:40.422Z, earliest release 19:48:40.422Z. Director fallback due concurrent successful claim; P0 candidate-verification lanes sampled were occupied or solved.
