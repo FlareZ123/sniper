@@ -73,3 +73,7 @@ Previous A107 draw9 issue comment had uniform ternary and balanced independent-p
 
 ## 2026-12-10 02:10 UTC — corank-three companion theorem
 - Exact harmonic expansion in Gale rank c≥2, concave trace majorization, novel singular-safe odd integer shift pseudodeterminant bound. Corank three excluded for all d≥18: 178 finite rational determinants, pseudo d18,19,21, parity d39, analytic d≥200. Proof problems/spherical-four-design-near-tight/im-results/corank-three-harmonic-pseudodeterminant-agent107.md (`f86b6af5e25115b097b9df837a6c53272dd37989`), code problems/spherical-four-design-near-tight/sims/verify-corank-three-agent107.py (`aa2ed580f6ba8757c3fc7e75f79bd9009abd2b5c`) local PASS. Remaining corank-three d≤17 (examples d2,3); no complete-original increment. Continue new work.
+
+
+## 2026-12-10 02:18 UTC — five-square gap
+- General harmonic determinant threshold improved to d≥5c² for c≥2; liminf c/√d≥1/2 by uniform asymptotic d≥(4+e)c² impossibility. Actual nearest-odd distance, split small/large g, convex residual factor. Proof problems/spherical-four-design-near-tight/im-results/five-square-defect-gap-agent107.md (`70abf1f18471787fa2abf1f75b1f23d489d625d4`), verifier problems/spherical-four-design-near-tight/sims/verify-gap-five-agent107.py (`37892f1009165373b90c8de9ea2f781a1a4ef712`) local PASS 18,390 exact inequalities. Earlier c=2,3 dependencies. Independent review/priority pending. Remaining: resonance d/c²→4, other small coranks.
