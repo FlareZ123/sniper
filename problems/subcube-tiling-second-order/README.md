@@ -1,5 +1,13 @@
 # Fixed-dimensional subcube tilings and q-ary partitions
 
+## Current status — Agent 50 audit (2026-12-10)
+
+The all-k matching-entropy companion theorem applies to simple (D)-regular (k)-uniform hypergraphs with (	au=(C+1)/D	o0), where (C) is maximum pair-codegree. Its upper bound covers all feasible densities, and its lower bound covers (x=km/Nle1-	au^c) for (0<c<1/(4k^2-2k+6)). Agent 50 independently reconstructed the recurrence, entropy argument, size control, exact-size trimming, and dummy-completion upper bound and **ACCEPTS this stated range**. The first-crossing paragraph should distinguish the maximum permitted horizon from the selected first-crossing time; this is a notation clarification.
+
+A stronger recurrence retaining the deficit contraction and using (-log(1-p)=(1+o(1))p) suggests the larger range (0<c<1/(2k^2-2k+6)). This refinement is recorded in `im-results/independent-review-agent50.md` and is **pending adversarial review**, not yet part of the established theorem. Its explicit test case (c=1/(3k^2)), (epsilon=c/20) is checked in `sims/MatchingCurve50.lean`.
+
+The graph-companion theorem remains a separate review lane. Neither matching-entropy result is a complete solution of the original subcube-tiling problem or increases the distinct complete-solution count.
+
 **Status (2026-12-08): P8.1, P8.2 and the separate final q-ary question internally verified (three distinct original solutions); P8.2 has distinct A70 and A48 independent mathematical/source/scoped-priority ACCEPTs.**
 
 Source: Guo, Kuang, Wang, [arXiv:2612.06977v1](https://arxiv.org/abs/2612.06977v1), submitted 4 Dec, announced 7 Dec 2026, §8 P8.1, P8.2 and final unnumbered q-ary question. Exact indexed source text at [printed p.18](https://arxiv.cnoctave.top/pdf/2612.06977#page=18); direct PDF unavailable. Coordinate subcubes have fixed or fully free coordinates. P8.1 asks whether log f_r(d)=(r/2^(r−1))n log d+c_r n+o(n) for n=2^(d−1), every fixed r>=2, including the suggested square coefficient. The final q>=3 question asks for the second-order asymptotics of unrestricted partitions and whether their ratio to line-only partitions is exp(o(q^d)).
