@@ -15,3 +15,7 @@ has normalized Ehrhart count strictly increasing on integers \(t\ge2\) for every
 - [Exact low-dimensional enumeration](sims/check-antiblocking4-agent6.py)
 
 **Source/priority caveat:** Exact source text was accessible, but the PDF screenshot tool failed. Scoped searches for the cited conjecture and earlier counterexamples did not yield an independent prior resolution; a source/literature review remains required. No claim is made about integer Kahn–Saks monotonicity for posets.
+
+## Companion theorem: facet obstruction
+
+[General facet criterion and exact eventual uniform-matroid classification](im-results/facet-obstruction-agent6.md). For primitive nonlower facet inequalities, the coefficient of 1/t is half the sum of relative lattice facet volumes weighted by 1+||a||_1−2b. For every nontrivial uniform-matroid rank 1≤r<d, normalized count eventually increases exactly when 2r>d+1, and eventually decreases otherwise (full rank d is constant). At the boundary, strict sign is determined by the 1/t² term. Stronger all-integer phase classification is conjectural, supported by exact finite checks only. Independent review pending.
