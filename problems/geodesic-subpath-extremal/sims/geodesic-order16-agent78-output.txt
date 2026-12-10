@@ -1,0 +1,79 @@
+unmarked 1+15 136
+unmarked 2+14 306
+unmarked 3+13 611
+unmarked 4+12 904
+unmarked 5+11 1163
+unmarked 6+10 1428
+unmarked 7+9 1597
+unmarked 8+8 1597
+D<=6 additionally excluded n26..30 [(26, 42959), (27, 55942), (28, 72036), (29, 92385), (30, 116799)]
+initial marked profiles still open 17
+marked 9 7 1 1 5 a 6 U 1169
+marked 10 6 1 1 4 a 6 U 1307
+marked 10 6 1 1 4 a 7 U 1011
+marked 9 7 1 5 1 a 6 U 943
+marked 10 6 1 4 1 a 6 U 991
+marked 8 8 1 5 2 a 6 U 1099
+marked 9 7 1 4 2 a 6 U 1229
+marked 10 6 1 3 2 a 6 U 1231
+marked 10 6 1 3 2 a 7 U 1097
+marked 8 8 1 4 3 a 6 U 1194
+marked 9 7 1 3 3 a 6 U 1237
+marked 9 7 1 3 3 a 7 U 1146
+marked 10 6 1 2 3 a 6 U 1406
+marked 10 6 1 2 3 a 7 U 1123
+marked 9 7 1 2 4 a 6 U 1271
+marked 9 7 1 2 4 a 7 U 1126
+marked 8 8 2 4 2 a 6 U 1195
+marked 9 7 2 3 2 a 6 U 1344
+marked 9 7 2 3 2 a 7 U 1214
+marked 10 6 2 2 2 a 6 U 1515
+marked 10 6 2 2 2 a 7 U 1196
+marked 8 8 2 3 3 a 6 U 1270
+marked 8 8 2 3 3 a 7 U 1212
+marked 9 7 2 2 3 a 6 U 1383
+marked 9 7 2 2 3 a 7 U 1262
+marked 9 7 2 2 3 a 8 U 1170
+marked 8 8 2 2 4 a 6 U 1238
+marked 8 8 2 2 4 a 7 U 1144
+diameter six at order 16 PASS
+cut 7 profiles 2975 bound 1175
+cut 8 profiles 3431 bound 1175
+cut 9 profiles 3003 bound 1073
+cut 10 profiles 2002 bound 833
+cut 11 profiles 1001 bound 595
+cut 12 profiles 364 bound 406
+cut 13 profiles 91 bound 273
+cut 14 profiles 14 bound 186
+cut 15 profiles 1 bound 136
+cut PASS 12882 excluded, 29 no-internal-singleton profiles
+profile 0 D 7 widths 1 2 2 2 2 2 2 3 leaves 38659 valid 36441 prunes 443 max 970 ties 0 noncanonical 0
+profile 1 D 7 widths 1 2 2 2 2 2 3 2 leaves 180967 valid 171437 prunes 1879 max 1069 ties 0 noncanonical 0
+profile 2 D 7 widths 1 2 2 2 2 2 4 1 leaves 146256 valid 139104 prunes 926 max 977 ties 0 noncanonical 0
+profile 3 D 7 widths 1 2 2 2 2 3 2 2 leaves 182023 valid 172420 prunes 2279 max 1113 ties 0 noncanonical 0
+profile 4 D 7 widths 1 2 2 2 2 3 3 1 leaves 641440 valid 611792 prunes 5534 max 1120 ties 0 noncanonical 0
+profile 5 D 7 widths 1 2 2 2 2 4 2 1 leaves 590880 valid 563492 prunes 5694 max 1074 ties 0 noncanonical 0
+profile 6 D 7 widths 1 2 2 2 3 2 2 2 leaves 185191 valid 177556 prunes 2479 max 1129 ties 0 noncanonical 0
+profile 7 D 7 widths 1 2 2 2 3 2 3 1 leaves 362544 valid 350112 prunes 3494 max 1132 ties 0 noncanonical 0
+profile 8 D 7 widths 1 2 2 2 3 3 2 1 leaves 1314600 valid 1271916 prunes 16590 max 1207 ties 0 noncanonical 0
+profile 9 D 7 widths 1 2 2 2 4 2 2 1 leaves 608448 valid 593052 prunes 7262 max 1110 ties 0 noncanonical 0
+profile 10 D 7 widths 1 2 2 3 2 2 2 2 leaves 194695 valid 182216 prunes 2579 max 1125 ties 0 noncanonical 0
+profile 11 D 7 widths 1 2 2 3 2 2 3 1 leaves 381024 valid 359336 prunes 3594 max 1128 ties 0 noncanonical 0
+profile 12 D 7 widths 1 2 2 3 2 3 2 1 leaves 767592 valid 725072 prunes 9810 max 1198 ties 0 noncanonical 0
+profile 13 D 7 widths 1 2 2 3 3 2 2 1 leaves 1409760 valid 1355200 prunes 20534 max 1231 ties 1 noncanonical 0
+profile 14 D 7 widths 1 2 2 4 2 2 2 1 leaves 661152 valid 624204 prunes 8046 max 1110 ties 0 noncanonical 0
+profile 15 D 7 widths 1 2 3 2 2 2 2 2 leaves 223207 valid 207338 prunes 2629 max 1099 ties 0 noncanonical 0
+profile 16 D 7 widths 1 2 3 2 2 2 3 1 leaves 436464 valid 407400 prunes 3644 max 1102 ties 0 noncanonical 0
+profile 17 D 7 widths 1 2 3 2 2 3 2 1 leaves 878472 valid 821980 prunes 9860 max 1170 ties 0 noncanonical 0
+profile 18 D 7 widths 1 2 3 2 3 2 2 1 leaves 895104 valid 852716 prunes 11960 max 1198 ties 0 noncanonical 0
+profile 19 D 7 widths 1 2 3 3 2 2 2 1 leaves 1695240 valid 1557316 prunes 22506 max 1207 ties 0 noncanonical 0
+profile 20 D 7 widths 1 2 4 2 2 2 2 1 leaves 819264 valid 761956 prunes 8438 max 1113 ties 0 noncanonical 0
+profile 21 D 7 widths 1 3 2 2 2 2 2 2 leaves 65670 valid 62816 prunes 1143 max 1035 ties 0 noncanonical 0
+profile 22 D 7 widths 1 3 2 2 2 2 3 1 leaves 128736 valid 123880 prunes 1581 max 1038 ties 0 noncanonical 0
+profile 23 D 7 widths 1 3 2 2 2 3 2 1 leaves 259848 valid 250148 prunes 4245 max 1102 ties 0 noncanonical 0
+profile 24 D 7 widths 1 3 2 2 3 2 2 1 leaves 266976 valid 259496 prunes 5145 max 1128 ties 0 noncanonical 0
+profile 25 D 7 widths 1 3 2 3 2 2 2 1 leaves 288360 valid 275380 prunes 5595 max 1132 ties 0 noncanonical 0
+profile 26 D 7 widths 1 3 3 2 2 2 2 1 leaves 673920 valid 637770 prunes 12528 max 1120 ties 0 noncanonical 0
+profile 27 D 7 widths 1 4 2 2 2 2 2 1 leaves 93056 valid 90144 prunes 2064 max 977 ties 0 noncanonical 0
+profile 28 D 8 widths 1 2 2 2 2 2 2 2 1 leaves 69952 valid 66056 prunes 254 max 1158 ties 0 noncanonical 0
+long PASS 14459500 leaves 13707746 diameter-valid 182735 support prunes 1 canonical tie
