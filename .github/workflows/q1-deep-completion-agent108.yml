@@ -1,0 +1,79 @@
+name: Exact deeper mixed-pentagon completion
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Pinned research commit SHA
+        required: true
+      source_run:
+        description: Prior exact response workflow run ID
+        required: true
+      sizes:
+        description: JSON array of edge totals
+        required: true
+        default: '[64]'
+      mode:
+        type: choice
+        options: [unresolved, frontier]
+        default: unresolved
+      limit:
+        description: Per-case search node cap
+        required: true
+        default: '200000'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  search:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        m: ${{ fromJSON(inputs.sizes) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Validate inputs
+        env:
+          REV: ${{ inputs.revision }}
+          RUN: ${{ inputs.source_run }}
+          M: ${{ matrix.m }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          [[ "$M" =~ ^(6[4-9]|7[0-5])$ ]]
+          [[ "$LIMIT" =~ ^[0-9]+$ ]]
+          test "$LIMIT" -ge 1
+          test "$LIMIT" -le 5000000
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/nonbacktracking-stationary-hitting/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy sympy
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.source_run }}
+          name: ${{ inputs.mode == 'frontier' && 'w-frontier' || format('result-{0}',matrix.m) }}
+          path: ${{ runner.temp }}
+      - name: Complete exact deeper response cases
+        env:
+          M: ${{ matrix.m }}
+          MODE: ${{ inputs.mode }}
+          LIMIT: ${{ inputs.limit }}
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          if [ "$MODE" = frontier ]; then FILE="$RUNNER_TEMP/w-frontier.json"; else FILE="$RUNNER_TEMP/result-$M.json"; fi
+          python -u problems/nonbacktracking-stationary-hitting/sims/Qdeep108.py "$FILE" "$M" --mode "$MODE" --limit "$LIMIT" --output "$RUNNER_TEMP/deep-result-$M.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.m }}
+          path: ${{ runner.temp }}/deep-result-${{ matrix.m }}.json
+          if-no-files-found: warn
