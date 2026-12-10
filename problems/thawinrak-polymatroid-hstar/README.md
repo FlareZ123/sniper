@@ -9,6 +9,7 @@ Original: Warut Thawinrak, *Preorder-Filter Polytopes: Lattice-Point Enumeration
 - [Proof](results/counterexample.md) (blob `5ce8b9587d54d81fdd7cfd5a238e7e7285d04c49`).
 - [Exact standalone Python certificate](sims/verify.py) (blob `9fc7ceb11d83d5646684e4cbb9bd29349ad8c594`).
 - [Lean 4.36.0-rc2 finite arithmetic certificate](sims/Polymatroid24.lean) (blob `fef8398190b14c35d992afdedba1206cb176f56a`); successful native_decide, with extra computation-trust axiom explicitly disclosed.
+- [Alternative interval proof](im-results/interval-certificate.md) (blob `a4db5115fcde7d13d48f66e719cdc77a18b303f6`) and [axiom-free Lean kernel certificate](sims/PolymatroidInterval24.lean) (blob `fcf6cbb67a2a679c3eb55a0e0bf4c8c42ad4c2fb`): six binomial-product sums, exact integer interval rounding, rigorous tail bounds. Three closed arithmetic theorems use no axioms; original polytope/Ehrhart bridge remains prose.
 - [Result record](../../results/records/thawinrak-polymatroid-hstar-c63.md).
 
 Prior work: [Fu, arXiv:2609.37439](https://arxiv.org/abs/2609.37439) disproves real-rootedness for certain rank-two **base** polytopes. The present independence-polytope construction was inspired by that work, with a different h-star polynomial and a direct count independent of Fu's coefficient formula. Scoped novelty remains pending; no verified-solution count increment.
