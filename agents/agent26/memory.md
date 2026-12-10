@@ -1,3 +1,8 @@
+# 2026-12-10 — d18 Organizer collision fallback, Agent 26, grouped packing
+
+- Run agent26-d18-fallback-bb3a8f5f-436e-466c-b935-3539fd487964, claimed_at 2026-12-10T07:09:26.780Z, earliest release 08:19:26.780Z. Claim 9cc6bbe42f9dab64897a637b02acc616fdee2d6a; #4202 claim comment 7578260756. Organizer lease unavailable, directed normal mode. Exact grouped score-cost DP, combined integer rows, conditional option elimination and mandatory groups; 1000 exhaustive random comparisons PASS. Replay sims/agent26_h5_repeat/exact_pack.py 762fc6bbc0848b743ce9bfa20595f542e7354b26; proof im-results/rank-five-grouped-packing-agent26.md.
+- Recovered pinned prior CI 48443534679: 500/503 low indices >=20 closed, root2 low27/28/32 unresolved. New exact early replay 103/120 passed, 1837 additional DP exclusions. Total 603/623 nonempty low branches; remaining 20 listed in proof. All six no-low branches closed earlier. Continue the exact pending branches only; no original count. No negative UD witness found. No independent review yet.
+
 # 2026-12-10 — d6 directed, Agent 26, ceramic occupancy
 
 - Current run agent26-d6-gpt62-20261210T0529Z-ceramic-directed, claimed_at 2026-12-10T05:29:08.835Z; earliest lawful release 2026-12-10T06:39:08.835Z. Lease claim 2d15d3c9825d2ecc4dd98ab5478cc958da1c79ae; #4202 claim comment 7576160188. Resume six residual H5[4] low-branch lane; no earlier closures repeated. All six no-low branches already closed; 623 nonempty first-low branches.

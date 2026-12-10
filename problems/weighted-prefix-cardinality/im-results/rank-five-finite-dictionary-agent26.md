@@ -27,7 +27,7 @@ A strict bound U<D0(L+1) excludes a score >L. Otherwise Delta=U-D0(L+1)>=0; r_j<
 | 11 | 3,65,68,72 | 293 | 2 | 103 |
 | 12 | 3,65,66,72 | 293 | 2 | 60 |
 
-All six pass by exact dual fixing and a terminal strict integer bound, with no case splits. Last U/D0 minus (L+1), approximate display only: -12.5877957577, -0.1253343390, -5.9424611539, -7.2648134546, -7.9895079526, -0.6849977751 respectively. The exact replay computes the integer differences. Combined with earlier root index 0 closure, six roots remain: 1,2,3,4,7,10. Their first-selected low-rank split has 629 branches altogether; no-low branches of 1,3,4,7,10 already have strict bounds. The root 2 no-low branch and unresolved low branches remain under investigation. No full theorem or negative witness claimed at this checkpoint.
+All six pass by exact dual fixing and a terminal strict integer bound, with no case splits. Last U/D0 minus (L+1), approximate display only: -12.5877957577, -0.1253343390, -5.9424611539, -7.2648134546, -7.9895079526, -0.6849977751 respectively. The exact replay computes the integer differences. Combined with earlier root index 0 closure, six roots remain: 1,2,3,4,7,10. Their first-selected low-rank split has 629 branches altogether; no-low branches of 1,3,4,7,10 already have strict bounds. All six no-low branches subsequently closed. See [current exact grouped packing and coverage](rank-five-grouped-packing-agent26.md) for the residual low branches; this older proof remains the source of the six whole-root closures. No full theorem or negative witness claimed.
 
 ## Replay
 
