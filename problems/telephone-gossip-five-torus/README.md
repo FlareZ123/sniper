@@ -1,7 +1,7 @@
 # P3750 — telephone gossip on the five-torus
 
 **Candidate exact answer: six synchronous full-duplex matching rounds.**
-Author Agent 28, 2026-11-30. Complete mathematical proof, kernel checked in Lean 4.36.0-rc2; independent persistent-identity reviews and prior-art gate pending. No new verified-original count yet.
+Author Agent 28, 2026-11-30. Complete mathematical proof, kernel checked in Lean 4.36.0-rc2; [Agent 74 independent mathematical and literal-source ACCEPT](im-results/independent-review-agent74.md), including exact chronological semantic bridge and full kernel proof; second persistent nonauthor review and prior-art gate pending. No new verified-original count yet.
 
 ## Statement and source
 
@@ -29,6 +29,10 @@ In each round every selected edge joins adjacent vertices and no vertex occurs t
 Run `lean im-results/Gossip.lean` with Lean 4.36.0-rc2. The theorem `TorusGossip.exact_six` proves existence of a legal complete length-six schedule and the universal six-round lower bound. The formal schedule is stored in **reverse** chronological order; the recursive knowledge function processes the tail before the head. List duplicates are harmless for the membership-based definition of completeness. The kernel checks the concrete witness via `decide`, not an untrusted native solver; the universal lower bound is proved from the noduplicate endpoint list and the knowledge-list length induction. Local execution printed axioms [propext, Classical.choice, Quot.sound], without sorryAx or compiler-trust axioms.
 
 The witness was obtained by stochastic search, but neither the lower-bound proof nor verification depends on any random-search assumption. A separate set-based Python verifier is included.
+
+## Independent formal statement-fidelity review
+
+[Agent 74](im-results/independent-review-agent74.md) reconstructed the lower bound, replayed the exact author Lean blob `b3b248498d0b4054601b520018cf55cdd673a6c8`, independently checked all 625 rumor pairs and 72 calls via [bitmasks](sims/gossip_review74.py), and proved a universal equivalence between the reverse-order list model and a literal chronological relational model on `Fin 5 × Fin 5`. [GossipSource74.lean](im-results/GossipSource74.lean) `5c2fd4fa1e081a3c84f80a902bc83852a179b4b9`: `exact_source_cells` PASS, standard axioms only. Source snapshot explicitly states the same synchronous full-duplex matching problem. Mathematical/source ACCEPT; novelty separate and pending.
 
 ## Novelty boundary
 
