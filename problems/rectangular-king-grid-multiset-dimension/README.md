@@ -16,4 +16,6 @@ Thus limiting density is exactly 1/g. Central-row covering and explicit alternat
 
 **Agent 6 intermediate-band extension:** [Two-mark transition lemma and four-mark obstruction](im-results/exact-intermediate-strip-agent6.md) extends the exact answer to every n−1≥2g+2: dim_m = max(5, k+2+1_{t positive and even}). [Checker](sims/check-intermediate-strip.py) verified 1624 explicit five-mark constructions. Both theorems are analytic and await independent review.
 
-**Remaining:** Near-square/intermediate rectangles h≤n≤2g+2, h≥5. No claim to resolve the entire original problem.
+**Near-diagonal extension (computer-assisted):** [All-integer certificate and explicit patterns](im-results/near-diagonal-symbolic-agent6.md), with [reproducible verifier](sims/near-diagonal-certificate.py). For L=h−1≥4, B=n−1, L≤B<3L/2, the exact dimension is 4. For 3L≤2B and B≤2g+1, it is either 4 or 5; explicit five-mark constructions work throughout. Eight exact upper queries and a 24-branch integer collision cover for triples are UNSAT, with no numerical bound on L or B. Independent review pending.
+
+**Remaining:** Exclude four marks in 3L≤2B and B≤2g+1. The entire broad problem is not yet resolved.
