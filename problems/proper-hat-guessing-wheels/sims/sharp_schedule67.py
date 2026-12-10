@@ -335,6 +335,25 @@ def coverage(n=10000):
     assert 1<=n<=10000 and missing==expected,missing
     print('PASS',len(NEW),'additional phase certificates;',n-len(missing),'covered budgets <=',n,'unresolved',missing,'types',types,flush=True)
 
+# Near-optimal explicit regular-template detours around the remaining gaps.
+DETOURS={
+    8190:(37,39,[16793,16792,16781,16772]),
+    8806:(83,85,[17804,17802,17799,17798]),
+    9471:(26,27,[19614,19613,19590])
+}
+
+def check_detours():
+    for s,(l,r,V) in DETOURS.items():
+        W,steps=schedule(s);q=4*s
+        anchors={i for i,t,a in steps}|{len(W)-1}
+        assert l in anchors and r in anchors and V[0]==W[l] and V[-1]==W[r]
+        assert len(V)-1==r-l+1
+        assert all(l<=i<r for i,t,a in steps if t=='missing')
+        for w,t in zip(V,V[1:]):
+            d=q-1-t
+            assert w>t and w*d<=4*s*s and ordinary(s,w,d)
+        print('PASS detour',s,'lower',2*len(W)+1,'upper',2*len(W)+3,flush=True)
+
 def chain(s):
     q=4*s;W,steps=schedule(s);assert all(t!='missing' for i,t,a in steps)
     F,O=selected_templates(q,set(W)|{q-1-w for w in W});L=[F[W[0]]];perm=list(range(q))
@@ -376,4 +395,5 @@ def chain(s):
 if __name__=='__main__':
     import sys
     coverage()
+    check_detours()
     for s in map(int,sys.argv[1:]):chain(s)
