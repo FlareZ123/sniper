@@ -160,7 +160,7 @@ class Joint:
    dual=np.maximum(0,-res.ineqlin.marginals)
    for pair in self.joint+list(self.mix.values())+list(self.deg.values())+[self.diag,self.off]:
     v=min(dual[pair[0]],dual[pair[1]]);dual[pair[0]]-=v;dual[pair[1]]-=v
-   for scale in [1000,10000,100000,1000000]:
+   for scale in [1000,10000,100000,1000000,10000000,100000000,1000000000,10000000000]:
     d=np.rint(dual*scale).astype(np.int64)
     if d.max()>10**7:continue
     gap=self.check(d)
