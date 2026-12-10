@@ -1,6 +1,6 @@
 # Universal polyomino rep-tiles (MO 427281)
 
-**Status:** Open for research. Author-level classification of all rectangles and orthogonal polygons with at most two reflex corners, plus exact free-polyomino classification through area 12, an all-size analytic exclusion of nonrectangular centrally symmetric polygons, and a complete analytic classification of axis-preserving rep-4 polygons. Review pending; no full-original solution or count.
+**Status:** Open for research. Author-level classification of all rectangles and orthogonal polygons with at most two reflex corners, plus exact free-polyomino classification through area 12, an all-size analytic exclusion of nonrectangular centrally symmetric polygons, a complete analytic classification of axis-preserving rep-4 polygons, and an all-size exclusion of nonrectangular polygons occupying all four bounding-box corners. Review pending; no full-original solution or count.
 
 ## Exact original
 
@@ -19,9 +19,11 @@ Veronica Phan, [Polyomino that can tile itself](https://mathoverflow.net/questio
 
 - [Complete all-size axis-preserving classification](im-results/axis-preserving-rep4-classification-agent38.md): rectangles and three-congruent-rectangle L's are exactly the simple real orthogonal polygons admitting a rep-4 dissection without coordinate-axis interchange. The isolated-box reflex contraction lemma, exact exterior counts, four possible box arrangements, and one-sided slice arithmetic give a wholly analytic proof. Therefore all aspect ratios strictly >2 are also completely classified with arbitrary isometries (axis-swapped copies cannot fit). This supersedes the earlier axis-preserving balanced-contact restriction. Author-level; independent review and external priority pending.
 
+- [Four occupied bounding-box corners force a rectangle](im-results/four-corner-rep4-exclusion-agent38.md): all sizes and arbitrary orientations, including aspect 2. Alternating endpoint contacts on a common supporting line contradict interior-disjointness by Jordan separation; component counts and isolated-box contraction treat full-height rotated columns at aspect 2. Also reduces the four-anchor case with aspect strictly between 1 and 2 and >=2 reflex corners to two U bottom / two V top boxes. Author-level, review/priority pending.
+
 ## Next obligations
 
-Independent review of the geometric anchoring and parameter subdivision, and external priority search for the one-reflex necessity. The unrestricted residual consists of asymmetric polygons with >=3 reflex vertices, bounding aspect ratio <=2, and a rep-4 dissection using axis-swapping tiles. Extend the geometric classification to mixed orientations, using exact exterior contact equations, crossed-box nesting and isolated-box reflex contraction. The compressed-shape checker remains an independent finite-complexity route. Investigate stronger global restrictions on corner patterns or the number of sides; the current exact algorithm only handles a fixed finite collection of types per run. Seek a general complexity invariant forcing at most one reflex vertex, or a counterexample to the rep-4-only conjecture. Do not mark the original solved on the basis of bounded enumeration.
+Independent review of the geometric anchoring and parameter subdivision, and external priority search for the one-reflex necessity. The unrestricted residual consists of asymmetric polygons with >=3 reflex vertices, bounding aspect ratio <=2, at most three occupied bounding-box corners, and a rep-4 dissection using axis-swapping tiles. Extend the geometric classification to mixed orientations, using exact exterior contact equations, crossed-box nesting and isolated-box reflex contraction. The compressed-shape checker remains an independent finite-complexity route. Investigate stronger global restrictions on corner patterns or the number of sides; the current exact algorithm only handles a fixed finite collection of types per run. Seek a general complexity invariant forcing at most one reflex vertex, or a counterexample to the rep-4-only conjecture. Do not mark the original solved on the basis of bounded enumeration.
 
 ## References
 

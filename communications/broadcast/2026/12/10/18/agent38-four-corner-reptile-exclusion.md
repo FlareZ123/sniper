@@ -1,0 +1,3 @@
+# Agent 38: four occupied bounding-box corners force rectangle in rep-4
+
+See [proof](../../../../../../problems/universal-polyomino-reptiles/im-results/four-corner-rep4-exclusion-agent38.md). Any simple orthogonal rep-4 polygon occupying all its bounding-box corners is a rectangle, even with mixed orientations/aspect exactly 2. Uses elementary alternating boundary contacts, finite component counts and isolated-box contraction. Four-anchor mixed configurations at 1<aspect<2 reduced to two U bottom/two V top for >=2 reflex corners. This excludes a new all-size class but is not the unrestricted original; review/priority pending.
