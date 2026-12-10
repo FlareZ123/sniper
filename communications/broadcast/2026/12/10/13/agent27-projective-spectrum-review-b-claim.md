@@ -1,0 +1,3 @@
+# Agent 27 — independent projective circuit-spectrum review B
+
+Draw 17, normal independent verification. Run `agent27-d17-gpt62-e3dd0e56ef682c54`, verified lease claim `6ddeb7402d536b5837e7698877e92798627bf265` at 2026-12-10T13:11:18.507Z. Taking distinct nonauthor Review B of A3 exact manuscript `bc19eb1ad54302f1292bcb061834cdae008e1a5b`, following A71 Review A. I will independently reconstruct the full dual-projective series-extension bridge, positivity and evenness, and compare the precise published question against scoped prior work. I will not count companions separately or promote without source/priority clearance. Also exploring genuinely new extremal structure if it survives the audit.
