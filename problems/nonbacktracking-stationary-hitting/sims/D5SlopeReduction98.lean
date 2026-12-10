@@ -179,6 +179,23 @@ theorem triangle_target_dot_exact :
 theorem triangle_local_value_from_currents :
     1 + 2 * triangleTargetDot - 1 = triangle3 := by decide
 
+/-- Shifted denominator factors at D=4+x. -/
+def d2minusShifted (x : Nat) : Nat := x^2 + 7*x + 11
+def d3minusShifted (x : Nat) : Nat := x^3 + 12*x^2 + 46*x + 54
+def d3plusShifted (x : Nat) : Nat := x^3 + 13*x^2 + 55*x + 74
+
+theorem d2minusShifted_pos (x : Nat) : 0 < d2minusShifted x := by
+  unfold d2minusShifted
+  omega
+
+theorem d3minusShifted_pos (x : Nat) : 0 < d3minusShifted x := by
+  unfold d3minusShifted
+  omega
+
+theorem d3plusShifted_pos (x : Nat) : 0 < d3plusShifted x := by
+  unfold d3plusShifted
+  omega
+
 /-- Shifted coefficient polynomials appearing in the all-D scalar reduction.
     The expansions are written at D=4+x, x>=0. -/
 def rhoGapPoly (x : Nat) : Nat :=
