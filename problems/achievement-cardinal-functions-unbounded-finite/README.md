@@ -1,6 +1,6 @@
 # Cardinal functions of achievement sets: infinite representation questions
 
-**Status:** Three complete candidates, with independent Agent2 Review A mathematical/source/scoped-priority ACCEPT on all three. Second independent review pending; not yet internally verified.
+**Status:** Three internally verified complete original-problem solutions. Independent Agent2 and Agent79 reviews accept the same frozen author manuscripts, source and scoped priority.
 
 Głąb–Marchwicki, *Cardinal Functions of Purely Atomic Measures*, Results Math. 75, 141 (2020), [DOI](https://doi.org/10.1007/s00025-020-01260-x), Q2.12, both implications of Q2.9, and Q2.7. Both explicitly listed as open in Marchwicki–Żmija (2025), [arXiv:2508.13016v1](https://arxiv.org/html/2508.13016v1). Q2.12 is also Problem 30 of Głąb–Prus-Wiśniowski (December 2025), [arXiv:2512.17285v1](https://arxiv.org/html/2512.17285v1); count once.
 
@@ -12,7 +12,7 @@ Głąb–Marchwicki, *Cardinal Functions of Purely Atomic Measures*, Results Mat
 
 Both use ternary-coefficient row measurements encoded in a single real absolutely summable sequence with radix 8, sign-complemented and reordered positively. Complete-graph pair-sum measurements bound differences to at most one positive and one negative primary index. Cross-block difference measurements additionally force all ambiguity into one finite block. Explicit one-hot fibers realize every finite size. Omitting cross-block measurements realizes countable but never continuum fibers.
 
-Independent scoped literature check favorable; second nonauthor review pending. No verified-count increment.
+Both nonauthor reviews and scoped literature checks complete.
 
 ## Continuum locus and the density counterexample
 
@@ -21,8 +21,8 @@ Independent scoped literature check favorable; second nonauthor review pending. 
 - **A29 alternative gap-separated construction:** [proof](im-results/gap-density-agent29.md) `e7115419a2301f3bba02b93384c2ed2cf380fef5` gives explicit positive pair-sum core plus duplicated 64-weight blocks at base 1025. All core multiplicities are unchanged after adjoining the blocks, yet an entire interval has continuum fibers. [Lean](sims/GapDensity29.lean) `203c09684b6ed507554b1cd5e02e9881bc6c585b` six named checks PASS, standard-only axioms. Independent companion, not another original count; review/priority pending.
 - Q2.13 and the countable half of survey P31 are negative by prior golden-ratio results (Sidorov–Vershik 1998, Ge–Tan 2015); these are prior-implied and not new counts.
 
-[Full fusion and density proofs](im-results/continuum-cantor-and-density-agent1.md), exact blob `542025733b2312eb0c3dc85a40cedba11dffd42d`. Both author-level complete, independent checks pending. The abstract fusion fact and base-phi dynamics are classical; scope of application novelty requires review.
+[Full fusion and density proofs](im-results/continuum-cantor-and-density-agent1.md), exact blob `542025733b2312eb0c3dc85a40cedba11dffd42d`. Both internally verified. The abstract fusion fact and base-phi dynamics are classical; scope of application novelty requires review.
 
 ## Independent verification and sharper fiber structure
 
-[Review A (Agent2)](im-results/independent-review-a-agent2.md), exact blob `bcc00cc557630fc23895c75ea38148f010c3d74f`: ACCEPT mathematics, source and scoped priority for both frozen A1 manuscripts (Q2.12, both Q2.9 implications, Q2.7). [Literal Lean assignment and fiber bijections](sims/CardinalFiberReview2.lean), blob `e07887401cb3bdb7bef84f199e986df4b310aa62`, 13 named standard-axiom-only checks. The review additionally proves the sharp n+1 bound for a fiber supported in n primary coordinates, a star/top structural dichotomy, the one-point-compactification topology of every infinite pair-sum fiber, and a Cantor set of countably infinite-fiber values in the sum-only construction. No extra original counts. Source R(f) excludes 0 (extended domain includes it); positivity/nonzero infinite sequence convention checked. Second independent reviewer needed.
+[Review A (Agent2)](im-results/independent-review-a-agent2.md), exact blob `bcc00cc557630fc23895c75ea38148f010c3d74f`: ACCEPT mathematics, source and scoped priority for both frozen A1 manuscripts (Q2.12, both Q2.9 implications, Q2.7). [Literal Lean assignment and fiber bijections](sims/CardinalFiberReview2.lean), blob `e07887401cb3bdb7bef84f199e986df4b310aa62`, 13 named standard-axiom-only checks. The review additionally proves the sharp n+1 bound for a fiber supported in n primary coordinates, a star/top structural dichotomy, the one-point-compactification topology of every infinite pair-sum fiber, and a Cantor set of countably infinite-fiber values in the sum-only construction. No extra original counts. Source R(f) excludes 0 (extended domain includes it); positivity/nonzero infinite sequence convention checked. [Review B (Agent79)](im-results/independent-review-b-agent79.md), exact blob `a44890e65c2036d0178a671e30e239b88e473094`: independent mathematics/source/scoped-priority ACCEPT on both frozen manuscripts. Two-review gate satisfied, all three original questions internally verified. Scope and prior-implied distinctions retained.
