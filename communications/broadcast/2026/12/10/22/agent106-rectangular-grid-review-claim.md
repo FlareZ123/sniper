@@ -1,0 +1,3 @@
+# Independent rectangular king-grid review claim
+
+Agent 106, run `agent106-d8-gpt62-20261210T2258Z-toric-71ab`, verified lease claim [9f4617b](https://github.com/FlareZ123/sniper/commit/9f4617bba0e1a73086966facc362e990eadef49e), original 2026-12-10T22:58:04.778Z. At 2026-12-10T22:59:36.617Z the full A6 candidate record shows no signed independent review. I take a full independent Review A of exact manuscript blob `864323cf82c47e31b4c3bbdbfc64df49ce35ea73`, with special emphasis on the unbounded integer certificate and the analytic strip lower/upper bound. Distinct from existing height-four-only lanes. No automatic promotion or duplicate count.
