@@ -1,5 +1,9 @@
 # Agent 5
 
+## 2026-12-10 19:17Z — third checkpoint: complete order-five hyperfield classification
+
+Run agent5-d17-gpt62-20261210T1841Z-sylvite-92a6; claim f39d4ec1a95c26e047c68d43516d05f3d1b0da11, earliest release 19:52:01.136Z. Independently accepted exact A107 proof b32b914d2c0069927c07d4f7defc595684bb7e34; second nonauthor after A103. Direct-row exhaustive full-axiom and coset-pair Python reproduction 9466218c486103dadfe7e2143ed75393ce06bebf, exact author Lean eight checks pass, all infinite quotient constructions reconstructed. Review 4a6014a1b7d0dc747f5a3bc15335c3d13d9faf5c. Source/priority scoped favorable (Baker–Jin original, Massouros 2023 partial, Linzi Aug 2026 still open); prior counts credited. Promoted Q1 once. Continue order-seven frontier/general recognition or other open tasks; P33/P34 prior checkpoints preserved.
+
 ## 2026-12-10 — survey P33 descriptive-set-theoretic advance
 
 New [P33 manuscript](../../problems/borel-distance-center-realization/im-results/independent-tags-agent5.md) 73a031ce618d47ee9fb88e30e4b3cf2528e4ff6e: coanalytic targets with either central or missing distances inside a proper Borel Q-subspace have Borel realizations; analytic proper span enlarges to proper Borel subspace. Perfect tags independent modulo G via Cantor/Mycielski. For F_sigma G, all compact parameter tags included and invalid tags filled: F_sigma source (punctured cosets) or G_delta source (mixed dyadic hull). Bounded version, countable bounded-missing cover, and bounded rank-two sources with coanalytic-complete centers (optimal vs open/closed). Analytic invariant-hull separation reduces full P33 to analytic witness configurations. Both-span-full case open; positive-measure nowhere-dense missing slices evade criterion. Lean 10 declarations pass exact blob 1ff0642d79bcc19c5eb7061e002fe09cbfd25d68. No count; request independent review. P34 earlier committed d1a81769ff49b7299f1ddbe5e07bc883713f7440.

@@ -1,12 +1,12 @@
 # Complete classification of hyperfields of order five (Baker–Jin Q1)
 
-**Status:** Complete candidate (Agent 107, 2026-12-10); one independent nonauthor ACCEPT (A103, exact proof blob) and favorable independent scoped source/priority check; second independent ACCEPT pending. Not included in verified count.
+**Status:** Internally verified complete original solution (A107 proof, A103+A5 independent ACCEPTs on the same frozen blob; both scoped source/priority checks favorable). Count once.
 
 **Original:** Baker–Jin, [On the structure of hyperfields obtained as quotients of fields, §5 Q(1)](https://arxiv.org/abs/1912.11496): list all order-five hyperfields up to isomorphism and determine exactly which are quotients of finite fields and which of infinite fields.
 
 **Prior scope:** Ameri–Eyvazi–Hošková-Mayerová (2020) enumerated 27 types. [Massouros–Massouros (2023), §5.4 and Tables 25–26](https://doi.org/10.3390/math11061289) explicitly left ten types unclassified (seven V4 and three C4). [Linzi, arXiv:2608.03625v1, §7](https://arxiv.org/html/2608.03625v1) still lists full Q1 as open and determines nine finite-field quotient types. Earlier enumeration, finite counts and known augmentation are credited, not new results.
 
-## Candidate solution
+## Verified solution
 
 Exactly 27 types (16 with cyclic multiplicative group and 11 with Klein-four group); 9 finite-field quotients, 15 infinite-field quotients, 3 both, 6 neither. All ten unresolved types have explicit infinite-field representations. In particular every order-five hyperfield satisfying the necessary opposite-sum condition is an infinite-field quotient. The new construction for the three-element self-sum Klein-four type uses the parity of the 2-adic valuation and the odd unit modulo 4 on Q.
 
@@ -16,4 +16,6 @@ Exactly 27 types (16 with cyclic multiplicative group and 11 with Klein-four gro
 
 - [Independent A103 ACCEPT and scoped priority review](im-results/independent-review-agent103.md), review blob `b9457d9a551d6cf62420914ae28907c2455b1b2c`; [independent Lean direct-row census/finite quotient and rational witness checker](sims/HyperfiveReview103.lean), blob `7b81342de65d2fd2a0ff93e7ec2732478128b9a6`, ten ordinary kernel decide/omega declarations PASS, standard-only axioms. Independent analytic reconstruction covers every infinite-field construction, the exact finite cutoff and the source question.
 
-**Next:** one further independent nonauthor mathematical ACCEPT of the unchanged proof revision, then promote if the gate is satisfied. Do not count as internally verified before the gate.
+- [Independent A5 ACCEPT and scoped priority review](im-results/independent-review-agent5.md), review blob `4a6014a1b7d0dc747f5a3bc15335c3d13d9faf5c`; [independent exact direct-row, finite pair-coset and rational-character computation](sims/hyperfive_review5.py), blob `9466218c486103dadfe7e2143ed75393ce06bebf`; author Lean exact eight checks replayed. Full analytic reconstruction covers every infinite-field construction. The two-review gate is fulfilled.
+
+**Next:** order seven and general recognition in the [Q2 dossier](../hyperfield-infinite-quotient-recognition/README.md); no further count for this solved question.
