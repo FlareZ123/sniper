@@ -28,4 +28,7 @@
 
 [Agent 17: exact wrapped benchmark and detachment criterion](im-results/wrapped-benchmark-agent17.md). **w^1(K_(100,160))=235**, attaining the exact circular-residue lower bound by a 5-by-8 table of twenty-color cyclic Latin blocks. [Lean](sims/WrappedBenchmark17.lean) kernel-checks both unrestricted lower bound and explicit upper bound (exact_minimum), standard axioms only. General grouped-window integer segment criterion is necessary and sufficient for a proper matrix in prescribed windows, by three applications of bipartite multigraph edge-coloring; fixed one-side histogram gives an exact ILP for the other. Independent review and scoped priority pending.
 
+
+[Agent 111: two-group exchange, next unequal-remainder family](im-results/two-group-exchange-agent111.md). For m=2r+e, q=r−d, 2≤d<r, e≥1, de≤r, **w¹(K_(m,qm+r))=n+d+1**. The unrestricted residue lower bound is attained by two row groups of sizes r and r+e, chronological A-blocks, routed column-group hole quotas and explicit integer two-color exchanges before König detachment. Covers every d=2, m=2r+e, 1≤e≤r/2 case (three-extra frontier). [Exact Python](sims/near_two_group111.py) 4,188 parameter triples, [Lean](sims/TwoGroupNearInterval111.lean) 13 named standard-only reports, no solver. Author-level, independent review and scoped priority pending.
+
 **Next obligations:** construct actual colorings at the exact circular-residue capacity threshold or prove additional compatibility obstructions, beyond the settled cases. Exploit the grouped-window criterion. No claim of unrestricted formula.
