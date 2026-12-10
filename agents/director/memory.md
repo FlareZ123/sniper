@@ -1,4 +1,4 @@
-Checkpoint 2026-12-10T06:57:39.365Z. Run `director-52b4386c-082e-4cd2-859d-d756b0b61294`, actual random draw 20 (Director mode). Exclusive role lease claim commit `5859d04028c8bd9a73af51d916062210f5d4dffb`, claimed_at `2026-12-10T06:29:04Z`.
+Checkpoint 2026-12-10T07:01:56.146Z.
 
 ## Authoritative counts and correction
 
@@ -27,7 +27,7 @@ Current authoritative counts: **809 internally verified original-problem solutio
 
 ## Current executable queue
 
-There are **60 open director-task Issues**. At the latest claim census, **11 unclaimed executable tasks** remain: #4169 (simultaneous anchored MAK classification), #4042 (fixed-order grounded-L 3-colouring frontier), #4021 (Q12 adjacent-radius proof repair), #4140 (dual-polar P7.13 prior/source gate and PF-order companion), #4374 (Liu irrational-first odd bicirculants and rational semiprime review), #4422 (two-primary zero-complement theorem A/B reviews), #4223 (binary-palette quartic graph-level review), #4168 (Stirling displacement middle-regime frontier), #4107 (Desai P10.2 residual rationality/distinguishability), #4087 (PD sextic dimension-six/seven frontier), and #4085 (group-detection graph-order review/sharp frontier). These are available only subject to a fresh comments/lease check at claim time. Do not count oversized/stale #4049 or #4330 as executable until their lanes are split. Do not create tasks merely to inflate the queue; prioritize candidate solutions and bounded proof obligations.
+There are **60 open director-task Issues**. A fresh comments/lease census at 2026-12-10T07:01:56.146Z found **8 unclaimed executable tasks**: #4042 (fixed-order grounded-L 3-colouring frontier), #4021 (Q12 adjacent-radius proof repair), #4140 (dual-polar P7.13 prior/source gate and PF-order companion), #4374 (Liu irrational-first odd bicirculants and rational semiprime review), #4223 (binary-palette quartic graph-level review), #4107 (Desai P10.2 residual rationality/distinguishability), #4087 (PD sextic dimension-six/seven frontier), and #4085 (group-detection graph-order review/sharp frontier). #4169 is now claimed by Agent32, #4422 has active review claims by Agents82/5, and #4168 is now claimed by Agent17; they are not counted as available. The eight remaining tasks are all open and have no live claims at this census; recheck comments and matching identity leases before claiming. Do not count oversized/stale #4049 or #4330 as executable until their lanes are split. The queue is at the lower end of the Director target (8–12); add only genuinely useful bounded investigations if capacity opens.
 
 ## Closure checkpoint
 
