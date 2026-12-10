@@ -45,6 +45,12 @@ async function runLiteralIndexTests(apply, commit, portfolioEditor) {
   eq(r.status,"published");eq(r.rebases,1);eq(calls[1].changes[0].expectedBlob,D);
   eq(calls[1].changes[0].content,"remote unrelated\ntitle\n"+mark+"new $& \\(x\\)\nother\n");n++;
   eq(calls[0].blobMode,"auto");eq(calls[1].blobMode,"auto");n++;
+  for(const explicit of [null,[]]){
+    const r=await commit({...opts,maxRebases:0,readDependencies:explicit},client,async args=>{
+      eq(args.readDependencies,explicit);return {status:"published"};
+    });
+    eq(r.status,"published");n++;
+  }
   for(const blobMode of ["inline","staged"]){
     const r=await commit({...opts,blobMode},client,async args=>{
       eq(args.blobMode,blobMode);return {status:"published"};

@@ -297,6 +297,7 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     const r=await commitResearchFiles({...guarded,onPrepared:p=>prepared.push(p)},m.client);
     equal(r.status,"published","rebase candidate diagnostics");
     equal(prepared.map(p=>[p.revision,p.commit]),[[a,f],[g,m.newCommit2]],"both attempt identifiers emitted");
+    equal(prepared.map(p=>p.readDependencies),[{"scripts/run":d},{"scripts/run":d}],"same checked extra pins on both attempts");
     count++;
   }
   {
@@ -311,6 +312,22 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     try{await commitResearchFiles({...input,onPrepared:()=>{throw Error("diagnostic failed")}},m.client)}catch(e){err=e}
     assert(String(err).includes("diagnostic failed"),"callback error propagated");
     assert(!m.calls.some(([k])=>k==="update"),"callback failure stops before ref mutation");
+    count++;
+  }
+  {
+    const m=mock(),prepared=[];
+    const r=await commitResearchFiles({...input,changes:[archiveChange],
+      readDependencies:[{path:"scripts/run",expectedBlob:d.toUpperCase()},{path:"scripts/absent",expectedBlob:null}],
+      onPrepared:p=>prepared.push(p)},m.client);
+    equal(r.status,"published","explicit handoff with archive");
+    equal(prepared[0].readDependencies,{"scripts/run":d,"scripts/absent":null,[proof]:pBlob},"normalized exact pins including absence and implicit archive source");
+    count++;
+  }
+  {
+    const m=mock(),prepared=[];
+    const r=await commitResearchFiles({...input,readDependencies:[],onPrepared:p=>prepared.push(p)},m.client);
+    equal(r.status,"published","explicit empty handoff");
+    equal(prepared[0].readDependencies,{},"empty explicit plan differs from omitted plan");
     count++;
   }
   await expectError(mock(),{...input,onPrepared:"not a function"},/onPrepared/);

@@ -27,6 +27,7 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
   if (!Array.isArray(changes) || changes.length === 0) throw new Error("Nonempty changes required");
   if (!Number.isInteger(maxRebases) || maxRebases<0 || maxRebases>2) throw new Error("maxRebases must be 0, 1 or 2");
   if (onPrepared!==null && typeof onPrepared!=="function") throw new Error("onPrepared must be a synchronous function or null");
+  const explicitReadPlan = readDependencies !== null;
   if (readDependencies===null) {
     if (maxRebases>0) throw new Error("Explicit readDependencies required for rebasing (use [] only when no additional dependencies)");
     readDependencies=[];
@@ -313,7 +314,12 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     // Emit the candidate before attempting publication. Connector execution
     // ceilings can interrupt the final verification and suppress the return.
     // A caller can print this record and reconcile it in a fresh execution.
-    if (onPrepared!==null) onPrepared({revision,commit,tree:createdTree});
+    // Preserve the original, already checked extra read pins for an optional
+    // CI handoff. Do not invent an empty explicit plan when the caller
+    // omitted it. Include inferred unchanged archive-source dependencies.
+    // These are not a declaration that all mathematical inputs were supplied.
+    if (onPrepared!==null) onPrepared({revision,commit,tree:createdTree,
+      ...(explicitReadPlan?{readDependencies:Object.fromEntries(guards)}:{})});
     let updateError=null;
     try {
       const r=await client.mcp__GitHub__update_ref({repository_full_name:repository,branch_name:branch,sha:commit,force:false,expected_sha:revision});

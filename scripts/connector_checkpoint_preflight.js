@@ -102,10 +102,19 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
   const unique=(a,allowed)=>Array.isArray(a)&&a.every(x=>typeof x==="string"&&allowed.has(x))&&new Set(a).size===a.length;
   require(sha(prepared),"Supply the exact 40-character lowercase prepared commit SHA");
   require(typeof agent==="string"&&/^agent[1-9][0-9]*$/.test(agent)&&!/\s/.test(agent)&&typeof runId==="string"&&runId.length>0,"Supply the actual claimed normal identity and run ID");
-  require(object(readDependencies)&&Object.keys(readDependencies).length<=100&&Object.entries(readDependencies).every(([p,s])=>safe(p)&&(s===null||sha(s))),"readDependencies must be an explicit path-to-SHA object ({} only when empty; null is permitted as an absence value, not as the object)");
+  require(object(readDependencies)&&Object.keys(readDependencies).length<=100,"readDependencies must be an explicit path-to-SHA object with at most 100 entries ({} only when empty; null is permitted as an absence value, not as the object)");
+  for(const [path,pin] of Object.entries(readDependencies)){
+    require(safe(path),"Invalid read dependency path: "+JSON.stringify(path));
+    require(pin===null||sha(pin),"Invalid read dependency SHA for "+path+"; supply the original full 40-character lowercase Git blob or tree SHA (or explicit null for pinned absence), not a placeholder or commit SHA");
+  }
   require(typeof resultRecordsLayout==="boolean","resultRecordsLayout must be boolean");
   require(!resultRecordsLayout||promotionReplay===null,"Legacy promotionReplay is retired; prepare exact result files and counters");
-  require(unique(replayIndexes,indexes)&&unique(recordReplayIndexes,records)&&recordReplayIndexes.every(p=>replayIndexes.includes(p)),"Invalid replay index arrays or record subset");
+  for(const [name,values,allowed] of [["replayIndexes",replayIndexes,indexes],["recordReplayIndexes",recordReplayIndexes,records]]){
+    require(Array.isArray(values),"Invalid replay index arrays or record subset: "+name+" must be an array");
+    for(const path of values)require(typeof path==="string"&&allowed.has(path),"Invalid replay index arrays or record subset: "+name+" contains "+JSON.stringify(path)+"; allowed: "+[...allowed].join(", "));
+    require(unique(values,allowed),"Invalid replay index arrays or record subset: duplicate path in "+name);
+  }
+  for(const path of recordReplayIndexes)require(replayIndexes.includes(path),"Invalid replay index arrays or record subset: "+path+" must also be in replayIndexes");
   if(promotionReplay!==null){
     const v=promotionReplay;
     require(object(v)&&Object.keys(v).sort().join(",")==="count_delta,ledger_anchors"&&Number.isSafeInteger(v.count_delta)&&v.count_delta>0&&Array.isArray(v.ledger_anchors)&&v.ledger_anchors.length>0&&v.ledger_anchors.every(a=>typeof a==="string"&&/^entry-[A-Za-z0-9._-]+$/.test(a)&&!/\s/.test(a))&&new Set(v.ledger_anchors).size===v.ledger_anchors.length&&["results/README.md","results/complete-solutions.md"].every(p=>replayIndexes.includes(p)),"Invalid explicit promotion options; both root and complete ledger must opt in");
@@ -530,6 +539,16 @@ async function testCheckpointPreflight(){
   const n=reads;
   for(const [a,pattern] of [[{...args,prepared:"123"},/40-character/],[{...args,readDependencies:null},/explicit path/],[{...args,recordReplayIndexes:["results/complete-solutions.md"]},/Invalid replay/],[{...args,promotionReplay:{count_delta:1,ledger_anchors:["entry-sample"]}},/promotion/]]){
     let ok=false;try{await checkpointPreflight(a,client);}catch(e){ok=pattern.test(String(e));}req(ok,"invalid argument rejection "+pattern);
+  }
+  const knownBadInputs=[
+    [{...args,readDependencies:{"problems/generalized-snake-ehrhart/im-results/unequal-rectangle-ordinal-sums-agent37.md":"TODO"}},/Invalid read dependency SHA for problems\/generalized-snake-ehrhart/],
+    [{...args,replayIndexes:["problems/subset-sum-higher-design-strength/README.md"],recordReplayIndexes:[]},/replayIndexes contains "problems\/subset-sum-higher-design-strength\/README.md"/],
+    [{...args,readDependencies:{"../proof.md":id(9)}},/Invalid read dependency path/],
+    [{...args,replayIndexes:["problems/README.md","problems/README.md"]},/duplicate path in replayIndexes/],
+    [{...args,replayIndexes:[],recordReplayIndexes:["problems/README.md"]},/must also be in replayIndexes/],
+  ];
+  for(const [a,pattern] of knownBadInputs){
+    let ok=false;try{await checkpointPreflight(a,client);}catch(e){ok=pattern.test(String(e));}req(ok,"specific early dispatch input diagnostic "+pattern);
   }
   req(reads===n,"invalid options caught before API reads");
   let ok=false;try{await checkpointPreflight({...args,prepared:id(8)},client);}catch(e){ok=/one parent/.test(String(e));}req(ok,"merge commit rejected");

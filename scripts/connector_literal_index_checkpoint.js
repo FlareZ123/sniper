@@ -193,7 +193,7 @@ indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader
     // reconstructing literal patches at the already-checked descendant.
     const budget=maxRebases-rebases;
     const result=await checkpoint({revision:base,branch,message,
-      changes:[...changes,...prepared],readDependencies:readDependencies??[],
+      changes:[...changes,...prepared],readDependencies,
       maxRebases:budget,onPrepared,blobMode},client);
     const used=result.rebases??0;
     if(!Number.isInteger(used)||used<0||used>budget)
