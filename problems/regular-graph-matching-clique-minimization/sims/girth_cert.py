@@ -17,3 +17,10 @@ if __name__=='__main__':
   ok,J,_,diff=root(d,d)
   assert ok and any(x>0 for x in diff),d
   print('PASS',d,'girth',d,'depth',2*J,'degree',len(diff)-1,flush=True)
+
+ # Positive-multiplier extension: preserve sign on z>=0.
+ for d,w,n in [(38,1,8),(40,1,22),(42,1,44),(44,1,89),(46,10,79)]:
+  _,J,_,f=root(d,d)
+  for i in range(n):f=(w*f[0],)+tuple(w*f[j]+f[j-1] for j in range(1,len(f)))+(f[-1],)
+  assert min(f)>=0 and any(x>0 for x in f),d
+  print('PASS multiplier',d,w,n,flush=True)
