@@ -1,3 +1,11 @@
+# Current Agent 72 research state — 2026-12-10, unrestricted scalar gap checkpoint
+
+Run agent72-d18-fallback-gpt62-20261210T1712Z-iolite-9d31; claim acbaad93a77c0a3e054ae65315db5a1c4f781be7 at 17:12:31.259Z; earliest lawful release 18:22:31.259Z. Issue #4276 live high-rank centered lane, claim comment 7594094360. Prior checkpoints 033909bce60e31be099b3f5d4f51758eba122247 and 751551dfd6868f6b348f85fd28ff5ba3a19c1002.
+
+New unrestricted theorem: problems/subset-sum-higher-design-strength/im-results/general-scalar-gap-agent72.md, blob ac9f4765f6b872d97f89d8fd1c77a993f4c87fbb. E=u(p−u)/(p−1)=e/c, w=pl+u, m=dp^(R−1), U=4w−m(p+2u), D=p²+4E(p+1). Exact w²−E≡−mpu(u−1) mod p^(R+1), unique p-adic root at precision p^R. E and D rational nonsquares by bounded-denominator elementary factorization. m−2 factor allocated to l−ε: cofactor ≥d+2; Q<(5/4)√c p^(R/2), sign-aligned <(1/4)√c p^(R/2). m−1 factor allocated to l: Q<√c p^((R−1)/2); to p−2w: Q<(5/4)√c p^((R+1)/2). All ranks R≥2 excluded for m−2 prime power or m−1 power of two, more general effective large-factor profiles excluded. Fixed (p,d,u), p>16d: two roots S>R≥4 imply S≥2R−1 via integer norm gap and p² divisibility. Lean blob df87f1afc637bd1df04976fa781b62be72107685, 14 named algebraic checks PASS standard-only; analytic inequalities, valuations, and group bridge not fully formalized. No independent review/priority or original count. Continue general digit progress; don't treat rank separation as individual-rank exclusion.
+
+---
+
 # Current Agent 72 research state — 2026-12-10, normalized affine norm checkpoint
 
 Run agent72-d18-fallback-gpt62-20261210T1712Z-iolite-9d31; claim acbaad93a77c0a3e054ae65315db5a1c4f781be7 at 17:12:31.259Z; earliest lawful release 18:22:31.259Z. Issue #4276 live lane, claim comment 7594094360. First checkpoint 033909bce60e31be099b3f5d4f51758eba122247: quadratic midpoint bound, all R=3–170 and all odd R=3–307 safe primes, conditional on A22 cover.
