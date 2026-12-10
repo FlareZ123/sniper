@@ -24,7 +24,7 @@ The scalar asymptotic on the right is the previously established result in [the 
 
 ## Proof
 
-Write \(M=N_{\rm ext}(n,\frac14+\eta)\), and choose an optimal cover \(B_1,\ldots,B_M\). The scalar upper bound gives \(M=O(\eta^{-1/2})\). We prove
+Write \(M=N_{\rm ext}(n,\frac14+\eta)\), and choose an optimal cover \(B_1,\ldots,B_M\). The scalar upper bound gives \(M=O(\eta^{-1/2})\). Since \(n\eta^{3/2}\to\infty\) and \(\eta\to0\), we have \(n\sqrt\eta\to\infty\), hence \(n\ge M+2\) for all sufficiently large \(n\). We prove
 \[
 \liminf_{n\to\infty} M\sqrt{\eta_n}\ge\frac{\pi}{4}.
 \]
@@ -63,7 +63,7 @@ E_j(p):=T_j(p)-b_j\cdot(p\mathbf1)
 
 We use the following elementary active-constraint rounding lemma.
 
-**Lemma.** Fix \(p=k/n\in(0,1)\). If
+**Lemma.** Fix \(p=k/n\in(0,1)\) and assume \(n\ge M+2\). If
 \[
 \#\{j:E_j(p)\le r\}\le r-2
 \qquad\text{for every integer }2\le r\le M+1,
