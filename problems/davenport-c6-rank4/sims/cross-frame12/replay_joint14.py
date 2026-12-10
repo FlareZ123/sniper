@@ -7,7 +7,15 @@ prefix is a negative result for the relaxation, not a failed replay.
 from pathlib import Path
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-import hashlib, os, shutil, subprocess, sys, tempfile
+import argparse, hashlib, os, shutil, subprocess, sys, tempfile
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('labels',nargs='?')
+parser.add_argument('--domains-only',action='store_true')
+parser.add_argument('--range',nargs=2,type=int,default=[0,1132],metavar=('START','END'))
+parser.add_argument('--require-empty',action='store_true')
+args=parser.parse_args()
+assert not (args.require_empty and args.domains_only)
 
 here = Path(__file__).resolve().parent
 out = Path(os.environ.get("SNIPER_REPLAY_OUT", tempfile.mkdtemp(prefix="joint14-"))).resolve()
@@ -21,8 +29,8 @@ for name in sources:
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 labels = work/"rank4_all_nobasis.tsv"
-if len(sys.argv)>1 and sys.argv[1] != "--domains-only":
-    shutil.copy2(Path(sys.argv[1]).resolve(), labels)
+if args.labels:
+    shutil.copy2(Path(args.labels).resolve(), labels)
 else:
     with (out/"census.log").open("wb") as log:
         subprocess.run([sys.executable,str(work/"replay_rank4.py"),"4"],cwd=work,
@@ -37,8 +45,10 @@ strata=[sum(len(set(k[j:j+4]))==2 for j in (0,4,8)) for k in keys]
 assert Counter(strata)=={0:710,1:256,2:144,3:22}
 exe=out/"joint14"
 subprocess.run(["g++","-std=c++17","-O3","-Wall","-Wextra",str(here/"Joint14.cpp"),"-o",str(exe)],check=True)
-only="--domains-only" in sys.argv
-bounds=[len(rows)*i//4 for i in range(5)]
+only=args.domains_only
+start,end=args.range
+assert 0<=start<end<=len(rows) and end-start>=4
+bounds=[start+(end-start)*i//4 for i in range(5)]
 def run(shard):
     a,b=bounds[shard:shard+2]
     inp=out/f"labels-{shard}.tsv"
@@ -81,4 +91,6 @@ for s in range(4):
     print("double rows",s,"cases",sum(hist[s].values()),"totals",dict(totals[s]),"domain-size histogram",dict(sorted(hist[s].items())),flush=True)
 print("joint domain/prefix output SHA256",digest(result),flush=True)
 print("surviving indices",survivors,flush=True)
-print("ALL 1132 JOINT DOMAIN TESTS COMPLETED"+(" (domains only)" if only else ""),flush=True)
+assert len(canonical)==end-start
+print(f"ALL {end-start} JOINT DOMAIN TESTS COMPLETED (range {start}:{end})"+(" (domains only)" if only else ""),flush=True)
+if args.require_empty: assert not survivors, survivors

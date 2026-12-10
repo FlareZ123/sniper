@@ -90,27 +90,7 @@ void init(){
   assert(odd[x].size()==24);
  }
 }
-struct Prefix {
- vector<int> dom; array<bool,V> forbidden{};array<int,V> counts{};
- uint64_t nodes=0,prunes=0;
- bool search(int depth,int start,const vector<int>& ss){
-  nodes++; if(depth==12)return true;
-  vector<int> can; array<bool,V> seen{};int cap=0;
-  for(int j=start;j<int(dom.size());j++){
-   int a=dom[j],l=lineid[a];if(counts[l]==4)continue;
-   bool ok=true;for(int t:ss)if(forbidden[add[a][t]]){ok=false;break;}
-   if(!ok)continue;
-   can.push_back(j);if(!seen[l]){seen[l]=true;cap+=4-counts[l];}
-  }
-  if(cap<12-depth){prunes++;return false;}
-  for(int j:can){int a=dom[j],l=lineid[a];vector<int> next=ss;array<bool,V> have{};
-   for(int t:ss)have[t]=true;
-   for(int t:ss){int x=add[t][a];if(!have[x]){have[x]=true;next.push_back(x);}}
-   counts[l]++;if(search(depth+1,j,next)){counts[l]--;return true;}counts[l]--;
-  }
-  return false;
- }
-};
+#include "Joint14Prefix.hpp"
 struct Result {int dim=0,centers=0,sums=0,types=0;uint64_t splits=0,nodes=0,prunes=0;bool survives=false; vector<pair<int,int>> domain;};
 Result solve(const array<int,12>& y,bool domainOnly){
  array<int,4096> sum{},bits{};array<set<int>,16> xs;int S=0;
@@ -183,7 +163,7 @@ void selftest(){
  cerr<<"shift/affine tests PASS\n";
 }
 int main(int argc,char**argv){
- init();selftest();if(argc==1)return 0;ifstream in(argv[1]);assert(in);bool only=argc>2&&string(argv[2])=="--domains-only";
+ init();initPrefix625();selftest();selftestPrefix625();if(argc==1)return 0;ifstream in(argv[1]);assert(in);bool only=argc>2&&string(argv[2])=="--domains-only";
  int i=0,nSurv=0;uint64_t sums=0,types=0,splits=0,centers=0,nodes=0,prunes=0;
  array<int,12> y;while(in>>y[0]){
   for(int j=1;j<12;j++){in>>y[j];assert(in);}
