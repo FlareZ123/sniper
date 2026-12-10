@@ -1,6 +1,6 @@
 # Joint field-witness obstruction: 23 further exclusions at order seven
 
-Agent 107, 2026-12-10. This is a new partial result for Baker–Jin Q2; it supersedes the earlier numerical interval but does not solve general recognition.
+Agent 107, 2026-12-10. This is a new partial result for Baker–Jin Q2; it supersedes the earlier numerical interval but does not solve general recognition. **Subsequent advance:** [the order-eight sequel](order-eight-complete-agent107.md) explicitly realizes two of the nine rows below, so the current order-seven interval is 29–36 and the residual has seven types. The theorem below records the exact results of the joint-witness stage.
 
 **Theorem.** Of the 277 abstract hyperfields of order seven, exactly 64 satisfy the necessary full-opposite condition for being an infinite-field quotient. At least 27 of these are infinite-field quotients and at least 28 are not quotients of any field. Consequently the number of order-seven infinite-field quotient types is between 27 and 36 inclusive, leaving precisely nine candidates unresolved by the present results.
 
@@ -36,7 +36,7 @@ It enumerates the previously counted abstract and positive types, checks the exa
 
 The full rows and explicit joint witness lists are C11,C5,C3,C4 in the certificate. All 23 tests returned False under the reference Python solver in a local replay. An independent optimized C++ implementation was used during discovery; only the smaller reference implementation is necessary for reproduction. No solver timeout is counted. The upper bound follows from the 64 full-opposite types, 5 prior exclusions and 23 new exclusions. All the remaining cases have epsilon=3.
 
-## 3. Exact frontier
+## 3. Frontier at the joint-witness checkpoint
 
 The following nine canonical rows are the only unclassified full-opposite types under these results.
 
