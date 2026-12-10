@@ -65,6 +65,6 @@ But row 4 of a product with zero v count is divisible by d, since u has zero row
 
 ## 3. Consequences and boundaries
 
-For d=160j+14, 160(E+1)>=43d implies E>=43j+3. The known endpoint construction has E=57j+37 and persists by a shared pure ray, so the eventual minimum defect is in [43j+3,57j+37]. The prior E=637 relaxation was not an actual socle, as now follows analytically. The quotient-norm argument also isolates the first viable nonlocal wrap class; any future low-defect witness reconstruction must allow a V-source or shared invariant wrap, not merely a U-source wrap.
+For d=160j+14, 160(E+1)>=43d implies E>=43j+3. The known endpoint construction has E=57j+37. The subsequent [earlier persistent realization](earlier-fixed-six-agent71.md) realizes this defect at every k>=233j+14<R. Thus the eventual minimum defect is in [43j+3,57j+37]. The prior E=637 relaxation was not an actual socle, as now follows analytically. The quotient-norm argument also isolates the first viable nonlocal wrap class; any future low-defect witness reconstruction must allow a V-source or shared invariant wrap, not merely a U-source wrap.
 
 [Lean scalar checks](../sims/WrapGap71.lean) replay on Lean 4.36.0-rc2 with --error=hasSorry: eight named declarations, standard axioms only. They check the dual identities, finite integer wrap classification, threshold example, repair budgets and final affine bound. The signed-slack and monomial replacement arguments are analytic; there is no end-to-end formalization claim. Independent review and scoped external priority pending.
