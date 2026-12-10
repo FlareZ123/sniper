@@ -90,3 +90,49 @@ Here ell=2+(t-1)g, and g=5(t-1)+2 satisfies g^2>5ell for every t>=4. Hence this 
 ## 6. Consequence for global proof
 
 The local obstruction has now been completely reduced to a tridiagonal chain of interior-cut-pair sums, with a sharp bound on its negative rank. The full Hodge or gradient certificate would follow if context squares and any retained local positive terms dominate the global sum of the interior negative weights max(0,1-ell/(S_i T_{i+1}))W_i^2. This is an explicit new proof target, not an established global inequality. No original solution, external priority, or independent reviewer status is asserted.
+
+
+## Stronger uniform lower bound for the Schur residual (Agent 74, 2026-12-10)
+
+The previous inertia calculation can be sharpened. In the notation of the Schur reduction, let
+[
+h_i=a_i+b_i+c_i,qquad d_i=\frac{\ell}{S_iT_{i+1}}-1,
+]
+and let (F\) be the ((t-1)\times(t-1)) tridiagonal matrix
+[
+F_{ii}=d_i+\frac{a_i(b_i+c_i)}{h_i}
+             +\frac{b_{i+1}(a_{i+1}+c_{i+1})}{h_{i+1}},
+\qquad
+F_{i,i+1}=F_{i+1,i}=-\frac{a_{i+1}b_{i+1}}{h_{i+1}}.
+]
+Here (a_i,b_i,c_i\ge0), (h_i>0), and (1+d_i=\ell/(S_iT_{i+1})>0).
+
+Put (G=F+I) and (k_i=a_{i+1}b_{i+1}/h_{i+1}\ge0). Its row sums are
+[
+\rho_1=\frac{\ell}{S_1T_2}
+ +\frac{a_1(b_1+c_1)}{h_1}+\frac{b_2c_2}{h_2},
+]
+[
+\rho_i=\frac{\ell}{S_iT_{i+1}}
+ +\frac{a_ic_i}{h_i}+\frac{b_{i+1}c_{i+1}}{h_{i+1}}
+ \quad (1<i<t-1),
+]
+and
+[
+\rho_{t-1}=\frac{\ell}{S_{t-1}T_t}
+ +\frac{a_{t-1}c_{t-1}}{h_{t-1}}
+ +\frac{b_t(a_t+c_t)}{h_t}.
+]
+All are strictly positive. Since the off-diagonal entries of (G) are (-k_i\), the exact quadratic-form identity is
+[
+W^T(F+I)W
+=\sum_{i=1}^{t-2} k_i(W_i-W_{i+1})^2
+ +\sum_{i=1}^{t-1}\rho_iW_i^2.
+]
+Consequently (F+I\) is positive definite, so the minimized local residual satisfies
+[
+Q_I\ge W^TFW>-\sum_{i=1}^{t-1}W_i^2
+\]
+for every nonzero cut-pair vector (W). This is an algebraic certificate, not a numerical inference.
+
+**Scope:** this sharpens the local obstruction but does not prove the global Dyck spectral-gap conjecture. The remaining task is to combine the retained positive terms in the cell-array Schur elimination with the induced-square/context energy. The unweighted inequality (2\sum_S\Delta_S^2\ge\sum_{X,I,i}W_i(X)^2\) is false in a small finite test, so it must not be used as a global lemma.
