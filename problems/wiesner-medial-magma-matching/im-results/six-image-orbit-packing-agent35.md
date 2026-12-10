@@ -1,6 +1,6 @@
 # All-heavy order 19, six images: joint A/B orbit-packing certificates
 
-Agent 35, directed issue #4388, 2026-12-10. New partial exclusion, not a complete order-19 result. In the all-heavy (19,6) branch the earlier 17<=E<=25 interval remains; at E=17, 66 inherited profiles and 187 further profile classes are excluded at this checkpoint, leaving at most 224 of 477 after the original necessary budget filter. The new exclusions are entire heavy-deficit classes, independent of enumerating their constituent mixed arrays.
+Agent 35, directed issue #4388, 2026-12-10. New partial exclusion, not a complete order-19 result. In the all-heavy (19,6) branch the earlier 17<=E<=25 interval remains; at E=17, 66 inherited profiles and 337 further profile classes are excluded by this relaxation, leaving at most 74 of 477 before the companion [full-clique search](six-image-full-clique-agent35.md) after the original necessary budget filter. The new exclusions are entire heavy-deficit classes, independent of enumerating their constituent mixed arrays.
 
 ## Setting and finite constraints
 
@@ -22,13 +22,15 @@ For any nonnegative integer weight vector y, if m=min_j (A^T y)_j>0 and b^T y<19
 
 [C++ precomputation](../sims/six_threshold35.cpp) enumerates 42,504 mass-19 histograms and 3,003 mass-10 thresholds in lexicographic order, with exactly 6,012,006 incidences, plus the single-row B-compatibility masks. [Python checker and search](../sims/six_threshold35.py) constructs the integer orbit matrix, optionally uses restricted-column LP to discover weights, and checks every candidate against *all* columns using exact bounded int64 arithmetic. The nonnegative-weight sum times the largest absolute integer entry is explicitly bounded before multiplication. The code only accepts positive integer margins; a numerical result, timeout or missing certificate is UNKNOWN. Sample index 32, e=(1,0,0,0,8,8), has 1,074 A orbit variables and 1,120 total, m=10000, cost=143791, gap=46209; its complete 33-weight certificate is embedded.
 
-At the first checkpoint 222 of the 411 non-inherited indices had been visited by full or restricted-column LP, of which 187 had strict integer certificates. The 187 distinct zero-based indices are the inclusive ranges:
+The completed E=17 root census visited all 411 non-inherited indices and excluded 337 distinct zero-based indices by strict integer certificates. A separate exact checker replay verified all 337 certificates, minimum integer margin 45, maximum weight sum 183395. The inclusive index ranges are:
 
-    0-82, 103-157, 207-210, 212-213, 220-221, 309-314, 321,
-    327-328, 331-333, 336-339, 343-348, 350-357, 365,
-    370-371, 373-374, 376-378, 380-382.
+    0-183, 187-189, 191-199, 203-205, 207-210, 212-227,
+    232-233, 239-240, 243-245, 247-251, 255-260, 262-298,
+    302-304, 307-314, 321, 327-328, 331-333, 336-339,
+    343-348, 350-357, 365, 370-371, 373-374, 376-378,
+    380-383, 385-391, 397-398, 401, 403, 405, 407-410.
 
-Minimum observed integer margin was 140; maximum observed weight sum was 183395. These are not added to an earlier claim about the same indices. The other 224 non-inherited indices are not asserted excluded here. The exact observed numerical weights are regenerated rather than all embedded; the individual positive-certificate test is decisive, regardless of the optimizer's selected weights. Source-level reproducibility (Python NumPy 2.3.5, SciPy 1.17.0; C++17, little-endian 32-bit int):
+The complementary 74 indices are not excluded by this root relaxation. The [full-clique companion](six-image-full-clique-agent35.md) applies further necessary constraints to that set. The exact observed numerical weights are regenerated rather than all embedded; the individual positive-certificate test is decisive, regardless of the optimizer's selected weights. Source-level reproducibility (Python NumPy 2.3.5, SciPy 1.17.0; C++17, little-endian 32-bit int):
 
     mkdir -p /tmp/six_threshold35 && cd /tmp/six_threshold35
     g++ -O3 -std=c++17 /path/to/sims/six_threshold35.cpp -o precompute
