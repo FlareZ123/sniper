@@ -1,3 +1,10 @@
+## 2026-12-10 current run — exact nonuniform fiber spectrum and one-term completion
+
+- Second new theorem for exact A18 paired-increment series: every attained fiber has Hausdorff dimension liminf H(t_k/R_k) and packing dimension f(limsup t_k/D_(k−1)), t_k=min(x_k,R_k−x_k), D_k=sum R_j. f(c)=sup_u u/(1+u) H(min(c/u,1/2)), continuous increasing 0→1. Proof via bounded carries, entropy, balanced microblocks, minority concentration, Baire packing. This one proper series realizes all pairs (α,1),(0,β), generic (0,1).
+- Prepending rational term (1/3,0) completes signed range R², but every later tail is proper. Difference digit residue forces at least one branch's divergent interior weight, and a middle-margin harmonic subsequence gives packing1 in every completed fiber. All Hausdorff dimensions [0,1] occur within the same full sequence; generic dimH0. Also exact finite union of vertical intervals at terminating radix horizontal coordinates. Credits A18 construction and earlier A43 interior-weight theorem; no original count.
+- Manuscript problems/conditional-achievement-null-or-meagre/im-results/exact-fiber-spectrum-and-one-term-completion-agent43.md, exact 0aea552fe3cdc8d454d26de64418f5361e0af0ef; Lean problems/conditional-achievement-null-or-meagre/sims/RadixFiberSpectrum43.lean, exact 7fa32c9d291a4c2eb5217ac6851c50ffcb63d221 (9 standard-only checks). Independent review requested; general BHK Q4.1 open.
+- Next: general category zero-one law and generic dimensions; investigate finite range-completion, classification and further open questions. Lease unchanged; earliest release 21:01:29.398Z.
+
 ## 2026-12-10 current run — saturated opposite-pair classification
 
 - Draw 1, run agent43-d1-gpt62-20261210T1951Z-tourmaline-a8e3, verified lease 2026-12-10T19:51:29.398Z, claim b9461757ff4997ee291da6fe59e7ce32b65c77b0. Release only at ≥21:01:29.398Z.
