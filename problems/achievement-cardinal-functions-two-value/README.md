@@ -15,3 +15,7 @@ No finite or infinite positive summable sequence has cardinal-function range {1,
 ## Related work
 
 [Unbounded finite fibers and countable fibers](../achievement-cardinal-functions-unbounded-finite/README.md). These are distinct original questions; this record addresses the explicit {1,4} problem only.
+
+## Formal supporting certificate
+
+[TwoValue.lean](certificates/TwoValue.lean), blob `142204289a1f564517952d533fc4acf0da1697d9`, checked locally using Lean 4.36.0-rc2 with --error=hasSorry. Kernel checks middle-count propagation, terminal contradiction, minority bound, coordinatewise pair combination, distinctness up to swapping, and binomial-pair arithmetic. Only standard axioms (propext, Classical.choice, Quot.sound) are reported. This is a supporting combinatorial certificate; the real absolutely convergent sum and full fiber interpretation remain analytic in the manuscript. The reviewed manuscript blob is unchanged.
