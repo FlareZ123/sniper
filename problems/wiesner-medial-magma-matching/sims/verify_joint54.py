@@ -48,7 +48,7 @@ def check(g,cert,allH,L):
  assert all(np.minimum(g[i],g[j]).sum()<=9-m for i in range(m) for j in range(i))
  H,K=domain_caps(g,allH,L);need=g.max(axis=0)
  lam=np.zeros((m,20,1<<m),dtype=np.int64);mu=np.zeros((m,m),dtype=np.int64);nu=np.zeros((m,a),dtype=np.int64);theta=np.zeros((m,a-1,20),dtype=np.int64)
- etaD=etaO=bi=bp=0;pack=[];hall=[];seen=set()
+ etaD=etaO=bi=bp=0;pack=[];hall=[];edgecuts=[];seen=set()
  assert len(cert)<100000
  for lab,v in cert:
   assert type(v) is int and 0<v<=10**7 and tuple(lab) not in seen;seen.add(tuple(lab));neg=lab[-1]=='neg';w=-v if neg else v;key=lab[:-1] if neg else lab
@@ -67,10 +67,18 @@ def check(g,cert,allH,L):
    _,z,r,l=key;assert not neg and 0<=z<m and 0<=r<a-1 and 1<=l<=K[z,r+1];theta[z,r,l]+=w
   elif typ in ('U','D'):
    assert not neg and len(key)==m+1 and all(type(x) is int and x>=0 for x in key[1:]);t=key[1:];assert (sum(t)==10 if typ=='U' else sum(t)==28);pack.append((typ,t,v))
+  elif typ=='E':
+   _,z,r,T=key;assert not neg and 0<=z<m and 0<=r<a and 0<T<(1<<a);edgecuts.append((z,r,T,v))
   elif typ in ('HU','HD'):
    assert not neg and len(key)==m+2 and all(type(x) is int and x>=0 for x in key[1:]);U=key[1];t=key[2:];assert 0<U<(1<<m) and max(t)<=19;assert (10<=sum(t)<=19 if typ=='HU' else 19<=sum(t)<=28);hall.append((typ,U,t,v))
   else:raise ValueError(lab)
  low=0
+ ec=np.zeros((m,a,a),dtype=np.int64);rc=np.zeros((m,a,a+1),dtype=np.int64)
+ for z,r,T,v in edgecuts:
+  k=T.bit_count()
+  for q in range(a+1):rc[z,r,q]-=v*min(q,k)
+  for t in range(a):
+   if T>>t&1:ec[z,min(r,t),max(r,t)]+=v
  for z in range(m):
   support=sum(1<<b for b in range(m) if g[b,z]>0);force=sum(1<<b for b in range(m) if g[b,z]==a)
   masks=[u for u in range(1<<m) if u&support==u and u&force==force];hs=sorted(set(map(int,H[:,z])))
@@ -84,11 +92,11 @@ def check(g,cert,allH,L):
      q=h-u.bit_count()
      if not 0<=q<=a:continue
      p=base+sum(aa[:q])+sum(2*(r-int(g[b,z])) for b in range(m) if u>>b&1);assert p>=0
-     c=int(lam[z,h,u])+sum(int(mu[b,z]) for b in range(m) if u>>b&1)+int(nu[z,r])*q+bi*I+bp*(p-2*I)+order
+     c=int(lam[z,h,u])+sum(int(mu[b,z]) for b in range(m) if u>>b&1)+int(nu[z,r])*q+bi*I+bp*(p-2*I)+order+int(rc[z,r,q])
      best=c if best is None else min(best,c)
    assert best is not None;low+=best
   for r in range(a):
-   for s in range(r,a):low+=min(0,(etaD if r==s else etaO)-int(nu[z,r])-(int(nu[z,s]) if r!=s else 0))
+   for s in range(r,a):low+=min(0,(etaD if r==s else etaO)-int(nu[z,r])-(int(nu[z,s]) if r!=s else 0)+int(ec[z,r,s]))
  pscore=np.zeros(len(H),dtype=np.int64)
  for typ,t,v in pack:pscore+=v*((H>=t).all(axis=1) if typ=='U' else (H<=t).all(axis=1))
  rowmin=None
