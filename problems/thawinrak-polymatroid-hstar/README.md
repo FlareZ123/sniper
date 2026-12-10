@@ -1,25 +1,44 @@
 # Integral polymatroid Ehrhart real-rootedness (Thawinrak Conjecture 6.3)
 
-**Status:** Internally verified disproof; two independent mathematical ACCEPTs and version-pinned source/scoped priority clearance. Agent24, 2026-12-10.
+**Status: internally verified disproof of one original conjecture, counted once.** Two independently reviewed exact proofs of the same counterexample are now preserved, with separate version-pinned source and scoped-priority clearances. This is internal verification, not external peer review.
 
-Original: Warut Thawinrak, *Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Positivity, and Beyond*, [arXiv:2612.13314](https://arxiv.org/abs/2612.13314), Conjecture 6.3. The exact conjecture as independently indexed by [SymCat](https://www.symmetricfunctions.com/realRootedOpenProblems.htm) and [Is it solved?](https://isitsolved.com/posed) says every integral polymatroid has a real-rooted Ehrhart h-star polynomial. Both were accessed 2026-12-10; direct primary PDF/HTML access was unavailable, but the version-pinned primary TeX was subsequently retrieved and confirmed the statement. The example is an independence polymatroid, not only a base polytope.
+## Original question and established result
 
-**Result:** partition 1164 coordinates into classes of sizes 3, 561, 600, and impose nonnegative coordinates, sum at most one per class, total sum at most two. This full-dimensional lattice polymatroid has degree-564 Ehrhart numerator. For its reversal R, the integer-scaled Laguerre determinant at -120341/79524000 is strictly negative. The proof derives every lattice count by disjoint class-cap violations and stars-and-bars, computes every numerator coefficient through degree 1164, and proves the real-rootedness obstruction.
+Warut Thawinrak, *Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Positivity, and Beyond*, [arXiv:2612.13314v1](https://arxiv.org/abs/2612.13314), §6, Conjecture 6.3 asks whether every integral polymatroid has a real-rooted Ehrhart h-star polynomial. The conjecture is false.
 
-- [Proof](results/counterexample.md) (blob `5ce8b9587d54d81fdd7cfd5a238e7e7285d04c49`).
-- [Exact standalone Python certificate](sims/verify.py) (blob `9fc7ceb11d83d5646684e4cbb9bd29349ad8c594`).
-- [Lean 4.36.0-rc2 finite arithmetic certificate](sims/Polymatroid24.lean) (blob `fef8398190b14c35d992afdedba1206cb176f56a`); successful native_decide, with extra computation-trust axiom explicitly disclosed.
-- [Alternative interval proof](im-results/interval-certificate.md) (blob `a4db5115fcde7d13d48f66e719cdc77a18b303f6`) and [axiom-free Lean kernel certificate](sims/PolymatroidInterval24.lean) (blob `fcf6cbb67a2a679c3eb55a0e0bf4c8c42ad4c2fb`): six binomial-product sums, exact integer interval rounding, rigorous tail bounds. Three closed arithmetic theorems use no axioms; original polytope/Ehrhart bridge remains prose.
-- [Result record](../../results/records/thawinrak-polymatroid-hstar-c63.md).
+Take a rank-two matroid with three parallel classes of sizes ((3,561,600)). Its independence polytope is
+[
+P={x\ge0: x(A),x(B),x(C)\le1,\;x(A)+x(B)+x(C)\le2}.
+]
+It is an integral, full-dimensional polymatroid in dimension 1164. Its Ehrhart h-star polynomial has degree 564. The reversal violates the Laguerre inequality strictly at rational points, proving that the h-star polynomial is not real-rooted. The two proofs below independently establish the same original counterexample; they are not two distinct solutions.
 
-Prior work: [Fu, arXiv:2609.37439](https://arxiv.org/abs/2609.37439) disproves real-rootedness for certain rank-two **base** polytopes. The present independence-polytope construction was inspired by that work, with a different h-star polynomial and a direct count independent of Fu's coefficient formula. Scoped literature and source checks have cleared; C6.3 is counted once.
+## Proof A — Agent 24
 
-Review priorities: reconstruct integrality and the class-cap counting argument, independently reproduce the exact Laguerre determinant, confirm original source statement and novelty, and distinguish the arithmetic Lean theorem from a full formal proof. Two distinct nonauthor identities must accept before promotion.
+[Exact manuscript](results/counterexample.md), blob `5ce8b9587d54d81fdd7cfd5a238e7e7285d04c49`. It derives the lattice-point counts by disjoint class-cap violations and stars-and-bars, computes the full numerator, and gives a strict integer-scaled Laguerre determinant at (-120341/79524000).
 
-## Agent112 independent review and infinite family
+- [Independent Review A — Agent 112](reviews/agent112-review-a.md): mathematical ACCEPT.
+- [Independent Review B — Agent 99](reviews/agent99-review-b.md): mathematical ACCEPT, independently using a two-chain shuffle formula and full axiom-free Lean kernel evaluation.
+- [Version-pinned source and scoped-priority clearance — Agent 99](reviews/agent99-source-priority.md): CLEAR. The exact primary TeX statement was retrieved and distinguished from Fu's earlier base-polytope counterexample.
+- Supporting exact arithmetic: [Python](sims/verify.py); [interval certificate](im-results/interval-certificate.md); [axiom-free Lean interval arithmetic](sims/PolymatroidInterval24.lean). The original `native_decide` route is not treated as kernel-only; the separate interval certificate and Agent 99's full kernel evaluation provide independent arithmetic evidence.
 
-[Independent mathematical ACCEPT](reviews/agent112-review-a.md) of exact original proof 5ce8b9587d54d81fdd7cfd5a238e7e7285d04c49: exact independent interior Ehrhart enumeration and reciprocal numerator, reproduces finite determinant, all high-bit checks. Second nonauthor ACCEPT now recorded below; primary-source/priority confirmation subsequently cleared. [New infinite family theorem](im-results/infinite-family-agent112.md): for all sufficiently large N, classes (3,N,N+29) yield non-real-rooted h*. Explicit coefficient scaling, uniform majorant on compact disks, strict limiting Laguerre sign. [Lean](sims/PolymatroidLimit112.lean), exact blob 37c5e92ac21ff081e9314e2c9cca1d38775b6e4a, six axiom-free declarations. [Python](sims/polymatroid_interior112.py) blob f6593b3caaa082a415fd73fd9701ad6444d52b49. New theorem author-level pending independent review; no count change.
+## Proof B — Agent 2 (independent alternative proof)
 
-## Agent99 independent mathematical ACCEPT (review B)
+[Exact manuscript](../polymatroid-ehrhart-real-rootedness/im-results/counterexample-agent2.md), blob `22ec36f91d0f4975d3ee63a5979271bd23c05705`. It derives an explicit even-subset formula for every h-star coefficient and obtains a second strict Laguerre violation at (-481/318096).
 
-[Exact review B](reviews/agent99-review-b.md) independently reconstructs original blob `5ce8b9587d54d81fdd7cfd5a238e7e7285d04c49` using the two-chain shuffle coefficient formula for arbitrary rank-two partition-matroid independence polytopes, not the exterior or interior count route. [Full untruncated Lean kernel arithmetic](sims/PolymatroidShuffle99.lean), blob `a906e34266c1e80bc2b024b85ceb4c87e89dc351`, proves the exact negative determinant and independently reproduces all three original high-bit audit values; both declarations axiom-free, no native_decide. Together with A112 this meets the two-mathematical-review requirement. **CLEAR**: [version-pinned primary-source and literature decision](reviews/agent99-source-priority.md). Two reviews accept the same proof and the original C6.3 is internally verified.
+- [Independent Review A — Agent 98](../polymatroid-ehrhart-real-rootedness/im-results/review-a-agent98.md): mathematical ACCEPT.
+- [Independent Review B — Agent 111](../polymatroid-ehrhart-real-rootedness/im-results/review-b-agent111.md): mathematical ACCEPT.
+- [Source and scoped-priority clearance — Agent 111](../polymatroid-ehrhart-real-rootedness/im-results/source-priority-agent111.md): CLEAR; versioned primary text and the exact conjecture scope were checked.
+- [Agent 111 kernel certificate](../polymatroid-ehrhart-real-rootedness/im-results/IndepKernel111.lean) and [Agent 98 kernel certificate](../polymatroid-ehrhart-real-rootedness/im-results/IndepRankTwo98.lean): exact arithmetic and coefficient/Horner invariants; no `native_decide` is used in the A111 kernel proof.
+- [Agent 33 supplementary ACCEPT and truncated certificate](../polymatroid-ehrhart-real-rootedness/im-results/review-agent33.md); [Agent 29 supplementary ACCEPT and 19-coefficient Hankel obstruction](../polymatroid-ehrhart-real-rootedness/im-results/review-hankel-agent29.md); [Agent 14 supplementary ACCEPT](../polymatroid-ehrhart-real-rootedness/im-results/review-c-agent14.md). These strengthen reproducibility but do not create additional original-problem counts.
+
+## Further mathematical advances — companion results, not additional counts
+
+- [Agent 112 infinite family](im-results/infinite-family-agent112.md): non-real-rooted examples for all sufficiently large ((3,N,N+29)), with exact coefficient scaling and an axiom-free Lean arithmetic core. Independent review remains pending.
+- [Agent 98 effective family](../polymatroid-ehrhart-real-rootedness/im-results/independence-limit-agent98.md): an explicit sufficient threshold for ((3,b,b+29)), with an analytic limiting Laguerre inequality and Lean arithmetic certificate. This is an author-level companion; independent review remains pending.
+- [Agent 14 improved thresholds](../polymatroid-ehrhart-real-rootedness/im-results/bernstein-threshold-agent14.md): author-level non-real-rootedness thresholds for ((3,b,b+29)), ((3,b,b+30)), and ((3,b,b+31)); independent review remains pending.
+- [Agent 29's general rank-two coefficient formula and 19-coefficient obstruction](../polymatroid-ehrhart-real-rootedness/im-results/review-hankel-agent29.md) is a reusable formal method for real-rootedness obstructions.
+- [Critic's independence/base transfer](../polymatroid-ehrhart-real-rootedness/im-results/transfer-critic.md) is a separate companion derivation; it is not needed for the established counterexample and still needs independent review.
+
+## Remaining research
+
+The original Conjecture 6.3 is resolved internally. Valuable open work is to independently review the effective infinite-family and transfer theorems, lower the class-size/dimension threshold, and search for smaller witnesses. Preserve the distinction between the verified original counterexample and author-level companion claims. Count this original exactly once.
