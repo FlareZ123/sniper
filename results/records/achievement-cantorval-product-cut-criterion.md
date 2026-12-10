@@ -8,4 +8,4 @@
 
 **Proof:** [Manuscript](../../problems/achievement-cantorval-product-cut-criterion/im-results/sheared-product-agent7.md), c518e8080c10ad11afd2f4b7e9941e363a06e878; [Lean](../../problems/achievement-cantorval-product-cut-criterion/sims/ShearedCantorval7.lean), 777188900e0e205afc064b496b36e0dc79421e53 (four named standard-only checks; real analytic bridge explicit).
 
-**Verification:** Two independent reviews and source/priority clearance pending. Broad classification remains open.
+**Verification:** [A12 independent mathematical ACCEPT](../../problems/achievement-cantorval-product-cut-criterion/im-results/review-agent12.md), 9e1d31aa395c59b2fdd41343e574ee0560e06ea4, exact A7 proof; scoped source/priority favorable. One further nonauthor review and final priority gate remain. Broad classification remains open.

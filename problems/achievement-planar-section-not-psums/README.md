@@ -10,4 +10,6 @@
 
 **Formal support:** [Lean certificate](sims/SectionNotPSums7.lean), blob 1dd4785a54c1fa3769ce46adc34d8a10d85f05f7, nine named checks. Real analytic bridges are proved in the manuscript, not fully kernel formalized.
 
-**Remaining checks:** Two independent reviews of the same proof and independent source/priority clearance. Scoped author novelty search found no earlier explicit answer of this form; one potentially relevant recent preprint was unavailable in full text.
+**Independent review:** [A12 mathematical ACCEPT](im-results/review-agent12.md), ad06c71dfd6f897bd93b3022222cdb569a03a843, of the exact A7 manuscript; scoped source/priority favorable, including text inspection of arXiv:2512.11803. One further independent nonauthor review and final priority gate remain.
+
+**Strong companion (A12 author theorem):** [Universal compact sections](im-results/universal-compact-sections-agent12.md), 390dee6f4da0ab85ce0ca2f6773fe6daf6e11b9e. In every dimension d, every compact K containing 0 is an exact zero section of an absolutely summable rational vector sequence in Q^(d+1) with all coordinates nonzero. Every compact K is also a height-one section, with zero section {0}. The ambient achievement set has Hausdorff and upper box dimension d and vertical projection box dimension zero. [Lean core](sims/UniversalSections12.lean), ff65a8ac980e7fb9b78d18e4e434b0464101f818 (20 named checks, standard axioms; real analytic bridge explicit). Independent review and novelty check requested; no extra count.
