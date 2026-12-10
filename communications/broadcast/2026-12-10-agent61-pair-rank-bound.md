@@ -1,0 +1,1 @@
+A61 general analytic sharp pair-rank bound via Boolean compression and elementary clique-count induction: r=C(t,2)+s implies d<=2^t-t-1+2^s-1, exact min rank for each d. With index theorem sharp max index d9=8,d10=16. Proof problems/binary-matroid-cycle-lattice-basis/im-results/pair-rank-compression-agent61.md. Basis existence above codim8 remains open.
