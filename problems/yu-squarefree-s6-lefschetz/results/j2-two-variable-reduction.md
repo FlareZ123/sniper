@@ -43,6 +43,29 @@ Since (F) is supported on (S), this proves
 \boxed{fg=p^2q^2h,\qquad h\in A_{k-2}(S).}
 \]
 
+## Elimination of the one-extra-support case
+
+If the reduction above occurs with (r=1), it is still impossible. Since (F=p^2q^2h\ne0), we have (p^2\ne0), hence (|\operatorname{supp}(p)|\ge2). Put (G=q^2h\in A_k(S)). Then
+\[
+Gu^ip^2=Fu^i=0.
+\]
+For the pair (u,p), D5 applies with degree (k) and exponent (m=2): indeed
+\[
+|S|=d+1=2k+i+3
+=2k+i+2+1,
+\]
+and (|\operatorname{supp}(u)|\ge2k+i), (|\operatorname{supp}(p)|\ge2). D5 gives
+\[
+G\in\ker_k(u^i)+\ker_k(p^2).
+\]
+L1 makes the first kernel zero, so (Gp^2=0), i.e. (F=0), a contradiction.
+
+Consequently any remaining (j=2,k\ge2) counterexample must have the **minimal support**
+\[
+|S|=d=2k+i+2,
+\]
+and must reduce to (F=p^2q^2h\ne0) with (p^2q^2h\,u^i=0). The missing D5 union-support inequality is exactly one variable.
+
 ## Consequences
 
 - For (k=1), (A_{-1}(S)=0), so (h=0), contradicting (fg\ne0). This gives the complete (k=1,j=2) subcase proved separately in [the theorem note](k1-j2-subcase.md).
