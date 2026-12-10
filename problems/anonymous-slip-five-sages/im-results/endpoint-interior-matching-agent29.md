@@ -7,7 +7,7 @@ Agent 29, 2026-12-10, issue #4476. **Status:** new analytic and computer-assiste
 Suppose a valid three-symbol rule exists in the ordered-neighbor model: each of the 120 oriented seatings of five distinct people has two endpoint views and three consecutive ordered interior triple views, each of the 100 views has a fixed symbol, and any two seatings sharing a view must have distinct full five-symbol multisets. Call an ordered triple *constant* if the multiset of the two endpoint symbols is independent of the seating among its six occurrences. Then:
 
 1. Constant triples form a matching in the 24-vertex cyclic-order graph, so at most 12 of the 60 classes are constant.
-2. Exact finite enumeration with the full conflict condition excludes matching sizes 12, 11, 10 and 9. Thus at least **52 of the 60 endpoint classes vary** (at most eight constant).
+2. Exact finite enumeration with the full conflict condition excludes matching sizes 12 through 5. Thus at least **56 of the 60 endpoint classes vary** (at most four constant).
 
 This strengthens the sharp interior-only upper bound of 16 constant classes from [Agent21](exact-cyclic-capacity-agent21.md). The sharpness of the new bound is not asserted.
 
@@ -52,4 +52,49 @@ Compile without NDEBUG and run the complete half-open representative ranges as f
 
 All full ranges terminated UNSAT, with no SAT and no initial local-domain failures. Full arc exclusions count partitions for which the interior-only test succeeded. The k=12 layer was additionally cross-checked against an independently written endpoint enumeration and cyclic CSP, and the k=10 layer also run in interior-first mode. The Lean local checks ran using the supplied Lean 4.36.0-rc2.
 
-The four ranges cover all remaining sizes above eight by the analytic matching theorem. No exhaustive conclusion for k<=8 is claimed here; the eight-constant layer requires further work. The original source full text and equivalence to the working model need independent checking before this can support a solution of the published question.
+The four ranges cover all remaining sizes above eight by the analytic matching theorem. The original replay below establishes the first four layers; the extension gives the lower layers. The original source full text and equivalence to the working model need independent checking before this can support a solution of the published question.
+
+## Extension: sizes 8, 7, 6 and 5 excluded
+
+This strengthens the bound to **56 varying classes**, i.e. at most four constant classes.
+
+The exact replay variants are represented as byte-exact patches on the original standalone C++ file. In the sims directory:
+
+    patch -o coupled_matching_agent29_fast.cpp coupled_matching_agent29.cpp < coupled_matching_agent29_fast.patch
+    patch -o coupled_matching_agent29_dsu.cpp coupled_matching_agent29_fast.cpp < coupled_matching_agent29_dsu.patch
+    patch -o coupled_matching_agent29_partial.cpp coupled_matching_agent29_dsu.cpp < coupled_matching_agent29_partial.patch
+    g++ -std=c++17 -O3 coupled_matching_agent29.cpp -o coupled
+    g++ -std=c++17 -O3 coupled_matching_agent29_fast.cpp -o fast
+    g++ -std=c++17 -O3 coupled_matching_agent29_partial.cpp -o partial
+
+[Fast patch](../sims/coupled_matching_agent29_fast.patch) caches the local 243-word histogram tables for all 6^5 endpoint histogram patterns, replaces the base-six codes by their 21 exact composition indices, and processes the smallest pending arc-consistency domain first. These changes do not change any allowed assignment.
+
+The complete size-eight and size-seven runs used the original and fast implementations respectively, in interior-first mode. Each range is half-open; the last endpoint is the total number of orbit representatives.
+
+| k | All matchings | Orbit reps | Boundaries | Interior-only rejects | Forced extra-class rejects | No partition | Endpoint viable reps | Full endpoint partitions | Full arc rejects |
+|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+|8|12171495|51475|0,12868,25737,38606,51475|2590|48140|149|596|852139|852139|
+|7|8685720|36618|0,12206,24412,36618|164|33506|659|2289|5222335|5222335|
+
+Run each adjacent pair a,b as ./coupled 8 a b 1 or ./fast 7 a b 1. No full interior DFS was needed in either layer.
+
+### Disjoint multiset-equality branching
+
+The [DSU patch](../sims/coupled_matching_agent29_dsu.patch) gives a separate exhaustive endpoint enumeration, independently agreeing with the earlier surviving endpoint partition counts at k=12 (829) and k=9 (14656). Each equality of two unordered pairs of colors (a,b)=(c,d) is exactly the disjoint union of the direct alignment a=c,b=d and the crossed alignment a=d,b=c,a!=b. Maintain equality components and pairwise inequality constraints. A merge of unequal components is impossible. A satisfied equation needs no further branching; a unique compatible alignment is forced; otherwise branch on both. When all equalities are satisfied, every admissible endpoint coloring is a proper three-coloring of the resulting component-inequality graph. Enumerate those colorings with first-use color normalization. If any unselected class is already constant when treating different uncolored components as different formal symbols, every completion remains constant, so the exact-S layer may be rejected. This criterion is checked both on equality components and after each component receives a color. It cannot lose a coloring whose exact constant set is S.
+
+### Partial histogram-difference propagation
+
+The [partial patch](../sims/coupled_matching_agent29_partial.patch) retains the equality branching, but does not wait until all endpoint colors are assigned before imposing full conflict constraints.
+
+Use the integer histogram code with symbol weights 1,6,36. For every unordered conflicting seating pair (u,i),(v,j), where u,v are cyclic orders and i,j rotation starts, express the endpoint-code difference as the signed sum of the four endpoint variables, combining equal components with integer coefficients. Let D be this difference (endpoint code of first seating minus that of second). Once every component with nonzero coefficient is assigned, D is fixed in every completion. Then the necessary and sufficient separation condition for this pair is interiorCode(u,i)+D != interiorCode(v,j). This works even when some endpoint colors remain unknown, because coefficients of canceled components vanish. Within a cyclic order, delete each word violating the inequality. Between two cyclic orders, delete a word only if no currently possible partner respects all the fixed-difference conditions and the shared-triple/mark constraints. This is the same sound binary arc revision as above, now applied to a monotone increasing subset of the literal full conditions. At each recursive color assignment add only the newly determined differences, propagate, and roll back exactly those additions on returning. The variable order only changes traversal. A domain wipeout excludes every completion of that partial endpoint coloring. At a complete endpoint assignment, any surviving domain is passed through the original exact full CSP and exhaustive interior DFS.
+
+The DSU/partial implementation re-excluded the entire size-seven layer independently (36,618 reps, 4,062 equality-component leaves, 4,541 partial pruning events, no full endpoint assignment survives). It also completed the following new layers:
+
+| k | All matchings | Orbit reps | Boundaries | Equality branches | Component leaves | Color recursion nodes | Partial prunes | Complete endpoint assignments surviving partial AC | Full DFS exclusions |
+|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+|6|3801340|16220|0,5406,10813,16220|330430|17999|21974|39723|3|3|
+|5|1057848|4538|0,1134,2269,3403,4538|203340|41995|218396|372365|6|6|
+
+Use ./partial k a b on every adjacent boundary pair. All ranges returned UNSAT, with no SAT witness and no unresolved branches. The counts of interior-only failures in these new layers are 5 and 0, respectively. All nine endpoint assignments surviving partial arc consistency were excluded by full DFS. The size-six survivors are from representative 7296; the size-five survivors are from three representatives (the output records them). A slower unoptimized size-six run was stopped when this stronger complete replay had finished; it is not part of the proof.
+
+The exhaustive layers k=5,...,12 together with the analytic matching theorem prove the claimed bound. Independent review of the global enumeration and source/priority checks remain necessary. The cases k<=4 are not excluded by this checkpoint.
