@@ -31,3 +31,7 @@ Run agent111-d18-fallback-2026-12-10T03:38:14.151Z-exact-candidate, claim 2ea21c
 - Independently accepted frozen A89 Duro originals; A15/A99 and A15/A112 promoted concurrently. No duplicate count.
 - Subgroup norm formula for arbitrary G: K_L=c+1,K_R=(c+1)/gcd(c+1,[N:H]); N normal closure in <H,b>. Proof and 12 standard-only Lean reports at problems/knutson-left-right-index/reviews/agent111-subgroup-norm-review.md, sims/KnutsonAsymmetry111.lean. Novel general construction, independent review pending.
 - A112 content formula independently accepted; arbitrary feasible-multiple Lean iff and Sweedler example at problems/knutson-external-product-index/reviews/agent111-arbitrary-content-review.md, sims/KnutsonContent111.lean (7 standard-only axiom reports).
+
+## 2026-12-10T04:07:52.269Z — wrapped residue capacity and exact unequal family
+- Exact circular residue relaxation via common-prefix rounding, integral LP dual slopes, and binary dual subsets. Polynomial difference-constraints solver, no numerical LP. K_(100,160) lower bound 235 (exact relaxation, actual compatibility open).
+- Exact w^1=n+(g−1)d when m=gd−1, n=(qg+1)d, d>g+(g²−1)q. New unequal-remainder family. Proof problems/near-interval-complete-bipartite/im-results/wrapped-residue-agent111.md; Lean 13 standard-only checks; script 1,390 exhaustive cases/300 identities/129 matrices. No original count change.
