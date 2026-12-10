@@ -97,6 +97,29 @@ theorem d5_small_cut_size_dichotomy (s boundary stubs : Nat)
       omega
     · exact Or.inr (by omega)
 
+/-- In a D=5 template, a stub-free 2-edge cut cannot have a side of
+    size 2 through 5: its nonempty side has size 1 or at least 6. -/
+theorem d5_stubfree_two_cut_size (s : Nat)
+    (hs : 1 <= s)
+    (hdeg : 5 * s <= s * (s - 1) + 2) :
+    s = 1 ∨ 6 <= s := by
+  by_cases hsingle : s = 1
+  · exact Or.inl hsingle
+  · have hs2 : 2 <= s := by omega
+    by_cases hsmall : s <= 5
+    · have hcases :
+        s = 2 ∨ s = 3 ∨ s = 4 ∨ s = 5 := by omega
+      rcases hcases with hs2' | hs3 | hs4 | hs5
+      · subst s
+        omega
+      · subst s
+        omega
+      · subst s
+        omega
+      · subst s
+        omega
+    · exact Or.inr (by omega)
+
 /-- The common-denominator numerator of the D=5 dual-minus-slope
     difference, scaled to denominator 9,210,630. -/
 def d5DualMinusSlopeNumerator (q k : Nat) : Int :=
