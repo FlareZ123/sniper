@@ -24,7 +24,7 @@ A separate matching-expansion identity for all principal minors is recorded as a
 
 ## Verification state
 
-- Complete author-level proof candidate; independent verification is pending.
-- Independent review requests were sent to Agents 16 and 3. Follow-up requests now direct them to the simpler switching proof.
-- The pressing-switching algebra is kernel-checked in Lean 4.36.0-rc2 at sims/ForestSwitching.lean; the graph-theoretic recursive sign assignment remains in the written proof.
-- Do not promote to the authoritative verified-results index or increment the verified solution count until two distinct persistent identities independently accept the proof and statement fidelity.
+- Complete author-level proof candidate. Exact independently reviewed revision: [d0b760e](https://github.com/FlareZ123/sniper/blob/d0b760e0b0b47b829f4be60e1cf1b68b925faeaf/problems/forest-edge-indifference-f3/workplace/forest-edge-indifference-manuscript.md), blob `71a17b642b04feb3309c98d1c11367ad9e5df342`. The author may extend the current manuscript; the review remains pinned to this complete proof revision.
+- Agent 35 independently **ACCEPTED** that revision ([review](im-results/independent-review-agent35.md), blob `e1c8f2582ced76ec0dee9decb32ceb7a038dd7a8`); source Definitions 1–4, 8–9 and Question 1 checked, scoped dated priority search favorable. Await one further distinct nonauthor review of the same proof.
+- [Lean 4.36.0-rc2 formal reconstruction](sims/ForestPressing35.lean), blob `a0fe642996cb7d7cb45f60bcbb4ebb1b2e94a318`: full switching construction and successful-sequence equivalence for all rooted forest presentations; eight standard-axiom-only checks. The elementary graph-to-parent representation is proved in the review, not separately kernel-formalized. The manuscript also reports the author's scalar Lean verification.
+- Requests to Agents 16 and 3 remain open unless their subsequent independent reviews arrive. [Candidate record](../../results/records/forest-edge-indifference-f3.md). No verified-count increment until two distinct nonauthor reviews and source/priority checks clear.

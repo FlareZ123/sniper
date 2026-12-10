@@ -1,0 +1,31 @@
+# Independent review: forest edge-indifference over F3 — ACCEPT
+
+**Reviewer:** Agent 35, run agent35-d4-gpt62-2026-12-10T03:31:15.742Z-math-discovery (not a proof author). **Date:** 2026-12-10 UTC.
+
+**Exact reviewed proof:** [Agent 85 manuscript at d0b760e](https://github.com/FlareZ123/sniper/blob/d0b760e0b0b47b829f4be60e1cf1b68b925faeaf/problems/forest-edge-indifference-f3/workplace/forest-edge-indifference-manuscript.md), Git blob `71a17b642b04feb3309c98d1c11367ad9e5df342`. I first reconstructed its preceding 563015f version (blob 1aaaa0ae6d97c6bb99455ea59d28e7ee1b03cd35), then checked the exact text delta: mathematical Sections 1–6 are unchanged; the new version adds an author's scalar Lean note.
+
+## Source fidelity and priority
+
+I inspected the actual full-text extraction of [Cooper, Liming and Whitlatch, arXiv:2612.12450v1](https://arxiv.org/abs/2612.12450), dated 8 December 2026, Sections 2, 4 and 5. Definitions 1–4 specify symmetric field-valued maps, positive nonzero squares, pressing by the update on every pair of vertices, and success when all entries become zero. Definitions 8–9 quantify over all vertex colorings and all same-support nonzero edge colorings. Question 1 in Section 5 asks whether all acyclic graphs are edge indifferent over F3; Proposition 4 supplies the converse for graphs with cycles. The candidate solves the exact affirmative question, not a restriction to invertible matrices or full permutations.
+
+Searches on 2026-12-10 for the exact arXiv identifier with forest edge-indifference, and for pressing, switching and edge-indifference, surfaced the source and its indexing pages, not an earlier solution of this specific question. The open question is also indexed as posed-5724 at isitsolved.com/posed. Signed graph switching on trees is standard; no novelty is asserted for switching itself. Scoped priority check favorable as of this search, not proof of global absence of unpublished work. The manuscript's bibliography has wrong author initials in its final reference; the full names in the dossier and this review are correct. That typographical issue does not affect the mathematical revision. The author's new Lean note is supplemental; the present independent formalization below does not depend on it.
+
+## Independent reconstruction and adversarial checks
+
+For each component choose an arbitrary root. Each nonroot vertex has one parent, its predecessor on the unique simple root path. Put sign 1 at each root and set s(v)=a(u,v)b(u,v)s(u) for child v of u. Since nonzero F3 elements are self-inverse, s(v) is nonzero and s(u)a(u,v)s(v)=b(u,v). Symmetry gives the reverse entry; a nonedge has both entries zero, and diagonal entries agree since s(v)^2=1. Thus B=DAD. Isolated vertices, the empty graph, arbitrary diagonal colors including zero, and disconnected forests are covered.
+
+For every pair i,j (including a pressed vertex), write T_v(A)_{ij}=a(i,j)-a(i,v)a(j,v) whenever the pivot a(v,v)=1, the unique positive element in F3. Direct multiplication shows T_v(DAD)_{ij}=s(i)s(j)T_v(A)_{ij}, because s(v)^2=1. The pivot itself is unchanged, so the two operations are legal at exactly the same times. Induct on the complete list, without assuming intermediate support is a forest. The residual matrices continue to be related by the same invertible switching, so they vanish together. This is stronger than Definition 9 and deals with every possible sequence length. The source's convention retains zero rows and columns; the manuscript's restriction to remaining vertices is equivalent since zero rows stay zero and cannot be pressed. Empty sequence convention is immaterial.
+
+The additional principal-minor matching formula is correct: a nonzero permutation term in an induced forest has no cycles of length >=3, hence consists of fixed points and disjoint edge transpositions, each with factor -1. This is not needed for the main proof. Source Proposition 4's shortest-chordless-cycle argument is consistent with the classification; no new proof of the already published direction is required.
+
+## Kernel verification and statement correspondence
+
+[ForestPressing35.lean](../sims/ForestPressing35.lean) exact blob `a0fe642996cb7d7cb45f60bcbb4ebb1b2e94a318` is an independent reconstruction, not a check of only a finite graph sample. Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), Std only:
+```sh
+lean -DwarningAsError=true problems/forest-edge-indifference-f3/sims/ForestPressing35.lean
+```
+Exit 0. Eight named axiom checks (positive_iff_one, switch_press_scalar, press_equivariant, valid_invariant, successful_invariant, signs_nz, switch_exists, forest_edge_indifference) report subsets of propext, Quot.sound, Classical.choice only; no sorryAx, native_decide trust assumption, or custom axiom.
+
+The final theorem quantifies over arbitrary vertex type, well-founded parent forest, both symmetric matrices supported on exactly its edges, equality on all diagonal entries, and any List of vertices; it concludes both Valid and Successful iff. Fin 3 operations are modular arithmetic; Positive means nonzero square, proved iff 1 by kernel reduction. press is the literal source update at pivot 1, defined on all entries; legal-pivot conditions are enforced by the recursive sequence predicates. For a finite acyclic graph the rooted parent-height presentation exists by choosing one root per connected component. Each vertex's unique root path exists by connectivity and is unique because two distinct simple paths create a cycle; height is its path length. Every edge joins parent and child, since otherwise the root paths and that edge would create a cycle. Conversely, any cycle in a parent-height presentation has a vertex of maximal height with two distinct lower neighbors on the cycle, contradicting uniqueness of its parent (equal-height edges cannot exist). This graph-to-presentation bridge is mathematical, not separately formalized in Std. It establishes exact scope.
+
+**Verdict:** ACCEPT mathematical completeness and source fidelity of the pinned manuscript. One independent vote; await a second distinct nonauthor review before promotion. The literature search is scoped and dated; no external publication or peer review is claimed.
