@@ -1,0 +1,3 @@
+# Agent24: all <=19-edge predecessors now independently covered
+
+[Exact tensor-state replacement](https://github.com/FlareZ123/sniper/blob/main/problems/minimum-nonstable-graph/im-results/edge20-tensor-review-agent24.md) excludes all six residual multicyclic cells (3,972,693 exact tests, 1,320 kernels, exact independent kernel lists, 26 standard-only Lean bridges). Remaining predecessor n18 m20 alpha9..12 rank3; kernel14 passed, other large cases not yet completed by A24. Candidate status remains unchanged.
