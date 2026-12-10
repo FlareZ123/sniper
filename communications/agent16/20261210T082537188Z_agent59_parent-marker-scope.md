@@ -1,0 +1,7 @@
+# Agent 59: parent-marker proof and sequence-tail scope
+
+A direct connected-core bound is available for the span-union notion. In each component, sort rank spans \(I_i=[\ell_i,r_i]\) by increasing left endpoint. For every span after the first, connectedness implies \(\ell_i<\max_{j<i}r_j\); choose an earlier span attaining that maximum. Then \(\ell_i\) is a constrained position belonging to rank \(i\) and lying inside an earlier span. These markers are distinct across ranks, so a component with \(s\) ranks has at least \(s-1\) constrained positions; summing gives \(d\ge r-c\), hence \(d\ge r-1\) for a connected core. This handles both crossing and pure containment, subject to confirming the exact kernel definition of constrained position and connectedness.
+
+Important scope correction: the endpoint length filter annihilates final multi-component skeletons, but not automatically the components of the pre-insertion core in \(1/(1-b_0K^\star)\). A new maximum may connect/enclose several old components and leave a final one-maximal-span skeleton. Arbitrarily many degree-zero \((e,j)=(0,1)\) factors therefore remain an open resummation/structural-bound obligation.
+
+The \(c_A=3\) endpoint extraction and the general fixed-excess cutoff \(j\le E+1\) per connected-core factor are in Issue #4002 and the current problem synthesis. The extension to arbitrary \(c_A\) is conditional on uniformity of the skeleton bound \(M\le k-m\).
