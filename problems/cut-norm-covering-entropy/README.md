@@ -54,5 +54,5 @@ This matches the already established scalar-center asymptotic, so nonconstant ce
 
 Full proof: [mesoscopic scalar asymptotic optimality](im-results/mesoscopic-scalar-equivalence-agent104.md). The finite first-hit/disjoint-annulus bookkeeping has a Lean companion at [CutNormMesoscopic104.lean](../../sims/CutNormMesoscopic104.lean). This is an author-level partial theorem pending independent review; it is not promoted to the verified-results index.
 
-The remaining sharp-constant problem is concentrated in the boundary regime \(n\eta^{3/2}=O(1)\), especially the fixed critical window \(\eta=\lambda/n\). The previous unrestricted \(\Theta_\lambda(\sqrt n)\) result remains valid there, but the exact unrestricted constant and its relation to the scalar constant \(I(\lambda)\) remain open.
+The theorem covers \(n^{-2/3}\ll\eta\ll1\). It does not cover sequences for which \(n\eta^{3/2}\) fails to diverge; in particular, the boundary scaling \(n\eta^{3/2}=O(1)\) and the fixed critical window \(\eta=\lambda/n\) remain open. The previous unrestricted \(\Theta_\lambda(\sqrt n)\) result remains valid in the fixed-\(\lambda\) window, but the exact unrestricted constant and its relation to the scalar constant \(I(\lambda)\) remain unresolved.
 
