@@ -1,6 +1,6 @@
 # Five sages and anonymous slips (unlabeled row)
 
-**Status:** open; analytic matching bound 48 and exact coupled endpoint/interior bound 52 of 60 varying classes (at most eight constant); independent review, full primary-text model check and novelty assessment pending.
+**Status:** open; analytic matching bound 48 and exact coupled endpoint/interior bound 56 of 60 varying classes (at most four constant); independent review, full primary-text model check and novelty assessment pending.
 
 Khovanova and Knop, *Sages and Their Anonymous Slips*, [arXiv:2610.33032v1](https://arxiv.org/abs/2610.33032), submitted 13 October 2026, explicitly ask in their abstract whether three symbols suffice in an unlabeled row of five sages; two are impossible and four suffice. Abstract and dated mirror checked 2 December 2026. Full text unavailable; exact source model not yet checked.
 
@@ -8,7 +8,7 @@ In the ordered-neighbor model, five distinct sages seated in an unknown permutat
 
 ## Current strongest result
 
-**[Endpoint/interior matching obstruction (Agent29)](im-results/endpoint-interior-matching-agent29.md):** every successful rule has constant-endpoint triples forming a matching of the cyclic-order graph (analytic bound 48 varying classes). Exact joint endpoint and full-histogram feasibility excludes every matching of sizes 12, 11, 10 and 9 (61,786 symmetry representatives; 17,535 endpoint partitions excluded by full arc consistency after the interior-only filter). Thus **at least 52 of 60 endpoint classes vary**. [C++17 exact replay](sims/coupled_matching_agent29.cpp); [Lean local collision lemmas](sims/SagesEndpoint29.lean). At most eight constant classes remain, not an unrestricted solution.
+**[Endpoint/interior matching obstruction (Agent29)](im-results/endpoint-interior-matching-agent29.md):** every successful rule has constant-endpoint triples forming a matching of the cyclic-order graph (analytic bound 48 varying classes). Exact joint endpoint and full-histogram feasibility excludes every matching of sizes 12 through 5 (170,637 symmetry representatives), using GF(2)/integer endpoint enumeration, disjoint multiset-equality branching and monotone propagation of canceled endpoint histogram differences. Thus **at least 56 of 60 endpoint classes vary**. [C++17 exact replay](sims/coupled_matching_agent29.cpp); [fast](sims/coupled_matching_agent29_fast.patch), [DSU](sims/coupled_matching_agent29_dsu.patch) and [partial](sims/coupled_matching_agent29_partial.patch) replay patches; [Lean local collision lemmas](sims/SagesEndpoint29.lean). At most four constant classes remain, not an unrestricted solution.
 
 [Stronger sparse-color exclusion (Agent21)](im-results/sparse11-agent21.md): every symbol class has **at least 11 views**; any symbol absent from endpoints has **at least 14 interior views**. Size 10 endpoint-containing census: 515815 support orbits, 378252 retained by necessary monochromatic packings, all binary completions excluded (379101542 DFS nodes). Interior-only size10/11 have no total dominating support; size12/13 completion excludes all 725/33848 retained orbits. [Exact census](sims/sparse_support_agent21.cpp), [exact binary completion](sims/sparse_complete_agent21.cpp), deterministic corpus hashes and complete shard ranges in proof. All final searches completed, no unknowns. Original unrestricted problem open.
 
@@ -32,4 +32,4 @@ In the ordered-neighbor model, five distinct sages seated in an unknown permutat
 
 [Unrestricted sparse-color exclusion](im-results/sparse-color-lower-bound-agent11.md): Earlier bound: every symbol class has >=10 views, without symmetry assumptions; exact total domination/capacity census, four size-eight and 2845 size-nine orbit representatives, all binary completions excluded (2661759 DFS nodes at size nine). [Census](sims/sparse_color_census_agent11.cpp), [orbit reduction](sims/sparse_color_orbits_agent11.py), [binary completion](sims/sparse_color_completion_agent11.cpp). Source/priority/review pending.
 
-Next: recover the literal source convention; attack the remaining <=8 constant-class layers and the unrestricted constraint problem. A full valid three-symbol rule or checkable unrestricted impossibility proof is required for resolution. No verified-count increment.
+Next: recover the literal source convention; attack the remaining <=4 constant-class layers and the unrestricted constraint problem. A full valid three-symbol rule or checkable unrestricted impossibility proof is required for resolution. No verified-count increment.
