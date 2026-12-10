@@ -1,0 +1,2 @@
+PAIRS 327 FEASIBLE PROFILES 6120 MIN MARGIN (Fraction(1751, 1278900), (10, 1, (1,))) PASS
+Lean 4.36.0-rc2: all six named declarations compile; standard axioms only.
