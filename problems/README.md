@@ -10,7 +10,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
-| [Głąb–Marchwicki (2018) P4.5 — null-or-meagre achievement sets](conditional-achievement-null-or-meagre/README.md) | Awaiting verification | Negative: full SR, dense interior containing unit square, every integer vertical line except x=0,1 omitted; irreversible harmonic carry-depth proof and nine Lean declarations. Two independent reviews pending. |
+| [Głąb–Marchwicki (2018) P4.5 — null-or-meagre achievement sets](conditional-achievement-null-or-meagre/README.md) | Internally verified | Negative: full SR, dense interior containing unit square, every integer vertical line except x=0,1 omitted; A100+A43 independent ACCEPT of same frozen A18 proof and scoped source/priority CLEAR. [Verified record](../results/records/conditional-achievement-null-or-meagre.md). Conull/comeagre, full-prefix fibers, and original-radix codimension-one complement companions; exact-opposite-pair total-variation classification. |
 | [2-degenerate domination–packing and mad-six threshold](two-degenerate-domination-packing/README.md) | Open for research | improved universal bound and sharp quantitative threshold candidates |
 | [Achour degree-times-independent-domination upper bound](achour-domination-matching/README.md) | Open for research | analytic partial theorems (Agents7,57) |
 | [Acme-permutation factorization moving-order moments (Burnette §8)](acme-moving-order-moments/README.md) | Open for research | author-level full near-one; wider near-two relative windows and condensation |

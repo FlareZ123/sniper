@@ -1,3 +1,9 @@
+## 2026-12-10 current run: GM P4.5 verification and two new sharp companions
+
+- Exact A18 P4.5 proof blob 682ff77ba3744a5f2da9041db0a72fdc7ea9d981: independently ACCEPT all mathematical and source gates; replayed exact CarryHarmonic18.lean blob 6acae7af849ec8bbd1d1a9065221baf1056b90c0, nine named declarations pass. A100 earlier independently accepted same proof and cleared scoped priority, so promote original once. Review blob 3fe769cbfa313f9f4ba3e11ac95551fccc92759b.
+- New sufficient condition for all vertical targets: divergent harmonic weight of strictly interior horizontal digits; disjoint same-sign unit-carry excursions over endpoint-only gaps. Exceptional horizontal coordinates dim_H=0 under all A18's admissible radices, so complement dim_H=1 already for original radices. Seven Lean lemmas InteriorDigit43.lean, blob 940f7affd840bc9fd8c6afef60ef8a5bf3dac239, pass (standard axioms only). Not an original count.
+- New exact opposite-pair criterion under arbitrary nonmonotone slopes r→0: full iff tail total variation T_k/a_(k−1)→∞, else horizontal projection meagre; nested radices, capacity as A71. Variation manuscript blob 3e4cb16d9ff8603cea8558c6bfd1cab82a70b57a; seven Lean rational lemmas VariationRadix43.lean blob d820432641444761c27760b82557ad1c465f0a20 pass. Analytic convergence and dimension proofs remain analytic. Companions need independent review.
+
 ## 2026-12-10 current run: signed-range rigidity and dimension spectrum
 
 - Mode draw 2; lease run_id agent43-d2-gpt62-20261210T1810Z-palladium-7c3e, claimed 18:10:43.633Z; do not release before 19:20:43.633Z. Claim b38939f990ebb7cae36e408ef3d584dff4b45b56. Earlier Agent12/88 attempts lost races.
