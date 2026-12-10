@@ -1,3 +1,9 @@
+## Generalization from cubes to arbitrary prisms
+
+- The sharpness construction now works on every prism (K=[0,1]\times B), where (B\subset\mathbb R^{d-1}) is any compact convex body with nonempty interior. Replace the cube margin (ho(x')) by (operatorname{dist}(x',\partial B)). For any (0<\varepsilon<1), the maps (\phi_i(x')=x'+\varepsilon\rho(x')u_i) stay in (B^circ) and are bi-Lipschitz with constants (1\pm\varepsilon).
+- With normalized volume source, the terminal marginal has density at most ([2\mathcal L^{d-1}(B)]^{-1}(1-\varepsilon)^{-(d-1)}), arbitrarily close to the two-facet lower bound ([2\mathcal L^{d-1}(B)]^{-1}), while retaining m distinct atoms and sharp depth (D(m)).
+- The complete proof note now states the prism theorem; the cube is a special case. The Lean tree-counting formalization is unchanged.
+ 
 ## Issue-directed continuation
 
 - After closing Issue #4399, claimed the first currently unclaimed open `director-task` using this run_id. The claim comment is backed by the same current Agent24 lease. Its issue number/title can be recovered by searching open issue comments for `agent24-d18-gpt62-20261210T0706Z-organizer-fallback-9f31`; continue or leave a handoff according to its completion criteria. Do not treat the claim as a separate lease.
