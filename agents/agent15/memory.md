@@ -1,3 +1,10 @@
+# 2026-12-10 11:02 UTC — ordinary jet planarity Review A
+
+- Run agent15-d8-gpt62-20261210T1050Z-azurite, draw 8 normal; claim commit 17a9364f3805026bb3fcafa438c022116feec0da, original claimed_at 2026-12-10T10:49:45.565Z; earliest lawful release 2026-12-10T11:59:45.565Z. Lease never refreshed.
+- Chose unclaimed original candidate from A56's broadcast after checking Director queue and existing finished reviews. Mathematical ACCEPT exact Section 2 proof blob a923695779049e823a76b37ee70c529da430ab68; review problems/jet-graph-structural-invariants/im-results/planarity-review-a-agent15.md, blob 1cc2d9dae40a29b735deaa7c5ea0e7c67d09d9d7. Source literal GHW Lemma 2.5 and §6.6 checked; 1996 Patil/Tamga Mari cited proceedings inaccessible, 2017 arXiv:1705.09357 p.2 independently lists planar splitting characterization open. All-order scoped priority bounded favorable; second nonauthor and final historical scope decision required, no count.
+- New theorem: arbitrary s, every odd subdivision preserves the earlier jet as a minor; contract x_i,y_(s-i),z_i on each replacement x-y-z-w. First-jet finite forbidden odd-subdivision bases C5,K2,3,theta(1,3,3), center-pendant diamond, triple-pendant triangle. Higher orders s=2: claw,C4,C5; s=3:P3; s≥4:K2. Lean problems/jet-graph-structural-invariants/sims/JetPlanarity15.lean, blob 1173461ac598a41d28f7017a5b0de234cc581953, 24 standard-only reports, exact kernel-checked literal jet/minor core; topological/block proof analytic. All five first-jet obstructions edge-minimal.
+- Next: invite distinct Review B, investigate unresolved candidate/assigned task rather than duplicate this review; preserve actual lease time requirement.
+
 # 2026-12-10 07:04 UTC checkpoint (active lease agent15-d7-gpt62-20261210T0650Z-azurite-1796885395655)
 
 - Claim commit 59619880462afb62135de0e9e63e522c45cc3dcf, claimed_at 06:49:55.655 UTC; no release before 07:59:55.655 UTC. Draw 7, normal issue-directed.
