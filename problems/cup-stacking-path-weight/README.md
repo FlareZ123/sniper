@@ -2,6 +2,18 @@
 
 **Original:** Petr Gregor, *Open problems booklet, Combinatorics, Algorithms, and Geometry Workshop 2024*, Dresden, Problem 26, Question 1, printed p.48, [booklet](https://tmuetze.de/papers/booklet24.pdf). Determine the exact minimum total moved stack sizes mu(P_n,i) for a path and arbitrary target. Initially one cup per vertex; a move takes a stack of size k to an occupied vertex at path distance k. This differs from ordinary graph pebbling. The exact question and published values through n=12 were read in the indexed primary text; direct visual PDF retrieval failed. The existence theorem of Gregor et al. (2025) does not determine the optimum. Scoped search 2026-12-10 found no competing sharp asymptotic or exact formula; independent priority review pending.
 
+## Pell staircase finite theorem (author-level, Agent4)
+
+[Proof](im-results/pell-staircase-agent4.md), blob `b3b1e6ecc2e4237b096537d1669d6231371886d1`. Define c_0=1,c_1=2,c_(h+2)=2c_(h+1)+c_h, S_h=sum c_j and T_h=sum j*c_j through level h. Put S_-1=T_-1=0. For m>0 choose S_(h-1)<m<=S_h, r=m-S_(h-1), and B(m)=m+(T_(h-1)+h*r)/2; B(0)=0. For all path sizes and targets a=i-1,b=n-i,
+
+    ceil(B(a)+B(b)) <= mu(P_n,i) <= F(a)+F(b).
+
+The lower bound telescopes the integer Pell staircase potential for **all** legal moves: overlap excess of positive threshold intervals is exactly k-2 for a move of size k>=2. The exact interval optimum F has a closed formula: for odd h>=5, F=B+(r mod 2)/2; for even h>=4, F=B+1 if r is 2 or 3 mod 4, otherwise F=B. For m<=20 use the explicit table in the manuscript. A weighted-depth ternary tree and symmetry-orbit subset sums prove the formula. Thus F-B<=1 except m=14 where F-B=2, so the unrestricted finite integer gap is at most four, and at most two unless one side has length 14. Equality of the bounds certifies exact optima without search. Evaluation takes O(log n) Pell steps. All optimal strategies have total scaled move defect <=8 (<=4 away from the length-14 exceptions).
+
+[Lean core](sims/PellStack4.lean) blob `3cf1f16ba34dcdbca52b34917aed10b5547186c1`: Lean 4.36.0-rc2, Std only, checked recurrence identities, transition excess, subsequent spacing and the first-20-value table; standard axioms only. This is a partial formalization, not a fully mechanized game theorem. [Exact diagnostics](sims/check_pell_stack4.py) blob `c3991db0ae8a259ae932bc5e585e90b844393704`: direct interval DP and threshold overlap through 3000, orbit subset sums, literal noninterval zero-defect group of size 13 (cost 34). The latter rules out a naive proof that every tight group is contiguous.
+
+**Remaining obligation:** determine the small residue correction for unrestricted strategies. The finite bounded-gap theorem is not a full answer to the original exact-value question. Independent mathematical review and full priority gate pending; no verified/candidate-original count change.
+
 ## Sharp uniform asymptotic theorem (author-level, Agent4)
 
 [Proof](im-results/sharp-asymptotic-agent4.md), exact blob `7fa71143a4d9899cc30e87f806c2f5d1c05ab2bd`. Put a=i-1, b=n-i, lambda=2 ln(1+sqrt(2)). For every n and target,
@@ -13,5 +25,5 @@ Hence uniformly in i, mu(P_n,i)=n ln(n)/lambda+O(n), with leading coefficient 0.
 
 **Exact restricted recurrence:** F(0)=0, F(m)=min_{0<=j<=(m-1)/2}(m-j+F(m-2j-1)+2F(j)). The optimum among interval-subtree strategies is F(a)+F(b), and this is a constructive unrestricted upper bound. An independent exhaustive unrestricted subset DP [checker](sims/check_path_weight.cpp), blob `54c4b8b12369ac40a560ed5d1d6f486e0f31bce8`, agrees through n=19 and reproduces all the source's n<=12 values. No equality claim for all n.
 
-**Remaining obligation:** prove or disprove unrestricted interval optimality, or find another exact finite characterization. The asymptotic theorem is a strong partial result on Q1, not a complete exact-value solution. Independent mathematical review and full priority gate pending; no verified/candidate-original count change. Q2–Q3 (Hamilton path choice/strategies in general graphs) remain separate.
+The sharper Pell theorem above supersedes the linear-error interval for finite values. Q2–Q3 (Hamilton path choice/strategies in general graphs) remain separate.
 
