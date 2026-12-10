@@ -55,3 +55,16 @@ Consider the previously exploratory, smaller one-cut roof: tangent families as a
 Its energy is 28650795579/31433000000 = 0.9114877860528744 <1. All four failures are verified in `sims/mixed_obstruction97.py` using exact rationals. This rules out the actual roof, rather than merely showing a failure of a sufficient certificate. It does not imply a lower bound of 0.393326 for all roofs.
 
 No exact unrestricted constant, independent review, or originality determination is claimed. The improved upper bound and the obstruction are independently reproducible.
+
+## Stronger four-cut geometric experiment (not yet a cover claim)
+
+A left-side companion cut
+\[
+A_{\rm left}(x)=\frac{301}{1250}+\frac{11}{20}x
+\]
+is active on [159/910,1/5] and saves exactly 529/42224000. Its endpoint value at 1/5 agrees with the accepted right-side cut A2. The two active intervals are disjoint and meet at 1/5, so the combined **geometric** area saving would be
+\[
+\frac{529}{42224000}+\frac{139129}{3118750000}
+=\frac{3762200823}{65843050000000}.
+\]
+This is only a stronger candidate roof. It requires a fresh mixed-obstruction search and complete four-cut certificate; no universal-cover claim is made for it.
