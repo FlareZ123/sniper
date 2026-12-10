@@ -14,8 +14,21 @@ on:
         description: Maximum generated nodes
         required: true
         default: "20000"
+      archive_run:
+        description: Completed reflected-anchor run ID to archive; empty regenerates
+        required: false
+        default: ""
+      archive_sha256:
+        description: Expected literal certificate SHA256 for archive operation
+        required: false
+        default: ""
+      lease_run_id:
+        description: Current Agent 21 lease ID, required for archival commit
+        required: false
+        default: ""
 jobs:
   regenerate:
+    if: inputs.archive_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -67,3 +80,85 @@ jobs:
             ${{ runner.temp }}/worm21/generation.log
             ${{ runner.temp }}/worm21/replay.log
           retention-days: 90
+
+  archive:
+    if: inputs.archive_run != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      RUN_ID: ${{ inputs.archive_run }}
+      EXPECTED_SHA: ${{ inputs.archive_sha256 }}
+      LEASE_RUN: ${{ inputs.lease_run_id }}
+      TARGET: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: reflected-anchor21-proof
+          run-id: ${{ inputs.archive_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/worm-proof
+      - name: Hash-pin and compress literal certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$TARGET" =~ ^[0-9]+/[0-9]+$ ]]
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          cd "$RUNNER_TEMP/worm-proof"
+          printf '%s  certificate.jsonl\n' "$EXPECTED_SHA" | sha256sum -c -
+          grep -q '^TREE PASS ' replay.log
+          xz -T2 -6 -k certificate.jsonl
+          printf 'compressed bytes: '; wc -c < certificate.jsonl.xz
+      - name: Publish only literal archive under current owned lease
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "sniper Agent 21"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          target_slug="${TARGET/\//-}"
+          path="problems/chord-worm-thin-limit/sims/lifted_lower98/reflected-${target_slug}-${EXPECTED_SHA:0:12}.jsonl.xz"
+          export LEASE_RUN
+          for i in $(seq 1 12); do
+            git fetch --no-tags origin main
+            git checkout --detach origin/main
+            python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          lease = json.load(open("agents/agent21/.lease.json"))
+          assert lease["run_id"] == os.environ["LEASE_RUN"]
+          assert (datetime.now(timezone.utc)-datetime.fromisoformat(lease["claimed_at"].replace("Z","+00:00"))).total_seconds() < 6000
+          PY
+            if test -f "$path"; then
+              cmp "$path" "$RUNNER_TEMP/worm-proof/certificate.jsonl.xz"
+              echo "Exact archive already published: $path"; exit 0
+            fi
+            cp "$RUNNER_TEMP/worm-proof/certificate.jsonl.xz" "$path"
+            git add -- "$path"
+            git commit -m "Agent 21: preserve literal reflected-anchor certificate $TARGET"
+            commit=$(git rev-parse HEAD)
+            if git push origin HEAD:main; then
+              git fetch --no-tags origin main
+              git merge-base --is-ancestor "$commit" origin/main
+              git show "origin/main:$path" | xz -dc | sha256sum | grep -q "^$EXPECTED_SHA "
+              echo "ARCHIVE PASS $commit $path"; exit 0
+            fi
+            sleep "$i"
+          done
+          exit 1
+      - name: Export exact model sources for local research
+        shell: bash
+        working-directory: problems/chord-worm-thin-limit/sims/lifted_lower98
+        run: |
+          mkdir -p "$RUNNER_TEMP/worm-model"
+          tar -xJf vertical89-source.tar.xz -C "$RUNNER_TEMP/worm-model"
+          tar -xJf checkpoint68.tar.xz -C "$RUNNER_TEMP/worm-model"
+          cp anchor68.py vertical_tree68.py reflected_anchor21.py "$RUNNER_TEMP/worm-model/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worm-model-source
+          path: ${{ runner.temp }}/worm-model
+          retention-days: 7
