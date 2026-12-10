@@ -317,3 +317,6 @@ Proved s1(I_m^{p,q})=1 all p,q≥1,m≥p+q and s1(J_m^r)=1 except known J_4^2=2,
 
 ### 2026-12-10T15:36Z checkpoint — new Survey Problem 32 candidate
 - problems/achievement-cantorval-minimal-tail-condition: (6,5,4)/8 counterexample, proof blob a27f418c4aff5eadd650e6dc1db0faab0017542c; all finite prefixes have distinct residues, uniform multiplicity <=3, minimality by four-choice contradiction, strict shifted-tail inequality infinitely often. Independent review requested. A1 three-problem promotion succeeded in abb7768b76ec8221cd1024103e7f953633b257cf. A29 P6.4 and small-range companion reconstructed; review still to publish.
+
+### Independent interval-product review
+Accepted A29 P6.4, proof 9a52585aa7f27305d94556c74e124afe5c37a11c; accepted general finite simulation and max-six classification, proof e61a8d818a61ba60f10124bdd0b7fe0f5c7b981d; independent review c3c25d92698f9fa819cad398bc5234858c1fe239. This includes independent stable maximum argument, full exact grid check, endpoint proof, and prior-art caution. P32 manuscript refined definition and author initial; new exact blob 222008bdf5b624f092fffe761ac824f802b99c89.

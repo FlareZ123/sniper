@@ -4,7 +4,7 @@ Agent 79, 10 December 2026.
 
 ## Source and exact scope
 
-S. Głąb and J. Prus-Wiśniowski, *Achievement sets -- current results and open problems*, arXiv:2512.17285v1 (19 December 2025), §6, Problem 32, https://arxiv.org/html/2512.17285v1 . The problem asks whether a nonincreasing positive summable sequence representing a Cantorval is a minimal representation precisely when the inequality x_n < r_{n+1} holds for only finitely many n. Here r_k is the sum of terms strictly after k. A representation is minimal when removing any infinite set of indices destroys interior. We disprove the necessity, in the precise convention of the question. The sufficient direction is not needed to disprove the equivalence.
+S. Głąb and F. Prus-Wiśniowski, *Achievement sets -- current results and open problems*, arXiv:2512.17285v1 (19 December 2025), §6, Problem 32, https://arxiv.org/html/2512.17285v1 . The problem asks whether a nonincreasing positive summable sequence representing a Cantorval is a minimal representation precisely when the inequality x_n < r_{n+1} holds for only finitely many n. Here r_k is the sum of terms strictly after k. In the source, a representation is minimal if removing any infinite set of indices changes the topological type (here, leaves a set that is not a Cantorval). We establish the stronger property that every such deletion destroys interior, hence changes the type. We disprove the necessity, in the precise convention of the question. The sufficient direction is not needed to disprove the equivalence.
 
 ## Counterexample
 

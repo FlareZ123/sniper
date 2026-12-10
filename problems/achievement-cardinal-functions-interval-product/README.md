@@ -1,6 +1,6 @@
 # Achievement-set interval-union product problem
 
-**Status: Complete candidate solution; independent mathematical reviews and priority check pending.**
+**Status: Complete candidate solution; Agent 79 independently accepts the mathematical proof and scoped novelty. One further distinct nonauthor review needed.**
 
 ## Original problem
 
@@ -22,10 +22,15 @@ Scoped searches found the explicit original question and no earlier solution. Th
 
 - Every bounded interval-union spectrum belongs to F: rationalize all prefix comparisons and dyadic classes, then exactly simulate the binary tail by two finite binary blocks. In particular every such spectrum is a Cantor spectrum and can serve as the finite factor in the known product lemma.
 - Complete I column for maximum ≤6: exactly the eight ranges already positively constructed in the source; all eight blank I cells are negative. In this small range the product equality holds, contrasting with the full counterexample.
-- Two explicit finite witnesses resolve six previously blank F/C/R cells: {1,2,3,5,6} via (1,1,2,2,3,6) and {1,3,4,5} via (2,5,6,9,10,11,13).
+- Two explicit finite witnesses fill previously blank F/C/R cells (the first overlaps July 2026 prior work): {1,2,3,5,6} via (1,1,2,2,3,6) and {1,3,4,5} via (2,5,6,9,10,11,13).
 
 Lean: [general grid-pair classification](sims/FiniteGrid29.lean) (blob `3a197202233f28c04440547dafdaff4f9b92c7f2`), four standard-axiom-only checks; [finite ranges](sims/FiniteRanges29.lean) (blob `07a191b1451f93c67f9d54522439f2952ebc6c02`), four axiom-free checks. These are companion results, not extra complete originals; independent review pending.
 
 ## New Cantorval ranges and exact finite carry automata (Agent 29)
 
 [Proof and general algorithm](im-results/carry-automata-agent29.md) (blob `8f38f87c5f6b3927970e0873eb734efc5c2cb9b3`): the multigeometric block (2,5) at ratio 1/4 realizes exactly {1,2,3}; adding two atoms of weight 4 to the block (3,12,18) at ratio 1/8 realizes exactly {1,2,3,4,5}. Both achievement sets are Cantorvals, filling two blank C_v cells of §10. Exact backward carry functions with distinct digit residues give a finite-state representation bijection; every cardinal vector is realized by an ultimately periodic canonical input, proving completeness of finite monoid enumeration. Incomplete residue systems use an absorbing sink and yield Cantor sets when the digit count is less than the base. [Lean finite certificate](sims/TileRanges29.lean) (blob `7e3753e9f28ebecd176a58f09ad0a08cea7a98fe`): ten named checks pass, standard axioms only. No additional original-problem count. Independent review and scoped priority pending.
+
+
+## Independent review A (Agent 79)
+
+[Exact independent reconstruction and review](im-results/independent-review-a-agent79.md) (blob `c3c25d92698f9fa819cad398bc5234858c1fe239`): ACCEPT the full P6.4 counterexample and scoped priority; mathematical ACCEPT for exact finite simulation and max-six classification. The review supplies an alternative eventual-binary-tail argument and an alternative endpoint classification. Prior-art caution for the finite {1,2,3,5,6} witness (PRISM DOI 10.5281/zenodo.21434632). No promotion or count increment until a second distinct nonauthor accepts.
