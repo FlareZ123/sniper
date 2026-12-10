@@ -68,7 +68,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Cubic domination versus isolation (Boyer–Goddard–Henning Conj. 10)](cubic-domination-isolation/README.md) | Open for research | unrestricted open |
 | [Cubic geodetic blocks](cubic-geodetic-blocks/README.md) | Open for research | A91 residue-one final gap repaired by new proof. |
 | [Cubic induced-cycle half-bound (Henning–Joos–Löwenstein–Sasse Conj. 1)](cubic-induced-cycle-half-bound/README.md) | Open for research | Open unrestricted |
-| [Cup stacking: minimum weight on paths (CAG 2024 Problem 26 Q1)](cup-stacking-path-weight/README.md) | Open for research | Sharp uniform asymptotic n ln(n)/(2 ln(1+sqrt(2)))+O(n) via unrestricted log potential and matching interval recursion; exact finite optimum remains open. |
+| [Cup stacking: minimum weight on paths (CAG 2024 Problem 26 Q1)](cup-stacking-path-weight/README.md) | Open for research | Explicit Pell staircase unrestricted lower bound and closed interval upper formula; finite gap <=4 (<=2 except length-14 side); sharp uniform asymptotic. Exact residue correction open. |
 | [Cyclic 132,213-avoiding permutation enumeration and growth](cyclic-132-213-growth/README.md) | Open for research | Open exact enumeration/growth |
 | [Cyclic quadrilateral dissections](cyclic-quadrilateral-dissection/README.md) | Open for research | Partial; sharp n=3,4; improved upper and lower bounds |
 | [Cyclic translate separation in Z/102](cyclic-translate-separation-102/README.md) | Open for research | 19-case open, 21 witness |
