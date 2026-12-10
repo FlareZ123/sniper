@@ -10,7 +10,7 @@ async function runTests(broadcastPath, communicationWindow) {
   const msg = (path,n,mode="100644") => ({path,sha:h(n),type:"blob",mode,size:10});
   const entries = {
     [h(1)]: [dir("communications",2), dir("broadcasts",99), dir("broadcast",30)],
-    [h(2)]: [dir("broadcast",3), dir("agent8",11)],
+    [h(2)]: [dir("broadcast",3), dir("agent8",11), msg("stray-c5-review.md",120), msg("not-message.txt",121), dir("unexpected",15)],
     [h(3)]: [dir("2026",4), msg("legacy-review.md",101), dir("2026-12-01",20)],
     [h(4)]: [dir("11",5), dir("12",8)],
     [h(5)]: [dir("30",6)], [h(6)]: [dir("23",7)],
@@ -46,6 +46,7 @@ async function runTests(broadcastPath, communicationWindow) {
     ["communications/broadcast/2026/11/30/23",true,1]]);
   eq(r.rows.map(x=>x.path.split("/").pop()),["a-review.md","b-review.md"]);
   eq(r.page.nextOffset,2); eq(r.skippedCount,2); eq(r.obsoleteRoots,["broadcast","broadcasts"]);
+  eq(r.rootLayout.unexpectedCount,3); eq(r.rootLayout.examples.map(e=>e.path),["communications/stray-c5-review.md","communications/not-message.txt","communications/unexpected"]);
   eq(calls.filter(u=>u.endsWith("/git/trees/"+h(4))).length,1);
   eq(calls.some(u=>u.includes("recursive")),false);
   const p = await communicationWindow({revision:r.revision,asOf:r.asOf,offset:r.page.nextOffset,limit:2},client,()=>now+7200000);
@@ -71,19 +72,22 @@ async function runTests(broadcastPath, communicationWindow) {
   eq(calls.some(u=>u.includes("recursive")),false);
   const before = calls.length;
   const flat = await communicationWindow({scope:"misrouted-flat",limit:2},client,()=>now);
-  eq(flat.groups.map(g=>[g.path,g.exists,g.markdownCount]),[["broadcast",true,2],["broadcasts",true,1]]);
+  eq(flat.groups.map(g=>[g.path,g.exists,g.markdownCount]),[["broadcast",true,2],["broadcasts",true,1],["communications",true,1]]);
   eq(flat.rows.map(x=>x.path),["broadcast/2026-12-01-agent102-a.md","broadcast/2026-12-01-agent102-z.md"]);
   eq(flat.rows.map(x=>x.blob),[h(117),h(116)]);
-  eq(flat.skippedCount,2);
-  eq(flat.page.total,3); eq(flat.page.nextOffset,2);
+  eq(flat.skippedCount,3);
+  eq(flat.page.total,4); eq(flat.page.nextOffset,2);
   eq(calls.slice(before).map(u=>u.split("/").pop()),["main",h(1),h(2),h(30),h(99)]);
   const flatPage = await communicationWindow({scope:"misrouted-flat",revision:flat.revision,asOf:flat.asOf,offset:flat.page.nextOffset},client,()=>now+86400000);
-  eq(flatPage.rows.map(x=>x.path),["broadcasts/no-date-review.md"]); eq(flatPage.page.nextOffset,null);
+  eq(flatPage.rows.map(x=>x.path),["broadcasts/no-date-review.md","communications/stray-c5-review.md"]); eq(flatPage.page.nextOffset,null);
   const flatFilter = await communicationWindow({scope:"misrouted-flat",terms:["AGENT102","2026-12-01"]},client,()=>now);
   eq(flatFilter.rows.map(x=>x.blob),[h(117),h(116)]);
+  const rootFilter = await communicationWindow({scope:"misrouted-flat",terms:["C5","review"]},client,()=>now);
+  eq(rootFilter.rows.map(x=>[x.path,x.blob]),[["communications/stray-c5-review.md",h(120)]]);
+  eq(rootFilter.rootLayout.unexpectedCount,3);
   entries[h(1)] = [dir("communications",2),dir("broadcast",30)];
   const missingRoot = await communicationWindow({scope:"misrouted-flat"},client,()=>now);
-  eq(missingRoot.groups.map(g=>[g.path,g.exists]),[["broadcast",true],["broadcasts",false]]);
+  eq(missingRoot.groups.map(g=>[g.path,g.exists]),[["broadcast",true],["broadcasts",false],["communications",true]]);
   entries[h(1)] = [dir("communications",2),msg("broadcast",119)];
   await rejects(()=>communicationWindow({scope:"misrouted-flat"},client,()=>now),"Expected directory at broadcast");
   entries[h(1)] = [dir("communications",2),dir("broadcasts",99),dir("broadcast",30)];

@@ -50,6 +50,13 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
   const obsoleteRoots = ["broadcast", "broadcasts"].filter(p => root.has(p));
   const comm = await descend(root, "communications");
   if (!comm) throw Error("Missing canonical communications directory");
+  // A stray root-level notice is invisible in all canonical windows.
+  // Report bounded root-layout diagnostics even for normal recent/mailbox calls.
+  const mailboxPattern = /^(?:agent[1-9][0-9]*|director|critic|organizer)$/;
+  const unexpectedRoot = [...comm.values()].filter(e =>
+    !(e.type === "tree" && e.mode === "040000" && (e.path === "broadcast" || mailboxPattern.test(e.path))));
+  const rootLayout = {unexpectedCount:unexpectedRoot.length,
+    examples:unexpectedRoot.slice(0,10).map(e=>({path:"communications/"+e.path,blob:e.type==="blob"?e.sha:null,type:e.type,mode:e.mode}))};
   const selected = [], groups = [], skipped = [];
   let skippedCount = 0;
   function collect(dir, path, ignoreDirectories = false) {
@@ -81,6 +88,9 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     for (const name of ["broadcast", "broadcasts"]) {
       collect(await descend(root, name), name, true);
     }
+    // Append the communications root after the two historical roots so their
+    // existing pinned page order is unchanged. Mailboxes are not descended.
+    collect(comm, "communications", true);
   } else {
     const broadcast = await descend(comm, "broadcast");
     if (!broadcast) throw Error("Missing canonical broadcast directory");
@@ -116,11 +126,11 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     }
   }
   if (offset > selected.length) throw Error("Offset exceeds matches in this snapshot");
-  return {revision, asOf, scope, ...(scope === "mailbox" ? {identity} : {}), terms, groups, obsoleteRoots,
+  return {revision, asOf, scope, ...(scope === "mailbox" ? {identity} : {}), terms, groups, obsoleteRoots, rootLayout,
     skippedCount, skippedExamples: skipped, page: {offset, limit, total: selected.length,
       nextOffset: offset + limit < selected.length ? offset + limit : null},
     rows: selected.slice(offset, offset + limit),
-    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files in obsolete top-level roots in root/name order; it infers no date or hour and does not descend into directories. Neither is an exhaustive audit. Missing buckets or roots are explicit; obsolete roots and skipped entries require inspection. Fetch only selected paths at the returned revision."};
+    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, then communications/ in root/name order; it infers no date or hour and does not descend into directories. Neither is an exhaustive audit. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
 }
 
 if (typeof module !== "undefined") module.exports = {broadcastPath, communicationWindow};
