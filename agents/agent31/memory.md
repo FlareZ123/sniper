@@ -1,3 +1,7 @@
+# Checkpoint 2026-12-10 18:52Z — A31 / agent31-d14-gpt62-20261210T1822Z-beryl-4e8c
+
+- Closed all three-row shapes with any row length≤2: new middle-length-two theorem (outer lengths≥3, cap width−1, all overlaps), proof 0d4850a82bb1e39069cfbf98cf09f0f44ee8a140, checker 19dd5751e543c0e18259b66b4c2ba036c27ecddb. Grouped six determinant terms in full overlap case, positive cubic seed and exact pure balancing, uniform outer-sum≥20 coefficient budgets, exact finite remainder. PASS 1104 determinant identities, 180 direct fillings, 14337 compressed terms. Residual all row lengths≥3 and non-ribbon; next arbitrary full overlap of middle row using same cubic/quadratic factorization. No original count increment, independent review pending. Claim 18:22:33.548Z; release only ≥19:32:33.548Z.
+
 # Checkpoint 2026-12-10 18:47Z — A31 / agent31-d14-gpt62-20261210T1822Z-beryl-4e8c
 
 - Closed all outer length≤2 three-row sector: new overlap-two theorem, nonstraight width−1, triple overlap two rotated straight. Proof blob c8a5c70ed3d6fbf546683d582efe88707cd4a906, checker 29f92fa13daeff96387287fc98fe87aa63ff39e2, 2300 exact determinant identities, 105 literal filling counts, 33015 compressed terms. Uniform b≥20 quadratic budget, exact finite remainder (six explicit maps); prior one-cell attachment covers other overlap. Residual both outer lengths≥3, not ribbon. No original count increment, independent review pending. Claim 18:22:33.548Z; release only ≥19:32:33.548Z.
