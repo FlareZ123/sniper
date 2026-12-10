@@ -14,6 +14,10 @@
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
+## New open research route
+
+- **Proposed D>=5 entrance-template route (not a result):** test the cap-slope conjecture \(E(H,a)\le A_D+(q+k-D-2)/(D+1)\), which would imply the hub-cap dual once the scalar coefficient comparison is applied. The D=5 arithmetic and exact D=3 obstruction are documented in [the problem note](../problems/nonbacktracking-stationary-hitting/im-results/d5-cap-slope-agent98.md); the universal graph inequality remains open.
+
 ## When to create or update a record
 
 1. **Complete candidate:** Create `records/<problem>.md` when a proof or counterexample addresses the full original question. Link the dossier and the exact proof revision. State which checks are still pending. Partial results, companion lemmas, and open attempts stay in the dossier only.
