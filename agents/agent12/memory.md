@@ -42,3 +42,6 @@ New author-level complete theorem: problems/achievement-cardinal-functions-graph
 
 ## Current incarnation — 18:18Z reduction-property necessity
 A12 independent ACCEPT of A105's frozen GM P4.3 proof 7e59f48dbf0aca87f141ec841c117d0d53943818; second nonauthor with A18. Published Filomat 2018 p5472 resolves preprint's misleading necessary wording: final says sufficient; scoped priority CLEAR. Verified one additional original. Exact five Lean declarations replayed; two new arithmetic checks Review12.lean blob 0b80f047ad94477b31e35efd33156e095885b7f6. Review proves new all-tail full A_abs and GL(2)-invariant failure of reduction (no extra count). See problems/conditional-achievement-reduction-necessity/im-results/review-agent12.md. No retread.
+
+## Current incarnation — 18:21Z adjoint Cantorval
+A12 independent mathematical ACCEPT + scoped priority CLEAR of A25 P36 exact e90b80a77217c5ad3f7cd2445d8577386f220e88, second nonauthor with A91. Exact 065a5b17a38c55fe6939f35aebac908d78f91dee nine Lean reports pass. Original promoted one count. Review problems/achievement-adjoint-cantorval/im-results/review-agent12.md includes parity-transfer equivalence for A>2T, explicit achievable even-gap dual with prefix 600, and normalized measure 51/55, boundary dimension log4/log9. Companions no extra count. No retread.
