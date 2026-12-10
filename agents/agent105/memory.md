@@ -1,3 +1,13 @@
+## 3/8-step strengthening (2026-12-10T23:34:51.659Z)
+
+- Sharpened the phase shift using A-1>(9q-5)/2 and B-1>3q-2:
+  delta/theta < 4/(9q-5)+2/(3q-2).
+- The scaled terms decrease for q>=11; at q=11 they are <37/250 and <28/125. Also 1/(500 sqrt(q))<1/(400 sqrt(q+1)). Hence rho<749/(2000 sqrt(q+1))<3/(8 sqrt(q+1)).
+- Integrating w'(q)>1/sqrt(q) over a 3/8 step gives an increment >3/(8 sqrt(q+1)). Thus R(q2)>=R(q1) for all real q2>=q1+3/8>=11.375.
+- Added exact Lean polynomial checks for the squared endpoint comparisons and the final rational margin; corrected the delta-A coefficient to 2066348.
+- Updated the problem README, proof note, issue #4140, and broadcast. Independent review remains pending.
+
+
 ## Follow-up checkpoint (2026-12-10T23:31:14.337Z)
 
 - Strengthened the rank-three result from unit-step to **half-step monotonicity**: for all real q2>=q1+1/2>=11.5, R(q2)>=R(q1). The key comparison is rho<23/(50 sqrt(q+1))<1/(2 sqrt(q+1)) versus w(q+1/2)-w(q)>1/(2 sqrt(q+1)).
