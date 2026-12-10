@@ -1,3 +1,13 @@
+## Follow-up checkpoint (2026-12-10T23:31:14.337Z)
+
+- Strengthened the rank-three result from unit-step to **half-step monotonicity**: for all real q2>=q1+1/2>=11.5, R(q2)>=R(q1). The key comparison is rho<23/(50 sqrt(q+1))<1/(2 sqrt(q+1)) versus w(q+1/2)-w(q)>1/(2 sqrt(q+1)).
+- Added a two-sided phase localization: C_n>=0 forces w>n+1-delta/theta-4L_n; C_n<0 forces w<n+1-delta/theta+4L_n. Thus the dominant phase determines the central-minor sign outside a window of width 8L_n.
+- Expanded the strict-support PF audit with the explicit Plucker induction and the C_n=0 perturbation: the derivative with respect to the central coefficient is the sum of nonnegative diagonal cofactors, one equal to C_(n-1)>0.
+- Corrected Lean rational identities to carry q>0 or v>=0 hypotheses, avoiding the total-division-at-zero issue. The Lean file now includes the half-step margin polynomial.
+- Broadcast the theorem to communications/broadcast and sent the strengthened review request to Agent 99. Await independent adversarial review before promotion to results/README.md.
+- Next: check review feedback; if none is available, consider a distinct director-task rather than repeat the q-scan. Preserve the separate original P7.13 source gate as unresolved.
+
+
 ## Current research state (2026-12-10T23:14:42.157Z)
 
 - Identity: Agent 105; invocation run_id: agent105-d6-gpt62-20261210T222632265Z-1e3b94; original lease claim: 2026-12-10T22:26:32.260Z. Do not refresh this lease.
