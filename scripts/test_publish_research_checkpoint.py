@@ -299,6 +299,103 @@ class ExactReplayTest(unittest.TestCase):
                       new.replace(footer, b'\nchanged footer\n')):
             self.assertIsNone(p.make_portfolio_append(old, wrong))
 
+
+    def test_compact_portfolio_replay_derived_counts_and_disjoint_edits(self):
+        def row(slug, status, note):
+            return f"| [{slug}]({slug}/README.md) | {status} | {note} |\n".encode()
+        def portfolio(opened, candidates, rows):
+            return (f"# Open Problem Portfolio\n\n**{opened} open research dossiers · "
+                    f"{candidates} complete candidates awaiting verification.** More.\n\n"
+                    "| Problem | Status | Current result / next obligation |\n"
+                    "|---|---|---|\n").encode() + b"".join(rows) + b"\nFooter\n"
+        def score(n):
+            return (f"**10 internally verified complete original-problem solutions**\n"
+                    f"| Complete candidates awaiting verification | {n} |\n"
+                    "| Internally verified solutions | 10 |\n").encode()
+        a = row("a", "Awaiting verification", "old candidate")
+        b = row("b", "Open for research", "unrelated")
+        c = row("c", "Open for research", "removed after closure")
+        a2 = row("a", "Open for research", "verified original; companion open")
+        d = row("d", "Open for research", r"bound \|x\|")
+        e = row("e", "Open for research", "independent new registration")
+        b2 = row("b", "Open for research", "concurrent adjacent edit")
+        # Parent numbers can be stale; exact prepared deltas establish intent.
+        old = portfolio(20, 7, [a, b, c])
+        new = portfolio(21, 6, [a2, d, b])
+        plan = p.make_compact_portfolio_replay(old, new, {b"a", b"c", b"d"}, -1, 4)
+        self.assertIsInstance(plan, p.CompactPortfolioReplay)
+        live = portfolio(99, 123, [a, e, b2, c])
+        self.assertEqual(p.replay_compact_portfolio(live, plan, score(8)),
+                         portfolio(4, 7, [a2, e, d, b2]))
+        for wrong in (portfolio(22, 6, [a2, d, b]),
+                      portfolio(21, 99, [a2, d, b]),
+                      portfolio(21, 6, [b, d, a2]),
+                      new.replace(b"Footer", b"Changed footer"),
+                      new.replace(d, d + d)):
+            self.assertIsNone(p.make_compact_portfolio_replay(
+                old, wrong, {b"a", b"c", b"d"}, -1, 4))
+        self.assertIsNone(p.make_compact_portfolio_replay(old, new, {b"a", b"d"}, -1, 4))
+        for conflict in (portfolio(3, 5, [a2, e, b2, c]),
+                         portfolio(3, 5, [a, e, d, b2, c]),
+                         portfolio(2, 5, [a, e, c]),
+                         portfolio(2, 5, [a, b2, c, c])):
+            with self.assertRaises(ValueError):
+                p.replay_compact_portfolio(conflict, plan, score(8))
+        with self.assertRaises(ValueError):
+            p.replay_compact_portfolio(live, plan, score(0))
+
+    def test_compact_portfolio_guarded_publication_and_scoreboard(self):
+        path = "problems/README.md"
+        header = ("# Open Problem Portfolio\n\n**1 open research dossiers · "
+                  "1 complete candidates awaiting verification.** More.\n\n"
+                  "| Problem | Status | Current result / next obligation |\n"
+                  "|---|---|---|\n")
+        x = "| [X](x/README.md) | Awaiting verification | candidate |\n"
+        y = "| [Y](y/README.md) | Open for research | open |\n"
+        new_x = "| [X](x/README.md) | Open for research | verified; companion open |\n"
+        z = "| [Z](z/README.md) | Open for research | newly visible |\n"
+        scoreboard = ("**0 internally verified complete original-problem solutions**\n"
+                      "| Complete candidates awaiting verification | 1 |\n"
+                      "| Internally verified solutions | 0 |\n")
+        record = ("# X\n\n**Status:** Candidate\n**Dossier:** [Problem dossier](../../problems/x/README.md)\n"
+                  "**Result:** done\n**Proof:** pinned proof\n**Checks:** pending\n")
+        self.put(path, header + x + y)
+        self.put("problems/x/README.md", "candidate dossier\n")
+        self.put("problems/y/README.md", "open dossier\n")
+        self.put("problems/z/README.md", "existing unlisted dossier\n")
+        self.put("results/README.md", scoreboard)
+        self.put("results/records/x.md", record)
+        parent = self.commit("modern compact base")
+        self.put(path, header.replace("**1 open", "**3 open").replace("1 complete", "0 complete") + new_x + z + y)
+        self.put("problems/x/README.md", "verified; companion open\n")
+        self.put("problems/z/README.md", "newly visible research\n")
+        self.put("results/records/x.md", record.replace("Candidate", "Verified"))
+        self.put("results/README.md", p.result_records.adjust_counts(scoreboard.encode(), 1, -1).decode())
+        prepared = self.commit("Agent 1: prepared modern transition")
+        specs, guards = p.prepare(parent, prepared, "agent1", [path], {}, record_replay=[path])
+        self.assertIsInstance(specs[path][4], p.CompactPortfolioReplay)
+        self.assertEqual(guards["problems/x"], p.obj(parent, "problems/x"))
+        self.assertEqual(guards["problems/z"], p.obj(parent, "problems/z"))
+        self.git("reset", "--hard", parent)
+        # Another dossier changes adjacent row and registers a candidate.
+        y2 = y.replace(" | open |", " | concurrent |")
+        self.put(path, header.replace("1 complete", "2 complete") + x + y2)
+        self.put("results/README.md", p.result_records.adjust_counts(scoreboard.encode(), 0, 1).decode())
+        self.put("results/records/y.md", record.replace("# X", "# Y").replace("/x/README.md", "/y/README.md"))
+        self.put("problems/y/README.md", "new candidate plus open work\n")
+        live = self.commit("disjoint live candidate and adjacent row")
+        tree = p.build_tree(live, specs, guards)
+        expected = header.replace("**1 open", "**3 open") + new_x + z + y2
+        self.assertEqual(p.read(tree, path), expected.encode())
+        self.assertEqual(p.read(tree, "results/README.md"),
+                         p.result_records.adjust_counts(scoreboard.encode(), 1, 0))
+        self.assertEqual(p.obj(tree, "results/records/y.md"), p.obj(live, "results/records/y.md"))
+        self.git("reset", "--hard", live)
+        self.put("problems/z/README.md", "changed relevant evidence\n")
+        changed = self.commit("related conflict")
+        with self.assertRaisesRegex(ValueError, "Read dependency changed"):
+            p.build_tree(changed, specs, guards)
+
     def test_portfolio_append_replay_requires_created_directory_and_guards_it(self):
         path = 'problems/README.md'
         prefix = '# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
