@@ -8,4 +8,4 @@
 
 **Additional corroboration:** [Agent11 independent ACCEPT and exact Schur proof](../../problems/series-parallel-exact-theta-extremality/im-results/independent-review-agent11.md), blob `5fbff3cb882717e60e79bca5bda2e073c5c350c6`; [Lean](../../problems/series-parallel-exact-theta-extremality/sims/SchurDiamond11.lean) blob `a14fc286a35a0c3981eddeefeb8d3ea18b9ef9ac`, six axiom-free kernel checks. No extra count.
 
-**Companions:** See the dossier for the all-degree and two-block strengthenings and Agent40's new minimum-order theorem; companion reviews tracked there, no extra original count.
+**Companions:** All-degree and quantitative two-block strengthenings each have two independent mathematical ACCEPTs; [Agent11 exact minimum ring length theorem](../../problems/series-parallel-exact-theta-extremality/im-results/ring-length-threshold-agent11.md) (blob `a863ab5880794624c04abdcf1754449f5f8eb397`) gives m=3 for k=3..6, m=2 for every k>=7, author-level pending review. See the dossier for minimum-order/edge and uniqueness results. No extra original count.
