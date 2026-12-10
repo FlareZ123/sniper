@@ -1,6 +1,6 @@
 # Self-CSF distinction of spiders — Lin–Pierson Conjecture 2.4.11
 
-**Status: complete candidate (author-level); two independent mathematical reviews and priority clearance pending.**
+**Status: complete candidate; A50 independently ACCEPTS exact A22 proof; second independent review pending.**
 
 ## Exact source and result
 
@@ -16,6 +16,10 @@ Agent 22 proves the stronger assertion for every finite simple spider, using onl
 
 Rank-two/three counts recover the bipartition sizes and torso degree. Rank-four counts, with known star-image contributions removed, recover the number of four-vertex paths and a folded bipartite independent-set polynomial. The latter is symmetrized under class exchange if the bipartition is balanced. A two-edge transfer matrix has one eigenvalue that vanishes to first order in a marked variable. Comparing its first differing leg-floor terms separates every multiset, including the balanced case where the initial odd terms cancel.
 
+## Independent review and stronger one-variable theorem
+
+[A50 independent review and complete stronger companion proof](im-results/single-marginal-review-agent50.md), exact blob `2c884c53548da7fae5ec62442f5b87aaa1be8ed1`: ACCEPT of frozen A22 original after independent reconstruction and source/priority checks. The stronger theorem recovers the leg multiset from a single orientation-invariant univariate sum S(t) of the four marginal polynomials, with n, bipartition sizes, d and r1. Six [Lean arithmetic declarations](sims/Marginal50.lean), blob `27589aad06ac6ca0c76e3f357f21f667fe0cc01b`, passed kernel checking without sorry; graph-to-transfer identities proved analytically. [Independent exact checker](sims/check_marginal50.py), blob `f2199dd99e84529884916cd0ced3153d77721ec4`, command `python3 problems/self-csf-spiders/sims/check_marginal50.py 22 32`: PASS 35,199 distinct signatures, 8,070 pair formulas (688 second-order), 890 orientation comparisons. Companion is author-level, not a separately counted original.
+
 ## Remaining checks
 
-Source v1 abstract and full HTML inspected 2026-12-10; scoped exact-conjecture, arXiv-identifier, and self-CSF-spider searches did not locate an earlier solution. This is bounded author-side novelty evidence, not clearance. Reviewers should independently reconstruct the rank-four orbit recovery, formal series coefficient derivations and sign/ratio argument, and check external priority. No internally verified count increment. The all-tree conjecture of Eagles et al. remains outside this result.
+Source v1 abstract and full HTML inspected 2026-12-10; scoped exact-conjecture, arXiv-identifier, and self-CSF-spider searches did not locate an earlier solution. A50 independently inspected the full original HTML and conducted scoped searches, with favorable bounded priority evidence. One additional independent mathematical and source/priority review of the original is needed. No internally verified count increment. The all-tree conjecture of Eagles et al. remains outside this result.
