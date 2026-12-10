@@ -49,6 +49,22 @@ DATA="""
 3014 6168 5891 6168 4 1507 850 263 1181 669;1 0 2 3
 3090 6328 6035 6328 4 1545 85 964 450 1520;0 1 2 3
 3168 6528 6149 6149 11 1152 1117 1081 231 535 65 242 202 252 818 518 343;1 8 2 0 10 5 3 6 4 9 7
+3285 6978 6185 6978 3 2190 1015 1084 1957;0 1 2
+3306 6760 6467 6760 4 1653 1360 775 153 1206;0 1 2 3
+3330 6808 6515 6515 5 2664 206 506 673 1010 1268;3 4 1 2 0
+3663 7548 7110 7110 9 814 511 622 774 649 744 67 775 118 243;0 1 2 3 4 5 6 7 8
+3765 7902 7175 7902 3 2510 1601 1865 192;0 1 2
+3780 7976 7165 7976 4 1890 40 294 422 629;0 1 2 3
+3885 8285 7287 8285 5 3108 1450 1788 2117 2455 2779;2 4 1 3 0
+4095 9359 7167 7167 3 5460 4767 90 898;1 2 0
+4602 9376 9035 9376 4 2301 1831 928 45 1580;0 1 2 3
+5170 10485 10197 10485 5 4136 3872 155 576 993 1413;4 2 1 3 0
+5271 12047 9225 9225 3 7028 3629 4637 5660;2 0 1
+5340 12459 9155 12459 3 7120 279 1666 3066;0 1 2
+5694 11674 11109 11109 3 7592 1437 2677 3904;0 1 2
+5775 11767 11337 11337 3 7700 2719 3977 5238;0 1 2
+6195 12502 12279 12279 3 8260 3336 4694 6062;0 2 1
+6915 16134 11855 16134 3 4610 4533 803 1717;0 1 2
 """
 NEW=set()
 for line in DATA.strip().splitlines():
@@ -60,7 +76,94 @@ for s,i,typ in [
     (1020,20,'word_pair'),(1026,20,'word_pair'),(1089,12,'word_reverse'),(1225,22,'word_pair'),
     (2002,28,'word_pair'),(2100,33,'word_pair'),(2170,39,'word_pair'),(2394,57,'word_pair'),
     (2400,57,'word_pair'),(2408,31,'word_pair'),(2420,33,'word_pair'),(2499,32,'word_pair'),
-    (2685,14,'word_pair'),(2717,27,'word_pair'),(2775,34,'word_pair'),(2790,34,'word_pair'),(2907,7,'word_pair')
+    (2685,14,'word_pair'),(2717,27,'word_pair'),(2775,34,'word_pair'),(2790,34,'word_pair'),(2907,7,'word_pair'),
+    (3276,29,'word_full'),
+    (3420,31,'word_pair'),
+    (3465,41,'word_pair'),
+    (3850,41,'word_pair'),
+    (3864,27,'word_pair'),
+    (3955,42,'word_pair'),
+    (4005,41,'word_pair'),
+    (4059,7,'word_pair'),
+    (4074,5,'word_pair'),
+    (4110,29,'word_pair'),
+    (4116,30,'word_pair'),
+    (4130,44,'word_pair'),
+    (4134,43,'word_pair'),
+    (4305,46,'word_pair'),
+    (4326,35,'word_pair'),
+    (4380,14,'word_full'),
+    (4455,19,'word_pair'),
+    (4550,12,'word_pair'),
+    (4845,31,'word_full'),
+    (4845,46,'word_pair'),
+    (4900,46,'word_pair'),
+    (4935,83,'word_pair'),
+    (4977,15,'word_reverse'),
+    (5025,18,'word_pair'),
+    (5148,33,'word_pair'),
+    (5175,33,'word_pair'),
+    (5180,10,'word_reverse'),
+    (5181,33,'word_pair'),
+    (5320,50,'word_pair'),
+    (5400,47,'word_full'),
+    (5404,50,'word_pair'),
+    (5412,47,'word_full'),
+    (5415,46,'word_pair'),
+    (5457,18,'word_pair'),
+    (5472,17,'word_full'),
+    (5495,18,'word_pair'),
+    (5550,53,'word_pair'),
+    (5565,33,'word_pair'),
+    (5595,18,'word_full'),
+    (5610,33,'word_pair'),
+    (5685,8,'word_reverse'),
+    (5740,54,'word_pair'),
+    (5913,19,'word_pair'),
+    (5973,42,'word_pair'),
+    (6069,49,'word_pair'),
+    (6075,17,'word_full'),
+    (6083,42,'word_pair'),
+    (6111,53,'word_pair'),
+    (6165,36,'word_pair'),
+    (6174,51,'word_pair'),
+    (6180,93,'word_pair'),
+    (6195,51,'word_pair'),
+    (6204,93,'word_pair'),
+    (6240,37,'word_pair'),
+    (6330,37,'word_pair'),
+    (6342,52,'word_pair'),
+    (6345,37,'word_pair'),
+    (6375,37,'word_pair'),
+    (6380,37,'word_pair'),
+    (6391,44,'word_pair'),
+    (6405,15,'word_pair'),
+    (6405,53,'word_pair'),
+    (6426,44,'word_pair'),
+    (6426,53,'word_pair'),
+    (6450,38,'word_pair'),
+    (6465,20,'word_pair'),
+    (6480,21,'word_pair'),
+    (6545,4,'word_pair'),
+    (6545,53,'word_pair'),
+    (6552,53,'word_pair'),
+    (6555,10,'word_pair'),
+    (6566,58,'word_pair'),
+    (6594,3,'word_pair'),
+    (6615,57,'word_pair'),
+    (6624,19,'word_full'),
+    (6669,53,'word_pair'),
+    (6678,56,'word_pair'),
+    (6690,39,'word_pair'),
+    (6762,56,'word_pair'),
+    (6783,55,'word_pair'),
+    (6882,57,'word_pair'),
+    (6890,55,'word_pair'),
+    (6902,56,'word_pair'),
+    (6936,39,'word_pair'),
+    (7007,57,'word_pair'),
+    (7014,58,'word_pair'),
+    (7021,57,'word_pair')
 ]:
     WORD_ARCS.setdefault(s,{})[i]=typ
 
@@ -116,7 +219,7 @@ def schedule(s,cert=None,extra=None):
         e=prev[i];out.append(e);i=e[0]
     return W,out[::-1]
 
-def coverage(n=3275):
+def coverage(n=7021):
     for k,c in ph.CERT.items():ph.check_phase(*k,c)
     for s,arcs in WORD_ARCS.items():
         W=widths(s)

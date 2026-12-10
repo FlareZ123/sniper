@@ -1,5 +1,6 @@
 """Exact cyclic interval red/blue incidence construction by difference constraints."""
 from collections import deque
+from sharp_gap_word67 import gap_word
 from sharp_pair_rounding67 import inverse,conjugate,cols,complement,cap,_permutation,selected_templates,widths
 
 def intervals(n,count,L,U,D,V,own):
@@ -44,6 +45,8 @@ def full_word(s,w,d,D):
 def pair_word(s,w,d,D):
     if w%2:return None
     m=2*s
+    if 0<d<m and 0<D<m and s<w//2<m and D-d-1>=0:
+        return gap_word(s,w,d,D)
     return intervals(m,d,w//2,s,D,2*D-m,1 if d%2 else None)
 
 def reverse_word(s,r,w,d):
