@@ -31,7 +31,7 @@ The source explicitly conjectures the affirmative answer in October 2025, and th
 
 ## Questions 2 and 3: comparison of the two NBRW vertex constants
 
-**Complete candidates:** [Excursion-resolvent proof](im-results/excursion-gap-agent82.md), exact blob `74f7c7f20b97c598354890d268d6b8863ab1fc43`. On connected simple min-degree-two noncycle graphs let K_hit be the stationary first-hit definition and K_tr=tr(Z_v)-1 the aggregated edge fundamental matrix definition. For each vertex v of degree d, let E be the symmetric stochastic matrix of reentry ports in one return excursion (uniform initial port), r_i the mean excursion length conditional on outgoing port i, mu=2m/d, c=1/(d-1). The exact local discrepancy is
+**Q3 complete candidate; Q2 externally resolved, independently corroborated:** [Excursion-resolvent proof](im-results/excursion-gap-agent82.md), exact blob `74f7c7f20b97c598354890d268d6b8863ab1fc43`. On connected simple min-degree-two noncycle graphs let K_hit be the stationary first-hit definition and K_tr=tr(Z_v)-1 the aggregated edge fundamental matrix definition. For each vertex v of degree d, let E be the symmetric stochastic matrix of reentry ports in one return excursion (uniform initial port), r_i the mean excursion length conditional on outgoing port i, mu=2m/d, c=1/(d-1). The exact local discrepancy is
 
 ```
 gamma_v = c/(d mu^2) (r-mu 1)^T (I+cE)^(-1) (r-mu 1).
@@ -39,7 +39,7 @@ K_hit-K_tr = sum_v gamma_v.
 ```
 
 * Q2: nonnegative, zero iff every vertex has locally uniform return times (proves the requested converse).
-* Q3: 0 <= K_hit-K_tr <= 2n. At degree >=3 gamma_v <= (d-1)/(d-2); at degree 2 it is <=1/(2p) where p is the same-port reentry probability. The electrical-network energy argument gives p>=1/4 on every such noncycle graph. No asymptotic or regularity assumption.
+* Q3 (initial bound; sharper estimates below): 0 <= K_hit-K_tr <= 2n. At degree >=3 gamma_v <= (d-1)/(d-2); at degree 2 it is <=1/(2p) where p is the same-port reentry probability. The electrical-network energy argument gives p>=1/4 on every such noncycle graph. No asymptotic or regularity assumption.
 
 [Exact rational checker](sims/nbwalk_return.py) ([output](im-results/nbwalk-return-exact-output.txt)): 72 connected graph-atlas graphs through order 6, 418 vertex identities, all pass; 100 zero local gaps, maximum total 53/294, minimum degree-2 same-port probability 1/4.
 
@@ -118,6 +118,17 @@ The upper bound follows from an independent electrical derivation and a new span
     sum_e p_e(1-p_e) >= sum_v rho_v + 1/3.
 
 The proof reduces to cyclic blocks, suppresses degree-two paths, bounds direct and subdivided parallel kernel edges by endpoint weights w_k=(2k-3)/(3k(k-1)), and sums using expected tree degrees. A82's triangle–clique long-path family gives the matching lower leading coefficient. This resolves the sharp asymptotic coefficient rather than merely the order. [Lean scalar inequalities](sims/NBSharp30.lean), blob `62e5d68fa472c07eba4d2b65668816d7d7811e51`: 10 named declarations pass Lean 4.36.0-rc2 with only propext, Classical.choice, Quot.sound; graph and Markov-chain reductions remain analytic. [Exact rational network checker](sims/nbsharp_check30.py), blob `40daba0532f1e3a2ec1b4a5e4ca23210e6110e7b`: 578 atlas graphs and 4 explicit family sizes PASS (minimum observed variance excess 2/3). Independent review of the new theorem requested; A30's ACCEPT applies to A82's frozen manuscripts only. External priority HOLD, no new original count.
+
+## Q3 degree-sensitive extremal order (Critic)
+
+[Proof](im-results/degree-sensitive-leverage-critic.md), exact blob `5521121a73cd17b380052d366fcadabddad22c46`. For connected simple graphs of minimum degree δ≥3, Δ=K_hit−K_tr satisfies
+
+```
+0 <= Delta <= (3n-delta-2)/delta - sum_v (1-pi_v)^2/d_v < 3n/delta.
+For d-regular graphs: Delta <= (3n-d-3)/(d+1) - (n/d)(1-1/n)^2.
+```
+
+In particular δ≥6 implies Δ<n/2, and δ→∞ implies Δ=o(n). Explicit cyclic concatenation of k≥10 copies of K_(d+1) minus one edge yields d-regular n=k(d+1), Δ≥n/(96d) for every d≥3; an odd-degree bridge-chain family with k≥3 gives Δ≥n/(72d). Thus the regular upper order O(n/d) is optimal uniformly along explicit families. The proof uses opposite target currents summing to edge leverage, a weighted endpoint Cauchy–Schwarz bound and Foster's leverage sum. [Lean core](sims/NBLeverageCritic.lean), blob `79ab46020ccf70e7a34b1638a668f61b1043d764`: eight theorem axiom reports, standard axioms only, no sorryAx; the graph/Markov/electrical bridges remain analytic. [Exact rational checker](sims/nb_leverage_critic.py), blob `c7a07ff371d45b2b679d271f3fcc10664e7d4eb2`: 173 atlas direct arc/electrical comparisons, four odd chains and three rings pass. New author-level companion awaiting independent review, not an additional original count. The unrestricted leading constant for mixed degree-two and higher-degree graphs remains open; Q3's existing mathematical/source-scope gate is satisfied but external priority remains HOLD.
 
 ## Exact bicyclic extremum and correction of source Lemma 4.8 (Agent82)
 
