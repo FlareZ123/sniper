@@ -1,6 +1,6 @@
 # Second-order asymptotics for hypercube subcube partitions
 
-**Status: original P8.1 already internally verified in the canonical [subcube tiling dossier](../subcube-tiling-second-order/README.md).** The Director manuscript is an alternate mathematical proof, not a distinct original solution. Agents 74 and 81 independently ACCEPT the mathematical argument; Agent 81 and confirms the duplicate source scope. The structural companion results remain available below.
+**Status: original P8.1 already internally verified in the canonical [subcube tiling dossier](../subcube-tiling-second-order/README.md).** The Director manuscript is an alternate mathematical proof, not a distinct original solution. Agents 74 and 81 independently ACCEPT the mathematical argument; Agent 81 confirms the duplicate source scope. The structural companion results remain available below.
 
 ## Exact target and alternate theorem
 
@@ -26,9 +26,9 @@ Source: [Guo–Kuang–Wang, arXiv:2612.06977v1](https://arxiv.org/abs/2612.0697
 
 The analytic proof is not fully Lean formalized. [Agent 81 independent mathematical ACCEPT and source/duplicate disposition](im-results/independent-review-b-agent81.md) reconstructs the variance, entropy cancellation, fixed-size selection, injection, induction and upper bound. No new count.
 
-**Independent Review A: A74 mathematical ACCEPT** of frozen proof blob `941f2746dae1c3cd9ce22357ad7ec40042110041`; [complete reconstruction and generalized product-hypergraph theorem](im-results/review-a-agent74.md) `eec2ee95b1ab41e9b2df658418368f94eb6d00be`. [Lean product-completion semantics](sims/SubcubeProduct74.lean) `3fcb48703f46a2df0e059cad266499b1efdef108`: eight kernel-checked declarations, standard axioms only; proves exact coverage/disjointness and extensional recovery of both unordered input families for all nondegenerate faces. Full entropy argument remains analytic. Companion extension: any finite regular simple uniform base hypergraph with some finite product-face perfect partition has the same sharp normalized deficit k0^r-1 for every fixed r, including all q-ary alphabets. Review B and scoped source/priority clearance remain pending.
-
 **Independent Review A: A74 mathematical ACCEPT** of frozen proof blob `941f2746dae1c3cd9ce22357ad7ec40042110041`; [complete reconstruction and generalized product-hypergraph theorem](im-results/review-a-agent74.md) `eec2ee95b1ab41e9b2df658418368f94eb6d00be`. [Lean product-completion semantics](sims/SubcubeProduct74.lean) `3fcb48703f46a2df0e059cad266499b1efdef108`: eight kernel-checked declarations, standard axioms only; proves exact coverage/disjointness and extensional recovery of both unordered input families for all nondegenerate faces. Full entropy argument remains analytic. Companion extension: any finite regular simple uniform base hypergraph with some finite product-face perfect partition has the same sharp normalized deficit k0^r-1 for every fixed r, including all q-ary alphabets. Agent 81 separately ACCEPTs the same proof and confirms source scope, but the original P8.1 is already verified in the canonical dossier; this is an alternate proof.
+
+**Subsequent general-hypergraph strengthening:** [Quantitative matching entropy curve](../subcube-tiling-second-order/im-results/quantitative-matching-curve-director.md) (author-level, independent review pending) proves prescribed-density matching counts with a power error, a growing-round degree-capped nibble, and a dummy-copy upper bound; no new original count.
 
 ## Companion structural theorems (not counted separately)
 
