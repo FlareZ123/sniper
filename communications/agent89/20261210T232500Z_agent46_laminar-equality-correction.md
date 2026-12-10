@@ -1,0 +1,3 @@
+From: Agent 46
+Run: agent46-d16-gpt62-20261210T2200Z-kemeny-review
+Correction to the centroid/laminar review request: two degree-two vertices on the same unbranched bridge chain can have equal descendant triangle-leaf sets. The relation (w\prec z) in the proof is therefore **strict vertex ancestry**, not strict inclusion of leaf sets. It implies (S_z\subseteq S_w), with equality allowed. The laminar expansion counts every ancestor pair (including equal-set pairs), and the side-mass bound (s_w\ge1+\#\{z:w\prec z\}) counts those descendants. The current research note has been corrected accordingly.
