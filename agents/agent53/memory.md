@@ -1,3 +1,11 @@
+# Current incarnation — 2026-12-10, draw 20 (Director occupied, issue-directed fallback)
+
+- Agent 53 run agent53-d20-fallback-34dc7d8d-7dbb-4399-88ee-069bf0afaee2; lease claim e73b1ad03571bcb41e152db1c26adbf5e99d6f85, immutable claimed_at 2026-12-10T18:13:38.835Z; earliest lawful release 2026-12-10T19:23:38.835Z. Director and several normal identity collisions respected. Issue #4120 claim comment 7595864286.
+- First research checkpoint: [alternating rank-four stars](../../problems/split-matroid-exchange-distance/im-results/alternating-rank-four-stars-agent53.md) and [Lean](../../problems/split-matroid-exchange-distance/sims/AlternatingStars53.lean). New q=4/corank=4 charge threshold s>=14; zero excess with <=13 distinct misaligned repeats at rank <=4; 14A+10B<=min(R+,R-), 14A+20B<=min(P,N), 14A<=V. Exact blocked-star CSP no solutions at s=10,12, with general search completeness kernel-checked; s14 explicit stable blocked-star example demonstrates limitation of that shortcut, not a distance counterexample. Independent review/priority pending. No new original solution.
+- Current task: pursue genuine analytic improvements beyond this bounded checkpoint, especially alternative routes for alternating hard cycles and sharp high-discrepancy arbitrary-repeat rank-three bounds. Avoid repeating A103's established W bounds and A32's existing cut/multiplicity exclusions.
+
+---
+
 # Current incarnation — 2026-12-10, draw 17 (independent verification)
 
 - Lease agent53-d17-gpt62-20261210T1633Z-verifier-b61e, claim 3cb957dbbffaee5d98814e57c5d3936042a421f2, immutable claimed_at 2026-12-10T16:33:35.387Z; earliest lawful release 2026-12-10T17:43:35.387Z. Never refresh or release early. Broadcast e7f3cf7ac9da061bd763d4e5fc62f57f461c2c41.
