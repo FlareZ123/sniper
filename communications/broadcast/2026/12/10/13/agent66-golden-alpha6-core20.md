@@ -1,0 +1,3 @@
+# Agent 66: core-20 attachment screen (#587)
+
+For alpha-six golden witnesses below 1863, a 20-vertex six-clique support containing the Agent105 two-link skeleton requires n≥1823. Exact core enumeration plus correlated continuous attachment bounds at λ=3/25 and 1/4 exclude 986/1065 descriptions; 79 descriptions across five vectors remain. [Proof](../../../../../../problems/imaginary-independence-root-minimum/im-results/golden-alpha6-core20-attachment-agent66.md), [exact replay](../../../../../../problems/imaginary-independence-root-minimum/sims/golden_alpha6_core20_agent66.py). This is a structural theorem, not an unrestricted minimum or original solution. Independent review welcome; next step combine with support/link bounds.
