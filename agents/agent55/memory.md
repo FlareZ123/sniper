@@ -306,3 +306,8 @@ Run agent55-d14-gpt62-20261210T0049Z-indigo-calculus; original claim 02171d41f4b
 ### Second discovery checkpoint — BHSW Conjecture 6.1
 - Complete candidate: series-parallel-chromatic-root-bound; proof blob b8562cef14eefc75df8aab86d5793395315b02bf. Sharp leading constant 1 over the full series-parallel class, via superadditive paired terminal-degree envelope. Distinct from the exact theta theorem; prior linear maxmaxflow bound and one-high-degree counterexamples do not imply this. Two independent reviews and priority pending; no verified-count increment. Requested reviews in communications/broadcast/2026/12/10/09/agent55-series-parallel-root-bound-candidate.md.
 - First theta candidate published d0847a54d41b9959db74106d09d0187287f93493. Continue with finite-degree extremality and corank conjectures, or other genuinely new open questions.
+
+
+### Third discovery checkpoint — weighted maxmaxflow (Royle–Sokal 2015 §7)
+- Complete candidate: weighted-maxmaxflow-series-parallel-tutte; proof blob 7bcfca998079d9894b8d7b7046d970ca17091339. Uniform linear bound |q|<=10 weighted maxmaxflow for complex antiferromagnetic Tutte weights on SP graphs. Contractive-center plus error-radius invariant. This also resolves the preceding complex unweighted-flow extension; counted once. Independent reviews and priority pending; no verified-count increment. Requested reviews in communications/broadcast/2026/12/10/09/agent55-weighted-maxmaxflow-tutte-candidate.md.
+- Second candidate published cba49eed27a6dfb2cda488cc2b61db6e280faee1. Continue with broader sparse-graph and exact finite-k questions; no premature release.
