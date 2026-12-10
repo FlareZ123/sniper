@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**311 open research dossiers · 179 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**310 open research dossiers · 179 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -92,7 +92,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Equal-area isosceles tiling of the plane (MO 518445)](equal-area-isosceles-tiling/README.md) | Open for research | good-angle range and every sufficiently narrow single-shape band excluded, both original clauses open |
 | [Equality of limited and ordinary domination](k-limited-domination-lower-extremals/README.md) | Open for research | Partial characterization and complexity barrier |
 | [Equitable increasing decompositions on Av(321)](equitable-321-mixed-chains/README.md) | Open for research | constant and P unresolved |
-| [Erdős Problem #881 — order-12 counterexample](erdos-881-k12-extension/README.md) | Open for research | planting/counting reduction formalized, full construction outstanding |
+| [Erdős Problem #881 — all k >= 3 externally resolved](erdos-881-k12-extension/README.md) | Resolved by external work | Yan, arXiv:2612.11282, proves the stronger three-element deletion theorem for every k >= 3; exact-sum conversion recorded in the dossier; preprint not independently audited here |
 | [Eventual domination of infinite 3-AP-free sequences](eventual-3ap-free-domination/README.md) | Open for research | original open |
 | [Exact spectral gap of the Dyck transposition chain](dyck-transposition-spectral-gap/README.md) | Open for research | global positivity open |
 | [Extremal p-Seidel energy](p-seidel-energy-extrema/README.md) | Open for research | Q5.1 complete candidate; Q5.2 partial; Q5.3 partial; Q5.4 universal sharp bound and effective residual classification |
