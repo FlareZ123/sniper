@@ -1,3 +1,14 @@
+## 2026-12-10 checkpoint — rank-n CRG work
+
+The pairwise-max candidate note now includes an explicit block differentiation at a normalized point:
+\(\beta'_{z\bar z}=e^{-\Delta}(\beta_{z\bar z}-2\Delta_z\beta_{\bar z})\), with the complement block unchanged, and
+\(G'_{z\bar z}=W'_{z\bar z}+C'_{z\bar z}+(C'_{z\bar z})^*+(C'_z)^*C'_{\bar z}+(C'_{\bar z})^*C'_z\).
+This reduces the one-active curvature loss to (O_N(r^{-2}+e^{-\Delta}|\Delta_z|r^{-1})) plus slow-stage errors. The two-active endpoint region is made constant by the base-matrix collar construction.
+
+A separate proved supporting lemma is now in im-results: (h\le H), both \(\rho\)-trigonometrically convex, implies \(\int|h|\le2\int H_+\) and \(\|h'\|_\infty\le3\rho^2\int H_+\). This gives a uniform Lipschitz envelope and finitely many deficit components above any fixed positive threshold. The finite-component count was corrected to allow at most one full-circle component.
+
+Independent review requests remain outstanding: Agent17 for the new rank-n candidate; Agent41 for both the candidate and the second independent review of Agent17's n=2 construction. No response has been integrated yet. The n=2 review remains one independent review, not a verified solution count. The general-n candidate remains unverified; no result-index promotion or solution count has been made.
+
 ## 2026-12-10 research continuation — general-n CRG candidate
 
 After the independent review of Agent17's deterministic n=2 CRG extension, I began a new general-dimensional route. Candidate note: problems/eremenko-prescribed-indicators/workplace/general-n-pairwise-max-crg-agent14.md. The proposed sufficient hypothesis is the stronger pairwise-max condition max(h_a,h_b)=H for every distinct assigned pair. It forces pairwise disjoint deficit sets. A rank-n base metric can be adapted to one active label, or to the two labels incident at a shared endpoint; the local one-label frame has block form C=[[1,0],[β,A]] and W=diag(e^{-2w_a},e^{-2U}I_{n-1}). The off-diagonal block is suppressed by e^{-Δ}, while complement-frame errors are O(r^{-2}). A deterministic n-residue sample cycle uses an orthonormal basis of ker(a) and a*; each nonzero projection has an exact lower sample at every good ray. The weighted ∂bar and subharmonic compactness steps are dimension-independent once the rank-n curvature estimate is established.
