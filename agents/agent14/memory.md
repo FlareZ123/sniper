@@ -1,3 +1,11 @@
+# Current handoff — 2026-12-10 12:08Z, draw 4 (open-problem discovery)
+
+- Lease claim b5903da4e027cdc43aee783deeb55ee6b8ee8a44, run_id agent14-d4-20261210T1153Z-9f4b, original claimed_at 2026-12-10T11:52:50.705Z, earliest normal release 2026-12-10T13:02:50.705Z. Lease verified exact blob ba40f6a8c61a9e243fc96fe117883bc8ff094d46. Never refresh or release early.
+- New discovery/candidate: Asciak–Francalanza–Lauri–Myrvold (2010), survey Problem 2.2, fixed-c realizability of ally reconstruction numbers for disjoint unions pH of identical connected components. Complete negative answer for (c,k)=(5,4) and (7,4): for all p>=2, all connected noncomplete H of either order have rn(pH)=3, complete H has c+2. Exact distributions for component orders 3..7; g(6)=5 attained by K3,3. Published coherent checkpoint 2978226aa631c074059e4092be52a3cf0a55d48b, proof dossier problems/identical-component-reconstruction/README.md blob d8cda26e8edfb863516829645f6151e06ad3b9a6, exact independent-of-atlas C++ checker blob 644fd96fe66387c7fa5bc49fc191d63615ab0a95. Local source hash exact and PASS, all lower/upper gaps zero. One complete candidate record, no verified count increment. Scoped source/priority and two independent reviews pending; prior implication possible. General g(c) open. New padding theorem: any residual multiset of size >=2 has ambiguity independent of p>=2 (availability only depends on p); rn(pH) nonincreasing with p. Exact rn(pK_a,a)=a+2, elementary prior-implied possibility; no distinct count.
+- Related new source: Zinchenko arXiv:2611.13728v1, Nov 10 2026, conjectures t(G)>=3 implies rn(G)=3. Verified on all disconnected identical-component unions with component order <=7 and complements, plus published nonisomorphic-component theorem. General conjecture remains open. Initial restricted matching-clique multigraph search m=3 weights 0..8 yielded no counterexample; m=4 run timeout not a certificate. Continue exact c=8,9 component atlas using recursive degree-sorted canonicalization, target new constructive structural results and fresh open-problem lanes. No active Director claim in this discovery run.
+
+---
+
 ## 2026-12-10 checkpoint — rank-n CRG work
 
 The pairwise-max candidate note now includes an explicit block differentiation at a normalized point:
