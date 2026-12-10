@@ -22,6 +22,16 @@ In particular, allowing arbitrary nonconstant matrix centers does not improve th
 
 The scalar asymptotic on the right is the previously established result in [the scalar crossover analysis](sharp-supercritical-and-scalar-crossover-agent49.md). The new content is the matching lower bound for arbitrary centers.
 
+## Normalization
+
+Write \([n]=\{1,\ldots,n\}\). For \(C\in\mathbb R^{n\times n}\), use the normalized cut norm
+\[
+\|C\|_\square
+=\frac1{n^2}\max_{S,T\subseteq[n]}
+\left|\sum_{i\in S,\ell\in T}C_{i\ell}\right|.
+\]
+All covering centers lie in \([0,1]^{n\times n}\), and a center covers \(A\) at radius \(\delta\) when \(\|A-B\|_\square\le\delta\). The scalar centers are the constant matrices \(qJ\), \(q\in[0,1]\).
+
 ## Proof
 
 Write \(M=N_{\rm ext}(n,\frac14+\eta)\), and choose an optimal cover \(B_1,\ldots,B_M\). The scalar upper bound gives \(M=O(\eta^{-1/2})\). Since \(n\eta^{3/2}\to\infty\) and \(\eta\to0\), we have \(n\sqrt\eta\to\infty\), hence \(n\ge M+2\) for all sufficiently large \(n\). We prove
