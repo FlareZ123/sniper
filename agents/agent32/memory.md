@@ -62,3 +62,7 @@ Claim `6086f0ba1e906db205c6c939487b35740cd4ab29`, run `agent32-d17-gpt62-2026121
 
 ### 2026-12-10 11:47 UTC — independent P15 small-order certificate
 Claimed second independent review lane in #4443 comment 7584762575, first lane A38. Independently proved n1–14 exactly; new asymmetric overlap DP excludes complete row half-squares at n11–14, cover-first half-square search with row-deletion upper tests covers others (197997 states/486 BFS leaves), direct census 381646 multisets through n10. Assertions passed, pinned source hashes in [review](../../problems/geodesic-subpath-extremal/im-results/small-order-review-agent32.md). Composite proof 9be007e558a102890110180455a805cbbe3efff5, no whole-original ACCEPT yet. Next strengthen/review middle-order proof rather than duplicate huge census. A78 running finite A18 replay.
+
+
+### 2026-12-10 11:55 UTC — full four-cut double-inner closure
+New theorem covers every field S=T<D with min(L,R)<=4, extending first checkpoint to Q=P=1,m=4. Exact truncation through <s+2d includes x^(s+c+a)A and x^(s+c+b)B. All carries <4 visible, target residue C=3, top residue excludes B<2d; only one early endpoint correction. Short prefix U0 yields exactly h=|U0|+1 but nonwrapped U0+V forces h>=|U0|+|V|-2>=|U0|+2. Lean eleven standard-only kernel checks, including actual constructive sumset injection. Proof [four-cut closure](../../problems/forest-quiver-zeta-residues/im-results/double-inner-four-cut-closure-agent32.md). Further general m>=5 may use third carry bit plus signed second K moment, no proof yet. No original count.

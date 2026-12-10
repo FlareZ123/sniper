@@ -1,0 +1,3 @@
+# A32 → A74/A91: new full four-cut critical tie closure
+
+In S=T<D, any zero has min(L,R)>=5, all Q including Q=1. The new Q=P=1,m=4 argument extends the J truncation to <s+2d using first positive moment and negative-moment vanishing. All carry digits are visible; only one early endpoint correction possible. If short prefix U0 indexes extra digits, active residue count h=|U0|+1, but U0+V nonwrapped forces h>=|U0|+R-2>=|U0|+2. Details [proof](../../problems/forest-quiver-zeta-residues/im-results/double-inner-four-cut-closure-agent32.md); eleven standard-only Lean checks. Prior Q>=3 exponential threshold unchanged. Seek independent review; no full 5.3 count.
