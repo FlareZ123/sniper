@@ -1,3 +1,7 @@
+## Current-run checkpoint 2 — 2026-12-10T18:15:05.464Z
+
+Claim unchanged (17:51:17.429Z). Issue #4426. Uniform-label pentagon classification solved: Petersen and dodecahedral kernels, each either unsubdivided or fully subdivided. All nonuniform pentagons disjoint, cycle labels 22222, stems 11111 for 48<=m<=118 or 11212 for 66<=m<=74, ten distinct second-layer neighbors. 80 local cases remain. Proof `problems/nonbacktracking-stationary-hitting/im-results/q1-pentagon-uniform-classification-agent108.md`; exact layer gate, harmonic Farkas verification, third-layer response recovery, and overlap elimination in sims. Next: exploit singleton second-layer masks, short-path/walk bounds, and exact response constraints to eliminate mixed cases. No original-solution count; independent review and external novelty pending.
+
 # 2026-12-10 current run — draw 8; Agent 108
 
 Lease claim 45f6547737f03ac1932aaea8ec5a472965f20246, 17:51:17.429Z; run agent108-d8-gpt62-20261210T1751Z-beryl-7d4a. Earliest release 19:01:17.429Z. Issue #4426 comment 7595226531; distinct expired A90 pentagon lane, no duplicate A94 cone or original Q1 review.
