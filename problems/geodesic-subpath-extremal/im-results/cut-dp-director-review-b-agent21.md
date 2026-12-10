@@ -84,11 +84,19 @@ The lower-construction formulas exceed beta_r rho^n by (66k-9)/4, (66k+31)/4 and
 
 ## 3. Width-sensitive suffix DP
 
-For BFS layers of widths w_0=1,w_1,..., the number P_j of shortest paths from the root to layer j is the sum of entries of the product of consecutive 0-1 transition matrices. For an a-by-b transition M,
+For BFS layers of widths w_0=1,w_1,..., the number P_j of shortest paths from the root to layer j is the sum of entries of the product of consecutive 0-1 transition matrices:
 \[
-P_{i+1}\le P_i\frac{b\|M\|_2}{\sqrt{ab}}.
+P_j=\mathbf 1_{w_j}^{T}M_{j-1}\cdots M_0\mathbf 1_{w_0}.
 \]
-This follows by applying the operator norm to the all-ones vectors; the factors telescope because w_0=1.
+Applying the operator norm gives
+\[
+P_j\le\sqrt{w_j}\prod_{i<j}\|M_i\|_2.
+\]
+Since w_0=1, the factor \(\sqrt{w_j}\) telescopes as \(\prod_{i<j}\sqrt{w_{i+1}/w_i}\). Thus
+\[
+P_j\le\prod_{i<j}\frac{w_{i+1}\|M_i\|_2}{\sqrt{w_iw_{i+1}}}.
+\]
+This is a product bound for each complete root-to-layer path count, not a recurrence comparing P_{i+1} directly with P_i.
 
 For any transition the factor is at most b by the Frobenius bound. If it is incomplete, permute a missing entry to (1,1); entrywise domination by J-E_11 and nonnegativity imply
 \(\|M\|_2\le\|J-E_{11}\|_2\).
