@@ -1,6 +1,6 @@
-# Binary AU(3,7), width eight: quadratic-Frobenius scalar-top axis excluded
+# Binary AU(3,7), width eight: complete one-sided quadratic-Frobenius axis exclusion
 
-**Status (10 December 2026): author-level computer-assisted companion theorem.** Independent mathematical review and scoped priority pending. No new original-problem count. This closes the scalar-top part of the one-sided scalar-bottom j=4 lane of #4353, without any restriction on the other free axis. The nonscalar-top run is separate; its unfinished prefix counts are not used in this theorem.
+**Status (10 December 2026): author-level computer-assisted companion theorem.** Independent mathematical review and scoped priority pending. No new original-problem count. This completes the one-sided scalar-bottom j=4 lane of #4353, including arbitrary GF(16)-linear top operators and without any restriction on the other free axis.
 
 ## Model and statement
 
@@ -14,7 +14,7 @@ and bottom evaluations at p in P
 
 where F and G depend binary-linearly on p, and all operators are binary-linear. This is the normal form of [the sparse axis paper](rank-seven-sparse-frobenius-agent87.md). A and A+I must be invertible. Every word with (u,v) nonzero must have binary row rank at least five: otherwise its kernel contains a 3-space other than X. Conversely, an exceptional shortening word with (u,v)=0 and z nonzero has rank four and kernel exactly X.
 
-**Theorem.** No such representation has a normalized axis with A=aI and F_p=f_p I+g_p bar for all p, where bar is the quadratic Frobenius of K/L. The other axis B,G is arbitrary binary-linear. The assertion includes g=0, using the previously established width-eight field obstruction and core-extension lemma (see dependencies below).
+**Theorem.** No such representation has a normalized axis with A=aI+c bar and F_p=f_p I+g_p bar for all p, where bar is the quadratic Frobenius of K/L. The other axis B,G is arbitrary binary-linear. The assertion includes the fully scalar axis case c=g=0, using the previously established width-eight field obstruction and core-extension lemma (see dependencies below).
 
 ## 1. Exact single-axis criterion
 
@@ -26,7 +26,7 @@ Indeed a collision of the two E_u cosets occurs exactly when one of these operat
 
 ### Normalization, exhaustive coverage
 
-* Scalar-conjugation of all output and free input parameters changes c by a norm-one multiplier without changing a. The top-basis changes A -> A+I and A -> A^{-1}, and simultaneous field Frobenius, preserve the class. Inversion is valid since the new free coordinate on v=0 is A(u), with first-axis maps composed with A^{-1}; the second axis remains arbitrary. Explicitly (a,c)^{-1}=(bar(a),c)/(N(a)+N(c)). The resulting normalized top orbit representatives consist of 8 scalar values (2,6,8,12,24,32,46,188), followed by 91 nonscalar values. This theorem uses only the first eight.
+* Scalar-conjugation of all output and free input parameters changes c by a norm-one multiplier without changing a. The top-basis changes A -> A+I and A -> A^{-1}, and simultaneous field Frobenius, preserve the class. Inversion is valid since the new free coordinate on v=0 is A(u), with first-axis maps composed with A^{-1}; the second axis remains arbitrary. Explicitly (a,c)^{-1}=(bar(a),c)/(N(a)+N(c)). The resulting normalized top orbit representatives consist of 8 scalar values (2,6,8,12,24,32,46,188), followed by 91 nonscalar values.
 * Replacing P by p_0^{-1}P and resetting the first bottom row by a shear preserves the form (new F_p=F_{p_0 p}+pF_{p_0}, with z adjusted and rescaled). The quotient K/<1>_2 gives all four-spaces containing 1 by enumerating every three-space in F_2^7. Multiplication by the inverse of each nonzero member then marks every normalized scalar-equivalent space. Exactly 791 representatives remain.
 * Set W=<I,A>_2, dimension two. Adding W-valued binary-linear maps vanishing at p=1 to F is a ground-basis shift; adding pD for D in W and compensating at p=1 is a shear of z. All constraints are invariant under these transformations. Therefore each free lift is in the 14-bit quotient of coefficient pairs by W; the first lift is further reduced modulo W+p_1 W. For scalar A, the first nonzero nonlinear coefficient is normalized by scalar conjugation to the smallest element of its norm class. This preserves all previous scalar coefficients and the quotient gauges. There is no restriction on the remaining coefficients.
 * Fix any selected ordered basis (1,p_1,p_2,p_3) of a representative P. On extending a dimension-d prefix Q by the next basis vector p_d, every new binary 2-space has a unique basis of the form (s,p_d+t), where s is its unique nonzero intersection point with Q and t runs through representatives of Q/<s>. Their numbers at d=1,2,3 are 1,6,28. For each new pair, the allowed value of F_{p_d} is a translate of the precomputed exact quotient mask for r=(p_d+t)/s. Intersect every mask and recurse on every remaining quotient value. The choice of basis/order is a heuristic only, not a pruning step. The masks use bit permutations for XOR translations; no numerical approximation enters acceptance.
@@ -78,20 +78,42 @@ All 791 P orbits were processed for each A. Of 67009 nonlinear leaves, 66780 hav
 | 188 | 1,8,34,150 | 57 |
 | 188 | 1,10,66,182 | 57 |
 
-In particular the prior conjectural restriction to only F4-scalar top exceptions is not true for the local tests. The non-F4 example has no pointwise extension, nor does any of the other 228. The exact extension run records 229 axes, 14427 b cases, 619723 first-prefix and 6701461 second-prefix choices, 2843 special-u-compatible leaves, 22339 ordinary-u word tests, **zero extensions**. Scalar leaves give a two-dimensional K-linear subcode (v=0, arbitrary u,z), which extends to a K-linear AU field representation of the same width by the pinned core theorem, contradicting the exact field obstruction. These three cases exhaust the scalar-top assertion.
+In particular the prior conjectural restriction to only F4-scalar top exceptions is not true for the local tests. The non-F4 example has no pointwise extension, nor does any of the other 228. The exact extension run records 229 axes, 14427 b cases, 619723 first-prefix and 6701461 second-prefix choices, 2843 special-u-compatible leaves, 22339 ordinary-u word tests, **zero extensions**. Scalar leaves give a two-dimensional K-linear subcode (v=0, arbitrary u,z), which extends to a K-linear AU field representation of the same width by the pinned core theorem, contradicting the exact field obstruction. These three cases exhaust the scalar-top branch.
+
+### Nonscalar top: complete census
+
+All 91 nonscalar top representatives have been processed for all 791 bottom orbits, with no early stopping.
+
+| Quantity | Count |
+|---|---:|
+| Top/bottom orbit pairs | 71981 |
+| First prefixes | 95971551 |
+| Second prefixes | 1463561143 |
+| Local leaves | 226802 |
+| Leaves with P=GF(16) | 226800 |
+| Leaves outside the subfield orbit | 2 |
+
+The two remaining exact normalized axes are:
+
+    WIT 1548 P 1 8 98 2 F 49590 35772 14448
+    WIT 1548 P 1 116 190 2 F 51842 14940 51958
+
+Here A=1548 encodes (a,c)=(12,6). Both pass the direct local witness recheck and both fail Section 2's arbitrary-second-axis extension: 2 axes, 126 b cases, 5418 first-prefix and 57114 second-prefix choices, 20 special-u-compatible leaves, 193 ordinary-u word tests, zero extensions.
+
+Combining branches, all 293811 nonlinear local leaves are accounted for: 293580 have the excluded subfield bottom and all 231 others fail the same extension test. The complete extension census has 14553 b cases, 625141 first-prefix and 6758575 second-prefix choices, 2863 special-u-compatible leaves and 22532 ordinary-u tests, zero extensions. Fully scalar leaves are excluded by the scalar-core lemma and exact field spectrum. This establishes the theorem for every GF(16)-linear first axis, including nonscalar A. In particular every exponent j in 1,...,7 of the one-sided binomial Frobenius class is now excluded, using the earlier sparse-axis results for j other than 4.
 
 ### Reproduce
 
-From the dossier root:
+From the dossier root (complete run; the scalar-only command may be used separately for comparison):
 
 ```sh
 c++ -O3 -std=c++17 sims/quad_axis87.cpp -o /tmp/quad_axis87
 c++ -O3 -std=c++17 sims/quad_extend87.cpp -o /tmp/quad_extend87
-/tmp/quad_axis87 0 8 0 791 /tmp/quad_scalar.wit > /tmp/quad_scalar.log
-python3 sims/quad_filter87.py /tmp/quad_scalar.wit > /tmp/quad_scalar_non16.wit
-/tmp/quad_extend87 /tmp/quad_scalar_non16.wit > /tmp/quad_scalar_ext.wit 2> /tmp/quad_scalar_ext.log
+/tmp/quad_axis87 0 99 0 791 /tmp/quad_all.wit > /tmp/quad_all.log
+python3 sims/quad_filter87.py /tmp/quad_all.wit > /tmp/quad_non16.wit
+/tmp/quad_extend87 /tmp/quad_non16.wit > /tmp/quad_ext.wit 2> /tmp/quad_ext.log
 ```
 
 Do not pass the early-stop option; check every DONE line, the expected leaf counts, and that the extension output is empty. Source blobs: `b7cdcba2fa9e174017afe6d8012fcb266b7bfafb` (axis), `283e1d4b7148b5c1e431c54fc60e5a441542980d` (extension). The C++ searches ran locally with assertions enabled; the entire census is not kernel-formalized.
 
-Dependencies (author-level scope as in dossier): field width-eight exclusion `39e96a8ab869ab5d9dbeff99cadddc60f55e1d4e`; A42 core-extension and invariant transport `aa60f2c0f72ffa4a435e33934d06e0d0281f7175`; common-GF16 arbitrary lifts `5f8b8a26ff09463f2e1414e3641ff25f51aee0a0`. The 229 non-field nonlinear extension obstructions are independent of these three dependencies. The theorem excludes only the specified scalar-bottom scalar-top axis class. The broader width-eight and AU purity questions remain open.
+Dependencies (author-level scope as in dossier): field width-eight exclusion `39e96a8ab869ab5d9dbeff99cadddc60f55e1d4e`; A42 core-extension and invariant transport `aa60f2c0f72ffa4a435e33934d06e0d0281f7175`; common-GF16 arbitrary lifts `5f8b8a26ff09463f2e1414e3641ff25f51aee0a0`. The 231 non-field nonlinear extension obstructions are independent of these three dependencies. The theorem excludes only the specified scalar-bottom, one-sided GF(16)-linear axis class, with completely arbitrary second axis. The broader width-eight and AU purity questions remain open.
