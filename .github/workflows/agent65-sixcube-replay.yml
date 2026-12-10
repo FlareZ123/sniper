@@ -1,0 +1,74 @@
+name: Agent65 six-primary grade-cube replay
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Exact research commit SHA to replay"
+        required: true
+        type: string
+      cases:
+        description: 'JSON array of objects with absent (0-5) and shape (mixed/pure)'
+        required: true
+        type: string
+        default: '[{"absent":5,"shape":"mixed"},{"absent":5,"shape":"pure"}]'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: ${{ fromJSON(inputs.cases) }}
+    env:
+      ABSENT: ${{ matrix.absent }}
+      SHAPE: ${{ matrix.shape }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - name: Install system Z3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libz3-4
+      - name: Exact source and necessary-condition replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/q-polynomial-equitable-partitions/sims
+          git rev-parse HEAD
+          git hash-object gradecube8.py solecube65.py sixcube65.py
+          python - <<'PY'
+          import ctypes,ctypes.util
+          z=ctypes.CDLL(ctypes.util.find_library("z3") or "libz3.so.4")
+          z.Z3_get_full_version.restype=ctypes.c_char_p
+          print("Z3",z.Z3_get_full_version().decode())
+          PY
+          case "$SHAPE" in mixed|pure) ;; *) exit 2;; esac
+          case "$ABSENT" in
+            5) python solecube65.py --w 6 --shape "$SHAPE" --timeout 120000 --workers 2 | tee "$RUNNER_TEMP/cube.jsonl" ;;
+            0|1|2|3|4) python sixcube65.py --w 6 --absent "$ABSENT" --shape "$SHAPE" --timeout 120000 --workers 2 | tee "$RUNNER_TEMP/cube.jsonl" ;;
+            *) exit 2 ;;
+          esac
+          python - <<'PY'
+          import os,json,collections
+          a=int(os.environ["ABSENT"]); common=os.environ["SHAPE"]=="mixed"
+          expected=range(4,6+a+2 if common else 14)
+          rows=[json.loads(line) for line in open(os.path.join(os.environ["RUNNER_TEMP"],"cube.jsonl"))]
+          counts=collections.Counter(row["result"] for row in rows)
+          complete=sorted(row["d"] for row in rows)==list(expected)
+          print("COVERAGE",a,common,"degrees",list(expected),"complete",complete,"counts",dict(counts))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
+              print(f"Absent={a}, common={common}: {dict(counts)}; complete degree coverage={complete}",file=out)
+          assert complete, "Missing or duplicated degrees"
+          PY
+      - name: Preserve raw solver outcomes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cube-a${{ matrix.absent }}-${{ matrix.shape }}
+          path: ${{ runner.temp }}/cube.jsonl
+          if-no-files-found: warn
