@@ -120,3 +120,8 @@ An auxiliary span-count claim (e\ge m-1) from Agent59's working notes would forc
 `sims/Agent13ShiftedKernel.lean` checks the cross-multiplied base numerator identity, the resolvent denominator factorization, and the elementary degree implications using Lean 4.36.0-rc2. The interval arguments for (K_1) and (K_j^{[0]}=0) are written out above but are not yet formalized in Lean.
 
 Next: use the differential equation and cubic truncation to compute the requested leading numerator, then obtain an independent review of the interval arguments. The original 1221 leading-numerator recurrence remains open.
+
+
+## Finite reproducibility check
+
+`sims/verify_zero_constraint_core.py` exhaustively enumerates restricted-growth words through length 10 (one representative per order-isomorphism class), filters the 1212/1221-avoiding connected cores, and checks that every internal gap is active and that (c=0) implies no crossing spans and no feasible pair of active gaps. This is finite supporting evidence only; the interval arguments above are the proof.
