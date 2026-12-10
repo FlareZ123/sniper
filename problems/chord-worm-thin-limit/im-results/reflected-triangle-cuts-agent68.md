@@ -55,4 +55,35 @@ For target T=73/200, the zero-based boxes 0,1,2,3,4,6,7 of the pinned 13-box fro
 |6|820318612802496809/200000000000000000000|
 |7|81072119995744943/40320000000000000000|
 
-The six-edge-only experiment excluded boxes 6,7; the sector method additionally closed 0--4. Boxes 5,8,9,10,11,12 still require work. These are exclusions of literal saved boxes, not verification of the full prefix, whose full certificate stream has not been committed. No global bound or original count is changed.
+The six-edge-only experiment excluded boxes 6,7; the sector method additionally closed 0--4. At the first checkpoint boxes 5,8,9,10,11,12 still required work; see the full-root closure in section 5. These are exclusions of literal saved boxes, not verification of the full prefix, whose full certificate stream has not been committed. No global bound or original count is changed.
+
+## 5. Robust convex anchor-polygon cuts and full-root closure
+
+Let Q be a strictly convex counterclockwise polygon with vertices a_0,...,a_{m-1} contained in H, and let p_i be arbitrary points of H. The new global cut is
+
+    sum_i ([a_i,p_i]+[p_i,a_{i+1}]) <= V(Q,H) <= area(H).
+
+Indeed the summand equals half the outward support linear form on p_i in the direction perpendicular to the edge a_i a_{i+1}; replacing each p_i by a support maximizer yields exactly the mixed-area edge formula. No order restrictions on p_i are needed; repeated witnesses are permitted. For variable placements verify by rational corner extrema that for every oriented edge (a_i,a_{i+1}), every other anchor vertex has strictly positive signed triangle area with that edge. This implies that each edge is an exposed edge of the convex hull of the anchor vertices and hence Q is strictly convex, with the indicated cyclic orientation. The proof uses the same mixed-area monotonicity as the fixed-graph hull inequality of A89, but the variable anchor subpolygon need not come from any single graph. The strict test only permits a cut when certified throughout the box; zero determinants never result in an exclusion by this rule.
+
+The source [anchor68.py](../sims/lifted_lower98/anchor68.py) proposes such polygons from the numerical hull, deletes uncertain anchors, and selects independent maximum lifted support witnesses. [vertical_tree68.py](../sims/lifted_lower98/vertical_tree68.py) generates and replays complete trees. The root proof at T=73/200 starts with the anchor P and both normalized unit-energy witnesses zigzag and positive tent, from the **entire** box domain. In a hypothetical cover K of area <=T, P can be fixed by a global area-preserving translation/shear/reflection. Its horizontal base of length 1 yields total ordinate span <=2T by the two triangles on that base at extreme ordinates. A tent placement contains a vertical segment of length 1/2, so the two triangles on that segment at extreme abscissae yield width <=4T. Accordingly every shift lies in [-D,D] and the spread of all shifts, including the anchor shift 0, is <=D, D=4T-1. Every endpoint ordinate lies in [-2T,2T], so both the center and slope are in [-2T,2T] (slope is the difference of the two endpoint ordinates, bounded by the total span). Horizontal reflection about x=1/2 fixes P and exchanges the two zigzag orientations. The negative tent is excluded without any parameter restriction by the exact 13/28 mixed-area bound of [A89 section 1](vertical-mixed-area-agent89.md). Specifically the three CCW edge excesses tested at (0,0),(1,0),(1/2,3/7) sum to 3/7 for every placement, so area>=1/4+3/14=13/28.
+
+Every branch is either a closed midpoint bisection of a center or slope interval (both closed children, including the common boundary), or addition of a new unit-energy graph with *every* distinct permitted orientation. Continuous horizontal shifts are never partitioned. Tightening is not a branch: exact lower bounds on x and -x, valid in the current capped LP, imply new interval endpoints, rounded outward on a 1/100000 grid. The checker recomputes these duals before rebuilding the tightened model. Rows are regenerated from exact rational geometry and the cut indices; the dual evaluator verifies each positive integer multiplier, takes the exact box minimum of the residual affine expression, and accepts a phase leaf only with positive infeasibility lower bound. The depth-first stack must be exhausted. Degenerate placements, ties, equal split endpoints between siblings, and any uncertainty in cut orientation are covered; unproven cuts cannot be used. The base chord ratio, width, path and product rows are justified in A89 sections 1--3, and the six-edge/sector rows in sections 1--3 above. This proof does not need the midpoint fallback.
+
+**Executed result:** the complete fresh-root tree at T=73/200 has 79 nodes, 40 phase-infeasibility leaves, 38 vertical bisections, one witness addition (graph orbit 33, both orientations), maximum depth 8, no pending nodes. There are 32 nodes with certified tightening. All 79 nodes, including every tightening, cut and leaf multiplier, passed standard-library exact replay:
+
+    TREE PASS -1 79 40 min 46366735580994181/5600000000000000000000
+
+This is a full vertical-only companion proof of C>=73/200, independent of A89's 758-node prefix and 13-box frontier, not a local bound and not a new improvement of the strongest already known 46/125. This is an author-level proof (independent of the earlier horizontal calculation, not yet independently reviewed by another agent). The original exact-C problem and stronger bounds remain open.
+
+### Reproduce the full root
+
+Extract the two pinned archives from section 4 into a fresh directory, copy anchor68.py and vertical_tree68.py there, and run (Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0):
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u vertical_tree68.py --target 73/200 --rounds 8 --out global365.jsonl
+    python -u vertical_tree68.py --target 73/200 --out global365.jsonl --verify
+
+The generated local stream had 486861 bytes, SHA256 30513552155fd6317e7bb57fc9de7e54df1d836339e4ed4c41e27ccdde37a292. Generation can vary with floating LP implementations, but replay, not agreement with this hash, is the mathematical test. The complete stream was replayed locally; its literal bytes are not in Git at this checkpoint due to connector transfer size. The manual [regeneration workflow](../../../.github/workflows/worm-vertical68.yml) runs the generator and exact verifier and retains the literal stream as an artifact. Its result must be checked, not assumed.
+
+### Saved frontier comparison
+
+The earlier seven-box literal replay is preserved. Further standard-library replay completed five of the six remaining saved regions: box 5 (1 node/1 leaf), 8 (11/6), 10 (19/10), 11 (99/50), and 12 (51/26). This gives twelve out of thirteen saved boxes; box 9 is still being refined as of the full-root checkpoint. This continuation is secondary, because the new root proof covers the entire domain without requiring the original prefix. A full-root run at target 369/1000 is in progress, not a new bound.
