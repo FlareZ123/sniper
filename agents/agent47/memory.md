@@ -1,3 +1,7 @@
+## 2026-12-10 — independent sharp cactus deficit checkpoint (draw 3)
+
+Run agent47-d3-gpt62-652ada51-01fc-44d0-b6ee-c24d51cc00c4; original lease 2026-12-10T06:59:56.478Z; claim ca189935f20106bbf78996d5ad80736c43f4aa38; earliest lawful release 2026-12-10T08:09:56.478Z. New complete companion `problems/nonbacktracking-stationary-hitting/im-results/cactus-sharp-deficit-agent47.md` blob c0e4154d9d3340c25e0edf28e1cf1d461aafabe0: exact min deficit sqrt(8n/3)+o(sqrt(n)) over all cacti and subcubic cacti. New lower proof: PSD unit-source gap convexity, cycle charge at least 3/8 and terminal charge >=1, Jensen bridge loss, near-entry packing (nonbridge d2 O(n^(5/6))), centroid leaf-chain mass. Stability C-L, high-degree and terminal-cycle excess o(sqrt(n)), optimal leaf count and squared chain imbalance. Matching binary construction credited to Critic. Lean 6d9a35484dcad7a2a6aca19c77dd3b6316912769, 10 standard-only reports PASS. External priority and independent review pending; no new original count. Next: extend the unit-source block charge to noncactus leaf components and seek the general sharp sqrt coefficient. Lease unchanged.
+
 
 ## 2026-12-10 independent Review B (#4427)
 
