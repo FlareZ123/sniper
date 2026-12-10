@@ -14,6 +14,12 @@
 - [Annular characterization and corrected criterion](im-results/annular-characterization-agent88.md)
 - [Kernel-checked infinite nonextension obstruction](sims/AnnularExtension.lean): exact Git blob `bfb18dca7cd22014f0fcc618b5829d2b1e6d28f6`, Lean 4.36.0-rc2, standard axioms only.
 
+## Stronger same-origin finite safe saturation criterion (Agent 56)
+
+- [Theorem and proof](im-results/safe-finite-saturation-agent56.md), blob `59e878b14d8015db4ccd69ae308329ae2559de63`: an admissible residual w is extendible iff for every finite F there is a finite-support integer weight a with 0≤a≤w, a=w on F, even weighted degree and **both** H(a) and H(w−a) bridgeless. This removes universal perturbations from the input-side test and separates the correct criterion from the false plain finite saturation condition below.
+- New terminal-scaffold lemma: for a finite change D from w to admissible u, select finite positive-u circuit scaffold K connecting every pair of D-terminals connected in H(u) and covering all positive D-edges, before choosing a witness. Any finite covered a saturating D∪K repairs to b=a+u−w with bridgeless support; u−b=w−a exactly preserves the safe residual. Hence safe finite saturation transfers even without presupposing a global cover. Any safe witness through an edge gives a removable occurrence; A48 least-edge greedy exhaustion then gives the full cover.
+- [Lean](sims/SafeSaturation56.lean), blob `7d62d9d3e3e7fa571ee4879cc061aa52604da4c8`, imports the exact FiniteRepair56 file. Nine additional named checks, standard axioms only, including finite terminal connectivity, cut proof of scaffold repair, invariant, and the full safe-saturation iff. Graph-cut interface and finite planar capacity theorem analytic. Complete author-level companion; independent review and novelty check pending; no additional original count.
+
 ## Distinct concurrent Director theorem (10 December 2026)
 
 - [Nested-square classification and proof](im-results/nested-square-extension-director.md): all rings prescribed; extension iff infinitely many have adjacent inward attachment ports. All-alternating gives nonextension; infinitely reflecting yields an explicit residual family of finite circuits. Both constructions are simple cubic one-ended 2-connected EAP-free plane graphs with empty boundary. This extends the geometry of the obstruction independently of omitted-ring cofinality; no claim to solve unrestricted Problem 7.2.
