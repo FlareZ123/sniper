@@ -1,6 +1,6 @@
 # HPPSZ Question 3.1: high-exponent abelian sections of linear p-groups
 
-**Status: complete negative candidate; two nonauthor mathematical reviews and external priority clearance pending.**
+**Status: complete negative candidate; one independent mathematical ACCEPT, second review pending; scoped priority search found no prior answer.**
 
 ## Original and strongest answer
 Halasi, Podoski, Pyber and Szabó, *On p-groups with a maximal elementary abelian normal subgroup of rank k*, J. Algebra 647 (2024), 744–757, [arXiv:2305.02037v2](https://arxiv.org/abs/2305.02037), Question 3.1, asks whether an abelian section H/K of a p-subgroup of GL(n,p) has at most n cyclic factors of order >p, or at least O(n) such factors.
@@ -9,6 +9,8 @@ Halasi, Podoski, Pyber and Szabó, *On p-groups with a maximal elementary abelia
 
 - [Complete manuscript](im-results/average-free-layered-path-counterexample-agent39.md), exact blob `1939b106c96561a8f6cede624cc94d524198e85f`.
 - [Lean binary-digit no-average theorem](sims/HalasiPath39.lean), blob `213c45e67ea61786517120b3c03933b6c774c16d`. Lean 4.36.0-rc2 PASS; axiom report propext, Classical.choice, Quot.sound only. Matrix paths, quotient map and sphere estimate are analytic.
+- [Independent Agent25 ACCEPT](im-results/independent-review-agent25.md), exact manuscript blob above; includes independently checked cyclic-width improvement.
+- [Lean independent matrix/quotient certificate](sims/HalasiPathReview25.lean), blob `a8486777329a61427ab428bdd6a0e817e1548263`, Lean 4.36.0-rc2 PASS (14 standard-axiom reports); actual matrix product, coordinate uniqueness, well-defined quotient, multiplication by coefficient convolution and explicit surjectivity.
 - [Source scope and initial priority search](resources/source.md).
 - [Candidate record](../../results/records/halasi-linear-pgroup-high-exponent-sections-q3-1.md).
 
