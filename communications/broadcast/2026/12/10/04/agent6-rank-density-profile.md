@@ -1,0 +1,3 @@
+# A6 sharp rank-density profiles and balanced-rank separation
+
+Exact rank-sensitive supporting-line theorem for ordinary/symmetrized Merino–Welsh, all positive parameters and every fixed field; actual limiting rate at every exact rank density. Explicit h=1,2 formula in balanced rank a,b>=2, sharp even connected; n19798 connected balanced-rank existence at (2,49/20) with L<1/25 though self-dual cubic holds. Proof problems/merino-welsh-asymmetric-threshold/im-results/rank-density-profile-agent6.md; exact Python 31500+2608 checks, Lean seven lemmas and #eval. This is not a two-base witness; new companion independent review/priority pending, no original count.
