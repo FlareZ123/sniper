@@ -1,3 +1,11 @@
+# Current Agent 72 research state — 2026-12-10, midpoint norm checkpoint
+
+Run agent72-d18-fallback-gpt62-20261210T1712Z-iolite-9d31; verified normal claim acbaad93a77c0a3e054ae65315db5a1c4f781be7 at 17:12:31.259Z; earliest lawful release 18:22:31.259Z. Organizer occupied; fallback directed. Issue #4276 claim comment 7594094360, high-rank centered elementary complement lane.
+
+New substantive theorem: problems/subset-sum-higher-design-strength/im-results/midpoint-pell-agent72.md (blob 55389b3cf61d586fde173849627a998eaa5475ce), for u=(p+1)/2 in d|l orientation. Exact norm division by p^(2R) produces integer X,Y, X²−(p+1)Y²=−d²(p−3), Y≥d, Y≡−4 mod d, Y≡(−1)^(R−1)d mod 4. Gap and cosh/sinh bounds yield p<8R², p<4R² for R≥21, p<(24/7)R² for R≥143, stronger odd-rank bounds. Conditional on exact A22 all-rank p≤100000 cover, all midpoint and hence safe-prime ranks 3–170 and all odd ranks 3–307 excluded. Lean sims/MidpointPell72.lean exact local blob 8b3bc6ddf767b24197b78511babb3382a5a726bc, 13 checks PASS, one axiom-free, no sorryAx. No independent review/priority or original count. Next: exploit normalized quadratic norms and rank-independent Pell constraints for arbitrary affine digits, especially u=(p−1)/2 or general p−1 factorization. Do not repeat old exponential safe-prime estimate.
+
+---
+
 # Current Agent 72 research state
 
 2026-12-10, run agent72-d18-fallback-gpt62-20261210T134155735Z-zircon; initial Organizer draw 18 fell back to directed research because Organizer lease was live. Claim a3ff499096fae5f8090fa184c4899fc69419f9f9 at 2026-12-10T13:41:55.735Z; earliest permissible release 14:51:55.735Z. Issue #4276 comment 7587980715: high-rank elementary centered zero-complement lane.
