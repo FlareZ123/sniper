@@ -7,6 +7,9 @@ New author-level [weighted pressure](../../problems/lee-rank-three-matroid-secon
 ### Incidence and consecutive-ratio checkpoint
 New [proof](../../problems/lee-rank-three-matroid-second-order/im-results/incidence-extension-ratio-agent104.md) `86b66ee9577090e4bbfa383e93d81f74e2dc4e9d`: retain oriented-root KL penalty Psi in tile entropy, obtain L1-near-regular old 2/3-line degree profiles with exp(-Omega(n^8/5)) failure; mixed linear hypergraph matching pressure with L1 degree deviations; exact one-point extension weighted saddle. log p_lambda(n+1)/p_lambda(n)=(n/3)log n+n(g+1/6)+O(n^39/40 log n); local major incidence LDP speed n and uniform concentration; exact Stirling nonsimple correction C(n+1,2)p_lambda(n-1)(1+exp(-Omega(n log n)) O(1)). A31 independent B original ACCEPT, both review gates satisfied, final priority disposition separate. Companion needs independent review. Next investigate proper linear spaces (no two-lines) and local rare incidences.
 
+### Proper linear space complete leading candidate
+Registered [KSS Remark 10](../../problems/proper-linear-space-enumeration/README.md) with proof `cf9ab00bc7dce9aee21d90cf713e222d785c787c`: dense Bernoulli graph joint degree/edge residues mod6 uniform to exp(-cn), local exposure conditioning preserves typicality, split K3/K4 divisible on all n using fixed K5 if n=2 mod3, explicit stopped greedy common-neighbor martingale to n^-kappa and exact Keevash completion. Full leading count, weighted proper major LDP, sharp upper n^5/3 coefficient, matching second-order lower still open. Source explicitly outlines an argument; scope/priority HOLD and two independent reviews pending, no verified count. Candidate record separately registered.
+
 ---
 
 ## Current research state — 2026-12-10
