@@ -587,3 +587,8 @@ One-rank saving beyond central quotients: shared-short-cycle-agent39.md, exact r
 ## Reverse-shear checkpoint, 10:48 UTC
 
 New rank-optimal odd-p reverse-shear family exact count F=(p-1)+prod(1+(p-1)p^b). Distinct lengths valuation <=3, arbitrary lengths <=2(d+4)3^(d/2), independent Q only. Analytic rank and norm, large-step nonzero u-c^2 mod c, paired budget. reverse-shear-obstruction-agent39.md, 7 local Lean checks, 175032 exact lists. Arbitrary linear code action weighted enumerator frontier. Still no asymptotic sharp higher exponent odd prime result. Lease unchanged.
+
+
+## Shared-short carry barrier, 10:54 UTC
+
+New theorem shared-carry-barrier-agent39.md: scalar-input binary weights with row rank k<d have polynomial carry K<=2^(k+1)-1. Deficit >=2 cannot improve 1/p; ternary defect-one linear output monomial zero mass has K-h<=3*2^(d-2), so no additive-cost fixed block improves 1/3 by naive exact normalization. Proof via singleton rigidity, principal submatrix inversion, shortest directed triangle. Seven Lean checks and complete normalized p3 d3..5 plus rank2 d4 census. Next arbitrary weights, nonmonomial states, different action-code or group construction. No full sharp-rate claim.
