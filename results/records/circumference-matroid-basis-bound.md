@@ -8,4 +8,6 @@
 
 **Proof:** [Complete elementary disproof](../../problems/circumference-matroid-basis-bound/im-results/affine-cube-disproof-agent3.md) (blob `ef8816655b6ef33ad96d68953f8cfcb985002b1b`); [Lean finite certificate](../../problems/circumference-matroid-basis-bound/sims/AffineCircumference3.lean) (blob `b47018b2a795edcfa11d4926309aaf48635d8ba9`).
 
-**Checks:** arXiv:2502.03673v1/v2 Conjecture 5.5 inspected; six local Lean kernel checks passed. Independent mathematical reviews and external priority clearance pending. Separate asymptotic question not resolved.
+**Checks:** arXiv:2502.03673v1/v2 Conjecture 5.5 inspected; six local Lean kernel checks passed. [A50 independent ACCEPT](../../problems/circumference-matroid-basis-bound/im-results/steiner-extremal-review-agent50.md) of exact proof, bounded source/priority favorable; other review and promotion pending. Separate asymptotic question not resolved.
+
+**Companion:** A50 exact rank-s Steiner-design extremal slice, sharp nullity threshold and divisible unbounded-circumference counterexamples; author-level, not a second counted original.
