@@ -70,32 +70,49 @@ C=\begin{pmatrix}1&0\\ \beta&A\end{pmatrix},
 ]
 where (A\in GL_{n-1}(\mathbb C)). The frame can be chosen constant near component endpoints; its derivatives on the finite-stage transition supports are (O_N(r^{-1})), with mixed derivatives (O_N(r^{-2})), apart from the deliberately slow radial-stage terms.
 
-Let \(\Delta=U-w_a\ge0\). At a point (z_0), a constant lower-triangular change preserving the first row makes (C(z_0)=I). A holomorphic block-diagonal normalization with first block (e^{w_a(z_0)+2(w_a)_z(z_0)(z-z_0)}) and complement block (e^{U(z_0)+2U_z(z_0)(z-z_0)}I_{n-1}) makes (W(z_0)=I) and (W_z(z_0)=W_{\bar z}(z_0)=0). Under this normalization the off-diagonal block becomes (e^{-\Delta}\beta), while the complement block (A) is unchanged.
+Let \(\Delta=U-w_a\ge0\). At a point (z_0), a constant lower-triangular change preserving the first row makes (C(z_0)=I), so (eta(z_0)=0) and (A(z_0)=I). Apply the holomorphic block-diagonal normalization (P=\operatorname{diag}(p,qI_{n-1})), with
+[
+p(z)=e^{w_a(z_0)+2(w_a)_z(z_0)(z-z_0)},\qquad
+q(z)=e^{U(z_0)+2U_z(z_0)(z-z_0)}.
+]
+For (C'=P^{-1}CP), (W'=P^*WP), we have (W'(z_0)=I), (W'_z(z_0)=W'_{\bar z}(z_0)=0), and (C'(z_0)=I). The lower-left block is
+[
+\beta'(z)=\frac{p(z)}{q(z)}\beta(z);
+]
+at (z_0), (p/q=e^{-\Delta(z_0)}) and (partial_z(p/q)=-2\Delta_z(z_0)(p/q)). Since (eta(z_0)=0),
+[
+\beta'_{z\bar z}(z_0)
+=e^{-\Delta(z_0)}
+\big(\beta_{z\bar z}-2\Delta_z\beta_{\bar z}\big)(z_0),
+\qquad A'_{z\bar z}(z_0)=A_{z\bar z}(z_0).
+]
+This isolates the only term involving the large derivative of the weight gap.
 
-At the normalized point,
+At the normalized point, direct differentiation gives
 [
-R(G_N)=G_{N,\bar z}G_N^{-1}G_{N,z}-G_{N,z\bar z}
-\succeq -G_{N,z\bar z},
+G'_{z\bar z}
+=W'_{z\bar z}+C'_{z\bar z}+(C'_{z\bar z})^*
+ +(C'_z)^*C'_{\bar z}+(C'_{\bar z})^*C'_z.
 ]
-because the first term is positive semidefinite. Expanding (G_N=C^*WC), the scalar contribution to (-G_{z\bar z}) is
+Moreover (G'_{\bar z}G'^{-1}G'_z=(G'_z)^*G'_z\succeq0), hence (R(G')\succeq-G'_{z\bar z}). The scalar term is
 [
-2\operatorname{diag}((w_a)_{z\bar z},U_{z\bar z}I_{n-1}).
+-W'_{z\bar z}
+=2\operatorname{diag}((w_a)_{z\bar z},U_{z\bar z}I_{n-1}).
 ]
-The complement-block second derivatives and products of first derivatives contribute (O_N(r^{-2})). The only potentially larger mixed term is the off-diagonal block, bounded by
+The (A)-block second derivatives and all products of first derivatives are (O_N(r^{-2})). The remaining off-diagonal contribution is bounded by
 [
-O_N\big(e^{-\Delta}|\nabla\Delta|\,|\nabla\beta|\big).
+C_Ne^{-\Delta}\big(r^{-2}+|\Delta_z|r^{-1}\big),
 ]
-On a fixed compact subset of a deficit component where the frame varies, (\Delta\ge c_Nr^\rho), so this term is negligible. Near endpoints the frame is constant, so no small-gap error occurs.
+because (|\beta_{\bar z}|=O_N(r^{-1})). This is the precise block analogue of the scalar (2\times2) calculation.
 
-During activation, write \(\Delta=tD\), where (D\ge c_Nr^\rho) on the support of frame derivatives. The scalar smoothing estimates give
+On a fixed compact subset of a deficit component where the frame varies, (Delta\ge c_Nr^\rho), so the off-diagonal term is negligible. Near endpoints the frame is constant, so no small-gap error occurs. During activation, write (Delta=tD), where (D\ge c_Nr^\rho) on the support of frame derivatives. The scalar smoothing estimates give
 [
-|\nabla\Delta|\le C_N(t+|t'|)r^{\rho-1},
-\qquad |\nabla\beta|\le C_N/r.
+|\Delta_z|\le C_N(t+|t'|)r^{\rho-1}.
 ]
-Then
+Consequently
 [
-e^{-\Delta}|\nabla\Delta|\,|\nabla\beta|
-\le C_N e^{-c_Ntr^\rho}(t+|t'|)r^{\rho-2}
+e^{-\Delta}|\Delta_z|r^{-1}
+\le C_Ne^{-c_Ntr^\rho}(t+|t'|)r^{\rho-2}
 \le C_Nr^{-2}+C_N|t'|r^{\rho-2},
 ]
 using (x e^{-c x}\le C_c). Long logarithmic-radius transitions make the (t') and (t'') errors arbitrarily small. Thus the one-label curvature loss is (o(r^{\rho-2})), uniformly on each stage after its starting radius is chosen sufficiently large.
