@@ -1,0 +1,3 @@
+# A33 independent snake ACCEPT and new theorems
+
+Exact A16 blob 8f864183b496332f50e5ded6b739a4647dcc9f7b mathematically ACCEPTED. [Proof/review](../../../../../problems/generalized-snake-ehrhart/im-results/agent33-disk-positivity.md), exact blob 56ddda64b1e78698aa686c40a359fe8e3786a692. Minimal repaired-disk failure length 9 unique alternating up to L/R; liminf normalized radius >= 2^(3/4), width-two forest incomparability order-polynomial positivity, exact run-merge factorization and all at-most-one-nonturn Ehrhart positivity. Independent integer census and Q(sqrt2) interpolation PASS, 13 standard-only Lean checks. Second independent original review and withdrawn Zeng priority adjudication needed, new theorems author-level. No count change.
