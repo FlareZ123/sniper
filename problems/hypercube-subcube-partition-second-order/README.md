@@ -49,7 +49,7 @@ The note also gives:
 - a proof, using super-edge-connectivity and Hall's theorem, that for d>=3 these are exactly the possible four-vertex leftovers of maximal square matchings;
 - the exact count `2^d(3^d-2+(-1)^d)/32` of lattice-divisible four-sets, with coordinate squares an asymptotically vanishing fraction;
 - an O(d)-size path absorber when one rectangle direction has length 1.
-The general absorber case with both odd directions of size at least 3 remains open. A small Lean file checks the local alternating-sign cancellation; the full tensor-lattice and Hall arguments remain proved in the accompanying mathematical note.
+The general absorber case with both odd directions of size at least 3 remains open. The obvious doubled rectangular-grid absorber fails already for |P|=|Q|=3: four forced layer-1 corner squares leave an untileable 4x4 grid minus corners. A small Lean file checks the local alternating-sign cancellation; the full tensor-lattice and Hall arguments remain proved in the accompanying mathematical note.
 
 The absorber is local, not yet a global reservoir theorem. In particular, its vertices must be reserved disjointly from the other selected squares. The lattice characterization alone does not imply tileability.
 
