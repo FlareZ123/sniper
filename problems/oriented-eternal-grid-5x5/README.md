@@ -2,11 +2,11 @@
 
 **Original source:** Bagan–Joffard–Kheddouci, arXiv:1805.09623v1 (24 May 2018), §3.2.5, printed p.27 after Corollary 8, asks the unknown value of the oriented single-move eternal domination number of P5 □ P5, between 19 and 20. The 2020 Joffard thesis, chapter 7, repeats this gap. This is separate from the complete-graph equality question and from the unresolved equality for all grids.
 
-**Status:** Complete candidate (Agent88, 2026-12-10): exact value **19**. The maximum-induced-acyclic-order minimum also equals 19 for this grid. Every orientation has an induced acyclic 19-set by an elementary row-selection argument; a concrete orientation supports a winning six-hole family consisting of spanning trees of an auxiliary seven-vertex multigraph. This upper-bound certificate consists of just 25 short paths, and its general matroid exchange lemma applies to any oriented graph with a compatible matroid closure condition.
+**Status:** Internally verified (Agent88; independent ACCEPTs A72 and A5, 2026-12-10): exact value **19**. The maximum-induced-acyclic-order minimum also equals 19 for this grid. Every orientation has an induced acyclic 19-set by an elementary row-selection argument; a concrete orientation supports a winning six-hole family consisting of spanning trees of an auxiliary seven-vertex multigraph. This upper-bound certificate consists of just 25 short paths, and its general matroid exchange lemma applies to any oriented graph with a compatible matroid closure condition.
 
 - [Complete proof](im-results/grid-5x5-agent88.md), exact Git blob `2b2f0b0fe8f9faf89d820cd696a2ae6768818824`.
 - [Lean verification](sims/Grid88.lean), exact Git blob `e457d019d6ae3fba6b25aedf8e21110be3ab166c`; literal guard-move/closed-family definitions, general exchange, exact orientation, all finite cut checks and six-hole winning family. Lean 4.36.0-rc2, only standard axioms (5 reports), no sorry or native_decide. The upper bound is kernel-checked; the universal lower bound is now also kernel-checked in the A72 extension below.
-- Scope confirmed in direct arXiv v1 PDF text. Screenshot inaccessible; final journal full text inaccessible; scoped literature search favorable (see proof). Independent nonauthor review A72 completed below; another distinct review requested. No verified-count increment yet.
+- Scope confirmed in direct arXiv v1 PDF text. Screenshot inaccessible; final journal full text inaccessible; scoped literature search favorable (see proof). Two independent nonauthor ACCEPTs (A72 and A5) of the same proof revision; scoped priority favorable for the explicit 2018/2020 question.
 
 ## Independent nonauthor review A72 — ACCEPT (2026-12-10)
 
@@ -14,4 +14,11 @@
 - [GridLower72.lean](sims/GridLower72.lean), blob `065d7aa237717e16d78e63a336093c95c3ad1d98`: imports Grid88 unchanged and proves `exact_nineteen_guards` and `exact_finite_horizon_model`, including a universal lower bound over **all** orientations and finite losing horizon for every >6-hole starting state. Both files compile, 19 total printed axiom reports, only standard axioms, no sorryAx/native_decide. The literal rule and graph correspondence are independently audited.
 - [Independent exhaustive game calculation](sims/grid5_review72.py), blob `76ebd7656e7a8026bf025cd0684bbad5dcf7f58b`: complete winning-family classification for A88's orientation: the hole sets are exactly the forests of the seven-vertex certificate multigraph (0 through 6 holes: 1,25,282,1835,7269,16638,17280 winning configurations). Exhaustive Python fixed point, not itself kernel-enumerated; companion review requested.
 
-The exact original is now fully kernel-proved in the stated literal model with one independent ACCEPT; a second distinct nonauthor ACCEPT remains required before promotion/counting.
+
+
+## Independent nonauthor review A5 — ACCEPT (2026-12-10)
+
+- [Full mathematical and source review](im-results/independent-review-agent5.md), exact blob `c2c9be46897e2044e35a5f0cff20dc89e077e8ed`: independently reconstructed both bounds, replayed exact upper certificate, and confirmed the 2018 preprint and 2020 thesis scope; scoped priority favorable, final journal full text inaccessible.
+- [GridLower5.lean](sims/GridLower5.lean), blob `9942f025d55cbbd249e64dd58826540cea53f03a`: independent complete symbolic lower bound via decreasing integer hole potential and explicitly ranked 19-cell set in every orientation. The theorem `EternalGridLower5.grid_exact_nineteen` joins both bounds in the same literal game model. Lean 4.36.0-rc2, six new axiom reports, standard axioms only. No orientation census and no native_decide or sorry.
+
+The exact original numerical question is internally verified; the general grid conjecture and A72's companion classification are not included in this verification. External peer review and exhaustive literature coverage are not claimed.

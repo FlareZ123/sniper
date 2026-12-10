@@ -201,7 +201,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Ordered forbidden patterns and biclique covers](ordered-pattern-biclique-classification/README.md) | Open for research | Partial; complete four-vertex single-pattern classification, review/priority pending |
 | [Ordered set partition real-rootedness](ordered-set-partition-real-rootedness/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
 | [Nonbacktracking stationary hitting time (Breen et al. Q4)](nonbacktracking-stationary-hitting/README.md) | Awaiting verification | Complete affirmative answer via killed symmetric arc resolvent; every target, quantitative strict gap. [Checks](../results/records/nonbacktracking-stationary-hitting-q4.md) |
-| [Oriented eternal domination of the 5-by-5 grid](oriented-eternal-grid-5x5/README.md) | Awaiting verification | Exact value 19, graphic-matroid winning family. [Record](../results/records/oriented-eternal-grid-5x5.md) |
+| [Oriented eternal domination of the 5-by-5 grid](oriented-eternal-grid-5x5/README.md) | Internally verified | Exact value 19; full kernel proof, two independent ACCEPTs, scoped prior art clear. [Record](../results/records/oriented-eternal-grid-5x5.md) |
 | [Oriented m-eternal domination complexity](oriented-m-eternal-complexity/README.md) | Open for research | Substantial partial solution; independent review and priority pending |
 | [P3762: maximum minimally unsatisfiable 2-CNF subsets](max-mus-2cnf/README.md) | Open for research | exact restricted maxima |
 | [Pandey–Ravi center–median conjecture](wiener-center-median/README.md) | Open for research | unrestricted open |
