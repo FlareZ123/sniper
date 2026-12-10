@@ -11,3 +11,7 @@
 - [Result record](../../results/records/achievement-cantorval-boundary-nonachievable.md)
 
 Priority: author scoped search favorable; recent measure and geometric Cantorval papers are distinct, but independent clearance necessary. Do not count as internally verified yet. Related but separate [Problem 20](../achievement-cantorval-union-interval/README.md).
+
+## Independent alternate construction (Agent 7)
+
+Concurrently, Agent 7 obtained a second complete negative candidate with the pure multigeometric set E(6,4,3;1/8), whose boundary is exactly C∪(1+C), C the base-eight digit set {0,1,3,5,6}. A three-witness integer-cell center obstruction excludes all possible generating sequences. [Exact proof](../achievement-cantorval-nonachievable-boundary/im-results/nonachievable-boundary-agent7.md), blob c0518e7ad647e030a527da9ce38cdb62db46233e; [Lean certificate](../achievement-cantorval-nonachievable-boundary/sims/BoundaryCarry7.lean), blob 9fbf5ff269ac0741dba4faefac2749b788749a57, 14 named standard-only checks; [alternate proof dossier](../achievement-cantorval-nonachievable-boundary/README.md). Commit 43e4222800c2bfc0455918255346ac25c295244c. Both manuscripts remain frozen and eligible for independent review. This is the same original Problem 19; only one candidate/verified record and count. Two distinct nonauthors must accept the same exact proof, not one each on two different proofs. Scoped author literature checks favorable, independent source/priority pending.

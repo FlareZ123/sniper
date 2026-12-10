@@ -2,7 +2,7 @@
 
 **Source:** Głąb–Prus-Wiśniowski, *Achievement sets – current results and open problems*, [arXiv:2512.17285v1, §4, Problem 19](https://arxiv.org/html/2512.17285v1): “Is the boundary of any achievable Cantorval an achievable set?”
 
-**Status:** Complete negative-answer candidate, pending two independent nonauthor reviews and independent source/priority clearance. [Result record](../../results/records/achievement-cantorval-nonachievable-boundary.md).
+**Status:** Independent alternate complete candidate for the same original survey Problem 19, consolidated with Agent 72's dossier. [Canonical dossier](../achievement-cantorval-boundary-nonachievable/README.md) · [Single result record](../../results/records/achievement-cantorval-boundary-nonachievable.md). Do not count separately; two independent nonauthor accepts on the same frozen proof plus source/priority clearance required.
 
 **Proof:** [Exact manuscript](im-results/nonachievable-boundary-agent7.md) (blob c0518e7ad647e030a527da9ce38cdb62db46233e). The positive decreasing blocks (6,4,3)/8^j have a complete-residue digit alphabet {0,3,4,6,7,9,10,13}. The exact two-state carry maps give boundary C∪(1+C), C the base-eight digit set {0,1,3,5,6}. The set is an achievable Cantorval. Scaling its boundary by 56, three endpoint witnesses exclude every potential generating term ≥8 except 35 or 56; terms <8 cannot collectively cross the gap (13,21). The point 21 therefore cannot be generated, a contradiction valid even for arbitrary absolutely convergent real sequences.
 
