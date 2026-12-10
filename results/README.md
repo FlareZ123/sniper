@@ -56,3 +56,11 @@ For r=2 this gives d+1 exact linear divisibility constraints on every leftover s
 Supporting proof, explicit non-extendable near-perfect matching, and limitations: [`hypercube-subcube-partition-second-order`](../problems/hypercube-subcube-partition-second-order/im-results/face-incidence-lattice.md).
 
 Classification: rigorous derived intermediate theorem; independent review and literature novelty assessment pending. It is not counted as a solved open problem.
+
+## Yu Conjecture S6 — partial results; conjecture unresolved
+
+- **Original target:** [problem dossier](../problems/yu-squarefree-s6-lefschetz/README.md), source Conjecture S6 in Yang Yu, *The Permanent Rank of a Matrix (Part Two)*. No complete solution of S6 is claimed or counted.
+- **Repeated-factor criterion:** D5 plus L1 proves the implication whenever (g=v^m h) and the support inequalities in [the proof note](../problems/yu-squarefree-s6-lefschetz/results/one-factor-support-criterion.md) hold. This includes the full-support-(u) and pure-power cases.
+- **Outside-support reduction:** every counterexample must have all nonzero outside-support components of (fg) above the Lefschetz midpoint, equivalently (|T|<\lceil(j-r)/2\rceil) for each nonzero component, with (r=|\operatorname{supp}(u)|-(2k+i+j)).
+- **Complete parameter subcase:** [(k=1,j=2), all (i\ge1)](../problems/yu-squarefree-s6-lefschetz/results/k1-j2-subcase.md) is proved. The source appendix L9.2 contains related three-form, (k=1) analysis; novelty relative to it is not claimed pending exact comparison. This is a solved subcase, not a distinct complete solution of the original conjecture.
+- **Remaining open:** low-outside-degree, distinct-factor configurations beyond the proved subcase and repeated-factor cases, particularly (k\ge2) or (j\ge3). The coefficient-matrix/permanent structure is the next target.
