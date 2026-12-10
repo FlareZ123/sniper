@@ -65,6 +65,12 @@ DATA="""
 5775 11767 11337 11337 3 7700 2719 3977 5238;0 1 2
 6195 12502 12279 12279 3 8260 3336 4694 6062;0 2 1
 6915 16134 11855 16134 3 4610 4533 803 1717;0 1 2
+7085 15585 12883 15585 5 5668 1505 2672 3827 3626 4811;0 1 2 3 4
+7260 15280 13797 13797 3 9680 6122 5664 8150;0 1 2
+7360 16353 13250 13250 5 2944 932 1148 1454 1730 1963;1 0 3 2 4
+7905 16270 15363 15363 3 10540 8034 9749 900;0 1 2
+7910 16536 15135 16536 4 3955 2377 918 3411 1949;0 1 2 3
+8646 18112 16509 16509 3 11528 7329 9325 11152;0 2 1
 """
 NEW=set()
 for line in DATA.strip().splitlines():
@@ -163,7 +169,101 @@ for s,i,typ in [
     (6936,39,'word_pair'),
     (7007,57,'word_pair'),
     (7014,58,'word_pair'),
-    (7021,57,'word_pair')
+    (7021,57,'word_pair'),
+    (7030,14,'word_pair'),
+    (7106,61,'word_pair'),
+    (7110,39,'word_pair'),
+    (7119,21,'word_pair'),
+    (7140,21,'word_pair'),
+    (7140,59,'word_pair'),
+    (7150,57,'word_pair'),
+    (7239,40,'word_pair'),
+    (7254,58,'word_pair'),
+    (7254,60,'word_pair'),
+    (7259,59,'word_pair'),
+    (7266,60,'word_pair'),
+    (7280,26,'word_full'),
+    (7315,30,'word_full'),
+    (7350,31,'word_pair'),
+    (7371,60,'word_pair'),
+    (7378,60,'word_pair'),
+    (7440,40,'word_pair'),
+    (7455,40,'word_pair'),
+    (7455,57,'word_pair'),
+    (7485,40,'word_pair'),
+    (7497,61,'word_pair'),
+    (7500,40,'word_pair'),
+    (7567,58,'word_pair'),
+    (7614,13,'word_pair'),
+    (7623,63,'word_pair'),
+    (7626,63,'word_pair'),
+    (7644,62,'word_pair'),
+    (7650,41,'word_pair'),
+    (7665,41,'word_pair'),
+    (7710,41,'word_pair'),
+    (7714,22,'word_pair'),
+    (7719,22,'word_pair'),
+    (7725,41,'word_pair'),
+    (7735,59,'word_pair'),
+    (7755,56,'word_pair'),
+    (7800,57,'word_full'),
+    (7830,105,'word_pair'),
+    (7854,64,'word_pair'),
+    (7935,36,'word_full'),
+    (7945,61,'word_pair'),
+    (7980,59,'word_pair'),
+    (7986,42,'word_pair'),
+    (7998,42,'word_pair'),
+    (8085,62,'word_pair'),
+    (8190,49,'word_pair'),
+    (8225,63,'word_pair'),
+    (8330,21,'word_pair'),
+    (8330,50,'word_pair'),
+    (8370,38,'word_pair'),
+    (8470,35,'word_pair'),
+    (8470,65,'word_pair'),
+    (8472,43,'word_pair'),
+    (8505,51,'word_pair'),
+    (8514,23,'word_pair'),
+    (8700,26,'word_pair'),
+    (8775,18,'word_pair'),
+    (8820,53,'word_pair'),
+    (8850,19,'word_pair'),
+    (8853,19,'word_pair'),
+    (8880,44,'word_pair'),
+    (8883,68,'word_pair'),
+    (8895,44,'word_pair'),
+    (8955,44,'word_pair'),
+    (8995,69,'word_pair'),
+    (9000,71,'word_pair'),
+    (9060,45,'word_pair'),
+    (9090,63,'word_pair'),
+    (9105,45,'word_pair'),
+    (9120,45,'word_pair'),
+    (9156,23,'word_pair'),
+    (9165,67,'word_pair'),
+    (9170,64,'word_pair'),
+    (9198,56,'word_pair'),
+    (9240,66,'word_pair'),
+    (9325,45,'word_pair'),
+    (9415,21,'word_pair'),
+    (9425,4,'word_pair'),
+    (9555,70,'word_pair'),
+    (9594,46,'word_pair'),
+    (9630,66,'word_pair'),
+    (9660,23,'word_pair'),
+    (9765,13,'word_pair'),
+    (9775,74,'word_pair'),
+    (9800,72,'word_pair'),
+    (9800,75,'word_pair'),
+    (9810,67,'word_pair'),
+    (9828,47,'word_pair'),
+    (9831,47,'word_pair'),
+    (9867,56,'word_pair'),
+    (9870,19,'word_pair'),
+    (9882,14,'word_pair'),
+    (9900,38,'word_pair'),
+    (9975,5,'word_reverse')
 ]:
     WORD_ARCS.setdefault(s,{})[i]=typ
 
@@ -219,7 +319,7 @@ def schedule(s,cert=None,extra=None):
         e=prev[i];out.append(e);i=e[0]
     return W,out[::-1]
 
-def coverage(n=7021):
+def coverage(n=10000):
     for k,c in ph.CERT.items():ph.check_phase(*k,c)
     for s,arcs in WORD_ARCS.items():
         W=widths(s)
@@ -231,8 +331,9 @@ def coverage(n=7021):
             if t=='band1':assert word_for(s,i,t,W) is not None
         bad=[a for i,t,a in steps if t=='missing']
         if bad:missing.append((s,bad))
-    assert not missing,missing
-    print('PASS',len(NEW),'new phase certificates and every s<=',n,'types',types,flush=True)
+    expected=[(s,[edge]) for s,edge in [(8190,(16793,15977)),(8806,(17801,17425)),(9471,(19614,18293))] if s<=n]
+    assert 1<=n<=10000 and missing==expected,missing
+    print('PASS',len(NEW),'additional phase certificates;',n-len(missing),'covered budgets <=',n,'unresolved',missing,'types',types,flush=True)
 
 def chain(s):
     q=4*s;W,steps=schedule(s);assert all(t!='missing' for i,t,a in steps)
