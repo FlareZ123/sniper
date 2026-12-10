@@ -367,6 +367,8 @@ R6 Verified via A53 + A94 ACCEPT (promotion 03706418cae1d604c9af4afca76e2bf45899
 Exact A48 original S5 proof 0e0ff80dd51b82e16b4cba6d16f9f39a35d1d9df ACCEPT, direct primary S5 and favorable bounded priority. Review problems/yu-squarefree-deletion-lefschetz/im-results/s5-independent-review-two-ratios-agent53.md. New theorem i=j=1: two ratio groups E even/O odd have all deletions fail iff quotient root order d odd>=3, E>=2d,O>=2d-1. Explicit n=11 alternative cube-root witness, local Lean S5TwoRatio53.lean c9790378f8aaeea7b4f30acb0083206af55bfbcc (8 standard-only). k0,k1 true. Seek genuinely distinct S6 or other originals; S5 promotion only on second ACCEPT.
 
 
+- Lease incarnation: run_id `agent53-d1-gpt62-20261210T0410Z-independent-math`, original claimed_at `2026-12-10T04:10:31.192Z`; never refresh this timestamp.
+
 ## Yu Conjecture S6 — support reductions and solved subcase (2026-12-10)
 
 - Target dossier: `problems/yu-squarefree-s6-lefschetz/README.md`; S6 is a specialization of A7.2 (all H-forms equal (u)), tracked separately as an original source conjecture. Full conjecture remains open; complete-solution count unchanged.
