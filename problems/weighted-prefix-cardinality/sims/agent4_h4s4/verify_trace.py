@@ -135,6 +135,28 @@ class Graph:
     def conflict(self,B):
         sel,one,zero=self.ctx(B)
         return not sparse(self.F+[self.V[i] for i in sel]) or bool(self.reach(sel,one)&zero)
+    def extension(self,sel,extra,one=0):
+        # Independently traverse the union of enabled edge lists, without
+        # rebuilding a large cached union for each candidate exclusion.
+        A=self.edges(sel);seed=self.starts(sel)|one
+        for i in extra:
+            seed|=self.s1[i]
+            for j in sel:seed|=self.s2[i][j]
+        for i,j in itertools.combinations(extra,2):seed|=self.s2[i][j]
+        E=[self.word_edges[i] for i in extra];seen=0
+        while seed:
+            b=seed&-seed;seed^=b
+            if seen&b:continue
+            seen|=b;u=b.bit_length()-1
+            seed|=A[u]&~seen
+            for a in E:seed|=a[u]&~seen
+        return seen
+    def conditional_clique(self,I,B):
+        sel,one,zero=self.ctx(B)
+        check(all(B[i] is None for i in I),'conditional clique fixed word')
+        for i,j in itertools.combinations(I,2):
+            if sparse(self.F+[self.V[k] for k in (*sel,i,j)]) and not self.extension(sel,(i,j),one)&zero:return False
+        return True
     def propagate(self,B,prop):
         check(not self.conflict(B),'non-conflict event on contradictory branch')
         sel,one,zero=self.ctx(B);rr=self.reach(sel,one);A=self.edges(sel);C=B.copy();seen=set()
@@ -144,10 +166,12 @@ class Graph:
             if i>=self.N:
                 u=i-self.N+1
                 check(bool(rr>>u&1) if v else bool(self.closure(A,1<<u)&zero),'unjustified state fix');C[i]=v
+        sel,one,zero=self.ctx(C)
+        occupied={data(w)[:2] for w in self.F+[self.V[j] for j in sel] if 1<=data(w)[0]<=2}
         for i,v in prop:
             if i>=self.N:continue
             check(v==0,'unexpected semantic inclusion')
-            C[i]=1;check(self.conflict(C),'unjustified word exclusion');C[i]=0
+            check(data(self.V[i])[:2] in occupied or bool(self.extension(sel,(i,),one)&zero),'unjustified word exclusion');C[i]=0
         return C
 
 @functools.lru_cache(maxsize=64)
@@ -185,10 +209,12 @@ def pressure(row,rhs,cert,fixed,V,free):
     E=dfa(tuple(fixed+[V[i] for i in free]));check(len(E)==len(q),'potential length')
     for i,e in enumerate(E):
         check(yi*sum(a**k*b**(10-k)*q[j] for k,j in e)<=PRICE*b**10*q[i],'potential inequality')
-    x=Fraction(a,b);y=Fraction(yi,PRICE)
-    def mass(w):a,b,*_=data(w);return x**a*y**b
-    exp={i:int(PRICE*mass(V[i])) for i in free};exp={i:c for i,c in exp.items() if c}
-    check(row==exp and rhs==(PRICE*(1-sum(map(mass,fixed))))//1,'pressure row')
+    # Clear the common denominator exactly. Degree bounds 5 and 4
+    # are part of the checked root and candidate shape.
+    den=b**5*PRICE**4
+    mass={(j,k):a**j*b**(5-j)*yi**k*PRICE**(4-k) for j in range(6) for k in range(5)}
+    exp={i:PRICE*mass[data(V[i])[:2]]//den for i in free};exp={i:c for i,c in exp.items() if c}
+    check(row==exp and rhs==PRICE*(den-sum(mass[data(w)[:2]] for w in fixed))//den,'pressure row')
 
 class Checker:
     def __init__(self,T,roots):
@@ -209,7 +235,7 @@ class Checker:
         check(integer(k) and 0<=k<len(self.rows),'row index');terms,rhs,tag,cert=self.rows[k]
         row=dict(terms);check(len(row)==len(terms) and integer(rhs) and all(integer(i) and integer(c) and 0<=i<self.K and c for i,c in terms),'row syntax')
         local=tag=='conditional-pressure'
-        context=tuple(B[:self.N]) if local else None
+        context=tuple(B[:self.N]) if local else tuple(B) if tag.startswith('conditional-') else None
         key=k,context
         if key in self.checked:return terms,rhs
         N=self.N;G=self.G;I=sorted(i for i in row if i<N);Z={i-N+1:c for i,c in row.items() if i>=N}
@@ -222,6 +248,11 @@ class Checker:
             check(cert is None and all(row[i]==1 for i in I),'non-pressure coefficient')
             if tag in ('pair-conflict','slot/type','fractional-clique','clique'):
                 check(rhs==1 and not Z and G.clique(I),'incompatible clique')
+            elif tag=='conditional-clique':
+                check(rhs==1 and not Z and G.conditional_clique(I,B),'conditional incompatible clique')
+            elif tag=='conditional-start':
+                check(rhs==0 and len(Z)==1 and G.conditional_clique(I,B),'conditional start form');u,c=next(iter(Z.items()));sel,one,zero=G.ctx(B)
+                check(c==-1 and all(G.extension(sel,(i,),one)>>u&1 for i in I),'conditional start')
             elif tag=='base-start':
                 check(not I and rhs==-1 and len(Z)==1,'base start form');u,c=next(iter(Z.items()));check(c==-1 and G.fr>>u&1,'base start')
             elif tag=='base-kill':
@@ -275,5 +306,7 @@ def main():
     raw=open(a.roots,'rb').read();roots=json.loads(raw)['roots'];check(len(roots)==396,'root count');idx=json.dumps([[ids,B] for ids,B,_ in roots],separators=(',',':')).encode();check(hashlib.sha256(idx).hexdigest()=='685eb3aecd50e4913556938b461218840898e99d4823d82c293b94bc3522c197','root index hash')
     for f in a.traces:
         with gzip.open(f,'rt') as h:T=json.load(h)
-        res=Checker(T,roots).verify();res['status']='CHECKED';res['content_sha256']=hashlib.sha256(gzip.decompress(open(f,'rb').read())).hexdigest();print(json.dumps(res),flush=True)
+        res=Checker(T,roots).verify();
+        for fun in (Graph.edges,Graph.starts,Graph.one,Graph.r1,Graph.r2,dfa):fun.cache_clear()
+        res['status']='CHECKED';res['content_sha256']=hashlib.sha256(gzip.decompress(open(f,'rb').read())).hexdigest();print(json.dumps(res),flush=True)
 if __name__=='__main__':main()
