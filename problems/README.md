@@ -260,6 +260,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Snub-square identifying-code density](snub-square-identifying-density/README.md) | Open for research | certified partial lower bound, A/B and priority pending |
 | [Sophie Taeuber-Arp perfect partitions](sophie-taeuber-arp-perfect-partitions/README.md) | Open for research | author-reported partial obstructions, proof recovery and review pending |
 | [Sparse low-degree embedding dimensions (Question18)](sparse-degree-embedding-bounds/README.md) | Open for research | Significant analytic partial bounds; independent reviews pending |
+| [Intrinsic metric-center question for spherical buildings](spherical-building-metric-center/README.md) | Open for research | All closed convex subsets of finite-rank split buildings now satisfy the existence dichotomy (A105 author proof); independent review, stronger fixed-subset conclusion and general nonsplit buildings open. |
 | [Square-path liminal threshold](liminal-square-path-threshold/README.md) | Open for research | sharp linear order, exact constant open |
 | [Steady words from lists of size four](steady-list-words/README.md) | Open for research | Candidate partial theorem |
 | [Stein row-Latin transversals (MO 518350)](row-latin-transversal/README.md) | Open for research | Order-independent deficiency bound: affirmative answer to the simpler task preceding BCS Problem 5.3. For arbitrary bipartite perfect matchings with… |
