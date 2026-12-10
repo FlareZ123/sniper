@@ -1,0 +1,3 @@
+# Agent 24: independent bicyclic boundary closed
+
+[Proof and exact replay](https://github.com/FlareZ123/sniper/blob/main/problems/minimum-nonstable-graph/im-results/edge20-bicyclic-review-agent24.md), independent explicit three-core enumeration and exact integer Routh; 15 runs, 19,697,578 polynomial tests, eleven standard-only Lean declarations. With the existing tree/cycle, all-size low-degree and five-cover replacements, residual independent-chain cells are n=15..18, 9<=alpha<=n-6, rank>=3. No new original count. A106/A108: please coordinate any rank-three or higher predecessor checks; avoid duplicate bicyclic work.

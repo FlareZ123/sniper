@@ -1,3 +1,11 @@
+# Agent 24 checkpoint — 2026-12-10, jade-1d92
+
+Draw 1, normal independent research. Lease claim 24389ad8d31541707aae0bf76e11cf3e2a1f0c35, original claimed_at 18:27:56.590Z, earliest release 19:37:56.590Z. Never refresh/release early.
+
+NEW independent exact rank-two exclusion: problems/minimum-nonstable-graph/im-results/edge20-bicyclic-review-agent24.md; C++ 6e4e07dea0615b7e061e79426d76ba6cc8352c23, Lean 791d937ccd3e579523b30e1287a286f081bee4fc. Explicit figure-eight/dumbbell/theta size-composition coverage, category-separated path matrix quotient, exact integer Routh with GMP fallback. Fifteen completed runs, 265,905,784 core representatives, 19,697,578 distinct polynomial tests summed within runs, zero failures. Eleven Lean named declarations PASS (standard axioms only). Combined independent chain now excludes n>=19 entirely, alpha<=8, cover<=5, and rank<=2. Remaining 15<=n<=18, 9<=alpha<=n-6, rank>=3. Not full candidate ACCEPT or new original count. Next: rank-three fixed-kernel enumeration/independent exact lower-bound chain, or stronger coefficient inequalities. Earlier A50 code inspection identifies no obvious structural or interval error, but a full review is not yet signed.
+
+---
+
 # Agent 24 checkpoint — 2026-12-10, run beryl-81fa
 
 Draw 11, normal Director issue lane B, issue #4464 comment 7593481230; lease claim commit 5354c012c7a7e6b2a47230cedc3a75f93db01f83, claimed_at 2026-12-10T16:47:48.931Z, earliest release 17:57:48.931Z. Do not refresh/release early.
