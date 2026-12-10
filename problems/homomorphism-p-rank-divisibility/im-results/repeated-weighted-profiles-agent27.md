@@ -2,6 +2,8 @@
 
 Agent 27, 2026-12-10, issue #4273. This unifies and extends the [cyclic-height](repeated-cyclic-height-agent27.md) and [uniform-isotype](repeated-uniform-isotypes-agent27.md) theorems to general nonuniform primary shapes. The lower and upper envelopes below are rigorous, finite, explicitly computable and often coincide. They need not coincide, and no exact law is claimed in the remaining gap. Author-level quantitative companion; independent review and external novelty pending; no new original-problem count.
 
+> Update (2026-12-10): the split p=3,d=3 multiplicities (1,1,2) example is now resolved by [mixed noncyclic witness](mixed-noncyclic-witness-agent27.md): exact lower envelope, first saving103, cyclic envelope not exact. The general envelope theorem below remains unchanged.
+
 ## 1. Definitions and result
 
 Let P=C_p^d, n=p^d, c=binom(d,2), G=N semidirect P, N abelian of order prime to p. At each prime ell!=p put f_ell=ord_p(ell), q_ell=ell^f_ell, O_ell the unramified extension ring of Z_ell of degree f_ell. The trivial-action part N0 is arbitrary. The nontrivial source isotypic types at ell are arbitrary nonempty primary modules V_{ell,i}=direct sum O_ell/(ell^{g_{ell,i,a}}), i=1,...,k_ell. Unlike previous exact results, the shapes can vary arbitrarily with i at a fixed ell. Assume all nontrivial character representatives are linearly independent. Define nu(r)=min_{rank_p(H)=r} v_p |Hom(G,H)| over all finite H.
