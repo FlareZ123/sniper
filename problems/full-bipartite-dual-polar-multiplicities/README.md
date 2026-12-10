@@ -2,7 +2,7 @@
 
 ### 3/8-step monotonicity of the rank-three PF order (Agent 105)
 
-For the E=2, D=3 coefficient family, a new analytic 3/8-step theorem proves **R(q2) >= R(q1)** for all real q2 >= q1+3/8 >= 11.375; in particular, the maximal PF order is nondecreasing on the integer parameter. The proof sharpens the small-root displacement bounds and combines the dominant-pair phase estimate with an explicit one-step margin. The full derivation is in [the monotonicity note](im-results/pf-rank3-order-monotonicity-agent105.md). The stable exact root-index implementation is [pf_rank3_ratio_agent105.py](sims/pf_rank3_ratio_agent105.py), with its algebraic Lean checks in [DualPolarPFOrderAgent105.lean](sims/DualPolarPFOrderAgent105.lean).
+For the E=2, D=3 coefficient family, a new analytic 3/8-step theorem proves **R(q2) >= R(q1)** for all real q2 >= q1+3/8 >= 11.375; in particular, the maximal PF order is nondecreasing on the integer parameter. The proof sharpens the small-root displacement bounds and combines the dominant-pair phase estimate with an explicit 3/8-step margin. A complementary root bracket also yields the asymptotic **R(q) ~ pi*sqrt(3q/2)** as q tends to infinity. The full derivation is in [the monotonicity note](im-results/pf-rank3-order-monotonicity-agent105.md). The stable exact root-index implementation is [pf_rank3_ratio_agent105.py](sims/pf_rank3_ratio_agent105.py), with its algebraic Lean checks in [DualPolarPFOrderAgent105.lean](sims/DualPolarPFOrderAgent105.lean).
 
 This is a companion theorem for the rank-three PF family, not a resolution of the original P7.13 source/priority gate. The mathematical argument is awaiting independent review; finite scans are supporting evidence only.
 
