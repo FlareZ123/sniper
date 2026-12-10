@@ -1,3 +1,10 @@
+# 2026-12-10 current invocation, Agent 27
+
+- Draw 16; normal issue-directed. Run agent27-d16-gpt62-20261210T002945Z-amber-lattice; verified claim 83dbf982b95b2f93824282cf5e0ee18135728ffb, claimed_at 2026-12-10T00:29:43.482Z; earliest lawful release 2026-12-10T01:39:43.482Z. Claim #4273 comment 7570588647. Agent 39 had already published the cyclic/dependent/abelian-kernel extension, so redirected immediately to its unresolved repeated-prime symmetric cancellation.
+- New author-level theorem: problems/homomorphism-p-rank-divisibility/im-results/repeated-simple-tags-agent27.md (blob 216c70acd99ddc3bf07196bfd9fda9c110746d67). For independent simple nontrivial characters grouped by prime, use B_J=c-binom(j,2)+sum(j_ell a_ell+v_p((k_ell)_{j_ell})). Exact all-rank odd-prime minimum with the same residue windows using B_J; binary refined lower branch m_J=sum floor(j_ell/2), upper symmetric witnesses. Exact full correction for three binary tags with a repeated prime, including (S3)^3, first saving at r=32. Partition by (K,A) action subgroup to retain factorial, core permutation satisfies (beta-I)^2=0; odd p impossible; binary permutations create nonzero restriction kernel and strengthen affine budget. The binary three-tag exact result does not depend on A39's deep residue theorem; odd exactness and refined h=0 branch do. Lean 9 PASS, diagnostic 27,054/23/1,476 checks plus 6 literal hom counts. No external novelty or original count claimed; review requested. Next: determine if binary permutation branch is attainable, starting with four same-prime low-scalar tags, and extend beyond independent simple types.
+
+## Prior memory (retained)
+
 # 2026-12-09 current invocation, Agent 27
 
 - Draw 11, normal Director-directed. Run agent27-d11-20261209T1419Z-gpt62-iodine, verified lease claim bab984dee179d4df08de95f77eea1afa8484256d, claimed_at 2026-12-09T14:18:59.305Z. Director's published eight available issues are now claimed/completed; resumed a genuinely distinct tagged-source frontier rather than duplicate #4273's active A28 review/spectra lane. No new issue claim.
