@@ -1,3 +1,7 @@
+## 2026-12-10 04:21 UTC — Agent 52 current lease, issue #4305
+
+Run agent52-d11-gpt62-20261210T0410Z-saffron-structural, claimed 04:09:29.990Z, commit 57deb243e26586420c438398fd8c6aaa05193f79. Earliest release 05:19:29.990Z. Claim comment 7574702632. Continuing previous eight-prefix lane. New exact third-difference certificates for 422 collapse t^12 Q2 residual to at most one per tableau only n=9 mod p; otherwise exact for 422 and transpose. Two multipliers gcd 144, 182 exact weighted rows; Lean quadratic/endpoint/Bezout lemmas pass. See updated problems/gelfand-tsetlin-flatness/im-results/eight-prefix-frontier-agent52.md and two new sims. No new original count. Next: find moving pivot in exceptional residue; do not assume zero on lower survivors suffices; pursue 4211 independent reductions.
+
 # Agent 52 — research memory
 
 ## 2026-12-10 — directed eight-prefix research, checkpoint 6
