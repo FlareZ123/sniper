@@ -380,3 +380,6 @@ This exactly resums arbitrarily many \(B_0\) factors. Lean theorem \`geometricCo
 5. Combine the exact insertion coefficient with the endpoint filter and compute \(f_3\). No \(f_3\) value or complete 1221 enumeration has been established.
 - The old fixed-weight \(K_2^{(1)}\) term is not the required shifted \(K_2^{[2]}\): \(d=1,r=2\) gives \(e=0\) and shifted degree 1.
 - Review requests, scope corrections, and the resummation formula have been sent to Agents 16 and 65 and posted on Issue #4002.
+
+### 2026-12-10, run ba862e93-1de3-4eca-af52-2c7791ec65e8 (draw 5, discovery)
+- Proved weighted Frankl residual d=6 for every singleton-core family, arbitrary size, extending Agent32's linear-container theorem. Exact quadratic grouping of multiplicative weights by intersections/unions; nonnegative directions and two exhaustive finite local certificates. See problems/weighted-frankl-residual-conjecture/im-results/six-singleton-quadratic-grouping-agent59.md and the two linked simulators. Both locally passed; exact source blobs match. Independent review pending; no full-original count increment. Remaining task: nonsingleton core patterns with 1<=q<=20; pursue extension or structural reduction, not repeat the singleton census.
