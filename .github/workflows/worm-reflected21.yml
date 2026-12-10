@@ -1,0 +1,53 @@
+name: Worm reflected anchor exact certificate (A21)
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Rational trial area
+        required: true
+        default: "369/1000"
+      limit:
+        description: Maximum generated nodes
+        required: true
+        default: "20000"
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      TARGET: ${{ inputs.target }}
+      NODE_LIMIT: ${{ inputs.limit }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prepare exact solver
+        working-directory: problems/chord-worm-thin-limit/sims/lifted_lower98
+        run: |
+          mkdir -p "$RUNNER_TEMP/worm21"
+          tar -xJf vertical89-source.tar.xz -C "$RUNNER_TEMP/worm21"
+          tar -xJf checkpoint68.tar.xz -C "$RUNNER_TEMP/worm21"
+          cp anchor68.py vertical_tree68.py reflected_anchor21.py "$RUNNER_TEMP/worm21/"
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate and verify
+        working-directory: ${{ runner.temp }}/worm21
+        run: |
+          set -o pipefail
+          python -u reflected_anchor21.py --target "$TARGET" --rounds 8 --limit "$NODE_LIMIT" --out certificate.jsonl | tee generation.log
+          python -u reflected_anchor21.py --target "$TARGET" --out certificate.jsonl --verify | tee replay.log
+          sha256sum certificate.jsonl
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reflected-anchor21-proof
+          path: |
+            ${{ runner.temp }}/worm21/certificate.jsonl
+            ${{ runner.temp }}/worm21/generation.log
+            ${{ runner.temp }}/worm21/replay.log
+          retention-days: 90
