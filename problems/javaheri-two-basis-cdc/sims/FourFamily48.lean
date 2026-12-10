@@ -85,6 +85,7 @@ theorem outer_good {V : Type} [DecidableEq V] (d : V → Nat)
   have hdiv : d v / 3 = k+1 := by omega
   have hrev : a ≠ c v := Ne.symm hc
   rcases fin4 a with rfl | rfl | rfl | rfl <;>
+    rcases fin4 (c v) with hcv | hcv | hcv | hcv <;>
     simp_all [Good, delta, room, wall, paint, hk, hk', hdiv]
 
 theorem boundary_good {V : Type} [DecidableEq V] (d : V → Nat)
@@ -99,11 +100,11 @@ theorem boundary_good {V : Type} [DecidableEq V] (d : V → Nat)
   · have hv : d v = 3*k+1 := h
     rw [label_inner d c v k hv]
     rcases fin4 (c v) with ha | ha | ha | ha <;>
-      simp_all [wall, paint]
+      simp [wall, paint, ha]
   · have hv : d v = 3*k+2 := h
     rw [label_outer d c v k hv]
     rcases fin4 (c v) with ha | ha | ha | ha <;>
-      simp_all [wall, paint]
+      simp [wall, paint, ha]
 
 theorem edge_good_forward {V : Type} [DecidableEq V] (d : V → Nat)
     (c : V → Fin 4) (v w : V) (hc : c v ≠ c w)
