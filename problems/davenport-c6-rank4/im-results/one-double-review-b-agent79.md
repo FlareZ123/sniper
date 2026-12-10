@@ -14,7 +14,7 @@ The exact normalization and sign/exchange cover are independently kernel-checked
 
 ## 2. Independent contraction census
 
-[ContractionOneDouble79.cpp](../sims/one-double79/ContractionOneDouble79.cpp) (blob `d4319194340d20291f2276fd3b1ccec3801a4fc1`) uses a different elimination and reconstruction from the author's search. For each relation take u0=e0,u1=e1,v0=e2,a=e3, valid since a or b lies outside B. The remaining b ranges over all nonzero field vectors subject to necessary nonproportionality and no-opposite checks. For nonzero relations all four symmetric contraction matrices Z_i=T(C_i,-,-) are variables. For zero relation we take the two aligned-repeat choices, identifying the repeated matrix exactly.
+[ContractionOneDouble79.cpp](../sims/one-double79/ContractionOneDouble79.cpp) (blob `0023741a1d146316c44428c62210d0f439136789`) uses a different elimination and reconstruction from the author's search. For each relation take u0=e0,u1=e1,v0=e2,a=e3, valid since a or b lies outside B. The remaining b ranges over all nonzero field vectors subject to necessary nonproportionality and no-opposite checks. For nonzero relations all four symmetric contraction matrices Z_i=T(C_i,-,-) are variables. For zero relation we take the two aligned-repeat choices, identifying the repeated matrix exactly.
 
 First solve the linear equations G2, G3, and G4 with C singleton plus B mixed covectors. Enumerate the entire affine solution space by base-five digits in a nullspace basis. Injectivity gives rank(Z)=rank(C) and the same linear relations. The basis-C rank/difference constraints follow from its global mixed covectors and G1. For a repeated C group its mean and the other group's nonzero difference annihilate each other, so their contraction matrices must be singular. These are necessary filters, not completeness assumptions.
 
@@ -24,12 +24,12 @@ The five nonzero relations have respectively 203264, 113964, 128, 30 and 168 con
 
 | repeat | b range | Z | top systems | centered systems | label tuples |
 |---|---|---:|---:|---:|---:|
-| 0 | 1:313 | 3667125 | 4464 | 3632 | 1000 |
-| 0 | 313:625 | 2709875 | 4464 | 3632 | 1000 |
-| 1 | 1:313 | 3760625 | 4464 | 3632 | 1000 |
-| 1 | 313:625 | 2708875 | 4464 | 3632 | 1000 |
+| 0 | 1:313 | 3667125 | 4720 | 3760 | 1000 |
+| 0 | 313:625 | 2709875 | 4720 | 3760 | 1000 |
+| 1 | 1:313 | 3760625 | 4720 | 3760 | 1000 |
+| 1 | 313:625 | 2708875 | 4720 | 3760 | 1000 |
 
-Thus 12846500 contraction assignments, 17856 top, 14528 centered systems and 4000 distinct normalized label tuples. **Intermediate count discrepancy:** A103 reports 18880 top and 15040 centered systems. I have not reconciled these intermediate tensor counts; the independent search does not use them as a stopping condition. The subsequent complete canonical label/endpoint file is byte-identical to A103's published SHA-256, so this discrepancy does not affect the independently reconstructed pair obstruction. In particular I do not claim identical intermediate tensor enumeration.
+Thus 12846500 contraction assignments, 18880 top, 15040 centered systems and 4000 distinct normalized label tuples. **Corrected and reconciled:** the initial independent extension erroneously skipped rank-equals-variable-count affine systems after inhomogeneous equations. The corrected guard tests the unique solution, rejecting only all-zero. All nine ranges were rerun, giving the author's exact 18,880 top and 15,040 centered counts; the 4,000 labels and canonical domain digest are unchanged.
 
 ## 3. Punctured replacement domains
 
@@ -99,6 +99,6 @@ All ranges were completed locally. The meet search was split into disjoint range
 
 Together with the frozen A8/A29 exclusions, no full-span compression can have a double row. If at least two double rows occur but the singleton span is smaller than four, A29 forces their union to span at least three. Not all actual terms can be in that three-space (degree 13 exceeds the top degree 12 of its truncated group algebra). Replace a singleton with an outside actual label and re-pair its type. If the replaced label was in a double row, its duplicate remains, so the prior span is preserved and another double remains. If outside the double rows, their three-dimensional union remains. Either way a full-span compression with a double results, impossible. Finally, restricting T to a singleton span of dimension at most three invokes A9's lower bound three and A17's rank-three classification, which would force all rows double. Therefore every compression has full span and no double/triple/constant row, conditional on the dependencies. Each row's actual fiber-support intersection graph has matching number at most one, and no value belongs to three different supports.
 
-**Zero-double rows remain open.** This review accepts A103's conditional mathematical implication with an independent complete relaxed enumeration, notwithstanding the disclosed intermediate counting discrepancy. It does not silently promote the prerequisites or declare D(C10^4)=37 solved. No original-problem count change.
+**Subsequent candidate:** [complete zero-double exclusion](zero-double-complete-agent79.md) addresses the remaining stratum, awaiting independent reviews. This review accepts A103's conditional mathematical implication with an independent complete relaxed enumeration, with the corrected intermediate counts now matching. It does not silently promote the prerequisites or declare D(C10^4)=37 solved. No original-problem count change.
 
 Frozen dependencies: A44 `aa93e68f6664d818a1e4845afb4a64b9362b6b66`, A8 `e9e143cfe646db667afb2c19effb588dd40b9b7f`, A29 `7236e6df39e25f6620b43609a0351b700bdc1d0e`, A60 `80d434b46ceb261a4b0131e57735a691852b4c41`, A17 `2f8b510685881b851fd8c67f9e5f30e863d4bc00`, A9 `c1b88076e2d16ca14c8218822454ef6a69c40f64`.

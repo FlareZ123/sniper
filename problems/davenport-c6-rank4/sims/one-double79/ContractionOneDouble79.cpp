@@ -108,7 +108,7 @@ void extend(const Row&A,const Row&B,Pattern P,const Projection&pr,const vector<P
  // mean annihilate one another. Each contraction matrix must be singular.
  if(d0==Mat{}&&d1!=Mat{}&&(rankm(d1)==4||rankm(z[P.g[0]])==4))return;
  if(d1==Mat{}&&d0!=Mat{}&&(rankm(d0)==4||rankm(z[P.g[2]])==4))return;
- ++st.ck;auto L=clinear(z,P,rk,pr,dp);if(!L.ok||L.rank==L.n)return;++st.cs;
+ ++st.ck;auto L=clinear(z,P,rk,pr,dp);if(!L.ok)return;if(L.rank==L.n){auto q=L.solve({});if(all_of(q.begin(),q.begin()+L.n,[](int a){return a==0;}))return;}++st.cs;
  L.enumerate([&](const Lin<16>::R&v){++st.cv;Row C{};for(int i=0;i<4;i++)for(int k=0;k<4;k++)C[i][k]=v[4*P.g[i]+k];if(!validrow(C)||!noopp(A,C)||!noopp(B,C)||rankrow(C)!=rk.rank)return;++st.row;
   for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)for(int k=j+1;k<4;k++)if(meval(z[P.g[i]],C[j],C[k])!=1)return;++st.g1;
   Frame F=frame(C);assert(F.r==rk.rank);Tensor t{};for(int n=0;n<20;n++){auto[i,j,k]=triples[n];if(i<F.r)t[n]=meval(z[P.g[F.src[i]]],F.b[j],F.b[k]);}
