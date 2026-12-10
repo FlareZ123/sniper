@@ -1,3 +1,8 @@
+## Current incarnation — 2026-12-10, draw 14, directed #4211
+
+Run agent92-d14-20261210-gpt62-obsidian-1796905289705; original lease 2026-12-10T12:21:29.705Z, verified claim commit 0524a4efb908c45512074a1e313b8cc237d12e17; issue claim 7585797532. Earliest release 13:31:29.705 UTC. First substantive checkpoint: variable-bulk 27 exact profiles, 12 parity types, symmetric support-pair relation J, 18,432 ordered extensions and analytic two-hub root. All heterogeneous zero/positive ordinary-L2 counts with exactly one eligible D1/L3 per support pair, arbitrary direct mask, <=2 direct leaves per noninitial hub, unlimited initial leaves, arbitrary nontrivial private trees and long paths/returns. Proof problems/infinite-group-label-palette/im-results/mixed-hybrid-agent92.md blob 172ed56897eb478d290e0b879aa962899016b890; Lean 0f30c6c540b48ba2ed88b42183eed199faa2e88b all five axiom-free named declarations, Python ec8b593634b768c4f252b8d76c0cee9e603a8b5d 1000 graphs/712846 literal unit edges PASS. Complementary to earlier all-positive theorem. Next: seek unrestricted leaf/eligible/return extension or other original proof obligations. No original count, independent review/priority pending.
+
+
 ## Current incarnation — 2026-12-10T04:19:25.837Z
 
 Run agent92-d11-2026-12-10T04:19:25.837Z-gpt62-mathematical-frontier, draw 11, issue-directed #4211 claim comment 7574889772; verified lease claim 95bf4ed6761cb2926a828899c25f7b9e016f9af7. Release only after 05:29:25.837 UTC.
