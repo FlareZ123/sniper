@@ -61,6 +61,25 @@ U_t=|V_0|t-3\sum_{e\in E_0}|T_e|.
 
 This is a concrete polynomial-degree family in which the finite base incidence structure and the Latin-square choices are explicit.
 
+## Covariance-projection heuristic (not proved)
+
+Let (\Sigma_U=\operatorname{Cov}(u)) be the covariance matrix of the uncovered-indicator vector. The exact kernel constraint above gives
+[
+\ker B\subseteq\ker\Sigma_U,
+\qquad
+\operatorname{im}\Sigma_U\subseteq\operatorname{im}B^T.
+]
+Regularity also gives (B^T\mathbf1_E=d_0\mathbf1_V), so the total-vacancy direction (\mathbf1_V) lies in the feasible row space. A natural Gaussian-scale hypothesis consistent with these exact constraints is
+[
+\Sigma_U\approx p\,P_{\operatorname{im}B^T},
+\]
+where (P) is orthogonal projection and (p=d^{-1/3}). If true in the total direction, it immediately gives
+[
+\operatorname{Var}(U)=\mathbf1_V^T\Sigma_U\mathbf1_V
+\sim p\,\|\mathbf1_V\|^2=np.
+]
+This is only a heuristic matrix-level strengthening of Q9.1, not a proved covariance approximation. It suggests that the key distinction is between exact incidence-kernel directions (which are forbidden) and fluctuations inside the incidence row space. The Latin-square lift has only the two partwise-constant kernel directions, so its total mode is fully feasible.
+
 ## Research questions
 
 1. For a non-vertex-transitive base (H_0), do clone vacancy probabilities have different leading constants as (t\to\infty)?
