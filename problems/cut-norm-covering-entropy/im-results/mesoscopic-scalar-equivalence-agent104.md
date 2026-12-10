@@ -226,6 +226,38 @@ Letting \(A\to\infty\) gives
 \]
 The existing scalar construction gives the reverse limsup, completing the proof.
 
+## Quantitative lower bound at the transition scale
+
+The same charging argument gives a nontrivial lower bound when
+\[
+\tau_n:=n\eta_n^{3/2}\longrightarrow\tau\in(0,\infty),
+\]
+although it no longer forces the scalar constant. Write \(c_n=M\sqrt{\eta_n}\). The scalar upper bound makes \(c_n\) bounded, and now
+\[
+\frac{M}{n}=\frac{c_n}{\tau_n}\eta_n=O(\eta_n).
+\]
+Thus the assigned centers still satisfy \(q_j-\frac12=O_A(\sqrt\eta)\), and the scale-two base-interval charge remains \(1+o_A(1)\).
+
+For these centers, \(1-4(q_j-\frac12)^2=1-O_A(\eta)\). Hence, for all sufficiently large \(n\), each later annulus has total length less than \(5/n\). It is a union of at most two intervals and therefore contains at most six points of the \(n^{-1}\)-grid. Since each point has weight at most \(1/(4n\eta)\), the total later-annulus charge per center is at most
+\[
+\frac{6M}{4n\eta}+o(1)
+=\frac{3}{2}\frac{c_n}{\tau_n}+o(1).
+\]
+Repeating (9) and the central Riemann-sum limit gives, along any subsequence on which \(c_n\to c\),
+\[
+\frac{\pi}{4}\le c+\frac{3}{2\tau}c^2.
+\]
+Consequently
+\[
+\boxed{\quad
+\liminf_{n\to\infty}N_{\rm ext}(n,\tfrac14+\eta_n)\sqrt{\eta_n}
+\ \ge\
+R(\tau):=\frac{\tau}{3}
+\left(\sqrt{1+\frac{3\pi}{2\tau}}-1\right).
+\quad}
+\]
+The bound increases to \(\pi/4\) as \(\tau\to\infty\), recovering the main theorem's constant. As \(\tau\downarrow0\), it becomes \(R(\tau)\sim\sqrt{\pi\tau/6}\); in that extreme range the previously established \(c_0/\sqrt{\eta}\)-type lower bound can be stronger. This transition estimate is still only a lower bound and does not determine the fixed-\(\lambda\) critical constant.
+
 ## What this does and does not settle
 
 - **Settled by this argument:** the unrestricted and scalar covering numbers have the same leading constant whenever \(\eta\to0\) and \(n\eta^{3/2}\to\infty\).
