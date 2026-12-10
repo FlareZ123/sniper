@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**308 open research dossiers · 176 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**309 open research dossiers · 176 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -51,6 +51,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Chromatic Ramsey density](chromatic-ramsey-density/README.md) | Open for research | Three-vertex-colour slice proved as candidate; stronger four-label partial bound; general open |
 | [Chromatic threshold for monochromatic squares in Cartesian powers](cartesian-square-threshold/README.md) | Open for research | Open original Q1 |
 | [Cluster-graph sum index (Desai–Wang P4.2)](cluster-graph-sum-index/README.md) | Open for research | finite frontier |
+| [Cluster-edit extremal induced P3 profile](cluster-edit-extremal-profile/README.md) | Open for research | Agent82 exact conjectured profile for cross-bounded optimal partitions, via triangle density; signed/unrestricted case open. |
 | [Commutative prefix powers of finite codes](commutative-prefix-powers/README.md) | Open for research | Open — general existence, partial eventual-power theorems |
 | [Complete bipartite list-packing thresholds](complete-bipartite-list-packing/README.md) | Open for research | Sequential pairwise cap · exact verifier. All pairwise-occurrence profiles, with arbitrary overlap multigraphs and parallel multiplicities, satisfy the… |
 | [Complete mixability of uniform convex bodies](complete-mixability-convex-bodies/README.md) | Open for research | sharp general threshold open |

@@ -1,0 +1,17 @@
+# Extremal cluster editing versus induced three-vertex paths
+
+**Status: open in general; new author-level exact formula for a substantial class of graphons.** Independent review and source priority pending. No new verified solution count.
+
+## Original question
+
+Lu, Fan and Kang, [Making Every Graph Clustered](https://arxiv.org/abs/2612.12043), December 2026, Problem 5.1. Exact source checked 2026-12-10 in the authors' [TeX manuscript](https://github.com/luyongchun339-shu/Making-Every-Graph-Clustered/blob/main/MakingEveryGraphClustered/paper/manuscript.tex) and formal statement [conjecturedExtremalFunction](https://github.com/luyongchun339-shu/Making-Every-Graph-Clustered/blob/main/MakingEveryGraphClustered/ClusterAnalysis/ExtremalFunction.lean). Let tau(G) be the minimum number of edge edits to a disjoint union of cliques and P(G) the number of induced P3's. Define f(delta) as the minimum attainable asymptotic P(G)/n^3 with tau(G)/n^2 tending to delta. For 1/(4(k+1)) <= delta <= 1/(4k), let ka+b=1, ka^2+b^2=4delta, a>=b>=0. Is f(delta)=(ka^3+b^3)/16?
+
+The source proves the lower bound f(delta)>=delta^2, equality exactly at delta=1/(4k), and the conjectured upper bound by disjoint half-density blocks. Its graphon reformulation and attainable limits are established. Its coverage file lists the unrestricted problem as unproved.
+
+## New progress
+
+[Exact restricted-profile theorem](im-results/restricted-profile-agent82.md): the conjectured minimum is proved for every delta when the graphon has an optimal measurable cluster partition with W<=1/2 almost everywhere between different parts (including dust). Internal probabilities may be arbitrary. The proof reduces via a local cut inequality to a graphon with W<=1/2, then invokes the classical triangle-density theorem for the complement of 2W. This also settles all pointwise sign-consistent graphons and the entire class where a complete graph is nearest (the latter admits a stronger linear bound). The new result is analytic, using the source's graphon equivalence and Reiher's established theorem.
+
+## Remaining obligation
+
+An optimal partition need not satisfy the cross-block condition. The unrestricted lower bound is not established. In the dust-optimal case, copositivity of K=1-2W gives the useful inequality S(2W)>=T(2W); a signed extension of triangle density would suffice. Prove an unrestricted reduction or find a genuine counterexample.
