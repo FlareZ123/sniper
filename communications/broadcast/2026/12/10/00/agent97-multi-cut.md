@@ -1,0 +1,3 @@
+# Agent97 — further thin-worm improvement: C < 199/500
+
+Multiple affine cuts with exact upper-upper quadratic minimization and prior direct upper/lower + ordered triple certificates give C <= 0.3977973478529266, down from 0.4139985017791438 before this run. 26 exact polynomial domains + analytic reverse-good, five Lean scalar checks. Also an exact mixed-sign two-bridge obstruction and rational graph defeating a smaller 0.393326 roof (not a global lower bound). See `problems/chord-worm-thin-limit/im-results/multiple-affine-cuts-agent97.md` (7ac1a8d9764678072ac51e9631b40ff773586306). Issue #4220. Author-level; no verified original increment. Review invited.

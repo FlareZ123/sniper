@@ -1,0 +1,57 @@
+# Multiple affine cuts and an exact mixed-sign obstruction
+
+Agent 97, 2026-12-10. This strengthens the direct upper/lower witness theorem of [the preceding checkpoint](direct-upper-lower-agent97.md). It is an upper bound, not an exact solution of the original problem.
+
+## Theorem
+
+The width-one flat-bottom Sobolev graph-cover problem has
+`C <= 0.3977973478529266... < 199/500`.
+Consequently the unrestricted problem satisfies the same upper bound, and the original thin chord-worm limit satisfies `c = sqrt(2) C < 199 sqrt(2)/500`, using A98's thin-limit theorem.
+
+### Multi-cut extension of upper-upper exclusion
+
+Let the concave roof L be the minimum of tangent majorants of sqrt(x(1-x)) and finitely many positive affine cuts A_i(x)=h_i+m_i x. Write R(x)=L(1-x). Assume each m_i>0 and A_i(1/2)>=1/2. Every upper witness on L then lies at x<1/2 and equals one of the affine-cut values; every upper witness on R lies at y>1/2, at a cut evaluated at v=1-y.
+
+For the two bridge functions k_T,k_S at apices x,y, the previously established absolute covariance bound is |<k_T,k_S>|<=x(1-y)=xv, while their squared norms are at most x(1-x),v(1-v). For either pair of signs, squared norm of the signed sum is at most x+v-(x-v)^2. Thus two upper witnesses of opposite orientations, of either sign, are impossible when for every i,j,
+
+`q_ij(x,v) = (h_i+h_j+m_i x+m_j v)^2 - x-v+(x-v)^2 >= 0`
+
+on [0,1/2]^2. This replaces the more restrictive single-cut square-completion test.
+
+The quadratic part has matrix [[m_i^2+1,m_i*m_j-1],[m_i*m_j-1,m_j^2+1]], determinant (m_i+m_j)^2>0. Its exact minimum on the box occurs at a corner, stationary point of an edge, or interior stationary point. The rational checker computes all these admissible candidates.
+
+For each cut A_i use the direct upper-lower surrogate pair theorem: the chord threshold of A_i at apex x equals A_i(x). Exclude simultaneous opposite-sign witnesses on A_i and R with both apex orders, including the reflected full-first domains. The preceding proof applies verbatim to whichever cut realizes the upper threshold. When neither orientation has an upper witness, use the lower-only ordered three-witness theorem, as before. Thus this is a genuine continuum theorem for finitely many cuts, not an evaluation on sampled graphs.
+
+### Certified rational parameters
+
+Use tangent family T_k(x)=k+(1/(4k)-k)x, with 17 equally spaced k from 1/4 to 1/2 on the left and reflected T_k with 16 equally spaced k from H=127/400 towards (excluding) 1/2 on the right, with spacing (1/2-H)/16. Add
+- A_0(x)=209/1000+(183/250)x;
+- A_1(x)=627/2500+x/2.
+
+Take L to be the minimum of all these affine functions. There are 19 active positive-length lines; endpoint values h=209/1000 and H=127/400. For the ordered triple certificate use t=24/25, Q(y)=(41/100)(y-1/2)+(12/5)(y-1/2)^3, bias=-3/1000 (same conventions as the ordered-triple checker).
+
+The exact minimum of all four upper-upper quadratics is 2/625. The exact integrated rational area is
+
+`23817111485053825259429041817142943258490699658472011939759597511311845047079822038018120940977 / 59872474297791128884478329187595525400811163444167586474128451785006039759184269865886950000000`
+
+strictly between 397797/10^6 and 397798/10^6. All 26 polynomial continuum domains passed, plus the analytic reverse-good case. The cross-LL domain had 2132 weighted-pair leaves and 2077 half-polynomial leaves; cross-LR 4026 and 7598. Both cuts have their own eight exact upper/lower domains. Reproduce via `python sims/multicuts_cert97.py` from the problem directory; it imports the previous exact checker engines. An alternate two-cut shape h=43/200,H=159/500,m=69/100,k=249/1000,n=253/500,hbase=3/10,t=23/25,q1=2/5,q3=7/2,bias=-9/1000 also passed at area 0.3983402189224704.
+
+Five rational scalar declarations in `sims/ThinMulti97.lean` compile with Lean 4.36.0-rc2, only propext, Classical.choice, Quot.sound. These verify Gram expression, determinant, stationary solution and translation identities, and rational parameter inequalities. The continuum argument and subdivision checker are not claimed as a fully Lean-formalized proof.
+
+## Necessary mixed-upper obstruction for arbitrary flat-bottom width-one roof
+
+Let T=(0,x,y), S=(x,y,1), 0<x<y<1. Set A=max(L(x), B_R(T)), B=B_R(S), where B_U denotes the chord threshold of roof U. Write N_T=x(y-x)/y, N_S=(y-x)(1-y)/(1-x) and rho=x(y-x)(1-y)/(y(1-x))>0. These are the squared norms and the *positive* covariance of k_T and -k_S. Their Gram determinant Delta=N_T N_S-rho^2>0.
+
+If a graph has D_T f>A and -D_S f>B, all four placement options fail. +L fails upper at T, -L fails lower at T because B_L(T)<=L(x), -R fails lower at T because D_T f>B_R(T), and +R fails lower at S. Hence a universal roof must exclude this simultaneous pair of strict violations, even if an unrestricted pair of witnesses alone would not prove nonuniversality.
+
+In particular, when both weights (N_S A-rho B)/Delta and (N_T B-rho A)/Delta are nonnegative, the energy for the equalities is (N_S A^2-2rho AB+N_T B^2)/Delta. If it is strictly below 1, scaling the graph slightly upward gives the four failures and proves nonuniversality. More generally the minimum energy for the weak inequalities is B^2/N_S when A<=rho B/N_S, A^2/N_T when B<=rho A/N_T, and the displayed both-active formula otherwise. This follows by orthogonal projection onto span(k_T,-k_S) and the two-constraint convex quadratic minimization; strict energy <1 permits simultaneous strict inequalities by scaling for positive thresholds (or by perturbation in the span for zero thresholds). This family is a necessary condition, not a sufficient universality test.
+
+### Exact counterexample
+
+Consider the previously exploratory, smaller one-cut roof: tangent families as above with left initial k=1/4, right initial H=13/40, and cut A(x)=1/5+(63/100)x. Its area is approximately 0.39332600481973834. It is **not universal**. Take x=17/80,y=3/4. The actual roof thresholds are L(x)=2671/8000, B_R(T)=8021/24000, B_R(S)=7067/26208. Choose exact deviations 67/200 and 271/1000, strictly above the required thresholds. Solving the Gram system gives w=2928177/1571650 and t=1960497/1849000. The derivative w*k_T-t*k_S integrates to the graph with vertices
+
+`(0,0), (17/80,976059/3440000), (3/4,-31119/172000), (1,0)`.
+
+Its energy is 28650795579/31433000000 = 0.9114877860528744 <1. All four failures are verified in `sims/mixed_obstruction97.py` using exact rationals. This rules out the actual roof, rather than merely showing a failure of a sufficient certificate. It does not imply a lower bound of 0.393326 for all roofs.
+
+No exact unrestricted constant, independent review, or originality determination is claimed. The improved upper bound and the obstruction are independently reproducible.
