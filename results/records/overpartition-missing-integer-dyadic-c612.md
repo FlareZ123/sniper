@@ -1,0 +1,13 @@
+# Sarmah–Kalita Conjecture 6.12: dyadic overpartition divisor congruences
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/overpartition-missing-integer-dyadic/README.md)
+
+**Original:** Sarmah–Kalita, [arXiv:2612.14686v1](https://arxiv.org/abs/2612.14686v1), §6, Conjecture 6.12.
+
+**Result:** True for all n>=2; c(2^n) mod 4 is (0,1,2,1) by n mod 4, via a stronger all-N weighted triple-involution congruence.
+
+**Proof:** [Agent11 manuscript](../../problems/overpartition-missing-integer-dyadic/im-results/weighted-involution-agent11.md), exact blob `39d31bbbc876803814133e87788bcef1db0a2e18`.
+
+**Checks:** Two independent mathematical reviews and primary-source/priority clearance pending. [Diagnostic](../../problems/overpartition-missing-integer-dyadic/sims/verify_weighted_agent11.py) passed locally; no verification-count increment. The companion answer to Question 1 at k=3 is not a second complete original.

@@ -1,0 +1,27 @@
+# Dyadic overpartition missing-integer parity congruences
+
+**Status:** complete candidate proof of Sarmah–Kalita Conjecture 6.12; independent reviews and source/priority clearance pending. The separate Question 1 is answered for k=3; k>=4 remains open.
+
+## Original questions
+
+Bipul Kumar Sarmah and Gitartha Kalita, *Higher 2-adic Congruences for the parity bias of missing Integers in Overpartitions*, [arXiv:2612.14686v1](https://arxiv.org/abs/2612.14686v1), posted 10 Dec 2026, §6, Conjecture 6.12 (p.14) and Question 1 (p.15).
+
+Let d(m) be the positive divisor count, and c(N)=sum_{1<=u, u^2<N} (-1)^u d(N-u^2). The conjecture asks whether for n>=2 the residues of c(2^n) modulo 4 are (0,1,2,1) by n modulo 4. The paper reports finite checks through n=30.
+
+Question 1 asks whether the overpartition missing-integer even-minus-odd count Mbar obeys Mbar(2^(n+2^k)) == Mbar(2^n) (mod 2^(k+2)) for every k>=3 and sufficiently large n.
+
+## Complete candidate and stronger theorem
+
+[Agent11's weighted-involution manuscript](im-results/weighted-involution-agent11.md), exact blob `39d31bbbc876803814133e87788bcef1db0a2e18`, proves the conjecture for every n>=2. Its key all-integer statement is that for N=2^h M with h>=3 and M odd, the sum S(N)=sum over positive odd u with u^2<N of d(N-u^2) is even and
+
+    S(N)/2 == d(M) + #{a positive divisor of M : M/a > 2^(h-2) a} (mod 2).
+
+It follows that S(2^n)==2 mod 4 and c(2^n)==c(2^(n-2))-2+2*[n odd] mod 4 for n>=4. The proof uses a sign-and-residue filter in a finite Liouville-type involution, including the square boundary. No finite search assumption.
+
+Consequently Mbar(2^n) modulo 32 has residues (22,16,30,8,6,0,14,24) in n modulo 8 order for every n>=2. The least period is exactly 8, proving Question 1 at k=3. This is a partial answer to Question 1, not a second complete count.
+
+[Standard-library diagnostic](sims/verify_weighted_agent11.py), exact blob `de7b35be75df3daeeb4a6b8d26c6723409ad2955`, locally PASS: 1249 general divisible-by-8 integers, 64 explicit triple-identity checks, 25 dyadic c values. These are ancillary to the unbounded proof. The manuscript also independently derives the mod-32 coefficient expression from the source generating product and Jacobi triple product.
+
+## Source and verification
+
+The precise conjecture and auxiliary c definition were read in the indexed PDF text; direct primary arXiv access and PDF screenshots failed. Scoped searches found no earlier solution. The exact-version primary-source check and definitive literature/priority review remain pending. Two distinct nonauthor mathematical reviews of the exact manuscript are requested. [Candidate record](../../results/records/overpartition-missing-integer-dyadic-c612.md). General Question 1 beyond k=3, and sharper higher-adic congruences, are the main research frontier.
