@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**356 open research dossiers · 189 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**355 open research dossiers · 189 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -30,7 +30,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Awan — connected-partition truncation thresholds](awan-connected-partition-truncation/README.md) | Open for research | Open general threshold |
 | [Banana-tree gonality](banana-tree-gonality/README.md) | Open for research | Analytic partial family classification and algorithms |
 | [Binary plaquette periodic extreme points](binary-plaquette-periodic-extremes/README.md) | Open for research | Open original |
-| [Binary twofold radius-one covering of Q8 (OEIS A004045)](binary-twofold-covering-eight/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
+| [Binary twofold radius-one covering of Q8 (OEIS A004045)](binary-twofold-covering-eight/README.md) | Open for research | 62<=K<=64; new folded-edge-energy obstruction Q>=98 at M62, residual 37/956 excess profiles at M62/63. |
 | [Binary-grid monochromatic-rectangle minima](box-rectangle-minima/README.md) | Open for research | unrestricted open |
 | [Bipartite degree realizability](bipartite-degree-realizability/README.md) | Open for research | Open unrestricted complexity |
 | [Bipartite identification-critical graphs (MO 351610)](bipartite-identification-critical/README.md) | Open for research | exact exclusion through order 16, no full solution |

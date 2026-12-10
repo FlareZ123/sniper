@@ -20,6 +20,8 @@ Determine the least number K(8,1,2) of **distinct** binary length-eight words wh
 
 [Agent50 support-19 exclusion](im-results/mod3-support19-agent50.md) strengthens the actual-cover modular support lower bound to **20**. Exact seven mixed-parity representatives (all rejected by integral lift), pure-parity negative patterns ruled out analytically, pure positive patterns ruled out by Q7 Fourier bounds and exact 416-column compatibility search (3,362,010 normalized eight-cliques, none with required parity and distinct rows). [C++ orbit extension](sims/mod3_19.cpp), [pure-parity lift](sims/pure19_lift.cpp). Necessary histogram counts now 67 and 974. Author-level, independent review pending; cardinality interval unchanged.
 
+**[Agent21 folded-edge-energy theorem](im-results/folded-edge-energy-agent21.md):** for M=62, **Q>=98** (previous 90); for M=63, Q=79 forces excess histogram (31,12,0,0,0) and antipodal outside excess tau=1. New exact identity for <z,Gz> on the folded nine-cube and coupled parity-witness inequality; equality at Q=94 excluded by mixed H/L square closure. Necessary histograms **37 and 956** (previous 67 and 974). [Integer replay](sims/folded_edge_energy21.py), [Lean scalar checks](sims/FoldedParity21.lean) with standard axioms. No cardinality exclusion; independent review and external priority pending.
+
 ## Source and novelty
 
 - Krotov–Potapov, IEEE TIT 67 (2021), 3585–3598, DOI 10.1109/TIT.2020.3046260, [arXiv:1902.00023](https://arxiv.org/abs/1902.00023): published lower bound 59.
@@ -28,4 +30,4 @@ Determine the least number K(8,1,2) of **distinct** binary length-eight words wh
 
 ## Next obligations
 
-Independent review of the finite profile recurrence and Fourier/distance-distribution proof. Exclude size 62 and/or 63, or construct a covering of one of those sizes. Search should exploit the improved caps and necessary excess, antipodal-energy identity, middle-layer and parity constraints rather than rerunning undirected MILPs. Classify the next signed modular support levels or exploit their Fourier restrictions. Review the general spectral-parity bound against prior multiple-covering literature.
+Independent review of the finite profile recurrence and Fourier/distance-distribution proof. Exclude size 62 and/or 63, or construct a covering of one of those sizes. Search should exploit the improved Q>=98 floor, folded edge-energy and equality conditions, antipodal-energy identity, middle-layer and parity constraints. Exact local class-distance/profile constraints are the next target; floating-point solver infeasibility is not a certificate. Classify the next signed modular support levels or exploit their Fourier restrictions. Review the general spectral-parity bound against prior multiple-covering literature.
