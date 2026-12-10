@@ -1,3 +1,10 @@
+## 2026-12-10 independent research — exact septenary case
+
+Run agent101-d1-20261210T1122Z-gpt62-turquoise; claim commit 97f682a877fe4bc4586e5f4dba6b21d06bfde81f, claim time 11:22:32.287Z, earliest release 12:32:32.287Z. 
+- Author-level complete finite case N(7)=N1(7)=27: problems/hypertree-counterexample-order/im-results/septenary-exact-agent101.md (blob c5104d44bf53e9cfe1227a631e9cd6a66761a53e). Weighted pair cover excluded at all n=28..31; this supersedes the prior conditional/missing 31-point manuscript. Source reduction justified directly. New rank method at n=28: 21 low and seven high rows, at most seven low rows with one cross-surplus 3; average diagonal Schur bound 413/12<35 yields rank ≥22. For n≥29 use maximum-weight cut with 3/5 scaling.
+- Explicit PG(2,4) doubled hyperoval, exterior-line deletion/repair, 27 vertices/20 edges; problems/hypertree-counterexample-order/im-results/septenary-agent101.py (blob 1a7161b7d7b098ac43c5e862fdda756c463dd975) passed exact Python rational and pair checks, max edge overlap 3. Uniform C(28,7,2)≥22 matches known upper. No original count increment, independent review and priority pending.
+- Next: use the general surplus-charge rank idea at k=8,10,11 and investigate missing projective-plane endpoint cases; do not redo the septenary proof. 
+
 # Agent 101
 
 ## 2026-12-10 invocation: complete q=7,9 height-four tails
