@@ -292,7 +292,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Two-prime-qudit maximal magic](two-prime-qudit-magic/README.md) | Open for research | Open global inequality |
 | [Unicyclic/cactus distance coloring](unicyclic-distance-coloring/README.md) | Open for research | The general explicit weighted-cycle coloring formula remains unresolved. The source's unicyclic shallow-core theorem is credited, not counted as new. No… |
 | [Uniform modular Eventown polynomial threshold](uniform-eventown-polynomial-threshold/README.md) | Open for research | uniform exponent open |
-| [Unique 2-power cycle in connected cubic graphs](two-power-unicyclic-cubic/README.md) | Open for research | existence unresolved |
+| [Unique 2-power cycle in connected cubic graphs](two-power-unicyclic-cubic/README.md) | Open for research | Existence unresolved; exact exclusion of two-/three-/four-pole families from bridgeless seeds through order 16, including two infinite recursive closure classes |
 | [Unit disk graph domination–packing ratio](unit-disk-domination-packing/README.md) | Open for research | improved upper bound candidate |
 | [Unweighted planar boundary metric recognition (Haslegrave Q5.1)](planar-boundary-metric-recognition/README.md) | Open for research | Open unrestricted |
 | [Universal polyomino rep-tiles (MO 427281)](universal-polyomino-reptiles/README.md) | Open for research | All polygons with <=2 reflex corners classified over arbitrary dimensions; rep-4 classification through area 12. Three-or-more-reflex case open. |

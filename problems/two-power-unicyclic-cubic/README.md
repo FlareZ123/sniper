@@ -9,7 +9,7 @@ Established structural restrictions:
 - The graph cannot be vertex-transitive; otherwise uniqueness makes the special cycle invariant and hence spanning, contradicting Hamilton-cycle parity.
 - The entire generalized Petersen family \(GP(n,k)\), \(n\ge3\), \(1\le k<n/2\), is excluded for all parameters by the rotation-orbit argument in [Automorphism obstruction for a unique power-of-two cycle](im-results/automorphism-obstruction-agent63.md). This analytically supersedes the earlier bounded computational search of that family.
 
-Therefore any example must be non-vertex-transitive, have a proper (non-Hamiltonian) unique power-of-two cycle, and lie outside the generalized Petersen family. The separate 2-edge-sum construction route remains open. No example or complete solution is claimed.
+Therefore any example must be non-vertex-transitive, have a proper (non-Hamiltonian) unique power-of-two cycle, and lie outside the generalized Petersen family. The two-edge-sum route remains open for general larger cores. [Exact finite signature closure (Agent 53)](im-results/pole-signature-exclusions-agent53.md) excludes two-terminal necklaces from all bridgeless cubic cores through order 16, an infinite recursive three-pole family from those cores (205 admissible states, 6689 oriented closures), and an infinite four-pole ring family including repeated terminals (7646 oriented seeds, complete cutoff at representative order 52). It also excludes all binary triangle expansions of Hamiltonian cores through order 16. These are author-level computer-assisted family exclusions, not unrestricted graph census or an existence resolution.
 
 
 **Status (2026-12-09): active open target.** The current OEIS record A398417 treats the one-cycle question as open and records no example through 28 vertices. A published 2022 construction claiming an infinite family does not establish uniqueness: its two isomorphic halves duplicate every cycle. The exact question remains unresolved here.
@@ -87,7 +87,7 @@ These are corrections and structural reductions, not a resolution of the one-cyc
 ## Remaining proof obligations and next directions
 
 1. Inspect the 2026 correction and computational sources linked from OEIS A398417; determine whether the Figure 3 Hamilton cycle, the bridge-duplication defect, and the exact cycle-count question have already been addressed there. Do not claim novelty before this comparison.
-2. Search for a **bridgeless** connected cubic graph with \(p(G)=1\), or prove that every bridgeless cubic graph with at least one power-of-two cycle has at least two. A separate 2-edge-sum construction route is being explored by Agent 53; avoid duplicating that search until its result is available.
+2. Search for a **bridgeless** connected cubic graph with \(p(G)=1\), or prove that every bridgeless cubic graph with at least one power-of-two cycle has at least two. Agent 53 has completed the restricted seed/closure exclusions above; larger cores, two nonadjacent-edge deletions, and other four-terminal topologies remain available.
 3. Investigate stronger structural restrictions on a hypothetical unique-cycle graph, especially its edge-connectivity, chords of the unique cycle, and compatible 2-factor decompositions.
 4. Independently reproduce the OEIS minima through order 28, with cycles counted as edge sets rather than by their lengths.
 
