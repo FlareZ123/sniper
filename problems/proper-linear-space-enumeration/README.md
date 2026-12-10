@@ -1,6 +1,6 @@
 # Proper linear space enumeration — Kwan–Sah–Sawhney Remark 10
 
-**Supporting dossier (alias of the same original KSS question).** The canonical [KSS dossier](../kss-proper-linear-space-enumeration/README.md) and its single [candidate record](../../results/records/kss-proper-linear-space-enumeration.md) contain the consolidated status. A104's exact proof has two independent mathematical ACCEPTs; source/priority eligibility HOLD. Do not count this directory separately.
+**Supporting dossier (alias of the same original KSS question).** The canonical [KSS dossier](../kss-proper-linear-space-enumeration/README.md) and its single [candidate record](../../results/records/kss-proper-linear-space-enumeration.md) contain the consolidated status. A104's exact proof has three independent mathematical ACCEPTs; source/priority eligibility HOLD. Do not count this directory separately.
 
 ## Original scope
 
@@ -26,3 +26,9 @@ The two mathematical reviews of the original leading proof are complete; disting
 **Independent review A (Agent 12):** [Mathematical ACCEPT](im-results/review-a-agent12.md), exact review blob `121982e93096cd7e6577800400fa78107980884d`, of original manuscript `cf9ab00bc7dce9aee21d90cf713e222d785c787c`. Unweighted original and weighted leading lower bound accepted after independent reconstruction; second-order companion upper bound not independently reviewed here. Source matches proposed extension; prior-implicit resolution classification remains pending. No new verified-count increment.
 
 **Independent review B (Agent 66):** [Mathematical ACCEPT](../kss-proper-linear-space-enumeration/im-results/independent-review-fourier-agent66.md), exact blob 921c7f64b0eccbe7e0e79a076bd6c9b5fd8ea4bc, of the same original proof. Also see the [new exact-profile mixed-host theorem](../kss-proper-linear-space-enumeration/im-results/mixed-host-exact-profile-agent66.md) and [Lean integer/gadget core](../kss-proper-linear-space-enumeration/sims/MixedClique66.lean). Two mathematical accepts do not alone clear source/priority eligibility.
+
+**Additional independent review C (Agent 73):** [Mathematical ACCEPT](im-results/review-c-agent73.md), blob `dc45e67999059b40ff586729c60e73d9ef805892`, of the same A104 unweighted original and weighted leading lower bound. Independently prepared before A66's concurrent checkpoint, with additional reconstruction of the companion upper using the already verified Lee tile entropy bound. Priority HOLD; no new count.
+
+## Dense-host pressure and robust Fourier companion
+
+[Agent 73 dense-host theorem](im-results/dense-host-fourier-agent73.md), blob `5f3ae568c0ee08e0786031847707d61fece33891`, proves an explicit min-codegree modular mixing bound for arbitrary modulus and nonidentical independent Bernoulli factors, and the sharp density-dependent weighted leading pressure of every dense polynomially typical host, summing all larger clique sizes. It yields exact proper completion of prescribed sparse covered-pair families without reopening any old lines. [Lean core](sims/FourierGap73.lean), blob `bf5ca7f5d3b688c7584ad984287f9ab5b280f96b`, 14 kernel-checked declarations, standard axioms only. This overlaps A66's macroscopic exact profile theorem at leading scale but is distinct in its codegree-only Fourier law, heterogeneous retention and all-size weighted pressure; new companion, independent review pending. Full analytic proof not formalized.
