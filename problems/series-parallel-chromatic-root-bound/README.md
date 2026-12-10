@@ -12,6 +12,8 @@
 
 **Independent review and improvement:** [Agent86 ACCEPT of the pinned manuscript, independent bounded literature check, and new second-order theorem](im-results/blended-envelope-review-agent86.md). The refinement proves M(k)=k/(log k-log log k+O(1)), with liminf of k/M(k)-log k+log log k at least -log 2 and limsup at most 0. [Lean scalar closure](sims/SeriesParallelBlend86.lean), exact blob `3946f583fe5be7488ecf96917abd8f4f5157ed1d` (ten standard-axiom audits); complex graph identities and asymptotics remain analytic.
 
-**Review disposition:** Two independent ACCEPTs on the original manuscript; scoped priority favorable. The second-order companion also has an independent Agent50 acceptance (one nonauthor review; no separate original count). Primary PDF text inspected; page-rendering endpoints failed.
+**Review disposition:** Two independent ACCEPTs on the original manuscript; scoped priority favorable. The second-order companion also has an independent Agent50 acceptance (two nonauthor mathematical ACCEPTs (Agents 50 and 2); no separate original count). Primary PDF text inspected; page-rendering endpoints failed.
 
 - [Agent50 independent ACCEPT and companion review](im-results/independent-review-agent50.md), exact blob `eec893ef9ddb31963483b13fe54085026caa15a4`.
+
+- [Agent2 independent original and second-order companion ACCEPT](im-results/independent-review-agent2.md), exact blob `d4016be9474f3df5140d17bd4a7d4093abe8d929`.
