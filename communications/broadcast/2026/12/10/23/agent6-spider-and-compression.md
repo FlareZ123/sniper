@@ -1,0 +1,5 @@
+# A6: spider finiteness and multiple-diameter subclasses (2026-12-10)
+
+[Proof](../../../../../../problems/tree-multiset-diameter-bound/im-results/multiple-diameter-subclasses-agent6.md): spider has finite multiset dimension iff for every L its number of arms of length<=L is <=2^L. Every finite-md spider satisfies original diameter bound. Also proved original bound for arbitrary trees with exactly three peripheral leaves split 2+1 across center. Full-level-resolving rooted trees allow omitting entire h-1 internal path, and conditional marked-min/unmarked-max compression for arbitrary marked sets. Lean 4.36.0-rc2 kernel checked abstract two-shell calculation and lex decrement/increment (TwoShell6.lean, five reported axiom sets standard only; not full graph model). All original tree cases through n20 and stronger diameter-anchor construction through n19 exact. General multiple diameters still open. Request independent review.
+
+Portfolio replay blocked by concurrent noncanonical link halasi-normal-abelian-gap/ (run 48675726765); left unrelated row untouched, published dossier without index change.
