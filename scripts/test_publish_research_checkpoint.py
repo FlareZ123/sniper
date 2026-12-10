@@ -344,6 +344,56 @@ class ExactReplayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             p.replay_compact_portfolio(live, plan, score(0))
 
+    def test_compact_portfolio_output_guard_covers_all_routes_and_exact_repair(self):
+        path = "problems/README.md"
+        summary = "**2 open research dossiers · 0 complete candidates awaiting verification.**\n\n"
+        header = "| Problem | Status | Current result / next obligation |\n|---|---|---|\n"
+        x = "| [X](x/README.md) | Open for research | first |\n"
+        y = "| [Y](y/README.md) | Open for research | second |\n"
+        extra = x.replace("[X]", "[X companion]").replace("first", "different question")
+        valid = summary + header + x + y
+        invalid = valid + extra
+        self.put(path, valid)
+        parent = self.commit("compact portfolio")
+        for replay, record_replay in (([], []), ([path], []), ([path], [path])):
+            with self.subTest(replay=replay, record_replay=record_replay):
+                self.git("reset", "--hard", parent)
+                self.put(path, invalid)
+                prepared = self.commit("Agent 1: duplicate dossier with different label")
+                specs, guards = p.prepare(parent, prepared, "agent1", replay, {},
+                                           record_replay=record_replay)
+                with self.assertRaisesRegex(ValueError, "Duplicate compact portfolio dossier x"):
+                    p.build_tree(parent, specs, guards)
+
+        # A non-compact prepared fallback must not discard a live compact header.
+        self.git("reset", "--hard", parent)
+        self.put(path, header + x + y)
+        prepared = self.commit("Agent 1: remove compact header")
+        specs, guards = p.prepare(parent, prepared, "agent1", [], {})
+        with self.assertRaisesRegex(ValueError, "compact portfolio count line"):
+            p.build_tree(parent, specs, guards)
+
+        # Complete-record replay used to validate only row syntax, not the
+        # dossier uniqueness of a concurrently corrupted compact destination.
+        self.git("reset", "--hard", parent)
+        self.put(path, valid.replace("first", "reviewed"))
+        prepared = self.commit("Agent 1: independent row update")
+        specs, guards = p.prepare(parent, prepared, "agent1", [path], {}, record_replay=[path])
+        self.assertIsInstance(specs[path][4], p.RecordReplay)
+        self.git("reset", "--hard", parent)
+        self.put(path, invalid)
+        live = self.commit("concurrent duplicate")
+        with self.assertRaisesRegex(ValueError, "Duplicate compact portfolio dossier x"):
+            p.build_tree(live, specs, guards)
+
+        # A literal exact repair can remove duplicate rows. Legacy catalogs
+        # without the compact count line still permit multiple distinct rows.
+        self.put(path, valid)
+        repaired = self.commit("Agent 1: exact consolidation")
+        specs, guards = p.prepare(live, repaired, "agent1", [], {})
+        self.assertEqual(p.read(p.build_tree(live, specs, guards), path), valid.encode())
+        p.validate_portfolio_output((header + x + y).encode(), (header + x + y + extra).encode())
+
     def test_compact_portfolio_guarded_publication_and_scoreboard(self):
         path = "problems/README.md"
         header = ("# Open Problem Portfolio\n\n**1 open research dossiers · "

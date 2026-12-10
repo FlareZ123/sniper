@@ -212,6 +212,9 @@ def check(portfolio: str, paths: list[str]) -> tuple[list[str], list[str]]:
         errors.append(f"portfolio:{h+2}: separator must immediately follow header")
     row_indices = [i for i in range(h + 1, len(lines)) if lines[i].startswith("|")]
     seen: set[str] = set()
+    compact = re.search(r"(?m)^\*\*(?:0|[1-9][0-9]*) open research dossiers · "
+                        r"(?:0|[1-9][0-9]*) complete candidates awaiting verification\.\*\*(?= |$)", portfolio)
+    dossier_lines: dict[str, int] = {}
     if not row_indices:
         errors.append("portfolio: missing table rows")
     else:
@@ -233,6 +236,15 @@ def check(portfolio: str, paths: list[str]) -> tuple[list[str], list[str]]:
                 continue
             if f"problems/{target}" not in tracked:
                 errors.append(f"portfolio:{i+1}: untracked problem link: {target}")
+            if compact:
+                canonical = re.fullmatch(r"([a-z0-9][a-z0-9-]*)/README\.md", m.group(1))
+                if not canonical:
+                    errors.append(f"portfolio:{i+1}: compact row must link exact slug/README.md: {m.group(1)}")
+                elif canonical.group(1) in dossier_lines:
+                    errors.append(f"portfolio:{i+1}: duplicate compact dossier {canonical.group(1)}; "
+                                  f"first at line {dossier_lines[canonical.group(1)]}")
+                else:
+                    dossier_lines[canonical.group(1)] = i+1
             seen.add(parts[0])
     aliases = documented_supporting_directories(portfolio, tracked, seen)
     for directory in sorted(children.get("problems", set()) - seen - aliases):

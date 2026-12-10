@@ -18,6 +18,20 @@ class ResearchLayoutTests(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(check("\n".join([HEADER, DIVIDER, ROW]), PATHS), ([], []))
 
+    def test_compact_unique_dossier_not_display_label(self):
+        prefix = "**1 open research dossiers · 0 complete candidates awaiting verification.**"
+        other = ROW.replace("[A]", "[Companion question]")
+        legacy = "\n".join([HEADER, DIVIDER, ROW, other])
+        self.assertEqual(check(legacy, PATHS), ([], []))
+        errors, _ = check(prefix + "\n\n" + legacy, PATHS)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("duplicate compact dossier a; first at line 5", errors[0])
+        alternate = ROW.replace("a/README.md", "a/other.md")
+        errors, _ = check("\n".join([prefix, HEADER, DIVIDER, alternate]),
+                          PATHS + ["problems/a/other.md"])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("compact row must link exact slug/README.md", errors[0])
+
     def test_displaced_divider(self):
         errors, _ = check("\n".join([HEADER, ROW, DIVIDER]), PATHS)
         self.assertTrue(any("immediately" in e for e in errors))

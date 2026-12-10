@@ -32,6 +32,13 @@ function testConnectorPortfolioEdit(edit) {
   rejects(()=>edit(base.replace(divider,"Not a divider"),{newRow:next}),/separator/);
   rejects(()=>edit(base,{newRow:next+"\n"+other}),/complete three-column/);
   rejects(()=>edit(base+header+"\n",{newRow:next}),/exactly one canonical/);
+  // Legacy multi-question fixtures above remain valid. Compact tables instead
+  // use the dossier slug, not the row label, as their unique identity.
+  const compact="**1 open research dossiers · 0 complete candidates awaiting verification.**\n\n"+noFooter+"\n";
+  equal(edit(compact,{oldRow:row,newRow:update}),compact.replace(row,update));
+  rejects(()=>edit(compact,{newRow:next}),/Duplicate compact portfolio dossier a/);
+  rejects(()=>edit(compact,{newRow:next.replace("a/README.md","b/other.md")}),/exact slug\/README\.md/);
+  equal(edit(compact,{newRow:next.replace("a/README.md","b/README.md")}),compact+next.replace("a/README.md","b/README.md")+"\n");
   return passes;
 }
 

@@ -7,6 +7,10 @@ function inspectPortfolioSyntax(content) {
   const header="| Problem | Status | Current result / next obligation |";
   const heads=lines.flatMap((line,i)=>line===header?[i]:[]);
   const defects=[];
+  // The compact unfinished-work table has one canonical README row per
+  // dossier. Historical catalogs deliberately allowed multiple questions.
+  const compact=/^\*\*(?:0|[1-9][0-9]*) open research dossiers · (?:0|[1-9][0-9]*) complete candidates awaiting verification\.\*\*(?= |\r?$)/m.test(content);
+  const dossierLines=new Map();
   function add(kind,i,extra={},signature=lines[i]??""){
     defects.push({key:kind+"\0"+signature,kind,line:i+1,...extra});
   }
@@ -33,6 +37,12 @@ function inspectPortfolioSyntax(content) {
     const target=first[1].split(/[?#]/,1)[0];
     if(!/^[a-z0-9][a-z0-9-]*\/[^ \t\f\v]+$/.test(target)||target.split("/").some(p=>!p||p==="."||p==="..")){
       add("noncanonical-first-link",i,{label});
+    }
+    if(compact){
+      const m=/^([a-z0-9][a-z0-9-]*)\/README\.md$/.exec(first[1]);
+      if(!m)add("noncanonical-compact-dossier",i,{label});
+      else if(dossierLines.has(m[1]))add("duplicate-compact-dossier",i,{label,slug:m[1],firstLine:dossierLines.get(m[1])});
+      else dossierLines.set(m[1],i+1);
     }
   }
   if(i===h+2)add("empty-table",i,{},"empty");
@@ -565,6 +575,20 @@ async function testCheckpointPreflight(){
   req(inspectPortfolioSyntax(valid+"\nfooter\n"+valid.split("\n")[2]).some(d=>d.kind==="detached-row"),"detached row");
   req(inspectPortfolioSyntax(valid.replace("sample/README.md","sample/../README.md")).some(d=>d.kind==="noncanonical-first-link"),"noncanonical path");
   req(inspectPortfolioSyntax(valid.replace("d\\|M","d\\\\|M")).some(d=>d.kind==="unescaped-pipes"),"even backslash parity");
+  const compactPrefix="**1 open research dossiers · 0 complete candidates awaiting verification.**\n\n";
+  const duplicateRow=valid.split("\n")[2].replace("[Sample]","[Sample companion]").replace("d\\|M","other question")+"\n";
+  const compactValid=compactPrefix+valid,compactDuplicate=compactValid+duplicateRow;
+  const duplicate=inspectPortfolioSyntax(compactDuplicate);
+  req(duplicate.length===1&&duplicate[0].kind==="duplicate-compact-dossier"&&duplicate[0].slug==="sample"&&duplicate[0].firstLine===5&&duplicate[0].line===6,"duplicate dossier detected despite different row label");
+  req(inspectPortfolioSyntax(valid+duplicateRow).length===0,"historical multi-question table remains permitted");
+  req(inspectPortfolioSyntax(compactValid.replace("sample/README.md","sample/other.md")).some(d=>d.kind==="noncanonical-compact-dossier"),"compact dossier must link exact README");
+  parentText=compactValid;nextText=compactDuplicate;liveText=compactValid;
+  const preparedDuplicate=await checkpointPreflight(requested,client,reader);
+  req(!preparedDuplicate.metadataChecksPassed&&preparedDuplicate.portfolioSyntax.status==="new-defects"&&preparedDuplicate.portfolioSyntax.defects[0].kind==="duplicate-compact-dossier"&&!preparedDuplicate.dispatchInputs,"prepared duplicate prevents dispatch");
+  nextText=compactValid;liveText=compactDuplicate;
+  const concurrentDuplicate=await checkpointPreflight(requested,client,reader);
+  req(concurrentDuplicate.metadataChecksPassed&&concurrentDuplicate.livePortfolioSyntax.status==="defects"&&concurrentDuplicate.livePortfolioSyntax.defects[0].kind==="duplicate-compact-dossier","concurrent duplicate is explicit live diagnostic, not relaxed guard");
+  parentText=valid;nextText=valid;liveText=valid;
   // Literal patch-transport preflight: test the expanded, not raw, diff.
   const hash=s=>gitTextBlobIdentity(s).sha;
   const transportArgs={...args,replayIndexes:["problems/README.md"],recordReplayIndexes:["problems/README.md"],expandIndexPatches:true,maxTreeReads:0};

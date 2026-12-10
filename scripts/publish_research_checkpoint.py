@@ -475,10 +475,26 @@ def compact_portfolio(data):
         m = re.match(rb"^\|\s*\[[^\]]+\]\(([a-z0-9][a-z0-9-]*)/README\.md\)", row)
         require(m is not None and row.endswith(b"\n"), "Noncanonical compact portfolio row")
         slug = m.group(1)
-        require(slug not in rows, "Duplicate compact portfolio dossier")
+        if slug in rows:
+            raise ValueError(f"Duplicate compact portfolio dossier {slug.decode()} at line {i+1}; "
+                             f"first at line {start + order.index(slug) + 1}")
         order.append(slug)
         rows[slug] = row
     return b"".join(lines[:start]), order, rows, b"".join(lines[end:]), matches[0]
+
+
+def validate_portfolio_output(before, after):
+    """Apply the current compact format to every portfolio publication route.
+
+    A legacy multi-question table without the compact count header retains
+    its historical grammar. A compact destination cannot evade the stricter
+    check by deleting that header. Only validate the resulting bytes so an
+    explicitly guarded exact repair of a malformed live index remains possible.
+    """
+    if COMPACT_COUNT.search(before) or COMPACT_COUNT.search(after):
+        compact_portfolio(after)
+    else:
+        record_lines(after, "problems/README.md")
 
 
 def compact_open_count(rows):
@@ -1175,7 +1191,7 @@ def build_tree(head, specs, guards, *, diagnostic_revisions=None):
             checked_conflict(obj(head, path) == old, "Related file changed: " + path,
                              path, head, diagnostic_revisions)
             if path == "problems/README.md":
-                record_lines(git("cat-file", "blob", new).stdout, path)
+                validate_portfolio_output(read(head, path), git("cat-file", "blob", new).stdout)
         else:
             current = read(head, path)
             if isinstance(hunks, ResultsCountUpdate):
@@ -1196,10 +1212,10 @@ def build_tree(head, specs, guards, *, diagnostic_revisions=None):
                 revised = replay_portfolio_append(current, hunks)
             else:
                 revised = replay_records(current, hunks, path) if isinstance(hunks, RecordReplay) else replay_hunks(current, hunks, path)
-            # Even strict-context and full-blob replay must not introduce a
-            # malformed live portfolio that blocks other independent writes.
-            if path == "problems/README.md" and not isinstance(hunks, (RecordReplay, PortfolioAppendReplay)):
-                record_lines(revised, path)
+            # Every replay route must preserve the compact destination grammar.
+            # A context fallback must not bypass unique dossier identity.
+            if path == "problems/README.md":
+                validate_portfolio_output(current, revised)
             new = git("hash-object", "-w", "--stdin", data=revised).stdout.decode().strip()
         if new is None:
             git("update-index", "--force-remove", "--", path)

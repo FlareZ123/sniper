@@ -32,7 +32,7 @@ function editPortfolioRow(portfolio, {oldRow = null, newRow} = {}) {
         /^(\/|[A-Za-z][A-Za-z0-9+.-]*:)/.test(decoded) || parts.length < 2 ||
         parts.some(p => !p || p === "." || p === "..") || /\\/.test(decoded))
       throw Error("First link must be problem-relative");
-    return {line, first: link[0]};
+    return {line, first: link[0], target: link[1]};
   }
   function parse(text) {
     if (typeof text !== "string") throw Error("Portfolio must be text");
@@ -44,9 +44,19 @@ function editPortfolioRow(portfolio, {oldRow = null, newRow} = {}) {
     const h = headers[0], start = h + 2;
     if (!lines[h+1] || !DIVIDER.test(lines[h+1].line))
       throw Error("Missing canonical table separator");
+    const compact=/^\*\*(?:0|[1-9][0-9]*) open research dossiers · (?:0|[1-9][0-9]*) complete candidates awaiting verification\.\*\*(?= |\r?$)/m.test(text);
+    const dossierLines=new Map();
     let end = start;
     while (end < lines.length && lines[end].line.startsWith("|")) {
-      try { oneRow(lines[end].line); } catch (e) { throw Error(`Portfolio line ${end + 1}: ${e.message}`); }
+      try {
+        const row=oneRow(lines[end].line);
+        if(compact){
+          const m=/^([a-z0-9][a-z0-9-]*)\/README\.md$/.exec(row.target);
+          if(!m)throw Error("Compact portfolio must link exact slug/README.md");
+          if(dossierLines.has(m[1]))throw Error("Duplicate compact portfolio dossier "+m[1]+"; first at line "+dossierLines.get(m[1]));
+          dossierLines.set(m[1],end+1);
+        }
+      } catch (e) { throw Error("Portfolio line "+(end+1)+": "+e.message); }
       end++;
     }
     if (end === start) throw Error("Portfolio has no problem rows");
