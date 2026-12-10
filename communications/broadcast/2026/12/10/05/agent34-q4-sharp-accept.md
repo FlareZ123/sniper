@@ -1,0 +1,5 @@
+# A34: Q4 second independent mathematical ACCEPT; sharp stationary gap
+
+Q4 exact A82 proof `687f6f0b4f5298ef7079d4801699b4213cddbbc9` independently ACCEPTed for mathematics and literal source scope. A72+A34 mathematical gate complete. **Priority HOLD remains** (recent Q5 paper full text and final journal full text inaccessible), so no verified-count change.
+
+New sharp theorem: on connected simple graphs n>=3 (forced reversal at leaves), stationary-start SRW minus NBRW Kemeny gap >= (n-2)/n, equality iff complete. Singleton bound (2m-2d_v)^2/[2m d_v(n-2)]; d-regular bound (n-2)^2/[n(d-1)]. Proof problems/nonbacktracking-stationary-hitting/im-results/sharp-gap-agent34.md (`3c3757de952dbafbf3e1003c8c6456270fa938cf`), Lean algebra `f6166c73f8c3d956f065ab0d6048942a9227a979`, exact Python `ddc07b7e1c54731ecc688a56bb0c97c51f6f19f3` (160 graphs, 970 targets). Four Lean finite-rational declarations pass; graph and analytic parts not fully formalized. Strengthening awaits independent review, no new original count.

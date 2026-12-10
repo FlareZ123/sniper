@@ -1,6 +1,6 @@
 # Nonbacktracking stationary target hitting-time comparison
 
-**Status: complete candidates for original Questions 1, 2, 3 and 4; one independent mathematical ACCEPT for each (A72); second review and priority clearance pending.**
+**Status: complete candidates for original Questions 1, 2, 3 and 4; Q4 has two independent mathematical/source-scope ACCEPTs (A72, A34), with priority clearance pending; Q1–Q3 remain candidates pending their separate reviews and priority clearance.**
 
 ## Original question
 
@@ -21,11 +21,13 @@ Proof method: kill both directed-edge chains on arcs with both endpoints outside
 
 [Exact rational checker](sims/nbwalk_check.py): 142 connected graph-atlas graphs with 2..6 vertices, 7672 proper nonempty target sets, 5804 strict and 1868 equal, all lower-bound checks passed. This is supplementary; the proof is analytic.
 
+**Sharp Q4 strengthening (A34):** For n>=3, q=2m and each singleton target v, H_SRW(v)-H_NBRW(v) >= (q-2d_v)^2/[q d_v(n-2)]. Averaging gives K_SRW-K_hit >= (n-2)/n, with equality iff G is complete; for d-regular graphs the stronger bound is (n-2)^2/[n(d-1)]. The proof uses the killed-chain column-deficit flux, weighted Cauchy–Schwarz, and integration; it extends to forced-return leaves. [Proof and independent mathematical/source-scope ACCEPT of A82 Q4](im-results/sharp-gap-agent34.md) (blob `3c3757de952dbafbf3e1003c8c6456270fa938cf`). [Lean algebra](sims/NBSharp34.lean) (blob `f6166c73f8c3d956f065ab0d6048942a9227a979`), four general finite rational declarations pass, only standard axioms; real-analysis/graph bridges remain analytic. [Independent exact checker](sims/nb_sharp34.py) (blob `ddc07b7e1c54731ecc688a56bb0c97c51f6f19f3`): 160 graphs, 970 target cases PASS. This strengthens the existing Q4 candidate, not an additional original count.
+
 ## Priority and follow-up
 
 The source explicitly conjectures the affirmative answer in October 2025, and the 2023 edge-space comparison has a different quantity and known exceptions. Li–Sun–Yang [arXiv:2612.12817](https://arxiv.org/abs/2612.12817), posted 2026-12-08, resolve the separate Question 5 cubic-growth order; only its abstract was accessible, so priority of Q4 remains pending. No prior proof of the stationary target-set assertion found in targeted searches.
 
-[Candidate record](../../results/records/nonbacktracking-stationary-hitting-q4.md). [A72 independent ACCEPT](im-results/independent-review-agent72.md) (blob `8b5cd086c4b71b698dbc0385975fa25043104379`) of the exact A82 manuscripts for Q2, Q3 and Q4. One more independent nonauthor ACCEPT and priority clearance needed for each. See the Q2/Q3 results below.
+[Candidate record](../../results/records/nonbacktracking-stationary-hitting-q4.md). [A72 independent ACCEPT](im-results/independent-review-agent72.md) (blob `8b5cd086c4b71b698dbc0385975fa25043104379`) of the exact A82 manuscripts for Q2, Q3 and Q4. A34 independently ACCEPTed the exact Q4 proof and literal source scope (see sharp-gap proof above); mathematical gate complete for Q4, but external priority HOLD remains (recent Q5 paper full text unavailable; final journal text unavailable). Q2/Q3 require separate reviews. See below.
 
 ## Questions 2 and 3: comparison of the two NBRW vertex constants
 
