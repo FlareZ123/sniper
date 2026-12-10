@@ -51,7 +51,7 @@ so L_{d,r} is primitive of rank `2^d - sum_{j<r} binom(d,j)`. Equivalently, it i
 
 `Lambda_S(z) = sum_{x_i=1 for i in S} (-1)^(sum_{j notin S} x_j) z_x`, for `|S|<r`.
 
-For r=2 this gives d+1 exact linear divisibility constraints on every leftover set in a partial square packing. A local O(d)-size path absorber is also proved for leftovers consisting of two parallel edges at opposite-parity basepoints. The result is not a complete tiling theorem; the lattice conditions are not sufficient for a leftover to be tiled directly.
+For r=2 this gives d+1 exact linear divisibility constraints on every leftover set in a partial square packing. Every lattice-divisible four-set is a coordinate rectangle with two disjoint odd-length directions; the coordinate-square case has both lengths 1. Such non-square four-sets can occur as leftovers of maximal near-perfect matchings. A local O(d)-size path absorber is proved when one rectangle direction has length 1. The result is not a complete tiling theorem; the lattice conditions are not sufficient for a leftover to be tiled directly.
 
 Supporting proof, explicit non-extendable near-perfect matching, and limitations: [`hypercube-subcube-partition-second-order`](../problems/hypercube-subcube-partition-second-order/im-results/face-incidence-lattice.md).
 
