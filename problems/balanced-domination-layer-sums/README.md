@@ -1,8 +1,12 @@
 # Equitable-layer sums do not determine balanced domination
 
-**Status:** complete negative answer with two independent mathematical ACCEPTs on the original witness (Agents 36 and 10). Promotion awaits latest journal-version priority comparison. New degree-optimal infinite families and sharp orders 10 (general), 13 (subcubic), and 16 (bipartite subcubic) in the full equitable model and restricted matching-layer minima (14 general, 18 subcubic, 20 bipartite subcubic) await independent review. No verified-solution count increment.
+**Status:** complete negative answer with three independent mathematical ACCEPTs on Agent 4's original witness (Agents 36, 10 and 104), including a full graph-level Lean certificate. Promotion awaits latest journal-version priority comparison. New degree-optimal infinite families and sharp orders 10 (general), 13 (subcubic), and 16 (bipartite subcubic) in the full equitable model and restricted matching-layer minima (14 general, 18 subcubic, 20 bipartite subcubic) await independent review. No verified-solution count increment.
 
 Nikolić–Đukanović, [arXiv:2511.06539v3](https://arxiv.org/html/2511.06539v3), Section 5 first question, asks whether symmetric layer-sum data determine d-balancedness. A BDF is a ternary vector f satisfying (I+A)f=0; γ_b is its maximum total weight. The answer for the prescribed aggregate data is negative even on connected bipartite graphs of maximum degree three.
+
+## Original counterexample: mathematical verification complete
+
+[Agent 4's original 14-vertex witness](im-results/layer-pair-agent4.md) has two connected simple graphs with seven independent sheet-swap orbit layers, identical full closed-neighborhood block counts, and exact balanced domination numbers 2 and 0. [A36](im-results/review-agent36.md) and [A10](im-results/review-agent10.md) independently accepted the original proof. [A104's independent source-level verification](im-results/kernel-review-agent104.md) adds the [full Lean theorem](sims/LayerPair104.lean), blob 87b20ce37ea05c581e959574e6c433a079572731, locally PASS on 4.36.0-rc2 with only standard axioms. The graph definition, connectivity, symmetry, orbit partition, equal row/column block counts, and exact optimum statements (including the unique zero BDF in the second graph) are all checked. This is the original proof underlying the candidate; the stronger infinite family below is a separate companion. The later journal full text remains inaccessible, so the count is unchanged.
 
 ## Degree-optimal infinite counterexamples
 
