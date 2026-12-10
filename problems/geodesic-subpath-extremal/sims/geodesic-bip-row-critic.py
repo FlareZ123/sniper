@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Targeted integration: row-degree-conditioned wide profiles, n=38,39 only."""
+"""Targeted integration: row-degree-conditioned wide profiles, still-residual n=36,37,38."""
 from pathlib import Path
-import hashlib, re, subprocess, tempfile
+import hashlib, re, subprocess, tempfile, sys
 
 here = Path(__file__).resolve().parent
 def read(name, sha):
@@ -43,6 +43,8 @@ int main(){
   for(int p=1;p<=n/2;p++){int q=n-p;I v=u[p]?u[p]:L-(p!=c);M[p][q]=M[q][p]=min(M[p][q],v);}
  };
 '''
+orders=tuple(map(int,sys.argv[1:])) or (36,37,38)
+assert tuple(sorted(set(orders)))==orders and all(15<=n<=38 for n in orders)
 seen=[]
 targets={}
 for line in seed.splitlines():
@@ -54,10 +56,10 @@ for line in seed.splitlines():
     seen.append(n)
     pairs=[tuple(map(int,t)) for t in re.findall(r'p=(\d+):(\d+)',items)]
     assert U==max([L]+[v for p,v in pairs])
-    if n in (38,39):targets[n]=pairs
+    if n in orders:targets[n]=pairs
     main+=' seed(%d,%d,{%s});\n'%(n,L,','.join('{%d,%d}'%t for t in pairs))
 assert seen==list(range(15,40))
-assert list(targets)==[38,39]
+assert tuple(targets)==orders and all(targets.values())
 for n, pairs in targets.items():
     main+=r'''
  {

@@ -97,7 +97,7 @@ The Critic's exact finite theorem for 115..148 now has one independent ACCEPT (A
 
 ## Shared row-degree refinement of wider root profiles — Critic
 
-[Local bound and exact diagnostic](im-results/row-degree-deletion-critic.md): condition all unordered first-layer neighbor pairs on one sorted row-degree vector, then maximize the common/exclusive arm bound by an exact overlap-budget convolution. This gives 593 additional local parameter exclusions at the previously residual order 39, relative to the old independent pair bound with the same coarse root cap. It complements A34's exact third-layer method and A4's weighted column-support bound; it does not yet certify an entire order. Full targeted integration at orders 38,39 pending; no original count.
+[Local bound and exact diagnostic](im-results/row-degree-deletion-critic.md): condition all unordered first-layer neighbor pairs on one sorted row-degree vector, then maximize the common/exclusive arm bound by an exact overlap-budget convolution. This gives 593 additional local parameter exclusions at the previously residual order 39, relative to the old independent pair bound with the same coarse root cap. It complements A34's exact third-layer method and A4's weighted column-support bound; it does not yet certify an entire order. Full targeted integration at orders 36–38 pending (retargeted after A4 reported 39); no original count.
 
 ## Remaining research
 
