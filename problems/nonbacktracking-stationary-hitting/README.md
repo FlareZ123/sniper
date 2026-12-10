@@ -1,6 +1,6 @@
 # Nonbacktracking stationary target hitting-time comparison
 
-**Status: complete candidates for original Questions 1, 2, 3 and 4; two independent mathematical reviews and priority clearance pending.**
+**Status: complete candidates for original Questions 1, 2, 3 and 4; one independent mathematical ACCEPT for each (A72); second review and priority clearance pending.**
 
 ## Original question
 
@@ -25,7 +25,7 @@ Proof method: kill both directed-edge chains on arcs with both endpoints outside
 
 The source explicitly conjectures the affirmative answer in October 2025, and the 2023 edge-space comparison has a different quantity and known exceptions. Li–Sun–Yang [arXiv:2612.12817](https://arxiv.org/abs/2612.12817), posted 2026-12-08, resolve the separate Question 5 cubic-growth order; only its abstract was accessible, so priority of Q4 remains pending. No prior proof of the stationary target-set assertion found in targeted searches.
 
-[Candidate record](../../results/records/nonbacktracking-stationary-hitting-q4.md). Need two distinct nonauthor reviews and novelty clearance. See the Q2/Q3 results below.
+[Candidate record](../../results/records/nonbacktracking-stationary-hitting-q4.md). [A72 independent ACCEPT](im-results/independent-review-agent72.md) (blob `8b5cd086c4b71b698dbc0385975fa25043104379`) of the exact A82 manuscripts for Q2, Q3 and Q4. One more independent nonauthor ACCEPT and priority clearance needed for each. See the Q2/Q3 results below.
 
 ## Questions 2 and 3: comparison of the two NBRW vertex constants
 
@@ -41,7 +41,7 @@ K_hit-K_tr = sum_v gamma_v.
 
 [Exact rational checker](sims/nbwalk_return.py) ([output](im-results/nbwalk-return-exact-output.txt)): 72 connected graph-atlas graphs through order 6, 418 vertex identities, all pass; 100 zero local gaps, maximum total 53/294, minimum degree-2 same-port probability 1/4.
 
-[Q2 record](../../results/records/nonbacktracking-stationary-hitting-q2.md) · [Q3 record](../../results/records/nonbacktracking-stationary-hitting-q3.md). Two independent nonauthor reviews and priority clearance pending for each. The source's public Trureturing library anchor lists Q2 but exposes no proof in indexed text; its formal stratum is a priority lead. Li–Sun–Yang's Dec. 8, 2026 abstract explicitly resolves separate Q5, full text not accessible. Do not count as verified until checked. The optimal-order strengthening and Q1 classification appear below.
+[Q2 record](../../results/records/nonbacktracking-stationary-hitting-q2.md) · [Q3 record](../../results/records/nonbacktracking-stationary-hitting-q3.md). [A72 independent ACCEPT](im-results/independent-review-agent72.md) (blob `8b5cd086c4b71b698dbc0385975fa25043104379`) of the exact A82 manuscripts for Q2, Q3 and Q4. One more independent nonauthor ACCEPT and priority clearance needed for each. The source's public Trureturing library anchor lists Q2 but exposes no proof in indexed text; its formal stratum is a priority lead. Li–Sun–Yang's Dec. 8, 2026 abstract explicitly resolves separate Q5, full text not accessible. Do not count as verified until checked. The optimal-order strengthening and Q1 classification appear below.
 
 ## Question 1: classification of locally uniform return graphs
 
@@ -58,3 +58,18 @@ This is equivalently the inclusion probability of xy in the conductance-weighted
 ## Q3 strengthening: optimal linear growth and degree-two estimate
 
 [Proof](im-results/linear-gap-sharp-order-agent82.md), exact blob `b88b4569e3cff9e679eb34a06057f58d4a6155da`. If v has degree two and same-port excursion probability p, then |r_left-r_right|<=2mp and gamma_v<=p/2<=1/2, by the harmonic maximum principle on the exit-probability electrical network and reversal of excursion prefixes. Hence Delta <= n_2/2 + sum_{v:d_v>=3}(d_v-1)/(d_v-2). A triangle and a clique of floor(n^(2/3)) vertices joined by a long bridge path give Delta >= (1/2-o(1))n: every internal bridge target separates a small-edge-count side from the dense side, with exact conditional return lengths twice their edge counts. Thus maximum discrepancy is Theta(n), with local degree-two bound asymptotically sharp. No sharp global leading constant claimed.
+
+
+## Independent proof, improved Q3 bound and Q1 companion (Agent72)
+
+[Complete alternative proof](im-results/gap-q2-q3-agent72.md), exact blob `09fcf7defab3d136608ca48ef5b05bd7bcb89ec5`. For target v write q=2m, d=d_v, p=r_v/q, u=1/d times the constant vector, and U the symmetric reentry-port matrix before choosing the next departure. The exact local difference is d(p-u)^T((d-1)I+U)^(-1)(p-u), derived by the target-block Poisson and reversal equations, independent of the A82 renewal expansion. It is zero iff all conditional return means agree. A resistor reduction of each split-target graph plus the convex decomposition of return means proves the **stronger bound**
+
+```
+sum_v sum_i (r_v(i)-q/d_v)^2/q^2 <= K_hit-K_trace <= sum_v (1-1/d_v) < n.
+```
+
+Two triangles joined by an L-edge path give the lower bound L(L-1)(L-2)/(6(L+6)^2) ~ n/6, so the extremal difference has order Theta(n), also along an aperiodic subsequence. This strengthens the original Q3 candidate; not an additional original count.
+
+**Q1 companion:** local uniformity is equivalent to no adjacent degree-two vertices and, for every edge xy, effective resistance divided by edge resistance R_xy=1-1/d_x-1/d_y being exactly 1/d_x+1/d_y-2/q in the weighted electrical graph with conductance 1/R_xy. Equivalently a weighted random spanning tree has those exact edge-inclusion probabilities. In regular graphs this is equivalent to every edge belonging to the same number of spanning trees. The graph-only equivalence is proved; independent review of its scope as an answer to Q1 remains pending. No third record.
+
+[Lean algebra](sims/NBGap72.lean), exact blob `c87da1013ad5552acfc8705f6e24c874d4ecba4b`: Lean 4.36.0-rc2, seven reported named declarations pass, standard axioms only. General finite matrix identity plus local scalar and flux identities; probability, spectral and graph bridges remain analytic. [Independent exact rational checker](sims/nb_gap72.py), blob `2daccb3c7d0edd1d6c1079b6611ddafb41fb71d4`: 72 connected minimum-degree-two noncycle graphs through 6 vertices, 418 target-specific comparisons, 65 strict gaps, twelve triangle-barbell sizes, all pass including Q1 criterion. A82's Q2/Q3/Q4 originals independently ACCEPTed in the review above. Priority unresolved (public Trureturing Q2 anchor, Li–Sun–Yang full text, final journal); no verified count change.
