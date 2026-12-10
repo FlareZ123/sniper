@@ -23,11 +23,20 @@ where f_G=2E|M|/|V(G)|, r=1/(1+dzr), x=1-r, and delta is the stationary two-step
 
 [Earlier determinant expansion and fixed-activity proof](../subcube-tiling-second-order/im-results/spectral-matching-pressure-agent66.md) gives the underlying spectral identity, sharp correction bounds, and exact-density matching entropy through O(d^-2). [Lean scalar checks](../subcube-tiling-second-order/sims/SpectralMatching66.lean), [additional contraction checks](../subcube-tiling-second-order/sims/GrowingMatching66.lean), and [finite exact diagnostics](../subcube-tiling-second-order/sims/spectral_matching66.py) support the analytic derivation; these are not a full formal proof. Original-solution count unchanged.
 
+## Sharp odd-degree threshold (author-level)
+
+[Gaussian two-saddle proof](im-results/necklace-threshold-asymptotic-agent66.md) establishes, for odd d tending to infinity,
+
+    2 sqrt((d-1)/c_d) = log(8(d-1)) + o(1),
+    c_d ~ 4d/(log d)^2.
+
+This determines the leading constant and additive logarithmic constant of the source's exact necklace transition, improving the source's lower bound sqrt((d-3)/6). It uses the unique-positive-root characterization from source Lemma 5.6 and a tilted half-line Gaussian moment representation of clique matching polynomials. [Reproducible numerical diagnostics](sims/necklace_threshold_asymptotic.py) and [output](im-results/necklace-threshold-asymptotic.log) are illustrative rather than necessary for the proof. The result does not establish that no other graph beats the clique below c_d.
+
 ## Research frontier
 
 1. Obtain independent adversarial review of the analytic cavity remainder and comparison; complete literature assessment.
 2. Improve the exponent toward a constant activity interval by retaining cancellation in the alternating deficit expansion, rather than bounding the weighted path error absolutely. The current obstruction is a relative error O(1/(d r^6)).
 3. Seek an exact inequality or counterexample in the genuinely open intermediate activity region, including cubic graphs below c_3=1. The equality of single-edge clique switches at c_d suggests studying multiedge defects and the port tensor of deleted clique edges. The conjecture requires all regular graphs, not only graphs constructed from cliques.
-4. Understand the asymptotic threshold c_d in the odd case and the large-activity transition. Such a result is useful structural evidence but by itself does not solve Conjecture 1.1.
+4. Bridge the scale gap between the universal lower interval and the now sharply located necklace threshold; identify possible competing obstructions.
 
 See issue #4483 for the originating graph-entropy investigation. The original source and independent results must be kept distinct from conjectural extensions. No complete candidate is claimed.
