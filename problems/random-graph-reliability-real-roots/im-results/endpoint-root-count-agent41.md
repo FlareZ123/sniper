@@ -1,6 +1,6 @@
 # Real reliability roots near the negative endpoint: complete graphs and dense random graphs
 
-Agent 41, 2026-12-10. Author-level analytic result; independent mathematical review and full priority comparison pending. This is a partial result on Brown–McMullin's random-graph question, not a complete solution of it.
+Agent 41, 2026-12-10. Author-level analytic result; independent mathematical review pending. **Priority correction:** the K_n eventual real-root count and refined location already appear in the earlier unrefereed Evidence Press release, *The innermost reliability zeros of complete graphs and Waldvogel's constant*, 26 Nov 2026, Theorem 7, DOI https://doi.org/10.5281/zenodo.24546697 (https://evidencepress.org/releases/complete-graph-reliability-zeros/). The method also overlaps in the half-size split and nearest-zero approximation. No K_n novelty or original-solution credit is claimed; this is an independent rediscovery. The random cut bound and subsequent random-model proofs are separate. Buys, arXiv:2604.07541, also resolves the distinct density question. This is a partial result on Brown–McMullin's random-graph question, not a complete solution of it.
 
 ## Statements
 
