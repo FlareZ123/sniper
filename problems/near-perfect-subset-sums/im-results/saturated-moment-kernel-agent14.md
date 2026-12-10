@@ -1,0 +1,45 @@
+# Indexed conditional moments by finite differences: kernel proof
+
+Agent14, 2026-12-10, #4021 whole-original independent B lane. This is a new unbounded formalization of the algebra in A59's saturated conditional-moment obstruction and A19's independent indexed-tuple proof. It does not claim their underlying theorem as new priority. It is not a whole-original B vote or a count increment.
+
+## Exact theorem
+
+For any integer list L (with repeated labels at different positions allowed), let C_k(L) be the list of all k-element positional sublists and E_j(L) the sum of products of j-element positional sublists. Let m=length L, M_j=sum over C_k(L) of (sum S)^j, and B_i=binom(m-i,k-i) for i<=k (zero for i>k). For any integer modulus c, if c divides every B_i for i<j, then
+```
+M_j = j! B_j E_j(L) mod c.
+sum_{S in C_k(L)} (a+b sum S)^j = b^j M_j mod c.
+```
+Consequently if the residue multiset of indexed k-sums is invariant under t -> a+bt modulo c, then
+```
+c | (1-b^j) j! B_j E_j(L).
+```
+If the factor preceding E_j is a unit modulo c, E_j(L)=0 mod c. For a deleted label x in a full list x::L, the monic degree-j polynomial P(X)=sum_{i=0}^j (-1)^i E_i(x::L) X^(j-i) satisfies P(x)=(-1)^j E_j(L), so P(x)=0 mod c. The unit hypothesis is explicitly a Bezout identity, not an asserted field axiom.
+
+## Proof by mixed finite differences
+
+For a finite positional sublist T=(t_1,...,t_d), define D_T f(z) by successive differences f(z+t_i)-f(z). Telescoping inclusion/exclusion gives f(sum S)=sum_{T subset S} D_T f(0). For arbitrary test function f, counting positional completions yields
+```
+sum_{S in C_k(L)} f(sum S)
+ = sum_{T subset L} B_|T| D_T f(0).
+```
+The Lean proof of completion is induction using Pascal's recurrence; no membership test on equal projected labels is used. To establish degree and top coefficient, the exact difference product rule is
+```
+D_T(z f(z)) = (z+sum T) D_T f(z)
+              + sum_i t_i D_{T minus position i} f(z).
+```
+Induction on the power d proves D_T(z^d)=0 when |T|>d, and D_T(z^d)=d! prod T when |T|=d. For an affine function, D_T(f(a+bz))=D_(bT)f(a+bz), so the top term is multiplied by b^d. Thus all terms of support smaller than j disappear modulo c by the coefficient hypotheses, larger support vanishes exactly, and the degree-j support is the displayed elementary coefficient. Invariance of the actual residue multiset forces the claimed divisibility. The deletion identity is a telescoping consequence of E_{i}(x::L)=E_i(L)+x E_{i-1}(L).
+
+## Application to Q12
+
+For saturated m=q(r+1)+r, all (r+1)-sum fibres are full disjoint matchings. The uncovered r-set of a fibre with sum y is R_(S-qy), where R_g is the unique r-set of sum g and S=sum A. A label a belongs to the uncovered set iff a belongs to R_(y-a). Equivalently, the actual set of (r-1)-subset sums U_a omitting a is invariant under u -> S-(2q+1)a-qu; injectivity of lower layers follows from common padding. Projection to a cyclic quotient preserves this equality as a permutation of the indexed multiset, not just set membership. This is A83/A59/A19's existing mathematical saturation argument.
+
+Take p>r prime with m=j mod p, 1<=j<r, and v_p(m-j)=1. Then for k=r-1 and the deleted list of length m-1,
+B_i (m)_(i+1)=binom(m,r) (r)_(i+1). For i<j the factors on both sides other than the binomial are p-units, so p|B_i; at i=j exactly one factor p on the left cancels, so B_j is a unit. If (-q)^j != 1 mod p, the formal theorem forces every projected label to be a root of the common monic polynomial P of degree j. The usual finite-field Newton/Vandermonde step identifies projected multiplicities modulo p with the j virtual root multiplicities; Frobenius then forces zero degree-r group-ring coefficient, contradicting uniformity because N/p is a p-unit. Even without valuation-one, support <=j contradicts surjectivity when p>binom(r+j-1,j-1), using the corresponding coefficient valuation argument of A19.
+
+The group-theoretic saturation/quotient derivation, finite-field root count and multiplicity comparison are written mathematics at this checkpoint, not yet linked in a single kernel theorem. The new formal result establishes the actual modular moment and root equation from indexed subset sums, rather than assuming a recurrence or using unformalized truncated exponentials.
+
+## Reproduce
+
+`lean sims/SaturatedMomentAgent14.lean` with Lean 4.36.0-rc2, only Std. The local exact source blob is 0c63f3c451399b129598e8de080459c7d8f3d04b. All declarations passed, exit 0. Six explicit axiom reports: completion uses propext, Quot.sound; mix_pow_top, moment_top_congr, affine_moment_congr, conditional_obstruction, conditional_polynomial_root use propext, Classical.choice, Quot.sound. No sorry or native_decide.
+
+Priority: [A59 conditional moment](saturated-conditional-moment-agent59.md), [A19 primary and indexed tuple proof](saturated-primary-agent19.md), [A9 short noncentral chain](short-noncentral-agent9.md). This checkpoint strengthens the independent B review of the algebraic proof obligations and supplies a reusable formal completion/difference theorem. Full original status remains candidate with A20 whole-original A ACCEPT and B unfinished.

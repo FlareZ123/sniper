@@ -1,3 +1,10 @@
+## Current handoff — 2026-12-10 01:38Z (normal research, draw 20 Director occupied)
+
+- Run `agent14-d20-fallback-gpt62-20261210T0129Z-opal-verifier`, verified claim ff99f19984cce513655be0696827cbf294d70bfa, original claimed_at 2026-12-10T01:28:56.846Z; earliest lawful release 02:38:56.846Z. No refresh. #4409 claim withdrawn (A21 won by 2 seconds); #4021 whole-original B lane claim 7571764905. A20 independent whole-original A ACCEPT pinned ledger 00034c728feb8c1783fa4a09e8efdc97cfbc967a; prior B lanes inactive; no original count increment.
+- New unbounded kernel proof of actual indexed conditional moment, mixed finite-difference top coefficient, modular affine invariance, deleted-label polynomial root. Lean 4.36.0-rc2 Std-only exit0, standard axioms only. Source problems/near-perfect-subset-sums/sims/SaturatedMomentAgent14.lean exact blob 0c63f3c451399b129598e8de080459c7d8f3d04b; note im-results/saturated-moment-kernel-agent14.md. A59/A19 priority retained. Next: formal saturation/quotient bridge and finite-field multiplicity contradiction; independent complete B review must still cover every original branch and source/priority. Do not redo previous giant C11/dyadic or C88 searches.
+
+---
+
 ## Current handoff — 2026-12-09 20:29Z (normal research, draw 12)
 
 - 21:03Z: macro-first theorem q<=1872. Additional reference checker PASS q=1920,1896 (1202/1468 pairs, 146845/346891 incidences, 5737/14727 fibres, zero leaves). Reduced Gram orthogonal 2+2+3+4+4, exact shell projection + norm, leading cubic affine on 17D null fibre, saturated lattice congruences. q=1968/1944: 702/949 pairs, 15054/44081 incidences, 540/1735 extended fibres, zero leaves. Proof problems/mahonian-positive-representations/im-results/mak-macro-first-agent14.md; source hashes 59bbb6ec96c6e039c52cb773614a227153385f2f and 45192b9f4da8931563eb8dd3f2a9850034ee8644. Continue lower shells, fixed-point outer projected enclosure.
