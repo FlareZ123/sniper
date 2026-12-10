@@ -200,10 +200,16 @@ def num(p):
     return sp.fraction(sp.cancel(p))[0]
 
 def strip_guard(p,vs,sat):
-    # Every discarded factor is verified to divide the nonvanishing guard.
+    # Every discarded factor is verified by an exact quotient/remainder identity.
     if p==0:return p
     _,fs=factor_checked(p,vs)
-    return sp.prod(f**k for f,k in fs if sp.div(sat,f,*vs)[1]!=0)
+    kept=[]
+    for f,k in fs:
+        q,r=sp.div(sat,f,*vs)
+        assert sp.Poly(sat-q*f-r,*vs).is_zero
+        if not sp.Poly(r,*vs).is_zero:
+            kept.append(f**k)
+    return sp.prod(kept)
 
 def twice_pair_case():
     rr,fs=partition_factors((2,2,1,1,1))
