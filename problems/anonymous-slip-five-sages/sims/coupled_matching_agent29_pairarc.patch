@@ -1,0 +1,75 @@
+--- coupled_matching_agent29_joint.cpp
++++ coupled_matching_agent29_pairarc.cpp
+@@ -150,7 +150,7 @@
+ array<array<int,5>,W> cycleT;
+ array<array<int,5>,NS> seatViews;
+ array<vector<int>,NC> cliques;
+-struct JArc{int to,n;array<Bits,9> src,dst;};
++struct JArc{int to,n;U commonEdges=0;array<Bits,9> src,dst;};
+ array<vector<JArc>,NS> seatArcs;
+ array<vector<pair<int,int>>,P> groupSeats;
+ array<int,NS> groupL,groupR;
+@@ -161,6 +161,7 @@
+ uint64_t jNodes=0,jArcs=0,jHall=0,jCuts=0,jFailures=0,jLeaves=0,jUnknown=0;
+ uint64_t maxNodes=0,repNodes=0;
+ int mode=0;
++uint64_t jPairBranches=0;
+ const DSU* jointD;
+ bool intersects(const Bits&a,const Bits&b){return (a.a[0]&b.a[0])||(a.a[1]&b.a[1])||(a.a[2]&b.a[2])||(a.a[3]&b.a[3]);}
+ void unite(Bits&a,const Bits&b){for(int i=0;i<B;i++)a.a[i]|=b.a[i];}
+@@ -169,7 +170,7 @@
+  for(int i=0;i<5;i++)for(int m=0;m<8;m++)for(int c=0;c<3;c++)if(m>>c&1)unite(posMasks[i][m],colorMask[i][c]);
+  for(int v=0;v<V;v++)for(int i=0;i<5;i++){int s=5*v+i;seatViews[s]=views[v][i];for(int a:seatViews[s])cliques[a].push_back(s);}for(auto&c:cliques)assert(c.size()==6);
+  int n=0;for(int s=0;s<NS;s++)for(int t=s+1;t<NS;t++){vector<pair<int,int>> common;for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(seatViews[s][i]==seatViews[t][j])common.push_back({i,j});if(common.empty())continue;++n;assert(common.size()<=2);
+-  JArc a,b;a.to=t;b.to=s;a.n=b.n=common.size()==1?3:9;for(int z=0;z<a.n;z++){a.src[z]=full;a.dst[z]=full;int c=z;for(auto[i,j]:common){a.src[z].intersect(colorMask[i][c%3]);a.dst[z].intersect(colorMask[j][c%3]);c/=3;}b.src[z]=a.dst[z];b.dst[z]=a.src[z];}seatArcs[s].push_back(move(a));seatArcs[t].push_back(move(b));}assert(n==1260);
++  JArc a,b;a.to=t;b.to=s;for(auto[i,j]:common)if(seatViews[s][i]>=P)a.commonEdges|=1ull<<(seatViews[s][i]-P);b.commonEdges=a.commonEdges;a.n=b.n=common.size()==1?3:9;for(int z=0;z<a.n;z++){a.src[z]=full;a.dst[z]=full;int c=z;for(auto[i,j]:common){a.src[z].intersect(colorMask[i][c%3]);a.dst[z].intersect(colorMask[j][c%3]);c/=3;}b.src[z]=a.dst[z];b.dst[z]=a.src[z];}seatArcs[s].push_back(move(a));seatArcs[t].push_back(move(b));}assert(n==1260);
+ }
+ struct Queue{deque<int> q;array<bool,NVAR> in{};void push(int v){if(!in[v]){in[v]=true;q.push_back(v);}}int pop(){int v=q.front();q.pop_front();in[v]=false;return v;}};
+ unsigned project(const Bits&d,const Bits* masks,int n){unsigned m=0;for(int i=0;i<n;i++)if(intersects(d,masks[i]))m|=1u<<i;return m;}
+@@ -181,7 +182,7 @@
+  for(auto[u,e]:adjacency[v]){auto sh=shared[v][u];Bits allow;if(selected>>e&1){for(int c=0;c<3;c++)for(int t=0;t<2;t++)for(int k=0;k<3;k++)if(intersects(d.cy[v],tokenMask[sh.i][c][t][k]))unite(allow,tokenMask[sh.j][c][1-t][k]);}else{unsigned m=project(d.cy[v],colorMask[sh.i].data(),3);allow=posMasks[sh.j][m];}if(!setCy(d,q,u,allow))return false;}return true;}
+ bool processSeat(JState&d,Queue&q,int s){int v=s/5,i=s%5;unsigned m=project(d.se[s],seatTriple.data(),27);if(!setCy(d,q,v,maskUnion(cycleTriple[i].data(),m)))return false;
+  if(!setEP(d,q,groupL[s],project(d.se[s],colorMask[0].data(),3))||!setEP(d,q,groupR[s],project(d.se[s],colorMask[4].data(),3)))return false;
+- for(auto&a:seatArcs[s]){int t=a.to;Bits keep;for(int z=0;z<a.n;z++){Bits b=d.se[s];b.intersect(a.src[z]);if(!b.any())continue;int h=seatH[b.first()];b.subtract(seatHist[h]);Bits c=a.dst[z];if(!b.any())c.subtract(seatHist[h]);unite(keep,c);}++jArcs;if(!setSeat(d,q,t,keep))return false;}return true;}
++ for(auto&a:seatArcs[s]){int t=a.to;Bits keep;bool marked=a.commonEdges&selected;for(int z=0;z<a.n;z++){Bits b=d.se[s];b.intersect(a.src[z]);if(!b.any())continue;if(marked){for(U m=d.pm[s]&d.pm[t];m;m&=m-1){int p=low(m);Bits x=b;x.intersect(seatPair[p]);if(!x.any())continue;int h=seatH[x.first()];x.subtract(seatHist[h]);Bits c=a.dst[z];c.intersect(seatPair[p]);if(!x.any())c.subtract(seatHist[h]);unite(keep,c);}}else{int h=seatH[b.first()];b.subtract(seatHist[h]);Bits c=a.dst[z];if(!b.any())c.subtract(seatHist[h]);unite(keep,c);}}++jArcs;if(!setSeat(d,q,t,keep))return false;}return true;}
+ bool processEP(JState&d,Queue&q,int r){unsigned m=d.ep[r];for(auto[s,pos]:groupSeats[r])if(!setSeat(d,q,s,posMasks[pos][m]))return false;if(__builtin_popcount(m)==1)for(U z=jointD->neq[r];z;z&=z-1){int t=low(z);if(!setEP(d,q,t,7u^m))return false;}return true;}
+ bool processClique(JState&d,Queue&q,int v){auto&ss=cliques[v];assert(ss.size()==6);unsigned small=0;array<unsigned,6> forbid{};for(int i=0;i<6;i++)if(__builtin_popcount(d.hm[ss[i]])<=6)small|=1u<<i;
+  if(small){++jHall;for(unsigned sub=small;sub;sub=(sub-1)&small){unsigned h=0;for(U z=sub;z;z&=z-1)h|=d.hm[ss[low(z)]];int a=__builtin_popcount(h),b=__builtin_popcount(sub);if(a<b){++jFailures;++seatWeight[ss[low(sub)]];return false;}if(a==b)for(int i=0;i<6;i++)if(!(sub>>i&1))forbid[i]|=h;}
+@@ -193,17 +194,21 @@
+ struct Branch{int type=-1,v=-1,p=-1;unsigned m=0;int count=1000;double score=-1;};
+ void consider(Branch&b,int type,int v,int p,unsigned m,int cnt,double impact){if(cnt<2||cnt>8)return;double score=impact/(cnt-1);if(score>b.score){b={type,v,p,m,cnt,score};}}
+ Branch choose(const JState&d){Branch b;
++ for(U z=selected;z;z&=z-1){int e=low(z);unsigned m=63;for(int s:cliques[e+P])m&=d.pm[s];consider(b,5,e,-1,m,pc(m),100);}
++
+  for(int r=0;r<P;r++)if(jointD->r[r]==r){int n=__builtin_popcount(d.ep[r]);double impact=4+groupSeats[r].size()+pc(jointD->neq[r])*2+epWeight[r];consider(b,0,r,-1,d.ep[r],n,impact);}
+  for(int e=0;e<E;e++){auto[v,i]=incidence[e][0];unsigned m=project(d.cy[v],colorMask[i].data(),3);int n=__builtin_popcount(m);auto[u,j]=incidence[e][1];consider(b,1,v,i,m,n,10+cycleWeight[v]+cycleWeight[u]);}
+  for(int v=0;v<V;v++){int n=d.cy[v].count();consider(b,2,v,-1,0,n,20+cycleWeight[v]*2);}
+  for(int s=0;s<NS;s++){int n=__builtin_popcount(d.hm[s]);consider(b,3,s,-1,d.hm[s],n,9+seatWeight[s]);n=d.se[s].count();consider(b,4,s,-1,0,n,14+seatWeight[s]);}
+  return b;}
+ int jDFS(const JState&d){if(maxNodes&&repNodes>=maxNodes)return -1;++repNodes;++jNodes;Branch b=choose(d);if(b.type<0){for(int v=0;v<V;v++){assert(d.cy[v].count()==1);solution[v]=d.cy[v].first();}for(int i=0;i<P;i++){unsigned m=d.ep[jointD->r[i]];assert(__builtin_popcount(m)==1);endpoints[i]=low(m);}found=true;cout<<"SAT REP "<<repID<<" S "<<maskS<<endl;literal(maskS,true);return 1;}
+- bool unknown=false;auto attempt=[&](int c){JState next=d;Queue q;bool ok=false;if(b.type==0)ok=setEP(next,q,b.v,1u<<c);else if(b.type==1)ok=setCy(next,q,b.v,colorMask[b.p][c]);else if(b.type==2){Bits x;x.add(c);ok=setCy(next,q,b.v,x);}else if(b.type==3)ok=setSeat(next,q,b.v,seatHist[c]);else{Bits x;x.add(c);ok=setSeat(next,q,b.v,x);}if(ok&&jProp(next,q)){int r=jDFS(next);if(r==1)return true;if(r<0)unknown=true;}return false;};
++ bool unknown=false;auto attempt=[&](int c){JState next=d;Queue q;bool ok=false;if(b.type==0)ok=setEP(next,q,b.v,1u<<c);else if(b.type==1)ok=setCy(next,q,b.v,colorMask[b.p][c]);else if(b.type==2){Bits x;x.add(c);ok=setCy(next,q,b.v,x);}else if(b.type==3)ok=setSeat(next,q,b.v,seatHist[c]);else if(b.type==4){Bits x;x.add(c);ok=setSeat(next,q,b.v,x);}else{++jPairBranches;ok=true;for(int s:cliques[b.v+P])if(!setSeat(next,q,s,seatPair[c])){ok=false;break;}}if(ok&&jProp(next,q)){int r=jDFS(next);if(r==1)return true;if(r<0)unknown=true;}return false;};
+  if(b.type==2||b.type==4){auto&x=b.type==2?d.cy[b.v]:d.se[b.v];for(int j=0;j<B;j++)for(U z=x.a[j];z;z&=z-1){if(attempt(64*j+low(z)))return 1;if(unknown)return -1;}}else for(U z=b.m;z;z&=z-1){if(attempt(low(z)))return 1;if(unknown)return -1;}return 0;}
+ void leaf(const DSU&d){++epLeaves;++jLeaves;jointD=&d;for(auto&x:groupSeats)x.clear();seatWeight.fill(1);cycleWeight.fill(1);epWeight.fill(1);JState a;Queue q;
+  for(int r=0;r<P;r++)a.ep[r]=7;for(int v=0;v<V;v++)a.cy[v]=port[v]<0?full:markedMask[port[v]];
+  int v=0;while(v<V&&port[v]<0)v++;if(v==V)v=0;a.cy[v].intersect(normalized);
++ if(!selected){Bits canonical;for(int s=0;s<W;s++){int best=W;for(int k=0;k<5;k++){array<int,3> ren{-1,-1,-1};int n=0,code=0;for(int i=0;i<5;i++){int c=states[s].w[(i+k)%5];if(ren[c]<0)ren[c]=n++;code=3*code+ren[c];}best=min(best,code);}if(s==best)canonical.add(s);}a.cy[0].intersect(canonical);}
++
+  for(int s=0;s<NS;s++){int l=d.r[seatViews[s][0]],r=d.r[seatViews[s][4]];groupL[s]=l;groupR[s]=r;groupSeats[l].push_back({s,0});groupSeats[r].push_back({s,4});a.se[s]=full;if(l==r){Bits b;for(int c=0;c<3;c++){Bits x=colorMask[0][c];x.intersect(colorMask[4][c]);unite(b,x);}a.se[s]=b;}if(d.neq[l]>>r&1){Bits b;for(int c=0;c<3;c++){Bits x=colorMask[0][c];x.subtract(colorMask[4][c]);unite(b,x);}a.se[s].intersect(b);}a.hm[s]=project(a.se[s],seatHist.data(),21);a.pm[s]=project(a.se[s],seatPair.data(),6);}
+  for(int v=0;v<V;v++)q.push(v);for(int s=0;s<NS;s++)q.push(seatVar(s));for(int r=0;r<P;r++)if(d.r[r]==r)q.push(epVar(r));for(int v=0;v<NC;v++)q.push(cliqueVar(v));if(jProp(a,q)){int z=jDFS(a);if(z<0)++jUnknown;}}
+ bool interiorChecked,interiorOK;
+@@ -217,10 +222,10 @@
+  rec(b0);rec(b1);return;
+  }}
+ int main(int argc,char**argv){setup();initPatterns();initJoint();for(int e=0;e<E;e++)for(int j=0;j<6;j++){U z=epPairs[e][j];int a=low(z),b=low(z&(z-1));ep[e][j]={a,b};occ[a].push_back(e);occ[b].push_back(e);}
+- int k=argc>1?atoi(argv[1]):12;if(argc>4)maxNodes=strtoull(argv[4],nullptr,10);assert(k>=0&&k<=12);auto reps=representatives(k);int start=argc>2?atoi(argv[2]):0,stop=argc>3?atoi(argv[3]):(int)reps.size();assert(start>=0&&start<=stop&&stop<=(int)reps.size());cout<<"MATCHINGS "<<matchings.size()<<" REPS "<<reps.size()<<" RANGE "<<start<<" "<<stop<<endl;auto begin=chrono::steady_clock::now();
++ int k=argc>1?atoi(argv[1]):12;if(argc>4)maxNodes=strtoull(argv[4],nullptr,10);if(argc>5)mode=atoi(argv[5]);assert(k>=0&&k<=12);auto reps=representatives(k);int start=argc>2?atoi(argv[2]):0,stop=argc>3?atoi(argv[3]):(int)reps.size();assert(start>=0&&start<=stop&&stop<=(int)reps.size());cout<<"MATCHINGS "<<matchings.size()<<" REPS "<<reps.size()<<" RANGE "<<start<<" "<<stop<<endl;auto begin=chrono::steady_clock::now();
+  for(repID=start;repID<stop;repID++){maskS=reps[repID];repNodes=0;prepare(maskS);equations.clear();for(U z=maskS;z;z&=z-1){int e=low(z);auto p=ep[e][0];for(int j=1;j<6;j++){auto q=ep[e][j];equations.push_back({p[0],p[1],q[0],q[1]});}}
+-  interiorChecked=false;interiorOK=true;auto p0=partitions;rec(DSU{});if(found)return 0;if(interiorChecked&&!interiorOK)++interiorFail;if(partitions>p0){++viableReps;cout<<"REP "<<repID<<" S "<<maskS<<" PARTITIONS "<<partitions-p0<<endl;}
+-  if((repID+1)%100==0)cerr<<"progress "<<repID+1<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" partitions "<<partitions<<" secs "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
++  interiorChecked=false;interiorOK=true;auto p0=partitions;if(mode==1){if(interior())leaf(DSU{});}else rec(DSU{});if(found)return 0;if(interiorChecked&&!interiorOK)++interiorFail;if(partitions>p0){++viableReps;cout<<"REP "<<repID<<" S "<<maskS<<" PARTITIONS "<<partitions-p0<<endl;}
++  if((repID+1)%10==0)cerr<<"progress "<<repID+1<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" partitions "<<partitions<<" secs "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+  }
+- cout<<(jUnknown?"UNKNOWN RANGE ":"UNSAT RANGE ")<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" joint_nodes "<<jNodes<<" joint_arcs "<<jArcs<<" joint_hall "<<jHall<<" joint_cuts "<<jCuts<<" joint_failures "<<jFailures<<" joint_leaves "<<jLeaves<<" joint_unknown "<<jUnknown<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
++ cout<<(jUnknown?"UNKNOWN RANGE ":"UNSAT RANGE ")<<start<<" "<<stop<<" reps "<<stop-start<<" interior_fail "<<interiorFail<<" forced "<<forced<<" leaves "<<epLeaves<<" viable "<<viableReps<<" partitions "<<partitions<<" local "<<fullLocal<<" arc "<<fullArc<<" dfs "<<fullDFS<<" epnodes "<<epNodes<<" colors "<<colorNodes<<" nodes "<<nodes<<" arc_steps "<<arcs<<" joint_nodes "<<jNodes<<" joint_arcs "<<jArcs<<" joint_hall "<<jHall<<" joint_cuts "<<jCuts<<" joint_failures "<<jFailures<<" joint_leaves "<<jLeaves<<" joint_unknown "<<jUnknown<<" pair_branches "<<jPairBranches<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<endl;
+ }
