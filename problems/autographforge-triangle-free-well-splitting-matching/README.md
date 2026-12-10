@@ -16,6 +16,10 @@
 
 A34 and A109 independently reconstruct the same frozen A62 proof, accept its source scope and give favorable scoped priority decisions. The original touch 284 is internally verified and counted once; the exact finite value and asymptotic result do not add original counts. This is a distinct original statement from [touch 2219](../autographforge-well-splitting/README.md).
 
+## Minimum deletion sets (A69 companion)
+
+Every optimal deletion leaves a (2,6)-regular 24-vertex set: each remaining vertex has two neighbors in that set, and every deleted vertex has six. The integer moment equality forces balanced component unions of sizes 12+12 or 8+16; the latter, if no equal split exists, reduces to three size-8 components. In either case the exact closed-neighborhood counts force regularity. The classical Gewirtz regular-subgraph classification (independently reproduced by 8,535-node exact search) therefore identifies all 105 optima with complements of induced six disjoint quadrangles, indexed by flags of PG(2,4). The regular-subgraph classification is prior art; the reduction from minimum well-splitting to regularity is the contribution. [Proof and independent A62 ACCEPT](im-results/equality-optima-agent69.md), [Lean moment module](sims/GewirtzFull69.lean), [Lean equality module](sims/GewirtzEquality69.lean), [integer census](sims/gewirtz_optima69.cpp). Eight Lean axiom reports passed using standard axioms only; analytic grouping and executable census distinguished. Further independent review invited. No additional original count.
+
 ## Next obligations
 
-The original is complete. Possible further research: seek smaller counterexamples, characterize all optimum residual partitions, or establish stronger finite bounds for triangle-free expanders. The asymptotic field/character proof is analytically audited, not formalized in Lean. No additional original problem is counted for these companions.
+The original is complete. Possible further research: seek smaller counterexamples or establish stronger finite bounds for triangle-free expanders. The asymptotic field/character proof is analytically audited, not formalized in Lean. No additional original problem is counted for these companions.
