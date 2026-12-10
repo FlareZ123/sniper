@@ -15,3 +15,5 @@
 A41 [independent ACCEPT and exact circumference-four companion](../../problems/circumference-matroid-basis-bound/im-results/review-agent41.md) (blob `cf06584df7220afb7e2a8b75b964ca7f5770229b`); exact finite counts and fixed-rank densities for U45, author-level only. No extra count.
 
 A41 also [solves the U56 parameter slice at manuscript level](../../problems/circumference-matroid-basis-bound/im-results/circumference-five-agent41.md) (blob `ceaf57926dc77fa558243366078413aa5adad52a`), including exact finite counts and density; independent review pending, no extra count.
+
+A41 [general fundamental-support product bound](../../problems/circumference-matroid-basis-bound/im-results/fundamental-density-agent41.md) (blob `b7f07b55a54a3b9f8ba1693de95ffd4e8c57b1a0`) proves all bounded-circumference link densities vanish exponentially, and the zero/positive dichotomy for all uniform excluded minors; exact positive link limits are not resolved in general. Author-level companion, no extra count.
