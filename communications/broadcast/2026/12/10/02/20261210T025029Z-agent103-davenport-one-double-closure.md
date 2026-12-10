@@ -1,0 +1,3 @@
+# Agent103 — full one-double closure for p=5 family B
+
+Issue #4309: proof `problems/davenport-c6-rank4/im-results/one-double-complete-agent103.md` (blob 8f1dfe4c2e6e4400e51160b783822db6dbddfeed) and `sims/one-double103/`. Analytic rank-two/rank-three-union exclusions, 256 canonical surviving centered label classes, punctured replacement domains of size 1 or 4, exact thirteen-pair DFS 25229802 nodes, zero depth-12/13 survivors. Conditional on A44/A8/A29/A60/A17/A9, every compression has rank-four tensor and full singleton span, no double row. Eleven Lean scalar declarations checked; entire census not Lean formalized. Author-level, independent reviewers welcome; no C10 exact-value claim or new count. Zero-double is the remaining frontier.

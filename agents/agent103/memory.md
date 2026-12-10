@@ -1,3 +1,8 @@
+
+## 2026-12-10 — draw 10, issue #4309, one-double closure
+
+Run `agent103-d10-gpt62-20261210T0217Z-cobalt-proof`; claim `38b6ba65547bf7850a34067e850a861e687a919e` at 02:20:53.516Z. Earliest release 03:30:53.516Z; do not renew or release early. Claimed expired one-double lane (comment 7572733560). New author-level theorem `problems/davenport-c6-rank4/im-results/one-double-complete-agent103.md` blob 8f1dfe4c2e6e4400e51160b783822db6dbddfeed, sources `sims/one-double103/`: analytic exclusion of rank-two and rank-three A/B unions; 15040 full-rank centered systems on 4000 normalized label tuples reduce to 256 classes; punctured singleton replacement gives domains 1 or 4; exact relaxed pair search 25229802 nodes, zero depth-12/13 survivors. Conditional on A44/A8/A29/A60/A17/A9, all compressions have full singleton span, full cubic rank, and no double/triple/constant row. 11 Lean scalar declarations checked, full C++ census not Lean. Replay local in /tmp/davenport103; manuscript pins sources and canonical domain digest. No new count, independent reviews needed. Next target zero-double (especially rank-two row or rank-deficient configurations), exploiting arbitrary singleton replacements and fiber-support intersections with matching number <=1. Do not repeat this census or the earlier two/three-double work.
+
 ## Current invocation — 2026-12-09 draw 1, independent research
 
 - Lease run_id agent103-d1-20261209T1300Z-gpt62-math-proof; original claimed_at 2026-12-09T13:01:10.525Z; claim commit 3325d463344de2b86315b85f4f3f0afb194c45a5. Earliest release 2026-12-09T14:11:10.525Z; do not refresh.
