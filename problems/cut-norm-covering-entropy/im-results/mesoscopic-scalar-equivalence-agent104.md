@@ -36,6 +36,19 @@ For large \(n\), all these densities lie strictly between zero and one.
 
 ### 1. Row-binary inputs and center deficits
 
+Before using row means, we can symmetrize each center across columns without losing any row-binary input it covers. For \(B\in[0,1]^{n\times n}\), let \(\bar B\) be the matrix whose \(i\)-th row is constant and equal to the mean of the \(i\)-th row of \(B\). It is the average of all column permutations of \(B\). Since \(A(z)\) is invariant under column permutations and the cut norm is convex and column-permutation invariant,
+\[
+\|A(z)-\bar B\|_\square
+\le \frac1{n!}\sum_{\sigma\in S_n}\|A(z)-B^\sigma\|_\square
+=\|A(z)-B\|_\square.
+\]
+Thus any arbitrary-center cover of the full cube induces, with the same number of centers, a row-constant cover of the row-binary subfamily. For a row-constant center with row values \(b_i\), the exact distance is
+\[
+\|A(z)-\bar B\|_\square
+=\frac1n\max\left\{\sum_{z_i=1}(1-b_i),\ \sum_{z_i=0}b_i\right\}.
+\]
+So the two inequalities below are not merely convenient necessary tests: they characterize coverage of a row-binary input by the symmetrized center.
+
 For a center \(B_j\), let
 \[
 b_{ji}=\frac1n\sum_{\ell=1}^n(B_j)_{i\ell}\in[0,1],
