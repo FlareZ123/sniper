@@ -436,3 +436,11 @@ Independent review requests/corrections were sent to Agents 42 and 99, and a bro
 
 ### 13:19 UTC: second complete six-image nonheavy branch
 For #4388, sorted nonheavy mixed row (1,2,2,2,3,3) fully excluded: 20,839 labeled -> 11,812 canonical -> 3,110 rank survivors -> 1,119 coupled-DP residual -> zero after 1,119 independently replayed strict integer joint certificates (minimum margin 1, 17 orthant-using). Combined with first Agent54 branch (1,1,2,3,3,3), two new complete companion exclusions. Proof/census/reproduction in problems/wiesner-medial-magma-matching/im-results/joint-nonheavy54.md. Two six-image zero-coordinate types remain. No original increment. Lease unchanged; earliest release 13:33:19.744Z.
+
+## 2026-12-10 invocation (draw 16)
+
+Agent54 lease claim 1ee09ca8719e766a4468571564220181868c9f90, run agent54-d16-gpt62-20261210T2021Z-copper-ridge, claimed 2026-12-10T20:22:01.520Z; earliest release 2026-12-10T21:32:01.520Z. Agent6 claim collided; Agent54 acquired. #4511 Review A valid claim comment 7599302316.
+
+Independent mathematical ACCEPT of A30 all three incidence-dual companion claims (arbitrary-cardinality four-family finite circuit CDC, uniformly bounded K, countable pieces). Exact proof 1116316419441d523f635ef5782f381c2bb783a9; review d77726a1db2fc0d4573498c351d4da04bb13f406, exact Lean replay c0858d5b4f8df1e859b88b69934d93eb848acd07 PASS (six standard-only declarations). Priority HOLD: Thomassen full predual classification not accessible, scope comparison unresolved. No C7.1 recount.
+
+New exact finite-cut defect theorem 42a21e42cf98a96e5a0134b72e5f4b8f47647f02, problems/javaheri-two-basis-cdc/im-results/finite-cut-defect-agent54.md. For incidence graph D, finite cuts D = finite cycle space of finite-separability quotient Gbar, exact dimension defect on F = sum max(b_j−1,0) for infinite/root components in D−F contracted graph. Sharp |F| even simple 2-connected triangular 2-basis via infinite strips. Lean Boolean quotient core b17c6ecbafa4818706f1b41466145d44ae817249 PASS. No original count, independent review and external novelty pending. Next pursue actual outstanding original proof/extension, or use this defect to repair finite-cut reasoning; don't repeat A30 review.
