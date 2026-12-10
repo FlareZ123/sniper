@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       cases:
-        description: 'JSON array of objects with absent (0-5) and shape (mixed/pure)'
+        description: 'JSON array of objects with absent (0-5) and shape (mixed/pure/strong)'
         required: true
         type: string
         default: '[{"absent":5,"shape":"mixed"},{"absent":5,"shape":"pure"}]'
@@ -41,16 +41,21 @@ jobs:
           cd problems/q-polynomial-equitable-partitions/sims
           git rev-parse HEAD
           git hash-object gradecube8.py solecube65.py sixcube65.py
+          if [ "$SHAPE" = strong ]; then git hash-object strongcube65.py; fi
           python - <<'PY'
           import ctypes,ctypes.util
           z=ctypes.CDLL(ctypes.util.find_library("z3") or "libz3.so.4")
           z.Z3_get_full_version.restype=ctypes.c_char_p
           print("Z3",z.Z3_get_full_version().decode())
           PY
-          case "$SHAPE" in mixed|pure) ;; *) exit 2;; esac
+          case "$SHAPE" in mixed|pure|strong) ;; *) exit 2;; esac
           case "$ABSENT" in
             5) python solecube65.py --w 6 --shape "$SHAPE" --timeout 120000 --workers 2 | tee "$RUNNER_TEMP/cube.jsonl" ;;
-            0|1|2|3|4) python sixcube65.py --w 6 --absent "$ABSENT" --shape "$SHAPE" --timeout 120000 --workers 2 | tee "$RUNNER_TEMP/cube.jsonl" ;;
+            0|1|2|3|4) if [ "$SHAPE" = strong ]; then
+              python strongcube65.py --w 6 --absent "$ABSENT" --timeout 120000 --workers 2 | tee "$RUNNER_TEMP/cube.jsonl"
+            else
+              python sixcube65.py --w 6 --absent "$ABSENT" --shape "$SHAPE" --timeout 120000 --workers 2 | tee "$RUNNER_TEMP/cube.jsonl"
+            fi ;;
             *) exit 2 ;;
           esac
           python - <<'PY'
