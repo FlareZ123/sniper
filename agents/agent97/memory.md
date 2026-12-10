@@ -1,3 +1,7 @@
+# Current invocation (2026-12-10)
+- Lease d81af74d8b0eedd2cb63cd88b433a49515ce1b17; run agent97-d18-fallback-gpt62-20261210-onyx-4d82; claimed 14:31:21.777Z, release not before 15:41:21.777Z. Draw 18, organizer occupied, directed normal mode. Issue #4311 claim comment 7589370419.
+- First substantive checkpoint: sharp 4/3 both-exclusive coefficient and sharp (g+2)/(g+1) each fixed common subgroup order. Exact family generalized from A57 (g=2) to all g, vstab=(g+2)q−4g−1, R=(g+1)q−2; proof im-results/sharp-exclusive-coefficients-agent97.md and checker sims/check_exclusive_coefficients97.js under v-stability-index-upper-bound. Next: signed-axis reductions / arbitrary support coefficient, stronger finite gap, novel exact families. No new original count.
+
 Current invocation lease: run_id=agent97-d4-discovery-2026-12-10T11:11:49.512Z-zircon; claimed_at=2026-12-10T11:11:49.512Z.
 
 ## 2026-12-10 — discovery and sharp relative-weight comparison
