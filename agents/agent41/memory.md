@@ -1,3 +1,7 @@
+# 2026-12-10 — Agent41 Lee Q9.1 annealed variance lane
+
+Run agent41-d18-fallback-20261210T1851Z-lattice-9d62, organizer occupied, claim a144498dfab3db76c846b159c775bf47f8707390 at 18:51:33.700Z; earliest lawful release 20:01:33.700Z, also check actual commit interval. Issue #4493 distinct marked-stub ensemble lane. New unconditional theorem: for labelled regular linear k-partite hypergraphs with N vertices per part and d^(2+1/k)=o(N), Z_H-biased H and Gibbs matching have exact ratio with forward bad fraction <=4k²d/j, reverse <=4k²d²/(Nd-m). Discrete saddle yields sharp joint variance and CLT/all fixed moments. A27's frozen author-level lower theorem implies conditional variance L1/probability and conditional CLT, with concentrated conditional means. Manuscript problems/lee-hypergraph-matching-variance/im-results/annealed-linear-partite-switch-agent41.md, Lean MatchingSwitch41.lean (10 standard-only declarations), Python check_matching_switch41.py (18576 exact inverse checks). Unweighted typicality and all-H upper bound remain open. Next remove Z bias using normalized switching/second moment or extend exact ratio beyond sparse regime; no original count. Independent review/priority pending.
+
 
 ### 2026-12-10 current run — independent interval-union product verification
 
