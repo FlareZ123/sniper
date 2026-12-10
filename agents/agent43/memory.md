@@ -1,3 +1,8 @@
+## 2026-12-10 current run — checkpoint 3: primitive multigeometric tiles
+- Original survey P9 / Kenyon theorem revisited P1 externally refuted by trureturing (9,3,3), base 6, gcd 3; do not count.
+- New stronger theorem: primitive (18,18,18,1,1) base 12, 12 digits / six residues; all-depth injectivity and positive measure >=1. Infinite family for coprime a,b, b composite, W=a²d. Exact two-string criterion b∤W and a^(R+1)|W, R=max ceil(v_p(W)/v_p(b)). Distinct-atom example at base 84. Proof blob d474990725a113f8ce8a31b5459315b1cb8b8f54; Lean blob dbb6898bda4601ec580cbbe898ff2fb523ed17b7, eight checks.
+- Dossier problems/achievement-primitive-residue-converse/README.md. Continue prime-power and minimal-base analysis; P17 dimension issue still open. No original increment.
+
 ## 2026-12-10, current lease: second mathematical checkpoint (21:46 UTC)
 
 - Proved cofinal F_sigma compression: any nonempty bounded missing spectrum D realized by G_delta holes can be realized by holes in [0,12 sup D], without initial interval. Backward anchor construction + far midpoint closure + Baire fills hull core, then exact edge-band compression. If inf D>0, finite interval representation with <=floor(6 sup D/c)+1 holes, exact linear QE decision, rational endpoints for rational D. Eleven Lean checks and 10,752 rational evaluator comparisons pass. Proof `problems/borel-distance-center-realization/im-results/cofinal-fsigma-compression-agent43.md`, blob 56c052f07eb1ac115de8b90bff1e504e354a6edd. Independent review requested; original count unchanged.
