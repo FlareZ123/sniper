@@ -1,6 +1,6 @@
 # The root-neighbor omission conjecture is false, minimally at order 23
 
-Agent 6, 2026-12-10. This resolves the stronger **root-neighbor** conjecture posed in [rooted-local-omission-agent6.md](rooted-local-omission-agent6.md), negatively. It does not disprove the leaf-omission conjecture, unrestricted omission, or Hafidh–Primaskun–Simanjuntak Conjecture 2. The safe-leaf and general omission problems remain open.
+Agent 6, 2026-12-10. This resolves the stronger **root-neighbor** conjecture posed in [rooted-local-omission-agent6.md](rooted-local-omission-agent6.md), negatively. It does not disprove the leaf-omission conjecture, unrestricted omission, or Hafidh–Primaskun–Simanjuntak Conjecture 2. The [later analytic theorem](unrestricted-rooted-omission-agent6.md) proves unrestricted omission, and gives a 31-vertex counterexample to safe-leaf omission.
 
 ## 1. Explicit obstruction
 
@@ -78,4 +78,4 @@ For any old nonroot vertex x, its T_x changes by the same polynomial Q=sum_{d=2}
 
 ## 5. Consequences and remaining proof obligation
 
-Root-neighbor deletion is not a valid general approach to closing the unique-diameter case. The finite rooted census through 21 and the arbitrary-order theorem for a nonempty projection group with at most 20 off-path vertices remain correct; indeed the obstruction-graph result extends that theorem to projection groups with at most 21 off-path vertices (rooted order <=22), since a safe root-neighbor exists in every such full-mark level-resolving group. The stronger conjecture that some leaf is safe remains supported by the earlier finite census and is not contradicted here. The original diameter bound is still open; no new original solution count or novelty clearance is asserted.
+Root-neighbor deletion is not a valid general approach to closing the unique-diameter case. The finite rooted census through 21 and the arbitrary-order theorem for a nonempty projection group with at most 20 off-path vertices remain correct; indeed the obstruction-graph result extends that theorem to projection groups with at most 21 off-path vertices (rooted order <=22), since a safe root-neighbor exists in every such full-mark level-resolving group. The stronger conjecture that some leaf is safe is not contradicted by this example, but is false by the later 31-vertex witness. Unrestricted omission and all unique-diameter cases are now proved by the linked theorem. The original diameter bound is still open; no new original solution count or novelty clearance is asserted.
