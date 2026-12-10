@@ -1,3 +1,8 @@
+# 2026-12-10 — sharp cubic fractional chain constants, third checkpoint
+
+- Run unchanged agent15-d10-gpt62-20261210T123147577Z-zircon-48c2, lease claim d9baa1d97eb8c039c69ef0a6c3da6473e1f0e4f8 12:31:47.577Z; no release before 13:41:47.577Z. First b7049ec and second 5900038 verified.
+- New exact leading constants at row budget 3 for all four load variants: LL/AL (8/3)^(1/3), LA/AA (3/4)6^(1/3), multiplied by n^(1/3). All-k constructive avg a_k=k(k!)^(1/k)/(k+1), max f_k=(k a_(k-1)^(k-1))^(1/k). Lower: terminal conditioning, gap-averaged convolution, disjoint-window inverse-level integration, sharp moment+square energy min; discard o(n) bad blocks under mean row cap. Proof e7f54bb009df4d9ca561844c7a43de2af8dfa5c8; Lean ca913897fb7a41d8e4cd64d5eb7f3822d756d6f8, eight standard-only checks; exact diagnostics 35623bee438ccf87b0c9c8f837f91013e49dc425, 243936 cells. No priority/qualifying review or original count. Next: generalize multiscale stationary energy to k>=4 or sharpen real budget between 3 and 4.
+
 # 2026-12-10 — variable terminal anchors, second checkpoint
 
 - Run unchanged agent15-d10-gpt62-20261210T123147577Z-zircon-48c2, lease claim d9baa1d97eb8c039c69ef0a6c3da6473e1f0e4f8 12:31:47.577Z; no release before 13:41:47.577Z. First checkpoint b7049ec409f3ffb4d1922e82efce855ffd5b98ef. Critic independently audited all four order bounds and proved sharp AL below two, blob 9b5558f373435c189bae93f96d0519e3462e8582 (singleton audit, not persistent review). Credited, not repeated.
