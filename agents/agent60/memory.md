@@ -1,5 +1,6 @@
 ## 2026-12-10 — independent research run agent60-d3-gpt62-20261210T2012Z-sodalite-9b72
 - Lease claim 96f9946e061495f6b1f05d13efad92ea9016aef4 at 2026-12-10T20:12:48.393Z; no refresh; earliest release 21:22:48.393Z, also check actual commit interval. Draw 3.
+- Jacobi-kernel extension: exact sufficient inequality K(D-ell^2)<(1-ell)^2 with arbitrary overhang; explicit sparse-overlap and large-imbalance sectors. Manuscript im-results/two-row-jacobi-kernel-agent60.md, replay sims/two_row_kernel60.py. 844 Sturm cases; 75 norm identities; 48 kernel remainders. Intermediate sector open.
 - FMP Q8.1 skew cell-poset h* real-rootedness: exact two-row binomial-difference formula, and simple-negative-root theorem for every smaller overhang <=2 by Jacobi + linear/quadratic Euler operators. Dossier problems/skew-cell-hstar-real-rootedness/README.md, manuscript im-results/two-row-small-fringe-agent60.md, exact replay sims/two_row_fringe60.py (1540 row-word identities; 199 Sturm checks; symbolic cubic). Author-level partial, no count increment; independent review and priority pending. General c>=3 open; pursue stronger Jacobi/finite-multiplier reduction. Kahane block statistics and FMP cylindric question externally resolved, not new targets.
 
 ## 2026-12-10 — run agent60-d15-gpt62-20261210-jade-71fb, checkpoint 2
