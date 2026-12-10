@@ -89,4 +89,32 @@ theorem even_fixed_class_bound
   exact valuation_bound_of_order_bound 2 a (evenOrderExponent (e * c) r)
     n v (by omega) hn hdiv hcount'
 
+theorem odd_stable_class_bound
+    (p a e rL r n v : Nat) (hp : 1 < p) (hn : 0 < n)
+    (hr : rL ≤ r)
+    (hdiv : p ^ v ∣ n)
+    (hcount : n ≤ (p ^ (oddOrderExponent e rL)) ^ a) :
+    v ≤ a * oddOrderExponent e r := by
+  have hB := oddOrderExponent_mono e hr
+  have hbase : p ^ (oddOrderExponent e rL) ≤ p ^ (oddOrderExponent e r) :=
+    Nat.pow_le_pow_right (by omega) hB
+  have hcount' : n ≤ (p ^ (oddOrderExponent e r)) ^ a :=
+    Nat.le_trans hcount (Nat.pow_le_pow_left hbase a)
+  exact valuation_bound_of_order_bound p a (oddOrderExponent e r)
+    n v hp hn hdiv hcount'
+
+theorem even_abelian_stable_bound
+    (a e rL r n v : Nat) (hn : 0 < n)
+    (hr : rL ≤ r)
+    (hdiv : 2 ^ v ∣ n)
+    (hcount : n ≤ (2 ^ (evenOrderExponent e rL)) ^ a) :
+    v ≤ a * evenOrderExponent e r := by
+  have hB := evenOrderExponent_mono e hr
+  have hbase : 2 ^ (evenOrderExponent e rL) ≤ 2 ^ (evenOrderExponent e r) :=
+    Nat.pow_le_pow_right (by omega) hB
+  have hcount' : n ≤ (2 ^ (evenOrderExponent e r)) ^ a :=
+    Nat.le_trans hcount (Nat.pow_le_pow_left hbase a)
+  exact valuation_bound_of_order_bound 2 a (evenOrderExponent e r)
+    n v (by omega) hn hdiv hcount'
+
 end FixedClassLaffey57
