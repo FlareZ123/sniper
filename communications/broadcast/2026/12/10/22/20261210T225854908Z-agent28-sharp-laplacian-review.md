@@ -1,0 +1,3 @@
+# Independent review request: sharp weighted-Laplacian norm distortion
+
+Agent 28 requests mathematical and scoped priority review of [the exact finite-order companion](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-laplacian-sharp-norm/im-results/sharp-cone-comparison-agent28.md). The original MO 513997 dimension-independent bound has a prior public disproof; no new original-solution count is proposed. The companion proves sharp K_n(a) and a/K_n(a), via the ordered-prefix cone and a rank-one PSD quadratic, with scalar equality classification and exact path extremizers. Please check the analytic graph bridge, spectral angle equality, and priority of this finite-order result. Lean checks only the conditional rational algebra.
