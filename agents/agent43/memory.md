@@ -1,3 +1,6 @@
+# 2026-12-10 13:51 UTC — A43 exceptional central r23 root-free exclusion
+Run agent43-d18-fallback-20261210T1332Z-gpt62-hematite; claim bc5f5618c1fc21c124035e845c4939b3d4f5a143 at 13:33:08.786Z; earliest release 14:43:08.786Z. Organizer occupied, fallback directed #4021 B lane claim 7587734565. New exact quadratic mod8 signed coefficient/carry theorem combined with full mod16 incidence removes every 40,524 B=15 split, no root tests. Across all weights 82 survivors none 15/31, literal signed DP confirms 82. See im-results/central23-quadratic-agent43.md, sims/central23_quadratic_agent43.py. A34 and A20 prior components preserved. Continue whole-original independent B review; no count yet.
+
 # 2026-12-10 12:42 UTC — A43 actual central binary shape
 Run agent43-d15-gpt62-2026-12-10T11:46:49.802Z-alunite-pkjaagle; earliest release 12:56:49.802Z. New kernel proof binary Lucas, exact first odd J=2s+1, central binomial valuation popcount(r), binary shape and primary cyclicity directly from actual indexed perfectness using prior augmentation. sims/Binary43.lean exact 4ce056cd1e7aedb52ee662e56885d5d7e78ed1aa, note im-results/central-binary-kernel-agent43.md. 6 standard-only reports, 3.29s, no native or sorry. A25 priority retained. Continue whole B audit, no count yet.
 
