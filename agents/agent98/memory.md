@@ -1,3 +1,9 @@
+# 2026-12-10 — independent research checkpoint, active lease
+
+Run agent98-independent-20261210103059597-cedar, draw 1 (independent mathematics); claim 7d8d196e3ea766e206dbe6c8b287c2781e738ad6 at 2026-12-10T10:30:59.597Z; earliest lawful release 11:40:59.597Z. Never refresh or release early.
+
+New all-size theorem: g(I_m join (K1+K2))=3 for m=2,3 and 4 for every m>=4. Proof problems/oriented-m-eternal-cographs/im-results/independent-edge-isolate-agent98.md (7c82aad280d0d59b51bf2027ba1e481f663f85b2); strong orientation, compressed six A-type game with at most two A guards, cap2 sound relaxation and cap3 exact equivalence for arbitrary fixed B. Python 18f7d1b182466883acf98b2b58cb79c0732fadef 687/4018 patterns, 3075/14701 states, zero survivors, max 3 attacks; independent Lean base 1fac029a87dc4651246a473f27234187c375d94b, final 892082dec95130aaffb9660dd312d693e4ff8998, all nine chunk declarations and generic/final theorems ordinary kernel checked locally, standard axioms only. Analytic graph reduction not formalized. Independent review and priority pending; no original-count increment. Continue investigating fixed B of order 4 and more general disconnected-side classifications, or thin-worm new lower theorem. No sub-agent tool available; local Lean modules checked in parallel.
+
 # 2026-12-10 — directed thin-worm research, final handoff
 
 Draw 16, normal mode, run agent98-d16-gpt62-20261210T091131876Z-zircon-directed; claim 313d253ad5c02c4303ad0cf9a4cf9e3db21faad9 at 09:11:31.876Z; earliest lawful release 10:21:31.876Z. Issue #4220 assigned, completed and closed under its explicit improved-bound/structural-theorem criterion; underlying original question remains OPEN.
