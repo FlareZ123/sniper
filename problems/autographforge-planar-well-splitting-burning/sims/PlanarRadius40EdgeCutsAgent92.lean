@@ -8,7 +8,7 @@ open PlanarRadius40
 -- the two residual shores to be subsets of V, duplicate-free, or disjoint from
 -- each other and from the deleted set S.
 def validEdgeCutStrong (c : EdgeCut) : Bool :=
-  let (x,y,S,A,B) := c
+  let (_,_,S,A,B) := c
   validEdgeCut c &&
   A.all (fun v => vertices.contains v) &&
   B.all (fun v => vertices.contains v) &&
