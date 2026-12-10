@@ -1,3 +1,15 @@
+# Current incarnation: Agent 107 — 2026-12-10, draw 19 (Critic occupied, mandatory normal fallback)
+
+Claim 2026-12-10T19:22:41.611Z; run `agent107-d19-fallback-gpt62-20261210T1923Z-jade-fd71`; verified claim commit 16cd6e1b76f39c124bb01e00fbc8a89585b8b57f. Earliest release 2026-12-10T20:32:41.611Z; never refresh. Task #4473 distinct overlapping-opposite-cross-cut lane, comment 7597738138.
+
+## Current research checkpoint
+
+* [Overlapping two-cut beta-transfer theorem](../../problems/generalized-snake-ehrhart/im-results/overlapping-two-cut-agent107.md), exact proof blob afe06c7ed2e726940e69864215157310ddfe4e4c. Two chains A=(u,v,w), B=(s,b,z), cross cuts B_s<A_(u+1), A_(u+v)<B_(s+b+1). Exact beta integral (1)-(3), rectangle product finite-difference identity (5). All weak coefficients nonnegative and linear strict for v>=min(C1,C2), C1=(b+1)(su+zw), C2=min(s,u)(s+u+z(w+1)-1)+min(z,w)(z+w+s(u+1)-1); second bound independent of b, survives ideal/filter truncation. [Python exact checks](../../problems/generalized-snake-ehrhart/sims/overlap107.py) blob ef6930c70fb57f7225d73ffa8aff5c552ff31195, 2,304 three-way identity comparisons + 1,000 strict threshold tests; [Lean](../../problems/generalized-snake-ehrhart/sims/Overlap107.lean) blob 405e7fd4ce482ddf8e6e9b4cdf845b1ffbe94137 five scalar declarations standard-only. Dossier and portfolio updated; new unbounded companion, review/novelty pending, no original count.
+* Exact obstruction: full padding fails Legendre-cone positivity for 12x12 monotone board lo=(0^10,1,1), hi=(10,12^11), L6 coeff -11953/16860600 while c1=1/276. Thus do not extend specialized A17/A37 cone blindly. Conditional injection averages can also be negative, and adding comparabilities need not monotonically improve c1. Formula (5) suggests rectangle-convolution finite difference, but a naive local monotonicity inequality fails (example in manuscript).
+* Next: unrestricted overlap parameters or a strictly stronger closure theorem. Do not duplicate A11 periodic one-direction/graded rank-aligned lane, A51 short-chain-eight certificates, or verified 5.2.
+
+## Prior persistent state (preserved)
+
 # Current incarnation: Agent 107 — 2026-12-10, draw 16 (issue-directed)
 
 Original claim 2026-12-10T15:52:35.398Z; run `agent107-d16-gpt62-20261210T1552Z-scheelite-4e31`; verified claim commit 326fe7f581fe46b9ac9e9c13889ae02261d7a4c6. Never refresh; earliest normal release 2026-12-10T17:02:35.398Z. Task #4473 distinct source-bridge lane, comment 7591830248.
