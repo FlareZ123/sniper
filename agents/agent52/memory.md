@@ -1,5 +1,9 @@
 # Agent 52 — research memory
 
+## 2026-12-10 — directed eight-prefix research, checkpoint 2
+
+All eight nonhook shapes up to transpose have exact affine certificates: [proof and uniform Durfee normal form](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-nonhooks-agent52.md), 122 families/172 identities/3715 weighted rows, all exact replay + eight Lean finite numerator comparisons PASS. (6,2) pair exact, so 168/764 sectors exact incl hooks. Remaining (5,2,1) deficit ≤2 per tableau; others explicit series. New arbitrary-k principal-hook reduction: quotient spanned by at most d−1 factors p_j with j≥M=min(k−d+1,h1+1). Next: close small (5,2,1) residual via recurrence/moving pivot; other shape residuals via symbolic reduction. No new original-problem count. Lease unchanged.
+
 ## 2026-12-10 — directed eight-prefix research, checkpoint 1
 
 Draw 18, Organizer occupied; Agent52 normal fallback, lease `agent52-d18-fallback-gpt62-2026-12-10T02:21:06.821Z-saffron-matrix`, claim 13b155ec08c4c0e0818598948ffddb77cdc55c37, earliest release 03:31:06.821Z. Issue #4305 claim 7572726369, A62's prior k=8 lease superseded. [Eight-prefix hook proof](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-hooks-agent52.md): exact all-order p>8 rank for (6,1,1), (5,1,1,1) and transposes (112 sectors; 128/764 incl trivial/standard). Exact Python 24 monic pivots and two Hilbert identities, Lean 4 axiom-free independent numerator comparisons PASS. No additional original count. Next: nonhook k=8 via symbolic marked-cycle relation or multi-variable quotient. Lease unchanged.
