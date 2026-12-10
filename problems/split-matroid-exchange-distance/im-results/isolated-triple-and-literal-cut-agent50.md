@@ -8,7 +8,7 @@ Let X,Y be compatible ordered k-tuples of bases of a rank-three sparse-paving ma
 
 We use the exact prior author-level [A38 union theorem](all-double-minimal-exclusion-agent38.md), [aligned-duplicate core theorem](aligned-duplicate-core-agent38.md), [universal allocation-hard trichotomy](universal-allocation-hard-agent38.md), and [bidirectional allocation reduction](shared-donor-bidirectional-agent38.md). For the orientation toward endpoint Z, call a row H if it has a (necessarily unique) common old blocker, and O otherwise. Every O row admits a singleton-union witness: a desired label x for which the union, over all source donor occurrences, of old labels admissible as replacements for x has size exactly one. A witness is either unique globally or doubled; the doubled case is the A38 source parallel-donor triangle. The no-cheap assumptions imply that an O row with at most one singleton desired label is allocation-feasible, hence has a terminal saturation: for each pair of desired labels, exactly one old label completes that pair to a forbidden triple, and these three old labels are distinct. Such a row must be H in the opposite orientation by the bidirectional theorem.
 
-The repeat graph G_Z has an edge for each distinct literal doubled label, between its two holder rows. Parallel edges represent distinct labels. A triple edge is an isolated duplicate pair. Remove row pairs that are duplicate at both endpoints with the same two row indices, keeping all other indices in the core K. For a cut of K, the exterior aligned pairs are split, selecting one row of each pair. The previously proved bound is |K| <= 5U-4 for U>0, where U is the number of singleton labels; for U=3 the separate seven-index argument and enumeration exclude the minimum-counterexample branch. See [parallel-slot theorem](parallel-slot-extremal-agent50.md) and [three-singleton exclusion](three-singleton-exclusion-agent50.md).
+The repeat graph G_Z has an edge for each distinct literal doubled label, between its two holder rows. Parallel edges represent distinct labels. A triple edge is an isolated duplicate pair. Remove row pairs that are duplicate at both endpoints with the same two row indices, keeping all other indices in the core K. For a cut of K, the exterior aligned pairs are split, selecting one row of each pair. The previous bound |K| <= 5U-4 for U>0 is sharpened in Theorem 4 below, where U is the number of singleton labels; for U=3 the separate seven-index argument and enumeration exclude the minimum-counterexample branch. See [parallel-slot theorem](parallel-slot-extremal-agent50.md) and [three-singleton exclusion](three-singleton-exclusion-agent50.md).
 
 ## 1. Common isolated triples are reducible, independently of total U
 
@@ -50,7 +50,7 @@ In particular all old labels of such an O row must avoid all repeat neighbors in
 
 A second consequence of terminal saturation: if two terminal O rows share a target pair of labels, the unique forbidden completion of that pair must be an old label present in both source rows, so their indices share a source repeat edge. If two terminal O rows have identical target triples, all three forbidden completions coincide, forcing identical source triples, contrary to the source-nonduplicate requirement on O. This eliminates the corresponding target duplicate pair even though graph-level O-O capacity alone might permit it.
 
-## 4. Computational use and precise status
+## Earlier computational use and precise status
 
 A necessary finite search can combine three separate layers:
 
@@ -60,6 +60,82 @@ A necessary finite search can combine three separate layers:
 
 The first surviving six-row, four-singleton graph skeleton had 300 partial edge correspondences consistent with indexed disjointness and the parallel motif, of which 112 satisfy the cut inequalities. None survives the forced packing constraints. The exact standalone Python standard-library [replay](../sims/terminal_cut50.py) specifies the graph, witnesses, correspondences and exhaustive packing DFS, and reproduces all three counts. It eliminates that skeleton only, not all U=4 instances. The original skeleton was found by a Z3 necessary graph model; the replay itself requires no solver. No broader exhaustive classification is claimed.
 
-## 5. Formal checking
+## Earlier formal checking
 
 [TerminalCut50.lean](../sims/TerminalCut50.lean) compiles with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a). It checks the signed cancellation identity and its list-sum extension, the terminal-neighbor contradiction, the parallel blocker contradiction, singleton-first legality under a genuine rejection, the second-order choice, and shared terminal completions. All seven declarations pass; the five forbidden-pair lemmas are axiom-free and the two integer cancellation lemmas use only propext and Quot.sound. No sorry or native_decide. The matroid-to-graph assembly and use of prior A38 classification theorems are analytic as above. No claim of complete Lean formalization or independent review is made.
+
+## 4. Every O row is nonduplicate at both endpoints: the connector-free core
+
+**Theorem 4.** Under the same no-cheap assumptions, no O row is duplicate in its target endpoint. Consequently no row is duplicate at both endpoints with different partners. With U>0, P=p_X+p_Y the number of chosen doubled-witness rows counted in both orientations, and n=|K|, the strengthened finite-core bound is
+
+    n+P ≤ 4U−2.
+
+For separated singleton holders at both endpoints,
+
+    2n ≤ 7U,          7n+3P+12 ≤ 26U.
+
+**Proof.** If target duplicate rows i,j include an O row i, that row has no singleton desired label and hence has a doubled singleton-union witness x. The A38 doubled-witness triangle theorem puts both target holders of x in O. Since the target rows are identical, j is also O. Both rows are allocation-feasible (no singleton desired label), hence have terminal saturations. Every target pair has a unique forbidden completion, so their three old labels coincide. Thus the source rows are duplicate, contradicting A38's source-duplicate restriction on O. This proves that every O row is nonduplicate in both endpoints.
+
+Now if i is duplicate in target Z with partner j, both are H_Z and share three desired labels. A38's distinct-blocker geometry allows only a single desired edge for different blockers; hence the blockers coincide and give a source repeat edge ij. If i is source-duplicate as well, its only repeat neighbor is its identical partner, so that partner is j. Thus all indices duplicate at both endpoints lie in aligned pairs. In fact if i,j are duplicate only at one endpoint, the other endpoint's edge ij is also same-blocker: an H row with a duplicate source cannot be an endpoint of a distinct-blocker target edge (its old blocker's only spare holder is its identical source partner, which cannot contain the desired label).
+
+Let N=N_X+N_Y, Q=o_X+o_Y, J=j_X+j_Y and P=p_X+p_Y, using the notation of the [parallel-slot theorem](parallel-slot-extremal-agent50.md). Write I for the indices nonduplicate at both endpoints. Since there are no connectors, n=N−|I|, and I contains O_X∪O_Y. An index in O_X∩O_Y must have ≥2 singleton labels in at least one endpoint by the A38 allocation-hard trichotomy and bidirectional theorem. Such a row consumes at least one excess slot in J−Q, whether its chosen witness is unique or doubled. Thus |O_X∩O_Y|≤J−Q and |I|≥2Q+P−J. The inherited inequalities N+4≤6U and N+2J≤2U+4Q give
+
+    n+2Q+P ≤ N+J,
+    2n+2P ≤ N+2U ≤ 8U−4.
+
+If all singleton holders are separated, O_X and O_Y are disjoint, so n≤H, where H=h_X+h_Y=N−Q−P counts nonduplicate H rows. The prior stability inequality gives 4H≤8U+3Q, and Q≤2U. Therefore 2n≤7U, and adding 3(N+4≤6U) to the stability inequality after substituting N=H+Q+P yields 7n+3P+12≤26U. QED.
+
+The bound replaces the old 5U−4 aligned-pair kernel. Its exact cut representation uses at most 3n≤12U−6 active labels; the earlier strict N bound and parallel-slot stability theorem remain dependencies.
+
+## 5. Four singleton labels imply a core of at most ten indices
+
+**Theorem 5.** Under the same no-cheap assumptions, if U=4 then n≤10, without a singleton-separation assumption.
+
+**Proof.** Always n≡U (mod 2), and N_X,N_Y are even and ≤10. Theorem 4 first gives n≤14.
+
+For separated singleton holders, n≤H, 4H≤32+3Q, N=H+Q+P≤20. Thus 7n+3P≤92, giving n≤12. We exclude n=12.
+
+Use the inherited per-endpoint bounds N_Z≤4+4o_Z−2j_Z, j_Z≥o_Z, o_Z≤4, and the residual inequality h_Z+v_Z+w_Z≤4+3o_Z−p_Z−2j_Z. Here v_Z counts nonduplicate H vertices not double-paired in the same-blocker matching, and w_Z counts unpaired nonduplicate H vertices. Equality in the N_Z bound forces all nonduplicate H vertices double-paired, so h_Z is even. In a separated instance this also forces p_W=0: a reverse doubled-witness center is O_W and hence H_Z, but its source triangle contains two distinct single-edge neighbors, impossible at a double-paired vertex.
+
+For n=12, the inequalities give Q≥6, P≤2, N≥18. Up to switching endpoints, the only numerical cases are the following (the exact arithmetic is checked by CoreBound50.separated_twelve_cases):
+
+    (N_X,N_Y ; o_X,o_Y ; p_X,p_Y ; j_X,j_Y)
+    (8,10 ; 2,4 ; 0,0 ; 2,4)
+    (10,10 ; 3,4 ; 1,0 ; 3,4)
+    (10,10 ; 4,4 ; 0,0 ; 4,4).
+
+Indeed N=18 implies Q=6,P=0,H=12; the endpoint N=10 needs o≥3, and o=3 would give equality with seven H vertices, impossible. N=20 requires both N_Z=10 and both o_Z≥3. If both o_Z=3, equality at each would force both p_Z=0 and odd H counts. If one o_Z=3, equality forces p_Z odd and the other p=0; the core bound leaves p_Z=1. If both o_Z=4, n≤H forces P=0. In every surviving numerical case H=12, so I=O_X∪O_Y exactly. Every nonduplicate vertex outside these O sets is exclusive to its endpoint and belongs to a pair duplicate in the opposite endpoint. Such a pair is same-blocker at both endpoints and cannot participate in a distinct-blocker edge.
+
+First suppose (8,10;2,4;0,0). At Y, h_Y=6 and v_Y+w_Y≤2, so every nonduplicate H_Y row is paired, with at most one single-edge pair. (An unpaired vertex would require at least two unpaired vertices by parity and v+w≥4.) These six rows comprise the two O_X singleton holders and four exclusive Y vertices, already paired within their exclusive pairs. Therefore the two O_X vertices are paired together in H_Y. Both chosen X witnesses are reciprocal because Y chooses all four singleton labels. Each O_X vertex has an edge to its literal Y singleton holder in the Y repeat graph; this is a cross edge consuming one residual slot at that H_Y vertex. Distinct-blocker Y edges can touch only these two H_Y vertices (exclusive rows are prohibited), but these two have the same blocker. Hence b_Y=0. All four Y singleton holders are O_Y, so m_Y+2e_Y=8 and the six nonduplicate H_Y vertices use at least six residual slots. Thus e_Y≤1. On the other hand X has equality in its N bound and all six H_X vertices double-paired; these include four O_Y vertices and two already-paired exclusive X vertices. The four O_Y vertices give two H_X same-blocker pairs, each also a Y repeat edge inside O_Y, so e_Y≥2, contradiction.
+
+The case (10,10;4,4;0,0) works similarly in both directions. Each endpoint has six nonduplicate H rows, four opposite O rows plus two exclusive rows, and all H rows paired with at most one single-edge pair. All four opposite O vertices have reciprocal cross edges, using their only residual slot if double-paired. If there is a single H pair among them, only its two vertices could have extra residual slots; they share a blocker, so no distinct-blocker edge can join them. Exclusive rows cannot participate either. Thus b_X=b_Y=0 and e_X,e_Y≤1. But each H matching pairs the four opposite O vertices in two pairs, also giving at least two edges inside that opposite O set. Contradiction.
+
+Finally consider (10,10;3,4;1,0). The X O set has three unique-witness vertices and one doubled-witness center i; all four are in H_Y. The six H_Y vertices consist of these four and two exclusive Y vertices, already paired with one another. The doubled-witness source triangle at i prevents double-pairing i, so i must be in the unique single-edge H_Y pair; every other H_Y vertex is double-paired. Its two source donors are all-doubled, hence not in O_Y (all four Y singleton holders); their double edge makes them a same-blocker H_Y pair. Their edges to center i are distinct-blocker edges (their same-blocker partner is each other), so neither donor is exclusive Y. Thus they are the two O_X unique-witness vertices other than i's H_Y mate. All three X unique witnesses are reciprocal, because Y selects all four. Each donor has its sole residual slot already occupied by the reciprocal cross edge to O_Y, impossible. This excludes the last separated case.
+
+If an endpoint's singleton-holder partition is (2,2), its N bound gives N≤4, and if (3,1), N≤6. The opposite endpoint always has N≤10, so N≤16 and Theorem 4 gives n≤12; for (2,2) N≤14 gives n≤10 directly. For (3,1), at most one unique witness can be selected in the opposite orientation: the triple-singleton holder has no repeat edge and the remaining singleton holder has only one singleton label. The witness correspondence observation forces a source repeat edge. Thus opposite N≤4+2=6, so N≤12 and n≤10. It remains to consider grouped type (2,1,1).
+
+Such an endpoint has N≤8, directly from N≤4+4o−2j and the possible chosen unique-witness rows. If N=8, it must have p≥1: either o=j=2 (the two single holders chosen), or o=3,j=4 (all holders chosen). In both cases equality forces every nonduplicate H vertex double-paired. The first case is impossible because the grouped singleton holder, in H if p=0, has repeat degree one. The second gives h=5 if p=0, impossible by parity.
+
+With at least one type-(2,1,1) endpoint, N≤18, so Theorem 4 gives n≤12. Suppose n=12. Its derivation gives N≥16+2P. If both endpoints have type (2,1,1), N≤16, forcing both N_Z=8 and P=0, impossible. If the other endpoint is separated and P=0, the grouped endpoint has N≤6, so necessarily N_X=6,N_Y=10. If P>0, necessarily N_X=8,N_Y=10,P=1. In either case equality in the core bound forces equality in both per-endpoint N bounds. At the separated N_Y=10 endpoint this gives o_Y=j_Y=3 (j_Y≤4) and h_Y=7−p_Y even. In the first case p_Y=0 impossible. In the second p_Y=1, p_X=0, contradicting the grouped N_X=8 implication. QED.
+
+This is an unbounded-size structural reduction: exterior aligned pairs are unrestricted. It does not assert every ten-index core is impossible.
+
+## 6. The terminal witness fixes a specific terminal completion
+
+**Theorem 6.** At a terminal O row (at most one singleton desired label), let x be the selected singleton-union witness and a its sole admissible old label. No source donor of x contains a second desired label. The forbidden completion of the complementary target pair is exactly a.
+
+**Proof.** An allocation is feasible by the inherited universal allocation-hard trichotomy. For a doubled witness, A38's triangle theorem already says its two donors contain no other desired label. For a unique witness x, if its sole donor contains another desired y, the singleton admissibility forces the donor to be {x,y,r} where r is one rejected old label (the retained pair must contain a rejected old label). With old A={a,r,s}, its rejection of s gives forbidden {r,s,y}. A feasible allocation cannot group x,y in this donor, since the A38 two-plus-one theorem makes every feasible old-filler grouped allocation schedulable. Thus any feasible allocation supplies x alone from this donor and assigns it a. The exact three-donor or two-plus-one terminal-saturation theorem gives forbidden {a,y,z} and one forbidden completion of each other target pair by r,s in some order. But pair {x,y} cannot be completed by r (the original donor basis) or by s (shares {s,y} with the distinct forbidden {r,s,y}). Contradiction. The donor containing all three desired labels is impossible by singleton admissibility. Hence every donor of x is ungrouped. Every feasible allocation must now give x the sole admissible a, and the exact local no-cheap theorems force {a} union (target minus x) forbidden. QED.
+
+Consequently the six terminal-saturation permutations in the earlier necessary packing CSP reduce to two once the witness's admitted old label is chosen. It also excludes any literal match in which another target label of the O row occurs at the witness donor.
+
+A useful corollary: if two terminal O rows i,j in the same orientation have distinct singleton desired labels exchanged reciprocally between their source rows, and share a target repeat label v, their source and target repeat edges ij must each have multiplicity exactly one. Indeed if i accepted its outgoing old singleton b at its witness donor j, its terminal pair complementary to its incoming singleton gives forbidden {b,v,c}. Since j's target contains b,v, the terminal completion c is an old label in source row j, contradicting the ungrouped witness property at i. Symmetrically j cannot accept its own outgoing singleton. If the two source rows shared two repeated labels, their outgoing singleton would be their only admissible old label, impossible. They must share at least one repeated label by witness adjacency, hence exactly one. Their admitted old labels are now the two distinct third labels (the shared one collides). If the target rows shared two repeated labels, the two complementary target pairs would coincide but have different admitted old completions, contradiction.
+
+## 7. Strengthening the cut search with the one-pure theorem
+
+A32's later [one-pure defect-two exclusion](defect-two-onepure-agent32.md) strengthens the earlier both-pure theorem: a minimum counterexample cannot have a defect-two cut if **any** of its four restricted endpoint families is locally disjoint. Thus for a cut splitting exterior pairs, 2δ≥6 whenever S or its complement is independent in **either** repeat graph (not necessarily both). For a core-only proper subset S, taking no exterior rows, the exact defect is 3|S| minus the number of common singleton occurrences and the sum of min(c_X,c_Y) over literal matched repeated labels, where c_Z is the number of its holders in S. Unmatched slots contribute zero. This also permits the inherited 2–5-row defect-two exclusion on small core-only sides.
+
+The original one-skeleton replay in the preceding section intentionally retains the earlier weaker cut and permutation constraints, so its counts remain reproducible; it is a sound necessary relaxation. Stronger finite searches are in progress and no full U=4 exclusion is claimed at this checkpoint.
+
+## 8. Formal checking of the new arithmetic
+
+[CoreBound50.lean](../sims/CoreBound50.lean) checks four declarations with Lean 4.36.0-rc2 and warningAsError=true: the connector-free general bound, both separated bounds, the exhaustive three-case separated twelve-index arithmetic, and the grouped twelve-index contradiction. All use only standard axioms (propext, Quot.sound, possibly Classical.choice), no sorry or native_decide. The geometric case elimination and the matroid-to-count correspondence are the analytic proof above. Independent review remains required.
