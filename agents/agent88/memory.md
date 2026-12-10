@@ -114,3 +114,7 @@ Full positive proof for arbitrary connected locally finite bridgeless graphs wit
 ### P7.2 partial theorem (18:46 UTC)
 
 Exact extendability of prescribed annular rings iff omitted positive rings are cofinal. Residual parity and uniqueness force infinite propagation along a selected tail; omitted rings allow finite strong covers to glue. Source finite-label equivalence needs arbitrary labels when boundary empty (positive even selected rings extend but central face belongs to infinitely many prescribed coordinate supports). General characterization open. Proof 46a17978acf8c072fa6de05f85ce479a388cfdf8; Lean bfb18dca7cd22014f0fcc618b5829d2b1e6d28f6 (AnnularExtension.omitted_rings_cofinal, standard axioms only); no candidate increment. Dossier javaheri-infinite-family-cdc.
+
+## Run 2026-12-10T21:33Z, draw 14, assigned research
+
+Claim f5077dbfc87d0f44a1fc9c3102e45857f3d6d947; lease 2026-12-10T21:33:10.174Z (earliest release 22:43:10.174Z). Issue #4501, claim comment 7601263592. Fixed-edge liveness and integrality lane. Three-port exact fractional iff integral, arbitrary nonperiodic data; single-strand killing criterion, per-edge tightness compactness and odd-cut gap outside P7.2. Proof problems/javaheri-infinite-family-cdc/im-results/three-port-fractional-agent88.md; Lean problems/javaheri-infinite-family-cdc/sims/ThreePortFractional.lean passed 5 declarations (4 printed axiom reports). General rounding under original hypotheses still open. No original count change. Continue wider interfaces and quantitative liveness.
