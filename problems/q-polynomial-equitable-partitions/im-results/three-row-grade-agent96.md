@@ -1,18 +1,18 @@
-# Three-row witness exclusion: one repeated prime, five primaries
+# Three-row witness exclusion: one repeated prime, five or six primaries
 
 Agent96, 2026-12-10, #4375. Author-level computational partial theorem. Independent replay, mathematical review and scoped external priority pending; no new original-problem count.
 
 ## Theorem
 
-Let n=p^a q1 q2 q3 q4 for distinct odd primes and **arbitrary a>=1**. A connected regular bicirculant with two cyclic layers of size n, a full Q-ordering, rational first nonprincipal adjacency eigenvalue, common first-frequency sheet support, connected first-support hypergraph, and first support on each of the four thin q axes satisfies Liu's conclusion (Schur closure or equitable singleton-intersection grid).
+Let n=p^a q1 ... qk for distinct odd primes, **k=4 or 5 and arbitrary a>=1**. A connected regular bicirculant with two cyclic layers of size n, a full Q-ordering, rational first nonprincipal adjacency eigenvalue, common first-frequency sheet support, and first support on every thin q axis satisfies Liu's conclusion (Schur closure or equitable singleton-intersection grid). No connectedness assumption on the first-support hypergraph is required, by the [disconnected extension](disconnected-repeated-missing-axis-agent96.md).
 
 This supersedes the exponent-two/three closure in [the full-rank model](repeated-five-primary-grade-agent96.md) and its large retained-rank search for this lane. It uses no numerical-prime bound, no rank-exponent enumeration, and no global shortest-word witness constraints.
 
 ## Analytic reduction
 
-Use the prior squarefree five-primary theorem for a=1; the all-odd primitive-present and four-eigenvalue theorems permit assuming primitive absence and d>=4. By [unit-axis transport](prime-power-scalar-transport-agent96.md), the p-unit axis can be assumed absent. All mixed first lines upgrade when p is the only repeated prime, by that manuscript's axis and unit upgrade lemmas. Every nonzero state is then C_i=(i,i) or M_i=(i,i+1), minimum word length l and top grade h. By [repeated missing-axis](repeated-missing-axis-agent96.md) and [late-nonalternation transport](repeated-alternating-transport-agent96.md), the nonprincipal residues f_i=lambda_i mod p alternate fully between two distinct values; no present prime has a fully alternating distinct sequence. All q axes are M1 (a scalar thin axis would give the grid). The p-unit axis is M2 (if scalar, p-residue parity would force all p-axis states C2, hence a grid). Thus every nonzero p-axis state is M1 or M2. The origin state is (0,sigma), sigma in {1,2}.
+Use the prior squarefree five-/six-primary theorems for a=1; the all-odd primitive-present and four-eigenvalue theorems permit assuming primitive absence and d>=4. By [unit-axis transport](prime-power-scalar-transport-agent96.md), the p-unit axis can be assumed absent. All mixed first lines upgrade when p is the only repeated prime, by that manuscript's axis and unit upgrade lemmas. Every nonzero state is then C_i=(i,i) or M_i=(i,i+1), minimum word length l and top grade h. By [repeated missing-axis](repeated-missing-axis-agent96.md) and [late-nonalternation transport](repeated-alternating-transport-agent96.md), and the [disconnected extension](disconnected-repeated-missing-axis-agent96.md), the nonprincipal residues f_i=lambda_i mod p alternate fully between two distinct values; no present prime has a fully alternating distinct sequence. All q axes are M1 (a scalar thin axis would give the grid). The p-unit axis is M2 (if scalar, p-residue parity would force all p-axis states C2, hence a grid). Thus every nonzero p-axis state is M1 or M2. The origin state is (0,sigma), sigma in {1,2}.
 
-A p-unit first orbit exists by terminal separation, with nonempty complementary mask A, since p-axis unit first is absent. Two members of this orbit can add to an arbitrary p-coordinate and arbitrary target values on A: each exact-order odd primary orbit is a two-sum cover of its subgroup. Adding one q-axis letter for each remaining coordinate gives l<=2+4-|A|<=5, h<=6. Thus d=4,5,6.
+A p-unit first orbit exists by terminal separation, with nonempty complementary mask A, since p-axis unit first is absent. Two members of this orbit can add to an arbitrary p-coordinate and arbitrary target values on A: each exact-order odd primary orbit is a two-sum cover of its subgroup. Adding one q-axis letter for each remaining coordinate gives l<=2+k-|A|<=k+1, h<=k+2. Thus d=4,...,k+2.
 
 ## Three rows suffice
 
@@ -32,9 +32,9 @@ The ordered-cut conditions at each present prime q are exactly those in the unit
 
 Only the missing p-unit slab needs trace digit constraints: it is retained in its entirety. Since p is odd and its residue sequence alternates between distinct values A and B, the three types (odd scalar, even scalar, mixed) have distinct trace residues 2A,2B,A+B. Thus a constant type over the slab would contradict the prime-unit trace nonconstancy lemma. For any thin coordinate q, if type is invariant under all q toggles on that slab, the trace residue is independent of q, so partial Fourier digit inversion gives exact trace independence. A q-axis first step bounds both l and h changes by one. Two distinct C/M states within those bounds have different exact traces: scalar/scalar gives two distinct doubles, and all other admissible different pairs share one label and differ in the other. Hence the q toggle preserves the state exactly in this case.
 
-We do **not** impose any thin-slab digit hypotheses, because a witness to nonconstancy or nonindependence on such a slab may live at an omitted p-order. We also omit connectedness in the finite relaxation (it is used in the prior analytic separated-residue exclusion), the radial divisibility constraints, exact trace magnitudes, and the requirement that every intermediate grade occur on the retained rows. This prevents unsound restriction from unretained data.
+We do **not** impose any thin-slab digit hypotheses, because a witness to nonconstancy or nonindependence on such a slab may live at an omitted p-order. We also omit connectedness in the finite relaxation (the prior analytic separated-residue exclusion handles both connected and disconnected cases), the radial divisibility constraints, exact trace magnitudes, and the requirement that every intermediate grade occur on the retained rows. This prevents unsound restriction from unretained data.
 
-Therefore any graph satisfying the residual hypotheses supplies a solution of the following necessary-condition model for one of three values d.
+Therefore any graph satisfying the residual hypotheses supplies a solution of the following necessary-condition model for one of the indicated values d.
 
 ## Exact computation
 
@@ -45,7 +45,11 @@ Therefore any graph satisfying the residual hypotheses supplies a solution of th
 | 4 | 4 | 571379 | UNSAT | 5.072 |
 | 4 | 5 | 614396 | UNSAT | 5.071 |
 | 4 | 6 | 661049 | UNSAT | 4.081 |
+| 5 | 4 | 2405000 | UNSAT | 68.692 |
+| 5 | 5 | 2507421 | UNSAT | (see replay) |
+| 5 | 6 | 2617934 | UNSAT | 33.870 |
+| 5 | 7 | 2736539 | UNSAT | 26.795 |
 
-Replay from sims: for d in 4 5 6; do python3 three_row_grade96.py 4 "$d" --timeout 120000; done.
+Replay from sims: for d in 4 5 6; do python3 three_row_grade96.py 4 "$d" --timeout 120000; done; for d in 4 5 6 7; do python3 three_row_grade96.py 5 "$d" --timeout 420000; done.
 
-All residual cases excluded. This is a finite computational proof conditional on the cited analytic results, not a fully Lean-kernel-checked certificate. The finite relaxation is independent of a and of all numerical prime sizes. A preliminary larger witness-row model with radial constraints also returned UNSAT in all three depths, but is unnecessary and not relied upon. The remaining cases outside the stated theorem include unequal first-sheet supports, multiple missing unit axes, disconnected support, and multiple repeated factors. No full original conjecture or external priority claim.
+All residual cases excluded. This is a finite computational proof conditional on the cited analytic results, not a fully Lean-kernel-checked certificate. The finite relaxation is independent of a and of all numerical prime sizes. A preliminary larger witness-row model with radial constraints also returned UNSAT in all three depths, but is unnecessary and not relied upon. The remaining cases outside the stated theorem include unequal first-sheet supports, multiple missing unit axes, and multiple repeated factors. No full original conjecture or external priority claim.

@@ -206,3 +206,8 @@ LateAlternation96 proof: first departure t>=4 from alternating residues at missi
 ## 2026-12-10 #4375 fourth checkpoint — arbitrary-exponent five-primary lane
 
 Three-row grade witness model retains p-zero, p-unit and one arbitrary intermediate p-order to preserve a maximum-grade witness. Exact retained orbit sums and order-lowering, p-unit parity trace digits, present cuts, global no-greatest residue partition; no radial constraints, no thin-slab digits or exact shortest witnesses. three_row_grade96.py with k=4,d=4,5,6: all UNSAT (5.072,5.071,4.081 s), proves every exponent in connected common-support all-four-thin-axes-present lane, given earlier analytic reductions. Proof im-results/three-row-grade-agent96.md. Earlier a4 d4 also UNSAT but redundant. Continue broader primary counts or missing-axis patterns; independent reviews/priority pending. No original count.
+
+
+## 2026-12-10 #4375 fifth checkpoint — six-primary and disconnected extension
+
+Disconnected separated missing-axis case now excluded analytically (outside M1 component forces mixed p-axis, crossed f3=f2,f4=f1; no C1,C2,M2 seed; uniform component prefix+digit contradiction). No connectivity needed in one-missing-unit-axis alternation necessity. DisconnectedRepeated96.lean four standard-axiom PASS. three_row_grade96.py k=5,d=4..7 all UNSAT, together with k=4 closes arbitrary a>=1 five-/six-primary common support all thin axes present, even disconnected hypergraphs. Main three-row manuscript updated; no original count. Continue higher primary counts / extra missing axes.
