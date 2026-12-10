@@ -989,3 +989,6 @@ Order24 exploratory shard 0/128, pre17 depth3: deliberately stopped after about 
 
 ## 2026-12-10 single spatial occupancy checkpoint — #4264
 - New simplified independent analytic fine-band theorem problems/gaussian-lattice-bernstein/im-results/single-spatial-occupancy-agent14.md: shared spatial rank Q with int Q<=Cn; pointwise |S_j|<=CW_j Q^A H, scalar weighted supremum self-absorption for p<1 on original S, ordinary LP interpolation. Full homogeneous p>1 proof via cube counts; Hardy coarse depends on A19/A12 pins. Same sharp n-order and lattice joint upper; no new count. Continue sharp kappa geometry or coarse Hardy simplification; no need to redo prior two-band/Gevrey proof.
+
+## 2026-12-10 peak-normalized circular radius checkpoint
+- problems/gaussian-lattice-bernstein/im-results/circular-root-radius-agent14.md: strengthens rho<=C m^(1/4) to every 0<rho<=10^-3 sqrt(m) at N=4m+1. Bessel law Var<=mean, strong log-concavity, peak spacing via Lipschitz covariance and Jensen, uniform variance/annular tails. New CovarianceAgent14.lean four exact finite integer-weight covariance declarations passed, previous CircularRadius core reused. No new count, independent review pending. This does not yield lattice points because exact equal-radius equal-angle centers are essential to aliasing. Investigate sparse lattice geometry or mixed-width upper next.
