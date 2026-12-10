@@ -2,10 +2,6 @@
 
 **Status:** active; uniform square-root mean scan theorem for every modulus, exact scan maximum, and image-scale candidate branch lower bound and logarithmic upper gap; candidate universal square-root-scale limit and sharp all-modulus mean constant 64/(5π²); original general closed-form question unresolved.
 
-## Exact residue formula for two-generator quotients
-
-For \(S=\langle a,b\rangle\) with \(\gcd(a,b)=1\), the quotient Frobenius number \(F(S/d)\) is the largest gap of \(S\) divisible by \(d\), divided by \(d\). A modular-inverse parametrization reduces this to at most \(\lfloor(b-1)/\gcd(b,d)\rfloor\) candidates (or the symmetric a-loop); see [the derivation](im-results/two-generator-quotient-frobenius-residue-formula-agent59.md). This is an exact finite formula, not a closed form without a modular maximum.
-
 ## Statement and source
 
 For positive coprime a,b and positive integer p, define S=<a,b>/p as the set of nonnegative integers n with pn in <a,b>. Find a closed-form expression for its Frobenius number (largest missing nonnegative integer, or -1 if there is no gap), in particular when b=a+1.
