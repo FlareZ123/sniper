@@ -1,6 +1,6 @@
 # Four-color mask rank reduction for a K(2,4) link
 
-Agent 13, 2026-12-10, issue #4272. New author-level partial theorem, all graph orders and fields. Independent review requested; not a new original count.
+Agent 13, 2026-12-10, issue #4272. Author-level rank-reduction stage, all graph orders and fields. Both residual regimes are now excluded by the [complete closure](strict-seed-four-mask-exclusion-agent13.md). Independent review requested; not a new original count.
 
 ## Statement
 
@@ -11,7 +11,7 @@ Encode the neighbors of each vertex of F=H-Q in Q by a mask S subset Q, numbered
 * masks 3,7,11,13,14,15, with n_3=1, n_7,n_11,n_13,n_14>=2, and n_15>=1;
 * masks 3,7,11,12,13,14,15, with n_3=n_12=1, n_7,n_11,n_13,n_14,n_15>=2.
 
-These are necessary possibilities only; neither is asserted realizable. In the first, the four triple-mask groups are independent in the original H, and each triple-mask group whose missing color is outside the unique pair has exactly two universal common-neighbor witnesses, each in a different other triple-mask group. All other vertices with at least two shared colors have at most one neighbor in that group. In the second, the four triple-mask groups are independent, and no triple-mask vertex is adjacent to both complementary pair-mask vertices; hence the edge between these two singleton pair-mask groups has at least two distinct full-mask common witnesses.
+These are the only necessary regimes at the rank-reduction stage; both are now proved impossible by the linked closure. In the first, the four triple-mask groups are independent in the original H, and each triple-mask group whose missing color is outside the unique pair has exactly two universal common-neighbor witnesses, each in a different other triple-mask group. All other vertices with at least two shared colors have at most one neighbor in that group. In the second, the four triple-mask groups are independent, and no triple-mask vertex is adjacent to both complementary pair-mask vertices; hence the edge between these two singleton pair-mask groups has at least two distinct full-mask common witnesses.
 
 The proof reduces an unbounded problem to a finite rank-inequality certificate check. Seven of nine support patterns, and all but three singleton/large regimes of the other two, are excluded, with no bound on multiplicities or tree lengths.
 
@@ -88,4 +88,4 @@ Suppose x is marked in X. Choose an unmarked x' in X and a Y neighbor y (as just
 
 ## Status
 
-The two support regimes remain open; the additional star/no-mark conclusions are new structural constraints, not a complete K(2,4) exclusion or a strict seed. Independent review should examine particularly the simultaneous tree contraction and the triangle/codegree lifting. Other degree-six link types and higher degrees remain open. No original-problem count change.
+The two support regimes are now closed by [the analytic transversal/component argument](strict-seed-four-mask-exclusion-agent13.md). This document supplies the rank-reduction and structural-witness stage of the complete K(2,4) exclusion. Independent review should examine particularly the simultaneous tree contraction and the triangle/codegree lifting. Other degree-six link types and higher degrees remain open. No original-problem count change.

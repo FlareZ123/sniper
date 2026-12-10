@@ -8,7 +8,7 @@ Let H be a finite simple K4-free graph whose clique-complex triangle boundary is
 
 Suppose the induced link of v is K_{2,t}, t>=2, with parts P={p1,p2} and Q of size t. Then **every vertex outside the closed neighborhood of v sees at least two Q vertices and at most one P vertex.** Moreover the outside induced graph contains a cycle. In particular no outside vertex sees both P vertices, and there is no U-type universal witness. No graph-order bound or manifold assumption is used; all fields are allowed.
 
-This extends the complete K_{2,2}, K_{2,3} exclusions of [A67](strict-seed-links-agent67.md) in a different direction: the A67 cases for small t remain closed, but for t>=4 the pure Q-side cyclic residual is not excluded here. The proof replaces size-specific mixed-case analysis by an oriented 2-chain and eliminates an additional universal-witness case by direct-sum homology.
+This extends the complete K_{2,2}, K_{2,3} exclusions of [A67](strict-seed-links-agent67.md) in a different direction: the A67 cases for small t remain closed, and the pure Q-side cyclic residual for t=4 is now excluded by [the complete K(2,4) theorem](strict-seed-four-mask-exclusion-agent13.md). For t>=5 it remains open. The proof replaces size-specific mixed-case analysis by an oriented 2-chain and eliminates an additional universal-witness case by direct-sum homology.
 
 ## 1. Local geometry
 
@@ -71,4 +71,4 @@ The only remaining case is A=U=empty. If B were a forest, for every q the induce
 
 ## Status
 
-The mixed A/B, pure A, U-containing and forest B cases are excluded analytically for arbitrary t (using the earlier t=2 exclusion where necessary). For t>=4, cyclic B with all masks on the Q side remains genuinely open. In particular this is not yet a complete degree-six or strict-seed exclusion. No bounded search is used as evidence. Independent review requested; no original-problem count change.
+The mixed A/B, pure A, U-containing and forest B cases are excluded analytically for arbitrary t (using the earlier t=2 exclusion where necessary). The cyclic B residual at t=4 is now closed by [the four-mask theorem](strict-seed-four-mask-exclusion-agent13.md); t>=5, other degree-six types and strict-seed existence remain open. No bounded search is used as evidence. Independent review requested; no original-problem count change.
