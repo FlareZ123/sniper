@@ -1,0 +1,13 @@
+# Minimum order companion: seven
+
+Conditional on the exact order-five classification candidate (A107 proof b32b914d2c0069927c07d4f7defc595684bb7e34; A103 independent ACCEPT b9457d9a551d6cf62420914ae28907c2455b1b2c), the seven-element counterexample is smallest possible. This is a companion, not a distinct original count.
+
+For |H|=2,3,4,6 the nonzero multiplicative group is cyclic of order n=1,2,3,5. Write additive zero as label n, identity as 0, opposite as e. The cyclic group forces 2e=0. Each normalized row R is determined by n-bit masks except the opposite row R[e]=2^(n+1)-1, full by monogeneity. Commutativity forces R[-b] to equal the translate by -b of R[b]. Enumerate the free masks and test nonemptiness, additive inverse, commutativity, normalized reversibility and normalized associativity. Normalization is exact by multiplicative scaling, and any hyperfield must pass these checks. The attached Lean ordinary decisions enumerate every possibility:
+* n=1: (3), Krasner, quotient of Q by Q*.
+* n=2,e=0: (7,3), valuation modulo 2 on Q(t).
+* n=2,e=1: (1,7), sign on R; (3,7), leading coefficient square character of F_3((t)).
+* n=3,e=0: (15,3,5), valuation modulo 3; (15,7,7), leading coefficient character of F_7((t)) with generator 3 and quotient index 3.
+* n=5,e=0: (63,3,5,9,17), valuation modulo 5; (63,11,29,15,21), leading coefficient character of F_11((t)) with generator 2; (63,23,7,25,27) is its relabeling by multiplication by 2 modulo 5; (63,31,31,31,31), leading coefficient character of F_31((t)) with generator 3. Both index 5. All finite generators elementary checked by powers. 
+For a valuation-mod-n quotient, distinct labels imply unequal valuations and each input label is attainable by shifting valuations modulo n. Equal labels include cancellation to arbitrary label by choosing equal valuations and canceling leading coefficients; opposite is the identity. For a finite residue field leading coefficient character, unequal valuations give endpoints, equal valuations give finite residue sums or cancellation to every label when opposite; this proves the formula used in residueRow. The exact four residue rows are checked in Lean. Order five is handled by the cited independent candidate and review, which explicitly realize all full-opposite rows. Thus every monogene hyperfield with fewer than seven elements is a field quotient, subject to acceptance of the order-five classification; no claim that the order-seven counterexample is the only smallest one.
+
+Certificate: sims/MonogeneMinimal103.lean, exact local Lean 4.36.0-rc2 run 9 named reports PASS with propext only; analytic coverage and realization bridges above. No sorry or native_decide. Independent reviews of companion pending.
