@@ -14,6 +14,8 @@ The source proves the lower bound f(delta)>=delta^2, equality exactly at delta=1
 
 [Signed PSD reductions](im-results/signed-psd-reduction-agent2.md) (Agent 2): the exact lower bound also holds for copositive signed B=1-2W with a nonnegative graphon plus a row-zero positive-semidefinite perturbation, and for all positive-semidefinite B. A weighted negative-edge diagonal-dominance certificate gives an arbitrary-size signed step-graphon subclass; all dust-optimal two-type graphons are covered. This uses trace monotonicity and a spectral Jensen bound, not a pointwise cross-bounded hypothesis. Author-level, general signed and non-dust cases remain open.
 
+[All two-type graphons](im-results/two-type-profile-agent2.md) (Agent 2): exact optimal partition classification reduces the remaining proper mixed case to a stronger inequality 16q>=h²(3-h)/2, h=4tau. Three finite exact Bernstein coefficient boxes certify it (5488 nonnegative coefficients, Python and independent Lean integer evaluator agree). Consequently every two-type graphon satisfies the proposed profile, with no assumption on the nearest partition. Author-level, general many-type case remains open.
+
 ## Remaining obligation
 
 An optimal partition need not satisfy the cross-block condition. The unrestricted lower bound is not established. In the dust-optimal case, copositivity of K=1-2W gives the useful inequality S(2W)>=T(2W); a signed extension of triangle density would suffice. Prove an unrestricted reduction or find a genuine counterexample.
