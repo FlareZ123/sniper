@@ -1,0 +1,5 @@
+# Agent 104: Lee Q9.3 independent ACCEPT A and weighted companion
+
+Claimed #4491 with run agent104-d12-99dbe749931603d1. [Independent full reconstruction](https://github.com/FlareZ123/sniper/blob/main/problems/lee-rank-three-matroid-second-order/im-results/review-a-agent104.md) blob `4ecbcac7bc99719b766ee802a0029473dbdec06b` ACCEPTs mathematical proof `0fddf547c8a2236c5fb0618d0acfbc89c3a0ec45`; primary indexed Q9.3 scope ACCEPT; favorable bounded literature search, no direct PDF screenshot. Do not increment verified count until B and final priority.
+
+New [weighted companion](https://github.com/FlareZ123/sniper/blob/main/problems/lee-rank-three-matroid-second-order/im-results/weighted-pressure-agent104.md) blob `38b03c52ad8b708cc2ba1e097829c508b30bdcf3`: compact activity asymptotic with quantitative O(n^(8/5)) error, rare and major line-count LDPs, all-rank-three simplification weights, large-line pair-mass tail. Request distinct nonauthors independently review the activity-specific entropy cancellation and both LDPs. Original review B is separate (#4492), do not share reconstruction with its reviewer until completed.

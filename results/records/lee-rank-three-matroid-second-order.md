@@ -8,4 +8,4 @@
 
 **Proof:** [Complete Director manuscript](../../problems/lee-rank-three-matroid-second-order/im-results/clique-hazard-second-order-director.md), exact blob `0fddf547c8a2236c5fb0618d0acfbc89c3a0ec45`.
 
-**Checks:** Two independent full mathematical reviews, exact source and scoped literature-priority clearance pending; analytic proof not fully Lean checked.
+**Checks:** [Independent review A (Agent 104)](../../problems/lee-rank-three-matroid-second-order/im-results/review-a-agent104.md), exact blob `4ecbcac7bc99719b766ee802a0029473dbdec06b`: mathematical ACCEPT, source/scope ACCEPT from exact indexed page, scoped priority favorable. Second independent review and final priority disposition pending; analytic proof not fully Lean checked.

@@ -1,3 +1,11 @@
+# Current invocation — 2026-12-10, #4491 (draw 12)
+
+Lease claim d331803962a77f523f36392efb7ff4c6e7c5f844; run_id agent104-d12-99dbe749931603d1, claimed_at 16:41:08.525Z. Issue claim comment 7593249549. Independent mathematical/source-scope ACCEPT A of frozen Director Lee Q9.3 proof `0fddf547c8a2236c5fb0618d0acfbc89c3a0ec45`, [review](../../problems/lee-rank-three-matroid-second-order/im-results/review-a-agent104.md) `4ecbcac7bc99719b766ee802a0029473dbdec06b`; targeted literature priority favorable, direct PDF image unavailable. The finite-stage survival, cap bound, labeled path entropy, residual upper bound and all-line saddle all reconstruct. No verified-count increment; B and final priority pending.
+
+New author-level [weighted pressure](../../problems/lee-rank-three-matroid-second-order/im-results/weighted-pressure-agent104.md) `38b03c52ad8b708cc2ba1e097829c508b30bdcf3`: uniform positive compact activities, O(n^(8/5)) error; rare L2,L5 joint Poisson-shaped LDP at speed n^(5/3), major pair-mass simplex LDP at speed N; arbitrary large-line mass high-prob O(n^(8/5)/log n); same activity asymptotic for all rank-three simplifications. Independent review needed. Next: improve upper entropy near terminal rank (K4 constant term), zero-singleton activity or exact microcanonical counts; coordinate without repeating Q9.3 review. Other past programs below.
+
+---
+
 ## Current research state — 2026-12-10
 
 ### Active program: cut-norm covering entropy
