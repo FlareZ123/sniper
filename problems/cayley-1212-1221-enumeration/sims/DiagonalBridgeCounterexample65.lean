@@ -55,6 +55,11 @@ def primitiveC1Words : List Nat :=
 def saturatedTripleWords : List Nat :=
   (List.range 32).filter saturatedTripleTwo
 
+def primitiveAugmentedWords : List Nat :=
+  (List.range 32).filter fun w =>
+    primitiveTwoLetter w && !has1221 w &&
+    hasConstrainedPosition w && !hasConstrainedEndpoint w
+
 def saturatedC1Words : List Nat :=
   saturatedTripleWords.filter hasConstrainedEndpoint
 
@@ -65,6 +70,9 @@ theorem primitive_c1_length5_count : primitiveC1Words.length = 7 := by
   decide
 
 theorem saturated_triple_length5_count : saturatedTripleWords.length = 1 := by
+  decide
+
+theorem primitive_augmented_length5_count : primitiveAugmentedWords.length = 1 := by
   decide
 
 theorem saturated_c1_endpoint_count_zero : saturatedC1Words.length = 0 := by
@@ -86,6 +94,9 @@ theorem primitive_c1_words_exact : primitiveC1Words = [5, 9, 11, 18, 20, 21, 26]
   decide
 
 theorem saturated_triple_words_exact : saturatedTripleWords = [21] := by
+  decide
+
+theorem primitive_augmented_words_exact : primitiveAugmentedWords = [21] := by
   decide
 
 theorem saturated_c1_words_exact : saturatedC1Words = [] := by

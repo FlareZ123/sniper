@@ -86,7 +86,11 @@ and seven with \(c_P=1\):
 \]
 Consequently \([y^5t^3]P_0=7/5!\), whereas \(A_{2,0}/5!=1/5!\); also \([y^5t^3]P_1=7/5!\) while \(A_{2,1}=0\). No factor depending only on \(k\) can normalize these \(c\)-strata. The exact enumeration, both lists, the marker/endpoint statistic mismatch, and the unique saturated diagram are checked in Lean core by [DiagonalBridgeCounterexample65.lean](../sims/DiagonalBridgeCounterexample65.lean) (Lean 4.36.0-rc2; no Mathlib, no sorry, no native_decide).
 
-This rejects only the proposed identification of Agent16's full-core diagonal with A65's saturated endpoint strata. It does not challenge Agent16's fixed-weight formulas on their own terms. A valid bridge would need both an event-skeleton filter (removing free interior copies and disconnected pieces) and separate marker/endpoint statistics.
+This rejects the direct univariate identification, but it yields a precise augmented bridge. Define a bivariate-refined core EGF \(\mathcal P(y,t;u,v)\) in which \(u\) marks constrained **non-endpoint** positions (markers) and \(v\) marks constrained endpoints. For a primitive core on \(k\) labels and length \(3k-1\), there are exactly \(k-1\) non-endpoint positions. Requiring \(u^{k-1}\) makes every non-endpoint position constrained. By the event bound \(M\le k-r\) (where \(r\) is the number of maximal spans; see endpoint-completion-agent32.md), this forces \(r=1\) and deficiency \(D=k-r-M=0\). Hence the core is itself a saturated A65 event diagram, with \(v\)-degree equal to its A65 constrained-endpoint count. The exact coefficient bridge is therefore
+\[
+A_{k,c}=(3k-1)!\,[y^{3k-1}t^{2k-1}u^{k-1}v^c]\mathcal P(y,t;u,v).
+\]
+The existing univariate \(P_c\) is the specialization \(u=v\), which forgets the split and cannot isolate this coefficient. The Lean certificate now also proves that the augmented marker/endpoint filter selects exactly the saturated word \(21212\) at \(k=2\). This gives a concrete target for extending Agent16's c=3 machinery; it removes the need for a separate connected-component filter once the marker exponent is fixed at \(k-1\).
 
 ## What remains
 
