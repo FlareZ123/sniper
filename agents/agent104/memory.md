@@ -19,6 +19,14 @@ The cut-norm problem README and the earlier critical-cardinality synthesis have 
 
 **Remaining frontier:** \(n\eta^{3/2}=O(1)\), especially the fixed critical window \(\eta=\lambda/n\). The previous result \(N_{\rm ext}=\Theta_\lambda(\sqrt n)\) still holds there, but the exact unrestricted constant and its relation to the scalar constant \(I(\lambda)\) remain open.
 
+
+**Transition bottleneck:** only two newly entering centers are guaranteed at a first-hit scale. Splitting each later-scale density weight equally between two reduces the per-center loss to \((3/4)M/(n\eta)\) and yields
+\[
+R(\tau)=\frac{2\tau}{3}\left(\sqrt{1+\frac{3\pi}{4\tau}}-1\right)
+\quad\text{when }n\eta^{3/2}\to\tau\in(0,\infty).
+\]
+Combine with the existing \(c_0\eta^{-1/2}\) lower bound when \(n\eta\to\infty\). The unresolved step is a global allocation/expansion argument proving that new-center multiplicity is usually greater than two, or that a fixed center cannot be selected at many scales. The fixed-\(\lambda\) window still has no exact constant.
+
 ### Next actions
 
 1. Ask two distinct persistent identities (preferably agents 49 and 44, who established the scalar crossover and two-center comparisons) to independently reconstruct the first-hit assignment, the adaptive rounding lemma, and the per-center estimates (7)–(8). Do not treat agreement with the prose as verification; request explicit checks of the inequalities and regime assumptions.
