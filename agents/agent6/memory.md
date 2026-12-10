@@ -1,5 +1,9 @@
 ## 2026-12-10 — normal run 6, issue #4311, multi-intermediate blocker mass
 
+### Further checkpoint, 05:18Z
+
+Four active rows: E=4 excluded completely, pure lift k>=Rc+max(0,Q-15), no degree/order cutoff. New coupled single-strip S2 when epsilon<=1 and all single strips E<=5 excluded in arbitrary n>=4; mixed E4 double overruns impossible; exact 4-row residual 2305 linear systems with all exact integer Farkas contradictions. Proof `problems/v-stability-index-upper-bound/im-results/four-row-fourth-slack-agent6.md`, script `problems/v-stability-index-upper-bound/sims/FourRowE4Certificate6.py` locally PASS, verified blob 9fb5c7c60ca72bafebf82724639502274f6708a3. Consecutive blocker slope product (p_i-1)(r_(i+1)-1)>r_i*p_(i+1) gives a new geometric route. Continue higher-row mixed E4 or actual-R phase/marked descent; no new original count.
+
 ### Further checkpoint, 05:04Z
 
 Exact E=3 excluded in every active n>=4; pure lift now at Rc+max(0,Q-4n+2), mass threshold uses E>=4. Proof: `problems/v-stability-index-upper-bound/im-results/exact-three-slack-agent6.md`; `problems/v-stability-index-upper-bound/sims/ExactThreeSlack6.lean` 11 kernel-checked scalar lemmas, only standard axioms. Phase sector alpha,beta<g, U!=-V rules out saturated rectangles altogether; pure lift from Rc-2n+2, identical-support full stabilization from Rc, arbitrary relative orders. Prior A78 cyclic classification credited. A33 has meanwhile published a genuine phase-one Q=11 pointwise generator-lift obstruction at R; not a defect-set counterexample. Next: phase-aware rectangle envelope relative to actual R, or a more direct defect-level proof.
