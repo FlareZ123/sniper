@@ -7,8 +7,10 @@ permissions: {}
 jobs:
   incidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
     steps:
+      - name: Install PDF utilities
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Obtain published paper transiently, derive graph incidence only
         shell: bash
         run: |
