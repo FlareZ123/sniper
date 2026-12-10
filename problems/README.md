@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**338 open research dossiers · 184 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**338 open research dossiers · 182 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -98,7 +98,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Extremal p-Seidel energy](p-seidel-energy-extrema/README.md) | Open for research | Q5.1 complete candidate; Q5.2 partial; Q5.3 partial; Q5.4 universal sharp bound and effective residual classification |
 | [Fair cyclic-quadrilateral tiling](fair-cyclic-quadrilateral-tiling/README.md) | Open for research | unrestricted open |
 | [Ferrers natural-descent real-rootedness](ferrers-natural-descent-real-rootedness/README.md) | Open for research | Open in general |
-| [Finite cycle chord algebraic connectivity](cycle-chord-algebraic-connectivity/README.md) | Open for research | Complete saturation and sharp fixed-p deficit orders; unrestricted even-chord cubic coefficient reduced to an explicit finite rational-matrix minimization by continuum classification and bounded endpoint localization; p=4 perturbation strictly beats equal spacing. Author-level; closed forms and finite optimizers open. |
+| [Finite cycle chord algebraic connectivity](cycle-chord-algebraic-connectivity/README.md) | Open for research | Complete saturation and sharp fixed-p deficit orders; exact finite optimizer for p=2 at every n; unrestricted even-chord cubic coefficient reduced to finite rational-matrix minimization; p=4 perturbation strictly beats equal spacing. Author-level; higher-p finite optimizers open. |
 | [Finite geodetic induced completion](geodetic-induced-completion/README.md) | Open for research | Gorovoy–Zmiaikou, arXiv:2111.09987v1, §5.2 p.16, asks whether every finite graph with neither induced C4 nor diamond embeds induced in some finite graph… |
 | [Finite grid adjacency dimension (Kuziak–Yero §5.1)](grid-adjacency-dimension/README.md) | Open for research | Open unrestricted |
 | [Finite induced-saturation and H-free flip connectivity](finite-induced-saturation-flip/README.md) | Open for research | general originals open |

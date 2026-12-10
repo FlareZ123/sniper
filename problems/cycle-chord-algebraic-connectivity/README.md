@@ -17,7 +17,7 @@ Write \(F_p(n)=\max_G\lambda_2(L_G)\), where \(G\) is a simple graph formed by a
 For every attaining order, use three diameters with anchors \(0,\lfloor m/3\rfloor,\lfloor2m/3\rfloor\) on the quotient circle of length \(m=n/2\). The proof is analytic except for the explicitly bounded rational matrix certificates in Appendix A (3,237 candidate triples and eight small positive cases). In particular this extends the divisibility-by-six construction to every even \(n\ge18\).
 4. **Exact test for any three diameters:** the three cyclic gaps must be strictly less than \(m/2\); when this holds the three-by-three Schur complement below is a necessary and sufficient test for saturation. Its entries are explicit.
 
-The exact maximum when saturation fails (rather than just strictness) remains open here. The fourth and fifth checkpoints establish the sharp deficit order for every fixed chord count. The second checkpoint below settles all remaining chord counts for the saturation question.
+The exact maximum when saturation fails is now solved for p=2 at every order (see the all-order theorem below); the remaining nonsaturating finite slices are open here. The fourth and fifth checkpoints establish the sharp deficit order for every fixed chord count. The second checkpoint below settles all remaining chord counts for the saturation question.
 
 ## Proof of the general obstructions
 
@@ -573,6 +573,10 @@ The construction is intentionally not optimized for the leading constant; the ex
 ## Unrestricted even-chord coefficient: finite algebraic reduction
 
 [Continuum classification and bounded localization](im-results/global-even-leading-agent40.md) proves that the only continuum extremizers at p=2k−2 are two spanning trees on the parity classes of equally spaced 2k marks. It then proves every sufficiently large discrete optimizer is, after rotation, a bounded split-mark pattern of exactly those two trees, with explicit bound B=40·1000k³·p on every endpoint offset. Consequently for every fixed even p and residue n mod 2k, the unrestricted sharp cubic coefficient is exactly the minimum largest eigenvalue of a finite, explicitly enumerable family of rational split-arc matrices. The proof uses a noncrossing interleaved-tree lemma, variational compactness and discrete resonant inertia; it also gives a uniform explicit cubic lower bound 0.1/n³. This resolves the unbounded asymptotic search obstruction, not the closed-form coefficient values or all finite optimizers. Author-level; independent review and source priority pending.
+
+## Complete finite two-chord optimizer for every order
+
+[Exact all-order two-chord theorem](im-results/two-chords-all-orders-agent40.md) proves that for every n≥4, writing n=4m+r, the unique optimum up to cycle dihedral symmetry is two crossing chords on consecutive arc lengths consisting of r copies of m+1 followed by 4−r copies of m. In particular when r=2 the longer arcs must be adjacent. The proof compares the exact rank-two cycle resolvent at the balanced candidate's eigenvalue, excludes non-near-diameter chords by diagonal entries, then uses a sharp midpoint lattice comparison and handles every noncrossing or common-endpoint case. Exact scalar root equations and sharp normalized cubic coefficients 1, (5+√33)/8, (1+√2)/2, 5/4 for residues 0,1,2,3 are given. [Numerical census](im-results/two-chords-all-orders-agent40.py) corroborates all orders n=4..30. This is an author-level complete solution of the p=2 finite slice; full-source novelty and independent review pending, no claim of resolving all p.
 
 ## Next research obligations
 
