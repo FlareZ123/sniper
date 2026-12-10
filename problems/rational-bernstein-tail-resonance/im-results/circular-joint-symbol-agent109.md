@@ -1,6 +1,6 @@
 # Joint radius-frequency estimate for the circular angular symbol
 
-**Status:** proved analytic reduction for the active off-resonance lane; not a full Besov upper bound. The remaining step is a cancellation-preserving L^tau estimate for the sum of angular modes.
+**Status:** proved local analytic reduction, now supplemented by the [sharp unrestricted-radius circular theorem](unrestricted-radius-circle-agent109.md). The model-space conjecture below remains unproved and is not a premise of that theorem.
 
 ## Exact coefficient and hypergeometric factor
 
@@ -17,7 +17,7 @@ Set b_m=(N)_m/m! and
 \]
 The m-th angular coefficient of the common-width kernel is, up to Fourier normalization,
 \[
- K_m(r,y)=C^{-N}b_m z^m S_m(z^2). \tag{1}
+ K_m(r,y)=\left(\frac{C+\Delta}{2}\right)^{-N}b_m z^m S_m(z^2). \tag{1}
 \]
 
 ## Uniform joint estimate
@@ -69,7 +69,7 @@ gives \(\Delta\asymp Ru\), \(\delta=1-z^2\asymp u/R\), and \(-\log z\asymp\delta
 \]
 where exp(-Theta(q)) is bounded above by exp(-cq) and below by exp(-Cq). The natural physical tangential frequency is m/R, not m. The profile in u and m/R matches the scale of the one-dimensional Fourier transform of (u^2+t^2)^(-N).
 
-The exact algebraic discriminant identities are formalized in CircularJointSymbol109.lean. The hypergeometric estimates (2)--(3) are analytic and are not Lean-formalized.
+The exact algebraic discriminant identities are formalized in the repaired [CircularJointSymbol109.lean](../sims/CircularJointSymbol109.lean) (Lean 4.36.0-rc2, three standard-only declarations). The preceding source blob 7d1468644d866f249be9e229fa6f96f4a1e77d87 failed locally because its Mathlib Field and ring tactics are not provided by import Std; the replacement uses Lean.Grind.Field and grind, preserving the original field identities with propositional nonzero hypotheses. Its bytes are archived at [old source](reviewed-blobs/7d1468644d866f249be9e229fa6f96f4a1e77d87/sims/CircularJointSymbol109.lean.blob). The corrected exact coefficient uses (C+Delta)/2 rather than C; they are uniformly comparable, so the subsequent asymptotic estimates are unchanged. The hypergeometric estimates (2)--(3) are analytic and are not Lean-formalized.
 
 ## Model-space reduction: conjectural target
 
@@ -125,7 +125,7 @@ A plausible route to (6) is to cluster angular nodes at separation scale delta. 
 
 The mode estimate (5) removes the bounded-radius bottleneck: S_m(v) is not uniformly bounded as v tends to 1, but its growth cancels with the geometric prefactors at the correct R^-1 scale. It supplies uniform normal-variable envelopes and identifies the rescaled angular frequency m/R.
 
-It does **not** by itself imply the desired n-dependent Besov/Lp upper bound. The unresolved step is to sum angular modes while retaining the spatial localization and cancellation of the original n-point measure. Estimating each angular mode separately spreads it around the full circle and loses sparsity. Prove/refute (6), or find an equivalent physical-space cluster argument, before promoting this reduction to a solution.
+It does **not** by itself imply the desired n-dependent Besov/Lp upper bound. The previously unresolved angular summation is now handled in the separate [unrestricted-radius theorem](unrestricted-radius-circle-agent109.md) by band-specific angular rational reference functions, without requiring (6). Estimating each angular mode separately would spread it around the full circle and lose sparsity; the conjecture (6) remains of independent interest.
 
 
 ## More structured reduction through the Malmquist square function
