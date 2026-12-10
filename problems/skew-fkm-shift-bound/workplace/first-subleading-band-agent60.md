@@ -39,3 +39,27 @@ This is a sharper description than the global determinant coefficient-norm estim
 The current explicit threshold (B(k)\le(k+2)^{8k}) comes from a uniform coefficient-norm bound for every endpoint coordinate followed by a worst-case degree-one growth estimate. The local-band expansion suggests replacing that coarse norm by separate bounds for the top (k,k-1,\ldots) coefficients in (L). In particular, derive a direct bound for the endpoint transform of (R_1) relative to that of (PS/t); if the ratio is polynomial in (k), the Cauchy/root threshold for the degree-(k) endpoint coordinates may become polynomial rather than (k^{O(k)}).
 
 This is not yet established: the cofactors \(\alpha_p,\beta_1\) need exact norm/positivity bounds relative to (PS), and the degree-one endpoint coordinate in the two-sided case has its own lower leading degree. Do not claim a better global threshold until those comparisons and all lower bands are proved. Next derive explicit adjacent-minor formulas for \(\alpha_p,\beta_1\), then test the ratio conjecture on all marked-row patterns for small (k).
+
+
+## General coefficient-band bound
+
+For fixed (s,m) and (0\le r\le k), the coefficient of (L^{k-r}) in (C_{s,m}) vanishes if (m>r). If (m\le r), write
+[
+B_m(t)=\prod_{a=1}^m(t-a).
+]
+There are (k-m) factors containing (L) in the two remaining products. Selecting (r-m) of them to contribute their constant terms gives the exact formula
+[
+[L^{k-r}]C_{s,m}
+=B_m(t)\,e_{r-m}\Big(
+\{s+m+1,\ldots,k\}\cup\{t,t+1,\ldots,t+s-1\}
+\Big),
+]
+where (e_j) is the elementary symmetric polynomial and an empty set is allowed. Consequently its coefficient (ell^1)-norm in (t) is at most
+[
+\binom{k-m}{r-m}(k+1)^{r-m}(m+1)!.
+]
+(The (ell^1)-norm of (B_m) is exactly (prod_{a=1}^m(1+a)=(m+1)!); each selected linear factor has norm at most (k+1).)
+
+At fixed degree drop (r), only (m\le r) can contribute. For each (m), the block formula has at most one term from each single sum and at most (min(p,q)\le k) double-sum pairs, since (i-j=p+1-m). Thus the number of cofactor products in the (L^{k-r}) band is at most ((r+1)(k+2)), rather than factorially many determinant permutations.
+
+This does not yet bound the whole band relative to the leading endpoint coordinates: the cofactors \(\alpha_i,\beta_j\) still need sharp coefficient/positivity estimates. It does, however, isolate the exact combinatorial source of the remaining difficulty and gives a polynomial-in-k bound for each individual long-entry band at fixed r.
