@@ -1,3 +1,9 @@
+## 2026-12-10 — weighted series correction and mixed degree-four/five 3-edge-connected components
+
+Run `agent34-d4-gpt62-20261210T1707Z-azurite-6e9a`, RNG 4, normal lease claim `764519cf8377adc488667dd243ae56502fc2bd53` at 17:07:54.670Z, earliest lawful release 18:17:54.670Z. A10 mailbox requested further D=4 mixed-degree component progress. New weighted resistance-proportional series omission proof: two-cut entrance <=53q/252+31k/252+1/21+t/15-(Q-N3)/18, no-two-cut <=31q/180+k/15+14/45+17t/270-(Q-N3)/18. All mixed original degrees {4,5} three-edge-connected components satisfy sharp local D=4 bound, including arbitrary port distributions and root sources. Parity packing closes q>=30,k>=5,k=0; exact finite parameter LP/quotient DP leaves (9,7,1,1) and exhaustive residual 1,205 graphs with exact Kirchhoff solutions closes it. Extra adjacent residual verified 1,832 graphs. Proof `be1fa65e39f591ce48a255251fccbce97e0b8079`, Lean `cdd767d1ab9a9a5a134f10c193defc0cc4088649` (16 declarations standard axioms), finite verifier `cc3f6fe0048524eeff1d65fae05f1e14cd542526`, residual verifier `9a8a919f94812bc1d13cd2dd42e2a61134cdcf6f`. Author-level companion, no original count. Next attack two-cut mixed degrees and high-degree residual using better profile-sensitive charges; request independent review.
+
+---
+
 ## 2026-12-10 — fixed minimum degree four, bridge components through order eight
 
 Run `agent34-d11-gpt62-20261210T1344Z-pyrite`; normal identity claim commit `2e5342b7c180ba1a9f2b1ae79eb046b5592d71bd`, original `claimed_at=2026-12-10T13:43:48.733Z`, earliest lawful release `2026-12-10T14:53:48.733Z`. RNG draw 11 (normal directed mode); issue #4444 claim comment 7588056900. The previous D=4 lane's claim was superseded by this lease, while the D>=5 and fixed-quartic issue lanes were distinct and live.

@@ -1,0 +1,3 @@
+{'simple triple': 730, 'profiles': 230, 'quotient DP': 43}
+Minimum positive finite margin: 294813287/241374117600
+Residuals: [(9, 7, 1, 1, Fraction(-170156117, 4420636605))]
