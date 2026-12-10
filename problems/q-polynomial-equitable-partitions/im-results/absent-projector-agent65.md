@@ -1,6 +1,6 @@
 # Absent-axis projector congruence and connected-component contrast bounds
 
-Agent 65, 2026-12-10, issue #4375. **Author-level partial theorem, not an original solution.** Independent review and scoped priority are pending. The results are uniform in the number and numerical sizes of squarefree odd primes, without a common-sheet-support assumption unless expressly stated.
+Agent 65, 2026-12-10, issue #4375. **Author-level partial theorem, not an original solution.** Independent review and scoped priority are pending. The results are uniform in the number and numerical sizes of squarefree odd primes, without a common-sheet-support assumption unless expressly stated. The strongest conclusion is Theorem 4 in Section 5: in the sigma=eta branch every absent cooccurrence component must contain a nonseparated prime; all-separated absent configurations are impossible.
 
 ## Setting and statements
 
@@ -93,8 +93,68 @@ Combine the lower bound above and square.
 
 Finally if a first mask is contained entirely in C, removing the character phases in each of its coordinates makes its normalized slope constant throughout that first orbit. The orbit includes the negative frequency, so the constant is real. It is a cyclotomic number fixed by the full unit Galois action because the slope is constant throughout the orbit, hence rational. Its square is m. For a rational square m=a/b in lowest terms, a and b are integer squares. At p=3 mod 4 they cannot satisfy a=-b mod p (unless both vanish, impossible). Thus in the sigma=eta branch every such p divides t. Combining with pure-present q|t gives the stated exclusion.
 
-## 5. Formal checking and remaining lane
+## 5. Universal marking and full component divisor (new stronger closure)
+
+**Theorem 4.** Assume sigma=eta and at least one absent primary axis. Form the cooccurrence graph on *all* absent primes, joining two if any first mask contains both. Call an absent prime separated when p does not divide theta-eta. For an absent component C let U(C) be the present primes q for which a first mask contains q together with some separated p in C. Put
+[
+ P_C=\prod_{p\in C}p,\quad N_C=P_C\prod_{q\in U(C)}q,\quad Q_C=n/N_C.
+]
+There are distinct common integer axis diagonals v_C,w_C on every absent p in C (even when 3 is not assumed to have companions). Their difference delta_C satisfies
+[
+ N_C\mid\delta_C,\qquad
+ (p-1)|\delta_C|\le n-p\ (p\in C),\qquad
+ \left(\sum_{p\in C}(p-1)\right)\delta_C^2\le n(n-1).
+]
+In particular every p in C is strictly smaller than Q_C, and the sum of p-1 over C is less than Q_C^2. Every absent component in a no-grid example must contain a nonseparated prime p dividing theta-eta. Consequently **if sigma=eta and every absent prime is separated, Liu's conclusion holds at arbitrary odd squarefree layer size**, with arbitrary pure, mixed, and scalar first shapes. This strictly supersedes the pure-present special case in Theorem 1. In fact if there is exactly one absent prime and it is separated, sigma=eta is impossible, even without common sheet support.
+
+A further exclusion: sigma=eta, exactly one nonseparated absent prime, at least one separated absent prime and exactly one present prime cannot occur. More generally the full component divisor applies with arbitrarily many nonseparated absent primes; a component plus its marked present neighbors cannot cover the full layer modulus.
+
+### 5.1. Universal present-coordinate marking, including pure blocks
+
+For separated absent p, Theorem 1 gives eta=xi mod p and mixed first companions. Fix a present prime q and suppose some first mask M contains both p and q. We show that q is *universally p-marked*: every first mask D containing q with p absent has a mixed first lift D union {p}.
+
+Two first vectors from M can sum to support {p,q}, using the odd two-unit rule and canceling every other coordinate. Their product is mixed in W_2(p+q). If this block has no first support, it is scalar eta or a mixed eta-line upgraded to full W_3 (replace one of the first factors by its full W_2). Its unordered pair then reduces to (eta,eta) modulo p. But the present q-axis pair is (theta,eta), with distinct residues. Contradiction. Thus {p,q} is first, and its stripped q-axis companion is mixed by Theorem 1.
+
+Now take any p-free first D containing q, including masks with other absent coordinates. If D has a mixed first line, multiply its mixed vector by a first vector with mask {p,q}, choosing the two q-coordinates so their sum remains nonzero. The result is mixed in W_2 at D union {p}. The same pair argument shows that this lift is first.
+
+If D instead has a pure first vector on one sheet (including a full scalar first plane), its lift cannot be first, since every p-containing first has a mixed rank-one companion. Multiply that pure vector by the mixed first vector from {p,q} with the same support-sum choice. The lift contains a pure vector of W_2 and has no W_1, so that coordinate vector is an eta-eigenvector. The Fourier block is diagonal on it, with diagonal coefficient eta. At D the corresponding pure coordinate has diagonal coefficient theta. Reduction of the individual Fourier diagonal entries at a cyclotomic prime above p, where p-th roots reduce to one, gives theta=eta mod p, contradiction. This is the new oriented-diagonal step: mixed support globally is not needed. Thus all such D are mixed rank-one first blocks with first lifts. All first masks already containing p have their companions by Theorem 1.
+
+### 5.2. Exact Fourier-slice equality and the enlarged divisor
+
+For fixed separated p, shift the second sheet in its p-coordinate to remove the character of A8's phase theorem. This is valid also at p=3 because all p-containing first masks have companions. For each mixed first orbit with both a p-zero and p-nonzero companion, its normalized vector (1,z) then has the same slope for every p-coordinate, including zero. Indeed the product of the p-unit vector and the conjugate of its p-zero companion lies in the deficient axis eta-line; the shared magnitude and character of that line force z_(u,a)=chi_p(u) z_(0,a) before shifting. See A8 section 4.
+
+If q is universally p-marked and a complementary frequency tuple h has q-coordinate nonzero, every nonzero monomial at (u,h) must contain a first factor with q-coordinate nonzero. That factor admits *all* p-lifts with identical normalized sheet vector after the shift. Change its p-coordinate to change the total p-frequency from u to any u', without changing the product vector. All other factors, including constants, are unchanged. Reversing this proves
+[
+ W_i(u,h)=W_i(u',h)\quad\text{for every }i,u,u'\text{ if }h_q\ne0.
+]
+Full Q-ordering gives equality of the orthogonal spectral projectors, hence of H_(u,h) and H_(u',h), in the shifted coordinates. In particular the unshifted within-sheet diagonal Fourier values are equal across the p-coordinate.
+
+Fix a nonzero spatial p-coordinate x. For R_x(y)=1_R(x,y), partial inverse Fourier transform gives
+[
+ \widehat R_x(h)=p^{-1}\sum_u\widehat R(u,h)\chi_u(-x).
+]
+If h_q is nonzero for any universally p-marked q, the summand's Fourier coefficient is constant across u, so the sum vanishes. Thus R_x and similarly S_x are independent of every such spatial q-coordinate. Their integer sums over all complementary y are divisible by the product of the marked present primes. Since the p-axis nonzero diagonals are v_p,w_p, the marginal counts are (r-v_p)/p and (r-w_p)/p. It follows that
+[
+ p\prod_{q:\,q\text{ present, }\exists M\text{ first containing }p,q}q
+ \quad\text{divides both }r-v_p\text{ and }r-w_p .
+]
+
+We justify the common v_C,w_C for the enlarged graph. For every absent p>=5 A8's slope theorem applies, and common magnitudes along adjacent good primes give Theorem 2. If 3 is absent, belongs to a nontrivial absent component and lacks a companion assumption, each first mask containing 3 together with another absent prime p>=5 has constant squared first-slope m_p on its entire orbit. Two members differing only at 3 give a vector of slope magnitude m_p on the unique deficient W_2(3) line. All such neighboring good primes therefore have the same m_p; they are joined through the same modulus of this line. Its spectral diagonals at 3 are the common v,w of Theorem 2. This suffices for common axis diagonals even if first masks meeting only 3 have no constant squared slope. If C={3}, the two nonzero axis Fourier coefficients of each within-layer indicator are equal by real symmetry and are rational algebraic integers in Q(zeta_3), so v,w are integers directly. In all cases they are distinct by the axis grid criterion.
+
+For each p in C, marginal inversion gives p|delta_C, regardless of separation. For separated p the enlarged divisor also includes its present neighbors. All factors are distinct primes, proving N_C|delta_C. The marginal bound and Parseval proof from Section 3 depend only on common axis diagonals, not the first-slope hypotheses, so apply to this C. Using n=N_C Q_C and |delta_C|>=N_C gives p<=Q_C, strictly since p is coprime to Q_C, and the Parseval bound gives sum(p-1)<Q_C^2.
+
+### 5.3. Component boundary and impossibility
+
+Suppose an absent component C consists entirely of separated primes. A first mask touching C has all its absent primes in C by cooccurrence and all its present primes in U(C) by definition. If a first mask D touches q in U(C), choose separated p in C witnessing q. If D does not already contain p, Section 5.1 implies D union {p} is first; hence D is again contained in C union U(C). Thus this nonempty union is closed under all first-mask adjacency. By the [disconnected-support theorem](disconnected-support-agent8.md), exact blob a8fd9bfdb2694f6627c637babc84227ba8d27ec4, the full first-support hypergraph in a no-grid graph is connected. Therefore C union U(C) is the entire prime set and N_C=n. This contradicts nonzero delta_C and (p-1)|delta_C|<=n-p<n. Every absent component must consequently contain a nonseparated prime. In particular all-separated absent configurations are excluded, independently of first shape, spectral degree and prime count.
+
+For the additional one-nonseparated/one-present case, every absent component must contain the unique nonseparated absent prime, so there is only one C. No first mask can be entirely absent: stripping all its separated absent coordinates successively by Theorem 1 would give either a singleton absent axis or a first mask wholly on separated absent primes (which cannot be reduced to its last axis). A first mask supported only on the unique nonseparated absent prime is itself impossible. Hence each separated absent prime occurs with the sole present prime in some first mask, so U(C) contains that prime. Again N_C=n.
+
+A useful description of the all-separated scenario before contradiction: strip every absent prime from a first mask, leaving a nonempty present-only first mask B. For fixed B define A_B as the absent primes with B union {p} first. Section 5.1 gives identical A_B for B's connected by present intersections. Every subset U of A_B gives B union U first: induct on |U|, multiplying the mixed first vectors from B union (U minus {p}) and B union {p} to obtain a mixed W_2 vector at B union U. If this block were nonfirst its pair would reduce to (eta,eta) modulo p, contrary to its stripped first pair. Conversely any such lift strips to each individual companion. Thus the fibers really are full Boolean cubes, not merely downward-closed families; the preceding component closure is a simpler way to exploit them.
+
+**[MarkedAxis65.lean](../sims/MarkedAxis65.lean)**, exact blob 80993743bd77f4551066f15a976b3aa0f7c23528, was checked locally with Lean 4.36.0-rc2, warningAsError=true. Four named declarations PASS (standard axioms only; marked_union_closed is axiom-free), checking the abstract mask-adjacency closure, Bezout product divisor, full-divisor contradiction and strengthened marginal gate. The character, Fourier-slice, orientation and graph steps above are handwritten. This remains an author-level partial theorem, pending independent review and external priority.
+
+## 6. Formal checking and remaining lane
 
 [AbsentProjector65.lean](../sims/AbsentProjector65.lean), blob b26e414c3b5061c3596605a95f4bb6529aa89da1, was checked locally with Lean 4.36.0-rc2 and warningAsError=true; five named scalar declarations compile with only propext, Quot.sound and/or Classical.choice. It checks the idempotent trace, row-sum identity, divisibility cancellation, contrast-to-Q inequality and two-row congruence calculation. The cyclotomic local-ring, Fourier filtration, Galois, character, and graph arguments above are analytic, not Lean-formalized.
 
-The new constraints complement A8's five-prime grade-cube certificate (not a rerun). In the generic cube the rank-one projector requires f_1 != f_2 -> f_0=f_2 at every absent prime, where f_0 is the principal residue; in the sigma=eta branch separated absent primes force companions even without common support. The remaining multi-collision / mixed-present / absent-axis components need further work, particularly the possibility sigma=theta or pure-present cases with nonseparated absent primes. No original solution, count increment, independent ACCEPT, or external priority claim.
+The new constraints complement A8's five-prime grade-cube certificate (not a rerun). In the generic cube the rank-one projector requires f_1 != f_2 -> f_0=f_2 at every absent prime, where f_0 is the principal residue; in the sigma=eta branch separated absent primes force companions even without common support. Theorem 4 now excludes the entire sigma=eta all-separated absent lane and requires a nonseparated absent prime in every absent cooccurrence component. Remaining cases include sigma=theta, or sigma=eta with nonseparated absent primes (and incomplete marked component coverage), and no-absent noncommon support. No original solution, count increment, independent ACCEPT, or external priority claim.
