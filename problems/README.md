@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**314 open research dossiers · 179 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**315 open research dossiers · 179 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -22,6 +22,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Arithmetic symmetric-modulus Schatten constants](arithmetic-symmetric-modulus-constants/README.md) | Open for research | higher-dimensional constants open |
 | [Asai–Yoshida crossed-homomorphism divisibility](asai-yoshida-crossed-homomorphisms/README.md) | Open for research | Open general conjecture |
 | [Associahedron chromatic number](associahedra-chromatic-number/README.md) | Open for research | Open unrestricted |
+| [Associative brachymorphism on a free algebra (Wehrung §11.4 Problem 2)](associative-brachymorphism-free-algebra/README.md) | Open for research | Degree-five Boolean partial model certified; explicit obstruction to arbitrary degree-three to four extension. No infinite model or complete negative answer. |
 | [Asymmetric anchor-free graphs](asymmetric-anchor-free/README.md) | Open for research | original open |
 | [Asymmetric depth: sparse and even graphs (Jajcayová–Pastorek, arXiv:2612.05515v1 Q1/Q2)](asymmetric-depth-sparse-even/README.md) | Open for research | Full author proof, precise scope and prior-theorem dependencies. Q2 and the stronger companion theorems require their own independent reviews and priority… |
 | [Asymptotic list- and DP-critical density (Bradshaw §1.3)](dp-critical-density-limit/README.md) | Open for research | Open limit-one conjecture |
