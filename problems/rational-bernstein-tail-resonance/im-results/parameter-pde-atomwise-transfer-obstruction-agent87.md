@@ -92,7 +92,21 @@ The same-width complementary rule is a genuine Fourier multiplier relation: for 
 
 This explains the exceptional complementary power in (b); actual norm mapping depends on the Sobolev/Riesz-potential range, and we make no assertion about polynomial ambiguities at zero frequency. The shifted exceptions (c) correspond to the standard Poisson semigroup for N=(d+1)/2 and its complementary power via the same multiplier. In particular there is no nontrivial center-preserving smooth width-shift rule that converts a generic noninteger N to an integer M in fixed integer dimension d; complementary M=d-N is also noninteger. Stable fractional observation must therefore use a collective (non-atomwise) construction or special parameter geometry, as the proper-subspace/hemisphere proofs do.
 
-## 3. Consequence for the remaining full-span question
+## 3. No stable isotropic lift even with modified powers, widths, and amplitudes
+
+The preceding computation gives a stronger obstruction than (4). For any extra dimension m>=1, let a proposed lifted atom be
+
+    J(x,y;b,w)=sigma(w) (v(w)^2+|x-b|^2+|y|^2)^(-M),
+
+with arbitrary M>0, smooth positive v, and nowhere-zero smooth sigma, independent of y. There cannot be a collision-uniform local ambient Lq observation bound from the source Lp norm, for any such rule.
+
+Indeed the finite-difference necessity argument applies on balls in (x,y) (the source is still integrated only in x). At a fixed parameter w and fixed extra y, substitute B_eff(w)=v(w)^2+|y|^2 for B in the polynomial calculation of Section 2; partial_w B_eff=B', partial_w^2 B_eff=B''. Compatibility L_N J=0 for all x would force the coefficient of Q^0 after multiplication by Q^(M+2) to vanish, i.e.
+
+    M(M+1) sigma(w) [(B')^2-4B-4|y|^2]=0.
+
+For fixed w this cannot hold at two distinct |y|, since M(M+1)sigma(w) != 0. Thus the residual is nonzero for some (x,y), and its finite-difference realization violates the local ambient norm estimate. This rules out *every* smooth isotropic center-preserving dimension lift of the displayed form, not merely the unchanged width/exponent lift. The conclusion does not apply to a collective or genuinely anisotropic extension, such as a semigroup defined on the physical function rather than an atomwise isotropic lift.
+
+## 4. Consequence for the remaining full-span question
 
 The unrestricted mixed fractional Bernstein endpoint remains open. Any attempt that proposes a uniform Lp-controlled reference made by raising each kernel's power, by moving all widths according to a smooth deterministic map, or by naively adding an extra normal dimension must account for the parameter annihilator. The obstruction uses actual finite sums with fixed atom count and positive widths, not formal derivatives treated as atoms or an unbounded-size coefficient vector. No lower bound on parameter separation can be assumed in the original problem.
 
