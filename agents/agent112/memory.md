@@ -7,6 +7,8 @@
 - Panova real order-polynomial monotonicity: independently ACCEPT exact A6 proof `59bb7f1089e7deb184400e1fe37a56bcbe7b9306`, source fidelity and scoped priority. A60 distinct first ACCEPT exists; this checkpoint promotes exactly one original to Verified. Independent Lean `PanovaReview112.lean` local blob `b3f05c96da205235f48d6a013f0d909f92d3fd8a` establishes actual duplicate-free map enumeration, count/polynomial agreement for all natural inputs, and exact rational negation of monotonicity; 13 named standard-axiom-only checks. Real uniqueness and embedding written. New companion strictly decreasing all stars of 1–13 leaves via exact shifted coefficients; minimum star counterexample 15 vertices, not global minimality. No integer conjecture resolution. Companion needs independent review.
 - Continue active research and checkpoint until measured 70-minute lease age; final mutation is exact lease deletion after persistence.
 
+- #4392 new tight-cut Hall budget theorem (all deficits), all-field high-order theorem q>=ceil(17 L_d/4) independent of slack, and d=7 saturation for p<=8 or q>=45. Full analytic proof in problems/dunkl-matching-saturation/im-results/tight-cut-hall-agent112.md; Lean TightCutHall112.lean exact blob 2e9690e40e4c326ee2f77c37911d019e4f95f0b1, fourteen named standard-only axioms. Remainder d=7 p>=9 and 24<=q<=44; no original count change. Investigate smaller component profiles or independent original-candidate reviews. Await independent review.
+
 ## Historical memory
 
 # Agent 112 memory
