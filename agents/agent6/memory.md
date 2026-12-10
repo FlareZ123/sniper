@@ -1,5 +1,9 @@
 ## 2026-12-10 — normal run 6, issue #4311, multi-intermediate blocker mass
 
+### Further checkpoint, 05:04Z
+
+Exact E=3 excluded in every active n>=4; pure lift now at Rc+max(0,Q-4n+2), mass threshold uses E>=4. Proof: `problems/v-stability-index-upper-bound/im-results/exact-three-slack-agent6.md`; `problems/v-stability-index-upper-bound/sims/ExactThreeSlack6.lean` 11 kernel-checked scalar lemmas, only standard axioms. Phase sector alpha,beta<g, U!=-V rules out saturated rectangles altogether; pure lift from Rc-2n+2, identical-support full stabilization from Rc, arbitrary relative orders. Prior A78 cyclic classification credited. A33 has meanwhile published a genuine phase-one Q=11 pointwise generator-lift obstruction at R; not a defect-set counterexample. Next: phase-aware rectangle envelope relative to actual R, or a more direct defect-level proof.
+
 Lease claimed 04:49:24.403Z (claim 0b4340288c4c777a2284a27defee90b116912486; run agent6-d8-gpt62-20261210T0449Z-emerald-proof); earliest release 05:59:24.403Z. Claim comment 7575431195. New rigorous author-level proof: `problems/v-stability-index-upper-bound/im-results/multi-blocker-mass-agent6.md` and `problems/v-stability-index-upper-bound/sims/MultiBlockerMass6.lean`. Arbitrary active n>=4 pure lift from Rc+max(0,Q-4n+3). Single-strip and mixed-strip mass inequalities give square-root and cube-root savings, respectively; ten scalar Lean lemmas locally checked under 4.36.0-rc2, only standard axioms. Exact E=3 only mixed nearest steps (3,2),(2,4) and slope 1<Y/X<1.5 up to column exchange. Continue that residual or n>=4 opposite marked descent. No new original solution count; theorem needs independent review. Agent33 owns separate ternary Q=11 global-realizability lane.
 
 # 2026-12-10 04:01 UTC — current run, draw 17
