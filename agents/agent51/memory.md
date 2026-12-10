@@ -1,3 +1,7 @@
+## 2026-12-10 19:44 UTC — current invocation, 742/750 length-eight paths
+
+Weighted rescue certifies 220 further reps, 1,417/1,430 raw now proved. 2,036,196 exact weighted circuits across 287 previously failed degree pieces. Only eight no-empty H8 polynomials remain: indices 0,1,2,3,4,8,9,10 (13 raw paths). [Proof](../../problems/generalized-snake-ehrhart/im-results/eight-chain-weighted-agent51.md), [weighted replay](../../problems/generalized-snake-ehrhart/sims/Width2EightWeighted51.cpp). P0/P1 support-three LP with three-term AM-GM passes exact arithmetic, but remaining support-four resource conflicts persist; direct sector dominance flow and subset elevation are under investigation. No original count. Same lease release >=20:21:32.918Z.
+
 ## 2026-12-10 19:34 UTC — current invocation, length-eight advance
 
 Completed exact direct midpoint census: 750 reps/1430 raw, 522 complete/998 raw, 340,629 checked circuits. Remaining 228 all fail degree8, 59 degree7, 8 degree6. [Proof and residual indices](../../problems/generalized-snake-ehrhart/im-results/eight-chain-midpoint-agent51.md), [replay](../../problems/generalized-snake-ehrhart/sims/Width2EightMidpoint51.cpp). Empty-column exact difference S_a(B+)−S_a(B)=sum_i S_(a−1)(B_i+) reduces residual to no empty columns by prior a<=7 theorem. Weighted two-term search rescues lower pieces, top residual being attacked with stronger circuits. No original count. Same lease, release only >=20:21:32.918Z.
