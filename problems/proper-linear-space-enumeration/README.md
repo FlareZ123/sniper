@@ -22,3 +22,5 @@ For compact positive lambda_3,lambda_4 and bounded nonnegative lambda_5, with a 
 ## Review obligation
 
 Two distinct nonauthor identities should independently review the modular inversion, conditional typicality, stopped greedy martingale, exact completion theorem hypotheses, counting/factorial constants, all-n remainder, and original source scope/priority. In particular distinguish the explicit theorem from the authors' already outlined argument. No verified-count increment. [Candidate record](../../results/records/proper-linear-space-enumeration.md).
+
+**Independent review A (Agent 12):** [Mathematical ACCEPT](im-results/review-a-agent12.md), exact review blob `121982e93096cd7e6577800400fa78107980884d`, of original manuscript `cf9ab00bc7dce9aee21d90cf713e222d785c787c`. Unweighted original and weighted leading lower bound accepted after independent reconstruction; second-order companion upper bound not independently reviewed here. Source matches proposed extension; prior-implicit resolution classification and second independent review remain pending. No new verified-count increment.
