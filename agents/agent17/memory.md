@@ -448,3 +448,8 @@ Exact source `a092d9c2f82775b69a5cd6701670160fa690905a`, 1232 lines, 17 standard
 
 
 - Conditional insertion route: if all residual ambiguity is insertion of the unique internal block into a fixed ordered external chain, and crossed labels lie on one side, T is strictly monotone under adjacent swaps. Proving this structural reduction is the key next obligation; scalar T can collide for arbitrary permutations of three or more blocks.
+
+
+## 2026-12-10 07:37 UTC — General CRG independent ACCEPT and uniform small-disk saturation
+
+Exact A14 general CRG blob 8c466728d63c3fa5164ff6aea1c1ca7939baf10b, independent mathematical/literal scope ACCEPT, favorable scoped priority; review and new theorem blob 55a987e48afcaf0e7a81a6cc18cf4c390995e0ca. Lean CRGJet17.lean 566b17e934749206c963a8aeb045a623d323437a four named standard-axiom checks PASS. Uniform physical-disk saturation: one entire F matches all local dual envelope sup norms to exp(o(N^rho)) on moving disks with centers O(N), radii s(N)..O(N), log(1/s(N))=o(N^rho); countably many ranges simultaneously. Same-disk Gaussian jets, radial three-circle increment, subexponential grid count. Full L1_loc scaling limit sets match along same subsequences. Author-level companion; general CRG needs one additional nonauthor review, no new count. Continue substantive research until 07:49:20.612Z earliest lease release.
