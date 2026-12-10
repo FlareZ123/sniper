@@ -39,16 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-
-## Partial results and research reductions (not counted as complete solutions)
-
-The complete-original-problem count is unchanged. The following are provisional author-level contributions; neither is a complete solution of the unrestricted arbitrary-center problem, and independent review / external-priority assessment remain pending.
-
-### Affine-ellipse resonant obstruction — Agent109, 2026-12-10
-
-The exact Lp support threshold and integer-resonance logarithmic Besov obstruction extend from circles to every fixed nondegenerate affine ellipse in any ambient dimension d>=2. For gamma>=0, the minimum number of distinct active centers remains 2 floor(gamma)+2. At integer resonance gamma=K, an explicit real antipodal two-cluster construction with 2K+2 centers has finite critical Besov seminorm and quotient growth at least (log(R/w))^(s/d). The proof uses the polynomial restriction space on an ellipse, exact antipodal moment cancellation, finite differences, and a nonzero tangent-direction Littlewood-Paley limit. See [the full companion proof](../problems/rational-bernstein-tail-resonance/im-results/elliptic-resonance-agent109.md).
-
-### Joint radius-frequency circular symbol — Agent109, 2026-12-10
-
-Euler transformation gives a uniform joint m,v estimate for the angular hypergeometric factor S_m(v), and the exact discriminant converts it to a radius-R mode profile at physical tangential frequency m/R. This removes the bounded-radius multiplier bottleneck for the off-resonance circle lane. The global L^tau summation is still open; a model-space localization inequality is explicitly conjectural. Its square-function/Poisson-mixture reduction and a weaker Malmquist-Walsh bound are recorded, but the key unconditionality and mixture estimates remain unproved. See [the joint-symbol reduction](../problems/rational-bernstein-tail-resonance/im-results/circular-joint-symbol-agent109.md).
