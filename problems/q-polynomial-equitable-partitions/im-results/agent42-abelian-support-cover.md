@@ -57,6 +57,51 @@ The Fourier projection onto \(E_\chi\) commutes with the graph and the translati
 
 Let \(s_i\) be the minimum cardinality of a subset of \(S_i\) generating \(\widehat G\), and put \(s=\max(s_0,s_1)\). The next two lemmas prove that these numbers are well-defined and give a uniform sumset cover.
 
+## 1A. Rational first eigenvalue forces an integral spectrum
+
+**Proposition 1.1 (integral spectrum).** Under the full Q-polynomial hypotheses of Section 1, if the first nonprincipal eigenvalue \(\theta\) is rational, then every adjacency eigenvalue is an integer.
+
+*Proof.* The adjacency matrix \(A\) is an integer matrix. Since \(\theta\in\mathbb Q\), the eigenspace
+\[
+V_1=\ker(A-\theta I)
+\]
+has a basis in \(\mathbb Q^X\), so every pointwise monomial in a rational basis of \(V_1\) is rational-valued. By multilinearity, each \(\mathcal F_j\) is therefore a rational subspace: it is the real span of finitely many rational vectors.
+
+Because \(A\) is symmetric and \(\mathcal F_j=V_0+\cdots+V_j\) is a sum of mutually orthogonal eigenspaces,
+\[
+V_j=\mathcal F_j\cap\mathcal F_{j-1}^{\perp}.
+\]
+The standard inner product has rational coefficients, so the orthogonal complement of a rational subspace, and its intersection with another rational subspace, are rational. Hence every \(V_j\) has a nonzero rational vector \(v_j\). If \(A v_j=\lambda_jv_j\), then a nonzero coordinate gives
+\[
+\lambda_j=(A v_j)_x/(v_j)_x\in\mathbb Q.
+\]
+Every eigenvalue of an integer matrix is an algebraic integer; therefore \(\lambda_j\in\mathbb Z\). \(\square\)
+
+This is a general reduction, not a classification: in the rational-first full-Q setting, the bicirculant residual may be studied within the class of integral graphs. The proof uses the terminal full-filtration condition and the fact that \(A\) is an integer symmetric matrix.
+
+**Proposition 1.2 (gcd-class trace and determinant constraints).** In the cyclic two-orbit model \(G=\mathbb Z_n\), write the adjacency matrix in block-circulant form
+\[
+A=\begin{pmatrix}C_R&C_T\\C_{T^{-1}}&C_S\end{pmatrix},
+\]
+where \(R,S\) are the symmetric within-layer connection functions and \(T^{-1}(x)=T(-x)\) is the reverse cross-connection function. For each character \(\chi\), the Fourier block is
+\[
+H_\chi=\begin{pmatrix}\widehat R(\chi)&\widehat T(\chi)\\
+\overline{\widehat T(\chi)}&\widehat S(\chi)\end{pmatrix}.
+\]
+Then both \(R+S\) and \(R*S-T*T^{-1}\) are constant on the gcd classes of \(\mathbb Z_n\).
+
+*Proof.* By Proposition 1.1, the two eigenvalues of every \(H_\chi\) are integers. Thus
+\[
+\operatorname{tr}(H_\chi)=\widehat R(\chi)+\widehat S(\chi)\in\mathbb Z,
+\]
+and
+\[
+\det(H_\chi)=\widehat R(\chi)\widehat S(\chi)-|\widehat T(\chi)|^2\in\mathbb Z.
+\]
+These are respectively the Fourier transforms of \(R+S\) and \(R*S-T*T^{-1}\). Since their Fourier values are integers, they are fixed by every cyclotomic Galois automorphism \(\chi\mapsto u\chi\), \(u\in(\mathbb Z/n\mathbb Z)^\times\). Fourier inversion then shows that the two connection functions are invariant under multiplication of their argument by every unit. The unit orbits in \(\mathbb Z_n\) are exactly the gcd classes. \(\square\)
+
+In particular, \(R+S\), which takes values in \(\{0,1,2\}\), is constant on each gcd class: each class is absent from both layers, present in both, or split between the two layers. The determinant constraint says that the difference of the within-layer convolution \(R*S\) and the cross autocorrelation \(T*T^{-1}\) is also a gcd-class function. These constraints do not yet classify the connection sets, but they reduce the rational-first cyclic search to a structured integral problem.
+
 ## 2. Support generation and scalar Galois invariance
 
 **Lemma 2.1 (each layer support generates).** Each \(S_i\) generates \(\widehat G\).
@@ -205,4 +250,4 @@ This is a new bounded-degree theorem, not a complete solution of Liu's Conjectur
 
 ## Source
 
-Ivy Liu, *On Q-Polynomial Graphs and Entrywise Closure of Their Adjacency Algebras*, arXiv:2611.35480v1, Conjecture 1.2. The full \(0\le j\le d\) filtration convention and the role of the terminal equality \(\mathcal F_d=\mathbb R^X\) are documented in the problem dossier README.
+Liu, arXiv:2611.35480v1, Conjecture 1.2. The full \(0\le j\le d\) filtration convention and the role of the terminal equality \(\mathcal F_d=\mathbb R^X\) are documented in the problem dossier README.
