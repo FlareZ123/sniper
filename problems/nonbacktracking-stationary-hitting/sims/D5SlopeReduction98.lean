@@ -67,6 +67,21 @@ theorem d5_margin_from_degree_budget (q k : Nat)
   have hW : 7 <= q + k := d5_augmented_size q k hq hk hdeg
   exact d5_slope_margin_nonneg q k hW hk
 
+/-- D=5 cut-charge consequence: a side of size 2, 3, or 4 must have
+    at least 8 boundary edges plus stubs. -/
+theorem d5_nontrivial_small_side_charge (s boundary stubs : Nat)
+    (hslo : 2 <= s) (hshi : s <= 4)
+    (hdeg : 5 * s <= s * (s - 1) + boundary + stubs) :
+    8 <= boundary + stubs := by
+  have hcases : s = 2 ∨ s = 3 ∨ s = 4 := by omega
+  rcases hcases with hs2 | hs3 | hs4
+  · subst s
+    omega
+  · subst s
+    omega
+  · subst s
+    omega
+
 /-- The common-denominator numerator of the D=5 dual-minus-slope
     difference, scaled to denominator 9,210,630. -/
 def d5DualMinusSlopeNumerator (q k : Nat) : Int :=
