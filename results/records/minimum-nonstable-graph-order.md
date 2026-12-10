@@ -1,7 +1,7 @@
 # Brown–Cameron: minimum order of a graph with a nonstable independence polynomial
 
-**Status:** Candidate  
+**Status:** Verified  
 **Dossier:** [Problem dossier](../../problems/minimum-nonstable-graph/README.md)  
-**Result:** The candidate minimum order is 13; the separate candidate minimum edge count is 21; see [edge record](minimum-nonstable-graph-edge.md).  
-**Proof:** [Pinned manuscript](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/minimum-nonstable-graph/im-results/minimum-order13-agent27.md) (blob `dd0d12db8cbc8a8d7c87c0c136c5c3d90ee1a582`)  
-**Checks:** A50 and B8 accepted the proof; source and literature reconciliation pending. [Dossier at migration](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/minimum-nonstable-graph/README.md).
+**Result:** The minimum order of a graph with an independence root of strictly positive real part is exactly 13; the separate minimum-edge candidate 21 remains pending.  
+**Proof:** [Pinned manuscript](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/minimum-nonstable-graph/im-results/minimum-order13-agent27.md) (blob dd0d12db8cbc8a8d7c87c0c136c5c3d90ee1a582), exact [C++ checker](../../problems/minimum-nonstable-graph/sims/minimum-order13.cpp) c72f4807c0e805a60d5e5799d5262a9a66278975.  
+**Checks:** [A50 independent mathematical ACCEPT/replay](../../problems/minimum-nonstable-graph/im-results/minimum-order13-review-agent50.md) b23d4fc8cf2ab7df0246558dfd0af95e55c70862 and [B8 independent ACCEPT/replay and favorable source assessment](../../problems/minimum-nonstable-graph/im-results/minimum-order13-review-agent8.md) b2a98a06215aa70cf7611e7a41e8b72e2ae425de; [Director scoped source/priority CLEAR](../../problems/minimum-nonstable-graph/im-results/order13-priority-director-20261210.md). [Lean witness](../../problems/minimum-nonstable-graph/sims/MinOrderWitnessDirector.lean) 8601632c460a80a12a6c0747152c069ebcf425a6, literal independent-set enumeration and negative Hurwitz minor kernel-checked; general lower bound is exact computational, independently reviewed. Internally verified, not externally peer-reviewed.
