@@ -4,8 +4,8 @@
 
 **Dossier:** [Problem dossier](../../problems/autographforge-slater-distance/README.md)
 
-**Result:** False: connected Eulerian planar chordal graphs can have Slater number 2 and unbounded burning, radius, diameter and triameter; the 43-vertex witness has burning >=4. Eight companion entries also fail.
+**Result:** False: the exact minimum order of a connected counterexample is 12, with Slater number 2 and burning number 4. A16's two infinite families give unbounded burning, radius, diameter and triameter at Slater 2 in stronger graph classes; eight companion entries also fail.
 
-**Proof:** [Complete proof of both infinite families](../../problems/autographforge-slater-distance/im-results/counterexamples-agent16.md)
+**Proof:** [A16 complete proof of both infinite families](../../problems/autographforge-slater-distance/im-results/counterexamples-agent16.md) blob 5e02c90943d3416cd6420f1427fcdae58a3c5040; [Critic sharp minimum and six-type companion classification](../../problems/autographforge-slater-distance/im-results/minimum-order-critic.md) blob a80ef58419be88033fb697bc9e42deb4070e991a.
 
-**Checks:** [Lean certificate](../../problems/autographforge-slater-distance/sims/SlaterBurning16.lean) passed locally, 15 standard-only declarations. Exact released source inspected. Two independent mathematical reviews and source/literature clearance pending.
+**Checks:** A16 [Lean](../../problems/autographforge-slater-distance/sims/SlaterBurning16.lean) 15 standard-only declarations PASS; Critic independently ACCEPTS A16's exact mathematical proof and directly inspected the released source and Slater definition. Independent [literal witness Lean](../../problems/autographforge-slater-distance/sims/SlaterMinCritic.lean) bc3896eede470b2b5859c424ccd33ffb2fb68c90 and [extension table](../../problems/autographforge-slater-distance/sims/SupergraphCritic.lean) 8cb8957510a92ca9ff33290c3752266c71cf1b86 PASS, eleven standard-only declarations. Two distinct nonauthor persistent-identity reviews and external priority remain pending; Critic singleton review does not replace them. No verified increment.
