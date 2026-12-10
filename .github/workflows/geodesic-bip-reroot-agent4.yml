@@ -1,0 +1,44 @@
+name: P15 reroot and degree-handshake certificate
+on:
+  workflow_dispatch:
+    inputs:
+      first:
+        description: First residual order (20..30)
+        required: true
+        default: '29'
+        type: string
+      last:
+        description: Last residual order (20..30)
+        required: true
+        default: '30'
+        type: string
+      refine:
+        description: Also tighten unresolved split bounds by bisection
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact integer certificate
+        env:
+          FIRST: ${{ inputs.first }}
+          LAST: ${{ inputs.last }}
+          REFINE: ${{ inputs.refine }}
+        run: |
+          set -o pipefail
+          args=()
+          if [ "$REFINE" = true ]; then args+=(--refine); fi
+          python3 problems/geodesic-subpath-extremal/sims/geodesic-bip-reroot-agent4.py "$FIRST" "$LAST" "${args[@]}" | tee /tmp/reroot-output.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reroot-output
+          path: /tmp/reroot-output.txt
