@@ -1,4 +1,6 @@
+from contextlib import redirect_stdout
 import hashlib
+from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -6,7 +8,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
-from replay_pinned_python import replay
+from replay_pinned_python import FAILURE_TAIL_BYTES, failure_log_tail, replay, show_failure_log
 
 
 class ReplayTests(unittest.TestCase):
@@ -21,7 +23,7 @@ class ReplayTests(unittest.TestCase):
         self.git('config', 'user.email', 'test@example.invalid')
         (self.repo / 'sims').mkdir()
         self.put('good.py', 'import os, sys\nfrom pathlib import Path\nassert sys.argv[1:] == ["a b", "$(false)"]\nassert Path.cwd().name == "sims"\nPath(os.environ["SNIPER_REPLAY_OUT"], "certificate.txt").write_text("42")\nprint("ok")\n')
-        self.put('fail.py', 'raise SystemExit(7)\n')
+        self.put('fail.py', 'print("deliberate failure")\nraise SystemExit(7)\n')
         self.put('assertion.py', 'assert False, \"must execute even with inherited optimization\"\n')
         self.put('slow.py', 'import time\ntime.sleep(10)\n')
         self.put('dirty.py', 'from pathlib import Path\nPath("untracked").write_text("oops")\n')
@@ -48,12 +50,45 @@ class ReplayTests(unittest.TestCase):
 
     def test_pass_fail_timeout_and_literal_argv(self):
         good = self.case('good.py', args=['a b', '$(false)'], cwd='source', dependencies={'sims/data.txt': self.git('rev-parse', 'HEAD:sims/data.txt')})
-        rc, cases = self.run_cases(good, self.case('fail.py'), self.case('slow.py', timeout=1))
+        output = StringIO()
+        with redirect_stdout(output):
+            rc, cases = self.run_cases(good, self.case('fail.py'), self.case('slow.py', timeout=1))
+        self.assertIn("case 2 fail (exit=7,", output.getvalue())
+        self.assertIn("deliberate failure", output.getvalue())
+        self.assertIn("case 3 timeout (exit=None,", output.getvalue())
+        self.assertNotIn("case 1 pass (exit=", output.getvalue())
+        self.assertEqual(cases[1]['log_sha256'], hashlib.sha256(b'deliberate failure\n').hexdigest())
         self.assertEqual(rc, 1)
         self.assertEqual([c['status'] for c in cases], ['pass', 'fail', 'timeout'])
         self.assertEqual(cases[1]['exit_code'], 7)
         self.assertEqual((self.out / 'case-01/certificate.txt').read_text(), '42')
         self.assertEqual(cases[0]['log_sha256'], hashlib.sha256(b'ok\n').hexdigest())
+
+    def test_failure_tail_is_bounded_and_escaped(self):
+        log = self.base / 'output.log'
+        raw = b'prefix-discarded\n' + b'a' * 10000 + b'\n::error::not a command\r\x1b[31m\xff\n'
+        log.write_bytes(raw)
+        self.assertEqual(failure_log_tail(log), (len(raw), raw[-FAILURE_TAIL_BYTES:]))
+        output = StringIO()
+        with redirect_stdout(output):
+            show_failure_log(2, dict(status='fail', exit_code=7, seconds=0.1), log)
+        line = output.getvalue()
+        self.assertEqual(len(line.splitlines()), 1)
+        self.assertIn('case 2 fail (exit=7, 0.1s)', line)
+        self.assertIn('::error::not a command', line)
+        self.assertNotIn('\x1b', line)
+        self.assertNotIn('prefix-discarded', line)
+        self.assertEqual(log.read_bytes(), raw)
+
+    def test_empty_and_missing_failure_log(self):
+        log = self.base / 'output.log'
+        log.touch()
+        self.assertEqual(failure_log_tail(log), (0, b''))
+        log.unlink()
+        output = StringIO()
+        with redirect_stdout(output):
+            show_failure_log(1, dict(status='timeout', exit_code=None, seconds=1), log)
+        self.assertIn('failure log unavailable', output.getvalue())
 
     def test_inherited_optimization_cannot_disable_assertions(self):
         with patch.dict(os.environ, {"PYTHONOPTIMIZE": "2"}):
