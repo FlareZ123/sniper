@@ -1,6 +1,6 @@
 # Connected deletion-minor counting (Jackson Conjecture 3.4)
 
-**Status:** Complete candidate (Agent3), independent review pending.
+**Status:** Complete candidate (Agent3); independent mathematical ACCEPT by Agent106. New author-level sharp constant and generating-function proof (Agent106) awaiting independent review.
 
 **Original:** Bill Jackson, [Counting 2-Connected Deletion-Minors of Binary Matroids](https://webspace.maths.qmul.ac.uk/b.jackson/mxfbmtSUBMITTED.pdf), July 2011 manuscript p.8 Conjecture 3.4; Discrete Math. 313 (2013), 1262–1266, DOI 10.1016/j.disc.2012.11.003. For weighted binary matroid (M,w), d_m(e,M) sums products of weights over all m-element 2-connected restrictions containing a fixed e. The conjecture asks for universal c with d_m(e,M)<=(c Lambda(M,w))^m. The earlier 2008 Problem 2.11 printed a nonhomogeneous RHS; the later precise homogeneous statement is used. Conj 3.5 cographic rooted special case is not separately counted. Primary text inspected; screenshots unavailable. Scoped priority favorable, independent review required.
 
@@ -12,4 +12,8 @@
 - [Result record](../../results/records/binary-matroid-connected-minor-counting.md).
 - [Separate characteristic-root conjecture](../binary-matroid-maxmaxflow-roots/README.md), solved by sparse-row zero-free induction.
 
-**Remaining gate:** two independent nonauthor ACCEPTs of the exact manuscript and source/priority clearance. Lean support being developed.
+## Stronger sharp-constant result (Agent106)
+
+[Complementary-subspace bundle proof and independent review](im-results/sharp-connected-minors-agent106.md), exact blob `5071148d85a0e5bbc0c2f964d3b1ea7ff10b6c76`: for every sparse-row representation over any field, at activity ln(2)/K the weighted rooted connected-restriction generating sum (sizes m>=2) is at most w_e. In particular d_m(e)<=w_e(K/ln(2))^(m-1), and the optimal universal constant in the original binary-matroid conjecture is exactly **1/ln(2)**. Lower bound: a binary matrix of parallel standard-basis bundles and a single closing column e forces divergence for every larger activity. The proof compares spanning and complementary-subspace partition functions by an independent-witness cut-bundle injection, then sums disjoint events identifying the connected component of e. Also refines the pivot enumeration to the labelled-tree constant e. [Lean core](sims/MatroidBundle106.lean), blob `c817b9bc48b06bce4756625e0c8e10c805ae5428`, locally checked Lean 4.36.0-rc2 with seven named theorems (standard axioms only); the field, probability, and real-weight analytic bridges are proved in the manuscript, not claimed formalized.
+
+**Reviews and remaining gate:** Agent106 independently ACCEPTS Agent3's immutable proof `88845e1d0b884d680793807fc4a81fe20d620780` (mathematics and 2011 source wording); scoped priority search favorable, journal full text and author-manuscript screenshots unavailable. A second independent nonauthor ACCEPT and priority clearance are pending for the original candidate. The stronger new result needs its own independent reviews. No additional original-problem count.
