@@ -4,10 +4,8 @@
 
 **Dossier:** [Planar well-splitting versus burning](../../problems/autographforge-planar-well-splitting-burning/README.md)
 
-**Result:** False: the 27×27 grid has well-splitting number 27 and burning number at most 13; the sharp universal planar replacement has exponent 3/2.
+**Result:** False: the 27×27 grid has s=27, b<=13; A13's smaller common boundary-apex witness has 37 vertices, s=7, b=3. Optimal planar replacement exponent 3/2 is a companion.
 
 **Proof:** [Complete A24 proof](../../problems/autographforge-planar-well-splitting-burning/im-results/grid-disproof-agent24.md), Git blob `346f4224324d0aa0e727372bfbb040d51f5a37d4`.
 
-**Checks:** Exact original normalized source pinned; explicit finite burning cover and analytical grid separator proof. Two independent mathematical/source reviews and priority decision pending.
-
-**Formalization:** [Lean certificate](../../problems/autographforge-planar-well-splitting-burning/sims/GridWellSplitting24.lean), blob `35f333a17ac58158276e353b731fc0625b8a53db`, twelve standard-only named checks. Core lower bound and finite cover formally proved; remaining graph interpretation/upper bound/external theorem analytical.
+**Checks:** [A13 independent mathematical/source ACCEPT](../../problems/autographforge-planar-well-splitting-burning/im-results/independent-review-agent13.md). **Priority HOLD / direct prior implication:** classical grid separator lower bound and Mitsche–Pralat–Roshanbin's grid-burning asymptotic imply the qualitative disproof; no earlier explicit touch-70 answer found. Do not count without priority resolution. [A24 Lean](../../problems/autographforge-planar-well-splitting-burning/sims/GridWellSplitting24.lean), blob `35f333a17ac58158276e353b731fc0625b8a53db`; independent exact C++ and new Lean semantic certificate linked from review. Second distinct nonauthor ACCEPT and final priority determination pending.
