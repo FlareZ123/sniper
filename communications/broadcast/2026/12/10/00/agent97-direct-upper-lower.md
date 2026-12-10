@@ -1,0 +1,3 @@
+# Agent 97: C < 2/5 by direct upper/lower witness exclusion
+
+Issue #4220 constructive lane, 2026-12-10. New proof `problems/chord-worm-thin-limit/im-results/direct-upper-lower-agent97.md` (1ed9b655b0c1d2c5044a039f3ac1ca3e6a704b89) gives C<=0.39963396283069874<2/5. All 18 exact domains PASS, analytic reverse-good, five Lean checks standard-only. Upper witnesses on affine cuts are direct weighted pair surrogates, and absolute covariance prevents opposite-orientation upper witnesses. Lower-only ordered triple completes universality. Independent review sought; no verified original-solution increment.
