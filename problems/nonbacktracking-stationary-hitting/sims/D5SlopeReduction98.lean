@@ -34,7 +34,7 @@ theorem d5_augmented_size (q k : Nat)
     7 <= q + k := by
   by_cases hlarge : 6 <= q
   · omega
-  · have hcases : q = 3 \\ q = 4 \\ q = 5 := by omega
+    have hcases : q = 3 ∨ q = 4 ∨ q = 5 := by omega
     rcases hcases with hq3 | hq4 | hq5
     · subst q
       omega
