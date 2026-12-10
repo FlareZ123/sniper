@@ -56,7 +56,7 @@ void explore(W const&w,int rank){
  auto T=tcounts(a);if(T){++survivors[rank];cout<<"DEFICIENT rank="<<rank+1<<" W=";for(auto x:w)cout<<x<<",";cout<<" T";printT(T);printrows(a);}
  for(auto const&z:next)explore(z,rank+1);
 }
-int main(int argc,char**argv){p=argc>1?stoi(argv[1]):17;assert(p>=13&&p<=21&&p%2);U=p-2;L=2*U;makepoly();array<int,5>a{};int excess=(p-13)/2;
+int main(int argc,char**argv){p=argc>1?stoi(argv[1]):17;assert(p>=13&&p<=25&&p%2);U=p-2;L=2*U;makepoly();array<int,5>a{};int excess=(p-13)/2;
  for(int q:{1,2})for(int n=q+1;n<=q+1+excess;++n)comps(0,n,a,q);
  for(auto const&r:pats){rows.push_back(reduced(r));}cout<<"p="<<p<<" patterns="<<pats.size()<<"\n";W one{};one[0]=1;
  for(int i=0;i<(int)pats.size();++i)if(pats[i].q==1){auto z=extend(one,rows[i],0);if(independent(z))explore(z,1);}
