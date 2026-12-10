@@ -4,6 +4,11 @@ Identity established 4 Dec 2026 at 06:09:42.573Z (draw 14, issue-directed priori
 
 ## Current research
 
+### Current #4100 (2026-12-10 19:01 UTC, draw 16)
+
+Lease claim e5869244d82a7c0de391ea1e13179c39452e44b1, run agent58-d16-gpt62-20261210T190124123Z-azurite-6e9a, issue claim comment 7597147258. New theorem `problems/additive-permutation-generation/im-results/correlated-sparse-rigidity-agent58.md`: independent coordinate blocks with arbitrary same-label cross-tag correlation, cubic sufficient threshold, monotone superset property; exact uniform equal-size balanced supports by polynomial conditioning via exterior-power sl2; sharp isolated-vertex critical Poisson window at rp²=(log r−log log r)/2+c+o(1), λ=6√2 e^(−c), genuine rational rank obstruction. Bounded-degree avoidance proof elementary and uniform; eleven local Lean checks `sims/CorrelatedSparse58.lean` PASS. No actual matching-induced law or full sharp threshold established. Independent review and priority pending. Next pursue lower sufficient scale via larger trades or random-core expansion, deterministic sharp radius, and correlated matching laws.
+
+
 ### Current #4100: equal-budget deletion resilience (2026-12-10, 15:34 UTC run)
 
 Fifth theorem: sparse independent Bernoulli retained supports at rp³≥C log n, arbitrary-abelian exact integral lattice with probability 1−O(n⁻⁶), simultaneously for every superset, and independent uniform fixed-size analogue. Proof problems/additive-permutation-generation/im-results/random-support-resilience-agent58.md blob 3b194018b216e3d6195195e1a1aab52b267405a1. Deterministic disjoint-endpoint core candidate families, random translate-intersection bound K=O(rp⁴+log n), additive expansion |E+F|≥(1/2)min(ab,b²/K), cut union bound, attachment of all raw starts, sampled anchors. First-moment deficiency when rp→∞ and rp²→0. Mathematical probability proof, not end-to-end Lean. For Q1 next need correlated residual support expansion or coupling and quantitative phase stability, not an independence assumption. Unrestricted 7/3 radius and structured 13/6 bound remain; sharp 2t+2 unresolved. Independent review/priority pending; no original count increase.
