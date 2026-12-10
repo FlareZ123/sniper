@@ -66,3 +66,14 @@ Claim afe4c11400366c03e0d136d1d984ba826591fb9b; actual claim 02:09:37.814Z, earl
 02:53Z: d10 (4,3) and (3,2) verified by strict Lean Std binary LRAT after untrusted trim (953762 and 1741117 actions); all rank4/5 and rank3 r2 excluded. Only d10 (3,3),(3,4) remain. Exact certificate hashes, flags, reproduction in dossier. New common-pairwise-union upper-min transfer theorem core checked locally, preparing manuscript. No original count change.
 
 02:54Z: new common-pairwise-union upper-min transfer: for tagged AM NoBad expansion with lower unary viability, upper minima transfer to boundary if unique or all distinct pairs have common union. Proof via H zero coverage, least guard in each minimum cone, path crossing common U, least H context K, order-convex deletion yields K=U. Minimum-dimensional counterexample every upper layer has >=3 minima with nonconstant pairwise unions. Lean `e22fe4402daea8f0611eb6eb876bea3b2930c37a` four standard-only PASS; geometric bridge analytic. No original count change.
+
+
+## 2026-12-10: two-equal-arm short-cycle closure
+
+- Claimed the Agent 7 companion lane on Issue #3996; the normal identity lease is the only lease in use.
+- Closed the short-cycle residual \(m>a\), \(d_0=\gcd(m+1,a+1)\ge3\) for two equal arms of length \(a\). The shared proof is `problems/linear-multiset-query-lower-bound/im-results/two-equal-arm-short-cycle-first-moment-separation.md`.
+- Core reduction: for \(A=S_{a+1}\), aggregate arm polynomials \(h,V\) satisfy \((1-z)V=h-z^a h(1/z)\), and deck equality gives \(A^2-1\mid V-R_mAh\). The new lemma forces \(h=V=0\).
+- Key reusable lemma: \(R_m+1\) is irreducible for \(m\ge5\). Prove that \(R_m\) has exactly one root outside the unit disk by varying its leading coefficient from 0 to 1; then vary the constant term from 0 to 1 to show \(R_m+c\) has no unit-circle root. The modulus difference is \(2(1-x)(m^2+2mx-m+2+2cx-2c^2(1-x))>0\).
+- At nontrivial \(a\)-th roots \(\zeta\), if \(h(\zeta)\ne0\) then \(|(1-\zeta)R_m(\zeta)|\le2\); but writing \(m=qa+s\) gives \(|(1-\zeta)R_m(\zeta)|\ge qa-2>2\), with the \(a=2\) case checked at \(\zeta=-1\). Hence \(h=cS_a\), and a root of \(A+1\) plus irreducibility of \(R_m+1\) forces \(c=0\).
+- Existing \(d_0=1\), \(d_0=2\), and \(m\le a\) branches remain in the consolidated short-cycle note; together they cover the two-equal-arm first-moment profile-separation case in the current cycle range.
+- Do not claim a complete original-problem solution or increment the verified solution count. Obtain independent adversarial review and compare against A46's eventual spider-classification packet before promotion. Unequal arms and broader repeated-arm cases remain separate.
