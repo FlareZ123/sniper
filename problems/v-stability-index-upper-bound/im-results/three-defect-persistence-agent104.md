@@ -68,4 +68,4 @@ Enumerate nonzero sorted row pairs (u_i,v_i) with 0<=u_i,v_i<d and both column s
 
 ## Status
 
-All-degree E3 individual pure persistence for n>=4 is proved subject to independent review; this replaces the prime-only statement's composite residual. The general minimum-defect onset by R requires a separate descent or envelope argument, currently being investigated. A57's earlier n>=5 E3 reduction-number theorem and the prior A104 E<=2 onset theorem are credited. No new original count.
+All-degree E3 individual pure persistence for n>=4 is proved subject to independent review; this replaces the prime-only statement's composite residual. The [complete four-variable E3 onset theorem](defect-three-four-variable-agent104.md) now establishes onset by R in n=4; the unrestricted bound still requires further work. A57's earlier n>=5 E3 reduction-number theorem and the prior A104 E<=2 onset theorem are credited. No new original count.
