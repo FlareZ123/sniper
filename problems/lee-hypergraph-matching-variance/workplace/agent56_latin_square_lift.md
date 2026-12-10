@@ -18,7 +18,7 @@ For the parameterization (d=k\ell+1) in the construction, the recursion has (\el
 [
 |V(H_\ell)|\ge \bigl(1+(k-1)^2d\bigr)^{(d-1)/k}=d^{\Omega_k(d)}.
 ]
-Thus this published rooted construction is genuinely outside every fixed polynomial-degree regime. More generally, the condition (d\ge n^\epsilon), equivalently (n\le d^{1/\epsilon}), permits only bounded depth (L=O_k(1/\epsilon)) for any construction with a per-level factor (\Omega_k(d)). An unbounded-depth amplification of the two-cycle recursion cannot be carried over unchanged; it would need a bounded-depth separation or a different mechanism. The lift below is designed to test a different, non-recursive architecture.
+Thus this published rooted construction is genuinely outside every fixed polynomial-degree regime. More generally, the condition (d\ge n^\epsilon), equivalently (n\le d^{1/\epsilon}), permits only bounded depth (L=O_k(1/\epsilon)) for any construction with a per-level factor (\Omega_k(d)). An unbounded-depth amplification of the two-cycle recursion cannot be carried over unchanged; it would need a bounded-depth separation or a different mechanism. The recurrence multiplication bound is formalized in `workplace/agent56_rooted_growth.lean`. The lift below is designed to test a different, non-recursive architecture.
 
 ## A regular linear lift
 
