@@ -67,3 +67,12 @@ For every L>=1 this proves a winning strategy with widths (5 repeated L times,2,
 For fixed q, a width-state need not be a single conjugation orbit. Let R_r be any regular Boolean matrix of width r. A state can be ANY zero-diagonal matrix obtained from R_r by independent row and column permutations. Suppose for each scalar successor t at budget a there is some independent row/column permutation N of R_t, with zero diagonal and R_r*(J-I-N)<=aJ. Then the entire scalar recurrence is sufficient: for a current state M=P R_r Q, transport N by the color permutation acting on the columns of M (and correspondingly both coordinates of N). The left row permutation P only permutes product rows, so the bound survives. The resulting target is again in the designated independent row/column orbit. Initial and terminal degrees are unchanged. This generalizes the previous conjugate-template induction. In the q15 exploration all 16 directed nontrivial tight transitions were solved using a trial family of these row orbits; several non-tight transitions remain incompatible with those particular families. This is not a negative result for q15 or a full positive theorem. A 25-color direct SAT attempt also ended at its time limit without decision; no such failure is used in the proofs.
 
 Exact checks: the supplied Python program verifies the construction for 719 admissible (b,s,k) triples in the indicated finite sample and every odd q=11..201, plus the q15 witness. General constructive and group-ring theorems are analytic proofs, not asserted to be formalized in Lean. Original-question review and priority gates remain separate.
+
+## 6. An additional q15 arbitrarily long alternating family
+
+The proposed obstruction based on repeating width 4 -> 3 (slack one) -> 4 (tight) also fails. The following masks specify regular zero-diagonal matrices U of width 4 and V of width 3:
+
+    U=[30,1052,8800,20738,3201,1297,4230,864,736,26632,30720,4258,26625,1345,540]
+    V=[608,26624,1281,608,4226,1281,4226,28,28,26624,26624,4354,608,28,1153]
+
+They satisfy U(I+V)>=J (in fact J plus a permutation), V(I+U)=J. Consequently U(J-I-V)<=3J and V(J-I-U)=2J. Start with width4 and endpoint budget10 (or width3 and endpoint budget11), alternate arbitrarily many times with budgets3 and2, and use final budget equal to the last width. This is a genuine winning strategy for every such length. Four additional finite Lean checks in NearLehman15.lean use only propext. This rules out a specific positive-Lehman/tight cycling approach, not the general q15 question.

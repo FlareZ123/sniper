@@ -41,4 +41,16 @@ theorem final_complement : labels.all (fun i => labels.all fun j => entry Q i j 
 #print axioms exit_cap
 #print axioms final_complement
 
+def X4 : List Nat := [30,1052,8800,20738,3201,1297,4230,864,736,26632,30720,4258,26625,1345,540]
+def Y3 : List Nat := [608,26624,1281,608,4226,1281,4226,28,28,26624,26624,4354,608,28,1153]
+
+theorem X4_regular : reg0 X4 4 = true := by decide
+theorem Y3_regular : reg0 Y3 3 = true := by decide
+theorem cap43 : labels.all (fun i => labels.all fun j => 1 <= xy X4 Y3 i j + entry X4 i j) = true := by decide
+theorem cap34 : labels.all (fun i => labels.all fun j => xy Y3 X4 i j + entry Y3 i j == 1) = true := by decide
+#print axioms X4_regular
+#print axioms Y3_regular
+#print axioms cap43
+#print axioms cap34
+
 end NearLehman15
