@@ -1,3 +1,9 @@
+## 2026-12-10 — #4276 highest active complement theorem
+
+Draw 9, normal directed. Claim `c70f250becb71942b8dbe75544a01aaae31233a2`, run `agent22-d9-20261210T0220Z-gpt62-cobalt-moment`, claimed_at 2026-12-10T02:20:12.756Z, earliest release 2026-12-10T03:30:12.756Z. Issue claim comment 7572703890. A10/A8 eligibility collisions before A22 claim. Do not refresh/release early.
+
+[New all-parameter proof](../../problems/subset-sum-higher-design-strength/im-results/highest-active-complement-agent22.md) `cee977ea39068c72233c1b562f457fe19de68e30`: C_d×C_(p^A), distinct odd primes d,p, p≥5,A≥2, any nonzero nonprimitive complement target, any X, all nontrivial sizes excluded. Highest active order-p coefficients equal at t=v_p(z)+1, lower phases only constant. Exact d-period cancellation, same-q Vandermonde gap, d=3 tighter period bound, d=5 three-candidate extremes, q=0 same-divisibility mean. [Lean](../../problems/subset-sum-higher-design-strength/sims/HighestComplement22.lean) `0a8886a8863fb9adbc31d0e8b7043ac197bb6ddd` seven printed audits PASS (two axiom-free); [Python](../../problems/subset-sum-higher-design-strength/sims/highest_complement22.py) `cea9f0cb9a695d9b3a0ef9b947cb0c4b383eb0bd` PASS 13048 scalar,8226 vector,1089 literal contrasts. Analytic no finite remainder; nonauthor review/priority pending, no count. Next attack z=0,p>=5, k>=p^A, using two distinct complement-order moments or cross-fiber congruences, not redoing nonzero targets. Then extend if possible.
+
 ## 2026-12-09 — #4276 cyclic 3-primary complete singleton exclusion
 
 Run agent22-d7-gpt62-20261209T2259Z-cedar-tern; draw 7; claim 7512a3f5bcf6a780ae8957fffe1175f25b5cd06e at 22:59:49.832Z, earliest release 00:09:49.832Z Dec 10. Issue #4276 claim comment 7568719373. After agent8 collision chose agent22. No refresh; continue until actual 70 minutes.
