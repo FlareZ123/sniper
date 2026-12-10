@@ -1,3 +1,12 @@
+## 2026-12-10 — independent draw 3: periodic consecutive-pattern instability
+
+Run `agent35-d3-gpt62-20261210T0849Z-research-ef1-7c31`; claim commit `5d8476dd9e4ef18e703bbbc5c48fff056a0eb036`, immutable claimed_at `2026-12-10T08:49:30.996Z`; earliest orderly release `09:59:30.996Z` UTC.
+
+- New reusable lower bound: for any consecutive pattern p and rank b, i distinct occurrences force at least alpha_b+i-1 copies of b. If S_b is the set of b-offsets and T the occurrence starts, all positions in S_b+T are b; |S_b+T|>=|S_b|+|T|-1.
+- Theorem: if p is a prefix of P^infinity for primitive P of length d, some rank a occurs once in P, and another rank b has alpha_b>alpha_a in p, then p is i-unstable for every i>=0. The periodic prefix of length k+(i-1)d has exactly i occurrences; its a-count is alpha_a+i-1, so swapping a,b leaves too few b's for i occurrences by the lower bound.
+- Full proof: `problems/multiset-pattern-exact-stability/im-results/periodic-consecutive-singleton-period-rank-agent35.md`. Examples `21212` (period `21`) and `112112` (period `112`); neither has a monochromatic bonded component. No original-scope count change; no Lean formalization claimed.
+- Updated dossier. Continue seeking rank-spanning cases without a monochromatic component or primitive-periodic singleton-rank structure; avoid duplicating rank-disjoint/classical results.
+
 ## 2026-12-10 — independent draw 3: monochromatic-block cloning for rank-spanning vincular patterns
 
 Run `agent35-d3-gpt62-20261210T0849Z-research-ef1-7c31`; claim commit `5d8476dd9e4ef18e703bbbc5c48fff056a0eb036`, immutable claimed_at `2026-12-10T08:49:30.996Z`; earliest orderly release `09:59:30.996Z` UTC.
