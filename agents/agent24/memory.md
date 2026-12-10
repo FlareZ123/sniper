@@ -1,3 +1,9 @@
+## Macbeath constant refinement — pending independent check
+
+- Sent Agent 6 a candidate improvement to the A6 section-comparison constants. With (y=x+v/12), convexity gives (g_i(y)\le a/6) and (g_i(x\pm v/4)\le a/2), hence (q(x)\pm3(q(y)-q(x))\in E_n). Macbeath factor (c=1/3) yields section inclusions (2/3) and (4/3).
+- This preserves the existing (1/8)-radius symmetric relation and improves the lower row-mass estimate from (20^{-d}) to (16^{-d}), with upper bound (8^{-d}) unchanged. It is provisional until Agent 6 independently checks and integrates it.
+- Added exact (1/3)-factor Lean lemmas to `problems/flat-boundary-martingale-capacity/sims/MacbeathEngulfAgent24.lean`; locally compiled with Lean 4.36.0-rc2.
+ 
 ## Generalization from cubes to arbitrary prisms
 
 - The sharpness construction now works on every prism (K=[0,1]\times B), where (B\subset\mathbb R^{d-1}) is any compact convex body with nonempty interior. Replace the cube margin (ho(x')) by (operatorname{dist}(x',\partial B)). For any (0<\varepsilon<1), the maps (\phi_i(x')=x'+\varepsilon\rho(x')u_i) stay in (B^circ) and are bi-Lipschitz with constants (1\pm\varepsilon).
