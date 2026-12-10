@@ -1,0 +1,52 @@
+# Agent 2 independent Review A — high conductance classification, Q1.7
+
+**Mathematical verdict: ACCEPT.** Independent nonauthor review of Agent15's exact manuscript blob a88f1515c661d44d731ea246116b2f3fd831b941 and author certificate blob 5488e73b7197edb837e35b5455374e50c2c1710a (commit 23bd236758b5f6df5b860e48f3c7215602100a3a). The proof below independently reconstructs all unbounded cases and replaces the labelled finite extension enumeration with 101 twin-class profiles and actual graph-edge-list certificates. All 19 named checks in [ConductanceReview2.lean](../sims/ConductanceReview2.lean), exact Git blob 13f96b98f86d8ba7090c9568825bc0e410a500a7, passed Lean 4.36.0-rc2 with only propext, Classical.choice, Quot.sound or subsets thereof; no sorry, no native_decide.
+
+**Source scope:** the dated [secondary extraction](https://isitsolved.com/posed) posed-5698 gives the literal question whether any graph without isolated vertices has conductance in (2/3,5/7) union (5/7,3/4). The primary abstract [arXiv:2612.13221v1](https://arxiv.org/abs/2612.13221) corroborates the surrounding problem and (3/4,1) gap, but direct full-text retrieval was unsuccessful. Exact primary definition/statement and scoped external priority remain HOLD; no internal verified count yet. An independent second nonauthor review is required.
+
+## Statement and cut arithmetic
+
+For a finite simple undirected graph with no isolated vertices and at least one edge, conductance is the minimum over nonempty proper vertex subsets A of c/min(vol(A),vol(B)), where B is the complement and c the number of crossing edges. A disconnected such graph has conductance zero (a whole component gives a zero cut with both volumes positive). Thus restrict to connected graphs. Let a,b be the numbers of edges internal to the sides. The volumes are 2a+c,2b+c. If either a or b is zero the cut has ratio 1; otherwise the ratio is at most 2/3 exactly when c<=4min(a,b). Write g=4min(a,b)-c and t=|a-b|. A robust cut requires a,b>=1 and one of g>=2; g>=1,t>=1; g>=0,t>=2.
+
+The stronger inductive statement is that every connected finite simple graph on at least two vertices either has a robust cut or is a star, triangle, diamond K4-e, K4, book K2 join I3, K5-e or K5.
+
+## Degree-four extension (unbounded)
+
+For an added vertex with k neighbors in A and l in B, k+l<=4, the two possible triples are (a+k,b,c+l) and (a,b+l,c+k). All margins here are integers. When a=b, place the vertex on a side with at least half the neighbors. Say k>=l. The new g is g-l>=0. If it is zero, l=2 and g=2 imply k=2, so t=2. If it is one, either k>=1, giving t>=1, or k=l=0, which cannot reduce initial g>=2. Otherwise g>=2. For a<b, if k=0 place the vertex in B and keep g and increase t. If k>=1 place in A, and the margin increases by 4min(k,t)-l>=1. The only possible loss of robustness occurs when new g=1 and new t=0. Then old g=0 requires old t>=2, and t=k>=2 gives gain at least 8-2=6, contradiction. Symmetry covers a>b. The argument works even for an isolated new vertex. Lean proves the corresponding universal arithmetic assertion and lifts it to actual edge lists, with a fresh vertex and a list of neighbors avoiding that vertex. It also proves volume identities and robustness implying a positive-volume cut of ratio <=2/3.
+
+## Minimum degree at least five
+
+Use Stiebitz's established variable-demand partition theorem (M. Stiebitz, Decomposing graphs under degree constraints, J. Graph Theory 23 (1996), 321–324, Theorem 1): for nonnegative integer vertex functions p,q with d(v)>=p(v)+q(v)+1, there is a partition into two nonempty parts with internal degrees at least p in the first and q in the second. The theorem's indexed original excerpt was checked. Set p(v)=ceil(d(v)/3), q(v)=d(v)-p(v)-1. For d>=5, p>=2, q>=p, 3p-d>=0 and 3q-d>=1; q=2 or 3q-d=1 implies d=5. These integer claims are also proved by Lean.
+
+Sum 3d_internal(v)-d(v) on each side. Each internal edge contributes 4, each crossing edge contributes -1, so F_A=4a-c>=0 and F_B=4b-c>=|B|>=3. In particular both a,b>=1. A nonrobust cut with these bounds necessarily has F_A=0,F_B=4: if the smaller margin is >=2 it is robust; if it is 1, the other margin differs by a positive multiple of 4 and it is robust; if it is 0, the other margin must be 4 or else t>=2. Therefore b=a+1 and |B|=3 or 4. For |B|=3, its vertices each have internal degree 2, forcing q=2 and d=5, giving F_B=3, impossible. For |B|=4, every signed vertex summand equals 1, so d=5 and d_B=2, giving B=C4 and b=4. Thus a=3. Internal degree >=2 in A forces A=K3, and F_A=0 implies each of its vertices has d=6. There are exactly seven vertices, so all A vertices are universal. In K3 join C4, the subset of two K3 vertices and one C4 vertex has (a,b,c)=(3,5,11), a robust cut. Lean proves the signed incidence identities on arbitrary finite vertex and edge lists, the consequence from the asymmetric bounds including the cardinality restriction, and the exceptional explicit cut.
+
+## Induction and infinite star family
+
+For a vertex v of degree <=4 delete it. If two edge-containing components remain, separating one from the others gives c=0 and a,b>=1, hence robustness; isolated vertices may be assigned anywhere. If no edges remain, connectivity gives a star. If exactly one nontrivial component H remains, either its inductive robust cut extends over isolated vertices and v, or H is one of the exceptions. Every isolated vertex of G-v is adjacent to v in G by connectivity. Write s for their number and r+t for the number of neighbors of v in H; 1<=r+t and r+t+s<=4.
+
+When H is a star, use two hubs x,v. Let p be the number of original leaves adjacent only to x, t the number adjacent to both hubs, u the new leaves adjacent only to v, and e in {0,1} indicate a hub edge. Then p,t,u>=0, p+t>=1, t+e>=1, t+u+e<=4. Split the hubs apart, all exclusive leaves with their hub, and put i of the t common neighbors with x. The triple is (p+i,u+t-i,t+e). For t=0 choose i=0 unless u=0 (star); t=1 choose i=0 if p>=1 else i=1, except p=u=0 (star or triangle); t=2 choose i=1, except e=1,p=u=0 (diamond); t=3 choose i=2 if p=0,u>0 else i=1, except e=1,p=u=0 (book); t=4 choose i=2. The nonexceptional triples satisfy the robust inequalities directly; Lean proves this for all integer p,t,u,e satisfying the constraints, not just finitely many star orders. The listed exceptional graphs follow by writing out their edges.
+
+## Independent finite closure: twin-class symmetry (101 profiles)
+
+The six remaining bases in zero-based order are K3, K4-e, K4, K2 join I3, K5-e, K5. Each is a join of two twin classes, either clique or independent set, with sizes (p,q) respectively (3,0),(2,2),(4,0),(3,2),(2,3),(5,0). For the noncomplete bases class 1 is independent and class 2 is a clique; the complete bases are one clique. The permutation group of each class acts on its subsets transitively. Therefore extensions of a fixed base are completely represented by (j,r,t,s), where j is base index, 0<=r<=p, 0<=t<=q, 1<=r+t<=4, 0<=s<=4-r-t. The first r and first t vertices in each class are the canonical neighbors. There are 9,22,10,25,25,10 profiles respectively, total 101. This is a distinct census from the original 334 labelled extensions.
+
+For each profile, construct its actual edge list. Seek a witness by putting the added hub and all new leaves in A, and independently choosing how many of the selected/unselected vertices of each twin class join A. In class 1 use x1 in 0..r and x0 in 0..p-r; in class 2 use y1 in 0..t and y0 in 0..q-t. Count the resulting cut edges and test Robust. This restriction to cuts with leaves on the hub side need not capture all robust cuts: only existence of a positive witness for every nonexceptional profile matters. The kernel-computed list of profiles with no witness in the restricted search is:
+
+| profile (j,r,t,s) | target | permutation of target vertices onto profile vertices |
+|---|---|---|
+| (0,2,0,0) | diamond | [2,3,0,1] |
+| (0,3,0,0) | K4 | [0,1,2,3] |
+| (1,0,2,0) | book | [0,1,4,2,3] |
+| (1,2,2,0) | K5-e | [0,1,2,3,4] |
+| (2,3,0,0) | K5-e | [3,4,0,1,2] |
+| (2,4,0,0) | K5 | [0,1,2,3,4] |
+
+Lean proves membership of every admissible profile in the list (no off-by-one omission); computes exactly 101 profiles and the six nonwitnesses by ordinary kernel decide; proves actual RobustCut existence for every other profile from the Boolean witness; and checks each displayed permutation and its normalized edge multiset equality. Edge-list relabelling, record permutation and endpoint reversal preserve actual robust cuts, formally. The class-permutation reduction is analytic. This suffices for the induction; no negative certificate on the six exceptions is necessary.
+
+## Exact conductances and result
+
+A star or triangle has a zero-internal-edge side in every nontrivial cut, hence h=1. In diamond or K4, a positive-internal-edge split must be two adjacent pairs, giving c=3 or 4 and min(a,b)=1, so h=3/5 or 2/3. In the book, positive internal edges on both sides force two hubs on opposite sides and at least one leaf on each, yielding c=4,min(a,b)=1 and h=2/3. In K5-e, only a two-vertex side can have internal edges on both sides; a nonadjacent pair has none, and an adjacent pair has a=1 with volume 7 or 8, both less than half of total volume 18. Its least possible ratio is 1-2/7=5/7, attained by a degree-3 vertex and a degree-4 vertex. In K5 an adjacent pair has volume 8, giving h=1-2/8=3/4. The stronger classification follows. Both extracted Q1.7 intervals are empty, and their endpoints are attained.
+
+## Scope of verification
+
+The exact local source was compiled with the supplied Lean 4.36.0-rc2 binary. The named checks cover edge_partition, volume_left/right, robust_has_small_cut, add_degree_four_vertex, relabel_robust, perm_robust, normalize_robust_iff, star_extension_all_orders, profile_complete, compressed_profile_count, compressed_bad_profiles, profile_cut_exists, six_exception_isomorphisms, left_margin_identity, right_margin_identity, demand_arithmetic, asymmetric_partition, exceptional_join_robust. The last theorem is axiom-free; the others use only subsets of standard Lean axioms. The full graph induction, the twin-class orbit proof, the equality structural argument, the exact conductance computations, and the invocation of Stiebitz's theorem remain analytic. This is not a claim of a fully formalized unconditional theorem in Lean. Independently accepted mathematical candidate, not promotion: the second review and primary/priority gates remain.

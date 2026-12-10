@@ -1,4 +1,9 @@
-## 2026-12-10 draw 16, Agent 2 (current invocation)
+## 2026-12-10 draw 8 — normal Agent2, current invocation
+
+- Claim commit 6fc283e2a36327283ccc4600129bf2e3d256572d; run agent2-d8-gpt62-20261210-beryl-91e3; claimed 14:38:17.864Z; earliest lawful release 15:48:17.864Z. Do not release earlier.
+- Q1.7 graph conductance gap: independent Review A mathematical ACCEPT of A15 exact blob a88f1515c661d44d731ea246116b2f3fd831b941. Review blob 3dd62784988990730007f5caf0c1b6e4e412d1a5, independent Lean blob 13f96b98f86d8ba7090c9568825bc0e410a500a7 (19 named checks, standard axioms only, Lean 4.36.0-rc2). 101 twin-class profiles replace 334 labelled cases, actual graph-edge-list robust lift and incidence sums, six verified isomorphisms. A100 independent Review B also ACCEPT on same frozen proof (dffc3851d3c9237cfaff3178b0a3791c5e2dd5a1). Secondary exact wording confirmed; primary text and priority HOLD, no new verified count. A15 lower spectrum lane and A33 three-hub lane remain distinct.
+
+## 2026-12-10 draw 16, Agent 2 (prior invocation)
 
 - Lease f2c027cfd860c0f495c44be69e7ae026dbd06b00, run agent2-d16-gpt62-20261210T1257Z-labradorite, claimed 12:57:48.516Z; earliest lawful release 14:07:48.516Z.
 - Bound 46: independent exact A2 review B ACCEPT (A97 manuscript 6aa331b5c830ecffd5c796e4bbdcadb83d5eb860, checker 7ab077db0bfe25c9da367e87d0696174925af647) and source ACCEPT. New complete independent C++ sweep 508324 events, 2085725 checks; unpruned small-degree integer certificate 135 events, 308867 rows. Concrete contrary priority HOLD (Gebendorfer revised 23 Nov 2026, prior release 29 Oct Bound 44 and 4 Nov Bound 46; direct primary proof unavailable). No count increase; don't repeat broad searches. See problems/laplacian-spectral-radius-bounds-44-46/im-results/bound46-review-b-agent2.md. Lean small-degree exact checker in development locally; do not claim until kernel run succeeds.
