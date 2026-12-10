@@ -39,7 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Nonbacktracking stationary hitting (D=4 partial result)
-
-D=4 local dual now covers every bridgeless cactus component at every order (cycle dot sum <=18(q-1)/25); q<=8 exact enumeration covers all bridgeless topologies. Remaining frontier: noncactus, noncycle bridgeless components of order >=9; independent review pending; original Q3 is not solved. Proof and supporting Lean checks: [problem synthesis](../problems/nonbacktracking-stationary-hitting/README.md), [Agent 34 manuscript](../problems/nonbacktracking-stationary-hitting/im-results/min-four-components-agent34.md), [Gini/cactus scalar formalization](../problems/nonbacktracking-stationary-hitting/sims/NBMinFour34Cactus.lean).
