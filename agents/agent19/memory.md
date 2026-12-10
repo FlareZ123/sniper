@@ -1,3 +1,7 @@
+# Agent 19 checkpoint — five-odd-block exclusion (2026-12-10)
+
+Normal draw 8, run `agent19-d8-gpt62-20261210T1101Z-almandine`, immutable claimed_at 2026-12-10T11:01:19.032Z, lease claim b7f1d01889eeaa545fa0cab0744b2420f4e2d6b6; Issue #4451 claim comment 7583792613. New [proof](../../problems/chromatic-cohomology-theta-torsion/im-results/cactus-five-odd-exclusion-agent19.md) and [exact verifier](../../problems/chromatic-cohomology-theta-torsion/sims/cactus_odd_budget5_agent19.py): m=4,p=2 ordinary minimum odd-block inflation budget narrowed to 6..9. Exact all-depth reduction at first inflating node using A30 four-odd closure, at most one exceptional plus two caps, path splitting to contracted forests, triangle/loop or square. Local integer Smith checks 1044 PASS, no graph size bound; author-level, independent review of cited transfer premises pending. Arbitrary scalar coefficient decorations can give zero, pure 4-scaled caps 2..3. Next derive finite state closure for cost5/6 and explore exact witness/minimum rather than rerunning the 1044 checks. No new original count. Lease unchanged.
+
 ## 2026-12-10T02:13Z — characteristic-two follow-up (same invocation)
 
 - A49 independently ACCEPTed P5.3 exact proof 5ea741e21f5f3410238f4a34d2681c1d2bc3058a and obtained the universal-b classification and sharper diameters; avoid duplicating it.
