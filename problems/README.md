@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**327 open research dossiers · 177 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**327 open research dossiers · 178 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -473,3 +473,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Exact planar chromatic-root extremality](planar-chromatic-root-sublinear/README.md) | Open for research | Determine finite-degree extremizers and the sharp second-order constant. |
 | [Dandelion leaf-target classification (Veselovac Problem 3.8)](veselovac-dandelion-leaf/README.md) | Open for research | Exact M₁={14,15,…} and M₂={26,28,29,…}; cofinite tail for every deficit k, improved upper bounds and terminating finite-prefix-plus-tail classification algorithm (scope review pending). Explicit thresholds and independent proof/priority review remain. |
 | [Sharp linear constants for chromatic and Tutte roots](chromatic-root-general-maxmaxflow/README.md) | Open for research | The linear bound is verified. Independently review the sharper chromatic and complex antiferromagnetic constants. |
+| [Binary-matroid maxmaxflow complexity (Jackson 2011, §1)](binary-matroid-maxmaxflow-complexity/README.md) | Awaiting verification | NP-complete even for simple 3-connected binary representations, column weight <=3 and all but one row weight <=9; exact prism lift Lambda=3n+1+m-MaxCut, APX-hard basis. [Candidate record](../results/records/binary-matroid-maxmaxflow-complexity.md); two independent reviews and priority adjudication pending. |
