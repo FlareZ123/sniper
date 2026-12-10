@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+// Independent exact order-ideal multichain checker; no solver or floating point.
+// node check_fkm_review104.js [fkm_small_certificates.txt]
+const fs=require('fs'),path=require('path');
+const cert=fs.readFileSync(process.argv[2]||path.join(__dirname,'fkm_small_certificates.txt'),'utf8').trim().split(/\r?\n/);
+const fact=n=>Array.from({length:n},(_,i)=>BigInt(i+1)).reduce((a,b)=>a*b,1n);
+function* comp(n,h){if(h===1){if(n>=1)yield[n];return}for(let k=1;k<=n-h+1;k++)for(const a of comp(n-k,h-1))yield[k,...a]}
+function* shapes(n){for(let h=1;h<=n;h++)for(const w of comp(n,h)){const d=[];function* rec(i){if(i===h-1){const mu=Array(h).fill(0);for(let j=h-2;j>=0;j--)mu[j]=mu[j+1]+d[j];const lam=w.map((v,j)=>v+mu[j]);if(lam[0]>=h)yield[lam,mu];return}for(let v=Math.max(0,w[i+1]-w[i]);v<w[i+1];v++){d.push(v);yield*rec(i+1);d.pop()}}yield*rec(0)}}
+function shift(p,a){const q=Array(p.length+1).fill(0n);for(let i=0;i<p.length;i++){q[i]+=p[i]*BigInt(a);q[i+1]+=p[i]}return q}
+function poly(lam,mu){const cells=[];for(let i=0;i<lam.length;i++)for(let j=mu[i];j<lam[i];j++)cells.push([i,j]);const n=cells.length,N=1<<n,pre=cells.map(([r,c])=>cells.reduce((s,[x,y],j)=>s|((x<=r&&y<=c)?1<<j:0),0));const ids=Array.from({length:N},(_,i)=>i).filter(s=>pre.every((p,j)=>!(s&(1<<j))||(p&s)===p));let dp=Array(N).fill(0n);dp[0]=1n;const vals=[0n];for(let t=1;t<=n;t++){const q=Array(N).fill(0n);for(const s of ids)for(const r of ids)if((r&s)===r)q[s]+=dp[r];dp=q;vals.push(dp[N-1])}let d=vals,p=[1n],F=Array(n+1).fill(0n);for(let j=0;j<=n;j++){const c=d[0]*fact(n)/fact(j);for(let k=0;k<p.length;k++)F[k]+=c*p[k];d=d.slice(1).map((v,i)=>v-d[i]);p=shift(p,-j)}return F}
+let pos=0,counts=[],seen=new Set();for(let n=1;n<=8;n++){let shapesN=0,unique=0;for(const [lam,mu] of shapes(n)){shapesN++;const F=poly(lam,mu),A=lam[0],key=A+"|"+F.join(",");if(seen.has(key))continue;seen.add(key);unique++;const line=cert[pos++];if(!line)throw Error("missing line");const Q=Array(n+1).fill(0n);for(const entry of line.split(/\s+/)){const [v,w]=entry.split(":");const a=[...w].map(Number);if(a.length!==n||a.some(i=>i<0||i>A)||BigInt(v)<=0n)throw Error("bad word");let g=[BigInt(v)];for(const s of a)g=shift(g,s);g.forEach((v,k)=>Q[k]+=v)}if(F.join(",")!==Q.join(","))throw Error("failed "+JSON.stringify([lam,mu]))}counts.push([shapesN,unique])}if(pos!==cert.length)throw Error("extra lines "+pos+" "+cert.length);
+const F=poly([3,3,3],[0,0,0]);if(F.reduce((v,c,i)=>v+c*(-4n)**BigInt(i),0n)!==0n)throw Error("rectangle not zero");
+console.log({counts,total:counts.reduce((x,a)=>x+a[0],0),certificates:pos,independentRect:F.map(String)});
