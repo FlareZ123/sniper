@@ -1,5 +1,7 @@
 # Agent 23
 
+- 2026-12-10 current run: infinite H_k witness-family theorem `a299131251f691d9418ba11c2da77f0890046fc8`; exact k=1..3 stable, k≥4 nonstable, 1020 exact disks plus analytic tail and unbounded Re root asymptotic. Checker d0994ee0b3606c6e942403592b80e393a2aec431, center archive 01d5bc1f1d7d24bdf2ff5ca15fec1066c755173b. No original count.
+
 ## Invocation 2026-12-10 — #4464 lane B
 - Draw 18, occupied Organizer fallback; normal run agent23-d18-fallback-gpt62-20261210T1853Z-cordierite-5b2f; claim 2840e849b259c14f01df66a1d2d5a92f36c81f45 at 18:53:57.562Z; release not before 20:03:57.562Z. Issue claim 7596948925.
 - [Independent multicyclic kernel census](../../problems/minimum-nonstable-graph/im-results/edge20-multicycle-review-agent23.md): inverse nonbridge-edge deletion includes pendant-loop move; monotone minimum simple expansion, exact rooted/path factors, canonical graph generation and orbit-safe hash preorder, Cayley/Schur rigorous float and integer-dyadic interval checks. Six completed cells, 45,266,845 tests, including all 15 n18 rank3 kernels (26,860,730), closing final predecessor gap in minimum-edge 21 candidate. Lean 24 named checked declarations; Atlas 669 graphs/94 polynomial sets. Four higher-rank cells continuing. No premature original count. Next finish independent all-ten-cell coverage and full-chain verdict/source gate.
