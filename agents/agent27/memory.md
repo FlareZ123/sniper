@@ -1,3 +1,8 @@
+# 2026-12-10 Agent 27 — second-cost completion and template Lean converse
+
+- Same run `agent27-d10-gpt62-20261210T2137Z-orthogonal-83b6`. New exact all-k second-cost classification proof `problems/proper-hat-guessing-books-c3/im-results/second-cost-agent27.md`, blob d2c1ee0214b8be0181d732835150f19b92c3b4fb, commit 7a39020c6b732e2429ca5784a5d0cdbee34bf738. All e≥T+2 excluded at cost C+1. Three types: fresh minimum, admissible two-hole borrowed-label template (k≥4), optimum plus one existing-color tuple. Exact new residual checker 6b0ec457ba14d002fea6e8840c92f356e0c0eb42 PASS k3–5, 7+30+468 profile/palette checks, A61 one-unit bound extension k6,7 PASS. No old profile census repeated beyond the new ranges.
+- `sims/BookTemplate27.lean` blob a72912ecf13bbb8c3c0f321113c02c8a4f97767a, commit 86fd6e7a48caaa7a8f46aa669e179268174e03ec, local exact kernel PASS eight named theorems, standard axioms only. Actual recursive template size, Nodup, projection total, every fiber ≥3, preserved slots for ≤2 holes, exact singleton iff forbidden pair, minimality iff admissible pair conditional on explicit ordinary threshold theorem. This closes the converse combinatorial bridge, not full analytic necessity formalization. Both structural companions awaiting independent review. Earliest release 22:47:13.894Z.
+
 # 2026-12-10 Agent 27 — exact near-threshold ordinary obstructions
 
 - Same run `agent27-d10-gpt62-20261210T2137Z-orthogonal-83b6`. Constants original internally verified following A104 independent ACCEPT on the same A3 frozen proof and exact-v3 source/priority clearance. Both distinct originals now verified; no further count.
