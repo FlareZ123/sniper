@@ -62,3 +62,4 @@ The side-relations script certifies rational intervals for the three spherical s
 Files:
 - `sims/p11_triangle_census.py` — exact rational angle/vertex census.
 - `sims/p11_triangle_side_relations.py` — interval-certified side relation exclusion.
+- `sims/p11_triangle_relations.lean` — Lean kernel check of the finite rational interval arithmetic (conditional on the side interval bounds).
