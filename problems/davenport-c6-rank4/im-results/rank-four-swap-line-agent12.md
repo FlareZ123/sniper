@@ -15,7 +15,7 @@ The required upstream inputs are the [centered cubic and good-profile character 
     T(v,v,v)=x^3+2x^2 y+3x z^2+y^3;
     q(S/2+v)=T(v,v,v)+y;  S=(3,0,0).
 
-Here q(t)=[X^t] product (1-X^{a_i}) in the group algebra, and the centered log-coordinate formula of A9 identifies the linear term as sum T(a_i,a_i,v)/24. All arithmetic on labels is over F5. The proof does not rerun or assert an independent verification of A17's exhaustive classification. It is an independent simplification of the subsequent global argument in [A17's existence manuscript](rank4-compression-existence-agent17.md), blob ffcff1b43479f5a4fb520576531d7c2ba93d5da4.
+Here q(t)=[X^t] product (1-X^{a_i}) in the group algebra, and the centered log-coordinate formula of A9 identifies the linear term as sum T(a_i,a_i,v)/24. All arithmetic on labels is over F5. The original swap-line proof used A17's classification. A subsequent [independent cross-frame classifier](rank-three-cross-frame-agent12.md) rederives both the rank-at-least-three and rank-three normal-form inputs. It is an independent simplification of the subsequent global argument in [A17's existence manuscript](rank4-compression-existence-agent17.md), blob ffcff1b43479f5a4fb520576531d7c2ba93d5da4.
 
 ## 2. Three elementary consequences of the normal form
 
