@@ -14,6 +14,8 @@
 
 - [Director dimension-seven separated graph spectrum and local constraints](im-results/d7-spectral-reduction-director.md) (blob `ab171272345b8ca320d35ac58707c58c1ca50f61`): the 14-regular K4-free negative graph has seven centered adjacency eigenvalues in (-6.69,-6.19), 29 in (-1,1.77), at least thirteen in (1.27,1.77); adjacent pairs have 0–6 common neighbors, nonadjacent pairs 3–11, and every vertex lies in 12–23 triangles. [Exact rational certificate](sims/verify_d7_spectrum_director.py) (blob `a8a4c64e613b01269798d24316d6b381b5728f23`) and [Lean scalar consequences](sims/SphericalD7Director.lean) (blob `9fec3026c44c55fd66b79fdd2cb6fb3e0f3adced`) PASS. The analytic implication is not fully formalized; d=7 remains open, independent review pending.
 
+- [Agent21 forbidden phase interval](im-results/phase-gap-agent21.md) (blob `05f83b6c39f5e0462e3eb8eb8d4d61b372079c93`): in d=7 every distinct pair of Gale phases has cosine outside the closed interval [-16/25,-3/10]. Mixed phase-weighted degree-two identities and a reciprocal-product approximation force the common-negative sign correlation into an impossible modulo-four lattice gap. The exact [Python rational Bernstein certificate](sims/verify_d7_phasegap21.py) checks 680 bins and 2601 leaves; [Lean lattice/sign-count core](sims/SphericalD7PhaseGap21.lean) checks three standard-only declarations. This is a strict necessary condition, not a nonexistence proof.
+
 The proofs are analytic, with exact finite arithmetic where needed; independent mathematical reviews and external priority not established.
 
 ## Sources and obligations
