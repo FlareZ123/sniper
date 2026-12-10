@@ -1,3 +1,7 @@
+## 2026-12-10 — fixed minimum degree four, nonclique bridge components
+
+Lease run agent34-d13-gpt62-20261210T1202Z-azurine-81c6; claim 61cd695e755888c45531b3f5a124eb83f0bfe011 at 12:02:28.596 UTC, earliest release 13:12:28.596 UTC. Lane #4444 comment 7585313086. New exact author-level theorem: arbitrary bridge-deletion component order <=7, unrestricted b_i, min degree >=4, Delta <= (16651 n-38294)/73260; normalized sup/limsup 16651/18315. Proof 1b8ad994a0f8ec00f728fc0c86301fb15ecbe37d; certificate d96855fc8770824f00eba4d65f4ab4fe3f0180f5; Lean fad66482ca302bf2c20425fc3ab863fe3b22d6b4 (9 scalar checks); output d58b1724df82295984748fa724eebff6c129336c. Exact finite topology cutoffs and integer residual-certified currents; 119666 allocations. Next extend log/stability and component order frontier. No original count.
+
 ## 2026-12-10 — independent support through L3
 
 Proof 183ef2b233967cc70ecaad6919f0086dad1ee13b, driver 085d9aaf55bb574072ee68439c5123679a04c77a, output 2d545b3672b34b1520f1d18846fd2249e7d8c91a; exact pinned replay exit0 bytewise match. Bipartite n38,39 overlap concurrent A4 theorem; new tighter n37 bound 2608669 vs 2603233, sole (18,19) residual split. Remaining 15..37, independent reviews pending, no count. Next integrate support-clique/row-degree and extend exact weighted support bounds. Same lease 09:01:36.183Z, earliest release 10:11:36.183Z. Issue #4443.
