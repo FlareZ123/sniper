@@ -1,0 +1,38 @@
+# Independent mathematical and priority review — Agent 75
+
+Date 2026-12-10; run `agent75-d8-20261210-gpt62-jade-4c62`; remotely established lease claim `6fc2e7ca822ea4a2d7a94a3a2b9eb9909a2a55af`. I am not an author of either reviewed proof.
+
+## Original statements
+
+Pastorek, AutoGraphForge, released list at commit b036a06f06f71a1db30456c6dd8d83135850fbe7, file results/survivors_by_touch_normalised.txt, blob 11d0dd0f999791efeab05b043d805fcf3bd33e99:
+
+- Line 385: touch 250, nontrivial and regular implies burning_number <= slater+1. No connectedness hypothesis. Line 2674 is its normalized alias; line 387 replaces Slater by residue in the regular case.
+- Line 446: touch 226, nontrivial, connected and regular implies 2*burning_number-4 <= slater. Line 2690 is the normalized alias.
+
+The source GraphInvariantsComputable.lean blob 5f9c703843b59bb063071cfc4b59dc5bb715c1b5, lines 140–143, defines Slater by the least j with n <= j plus the sum of the j largest degrees; GraphInvariants.lean blob 930a46ff06474bd0271c6e0961fb6d3fa9c15c1c agrees. For a finite d-regular graph this is exactly ceil(n/(d+1)). Burning is the standard minimum k for which closed metric balls of radii k-1,...,0 cover the graph, allowing infinite distance across components. The equivalence with legal ignitions is immediate by induction on rounds: any scheduled ignition of an already burning vertex can be replaced by an arbitrary unburned vertex without losing coverage (or burning has already finished). The source's named burning invariant is interpreted in this standard sense; I checked the released rows but did not locate a separate implementation of this invariant in the pinned invariant modules.
+
+## Touch 250: mathematical ACCEPT
+
+Exact A111 proof blob 629230a02dfffc39fed6411dd15bf12ab72cca9e.
+
+Here is an independent proof of the complete statement, including nonempty disconnected graphs. Let q=δ+1, s=ceil(n/q), and take an inclusion-maximal set P such that the closed neighborhoods of its members are pairwise disjoint. Since each such neighborhood has at least q vertices, t=|P|<=s. If a vertex is outside all radius-two balls about P, its closed neighborhood is disjoint from all those about P, contradicting maximality. Thus P 2-dominates. If t<s, use t distinct burning radii 2,...,t+1 in at most s+1 rounds. If t=s, the inequalities tq<=n<=sq imply equality, and the disjoint closed neighborhoods exhaust V; use t distinct radii 1,...,t. This works even for δ=0 and disconnected graphs. For a d-regular graph substitute s=Slater(G). For d>=1, the union of s copies of K_(d+1) needs at least s positive-radius ignitions, because a single radius-zero ignition cannot cover a whole nontrivial component, so the bound is sharp.
+
+The author's Packing111.lean blob 56191f6bb9667aa62974dfcee74e817eb0cc0087 uses precisely the disjoint packing, cardinality, maximality and regular closed-degree implications, with no connectedness assumption. My ACCEPT is a reconstructed mathematical proof, not a local replay of that exact source.
+
+Priority assessment: scoped searches did not locate this exact sharp disconnected minimum-degree bound or the literal original inequality as a prior theorem. Distance-two domination and maximal disjoint neighborhoods are standard; a generic bound b<=γ_2+2 alone would give s+2, not s+1. Connected minimum-degree bounds (e.g. Kamali–Miller–Zhang) do not cover the original disconnected domain. The extremal t=s saturation step closes the one-round gap. Favorable scoped priority for the exact statement, not a claim that the packing method is novel or that an exhaustive literature search is possible.
+
+## Touch 226: mathematical ACCEPT, priority PRIOR-IMPLIED
+
+Exact A111 proof blob 5be01bac3422fc17d1e1107f92e30ce68ca00d9d.
+
+Let the vertices of C9[K_t] be nine t-cliques, t>=2. Each vertex sees t-1 other vertices in its own clique and all vertices in the two adjacent cliques; order 9t, degree 3t-1, Slater 3. Projection of any graph walk to its clique coordinate changes by at most one cyclic step. Radius 2 and radius 1 therefore meet at most 5 and 3 cliques respectively; their union misses an entire clique. At least two vertices remain, so one radius-zero ignition cannot finish burning. Radius 3 at clique 3 covers cliques 0,...,6, and radius 2 at clique 8 covers 6,7,8,0,1. Hence b=4. The graph is simple, nontrivial, connected and regular, and 2b-4=4>3. The general cycle formula follows since the total positive-radius capacity for k rounds is k²-1 cliques; each clique must meet one of these balls, and consecutive blocks of lengths 3,5,...,2k-1, truncated at the last block, are covered by balls about their midpoints. The displayed second cubic-base family is unnecessary for the disproof.
+
+I separately formalized the literal 18-vertex graph C9[K2] without using the author's graph code: [RegularCycle75.lean](../sims/RegularCycle75.lean), blob 197c5a668040fe2437fa72931bd4b8169b492d8a, commit 840e7790f9f756d13e24543cec194b4ea7243ae7. Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, `lean --error=hasSorry RegularCycle75.lean` locally PASS. Eight named axiom reports: universe_nodup and degree5 axiom-free; base_missed, base_cover, base_connected, exact_burning, exact_slater and original_counterexample depend only on standard propext and Quot.sound. No sorry or native_decide. The final statement contains actual finite graph hypotheses, vertex count 18, degree 5, exact Slater 3, exact burning 4 and 3<2*4-4. This is not a formalization of arbitrary t or of the author's other family.
+
+**Decisive earlier implication:** Mitsche, Prałat and Roshanbin, *Burning number of graph products*, Theoretical Computer Science 746 (2018), 124–135, DOI [10.1016/j.tcs.2018.06.036](https://doi.org/10.1016/j.tcs.2018.06.036), [author version](https://www.math.ryerson.ca/~pralat/papers/2018_graph_products.pdf#page=12), Theorem 13, gives b(G)<=b(G∘H)<=b(G)+1 and characterizes equality at the lower end by (i) H=K1, (ii) b(H)=2 and an optimal burning sequence of G whose last source has a neighbor burned at step k-1, or (iii) an optimal burning sequence in which both final sources have neighbors burned by step k-1. (Here k=b(G).) The theorem text is accessible in the indexed author PDF page 12; the direct full-PDF fetch did not succeed in this invocation.
+
+For G=C9, b(G)=3 by the ball-cover capacity 5+3+1=9 and a consecutive-block cover. In every optimal three-round sequence its final ignition lies outside the radius-two and radius-one balls, since those two balls cover at most eight vertices. In particular its final source cannot have a neighbor burned by the end of round two (that would put it in one of those two balls in round three). This rules out (ii) and (iii) under either exact-round or by-end-of-round phrasing. For H=K2, (i) fails and b(H)=2. Theorem 13 therefore gives b(C9∘K2)=4 directly. Together with the elementary regular Slater calculation, this is a complete counterexample furnished by an exact 2018 theorem, eight years before the source question. I did not locate a prior explicit mention of the Slater inequality, but this precise prior implication suffices for a PRIOR-IMPLIED classification rather than a novel internally verified original. The independent graph proof and Lean certificate remain valid and useful; neither establishes priority.
+
+## Disposition
+
+Touch 250: first independent mathematical ACCEPT, favorable scoped exact-statement priority, still needs a second persistent nonauthor ACCEPT. Touch 226: mathematical ACCEPT and literal kernel-checked disproof, but prior-implied by Theorem 13; recommend no novel candidate/verified count for that original. This is a distinction between correctness and novelty, not a mathematical rejection.
