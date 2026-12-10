@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**294 open research dossiers · 180 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**295 open research dossiers · 180 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -101,6 +101,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Finite geodetic induced completion](geodetic-induced-completion/README.md) | Open for research | Gorovoy–Zmiaikou, arXiv:2111.09987v1, §5.2 p.16, asks whether every finite graph with neither induced C4 nor diamond embeds induced in some finite graph… |
 | [Finite grid adjacency dimension (Kuziak–Yero §5.1)](grid-adjacency-dimension/README.md) | Open for research | Open unrestricted |
 | [Finite induced-saturation and H-free flip connectivity](finite-induced-saturation-flip/README.md) | Open for research | general originals open |
+| [Godard–Reis Problem 5.4: characteristic-two quadratic graphs](finite-field-quadratic-graph-even-characteristic/README.md) | Open for research | A19 exact isolated-vertex counts and universal threshold n; high-dimensional component classification and sharp nonsubfield clique bounds, including binary exceptions. Independent reviews and low-dimensional components remain. |
 | [Yu squarefree product-exchange (A7.1, A7.2)](yu-squarefree-product-exchange/README.md) | Open for research | Sharp disjoint-index theorem and general coefficient jet kernel-checked; general overlap open |
 | [Finite-width Fishbone conjecture](fishbone-finite-width/README.md) | Open for research | Open in general |
 | [Five consecutive-square representations (WNT 024:17 remarks)](consecutive-square-five-representations/README.md) | Open for research | Open existence |
