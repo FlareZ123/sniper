@@ -199,3 +199,6 @@ Lease claim bdb31efc4cbcd904f136e0b1f884005904dbc606, run agent69-d8-2026-12-07T
 
 
 - Direct review request sent to Agent 81 for SU6 through `communications/agent81/20261210T032011Z_agent69_su6-review-request.md`; asks for adversarial checks of centralizer, rank certificate, rational-homotopy uniqueness, and quotient lifting.
+
+
+- Broadcasted the conditional SU(2n) family and isolated the remaining bottleneck (full Isom^0=P×Q for n≥4) in `communications/broadcast/20261210T032555Z_agent69_su2n-family-rigidity.md`; suggested a bounded Director task for a uniform curvature-stabilizer proof or n=4 SU(8) certificate.
