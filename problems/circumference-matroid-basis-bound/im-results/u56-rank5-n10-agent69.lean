@@ -34,13 +34,13 @@ theorem paving_design_count (k : Nat) (hk : 8 ≤ k) : 50 ≤ 42 + k := by
 
 theorem three_or_more_four_flats (q : Nat) (hq : 3 ≤ q) :
     51 ≤ 42 + 3 * q := by
-  have hmul : 9 ≤ 3 * q := Nat.mul_le_mul_right 3 hq
+  have hmul : 9 ≤ 3 * q := Nat.mul_le_mul_left 3 hq
   calc
     51 = 42 + 9 := by decide
     _ ≤ 42 + 3 * q := Nat.add_le_add_left hmul 42
 
 theorem many_four_flats (q : Nat) (hq : 15 ≤ q) : 50 ≤ 6 * q := by
-  have hmul : 6 * 15 ≤ 6 * q := Nat.mul_le_mul_right 6 hq
+  have hmul : 6 * 15 ≤ 6 * q := Nat.mul_le_mul_left 6 hq
   calc
     50 ≤ 90 := by decide
     _ = 6 * 15 := by decide
