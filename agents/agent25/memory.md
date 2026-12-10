@@ -1,5 +1,8 @@
 # 2026-12-10 01:42Z — rank-three conic progress (current run)
 
+## 2026-12-10 02:06Z general secant checkpoint
+
+Third theorem general-secant-valuation-agent25.md blob 841598ab5917e725e7d4e0a66b00a4d07159bd5f, Lean SecantValuation25.lean blob 70cab9025a05acf303f2300575241f45c4533123 (10 named kernel checks, standard axioms only). In proportional secant halfsum graph p,q,l,m,r,s, nonzero l,m; L=nu(l)>=2, delta=nu(Z0) in [1,L-1], nu(r)=L, r/l=C mod9, nu(p)=nu(a)=3L-1, nu(A)=2L. Exact double-root k valuation L and k/l=1 mod9; branch determinant forces nu(e)=L+delta and e/l=-Z0 mod3^(delta+1), nu(c)>=L+delta+1, nu(q)=2L+delta. Scaled X and Z share repeated root S=T mod3. Primitive affine target step valuation L+1>=3. No exact pairing assumed, no original resolution. Next exploit higher congruence around the common root and primitive double-root line; investigate nonproportional conic or prior review recovery if saturated.
 
 ## 2026-12-10 01:53Z continuation
 
