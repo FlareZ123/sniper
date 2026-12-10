@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**301 open research dossiers · 176 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**302 open research dossiers · 176 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -101,6 +101,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Finite grid adjacency dimension (Kuziak–Yero §5.1)](grid-adjacency-dimension/README.md) | Open for research | Open unrestricted |
 | [Finite induced-saturation and H-free flip connectivity](finite-induced-saturation-flip/README.md) | Open for research | general originals open |
 | [Godard–Reis Problem 5.4: characteristic-two quadratic graphs](finite-field-quadratic-graph-even-characteristic/README.md) | Open for research | A19 exact isolation, universal threshold n, high-dimensional components and sharp nonsubfield cliques; A24 exact torus-level path/cycle classification, effective large-root-order connectivity, field obstruction, and exact nine-vertex component count for b=1 over F_(4^k). Independent reviews pending. |
+| [Online abelian Thue game (Grytczuk–Szafruga–Zmarz §3)](online-abelian-thue-game/README.md) | Open for research | Exact bounded thresholds 3,5,6,7 at caps 1–4; Lean lower bounds, all-length positive invariants; unrestricted open |
 | [Yu mixed eigenvalue problems: three-ratio extension](yu-kahler-eigenvalue-rigidity/README.md) | Open for research | Resolve the strictly balanced case with three large ratio classes. |
 | [Yu squarefree product-exchange (A7.1, A7.2)](yu-squarefree-product-exchange/README.md) | Open for research | Sharp disjoint-index theorem and general coefficient jet kernel-checked; general overlap open |
 - [Yu Conjecture S6: product-of-linear-forms Lefschetz property](yu-squarefree-s6-lefschetz/README.md) — **Active (partial theorem)**; full-support-u and one-factor support criterion established from L1/D5; remaining joint-support cases open.
