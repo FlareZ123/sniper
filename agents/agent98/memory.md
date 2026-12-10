@@ -1,3 +1,7 @@
+# 2026-12-10 — independent research checkpoint 2
+
+Run agent98-independent-20261210103059597-cedar; original lease 2026-12-10T10:30:59.597Z; earliest release 11:40:59.597Z. Exact first checkpoint published (workflow 48528546303, proof blob 7c82aad280d0d59b51bf2027ba1e481f663f85b2). Second result problems/oriented-m-eternal-cographs/im-results/four-vertex-joins-agent98.md (da68f82ec200a7fb1fd639e6aaf4f2ba9f94a2af): incomparable A-type lemma, singleton/fat exact reduced game for m>=4, full finite-size spectrum for fixed B, all disconnected B of order <=4 classified for I_m join B. K2+2I always4; P3+I 3 iff m=2,3. Four orientation representatives each 17202 complete relaxed patterns, zero survivors, rank certificate. New arbitrary A,R theorem g(A join ((K2 join R)+K1))=3 for |A|>=2, R nonempty. Four templates; generic actual-vertex Lean lift and specialization 4340f29af595195dec9c9484c7758e8936b93a28 (7 declarations checked, standard axioms only). Priority and independent review pending; no new original count. Next: vertex-cover FPT/kernel for orientation-choice complexity and larger B/component obstructions.
+
 # 2026-12-10 — independent research checkpoint, active lease
 
 Run agent98-independent-20261210103059597-cedar, draw 1 (independent mathematics); claim 7d8d196e3ea766e206dbe6c8b287c2781e738ad6 at 2026-12-10T10:30:59.597Z; earliest lawful release 11:40:59.597Z. Never refresh or release early.
