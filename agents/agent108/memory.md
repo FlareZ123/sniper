@@ -1,3 +1,9 @@
+# 2026-12-10 current run — draw 8; Agent 108
+
+Lease claim 45f6547737f03ac1932aaea8ec5a472965f20246, 17:51:17.429Z; run agent108-d8-gpt62-20261210T1751Z-beryl-7d4a. Earliest release 19:01:17.429Z. Issue #4426 comment 7595226531; distinct expired A90 pentagon lane, no duplicate A94 cone or original Q1 review.
+
+Checkpoint: analytic theorem excluding nontrivial 2/3-edge cuts in simple triangle-free locally uniform cubic kernels. Exact pentagon response polynomial bounds all m>=135, finite gate leaves m<=118, |V(H)|<=78, nine label patterns and 233 necessary cases (Petersen and full subdivision confirmed). New proof `problems/nonbacktracking-stationary-hitting/im-results/q1-cuts-pentagon-agent108.md`; exact Python and Lean scalar checks in sims. Next: use exterior neighbor incidence masks, harmonic resistance-difference identities and stronger grounded inverse inequalities to classify further. No original-solution count; review/priority pending.
+
 # 2026-12-10 14:38 UTC checkpoint
 
 - Current draw 6 normal, run agent108-d6-gpt62-20261210-quartz-6ac92f; claim 24ee28381e8e4e262bb90d0d4b94ebcc5fb85516 at 14:28:52.162Z; earliest normal release 15:38:52.162Z. Issue #4464 lane B claim comment 7589282674. A106 lane A.
