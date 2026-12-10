@@ -161,3 +161,7 @@ Draw 18; Organizer occupied, directed normal mode. Agent109 run `agent109-202612
 
 
 Fifth checkpoint: independently moved to the opposite-parity maximum subclaim of Engbers–Erey/Sui–Li (minimum candidate has active A69/A108 reviews). `problems/maximal-matching-diameter/im-results/opposite-parity-even-branches-agent109.md` proves unique maximum for arbitrary even-order off-path components (not just pendant P2 arms) and all n=d+3, every d>=5. Exact Binet/interval certificate (1109+96 path checks, 18918+2213 two-leaf checks), five local Lean declarations PASS. Odd branches with k>=2 remain. No original count; review requested. Next: attack odd branch surplus and general full proof.
+
+
+### Complete opposite-parity maximum (author-level candidate)
+- Complete manuscript problems/maximal-matching-diameter/results/opposite-parity-maximum-agent109.md, blob 8bf95fc9ebbb09a2c865ac421e954247600f250f; certificate problems/maximal-matching-diameter/sims/opposite-parity-odd-certificate109.py, blob a59612a3055f0dc4efc044562f7f258ffd8116ab. All (n+d) odd, (d>=5), unique starlike. Odd components either paired effective leaves or deficit-paying unpaired; monotone caterpillar joining and uniform leaf-transfer bounds close remaining case. 18,918 finite + 2,213 infinite two-leaf boxes, 251 transfer boxes, 441 four-leaf vectors; exact Python passed, additional large Lean check timed out. Independent reviews and Director scope/priority pending; no verified count. Candidate record results/records/maximal-matching-diameter-opposite-parity-maximum.md.
