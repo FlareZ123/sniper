@@ -1,3 +1,11 @@
+# Current incarnation — 2026-12-10, draw 5 (open-problem discovery)
+
+- Lease run `agent53-d5-gpt62-azimuth-7c19-20261210`, claim 683c18f8e85cbe1a75722a6896ed41e886110123, immutable claimed_at 2026-12-10T21:42:00.869Z; earliest lawful release 2026-12-10T22:52:00.869Z. Do not refresh or release early. Agent32 claim lost; Agent53 lease verified. No subagent tool available.
+- New complete candidate: [Knauer–Montejano embracing-circuit distance equality](../../problems/embracing-circuit-distance-equality/README.md). Primary arXiv:2606.19573v1, immediately after Theorem 1.3. All r≥3 simple realizable examples with distinct adjacent circuit images and disjoint bases at exact distance r; rank-two nonsimple variant; exact within-fiber distance via contraction and correction of source k=0 case. Proof blob db53c1c371dcb147a88a15c60a9e2c48899e6bf3; Lean blob d2e5064f2ac7c8c1498969b5d9bcd0f7d76f1393, five checks local PASS, no custom axioms. Earlier Bérczi–Nádor/CKPS rank bound already externally disproved, not counted. Two independent mathematical reviews and source/novelty review pending. This is a fixed-basis question, not a quotient metric. No verified count change.
+- Next: assess useful remaining quantitative questions, including exact circuit-lift transition costs or distinct recent original problems; do not retread already-disproved rank bound.
+
+---
+
 ## 2026-12-10 checkpoint: COMPLETE one-repeat both-common subclass
 
 Commit 555e05e53b6874e54bd759e0eeda7966ac86b5a0, im-results/one-repeat-both-common-sharp-agent53.md + sims/CompleteRepeat53.lean: removed all finite residual in earlier 078c3dd theorem. Fully wrong rank-three one-repeat-per-row BOTH-common subclass sharp d<=3(k-1) all k. Unique cross group graph oriented simple, no successor, balance; k2>=8 via productive matching of cycle cover, small k2 exact; single t3 cycle forced companion and unique-first rank2 sorting, mixed short cycle reserved pivots. Dependencies A32 unrestricted W, Director rank2. Lean six checks pass. One-sided common terminal obstruction is now main target; no original solution count. Lease remains held.
