@@ -14,6 +14,24 @@ fg\ne0\quad\text{and}\quad gu^{i+4}\ne0
 \quad\Longrightarrow\quad fgu^i\ne0.
 \]
 
+## Algebra and imported lemmas
+
+All calculations take place in
+\[
+A^n_{\mathbb F}=\mathbb F[x_1,\ldots,x_n]/(x_1^2,\ldots,x_n^2),
+\]
+with \(A_q(S)\) denoting the degree-q part supported on a variable set \(S\), and \(\operatorname{supp}(u)\) the set of variables with nonzero coefficient in the linear form \(u\).
+
+We use the source's two established facts:
+
+- **L1 (single-form injectivity).** If \(|\operatorname{supp}(u)|\ge2q+i\), then multiplication by \(u^i\) is injective on \(A_q(\operatorname{supp}(u))\).
+- **D5 (two-form kernel decomposition).** If \(|\operatorname{supp}(u)|\ge2q+i\), \(|\operatorname{supp}(v)|\ge m\), and \(|\operatorname{supp}(u)\cup\operatorname{supp}(v)|\ge2q+i+m+1\), then
+  \[
+  \ker_q(u^iv^m)=\ker_q(u^i)+\ker_q(v^m).
+  \]
+
+The D5 statement is used only through the repeated-factor consequence in [the support-criteria note](one-factor-support-criterion.md). Both L1 and D5 are stated in the cited source manuscript; they are not formalized in Lean in this repository.
+
 ## Proof
 
 Put (F=fg\in A_3), (S=\operatorname{supp}(u)), and (d=i+4). The top-power premise implies (|S|\ge d). Suppose, for contradiction, that (F\ne0) but (Fu^i=0). Write (r=|S|-d\ge0).
