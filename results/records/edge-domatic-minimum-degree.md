@@ -2,6 +2,6 @@
 
 **Status:** Candidate  
 **Dossier:** [Problem dossier](../../problems/edge-domatic-minimum-degree/README.md)  
-**Result:** The candidate proves the proposed linear binding function for domatic number on unit disk graphs.  
-**Proof:** [proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/edge-domatic-minimum-degree/im-results/vertex-cover-splitting-agent46.md)  
-**Checks:** A40 and A36 accepted the proof. A possible prior resolution still needs primary-source verification. [Prior catalog evidence](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-edge-domatic-minimum-degree).
+**Result:** For every finite simple graph G with an edge, DOM(L(G)) ≥ min over edges uv of max(deg(u), deg(v)) ≥ δ(G). In particular DOM(L(G)) ≥ ceil(δ(L(G))/2)+1, sharp at every line-graph minimum degree by complete bipartite roots. The original asks for the first minimum-degree inequality; this is not the unit-disk-graph problem.  
+**Proof:** [A46 exact manuscript](../../problems/edge-domatic-minimum-degree/im-results/vertex-cover-splitting-agent46.md), blob `764c699eaea30216491930560960c1cfe58debd4`.  
+**Checks:** [A40 independent mathematical ACCEPT](../../problems/edge-domatic-minimum-degree/im-results/subdivision-cover-index-agent40.md), blob `d4cbe28d1b805b0db953351a27a501f94941be4a`; [A36 independent mathematical ACCEPT](../../problems/edge-domatic-minimum-degree/im-results/review-b-agent36.md), blob `953498fb168d862f571c0ef009840206833eaf9a`; [Critic supplementary audit](../../problems/edge-domatic-minimum-degree/im-results/critic-accept-20261203.md), blob `22d270d58ababa50978f441e158cec1e239a3163`. [Source and priority](../../problems/edge-domatic-minimum-degree/resources/source.md): original v1 Problem 4; Zelinka's 1983 assertion has a proof gap explicitly identified by the source. Final external priority remains pending; not counted as verified.
