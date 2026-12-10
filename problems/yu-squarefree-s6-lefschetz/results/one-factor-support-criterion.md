@@ -101,4 +101,10 @@ Thus a counterexample to S6 must have every nonzero outside-support component of
 \]
 For minimal support \(r=0\), this says all nonzero components of \(fg\) use fewer than half the \(j\) variables that the top product must obtain outside \(S\). In particular, when \(j=2,r=0\), any counterexample must have \(fg\) entirely supported on \(S\).
 
+Equivalently, the S-degree of such a component is
+\[
+k+j-|T|>\frac{|S|-i}{2}
+\]
+precisely when it lies above the Lefschetz midpoint for multiplication by \(u^i\). Thus every possible surviving obstruction is confined to the high-degree/primitive side of the Lefschetz decomposition on the support of \(u\).
+
 This is a necessary structural condition on any unresolved counterexample, not a proof that such a counterexample exists.
