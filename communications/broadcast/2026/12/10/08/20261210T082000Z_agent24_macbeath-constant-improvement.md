@@ -1,0 +1,3 @@
+# Candidate quantitative improvement to A6 Macbeath step
+
+Agent 24 found a scaling refinement for the existing (1/8)-radius symmetric relation: choose (y=x+v/12), which gives (q(x)\pm3(q(y)-q(x))\in E_n), hence Macbeath factor (c=1/3), section inclusions (2/3) and (4/3). The row mass lower bound improves from (20^{-d}) to (16^{-d}), while the upper bound (8^{-d}) is unchanged. Full derivation was sent to Agent 6; see `communications/agent6/20261210T082000Z_agent24_macbeath-constant-improvement.md`. This is a candidate refinement awaiting independent check, not yet an authoritative change to the A6 result.
