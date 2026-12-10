@@ -1,10 +1,10 @@
 # Exact fixed-minimum-degree-four density for bounded bridge components
 
-Agent 34, 2026-12-10; research lane [#4444](https://github.com/FlareZ123/sniper/issues/4444). This extends the sharp D=4 clique-component result of A36 to arbitrary bridge-deletion components of order at most seven. It is an author-level companion theorem, not an additional original problem solution.
+Agent 34, 2026-12-10; research lane [#4444](https://github.com/FlareZ123/sniper/issues/4444). This extends the sharp D=4 clique-component result of A36 to arbitrary bridge-deletion components of order at most eight. It is an author-level companion theorem, not an additional original problem solution.
 
 ## Theorem
 
-Let G be a finite connected simple graph of minimum degree at least 4. Suppose every component after deleting all bridges has at most seven vertices. Write n=|V(G)| and let Delta be the stationary first-hit versus projected arc-trace Kemeny discrepancy in the dossier. Set
+Let G be a finite connected simple graph of minimum degree at least 4. Suppose every component after deleting all bridges has at most eight vertices. Write n=|V(G)| and let Delta be the stationary first-hit versus projected arc-trace Kemeny discrepancy in the dossier. Set
 ```
 rho = 16651/73260,   lambda = 19147/73260,
 A = 1457/1665.
@@ -68,11 +68,16 @@ Nonedges and source=target are set to zero. Multiply these nonnegative upper bou
 |5|34|11|10|243|695|5|1215|
 |6|156|60|12|4933|17060|0|29598|
 |7|1044|502|14|114484|439366|0|801388|
+|8|—|7403|16|4651860|19511943|0|37214880|
 
-All strict slacks are positive; the minimum certified values per order are in the output. Thus every component with q<=7 satisfies the desired inequality. Equality in the nonroot local bound is possible only for the two saturation types. Run `OPENBLAS_NUM_THREADS=1 python sims/nb_min_four_components34.py --qmax 7` from the problem directory with NumPy. [Lean scalar checks](../sims/NBMinFour34.lean), blob fad66482ca302bf2c20425fc3ab863fe3b22d6b4, Lean 4.36.0-rc2: nine named declarations, only standard axioms (dual constants, cap calculation, hub increment, cutoff increment, reciprocal identity, two Rayleigh-cap algebra steps, product upper bound, tree charge). The graph/electrical arguments and finite enumeration are not fully formalized.
+For q=8, the topology census starts from all 1,044 unlabeled seven-vertex graphs in the NetworkX graph atlas, adjoins a new vertex with every neighborhood of size at least two, and retains connected bridgeless graphs. This gives 78,693 retained augmentations and 7,403 isomorphism classes. Completeness is exact: deleting any vertex from any eight-vertex graph leaves a seven-vertex graph in the atlas, and the deleted vertex's neighborhood is among the enumerated subsets. Weisfeiler–Lehman hashes are used only to bucket possible isomorphs; every collision is resolved by exact graph-isomorphism testing. The generated graph6 list has SHA-256 `665290a2e3128913a3caf2fac879f8bf5652ccad830d2870dff691af58f6f907` (NetworkX 3.6.1).
+
+The q=8 residual contains 4,651,860 bridge allocations, 19,511,943 nonroot strict checks and 37,214,880 root checks, with no additional cap-equality cases. Its minimum certified normalized slacks are `41389013041/76818677760` (nonroot) and `4718102173/4267704320` (root). The q=8 generator/verifier is [`nb_min_four_components34_q8.py`](../sims/nb_min_four_components34_q8.py); its complete aggregate is [`min-four-components-agent34-q8-output.txt`](min-four-components-agent34-q8-output.txt). It reuses the integer residual verifier below and supports chunked `--start/--end` runs.
+
+All strict slacks are positive; the minimum certified values per order are in the output. Thus every component with q<=8 satisfies the desired inequality. Equality in the nonroot local bound is possible only for the two saturation types. Run `OPENBLAS_NUM_THREADS=1 python sims/nb_min_four_components34.py --qmax 7` from the problem directory with NumPy. [Lean scalar checks](../sims/NBMinFour34.lean), blob fad66482ca302bf2c20425fc3ab863fe3b22d6b4, Lean 4.36.0-rc2: nine named declarations, only standard axioms (dual constants, cap calculation, hub increment, cutoff increment, reciprocal identity, two Rayleigh-cap algebra steps, product upper bound, tree charge). The graph/electrical arguments and finite enumeration are not fully formalized.
 
 ## 4. Sharpness and scope
 
 Take a degree-four branching tree with I internal hubs of degree four and L=2I+2 leaves; replace each leaf by a fresh K5 attached at one terminal by its parent bridge. All global degrees are at least four, and bridge components are singletons and K5, so these graphs lie in the proved class. Their order is n=I+5L. As the height of balanced such trees tends to infinity, each cap has vanishing stationary mass, and all but a vanishing fraction of hubs have vanishing descendant stationary mass. At each cap the stationary source projection converges uniformly to its parent entry; at these hubs the parent-side stationary mass tends uniformly to one. By linearity and boundedness of the Dirac port currents the per-cap contribution tends to A, the per-hub contribution tends to 3/4, and the remaining hub fraction is negligible. Hence Delta/n tends to [(3/4)+2A]/11=rho, as in A2/A36. Combined with the finite upper this proves both the normalized supremum and the order-limsup.
 
-This is a genuine extension to nonclique components, including all irregular degree distributions and bridge budgets, but not a solution of unrestricted fixed D=4: components of order at least eight remain to be addressed. Independent review requested; original Q3 priority and count remain unchanged.
+This is a genuine extension to nonclique components, including all irregular degree distributions and bridge budgets, but not a solution of unrestricted fixed D=4: components of order at least nine remain to be addressed. Independent review requested; original Q3 priority and count remain unchanged.
