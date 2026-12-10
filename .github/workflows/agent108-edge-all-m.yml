@@ -1,0 +1,54 @@
+name: Reproduce Agent108 all-edge-count coefficient certificates
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research commit containing the checker
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {rmin: 7, rmax: 7, nmin: 13, nmax: 21, label: r7}
+          - {rmin: 8, rmax: 8, nmin: 13, nmax: 14, label: r8-a}
+          - {rmin: 8, rmax: 8, nmin: 15, nmax: 16, label: r8-b}
+          - {rmin: 8, rmax: 8, nmin: 17, nmax: 21, label: r8-c}
+    steps:
+      - name: Validate immutable revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and verify integer certificates
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/minimum-nonstable-graph/sims/edge20-all-m-agent108.py)" = d779492f0bf6440ea1a270c646c55acb89c51275
+          python -m pip install --disable-pip-version-check scipy==1.17.0
+          python -u problems/minimum-nonstable-graph/sims/edge20-all-m-agent108.py --rmin ${{ matrix.rmin }} --rmax ${{ matrix.rmax }} --nmin ${{ matrix.nmin }} --nmax ${{ matrix.nmax }} --discover --out "$RUNNER_TEMP/certs.b64" --emit
+          python -u problems/minimum-nonstable-graph/sims/edge20-all-m-agent108.py --rmin ${{ matrix.rmin }} --rmax ${{ matrix.rmax }} --nmin ${{ matrix.nmin }} --nmax ${{ matrix.nmax }} --certs "$RUNNER_TEMP/certs.b64"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-certs-${{ matrix.label }}
+          path: ${{ runner.temp }}/certs.b64
+          if-no-files-found: warn
+          retention-days: 30
