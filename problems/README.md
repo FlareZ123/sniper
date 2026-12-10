@@ -85,7 +85,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Domination tied to packing: sparse monotone obstructions](domination-tied-packing-obstructions/README.md) | Open for research | exact restricted classifications and recursive counterexamples |
 | [Doubling and deleting zeros (WNT 024:12)](double-delete-zero-cycles/README.md) | Open for research | Open original |
 | [DRS co-chordal but nonshellable](cochordal-nonshellable-connected-ideal/README.md) | Open for research | Open original |
-| [Dunkl matching-algebra saturation (Grinberg–Kirillov–Shapiro, Problem 5.22)](dunkl-matching-saturation/README.md) | Open for research | unrestricted k&gt;=5 open; co-bipartite d<=6 nonperfect, d=7 slack>=2 or p<=8 or q>=45; slack-one residual, all-deficit large-q theorem |
+| [Dunkl matching-algebra saturation (Grinberg–Kirillov–Shapiro, Problem 5.22)](dunkl-matching-saturation/README.md) | Open for research | unrestricted k&gt;=5 open; co-bipartite d<=7 unequal perfect (A4), d<=8 nonperfect (A112), all-deficit large-q theorem |
 | [Earliest maximal thin Jacobsthal gaps (Paseman WNT 024:18)](thin-jacobsthal-first-witness/README.md) | Open for research | Significant partial result; sharp odd k≤9/all even; sharp-order odd C_k=Theta(1/k) |
 | [Eccentricity-matrix irreducibility and central blocks](eccentricity-central-block/README.md) | Open for research | Analytic partial; complete cactus classification and sharp odd-unicyclic extrema |
 | [Eccentricity-matrix structure](eccentricity-matrix-structure/README.md) | Open for research | exact central-block theorem; full chordal/DH classifications; complete unicyclic invertibility companion |
