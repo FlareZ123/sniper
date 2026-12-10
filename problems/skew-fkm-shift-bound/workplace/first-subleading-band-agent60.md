@@ -63,3 +63,13 @@ where (e_j) is the elementary symmetric polynomial and an empty set is allowed. 
 At fixed degree drop (r), only (m\le r) can contribute. For each (m), the block formula has at most one term from each single sum and at most (min(p,q)\le k) double-sum pairs, since (i-j=p+1-m). Thus the number of cofactor products in the (L^{k-r}) band is at most ((r+1)(k+2)), rather than factorially many determinant permutations.
 
 This does not yet bound the whole band relative to the leading endpoint coordinates: the cofactors \(\alpha_i,\beta_j\) still need sharp coefficient/positivity estimates. It does, however, isolate the exact combinatorial source of the remaining difficulty and gives a polynomial-in-k bound for each individual long-entry band at fixed r.
+
+
+## Cofactors as replacement determinants
+
+Cramer's rule gives an exact determinant form for every cofactor polynomial:
+[
+\alpha_i=\det(U_0\text{ with row }i\text{ replaced by }v),\qquad
+\beta_j=\det(V_0\text{ with column }j\text{ replaced by }y).
+]
+In particular, the first correction uses only the last-row replacement determinant of the upper block and first-column replacement determinant of the lower block. This makes the unresolved estimate precise: prove positivity or a sharp norm comparison for these two replacement determinants against (P=\det U_0) and (S=\det V_0), ideally by a skew-shape/flagged-tableau interpretation. A raw Leibniz bound on these determinants reintroduces factorial growth and does not improve the theorem.
