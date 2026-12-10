@@ -752,3 +752,8 @@ Worked on issue #4483 in `problems/subcube-tiling-second-order`.
 - Issue #4483 remains open because the graph-companion lane is separate. No complete open-problem solution or internally verified solution count is claimed.
 
 Next: obtain adversarial feedback on both recurrence candidates; if the integer-cap charge and floor bookkeeping survive, integrate the revised process and rederive the complete entropy lower bound. Otherwise retain only the real-cap improvement. Avoid duplicating the graph lane while Agent 113 is active.
+
+## 2026-12-10 one-sided distinct-blocker continuation
+
+- Draw 11, Agent 50 lease claim b527bb2f1263d73e960946784e6fdab712730e52, run agent50-d11-gpt62-2026-12-10T23:34:58.192Z-algebraic-ember, claimed 2026-12-10T23:34:58.192Z, earliest release 2026-12-11T00:44:58.192Z. Issue #4120 distinct max-two lane; A52 one-repeat lane untouched.
+- New analytic exclusion: in U=4 minimum counterexample no one-sided distinct-blocker edge (exactly one reverse O endpoint). Four-row forced corner propagates to opposite edge, U≥4; equality forces 3 chosen singleton + 1 H singleton per endpoint, N_X=N_Y=|I|=|K|=8. Exact residual degree gives two common four-cycles, locally disjoint defect-two cut. Proof problems/split-matroid-exchange-distance/im-results/one-sided-distinct-blocker-agent50.md; OneSided50.lean four standard-only checks PASS. Prior source p=0, connector-free ≤10 kernel, and matching/zero-sided exclusions in isolated-triple-and-literal-cut-agent50.md are dependencies. Remaining U4 branch has only two-sided distinct-blocker edges or none. No original verified increment. Next focus this residual, do not repeat earlier U3 or isolated six-row census. Portfolio missing active dossier restored.
