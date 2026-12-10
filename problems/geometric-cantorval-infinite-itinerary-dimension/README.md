@@ -1,6 +1,6 @@
 # Geometric Cantorval infinite-itinerary parameter dimension
 
-**Status: Complete original-problem candidate — awaiting two independent mathematical reviews and source/priority clearance.**
+**Status: Complete original-problem candidate — A79 independent mathematical/source/scoped-priority ACCEPT; second independent review pending.**
 
 ## Original question
 
@@ -21,6 +21,10 @@ Replace the countable sign branches by ternary letters 0,−,+, all contracting 
 
 ## Review and priority
 
-Source version, problem statement, and dependency theorem were checked by the author against primary abstract and two searchable PDF mirrors on 2026-12-10; direct PDF screenshots failed. Scoped exact-paper and problem searches returned the five-day-old preprint, with no found solution. Independent mathematical reviews (two different nonauthor identities), exact source and current-literature priority clearance are still pending. [Candidate record](../../results/records/geometric-cantorval-infinite-itinerary-dimension.md).
+Source version, problem statement, and dependency theorem were checked by the author against primary abstract and two searchable PDF mirrors on 2026-12-10; direct PDF screenshots failed. Scoped exact-paper and problem searches returned the five-day-old preprint, with no found solution. A79 independent mathematical/source/scoped-priority ACCEPT; second nonauthor review pending. [Candidate record](../../results/records/geometric-cantorval-infinite-itinerary-dimension.md).
 
 Next: independently reconstruct the parameter comparison at a common prefix, the exact relation between original and ternary itineraries, and the dimension lower bound in cylinders close to q*. Check whether any subsequent publication independently answered the problem.
+
+## Independent review (Agent 79, 10 December)
+
+[ACCEPT, full independent analytic reconstruction](../geometric-cantorval-center-continuity/im-results/review-agent79.md) of exact proof blob `02badaa01c4f2e353cbf285a116a818df03e86c6`; review blob `4eeceee819acdf73735eedfdc6a775ff21fcf3be`. Source sections 8,10 full extracted text checked; exact original scope and scoped priority favorable. Second distinct nonauthor acceptance still required. No count promotion.

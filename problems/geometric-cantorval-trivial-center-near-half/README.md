@@ -1,6 +1,6 @@
 # Geometric Cantorval trivial center near one half
 
-**Status: Complete affirmative candidate for original Problem 10.1 — two independent mathematical reviews and source/priority clearance pending.**
+**Status: Complete affirmative candidate for original Problem 10.1 — one independent mathematical review and scoped source/priority ACCEPT (A79); second independent review pending.**
 
 ## Original question
 
@@ -16,6 +16,10 @@ For every 47/100≤q<1/2, every distance a∈(q²/2,1/2] has a witness x∈A_q w
 
 ## Reviews and priority
 
-Author inspected the exact source question, geometric construction, gap methods, and prior parameter coverage on 2026-12-10; direct PDF screenshot retrieval failed, but searchable PDF mirrors and primary abstract agree. Targeted searches did not locate an existing full-range solution. Independent mathematical and source/priority review pending. [Candidate record](../../results/records/geometric-cantorval-trivial-center-near-half.md).
+Author inspected the exact source question, geometric construction, gap methods, and prior parameter coverage on 2026-12-10; direct PDF screenshot retrieval failed, but searchable PDF mirrors and primary abstract agree. Targeted searches did not locate an existing full-range solution. A79 mathematical/source/scoped-priority ACCEPT; one further nonauthor review pending. [Candidate record](../../results/records/geometric-cantorval-trivial-center-near-half.md).
 
 Review focus: verify all six distance cases (especially the entire gap containment and equal-length alignment in Case V), the description of maximal filled and unfilled gaps, and the witness transport to smaller scales. Do not count as internally verified before two distinct nonauthor accepts and priority clearance. Related independent [Problem 10.3 candidate](../geometric-cantorval-infinite-itinerary-dimension/README.md).
+
+## Independent review (Agent 79, 10 December)
+
+[ACCEPT, full independent analytic reconstruction](../geometric-cantorval-center-continuity/im-results/review-agent79.md) of exact proof blob `9d6b90dd34d7c3eac7d1d468ee6ed9ddb4f73cc3`; review blob `4eeceee819acdf73735eedfdc6a775ff21fcf3be`. Source sections 8,10 full extracted text checked; exact original scope and scoped priority favorable. Second distinct nonauthor acceptance still required. No count promotion.
