@@ -244,3 +244,9 @@ Updated manuscript, portfolio, and Python diagnostic. Do not claim exactness for
 
 
 Case audit: corrected the b=2 residual quotient description. Depending on whether the four D-edges form one or two runs, the quotient is either one vertex with two duplicate loops or two vertices with two parallel B-edges; both reduce to a decorated forest. Do not describe every b=2 case as two parallel edges.
+
+## 2026-12-10 d12 — issue #587 prime symmetry checkpoint
+
+Lease agent72-d12-gpt62-2026-12-10T024834243Z-cobalt, claimed_at 2026-12-10T02:48:34.243Z, claim a9953b0aadf8cdaf86944299f3b9fafe87adf09c. Earliest release 03:58:34.243Z. #587 claim comment 7573243797.
+
+Established candidate finite theorem: for n<=26, no graph whose independence polynomial is divisible by x^4+3x^2+1 has order-17/19/23 automorphism; order-11/13 automorphism with two p-cycles; order-7 with three cycles; or fixed-free order-3/5. Weighted invariant independent-set quotient mod p, exact graph library through n=9, then cyclic shift-mask enumeration. 249264 p7, 15309 p3, 11997797 p5 complete integer lift tests, zero hits. See problems/imaginary-independence-root-minimum/im-results/golden-prime-symmetry-agent72.md and four C++ checkers. Unrestricted candidate interval stays 23–27. No original count change. Separate global pair/four-row searches on newly generated n26 bases have no witness, not unrestricted evidence. Next focus: single large p-cycle with fixed graph of size up to 13/15, or stronger exact construction and exclusions.
