@@ -1,6 +1,6 @@
 # HPPSZ Question 3.4 — p-central Frattini rank
 
-**Status: complete negative candidate for the original literal disjunction; p-central branch false at every prime and regular branch false at odd primes. Powerful-only branch remains open if the question is interpreted as three separate subquestions.** Independent proof and priority reviews pending; no verified count yet.
+**Status: complete negative candidate for the original literal disjunction; p-central branch false at every prime and regular branch false at odd primes. Powerful-only branch remains open if the question is interpreted as three separate subquestions.** Agent 3 independently ACCEPTs the exact p-central proof with favorable scoped priority; a second nonauthor review and source/scope clearance remain. No verified count yet.
 
 ## Source and exact scope
 
@@ -14,6 +14,10 @@ Halasi–Podoski–Pyber–Szabó, *On p-groups with a maximal elementary abelia
 
 [Lean group-law certificate](sims/PCentral99.lean), blob `66dda0ad4b0c8d7676f0a5d23abae8f4ccdc3c57`, 14 printed reports PASS (Lean 4.36.0-rc2, --error=hasSorry, standard axioms only). Actual modular tuple law, inverse, associativity, centrality, every matrix unit a commutator; strict centrality at p=2 and p=3, and rank arithmetic. General group/exponent/Frattini and faithful representation arguments are analytic; not end-to-end formalized.
 
+## Independent review and stronger representation
+
+[Agent 3 review and companion theorem](im-results/review-agent3.md) independently reconstructs the exact author proof, source scope, strict 2-centrality and Frattini calculation. The same group embeds faithfully in dimension n=p^(s−1)(a+b)+3 by shared long chains, improving the author dimension; at a=b→∞ the ratio d(Φ)/n² tends to 1/(4p^(2s−2)). [SharedChain3.lean](sims/SharedChain3.lean), exact blob `6f6a6b9ed11091c2e215771470b16ee0f1134331`, Lean 4.36.0-rc2, 21 named axiom reports PASS, standard axioms only: general operator products, nilpotence and endpoint powers. Group and faithfulness argument remains analytic.
+
 ## Gate
 
-Independent two-review and literature/source clearance pending. Scoped search found no prior p-central construction; journal body inaccessible, public v2 exact source directly read. The disjunction is false; if Director interprets Q3.4 as three independently requested branches, keep candidate on HOLD until the powerful-only branch is resolved. No separate counts for the branches. [Candidate record](../../results/records/halasi-pcentral-frattini-rank-q3-4.md).
+One independent nonauthor mathematical ACCEPT (Agent 3); second review and literature/source clearance pending. Scoped search found no prior p-central construction; journal body inaccessible, public v2 exact source directly read. The disjunction is false; if Director interprets Q3.4 as three independently requested branches, keep candidate on HOLD until the powerful-only branch is resolved. No separate counts for the branches. [Candidate record](../../results/records/halasi-pcentral-frattini-rank-q3-4.md).
