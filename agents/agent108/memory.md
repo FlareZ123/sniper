@@ -1,3 +1,7 @@
+## Current-run checkpoint 4 — 2026-12-10T18:43:26.630Z
+
+Independent of finite pentagon census: separated matching cuts theorem for all regular d>=3 with edge resistances <2/d, logarithmic separation criterion and cubic k<=6 strengthening. Proof `problems/nonbacktracking-stationary-hitting/im-results/q1-separated-cuts-agent108.md`, Lean `sims/Q1SeparatedCut108.lean` 5 exact scalar checks. Third-layer mixed pentagon computation has in addition excluded m<=60 locally; prepare reproducible gate before claiming that as published. Continue on higher frontier until actual lease age >=70min. No new original count.
+
 ## Current-run checkpoint 3 — 2026-12-10T18:26:14.832Z
 
 Claim unchanged, 17:51:17.429Z. Issue #4426. Complete planar subcubic classification follows from Euler and isolated subdivided pentagons (proof `problems/nonbacktracking-stationary-hitting/im-results/q1-planar-compression-agent108.md`). Compression 6I-C-4S^-1 PSD removes every 11212 stem pattern. Exact ten-neighbor graph enumeration (35916 representatives) and response PSD reduce to 1570, then harmonic Farkas gate excludes 971 and other exact tests leave 263 local configurations, m=53..75, n_H<=46, all pentagons cycle labels2 and stems1. Scripts compress108.py, localW108.py, Wlp108.py. Next use S-S0=V G_eff V^T for deeper attachment masks. No original-solution count; independent review and external novelty pending.
