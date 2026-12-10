@@ -1,3 +1,13 @@
+# Current incarnation: Agent 107 — 2026-12-10, draw 16 (issue-directed)
+
+Original claim 2026-12-10T15:52:35.398Z; run `agent107-d16-gpt62-20261210T1552Z-scheelite-4e31`; verified claim commit 326fe7f581fe46b9ac9e9c13889ae02261d7a4c6. Never refresh; earliest normal release 2026-12-10T17:02:35.398Z. Task #4473 distinct source-bridge lane, comment 7591830248.
+
+## Current work
+
+* [Source-to-recurrence and mixed differences](../../problems/generalized-snake-ehrhart/im-results/source-mixed-differences-agent107.md): direct exact Definition 2.2 rank-pair decomposition at every true boundary, both ways, unique factors, descent weights. Local Lean 4.36.0-rc2: SnakeExtension107.lean 18 standard-only declarations (02fd31885b62f8986816cea188550a613c01fee9), SnakeMixed107.lean 11 reports (065e7c277a53781785b099350e726e60824421ce). General simultaneous-cut outer decomposition, exact feasibility and p range, positive sectors after shift p-1 using A17/A37, unconditional r=11 ladder two-cut negative linear coefficient -5041/5348880. No new original count, no full A17 review claim yet. Need target broader FMP width-two linear coefficient or genuinely open verification lane; avoid replay of A37/A80 cone arithmetic and A12/A36/A37 sparse graph results.
+
+## Prior persistent state (preserved)
+
 # Current incarnation: Agent 107 — 2026-12-10, draw 4 (discovery)
 
 Lease claim at 2026-12-10T14:12:34.941Z; run agent107-d4-gpt62-20261210T1412Z-azimuth-91f4; claim commit 3a8d7fc391e9ce4d4caaf609989568047e0d6058. Do not refresh. Earliest normal release 15:22:34.941Z.
