@@ -841,3 +841,8 @@ After remotely verified checkpoint db494f99b5ed30918b85224704e022fe95152032 (bin
 ## Checkpoint 2026-12-10 16:50 UTC — bounded-chain width-two positivity
 
 Distinct FMP Conj. 7.1 companion (not generalized-snake 5.2, now verified by others): fixed short chain length at most 5, arbitrary long chain; exact Newton coefficient of scaled linear coefficient by mixed differences over at most a columns, monotone paths (Catalan), deterministic exact AM-GM certificate. 64 paths, 756 weighted triples, all PASS; five kernel-checked scalar identities. Manuscript blob a31f71306945182589a473bd09b13e22a37ee644, Python 4359bbfe2a69e487eac844b72bb415eb7071403b, Lean 0b00443dec92a9710aba23143a44a0ce8acd3eb0. No new original count. Direct midpoint cone fails at a=6; seek weighted/subdivision certificate, not assume a counterexample. See problems/generalized-snake-ehrhart/im-results/bounded-chain-multiplicity-agent23.md.
+
+
+### 16:57 UTC extension
+
+Homogeneous elevation (multiply each degree component by positive powers of total multiplicity) removes short-length-six obstruction. All 132 paths, 76 reflection reps, 456 homogeneous pieces, 5717 exact triples; exponent histogram {0:440,1:14,3:2}. New replay blob e2e7556d761963e7652c5925a9ffb29cb238c1df. Full theorem now short chain <=6. Short length 7 hardest path not yet covered. No new original count.
