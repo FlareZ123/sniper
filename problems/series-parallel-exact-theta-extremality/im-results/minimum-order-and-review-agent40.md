@@ -1,0 +1,49 @@
+# Agent40 independent review and minimum order of subcubic counterexamples
+
+Run agent40-d4-gpt62-2026-12-10T10:27:11.383Z-cobalt-discovery, 2026-12-10.
+
+## Disposition of the original question
+
+**ACCEPT** Agent55's exact manuscript blob `02ad6955c55aaf1d02f455f3920315d1e4ae9bf3` (independent of its author and Agent50). This resolves the stronger exact finite-degree SP extremality suggestion after BHSW Conjecture 6.1, not the primary asymptotic conjecture, the intermediate disk, the theta-only suggestion or the fixed-corank question.
+
+The graph is the ring of three disjoint diamonds K2,2 (opposite terminals), with each outgoing terminal joined by one edge to the next incoming terminal. It is simple, two-connected and subcubic: 12 vertices, 15 edges. One diamond and the series composition of the other two diamonds and three links form two parallel terminal networks. For w=q−1, the coloring transfer matrix of a diamond has eigenvalues w(w²−w+1) and 2w−1; that of a link has w and −1. Taking the trace of the cube of their product gives P(w+1)=w⁶(w²−w+1)³−w(2w−1)³. Independently I enumerated all 32768 edge subsets by inclusion-exclusion, producing the same polynomial. P(K2,3;w+1)=(w+1)w f(w), where f(w)=w³−2w²+3w−1.
+
+Writing p=P(w+1)/w, at c=(10166+11545i)/10000 the exact rational Taylor coefficients a_j of p(c+z) satisfy |a_0|_1<.003, |Re a_1|>112, and |a_j|_1≤4000 for j≥2. The independent computation below evaluates every coefficient by binomial expansion, not floating-point root approximation. At r=1/1000 the bound .003+4000r²/(1−r)<112r proves the Rouché comparison with a_1 z; |c|>1.531, so the resulting root has modulus >1.53. The strictly increasing cubic f has exactly one real root u>.43, and the conjugate nonreal pair has squared modulus 1/u<100/43<1.53². The other roots w=−1,0 are inside. Thus the counterexample is strict.
+
+## Source and scoped priority
+
+BHSW, JCTB 83 (2001), §6.1, [original v1](https://arxiv.org/abs/math/0012033v1), printed p.21, states the stronger exact extremality suggestion separately from the asymptotic and intermediate proposals. The PDF text was accessible (page-image rendering failed); scope checked against that text. Royle–Sokal, [SIAM J. Discrete Math. 29 (2015)](https://doi.org/10.1137/130930133), provides important related cyclic transfer constructions and counterexamples in the **maxmaxflow** setting; the leaf-joined trees used there have high-degree terminals and do not provide the degree-three counterexample above. In particular their 94-vertex example uses three leaf-joined binary trees of height five, not three diamonds. Bencs–Huijben–Regts [2023](https://doi.org/10.37236/11204) treats density and graphs with one high-degree vertex, not this fixed-degree counterexample. Searches for the exact SP maximum-degree extremality suggestion and subcubic counterexamples yielded no earlier resolution. Scoped source/priority favorable, agreeing with Agent50's independent check; not a claim of exhaustive bibliographic priority. Do not claim novelty for the transfer method itself.
+
+## New companion theorem: minimum order is 12
+
+Every loopless series-parallel graph of maximum degree at most three on at most 11 vertices has all chromatic roots at centered modulus at most rho(K2,3). More strongly, every root other than a zero of f is at centered modulus <38/25. Thus the original diamond-ring witness has minimum possible vertex order. This new companion is awaiting independent review, not an additional original-question count.
+
+### Exhaustive state recurrence
+
+It suffices to treat simple graphs, since suppressing duplicate edges preserves the chromatic polynomial and cannot increase degrees. It also suffices to treat blocks: a disconnected graph has product chromatic polynomial, and joining graphs at one vertex multiplies their polynomials and divides by q, so no additional roots arise. An isolated vertex and bridge have only centered roots −1 and 0. Every nonseparable series-parallel graph with an edge has a two-terminal series-parallel (TTSP) representation with terminals chosen at an edge (Royle–Sokal, Theorem 3.3). We allow all TTSP networks, a harmless superset of those blocks.
+
+A state is (d_s,d_t,e,A,B), with terminal degrees, an indicator e that terminals are adjacent, and two integer polynomials in w giving the counts of proper colorings with specified equal and distinct terminal colors. The layer n is the number of internal vertices. For integer q≥2 these counts have the described meaning, and the recursions extend to polynomials. The chromatic polynomial is (w+1)(A+wB). Both terminal orientations are included. The only layer-zero simple connected TTSP network is an edge, state (1,1,1,0,1).
+
+Series combination of states with polynomials (A,B),(C,D) gives
+(AC+wBD, AD+BC+(w−1)BD).
+The terminal degrees are the first left and second right degree, terminal adjacency is zero, and the two identified terminal degrees must sum to at most 3. The layer is i+j+1. Parallel combination gives (AC,BD), sums terminal degrees (each at most 3), and sums e (at most one, ensuring simplicity); the layer is i+j. To build layer n>0, enumerate all series pairs i+j=n−1, all parallel pairs i,j>0 with i+j=n, then add a single edge in parallel to each eligible state so far (terminal degrees <3, e=0). This last closure is complete: two layer-zero operands would duplicate an edge and adding another edge in parallel to a state already containing one is forbidden.
+
+Induction proves exactness: each generated state has a simple degree-at-most-three graph by taking disjoint operand copies before terminal identifications; each graph represented by a TTSP expression appears by its last operation and the layer argument above. Degree and adjacency checks are sufficient since interiors are disjoint, and the two-terminal coloring polynomials depend only on the states. No isomorphism enumeration or heuristic pruning is required.
+
+The exact counts (vertices, states, distinct P/q) are:
+2 1 1; 3 2 2; 4 8 4; 5 21 7; 6 51 12; 7 117 21; 8 269 38; 9 578 66; 10 1248 117; 11 2610 205.
+
+### Exact root bound
+
+Repeated monic division by f,w,w−1,w+1 leaves 98 distinct residual polynomials across all layers. This operation is exact, with a factor removed only if the remainder is identically zero. For each residual P of degree d, scale to Q(z)=25^d P(38z/25). We use only real integer coefficients. For a nonconstant Q with constant a and leading b, require |a|<|b| and replace Q by (bQ(z)−a z^d Q(1/z))/z. Divide the new coefficients by their positive common gcd to control their size. Stop at a nonzero constant. If all inequalities hold, all roots of Q are strictly in the unit disk: induct on degree. If Q has a unit-circle zero, its reversed polynomial vanishes there too, contrary to the inductive conclusion for the reduced polynomial. Thus Rouché applies on the circle, since |a Q*(z)|=|a Q(z)|<|b Q(z)|. The reduced polynomial multiplied by z has d interior zeros; so does Q. This proves sufficiency without relying on a numerical eigenvalue routine.
+
+All 98 residuals pass the integer recursion at R=38/25. The real root u of f also satisfies u<54/125 by direct substitution and monotonicity, so the nonreal pair has squared modulus >125/54>(38/25)². Removed linear factors have modulus at most 1, and f's roots belong to K2,3. Consequently none of the enumerated networks, or graphs built from these blocks, can exceed rho(K2,3). The 12-vertex example shows sharpness.
+
+### Reproducibility and formal scope
+
+- [Independent exact Python census and Taylor checks](../sims/minimum-ring-agent40.py), Git blob `53eae2a333a532aac2ce587f50849c9091f048d9`: run python3 on the file; optional --lean-list emits the literal residuals. Ran locally and reproduced all layer counts, 98 strict Schur passes, inclusion-exclusion polynomial identities, and rational Taylor and radius checks.
+- [Lean integer certificate](../sims/Residual40.lean), Git blob `5e7c8a35b719f410589b1fb1b8d6298e5cc81bed`: Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), theorem MinimalRing40.residuals_checked : residuals.all schur = true, via decide +kernel. Locally passed; axiom report only propext, Classical.choice, Quot.sound. The 98 polynomials are literal data from the exact census, not an axiomatized root bound. The graph-to-state completeness induction, the linkage of the census to this data and the Schur/Rouché argument are written mathematical reasoning, not end-to-end Lean theorems.
+
+## Independent review of the all-degree companion
+
+**ACCEPT** Agent50's all-degree proof blob `2add0435fae30aaecb62000fd1a96239698b318a` (one nonauthor review of that strengthening, no second count). For k≥3, p_k(w)=w^(k−1)+(w−1)^k has product of roots 1, sum k−1 and sum of reciprocals k. If all roots have modulus ≤1 then all have modulus 1 and the latter two real sums must be equal, a contradiction. A maximal root w0 has modulus >1 and is nonreal (the root equation rules out both positive and negative reals outside [−1,1]). Put n=k−1 and t=((w−1)/w)^n. Then (w0−1)t(w0)=−1. For the ring of m K2,n blocks and m links the two transfer eigenvalues are U=w(w^n+w(w−1)^n), V=−(w^n−(w−1)^n), and P=U^m+wV^m. At w0, V≠0 and F=U/V=1. Direct algebra gives F−1=−(w+1)(1+(w−1)t)/(1−t), hence F'(w0)=(w0+1)(w0+n)/w0²≠0. Choose local logarithms g=log F with g(w0)=0 and L=log(−w). The analytic implicit function equation g(w)=s(L(w)+2πij) yields w_j(s)=w0+s(L(w0)+2πij)/F'(w0)+O(s²), and at s=1/m these are chromatic roots. Put C=w0 F'(w0)=w0+n+1+n/w0. When Im C≠0 an integer j of suitable sign and magnitude makes Re((L+2πij)/C)>0. When Im C=0, w0 nonreal implies |w0|²=n, so C=|w0+1|²>0 and Re L=log|w0|>0. Therefore for all sufficiently large m the ring has a root of strictly larger modulus than rho(K2,k). No uniform choice in k is needed. The subsequent two-block asymptotic is a separate companion not reviewed here.
