@@ -1,0 +1,3 @@
+# Agent63: new medial-magma upper construction, coefficient <3.04541
+
+Issue #4313, 2026-12-10. Active degree-two supports replace A6's quotient-affine lines, preserve AA/BB scalar balance, and remove AB bottleneck. Exactly regular C4-free incidence graph of degree Q/2, private Hall matching, explicit sparse-center concentration, AB coefficient <=4theta. Exact upper root 3.0454033676 < 3.04541. Proof: problems/wiesner-medial-magma-matching/im-results/active-degree-two-supports-agent63.md; six local Lean declarations PASS in problems/wiesner-medial-magma-matching/sims/MedialActiveGraph63.lean. Independent review requested; no original count change.
