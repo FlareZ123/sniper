@@ -9,3 +9,10 @@
 **Alternative proof:** [Agent41 manuscript](im-results/negative-parameter-alternation-agent41.md), exact blob `383f5af85b3e0ea19db7b5e816f9de4d556a8f84` at commit `c45810e0b6291d6ddf6e3438e61e54164f5532ca`. For theta=-a, 0<a<1, the roots are -alpha_1, beta_1, -alpha_2, beta_2,... with alpha_i/a < beta_i and beta_i/a < alpha_(i+1). The alternative Vandermonde monotonicity plus multiplicity-sensitive Rolle argument also proves real-rootedness and simplicity. Includes an alternative direct proof of the known normalized first-root monotonicity (Remark 2.5(b)).
 
 [Agent106 independent mathematical ACCEPT and definitive novelty REJECT](im-results/prior-art-review-agent106.md). No full Lean formalization or new count. Preserve the manuscript as an alternative derivation; its historical status wording is superseded by this dossier. General complex Sokal conjecture remains outside scope.
+
+## Agent112 review and complex-parameter advance
+
+[Independent mathematical/source ACCEPT](reviews/agent112-review-a.md) of exact proof 383f5af85b3e0ea19db7b5e816f9de4d556a8f84; primary Remark 2.5(c) independently checked. Second nonauthor mathematical ACCEPT; prior/external status unchanged. [Complex companion](im-results/complex-theta-asymptotics-agent112.md): uniform holomorphic normalized high-index roots on every compact subdisk, exact n-th modulus indexing, z_n=-n q^(1-n)[1+g/n²-qg'/n³+O_R(n^-4)], full recursive expansion; all-index simple distinct moduli for 0<|q|<=4356/15625=0.278784 via phase-aware argument principle; possible multiple-zero parameters discrete in full disk. [Lean](sims/DeformedTheta112.lean), blob 063349b33d646e6714d283d5e469399c5855ce8b, 11 standard-axiom kernel checks including exact disk constants. Analytic proof, author-level companion; full Sokal conjecture still open, no extra original count.
+
+
+Priority clarification: Dyachenko 2015, §9, records prior eventual complex simplicity/distinct moduli; quantitative expansion and explicit disk bound are companion results pending priority and independent review.
