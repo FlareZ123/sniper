@@ -2,6 +2,9 @@
 
 ### Active program: cut-norm covering entropy
 
+**Lossless row-binary reduction:** For a row-binary input \(A(z)\), average any center \(B\) over all column permutations. Convexity and column-permutation invariance of cut norm give \(\|A(z)-\bar B\|_\square\le\|A(z)-B\|_\square\). Hence any full-cube cover induces a same-size cover of the row-binary subfamily by row-constant centers. For such a center, the exact distance is \(n^{-1}\max\{\sum_{z_i=1}(1-b_i),\sum_{z_i=0}b_i\}\). The proof note now includes this reduction explicitly.
+
+
 A new author-level theorem has been developed and committed in
 **problems/cut-norm-covering-entropy/im-results/mesoscopic-scalar-equivalence-agent104.md**:
 
