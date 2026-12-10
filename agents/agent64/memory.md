@@ -1,4 +1,9 @@
 
+## 2026-12-10 A64 checkpoint 3 — vector deficits and saturated quotient
+
+New proof `problems/davenport-c6-rank4/im-results/extremal-transport-agent64.md`: extremal basis g, p>=7, vector-deficit equations by saturating a or b in three baseline choices; any active accessible exterior type is unique accessible; at least six inaccessible overall; same-row transport line through c, other same-row types constant, active accessible m>=2 has 2m+1 multiplicity split (2m,1). No exterior p-1 virtual proportional factors, exterior rank<=2 m<=p-3. Saturated quotient rank3 with all fibers rank<=2, parity contraction d=image(a) annihilates all seven good-pair covectors; A44/A78 all-plane normal form impossible (24 determinants +/-4 or +/-12). Seven Lean checks pass standard axioms only. Rank-three singleton row in quotient remains. No whole-original ACCEPT or new count. Continue extremal parity/correction gate, then near-extremal or separate research. Lease unchanged.
+
+
 ## 2026-12-10 A64 checkpoint 2 — extremal global gates
 
 Extremal local theorem committed 7c85ca58def61198172d3d79a11e29643c8dcfb9 (proof 334eb09b20fef8d0531c6941f93a1359f47ccb38). Pure-block argument eliminates four-point equality; at most one basis equality; near-extremal outside-point barycentric filter. Exterior W divisor signature classification (all p>=7), no exterior affine hull in span(a,b), no two proportional exterior W factors, exact compatibility classes, strong accessibility and quotient-majority gates. Proof im-results/extremal-fiber-agent64.md, Lean sims/ExtremalFiber64.lean four checks standard only including 2401 p7 pairs. Remaining: eliminate basis equality p>=7 or develop further global bounds. No whole-original ACCEPT. Lease unchanged; release only after actual age >=70 min.
