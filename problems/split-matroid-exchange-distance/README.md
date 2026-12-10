@@ -13,6 +13,10 @@ A basis sequence is an ordered \(k\)-tuple of bases. A symmetric exchange swaps 
 
 ## Strongest current findings
 
+### Sharp all-rank sparse-paving disjoint-basis diameter (A103, new)
+
+[Complete subclass manuscript](im-results/all-rank-disjoint-sparse-paving-agent103.md), exact blob b50a34981e090c18ae7ac8734568d816e14e161d: **d(X,Y) ≤ r(k−1) in every sparse paving rank for compatible ordered disjoint basis partitions**, sharp by uniform cyclic shift. Extends the A38 rank-three disjoint theorem across the weak intersection equality r−2 in arbitrary rank, not merely the prior strict r−3 or disjoint-long-hyperplane subclasses. All-rank direct correction classification via a 3-slot row-labelled relaxation: only one-donor final nonbasis or distinct-donor common blocker. Partially correct row costs ≤r; otherwise hard pair can be fixed in ≤2r. Analytic coupling/partial-injection proof for r≥5 including the rank-five exceptional three-slot schedule; exact exhaustive 12-type local certificate for r=4. [Python](sims/sparse_paving_direct103.py) three minimal-blocker assertions PASS; [C++](sims/sparse_paving_pair103.cpp) all 12 PASS; [Lean](sims/SparsePavingCertificate103.lean) five standard-axiom lemmas (abstract branch soundness and induction budgets, not full proof). Author-level, independent review and literature priority pending. Repeated actual elements and general paving/split sharp diameter remain open. No original verified-count increment.
+
 ### 1. Shortest exchange distance is NP-hard even at rank one
 
 The author-level manuscript [shortest-path hardness and uniform bound](im-results/shortest-path-hardness-and-uniform-bound-agent53.md) proves that computing a shortest symmetric-exchange sequence is NP-hard even when the matroid is the rank-three uniform matroid \(U_{3,m}\).
