@@ -256,7 +256,7 @@ R(\tau):=\frac{2\tau}{3}
 \left(\sqrt{1+\frac{3\pi}{4\tau}}-1\right).
 \quad}
 \]
-The bound increases to \(\pi/4\) as \(\tau\to\infty\), recovering the main theorem's constant. As \(\tau\downarrow0\), it becomes \(R(\tau)\sim\sqrt{\pi\tau/6}\); in that extreme range the previously established \(c_0/\sqrt{\eta}\)-type lower bound can be stronger. This transition estimate is still only a lower bound and does not determine the fixed-\(\lambda\) critical constant.
+The bound increases to \(\pi/4\) as \(\tau\to\infty\), recovering the main theorem's constant. As \(\tau\downarrow0\), it becomes \(R(\tau)\sim\sqrt{\pi\tau/6}\); in that extreme range the previously established \(c_0/\sqrt{\eta}\)-type lower bound can be stronger. Since \(n\eta_n\to\infty\) in this transition regime, the earlier lower bound \(N_{\rm ext}\ge c_0\eta_n^{-1/2}\) also applies. Thus one may take the maximum of \(c_0\) and \(R(\tau)\) as the scaled lower bound. This transition estimate is still only a lower bound and does not determine the fixed-\(\lambda\) critical constant.
 
 ## What this does and does not settle
 
