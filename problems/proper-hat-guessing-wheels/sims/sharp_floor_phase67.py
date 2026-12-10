@@ -133,3 +133,16 @@ def test():
         print('example',s,w,d,'source',src,'r',P[3],'tracks',P[0])
 
 if __name__=='__main__':test()
+
+
+def strict_plan(s):
+    """All-slack path, at most ONE extra half-step over greedy optimum."""
+    m=2*s;W=[3*s-1];V=W.copy()
+    while W[-1]>m:
+        w=W[-1];W.append(2*m-1-m*m//w)
+    while V[-1]>m:
+        w=V[-1];V.append(2*m-(m*m+w-1)//w)
+    assert all(w<=v<=w+1 for w,v in zip(W,V))
+    assert len(W)<=len(V)<=len(W)+1
+    assert all(m<=t<w and w*(2*m-1-t)<m*m for w,t in zip(V,V[1:]))
+    return V,[(i,'floor_phase',None) for i in range(len(V)-1)],len(W)-1
