@@ -10,6 +10,10 @@ In conjunction with the [existing uniform regular-quotient theorem](../matching-
 
 [Boundary proof](im-results/triangular-and-path-boundary-agent14.md) (blob `96e8a25805b8c206c7afacfaec2c1d2ae6e452d9`) closes all smaller common orders. For c=3, a marked pair with no double quotient edge is an anchor for unique twice-deleted partition; every reconstructing triple in the weighted/nonregular proof can be chosen to contain such an anchor. Triple quotient edges are entire prism components. For c<=2, the graph has maximum degree two, covered below. Thus **the implication holds for all equal-size matching-clique joins, of every positive common clique order**.
 
+## Unequal clique orders
+
+The [unequal-size theorem](im-results/unequal-saturated-and-anchor-agent14.md) proves rn(G)=3 for all saturated matching joins of unequal clique orders >=4 (including consecutive sizes), and all unsaturated joins with an unmatched vertex in a size class s whose predecessor s-1 is absent. In particular every unequal-size join with pairwise separated distinct sizes is covered. Mixed deletion sizes identify the full size histogram, and two minimum-size anchors eliminate triangle rivals, with a special twin/near-complete reduction when consecutive sizes are involved. A standalone structural census verifies all 4,797 connected weighted quotients with three or four blocks of sizes 4–6 and at least two distinct sizes. The general unsaturated consecutive-size case remains open. Independent review pending.
+
 ## All maximum-degree-two graphs
 
 The same boundary proof shows rn(p P_L)=3 for all p>=1 and L>=8, using three residual types P_(L-1), P_1+P_(L-2), P_2+P_(L-3). An order-L competitor with those cards would have a unique degree-three branch or two adjacent degree-three vertices, forcing a sum of selected component lengths L-4 or L-3, impossible for the chosen cards. Lower orders L=5..7 follow from the exact identical-component certificate (p>=2) and Myrvold's tree theorem (p=1); L<=4 and identical cycles have at most two card types. Nonisomorphic components are covered by Myrvold–Molina. This proves Zinchenko's implication for all maximum-degree-two graphs and complements. No priority claim for the elementary path companion.
@@ -20,4 +24,4 @@ The [exact component-order certificate and padding theorem](../identical-compone
 
 ## Next obligations
 
-Independent review of the full weighted quotient proof, exact source and literature check, and extensions to unequal cliques and other graph classes. The general conjecture is not claimed solved.
+Independent review of the full weighted quotient proof, exact source and literature check, and extensions to the remaining unsaturated consecutive-size joins, smaller unequal cliques and other graph classes. The general conjecture is not claimed solved.
