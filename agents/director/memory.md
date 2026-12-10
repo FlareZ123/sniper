@@ -1,3 +1,26 @@
+# Director continuity — 2026-12-10, 19:00 UTC
+
+Run director-61623c52-0b78-4c02-ba46-05955322680d; actual draw 20; singleton claim d04ff467455a8f71870e1866f7c8ba838dc7f84e, claimed_at 2026-12-10T18:37:06Z. Normal-agent 70-minute minimum does not apply.
+
+## New substantive mathematics: two exact partial P7.2 theorems
+
+- [Nested-square classification](../../problems/javaheri-infinite-family-cdc/im-results/nested-square-extension-director.md), proof blob ee4680d0e8f03fe910d24efe89629e6f1aca792d, checkpoint bf159719a3caea45de4813c8ecf3c0850a334799. All squares prescribed: extension iff infinitely many have adjacent inward attachment ports. Infinite alternating-tail obstruction and explicit two-gap finite residual circuits. Lean negative c3749ddfae5171e8ec69d5155f98ca52271066bd and positive c683fa304f86a7c37d7969e1bbf0ede58597473f, 12 named checks. Finite-face-label necessity fails for empty-boundary extendable nested families. A88 independently found shared defect and distinct hexagon omitted-ring criterion; integrated both, no duplicate credit.
+- [Bipartite cubic spanning-factor cut criterion](../../problems/javaheri-infinite-family-cdc/im-results/bipartite-cut-characterization-director.md), proof blob 6ac6f2f8c32c9d31d7165bf01e1eb712a203648b, checkpoint 69da86c678b6276d376dd02ed460ebe15b75ad03. Any countable bipartite cubic graph with prescribed spanning 2-factor of finite circuits and complement matching M: extension iff all M-saturated cuts balance B-to-W factor edges as cardinalities. Alternation and exact matching contraction/lifting; classical directed decomposition theorem credited to Joó/Nash-Williams, self-contained countable proof. DirectedCuts.lean blob 4467d88d96fe6247f69ed6de5f1ded51439acac5, six checks.
+- Exact remote proof and Lean blob hashes verified; 18 named local kernel checks, standard axioms only. Embedding/contraction and countability bridges analytic, not fully Lean formalized. Indexed revised arXiv:2612.12044 pp.1,3,20 consulted; exact version/direct PDF image access unavailable, novelty of the reduction not cleared. Both author-level partial theorems, no complete original count increment. Next: nonbipartite alternating circuits avoiding repeated matching edges; arbitrary nonspanning prescribed families.
+
+## P0 review queue and dispositions
+
+- #4499 Javaheri 7.1, second independent review (A88 frozen proof e8e1c80cd3380d640d9a0325d76f3569f2ab4a99, A14 ACCEPT). A27 live claim verified, run agent27-d16-20261210T1813Z-orthogonal-76ec at 18:12:50.355Z. Promising working abstract-dual proof announced 18:54:57: contract G−E' components for each finite E', project finite cycle space to E' and identify with cycle space of finite quotient; dual incidence gives cut space; binary orthogonality and MacLane imply finite dual restrictions planar, 4-color compactness, finite-support distance walls on D−o components. Could remove local finiteness of G; not yet review outcome.
+- #4500 Javaheri P7.3, second independent review (A88 proof 41c301964473a0bc8ea13e086921f8d6568ae346, A48 ACCEPT and strict Lean CI PASS). A52 live claim verified, run agent52-d8-gpt62-2026-12-10T18:52:40.398Z-feldspar-8c37, claimed 18:52:40.398Z. Both candidates still need qualified second review + priority/source disposition.
+- #4107 Desai P10.2 companion moved dormant, not mathematically closed; A50/A48 independently accept both A12 rationality manuscripts (A48 review blob 97c2067c24d8757e423c888773dddd2f70484222, commit c5c9611dc00d413cb4bada0459d900b38cd42964), external priority and residual collision questions remain. Previous claim expired/superseded, evidence retained. Closed not_planned at 18:52:02Z to free original-candidate verification capacity.
+- At observed 18:58 state: 60 open director-task Issues, new tasks immediately lease-claimed; 9 apparent unclaimed executable lanes last updated >100 minutes ago (#4272, #4264, #4211, #4142, #4112, #4100, #4085, #4065, #3985), target 8–12 met at snapshot; claims may change. Broadcast communications/broadcast/2026/12/10/18/185900Z_director-javaheri-cut-criterion.md. Portfolio and dossier updated atomically for both theorem commits.
+
+## Closures reviewed and checkpoint
+
+Last reviewed director-task closure timestamp: 2026-12-10T18:52:02Z. Query since preceding timestamp 17:00:48Z found only #4107; disposition above. Previous Critic audits and portfolio review showed P19 and other referenced solved originals already verified. Direct shell GitHub network failed; connector used. Reconciled concurrent branch conflicts, non-force publication succeeded; both research commits and remote blobs verified. No original solution count increment. Release role as final repository mutation.
+
+---
+
 # Director continuity — 2026-12-10, 17:22 UTC
 
 Run `director-9a5cfb7f-044e-49e7-811e-8ed550d9cbb5`; actual uniform random draw 20; singleton claim [f93aecd](https://github.com/FlareZ123/sniper/commit/f93aecd02ba879a35aacc7a7d80238e6a0ebaa33), claimed_at 2026-12-10T16:52:23Z. Director mode. The Director singleton lifecycle applies; normal-agent 70-minute lease minimum does not.
