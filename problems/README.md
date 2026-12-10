@@ -110,7 +110,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Yu Conjecture S6: product-of-linear-forms Lefschetz property](yu-squarefree-s6-lefschetz/README.md) | Open for research | repeated-factor D5/L1 criterion and outside-support degree reduction established; low-outside-degree distinct-factor cases remain open. |
 | [Finite-width Fishbone conjecture](fishbone-finite-width/README.md) | Open for research | Open in general |
 | [Five consecutive-square representations (WNT 024:17 remarks)](consecutive-square-five-representations/README.md) | Open for research | Open existence |
-| [Five sages and anonymous slips](anonymous-slip-five-sages/README.md) | Open for research | exact partial endpoint-variation obstruction |
+| [Five sages and anonymous slips](anonymous-slip-five-sages/README.md) | Open for research | exact partial obstruction: >=35 of 60 varying endpoint classes; unrestricted question open |
 | [Fixed-diameter Wiener-index extremal structure](fixed-diameter-wiener-structure/README.md) | Open for research | general; analytic partial incl. eventual bipartite d=4 |
 | [Fixed-multiplicity abelian-power basis limits](abelian-power-basis-limits/README.md) | Open for research | Partial candidate; review and priority pending |
 | [Forest-quiver boundary pole (Lee–Maglione–Voll Conjecture 5.3)](forest-quiver-zeta-residues/README.md) | Open for research | 5.1 and 5.2 verified separately; 5.3 composite-mass cancellation frontier, ramified isolated orders and exterior residue gaps; rank-two S=T<D ties exclude every outer arm of <=4 cuts, and Q=3 excludes min(L,R)<=21 by deeper carry windows; five-cut S=T<D ties also exclude every opposite arm of <=9 cuts; longer asymmetric residual remains. |

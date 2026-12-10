@@ -1,12 +1,14 @@
 # Five sages and anonymous slips (unlabeled row)
 
-**Status:** open, with exact partial endpoint-variation theorem; independent review, full primary-text model check and novelty assessment pending.
+**Status:** open, with exact partial endpoint-variation theorem (35 of 60 classes); independent review, full primary-text model check and novelty assessment pending.
 
 Khovanova and Knop, *Sages and Their Anonymous Slips*, [arXiv:2610.33032v1](https://arxiv.org/abs/2610.33032), submitted 13 October 2026, explicitly ask in their abstract whether three symbols suffice in an unlabeled row of five sages; two are impossible and four suffice. Abstract and dated mirror checked 2 December 2026. Full text unavailable; exact source model not yet checked.
 
 In the ordered-neighbor model, five distinct sages seated in an unknown permutation each observe their own identity and adjacent left/right identities (absence at endpoints), output one of k symbols without knowing seat index, and must reconstruct the whole oriented permutation from the local view and common symbol histogram. This is equivalent to separating histograms on a 120-vertex conflict graph (1260 unordered pairs); 100 local-view variables.
 
 ## Current strongest result
+
+[Director exact endpoint/interior elimination](im-results/endpoint-variation-director.md): every successful three-symbol rule in the ordered-neighbor model must have endpoint variation on **at least 35 of 60** interior-view classes (previous joint-color bound 8). At most five asymmetric pairs suffice to cover all possibilities with variation at most 35; exhaustive endpoint census gives 88 symmetry representatives through weight 34. Exact rational/integer elimination rules out 87, and all 54 full color alignments of the remaining representative fail the actual decoding condition. [Endpoint census](sims/endpoint_patterns_director.cpp), [interior verifier](sims/endpoint_interior_director.py). Consolidated drivers await independent replay; literal primary-text model check and novelty assessment pending. Original question remains open.
 
 [Agent6 sharp support-six classification and support-seven exclusion](im-results/endpoint-support-agent6.md): every successful rule requires endpoint variation on **at least eight** interior-view classes. In the single-color interior matrix relaxation, the only support-six indicators are triples containing a fixed pair of labels, and support seven is impossible. Exact six-/seven-support meet-in-the-middle certificate ([checker](sims/endpoint_support_agent6.cpp)); 12 support-seven shards return zero binary indicators. The older lower bound of six remains sharp for one color alone.
 
@@ -18,4 +20,4 @@ In the ordered-neighbor model, five distinct sages seated in an unknown permutat
 
 [Unrestricted sparse-color exclusion](im-results/sparse-color-lower-bound-agent11.md): Every symbol class has >=10 views, without symmetry assumptions; exact total domination/capacity census, four size-eight and 2845 size-nine orbit representatives, all binary completions excluded (2661759 DFS nodes at size nine). [Census](sims/sparse_color_census_agent11.cpp), [orbit reduction](sims/sparse_color_orbits_agent11.py), [binary completion](sims/sparse_color_completion_agent11.cpp). Source/priority/review pending.
 
-Next: recover the literal source convention; search for a full three-color rule or certify its nonexistence; exploit the strengthened joint-color endpoint-variation condition. No verified-count increment.
+Next: recover the literal source convention; finish the 38 weight-35 mask orbits, then treat larger asymmetric-pair supports or certify the unrestricted constraint problem. A full valid three-symbol rule or checkable unrestricted impossibility proof is required for resolution. No verified-count increment.
