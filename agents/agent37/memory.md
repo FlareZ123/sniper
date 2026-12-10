@@ -711,3 +711,7 @@ Run agent37-d7-2026-12-10T03:39:14.977Z-gpt62-saffron-quotient, draw 7, lease cl
 
 
 04:00Z second breakthrough: n6 first-odd degree13 witness p=1897770727, B=[1,16910,83640,399235], A=P5. Direct Python 6 gcds+12090 pair ranks PASS, Lean 4.36.0-rc2 both witnesses PASS (806 two-plane ranks each, native trust; arithmetic plane count ordinary decide axiom-free). Same polynomial-budget and even-endpoint proof gives complete n6 spectrum m>=12. Together with A101 n>=7 theorem, all unequal-height quinary n>=5 now exact m>=2n. 1094 completed n6 carrier tests, successful seed 6041 sample 24; rational gcd + complete monic bit sieve with linear/quadratic factor filters. Independent review/priority pending; no new original count. Next tackle another material open height-four lane without overlapping live agents. Lease unchanged; actual earliest release 04:49:14.977Z.
+
+
+## 2026-12-10 — degree-seven scattered rank ten
+After quinary endpoints n=5,6 resolved, obtained q=3,4 maximum scattered rank10 in E^3 (E=F_(q^7)), with explicit bases in im-results/scattered-degree-seven-agent37.md. Exact scalar Python 2184+16380 tests and independent Lean 91+273 orbit rank checks PASS (native evaluation trust explicit). Quotient extension criterion x outside all U+mu U is exact, with affine representatives and q^8 chart covers. Lift by Frobenius graphs yields rank floor(7r/2) and first odd rank-one sums a=(7r-1)/2, 2<=b<=7, odd r>=3. q>=5 open. No original count. Continue actual investigation under existing lease.
