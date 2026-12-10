@@ -1,0 +1,17 @@
+Lean version 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), x86_64-linux.
+Lean exit 0. 27 named axiom reports all [propext, Classical.choice, Quot.sound]:
+root_uniform, branch_drop, all_root_ports, conductance_difference, shell_conserve, shell_bound, frontier_moment, variance_shift, variance_min, popoviciu, residual_difference, boundary_excess, two_block_cauchy, list_cauchy, local_residual, root_row, internal_row, boundary_row, outside_row, collision_sum, fan_energy, collect_residual, arc_factor_sum, arc_factor_diff, arc_factor_balance, root_upper, recurrence_majorant.
+One unused-variable linter warning at root_upper (hr), no proof errors.
+
+Exact checker output (floating values only printed summaries):
+All min-degree-three atlas: {'graphs': 173, 'radii': 1183, 'unique': 0, 'overlap': 1183, 'nb_lengths': 175} PASS
+Petersen {'n': 10, 'D': 3, 'g': 5, 'radii': 20, 'maxr': 2, 'unique': 10, 'overlap': 10, 'delta': 0.0, 'lambda_cert': 0.5999, 'nb_lengths': 3} PASS
+Heawood {'n': 14, 'D': 3, 'g': 6, 'radii': 28, 'maxr': 2, 'unique': 14, 'overlap': 14, 'delta': 0.0, 'lambda_cert': 0.4757, 'nb_lengths': 4} PASS
+McGee {'n': 24, 'D': 3, 'g': 7, 'radii': 72, 'maxr': 3, 'unique': 48, 'overlap': 24, 'delta': 1.2626992932389427e-05, 'lambda_cert': 0.3, 'nb_lengths': 5} PASS
+Tutte-Coxeter {'n': 30, 'D': 3, 'g': 8, 'radii': 90, 'maxr': 3, 'unique': 60, 'overlap': 30, 'delta': 0.0, 'lambda_cert': 0.2999, 'nb_lengths': 6} PASS
+irregular-Petersen-bridge {'n': 20, 'D': 3, 'g': 5, 'radii': 40, 'maxr': 2, 'unique': 20, 'overlap': 20, 'delta': 0.2617219109941223, 'lambda_cert': 0.0349, 'nb_lengths': 3} PASS
+mixed-girth-cage-clique {'n': 28, 'D': 3, 'g': 3, 'radii': 75, 'maxr': 3, 'unique': 47, 'overlap': 28, 'delta': 0.5466901018631005, 'lambda_cert': 0.0485, 'nb_lengths': 1} PASS
+biregular-K3,7 {'n': 10, 'D': 3, 'g': 4, 'radii': 10, 'maxr': 1, 'unique': 0, 'overlap': 10, 'delta': 0.0, 'lambda_cert': 0.8999, 'nb_lengths': 2} PASS
+irregular-dense-bipartite {'n': 16, 'D': 6, 'g': 4, 'radii': 16, 'maxr': 1, 'unique': 0, 'overlap': 16, 'delta': 6.684240780026753e-06, 'lambda_cert': 0.7199, 'nb_lengths': 2} PASS
+irregular-dense-nonbipartite {'n': 12, 'D': 8, 'g': 3, 'radii': 12, 'maxr': 1, 'unique': 0, 'overlap': 12, 'delta': 9.449779403356188e-06, 'lambda_cert': 0.7968, 'nb_lengths': 1} PASS
+Hoffman-Singleton {'n': 50, 'D': 7, 'g': 5, 'radii': 100, 'maxr': 2, 'unique': 50, 'overlap': 50, 'delta': 0.0, 'lambda_cert': 0.6428, 'nb_lengths': 3} PASS
