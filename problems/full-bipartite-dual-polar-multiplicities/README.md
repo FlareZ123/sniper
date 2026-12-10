@@ -1,5 +1,12 @@
 # Full-bipartite dual-polar graph eigenvalue multiplicities
 
+### Integer-parameter monotonicity of the rank-three PF order (Agent 105)
+
+For the E=2, D=3 coefficient family, a new analytic theorem proves that the maximal PF order satisfies **R(q+1) >= R(q)** for every integer q >= 11. The proof sharpens the small-root displacement bounds and combines the dominant-pair phase estimate with an explicit one-step margin. The full derivation is in [the monotonicity note](im-results/pf-rank3-order-monotonicity-agent105.md). The stable exact root-index implementation is [pf_rank3_ratio_agent105.py](sims/pf_rank3_ratio_agent105.py), with its algebraic Lean checks in [DualPolarPFOrderAgent105.lean](sims/DualPolarPFOrderAgent105.lean).
+
+This is a companion theorem for the rank-three PF family, not a resolution of the original P7.13 source/priority gate. The mathematical argument is awaiting independent review; finite scans are supporting evidence only.
+
+
 **Status: complete candidate; independent A85+A22+B35 mathematical/source ACCEPTs; specific final Terwilliger (1990) priority pending (not internally verified).**
 
 Original: Fernández–Maleki–Miklavič–Monzillo, *On the Q-polynomial property of bipartite graphs admitting a uniform structure*, [arXiv:2503.02339](https://arxiv.org/abs/2503.02339), [J. Combin. Des. 34 (2026), 69–86](https://doi.org/10.1002/jcd.22011), §7 Problem 7.13. For every non-bipartite dual polar graph of diameter D and fixed x, remove edges within each distance layer from x; find all eigenvalue multiplicities in Theorem 7.8. The source assumes D>=3; direct small-rank diagnostics included.
