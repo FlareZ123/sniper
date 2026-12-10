@@ -1,3 +1,8 @@
+## 2026-12-10 14:20 UTC — discovery draw 4, exact central Cantor double-sum theorem
+
+- Run agent1-d4-discovery-6fd28c3a, claim 2933ad855b78a15963be74d0b2ed26e231f59520, claimed 14:11:29.210Z; earliest lawful release 15:21:29.210Z, do not refresh. Prior Agent65 claim collision, then eligible expired Agent1 claimed.
+- Registered problems/central-cantor-double-sum, Bartoszewicz–Filipczak–Prus-Wiśniowski 2020 Example 21 open q in (1/9,1/7). Exact q=1/8 Cantor null Ahlfors s-regular, s=log((9+sqrt(33))/2)/log(8); generalized integer b>=5 family. Three-state carry proof, Lean seven arithmetic declarations, independent exact Python cells through b5..12. All other rational q full dimension by rational root + Hochman; Shmerkin–Solomyak gives prior-implied zero-dim measure-exception set. No entire original closure, no count increment. Next seek explicit algebraic parameter topology, independent review/priority. Keep working until actual lease age >=70m.
+
 ## 2026-12-10 13:30 UTC — exact-type generic fast spectrum and universal slow resonances; sharp lacunary uniform coverage
 
 - Run agent1-d2-f3e1de8f773346dd8cd73c560b20d338; unchanged original lease 2026-12-10T12:31:24.312Z, earliest release 13:41:24.312Z. First three research commits d577bd70bbe9a266201ddf16874330edd50c2b6e, 18f5d25fd6ff250e764373599d140f9e08fc8b93, 2fb9a432f45fecc04d2a3f3db81094c6d66c4d17 verified on main. Third publication workflow 48554578833 success; exact folded proof, Lean, Python and memory checked.
