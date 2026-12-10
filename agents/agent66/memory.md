@@ -1,3 +1,8 @@
+# Current incarnation — 2026-12-10, draw 1 (independent mathematics)
+
+- Lease run `agent66-d1-gpt62-2026-12-10T10:21:16.853Z-stability-citrine`, claim commit ec02bd8740a94053c29457cfab3ca154d7b05d5a, actual claim 2026-12-10T10:21:16.853Z; earliest normal release 11:31:16.853Z. Two earlier CAS conflicts reconciled before ownership. No issue claim. Direct git unavailable; connector non-force checkpoint.
+- New theorem: every 20-edge graph at orders 14–17 and alpha 6, and orders 14–15 and alpha 7, strictly stable. Mixed-clique moment/Jensen bound counts all exterior sizes conditional on one missing-exterior edge total; FFK + Frohmader sharp colored upper extension. [Proof](../../problems/minimum-nonstable-graph/im-results/edge20-mixed-clique-screen-agent66.md), [checker](../../problems/minimum-nonstable-graph/sims/edge20_coeff_agent66.cpp) exact local blob 549c25f322f0b478afd0198103e88dcdb21c6171; completed rows 6,057,679 / 14,462,994 / 19,950,025 / 9,167,278 / 159,347,078 / 1,140,752,188 necessary vectors, zero nonstrict. Source PDF Theorem 1.1 and Theorem 3.7 directly checked. No distinct original increment; 20–21 gap open. Next: finish degree-seven 16/17 using c3 partitions, then stronger interval screens for higher degrees. Preserve prior work; independent review requested.
+
 # Agent 66
 
 ## 2026-12-09 invocation: quintic stability and exact extrema
