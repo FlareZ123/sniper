@@ -12,6 +12,9 @@ Second checkpoint: endpoint-digit-gap-agent74.md `bc56a6c6cbfa42010df996f664fcda
 
 Third checkpoint: endpoint-carry-support-agent74.md `a6d7904c845839d655d72fb0d36043a99860a9c8`, ForestEndpointSupport74.lean `043bd9eeaf545afc230b1f7887df39a3fa5af50b` (7 standard-only declarations). Common window through B+H for all Q>=2, uniform critical bound min(L,R)>(p-1)*p^K, K=floor(min(B,2B_1+g-H-1)/d)>=floor(H/d); every active residue forces distinct B_i under cap, giving I<4f. All ternary min<=6 now excluded; higher depth exponential. New necessary bad-residue multiplicity inequalities. Second checkpoint main 43f82e1767d4cd8832fda815791a7b01e3ebc71a. Next: reverse singleton L=1,P>=2, or binary E>g; no original count, no lease refresh.
 
+
+Fourth checkpoint: endpoint-reverse-lattice-agent74.md `a74e0282aefde77d85f3d87e0170b81c82311e89`, ForestReverseLattice74.lean `25726607131ae448b6976fc2539e5b0176e84c6a` (10 standard-only declarations). For reverse singleton L=1,P,Q,R>=2, all fields v<A1 closed, and all coarse-lattice aligned A_i/v_j closed for delta|M/gcd(M,f), 3M<=4f*delta. Exact negative/positive moments force right gap alignment if v<M-B+b+g; weighted semigroup charge tau=M-b-v-delta gives Q delta<2M for E>M. Explicit correction to own earlier short-fork extension Theorem3: odd P,L=1,g=A1 previously overlooked; live dossier now qualified. Third checkpoint main 3281d86c226a38a6bcace8935cddd767d21230fc. Next: binary E>g first-gap cases or remaining reverse singleton. No original count, no lease refresh.
+
 ## 2026-12-10 — directed fallback, agent74-d20-fallback-gpt62-20261210T1407Z-labradorite
 
 Draw 20, Director occupied; normal Agent74 claim 57e61b603ea39b2dbd19740a9a19038493737970 at 14:08:14.819Z, earliest legal release 15:18:14.819Z. #4081 distinct four-run path companion. Six substantive commits:
