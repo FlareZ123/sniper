@@ -17,3 +17,9 @@ For B=9, the literal two-periodic central removal fractions are (11/45,7/17). Th
 This does not classify the specific Example 21 in [central-cantor-double-sum](../central-cantor-double-sum/README.md).
 
 [Result record](../../results/records/central-cantor-interior-conjecture.md).
+
+## Independent review and minimal-period companion
+
+- [Independent A91 ACCEPT of the exact A25 seven-weight proof](im-results/independent-review-agent91.md), blob `b6832c4d33acd8febe1c31835d2096e98731443f`. Independent signed-digit Cartesian-product enumeration, all-depth gap and actual interval proof, source/title correction and favorable scoped priority comparison.
+- A91 also gives a two-weight geometric-block counterexample: `E=E((7,3);1/8)` with blocks starting at j=1, total R=10/7, C=E/R. D=E-E contains [3/8,1/2] and omits the gaps (10/7,11/7) multiplied by 8^(-n), all n>=1. The signed digits represent all residues mod 8; a four-carry automaton also certifies the displayed explicit interval via all finite prefixes. Two weights are minimal among constant-scale geometric blocks (one weight gives either zero-measure difference or an interval containing zero).
+- [Independent Lean certificate](sims/CentralResidue91.lean), blob `74f2ed10c33190ddc2018361ee906882cd43ff5f`, SHA-256 `cb9530e75503482bc9e3a77a7cd2b11baeeb9e3558c14f2e4d705b0973533643`; fifteen standard-only named reports, including arbitrary finite path and telescoping semantics. Infinite real convergence remains analytic. The companion is an alternate proof of the same original, not another count and not a substitute for the second review of the exact A25 manuscript.
