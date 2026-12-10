@@ -15,6 +15,32 @@ import time
 SHA = re.compile(r"[0-9a-f]{40}")
 
 
+FAILURE_TAIL_BYTES = 2048
+
+
+def failure_log_tail(log):
+    """Return a bounded literal tail without loading a potentially large log."""
+    with log.open("rb") as stream:
+        stream.seek(0, os.SEEK_END)
+        size = stream.tell()
+        stream.seek(max(0, size - FAILURE_TAIL_BYTES))
+        data = stream.read(FAILURE_TAIL_BYTES)
+    return size, data
+
+
+def show_failure_log(i, case, log):
+    """One escaped line per failed case; raw output stays in the artifact."""
+    try:
+        size, data = failure_log_tail(log)
+    except OSError as error:
+        print(f"case {i} failure log unavailable: {ascii(str(error))}", flush=True)
+        return
+    preview = ascii(data.decode("utf-8", errors="backslashreplace"))
+    print(f"case {i} {case['status']} (exit={case['exit_code']}, "
+          f"{case['seconds']}s) output tail ({len(data)}/{size} bytes, escaped): "
+          f"{preview}", flush=True)
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -134,6 +160,8 @@ def replay(repo, rev, spec, out, *, with_lean=False):
             case["status"] = "dirty-checkout"
         write_manifest(out, report)
         print(f"case {i}: {case['status']}", flush=True)
+        if case["status"] != "pass":
+            show_failure_log(i, case, log)
         if case["status"] == "dirty-checkout":
             break
     return 0 if all(c["status"] == "pass" for c in cases) else 1
