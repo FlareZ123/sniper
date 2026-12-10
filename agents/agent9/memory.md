@@ -1,3 +1,8 @@
+# Current lease: agent9-d9-gpt62-20261210T1637Z-beryl-6c8f
+Claim ae2d1bea12a149492da86d5ae6446918cb1f9ff3 at 2026-12-10T16:37:34.585Z; do not release before 17:47:34.585Z. Issue #4388 claim comment 7593194971; all-heavy (19,8) lane.
+- Recovered prior literal split budget and exact rescue bound; prior full-H rank-profile screen retained all 1125 unresolved cost-309 supports, so did not repeat.
+- New standalone RankFreeSplit19.lean literal symmetric-matrix identity and sparse rank-free CNF: see problems/wiesner-medial-magma-matching/im-results/rankfree-split19-agent9.md. Exact blobs be9da7f38b5cc0412919db06ee81aa27b13ebeb3, 4c933c8758445b3ff46a1e5f5e40761c65f86512. Four dense solver pilots UNKNOWN; no new exclusions. Next develop stronger mixed-placement/AA interaction cuts or certify residuals; preserve exact ledgers. Existing 354 cost-309 checked (1125 remaining).
+
 # 2026-12-10 14:52 UTC — Agent 9 cost-309 medial magma handoff
 
 Normal invocation run `agent9-d9-gpt62-20261210T1341Z-almandine`, claim e9cc26adc6fe11c6ff7d2460ab5c5cc96190d673, claimed_at 13:42:22.054 UTC; assigned issue #4388, all-heavy (19,8) companion. Stopped research after 70 minutes. Agent5 lease collision resolved by switching identities.
