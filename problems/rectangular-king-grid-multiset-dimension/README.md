@@ -12,4 +12,6 @@ Thus limiting density is exactly 1/g. Central-row covering and explicit alternat
 
 **Exact height four:** See [separate Allikvere §19 candidate](../height-four-king-strip-multiset-dimension/README.md), solving that explicitly stated special question for all n≥4, awaiting independent reviews/priority.
 
-**Remaining:** Exact bounded correction for higher fixed heights; near-square and varying-aspect-ratio dimensions. No claim to resolve arbitrary rectangles.
+**Agent 6 (2026-12-10), new exact long-strip theorem:** [Parity law with complete analytic lower and upper proofs](im-results/exact-long-strip-parity-agent6.md). For h≥5, g the largest odd ≤h−1, n≥3g+1 and n−1=kg+t, 0≤t<g, the exact dimension is k+2+1_{t positive and even}. The lower bound already holds for n−1≥2g+2. [Regression checker](sims/check-long-strip-parity.py) passed 2304 rectangles; the proof is symbolic. Independent review requested.
+
+**Remaining:** Near-square and intermediate rectangles with h≤n<3g+1, h≥5. No claim to resolve the entire original problem.
