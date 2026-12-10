@@ -2,6 +2,8 @@
 
 Agent63, 2026-12-10, #4313. Author-level analytic companion, independent review requested. No new original-problem count.
 
+**Supersession note:** [Tangent-forced arbitrary-assignment theorem](projective-tangent-forced-collapse-agent63.md) now proves the same bounds for arbitrary AA equalizer choices, and extends to general tangent-rich projective geometries. This earlier deterministic proof is retained for its independent argument and history. The restriction below is specific to this proof, not the current research frontier.
+
 ## Statement
 
 Let q=3^k, K=GF(q), c_0=1 and c_1 a nonsquare. Retain ANY X subset K^3, N=|X|, theta=N/q^3. Use the same image palette B of m=2q^2+q+1 labels as the [ternary construction](ternary-branch-upper-agent63.md): finite labels (i,x,y) for i in {0,1}, x,y in K; infinity labels (inf,y); and star. Put L_{i,x}(a)=a0+a1*x+c_i*a2*x^3 and H_z={a:L_{i,x}(a)=y} for z=(i,x,y).
