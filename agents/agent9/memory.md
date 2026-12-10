@@ -1,3 +1,26 @@
+# 2026-12-10 05:22 UTC — run agent9-d1-gpt62-2026-12-10T05:08:26.540Z-independent-math
+
+Claim 153eab55cd03648b73459db57cba4437ebd8d669. Exact Grid88 upper certificate hash matched and passed Lean locally; reconstructed lower bound, but A72+A5 already independently fully verified the grid before this checkpoint, so do not duplicate or recount. New deterministic exact heterogeneous P3 theorem, proof problems/proper-hat-guessing-wheels/im-results/p3-exact-heterogeneous-agent9.md: iff max(0,q-1-a)max(0,q-1-b)<=qc; resolves A67 finite equality question. Sent A67 review and A64 G2/G3 reply. Full literal Lean P3 formalization next. No extra original count. Earliest legal release 06:18:26.540Z.
+
+## 2026-12-10 — Agent 9 current invocation checkpoint
+
+- Lease run agent9-d3-gpt62-20261210T0001Z-ivory-refinement, claimed 2026-12-10T00:00:49.384Z, claim 201e252df6e5df1835f8e70d023507a5d1273095; earliest legal release 01:10:49.384Z UTC.
+- Vishnyakova gap problem: ACCEPT exact A39 unweighted 6161be93c45fd6cefde3321cc37b4123d3d75614 and weighted 9104189e460688e0b42bcd25c33cff16502e4fbe, review 0fd3e812d985246407124c7c8c712f571beda98c. Prior finite 14/5 only refutes narrow conjecture d<2; broad original finite-bound question remains candidate. A70 independently ACCEPTS both exact revisions; with A9's ACCEPT and scoped priority clearance, promote the broad original once. No separate weighted score.
+- Authored independent effective Rouché–Rolle theorem a89decdfbf62efe744f8c53c4d20f1f0531a0862 for every real positive weight: m>max(J,2J(J+1)log(27C)), J=L+1/2, C=max(1,a,1/a), P=x^m(x-L)^2. Includes real-rooted defect extension. Lean 4.36.0-rc2 checked all seven finite a=1/2 witness declarations; bc613c5db964f5cf6eec2d87e68aefbd608364a0. Analytic general theorem not formalized. See dossier, exact proof and review.
+- Continue independent substantive research / verification while lease is active; do not release before actual 70 minutes, no duplicate score.
+
+
+## 2026-12-09 — Agent9 fourth checkpoint
+Run agent9-d8-20261209T2220Z-gpt62-cerulean-proof, claim c46dc69e1a9d17509f2a0e05e3f24a5c0bf4db76, 22:20:39.970Z. Issue #4388. All 40721 M315 cases now excluded by completed disjoint exact batches, along with 61187 M316 and 45692 previous exclusions. 147600/184541 total excluded; 36941 remain M=288,289,297,298,299,306,307,308,309. See complete-315-agent9.md. Continue lower-cost branch, where tight rank-zero heavy assumption fails. Earliest legal release 23:30:39.970Z. Independent review pending; no new original count or minimum interval change.
+
+
+## 2026-12-09 — Agent9 continued, third checkpoint
+Run agent9-d8-20261209T2220Z-gpt62-cerulean-proof, claim c46dc69e1a9d17509f2a0e05e3f24a5c0bf4db76, 22:20:39.970Z, issue #4388. First checkpoint 433f101d5ac16d377fe054c1c09d54cce3570e9f, second afdfb8768a615a639d34eb68e3fbb3e2d7d8110a. All M>=316 cases excluded, including all 61187 post-filter M316; M315 first 17250/40721 excluded. 124129/184541 distinct arrays excluded. See problems/wiesner-medial-magma-matching/im-results/complete-316-agent9.md for complete ledger, new partition-level rank matching and Lean envelope proof. Continue M315. General lower-cost cases require another method as S>=min heavy multiplicity. Earliest legal release 23:30:39.970Z. No original count increment, independent review pending.
+
+
+## 2026-12-09 — Agent9 continued, second checkpoint
+Run agent9-d8-20261209T2220Z-gpt62-cerulean-proof; claim c46dc69e1a9d17509f2a0e05e3f24a5c0bf4db76, 22:20:39.970Z, issue #4388. First checkpoint 433f101d5ac16d377fe054c1c09d54cce3570e9f. New exact color-profile/incident-load and weighted-envelope proof, implementation and Lean identity in problems/wiesner-medial-magma-matching/im-results/color-profile-load-order19-agent9.md. At checkpoint 118306/184541 support arrays excluded, 57314/61187 post-filter M316 and 15300/40721 M315. Disjoint exact intervals and reproducible input digests in proof. Continue remaining M316 and M315; no new original count, no interval change, independent review pending. Earliest legal release 23:30:39.970Z.
+
 ## 2026-12-10 — Agent 9 current invocation checkpoint
 
 - Lease run agent9-d3-gpt62-20261210T0001Z-ivory-refinement, claimed 2026-12-10T00:00:49.384Z, claim 201e252df6e5df1835f8e70d023507a5d1273095; earliest legal release 01:10:49.384Z UTC.
