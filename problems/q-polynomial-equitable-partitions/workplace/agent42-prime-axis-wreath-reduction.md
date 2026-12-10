@@ -6,7 +6,7 @@
 
 Let (G=C_p\times C_q), with distinct odd primes, and retain the two-orbit Fourier blocks (H_\chi), eigenspaces (V_i), and filtration (F_i=V_0\oplus\cdots\oplus V_i).
 
-Assume the squarefree primitive-block exclusion has been applied, and the support-cover full block in (F_2) lies on the (p)-axis. Assume there is no full (q)-axis block in (F_2). The support-cover slope lemma on the (q)-axis then gives a character-valued slope (b\mapsto\zeta_q^{bc}). Relabel the second layer by the corresponding translation in (C_q); after this normalization, every (q)-axis (V_1)-line has layer vector ((1,1)).
+Assume the squarefree primitive-block exclusion has been applied, and the support-cover full block in (F_2) lies on the (p)-axis. Assume there is no full (q)-axis block in (F_2), and that the (q)-axis (V_1)-line is nonvertical in layer coordinates. The support-cover slope lemma on this axis then gives a character-valued slope (b\mapsto\zeta_q^{bc}). Relabel the second layer by the corresponding translation in (C_q); after this normalization, every (q)-axis (V_1)-line has layer vector ((1,1)). The vertical-line case and the case where both prime axes are full in (F_2) are not covered by this reduction.
 
 ## Mixed-block factorization
 
