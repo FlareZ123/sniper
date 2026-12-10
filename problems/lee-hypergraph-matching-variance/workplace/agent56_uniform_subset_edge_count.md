@@ -1,0 +1,118 @@
+# Edge counts in uniform vacancy sets: an exact benchmark for Q9.1
+
+## Statement
+
+Let (H=(V,E)) be a (k)-uniform, (d)-regular, linear hypergraph, with (|V|=n) and (|E|=m=nd/k). Choose (S\) uniformly from the (s)-subsets of (V), and let
+[
+A(S)=|\{e\in E:e\subseteq S\}|
+]
+be the number of hyperedges induced by (S). Write
+[
+q_j=\frac{(s)_j}{(n)_j},
+]
+where ((x)_j=x(x-1)\cdots(x-j+1)).
+
+Linearity and regularity determine the first two moments of (A(S)) exactly:
+[
+\mathbb E A=mq_k,
+]
+and
+[
+\mathbb E A^2
+=mq_k+nd(d-1)q_{2k-1}
+ +\bigl(m(m-1)-nd(d-1)\bigr)q_{2k}.
+]
+Consequently,
+[
+\boxed{
+\operatorname{Var}(A)
+=m(q_k-q_{2k})
++nd(d-1)(q_{2k-1}-q_{2k})
++m^2(q_{2k}-q_k^2).
+}
+\tag{1}
+]
+
+This benchmark depends only on (n,d,k,s), not on the particular linear hypergraph.
+
+## Proof of the exact formula
+
+For each edge (e), let (J_e=1_{\{e\subseteq S\}}). Then (A=\sum_e J_e), and a fixed (j)-set is contained in (S) with probability (q_j). Hence (\mathbb E A=mq_k).
+
+For the second moment, sum over ordered pairs of edges. The diagonal contributes (mq_k). By linearity, every distinct pair of intersecting edges shares exactly one vertex, and every such ordered pair is counted at its unique common vertex. There are exactly (nd(d-1)) such ordered pairs. Their union has (2k-1) vertices, so their contribution is (nd(d-1)q_{2k-1}). The remaining (m(m-1)-nd(d-1)) ordered pairs are disjoint and contribute (q_{2k}) each. This gives the displayed formula for (\mathbb E A^2); subtracting (m^2q_k^2) and regrouping gives (1).
+
+## Asymptotic consequence for the vacancy scale
+
+Fix (k\ge3), let (d\to\infty), and take (s/n=p) with (p=d^{-1/k}(1+o(1))). Linearity implies ((k-1)d\le n-1), so (s=np\to\infty), (1/p=o(n)), and (1/p^2=o(n)).
+
+For each fixed (j),
+[
+q_j=p^j\left(1-\binom j2\left(\frac1s-\frac1n\right)
++O_k(s^{-2})\right).
+]
+In particular,
+[
+q_{2k-1}-q_{2k}=p^{2k-1}(1-p)+O_k(p^{2k-1}/s),
+]
+and
+[
+q_{2k}-q_k^2
+=-k^2p^{2k}\left(\frac1s-\frac1n\right)
++O_k(p^{2k}/s^2).
+]
+Substitution into (1) gives
+[
+m(q_k-q_{2k})=\frac nk+o(n),
+]
+while the leading (n(1-p)/p) terms in the second and third summands cancel. Their remaining error is
+[
+O_k\left(\frac{n}{pd}+\frac1{p^2}\right)=o(n).
+]
+Therefore
+[
+\boxed{\operatorname{Var}(A(S))=(1+o(1))\frac nk.}
+\tag{2}
+]
+
+The cancellation in (2) is important: although the expected number of intersecting edge pairs inside (S) is of order (n/p), the negative covariance from disjoint edge pairs cancels that larger term.
+
+## Connection to the matching measure
+
+For a uniformly random matching at activity (1), let (U\subseteq V) be its uncovered set, (X=|M|=(n-|U|)/k), and (A(U)=|E(H[U])|), the number of addable edges. The conditional law is
+[
+\mathbb P(U=S\mid |U|=s)
+\propto Z(H[V\setminus S]),\qquad |S|=s,
+]
+so it is generally *not* uniform. Formula (2) must not be applied to this law without an additional argument.
+
+For the uniform (s)-subset law, the conditional mean benchmark is
+[
+\bar A_s=m\frac{(s)_k}{(n)_k},
+]
+with exact first difference
+[
+\bar A_{s+1}-\bar A_s
+=\frac{nd(s)_{k-1}}{(n)_k}
+=\frac{d(s)_{k-1}}{(n-1)_{k-1}}
+=(1+o(1))\frac1p
+]
+at (s/n=p=d^{-1/k}(1+o(1))).
+
+This suggests a distinct conditional-vacancy-set route to Q9.1. Put (Y=A(U)-X). The add/delete double count gives (\mathbb E Y=0) and
+[
+\operatorname{Cov}(|U|,Y)=n-\mathbb E|U|.
+]
+If one could establish, under the *matching-induced* conditional law given (|U|=s), both
+- (\mathbb E[\operatorname{Var}(A(U)\mid |U|)]=o(n/p)), and
+- the conditional regression (\mathbb E[Y\mid |U|=s]) has slope ((1+o(1))/p) throughout the typical window,
+
+then (Y) would be asymptotically determined by (|U|). Combined with the score-variance estimate (\operatorname{Var}(Y)=(1+o(1))n/p), this would yield
+[
+\operatorname{Var}(|U|)=(1+o(1))np.
+]
+
+The two conditional statements are open obligations here; the uniform-subset calculation alone does not establish them.
+
+## Research value and relation to other lanes
+
+This is separate from the switching/spectral and cavity/deletion approaches already claimed on Issue #4493. It isolates a concrete statistic, (A(U)), and identifies the cancellation that would make conditional-uniformity useful. It also gives an exact, design-independent benchmark against which any proposed conditional-vacancy-set approximation can be tested.
