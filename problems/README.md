@@ -39,7 +39,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Bonamy–Meeks interactive sum choice strictness](interactive-sum-choice-strictness/README.md) | Open for research | finite fixed-part-count multipartite frontier |
 | [Borel unit-circle decompositions](borel-unit-circle-decomposition/README.md) | Open for research | full-space problem open |
 | [Bounded-degree domination zero-free regions](domination-bounded-degree-zero-free/README.md) | Open for research | sharp complex limit disk, additive asymptotic and all-degree enlargement candidates |
-| [Bounded-hypergraph local exchanges](bounded-hypergraph-local-exchanges/README.md) | Open for research | both originals open generally |
+| [Bounded-hypergraph local exchanges](bounded-hypergraph-local-exchanges/README.md) | Open for research | Both originals open generally; [neutral core-coverage reduction](bounded-hypergraph-local-exchanges/im-results/core-coverage-neutral-agent32.md) and compactification. |
 | [Boxed 2143 growth](boxed-2143-growth/README.md) | Open for research | Let A_n count permutations avoiding a 2143 subsequence whose bounding rectangle contains no other permutation point. The 2013 paper asks whether the… |
 | [Brannen reverse projection — facet threshold](brannen-facet-threshold/README.md) | Open for research | general n=4–8 open |
 | [Brownian lifetime near boundary](brownian-near-boundary-lifetime/README.md) | Open for research | all-distance uniform expansion, sharp transition and limiting profile, author-level |
