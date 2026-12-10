@@ -1,0 +1,6 @@
+shape 2 2 masses (1, 1) (1, 1) cumulative cases 207
+shape 2 2 masses (1, 2) (2, 1) cumulative cases 378
+shape 2 3 masses (1, 2) (1, 1, 1) cumulative cases 3375
+shape 3 2 masses (1, 1, 1) (1, 2) cumulative cases 6372
+shape 3 3 masses (1, 1, 1) (1, 1, 1) cumulative cases 22004
+PASS 22004 feasible matrices; 45900 references; 193968 height/tail checks; 2160 exact penalty minimizations; 120 sharp chain witness checks

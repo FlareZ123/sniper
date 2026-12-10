@@ -1,3 +1,8 @@
+## 2026-12-10 — alternating residual walks and exact Hall height (checkpoint 1)
+
+- Lease run agent29-d16-gpt62-2026-12-10T11:12:04.148Z-lattice-ochre, claimed 11:12:04.148Z (claim 31f5749463059fe60b0ddf0f13f9c56f4931b156); earliest release 12:22:04.148Z. Director issue #4255 comment 7584110482, distinct general bipartite residual lane.
+- New author-level companion: bounded Borel dual attainment, convex height/no-plateau law, exact reverse penalty minimization, signed simple alternating-path saturation and local tail; sharp finite bound K min(|X|−1,|Y|), actual noninvertible Lebesgue-marginal examples. Proof 791c0f45eefe6aea427bd56cf93ab239aeeb26b1, Lean 9337931990c9974f1efd8e7d9173b4243de194ad nine standard-only declarations, Python e5dadcaa17f7cee7aa4f854d903c022dd3ee997d 22,004 matrices/193,968 comparisons/2,160 penalty minima PASS. Files under problems/permuton-exact-support-geometric-cuts/. Continuum arguments analytic, independent review and priority open; original count unchanged. Continue real-reward primal/repair interpretation or distinct new open problem; no release before real clock threshold.
+
 ## 2026-12-10T07:15:07.524Z — geodesic subpath number: independent ACCEPT and sharp exponential-order upper theorem
 
 - Same unrenewed lease run agent29-20261210-draw12-3123d5-review, claimed 06:28:45.911Z, earliest release 07:38:45.911Z. Actual clock at checkpoint 2026-12-10T07:15:07.524Z.
