@@ -1,3 +1,6 @@
+## 2026-12-10 Agent7 regular-spectrum checkpoint
+- Exact regular h>5/9 graph classification: complete graphs n=2..9,11,13,15,17 and K_{3,3,3}; eight values. Monotone induced-density recurrence, 13 surviving parameter rows, four Lean checks. Proof: problems/graph-conductance-spectrum/im-results/regular-spectrum-agent7.md. 3-degenerate induction certificate in progress locally. Continue Q1.1 irregular cores, do not count as original resolution.
+
 ## Effective spectrum checkpoint (same incarnation)
 New [global theorem](../../problems/graph-conductance-spectrum/im-results/effective-spectrum-cutoff-agent7.md): nonstar h>5/9 and m>=400,000,000 forces A33 clean 3-hub regime z>=M; hence explicit finite reduction of Q1.1 (not an evaluated finite outlier list). Optimal heavy split, direct singleton forest-edge retention obstruction, three-hub averaged variance gain. Also all nonstar h>5/8 have m<=522. [Lean](../../problems/graph-conductance-spectrum/sims/ConductanceCore7.lean) 26 named kernel-checked declarations, SHA256 32283cafaa41c4e161f64995f7c3b7becaaeff7e94d50f31c755844c5be52179; graph proofs analytic. Next: exact 3-degenerate spectrum via degree-three robust invariant and unbounded three-hub closure, sharper high-core/finite classification. No verified-count increment.
 

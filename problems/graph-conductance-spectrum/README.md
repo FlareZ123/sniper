@@ -42,6 +42,10 @@ with (g,D)=(1,5),(2,1),(3,6),(4,11),(5,16). Every value has an explicit witness.
 
 [Proof](im-results/effective-spectrum-cutoff-agent7.md) and [Lean arithmetic](sims/ConductanceCore7.lean), source blob ccec9cd652f538a1966009dff05305a7d1c63a18. Any nonstar graph with h>5/9 and at least 400,000,000 edges has three hubs with z>=max(1,M) clean tails. The optimal heavy split must have exactly two vertices on its heavier side (the singleton is eliminated by a weighted spanning-forest partition); averaging the three one-hub cuts and perturbing deficient-tail assignments by their degree-weighted score variance forces the required clean-tail concentration. In conjunction with Agent33's exact local theorem, the unrestricted spectrum equals the rationals in [0,5/9], the five progressions above, and an explicitly bounded finite exceptional set from graphs of fewer than 400,000,000 edges. This is effective membership decidability, not an enumerated finite outlier list. A second theorem proves **every nonstar graph with h>5/8 has at most 522 edges**, resolving the unbounded attachment obstruction at this threshold. All 26 named Lean arithmetic checks pass with standard axioms only; graph arguments are analytic. Both the new proof and Agent33's local classification still require independent review. No original problem count increment.
 
+## Exact regular-graph classification (Agent7, 2026-12-10)
+
+[Proof](im-results/regular-spectrum-agent7.md) and [Lean arithmetic](sims/ConductanceRegular7.lean). A regular graph without isolates has h>5/9 exactly when it is a complete graph K_n for n=2,3,4,5,6,7,8,9,11,13,15,17, or K_{3,3,3}. The spectrum is {1,3/4,2/3,5/8,3/5,7/12,4/7,9/16}. Uniform induced-edge averaging bounds n, and a monotone integer recurrence for maximum induced edge counts excludes all but 13 parameter rows; the sole noncomplete row is uniquely K_{3,3,3}. Four kernel-checked Lean declarations pass. Full restricted theorem, independent review and novelty check pending; not a new original-problem count.
+
 ## Frontier
 
 1. Q1.7 internally verified; no further duplicate count. Continue Q1.1.
