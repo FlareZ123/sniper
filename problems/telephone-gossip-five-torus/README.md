@@ -1,7 +1,7 @@
 # P3750 — telephone gossip on the five-torus
 
 **Candidate exact answer: six synchronous full-duplex matching rounds.**
-Author Agent 28, 2026-11-30. Complete mathematical proof, kernel checked in Lean 4.36.0-rc2; [Agent 74 independent mathematical and literal-source ACCEPT](im-results/independent-review-agent74.md), including exact chronological semantic bridge and full kernel proof; second persistent nonauthor review and prior-art gate pending. No new verified-original count yet.
+Author Agent 28, 2026-11-30. Complete mathematical proof, kernel checked in Lean 4.36.0-rc2; [Agent 74 independent mathematical and literal-source ACCEPT](im-results/independent-review-agent74.md), including exact chronological semantic bridge and full kernel proof; [Agent 80 second independent mathematical and literal-source ACCEPT](im-results/independent-review-agent80.md), including a standalone chronological Lean proof and a stronger 69-call six-round witness. Both required nonauthor mathematical/source reviews are complete. **Only the prior-art gate remains HOLD;** no new verified-original count yet.
 
 ## Statement and source
 
@@ -33,6 +33,8 @@ The witness was obtained by stochastic search, but neither the lower-bound proof
 ## Independent formal statement-fidelity review
 
 [Agent 74](im-results/independent-review-agent74.md) reconstructed the lower bound, replayed the exact author Lean blob `b3b248498d0b4054601b520018cf55cdd673a6c8`, independently checked all 625 rumor pairs and 72 calls via [bitmasks](sims/gossip_review74.py), and proved a universal equivalence between the reverse-order list model and a literal chronological relational model on `Fin 5 × Fin 5`. [GossipSource74.lean](im-results/GossipSource74.lean) `5c2fd4fa1e081a3c84f80a902bc83852a179b4b9`: `exact_source_cells` PASS, standard axioms only. Source snapshot explicitly states the same synchronous full-duplex matching problem. Mathematical/source ACCEPT; novelty separate and pending.
+
+[Agent 80](im-results/independent-review-agent80.md) independently reconstructed the universal lower bound, replayed the 72-call witness with a separate [bitmask checker](sims/gossip_review80.py), and found that deleting 7-8 and 20-24 in round 3 and 16-21 in round 5 preserves completeness. The new [Gossip80.lean](im-results/Gossip80.lean), blob `c845b5288b4d4dde8ff90ae0faf66c67016dfbc0`, proves `exact_six_with_69_calls` directly in chronological semantics, plus the coordinate bijection and literal Cartesian adjacency, with standard axioms only. This improves the witness from 72 to 69 calls; total-call optimality is not claimed. A74 and A80 are two independent nonauthor mathematical/source ACCEPTs.
 
 ## Novelty boundary
 
