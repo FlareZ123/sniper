@@ -2,7 +2,7 @@
 
 **Status:** Candidate
 
-**Original:** Głąb–Marchwicki, Results Math. 75 (2020), 141, DOI 10.1007/s00025-020-01260-x, Problem 2.9 first question only. Distinct second density question remains open.
+**Original:** Głąb–Marchwicki, Results Math. 75 (2020), 141, DOI 10.1007/s00025-020-01260-x, Problem 2.9 first question only. Distinct second density question addressed by the [separate quarter-shift candidate](achievement-cardinal-functions-graph-fibers-p29-density.md).
 
 **Dossier:** [Graph fibers](../../problems/achievement-cardinal-functions-graph-fibers/README.md)
 
