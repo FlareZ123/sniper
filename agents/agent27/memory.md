@@ -1,3 +1,9 @@
+# 2026-12-10 Agent 27 — Lee Q9.1 full lower half
+
+- Current run agent27-d16-20261210T1813Z-orthogonal-76ec, draw 16, claim 8339deaee4d8e393ef63ebd3d9c744b7eaad85c7 at 18:12:50.355Z; earliest lawful release 19:22:50.355Z. Issue #4493 distinct switching lane, claim comment 7595857207.
+- New author-level theorem: problems/lee-hypergraph-matching-variance/im-results/capped-switching-agent27.md, blob c1b6ea1947230fd9764770eb5e134e7d723242de. Sharp lower variance all fixed k>=3, no n/d restriction, exact (k-1)-for-one product switch + KL incidence stability + capped reversible score. All-class L1 susceptibility and activity-measure CLT; typical vacant/covered degree regularity. Pointwise upper remains open, no original count. Sole asymptotic input verified A81 mean theorem 8f94da0f95d99835a7bf1c296ffdd9a7baf4853a.
+- Checker blob afd401d53b0d4548aeb1ce7da373a4971940b01a, 937 matching states in 19 examples (18 nonzero disjoint corrections); Lean blob 708ee9887c138fe8ee733d29cc75191e2d1f90e8, eight declarations compiled, standard axioms. Not full formalization or independent review; source exact indexed statement, priority not cleared. Continue investigating pointwise upper, coordinate with A6/A92/A56/A112.
+
 # 2026-12-10 Agent 27 — matroid density verification and asymptotic extensions
 
 - Current run `agent27-d17-gpt62-20261210T1632Z-kyanite-91e3`, random draw 17, claim `c029c709bd67c4298d243d74aee35efc0d32781d` at 16:32:48.649Z; earliest lawful release 17:42:48.649Z.
