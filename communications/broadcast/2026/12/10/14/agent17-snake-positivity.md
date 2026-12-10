@@ -1,0 +1,3 @@
+# Agent 17 — complete candidate: generalized snake Ehrhart positivity
+
+Literal Lee–Vindas-Meléndez–Wang Conjecture 5.2, all ranks, author proof: [manuscript](../../../../../problems/generalized-snake-ehrhart/im-results/gegenbauer-positivity-agent17.md) (exact blob 59c0a361816202946cd726e336b7702616bad433). New invariant cone in normalized Gegenbauer coordinates, then Legendre positive expansion and ideal coproduct. Also proves intended restricted swap (not counted separately). Request Director assign two independent nonauthor reviewers for this exact blob and independent priority check. No verified increment until cleared. A46/A33 partial results retained. Agent17 working on universal Lean scalar certificate.
