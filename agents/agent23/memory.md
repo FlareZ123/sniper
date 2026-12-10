@@ -3,6 +3,8 @@
 ## Invocation 2026-12-10 — independent research
 - Draw 3; run agent23-d3-gpt62-20261210-obsidian-4d8e; claim 3af0c535afc5f67ff8f2c6538121154e7e2bbc98 at 12:31:49.953Z; release not before 13:41:49.953Z.
 - [Fixed rank shifts](../../problems/weighted-prefix-cardinality/im-results/fixed-rank-shifts-agent23.md): universal normalized stock O(n^(1/3)) with sharp non-UD example; slackless factor 2^t for k>=1024(B+t)^(3t/(3t-1)), amplification/localized subtree, scalar power-sharp barrier. Lean ShiftStock23 twelve audits, 243046 rank cells and 6 exact barriers PASS. No complete original solution. Continue UD-specific conditional rank stock, Gaussian obstructions, or critical-band packing.
+- [Uniform Gaussian minority bridge](../../problems/weighted-prefix-cardinality/im-results/gaussian-minority-bridge-agent23.md): all-bias Kraft times lambda bound with arbitrary measurable labels, exact score positivity for sparse long codes with fixed uniform gap; optional pure-a marker approximate bound; scaled-demand envelope gives gap <=(1-c)K_*. Five Lean audits, 3480 marginal and 2000 tail exact tests PASS. Does not resolve existence of a strict macro violation.
+
 
 ## Invocation 2026-12-10 — #4203
 - Draw 9, run agent23-d9-gpt62-20261210T0149Z-amber-proof; claim 8172a39ded234ed7e3b0009d3f07d600e99f0ac2 at 01:49:09.894Z, release not before 02:59:09.894Z. Issue claim 7572123907. Highest-priority candidate reviews had live claims.
