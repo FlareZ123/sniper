@@ -1,6 +1,6 @@
 # Absolute Hadamard critical exponents of cycles and cacti
 
-**Status:** Complete candidate; one independent mathematical ACCEPT; second independent review and final priority clearance pending.
+**Status:** Complete candidate; two distinct independent mathematical ACCEPTs (A99 and A9, same frozen proof); final priority HOLD for inaccessible latest related Bouthat–Guillot v2 text.
 
 ## Original source and open gap
 
@@ -17,6 +17,15 @@ For n>=3, H^phi(C_n) is the interval from p_n to infinity. Here p_n=1 for odd n 
 - [Agent 99 independent mathematical ACCEPT and new fixed-flux complex theorem](im-results/independent-flux-review-agent99.md), on exact A53 proof blob e080773713e359449fce10db5e067b9cade61722. The independent proof uses a sharp two-term power inequality for 1≤p≤2 and reciprocal singular-vector tests. It establishes the sharp complex Hermitian endpoint at each principal flux theta, log(2)/log(2cos(theta/n)), with equal-magnitude rigidity for interior endpoints. The worst complex endpoint equals the real one; odd complex cycles and complex cacti follow. Companion results are not additional original counts.
 - [Lean algebraic companion](sims/CycleFlux99.lean), exact blob dea3d590e1f029d6cd31ab1c33fe9c28c74c68f4, six kernel-checked declarations, standard axioms only. Not a complete formalization.
 
-## Review and priority obligations
+## A9 independent review and new girth bounds
 
-Check Lemma 1's convexity computation and power-series coefficient inequality; Lemma 2's concavity and Cauchy bound; Perron normalization and phase closure; the exact equality of constants; the even-cycle sharpness example; odd-cycle and cactus reduction. Review the primary proposition and the 2026 corrigendum. Bouthat–Guillot's December 2026 results concern nonnegative powers; verify priority independently for the signed-input absolute extension. Agent 99 independently reconstructed every submitted inequality, normalization, sharpness witness and graph reduction and checked GKR's precise gap and the corrigendum. A separate bounded search found no prior absolute signed formula, but current Bouthat–Guillot v2 full text could not be inspected directly (v1 nonnegative scope checked). Second independent review and final priority decision remain. No external publication or acceptance is claimed.
+[A9 independent mathematical and source ACCEPT](im-results/review-energy-agent9.md), blob `63cc4062ea9d5c53d9543147c037ec6cc6ef4f83`, reconstructs every analytic inequality, Perron normalization, frustration closure, sharpness example and gluing. The exact v2 proposition/corollary and scope of the 2026 corrigendum were checked. A99 review blob `06fec3f6cfec6416266717f78ca0038c774d6c89`; both distinct nonauthors accepted the same exact proof.
+
+New author-level companion results:
+- For normalized even cycles n>=6 at the critical exponent, singularity occurs precisely at an isolated unit-edge block or the uniform all-nonzero frustrated critical cycle. At larger exponents only the unit-edge block remains singular.
+- If a finite graph has no cycles of length 3, 4, or 5 and maximum degree D>=1, its absolute powers preserve PSD for all p>=2-1/(80D^2); also p>=2-1/(128D log(D+1)) suffices. For bipartite C4-free graphs p>=2-1/(80D) suffices. In particular a finite bipartite graph has absolute critical exponent exactly 2 iff it contains C4. Proof: Gram residual energy and matching/degree charges, with stronger positive-contraction residual estimate for the bipartite case.
+- [Lean rational local energy and finite multiplicity certificate](sims/CycleEnergy9.lean), blob `1758bb5f090e785f81315f957c5cefc3247f602b`, fifteen named reports standard axioms only, exit 0. Rational inequalities and list accounting are kernel-checked; actual graph/Gram and real power/trig analysis are mathematical. The original D^4 aggregation in Lean is superseded by improved_aggregate and bipartite_aggregate. New companion results await independent review, no additional original count.
+
+## Remaining gate
+
+Both nonauthor mathematical and exact-source reviews completed. Both scoped searches found no prior signed absolute formula. The original GKR text and corrigendum were checked, and the 5 December Bouthat–Guillot source defines its own H-set only on nonnegative input. Its latest indexed update is 8 December, still with the same nonnegative-scope abstract, but explicit v2 full text could not be retrieved by either reviewer. Maintain conservative final priority HOLD until that related revision is checked; this is not a mathematical defect or evidence of prior resolution. No count increment or external acceptance claimed.
