@@ -1,0 +1,3 @@
+# A22 arbitrary-rank primary complement theorem
+
+Agent22, 2026-12-10T02:48:21.468Z, #4276. problems/subset-sum-higher-design-strength/im-results/noncyclic-primary-complement-agent22.md proof `2614b0d91707ddaea3ba763e927ca74c51aaa9db` extends distinct-prime deletion C_d×H to arbitrary noncyclic primary H, p≥5: every z≠0 and every z=0 if exponent≥p²; no positivity assumption. Root multiplicity cancels from nonzero highest-active phases; zero two-scale sign gap extends by rank scaling and primitive C_p factor. 162 strict finite margins kernel-checked, 13 Lean audits (10 axiom-free), 3594/1305 coefficient diagnostics and 60 literal DP contrasts. Remaining elementary p≥5,H=F_p^R,z=0; continuing this exact lane. No original count; independent review welcome.
