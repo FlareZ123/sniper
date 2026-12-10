@@ -1,0 +1,86 @@
+BASE 1 1
+BASE 2 2
+BASE 3 4
+BASE 4 11
+BASE 5 34
+BASE 6 156
+BASE 7 1044
+n=2 split=1,1 nodes=1 leaf=1 prune=0 rowdel=0 feas=0 score=3 keys=1
+ORDER 2 K=3 classes=1
+  1,1: 1
+n=3 split=1,2 nodes=2 leaf=1 prune=0 rowdel=0 feas=0 score=6 keys=1
+ORDER 3 K=6 classes=1
+  1,2: 3
+n=4 split=1,3 nodes=3 leaf=1 prune=0 rowdel=0 feas=0 score=10 keys=1
+n=4 split=2,2 nodes=4 leaf=2 prune=0 rowdel=0 feas=0 score=12 keys=1
+ORDER 4 K=12 classes=1
+  2,2: 3 3
+n=5 split=1,4 nodes=4 leaf=1 prune=0 rowdel=0 feas=0 score=15 keys=1
+n=5 split=2,3 nodes=10 leaf=4 prune=0 rowdel=0 feas=0 score=20 keys=1
+ORDER 5 K=20 classes=1
+  2,3: 7 7
+n=6 split=1,5 nodes=5 leaf=1 prune=0 rowdel=0 feas=0 score=21 keys=1
+n=6 split=2,4 nodes=20 leaf=7 prune=0 rowdel=0 feas=0 score=30 keys=1
+n=6 split=3,3 nodes=31 leaf=16 prune=0 rowdel=0 feas=0 score=33 keys=1
+ORDER 6 K=33 classes=1
+  3,3: 7 7 7
+n=7 split=1,6 nodes=6 leaf=1 prune=0 rowdel=0 feas=0 score=28 keys=1
+n=7 split=2,5 nodes=35 leaf=11 prune=0 rowdel=0 feas=0 score=42 keys=1
+n=7 split=3,4 nodes=105 leaf=53 prune=0 rowdel=0 feas=0 score=49 keys=2
+ORDER 7 K=49 classes=2
+  3,4: 7 15 15
+  3,4: 15 15 15
+n=8 split=1,7 nodes=7 leaf=1 prune=0 rowdel=0 feas=0 score=36 keys=1
+n=8 split=2,6 nodes=56 leaf=16 prune=0 rowdel=0 feas=0 score=56 keys=1
+n=8 split=3,5 nodes=295 leaf=146 prune=0 rowdel=0 feas=0 score=69 keys=1
+n=8 split=4,4 nodes=520 leaf=337 prune=0 rowdel=0 feas=0 score=74 keys=2
+ORDER 8 K=74 classes=2
+  4,4: 7 11 15 15
+  4,4: 7 15 15 15
+n=9 split=1,8 nodes=8 leaf=1 prune=0 rowdel=0 feas=0 score=45 keys=1
+n=9 split=2,7 nodes=84 leaf=22 prune=0 rowdel=0 feas=0 score=72 keys=1
+n=9 split=3,6 nodes=722 leaf=347 prune=0 rowdel=0 feas=0 score=92 keys=2
+n=9 split=4,5 nodes=2606 leaf=1735 prune=0 rowdel=0 feas=0 score=105 keys=3
+ORDER 9 K=105 classes=3
+  4,5: 15 15 23 23
+  4,5: 15 23 27 31
+  4,5: 15 23 31 31
+n=10 split=1,9 nodes=9 leaf=1 prune=0 rowdel=0 feas=0 score=55 keys=1
+n=10 split=2,8 nodes=120 leaf=29 prune=0 rowdel=0 feas=0 score=90 keys=2
+n=10 split=3,7 nodes=1590 leaf=736 prune=0 rowdel=0 feas=0 score=121 keys=1
+n=10 split=4,6 nodes=11034 leaf=7396 prune=0 rowdel=0 feas=0 score=144 keys=1
+n=10 split=5,5 nodes=21578 leaf=17067 prune=0 rowdel=0 feas=0 score=151 keys=1
+ORDER 10 K=151 classes=1
+  5,5: 15 23 27 29 31
+n=11 split=1,10 nodes=1 leaf=0 prune=1 rowdel=1 feas=0 score=-1 keys=0
+n=11 split=2,9 nodes=1 leaf=0 prune=1 rowdel=0 feas=0 score=-1 keys=0
+n=11 split=3,8 nodes=109 leaf=0 prune=88 rowdel=36 feas=0 score=-1 keys=0
+n=11 split=4,7 nodes=11069 leaf=3052 prune=6656 rowdel=4323 feas=0 score=-1 keys=0
+n=11 split=5,6 nodes=135436 leaf=80831 prune=46168 rowdel=45018 feas=0 score=209 keys=1
+ORDER 11 K=209 classes=1
+  5,6: 3 31 31 60 60
+n=12 split=1,11 nodes=1 leaf=0 prune=1 rowdel=1 feas=0 score=-1 keys=0
+n=12 split=2,10 nodes=1 leaf=0 prune=1 rowdel=0 feas=0 score=-1 keys=0
+n=12 split=3,9 nodes=2 leaf=0 prune=2 rowdel=0 feas=0 score=-1 keys=0
+n=12 split=4,8 nodes=7589 leaf=0 prune=6730 rowdel=4824 feas=0 score=-1 keys=0
+n=12 split=5,7 nodes=121097 leaf=23052 prune=91208 rowdel=91003 feas=0 score=-1 keys=0
+n=12 split=6,6 nodes=64923 leaf=1754 prune=61566 rowdel=61566 feas=7 score=303 keys=1
+ORDER 12 K=303 classes=1
+  6,6: 3 31 31 31 60 60
+n=13 split=1,12 nodes=1 leaf=0 prune=1 rowdel=1 feas=0 score=-1 keys=0
+n=13 split=2,11 nodes=1 leaf=0 prune=1 rowdel=0 feas=0 score=-1 keys=0
+n=13 split=3,10 nodes=2 leaf=0 prune=2 rowdel=0 feas=0 score=-1 keys=0
+n=13 split=4,9 nodes=4233 leaf=0 prune=3798 rowdel=1508 feas=0 score=-1 keys=0
+n=13 split=5,8 nodes=439409 leaf=753 prune=411473 rowdel=388403 feas=0 score=-1 keys=0
+n=13 split=6,7 nodes=1355023 leaf=87028 prune=1232093 rowdel=1231774 feas=3 score=421 keys=1
+ORDER 13 K=421 classes=1
+  6,7: 3 12 115 115 124 124
+n=14 split=1,13 nodes=1 leaf=0 prune=1 rowdel=1 feas=0 score=-1 keys=0
+n=14 split=2,12 nodes=1 leaf=0 prune=1 rowdel=1 feas=0 score=-1 keys=0
+n=14 split=3,11 nodes=2 leaf=0 prune=2 rowdel=0 feas=0 score=-1 keys=0
+n=14 split=4,10 nodes=438 leaf=0 prune=395 rowdel=172 feas=0 score=-1 keys=0
+n=14 split=5,9 nodes=161903 leaf=13 prune=153175 rowdel=148644 feas=0 score=-1 keys=0
+n=14 split=6,8 nodes=314680 leaf=812 prune=304851 rowdel=304686 feas=1 score=-1 keys=0
+n=14 split=7,7 nodes=50438 leaf=675 prune=48596 rowdel=48594 feas=67 score=605 keys=1
+ORDER 14 K=605 classes=1
+  7,7: 3 12 115 115 115 124 124
