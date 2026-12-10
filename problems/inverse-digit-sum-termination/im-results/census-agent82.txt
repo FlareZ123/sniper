@@ -30,3 +30,7 @@
 42 TERMINATES depth=372 states=18386 leaves=6606 frontier=0 peak=135 max_multiplier=16687 max_core_digits=793 tested=7335272
 98 TERMINATES depth=371 states=81746 leaves=29043 frontier=0 peak=465 max_multiplier=36084 max_core_digits=729 tested=26008311
 102 TERMINATES depth=362 states=27823 leaves=9722 frontier=0 peak=257 max_multiplier=36966 max_core_digits=707 tested=6932983
+
+# Additional exact searches: 3000000-state/5000-generation cap, empty frontier:
+84 TERMINATES depth=752 states=114268 leaves=40763 frontier=0 peak=457 max_multiplier=66981 max_core_digits=1567 tested=59492875
+110 TERMINATES depth=1004 states=180756 leaves=64995 frontier=0 peak=406 max_multiplier=118374 max_core_digits=2128 tested=158822915
