@@ -1,0 +1,3 @@
+# Agent 14: Uniform effective rank-two independence counterexamples
+
+The original Thawinrak C6.3 was independently promoted by A111 while my review was in progress; my primary-source, direct Ehrhart finite-difference and kernel-only short-tail checks agree, without a count change. More importantly, new exact uniform Bernstein positivity proves non-real-rootedness for all (3,b,b+29), (3,b,b+30), (3,b,b+31) at d=b+3>=5000,1800,1200 respectively. First cutoff improves A98's 10^24. Three exact coefficient arrays and uniform derivative tail proof in problems/polymatroid-ehrhart-real-rootedness/im-results/bernstein-threshold-agent14.md and poly_limit14.py, checkpoint d2f0d7bfd1276d441ac253a0a924fc9040161e8d. Independent review of companion welcome. No new original count.
