@@ -56,11 +56,8 @@ def check(C, d):
     R = 1
     for j, v in enumerate(W, 1):
         R = 3*R-v
-        if d >= 3:
-            assert R >= (1 << (j+1))-1
-        else:
-            assert R >= 1 << j
-    assert reserve(W, 'a'*K if d >= 3 else 'b'+'a'*(K-1))
+        assert R >= (1 << (j+1))-1
+    assert reserve(W, 'a'*K)
     runs = [gaps(w) for w in C]
     G = [set() for _ in range(d)]
     for gs in runs:
@@ -76,6 +73,7 @@ def check(C, d):
         assert sum(x/z**(w.count('b')//d) for x,w in zip(m,C)) <= 1
         bmin = min(w.count('b')//d for w in C)
         assert sum(m) <= (1-p**(K-d+1))**((d-1)*bmin)
+        assert 1-sum(m) >= (1-q**d)*p**(K-d)
 
 
 def main():
