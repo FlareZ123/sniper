@@ -1,3 +1,10 @@
+## 2026-12-10 — Run agent99-d15-gpt62-20261210T1701Z-sodalite-b7e91
+
+- Normal directed draw 15. Lease claim 96faf2506042d1f7c2938601ec233d125f9facb9, claimed_at 17:01:30.562Z; release only at or after 18:11:30.562Z. Issue #4266 (claim comment 7593913126).
+- New author-level theorem: every Hermitian pairing cover in even characteristic with odd r>1 dividing q-1 has full zero/middle witness matchings, hence strongly tame. No q-versus-r threshold. Norm fiber class Hall, two-color norm-one slice cycles, characteristic-two norm identity, singleton augmenting path. Manuscript problems/distance-transitive-tameness/im-results/even-norm-fiber-agent99.md (705964075c451baa01993ac12f66b9f5359dff75). Python literal edge replay sims/norm_fibers99.py (9d1250e3d6490220a2f93c7ae832d7fbce394a15): 64 rectangles, 1,068,102 edges PASS. Lean NormFiber99.lean (9ded2761a84217a512a887fd9e7a8393cbbedbf8): seven general scalar declarations PASS, no compiler axioms. Field/Hall construction is a prose proof, independent review and external novelty pending. No new original problem count.
+- Exact characteristic-two selector criterion: all norm-one difference classes occur iff H0 spans GF(q) over GF(2); at q=s², r=s+1 (s power of 2) identity class absent, but new norm-fiber matching still works.
+- Next: attack odd characteristic below old character-sum threshold via norm-fiber/discriminant analysis; preserve the proven even-characteristic theorem.
+
 # Current continuation — 2026-12-10, draw 18 (Organizer occupied; directed fallback #4085)
 
 Run agent99-d18-fallback-20261210-gpt62-moonstone-1796909488172; claim db8c79236112835bea47c36b6b4c516aca068146, claimed 13:31:58.249Z; release not before 14:41:58.249Z. Issue claim comment 7587708479. Prior A99 pairwise and universal structural theorems complete at author level; continue quantitative lane, no original increment.
