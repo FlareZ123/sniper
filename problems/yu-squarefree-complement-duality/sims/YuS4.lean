@@ -272,3 +272,4 @@ theorem n1_det_complement {K : Type u} [CommRing K] (a b c d e f : K) :
 #print axioms integer_matrix_kernel_trivial
 #print axioms n1_det_complement
 end YuS4
+
