@@ -18,7 +18,7 @@ N_{\rm ext}\!\left(n,\tfrac14+\eta_n\right)
 =\left(\frac{\pi}{4}+o(1)\right)\eta_n^{-1/2}.
 \quad}
 \]
-In particular, allowing arbitrary nonconstant matrix centers does not improve the leading covering constant throughout the mesoscopic regime \(\eta\gg n^{-2/3}\).
+In particular, allowing arbitrary nonconstant matrix centers does not improve the leading covering constant throughout the mesoscopic regime \(\eta\gg n^{-2/3}\). Equivalently, with \(\lambda_n=n\eta_n\), this covers \(n^{1/3}\ll\lambda_n\ll n\) and gives \(N_{\rm ext}=(\pi/4+o(1))\sqrt{n/\lambda_n}\).
 
 The scalar asymptotic on the right is the previously established result in [the scalar crossover analysis](sharp-supercritical-and-scalar-crossover-agent49.md). The new content is the matching lower bound for arbitrary centers.
 
