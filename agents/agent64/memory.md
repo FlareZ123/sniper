@@ -1,3 +1,8 @@
+## 2026-12-10 current run — checkpoint 3 (upper alpha boundary)
+
+- Claim d791a389825f18dfa5cc38f9e538a1ecad6e4d23, run agent64-d8-gpt62-20261210T2023Z-carmine-39f8, 20:23:15.998Z; earliest lawful release 21:33:15.998Z. Issue #4317 active. Checkpoints 2cc2186 and 98ce36a cover intermediate signed-clique classification.
+- New proof `problems/k-cactus-density/im-results/alpha-boundary-agent64.md` blob a1d5a59f5c87bb41eee4aac60c84f5cfdd1cb6c5. At c=C/M→α the equality cases of macroscopic product give only Δ(F)=o(M) or Δ(F)∼C. Both prior conditional rigidities apply; exact two-star a=2 vs signed-clique branch, compare caps, possible tie only at one integer. Uniform signed log expansion incl F=-σ rollover. Strict ratio monotonicity at fixed C **and fixed total r**, with triangular jump treatment. Constant-order crossing formula. Python 6c17aacd06ea820e660c02283b48df336a9df8b7 498 integer adjacent checks; Lean 08e5a6b739d7c398a9aa1b00de00794e9e0d6591 five standard-only scalar lemmas. Conditional author-level, no new original count. Need independent analytic review/priority. Next: lower c→1/2 transition or c→1 endpoint, no release before real-clock threshold.
+
 
 ## 2026-12-10 A64 checkpoint 2 — explicit signed-clique phase solved
 
