@@ -17,7 +17,10 @@ general_2_32.txt	1	182	182	546	0	0	one_outlier_strong77.cpp	e5c3008dcd3324bc720e
 general_2_32.txt	183	222	40	120	0	0	one_outlier_strong77.cpp	e5c3008dcd3324bc720effd12c08deee7d555c91	0724dfeaf773c565c6e59c4abb3a73e15c12ea2951e5442d8b55b05c9fd76857
 general_2_22.txt	1	6	6	36	0	0	one_outlier_affine77.cpp	2160771f9db6b5c09bbde4835112f6ad7888c915	7e60695db488661321128177ac4202fe1d39a4bef7bd0fb2457158eecee8b909
 general_2_3.txt	1	3	3	15	0	0	one_outlier_affine77.cpp	2160771f9db6b5c09bbde4835112f6ad7888c915	2435e176dd30fc6884a8fb61dd7681d25d961a7692a8931a1a58e2b5fb8de9f0
-# totals	3627	8556	42275	42275
+marked_222.txt	55	56	2	14	0	0	marked_crt77.cpp	f50abc69adaa58b5a967d68c272ca1a961762d70	e175ef17b67b01ce4ef970de32f21886e17d92bc99176a3014ac323d51a2114e
+marked_222.txt	57	89	33	231	0	0	marked_direct77.cpp	cf90b3443b619d02d31a3afb5abf2631f6a3ea6a	19796102f083801876b413c039db6e65f63be5e47716e7435aa6f6de1e1cb85e
+marked_222.txt	100	117	18	126	0	0	marked_direct77.cpp	cf90b3443b619d02d31a3afb5abf2631f6a3ea6a	05f4ef694924ae8c21eb7421e713d514a1ea56ef0cc7f90a401c891373b7c894
+# totals	3680	8927	42275	42275
 # pending	general_1_2.txt	2	1-2
 # pending	general_1_22.txt	19	1-19
 # pending	general_1_3.txt	6	1-6
@@ -28,4 +31,3 @@ general_2_3.txt	1	3	3	15	0	0	one_outlier_affine77.cpp	2160771f9db6b5c09bbde48351
 # pending	general_2_none.txt	1	1-1
 # pending	general_3_3.txt	2	1-2
 # pending	general_3_32.txt	19	1-19
-# pending	marked_222.txt	53	55-89,100-117
