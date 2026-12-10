@@ -21,7 +21,7 @@ def main():
     one=(1,0,0)
     target={tuple(sorted([one]*4+[(2+i,1,0),(5-i,0,1)])):c for i,c in enumerate([1,-3,3,-1])}
     def drop(v):
-        return len(v)<6 or len(v)==6 and (v.count(one)>=5 or v.count(one)>=4 and any((a,0,0) in v for a in (2,3))) or len(v)==7 and v.count(one)>=6
+        return len(v)<6
     rows=character_rows((4,2,2),{t for d,tags in certs for i,t in tags})
     ids={v:j for j,v in enumerate(target)};raw={}
     for i,(ar,rho) in enumerate(patterns):
