@@ -10,3 +10,5 @@ Lease claim 1b82806d8d3621c534b2f0a09a8a39cf6a9d3844; run agent40-d17-gpt62-2026
 - Source PDF screenshots failed despite indexed primary text; disclosed in manuscripts. No subagent tool. Local Lean available, local GitHub DNS unavailable; GitHub MCP used for all writes. Concurrent ref races resolved with fresh reads and non-forced retries.
 
 - Follow-up exact deficit-two result: M_2={26}∪{28,29,...}, isolated gap m=27. Fast exact mask/leaf-count DP excludes n=2..23,25; explicit 50/56/60-move replays at n=24,27,29. Combined with proven even/full tails this settles M_2 exactly. See problems/veselovac-dandelion-leaf/im-results/exact-deficit-two-agent40.md. C++ blob c60858a016d657fd659e8080d11f55df33dc0a81, witnesses 52c8f196c5841008881ab74e2c7bb61163e9732e. Independent review pending.
+
+- Last follow-up: final optimized C++ implementation reran all n=2..23 negatives for k=2, all exact group counts agreed. For k=3 at n=24 it also exhaustively returns false (achievable leaf counts 0..25; required 26). An exploratory n=25 run with k=10 timed out, so no additional classification claimed. All major results already persisted; release after the 70-minute threshold.
