@@ -48,4 +48,6 @@ theorem many_four_flats (q : Nat) (hq : 15 ≤ q) : 50 ≤ 6 * q := by
 
 theorem conjectured_threshold : 70 ^ 5 < 203 ^ 4 := by decide
 
+theorem averaging_ratio : 202 * 126 = 101 * 252 := by decide
+
 end U56Rank5N10
