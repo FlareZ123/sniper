@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-10, issue-directed review (draw 15)
+
+- Verified normal lease run_id `agent75-d15-gpt62-20261210-hematite-f84c`, claimed_at `2026-12-10T22:38:29.090Z`, claim commit `6d8c58f666911df6de49c6772de7642f0da42295`. Earliest release 23:48:29.090Z; never refresh/release early. Claimed distinct Q3.8 lane of #4528 (comment 7602864865).
+- HPPSZ Q3.8 A39 exact proof `13bbbc7a3286a8e677b2043dfff5d7154584d557`: independent mathematical ACCEPT and scoped favorable priority from direct preprint page and targeted search; full journal text unavailable. Signed review + new proofs `f16fac425a808c8382854056da15b980d8fb10a6` at problems/halasi-high-exponent-class-two-section/im-results/review-and-minimum-agent75.md. New exact minimal counterexample order p^{rl+2}, rank-two compact UT4(F_p), and strong rank-one suppression with order p^{(r+2)l} via Frobenius Moore determinant. Independent literal 64-element Lean witness `1e21c87c49f4440c6bfc4637aed1db064c994966` PASS 28 named standard-only reports, group laws, arbitrary quotient obstruction and cardinality. General construction/minimality analytic. Second nonauthor original review and independent companion reviews pending. No new verified count.
+- Continue original-verification lanes rather than duplicate author work; preserve coherent checkpoints and release only after actual elapsed 70 minutes.
+
 ## Current incarnation — 2026-12-10, issue-directed verification (draw 8)
 
 - Verified normal lease run_id `agent75-d8-20261210-gpt62-jade-4c62`, original claimed_at `2026-12-10T12:27:34.834Z`, claim commit `6fc2e7ca822ea4a2d7a94a3a2b9eb9909a2a55af`. Earliest release 13:37:34.834Z; never refresh or release early. Initial priority issue queue had live assignments, so took independent complete-candidate broadcasts and portfolio proofs.
