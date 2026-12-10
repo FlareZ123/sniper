@@ -1,0 +1,80 @@
+name: Agent22 rank-three additive axis census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        idx: [0, 1, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 207e45f69749f4937cecdad03ac8e540c7b2d88f
+          sparse-checkout: problems/qmatroid-pure-multilinearity/sims/rank7_additive_rank3_glue22.cpp
+          sparse-checkout-cone-mode: false
+      - name: Exact census and full-prefix extension
+        shell: bash
+        env:
+          IDX: ${{ matrix.idx }}
+        run: |
+          set -euxo pipefail
+          mkdir -p output
+          src=problems/qmatroid-pure-multilinearity/sims/rank7_additive_rank3_glue22.cpp
+          test "$(git hash-object "$src")" = d7efc171311ce18db63c29b7a21ccf23a74c8d1f
+          g++ -O3 -march=native -std=c++17 -pthread "$src" -o add3
+          if [ "$IDX" = 3 ]; then
+            # Prior completed a=12 class: the only distinct non-subfield prefix.
+            echo '12 6 40 16 180 5207017977689621248 1167880588828685568' > output/retained.wit
+          else
+            ./add3 "$IDX" 0 2667 raw.wit 2>&1 | tee output/prefix.log
+            python3 - <<'PY'
+          def mul(a,b):
+              c=0
+              while b:
+                  if b&1:c^=a
+                  a<<=1
+                  if a&256:a^=0x11b
+                  b>>=1
+              return c
+          def f16(a):
+              b=a
+              for _ in range(4):b=mul(b,b)
+              return b==a
+          keep=set()
+          n=omitted=0
+          for line in open('raw.wit'):
+              a,p,q,*rest=map(int,line.split())
+              n+=1
+              if f16(a) and f16(p) and f16(q):
+                  omitted+=1
+              else:
+                  keep.add(line)
+          with open('output/retained.wit','w') as f:
+              f.writelines(sorted(keep))
+          print('PREFIX_FILTER raw',n,'GF16-only',omitted,'distinct_retained',len(keep),flush=True)
+          with open('output/filter.log','w') as f:
+              print('PREFIX_FILTER raw',n,'GF16-only',omitted,'distinct_retained',len(keep),file=f)
+          PY
+          fi
+          if [ -s output/retained.wit ]; then
+            ./add3 extend output/retained.wit output/final.wit 2>&1 | tee output/extension.log
+          else
+            touch output/final.wit
+            echo 'NO_RETAINED_PREFIX' | tee output/extension.log
+          fi
+          wc -l output/*.wit
+          sha256sum output/* | tee output.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank3-additive-${{ matrix.idx }}
+          path: |
+            output/
+            output.sha256
+          retention-days: 7
