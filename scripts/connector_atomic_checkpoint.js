@@ -64,12 +64,24 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
   // unrelated guarded CI publications. Validate the existing canonical format
   // before any remote object creation; do not rewrite or infer cell contents.
   const portfolio = specs.get("problems/README.md");
+  // Match the guarded publisher's compact one-row-per-dossier grammar.
+  // Legacy tables retain their original format. A compact index cannot
+  // become a legacy one merely by dropping its count marker.
+  const compactMarker=/^\*\*(?:0|[1-9][0-9]*) open research dossiers · (?:0|[1-9][0-9]*) complete candidates awaiting verification\.\*\*(?= |$)/;
+  let compactPortfolio=false;
+  if (portfolio && portfolio.content===null) throw Error("Cannot delete the canonical portfolio");
   if (portfolio && typeof portfolio.content === "string") {
     const lines=portfolio.content.split(/\r\n|\n|\r/);
+    const endings=portfolio.content.match(/\r\n|\n|\r/g)??[];
     const header="| Problem | Status | Current result / next obligation |";
     const heads=lines.flatMap((line,i)=>line===header?[i]:[]);
     if(heads.length!==1||!/^\|(?:\s*:?-{3,}:?\s*\|){3}\s*$/.test(lines[heads[0]+1]??""))
       throw Error("Portfolio: missing or ambiguous canonical header/separator");
+    const markerLines=lines.flatMap((line,i)=>compactMarker.test(line)?[i]:[]);
+    compactPortfolio=markerLines.length>0;
+    if(compactPortfolio&&(markerLines.length!==1||markerLines[0]>=heads[0]))
+      throw Error("Expected one compact portfolio count line before the table");
+    const dossierLines=new Map();
     let i=heads[0]+2;
     for(;i<lines.length&&lines[i].startsWith("|");i++){
       const row=lines[i], first=/^\|\s*\[[^\]]+\]\(([^()\s]+)\)/.exec(row);
@@ -79,6 +91,14 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
         throw Error("Malformed portfolio row at line "+(i+1)+": "+(target??"(missing first link)")+"; "+pipes+" unescaped pipes, expected 4");
       if(positions[3]!==row.length-1||first[0].length>positions[1])
         throw Error("Malformed portfolio row at line "+(i+1)+": "+target+"; misplaced table delimiter");
+      if(compactPortfolio){
+        const m=/^([a-z0-9][a-z0-9-]*)\/README\.md$/.exec(first[1]);
+        if(!m||!endings[i]?.endsWith("\n"))
+          throw Error("Noncanonical compact portfolio row at line "+(i+1)+"; expected exact slug/README.md and LF line ending");
+        if(dossierLines.has(m[1]))
+          throw Error("Duplicate compact portfolio dossier "+m[1]+" at line "+(i+1)+"; first at line "+dossierLines.get(m[1]));
+        dossierLines.set(m[1],i+1);
+      }
     }
     if(i===heads[0]+2||lines.slice(i).some(line=>line.startsWith("|")))
       throw Error("Portfolio: empty or detached canonical table");
@@ -218,6 +238,18 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
         if(entries.has(p)&&entries.get(p).type!=="tree") throw new Error("Existing non-directory dependency ancestor: "+p);
       }
       if ((actual?.sha?.toLowerCase()??null)!==expectedBlob) return {status:"conflict",revision,stage:"read-dependency",path,expectedBlob,actualBlob:actual?.sha??null};
+    }
+    // Only the exceptional marker-removal/legacy path needs an extra pinned
+    // read. Normal compact edits already carry the marker and require none.
+    if(portfolio&&!compactPortfolio&&portfolio.expectedBlob!==null){
+      const path="problems/README.md",actual=entries.get(path);
+      if((actual?.sha?.toLowerCase()??null)!==portfolio.expectedBlob)
+        return {status:"conflict",revision,stage:"blob-precondition",path,expectedBlob:portfolio.expectedBlob,actualBlob:actual?.sha??null};
+      const old=(await client.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:revision})).result;
+      if(old?.sha?.toLowerCase()!==portfolio.expectedBlob||old.encoding!=="utf-8"||typeof old.content!=="string"||old.git_lfs_pointer)
+        throw Error("Incomplete UTF-8 portfolio snapshot");
+      if(old.content.split(/\r\n|\n|\r/).some(line=>compactMarker.test(line)))
+        throw Error("Cannot remove the compact portfolio count line");
     }
     // On the record layout, an atomic results checkpoint may change only
     // individual result records and counters derived from their transitions.

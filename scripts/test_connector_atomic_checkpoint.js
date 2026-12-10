@@ -28,6 +28,8 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     let head=opts.head??a;const calls=[];let reads=0;
     const client={
       async mcp__GitHub__fetch_file({path,ref}) {
+        if(path==="problems/README.md"&&ref===a&&opts.portfolioBefore!==undefined)
+          return {result:{sha:opts.portfolioSnapshotSha??pBlob,encoding:"utf-8",content:opts.portfolioBefore}};
         if(!opts.modern||ref!==a)throw Error("Unexpected content snapshot");
         if(path==="results/README.md")return {result:{sha:rootBlob,encoding:"utf-8",content:scoreboard(0,1)}};
         if(path==="results/records/a.md")return {result:{sha:cardBlob,encoding:"utf-8",content:card("Candidate")}};
@@ -43,6 +45,7 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
           let entries=direct.get(sha);
           if(opts.modern&&sha===e)entries=modernFiles.filter(x=>/^results\/[^/]+$/.test(x.path)).map(x=>({...x,path:x.path.slice(8)}));
           if(opts.modern&&sha===newRecordsTree)entries=[{path:"a.md",type:"blob",mode:"100644",sha:cardBlob}];
+          if(opts.portfolioBefore!==undefined&&sha===pTree)entries=[...entries,{path:"README.md",type:"blob",mode:"100644",sha:pBlob}];
           if(!entries)throw Error("Unexpected tree "+sha);
           o={sha:opts.wrongTree===sha?g:sha,truncated:opts.truncated===true||opts.truncatedAt===sha,tree:entries};
         }
@@ -100,6 +103,32 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
       [header+row.replace("x/README.md","https://example.com"),/Malformed portfolio row/],
       [header.replace("|---|---|---|","|---|---|")+row,/header\/separator/]
     ])await expectError(mock(),{...input,changes:[{...portfolio,content}]},pattern);
+  }
+  {
+    const marker="**2 open research dossiers · 0 complete candidates awaiting verification.**";
+    const table="| Problem | Status | Current result / next obligation |\n|---|---|---|\n";
+    const row="| [X](x/README.md) | Open for research | first |\n";
+    const second="| [Y](y/README.md) | Open for research | second |\n";
+    const compact=marker+"\n\n"+table+row+second;
+    const portfolio={path:"problems/README.md",expectedBlob:null,content:compact};
+    const m=mock(),r=await commitResearchFiles({...input,changes:[portfolio]},m.client);
+    equal(r.status,"published","valid compact portfolio");count++;
+    for(const [content,pattern] of [
+      [compact+second.replace("[Y]","[Y companion]"),/Duplicate compact portfolio dossier y/],
+      [compact.replace("y/README.md","y/im-results/proof.md"),/Noncanonical compact portfolio row/],
+      [compact.replace("y/README.md","y/README.md#detail"),/Noncanonical compact portfolio row/],
+      [compact.trimEnd(),/LF line ending/],
+      [compact+ "\n"+marker+"\n",/one compact portfolio count line/],
+      [compact.replace(marker+"\n\n","")+"\n"+marker+"\n",/before the table/],
+      [null,/Cannot delete the canonical portfolio/]
+    ])await expectError(mock(),{...input,changes:[{...portfolio,content,expectedBlob:content===null?pBlob:null}]},pattern);
+    const legacy=table+row+row.replace("[X]","[X companion]");
+    const l=mock(),lr=await commitResearchFiles({...input,changes:[{...portfolio,content:legacy}]},l.client);
+    equal(lr.status,"published","legacy shared-dossier table remains supported");count++;
+    await expectError(mock({portfolioBefore:compact}),{...input,changes:[{...portfolio,expectedBlob:pBlob,content:legacy}]},/Cannot remove the compact portfolio count line/);
+    await expectError(mock({portfolioBefore:compact,portfolioSnapshotSha:g}),{...input,changes:[{...portfolio,expectedBlob:pBlob,content:legacy}]},/Incomplete UTF-8 portfolio snapshot/);
+    const existingLegacy=mock({portfolioBefore:legacy}),ok=await commitResearchFiles({...input,changes:[{...portfolio,expectedBlob:pBlob,content:legacy.replace("first","revised")}]},existingLegacy.client);
+    equal(ok.status,"published","pinned legacy revision remains editable");count++;
   }
   await expectError(mock({truncated:true}),input,/Incomplete/);
   await expectError(mock({truncatedAt:e}),input,/Incomplete/);
