@@ -127,3 +127,11 @@ theorem safe_weights_T : qEq gramTsafe Asafe := by decide
 theorem safe_weights_S : qEq gramSsafe B := by decide
 theorem safe_energy_exact : qEq gramEsafe Esafe := by decide
 theorem safe_pair_energy_gt_one : qLt one Esafe := by decide
+
+theorem rejected_derived_denominators_positive :
+  qDenPos gramT ∧ qDenPos gramS ∧ qDenPos gramEnergy ∧
+  qDenPos scaledEnergy ∧ qDenPos upperViolation ∧ qDenPos lowerViolation ∧
+  qDenPos d0 ∧ qDenPos d1 ∧ qDenPos d2 ∧ qDenPos piecewiseEnergy := by decide
+theorem safe_pair_denominators_positive :
+  qDenPos Asafe ∧ qDenPos wsafe ∧ qDenPos tsafe ∧ qDenPos Esafe ∧
+  qDenPos gramTsafe ∧ qDenPos gramSsafe ∧ qDenPos gramEsafe := by decide
