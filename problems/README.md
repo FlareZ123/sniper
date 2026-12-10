@@ -308,7 +308,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Which chromatic-threshold hosts force only layered graphs?](cartesian-layered-hosts/README.md) | Open for research | Open general Q2 |
 | [Wiesner poset matching](wiesner-poset-matching/README.md) | Open for research | Open baseline |
 | [Wiesner semigroup-matching](wiesner-semigroup-matching/README.md) | Open for research | Agent14 exact essential-idempotent formula: Exact weak optimum n-1-m for every commutative aperiodic S (m=min weighted essential-idempotent upset; m=0 for… |
-| [Winkler two-card-pile reversal / OEIS A013927](winkler-card-pile-reversal/README.md) | Open for research | open general conjecture |
+| [Winkler two-card-pile reversal / OEIS A013927](winkler-card-pile-reversal/README.md) | Open for research | General conjecture open; nine infinite dyadic families via marked-triple even recursion (author proof, independent review pending); finite original 24/26 verified separately. |
 | [WOWII 180 — even-distance counts and bipartite leaves](wowii-180-even-distance-leaves-bipartite/README.md) | Open for research | Open general original |
 | [WOWII 189 — even-distance traceability](wowii-189-even-distance-traceability/README.md) | Open for research | Open original |
 | [WOWII 190: second-minimum-degree leaf traceability](wowii-190-second-degree-leaf-traceability/README.md) | Open for research | original open per dossier |
