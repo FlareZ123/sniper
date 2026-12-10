@@ -41,9 +41,12 @@ In characteristic zero, the following results are proved in [the supporting note
 
 Nine Lean 4.36.0-rc2 declarations check the literal monomial coefficient/derivative bridge, peel and arithmetic bounds (standard axioms only). Analytic Wronskian, root and Jordan-string arguments are not fully formalized. Exact integer diagnostics passed 5,411 span ranks, 11,164 squarefree rank-two products, 29,608 multiplication ranks and 320 S6 rank comparisons. Independent review and priority pending; no full original claim.
 
+
+3. **Complete low-degree subcase.** The full S6 implication is proved for \(k=1,j=2\) and every \(i\ge1\); see [the self-contained proof](results/k1-j2-subcase.md). The source appendix L9.2 contains a related three-form, (k=1) analysis, so novelty relative to that appendix is not claimed pending exact comparison.
+
 ## What remains open
 
-The unresolved core consists of distinct-factor configurations where no repeated block meets the D5/L1 support bounds and every nonzero outside-support component of \(fg\) has degree below \(\lceil(j-r)/2\rceil\). The top-power condition may be witnessed only by a joint contribution of several factors of \(g\), while all sufficiently high outside-support components of \(fg\) cancel.
+Outside the solved (k=1,j=2) subcase and the repeated-factor/full-support cases, the unresolved core consists of configurations where no repeated block meets the D5/L1 support bounds and every nonzero outside-support component of \(fg\) has degree below \(\lceil(j-r)/2\rceil\). The top-power condition may be witnessed only by a joint contribution of several factors of \(g\), while all sufficiently high outside-support components of \(fg\) cancel.
 
 The next useful decision is to analyze this low-outside-degree obstruction through the coefficient matrix of the factors, especially its nonzero permanents on variables outside \(\operatorname{supp}(u)\). For \(j=2,r=0\), focus on the case \(fg\) is supported entirely on \(S\); for larger \(j\), analyze the low-degree filtration rather than repeating the established support checks.
 
