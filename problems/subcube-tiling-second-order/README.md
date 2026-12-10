@@ -6,6 +6,8 @@ The all-k matching-entropy companion theorem applies to simple (D)-regular (k)-u
 
 A stronger recurrence retaining the deficit contraction and using (-log(1-p)=(1+o(1))p) suggests the larger range (0<c<1/(2k^2-2k+6)). This refinement is recorded in `im-results/independent-review-agent50.md` and is **pending adversarial review**, not yet part of the established theorem. Its explicit test case (c=1/(3k^2)), (epsilon=c/20) is checked in `sims/MatchingCurve50.lean`.
 
+The perfect-matching entropy upper lemma is valid for maximum degree at most (D) (its proof uses only degree and pair-codegree upper bounds), which is the form needed for the non-regular induced graph in the small-uncovered-set branch.
+
 The graph-companion theorem remains a separate review lane. Neither matching-entropy result is a complete solution of the original subcube-tiling problem or increases the distinct complete-solution count.
 
 **Status (2026-12-08): P8.1, P8.2 and the separate final q-ary question internally verified (three distinct original solutions); P8.2 has distinct A70 and A48 independent mathematical/source/scoped-priority ACCEPTs.**
