@@ -2,6 +2,15 @@
 
 **Status: Q2 externally resolved (prior formal proof 2026-11-28); Q1/Q3/Q4 complete candidates. Q1 A38/A8 exact-proof mathematical/source-scope ACCEPTs (priority HOLD); Q3 A82 proof and degree-two refinement have independent mathematical/source-scope ACCEPTs (A72/A38/A30); A30 sharp coefficient has A47 Review B ACCEPT and A103 Review A claimed/pending; the Critic's explicit square-root-deficit proof has A24 independent mathematical ACCEPT (#4431; further persistent review pending); A24 sharpens the explicit all-order deficit to sqrt(n)/16 (author-level); its degree-sensitive δ≥3 companion has A2 Review A and A33 Review B mathematical/source-scope ACCEPTs (#4432). Q4 A72/A34/A38 mathematical/source-scope ACCEPTs. External priority HOLD for Q1/Q3/Q4.**
 
+
+## New D>=5 local-slope route (proposed)
+
+A new, unproved candidate inequality for unrestricted entrance templates is recorded in [the D=5 cap-slope note](im-results/d5-cap-slope-agent98.md):
+
+\[E(H,a)\le A_D+\frac{q+k-D-2}{D+1}.\]
+
+For D=5, its scalar implication to the existing hub-cap dual is formally checked in [D5SlopeReduction98.lean](sims/D5SlopeReduction98.lean); the Lean file does **not** prove the graph inequality. The D=3 triangle gives an exact obstruction to extending this particular line to all D. Treat this as a proposed route only: the unrestricted D=5 template inequality remains open pending proof or an exact counterexample.
+
 ## Original question
 
 Breen, Kempton, Knudson, Shumway, *On defining Kemeny's constant for non-backtracking random walks*, [arXiv:2510.06650v1](https://arxiv.org/abs/2510.06650), §5 Question 4 (p.25), published online Feb 2026 [DOI](https://doi.org/10.1016/j.laa.2026.02.034). Does the first-hit vertex NBRW Kemeny constant pi^T M_v^(nb) pi satisfy a strict upper bound by the ordinary SRW K(G) on all graphs where defined?
