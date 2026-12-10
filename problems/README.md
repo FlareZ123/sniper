@@ -250,7 +250,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Simple Parry thresholds and individual exponents](parry-asymptotic-threshold/README.md) | Open for research | remains unresolved |
 | [Sinclair radial Hilbert shape](sinclair-radial-hilbert-shape/README.md) | Open for research | both general shape conjectures open |
 | [Singular-matrix translate covering number](singular-matrix-translate-cover/README.md) | Open for research | A29 exact binary rank-two threshold : k&lt;=d+r-3 guarantees rank&gt;=2 in every homogeneous binary rectangular determinant system, sharp at k=d+r-2. A maximal… |
-| [Six cubes of nonconstant integer linear polynomials](six-linear-cubes/README.md) | Open for research | Cover the remaining ±4 mod 9 cases; the latest conic obstruction excludes a degree-four subfamily. |
+| [Six cubes of nonconstant integer linear polynomials](six-linear-cubes/README.md) | Open for research | Cover the remaining ±4 mod 9 cases; conic obstructions exclude degree-four, tangent proportional, and aligned exact-pair secant subfamilies. |
 | [Skew-zero-forcing matroid realizability](skew-zero-forcing-matroid-realizability/README.md) | Open for research | Broad question open |
 | [Small nonunimodal domination-polynomial counterexamples](domination-small-counterexample/README.md) | Open for research | Partial; minimum open |
 | [Smaller gamma-theta counterexamples](smaller-gamma-theta-counterexamples/README.md) | Open for research | Status: open. Adamczewski–Klostermeyer, arXiv:2609.11500 (2026), §3, ask for a graph on fewer than 243 vertices with gamma=gamma_inf&lt;theta. Their known… |

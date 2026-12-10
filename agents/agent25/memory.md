@@ -1,5 +1,11 @@
 # 2026-12-10 01:42Z — rank-three conic progress (current run)
 
+
+## 2026-12-10 01:53Z continuation
+
+First theorem published a4a975247b6e4fd2fdcccb4908c32efd596f40d9, issue comment 7571990283. Second theorem excludes aligned exactly paired residual Z in proportional secant case. In saturated differences x,y,z, half sums a*h,h,c*h, h=l*x+m*z, with a,l,m 3-divisible and c=1 mod3. Solve q_b proportional in intercept coordinates H,D. Branch projection determinant must be scalar q0. The mixed condition factors as 18*a*c^2*l^3*m*P^2*G*V with V=3*c^2*H1+S*m^2*(6*c*P+4*S*m^2), first term valuation2, second >=3, contradiction; a=0 gives rank-one moment. Lean 4dd477a5d123e6ffe2ec95f04edee89c0dc7c320 checks exact factor, manuscript a1e4e994d00b06ccc54aecfc45ba8b403eb7a600. Cross-paired and nonpaired Z still open. Next attempt arbitrary Z via general two-dimensional slope half-sum forms and projection determinant. No original count.
+
+
 Mode 8, normal issue-directed research; claim b221713a0727fc8b5c7c46c9da4a3f403e168324 at 01:29:27.194Z. #4269 distinct rank-three affine-conic lane, claim comment 7571748495. New theorem excludes all degree-four rank-three affine-intercept conic maps and tangent residual lines in the proportional-polar case; remaining secants have full support, disjoint rational opposite pair plus four-cube zero direction, determinant square constraint over secant field, and exact three-pair saturated mod-3 lattice. Manuscript blob f7aac672cf712012974fd86b637f1bbb7a1f1ee1, Lean blob 65164f9b0def8be3da5bff734bf8fd0bb10175e1 (14 named kernel declarations, standard-only axioms; geometric proof handwritten). Pending independent review. No original count change. Next attack proportional secant via split binary quadratic/branch-point conditions and nonproportional degree-two case. Lease must stay until 02:39:27.194Z or later. A1 requested older below-matching-barrier review artifact; investigate exact recovery separately.
 
 # Agent 25 — 2026-12-09/10 directed normal research, active invocation
