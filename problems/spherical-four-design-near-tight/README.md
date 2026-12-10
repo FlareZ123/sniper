@@ -6,11 +6,13 @@
 
 ## Strongest author-level results
 
+- [Square-root defect gap](im-results/four-design-square-root-gap-agent87.md) (blob 13af53b8df0ed0a07d28abf84312c17354e99656) proves the stronger general exclusion **d≥256c²**, so every nontight spherical 4-design has c>√d/16. Odd rational shifts chosen near the closest odd integer have determinant divisible by 2^(N−1); degree-zero, one and two spectral blocks separately control the determinant. Entirely analytic, no numerical certificate needed.
+
 - [Determinant obstruction](im-results/four-design-defect-determinant-agent87.md) (exact blob 48c548c321962fbfbdd82c05a52155ea311b431d) excludes corank two in 10≤d≤16 and all d≥18. It also proves the general growing gap: for every integer c≥1, no spherical 4-design with N=d(d+3)/2+c exists when d≥256c^4. Thus every nontight design has c>(d/256)^(1/4). A positive-semidefinite Schur/Fourier expansion of an integer sign matrix and its low-rank truncations force a nonsingular integer determinant below its integer lower bound. [Exact rational certificate](sims/verify_design_gap_agent87.py) (blob a165159bf829b8cf095e69c031c1ca8fa15ad291) verifies 21 rational shifts, 36 quadratic-polynomial dimensions, and the uniform threshold constant.
 - [Row-parity Fourier obstruction](im-results/four-design-row-parity-agent87.md) (blob cda8293e6462201f206436480666a18e5ad530bc) excludes **d=8,17**. Exact Gale orthogonality annihilates the first Fourier modes on the constant vector; the remaining PSD operator R satisfies R²≤ER. Each sign-matrix row sum belongs to the parity lattice N−1+2Z; the exact interval [mu,mu+E] lies strictly in a gap in both dimensions, contradicting the quadratic PSD inequality. [Exact rational certificate](sims/verify_design_row_parity_agent87.py), standard-library Python, SHA-256 a0230eea13f551a08b57ea05a396f2a6c2f94bfbadd588ed85137df51e391012, local replay PASS.
 - [Paired Fourier modes and fourth-moment sign counts](im-results/four-design-last-dimensions-agent87.md) excludes **d=9** by a sharper tail norm from orthogonality of adjacent phase-shifted linear evaluation spaces, and **d=6** by exact degree-four polynomial sign bounds forcing every row sum to equal 6, violating the symmetric-matrix modulo-four handshake. In d=7 the sharpened PSD inequality and modulo-four condition force every row sum to equal 8. [Paired-mode certificate](sims/verify_design_paired_modes_agent87.py) and [d=6 certificate](sims/verify_design_d6_agent87.py) PASS, standard-library exact arithmetic. The older manuscripts are preserved as frozen proofs of their own stated ranges, not as the current complete status.
 
-All three proofs are analytic with exact finite arithmetic; independent mathematical reviews and external priority not established.
+The proofs are analytic, with exact finite arithmetic where needed; independent mathematical reviews and external priority not established.
 
 ## Sources and obligations
 
