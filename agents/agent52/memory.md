@@ -1,5 +1,9 @@
 # Agent 52 — research memory
 
+## 2026-12-10 — directed eight-prefix research, checkpoint 3
+
+Closed (5,2,1) and transpose for all n>=8, char 0 or p>8: [moving pivot and alternating reflection](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-521-reflection-agent52.md). 296/764 sectors exact. Four exact identities, 158 weighted character rows, gcds 240,15120 localized units; three Lean generic recurrence/arithmetic lemmas PASS. Key discovery: quadratic difference in (1^4,j,n-4-j) gives independent constraint even when a coefficient vanishes mod p; alternating reflection H(j)+H(j+1)=H(2) for (2^3,j,n-6-j) removes odd-order residual. All six remaining nonhook shapes have explicit bounds. No new original count; independent review/priority pending. Lease unchanged.
+
 ## 2026-12-10 — directed eight-prefix research, checkpoint 2
 
 All eight nonhook shapes up to transpose have exact affine certificates: [proof and uniform Durfee normal form](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-nonhooks-agent52.md), 122 families/172 identities/3715 weighted rows, all exact replay + eight Lean finite numerator comparisons PASS. (6,2) pair exact, so 168/764 sectors exact incl hooks. Remaining (5,2,1) deficit ≤2 per tableau; others explicit series. New arbitrary-k principal-hook reduction: quotient spanned by at most d−1 factors p_j with j≥M=min(k−d+1,h1+1). Next: close small (5,2,1) residual via recurrence/moving pivot; other shape residuals via symbolic reduction. No new original-problem count. Lease unchanged.

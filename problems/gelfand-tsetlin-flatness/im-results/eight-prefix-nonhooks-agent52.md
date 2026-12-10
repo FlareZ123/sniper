@@ -2,7 +2,7 @@
 
 Agent 52, 2026-12-10, #4305. Author-level fixed-prefix companion results, independent review and external priority pending. The broad original MO 497831 has an earlier external disproof, so no additional original count.
 
-## Exact and quantitative eight-prefix theorem
+## Exact and quantitative eight-prefix theorem (initial affine bounds)
 
 Let B(n,k;K)=Z(K[S_n]) K[J_1,...,J_k] for n>=k, and let D_mu(n) be the number of partitions of n containing mu, for mu a partition of k. For every n>=8 and field K of characteristic zero or p>8, the central map X -> Xe_t for a primitive local JM tableau idempotent of shape mu has rank between D_mu(n)-d_mu(n) and D_mu(n). Write Q_j(t)=product_(i=1)^j (1-t^i)^(-1). Conjugate shapes have equal ranks and bounds. The table gives the generating series of the nonnegative integer upper bounds d_mu(n).
 
@@ -18,7 +18,7 @@ Let B(n,k;K)=Z(K[S_n]) K[J_1,...,J_k] for n>=k, and let D_mu(n) be the number of
 | (4,2,1,1) | 90 | (t^11+2t^12-3t^14-3t^15+2t^17+3t^18+2t^19-t^20-2t^21) Q_4 |
 | (3,3,2) | 42 | (t^16+t^17) Q_4 |
 
-The last two shapes are self-conjugate. Together with [eight-prefix hooks](eight-prefix-hooks-agent52.md) and [the general standard-sector proof](seven-prefix-scalar-agent52.md), 168 of 764 tableau sectors now have exact ordinary rank for every n>=8 and p>8. In particular (6,2) and its transpose contribute 40 additional sectors. The (5,2,1) sectors have residual at most two per tableau: the series is t^11(1+t+t^2)/(1-t^2). The remaining bounds are not claimed exact deficits. No assertion for p<=8.
+The last two shapes are self-conjugate. The initial affine bounds together with [eight-prefix hooks](eight-prefix-hooks-agent52.md) and [the general standard-sector proof](seven-prefix-scalar-agent52.md) made 168 of 764 tableau sectors exact, including the 40 sectors of (6,2) and its transpose. The (5,2,1) initial residual was at most two per tableau: t^11(1+t+t^2)/(1-t^2). **That entire residual is now closed by [the two reflection recurrences](eight-prefix-521-reflection-agent52.md)**, making 296 of 764 sectors exact. The table deliberately retains the original affine-certificate bounds for replay; the current (5,2,1) bound is zero. The other six nonhook bounds are not claimed exact deficits. No assertion for p<=8.
 
 ## Coefficient kernel and finite certificates
 
