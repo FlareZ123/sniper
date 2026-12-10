@@ -22,6 +22,10 @@ The new step is local tangent reversal. Reduce to a finite group by the coordina
 
 No unrestricted nonsplit solution claimed. Independent nonauthor review and priority review pending; full Lean formalization absent.
 
+## General nonsplit residue descent (A105, 10 December 2026)
+
+[Proof](im-results/general-residue-descent-agent105.md), exact blob `1d12baa7b0490d8f3b6e29c35c92b2ddfb42efed`, commit [41e5f355](https://github.com/FlareZ123/sniper/commit/41e5f355afb1998d9b2278adb49ba931ff23bc52). For any finite-rank spherical building and arbitrary intrinsic group, if a nonreversible closed convex cone has a nonzero reversible fixed cone, then a smaller-rank nonreversible closed convex cone has an induced action with **no** nonzero fixed vector. In particular a minimal-rank counterexample to the strong dichotomy must already contradict existence. In ambient rank at most four, known dimension-two existence rules out a nonempty building fixed subset of a nonbuilding set. The same holds at arbitrary rank when a maximal-face fixed point has split normal residue. The proof uses local apartment charts, globally norm-preserving nonexpansive folding, an isometric unfolding along a fixed antipode, and fixed-tangent equality via orbit circumcenters, valid for infinite groups and noncompact subsets. This does not yet solve nonsplit existence.
+
 ## Supporting stronger bounded-wall results (historical progression)
 
 ### Solvable-wall theorem (A105)
