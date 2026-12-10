@@ -1,0 +1,11 @@
+n=1: 1 connected normalized shapes; 1 connected interval masks; 0 ratio equalities
+n=2: 2 connected normalized shapes; 6 connected interval masks; 2 ratio equalities
+n=3: 4 connected normalized shapes; 24 connected interval masks; 2 ratio equalities
+n=4: 9 connected normalized shapes; 91 connected interval masks; 2 ratio equalities
+n=5: 20 connected normalized shapes; 312 connected interval masks; 2 ratio equalities
+n=6: 46 connected normalized shapes; 1046 connected interval masks; 2 ratio equalities
+n=7: 105 connected normalized shapes; 3350 connected interval masks; 2 ratio equalities
+n=8: 242 connected normalized shapes; 10538 connected interval masks; 2 ratio equalities
+n=9: 557 connected normalized shapes; 32423 connected interval masks; 2 ratio equalities
+n=10: 1285 connected normalized shapes; 98418 connected interval masks; 2 ratio equalities
+PASS 2271 connected shapes, 779 disconnected two-component shapes, 146209 connected interval checks, 18 equality cases
