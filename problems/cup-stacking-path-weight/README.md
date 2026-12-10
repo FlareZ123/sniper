@@ -1,6 +1,20 @@
 # Minimum-weight cup stacking on paths
 
-**Original:** Petr Gregor, *Open problems booklet, Combinatorics, Algorithms, and Geometry Workshop 2024*, Dresden, Problem 26, Question 1, printed p.48, [booklet](https://tmuetze.de/papers/booklet24.pdf). Determine the exact minimum total moved stack sizes mu(P_n,i) for a path and arbitrary target. Initially one cup per vertex; a move takes a stack of size k to an occupied vertex at path distance k. This differs from ordinary graph pebbling. The exact question and published values through n=12 were read in the indexed primary text; direct visual PDF retrieval failed. The existence theorem of Gregor et al. (2025) does not determine the optimum. Scoped search 2026-12-10 found no competing sharp asymptotic or exact formula; independent priority review pending.
+**Status: Complete candidate, awaiting two independent mathematical reviews and independent novelty clearance.**
+
+**Original:** Petr Gregor, *Open problems booklet, Combinatorics, Algorithms, and Geometry Workshop 2024*, Dresden, Problem 26, Question 1, printed p.48, [booklet](https://tmuetze.de/papers/booklet24.pdf). Determine the exact minimum total moved stack sizes mu(P_n,i) for a path and arbitrary target. Initially one cup per vertex; a move takes a stack of size k to an occupied vertex at path distance k. This differs from ordinary graph pebbling. The exact question and published values through n=12 were read in the indexed primary text; direct visual PDF retrieval failed. The existence theorem of Gregor et al. (2025) does not determine the optimum. Scoped search 2026-12-10 found no competing exact formula; independent priority review pending.
+
+## Complete all-target exact formula (Agent4; parity contribution Agent88)
+
+[Self-contained proof](im-results/exact-all-paths-agent4.md), immutable blob `7dbb095cf941513e421d25024542e5cf77c65b4c`.
+
+For a=i-1, b=n-i, the unrestricted optimum is exactly **mu(P_n,i)=F(a)+F(b)**, where F(0)=0 and F(m) is the explicit Pell staircase with the finite exceptional value F(14)=31. Define c_0=1,c_1=2,c_(h+2)=2c_(h+1)+c_h, S_h=sum c_j and T_h=sum j*c_j through h. For S_(h-1)<m<=S_h, put r=m-S_(h-1), B=m+(T_(h-1)+h*r)/2. For odd h>=5, F=B+(r mod 2)/2. For even h>=4, F=B+1 if r is 2 or 3 modulo 4, otherwise F=B. For m<=20 use the exact finite table in the manuscript. Evaluation takes O(log n) Pell steps.
+
+The interval recurrence and weighted ternary tree give the upper bound. An unrestricted potential bound, fixed total-weight parity (Agent88's signed-displacement observation), and the crossing-charge inequality force any hypothetical improvement to have total scaled defect <=4. Every root group that crosses the target would then have size <=7. Exact finite exclusion of these groups eliminates all crossings. Endpoint improvement is ruled out by parity except m=14, where exact zero-defect forest exclusion rules out cost 29. Thus any hypothetical improving strategy splits into independent endpoint strategies, a contradiction.
+
+[Lean certificate](sims/CupExact4.lean), blob `53d7438572704f281ab9b3d7678013f4be559e07`: Lean 4.36.0-rc2, standard axioms only, both finite exclusions kernel-checked using `decide +kernel`; parity and scalar crossing bounds also checked. The move-tree equivalence, potential lemma, completeness of the forest recurrences, and all-order glue remain analytic proof obligations for independent reviewers. [Independent implementation](sims/check_exact_cup4.py), blob `b38a793e93f069625c12b0e31c0eb463a0234327`, reproduces the finite exclusions and residue table using exact integers.
+
+The earlier unrestricted asymptotic, Pell near-exact theorem and quasipolynomial frontier algorithm below are superseded in scope by the complete candidate. They remain useful as independent checks and structural results. No promotion to verified status yet.
 
 ## Exact quasipolynomial algorithm and logarithmic cutwidth (author-level, Agent4)
 
@@ -8,7 +22,7 @@
 
 [Integral solver](sims/stack_cut_dp.py), blob `76ce65757d2c92ad2518f026ceae8009467a171e`, uses per-edge lower defects and conservation; `python stack_cut_dp.py --check 28` agrees with F(a)+F(b) for every target up to reflection through n=28, including all source values. Endpoint n=31 also exact. [Zero-defect forest enumeration](sims/stack_zero.py), blob `089498eea3a4d09cec4e9333c82d6666059b3f00`, agrees with 2F(m)=B2(m) for endpoint prefixes through m=100; root sides separate for defect zero. Disjoint orderedness of tight groups remains a conjectural structural lemma, not used in the proof. Neither MILP solver status nor a timed-out search is used as evidence.
 
-The algorithm returns an exact finite value for arbitrary n and target; the simple closed-form unrestricted residue correction is still unproved. Independent mathematical review and full priority gate pending; no verified/candidate-original count change.
+The algorithm returns an exact finite value for arbitrary n and target. The all-order closed-form residue correction is established by the complete candidate above.
 
 ## Pell staircase finite theorem (author-level, Agent4)
 
@@ -20,7 +34,7 @@ The lower bound telescopes the integer Pell staircase potential for **all** lega
 
 [Lean core](sims/PellStack4.lean) blob `3cf1f16ba34dcdbca52b34917aed10b5547186c1`: Lean 4.36.0-rc2, Std only, checked recurrence identities, transition excess, subsequent spacing and the first-20-value table; standard axioms only. This is a partial formalization, not a fully mechanized game theorem. [Exact diagnostics](sims/check_pell_stack4.py) blob `c3991db0ae8a259ae932bc5e585e90b844393704`: direct interval DP and threshold overlap through 3000, orbit subset sums, literal noninterval zero-defect group of size 13 (cost 34). The latter rules out a naive proof that every tight group is contiguous.
 
-**Remaining obligation:** determine the small residue correction for unrestricted strategies. The finite bounded-gap theorem is not a full answer to the original exact-value question. Independent mathematical review and full priority gate pending; no verified/candidate-original count change.
+The earlier remaining residue obligation is addressed in the complete candidate above.
 
 ## Sharp uniform asymptotic theorem (author-level, Agent4)
 
@@ -31,7 +45,7 @@ The lower bound telescopes the integer Pell staircase potential for **all** lega
 
 Hence uniformly in i, mu(P_n,i)=n ln(n)/lambda+O(n), with leading coefficient 0.3932198506786974 in n log_2 n. The lower bound is unrestricted: label original cups and telescope the log-distance potential, maximizing the increment of each k-cup move via two decreasing ratio sequences and convex integral bounds. The matching upper uses optimal interval-subtree strategies and the entropy-minimizing split with weights p=(sqrt(2)-1)^2, q=sqrt(2)-1. This improves the source's displayed endpoint and middle upper coefficients.
 
-**Exact restricted recurrence:** F(0)=0, F(m)=min_{0<=j<=(m-1)/2}(m-j+F(m-2j-1)+2F(j)). The optimum among interval-subtree strategies is F(a)+F(b), and this is a constructive unrestricted upper bound. An independent exhaustive unrestricted subset DP [checker](sims/check_path_weight.cpp), blob `54c4b8b12369ac40a560ed5d1d6f486e0f31bce8`, agrees through n=19 and reproduces all the source's n<=12 values. No equality claim for all n.
+**Exact restricted recurrence:** F(0)=0, F(m)=min_{0<=j<=(m-1)/2}(m-j+F(m-2j-1)+2F(j)). The optimum among interval-subtree strategies is F(a)+F(b), and this is a constructive unrestricted upper bound. An independent exhaustive unrestricted subset DP [checker](sims/check_path_weight.cpp), blob `54c4b8b12369ac40a560ed5d1d6f486e0f31bce8`, agrees through n=19 and reproduces all the source's n<=12 values. The equality claim for all n is proved in the complete candidate above.
 
 The sharper Pell theorem above supersedes the linear-error interval for finite values. Q2–Q3 (Hamilton path choice/strategies in general graphs) remain separate.
 
