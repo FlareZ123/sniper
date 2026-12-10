@@ -6,25 +6,27 @@ import numpy as np
 from math import gcd
 from sharp_pair_rounding67 import clustered_phases,fwd_kind
 from sharp_full_rounding67 import full_kind
+from sharp_double_block67 import double_kind
 
 def max_cyclic_rows(A,L):
     AA=np.concatenate([A,A[:,:L-1]],axis=1) if L>1 else A
     P=np.pad(np.cumsum(AA,axis=1,dtype=np.int32),((0,0),(1,0)))
     return int(np.max(P[:,L:]-P[:,:-L]))
 
-def block_check(s,w,d,D):
-    assert fwd_kind(s,w,d,D)=='blocks';m=2*s;q=2*m;t=q-1-d;h=m-d;L=D//2;n=s
-    theta,tau=clustered_phases(n,L,h,d);theta=np.asarray(theta*2)
+def block_check(s,w,d,D,double=False):
+    assert double_kind(s,w,d,D) if double else fwd_kind(s,w,d,D)=='blocks'
+    m=2*s;q=2*m;t=q-1-d;h=m-d;L=D//2;n=m if double else s
+    theta,tau=clustered_phases(n,L,2*h if double else h,d);theta=np.asarray(theta if double else theta*2)
     own=[[] for _ in range(m)];used={}
     for i in range(m):
-        c=tau(i);k=used.get(c,0);used[c]=k+1;j=(c-k//2)%s
-        own[j].append(2*i);own[j+s].append(2*i+1)
+        c=tau(i);k=used.get(c,0);used[c]=k+1;j=(c-k)%m if double else (c-k//2)%s
+        own[j].append(2*i);own[(j+(L if double else s))%m].append(2*i+1)
     assert all(len(x)==2 for x in own)
     order=np.asarray(own);assert sorted(order.ravel())==list(range(q))
     A=np.empty((q,q),dtype=np.int8)
     for i in range(m):
         x0=2*i;x1=x0+1
-        omit0=(d*i+theta)%m<h;omit1=(d*i+theta+s)%m<h
+        omit0=(d*i+theta)%m<h;omit1=(d*i+theta+(-h if double else s))%m<h
         omit=np.stack([omit0,omit1],axis=1);assert np.all(omit.sum(axis=1)<=1)
         own0=order==x0;own1=order==x1
         N=2+omit.sum(axis=1)-own0.sum(axis=1)-own1.sum(axis=1)
@@ -71,4 +73,5 @@ def full_check(s,w,d,D):
 
 if __name__=='__main__':
     for tup in [(459,972,867,870),(570,1200,1083,1086),(15,36,25,26)]:block_check(*tup)
+    block_check(1595,3364,3025,3034,double=True)
     for tup in [(756,1593,1435,1439),(945,1955,1827,1829),(950,2033,1775,1783),(962,2041,1813,1819)]:full_check(*tup)

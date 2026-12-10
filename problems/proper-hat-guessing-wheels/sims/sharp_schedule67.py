@@ -9,6 +9,8 @@ from sharp_full_rounding67 import full_kind,full_reverse_ok,full_forward,full_re
 from sharp_tight_bridge67 import bridge
 from sharp_reverse_bridge67 import reverse_bridge
 from sharp_c2_bridge67 import bridge_c2
+import sharp_circulant67 as cw
+from sharp_double_block67 import double_kind,double_forward
 
 # s,w,d,src,g,h,theta... ; residue permutation rho...
 DATA="""
@@ -42,11 +44,34 @@ DATA="""
 945 2045 1746 2045 5 756 695 730 43 181 313;0 1 2 3 4
 954 1962 1855 1962 9 212 41 54 70 71 83 99 116 118 134;0 1 2 3 4 5 6 7 8
 960 2008 1835 2008 4 480 446 86 165 200;0 1 2 3
+1743 3983 3051 3051 3 2324 697 1030 1370;1 0 2
+2982 6042 5887 6042 3 1988 1673 22 359;2 0 1
+3014 6168 5891 6168 4 1507 850 263 1181 669;1 0 2 3
+3090 6328 6035 6328 4 1545 85 964 450 1520;0 1 2 3
+3168 6528 6149 6149 11 1152 1117 1081 231 535 65 242 202 252 818 518 343;1 8 2 0 10 5 3 6 4 9 7
 """
 NEW=set()
 for line in DATA.strip().splitlines():
     a,b=line.split(';');s,w,d,src,g,h,*theta=map(int,a.split());key=s,w,d
     ph.CERT[key]=(src,g,h,theta);ph.TRACK[key]=list(map(int,b.split()));NEW.add(key)
+
+WORD_ARCS={}
+for s,i,typ in [
+    (1020,20,'word_pair'),(1026,20,'word_pair'),(1089,12,'word_reverse'),(1225,22,'word_pair'),
+    (2002,28,'word_pair'),(2100,33,'word_pair'),(2170,39,'word_pair'),(2394,57,'word_pair'),
+    (2400,57,'word_pair'),(2408,31,'word_pair'),(2420,33,'word_pair'),(2499,32,'word_pair'),
+    (2685,14,'word_pair'),(2717,27,'word_pair'),(2775,34,'word_pair'),(2790,34,'word_pair'),(2907,7,'word_pair')
+]:
+    WORD_ARCS.setdefault(s,{})[i]=typ
+
+def word_for(s,i,typ,W):
+    w,t,u=W[i:i+3];d=4*s-1-t;D=4*s-1-u
+    if typ=='word_pair':return cw.pair_word(s,w,d,D)
+    if typ=='word_reverse':return cw.reverse_word(s,w,t,D)
+    if typ=='word_full':return cw.full_word(s,w,d,D)
+    if typ=='word_full_reverse':return cw.full_word(s,D,t,w)
+    if typ=='band1':return cw.band1_word(s,w,d,D)
+    raise ValueError(typ)
 
 def ordinary(s,w,d):
     g=gcd(gcd(w,d),s);S=s//g
@@ -61,8 +86,9 @@ def specials(s,w,t,u):
     if b*a==s and ((b%2 and b>=9) or (b%2==0 and b>=12)) and w==2*a*a and d==2*b*b and u==t-2:return 'c2',a
     return None
 
-def schedule(s,cert=None):
+def schedule(s,cert=None,extra=None):
     if cert is None:cert=ph.CERT
+    if extra is None:extra=WORD_ARCS.get(s,{})
     W=widths(s);q=4*s;N=len(W)-1
     scores=[(N+1,N+1)]*(N+1);scores[0]=(0,0);prev=[None]*(N+1)
     def add(i,j,typ,a=None):
@@ -78,6 +104,9 @@ def schedule(s,cert=None):
             if ordinary(s,w,d) and ordinary(s,t,D):continue
             if reverse_ok(s,w,t,D):add(i,i+2,'reverse')
             if fwd_kind(s,w,d,D):add(i,i+2,'forward')
+            if cw.band1_kind(s,w,d,D):add(i,i+2,'band1')
+            if double_kind(s,w,d,D):add(i,i+2,'double_block')
+            if i in extra:add(i,i+2,extra[i])
             if full_kind(s,w,d,D):add(i,i+2,'full_forward')
             if full_reverse_ok(s,w,t,D):add(i,i+2,'full_reverse')
             sp=specials(s,w,t,u)
@@ -87,11 +116,16 @@ def schedule(s,cert=None):
         e=prev[i];out.append(e);i=e[0]
     return W,out[::-1]
 
-def coverage(n=1019):
+def coverage(n=3275):
     for k,c in ph.CERT.items():ph.check_phase(*k,c)
+    for s,arcs in WORD_ARCS.items():
+        W=widths(s)
+        for i,typ in arcs.items():assert word_for(s,i,typ,W) is not None,(s,i,typ)
     missing=[];types=Counter()
     for s in range(1,n+1):
         W,steps=schedule(s);types.update(t for i,t,a in steps)
+        for i,t,a in steps:
+            if t=='band1':assert word_for(s,i,t,W) is not None
         bad=[a for i,t,a in steps if t=='missing']
         if bad:missing.append((s,bad))
     assert not missing,missing
@@ -108,6 +142,14 @@ def chain(s):
         D=q-1-W[i+2]
         if typ in ('c1f','c1r','c2'):
             A,p={'c1f':bridge,'c1r':reverse_bridge,'c2':bridge_c2}[typ](a,F,O)
+        elif typ=='double_block':
+            A,p=double_forward(s,w,d,D,F,O)
+        elif typ in ('band1','word_pair','word_full'):
+            fn=cw.full_forward if typ=='word_full' else cw.pair_forward
+            A,p=fn(s,w,d,D,F,O,word_for(s,i,typ,W))
+        elif typ in ('word_reverse','word_full_reverse'):
+            fn=cw.full_reverse if typ=='word_full_reverse' else cw.pair_reverse
+            A,p=fn(s,w,t,D,F,O,word_for(s,i,typ,W))
         elif typ in ('forward','full_forward'):
             A,p={'forward':forward,'full_forward':full_forward}[typ](s,w,d,D,F,O)
         else:
