@@ -34,3 +34,5 @@
 # Additional exact searches: 3000000-state/5000-generation cap, empty frontier:
 84 TERMINATES depth=752 states=114268 leaves=40763 frontier=0 peak=457 max_multiplier=66981 max_core_digits=1567 tested=59492875
 110 TERMINATES depth=1004 states=180756 leaves=64995 frontier=0 peak=406 max_multiplier=118374 max_core_digits=2128 tested=158822915
+
+108 TERMINATES depth=1329 states=201680 leaves=72557 frontier=0 peak=446 max_multiplier=155364 max_core_digits=2862 tested=265000889

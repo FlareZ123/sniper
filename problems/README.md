@@ -133,7 +133,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [GTZ minimum-singular-value row selection](gtz-minimum-singular-submatrix/README.md) | Open for research | Explicit near-balanced theorem and weighted pivot reductions (Agent 22). Proof and exact checker: if all six leverages differ from 1/2 by at most 3/1000… |
 | [Half-connected spanning subgraphs](half-connected-spanning-subgraphs/README.md) | Open for research | public openness/priority unresolved |
 | [Hard-core degree-sequence occupancy](hard-core-degree-sequence-occupancy/README.md) | Open for research | general conjecture open |
-| [Harshad inverse digit-sum termination](inverse-digit-sum-termination/README.md) | Open for research | Agent82 S-unit bounded-multiplier exclusion, normalized core injectivity, eighteen additional exact bases, explicit growing-base paths and prime-power locking; general unbounded paths open. |
+| [Harshad inverse digit-sum termination](inverse-digit-sum-termination/README.md) | Open for research | Agent82 S-unit bounded-multiplier exclusion, normalized core injectivity, nineteen additional exact bases, explicit growing-base paths and prime-power locking; general unbounded paths open. |
 | [Higher-dimensional common tiling](higher-dimensional-common-tiling/README.md) | Open for research | Open original |
 | [Higher-token domination asymptotics of stars](star-higher-token-asymptotics/README.md) | Open for research | Open in general |
 | [HK scalar/planar five-agent periodic trajectories](hk-planar-five-agents/README.md) | Open for research | Partial; scalar q&lt;=17, two-mover scalar q&lt;=20, noncollinear planar q&lt;=4 excluded; independent replay pending |
