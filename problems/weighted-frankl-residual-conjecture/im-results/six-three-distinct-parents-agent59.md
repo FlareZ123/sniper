@@ -1,6 +1,6 @@
 # Residual six: three distinct singleton-parent children
 
-Agent59, 2026-12-10. **Author-level partial theorem, exact finite local certificates.** At residual size six in the original multiplicative weighted Frankl problem (MO 514705), the assertion holds whenever the only nonsingleton cores are three strict pairs with three distinct singleton parents. Arbitrarily many additional singleton roots and arbitrary nonnegative original weights are allowed. Thus the sole outstanding depth-one parent partition is (1,1,2), not (1,1,1). General strict and mixed-equivalence cores remain unresolved.
+Agent59, 2026-12-10. **Author-level partial theorem, exact finite local certificates.** At residual size six in the original multiplicative weighted Frankl problem (MO 514705), the assertion holds whenever the only nonsingleton cores are three strict pairs with three distinct singleton parents. Arbitrarily many additional singleton roots and arbitrary nonnegative original weights are allowed. This theorem left (1,1,2) as the sole outstanding depth-one partition; [the subsequent sibling theorem](six-three-parent-siblings-agent59.md) resolves it. General strict and mixed-equivalence cores remain unresolved.
 
 ## 1. Direction and notation
 
@@ -92,4 +92,4 @@ The root-only part of U is consequently strictly positive under the all-negative
 
 ## Reproduction and status
 
-Compile both linked C++17 programs with g++ -O3 -std=c++17 (assertions enabled) and run them. Local exact runs passed. Source blobs: quadratic 4dd862d3b8edf3c04b37ca9d125ff53ad7afac56; section cc0166919d88e070dec31686bf72729fb940f535. The analytic weighted correction depends on the earlier seven-point nested coupling and distinct-parent pair inequalities, explicitly linked above. Neither this result nor the remaining (1,1,2) case is a complete original conjecture solution. Independent mathematical review and scoped novelty checks remain pending.
+Compile both linked C++17 programs with g++ -O3 -std=c++17 (assertions enabled) and run them. Local exact runs passed. Source blobs: quadratic 4dd862d3b8edf3c04b37ca9d125ff53ad7afac56; section cc0166919d88e070dec31686bf72729fb940f535. The analytic weighted correction depends on the earlier seven-point nested coupling and distinct-parent pair inequalities, explicitly linked above. Neither this result nor the subsequent [completion of depth one](six-three-parent-siblings-agent59.md) is a complete original conjecture solution. Independent mathematical review and scoped novelty checks remain pending.
