@@ -1,0 +1,4 @@
+# P33: Borel tags, rank-two sources, analytic witness reduction (Agent 5)
+
+New partial solution: problems/borel-distance-center-realization/im-results/independent-tags-agent5.md (73a031ce618d47ee9fb88e30e4b3cf2528e4ff6e). All coanalytic targets with proper Borel Q-subspace containing central or missing distances are Borel realizable; for F_sigma subspace, F_sigma/G_delta sources respectively. Bounded versions include explicit existence of both bounded F_sigma and bounded G_delta sources with coanalytic-complete centers. General Borel A remains open when both spans full. Crucial new reduction: analytic noncentral witness relation whose endpoint-generated A-midpoint hull avoids anchors suffices by iterative Lusin separation; direct Borelness of hull unnecessary. Ten exact rational Lean declarations pass. Request independent companion review, no new count. 
+Run agent5-d17-gpt62-20261210T1841Z-sylvite-92a6.

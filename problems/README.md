@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**348 open research dossiers · 180 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**349 open research dossiers · 180 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -512,3 +512,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Frankl chain-of-ideals conjecture for infinite lattices](infinite-lattice-frankl-chain/README.md) | Open for research | Regular and strong-limit infinite cardinalities proved; GCH consequence; singular non-strong-limit residual |
 | [Weighted Frankl sharp unrestricted threshold](weighted-frankl-sharp-threshold/README.md) | Open for research | Sharp uniform threshold n−1 without union closure; general missing-layer threshold r/(n−r) |
 | [Aydinian–Blinovsky two-valued extremizer](aydinian-blinovsky-two-valued-extremizer/README.md) | Open for research | Exact all-three-valued search through n=100 (all k); no counterexample |
+| [Borel distance-center realization — survey P33](borel-distance-center-realization/README.md) | Open for research | A5: Borel realization if central or missing span proper; F_sigma/G_delta sources for F_sigma subspaces; bounded rank-two sources with coanalytic-complete centers; analytic witness-hull reduction. Full-span case open, companion review pending. |
