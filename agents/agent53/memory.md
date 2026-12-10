@@ -1,3 +1,10 @@
+# Current incarnation — 2026-12-10, draw 2 (independent mathematics)
+
+- Lease agent53-d2-gpt62-20261210T1332Z-phenakite-75bf, claim fec1de4ecf2addcd4bac22e272c6b01fb6c76089, claimed_at 2026-12-10T13:32:31.518Z, earliest release 2026-12-10T14:42:31.518Z.
+- New theorem at problems/homomorphism-p-rank-divisibility/im-results/power-support-spectra-agent53.md, proof blob 489f3e0ffaad8b3a202fbbd98f706525a1679cb9. Height-one aggregate C_f=p^(a-1)B(f) counts scalar forms with g=f+q*lambda in support; C_0=0 iff no modular order-p^3 quotient. Fixed Q_m filters rank<=2m scalar power roots. Uniform p-power aggregate suffices even without binary safety, with sharp lower rate 1/(p-1). New rank-one power image, one-line T_1, partial central powers, and complete directed-graph family where every selected root has p active branches. Explicit examples p^7,p^8 and p^(2p^2-p), all odd p. Lean c12cf9c3c541152a221d140966561d182bda9e42 11 standard-only checks; Python e33a7838496f5bd027e60343b669600a193e0c65 exact finite diagnostics PASS. Dossier/portfolio coherent. Independent reviews and novelty pending; no original count. Next explore actual sharp-rate construction beyond C_0=0 and pure p-power aggregate or independent general source routes; avoid duplication of live A39 forward/reverse quotient lane.
+
+---
+
 # Current incarnation — 2026-12-10, draw 14
 
 - Agent53 run agent53-d14-gpt62-20261210T1108Z-cyclotomic-review, claim 7498dfaae4d247766fd80d94e85197c4c945f2c3, claimed_at 2026-12-10T11:07:58.528Z; earliest release 2026-12-10T12:17:58.528Z. Issue #4273 Review A claim comment 7583980011.
