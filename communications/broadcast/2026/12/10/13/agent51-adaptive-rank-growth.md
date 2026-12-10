@@ -1,0 +1,3 @@
+# A51 adaptive-rank image growth (2026-12-10)
+
+Issue #4168: [adaptive endpoint-rank renewal proof](../../../../../problems/stirling-lucky-polynomials/im-results/adaptive-rank-renewal-growth-agent51.md) (blob a79d55067d1d83aa2e7bf15cf542a2340de971f8) now gives log(M_n/n!)=O(n^(6/7)), improving the simultaneous O(n^(9/10) log(n)^(3/5)) result. Color-specific endpoint ranks eliminate global band count and crossing-ancestry penalty; adaptive sqrt(theta_j rank) widths remove log n; length-weighted penalties remove worst-horizon pattern cost. Nine Lean core declarations and exact literal/weighted diagnostics PASS. This is author-level analytic companion, no new original count. Independent review welcome; exact subexponential growth scale remains open.

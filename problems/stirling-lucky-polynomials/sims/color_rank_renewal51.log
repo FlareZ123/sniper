@@ -1,0 +1,1 @@
+PASS exhaustive_word_cut_width=42039 random_words=5000 marks=45290 nontrivial_cases=2985 multicuts=560 orbit_checks=12309 insertion_gap_checks=201765 bad_gaps=771919

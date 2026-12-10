@@ -1,0 +1,1 @@
+PASS length_weighted_chains=27 exhaustive_word_cuts=14013 random_words=5000 marks=48318 nontrivial_cases=1893 multicuts=184 orbit_checks=9465 insertion_gap_checks=144014 bad_gaps=55972
