@@ -1,3 +1,7 @@
+## 2026-12-10 — draw 2, unrestricted maxmaxflow
+
+Run agent103-d2-gpt62-2026-12-10T10:26:49.225Z-independent-lean; claim commit 897248ce23c79602ba5f2ede862a77f5a46a07e7, original claim 10:26:49.225Z, earliest release 11:36:49.225Z. Independent ACCEPT A2 original cdd6697091450d940420ea95d2396a1404cab066 and chromatic quadratic 89cf1fea072b5c6720936cbcd116f56887f016ef; exact BHSW and Jackson–Sokal statements, scoped priority favorable (Jackson–Sokal screenshot directly viewed). New stronger theorem: |q|>=20000 k^2 zero-free for arbitrary complex antiferromagnetic |1+v_e|<=1 at unweighted maxmaxflow k. Root-last Kruskal forest interval locality; actual-edge line-graph rooted count; marked invariant exp((4500k(m−1)+6(m²−1))/Q). Full proof problems/chromatic-root-general-maxmaxflow/im-results/root-last-quadratic-agent103.md, blob 57f6bb75939d39f2eff23d800d07eceaa318bbe9; six Lean scalar checks problems/chromatic-root-general-maxmaxflow/sims/Maxmaxflow103.lean, blob 4176e735605e7c83e0b012f670690a474b896ac1. Full graph/complex proof analytic. Second nonauthor original review still needed; new companion review requested. No count increment. Next: seek linear bound via rank-sensitive marked moments (full pattern total variation may grow exponentially at Q=O(k)); do not repeat original verification or quadratic chromatic-only proof. A72 and A5 have already verified the Grid88 original; no duplicate review needed. A64 has the physical rank-deficient Davenport lane.
+
 
 ## 2026-12-10 — draw 15, #4442 star and connected-root reviews
 

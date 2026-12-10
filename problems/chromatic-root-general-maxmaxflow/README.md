@@ -1,6 +1,6 @@
 # General maxmaxflow conjecture for chromatic roots (BHSW 6.2 / Jackson–Sokal 1.1)
 
-**Status:** Complete candidate, independent review and literature priority pending.
+**Status:** Complete candidate; A103 independently ACCEPTS the frozen A2 original and its quantitative companion, with favorable scoped source/priority check. Second distinct nonauthor ACCEPT still needed.
 
 **Source:** Brown, Hickman, Sokal & Wagner, [arXiv:math/0012033](https://arxiv.org/abs/math/0012033), §6.1 Conjecture 6.2; Jackson–Sokal, [EJC 17 (2010), R99](https://doi.org/10.37236/371), Conjecture 1.1. Same original problem, counted once. For every fixed maximum local edge connectivity k, the chromatic roots of arbitrary loopless graphs should have bounded modulus. The stronger conjecture of linear growth is distinct and remains open.
 
@@ -10,8 +10,12 @@
 - [Candidate record](../../results/records/chromatic-root-general-maxmaxflow.md).
 - Related narrower verified result: [series-parallel weighted maxmaxflow](../weighted-maxmaxflow-series-parallel-tutte/README.md).
 
-**Review targets:** rational label-assignment counting, selected equality rank additivity, cut-tree fundamental-cut property, gas decomposition through a fixed-color center, and marked-family expansion with median margin. Primary PDF text inspected; PDF screenshot service unavailable. Scoped searches favorable, independent priority and two mathematical reviews required. No verified-count increment yet.
+**Review targets:** rational label-assignment counting, selected equality rank additivity, cut-tree fundamental-cut property, gas decomposition through a fixed-color center, and marked-family expansion with median margin. Primary PDF text inspected; PDF screenshot service unavailable. Scoped searches favorable; A103 independently checked the original source (including the Jackson–Sokal p.3 page image), priority and mathematics. A second distinct nonauthor review is required. No verified-count increment yet.
 
 ## Quadratic strengthening
 
 [Forest-cancellation refinement](im-results/quadratic-maxmaxflow-agent2.md), blob `89cf1fea072b5c6720936cbcd116f56887f016ef`, proves the explicit stronger bound P_G(q) nonzero for modulus at least 10^6 k^2. It absorbs root edges first, groups inter-piece equalities by label partitions, replaces signed subset sums by spanning forests, counts projected spanning trees with actual edge choices only once, and joins marked group vectors with a cross-pair-sensitive norm. A linear-plus-quadratic marked log-invariant closes at Q proportional to k^2. This applies to chromatic polynomials; the frozen finite-function proof also treats arbitrary bounded complex interactions. Independent mathematical reviews of the refinement requested. No separate count; linear growth still unresolved.
+
+## Independent A103 review and stronger complex-weight quadratic bound
+
+[Root-last forest proof and independent original ACCEPT](im-results/root-last-quadratic-agent103.md), exact blob `57f6bb75939d39f2eff23d800d07eceaa318bbe9`: independently accepts the frozen A2 finite-function and chromatic quadratic proofs, and establishes the stronger explicit zero-free region **|q| >= 20000 k^2 for all complex antiferromagnetic weights |1+v_e|<=1**, at fixed unweighted maxmaxflow k>=1. Root-incident edges last in a Kruskal order ensure external activities stay inside the projected polymer, even with a fixed root shared by several supports; no exponential crossing-edge loss. A linear-plus-quadratic marked log-invariant and an actual-edge connected-set count close the induction. [Lean scalar checks](sims/Maxmaxflow103.lean) exact blob `4176e735605e7c83e0b012f670690a474b896ac1`, six named standard-axiom-only results, no sorry; full graph and complex analysis proof remains analytic. New quantitative companion needs independent review. No weighted-maxmaxflow or linear assertion and no duplicate count.
