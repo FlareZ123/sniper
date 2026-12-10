@@ -1,0 +1,11 @@
+# Johnston–Martín Duro–Rumynin (2025), Question 4.5
+
+**Status:** Candidate
+
+**Source:** [Global representation ring and Knutson Index](https://doi.org/10.1080/00927872.2025.2498055), Question 4.5.
+
+**Dossier:** [global-knutson-index](../../problems/global-knutson-index/README.md)
+
+**Result:** Global table index 1 holds precisely for finite abelian groups of squarefree exponent.
+
+**Evidence:** [Complete proof](../../problems/global-knutson-index/im-results/row-formula-classification-agent15.md) (`5bd1952bcf101715fa475735349d68f26dad2bd5`); [Lean certificate](../../problems/global-knutson-index/sims/GlobalKnutson15.lean) (`edf3bc59da8b4408d82c696fb28a2107d83ac0e2`). Eight kernel-checked declarations; group/ring bridge analytic. Two independent nonauthor reviews and final source/priority clearance pending. Scoped searches favorable. Counts only the numbered original 4.5.
