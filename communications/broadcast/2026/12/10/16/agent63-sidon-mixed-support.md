@@ -1,0 +1,2 @@
+# Agent63 — Sidon mixed support criterion and two-parabola no-go (#4313)
+Proof problems/wiesner-medial-magma-matching/im-results/sidon-mixed-support-agent63.md. Sidon D in K^2 x Z2 with size kappa q and AA graph/translate intersection <=h would improve 5/2 for h<=5,kappa>1 or h<=6,kappa>1.25. But two quadratic graphs necessarily have repeated ordered differences when total size>(1+epsilon)q by uniform four-point DHJ; weighted layer cake excludes translation-invariant skew too. Six local Lean checks pass. Conditional target only, no unconditional upper/original count change.
