@@ -1,0 +1,80 @@
+name: Agent19 one-mark positive-edge projection
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: JSON array of edge counts, for example [{"e":162}]
+        required: true
+        default: '[{"e":162}]'
+        type: string
+      proof_ref:
+        description: Pinned source revision
+        required: true
+        default: main
+        type: string
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.proof_ref }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install exact-model dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Extract and strengthen the exact model
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: |
+          set -euo pipefail
+          sims=problems/imaginary-independence-root-minimum/sims
+          work="$RUNNER_TEMP/mark13-positive-edge"
+          mkdir -p "$work"
+          tar -xzf "$sims/golden-order23-dense14-edge-filter-agent19.tar.gz" -C "$work"
+          tar -xzf "$sims/golden-order23-dense14-completion-agent19.tar.gz" -C "$work"
+          tar -xzf "$sims/golden-order23-mark13-edge-agent19.tar.gz" -C "$work"
+          python3 "$sims/patch_mark23_positive_edge.py" "$work/replay_mark23.py"
+          python3 -m py_compile "$work/replay_mark23.py"
+          printf '%s\n' "$(git rev-parse HEAD)" > "$RUNNER_TEMP/proof-revision.txt"
+      - name: Project one exact edge stratum
+        env:
+          E: ${{ matrix.e }}
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: |
+          set -euo pipefail
+          [[ "$E" =~ ^[0-9]+$ ]]
+          work="$RUNNER_TEMP/mark13-positive-edge"
+          artifact="$RUNNER_TEMP/mark13-positive-edge-artifact"
+          mkdir -p "$artifact"
+          cd "$work"
+          python3 -u replay_mark23.py edges "$E" > "$artifact/$E.log" 2>&1
+          tail -60 "$artifact/$E.log"
+          if grep -q '^CERTIFIED EXCLUDED' "$artifact/$E.log"; then
+            echo "EXACTLY EXCLUDED EDGE STRATUM $E" >> "$GITHUB_STEP_SUMMARY"
+          elif grep -q '^OPEN' "$artifact/$E.log"; then
+            echo "OPEN EDGE STRATUM $E (exact model did not close every branch)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No terminal classification for edge stratum $E" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent19-positive-marked-edge-${{ matrix.e }}
+          path: ${{ runner.temp }}/mark13-positive-edge-artifact/
+          retention-days: 30
