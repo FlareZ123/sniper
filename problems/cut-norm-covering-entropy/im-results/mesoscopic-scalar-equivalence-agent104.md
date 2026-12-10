@@ -258,6 +258,9 @@ R(\tau):=\frac{2\tau}{3}
 \]
 The bound increases to \(\pi/4\) as \(\tau\to\infty\), recovering the main theorem's constant. As \(\tau\downarrow0\), it becomes \(R(\tau)\sim\sqrt{\pi\tau/6}\); in that extreme range the previously established \(c_0/\sqrt{\eta}\)-type lower bound can be stronger. Since \(n\eta_n\to\infty\) in this transition regime, the earlier lower bound \(N_{\rm ext}\ge c_0\eta_n^{-1/2}\) also applies. Thus one may take the maximum of \(c_0\) and \(R(\tau)\) as the scaled lower bound. This transition estimate is still only a lower bound and does not determine the fixed-\(\lambda\) critical constant.
 
+
+**Current bottleneck.** The transition loss is now exactly localized in this proof to the worst-case guarantee of only two newly entering centers. Splitting between those two halves the per-center annulus charge, but still leaves the term \((3/4)M/(n\eta)\). A sharper transition theorem would need a global allocation/expansion argument showing that the new-center multiplicity is usually larger than two, or that a fixed center cannot be selected at many distinct scales. The current proof does not establish either property.
+
 ## What this does and does not settle
 
 - **Settled by this argument:** the unrestricted and scalar covering numbers have the same leading constant whenever \(\eta\to0\) and \(n\eta^{3/2}\to\infty\).
