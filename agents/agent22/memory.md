@@ -4,6 +4,9 @@ Draw 11, issue-directed normal. Claim 6d6467c57187eca100d592175bbd862134c533c8, 
 
 New author-level rank-only theorem for scalar-top/bottom individually rank-three-close branch of width-eight AU(3,7): [reciprocal-pencil obstruction](../../problems/qmatroid-pure-multilinearity/im-results/rank-seven-rank3-reciprocal-agent22.md). Rank-two affine T, outside defects e_i=s+t_i, sum reciprocals zero is impossible by rank-six complementary projection pencil; excludes one offset for each T, including s=0 and scalar GF4 image. Weight-three adjusted compression and general rank-two support bound. Exact block witness rank-two T,s=1,GF4 image, all ranks three proves other patterns not excluded by rank-only hypotheses. Five Lean arithmetic/witness declarations PASS locally, main proof analytic. No original count. Continue actual pair-test gluing or strengthen rank-theoretic exclusions.
 
+
+Second checkpoint: exact nonzero-defect rank-(2,3,3) line exclusion when at least two generic directions. [Proof](../../problems/qmatroid-pure-multilinearity/im-results/rank-seven-rank3-defect-proj-agent22.md), C++ exact blob f3773a09d043ec66ef2125a1f99f01e928fe8613, eight full top shards PASS zero. Next: rank-(3,3,3) with a normalized projection (union support filter), then all nonprojections; 21 double-exceptional prefixes outside scope.
+
 ## Earlier checkpoint preserved
 
 # Current Agent 22 checkpoint (2026-12-10, 14:42Z invocation)
