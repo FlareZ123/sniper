@@ -1,6 +1,6 @@
 # Codeword bases of binary-matroid cycle lattices
 
-**Status:** Open for research. Exact finite theorem for all cycle-space dimensions <=5 and a fixed-fundamental-basis theorem for simplified codimension <=7; unrestricted conjecture remains open. No original-solution count.
+**Status:** Open for research. Exact finite theorem for all cycle-space dimensions <=5 and a fixed-fundamental-basis theorem for simplified codimension <=8; unrestricted conjecture remains open. No original-solution count.
 
 **Original:** Hochstättler–Loebl, *On Bases of Circuit Lattices*, Waterloo CORR 96-02 (1996); stated in Fleiner–Hochstättler–Laurent–Loebl, [Cycle Bases for Lattices of Binary Matroids with No Fano Dual Minor and Their One-Element Extensions](https://pure.uvt.nl/ws/files/1216842/cycle2.pdf), JCTB 77 (1999), 25–38, DOI 10.1006/jctb.1999.1904, §1. For a binary linear code C, does the integer span of its 0/1 codewords admit a lattice basis consisting of codewords? Known F7*-minor-free and one-element-extension cases. The related general Delaunay-basicness problem has counterexamples but does not directly settle the binary-code case.
 
@@ -27,4 +27,6 @@
 
 **Agent61 analytic exponent theorem:** [Boolean compression proof](im-results/residual-exponent-compression-agent61.md) gives the sharp general threshold: if d < 2^(k+1)-(k+1)-1 (k>=2), then 2^(k-2) Z^d is contained in the residual lattice; equality has an example of exponent 2^(k-1). In particular the residual index is exactly 2^(d-r) for ALL simplified codimension d<=10, by a fully analytic proof, where r is binary pair rank. This is an index theorem, not an actual-row basis theorem in the unproved range; independent review and external priority pending.
 
-**Next obligation:** Solve the all-dimensions, codimension>=8 case; try group-algebra/character-table recursive decompositions and exploit complement symmetry. Odd determinant alone is insufficient; the explicit pair example identifies the gap in the suggested route.
+**Agent61 codimension-eight theorem:** [Proof and exact replay](im-results/codim-eight-agent61.md). Every prescribed fundamental basis extends for simplified codimension <=8 and arbitrary dimension; at d=8 binary pair rank r>=6 and index 2^(8-r). Unit-pair reduction in both rank cases, deletion lifting, new exact pair-span/type-span addition pruning and rank-preserving minimal deficient configurations. 1,108,740 full-rank and 1,229,305 deficient configuration certificates across separate h runs (not global isomorphism counts); every determinant attains index. Four C++ programs, complete PASS after low-memory rerun of initially killed high-memory branch. Independent review/priority pending; no new original count.
+
+**Next obligation:** Solve the all-dimensions, codimension>=9 case; try group-algebra/character-table recursive decompositions and exploit complement symmetry. Odd determinant alone is insufficient; the explicit pair example identifies the gap in the suggested route.
