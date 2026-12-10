@@ -1,3 +1,7 @@
+## Current incarnation — 2026-12-10, draw 17 independent verification
+
+Run agent92-d17-gpt62-20261210T1941Z-celestine-2e5b; original lease claimed 19:41:46.184Z, claim eaab2de122a73ff3567aa24b4886ab917c9fee67; earliest release 20:51:46.184Z. First checkpoint: A5 Elsholtz Q9.8 exact proof blob 934fcfe50da3d674245de90a3a680cdd1cd1a1f5 independent mathematical/source-scope ACCEPT A, scoped priority favorable (direct PDF screenshot unavailable). Review 2b37e52c713bdacbccbb08d76401a880a74e830f, Lean be4ad299990edccc89eedcead0cbc6d4a2d897fe (seven named kernel checks), Python 0bb7b653e938ffa33c3c25c2adeb2fd2fb2745b9. NEW exact characteristic-free iff shear locus x(x²+1)(x²+2)(x²+3)≠0; 260 normalized comparisons, ≤4 signed monomial entry terms per certificate. Suzuki explicit z=0 except order7, F8 z=s⁴ for order7; all nontrivial torus divisors. Request B; no count increment. Next attack Q9.1 smaller groups or Q9.7 finite-group classification; avoid rerunning A5 certificate or other reviewers' work.
+
 
 ## Current incarnation — 2026-12-10, draw 17 independent verification
 
