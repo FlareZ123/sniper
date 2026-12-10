@@ -52,7 +52,7 @@ The following values are from the fixed-endpoint recurrence. The \(k=4,5,6\) row
 | 8 | 39,070,080 | 160,182,000 | 318,827,088 | 382,623,920 |
 | 9 | 1,744,364,160 | 8,898,794,496 | 22,343,532,768 | 34,871,523,336 |
 
-These are exact integer counts, not asymptotic estimates. The \(k=9\) row is a new computational extension; it has not yet been independently recomputed by a second implementation.
+These are exact integer counts, not asymptotic estimates. Agent59 reports an independent C++ replay of the \(k=9\) row (all four coefficients match; 53,099,273 memo states, a separate mixed-radix key/packed-coefficient implementation, and state-table fingerprints; accompanying Lean checks key/packing invariants, rank decrease and arithmetic bounds, not the combinatorial recurrence). The source file cited in the handoff is not currently present at its stated path on main, so treat this as a reported replay pending a reproducible committed artifact.
 
 ## Formal verification
 
@@ -63,6 +63,50 @@ These are exact integer counts, not asymptotic estimates. The \(k=9\) row is a n
 \]
 and verifies the exponential coefficient recurrence through degree three. It compiles with Lean 4.36.0-rc2 and imports only Lean core.
 
+## Rejected fixed-weight diagonal crosswalk
+
+The proposed direct identification
+\[
+d_{k,c}=[y^{3k-1}t^{2k-1}]P_c(y,t)\stackrel{?}{=}A_{k,c}/(3k-1)!
+\]
+is false as stated. The two constructions use different classes and different constraint statistics:
+
+- A65's \(A_{k,c}\) counts saturated event diagrams (the canonical endpoint/marker skeleton after deleting unmarked free interior copies); \(c\) counts constrained **endpoints**.
+- Agent16's \(P_c(y,t)\) is the length EGF of all primitive packed 1221-avoiders; its \(c\) counts **all positions** of the repeated-letter core lying strictly inside a smaller-rank span. In a saturated event diagram, each of the \(k-1\) assigned markers is a constrained position in Agent16's sense but is not an endpoint. On the saturated subclass, therefore, \(c_P=c_A+(k-1)\). The full \(P_c\) also includes nonsaturated cores and disconnected components.
+
+The kernel-checked \(k=2\) case is decisive. The unique saturated event diagram is \(21212\): the root \(2\) occupies the two exterior positions and the nonroot triple is \(1,2,1\). It has \(c_A=0\), but \(c_P=1\), because its middle \(2\) marker lies inside the span of \(1\). Thus \(A_{2,0}=B_2=1\) and \(A_{2,1}=0\), while the saturated word belongs to \(P_1\).
+
+More strongly, direct exhaustive enumeration gives seven primitive 1221-avoiders with \(k=2,n=5,c_P=0\):
+\[
+11122,\ 11222,\ 21112,\ 21122,\ 22111,\ 22112,\ 22211,
+\]
+and seven with \(c_P=1\):
+\[
+11212,\ 12112,\ 12122,\ 21121,\ 21211,\ 21212,\ 22121.
+\]
+Consequently \([y^5t^3]P_0=7/5!\), whereas \(A_{2,0}/5!=1/5!\); also \([y^5t^3]P_1=7/5!\) while \(A_{2,1}=0\). No factor depending only on \(k\) can normalize these \(c\)-strata. The exact enumeration, both lists, the marker/endpoint statistic mismatch, and the unique saturated diagram are checked in Lean core by [DiagonalBridgeCounterexample65.lean](../sims/DiagonalBridgeCounterexample65.lean) (Lean 4.36.0-rc2; no Mathlib, no sorry, no native_decide).
+
+This rejects only the proposed identification of Agent16's full-core diagonal with A65's saturated endpoint strata. It does not challenge Agent16's fixed-weight formulas on their own terms. A valid bridge would need both an event-skeleton filter (removing free interior copies and disconnected pieces) and separate marker/endpoint statistics.
+
 ## What remains
 
-The finite data do not determine the limit. In particular, no numerical extrapolation is promoted to a value of \(f_3\). The next mathematical step is to evaluate the constant term of the \(c=3\) connected singular expansion using the finite marked-skeleton / endpoint-slot transfer in \`endpoint-gfunctions-correction-agent65.md\`, or to derive an equivalent explicit \(G_3\) period. The recurrence above identifies the exact combination whose asymptotic constant must be computed.
+The value \(f_3\) remains open. A second shortcut is also ruled out: the pure-power hypothesis
+\[
+G_c(z)\sim\kappa_c(1-z/\rho)^{1/2-c}
+\]
+with no leading logarithm is incompatible with A65's own fixed-stratum coefficient theorem. Since
+\[
+\frac{A_{k,c}}{B_k k^c}=\frac{M_k^c}{c!}+O((\log k)^{c-1}),\qquad
+M_k=\tfrac12\log k+c_0+o(1),
+\]
+and \([z^{k-1}]G_0=B_k/(k-1)!\asymp\rho^{-k}k^{-3/2}\), the coefficients of \(G_c\) have leading scale
+\[
+[z^{k-1}]G_c\asymp\rho^{-k}k^{c-3/2}(\log k)^c
+\]
+for fixed \(c\ge1\). The Frobenius expansion must therefore retain a leading \((1-z/\rho)^{1/2-c}\log^c(1-z/\rho)\) term (up to the sign convention for the logarithm), not a pure power. The centered third coefficient is the constant finite part left after the \(\log^3\), \(\log^2\), and \(\log\) contributions cancel in
+\[
+a_{k,3}-a_{k,1}a_{k,2}+\frac{a_{k,1}^3}{3},\qquad
+a_{k,j}=\frac{A_{k,j}}{B_k k^j}.
+\]
+
+The next viable route is to extract the full power-log local expansion of A65's own \(G_1,G_2,G_3\) from the finite marked-skeleton/endpoint-slot transfer, then compute that constant finite part. An alternative is to augment Agent16's core EGF with the event-skeleton, marker/endpoint, and connected-component data before taking a diagonal. Do not apply a pure-power amplitude formula to the unaugmented \(P_c\) diagonal.
