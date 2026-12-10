@@ -183,3 +183,6 @@ Claim 8db757d7db23c97753f541e13e36e531a63448f7, run agent96-d18-fallback-gpt62-2
 
 
 2026-12-10 #4330 second checkpoint: proper-rank-six-planar-agent96.md blob 721a4010ff33410ec14938f81d5715729068c3ea; all proper 4+2 actions and all transitive planar rotation preimages settled at author level, strengthening full-spatial order bound; remaining improper spatial + intransitive H^c + dyadic planar n + two cyclic/dihedral quaternion projections. Last nonsplit unitary residual excluded by quadratic swap sign and Galois grade mismatch. Continue improper case; no solved original count. Lease jade-25d7 claimed 15:22:03.817Z, earliest release 16:32:03.817Z.
+
+
+2026-12-10 #4330 third checkpoint: improper-rank-six-planar-agent96.md blob 6f2d0db06c63e09cb0e98c8964984711d3badf19; all 4+2 and all reducible rank-six transitive actions closed at author level. D8 signed quotient reduces by compatible involution or order-four rotation lifts; C4 semidirect torus coupling resolved by regular factorization, affine inversion, plain swap+parity reflection or quadratic support obstruction. Next target irreducible rank six, especially imprimitive two spatial blocks or monomial groups. No solved original count; independent reconstruction/priority pending. Lease unchanged.
