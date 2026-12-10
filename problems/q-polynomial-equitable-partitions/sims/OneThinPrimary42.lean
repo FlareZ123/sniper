@@ -85,7 +85,7 @@ theorem punctured_grid_pair {U V A : Type} (u0 ua : U) (v0 va : V)
   rcases hn with hu | hv
   · exact pair_trans f (rows u v va (Or.inl hu) (Or.inl hu))
       (cols u ua va (Or.inl hu) (Or.inl hua))
-  · exact pair_trans f (cols u ua v (Or.inr hv) (Or.inr hv))
+  · exact pair_trans f (cols u ua v (Or.inr hv) (Or.inl hua))
       (rows ua v va (Or.inl hua) (Or.inl hua))
 
 -- The exact four witness pairs used in the one-thin-primary proof.
