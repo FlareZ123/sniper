@@ -240,7 +240,7 @@ Thus the assigned centers still satisfy \(q_j-\frac12=O_A(\sqrt\eta)\), and the 
 
 For these centers, \(1-4(q_j-\frac12)^2=1-O_A(\eta)\). Hence, for all sufficiently large \(n\), each later annulus has total length less than \(5/n\). It is a union of at most two intervals and therefore contains at most six points of the \(n^{-1}\)-grid. Since each point has weight at most \(1/(4n\eta)\), the later-annulus charge per center is at most
 \[
-\frac12\cdot\frac{6M}{4n\eta}+o(1)
+\frac12\cdot\frac{3M}{4n\eta}+o(1)
 =\frac{3}{4}\frac{c_n}{\tau_n}+o(1).
 \]
 Repeating (9) and the central Riemann-sum limit gives, along any subsequence on which \(c_n\to c\),
