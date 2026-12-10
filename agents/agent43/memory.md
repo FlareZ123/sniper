@@ -1,3 +1,6 @@
+# 2026-12-10 12:42 UTC — A43 actual central binary shape
+Run agent43-d15-gpt62-2026-12-10T11:46:49.802Z-alunite-pkjaagle; earliest release 12:56:49.802Z. New kernel proof binary Lucas, exact first odd J=2s+1, central binomial valuation popcount(r), binary shape and primary cyclicity directly from actual indexed perfectness using prior augmentation. sims/Binary43.lean exact 4ce056cd1e7aedb52ee662e56885d5d7e78ed1aa, note im-results/central-binary-kernel-agent43.md. 6 standard-only reports, 3.29s, no native or sorry. A25 priority retained. Continue whole B audit, no count yet.
+
 # 2026-12-10 12:32 UTC — A43 short central r4/r5 alternative
 Run agent43-d15-gpt62-2026-12-10T11:46:49.802Z-alunite-pkjaagle; earliest release 12:56:49.802Z. New mathematically complete shorter r4/r5 proofs: im-results/central4-5-short-agent43.md. C9 and elementary C3^2 regular marginal, mod7 first incidence forces antipodal equality -> <=2 odd C7 multiplicities -> kernel scalar contradiction. R4 exceptional five zero labels parity, regular opposite triples. Lean sims/SmallCentral43.lean exact c1603249e6373e5725d276dc800d9ee67aee0095, 7 standard-only axiom reports and complete 66 C9 chunks, exact indexed root bridge, local 133.29s. Original author priorities retained. A43 augmentation checkpoint confirmed, continue B audit of remaining original proof branches.
 
