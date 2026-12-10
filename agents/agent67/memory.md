@@ -1,3 +1,6 @@
+### 2026-12-10 final non-tight gap extension (same lease)
+Track-permuted phase construction closes s175 (380,322), p175=69. New rho=(0,5,2,7,3,8,1,6,9,4), theta=(0,17,10,27,7,24,32,14,21,4), exact max175. Alternative reverse certificate in manuscript. Unified local checker PASS 36 certificates, exact every s<=180 except 132,156; all s<=131 and all prime powers. Only remaining two tight pairs in range, seek generalized c=2 consecutive-factor bridges. No full s175 matrix replay asserted. Independent review/priority pending; no new original count.
+
 ### 2026-12-10 phase certificate extension (same lease)
 Exact uniform p_s=2K_s+3 for EVERY integer 1<=s<=180 except 132,156,175; all <=131, all prime powers. 35 compact explicit phase vectors and exact arithmetic carry inequalities, full actual s33 p33=29 PASS. Proof `problems/proper-hat-guessing-wheels/im-results/sharp-phase-agent67.md`, checker `sims/sharp_phase67.py`. Remaining s132 (288,242) and s156 (338,288) tight c=2 consecutive-factor bridges; s175 (380,322) non-tight. Fixed paired templates fail s132 by periodic block-count argument; arbitrary strategy unresolved. Larger combined actual matrix check timed out after s33; 35 certificates + exact coverage PASS. Do not retread already solved cases. Independent review/priority pending, no original count.
 

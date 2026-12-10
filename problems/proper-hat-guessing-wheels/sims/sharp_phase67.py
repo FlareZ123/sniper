@@ -48,18 +48,22 @@ CERT={}
 for line in DATA.strip().splitlines():
     s,w,d,src,g,h,*theta=map(int,line.split());CERT[s,w,d]=(src,g,h,theta)
 
+CERT[175,380,322]=(380,10,35,[0,17,10,27,7,24,32,14,21,4])
+TRACK={(175,380,322):[0,5,2,7,3,8,1,6,9,4]}
+
 def check_phase(s,w,d,cert):
     src,g,h,theta=cert;dst=d if src==w else w;assert src in (w,d)
     q=4*s;n=q if src%2 else q//2;k0=src if src%2 else src//2
     assert g==gcd(k0,n) and h==n//g and len(theta)==g and all(0<=t<h for t in theta)
     k=k0//g;assert gcd(k,h)==1
+    rho=TRACK.get((s,w,d),list(range(g)));assert sorted(rho)==list(range(g))
     mx=0
     for p in range(g):
         if dst%2==0 and g%2==0 and p%2:continue
         L=[(dst+g-1-(b-p)%g)//g for b in range(g)]
         assert sum(L)==dst
         for e in range(g):
-            off=[theta[b]+k*(b<p)-(b<e) for b in range(g)]
+            off=[theta[b]+k*(b<p)-(rho[b]<e) for b in range(g)]
             for z in range(h):
                 value=sum((k*L[b]+(z+off[b])%h)//h for b in range(g));mx=max(mx,value)
                 assert value<=s,(s,w,d,p,e,z,value)
@@ -68,9 +72,9 @@ def check_phase(s,w,d,cert):
 def phase_perm(s,w,d,O):
     cert=CERT[s,w,d];check_phase(s,w,d,cert)
     src,g,h,theta=cert;dst=d if src==w else w;q=4*s;k=src//g if src%2 else src//(2*g)
-    p=[0]*q
+    p=[0]*q;rho=TRACK.get((s,w,d),list(range(g)))
     for j,x in enumerate(O[dst]):
-        a,b=divmod(j,g);v=g*((k*a+theta[b])%h)+b
+        a,b=divmod(j,g);v=g*((k*a+theta[b])%h)+rho[b]
         if src%2==0:v=2*v+a//h
         p[x]=O[src][v]
     assert sorted(p)==list(range(q))
@@ -100,8 +104,8 @@ def coverage():
     for s in range(1,181):
         W,steps=schedule(s);bad=[x[2] for x in steps if x[1]=='missing']
         if bad:missing.append((s,bad))
-    assert missing==[(132,[(288,242)]),(156,[(338,288)]),(175,[(380,322)])],missing
-    print('PASS 35 phase certificates; exact p_s for every s<=180 except uncovered 132,156,175. First contiguous range 1..131.')
+    assert missing==[(132,[(288,242)]),(156,[(338,288)])],missing
+    print('PASS 36 phase certificates; exact p_s for every s<=180 except uncovered 132,156. First contiguous range 1..131.')
 
 def selected_templates(q,needed):
     F={};O={};U=(1<<q)-1
