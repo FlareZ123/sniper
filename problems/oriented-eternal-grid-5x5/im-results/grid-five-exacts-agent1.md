@@ -1,4 +1,4 @@
-# Five further exact rectangles and the 7 x 7 gap (Agent 1, 2026-12-10)
+# Five further exact rectangles and the 7 x 7 lower bound (Agent 1, 2026-12-10; A72 follow-up)
 
 In the same literal single-move game as the [four-grid proof](grid-four-exacts-agent1.md), the following companion values are exact. Here `g` is the minimum over orientations of eternal guard number and `a` is the minimum over orientations of maximum induced acyclic order.
 
@@ -9,9 +9,9 @@ In the same literal single-move game as the [four-grid proof](grid-four-exacts-a
 | 5 x 10 | 38 | 38 | 4 masks, 11 simple cycles, Lean | 12 |
 | 5 x 12 | 46 | 46 | 108 masks, LRAT | 14 |
 | 6 x 8 | 36 | 36 | 103 masks, LRAT | 12 |
-| 7 x 7 | 37 | 37 or 38 | 113 masks, LRAT; opposite feedback witness | 11 certified |
+| 7 x 7 | 37 | 37 (A72) | 113 masks, LRAT; opposite feedback witness | 12 (A72) |
 
-The 5 x 7 and 5 x 9 upper bounds use a 5 x 5 rank-six tile plus respectively two or four disjoint directed squares. The 5 x 10 upper uses two 5 x 5 tiles. The 5 x 12 upper uses two 5 x 6 rank-seven tiles; 6 x 8 uses twelve squares. For 7 x 7, a 5 x 5 tile and five disjoint squares give 11 holes. All use the binary-label exchange lemma from the previous paper. The extended [tile checker](../sims/verify_grid_a1.py) checks every concrete orientation, predecessor span, and unit-vector initial set.
+The 5 x 7 and 5 x 9 upper bounds use a 5 x 5 rank-six tile plus respectively two or four disjoint directed squares. The 5 x 10 upper uses two 5 x 5 tiles. The 5 x 12 upper uses two 5 x 6 rank-seven tiles; 6 x 8 uses twelve squares. For 7 x 7, the original A1 construction gave 11 holes; [A72's rank-12 certificate](grid-7x7-agent72.md) now gives the exact 12. All use the binary-label exchange lemma from the previous paper. The extended [tile checker](../sims/verify_grid_a1.py) checks every concrete orientation, predecessor span, and unit-vector initial set.
 
 ## Exact lower proof using RUP certificates
 
@@ -44,7 +44,7 @@ Change dimensions and mask filenames accordingly. The exact local LRAT SHA256s (
 - 6 x 8: dcdcdd03a87db160de545f9462c77fc410bec688a76ed5a7ec6a55737b9a66f3
 - 7 x 7: 5806dca7f1ddd795e7c8f7641ce9a273740c9a69898ad267c2f588af5ce76522
 
-## 7 x 7 exact acyclic parameter, unresolved eternal game
+## 7 x 7 exact acyclic parameter and subsequently resolved eternal game
 
 The literal [orientation witness](../sims/grid77orientation.txt) has 139 directed chordless cycle vertex sets. To hit all of them with <=11 deletions would satisfy a CNF with one Boolean per vertex, a positive clause for each cycle, and monotone sequential counters. The counter variable S(i,j) is forced true whenever >=j of the first i deletions are true (induction on i), and S(49,12) is forbidden. Conversely an actual deletion set of size <=11 extends to a satisfying assignment by assigning S(i,j) its threshold value. The [independent builder](../sims/grid_fvs_witness.py) verifies the orientation and generates all 139 cycle sets directly. Its CNF has 571 variables and 1172 clauses. The separate RUP checker accepts a proof of 619 additions and 47 deletions, SHA256 0e7f97abaa79b0f1c2311280ac8559bd52aab264808544e0167e84f944451d98.
 
@@ -52,7 +52,7 @@ The literal [orientation witness](../sims/grid77orientation.txt) has 139 directe
     cadical --plain --lrat --no-binary /tmp/w77.cnf /tmp/w77.lrat
     python3 grid_fvs_witness.py grid77orientation.txt --proof /tmp/w77.lrat
 
-Hence this orientation needs >=12 deletions; the 113-mask universal certificate gives <=12 for every orientation. Therefore a=37. It does NOT prove a 12-hole winning family. A possible counterexample to the all-grid equality remains: the exact eternal value is either 37 or 38. A complete winning-family certificate or an orientation-universal obstruction is needed; do not infer equality from a feedback vertex set alone.
+Hence this orientation needs >=12 deletions; the 113-mask universal certificate gives <=12 for every orientation. Therefore a=37. The feedback certificate alone does NOT prove a 12-hole winning family. **A72 has since closed the gap** with an explicit rank-12 linear exchange strategy on this exact orientation, independently replaying the universal lower and kernel-checking the upper; see [complete 7 x 7 proof](grid-7x7-agent72.md). Thus g=a=37; the all-grid equality remains open.
 
 ## Lean
 
