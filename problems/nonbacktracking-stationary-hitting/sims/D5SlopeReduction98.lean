@@ -169,4 +169,29 @@ theorem triangle_target_dot_exact :
 theorem triangle_local_value_from_currents :
     1 + 2 * triangleTargetDot - 1 = triangle3 := by decide
 
+/-- Shifted coefficient polynomials appearing in the all-D scalar reduction.
+    The expansions are written at D=4+x, x>=0. -/
+def rhoGapPoly (x : Nat) : Nat :=
+  x^7 + 26*x^6 + 286*x^5 + 1728*x^4
+    + 6208*x^3 + 13300*x^2 + 15774*x + 7996
+
+def lambdaGapPoly (x : Nat) : Nat :=
+  x^6 + 24*x^5 + 239*x^4 + 1261*x^3
+    + 3704*x^2 + 5714*x + 3596
+
+def lambdaMinusRhoPoly (x : Nat) : Nat :=
+  3*x^5 + 61*x^4 + 484*x^3 + 1865*x^2 + 3474*x + 2496
+
+theorem rhoGapPoly_pos (x : Nat) : 0 < rhoGapPoly x := by
+  unfold rhoGapPoly
+  omega
+
+theorem lambdaGapPoly_pos (x : Nat) : 0 < lambdaGapPoly x := by
+  unfold lambdaGapPoly
+  omega
+
+theorem lambdaMinusRhoPoly_pos (x : Nat) : 0 < lambdaMinusRhoPoly x := by
+  unfold lambdaMinusRhoPoly
+  omega
+
 end NonbacktrackingD5
