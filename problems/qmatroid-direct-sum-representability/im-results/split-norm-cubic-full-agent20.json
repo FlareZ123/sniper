@@ -1,0 +1,26 @@
+{
+  "groups": 31,
+  "mode": "full",
+  "source_blob": "095022776330b86d0cdf92ddfe6c8949af85c7e4",
+  "source_commit": "d47a0de9d1cb3fef97ec6727358ef7202e01541b",
+  "totals": {
+    "a_holes": 1095584677,
+    "all_parameter_pairs": 19550343750000,
+    "b_holes": 33963124987,
+    "empty_a": 0,
+    "pair_holes": 921987117620,
+    "theta": 40362000,
+    "visits": 2705351272526,
+    "wins": 0
+  },
+  "provenance": {
+    "run_id": 48535354801,
+    "combine_job": 149121806592,
+    "conclusion": "success",
+    "jobs_success": 64,
+    "shards": 62,
+    "aggregate_log_timestamp": "2026-12-10T11:41:03.1536514Z",
+    "artifact_id": 16402911226,
+    "artifact_zip_sha256": "6cf1367f14e6c3dc568ae2c336e220935a0003333f6a8150a7a424ff2753cb39"
+  }
+}
