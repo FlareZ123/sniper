@@ -1,0 +1,4 @@
+PASS mixed_literal=105 mixed_ratios=5455
+PASS weighted_last_occurrence_flags=862
+PASS patterns=3924 relaxed_words=14958 literal_swaps=1193 random=1200
+PASS crossing_rows=163012 pure_segments=238 paired_segment_bounds=1617
