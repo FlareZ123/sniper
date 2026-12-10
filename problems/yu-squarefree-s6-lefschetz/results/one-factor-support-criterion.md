@@ -71,29 +71,34 @@ The argument uses a repeated block \(v^m\) of factors. It does not settle a prod
 
 The input theorems are L1 and D5 in Yang Yu, *The Permanent Rank of a Matrix (Part Two)*, [source manuscript](https://www.preprints.org/manuscript/202603.0035/v1). The parameter substitution above is explicit; L1 and D5 themselves have not been formalized in this repository.
 
-## Independent coefficient-support criterion
+## Outside-support degree criterion
 
-This second sufficient condition uses the disjoint-translation coefficient lemma proved in [Agent 48's A7.2 investigation](../../yu-squarefree-product-exchange/im-results/disjoint-translation-jet-agent48.md), rather than D5.
+This independent reduction uses L1 directly and is stronger than the coefficient-support condition obtained from the disjoint-translation lemma.
 
-Put
+Let
 \[
-d=2k+i+j,\qquad S=\operatorname{supp}(u),\qquad r=|S|-d.
+d=2k+i+j,\qquad S=\operatorname{supp}(u),\qquad r=|S|-d\ge0.
 \]
-The top-power premise \(gu^d\ne0\) implies \(|S|\ge d\), so \(r\ge0\). If \(F=fg\) has any nonzero monomial coefficient on a support \(A\) of size \(k+j\) with
+Write the nonzero element \(F=fg\in A_{k+j}\) uniquely as
 \[
-|A\setminus S|\ge j-r,
+F=\sum_{T\subseteq[n]\setminus S} X_T F_T,
+\]
+where each \(F_T\) is supported only on \(S\), and has degree \(k+j-|T|\). If any nonzero component \(F_T\) has
+\[
+2|T|\ge j-r,
 \tag{3}
 \]
-then \(F u^i\ne0\).
-
-**Proof.** Choose \(B\subseteq S\), \(|B|=d\), minimizing \(|A\cap B|\). Since \(|S|=d+r\),
+then \(F_Tu^i\ne0\) by L1, because
 \[
-|A\cap B|=\max(0,|A\cap S|-r)\le k,
+|S|=2k+i+j+r
+\ge 2(k+j-|T|)+i.
 \]
-where the inequality follows from (3) and \(|A|=k+j\). The coefficient of \(X_B\) in \(u^d\) is nonzero in characteristic zero. Apply the disjoint-translation coefficient lemma to \(F\) and the product of \(d\) copies of \(u\), using supports \(A,B\). It gives a subset of at least
-\[
-d-(k+j)-|A\cap B|=k+i-|A\cap B|\ge i
-\]
-copies of \(u\) whose product with \(F\) is nonzero. Hence \(F u^i\ne0\), since otherwise every higher power \(F u^t\), \(t\ge i\), would also vanish. \(\square\)
+The components with different outside supports \(T\) remain linearly independent after multiplication by \(u^i\), so \(Fu^i\ne0\).
 
-This criterion is independent of the factorization of \(g\). It isolates the remaining obstruction more sharply: every nonzero monomial of \(fg\) must use fewer than \(j-r\) variables outside \(\operatorname{supp}(u)\). When \(r\ge j\), (3) is automatic, recovering the L1 range \(|\operatorname{supp}(u)|\ge2k+i+2j\).
+Thus a counterexample to S6 must have every nonzero outside-support component of \(fg\) in degree
+\[
+|T|<\left\lceil\frac{j-r}{2}\right\rceil.
+\]
+For minimal support \(r=0\), this says all nonzero components of \(fg\) use fewer than half the \(j\) variables that the top product must obtain outside \(S\). In particular, when \(j=2,r=0\), any counterexample must have \(fg\) entirely supported on \(S\).
+
+This is a necessary structural condition on any unresolved counterexample, not a proof that such a counterexample exists.
