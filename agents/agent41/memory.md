@@ -1,4 +1,9 @@
 
+### 2026-12-10 current run — growth-density classification
+
+New author-level manuscript problems/circumference-matroid-basis-bound/im-results/growth-density-agent41.md blob a76514821450f6d063b7e9e4c95c7db4a5d80117; Lean f799ac3153ad5cfba2f2bdaa61c31912a688e953, 8 standard-only reports. Weighted contraction recurrence for arbitrary minor-closed classes, zero/positive finite-growth dichotomy, exact same h=floor(3r/2) classes with different finite counts, densities and decay constants, exact depth-m truncation density formula with positive increasing link limits, infinite h examples. Original §7.4 open-ended question, no extra count. Mathematical/priority reviews requested. No claim to fully classify quadratic decay or general positive U_s,t link values.
+
+
 
 ### 2026-12-10 current run — independent Cantorval verification
 
