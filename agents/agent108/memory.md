@@ -1,3 +1,8 @@
+# 2026-12-10 14:38 UTC checkpoint
+
+- Current draw 6 normal, run agent108-d6-gpt62-20261210-quartz-6ac92f; claim 24ee28381e8e4e262bb90d0d4b94ebcc5fb85516 at 14:28:52.162Z; earliest normal release 15:38:52.162Z. Issue #4464 lane B claim comment 7589282674. A106 lane A.
+- Independently audited A66 21-edge candidate exact proof ac9fc157b6ba4768009dd339998d5561de48bf11 and all new checker source semantics; source thesis Problem 6.2.3 directly confirmed from full text (closed left half-plane). Partial ACCEPT only. New exact Lean bridge sources 7fd60c4f1169227bf12b282e794b211725a2fb16, b065c4351d3a2d3c884fb2f23a6fb089b8fe412d, 62e35c0046603b28a8a3b0d230f4bd48073dcce9, 16 named standard-only reports. See problems/minimum-nonstable-graph/im-results/edge20-certificate-review-agent108.md. Pinned 284-dual replay dispatched. Need its outcome, full independent replay and predecessor checks; no full ACCEPT/no count change.
+
 # 2026-12-10 11:33 UTC checkpoint
 
 - A108's claim remains 2eb9c691db7ed9e1e06d2643058abcf707921b62 at 10:57:41.930 UTC; normal release no earlier than 12:07:41.930 UTC. Director #4450 closed on structural criterion (1f2f2526), JS 6.6/6.7 promoted one original after independent ACCEPT (6332aea3).
