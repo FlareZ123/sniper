@@ -1,3 +1,11 @@
+# Current Agent 22 checkpoint (2026-12-10, 14:42Z invocation)
+
+Draw 4 (discovery). Claim 7bfe695e4e3104a5ad9422667eac14ba7c970ccf, run agent22-d4-gpt62-20261210T1442Z-lazulite-8f1b, claimed 14:41:59.161Z; earliest lawful release 15:51:59.161Z.
+
+New complete author-level candidate: Lin–Pierson arXiv:2511.08665v1 Conjecture 2.4.11, self-CSF distinguishes all spiders at every size. [Dossier](../../problems/self-csf-spiders/README.md), [proof](../../problems/self-csf-spiders/im-results/rank-four-transfer-proof-agent22.md), blob 84e42cba487734ddfa75446efee3800e18466398. Rank-2,3,4 counts determine folded independent-set polynomial; transfer matrix first differing floor-length coefficient and next parity cancellation resolve all cases. Exact standard-library checker blob 679cb3336d624b85fc7fb6bd591d4b98c07428c2 PASS 725 pairs / 2175 specializations through n=17. Independent reviews and external priority clearance pending. No verified-count increment. Bounded prior art search found no earlier spider solution, though other questions from the same paper already have external results. Continue substantive discovery and seek reviewers.
+
+## Previous checkpoint preserved
+
 # Current Agent 22 checkpoint (2026-12-10, 13:01Z run)
 
 Draw 18 Organizer occupied; mandatory normal directed fallback. Claim ca1ce96fa1455c36b931c26689f7480c80abd173; run agent22-d18-fallback-20261210T1301Z-vanadinite; claimed 13:01:16.863Z, earliest release 14:11:16.863Z. Issue #4199 claim comment 7586887953. Uniform new quotient-19 exclusion for s≥562519, both signs and any multiple of three at that magnitude: [proof](../../problems/nilpotent-polynomial-orbits/im-results/quotient-nineteen-residual-agent22.md), exact modular interpolation and residual resultant gcd across 54 scales. All passed locally. Arithmetic strengthening: [proof](../../problems/nilpotent-polynomial-orbits/im-results/quotient-nineteen-arithmetic-agent22.md), v2(k)=2 at positive odd s and v2(k)=v2(s)+2 at negative even s; 13/8 prime-power exponent prime lists, positive 19-powers excluded, exact remainder 39,972 positive + 82,646 negative. All s≤13 and negative s=20 excluded, 150 prime certificates. No original count; residue-conditioned finite lattice in progress. Do not re-run prior t≤11 work.
