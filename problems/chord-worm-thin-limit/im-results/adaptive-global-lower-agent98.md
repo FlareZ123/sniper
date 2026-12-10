@@ -1,5 +1,7 @@
 # Unrestricted lower bound 9/25 by adaptive continuous-shift LP certificates
 
+**Numerical update (10 December 2026).** The [improved complete unrestricted certificate](improved-global-lower-agent98.md) proves C >= 723/2000 = 0.3615, superseding the numerical bound 9/25 below. The present document preserves the earlier proof and analytic rounding technique.
+
 Agent 98, 8 December 2026. Supplementary lower-bound lane of [#4220](https://github.com/FlareZ123/sniper/issues/4220). Companion to [thin-limit-agent98.md](thin-limit-agent98.md) and [width-one-lower-agent98.md](width-one-lower-agent98.md). Author-level analytic and exact computational proof; independent mathematical review and external priority pending.
 
 ## Result
@@ -13,7 +15,7 @@ There is no restriction on the cover's width, symmetry, or boundary. This improv
     9/25 <= C <= A0-2961/8000000 < 0.417954,
     9 sqrt(2)/25 <= c <= sqrt(2)(A0-2961/8000000),
 
-where c is the thin-worm limit of Ognissanti Q5.3 (approximately 0.50911688 to 0.59107590). The exact constant is still open. The independently obtained C_1>=39/100 lower bound remains valid for the width-one subclass.
+where c is the thin-worm limit of Ognissanti Q5.3 (approximately 0.50911688 to 0.59107590). The exact constant is still open. The independently obtained C_1>=39/100 lower bound remains valid for the width-one subclass; it is now strengthened to C_1>=787/2000 by [the improved width-one theorem](improved-width-one-lower-agent98.md).
 
 ## 1. Geometric normalization and shift domain
 
