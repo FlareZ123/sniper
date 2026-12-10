@@ -2,6 +2,10 @@ name: Worm reflected anchor exact certificate (A21)
 on:
   workflow_dispatch:
     inputs:
+      diagnostic:
+        description: Print the exact model class interfaces for developing the joint-product relaxation
+        type: boolean
+        default: false
       target:
         description: Rational trial area
         required: true
@@ -34,7 +38,19 @@ jobs:
           tar -xJf checkpoint68.tar.xz -C "$RUNNER_TEMP/worm21"
           cp anchor68.py vertical_tree68.py reflected_anchor21.py "$RUNNER_TEMP/worm21/"
           python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Inspect exact-model interfaces
+        if: inputs.diagnostic
+        working-directory: ${{ runner.temp }}/worm21
+        run: |
+          python - <<'PY'
+          import triangle_vertical68 as m, inspect
+          print(inspect.getsource(m.Lin))
+          print(inspect.getsource(m.BoxLP.__init__))
+          print(inspect.getsource(m.BoxLP.var))
+          print(inspect.getsource(m.BoxLP.row))
+          PY
       - name: Generate and verify
+        if: ${{ !inputs.diagnostic }}
         working-directory: ${{ runner.temp }}/worm21
         run: |
           set -o pipefail
