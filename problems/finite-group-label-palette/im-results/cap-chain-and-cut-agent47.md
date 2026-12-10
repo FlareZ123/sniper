@@ -1,0 +1,56 @@
+# Cap isolation and odd-shore virtual bridge repair (A47)
+
+2026-12-10, #4112. Two new author-level structural reductions conditional on A85's four-vertex bridge classification; not a full solution or independent certification of that classification. They concern the globally lexicographically smallest connected simple counterexample to the fixed literal pair {1,3} in C8, with the elementary binary feasibility promise. Write d, B=floor(d/2) mod2, r=selected incidence count, R=floor(d/2)+r mod4, and c=R mod2. Same ambient parity comparisons are exactly R inequalities. An elementary binary labeling exists iff the same-parity graph H admits a proper binary coloring c0 with even sum. All H components of a counterexample have even size, and sum B is odd.
+
+## 1. Exact cap-chain response
+
+Use A85's [classification](four-vertex-bridge-descent-agent85.md), blob 5bc9f0afcb217b76e8465876f1bf1606e7f2f620. Each bridge has a cap with root x, pendant odd vertex y, and two private even triangle vertices. The root has exactly two external edges to distinct ports a,b; all nonroot vertices have no external edges. The degree pair (d(x),d(y)) is (5,1) if B=0 and (3,3) if B=1. The bridge components are isolated edges. Caps are pairwise vertex disjoint: their odd vertices belong to disjoint bridge components; a private triangle vertex has degree two and both neighbors in its own triangle. Each cap contributes zero mod2 to both the B sum and proper H-color sum.
+
+In every valid labeling the two external bits agree, say t, and either bridge bit i is possible, with root residue
+
+    S_B(t,i) = 2 B - 1 + 2 t + i mod 4.
+
+This is A85's exact literal cap arithmetic. Each two-element set S_B(t) contains one residue of each middle bit, and S_0(t), S_1(t) partition Z4.
+
+The induced graph on cap roots has maximum degree two. A cyclic component would be the whole connected graph together with its private cap vertices, since each root has exhausted its external incidences. Its B sum is even, impossible. A path component of r>=2 roots has outside terminal vertices a,b, neither in any cap. They are odd: a root adjacent to another root has one odd port, and mixed-parity ports are excluded by A85 [positive-cap theorem](positive-cap-agent85.md), blob 90908c55f3bea1cbae16f070efe4d6a924d82a4e. (Alternatively the same four-even-vertex wire comparison suffices for a mixed port.) The endpoints may coincide, but if so r must be odd by H-bipartiteness.
+
+On the entire cap chain all edge bits including the two boundary bits must be the same t. Root choices i_1,...,i_r are independent except that consecutive equal B's must have opposite choices, while distinct B's always give unequal residues. Consequently:
+* If any B changes, the first and last choices can be independently prescribed, by alternating within maximal uniform runs. Either terminal individually forbids at most one choice.
+* If all B are equal and r is odd, the first and last choices coincide: exactly the same boundary response as a single cap with that B.
+* If all B are equal and r is even, the first and last choices differ. The two exterior residues being distinct is sufficient: failure could occur only if both terminals forbid the same member of S_B(t).
+For coincident terminals and odd r the uniform chain has an allowed choice as well. This response is exact for every list of B values and length; CapChain47.lean proves the arbitrary-list induction and endpoint avoidance.
+
+## 2. Strict descent: cap roots cannot be adjacent
+
+Remove the entire chain (4r vertices), preserving the full degrees of the terminals by one new incidence at each. Use the following replacement. All cases preserve connectivity and simplicity; if removal separates the two outside pieces, the replacement reconnects them.
+* Nonuniform B, or a=b: insert a path with four new degree-two internal vertices between the terminals (a 5-cycle when a=b). Consecutive internal degree-two comparisons require z_j != z_(j+2), for j=0,1,2 on the five edge bits, so the two exterior bits agree. Both terminals are odd, hence no boundary same-parity comparisons. The added even H-path has proper binary color sum zero mod2.
+* Uniform B and odd r with distinct terminals: insert just one cap of this B. The proper H-colors of the terminals agree in the old graph (the H-path length r+1 is even). Color the new root opposite both and the pendant opposite the root, and the two even vertices opposite each other. The total new color sum is even. This replacement has the identical boundary response.
+* Uniform B and even r: the terminals are distinct with opposite c0, because the old H-path length r+1 is odd. If they are nonadjacent, replace the chain with a single ordinary edge, whose bit is the common exterior bit and whose proper comparison guarantees distinct exterior residues. If they are already adjacent, use the four-even-vertex wire: the retained edge guarantees distinct residues. The proper elementary coloring on the retained vertices extends in either case. The single-edge replacement cannot have order two: in that case the terminals would be the only exterior vertices, nonadjacent with one incidence each, and their original port edges would be bridges, contradicting the cap classification.
+
+In every case the removed c0 sum is even and the added sum is even. All retained degrees, same-parity comparisons and c0 colors are unchanged. The new connected simple graph has >=3 vertices and strictly smaller order (at most four added, at least eight removed). By global minimality it has a literal labeling. Transfer all exterior labels and the common terminal bit t to the original graph. The exact chain response from Section 1 allows filling all cap roots, and their independent private vertices realize each chosen i. This contradicts minimality. Thus no two cap roots are adjacent. In particular every port is outside all caps; the rest of the graph is a genuine core.
+
+## 3. Exact compressed core
+
+Compress each cap to a single virtual edge between its distinct ports, preserving the bit t. Denote the resulting connected loopless multigraph by M; edge identities and cap B types are retained, so parallel virtual edges are allowed. Every remaining vertex has its original degree. Every edge of M is a nonbridge: a bridge would yield an original bridge on that ordinary edge or on a cap port edge. The original classification lists all bridges inside caps, a contradiction.
+
+For odd vertices form a signed comparison graph P: keep genuine odd-odd ordinary edges, requiring opposite middle bits in the elementary proper coloring; add virtual odd-port cap edges, requiring equal middle bits. All virtual even-port edges are passive for comparison. Restriction of c0 to the core gives this signed coloring; each signed component has even order, since it is an original odd H-component with two odd vertices removed per cap (even-port caps were isolated odd H-pairs). The core color sum is even, and its B sum is odd. If using A62's even-exceptional completion [proof](even-cactus-pairing-agent62.md), then at least one signed odd component has odd B sum. For any core bit assignment, genuine comparisons are literal R inequalities, an even-port cap is always extendible, and an odd-port cap of type B is extendible iff some member of S_B(t) avoids both port residues. In particular equal port middles suffice. If the two middle bits differ, making either port lie outside S_B(t) suffices. This is an exact equivalence with the original literal labeling problem, not an ordinary unsigned virtual inequality.
+
+## 4. Odd-shore cap bridge repair
+
+Let e=uv be a virtual odd-port cap edge which is a bridge of P, with an odd-order shore U in its signed component. Flip c0 on U, obtaining c'. Exactly one signed comparison, the cap e, loses its elementary separation guarantee. The total prescribed core incidence parity p_v=c'_v+B(v) is now even. Since M is bridgeless, M-e is connected, and we may prescribe the bit t on e to be 1-c'_u and complete all vertex parities by spanning-tree parity completion in M-e (the two endpoints both receive the same fixed bit).
+
+Hold e fixed. Partition all other incident edges at u by components D of M-u. Before removing e each group has at least two edges (otherwise M would have a bridge), and the unique group containing v loses just one edge. Thus each remaining group size b_D is positive, at most one group has size one, and their sum is d_u-1, even. With the prescribed parities on D, including the fixed incidence of e at v, every count in [0,b_D] of the required parity extends: choose that many distinct boundary edges and complete the connected interior by a spanning tree. Choices for different groups are independent. If some group has two allowed counts differing by two, then these completions give both high bits of R_u while preserving all middle bits and t. They may change R_v's high bit, which will not matter. If no such group exists, each has size one or size two with required count one. Even total size and at most one singleton imply every group has size two with count one. Hence
+
+    r_u = t+(d_u-1)/2,
+    R_u mod 2 = t,
+
+contrary to the choice t=1-c'_u. Therefore the flexible group exists. Of the two attainable residues R_u and R_u+2, at least one is outside S_B(t), since S_B(t) contains one residue per middle. Choose it, and select the other-middle-compatible cap root to avoid R_v as well. All other comparisons are proper by their retained signed elementary relation. Lift the assignment to every original cap independently. This is a literal proper labeling of G.
+
+Consequently any remaining virtual odd-port bridge in P has two even-order shores. Removing ALL such bridges partitions each signed component into even-order pieces: the component tree after their deletion has each edge split even on both sides, so subtract the child-shore orders successively, or use parity of all incident shores. Each removed edge imposes only an equality of port middles, so if needed the pieces outside one chosen piece can be oriented along this tree while changing an even number of vertices. Their bridge-cap comparisons can thereby be inactive. This identifies the cap-cycle pieces and their local comparisons as the residual obstacle; it does not assert a parity-factor solution inside those pieces.
+
+## 5. Formal evidence and scope
+
+Lean 4.36.0-rc2, Std only, local kernel PASS:
+* [CapChain47.lean](../sims/CapChain47.lean), blob aaaa75cdb1dc97dfa79b09b9c06344704211c7ca: 7 printed declarations, including exact arbitrary-length chain_iff, uniform/nonuniform cases, and endpoint residue avoidance.
+* [CapCut47.lean](../sims/CapCut47.lean), blob 54e79b16cac345c22e8f67057393e7801fe2b53f: 4 printed declarations, including unbounded group-size rigidity, nonaligned-bit flexibility, and the exact cap high-bit avoidance lemma.
+All axioms are standard Lean axioms only, no sorry or native_decide. The graph structural descent, spanning-tree argument and A85 dependency are written mathematics, not an end-to-end kernel proof. These reductions are new sufficient exclusions, with independent review pending. No new verified-original count. Next target: odd caps on signed cycles and mixed genuine/cap 2-edge series cuts.
