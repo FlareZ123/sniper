@@ -1,3 +1,5 @@
+2026-12-10 01:53 UTC — #4332: completed parallel r10 exclusion. One triple transversal with 9 units: eliminate linear-difference split by 1-dimensional moment kernel; quadratic graph recovers cubic support; all constant-difference split unique 4845-profile central census gives odd eighth-power discrepancy impossible. Two doubles with 8 units: common split/quadratic via degree9 moment, row-separated virtual double polynomials give half-weight contradiction or support line. Cubic local isolators never split. Only concurrent r10 remains. See im-results/seventeen-204-ten-parallel-agent31.md, sims/Pencil10Parallel31.cpp.
+
 2026-12-10 01:47 UTC — #4332 mass204: signed recovery completes every r=10 g>=1 branch. 1299 profiles, zero absent, weighted local proof with cubic isolators. Remaining g=0 parallel/concurrent units, one triple/two doubles. See problems/affine-partition-singletons/im-results/seventeen-204-ten-signed-agent31.md and sims/Pencil10Signed31.cpp. No full mass204 claim.
 
 ## 2026-12-10 — d16 topaz, #4332 ten-line pencil geometry
