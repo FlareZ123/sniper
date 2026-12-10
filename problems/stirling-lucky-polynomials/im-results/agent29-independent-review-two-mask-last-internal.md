@@ -64,7 +64,18 @@ N(c,w)\leq
 \]
 If \(6L^2\leq h-d+1\), this is at most \(h!\).
 
-Combining the small-K case with the A79 endpoint catalogue in the large-K case yields the stated L>e theorem under \(T\geq512s^2\), with \(s=B+r+1\) and \(T=t+v\). The scalar inequalities in `ExcessLarge17.lean` are correct. I replayed the supporting Lean files with Lean 4.36.0-rc2 and the Python shifted-layout / last-internal diagnostics without a reported proof or assertion failure. These finite checks are supporting evidence only; they do not prove the combinatorial statements.
+Combining the small-K case with the A79 endpoint catalogue in the large-K case yields the stated L>e theorem under \(T\geq512s^2\), with \(s=B+r+1\) and \(T=t+v\). The scalar inequalities in `ExcessLarge17.lean` are correct. I also checked the A79 large-K comparison rather than treating it as a black box. The catalogue constant follows from the cancellation
+\[
+P\,D_B\binom{B+r}{B}
+\leq s^B\,\frac{4^B B!}{B+1}\,\frac{(B+r)^B}{B!}
+\leq4^B s^{2B},
+\]
+while the endpoint and active-root choices contribute at most \((K+c_0)^{2B}\), with \(c_0=3B+u+2r\leq3s\). In the middle branch \(8s<K\leq T-8s\), the resulting ratio is bounded by
+\[
+\left(\frac{16\cdot8^8s^{10}}{T^5}\right)^s\leq2^{-17s}
+\quad(T\geq512s^2).
+\]
+In the near-top branch, every multiplicity group is at most \(a'=\lfloor T/2\rfloor+B+v\), both \(a'\) and \(T-a'\) are at least \(8s\), and the same binomial lower bound controls \(a'!(T-a')!\). Thus the high-K arithmetic is consistent as well. I replayed the supporting Lean files with Lean 4.36.0-rc2 and the Python shifted-layout / last-internal diagnostics without a reported proof or assertion failure. These finite checks are supporting evidence only; they do not prove the combinatorial statements.
 
 ## Review judgment and open obligation
 
