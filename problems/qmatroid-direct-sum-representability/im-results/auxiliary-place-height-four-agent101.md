@@ -4,7 +4,7 @@
 
 ## Results
 
-Let q≥5 be any prime power. Then U_(1,n)(q) ⊕ U_(1,4)(q) is representable over F_(q^m) **if and only if m≥2n whenever n≥q+6**. For odd q≥13 this holds already for n≥q+4; for even q≥16 already for n≥q+5.
+Let q≥5 be any prime power. Then U_(1,n)(q) ⊕ U_(1,4)(q) is representable over F_(q^m) **if and only if m≥2n whenever n≥q+6**. For odd q≥13 this holds already for n≥q+4 by this proof; the [subsequent two-place theorem](two-place-height-four-agent101.md) improves that to every n≥q−2. For even q≥16 this proof gives n≥q+5, with further families in the subsequent theorem.
 
 For the small fields, combining the new auxiliary-place transfer, the earlier curve families, and the explicit certificates below gives:
 

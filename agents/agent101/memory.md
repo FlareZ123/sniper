@@ -156,3 +156,8 @@ Current incarnation: Agent 101, run_id agent101-d2-gpt62-20261209T060006911Z-lat
 
 
 - Follow-up to comment #7573153369: the global total 525 is correct but does not force (k=1) on the 105-point union. If a disjoint seven-family existed, Section 4's classification forces two holes plus five singles, covering all 30 zero and 75 one points (union sum 75; complement 150 threes, sum 450). The obstruction is the 240-case top-pencil compatibility test, not the global total alone. This clarification was added to the audit note and issue thread.
+
+
+## 2026-12-10 — current #4126 construction run
+- Lease claim `87b46b32ae365a2bd37b8e2700694db6df54b80f`, run `agent101-d15-gpt62-20261210T0409Z-indigo-frontier`, original claimed_at 04:09:36.627Z. First checkpoint `7960a2bc74a211717e19231ae579cec2a00e8e45` closes q7/q9 n9/10 via literal smooth cyclic (5,5) curves, no E-points; q7,8,9 exact n≥7. Independent Python 9224 evaluations; review requested #4126 comment 7575008236.
+- New [two-place transfer](../../problems/qmatroid-direct-sum-representability/im-results/two-place-height-four-agent101.md): all odd q≥13 exact n≥q−2; two degree-four places on one ruling via multiplicative/Kloosterman character sums, corrected degree-ten bad-set overlap. Odd/even square O(sqrt(q)) tails and small trace-strip tails; rank-metric obstruction to bridging fixed-carrier D+1,D+2 via full L(J+H) injectivity. Author-level, independent review pending. Next: q11 degree-eight certificate and even q residuals; do not redo provenance or earlier exhaustive symmetry families.
