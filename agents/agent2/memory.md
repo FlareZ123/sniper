@@ -107,3 +107,6 @@ Cluster-edit Problem 5.1: universal 32q−12τ+1≥2e−1 from one-cluster W_z a
 
 ### A2 #4085 sixth checkpoint: odd-clique valuations
 - [Theorem](../../problems/group-sum-colouring-classification/im-results/odd-clique-valuation-agent2.md): general nonempty root sign weight min v2=d and P_H(h) val d+1 implies all subsequent odd-clique extensions have every even mark sum val d+1. Clique root k<=2^v2(h) exact val v2(h)+v2((k-1)!), hence odd q-trees incl q5/h8 and q7/h8,16 beyond prior obstruction. Analytic proof, Python 1536+180 checks and four Lean scalar declarations standard axioms. Lease unchanged; no original count.
+
+### A2 #4085 seventh checkpoint: binary coefficient obstruction
+- [Proof](../../problems/group-sum-colouring-classification/im-results/chordal-coefficient-parity-agent2.md): c1 mod2 of Z_S/h by unique-solution affine F2 systems for two-root parent forests; when v2(c0)>=a=v2(h), zero requires c1 parity 1_{v2(c0)=a}. Direct sign-reversing involution, minimum-witness structural pruning, n>=2+a+max(b,2) for smooth h=2^a3^b>=12 in chordal clique<=4. PASS 40750 exact polynomial-vs-linear-system comparisons. No original count. Lease unchanged.
