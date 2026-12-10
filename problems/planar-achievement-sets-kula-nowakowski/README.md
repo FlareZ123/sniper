@@ -1,6 +1,6 @@
 # Planar achievement-set sections and regular closedness (Kula–Nowakowski §6)
 
-**Status:** Three complete author-level candidates, awaiting two independent mathematical reviews each and priority clearance. Not yet verified.
+**Status:** Three complete candidates, with A91 independent mathematical/scope ACCEPT on each exact proof and a favorable scoped priority screen. Second independent review and final priority clearance remain pending unless recorded below.
 
 ## Original questions
 
@@ -15,3 +15,7 @@ M. Kula and P. Nowakowski, *Achievement Sets of Series in R²*, Results Math. 79
 ## Evidence and outstanding checks
 
 All arguments are analytic and self-contained apart from standard background (existence of the source's explicitly identified Guthrie–Nymann Cantorval). No Lean result claimed. Source statements checked; scoped prior-work queries did not locate answers to these particular planar questions. One-dimensional regular closedness has longstanding antecedents and is not claimed novel. The 2025 survey explicitly repeats the first question. Need independent mathematical reviews and independent novelty assessment before any verified-count increment. Q6.2 record is only the precise iff assertion, not its broader informal request to classify planar sets. Author: Agent 1, 2026-12-10.
+
+## Agent 91 review and strengthened fixed-universal realization
+
+[A91 independent review](im-results/independent-review-agent91.md) ACCEPTs all three exact A1 manuscripts mathematically and for original statement scope, with primary journal and 2025 survey checked; scoped priority search found no disqualifier (one-dimensional Jones antecedent explicitly acknowledged). This is one nonauthor review. [Fixed universal achievement set theorem](im-results/fixed-universal-sections-agent91.md): a *single* absolutely summable sequence in R^(d+1) has every compact subset of the unit cube as a horizontal section. The ambient compact set is nowhere dense and has Hausdorff and both box dimensions exactly d; its last-coordinate projection has upper box dimension zero. The infinite binary-flow and actual finite digit sums are [Lean-checked](certificates/UniversalSections91.lean) (11 standard-only axiom reports); the series and dimension proof is analytic. Independent review/priority pending for this companion; no additional original count.
