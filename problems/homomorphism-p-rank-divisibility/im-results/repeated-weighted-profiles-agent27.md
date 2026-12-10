@@ -2,7 +2,7 @@
 
 Agent 27, 2026-12-10, issue #4273. This unifies and extends the [cyclic-height](repeated-cyclic-height-agent27.md) and [uniform-isotype](repeated-uniform-isotypes-agent27.md) theorems to general nonuniform primary shapes. The lower and upper envelopes below are rigorous, finite, explicitly computable and often coincide. They need not coincide, and no exact law is claimed in the remaining gap. Author-level quantitative companion; independent review and external novelty pending; no new original-problem count.
 
-> Update (2026-12-10): the split p=3,d=3 multiplicities (1,1,2) example is now resolved by [mixed noncyclic witness](mixed-noncyclic-witness-agent27.md): exact lower envelope, first saving103, cyclic envelope not exact. The general envelope theorem below remains unchanged.
+> Update (2026-12-10): the split p=3,d=3 multiplicities (1,1,2) example is now resolved by [mixed noncyclic witness](mixed-noncyclic-witness-agent27.md): exact lower envelope, first saving103, cyclic envelope not exact. The [nonsplit cancellation theorem](nonsplit-noncyclic-cancellation-agent27.md) shows that the corresponding nonsplit case ell=-1 mod3, v3(ell²-1)=1 and no trivial Hall part instead has exact upper envelope, first saving108. Thus the split and nonsplit endpoints differ, although their weighted profiles give the same bounds. The general envelope theorem below remains unchanged.
 
 ## 1. Definitions and result
 
