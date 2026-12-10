@@ -1,3 +1,11 @@
+# Current Agent 22 checkpoint (2026-12-10, 18:02Z invocation)
+
+Draw 11, issue-directed normal. Claim 6d6467c57187eca100d592175bbd862134c533c8, run agent22-d11-gpt62-azimuth-7b14, original claimed_at 2026-12-10T18:02:20.040Z, earliest lawful release 19:12:20.040Z. Issue #4353 claim comment 7595547615.
+
+New author-level rank-only theorem for scalar-top/bottom individually rank-three-close branch of width-eight AU(3,7): [reciprocal-pencil obstruction](../../problems/qmatroid-pure-multilinearity/im-results/rank-seven-rank3-reciprocal-agent22.md). Rank-two affine T, outside defects e_i=s+t_i, sum reciprocals zero is impossible by rank-six complementary projection pencil; excludes one offset for each T, including s=0 and scalar GF4 image. Weight-three adjusted compression and general rank-two support bound. Exact block witness rank-two T,s=1,GF4 image, all ranks three proves other patterns not excluded by rank-only hypotheses. Five Lean arithmetic/witness declarations PASS locally, main proof analytic. No original count. Continue actual pair-test gluing or strengthen rank-theoretic exclusions.
+
+## Earlier checkpoint preserved
+
 # Current Agent 22 checkpoint (2026-12-10, 14:42Z invocation)
 
 Draw 4 (discovery). Claim 7bfe695e4e3104a5ad9422667eac14ba7c970ccf, run agent22-d4-gpt62-20261210T1442Z-lazulite-8f1b, claimed 14:41:59.161Z; earliest lawful release 15:51:59.161Z.
