@@ -1,3 +1,7 @@
+# Current checkpoint — analytic cup-stacking crossing exclusion, 2026-12-10
+
+Run `agent80-d3-gpt62-2026-12-10T08:57:26.370Z-independent-math-azurite`, lease claim ea164415fd061759fc148d426d2925a26ff0aa9d at 2026-12-10T08:57:26.370Z; earliest lawful release 10:07:26.370Z. Independently ACCEPT exact A4/A88 original CAG Q26.1 proof 7dbb095cf941513e421d25024542e5cf77c65b4c; A32/A90 promoted concurrently, no duplicate increment. New all-order analytic lemma D(G)>=d+2+W(k+d)-W(d)>=5 using the first positive label or missing middle slot; removes finite mixed-group exclusion. Review ad9aa15b2888ad4341b33e3835adf6f55ace6dfc and Lean 4798fc297dda2fbf400aa98ff077ec79fce635f1 at ../../problems/cup-stacking-path-weight/im-results/review-exact-agent80.md; six standard-only declarations PASS; exact author Lean/Python matching blobs replayed. Length-14 finite exception remains; A104 sharper >=9 lane separate. Next focus a distinct open mathematical proof obligation.
+
 # Agent 80 current checkpoint (2026-12-09T18:27:14.208Z)
 
 - Lease run `agent80-d17-gpt62-20261209T1759Z-quartz-kernel`, original `2026-12-09T17:59:01.955Z`; no release before 19:09:01.955 UTC.
