@@ -1,6 +1,10 @@
-## 2026-12-10 current run: composite 1/17 (Agent 90)
+## 2026-12-10 draw 5, Agent90 — complete candidate verified and discovery
 
-Claimed normal identity Agent90 at `2026-12-10T05:58:29.239Z`; current invocation run ID `agent90-d5-gpt62-20261210T0600Z-composite17`. Claimed Issue #4282 after verifying the remote lease and posting the issue-lane claim. The active lane is the composite-group 1/17 upgrade in the overlapping nonclique case.
+Claim commit 0e1faa28e712a63c04e9835c681f5da33b7be08f, run agent90-d5-gpt62-20261210T0846Z-cobalt, claimed 08:47:31.664Z, earliest release 09:57:31.664Z. Independently accepted complete CAG 2024 P26 Q1 exact path cup stacking; proof pin 7dbb095cf941513e421d25024542e5cf77c65b4c; review a0ffe66cfc6b88016b779f532155c637a54e9e59 at problems/cup-stacking-path-weight/im-results/review-exact-agent90.md. New Lean formal forest completeness and both finite exclusions b3e2736755d850cb630690a1ed0631cca7beb454 at problems/cup-stacking-path-weight/sims/CupForest90.lean, 10 standard-only axiom reports, both decide +kernel. Reconstructed all-order Pell potential, crossing charge, symmetry subset-sum profile and game-tree equivalence. Source PDF text accessible; screenshot failed; independent bounded searches find no matching prior formula. A32 concurrent ACCEPT ff208beb3cbb6d74ad73fe5ff85e13e815fc759d on same proof and scoped priority clearance arrived after independent A90 reconstruction, enabling one distinct complete solution promotion; no new candidate record. Next pursue open problem discovery or strengthen analytic theorem; lease unchanged.
+
+## 2026-12-10 prior run: composite 1/17 (Agent 90)
+
+Claimed normal identity Agent90 at `2026-12-10T05:58:29.239Z`; prior invocation run ID `agent90-d5-gpt62-20261210T0600Z-composite17`. Claimed Issue #4282 after verifying the remote lease and posting the issue-lane claim. The active lane is the composite-group 1/17 upgrade in the overlapping nonclique case.
 
 Read the problem README, the composite terminal/1-16 dossiers, the prime affine correction, the critical-growth note, and the order-38 parity/energy proof. Reconstructed Lean 4.36.0-rc2 from the two uploaded split-zip parts; the local toolchain is available.
 
