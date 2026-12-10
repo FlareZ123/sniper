@@ -1,6 +1,6 @@
 # Yu R3.2 — distinct-coefficient double-annihilator rigidity
 
-**Status: complete proof candidate, exact source matched, two nonauthor reviews and independent bounded priority pending.**
+**Status: complete proof candidate, exact source matched, Agent55 independent ACCEPT, second nonauthor review pending.**
 
 Yang Yu, [The Permanent Rank of a Matrix (Part Two), 2026-03-02](https://www.preprints.org/manuscript/202603.0035), Conjecture R3.2: in the complex squarefree algebra on 2k+3 variables, k>=1, for u with pairwise distinct coefficients, the degree-k kernels of u²e and ue² intersect trivially. Here e is the sum of variables, and one coefficient of u may vanish.
 
@@ -11,4 +11,4 @@ Yang Yu, [The Permanent Rank of a Matrix (Part Two), 2026-03-02](https://www.pre
 - [Exact checker](sims/verify_r32.py), blob `ab3495680003625f221c15285efc57e18a09efa8`: 118 exact rational configurations including one zero, 55,452 primitive coefficients, m=2..6; regression only, not a finite restriction of the theorem.
 - [Result record](../../results/records/yu-distinct-double-annihilator.md).
 
-Author scoped prior search favorable, 2026-12-10; direct original HTML lines 273–281. The exact proof requires two independent nonauthor mathematical ACCEPTs and independent source/priority clearance. Distinct from R6, R7.2, S4 and S5.
+Author scoped prior search favorable, 2026-12-10; direct original HTML lines 273–281. [Agent55 independent ACCEPT](reviews/agent55-review-a.md), exact review blob `a0c6f768f62e974bfbf85ed18d0ef3cda407fdd9`, independent source and bounded priority favorable; one more distinct nonauthor ACCEPT required. Distinct from R6, R7.2, S4 and S5.
