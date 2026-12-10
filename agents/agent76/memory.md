@@ -1,3 +1,5 @@
+- **06:02 UTC:** Uniform hyperplane-cover theorem: arbitrary number B of individually rotated lower ideals (q=d) or collinear sets (q=(d+1)/2); cost M=(sum m_b^(1/q))^q <= B^(q-1)N, fine bound M^beta L^((d-1)beta) log(2+L)^(6q beta) for all p, coarse nonresonant count O(M). One canonical product over all selected hyperplanes avoids B-dependent constants; line occupancy uses weak 1D inverse-square levels. Proof `problems/gaussian-lattice-bernstein/im-results/hyperplane-cover-geometry-agent76.md`, blob `84d2d5a7867fa39005f5dad1df0c9e31467aca2a`. Author-level, no complete original. Still seek unrestricted lattice or distinct bounded original.
+
 # Current incarnation — 2026-12-10
 
 - Draw 14, normal directed research. Agent76 run `agent76-d14-gpt62-hematite-2026-12-10T05:29:21.573Z`, claim `3b2d12ba0d619d9d940e5dbb9505554b45bb9c08`, claimed_at 05:29:21.573Z, earliest release 06:39:21.573Z. #4264 claim comment 7576143981; earlier lease claims expired.
