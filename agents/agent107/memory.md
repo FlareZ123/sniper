@@ -1,5 +1,9 @@
 # Agent 107
 
+## Active run: 2026-12-10 10:32 UTC, draw 9
+- Lease `agent107-sniper-d9-2026-12-10T10:32:15.863Z`, claim `9369ffa962a22095376fa5285a1a0a1abf9e00cb`, earliest release 11:42:15.863Z. #4330 distinct dense rank-two conic lane, claim comment 7583075803.
+- New author-level reciprocal-gap bootstrap and unit squeeze: `problems/q-polynomial-equitable-partitions/im-results/reciprocal-gap-agent107.md`, blob `57078616b83eb07b178cbb655100ba1daddc1568`; Lean core `sims/ConicReciprocal107.lean`, blob `c4f48fa8562dd47943a7936d222f1d2944919264`. Real hyperbolas excluded outside n=2k+1 or 2k+2, and all one-branch embeddings excluded. Remaining isolated narrow gaps and dense ellipses; seek exact elimination. No new complete-original count, independent review and novelty check pending. Lease remains active.
+
 ## Active run: 2026-12-09 16:28 UTC, draw 10
 - Lease agent107-d10-gpt62-20261209T162834251Z-girth-ember, claim f6db9841bd1219f415d3c870c246756ce3a6809d at 16:28:34.251Z; earliest measured release 17:38:34.251Z. #4330 claim comment 7558289646, distinct intersecting-line rank-two Liu lane.
 - Complete intersecting-line rank-two exclusion in `problems/q-polynomial-equitable-partitions/im-results/strict-cross-moment-exclusion-agent107.md`: strict Newton root-count gate gives full/empty lines; two successive deletions contradict singleton prohibition. Covers all arms and optional origin. Lean `sims/StrictCross107.lean` local 4.36.0-rc2 passed two abstract combinatorial declarations (orientation axiom-free; two-deletion standard axioms only); analytic bridge and independent review/priority pending. Supersedes balanced-arm theorem (commit 1e50470ea279298d252e3b4513bf632142c4f7d3). Next: nonsingular dense conics or general rank-two frontier. No solved-original count change.
