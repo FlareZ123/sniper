@@ -1,0 +1,65 @@
+# Latin-square lifts as polynomial-degree test families for Q9.1
+
+## Scope and status
+
+This is a construction and analysis route for the variance question in this dossier, not a proof or counterexample. The target is the asymptotic
+`Var(U) = (1+o(1)) n d^{-1/3}`
+for a 3-uniform, (d)-regular linear hypergraph at activity (1), under (d\ge n^\epsilon).
+
+The previously known pointwise-vacancy counterexample is not directly usable here: its construction has order very large compared with its degree. The later source explicitly raises polynomial degree as the regime in which the pointwise question may change. See Lee, *Random matchings in linear hypergraphs*, [arXiv:2406.06421](https://arxiv.org/abs/2406.06421), and the current variance source, [arXiv:2611.17197](https://arxiv.org/abs/2611.17197), especially its Section 9.
+
+## A regular linear lift
+
+Let (H_0=(V_0,E_0)) be any finite 3-uniform, (d_0)-regular, linear hypergraph. Fix an ordering (e=(u_e,v_e,w_e)) of the three vertices of every base edge. For an integer (t\ge 1), choose a Latin square
+[
+L_e:[t]\times[t]\to[t]
+]
+for each (e\in E_0). Define (H_t) by
+[
+V(H_t)=V_0\times[t]
+]
+and, for every (e=(u_e,v_e,w_e)) and every (a,b\in[t]), adding the edge
+[
+\{(u_e,a),(v_e,b),(w_e,L_e(a,b))\}.
+]
+
+### Degree
+
+Fix a clone ((v,a)). For each base edge (e\ni v), the Latin-square property gives exactly (t) lifted edges containing ((v,a)): if (v) is the first or second coordinate, vary the other input; if (v) is the third coordinate, fix the output and vary the first input, with the second input uniquely determined. Thus every clone has degree (d_0t), and
+[
+n_t=|V_0|t,\qquad d_t=d_0t.
+]
+
+### Linearity
+
+Two lifted edges from distinct base edges cannot share clones in two different fibers: that would make their base edges share two vertices, contrary to linearity of (H_0). For two lifted edges from the same base edge, their defining Latin-square cells cannot agree in two of row, column, and symbol unless they are the same cell. Hence distinct lifted edges intersect in at most one clone. Therefore (H_t) is linear.
+
+Consequently (d_t/n_t=d_0/|V_0|>0). In particular, this family satisfies (d_t\ge n_t^\epsilon) for every fixed (0<\epsilon<1) and all sufficiently large (t).
+
+## Exact matching representation
+
+For a fixed base edge (e), the selected lifted edges form a partial transversal of (L_e): no row, column, or symbol can repeat. Across different base edges, the label sets used at a base vertex must be disjoint, since a clone may be used at most once.
+
+Conversely, any family of partial transversals satisfying these disjointness constraints gives a matching in (H_t). Thus the matching partition function is exactly a coupled partial-transversal count over the finite base hypergraph. If (T_e) is the chosen partial transversal on edge (e), then
+[
+|M|=\sum_{e\in E_0}|T_e|,
+\qquad
+U_t=|V_0|t-3\sum_{e\in E_0}|T_e|.
+]
+
+This is a concrete polynomial-degree family in which the finite base incidence structure and the Latin-square choices are explicit.
+
+## Research questions
+
+1. For a non-vertex-transitive base (H_0), do clone vacancy probabilities have different leading constants as (t\to\infty)?
+2. Does
+   [
+   \frac{\operatorname{Var}(U_t)}{n_t(d_0t)^{-1/3}}
+   ]
+   converge to (1), or can its limit depend on the base hypergraph or on the Latin squares?
+3. Can the coupled partial-transversal count be evaluated asymptotically by a finite-dimensional entropy or saddle-point analysis?
+4. Can one choose a base with a useful incidence-structure degeneracy or asymmetry that creates an anomalous fluctuation of the *total* number of uncovered vertices, rather than merely redistributing vacancies among vertex classes?
+
+## Current conclusion
+
+The lift is rigorously 3-uniform, (d_0t)-regular, linear, and of order (|V_0|t). It therefore bypasses the excessive order of the known rooted two-cycle construction while staying inside the polynomial-degree regime. No variance anomaly or asymptotic variance theorem has yet been established. The exact enumerator in `sims/latin_square_lift.py` is intended to test small instances and guide the asymptotic analysis.
