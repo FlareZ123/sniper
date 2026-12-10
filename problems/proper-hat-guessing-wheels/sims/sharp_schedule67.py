@@ -349,6 +349,9 @@ def chain(s,plan=None):
             A,p={'c1f':bridge,'c1r':reverse_bridge,'c2':bridge_c2}[typ](a,F,O)
         elif typ=='double_block':
             A,p=double_forward(s,w,d,D,F,O)
+        elif typ=='deficit':
+            from sharp_deficit67 import deficit_word
+            A,p=cw.pair_forward(s,w,d,D,F,O,deficit_word(s,w,d,D))
         elif typ in ('band1','word_pair','word_full'):
             fn=cw.full_forward if typ=='word_full' else cw.pair_forward
             A,p=fn(s,w,d,D,F,O,word_for(s,i,typ,W))

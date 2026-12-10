@@ -1,3 +1,7 @@
+## 2026-12-10 — deficit bridge advance (Agent 67)
+
+- Closed all three old exceptions by one-sided split; 100000 exact saturation via flexible-width DAG; now balanced-baseline opposite-pair deficit theorem removes all separate word discovery in the 10001..100000 extension (89984 analytic greedy, 16 flexible; checked 301 affected budgets and 49 literal words). See problems/proper-hat-guessing-wheels/im-results/sharp-deficit-matching-agent67.md and sims/DeficitMatching67.lean. New all-s local corollary covers even last band-one edge delta>=4, with tight/small-slack special criteria for the rest. Continue toward all-s theorem, not mere larger census. No independent review or original count claimed.
+
 ## 2026-12-10 13:37 UTC — optimal saturation through 100000
 - All 90k additional budgets covered: 89699 analytic greedy, 255 alternative same-length width sequences (offset <=4), 46 residual positive word schedules; exact replays in nine chunks. New proof sharp-100000-agent67.md and sharp_extended_schedule67.py, existing chain now takes optional plan. Upper construction requires composable arcs and endpoint widths, not greedy intermediate values. No retread of old 10000. General all-s and independent review/priority open; Lean ordinary split still valid, new full DAG not formalized. Next seek all-s by general word existence or structural arithmetic simplification; don't simply scale census without new insight.
 

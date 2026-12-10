@@ -2,6 +2,7 @@
 """Sharp saturation certificate through 100000: analytic arcs and flexible widths."""
 from collections import Counter
 from sharp_split67 import split_ok
+from sharp_deficit67 import deficit_kind
 from sharp_pair_rounding67 import widths,fwd_kind,reverse_ok
 from sharp_full_rounding67 import full_kind,full_reverse_ok
 from sharp_double_block67 import double_kind
@@ -39,7 +40,10 @@ def bridge_kind(s,w,t,u):
     if band1_kind(s,w,d,D):return 'band1',None
     if full_kind(s,w,d,D):return 'full_forward',None
     if full_reverse_ok(s,w,t,D):return 'full_reverse',None
-    return specials(s,w,t,u)
+    sp=specials(s,w,t,u)
+    if sp is not None:return sp
+    if deficit_kind(s,w,d,D) is not None:return 'deficit',None
+    return None
 
 
 def analytic_plan(s,W,extra=None):
