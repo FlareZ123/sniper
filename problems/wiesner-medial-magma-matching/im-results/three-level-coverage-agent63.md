@@ -57,7 +57,7 @@ For each of the eleven threshold triples below, exhaustive enumeration of all \(
 \]
 so the sharp ratio constant is \(C=8/3\). Sharpness is witnessed in every case by \((a,b,c)=(0,2,1)\), for which \(S=14,Q=68,M=6\), and \(2s+v<192\).
 
-| \((t,s,v)\) | Dual multiplier, scaled by \(10^6\) | Sharp \(C\) | Equality counts \((a,b,c)\) |
+| \((t,s,v)\) | Dual multiplier, scaled by \(10^6\) | Sharp \(C\) | One equality witness \((a,b,c)\) |
 |---|---:|---:|---|
 | \((38,48,72)\) | 19,425 | \(8/3\) | \((0,2,1)\) |
 | \((37,48,72)\) | 19,425 | \(8/3\) | \((0,2,1)\) |
