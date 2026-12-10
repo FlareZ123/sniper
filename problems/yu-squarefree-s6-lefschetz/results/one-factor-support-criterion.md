@@ -108,3 +108,33 @@ k+j-|T|>\frac{|S|-i}{2}
 precisely when it lies above the Lefschetz midpoint for multiplication by \(u^i\). Thus every possible surviving obstruction is confined to the high-degree/primitive side of the Lefschetz decomposition on the support of \(u\).
 
 This is a necessary structural condition on any unresolved counterexample, not a proof that such a counterexample exists.
+
+## k=1 diagonal-external witness criterion
+
+There is a further sufficient condition for arbitrary (j\ge2). Put (S=\operatorname{supp}(u)), (d=i+j+2), and suppose there are distinct variables (z_1,\ldots,z_j\notin S) such that, after projection onto (S\cup Z), the factors have the diagonal form
+\[
+v_a=c_a z_a+p_a,\qquad c_a\ne0,\quad p_a\in A_1(S).
+\]
+Assume also that the projection (F'=\pi(fg)) is nonzero. Then (fgu^i\ne0).
+
+**Proof.** Scale the factors so (c_a=1), and write (f'=\pi(f)=f_0+\sum_a\alpha_a z_a). For (T\subseteq Z), the coefficient of (X_T) in (F') is
+\[
+F_T=\left(\prod_{a\notin T}p_a\right)
+\left(f_0+\sum_{a\in T}\alpha_a p_a\right).
+\]
+If (fgu^i=0), then (F'u^i=0). The outside-support degree criterion forces (F_T=0) whenever (2|T|\ge j-r), where (r=|S|-d\ge0). For (j\ge2), both (T=Z) and every (T=Z\setminus\{z_b\}) meet this bound. Hence
+\[
+f_0+\sum_a\alpha_a p_a=0,
+\qquad
+p_b\left(f_0+\sum_{a\ne b}\alpha_a p_a\right)
+=-\alpha_b p_b^2=0
+\quad(1\le b\le j).
+\]
+For any (T\subseteq Z), substitution gives
+\[
+F_T=-\sum_{b\notin T}\alpha_b p_b^2
+\prod_{a\notin T,\ a\ne b}p_a=0.
+\]
+Thus (F'=0), contradicting the assumption. \(\square\)
+
+The extra projection-nonzero hypothesis is essential to this stated reduction: the argument does not address cases where all of (fg) lies outside the chosen diagonal witness after projection.
