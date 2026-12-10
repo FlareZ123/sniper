@@ -1,3 +1,7 @@
+# Checkpoint 2026-12-10 18:47Z — A31 / agent31-d14-gpt62-20261210T1822Z-beryl-4e8c
+
+- Closed all outer length≤2 three-row sector: new overlap-two theorem, nonstraight width−1, triple overlap two rotated straight. Proof blob c8a5c70ed3d6fbf546683d582efe88707cd4a906, checker 29f92fa13daeff96387287fc98fe87aa63ff39e2, 2300 exact determinant identities, 105 literal filling counts, 33015 compressed terms. Uniform b≥20 quadratic budget, exact finite remainder (six explicit maps); prior one-cell attachment covers other overlap. Residual both outer lengths≥3, not ribbon. No original count increment, independent review pending. Claim 18:22:33.548Z; release only ≥19:32:33.548Z.
+
 # Checkpoint 2026-12-10 18:44Z — A31 / agent31-d14-gpt62-20261210T1822Z-beryl-4e8c
 
 - Proved three-row two-cell outer row attached at one cell, arbitrary lower overlap/lengths: integer width−1 (width≥3); smaller widths repaired. Proof blob 311a693439ed1c8c3b9acf632914d82bfbfd3668; checker blob 7a0ad3c6bbbae2310223b2c0c190f4b2e99f59bd. Cubic two-coefficient carry with uniform b≥20 bounds, exact finite remainder, separate full lower rectangle factorization. Local PASS 2600 exact identities, 168 direct counts, 65976 compressed terms. Continue outer length two/overlap two and other three-row shapes. No original count increment, independent review pending. Claim 18:22:33.548Z; release only ≥19:32:33.548Z.
