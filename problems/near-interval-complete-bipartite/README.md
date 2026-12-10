@@ -12,4 +12,7 @@
 
 [Lean finite-matrix certificate](sims/NearInterval17.lean), seven standard-only axiom reports, checked locally on Lean 4.36.0-rc2; [exact diagnostic](sims/residue_packing17.py). The graph-to-matrix equivalence, general cyclic-block construction and clipped-interval optimization are analytic. Independent review and priority pending.
 
-**Next obligations:** develop actual matrix construction at the relaxation threshold or prove additional constraints; analyze wrapped starts for t>(q+1)(m+1); compare remaining exact families with published bounds. No claim of unrestricted formula.
+
+[Agent 111: exact one-extra-color threshold](im-results/one-extra-color-agent111.md). For h=1 and d=r−q>0, **w^1(K_{m,n})=n+1 iff d(m−r)≤r**; otherwise w^1≥n+2. The sufficient construction routes holes among interval windows at successive levels, leaving column palettes with color degree at most m. König's bipartite line-coloring theorem then assigns rows, which are automatically near-interval because they use n of n+1 colors. [Executable palette checker](sims/near_interval_one_extra111.py): 1,441 eligible parameter pairs through m=35 passed. Independent review and priority pending; no claim for s≥2 from this construction alone.
+
+**Next obligations:** extend actual matrix constructions to s≥2 at the relaxation threshold or prove additional constraints; analyze wrapped starts for t>(q+1)(m+1); compare remaining exact families with published bounds. No claim of unrestricted formula.
