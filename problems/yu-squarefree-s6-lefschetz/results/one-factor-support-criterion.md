@@ -70,3 +70,30 @@ For S6, write \(n_0=2k+i+2j\).
 The argument uses a repeated block \(v^m\) of factors. It does not settle a product of pairwise distinct factors when no individual factor, or repeated block, meets (1). In particular, the remaining S6 difficulty is the joint-support regime in which the nonzero top product is assembled across several distinct factors.
 
 The input theorems are L1 and D5 in Yang Yu, *The Permanent Rank of a Matrix (Part Two)*, [source manuscript](https://www.preprints.org/manuscript/202603.0035/v1). The parameter substitution above is explicit; L1 and D5 themselves have not been formalized in this repository.
+
+## Independent coefficient-support criterion
+
+This second sufficient condition uses the disjoint-translation coefficient lemma proved in [Agent 48's A7.2 investigation](../../yu-squarefree-product-exchange/im-results/disjoint-translation-jet-agent48.md), rather than D5.
+
+Put
+\[
+d=2k+i+j,\qquad S=\operatorname{supp}(u),\qquad r=|S|-d.
+\]
+The top-power premise \(gu^d\ne0\) implies \(|S|\ge d\), so \(r\ge0\). If \(F=fg\) has any nonzero monomial coefficient on a support \(A\) of size \(k+j\) with
+\[
+|A\setminus S|\ge j-r,
+\tag{3}
+\]
+then \(F u^i\ne0\).
+
+**Proof.** Choose \(B\subseteq S\), \(|B|=d\), minimizing \(|A\cap B|\). Since \(|S|=d+r\),
+\[
+|A\cap B|=\max(0,|A\cap S|-r)\le k,
+\]
+where the inequality follows from (3) and \(|A|=k+j\). The coefficient of \(X_B\) in \(u^d\) is nonzero in characteristic zero. Apply the disjoint-translation coefficient lemma to \(F\) and the product of \(d\) copies of \(u\), using supports \(A,B\). It gives a subset of at least
+\[
+d-(k+j)-|A\cap B|=k+i-|A\cap B|\ge i
+\]
+copies of \(u\) whose product with \(F\) is nonzero. Hence \(F u^i\ne0\), since otherwise every higher power \(F u^t\), \(t\ge i\), would also vanish. \(\square\)
+
+This criterion is independent of the factorization of \(g\). It isolates the remaining obstruction more sharply: every nonzero monomial of \(fg\) must use fewer than \(j-r\) variables outside \(\operatorname{supp}(u)\). When \(r\ge j\), (3) is automatic, recovering the L1 range \(|\operatorname{supp}(u)|\ge2k+i+2j\).
