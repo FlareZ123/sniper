@@ -30,7 +30,7 @@ We use the source's two established facts:
   \ker_q(u^iv^m)=\ker_q(u^i)+\ker_q(v^m).
   \]
 
-The D5 statement is used only through the repeated-factor consequence in [the support-criteria note](one-factor-support-criterion.md). Both L1 and D5 are stated in the cited source manuscript; they are not formalized in Lean in this repository.
+The D5 statement is used only through the repeated-factor consequence in [the support-criteria note](one-factor-support-criterion.md). Both L1 and D5 are stated in [Yang Yu, *The Permanent Rank of a Matrix (Part Two)* (2026 preprint)](https://www.preprints.org/manuscript/202603.0035/v1); they are not formalized in Lean in this repository.
 
 ## Proof
 
