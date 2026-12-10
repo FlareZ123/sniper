@@ -102,6 +102,14 @@ z^T\nabla^2F(x)z
 ]
 Thus this finite-dimensional leading system is convex. For a (d_0)-regular base, the symmetric point (x_v=-k^{-1}\log(\lambda d_0)) is stationary. Every other minimizer can differ only along \(\ker B\): the objective depends on (x) through (Bx), and regularity gives \(\sum_v z_v=0\) for (z\in\ker B\). If (B) has full column rank, the symmetric stationary point is unique.
 
+More explicitly, with (y=Bx), regularity rewrites the objective as
+[
+F(x)=\sum_{e\in E_0}\left(e^{y_e}-(\lambda d_0)^{-1}y_e\right).
+]
+Each scalar summand has its unique minimum at (y_e=-\log(\lambda d_0)). Hence the complete stationary-solution set of this convex cavity system is
+[
+x=x_0+z,\qquad x_{0,v}=-k^{-1}\log(\lambda d_0),\quad z\in\ker B.
+]
 The sum-of-squares Hessian identity and its positive-semidefiniteness are formalized in `workplace/agent56_incidence_kernel.lean`. This is a rigorous statement about the *leading cavity system*, not a derivation of that system from the finite matching model. Combined with the exact feasible-vacancy kernel constraint above, it says that the apparent flat directions are gauge directions rather than physical vacancy fluctuations. It rules out nontrivial symmetry breaking within this particular convex mean-field approximation; finite-size corrections and the actual variance remain unresolved.
 
 ## Research questions
