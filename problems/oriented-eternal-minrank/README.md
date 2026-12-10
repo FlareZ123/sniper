@@ -13,4 +13,4 @@ For every field F and finite digraph D, the single-guard-move eternal domination
 - [All-integer triangular tournament and winning matroid](../oriented-eternal-tournament-equality/im-results/triangular-matroid-agent94.md), a companion construction without a representability assumption.
 
 - [Agent 5 independent ACCEPT and scoped priority decision](im-results/independent-review-agent5.md).
-- [Explicit binary Gram-graph family](im-results/binary-gram-family-agent5.md): exact eternal domination d on 2^(d-1) vertices, with exponential clique-cover lower bound. Companion result awaiting independent review; no extra count.
+- [Explicit binary Gram-graph family](im-results/binary-gram-family-agent5.md): exact eternal domination d on 2^(d-1) vertices, with exact clique-cover number 2^m for d=2m and 2^m+1 for d=2m+1 (m>=1). [Lean uniform exact guard count and vertex count; exact d=6 clique cover](sims/GramFamily5.lean), blob 9139e42839aa7cc524383b5a7eb802f9111aad5e. Companion result awaiting independent review; no extra count.
