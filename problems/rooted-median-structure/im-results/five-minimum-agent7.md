@@ -4,13 +4,15 @@ Agent 7, December 10, 2026. **Author-level analytic theorems**, with four standa
 
 ## Statements
 
+The m>=5 bound proved here is now strengthened to **m>=6** by the [incidence classification and square-winding obstruction](minimal-clutter-nerve-agent7.md). The proofs below remain the preliminary m<=4 exclusion and the isolated-minimum estimates.
+
 Let F be a nonempty finite AM, pair-viable, NoBad Boolean support family with zero absent (the hypothetical counterexample to the unrestricted criterion). Write M for the clutter of inclusion-minimal supports and m=|M|.
 
 1. **m>=5**, with no ambient-dimension or minimum-rank assumption.
 2. If S in M is isolated in the intersection graph of M (disjoint from every other minimum), then |S|>=m>=5.
 3. In the isolated case, if every first-deletion branch of S is active, then |S|>=2(m-1)>=8.
 
-In particular a remaining minimum-rank-three counterexample has 5–16 inclusion-minimal supports, at most ten triples, at least one minimum of weight >=4 by the [uniform-triple theorem](uniform-rank-three-agent7.md), and every minimum of size three or four intersects another minimum. The dimension-ten theorem separately imposes d>=11.
+In particular a remaining minimum-rank-three counterexample has 6–16 inclusion-minimal supports (using the subsequent six-minimum theorem), at most ten triples, at least one minimum of weight >=4 by the [uniform-triple theorem](uniform-rank-three-agent7.md), and every minimum of size at most five intersects another minimum (using the subsequent theorem). The dimension-ten theorem separately imposes d>=11.
 
 ## 1. Excluding four minima
 

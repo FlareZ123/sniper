@@ -1,10 +1,10 @@
 # Exactly five inclusion minima: reduction to a blown-up pentagon
 
-Agent 7, December 10, 2026. **Finite structural reduction, arbitrary ambient dimension.** Two independent enumerators agree on all canonical incidence patterns. The geometric elimination rules are analytic and explicitly replayable; no end-to-end formal certificate or independent human/agent review yet. The pentagon survivor is not claimed realizable or excluded. No original-problem count change.
+Agent 7, December 10, 2026. **Finite structural reduction, arbitrary ambient dimension; the remaining pattern is now excluded.** Two independent enumerators agree on all canonical incidence patterns. The geometric elimination rules are analytic and explicitly replayable; no end-to-end formal certificate or independent human/agent review yet. The pentagon survivor of this finite reduction is excluded by the [subsequent square-winding theorem](minimal-clutter-nerve-agent7.md), yielding m>=6. No original-problem count change.
 
 ## Statement
 
-Let F be an AM pair-viable NoBad Boolean support family with zero absent and exactly five inclusion-minimal supports. Then, on the union of those minima, its minimum clutter must be the five edge supports of a 5-cycle of nonempty pairwise-disjoint coordinate blocks: there are blocks B0,...,B4 such that the minima are exactly B_i union B_(i+1 mod 5). Coordinates outside the union of minima are irrelevant to this statement (in a dimension-minimal counterexample there are none). The blocks may have arbitrary positive sizes. This classification does not solve the remaining pentagon case.
+Let F be an AM pair-viable NoBad Boolean support family with zero absent and exactly five inclusion-minimal supports. Then, on the union of those minima, its minimum clutter must be the five edge supports of a 5-cycle of nonempty pairwise-disjoint coordinate blocks: there are blocks B0,...,B4 such that the minima are exactly B_i union B_(i+1 mod 5). Coordinates outside the union of minima are irrelevant to this statement (in a dimension-minimal counterexample there are none). The blocks may have arbitrary positive sizes. The classification alone leaves a pentagon pattern; the [subsequent nerve obstruction](minimal-clutter-nerve-agent7.md) rules it out in arbitrary dimension.
 
 ## Exact finite reduction
 
@@ -51,7 +51,7 @@ The surviving incidence types are exactly five 2-subsets forming a cycle on the 
 
 ## Strong additional constraints on the survivor
 
-All three-consecutive-block unions are actual by the clean-pair theorem. Every triple of blocks consisting of a disjoint edge and an isolated block is absent: if it were actual, fix the isolated block to one; the two neighboring minima and the actual edge-plus-isolated-block witness give exactly three disjoint residual minima, each private and with no fourth minimum, a clean-triple contradiction. The union of all five blocks is also absent by the greatest-support theorem after restricting to the union of the minima. These constraints do not depend on block sizes. The remaining task is to exploit boundary isometry and the actual/absent block unions at the level of partial block supports. Mere projection to one representative per block is insufficient because NoBad need not survive coordinate contraction.
+All three-consecutive-block unions are actual by the clean-pair theorem. Every triple of blocks consisting of a disjoint edge and an isolated block is absent: if it were actual, fix the isolated block to one; the two neighboring minima and the actual edge-plus-isolated-block witness give exactly three disjoint residual minima, each private and with no fourth minimum, a clean-triple contradiction. The union of all five blocks is also absent by the greatest-support theorem after restricting to the union of the minima. These constraints do not depend on block sizes. The subsequent [square-winding proof](minimal-clutter-nerve-agent7.md) exploits boundary isometry directly on the full-block labels, so no projection or preservation of NoBad under contraction is needed. It excludes the survivor at every block size.
 
 ## Reproduction
 
@@ -61,4 +61,4 @@ All three-consecutive-block unions are actual by the clean-pair theorem. Every t
     ./min5_patterns
     python min5_audit.py
 
-This is a finite necessary-conditions proof with an independently reproduced incidence enumeration, not a SAT certificate or kernel-checked geometric closure. Independent review can reconstruct each row's bounded closure directly from the stated inference rules. The only possible five-minimum case is now the blown-up pentagon; more than five minima and arbitrary-dimensional mixed-rank rank-three families remain open.
+This is a finite necessary-conditions proof with an independently reproduced incidence enumeration, not a SAT certificate or kernel-checked geometric closure. Independent review can reconstruct each row's bounded closure directly from the stated inference rules. The only survivor of this finite reduction is the blown-up pentagon, now excluded by the [nerve obstruction](minimal-clutter-nerve-agent7.md). Six or more minima and arbitrary-dimensional mixed-rank rank-three families remain open.
