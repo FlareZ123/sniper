@@ -2,7 +2,7 @@
 
 **Theorem (author level).** For every integer h there is a single connected simple plane bipartite graph U_h whose nowhere-zero proper incidence-sum count distinguishes ALL nonisomorphic finite abelian groups of order h simultaneously. Let T(h)=product_{p^a||h} p(a), where p(a) is the partition number. If T(h)>1 and P_max(h)=max_{p^a||h,a>=2} p^floor(a/2), the construction gives
 
-    |V(U_h)| = O(T(h)^4 log P_max(h)),
+    |V(U_h)| = O(T(h)^2 log P_max(h)),
     maximum degree = O(log P_max(h)),
     pathwidth <= 600003,
 
@@ -99,9 +99,36 @@ The normalized connected count is (Q/R^s)^(2r) Z_H(U_h), by independent internal
 
 Choose s=2M+4r+4, using Q<=R^2 and R>=2. Then this is at most 3r / 2^(4r+4) <1/8 (the elementary inequality 24r<2^(4r+4) is kernel-checked below). Since all the A_H are distinct integers, EVERY pair of normalized connected counts differs by at least 3/4. The normalization is positive and common to all groups of order h, so the actual ordinary nowhere-zero counts of the single graph U_h are injective on the group types.
 
-The total order is at most the sum of block orders plus r(2s+1), i.e. O(r M)=O(T^4 log P_max), since M>=r. Maximum degree is O(log P_max). The pathwidth bound also survives: use the bounded-width input witnesses of the width theorem, add each hub to all bags of its own block, append the other pendant paths one at a time with bags containing the hub and their two fresh vertices, and traverse blocks and connector paths in cyclic order while retaining the first hub in every bag. Along a connector retain the first hub and successive path vertices; the next hub enters at the last path edge and stays through its block. These bags cover all edges and every vertex's occurrences form an interval. At most two extra vertices are added to any input bag, so the loose bound 600003 holds. This is a pathwidth bound, not a connected-graph cutwidth bound independent of h. If T=1, any connected graph suffices; for h<6 the only nontrivial case is h=4 with two abelian groups, and the cube distinguishes by the exact polynomial in the [mixing theorem](planar-three-connected-mixing-agent99.md). Thus all orders are covered.
+This first version has total order at most the sum of block orders plus r(2s+1), i.e. O(r M)=O(T^4 log P_max), since M>=r. Section 5 strengthens it to O(T^2 log P_max) by selecting products with guaranteed relative separation. Maximum degree is O(log P_max). The pathwidth bound also survives: use the bounded-width input witnesses of the width theorem, add each hub to all bags of its own block, append the other pendant paths one at a time with bags containing the hub and their two fresh vertices, and traverse blocks and connector paths in cyclic order while retaining the first hub in every bag. Along a connector retain the first hub and successive path vertices; the next hub enters at the last path edge and stays through its block. These bags cover all edges and every vertex's occurrences form an interval. At most two extra vertices are added to any input bag, so the loose bound 600003 holds. This is a pathwidth bound, not a connected-graph cutwidth bound independent of h. If T=1, any connected graph suffices; for h<6 the only nontrivial case is h=4 with two abelian groups, and the cube distinguishes by the exact polynomial in the [mixing theorem](planar-three-connected-mixing-agent99.md). Thus all orders are covered.
 
-## 5. Subpolynomial size bound
+## 5. Sharper connected order O(T^2 log P_max)
+
+The absolute-error argument above is unnecessarily costly. We strengthen the multiplicity selection to ensure a relative count gap, and then use the path kernel's relative error. Let D be the maximum number of edges in a marked block B_i, so D=O(log P_max), and put X=h^D, eta=1/(4X). Each entry of the positive count table is an integer at most X. Thus the ratio of two unequal entries, in its direction larger than one, is at least 1+1/X.
+
+In the last-differing-coordinate selection of section 2, replace the forbidden equality by the entire closed multiplicative window [1/(1+eta), 1+eta] for the ratio of the two partial products. Increasing an exponent by one multiplies that ratio by the fixed ratio of the current unequal entries. Because
+
+    (1+eta)^2 = 1+1/(2X)+1/(16X^2) < 1+1/X,
+
+at most one integer exponent lies in the forbidden window, regardless of earlier exponents. The same choice range 1..N_i+1 works and r<=k+binom(T,2)<=T^2. The resulting integer products A_H have the stronger property that for any two distinct types, the larger is > (1+eta) times the smaller.
+
+Each independent pendant product w(b)w(d)>=R^2. Thus the relative error of the normalized path kernel of section 3 is at most epsilon=7R^-s, since 3(Q/R)^2<=27/4<7. Termwise nonnegative contraction yields
+
+    (1-epsilon)^r A_H <= (Q/R^s)^(2r) Z_H(U_h) <= (1+epsilon)^r A_H.
+
+We have T<=h: p(a)<=2^a<=p^a. Consequently r<=T^2<=h^2<=R^4. Take s=2D+14, no dependence on the total size M of the collection. Then
+
+    r epsilon <= 7 R^(-2D-10) <= (7/1024) h^-D < eta/16.
+
+By Bernoulli and the binomial coefficient bound binom(r,j)<=r^j,
+
+    1-r epsilon <= (1-epsilon)^r,
+    (1+epsilon)^r <= 1/(1-r epsilon) <= 1+2r epsilon.
+
+The last inequality holds for r epsilon<=1/2. Every normalized connected count is therefore between (1-eta/16) A_H and (1+eta/8) A_H. If A_H>(1+eta)A_K, then the lower bound for H exceeds the upper bound for K because (1+eta)(1-eta/16)>1+eta/8 for 0<eta<=1/4. Thus all pairs are still separated by this one literal graph.
+
+There are O(T^2) copies, each O(log P_max) vertices, and now each connector also has O(log P_max) vertices. This proves the claimed sharper O(T^2 log P_max) connected bound, with unchanged degree and pathwidth. The exponent choice can be done by exact rational comparisons with the rational multiplicative window, not real logarithms. [Lean relative-gap arithmetic](../sims/RelativeGap99.lean) checks three declarations, including the denominator-cleared window width and final separation inequality, by the ordinary kernel (one axiom-free). For T=1 and h=4 the earlier direct cases still apply.
+
+## 6. Subpolynomial size bound
 
 For clarity, p(a) is the number of partitions of a, and the classification of finite abelian groups gives T(h)=product p(a). For a>=1, p(a)<=2^a by comparison with compositions. Also p(a)<=exp(3 sqrt(a)): from the partition generating function at x=e^-t,
 
@@ -115,8 +142,8 @@ Let L=log h be large. For primes p<=sqrt(L), Cauchy-Schwarz and sum a<=L/log 2 g
 
 For a uniform effective (in h) construction of the input witnesses one can enumerate the bounded-cutwidth layouts from [width theorem](fixed-cap-bounded-width-agent99.md): with a fixed cutwidth cap and degree three, enumerate a vertex order one vertex at a time, joining at most three active ports and opening at most three new ports. The number of layout choices per vertex is an absolute constant; every bounded-cutwidth cubic graph has such a description. Check graph restrictions and exact counts by half-edge DP. The existence bound n=O(log h) guarantees only h^O(1) such descriptions need be tried before finding a distinguishing graph, even without knowing the asymptotic cutoff. This is an existence/constructive complexity observation, not a practical implementation. The marked pendant count can be evaluated through the displayed convolution instead of brute force over their labels.
 
-## 6. Reproducibility and status
+## 7. Reproducibility and status
 
 [Python diagnostic](../sims/universal_connected_agent99.py) verifies 4888 exact rational convolution-kernel entries over 12 cyclic/product groups up to order 16 (without Fourier), 432 literal connector kernels by explicit path-label enumeration, marked-claw counts against literal labels, two explicit ring contractions over the two order-four groups (independent block counts 98 and 96), and 725 positive count tables of up to 30 rows for multiplicity selection. [Lean](../sims/UniversalConnected99.lean) checks eight ordinary-kernel declarations, two axiom-free, including the marked polynomial factor, local cancellation, size bound, general list exponent budget, h<=R^2 and connector error arithmetic. The Fourier and full graph arguments remain analytic. The tests are corroboration, not a finite premise.
 
-The principal new mechanisms are the marked-stub common polynomial approximation and the exact path rank-one limit matching the marked pendant profiles, followed by deterministic exponent selection. The result is a single connected witness for every h, not merely an expanded count profile. Author-level, independent review and external priority requested; no original verified count increment.
+The principal new mechanisms are the marked-stub common polynomial approximation and the exact path rank-one limit matching the marked pendant profiles, followed by deterministic exponent selection with a relative multiplicative gap. The result is a single connected witness for every h, not merely an expanded count profile. Author-level, independent review and external priority requested; no original verified count increment.
