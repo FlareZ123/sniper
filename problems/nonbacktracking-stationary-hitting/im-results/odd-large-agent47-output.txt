@@ -1,0 +1,4 @@
+g,h outward ceilings /100000: 24185 23959
+high, moderate margins /1000000 lower: 744 1302 129558
+two-port Kirchhoff systems, exact dual gap and positive shifted polynomials PASS
+Lean 4.36.0-rc2: high_margin, moderate_left_margin, moderate_right_margin, tiny_margin, dense_margin, ell_upper_margin, gap_shift5, gap_lower_shift10 — all 8 declarations checked, no axioms.
