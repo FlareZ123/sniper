@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**353 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**354 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -243,6 +243,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Regular saturation of linear forests: effective order spectrum](regular-linear-forest-saturation-spectrum/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
 | [Regular Wiener minimizers, near-minimum diameter (Prizmic Q7.1)](regular-wiener-near-minimum-diameter/README.md) | Open for research | Next obligations: extend to larger cubic orders, other degrees and radii, seek general proof or counterexample. Q7.1 unrestricted remains open. See partial… |
 | [Revised m-minimal Cayley chromatic number](m-minimal-cayley-chromatic-number/README.md) | Open for research | Open (v2 corrected definition) |
+| [Royle–Sokal Conjecture B.12 — homogeneous leaf-joined trees](royle-sokal-homogeneous-leaf-joined/README.md) | Open for research | A69 exact boundary exclusion by algebraic units; quantitative modular-lambda exterior bounds O_d(1/n) and uniform normalized O(1/log d) as branching grows; strict exterior roots remain unresolved. |
 | [Royle three K4 factors](royle-three-k4-factors/README.md) | Open for research | Open universal six-colour bound |
 | [Scalar Macdonald (q,t)-permanent positivity](macdonald-permanent-scalar-positivity/README.md) | Open for research | original open |
 | [Schatten constants for sums of ordinary matrix moduli](schatten-modulus-sums/README.md) | Open for research | fixed m unrestricted 1&lt;p&lt;2 open |
