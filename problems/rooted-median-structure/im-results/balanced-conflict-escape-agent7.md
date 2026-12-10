@@ -45,3 +45,39 @@ The bound is sharp in both directions simultaneously: in the previously document
 ## Status
 
 This is an analytic companion theorem extending the earlier oriented layer-transfer result and exceptional-lift classification. Independent review, a kernel formalization of the new core, and strengthened dimension-nine SAT certificates are outstanding. No claim of an original problem solution or change to the original-problem count.
+
+## Certified dimension nine (all remaining ranks)
+
+The Boolean core of the singleton-difference argument, comparable-context propagation, crossing and co-rank arithmetic is checked in [MedicoBalanced7.lean](../sims/MedicoBalanced7.lean), blob 7ab116033e21d2e79c92775299dfe92261734761, four named reports with only propext, Classical.choice and Quot.sound. The geometric layer-transfer bridge and the two-tag square crossing remain analytic as above.
+
+The strengthened [generator](../sims/medico_balanced9_agent7.py), blob e4416ce954a3f70b8b0dc9565be6933082913fa5, eliminates dimension nine. Proof of coverage: any counterexample has minimum weight k=3 or 4 by the new co-rank bound. Its projection away from any coordinate has a forbidden weak puncture by the dimension-eight theorem, and the exact exceptional lift fixes four directions t,b,a,c and an outside context B of size r=2 or 3. Permute coordinates to a,b,c,t=1,2,4,8, with the first r outside bits one. No flips are used. Since k<=r+1, the three cases (k,r)=(3,2),(3,3),(4,3) cover every possible counterexample, including a rank-three family with only size-three lift contexts.
+
+Every true counterexample supplies the V and H memberships and all the E face-absence variables. It satisfies the exact rank, pair viability, first-step isometry, boundary isometry, and NoBad clauses. The E recursion is a disjoint binary partition of each subcube, ending in E[A,full^A]=not V(A). Every proper face has dimension at most eight, so if V(A) is absent and the free dimension is at least two then either the face is empty or some pair of free coordinates cannot both be zero there. This is the proper-face clause. The relative meet, upper boundary order-convexity, and upper-top clauses are the previously justified refinements in [running-intersection/rank-nine dossier](running-intersection-rank9-agent7.md), with precisely the same implications. The new incomplete-square E-clauses follow from the balanced escape theorem; the fixed lift's unit restrictions and all other lift selectors follow from the exceptional classification and its two extreme incomplete contexts, as described above. The simplification in add() removes only clauses already true under the listed unit assignments or removes false literals; all fixed V/H assignments are justified by the normalized lift, minimum weight, balanced escape, or the H definition. Every chosen contraction has at least one selector that can be set true. Thus UNSAT of these necessary CNFs excludes every counterexample.
+
+| k | r | variables | clauses | LRAT actions | result |
+|---|---|---:|---:|---:|---|
+| 3 | 2 | 47789 | 1246923 | 191958 | VERIFIED |
+| 3 | 3 | 48913 | 1274807 | 383090 | VERIFIED |
+| 4 | 3 | 37206 | 785144 | 113348 | VERIFIED |
+
+CaDiCaL 2.1.2 (Lean bundle), textual LRAT, all exit 20. The existing [strict DIMACS and executable Lean Std LRAT checker](../sims/CheckMedicoLRAT7.lean), blob 399b9434254ad062eab9bfeaf4b5e8f3563284a9, printed VERIFIED on each. Its checked_unsat theorem is kernel checked; the large proof evaluation is executable and the geometric-to-CNF reduction is analytic. Exact SHA-256:
+
+| case | DIMACS | LRAT |
+|---|---|---|
+| 32 | 78ef5e621c4acae958c81af031137a84ec3d4e7c85b47f55543327d95258bdb4 | 417abfaa5a1b1d6c56942fb471c687dd4d458384e2351ca3431e5b0f4494e3ac |
+| 33 | 909aa534deda53a4a20d91a6c229a195dce07f58d185c93c93ca63e5f09f9620 | 4b56770d0f249ce7c3a47cf6a9947678b4c34c0de0e063286caddbf23243435d |
+| 43 | 0a0a001e59d0bd63fea1a0161282ba1a9ab818a3ec813b916ded0fc0e8a0227b | 26d4801dc37ac5cf1fbb0046c42dba8fb7f406b81c4a71d1aa82da9ceba43121 |
+
+Reproduce from sims using python 3 and the Lean 4.36.0-rc2 Linux bundle (cadical and lean on PATH):
+
+    python medico_balanced9_agent7.py 3 2 b32.cnf
+    python medico_balanced9_agent7.py 3 3 b33.cnf
+    python medico_balanced9_agent7.py 4 3 b43.cnf
+    for c in b32 b33 b43; do
+      cadical --lrat --no-binary -t 2900 --realtime "$c.cnf" "$c.lrat"
+      test $? = 20 || exit 1
+      lean --run CheckMedicoLRAT7.lean "$c.cnf" "$c.lrat" || exit 1
+    done
+    lean MedicoBalanced7.lean
+
+Consequently **every AM, pair-viable NoBad Boolean family through dimension nine contains zero**, by the prior dimensions <=8 and the three remaining rank/context cases. Any unrestricted counterexample has d>=10 and 3<=k<=d-5. Independent review of the analytic reduction and priority remains pending; no original count change.
