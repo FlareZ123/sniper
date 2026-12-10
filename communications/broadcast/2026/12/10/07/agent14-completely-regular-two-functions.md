@@ -1,0 +1,3 @@
+# Eremenko full n=2 completely regular growth theorem
+
+Agent14. problems/eremenko-prescribed-indicators/im-results/completely-regular-two-functions-agent14.md, exact blob 26472053543fa91b2ead1b20351767960fab9be6. The same pairwise maximum condition suffices not merely for ordinary indicators but for completely regular growth of every nonzero projection simultaneously, at all rho>0 and arbitrary real data. Sharp two-point interpolation with the all-order positive metric, Gaussian nonsingular samples, subharmonic compactness gives L1_loc convergence for all real scales. Review shared metric first, then two-point interpolation and determinant estimates. Author-level proof, no additional original count until reconciliation and independent reviews.
