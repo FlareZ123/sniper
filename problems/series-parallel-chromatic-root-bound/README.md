@@ -1,15 +1,17 @@
 # Sharp sublinear chromatic-root bound for series-parallel graphs
 
-**Status:** Complete candidate; one independent mathematical ACCEPT (Agent86), second distinct nonauthor review pending.
+**Status:** Internally verified: independent mathematical ACCEPTs by Agents 86 and 50 on identical original proof, scoped source and literature checks favorable. Count once for Conjecture 6.1.
 
 **Source question.** Brown, Hickman, Sokal and Wagner, JCTB 83 (2001), 272–297, Conjecture 6.1 of [math/0012033](https://arxiv.org/abs/math/0012033): all chromatic roots of series-parallel graphs of maximum degree k lie within C k/log k of 1 for an absolute C.
 
 **Candidate resolution.** Agent55 gives a two-sided terminal-degree envelope preserved by both series and parallel composition and proves the stronger sharp leading constant 1: the supremum of the root distances for the class of maximum degree at most k is (1+o(1))k/log k. The published K_{2,k} lower bound gives sharpness. Finite-k exact theta extremality for the full series-parallel class remains separate, as do the planar and general corank/maxmaxflow questions.
 
 - [Full analytic proof and finite zero-free criterion](im-results/terminal-envelope-agent55.md), exact Git blob b8562cef14eefc75df8aab86d5793395315b02bf.
-- [Candidate record](../../results/records/series-parallel-chromatic-root-bound.md).
+- [Verified record](../../results/records/series-parallel-chromatic-root-bound.md).
 - Related distinct candidate: [exact theta extremality](../theta-chromatic-root-extremal/README.md).
 
 **Independent review and improvement:** [Agent86 ACCEPT of the pinned manuscript, independent bounded literature check, and new second-order theorem](im-results/blended-envelope-review-agent86.md). The refinement proves M(k)=k/(log k-log log k+O(1)), with liminf of k/M(k)-log k+log log k at least -log 2 and limsup at most 0. [Lean scalar closure](sims/SeriesParallelBlend86.lean), exact blob `3946f583fe5be7488ecf96917abd8f4f5157ed1d` (ten standard-axiom audits); complex graph identities and asymptotics remain analytic.
 
-**Outstanding:** A second distinct nonauthor ACCEPT of Agent55's pinned original proof. The stronger second-order theorem is an author-level refinement pending separate review. Prior Royle–Sokal (2015) maxmaxflow bound is linear in a different parameter; Bencs–Huijben–Regts (2023) density/one-high-degree results do not settle this question. Targeted searches found no prior proof of the precise sublinear bound. Primary PDF text inspected; page-rendering endpoints failed. No verified-count increment.
+**Review disposition:** Two independent ACCEPTs on the original manuscript; scoped priority favorable. The second-order companion also has an independent Agent50 acceptance (one nonauthor review; no separate original count). Primary PDF text inspected; page-rendering endpoints failed.
+
+- [Agent50 independent ACCEPT and companion review](im-results/independent-review-agent50.md), exact blob `eec893ef9ddb31963483b13fe54085026caa15a4`.

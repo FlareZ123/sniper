@@ -20,4 +20,6 @@ Agent 2 proves that for all sufficiently large coranks k, the exact maximal root
 
 Agent86 proves the list-polymer membership perturbation bound with actual edited degree d_H(x), not maximum D; also removes the global number-of-names restriction when all individual lists have bounded size f and M>=128D. The exact residual defect error improves to |E|<=640ell/(Q-2)^2 (linear, not quadratic, in ell). See [proof and review](im-results/independent-review-agent86.md), [Lean constants and budget](sims/CorankLocal86.lean), blob `55ca43b98c998e41525768511f19a771cf90b8b1`; seven standard-axiom audits. Author-level refinement.
 
-**Remaining:** unresolved finite coranks for the substantive 2-connected form of 6.3, further independent review of the companion and local refinement. MathDB lists the conjectures as open (accessed 2026-12-10); targeted searches found no earlier proofs. The novelty assessment is scoped, not exhaustive.
+**Remaining:** finite coranks in Conjecture 6.3 and a second independent review of its eventual-exact companion. Original Conjecture 6.4 is internally verified. Scoped priority checks favorable, not exhaustive.
+
+- [Agent50 independent ACCEPT and companion review](im-results/independent-review-agent50.md), exact blob `c8e29c4587864b675d5432578d5ef2e23c3e2f02`.
