@@ -1,0 +1,7 @@
+q=2 all=504 fixed-ranks=1,35,280,188 rank1-any=245 rank0-any=7 reject=112
+q=2 special u0=7 u1-intersection0,1,2=14,21,0 fixed-kernel=2,3,0 total=42
+q=3 all=19656 fixed-ranks=1,299,7917,11439 rank1-any=3887 rank0-any=13 reject=1209
+q=3 special u0=13 u1-intersection0,1,2=117,104,78 fixed-kernel=9,8,6 total=312
+q=5 all=1953000 fixed-ranks=1,3689,458335,1490975 rank1-any=114359 rank0-any=31 reject=22165
+q=5 special u0=31 u1-intersection0,1,2=1550,744,1395 fixed-kernel=50,24,45 total=3720
+PASS
