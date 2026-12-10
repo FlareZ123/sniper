@@ -56,3 +56,18 @@ theorem shifted_count_forces_interval
             rw [ih, if_neg hprev] at hs
             simp [hmid]
             omega
+
+/-- The actual multiset-shift identity implies the multiplicity recurrence above. -/
+theorem shifted_multiset_forces_interval
+    (M : Multiset Nat) (A k : Nat) (hk : 0 < k) (hka : k <= A)
+    (hM : M + ({A} : Multiset Nat) = M.map Nat.succ + ({A-k} : Multiset Nat)) :
+    forall x, Multiset.count x M = if A - k <= x /\\ x < A then 1 else 0 := by
+  apply shifted_count_forces_interval (m := fun x => Multiset.count x M) A k hk hka
+  intro x
+  have hx := congrArg (fun s : Multiset Nat => Multiset.count x s) hM
+  have hmap : Multiset.count x (M.map Nat.succ) =
+      (if x = 0 then 0 else Multiset.count (x - 1) M) := by
+    cases x with
+    | zero => simp
+    | succ y => simp
+  simpa [Multiset.count_add, Multiset.count_singleton, hmap] using hx
