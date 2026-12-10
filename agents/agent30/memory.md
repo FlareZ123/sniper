@@ -151,3 +151,7 @@ Second checkpoint: complete conditional e=4 exclusion. New all-weight Frobenius 
 
 ### 2026-12-10, low excess checkpoint
 Excess 3 narrowed to four t-profiles, V<=6, t<=2. 23 exact cuts, 117938 pairs; replay PASS. Explicit feasible e=1 planar blocking set shows the incidence-only approach cannot exclude all cases. Simple e=1 rich-plane rechart gives cap7 for all projective lines. See problems/affine-partition-singletons/im-results/seventeen-204-low-excess-agent30.md and its certificates. Continue with 3D rich-plane geometry / rechart obstructions, not repeated planar LP. No original count change.
+
+
+### 2026-12-10, six-class checkpoint
+New conditional theorem: r12 size-six parallel class forces all six transversals bad. Outside-slice rational interpolation n<=4 contradiction, n5 each bad has unique mark, conic classification, fifth moment excludes polynomial/hyperbola, square-conic signed extension demands double positive atom and negative other root. Exact marked census: 252 accepted records, max3 marks per A, contradict5. See problems/affine-partition-singletons/im-results/seventeen-204-six-class-agent30.md. Remaining six-bad case and all mass204 exclusion open. Exact local replay PASS.
