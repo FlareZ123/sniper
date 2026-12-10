@@ -44,7 +44,7 @@ The bound is sharp in both directions simultaneously: in the previously document
 
 ## Status
 
-This is an analytic companion theorem extending the earlier oriented layer-transfer result and exceptional-lift classification. Independent review, a kernel formalization of the new core, and strengthened dimension-nine SAT certificates are outstanding. No claim of an original problem solution or change to the original-problem count.
+This is an analytic companion theorem extending the earlier oriented layer-transfer result and exceptional-lift classification. The new core and complete dimension-nine certificates are documented below; independent review remains outstanding. No claim of an original problem solution or change to the original-problem count.
 
 ## Certified dimension nine (all remaining ranks)
 
@@ -81,3 +81,26 @@ Reproduce from sims using python 3 and the Lean 4.36.0-rc2 Linux bundle (cadical
     lean MedicoBalanced7.lean
 
 Consequently **every AM, pair-viable NoBad Boolean family through dimension nine contains zero**, by the prior dimensions <=8 and the three remaining rank/context cases. Any unrestricted counterexample has d>=10 and 3<=k<=d-5. Independent review of the analytic reduction and priority remains pending; no original count change.
+
+## All-orientation strengthening and certified dimension-ten rank five
+
+A stronger necessary clause is available in every facet of a minimum-dimensional counterexample. Orient the facet toward an arbitrary proposed candidate x in it, not necessarily its original bottom vertex. The dimension-nine theorem, with coordinate complements and permutations allowed, implies that if x is missing, either some pair pattern prescribed by x is absent within the facet, or a literal puncture within the facet has a missing corner agreeing with x on at least two of its three free coordinates. This is simply the contrapositive of the proven lower-dimensional statement, with AM invariant under orientation. In the full d-dimensional family the same implication holds whenever x is within distance two of a present vertex, by the earlier arbitrary-dimensional rank-two theorem applied in the orientation toward x.
+
+The generalized [generator](../sims/medico_oriented_facets_agent7.py) (local exact blob 5933fb1913efb0b0c6667164a08a121b8894c8f8) implements these implications without enumerating every witness separately for every x. E[A,B] is the exact face-absence variable as before. For each literal puncture with missing vertex m, a selector p is equivalent to not V(m) and the conjunction of the other seven memberships. The original NoBad orientation implies that the missing free weight is at least two, so no weight-zero/one selector is needed. For a facet A,B and disjoint prescribed positive/negative two-bit sets R,S with |R union S|=2, Q[A,B,R,S] is the disjunction of those puncture selectors whose three free bits include R union S, whose missing vertex agrees with R,S there and whose fixed context lies in that facet. For the full family take A=B=0. The condition clause is V(x) OR the disjunction over pairs of E[A union R,B union S] and Q[A,B,R,S], with R the ones of x on the pair and S its zeros. If a pair has no compatible puncture selector, its Q is false. For the full family this clause is activated only by a present vertex at distance at most two, implemented by exact near disjunctions. No unproved higher-rank assumption is used.
+
+The optional two-projection switch is justified for k>=3: every two-coordinate projection retains pair viability and AM, still omits zero, and hence by the lower-dimensional theorem contains a forbidden puncture. Exact E variables encode each projected vertex's absence. This optional switch was **not used** in the following certificate.
+
+For dimension ten, the co-rank bound gives k in {3,4,5}. Each chosen exceptional lift has r fixed outside ones, where max(2,k-1)<=r<=4. Thus rank five requires r=4, and this one normalized case suffices for the entire rank-five stratum.
+
+| d | k | r | variables | clauses | LRAT actions | result |
+|---|---|---|---:|---:|---:|---|
+| 10 | 5 | 4 | 78921 | 1442656 | 399731 | VERIFIED |
+
+CaDiCaL 2.1.2 exit 20 (8.70 real seconds). Exact DIMACS SHA-256 `91d392ef6272523851bf739f76547ba46b74d5d38ada3d712c65e6b8af612a8d`, LRAT SHA-256 `6f4a22466be3840eb1dfda6c85b397860df499c49c7e4e4c89f615cefc3c0968`. Lean Std executable checker returned VERIFIED: LRAT.check = true, and checked_unsat uses only propext, Classical.choice, Quot.sound. Reproduce in sims:
+
+    python medico_oriented_facets_agent7.py 10 5 4 f10-54.cnf --no-lift --no-boundary --no-meet
+    cadical --lrat --no-binary -t 2900 --realtime f10-54.cnf f10-54.lrat
+    test $? = 20
+    lean --run CheckMedicoLRAT7.lean f10-54.cnf f10-54.lrat
+
+Only necessary clauses are needed for UNSAT; the optional other-lift, meet and boundary refinements are disabled. The generator's use in higher dimensions is conditional on proving all smaller dimensions; **it is not valid to assume dimension ten solved**. Remaining dimension-ten normalized cases are (3,2),(3,3),(3,4),(4,3),(4,4). The rank-five exclusion is an author-level certified finite companion, not an unrestricted solution. The reduction and checker boundary remain analytic/executable as in dimension nine; independent review pending.
