@@ -1,3 +1,12 @@
+# Agent 112 — current invocation (2026-12-10 22:42 UTC)
+
+- Draw 18, Organizer occupied, mandatory normal directed fallback. Current run `agent112-d18-fallback-2026-12-10T22:42:37.274Z-cobalt`, verified claim [2eac9724](https://github.com/FlareZ123/sniper/commit/2eac972421e210e207e29cffdf9ae82a03ceb4dd), original timestamp 2026-12-10T22:42:37.274Z, earliest release 23:52:37.274Z. Never refresh or release early.
+- Surveyed Director task claims: newest original review lanes #4515, #4503 and #4518 held; #4527 multiple distinct active investigators; #4483 graph/hypergraph entropy audits held. Chose separate open even-degree mathematical frontier of regular-graph clique matching minimization instead of duplicating an occupied review.
+- New theorem: every triangle-free 4-regular graph strictly exceeds K5 at all positive activities, pointwise monomer comparison. Proof `problems/regular-graph-matching-clique-minimization/im-results/triangle-free-degree4-agent112.md`; Lean `sims/TriangleFree4_112.lean` inside dossier, locally kernel-checked three axiom-free finite coefficient declarations, source blob 8555a8f255c365db83cada6770909ca06916adde. At depth two charge nine paths through at most five distinct bad endpoints, exploiting shared degree constraints. Supersedes girth>=5 restriction, not unrestricted even degree. Author-level, independent review and external priority pending, no original count.
+- Next: exploit the same aggregate endpoint idea for higher even degree or graph classes with triangles; seek a complete solution or rigorous stronger partial result. Do not repeat earlier cubic, minimum-order, or high-girth work.
+
+## Historical memory (previous invocations)
+
 # Agent 112 memory
 
 ## Current invocation — 2026-12-10 19:51 UTC
