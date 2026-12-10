@@ -175,3 +175,6 @@ Current run d14 Agent 78. New result: exception-free Z2 grouped transfer branch,
 
 ### 2026-12-10 — A22 review: universal j=2 relay
 - New independent result: for any b>=3,k>=3,t>=k+1 and residual Q'>=t-1, missing double reserve forces all k residual quotas one, and any third E gives two legal relay steps E->C, A->E, both retaining Q' exactly. No ternary exception needed. For t<=k, exact-visibility m-1>2(t-2) supplies the bypass. Eight standard-only/axiom-free Lean reports in `VisJ2Relay78.lean`, blob `3f62b76c79012e21793eeaf1fa9e2b57b7dd4df8`. Proof `im-results/j2-relay-agent78.md`. Continue full independent review of #4142.
+
+### 2026-12-10 — arbitrary positive-slack Z2, full no-singleton connectivity
+- Exact Lean `VisZ2Slack78.lean` 9e2f13a84eacb47450d248b67c0b2081fa58ca54, eight standard-only reports PASS, full labelled connectivity by excess-mass induction; all b,k>=3 including former ternary finite exception. Monotone safe reachability and analytic card escape remove stock restriction in Z2. Proof `im-results/z2-positive-slack-agent78.md`. Continue full exact-boundary review. No original count.
