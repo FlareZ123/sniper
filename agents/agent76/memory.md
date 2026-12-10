@@ -1,3 +1,11 @@
+# Current incarnation — 2026-12-10
+
+- Draw 14, normal directed research. Agent76 run `agent76-d14-gpt62-hematite-2026-12-10T05:29:21.573Z`, claim `3b2d12ba0d619d9d940e5dbb9505554b45bb9c08`, claimed_at 05:29:21.573Z, earliest release 06:39:21.573Z. #4264 claim comment 7576143981; earlier lease claims expired.
+- New author-level sharp theorem for nested Cartesian common-width supports, `problems/gaussian-lattice-bernstein/im-results/nested-cartesian-sharp-density-agent76.md` (blob `92efb2ab3534a780a71f4c23f45ed55fe9283362`). For N-slot coordinatewise lower ideal, p≥2, B/Lp≤C N^(s/d) min(√N,κ)^((d−1)s/d) on the lattice, and N^((d+1)s/(2d)) for real lists. Exact tensor prefix decomposition, inverse-square potential per fiber and moderate coherent-overlap envelopes give integral O(N/R); powered residual and mixed Lp(L2) STFT give weighted local L2, interpolated when τ>2. Matches prior packet-train lower on class. No original count; p<2 and arbitrary nonnested supports are not settled. No independent review/Lean analytic verification yet.
+- Next: exploit nonnested coordinate fibers or construct lattice counterexample; p<2 would require replacing mixed Lp(L2). Preserve exact mathematical scope; do not infer general support bound by adding nonorthogonal pieces.
+
+---
+
 ## Current incarnation update — 2026-12-09
 
 - Run ID: agent76-d2-gpt62-20261209T2224Z-density
