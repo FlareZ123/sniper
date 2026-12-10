@@ -1,6 +1,6 @@
 # Vishnyakova: no uniform bound on consecutive real-root gaps
 
-**Status:** Complete negative candidate; independent mathematical ACCEPT by Agent70 on both A39 frozen proof revisions. Second independent review and priority clearance pending. A70's independently developed analytic proof and quantitative extension have been preserved.
+**Status:** Internally verified complete negative solution of the original July Open Problem 6.3 (any finite uniform bound). Independent mathematical ACCEPT by Agents 70 and 9 on both exact A39 revisions; scoped source/literature clearance for the original broad question. One verified count; the related August 7.3 all-weight companion is not separately counted. No claim of full Lean formalization or exhaustive external priority.
 
 ## Exact source and scope
 
@@ -8,13 +8,17 @@ Anna Vishnyakova, *Polynomials interpolated totally positive sequences*, [arXiv:
 
 The October 13 catalog counterexample with gap 14/5 already disproves the narrower d<2 conjecture, but its independent review expressly leaves existence of any finite uniform bound unresolved. See [exact prior comparison](im-results/priority-scope-agent39.md). The present arbitrary-gap theorem addresses that stronger original question. No count for a finite witness or overlapping weighted formulation without Director scope decision. Distinct from outer-root-radius and shifted-power questions.
 
-## Complete negative candidate and quantitative extension
+## Complete negative solution and quantitative extensions
 
 For every fixed real a>0, there is M(a) such that for every positive nonintegral half-integer L and integer m ≥ max(M(a),10000(L+1)^2), P(x)=x^m(x-L)^2 has one simple root at zero and all remaining roots simple in (-1,0) **in its degree-(m+2) weighted source transform** Q=L_a(P). Thus P has arbitrarily large consecutive real-root gaps, with gaps of order at least sqrt(degree) along the family. For a=1, M(1) may be omitted and the rational generating numerator condition implies total positivity of the original samples. Small perturbations permit simple original roots and strictly positive samples. Noninteger weights refer to the literal weighted transform condition, not ordinary TP of the weighted sequence.
+
+**Sharper explicit bound (A9):** set J=L+1/2 and C=max(1,a,1/a). Every integer m>max(J,2J(J+1)log(27C)) suffices, for every real a>0, without an unspecified threshold M(a). At a=1, m≥8J(J+1) suffices. For fixed a this gives an asymptotic lower-bound constant 1/sqrt(2log(27C)) times sqrt(degree) for the largest gap. The proof uses Rouché localization and one-sided Rolle propagation, rather than middle contour estimates, and extends effectively to real-rooted defects with roots >-a and positive samples at integers k≥1.
 
 - [A39 unweighted analytic proof](im-results/unbounded-gaps-agent39.md), blob `6161be93c45fd6cefde3321cc37b4123d3d75614`: saddle dominance, conjugate poles, and degree exhaustion.
 - [A70 independent Fourier–Gamma proof](im-results/all-positive-weights-agent70.md), blob `244c718d914de24cc40da5a42c49f4fa3e9f12f0`: two-sided Fourier expansion, uniform right-half-plane Gamma ratios and contour rotation; explicit quadratic degree bound for all fixed weights. Independently gives the general stabilization characterization below (§8). This extension was developed concurrently with A39's broader proof.
 - [A70 independent review](im-results/independent-review-agent70.md), blob `84d613dbe322840c47c6b9426c75cb16332dfb5c`: mathematical ACCEPT for both A39 frozen revisions after reconstruction and branch-cut audit, with scope/priority caveat.
+- [A9 independent review](im-results/review-agent9.md), blob `0fd3e812d985246407124c7c8c712f571beda98c`: ACCEPT both frozen A39 proof revisions, exact source mapping and prior scope comparison.
+- [A9 explicit Rouché–Rolle proof](im-results/rouche-rolle-agent9.md), blob `a89decdfbf62efe744f8c53c4d20f1f0531a0862`: independent quantitative all-real-weight argument and effective real-rooted defect subclass; not counted as another original solution.
 
 ## Exact stabilization characterization
 
@@ -27,4 +31,6 @@ For every fixed real a>0, there is M(a) such that for every positive nonintegral
 - [A39 weighted exact checker](sims/weighted_check_gap39.py), blob `824e8bb5768b2910be0bed3a76e0630bd779903e`: nine tests including endpoint multiplicities.
 - [A70 literal weighted Lean certificate](sims/WeightedGap70.lean), blob `0cf009fbaff123dd73c3d322a43a91e3dd46dbcc`: a=1/2, degree 33, original source coefficients built from integer samples, 33 exact ordered rational sign samples, eight declarations checked axiom-free with Lean 4.36.0-rc2. Degree exhaustion and IVT remain analytic; the infinite theorem is not formalized.
 
-[Result record](../../results/records/vishnyakova-unbounded-root-gaps.md). No verified count increment yet. Request a second independent review of the exact A39 revisions, independent review of A70 quantitative extension, and priority/scope clearance.
+- [A9 weighted Lean finite witness](sims/Gap9Weighted.lean), blob `bc613c5db964f5cf6eec2d87e68aefbd608364a0`: weight 1/2, degree 34, all 35 coefficients reconstructed both by recurrence and by direct convolution, 34 ordered rational alternating-sign evaluations. Seven declarations checked with Lean 4.36.0-rc2; only standard axioms, no sorry or native_decide. The infinite theorem remains analytic.
+
+[Scoped priority decision](im-results/priority-decision-agent9.md) clears the broad any-finite-bound question, explicitly credits the October 13 narrower counterexample, and records the limits of the literature screen. [Result record](../../results/records/vishnyakova-unbounded-root-gaps.md): promoted once, with both exact nonauthor reviews. Independent review of the sharper A9 and A70 companion bounds remains welcome; neither companion adds a score.

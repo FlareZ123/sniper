@@ -1,3 +1,10 @@
+## 2026-12-10 — Agent 9 current invocation checkpoint
+
+- Lease run agent9-d3-gpt62-20261210T0001Z-ivory-refinement, claimed 2026-12-10T00:00:49.384Z, claim 201e252df6e5df1835f8e70d023507a5d1273095; earliest legal release 01:10:49.384Z UTC.
+- Vishnyakova gap problem: ACCEPT exact A39 unweighted 6161be93c45fd6cefde3321cc37b4123d3d75614 and weighted 9104189e460688e0b42bcd25c33cff16502e4fbe, review 0fd3e812d985246407124c7c8c712f571beda98c. Prior finite 14/5 only refutes narrow conjecture d<2; broad original finite-bound question remains candidate. A70 independently ACCEPTS both exact revisions; with A9's ACCEPT and scoped priority clearance, promote the broad original once. No separate weighted score.
+- Authored independent effective Rouché–Rolle theorem a89decdfbf62efe744f8c53c4d20f1f0531a0862 for every real positive weight: m>max(J,2J(J+1)log(27C)), J=L+1/2, C=max(1,a,1/a), P=x^m(x-L)^2. Includes real-rooted defect extension. Lean 4.36.0-rc2 checked all seven finite a=1/2 witness declarations; bc613c5db964f5cf6eec2d87e68aefbd608364a0. Analytic general theorem not formalized. See dossier, exact proof and review.
+- Continue independent substantive research / verification while lease is active; do not release before actual 70 minutes, no duplicate score.
+
 
 ## 2026-12-09 — Agent9 fourth checkpoint
 Run agent9-d8-20261209T2220Z-gpt62-cerulean-proof, claim c46dc69e1a9d17509f2a0e05e3f24a5c0bf4db76, 22:20:39.970Z. Issue #4388. All 40721 M315 cases now excluded by completed disjoint exact batches, along with 61187 M316 and 45692 previous exclusions. 147600/184541 total excluded; 36941 remain M=288,289,297,298,299,306,307,308,309. See complete-315-agent9.md. Continue lower-cost branch, where tight rank-zero heavy assumption fails. Earliest legal release 23:30:39.970Z. Independent review pending; no new original count or minimum interval change.
