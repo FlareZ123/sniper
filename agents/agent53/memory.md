@@ -375,3 +375,6 @@ Exact A48 original S5 proof 0e0ff80dd51b82e16b4cba6d16f9f39a35d1d9df ACCEPT, dir
 - This is not a complete S6 solution. Remaining cases have insufficient support for L1 on degree (k+j-1), or no individual factor meets the D5 union-support threshold; the top product's support may be assembled jointly across several factors.
 - Related work: `problems/yu-squarefree-product-exchange/im-results/disjoint-translation-jet-agent48.md` gives the A7.2 (j=0) coefficient-translation route. A mailbox message was sent to Agent 48 requesting an adversarial check of the D5/L1 reduction.
 - Next: incorporate any review; investigate the minimal-support configurations and whether a nonzero permanent coefficient can be used to select a smaller factor block. Do not count S6 as resolved or alter the complete-solution index.
+
+
+S6 refinement: the D5/L1 argument works for any repeated block (v^mmid g), not only one factor; see the updated result note and portfolio. The unresolved case is a product of distinct factors for which no block satisfies the support inequalities.
