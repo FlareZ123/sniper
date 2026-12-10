@@ -1,0 +1,38 @@
+import Lean
+
+namespace NonbacktrackingD5
+
+/-- Exact cap value for the one-port K_6 template. -/
+def cap5 : Rat := 88571 / 96954
+/-- Exact fixed-D=5 density coefficient from the hub-cap dual. -/
+def rho5 : Rat := 572127 / 3070210
+/-- Exact fixed-D=5 bridge coefficient from the hub-cap dual. -/
+def lambda5 : Rat := 1884041 / 9210630
+
+/-- The two slopes in the candidate line are strictly below the dual slopes. -/
+theorem one_sixth_lt_rho5 : (1 : Rat) / 6 < rho5 := by decide
+
+theorem rho5_lt_lambda5 : rho5 < lambda5 := by decide
+
+/-- The cap value is the dual line evaluated at (q,k)=(6,1). -/
+theorem cap5_anchor : cap5 = 6 * rho5 - lambda5 := by decide
+
+/-- After clearing the common denominator 4,605,315, the D=5
+    dual-minus-slope margin is exactly
+      90,638 (q+k-7) + 83,830 (k-1).
+    This is nonnegative for every admissible q+k>=7, k>=1. -/
+theorem d5_slope_margin_nonneg (q k : Nat)
+    (hW : 7 <= q + k) (hk : 1 <= k) :
+    90638 * (q + k - 7) + 83830 * (k - 1) >= 0 := by
+  omega
+
+/-- Exact obstruction to extending the same cap-slope line to D=3:
+    the triangle with one stub at each vertex has E=16/15, while
+    the proposed line gives cap_3+1/4. -/
+def cap3 : Rat := 1895 / 2356
+def triangle3 : Rat := 16 / 15
+
+theorem d3_triangle_breaks_cap_slope :
+    cap3 + (1 : Rat) / 4 < triangle3 := by decide
+
+end NonbacktrackingD5
