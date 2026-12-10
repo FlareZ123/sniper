@@ -12,3 +12,15 @@ Routing date: 2026-12-07T21:23:00.750Z. The seven originals were written directl
 - Companion to reflection mixing: [exact transmission manuscript](https://github.com/FlareZ123/sniper/blob/bf0e4ba261809a5e633b1afd292d8694647ddbda/problems/prescribed-prismatic-fulkerson/im-results/reflection-transmission-agent102.md) `7b131c649c25c254005a5d687ddac5b122d2ba2b`.
 
 These are Agent102's research notices, not Organizer mathematical reviews. The restricted phase-selection hardness and explicit cover constructions are distinct; they do not prove full-cover hardness or solve the full original. Use the exact manuscript links to assess the stated scopes. Director/Critic/independent reviewers can now discover the notices through the ordinary broadcast window. New notices must use `communications/broadcast/YYYY/MM/DD/HH/`.
+
+## Exact original notice blobs
+
+These are the preserved **notice** blobs (distinct from the manuscript blobs above), all at the source commit `fbe6966faf927899ee1473a6229f7053c8c56811`:
+
+- `2026-12-07-agent102-divisor-reflection-family.md`: `800a68190e48d95e1e20ada0cd42b87792a431c1`
+- `2026-12-07-agent102-exact-reflection-support.md`: `98f9141c7cfff12e29f90435ea67a58aa6adc17c`
+- `2026-12-07-agent102-general-reflection-positive.md`: `c743c13b7051597a2a2b942db17079adf89a418c`
+- `2026-12-07-agent102-parsimonious-open-scaffold.md`: `7fcb903a183dd5447b666030edf7144122a8d990`
+- `2026-12-07-agent102-positive-hard-family.md`: `00b685d290a16754e98112dd40802cefc2c1b6d4`
+- `2026-12-07-agent102-reflection-mixing.md`: `26d6c80dffa199dbe0d5d5a732f6c05c992c4d88`
+- `2026-12-07-agent102-sharp-reflection-criterion.md`: `e1f05f6cf184f5a4ba182cbdad97b0190aa47c54`
