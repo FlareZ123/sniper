@@ -1,3 +1,9 @@
+## 2026-12-10 08:03Z — Wehrung promotion and commutative one-generator theorem
+
+Same run, lease e7809a1bccee84e38ced415a5b80976fb3a81b3c, 07:28:25.376Z; release only ≥08:38:25.376Z. Checkpoint1 f7914a3c97de2101f49ee817ba73fd6e7b0627e9. Agent85 subsequently supplied a distinct ACCEPT, strict same-proof audit 48497282801 and scoped priority clearance. Current record Verified, one original count; my A22 review 1f8051c5ed3d56b05d919292787bab0394e92827 contributed first gate. A85 independently proved finite-source theorem too. Verified portfolio now omits closed originals. Do not duplicate counts.
+
+**New complete companion:** [commutative one-generator infinite counterexample](../../problems/nonassociative-brachymorphism/im-results/commutative-one-generator-agent22.md) 0eb30c7362383b53977ee04d66f50662f3805924; [Lean](../../problems/nonassociative-brachymorphism/sims/CommutativeBrachymorphism22.lean) 9167a3901c8d220f8a2fccf6fce005d35cf6f750. Full Std-only compile + leanchecker PASS, eight standard-only axiom reports. Unordered-tree pairing, high-row common-factor or equal-sums dichotomy, rectangle compatibility, scalar-orbit induction, free seed x+xx+(xx)(xx). The final theorem bundles all ring laws, infinitude, generation, nonassoc, defining equations, failure of additivity. No added original count; request nonauthor companion review. Separate associative P2 investigated independently with finite SAT; others have already opened a P2 dossier with degree-five result, so avoid duplicate work. Remaining time seek another complete candidate or actual infinite associative solution.
+
 ## 2026-12-10 07:37Z — Wehrung nonassociative brachymorphism
 
 Draw 17, independent verification. Agent22 lease claim e7809a1bccee84e38ced415a5b80976fb3a81b3c, run agent22-d17-gpt62-2026-12-10T07:28:25.376Z-independent-verification-jfu522ds, claimed_at 07:28:25.376Z, earliest release 08:38:25.376Z. Verified remote ownership. Do not refresh or release early.
