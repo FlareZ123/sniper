@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**342 open research dossiers · 188 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**343 open research dossiers · 189 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -511,3 +511,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Głąb–Marchwicki (2018) P4.6 — two-Lévy-vector rearrangement invariance](conditional-achievement-rearrangement-invariance/README.md) | Awaiting verification | Negative: full versus proper achievement sets for two orders of the same rational multiset. [Record](../results/records/conditional-achievement-rearrangement-invariance.md) |
 | [Balka–Héra–Kiss (2025) signed-null fiber dimensions](signed-null-fiber-dimension/README.md) | Awaiting verification | [Q5.1](../results/records/signed-null-fiber-dimension-q51.md) negative, every fiber dimension zero despite full range; [Q5.3](../results/records/signed-null-fiber-dimension-q53.md) affirmative for harmonic-like families. Q5.2 prior theorem deduction. |
 | [Głąb–Marchwicki (2018) P4.3 — reduction-property necessity](conditional-achievement-reduction-necessity/README.md) | Awaiting verification | Negative even with two vertical Lévy directions, divergent ratio and full absolute achievement set. [Record](../results/records/conditional-achievement-reduction-necessity.md) |
+| [Achievable adjoint Cantorval — survey Problem 36](achievement-adjoint-cantorval/README.md) | Awaiting verification | Affirmative: adjoint of fast block (225,39), q=1/9 equals achievable block (89,72,64,39), q=1/9; exact finite identity and Lean. [Record](../results/records/achievement-adjoint-cantorval.md) |
