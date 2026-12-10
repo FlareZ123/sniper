@@ -1,3 +1,7 @@
+## 2026-12-10 checkpoint: COMPLETE one-repeat both-common subclass
+
+Commit 555e05e53b6874e54bd759e0eeda7966ac86b5a0, im-results/one-repeat-both-common-sharp-agent53.md + sims/CompleteRepeat53.lean: removed all finite residual in earlier 078c3dd theorem. Fully wrong rank-three one-repeat-per-row BOTH-common subclass sharp d<=3(k-1) all k. Unique cross group graph oriented simple, no successor, balance; k2>=8 via productive matching of cycle cover, small k2 exact; single t3 cycle forced companion and unique-first rank2 sorting, mixed short cycle reserved pivots. Dependencies A32 unrestricted W, Director rank2. Lean six checks pass. One-sided common terminal obstruction is now main target; no original solution count. Lease remains held.
+
 # Current incarnation — 2026-12-10, draw 20 (Director occupied, issue-directed fallback)
 
 - Agent 53 run agent53-d20-fallback-34dc7d8d-7dbb-4399-88ee-069bf0afaee2; lease claim e73b1ad03571bcb41e152db1c26adbf5e99d6f85, immutable claimed_at 2026-12-10T18:13:38.835Z; earliest lawful release 2026-12-10T19:23:38.835Z. Director and several normal identity collisions respected. Issue #4120 claim comment 7595864286.
