@@ -242,7 +242,7 @@ The Lean companion **sims/AbelianSupportCover.lean** was checked with Lean 4.36.
 - if a monomial lies outside such a stable predicate, some single generator multiplication leaves it (the one-step escape lemma);
 - coordinatewise multiplication by a two-coordinate vector with cancellative nonzero coordinates is injective (the algebraic full-block propagation core).
 
-The reported axiom dependencies are standard only (propext, Classical.choice, Quot.sound); there is no sorryAx. The Lean file does **not** formalize the unit-sum/CRT lemma, finite abelian duality, the Fourier/Galois support argument, or the partition-algebra bridge; those are proved above. A finite exact check of the unit-summand formula for every modulus \(2\le m\le200\) is only corroborating computation, not part of the proof.
+The reported axiom dependencies are standard only (propext, Classical.choice, Quot.sound); there is no sorryAx. The Lean file does **not** formalize Propositions 1.1–1.2 (the rational-subspace/integral-spectrum argument and the gcd-class Fourier-inversion corollary), the unit-sum/CRT lemma, finite abelian duality, the Fourier/Galois support argument, or the partition-algebra bridge; these are proved above. A finite exact check of the unit-summand formula for every modulus \(2\le m\le200\) is only corroborating computation, not part of the proof.
 
 ## 8. Research boundary and next proof obligation
 
