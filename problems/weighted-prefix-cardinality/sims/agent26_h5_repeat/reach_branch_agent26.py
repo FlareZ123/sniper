@@ -219,7 +219,7 @@ def condition_pressure(M,fixed,extra,scale=10**9):
    rows.append((row,int(scale*budget),('conditional-pressure',str(x),str(y))))
  return rows
 
-def close(M,L,maxnodes=300,trace=None):
+def close(M,L,maxnodes=300,trace=None,initial_extra=()):
  stats=Counter();T=(L+1)*D;t0=time.monotonic()
  def report(rec):
   if trace:
@@ -232,7 +232,7 @@ def close(M,L,maxnodes=300,trace=None):
   nfree=sum(z!=0 for z in f[:M.n])
   if nlast is None:nlast=M.n
   if nfree*5<nlast*4:
-   extra=condition_pressure(M,f,extra);nlast=nfree;stats['reprice']+=1
+   extra=[e for e in extra if e[2][0]!='conditional-pressure']+condition_pressure(M,f,extra);nlast=nfree;stats['reprice']+=1
   res,U,red,c,feas,lam=M.solve(f,extra);delta=U-T
   if not feas or delta<0:
    stats['dual']+=1
@@ -247,7 +247,7 @@ def close(M,L,maxnodes=300,trace=None):
    return rec(f,depth+1,extra,nlast)
   if all(z<1e-8 or z>1-1e-8 for z in res.x[:M.n]):
    code=M.base+[w for w,z in zip(M.ws,res.x) if z>.5]
-   if full_ud(code) and all(v<=1 for (a,b),v in Counter(map(typ,code)).items() if a in (2,3)) and sum(score(w) for w in code if w not in M.base)>L:
+   if full_ud(code) and all(v<=1 for (a,b),v in Counter(map(typ,code)).items() if a in getattr(M,"sparse_ranks",(2,3))) and sum(score(w) for w in code if w not in M.base)>L:
     print('WITNESS',code,flush=True);stats['witness']+=1;return False
   n=M.n;Reach=M.graph[5];Kill=M.graph[6];N=M.N
   fr=np.asarray(res.x);free=[i for i in range(M.m) if f[i]<0]
@@ -273,7 +273,7 @@ def close(M,L,maxnodes=300,trace=None):
    if not rec(g,depth+1,extra,nlast):out=False
    if stats['nodes']>maxnodes:break
   return out
- ok=rec([-1]*M.m,0)
+ ok=rec([-1]*M.m,0,list(initial_extra))
  return {'ok':ok,'stats':dict(stats),'seconds':time.monotonic()-t0}
 
 def search_main():
