@@ -1,6 +1,6 @@
-# Nonabelian GMR: Elsholtz Questions 9.2–9.4
+# Nonabelian GMR: Elsholtz Questions 9.2–9.5
 
-**Status:** Three complete author-level candidates awaiting independent verification. Other questions in Section 9 remain open for research.
+**Status:** Four complete author-level candidates awaiting independent verification. Other questions in Section 9 remain open for research.
 
 **Source:** C. Elsholtz, [Why the non-abelian Gyarmati–Matolcsi–Ruzsa inequality does not generally work: mechanisms and explicit examples](https://arxiv.org/abs/2611.12776), arXiv:2611.12776v1 (9 November 2026), Section 9, p. 18. [Question page](https://arxiv.cnoctave.top/pdf/2611.12776#page=18).
 
@@ -23,6 +23,10 @@ For finite nonempty subsets A₁,…,Aₙ of a group, write S=A₁…Aₙ and N�
 
 All four rows satisfy the strict reversed inequality. All group operations and slice counts are explicitly justified in the proof. Source question text examined via indexed PDF extraction; scoped current literature search found no later answer. Exact independent mathematical reviews and independent source/priority decision pending; no verified-count increment.
 
+## Q9.5 — unbounded deficit
+
+[Complete proof](im-results/unbounded-deficit-agent6.md), exact blob `7969991547987e4f846f276aa68f5712f9075d49`; [record](../../results/records/elsholtz-nonabelian-gmr-q9-5.md); [checker](im-results/verify_deficit.py). For r≥2, q=r², L=q+2, let G=(Z/qZ)^L⋊C_L with cyclic coordinate shift t. The coordinate subgroups H,J have supports X={1,…,r}, Y={0,−r,…,−(r−1)r}; the ordered differences are 1,…,q each once, so Ht^kJ has cardinality M=q^(2r) for k=0,q+1 and M/q otherwise. With q+1 middle copies of {e,t}, the product has size 3M, each middle slice 2M, and both end slices L q^r. Thus R=3^(q+2)/(2^(q+1)(q+2)^2) and the deficit is asymptotic to (log(3/2)/4)r/log r. Padding gives a lower bound Ω(√n/log n) for all large n. Explicit r=64 violates θ₄₀₉₉≥4097. Both questions answered negatively at author level; independent checks pending. Both Python checkers were run locally against their exact Git blob hashes and passed, including direct four-set multiplication and the r=2 literal cyclic-shift example.
+
 ## Next obligations
 
-Two nonauthor reviews on the exact proof revision and independent priority clearance. Seek minimum group/order bounds (Q9.1), optimal universal exponent and deficit bounds, fixed-group decision criteria, and Q9.8.
+Two nonauthor reviews on the exact proof revision and independent priority clearance. Seek minimum group/order bounds (Q9.1), sharp growth rate of the exponent deficit, fixed-group decision criteria, and Q9.8.
