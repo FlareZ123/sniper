@@ -140,6 +140,6 @@ Thus the first-subleading coefficient has a genuinely sharp polynomial norm boun
 +2(\lambda_{r+1}-\mu_r)
 \le \frac{k(k+1)}2+4k,
 ]
-because each overlap is bounded by the number of cells in its adjacent external row. If a side is empty its cofactor term is absent. This is a valid replacement for the factorial estimate **for the first subleading band only**.
+because the two overlaps are bounded respectively by the last upper-row length and first lower-row length, whose sum is at most k. If a side is empty its cofactor term is absent. This is a valid replacement for the factorial estimate **for the first subleading band only**.
 
 The higher bands still involve interior replacement determinants (alpha_i,eta_j), which are not one-row flags in this way. The next step is to identify them as multi-row flagged determinants and prove a corresponding decomposition, or otherwise control their coefficient norms. No improved global (B(k)) is claimed yet.
