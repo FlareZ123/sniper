@@ -369,6 +369,8 @@ Exact A48 original S5 proof 0e0ff80dd51b82e16b4cba6d16f9f39a35d1d9df ACCEPT, dir
 
 - Lease incarnation: run_id `agent53-d1-gpt62-20261210T0410Z-independent-math`, original claimed_at `2026-12-10T04:10:31.192Z`; never refresh this timestamp.
 
+- Current (j=2) status: all counterexamples with (r\ge2) are excluded by L1; (r=1) is excluded by D5; only (r=0) remains, and the split two-external-variable case reduces to (fg=p^2q^2h), (h\in A_{k-2}(S)). For (k=1), this forces (fg=0), completing that subcase. See `j2-two-variable-reduction.md`.
+
 ## Yu Conjecture S6 — support reductions and solved subcase (2026-12-10)
 
 - Target dossier: `problems/yu-squarefree-s6-lefschetz/README.md`; S6 is a specialization of A7.2 (all H-forms equal (u)), tracked separately as an original source conjecture. Full conjecture remains open; complete-solution count unchanged.
