@@ -135,3 +135,47 @@ theorem rejected_derived_denominators_positive :
 theorem safe_pair_denominators_positive :
   qDenPos Asafe ∧ qDenPos wsafe ∧ qDenPos tsafe ∧ qDenPos Esafe ∧
   qDenPos gramTsafe ∧ qDenPos gramSsafe ∧ qDenPos gramEsafe := by decide
+
+-- Left-side companion cut; its active interval is disjoint from the right cut.
+def x0 : QF := q 159 910
+def xm : QF := q 209 1160
+def h0 : QF := q 209 1000
+def m0 : QF := q 183 250
+def h2 : QF := q 301 1250
+def m2 : QF := q 11 20
+def line0 (z : QF) : QF := h0 +q (m0 *q z)
+def line2 (z : QF) : QF := h2 +q (m2 *q z)
+theorem left_cut_left_intersection : qEq (line0 x0) (line2 x0) := by decide
+theorem old_cuts_intersection : qEq (line0 xm) (line1 xm) := by decide
+theorem left_cut_peak_height : qEq (line0 xm -q line2 xm) (q 23 23200) := by decide
+theorem left_cut_area_saving :
+  qEq (((x1 -q x0) *q (q 23 23200)) /q (q 2 1)) (q 529 42224000) := by decide
+def leftSaving : QF := q 529 42224000
+def rightSaving : QF := q 139129 3118750000
+theorem left_right_cuts_meet : qEq (line2 x1) (line3 x1) := by decide
+theorem exact_combined_geometric_saving :
+  qEq (leftSaving +q rightSaving) (q 3762200823 65843050000000) := by decide
+
+-- A second exact mixed-pair check for the unverified four-cut combination.
+def x4 : QF := q 7 40
+def y4 : QF := q 7 10
+def nt4 : QF := q 21 160
+def ns4 : QF := q 21 110
+def rho4 : QF := q 21 440
+def det4 : QF := q 441 19360
+def leftRoofAtX4 : QF := q 6741 20000
+def chordT4 : QF := q 23681 70000
+def reflectedRoofAtX4 : QF := q 812257 2032000
+def chordS4 : QF := q 1555461 5588000
+def energy4 : QF :=
+  (((ns4 *q chordT4) *q chordT4) -
+    ((q 2 1) *q ((rho4 *q chordT4) *q chordS4)) +
+    ((nt4 *q chordS4) *q chordS4)) /q det4
+theorem left_cut_value_below_chordT4 : qLt leftRoofAtX4 chordT4 := by decide
+theorem T_kernel_norm4 : qEq ((x4 *q (y4 -q x4)) /q y4) nt4 := by decide
+theorem S_kernel_norm4 :
+  qEq (((y4 -q x4) *q (one -q y4)) /q (one -q x4)) ns4 := by decide
+theorem cross_kernel_inner_product4 :
+  qEq (((x4 *q (y4 -q x4)) *q (one -q y4)) /q (y4 *q (one -q x4))) rho4 := by decide
+theorem determinant4 : qEq ((nt4 *q ns4) -q (rho4 *q rho4)) det4 := by decide
+theorem four_cut_pair_energy_gt_one : qLt one energy4 := by decide
