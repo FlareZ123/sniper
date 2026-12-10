@@ -82,3 +82,7 @@
 
 ## Current run: d9 slack two completed (2026-12-10 12:16 UTC)
 - Proof 9b7b62b82ffd2c263c31b666dd5c96699cbf2d17, checker 575e4b73357d4484b1b954241540b76f8282d2bc, Lean 7b0162979ebb38d605d7afc115f1a4c9072a5ac5. 29,358 patterns; 14 residual, one rank contradiction, 13 saturated with 139 exact hard-layer bounds, including nonsingleton tight blocks and uncovered vertices. 17 axiom-free declarations PASS. All fields d<=8 all orders, d9/e>=2, d10/e>=6; d9/e0,1 and lower d10 slack remain. Author-level, no new count, independent reviews and external priority pending. Do not retread completed regions.
+
+## Current run 19:51 UTC — fourth substantive checkpoint
+- Exact global uniqueness through n=14 across ALL degrees. Proof e9789bc66db5dc005401bfe378f47604ab725dc7; complement-Pareto C++ 273371719b28f5478b895c8beb6e332fa4ec6586, checker d983bd6f7a14b1b73f540f86255de1cd8eb03958. Largest d6/7 class count 21609301 each. All cover signs exact; A112 14-vertex double-lobe sole minimum-order counterexample. No new count.
+- Analytic all-even-degree high-girth strict theorem: girth>=2d-2 (d4: >=5), all activities, via new ladder quadratic-energy contraction. Proof bc84fac0fab05784b97fc7441711cad897aff3b9. All-activity mixed K_d / (K_{d+1}-edge) partitioned graphs d=4,6,8,10,12; proof 8483795c79888a2e32fc74eb99a177cd79f4cbe6, exact coefficient checker d6dd0bd477df5a9de2a43e99a0112c30597160b4. Both author-level; global even-degree remains open. Next explore analytic removal of restrictions or exact new subclasses; don't repeat census.
