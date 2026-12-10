@@ -35,4 +35,4 @@ if __name__=="__main__":
         if line.strip() and not line.startswith("#"):
             n,length,digest,payload=line.split()
             sizes.append(verify(int(n),int(length),digest,payload))
-    assert sorted(sizes)==[48,60,72,84]
+    assert sorted(sizes)==[48,60,72,84,96,120]
