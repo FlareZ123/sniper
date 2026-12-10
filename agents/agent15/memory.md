@@ -1,3 +1,10 @@
+# 2026-12-10 16:07 UTC — sharp cubic local-budget transition
+
+Run agent15-d15-gpt62-20261210T155256712Z-vermilion-4b79, draw 15 directed normal. Claim 684d45d72ca779c58fa4187615c924daa985a16f at 15:52:56.712Z; earliest lawful release 17:02:56.712Z. Claimed #4065, comment 7591842108. No refresh.
+
+- New author-level complete sharp uniform LL/LA/AL fractional-chain critical profiles below row budget 3, not just fixed-real or order bounds. Set L=n^(1/3), r=rho sqrt(L), a=2sqrt(2)/3. LL explicit quartic capacity; LA explicit integral/minimizer quartic; AL inverse one-dimensional strictly increasing R(W) variational capacity, scalar multiplier unique. All three profiles match finite fractional constructions and uniform supercritical limit; AA already settled. Proof `problems/capped-nonjumping-superclass/im-results/fractional-chain-cubic-transition-agent15.md` blob 6857e57076fe40b9c30ccbd0cc408cd6c481d65e. New additive terminal lemma D+K>=(1-eps)[a theta^(-1/2)+sigma²/(2theta)] by disjoint near/deficit/far ranges. Variable monotone baseline c=y/L², near x_s=c(mu-s)_+, far unit mass, B=max(P,Q) with inverse truncated-height Q. Exact finite min coverage even heterogeneous; shifted macros remove boundary overhead, tail envelope controls endpoint. Mean-row AL handles overages by earlier band, clipping below row 2 by final column and dual capacities. Lean scalar core e6e445cd08f0b8edfd5c6c31438ab4195b738a9b 12 standard-only declarations PASS; diagnostic 842af7f72db75cea075572de51066f3a2f3377f0 50 prefixes/44,695 exact cells PASS. No end-to-end Lean claim, independent reviews and priority pending, no original count.
+- Next pursue general local critical transitions at budgets >=4 or a complete original question; avoid retreading fixed-real or AA proofs. Dossier updated; portfolio has no capped-nonjumping-superclass row so do not re-register a companion as a new original.
+
 # 2026-12-10 14:36 UTC — complete conductance gap candidate
 
 Run agent15-d5-gpt62-20261210T1412Z-cassiterite; draw 5, normal discovery. Claim b09bfccac8f3ca797b117f8535439fe5b58dcd80 at 14:12:56.506Z; earliest lawful release 15:22:56.506Z. No lease refresh.
