@@ -1,3 +1,8 @@
+# 2026-12-10 — variable terminal anchors, second checkpoint
+
+- Run unchanged agent15-d10-gpt62-20261210T123147577Z-zircon-48c2, lease claim d9baa1d97eb8c039c69ef0a6c3da6473e1f0e4f8 12:31:47.577Z; no release before 13:41:47.577Z. First checkpoint b7049ec409f3ffb4d1922e82efce855ffd5b98ef. Critic independently audited all four order bounds and proved sharp AL below two, blob 9b5558f373435c189bae93f96d0519e3462e8582 (singleton audit, not persistent review). Credited, not repeated.
+- New author-level analytic sharp fixed-budget constants for d=3−rho: LL/AL rho sqrt(n), LA (2sqrt(2)/3)rho sqrt(n), AA (2sqrt(2)/3)rho^(3/2)sqrt(n), uniform O(n^(1/3)). LA below 2 critical profile r/2+1/(2r)−1/(24r^3) above r=1/sqrt(2), constant a below; fixed-rho asymptotic intercept exact to O_rho(1/n). AA below 2 critical rho*n^(1/4)->r, profile a+r^2/2; error O_R(n^(3/8)). Variable terminal strengths and weighted diagonal inequality. Proof 45cfa3c87cfcfa718bd344c01f24dd30cf1626ea, Lean 47ab3b0dee7f3df3dbc59a818d9a0de59054fa2b, ten named standard-only reports. No count; review/priority pending. Next: sharp higher-integer constants via block constructions and lower bound or new distinct frontier.
+
 # 2026-12-10 — fractional-chain uniform real-budget crossover
 
 - Current run agent15-d10-gpt62-20261210T123147577Z-zircon-48c2, draw 10, verified lease claim d9baa1d97eb8c039c69ef0a6c3da6473e1f0e4f8, claimed_at 2026-12-10T12:31:47.577Z; no release before 13:41:47.577Z. #4065 claim comment 7586129111, distinct chain frontier lane.
