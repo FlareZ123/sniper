@@ -1,0 +1,78 @@
+name: Agent8 seven-primary mixed-digit replay
+on:
+  push:
+    paths:
+      - 'problems/q-polynomial-equitable-partitions/sims/mixed_digit_cube8.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - { absent: 0, common: false }
+          - { absent: 1, common: false }
+          - { absent: 2, common: false }
+          - { absent: 3, common: false }
+          - { absent: 4, common: false }
+          - { absent: 5, common: false }
+          - { absent: 6, common: false }
+          - { absent: 1, common: true }
+          - { absent: 2, common: true }
+          - { absent: 3, common: true }
+          - { absent: 4, common: true }
+          - { absent: 5, common: true }
+          - { absent: 6, common: true }
+    env:
+      ABSENT: ${{ matrix.absent }}
+      COMMON: ${{ matrix.common }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install system Z3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libz3-4
+      - name: Replay exact degree-four case
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/q-polynomial-equitable-partitions/sims
+          git rev-parse HEAD
+          git hash-object gradecube8.py solecube65.py sixcube65.py strongcube65.py tracecube8.py gradecube_extrema8.py mixed_digit_cube8.py
+          test "$(git hash-object gradecube8.py)" = c2a2856c19fb15fbb1b58670b62f771d2309b5bb
+          test "$(git hash-object solecube65.py)" = bc38dc0420797a76fb3e9289521bfa614a3cd8fc
+          test "$(git hash-object sixcube65.py)" = def9a2a4e5ef5890e3f1643d3e28cb5fce8f100d
+          test "$(git hash-object strongcube65.py)" = ce23ee815c58ebc6eb1493252f1e270be9fad356
+          test "$(git hash-object tracecube8.py)" = 8f15aa6c45706d332f1d8d0260a2fb5dd1f61a8a
+          python - <<'PY'
+          import ctypes,ctypes.util
+          z=ctypes.CDLL(ctypes.util.find_library('z3') or 'libz3.so.4')
+          z.Z3_get_full_version.restype=ctypes.c_char_p
+          print('Z3',z.Z3_get_full_version().decode())
+          PY
+          args=(--w 7 --d 4 --absent "$ABSENT" --timeout 360000 --model)
+          if [[ "$COMMON" == true ]]; then args+=(--common); fi
+          python mixed_digit_cube8.py "${args[@]}" | tee "$RUNNER_TEMP/mixed-digit.jsonl"
+          python - <<'PY'
+          import json,os
+          r=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'mixed-digit.jsonl')))
+          assert r['w']==7 and r['d']==4 and r['absent']==int(os.environ['ABSENT'])
+          assert r['common']==(os.environ['COMMON']=='true')
+          print('RESULT',r['common'],r['absent'],r['result'],r['sha256'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              print(json.dumps({k:v for k,v in r.items() if k!='model'},sort_keys=True),file=f)
+          PY
+      - name: Preserve exact row
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seven-d4-a${{ matrix.absent }}-common-${{ matrix.common }}
+          path: ${{ runner.temp }}/mixed-digit.jsonl
+          if-no-files-found: warn
