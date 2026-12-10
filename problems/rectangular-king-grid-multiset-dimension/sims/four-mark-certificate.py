@@ -80,9 +80,12 @@ def compact_projection(br):
     if raw in ('true','false'):return raw
     S=Solver();S.run(decl(VS));S.run('(assert '+simple_domain()+')')
     try:
-        raw=S.run('(simplify '+raw+' :arith-lhs true :som true)')
-        if raw in ('true','false'):return raw
-        ast=expand(parse(raw)[0]);forms=ast[1:] if ast[0]=='and' else [ast]
+        simplified=S.run('(simplify '+raw+' :arith-lhs true :som true)')
+        if simplified in ('true','false'):
+            S.run('(assert '+simplified+')');S.run('(assert (not '+raw+'))')
+            assert S.run('(check-sat)')=='unsat'
+            return simplified
+        ast=expand(parse(simplified)[0]);forms=ast[1:] if ast[0]=='and' else [ast]
         strings=[unparse(e) for e in forms]
         S.run('(assert (not '+raw+'))');chosen=[];remaining=set(range(len(forms)))
         while True:
@@ -154,21 +157,22 @@ def swap_adj(vert):
             for sides in itertools.product([0,1],repeat=len(rem)):
                 l=lo.copy();u=hi.copy()
                 for k,side in zip(rem,sides):
-                    M1=sub(Y,mul(2,b[k]));M2=add(sub(mul(2,b[k]),Y),2)
+                    M1=add(sub(Y,mul(2,b[k])),2);M2=sub(mul(2,b[k]),Y)
                     if side:l.extend([add(mul(2,a[k]),M1),add(mul(2,a[k]),M2)])
                     else:u.extend([sub(mul(2,a[k]),M1),sub(mul(2,a[k]),M2)])
                 yield AND(cs+[le(x,y) for x in l for y in u])
 
 def zero_adj(vert):
     # No mark changes distance between two consecutive vertices.
+    # Correct threshold: |x-a| >= max(y+1-b,b-y), for integer y,b.
     a=[('a' if vert else 'b')+str(i) for i in range(M)]
     b=[('b' if vert else 'a')+str(i) for i in range(M)]
     H,W=('L','B') if vert else ('B','L')
     for sides in itertools.product([0,1],repeat=M):
         lo=[(0,'0')];hi=[(0,W)]
         for i,s in enumerate(sides):
-            if s:lo.extend([(1,sub(a[i],b[i])),(-1,add(add(a[i],b[i]),1))])
-            else:hi.extend([(-1,add(a[i],b[i])),(1,sub(sub(a[i],b[i]),1))])
+            if s:lo.extend([(1,add(sub(a[i],b[i]),1)),(-1,add(a[i],b[i]))])
+            else:hi.extend([(-1,sub(add(a[i],b[i]),1)),(1,sub(a[i],b[i]))])
         yl=['0'];yu=[sub(H,1)];cs=[]
         for c,v in lo:
             for d,w in hi:
