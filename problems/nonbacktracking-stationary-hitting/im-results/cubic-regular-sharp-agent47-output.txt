@@ -1,0 +1,12 @@
+Local exact run, Python 3 + NetworkX 3.6.1.
+s k labelled bridgeless classes max_port max_any
+3 1 0 0 0 -- --
+4 2 1 1 1 113/84 39/28
+5 1 1 1 1 395/252 407/252
+6 2 54 54 4 4817/2190 25541/11388
+7 1 54 54 4 300611/124124 153017/62062
+9 1 10095 9900 18 2853437/871332 3614141/1089165
+All exact bound assertions PASS.
+
+Lean 4.36.0-rc2: fourteen declarations, standard axioms only.
+Graph/Markov/electrical bridge and logarithmic distance estimate analytic.
