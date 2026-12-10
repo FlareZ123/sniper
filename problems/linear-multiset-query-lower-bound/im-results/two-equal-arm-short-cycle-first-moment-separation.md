@@ -10,7 +10,7 @@ d=\gcd(m+1,a+1)\ge 3.
 \]
 Put
 \[
-S_j(z)=1+z+\cdots+z^{j-1},\qquad A(z)=S_{a+1}(z),
+S_0(z)=0,\quad S_j(z)=1+z+\cdots+z^{j-1}\ (j\ge1),\qquad A(z)=S_{a+1}(z),
 \]
 and
 \[
@@ -45,7 +45,7 @@ h-z h^\#=(1-z)v.
 
 ### A polynomial needed at roots of \(A+1\)
 
-For \(m\ge5\), the polynomial \(R_m+1\) is irreducible over \(\mathbb Q\).
+Since \(d\mid(m-a)\) and \(d\ge3\), the hypotheses imply \(m\ge a+3\ge5\). For every such \(m\), the polynomial \(R_m+1\) is irreducible over \(\mathbb Q\).
 
 First, \(R_m\) has exactly one root outside the unit disk. For \(0\le c\le1\), set
 \[
@@ -64,7 +64,7 @@ For \(x=\operatorname{Re}z\), the squared modulus of the right side is a concave
 \[
 f_c(1)=1,\qquad f_c(-1)=(2m+1-4c)^2>1.
 \]
-Thus \(f_c(x)>1\) for \(-1\le x<1\), contradicting \(|z^{-m}|=1\). Also \(R_{m,c}(1)>0\), so no unit root exists. At \(c=0\), Eneström–Kakeya puts every root of \(R_{m,0}\) strictly inside the unit disk, since its successive coefficient ratios are at most \((m-1)/m<1\). As \(c\) increases from \(0\), one root enters from infinity and no root crosses the unit circle. Hence \(R_m=R_{m,1}\) has exactly one root outside and all its other roots inside.
+Thus \(f_c(x)>1\) for \(-1\le x<1\), contradicting \(|z^{-m}|=1\). Also \(R_{m,c}(1)>0\), so no unit root exists. At \(c=0\), Eneström–Kakeya puts every root of \(R_{m,0}\) strictly inside the unit disk, since its successive coefficient ratios are at most \((m-1)/m<1\). For sufficiently small \(c>0\), the \(m-1\) roots near those of \(R_{m,0}\) remain inside and the remaining root is large, hence outside. No root crosses the unit circle as \(c\) varies, so \(R_m=R_{m,1}\) has exactly one root outside and all its other roots inside.
 
 Now set \(P_{m,c}=R_m+c\), \(0\le c\le1\). If \(P_{m,c}(z)=0\) with \(|z|=1\), \(z\ne1\), then
 \[
