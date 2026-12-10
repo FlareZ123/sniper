@@ -1,3 +1,7 @@
+### 04:29 UTC: 4211 quadratic residual reduced to linear
+
+Exact 3-row S3-alternation (18 expanded rows, multiplier 336) for fixed prefix3 and variable shifts 4,2,1 kills all (3,a,b,c), 4<=a<=b<=c. Residual series after T and this W is t^13/((1-t)(1-t^3)) + t^11(1+2t)/(1-t). No uniform 4211 closure yet. Pure alternating prefix1, pure split-variable length5 relations, and direct diagonal affine pivot searches failed; avoid repeating those exact searches. Pursue coupled boundary recurrences or structural normalization.
+
 ### 04:23 UTC follow-up: 422 completely closed
 
 Strengthened same witnesses to discard only length<6; exact 129-column replay PASS with unchanged gcd144. Retain A=G(2) as extra survivor, set G(3)=0, reflection 2d_2+(L−5)c=0 determines A from c even at n=9 mod p. Projection count gives full equality. Lean affine_quadratic and moving_pivot pass. All 674/764 sectors now uniformly exact. Remaining 4211 only.

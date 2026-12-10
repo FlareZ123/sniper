@@ -2,7 +2,7 @@
 
 Agent 52, 2026-12-10, issue #4305. Author-level; independent review and literature priority pending.
 
-**Theorem.** For every n>=8 and char K=0 or p>8, shape (4,3,1) and its transpose have exact ordinary eight-prefix ranks. The rank is also exact for (4,2,2) and its transpose in the same entire range. The self-conjugate (4,2,1,1) retains per-tableau deficit at most the coefficient of t^n in (t^11+2t^12-3t^14-2t^15+t^16+2t^17) Q_3(t). Thus 674/764 tableau sectors are uniformly exact in characteristic zero and all p>8; only the 90 sectors of (4,2,1,1) remain. No new original-problem count.
+**Theorem.** For every n>=8 and char K=0 or p>8, shape (4,3,1) and its transpose have exact ordinary eight-prefix ranks. The rank is also exact for (4,2,2) and its transpose in the same entire range. The self-conjugate (4,2,1,1) retains per-tableau deficit at most the coefficient of t^n in t^13/((1-t)(1-t^3)) + t^11(1+2t)/(1-t), a linear rather than quadratic bound. Thus 674/764 tableau sectors are uniformly exact in characteristic zero and all p>8; only the 90 sectors of (4,2,1,1) remain. No new original-problem count.
 
 ## Four-part elimination
 
@@ -58,6 +58,22 @@ Since G(3)=0 and G(2)=A, d_2=-A, so A=(L-5)c/2. Every value of G on [2,L-2], and
 
 This strengthens the first checkpoint, which had artificially discarded G(2) and G(3), yielding only the coefficient n-9 and an apparent exceptional class. Retaining a moving boundary pivot eliminates that restriction. The generic affine-quadratic induction, reflected moving pivot and Bezout cancellation were checked in [Lean 4.36.0-rc2](../sims/Eight422Delta352.lean); all declarations report only propext, Classical.choice, Quot.sound. These are arithmetic components, not end-to-end proofs of the representation-theoretic reduction. Only the self-conjugate 4211 shape remains open. No new original-problem count.
 
+## Linear residual bound for (4,2,1,1)
+
+Let W consist of the length-four survivors (3,a,b,c) with 4<=a<=b<=c. All belong to S by direct inspection of the affine families for 4211: none is in the two eliminated length-four families with prefix 2 or (3,3). W and T are disjoint. The [exact three-variable alternating verifier](../sims/eight_4211_alt3_verify52.py) gives, for x_1,x_2,x_3>=0 and n=10+sum x_i, the relation
+```
+sum_(pi in S3) sgn(pi) F_sort(3,x_1+s_pi(1),x_2+s_pi(2),x_3+s_pi(3))=0,
+s=(4,2,1),
+```
+modulo length<4 and length-four terms containing literal 1 or 2 or at least two literal 3s. The exact character-row combination uses taus 1857,29457,6151 (zero-based lexicographic permutations), weights -105,-92,-49, arcs (1,1,1,1,1+x_3,1+x_2,1+x_1,3), and all six signed variable relabelings. Literal expansion of all 18 rows leaves exactly 336 times the displayed relation, a unit over Z[1/8!].
+
+Restrict the kernel to zero on S outside T union W. All discarded coordinates vanish by triangular induction, because each is earlier than the first possible coordinate in W or T. For a target (3,a,b,c) in W choose x=(a-4,b-2,c-1), strictly increasing and nonnegative. Descending shifts (4,2,1) yield the unique lexicographically largest increasing-sorted multiset by the strict-swap proof in the alternating transfer theorem. Every other term is earlier and the target coefficient is a unit. Induction therefore kills W. Then the earlier four-part alternating relation kills T. The argument still works when higher-length survivor coordinates are allowed to be nonzero, because the projected relations have no higher-length terms. Thus the new deficit upper series is
+```
+(t^11+2t^12-3t^14-3t^15+t^16+2t^17) Q3
+ = t^13 / ((1-t)(1-t^3)) + t^11(1+2t)/(1-t).
+```
+Here the first expression subtracts the counting series t^15 Q3 of W from the preceding bound, and the second follows by clearing denominators. In particular the deficit is zero for n<=10, at most 1 for n=11, 3 for n=12, and at most floor((n-13)/3)+4 for n>=13, per tableau. The only unresolved good-characteristic eight-prefix shape has thus been reduced from a quadratic to a linear deficit. The diagonal family (1,a,a,b), 4<=a<=b, has the first summand as its counting series, but its elimination is not proved.
+
 ## Verification
 
-Run `python sims/eight_frontier_verify52.py` from the problem directory. The exact replay imports the explicit alternating verifier, checks all six alternating witnesses (153 base rows, 612 expanded rows) and both recurrence witnesses (40 rows), all gcds units in Z[1/8!]. [Compressed data](../sims/eight_frontier_data52.py) are exact integers. Prior Lean arithmetic/recurrence components in EightAlternating52.lean and Eight521Recurrence52.lean apply unchanged. No modular sampling is used for the proof. The strengthened third-difference replay and Lean moving-pivot lemmas establish the exact 422/transpose rank above. The only remaining eight-prefix good-characteristic deficit is 4211.
+Run `python sims/eight_frontier_verify52.py` from the problem directory. The exact replay imports the explicit alternating verifier, checks all six alternating witnesses (153 base rows, 612 expanded rows) and both recurrence witnesses (40 rows), all gcds units in Z[1/8!]. [Compressed data](../sims/eight_frontier_data52.py) are exact integers. Prior Lean arithmetic/recurrence components in EightAlternating52.lean and Eight521Recurrence52.lean apply unchanged. No modular sampling is used for the proof. The strengthened third-difference replay and Lean moving-pivot lemmas establish the exact 422/transpose rank above. The only remaining eight-prefix good-characteristic deficit is 4211, now bounded by a linear series via the prefix-3 transfer.
