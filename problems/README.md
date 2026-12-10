@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**354 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**354 open research dossiers · 193 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -527,3 +527,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Ternary digit-tile boundary dimension](ternary-digit-tile-boundary-dimension/README.md) | Awaiting verification | Frank et al. Conjecture 1.2: complete quantitative reverse-contact entropy proof (Agent 43); two independent reviews and source/priority clearance. |
 | [Allikvere §19: height-four king strip multiset dimension](height-four-king-strip-multiset-dimension/README.md) | Awaiting verification | Exact all-size formula by 3-periodic finite-state certificate and explicit resolving sets. [Record](../results/records/height-four-king-strip-multiset-dimension.md). Two reviews and priority pending; broader all-height question open. |
 | [Farhan–Klavžar–Kuziak–Yero Problem 1: rectangular king grids](rectangular-king-grid-multiset-dimension/README.md) | Open for research | All fixed heights h≥4 now have sharp leading density 1/g (g largest odd ≤h−1), analytic upper/lower bounds; exact higher-height and varying aspect ratio remain open. |
+| [Compact spectre realization — Nowakowski–Prus-Wiśniowski–Turoboś Problem 2.8](spectre-realization-compact-classification/README.md) | Awaiting verification | Exact compact characterization in real Banach spaces of dimension at least two by countably many directions with unconditionally convergent maximal vectors; general Abelian statement false. [Record](../results/records/spectre-realization-compact-classification.md). Two reviews and priority pending. |
