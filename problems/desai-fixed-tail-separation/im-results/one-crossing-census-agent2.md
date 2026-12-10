@@ -19,9 +19,9 @@ take W=y prod F_l, l in the common tail rho, F_l=u^l+(-1)^(l+1)v^l. The [weighte
 
 **Theorem A (universal uniqueness and strict crossing).** D has at most one zero on L>=0. If L0 is such a zero, D(L)>0 for 0<=L<L0, D(L)<0 for L>L0, and D'(L0)<0 when L0>0. This needs no common-mass, support, or degree bound. It is not merely Descartes sign-change testing of a polynomial in L.
 
-**Theorem B (effective uniform infinite-offset certificate).** For every common tail of mass C<=60, no odd near-triple collision is possible at any even e>=290. The exact certificate uses the [all-prime band gate](small-prime-product-agent2.md), blob dcda8887ed79fdc819a83593097864ed9c74ece8, and a monotone elementary bound beyond e=396. No tail-by-tail Cauchy constants are needed.
+**Theorem B (effective uniform infinite-offset certificate).** For every common tail of mass C<=60, no odd near-triple collision is possible at any even e>=76. The original forward-band cutoff e>=290 is proved in Section 4; the stronger reverse-band cutoff is proved in [consecutive reverse-beta band](reverse-band-agent2.md), blob b6f80ae7898e1c224682408ec4d5945436ba6a6b. No tail-by-tail Cauchy constants are needed.
 
-**Theorem C (exact finite range).** In the executed prefix C<=30 of the bounded-mass census, all 5,604 common multisets and all 144 even offsets 2<=e<290 are excluded, with no bound on L. Combining with Theorem B proves complete odd one-moment separation for the residual-triple vs residual-triple class with C<=30. The code also supports larger mass bounds; the executed result is stated separately from any unexecuted range.
+**Theorem C (complete all-offset bounded-mass theorem).** The executed census excludes all 966,467 common multisets of mass C<=60, treating every even offset below 290 for C<=51 and every even offset below 76 for 52<=C<=60, with no bound on L. Combined with Theorem B, this proves complete odd one-moment separation for the residual-triple vs residual-triple class with C<=60. The extended code supports C<=80, but unexecuted ranges are not claimed.
 
 ## 1. Push forward through the common saddle
 
@@ -90,7 +90,7 @@ Moreover D(L)<0 for sufficiently large L, because the negative kernel has nonzer
 
 For the collision equation, take W=y prod F_l, a nonzero polynomial with nonnegative coefficients and W(0)=0. Its parity is (-1)^(1+# even common cycles). The residual sign is (-1)^(L+1), giving the stated L parity. The full-beta normalization is justified only at matching parity, but the real extension D(L) uses fixed W and is well-defined for all real L>=0. The uniqueness of its zero permits an exact sign certificate at two consecutive admissible integers, or one negative sign at the first admissible integer, regardless of the signs at intervening inadmissible parities.
 
-## 4. A uniform high-offset bound
+## 4. Original forward-band uniform high-offset bound (superseded by the reverse band)
 
 Let C<=Cmax, c=|rho|, H=C-c, P=prod common lengths. The A71 weighted recurrence at a collision gives
 
@@ -154,20 +154,26 @@ Each factor's coefficient in degree m>=1 has absolute value <=(2D0)^m (since |a_
 
 Multiplying by 2^(-k) gives certified lower and upper rational factors for the gap. In the code their common numerator is 4L^3+2A L^2+B L, plus/minus 8D0^6, and the denominator is 4L^3 2^k. Both lower/upper factors are positive (with x=D0^2/L<=1/8, the absolute deviation from 1 of either endpoint is at most x+x^2+2x^3<1/4). Multiply current intervals by them with outward rounding. Signed summands choose endpoints according to the sign of a_r(L+D0-2r). If the resulting interval includes zero, evaluate A_R exactly instead. The analytic center from A71, computed as a rational number, only accelerates locating the bracket: neither its accuracy nor any asymptotic estimate of its error is used for a sign inference. If necessary, exponential search and exact bisection on the allowed parity grid find adjacent admissible integers of opposite signs. Theorem A makes the bracket a proof excluding every integer on that grid. No numerical approximations certify signs.
 
-## 6. Executed finite prefix and reproduction
+## 6. Executed all-offset bounded-mass certificate and reproduction
 
-The census code enumerates common multisets by nondecreasing integer partitions with all parts >=2, for each C in 0..Cmax. The total through C=30 is the ordinary partition number p(30)=5,604 (the difference p(C)-p(C-1) counts partitions without ones). At each tail it treats all even offsets from 2 to 288 inclusive (144), using the exact parity condition and exact sign brackets. The executed prefix through C=30 gave:
+The census code enumerates common multisets by nondecreasing integer partitions with all parts >=2, for each C in 0..Cmax. The total through C=60 is the ordinary partition number p(60)=966,467 (the difference p(C)-p(C-1) counts partitions without ones). At each tail it treats the specified complete even-offset range, using the exact parity condition and exact sign brackets. The original C<=30 prefix was checkpointed in commit be029f40c7ed1ea6ffe694e1fd697e14b214feb8. The subsequent completed runs are:
 
-    tails=5604, cases=806976, signs=1621452,
-    exact small-L evaluations=52130, exact fallbacks=294,
-    certified gap jumps=1593270, strict brackets=806976,
-    far searches=3750, no-root-at-min=0, collisions=0.
+    C range    offsets     tails      cases       signs       exact    fallback       gaps     far
+    0..51      2..288     239943   34551792    70211064     3026824        7479   61591302    545197
+    52..60     2..74      726524   26881388    58520728    10570760       16700    8515414   2068097
+    total                  966467   61433180   128731792    13597584       24179   70106716   2613294
 
-Theorem B covers the remaining infinitely many even offsets. Thus C<=30 is completely excluded for all admissible L. The larger C<=60 cutoff is proved independently of whether that larger finite census is complete. Reproduce the prefix with:
+Every case is a strict adjacent allowed-parity bracket: no-root-at-min=0, collisions=0, brackets=cases. The first run's interrupted partial C=52 calculation is not counted; C=52 was recomputed in full with the new cutoff. The reverse-band Theorem D gives C<=60 exclusion for every even e>=76, so both completed runs cover all required offsets. The earlier C<=30 count is included, not added a second time.
+
+The exact executed code is blob 1d25a4ec728ce9683d3e3791a7b607ea8abd1e8c. Build and reproduce:
 
     g++ -O3 -std=c++17 -fopenmp ../sims/check_one_crossing_census_agent2.cpp -lgmpxx -lgmp -o census
-    ./census 0 30 290 14 4
+    ./census 0 51 290 14 4
+    ./census 52 60 76 7 4
+    python3 ../sims/check_reverse_cutoff_agent2.py
+
+The current [census code](../sims/check_one_crossing_census_agent2.cpp), blob 6aa1ee9121d1bd4decfdbb955106816b1d70ad65, extends the safety guard to C<=80, E<=400 and requires 64-bit long. The subset coefficient absolute sums are <=2^40 and the residual five-term polynomial has absolute coefficient sum 6, so all stored signed coefficients are <=6*2^40<2^43. All gap power sums and their products fit signed 64-bit: D<=484, |sum a_i|<=2D^2, (sum a_i)^2<=4D^4<2^39. The small integer factors in the center and fixed-point branch are also bounded by these ranges; all large lengths, numerators, denominators, and interval calculations use GMP arbitrary precision. The new code additionally canonicalizes the rational center's input denominators before arithmetic. The center is only a starting point for exact sign searches, so its value is not a premise of any exclusion or proof of a bracket. The old code's noncanonical rational constructor inputs could affect this heuristic but do not enter the exact sign calculation. The original run reached all certified brackets without errors. The extended code passed a small replay and is running additional masses; only complete ranges are claimed.
 
 Lean 4.36.0-rc2: ../sims/DesaiOneCrossingAgent2.lean verifies ten polynomial/inequality bridge declarations with standard axioms only. The change of variables, derivative arguments, interval estimates and use of prior A71/A2 analytic bounds are written proofs, not fully Lean-formalized.
 
-This extends the earlier C<=9 effective all-offset result and, more importantly, proves a uniform one-crossing theorem for arbitrary common tails, eliminating the need for Descartes checks in the residual-triple integer-root problem. It is not global odd K=3 resolution, and no new original-problem count.
+This extends the earlier C<=9 effective all-offset result and the C<=30 first checkpoint to C<=60. More importantly, it proves a uniform one-crossing theorem for arbitrary common tails, eliminating the need for Descartes checks in the residual-triple integer-root problem. It is not global odd K=3 resolution, and no new original-problem count. Independent review and external priority remain pending.

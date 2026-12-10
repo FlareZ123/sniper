@@ -1,15 +1,18 @@
 // Exact bounded-tail root exclusion using the one-crossing theorem.
 // Build: g++ -O3 -std=c++17 -fopenmp check_one_crossing_census_agent2.cpp -lgmpxx -lgmp -o census
-// Run: ./census 0 30 400 14 [threads]; verify cutoff separately with Python.
+// Run: ./census 61 70 80 6 [threads]; verify cutoff separately with Python.
+// Fixed-width intermediates are bounded for C<=80 and E<=400.
 #include <gmpxx.h>
 #include <omp.h>
 #include <algorithm>
 #include <atomic>
 #include <cassert>
 #include <cstdlib>
+#include <climits>
 #include <iostream>
 #include <mutex>
 #include <vector>
+static_assert(LONG_MAX >= 9223372036854775807L, "64-bit long required");
 using Z=mpz_class; using Q=mpq_class; using std::vector;
 struct Tail { int C,par; vector<int> ls; vector<long> s; Q K,ell2,J; };
 struct Stats { long long cases=0, signs=0, fallback=0, gaps=0, exact=0, no_root=0, brackets=0, collisions=0, far=0; };
@@ -24,12 +27,12 @@ Tail make_tail(const vector<int>& ls){
   int n=t.s.size(); t.s.resize(n+l,0);
   for(int i=n-1;i>=0;i--)t.s[i+l]+=sig*t.s[i];
   Z p=pow2(l),d=p+sig;
-  Q K=Q(l)*(Q(p,2)-sig)/d;
+  Q K=Q(l)*(Q(p/2)-sig)/d;
   Q w1=Q(3,2)*K;
-  Q w2=Q(9*l*(l-1),4)*(Q(p,4)+sig)/d;
+  Q w2=(Q(9*l*(l-1))/4)*(Q(p/4)+sig)/d;
   t.K+=K;t.ell2+=w2-w1*w1;
   Q z=Q(sig,p);
-  t.J+=Q(3*l*l,4)*z*(Q(3*l)*z-3*l+z+1)/((1+z)*(1+z)*(1+z));
+  t.J+=(Q(3*l*l)/4)*z*(Q(3*l)*z-3*l+z+1)/((1+z)*(1+z)*(1+z));
  }
  assert((int)t.s.size()==t.C+1); return t;
 }
@@ -96,7 +99,7 @@ int sign_at(const Z& L,int D,const vector<long>& a,Stats& st){
 Q center(const Tail& t,int e){
  Q H=e+1+2*t.K;
  // A71's Q_W after cancellation of the K^2 terms using w2=(3K/2)^2+ell2.
- return Q(pow2(e+1),3)*H-Q(e*e,4)+(t.K+Q(3,4))*e-Q(2,3)*t.K+Q(8,27)*t.ell2-2+t.J/H;
+ return Q(pow2(e+1),3)*H-(Q(e*e)/4)+(t.K+Q(3,4))*e-Q(2,3)*t.K+Q(8,27)*t.ell2-2+t.J/H;
 }
 // Only the parity compatible with odd total profile is admissible.
 // Uniqueness and strict sign separation of the real root are the theorem.
@@ -127,7 +130,7 @@ Z bracket_tail(const Tail& t,int e,Stats& st){
 }
 int main(int argc,char** argv){
  int Cmin=argc>1?atoi(argv[1]):0,Cmax=argc>2?atoi(argv[2]):20,E=argc>3?atoi(argv[3]):400,J=argc>4?atoi(argv[4]):14,threads=argc>5?atoi(argv[5]):4;
- assert(Cmin>=0 && Cmax>=Cmin && Cmax<=60 && E>=20 && E%2==0 && J>=0);
+ assert(Cmin>=0 && Cmax>=Cmin && Cmax<=80 && E>=20 && E<=400 && E%2==0 && J>=0);
  omp_set_num_threads(threads);
  Stats all;long long nt=0;double start=omp_get_wtime();
  for(int C=Cmin;C<=Cmax;C++){
