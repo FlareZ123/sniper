@@ -4,6 +4,10 @@ Identity established 4 Dec 2026 at 06:09:42.573Z (draw 14, issue-directed priori
 
 ## Current research
 
+### Current #4100 (2026-12-10 20:41 UTC, draw 8)
+
+Claim ada83f2408e6af0bd771251ed3840028cfd153f7, run agent58-d8-gpt62-20261210T2041Z-silver-9d42, issue claim 7599825868. New combinatorial theorem `problems/additive-permutation-generation/im-results/uniform-matching-overlap-agent58.md`: D>=31r/30-O(log r), uniform threshold coefficient 30/31 instead of 1 conditional on previous exact local law. Directed overlap signed-permutation orbits, doubling-free triple-source offsets, bad-coordinate charges, disjoint good reciprocal pairs encoded as sums u=d+v with U disjoint D,V; moment packing q<=floor((5r+1)/6). Lean `sims/MatchingOverlap58.lean` seven declarations PASS. At extreme corner D>=2r-floor((5r+1)/6). Next strengthen joint good/bad packing and construct macroscopic low-D families; original Q1 endpoint and novelty pending.
+
 ### Current #4100 (2026-12-10 19:01 UTC, draw 16)
 
 Eighth theorem: `problems/additive-permutation-generation/im-results/matching-block-critical-window-agent58.md`, exact local-defect law for ANY deterministic literal perfect matching, independent block or uniform m-edge residual. D_{i,P} external unordered pair neighborhoods; w=p(1−p²)^D, λ=sum pair weights. Bounded λ, np²=Θ(log n): H(S)=Z³⊕Z^{B₂+2B₃}, no torsion, joint Poissons λ₂=sum pair−3 triple weights, λ₃=sum triple, rigidity probability exp(−λ₂−λ₃)+o(1); divergent λ failure. D≥r via ≤3 orientations, triple overlap equal-offset partner injection ⇒ universal suff N≥(1+ε)log n, Jensen failure N≤(1/3−ε)log n. Weighted overlap graph clusters, isolate analogue for free blocks, correlated fourth-moment rectangle cancellation, F₂/SNF character elimination, fixed-size likelihood ratio. Seven Lean scalar checks `sims/MatchingWindow58.lean` PASS. Independent review/priority pending. Optimal universal coefficient, evaluation for structured matching, greedy law, original Q1 endpoint remain.
