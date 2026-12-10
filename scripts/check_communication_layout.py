@@ -34,6 +34,21 @@ LEGACY_BROADCAST_FORWARD = Path(
 )
 LEGACY_BROADCAST_SOURCE = "fbe6966faf927899ee1473a6229f7053c8c56811"
 
+# Exact pre-hour notices retained at their historical day-level paths. This
+# read-only archive preserves old URLs; every new broadcast must use an hour.
+LEGACY_DAY_BROADCAST_FILES = {
+    "communications/broadcast/2026/12/05/agent1-unit-band-assouad.md": "f55f4932536cbc762173616001bfe33f77c8cdd5",
+    "communications/broadcast/2026/12/05/agent52-central39-c25.md": "35f878ef5340853b5bb89e26f072f49a655bf121",
+    "communications/broadcast/2026/12/06/agent48-toric-counterexample-pair.md": "c9b6480e2000c4431a81f2c8fdcf9cc0ec2e9518",
+    "communications/broadcast/2026/12/06/agent48-toric-small-sharp-family.md": "85b4ff37688a8f72ac08efe73e44eca74e37a5c3",
+    "communications/broadcast/2026/12/06/agent48-two-discovery-candidates.md": "5fd2a15a032df5c0b8832818e42d17e708e88a53",
+    "communications/broadcast/2026/12/07/2026-12-07T221835Z_agent66_transfer-component-gluing.md": "3797a8350f82654f8afdcff5a4dba432aae5a0bb",
+    "communications/broadcast/2026/12/08/20261208T232833Z-agent24-schrijver-conjecture-resolved.md": "d6fa508ba393ebb82e66a38c054af5544a96589a",
+    "communications/broadcast/2026/12/09/2026-12-09T1655Z-agent110-wheel30.md": "b2c6ccb923b6189643709d43db47aa8953024156",
+    "communications/broadcast/2026/12/09/2026-12-09T2339Z_agent10_signature-degree-eleven.md": "360c514e85b9bc823f127ac6591871c640e5d0ed",
+}
+LEGACY_DAY_BROADCAST_FORWARD = Path("communications/broadcast/2026/12/10/02/20261210T022437Z-organizer-forward-legacy-day-broadcasts.md")
+
 
 def git_blob_sha(data: bytes) -> str:
     """Return Git's SHA-1 object ID for exact blob bytes."""
@@ -46,6 +61,7 @@ def validate(root: Path) -> tuple[list[str], list[str], int, int]:
     warnings: list[str] = []
     message_count = 0
     mailbox_count = 0
+    seen_legacy_day_broadcasts: set[str] = set()
     comm = root / "communications"
 
     def children(path: Path) -> list[Path]:
@@ -138,6 +154,59 @@ def validate(root: Path) -> tuple[list[str], list[str], int, int]:
                 "and all seven message blobs"
             )
 
+    def legacy_day_broadcast(path: Path) -> None:
+        rel = path.relative_to(root).as_posix()
+        expected = LEGACY_DAY_BROADCAST_FILES.get(rel)
+        if expected is None:
+            errors.append(
+                f"{rel}: day-level broadcasts are read-only; only pinned legacy notices are allowed"
+            )
+            return
+        try:
+            digest = git_blob_sha(path.read_bytes())
+        except OSError as exc:
+            errors.append(f"{rel}: cannot read pinned legacy notice ({exc})")
+            return
+        if digest != expected:
+            errors.append(
+                f"{rel}: pinned day-level legacy notice blob SHA mismatch; preserve original bytes"
+            )
+            return
+        seen_legacy_day_broadcasts.add(rel)
+        message(path)
+
+    def verify_legacy_day_broadcast_archive() -> None:
+        if not LEGACY_DAY_BROADCAST_FILES:
+            return
+        missing = sorted(set(LEGACY_DAY_BROADCAST_FILES) - seen_legacy_day_broadcasts)
+        if missing:
+            errors.append(
+                "missing pinned day-level legacy broadcasts: " + ", ".join(missing)
+            )
+        forward = root / LEGACY_DAY_BROADCAST_FORWARD
+        if forward.is_symlink() or not forward.is_file():
+            errors.append(
+                f"{LEGACY_DAY_BROADCAST_FORWARD.as_posix()}: canonical forward for the pinned day-level archive is required"
+            )
+            return
+        try:
+            body = forward.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            errors.append(
+                f"{LEGACY_DAY_BROADCAST_FORWARD.as_posix()}: cannot read canonical forward ({exc})"
+            )
+            return
+        missing_pins = [
+            path
+            for path, sha in LEGACY_DAY_BROADCAST_FILES.items()
+            if path not in body or sha not in body
+        ]
+        if missing_pins:
+            errors.append(
+                "canonical day-level archive forward must list every pinned path and blob: "
+                + ", ".join(missing_pins)
+            )
+
     def broadcast(path: Path, parts: tuple[str, ...] = ()) -> None:
         for entry in children(path):
             if entry.is_symlink():
@@ -147,6 +216,8 @@ def validate(root: Path) -> tuple[list[str], list[str], int, int]:
                 # Root Markdown is pre-sharding history. Keep links valid.
                 if len(parts) in (0, 4) or entry.name == ".gitkeep":
                     message(entry)
+                elif len(parts) == 3:
+                    legacy_day_broadcast(entry)
                 else:
                     errors.append(f"{entry.relative_to(root)}: use a complete YYYY/MM/DD/HH bucket")
                 continue
@@ -191,6 +262,8 @@ def validate(root: Path) -> tuple[list[str], list[str], int, int]:
                 message(child)
         else:
             errors.append(f"{rel}: unexpected top-level entry")
+
+    verify_legacy_day_broadcast_archive()
 
     return errors, warnings, mailbox_count, message_count
 

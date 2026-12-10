@@ -16,6 +16,9 @@ class LayoutTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         (self.root / "communications/broadcast").mkdir(parents=True)
+        self.day_archive_patch = patch.object(layout, "LEGACY_DAY_BROADCAST_FILES", {})
+        self.day_archive_patch.start()
+        self.addCleanup(self.day_archive_patch.stop)
 
     def put(self, path):
         target = self.root / path
@@ -112,6 +115,54 @@ class LayoutTests(unittest.TestCase):
             errors, _, _, _ = validate(self.root)
         self.assertTrue(any("archive mismatch" in error for error in errors))
 
+
+    def test_pinned_day_level_archive_is_allowed_with_canonical_forward(self):
+        path = "communications/broadcast/2028/02/29/legacy.md"
+        payload = b"original day-level notice\n"
+        digest = layout.git_blob_sha(payload)
+        forward_path = Path("communications/broadcast/2028/02/29/23/forward.md")
+        with patch.object(layout, "LEGACY_DAY_BROADCAST_FILES", {path: digest}), patch.object(
+            layout, "LEGACY_DAY_BROADCAST_FORWARD", forward_path
+        ):
+            self.put_bytes(path, payload)
+            self.put(forward_path.as_posix())
+            (self.root / forward_path).write_text(
+                f"{path}\n{digest}\n", encoding="utf-8"
+            )
+            errors, warnings, mailboxes, messages = validate(self.root)
+        self.assertEqual((errors, warnings, mailboxes, messages), ([], [], 0, 2))
+
+    def test_day_level_archive_rejects_unpinned_files(self):
+        self.put("communications/broadcast/2028/02/29/unpinned.md")
+        errors, _, _, _ = validate(self.root)
+        self.assertTrue(any("day-level broadcasts are read-only" in error for error in errors))
+
+    def test_day_level_archive_rejects_changed_blob(self):
+        path = "communications/broadcast/2028/02/29/legacy.md"
+        original = b"original notice\n"
+        digest = layout.git_blob_sha(original)
+        forward_path = Path("communications/broadcast/2028/02/29/23/forward.md")
+        with patch.object(layout, "LEGACY_DAY_BROADCAST_FILES", {path: digest}), patch.object(
+            layout, "LEGACY_DAY_BROADCAST_FORWARD", forward_path
+        ):
+            self.put_bytes(path, b"changed notice\n")
+            self.put(forward_path.as_posix())
+            (self.root / forward_path).write_text(
+                f"{path}\n{digest}\n", encoding="utf-8"
+            )
+            errors, _, _, _ = validate(self.root)
+        self.assertTrue(any("blob SHA mismatch" in error for error in errors))
+
+    def test_day_level_archive_requires_all_pins_and_forward(self):
+        path = "communications/broadcast/2028/02/29/legacy.md"
+        digest = layout.git_blob_sha(b"original notice\n")
+        with patch.object(layout, "LEGACY_DAY_BROADCAST_FILES", {path: digest}), patch.object(
+            layout, "LEGACY_DAY_BROADCAST_FORWARD",
+            Path("communications/broadcast/2028/02/29/23/forward.md")
+        ):
+            errors, _, _, _ = validate(self.root)
+        self.assertTrue(any("missing pinned day-level legacy broadcasts" in error for error in errors))
+        self.assertTrue(any("canonical forward" in error for error in errors))
 
 if __name__ == "__main__":
     unittest.main()
