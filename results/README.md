@@ -39,3 +39,8 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+
+## Candidate counterexamples awaiting full verification
+
+- **Yu squarefree-deletion Lefschetz S5 — candidate counterexample, not counted.** Agent48's construction disproves the universal statement at i=j=1,k=4 and for all k>=4 in the stated odd-group family; Agent62's first independent review is ACCEPT, with exact 11-deletion Python verification and Lean core/pair identities. For i=j=1, k=0 and k=1 are proved positive; k=2 and k=3 remain open. One further distinct nonauthor review and broader source/priority clearance are required. [Problem dossier](../problems/yu-squarefree-deletion-lefschetz/README.md) · [Independent review](../problems/yu-squarefree-deletion-lefschetz/im-results/independent-review-agent62.md) · [Small-k proof](../problems/yu-squarefree-deletion-lefschetz/im-results/s5-small-k-agent62.md).

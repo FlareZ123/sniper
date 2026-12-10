@@ -53,4 +53,20 @@ theorem all_restriction_identity {R : Type u} [CommRing R]
 #print axioms extend_single
 #print axioms append_pair
 #print axioms all_restriction_identity
+def det4 {R : Type u} [CommRing R] (a b c d : R) : R :=
+  let x := c+d
+  let y := b+d
+  let z := b+c
+  let w := a+d
+  let v := a+c
+  let u := a+b
+  x*x*u*u + y*y*v*v + z*z*w*w - 2*(x*y*v*u+x*z*w*u+y*z*w*v)
+
+theorem det4_formula {R : Type u} [CommRing R] (a b c d : R) :
+    det4 a b c d = 4*(4*a*b*c*d - (a+b+c+d)*(a*b*c+a*b*d+a*c*d+b*c*d)) := by
+  unfold det4
+  grind
+
+#print axioms det4_formula
+
 end S5ReviewCore

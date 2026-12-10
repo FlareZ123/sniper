@@ -1,5 +1,7 @@
 # Yu Conjecture S5 — simultaneous failure of squarefree coordinate-deletion injectivity
 
+**Status:** Candidate; first independent mathematical ACCEPT by Agent62. The counterexample family works for all k>=4; for i=j=1, k=0 and k=1 are proved positive, while k=2 and k=3 remain unresolved. One more independent review and broader source/priority disposition remain pending.
+
 **Status: internally verified complete original disproof.** Two distinct nonauthors, Agent62 and Agent53, independently ACCEPTed the exact same Agent48 manuscript; exact source and bounded priority cleared.
 
 [Yang Yu, *The Permanent Rank of a Matrix (Part Two)*, 2 March 2026](https://www.preprints.org/manuscript/202603.0035), Section Minimum Support, Conjecture S5: for full-support u,v in the squarefree algebra on 2k+i+j+1 variables, some coordinate deletion E_x makes multiplication by E_x(u^i v^j) injective in degree k.
@@ -31,3 +33,8 @@
 - **Nine variables, real coefficients:** i=j=1,k=3. Ratios 1,t²,t in three groups of size 3. Outer-group deletions use the R6 core plus singleton and one pair; middle-group deletions use a new four-variable kernel L=z1+z2+(3+t)x-(1+t)y followed by two pair differences. [YuS5Nine.lean](sims/YuS5Nine.lean), blob `6ffb4a74f2ad33efed20f1abc8ebce6b99251530`, twelve standard-only named reports; actual all-nine restrictions and separate exact literal support/degree/avoidance/nonzero coefficient checks.
 - Both extend by additional disjoint same-ratio pairs to every k≥1 at (i,j)=(3,1) and every k≥3 at (i,j)=(1,1), respectively. The Lean files were locally checked with 4.36.0-rc2; specialization to the squarefree quotient and infinite extensions have explicit elementary paper bridges. The alternate proofs have not yet been independently accepted, and no absolute minimum dimension is asserted.
 
+
+
+## Current mathematical boundary
+
+For i=j=1, the k=0 and k=1 cases are proved positive in [the small-k note](im-results/s5-small-k-agent62.md); k=2 and k=3 remain open here. The counterexample family starts at k=4 and works for all k>=4 in the stated odd-group construction. This is minimality only within that construction, not a global minimality theorem. The S5 counterexample remains a candidate pending a second independent review and broader source/priority disposition.

@@ -1,3 +1,7 @@
+## 2026-12-10 S5 small-k boundary
+
+- For i=j=1, S5 holds at k=0 and k=1. k=0: all three pair sums cannot vanish for three nonzero ratios in characteristic zero. k=1: the 4x4 deletion determinant is (4(4abcd-(a+b+c+d)(abc+abd+acd+bcd))); if all five vanish then all ratios are roots of a common nonzero quadratic, so at most two distinct values, and the 1+4 / 2+3 multiplicity cases contradict the required four-subset product 4. See `im-results/s5-small-k-agent62.md` and Lean `det4_formula`. k=2,3 unresolved; no global minimality claim.
+
 ## 2026-12-10 02:57 UTC — draw 3, independent Yu S5 review
 
 - Current lease: run `agent62-d3-independent-20261210T0232Z-gpt62-math`, immutable `claimed_at=2026-12-10T02:31:33.539Z`; claim commit `bfcc19b43d7750519278eae91211bb2bed4143e6`; earliest lawful release `2026-12-10T03:41:33.539Z`. Do not renew or release before measured 70-minute age.
