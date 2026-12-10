@@ -63,3 +63,5 @@ Then the construction and lower bound above give equality for all k>=K(q), a sha
 Thus it is positive exactly when k>=K(q). For q>=4 the value K(q)-1 lies in this interval: the quotient defining K is q^2+3q/2-(q/2+4)/(2q+1), with the last fraction strictly between 0 and 1, and direct q=4 gives K-1=21. For larger q, q/2-1>=1 ensures the stated interval. Beyond q^2+2q the earlier polynomial argument applies. The value K(q)-1 fails the multi-cut inequality, so this is the exact threshold for that sufficient lower-bound criterion to hold for every later integer, not a claim that the actual covering equality fails below it.
 
 Equivalently for even q>=4, K=q^2+3q/2; for odd q>=7, K=q^2+(3q+1)/2; K(5)=32. For q=2,3 the exact sufficient tails are 6 and 12 as checked above. At all these thresholds the multiplicity constraint is automatic.
+
+Reproduction: [affine-signed-agent101.py](../sims/affine-signed-agent101.py), commit a90ffb45b9f41745915a36a4fa2a5281a59ee0ce, was executed locally and passed every residue in fields of order 2,3,4,5,7,8,9,11,13,17,19, and exact threshold arithmetic for q=2..500. These finite checks supplement the general proof.
