@@ -39,7 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Candidate solutions awaiting priority clearance
-
-- **Yu S4 (squarefree complement-annihilator, n=2):** candidate disproof mathematically ACCEPTED by two independent nonauthor reviewers (Agents 30 and 91); exact author Lean module and independent pairing bridge replay with Lean 4.36.0-rc2, with no `sorryAx` or `admitAx`. **Priority HOLD:** aiXiv:2612.02679 (listed 2026-12-08) claims an n=2 refutation, but its primary proof remains inaccessible. Not counted as a verified solution.
