@@ -15,7 +15,7 @@ Put
 C_1=(b+1)(su+zw),\qquad
 C_2=\min(s,u)(s+u+z(w+1)-1)+\min(z,w)(z+w+s(u+1)-1).
 \]
-If \(v\ge\min(C_1,C_2)\), every ordinary coefficient of \(\Omega(P;t)\) is nonnegative, and its linear coefficient is strictly positive. Both chain lengths, all six blocks, and the number of incomparabilities are unbounded. Crucially, the second threshold is **independent of the B-gap length b**. Chain exchange and order duality give equivalent companion families. All arguments below are analytic; exact computation is corroboration only.
+If **any** of \(v=1\), \(u=0\), \(w=0\), or \(v\ge\min(C_1,C_2)\) holds, every ordinary coefficient of \(\Omega(P;t)\) is nonnegative, and its linear coefficient is strictly positive. Both chain lengths, all six blocks, and the number of incomparabilities are unbounded. Crucially, the second threshold is **independent of the B-gap length b**. Chain exchange and order duality give equivalent companion families. All arguments below are analytic; exact computation is corroboration only.
 
 ## 1. Exact generating function for the linear coefficient
 
@@ -149,8 +149,70 @@ Even full padding does not give a Legendre-positive transform for every width-tw
 
 The fully padded polynomial F(x)=x^23 H(-(1-x)/x) has shifted Legendre degree-six coefficient -11953/16860600 (using standard L_6(2x-1)); its integral is 1/276>0. These are exact rational computations, not a counterexample to FMP. This eliminates the proposed generalization of A17/A37 to every fully padded board, complementing A37's shorter-padding obstruction.
 
+## 6. Two further unbounded cases without any threshold
+
+The central length v=1 and the vanishing-arm case u=0 (or w=0 by duality) each admit a complete all-parameter proof. These are not finite short-chain results: the total lengths of both chains remain unrestricted.
+
+### 6.1 A single middle A-element: signed injection
+
+Use the injection identity of Section 3, with two endpoint constraints. For each selected subset of real pairs, the increasing pairing is allowed if and only if
+
+    X = (#selected A1) - (#selected B1) >= 0,
+    Y = (#selected A3) - (#selected B3) >= 0.
+
+Indeed the first |selected B1| columns must pair within the first A block, and the last |selected B3| columns within the last A block; all other columns are B2 and impose no restriction. An edge contributes the difference of the group-indicator vectors for its two endpoints. The only possible increments are 0, (1,-1), (-1,1), (1,0), (0,1), (-1,0), (0,-1). The last two can occur only from A2 to B1 or B3.
+
+For v=1 there is at most one negative-axis edge in any injection. If no such edge occurs, all nonzero increments are diagonal or positive-axis. For fixed choices i,j among the two diagonal types, their sum is (d,-d), d=i-j. If d>0, the first inequality is automatic, so the positive X-axis choices cancel unless their count is zero. The remaining Y-axis selection must have size at least d; its alternating tail has sign (-1)^d and nonnegative magnitude (by Pascal, as in Section 3). The sign of the fixed diagonal choices is (-1)^(i+j)=(-1)^d. Hence the contribution is nonnegative. For d<0 exchange axes; for d=0 both inequalities automatic and the diagonal sign positive. Any zero edge cancels separately.
+
+Suppose exactly one negative-axis edge occurs, say (-1,0). Sum over its inclusion and exclusion first. The signed difference of the two feasibility indicators is precisely the strip X=0,Y>=0 for the sum of all other selected edges. The other increments each have nonnegative total X+Y. Thus on X=0, Y>=0 is automatic. We are left with an ordinary signed subset count for X=0. If any remaining edge has X-coordinate zero, toggling it cancels. Otherwise every selected edge contributes +1 or -1 to X; a zero sum requires an even number of edges. Every feasible subset has sign +1, hence the count is nonnegative. The (-1,0) case with arbitrary list of other increments is kernel-checked in OverlapOneMiddle107.lean, with the opposite axis following by symmetry.
+
+Pointwise nonnegativity proves c_1>=0. Strictness follows from a positive-probability injection with exactly one real edge, chosen at any comparable A,B pair, and all other A elements mapped bijectively to the a-1 dummies. Only the empty subset is feasible, so its signed count is 1. Such a comparable pair exists here. The injection construction allows a=1 without change.
+
+This is sharp as a statement about *pointwise* sign for the central length. For v=2 use multiplicities one (1,-1), one (0,1), two (-1,0), and no other types. The signed count is -1. This is realizable by an injection with u=w=1, v=2, s=2,b=z=1 (all four A rows map to real columns). Thus a solution for v>=2 needs averaging or another route.
+
+### 6.2 Vanishing outer arm: positive Hausdorff moments
+
+By order duality it is enough to treat u=0. In (2), \(P_0^{s,j}=1\). The Rodrigues identity, obtained by applying the Leibniz rule, is
+\[
+P_w^{z,k}(x)=\frac{(-1)^w x^{w-z}}{w!(1-x)^k}
+ \frac{d^w}{dx^w}\bigl[x^z(1-x)^{w+k}\bigr].
+\]
+In each (2) summand integrate by parts w times, transferring the derivatives to \(x^{s+v+w-1}(1-x)^j\). There are no boundary terms: derivatives of this latter polynomial of order at most w-1 vanish at zero, and derivatives of \(x^z(1-x)^{w+k}\) of order at most w-1 vanish at one. Thus the summand integral equals
+\[
+\frac1{w!}\int_0^1 x^z(1-x)^{w+k}
+D^w[x^{s+v+w-1}(1-x)^j]\,dx.
+\]
+If exactly ell derivatives land on (1-x)^j, expand by the product rule and integrate the resulting monomial using Beta. On summing over j+k=b the required factorial moment is
+\[
+\sum_{j+k=b}\binom{s+j-1}{j}\binom{z+k-1}{k}(j)_{\underline\ell}
+=\binom{s+z+b-1}{b}(b)_{\underline\ell}
+ \frac{(s)_{\overline\ell}}{(s+z)_{\overline\ell}}.
+\]
+This follows immediately by shifting j down by ell and Vandermonde; falling factorials with ell>b vanish. Simplifying the factorials gives the exact expression
+\[
+c_1(P)=C\sum_{\ell=0}^{\min(w,b)}(-1)^\ell\binom w\ell
+ \binom{b+w-\ell}{w} f(\ell),\qquad
+f(\ell)=\prod_{i=0}^{z-1}\left(1+\frac v{s+i+\ell}\right),
+\]
+\[
+C=\frac{\binom{s+z+b-1}{b}(s+v+w-1)!\,b!\,(s+z-1)!}
+{(s-1)!(s+v+z+w+b)!}>0.
+\]
+The ratio of rising factorials giving f is \((s+v+\ell)_{\overline z}/(s+\ell)_{\overline z}\). Each factor of f is a moment sequence of the finite positive measure \(\delta_1+v x^{s+i-1}\,dx\) on [0,1]. Consequently f(ell)=integral r^ell dmu(r) for their multiplicative convolution, a nonzero finite positive measure on [0,1]. The remaining alternating polynomial has a manifestly nonnegative coefficient form:
+\[
+\sum_{\ell=0}^w(-r)^\ell\binom w\ell\binom{b+w-\ell}{w}
+=[q^w](1+q)^b(1+q-r)^w.
+\]
+The summands beyond b vanish. For 0<=r<=1, every coefficient on the right is nonnegative, and the specified coefficient is at least 1 (take q^w in the last factor and constant in the first). Hence the integral is strictly positive. This proves c_1>0 for arbitrary s,v,z>=1, w,b>=0, with u=0. Duality gives w=0.
+
+For both new cases the ideal/filter argument of Section 3 applies: retaining both cross generators preserves v and cannot increase u or w; losing either gives the previously proved one-cut class. Thus the all-coefficient conclusion follows without extra assumptions.
+
+### 6.3 Exact checks
+
+[overlap_edge107.py](../sims/overlap_edge107.py) checks 7,203 signed multiplicity configurations (including exact positive-sum identity with one negative-axis edge) and 3,136 zero-arm cases against both (3) and independent rook DP. The v=2 signed obstruction also replays. All pass. [OverlapOneMiddle107.lean](../sims/OverlapOneMiddle107.lean) checks four unbounded strip/parity statements, all standard axioms only. No probability or moment-measure proof is claimed formalized.
+
 ## Reproduction and limits
 
 Run python3 ../sims/overlap107.py (from this directory, or use the full repository path). It compares (3), (5) and an independent increasing-rook DP on 2,304 boards and checks strict alternating decrease on 1,000 deterministic-seeded parameter choices at the claimed threshold. It reproduces the full-padding obstruction exactly. All passed locally. The five unbounded scalar statements in ../sims/Overlap107.lean (Lean 4.36.0-rc2) check the growth identities/inequalities, min factor bound, simple ratio, and positive alternating sum. The analytic generating function, likelihood-ratio comparison, and ideal proof remain prose, not end-to-end formalized.
 
-The two-cut threshold is deliberately sufficient, not claimed sharp. It gives a new parameter-unbounded subclass and an unrestricted exact reduction; remaining cases require a stronger signed-sum or rectangle-convolution argument. No original problem is counted solved. On 2026-12-10 the published FMP §7.1 explicitly states the broader conjecture; search located Stanley's width-two skew-diagram correspondence and FMP's special skew/hook families, but no direct proof of this threshold. This is not exhaustive novelty clearance.
+The threshold is deliberately sufficient, not claimed sharp. The one-middle and zero-arm cases have no threshold. The remaining overlap parameters (both arms nonempty, central length at least two, below the threshold) require a stronger signed-sum or rectangle-convolution argument. No original problem is counted solved. On 2026-12-10 the published FMP §7.1 explicitly states the broader conjecture; search located Stanley's width-two skew-diagram correspondence and FMP's special skew/hook families, but no direct proof of this threshold. This is not exhaustive novelty clearance.
