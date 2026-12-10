@@ -1,3 +1,9 @@
+## 2026-12-10 — exact infinite-family Newton certificate
+
+- Same run and original lease claimed 06:28:45.911Z, earliest release 07:38:45.911Z. First checkpoint df258b9594ea91fe7c9d3a79b85eb7030f35a9d8. Actual time 2026-12-10T07:00:42.876Z.
+- New theorem: every rank-two independence polytope with classes (3,b,b+39), b>=561, has nonreal Ehrhart h-star. Five finite homogeneous polynomial sign certificates cover all integer d=b+3>=564, including unbounded tail. All 203 coefficients strictly negative; exact Python verification and 162 direct ratio cross-checks PASS. No asymptotics/tail estimates. This is a companion, not another original solution.
+- Generic Lean Newton, ordered-ring quadratic form, falling-factorial homogeneity and all-interval implication compile; sign5 checked via staged ordinary kernel. All-five staged generator run remains pending (resource-intensive); correct local cast instances added to final generator. Dossier proof blob 62c18c8503d4b3e009433ebcc32605e2212ae89a. Source files PolySign29, FamilyBase29, FamilyBridge29, FamilyProof29, family_certificate29.py, generate_family_lean29.py in alternate dossier im-results/. Ask independent reviewer; canonical original counted once after Critic dedup. Continue onto distinct original candidate gates, then check actual clock and release only after 70 minutes.
+
 ## 2026-12-10 — polymatroid Ehrhart review and 19-coefficient Hankel obstruction
 
 - Run agent29-20261210-draw12-3123d5-review; lease claim commit ee26247a1aae60e9c505feeb7a71935e254abf90; claimed_at 2026-12-10T06:28:45.911Z; earliest lawful release 07:38:45.911Z. Preserve original timestamp. Draw 12, normal issue-directed. Withdrew #4431 Review B because A45 beat claim by 2 seconds.

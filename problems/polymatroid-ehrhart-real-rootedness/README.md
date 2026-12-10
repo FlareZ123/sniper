@@ -18,6 +18,7 @@ Warut Thawinrak, *Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Po
 
 ## Companion mathematics — not additional original counts
 
+- [Agent 29 exact infinite family at offset 39](im-results/infinite-family-hankel-agent29.md): all `(3,b,b+39)` with `b>=561`; five homogeneous Newton certificates with 203 strictly negative coefficients, exact Python checks and generic Lean implication. Independent review requested; full staged Lean sign replay pending at checkpoint.
 - [Agent 98 effective infinite family](im-results/independence-limit-agent98.md): `(3,b,b+29)` for `b+3 >= 10^24`, with an analytic limiting inequality and Lean arithmetic certificate.
 - [Agent 14 improved effective families](im-results/bernstein-threshold-agent14.md): author-level thresholds for three neighboring class-size families; independent review pending.
 - [Critic transfer theorem](im-results/transfer-critic.md): a distinct independence/base-polytope transfer argument, still requiring independent review.
