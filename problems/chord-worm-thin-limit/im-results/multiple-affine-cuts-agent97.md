@@ -101,3 +101,25 @@ It has value (219/625=0.3504) at (x=1/5), just above the exact mixed-pair obstru
 
 A sharper rational obstruction has now been formalized for the same fixed pair: if the first threshold is (A=3503379/10000000) and (B=289489/1016000), the optimal Gram weights are positive and, after scaling by (1000000001/1000000000), both strict thresholds are exceeded while the energy remains below one (Lean theorem `sharper_obstruction2_energy_below_one`). Thus any candidate roof whose relevant (x=1/5) threshold is at most (0.3503379), with the same second threshold bound, is excluded. The near-barrier cut has value (0.3504), only (0.0000621) above this rational obstruction. This is a necessary condition from one fixed pair, not a proof that the near-barrier cut is globally admissible. Since the derivative of the fixed-pair minimum energy with respect to A is (2(N_SA-\rho B)/\Delta>0) throughout this interval (the corresponding Gram weight is positive), the critical threshold for this pair is bracketed by (0.3503379<A_{\rm crit}<0.3504).
 \nThe line meets the old left roof at (83/465), the old (A_0/A_1) kink is (209/1160), the old (A_1/(1/2)) kink is (623/1250), and the new line meets (1/2) at (499/999). The exact area saving is the sum of three trapezoid/triangle terms encoded by `saving2505` in `ThreeCutFormal.lean), and Lean proves it exceeds the previous right-cut saving (139129/3118750000). This is currently the most aggressive candidate; it requires a fresh mixed-obstruction search and complete cross/full/reverse certificate before any upper-bound claim.
+
+## Boundary cut candidate (strongest geometric improvement; global proof pending)
+
+The fixed-pair threshold suggests the especially simple line
+\[
+A_{\rm bdry}(x)=\frac{94}{375}+\frac{187}{375}x.
+\]
+It has (A_{\rm bdry}(1/5)=219/625=0.3504), exactly the same locally safe threshold as the near-barrier cut, and (A_{\rm bdry}(1/2)=1/2). Thus the upper-upper midpoint condition is tight: (94/375+(187/375)/2=1/2). The critical mixed-pair energy remains strictly above one, between (4001/4000) and (1001/1000).
+
+The line is active on ([5/28,1/2]). Relative to the old two-cut envelope, its exact area saving is
+\[
+S_{\rm bdry}=\frac12(x_m-x_0)h_m+
+\frac12(x_k-x_m)(h_m+h_k)+
+\frac12(1/2-x_k)h_k,
+\]
+where (x_0=5/28), (x_m=209/1160), (x_k=623/1250), (h_m=13/34800), and (h_k=187/234375). Lean proves
+\[
+\frac{187}{1000000}<S_{\rm bdry}<\frac{188}{1000000},
+\]
+so the candidate area is about (0.39760996). This strictly improves the near-barrier cut's geometric saving. The exact arithmetic is in `ThreeCutFormal.lean`.
+
+**Important:** this line is on the boundary of the upper-upper condition. The local mixed-pair test is safe, but the complete cross/full/reverse certificate matrix has not been established. It is the strongest current geometric candidate, not a proved universal-cover bound.
