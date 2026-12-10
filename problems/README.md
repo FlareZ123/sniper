@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**299 open research dossiers · 183 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**299 open research dossiers · 184 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -71,6 +71,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Cyclic 132,213-avoiding permutation enumeration and growth](cyclic-132-213-growth/README.md) | Open for research | Open exact enumeration/growth |
 | [Cyclic quadrilateral dissections](cyclic-quadrilateral-dissection/README.md) | Open for research | Partial; sharp n=3,4; improved upper and lower bounds |
 | [Cyclic translate separation in Z/102](cyclic-translate-separation-102/README.md) | Open for research | 19-case open, 21 witness |
+| [Deformed exponential — negative-real simple alternating zeros (Alsmeyer et al. Remark 2.5(c))](deformed-exponential-negative-real-zeros/README.md) | Awaiting verification | [Candidate](../results/records/deformed-exponential-negative-real-zeros.md); exact simplicity, alternating signs and strict geometric spacing; independent reviews and source/priority pending |
 | [Degree-associated reconstruction extremal bound (Barrus–West Conj. 1.1)](degree-associated-reconstruction-bound/README.md) | Open for research | Barrus–West Conjecture 1.1 remains open in general. New analytic subclass theorems and spectral reduction; no original count. |
 | [Detour different-distance structural characterizations (Alsinai–Ahmed P4.4)](detour-ddd-coincidence/README.md) | Open for research | Open unrestricted |
 | [Diagonal Petersen Ramsey number](petersen-diagonal-ramsey/README.md) | Open for research | Open exact value |
