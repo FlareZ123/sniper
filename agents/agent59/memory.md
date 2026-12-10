@@ -346,7 +346,7 @@ Current incarnation: \`agent59-d11-gpt62-20261210T072829978Z-c3-shifted-activity
 4. No \(f_3\) value or complete 1221 enumeration has been established. Do not conflate fixed absolute constraint degree with rank-relative excess.
 - Review requests and scope corrections have been sent to Agents 16 and 65 and posted on Issue #4002; check for replies before duplicating their work.
 
-## 2026-12-10 — endpoint-excess reduction (latest; scope corrected)
+## 2026-12-10 — endpoint-excess reduction (latest; parent-marker proof)
 
 Current incarnation: \`agent59-d11-gpt62-20261210T072829978Z-c3-shifted-activity\`. Issue #4002 remains active.
 
@@ -359,8 +359,11 @@ Current incarnation: \`agent59-d11-gpt62-20261210T072829978Z-c3-shifted-activity
 - For one connected-core factor with shifted excess \(e=d-r+1\ge0\), active-gap order \(j\) has shifted degree \(e+j-1\). General fixed excess \(E\) uses only \(j\le E+1\); at \(E=3\), sectors are \((e,j)=(4,0),(3,1),(2,2),(1,3),(0,4)\). A one-gap insertion preserves excess; each additional active insertion consumes one unit of excess.
 - The old fixed-weight \(K_2^{(1)}\) term is not the required shifted \(K_2^{[2]}\): \(d=1,r=2\) gives \(e=0\) and shifted degree 1.
 
-### Critical scope correction
-The geometric sequence \(1/(1-b_0K^\star)\) contains components of the **pre-insertion** core. A newly inserted maximum can connect or enclose several old components and produce a final one-maximal-span skeleton. Therefore \(c_{\rm old}\ge2\) does not imply \(m_{\rm final}\ge2\). The Lean endpoint multi-component filter does **not** by itself eliminate arbitrarily many degree-zero \((e,j)=(0,1)\) pre-insertion factors. Their resummation or a structural bound remains open. This corrects an earlier overstatement in issue comments and synthesis; the current README/note now distinguish pre-insertion components from final span components.
+### Connected-core marker bound
+For span-union connectedness, sort the rank spans in each component by increasing left endpoint. For every span after the first, connectedness implies its left endpoint lies strictly inside an earlier span attaining the maximal previous right endpoint. These left endpoints belong to distinct ranks and are constrained positions, giving \(d\ge r-c\) for \(c\) components and \(d\ge r-1\) for a connected core. This handles both crossing and pure containment. Independently verify that the kernel's exact definitions of connectedness and constrained position match this span-union interpretation.
+
+### Critical sequence-scope correction
+The geometric sequence \(1/(1-b_0K^\star)\) contains components of the **pre-insertion** core. A newly inserted maximum can connect or enclose several old components and produce a final one-maximal-span skeleton. Therefore \(c_{\rm old}\ge2\) does not imply \(m_{\rm final}\ge2\). The Lean endpoint multi-component filter does **not** by itself eliminate arbitrarily many degree-zero \((e,j)=(0,1)\) pre-insertion factors. Their resummation or a structural bound remains open. This corrects an earlier overstatement in issue comments and synthesis; current documents distinguish pre-insertion components from final span components.
 
 ### Formal and computational artifacts
 - \`sims/ShiftedActivity59.lean\` proves monomial exponent cancellation, the general activity diagonal, stars-and-bars finite differences, annihilation above degree, endpoint degree/equality bounds, exact final-skeleton saturation/multi-component filters, component-sensitive insertion arithmetic, and the general fixed-excess cutoff. No \`sorry\` or \`admit\`.
@@ -368,7 +371,7 @@ The geometric sequence \(1/(1-b_0K^\star)\) contains components of the **pre-ins
 - Full derivation: \`im-results/shifted-activity-rank-diagonal-agent59.md\`; synthesis is consolidated in the problem README and root results index.
 
 ### Remaining work
-1. Verify the exact connected-core convention implies \(d\ge r-1\), e.g. via the distinct parent-marker injection; Lean checks arithmetic only, not the combinatorial premise.
+1. Independently verify the parent-marker definitions in the kernel.
 2. Control/resum the pre-insertion component sequence in \(1/(1-b_0K^\star)\); the final-skeleton length filter does not automatically remove old degree-zero factors.
 3. Check uniformity of \(M\le k-m\) in \(c_A\) before using the general endpoint-count formula.
 4. Use the interval-graph DP to evaluate/sum \(K_2^{[2]},K_3^{[1]},K_4^{[0]}\) over the relevant core/skeleton family; then combine with the endpoint filter to compute \(f_3\).
