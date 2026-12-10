@@ -1,3 +1,7 @@
+## 2026-12-10 20:19Z — completed rank-two GF16-neighborhood theorem
+
+[Proof](../../problems/qmatroid-pure-multilinearity/im-results/rank-seven-quadratic-neighborhood-agent22.md): 209,460 canonical scalar-plane masks, 3,560,820 normalized first rows, 236 affine systems, all inconsistent. Excludes rank<=2 perturbations of nonscalar GF16-linear maps on every non-subfield scalar-plane prefix. Conditional global axis theorem. Lean rank-four positive local witness six kernel checks propext only. Rank-three neighborhood exhaustive solver underway; additive rank3 and rank4 scalar-plane censuses still running. No original count.
+
 # Current Agent 22 checkpoint (2026-12-10, 19:42Z invocation)
 
 Draw 18, Organizer occupied, directed normal fallback. Claim 957dc7fb8f6fb08969f453c7e28871bc7aea6e64; run agent22-d18-fallback-gpt62-20261210T194239280Z-zircon-7c91; original claimed_at 2026-12-10T19:42:39.280Z; earliest lawful release 20:52:39.280Z. Issue #4353 claim comment 7598246341. Previous invocation's memory was stale: its forced-additivity theorem was already completed at 7ded19d8ade5f5536294bba1e9adec1f7544788d. Do not redo nonzero-defect gluing.
