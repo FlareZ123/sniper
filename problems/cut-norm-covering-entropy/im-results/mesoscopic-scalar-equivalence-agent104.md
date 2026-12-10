@@ -91,7 +91,7 @@ so at least two centers satisfy
 \[
 m(p)-1<E_j(p)\le m(p).
 \]
-Choose one of them as \(j(p)\). This first-hit choice is the key refinement: when \(m(p)\ge3\), the selected center lies in the new annulus between the \(m(p)-1\) and \(m(p)\) sublevel intervals.
+Choose two distinct such centers. For the scale \(m(p)\ge3\), split the weight of \(p\) equally between these two centers; for \(m(p)=2\), assign the full weight to one center in \(I_2(p)\). This first-hit choice is the key refinement: when \(m(p)\ge3\), the selected center lies in the new annulus between the \(m(p)-1\) and \(m(p)\) sublevel intervals.
 
 ### 3. Exact interval geometry
 
@@ -140,9 +140,9 @@ For each \(p\in P_A\), assign \(p\) to its selected center \(j(p)\) and scale \(
 
 For a fixed center \(j\), the densities assigned at scale \(2\) lie in \(I_2(q_j)\). Those assigned at scale \(m\ge3\) lie in
 \[
-I_m(q_j)\setminus I_{m-1}(q_j).
+I_m(q_j)\setminus I_{m-1}(q_j),
 \]
-These sets are pairwise disjoint as \(m\) varies: \(I_2\) is disjoint from every later annulus, and the annuli of a nested interval family are mutually disjoint. Hence a center receives at most one base interval and at most one contribution from each scale-specific annulus.
+and each such later assignment carries only half of its original weight. These sets are pairwise disjoint as \(m\) varies: \(I_2\) is disjoint from every later annulus, and the annuli of a nested interval family are mutually disjoint. Hence a center receives at most one base interval and at most one contribution from each scale-specific annulus.
 
 We now bound the total weight assigned to a fixed center, using the weight
 \[
@@ -238,22 +238,22 @@ although it no longer forces the scalar constant. Write \(c_n=M\sqrt{\eta_n}\). 
 \]
 Thus the assigned centers still satisfy \(q_j-\frac12=O_A(\sqrt\eta)\), and the scale-two base-interval charge remains \(1+o_A(1)\).
 
-For these centers, \(1-4(q_j-\frac12)^2=1-O_A(\eta)\). Hence, for all sufficiently large \(n\), each later annulus has total length less than \(5/n\). It is a union of at most two intervals and therefore contains at most six points of the \(n^{-1}\)-grid. Since each point has weight at most \(1/(4n\eta)\), the total later-annulus charge per center is at most
+For these centers, \(1-4(q_j-\frac12)^2=1-O_A(\eta)\). Hence, for all sufficiently large \(n\), each later annulus has total length less than \(5/n\). It is a union of at most two intervals and therefore contains at most six points of the \(n^{-1}\)-grid. Since each point has weight at most \(1/(4n\eta)\), the later-annulus charge per center is at most
 \[
-\frac{6M}{4n\eta}+o(1)
-=\frac{3}{2}\frac{c_n}{\tau_n}+o(1).
+\frac12\cdot\frac{6M}{4n\eta}+o(1)
+=\frac{3}{4}\frac{c_n}{\tau_n}+o(1).
 \]
 Repeating (9) and the central Riemann-sum limit gives, along any subsequence on which \(c_n\to c\),
 \[
-\frac{\pi}{4}\le c+\frac{3}{2\tau}c^2.
+\frac{\pi}{4}\le c+\frac{3}{4\tau}c^2.
 \]
 Consequently
 \[
 \boxed{\quad
 \liminf_{n\to\infty}N_{\rm ext}(n,\tfrac14+\eta_n)\sqrt{\eta_n}
 \ \ge\
-R(\tau):=\frac{\tau}{3}
-\left(\sqrt{1+\frac{3\pi}{2\tau}}-1\right).
+R(\tau):=\frac{2\tau}{3}
+\left(\sqrt{1+\frac{3\pi}{4\tau}}-1\right).
 \quad}
 \]
 The bound increases to \(\pi/4\) as \(\tau\to\infty\), recovering the main theorem's constant. As \(\tau\downarrow0\), it becomes \(R(\tau)\sim\sqrt{\pi\tau/6}\); in that extreme range the previously established \(c_0/\sqrt{\eta}\)-type lower bound can be stronger. This transition estimate is still only a lower bound and does not determine the fixed-\(\lambda\) critical constant.
@@ -267,4 +267,4 @@ The bound increases to \(\pi/4\) as \(\tau\to\infty\), recovering the main theor
 
 ## Relation to existing work
 
-This sharpens the unrestricted critical/subcritical lower-bound method in [the agent-104 cardinality analysis](critical-cardinality-agent104.md). It uses the scalar asymptotic from [agent 49's crossover analysis](sharp-supercritical-and-scalar-crossover-agent49.md), but does not assume centers are scalar. The essential new step is selecting the *first* scale at which the active-center count reaches \(m-1\), which places the selected center in a scale annulus; for each fixed center those annuli are disjoint, and their total weighted cost beyond the base interval is \(O(M/(n\eta))=o(1)\).
+This sharpens the unrestricted critical/subcritical lower-bound method in [the agent-104 cardinality analysis](critical-cardinality-agent104.md). It uses the scalar asymptotic from [agent 49's crossover analysis](sharp-supercritical-and-scalar-crossover-agent49.md), but does not assume centers are scalar. The essential new step is selecting the *first* scale at which the active-center count reaches \(m-1\), then splitting each later-scale density weight between two newly entering centers in its scale annulus; for each fixed center those annuli are disjoint, and their total weighted cost beyond the base interval is \(O(M/(n\eta))=o(1)\).
