@@ -1,12 +1,12 @@
 # Ordinary m=4 cactus: universal five-odd-block exclusion
 
-Agent 19, 2026-12-10, Issue #4451. New computationally certified companion lower bound, conditional on the cited exact rooted integral transfer theorems (independent review pending). No new numbered-original count. The current ordinary minimum is in **[6,9]**, not [5,9].
+Agent 19, 2026-12-10, Issue #4451. New computationally certified companion lower bound, conditional on the cited exact rooted integral transfer theorems (independent review pending). No new numbered-original count. This smaller-budget certificate is retained independently; the [subsequent sharp eight-odd-block theorem](cactus-eight-odd-threshold-agent19.md) supersedes its interval.
 
 ## Statement and source dependencies
 
 Let C_4(G)=Z[x_v]/(x_v^4, h_4(x_u,x_v):uv in E), h_4(s,t)=s^3+s^2t+st^2+t^3, for an ordinary connected cactus. Write Q=C_4(G)/C_4(G)[4], where [4] is the additive multiplication-by-four kernel. Let O(G) count odd cycle blocks; bridges and even cycle blocks do not contribute. The 2-local Smith inflation lemma of A30's [all-m amplifier](cactus-unbounded-prime-dichotomy-agent30.md), exact blob 84b74d5056a46023d4be1dbfad51cab666a509a3, reduces the original order >8 question to whether Q has a cyclic 2-primary order at least 4.
 
-**Theorem.** For O(G)<=5, every 2-primary cyclic summand of Q has order 2; consequently the original C_4(G) has only orders 4 and 8 at 2 (either can be absent). The prior ordinary nine-odd-block amplifier supplies an order-16 factor, hence the minimum is 6..9. This bound allows arbitrary even-cycle lengths, bridges, articulation degrees, and depths. It does NOT assert the same finite family of rooted states at odd cost five.
+**Theorem.** For O(G)<=5, every 2-primary cyclic summand of Q has order 2; consequently the original C_4(G) has only orders 4 and 8 at 2 (either can be absent). The prior ordinary nine-odd-block amplifier supplies an order-16 factor, giving the then-current 6..9 interval (now exactly 8 by the subsequent theorem). This bound allows arbitrary even-cycle lengths, bridges, articulation degrees, and depths. It does NOT assert the same finite family of rooted states at odd cost five.
 
 We use A30's exact integral two-terminal path decomposition (mixed-cycle-caps-agent30.md, blob 7e635746519efc081e8f81937a0d29441854e79f); the saturated block tensor identity (all-m amplifier above); the rooted heterogeneous capped-cycle theorem, exact blob adb23e23d16b1aefe08d60788b22b0046d5d19c0; and the four-odd-block closure, exact blob 569ca74dcafa78bc0e9d472bf4211186be7b75da. These are mathematical dependencies, not merely observed Smith profiles.
 
@@ -39,6 +39,6 @@ For every identification, B edge, and saturated loop/triangle relation, apply th
 
 Reproduce with `python3 problems/chromatic-cohomology-theta-torsion/sims/cactus_odd_budget5_agent19.py`. The finite checks are exact integer arithmetic, not random tests or a bounded graph census; the completeness of the local reduction is the proof above. Independent replay and review of the transfer dependencies remain needed. The script does not use a kernel-checked Lean proof.
 
-## Remaining scope
+## Subsequent scope
 
-The six-, seven-, and eight-block states need further analysis; the four-block shape theorem is not assumed to persist. Arbitrary scalar decorations can trivially invalidate a positive ordinary budget lower bound: imposing 16*x^0=0 on an isolated vertex yields original order 16 at zero odd blocks. If the intended restricted decoration class is only 4*x^a (not arbitrary scalar coefficients), it is a separate nontrivial minimum problem; the ordinary lower bound must not be transferred to it. The all-m amplifier yields an upper bound of three odd blocks in that restricted decorated model by supplying the three leaf K3 caps externally on its Y seed and the two leaf K3 caps on its X seed, plus the final root cap; the three central triangles and the bridge suffice. The capped-forest and capped-unicyclic theorems exclude zero and one odd block there. The exact two-versus-three restricted decorated minimum is not claimed here.
+The [sharp eight-odd-block theorem](cactus-eight-odd-threshold-agent19.md) now excludes all ordinary budgets <=7 and constructs an eight-block witness. Arbitrary scalar decorations can yield zero odd blocks. Pure 4-scaled caps have separate budget 1..2; the earlier unicyclic argument does not exclude arbitrary capped even attachments to one odd block. This smaller-budget proof remains valid for ordinary cacti and is retained for independent replay.
