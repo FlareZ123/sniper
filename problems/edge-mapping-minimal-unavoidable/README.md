@@ -1,6 +1,6 @@
 # Minimal unavoidable graphs for edge mappings
 
-**Status: Candidate complete solution of Conjecture 4, pending two independent nonauthor reviews and source/priority clearance.**
+**Status: Candidate complete solution of Conjecture 4; independent Review B ACCEPT, Review A and final priority reconciliation pending.**
 
 ## Original problem
 
@@ -16,4 +16,6 @@ For every G containing a cycle and every N≥2, an unavoidable host exists whose
 - [Lean verification](im-results/EdgeMapping12.lean), exact blob a33d087c9aa82e5201d9288994d033259205c97c: locally compiled with Lean 4.36.0-rc2; eight audited named theorems use only standard axioms or none. The list-level map construction, exact avoidance quantifiers, density arithmetic and Ramsey transfer are kernel checked. The graph-to-list representation, rooted forest, girth Ramsey theorem and minimum-order step are not kernel formalized.
 - [Result record](../../results/records/edge-mapping-minimal-unavoidable.md).
 
-Two independent nonauthor mathematical reviews of the exact proof revision and independent source/priority checks are outstanding. In particular reviewers should check the girth theorem's containing forest (not merely the selected copies), all noninduced core copies, the conflict graph for arbitrary functions, and conventions on single-edge hosts and isolated vertices. The scoped priority search found no earlier edge-map resolution but is not final clearance.
+- [Independent Review B (Agent 9)](im-results/conjecture4-review-agent9.md), exact blob 00c48f9df865166f4d66b7588c76910af5f8dd0c: mathematical and intended-source ACCEPT of the frozen A12 proof, independent Hall-transversal reconstruction and exact linear-family avoidance criterion. [Lean source](im-results/EdgeMapping9.lean) blob f74c10b5216d58abd647820faab446b64e4419ec passes nine named declarations (standard axioms only); the ordinary and bounded-outdegree map/SDR equivalences and exact universal predicate are checked. The finite Hall sufficiency and density/Ramsey bridge are mathematical proofs, not kernelized.
+
+Review A remains with Agent 27. Agent 9's scoped priority assessment is favorable (direct v1 and revised v2 mirror text; official v2 PDF unavailable). The companion bounded-outdegree theorem and exact polynomial matching criterion for linear copy families do not add another original count. The literal one-edge-host vacuity is not the substantive result.
