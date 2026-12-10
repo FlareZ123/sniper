@@ -35,7 +35,7 @@ def write_special_seed(model, cert, stub, type_id, seed_path, binary, model_path
     products = []
     for (h, left), (k, right) in product(root_rows, root_rows):
         products.append((h, k, tuple(
-            right if (left >> i) & 1 else 0 for i in range(len(model.S[h])
+            right if (left >> i) & 1 else 0 for i in range(len(model.S[h]))
         )))
     with seed_path.open("w") as out:
         print(len(root_rows), file=out)
