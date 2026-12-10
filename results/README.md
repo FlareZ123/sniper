@@ -39,3 +39,20 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+
+### Integral lattice of coordinate r-faces (novelty pending)
+
+For d>=r>=1, let L_{d,r} be the integer span of incidence vectors of coordinate r-faces of Q_d. The tensor basis u=e_0, v=e_0+e_1 gives
+
+`L_{d,r} = direct_sum_{T subseteq [d], |T|>=r} Z w_T`,
+
+so L_{d,r} is primitive of rank `2^d - sum_{j<r} binom(d,j)`. Equivalently, it is the common kernel of the signed integer functionals
+
+`Lambda_S(z) = sum_{x_i=1 for i in S} (-1)^(sum_{j notin S} x_j) z_x`, for `|S|<r`.
+
+For r=2 this gives d+1 exact linear divisibility constraints on every leftover set in a partial square packing. A local O(d)-size path absorber is also proved for leftovers consisting of two parallel edges at opposite-parity basepoints. The result is not a complete tiling theorem; the lattice conditions are not sufficient for a leftover to be tiled directly.
+
+Supporting proof, explicit non-extendable near-perfect matching, and limitations: [`hypercube-subcube-partition-second-order`](../problems/hypercube-subcube-partition-second-order/im-results/face-incidence-lattice.md).
+
+Classification: rigorous derived intermediate theorem; independent review and literature novelty assessment pending. It is not counted as a solved open problem.
