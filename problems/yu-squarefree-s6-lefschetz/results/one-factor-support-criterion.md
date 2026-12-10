@@ -107,6 +107,14 @@ k+j-|T|>\frac{|S|-i}{2}
 \]
 precisely when it lies above the Lefschetz midpoint for multiplication by \(u^i\). Thus every possible surviving obstruction is confined to the high-degree/primitive side of the Lefschetz decomposition on the support of \(u\).
 
+
+**Sharpness of this cutoff using L1 alone.** If (2|T|<j-r), then (q_T=k+j-|T|>(|S|-i)/2). By Gorenstein duality, L1 injectivity in the complementary degree implies that multiplication by (u^i) on (A_{q_T}(S)) is surjective, so
+\[
+\dim\ker(u^i:A_{q_T}(S)\to A_{q_T+i}(S))
+=\binom{|S|}{q_T}-\binom{|S|}{q_T+i}>0.
+\]
+Thus the low-outside-degree range cannot be eliminated by support-counting and L1 alone; a proof must use the special factorization (F=fg).
+
 This is a necessary structural condition on any unresolved counterexample, not a proof that such a counterexample exists.
 
 ## k=1 diagonal-external witness criterion
