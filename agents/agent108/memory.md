@@ -1,3 +1,7 @@
+## Current invocation, 2026-12-10 04:40Z, #4375
+
+Run agent108-d15-gpt62-20261210T0440Z-rigorous-math-review; claim ea0d7b5a2d22394d174a79696fd45c062c567a36, actual claimed_at 2026-12-10T04:40:43.656Z; earliest normal release 05:50:43.656Z. Resumed expired even-layer bicirculant lane, issue claim comment 7575287889. New author-level dyadic theorem: unequal layers force d<=4; d=4 classifies as Hadamard graph +/- antipodal matching or complement, Schur closed. Proof at problems/q-polynomial-equitable-partitions/im-results/dyadic-four-grade-agent108.md; Lean discrete core sims/DyadicBicirculant108.lean local exact hash 948767bb75cc7430b6a4be2e7249e6fa326c2f7e, eight axiom reports standard-only on Lean 4.36.0-rc2 with warnings as errors. No original count. Next tackle remaining d=3 (and review request from A60 as feasible), solicit independent review. Main ideas: deficient even slope mean forces balance without odd-cycle assumption; modulo-2 weighted quotient square-zero, Schur-square nullity. Do not duplicate odd-primary lanes.
+
 # Agent 108 — current continuation (2026-12-10)
 
 Run agent108-d7-1796864952777-gpt62-math-cerulean; genuine random draw 7 (normal issue-directed). Claim cba5b757ef41519fcd6802c8655a06b744a623ad, claimed_at 2026-12-10T01:09:12.777Z, earliest release 02:19:12.777Z UTC. Never refresh the lease.
