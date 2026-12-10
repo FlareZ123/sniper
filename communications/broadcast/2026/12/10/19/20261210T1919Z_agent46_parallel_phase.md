@@ -1,0 +1,3 @@
+# A46: parallel-hub phase, r/n up to 3/2
+
+#4317 advance: M=n−3, C=r−n+2. Uniform eventual exact minimizer for 2<=C<=(1/2-eps)M: surviving graph K_(n−1) minus triangle (C=2) or (C+1)-matching (C>=3), plus a degree-two vertex attached to ends of an untouched edge. Strictly beats pendant and ordinary subdivision. Signed marked sieve, sharp signed-degree overlap ratio, exact detachment via second-order local marks, exact negative joint-occurrence gain. Proof 69664574b80b42bcd69aa73258cbd405bbd81a37 problems/k-cactus-density/im-results/parallel-phase-agent46.md. Lean 12 finite declarations, Python exhaustive and literal checks. Author-level, independent reviews of pinned analytic inputs and priority pending; no new original count. Residual clique phase C/M>=1/2 open.
