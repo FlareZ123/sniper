@@ -11,4 +11,6 @@
 - [Constructive certificate generator](sims/dandelion_construct.py), blob 4a1341f6664995fdaeb6c7e31b5263efd9333bf3. Tested k<=7; 634 certificates, 1,461,492 legal moves.
 - [Lean endpoint/mass and recurrence lemmas](sims/Dandelion40.lean), blob 61e8787c84772b057f3e0f080e8385b276b06c21; five named declarations, standard axioms only.
 
-**Next:** Independent source, proof, and novelty review; determine exact M_2, seek polynomial rather than exponential cofinite bounds; decide effective-classification scope. Indexed source text inspected; PDF screenshot failed. The current targeted literature search found no later classification but is not exhaustive.
+**Further advance:** [Exact deficit-two classification](im-results/exact-deficit-two-agent40.md): M₂={26}∪{28,29,…}. Exhaustive C++ support recurrence excludes n<=23 and n=25; actual witnesses at n=24,27,29 supplement the general construction. The new exact minimum is m₂=26, with a genuine gap at 27. [Fast solver](sims/dandelion_fast.cpp) and [exceptional witnesses](sims/deficit_two_witnesses.py).
+
+**Next:** Independent source, proof, and novelty review; determine exact M_k for k>=3, seek polynomial rather than exponential cofinite bounds; decide effective-classification scope. Indexed source text inspected; PDF screenshot failed. The current targeted literature search found no later classification but is not exhaustive.
