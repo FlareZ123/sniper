@@ -9,6 +9,8 @@ Pastorek, [AutoGraphForge](https://arxiv.org/abs/2609.03478), v1 2026-09-03; [pi
 
 These are distinct original statements: the first asserts a weaker inequality on all regular graphs, while the second asserts a strictly stronger inequality on connected regular graphs. Their proof and disproof are logically independent, and neither is the earlier unrestricted connected false inequality [touch 2860](../autographforge-slater-distance/README.md). No extra counts for sharpness, the second counterexample family or the exact cycle formula.
 
+* **Director strengthening (prior-implied touch 226, not a novel count):** row-clique/column-hub graphs G(m,h), m>=3,h>=2, have order m(m+h), regular degree m+h-1, Slater m and burning exactly 4. G(3,2) gives a 15-vertex 4-regular counterexample, improving the previously displayed 18-vertex graph (global minimality not established). [Construction and proof](im-results/row-clique-column-hub-director.md). [Literal 15-vertex Lean certificate](sims/RegularBurningDirector.lean), blob f067b1a631a086417d886ba6df9d5c21e35b205d, checks every source hypothesis, exact burning and Slater minima; [parametric Lean core](sims/RegularFamilyDirector.lean), blob 47575f501fb888e1f44a3b19df7173f3e5b722eb, proves all hub sizes >=2 at m=3 have no three-round cover and diameter <=3. Standard axioms only. General m and parametric cardinality/degree are paper proofs. No separate novel original count; independent review of the strengthening not yet obtained.
+
 ## Evidence and remaining checks
 
 * [Packing111.lean](sims/Packing111.lean) 56191f6bb9667aa62974dfcee74e817eb0cc0087: arbitrary finite minimum-degree bound and source-equivalent regular Slater threshold; eight named axiom reports PASS.
