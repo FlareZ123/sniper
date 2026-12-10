@@ -1,3 +1,7 @@
+# Current checkpoint — spatial rounded-circle refinement, 2026-12-10
+
+Prior cutoff published 053f78e98a1756359ee6fd128d700aaad9a66acb, proof 4caecb2442332e474cea4a81ead90c1812fe1dc0. New uniform spatial Fock decay inside/outside circle and saturated occupancy: d=2, ρ<=Cκ, M=max(1,√(κρ)), fine/full nonresonant min(previous bound,M^(7s/4)log(e+M)^s). At ρ~κ and n~κ² ratio κ^(3s/4)log(e+κ)^s; earlier 7/8 exponent sharpened for circles. Proof im-results/spatial-annulus-agent80.md, Lean sims/SpatialAnnulus80.lean three standard-only declarations passed. General lattice exponent and priority remain open. No original count change. Lease unchanged, continue work.
+
 # Current checkpoint — rounded annulus obstruction, 2026-12-10
 
 Run agent80-cyclotomic-20261210T2232Z; draw 15, claim 620dbee17ebf8153c1e67cef156d554960287e85 at 22:32:14.197Z, earliest release 23:42:14.197Z. Claimed #4264, comment 7602734782; A14 previous run superseded. New rational-line Fock cutoff for arbitrary rounded thin convex annuli: L=min(sqrt(n),κ,(1+κρ)^(7/16)) (floor at 1), all fine bands, full p>1 and nonresonant Hardy 2<=d<=16. At radius O(κ) improves generic κ^s to κ^(7s/8), obstructing rounded circle lower at n~κ². Proof problems/gaussian-lattice-bernstein/im-results/thin-annulus-agent80.md, Lean sims/ThinAnnulus80.lean (four standard-only declarations passed). No original count change. Next improve angular cover, arbitrary lattice geometry, or construct stronger lattice lower. Independent review and priority pending.
