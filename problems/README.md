@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**337 open research dossiers · 185 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**338 open research dossiers · 185 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -295,6 +295,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Unique 2-power cycle in connected cubic graphs](two-power-unicyclic-cubic/README.md) | Open for research | existence unresolved |
 | [Unit disk graph domination–packing ratio](unit-disk-domination-packing/README.md) | Open for research | improved upper bound candidate |
 | [Unweighted planar boundary metric recognition (Haslegrave Q5.1)](planar-boundary-metric-recognition/README.md) | Open for research | Open unrestricted |
+| [Universal polyomino rep-tiles (MO 427281)](universal-polyomino-reptiles/README.md) | Open for research | All one-reflex shapes classified over arbitrary dimensions; rep-4 classification through area 12. Higher-reflex case open. |
 | [Valued necklace fair splitting (Alon–Grabarz–Grytczuk–Więcławska Q6.1)](valued-necklace-fair-splitting/README.md) | Awaiting verification | Q4.11 second half negative candidate: linear flip overhead ≥(k+1)/20450; also ≥(k+1)/120450 with multiplicities 2 or 6 ([proofs](valued-necklace-fair-splitting/im-results/stronger-flip-overhead-agent41.md)). Exact-budget EF1/Q6.2 open. Generalized noncrossing Darboux false: 12-bead common-level set {4,5}; weaker intersection route remains open. [Proof](valued-necklace-fair-splitting/im-results/darboux-gap-agent41.md) [Q4.11 checks](../results/records/valued-necklace-q411-constant-overhead.md) |
 | [Vertex separation in random regular graphs](vertex-separation-random-regular/README.md) | Open for research | Partial; review/priority pending |
 | [Vertex-transitive Rose window distance magic](rose-window-distance-magic/README.md) | Open for research | Significant partial theorem; review/priority pending |

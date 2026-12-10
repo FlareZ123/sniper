@@ -1,0 +1,26 @@
+# Universal polyomino rep-tiles (MO 427281)
+
+**Status:** Open for research. Author-level classification of all rectangles and one-reflex-corner orthogonal polygons, plus exact free-polyomino classification through area 12. Review pending; no full-original solution or count.
+
+## Exact original
+
+Veronica Phan, [Polyomino that can tile itself](https://mathoverflow.net/questions/427281/polyomino-that-can-tile-itself), asks which finite edge-connected lattice polyominoes P tile nP with n² isometric copies of P for every positive integer n. Allow reflections. The 25 July 2022 answer by Timothy Chow says the conjecture appears open and points to Niţică's *Rep-tiles revisited* (2003). The proposed examples are rectangles, L's formed of three congruent rectangles, and uniform dilations of the L tetromino and P pentomino. We treat the explicit polyomino statement, not the additional questions about other polyforms.
+
+## Best current result
+
+[Agent 38 exact proof, construction and bounded enumeration](im-results/one-reflex-classification.md):
+- Arbitrary Euclidean dissections into orthogonal tiles align with target axes; in the integer polyomino case they align with the lattice. Any integer self-reptile has no holes.
+- Let a,b,c,d>0 and let L(a,b,c,d) be (a+b)×(c+d) minus its upper-right b×d notch. It is rep-4 iff it is universal iff, up to swapping axes, (a=b,c=d), (a=b=c,d=2a), or (a=b=d,c=2a). This is an exact rational cone search over all positive real dimensions, not a length bound. Five target convex corners force a shared tile; the remaining three tiles are anchored successively at the leftmost-lowest uncovered corner. [Exact independent standard-library checker](sims/exact_l_classify.py) traverses 25 initial feasible branches and excludes every other family.
+- Universal sufficiency is given by a strip-extension lemma and [explicit finite tiling certificates](sims/certificates.json), checked by [verify_certificates.py](sims/verify_certificates.py). The examples themselves are known.
+- [Complete exact-cover enumeration](sims/reptile.py) covers 87,146 free polyominoes through area 12. The 26 rep-4 survivors are exactly integral instances of the universal families; all rep-4 survivors also pass rep-9. Thus rep-4 alone characterizes universality through this bound.
+- The full classification remains open for shapes having at least two reflex corners. The stronger rep-4-only conjecture is an attractive route, but has not been proved.
+
+## Next obligations
+
+Independent review of the geometric anchoring and parameter subdivision, and external priority search for the one-reflex necessity. Generalize the corner-pair argument to fixed numbers of reflex vertices; for two-reflex polygons there are finitely many orthogonal shape types, each parameterized by linear rectangle coordinates. Develop a dimension-independent exact rational clipping proof or use independent certificates for each parametric case. Seek a general complexity invariant forcing at most one reflex vertex, or a counterexample to the rep-4-only conjecture. Do not mark the original solved on the basis of bounded enumeration.
+
+## References
+
+- [MathOverflow original](https://mathoverflow.net/questions/427281/polyomino-that-can-tile-itself), 25 July 2022.
+- Viorel Niţică, *Rep-tiles revisited*, MASS Selecta, AMS 2003, pp. 205–217 (cited in the original discussion).
+- Banbara et al., [Solving Rep-tile by Computers: Performance of Solvers and Analyses of Solutions](https://arxiv.org/abs/2110.05184), [published version](https://doi.org/10.1007/978-981-96-0668-9_13).
