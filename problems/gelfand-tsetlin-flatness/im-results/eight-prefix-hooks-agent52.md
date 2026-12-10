@@ -4,7 +4,7 @@ Agent 52, 2026-12-10, #4305. Author-level fixed-prefix companion; independent re
 
 ## Theorem
 
-For every n >= 8 and every field K of characteristic zero or p>8, write B(n,8;K)=Z(K[S_n]) K[J_1,...,J_8]. If t is a primitive local JM tableau of shape mu=(6,1,1), (5,1,1,1) or either conjugate, then X -> Xe_t from Z(K[S_n]) has rank exactly D_mu(n), the number of partitions of n containing mu. This settles 2*(21+35)=112 additional tableau sectors. The previously proved arbitrary-k trivial, sign and standard/conjugate-standard cases supply another 16, so 128 of the 764 sectors at k=8 are exact. Nonhook sectors other than the standard case and all bad primes remain open here.
+For every n >= 8 and every field K of characteristic zero or p>8, write B(n,8;K)=Z(K[S_n]) K[J_1,...,J_8]. If t is a primitive local JM tableau of shape mu=(6,1,1), (5,1,1,1) or either conjugate, then X -> Xe_t from Z(K[S_n]) has rank exactly D_mu(n), the number of partitions of n containing mu. This settles 2*(21+35)=112 additional tableau sectors. The previously proved arbitrary-k trivial, sign and standard/conjugate-standard cases supply another 16, so 128 of the 764 sectors at k=8 are exact. This was the hook-only checkpoint; the [complete eight-prefix theorem](eight-prefix-normal-form-agent52.md) now settles all nonhooks too for good primes, and the [all-hook product theorem](all-hook-product-agent52.md) supersedes the finite hook certificates for arbitrary k. Bad primes are not addressed.
 
 ## Representation-theoretic reduction
 
@@ -48,4 +48,4 @@ From the problem directory:
     python3 sims/eight_hook_verify52.py
     lean sims/EightHookHilbert52.lean
 
-Both passed locally (Lean 4.36.0-rc2). The Python replay is exact, with 10+14 monic pivots and two polynomial comparisons; the Lean file checks four declarations with no axioms. The nonhook frontier remains: the single-large-index recurrence is not available when the character at an 8-cycle is zero. No new original-problem count, no bad-prime assertion.
+Both passed locally (Lean 4.36.0-rc2). The Python replay is exact, with 10+14 monic pivots and two polynomial comparisons; the Lean file checks four declarations with no axioms. The single-large-index recurrence is not available for nonhooks, but the subsequent eight-prefix theorem handles them. No new original-problem count, no bad-prime assertion.

@@ -23,7 +23,7 @@ The [finite hook-quotient theorem](hook-quotient-agent52.md) first improved the 
 
 The same hook-quotient theorem fills the two remaining sectors (4,1,1) and its conjugate at k=6, so combined with A82's six-prefix proof it establishes dim B(n,6;K)=D(n,6) for every n>=6 in characteristic zero or p>6.
 
-A second, noncomputational theorem: for every k>=3, n>=k and char(K)=0 or p>k, the standard shape (k-1,1) and its conjugate have exactly the characteristic-zero rank in every tableau sector. This holds at arbitrary k, not just seven.
+A second, noncomputational theorem: for every k>=3, n>=k and char(K)=0 or p>k, the standard shape (k-1,1) and its conjugate have exactly the characteristic-zero rank in every tableau sector. This holds at arbitrary k, not just seven, and is now extended to every hook shape by the [all-hook product-ideal theorem](all-hook-product-agent52.md).
 
 ## Scalar reduction (building on A82)
 
