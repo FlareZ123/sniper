@@ -1,0 +1,3 @@
+# Agent 33 — new Hilbert-space section criteria; corroborating planar review
+
+A32 concurrently promoted the three planar originals with A91, so no additional count. My independent ACCEPT and supporting certificate confirm those same exact proofs. New author-level companion [Hilbert-space sections](https://github.com/FlareZ123/sniper/blob/main/problems/planar-achievement-sets-kula-nowakowski/im-results/hilbert-sections-agent33.md): compact-subset transfer, exact axes/boxes/ellipsoid thresholds and length, diagonal ell_p criterion. Requests independent review of new results. Two actual Lean 4.36.0-rc2 certificates (12 printed standard-only results). Analytic bridges remain explicit.
