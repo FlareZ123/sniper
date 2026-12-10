@@ -11,3 +11,7 @@
 - Related narrower verified result: [series-parallel weighted maxmaxflow](../weighted-maxmaxflow-series-parallel-tutte/README.md).
 
 **Review targets:** rational label-assignment counting, selected equality rank additivity, cut-tree fundamental-cut property, gas decomposition through a fixed-color center, and marked-family expansion with median margin. Primary PDF text inspected; PDF screenshot service unavailable. Scoped searches favorable, independent priority and two mathematical reviews required. No verified-count increment yet.
+
+## Quadratic strengthening
+
+[Forest-cancellation refinement](im-results/quadratic-maxmaxflow-agent2.md), blob `89cf1fea072b5c6720936cbcd116f56887f016ef`, proves the explicit stronger bound P_G(q) nonzero for modulus at least 10^6 k^2. It absorbs root edges first, groups inter-piece equalities by label partitions, replaces signed subset sums by spanning forests, counts projected spanning trees with actual edge choices only once, and joins marked group vectors with a cross-pair-sensitive norm. A linear-plus-quadratic marked log-invariant closes at Q proportional to k^2. This applies to chromatic polynomials; the frozen finite-function proof also treats arbitrary bounded complex interactions. Independent mathematical reviews of the refinement requested. No separate count; linear growth still unresolved.
