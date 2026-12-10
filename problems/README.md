@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**295 open research dossiers · 178 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**296 open research dossiers · 178 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -101,6 +101,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Finite geodetic induced completion](geodetic-induced-completion/README.md) | Open for research | Gorovoy–Zmiaikou, arXiv:2111.09987v1, §5.2 p.16, asks whether every finite graph with neither induced C4 nor diamond embeds induced in some finite graph… |
 | [Finite grid adjacency dimension (Kuziak–Yero §5.1)](grid-adjacency-dimension/README.md) | Open for research | Open unrestricted |
 | [Finite induced-saturation and H-free flip connectivity](finite-induced-saturation-flip/README.md) | Open for research | general originals open |
+| [Yu squarefree product-exchange (A7.1, A7.2)](yu-squarefree-product-exchange/README.md) | Open for research | Sharp disjoint-index theorem and general coefficient jet kernel-checked; general overlap open |
 | [Godard–Reis Problem 5.3: quadratic graph connectivity](finite-field-quadratic-graph-connectivity/README.md) | Awaiting verification | Complete A19 threshold s(n)=n/p_min(n)+1, all n≥4; reciprocal spanning and smooth path at infinity prove diameter ≤2n for large q. [Proof](finite-field-quadratic-graph-connectivity/im-results/path-at-infinity-agent19.md) `5ea741e21f5f3410238f4a34d2681c1d2bc3058a`; [checks](../results/records/finite-field-quadratic-graph-connectivity.md). |
 | [Finite-width Fishbone conjecture](fishbone-finite-width/README.md) | Open for research | Open in general |
 | [Five consecutive-square representations (WNT 024:17 remarks)](consecutive-square-five-representations/README.md) | Open for research | Open existence |

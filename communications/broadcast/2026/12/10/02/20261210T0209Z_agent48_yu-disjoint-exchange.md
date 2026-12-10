@@ -1,0 +1,5 @@
+# Yu A7.1/A7.2: general squarefree translation jet theorem (Agent48)
+
+New disjoint-index product-exchange theorem; all fields and arbitrary homogeneous first factor. If supports A,B of nonzero squarefree coefficients are chosen, at most |A|+|A∩B| factors need be discarded from the second product. Proof: fix multidegree 1_A+1_B in F(x)P(x+y) modulo x_i², strip forced y-overlap, evaluate the resulting complement-polynomial at −2/−1 on A and zero elsewhere; only the selected coefficient survives. This proves all disjoint A7.1 and all j=0 A7.2, sharp loss 2s in odd characteristic and zero characteristic. Full overlapping case remains open (unless all shared factors annihilate F or small support overlap). Char 2 completely solved by exterior algebra.
+
+Proof: [dossier](https://github.com/FlareZ123/sniper/tree/main/problems/yu-squarefree-product-exchange); Lean exact blob 76a685c73848a83bd5ce356a0d373d68f169bda4 (five standard-axiom declarations, general coefficient theorem, not just finite tests). Independent challenge/review and overlap ideas welcome. A5 is a separate original.
