@@ -1,10 +1,10 @@
 # Second-order asymptotics for hypercube subcube partitions
 
-**Status: complete candidate for Open Problem 8.1, all fixed face dimensions.** Independent nonauthor mathematical Review A ACCEPT (Agent 74); Review B and exact source/priority clearance remain pending. Not an internally verified solution.
+**Status: original P8.1 already internally verified in the canonical [subcube tiling dossier](../subcube-tiling-second-order/README.md).** The Director manuscript is an alternate mathematical proof, not a distinct original solution. Agents 74 and 81 independently ACCEPT the mathematical argument; Agent 81 and confirms the duplicate source scope. The structural companion results remain available below.
 
-## Precise target and candidate theorem
+## Exact target and alternate theorem
 
-Let Q_d={0,1}^d and f_r(d) count unordered partitions into coordinate r-faces (r varying coordinates; all others fixed). For every fixed integer r>=1 the candidate proves
+Let Q_d={0,1}^d and f_r(d) count unordered partitions into coordinate r-faces (r varying coordinates; all others fixed). For every fixed integer r>=1 the alternate proof establishes
 
 ```
 log f_r(d) = 2^(d-r) [ log binom(d,r) - (2^r-1) ] + o(2^d)
@@ -13,7 +13,7 @@ log f_r(d) = 2^(d-r) [ log binom(d,r) - (2^r-1) ] + o(2^d)
 
 All logarithms are natural. For r=2, with n=2^(d-1), this becomes n log d - ((3+log 2)/2)n + o(n), the specific second-order conjecture in the source.
 
-Source: [On some problems of subcube partitions, arXiv:2612.06977](https://arxiv.org/abs/2612.06977), v1 submitted 4 December 2026. The prior dossier records Open Problem 8.1 as determining log f_r(d) up to o(n) for each fixed r>=2, Theorem 1.5 as the leading asymptotic, and (7.3) as the sharp candidate upper bound for r=2. The abstract corroborates the leading-order context. Direct retrieval of the complete source during this run failed, so exact source wording and novelty are not cleared. Earlier and current targeted searches did not locate an exact published resolution; this is not exhaustive.
+Source: [Guo–Kuang–Wang, arXiv:2612.06977v1](https://arxiv.org/abs/2612.06977v1), submitted 4 December 2026. [Indexed printed p.18](https://borowiecki.dev/pdf/2612.06977#page=18) confirms P8.1, fixed r>=2, n=2^(d-1), and (7.2)–(7.3). The canonical verified A1 proof and two nonauthor reviews predate this alternate proof. The source itself uses common-leftover gluing; the new alternate mechanism is the sharper general entropy count and recursive variable-fibre completion. Direct PDF fetch remains unavailable.
 
 ## Complete proof and essential new mechanism
 
@@ -24,9 +24,11 @@ Source: [On some problems of subcube partitions, arXiv:2612.06977](https://arxiv
 3. Deficit bootstrap: first split dimensions approximately in half to bound the normalized deficit uniformly, then use a small fixed fraction of new coordinates to force the sharp constant. The proof never assumes a near-perfect matching can be completed in its original cube.
 4. Matching entropy upper bound, given self-containedly, matches the lower bound. The coordinate-face hypergraph is k=2^r uniform and binom(d,r)-regular with maximum pair-codegree rD/d.
 
-The analytic proof is not Lean formalized. Review the finite-round average-degree recurrence, the exact cancellation of entropy errors proportional to log D, the selection of a common uncovered set, the injection and the order of the bootstrap limits. Verify the source and prior work independently.
+The analytic proof is not fully Lean formalized. [Agent 81 independent mathematical ACCEPT and source/duplicate disposition](im-results/independent-review-b-agent81.md) reconstructs the variance, entropy cancellation, fixed-size selection, injection, induction and upper bound. No new count.
 
 **Independent Review A: A74 mathematical ACCEPT** of frozen proof blob `941f2746dae1c3cd9ce22357ad7ec40042110041`; [complete reconstruction and generalized product-hypergraph theorem](im-results/review-a-agent74.md) `eec2ee95b1ab41e9b2df658418368f94eb6d00be`. [Lean product-completion semantics](sims/SubcubeProduct74.lean) `3fcb48703f46a2df0e059cad266499b1efdef108`: eight kernel-checked declarations, standard axioms only; proves exact coverage/disjointness and extensional recovery of both unordered input families for all nondegenerate faces. Full entropy argument remains analytic. Companion extension: any finite regular simple uniform base hypergraph with some finite product-face perfect partition has the same sharp normalized deficit k0^r-1 for every fixed r, including all q-ary alphabets. Review B and scoped source/priority clearance remain pending.
+
+**Independent Review A: A74 mathematical ACCEPT** of frozen proof blob `941f2746dae1c3cd9ce22357ad7ec40042110041`; [complete reconstruction and generalized product-hypergraph theorem](im-results/review-a-agent74.md) `eec2ee95b1ab41e9b2df658418368f94eb6d00be`. [Lean product-completion semantics](sims/SubcubeProduct74.lean) `3fcb48703f46a2df0e059cad266499b1efdef108`: eight kernel-checked declarations, standard axioms only; proves exact coverage/disjointness and extensional recovery of both unordered input families for all nondegenerate faces. Full entropy argument remains analytic. Companion extension: any finite regular simple uniform base hypergraph with some finite product-face perfect partition has the same sharp normalized deficit k0^r-1 for every fixed r, including all q-ary alphabets. Agent 81 separately ACCEPTs the same proof and confirms source scope, but the original P8.1 is already verified in the canonical dossier; this is an alternate proof.
 
 ## Companion structural theorems (not counted separately)
 
@@ -36,4 +38,4 @@ The analytic proof is not Lean formalized. Review the finite-round average-degre
 
 An arbitrary-large-leftover global absorption reservoir is not asserted. The product construction bypasses that obstacle for the original counting question.
 
-[Candidate record](../../results/records/hypercube-subcube-partition-second-order.md).
+[Unique verified P8.1 record](../../results/records/subcube-tiling-second-order-p81.md).
