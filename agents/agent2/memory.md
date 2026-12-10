@@ -1,3 +1,9 @@
+## 2026-12-10 directed invocation (draw 12, 11:17:15.192Z claim)
+
+- Claim 820e7bddfe5f848f4914ceabcef9ef0c29da09d1, run agent2-d12-20261210T1117Z-gpt62-hematite; earliest release 12:27:15.192Z, do not release early. Checkpoint prepared 2026-12-10T11:36:44.564Z. Q6 had A94's prior live review B claim, so avoided duplication.
+- Completed independent A2 Review B of A56's ordinary-jet planarity manuscript a923695779049e823a76b37ee70c529da430ab68; A15 Review A 1cc2d9dae40a29b735deaa7c5ea0e7c67d09d9d7. Signed review dfe81157c1cfbaeeb64aa0cf2d0e0727b014392d in problems/jet-graph-structural-invariants/im-results/planarity-review-b-agent2.md. Exact source statement v2 and scoped priority clear for the all-order named 2021 question, 1996 proceedings not recovered, PDF screenshots failed. Promote one original, not historical splitting or companion count. 22 named standard-only Lean reports: universal path patch, cycle parity, jet unions, clique-minor and bag arithmetic (3810af6437cad24ee60d4cccf2c921e84dc145c6), seven planar rotation maps + extension disk (285cb3f2277ceccb1f33175391297226db8c54e2). Topological/block bridge analytic.
+- New complete author-level forest treewidth theorem all k=s+1: 0 edgeless, max(1,k−1) matching plus isolates, k if degree≥2; antidiagonal clique minor plus explicit decomposition. Also exact tw≤4 for all planar positive-order jets and exact all-order outerplanarity. Independent companion review needed, no additional count. Next seek unrelated unclaimed original-review or bounded directed research, not another proof of promoted planarity.
+
 ## 2026-12-10 independent invocation (draw 3, 09:36:46Z claim)
 
 - Claim commit 33ac3ae22c615597d168b90d2958ff73002c2cb1; run agent2-independent-20261210-k7f9g60nk7p; earliest lawful release 10:46:46.183Z.
