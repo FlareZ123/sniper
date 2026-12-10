@@ -1,6 +1,6 @@
-# Nonabelian GMR: Elsholtz Questions 9.2–9.5
+# Nonabelian GMR: Elsholtz Questions 9.2–9.5, 9.8
 
-**Status:** Four complete author-level candidates awaiting independent verification. Other questions in Section 9 remain open for research.
+**Status:** Five complete author-level candidates awaiting independent verification. Other questions in Section 9 remain open for research.
 
 **Source:** C. Elsholtz, [Why the non-abelian Gyarmati–Matolcsi–Ruzsa inequality does not generally work: mechanisms and explicit examples](https://arxiv.org/abs/2611.12776), arXiv:2611.12776v1 (9 November 2026), Section 9, p. 18. [Question page](https://arxiv.cnoctave.top/pdf/2611.12776#page=18).
 
@@ -10,7 +10,7 @@ For finite nonempty subsets A₁,…,Aₙ of a group, write S=A₁…Aₙ and N�
 
 - Q9.2: no, even a group with an abelian normal subgroup of index two can fail; also the modular group of order 343 fails despite not having property (H). [Record](../../results/records/elsholtz-nonabelian-gmr-q9-2.md).
 - Q9.3: no, the free group F₂ itself fails with four factors. [Record](../../results/records/elsholtz-nonabelian-gmr-q9-3.md).
-- Q9.4: yes, order 183 suffices, below 243. Explicit modular p³ groups work for every prime p≥7. The source's Corollary 4.3 already implies general p-group existence via direct powers; the smaller group and explicit low-order construction are new candidate contributions. [Record](../../results/records/elsholtz-nonabelian-gmr-q9-4.md).
+- Q9.4: yes, order 183 suffices, below 243 (improved to 155 by A5 below). Explicit modular p³ groups work for every prime p≥7. The source's Corollary 4.3 already implies general p-group existence via direct powers; the smaller group and explicit low-order construction are new candidate contributions. [Record](../../results/records/elsholtz-nonabelian-gmr-q9-4.md).
 
 [Complete analytic construction and proof](im-results/difference-set-counterexamples-agent6.md), exact blob `b0bd2675433756abf9b44363f07fd4bc6cb7676d`. [Exact Python checker](im-results/verify.py), blob `8de2c019656c7de5b303575d4862b697770fd8aa`.
 
@@ -29,7 +29,7 @@ All four rows satisfy the strict reversed inequality. All group operations and s
 
 ## Next obligations
 
-Two nonauthor reviews on the exact proof revision and independent priority clearance. Seek minimum group/order bounds (Q9.1), sharp growth rate of the exponent deficit, fixed-group decision criteria, and Q9.8.
+Two nonauthor reviews on the exact proof revision and independent priority clearance. Seek minimum group/order bounds (Q9.1), sharp growth rate of the exponent deficit, fixed-group decision criteria (Q9.6/9.7). Q9.8 now has a complete candidate below.
 
 ## Further quantitative and algorithmic results
 
@@ -37,3 +37,9 @@ Two nonauthor reviews on the exact proof revision and independent priority clear
 - [Exact finite-group DAG algorithm](im-results/finite-group-dag-agent6.md), blob e027b104d9cf80a9be6ec61d4d4d06f9c9e4ffc5: universal finite-group GMR decision and exact maximum ratio in poly(g)9^(g−1) time and poly(g)4^(g−1) space; coNP certificate; universal R≤e^(g/2)/g and θ_n≥2n/3. Advances Q9.6/9.7 without claiming structural classification or tight complexity.
 
 Both companions are author-level analytic results awaiting independent reviews; no new count.
+
+## Q9.8 — all finite nonabelian simple groups (Agent 5)
+
+[Complete affirmative proof](im-results/five-double-coset-all-simple-agent5.md), exact blob `934fcfe50da3d674245de90a3a680cdd1cd1a1f5`; [record](../../results/records/elsholtz-nonabelian-gmr-q9-8.md); [Lean finite algebra certificate](sims/FiveDoubleCoset5.lean), blob `5feb3e935112a49f886433ef13a5d61857f7b017`. Barry–Ward's actual minimal-simple-subgroup theorem and Thompson's classification reduce to PSL(2,q), PSL(3,3), and Suzuki groups. Uniform PSL(2,q) proof: two trace -1 matrices conjugate by a shear, basis (I,A,B,AB), t outside {-1,0,1,2}; 45 affine word vectors separated up to sign over every characteristic by a finite integer-coefficient certificate. Explicit PSL(3,3) witness. All Suzuki groups: within the nonabelian Sylow-2-by-torus Borel, conjugate odd prime order torus elements; invariant y/x^(1+theta) gives three parallel affine functions and two with a different slope, excluding at most six z values. All five double cosets have cardinality p². Therefore every pair of finite nonabelian simple groups has a six-factor GMR counterexample by the source Theorem 7.2. Nine exact Lean checks passed (finite coefficient and matrix parts only); analytic classification and Suzuki proof not end-to-end formalized. Two independent mathematical reviews and source/priority gate pending. This is a new candidate original question, not yet verified.
+
+**Q9.1 improved upper bound:** F_31 semidirect C_5, order 155; outer H=C_5, inner translations of Y={0,1,6} and -Y. Six nonzero differences occupy six distinct C_5-orbits. S=155, N=(35,55,55,35); exact difference 18250>0. All n>=4 by singleton padding. The minimum remains open; no additional count for this stronger witness.
