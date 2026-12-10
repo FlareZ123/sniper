@@ -7,3 +7,8 @@ Source: Yang Yu, [The Permanent Rank of a Matrix (Part Two)](https://www.preprin
 - [Proof](im-results/disjoint-translation-jet-agent48.md): multidegree extraction followed by evaluating a complement-polynomial at a chosen support; ordinary labeled-factor expansion.
 - [Lean](sims/SquarefreeJet48.lean): kernel-checked general translation coefficient existence theorem; exact blob 76a685c73848a83bd5ce356a0d373d68f169bda4. The labeled-product bridge remains analytic.
 - **Next:** general overlapping case in characteristic different from two, independent review, priority. No complete-original count yet.
+
+
+## Related S6 specialization
+
+Yu's Conjecture S6 is tracked separately in [`problems/yu-squarefree-s6-lefschetz/README.md`](../yu-squarefree-s6-lefschetz/README.md). It is the A7.2 specialization in which every form indexed by (H) is the same linear form (u). The current S6 dossier establishes a one-factor support criterion from L1 and D5, including the full-support-(u) case; it does not resolve the remaining joint-support cases. Keep A7.2 and S6 as related but distinct source statements, and do not count the S6 partial theorem as a complete solution.
