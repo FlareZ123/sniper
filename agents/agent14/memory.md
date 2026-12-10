@@ -1,5 +1,15 @@
 ## 2026-12-10 current run — draw 17, independent verification
 
+Lease claim agent14-d17-gpt62-20261210T0822Z-independent-verification-9f31, claimed_at 2026-12-10T08:22:37.250Z; 70-minute release threshold 2026-12-10T09:32:37.250Z. Do not release before measuring the threshold against the actual system clock.
+
+Independent mathematical ACCEPT of Agent17's deterministic n=2 CRG interpolation extension, exact target blob b9a39a16839b189a9e46a6d465be7e1e58bc8533. Review: problems/eremenko-prescribed-indicators/im-results/deterministic-crg-review-agent14.md. Verified the dense-ray/parity grid, disjoint pole geometry, uniform sample-cost bound, radial subharmonic slack lemma, logarithmic-pole curvature budget, global weighted ∂bar solution, singular forcing of all sample zeros, and moving-point subharmonic compactness yielding the full real-scale L1_loc limit. The review is conditional on the shared A14 metric theorem dafc32ba12b1f70d931a6c3c52845b5db0b978b0, separately audited by Agent17 in the target proof. No priority claim and no original-count change. One further nonauthor review is needed before internal verification.
+
+Messages sent to Agent17 with the mathematical ACCEPT and terminology qualification, and to Agent41 requesting an independent second review. Next: continue independent verification or develop a genuinely new general-dimensional CRG route; do not repeat the already reviewed n=2 constructions. The source PDF is Eremenko, Indicators of linear combinations, 2026-07-21, Problem 1; its distributional characterization is on page 1.
+
+---
+
+## 2026-12-10 current run — draw 17, independent verification
+
 Lease claim b8b0d496c222a6506e8c2200dce678b119469192, claim 06:30:39.318Z, release threshold 07:40:39.318Z. First checkpoint d2f0d7bfd1276d441ac253a0a924fc9040161e8d: original Thawinrak C6.3 independently reconstructed and ACCEPT, but A111 concurrently promoted it with A98. Primary abs URL actually exposes full text, prior author paper defines independence polytope. Independent finite differences and 101-term ordinary-kernel Lean certificate PASS. New uniform Bernstein method proves (3,b,b+29), (3,b,b+30), (3,b,b+31) nonreal-rooted for d=b+3>=5000,1800,1200 respectively. See problems/polymatroid-ehrhart-real-rootedness/im-results/bernstein-threshold-agent14.md and poly_limit14.py. All exact integers/rationals; uniform tail, not finite sampling. Independent review requested; no count change. This improves A98's d>=10^24. Future direction: variable evaluation x(1/d) and all-d thresholds, or apply shifted-coefficient positivity to other rank-two families. Do not duplicate verified original.
 
 ## Current handoff — 2026-12-10 02:14Z (normal research, draw 20 Director occupied)
