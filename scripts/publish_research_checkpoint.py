@@ -446,6 +446,138 @@ def make_portfolio_append(old, new):
     return plan
 
 
+# The unfinished-work portfolio introduced a shared numeric summary. Unlike
+# arbitrary prose, these two counters are derived from the open dossier rows
+# and the result-record scoreboard, respectively.
+COMPACT_COUNT = re.compile(
+    rb"(?m)^\*\*(0|[1-9][0-9]*) open research dossiers \xc2\xb7 "
+    rb"(0|[1-9][0-9]*) complete candidates awaiting verification\.\*\*(?= |$)"
+)
+
+
+@dataclass(frozen=True)
+class CompactPortfolioReplay:
+    edits: tuple
+    insertions: tuple
+    candidate_delta: int
+
+
+def compact_portfolio(data):
+    """Recognize the current one-row-per-dossier format, not a legacy catalog."""
+    lines, records = record_lines(data, "problems/README.md")
+    start, end = min(records), max(records) + 1
+    matches = list(COMPACT_COUNT.finditer(b"".join(lines[:start])))
+    require(len(matches) == 1 and len(list(COMPACT_COUNT.finditer(data))) == 1,
+            "Expected one compact portfolio count line")
+    order, rows = [], {}
+    for i in range(start, end):
+        row = lines[i]
+        m = re.match(rb"^\|\s*\[[^\]]+\]\(([a-z0-9][a-z0-9-]*)/README\.md\)", row)
+        require(m is not None and row.endswith(b"\n"), "Noncanonical compact portfolio row")
+        slug = m.group(1)
+        require(slug not in rows, "Duplicate compact portfolio dossier")
+        order.append(slug)
+        rows[slug] = row
+    return b"".join(lines[:start]), order, rows, b"".join(lines[end:]), matches[0]
+
+
+def compact_open_count(rows):
+    count = 0
+    for row in rows.values():
+        pipes = [m.end()-1 for m in re.finditer(rb"(\\*)\|", row)
+                 if len(m.group(1)) % 2 == 0]
+        if row[pipes[1]+1:pipes[2]].strip() == b"Open for research":
+            count += 1
+    return count
+
+
+def set_compact_counts(prefix, count, opened, candidate):
+    require(opened >= 0 and candidate >= 0, "Compact portfolio counters would become negative")
+    for field, value in ((2, candidate), (1, opened)):
+        i, j = count.span(field)
+        prefix = prefix[:i] + str(value).encode("ascii") + prefix[j:]
+    return prefix
+
+
+def compact_rows(data, plan):
+    prefix, order, rows, suffix, counts = compact_portfolio(data)
+    for slug, old, new in plan.edits:
+        require(rows.get(slug) == old, "Changed or missing compact portfolio row: " + slug.decode())
+        if new is None:
+            del rows[slug]
+            order.remove(slug)
+        else:
+            rows[slug] = new
+    for slug, row, anchor in plan.insertions:
+        require(slug not in rows, "Compact portfolio dossier already registered: " + slug.decode())
+        require(anchor is None or anchor in rows, "Compact portfolio insertion anchor disappeared")
+        pos = len(order) if anchor is None else order.index(anchor)
+        order.insert(pos, slug)
+        rows[slug] = row
+    require(bool(order), "Cannot replay an empty compact portfolio")
+    return prefix, order, rows, suffix, counts
+
+
+def make_compact_portfolio_replay(old, new, touched, candidate_delta, prepared_candidate):
+    """Exact pure row edits/insertions/removals plus validated derived counters.
+
+    A dossier may be newly visible in this unfinished index even when its
+    directory predates the registration. Every edited slug must have a touched
+    problem tree, so the existing whole-dossier guard protects its evidence.
+    The insertion anchor is a unique live dossier identity, not adjacent prose.
+    """
+    try:
+        a, ak, ar, az, ac = compact_portfolio(old)
+        b, bk, br, bz, bc = compact_portfolio(new)
+    except (ValueError, UnicodeError):
+        return None
+    if az != bz or set_compact_counts(a, ac, 0, 0) != set_compact_counts(b, bc, 0, 0):
+        return None
+    if [k for k in ak if k in br] != [k for k in bk if k in ar]:
+        return None
+    edits = tuple((k, ar[k], br.get(k)) for k in ak if ar[k] != br.get(k))
+    insertions = []
+    anchor = None
+    for k in reversed(bk):
+        if k in ar:
+            anchor = k
+        else:
+            insertions.append((k, br[k], anchor))
+    insertions.reverse()
+    if not edits and not insertions:
+        return None
+    if not ({e[0] for e in edits} | {e[0] for e in insertions}) <= touched:
+        return None
+    open_delta = compact_open_count(br) - compact_open_count(ar)
+    opened, candidate = int(bc.group(1)), int(bc.group(2))
+    # A historically stale parent counter is not mathematical evidence.
+    # Accept only the exact row/record delta or a corrected absolute total.
+    if opened not in (int(ac.group(1)) + open_delta, compact_open_count(br)):
+        return None
+    if candidate not in (int(ac.group(2)) + candidate_delta, prepared_candidate):
+        return None
+    plan = CompactPortfolioReplay(edits, tuple(insertions), candidate_delta)
+    prefix, order, rows, suffix, counts = compact_rows(old, plan)
+    require(set_compact_counts(prefix, counts, opened, candidate)
+            + b"".join(rows[k] for k in order) + suffix == new,
+            "Prepared compact portfolio cannot be reconstructed exactly")
+    return plan
+
+
+def replay_compact_portfolio(data, plan, scoreboard):
+    prefix, order, rows, suffix, counts = compact_rows(data, plan)
+    _, pending, _ = result_records.counter_matches(scoreboard)
+    candidate = int(pending.group(2)) + plan.candidate_delta
+    revised = (set_compact_counts(prefix, counts, compact_open_count(rows), candidate)
+               + b"".join(rows[k] for k in order) + suffix)
+    compact_portfolio(revised)
+    before, after = anchor_counts(data), anchor_counts(revised)
+    require(all(n <= max(1, before[a]) for a, n in after.items()),
+            "Duplicate explicit catalog anchor introduced: problems/README.md")
+    return revised
+
+
+
 @dataclass(frozen=True)
 class CatalogRecordReplay:
     edits: tuple
@@ -920,8 +1052,19 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
             elif promotion_spec and path == LEDGER:
                 hunks = make_ledger_prepend(original, revised, promotion_spec[1])
             elif path in record_replay:
-                hunks = (make_catalog_replay(original, revised, path) if path in CATALOG_RECORD_INDEXES
-                         else make_record_replay(original, revised, path))
+                if records_layout and path == "problems/README.md":
+                    touched = {p.split("/")[1].encode() for _, p in changes
+                               if p.startswith("problems/") and p != path}
+                    try:
+                        _, pending, _ = result_records.counter_matches(read(prepared, ROOT))
+                        hunks = make_compact_portfolio_replay(
+                            original, revised, touched, scoreboard.candidate if scoreboard else 0,
+                            int(pending.group(2)))
+                    except (ValueError, UnicodeError):
+                        hunks = None
+                if hunks is None:
+                    hunks = (make_catalog_replay(original, revised, path) if path in CATALOG_RECORD_INDEXES
+                             else make_record_replay(original, revised, path))
                 if hunks is None and path == ROOT:
                     hunks = make_root_heading_replay(original, revised)
                 if hunks is None and path == "problems/README.md":
@@ -942,7 +1085,8 @@ def prepare(parent, prepared, agent, replay, guards, record_replay=(), promotion
                         # Every inserted record's own dossier participates in the
                         # normal touched-problem tree guard below. No new lock.
                         hunks = prepend
-                replay_mode = ("distinct-slug append" if isinstance(hunks, PortfolioAppendReplay)
+                replay_mode = ("compact portfolio rows and derived counts" if isinstance(hunks, CompactPortfolioReplay)
+                               else "distinct-slug append" if isinstance(hunks, PortfolioAppendReplay)
                                else "distinct-dossier catalog prepend" if isinstance(hunks, CatalogPrependReplay)
                                else "whole-heading account" if isinstance(hunks, RootHeadingReplay)
                                else "complete-record" if hunks else "strict-context fallback")
@@ -1046,6 +1190,8 @@ def build_tree(head, specs, guards, *, diagnostic_revisions=None):
                 revised = replay_catalog_records(current, hunks, path)
             elif isinstance(hunks, CatalogPrependReplay):
                 revised = replay_catalog_prepend(current, hunks, path)
+            elif isinstance(hunks, CompactPortfolioReplay):
+                revised = replay_compact_portfolio(current, hunks, read(head, ROOT))
             elif isinstance(hunks, PortfolioAppendReplay):
                 revised = replay_portfolio_append(current, hunks)
             else:
