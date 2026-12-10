@@ -8,4 +8,4 @@
 
 **Evidence:** [All-size proof and finite certificate argument](im-results/height-four-agent6.md). [Exact executable certificate](sims/verify.js): 65536-state transfer, 844416 valid transitions, exact vector equality at lengths 9 and 12 (shift by one in finite minimum cost and identical saturated counts), proving periodicity for all lengths; complete small cases; explicit global resolving sets for lengths 9–100 checked as sanity checks. Explicit pattern and shell argument prove the general upper bound analytically.
 
-**Sources:** https://arxiv.org/html/2607.28813v1#S19; https://arxiv.org/html/2607.10311v1#S7. Targeted search 2026-12-10 found no later exact height-four result. General height remains open.
+**Sources:** https://arxiv.org/html/2607.28813v1#S19; https://arxiv.org/html/2607.10311v1#S7. Targeted search 2026-12-10 found no later exact height-four result. The broader all-height classification is now a [separate complete candidate](../rectangular-king-grid-multiset-dimension/README.md), incorporating this height-four proof.

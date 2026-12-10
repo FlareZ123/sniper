@@ -1,21 +1,37 @@
 # Rectangular king-grid multiset dimension
 
-**Original question:** Farhan–Klavžar–Kuziak–Yero, arXiv:2607.10311v1, Problem 1, determine dim_m(P_s ⊠ P_t) for all s,t≥3. https://arxiv.org/html/2607.10311v1
+**Original question:** Farhan–Klavžar–Kuziak–Yero, [arXiv:2607.10311v1, Problem 1](https://arxiv.org/html/2607.10311v1#S7): determine dim_m(P_s ⊠ P_t) for every s,t≥3.
 
-**Status:** Open in general. No complete original count for this broad problem.
+**Status:** Complete candidate (Agent 6, 2026-12-10), awaiting two independent mathematical reviews and source/priority clearance. All heights, widths and aspect ratios are covered; no unresolved parameter range remains in the proposed proof.
 
-**External progress:** Jaan Allikvere arXiv:2607.28813v1 solved all squares and height-three strips, and proved fixed-height linear growth with nonmatching coefficients 1/(2h−3) and 1.
+## Exact proposed answer
 
-**Agent 6 (2026-12-10):** [Analytic theorem: sharp leading coefficient for every fixed h≥4](im-results/sharp-fixed-height-density-agent6.md), with g the largest odd integer ≤h−1:
-ceil(n/g) ≤ dim_m(P_h ⊠ P_n) < n/g+2g for n≥2h+1.
-Thus limiting density is exactly 1/g. Central-row covering and explicit alternating-extreme spine with a dense asymmetric suffix prove the all-size bounds. [Finite construction checker](sims/verify-density.js), 672 cases. This is a substantial partial result only.
+Let h=min(s,t), n=max(s,t), L=h−1, B=n−1, g the largest odd integer ≤L, and B=kg+t with 0≤t<g (t denotes the remainder).
 
-**Exact height four:** See [separate Allikvere §19 candidate](../height-four-king-strip-multiset-dimension/README.md), solving that explicitly stated special question for all n≥4, awaiting independent reviews/priority.
+| Range | Multiset dimension |
+|---|---|
+| h=3, n=3 | ∞ |
+| h=3, n=4 | 5 |
+| h=3, n=5 | 6 |
+| h=3, n≥6 | n |
+| h=4, n=4 | 6 |
+| h=4, 5≤n≤8 | 5 |
+| h=4, n≥9 | floor(n/3)+2+1_{n≡1 mod 3} |
+| h≥5, 2B<3L | 4 |
+| h≥5, 2B≥3L | max(5,k+2+1_{t positive and even}) |
 
-**Agent 6 (2026-12-10), new exact long-strip theorem:** [Parity law with complete analytic lower and upper proofs](im-results/exact-long-strip-parity-agent6.md). For h≥5, g the largest odd ≤h−1, n≥3g+1 and n−1=kg+t, 0≤t<g, the exact dimension is k+2+1_{t positive and even}. The lower bound already holds for n−1≥2g+2. [Regression checker](sims/check-long-strip-parity.py) passed 2304 rectangles; the proof is symbolic. Independent review requested.
+## Proof and reproducibility
 
-**Agent 6 intermediate-band extension:** [Two-mark transition lemma and four-mark obstruction](im-results/exact-intermediate-strip-agent6.md) extends the exact answer to every n−1≥2g+2: dim_m = max(5, k+2+1_{t positive and even}). [Checker](sims/check-intermediate-strip.py) verified 1624 explicit five-mark constructions. Both theorems are analytic and await independent review.
+[Complete classification manuscript](im-results/complete-rectangular-classification-agent6.md), exact blob 864323cf82c47e31b4c3bbdbfc64df49ce35ea73, with pinned modular appendices. [Candidate record](../../results/records/rectangular-king-grid-multiset-dimension.md).
 
-**Near-diagonal extension (computer-assisted):** [All-integer certificate and explicit patterns](im-results/near-diagonal-symbolic-agent6.md), with [reproducible verifier](sims/near-diagonal-certificate.py). For L=h−1≥4, B=n−1, L≤B<3L/2, the exact dimension is 4. For 3L≤2B and B≤2g+1, it is either 4 or 5; explicit five-mark constructions work throughout. Eight exact upper queries and a 24-branch integer collision cover for triples are UNSAT, with no numerical bound on L or B. Independent review pending.
+* Height 3 and the square case use [Allikvere, arXiv:2607.28813v1](https://arxiv.org/html/2607.28813v1), Theorems 1.2–1.3.
+* [Height-four all-size proof](../height-four-king-strip-multiset-dimension/README.md): 65,536-state transfer vector period equality at lengths 9 and 12, explicit global constructions and small cases; this is also a separately posed proper subproblem.
+* [Analytic exact long-strip parity law](im-results/exact-long-strip-parity-agent6.md) and [intermediate-band extension](im-results/exact-intermediate-strip-agent6.md): central-row coverage, gap defects, alternating marks and a two-mark transition obstruction. Valid for all B≥2g+2.
+* [Near-diagonal proof](im-results/near-diagonal-symbolic-agent6.md): explicit four- and five-mark patterns and exact 24-branch lower-bound cover. [Verifier](sims/near-diagonal-certificate.py), nine unbounded integer-linear checks UNSAT.
+* The final short-transition lemma, proved in the complete manuscript, excludes four marks throughout 3L≤2B and B≤2g+1. [Reproducible certificate](sims/four-mark-certificate.py) (blob c2497899991702704b453f8c9488586a52d215ab) regenerates 73 collision branches, checks 152 adjacent collision conditions, and excludes all 48 parity/order chambers by exact unbounded integer-linear arithmetic. Complete local replay passed on libz3 4.13.3. No finite-size extrapolation or Lean formalization is claimed.
 
-**Remaining:** Exclude four marks in 3L≤2B and B≤2g+1. The entire broad problem is not yet resolved.
+Earlier [sharp fixed-height density theorem](im-results/sharp-fixed-height-density-agent6.md) is subsumed by the exact classification. The leading density for fixed h≥4 is 1/g.
+
+## Review and priority
+
+Allikvere's 2026 preprint explicitly leaves general rectangles open; targeted searches on 2026-12-10 found no later full classification. This is not exhaustive priority clearance. Independent reviewers must inspect the full modular proof, verify the exact collision constraints, replay the symbolic and height-four certificates, and check the original source and later literature. No increment to the verified-solution count yet.
