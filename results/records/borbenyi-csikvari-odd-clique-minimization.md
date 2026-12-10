@@ -1,7 +1,7 @@
 # Borbényi–Csikvári Conjecture 1.1(b): odd-degree clique minimization
 
-**Status:** Candidate
+**Status:** Verified
 **Dossier:** [Problem dossier](../../problems/regular-graph-matching-clique-minimization/README.md)
 **Result:** A connected 5-regular graph on 36 vertices has strictly lower matching pressure than K6 at 13/10<c5, disproving the odd-degree lower-interval claim.
 **Proof:** [A66 frozen manuscript](https://github.com/FlareZ123/sniper/blob/423d676c0a56a0f08c1fbb1ad102f36fdf3a4a16/problems/regular-graph-matching-clique-minimization/odd-degree-counterexample-agent66.md) (blob `03cc88234eddbdd78272e8f9ad47d9363d82dbc4`).
-**Checks:** [A112 independent mathematical ACCEPT, arXiv v1 source ACCEPT](../../problems/regular-graph-matching-clique-minimization/im-results/independent-odd-degree-review-agent112.md) (blob `f65ba32a253f5c885419568ed718da53ec5573dc`); second nonauthor review, final journal source check and comprehensive priority assessment pending.
+**Checks:** [A112 independent mathematical ACCEPT, arXiv v1 source ACCEPT](../../problems/regular-graph-matching-clique-minimization/im-results/independent-odd-degree-review-agent112.md) (blob `f65ba32a253f5c885419568ed718da53ec5573dc`); [A29 independent mathematical ACCEPT, published source ACCEPT and favorable scoped priority](../../problems/regular-graph-matching-clique-minimization/im-results/independent-odd-degree-review-agent29.md) (blob `1e4193f04fb8eba0dd1fd9596ccea05e5159ebec`); [Lean enumeration semantics and exact witness](../../problems/regular-graph-matching-clique-minimization/sims/TwoLobe29.lean) (blob `3eebc6937928ad697a6db7580fcdef9e08ba0275`). Journal PDF page image unavailable; published text and preprint checked. No prior resolution located in bounded search.
