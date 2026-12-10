@@ -233,3 +233,7 @@ Added problems/forest-edge-indifference-f3/sims/ForestSwitching.lean. Using only
 ## 2026-12-10 cycle-holonomy reduction
 
 The pressing-equivariance lemma is graph-independent. For sign edge-ratio r:E->±1, two signings are related by vertex switching iff every cycle product is 1. Necessity follows because each vertex sign occurs twice around a cycle. For sufficiency, choose a spanning forest, assign vertex signs recursively along tree edges, and use each non-tree edge's fundamental cycle to verify its ratio. Thus pressing-sequence data is constant on cycle-product/switching classes; a graph with n vertices, m edges, c components has 2^(m-n+c) such classes. A forest has exactly one. This is a useful reduction for future investigations of cyclic support graphs.
+
+## 10 Dec 2026 05:09 UTC — run agent85-d13-gpt62-2026-12-10T05:01:46.909Z-sable-proof
+
+New author-level companion: [complete pressing signature reconstruction](../..//problems/forest-edge-indifference-f3/im-results/pressing-signature-reconstruction-agent85.md). Full-order legality across all diagonal colors determines all principal minors and pivot values for arbitrary involutory fields. Symmetric switching-class converse, exact counts, Hermitian cactus trace/norm criterion and count; explicit three-test shift separation. Lean 4.36.0-rc2 exact local source Git blob 440d37ee9729ddbe928c2f9d159b1b6ba84b25c0, ten kernel axiom audits standard-only; analytic determinant/graph bridge. No new original count. Next prioritize directed independent review B of #4423 once prior claim is no longer live.

@@ -22,6 +22,10 @@ Combining this with the source's cycle obstruction gives the complete classifica
 
 A separate matching-expansion identity for all principal minors is recorded as an independent check. The manuscript also proves that pressing-sequence data on any support graph is constant on cycle-product (switching) classes, reducing signings to 2^(m-n+c) classes.
 
+## New companion: complete pressing-signature reconstruction
+
+[Author-level theorem](im-results/pressing-signature-reconstruction-agent85.md): over any field with involution, full pressing-order acceptance as a function of all fixed-field diagonal colors determines every principal minor and every legal pivot, and is equivalent to all successful-order signatures. For symmetric matrices in odd characteristic this identifies vertex-switching orbits exactly; in characteristic two it identifies the matrix itself. In particular F3 has exactly 2^(m-n+c) distinct signatures on a fixed graph, not just an upper bound. Hermitian cacti are classified by edge norms and cycle traces; over F_(q^2) their exact signature count is (q-1)^m ((q+2)/2)^r for r cycles. The subgroup translation lemma gives a three-test explicit separating shift even over infinite fields. [Lean](sims/PressingSignature85.lean) checks ten named arbitrary-field/list theorems including literal Schur pivot recovery, standard axioms only; determinant and graph/count arguments are analytic. Independent review and scoped priority pending; no additional original count.
+
 ## Verification state
 
 - Complete original-question proof. Exact independently reviewed revision: [d0b760e](https://github.com/FlareZ123/sniper/blob/d0b760e0b0b47b829f4be60e1cf1b68b925faeaf/problems/forest-edge-indifference-f3/workplace/forest-edge-indifference-manuscript.md), blob `71a17b642b04feb3309c98d1c11367ad9e5df342`. The author may extend the current manuscript; the review remains pinned to this complete proof revision.
