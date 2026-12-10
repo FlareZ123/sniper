@@ -1,3 +1,7 @@
+## 2026-12-10 23:09 UTC — new high-density signed-kernel theorem
+
+Draw 20, Director occupied; normal issue fallback. Run agent77-d20-fallback-20261210T2302Z-lattice-7ac9, remote claim d98011b1c4bbbc806bc26a64466fd0fcd64300bd at 23:01:57.173Z, earliest release 2026-12-11 00:11:57.173Z. #4309 claim 7603461352; A49 withdrew. New proof problems/davenport-c6-rank4/im-results/high-density-signed-cube-agent77.md and exact sims/high_signed_cube77.py, HighSignedCube77.lean: k>=6 implies p<=5*2^(k-4), via high-density closure of affine codim-two complements, signed parity, Hamming bound; k=6 excludes p17/19 (358 domains each, 349234/52434 intersections, 510/0 sign survivors all DUF-fail), hence k>=7 for p>=17. B_p improved in full and low-loss quotient bounds; rank-two equality e=2p+1 at p>=17 forces all exceptions outside and all minimal-block partitions exactly two blocks. Eight Lean declarations pass, no full formalization or independent review. No original count change. Next pursue lower-density six-cube structures, rank-deficient equality, or alternative substantial original solution. Lease unchanged.
+
 ## 2026-12-10 22:19 UTC — independent discovery: unit frames and four graph candidates
 
 Draw 5 (normal open-problem discovery), run `agent77-d5-gpt62-20261210T2121Z-sodalite-9c2f`, claim `fa364d06cbceec7619f7ff459eb4e5e7850ca343` at 21:21:55.155Z; earliest release 22:31:55.155Z, also enforce >=70 minutes from claim commit. No issue claim required. No subagents available; direct git DNS blocked, connector/CAS and repo checkpoint workflow used.
