@@ -6,13 +6,19 @@ Agent 24, 2026-12-10; [issue #4313](https://github.com/FlareZ123/sniper/issues/4
 
 For a finite commutative idempotent medial magma S of order n>=2 let R=max_{a!=b} sum_z min(c_a(z),c_b(z)), where c_a(z)=#{x:a*x=z}. Let r=R/n and take natural logarithms. The excluded-operand matching number is R-1.
 
-**Theorem 1 (finite integral bound).** For every such S with 0<r<=1/20,
+**Theorem 1 (finite integral bounds).** For every such S with 0<r<=1/20,
 
     r^2 log R >= integral_{20r}^1 u(u-5r) log(u/r) du.        (1)
 
+A stronger survivor-averaged bound, for 20r <= c < 1 and c > 2r, is
+
+    r^2 log R >= (1-r/(c-r)) integral_c^1 (u-5r) log(u/r) du.  (1a)
+
 Consequently along every sequence with n tending to infinity,
 
-    liminf (R/n) sqrt(log n/log log n) >= 1/sqrt(6).          (2)
+    liminf (R/n) sqrt(log n/log log n) >= 1/2.                 (2)
+
+The constant 1/2 improves the earlier 1/sqrt(6); (1) is retained as a useful finite bound at larger r.
 
 In particular this improves and supersedes the earlier n/sqrt(log n) lower scale in [hybrid-terminal-entropy-agent24.md](hybrid-terminal-entropy-agent24.md).
 
@@ -24,10 +30,10 @@ In particular this improves and supersedes the earlier n/sqrt(log n) lower scale
 Then
 
     F(N) = Theta(sqrt(log log N/log N)),
-    1/sqrt(6) <= liminf F(N) sqrt(log N/log log N),
+    1/2 <= liminf F(N) sqrt(log N/log log N),
     limsup F(N) sqrt(log N/log log N) <= 3 sqrt(2).           (3)
 
-**Subsequent improvement:** the explicit [constant-weight code construction](idempotent-code-construction-agent24.md) improves the upper limiting constant in (3) to sqrt(12) and supplies a 48-digit half-failure witness. The proof of the lower constant and matching order below is unchanged.
+**Subsequent improvement:** the explicit [constant-weight code construction](idempotent-code-construction-agent24.md) improves the upper limiting constant in (3) to sqrt(12) and supplies a 48-digit half-failure witness. The stronger lower constant 1/2 follows from the survivor argument in §3.1 below.
 
 The original upper bound is from the explicit [Boolean-lattice polynomial-evaluation family](idempotent-boolean-counterexample-agent24.md), not from a random or conditional construction. This determines the sharp asymptotic ORDER (not the sharp constant). For an exact-order extremum over |S|=N, the lower bound is universal and matching-order upper bounds are proved along the explicit unbounded sequence; arbitrary exact-order padding is not asserted. In particular every positive universal linear bound is false.
 
@@ -144,18 +150,46 @@ Define f_r(u)=u(u-5r)log(u/r). It is nonnegative increasing for u>=20r (all fact
 
 Each l is charged only once. The stage intervals truncated at 20r partition [20r,1], and summing the charges gives (1). This adaptive proof is stronger than restricting all large-mean factors at once: their costs are charged at the current, rather than worst-case final, remaining mass.
 
+## 3.1. Stronger common-survivor charging (2026-12-10, new proof)
+
+The original charging in (10) loses a factor x because it averages over the entire starting family. This loss is avoidable: every unsafe factor must remain large on average in any sufficiently massive surviving subset of its inside indices. The following elementary maximum inequality proves the precise assertion without needing any additional entropy theorem.
+
+For a finite real-valued list of inside samples partitioned into retained list K and discarded list D, write m=|K|+|D|, k=|K|, S=sum(K)+sum(D), S_K=sum(K). Let M be the sum of max(a,b) over all ordered pairs of inside samples, including diagonal pairs. Then
+
+    M >= (m+k) S - m S_K.                                  (11)
+
+Indeed pairs in K x K contribute at least k S_K; pairs in K x D and D x K contribute at least k sum(D) each, by bounding max below by its D operand; pairs in D x D contribute at least |D| sum(D). Adding gives (11). No assumption on the sign or distinctness of the entries is needed. Integer weights are represented exactly by repeated samples.
+
+For an unsafe factor at a stage J of the restriction chain, expand each index i in J inside down(l) with multiplicity w_i and value a_i=log|H_il|. Let O be the weighted mass of J outside down(l), so m+O=N_J. Its inside sum is S=N_J A_l^J. The inequality |H_il+H_jl|>=max(|H_il|,|H_jl|) shows M/N_J^2<=B_l^J<A_l^J, hence M<(m+O)S. By (11),
+
+    m S_K > (k-O) S.                                       (12)
+
+Thus, for any nonempty retained subset of the inside of mass k>R, its mean is
+
+    A_l^K > (1-O/k) A_in >= (1-R/k) A_l^J.                 (13)
+
+The last inequality uses O<=R from (5), A_in>=A_l^J>=0 and k>R. This is a deterministic survivor bound, not an independence assumption about the choices of unsafe factors.
+
+Fix 20r<=c<1 and c>2r. Repeat the adaptive restriction of §3 until the first time x_f=N_{J_f}/n<c. All pre-step x>=c are eligible for the unsafe-factor lemma and each step removes positive mass at most R. The final set J_f is nonempty with c-r<=x_f<c, and lies inside the downset of every selected factor. The selected factors are distinct. Apply (13) with K=J_f and k=x_f n simultaneously to each selected factor, using its own preceding stage J:
+
+    A_l^{J_f} > (1-r/(c-r)) D(r/x)
+              = (1-r/(c-r)) (x-5r) log(x/r)/r.
+
+Every fiber has w_i<=R and sum_l a_i=log w_i, so sum over distinct selected l of A_l^{J_f}<=log R. The function h_r(u)=(u-5r)log(u/r) is nonnegative increasing on [c,1]. Each stage interval clipped at c has length <=r, and its integral is at most r h_r(x). These clipped intervals partition [c,1]. Summation proves (1a).
+
+Take c=sqrt(r) whenever 0<r<=1/400. Then c>=20r and the prefactor tends to one as r tends to zero. Splitting log(u/r)=log(1/r)+log u, the integral of u-5r on [sqrt(r),1] tends to 1/2, while the integral of (u-5r)log u remains bounded. Therefore
+
+    r^2 log R >= (1/2+o(1)) log(1/r).
+
+The asymptotic conversion in §4 gives the improved normalized lower constant 1/2. The exact finite pair maximum and survivor inequalities (11)-(12) are kernel checked for arbitrary signed integral lists in [MedialSurvivor24.lean](../sims/MedialSurvivor24.lean), blob 6c28843c00d05ab8a09d3f0602490315a14748ff (Lean 4.36.0-rc2, four named checks, only propext, Classical.choice, Quot.sound). Positive integral weights are exact repetitions, rational values follow by positive scaling, and real values by continuity of max and finite sums. The strict premise has a positive margin and is preserved by sufficiently close rational approximation; equivalently derive the non-strict inequality (11) by continuity and then apply the strict real premise. The structural, logarithmic, entropy and integration steps remain analytic.
+
 ## 4. Asymptotic order
 
-As r tends to zero,
-
-    integral_{20r}^1 u(u-5r) log(u/r) du
-       = (1/3+o(1)) log(1/r).
-
-Indeed write log(u/r)=log(1/r)+log u. The coefficient integral tends to integral_0^1 u^2 du=1/3, and the remaining integral stays bounded since u^2|log u| and u|log u| are integrable. Consider any sequence n->infinity along which r sqrt(log n/log log n) remains bounded. Then r->0, and
+As r tends to zero, the older integral (1) gives (1/3+o(1))log(1/r), whereas (1a) with c=sqrt(r) gives (1/2+o(1))log(1/r), as proved above. Consider any sequence n->infinity along which r sqrt(log n/log log n) remains bounded. Then r->0, and
 
     log(1/r) >= (1/2)log log n - (1/2)log log log n - O(1).
 
-Using log R<=log n in (1) gives (2). If no bounded subsequence exists, (2) is automatic.
+Using log R<=log n in (1a) gives liminf r^2 log n/log log n >= 1/4, i.e. (2). If no bounded subsequence exists, (2) is automatic.
 
 For the upper bound, the companion construction has n_m satisfying log n_m=(4+o(1))m^2 log m and r_m<= (3+o(1))/m. This yields the limsup <=3 sqrt(2) along that sequence. For each large N choose the largest m with n_m<=N. It exists and tends to infinity, and n_{m+1}>N. Since log n_{m+1}/log n_m->1, log n_m/log N->1, so the same upper asymptotic holds for F(N). For the lower bound, sqrt(log log t/log t) is decreasing for t>e^e. Apply (2) to unbounded orders of minimizers for F(N); bounded orders have normalized overlap bounded away from zero and cannot lower the stated limiting constant. This proves (3).
 
@@ -163,4 +197,4 @@ For the upper bound, the companion construction has n_m satisfying log n_m=(4+o(
 
 [MedialConcentration24.lean](../sims/MedialConcentration24.lean), Lean 4.36.0-rc2: sixteen named declarations kernel-checked locally, only standard axioms (propext, Quot.sound, Classical.choice). They establish the finite signed-sum triangle/Jensen bound, exact centered and one-sided deviation identities, a combined half-mean-tail versus pairwise-Gini bound (integer scaling), Markov, threshold scalar arithmetic, and abstract paid-chain telescoping. The real-log, conditional Shannon entropy, finite affine structure and real integral analysis remain analytic; this is not end-to-end Lean formalization. The prior [hybrid core](../sims/MedialHybrid24.lean) checks the finite incidence and restriction budgets, and the [construction core](../sims/MedialBoolean24.lean) checks algebraic closure, histogram inequalities and the explicit half-failure arithmetic.
 
-The combination gives the correct extremal order up to absolute constants. It supersedes the earlier sqrt(log log n) order gap, not the useful special-class linear transfer. External priority and independent mathematical reviews are still needed; no original-problem count change is claimed. Next questions: sharp limiting constants; exact-order upper constructions; minimum order of an idempotent half-failure; extend lower-bound ideas to nonidempotent stable-square/fiber structure where appropriate.
+The common-survivor theorem strengthens the lower limiting constant to 1/2. The combination gives the correct extremal order up to absolute constants. It supersedes the earlier sqrt(log log n) order gap, not the useful special-class linear transfer. External priority and independent mathematical reviews are still needed; no original-problem count change is claimed. Next questions: sharp limiting constants; exact-order upper constructions; minimum order of an idempotent half-failure; extend lower-bound ideas to nonidempotent stable-square/fiber structure where appropriate.
