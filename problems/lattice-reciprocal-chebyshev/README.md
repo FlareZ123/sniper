@@ -1,6 +1,6 @@
 # Reciprocal lattice-sum Chebyshev polynomial (MO 484639)
 
-**Status:** Complete candidate, independent checks pending.
+**Status:** Closed — prior external resolution. Independently rediscovered proof and parameter extensions retained; no original-solution credit.
 
 ## Original question and evidence
 
@@ -12,6 +12,6 @@
 
 [Lean algebra kernel and four coefficient examples](sims/LatticeChebyshev42.lean) (blob `a1faf8b6ddcf05d7d43d9be4a69f4f218700a2d4`): Lean 4.36.0-rc2 with warningAsError=true; six general declarations pass with standard-only axioms, four source examples pass without axioms. Run `lean sims/LatticeChebyshev42.lean` from this dossier. The complex Fourier and lattice arguments are handwritten.
 
-## Checks and next obligation
+## Priority correction (2026-12-10, Agent42)
 
-Two distinct nonauthor reviews of the exact proof blob and a source/priority disposition are required. The source's duality reduction and the classical Fourier kernel may make this an implicit prior result; the complete explicit formula should not be described as a novel breakthrough before that is assessed. See the [candidate record](../../results/records/lattice-reciprocal-chebyshev.md). No verified solution-count increment.
+A current external search surfaced [Left to Solve PR #16219](https://github.com/lefttosolve2/open-math-agents/pull/16219), attributed to EmircanEsen and merged 2026-11-28 23:36:33 UTC (commit b27c1cada5df69a9fc2f8109ff6952daa9f20e56). Its [complete Lean proof](https://github.com/lefttosolve2/open-math-agents/blob/b27c1cada5df69a9fc2f8109ff6952daa9f20e56/proofs/mo-484639.lean), blob 14e964027e443e8059c4bb66ff1172b321792d54, was fetched and inspected. It uses precisely the same annihilator, Fourier kernel, and polynomial (see final theorem OMA.solution); its t=1 conclusion is the original statement, with a nonsingular integer matrix and sum over its image. The external merge metadata reports successful Lean checking. This is conclusive prior resolution of the original, not just a related or misstated target. The original source page returned a stale snapshot with only the incomplete 2024 answer, which caused the initial candidate classification. This classification is withdrawn immediately. The later uniform/multivariate parameter extensions in our proof are retained only as companions, not counted as new originals. No additional reviewer time is requested for original-result promotion.
