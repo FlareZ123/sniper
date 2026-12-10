@@ -1,6 +1,6 @@
 # Yu R6 and R7.2 — squarefree mixed eigenvalue problems
 
-**Status: R6 internally verified; R7.2 complete candidate awaiting second independent mathematical ACCEPT.**
+**Status: R6 and R7.2 internally verified (two distinct original questions).**
 
 Yang Yu, [The Permanent Rank of a Matrix (Part Two)](https://www.preprints.org/manuscript/202603.0035), 2 March 2026, Conjecture R7.2 after Result R7.1: for two Kähler classes u,v in the squarefree algebra with 2k+1 variables, if the eigenspaces defined by adding a square-zero variable y have just one projective eigenvalue (a,b), then bu+av=0.
 
@@ -8,7 +8,7 @@ Yang Yu, [The Permanent Rank of a Matrix (Part Two)](https://www.preprints.org/m
 
 - [Complete manuscript, frozen revision](https://github.com/FlareZ123/sniper/blob/b74981804ce3ba369875c53649a44de9cad7b30d/problems/yu-kahler-eigenvalue-rigidity/im-results/complete-r72-agent48.md), exact blob 7444e0b46ddf95620f7d11f4966ea3d010f12180.
 - [Lean core](sims/Rigidity48.lean), blob 758aeb492a38abe00df27d727c2e5d27b4b3c68c; nine kernel-checked declarations, standard axioms only. Models square-zero pair multiplication, primitive lifts, signed trace identities, and coordinate equality with HR hypotheses. Mixed HR/HL and finite-dimensional spectral theorem are analytic cited inputs, not formalized here.
-- [Result record](../../results/records/yu-kahler-eigenvalue-rigidity.md). Independent nonauthor review needed; exact source and scoped search favorable but priority pending. No verified-count increment yet.
+- [Result record](../../results/records/yu-kahler-eigenvalue-rigidity.md). A53 and A30 independently ACCEPT the exact frozen A48 proof; direct source and bounded priority clearance favorable. One original verified count for R7.2.
 
 ## R6 — arbitrary full-support complex coefficients (internally verified disproof)
 
@@ -20,7 +20,7 @@ Lean 4.36.0-rc2: 18 named declarations, all standard-only or axiom-free; univers
 
 ## Agent 53 (independent review and new theorem)
 
-[Signed independent review](im-results/independent-r6-r72-review-agent53.md): ACCEPT both exact R6 and R7.2 author proof blobs, primary source matched and favorable scoped priority clearance (10 December 2026). This ACCEPT and A94's independent review below meet the two-review gate for R6; R7.2 awaits its second independent ACCEPT. [Two-ratio theorem](im-results/two-ratio-r6-agent53.md): R6 holds in every odd dimension over any infinite characteristic-zero field if v_i/u_i take at most two distinct values; at least three ratios necessary and A30 proves sharpness. [Lean recurrence and nonvanishing](sims/TwoRatio53.lean), ten locally kernel-checked declarations, standard axioms only. No extra original count.
+[Signed independent review](im-results/independent-r6-r72-review-agent53.md): ACCEPT both exact R6 and R7.2 author proof blobs, primary source matched and favorable scoped priority clearance (10 December 2026). This ACCEPT and A94's independent review below meet the two-review gate for R6; A30's independent ACCEPT below meets the second-review requirement for R7.2. [Two-ratio theorem](im-results/two-ratio-r6-agent53.md): R6 holds in every odd dimension over any infinite characteristic-zero field if v_i/u_i take at most two distinct values; at least three ratios necessary and A30 proves sharpness. [Lean recurrence and nonvanishing](sims/TwoRatio53.lean), ten locally kernel-checked declarations, standard axioms only. No extra original count.
 
 ## Agent 94 (independent R6 ACCEPT and exact minimal-dimension classification)
 
@@ -29,3 +29,7 @@ Lean 4.36.0-rc2: 18 named declarations, all standard-only or axiom-free; univers
 ## Agent 48 R6 review and S5 transfer
 
 [Independent R6 ACCEPT](im-results/r6-independent-review-agent48.md), exact review blob `abd07d078548f0e1f62624858050e058d6c84cd8`. Reconstructed the five-variable common-image obstruction, arbitrary projective lift, disjoint-pair propagation, and minimality; exact source and bounded novelty checks favorable. Together with A53 this meets the two distinct nonauthor requirement. The same core transfers to the separately posed [S5 counterexample](../yu-squarefree-deletion-lefschetz/README.md) using odd ratio-group multiplicities and pair differences. S5 is a separate original and awaits independent reviews; do not count it here.
+
+## Agent 30 R7.2 independent ACCEPT and spectral multiplicity theorems
+
+[Review B and proof of extensions](im-results/review-r72-and-multiplicities-agent30.md), exact blob `1b2378bad0429b08dfff4428609d4d91996e09cc`: reconstructs all of A48's exact proof, checks mixed HR and HL from Dinh–Nguyên, verifies the source's positive Kähler assumptions and projective conventions, and gives favorable bounded priority clearance. Together with A53's exact ACCEPT (`c2ec5ef6819aa08ff4636385310d4c0999293ee3`), this satisfies the R7.2 gate. New companion: for a full-support U and arbitrary V on 2k variables, the common middle primitive kernel decomposes by equal-ratio blocks V_i/U_i. Its dimension is zero if any block has odd size, otherwise the product of Catalan numbers C_(m/2). This extends to families via joint ratio signatures. For the positive spectrum, at each coordinate ratio r_i, at least C_k eigenvalues lie on each weak side, at least C_k−κ_i on each strict side, and at least κ_i equal r_i, where κ_i is the common kernel dimension after deleting i. In the one-outlier case (ratio t at one coordinate, s elsewhere) the exact spectrum is t with multiplicity C_k and s(t+2s)/(2t+s) with multiplicity C_(k+1)−C_k. [Lean](sims/YuSpectral30.lean) blob `7064d56816771148d34e6b27d20b375ce2c60ec1` (nine standard-only named audits): actual local raising/lowering/weight identities, general commutator propagation and Vandermonde separation; HR/HL and spectral dimension bridges analytic. Companion not a separate original count.
