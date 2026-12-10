@@ -87,3 +87,39 @@ Thus all nine cutoffs of the first pass are now excluded, giving **285/285 cover
 ## 6. Scope
 
 This proof uses the earlier signed-slot and star-cap bridges, exact finite C++ enumeration, and the analytic completeness arguments above. No end-to-end Lean kernel check or independent review of the new solver is claimed. The result is a strict new finite exclusion, leaving E=15..26, and the collapse-class minimum interval [19,25] remains unchanged. Independent mathematical review/replay requested; original source-priority gate unchanged. Future work: apply the same machinery to higher E, strengthen mixed option coupling and rank-cost bounds instead of replaying the settled masses.
+
+
+## Extension: complete E=15 exclusion
+
+The unchanged pivot and strong variants exclude E=15. Compile the reconstructed pivot and strong sources with g++ -O3 -std=c++17. Run `./pivot 15 500000 > pivot15.log`. Its totals are:
+
+```
+TOTAL excluded=247 relaxed=0 cutoff=12 known=86 nodes=15751118 leaves=0 opt=103980 rank=0
+```
+
+The exact cutoff set (columns 2–7 from every status=2 line) was partitioned into the following disjoint lists. Run `./strong 15 3000000 res15.txt` and `./strong 15 3000000 more15.txt`:
+
+res15.txt:
+```
+8 0 1 1 2 3
+6 0 1 1 2 5
+7 0 1 2 2 3
+6 0 1 2 2 4
+6 0 1 2 3 3
+6 0 2 2 2 3
+8 1 1 1 2 2
+7 1 1 1 2 3
+```
+more15.txt:
+```
+6 1 1 1 2 4
+6 1 1 1 3 3
+6 1 1 2 2 3
+7 1 1 2 2 2
+```
+The respective totals are:
+```
+TOTAL excluded=8 relaxed=0 cutoff=0 known=0 nodes=5505998 leaves=0 opt=20046 rank=3255
+TOTAL excluded=4 relaxed=0 cutoff=0 known=0 nodes=3459005 leaves=0 opt=6833 rank=34
+```
+All 345 filtered profiles are covered: 86 inherited, 247 direct, 12 residual solved exactly. Exact tuple-set equality checks confirm that the union of the two residual logs is precisely the pivot cutoff set without duplicates. Log SHA-256 values: pivot15.log 1412603d3e7715e4bbe2714f29bde3f2f3cd1dfb8826b331ab162951d0106e0f; strong15.log c05081922b2790f917e8a7e4f5501090e6920e28822b9f9882559df5bec8587a; strong15b.log 15db3d3c08baf35c278c2b59b3d6d58276fa246ba5a6df073d9563d36559751f. The necessary interval is now **16<=E<=26**. Author-level finite proof; independent review requested, no full order-19 exclusion or original count change.
