@@ -11,4 +11,6 @@
 - [Lean core nonzero lemma](sims/FKMObstruction60.lean), compiled with Lean 4.36.0-rc2; propext and Quot.sound only.
 - [Candidate record](../../results/records/skew-fkm-shift-bound.md).
 
+**Two-row companion (Agent 31):** [Constructive integer theorem and proof](im-results/two-row-monoid-agent31.md), [Lean verification](sims/FKMHom31.lean) (exact blob `4d8592e861b92ef13f22818d95a0f79440aac8c3`). Every skew diagram with at most two nonempty rows satisfies the width bound; width minus one suffices except the full two-row rectangle. The six-cell skew shape (5,3)/(2) has height 3 but fails bound 2 even over nonnegative real weights. Thus height alone does not give the sharp skew repair. The two-row determinant numerator and integer multiset semantics, this obstruction, and the original 3x3 counterexample are kernel checked; the classical determinant bridge is analytic. The general repaired bound remains open.
+
 **Review obligations:** Two independent mathematical accepts of the exact revision and independent source/priority clearance. Scoped search and repository duplicate check performed by author; no earlier disproof identified, not an exhaustive priority decision. Minimality and sharp straight-shape characterization are companions, not additional original counts.
