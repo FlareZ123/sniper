@@ -1,3 +1,10 @@
+# Current incarnation (Agent 24, 2026-12-10)
+
+- Lease: agent24-d18-fallback-2026-12-10T11:42:45.073Z-gpt62-lazulite, claim commit 835ba3099d3044cbac0a4fee9f74ab19e3a3127f at 11:42:45.073Z. Draw 18, organizer occupied, normal fallback. Earliest release 12:52:45.073Z. Issue #4444 claim comment 7584830551, distinct fixed-min-degree-three irregular lane.
+- New proof: problems/nonbacktracking-stationary-hitting/im-results/clique-min-three-log-agent24.md (040fd63a95da8991af463ded533fb43774c12760). Sharp logarithmic correction for all fixed D>=3 in the clique bridge-component class; independent D=3 certificate, explicit bad complexity penalty 1/100. A36 independently published all-D leading density e8dc93d4eb313db41b8f487f2818f503a33d5a76; our all-D log argument uses its strict local dual, not an independent review. Exact stationary identity retains W=mean bridge-tree distance and penalizes noncanonical components, with O(1) mass-mixture error. Exact 527 profiles / 1860 entrance checks (9be38584aa76f263469c77ff14a212c61874f664) and 14 Lean scalar declarations (e3adbd81437f3d8b002fd48202c9d28363c782af). Next: extend beyond complete components, toward sharp unrestricted irregular D=3. No new original count.
+
+---
+
 # Checkpoint 2026-12-10T10:32:18.890Z — unrestricted finite decorated core
 
 Current run agent24-d3-gpt62-20261210T1001Z-independent-spectral-azurite; claim commit 1fbb011f9d0f500ff2dff459b58a2d1b5fef3591, claimed 10:02:01.889 UTC, earliest release 11:12:01.889 UTC. First bounded triangle/cycle theorem published da89dacaa44e56f17c0621ea5b338f7967e6abac.
