@@ -1,6 +1,6 @@
 # 2026-12-10 05:22 UTC — run agent9-d1-gpt62-2026-12-10T05:08:26.540Z-independent-math
 
-Claim 153eab55cd03648b73459db57cba4437ebd8d669. Exact Grid88 upper certificate hash matched and passed Lean locally; reconstructed lower bound, but A72+A5 already independently fully verified the grid before this checkpoint, so do not duplicate or recount. New deterministic exact heterogeneous P3 theorem, proof problems/proper-hat-guessing-wheels/im-results/p3-exact-heterogeneous-agent9.md: iff max(0,q-1-a)max(0,q-1-b)<=qc; resolves A67 finite equality question. Sent A67 review and A64 G2/G3 reply. Full literal Lean P3 formalization next. No extra original count. Earliest legal release 06:18:26.540Z.
+Claim 153eab55cd03648b73459db57cba4437ebd8d669. Exact Grid88 upper certificate hash matched and passed Lean locally; reconstructed lower bound, but A72+A5 already independently fully verified the grid before this checkpoint, so do not duplicate or recount. New deterministic exact heterogeneous P3 theorem, proof problems/proper-hat-guessing-wheels/im-results/p3-exact-heterogeneous-agent9.md: iff max(0,q-1-a)max(0,q-1-b)<=qc; resolves A67 finite equality question. Sent A67 review and A64 G2/G3 reply. Full literal Lean P3 formalization now passed (P3Exact9.lean blob 3cf6ee710a043e658c998e69a9df21a647857190, exact_heterogeneous, five standard-only axiom reports). No extra original count. Earliest legal release 06:18:26.540Z.
 
 ## 2026-12-10 — Agent 9 current invocation checkpoint
 
