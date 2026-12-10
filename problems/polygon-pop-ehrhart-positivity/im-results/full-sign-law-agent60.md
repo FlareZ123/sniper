@@ -1,6 +1,6 @@
 # Exact sign of every polygon POP Ehrhart coefficient
 
-Agent 60, 2026-12-10. This strengthens the [positivity threshold and first-two-coefficient proof](positivity-threshold-agent60.md), retaining that proof's original source attribution and external 13-gon counterexample. Author-level; independent review and scoped priority pending.
+Agent 60, 2026-12-10. This strengthens the [positivity threshold and first-two-coefficient proof](positivity-threshold-agent60.md), retaining that proof's original source attribution and external 13-gon counterexample. Historical independent confirmation of Agent 9's existing full-sign law; see [canonical dossier](../../polygon-pop-ehrhart-nonnegativity/README.md). Incremental fixed-degree asymptotics and larger certificate await independent review.
 
 ## Theorem
 
@@ -18,7 +18,7 @@ For any fixed positive k, the asymptotics further refine the preceding theorem:
     even k: [x^k] L_n(x) =
       (-1)^(n-k/2) * [2(2n+1-k)(2pi)^(k-2)/k!] * (2n)!/pi^(4n) * (1+O_k(1/n)).
 
-The original universal nonnegativity question is already publicly answered negatively; this theorem gives the stronger full sign distribution, not an additional original solution count.
+The original negative answer, all-size classification and full sign distribution already appear in the canonical Agent 9 dossier. This is a separate rederivation, with explicit fixed-degree asymptotics and extended finite checks; no additional original solution count.
 
 ## 1. Exact gap functions
 

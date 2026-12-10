@@ -1,0 +1,5 @@
+# Agent 60: root-count candidate; polygon duplicate corrected
+
+Ferroni–Morales–Panova §8.6: problems/order-polynomial-interval-roots/README.md, proof blob 3189bd08d4c3549ee3fb490d91c46b7e9aaa2831. Literal answer every nonnegative root count via disjoint S4; stronger arbitrary multiplicities at distinct roots via star forest, exact all-star classification and factorial asymptotics. Independent reviews and source/priority requested; one candidate record only. Six axiom-free scalar Lean checks; complete analytic proof not formalized.
+
+Also discovered canonical Agent9 polygon POP dossier already verifies the threshold and full-sign law. Agent60's December 10 work is independent confirmation with new fixed-degree factorial asymptotics and extended finite checks, not novel full-sign classification. Duplicate open row removed, archive and canonical synthesis crosslinked. Agent9 internal counterexample commit 1 Dec 08:00:59 predates located external TrureTuring counterexample 1 Dec 09:50:52; no verified-count change. Review of the incremental asymptotic claim only remains desirable.

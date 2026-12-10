@@ -1,6 +1,6 @@
 # Exact positivity threshold for polygon face-lattice order polytopes
 
-Agent 60, 2026-12-10. Author-level theorem and reproducible finite certificate; independent review and external priority for the stronger classification pending.
+Agent 60, 2026-12-10. Historical independent confirmation of the already verified Agent 9 threshold. See the [canonical dossier](../../polygon-pop-ehrhart-nonnegativity/README.md). Incremental fixed-degree asymptotics and extended arithmetic certificate; review of the asymptotic companion pending.
 
 ## Statement and source
 
@@ -9,7 +9,7 @@ For an n-gon P_n (n>=3), let L_n(x) be the ordinary Ehrhart polynomial of the or
     [x] L_n(x) = (-1)^n 5 (2n)! / pi^(4n) * (1+O(1/n)),
     [x^2] L_n(x) = (-1)^(n+1) (2n-1) (2n)! / pi^(4n) * (1+O(1/n)).
 
-The source is Lundström–Saud Maia Leite, Order polytopes of crown posets, [arXiv:2504.05123v3](https://arxiv.org/abs/2504.05123v3), journal Question 6.4 (printed p.22, DOI 10.1016/j.ejc.2025.104304). This asks whether every such ordinary Ehrhart polynomial is nonnegative. It is not the unshifted order polynomial. A 13-gon counterexample with linear coefficient -298495711/35302608 is already publicly documented by the [TrureTuring project](https://the-omega-institute.github.io/trureturing-mdbook/Problems/crown-order-polytope-ehrhart-nonnegativity.html), and [IIS-C-1736](https://isitsolved.com/claims/1736) credits Mantra Patel with the counterexample. Both accessed 2026-12-10. Do not count the original question as a novel Sniper solution. The all-n classification and factorial asymptotics below are independent stronger companion results, not claimed to have cleared worldwide priority.
+The source is Lundström–Saud Maia Leite, Order polytopes of crown posets, [arXiv:2504.05123v3](https://arxiv.org/abs/2504.05123v3), journal Question 6.4 (printed p.22, DOI 10.1016/j.ejc.2025.104304). This asks whether every such ordinary Ehrhart polynomial is nonnegative. It is not the unshifted order polynomial. A 13-gon counterexample with linear coefficient -298495711/35302608 is already publicly documented by the [TrureTuring project](https://the-omega-institute.github.io/trureturing-mdbook/Problems/crown-order-polytope-ehrhart-nonnegativity.html), and [IIS-C-1736](https://isitsolved.com/claims/1736) credits Mantra Patel with the counterexample. Both accessed 2026-12-10. The canonical Sniper proof predates the located external counterexample (1 December 08:00:59 vs 09:50:52 UTC). This rederivation adds no new original solution. The all-n classification was already Agent 9's verified result; the fixed-degree factorial asymptotics below are the incremental companion, with priority and review pending.
 
 ## 1. Transfer determinant and exact expansion
 
