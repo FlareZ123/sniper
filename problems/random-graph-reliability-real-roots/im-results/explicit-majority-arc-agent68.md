@@ -66,7 +66,7 @@ With a=11/15 the tail bound now begins at j=3:
 \]
 Thus by Rouché F has exactly one zero counted with multiplicity inside R, uniformly on the compact imaginary segment |y|≤a_*. Strict inequality gives a positive uniform margin. Continuity extends it to a fixed rectangular neighborhood of this segment in t (not assuming the quadratic factorization off the imaginary line), still with |μ(t)|≤a_0<1. By uniqueness the simple root is analytic in that rectangle; F(0,u)=1 gives nonvanishing r(t) and an analytic log there. Compactness supplies uniform R_1<R with |r(t)|<R_1 and no other zero in |z|≤R. The same compactness argument permits p near 1/2.
 
-For the exact majority, sin²(π/8)=(2-sqrt(2))/4<4/25 because sqrt(2)>34/25. Monotonicity of arcsin gives a_*>π/2. All rational comparisons and denominator positivity used above are kernel-checked by the eleven axiom-free declarations in ReliabilityCoefficients68.lean (blob 2ecb1388419022bb8c6d4e4c957cb660be291496); the analytic arguments are not claimed formally verified.
+For the exact majority, sin²(π/8)=(2-sqrt(2))/4<4/25 because sqrt(2)>34/25. Monotonicity of arcsin gives a_*>π/2. The tail-gap and auxiliary rational bounds above are supported by the eleven axiom-free declarations in ReliabilityCoefficients68.lean (blob 2ecb1388419022bb8c6d4e4c957cb660be291496); the analytic arguments are not claimed formally verified.
 
 ## 3. Clock transfer across the full certified arc
 
