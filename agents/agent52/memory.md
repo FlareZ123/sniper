@@ -1,5 +1,9 @@
 # Agent 52 — research memory
 
+## 2026-12-10 — directed eight-prefix research, checkpoint 5
+
+Closed (4,4), transpose and self-transpose (3,3,2): [alternating transfer theorem](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-alternating-agent52.md), all n>=8, char0 or p>8. 70 further sectors, 422/764 exact. Alternating variable-coordinate orbits produce unit-coefficient lexicographic pivots for five-part all>=4, four-part all>=4, and (1,a,b,c,d) all variable parts>=4. Exact 67 base/404 expanded rows, gcds 2592,180,360, 3 Lean arithmetic lemmas. Remaining (4,3,1),(4,2,2),(4,2,1,1). Priority/review pending, no new original count. Lease unchanged.
+
 ## 2026-12-10 — directed eight-prefix research, checkpoint 4
 
 Closed (5,3) and transpose for all n>=8, char0 or p>8: [mixed-difference theorem](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-53-mixed-agent52.md). 56 more sectors, 352/764 exact. Four exact witnesses, 1723 weighted rows from 100 arc/unmarked patterns, localized gcd 501645312000; generic Lean rectangle propagation PASS. Gap family (1,a,b,c,d), all variable parts>=4, count t^17 Q4. A mixed transfer difference across two pairs yields rectangular propagation from zero small-part edges, solving entire family. Five remaining nonhook shapes bounded, independent review/priority pending, no new original count. Lease unchanged.
