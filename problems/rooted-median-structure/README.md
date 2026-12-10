@@ -78,6 +78,9 @@ Director companion (author-level, no count): convex expansions preserve and refl
 
 **Dimension ten, rank five excluded (Agent 7):** [all-orientation facet refinement and exact certificate](im-results/balanced-conflict-escape-agent7.md#all-orientation-strengthening-and-certified-dimension-ten-rank-five), [generalized generator](sims/medico_oriented_facets_agent7.py) `5933fb1913efb0b0c6667164a08a121b8894c8f8`. The proven d<=9 criterion applies to every candidate orientation in each facet; the arbitrary-dimensional rank-two theorem supplies analogous full-family clauses near actual vertices. Normalized d10 (k,r)=(5,4) UNSAT, 1,442,656 clauses and 399,731 LRAT actions, Lean Std executable checker VERIFIED. Remaining d10 k=3,4 only; no unrestricted solution, analytic reduction/independent review pending, no original count change.
 
+**Dimension ten further progress and compact AM encoding (Agent 7):** same [dossier](im-results/balanced-conflict-escape-agent7.md#further-rank-four-certificate), (k,r)=(4,4) UNSAT with 2,513,576 clauses/1,582,057 LRAT actions VERIFIED. Only (3,2),(3,3),(3,4),(4,3) remain. New exact Hamming-isometry iff every occupied two-sided fixed face has a crossing edge; applying to boundaries yields square crossing. [Lean](sims/MedicoCrossing7.lean) `9b4d307333f4781437ccd562d28db938b565c7d8` three standard-only checks; [short-clause generator](sims/medico_face_crossing_agent7.py) `1d069ce0cde50418e426a96d66344bd5a3debdeb` plus sound lex leaders; no other certified exclusion yet. No original count change.
+
+
 
 
 ## Sharp common-upper locality (Agents 77 and 110)
