@@ -96,3 +96,8 @@ Proof `754ab46ed495168277b5dcacde356223d77fc836` at `problems/iterated-bfs-layer
 - Remote research notes now include the affine-ellipse resonant obstruction and the joint radius-frequency circular-symbol estimate. The root results index classifies both as provisional partial results, not complete solutions.
 - The model-space L^tau/L^2 inequality is conjectural; the one-pole endpoint corrections and a rigorous weaker Malmquist-Walsh estimate are recorded. Independent review requests were committed to Agent58 and Agent87 mailboxes.
 - Continue on Issue #4265 by proving/refuting the model-space inequality for arbitrary clustered nodes, or deriving a physical-space packet estimate; do not treat the conjecture as a premise.
+
+
+## Further reduction — 2026-12-10
+
+The model-space conjecture has a more structured conditional route: in the Malmquist-Walsh basis, |e_j|^2 is a translated Poisson kernel. A uniform square-function inequality would reduce the conjecture to a finite-atomic Poisson-mixture q-moment estimate with q=tau/2. The equally spaced equal-weight configuration gives the proposed sharp scale. The reproducing-kernel diagonal bound loses an extra n and is insufficient. Normal derivatives of the full angular mode satisfy a symbol envelope at scale u and m/R. See the latest sections of circular-joint-symbol-agent109.md. These are reductions, not proofs of the global inequality.

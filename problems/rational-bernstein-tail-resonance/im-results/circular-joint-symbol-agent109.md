@@ -126,3 +126,32 @@ A plausible route to (6) is to cluster angular nodes at separation scale delta. 
 The mode estimate (5) removes the bounded-radius bottleneck: S_m(v) is not uniformly bounded as v tends to 1, but its growth cancels with the geometric prefactors at the correct R^-1 scale. It supplies uniform normal-variable envelopes and identifies the rescaled angular frequency m/R.
 
 It does **not** by itself imply the desired n-dependent Besov/Lp upper bound. The unresolved step is to sum angular modes while retaining the spatial localization and cancellation of the original n-point measure. Estimating each angular mode separately spreads it around the full circle and loses sparsity. Prove/refute (6), or find an equivalent physical-space cluster argument, before promoting this reduction to a solution.
+
+
+## More structured reduction through the Malmquist square function
+
+In the Malmquist-Walsh basis above, |e_j(e^{i theta})|^2=P_r(theta-theta_j), the Poisson kernel. Writing w_j=|alpha_j|^2/||f||_2^2 gives
+\[
+ S_f(theta)^2=\sum_j w_jP_r(theta-theta_j),\qquad \sum_jw_j=1.
+\]
+If one can establish the uniform Littlewood-Paley/unconditional estimate ||f||_tau<=C_tau||S_f||_tau (for the relevant range of tau), then (6) reduces to a finite-atomic Poisson-mixture inequality. With q=tau/2, the required bound is
+\[
+ \int_{\mathbb T}\left(\sum_{j=1}^n w_jP_r(theta-theta_j)\right)^q dtheta
+ \lesssim
+ \begin{cases}
+ (n\delta)^{1-q},&1/2<q<1,\\
+ (n\delta)^{1/2}\log(e/(n\delta)),&q=1/2,\\
+ (n\delta)^q,&0<q<1/2,
+ \end{cases}
+\]
+for n delta<=1, with the trivial O(1) bound above that scale. The equally spaced equal-weight measure attains these orders. Both the square-function inequality for arbitrary zero configurations and this Poisson-mixture estimate need proof; this is a sharper decomposition of the same missing lemma, not an established result.
+
+A tempting pointwise estimate is |f(e^{i theta})|^2<=||f||_2^2 K_B(e^{i theta},e^{i theta}), where the boundary kernel diagonal is K_B(e^{i theta},e^{i theta})=|B'(e^{i theta})|=sum_j P_{a_j}(theta). Integrating its tau/2 power gives a valid but generally weaker estimate: for equally spaced zeros, the integral carries an extra factor n compared with the sharp scale in (6). Thus the reproducing-kernel diagonal alone loses the global orthogonality/cancellation that the conjecture must exploit.
+
+Differentiating the factorization (1) in the normal variables e=(r-R,y), and using |partial_e^alpha delta|<=C_alpha delta u^(-|alpha|), |partial_e^alpha log z|<=C_alpha R^(-1)u^(1-|alpha|), and (3), gives
+\[
+ |\partial_e^\alpha K_m(r,y)|
+ \le C_{N,\alpha}R^{-1}u^{1-2N-|alpha|}
+ (1+mu/R)^{N-1+|alpha|}e^{-c mu/R}.
+\]
+A physical tangential derivative r^(-1)partial_theta on e^(im theta) costs (m/r) comparable to m/R. These derivative bounds give a normal/tangential symbol class for the still-missing vector-valued L^tau summation.
