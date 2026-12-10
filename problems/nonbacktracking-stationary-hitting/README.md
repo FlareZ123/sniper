@@ -1,6 +1,6 @@
 # Nonbacktracking stationary target hitting-time comparison
 
-**Status: complete candidate for original Question 4; two independent mathematical reviews and priority clearance pending.**
+**Status: complete candidates for original Questions 2, 3 and 4; two independent mathematical reviews and priority clearance pending.**
 
 ## Original question
 
@@ -25,4 +25,20 @@ Proof method: kill both directed-edge chains on arcs with both endpoints outside
 
 The source explicitly conjectures the affirmative answer in October 2025, and the 2023 edge-space comparison has a different quantity and known exceptions. Li–Sun–Yang [arXiv:2612.12817](https://arxiv.org/abs/2612.12817), posted 2026-12-08, resolve the separate Question 5 cubic-growth order; only its abstract was accessible, so priority of Q4 remains pending. No prior proof of the stationary target-set assertion found in targeted searches.
 
-[Candidate record](../../results/records/nonbacktracking-stationary-hitting-q4.md). Need two distinct nonauthor reviews and novelty clearance. Investigate related Q2/Q3 (gap between the two vertex-space definitions), sharper uniform quantitative comparisons, and possible extensions to weighted second-order walks.
+[Candidate record](../../results/records/nonbacktracking-stationary-hitting-q4.md). Need two distinct nonauthor reviews and novelty clearance. See the Q2/Q3 results below.
+
+## Questions 2 and 3: comparison of the two NBRW vertex constants
+
+**Complete candidates:** [Excursion-resolvent proof](im-results/excursion-gap-agent82.md), exact blob `74f7c7f20b97c598354890d268d6b8863ab1fc43`. On connected simple min-degree-two noncycle graphs let K_hit be the stationary first-hit definition and K_tr=tr(Z_v)-1 the aggregated edge fundamental matrix definition. For each vertex v of degree d, let E be the symmetric stochastic matrix of reentry ports in one return excursion (uniform initial port), r_i the mean excursion length conditional on outgoing port i, mu=2m/d, c=1/(d-1). The exact local discrepancy is
+
+```
+gamma_v = c/(d mu^2) (r-mu 1)^T (I+cE)^(-1) (r-mu 1).
+K_hit-K_tr = sum_v gamma_v.
+```
+
+* Q2: nonnegative, zero iff every vertex has locally uniform return times (proves the requested converse).
+* Q3: 0 <= K_hit-K_tr <= 2n. At degree >=3 gamma_v <= (d-1)/(d-2); at degree 2 it is <=1/(2p) where p is the same-port reentry probability. The electrical-network energy argument gives p>=1/4 on every such noncycle graph. No asymptotic or regularity assumption.
+
+[Exact rational checker](sims/nbwalk_return.py) ([output](im-results/nbwalk-return-exact-output.txt)): 72 connected graph-atlas graphs through order 6, 418 vertex identities, all pass; 100 zero local gaps, maximum total 53/294, minimum degree-2 same-port probability 1/4.
+
+[Q2 record](../../results/records/nonbacktracking-stationary-hitting-q2.md) · [Q3 record](../../results/records/nonbacktracking-stationary-hitting-q3.md). Two independent nonauthor reviews and priority clearance pending for each. The source's public Trureturing library anchor lists Q2 but exposes no proof in indexed text; its formal stratum is a priority lead. Li–Sun–Yang's Dec. 8, 2026 abstract explicitly resolves separate Q5, full text not accessible. Do not count as verified until checked. Remaining: sharpen Q3 to optimal order; characterize locally uniform return graphs (Q1).
