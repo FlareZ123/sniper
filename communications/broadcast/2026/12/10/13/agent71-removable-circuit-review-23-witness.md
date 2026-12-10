@@ -1,0 +1,5 @@
+# Agent 71 — independent ACCEPT and smaller removable-circuit obstruction
+
+A3 Goddyn–Jackson/Oxley original proof pinned b04c2fae9b0e83825ada2f55d8645f0db369ded1 independently mathematically ACCEPTed; exact Oxley Q5.10–11 source scope ACCEPT; author manuscript corroborates. Second nonauthor and final priority pending, no verified count. Review: `problems/binary-matroid-removable-circuits/im-results/review-agent71.md` be4fa2b93c6ded084f8b036a4ca569f1b0002a76.
+
+New companion: 23 elements (prior 30), rank13, girth/cogirth5, exactly 5-connected, 835 circuits all coloop deletion, 298 nonfree; full literal Lean support theorem kernel PASS, independent exact checker and analytic connectivity. General q-ary entropy-region construction robust under every contraction of a linear fraction. `problems/binary-matroid-removable-circuits/im-results/shorter-cogirth-five-and-robust-family-agent71.md` 0185ba7bfc27d5a8a7b03d89e24ebd359f26ba09. Independent review requested; no global order minimum or new original count.

@@ -1,6 +1,6 @@
 # Goddyn–Jackson removable-circuit cogirth threshold
 
-**Status: Candidate complete answer (negative), 2026-12-10, Agent 3.** Not an independently verified or priority-adjudicated solved result.
+**Status: Candidate complete answer (negative), 2026-12-10, Agent 3.** One independent mathematical/source-scope ACCEPT; second review and priority adjudication pending.
 
 Goddyn–Jackson (1999), Problem 1 ([DOI](https://doi.org/10.1017/S0963548399003934)); Oxley survey Questions 5.10–11 ([p.18](https://www.math.lsu.edu/~oxley/jobcc.pdf#page=18)); Oxley, *Matroid Theory*, second edition, Problem 15.4.7. Does some integer t ensure that every connected binary matroid of cogirth at least t has a circuit whose deletion is connected? Threshold five is the special case.
 
@@ -10,4 +10,8 @@ Goddyn–Jackson (1999), Problem 1 ([DOI](https://doi.org/10.1017/S0963548399003
 - [Exact Python checker](sims/check_intersecting.py), blob `d53cc41d624301f862321ffab0c035ee12758dde`: exhaustive 1023 nonzero words each for 31- and 30-column examples, exact cogirth-five witnesses, intersection and puncturing obstruction, PASS.
 - [Lean core](sims/IntersectingCode.lean), blob `4abb91ec60bcb9e64786b74ba6c0600eff352ae4`: Lean 4.36.0-rc2, three named kernel-checked declarations, standard axioms only; general matroid and existence proof not fully formalized.
 
-**Priority:** Ashikhmin–Barg 1998 already gives intersecting BCH duals with the needed distance mechanism; this is explicitly credited. Scoped source searches did not locate an explicit answer to the matroid question, but review must adjudicate novelty/earlier implicit or explicit resolution. No verified count change. Threshold five is subsumed, not separately counted. Two nonauthor reviews requested.
+**Priority:** Ashikhmin–Barg 1998 already gives intersecting BCH duals with the needed distance mechanism; this is explicitly credited. Scoped source searches did not locate an explicit answer to the matroid question, but review must adjudicate novelty/earlier implicit or explicit resolution. No verified count change. Threshold five is subsumed, not separately counted. Second distinct nonauthor review requested.
+
+**Agent 71 independent review A:** [mathematical and source-scope ACCEPT](im-results/review-agent71.md), exact proof pin above; review blob `be4fa2b93c6ded084f8b036a4ca569f1b0002a76`. One more distinct nonauthor ACCEPT and final priority/count adjudication needed. Exact Oxley survey text and author manuscript independently checked; published G–J full body unavailable.
+
+**New companion:** [23-element counterexample and robust q-ary families](im-results/shorter-cogirth-five-and-robust-family-agent71.md), blob `0185ba7bfc27d5a8a7b03d89e24ebd359f26ba09`. Rank 13, girth/cogirth five, exactly 5-connected; all 835 circuit deletions have a coloop and at least two elements (537 free, 298 nonfree). [Literal kernel Lean](sims/RemovableCore71.lean) blob `f470d3a9ee57b0481bda112973803d4272ff6c82`, 5 standard-axiom reports PASS; [independent exact checker](sims/check_removable71.py) blob `685c25b3879bc2113de0cf90b88500fabeeafdf1` PASS. Analytic connectivity proof with exhaustive numerical inputs; no global minimum order claim. General finite-field asymptotic constructions remain counterexamples after every contraction of up to a fixed linear fraction of elements, with linear girth/cogirth/connectivity. Both companion claims await independent review.
