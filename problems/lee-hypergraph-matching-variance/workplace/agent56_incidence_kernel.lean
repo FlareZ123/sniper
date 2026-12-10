@@ -63,6 +63,58 @@ theorem regular_incidence_kernel_sum_zero
       _ = 0 := by simp [hker]
   exact (mul_eq_zero.mp htotal).resolve_left hd
 
+
+def incidenceLinear (b : E → V → Rat) (z : V → Rat) (e : E) : Rat :=
+  ∑ v : V, b e v * z v
+
+def weightedGramApply (b : E → V → Rat) (w : E → Rat)
+    (z : V → Rat) (v : V) : Rat :=
+  ∑ e : E, (b e v * w e) * incidenceLinear b z e
+
+def weightedGramQuadratic (b : E → V → Rat) (w : E → Rat)
+    (z : V → Rat) : Rat :=
+  ∑ v : V, z v * weightedGramApply b w z v
+
+/-- The quadratic form of B^T diag(w) B is a sum of weighted squares. -/
+theorem weighted_gram_quadratic_eq_sum_squares
+    (b : E → V → Rat) (w : E → Rat) (z : V → Rat) :
+    weightedGramQuadratic b w z =
+      ∑ e : E, w e * (incidenceLinear b z e) ^ 2 := by
+  unfold weightedGramQuadratic weightedGramApply incidenceLinear
+  calc
+    (∑ v : V, z v * ∑ e : E,
+        (b e v * w e) * (∑ u : V, b e u * z u)) =
+      ∑ v : V, ∑ e : E,
+        (b e v * z v) * w e * (∑ u : V, b e u * z u) := by
+          apply Finset.sum_congr rfl
+          intro v hv
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro e he
+          ring
+    _ = ∑ e : E, ∑ v : V,
+        (b e v * z v) * w e * (∑ u : V, b e u * z u) := Finset.sum_comm
+    _ = ∑ e : E, w e * (∑ v : V, b e v * z v) *
+        (∑ u : V, b e u * z u) := by
+          apply Finset.sum_congr rfl
+          intro e he
+          rw [Finset.sum_mul, Finset.mul_sum]
+          congr 1
+          simp [mul_assoc, mul_comm, mul_left_comm]
+    _ = ∑ e : E, w e * (∑ v : V, b e v * z v) ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro e he
+          ring
+
+theorem weighted_gram_quadratic_nonneg
+    (b : E → V → Rat) (w : E → Rat) (z : V → Rat)
+    (hw : ∀ e, 0 ≤ w e) :
+    0 ≤ weightedGramQuadratic b w z := by
+  rw [weighted_gram_quadratic_eq_sum_squares]
+  apply Finset.sum_nonneg
+  intro e he
+  exact mul_nonneg (hw e) (sq_nonneg _)
+
 end MatchingVariance
 
 
