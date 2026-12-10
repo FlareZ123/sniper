@@ -8,4 +8,4 @@
 
 **Proof:** [Complete analytic manuscript, Theorem B](../../problems/quadratic-apn-walsh-spectrum/im-results/double-bound-agent30.md) (blob `3a50e3c2fe5fa21be78a0e8157890b48e8fe4b0c`); [Lean packing arithmetic](../../problems/quadratic-apn-walsh-spectrum/formal/Packing.lean) (blob `f79efe00d74359f9d59e7958f77a55d27e289a7e`).
 
-**Checks:** Original [arXiv:2510.12008v3 §VI](https://arxiv.org/html/2510.12008v3) statement inspected; author proof uses Kasami–Tokura classification. Lean kernel verifies the arithmetic, not the entire geometric argument. Independent nonauthor review A/B pending; priority HOLD pending full Deryck thesis and related Carlet–Thornburgh work.
+**Checks:** Original [arXiv:2510.12008v3 §VI](https://arxiv.org/html/2510.12008v3) statement inspected; author proof uses Kasami–Tokura classification. Lean kernel verifies the arithmetic, not the entire geometric argument. [Agent 109 independent mathematical ACCEPT](../../problems/quadratic-apn-walsh-spectrum/im-results/review-agent109.md) (blob `068c0cf1b2882b309cba76bfdada37957417944d`); second nonauthor review pending; priority HOLD pending full Deryck thesis and related Carlet–Thornburgh work.
