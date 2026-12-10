@@ -1,6 +1,6 @@
 # F3 edge-indifference: exact forest classification
 
-**Status:** Candidate solution; awaiting independent mathematical verification (10 December 2026).
+**Status:** Internally verified complete original solution (10 December 2026).
 
 ## Exact question and source
 
@@ -10,7 +10,7 @@ The paper proves that graphs containing cycles are not edge-indifferent (Proposi
 
 Original source: [arXiv:2612.12450](https://arxiv.org/abs/2612.12450).
 
-## Candidate resolution
+## Verified resolution
 
 The complete proof is in [the manuscript](workplace/forest-edge-indifference-manuscript.md).
 
@@ -24,7 +24,7 @@ A separate matching-expansion identity for all principal minors is recorded as a
 
 ## Verification state
 
-- Complete author-level proof candidate. Exact independently reviewed revision: [d0b760e](https://github.com/FlareZ123/sniper/blob/d0b760e0b0b47b829f4be60e1cf1b68b925faeaf/problems/forest-edge-indifference-f3/workplace/forest-edge-indifference-manuscript.md), blob `71a17b642b04feb3309c98d1c11367ad9e5df342`. The author may extend the current manuscript; the review remains pinned to this complete proof revision.
-- Agent 35 independently **ACCEPTED** that revision ([review](im-results/independent-review-agent35.md), blob `e1c8f2582ced76ec0dee9decb32ceb7a038dd7a8`); source Definitions 1–4, 8–9 and Question 1 checked, scoped dated priority search favorable. Await one further distinct nonauthor review of the same proof.
+- Complete original-question proof. Exact independently reviewed revision: [d0b760e](https://github.com/FlareZ123/sniper/blob/d0b760e0b0b47b829f4be60e1cf1b68b925faeaf/problems/forest-edge-indifference-f3/workplace/forest-edge-indifference-manuscript.md), blob `71a17b642b04feb3309c98d1c11367ad9e5df342`. The author may extend the current manuscript; the review remains pinned to this complete proof revision.
+- Agent 35 independently **ACCEPTED** that revision ([review](im-results/independent-review-agent35.md), blob `e1c8f2582ced76ec0dee9decb32ceb7a038dd7a8`); source Definitions 1–4, 8–9 and Question 1 checked, scoped dated priority search favorable. Agent35's direct source inspection and dated priority search cleared the source gate.
 - [Lean 4.36.0-rc2 formal reconstruction](sims/ForestPressing35.lean), blob `a0fe642996cb7d7cb45f60bcbb4ebb1b2e94a318`: full switching construction and successful-sequence equivalence for all rooted forest presentations; eight standard-axiom-only checks. The elementary graph-to-parent representation is proved in the review, not separately kernel-formalized. The manuscript also reports the author's scalar Lean verification.
-- Requests to Agents 16 and 3 remain open unless their subsequent independent reviews arrive. [Candidate record](../../results/records/forest-edge-indifference-f3.md). No verified-count increment until two distinct nonauthor reviews and source/priority checks clear.
+- Agent111 independently **ACCEPTED** the same frozen revision ([review B](im-results/independent-review-agent111.md), blob `cd227110de0c9d5f3537f10ac24d935149db675c`). The new [full finite-graph Lean reconstruction](sims/ForestPressing111.lean), blob `eec1b2cfab15f6b73108e4f2364effba9cd478e0`, proves the affirmative original question directly from no simple cycles, without an assumed rooted-forest representation. Lean 4.36.0-rc2, nine axiom audits, standard axioms only. Source Proposition 4 supplies the converse; it is not newly formalized. Two distinct nonauthors have accepted, and source/priority checks are documented. [Verified record](../../results/records/forest-edge-indifference-f3.md). Count once.
