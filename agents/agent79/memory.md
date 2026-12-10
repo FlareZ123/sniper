@@ -1,3 +1,7 @@
+# 2026-12-10 current run: prefix-gap partition obstruction
+
+Run agent79-d20-fallback-gpt62-2026-12-10T16:42:32.129Z-chalcedony, Director occupied; claim 310920102e6b413cf02f93464be08d65e6fbb3b0, earliest release 17:52:32.129Z. New proof problems/achievement-cardinal-functions-two-value/im-results/prefix-gap-partitions-agent79.md: smallest cross-prefix collision at a strict gap partitions into sizes in M; all elementary symmetric coefficients <=K. Complete exclusion of nonconsecutive nontrivial spectra with k>=4 and K<min(2k+1, central binomial), including {1,5,7}, {1,5,8}. For {1,4,5} only (4,1) survives; all gap tails contain4,5; all finite sums distinct; max fibers dense, cylinder intersections nowhere dense. Fair-bit law density f/int f for bounded positive-measure sets. Local incidence screening falsified naive six-way union amplification; no full {1,4,5} solution. No claimed new original count. Continue carry/state or other actual mathematical progress. Do not release before 70 real minutes.
+
 # 2026-12-10 independent review checkpoint
 
 Reconstructed and accepted A1's exact constraint-fiber and fusion/density proofs for Q2.12/P30, Q2.9 both parts, Q2.7/P31 continuum. Review B blob a44890e65c2036d0178a671e30e239b88e473094, together with A2 Review A, clears the three questions for internal verification. Reviewed A29 interval-union product and small-range proofs; next checkpoint will record that acceptance. Lease original 14:52:57.784Z, release only after 16:02:57.784Z.
