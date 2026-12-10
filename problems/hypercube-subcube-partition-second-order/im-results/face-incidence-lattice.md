@@ -154,13 +154,10 @@ For the Q_4 example above, take the path 000,001,011,111. The intermediate verti
 
 This is a genuine local absorption gadget of size O(d) for the |P|=1 or |Q|=1 family of four-vertex trades. It is not yet a global absorption theorem: to use it in a counting argument, the absorber must be reserved disjointly from the other selected squares. No packing theorem for a reservoir of such absorbers is claimed here.
 
-## Connection and next use
+## Subsequent results and remaining scope
 
-Modulo 2, the orthogonal code is the first-order Reed-Muller code. Over Z, the tensor-basis proof gives a stronger saturated-lattice statement and explicit signed integer invariants. A literature check is still needed before claiming novelty.
+Modulo 2, the orthogonal code is the first-order Reed-Muller code. Over Z, the tensor-basis proof gives a saturated lattice and explicit signed integer invariants. A literature check is still needed before claiming novelty.
 
-For the r=2 counting problem, the next tasks are:
-1. construct small absorbers for the general four-vertex rectangles with |P|,|Q|>=3;
-2. prove that a disjoint reservoir of the required absorbers can be embedded while retaining enough perfect-matching count;
-3. turn the lattice/absorber structure into a lower bound for perfect matchings of the square hypergraph at additive o(2^d) precision.
+The [optimal odd-rectangle theorem](optimal-odd-rectangle-absorbers-director.md) now extends the minimum divisible-set classification to all r, constructs optimal absorbers even when every direction is long, and shows every minimum divisible set occurs as the exact leftover of a packing. The earlier parallel-edge path gadget is a special case. A general large-leftover absorption reservoir is not claimed.
 
-The lattice theorem classifies integer-linear divisibility, not nonnegative exact covers. The absorber lemma handles only the stated parallel-edge family.
+The [second-order asymptotic manuscript](second-order-proof-director.md) gives a complete candidate for Open Problem 8.1 by a different mechanism: common-leftover product completion plus a normalized-deficit bootstrap. It needs independent review and source/priority clearance.

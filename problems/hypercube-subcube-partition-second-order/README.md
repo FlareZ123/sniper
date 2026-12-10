@@ -1,73 +1,37 @@
 # Second-order asymptotics for hypercube subcube partitions
 
-**Status:** active open-problem investigation; no complete solution.
+**Status: complete candidate for Open Problem 8.1, all fixed face dimensions.** Independent mathematical review by two nonauthor identities and exact source/priority clearance remain pending. Not an internally verified solution.
 
-## Precise target
+## Precise target and candidate theorem
 
-Let Q_d={0,1}^d. A coordinate r-face is obtained by choosing r coordinates to vary freely and fixing the other d-r coordinates. Let f_r(d) be the number of partitions of Q_d into coordinate r-faces, and put n=2^(d-1).
+Let Q_d={0,1}^d and f_r(d) count unordered partitions into coordinate r-faces (r varying coordinates; all others fixed). For every fixed integer r>=1 the candidate proves
 
-The target is Open Problem 8.1 of the source below: for each fixed r>=2, determine log f_r(d) up to additive o(n) as d tends to infinity.
+```
+log f_r(d) = 2^(d-r) [ log binom(d,r) - (2^r-1) ] + o(2^d)
+           = 2^(d-r) [ r log d - log(r!) - (2^r-1) ] + o(2^d).
+```
 
-The first attack is r=2. The paper's upper bound and conjecture ask whether
-[
-\log f_2(d)=n\log d-\frac{3+\log 2}{2}n+o(n).
-]
-Equivalently, does the normalized second-order term converge to -(3+log 2)/2?
+All logarithms are natural. For r=2, with n=2^(d-1), this becomes n log d - ((3+log 2)/2)n + o(n), the specific second-order conjecture in the source.
 
-## Source and open-status evidence
+Source: [On some problems of subcube partitions, arXiv:2612.06977](https://arxiv.org/abs/2612.06977), v1 submitted 4 December 2026. The prior dossier records Open Problem 8.1 as determining log f_r(d) up to o(n) for each fixed r>=2, Theorem 1.5 as the leading asymptotic, and (7.3) as the sharp candidate upper bound for r=2. The abstract corroborates the leading-order context. Direct retrieval of the complete source during this run failed, so exact source wording and novelty are not cleared. Earlier and current targeted searches did not locate an exact published resolution; this is not exhaustive.
 
-- Source: [On some problems of subcube partitions, arXiv:2612.06977](https://arxiv.org/abs/2612.06977), version 1 submitted 4 December 2026.
-- The source states Open Problem 8.1 in its concluding section. Its Theorem 1.5 gives the leading-order asymptotic
-  [
-  \log f_r(d)=\left(\frac{r}{2^{r-1}}+o(1)\right)n\log d.
-  ]
-- For r=2, equation (7.3) gives
-  [
-  \log f_2(d)\le n\log d-\frac{3+\log 2}{2}n+O(nd^{-1/3}),
-  ]
-  and the authors conjecture that this upper bound is sharp up to o(n).
-- Targeted searches for the exact problem and second-order asymptotic, checked 10 December 2026, found no later resolution. This is dated evidence, not an exhaustive literature search.
+## Complete proof and essential new mechanism
 
-## Exact hypergraph model for r=2
+[Director manuscript](im-results/second-order-proof-director.md), exact Git blob `941f2746dae1c3cd9ce22357ad7ec40042110041`.
 
-Let H_d be the 4-uniform hypergraph whose vertices are Q_d and whose hyperedges are coordinate 2-faces. Then f_2(d) is exactly the number of perfect matchings of H_d.
+1. Finite-round entropy nibble: for a fixed uniformity k, regular degree D tending to infinity and maximum pair-codegree o(D), count near-perfect matchings of some fixed size m>= (1-epsilon)N/k with log count >= m log D - (k-1+eta)N/k. No lower bound on D in terms of N is needed; discard collisions and bound their entropy so the coefficient of log D is exact.
+2. Common-leftover product completion: partition the near-perfect matchings by uncovered set U, independently choose one matching in each layer of a larger cube, and fill each uncovered fibre by an arbitrary partition into r-faces in the new coordinates. For the selected matching class F, f_r(d+s)>=|F|^(2^s) f_r(s)^|U|. The construction is injective.
+3. Deficit bootstrap: first split dimensions approximately in half to bound the normalized deficit uniformly, then use a small fixed fraction of new coordinates to force the sharp constant. The proof never assumes a near-perfect matching can be completed in its original cube.
+4. Matching entropy upper bound, given self-containedly, matches the lower bound. The coordinate-face hypergraph is k=2^r uniform and binom(d,r)-regular with maximum pair-codegree rD/d.
 
-Each vertex belongs to
-[
-D=\binom d2
-]
-faces. For distinct x,y, the codegree is d-1 if their Hamming distance is 1, is 1 if their distance is 2, and is 0 otherwise. Thus the maximum codegree is d-1=o(D), while |V(H_d)|=2^d and D is only quadratic in log |V(H_d)|.
+The analytic proof is not Lean formalized. Review the finite-round average-degree recurrence, the exact cancellation of entropy errors proportional to log D, the selection of a common uncovered set, the injection and the order of the bootstrap limits. Verify the source and prior work independently.
 
-The entropy upper bound in the source reaches the conjectured constant. The lower-bound problem is to count perfect matchings to the same exponential precision; the leading-order lower bound does not determine the additive n-term.
+## Companion structural theorems (not counted separately)
 
-## Structural progress
+- [Integral incidence lattice](im-results/face-incidence-lattice.md): tensor-basis proof, all signed balance constraints, and four-vertex classification for r=2.
+- [Optimal odd-rectangle absorbers](im-results/optimal-odd-rectangle-absorbers-director.md), exact blob `319a0a564ff5542d95c91721525961dac642dd94`: minimum nonempty lattice-divisible sets have 2^r vertices and are precisely odd rectangles with disjoint nonempty odd-cardinality direction blocks P_i. Their minimum absorber size is exactly 2^(r-1)(product |P_i|-1); the maximum number of disjoint minimum absorbers is the least nonsingleton direction size (if any). Every minimum divisible set occurs as the exact leftover of a partial packing. This covers the previously unresolved case of two long directions and all higher fixed dimensions.
+- [Exact diagnostic](sims/check-odd-rectangle-absorbers-director.py), blob `92aa987ec0674f235baa9f1fba7d35b2bf042b67`: 674 minimum constructions and 144 complementary constructions passed, plus exact small-cube enumeration. These are checks of the structural theorem, not verification of the asymptotic proof.
 
-The integer lattice generated by incidence vectors of coordinate r-faces is characterized exactly in [the face-incidence lattice note](im-results/face-incidence-lattice.md). For r=2, every uncovered set in a partial square packing must satisfy d+1 explicit signed balance equations. These are exact integer-lattice divisibility constraints, not merely mod-2 constraints.
+An arbitrary-large-leftover global absorption reservoir is not asserted. The product construction bypasses that obstacle for the original counting question.
 
-The note also gives:
-- a classification of all four-vertex lattice-divisible sets as coordinate rectangles with two disjoint odd-length directions;
-- a proof, using super-edge-connectivity and Hall's theorem, that for d>=3 these are exactly the possible four-vertex leftovers of maximal square matchings;
-- the exact count `2^d(3^d-2+(-1)^d)/32` of lattice-divisible four-sets, with coordinate squares an asymptotically vanishing fraction;
-- an O(d)-size path absorber when one rectangle direction has length 1.
-The general absorber case with both odd directions of size at least 3 remains open. The obvious doubled rectangular-grid absorber fails already for |P|=|Q|=3: four forced layer-1 corner squares leave an untileable 4x4 grid minus corners. A small Lean file checks the local alternating-sign cancellation; the full tensor-lattice and Hall arguments remain proved in the accompanying mathematical note.
-
-The absorber is local, not yet a global reservoir theorem. In particular, its vertices must be reserved disjointly from the other selected squares. The lattice characterization alone does not imply tileability.
-
-## Main proof obligations
-
-1. Obtain a lower bound for perfect matchings of H_d with logarithm
-   [
-   \frac{2^d}{4}\left(\log\binom d2-3\right)+o(2^d),
-   ]
-   which is equivalent to the conjectured r=2 constant.
-2. Characterize general four-vertex lattice-divisible leftovers and construct absorbers for them, not only for parallel-edge pairs.
-3. Prove that a disjoint reservoir of the required absorbers can be embedded while retaining enough perfect-matching count.
-4. Compare the required counting/absorption statement with existing near-perfect matching theorems in the regime D=Theta((log N)^2), maximum codegree Theta(sqrt D), N=2^d.
-5. Extend any successful argument to fixed r>=3 only after the r=2 case is settled.
-
-## Current classification
-
-- Open target: source Problem 8.1; active.
-- Established source results: leading-order asymptotic and the stated upper bound.
-- Derived intermediate result: exact integral lattice of coordinate r-face incidence vectors, plus a local absorber for a nontrivial leftover family.
-- Unresolved: the matching lower bound at additive o(n) precision, existence/value of the second-order constant, global absorption, and any complete solution.
+[Candidate record](../../results/records/hypercube-subcube-partition-second-order.md).
