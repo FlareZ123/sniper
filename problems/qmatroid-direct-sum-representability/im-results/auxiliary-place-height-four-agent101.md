@@ -11,12 +11,12 @@ For the small fields, combining the new auxiliary-place transfer, the earlier cu
 | q | heights n≥4 proved to have exact spectrum m≥2n |
 |---:|---|
 | 5 | every n≥7 (previous theorem) |
-| 7 | n=7,8 and every n≥11 |
+| 7 | n=7,8 and every n≥11 (now all n≥7 by [cyclic carrier](cyclic-carriers-height-four-agent101.md)) |
 | 8 | **every n≥7** |
-| 9 | n=7,8 and every n≥11 |
+| 9 | n=7,8 and every n≥11 (now all n≥7 by [cyclic carrier](cyclic-carriers-height-four-agent101.md)) |
 | 11 | n=11,12,15,16 and every n≥17 |
 
-These statements are sufficient spectra. In particular no nonexistence conclusion is drawn at the omitted smaller heights. The q=5 n=5,6 first-odd endpoints remain open. The q=7,9 n=9,10 endpoints are not settled here. Separate prior finite-field constructions may cover additional heights.
+These statements are sufficient spectra. In particular no nonexistence conclusion is drawn at the omitted smaller heights. The q=5 n=5,6 first-odd endpoints are now closed by [A37](first-odd-witness-agent37.md). The q=7,9 n=9,10 endpoints were not settled here, but are now closed by the [cyclic carriers](cyclic-carriers-height-four-agent101.md). Separate prior finite-field constructions may cover additional heights.
 
 The key new mechanism is to use a single low-degree line-avoiding carrier for all sufficiently larger n, rather than needing a separate curve of degree n or n+1.
 
@@ -135,6 +135,6 @@ For each row, P,Q are coprime, deg P=d>deg Q, W=P'Q−PQ' is nonzero, and the su
 
 ## 4. Small-field coverage and remaining questions
 
-For q=7, D=8 from the previous half-plus seed, so n=7,8 and all n≥13 are covered; the previous d=6 seed covers n=11,12. For q=8,9, D=8 from the new Hermitian pullbacks, and the new d=6 covers give n=11,12. The q8 d=5 cover supplies n=9,10, completing the q8 exact spectrum for every n≥7. The q9 n=9,10 and q7 n=9,10 first-odd endpoints still require a different d=5 carrier or field-specific construction. The general small-height n=4,5,6 frontier remains, with the [degree-eight method obstruction](line-avoiding-degree-barrier-agent101.md) showing why the original line-avoiding transfer alone cannot reach it.
+For q=7, D=8 from the previous half-plus seed, so n=7,8 and all n≥13 are covered; the previous d=6 seed covers n=11,12. For q=8,9, D=8 from the new Hermitian pullbacks, and the new d=6 covers give n=11,12. The q8 d=5 cover supplies n=9,10, completing the q8 exact spectrum for every n≥7. The q9 n=9,10 and q7 n=9,10 first-odd endpoints are now closed by the [new cyclic d=5 carriers](cyclic-carriers-height-four-agent101.md). The general small-height n=4,5,6 frontier remains, with the [degree-eight method obstruction](line-avoiding-degree-barrier-agent101.md) showing why the original line-avoiding transfer alone cannot reach it.
 
 The general auxiliary-place theorem is independent of the particular cover search, extends to any height s with the stated basepoint-free-pencil hypothesis, and can be reused with future low-degree carriers. The uniform tail proof is analytic, the exact finite certificates are checked by Python and the cutoff by ordinary Lean; no independent nonauthor review or exhaustive novelty determination has yet been obtained. No original-solution count increment.
