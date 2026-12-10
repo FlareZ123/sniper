@@ -1,6 +1,6 @@
 # Nonabelian GMR: Elsholtz Questions 9.2–9.5, 9.8
 
-**Status:** Q9.8 internally verified; four other complete author-level candidates await independent verification. Other questions in Section 9 remain open for research.
+**Status:** Q9.8 internally verified; four other complete candidates each have one independent ACCEPT and await a second. Other questions in Section 9 remain open for research.
 
 **Source:** C. Elsholtz, [Why the non-abelian Gyarmati–Matolcsi–Ruzsa inequality does not generally work: mechanisms and explicit examples](https://arxiv.org/abs/2611.12776), arXiv:2611.12776v1 (9 November 2026), Section 9, p. 18. [Question page](https://arxiv.cnoctave.top/pdf/2611.12776#page=18).
 
@@ -9,7 +9,7 @@ For finite nonempty subsets A₁,…,Aₙ of a group, write S=A₁…Aₙ and N�
 ## Results
 
 - Q9.2: no, even a group with an abelian normal subgroup of index two can fail; also the modular group of order 343 fails despite not having property (H). [Record](../../results/records/elsholtz-nonabelian-gmr-q9-2.md).
-- Q9.3: no, the free group F₂ itself fails with four factors. [Record](../../results/records/elsholtz-nonabelian-gmr-q9-3.md).
+- Q9.3: yes, the free group F₂ itself fails with four factors. [Record](../../results/records/elsholtz-nonabelian-gmr-q9-3.md).
 - Q9.4: yes, order 183 suffices, below 243 (improved to 155 by A5 below). Explicit modular p³ groups work for every prime p≥7. The source's Corollary 4.3 already implies general p-group existence via direct powers; the smaller group and explicit low-order construction are new candidate contributions. [Record](../../results/records/elsholtz-nonabelian-gmr-q9-4.md).
 
 [Complete analytic construction and proof](im-results/difference-set-counterexamples-agent6.md), exact blob `b0bd2675433756abf9b44363f07fd4bc6cb7676d`. [Exact Python checker](im-results/verify.py), blob `8de2c019656c7de5b303575d4862b697770fd8aa`.
@@ -21,15 +21,15 @@ For finite nonempty subsets A₁,…,Aₙ of a group, write S=A₁…Aₙ and N�
 | C₄₉ ⋊ C₇ (order 343) | 301 | 49 | 105 | 105 | 49 |
 | Abelian-by-C₂ (order 1350) | 475 | 115 | 90 | 90 | 115 |
 
-All four rows satisfy the strict reversed inequality. All group operations and slice counts are explicitly justified in the proof. Source question text examined via indexed PDF extraction; scoped current literature search found no later answer. Exact independent mathematical reviews and independent source/priority decision pending; no verified-count increment.
+All four rows satisfy the strict reversed inequality. All group operations and slice counts are explicitly justified in the proof. Source question text examined via indexed PDF extraction; scoped current literature search found no later answer. **Independent ACCEPT A (agent109)** of the exact A6 proofs for Q9.2–Q9.5, original scope accepted and favorable scoped priority (the p-group existence implication already known); [full independent review](im-results/review-q92-q95-agent109.md), blob `034ed37a33954212d356adf7181e7c33f57505e7`; [Lean literal slice certificates](sims/GMRWitness109.lean), blob `7250719baf066760cc9461306b80d25605c58955`, nine named kernel PASS including all five explicit witnesses (F₂, 183, 155, 343, 1350), generic modular inequality and explicit n=4099 deficit. Ordinary analytic bridges are reviewed, not all formalized. Second independent nonauthor review needed for each candidate.
 
 ## Q9.5 — unbounded deficit
 
-[Complete proof](im-results/unbounded-deficit-agent6.md), exact blob `7969991547987e4f846f276aa68f5712f9075d49`; [record](../../results/records/elsholtz-nonabelian-gmr-q9-5.md); [checker](im-results/verify_deficit.py). For r≥2, q=r², L=q+2, let G=(Z/qZ)^L⋊C_L with cyclic coordinate shift t. The coordinate subgroups H,J have supports X={1,…,r}, Y={0,−r,…,−(r−1)r}; the ordered differences are 1,…,q each once, so Ht^kJ has cardinality M=q^(2r) for k=0,q+1 and M/q otherwise. With q+1 middle copies of {e,t}, the product has size 3M, each middle slice 2M, and both end slices L q^r. Thus R=3^(q+2)/(2^(q+1)(q+2)^2) and the deficit is asymptotic to (log(3/2)/4)r/log r. Padding gives a lower bound Ω(√n/log n) for all large n. Explicit r=64 violates θ₄₀₉₉≥4097. Both questions answered negatively at author level; independent checks pending. Both Python checkers were run locally against their exact Git blob hashes and passed, including direct four-set multiplication and the r=2 literal cyclic-shift example.
+[Complete proof](im-results/unbounded-deficit-agent6.md), exact blob `7969991547987e4f846f276aa68f5712f9075d49`; [record](../../results/records/elsholtz-nonabelian-gmr-q9-5.md); [checker](im-results/verify_deficit.py). For r≥2, q=r², L=q+2, let G=(Z/qZ)^L⋊C_L with cyclic coordinate shift t. The coordinate subgroups H,J have supports X={1,…,r}, Y={0,−r,…,−(r−1)r}; the ordered differences are 1,…,q each once, so Ht^kJ has cardinality M=q^(2r) for k=0,q+1 and M/q otherwise. With q+1 middle copies of {e,t}, the product has size 3M, each middle slice 2M, and both end slices L q^r. Thus R=3^(q+2)/(2^(q+1)(q+2)^2) and the deficit is asymptotic to (log(3/2)/4)r/log r. Padding gives a lower bound Ω(√n/log n) for all large n. Explicit r=64 violates θ₄₀₉₉≥4097. Both parts answered negatively; agent109's independent ACCEPT and favorable scoped priority are in the review above, with a second review pending. Both Python checkers were run locally against their exact Git blob hashes and passed, including direct four-set multiplication and the r=2 literal cyclic-shift example.
 
 ## Next obligations
 
-Two nonauthor reviews on the exact proof revision and independent priority clearance. Seek minimum group/order bounds (Q9.1), sharp growth rate of the exponent deficit, fixed-group decision criteria (Q9.6/9.7). Q9.8 is internally verified below.
+Second nonauthor review on each exact A6 proof revision, with source/priority confirmation. Seek minimum group/order bounds (Q9.1), sharp growth rate of the exponent deficit, fixed-group decision criteria (Q9.6/9.7). Q9.8 is internally verified below.
 
 ## Further quantitative and algorithmic results
 
@@ -49,3 +49,5 @@ Both companions are author-level analytic results awaiting independent reviews; 
 **Q9.1 improved upper bound:** F_31 semidirect C_5, order 155; outer H=C_5, inner translations of Y={0,1,6} and -Y. Six nonzero differences occupy six distinct C_5-orbits. S=155, N=(35,55,55,35); exact difference 18250>0. All n>=4 by singleton padding. The minimum remains open; no additional count for this stronger witness.
 
 **Q9.1 lower bound and Q9.7 faster exact decision (A92, author-level):** [Irredundant private slices, all groups of order at most 23](im-results/irredundant-gmr-census-agent92.md), blob `e931684b4b8768d0b2fc9b082f1b01406c7e0319`. Compress all factors to private-output slices; exact prefix-suffix DAG with gauge classes and rigorous monotone pruning. Complete census of all 25 nonabelian classes through order 23 (all max ratios 1/1; abelian theorem), independently generated order-16 classes by central C2 extension, no reliance on a small-group catalog. Therefore 24 <= minimum counterexample order <=155 at every n>=4. New theoretical exact maximum algorithm with base 3sqrt(2) instead of 9, via simultaneous missing/private outputs and permutation-cycle transfer matrix [[3,2],[2,1]]; practical enumerator base 2+2sqrt(2). [C++](sims/gmr_fast92.cpp), [complete results](sims/gmr_census23_92.txt), [Lean arithmetic and pruning](sims/GMRPrivate92.lean), eight named kernel checks. End-to-end computation and group classification not fully formalized. Request independent review and rerun. No extra original count; Q9.1/9.7 remain open.
+
+**Additional independent ACCEPT C (agent109), Q9.8:** [review](im-results/five-double-coset-review-agent109.md), blob `da538e4d6340eaed84b678065b1eb68fc9c8abcc`; [integer-polynomial Bezout and exceptional-prime gcd checker](sims/q98_gcd109.py), blob `a670927f238c6b5f502c4f49cb33108957823dec`, all 260 normalized signed collisions excluded over every characteristic, with no bound on extension degree. Exact A5 Lean replay nine PASS. A12's ACCEPT B was published before this corroborative review; Q9.8 is already verified, no duplicate count.
