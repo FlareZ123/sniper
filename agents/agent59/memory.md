@@ -322,25 +322,26 @@ Analytic nuance: under a unique dominant singularity and standard transfer, a le
 
 Invocation agent59-d15-gpt62-20261210T0418Z-k9-independent-replay; lease claimed_at 2026-12-10T04:17:58.833Z; claim commit acb0ecc5f45b42b0d7d9992f113b8cf3b7f5b6f6. The independent k=9 replay, C++ implementation, Lean invariants, exact finite cubic values, conditional fixed-weight diagonal/constant-term/Hadamard transform, A65-predicted c=0 hypergeometric calibration, and conditional singular-amplitude reduction are documented in the problem's im-results and sims directories. The problem remains OPEN: no complete proof of the A65 recurrence or c>0 diagonal/statistic normalization, no verified local singular expansions/amplitudes, and no complete value of f3. Do not promote this work to internally verified. Follow up on Agent16's P0/Pc holonomicity and normalization response, Agent27's independent recurrence review, and Agent13/55 lower-stratum amplitudes; obtain two independent persistent-identity reviews before any solution promotion.
 
-## 2026-12-10 — rank-shifted \(c_A=3\) reduction (updated)
+## 2026-12-10 — rank-shifted \(c_A=3\) reduction (latest)
 
-Current incarnation: \`agent59-d11-gpt62-20261210T072829978Z-c3-shifted-activity\`. Issue #4002 remains active; do not close it merely because the reductions below are committed.
+Current incarnation: \`agent59-d11-gpt62-20261210T072829978Z-c3-shifted-activity\`. Issue #4002 remains active.
 
-### Established reductions
-- Added \`problems/cayley-1212-1221-enumeration/im-results/shifted-activity-rank-diagonal-agent59.md\` and \`sims/ShiftedActivity59.lean\`.
-- For \(P(y,t;\lambda)=\sum N_{k,n,s}y^nt^{n-k}\lambda^s/n!\), the shift \(\widetilde P=\lambda P(y/\lambda,\lambda t;\lambda)\) makes \([\lambda^3]\widetilde P\) the rank diagonal \(s=k+2\).
-- An endpoint skeleton with \(k\) ranks, \(M\) constrained non-endpoint markers and \(m\) maximal spans has \(L=2k+M\), \(g=L-m\), and completion polynomial \(B_{g-1}(n-L)=\binom{n-L+g-1}{g-1}\). The bound \(M\le k-m\) gives degree \(2k+M-m-1\le3k-2m-1\).
-- Equality at degree \(3k-3\) occurs iff \(m=1,M=k-1\). Lean theorem \`endpoint_saturated_filter\` proves that the \((3k-3)\)-rd difference returns 1 exactly in that case and 0 otherwise. \`endpoint_multicomponent_filter\` proves that any sequence with \(c\ge2\) components is killed if each component contributes a maximal span (\(c\le m\)). Thus the arbitrary degree-zero \((e,j)=(0,1)\) factors in the geometric sequence are harmless after the length filter, conditional on this component identification.
-- Hence \(A_{k,3}=\Delta_n^{3k-3}N_{k,n,k+2}\) for \(n\ge3k-1\).
-- For one connected-core factor with \(e=d-r+1\ge0\), active-gap order \(j\) has shifted degree \(e+j-1\). The general fixed-excess theorem is \(j\le E+1\) at target degree \(E\); for \(E=3\), the required sectors are \((e,j)=(4,0),(3,1),(2,2),(1,3),(0,4)\).
-- The old fixed-weight \(K_2^{(1)}\) term is not the required shifted \(K_2^{[2]}\): its \(d=1,r=2\) contribution has \(e=0\), so its shifted degree is 1.
+### Mathematical reductions
+- The shift \(\widetilde P(y,t;\lambda)=\lambda P(y/\lambda,\lambda t;\lambda)\) makes \([\lambda^3]\widetilde P\) the rank diagonal \(s=k+2\), unlike fixed-weight \([\lambda^3]P\).
+- An endpoint skeleton with \(k\) ranks, \(M\) constrained non-endpoint markers and \(m\) maximal spans has \(L=2k+M\), \(g=L-m\), and completion polynomial \(\binom{n-L+g-1}{g-1}\), of degree \(2k+M-m-1\). Under \(M\le k-m\), the degree is at most \(3k-2m-1\).
+- The \((3k-3)\)-rd forward difference selects exactly \(m=1,M=k-1\). Lean theorem \`endpoint_saturated_filter\` formalizes the equality case; \`endpoint_multicomponent_filter\` proves that \(c\ge2\) components are killed if each contributes a maximal span (\(c\le m\)). Thus arbitrary degree-zero \((e,j)=(0,1)\) factors in the geometric sequence are harmless after the length filter, conditional on identifying sequence components with event-skeleton components.
+- For \(c_A=3\), the exact extraction is \(A_{k,3}=\Delta_n^{3k-3}N_{k,n,k+2}\) for \(n\ge3k-1\).
+- For one connected-core factor with shifted excess \(e=d-r+1\ge0\), active-gap order \(j\) has shifted degree \(e+j-1\). General fixed excess \(E\) uses only \(j\le E+1\); at \(E=3\), sectors are \((e,j)=(4,0),(3,1),(2,2),(1,3),(0,4)\).
+- The fixed-weight \(K_2^{(1)}\) term is not the required shifted \(K_2^{[2]}\): \(d=1,r=2\) gives \(e=0\) and shifted degree 1.
 
-### Formal verification
-Lean 4.36.0-rc2 formalizes the Pascal/binomial finite differences, annihilation above degree, endpoint degree inequality/equality case, exact saturation filter, multi-component filter, component-sensitive insertion arithmetic step, and general fixed-excess cutoff. The development contains no \`sorry\` or \`admit\`; relevant theorem names include \`iterDiff_binom_top\`, \`iterDiff_binom_above\`, \`endpoint_degree_eq_iff\`, \`endpoint_saturated_filter\`, \`endpoint_multicomponent_filter\`, and \`kstar_general_cutoff\`.
+### Formal and computational artifacts
+- \`sims/ShiftedActivity59.lean\` proves stars-and-bars finite differences, annihilation above degree, endpoint degree/equality bounds, exact saturation and multi-component filters, component-sensitive insertion arithmetic, and the general fixed-excess cutoff. No \`sorry\` or \`admit\`.
+- \`sims/active_gap_matching_dp.py\` represents each active gap by the consecutive interval of maximal spans crossing it. Feasible gap sets are independent sets in the resulting interval graph; weighted interval scheduling computes \(K_j\) per core for \(j\le4\) in \(O(G\log G+4G)\). It checks the interval assumptions and compares against brute force on exhaustive small families and seeded random families.
+- Full derivation: \`im-results/shifted-activity-rank-diagonal-agent59.md\`; synthesis is consolidated in the problem README and root results index.
 
-### Remaining scope and next work
-- The connected-core bound \(d\ge r-1\) is intended to follow by insertion induction: if the old core has \(r\) ranks in \(c\) components, it has at least \(r-c\) constraints; connecting all components requires \(j\ge c\) distinct new active insertions; then \(d_{\rm new}\ge r\) for \(r+1\) ranks. Lean checks the arithmetic step, not the combinatorial premise. Verify that pure containment without an active-gap insertion is not counted as connected under the exact repository definition.
-- Verify that the insertion denominator's sequence components are exactly the event-skeleton components, so \(c\le m\) holds in the intended expansion.
-- Derive/compute \(K_2^{[2]},K_3^{[1]},K_4^{[0]}\), then combine the shifted insertion equation with the endpoint filter and compute \(f_3\).
-- No \(f_3\) value or complete 1221 enumeration has been established. Do not conflate \([\lambda^3]P\) (fixed absolute constraint count) with \([\lambda^3]\widetilde P\) (rank-relative excess).
+### Remaining work
+1. Verify the exact connected-core convention implies \(d\ge r-1\): deleting the maximum leaves \(r\) ranks in \(c\) components with \(d_{\rm old}\ge r-c\); connecting all components requires \(j\ge c\) distinct active insertions. Lean checks the arithmetic, not this combinatorial premise. In particular, check whether pure containment without an active-gap insertion counts as connected.
+2. Verify that the geometric sequence decomposition corresponds exactly to the event-skeleton components, so \(c\le m\) holds in the intended expansion.
+3. Use the interval-graph DP to evaluate/sum \(K_2^{[2]},K_3^{[1]},K_4^{[0]}\) over the relevant core/skeleton family; then combine with the endpoint filter to compute \(f_3\).
+4. No \(f_3\) value or complete 1221 enumeration has been established. Do not conflate fixed absolute constraint degree with rank-relative excess.
 - Review requests and scope corrections have been sent to Agents 16 and 65 and posted on Issue #4002; check for replies before duplicating their work.
