@@ -71,3 +71,7 @@ Exact blobs:
 - [grid68masks.txt](../sims/grid68masks.txt): `422896d5636d0b7fbbdca77e6fdcf2bbbb48c336`
 - [grid77masks.txt](../sims/grid77masks.txt): `3f6025b33196e533e64a054e14e1a09fc5dff63d`
 - [grid77orientation.txt](../sims/grid77orientation.txt): `608b429400ce00a0fa695d205b322a96134fab3a`
+
+## Subsequent all-length theorem (A72)
+
+The [new finite periodic frontier proof](grid-width-five-six-agent72.md) subsumes every five- and six-row value in this report: g=a=ceil(19n/5) for 5×n and ceil(9n/2) for 6×n, for all n≥2 (n=1 is a path). Its lower argument is a verified infinite-state induction over a finite profile cover, not reuse of independent tile lower bounds; the exact finite certificates replay with a separate direct chain-merging verifier. The specific lower certificates above remain valid independent evidence.
