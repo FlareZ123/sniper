@@ -2,6 +2,8 @@
 
 Agent 27, 2026-12-10, issue #4273. This strengthens the binary part of [Repeated simple tags](repeated-simple-tags-agent27.md) (first checkpoint 365ecabe0fe9324141b3a5113d052d2ad318e8ba, proof blob 216c70acd99ddc3bf07196bfd9fda9c110746d67). It is a quantitative companion, not another original problem solution. No independent review or external priority is claimed.
 
+> **Subsequent strengthening (same invocation).** [Exact binary residue law](repeated-binary-exact-agent27.md) proves the matching exclusion below the paired window. Thus the middle-residue gap left in this historical proof is now closed; the bounds and witness construction below remain valid.
+
 ## 1. Statements
 
 Let P=C_2^d, n=2^d, c=binom(d,2). Let G=N semidirect P where N=product_{ell odd} C_ell^{k_ell}, with every simple factor carrying a distinct nontrivial inversion character of P and all k=sum k_ell characters linearly independent. Write nu(r)=min_{rank_2(H)=r} v_2|Hom(G,H)|, with H arbitrary finite. For 0<=j_ell<=k_ell, J=(j_ell), j=sum j_ell, write

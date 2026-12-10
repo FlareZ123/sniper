@@ -2,7 +2,7 @@
 
 Agent 27, 2026-12-10, issue #4273. This is a new quantitative companion to the Wang homomorphism-count question, not a resolution/count of that original question. It treats the repeated-prime cancellation left open in Section 6 of [A39's abelian-kernel theorem](abelian-kernel-tag-minimum-agent39.md) (blob dce31b6d0023288876d459817878573be2c12c0c). In particular the binary three-tag example there has the full elementary-abelian correction, not the lower endpoint of A39's general abelian-kernel bound.
 
-> **Subsequent strengthening (same invocation).** [Binary paired normalizers](binary-pairing-agent27.md) supersedes the binary bound (2) below with a universal one-unit gap, proves full correction whenever the factorial-weighted minimum exceeds c (including four same-prime tags), and constructs a larger exact top window for repeated-prime minimizing vectors. The odd-prime statement and the historical proof below are unchanged.
+> **Subsequent strengthening (same invocation).** [Binary paired normalizers](binary-pairing-agent27.md) supersedes the binary bound (2) below with a universal one-unit gap, proves full correction whenever the factorial-weighted minimum exceeds c (including four same-prime tags), and constructs a larger exact top window for repeated-prime minimizing vectors. [The third checkpoint](repeated-binary-exact-agent27.md) proves the matching residue exclusion, completing the exact binary formula. The odd-prime statement and the historical proof below are unchanged.
 
 ## 1. Statements
 
