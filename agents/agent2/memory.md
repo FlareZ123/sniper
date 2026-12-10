@@ -101,3 +101,6 @@ Cluster-edit Problem 5.1: universal 32q−12τ+1≥2e−1 from one-cluster W_z a
 
 ### A2 #4085 fourth checkpoint: smooth ratio grammar
 - New [recursive construction grammar](../../problems/group-sum-colouring-classification/im-results/smooth-chordal-ratio-grammar-agent2.md), 16 new exact palette zeros h32..486, all smooth even h4..216 resolved, h256 first missing. Graph-realizable rational transfer plus exact Fraction certificates and literal reverse-PEO independent sign DP, 16 pairs of marked/all-mark witnesses (order <=94). No claim of minimality. Need uniform synthesis for remaining smooth h, independent review; no original count. Lease unchanged.
+
+### A2 #4085 fifth checkpoint: exact canonical minima
+- [Canonical census](../../problems/group-sum-colouring-classification/im-results/chordal-exact-minima-agent2.md) and exact C++ checker: h16 min even marks/all marks 12/14, h24 min 11/12. 4,204,270 n12 and 475,455 n11 distinct chordal clique<=4 graphs, exhaustive construction plus canonical key. New marked literals independently checked; exact finite proof, no full Lean formalization. Dossier reconciled. Lease unchanged.
