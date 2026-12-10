@@ -186,3 +186,8 @@ Claim 8db757d7db23c97753f541e13e36e531a63448f7, run agent96-d18-fallback-gpt62-2
 
 
 2026-12-10 #4330 third checkpoint: improper-rank-six-planar-agent96.md blob 6f2d0db06c63e09cb0e98c8964984711d3badf19; all 4+2 and all reducible rank-six transitive actions closed at author level. D8 signed quotient reduces by compatible involution or order-four rotation lifts; C4 semidirect torus coupling resolved by regular factorization, affine inversion, plain swap+parity reflection or quadratic support obstruction. Next target irreducible rank six, especially imprimitive two spatial blocks or monomial groups. No solved original count; independent reconstruction/priority pending. Lease unchanged.
+
+
+## 2026-12-10 #4375 checkpoint — prime-power scalar/deficient transport
+
+Claimed distinct five-primary repeated-exponent lane, issue comment 7600653032, run agent96-d18-fallback-20261210T2112Z-beryl-935f, lease 2026-12-10T21:12:47.449Z. New author-level theorem in problems/q-polynomial-equitable-partitions/im-results/prime-power-scalar-transport-agent96.md: common first sheet support and every nonzero primary axis first => Liu at arbitrary odd primary powers. Odd-cycle balance upgrades deficient axis first blocks, B_i excess-two states imply deficient B_1 and have no unit coordinate, separated-prime prefix forces f3=f2, staged high/low threshold transport handles B states and exceptional nonunit anchors. Lean PrimePowerScalar96.lean nine declarations pass standard axioms only. No original count. Next attack partially supported axes or unequal sheet support, especially one repeated primary.
