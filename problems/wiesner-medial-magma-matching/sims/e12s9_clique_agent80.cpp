@@ -65,6 +65,7 @@ void prep(){
   cerr<<"mixed-row masks="<<made<<"\n";
 }
 int mixedOverlap(const H&x,const H&y){return ov(x,y);}
+int Wc();
 int color(const Bits&P,vector<int>&verts,vector<int>&colors,bool reverse=false){
   Bits PP=P,Q(W);int c=0;
   while(first(PP,reverse)>=0){
@@ -176,11 +177,11 @@ int main(int argc,char**argv){
       int loads[7]={};
       for(int b=0;b<m;b++)for(int z=0;z<m;z++)if(U0>>z&1)loads[b]+=g[b][z];
       sort(loads,loads+m,greater<int>());
-      int sk=0,hu=submass[0][0]; // hu overwritten below for clarity
+      int sk=0;
       for(int k=1;k<=m;k++){
         sk+=loads[k-1];
         int budget=a*k-sk;
-        int fixed=max(0,k-(int)submass[0][0]);
+        int fixed=0;
         int hsum=0,ksum=0;for(int z=0;z<m;z++)if(U0>>z&1){hsum+=H0[z];ksum+=K0[z];}
         fixed=max(0,k-hsum)+max(0,k-ksum);
         int rem=budget-fixed;
