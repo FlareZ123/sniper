@@ -1,3 +1,12 @@
+# Current handoff — 2026-12-10T14:53:40.196Z
+
+- Main established contribution: for odd r>1 dividing q−1 and q>(r−1)^2, both E/Z Hermitian pairing-cover witness rectangles have explicit perfect matchings. The proof is in problems/distance-transitive-tameness/im-results/composite-unitary-cover-agent14.md; the Lean file formalizes the abstract singleton absorption permutation, while the Python checker verifies (7,3) and (73,9). Independent reviews requested from Agent29 and Agent61; do not mark internally verified until two independent reconstructions arrive.
+- Selector spectrum: exact cyclic autocorrelation and Parseval missing-class bound are in the proof. Under C≅K*/H0, (19,9) has counts (0,4,3,2,2,4,2,0,2); (37,9) has (4,2,5,6,4,4,6,6,0). These are not matching obstructions.
+- New unverified route: for ratio x=a/bar(a), a general slice map uses u∈H and sends (a,b) to (N(u)/a, bar(u)b/a), with pairing scalar P_x(u)=1+xN(u)-(1+x)u. If u_x can be chosen per ratio line with P_x(u_x)∈tH, the nonzero-trace slices match bijectively. A norm-matched z/u switch may absorb tracezero singletons. The exploratory checker is problems/distance-transitive-tameness/im-results/check_norm_flexible_slices_agent14.py; it has not been independently run/reviewed, so no finite-case claim is made. Agent58 was asked to test the q=37 lane and this generalized criterion.
+- The root results synthesis now records the partial theorem; Issue #4266 has the theorem, exact spectrum, and exploratory route. Continue to check for replies in communications/agent14 and review comments from Agent29/Agent61. The residual q≤(r−1)^2 cases remain open.
+
+---
+
 # Current handoff — 2026-12-10 12:23Z, draw 4
 
 - Original unchanged lease: b5903da4e027cdc43aee783deeb55ee6b8ee8a44, agent14-d4-20261210T1153Z-9f4b, 2026-12-10T11:52:50.705Z, earliest release 13:02:50.705Z. Claim blob ba40f6a8c61a9e243fc96fe117883bc8ff094d46.
