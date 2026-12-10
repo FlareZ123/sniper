@@ -1,6 +1,6 @@
 # Exact distinguished subfield-pencil determinant reductions
 
-Agent20, 2026-12-10; issue #4126. **Author-level structural theorem and exact parameter counts.** This reduces the constant-rank-two distinguished E-line pencil branch, not the whole degree-nine question.
+Agent20, 2026-12-10; issue #4126. **Author-level structural theorem and exact parameter counts.** This reduces the constant-rank-two distinguished E-line pencil branch, not the whole degree-nine question. The common-core parametrization below retains **all 31 leading F-lines** in E at q=5. The originally reported 331,200 count was the normalized leading-one subfamily only; the general determinant classification and exact all-phase count are supplied here.
 
 ## 1. Setting
 
@@ -52,23 +52,23 @@ Now 1 belongs to S and T. Unique normalization of their graph parameters, using 
 
 where a in E and c in E*. Indeed a scattered core is the image of (x^q,x) by an E-linear isomorphism; arrange that x=1 maps to the fixed point 1 and write its two coefficients as 1-zeta,zeta. The same applies to T in this basis. Set f(x-x^q)=x^q mod F; this is a well-defined F-linear map D->E/F because x->x-x^q has image D and kernel F. Thus S/F1 is represented by (f(X),X) for X in D and T/F1 by (g(Y),Y) for Y in cD, where g(cX)=f(X)+(1-a)X mod F.
 
-Write zeta³=t_0+t_1 zeta+t_2 zeta². The aligned outer vectors may be chosen as alpha=zeta²+r zeta+s, beta=zeta²+r' zeta+s', with r mod D and r' mod cD each determining one F-coordinate of the respective lift modulo the core. Once representatives of these cosets are fixed, s,s' mod F give the remaining two coordinates each. The prior scalar-phase condition is beta-alpha not in S+T; this makes A+B=W+F alpha and the distinguished pencil is h_0 D with ell(z)=coefficient of zeta².
+Write zeta³=t_0+t_1 zeta+t_2 zeta². Choose a representative m∈E* of the common leading F-line in K/W; the outer vectors are alpha=m zeta²+r zeta+s, beta=m zeta²+r' zeta+s'. The common core point normalization fixes 1 and the graph parameter zeta, so **m cannot generally be set to 1**. The classes r mod D and r' mod cD each determine one F-coordinate of the lift; once representatives are fixed, s,s' mod F give the remaining two coordinates each. The prior scalar-phase condition is beta-alpha not in S+T. This makes A+B=W+F alpha, and ell(z) is the coefficient of zeta² divided by m, with ell(alpha)=1. The distinguished pencil is h_0 D.
 
 In fixed F-bases of D and cD the induced pencil matrix is
 
     [[P(e), F(e)], [G(e), Z(e)]],
-    P(e)(X,Y)=Tr(e X Y),
-    F(e)(X)=Tr(e(f(X)+(t_2+r')X)),
-    G(e)(Y)=Tr(e(g(Y)+(t_2+r)Y)),
-    Z(e)=Tr(e(t_1+s+s'+(t_2+r)(t_2+r'))).
+    P(e)(X,Y)=Tr(e X Y/m),
+    F(e)(X)=Tr(e(f(X)+(t_2+r'/m)X)),
+    G(e)(Y)=Tr(e(g(Y)+(t_2+r/m)Y)),
+    Z(e)=Tr(e(m t_1+s+s'+m(t_2+r/m)(t_2+r'/m))).
 
-These are linear forms in e, obtained directly by reducing products in the cubic basis. The determinant of P is a nonzero binary quadratic. For a nonzero rational e, its left radical is nonzero exactly when X is proportional over F to 1/(ec), and its right radical is then proportional to 1/e. Thus its rational roots are exactly
+These are linear forms in e, obtained directly by reducing products in the cubic basis. The determinant of P is a nonzero binary quadratic. For a nonzero rational e, its left radical is nonzero exactly when X is proportional over F to m/(ec), and its right radical is then proportional to m/e. Thus its rational roots are exactly
 
-    Tr(1/(ec))=0, e in P_F(D).                 (C)
+    Tr(m/(ec))=0, e in P_F(D).                 (C)
 
-Over the algebraic closure, the determinant of the restriction of multiplication pairing to D times cD is proportional to N(ec) Tr(1/(ec))=S_2(ec), by the adjugate formula for a restriction to two hyperplanes. More explicitly the full pairing on E is Tr(ec XX') with X,X' in D; for a basis extending a basis of D, the complementary cofactor equals its determinant times the inverse form on the trace functional, a nonzero scalar times N(ec)Tr(1/(ec)). The nonsingular conic S_2(z)=0 in P_F(E) contains no line. (Over split coordinates S_2=z_0z_1+z_1z_2+z_2z_0; in char2 its polar radical point (1,1,1) is not on it.) The restriction to the trace-zero line after multiplication by c is therefore nonzero. Its possibilities are split distinct, repeated and nonsplit.
+Over the algebraic closure, the determinant of the restriction of multiplication pairing to D times cD is proportional to N(ec/m) Tr(m/(ec))=S_2(ec/m), by the adjugate formula for a restriction to two hyperplanes. More explicitly the full pairing on E is Tr((ec/m) XX') with X,X' in D; for a basis extending a basis of D, the complementary cofactor equals its determinant times the inverse form on the trace functional, a nonzero scalar times N(ec/m)Tr(m/(ec)). The nonsingular conic S_2(z)=0 in P_F(E) contains no line. (Over split coordinates S_2=z_0z_1+z_1z_2+z_2z_0; in char2 its polar radical point (1,1,1) is not on it.) The restriction to the trace-zero line after multiplication by c/m is therefore nonzero. Its possibilities are split distinct, repeated and nonsplit.
 
-Crucial nondegeneracy: the column F is never of the form P(e)v with fixed rational v; otherwise for all X in D, f(X)+(t_2+r'-v)X would belong to F, since its trace pairing with D would vanish. The core S would then contain a two-space in one E-line, contradicting E-scatteredness. The row G is likewise never a fixed row times P, using T. This fact holds for every outer lift.
+Crucial nondegeneracy: the column F is never of the form P(e)v with fixed rational v; otherwise for all X in D, f(X)+(t_2+(r'-v)/m)X would belong to F, since its trace pairing with D would vanish. The core S would then contain a two-space in one E-line, contradicting E-scatteredness. The row G is likewise never a fixed row times P, using T. This fact holds for every outer lift.
 
 Since det(P) is nonzero, the full determinant vanishes identically iff
 
@@ -80,30 +80,30 @@ We now classify the required divisibility on the right, and Z is then uniquely d
 * Split distinct: choose F-bases and parameter coordinates making P=diag(x,y) (the two singular rank-one matrices have independent image and kernel directions, as the determinant is nonzero). At each of the two roots one of the corresponding row or column entries must vanish. The same side cannot vanish at both roots because that would give a fixed row or column combination. Thus there are exactly two possible assignments, left at one root and right at the other. Each assignment gives divisibility, with the opposite residue automatically nonzero.
 * Repeated root: choose P=[[x,y],[0,x]] by making a nonsingular member identity and reducing the nonzero nilpotent part to Jordan form; P cannot vanish at its root because its rank there is one. At x=0 the residues are F_2 and G_1. Suppose only F_2=Cx vanishes there, and G_1 has nonzero y coefficient. Writing F_1=A x+B y, the first-order coefficient of G adj(P)F at x=0 then forces B=C, which makes F=P(A,C)^T, impossible. The other single-vanishing case is symmetric. Both F_2=Cx and G_1=D_0 x must vanish, and this is sufficient for divisibility by x². In fact if G_2=E_0 x+F_0 y, then Z=D_0 F_1+C G_2-D_0 C y. At the root the residual rank-two test is (D_0-F_0)(B-C) != 0, automatic from the no-fixed-row/column condition.
 
-For either rational root e, set X=1/(ec) in D. The left residue vanishes exactly when
+For either rational root e, set X=m/(ec) in D. The left residue vanishes exactly when
 
-    Tr((t_2+r')/c)=-Tr(e f(X)),
+    Tr((m t_2+r')/c)=-Tr(e f(X)),
 
 and the right residue exactly when
 
-    Tr(t_2+r)=-Tr(e f(X))-Tr((1-a)/c).
+    Tr(m t_2+r)=-Tr(e f(X))-Tr(m(1-a)/c).
 
 These expressions are independent of representatives of f. Each uniquely determines one of the cosets r' mod cD and r mod D. At distinct rational roots the specified cosets on a given side are distinct: otherwise its residue would vanish at both roots, violating nondegeneracy. Therefore each allowed assignment fixes both cosets uniquely. With these fixed, (S) prescribes Z, equivalently one unique sum s+s' mod F by trace duality with D. There are exactly q² lift pairs with that sum. All rational pencil matrices have rank two (nonsingular P off the roots, and at the roots the opposite residue or the repeated-root residual is nonzero). This proves the zero/one/two assignment classification before the scalar-phase test, on the full q^6 parameter space. It is an exact characterization, not an asymptotic estimate.
 
-For odd q and c outside F, projection onto the zeta coefficient sends S+T onto D+cD=E. When S intersection T=F1, the kernel of this projection in S+T is a two-space of E. Thus for fixed r,r' the forbidden condition beta-alpha in S+T cuts out one affine coset of this two-space in the constant coefficient s'-s. With s+s' fixed, the differences range bijectively through E/F (2 is invertible); exactly q of the q² choices are forbidden. This proves q²-q phase-compatible lifts per allowed assignment. For c in F, the phase test can instead depend on the r,r' cosets; no uniform q²-q claim is made for that case or for even q. At q=5, c in F always gives a nonsplit quadratic: for z in D, S_2(z)=-Tr(z²)/2; if a nonzero z has trace and S_2 zero its cubic polynomial is X³-N(z), but cubing on F5* is bijective, so its root would lie in F5, contradicting trace zero and z!=0. Thus there are no exceptions to the stated quinary lift count.
+For odd q and c outside F, projection onto the zeta coefficient sends S+T onto D+cD=E. When S intersection T=F1, the kernel of this projection in S+T is a two-space of E. Thus for fixed r,r' the forbidden condition beta-alpha in S+T cuts out one affine coset of this two-space in the constant coefficient s'-s. With s+s' fixed, the differences range bijectively through E/F (2 is invertible); exactly q of the q² choices are forbidden. This proves q²-q phase-compatible lifts per allowed assignment. For c in F, the projection of S+T onto the zeta coefficient is D and its kernel is all of E; hence an assignment contributes q² lifts exactly when r'-r is outside D, and zero otherwise. No uniform q²-q claim is made for that case or for even q. At q=5, c/m in F always gives a nonsplit quadratic: for z in D, S_2(z)=-Tr(z²)/2; if a nonzero z has trace and S_2 zero its cubic polynomial is X³-N(z), but cubing on F5* is bijective, so its root would lie in F5, contradicting trace zero and z!=0. Thus in the leading-one subfamily m=1, there are no exceptions to the stated quinary lift count. For general m there can be rational roots even when c is in F; retain the stated phase test.
 
-## 4. Exact quinary count and replay
+## 4. Exact quinary count: leading-one subfamily and all phases
 
 All common-point normalized relative cores are parametrized by (a,c), a in F125,c!=0, independently of zeta. In the previous graph coordinates (x^q,x) their relative matrix is [[a,1-a],[a-c,1-a+c]], determinant c. The compatible pairs are those passing the exact norm-trace core test, or equivalently the direct scalar-phase intersection test. The complete independent replay in [special_pencil20.py](../sims/special_pencil20.py) enumerates 15,500 matrices, all 31 projective points in each core, and every common E-direction to detect repeated scalar phases. It compares with the norm-trace rank/compatibility formula. No compatible diagonal matrix survives this common-point normalization; the single antidiagonal case a=0,c=-1 is among the already excluded opposite cores. The other previously excluded opposite classes have no shared point. It also checks (C) by actual 2x2 F-determinants for all c,e and verifies the residue values are distinct when there are two roots.
 
-The 31 projective c values have root counts 0,1,2 with frequencies 10,6,15. The residual common-point normalized core counts are
+For m=1, the 31 projective c values have root counts 0,1,2 with frequencies 10,6,15. The residual common-point normalized core counts are
 
 | core product rank | nonsplit | repeated | split distinct | total |
 |---|---:|---:|---:|---:|
 | 8 | 820 | 480 | 1200 | 2500 |
 | 9 | 3704 | 2280 | 5700 | 11684 |
 
-These 14,184 core pairs agree with the prior c-weighted residual phase count divided by 31, namely (77500+362204)/31. The scalar-phase filter alone leaves 12,500 lifts per core. The additional condition that the distinguished E-line pencil is constant rank two leaves exactly
+These 14,184 core pairs agree with the prior c-weighted residual phase count divided by 31, namely (77500+362204)/31. The scalar-phase filter alone leaves 12,500 lifts per core. For m=1, the additional condition that the distinguished E-line pencil is constant rank two leaves exactly
 
 | rank | phase-compatible | constant-special-pencil |
 |---|---:|---:|
@@ -111,7 +111,13 @@ These 14,184 core pairs agree with the prior c-weighted residual phase count div
 | 9 | 146,050,000 | 273,600 |
 | total | 177,300,000 | 331,200 |
 
-per fixed zeta, before other mixed collisions. There are 217,000 degree-nine zeta Frobenius orbits, so this gives 71,870,400,000 common-core constant-special-pencil parameter pairs for the full remaining search, without needing to loop over all outer lifts. It does NOT prove they are compatible, nor that any actual compatible pair must have constant H_*.
+per fixed zeta, before other mixed collisions. There are 217,000 degree-nine zeta Frobenius orbits, so this gives 71,870,400,000 common-core constant-special-pencil parameter pairs **with m=1**, without needing to loop over all outer lifts. It does NOT prove they are compatible, nor that any actual compatible pair must have constant H_*.
+
+### All 31 leading phases
+
+For odd characteristic set eta=zeta²-t_2 zeta-t_1/2. Then alpha=m eta+R zeta+s and beta=m eta+R' zeta+s', with R mod D and R' mod cD. In the block above replace t_2+r'/m by R'/m, t_2+r/m by R/m, and Z by Tr(e(s+s'+RR'/m)). This removes all dependence on zeta from the determinant-zero templates. At a root e, put X=m/(ec); the two residue equations are Tr(R'/c)=-Tr(e f(X)) and Tr(R)=-Tr(e f(X))-Tr(m(1-a)/c). The previous nonsplit/repeated/split proof is unchanged. For q5 use R∈F, R'∈cF, s,s'∈E/F; the phase test is still beta-alpha outside S+T.
+
+The exact [all-leading-lines checker](../sims/common_all_leads20.cpp) `f652a911fd9263aece9aa72e12d30c2a2a9a5365` enumerates all 31 projective m, all 15,500 normalized relative cores, every allowed residue assignment, all 25 possible constant sums (asserting a unique sum), and all 25 differences (testing the actual five-space normal to S+T). [Transcript](common-all-leads-agent20.txt) `e934c39346c176b2a6889d000b0e6b6d875f1b99`. The rank-eight cores split 2400 with c outside F and 100 inside; rank nine splits 11400 and 284. Across the 31 m, the rank-eight and rank-nine counts are 1,799,250 and 8,410,500; total **10,209,750 per fixed zeta**, out of 31×177,300,000=5,496,300,000 phase-compatible lifts. The per-m counts occur in three types: (57,600,273,600) ten times, (58,000,272,000) six times, and (58,350,269,500) fifteen times. Over all 217,000 zeta Frobenius representatives there are 2,215,515,750,000 parameter pairs (not asserted to be distinct pair orbits). Thus the determinant reduction covers all leading phases, but a field-specialization census only at m=1 does not close the whole common-core branch. The other 30 m remain to be tested.
 
 The Python replay separately checks the exterior test across every normalized inverse with conjugate diagonals (15,625 invertible matrices) by literal determinant evaluation on the six trace-zero projective parameters. Exactly 3720 have determinant zero and each of the 31 projective kernels has 120. It also enumerates all q^6 lifts for one common-core pair of each root type and two choices of t_1,t_2, obtaining 0/25/50 determinant-zero lifts and 0/20/40 phase-compatible lifts, as predicted. This last finite test is illustrative; the proof above supplies uniform completeness for all relative cubic coefficients and cores.
 
