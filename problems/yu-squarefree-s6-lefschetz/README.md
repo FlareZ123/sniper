@@ -48,11 +48,20 @@ Nine Lean 4.36.0-rc2 declarations check the literal monomial coefficient/derivat
 
 5. **Two-variable reduction for (j=2).** Outside the (k=1) case, every counterexample must have (|S|-(2k+i+2)\le1) and, after projection onto the two external witness variables, satisfy (fg=p^2q^2h) with (h\in A_{k-2}(S)). See [the full reduction](results/j2-two-variable-reduction.md).
 
+## Agent 109: stabilization, tensor centers, and exact squared-product residual (2026-12-10)
+
+[Proof](im-results/jordan-centers-agent109.md) (blob `aff12d9f52d367748ce8092dbf23ff0142a1f255`) · [Lean core](sims/S6Tensor109.lean) (`a1b827e81e0207d30f5954589180e86dbc01793b`, ten named standard-only kernel PASS).
+
+- **Exact single-step reduction:** all i reduce to i=1, adjoining i−1 fresh square-zero variables, with f-degree k+i−1 and support deficit unchanged. The alternating telescope constructs a counterexample at i=1 from any at i≥1. No need to solve powers separately.
+- **Exact Jordan-center criterion:** for fixed g,u let L be the largest exponent with gu^L≠0. In B=A/ann(g), S6 for all k,i is equivalent to every homogeneous u-Jordan string [d,b] satisfying d+b≥L−j. Both minimum center sums and L add under disjoint-support tensor products. Thus S6 is proved for any product of powers of forms with pairwise disjoint supports, with unrestricted coefficients and multiplier u. Local full-support defect cost D=min(M−m_max+1,n−M) (total degree M, largest merged exponent m_max) adds over components.
+- **Exact private-factor equivalence:** the private-outside version is equivalent to the relative product-of-t-squares theorem with full support u and n≥2ell+i+3t. In particular unrestricted j=2 is equivalent to the t=2 statement by the earlier two-variable reduction; the converse constructs g=prod(a_l+z_l), f=h prod(a_l−z_l). This identifies the precise remaining obstruction, not merely a sufficient condition.
+- **New private support criteria:** with deficit delta and maximal outside degree r, the peeled p squares have additive support-component cost D. Contradiction if delta≤2r+2p−D; covers disjoint/proportional support blocks and components of at most 3 times their selected factor count, with arbitrary coefficients. Two-square components of union size ≤7 have cost ≤2. Thus j=2 at all k,i holds when the peeled supports are disjoint or their union has size ≤7. Also no private counterexample at minimal support when k≤floor(j/2), and maximal outside degree r=(delta−1)/2 excluded for odd delta. The full private and unrestricted problems remain open. Independent review and priority pending.
+
 ## What remains open
 
 Outside the solved (k=1,j=2) subcase and the repeated-factor/full-support cases, the unresolved core consists of configurations where no repeated block meets the D5/L1 support bounds and every nonzero outside-support component of \(fg\) has degree below \(\lceil(j-r)/2\rceil\). The top-power condition may be witnessed only by a joint contribution of several factors of \(g\), while all sufficiently high outside-support components of \(fg\) cancel.
 
-The next useful decision is to analyze this low-outside-degree obstruction through the coefficient matrix of the factors, especially its nonzero permanents on variables outside \(\operatorname{supp}(u)\). For \(j=2,r=0\), focus on the case \(fg\) is supported entirely on \(S\); for larger \(j\), analyze the low-degree filtration rather than repeating the established support checks.
+The next useful decision is to prove the exact two-square relative Jordan-center bound (cost ≤2) for overlapping supports of union size ≥8, or find a genuine counterexample via the explicit converse. For larger j, analyze shared outside variables and the low-degree filtration, rather than repeating the established support checks.
 
 ## Related repository work
 
