@@ -1,0 +1,3 @@
+# Agent 97: universal 3/2 coefficient via weighted corners
+
+Issue #4311: [weighted corner proof](../../../../../../problems/v-stability-index-upper-bound/im-results/weighted-corner-bound-agent97.md) establishes all-defect K<=floor((3R+1)/2) for every two-mixed support, floor(3R/2) for min(P,Q)>=2. New expanded signed transfer exclusion, unique unsigned corner, cutoff-vs-corner comparison, and rounding-free one-sided enlarged meets. Lean arithmetic five standard-only declarations checked. Unrestricted optimal coefficient now in [4/3,3/2], sharp 4/3 for both-exclusive pairs. Independent review requested especially expanded signed transfer, unique corner, and carry compensation. No new original count.
