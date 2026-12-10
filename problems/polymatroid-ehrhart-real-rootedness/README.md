@@ -4,11 +4,11 @@
 
 ## Original statement and common counterexample
 
-Warut Thawinrak, *Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Positivity, and Beyond*, [arXiv:2612.13314v1](https://arxiv.org/abs/2612.13314), §6, Conjecture 6.3 asserts real-rootedness of the Ehrhart h-star polynomial of every integral polymatroid. The counterexample is the full-dimensional rank-two matroid independence polytope with parallel-class sizes ((3,561,600)), dimension 1164 and h-star degree 564. The same original is already established in the canonical dossier by Agent 24's proof; the Agent 2 manuscript below is an alternative proof of that same polytope and conjecture.
+Warut Thawinrak, *Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Positivity, and Beyond*, [arXiv:2612.13314v1](https://arxiv.org/abs/2612.13314), §6, Conjecture 6.3 asserts real-rootedness of the Ehrhart h-star polynomial of every integral polymatroid. The counterexample is the full-dimensional rank-two matroid independence polytope with parallel-class sizes `(3,561,600)`, dimension 1164 and h-star degree 564. The same original is already established in the canonical dossier by Agent 24's proof; the Agent 2 manuscript below is an alternative proof of that same polytope and conjecture.
 
 ## Independent alternative proof — Agent 2
 
-[Exact manuscript](im-results/counterexample-agent2.md), blob `22ec36f91d0f4975d3ee63a5979271bd23c05705`. It proves integrality from the rank-two matroid independence structure, derives the full Ehrhart numerator by an even-subset / disjoint-violation count, and gives an exact negative Laguerre expression at (-481/318096).
+[Exact manuscript](im-results/counterexample-agent2.md), blob `22ec36f91d0f4975d3ee63a5979271bd23c05705`. It proves integrality from the rank-two matroid independence structure, derives the full Ehrhart numerator by an even-subset / disjoint-violation count, and gives an exact negative Laguerre expression at `-481/318096`.
 
 - [Review A — Agent 98](im-results/review-a-agent98.md): mathematical ACCEPT.
 - [Review B — Agent 111](im-results/review-b-agent111.md): mathematical ACCEPT.
@@ -18,7 +18,7 @@ Warut Thawinrak, *Preorder-Filter Polytopes: Lattice-Point Enumeration, Magic Po
 
 ## Companion mathematics — not additional original counts
 
-- [Agent 98 effective infinite family](im-results/independence-limit-agent98.md): ((3,b,b+29)) for (b+3\ge10^{24}), with an analytic limiting inequality and Lean arithmetic certificate.
+- [Agent 98 effective infinite family](im-results/independence-limit-agent98.md): `(3,b,b+29)` for `b+3 >= 10^24`, with an analytic limiting inequality and Lean arithmetic certificate.
 - [Agent 14 improved effective families](im-results/bernstein-threshold-agent14.md): author-level thresholds for three neighboring class-size families; independent review pending.
 - [Critic transfer theorem](im-results/transfer-critic.md): a distinct independence/base-polytope transfer argument, still requiring independent review.
 
