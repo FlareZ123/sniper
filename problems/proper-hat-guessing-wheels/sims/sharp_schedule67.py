@@ -4,6 +4,7 @@ from math import gcd,isqrt
 from collections import Counter
 import sharp_phase67 as ph
 from sharp_multitrack67 import get_perm
+from sharp_split67 import split_ok,get_split_perm,check_three
 from sharp_pair_rounding67 import widths,fwd_kind,reverse_ok,forward,reverse,selected_templates,conjugate,inverse,cols,complement,cap
 from sharp_full_rounding67 import full_kind,full_reverse_ok,full_forward,full_reverse
 from sharp_tight_bridge67 import bridge
@@ -300,6 +301,7 @@ def schedule(s,cert=None,extra=None):
     for i,(w,t) in enumerate(zip(W,W[1:])):
         d=q-1-t
         if ordinary(s,w,d):add(i,i+1,'gcd')
+        elif split_ok(s,w,d):add(i,i+1,'split')
         elif (s,w,d) in cert:add(i,i+1,'phase')
         else:add(i,i+1,'missing',(w,d))
         if i+2<=N:
@@ -331,36 +333,16 @@ def coverage(n=10000):
             if t=='band1':assert word_for(s,i,t,W) is not None
         bad=[a for i,t,a in steps if t=='missing']
         if bad:missing.append((s,bad))
-    expected=[(s,[edge]) for s,edge in [(8190,(16793,15977)),(8806,(17801,17425)),(9471,(19614,18293))] if s<=n]
-    assert 1<=n<=10000 and missing==expected,missing
+    assert 1<=n<=10000 and not missing,missing
     print('PASS',len(NEW),'additional phase certificates;',n-len(missing),'covered budgets <=',n,'unresolved',missing,'types',types,flush=True)
-
-# Near-optimal explicit regular-template detours around the remaining gaps.
-DETOURS={
-    8190:(37,39,[16793,16792,16781,16772]),
-    8806:(83,85,[17804,17802,17799,17798]),
-    9471:(26,27,[19614,19613,19590])
-}
-
-def check_detours():
-    for s,(l,r,V) in DETOURS.items():
-        W,steps=schedule(s);q=4*s
-        anchors={i for i,t,a in steps}|{len(W)-1}
-        assert l in anchors and r in anchors and V[0]==W[l] and V[-1]==W[r]
-        assert len(V)-1==r-l+1
-        assert all(l<=i<r for i,t,a in steps if t=='missing')
-        for w,t in zip(V,V[1:]):
-            d=q-1-t
-            assert w>t and w*d<=4*s*s and ordinary(s,w,d)
-        print('PASS detour',s,'lower',2*len(W)+1,'upper',2*len(W)+3,flush=True)
 
 def chain(s):
     q=4*s;W,steps=schedule(s);assert all(t!='missing' for i,t,a in steps)
     F,O=selected_templates(q,set(W)|{q-1-w for w in W});L=[F[W[0]]];perm=list(range(q))
     for i,typ,a in steps:
         w,t=W[i:i+2];d=q-1-t
-        if typ in ('gcd','phase'):
-            p=get_perm(s,w,d,O) if typ=='gcd' else ph.phase_perm(s,w,d,O)
+        if typ in ('gcd','phase','split'):
+            p={'gcd':get_perm,'phase':ph.phase_perm,'split':get_split_perm}[typ](s,w,d,O)
             perm=[perm[x] for x in p];L.append(conjugate(F[t],perm));continue
         D=q-1-W[i+2]
         if typ in ('c1f','c1r','c2'):
@@ -395,5 +377,5 @@ def chain(s):
 if __name__=='__main__':
     import sys
     coverage()
-    check_detours()
+    check_three()
     for s in map(int,sys.argv[1:]):chain(s)
