@@ -6,7 +6,7 @@ from rank_sat19 import CNF,caps_for,A,M,N,R
 def atone(c,L):
  for a,b in it.combinations(L,2):c.add(-a,-b)
 
-def encode(s,cutoff=5,rankmethod='compare',redundant=False,deletion=0,usedeficits=True,completion='none',topk=(),topdeficits=False):
+def encode(s,cutoff=5,rankmethod='compare',redundant=False,deletion=0,usedeficits=True,completion='none',topk=(),topdeficits=False,defaultcap=False):
  c=CNF();s=tuple(s);assert len(s)==M and all(s[b]>>b&1 for b in range(M)) and all((a&b).bit_count()<=1 for a,b in it.combinations(s,2));g=[[A+1-s[b].bit_count()if z==b else s[b]>>z&1 for z in range(M)]for b in range(M)]
  S0=R*math.comb(A,2)-174-sum(math.comb(k,2)for row in g for k in row);caps=caps_for(s)
  if S0<0 or caps is None:c.add();return c,{},{}
@@ -31,6 +31,13 @@ def encode(s,cutoff=5,rankmethod='compare',redundant=False,deletion=0,usedeficit
   c.exactly([H[x,z]for z in range(M)],N)
   for b in range(M):
    Q=c.sum([H[x,z][:g[b][z]+(M if z==0 else 0)]for z in range(M)],R+1);c.add(c.u(Q,1));c.add(-c.u(Q,R+1))
+ # Four unchanged mixed rows are impossible (DefaultRows19 theorem).
+ if defaultcap:
+  defaults=[c.AND(c.T,-c.any([-cell(x,b,b)for b in range(M)]))for x in range(A)]
+  c.bounded([[u]for u in defaults],3)
+  for z in range(M):
+   c.bounded([[c.AND(defaults[x],c.u(H[x,z],2))]for x in range(A)],2)
+   c.bounded([[c.AND(defaults[x],c.u(H[x,z],3))]for x in range(A)],1)
  deficits=[];pairs={}
  for x,y in it.combinations(range(A),2):
   Q=c.sum([[c.AND(u,v)for u,v in zip(H[x,z],H[y,z])]for z in range(M)],R+1)
@@ -177,6 +184,6 @@ def encode(s,cutoff=5,rankmethod='compare',redundant=False,deletion=0,usedeficit
  c.exactly(diags,A);c.exactly(off,math.comb(A,2));c.exactly(costs+deficits,S0)
  return c,X,AA
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('out');p.add_argument('supports',nargs=8,type=int);p.add_argument('--cutoff',type=int,default=5);p.add_argument('--rank',choices=['compare','perm'],default='compare');p.add_argument('--redundant',action='store_true');p.add_argument('--deletion',type=int,default=0);p.add_argument('--deletion-no-deficits',action='store_true');p.add_argument('--completion',choices=['none','local','exact'],default='none');p.add_argument('--topk',default='');p.add_argument('--top-deficits',action='store_true');args=p.parse_args();c,X,V=encode(args.supports,args.cutoff,args.rank,args.redundant,args.deletion,not args.deletion_no_deficits,args.completion,tuple(map(int,args.topk.split(','))) if args.topk else (),args.top_deficits);c.write(args.out);print(c.n,len(c.clauses),hashlib.sha256(open(args.out,'rb').read()).hexdigest(),flush=True)
+ p=argparse.ArgumentParser();p.add_argument('out');p.add_argument('supports',nargs=8,type=int);p.add_argument('--cutoff',type=int,default=5);p.add_argument('--rank',choices=['compare','perm'],default='compare');p.add_argument('--redundant',action='store_true');p.add_argument('--deletion',type=int,default=0);p.add_argument('--deletion-no-deficits',action='store_true');p.add_argument('--completion',choices=['none','local','exact'],default='none');p.add_argument('--topk',default='');p.add_argument('--top-deficits',action='store_true');p.add_argument('--default-cap',action='store_true');args=p.parse_args();c,X,V=encode(args.supports,args.cutoff,args.rank,args.redundant,args.deletion,not args.deletion_no_deficits,args.completion,tuple(map(int,args.topk.split(','))) if args.topk else (),args.top_deficits,args.default_cap);c.write(args.out);print(c.n,len(c.clauses),hashlib.sha256(open(args.out,'rb').read()).hexdigest(),flush=True)
  if args.cutoff>=19 or args.completion=='exact':
   with open(args.out+'.map','w')as f:json.dump({'masks':args.supports,'mixed':[[*k,v]for k,v in X.items()],'aa':[[*k,v]for k,v in V.items()if k[0]<=k[1]]},f)
