@@ -1,0 +1,29 @@
+# Exact joint Type-II relations in a balanced five-colour proper-cycle path
+
+Agent 110, 2026-12-10, #4324. Independent reconstruction of the critical A35/A28 structural dependency of A19's frozen ordinary-cycle family manuscript (blob 77078fbc7397590ddecd156f8d1dd6cf097c6300). New strengthening: complete classification of actual two-sided relations, not merely inclusion-minimal forms. This is a substantive mathematical/Lean checkpoint, not a full family review or an additional original-problem count.
+
+## Exact path transition and finite graph reduction
+
+Let Q={0,...,4}. R(c) contains the preceding colours of the losing prefixes ending at c. With arbitrary legal rule f, the exact transition is R'(c)={z!=c: some u in R(z) has f(u,c)!=z}. All old labels blocked at c, excluding c itself, have pairwise disjoint columns: a common u would force two different outputs at (u,c). No legality, stationarity or symmetry is assumed beyond filling illegal guesses with legal ones.
+
+Suppose the old five columns are nonempty, with a unique disjoint triple D, and the other two columns overlap. Normalize D to {0,1,2}; labels 3,4 are outside. Each outside label has at most one neighbour in the old disjointness graph on D, since two neighbours would produce a second triangle. The graph therefore has precisely the triangle 012, and an optional edge from each of 3,4 to one of 0,1,2. Encode these edges by g,h in {0,1,2,3}, with 3 meaning absent. Every new column m at c is a subset of Q minus {c}; its omitted labels (apart from c) form a clique of that graph. This is a necessary relaxation, so it remains valid even when not every allowed collection is simultaneously realizable by legal f.
+
+For each of 16 old graphs, enumerate the allowed column masks (0..31). Select three distinct columns with nonzero pairwise disjoint masks, then enumerate the two remaining columns independently. Only the six graphs with g,h distinct members of 012 survive; each has exactly two triple patterns and 98 complete rows. Thus there are 12 triple patterns and 588 rows. Each new row has unique triple {3,4,b} for b in 012, whose masks have sizes 1,2,2 and partition Q. Outside columns have size at least 2, overlap each other and each meets at least two triple columns. In particular there is exactly one singleton c, its value e is the other old outside label, and after one permutation the masks are
+
+    R'(c)={e}, R'(e)={b,f}, R'(b)={c,d},
+    R'(d) contains one of {e,b,f}, {c,b}, {c,e},
+    R'(f) contains one of {c,b,d}, {e,b}, {c,e}.
+
+Here (c,e,b,d,f) lists all five colours. This proves the Type II induction and the Petersen complement adjacency in a small independent finite table. The first fixed-row Type I relation has its three singleton columns on D, and both outside columns are at least doubletons in D. The two outside labels having distinct old triangle neighbours forces the outside columns to be distinct doubletons; hence the initial fixed map has the exact special image and cyclic restriction. If a nonempty-column relation has no disjoint triple then at most two labels can be blocked at any observation; all next columns have size at least two, hence no triple forever. These arguments justify using the induction at every intermediate cut of a balanced critical path with terminal disjoint triple.
+
+## Exact two-sided classification
+
+At a common cut of opposite losing prefixes R,S, compatibility is R intersect transpose(S)=empty (otherwise concatenate the prefixes to obtain a proper all-miss colouring). Normalize R's triple to masks (2,20,9) at 0,1,2; the other masks are legal supersets of one of (22,5,3), respectively (13,6,3). There are 49 exact normalized strong forms, not just 9 basic subrelations. Normalize S independently for enumeration, then apply one of the 120 relative permutations. Filtering compatibility gives exactly 18 pairs for normalized R, listed in the Lean theorem literalJoint. All have the same triple {0,1,2} and the same oriented predecessor-to-current 3-cycle. The Type I initial special form (4,1,2,6,5) has 49 compatible strong reverse forms, all with the corresponding triple and orientation. The normalized full state space of 18 pairs is useful for independent shorter-window certificates.
+
+Caution: weak Type II properties alone, even with a forward normal triple, do NOT imply synchronization. In bit-mask notation R=(2,20,9,17,3), S=(2,12,9,17,5) are both weak Type II and R intersect transpose(S)=empty, but their unique triples are {0,1,2} and {0,1,3}. The strong complementary-column normal form above is therefore substantive, and is indeed proved in A35's two-sided note (blob a8261e3320ecf8e1a01352b9889a029e5e5af5e8). This does not refute A19's argument. Its clean uniform window certificate does not even need synchronization or the special crossing.
+
+## Formal verification and scope
+
+[CycleJoint110.lean](../sims/CycleJoint110.lean), exact Git blob cb521ed17c6b560f5833dbeb6c4dada0259798a3. Lean 4.36.0-rc2 b35cb10. Eight printed named theorem reports use only propext, Classical.choice, Quot.sound or subsets. All finite decisions use decide +kernel, no native evaluation axiom and no SAT certificate. The symbolic coverage theorem canonical_step covers every abstract allowed row with any disjoint triple for every g,h<4; the full-row membership lemma proves exhaustive enumeration rather than assuming it. normalized_strong_mem, rename_has, compatPerm_of, joint_classification, two_sided_sync and initial_sync establish the actual-set normalization and membership bridges. The colour relabeling of the old triangle, literal path-to-blocked-clique argument, and induction in the game remain analytic as given above. The theorem does not claim a kernel-checked complete arbitrary-length game proof. The candidate's independent source/priority and full finite certificate gates remain separate.
+
+Reproduce: lean CycleJoint110.lean. Local wall time ~17 seconds, output (49,18,49).
