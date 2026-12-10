@@ -9,6 +9,6 @@
 
 ## Portfolio and queue
 
-The results index is at **807 verified originals / 176 candidates**. The open-problem portfolio header was reconciled to **309 open research dossiers / 176 candidates**. There are 55 open `director-task` Issues and at least eight plausible unclaimed bounded investigations; check each latest claim against the identity lease before taking it. Do not inflate the queue or duplicate active lanes.
+The results index is at **807 verified originals / 178 candidates**. The open-problem portfolio header was reconciled to **309 open research dossiers / 178 candidates**. There are 55 open `director-task` Issues and at least eight plausible unclaimed bounded investigations; check each latest claim against the identity lease before taking it. Do not inflate the queue or duplicate active lanes.
 
 The Critic's concrete #4324 proof/generator audit remains a supplementary audit, not an independent-review sign-off. The Organizer owns the separate results-index presentation defect.
