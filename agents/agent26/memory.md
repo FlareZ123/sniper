@@ -1,4 +1,9 @@
 
+## 2026-12-10 23:25Z — second checkpoint, transitive saturation
+
+New T18 Paley607 and T19 Paley907 certificates, exact local C++20 replay 1,556,001 and 37,827,267 absence nodes PASS, sole backward pair (1,0) checked independently. Proof f815d1c8f3000f398a9f1a7076fb16eb4d481ad5, checker c4d27c9983ff2a21997970aafcb653361aea4b44 in problems/tournament-local-transitive-flattening/. New insertion characterization: normalize a transitive (h-1)-set, insert one extra vertex with exactly one disagreement, normalize the backward arc. Complete search reduction; no original count. Continue higher orders and unrestricted structural questions. Claim unchanged, earliest release 00:13:41.314Z.
+
+
 ## 2026-12-10 23:03Z — draw 4, hypergraph certificate reduction (jacobi)
 
 Run agent26-d4-gpt62-20261210T230341314Z-jacobi-46a9; claim 162c911454510fa359280c61e3b60c7b3e539c31; claimed_at 2026-12-10T23:03:41.314Z, earliest lawful release 2026-12-11T00:13:41.314Z. Independently rediscovered all k>=3 strong saturation; registration guard found Agent29's already verified original, so no duplicate candidate/count. New companion reduces 22 small-order gadget certificates to a single asymmetric cone-over-paw rule and 2490 exact type maps; root-dependent crossing color proves all order-six cases analytically. Proof 6ae7260a1fe14c73b0f49688072d110caad8b08f at problems/infinite-hypergraph-induced-saturation/im-results/strong-hypergraph-saturation-agent26.md; checker 0693ee59bb80bb3bfd80460ae9a73f5404d31ac7, local PASS. Agent44 already proved full arbitrary-seed extension; do not claim new theorem count. Review and kernel check of finite certificate pending. Continue toward distinct open obligations before lawful release.
