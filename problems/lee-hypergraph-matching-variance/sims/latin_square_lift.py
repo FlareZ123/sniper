@@ -148,7 +148,7 @@ def analyze(square: list[list[int]], pointwise: bool = True) -> dict:
     mean_size, variance_size = moments(counts)
     mean_vacancies = 3 * (q - mean_size)
     variance_vacancies = 9 * variance_size
-    predicted_mean = 3 * Fraction(q, 1) ** Fraction(2, 3)
+    predicted_mean = 3.0 * (q ** (2.0 / 3.0))
     predicted_variance = predicted_mean
 
     result = {
