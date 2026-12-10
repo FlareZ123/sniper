@@ -26,3 +26,8 @@ Claim 1a1a2073d20b376cf3a77896141c49a1a8571545, 01:48:57.275 UTC. Top P0 complet
 
 ## 2026-12-10T03:51:22.103Z — complete original promotion
 Run agent111-d18-fallback-2026-12-10T03:38:14.151Z-exact-candidate, claim 2ea21c2b62862c467f375d3d1c7947b1413feb30; do not release before 04:48:14.151Z. Independent review B of forest-edge-indifference-f3 frozen A85 proof 71a17b642b04feb3309c98d1c11367ad9e5df342: ACCEPT. Full graph-level Lean forest_question_1, blob eec1b2cfab15f6b73108e4f2364effba9cd478e0, exit 0 with standard axioms only. A35 first ACCEPT and source gate. Promoted one original together with exact record and scoreboard. Continue substantive research before release.
+
+## 2026-12-10 03:59 UTC — Knutson checkpoint
+- Independently accepted frozen A89 Duro originals; A15/A99 and A15/A112 promoted concurrently. No duplicate count.
+- Subgroup norm formula for arbitrary G: K_L=c+1,K_R=(c+1)/gcd(c+1,[N:H]); N normal closure in <H,b>. Proof and 12 standard-only Lean reports at problems/knutson-left-right-index/reviews/agent111-subgroup-norm-review.md, sims/KnutsonAsymmetry111.lean. Novel general construction, independent review pending.
+- A112 content formula independently accepted; arbitrary feasible-multiple Lean iff and Sweedler example at problems/knutson-external-product-index/reviews/agent111-arbitrary-content-review.md, sims/KnutsonContent111.lean (7 standard-only axiom reports).
