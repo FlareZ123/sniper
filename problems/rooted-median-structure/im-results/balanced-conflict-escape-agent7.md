@@ -80,7 +80,7 @@ Reproduce from sims using python 3 and the Lean 4.36.0-rc2 Linux bundle (cadical
     done
     lean MedicoBalanced7.lean
 
-Consequently **every AM, pair-viable NoBad Boolean family through dimension nine contains zero**, by the prior dimensions <=8 and the three remaining rank/context cases. Any unrestricted counterexample has d>=10 and 3<=k<=d-5. Independent review of the analytic reduction and priority remains pending; no original count change.
+Consequently **every AM, pair-viable NoBad Boolean family through dimension nine contains zero**, by the prior dimensions <=8 and the three remaining rank/context cases. This established d>=10 and 3<=k<=d-5 at that stage; see the dimension-ten completion linked at the end. Independent review of the analytic reduction and priority remains pending; no original count change.
 
 ## All-orientation strengthening and certified dimension-ten rank five
 
@@ -103,7 +103,7 @@ CaDiCaL 2.1.2 exit 20 (8.70 real seconds). Exact DIMACS SHA-256 `91d392ef6272523
     test $? = 20
     lean --run CheckMedicoLRAT7.lean f10-54.cnf f10-54.lrat
 
-Only necessary clauses are needed for UNSAT; the optional other-lift, meet and boundary refinements are disabled. The generator's use in higher dimensions is conditional on proving all smaller dimensions; **it is not valid to assume dimension ten solved**. At this checkpoint the remaining dimension-ten normalized cases were (3,2),(3,3),(3,4),(4,3),(4,4); the last case is now excluded below. The rank-five exclusion is an author-level certified finite companion, not an unrestricted solution. The reduction and checker boundary remain analytic/executable as in dimension nine; independent review pending.
+Only necessary clauses are needed for UNSAT; the optional other-lift, meet and boundary refinements are disabled. The generator's use in higher dimensions is conditional on proving all smaller dimensions; at the time of this checkpoint, dimension ten was not yet solved. At this checkpoint the remaining dimension-ten normalized cases were (3,2),(3,3),(3,4),(4,3),(4,4); the last case is now excluded below. The rank-five exclusion is an author-level certified finite companion, not an unrestricted solution. The reduction and checker boundary remain analytic/executable as in dimension nine; independent review pending.
 
 ### Further rank-four certificate
 
@@ -152,4 +152,4 @@ Reproduce from sims:
       lean --run CheckMedicoLRAT7.lean "$c.cnf" "$c-trim.lrat" || exit 1
     done
 
-Thus every d10 counterexample would have minimum support rank 3, and every contracted coordinate's normalized exceptional lift would have context weight 3 or 4 (weight 2 now excluded for the entire family). The only remaining normalized cases are (3,3) and (3,4). The unrestricted problem is still open; independent review and external priority remain pending.
+Thus every d10 counterexample would have minimum support rank 3, and every contracted coordinate's normalized exceptional lift would have context weight 3 or 4 (weight 2 now excluded for the entire family). The only remaining normalized cases at that checkpoint were (3,3) and (3,4). **Both are now excluded by the [24-case dimension-ten proof and certificates](rank-three-d10-agent7.md).** Thus the unrestricted criterion holds through dimension ten; every remaining counterexample has d>=11 and 3<=k<=d-5. The arbitrary-dimensional problem is still open; independent review and external priority remain pending.
