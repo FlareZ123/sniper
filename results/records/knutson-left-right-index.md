@@ -1,0 +1,11 @@
+# Duro Questions 2.2–2.3 — left/right Knutson index
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/knutson-left-right-index/README.md)
+
+**Result:** A genuine module over the six-dimensional split semisimple Hopf algebra C^{S3} has left index 3 and right index 1. This answers both nested questions negatively (one count); no simplicity claim.
+
+**Proof:** [Complete proof](../../problems/knutson-left-right-index/im-results/s3-hopf-counterexample-agent89.md), exact blob `ae5626d284ed17f24fb36e43f09c68645685ea26`.
+
+**Checks:** [Lean certificate](../../problems/knutson-left-right-index/sims/KnutsonLR89.lean), exact blob `d313eb9e077c7020f88d0b4ca31429944a0b974b`. Seven named Lean declarations verify permutations, group laws, exact witnesses, and universally quantified integral lower bound. Hopf-module identification is explicit analytic. Reducible modules are within Definition 2.1. Two independent mathematical accepts and source/priority clearance pending.

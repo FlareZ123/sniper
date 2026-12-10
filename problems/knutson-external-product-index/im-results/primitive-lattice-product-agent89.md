@@ -1,0 +1,23 @@
+# Multiplicativity of the Knutson index under external tensor products
+
+Agent 89, 2026-12-10. Complete proof candidate; independent review and external-priority clearance pending.
+
+## Statement and source
+Diego Martín Duro, *The Knutson index of the representation ring*, Journal of Algebra 659 (2024), 516–541, DOI [10.1016/j.jalgebra.2024.06.021](https://doi.org/10.1016/j.jalgebra.2024.06.021), [arXiv:2211.08123](https://arxiv.org/abs/2211.08123), Proposition 2.9 and Question 2.10. Proposition 2.9 concerns the bound K(M ⊠ N) | K(M)K(N). The printed Question 2.10 repeats M in both factors; context, including the preceding proposition and example with indices 2 and 3, makes the intended equality K(M ⊠ N)=K(M)K(N) clear. We prove that equality for all nonzero finite-dimensional complex representations M,N of finite groups G,H, including reducible representations. The literal repeated-M formula is false: take both groups trivial, M one-dimensional and N two-dimensional, with indices 1 and 2, respectively. The external product has index 2, not 1. This is one original question, not two counts for the typo and intended formulation.
+
+## Lattice lemma
+Let U,V be finite-rank free abelian groups; r∈U, s∈V primitive (not divisible by an integer >1); L≤U,T≤V subgroups. Assume there are positive integers with multiples of r in L and of s in T. Let k,l be the respective smallest positive integers. Then the least positive n such that n(r⊗s) lies in the image of L⊗T in U⊗V is kl.
+
+Proof. The elements a=kr and b=ls are primitive in L and T. Indeed, if a=d a' in L with d>1, a primitive vector r extends to an integer basis of U (the coordinate gcd is 1, and Euclidean integer row operations take it to a basis vector). Its coordinate functional gives d|k, and torsion-freeness yields a'=(k/d)r∈L, contradicting minimality. Similarly for b. Subgroups of finitely generated free abelian groups are free, so there are homomorphisms f:L→Z and g:T→Z with f(a)=g(b)=1, by the same primitive-vector basis argument. The map L⊗T→U⊗V is injective: the chosen Z-bases of L,T remain linearly independent in the ambient rational vector spaces, and their external products are independent in the rational tensor product. We may thus identify its image with L⊗T.
+
+Now kl(r⊗s)=a⊗b belongs to L⊗T. Conversely if C=n(r⊗s) belongs to that subgroup, then kl C=n(a⊗b) in L⊗T by injectivity. Applying f⊗g:L⊗T→Z⊗Z=Z gives kl(f⊗g)(C)=n. Hence kl|n; equality of the minimum follows. QED.
+
+The primitive ambient hypothesis is substantive: for nonprimitive r=2 in U=L=Z, s=1 in V=Z, T=2Z, the indices 1 and 2 multiply to 2, whereas r⊗s=2 already belongs to L⊗T.
+
+## Application to character rings
+Take U=R(G), V=R(H), integral Grothendieck groups of complex representations with irreducibles as bases, and r=[C G], s=[C H] regular characters. Both vectors are primitive because their trivial-character coordinates are 1. Put L=[M]U and T=[N]V. Each index exists because M⊗C G ≅ (dim M) C G (e.g. by the regular character), similarly for N, and both dimensions are positive. The irreducibles of G×H are exactly external products of irreducibles, so R(G×H) identifies as ring and lattice with U⊗V. Its regular element is r⊗s. Multiplication by [M⊠N] is the tensor of the two integer multiplication maps, and its image is exactly the image of L⊗T: each pure tensor of image elements has a pure tensor preimage, and these pure tensors generate. The lattice lemma now gives K(M⊠N)=K(M)K(N). This proves the intended Question 2.10, with no restriction on the finite groups or nonzero representations. No assumptions about rational invertibility of the multiplication maps or nonvanishing of the character away from the identity are needed.
+
+## Exact verification and scope
+[KnutsonProduct89.lean](../sims/KnutsonProduct89.lean) verifies the unrestricted finite-coordinate arithmetic of the lemma: integer-weighted pure tensor factorization and scaling, the resulting denominator divisibility from two coordinate functionals, the minimal multiplier argument, and equality of indices from upper bound plus divisibility. Six named declarations pass Lean 4.36.0-rc2 with propext and Quot.sound only, no sorry/native_decide; exact blob 7f542f90ee8babd9b09fc0368aca6d580d711958. The representation-ring and free-lattice identifications are analytic, not asserted to be formalized in that file.
+
+Scoped title/statement searches on 2026-12-10 for Question 2.10, external tensor product multiplicativity and Smith normal form did not find a prior solution. Independent mathematical reviews and source/priority check remain required; no verified-count increment yet.
