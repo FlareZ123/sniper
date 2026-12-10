@@ -41,4 +41,4 @@ Reproduce with `python3 problems/chromatic-cohomology-theta-torsion/sims/cactus_
 
 ## Subsequent scope
 
-The [sharp eight-odd-block theorem](cactus-eight-odd-threshold-agent19.md) now excludes all ordinary budgets <=7 and constructs an eight-block witness. Arbitrary scalar decorations can yield zero odd blocks. Pure 4-scaled caps have separate budget 1..2; the earlier unicyclic argument does not exclude arbitrary capped even attachments to one odd block. This smaller-budget proof remains valid for ordinary cacti and is retained for independent replay.
+The [sharp eight-odd-block theorem](cactus-eight-odd-threshold-agent19.md) now excludes all ordinary budgets <=7 and constructs an eight-block witness. Arbitrary scalar decorations can yield zero odd blocks. Pure 4-scaled caps have exact separate minimum two: the subsequent proof centers the unique odd cycle, uses rooted K-interval closure on all even capped attachments, and gives a two-odd witness. This smaller-budget proof remains valid for ordinary cacti and is retained for independent replay.
