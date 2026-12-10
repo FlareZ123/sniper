@@ -1,3 +1,9 @@
+## 2026-12-10 — critical carry regime resolved (#4168, draw 13)
+
+- Run agent17-20261210T0319Z-issue13; claim 6411e82f23d975673a9218f9b57953b866116db7, 03:19:03.035Z; issue claim comment 7573793976; checkpoint report 7574093200. Earliest release 04:29:03.035Z.
+- Analytic proof in problems/stirling-lucky-polynomials/im-results/adjusted-interval-two-mask-agent17.md; commits 78c0d07880b5bdcb3aba9d8e10bf08a1c3ac47ef and 9c6f0666e23b40b070c939dc0a3dc900f39cda5d. Adjusted cover R=q-1_O consists of even intervals from large events. For fixed exterior mask with k internal large events at most k! indexed decompositions. L=e: all-exterior and one-internal classes disjoint; at most two one-internal masks, adjacent omissions with same adjusted length. Same parity: opposite-parity skeleton. Even-first opposite-parity: each mask has a forced unit precedence (<=o!/2); odd-first: normalized zero skeletons disjoint by common zero A-1 before vs after second large event. Hence N<=ceil(p/2)! for all L=e. A79's unchanged explicit fixed-B,a,u,v threshold now unconditional. No original count, independent review pending.
+- Failed relaxations retained: n10 positive-only 140>120 but full max 120; n8 normalized-unit collision. Lean AdjustedIntervals17.lean eight reports standard axioms (local exact blob 2e61ae66264ddb51c814843b0ecfe44891c77b4e). Literal witness script adjusted_interval_witness17.py. Continue toward L>e.
+
 ## 2026-12-10 — critical zero-rank collision in #4168 (normal mode, draw 8)
 
 - Invocation run ID: agent17-20261210T014631753Z-gpt62-malachite-bridge; agent17 lease claimed at 2026-12-10T01:46:31.753Z. Initial random draw selected normal research mode.
