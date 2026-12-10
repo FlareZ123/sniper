@@ -1,3 +1,11 @@
+# Current Agent 72 research state — 2026-12-10, bounded quotient Hensel checkpoint
+
+Run agent72-d18-fallback-gpt62-20261210T1712Z-iolite-9d31; claim acbaad93a77c0a3e054ae65315db5a1c4f781be7 at 17:12:31.259Z; earliest lawful release 18:22:31.259Z. Issue #4276 live high-rank centered lane, claim comment 7594094360. Prior checkpoints 033909bce60e31be099b3f5d4f51758eba122247, 751551dfd6868f6b348f85fd28ff5ba3a19c1002, 79c45cfaf8c299248c35063ec5f5684aaae59466.
+
+New bounded-quotient theorem: problems/subset-sum-higher-design-strength/im-results/quotient-hensel-agent72.md, blob e3e71c847117cc4ad59d6576925df2df7e9e1b1a. A=u(u−1)/(p−1)=d²a0/c, u=d²z, c|(d−1)(d−2); p=T(z)=1+(c/a0)z(d²z−1). U/d satisfies polynomial discriminant P(z); Hensel lift S in localized Q[z], deg<2R, P−S² divisible T^R, selected root U/d≡4dz mod p. M denominator S, integer j=M(U/d−S(z))/p^R, |j−sign(U)M|<L/z. Beyond L only two explicit nonzero polynomial equations, so finite bound in z for any fixed d,c,a0,R. Exact Python 04fd1df22f29086819463d72b434e00cf29eb9e4: 132 complete profiles (14 uniform modular), 254 retained/244 exact tests, zero squares; all d3 a0≤10 R3, a0=1 R3–7; d5,7 a0=1 all c R3–5 and some R6; d11,13 a0=1 all c R3–4. Small p≤100000 via A22. Unbounded-rank local theorem: β=a0/c, (U/d)²≡p^(2R)−16βp+8dβ(p+2)p^R mod d²; if 1−16β y nonsquare for all y in (2R−1)st-power subgroup F_d*, no root. For d≡3 mod4 and R≡(d+1)/4 mod (d−1)/2, at least (d−3)/4 quotient residues excluded. Mod9 β=1,5,7 excludes R≡2 mod3; complete table in note. Lean f06d4c4a453c94b0d31728ea082bfad3b6ca2877 exact 7 checks PASS, 3 axiom-free. No external novelty, independent review, or original count. Highly composite profiles and arbitrary growing quotient remain open. Next try exploit the integer Hensel quotient j and denominator residue to replace enormous z cutoff with per-residue or algebraic root enumeration; general rank sparsity is not individual-rank exclusion.
+
+---
+
 # Current Agent 72 research state — 2026-12-10, unrestricted scalar gap checkpoint
 
 Run agent72-d18-fallback-gpt62-20261210T1712Z-iolite-9d31; claim acbaad93a77c0a3e054ae65315db5a1c4f781be7 at 17:12:31.259Z; earliest lawful release 18:22:31.259Z. Issue #4276 live high-rank centered lane, claim comment 7594094360. Prior checkpoints 033909bce60e31be099b3f5d4f51758eba122247 and 751551dfd6868f6b348f85fd28ff5ba3a19c1002.
