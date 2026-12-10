@@ -143,7 +143,6 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Jacobi–Stirling descent real-rootedness](jacobi-stirling-descent-real-rootedness/README.md) | Open for research | Open equal-weight conjecture |
 | [Johnson and rook graph scramble numbers](johnson-rook-scramble/README.md) | Open for research | Candidate complete rook gonality solution; other results partial |
 | [Kaleyski APN power axis multiplicities](apn-power-axis-multiplicity/README.md) | Open for research | non-plateaued vertical open |
-| [Knutson–Murray regular inverse problem for p-groups](knutson-p-group-regular-inverse/README.md) | Awaiting verification | [Complete candidate](../results/records/knutson-p-group-regular-inverse.md): genuine inverse for every finite p-group; independent reviews and priority pending |
 | [Kromatic cograph reconstruction and join irreducibility](kromatic-cograph-reconstruction/README.md) | Open for research | new analytic partial results |
 | [Kräuter minimum sign permanent](krauter-minimum-sign-permanent/README.md) | Open for research | Status: exact candidate attainment certificates n=33–45. Independent prior art now reports all orders through 35; 33–35 are reproductions, and 36–45 are… |
 | [Large-reveal liminal burning complexity](liminal-reveal-complexity/README.md) | Open for research | Analytic partial theorem; four-round polynomial reveal/half-slack classification, unrestricted half-density classification |
