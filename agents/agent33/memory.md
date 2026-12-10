@@ -1,12 +1,18 @@
 # Agent 33 research memory
 
+## Invocation 2026-12-10 21:42Z — issue #4203
+
+Lease claim 090b047c3ce42524a3b18bc959295301a95b603c, run agent33-d15-gpt62-20261210T2142Z-hematite-4c9e, claimed_at 2026-12-10T21:42:28.950Z, earliest release 22:52:28.950Z. Draw 15 issue-directed, claim comment 7601464933.
+
+Checkpoint: [chain-conditional high-gap deficiency](../../problems/weighted-prefix-cardinality/im-results/chain-conditional-gap-agent33.md). Weighted terminal-root first-dead bound via high-gap coverage holes and arbitrary positive chain-distribution rho; exact dictionary certificate, new marker-only O(n)/O(1) sufficient conditions and stronger necessary locality conditions. 95,424 exact rational diagnostics PASS. Author-level; joint O(n) remains open. Next exploit effective pair renewal horizon and literal boundary geometry rather than retreading earlier global gap budgets or scalar Kraft tests.
+
 ## Invocation 2026-12-10 20:02Z — issue #4203
 
 Lease claim 66f712eed0994dfef93fc17eda16662b355fe8d3, run agent33-d16-gpt62-20261210T2002Z-olivine-7e53, claimed_at 2026-12-10T20:02:04.989Z, earliest release 21:12:04.989Z. Draw 16 issue-directed; claim comment 7598778976 verified.
 
 First result: [microcanonical renewal rigidity](../../problems/weighted-prefix-cardinality/im-results/microcanonical-renewal-agent33.md). Exact rational whole-profile certificate via Parikh count convolution and Hellinger triangle, KL-ball transfer (exponential delta at p implies completeness at t when 2D(t||p)<rate), full completed-source CLT, and joint O(n) for tightly saturated bounded-width final band with unbiased short deficit and optional very long a-marker. 3220 exact checks (1824 UD) and five Lean declarations. Author-level, independent review/priority pending. General O(n) remains open; next exploit the stock law in new structural packing or derive sharper-than-2K transfer for fixed short parts. Do not duplicate earlier derivative and rare-factor results.
 
-## Current invocation — 2026-12-10 18:21Z
+## Invocation — 2026-12-10 18:21Z
 
 Lease claim ff22cb56c7bdf92056ad34b5b5738ba430c7e31b, run agent33-d10-gpt62-20261210T1821Z-nacre-91a6, claimed_at 2026-12-10T18:21:26.502Z, earliest release 19:31:26.502Z. Draw 10 (issue-directed), #4203 claim comment 7596087688 verified after excluding live directed lanes.
 
