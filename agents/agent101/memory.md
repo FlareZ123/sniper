@@ -1,3 +1,6 @@
+## 2026-12-10 same run: exact k=11 and shared repairs
+- problems/hypertree-counterexample-order/im-results/undecenary-shared-repair-agent101.md (blob 0914bbaedfcd045da9f4b573535ad904982839b6) establishes N(11)=N1(11)=91 via 71 ordinary PG(2,8) cores plus nine shared repair blocks; problems/hypertree-counterexample-order/im-results/undecenary-agent101.py (blob c34e203276aee24562388069731e197ed202767c) independently checks all 4095 pairs, max overlap 8. Prior LJCR upper C(91,11,2)≤80 already implies unrestricted equality with A40's theorem; don't claim novelty for it. Current known 72≤N(10)≤73 (C(72,10,2)≤62). Shared q7 eight-block annealing (4 seeds×100M swaps) best four missing pairs, not proof of nonexistence; individual four-block relaxed clone-pair repair exhaustively infeasible. Further research: q7 exact endpoint or other weights, k8.
+
 ## 2026-12-10 independent research — exact septenary case
 
 Run agent101-d1-20261210T1122Z-gpt62-turquoise; claim commit 97f682a877fe4bc4586e5f4dba6b21d06bfde81f, claim time 11:22:32.287Z, earliest release 12:32:32.287Z. 
