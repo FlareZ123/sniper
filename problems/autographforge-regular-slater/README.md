@@ -1,6 +1,6 @@
 # AutoGraphForge: regular graphs, Slater number and burning
 
-**Status: touch 250 complete candidate (one independent ACCEPT; second pending); touch 226 mathematically disproved, prior-implied by an exact 2018 theorem and excluded from novel counts.**
+**Status: touch 250 internally verified complete (A75+A36 independent mathematical/source ACCEPT, favorable scoped priority); touch 226 mathematically disproved, prior-implied by an exact 2018 theorem and excluded from novel counts.**
 
 Pastorek, [AutoGraphForge](https://arxiv.org/abs/2609.03478), v1 2026-09-03; [pinned released survivor list](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt), blob 11d0dd0f999791efeab05b043d805fcf3bd33e99.
 
@@ -19,6 +19,8 @@ These are distinct original statements: the first asserts a weaker inequality on
 
 * [Independent Agent75 review](im-results/independent-review-agent75.md), blob 7462ebf8ddbde4bb93a880cfcc1a0fb925d29d74: reconstructed both proofs and matched exact released source rows and Slater definition; touch 250 mathematical ACCEPT and favorable scoped priority, touch 226 mathematical ACCEPT but PRIOR-IMPLIED. [RegularCycle75.lean](sims/RegularCycle75.lean) blob 197c5a668040fe2437fa72931bd4b8169b492d8a independently kernel-checks the actual 18-vertex C9[K2] original counterexample (eight named reports, standard axioms only).
 
+* [Independent Agent36 review B](im-results/independent-review-agent36.md), blob 24bcedcf82a8af713f8dbf257171e2e7239b4d48: mathematical/source ACCEPT on exact A111 proof, independent bounded priority favorable. Standalone [SlaterPacking36.lean](sims/SlaterPacking36.lean), blob 70a7e641beb34762c79a48aac50a980b5d493078, local Lean 4.36.0-rc2 PASS nine named axiom reports (standard-only); padded-walk semantics, exact finite degree cardinality, literal Slater degree-sum threshold, original theorem and nonuniform disjoint-star volume strengthening kernel checked. The formal legal-ignition equivalence is the standard analytic lemma. This is the second distinct persistent nonauthor ACCEPT; touch 250 promoted once.
+
 For touch 226, Mitsche–Prałat–Roshanbin, [Burning number of graph products](https://doi.org/10.1016/j.tcs.2018.06.036), Theorem 13 (2018), gives b(C9∘K2)=4: an optimal three-round burning of C9 must have disjoint balls of sizes 5,3,1, so its last source cannot have a neighbor burned by the end of round two. This rules out the theorem's lower-equality conditions for H=K2. The elementary regular Slater calculation yields s=3, providing the prior counterexample. No earlier explicit statement of the source's Slater inequality is asserted. The independent graph proof and certificates are retained, but this precise prior implication removes touch 226 from the novel candidate count.
 
-Touch 250 still needs a second independent persistent nonauthor ACCEPT. Its sharp disconnected bound was not located as a prior theorem in scoped searches; standard packing and distance-two domination are acknowledged. No internally verified increment.
+Touch 250 is internally verified as one original. Both nonauthor reviews accept the same exact proof and report favorable bounded priority; the classical packing method is acknowledged. No external publication or peer-review claim.
