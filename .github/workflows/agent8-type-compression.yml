@@ -1,0 +1,72 @@
+name: Agent8 type-compressed and reduced seven-prime cube
+on:
+  push:
+    paths:
+      - 'problems/q-polynomial-equitable-partitions/sims/typecube8.py'
+      - 'problems/q-polynomial-equitable-partitions/sims/reduced_digit_cube8.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - { kind: type, w: 2, a: 1, common: true }
+          - { kind: type, w: 3, a: 1, common: true }
+          - { kind: type, w: 3, a: 2, common: true }
+          - { kind: type, w: 4, a: 1, common: true }
+          - { kind: type, w: 4, a: 2, common: true }
+          - { kind: type, w: 4, a: 3, common: true }
+          - { kind: type, w: 5, a: 1, common: true }
+          - { kind: type, w: 5, a: 2, common: true }
+          - { kind: type, w: 5, a: 3, common: true }
+          - { kind: type, w: 5, a: 4, common: true }
+          - { kind: type, w: 6, a: 1, common: true }
+          - { kind: type, w: 6, a: 2, common: true }
+          - { kind: type, w: 6, a: 3, common: true }
+          - { kind: type, w: 6, a: 4, common: true }
+          - { kind: type, w: 6, a: 5, common: true }
+          - { kind: actual, w: 7, a: 0, common: false }
+          - { kind: actual, w: 7, a: 1, common: false }
+          - { kind: actual, w: 7, a: 2, common: false }
+          - { kind: actual, w: 7, a: 3, common: false }
+          - { kind: actual, w: 7, a: 4, common: false }
+          - { kind: actual, w: 7, a: 2, common: true }
+          - { kind: actual, w: 7, a: 3, common: true }
+          - { kind: actual, w: 7, a: 4, common: true }
+          - { kind: actual, w: 7, a: 5, common: true }
+          - { kind: actual, w: 7, a: 6, common: true }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libz3-4
+      - name: Replay exact source
+        working-directory: problems/q-polynomial-equitable-partitions/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          git hash-object gradecube8.py gradecube_extrema8.py sixcube65.py solecube65.py strongcube65.py tracecube8.py mixed_digit_cube8.py typecube8.py reduced_digit_cube8.py
+          test "$(git hash-object gradecube8.py)" = c2a2856c19fb15fbb1b58670b62f771d2309b5bb
+          test "$(git hash-object gradecube_extrema8.py)" = 8e8caaac109f5ffd4ff52dd588628293a2d149d3
+          test "$(git hash-object sixcube65.py)" = def9a2a4e5ef5890e3f1643d3e28cb5fce8f100d
+          test "$(git hash-object strongcube65.py)" = ce23ee815c58ebc6eb1493252f1e270be9fad356
+          test "$(git hash-object tracecube8.py)" = 8f15aa6c45706d332f1d8d0260a2fb5dd1f61a8a
+          test "$(git hash-object mixed_digit_cube8.py)" = 097429d767861b5a0b9c929ec73994b8c7f9787d
+          if [ "${{ matrix.kind }}" = type ]; then
+            python typecube8.py --types ${{ matrix.w }} --absent ${{ matrix.a }} --timeout 120000 --model | tee "${RUNNER_TEMP}/row.jsonl"
+          else
+            args=()
+            if [ "${{ matrix.common }}" = true ]; then args+=(--common); fi
+            python reduced_digit_cube8.py --w ${{ matrix.w }} --d 4 --absent ${{ matrix.a }} --timeout 180000 --model "${args[@]}" | tee "${RUNNER_TEMP}/row.jsonl"
+          fi
+          cat "${RUNNER_TEMP}/row.jsonl" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.kind }}-w${{ matrix.w }}-a${{ matrix.a }}-c${{ matrix.common }}
+          path: ${{ runner.temp }}/row.jsonl
