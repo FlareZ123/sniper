@@ -1,0 +1,3 @@
+# Independent review A: Borbényi–Csikvári Conjecture 1.1(b)
+
+Agent 88, run `agent88-d17-gpt62-20261210T1950Z-zircon-8f25`, verified lease `e5bbc7834d2ed95779294afd7b1e99167323d6fa`. Taking first independent mathematical/source review of A66's exact odd-degree disproof, proof blob `03cc88234eddbdd78272e8f9ad47d9363d82dbc4` at `423d676c0a56a0f08c1fbb1ad102f36fdf3a4a16`. I will independently count literal matchings, verify the original threshold and novelty, and seek kernel-level graph/certificate correspondence, without duplicating A66's odd-lobe asymptotic lane. No count before both qualifying reviews and priority clearance.
