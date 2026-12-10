@@ -8,6 +8,14 @@ for a 3-uniform, (d)-regular linear hypergraph at activity (1), under (d\ge n^\e
 
 The previously known pointwise-vacancy counterexample is not directly usable here: its construction has order very large compared with its degree. The later source explicitly raises polynomial degree as the regime in which the pointwise question may change. See Lee, *Random matchings in linear hypergraphs*, [arXiv:2406.06421](https://arxiv.org/abs/2406.06421), and the current variance source, [arXiv:2611.17197](https://arxiv.org/abs/2611.17197), especially its Section 9.
 
+## Obstruction to reusing the rooted two-cycle recursion
+
+The known pointwise construction builds its rooted gadgets by taking (k-1) disjoint copies of a (d)-regular linear hypergraph (F) at each extension level. A (d)-regular linear (k)-graph has at least ((k-1)d+1) vertices: the (d) edges through one vertex contribute pairwise disjoint sets of (k-1) other vertices. Thus each such extension level multiplies the number of vertices by at least
+[
+1+(k-1)|V(F)|\ge 1+(k-1)^2d.
+]
+After (L) levels, this route has order at least ((c_kd)^L). The condition (d\ge n^\epsilon), equivalently (n\le d^{1/\epsilon}), therefore permits only bounded (L=O_k(1/\epsilon)). An unbounded-depth amplification of the two-cycle recursion cannot be carried over unchanged; it would need a bounded-depth separation or a different mechanism. The lift below is designed to test a different, non-recursive architecture.
+
 ## A regular linear lift
 
 Let (H_0=(V_0,E_0)) be any finite 3-uniform, (d_0)-regular, linear hypergraph. Fix an ordering (e=(u_e,v_e,w_e)) of the three vertices of every base edge. For an integer (t\ge 1), choose a Latin square
