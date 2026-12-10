@@ -184,7 +184,7 @@ def IsXorFourColorSafeLow {a : Color} (g : Hub a → Hub a) : Prop :=
       d ≠ a → d ≠ b.val → d ≠ h.val → d ≠ k.val → c ≠ d →
       highMisses a b.val c d h.val →
       highMisses a b.val c d k.val →
-      g h = b ∨ g k = b
+      g h = b ∧ g k = b
 
 /-- Every safe low rule would have to cover the complete demand graph. -/
 theorem xor_safe_implies_pair_covering {a : Color} (g : Hub a → Hub a)
@@ -204,7 +204,7 @@ theorem xor_safe_implies_pair_covering {a : Color} (g : Hub a → Hub a)
       (by
         intro heq
         exact hne3 (Subtype.ext heq))
-  exact hsafe b h k hne1 hne2 hne3 c d hca hcb hch hck hda hdb hdh hdk hcd hmiss kmiss
+  exact Or.inl (hsafe b h k hne1 hne2 hne3 c d hca hcb hch hck hda hdb hdh hdk hcd hmiss kmiss).1
 
 /-- The common XOR high rule cannot be completed by any low-view rule. -/
 theorem no_xor_four_color_safe_low (a : Color) :
