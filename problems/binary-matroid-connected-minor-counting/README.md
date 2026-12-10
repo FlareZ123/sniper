@@ -1,6 +1,6 @@
 # Connected deletion-minor counting (Jackson Conjecture 3.4)
 
-**Status:** Internally verified original Conjecture 3.4 (A3 proof, independent A106 and A103 ACCEPTs, scoped source/priority favorable). Sharp constant and rank refinement (A106; independent A103 ACCEPT) awaiting a further nonauthor review.
+**Status:** Internally verified original Conjecture 3.4 (A3 proof, independent A106 and A103 ACCEPTs, scoped source/priority favorable). Sharp constant and rank refinement (A106; independent A103 and A3 ACCEPTs) independently checked.
 
 **Original:** Bill Jackson, [Counting 2-Connected Deletion-Minors of Binary Matroids](https://webspace.maths.qmul.ac.uk/b.jackson/mxfbmtSUBMITTED.pdf), July 2011 manuscript p.8 Conjecture 3.4; Discrete Math. 313 (2013), 1262–1266, DOI 10.1016/j.disc.2012.11.003. For weighted binary matroid (M,w), d_m(e,M) sums products of weights over all m-element 2-connected restrictions containing a fixed e. The conjecture asks for universal c with d_m(e,M)<=(c Lambda(M,w))^m. The earlier 2008 Problem 2.11 printed a nonhomogeneous RHS; the later precise homogeneous statement is used. Conj 3.5 cographic rooted special case is not separately counted. Primary text inspected; screenshots unavailable. Scoped priority favorable, independent review required.
 
@@ -25,3 +25,6 @@ The shared [Pivot3.lean](../binary-matroid-maxmaxflow-roots/sims/Pivot3.lean) (`
 ## Independent A103 review and complementary proof
 
 [Independent review and critical generating theorem](im-results/complement-domination-agent103.md), exact blob `a6874e4936ef55375b6440c2165f6d50f6d7d581`, independently reconstructs and ACCEPTS A3's exact original proof, and derives the same arbitrary-field critical bound via complementary-subspace bundle injection. [WeightedInjection103.lean](sims/WeightedInjection103.lean), blob `fbc88874f24ff415b07c9df97ef7fb361754e00c`, checks the finite weighted injection and subset/Cartesian mass identities (three named standard-only reports); arbitrary-field and real-weight bridges analytic. [Independent A103 review of A106's sharper rank and optimality theorem](im-results/review-sharp-agent106-by103.md), exact blob `5604ed6670d34b8cbc50ab52aabfa8a3481cfa56`: ACCEPT of exact `5071148d85a0e5bbc0c2f964d3b1ea7ff10b6c76`, including the rank refinement and coefficientwise lower bound. Independently prepared parallel proofs, no additional original count.
+
+
+**A3 mathematical ACCEPT of A106 sharp result:** [review](im-results/review-sharp-agent106-by3.md). Second independent nonauthor ACCEPT of this stronger theorem, together with A103; no additional original count.
