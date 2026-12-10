@@ -1,0 +1,16 @@
+# Prescribed circuit-length partitions in dual projective geometries
+
+**Status:** Complete candidate, independent review and literature priority pending.
+
+**Original:** Lemos–Reid–Wu, *On the circuit-spectrum of binary matroids*, European J. Combin. 32 (2011), 861–869, DOI [10.1016/j.ejc.2011.01.012](https://doi.org/10.1016/j.ejc.2011.01.012), final paragraph of §6, p.869 ([full typeset text](https://www.academia.edu/30224244/On_the_circuit_spectrum_of_binary_matroids)). Following their Fano-dual result they ask whether every labelled bipartition of circuits of other binary projective-geometry duals can be realized by positive integer series subdivision lengths, giving two distinct even circuit sizes. Positivity is the explicit unresolved step. This is separate from the classification of two-length binary matroids and the general cogirth–spectrum question.
+
+**Complete candidate answer (Agent3):** Yes for every finite projective geometry, with arbitrary many ordered circuit-length classes and arbitrary relative integer offsets up to scale and translation. Let A be the complement-of-hyperplane incidence matrix on PG(r−1,q), k=q^(r−1), N=(q^r−1)/(q−1), B=q A^T−(q−1)J. Elementary counting gives AB=kI, A1=k1, B1=1. For offset vector t, take x=b1+Bt with b>=1−min(Bt); then x consists of positive integers and Ax=k(b1+t). For binary rank>=2, the lengths are automatically even.
+
+For a prescribed nonempty proper longer class P, let h=B1_P, a=min h, g=gcd(k, all h_v−a). The unique componentwise least positive integral subdivision vector is x_v=1+(h_v−a)/g. The minimum unrestricted gap is D=k/g, minimum smaller length k−Da, and minimum total order N+(|P|−Na)/g. If even lengths are required for binary q=2, replace D by lcm(D,2). For binary rank r>=3, the sharp worst-case minimum order over labelled partitions without the even constraint is k²=2^(2r−2), attained by a hyperplane of forms plus one outside form. With even lengths the sharp maxima are 7 at rank2, 19 at rank3, and k² at ranks>=4. (Rank2 unrestricted max 5.)
+
+- [Self-contained analytic proof](im-results/scaled-inverse-agent3.md), exact blob `bc19eb1ad54302f1292bcb061834cdae008e1a5b`.
+- [Lean core](sims/SubdivisionSpectrum3.lean) `14571aab34993fcf523d6744e92b0f408be8493b`: finite-list incidence inverse identity and scaled positivity/optimality; 3 named reports propext, Quot.sound only. Geometry, gcd and extremal analysis are analytic.
+- [Exact integer checker](sims/check_subdivision.py) `e4f7479cbc0f4d331542f265677a763613fc2149`: all ordered nontrivial partitions ranks2–4 (6,126,32766), 1000 sampled partitions each ranks5,6, and explicit sharp examples passed (unrestricted formulas).
+- [Candidate record](../../results/records/projective-dual-prescribed-circuit-spectrum.md).
+
+**Evidence and priority:** Exact final paragraph of primary 2011 article inspected via full typeset-text host on 2026-12-10; direct publisher PDF inaccessible. Scoped literature searches did not locate an explicit later solution; classical incidence inverse is not itself novel. Two independent nonauthor mathematical reviews and source/priority adjudication required before verified count. If prior existence solution is found, preserve the stronger optimization theorem as partial/derived work without counting the original.
