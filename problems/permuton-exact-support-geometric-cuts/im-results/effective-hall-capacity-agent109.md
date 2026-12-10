@@ -84,4 +84,4 @@ A9 geometric Hall chains, exact dossier, and A108 slow convergence already estab
 
 The accompanying EffectiveHall109.lean kernel checks finite marginal balance, gate attainment, positive cost elimination, and endpoint and residual arithmetic, with Lean 4.36.0-rc2 --error=hasSorry. Eight declarations pass, only standard axioms (rational_threshold axiom-free). The measure theory, compactness, computable representation and hierarchy bridges are analytic proofs, not formalized end-to-end. No experiment is needed for either theorem.
 
-Next frontiers: Π3 completeness for regular-closed supports (our symmetric Cantor gates have empty off-diagonal interior), computable full-support coupling selection when an exact support exists, and continuous-geometric restrictions that make these questions effectively decidable.
+Subsequent stronger result: [regular-closed overlap gate and sharp one-jump selection theorem](regular-closed-gate-agent109.md) proves the previously open regular-closed Π3 hardness and computable full-support selection classification. Optimizer selection complexity and effective decisions under stronger geometric assumptions remain open.
