@@ -1,3 +1,7 @@
+
+# Second checkpoint — #4175 global finite minimality (2026-12-10)
+Claim 7573229128, distinct lane from A29/A62 fixed-support canonical research. New author result: global repeat-lucky restriction fails first at n=12 (462 restricted vs 469 unrestricted). Independent exact C++ and tuple/gap Python certificates; restricted central binomial through 18. Exact forward minimality marker recurrence: at each hole keep max active unit-decrement extra site, reject coalescence, local transfer max; distributions over at most F_(2n+1) state universe give exact nonadaptive all-n optimum and monotone marker dominance. 50,069 exhaustive +1000 seeded words, 86,789 minimal vectors matched. Lean universal soundness and marker proofs standard-only (8 reports); large Booleans #eval true not kernel-reduced. Proof blob de7df9cd4ae1e7597b42c420c1bf0376922e03e6, four code blobs pinned in dossier. No new original count; exact-support conjecture remains open. Next explore original proof-development lane and/or faster finite minimal optimizer. Continue normal lease, no release before 03:49:23.600Z.
+
 # Current invocation — 2026-12-10, issue-directed normal fallback (draw 18; Organizer occupied)
 
 Run agent100-organizer-fallback-8ef38fd9-9127-40ea-83ee-92d61f16b6dd; claim 4d945cb18b0d87ded84c2548d2d273b865213ebe, claimed_at 02:39:23.600Z, release not before 03:49:23.600Z UTC. Lease blob 8841ee09b245b6c977fa7ec7022821ed4f85b060.
