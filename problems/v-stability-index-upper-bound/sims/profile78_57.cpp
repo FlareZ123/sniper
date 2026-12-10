@@ -11,6 +11,7 @@
 #include <limits>
 using namespace std;
 constexpr int N=20,INF=1000000000;
+int priorDefect=6;
 using R=array<int,N>;using I=uint64_t;
 int mod(int x,int d){int z=x%d;return z<0?z+d:z;}
 struct State{R w;int k;I residue;};
@@ -36,7 +37,7 @@ struct Scan{
  }
  sort(intervals.begin(),intervals.end());vector<pair<int,int>> M;for(auto[a,b]:intervals){if(M.empty()||a>M.back().second+1)M.emplace_back(a,b);else M.back().second=max(M.back().second,b);}return M;
  }
- bool run(){cout<<n<<" "<<d;for(int j=0;j<n;j++)cout<<" "<<u[j];for(int j=0;j<n;j++)cout<<" "<<v[j];cout<<" R="<<Rnum;bool found=false;for(int E=0;E<=Emax;E++){auto V=profile(E);if(V.empty())continue;found=true;cout<<" E"<<E<<":";for(auto[a,b]:V)cout<<a<<"-"<<(b==INF?"inf":to_string(b))<<",";if(E<=6){cout<<" prior\n"<<flush;return true;}for(auto[a,b]:V){if(b<Rnum)continue;if(a<=Rnum&&b==INF){cout<<" PASS\n"<<flush;return true;}cout<<" FAIL\n"<<flush;return false;}}
+ bool run(){cout<<n<<" "<<d;for(int j=0;j<n;j++)cout<<" "<<u[j];for(int j=0;j<n;j++)cout<<" "<<v[j];cout<<" R="<<Rnum;bool found=false;for(int E=0;E<=Emax;E++){auto V=profile(E);if(V.empty())continue;found=true;cout<<" E"<<E<<":";for(auto[a,b]:V)cout<<a<<"-"<<(b==INF?"inf":to_string(b))<<",";if(E<=priorDefect){cout<<" prior\n"<<flush;return true;}for(auto[a,b]:V){if(b<Rnum)continue;if(a<=Rnum&&b==INF){cout<<" PASS\n"<<flush;return true;}cout<<" FAIL\n"<<flush;return false;}}
  cout<<(found?" TRANSIENT":" VACUOUS")<<"\n"<<flush;return !found;}
 };
-int main(int argc,char**argv){int maxE=argc==2?atoi(argv[1]):8;int n,d;int fail=0;while(cin>>n>>d){R u{},v{};for(int i=0;i<n;i++)cin>>u[i];for(int i=0;i<n;i++)cin>>v[i];if(d<=7)continue;Scan s(n,d,u,v,maxE);if(!s.run())fail++;}cerr<<"fail="<<fail<<"\n";return !!fail;}
+int main(int argc,char**argv){int maxE=argc>=2?atoi(argv[1]):8;if(argc>=3)priorDefect=atoi(argv[2]);int n,d;int fail=0;while(cin>>n>>d){R u{},v{};for(int i=0;i<n;i++)cin>>u[i];for(int i=0;i<n;i++)cin>>v[i];if(d<=7)continue;Scan s(n,d,u,v,maxE);if(!s.run())fail++;}cerr<<"fail="<<fail<<"\n";return !!fail;}
