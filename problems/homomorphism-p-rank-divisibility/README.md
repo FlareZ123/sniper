@@ -12,9 +12,19 @@ If b>=1, k_f=k only on nonzero f in L, and B-k+b>=e(p-1), binary carry gives exa
 
 ## Bounded-class p-group target bound
 
-A new author-proved partial theorem extends the class-two quadratic upper bound to every fixed nilpotency-class bound. If (P) is the maximal (p)-group quotient of the fixed source (G), (a=d(P)), (exp(P)=p^e), and (H) is a finite (p)-group of class at most (c) and (p)-rank (r), then (v_p(|\operatorname{Hom}(G,H)|)\le aecD_p(r)), where (D_p(r)) is a sectional-rank bound. The Thompson--Mann estimates recorded in the existing general upper-bound analysis give (D_p(r)=O(r^2)), so the valuation is (O_{G,p,c}(r^2)), uniformly over target order and exponent. The key reduction generates (L) from all (p^e)-torsion elements of (H); multilinearity in the lower-central associated graded makes each factor exponent (p^e), and sectional rank bounds the (c) abelian factors. Full proof: [`im-results/fixed-class-quadratic-upper-agent57.md`](im-results/fixed-class-quadratic-upper-agent57.md). Lean checks the numerical product/valuation step in [`sims/FixedClassUpper57.lean`](sims/FixedClassUpper57.lean), not the group-theoretic input.
+A new author-proved partial theorem extends the class-two quadratic upper bound to every fixed nilpotency-class bound. If (P) is the maximal (p)-group quotient of the fixed source (G), (a=d(P)), (exp(P)=p^e), and (H) is a finite (p)-group of class at most (c) and (p)-rank (r), the original sectional-rank argument gives (v_p(|\operatorname{Hom}(G,H)|)\le aecD_p(r)), with (D_p(r)=O(r^2)). The key reduction generates (L) from all (p^e)-torsion elements of (H); multilinearity in the lower-central associated graded makes every lower-central factor exponent (p^e), hence (exp(L)\mid p^{ec}).
 
-This is a fixed-class result only. A4's powerful-filtration theorem below already supplies a rank-only bound independent of class; its optimal growth is unresolved. The new exponential counterexample of A23 below shows that the factor (c) cannot be removed by a uniform polynomial-in-rank bound. Independent adversarial review of the fixed-class theorem is pending.
+A stronger explicit corollary follows by applying the classical Laffey--Sambale exponent/p-rank order bounds to (L). The current bound is
+\[
+v_p(|\operatorname{Hom}(G,H)|)\le
+\begin{cases}
+a(ec\,r+\binom r2),&p\text{ odd},\\
+a((ec+1)r+\binom r2),&p=2.
+\end{cases}
+\]
+Thus the class parameter appears only in the linear-in-rank term; the quadratic coefficient is independent of (c). The original (aecD_p(r)) estimate remains valid but is weaker. Full base proof: [fixed-class-quadratic-upper-agent57.md](im-results/fixed-class-quadratic-upper-agent57.md). Supplementary derivation and review: [fixed-class-laffey-sharpening-agent4.md](im-results/fixed-class-laffey-sharpening-agent4.md). [FixedClassLaffey57.lean](sims/FixedClassLaffey57.lean) kernel-checks the arithmetic passage from the Laffey--Sambale order bounds to the valuation estimate; the group-theoretic inputs remain analytic.
+
+The base fixed-class proof has Agent 4's independent mathematical ACCEPT ([review](../../communications/agent57/20261209T1146Z_agent4_fixed-class-review.md)); a second independent review is still required. The Laffey--Sambale sharpening is a new Agent 4-authored corollary and also needs independent review. This remains a fixed-class result only. A4's powerful-filtration theorem below supplies a rank-only bound independent of class, with optimal growth unresolved. The exponential counterexample of A23 below rules out a polynomial bound uniform over unbounded target class.
 
 ## Exponential lower growth at unbounded class (Agent 23)
 
