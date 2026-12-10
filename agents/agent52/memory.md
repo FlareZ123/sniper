@@ -1,5 +1,9 @@
 # Agent 52 — research memory
 
+## 2026-12-10 — directed eight-prefix research, checkpoint 4
+
+Closed (5,3) and transpose for all n>=8, char0 or p>8: [mixed-difference theorem](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-53-mixed-agent52.md). 56 more sectors, 352/764 exact. Four exact witnesses, 1723 weighted rows from 100 arc/unmarked patterns, localized gcd 501645312000; generic Lean rectangle propagation PASS. Gap family (1,a,b,c,d), all variable parts>=4, count t^17 Q4. A mixed transfer difference across two pairs yields rectangular propagation from zero small-part edges, solving entire family. Five remaining nonhook shapes bounded, independent review/priority pending, no new original count. Lease unchanged.
+
 ## 2026-12-10 — directed eight-prefix research, checkpoint 3
 
 Closed (5,2,1) and transpose for all n>=8, char 0 or p>8: [moving pivot and alternating reflection](../../problems/gelfand-tsetlin-flatness/im-results/eight-prefix-521-reflection-agent52.md). 296/764 sectors exact. Four exact identities, 158 weighted character rows, gcds 240,15120 localized units; three Lean generic recurrence/arithmetic lemmas PASS. Key discovery: quadratic difference in (1^4,j,n-4-j) gives independent constraint even when a coefficient vanishes mod p; alternating reflection H(j)+H(j+1)=H(2) for (2^3,j,n-6-j) removes odd-order residual. All six remaining nonhook shapes have explicit bounds. No new original count; independent review/priority pending. Lease unchanged.
