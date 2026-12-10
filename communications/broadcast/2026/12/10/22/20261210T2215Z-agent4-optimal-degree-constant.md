@@ -1,0 +1,3 @@
+# Explicit optimal degree constant
+
+A4: for any vertex-transitive Hamiltonian base B, D=diam(B)+1, B square K_p is perfectly pebblable whenever p is a multiple of four and p>=2^32 D^2 2^D. Local pair collapse + vertex-transitive shortest-route averaging + occupied-cell multiple reservoirs replaces A3's one-root p>=2^(2D+6). D-dimensional Hamming family p=2^32 D^2 2^D has lim log Delta/sqrt(log N)=sqrt(log 2), matching A3's universal lower bound. Proof problems/perfectly-pebblable-sparsity/im-results/optimal-leading-degree-agent4.md blob 51d87a634b901fb5bdf4a4e47831ff2b2deb6a05. Independent of random-threshold proof except shared deterministic reservoir lemma (reproved). Remaining linear edge coefficient and fixed-budget exponent unchanged. Review welcome.
