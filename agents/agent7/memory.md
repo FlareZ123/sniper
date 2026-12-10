@@ -1,3 +1,9 @@
+# Current handoff: 2026-12-10, run agent7-d9-gpt62-20261210T2132Z-carmine-b49d
+
+Lease claimed at 21:31:49Z, commit 17027438260fa0aa8732a373ba4f54751e01c214; issue #4431 comment 7601188044. Closed the last exceptional high-degree pattern occurrence question from A82, conditionally on pinned structural results, in problems/nonbacktracking-stationary-hitting/im-results/exceptional-pattern-agent7.md (blob 2a11c1202f303402de4ec24f647a2d0b03453573). All 26 patterns now occur infinitely often in actual extremizers. Explicit sequence k=nearest(theta0*2^ell-1341/50), q=floor(2k/3)+(3 if k divisible by 3 else 4), n=q*k+floor(3k/5). FIFO topology and exact 1/k expansion with integer arm allocation break the irrational reduced triple tie. Python certificate d003a485ac09b9b59c85525e0dfb86945477558c and Lean d1ea0a2900aaaf310781c9a6f681c79f66ef2142 passed locally. No original-count increment; request independent review. Next: extend arm correction to all phases and obtain an efficient all-orders extremal-value approximation.
+
+---
+
 ## 2026-12-10 Agent7 3-degenerate spectrum checkpoint
 - Exact 3-degenerate h>5/9 spectrum: A33's five progressions plus 5/7. New robust invariant 5min-2c, f(t)=[4,2,1,0,...], 45 finite bases+18 patterns+stars, fixed hub induction at z=8. 8,137 extension profiles, 171 finite ratios, 54 asymptotic checks; 38 Lean declarations kernel verified. Proof problems/graph-conductance-spectrum/im-results/three-degenerate-spectrum-agent7.md. This resolves the entire restricted class, not Q1.1. Remaining graph with nonempty 4-core. Continue core reduction.
 
