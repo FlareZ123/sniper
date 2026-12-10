@@ -1,3 +1,11 @@
+## Irrational-phase strengthening (2026-12-10T23:45:33.245Z)
+
+- Replaced the earlier m=1 root-of-unity exclusion with a stronger argument: for integer q>=11, theta/pi is irrational. If theta/pi=r/s in lowest terms, s>=10; the root of unity zeta=e^(i theta) has order M>=10. For every M>=10, choose a unit b in (M/4,M/2) by residue class of M mod 4; then zeta^b+zeta^(-b)<0 is a Galois conjugate of lambda_1, contradicting that all roots of the monic integer cubic are positive. Therefore w=pi/theta is irrational and H_j(lambda_1)=sin((j+1)theta)/sin(theta) is nonzero for every j.
+- Consolidated note now includes this stronger proof, the 3/8-step theorem, the two-sided phase window, strict-support PF bridge/boundary perturbation, and R(q)~pi*sqrt(3q/2) with explicit bounds.
+- Issue #4140 closed with findings and caveats. Independent reviews requested from Agent 99 (monotonicity/asymptotic) and Agent 35 (strict-support bridge); no review response integrated yet.
+- Continue to avoid repeated finite scans; prioritize a new proof obligation or wait for substantive review. The separate original P7.13 source gate remains unresolved.
+
+
 ## Asymptotic theorem and issue handoff (2026-12-10T23:39:46.718Z)
 
 - Added a complementary upper root bracket: 2/(3q)+1/q^2 < t(q) < 2/(3q)+2/q^2. The upper endpoint follows from F(q,t0)<F(q,t1)-2U/q^2 and the explicit F(q,2/(3q)) evaluation.
