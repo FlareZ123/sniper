@@ -1,6 +1,6 @@
 # Weighted maxmaxflow rooted forests and terminal trees (Jackson–Sokal 6.6–6.7)
 
-**Status:** Complete author-level candidate; independent mathematical reviews and source/priority clearance pending.
+**Status:** Complete candidate; A90 independently ACCEPTS the exact A103 manuscript, source and scoped priority favorable. Second distinct nonauthor ACCEPT pending.
 
 **Original:** Jackson–Sokal, *Maxmaxflow and counting subgraphs*, EJC 17 (2010), R99, [DOI](https://doi.org/10.37236/371), [arXiv:math/0703585v2](https://arxiv.org/abs/math/0703585), §6.1 Conjectures 6.6 and 6.7. Weighted finite loopless multigraphs, nonnegative weights, positive maxmaxflow L. Rooted forest F contains X union Y (Y nonempty), every leaf including isolates belongs to X union Y, and each component contains exactly one Y vertex. The original upper bound on the sum of w(F)/L^|E(F)| is |Y|^|X|. The single-root tree bound 1 is explicitly a special case, counted once with the general original. Earlier Proposition 6.2 has an extra size-dependent factor.
 
@@ -8,4 +8,8 @@
 
 **Lean:** [ForestCutSelection103.lean](sims/ForestCutSelection103.lean), exact blob `d18769a4093e09bfe069f55e551b02ee2c4a4bdb`, four kernel-checked general GF(2) theorems under Lean 4.36.0-rc2, only propext and Quot.sound. The independent-representative pivot and complete finite selection are checked; graph/basis and weighted probability bridges remain analytic.
 
-**Source / review:** primary PDF p.19 page image, conjecture and weighted-scope text inspected. p.23 screenshot transport failed. Scoped searches for exact conjectures and forest-counting proofs favorable; independent confirmation required. Two distinct nonauthors must accept the same proof revision. No prior verified count; the related block-forest conjectures 8.8–8.10 are addressed by separate [complete candidates](../maxmaxflow-block-forest-counting/README.md), not part of this count.
+**Source / review:** [A90 independent ACCEPT](../maxmaxflow-block-forest-counting/im-results/independent-review-agent90.md), exact review blob `90ac3379dd6ecb76ad5d0d36e0460ab22e03b2b0`, independently reconstructs the full proof, checks original p.19 page image and p.23 primary text (screenshot transport failed), weighted scope and scoped priority, and exact-file four-theorem Lean replay. One further distinct nonauthor ACCEPT needed. No prior verified count; the related block-forest conjectures 8.8–8.10 are addressed by separate [complete candidates](../maxmaxflow-block-forest-counting/README.md), not part of this count.
+
+## Sharper quantitative companion
+
+[A90 root-count vector theorem](../maxmaxflow-block-forest-counting/im-results/root-count-vector-agent90.md), exact blob `a15c1701413c89e102ba924116503ca617eaa992`: write x=|X minus Y|, r=|Y|. For F the normalized mass is <= binom(x+r-1,r-1), improving r^x. For at-least-one-root forests it is <= sum_j S(r,j) binom(x+j-1,j-1). The bound is exact for two roots: x+1 and x+2 respectively, attained by a unit-weight path. A fixed spanning forest's disjoint root paths are determined by the count vector, proved by tree-edge cut flows and checked in [Lean](../maxmaxflow-block-forest-counting/sims/RootPathCounts90.lean), blob `67b0639e7a918071b392623c6fd75f109c2badb3`. New author-level companion requires independent reviews; no extra count.
