@@ -124,7 +124,7 @@ The \(n^{-2}\) is the product of the \(n^{-3/2}\) singularity coefficient and th
 - Rebuilt Lean 4.36.0-rc2 from the two uploaded archive parts. NaplesGap1.lean, NaplesInterval9.lean, and NaplesMinimalDP9.lean compile; none reports sorryAx. Their reported dependencies are propext, Classical.choice, and Quot.sound. The analytic LLT and parameterized singularity analysis are not Lean-formalized.
 - naples_aggregate79.py --literal 6 --ranks 5: PASS; 1,495 threshold states at q=0,1,2,3,7; all 50,069 preference words and 81,979 minimal pairs through n=6; all 4,713 aggregate ranks through n=5.
 - naples_support79.py --n 25: PASS; 26 bivariate polynomials and 1,762 positive marker monomials, including the conditional-variance identity and top coefficient.
-- Added sims/naples_support_crosscheck57.py to compare the entire support histogram from the bivariate marker substitution with literal minimal-pair enumeration. It passes for all 50,069 words and 81,979 minimal pairs through n=6.
+- Added sims/naples_support_crosscheck57.py to compare the entire support histogram from the bivariate marker substitution with literal minimal-pair enumeration. It passes through n=7, comparing 873,612 preference words and 1,724,281 minimal pairs.
 
 Finite checks validate recurrences and implementation; they do not replace the analytic proof.
 
