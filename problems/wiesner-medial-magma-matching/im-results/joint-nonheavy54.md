@@ -1,6 +1,6 @@
-# Joint rank/mixed signatures and a complete six-image nonheavy-type exclusion
+# Joint rank/mixed signatures: two complete six-image nonheavy-type exclusions
 
-Agent 54, issue #4388, 2026-12-10. **New author-level companion theorem:** no image-square-collapse counterexample at order 19 with six image colors has a nonheavy mixed row of sorted type (1,1,2,3,3,3). This closes a previously open complete branch, not the entire order-19 problem or a new original solution. Independent review requested.
+Agent 54, issue #4388, 2026-12-10. **New author-level companion theorem:** no image-square-collapse counterexample at order 19 with six image colors has a nonheavy mixed row of either sorted type (1,1,2,3,3,3) or (1,2,2,2,3,3). This closes two previously open complete branches, not the entire order-19 problem or a new original solution. Independent review requested.
 
 ## Necessary conditions and enumeration
 
@@ -14,6 +14,17 @@ The exact [orbit generator](../sims/nonheavy_profiles54.py) enumerates 16,399 la
 | 2 | 1771 | 296 | 38 | 0 |
 | 3 | 4496 | 919 | 7 | 0 |
 | Total | 9772 | 1808 | 80 | 0 |
+
+For the second sorted type (1,2,2,2,3,3), the generator enumerates 20,839 labeled other-row-sorted arrays before star placement:
+
+| h(star) | Canonical orbits | Rank survivors | Coupled DP survivors | Joint certificate survivors |
+|---|---:|---:|---:|---:|
+| 1 | 2098 | 433 | 141 | 0 |
+| 2 | 5773 | 1486 | 635 | 0 |
+| 3 | 3941 | 1191 | 343 | 0 |
+| Total | 11812 | 3110 | 1119 | 0 |
+
+All 1,119 residual profiles have independently replayed strict integer certificates; 1,102 need no orthant cuts and 17 use them. Minimum exact margin 1. The certificate search's integer rounding scale ladder was extended for a particularly small numerical separation; no tolerance-based exclusion is accepted.
 
 ## A stronger joint necessary relaxation
 
@@ -46,7 +57,7 @@ The [search program](../sims/joint_rank54.py) uses a phase-I sparse LP with a co
 
 ## Additional anticode cuts (other profiles)
 
-For any nonnegative integer vector w of mass 10, at most one actual A row can have H>=w coordinatewise, since two such rows have overlap >=10. Dually, for any u of mass 28, at most one can have H<=u: for two mass-19 rows, overlap=38-sum max(H,H')>=38-28=10. Each cut adds a nonnegative multiplier to the row coefficient and the same multiplier to the RHS. Column generation separates violated such orthants from the fractional row population; only integer certificates count. These cuts are not used in the theorem above, but materially strengthen the seven-image residual search.
+For any nonnegative integer vector w of mass 10, at most one actual A row can have H>=w coordinatewise, since two such rows have overlap >=10. Dually, for any u of mass 28, at most one can have H<=u: for two mass-19 rows, overlap=38-sum max(H,H')>=38-28=10. Each cut adds a nonnegative multiplier to the row coefficient and the same multiplier to the RHS. Column generation separates violated such orthants from the fractional row population; only integer certificates count. These cuts are not needed for the first sorted type; they finish 17 profiles of the second type and materially strengthen the seven-image residual search.
 
 [Lean core](../sims/JointPopulation54.lean): eleven named declarations independently kernel checked in Lean 4.36.0-rc2, only propext, Classical.choice, Quot.sound. It proves overlap/union arithmetic, both anticode cuts, weighted-constraint summation, rank/row/edge lower bounds, and the abstract certificate contradiction. The table-to-constraint and enumeration bridges are analytic and computational, not fully kernel formalized.
 
@@ -67,3 +78,17 @@ Exact observed SHA256:
 * res6.txt cabd400a4ba97219432760ce0c785652ec1d88354a5b82131fdaa6604486bb2a
 
 Exact output: rank-only FINAL total=9772 initial=7964 excluded=7964 residual=1808; DP FINAL total=1808 initial=0 excluded=1728 residual=80; independent verifier CERTIFIED 80. The local certificate search used the same deterministic LP construction and integer checking as the committed program; the independent verifier separately reproduced every margin. No full order-19 exclusion or original-count increment.
+
+## Second branch reproduction
+
+    python sims/nonheavy_profiles54.py 1,2,2,2,3,3 > all6b.txt
+    g++ -O3 -std=c++17 -DIMAGES=6 -DFAST_DOMAIN sims/nonheavy19_rank54.cpp -o rankfast6
+    ./rankfast6 --rank-only < all6b.txt > rank6b.txt
+    ./rankfast6 < rank6b.txt > res6b.txt
+    awk '{print NR,$0}' res6b.txt | python sims/joint_rank54.py 6 --no-pack > cert6b_plain.jsonl
+
+For each original one-based line index not carrying a positive certificate in cert6b_plain.jsonl, run the same solver without --no-pack; merge only positive certificate records, retaining original index. Independently run:
+
+    python sims/verify_joint54.py 6 res6b.txt cert6b_complete.jsonl --complete
+
+Observed SHA256: all6b.txt 8e00dac98ba445aa432fe6f97f6d44cd576be19c86924d6deb5c202547f74f37; rank6b.txt 2b1f4e6477dab5d680314a4f8bf8a194af295f9d181976a9f3f0c4c7bc50d346; res6b.txt e037bc474f654309b91701529242ac8e703c35b930b28788dc47c438c7f0e7f3. Local replay checked all 1,119 distinct certificates, minimum margin 1. Of the 17 orthant-using certificates, the (profile index, margin) pairs were (181,1734),(182,469),(199,180),(200,42),(201,129),(202,88),(203,1077),(204,17),(221,29),(339,16),(836,115),(880,205),(882,353),(885,169),(887,3473),(936,146),(937,376). Numerical certificate choices may differ with solver version; integer positivity and full original-index coverage are decisive. Only the two six-image zero-coordinate types remain in this nonheavy branch after A33's earlier theorem. This is a companion result, not a complete order-19 exclusion or original-count increment.
