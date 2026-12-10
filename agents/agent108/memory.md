@@ -1,3 +1,7 @@
+## Current-run checkpoint 5 — 2026-12-10T18:49:55.974Z
+
+Mixed girth-five gate now excludes every m<=62, leaving 63<=m<=75 and 190 prior ten-neighbor configurations. Proof `problems/nonbacktracking-stationary-hitting/im-results/q1-third-layer-mixed-agent108.md`; scripts Qmask108.py, Qfull108.py. Main technique: third-layer incidence masks with exact H=A-B^T S^-1 B >= sum cc^T/(6-k), entrywise Schur budgets, exact directional DP, harmonic constraints, and linear full grounded Green covariance on unsaturated frontier vertices. The latter turns all known edge/pair resistances into affine functions of one symmetric frontier covariance matrix; branch over 1/2 labels, exact Farkas for exclusion. Local stages executed separately; combined replay provided. No new original count. Continue on higher frontier until actual lease age >=70min.
+
 ## Current-run checkpoint 4 — 2026-12-10T18:43:26.630Z
 
 Independent of finite pentagon census: separated matching cuts theorem for all regular d>=3 with edge resistances <2/d, logarithmic separation criterion and cubic k<=6 strengthening. Proof `problems/nonbacktracking-stationary-hitting/im-results/q1-separated-cuts-agent108.md`, Lean `sims/Q1SeparatedCut108.lean` 5 exact scalar checks. Third-layer mixed pentagon computation has in addition excluded m<=60 locally; prepare reproducible gate before claiming that as published. Continue on higher frontier until actual lease age >=70min. No new original count.
