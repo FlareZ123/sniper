@@ -215,3 +215,6 @@ All b>=2,t>=2,m=1. Unique visible restriction if I empty; else n+1 fixed-coordin
 
 ### Checkpoint 3 — full selector classification, all b>=3,t,m>=2
 New im-results/complete-selector-trade-agent78.md: rank-independent mixed obstruction via fixing all but two blocks and two free vertices, complement pairs, three sums; no mixed levels. Pure block union for m<t ruled by elementary commutant and explicit harmonic witnesses for no-free middle ranks, then t=m+1 anchor glue with fixed m-2 free core. All b>=3, m<t canonical; m>=t earlier formula. Lean sims/SelectorTrade78.lean two reports standard-only/axiom-free. Prior m=1 exact proof published 3d9e50d375d2b0ad80b653012df7b248a128d57d, proof blob 017aae5424f9bc91a6267ba80ad82e43bcf0fbc3. Next resolve general binary m=b-1<t local J/H special types and complete visible regime. No original count.
+
+### Checkpoint 4 — complete binary visibility above modular
+All b>=3,t>=b,m=b-1 strong g=f. General local window classification, two-reflection dense D proof, A selector canonical, J/H joint bridges and separate global coherence. im-results/binary-above-modular-agent78.md, sims/VisibilityAbove78.lean four standard-only kernel reports PASS. With prior subcritical/modular results this closes all binary visibility-boundary fibers for t>=2. Next extend visible fibers for m<b-1 or binary positive slack. No original count.
