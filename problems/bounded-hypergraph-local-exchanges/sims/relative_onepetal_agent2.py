@@ -87,7 +87,7 @@ def solve(sizes, raw, stats):
             S=[s for s in assn.values() if s[0]!='f' and s[1]==a]
             assert len(S)==1 if role[a]=='s' else len(S)>=1
             assert all(s[0]==role[a] for s in S)
-            assert all(adj(k,s) for k,s in assn.items())
+        assert all(adj(k,s) for k,s in assn.items())
     # Orientation preference: source -> target.
     while True:
         found=None
