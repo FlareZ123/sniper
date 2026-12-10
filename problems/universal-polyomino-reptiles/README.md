@@ -1,6 +1,6 @@
 # Universal polyomino rep-tiles (MO 427281)
 
-**Status:** Open for research. Author-level classification of all rectangles and one-reflex-corner orthogonal polygons, plus exact free-polyomino classification through area 12. Review pending; no full-original solution or count.
+**Status:** Open for research. Author-level classification of all rectangles and orthogonal polygons with at most two reflex corners, plus exact free-polyomino classification through area 12. Review pending; no full-original solution or count.
 
 ## Exact original
 
@@ -13,11 +13,11 @@ Veronica Phan, [Polyomino that can tile itself](https://mathoverflow.net/questio
 - Let a,b,c,d>0 and let L(a,b,c,d) be (a+b)×(c+d) minus its upper-right b×d notch. It is rep-4 iff it is universal iff, up to swapping axes, (a=b,c=d), (a=b=c,d=2a), or (a=b=d,c=2a). This is an exact rational cone search over all positive real dimensions, not a length bound. Five target convex corners force a shared tile; the remaining three tiles are anchored successively at the leftmost-lowest uncovered corner. [Exact independent standard-library checker](sims/exact_l_classify.py) traverses 25 initial feasible branches and excludes every other family.
 - Universal sufficiency is given by a strip-extension lemma and [explicit finite tiling certificates](sims/certificates.json), checked by [verify_certificates.py](sims/verify_certificates.py). The examples themselves are known.
 - [Complete exact-cover enumeration](sims/reptile.py) covers 87,146 free polyominoes through area 12. The 26 rep-4 survivors are exactly integral instances of the universal families; all rep-4 survivors also pass rep-9. Thus rep-4 alone characterizes universality through this bound.
-- The full classification remains open for shapes having at least two reflex corners. The stronger rep-4-only conjecture is an attractive route, but has not been proved.
+- [Exact two-reflex exclusion](im-results/two-reflex-exclusion.md): all eight compressed shape types are excluded for arbitrary positive real band dimensions. The dimension-independent exact rational checker uses active-normal rank for polytope clipping, paired/triple convex-corner anchoring, and exhaustive remaining-corner/first-gap placement. The no-hole lemma also rules out diagonal pinch vertices in a connected lattice self-reptile. Thus every self-reptile has simple boundary, and the full classification remains open only for three or more reflex corners. The stronger rep-4-only conjecture is an attractive route, but has not been proved.
 
 ## Next obligations
 
-Independent review of the geometric anchoring and parameter subdivision, and external priority search for the one-reflex necessity. Generalize the corner-pair argument to fixed numbers of reflex vertices; for two-reflex polygons there are finitely many orthogonal shape types, each parameterized by linear rectangle coordinates. Develop a dimension-independent exact rational clipping proof or use independent certificates for each parametric case. Seek a general complexity invariant forcing at most one reflex vertex, or a counterexample to the rep-4-only conjecture. Do not mark the original solved on the basis of bounded enumeration.
+Independent review of the geometric anchoring and parameter subdivision, and external priority search for the one-reflex necessity. Extend the exact compressed-shape and corner-pair method to three or more reflex vertices. Investigate stronger global restrictions on corner patterns or the number of sides; the current exact algorithm only handles a fixed finite collection of types per run. Seek a general complexity invariant forcing at most one reflex vertex, or a counterexample to the rep-4-only conjecture. Do not mark the original solved on the basis of bounded enumeration.
 
 ## References
 
