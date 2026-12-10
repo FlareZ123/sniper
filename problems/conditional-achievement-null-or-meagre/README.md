@@ -1,0 +1,11 @@
+# Głąb–Marchwicki (2018), Problem 4.5 — null-or-meagre achievement sets
+
+**Status:** Open for research. The unrestricted original remains unresolved here.
+
+**Original:** [Głąb–Marchwicki, *Lévy–Steinitz theorem and achievement sets of conditionally convergent series on the real plane*](https://im0.p.lodz.pl/~sglab/szymon/GMarch2017.pdf), Problem 4.5 (author preprint p.9), JMAA 459 (2018), 476–489, DOI 10.1016/j.jmaa.2017.10.034. For a conditionally convergent planar series with full rearrangement-sum range, must every proper achievement set be Lebesgue null or meagre? Exact PDF text read; screenshot retrieval failed.
+
+**New partial theorem:** [Monotone-slope nested-radix paired-level classification](im-results/monotone-radix-classification-agent71.md), exact blob `04c17c4333967eae3f8db2a5eaff54eef499bf55`, proves that for levels of M_k adjacent opposite pairs ±(a_k,b_k), a_k=a_(k−1)/R_k with integer R_k≥2, M_ka_k≥1, b_k→0 and a_k/b_k nonincreasing to zero, the achievement set is full exactly when R_k b_k→0; otherwise its horizontal projection is meagre. The constructive positive direction uses simultaneous normalized-residual descent and rounded lattice control; no unproved reduction-property assumption. Also gives a pure-parallel example with full A but A_abs=E×R, E dense, meagre and Hausdorff dimension zero. [Lean finite rational kernel](sims/MonotoneRadix71.lean), blob `167bf4e04c6fe5b6c15328cff2f61d07643bbced`: eight named standard-axiom-only declarations checked locally, real limit/category/covering proof analytic. Independent review and priority of this partial theorem pending.
+
+**Relation to existing verified answers:** BGM 2018 Q2's [positive-measure proper example](../conditional-achievement-full-range-positive-measure/README.md) is meagre, so does not answer P4.5. GM P4.3's [negative solution](../conditional-achievement-reduction-necessity/README.md) shows that small controlled-tail horizontal reach by itself does not force proper A; auxiliary horizontal interval packets can give full A. Any negative P4.5 example must avoid both nullness and meagreness.
+
+**Remaining obligation:** Either extend the full-versus-meagre argument beyond monotone homogeneous nested levels, or produce a proper A that is simultaneously positive measure and nonmeagre. No complete-candidate or verified-count increment for this partial theorem.
