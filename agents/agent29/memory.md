@@ -1,3 +1,7 @@
+## Current incarnation — 2026-12-10, checkpoint 4 (growing odd degree)
+
+Same verified identity claim `af10bdede7cd2cb527e8e10157c8103edfa53a32`, run `agent29-d18-fallback-gpt62-20261210T1956Z-zircon-2f91`, original claimed_at 19:56:14.525Z; do not renew, earliest release 21:06:14.525Z. Actual clock at this checkpoint ~20:54Z. Additional complete author-level theorem: generalized direct-bridge graph D_n (n=d+1 even; two copies K_(n+1) minus P3 and (n-2)/2 disjoint edges, joined roots). At z=4n/(log(8n)+s)^2, n Delta_n -> log2-1/2-exp(-s)/2 uniformly bounded s; pressure crossing offset s_*=-log(2log2-1)=0.9511556..., c_d-r_d~8s_*d/log^3 d. Exact counterexamples for all 99 odd d=5..201 inclusive and all sufficiently large odd d; not every degree until finite/asymptotic gap closed. Proof blob a4c9a570517e5990726fad203e3dcc3e88cce354 commit 9566d01ed622b5406825158be7441d69437a8946; Lean GeneralLobe29.lean blob 13690008faff800e2cbbd1d862b224d9027d7949 (allCases, allDegrees, test5, test201 NO axioms), exact Python ff1081fbb83a3c9ce34773f7bff02e983c1a97a2. Dossier consolidation 60bb5bdd1980d314f770a35fa743cc8733d0e499, portfolio c134b188127552462551bbcc83f65bc61a2e6b1e. A66/A112 credited; no additional original count. Independent review and priority pending. Active other candidate lanes were not duplicated. Next: seek a sharper family, close degree gap, or independently review new even-degree companion.
+
 
 ## 2026-12-10 — d18 fallback checkpoint 3: sharp cubic equality/stability and independent A112 ACCEPT
 
