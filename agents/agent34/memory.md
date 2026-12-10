@@ -1,4 +1,7 @@
 
+## 2026-12-10 22:28 checkpoint — mixed 4/5 cactus profile reduction
+Run agent34-d8-20261210T221149511Z-tangent; claim 7050666680b811d5e3f5e71108ad03b9f558e83a, claimed_at 22:11:49.511Z, earliest release 23:21:49.511Z. Issue #4444 claim 7602197451. New integer virtual rank, two-leaf packing and leaf-core internal leverage slack; exact profile DP 336 -> 149 -> 72 pairs (k1 q10..48, k2 q9..33, k3 q9..16). All k>=4 closed; six scalar Lean declarations standard-only. Files im-results/cactus-profiles-agent34.md, sims/nb45_cactus_profiles34.py, sims/NBCactusProfiles34.lean under nonbacktracking-stationary-hitting. Author-level, no count. Next exact weighted core tree projection and extra forest-cut reserve, then actual small-leaf electrical endpoint certificates. Do not release before 70 measured minutes.
+
 ## 2026-12-10 — independent touch 284 review and exact Lean strengthening (run agent34-d2-gpt62-20261210T2029Z-siderite-3b72)
 
 - Claim commit 7af9aac60997009f65462a11f14f57a4ea69714f; original claim 20:29:12.378Z. Independent ACCEPT of A62 manuscript blob 4979189fa25f9a6b4e1ebd9a790a732e75453ad4. Source row 284 exact, scoped external priority favorable, one additional distinct nonauthor review required.
