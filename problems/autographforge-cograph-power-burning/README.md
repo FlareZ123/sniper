@@ -1,0 +1,7 @@
+# AutoGraphForge — power domination and burning on cographs
+
+**Status: complete candidate, independent reviews and priority pending.** Touch 708 of the [pinned original normalized survivor list](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt) asserts gamma_P+1<=b for connected nontrivial cographs.
+
+[Complete proof, exact source, and companion classification](im-results/cotree-exact-agent111.md), blob 777777312710b64d61637d3c588d1b928c390960. The inequality holds on every nontrivial join: two seeds dominate and b>=2; if b=2 a near-universal vertex is a one-seed PDS. Exact one-seed criterion on a canonical connected cograph's cotree, bottom-up linear-time power-domination formula, exact burning for arbitrary disconnected cographs, four related released inequalities (touches 497,340,286,135), and sharp general reverse gap b<=gamma_P+2. The unique smallest connected equality example has eight vertices, (C4 disjoint-union K1) join 3K1.
+
+[Lean](sims/Cograph111.lean), blob 33e36eeaeecf97fd1a55f561c785e9da63b257da: ten named standard-only reports; literal join types, both directions of the one-seed characterization, radius/two-ball lemmas and the universal original inequality on nontrivial joins. The standard cograph-decomposition bridge and subsequent classification are analytic. No sorry or native_decide. Author candidate only, one original count proposed; no extra count for companion entries.
