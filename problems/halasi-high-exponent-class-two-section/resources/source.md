@@ -1,0 +1,7 @@
+# Source: HPPSZ Question 3.8
+
+Z. Halasi, K. Podoski, L. Pyber, E. Szabó, *On p-groups with a maximal elementary abelian normal subgroup of rank k*, Journal of Algebra 647 (2024), pp. 744–757, DOI [10.1016/j.jalgebra.2024.02.026](https://doi.org/10.1016/j.jalgebra.2024.02.026), [arXiv:2305.02037v2](https://arxiv.org/abs/2305.02037), revised 20 September 2023. [Institutional preprint PDF](https://real.mtak.hu/191072/1/2305.02037v2.pdf), Section 3, Question 3.8, preprint p. 9.
+
+Read 2026-12-10. The question begins with a finite p-group having quotient (C_{p^r})^l for positive integers l,r with r>1, and asks for a subgroup of nilpotency class at most two with this property. The intended exact-rank reading is refuted; the manuscript further rules out every positive fixed proportion of l high-exponent factors, with every class-two subgroup admitting at most one. The earlier theorem 1.9 in the source concerns abelian subgroups rather than class-two subgroups with arbitrary quotients and therefore is not itself this answer.
+
+Initial external search used exact problem phrases, arXiv identifier, author names, "Question 3.8", and "class at most 2" with quotient/counterexample terms. It identified the original paper but no prior resolution. A source-specific repository portfolio and record-name scan did not identify this original. Independent novelty and published-source review remain pending; do not promote the candidate based on this initial search alone.
