@@ -92,17 +92,9 @@ If k>=6, cap each direction multiplicity at two. This retains k+r positions, doe
 
 If r>=1, a pair with equal direction belongs to a good triple, so the triple span has dimension at most two, and at least six functionals contribute the extra 1. For 6<=k<=12, 1<=r<=k, k+r<=12, the displayed bound plus six is strictly greater than 169 (finite integer check in Lean). If r=0 all 12 positions have different directions and the bound is 240. Thus only k=3,4,5 remain.
 
-The exact projective certificate enumerates all rank>=3 geometry types of k labelled distinct directions: choose an ordered basis of r0=3 or 4 of them, send it to coordinate basis, enumerate all remaining distinct projective points of that r0-space, then allow every color permutation. For a projective functional on the r0-space there are 5^(4-r0) projective extensions to V, and (5^(4-r0)-1)/4 functionals annihilate the whole r0-space. Thus the resulting mask-count tables exhaust the configurations, without classifying or assuming a generic matroid. There are 1,6,47 distinct labelled count tables at k=3,4,5. For each partition of the 12 positions into k directions, enumerate its unique restricted-growth string, disallow a third equal direction within a row, and evaluate h on every mask with its exact multiplicity in every table. The output is:
+The [uniform small-direction theorem](small-directions-agent44.md) excludes every G1--G4 system with at most five projective directions over every field of characteristic different from two and three. Hence k>=6 and the preceding elementary inequality already contradicts the score bound. This proves a strict actual majority without the previous geometry and F5 scalar censuses.
 
-| k | allowed partitions | least score | partitions with some score <=169 |
-|---:|---:|---:|---:|
-|3|26,136|163|1,752|
-|4|327,546|173|0|
-|5|971,568|188|0|
-
-Only three projective directions could fail the score test. In fact **no** three-direction singleton configuration over F5 obeys G1--G4. Since the span has rank >=3, the three directions form a basis of their span. For each of the 26,136 partitions, write each label as a nonzero scalar times its basis direction, with the scalar identical within one row for that direction by G1. Normalize the first row occurrence of each direction to scalar 1 (independent basis rescaling); exhaust all other row/direction scalars in {1,2,3,4}. There are 45,342,720 assignments. For the 28 G1/G2 triples, the corresponding symmetric tensor coefficient is uniquely prescribed as the inverse product of the three scalars. Keep precisely the 26,208 assignments with consistent prescriptions. Impose all sixteen G3 sums (representatives with first low index zero) and all 72 G4 sums (one orientation of the two pair rows for each singleton row, all three nonzero differences, both pair cosets, all four singleton positions). These are affine linear equations on the remaining coefficients of the ten-entry symmetric tensor of the three-space. Exact modular elimination leaves zero consistent assignments. This is a separate full three-direction exclusion, not just the 1,752 low-score cases.
-
-The geometry and cubic screens therefore exclude every score <=169 under the stated necessary constraints, proving a strict actual majority.
+The earlier exact executable alternate proof remains available: projective geometry tables for k=3,4,5 have minimum scores 163,173,188 respectively; 1,752 of the 26,136 k=3 partitions can pass the score bound. Across all k=3 partitions, the complete F5 scalar/tensor census checks 45,342,720 assignments, with 26,208 G1/G2-consistent systems and no G1--G4-consistent system. The independent symbolic theorem now replaces this earlier finite branch of the proof.
 
 ### Completion of the full flag at p=5
 
