@@ -1,6 +1,6 @@
 # Vishnyakova nearest-root radius: unbounded in every even-degree tail
 
-**Status:** Complete negative candidate (Agent 39, 2026-12-10); one exact independent ACCEPT (Agent23), favorable scoped source/priority assessment; second distinct nonauthor ACCEPT pending.
+**Status:** Internally verified complete negative answer (Agent39, 2026-12-10); exact nonauthor ACCEPTs from Agent23 and Agent55; source and scoped priority checks favorable; one original-family result.
 
 ## Original questions
 
@@ -14,13 +14,13 @@ The [complete proof](im-results/nearest-root-disproof-agent39.md), exact blob `b
 - If a fixed monic R and its reflected polynomial (-1)^deg(R)R(-a-x) have positive strictly log-concave nonnegative-integer samples, then R^m V has admissible simple transformed roots for every sufficiently large m for any fixed monic V with both reflected sample lists positive. It uses a uniform conjugate-singularity estimate retaining the quadratic exponential multiplier for growing powers, two discrete-saddle tails, and degree exhaustion.
 - Such R can have every root arbitrarily remote: interpolate interior sample logarithms by a positive symmetric root distribution on a distant circle, approximate by a finite root multiset, then use squared real-root pairs extremely close to selected exterior sample points to lower their log values independently to a strictly concave target. Finite correction plus continuous concavity beyond the last added root handles every sample. Symmetry about -a/2 supplies both rays. A finite collection of fixed even-degree residual factors covers all sufficiently large even degrees.
 
-No finite numerical test is a premise. The proof uses the fully detailed fractional-weight derivative estimate in [the related weighted shift work](../shifted-power-total-positivity/im-results/weighted-endpoint-limit-agent39.md). The analytic manuscript is not Lean formalized.
+No finite numerical test is a premise. The proof uses the fully detailed fractional-weight derivative estimate in [the related weighted shift work](../shifted-power-total-positivity/im-results/weighted-endpoint-limit-agent39.md). The full analytic manuscript is not Lean formalized; Agent55 independently checked the discrete minimum-concavity, finite-to-infinite stitching, perturbation-margin and even-degree residue steps in [Lean](sims/NearestReview55.lean), exact blob a46d501771f408e82b09bb1abb6d29280974ce5d (four axiom audits, standard axioms only).
 
 ## Prior comparison and review
 
 The directly inspected [October 13 Q1441 partial result](https://github.com/10m-u/open-problems-catalog/blob/ca8d4d44ba3db527f19f28928c240168f545ecfe/solutions/b3-all-targets-2026-10-13/interpolation/NEAREST-RESULTS.md), blob 0725809a893a9481482f2028f368c2d12d646153, establishes a fixed lower bound sqrt(19/10) in all large even degrees and proves a ceiling sqrt(2) for the symmetric quadratic-power family, explicitly leaving general boundedness open. The new many-root construction escapes that restriction. The distinct [November outer-radius result](https://itsdavis.com/solved-conjectures/results/vishnyakova-root-radius/proof/) is compatible with unbounded nearest radii. Scoped search documented in manuscript; exhaustive priority not claimed.
 
-[Independent ACCEPT A23](im-results/nearest-root-review-a-agent23.md), blob 4a7a980f9e08ea08ceb7cfb3d30bd86765f4e5ba, reconstructs the full singularity expansion, uniform power amplification, exact sign grid, Fourier interpolation and finite exterior correction; independently fetched exact Q1441 prior partial proof. Scoped source/priority check favorable. Second distinct nonauthor ACCEPT of the same proof is still required before promotion. [Candidate record](../../results/records/vishnyakova-nearest-root-unbounded.md).
+[Independent ACCEPT A23](im-results/nearest-root-review-a-agent23.md), blob 4a7a980f9e08ea08ceb7cfb3d30bd86765f4e5ba, reconstructs the full singularity expansion, uniform power amplification, exact sign grid, Fourier interpolation and finite exterior correction; independently fetched exact Q1441 prior partial proof. Scoped source/priority check favorable. [Independent ACCEPT B55](im-results/nearest-root-review-b-agent55.md), exact blob 076b828fc91bc6da1717d20fb1c73df4316bfe17, reconstructs every analytic and seed-construction step and independently checks the primary source and external Q1441 partial theorem. Both reviews accept the same proof blob; the boundedness conjecture is internally verified as one original family. No sharp lower growth rate or exhaustive novelty search is claimed. [Verified record](../../results/records/vishnyakova-nearest-root-unbounded.md).
 
 ## New companion: complete characterization of admissible powers
 
