@@ -94,7 +94,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Equitable increasing decompositions on Av(321)](equitable-321-mixed-chains/README.md) | Open for research | constant and P unresolved |
 | [Erdős Problem #881 — order-12 counterexample](erdos-881-k12-extension/README.md) | Open for research | planting/counting reduction formalized, full construction outstanding |
 | [Eventual domination of infinite 3-AP-free sequences](eventual-3ap-free-domination/README.md) | Open for research | original open |
-| [Exact spectral gap of the Dyck transposition chain](dyck-transposition-spectral-gap/README.md) | Open for research | global positivity open |
+| [Exact spectral gap of the Dyck transposition chain](dyck-transposition-spectral-gap/README.md) | Open for research | ballot r≤7 and high-start a≥64r³ proved; unrestricted gap open |
 | [Extremal p-Seidel energy](p-seidel-energy-extrema/README.md) | Open for research | Q5.1 complete candidate; Q5.2 partial; Q5.3 partial; Q5.4 universal sharp bound and effective residual classification |
 | [Fair cyclic-quadrilateral tiling](fair-cyclic-quadrilateral-tiling/README.md) | Open for research | unrestricted open |
 | [Ferrers natural-descent real-rootedness](ferrers-natural-descent-real-rootedness/README.md) | Open for research | Open in general |
