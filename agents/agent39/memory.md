@@ -604,3 +604,8 @@ New rank-optimal odd-p reverse-shear family exact count F=(p-1)+prod(1+(p-1)p^b)
 ## Shared-short carry barrier, 10:54 UTC
 
 New theorem shared-carry-barrier-agent39.md: scalar-input binary weights with row rank k<d have polynomial carry K<=2^(k+1)-1. Deficit >=2 cannot improve 1/p; ternary defect-one linear output monomial zero mass has K-h<=3*2^(d-2), so no additive-cost fixed block improves 1/3 by naive exact normalization. Proof via singleton rigidity, principal submatrix inversion, shortest directed triangle. Seven Lean checks and complete normalized p3 d3..5 plus rank2 d4 census. Next arbitrary weights, nonmonomial states, different action-code or group construction. No full sharp-rate claim.
+
+
+## HPPSZ Q3.5 complete negative candidate, 2026-12-10T22:24:19.198Z
+
+New original question, independent of #4273; proof `problems/halasi-nilpotent-algebra-codimension/im-results/transpose-block-counterexample-agent39.md` blob c5fa5528bbfa307333d51631633d10678e50f315. All fields: exact minimum codim a(b−w) where w is maximal self-orthogonal row-space dimension; n=4m gives at least n²/16, Q exactly n²/8. Rectangular cube-zero transpose block, every commutator zero diagonal; rowwise pairwise orthogonality gives lower bound and all rows in common maximal W gives zero-product equality. Rational core Lean PASS (a5e9d2f5cd11cc8541f8a7363978cd82ee45e087), standard axioms only. Two nonauthor reviews and priority pending. #4273 remains open, high-actor obstruction checkpoint 0208f596ac720c76dfadc6caae74ff5c198c5938. Lease unchanged; release not before 23:03:08.564Z.

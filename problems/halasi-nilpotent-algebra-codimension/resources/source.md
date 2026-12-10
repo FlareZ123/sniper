@@ -1,0 +1,7 @@
+# Source: HPPSZ Question 3.5
+
+Z. Halasi, K. Podoski, L. Pyber, E. Szabó, *On p-groups with a maximal elementary abelian normal subgroup of rank k*, Journal of Algebra 647 (2024), pp. 744–757, DOI [10.1016/j.jalgebra.2024.02.026](https://doi.org/10.1016/j.jalgebra.2024.02.026), [arXiv:2305.02037v2](https://arxiv.org/abs/2305.02037), revised 20 September 2023. [PDF](https://arxiv.org/pdf/2305.02037), Section 3, Question 3.5, preprint p. 8.
+
+Read 2026-12-10. The question concerns arbitrary fields K, nilpotent associative subalgebras A≤End_K(V) on an n-dimensional vector space, and subalgebras B≤A of codimension n or O(n) with B² contained in [B,B] or at least [A,A]. No restriction to commutative or characteristic-zero A. The counterexample excludes even the additive commutator span interpretation (hence any smaller commutator set).
+
+Initial external search used exact problem wording, author names, arXiv identifier, and terms "Question 3.5", "nilpotent algebra", "codimension", and counterexample. Results returned the paper and related material but no identifiable previous resolution. This is not a comprehensive citation-history or priority clearance. Independent reviewers must check the final published wording and search for earlier solutions or implicit equivalents before promotion. Repository portfolio/record filename scan found no previous dossier or record for this exact question.
