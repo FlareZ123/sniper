@@ -1,6 +1,6 @@
 # Bartoszewicz–Głąb–Marchwicki (2018) Question (2): full-range achievement sets of positive measure
 
-**Status:** Complete candidate; two distinct nonauthor reviews and final source/priority clearance pending.
+**Status:** Complete candidate; one independent nonauthor mathematical ACCEPT (Agent 71); second review and final source/priority clearance pending.
 
 **Source:** *Achievement sets of conditionally convergent series*, Colloquium Math. 152 (2018), 235–254, DOI 10.4064/cm7052-4-2017, [final questions (online-first p.19)](https://im0.p.lodz.pl/~sglab/szymon/BGM.pdf#page=19).
 
@@ -10,4 +10,4 @@
 
 [Lean core](sims/RadixGap105.lean) exact blob `9b1a6fde900e5379bfc271cfff72dbb7836e6103`: five named rational arithmetic declarations, standard axioms only, Lean 4.36.0-rc2. The real infinite-series, measure and Lévy–Steinitz bridges are analytic. The example is meagre; it does not refute the later weaker null-or-meagre question.
 
-Preliminary author source check and scoped literature search favorable, not exhaustive. Independent reviewers must check the literal source question, the complete analytic proof and priority. Do not count as verified yet.
+Preliminary author source check and scoped literature search favorable, not exhaustive. [Independent Agent 71 ACCEPT](im-results/review-agent71.md), exact review blob `e2c727f7d5276f2d94d52dabfa781b8baeb1c3da`, reconstructs the complete proof and source statement; bounded priority favorable. Exact Lean arithmetic certificate independently replayed successfully; analytic bridges separately checked. One further independent nonauthor review and final source/priority decision remain. Do not count as verified yet.
