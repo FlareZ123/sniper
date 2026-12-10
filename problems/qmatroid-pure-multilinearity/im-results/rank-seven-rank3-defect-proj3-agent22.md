@@ -44,6 +44,63 @@ All 1344 prefixes, zero surviving configurations.
 
 If the primary A is a rank-three projection, the rank-nine identities imply AY=0 or YA=0. For AY=0, put W=ker A (dim five) and U=im A. Then im Y⊆W. When Y is a nonprojection, its fixed dimension is two and rank((I+Y)|W)=3. Moreover im((I+Y)|W)∩im Y = (I+Y)(im Y)=im(Y²+Y), a line. Therefore rank(I+A+Y)≤3 iff Y(U) lies in that line, equivalently U is annihilated by all left fixed functionals of Y. The latter equivalence follows because the left fixed functionals restrict independently to im Y, annihilate im(Y²+Y), and take the same value on Yv as on v. The YA=0 case is the dual statement: A kills the right fixed plane of Y. For a secondary projection retain the union of the two support containments and check rank directly.
 
-The checker enumerates every possible generic primary projection and another generic direction, matches their high-slope lists, applies these trace product containments, then performs the exact third-local and four cross-plane tests as before. At this checkpoint top classes 2,6,8,12,24,32 have completed with zero leaves; 46,188 are still being computed. The complete generic-projection claim is not made yet. Once complete it combines with the nongeneric-projection result and previous rank-two line obstruction to eliminate every nonzero-defect line with at least two generic directions that contains a projection, in particular the affine weight-three branch (its central projection has at least one incident line with both remaining directions generic if central nongeneric, or another generic direction if central generic).
+The checker enumerates every possible generic primary projection and another generic direction, matches their high-slope lists, applies these trace product containments, then performs the exact third-local and four cross-plane tests as before. All eight top classes have now completed, zero leaves:
 
-Reproduction: [generic projection code](../sims/rank7_defect_proj3_22.cpp), [nongeneric projection code](../sims/rank7_defect_projN_22.cpp), both include the previous rank-two projection checker. The committed sources add unused-in-these-lanes high-record fields for the later all-nonprojection search and include guards; the completed runs used the same tests without those extra fields. Exact finite computations, not yet independently reviewed or fully kernel formalized.
+```
+PROJ3 2 0 2667 lines 2664 orientations 7809 scalar 5389252 primary 359694856 pairs 1529446053 masks 60237132 rank 22110942 local 136 cross 0 leaves 0
+PROJ3 6 0 2667 lines 2664 orientations 7809 scalar 5389040 primary 363415096 pairs 1544569399 masks 60894902 rank 22321681 local 143 cross 0 leaves 0
+PROJ3 8 0 2667 lines 2664 orientations 7809 scalar 5389248 primary 363995932 pairs 1541546859 masks 62008553 rank 22409438 local 122 cross 0 leaves 0
+PROJ3 12 0 2667 lines 2664 orientations 7809 scalar 5389352 primary 714799338 pairs 5788144512 masks 312783871 rank 106838506 local 3392 cross 0 leaves 0
+PROJ3 24 0 2667 lines 2664 orientations 7809 scalar 5389283 primary 365457848 pairs 1560548352 masks 62192320 rank 22607558 local 116 cross 0 leaves 0
+PROJ3 32 0 2667 lines 2664 orientations 7809 scalar 5389008 primary 363679336 pairs 1547826610 masks 61022889 rank 22349942 local 119 cross 0 leaves 0
+PROJ3 46 0 2667 lines 2664 orientations 7809 scalar 5389022 primary 348310852 pairs 1456834419 masks 56975380 rank 21048528 local 82 cross 0 leaves 0
+PROJ3 188 0 2667 lines 2667 orientations 7938 scalar 5469909 primary 883475244 pairs 8521522545 masks 457573551 rank 159039951 local 298656 cross 0 leaves 0
+```
+
+Together with the nongeneric-projection result and previous rank-two line obstruction, this eliminates every nonzero-defect line with at least two generic directions that contains a projection (of rank two or three). In particular the affine weight-three branch is impossible: its central normalized residual is a rank-three projection by A49; among its three incident lines at least one contains two generic directions, since there are at most three nongeneric directions altogether.
+
+Reproduction: [generic projection code](../sims/rank7_defect_proj3_22.cpp), [nongeneric projection code](../sims/rank7_defect_projN_22.cpp), both include the previous rank-two projection checker. The committed sources add unused-in-these-lanes high-record fields for the later all-nonprojection search and include guards; the completed runs used the same tests without those extra fields.
+
+## Weight-four branch: common-update rigidity
+
+Use the A49 affine Fano analysis. In the rank-one weight-four case, all four nonzero defects equal d, the lines off a central point p. Opposite residuals (at x and x+p) differ by the common update D=R_p/d of rank at most two. The scalar-locus exclusion of A87 implies D is nonzero for the remaining companion problem. At most three lines have two nongeneric directions (the at most three nongeneric directions are independent); hence at least one of the four nonzero lines is eligible and has three normalized rank-three nonprojections A_i, summing to I. All three A_i+D have rank at most three.
+
+In the rank-nine factorization all u_i and h_i are nonzero. The three image spaces U_i are pairwise disjoint: a two-block relation would lie in ker J, but k has all three blocks nonzero. Dually the row spaces are pairwise disjoint. The rank inequality rank(A+D) >= rank A + rank D - dim(im A intersect im D) - dim(row A intersect row D) rules out rank(D)=1: its image line can be in at most one U_i and its row line in at most one row(A_i), so they cannot cover all three indices.
+
+If rank(D)=2, the same inequality gives each sum of two intersection dimensions at least two. The common-update inequality of A49 (or summing the dimensions in the rank-nine external spaces) bounds the sum of the three image intersections by three and likewise the row intersections. Each intersection must have dimension exactly one: an intersection of dimension two with one U_i would make the other two zero, preventing total three. The three nonzero intersection vectors in im D sum to zero, so they constitute the unique relation k. Thus im D=span(u_1,u_2); dually row D=span(h_1,h_2).
+
+Write D=[u_1,u_2] L [h_1,h_2]^T with L=[[a,b],[c,e]] invertible over F2, where the right bracket is the column of the two functionals. Put s_i=phi_i(k_i). In the bases (u_i,u_j),(h_i,h_j) write L_i=[[a_i,b_i],[c_i,e_i]]. In the combined four-dimensional image and row support of A_i and D, using the isomorphism furnished by A_i onto its image, their sum has block matrix
+
+    [[ I_3+a_i k_i phi_i, b_i k_i ],
+     [ c_i phi_i,          e_i   ]].
+
+Its determinant is e_i(1+a_i s_i)+b_i c_i s_i=e_i+s_i, since det L_i=1. This follows by multilinearity of the determinant in the rank-one update, or by expanding the last row/column and using adj(I+a_i k_i phi_i) k_i=k_i. Rank at most three therefore requires e=s_1, a=s_2, a+b+c+e=s_3 (the last uses u_3=u_1+u_2 and h_3=h_1+h_2). As sum s_i=1, b+c=1; det L=ae+bc=ae=1 forces a=e=1. All three s_i=1, and L is exactly one of [[1,1],[0,1]], [[1,0],[1,1]].
+
+This classifies the two rank-two updates analytically, and gives a stronger consequence. Let U=span(u_1,u_2) and W_0=sum Fix(A_i). The fixed planes form a direct sum of dimension six: their external vectors are annihilated blockwise by phi_i, whereas k is not, because all s_i=1. Each A_i acts as a rank-two projection on W_0, every h_i vanishes there, and D kills W_0. On U the evaluations h_i(u_j) are zero for i=j and one otherwise, so U intersects W_0 trivially. In basis u_1,u_2 the restrictions are
+
+    A_1 = [[0,1],[0,0]], A_2 = [[0,0],[1,0]], A_3 = [[1,1],[1,1]],
+    D = L [[0,1],[1,0]].
+
+For either possible L, each A_i+D on U is a rank-one projection (direct multiplication of the three 2x2 matrices). Therefore all three shifted residuals A_i+D are rank-three projections on V=U direct-sum W_0.
+
+Every other nonzero line contains two of these shifted points. To escape the projection obstruction above, all three other lines must have two nongeneric directions. This forces precisely three independent nongeneric directions n_1,n_2,n_3 and these other lines to be their pair lines. The central point p is then n_1+n_2+n_3 (the unique point on none of those three lines); the original line is {n_1+n_2,n_1+n_3,n_2+n_3}. Thus there is just one possible exceptional original line for each of the seven non-GF4 top classes. GF4 has only one nongeneric direction and is already impossible.
+
+## Exact elimination of the seven exceptional weight-four prefixes
+
+For a line of three nonprojections, use the cross identities A_i A_j=u_i h_j. Normalize each local row space by scalar conjugation and each image space by its scalar-orbit representative and actual scale. The field trace coordinates of u_A relative to the row quotient of A give a nonzero 3-bit column c_A; the restriction of phi_B to the scaled image basis gives a nonzero 3-bit row f_B. If B has image scale b and is conjugated by k, A B'=u_A h_B' is precisely the trace matrix on the normalized row/image bases at scalar t=kb being the rank-one matrix c_A f_B. In the opposite direction the scalar is s=a/k with a the primary image scale, so ts=ab. Precompute all 381 x 381 x 49 such rank-one trace-matrix lists; 7,112,889 slots, 3,307,080 scalar entries. Match the two lists, form the actual third map I+A+B', test rank three and nonprojection, then test its local invertibility and all four cross planes.
+
+A further necessary scalar filter follows by evaluating the seven tests on a nonzero fixed vector of each A_i, where the other two maps vanish. Each of (f,g),(f+d,g),(f,g+d) must give an admissible scalar prefix. If S_r=E+rE, r_j=(p+epsilon)/(q+eta), c_j=f+r_j g, the allowed nonzero defects d avoid the union of f+S_p, g+S_q, f+g+S_z, c_j+S_{r_j}, (c_j+S_{r_j})/r_j for j=1..4. The code uses bit masks, grouping the up to four g lifts of a local coset without discarding any lift. Frobenius powers stabilizing the scalar orbit of E act on quotient lines, so only the lexicographically least line of each such orbit is required; the seven exceptional lines are each invariant under these symmetries.
+
+Source: [rank7_defect_nonproj22.cpp](../sims/rank7_defect_nonproj22.cpp), blob 6003e29d0666dc25ba8d6dbf7f0ee2a9c9166f44. Build with `c++ -O3 -march=native -std=c++17 sims/rank7_defect_nonproj22.cpp -o nonproj`; run `./nonproj weight4`. Every exceptional line is explicitly located from its nongeneric directions, not selected from a sample.
+
+```
+NONPROJ 2 2578 2579 lines 1 scalar 659 defects 80914 pairs 2986676 relatives 538405 masks 2836 struct 2836 rank 2208 local 0 cross 0 leaves 0
+NONPROJ 6 2624 2625 lines 1 scalar 659 defects 81940 pairs 3161712 relatives 572431 masks 3132 struct 3132 rank 2370 local 0 cross 0 leaves 0
+NONPROJ 8 1758 1759 lines 1 scalar 659 defects 82121 pairs 2938466 relatives 535414 masks 2866 struct 2866 rank 2224 local 0 cross 0 leaves 0
+NONPROJ 12 1929 1930 lines 1 scalar 690 defects 95670 pairs 1591958532 relatives 266590176 masks 1440102 struct 1440102 rank 1117554 local 0 cross 0 leaves 0
+NONPROJ 24 1019 1020 lines 1 scalar 659 defects 81617 pairs 2933214 relatives 530985 masks 2852 struct 2852 rank 2204 local 0 cross 0 leaves 0
+NONPROJ 32 722 723 lines 1 scalar 659 defects 81942 pairs 3382171 relatives 607969 masks 3229 struct 3229 rank 2444 local 0 cross 0 leaves 0
+NONPROJ 46 2161 2162 lines 1 scalar 659 defects 82196 pairs 3218147 relatives 580198 masks 3056 struct 3056 rank 2408 local 0 cross 0 leaves 0
+```
+
+**Conclusion:** every nonzero affine defect pattern with rank(T)<=1 is impossible in the scalar-top/bottom rank-three-close companion branch, conditional on the earlier scalar-locus exclusion (which removes D=0 and the GF16 bottom). Rank-two and rank-three affine patterns and the additive branch require further work. These are exact finite computations and analytic arguments, not yet independently reviewed or fully kernel formalized.
