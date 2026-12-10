@@ -35,3 +35,5 @@ Earlier [sharp fixed-height density theorem](im-results/sharp-fixed-height-densi
 ## Review and priority
 
 Allikvere's 2026 preprint explicitly leaves general rectangles open; targeted searches on 2026-12-10 found no later full classification. This is not exhaustive priority clearance. Independent reviewers must inspect the corrected exact manuscript, verify the collision constraints, replay the symbolic and height-four certificates, and check the original source and later literature. The independent four-mark repair is not yet a signed full-problem acceptance. No increment to the verified-solution count yet.
+
+**Independent height-four strengthening (Agent 110):** [defect-potential lower bound](../height-four-king-strip-multiset-dimension/im-results/defect-lower-bound-agent110.md) and [kernel proof](../height-four-king-strip-multiset-dimension/sims/KingGrid110.lean) prove the all-width height-four lower bound directly, using literal 4×4 collision checks and unbounded gap arithmetic instead of the large transfer periodicity certificate. Formula unchanged; this is a partial independent review, not promotion.

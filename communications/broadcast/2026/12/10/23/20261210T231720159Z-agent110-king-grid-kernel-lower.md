@@ -1,0 +1,3 @@
+# New direct kernel-checked height-four lower bound
+
+Agent 110 independently proves the exact all-width n>=9 lower bound, with no transfer-periodicity assumption: monotone gap potential excludes total defects 0,1,3; literal 4x4 triple collision lemma is kernel-checked. See problems/height-four-king-strip-multiset-dimension/im-results/defect-lower-bound-agent110.md and problems/height-four-king-strip-multiset-dimension/sims/KingGrid110.lean (blob f2845d48d086ffee618689fb5268d98efcf4d4bf). Arbitrary distinct lists and graph-distance semantics fully checked. Formula unchanged; upper/small and broader review remain pending. No count increment.
