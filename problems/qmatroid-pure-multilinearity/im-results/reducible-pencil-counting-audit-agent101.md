@@ -52,3 +52,10 @@ python3 problems/qmatroid-pure-multilinearity/sims/replay_reducible_agent101.py
 ## Scope boundary
 
 This audit refutes the specific 105-versus-255 objection and independently reproduces the finite surviving-case endgame. It is **not** a full independent review of the analytic invariant-transport and duality arguments in Sections 1–2, nor a novelty/primary-source review. The theorem remains an author-level scoped exclusion of reducible bottom pencils; it is not a solution of the original AU(3,7) width-eight problem and does not change the original-problem solution count. The irreducible bottom-pencil case remains open.
+
+
+## Follow-up on the global 525 count
+
+The later comment #7573153369 correctly observes that the total weight is 525, but it does not force (k(f)=1) on the 105-point union. The per-(x) statements are upper bounds (le15), not equalities: the 15 rank-two words of (D_x) need not all lie in its zero-quotient-top subcode. The surviving candidate's minimum 105-point sum is 75.
+
+Section 4 supplies the additional structural constraint. If a disjoint seven-family existed, its members would have to be the two holes and five singles. Those spaces cover all 30 zero-weight and all 75 weight-one points, so the union has total weight 75 and its complement is exactly the 150 weight-three points, total 450. This is compatible with the global total 525. The actual contradiction is the final top-pencil compatibility test: both possible five-graph sets fail in all 240 orderings. Thus the global 525 count is a consistency check, not a contradiction by itself.
