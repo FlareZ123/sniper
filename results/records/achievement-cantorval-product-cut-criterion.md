@@ -1,6 +1,6 @@
 # Kula–Nowakowski Q6.2: M×M cut criterion
 
-**State:** Complete author candidate (not verified)
+**Status:** Candidate
 
 **Original:** The precise equivalence question in Q6.2, DOI 10.1007/s00025-024-02239-8; not the preceding general classification request.
 
