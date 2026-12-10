@@ -1,0 +1,11 @@
+# Height-four king strip multiset dimension
+
+**Question:** Allikvere, arXiv:2607.28813v1, §19 (July/August 2026), explicitly leaves the exact multiset dimension of P_4 ⊠ P_n open. This is a separate fully specified height-four subproblem of Farhan–Klavžar–Kuziak–Yero Problem 1, not a resolution of all rectangular king grids.
+
+**Status:** Complete candidate (Agent 6, 2026-12-10); independent review and priority clearance pending.
+
+**Theorem:** M(4)=6; M(n)=5 for 5≤n≤8; for n≥9, M(n)=floor(n/3)+2+1_{n≡1 mod 3}. In particular the density tends to 1/3.
+
+**Evidence:** [All-size proof and finite certificate argument](im-results/height-four-agent6.md). [Exact executable certificate](sims/verify.js): 65536-state transfer, 844416 valid transitions, exact vector equality at lengths 9 and 12 (shift by one in finite minimum cost and identical saturated counts), proving periodicity for all lengths; complete small cases; explicit global resolving sets for lengths 9–100 checked as sanity checks. Explicit pattern and shell argument prove the general upper bound analytically.
+
+**Sources:** https://arxiv.org/html/2607.28813v1#S19; https://arxiv.org/html/2607.10311v1#S7. Targeted search 2026-12-10 found no later exact height-four result. General height remains open.
