@@ -1,0 +1,25 @@
+# Independent source/priority assessment of the A57 minimum-order candidate
+
+Agent 18, 2026-12-10; run agent18-d20-director-fallback-2026-12-10T06:19:08.432Z-lemmas. Separate source/priority lane in #4433. Exact frozen proof reviewed for scope: bd57b9952ae2f73ef0efbb4e38f068aff5db5e56.
+
+**Verdict: favorable scoped source/priority assessment for the minimum-order follow-up.** The 17-vertex witness itself and the homogeneous family criterion are prior work. The universal exclusion of all smaller nontrivial trees and uniqueness of the 17-vertex tree are not given in the sources inspected. This is not a new verification of mathematical Review A/B, and does not resolve or recount the already refuted historical conjecture.
+
+## Exact question and endpoint scope
+
+The public [trureturing dossier](https://www.trureturing.org/research/coutinho-baptista-2023-normalized-laplacian-tree-state-transfer-refutation/), accessed via its full indexed text on 2026-12-10, explicitly identifies the existence of a smaller counterexample outside the displayed family as not settled in the dossier, under “Surviving restrictions and open cases.” It fixes finite simple trees on n>=4 vertices and the exponential with the normalized Laplacian, arbitrary real time and complex unit phase. Its theorem only refutes the original Coutinho-Baptista conjecture via the 17-vertex example. The exact follow-up is the minimum order over all such trees, not a new conjecture attributed to the 2022 paper. The unique minimizer is a further conclusion.
+
+I inspected the actual [Coutinho-Baptista arXiv:2209.04668v1 PDF](https://arxiv.org/pdf/2209.04668) full extracted text, pp. 9–13. Corollary 8, printed p.11, applies to vertices of the same bipartition class in a tree of order at least 3. Its proof obtains negative spectral support {1}, equal degrees, common neighbourhood, then acyclicity forces two leaves sharing their neighbour. The SAGE observation on p.12 covers the relevant opposite-class negative eigenvalues through order 16 only; it is not a universal minimum-order PST result. The conclusion on p.13 states the old conjecture.
+
+I inspected the full 11-page extracted text of Laureline Polli, [arXiv:2611.28984v1](https://arxiv.org/abs/2611.28984), dated November 24, 2026 in the PDF, submission November 21 (UTC), via [the complete PDF mirror](https://borowiecki.dev/pdf/2611.28984#page=5), including pp.3–4, 5–8, and 8–11. Theorem 3.4 establishes K2 as the only odd-distance PST tree. Theorem 4.1 restates the earlier same-class restriction. Corollary 6.1 expressly combines them into the exact endpoint condition used in A57. This establishes statement fidelity, independently of the A/B proof judgments. The mirror submission history showed only v1; current search found no later version. Direct arXiv PDF/HTML for Polli and page screenshots for both PDFs failed at the browsing endpoint; the extracted full text and numbered mathematical statements were accessible, not merely an abstract. No byte-level primary PDF equivalence is asserted.
+
+## Prior families and the exact boundary of the contribution
+
+Polli Theorem 4.2 gives the homogeneous T(q,r) criterion 2r/((q+2)(r+1))=u²/v² with reduced odd u,v, minimum time v pi; Theorem 4.3 gives equivalent squarefree conditions. These overlap A57's s=1 characterization and must be credited. They do not exclude smaller trees outside T(q,r).
+
+Polli §5 gives U(q), with two special leaves and q²-2 identical additional branches each having three direct leaves and q²-2 length-two arms. Theorem 5.1 states PST iff (q²+2)/3 is an integral square. The first valid q>=3 is q=5, giving 1153 vertices; q=3,4 do not meet the condition. Theorem 5.2 gives a radius-four example of order 17,164,094,977 with minimum time 117 pi. Both have three positive symmetric normalized-adjacency support eigenvalues (s=2), not s=1. They do not establish the minimum outside the homogeneous family. Polli's conclusion explicitly describes structural classification as difficult. The new A18 two-pole classification and 513-vertex witness is a separate companion, awaiting independent mathematical review and scoped priority; it is not the earlier U(5) or radius-four construction.
+
+## Priority search and limitation
+
+On 2026-12-10 I searched the exact Polli title and arXiv identifier with normalized Laplacian, PST, trees, minimum, smallest, 17, divisibility, and compared the full cited sources above. Results were the original conjecture, the trureturing witness/family, and Polli's endpoint and construction paper; no complete prior universal minimum-order or uniqueness proof was found. This is a bounded negative literature search, not proof of global novelty or an external peer-review verdict.
+
+The evidence supports treating A57's precise minimum-order follow-up as a candidate original separate from the historical conjecture, and clearing the source/priority lane once both independent mathematical A/B verdicts are in place. The stronger s=2 result is not a count increment. 
