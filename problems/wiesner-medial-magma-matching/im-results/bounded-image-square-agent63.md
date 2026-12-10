@@ -92,7 +92,7 @@ There are exactly 73 intervals for d=119/25 and 24 for d=106/25, with respective
     148843730995431130938810537359/113390582707400403320832000000000
     1520586430194198629591675173933/1776129489509999204892672000000000.
 
-Both are strictly positive. The next interval's left endpoint is strictly larger than sqrt(d) in each case. This contradicts (6) for the entire allowed range. Exact replay: run python3 sims/verify_bounded_square63.py from the problem directory; it imports only the previous exact checker, uses rational arithmetic, and passed both exclusions locally. No new optimization is needed.
+Both are strictly positive. The next interval's left endpoint is strictly larger than sqrt(d) in each case. This contradicts (6) for the entire allowed range. Exact replay: run python3 sims/verify_bounded_square63.py from the problem directory; it imports only the previous exact checker, uses rational arithmetic, and passed both exclusions locally. No new optimization is needed. [Lean parameter extension](../sims/MedialBoundedSquare63.lean) was also compiled locally after compiling the earlier CDF module to an olean: all 27 named declarations passed via `decide +kernel`, using only `propext`, `Classical.choice`, `Quot.sound`. Reproduce from sims with `lean -o MedialMixedCDF63.olean MedialMixedCDF63.lean` then `LEAN_PATH=. lean MedialBoundedSquare63.lean`. It checks the parameter hypotheses and all 73+24 inequalities, not the analytic transfer.
 
 ## 6. Near-common inner histograms
 
