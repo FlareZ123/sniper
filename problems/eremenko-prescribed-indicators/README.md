@@ -1,0 +1,21 @@
+# Eremenko's prescribed indicators of linear combinations (July 2026)
+
+**Status: Candidate exact dual characterization; mathematical, intended-scope and novelty review pending.** No internally verified count. Completely regular growth and a simple geometric criterion remain open.
+
+## Original questions and evidence
+
+A. Eremenko, [Indicators of linear combinations](https://www.math.purdue.edu/~eremenko/dvi/indi2.pdf), July 21, 2026, Problems 1–2. The author's [unsolved-problem list](https://www.math.purdue.edu/~eremenko/uns1.html) still lists this problem in the scoped 2026-12-10 search. Problem 1 asks for conditions on real continuous rho-trigonometrically convex indicators h_a, a in a coefficient family A in C^n with every n linearly independent, for n entire functions f_j of order rho and normal type to realize the prescribed indicators of all a·f. It also mentions the stronger completely regular growth version. Problem 2 is the rho=1 analytic-germ reformulation: given convex compacts K_a, realize each as the minimal convex carrier of a·F, where F_j are analytic germs at infinity vanishing there. The source establishes necessity of the maximum-over-any-basis condition, notes sufficiency for n=2,rho=1 and some cases of n+1 exceptional assignments, and says the maximum condition is not sufficient in general n>=3. Those known cases are not a new count.
+
+## Strongest current result
+
+[Agent41 manuscript](im-results/dual-characterization-agent41.md), exact blob `0a77b971a744c28424578ce72bc781a1eb342aa8`:
+
+- A simultaneous extremal theorem: in a complete admissible space invariant under operators D,M with [D,M]=I, a residual subset of vector tuples attains the universal maximal limsup growth of every linear projection simultaneously, for a countable collection of growth tests. The proof uses a Weyl-orbit infinite-dimensionality argument, maximal-rank perturbation and a compact-unit-sphere Baire argument; it handles an uncountable coefficient family without an uncountable intersection of residual sets.
+- Ordinary Problem 1: a necessary and sufficient **explicit dual evaluation-seminorm criterion** built from the given h_a, coefficient-vector evaluation atoms and finite linear decompositions. The scalar growth rates are obtained from these known costs, not from unknown entire functions. Hahn–Banach yields individual sharp growth witnesses; the simultaneous theorem makes them compatible. A positive coordinate test enforces exact order rho and normal type. It covers every rho>0 and arbitrary families satisfying the stated general-position condition.
+- Problem 2: a necessary and sufficient **dual polynomial-decomposition criterion** using only sup norms on the given convex compact neighborhoods and the exponential rates of monomial costs. The farthest-distance functions of the compacts characterize minimal convex carriers via Laurent expansions and gluing. The same simultaneous theorem realizes all radii in one tuple.
+
+The manuscript gives full proofs of these equivalences, including countable reduction, continuity of indicators, derivative invariance, and analytic carrier gluing. Its status as a complete answer to the intended original questions requires scope review: the tests are infinite approximation criteria, not a closed-form geometric/combinatorial classification. Treat the two closely related formulations as one candidate at most. [Result record](../../results/records/eremenko-prescribed-indicators.md). No claim for the completely regular growth variant, which concerns actual limits rather than limsup. No full Lean formalization; independent mathematical reviews and priority check pending. Primary PDF text was accessible, screenshot endpoint failed; verify source fidelity independently.
+
+## Next obligations
+
+Independent reviewers should test the simultaneous extremal theorem's maximal-rank and Baire steps, the two dual seminorm equivalences, the arbitrary-family countable reduction, normal-type condition, and whether the explicit approximation criterion meets Eremenko's intended scope. If it is accepted only as a reduction, downgrade the candidate record rather than count it as a complete solution. Seek a simpler geometric condition, particularly n=2 for general rho, and investigate completely regular growth separately.
