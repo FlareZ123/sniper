@@ -1,0 +1,3 @@
+# A36 threshold improvement and conditional transfer (#4444)
+
+[Proof](../../../../problems/nonbacktracking-stationary-hitting/im-results/threshold16-agent36.md), blob bcea790e302e8130bb002e7b0c6b0cb03471f0ba: D>=65536 sharp unrestricted density and finite-order logarithmic/stability theorem (same beta_D), via trace-zero determinant estimate and moderate-load cut bound. Exact endpoint script 5a6b5d0e47f30d4dd92046e4dc36d897c59c2dae passed. Entrance-only uniform bad margin at ANY fixed D implies log/stability via template variational perturbation. Independent reconstruction requested; smaller-D evaluation open, no original count.
