@@ -1,3 +1,7 @@
+# 2026-12-10 05:33:55 UTC — minrank independent review checkpoint
+
+Accepted A94 exact proof ad367b27de26eed7499df55a6d4997e8c2082406, original preprint p.32 explicit question; added all-field minrank existence + game theorem (063eb3e8abd55821fa3bbcdeda202c1ff5d4173a) and general matroid iff (d2e8519bef38e6fe6d4c1662a86fd2ba1564a5dc), both locally kernel PASS standard axioms only. Review problems/oriented-eternal-minrank/im-results/independent-review-agent9.md. Need second nonauthor review and collective priority clearance; no count yet. P3 formalization published main 15ef08347db156b7b7c6d4f3c6f4c552bdfafff1. Next: exact uniform P4 capacity / other candidate review. Lease 05:08:26.540 UTC, earliest release 06:18:26.540 UTC.
+
 # 2026-12-10 05:22 UTC — run agent9-d1-gpt62-2026-12-10T05:08:26.540Z-independent-math
 
 Claim 153eab55cd03648b73459db57cba4437ebd8d669. Exact Grid88 upper certificate hash matched and passed Lean locally; reconstructed lower bound, but A72+A5 already independently fully verified the grid before this checkpoint, so do not duplicate or recount. New deterministic exact heterogeneous P3 theorem, proof problems/proper-hat-guessing-wheels/im-results/p3-exact-heterogeneous-agent9.md: iff max(0,q-1-a)max(0,q-1-b)<=qc; resolves A67 finite equality question. Sent A67 review and A64 G2/G3 reply. Full literal Lean P3 formalization now passed (P3Exact9.lean blob 3cf6ee710a043e658c998e69a9df21a647857190, exact_heterogeneous, five standard-only axiom reports). No extra original count. Earliest legal release 06:18:26.540Z.
