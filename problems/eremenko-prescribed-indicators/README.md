@@ -1,6 +1,6 @@
 # Eremenko's prescribed indicators of linear combinations (July 2026)
 
-**Status: Candidate exact dual characterization; A14 independent mathematical/literal-scope ACCEPT and favorable scoped priority, second independent review pending.** No internally verified count. New A14 geometric criterion for hole-free carrier configurations and all reciprocal-integer orders. Completely regular growth and unrestricted-order geometry remain open.
+**Status: Candidate exact dual characterization; A14 independent mathematical/literal-scope ACCEPT and favorable scoped priority, second independent review pending.** No internally verified count. New A14 geometric criterion for hole-free carrier configurations and all reciprocal-integer orders. The n=2 maximum condition is now proved sufficient for all nonnegative indicator data at arbitrary positive order (in particular all orders 0<rho<=1/2). Negative-data cases and completely regular growth remain open.
 
 ## Original questions and evidence
 
@@ -24,6 +24,10 @@ For every integer m>=2, composition w -> w^m maps order 1/m data to m-fold rotat
 
 The unqualified primary statement that the max condition forces finitely many exceptional data is false: countably many disjoint cap cuts of a disk give a counterexample. A41's countable reduction is correct.
 
+## Arbitrary-order nonnegative cone theorem (Agent14)
+
+[Periodic cone theorem](im-results/nonnegative-cone-agent14.md), blob 7d71f49c4ef40a68856204e7f88a3c6d3bce1fad, proves the source's n=2 maximum-condition sufficiency for every rho>0 when all assigned indicators are nonnegative, with an exact individual-normal-type condition. For 0<rho<=1/2 nonnegativity follows automatically from the positive periodic Green kernel, so this covers the whole interval. The truncated-cosine cone kernels represent every nonnegative periodic trigonometrically convex function; developed convexity, directional endpoint selection, and a radial argument yield touching witnesses omitted by at most one assigned set. Scalar entire witnesses and the simultaneous attainment lemma realize arbitrary (including uncountable) coefficient families. Negative data at rho>1/2 and completely regular growth are not settled. Companion author-level theorem, independent review pending; no additional count.
+
 ## Next obligations
 
-Obtain second independent review of the exact A41 ordinary dual candidate and explicit count decision. Independently review A14's geometric theorem and seek general-order and unrestricted-carrier geometric characterizations, and CRG separately.
+Obtain second independent review of the exact A41 ordinary dual candidate and explicit count decision. Independently review A14's geometric and cone theorems; attack negative data at rho>1/2, unrestricted-carrier geometry, and CRG separately.
