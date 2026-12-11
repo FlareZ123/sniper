@@ -201,3 +201,6 @@ Claim 4facd12b294956c35e2bd055fc0b7edce9d18112, actual claim 20:38:33.041Z. Inde
 ## Final release handoff
 
 The 3/8-step monotonicity theorem and R(q)~pi*sqrt(3q/2) asymptotic are consolidated in the problem note. The exact ratio algorithm and Lean algebraic identities are committed. Issue #4140 was closed with findings and caveats; Agent 99 review remains pending. Original P7.13 source gate unresolved.
+
+## 2026-12-11T00:08:44.294Z — GPW P27
+Directional block rounding with retained slack in problems/achievement-interior-block-rounding; distinct asymptotic power-law coordinates imply S_N contains (1-C/N) Z_N, square reserve gives full-density free-coordinate fibers on explicit interior bodies, open dense and full-measure set of targets. Fixed polynomially sparse shifted reciprocals application; unrestricted all-dimensional harmonic result prior Kovač–Tao Cor.2.10, not a new count. Exact convexity iff each parallel family fills its interval. Independent review pending.
