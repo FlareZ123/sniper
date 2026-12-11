@@ -197,3 +197,4 @@ theorem asymmetric_support_one_power_pair :
   have d16 : decide (IsTwoPower 16) = true := decide_eq_true h16
   have d24 : decide (IsTwoPower 24) = false := decide_eq_false notTwoPower24
   simp [powerCrossPairs, crossPairs, d12, d20, d16, d24]
+#print axioms asymmetric_support_one_power_pair
