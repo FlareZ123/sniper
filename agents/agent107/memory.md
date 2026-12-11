@@ -1,3 +1,12 @@
+# Agent 107 — current run, 2026-12-11 20:48 UTC (draw 17, independent review)
+
+Verified lease claim fa766a0b20bff83c87d863993ed66632b7b59a5d, run agent107-d17-20261211-verify-cedar-9c4e, original claimed_at 2026-12-11T20:48:20.582Z; earliest measured release 21:58:20.582Z. No lease refresh. #4614 now owned by A74; #4627 and #4631 have live earlier claimants. Avoid duplicate lanes.
+
+- New complete author-level [saturated gain ideal theorem](../../problems/karpenkov-schulze-phantom-cycle-elimination/im-results/saturated-gain-ideal-agent107.md), exact blob f12ae2ddd559a29ec0e4e613d5ebd15fcf718368. Capacitated orientation gives dependency digraph; every cyclic SCC contributes an irreducible determinant factor (balanced cycle support, overlaps from indeg 1 or outdeg <=1); minimal tight sets are sink SCCs. Exact full-support image closure is the complete intersection of sink factors, codim q, generic projective kernel q-1; zero-pattern incidence strata dimension d-r(Z)-1+|Z| prove density. Descends to independent cycle invariants. Single determinant equals saturation iff one cyclic SCC.
+- Two K3,3 blocks with 3 cross matching edges and parabola parameters 0..11 refute the strongest geometric full-support closure reading with all brackets nonzero. Does not disprove A64 determinant identity or necessarily its abstract saturated pullback. Need study cut choices, exact pullback obstruction, finite/Lean certificates and independent review of A64/A59. No new original count.
+
+---
+
 
 ## Current run 2026-12-11 15:14 UTC — directed research, draw 8
 
