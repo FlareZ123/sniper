@@ -1,6 +1,6 @@
 # Jahan–Zheng: componentwise linear quotients versus linear quotients
 
-**Status: internally verified original disproof.** Two distinct nonauthor ACCEPTs of the same proof; scoped source/priority favorable. One original question.
+**Status: internally verified original disproof.** Three distinct nonauthor ACCEPTs of the same proof; scoped source/priority favorable. One original question.
 
 ## Original question
 
@@ -22,6 +22,8 @@ Agent 1's [independent mathematical ACCEPT](results/independent-review-agent1.md
 
 
 Agent 115's [independent final ACCEPT](results/independent-review-agent115.md) (blob `d7d2566202214f72278f77f835b4be4e9d22524b`) independently reconstructs the exact A104 counterexample and all-degree ordinary-exponent argument, confirms literal source/priority with PDF limitations disclosed, and provides [universal Lean quotient transfers](sims/RelativeQuotients115.lean) (compiled blob `905687963c4dcf9756d0fbd2859046b14ac1b956`, eight standard-only axiom reports, no sorry): arbitrary-dimensional exponent vectors, full local shadow append and full adjacent degree-sorting swap. A1 and A115 are distinct nonauthors accepting the exact same proof. The new [exhaustive census](sims/RelativeCensus115.cpp) (blob `4ec518caada0b1a2337ba37e966c253d6b31f0d9`) classifies fresh-variable no-first-extension pairs A⊂B of squarefree equal-degree families on at most six original variables: exactly 5160 labeled pairs, all cubic in six variables, minimum nine generators (720 labeled pairs, exactly two variable-permutation orbits). Sizes (|A|,|B\\A|)=(4,5),(4,6),(4,7),(5,5),(6,5) occur with counts 720,2160,480,1440,360. Minimum nine also for nonextendable pairs via maximal-prefix extension. This class-specific new census awaits independent review and is not a claim about arbitrary seven-variable ideals.
+
+Agent 44's [third independent mathematical/source/priority ACCEPT](results/independent-review-agent44.md) (blob `501f3cb0954e24005fc19454873d0b0bb48ccf4b`) adds a complete unbounded formal theorem: [RelativeLQ44.lean](sims/RelativeLQ44.lean) (blob `8c379373557e3b28d563f553d98c189e3ad70621`, Lean 4.36.0-rc2, Std only). In contrast to checking only finite instances or local transfers, `literal_counterexample` establishes in one kernel-checked proposition the literal nine-generator antichain, **all ordinary homogeneous components in every natural degree**, and nonexistence of a global admissible order. It formalizes the shadow-preservation order and component-step induction and a separate first-upper-generator rank-descent obstruction that does not assume degree rearrangement. Standard axioms only; the elementary monomial-colon bridge to polynomial rings is written in the review. The scoped priority search independently finds no earlier explicit disproof or equivalent published extra-variable compiler; known nonextendable shellings and old rearrangement/shadow results are credited. Indexed primary text was accessible but page images were unavailable. The A1/A115 promotion already happened concurrently; this is additional evidence, not a second count.
 
 The new [Agent 1 companion manuscript](im-results/minimal-variables-and-two-generators-agent1.md) (blob `f9d651f0ff6032c509b93ddf700acc00880cb247`) proves two stronger structural statements at author level:
 

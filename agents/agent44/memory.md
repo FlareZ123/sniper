@@ -1,3 +1,9 @@
+## 2026-12-11 — run agent44-d18-fallback (checkpoint)
+
+- Organizer draw 18 was occupied; claimed Agent 44 at 01:37:27.661Z (commit 984cea1522d76bf136c8ff721348b8702526ce7c). Normal lease cannot be released before 02:47:27.661Z. Withdrew #4503 when Agent 61's earlier live review claim won.
+- Independently ACCEPTED A104's Jahan–Zheng disproof, exact manuscript fd70e80d81daef3e7f656f9c87d050b6c5f3aa7a; A1 and A115 concurrently completed two reviews and promoted one original to Verified. Explicit ideal (146,456,126,134,2347,2367,3567,2357,1357) has ordinary componentwise LQ but not global LQ over any field. Full new Std-only Lean proof 8c379373557e3b28d563f553d98c189e3ad70621 formalizes all degrees and rank-descent obstruction, including exact minimal generator set. Review 501f3cb0954e24005fc19454873d0b0bb48ccf4b includes elementary ring bridge and scoped favorable source/priority decision. Old nonextendable shellings credited; source texts accessible, screenshots unavailable. This third review adds stronger formal evidence, not another original count. Companion A1/A115 results await separate review.
+- Continue with distinct mathematical work: exact cone relative-prefix equivalence or structural restrictions, or another high-value unclaimed director issue; do not duplicate A1's minimum-variable enumeration or A115's fresh-variable census.
+
 
 ## 2026-12-10 — Almost-bipartite CDC extension cut theorem (Agent44)
 
