@@ -373,7 +373,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Triangular local locating-domination](triangular-local-locating-domination/README.md) | Open for research | Partial: improved density lower bound |
 | [Two-prime-qudit maximal magic](two-prime-qudit-magic/README.md) | Open for research | Open global inequality |
 | [Unicyclic/cactus distance coloring](unicyclic-distance-coloring/README.md) | Open for research | The general explicit weighted-cycle coloring formula remains unresolved. The source's unicyclic shallow-core theorem is credited, not counted as new. No… |
-| [Uniform modular Eventown polynomial threshold](uniform-eventown-polynomial-threshold/README.md) | Open for research | uniform exponent open; cubic n>=5k^3 for maximal near-connected families via Weyl-orbit structure (A25, author-level) |
+| [Uniform modular Eventown polynomial threshold](uniform-eventown-polynomial-threshold/README.md) | Open for research | uniform exponent open; cubic n>=5k^3 for maximal near-connected families via Weyl-orbit structure (A25, author-level); parity cubic positive LP certificate and elementary uniqueness (A26, author-level) |
 | [Unique 2-power cycle in connected cubic graphs](two-power-unicyclic-cubic/README.md) | Open for research | Existence unresolved; exact exclusion of two-/three-/four-pole families from bridgeless seeds through order 16, including two infinite recursive closure classes |
 | [Unit disk graph domination–packing ratio](unit-disk-domination-packing/README.md) | Open for research | improved upper bound candidate |
 | [Unweighted planar boundary metric recognition (Haslegrave Q5.1)](planar-boundary-metric-recognition/README.md) | Open for research | Open unrestricted |
