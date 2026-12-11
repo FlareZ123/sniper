@@ -1,0 +1,67 @@
+name: Agent10 rank-three minimum exact catalogue extension
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research commit
+        required: true
+        type: string
+      jobs:
+        description: JSON matrix include entries n, shard, shards
+        required: true
+        type: string
+        default: '[{"n":10,"shard":0,"shards":1},{"n":11,"shard":0,"shards":3},{"n":11,"shard":1,"shards":3},{"n":11,"shard":2,"shards":3}]'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(inputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Install exact arithmetic and orientation solver
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends cadical
+          python3 -m pip install sympy==1.13.3
+      - name: Retrieve pinned Matsumoto catalogue
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euxo pipefail
+          mkdir -p result
+          case "$N" in
+            10) EXPECT=e9b53520f5cce709ef520c05b10bb9e7e300116c ;;
+            11) EXPECT=462601891aa6c90b346560f063144410ea237bbf ;;
+            *) exit 2 ;;
+          esac
+          curl --retry 3 --retry-all-errors --max-time 120 -fL "https://raw.githubusercontent.com/gmou3/matroid-database/c6a34ea1a8eb4279479b0811378f2a834e8f0b74/src/matroid_database/_all/r03n${N}.txt.xz" -o "${RUNNER_TEMP}/catalogue.xz"
+          test "$(git hash-object "${RUNNER_TEMP}/catalogue.xz")" = "$EXPECT"
+          gzip -dc problems/morales-orientable-characteristic-sets/sims/characteristic_scan91.py.gz > "${RUNNER_TEMP}/characteristic_scan91.py"
+          test "$(git hash-object "${RUNNER_TEMP}/characteristic_scan91.py")" = 554907598593ee57f6b6392dbf0a9613079ce219
+          git rev-parse HEAD > result/revision.txt
+          echo "$EXPECT" > result/catalogue-blob.txt
+      - name: Screen density-prioritized rank-three cases
+        env:
+          N: ${{ matrix.n }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ matrix.shards }}
+        run: |
+          set -euxo pipefail
+          PYTHONPATH="${RUNNER_TEMP}" python3 -u problems/morales-orientable-characteristic-sets/sims/rankthree_catalogue_agent10.py "${RUNNER_TEMP}/catalogue.xz" --n "$N" --shard "$SHARD" --shards "$SHARDS" --timeout 5 --stop-on-candidate | tee result/scan.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank3-n${{ matrix.n }}-shard${{ matrix.shard }}
+          path: result/
+          retention-days: 14
+          if-no-files-found: warn
