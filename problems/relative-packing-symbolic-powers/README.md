@@ -1,6 +1,6 @@
 # Relative packing and initial symbolic powers (Dao–De Stefani–Grifo–Huneke–Núñez-Betancourt, Question 4.9)
 
-**Status: open in general; new author-level restricted-class theorem and constructive finite-test bounds, independent review pending.** No complete-original result count.
+**Status: open in general; author-level affirmative theorem for all rank≤3 at k=3, all-k incidence-frequency≤2 theorem, and constructive finite-test bounds. Independent review pending.** No complete-original result count.
 
 ## Exact target and prior work
 
@@ -17,6 +17,10 @@ Nasernejad–Toledo [arXiv:2612.01060](https://arxiv.org/abs/2612.01060), 2026-1
 
 [Lean arithmetic core](sims/RelativePackingCore.lean): eight declarations kernel checked locally with Lean 4.36.0-rc2; covers arithmetic only, not the LP, zero-sum or combinatorial enumeration arguments. [Five-generator exact checker](sims/five_generators.cpp): compile with g++ -O3 -std=c++17 and run. Expected counts appear in the proof. Neither the finite experiment nor the Lean file is a claim of full formalization.
 
+## Rank-three theorem, entirely analytic
+
+[Proof](im-results/cubic-relative-packing-agent103.md): **Every 3-packed clutter of rank at most three (including mixed degrees) has equal ordinary and symbolic cubes.** A minimal witness has single and double capacities; every double belongs to a weighted-minimum two-cover and hence to one of two globally disjoint members. Residual symbolic-square equality forces common-cover certificates for the five-edge witness. In rank three there can be only one doubled vertex, giving two explicit configurations on six/seven vertices. Both are excluded by elementary graph bipartiteness and 2-packing of selected minors; no exhaustive search is needed for the theorem. The same argument bounds every vertex-minimal rank-r cube-gap counterexample by 5r−8 vertices and at most 2r−4 doubles. [Independent solver-free diagnostic](sims/cubic_exact.py) PASS: 48,771 profile prefixes, two necessary profiles, 36 completion nodes and zero survivors. This settles the intersection of the cubic-generated and k=3 subquestions; it does not settle either unrestricted subquestion.
+
 ## Next obligations
 
-Prove five-edge halving for arbitrary additional generators in a 3-packed clutter, or produce an exact counterexample to that finite-list reduction. Extend the finite generator analysis beyond five; distinguish computational exclusions from general proof. Explore the residual degree-3/cubic cases. Seek independent review and literature comparison of the restricted-class and arbitrary-prime theorems.
+Prove five-edge halving for arbitrary additional generators in a 3-packed clutter, or find a genuine counterexample. The fixed-rank bound enables exact rank-four analysis; the residual-cover rule in the new proof is a promising route to general rank. For cubic-generated ideals, higher k remain open. Obtain independent proof and scoped-priority reviews of the analytic rank-three, frequency-two and arbitrary-prime results.
