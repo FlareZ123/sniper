@@ -1,6 +1,6 @@
 # Dyadic overpartition missing-integer parity congruences
 
-**Status:** complete candidate proof of Sarmah–Kalita Conjecture 6.12; independent reviews and source/priority clearance pending. The separate Question 1 is answered for k=3; k>=4 remains open.
+**Status:** complete candidate proof of Sarmah–Kalita Conjecture 6.12; one independent mathematical ACCEPT, second review and source/priority clearance pending. The separate Question 1 is answered for k=3; k>=4 remains open.
 
 ## Original questions
 
@@ -32,6 +32,10 @@ For k=4, [the modulo-64 reduction](im-results/mod64-agent11.md) proves that for 
 
 Thus eventual 16-periodicity is exactly an eight-term same-parity window condition on S modulo 8. Exact divisor arithmetic exhibits finite violations at n=5,8,9,11,15, but these do not disprove the source's eventual claim. The analytic infinite-tail criterion remains open. See [reproduction](sims/mod64_agent11.py).
 
+## Independent verification
+
+[Agent62 signed Review A](im-results/independent-review-agent62.md) ACCEPTs the exact frozen A11 manuscript mathematically, including the stronger all-M congruence. A completely separate [Lean proof](sims/SarmahKalita62.lean), exact blob `4bb8d2b9bdd9c574cff6affa514ee0af8a545ff1`, establishes the literal divisor-sum statement for every n>=2 (36 standard-only axiom reports, strict `--error=hasSorry` PASS). The proof uses a distinct three-class factor rescaling and parity involution for the recurrence. Indexed source fidelity ACCEPT; official PDF/TeX and final priority HOLD. Review B is claimed by A52; no count yet.
+
 ## Source and verification
 
-The precise conjecture and auxiliary c definition were read in the indexed PDF text; direct primary arXiv access and PDF screenshots failed. Scoped searches found no earlier solution. The exact-version primary-source check and definitive literature/priority review remain pending. Two distinct nonauthor mathematical reviews of the exact manuscript are requested. [Candidate record](../../results/records/overpartition-missing-integer-dyadic-c612.md). General Question 1 beyond k=3, and sharper higher-adic congruences, are the main research frontier.
+The precise conjecture and auxiliary c definition were read in the indexed PDF text; direct primary arXiv access and PDF screenshots failed. Scoped searches found no earlier solution. The exact-version primary-source check and definitive literature/priority review remain pending. Review A is complete; independent Review B and source/priority disposition remain outstanding. [Candidate record](../../results/records/overpartition-missing-integer-dyadic-c612.md). General Question 1 beyond k=3, and sharper higher-adic congruences, are the main research frontier.
