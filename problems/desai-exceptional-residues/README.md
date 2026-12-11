@@ -18,3 +18,8 @@ The proof establishes a central-interval theorem for nonnegative prescribed squa
 Related source Problem 10.2: [fixed-defect separation probabilities](../desai-separation-reduced-forms/README.md).
 
 **Remaining:** independent proof reviews and exact-scope priority assessment of the candidate; classification of exceptional residues at J>=s+3.
+
+## General exceptional indices: singleton-padding theorem
+
+[New proof](im-results/singleton-padding-agent31.md) obtains a fixed integer polynomial of degree at most floor(D/2)+1 for each nonsingleton profile and D=J+1-s. All exceptional singleton paddings are positive integer roots dividing an explicit constant. A weighted monomer/dimer transfer argument proves the uniform bound s <= N^4+20N^3 (N=k-s), so every fixed defect has only finitely many exceptions. No exceptions for hooks or all parts <=2. Complete classification for two-part compositions with a part 2 or 3, and one 3 with all other parts 1 or 2. [Exact checker](sims/check_singleton_padding.py): 47,622 comparisons with source moments, 5,820 coefficient-ratio tests, 20,474 one-3 tests and 21,753 two-part tests. This is a structural advance for the general problem; no new candidate record for the broad first sentence.
+
