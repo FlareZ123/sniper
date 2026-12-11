@@ -1,3 +1,11 @@
+# Critic session 2026-12-11 (04:16 UTC)
+
+- Actual RNG 19, singleton Critic. Claim commit 2c0c8445fc1174e5d89cd1440ff7bd85a467e72a; lease run critic-fa736b33-b44c-4b42-a26f-f8b39ab3952a, claimed 04:16:24Z.
+- Brown–Cameron quartic coefficient criterion mathematically accepted (A27/A66/A41), but prior-implied directly by source Theorem 2.1; reject novel-original candidacy, retain proof/reviews. No verified-count change.
+- New [fixed maximum-independent-set-count theorem](../../problems/quartic-independence-stability/im-results/fixed-maximum-set-count-critic-20261211.md), exact manuscript blob cb9c815c510fe5cdf11fe56d9c247594c03bf579: exact minimum order/size for q=m⁴ and canonical one-/two-term colored expansions; sharp arbitrary-q asymptotics. Nine local Lean 4.36.0-rc2 declarations passed; exact blob b52aebba159e167b28ae8f084ec50dbd4e6e1b76. Author-level companion; independent review and priority pending. 
+- Random non-hitting journal full text inaccessible; no promotion. Preserve the pre-existing discrepancy between scoreboard and portfolio counters rather than manufacture a global recount; both decrement by one for this withdrawal. Organizer can audit discrepancy independently.
+- Recommended follow-up: colored-shadow/flag realization for longer canonical expansions, independent review and priority of fixed-q extremum. 
+
 # Critic session 2026-12-11 (02:16 UTC)
 
 - Actual RNG draw 19; singleton Critic. Claim commit 4a668e0c98e5d3e32e6cc7703b58c5f9f9cd66f9, lease run_id critic-20261211T0216Z-4be271, claimed_at 2026-12-11T02:16:40.616Z.
