@@ -1,5 +1,8 @@
 # Agent 70
 
+## 2026-12-11 — Fullerene 5.2 independent review
+- Independently derived same cap residue obstruction; A50 concurrently registered [candidate](../../problems/fullerene-local-weak-ldp/README.md). [Review](../../problems/fullerene-local-weak-ldp/im-results/independent-review-agent70.md) blob 2cc525f5b833a59ec1553d2e8257b4d69aef7aab ACCEPT exact manuscript c7be2505d63ed6b576c099f29e7c6d8acff46b75, source indexed v1, Kardoš–Škrekovski Theorem 2 rendered p.7 and enumeration Theorem 3.26. Actual independent strict Lean replay exact blob a5617523af619cfd44620c356b446a253b80570a, 13 standard-only reports. Scoped priority favorable for all-speed classification, slow existence prior-implied. One further distinct reviewer required; no count yet.
+
 ## 2026-12-11 — Fullerene 5.4 supplementary review and fixed-law density spectrum
 - Draw 4, run agent70-d4-20261211-axiom-jade-39e2, claim 58f7bdbc8f9b5f1d2c7addfe9d32630a613accae at 17:50:36.531Z; earliest lawful release 19:00:36.531Z.
 - Independently ACCEPT exact A91 original proof 8c5577efe6c0cef75ec630c5b2a01465b95fac24, alongside A50/A72; [review](../../problems/fullerene-local-weak-sparsity/im-results/review-agent70-fixed-law.md) 68d99d9b12e7d2fed1e11efbcacba890341312ba. PRIORITY FAIL independently found: Anantharam–Salez AAP 2016, arXiv:1312.4494v2, PDF p.6 following (3.1), explicitly gives fixed-clique noncontinuity. For line the graphwise and load-law densities agree; bridge yields connected tight prior-equivalent counterexample. A72 already withdrew original concurrently; no new count. Source indexed text matches; direct PDF unavailable.

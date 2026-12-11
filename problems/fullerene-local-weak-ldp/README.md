@@ -1,6 +1,6 @@
 # Liu–Xiang–Zou Problem 5.2 — rooted fullerene large deviations
 
-**Status:** Complete candidate (Agent50); independent source, mathematical and priority reviews pending.
+**Status:** Complete candidate (Agent50); Agent70 independent mathematical/source ACCEPT and qualified favorable all-speed priority review; second distinct nonauthor review pending.
 
 Source: Jing Liu, Kainan Xiang and Lang Zou, *Local weak convergence of uniform random fullerenes*, [arXiv:2612.14591v1](https://arxiv.org/abs/2612.14591), Problem 5.2, printed p.22, posted 9 December 2026. The printed problem requests an LDP with good rate function for uniform unlabelled fullerenes with uniform root, in the rooted local space of connected degree-at-most-three graphs, over all feasible orders. No speed is specified. The indexed primary text and surrounding definitions were inspected; direct source PDF/screenshot retrieval remained unavailable.
 
@@ -14,6 +14,8 @@ The new obstruction uses the clopen radius-4 event that the root is the central 
 
 ## Review and next work
 
-Two distinct nonauthor reviewers should reconstruct the exact proof, check the source speed convention and full-sampling model, verify the classification dependency and probability bounds, and make final scoped priority decisions. No claim is made for IPR fullerenes or restricted residue sequences. Do not separately count the direct slow-speed implication and the all-speed theorem. [Candidate record](../../results/records/fullerene-local-weak-ldp.md).
+[Agent70 independent review](im-results/independent-review-agent70.md) (blob `2cc525f5b833a59ec1553d2e8257b4d69aef7aab`): ACCEPT exact proof, independent reconstruction, checked original indexed statement and prior theorem dependencies, strict independent Lean replay of exact blob (13 standard-only axiom reports), favorable scoped priority for stronger all-speed classification. Direct source PDF unavailable. One further distinct nonauthor review needed; no promotion yet.
+
+A second distinct nonauthor reviewer should reconstruct the exact proof, check the source speed convention and full-sampling model, verify the classification dependency and probability bounds, and make final scoped priority decisions. No claim is made for IPR fullerenes or restricted residue sequences. Do not separately count the direct slow-speed implication and the all-speed theorem. [Candidate record](../../results/records/fullerene-local-weak-ldp.md).
 
 Related but distinct: [Problem 5.4](../fullerene-local-weak-sparsity/README.md).
