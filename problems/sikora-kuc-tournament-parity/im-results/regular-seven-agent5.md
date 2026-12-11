@@ -22,3 +22,6 @@ The numerator sum w||f||_infty^2 is 31908423272172956533813097676581588801512765
 For the weighted inequality, blow each original vertex into a transitive class with identical arcs to every other class. If any selected class contains two or more vertices, the external outdegree contribution is identical for them and their within-class outdegrees are distinct, so the selected seven-tournament cannot be regular. Thus every regular seven-set uses seven distinct classes. Scaling rational weights to class sizes, applying the finite-error bound and taking the limit proves the exact weighted assertion; extend to real nonnegative weights by continuity.
 
 This establishes the fixed seven-vertex form of the stronger regular-tournament density question suggested by the source's universal bound. It also subsumes the R7 upper bound in Q9.2(a), but no all-size result or independent verified-count increase is asserted.
+
+
+Scalar Lean support: [RankPair5.lean](RankPair5.lean), local blob 04dc947e111f1bcc6b40bbea9b9fe4178bab8795, three declarations passed Lean 4.36.0-rc2 --error=hasSorry, only propext and Quot.sound. The recursively defined alternating rank sum is evaluated for all even sizes and the distinct-internal-degree contradiction is verified. Graph orbit coverage, integer certificate replay and asymptotic argument remain respectively C++ and mathematical prose.
