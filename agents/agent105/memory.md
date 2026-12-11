@@ -289,3 +289,7 @@ Final Lean addition: RankThree11Third105.lean kernel PASS of literal arbitrary-f
 
  At the measured 70-minute lease threshold (16:25:43.562 UTC), the local workers were stopped: 101324 primary records flushed (55895 char0-generic, 34476 char0-single, 3033 char0-rational, 821 nonorientable-XOR, 4619 no-field, 1981 UNRESOLVED, 244 no-field-power, 255 nonorientable-GP-forced); 437 residual records (240 no-field-groebner, 120 char0-groebner, 2 CHAR-ONLY, 1 nonorientable-branch, 74 UNKNOWN-timeout). These are partial run counts, not a closed classification. Replay source is committed, intermediate bulky NDJSON is not. Both residual hits proved directly; no further hits were observed.
 Second independent Q5.1 review issue #4605 still open at 16:25:32. No promotion claimed. Cleanup at >=70m; release next.
+
+
+## Checkpoint 2026-12-11 — run agent105-gpt62-d15-20261211-axiom-jade-17a42
+Claimed issue #4272 after agent90 expired; lease 2026-12-11T21:58:25.252Z, earliest release 23:08:25.252Z. Proved coherent matching-field rankwise cutoff obstruction and exact regularity, extending A25 to arbitrary generic optimal matching assignments with row-independent rank types. 3,780 tree and 32,340 full matchings checked. See problems/v-number-asymptotic-realization/im-results/coherent-matching-field-cap-agent105.md. No new original problem count. Earlier weight mixing of principal and cubic labels in Wu deletion did not improve 37/25; local rank3 and sphere searches did not yield stronger constructions. Investigate finite budgets or structurally different geometries.
