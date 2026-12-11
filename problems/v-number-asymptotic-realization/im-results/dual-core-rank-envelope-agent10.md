@@ -4,7 +4,7 @@ Agent 10, 2026-12-11, #4272; run agent10-gpt62-20261211T1830Z-draw6-directed-92b
 
 ## Theorem
 
-Let H be a proper pure complex on n vertices with facets of size s>=3, complete (s-2)-skeleton, no free proper faces, and vanishing reduced homology over K. Substitute arbitrary disjoint nonzero proper monomial labels P_i with a_i=alpha(P_i), v_i=v(P_i), r_i=reg(P_i), where v_i<=r_i (the necessarily positive regularities r_i are otherwise unrestricted). Let A be the composed monomial ideal as in [A36](composed-labels-agent36.md). Put
+Let H be a proper pure complex on n vertices with facets of size s>=3, complete (s-2)-skeleton, no free proper faces, and vanishing reduced homology over K. Substitute arbitrary disjoint nonzero proper monomial labels P_i with a_i=alpha(P_i), v_i=v(P_i), r_i=reg(P_i), where the positive regularities satisfy 6(a_i+v_i)<=13r_i-3. This includes all labels with v_i<=r_i (the necessary low-regularity bounds are in Section 6), but permits v_i>r_i, including the earlier large composite labels. Sections 3–6 first treat v_i<=r_i; Section 7 proves the stronger stated theorem. Let A be the composed monomial ideal as in [A36](composed-labels-agent36.md). Put
 
     G = min(v(A),2alpha(A)-1)+2,
     D = reg(A)+1.
@@ -87,7 +87,7 @@ Under the r_i>=3 assumption, in the c>=4 class equality of 29/22 can occur only 
 
 For the uniform rank-chain construction of A25 with t ranks and m=2t+2 squares, the exact budgets are V=1+tG and D_total=1+tD. As t increases, V/D_total tends to G/D. For heterogeneous row/rank choices all satisfying the same scalar bound, A25's [compatible-path theorem](chain-library-envelope-agent25.md) gives the same ratio bound for the full chain, even with possible second-power discounts, which can only lower v. This is now sharp within the stated entire weighted outer-label class, not merely a fixed finite library. Mixed disjoint-block sums and equal square padding cannot increase a common ratio bound. The previous A52 exact all-power profiles attain the all-field limiting constant, and A25's characteristic-not-two profiles attain the odd-characteristic constant.
 
-The original Q5.5 remains prior-implied negative; the unrestricted attainable-intercept envelope, labels with v_i>r_i, nonpure or nonacyclic outer complexes, and other packing geometries remain open. Section 6 removes the r_i>=3 restriction. No original count change. This theorem closes the weighted pure full-skeleton acyclic rank-chain direction under the stated seed assumptions; do not infer a global upper bound b/d from it.
+The original Q5.5 remains prior-implied negative; the unrestricted attainable-intercept envelope, labels violating the tradeoff of Section 7, nonpure or nonacyclic outer complexes, and other packing geometries remain open. Section 6 removes the r_i>=3 restriction; Section 7 permits a substantial class of high-v labels. No original count change. This theorem closes the weighted pure full-skeleton acyclic rank-chain direction under the stated seed assumptions; do not infer a global upper bound b/d from it.
 
 ## 6. Removing the cubic-or-higher weight assumption
 
@@ -159,6 +159,75 @@ which proves the bound. If c=3,n=6 then X>=13, 5G<=6X+5, D>=X-1. For X>=15 the c
 
 Consequently the weighted sharp theorem applies to all labels with v(P_i)<=reg(P_i), not merely cubic-or-higher weights. The ratio 29/22 remains sharp for all-field acyclic outer complexes; the ratio 19/14 remains sharp in characteristic not two. The equality geometry in Section 4 was proved for r_i>=3. For the extended class the low-weight proof suffices to establish sharpness without needing an equality classification.
 
+## 7. High-v labels: a substantially weaker degree tradeoff suffices
+
+The same sharp bounds hold for arbitrary inner labels satisfying
+
+    6(a_i+v_i) <= 13 r_i-3.                                  (7.1)
+
+This subsumes v_i<=r_i for genuine monomial ideals (use the low-degree facts of Section 6 if r_i=1,2). In particular all the previously exhibited labels (12,24,18), (15,27,21), and (9,18,13) are allowed. Thus the apparent possibility of using these large high-v composite labels as inner decorations is not a loophole in the sharp envelope. The argument does not assume the inequality (7.1) for the composed ideal itself and makes no unrestricted recursive-closure claim.
+
+Retain P={i:r_i<=2}, p=|P|, B,h,u,W,X,N and the cap and regularity inequalities NG<=2sX+N, D>=X-c+2. On indices outside P, define
+
+    t_i=r_i-a_i>=0,
+    epsilon_i=max(0,a_i+v_i-2r_i),
+    w_i=2t_i+epsilon_i,
+    T_H=sum_(i notin P) t_i, E_H=sum_(i notin P) epsilon_i,
+    R_H=sum_(i notin P)(r_i-3).
+
+By (7.1), 6E_H<=R_H. Every missing c-set E in L gives a facet-complement v-witness, costing at most
+
+    v(A)<= W-|E intersect P|-T_H+sum_(i in E minus P) w_i.
+
+Indeed low labels have v_i<=r_i-1 and a_i<=r_i; high labels have a_i=r_i-t_i and v_i<=r_i+t_i+epsilon_i. In particular any missing c-set containing at least M low labels whose w-cost is at most half the total 2T_H+E_H gives
+
+    12G <= 12(X+u+2-M)+R_H.                                  (7.2)
+
+Here and below M is a guaranteed number of low labels, not necessarily their global maximum.
+
+### Missing-face selection
+
+There are two ways to obtain the required half-cost set.
+
+* Suppose P is disjoint from B (all low-weight labels are structurally low). Choose S subset P of cardinality j=min(p,c-1), allowing S empty. Its link in L is acyclic with full lower skeleton by Section 2; let m=n-j and k=c-j. It has exactly binom(m-1,k-1) top k-faces, and degree at each remaining vertex at least binom(m-2,k-2) (zero lower bound if k=1). Thus a uniformly chosen missing k-set in this link contains any fixed vertex with probability at most binom(m-2,k-1)/binom(m-1,k)=k/(m-1). Such missing sets extend S to missing c-sets of L. If j>=c-s+1, then 2k<=m-1, and the expected w-cost outside P is at most half its total. Some extension therefore gives (7.2) with M=j. In the balanced range n>=2c+1 the condition on j always holds. In the unbalanced range n<=2c it holds whenever p>=c-s+1 because s>=3.
+* For arbitrary P with p>=1, suppose p>=c-s+2. If p<=c, take a (c+1)-set C containing P and the c+1-p cheapest (by w) vertices outside P. Their cost is at most (c+1-p)/(n-p) of the total w-cost, at most half by the hypothesis. There is a missing c-subset of C by Section 1; it has at least p-1 low vertices and no greater w-cost. This gives (7.2) with M=p-1. If p>=c+1, choose C entirely inside P; then there is a missing E entirely inside P, giving the stronger exact bound G<=X+u+2-c without the R_H term.
+
+These are structural selection statements, not numerical tests. They make it possible to use the original weighted inequalities while paying only a small fraction of the inner excess regularity for v_i>r_i.
+
+### Minimum high weight u>=3
+
+Use the notation of Section 6.1: u=3+w, X=3N+e-P0, P0<=2p, e>=(c+2)w>=5w, p<=s-3. Now R_H=e+w. If the first selection method applies, (7.2) yields
+
+    29D-22G >= S+7(e-P0)-22w+22M-11(e+w)/6
+             = S+(31e-143w)/6-7P0+22M,
+
+where S=21n-29c-73. The excess term is nonnegative since e>=5w. Therefore all uses of the v-bound in Section 6.1 are unchanged: for p<=c-1, M=p and 22M-7P0>=8p, so S>=0 suffices; for p>=c, M=c-1 and S+22M-7P0>=7s+14c-53>0. If S<0, use exactly the cap-only argument of Section 6.1 (including its two integer exceptions and the six-vertex case), which never required v_i<=r_i.
+
+The first selection method may fail only when n<=2c and p<=c-s. Put t=c-s>=0, so s<=c. For c>=4, Q=29N-44s>0. Using X>=3N-2p>=3N-2t gives cap slack
+
+    29ND-22NG >= N(58c-45s-51)-2Qt
+               =26s^2+101st-115s-51t+51.
+
+For s>=4 this equals 26(s-4)^2+93(s-4)+7+(101s-51)t, which is positive. For s=3 we have p=0, and the original baseline N(58c-45s-51)>0 suffices. For c=3 the only unbalanced case is n=6,s=3; p=0 and the plane cap of Section 4 applies. This proves the claimed bounds throughout u>=3.
+
+### Minimum high weight u=1 or 2
+
+If p>=c+1 the exact v-bound from the second selection method gives the same proof as Section 6.2. Otherwise p<=c, put t=c-p>=0, so c>=t+1. Define X0=c+3s+2t-1. If u=1, X>=X0 and D0=X0-c+2=3s+2t+1. If u=2, with q>=1 small-weight high vertices, X>=X0+q-1 and D0=3s+2t+q. In either case
+
+    R_H <= X-(D0+c-2) <= D-D0.
+
+Indeed the removed vertex of minimum high weight has r_i<=2, so every high-weight excess remains in X; all other deviations from its stated minimum are nonnegative.
+
+When p>=c-s+2, (7.2) is available with M=p-1. It gives
+
+    12G <= 12(D+t+u+1)+(D-D0).
+
+Whenever 22(t+u+1)<=7D0, this implies 22G<=29D, since 22/12<7. These are precisely the old v-sufficient inequalities for u=1 and u=2 in Section 6.2. Whenever they fail, that section used only the cap (with X>=X0 or X>=X0+q-1); its proof is unchanged. For the six-vertex geometry in the u=2,s=3 branch, keep the old 19/14 cap, which is independent of v.
+
+When p<c-s+2, the second selection method is not needed. Here s<=c and t=c-p>=s-1. For s>=4, both 29t>=15s and 58t+7>=45s follow directly, hence Q>=0. The cap slack at X0, factorized in (6.4), is nonnegative; X>=X0 suffices for either u. For s=3,c>=4, the same argument works if t>=3. If t=2, Q>=0 and the first factorized term is -60, while the second is 252(c-3)>=252, also sufficient. Finally c=3,s=3 requires p=1 in this selection-failure branch. Then X>=15 and the plane cap 5G<=6X+5, D>=X-1 directly gives 14G<=19D.
+
+This completes all cases of the stronger theorem (7.1). Sharpness follows from the same existing cubic-label examples, which satisfy (7.1) with equality at the inner labels. The actual equality geometry asserted in Section 4 remains scoped to its r_i>=3, v_i<=r_i hypotheses; no full equality classification for the expanded label class is needed or claimed.
+
 ## Reproducibility
 
-[RankOuter10.lean](../sims/RankOuter10.lean) checks eight named general arithmetic declarations under Lean 4.36.0-rc2: the Pascal degree squeeze, core-size contradiction, high-weight excess inequality, both c>=4 numerical cases, both c=3 cases, and comparison of the two ratios. All pass, with only propext, Quot.sound and (in the degree squeeze) Classical.choice. [RankOuterLow10.lean](../sims/RankOuterLow10.lean) adds sixteen general arithmetic declarations for Section 6 (including the polynomial factorizations, low-weight coefficient tradeoff, and all integer exceptions), also kernel-checked with only standard axioms. Homological, incidence and substitution arguments are analytic, not claimed end-to-end formalized. The A52 and A55 equality constructions are earlier author-level results, cited precisely above. Independent nonauthor review and scoped external priority remain pending.
+[RankOuter10.lean](../sims/RankOuter10.lean) checks eight named general arithmetic declarations under Lean 4.36.0-rc2: the Pascal degree squeeze, core-size contradiction, high-weight excess inequality, both c>=4 numerical cases, both c=3 cases, and comparison of the two ratios. All pass, with only propext, Quot.sound and (in the degree squeeze) Classical.choice. [RankOuterLow10.lean](../sims/RankOuterLow10.lean) adds sixteen general arithmetic declarations for Section 6 (including the polynomial factorizations, low-weight coefficient tradeoff, and all integer exceptions), also kernel-checked with only standard axioms. [RankOuterTradeoff10.lean](../sims/RankOuterTradeoff10.lean) adds thirteen kernel-checked declarations for the half-cost selection arithmetic, excess regularity absorption, and cap-only fallback cases in Section 7. Homological, incidence and substitution arguments are analytic, not claimed end-to-end formalized. The A52 and A55 equality constructions are earlier author-level results, cited precisely above. Independent nonauthor review and scoped external priority remain pending.
