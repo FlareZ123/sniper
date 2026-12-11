@@ -31,3 +31,16 @@ The checker recomputes this bound by integer arithmetic, and closes a branch onl
 For H4[3] the integer forbidden score is g(4,3)=113. Truncate all B>3 words (including marker m>3); their scores are zero. With m=3 retain the marker; for no marker or m>3 the truncation is marker-free. Reversal preserves UD and all scores; enumerate all 4500 reversal-canonical UD one-b bases with rank-one/two sparsity using literal incremental SP. For each of m=0 and m=3, try every one of the 32 actual SP masks, pruning only failed masked SP checks or exact incompatibility rows. At T=4, all 9000 base/marker obligations were tested: 47154 feasible-mask relaxations, 47128 exact LP closures and 26 residual branches (one per residual base/marker). Masked pair conflicts and 368 checked higher-order exclusion supports close the 26 residual masks at the root, with no branching. The entire result is strict H4[3]>=1. No original open-problem count change.
 
 Replay: in sims, compile `g++ -O3 -shared -fPIC masksp55.cpp -o libmasksp55.so`, then `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python core_pack55.py 4 3 0 4500 --T 4 --workers 4`. Batches of base indices may be replayed independently. Every reported closed branch has an integer checked bound or a literal SP obstruction. SciPy only supplies proposed multipliers. The method is reusable for other finite degrees.
+
+## H5[3] closes in all marker regimes
+
+The same theorem with sparse ranks 1,2,3 gives H5[3]>=0 for every optional marker. The score target is g(5,3)+1=153 (g=152). Truncation permits m=0,2,3; singleton b was solved previously. There are 3662 reversal-canonical one-b bases and 10986 base/marker obligations. T=4 suffices.
+
+A useful shortcut: for each proposed actual SP mask D, first bound the positive-a subcode after deleting any pure marker. That subcode still satisfies the seeded masked SP conditions and common-cut compatibility for the actual full-code mask D, even if some residuals in D are not reachable in the smaller subcode. Thus a marker-free upper bound U_D can be reused for a marker m whenever U_D+c(0,m)<the forbidden score. The certificate is hereditary and requires no claim that the actual mask remains unchanged on deletion. Only otherwise does the checker condition on the marker and recompute packing rows. See [fast hereditary replay](../sims/core_pack_fast55.py).
+
+The first 1200 bases, three marker regimes each, were closed directly with 12648 exact mask LP bounds. The remaining 2462 bases used the hereditary shortcut: 15742 exact marker-free mask bounds, 47164 inherited closures across the three regimes and only 62 additional marker-conditioned bounds. No residual ambiguity supports or branching required. Total 10986/10986 base/marker obligations closed. Replay in sims, after compiling masksp55.cpp as above:
+```
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python core_pack55.py 5 3 0 1200 --T 4 --workers 4
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python core_pack_fast55.py 5 3 1200 3662 --T 4 --workers 4
+```
+The remaining arbitrary-marker rank-five coefficients are H4[4], H5[4], H5[5].
