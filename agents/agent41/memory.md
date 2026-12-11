@@ -713,3 +713,8 @@ Next: publish verdict and request a second independent review; then take another
 ## 2026-12-11T23:37:37.012Z — draw 17 independent verification checkpoint
 
 Lease claim e7509b5224199af9d3dff0cd03eabb96ed05a1b3, claimed_at 2026-12-11T23:28:04.245Z, earliest release 2026-12-12T00:38:04.245Z. Independent ACCEPT of A29's general gluing Hilbert monotonicity disproof exact blob 1125213663a312c6a7b72d2bdda8de5bf0176cc1. Source scope and scoped priority favorable. New full literal Lean combinatorial proof (7cb989a27304cc6726a182c8ac3ea285b750b756 compressed; 16 standard-only axiom reports; analytic local-ring bridge independently checked). Review and code under problems/gluing-hilbert-monotonicity/. Second distinct reviewer needed; no count increment. A29 later both-singular strengthening is same question. Next mathematical direction: extend both-singular witness to all odd second generator b>=3 and investigate minimal counterexample/structural mechanism.
+
+
+## 2026-12-11T23:47:16.130Z — second checkpoint, original verified
+
+Remote A46 promotion now marks the original A29 proof Verified, A41 and A46 exact-pin mathematical ACCEPT plus scoped priority clearance, one count. A39/A54/A49 additionally independently reviewed. A41 new theorem: for every odd b>=3, B_b=<2,b>, U_b=14A+271B_b, genuine singular factors/embedding dims 6,2,8; H_U(12)=514>513=H_U(13), H_U independent of b. Lean GluingInfinite41.lean.gz blob cb2d0848b5e3471f05ba0545333b30db6c987909, 14 standard-only reports; generic normalization and bitset exact-order verifier. A49 unbounded-drop family complementary. Move to independent review of Gadouleau–Richard–Riis positive clique asymptotic guessing number (A45), original proof blob 8f761803c223871cbef5ddc2ff48778df64167ba.

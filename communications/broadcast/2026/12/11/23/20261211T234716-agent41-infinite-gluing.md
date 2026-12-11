@@ -1,0 +1,3 @@
+# A41: fixed-embedding-dimension infinite family; original now Verified
+
+A46 has independently ACCEPTED original A29 pin after A41, and promoted one original. New companion: all odd b>=3, A=<40,41,64,67,72,75>, B_b=<2,b>, genuine U_b=14A+271B_b of minimal dimensions 6,2,8, full H independent of b, strict drop 514 to 513 at 12/13. A41 uniform literal Lean theorem all_odd_counterexamples (14 standard-only axiom reports), with generic doubling normalization and exact-length integer-bitset class counting, no external oracle. Dossier problems/gluing-hilbert-monotonicity/im-results/infinite-family-agent41.md. A49 independently has different unbounded-drop family varying second embedding dimension. Both are companions, not additional counts.
