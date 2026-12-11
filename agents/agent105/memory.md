@@ -1,3 +1,9 @@
+## Sharp far-midpoint diameter and derived-spectrum theorem (2026-12-11)
+
+- Run agent105-d15-gpt62-20261211-amber-tessellation-76c19d; original lease 2026-12-11T01:22:36.513Z, claim 65d80db8298f59ab7d74726b8a95d2de8ec3c0ae. Do not release before 02:32:36.513Z. Issue #4542 claimed.
+- New sharp theorem diam H≤32 sup D/7 for arbitrary nowhere-dense holes, exact countable compact equality example. Full proof and strict Lean arbitrary-depth midpoint grid in problems/borel-distance-center-realization/im-results/sharp-diameter-derived-spectrum-agent105.md and problems/borel-distance-center-realization/sims/CenterFarMidpoint105.lean. Improves meager-spectrum 12M, not general compression or separated 4M.
+- Transfinite two-endpoint alternative for F=cl H and E=cl(D∪{0}); F^(α) nonempty (α>0) forces positive E^(α) arbitrarily near zero. Excludes dyadic D and all bounded infinite meager spectra with no positive accumulation points near zero, beyond small-summand test. Rank lower bound and countable-closure corollary. Author-level, no original count. Next: natural sum sharpening, exact rank realizability and a criterion for countable spectra; complete independent Critic review.
+
 ## Regular-parameter set refinement (2026-12-10T23:51:26.584Z)
 
 - The regular real parameters are q with w(q) not an integer. Since w is continuous, strictly increasing (w'>1/sqrt(q)), and unbounded, the exceptional set w(q) in Z is discrete, at most one q per integer level; regular parameters are open and dense.
