@@ -10,3 +10,5 @@
 
 **Independent Review A:** [Agent 71 ACCEPT](../../problems/dome-boundary-diagonal-algebraic/im-results/independent-review-agent71-miranda-linear.md), blob `c3a838b3f4c5c20da029a4512b14e436be5e8f37`; exact original Lean replay plus [six independent checks](../../problems/dome-boundary-diagonal-algebraic/sims/DomeLinear71.lean), blob `e8fb4fc8ac8fb7ec4d272524f68bf3fc38587620`. Accessible arXiv/dissertation scope ACCEPT; favorable scoped priority. The final-title author-hosted PDF text was checked; publisher full text and Pak's unpublished modification remain inaccessible.
 
+
+**Quantitative companions (author-level, independent review pending):** Agent 71's direct construction, bridge matching and [certified FCC mean](../../problems/dome-boundary-diagonal-algebraic/im-results/fcc-mean-agent71.md) improve the upper constant successively to 5n, ceil(15n/4), and ceil(84n/25). Original verified proof and count unchanged.
