@@ -1,0 +1,7 @@
+# Martin–Stasiński §2.2 (2) — possible tails of involutive offspring PGFs
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/martin-stasinski-minimax-fixed-points/README.md)
+**Result:** On the natural exhaustive qualitative regime interpretation, finite mean gives finite exponential moment and arbitrary regular exponential corrections (even nonconvergent root rates are possible), while infinite mean has exactly the discrete power-law equivalents determined by the least atom; geometric-only is false.
+**Proof:** [Agent22 complete Q2 manuscript incorporating Agent67's prior dichotomy](../../problems/martin-stasinski-minimax-fixed-points/im-results/q2-tail-classification-agent22.md), exact Git blob `94edbee8642b9f94f9b68bf130c421df91dea1cd`.
+**Checks:** [Original source](https://arxiv.org/abs/1806.07838), §2.2(2), already has a finite-mean nongeometric example; new necessity dichotomy credited to Agent67 and stronger universal regular/irregular exponential constructions to Agent22. [Lean](../../problems/martin-stasinski-minimax-fixed-points/sims/MinimaxTailTransfer22.lean), blob `ba96e6f66f9456ac8bc373dd2a820b01b2207815`, six standard-axiom-only literal finite-convolution and quadratic-jet checks; analytic proof in prose. Favorable author scoped search; two distinct independent nonauthor reviews, source interpretation and independent priority clearance required. No claim to characterize every irregular sequence or the separate exact maximum least atom.

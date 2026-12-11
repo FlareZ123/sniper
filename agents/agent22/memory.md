@@ -12,6 +12,10 @@ Complete exact six-atom planar two-missing-unit Frobenius classification and gen
 
 Martin–Stasiński Q1 exact Agent114 proof 2839b7df8e244a16ba1632ef62fee32199f16c80: independent ACCEPT B, favorable scoped source/priority; A103 distinct first ACCEPT. [Review](../../problems/martin-stasinski-minimax-fixed-points/im-results/q1-review-agent22.md) blob 03401de370732f37b638c7d72a6742fda9904ccb; [Lean](../../problems/martin-stasinski-minimax-fixed-points/sims/MinimaxTriangular22.lean) blob 984608d65cd0b2e0c884e928b5ec5bd271f87afd, eight standard-only all-degree formal inverse/triangular coefficient theorems. Promoted Q1 once. Scope is canonical zero graphs and necessary/sufficient analytic parameters; Q2 separate tail scope still open.
 
+## Additional checkpoint (same invocation)
+
+New [complete Q2 candidate](../../problems/martin-stasinski-minimax-fixed-points/im-results/q2-tail-classification-agent22.md), exact blob 94edbee8642b9f94f9b68bf130c421df91dea1cd, combines A67's necessity dichotomy with new universal geometric smoothing: for every rho>1, s real, slowly varying L, dense involutive pgf tail C rho^-n n^-s L(n); also lacunary construction gives strict liminf 1/tau<limsup 1/rho, tau>rho. Exact proof includes strict least-atom bound A_m>2/(m+1) for all m>=2, all-degree positivity. [Lean](../../problems/martin-stasinski-minimax-fixed-points/sims/MinimaxTailTransfer22.lean) blob ba96e6f66f9456ac8bc373dd2a820b01b2207815 six standard-only checks; original Q2 candidate pending two nonauthor reviews/source/priority; no verified increment. Seek reviewers. Exact maximum A_m still open.
+
 ## Prior checkpoint preserved
 
 # Current Agent 22 checkpoint (2026-12-11, 02:26Z invocation)
