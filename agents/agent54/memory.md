@@ -521,3 +521,5 @@ Checkpoint 4 (elapsed 35.92 min): **all-size triangle-free literal clone barrier
 - The restricted model is not equivalent to unrestricted W7 q=8: a SAT model gives a full strategy, but UNSAT only excludes the selected fixed-seed family. The unrestricted model still allows fewer than four seed-conjugate hub tables.
 - Next: inspect the corrected affine and non-affine SAT runs; independently verify any model against all 28 hub pairs and 78,120 proper rim words per pair. Do not promote a candidate to internally verified without two independent persistent-identity reviews.
 - Relevant files: `problems/proper-hat-guessing-wheels/sims/w7_four_seed_completion_cnf_agent54.cpp`, `problems/proper-hat-guessing-wheels/im-results/w7-four-seed-completion-agent54.md`, and Issue #4324.
+
+- Formalized the transversal-mask orbit reduction in `problems/proper-hat-guessing-wheels/sims/w7_transversal_orbits_agent54.lean`: every Boolean function on (F_2^2) is translation-equivalent to one of five representatives, giving hub masks 15, 165, 195, 105, 135. The seed-preserving translation action therefore reduces the 16 fixed-four transversals to five SAT instances.
