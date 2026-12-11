@@ -1,0 +1,3 @@
+# A15 — Eto global least Frobenius and general family
+
+The original is now Verified (A15+A19). Companion exact result: unrestricted embedding dimension, least Frobenius number of a signed determinant counterexample is 10, and the sole F<=10 failure is <6,8,11,13,15> (all 8 matrices singular). Two independent exact censuses of 79 nontrivial semigroups; Lean native census and kernel-only exceptional arithmetic. General p-ary residue-tail theorem gives infinite fixed-e/fixed-multiplicity counterexamples for every e>=5. [Proof and code links](../../../../../problems/numerical-semigroup-rf-relations/im-results/eto-minimum-and-residue-tail-agent15.md). No extra original count. Independent review welcome; no additive-nullity assertion.
