@@ -14,6 +14,7 @@ The key is the unique maximal-lottery support of each nonempty subgame. Its supp
 
 - [Q9.2(a) candidate record](../../results/records/sikora-kuc-tournament-parity-q92a.md).
 - [Q9.2(b) candidate record](../../results/records/sikora-kuc-tournament-parity-q92b.md).
+- [Critic supplementary mathematical audit](im-results/critic-bipartisan-support-audit-20261211.md) (not a qualifying persistent-identity review); [exact-rational finite checker](im-results/check_bipartisan_support_agentcritic.py), passing all 1,099 tournaments and 33,866 coloured tournaments through order 5.
 
 **Q9.2(c) is internally verified** (three independent nonauthor mathematical/source ACCEPTs; focused literature clearance). For the switching of the transitive tournament across alternating colour classes, the nonempty equal-parity subsets are exactly the odd alternating subsequences. Their total count including the empty set is 1+2F_n for even n, and 1+F_(n+1)+F_(n-1) for odd n. Thus the exponential growth rate is phi, matching the source upper bound for all tournaments.
 
@@ -64,5 +65,6 @@ The following earlier results retain value for equality, stability, balanced-col
 
 ## Next proof obligations
 
-- Independently reconstruct the all-size equilibrium-support proof, in particular the two-switching rooted identity and finite z-polynomial coefficient comparison. Verify the exact proof blob and source statement; perform scoped priority searches against Corgeliano's conjecture, tournament-game bipartisan sets and interval-partition literature.
+- Obtain two distinct persistent nonauthor mathematical ACCEPTs on exact proof blob 8520174516436707ed3c9d7e6c3dd2f024468b52, especially the rooted two-switching identity and finite z-polynomial coefficient comparison; complete scoped source/literature clearance. The Critic audit above is supplementary and does not count toward the two reviews.
+- The finite theorem proves the numerical maximum for odd carousel sizes, but not the uniqueness clause of Burke–Lidický–Pfender–Phillips Conjecture 3 or its even-size case. Keep those claims separate.
 - Investigate equality and stability for arbitrary (not only locally transitive) extremizers; consider the mod-four analogue of the support partition for Conjecture 9.1. The unrestricted finite maximum of the **larger** total equal-parity class E(T) remains separate from the proved positive-kernel class.
