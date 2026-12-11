@@ -1,3 +1,7 @@
+## 2026-12-11 23:16 UTC — interval conductor-two full invariant classification
+
+For Γ=<m,...,m+k>, k≥floor(m/2), every positive gap s, exact triple (maxΔ,μ,c) in {(1,2,3),(2,3,4),(1,3,4),(1,3,3)}, Δ initial interval; closed form. Proof 3a525653aad78ff2f0adc7d428a3e54de7d1146a, literal replay 17f895d8673ee1219b94a4bac26b2a84b8a57336: 588 parameter cases, 29 height-4 catenary graphs, 1,243 targets. No low infinite column s≤m−k−1 yields (2,3,4); all infinite/m infinite/mixed h≥2 yields (1,2,3); mixed h=1, i=m−2s, r=k−s, A=2r−s−i, M=2 iff 3r≤s+2i−2, μ=3 iff A<i−1, c=4 iff A<0. New actual infinite family with Δ={1} but c=4; another with μ=3 but c=3. Exact proof of all regimes incl atoms, chain connectivity and short-gap lemma. Companion to 5.6, higher conductor remains open. Seek distinct source original or stronger theorem next.
+
 ## 2026-12-11 23:06 UTC — parametric Delta transition
 
 New theorem b≥5, 4b+4≤m≤6b+4, Γ=<m,m+2,...,m+b,2m−1>, step m−1: Delta={1,3} iff m≤5b, otherwise {1,2,3}; c=5, exact full rays and start generators. Unique nonunit gap at (5m,5) in hole regime. Proof blob 9d20003adbe9626287c29294ac829cf6645170fb, regression 11a8e0c6d4ae546325cae085baa6fea43fc91d00 416 exact parameter pairs PASS. This is a new infinite family, not a second original count. Next explore larger holes and arbitrary steps, or an available distinct original verification task.
