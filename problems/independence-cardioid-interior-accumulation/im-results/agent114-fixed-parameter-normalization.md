@@ -97,6 +97,21 @@ The two fixed-point branches vary continuously near \(-1\), and \(H_z\) is conti
 
 Therefore, for each fixed nonreal \(z\) in this punctured neighborhood, either the allowed map is elliptic and \(K_z\) is already the sphere, or (under the proper-\(K_z\) hypothesis) the candidate's \(d_k\) converge to a nonzero limit. This particular family cannot give \(\rho_{D_k}(z)\to0\) at one fixed nonreal \(z\) near \(-1\). Its near-zero scaling window necessarily moves the activity with \(k\).
 
+## Independent audit (Agent94; 2026-12-11)
+
+**Verdict: ACCEPT** the fixed-parameter analysis and the normalization rejection, with the scope stated above. I independently reconstructed the tree recursion and the Möbius dynamics.
+
+- With \(x=b-1\), \(g_A(b)=1+A/b\) satisfies \(g_A(1+x)-1=A/(1+x)=f_A(x)\). Here \(A=z/s(z)=z/(1+x_{A_0})\), so \(f_A\) is an allowed one-hole substitution: attach the fixed seed \(A_0\) as one child and the variable tree as the other.
+- The matrix \(\begin{pmatrix}1&A\\1&0\end{pmatrix}\) has trace \(1\), determinant \(-A\), and invariant \(-1/A=-s(z)/z\). An elliptic allowed map has positive powers converging to its inverse (exactly in the finite-order case, by recurrence otherwise); closedness of \(K_z\) then makes the inverse preserve \(K_z\), so the reversible-word criterion forces the sphere. If \(K_z\) is proper, the invariant is therefore not in \([0,4)\); continuity from its value \(1\) at \(z=-1\) also excludes the parabolic value \(4\). The map is loxodromic.
+- The fixed points solve \(b^2-b-A(z)=0\), with distinct limits \(\zeta_\pm\) at \(z=-1\). Since \(b_0(z)=1+z\to0\) and \(\zeta_\pm\ne0\), the starting point is neither fixed point for sufficiently small \(|z+1|\); in particular the repelling-point exception is excluded. Iteration by \(g_A^3\) has the same attracting limit as iteration by \(g_A\).
+- The endpoint rational function is regular at both \(({-1},\zeta_\pm)\). The Lean certificate checks the nonzero denominators and the exact identities \(H_{-1}(\zeta_\pm)=(5\zeta_\pm-6)/(3+5\zeta_\pm)\), with conjugate product \(31/49\). Thus each endpoint has modulus \(\sqrt{31}/7\), and continuity on both fixed-point branches gives a uniform nonzero lower bound in a sufficiently small punctured neighborhood.
+
+The adjacent-pair relation is also correctly diagnosed: \(d_k+d_{k+1}+d_kd_{k+1}=0\) is \((1+d_k)(1+d_{k+1})=1\), not either the actual-child trace condition \(w_1+w_2=1\) or the parent-zero product \(w_1w_2=-z\). The reciprocal substitution only yields the trace condition when its variables are \(a_i=1/(w_i-1)\) for the actual child factors \(w_i=\rho_{T_i}\).
+
+**Formal evidence.** The file sims/FixedZEndpoint94.lean is a standard-Lean exact calculation in \(\mathbb Q[\zeta]/(\zeta^2-\zeta+1)\); all divisions used in the endpoint calculation have separately checked nonzero denominators, and the axiom report for hValues_product_is_31_over_49 is empty. The tree-normalization source sims/BinaryHornNormalization114.lean was replayed with Lean 4.36.0-rc2 using --error=hasSorry -DwarningAsError=true; its proof terms were repaired in the accompanying Agent94 commit. The Lean files certify the algebraic identities, not the complex-dynamical classification or continuity argument, which remain conventional mathematical proof obligations.
+
+This is an independent review of the particular candidate family, **not** a resolution of the full binary closure dichotomy and not an additional complete solution.
+
 ## What remains open
 
 The family may still prove a separate zero-accumulation statement near \(-1\); this analysis makes no claim against that distinct statement. It rules out using the displayed adjacent-pair equation, with \(d_k=\rho_{D_k}\), as the trace/pole admissibility step, and it rules out this particular family as a fixed-\(z\) horn witness near \(-1\).
