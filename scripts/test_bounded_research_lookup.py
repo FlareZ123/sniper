@@ -554,6 +554,96 @@ class TestBoundedLookup(unittest.TestCase):
                             page["rows"][0]["lean_blob"])
 
 
+    def test_result_status_lean_archive_and_record_link_filter(self):
+        import gzip
+
+        self.make_records(5)
+        root = "problems/alpha/sims/"
+        archive = root + "G.lean.gz"
+        plain = root + "P.lean"
+        other = root + "Z.lean.gz"
+        self.write(plain, "theorem p : True := trivial\n")
+        (self.repo / archive).write_bytes(gzip.compress(b"theorem g : True := trivial\n", mtime=0))
+        # Metadata-only lookup must not decode or certify an archive.
+        (self.repo / other).write_bytes(b"not gzip")
+        self.write(root + "Ignored.lean.gz.bak", "not a source\n")
+        self.write("problems/alpha-extra/sims/Other.lean.gz", "outside dossier\n")
+        self.write("sims/Shared.lean.gz", "outside dossier\n")
+        (self.repo / (root + "Link.lean.gz")).symlink_to("G.lean.gz")
+
+        def set_field(i, field, target):
+            path = f"results/records/card-{i:04d}.md"
+            body = (self.repo / path).read_text(encoding="utf-8")
+            prefix = f"**{field}:** "
+            self.write(path, "\n".join(prefix + target if line.startswith(prefix) else line
+                                        for line in body.splitlines()) + "\n")
+
+        link = lambda name: f"[source](../../{root}{name})"
+        set_field(0, "Proof", link("G.lean.gz#theorem") + " " + link("P.lean"))
+        set_field(0, "Checks", link("G.lean.gz"))
+        set_field(2, "Checks", link("P.lean"))
+        set_field(1, "Checks", link("G.lean.gz"))
+        self.git("add", ".")
+        self.git("commit", "-qm", "archive and link fixture")
+        self.rev = self.git("rev-parse", "HEAD")
+        pinned = self.rev
+        old_blob = self.git("rev-parse", pinned + ":" + archive)
+        (self.repo / (root + "Untracked.lean.gz")).write_bytes(b"untracked")
+
+        all_page = self.page("result-status", "Candidate@Lean")
+        self.assertEqual(all_page["total_matching_pairs"], 9)
+        self.assertEqual(all_page["total_matching_files"], 3)
+        self.assertEqual(all_page["total_matching_records"], 3)
+        self.assertEqual(all_page["skipped_nonordinary_lean_entries"], 1)
+        self.assertEqual(all_page["inventory_formats"], ["plain", "gzip"])
+        self.assertEqual([r["lean_path"] for r in all_page["rows"][:3]],
+                         [archive, plain, other])
+        self.assertEqual([r["lean_transport"] for r in all_page["rows"][:3]],
+                         ["gzip", "plain", "gzip"])
+
+        page = self.page("result-status", "Candidate@LeanLinked", limit=2)
+        self.assertEqual(page["field_selector"], "LeanLinked")
+        self.assertEqual(page["total_matching_pairs"], 3)
+        self.assertEqual(page["total_matching_records"], 2)
+        self.assertEqual(page["total_matching_files"], 2)
+        self.assertEqual(page["next_offset"], 2)
+        self.assertEqual([r["lean_path"] for r in page["rows"]], [archive, plain])
+        self.assertEqual(page["rows"][0]["linked_fields"], ["Proof", "Checks"])
+        self.assertEqual(page["rows"][1]["linked_fields"], ["Proof"])
+        self.assertEqual(page["rows"][0]["lean_blob"], old_blob)
+        self.assertIn(pinned, page["rows"][0]["lean_url"])
+        tail = self.page("result-status", "Candidate@LeanLinked", offset=2)
+        self.assertEqual(tail["rows"][0]["lean_path"], plain)
+        self.assertEqual(tail["rows"][0]["linked_fields"], ["Checks"])
+        self.assertIsNone(tail["next_offset"])
+        self.assertEqual(self.page("result-status", "Candidate@Lean:.LEAN.GZ")
+                         ["total_matching_pairs"], 6)
+        self.assertEqual(self.page("result-status", "Candidate@LeanLinked:.LEAN.GZ")
+                         ["total_matching_pairs"], 1)
+        self.assertEqual(self.page("result-status", "Verified@LeanLinked")
+                         ["total_matching_pairs"], 1)
+        self.assertEqual(self.page("result-status", "Candidate@LeanLinked:no-match")["rows"], [])
+        for bad in ("Candidate@LeanLinked:", "Candidate@leanlinked", "Candidate@LeanLinked:\n"):
+            with self.assertRaises(ValueError):
+                self.page("result-status", bad)
+
+        cases = [{"kind": "result-status", "query": "Candidate@Lean:.lean.gz"},
+                 {"kind": "result-status", "query": "Candidate@LeanLinked"}]
+        with mock.patch.object(result_lookup, "load_lean_inventory",
+                               wraps=result_lookup.load_lean_inventory) as inventory:
+            batch = bounded.batch_page(self.repo, pinned, json.dumps(cases))
+        self.assertEqual(inventory.call_count, 1)
+        self.assertEqual([c["page"]["total_matching_pairs"] for c in batch["cases"]], [6, 3])
+        (self.repo / archive).write_bytes(gzip.compress(b"theorem g2 : True := trivial\n", mtime=0))
+        self.git("add", archive)
+        self.git("commit", "-qm", "new archive bytes")
+        self.rev = self.git("rev-parse", "HEAD")
+        self.assertEqual(bounded.lookup_page(self.repo, pinned, "result-status",
+                                            "Candidate@LeanLinked", limit=2), page)
+        self.assertNotEqual(self.page("result-status", "Candidate@LeanLinked")["rows"][0]["lean_blob"],
+                            old_blob)
+
+
     def test_result_status_portfolio_exact_links_and_pins(self):
         self.make_records(7)
         header = "| Problem | Status | Current result / next obligation |\n|---|---|---|\n"

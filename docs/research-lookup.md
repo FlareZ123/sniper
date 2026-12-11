@@ -173,39 +173,23 @@ Connector-only readers can page the complete direct results-record tree at the s
 
 ### Discover tracked Lean sources for candidates
 
-Use the same bounded CI lookup with kind `result-status` and query `Candidate@Lean` (or `Candidate@Lean:literal` to filter path names; `Verified@Lean` also works). Unlike `Candidate@Evidence:.lean`, this inventories ordinary tracked `.lean` files recursively within the dossiers of records with that written status, even when the record links only to a manuscript. It uses exact Git tree metadata at the requested revision, never reads or executes a Lean source, and does not request unrelated blob sizes in sparse/partial checkouts.
+Use the same bounded CI lookup with kind `result-status` and query `Candidate@Lean` (or `Candidate@Lean:literal` to filter path names; `Verified@Lean` also works). Unlike `Candidate@Evidence:.lean`, this inventories ordinary tracked `.lean` **and** `.lean.gz` files recursively within the dossiers of records with that written status, even when the record links only to a manuscript. It uses exact Git tree metadata at the requested revision, never reads, decompresses or executes a Lean source, and does not request unrelated blob sizes in sparse/partial checkouts.
 
-Each bounded row is a **record/source pair**, with the record blob and exact `lean_path`, `lean_blob` and revision-pinned `lean_url`. `linked_fields` identifies simple local links from the record's Proof/Checks fields, not whether those fields correctly describe the formal theorem. The response separately counts matching files, records, and dossiers; two questions in one dossier may share a file. Page with the same revision, query and `next_offset`. Sources outside the dossier, unclassified records, symlinks and other nonordinary entries are excluded. The query also works in a bounded JSON batch; repeat pages at one exact revision.
+For a narrower review lead use `Candidate@LeanLinked`, or `Candidate@LeanLinked:literal`: this retains only record/source pairs explicitly linked by simple local Markdown links in that record's Proof or Checks fields. `Verified@LeanLinked` works identically. The linked filter does not infer a link from a filename mention, traverse manuscripts, or validate external URLs or reviewed revision pins. Use the full inventory when the record links only indirectly to its certificate.
 
-Example:
+Each bounded row is a **record/source pair**, with the record blob and exact `lean_path`, `lean_blob` and revision-pinned `lean_url`. The `lean_transport` field is `plain` or `gzip`; for gzip, `lean_blob` is the tracked **archive** hash, not the decoded source hash. `linked_fields` identifies simple local links from the record's Proof/Checks fields, not whether those fields correctly describe the formal theorem. The response separately counts matching files, records, and dossiers; two questions in one dossier may share a file. Page with the same revision, query, controller semantics and `next_offset` (restart older plain-only inventories after this expansion). Sources outside the dossier, unclassified records, symlinks and other nonordinary entries are excluded. Both selectors share their metadata inventory within a bounded JSON batch.
+
+Example batch, with direct review leads and a compressed-archive check:
 
 ```json
-{"kind":"result-status","query":"Candidate@Lean","limit":10}
+[
+  {"kind":"result-status","query":"Candidate@LeanLinked","limit":10},
+  {"kind":"result-status","query":"Candidate@Lean:.lean.gz","limit":10},
+  {"kind":"result-status","query":"Verified@LeanLinked:FourPieceReview102.lean.gz","limit":5}
+]
 ```
 
-For a promising row, inspect the manuscript and Lean declaration, then use the existing [exact target dependency planner and strict statement audit](reproduction.md#automatic-dependency-closure-from-a-single-exact-target) with the returned commit/path/blob. A finite arithmetic bridge or helper lemma is not a formalization of the full open problem. File existence, a local link, or a successful Lean run does not establish original-statement fidelity, approved axioms, independent review, or novelty. No review or count is changed by this read-only lookup.
-
-[Archived catalog review and overlap tools](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/docs/research-lookup.md#candidate-review-leads-without-a-known-problem-slug) still apply to snapshots with those catalogs. They do not describe the live queue.
-
-## Proof revision checks
-
-Independent review applies to the actual proof and certificate blobs inspected, not automatically to later contents at the same path. Use the read-only [explicit review-pin audit](../scripts/check_review_pins.py) against a committed revision:
-
-```sh
-python3 scripts/check_review_pins.py
-python3 scripts/check_review_pins.py --rev <commit>
-python3 scripts/check_review_pins.py --include-details --issues-only
-python3 scripts/check_review_pins.py --expect <tracked-path> <full-blob-sha>
-```
-
-The optional `--include-details` applies the same one-hop whole-file detail scope to explicit pin checks. Historical account text may contain earlier checkpoints: a difference is a navigation/review lead, never an automatic verdict. `--issues-only` suppresses individual matching lines while preserving every summary count, nonmatch, missing target and separately reported historical URL. The manual repository-layout workflow uses both flags so forwarded evidence is audited without flooding logs with successful pin comparisons.
-
-
-The default scan checks the same six canonical indexes as research lookup for simple problem-local links immediately followed by an explicit full `blob` (or `exact blob` / `pinned blob`) SHA. It reports matches, differences and missing paths at the resolved revision, and exits nonzero for differences or missing files. Historical commit-pinned URLs are separately reported but not fetched, detached/abbreviated hashes and other prose are deliberately not inferred, and this is not a full review-coverage census. Repeat `--expect` for exact manually identified paths; combine it with `--rev` to inspect an available historical commit. Connector-only agents can compare `fetch_file`'s blob SHA at the same explicit commit with the recorded full hash.
-
-A difference is a revision handoff, not a proof rejection: keep the original reviewed version accessible (copy its exact Git blob into a clearly labelled historical evidence path if history may be pruned), link the earlier review to that version, and refer materially revised proof obligations to the author/reviewer or Critic. Do not silently transfer an ACCEPT to new proof text, or automatically change solution counts. For a planned revision of a currently tracked proof, the [atomic reviewed-blob archive operation](coordination.md#preserve-exact-reviewed-proof-bytes-in-an-atomic-checkpoint) preserves its exact old Git object and links in the same checkpoint without connector text transport. The archived path is evidence, not a new proof or a transfer of an ACCEPT to revised text. The audit and its five regression tests (`python3 scripts/test_check_review_pins.py`) are included in the existing **manual** layout diagnostics only; neither gates research or push/PR CI.
-
-The `current` selector of `catalogEntry` reads `results/current-findings-detail.md` at the requested revision. Root synthesis lookup reports its `entry-current-*` links; problem dossier, local lookup and explicit pin/link checks include the companion when present. It contains detailed continuations, not new catalog counts.
+For a promising plain row, inspect the manuscript and Lean declaration, then use the existing [exact target dependency planner and strict statement audit](reproduction.md#automatic-dependency-closure-from-a-single-exact-target) with the returned commit/path/blob. For gzip rows use the [standalone named/strict/inventory gzip audit](reproduction.md#exact-pinned-gzip-lean-sources-single-standalone-audit), with the tracked archive blob, not a decoded pin; the ordinary multi-module/batch audit does not accept compressed paths. A finite arithmetic bridge or helper lemma is not a formalization of the full open problem. File existence, a local link, or a successful Lean run does not establish original-statement fidelity, approved axioms, independent review, or novelty. No review or count is changed by this read-only lookup.
 
 ### Read exact historical proof text by recorded blob SHA
 

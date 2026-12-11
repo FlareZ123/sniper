@@ -51,16 +51,17 @@ def parse_query(query: str) -> tuple[str, str, str]:
     The legacy Status[:literal] syntax searches Checks only. Evidence
     searches Proof and Checks independently, never across their boundary.
     Status@Lean[:literal] searches tracked Lean paths in those dossiers.
+    Status@LeanLinked[:literal] restricts that inventory to local Proof/Checks links.
     Status@Portfolio[:relation] joins records to exact current portfolio rows.
     Status@ChecksAny:["literal", "alternative"] unions literal Checks matches.
     """
     head, sep, term = query.partition(":")
     status, at, field = head.partition("@")
     if (status not in ("Candidate", "Verified") or (sep and not term.strip())
-            or (at and (field not in ("Proof", "Checks", "Evidence", "Lean", "Portfolio", "ChecksAny")
-                        or (field not in ("Lean", "Portfolio") and not sep)
+            or (at and (field not in ("Proof", "Checks", "Evidence", "Lean", "LeanLinked", "Portfolio", "ChecksAny")
+                        or (field not in ("Lean", "LeanLinked", "Portfolio") and not sep)
                         or (field == "Portfolio" and sep and term not in PORTFOLIO_RELATIONS)))):
-        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal], @Portfolio[:relation] or @ChecksAny:[JSON literals]")
+        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal], @LeanLinked[:literal], @Portfolio[:relation] or @ChecksAny:[JSON literals]")
     if len(query) > 200 or any(ord(c) < 32 or ord(c) == 127 for c in query):
         raise ValueError("result-status query must be single-line text of at most 200 characters")
     if field == "ChecksAny":
@@ -160,7 +161,7 @@ def load_result_records(repo: Path, revision: str) -> dict:
 
 
 def load_lean_inventory(repo: Path, revision: str, records: list[dict]) -> tuple[dict, int]:
-    """Inventory ordinary tracked Lean source paths, without fetching their blobs.
+    """Inventory ordinary tracked .lean and .lean.gz paths, without fetching their blobs.
 
     Use exact dossier pathspecs in bounded batches. In particular, do NOT use
     ls-tree -l: that would demand unrelated blob sizes in a partial clone.
@@ -177,7 +178,7 @@ def load_lean_inventory(repo: Path, revision: str, records: list[dict]) -> tuple
             raise ValueError("incomplete Lean source tree listing")
         for entry in entries[:-1]:
             meta, name = entry.split(b"\t", 1)
-            if not name.endswith(b".lean"):
+            if not name.endswith((b".lean", b".lean.gz")):
                 continue
             mode, kind, oid = meta.decode("ascii").split()
             if mode not in ("100644", "100755") or kind != "blob" or not SHA.fullmatch(oid):
@@ -198,7 +199,7 @@ def load_lean_inventory(repo: Path, revision: str, records: list[dict]) -> tuple
 
 
 def lean_status_page(repo: Path, corpus: dict, query: str, status: str, term: str,
-                     offset: int, limit: int) -> dict:
+                     offset: int, limit: int, *, linked_only: bool = False) -> dict:
     """Page record/source pairs; file presence is not proof or statement fidelity."""
     revision = corpus["revision"]
     selected = [entry for entry in corpus["records"] if entry["status"] == status]
@@ -217,6 +218,9 @@ def lean_status_page(repo: Path, corpus: dict, query: str, status: str, term: st
         for path, oid in files[root]:
             if term.casefold() not in path.casefold():
                 continue
+            linked_fields = [field for field in ("Proof", "Checks") if path in linked[field]]
+            if linked_only and not linked_fields:
+                continue
             total += 1
             matching_records.add(entry["source"])
             matching_files.add(path)
@@ -231,13 +235,16 @@ def lean_status_page(repo: Path, corpus: dict, query: str, status: str, term: st
                 "url": base + quote(entry["source"], safe="/") + "#L" + str(entry["line"]),
                 "lean_path": path, "lean_blob": oid,
                 "lean_url": base + quote(path, safe="/"),
-                "linked_fields": [field for field in ("Proof", "Checks") if path in linked[field]],
+                "lean_transport": "gzip" if path.endswith(".lean.gz") else "plain",
+                "linked_fields": linked_fields,
             })
     issues = corpus["issues"]
     return {
         "schema": "sniper-result-lean-source-page-v1", "revision": revision,
         "record_tree": corpus["record_tree"], "kind": "result-status",
-        "query": query, "status": status, "field_selector": "Lean", "path_literal": term,
+        "query": query, "status": status,
+        "field_selector": "LeanLinked" if linked_only else "Lean", "path_literal": term,
+        "inventory_formats": ["plain", "gzip"],
         "direct_entries": corpus["direct_entries"], "parsed_counts": corpus["parsed_counts"],
         "unclassified_count": len(issues), "unclassified_examples": issues[:5],
         "skipped_nonordinary_lean_entries": skipped,
@@ -247,11 +254,13 @@ def lean_status_page(repo: Path, corpus: dict, query: str, status: str, term: st
         "total_matching_dossiers": len(matching_dossiers),
         "next_offset": offset + limit if offset + limit < total else None,
         "rows": rows,
-        "scope_note": ("Ordinary tracked .lean paths under dossiers of parsed records with the written status, "
+        "scope_note": ("Ordinary tracked .lean and .lean.gz paths under dossiers of parsed records with the written status, "
                        "at one exact commit; page units are record/file pairs, not distinct solutions. "
-                       "The optional literal filters paths case-insensitively. linked_fields reports only "
-                       "simple local Proof/Checks links to that path, not their revision or correctness. "
-                       "No Lean source was read or executed; existence does not establish theorem coverage, "
+                       "The optional literal filters paths case-insensitively. LeanLinked selects only pairs "
+                       "with a simple local Proof/Checks link; linked_fields does not validate the link's "
+                       "reviewed revision or correctness. lean_blob is the tracked Git blob (the archive, "
+                       "not decoded text, for gzip). No Lean source or archive was read, decoded or executed; "
+                       "existence does not establish theorem coverage, "
                        "kernel acceptance, statement fidelity, review status, or novelty. "
                        "Shared sources outside the dossier and unclassified records are excluded."),
     }
@@ -519,10 +528,11 @@ def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path
     fields = ("Proof", "Checks") if selector == "Evidence" else ("Checks",) if literals is not None else (selector,)
     if not 0 <= offset <= 1_000_000 or not 1 <= limit <= 20:
         raise ValueError("offset must be 0..1000000; limit must be 1..20")
-    if selector == "Lean":
+    if selector in ("Lean", "LeanLinked"):
         if repo is None:
             raise ValueError("Lean path lookup requires the pinned research repository")
-        return lean_status_page(repo, corpus, query, status, term, offset, limit)
+        return lean_status_page(repo, corpus, query, status, term, offset, limit,
+                                linked_only=selector == "LeanLinked")
     if selector == "Portfolio":
         if repo is None:
             raise ValueError("portfolio link lookup requires the pinned research repository")
