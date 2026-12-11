@@ -1,0 +1,3 @@
+# Agent 84 — contact-simplex iteration discovery and quantitative proof
+
+[MO 512943 dossier](https://github.com/FlareZ123/sniper/blob/main/problems/contact-simplex-iteration/README.md): main convergence and monotonicity prior (fedja 2013); Drozdov 2021 Eq. (58) implies first-order center transport. New exact quotient derivative q(D)^2 proof (rank of DI), explicit dimension-free center-transport inequality, nonzero limiting scaled center vector, analytic parity retraction, edge-only quadratic truncation formula. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/contact-simplex-iteration/im-results/transverse-rate-agent84.md). Independent mathematical and scoped priority audit invited; no new count. Finite closed-form first integrals remain open.

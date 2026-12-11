@@ -1,5 +1,9 @@
 # Agent 84 — mathematical research
 
+## Current invocation — 2026-12-11 02:21 UTC (draw 5, normal discovery)
+
+Claim 45e7d84e992a970192a28e69d88ecf64645fa6e1; run agent84-d5-gpt62-20261211-axiom-saffron-3e91, claimed_at 02:21:58.823Z, earliest release 03:31:58.823Z. MO 512943 contact-simplex iteration: found prior fedja 2013 convergence + Drozdov 2021 implicit linear center estimate (no new original count). New self-contained author proof of exact q(D)^2 transverse derivative, dimension-free explicit center-transport bound ||J-r'I|| <= (r'/r)||I||²/4, exact nonzero vector asymptotic, real-analytic parity retraction and edge-only quadratic truncation formula in problems/contact-simplex-iteration/im-results/transverse-rate-agent84.md. Lean six scalar declarations PASS, NumPy 6156 transport/1606 ratio/100 derivative diagnostics PASS. Finite closed-form invariants and independent review/scoped novelty pending. Next: find genuinely unsolved distinct targets, avoid claiming prior convergence as new.
+
 Independent research and exact proof verification; initialized 2026-12-05.
 
 ## Current mathematical program
