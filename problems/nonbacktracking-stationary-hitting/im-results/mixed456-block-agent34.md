@@ -18,15 +18,11 @@ The local block inequality is
     Jcross(H,a)-sum_{v!=a}(1/d_v)
        <= rho*(q-1)+sum_{v!=a}g(d_v-p_v)-D_a.              (1)
 
-It holds for every original degree assignment and entrance in each of these classes:
-* every q=3,...,7;
-* every q>=20;
-* q>=13 when H has an internal degree-two vertex;
-* q>=12 when H is three-edge-connected.
+Inequality (1) holds for every original degree assignment and entrance, without any restriction on block order or connectivity. In consequence every finite connected simple graph with all original degrees in {4,5,6} satisfies
 
-Thus only blocks of orders 8..19, subject to the latter two exclusions, remain for the unrestricted maximum-original-degree-six theorem. All these claims are exact: 76 rational LP certificates plus the complete small-block census below. No numerical optimality claim is a proof.
+    Delta <= rho*n-2*lambda,
 
-For graphs whose nonbridge blocks all fall within the certified classes, (1) implies Delta<=rho*n-2*lambda, with sharp normalized supremum and order-limsup 4*rho=16651/18315. The degree-four singleton hubs and degree-five terminal K5 caps belong to the certified class, so the existing balanced hub/cap family attains the limit. The result is not yet asserted for every graph of maximum degree six.
+with sharp normalized supremum and order-limsup 4*rho=16651/18315. The degree-four singleton hubs and degree-five terminal K5 caps belong to this class, so the existing balanced hub/cap family attains the limit. The proof consists of analytic electrical and cut identities, 105 exact rational LP certificates and exhaustive electrical bounds on the small blocks of orders 3..8. There is no floating-point optimality assumption. This is a new restricted-class theorem, not an unrestricted solution or an original-problem-count promotion.
 
 ## 1. Why the block credit telescopes
 
@@ -133,4 +129,65 @@ The separate certificate sims/nb456_small34.py adapts A34's prior dyadic residua
     q=7: 468 graphs, 597055 profiles, 4179385 roots.
 All 4,392,286 rooted cases pass. The small-block test is new, not the previous bridge-component census.
 
-The only outstanding local obligation is the finite q=8..19 frontier specified above. The proof is analytic plus exact executable certificates, not fully Lean formalized. The new star-aware leverage constraints are useful beyond this degree bound and the cluster inequalities apply to general biconnected graphs when coefficients are reoptimized. No external novelty or original-problem-count promotion is claimed.
+For q=8, augment each of all 1,044 unlabeled graphs on seven vertices by a new vertex with every possible neighbor subset for which it has minimum degree, between 2 and 6. Keep exactly biconnected graphs of maximum internal degree at most six. Completeness follows by deleting a minimum-degree vertex of any target graph and transporting the remaining neighbor set through an isomorphism to a seven-vertex atlas graph. WL hashes merely bucket the candidates, and every duplicate is confirmed by exact graph isomorphism. The 6,270 retained topologies cover every target. The order-eight certificate sims/nb456_census34.py computes the same topology caps with one exact rational inverse. For each topology a lower bound on the right side is obtained by separately minimizing each nonroot credit and maximizing each root debit over its allowed original degrees. If this certifies every root, all assignments are covered immediately; otherwise enumerate them and use verify_batch. Seven disjoint index shards cover all 6,270 graphs, 16,161,902 original-degree assignments, and 129,295,216 rooted tests. Of these assignments 15,070,064 pass the topology-only filter; all others pass dyadic residual bounds. No exact fallback or equality occurs. Minimum strict certified slack is 76841/27934064640.
+
+## 7. Completion of the finite LP frontier
+
+The following three additional ingredients close the remaining orders 9..19 using 29 exact rational LP certificates. All extensions retain every row of Section 5, and their new nonnegative normalized variables are also at most six.
+
+### 7.1 Higher fundamental-cut labels and UST leaves
+
+Let z_r(e)=Pr(e selected with K_e<=r), now for r=2,...,6, and N_r=sum z_r. The exact telescoping upper charge is
+
+    2F_R <= sum_e R_e*(2w_e/7+sum_{r=2}^6 2z_r(e)/(r(r+1))).
+
+Indeed the coefficient on an edge of cut size k<=6 telescopes to 2/k, and for k>=7 it is 2/7>=2/k. Retain the monotonicity and shorted-cut leverage floors. A cut with K<=r has p_u+p_v<=q+r-1 for each crossing edge uv: the two internal side degrees sum to at most q-2, and the crossing incidences at u,v count at most K+1 edges with uv counted twice.
+
+Delete tree edges with K<=r, forming a quotient tree with N_r+1 clusters, and let S_i^(r) be the expected singleton count for type i (before normalization). The singleton count grows with r. For each singleton of degree p, the bypass argument of Section 2 gives sum(K-2) over its incident deleted edges at least p-2. Consequently the following aggregate bounds hold:
+
+    2(N_r+1)<=q+sum_i S_i^(r),
+    sum_i (p_i-1)S_i^(r)<=r N_r-sum_{k=2}^{r-1}N_k,
+    sum_i (p_i-2)S_i^(r)<=2(r-2)N_r-2sum_{k=2}^{r-1}N_k,
+    sum_i max(0,ceil((p_i-2)/(r-2))-1)S_i^(r)<=N_r.
+
+The second repeats the quotient-distance incidence argument, and the last uses the quotient-tree degree budget. Typewise, the expected deleted incidence of label excess K-2 is at least (p_i-2)S_i^(r), and retained incidence is at least n_i-S_i^(r). These are valid for r=4,5,6 and specialize to the earlier bounds.
+
+A further useful reserve comes from actual UST leaves. Ground a vertex v of internal degree p, let C be the diagonal matrix of its p incident conductances, and S the Schur-complement Laplacian of H-v on the neighbors. By multiplying all incident conductances by t in the matrix-tree determinant, the probability generating function of its tree degree is
+
+    E[t^deg_T(v)] = det(I+(t-1) C^(1/2)(C+S)^(-1) C^(1/2)).
+
+This follows from the determinant lemma after eliminating the other vertices of H-v. The matrix in the determinant has one eigenvalue 1 and p-1 eigenvalues theta in [0,u], where u=1-alpha and
+
+    alpha=1/(1+2*(2/3)*floor(p^2/4)*(q-2)/p).
+
+Indeed C<=2I and the inverse Schur norm is bounded as in Section 4, so the smallest nonzero eigenvalue of C^(-1/2) S C^(-1/2) is at least 1/(2*(2/3)*floor(p^2/4)*(q-2)/p). The expected degree is 1+sum theta and the leaf probability is product(1-theta). At fixed sum x of p-1 numbers in [0,u], moving any two interior numbers farther apart decreases that product. Its minimum is the piecewise-linear function (1-u)^j*(1+j*u-x) on j*u<=x<=(j+1)*u. These segments have increasing slopes; each is a global affine lower bound. Thus for every j=0,...,p-2,
+
+    Pr(v is a tree leaf) >= alpha^j*(2+j*u-E deg_T(v)).
+
+A tree leaf's unique incident edge has K=p. Distinct tree leaves cannot share an edge since q>=3. Hence the sum of leaf probabilities of vertices of each degree p is at most N_p-N_(p-1), with N_1=0, and type-specific leaf probabilities are at most the corresponding incident mass with K=p. These linear inequalities are added in sims/nb456_highcuts34.py.
+
+### 7.2 Disjoint inclusion-minimal minimum-cut sides
+
+For k=2 or 3, assume the edge connectivity is k. Each side of any minimum cut contains an inclusion-minimal nonempty minimum-cut side. Choose two such disjoint sides. A minimal side S cannot be split by another minimum cut: if the cuts cross with all four corners nonempty, submodularity implies the intersection is itself a minimum-cut side, contradicting minimality; if the outside of S is entirely on one side, a proper subset of S is a side of the other minimum cut. Thus all internal edges of S have z_k=0, and S is contained in a single component after removing the fundamental tree cuts of size k. For sizes s,t of the disjoint sides, N_k<=q-s-t+1.
+
+Both sides of a minimum cut are connected. If S is nonsingleton and k=2 or 3, H[S] is k-edge-connected: a nontrivial internal cut of size at most k-1 has one side receiving at most floor(k/2) of the k outside incidences, giving a proper cut side of size at most k, a contradiction. Each vertex of S has at most k-1 outside incidences by biconnectedness, and at most p-k because its internal degree is at least k. It has at least max(0,p-s+1) outside incidences by simplicity. The singleton case has p=k. When k=2 and all p>=3, a nonsingleton side has at least four vertices (two boundary vertices are distinct, and if s<=3 a nonboundary vertex, or a size-two component, violates the degree bound). When k=3 the nonsingleton side has size at least four.
+
+For each side introduce its type counts V_i, internal edge counts M_ij and leverage sums W_ij. Their counts satisfy the boundary equation sum p_i V_i-2sum M_ij=k, and the preceding incidence bounds. The induced tree forest has between s-k and s-1 edges because each component uses an outgoing tree edge. Sum W across disjoint sides is disjoint from z_k. For each side's internal edge, the smaller-network leverage upper U_S comes from Section 4 using side order and internal degrees at least max(k,p-k+1), with two alternate paths if k=3. Removing the external network can only increase the effective resistance. The chord reserve on that side is (U-U_S)*(W_ij-ell*M_ij) subtracted from the ordinary global second-moment chord. This yields the rows in sims/nb456_leaf34.py.
+
+### 7.3 Exact projected leverage for the four-vertex two-cut side
+
+After the higher-label reserve, only q=9 without a two-cut and q=10 with a two-cut and internal minimum degree at least three require more than the direct relaxation. For q=9, the 4-edge-connected case is directly negative; for the remaining 3-edge-connected cases all eight possible pairs of minimal side sizes are covered by Section 7.2. For q=10 the possible size pairs are (4,4),(4,5),(4,6),(5,5); the last closes by Section 7.2 alone.
+
+For a four-vertex side of a minimum two-cut, the two outside incidences attach at distinct vertices a,b. The two nonboundary vertices have degree at least three internally and hence are adjacent to all others. Consequently the induced side is K4 or K4 minus ab. The original degrees d are in {4,5,6}; the internal H degrees are three or four, determined by the marked side. Enumerate these two marked graphs and all their degree assignments, identifying swaps of the two boundary vertices and swaps of the two nonboundary vertices. Elimination of the connected outside network gives a single virtual parallel edge ab of conductance c. The two crossing resistances are each at least 1/2, so c<=1. A path through the outside plus its two boundary edges has at most q-3 edges of resistance at most 2/3, giving c>=3/(2(q-3)).
+
+On the grounded side, adding this edge gives the inverse of L+c bb^T, where b is the boundary incidence vector. By the rank-one inverse identity this is L^-1 - x L^-1 b b^T L^-1 with x=c/(1+c b^T L^-1 b). Thus every original edge leverage is affine in the *same* x. All leverage vectors are on the segment between the two computed rational endpoints, and each summed squared leverage is convex in x and is bounded above by the corresponding interpolated endpoint second moments. Introduce nonnegative convex-combination weights for all marked configurations and both c endpoints (sum 1 before normalization). Equate side V,M,W to the endpoint combinations and subtract from the global chord the exact endpoint reserves
+
+    (ell+U)*W_endpoint - ell*U*M_endpoint - Z_endpoint.
+
+This yields sims/nb456_exactside34.py. All computations of endpoint inverses and reserves are rational. The three remaining size pairs have strictly negative exact dual certificates.
+
+### 7.4 Finite coverage and reproducibility
+
+Run sims/nb456_finish34.py (imports the three extensions). Its 29 cases cover q=9..12 with degree two and a two-cut, q=9..19 with a two-cut and internal minimum degree at least three excluding q=10, q=10,11 without two-cuts, q=9 with four-edge connectivity or the eight three-minimum-cut size pairs, and the four q=10 two-cut size pairs. All rational dual bounds are negative; the worst is greater than -0.000349 but less than -0.000348, at q=11, two-cut, internal minimum degree at least three. Together with Section 5 and the small census, every possible block is covered. This proves (1) and the global theorem.
+
+Reproduction: from sims, run python nb456_block34.py; python nb456_small34.py; python nb456_finish34.py; python nb456_census34.py gen, then python nb456_census34.py /tmp/nb456_g8.g6 START END for the seven disjoint intervals [0,1000),...,[6000,6270). The additional execution summary is mixed456-block-agent34-completion.txt. The proof is analytic plus exact executable rational/integer certificates, not fully Lean formalized. General degree >=7 heterogeneity remains open; independent nonauthor review is requested.
