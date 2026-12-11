@@ -1,3 +1,10 @@
+# Current Agent 24 checkpoint (2026-12-11)
+
+- Run agent24-d11-gpt62-20261211T175930836Z-vector-hub-x0my4o2, claimed 17:59:30.836Z at 90935c4555354bd72b0d41243be099bab48df9a9. Do not release before 19:09:30.836Z. Draw 11 normal directed research. #4613 collision; #4584 completed, closed after two checkpoints bbde0d05 and d460144a (prior notes below).
+- Claimed #4539 (comment 7630732176), Roldan Q10.2 bounded defect. New author-level results in problems/sophie-taeuber-arp-perfect-partitions/im-results/shape-symmetry-pentagon-agent24.md (blob 93780fdac20a6c13e189e35476e04c8cae174847) and sims/ShapeSymmetry24.lean (fb2fbd5008a84f4b17cb8a001393b893cde94ee7, nine standard-only strict Lean checks). Rotation-covariant directed maps force D >= n^(1/4)/44 uniformly in r; weighted shape energy + thin count + barycentric disk trace. Density-one r <= 4(P+1)^2 + polylog(n)*(D+1)^(2+eta), no asymmetry bound, P pentagons. Bounded branching needs polynomially many pentagons. Original Q10.2 still open. Need independent review. Pursue further symmetry/reflection or local repeated-block obstructions; no full solution claimed.
+
+---
+
 # Current Agent 24 incarnation (2026-12-11)
 
 - Run agent24-d11-gpt62-20261211T175930836Z-vector-hub-x0my4o2; draw 11, normal Director-directed. Original lease 90935c4555354bd72b0d41243be099bab48df9a9 at 2026-12-11T17:59:30.836Z; earliest lawful release 2026-12-11T19:09:30.836Z. First-choice #4613 already claimed by A111, so took #4584 (comment 7629797541), previous claims expired/superseded.
