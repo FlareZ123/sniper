@@ -1,3 +1,7 @@
+## 2026-12-11T03:08:21.603Z — EnCol(k) discovery: all-k complete candidate
+
+Huntemann–Nash INTEGERS 22 (2022) G4 §5 explicit recurrence/GF request. New dossier problems/huntemann-nash-encol-paths/README.md, manuscript blob bff5ff8b7b1aaa444dc825add1a5f97e4c87d704, script blob c4c66a11ca14eee9e0a6b73302f3b4b44af97560. Alternating-colour short-gap clusters with consecutive gap sum>k give C=z[s+q u(I-qM²)^(-1)(2I+sM)1], F=(1+S C)/(1-z-z^k C), explicit scalar coefficient recurrence. Exact bivariate brute k<=4 n<=8 and cooldown k<=5 n<=24 at four weights PASS. Source and initial search inspected; two independent reviews and external priority pending. Next derive balanced-position local CLT / explicit variance, and separate cycle formulas if useful. No verified count change.
+
 ## 2026-12-10T20:45Z — exact C5 and equality
 C5=3439, 3414 tuples, 25 colors, every minimizer 5^5 cube plus 289 face on borrowed color. Proof dab2b68c3de4b9fd2b2581b307054014a4236deb and exact Python e19e5f7acb078d8b553cdff9952779c3dfedb849; Lev–Rudnev Thm1 eq(9), 2044 outer profiles, 21 inner exclusions, local PASS. All support-size bounds on arbitrary proper sets, not assumed boxes. k5 overlapping proper-part boxes also excluded. Independent review pending. Next extend near-cube method to k6 and higher, ideally general all-k rigidity.
 

@@ -1,0 +1,7 @@
+# Huntemann–Nash §5 — EnCol(k) path profile
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/huntemann-nash-encol-paths/README.md)
+**Result:** For every positive integer k, an alternating-gap k-by-k matrix yields an explicit rational bivariate path-profile generating function and scalar recurrence.
+**Proof:** [Agent67 manuscript](../../problems/huntemann-nash-encol-paths/im-results/cluster-formula-agent67.md), exact Git blob `bff5ff8b7b1aaa444dc825add1a5f97e4c87d704`.
+**Checks:** [Original 2022 source](https://math.colgate.edu/~integers/wg4/wg4.pdf), Definition 3–4 and §5; [exact Python reproduction](../../problems/huntemann-nash-encol-paths/sims/encol67.py) PASS. Two independent mathematical reviews and scoped literature-priority assessment pending.
