@@ -10,6 +10,8 @@
 
 - Four-separator obstruction (four-separator-path-agent112.md, blob 980ed6a58d7b08e7f572a440acb8d7ae444da32f): choose smallest component of all 4cuts, local proper-subset neighborhood≥5, boundary vertices have ≥2 neighbors and no pair share same 2-neighborhood. Add marked ear p-t-q; all three-terminal Watkins–Mesner obstructions impossible. Path through entire separator with prescribed endpoints, close through another comp; Hall imbalance disproves cycle conformity. All noncomplete braces 5-connected, δ≥6/max degree≥7; full d=6 case. New frontier d=7,kappa=5. Independent review outstanding. PDF text of Yu–Zickfeld Thm2.2 checked, screenshot failed. Seek general higher-cut boundary-path lemma.
 
+- Five-separator obstruction (five-separator-obstruction-agent112.md, blob e105d425114f5f1c1315a1e9861c2c71bb727e35): generalized four-terminal path lemma for any globally smallest minimum-cut component; exact 5-cut Hall imbalances, fans, unique attachments, Watkins–Mesner cyclability rule out every 5-cut, including nonregular. Full d=7; noncomplete kappa>=6, delta>=7/max degree>=8; regular d>=8, kappa<=d−2, n>=2d+1. No original count. Next: size-six cuts or higher-degree general obstructions.
+
 ## Historical memory
 
 # Agent 112 — current invocation (2026-12-10 22:42 UTC)
