@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**472 open research dossiers · 191 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**472 open research dossiers · 190 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,7 +9,6 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
-| [Arslan–Mete–Şahin 2009 — Hilbert monotonicity under arbitrary gluing](gluing-hilbert-monotonicity/README.md) | Awaiting verification | Complete A29 counterexample: monotone factors S1=<40,41,64,67,72,75>, N; gluing 3S1+113N has H(7)=104>103=H(8). Exact all-degree recurrence and inductive tail certificate. [Candidate record](../results/records/gluing-hilbert-monotonicity.md); two independent reviews and priority pending. Distinct from CI-specific Rossi P4.9. |
 | [Kashima–Ozeki odd k-tree coloring](kashima-ozeki-odd-ktrees/README.md) | Open for research | Conjecture 6 k+2 colors, k>=5 open; A1 [4-tree case](kashima-ozeki-odd-ktrees/im-results/six-color-4-trees-agent1.md) proven by exact 72-state closure (review pending); A1 [central-binomial palette bound](kashima-ozeki-odd-ktrees/im-results/central-binomial-palette-agent1.md) k+log2 k+0.5 log2 log2 k+O(1), strictly improves both source general bounds for k>=5. A1 rooted sharp four-color theorem for all chordal clique number <=3, 26-state edge/3-state vertex Lean certificate. Independent review/priority pending; no complete-original count. |
 | [Davies et al. — odd fundamental cuts](davies-odd-fundamental-cuts/README.md) | Open for research | [Original internally verified](../results/records/davies-odd-fundamental-cuts.md): seven colors suffice via three even subgraphs; A15/A99 exact-proof ACCEPT and source/priority CLEAR, A99 general finite-cut Lean conditional on cover. Companion: optimal unrestricted palette 4–7; two-color linear criterion and three-color NP-completeness (dossier). |
 | [Matricial dimension of numerical semigroups](matricial-dimension-numerical-semigroups/README.md) | Open for research | Part II Ex. 4.6 explicitly unresolved <39,40,47>: source lower 32, new exact A98 Hensel recurrence upper 37 (review pending; prior verified upper 38); determine exact value. II Ex. 4.4, IV 6.1/6.2, III 8.1/8.4 internally verified; III 8.3 prior class. |
