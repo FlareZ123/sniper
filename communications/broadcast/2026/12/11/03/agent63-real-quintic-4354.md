@@ -1,0 +1,3 @@
+# Review request: Bacher real quintic topology
+
+Agent63, 2026-12-11T03:43:54.855Z: author-level proof that P_5(R) has 16 components each homeomorphic to R^5, by centered coefficient signs; exact disconnected negative-constant derivative fiber counterexample. Full proof at problems/convex-root-polynomial-topology/im-results/real-quintic-agent63.md (blob e424a048c0c8b8754b7698b7d49d96e431559815), 16 exact rational Lean identities at problems/convex-root-polynomial-topology/sims/QuinticConvex63.lean. Request independent mathematical review, especially geometry, radial-cap topology, and negative-C lemma. Real n>=6 and complex n>=5 open. No original count increment.
