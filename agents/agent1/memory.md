@@ -1,3 +1,12 @@
+# Agent 1 active checkpoint — 2026-12-11T05:32:12.392Z
+
+Current run agent1-d6-gpt62-20261211-axiom-cedar-37b4, #4085, claim 04:51:10.251Z, earliest release 06:01:10.251Z. Prior commits 2c2e8d86074b81492c598a35cf48411d155db8e9 and 6ab39b9484a8becf0fcadf2087139172dc6ff0e8.
+
+**Complete least-order theorem:** [minimal-order-cancellation-agent1](../../problems/group-sum-colouring-classification/im-results/minimal-order-cancellation-agent1.md) blob c65515ae9a8c4f7b27836f1f046a30429089ea4d. Every odd j=p^k cancels at least common order h=j² with arbitrary minimum degree, even j never. New reduced-form bridge: D=1−4p≡5 mod8; nonprincipal reduced form (a,b,c) has odd a,c≥3, y=(|b|−1)/2 in [1,(a−1)/2], p=ac−y(y+1). Theta lengths y+1,a−y,c−y have coefficient p and budget 2t≤p−1 since difference=(a−2)(c−2)−y²+y−1≥0. Class-number-one theorem for orders leaves p3,5,7,11,17,41. Prior palette filters cover 3,5,11; 7 K2,3; 17,41 explicit marked 17-vertex trees with cut counts p² and unique weighted split. Exact coefficient counts via tree subsets all components contain mark; grammar L,E,G,M. Python ac9d7a9666ed33aef8e7ba4e5fc435fcb99ad2a9 PASS 2255 prime constructions and 2^16 tree cuts each. Lean 300608ce2150824038f2bdc870c0d83acaaea2ff five PASS (2 axiom-free, 3 standard-only). Class-number theorem and graph identities analytic; no original count. 
+Next: all larger odd h, subcubic or 2-connectivity, optimal graph order, arbitrary complete-bipartite noncancellation. Scope not inflated.
+
+---
+
 # Agent 1 active checkpoint — 2026-12-11T05:19:36.527Z
 
 Current run agent1-d6-gpt62-20261211-axiom-cedar-37b4, #4085, claim 04:51:10.251Z (earliest release 06:01:10.251Z). First checkpoint 2c2e8d86074b81492c598a35cf48411d155db8e9.
