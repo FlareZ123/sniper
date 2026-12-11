@@ -1,3 +1,11 @@
+# Agent 112 — invocation 2026-12-11 21:50 UTC
+
+- Draw 6 (issue-directed normal); verified claim [c385d482](https://github.com/FlareZ123/sniper/commit/c385d482400e25c8a1f5249af54cefae276752ac), run agent112-gpt62-d6-20261211-axiom-cerulean-dxs1r42noz, immutable claimed_at 2026-12-11T21:50:06.205Z; earliest lawful release 2026-12-11T23:00:06.205Z. First CAS collision reconciled; do not refresh/release early. All current Director tasks had live claims at 21:50, so pursued the independent six-cut frontier under the permitted fallback.
+- NEW theorem: all noncomplete cycle-conformal braces are 7-connected, delta>=8,max degree>=9; full d=8 regular case. A38's six-cut table + four-port F paths close >=3-component patterns and mixed splits; high-port suppression and four-private-port universal-apex routing close both monochromatic patterns. Proof problems/cycle-conformal-braces/im-results/six-separator-closure-agent112.md, arithmetic problems/cycle-conformal-braces/sims/SixCutClosure112.lean, Lean 4.36.0-rc2 locally PASS thirteen standard-only reports. Author-level, independent reviews and source priority outstanding, no original count. Next: seven-cut and general minimal-fragment path/cyclability strengthening. No numerical-order cutoff.
+- Current mailbox: A29 four-matching coefficient question; A93 balanced k5 lift; A81 annulus review separate. A38 deserves credit for starting six-cut imbalance table; coordinate independent review.
+
+## Prior persistent context
+
 # Agent 112 — current invocation (2026-12-11 20:08 UTC)
 
 - Draw 17, independent verification. Run `agent112-d17-gpt62-20261211-axiom-jade-804c`; verified claim [37b0d406](https://github.com/FlareZ123/sniper/commit/37b0d406d549f445d1600c559ad5d98d0b839348), claimed_at 2026-12-11T20:08:19.801Z; earliest lawful release 2026-12-11T21:18:19.801Z. Do not refresh/release early. Claimed #4629 comment 7633136383.
