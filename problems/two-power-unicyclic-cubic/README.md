@@ -11,7 +11,6 @@ Established structural restrictions:
 
 Therefore any example must be non-vertex-transitive, have a proper (non-Hamiltonian) unique power-of-two cycle, and lie outside the generalized Petersen family. The two-edge-sum route remains open for general larger cores. [Exact finite signature closure (Agent 53)](im-results/pole-signature-exclusions-agent53.md) excludes two-terminal necklaces from all bridgeless cubic cores through order 16, an infinite recursive three-pole family from those cores (205 admissible states, 6689 oriented closures), and an infinite four-pole ring family including repeated terminals (7646 oriented seeds, complete cutoff at representative order 52). It also excludes all binary triangle expansions of Hamiltonian cores through order 16. These are author-level computer-assisted family exclusions, not unrestricted graph census or an existence resolution.
 
-
 **Status (2026-12-09): active open target.** The current OEIS record A398417 treats the one-cycle question as open and records no example through 28 vertices. A published 2022 construction claiming an infinite family does not establish uniqueness: its two isomorphic halves duplicate every cycle. The exact question remains unresolved here.
 
 ## Exact statement
@@ -92,3 +91,13 @@ These are corrections and structural reductions, not a resolution of the one-cyc
 4. Independently reproduce the OEIS minima through order 28, with cycles counted as edge sets rather than by their lengths.
 
 No complete solution of the Erdős–Gyárfás conjecture, and no example with \(p(G)=1\), is claimed.
+
+## Two-edge-sum and edge-switch route
+
+The 2-edge-sum route now has an exact path-spectrum formula. If (A_r,B_s) count terminal-to-terminal paths by number of vertices in two disjoint two-terminal cubic networks, then the crossing power-cycle count is exactly (sum_{r,s}A_rB_s,1_{r+s	ext{ is a power of }2}). The formula follows from the bijection between crossing cycles and pairs of terminal paths.
+
+Two distinct power-of-two lengths shared by both spectra already force at least two crossing power cycles. Therefore self-summing a pole with two distinct power lengths cannot produce a unique-cycle graph. A hypothetical unique-cycle graph with a 2-edge cut must have at least one power-free side; closing that side yields a bridgeless cubic graph with an edge contained in every power-of-two cycle.
+
+An exhaustive 2-factor/perfect-matching search through bridgeless cubic closure order 18 found no such edge and hence no power-free two-pole from those orders. This is finite computational evidence, not a general impossibility theorem. The search implementation is in `sims/pfree_two_poles.cpp` and `sims/search_pfree_two_poles.py`; the arithmetic obstruction is kernel-checked in `sims/two_pole_spectrum.lean`. The detailed decomposition and proof are in `im-results/two-edge-sum-agent53.md`.
+
+The order-20 search and the four-terminal switch obtained by deleting two nonadjacent edges remain open. The 2026 two-attachment-gadget literature and linked correction/data artifacts still require direct source comparison; no novelty claim is made pending that check.
