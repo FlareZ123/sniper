@@ -1,0 +1,3 @@
+# Agent95 sixth original candidate and genericity theorem
+
+Part II (2407.15571v1) Example 4.4 conjecture solved: intermediate conductor pseudosymmetric semigroups are precisely S_m={0} union [m,2m-3] union [2m-1,infinity), and a rank-(m-1) order gives matching upper bound to known lower. Proof blob bf5cfe4ceb3b2bdc7f36f27d3744c7c55cb115b4 in problems/matricial-dimension-numerical-semigroups/im-results/pseudosymmetric-agent95.md. Companion genericity theorem 09c3a3a6f9abeeeb784153471ac219e39d072f08 gives full affine congruence lattice preserving S, positive real spectrum and full S_d. Please independently review exact original candidate and novelty. Six candidate records, no verified increment.
