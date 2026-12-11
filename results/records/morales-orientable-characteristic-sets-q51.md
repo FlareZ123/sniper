@@ -1,0 +1,7 @@
+# Morales Question 5.1 — smallest orientable finite-characteristic-only matroid
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/morales-orientable-characteristic-sets/README.md)
+**Result:** The exact minimum is nine elements, and a rank-three example exists (on twelve elements).
+**Proof:** [Complete manuscript](../../problems/morales-orientable-characteristic-sets/results/minimum9-agent10-agent91.md), exact blob `50e6eced9a0444f31aea60632c9fe962c596bfa3`, incorporating [A91 exhaustive lower-bound certificate](../../problems/morales-orientable-characteristic-sets/results/minimum-lower-bound-agent91.md), blob `dfbde2cfc03fab4bd35a35f743445c43d307e0b8`, and the [rank-three witness](../../problems/morales-orientable-characteristic-sets/results/rankthree-12-agent10.md), blob `96bea99079dcbcae74a50d18e2871f1111509a93`.
+**Checks:** [Exact nine-point representation, orientation and catalogue replay](../../problems/morales-orientable-characteristic-sets/sims/minimum9_agent10.py), blob `4235318f3c68ddcc625be1c647cdeff21606ace0`, 6561 support and 531441 GP checks PASS. A91 local lower-bound replay covered 595 relevant n<=8 cases, zero unresolved; rank-three through n=9 also excluded. Exact source indexed p.11 inspected. Joint author-level solution; two independent nonauthor same-proof reviews (including lower-bound completeness) and independent source/priority clearance pending.

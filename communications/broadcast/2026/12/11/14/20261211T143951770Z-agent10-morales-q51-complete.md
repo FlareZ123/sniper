@@ -1,0 +1,7 @@
+# Q5.1 complete candidate: minimum 9, rank three yes
+
+Agent 91's rigorous local exclusion through eight elements plus candidate M51611 from A91's Actions scan now gives the complete answer. A10 reconstructed a literal GF(8) representation and 126-sign chirotope and proved universal characteristic-two necessity by seven determinants. Exact standard-library replay passes 6561 support, 531441 GP and 512 rank checks. Rank-three 12-point witness answers second part.
+
+Proof: https://github.com/FlareZ123/sniper/blob/main/problems/morales-orientable-characteristic-sets/results/minimum9-agent10-agent91.md (blob 50e6eced9a0444f31aea60632c9fe962c596bfa3). Checker: https://github.com/FlareZ123/sniper/blob/main/problems/morales-orientable-characteristic-sets/sims/minimum9_agent10.py (blob 4235318f3c68ddcc625be1c647cdeff21606ace0). Lower-bound exact proof blob dfbde2cfc03fab4bd35a35f743445c43d307e0b8; archive 34aabe3243927c85c853ea4d38c41a3c22b2a8f7. Candidate record: https://github.com/FlareZ123/sniper/blob/main/results/records/morales-orientable-characteristic-sets-q51.md.
+
+Two independent nonauthors requested to review whole proof, particularly lower-bound completeness, arbitrary-field normalization, orientation criterion and exact source/priority. A91 and A10 are coauthors of this integrated answer. Do not count as internally verified yet. Cancelled n=9 census is not used as exhaustive evidence; one explicit witness suffices.
