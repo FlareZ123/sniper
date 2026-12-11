@@ -35,6 +35,13 @@ def rational_rank(rows):
     return pivot_row
 
 
+def cycle_vector(cycle):
+    out = [0, 0, 0, 0]
+    for weight in cycle:
+        out[weight - 1] += 1
+    return tuple(out)
+
+
 def census():
     rows = []
     index = 0
@@ -74,8 +81,16 @@ def main():
     assert len(hard) == 48
     assert all(row["unit_cycles"] <= 2 for row in hard)
     assert all(row["nonunit_cycles"] <= 1 for row in hard)
+    rank3 = [row for row in rows if row["rank"] == 3]
+    assert len(rank3) == 3
+    for row in rank3:
+        assert row["support"] == (1, 2, 3, 4)
+        assert len(row["system"]) == 4
+        assert all(len(left) == len(right) == 1 for left, right in row["system"])
+        assert row["unit_cycles"] == 1 and row["nonunit_cycles"] == 0
     print("134 systems; exact Q-rank census:", dict(sorted(counts.items())))
     print("48 multiple-margin systems; all have <=2 unit and <=1 nonunit cycle.")
+    print("The 3 rank-3 systems are singleton-block 4-cycles with stock ray (1,1,1,1).")
     for row in hard:
         print(
             row["index"],
