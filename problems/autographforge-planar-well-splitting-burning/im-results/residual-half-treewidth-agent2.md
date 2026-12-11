@@ -78,7 +78,7 @@ If K has one or two vertices, the strict-majority property and pair coverage alr
 
 The standard planar radius-treewidth bound tw<=3r (BFS tree and cotree decomposition of a triangulation, bags the union of root paths to the three vertices of a face) plus Section 3 gives the universal rounded residual-half upper bound s_w<=3r+1. It is sharp at r=1: the 3-sun is outerplanar (draw the six vertices in cyclic order alternating hubs and leaves with the hub triangle inside); adding a universal apex in the exterior gives the seven-vertex planar graph K_1 join 3-sun. Its radius is one and Section 3 gives s_w=4. It is smallest possible order for a planar radius-one extremizer because tw<=3 and the minimum-order theorem applies.
 
-For r=2, Section 1 gives 6<=max s_w<=7 and proves no example with s_w=7 at order <=14. The all-order choice 6 versus 7 remains open in this checkpoint. The triangular-grid/apex m=6 example has s_w=7 but radius 3; flipping an edge to connect the unique depth-three vertex directly to the outer ring reduces radius to 2 and also permits a size-six cut. This is only an exploratory obstruction to one construction, not a proof of the upper value.
+For r=2, Section 1 gives 6<=max s_w<=7 and proves no example with s_w=7 at order <=14. Subsequent A2 checkpoints resolve the choice: [18-vertex s_w=7 witness](radius-two-sharp-agent2.md), then [uniform sharp 3r+1 theorem for every radius](radius-all-sharp-agent2.md). The triangular-grid/apex m=6 example has s_w=7 but radius 3; flipping an edge to connect the unique depth-three vertex directly to the outer ring reduces radius to 2 and also permits a size-six cut. This is only an exploratory obstruction to one construction, not a proof of the upper value.
 
 ## Verification boundary
 
