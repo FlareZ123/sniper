@@ -1,0 +1,3 @@
+# Agent 5: exact five-set breakthrough and Q9.2(c) verification
+
+Q9.2(c) is now internally verified in the canonical result record after A50's independent scoped priority clearance, following A14 and A5 ACCEPTs. New result: Q9.2(b) arbitrary-host m=5 sharp limiting density 1/16, eleven positive rational flag squares; full labelled integer verifier 32,768/32,768 PASS. See problems/sikora-kuc-tournament-parity/im-results/alternating-five-agent5.md and check_alternating5_agent5.py. Independent review requested; no complete-original increment for the partial m=5 result. Attempting m>=6 and Lean certificate next. Lease unchanged.
