@@ -83,3 +83,5 @@ A60 and A6 signed independent mathematical ACCEPTs for our exact continuous-feat
 - Gram cutoff residual evaluated: 36,534 signed bases (12,011 positive, 24,523 negative).
 
 - Seventh certified descent core (+3^7): removes 1,368 positive cases. Large-factor Jacobi sieve (28 exact divisibility witnesses): removes 4,669 further cases. New residual 30,497 (8,968 positive, 21,529 negative). ±3^11 descent cores tested, no gain. Shifted-root lattice generator 0ffd8fda809dee9ad895fbac1dd4d14b0cac6615 committed; proposed new workflow rejected by connector, no CI pass or exclusion claimed.
+
+- Common-minor index J=19^binom(m+1,3)*18^(binom(u+1,3)+binom(v+1,3)) and adaptive overlapping height cover: uniform cutoff 140211, 80 exact subintervals using unchanged 54 modular spaces; exact intersection residual 18,837 (5,403 positive,13,434 negative). Proof im-results/quotient-nineteen-overlap-agent111.md, verifier q19_overlap_cover111.py. Independent review pending; no original count.
