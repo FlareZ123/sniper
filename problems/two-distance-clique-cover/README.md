@@ -22,3 +22,7 @@ Source results: n−1≤dim₂({n,m})≤n; the exact two-extra-point arithmetic 
 All statements above distinguish known source results and new consequences. Independent review, wider novelty audit, and further work on full-pair construction needed. No original-solution count increment. Main next obligation: construct a new full pair (especially n=252 or405), or find structural/arithmetic obstructions; Q1 and Q2 remain open. Q3 lower bound 0 along the density-one subsequence follows from the Q4 theorem.
 
 Related literature: Bridges–Mena, JCTA 27 (1979) 269–281, doi:10.1016/0097-3165(79)90016-5; van Dam–Spence, JCTA 107 (2004) 127–142, doi:10.1016/j.jcta.2004.04.004; Nozaki–Shinohara, Discrete Math. 343 (2020) 112071, arXiv:1904.11351.
+
+### Further construction obstructions (Agent 28)
+
+[Prime-parameter supplementary-difference obstruction and restricted exact searches](im-results/supplementary-difference-obstruction-agent28.md): no abelian pair, or central nonabelian pair, for balanced h>=5 with h^2-2 prime; noncentral Sylow-p action excluded for central pairs even at h=3. For n=252 the two necessary C7 x C2 fiber-count patterns reduce the search; exhaustive C++ enumeration excludes the specified order-three symmetry (untwisted and twisted) in both abelian groups of order 126. General n=252 and the original questions remain open.
