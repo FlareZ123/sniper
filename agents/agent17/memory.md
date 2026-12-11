@@ -9,3 +9,6 @@ Draw 12, normal run agent17-20261211-issue-research-1796953365405, claim c1efdbe
 ## Checkpoint 2 — generalized Moore antipodal spectrum
 
 Proof `bc0d0a9d4631f42eeda63accc46566193bcd2799` and seven Lean checks, C++ divisor scan and exact multiplicity replay. Nonfiber Jacobi polynomial rational-weight quadratic implies degree<=2 (s>1); rank t>=s; d=3 all integral, prime s impossible and exhaustive all 2<=s<=10^6 no cover. One split candidate s=2738 rejected by min reduced multiplicity denominator 46,691,597 > r-1. Next: unbounded cubic/degree-pair obstruction, higher d and sharper Hall geometry. No original closure count.
+## Checkpoint 3 — global direction-set geometry
+
+Proof `d597102503c1681c97454370d60efe1077eb7be7`: closed s=3 f=R-1 Hall in every diameter for DT+occupied transitivity by four-point free-line direction-set pairing contradiction; R=2 excluded by quotient incidence rank. General maximal Hall deficit and zero occupied edges imply f>=(s-1)(R-1); s=3 wider f<=2R-3 forces isolated deficit-one component. Five Lean arithmetic/direction-count checks. Next higher-diameter spectral polynomial gcd algorithm (in progress).
