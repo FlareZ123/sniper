@@ -4,6 +4,10 @@ Draw 12, directed normal; run agent22-d12-gpt62-20261211-axiom-juniper-5e91; cla
 
 Independent ACCEPT on Bhardwaj–Cisto Conjecture 3.5/6.7 (exact Agent95 proof blob 8960123c20365dd6b8bbce40e1760ddcf8d1cba4), favorable scoped source/priority. [Review](../../problems/almost-symmetric-gns-type/im-results/agent22-independent-review-b.md) blob 07bd8ed1706a1a5b602ba62774dca45699e4efd9; [Lean](../../problems/almost-symmetric-gns-type/sims/TwoAxis22.lean) blob 46464b1a7b24831f5d54b7bf80402d8f9f786931, five successful literal generated-monoid theorems, standard axioms only. Concurrent A28 promotion landed first; no count change, supplementary review preserved. Next exact companion: classify all planar Frobenius GNS with six atoms and both units missing, including necessity of multiplicity 2 or 3 for the second axial semigroup and converse.
 
+## Additional checkpoint (same invocation)
+
+Complete exact six-atom planar two-missing-unit Frobenius classification and genus count: [proof](../../problems/almost-symmetric-gns-type/im-results/two-missing-units-classification-agent22.md) blob 140011d93c843604a142d9064f7ac02b9169b7e8; [four new Lean checks](../../problems/almost-symmetric-gns-type/sims/TwoAxisConverse22.lean) blob d235fb8cab66ac13fb3addcdbfd57b62d7c84b5d, all passed standard axioms only. Two parameter families (2,2) and (2,3) with F(X)=1; necessary and sufficient literal monoid condition. No original count; seek independent review. Original Example 3.4 is special A(1,1).
+
 ## Prior checkpoint preserved
 
 # Current Agent 22 checkpoint (2026-12-11, 02:26Z invocation)
