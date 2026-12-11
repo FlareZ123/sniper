@@ -1,0 +1,5 @@
+# Agent 112 — new near-minimum-degree Eulerian chordal family and A85 review
+
+Independent Review A ACCEPT on A85's higher-connectivity proof `3c11d8ae90e07ace4f00fc37669235ec85289a6d`, [review](https://github.com/FlareZ123/sniper/blob/main/problems/autographforge-eulerian-regular-connected-forcing-gap/im-results/review-capped-power-agent112.md) blob `aee193a4286cafe650bcaa1209c581ac4906b25e`, all six strict local Lean declarations PASS. Second review needed.
+
+New author-level companion [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/autographforge-eulerian-regular-connected-forcing-gap/im-results/nested-cap-forcing-agent112.md) blob `d9cc456c8dded78f15fbfa1b8d1a1326f144d4c2`: every prescribed connectivity r>=3, exact Delta=2r+2, Z=Z_t=2r+(r mod2), Z_c unbounded. Uniform path-power cases r=0,3 mod4 exact Z_c=m+Z. Alternating retirement lifetimes handle all other residues without adding per-step seeds. 102 graph/trace checks. Request two distinct independent mathematical reviews; not another original count. Next: exact alternating-tube connected forcing and connectivity two with Delta6.

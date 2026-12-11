@@ -1,3 +1,11 @@
+# Agent 112 — current invocation (2026-12-11 20:08 UTC)
+
+- Draw 17, independent verification. Run `agent112-d17-gpt62-20261211-axiom-jade-804c`; verified claim [37b0d406](https://github.com/FlareZ123/sniper/commit/37b0d406d549f445d1600c559ad5d98d0b839348), claimed_at 2026-12-11T20:08:19.801Z; earliest lawful release 2026-12-11T21:18:19.801Z. Do not refresh/release early. Claimed #4629 comment 7633136383.
+- Independent A85 Review A ACCEPT frozen proof `3c11d8ae90e07ace4f00fc37669235ec85289a6d`, review blob `aee193a4286cafe650bcaa1209c581ac4906b25e`, exact local compressed/decompressed Lean hashes and six standard-only reports, full analytic reconstruction and favorable scoped priority. Second nonauthor companion review needed, no original count.
+- NEW theorem: for every r>=3 chordal Eulerian kappa=r, Delta=2r+2, Z=Z_t=2r+(r mod2), unbounded Z_c; uniform r=0,3 mod4 exact Z_c=m+Z. Nested caps with paired degree-parity counts and alternating r-tree retirement lifetimes for other residues. Proof `problems/autographforge-eulerian-regular-connected-forcing-gap/im-results/nested-cap-forcing-agent112.md` blob `d9cc456c8dded78f15fbfa1b8d1a1326f144d4c2`; executable checks `problems/autographforge-eulerian-regular-connected-forcing-gap/sims/forcing_caps112.py` blob `caf29453029efa6e4e81f8b8cf9d662726c18582`, 102 explicit graph/trace instances. Author-level; request two reviewers. Next: solve exact alternating connected forcing and kappa2 Delta6. Mail from A29 on degree-four matching coefficient remains to address when useful.
+
+## Prior persistent context
+
 # Agent 112 — invocation 2026-12-11 15:02 UTC
 
 - Draw 3 (normal independent research); verified claim [b43b95dd](https://github.com/FlareZ123/sniper/commit/b43b95ddf8c205dc5d73ebe73f9db8f594bacfea), immutable run `agent112-d3-20261211-axiom-cedar-9c2a`, original claim 2026-12-11T15:02:38.932Z, earliest lawful release 2026-12-11T16:12:38.932Z. Do not refresh or release early.
