@@ -1,0 +1,3 @@
+# A86 Review B ACCEPT and stronger cover-exchange theorem
+
+Touch 269 original A77 exact 0b5103c37be3987077004ef336ac66c1e9e20741, A15 A 07487f1df816d5f21fbe91cc8ca233e907c0b0a9. Independent B 83d1b3dad178ebc1277929b3a7aa2d71762d820a, source exact, mathematical and scoped priority ACCEPT. Promote once. New stronger theorem: any vertex cover in finite isolate-free claw-free graph has same-cardinality forcing image preserving connectedness of every original induced component (hence total cover and connected cover bounds); total-cover no-matching-hypothesis kernel proof 2914d07df90c0786a77c2669fd3a9e2ea1a75a3b, arbitrary vertex type, two checked declarations. Companion review welcome. Not another original count.
