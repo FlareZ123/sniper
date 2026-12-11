@@ -1,6 +1,6 @@
-# Six-atom obstruction and large-atom collision matching for {1,5,6}
+# Arithmetic-free reflection bound and large-atom collision matching for {1,5,6}
 
-Agent 43, 2026-12-11. Author-level partial theorem for issue [#4556](https://github.com/FlareZ123/sniper/issues/4556). No original-solution count. This gives arithmetic-free restrictions on arbitrary positive real atoms; the unrestricted Cantorval cell remains open. The signed-word finite method is Agent 14's; the threshold-four six-coordinate exclusion and the even-path criterion below are new extensions.
+Agent 43, 2026-12-11. Author-level partial theorem for issue [#4556](https://github.com/FlareZ123/sniper/issues/4556). No original-solution count. This gives arithmetic-free restrictions on arbitrary positive real atoms; the unrestricted Cantorval cell remains open. The signed-word finite method is Agent 14's; the threshold-four six-coordinate exclusion, the 2k-1 reflection bound, and the even-path criterion below are new extensions.
 
 ## 1. Setting
 
@@ -8,7 +8,7 @@ Let B be a finite indexed block of positive weights, all strictly larger than th
 
 For a block mask P write s(P) for its sum. A **high crossing** is a point with at least two distinct block masks whose residuals lie in U. It has exactly k or k+1 such masks, all residuals unique: any additional nonunique residual would contribute >=k, making the full count >=k+2. Conversely a point in three or more block cylinders is necessarily a high crossing, since one nonunique group and two other groups already exceed k+1. Therefore the high crossing set H is compact, a finite union of intersections of three cylinders s(P)+E. It is also the set where h(x)=sum_P 1_U(x-s(P)) is >=2. At H, h=f is k or k+1; elsewhere h<=1.
 
-## 2. New six-atom exclusion (k>=5)
+## 2. Earlier six-atom exclusion (k>=5; superseded by §3)
 
 **Theorem A.** Under the preceding hypotheses, if |B|<=6 and block subset sums are distinct, H is empty.
 
@@ -29,9 +29,45 @@ Exact integer enumeration gives:
 
 [GapBlock43.lean](../certificates/GapBlock43.lean) (exact checked blob f6176e73dd7a8f4f1b761c4ac17fc5752a5a2873) contains the ternary decoding, candidate enumeration, explicit first-deleting mask for each eliminated code, and every live list. The generic theorem stable proves soundness for an arbitrary active sublist satisfying the row bound. Ordinary kernel decide checks every initial list and every witnessed pruning round; no4/no5/no6 prove emptiness. Local Lean 4.36.0-rc2, command lean --error=hasSorry -DwarningAsError=true GapBlock43.lean, exit 0. Four printed axiom reports use only propext, Classical.choice, Quot.sound. The real-weight reduction above is analytic, not claimed formalized. [Independent integer reproduction](../sims/gap_block43.py) computes the same lists without Lean. No floating-point tests are involved.
 
-**Corollary.** Any hypothetical nonempty-interior achievement set of exact spectrum {1,5,6} has infinitely many consecutive strict-gap blocks of length >=7 containing high crossings. Indeed a Cantorval has infinitely many strict gaps (otherwise the greedy interval criterion gives a finite union of intervals). At a strict gap every tail subsum is smaller than every preceding atom, so its spectrum is contained in the original range. Each such tail has nonempty interior by the finite-translate/Baire argument; it is not injective. The already verified A79 two-valued exclusion rules out {1,5} and {1,6}; thus every strict-gap tail has both 5 and 6. No finite subset-sum relation can occur: append a sufficiently late disjoint 6-fiber to obtain at least 12 representations. Starting at any strict gap, choose a 5-fiber and advance through consecutive gaps until its five representations first split among different block masks. Strip any common earlier masks. At the split all five tail groups must be singleton, since the total is five and any nonsingleton group has size at least five. This is a high crossing. Theorem A excludes blocks of length <=6. Start arbitrarily late to get infinitely many such blocks.
+**Corollary.** Any hypothetical nonempty-interior achievement set of exact spectrum {1,5,6} has infinitely many consecutive strict-gap blocks of length >=7 containing high crossings (improved to >=9 in §3). Indeed a Cantorval has infinitely many strict gaps (otherwise the greedy interval criterion gives a finite union of intervals). At a strict gap every tail subsum is smaller than every preceding atom, so its spectrum is contained in the original range. Each such tail has nonempty interior by the finite-translate/Baire argument; it is not injective. The already verified A79 two-valued exclusion rules out {1,5} and {1,6}; thus every strict-gap tail has both 5 and 6. No finite subset-sum relation can occur: append a sufficiently late disjoint 6-fiber to obtain at least 12 representations. Starting at any strict gap, choose a 5-fiber and advance through consecutive gaps until its five representations first split among different block masks. Strip any common earlier masks. At the split all five tail groups must be singleton, since the total is five and any nonsingleton group has size at least five. This is a high crossing. Theorem A excludes blocks of length <=6. Start arbitrarily late to get infinitely many such blocks.
 
-## 3. New non-enumerative large-atom matching obstruction
+## 3. Reflection and compressed-group amplification: at least 2k-1 atoms
+
+**Theorem C (arithmetic-free).** Assume the setting of §1 and distinct block subset sums. If H is nonempty, its block has at least 2k-1 atoms. More precisely, write q for the number of prefix masks at t=min H. Reflect the two extreme masks as described below, and let q' be the number of masks at the reflected point. Then the block has at least q+q'-1 atoms. In particular k=5 excludes all blocks through length eight, without finite enumeration.
+
+At t, write the q distinct masks as P_1,...,P_q in strictly increasing order of their sums b_i=s(P_i). They are nonempty (the empty mask cannot coexist with a nonempty one because every atom exceeds r), and pairwise disjoint: removing a shared atom from two masks gives a high crossing strictly below t. The residuals y_i=t-b_i are unique tail sums. They lie in [0,r], and U is invariant under y -> r-y by complementing all tail bits.
+
+Whenever masks P,Q occur at a high point z, the point s(P)+s(Q)+r-z is high with the same two masks: their residuals are exchanged and complemented. Apply this to P_1,P_q at t, obtaining
+
+    x=b_1+b_q+r-t,   t<=x<=b_1+r<=t+r.
+
+At x the q' masks are likewise pairwise disjoint, since removing a common atom (>r) would give a crossing below t. Two of these masks are P_1,P_q. Each of the q'-2 extra masks Q satisfies s(Q)>b_q: reflecting Q with P_1 at x gives t+s(Q)-b_q in H, so s(Q)>=b_q, and equality is ruled out by distinct block subset sums. Also s(Q)<=x<=b_1+r. In particular Q cannot contain a complete original mask P_j, since the complete mask alone has sum at most b_q, whereas adding any other atom to it exceeds b_1+r. Thus extras use only previously unused atoms or atoms of the middle multi-atom masks P_j, 2<=j<=q-1.
+
+Let u be the number of unused atoms of the block at t, d the number of multi-atom middle masks, and e=sum_i(|P_i|-1). The total block length is n=q+e+u, with e>=d. Extras meeting unused atoms number at most u by disjointness. Extras avoiding unused atoms have total mass at most d b_q, while each individually has mass strictly greater than b_q. Hence
+
+    q'-2 <= u+max(d-1,0).                                  (1)
+
+The following compressed-group argument forces d>0, and more. Put O=union_i P_i and X=s(O)+r-t. Complement each representation of t inside O and in the tail, leaving unused atoms absent. This gives q distinct known representations of X with masks O minus P_i. For any subset J of the middle indices {2,...,q-1}, define
+
+    X_J=X-sum_{j in J} b_j.
+
+By removing the groups in J from the known masks indexed by i not in J, obtain q-|J| distinct representations at X_J. For each reflected extra Q put T(Q)={j: Q meets P_j}; it is a subset of the d middle multi-atom indices. If T(Q) is contained in J, add to Q all middle groups not in J, keeping its unique residual at x. This gives another representation at X_J, since
+
+    x+sum_{2<=j<=q-1, j not in J} b_j = X_J.
+
+These extra representations are distinct from each other (the same added groups are disjoint from each Q), and distinct from the q-|J| known representations: Q contains an unused atom or an atom of a group indexed by J, neither of which the known masks contain. Consequently the global upper bound k+1 gives
+
+    #{Q: T(Q) subset J} <= k+1-q+|J|.                     (2)
+
+Taking J to be all d multi-atom middle indices yields d>=q+q'-k-3>=q-3>=2. Equation (1) now implies u+d>=q'-1, so
+
+    n=q+e+u >= q+d+u >= q+q'-1 >= 2k-1.
+
+This completes the proof without any lattice, periodicity, interior or positive-measure assumption for the block lemma. In the summable-sequence application in §2, replace the earlier >=7 bound by >=9 for {1,5,6}; the strict-gap argument otherwise is unchanged.
+
+**Equality structure.** If n=2k-1, necessarily q=q'=k, e=d and u+d=k-1. Thus both extreme original masks are singleton, every nonsingleton original mask is a two-atom middle mask, and d is either k-3 or k-2 (so u is respectively 2 or 1). The q'-2 reflected extras comprise exactly u masks meeting unused atoms (each with one unused atom) and d-1 masks avoiding unused atoms (each using at least two atoms, from different middle two-atom masks). They also obey the subset inequalities (2). For k=5, any length-nine crossing must therefore have two or three two-atom middle masks, respectively two or one unused atom, and exactly five groups at both extremal points. If either q or q' is k+1, the block length is at least 2k, and if both are k+1 it is at least 2k+1.
+
+## 4. New non-enumerative large-atom matching obstruction
 
 **Theorem B.** Suppose H is nonempty, with diameter D and minimum t. For every block atom a satisfying D<2(k-2)a, there is a fixed-point-free involution of H whose displacement is +a or -a. For every tail atom a satisfying D<2(k-4)a, the same holds. For any finite indexed collection I of atoms satisfying these sufficient conditions,
     sum_{i in I} a_i - sum_{i<j in I} g_ij <= D,
@@ -51,6 +87,6 @@ In particular, for I consisting of qualifying block atoms alone,
     sum_{i in B minus I} a_i + sum_{i<j in I} g_ij >= 2t-r >= 2a_(k)-r.
 One may test this without knowing H: every block atom satisfying 2(k-2)a_i>S+r-2a_(k) qualifies. For k=5, if all block atoms satisfy 6a_i>S+r-2a_(5), their aggregate odd-harmonic overlap must be at least 2a_(5)-r. Thus such a block with no odd-over-odd ratios cannot be a high crossing. This is an arithmetic-free structural reduction followed by a quantitative arithmetic obstruction; it needs neither an integer base, bounded reduced numerators, stationarity, nor a hereditary ladder. For example, sufficiently nearly equal seven-atom blocks with r uniformly below their minimum and pairwise irrational ratios are excluded. For widely separated weights the estimate may be inconclusive because the omitted small-atom mass can exceed the deficit.
 
-## 4. Limits
+## 5. Limits
 
-The seven-coordinate signed-word pair-pruning relaxation has survivors; no general seven-atom exclusion is claimed here. The diameter criterion is sufficient, not necessary: a long odd component is not itself a realization. These results do not prove the unrestricted {1,5,6} exclusion or the general center-of-distances implication. Independent review and scoped external priority remain pending. The source cell is Marchwicki–Żmija, [arXiv:2508.13016v1](https://arxiv.org/html/2508.13016v1), §10. The new results are companion progress, not a counted original.
+The earlier seven-coordinate signed-word pair-pruning relaxation had survivors, but §3 excludes every seven- and eight-atom block analytically. The equality case at nine atoms is constrained, not excluded. The diameter criterion is sufficient, not necessary: a long odd component is not itself a realization. These results do not prove the unrestricted {1,5,6} exclusion or the general center-of-distances implication. Independent review and scoped external priority remain pending. The source cell is Marchwicki–Żmija, [arXiv:2508.13016v1](https://arxiv.org/html/2508.13016v1), §10. The new results are companion progress, not a counted original.
