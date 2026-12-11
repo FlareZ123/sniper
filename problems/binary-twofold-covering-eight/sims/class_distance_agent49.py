@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact local class-distance Farkas exclusions, Agent49 2026-12-11."""
-from functools import reduce
+from functools import reduce, lru_cache
 from math import gcd
 from math import comb
 from itertools import product
@@ -28,7 +28,7 @@ def histograms(M):
  return sorted(out)
 
 from collections import defaultdict, Counter
-from itertools import combinations
+from itertools import combinations, combinations_with_replacement
 def compositions(n,k):
     if k==1:
         yield (n,)
@@ -65,7 +65,35 @@ def dualK(k,d,n=9):
     w=d if d%2==0 else n-d
     return sum((-1)**j*comb(w,j)*comb(n-w,k-j) for j in range(max(0,k-(n-w)),min(k,w)+1))
 
-def build_lp(M,ns,ins,w=None,profiles=True,squares=True):
+@lru_cache(None)
+def graphical(d):
+    d=sorted(d,reverse=True)
+    if sum(d)%2:return False
+    return all(sum(d[:k])<=k*(k-1)+sum(min(k,x) for x in d[k:]) for k in range(1,len(d)+1))
+
+def add_square_consistency(lp,types,prof,tau):
+    rows=defaultdict(list)
+    for i in types:
+        for jidx,j in enumerate(types):
+            for k in types[jidx:]:
+                # canonical neighbor type order
+                pair=tuple(sorted((j,k)))
+                for p,n in prof[i]:
+                    val=n[j]*(n[k]-(j==k))//(2 if j==k else 1)
+                    if val: rows[(i,*pair)].append((p,-val))
+    # enumerate square words by sorting opposite type pairs and dihedral equivalence
+    pairs=list(combinations_with_replacement(types,2))
+    for ix,(a,c) in enumerate(pairs):
+        for b,d in pairs[ix:]:
+            # all four types, cyclic a b c d
+            if tau==0 and ((a[0] and c[0] and (a[1]%2!=c[1]%2) and (not b[0] or not d[0])) or (b[0] and d[0] and (b[1]%2!=d[1]%2) and (not a[0] or not c[0]))):
+                continue
+            key=("square",a,b,c,d)
+            for x,y,z in [(a,b,d),(b,a,c),(c,b,d),(d,a,c)]:
+                rows[(x,*sorted((y,z)))].append((key,1))
+    for key,terms in rows.items():lp.row(terms,0,label=("squareconsistency",*key))
+
+def build_lp(M,ns,ins,w=None,profiles=True,squares=True,square_consistency=False):
     # ins counts in F for z>0; outside determined. 
     E=9*M-512; maxz=len(ns)
     N={(1,z):ins[z-1] for z in range(1,maxz+1)}
@@ -132,6 +160,9 @@ def build_lp(M,ns,ins,w=None,profiles=True,squares=True):
                 if (aa+uh)%2!=i[0]:continue
                 if tau==0 and squares and i[0] and (any(c and bb>1+j[1] for c,j in zip(fc,F) if j in HF) or any(c and aa>1+j[1] for c,j in zip(fc,F) if j in L)):continue
                 nn=dict(zip(F+U,fc+uc))
+                if square_consistency:
+                    deg=tuple(sorted(2+j[1]-i[0] for j in types for _ in range(nn[j])))
+                    if not graphical(deg):continue
                 key=("p",i,fc,uc);P.append((key,nn))
                 if i[0]:
                     dh.append((key,sum(c*max(0,bb-(1+j[1])) for c,j in zip(fc,F) if j in HF)))
@@ -148,6 +179,8 @@ def build_lp(M,ns,ins,w=None,profiles=True,squares=True):
     for ix,i in enumerate(types):
         for j in types[ix:]:
             lp.row([(k,n[i]*(n[j]-(i==j))) for P in prof.values() for k,n in P]+[(A(2,i,j),-2)],0,label=("pairs",i,j))
+    if square_consistency:
+        add_square_consistency(lp,types,prof,tau)
     return lp,N
 
 def find_exact_cert(lp, weights=None):
@@ -203,7 +236,7 @@ def targets():
     assert len(hs) == 37
     for idx,(Q,ns,s,T,feas) in enumerate(hs):
         for tau in sorted({t for w,t in feas}):
-            if tau and Q > 102:
+            if tau and Q > 106:
                 continue
             ws = [w for w,t in feas if t == tau]
             for out in product(*(range(min(n,tau//j)+1) if j<4 else range(1)
@@ -224,7 +257,8 @@ def main():
     output={}
     counts=Counter()
     for key,ns,out,ws,Q,tau in targets():
-        lp,N=build_lp(62,ns,tuple(a-b for a,b in zip(ns,out)),ws)
+        lp,N=build_lp(62,ns,tuple(a-b for a,b in zip(ns,out)),ws,
+                      square_consistency=key in {"16:2,0,0,0","17:2,0,0,0","18:2,0,0,0","18:2,1,0,0"})
         if args.verify:
             sparse=saved[key]
         else:
@@ -240,7 +274,7 @@ def main():
         verify_certificate(lp,sparse)
         output[key]=sparse
         counts["tau0" if tau==0 else "low-Q positive tau"]+=1
-    assert counts=={"tau0":37,"low-Q positive tau":17},counts
+    assert counts=={"tau0":37,"low-Q positive tau":55},counts
     if args.verify:
         assert set(saved)==set(output)
     if args.write:
