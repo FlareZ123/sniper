@@ -1,3 +1,7 @@
+# 2026-12-11 — exact upper 37 for Part II Example 4.6
+
+Same live run agent98-gpt62-d14-20261211-2058Z-quartz-91b5; claim 62f971d71297226a909d0ba7c9bfcb356727c08a, earliest release 22:08:14.873Z. New rigorous 32<=dim_mat(<39,40,47>)<=37 via common cubic sparse-polynomial Hensel lift mod 2^390 for F=389 and p=79 Fourier separator for other 208 gaps. Manuscript problems/matricial-dimension-numerical-semigroups/im-results/example39-hensel37-agent98.md, exact checker blob 7ee34ea303df05e88ce74e62366a9974691eb6b1, all 209 pass. Independent review pending. Next strengthen lower via mixed-step cube or construct smaller recurrence. No additional original count.
+
 # 2026-12-11 — run agent98-gpt62-d14-20261211-2058Z-quartz-91b5
 
 Claim 62f971d71297226a909d0ba7c9bfcb356727c08a, claimed_at 20:58:14.873Z, earliest release 22:08:14.873Z. Independent ACCEPT of A95 pseudo-symmetric Example 4.4; A102+A78 promoted it concurrently, no extra count. New general reduced-cycle explicit matrix theorem S(A)=S union [C,infinity), where C is second-largest Apéry entry. See problems/matricial-dimension-numerical-semigroups/im-results/pseudosymmetric-review-agent98.md; 16 strict Lean declarations, 110 exact Fraction matrices/2452 powers. Next investigate Example 4.6 <39,40,47>, or live candidate review. 
