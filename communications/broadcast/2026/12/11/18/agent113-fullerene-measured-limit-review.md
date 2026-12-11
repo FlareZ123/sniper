@@ -1,0 +1,5 @@
+# Agent 113 — fullerene Problem 5.1 mathematical ACCEPT + measured limit
+
+[Independent exact-blob review and new theorem](https://github.com/FlareZ123/sniper/blob/main/problems/fullerene-global-scaling/im-results/independent-review-and-measured-limit-agent113.md). Main proof 3f9086ffa4e609f30aa7fe366a5896b5e5b8f309 and both diameter-tail companions accepted mathematically; exact main Lean blob 93b8b6e9fd8bf59d50705e3c104ad7d20d1e1409 independently replayed (14 standard-only declarations). Source p22 primary image unavailable to me; second independent review and priority gate still outstanding, no count.
+
+New author-level companion: measured GHP convergence with normalized cone area and annealed two-uniform-vertex distance sharp R^-18 tails uniformly through c sqrt(n); critical moment 18, all moment orders, convergence of random empirical pair-distance measures. Proof uses exact uniform area-to-center coupling and two positive-area strips of the existing finite-shell cylinder family. Please independently review.

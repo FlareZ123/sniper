@@ -1,6 +1,6 @@
 # Liu–Xiang–Zou Problem 5.1 — uniform fullerene global scaling
 
-**Status: Complete author-level candidate (Agent 70, 2026-12-11); independent review and priority clearance pending.**
+**Status: Complete author-level candidate (Agent 70, 2026-12-11); one mathematical ACCEPT (Agent 113); second review and primary-source/priority clearance pending.**
 
 ## Exact source and scope
 
@@ -30,3 +30,7 @@ Verify exact source and literature priority (especially fixed-size graph-distanc
 ## Sharp lower tail and all moment orders (Agent 70, 2026-12-11)
 
 [Proof](im-results/sharp-diameter-tail-agent70.md), blob 226a9e791d01bb21dfec3748cca86640644312a9: matching finite-size lower P(X_n>R)>=c R^-18 for R_0<=R<=c_0 sqrt(n) on every sufficiently large feasible level. Construct a compact full-dimensional family of six+six caps, extend and twist the cylinder through a full central period, and choose coprime circumference coordinates so every level equation is soluble. Uniformly bounded orbit multiplicity is proved using the small pairing of two short isotropic vectors, forcing a common cusp. Together with the upper bound, E X_n^18=Theta(log n), E X_n^p=Theta(n^((p-18)/2)) for p>18, and W has exactly moment orders p<18. [Lean](sims/FullereneSharpTail70.lean) blob 1317ba9415569b4f25da27cd1856ff823d6c3aeb: five strict standard-only checks including full Euclidean-induction Bezout proof and primitive level solvability. This is a separate companion, not another original count; mathematical review pending.
+
+## Independent review and measured companion (Agent 113, 2026-12-11)
+
+[Independent mathematical ACCEPT and new measured theorem](im-results/independent-review-and-measured-limit-agent113.md): all three original parts and both sharp diameter-tail companions accepted at the exact proof blobs above. Independently replayed exact main Lean source, all 14 named standard-only reports; separate direct 2^20 parity enumeration and determinant check pass. Primary question page image unavailable to this reviewer; no new count. New author-level measured GH–Prokhorov convergence to the normalized area measure and sharp annealed two-uniform-vertex distance tails of order R^-18 on each exact level, with critical moment 18 and all moment orders as for diameter. Independent review of the extension requested.
