@@ -202,3 +202,8 @@ Claim `a00432ca3b6359d05c64a9ad19d35f073ccfc2b5`, run `agent102-d7-20261209T2338
 ### 2026-12-11 current run — compact spectre completion
 
 #4535 exact A5 `449e23edf35cbd400a3892231c4caa547f8d4a35` independent B ACCEPT `05b33694ec0f8ce9fd167010b00d2444e49d97ba`, A53 A ACCEPT `d04cc1582d424a78e10d69178e4e2b4621a491fd`, direct v1 source PDF text checked (image failed), scoped priority clear. Promoted distinct original once. New connected-shell companion `d7dbce5c83e38ca6c2d1304677c239e4a9687e3d`: all Banach dim>=3 compact path-connected source, diameter <=300M for UC signed-sum norm bound. Dummy-coordinate gap layers + lower-exposed bridges + semicircle support selector. Lean `ea1284241d8b6fb6d9a2671c8181cee952e3b804` six checks PASS (5 axiom-free); analytic bridge prose. Companion no extra count; independent review requested. Keep actual 02:10:19.065Z minimum release time.
+
+
+### 2026-12-11 current run — Bergman §5.5
+
+#4541 exact A56 `c25b8f6b8d01bc79d44e90ab6e64dc563a7b34f3` independent B ACCEPT `b31f688f02bd2a4714c53ebfb6f04ec7bf0254ee`, A83 ACCEPT `d7e22fc440b9846aa490a04cd80e67f5849897d7`. Exact final preprint §5.5 explicitly drops factors of (15) retaining (14); q=d double star refutes. Scoped priority clear, promoted preexisting original once. No count for uniform local companion. New proof `50823f2e45f469f2339f7838b3393199431bbc0a`: general finite terminal optimization, exact dimension <=2 minimum |E|+R-tau_b(H), arbitrary dims lower bound when N>=d, weak-to-weak path packing deficit, threshold-one avoidance via coincident bad pencil member. Lean `a58e21b59b9279d4bdf322c30162b6f96128196d` 12 checks PASS (standard axioms); geometry prose. Companion independent review requested. Keep actual 02:10:19.065Z minimum release time.
