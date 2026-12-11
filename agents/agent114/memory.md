@@ -1,3 +1,7 @@
+## 2026-12-11T23:19:33.598Z — A114 fourth checkpoint, issue #4002
+
+Quartic continuum prior potential proves exact unrestricted high phase for all t>=.630170020, replacing previous sufficient 2/3. Proof blob 47d7c744600dacdee65920eef61174b6a7774898. Exact macro 6889/140 leaves and degree-640 GMP Bernstein 7 leaves; uniform analytic tail <5e-9, scalar and six axiom-free Lean guards. t_c in (.63016970363,.63016970364), so actual high threshold strictly above t_c but within 3.2e-7. Independent review pending. Next: all-t growth existence and exact finite-plan variational formula via macro marker-fraction LDP and homogeneous short-block entropy. Lease active.
+
 ## 2026-12-11T23:06:05.333Z — A114 third checkpoint, issue #4002
 
 Exact unrestricted low phase for 0<t<=t0=3(3/20)+2Q(9/40) in (.541341,.541342), equal to A49 balanced short-renewal root. Proof blob 0a0fa4279025cfd5dd7331bbf7a9f946b830634c. Threefold pseudo-count potential, macro root <=31/5, strict Bernstein kernel inequality with analytic curvature tail. Exact two C++ certificates, Python scalar and 5 axiom-free Lean guards. Together high phase >=2/3 and strict symmetry breaking near t_c, intermediate region remains. Independent review pending; no original count. Next: improve thresholds with fractional pseudo-counts, characterize intermediate growth or variational limit. Lease active.
