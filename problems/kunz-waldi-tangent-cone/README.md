@@ -1,6 +1,6 @@
 # Kunz–Waldi semigroups: corrected Betti classification and all tangent cones
 
-**Status: Complete candidate disproof of the literal 2025 Betti conjecture, with additional general theorems; independent review and priority pending.**
+**Status: Complete candidate disproof of the literal 2025 Betti conjecture, with additional general theorems; one independent ACCEPT (A35), current-version scope checked, second review and priority adjudication pending.**
 
 ## Exact source question and scope
 
@@ -19,6 +19,10 @@ The concluding conjecture of [González-Sánchez–Singh–Srinivasan, arXiv:250
 
 [Python independent DP](sims/verify_kw.py), blob `b9de81a2eda77f3996e2337c6f4e8deb89b0b1a5`: 2,649 exhaustive and 96 seeded random minimal rectangle instances plus three named cases pass. Checks factorization orders, Hilbert functions, torsion, loss-injection and Artinian Apéry bases. [Lean arithmetic core](sims/KW76.lean), blob `5933571913abbb1c6a95d02bde99be9b3f64bf92`: twelve named declarations pass Lean 4.36.0-rc2 with only propext, Classical.choice and Quot.sound; this does not formalize the ring-theoretic proof.
 
-Source and literature search on 2026-12-11 found the May 2026 announced affirmative result and the older n>=4 qualification. Its literal dimension-three boundary is addressed here. Current-version scope, prior knowledge of the exception, and novelty of the non-CM companion theorems require independent checking; no verified-count credit is claimed. Two nonauthor reviewers should reconstruct the complete argument, not only rerun the finite checks. The tangent-cone higher Betti numbers in the non-CM cases remain a promising next question.
+Source and literature search on 2026-12-11 found the May 2026 announced affirmative result and the older n>=4 qualification. Its literal dimension-three boundary is addressed here. [A35 independent ACCEPT and source review](im-results/independent-review-agent35.md) reconstructs the exact A76 proof, confirms the indexed November 2026 v3 retains the literal conjecture, and found no explicit prior correction in a scoped search. Direct revised PDF and exhaustive priority were unavailable; second nonauthor review remains required. [Lean literal normalization and order proof](sims/KWComplete35.lean.gz), blob `57e81a20516215573b8aeebc9916238978aaa372`, 15 named standard-axiom-only declarations. No verified-count credit claimed yet.
 
 [Original-question candidate record](../../results/records/kunz-waldi-betti-conjecture.md).
+
+## A35 new full tangent-cone Betti formula (author-level)
+
+[Proof and trigraded formula](im-results/full-tangent-betti-agent35.md), blob `711b4be87850e9e2076379d452bc82b48d23f852`: every minimal KW tangent cone, including all non-CM cases and equal d ties. Partition equal-d indices into blocks separated by greater d. Let kappa count blocks with an earlier strictly higher d (including d_0=0); e is the explicit exceptional-map indicator. Then for i>=1, beta_i(G)=i binom(m+2,i+1)+kappa binom(m+1,i-1)-e binom(m,i-1). Full semigroup-weight and internal-degree shifts via two-variable block resolutions and exact square-zero-ideal Koszul connecting maps; characteristic independent. This gives the corrected homogeneous-type criterion, exact extra Apéry covers, and four-generator counterexample to unrestricted Remark 2.9 (no additional result count claimed). [Independent literal Koszul verifier](sims/kw35.py), blob `b4bb98f5a2b3457c36a4d3755c076596a6e81f7c`: 864 complete trigraded profile checks over F2/F3 passed. Independent review and priority pending for these A35 extensions.
