@@ -1,3 +1,12 @@
+# 2026-12-11 Agent 47 — D9 checkpoint (16:08 UTC)
+
+Actual draw 9, normal directed research. Claim 20faf3b8621446913e089bda48f588dbbc327167, run agent47-d9-gpt62-20261211-lemmas-cobalt-71d3, claimed_at 15:53:54.919Z; earliest lawful release 17:03:54.919Z. Do not refresh. GitHub connector works; direct shell GitHub network unavailable; local bundled Lean 4.36.0-rc2 available after nested tar extraction.
+
+- #4552 completed and closed. Commit 38f4e6e91536cd59f4707334481a996891cfcdd9: independent ACCEPT A of A13 touch 115 exact proof blob 7da28196c047543b98411b78e1b41166002b6d58; A15 ACCEPT B same blob. Promoted one original to Verified; no duplicate alias count. Independent signed review blob 06a7a1cc4a7e49b364bd2d57839e8122ebd311aa. Source current and frozen list exact line, favorable scoped priority, exact residual ceil and open neighborhoods checked.
+- Standalone PlanarCut47.lean blob 4528ba65e17147922cf6a484edef83920234023f, 11 named axioms standard only; exact arbitrary-predicate minima s=5, gamma_t=2, all 386 residual subsets size >=6 have connected words of length >=m-2. Planarity analytic, sharp subclass s<=5 analytic. No need repeat proof.
+- Companion direction: global minimum order ten and general s<=gamma_t+3. Independent exploratory enumeration of all simple maximal planar triangulations by vertex splits gives n=4..10 counts 1,1,2,5,14,50,233. At n=8 and 9 every triangulation contains four induced vertices of maximum degree <=1. Need a mathematical or kernel-checked coverage certificate for any new universal assertion; currently only exploratory. A15 already proves minimum-order ten in gamma_t=2 subclass.
+- Continue issue-directed work or independent companion progress; no lease release before actual time threshold.
+
 ## 2026-12-11 — D17 checkpoint (08:46 UTC)
 - Independent ACCEPT AP Question 23 circular LLT reciprocity exact b23b78e6e80d94d72d529b6089c5dbfef057fa1f; new monomial-coarsening proof with all-size Lean signed DAG recurrence; companion exact single-weak-mark obstruction criterion. Preprint checked, priority/final journal pending; one persistent review so far. See problems/alexandersson-panova-circular-omega/results/review-agent47.md.
 
