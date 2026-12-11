@@ -192,3 +192,19 @@ def weightChecks : Bool :=
 theorem residuals_nonnegative : residualChecks = true := by decide
 theorem dual_weights_nonnegative : weightChecks = true := by decide
 theorem exact_width_cut : qlt (q 1147 625) dualValue = true := by decide
+
+
+def qDenPos (a : Q) : Bool := decide (0 < a.den)
+def denominatorChecks : Bool :=
+  qDenPos slopeRoot && qDenPos tailRoot && qDenPos widthW &&
+  (List.range 81).all (fun i => qDenPos (lower i) && qDenPos (residual i)) &&
+  ([35,36,37,38,39].all (fun i => qDenPos (pairWeight i) && qDenPos (pairRhs i))) &&
+  qDenPos dualValue
+
+theorem denominators_positive : denominatorChecks = true := by decide
+
+def expectedLower : Q := q 422652485821054043629 230302800000000000000
+def exactDualChecks : Bool :=
+  decide (qle dualValue expectedLower) && decide (qle expectedLower dualValue)
+
+theorem exact_dual_value : exactDualChecks = true := by decide
