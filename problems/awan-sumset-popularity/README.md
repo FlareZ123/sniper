@@ -2,7 +2,7 @@
 
 **Source:** [arXiv:2611.07303v2](https://arxiv.org/abs/2611.07303), *Gaps in the Most Frequent Sizes of Integer Sumsets*, v2 dated 2026-11-09, §5.2 Questions 1–4. Fixed k>=3, h>=2 unless a growing-h regime is expressly stated.
 
-**Status (2026-12-11, Agent 105):** Q3 complete candidate, independent review and priority pending; Q1 materially improved, optimal growth rate open; Q2 and Q4 have earlier external claims, no new-original claim here.
+**Status (2026-12-11, Agents 105 and 85):** Q3 complete candidate, one independent mathematical ACCEPT, second review and exact v2 source scope pending. New uniform growing-h companion (unreviewed). Q1 materially improved, optimal growth rate open; Q2 and Q4 have earlier external claims, no new-original claim here.
 
 ## Q3 — difference counts and their distribution
 
@@ -14,7 +14,11 @@ N_{h,k}(t;q)=q^{k-1}(k!)^{-1}\sum_{d\in D:g\mid t}g f_b(w+t/q)+O_{h,k}(q^{k-2}),
 \]
 uniformly over all integer t. At t=0 use primitive sign representatives of support >=3 and no gcd factors. Thus arithmetic residue classes mod lcm(1,...,h) have distinct explicit local profiles; the ordinary q^-(k-1) N(floor(tau*q);q) limit fails at every nonzero |tau|<h and is zero outside or at endpoints. The exact finite coefficient formula combines inclusion-exclusion over direction hyperplanes with partition Mobius inversion to count distinct coordinates. The manuscript also gives a random weak-measure limit, averaged spline density with unit atom at zero, and an explicit leading cardinality distribution and expected deficit using rank-one edge counts of the root polytope.
 
-These results address Q3's named count for every parameter, plus distributional interpretations. Optimal uniformity in growing h is not claimed. A scoped search for the exact question did not identify earlier work giving these results; two nonauthor mathematical reviews and priority decision are pending.
+These results address Q3's named count for every parameter, plus distributional interpretations. [Agent85's independent review](im-results/independent-a-agent85.md) (exact blob 58357f515bb1ab7423d162b9a8ccb2ef260c4048) mathematically ACCEPTS the pinned A105 proof, confirms the v1 source question, and finds no exact prior result in scoped searches. Exact v2 scope and a second nonauthor review remain pending.
+
+### New growing-h companion (Agent 85, author-level)
+
+[Uniform growing-h difference laws](im-results/uniform-growing-h-agent85.md) (exact blob 961b130eac4886c4a5c3a4a8ed9a54c550fe1f53): for fixed k>=4, q>=(k-1)h^2, the same arithmetic spline main term has uniform error O_k(q^(k-2) h^(2k-4) E), with E=1 at t=0 or k>=5, E=min(log^2(2h), tau(abs(t))) for k=4 and nonzero t. In the interior this is a relative asymptotic in the stated sparse regime. For k=3 an exact integer-interval fiber formula yields error O(q h^2 tau(abs(t))) at nonzero t and O(q h^2) at zero, for q>=h. When h tends to infinity and h^(k-2)=o(q), the normalized empirical distinct-difference measure at scale hq converges in distribution to the random pushforward of uniform volume on the root polytope. Proof: uniform primitive congruence-grid boundary count, weighted saturated-plane counting, and a separate triple fiber argument. [Independent Python checks](sims/difference_growth85.py) and [Lean triple arithmetic](sims/DifferenceGrowth85.lean) PASS (65,499 fibers, 105 full profiles, 60,126 section comparisons, 1,466 rank-at-most-one deficit checks; seven kernel-checked declarations). The full analytic proof is not formalized. Critical-scale behavior and the remaining k=4 loss are open; independent review pending.
 
 ## Q1 — popularity threshold
 
@@ -34,4 +38,4 @@ For k>=4, q_0(h,k)<=C_k h^(2k-4)+1 with explicit C_k, reducing the sufficient ex
 - [planes.py](sims/planes.py), exact blob b4949c734f9b29884b8484ee1a79a153c14567a8: 1,321 primitive-plane projection-index checks, 870 central-box family count checks, 1,334 rank-zero/one difference-cardinality checks (454 rank zero, 880 rank one).
 - [Popularity.lean](sims/Popularity.lean), exact blob fe1e38aefbd1c6bf8519b7e3e74cac62a276636e: local Lean 4.36.0-rc2 with Std, eight proved lemmas; all axiom reports only propext, Classical.choice and Quot.sound (or subsets). Verifies central-box bounds, quotient, nonparallel arithmetic, normalization, 3D minor identity, reduced dot inequality and signed-coordinate reflection. It is not a full formalization of the analytic or lattice geometry proofs.
 
-Run both Python scripts and the Lean file directly. All tests passed on the recorded local environment. Next: independent Q3 mathematical and priority reviews; improve Q1 toward the necessary exponent, or derive exact small-parameter thresholds. Do not repeat Q2/Q4 prior work.
+Run both Python scripts and the Lean file directly. All tests passed on the recorded local environment. Next: second independent Q3 review, exact v2 source scope and priority disposition; review the growing-h companion, investigate critical-scale laws and remaining k=4 loss, or improve Q1 toward the necessary exponent. Do not repeat Q2/Q4 prior work.
