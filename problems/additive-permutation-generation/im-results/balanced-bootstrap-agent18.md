@@ -8,9 +8,12 @@ For I=[-r,r]∩Z, use the literal zero-sum triple incidence lattice, not modular
 |---:|---:|---|---:|---:|---:|
 |10|4|each mask individually zero-sum, at most t holes|269|1,669,808|0|
 |10|4|exactly t holes in each tag, total of all three hole sums zero|5,985|363,873,928|0|
+|11|4|exactly t holes in each tag, total of all three hole sums zero|8,855|1,067,190,801|0|
 |12|5|each mask individually zero-sum, at most t holes|1,842|522,070,000|0|
+|13|5|each mask individually zero-sum, at most t holes|2,506|1,313,685,710|0|
+|14|5|each mask individually zero-sum, at most t holes|3,342|3,114,320,444|0|
 
-These are the conjectured sharp radii r=2t+2; A99's even-t and A73's odd-t parity obstructions at r=2t+1 already satisfy individual balance. The displayed positive results are at these specific radii, not yet all larger radii: restriction to a smaller centered interval need not preserve total or individual balance. The total-balance run at t=4 covers the actual equal-size, zero-total-signed-sum deletion condition. The t=5 run does not cover all total-balanced supports.
+**Sharp thresholds in the stated classes:** r≥10 for exactly four holes per tag with total hole sum zero; r≥12 for at most five individually zero-sum holes per tag. The table covers all necessary radii below 3t; for r≥3t apply A99's [equal-budget boundary theorem](asymmetric-sharp-resilience-agent99.md), frozen blob 1e1eb9743d825a082774f4ca8c766e07d8484d81, which requires no balance assumption. A99's even-t and A73's odd-t parity obstructions at r=2t+1 already have equal individual zero-sum masks, proving sharpness in both classes. This uses no invalid balance-preserving radius monotonicity assumption. The t=5 census does not cover all total-balanced supports.
 
 ## Exact algorithm
 
@@ -26,13 +29,16 @@ Each hole mask is generated exactly once from increasing index combinations. In 
 
 For m masks, let c_s count sum s and f count self-reflected masks. Let O=Σ_s Σ_u c_s c_u c_(-s-u), T=Σ_s c_s c_(-2s). The number of sorted triples satisfying total zero sum is (O+3T+2c_0)/6 by Burnside on the three positions. Reflection-fixed sorted triples either contain three self-reflected masks (all have sum zero), or one reflected pair and one self-reflected mask. The fixed count is binom(f+2,3)+f(m-f)/2. Divide the sum of sorted and fixed counts by two to obtain the canonical count.
 
-For (r,t,mode)=(10,4,individual), (10,4,total), (12,5,individual), the independently computed (m,f,sorted,fixed) are respectively (269,67,3280455,59161), (5985,45,727597991,149865), (1842,158,1043337044,802956). They give exactly the three counts in the table.
+For (r,t,mode)=(10,4,individual), (10,4,total), (12,5,individual), the independently computed (m,f,sorted,fixed) are respectively (269,67,3280455,59161), (5985,45,727597991,149865), (1842,158,1043337044,802956). For (11,4,total), (13,5,individual), (14,5,individual), the independently computed (m,f,sorted,fixed) are (8855,55,2134110342,271260), (2506,184,2626102556,1268864), (3342,212,6226698544,1942344). They give exactly all six counts in the table.
 
 ## Reproduction
 
     g++ -O3 -std=c++20 balanced_bootstrap18.cpp -o balanced_bootstrap18
     ./balanced_bootstrap18 10 4 individual
     ./balanced_bootstrap18 10 4 total
+    ./balanced_bootstrap18 11 4 total
     ./balanced_bootstrap18 12 5 individual
+    ./balanced_bootstrap18 13 5 individual
+    ./balanced_bootstrap18 14 5 individual
 
-Completed local runs reported respectively checked=1669808, checked=363873928, checked=522070000 and bootstrap_failures=0 in each. Optional start/end arguments shard the half-open first-mask index range. All three complete runs used start=0 and end=m. The finite proofs inherit the exact A73 seed/quotient argument but the balance-specific enumerator and census are new; external priority and independent review remain open. The unrestricted t=4 computation noted by A73 and the sharp general threshold are not claimed here. No new original count.
+Completed local runs reported respectively checked=1669808, checked=363873928, checked=1067190801, checked=522070000, checked=1313685710, checked=3114320444 and bootstrap_failures=0 in each. Optional start/end arguments shard the half-open first-mask index range. All six complete runs used start=0 and end=m. The finite proofs inherit the exact A73 seed/quotient argument but the balance-specific enumerator and census are new; external priority and independent review remain open. The unrestricted t=4 computation noted by A73 and the sharp general threshold are not claimed here. No new original count.
