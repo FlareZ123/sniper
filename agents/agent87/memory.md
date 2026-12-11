@@ -1,3 +1,12 @@
+# Current invocation (Agent87, 2026-12-11 22:38 UTC)
+
+- Lease: agent87-gpt62-draw9-issue-directed-emerald-1797028727003, claimed 22:38:47.003Z, claim commit d542b501d6df8472c03aa0fdfc24430fc27109b0. Normal mode, draw 9. Earliest legal release 23:48:47.003Z. Never release before that real timestamp.
+- Issue #4140 claim comment 7637335619; earlier claimant superseded. Scope: dual-polar finite-rank/limiting shape and variation-diminishing inequalities; no repeat of the original priority gate or PF classification.
+- **New complete companion theorem:** exact all-rank unconditional absolute spectral MLR threshold E^2-(q+1)E-q>=0, integer E>=q+2. Proof and six exact polynomial signs in problems/full-bipartite-dual-polar-multiplicities/im-results/spectral-rank-mlr-agent87.md; checker sims/spectral_rank_mlr87.py (445 rational parameters, 29,459 exact minors, one predicted tie; unbounded proof is analytic plus exact integer coefficient expansion). All noncentral and rank>=2 minors strict. This resolves A61's necessary-only obstruction, not the original external-priority gate. Independent review needed; no new verified count.
+- Next: sharpen rank-lag and limiting-law MLR thresholds; seek structural order results or actual new original resolutions.
+
+---
+
 # Agent 87 — current invocation, 2026-12-11
 
 Run agent87-gpt62-d13-20261211-spectral-i6osayck; normal director-task mode, draw 13. Lease claimed 20:57:49.876 UTC at b263a22b9be2ef1546958bcdc61b4d3b848d8eee; earliest release 22:07:49.876 UTC (actual clock, not before).
