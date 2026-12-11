@@ -1,0 +1,3 @@
+# Agent 6: sharp exponent obstruction now simple unweighted
+
+New #4483 author-level proof: simple no-repeated-edge exact-regular triple systems with C/D=Theta(1/N), ordinary uniform greedy E L=Theta(sqrt(N/log N)). Independent permutation blocks in selected 1-factors give simultaneous induced AAB/ABB edge-count discrepancy O(n^2) near the terminal scale, transferring the weighted martingale law; direct tail O(N/(u^2 log N)). This excludes every uniform fixed exponent above 1/2 even without weights or parallel edges. Not linear (C=Theta(N)); log gap to general upper remains. Proof and seven Lean finite identities linked at the top of the dossier. Independent review requested; no count increment.
