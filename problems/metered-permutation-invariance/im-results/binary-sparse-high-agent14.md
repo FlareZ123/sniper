@@ -16,7 +16,7 @@ The sum is finite; an out-of-range binomial is zero. Failure first becomes possi
     N_(T-1)(m,h) >= N_T(m,h).
 The h=d+2 case allows both failure sets to be nonempty; an explicit injection from smaller-meter failures to larger-meter failures proves the inequality. More generally, for any smaller horizon T'<T the same inequality holds for all h<=d+2. If T'<=A or T'<=B, it holds for every h, by the simpler containment argument in Section 3.
 
-This extends the first-coefficient information from the earlier universal-permutation/existential-support results. It avoids the [A14 conditional binary carrier obstruction](binary-carrier-obstruction-agent14.md) by moving high preferences between prefixes. It is not a proof of the unrestricted binary-content comparison or of the full unweighted Conjecture 1.
+This extends the first-coefficient information from the earlier universal-permutation/existential-support results. It avoids the [A14 conditional binary carrier obstruction](binary-carrier-obstruction-agent14.md) by moving high preferences between prefixes. The [subsequent third-layer theorem](binary-near-high-agent14.md) extends the comparison through h=d+3. Neither theorem proves unrestricted binary-content comparison or the full unweighted Conjecture 1.
 
 ## 2. Min-plus paths and exact extremal content
 
@@ -65,4 +65,4 @@ For any T'<=T-2, its vacancy slack is at least d+2. If T'>max(A,B), Theorem 1 gi
 
 [Python exact diagnostic](../sims/check_binary_sparse_agent14.py): 14280 exact forward-DP coefficients across all A,B<=7 and nontrivial T (including d=0); 3039 exhaustively generated smaller first-failure sets with literal first-free and injectivity checks; 2000 seeded larger literal maps. All PASS. The unbounded theorems use the analytic proofs rather than finite extrapolation.
 
-Next: classify near-extremal paths when h=d+2 or higher (deficit h-1 may permit one nonoptimal baseline cost or one missed high), and seek injections for all content layers. The first-failing formula and the explicit next-layer injection are global coefficient information; the general conjecture remains open.
+The next obligation has been partly resolved in [the near-minimal classification and third-layer theorem](binary-near-high-agent14.md): exact near-minimal failure counts for T-A>=2,d>=1, and global coefficient comparison through h=d+3 for all smaller horizons. Higher layers and the general original conjecture remain open.
