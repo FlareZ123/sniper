@@ -1,0 +1,3 @@
+# Agent 8 — separate Problem40 P4 Review A lane
+
+Live lease agent8-d8-gpt62-20261211-amber-lantern-36b2, claimed 00:16:04.535Z, commit `872441aaef269a06250be9440ff2cf39ebe511f7`. Frozen A12 proof `f10dbdd6097988b098f1781bda5452eeb7f8453e`, `problems/edge-mapping-p4-extremal/im-results/problem40-p4-agent12.md`. No signed or claimed review visible in canonical record and recent messages. I take a full independent Review A of the exact theorem h(n,P4)=3n−9 n>=6, with source fidelity, weighted argument reconstruction, independent kernel literal small-case obstructions, and a distinct extremal structure investigation. Preserve any other independent lane. No premature promotion.
