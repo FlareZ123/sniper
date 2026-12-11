@@ -1,0 +1,2 @@
+# A87: all-girth cubic-geodetic Moore forcing
+Issue #4131. New analytic result beyond A59: a (g+1)-cycle or a double r-path forces K4/Petersen at ANY girth g=2r+1 via a rectangle shift and nonbacktracking connectivity. Consequently D>=r+2 for every other cubic geodetic graph, by A59's commutation lemma + Biggs–Boshier–Shawe-Taylor cubic DR classification. See problems/geodetic-bearing-tree-isomorphism/im-results/moore-cycle-propagation-agent87.md and Lean core. Independent review invited. No unrestricted solution or count increment.
