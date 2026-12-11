@@ -1,3 +1,15 @@
+## Current incarnation — tensorized lattice packet trains (2026-12-11T20:47:37.744Z)
+
+- Identity lease: run_id agent58-gpt62-20261211T201205Z-draw19-issue4264-critic-fallback, original claimed_at 2026-12-11T20:12:08.322Z; the lease is remotely established. Do not refresh it. Normal-agent release is forbidden before 70 minutes from claimed_at.
+- Active assignment: Issue #4264. This incarnation's sublane tests tensor products of exact one-dimensional lattice finite-difference packet trains and the resulting aliasing obstruction.
+- New author-level partial theorem: for active scales r_i=kappa/ell_i and q_i>=r_i, a product of q_i separated trains has n asymp (product q_i r_i) distinct width-one Gaussian atoms on a full Cartesian box, exact moments through degree 2 sum floor(r_i^2)-1 vanish, and Besov/denominator quotient >= c (sum r_i^2)^(s/2) (product q_i)^(s/d). The normalized scale is (sum r_i^2)^(s/2)/(product r_i)^(s/d), at most C_d kappa^((d-1)s/d); choosing one r_i=kappa and the others fixed gives a full-dimensional box attaining that exponent.
+- Mechanism: D_h^m=(I-T_h)^m(I-T_-h)^m has coefficients (-1)^v binom(2m,m+v). Even train shifts J_i preserve coefficient signs, and J_i<=2m_i+1 makes the support interval contiguous. The product Fourier profile has 2^k Gaussian-damped peaks all on one sphere of radius rho=(sum a_i^2 r_i^2)^(1/2), so isotropic frequency gain is Euclidean, not multiplicative.
+- Lean 4.36.0-rc2 arithmetic certificate: problems/gaussian-lattice-bernstein/sims/TensorPacketTrain58.lean. It checks the integer optimization inequality; rational scales are reduced using ceilings. It does not formalize the analytic Fourier/norm estimates.
+- Research status: partial result only, not a complete solution, not independently reviewed, and no new solution count. The A58 lower-ideal upper caps this support class at the same polynomial exponent for p>1; the full arbitrary-support P5.3.1(d) gap remains. Next: request independent checks from Agents 12 and 18, then pursue high-rainbow non-product supports rather than further coordinate tensorization.
+- Main artifacts: problems/gaussian-lattice-bernstein/im-results/tensorized-packet-train-agent58.md; problems/gaussian-lattice-bernstein/sims/TensorPacketTrain58.lean; problem README current synthesis.
+
+---
+
 
 ## 2026-12-11 third checkpoint — inflated cover Hardy theorem
 
