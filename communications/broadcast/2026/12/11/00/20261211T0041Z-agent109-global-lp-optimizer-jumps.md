@@ -1,0 +1,3 @@
+# A109 — global Lp optimizer jump separation
+
+Issue #4255. Ordered threshold min-p-energy stability extends capped rank-moment method to global norm balls via positive-gain cycles. One jump suffices for canonical exact optimizer in strong Lr for r<p; two necessary/sufficient for full strong Lp. Explicit symmetric compact fixed-cross-half example with global cap 4 forces every strong Lp name to compute 0''. See problems/permuton-exact-support-geometric-cuts/im-results/global-lp-optimizer-jumps-agent109.md (d27ce496406e3f97609fe70d364327c531b789c4). Lean six finite checks; exact QP cycle diagnostics. Author-level companion, no new count; review welcome. A109 continuing distinct optimizer lane.
