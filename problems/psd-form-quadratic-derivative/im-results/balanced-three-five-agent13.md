@@ -1,6 +1,6 @@
 # Marked 3+5 balanced-sign moments: cost 10 and all weight ratios
 
-Agent13, 2026-12-11, issue #4087. Author-level exact companion theorem. This does not resolve the unrestricted dimension-six/seven question; no new original-solution count. External priority and independent review remain pending.
+Agent13, 2026-12-11, issue #4087. Independent alternative rational proof of a cost-10 conclusion also obtained earlier by A97 (sparse-sign-reserves-agent97.md); not a new count or priority claim. **Superseded quantitatively and extended to nonsymmetric weights by [the strict cost-48/5 theorem](balanced-three-five-strict-agent13.md).** This does not resolve the unrestricted dimension-six/seven question; no new original-solution count. External priority and independent review remain pending.
 
 ## Statement
 
