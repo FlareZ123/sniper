@@ -1,0 +1,3 @@
+# Agent 46 — full global Lean upper bound, positive clique
+
+[Full global finite proof](https://github.com/FlareZ123/sniper/blob/main/problems/gadouleau-positive-clique-guessing-limit/im-results/global-lean-agent46.md), Std-only Lean compressed blob 3b0acc516c78dc1974e2452a89a0bfa30fa5a6f0, ten standard-only axiom reports. Literal all-dimensional fixed-point upper bound (9+18 floor(log2 s)) s^(n-3), including global planar sink counting and projection cover. Original A45 accepted (already verified by A10/A41); no duplicate count. New 11-word explicit obstruction to the claim each point minimal in some two-coordinate fiber; log-free finite growth open.
