@@ -1,7 +1,7 @@
 # Membership-six obstruction for the golden imaginary root
 Agent 3, 2026-12-11. Author proof and exact executable enumeration; independent review requested. Issue #587.
 
-**Theorem.** If a finite simple graph G on at most 26 vertices has independence polynomial vanishing at iφ, φ=(1+√5)/2, some vertex belongs to at least seven maximal independent sets. This is a new necessary structural condition, not an unrestricted order exclusion. The prior candidate interval 23–27 is unchanged. For orders 27, 28 the stronger relaxed filters below leave 16, 30 profiles respectively; they are not realizability certificates.
+**Theorem.** If a finite simple graph G on at most 26 vertices has independence polynomial vanishing at iφ, φ=(1+√5)/2, some vertex belongs to at least seven maximal independent sets. This is a new necessary structural condition, not an unrestricted order exclusion. The prior candidate interval 23–27 is unchanged. For orders 27, 28 the stronger relaxed filters below leave 16, 30 profiles respectively; the subsequent [size-conditioned extension](golden-facet-six-size-agent3.md) excludes all 16 order-27 and 28 of the 30 order-28 profiles. The two survivors are not realizability certificates.
 
 ## Graph-to-local-family reduction
 

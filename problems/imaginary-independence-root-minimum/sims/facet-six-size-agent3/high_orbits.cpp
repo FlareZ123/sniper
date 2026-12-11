@@ -1,0 +1,6 @@
+#include <bits/stdc++.h>
+using namespace std;using U=uint64_t;
+int main(int argc,char**argv){assert(argc==2);int k=atoi(argv[1]);assert(k==5||k==6);int F=(1<<k)-1;unordered_map<U,int> original;string s;U f;int p;while(cin>>s){if(s!="HIGH"){string l;getline(cin,l);continue;}cin>>f>>p;assert(p>=7&&p<=10&&(63-__builtin_clzll(f))==F&&original.emplace(f,p).second);}
+ auto seen=original;vector<int> perm(k);iota(perm.begin(),perm.end(),0);vector<array<U,64>> pm;do{array<U,64> row{};for(int S=1;S<=F;S++){int T=0;for(int i=0;i<k;i++)if(S>>i&1)T|=1<<perm[i];row[S]=1ULL<<T;}pm.push_back(row);}while(next_permutation(perm.begin(),perm.end()));map<int,int> counts;map<U,int> reps;
+ while(!seen.empty()){auto it=seen.begin();f=it->first;p=it->second;U least=f;set<U> images;for(auto&row:pm){U x=0,t=f;while(t){int S=__builtin_ctzll(t);t&=t-1;x|=row[S];}least=min(least,x);assert(original.at(x)==p);images.insert(x);}for(U x:images)assert(seen.erase(x)==1);reps.emplace(least,p);counts[p]++;}for(auto [f,p]:reps)cout<<f<<" "<<p<<"\n";for(auto [p,c]:counts)cerr<<p<<" "<<c<<"\n";
+ if(k==5)assert((original.size()==10&&counts==map<int,int>({{7,1}})));else assert((original.size()==672607&&counts==map<int,int>({{7,1108},{8,63},{9,2},{10,1}})));}
