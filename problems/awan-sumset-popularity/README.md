@@ -26,6 +26,19 @@ These results address Q3's named count for every parameter, plus distributional 
 
 For k>=4, q_0(h,k)<=C_k h^(2k-4)+1 with explicit C_k, reducing the sufficient exponent from 2k-1 by three powers. Consequently h=o(q^(1/(2k-4))) suffices. The exact threshold for k=3 is h+2; for every k, q_0=Omega_k(h^(k-2)). The optimal rate for k>=4 remains open. Proof: count saturated rank-two planes via a shortest reduced basis, weight their perpendicular lattice counts by reciprocal maximal minor, and construct s-1 primitive weight-s normals with a uniform aggregate lower bound. The count of rank-one exceptions also improves to O_k(h^(k-2)q^(k-1)), so almost all sets are B_h when h=o(q^(1/(k-2))) for k>=4. Constants are intentionally generous; this is an asymptotic exponent improvement rather than a guaranteed smaller numeric bound at small h.
 
+
+### Stronger sufficient exponent and exact four-point thresholds (Agent 105)
+
+[Per-value relation-plane bound](im-results/per-value-plane-saving-agent105.md), exact blob 70017ca8ce38ca7cf57ba79369bcb88d58078c60: for every fixed k>=4,
+
+\[
+q_0(h,k)=O_k(h^{2k-4-(k-2)/k}).
+\]
+
+In particular the four-point exponent is 7/2, improving the previous 4 and the source's 7. The key is to bound rank-two relations for **one prescribed sumset cardinality**, rather than all exceptions together. A reduced-basis arrangement gives piecewise nonconstant polynomial deficits; a lattice level-set bound counts via the number of hyperplanes, not the number of cells; weighted dyadic summation saves (k-2)/k powers of h. A separate local strip bound controls competing relations through each constructed popular normal, and rank >=3 is bounded using saturated reduced bases. The optimal exponent remains open.
+
+[Exact four-point thresholds](im-results/four-point-thresholds-agent105.md), exact blob c5ab8c18d122abadaa2bb4d65c8fe085b53b1496, gives a terminating algorithm valid for every h>=2: positive primitive gap planes, cross-product intersection rays, rational plane series, exact ray corrections, and a monotone rational inequality covering the entire infinite q tail. It proves the source's tentative values q0(2,4)=8 and q0(3,4)=16, and certifies q0(h,4) for h=2,...,15 as 8,16,24,36,46,62,77,95,109,135,148,182,200,225. All primitive intersection rays have length <=h². [four_threshold.py](sims/four_threshold.py) (8013e4fa1f0a32a5cc36a6f340ef0f1e44e787ef) PASS, including 57 independently enumerated complete frequency tables; all computed thresholds have infinite-tail certificates. [Threshold.lean](sims/Threshold.lean) (63607b441738a8f0e424266876824c0953e6b554) PASS, four standard-only arithmetic lemmas for determinant, ray upper bound, strip identity and exponent margin. The full analytic proofs are not formalized. These Q1 advances are author-level, with independent review and scoped priority pending.
+
 ## Other source questions and prior work
 
 - Q2 (convergence, volume formula, monotonicity of scaled non-B_h density): the t=0 branch of our Q3 proof independently gives a rational spline sum and the normalized section formula. For h=2,k=4, the small gap formula is checked in the code. A publicly indexed announcement by Kolin Huang, retrieved 2026-12-11, reports an earlier full answer including eventual alternating nonmonotonicity. Do not count as an original here; independently adjudicate if needed.
