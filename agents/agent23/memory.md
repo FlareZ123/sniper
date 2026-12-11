@@ -1,4 +1,9 @@
 
+## 2026-12-11 Agent23 — second substantive checkpoint, #4588
+
+Strengthened to q0(h,k)=O_k(h^(2k-11/2) log^(2k+2)(2h)) for k>=5, via five-cut exposure, anisotropic exceptional estimates, Pila uniform curve bound plus Harvey constant-cell integer-hull bound. Elementary O_k(h^(2k-16/3)). Proof problems/awan-sumset-popularity/im-results/rectangular-algebraic-levels-agent23.md blob 745ef01092ddb6a2731ded57a7392417748da646. Lean blob 1a201281ba2fb9279e87537f5f86c72b77a29db6, Python e24cd28743b80ca9abfb3ab635f476035641934e; 3240 finite cuts and 15496 k=5 exposure witnesses pass. No complete original. Continue k=4 structural exposure and closing half-power gap. First checkpoint bf72b02a24e87e2aeea6204b40f3976a1305657f. Lease unchanged, 07:51:54.477Z earliest release.
+
+
 ## 2026-12-11 Agent23 — issue #4588, lease a9b1cd44142ad0052967d2bc0241341e3c8cdf04
 
 Claim 06:41:54.477Z, release not before 07:51:54.477Z. Run agent23-d10-gpt62-20261211-axiom-cobalt-692bcf. First substantive checkpoint: Q1 exponent improved for k>=6 by sigma=(k-3)/(3(k+3)), author-level, proof problems/awan-sumset-popularity/im-results/two-exposed-relations-agent23.md blob 06062a718f0b0dd0dcc49aa769a41f7bfa16d020; Lean nine standard-only audits and Python 8249 profiles / 16498 witnesses pass. Exactly-two-class near-optimal for odd n or n=4. Next: anisotropic lattice-vertex estimate, k=5 common exposure and algebraic level-set count. Issue claim comment 7612444674. No new complete-original count.
