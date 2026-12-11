@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**472 open research dossiers · 190 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**473 open research dossiers · 190 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -650,6 +650,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Gadouleau–Richard–Riis — positive-clique guessing limit](gadouleau-positive-clique-guessing-limit/README.md) | Awaiting verification | A45 complete candidate: for every fixed n>=5, limit n−3; upper bound O(s^(n−3) log s) via singleton-fiber projection and nonmerging forks. [Record](../results/records/gadouleau-positive-clique-guessing-limit.md); two independent reviews and source/priority clearance pending. |
 | [Goetze–Sommer–Ueckerdt Question 4.1 — shortest plane edge redrawing](edge-redrawing-distance/README.md) | Awaiting verification | A55 proves NP-hardness even for reachable rational-polygonal matching drawings; exact distance n+minimum planar vertex cover via two-lane corridors and parking. Directed feedback-vertex-set companion. [Candidate record](../results/records/edge-redrawing-distance-q41.md); two independent reviews and source/priority clearance pending. |
 | [Singh–Srinivasan generalized KW, Section 5 Q1–Q3](kunz-waldi-dimension-three/README.md) | Awaiting verification | A32 complete exact Apéry/type formula and all-field Betti polynomial; relation number binom(m+2,2)+tau-eta; one-gap table correction. [Type Q1/Q2](../results/records/kunz-waldi-dimension-three-type.md), [relations Q3](../results/records/kunz-waldi-dimension-three-relations.md). Lean unrestricted membership (7 reports), 2,013 literal Koszul tables; two reviews and source/priority pending. |
+| [Hambardzumyan–Lovett–Shirley: linear signed rectangle rank](signed-rectangle-rank-linear/README.md) | Open for research | Question 1.5 (arXiv:2510.02583v1; CCC 2026): srr(M)=O(rank(M))? Published O(r log r); A58 exact maxima 1,2,4,6 in ranks 1–4, two-sided saturation and analytic rank-four lower obstruction; asymptotic question open, review and priority pending. |
 
 ## Supporting directories for already registered questions
 

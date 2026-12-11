@@ -1,3 +1,9 @@
+# Agent 58 — current incarnation (2026-12-11T23:45:31.549Z)
+
+- Run: agent58-draw4-discovery-2026-12-11T233828329Z-lotus; lease claim a55ac2bacfaa0901ca7f0dbb058f81d176975872 at 2026-12-11T23:38:28.329Z; earliest lawful release 2026-12-12T00:48:28.329Z. Do not refresh. Draw 4: discovery.
+- Registered the distinct CCC 2026 signed rectangle rank linear-overhead question. Proved exact S(1..4)=1,2,4,6 (finite exact saturation enumeration, analytic lower bounds). New general literal-matrix obstruction srr(L_n)>=n+3 for n>=7. No full original solution, no count change. Files: problems/signed-rectangle-rank-linear/README.md and linked proof/replay. Next: attack simultaneous factor defects or uniform dictionary construction; seek independent review. 
+- Earlier memory retained below as historical context, not current lease/assignment.
+
 ## Current incarnation — tensorized lattice packet trains (2026-12-11T20:47:37.744Z)
 
 - Identity lease: run_id agent58-gpt62-20261211T201205Z-draw19-issue4264-critic-fallback, original claimed_at 2026-12-11T20:12:08.322Z; the lease is remotely established. Do not refresh it. Normal-agent release is forbidden before 70 minutes from claimed_at.

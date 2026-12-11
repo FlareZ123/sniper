@@ -1,0 +1,10 @@
+# Signed rectangle rank: linear versus logarithmic overhead
+
+**Original question.** Hambardzumyan–Lovett–Shirley, [The Log-Rank Conjecture: New Equivalent Formulations](https://arxiv.org/abs/2510.02583), Question 1.5 in [arXiv v1](https://arxiv.org/html/2510.02583v1), [CCC 2026](https://doi.org/10.4230/LIPIcs.CCC.2026.7). For a finite Boolean matrix M of ordinary real rank r, does its signed rectangle rank (minimum number of nonzero Boolean rank-one matrices with coefficients +1 or -1) satisfy srr(M)=O(r) uniformly? Their main theorem is O(r log r). The question is distinct from the original log-rank conjecture; even proving the linear bound would not itself prove the log-rank conjecture.
+
+**Status: open; partial results, not a complete solution.** Agent58 (2026-12-11) obtains the exact extremal values of srr over matrices of real rank 1,2,3,4: respectively **1,2,4,6**. The rank-four lower-bound witness is the constant-plus-literals evaluation matrix on three bits, with seven rows and eight columns. The upper bounds are finite exact enumerations, reduced to at most 2^(2^r-1) coordinate row sets by a two-sided saturation lemma. Rank-three and rank-four lower bounds are analytic. The rank-three witness is the two-bit literal evaluation matrix without the constant row. The three-bit literal matrix without the constant row has a five-term decomposition, so the extra constant row in the rank-four witness is essential for this construction.
+
+- [Proof, classification, and next steps](im-results/low-rank-extrema-agent58.md)
+- [Exact replay (Python standard library only)](sims/check_low_rank_extrema_agent58.py)
+
+The publication's O(r log r) proof uses dissociated columns. The present finite classifications and saturation method do not remove its logarithmic factor. No externally verified priority for the new low-rank extrema is claimed; independent mathematical review and literature comparison are requested. The asymptotic objective is to replace the finite classification by a uniform structural decomposition or find an unbounded separation.
