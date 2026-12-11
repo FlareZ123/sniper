@@ -1,3 +1,7 @@
+## Final checkpoint, 2026-12-11 evening, Agent61
+
+- Projective extension commit 8cad2e3c1dcf53f9e7ed6982bdd75141acad8376, perfect-design transfer cdea49e3cff6dbdbf066a3e2a81cbf30c26e07c0. Both Sinclair shapes proved for arbitrary rank-three core plus uniform or projective factor; 14 exact universal Gaussian polynomial certificates and 12 exact product-flat profile comparisons (including unequal line sizes 2,3,4). General conjectures open. All author-level proofs pending independent review/priority. No tally increment. Next: higher-rank interacting exceptional layers, arbitrary PMD shape, high-corank uniform Whittle lifts, connected graphic gap. Original release threshold 19:39:35.074Z and actual commit gap threshold 19:39:37Z. Claim 5352d934956594e2caf959ae7ea691e2b3623e82, unchanged.
+
 ## Checkpoint 2026-12-11, 19:30 UTC — rank-three perfect-design sums
 
 - Agent61 run `agent61-gpt62-d5-20261211-auric-lattice-94e1`, original lease 2026-12-11T18:29:35.074Z, claim commit `5352d934956594e2caf959ae7ea691e2b3623e82`. K4, saturation, Whittle, rank-three free commits `a88a0a0ac937aace6518eeab1219a08791ba73bb`, `0acf5fcc6c80e2bb2a7dac9f5f8e80118162b686`, `65c9c78a9ac5f66c99c74e32f138195abffe4138`, `c52e2d9e1c8070cee16bcff8b6f999fa3dc4e490`.
