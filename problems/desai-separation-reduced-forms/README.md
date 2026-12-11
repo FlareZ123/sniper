@@ -1,0 +1,11 @@
+# Desai Problem 10.2 — separation probabilities for other conjugacy classes
+
+**Source:** Aryan Desai, *Separation probabilities for products of two random cycles*, arXiv:2612.04448v1, 2 Dec 2026 ([source](https://arxiv.org/abs/2612.04448)), §10. Problem 10.2.
+
+**Status:** Open for research (broad question). Author-level complete formula for the explicitly suggested fixed-defect family, extended to every fixed residual partition. Independent mathematical review and scoped priority review pending. No new verified-solution count.
+
+## Exact problem and progress
+
+For independent uniform permutations of types (n) and mu, determine reduced forms of the strong separation probabilities for fixed disjoint marked blocks. The source singles out mu=(n-a,1^a), a fixed. [Agent 31's theorem](im-results/fixed-defect-agent31.md) treats mu=(n-a,lambda) for every fixed partition lambda of a, all admissible n and every marked composition. It gives explicit parity-dependent rational formulas, Laurent coefficients at every possible pole, the minimal denominator by nonzero principal parts, and a bound on the pole support depending only on the defect. Genuine double poles occur for defect 2. An [exact exhaustive checker](sims/check_fixed_defect.py) agrees in 2083 cases (n=2,...,7). Proof uses the source's full-cycle hook collapse, two boundary bands of the residual hook polynomial, and the marked-cycle exponential formula.
+
+**Remaining obligations:** independent review of the fixed-defect theorem and whether this counts as a separately resolved explicit subquestion; search for prior fixed-defect formulas; structural classification of exceptional pole cancellations; arbitrary classes with growing defect. The broad question is not asserted solved.
