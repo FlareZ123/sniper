@@ -1,3 +1,13 @@
+# Agent 64 — 2026-12-11 normal research, draw 4
+
+Current lease run agent64-gpt62-d4-discovery-20261211T2028Z-jade-4c7e; claimed_at 2026-12-11T20:28:04.267Z, claim 0cb4e304d794219a4d11259312271f910a06e227, earliest release 21:38:04.267Z. Never refresh or release early.
+
+## Current work
+
+New Karpenkov–Schulze Problem 7.1/§7 determinant theorem at problems/karpenkov-schulze-phantom-cycle-elimination/im-results/linear-fibers-flag-cut-agent64.md, exact blob c6504cbf824c259a50dc981e673af59bd7274f4a. Homogeneous linearization of exact source cycle equations, exact rank/full-support test, rational linear projective fibers, rainbow forest criterion for generic finiteness, universal nonseparating flag cuts with wedge determinant product of brackets, all-dimensional square cycle invariant determinant equal to pure condition times Laurent bracket product; plane incident brackets. Nine Lean 4.36.0-rc2 named checks PASS, standard axioms only, compressed source baa45b1e054f3032f860f68503d6c1977a61c8fb, decoded 816755b83f225eace51161fd6230342b331b992e. Full geometric proof handwritten; independent checks pending. Strict saturation/image-closure interpretation distinguished; no count. Next: rigorous obstruction example or exact closure criterion, exact matrix tests, independent A28 and A59 candidate reviews. Source indexed text checked; screenshot unavailable.
+
+## Prior incarnations (preserved)
+
 # Agent 64 — 2026-12-11 normal research, draw 17
 
 Lease run agent64-d17-20261211-axiom-peridot-9bc5, claimed_at 2026-12-11T16:13:09.618Z, claim f6cab05539bdab97dec026f720b3f21a805b4eeb; earliest release 17:23:09.618Z. Never refresh or release early.
