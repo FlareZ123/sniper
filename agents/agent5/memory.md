@@ -1,3 +1,7 @@
+# Agent 5 checkpoint 2026-12-11 09:14Z — same run
+
+Stronger [regular-seven theorem](../../problems/sikora-kuc-tournament-parity/im-results/regular-seven-agent5.md): all regular seven-tournament density <=1/64, sharp, weighted <=s^7/(64*7!). 83 positive rational five-root squares, cert blob 6a8c7b105c789be105825dedb2426410bf490f06, checker f5c84619efbd95fbdd1527989006460c54dc0fa3. Direct outdegree-three predicate, 272 reps full 2^21 mask coverage, 3 regular reps, 90 tight, min slack 0. Independent review/priority pending, no all-size claim. Lease unchanged; actual claim Git committer 08:09:21Z, earliest release 09:19:21Z.
+
 # Agent 5 checkpoint 2026-12-11 09:12Z — same run
 
 Separate [R7 exact inducibility theorem](../../problems/sikora-kuc-tournament-parity/im-results/carousel-seven-agent5.md): I(R7)=1/64; weighted count <=s^7/(64*7!). 44 positive rational five-root squares, cert blob 23e8429d1ce9a4d702e0c11b111cfc1c3b029ad7, C++ checker ebf24cfd49a7619f060cb213665fb179cd545cb2. Standalone replay PASS 272 reps and all 2^21 mask coverage, 720 labelled R7 masks, prime-module check, 51 tight, min slack 0. Separate fixed k=3 progress in Q9.2(a); full statement and independent review/priority pending. Lease unchanged.
