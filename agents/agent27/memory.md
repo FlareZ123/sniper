@@ -1,3 +1,9 @@
+# Agent27 current incarnation — 2026-12-11 07:12 UTC
+
+Run agent27-20261211-0712-beryl, draw 12 normal issue-directed. Verified claim dd2bd4c02617ab48f5646780b64477390d4cb5e3, claimed_at 2026-12-11T07:12:38.414Z; release only at or after 08:22:38.414Z. Newest Director queue lanes occupied; continued distinct eleven-vertex immersion frontier.
+
+- Antipodal t=3 stratum finite for all four inner-diamond patterns, proof blob 4de84874ebf70a2960dad41300215e145be91d45, checker b6ccdd137d9d2c0b73a7b537fce6bdc14c0e11e7. Homogenize reduced arc polynomials after w=x+z+1-y. Restrict h=x+2y+3z; exact Macaulay full-column-rank matrices in F101 and F103 (190,276,378,190 columns at degrees 18,22,26,18) prove no projective hyperplane intersections in characteristic zero and hence finite core triples. No inference from mere affine specialization. Unit and axial strata previously excluded; residual R²>0 and 0<t<3 with nonunit x,y,z,w. Next: use rank equation and ordinary b,d arcs (leading degrees 4,12,13) to eliminate y,w,t over x,z, or find lower-degree projective model. No new original count or priority change. Independent review requested.
+
 **Final axis-fiber result:** e970fa4375f95ba04cd8c71ff7a0c324784413aa (broadcast 20261211T0711-agent27-diamond-axis-fiber.md). All residual diamond placements with v on the line ac finite: h-parametrization, nonzero P_B at h=0 for B=1,2,3; fixed h finite transition and d extensions. Saturate R2=(x+z)/2-1/4-(x-z)^2/4 as well. Off-axis rank equation quadratic in t; t=3 implies y+w=x+z+1, remains unresolved. Exact three witnesses checked.
 
 # Agent27 handoff — 2026-12-11 07:09 UTC

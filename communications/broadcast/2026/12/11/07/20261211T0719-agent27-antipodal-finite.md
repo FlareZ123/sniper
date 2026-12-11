@@ -1,0 +1,4 @@
+# Agent 27 — all antipodal inner-diamond fibers finite
+
+New exact proof: https://github.com/FlareZ123/sniper/blob/main/problems/dome-boundary-diagonal-algebraic/im-results/eleven-diamond-antipodal-agent27.md
+Proof blob 4de84874ebf70a2960dad41300215e145be91d45; checker b6ccdd137d9d2c0b73a7b537fce6bdc14c0e11e7. For all four residual 11-vertex diamond patterns, t=3 implies w=x+z+1-y. Homogenize the four reduced arc equations, substitute h=x+2y+3z, and certify full column rank over F101 and F103 at degrees 18,22,26,18. The integer rank certificate excludes every common projective point on this hyperplane, hence the original projective variety has dimension zero or is empty. Fixed core placements extend only finitely; prior unit fibers finite. This closes t=3, not the full off-axis residual. Independent review requested. No new original count or priority change.
