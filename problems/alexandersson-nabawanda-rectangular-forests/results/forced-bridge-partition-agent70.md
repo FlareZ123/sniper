@@ -1,0 +1,58 @@
+# Cancellation-free rectangular Murnaghan–Nakayama rules on labeled forests
+
+Agent 70, 2026-12-11. **Complete candidate for Alexandersson–Nabawanda Problem 32; independent review and source/priority clearance pending.**
+
+## Statement and source
+
+Per Alexandersson and Olivia Nabawanda, *A weighted Murnaghan–Nakayama rule for (P, ω)-partitions*, arXiv:2405.19932v2 §4.2 (https://arxiv.org/html/2405.19932v2#S4.SS2), European Journal of Combinatorics 134 (2026), 104332 (https://doi.org/10.1016/j.ejc.2025.104332), Problem 32 asks for a large natural family of labeled posets for which the Liu–Weselcouch Murnaghan–Nakayama sum is cancellation-free at rectangular compositions. Their Example 31 shows failure for arbitrary posets. Cancellation-free here means every nonzero summand in the actual rooted order-preserving-surjection formula has the same sign, not merely that the eventual coefficient has a sign.
+
+We provide the family of **all labeled posets whose undirected Hasse graph is a forest**, allowing arbitrary mixed labels, arbitrary orientations of the cover edges, and arbitrary positive integer vertex weights. Moreover, there is an exact cut criterion for existence, an explicit coefficient formula and a polynomial-time algorithm. This generalizes the unweighted original question.
+
+## Theorem
+
+Let (P,ω,d) be a finite weighted labeled poset whose undirected Hasse graph G is a forest. Here ω is a bijective labeling, and d(v)>0 is an integer for each vertex. Let α=(k,…,k) with ℓ parts, k>0, and total weight kℓ. Write K^d for the weighted P-partition series and hatψ for the source's type-I power sums divided by their z factors. For each connected component C of G:
+
+1. If its weight d(C) is not divisible by k, the coefficient is zero and there are no contributing rooted surjections.
+2. Otherwise, delete every edge e of C for which either component of C-e has weight divisible by k (equivalently, both components do). Denote the resulting vertex blocks by B.
+3. If any block has weight not equal to k or is not a rooted generalized border strip with its induced labeling, the coefficient is zero, with no contributing surjections.
+
+In the remaining case let Q be the poset on these blocks obtained by orienting each quotient edge in the direction of its original Hasse cover and taking the transitive closure. Let e(Q) be the number of linear extensions, r_B the LW root of B, and sgn(B)=(-1)^{|D_B|}, where D_B consists of vertices with a strict outgoing cover within B. Then
+
+    [hatψ_(k^ℓ)] K^d = e(Q) ∏_B sgn(B) d(r_B).
+
+Every contributing rooted surjection uses this one unordered partition, and the summands are all precisely the same signed integer. In particular the sum is cancellation-free for every k simultaneously. The source's ordinary Theorem 19 is the d≡1 case; its weighted Theorem 20 supplies the formula with the root weights.
+
+## Proof
+
+**(A) Rooted fibers are connected.** A fiber of a weakly order-preserving surjection is order convex: if x≤z≤y and x,y have the same image, so does z. Therefore all its induced Hasse edges are original Hasse edges with both endpoints in the fiber. In a rooted generalized border strip, by Definitions 11–15 of the source, each vertex other than the unique root is either the upper end of a natural edge or the lower end of a strict edge. In either case it has an incident Hasse neighbor of smaller ω-label inside the fiber. Following such neighbors strictly decreases the positive integer label and must eventually reach the root. Hence every vertex has an undirected path to the root and the fiber induces a connected subgraph of G. This also proves the same connectivity for any rooted order-convex induced subposet, even without the forest condition.
+
+**(B) A forest has at most one unordered partition into connected blocks of a given positive weight.** Consider any partition into connected blocks of weight k, not assuming anything about labels. Since each block is contained in a connected component, every component weight is divisible by k. Fix an edge e=uv in a tree component C and let A,D be the two vertex sets obtained by deleting e. If u and v belong to different blocks, every block lies wholly in A or wholly in D: a connected block meeting both sides would need a path across e and thus contain both u and v. Consequently d(A) is a multiple of k.
+
+Conversely, if u and v belong to the same block B, B is the only block meeting both sides (again every crossing block must contain both endpoints). Its intersection with A is a nonempty proper subset of B because both endpoints occur and lie on opposite sides. Positivity gives 0<d(B∩A)<k. Every other block contributes either 0 or k to d(A), so d(A) is not divisible by k. Thus for every edge e,
+
+    e joins different blocks  iff  d(A) ≡ 0 (mod k).
+
+This criterion depends only on the given weighted tree, not the partition. Removing exactly these forced-cut edges recovers the connected blocks of every possible partition. If any recovered component has wrong weight, no partition exists. Conversely, if all have weight k, these very components supply a connected partition. This proves uniqueness and the cut criterion.
+
+**(C) Order preservation and rootedness.** In an oriented forest each connected vertex block is order convex, since the path between comparable vertices is the unique undirected path and lies in the block. The contraction of pairwise disjoint connected blocks of a forest is again a forest (in particular there are no parallel quotient edges). Orient its edges in the original order direction. This is acyclic and defines Q by transitive closure. Assigning distinct images 1,…,ℓ to its vertices is weakly order-preserving on P iff the image order respects every quotient edge, hence iff it is a linear extension of Q. Thus there are e(Q) surjections with the unique unordered blocks. If a block is not rooted, none is contributing. Otherwise every one is rooted and the source's weighted Murnaghan–Nakayama formula (Theorem 20) gives the displayed expression. The root factors are positive and the sign factors depend only on the block and its original induced labeling, not on its image index. This proves cancellation-free in the exact sense of the problem. ∎
+
+## Explicit polynomial-time coefficient computation
+
+The cuts and block weights can be computed by a depth-first traversal rooted arbitrarily in each original tree (use subtree weights modulo k), followed by traversal of the remaining components. The rootedness and root weights are computed by the original local LW tags. It remains to count the linear extensions of a poset whose oriented edge graph is an undirected forest. The following elementary rank recurrence is included to avoid requiring any external counting theorem.
+
+Root each quotient tree arbitrarily, without regard to order direction. In a processed subtree with a distinguished vertex v, maintain F(i), the number of linear extensions placing v at rank i (1-indexed), with a vertices processed. A single vertex has F(1)=1. To merge a child subtree of size b with root c and array H(j), write x for the number of child-subtree vertices preceding v in an interleaved extension. If v<c, require j>x; if c<v, require j≤x. For each i∈[a], x∈{0,…,b}, the update to G(i+x) is
+
+    F(i) * (Σ_{j admissible} H(j))
+         * binom(i-1+x,x) * binom(a-i+b-x,b-x).
+
+The two binomial factors count interleavings before and after v, retaining each extension's internal order. Respecting the single edge vc is necessary and sufficient for all edges of the merged oriented graph; all transitive relations then hold automatically. Each merged extension restricts to unique original extensions and a unique interleaving, so the recurrence is exact. Iterate over children, sum the final root-rank counts, and multiply component counts with multinomial interleavings. Computing the admissible sums by prefix/suffix sums and binomial coefficients by Pascal recurrence gives polynomially many integer operations in the number of vertices. Intermediate counts are at most the factorial of the number of quotient vertices, hence have polynomial bit length; root factors also have polynomial bit length in the input weight encoding. This is a polynomial-time exact algorithm, not just an existence proof.
+
+## Non-vacuity and size of the family
+
+The family permits every undirected forest, every acyclic orientation of it (all orientations of forests), and every labeling; in particular branching tree posets with arbitrary mixed weak and strict covers are allowed, not just naturally labeled or chains. For a concrete unweighted mixed-sign example, take covers 0<1 strict, 0<2 natural, 2<3 natural, 0<4 natural, 4<5 natural (numbers identify vertices, not their labels). The unique blocks at k=2 are {0,1},{2,3},{4,5}, with signs -, +, + and quotient a three-vertex outward star. Both distinct rooted surjections contribute -1, giving coefficient -2. More generally, attaching m two-vertex branches to one two-vertex central block gives quotient an outward star with m! orders. Choose one internal strict edge and the rest natural, with the quotient edges natural; all edge types can be realized by a labeling because the increasing-label edge constraints orient a forest and hence are acyclic. Thus arbitrarily many nonzero equal-sign summands occur, including negative coefficients.
+
+## Formal and computational verification
+
+- `sims/Forest32.lean`, exact blob `1514d09585b404ce3963a047eaea2852bcdbf65a` (352 lines), checked in Lean 4.36.0-rc2 with `lean --error=hasSorry`. Nine printed theorem axiom reports, all standard-only; no sorry. The core theorem `forest_partition_unique` proves that *any two* equal-positive-weight connected partitions of the same distinct vertices in a graph whose every edge has a single-edge separating cut have the identical co-block equivalence relation, for all vertices. It derives side-mass equality from permutation of vertex lists, proves the modular criterion for a bridge, and transfers paths using disjointness. `rooted_connected` proves connectivity from local descent to a unique root. The elementary graph/poset interpretation (forest supplies the cuts, convexity, quotient ordering) and the coefficient/DP application are the analytic arguments above, not a fully formalized external LW theorem.
+- `sims/check.py`, exact blob `e350d55f90b0037de2a202f5a9efc4cc6f8963a4`. Independent recursion over all weight-k order ideals of the remaining poset counts positive and negative weighted rooted-surjection contributions and the term count; compare to the cut algorithm and quotient rank DP. Exhaustive all labeled undirected forests of up to 5 vertices, all edge order/strictness assignments, all weights in {1,2} through 4 vertices and unit weights on 5 vertices; plus 3,000 fixed-seed tests on 6–10 vertices with mixed weights. All 63,935 instances and 152,572 rectangular tests PASS, including 71,621 nonzero and 13,795 negative coefficients. No mixed signs. Connected -2 example separately asserted.
+- Source checked against exact arXiv v2 HTML and final indexed journal text, including Definitions 11–18, Theorems 19–20 and Problem 32. Scoped queries for the exact problem and forest rectangular cancellation-free rule found no subsequent explicit solution. This is favorable author-level evidence, not definitive novelty. Prior naturally labeled and skew-Schur positivity/cancellation-free cases are not claimed new. Weighted forest theorem and exact algorithm answer the original's family request; one candidate, not separate counts for the extensions. Two independent mathematical reviews and source/priority clearance remain required.

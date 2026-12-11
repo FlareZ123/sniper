@@ -4,6 +4,8 @@
 
 Problem 33 of Alexandersson–Nabawanda, [arXiv:2405.19932v2](https://arxiv.org/abs/2405.19932v2), p. 20; [final journal article](https://doi.org/10.1016/j.ejc.2025.104332), asks whether set-valued P-partition series are type-I quasisymmetric power-sum positive and to extend Liu–Weselcouch's expansion.
 
+**Bibliographic correction to the pinned proof:** the authors are Per Alexandersson and Olivia Nabawanda, and the title is *A weighted Murnaghan–Nakayama rule for (P, ω)-partitions*. The arXiv identifier, DOI, problem statement, and mathematical arguments in the pinned proof are unchanged.
+
 ## Candidate resolution
 
 For a nonempty labeled poset of n vertices, every homogeneous component of degree N>n has both positive and negative type-I power-sum coefficients. The same holds for N=n if any cover is strict. The obstruction is one-variable specialization: the component is nonzero yet specializes to zero, while every normalized type-I basis element specializes to a positive rational. The naturally labeled lowest-degree case is the known positive ordinary P-partition formula.
