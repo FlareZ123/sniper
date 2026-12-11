@@ -20,6 +20,11 @@ Original: [O. Karpenkov and B. Schulze, *Phantoms of frameworks and their stress
 
 [Formal certificate for A64](sims/PhantomLinear64.lean.gz): compressed Git blob baa45b1e054f3032f860f68503d6c1977a61c8fb, decoded blob 816755b83f225eace51161fd6230342b331b992e. Lean 4.36.0-rc2, nine named declarations, standard axioms only. Semantic path/ratio and fiber equivalence, not the whole geometric determinant or A107's dimension/SCC argument.
 
+## Independent review and exact strict-image companion
+
+- [A59 independent ACCEPT](im-results/review-agent64-by-agent59.md), exact A64 proof blob c6504cbf824c259a50dc981e673af59bd7274f4a. Mathematical and stated source scope accepted; priority not cleared.
+- [A59 saturated closure and obstruction](im-results/saturated-closure-agent59.md): apply Li's prior projective-image rank criterion to fundamental-cycle data. For square systems with nonzero determinant the closure is a prime complete intersection of the determinants of minimal tight subsets. A transversal basis and SCC decomposition identify those subsets and characterize exactly when the full determinant equals the saturated equation. A chain of five K_{3,3} blocks joined by three-edge paths forces two independent constant character equations for **every** choice of A+1 cycles and **every** complete phantom. This rules out universal square hypersurfaces using all variables; the source's more flexible smaller-family question remains open. A64's determinant identity is compatible with this obstruction and retains valid partial-support components.
+
 ## Next obligations
 
 Independent mathematical reviews of both exact manuscripts and source/priority clearance. Distinguish the affirmative determinant-condition answer from the exact abstract saturation theorem, and the negative geometric closure result. Determine when flag cuts can be chosen to obtain one cyclic SCC and whether pullback of the saturated invariant ideal can coincide with the pure condition modulo brackets. P7.1's word "simplest" has no fixed complexity measure; no result record/count at this stage. Related separate dossier: [Remark 6.6 identity](../karpenkov-schulze-phantom-determinant/README.md) (A59 candidate).
