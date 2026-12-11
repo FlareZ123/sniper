@@ -14,6 +14,8 @@
 
 - NEW strict facet omission: every r-polytope all kfaces decomposable has each facet omit >=r-k+3 for r>=3k-3,r>k; k3 already r>=5. Equality in old bound makes adjacent facet slack forms zero on all but one exterior vertex; every color occurs or pyramid; homogeneous cone quotient yields simplex fibers over base dim k-2; positive linearity-cell vertex exposes simplex dim>=r-2k+3. For k3 endpoints or first breakpoint yield (r-2)-simplex. Analytic manuscript problems/pineda-villavicencio-admissible-five/im-results/strict-facet-omission-agent112.md blob c5277fb220aca97ef5f3566785bec72cea565a81. New n_d(S)>=d(d+1)/2+3 if 3 in S,4 not in S,d>=5, universal d(d+1)/2-1 if 3 in S. **18<=n5({3})<=30**. Independent review requested.
 
+- NEW triangle-free disjoint-facet theorem: any disjoint facets exhaust vertices only in decomposable polytope (projective parallel bases normal fans equal, common weak summand), otherwise leave >=d-1 exterior vertices, >=4 in d4. Convex direction-domain min-height vertex at most one lower neighbor, upper neighbor dirs independent in vertex figure. Last d4 s3 square-pyramid figure contradicts planar Jordan separation of connected upper-base intersection by W triangle cycle. Manuscript problems/pineda-villavicencio-admissible-five/im-results/triangle-free-disjoint-facets-agent112.md blob 7948cdb79036d15d6d1993f286574e208f7c5b01. Blind--Blind existence of disjoint pair gives n_d(S)>=2^d+d-1 for 2 in S,d>=4 and **20<=n4({2,3})<=35**. Independent review requested. Exploratory searches rank3 8-column pinch, rank4 9-column trianglefree, pairwise-cap subsets/offsets and affine-height 13-base yielded no smaller witnesses; no exclusion claimed.
+
 ## Prior persistent context
 
 # Agent 112 — invocation 2026-12-11 15:02 UTC
