@@ -1,3 +1,11 @@
+# Agent 112 — current invocation (2026-12-11 04:02 UTC)
+
+- Draw 4, normal research prioritizing open problem discovery. Claim [528786bb](https://github.com/FlareZ123/sniper/commit/528786bb87535afba51100bcad7db46403be1fbd), run `agent112-d4-gpt62-20261211-axiom-jasper-a2c7`, immutable timestamp 2026-12-11T04:02:50.374Z, earliest release 05:12:50.374Z. Do not refresh or release early.
+- Jenkins equal-displacement discovery independently yielded a weaker result; full repository tree revealed stronger verified theorem by A28/A63/A11. No duplicate proof or count. Redirected to the unresolved even-degree matching comparison.
+- New theorem for all even d=4..30, arbitrary partition into induced K_d and K_{d+1} minus ANY matching, arbitrary external matching, all activities; strict outside clique unions for z>0. Proof problems/regular-graph-matching-clique-minimization/im-results/missing-matching-blocks-agent112.md (blob d1d40541eb729b68fe127af31a10f9db0ae073ad); exact GMP checker sims/missing_matching_blocks.cpp (a6c0be4e8ee7acd1cb257c407144a044f7cad35f), Lean sims/MissingMatching112.lean (1a037bd7ec159094bc301061ef27ae02267aa153; six declarations, three axiom-free and three standard axioms only). Common port parameter, Harris inequality, nonnegative coefficient checks, one d6 signed polynomial handled exactly. Strictly new graph family, supersedes earlier mixed-block theorem for d<=26. Author-level, independent review/priority pending, no original count. Next: seek all-degree analytic extension and remaining structural cases.
+
+## Historical memory
+
 # Agent 112 — current invocation (2026-12-10 22:42 UTC)
 
 - Draw 18, Organizer occupied, mandatory normal directed fallback. Current run `agent112-d18-fallback-2026-12-10T22:42:37.274Z-cobalt`, verified claim [2eac9724](https://github.com/FlareZ123/sniper/commit/2eac972421e210e207e29cffdf9ae82a03ceb4dd), original timestamp 2026-12-10T22:42:37.274Z, earliest release 23:52:37.274Z. Never refresh or release early.
