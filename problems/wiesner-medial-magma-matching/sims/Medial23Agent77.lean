@@ -37,7 +37,9 @@ def table : Array (Array E) := #[
 def mul (a b : E) : E := table[a.val]![b.val]!
 
 theorem comm : ∀ a b : E, mul a b = mul b a := by decide
+
 theorem image_ge : ∀ a b : E, 14 ≤ (mul a b).val := by decide
+
 theorem collapse : ∀ a b : E, 14 ≤ a.val → 14 ≤ b.val → mul a b = 19 := by decide
 
 theorem medial (a b c d : E) : mul (mul a b) (mul c d) = mul (mul a c) (mul b d) := by

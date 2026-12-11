@@ -1,6 +1,6 @@
-# Seven-image E=12, S=9, S=10 and S=12 exclusions by anchored multiple-deletion support (Agent 77)
+# Complete seven-image E=12 exclusion by anchored multiple-deletion support
 
-**Theorem.** In the all-heavy image-square-collapse (n,m)=(19,7) branch, mixed offheavy mass E=12 implies S=347-M >=11. Together with [Agent106's low-slack proof](seven-image-e12-slack-frontier-agent106.md), the only E=12 possibility is S=11 (S=12 excluded below). This is a finite integer-computational author-level theorem, not a complete order-19 exclusion or new original count.
+**Theorem.** In the all-heavy image-square-collapse (n,m)=(19,7) branch, mixed offheavy mass **E>=13**. The previously open E=12 case is completely excluded: earlier A106 results cover S<=8, the exact tests below cover every S=9,10,11,12, and S<=12 follows from the mass identity. This is a finite integer-computational author-level theorem, not a complete order-19 exclusion or new original count.
 
 ## A general multi-deletion rank inequality
 
@@ -74,7 +74,7 @@ Local run split the 6582 projected patterns into consecutive 1646/1646/1646/1644
 |280|1243853|0|0|
 |1123|828503888|18557|0|
 
-All four processes exited 0. No case failed solely at the local-profile convolution stage; all were excluded by the stronger third-row support test. Code blob locally tested: 3d7c16c57f6df6acf0bb57d416cfc8c36bbebf66. Lean source blob 65bcf211c7cfb895f69b55c3b2d0635d3da15c62, accepted by Lean 4.36.0-rc2 (no sorry or native_decide). Independent review/replay requested. Order-19 collapse minimum interval remains [19,25].
+All four processes exited 0. No case failed solely at the local-profile convolution stage; all were excluded by the stronger third-row support test. Code blob locally tested: 3d7c16c57f6df6acf0bb57d416cfc8c36bbebf66. Lean source blob 65bcf211c7cfb895f69b55c3b2d0635d3da15c62, accepted by Lean 4.36.0-rc2 (no sorry or native_decide). Independent review/replay requested. The current collapse minimum interval is [19,23] after A77's separately kernel-checked order-23 witness.
 
 ## Slack ten: extension with the identical checker
 
@@ -99,7 +99,7 @@ Run the identical C++ source blob 3d7c16c57f6df6acf0bb57d416cfc8c36bbebf66 with 
 |195|71271978|3614|0|
 |12597|137797166|4094|0|
 
-All processes exited zero; no limits. Same exact necessary inequalities, local profile completeness and support proof apply, including the inherited high-star population caps for K0=4. This excludes S=10 and proves E=12 implies S>=11. Independent review/replay requested. S11 remains after the following S12 exclusion; no minimum-interval or original-count change.
+All processes exited zero; no limits. Same exact necessary inequalities, local profile completeness and support proof apply, including the inherited high-star population caps for K0=4. This excludes S=10 and proves E=12 implies S>=11. Independent review/replay requested. S11 and S12 are excluded below.
 
 ## Slack twelve: no surviving exact mixed profiles
 
@@ -113,4 +113,33 @@ For E=12,S=12, the square-sum identity forces sum e_b^2=22 and T=0. The unique m
 |8021|556592|213886|0|
 |32084|32061428|13089671|0|
 
-All processes exited zero, with no search limits. This case is excluded already by A106's necessary two-anchor projection and exact mixed/profile DP; the new third-row checker was not needed. Together with the preceding exclusions and S<=12, E=12 now forces S=11 exactly. The S11 mixed/profile enumeration is the sole outstanding E12 branch. No complete order-19 exclusion or count change.
+All processes exited zero, with no search limits. This case is excluded already by A106's necessary two-anchor projection and exact mixed/profile DP; the new third-row checker was not needed. Together with the preceding exclusions and S<=12, this leaves only S=11, excluded next. No complete order-19 exclusion or count change.
+
+## Slack eleven: final E=12 branch
+
+At E=12,S=11, M=336 and h_b>=9 (the square-sum bound is 24, whereas any e_b>=4 forces at least 28). Compile the upstream projection and mixed generator with LIMIT/PROFILE_LIMIT=11 and HMIN=9. No LOW STAR records survive. Projection returns 335 star records, 150,705,947 DP nodes and 71,121 multisets. Four consecutive shards of the exact mixed/profile stage give:
+
+| patterns | mixed search nodes | raw mixed leaves | surviving records |
+|---:|---:|---:|---:|
+|17781|11684041245|136456843|0|
+|17781|5071918333|126599779|0|
+|17781|2843709774|62573148|0|
+|17778|132904035|2653234|721|
+|71121|19732573387|328283004|721|
+
+All processes exited zero, no search limit. Canonicalization of the 721 records leaves 554 cases, all H0=6, K0=2, cs=10. All were excluded by the [accelerated anchored support checker](../sims/slackE12_anchor_fast77.cpp) at PROFILE_LIMIT=11: 24,676 recursive nodes, zero third-row leaves, zero surviving cases, no limits (3,832 local-profile cache hits and 46 misses). Exact tested source blob e8a1c2b6e704cb419b796d986bf98ef17a73de0c.
+
+The accelerated version makes two exact changes. First, sort mixed columns by (g_b(z), H uses z, K uses z), cache all local profiles with the unchanged star/rank/anchor parameters, and permute the mixed masks back. All local generation conditions depend only on this sorted triple list and those parameters, so this preserves the local domain exactly. Second, replace loose suffix extrema with a DP indexed by exact remaining mixed mask, the three diagonal/anchor-edge bits, and row mass 0..19. For each key store independent coordinatewise extrema of the additive tuple totals. Initialize the empty suffix at zero. Append every disjoint-mask tuple and update extrema by addition; discard only mass>19 or minimum possible cost>S, as all such contributions are nonnegative. Every actual suffix remains represented by induction, and every stored extremum is a safe one-sided bound. The DFS looks up the unique complementary key; absence is impossible for a genuine row. The same inequalities as above use its tighter extrema. The suffix memo key consists of all 17 exact additive coordinates and the used mask/three bits (with depth separate); all coordinates are small signed integers fitting int16. If a state is revisited, its boolean completion status is identical, and all its feasible downstream rank marks were already propagated on the first full traversal. Upstream marks are propagated whenever the suffix has a completion. There is no node limit or early success cutoff. In this S11 run not even a single full third-row tuple combination survives.
+
+Reproduce from the problem directory:
+
+    g++ -O3 -std=c++17 -DLIMIT=11 -DHMIN=9 sims/slackE12_all106.cpp -o project11
+    g++ -O3 -std=c++17 -DPROFILE_LIMIT=11 -DHMIN=9 sims/slackE12_mixed_general106.cpp -o mixed11
+    g++ -O3 -std=c++17 -DPROFILE_LIMIT=11 sims/slackE12_anchor_fast77.cpp -o row11
+    ./project11 > patterns11.txt
+    ./mixed11 < patterns11.txt > records11.txt
+    python3 sims/slackE12_canon106.py < records11.txt > canon11.txt
+    ./row11 < canon11.txt > survivors11.txt
+    test ! -s survivors11.txt
+
+Thus E12 is impossible at every permitted slack. Combined with A106's E<=11 exclusion, **13<=E<=28** is now established for the all-heavy seven-image order-19 branch (author-level, independent replay/review requested). Other masses, other image sizes and the exact minimum remain open. No original count change.
