@@ -165,4 +165,152 @@ theorem divisorPairing_preserves_residue {k : Nat} (d : Nat)
     exact divisorCompatible_mod d p (hP p hp)
   · exact hxy
 
+def sumFin : (k : Nat) -> (Fin k -> Nat) -> Nat
+  | 0, _ => 0
+  | k + 1, f => f 0 + sumFin k (fun i => f i.succ)
+
+theorem sumFin_add : forall (k : Nat) (f g : Fin k -> Nat),
+    sumFin k (fun i => f i + g i) = sumFin k f + sumFin k g := by
+  intro k
+  induction k with
+  | zero => intro f g; rfl
+  | succ k ih =>
+      intro f g
+      change (f 0 + g 0) + sumFin k (fun i => f i.succ + g i.succ) =
+        (f 0 + sumFin k (fun i => f i.succ)) + (g 0 + sumFin k (fun i => g i.succ))
+      rw [ih (fun i => f i.succ) (fun i => g i.succ)]
+      omega
+
+theorem sumFin_mul : forall (k d : Nat) (f : Fin k -> Nat),
+    sumFin k (fun i => d * f i) = d * sumFin k f := by
+  intro k
+  induction k with
+  | zero => intro d f; rfl
+  | succ k ih =>
+      intro d f
+      change d * f 0 + sumFin k (fun i => d * f i.succ) =
+        d * (f 0 + sumFin k (fun i => f i.succ))
+      rw [ih d (fun i => f i.succ)]
+      rw [Nat.mul_add]
+
+def DivisorPairingEdge (d k : Nat) (Q : List (Nat × Nat))
+    (u : Fin k -> Nat) (x y : Fin k -> Nat) : Prop :=
+  exists labels : List (Fin k),
+    labels.length = Q.length ∧
+    (forall i, x i = u i + d * coordSum (Q.map Prod.fst) labels i) ∧
+    (forall i, y i = u i + d * coordSum (Q.map Prod.snd) labels i)
+
+def ScaledPairingEdge (k : Nat) (Q : List (Nat × Nat))
+    (v : Fin k -> Nat) (x y : Fin k -> Nat) : Prop :=
+  exists labels : List (Fin k),
+    labels.length = Q.length ∧
+    (forall i, x i = v i + coordSum (Q.map Prod.fst) labels i) ∧
+    (forall i, y i = v i + coordSum (Q.map Prod.snd) labels i)
+
+theorem divisorSliceEdge_iff {k : Nat} (d : Nat) (hd : 0 < d)
+    (Q : List (Nat × Nat)) (r v u x y x' y' : Fin k -> Nat)
+    (hu : forall i, u i = r i + d * v i)
+    (hx : forall i, x i = r i + d * x' i)
+    (hy : forall i, y i = r i + d * y' i) :
+    DivisorPairingEdge d k Q u x y ↔ ScaledPairingEdge k Q v x' y' := by
+  constructor
+  · intro h
+    rcases h with ⟨labels, hlen, hsrc, htgt⟩
+    refine ⟨labels, hlen, ?_, ?_⟩
+    · intro i
+      have hEq : r i + d * x' i = (r i + d * v i) + d * coordSum (Q.map Prod.fst) labels i := by
+        rw [← hx i, hsrc i, hu i]
+      have hEq' : d * x' i = d * (v i + coordSum (Q.map Prod.fst) labels i) := by
+        apply Nat.add_left_cancel
+        simpa [Nat.mul_add, Nat.add_assoc] using hEq
+      exact Nat.eq_of_mul_eq_mul_left hd hEq'
+    · intro i
+      have hEq : r i + d * y' i = (r i + d * v i) + d * coordSum (Q.map Prod.snd) labels i := by
+        rw [← hy i, htgt i, hu i]
+      have hEq' : d * y' i = d * (v i + coordSum (Q.map Prod.snd) labels i) := by
+        apply Nat.add_left_cancel
+        simpa [Nat.mul_add, Nat.add_assoc] using hEq
+      exact Nat.eq_of_mul_eq_mul_left hd hEq'
+  · intro h
+    rcases h with ⟨labels, hlen, hsrc, htgt⟩
+    refine ⟨labels, hlen, ?_, ?_⟩
+    · intro i
+      calc
+        x i = r i + d * x' i := hx i
+        _ = r i + d * (v i + coordSum (Q.map Prod.fst) labels i) := by rw [hsrc i]
+        _ = (r i + d * v i) + d * coordSum (Q.map Prod.fst) labels i := by
+          rw [Nat.mul_add]
+          omega
+        _ = u i + d * coordSum (Q.map Prod.fst) labels i := by rw [← hu i]
+    · intro i
+      calc
+        y i = r i + d * y' i := hy i
+        _ = r i + d * (v i + coordSum (Q.map Prod.snd) labels i) := by rw [htgt i]
+        _ = (r i + d * v i) + d * coordSum (Q.map Prod.snd) labels i := by
+          rw [Nat.mul_add]
+          omega
+        _ = u i + d * coordSum (Q.map Prod.snd) labels i := by rw [← hu i]
+
+theorem divisorSlice_unit_mass (k d : Nat) (r v u : Fin k -> Nat)
+    (hu : forall i, u i = r i + d * v i) :
+    sumFin k u = sumFin k r + d * sumFin k v := by
+  have hfun : u = fun i => r i + d * v i := by
+    funext i
+    exact hu i
+  calc
+    sumFin k u = sumFin k (fun i => r i + d * v i) := by rw [hfun]
+    _ = sumFin k r + sumFin k (fun i => d * v i) := sumFin_add k r (fun i => d * v i)
+    _ = sumFin k r + d * sumFin k v := by rw [sumFin_mul]
+
+theorem sumFin_residue_bound (d : Nat) (hd : 0 < d) :
+    forall (k : Nat) (r : Fin k -> Nat),
+      (forall i, r i < d) -> sumFin k r <= k * (d - 1) := by
+  intro k
+  induction k with
+  | zero =>
+      intro r hr
+      simp [sumFin]
+  | succ k ih =>
+      intro r hr
+      have h0 : r 0 <= d - 1 := by have h := hr 0; omega
+      have ht : sumFin k (fun i => r i.succ) <= k * (d - 1) :=
+        ih (fun i => r i.succ) (by intro i; exact hr i.succ)
+      change r 0 + sumFin k (fun i => r i.succ) <= (k + 1) * (d - 1)
+      have hsum : r 0 + sumFin k (fun i => r i.succ) <= (d - 1) + k * (d - 1) :=
+        Nat.add_le_add h0 ht
+      have hprod : (k + 1) * (d - 1) = k * (d - 1) + (d - 1) := by
+        rw [Nat.add_mul]
+        simp
+      omega
+
+theorem canonical_residue_decomp (k d : Nat) (u : Fin k -> Nat) (hd : 0 < d) :
+    (forall i, u i = u i % d + d * (u i / d)) ∧
+    (forall i, u i % d < d) := by
+  constructor
+  · intro i
+    exact (Nat.mod_add_div (u i) d).symm
+  · intro i
+    exact Nat.mod_lt (u i) hd
+
+theorem canonical_unit_mass (k d : Nat) (u : Fin k -> Nat) (hd : 0 < d) :
+    sumFin k u = sumFin k (fun i => u i % d) + d * sumFin k (fun i => u i / d) := by
+  apply divisorSlice_unit_mass
+  intro i
+  exact (canonical_residue_decomp k d u hd).1 i
+
+theorem positive_slice_units_fin (k d m : Nat) (u : Fin k -> Nat)
+    (hd : 0 < d)
+    (hm : k * (d - 1) < m)
+    (hmass : sumFin k u = m) :
+    0 < sumFin k (fun i => u i / d) := by
+  have hres : sumFin k (fun i => u i % d) <= k * (d - 1) :=
+    sumFin_residue_bound d hd k (fun i => u i % d)
+      (by intro i; exact Nat.mod_lt (u i) hd)
+  have hsum : m = sumFin k (fun i => u i % d) + d * sumFin k (fun i => u i / d) := by
+    rw [← hmass]
+    exact canonical_unit_mass k d u hd
+  cases hq : sumFin k (fun i => u i / d) with
+  | zero => simp [hq] at hsum; omega
+  | succ q => simp
+
 end DivisorSlice39
