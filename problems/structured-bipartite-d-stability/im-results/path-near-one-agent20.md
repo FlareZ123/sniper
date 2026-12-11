@@ -162,3 +162,5 @@ with SymPy installed. The author run passed all 881701 exact integer/
 rational checks and the exact remainder bound. No floating-point sign
 test is used. This is a finite arithmetic certificate plus the above
 analytic reduction, not a fully Lean-formalized proof.
+
+**Superseded bound:** the [sharp classification](path-sharp-agent20.md) proves the same equivalence for all r>=r_*.

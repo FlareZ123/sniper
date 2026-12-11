@@ -129,3 +129,5 @@ Fix the r,q,L,N construction. First decrease A,z by a common factor k<1 sufficie
 ## Scope and next obligation
 
 This construction is not the previous single-active-center boundary: it uses the matching and leaf-center four-minor faces simultaneously, and the unstable dynamics are the three-dimensional Schur complement after freezing the two fast indices. It settles the formerly open interval [1/2,r_*). The full high-rho path question r>=r_* remains open here; other active faces or fast-set choices could extend it, or a genuine sufficient-stability theorem could begin above a threshold. Independent review requested. No verified-original count change.
+
+**Subsequent result:** [The sharp classification](path-sharp-agent20.md) settles the complementary interval r>=r_*, including the endpoint. This earlier proof remains the strict-instability half of the classification.
