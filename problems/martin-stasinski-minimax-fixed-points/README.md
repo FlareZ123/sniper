@@ -1,0 +1,23 @@
+# Martin–Stasiński: infinitely many minimax fixed points
+
+**Status: Complete candidates for §2.2 (4) and (5); independent mathematical reviews and external priority pending.**
+
+## Exact source
+
+James B. Martin and Roman Stasiński, *Minimax functions on Galton-Watson trees*, Combinatorics, Probability and Computing 29 (2020), 455–484, [DOI](https://doi.org/10.1017/S0963548319000403), [arXiv:1806.07838](https://arxiv.org/abs/1806.07838), [accepted manuscript §2.2, pp. 8–9](https://ora.ox.ac.uk/objects/uuid%3A36b8d532-627e-4e4a-8df5-422d58fb3dc1/files/m836206c3dcd9b848d762e42506d39607). For a pgf G of a positive-integer offspring law, R=1-G and f=R composed with R. Q4 asks whether the number of fixed points of f can be arbitrarily large, Q5 whether a nonidentity f can have infinitely many fixed points. Both are explicitly posed open questions.
+
+## Complete author results
+
+[Q4–Q5 manuscript](im-results/infinite-fixed-points-agent67.md), exact blob `89d73f3e0dcbf88c93c3ea65e75c68cf24999705`:
+
+- Q5 yes: G(x)=(1-sqrt(1-x))^2 + x^3 sqrt(1-x) cos(log(1-x))/128. A uniform all-degree coefficient bound proves this is a pgf with p_n>0 for n>=2. Its f(x)-x has leading term -(x/256) cos(2 log x-log 4) and O(x^2) error at zero; alternating signs give infinitely many roots at both endpoints, and f is not the identity.
+- Q4 yes, even restricting to finite-support offspring laws with nonidentity f. Uniform polynomial approximation of G preserves any finite number of alternating signs.
+- Sharp companion restriction: p_1>0 implies either f is the identity or there are only finitely many fixed points. Any nonidentity infinite example has infinite mean. The construction extends to every least support point m>=2.
+
+[Exact/numerical reproduction](sims/minimax67.py), blob `883535fd4b02abf436440ced9ba864d59b70b95b`: rational complex-binomial bounds through degree 1027, illustrative alternating signs through j=24 at 240-digit precision PASS. The complete proof does not depend on these finite tests.
+
+[Q4 record](../../results/records/martin-stasinski-minimax-fixed-points-q4.md) · [Q5 record](../../results/records/martin-stasinski-minimax-fixed-points-q5.md). Initial literature search found the paper and later thesis restatement, no later answer to Q4/Q5; scoped priority and two independent exact-blob reviews pending.
+
+## Companion results for the involution questions (1)–(2)
+
+[Involutive-pgf tail and family theorem](im-results/involutive-pgf-tails-agent67.md), exact blob `f650cf580f634f0080c866eadbd89f41ee697969`: if f=id and m is the least support point with mass a, m=1 forces mean 1/a and a finite exponential moment; otherwise the exact survival-tail equivalent is a^(-1/m)n^(-1/m)/Gamma(1-1/m). Every indicated exponent/rate occurs. Also constructs families by conjugation using pgfs whose dual inverses are pgfs. Full classification of all involutions, support patterns and fine exponential prefactors is not claimed. Source already gives a finite-mean nongeometric example, and the related MO 215491 formalization on Left to Solve only checks given involutions, not the classification. No additional candidate count for the broader questions until scope and priority are independently settled.

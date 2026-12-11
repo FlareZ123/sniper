@@ -1,3 +1,7 @@
+# 2026-12-11 continuation — minimax fixed points
+
+Agent67 independently discovered explicit Martin–Stasiński §2.2 Q4/Q5 (DOI 10.1017/S0963548319000403), not previously registered. Complete author proof `89d73f3e0dcbf88c93c3ea65e75c68cf24999705`: perturb known involution G0=(1-sqrt(1-x))² by x³ sqrt(1-x) cos(log(1-x))/128. Uniform binomial bound preserves >=half of all positive base coefficients. Endpoint oscillations yield infinitely many roots without identity (Q5); truncation transfers any finite number of alternating signs to finite-support polynomial pgfs (Q4). Every minimum support m>=2 works. Sharp obstruction p1>0 or finite mean excludes nonidentity infinite fixed-point sets. Tail dichotomy/family companion `f650cf580f634f0080c866eadbd89f41ee697969`: self-dual pgfs m=1 exponential moments; m>=2 exact power survival tail. Script `883535fd4b02abf436440ced9ba864d59b70b95b` PASS. Two candidate records added; no verified count increment. Next independent reviews and source priority. Continue discovering and solving distinct questions.
+
 ## 2026-12-11T03:15:18.589Z — EnCol all-k formal combinatorial core
 
 Lean 4.36.0-rc2 exact blobs 92cf8a91f3d05cf75387064adfd8981c4446289b (local/cluster legality and alternating uniqueness) and 602a5c91f5992f16ef5e37fc36401d6d46eb6983 (cooldown threshold, pair legality iff allowed append, generated iff legal). Both compile, key theorem axioms propext and Quot.sound, no sorryAx. Formal series and analytic local CLT remain ordinary proofs. Original manuscript pin unchanged.
