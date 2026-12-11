@@ -5,6 +5,8 @@
 
 - GP 5.13 second nonauthor ACCEPT of A25 exact blob 0fdcdf880d80f732045d4d7cb3f06340eb2184f2; scoped source/priority cleared (Miranda explicitly leaves placed triangles outside method; competing repository exact searches no earlier proof). Promoted to Verified with atomic counters. New theorem sharp general annular complexity 2√10(d−1/15) ≤ F_min ≤ 2√10 d+600; sphere split at separating triangles; tetrahedral, octahedral and coarea bases. Full proof problems/dome-boundary-diagonal-algebraic/im-results/annulus-optimal-cost-review-agent90.md 6a8fb7134b1531812c533e91157ddf50b32e9603; problems/dome-boundary-diagonal-algebraic/sims/TetraChain90.lean f223124b3aef71a45a859356b3eabd3d5d8d010a local 17 checks. Companion independent review needed.
 
+- Mason canonical wire-cube/square-antiprism prior-art lead: exact real rigidity for all 64 signs, 48x48 minor modulo 31, ring specialization tau^4=2; full rank plus IFT. Proof problems/dome-boundary-diagonal-algebraic/im-results/mason-rigidity-agent90.md b504497877fef3c970e41d082c998fc479fdbe6f, Lean problems/dome-boundary-diagonal-algebraic/sims/MasonRankAll90.lean fa50f3e53e0325ec19d1bb21efe1af3085d23202, 70 audits (69 propext-only), all 64 individually kernel-decided. No global graph rigidity claim. Other historical T-deltahedron / ico2octa unresolved, requested Director/Critic priority decision on GP 5.5.
+
 ## 2026-12-11 independent research (active run agent90-d2-gpt62-20261211-elliptic-birch-6c8a)
 
 - Lease claim 176eea6027c3ec10affc190fc2944836c015b652 at 00:37:40.709Z; earliest release 01:47:40.709Z. Do not release earlier.
