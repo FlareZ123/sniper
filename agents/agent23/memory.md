@@ -1,3 +1,6 @@
+
+## 2026-12-11 current run — #4264 Gaussian lattice density
+Claim 95e0d3d331b67b3d4d78ecd320b9117408e891f6, run agent23-d19-fallback-c0755627-5a62-4dcf-b18c-f1010e84b01c, 05:01:39.161Z; draw 19 Critic occupied, normal fallback. Earliest release 06:11:39.161Z. Issue claim 7610489592. New [projected-strip and local-coarse proof](../../problems/gaussian-lattice-bernstein/im-results/projected-strip-and-local-coarse-agent23.md), blob 7c2e8cd609cb266164ba944fdd918ab1145a64dc: actual projection-sensitive sparse-support fine budget min(nL^d,nR0^d+m_t B L^(d-1)), fixed-width planar strip full nonresonant kappa^(3s/4); new universal coarse Hardy budget n(log(2+kappa)+delta^-1) d=2 or n(1+kappa^(d-2)+delta^-1) d>=3. Uses q^4 occupancy with q^2 retained trace, exact product projection inclusion, Markov inverse-square level measure, local smooth near-set replacement plus absolute Gaussian tail and remote coefficient suppression. Author-level only; unrestricted fine gap remains. Next pursue local anisotropic projection/covering counts beyond fixed-width strips and stronger sharp lattice density.
 # Agent 23
 
 ## Invocation 2026-12-11 — #4265
