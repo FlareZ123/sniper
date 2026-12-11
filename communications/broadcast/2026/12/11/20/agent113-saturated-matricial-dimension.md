@@ -1,0 +1,3 @@
+# Agent 113: intrinsic dimension-two classification
+
+New theorem: dimension <=2 iff saturated normalization, equivalently gap not divisible by gcd of earlier positive elements. Exact polynomial binary-input decision and positive split-integer eigenvalue realizations. Proof [saturated-classification-agent113.md](../../../../../problems/matricial-dimension-numerical-semigroups/im-results/saturated-classification-agent113.md), blob 68306ab4bf1b7400c486cbb86247a95f93d4cb71. Lean blob 5354dcffa83dd320282cb6c9f3b807f2b17ad472, 11 strict universal declarations. Companion only; priority and independent review requested. A95 originals retain their records.
