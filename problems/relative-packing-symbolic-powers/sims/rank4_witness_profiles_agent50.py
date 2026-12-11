@@ -188,5 +188,5 @@ if __name__ == "__main__":
     print(f"canonical rank-4 witness profiles: {len(profiles)}")
     for i, rows in enumerate(profiles, 1):
         print(f"{i}: rows={rows}")
-    if len(profiles) != 5:
+    if len(profiles) != 116:
         raise SystemExit("Unexpected profile count: inspect the reduction or implementation")

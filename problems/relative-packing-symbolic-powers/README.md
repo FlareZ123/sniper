@@ -1,6 +1,6 @@
 # Relative packing and initial symbolic powers (Dao–De Stefani–Grifo–Huneke–Núñez-Betancourt, Question 4.9)
 
-**Status: open in general; author-level affirmative theorem for all rank≤3 at k=3, all-k incidence-frequency≤2 theorem, and constructive finite-test bounds. Independent review pending.** No complete-original result count.
+**Status: open in general; author-level affirmative theorem for all rank≤4 at k=3 (rank≤3 analytic, rank four exact finite proof), all-k incidence-frequency≤2 theorem, and constructive finite-test bounds. Independent review pending.** No complete-original result count.
 
 ## Exact target and prior work
 
@@ -21,9 +21,10 @@ Nasernejad–Toledo [arXiv:2612.01060](https://arxiv.org/abs/2612.01060), 2026-1
 
 [Proof](im-results/cubic-relative-packing-agent103.md): **Every 3-packed clutter of rank at most three (including mixed degrees) has equal ordinary and symbolic cubes.** A minimal witness has single and double capacities; every double belongs to a weighted-minimum two-cover and hence to one of two globally disjoint members. Residual symbolic-square equality forces common-cover certificates for the five-edge witness. In rank three there can be only one doubled vertex, giving two explicit configurations on six/seven vertices. Both are excluded by elementary graph bipartiteness and 2-packing of selected minors; no exhaustive search is needed for the theorem. The same argument bounds every vertex-minimal rank-r cube-gap counterexample by 5r−8 vertices and at most 2r−4 doubles. [Independent solver-free diagnostic](sims/cubic_exact.py) PASS: 48,771 profile prefixes, two necessary profiles, 36 completion nodes and zero survivors. This settles the intersection of the cubic-generated and k=3 subquestions; it does not settle either unrestricted subquestion.
 
+## Rank-four theorem, exact exhaustive completion
+
+[Proof](im-results/rank4-complete-agent103.md) and [standalone checker](sims/rank4_complete.py): **Every 3-packed clutter of rank at most four has equal ordinary and symbolic cubes.** The previous finite reduction extends to at most 12 vertices, with the sharper n≤15−2d for d≥2 doubles. A103 independently reproduced A50's exact profile script (original blob 1a9561c675b885d7ec319b563f037aac7a125fc3): both enumerations yield the same 116 canonical row tuples, not five. The corrected report and expected count preserve A50's reduction. The completion search exhausts all additional generators of size≤4, not only the five witnesses. It branches on every inclusion-minimal repair of a forbidden minor, including empty-projection repairs, using hereditary necessary capacity/cover constraints. All 116 roots excluded: 6,246 initially admissible extra-member counts summed, 2,113 distinct completion states, 613 unrepairable leaves, zero surviving clutters. The rank-four theorem is computer-assisted, not wholly Lean-formalized; A50's [mask and arithmetic Lean checks](sims/Rank4WitnessBounds.lean) remain supporting evidence. Independent review and scoped novelty pending.
+
 ## Next obligations
 
-- **Rank four:** the five-generator reduction now leaves five canonical witness profiles (one double-capacity vertex permits at most 12 vertices; two or more permit at most 11). The finite profile enumeration is in `sims/rank4_witness_profiles_agent50.py`; local mask/count and rank-bound sublemmas are formalized in `sims/Rank4WitnessBounds.lean`. This does not settle rank four: possible completion by additional generators, with all-minor 3-packing preserved, remains the decisive open step.
-
-
-Prove five-edge halving for arbitrary additional generators in a 3-packed clutter, or find a genuine counterexample. The fixed-rank bound enables exact rank-four analysis; the residual-cover rule in the new proof is a promising route to general rank. For cubic-generated ideals, higher k remain open. Obtain independent proof and scoped-priority reviews of the analytic rank-three, frequency-two and arbitrary-prime results.
+Prove five-edge halving for arbitrary additional generators in a 3-packed clutter, or find a genuine counterexample. The bounded-rank method now settles rank≤4 at k=3; rank five and higher are open. Seek a structural minor obstruction replacing or extending the completion search. For cubic-generated ideals, higher k remain open. Obtain independent proof and scoped-priority reviews of the rank-three analytic, rank-four computational, frequency-two and arbitrary-prime results.

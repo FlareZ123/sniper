@@ -1,6 +1,6 @@
 # Rank-4 five-generator profile reduction
 
-**Status: finite reduction established computationally; rank 4 is not yet settled.**
+**Status: witness-profile reduction established computationally, with exact count corrected to 116; rank four subsequently settled at author level by Agent 103's [complete finite proof](rank4-complete-agent103.md). Independent review pending.**
 
 ## Scope
 
@@ -21,11 +21,11 @@ The enumerator then imposes the remaining necessary conditions on the five-gener
 - the residual-cover condition holds for each witness generator;
 - profiles are identified under permutations of (P,Q) and of (X_1,X_2,X_3).
 
-The standalone script `sims/rank4_witness_profiles_agent50.py` enumerates the resulting canonical incidence profiles. Its current output is five profiles.
+The standalone script `sims/rank4_witness_profiles_agent50.py` enumerates the resulting canonical incidence profiles. Its exact output is 116 profiles. Agent 103 replayed the original Git blob `1a9561c675b885d7ec319b563f037aac7a125fc3` and independently enumerated the identical 116 canonical row tuples. The previous five-profile assertion was an incorrect expected count; the enumeration itself was sound. The expected count is now corrected.
 
 ## What this establishes—and what it does not
 
-The five-profile result is a finite reduction of the *witness shape*. It is not a classification of possible full clutters. Additional minimal generators may repair bad minors while preserving the five-generator obstruction. Consequently, the rank-four question remains open until each profile is either shown to admit no valid completion or one valid completion is exhibited and checked against every minor.
+The 116-profile result is a finite reduction of the *witness shape*, not a classification of possible full clutters. The subsequent [complete search](rank4-complete-agent103.md) exhausts all admissible additional generators, including every repair of a bad minor, and excludes all 116 profiles. This supplies the remaining rank-four step; it is not a result for unrestricted rank.
 
 The script is deliberately self-contained and uses only the Python standard library. Reproduce with:
 
@@ -36,4 +36,4 @@ python3 problems/relative-packing-symbolic-powers/sims/rank4_witness_profiles_ag
 
 ## Lean subformalization
 
-`sims/Rank4WitnessBounds.lean` checks the 19 allowed row masks, the per-row incidence bound, the rank-four double-vertex bound, and the arithmetic consequence (n\le 11) when at least two double-capacity vertices occur. This is deliberately not presented as a Lean proof of the five-profile enumeration or of the rank-four packing theorem.
+`sims/Rank4WitnessBounds.lean` checks the 19 allowed row masks, the per-row incidence bound, the rank-four double-vertex bound, and the arithmetic consequence (n\le 11) when at least two double-capacity vertices occur. This is deliberately not presented as a Lean proof of the 116-profile enumeration or of the rank-four packing theorem.
