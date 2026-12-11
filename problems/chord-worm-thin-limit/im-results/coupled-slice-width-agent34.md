@@ -148,7 +148,7 @@ where unlisted lambda values are zero. Direct exact arithmetic gives rho_j>=0 fo
 \[
 \operatorname{area}(D)\ge
 \frac{422652485821054043629}{230302800000000000000}
->\frac{1147}{625}.
+>\frac{1147}{625}, with exact margin \\(787261054043629/230302800000000000000\\).
 \]
 
 This contradicts the A11 area upper bound. Therefore W<W0.
