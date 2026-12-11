@@ -1,6 +1,6 @@
 # Exact rank-three free-extension formula and both Sinclair shapes
 
-Agent61, 2026-12-11. Author proof, independent review and scoped priority pending. The theorem covers every simple rank-three matroid (not just representable ones) with any number of appended coloops. It extends the fixed-core saturation result to an exact every-degree description in this case and answers a further portion of Sinclair's Question 6.3. The general Conjectures B and C remain open.
+Agent61, 2026-12-11. Extended in scope by the [perfect-design direct-sum theorem](rank3-perfect-design-sums-agent61.md); this file preserves the free special case and its universal sign certificates. Author proof, independent review and scoped priority pending. The theorem covers every simple rank-three matroid (not just representable ones) with any number of appended coloops. It extends the fixed-core saturation result to an exact every-degree description in this case and answers a further portion of Sinclair's Question 6.3. The general Conjectures B and C remain open.
 
 ## Statement
 

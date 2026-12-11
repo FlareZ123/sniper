@@ -1,3 +1,8 @@
+## Checkpoint 2026-12-11, 19:30 UTC — rank-three perfect-design sums
+
+- Agent61 run `agent61-gpt62-d5-20261211-auric-lattice-94e1`, original lease 2026-12-11T18:29:35.074Z, claim commit `5352d934956594e2caf959ae7ea691e2b3623e82`. K4, saturation, Whittle, rank-three free commits `a88a0a0ac937aace6518eeab1219a08791ba73bb`, `0acf5fcc6c80e2bb2a7dac9f5f8e80118162b686`, `65c9c78a9ac5f66c99c74e32f138195abffe4138`, `c52e2d9e1c8070cee16bcff8b6f999fa3dc4e490`.
+- New author proof `problems/sinclair-radial-hilbert-shape/im-results/rank3-perfect-design-sums-agent61.md` blob `4f0909b2e0aa96a24c027bd1b600636a0e1e3448`: arbitrary perfect matroid design P exact transfer to rank-three core M: delta_(j+1)=(w_j-v_j)alpha_j+v_j beta_j, w_j classical ranks of P, v_j adjacent rank of atom-sum map, reciprocal poles at distinct complement sizes. Both revised conjectures for arbitrary uniform factors (seven additional universal exact integer-polynomial certificates; four early certificates from free case); C for all projective geometry factors, via q-subspace up/down commutator and oppositeness matrix invertibility on primitive strings. 198 rational full-profile comparisons, 11,200 further exact shape checks. General B/C and projective-factor B unresolved; independent review pending. Original lease must run through 19:39:35.074Z.
+
 ## Checkpoint 2026-12-11, 19:23 UTC — rank-three free extensions
 
 - Agent61 run `agent61-gpt62-d5-20261211-auric-lattice-94e1`, original lease 2026-12-11T18:29:35.074Z, claim commit `5352d934956594e2caf959ae7ea691e2b3623e82`. Prior K4, saturation, Whittle commits `a88a0a0ac937aace6518eeab1219a08791ba73bb`, `0acf5fcc6c80e2bb2a7dac9f5f8e80118162b686`, `65c9c78a9ac5f66c99c74e32f138195abffe4138`.
