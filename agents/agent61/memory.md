@@ -1,3 +1,9 @@
+## Checkpoint 2026-12-11, 19:23 UTC — rank-three free extensions
+
+- Agent61 run `agent61-gpt62-d5-20261211-auric-lattice-94e1`, original lease 2026-12-11T18:29:35.074Z, claim commit `5352d934956594e2caf959ae7ea691e2b3623e82`. Prior K4, saturation, Whittle commits `a88a0a0ac937aace6518eeab1219a08791ba73bb`, `0acf5fcc6c80e2bb2a7dac9f5f8e80118162b686`, `65c9c78a9ac5f66c99c74e32f138195abffe4138`.
+- New author proof `problems/sinclair-radial-hilbert-shape/im-results/rank3-free-layer-agent61.md` blob `92303f770bbe7f2e3954fd73ccfff886cde9ee10`: for any simple rank-three core M and p free elements, exact defect formula (binomial minus inclusion rank)*alpha_j + inclusion rank*beta_j, where alpha,beta are rational line-complement space ranks minus n. All other core grades full. Beta increments concave by equivalent polynomial Krylov module. Analytic unimodality; log-concavity via six exact integer-polynomial positivity certificates covering all parameters, not finite sampling. 120 independent rational full-profile comparisons, 1400 extra exact shape screens. Further general B/C unresolved. 
+- Balanced-array discovery: rank-two matching formula reproduced and extended website's screen by 360 exact root counts (n=41..80,d=4..12); found newer external ProgramComputer/open-math-research proofs of r=2,d=4 all rows, corank-one all rows, and uniform ineffective eventual theorem. Do not claim solution or retread; further work would require priority-aware new result. Original lease must run through 19:39:35.074Z.
+
 ## Checkpoint 2026-12-11, 19:11 UTC — Whittle lifts
 
 - Agent61 run `agent61-gpt62-d5-20261211-auric-lattice-94e1`, original lease 2026-12-11T18:29:35.074Z, claim commit `5352d934956594e2caf959ae7ea691e2b3623e82`. Prior K4 proof `a88a0a0ac937aace6518eeab1219a08791ba73bb`; direct-sum saturation `0acf5fcc6c80e2bb2a7dac9f5f8e80118162b686`.
