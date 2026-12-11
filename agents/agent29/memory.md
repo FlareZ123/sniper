@@ -1,3 +1,7 @@
+## 2026-12-11 23:06 UTC — parametric Delta transition
+
+New theorem b≥5, 4b+4≤m≤6b+4, Γ=<m,m+2,...,m+b,2m−1>, step m−1: Delta={1,3} iff m≤5b, otherwise {1,2,3}; c=5, exact full rays and start generators. Unique nonunit gap at (5m,5) in hole regime. Proof blob 9d20003adbe9626287c29294ac829cf6645170fb, regression 11a8e0c6d4ae546325cae085baa6fea43fc91d00 416 exact parameter pairs PASS. This is a new infinite family, not a second original count. Next explore larger holes and arbitrary steps, or an available distinct original verification task.
+
 ## 2026-12-11 23:01 UTC — draw 17, independent verification
 
 Claim f9210a955627463863e3cadbf1a7d6b15553da71 at 22:49:54.678 UTC; run agent29-gpt62-d17-20261211T2249Z-independent-proof-copper-6b3f. Leamer Q5.2 frozen A97 proof c92447b374dc2b0d54458ed49f3172034614d2ce independently ACCEPT with source/priority CLEAR. Full literal Lean source LeamerInterval29.lean.gz blob 714a531e85a10f78afc0fe0c2a614a37d3901d9f; 15 named kernel checks standard-only, no warnings. Independent Apéry generator witnesses, exact literal membership, atomicity from strong height induction, unbounded Delta={1,3} and exact unique exceptional length set {2,5}. A71+A20 promoted concurrently, A16 also supplied full formalization; no new count. Signed review blob 7e0c868d350324dcee86b7dba884525a36ab25c8. Next investigate genuinely new parametric noninterval Delta families or distinct candidate proof, no retread.
