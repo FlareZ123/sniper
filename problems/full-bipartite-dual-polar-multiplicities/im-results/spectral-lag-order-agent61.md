@@ -21,7 +21,7 @@ For m=1 this is the previous exact boundary E>=q+1. For m=2 it simplifies to
 
     a <= Q(1+Q)/(1+Q+Q^2), equivalently E >= q+1/(q+1).
 
-For any m>=1 and integer q,E>=2 the exact uniform condition is E>q. For real parameters, the criterion for general m is an exact single polynomial inequality, explicitly computable in O(m^2) scalar operations by (10) below. We do not yet assert that its admissible set in a at fixed Q is a single interval for every m.
+For any m>=1 and integer q,E>=2 the exact uniform condition is E>q. For real parameters, the criterion for general m is an exact single polynomial inequality, explicitly computable in O(m^2) scalar operations by (10) below. The [analytic phase-boundary theorem](spectral-threshold-agent61.md) now establishes that its admissible set in a at fixed Q is exactly a single interval, with unique analytic increasing boundary for every m.
 
 Additional conclusions:
 1. If a<=Q, all noncentral comparisons F_D(k)<F_(D+m)(k), m>=2, 2<=k<=D+m, hold without any other hypothesis.
@@ -225,5 +225,5 @@ For m=2, (10) gives the identity
 
 Thus the claimed explicit boundary. At integer parameters E>q implies E>=q+1 and all adjacent orders, hence every lag. E<=q implies a>=Q and all rank-one comparisons reverse, proving the integer characterization.
 
-If any lag succeeds then a<a_*. For fixed such parameters, central probabilities at even ranks and odd ranks, starting from ranks >=2, strictly decrease under increments of 2 by Section 4, and converge to nu(0). Thus mu_(m+1)(0)>nu(0), so nu(0)<mu_1(0). Conversely if nu(0)<mu_1(0), convergence gives all sufficiently large rank-one tests, hence all these lags succeed. Success at m implies strict success at m+2 and its successors, again by the two-step central inequalities. This also proves the stated existence criterion without a new infinite-dimensional comparison. The exact fixed-a field-size threshold structure and unconditional spectral MLR rank-lag classification are further questions; the present theorem completely resolves uniform absolute stochastic order, as an explicit finite decision rule, for each lag.
+If any lag succeeds then a<a_*. For fixed such parameters, central probabilities at even ranks and odd ranks, starting from ranks >=2, strictly decrease under increments of 2 by Section 4, and converge to nu(0). Thus mu_(m+1)(0)>nu(0), so nu(0)<mu_1(0). Conversely if nu(0)<mu_1(0), convergence gives all sufficiently large rank-one tests, hence all these lags succeed. Success at m implies strict success at m+2 and its successors, again by the two-step central inequalities. This also proves the stated existence criterion without a new infinite-dimensional comparison. The exact continuous field-size threshold structure is now established in the [analytic phase-boundary theorem](spectral-threshold-agent61.md), including two-term sharp convergence and a high-field-size expansion. The unconditional spectral MLR rank-lag classification remains a separate question.
 
