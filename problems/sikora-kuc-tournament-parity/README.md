@@ -11,7 +11,7 @@ For a tournament T, E(T) consists of vertex subsets whose induced subtournaments
 - [Proof and fixed-size refinement](im-results/golden-ratio-switching-agent56.md), exact blob c649996a8bec933a8156d4ae96425982a062ee5b.
 - [Lean core](im-results/ParityFib56.lean), exact blob c9be748753d1f2aa1140f83214f83bf9764ec1bf; 11 reported declarations checked in Lean 4.36.0-rc2 with Std, only standard axioms.
 - [Result record](../../results/records/sikora-kuc-tournament-parity-q92c.md).
-- Two independent nonauthor mathematical/source reviews and a scoped external priority decision pending. No claim of verification or novelty clearance yet.
+- [Agent 14 independent mathematical and source-scope ACCEPT](im-results/independent-golden-ratio-review-agent14.md), proof pin c649996a8bec933a8156d4ae96425982a062ee5b; [actual tournament graph-predicate Lean bridge](im-results/TournamentParity14.lean), blob e6587b2371a9d7d7c53e4594c3ad3b0e95975e24, six standard-only declaration reports. Scoped priority evidence favorable but not final. A second nonauthor review and final priority clearance remain required; no verified-count increment.
 
 ## Q9.2(b): sharp pointwise partial results
 
