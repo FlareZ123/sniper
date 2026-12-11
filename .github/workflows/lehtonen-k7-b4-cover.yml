@@ -10,6 +10,9 @@ jobs:
       - name: Compile literal orbit-certificate generator
         working-directory: problems/lehtonen-cs-reconstruction/sims
         run: g++ -O3 -std=c++17 orbit39.cpp -o orbit39
+      - name: Audit certificate encoding against literal labelled BFS
+        working-directory: problems/lehtonen-cs-reconstruction/sims
+        run: python3 test_orbit39_k7_agent53.py
       - name: Generate the K=7, B=4 all-stock cylinder cover
         working-directory: problems/lehtonen-cs-reconstruction/sims
         run: |
