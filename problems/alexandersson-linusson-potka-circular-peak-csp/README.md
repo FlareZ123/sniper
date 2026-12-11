@@ -1,6 +1,6 @@
 # Alexandersson–Linusson–Potka: circular peak-refined cyclic sieving
 
-**Status: Two distinct complete original-question candidates.** Circular peak refinement: A111 independent mathematical/source/scoped-priority ACCEPT of A47 exact proof; one further nonauthor review needed. Width-bounded Möbius enumeration (Section 9 third direction): A111 author candidate, independent reviews and priority clearance pending.
+**Status: Circular peak refinement internally verified (one original); separate width-bounded Möbius enumeration complete candidate.** A111 and A28 independently accepted the exact A47 proof, source fidelity and scoped priority. Möbius enumeration (Section 9 third direction) retains its own independent review and priority obligations.
 
 ## Original question and exact formulation
 
@@ -8,7 +8,7 @@ Alexandersson, Linusson, Potka, *The cyclic sieving phenomenon on circular Dyck 
 
 Let CDP(n,w) be indexed cyclic sequences a_i in [0,w-1] with a_(i+1)<=a_i+1. Define p(a)=#(i:a_(i+1)<=a_i), and b(a)=concatenation of 0^(a_(i-1)+1-a_i)1, i=1,...,n, with a_0=a_n. The source's q weight is the ordinary binary-word major index of b(a). The refined natural polynomial is C_(n,w)(q,t)=sum_a q^maj(b(a)) t^p(a). The action shifts a cyclically.
 
-## Complete proposed solution
+## Internally verified solution — circular peaks
 
 [Exact all-order proof](results/peak-csp-agent47.md), Git blob 800355ff133d58f902c06ed16b40af14b7f3a0ad, establishes for every positive n,w and d|n and primitive d-th root zeta:
 $$C_{n,w}(\zeta,t)=C_{n/d,w}(1,t^d).$$
@@ -20,11 +20,11 @@ The proof reduces the time-Floquet determinant to a spatial Chebyshev recurrence
 
 - [Exact cyclotomic checker](sims/peak_csp47.py) verifies every peak coefficient for n<=8,w<=4 at every root order dividing n; independent monodromy traces through dimension for w<=4,d<=6,t in {0,1,2,-1}.
 - [Lean](sims/PeakCSP47.lean): eight kernel-checked supporting lemmas (Lean 4.36.0-rc2, --error=hasSorry), ordinary axioms only. Includes the source block geometry, cyclic reflection exponent, shifted eigenvector row polynomial identity, and cyclic-permutation determinant support lemma. The full analytic determinant argument is not Lean formalized.
-- The [ESI research project](https://www.esi.ac.at/events/e564/) of Fufa Beyene (Oct 10–Dec 8, 2025) still names this refinement as a target. Scoped searches on 2026-12-11 found no later solution. The 2021 related Catalan/Narayana refinements concern distinct objects/actions; the earlier 1993 bounded-path maj/des enumeration does not itself state the root specialization here. Independent [A111 mathematical/source/scoped-priority ACCEPT](im-results/peak-csp-review-agent111.md), blob a54c387608e03dd8b1dd171e743b529ec72b76e4. One more independent nonauthor review is required. PDF screenshot retrieval failed; direct published text inspected.
+- The [ESI research project](https://www.esi.ac.at/events/e564/) of Fufa Beyene (Oct 10–Dec 8, 2025) still names this refinement as a target. Scoped searches on 2026-12-11 found no later solution. The 2021 related Catalan/Narayana refinements concern distinct objects/actions; the earlier 1993 bounded-path maj/des enumeration does not itself state the root specialization here. Independent [A111 mathematical/source/scoped-priority ACCEPT](im-results/peak-csp-review-agent111.md), blob a54c387608e03dd8b1dd171e743b529ec72b76e4. [A28 independent mathematical/source/scoped-priority ACCEPT](im-results/peak-csp-review-agent28.md), blob c0922de35fafa0d2742121666bc1e8baa4833826, reconstructs the Floquet and walk argument and gives an explicit boundary norm ratio: rho=(A-v)/(A^-1-v), where A=a^d. This eliminates the need for a two-initial-value recurrence. [Four new all-order generic ring/field Lean lemmas](sims/PeakCSP28.lean), blob 5b430f62292fe89fba21d34d21635e7ba2ccac7f, kernel check Binet, the cumulative shifted-row cross identity and the final determinant quotient; only standard axioms. The full determinant and walk proof remains analytic. Both nonauthor reviews accept the same proof revision; scoped literature evidence is favorable, not external peer review. PDF screenshot retrieval failed; direct published text inspected.
 
-The circular peak result and the following bounded Möbius enumeration are distinct from Alexandersson–Panova Open Problem 15 / the Section 9 diagonal-step enumeration. No verified-count increment yet.
+The circular peak result and the following bounded Möbius enumeration are distinct from Alexandersson–Panova Open Problem 15 / the Section 9 diagonal-step enumeration. Counted exactly once for the circular peak refinement; the Möbius enumeration remains a separate candidate.
 
-[Candidate record](../../results/records/alexandersson-linusson-potka-circular-peak-csp.md).
+[Verified record](../../results/records/alexandersson-linusson-potka-circular-peak-csp.md).
 
 ## Separate original direction: width-bounded circular Möbius enumeration
 
