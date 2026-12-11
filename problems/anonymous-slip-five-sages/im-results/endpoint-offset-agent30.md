@@ -1,6 +1,6 @@
 # Offset-anchored endpoint-size-two exclusion (Agent30)
 
-Issue #4476, 2026-12-11. **New checked exclusion:** representative 1 (mask 9), canonical residual-color cube 3, is impossible. Together with A37's cube 0 proof, five of this representative's six canonical cubes (0,1,2,3,4) are now excluded. The only remaining rows are 92 canonical full anchor rows of cube 5 with first selected palette 01 and the general 58-of-60 variation bound remains unchanged. This is a new strictly smaller residual, not an unrestricted solution. See [A37's size-two dossier](endpoint-size2-agent37.md).
+Issue #4476, 2026-12-11. **Complete checked exclusion of size-two representative 1 (mask 9).** Together with A37's cube 0 proof, all six canonical residual-color cubes are excluded; the last 92 rows of cube 5 are covered by six disjoint checked CNFs below. This is the fifth whole size-two orbit excluded, leaving representatives 3,4,5,6,7,9,10,12. The general 58-of-60 variation bound remains unchanged; no unrestricted solution or original count is claimed. See [A37's size-two dossier](endpoint-size2-agent37.md).
 
 ## Anchor reduction
 
@@ -119,4 +119,34 @@ The same three mixed-palette slices cover the remaining 186 canonical rows of cu
 |5|02|51|4796|345086|719863|da2381a847e72491feb3abcbb66a013b304226313225c04ac6cbebc94a20aead|d89ba0b8fa710ee28b5aa6551129c0dee215ef98cb4b7a4cc5164e52340e9678|
 |5|12|10|4755|324306|1723543|929a01099ea5ba34c1f546934c90d0d4891ded865c4dd092869b0d6f1522b172|aa17d1162935f5bd43c756be145f40c8839b3d03f35749e9f691f8b3152883af|
 
-The 27/33-row pure slices above complete the coverage of cubes 2/4. The only remaining canonical rows of representative 1 are the 92 rows of cube 5 with first palette 01. The full 92-row directhist run hit its cap and is not an exclusion. The other five cubes are fully excluded; no new whole mask or general endpoint bound yet.
+The 27/33-row pure slices above complete the coverage of cubes 2/4. At this checkpoint the only remaining canonical rows were the 92 rows of cube 5 with first palette 01. The full 92-row directhist run hit its cap and is not an exclusion. The following complete partition closes those rows.
+
+
+## Complete exclusion of the final 92 rows (cube 5, first palette 01)
+
+The second selected class has a different palette in exactly 13 of these canonical rows (four 00, four 11, five 12). The remaining 79 have second palette 01; the ordered center colors are 00,02,11,20,22 with respective counts 16,16,16,16,15. These mutually exclusive cases partition all 92 rows. The new options of merged30.py select those precise row subsets. The optional --anchor-hist adds negative units for any reified full-histogram type unsupported by every row in the selected table, on each of the 12 anchor seats. Every completion of a selected anchor row has its actual histogram in the corresponding support, so these units are necessary. In the equal-palette/center-split cases the entire 12-seat histogram vector is fixed. With none of these new options, the previous CNF clauses and ordering are unchanged.
+
+```sh
+python3 anchor_root.py 1
+python3 merged30.py 1 5 mixed5-01-diff.cnf --encoding directhist --palette 0 1 --different --anchor-hist
+for c in 00 02 11 20 22; do
+  python3 merged30.py 1 5 mixed5-01-same-$c.cnf --encoding directhist --palette 0 1 --palette2 0 1 --centers "${c:0:1}" "${c:1:1}" --anchor-hist
+done
+for f in mixed5-01-diff mixed5-01-same-{00,02,11,20,22}; do
+  cadical -t 480 --lrat --binary --quiet "$f.cnf" "$f.lrat"
+  ./stream37 "$f.cnf" "$f.lrat"
+done
+```
+
+All six solvers reported UNSAT and all six independently replayed binary LRAT certificates passed the pinned streaming checker. The final same-11 solver finished while the orchestration shell was stopped to avoid duplicate jobs; its completed UNSAT log and unchanged LRAT file were separately checked. Thus no missing exit-status file is interpreted as proof. Total checked action upper bound for these six proofs: 7,033,573.
+
+| Slice | Rows | Variables | Clauses | LRAT actions at most | CNF SHA256 | LRAT SHA256 |
+|---|---:|---:|---:|---:|---|---|
+|different|13|4758|348485|1768719|a6858aa3287c7d34a825275e34599ecbf823f4b36e30049703314e409a97a17f|817c4ff05a29a3ecc0a65685734c831fa632664755c85b3fc016ea9e7cba3e3c|
+|same-00|16|4761|319618|1012219|b3ea75b2fa997401d3a06349da5a962136f82609e9f1b22f18871e802323b2bf|8d9500f1b38548696cfd4fcd4ae0a1c09927a6324e0e50e26306d1762fbf7866|
+|same-02|16|4761|319910|536908|9c1505ae45c43f7fe880a8b722af5ac5c32633fa3d8a8de6a90af0f5b11a48f0|85d8fe9fc7b7c307bde0e4b68cbcbdcef09ffa5c758481ae13f5d52adb7d7288|
+|same-11|16|4761|319610|2589120|52cc2e4417e9ee0f49f0ec64da7c84b8d684061d8cb572fc0ff2213223e6b6c1|0ea021010bc117ebef8c1c63a36ceeb821b79973147318a043730288cf26541a|
+|same-20|16|4761|319957|626172|fd97ebda5326634267cd66932da8f43c1e0b658beddeedf93d3f85bca97d8b62|8b29384601264d9693b8246b21d3ba1b1d0e4e99dc051f5bc0677c361c0db4c9|
+|same-22|15|4760|320224|500435|17825eccfb3185c4e000c9560c2be46d16e8aed31daef90c6bfc34925c37e4e3|31bbf4b4c5e519f7861491bfc72f1fc15fea8cdb832bd4fd6fe789c2ef1e7a08|
+
+**Coverage conclusion:** cube 0 is covered by A37's equality matching certificate, cube 3 by the offset CNF, cube 1 by the pure slice and three mixed palettes, cube 2 and cube 4 by their pure slices and three mixed palettes each, cube 5 by its pure slice, two whole mixed palettes, and the six final branches above. This excludes every canonical cube and hence every rule with the exact two-class mask in orbit 1. Together with previously checked representatives 0,2,8,11, five of thirteen whole size-two orbits are now excluded. The remaining eight must be attacked separately; the global bound still allows up to two constant classes. The original source-model and independent-review caveats remain.

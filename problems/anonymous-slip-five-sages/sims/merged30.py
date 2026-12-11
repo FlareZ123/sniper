@@ -81,17 +81,23 @@ def forbidden(coeff,offset,doms):
   if h==[0,0,0]:out.append(w)
  return out
 
-def gen(rep,cube,out,encoding='direct',root=None,pure=None,palette=None):
+def gen(rep,cube,out,encoding='direct',root=None,pure=None,palette=None,palette2=None,centers=None,different=False,anchor_hist=False):
  qq=[Q[i] for i in range(60) if masks[rep]>>i&1];d,eq=components(qq);F=Merged();unique=sorted(set(d));X={v:F.vars(3) for v in unique};F.X=X
  for x in X.values():F.one(x)
  vv,cc,raw=cubes(*[i for i in range(60) if masks[rep]>>i&1]);fixed=dict(zip((d[v] for v in vv),cc[cube]));assert len(fixed)==len(vv)
- front=sorted({d[v] for q in qq for s in VS[q] for v in S[s]});rows=[]
+ front=sorted({d[v] for q in qq for s in VS[q] for v in S[s]});rows=[];hdom={}
  for i,l in enumerate(open(f'anchored{rep}.txt')):
   a=list(map(int,l.split()));k,n=a[0],a[3];orig=dict(zip(a[4:4+2*n:2],a[5:4+2*n:2]));z={}
   if k!=cube or root is not None and i!=root:continue
   e=class_ep(qq[0])[0];is_pure=orig[e[0]]==orig[e[1]]
   if pure is not None and pure!=is_pure:continue
-  if palette is not None and tuple(sorted((orig[e[0]],orig[e[1]])))!=palette:continue
+  p1=tuple(sorted((orig[e[0]],orig[e[1]])));f=class_ep(qq[1])[0];p2=tuple(sorted((orig[f[0]],orig[f[1]])))
+  if palette is not None and p1!=palette:continue
+  if palette2 is not None and p2!=palette2:continue
+  if centers is not None and tuple(orig[q] for q in qq)!=centers:continue
+  if different and p1==p2:continue
+  for s in VS[qq[0]]+VS[qq[1]]:
+   h=h5[tuple(sum(orig[v]==c for v in S[s]) for c in range(3))];hdom.setdefault(s,set()).add(h)
   for v,c in orig.items():assert d[v] not in z or z[d[v]]==c;z[d[v]]=c
   assert set(z)==set(front)
   rows.append(tuple(z[v] for v in front))
@@ -120,6 +126,9 @@ def gen(rep,cube,out,encoding='direct',root=None,pure=None,palette=None):
   Y=[F.vars(21) for _ in P]
   for s,vs in enumerate(S):
    hs=[F.threshold([X[d[v]][c] for v in vs]) for c in range(2)];F.one(Y[s]);
+   if anchor_hist and s in hdom:
+    for j in range(21):
+     if j not in hdom[s]:F.add(-Y[s][j])
    for j,t in enumerate(D5):
     y=Y[s][j]
     for c in range(2):
@@ -132,4 +141,4 @@ def gen(rep,cube,out,encoding='direct',root=None,pure=None,palette=None):
    for t in range(21):F.add(-Y[a][t],-Y[b][t])
  F.dump(out);print(rep,cube,encoding,'rows',len(rows),'pure',pure,'palette',palette,'eq',eq,'merged',100-len(unique),'fixed',len(fixed),'variables',F.n,'clauses',len(F.cl),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('rep',type=int);p.add_argument('cube',type=int);p.add_argument('out');p.add_argument('--encoding',choices=['direct','directhist'],default='direct');p.add_argument('--root',type=int);p.add_argument('--pure',type=int,choices=[0,1]);p.add_argument('--palette',nargs=2,type=int);a=p.parse_args();gen(a.rep,a.cube,a.out,a.encoding,a.root,None if a.pure is None else bool(a.pure),None if a.palette is None else tuple(a.palette))
+ p=argparse.ArgumentParser();p.add_argument('rep',type=int);p.add_argument('cube',type=int);p.add_argument('out');p.add_argument('--encoding',choices=['direct','directhist'],default='direct');p.add_argument('--root',type=int);p.add_argument('--pure',type=int,choices=[0,1]);p.add_argument('--palette',nargs=2,type=int);p.add_argument('--palette2',nargs=2,type=int);p.add_argument('--centers',nargs=2,type=int);p.add_argument('--different',action='store_true');p.add_argument('--anchor-hist',action='store_true');a=p.parse_args();gen(a.rep,a.cube,a.out,a.encoding,a.root,None if a.pure is None else bool(a.pure),None if a.palette is None else tuple(a.palette),None if a.palette2 is None else tuple(a.palette2),None if a.centers is None else tuple(a.centers),a.different,a.anchor_hist)
