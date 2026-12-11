@@ -4,6 +4,8 @@
 // A local rule variable y[h,i,a,b,x] means rim vertex i guesses x when
 // the hub colour is h and its two rim neighbours have colours a,b.
 // The one-hot constraints make each local rule deterministic and legal.
+// This restriction is WLOG: a guess equal to h, a, or b can never be correct
+// in a proper colouring, so replacing it by any legal colour cannot hurt.
 // Each pair clause says that for every proper rim word avoiding h,k,
 // at least one rim vertex guesses correctly in one of the two hub worlds.
 // These pairwise clauses are equivalent to existence of a winning hub rule.
