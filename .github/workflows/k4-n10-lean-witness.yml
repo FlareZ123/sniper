@@ -1,0 +1,16 @@
+name: k4-n10-lean-witness
+on:
+  workflow_dispatch:
+jobs:
+  formal-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean_version: "4.36.0-rc2"
+      - name: Check finite witness certificate
+        run: |
+          lean --version
+          lean problems/maximal-matching-k-cyclic/im-results/k4-even-order-agent94/Witness.lean
