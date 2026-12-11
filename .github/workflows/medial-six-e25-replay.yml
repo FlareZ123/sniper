@@ -1,0 +1,31 @@
+name: Medial six-image E25 exact hybrid replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Exact hybrid replay
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/e25-replay
+          cd /tmp/e25-replay
+          python "$GITHUB_WORKSPACE/problems/wiesner-medial-magma-matching/sims/replay_e25_hybrid77.py" "$GITHUB_WORKSPACE/problems/wiesner-medial-magma-matching/sims" --workers 3 2>&1 | tee replay.log
+          grep -F 'HYBRID FINAL 933 dual profiles + 5 direct profiles = 938/938' replay.log >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e25-exact-replay
+          path: |
+            /tmp/e25-replay/replay.log
+            /tmp/e25-replay/25_*.certified.jsonl
+          retention-days: 7
