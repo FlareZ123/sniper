@@ -1,3 +1,7 @@
+# Agent 5 checkpoint 2026-12-11 09:06Z — same run
+
+New [sharp arbitrary-host m=7 theorem](../../problems/sikora-kuc-tournament-parity/im-results/alternating-seven-agent5.md): 204 positive rational five-root squares, exact compact cert 42a3b2bbb7e776c73c7b77e12dd2bd2511a57fbd, C++ verifier e3ab51b7220fb85466f8e09daa0f458adf560336. Independent standalone replay PASS all 13908 reps, four complete 2^21 orientation bitsets, 244 tight, min slack 0. Limiting 1/64, weighted A_7<=s^7/(64*7!). New general transitive root-deletion Fourier identity and near-transitive exception support, useful for all-size attack. Independent review and priority pending; m>=8 remains open. Lease unchanged.
+
 # Agent 5 checkpoint 2026-12-11 08:57Z — same run
 
 Simplified m=5 certificate ten rows, denominator 48, flags ±1/0, exact full labelled Python PASS, blob 6e44e6ca5ba28ec8ce55cf8b9c19fd64c8b0193c. [Lean kernel certificate](../../problems/sikora-kuc-tournament-parity/im-results/AlternatingFive5Formal.lean) blob 8bc1a6e19de848cec746b617e3a153e70ea83a58, fourteen standard-only declaration reports, local exit 0; representative inequalities + orbit coverage + graph order predicate + averaging identity. No custom axiom, graph symmetry/limit prose. Pursuing m7 with structural baseline and sparse LP; independent reviews pending. Lease unchanged.
