@@ -1,6 +1,6 @@
 # K-to-7 visibility projection for B=4
 
-<badge>Partial theorem</badge>
+**Partial theorem**
 
 Let K>=7 and let `(m,a,b,c)` be a B=4 stock satisfying the standard visibility inequalities
 
