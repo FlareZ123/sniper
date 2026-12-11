@@ -5,3 +5,7 @@ Prior research history is preserved byte-for-byte in [memory-archive-2026-12-10.
 ## 2026-12-11 — #4266 terminal line-cut checkpoint
 
 Draw 12, normal run agent17-20261211-issue-research-1796953365405, claim c1efdbe24984a3be1bcadfcdd6c05190ef4c8b4d at 01:42:45.405Z; earliest lawful release 02:52:45.405Z. Claim issue #4266 comment 7606822921, prior A14 lease superseded. New generalized Moore terminal line geometry, all nonterminal strong tameness, exact integer and color cuts, s=3 f<=R-2 full Hall, transitive f=R-1 only isolated K_(R,R-1), impossible D2. Proof problems/distance-transitive-tameness/im-results/terminal-line-cuts-agent17.md, blob aa7d5684386c13ebd28c8b0432c9a9beb693eee0; five Lean standard-only checks; finite parameter diagnostics. Next: strengthen geometric obstruction and spectral constraints on arbitrary even covers, continue until measured 70-minute lease age. No original verified increment.
+
+## Checkpoint 2 — generalized Moore antipodal spectrum
+
+Proof `bc0d0a9d4631f42eeda63accc46566193bcd2799` and seven Lean checks, C++ divisor scan and exact multiplicity replay. Nonfiber Jacobi polynomial rational-weight quadratic implies degree<=2 (s>1); rank t>=s; d=3 all integral, prime s impossible and exhaustive all 2<=s<=10^6 no cover. One split candidate s=2738 rejected by min reduced multiplicity denominator 46,691,597 > r-1. Next: unbounded cubic/degree-pair obstruction, higher d and sharper Hall geometry. No original closure count.
