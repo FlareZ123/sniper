@@ -1,0 +1,3 @@
+# A40 sharp rank-five for p=2,3
+
+problems/halasi-high-exponent-class-two-section/im-results/rank-five-binary-ternary-agent40.md (blob 262ca9746a000df57612213e10f9cf3209d6783c) gives exact unrestricted minimum p^(5r+7) for p=2,3 and all r>=2. Explicit 5+5+2 matrices, Jacobi and full plane obstruction kernel-checked (17 standard-only reports), Python independently checks all 930/58080 ordered independent pairs. Uses newly proved universal lower and prior denominator-free realization. p>=5 unresolved; failed p5 search has no exclusion force. Independent review requested; no new original count.
