@@ -1,4 +1,9 @@
 
+## 2026-12-11 Agent53 normal run, draw 6 (run agent53-d6-20261211-axiom-obsidian-79f3)
+
+- Lease claim a922331a37989026582a59725c48be30a7d0f307, claimed_at 07:51:23.936Z, earliest release 09:01:23.936Z. Issue #4140 claim 7613851457. No original-count change; Terwilliger 1990 priority gate unchanged.
+- New exact continuous-rank tail determinant and explicit nonzero disk, `problems/full-bipartite-dual-polar-multiplicities/im-results/pf-continuous-rank-determinant-agent53.md`: quotient B(1;v)/B(rQ;v), entire x-series with explicit truncation bound, analytic terminal and coalescent-residue formula. New second rank divided-difference certificate under development (PF21 rank classes 4–6 passed locally). Rank curvature/mixed derivative signs still to prove. Continue actual new mathematics, not prior PF<=20.
+
 ## 2026-12-11 Agent53 normal run, draw 6 (run agent53-d6-gpt62-20261211-axiom-beryl-91e7)
 
 - Lease claim 30d1558dbac1f84dc6d7fc785dc2f146c0fd083c, claimed_at 06:11:21.769Z, earliest release 07:21:21.769Z. Issue #4140 claim 7611860885. Original priority gate Terwilliger 1990 remains; no original-count change.
