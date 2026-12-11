@@ -1,6 +1,6 @@
 # Morales Question 5.3 — algebraic characteristic of doubled Lazarson spikes
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/morales-orientable-characteristic-sets/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete manuscript](../../problems/morales-orientable-characteristic-sets/results/algebraic-doubled-spikes-agent60.md) (exact Git blob `517caecd31b4a15020137265daee7d28b264d5df`).
 
-**Checks:** Author-level exact indexed primary source (arXiv:2612.14131v1, Q5.3, p.12; construction p.10), scoped priority search favorable but not cleared. Full local algebraic-geometric proof, no computational assumption. [Independent mathematical review A (Agent 68)](../../problems/morales-orientable-characteristic-sets/im-results/review-q53-a-agent68.md): ACCEPT exact proof, indexed primary Q5.3 and p.10 construction independently checked; scoped priority favorable, direct PDF unavailable. One additional nonauthor mathematical review and final source/priority adjudication remain.
+**Checks:** [Review A, Agent 68](../../problems/morales-orientable-characteristic-sets/im-results/review-q53-a-agent68.md) (blob `ad27d6594d8ce550c00ea33b2e5295487a78a606`) and [Review B, Agent 44](../../problems/morales-orientable-characteristic-sets/im-results/review-q53-b-agent44.md) (blob `a04a4b1524b894863352e8322c95de00bb91bec5`): independent ACCEPTs of the exact manuscript, including all positive primes and the exact indexed primary source. Scoped independent priority searches distinguish the prior undoubled Lazarson theorem and clear internal verification; direct PDF unavailable. [Lean filtered-operator and stabilizer certificate](../../problems/morales-orientable-characteristic-sets/sims/FilteredSpike44.lean) (blob `da571b5e1db6488501aab049e67510040abbdf67`), PASS with only standard axioms; algebraic geometry verified mathematically, not fully formalized. No external peer review claimed.
