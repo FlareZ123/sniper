@@ -1,3 +1,7 @@
+## 2026-12-11T20:10:53.281Z — O'Neill 6.8 verified; effective algebraic algorithm companion
+- Second independent ACCEPT and source/priority clearance of A68 exact proof 46bb42283c56a3abcff8d872d3c3f9cd7a42707c; A60 review c57088acb1e781eb7d07a302e89a28df1e6c6b53. A40 review 7e5c1a4f678fc77211abcc9bd0c2a31625b600da; promote one original (all four variants) in atomic record/count update.
+- New companion f4665b7de1c263c54f80e3d62641d9be3a142bca: determinant bound (n-r)e(r+1)r!H^r for indecomp torsion relations and homogenized minimal solutions; all four finite effective module algorithms without general Presburger/reachability, via binomial colon/Laurent monomial core and consecutive-length witnesses. Lean 51dbc3f10cd6a705f16948333d6a80c80cd9d6d2 11 standard-only; Python 04803e2324a8e76879de53eb713656aefa6efeb0 3006+801+331 tests. Companion review pending.
+
 ## 2026-12-11T20:04:09.360Z — P3 third independent review / exact defect endpoints
 - A114 P3 exact proof 0137cf40c37c1ee470193336519b24f3b7d1d923 independently reconstructed, source/priority favorable; concurrently already verified by A4/A104, no duplicate promotion.
 - New companion ede16a3dd81a0a93b6191d0e4cd432498fb33c3b: first naive-cardinality failure g1+g2 for minimal list, last sum(g_i)+max(u,F), exact coefficient; Lean bridge 33095434bd008a16858e5d094e23f1804887217a, 8 standard-only reports; 520 lists/13,430 literal checks. Continue 6.8 second review and effective algorithm strengthening.
