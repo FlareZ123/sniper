@@ -242,6 +242,8 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Order polytopes of Cartesian-product posets](order-polytope-poset-products/README.md) | Open for research | Analytic transfer and obstruction theorem: all-size face/Ehrhart/h* algorithms for POPs of polygon pyramids and prisms; general ideal-lattice formula for… |
 | [Ordered forbidden patterns and biclique covers](ordered-pattern-biclique-classification/README.md) | Open for research | Partial; complete four-vertex single-pattern classification, review/priority pending |
 | [Ordered set partition real-rootedness](ordered-set-partition-real-rootedness/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
+
+- **[ordered-set-partition-sperner](ordered-set-partition-sperner/README.md)** — active; adjacent-rank Hall/Sperner conjecture for the permutohedron; central window remains open.
 | [Oriented m-eternal domination complexity](oriented-m-eternal-complexity/README.md) | Open for research | Substantial partial solution; independent review and priority pending |
 | [P3762: maximum minimally unsatisfiable 2-CNF subsets](max-mus-2cnf/README.md) | Open for research | exact restricted maxima |
 | [Pandey–Ravi center–median conjecture](wiener-center-median/README.md) | Open for research | unrestricted open |
