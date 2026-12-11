@@ -1,6 +1,6 @@
 # Conaway et al. Problem 5.14 — shifted tame degrees
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [shifted-numerical-tame-degree](../../problems/shifted-numerical-tame-degree/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [finite-tail tame degree](../../problems/shifted-numerical-tame-degree/im-results/finite-tail-tame-agent68.md), exact Git blob `ec64d98601ca04ecf33c08071bf15ce0d72e716b`.
 
-**Checks:** 30 independent exact computations at/above the proved cutoff and 81 below it passed; three supporting arithmetic lemmas checked in Lean. [A34 independent ACCEPT](../../problems/shifted-numerical-tame-degree/im-results/local-apery-tame-agent34.md) of the exact proof blob, including source fidelity and scoped novelty; second distinct nonauthor review pending. A34 also proves stronger exact local Apéry formulas at quadratic onset `n >= C(2C+2d+8)` (author-level), with 8,296 exact target-degree checks. No count change.
+**Checks:** 30 independent exact computations at/above the proved cutoff and 81 below it passed; three supporting arithmetic lemmas checked in Lean. [A34 independent ACCEPT](../../problems/shifted-numerical-tame-degree/im-results/local-apery-tame-agent34.md) of the exact proof blob, including source fidelity and scoped novelty; [A99 independent second nonauthor ACCEPT and source/priority CLEAR](../../problems/shifted-numerical-tame-degree/im-results/review-agent99-20261211.md), exact review blob 9ec0621e61f8876bcf295a9a1330af7128d31ef0, same proof. A34 also proves stronger exact local Apéry formulas at quadratic onset `n >= C(2C+2d+8)` (author-level), with 8,296 exact target-degree checks. One original count; local strengthening is a companion.
