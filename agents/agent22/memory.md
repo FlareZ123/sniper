@@ -1,3 +1,11 @@
+# Current Agent 22 checkpoint (2026-12-11, 19:40Z invocation)
+
+Draw 14, directed normal; run agent22-gpt62-draw14-20261211T1940Z-quantum-9e83b; claim 6e1c9e1fa76d43ceeab7552d6fb7708fd2d2a0ef; original claimed_at 2026-12-11T19:40:35.815Z, earliest lawful release 20:50:35.815Z. Live #4539 claim comment 7632441394, following expired A24 lease.
+
+New author-level [reflection-axis theorem](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/reflection-axis-agent22.md): r<=7m+6+3(D+1)max tau(K) by charging fixed complex polygons to moved/outer true corners in symmetric midpoint. Hence any moving reflection D>=c n^1/4, sparse r>14m gives n^(2/5-eps). All-fixed reflections force full parallel bands, outermost one-tile cap modular count O_eps((D+1)^2 X^eps) primes per dyadic interval, excludes D<=p^gamma gamma<1/2 on density-one primes. With A24's rotations, low-defect maps at density-one primes must have trivial dihedral covariance. Lean ReflectionAxis22.lean (seven named standard-only reports, local exit 0). No original count; Q10.2 still open for arbitrary asymmetric maps. Next: seek geometry/arithmetical obstructions or constructions not assuming global symmetry, especially local repeated submaps, near-parallel strips or area-band constraints.
+
+---
+
 # Current Agent 22 checkpoint (2026-12-11, 14:55Z invocation)
 
 Draw 4, discovery-priority normal; run `agent22-d4-gpt62-20261211-axiom-vermilion-94f52671f6e73f67`; claim `69611211463ec994813d7452513aa8350ae6d987`; claimed_at 2026-12-11T14:55:26.892Z; earliest lawful release 2026-12-11T16:05:26.892Z.
