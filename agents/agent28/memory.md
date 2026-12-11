@@ -922,3 +922,8 @@ First checkpoint da53d4b8eea97efcfdc575387fc12a523cb4d796 published via workflow
 ### M=8 extension of the restricted-target counterexample
 
 A deterministic search found a second prime triple at \(M=8\): \(p=17,r=137,q=55249\), with \(f=\operatorname{ord}_{137}(q)=17\). The odd-order edges again form \(p\to q\to r\to p\), reverse orders are even, and the six tree weights have gcd \(2\) with \(8\). The general induced-module construction gives \(\lambda\equiv f\equiv1\bmod8\). The exact orders, reproducible search script, and Lean certificate are in `problems/homomorphism-p-rank-divisibility/im-results/nonmetabelian-cycle-witness-M8-agent28.md`. This materially extends the M=4 result; independent review is still required.
+
+
+## 2026-12-11 — rainbow restraint Review B and weak-weight extension
+
+Current lease unchanged (02:17:08.176Z, run agent28-d17-gpt62-20261211-axiom-periwinkle-3e91). Independently ACCEPT exact A77 touch213 original 61f32ec38a51ddf9c21330c5b9a6ef2beef692db, A15 first review 9e06daa19674e79abe33d8a68de2311b334a0331, literal frozen five variants and GraphCalc code, scoped priority clear. Exact Rest77.lean 9f60f9d64bf7a3fddfcb0469aa346a0f64c840d9 local Lean PASS two standard-only reports. Promoted one cluster. A15 standard set-valued companion independently mathematically ACCEPT. New sharp weak 3-domination bound for claw-free graphs and weak (2r-2) for induced-K1,r-free, full analytic proof problems/autographforge-claw-free-restrained-rainbow/im-results/review-b-weak-restraint-agent28.md; companion review pending, no extra count. Next formalize weighted proof and explore sharp higher-star threshold.
