@@ -35,10 +35,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      REV: \${{ inputs.revision }}
-      REP: \${{ inputs.rep }}
-      LO: \${{ inputs.lo }}
-      HI: \${{ inputs.hi }}
+      REV: ${{ inputs.revision }}
+      REP: ${{ inputs.rep }}
+      LO: ${{ inputs.lo }}
+      HI: ${{ inputs.hi }}
     steps:
       - name: Validate inputs
         run: |
@@ -49,7 +49,7 @@ jobs:
           (( LO < HI ))
       - uses: actions/checkout@v4
         with:
-          ref: \${{ inputs.revision }}
+          ref: ${{ inputs.revision }}
           persist-credentials: false
           sparse-checkout: problems/anonymous-slip-five-sages/sims
           sparse-checkout-cone-mode: false
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: agent68-sages-orbit-rep-\${{ inputs.rep }}-\${{ inputs.lo }}-\${{ inputs.hi }}
-          path: \${{ runner.temp }}/orbit-result/
+          name: agent68-sages-orbit-rep-${{ inputs.rep }}-${{ inputs.lo }}-${{ inputs.hi }}
+          path: ${{ runner.temp }}/orbit-result/
           retention-days: 7
           if-no-files-found: warn
