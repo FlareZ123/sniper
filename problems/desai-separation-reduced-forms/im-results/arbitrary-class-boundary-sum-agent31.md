@@ -146,7 +146,7 @@ Suppose every part of mu is at least m>=2, and r=length(mu). Let R=floor(n/m). T
        <= 2 sum_(h=1)^floor(R/2) binom(R,h)^(1-m)
        <= 5 R^(1-m),                                                (7)
 
-when R>=2, and is zero for r=1. For the first inequality pair complementary subsets and take h=min(|I|,r-|I|), so both L_I and n-L_I are at least mh. For the second, partition mR of the n available positions into m groups of size R; choosing h from each gives binom(n,mh)>=binom(R,h)^m, while binom(r,h)<=binom(R,h). For the last, separate h=1, and bound every h>=2 term by binom(R,2)^(1-m); the ratio of their sum to R^(1-m) is at most (R/2)(2/(R-1))^(m-1)<=R/(R-1) for R>=4. R=2,3 are immediate.
+when R>=2, and is zero for r=1. For the first inequality pair complementary subsets and take h=min(|I|,r-|I|), so both L_I and n-L_I are at least mh. For the second, partition mR of the n available positions into m groups of size R; choosing h from each gives binom(n,mh)>=binom(R,h)^m, while binom(r,h)<=binom(R,h). For the last, separate h=1, and bound every h>=2 term by binom(R,2)^(1-m). There are at most R/2 such terms, so their contribution, after dividing by R^(1-m), is at most R*(2/(R-1))^(m-1)<=2R/(R-1)<=8/3 for R>=4. The h=1 contribution is exactly 2R^(1-m), hence the full sum is at most (2+8/3)R^(1-m)=14/3 R^(1-m)<5R^(1-m). For R=2,3 there are no h>=2 terms and the bound is immediate.
 
 It follows from (1) that, uniformly over all such partitions,
 
@@ -171,7 +171,7 @@ For q=1 (9) is the exact fixed-defect formula. For q odd it is the same rational
 
 ## 7. Evidence and literature
 
-The arbitrary-class formula was compared with exact enumeration for every partition mu of n and every marked partition alpha of K<=n, n=1,...,8, with 2637 exact rational comparisons all passing. The accompanying checker uses the independently generated conjugacy-class histograms from check_fixed_defect.py. Formula (4) is also checked independently.
+The arbitrary-class formula was compared with exact enumeration for every partition mu of n and every marked partition alpha of K<=n, n=1,...,8, with 2637 exact rational comparisons all passing. The accompanying checker uses the independently generated conjugacy-class histograms from check_fixed_defect.py. Formula (4) is also checked independently. The diagonal eigenbasis identity for the polynomial operator T is independently kernel-checked in Lean 4.36.0-rc2 in [DesaiKernelCritic.lean](../sims/DesaiKernelCritic.lean); this formalizes that identity only, not the full probability formula or its asymptotic consequences.
 
 Prior results relevant to scope:
 * Féray and Rattan, *On products of long cycles: short cycle dependence and separation probabilities*, J. Algebraic Combin. 42 (2015), 183–224, arXiv:1211.6630, §6, already establish a recurrence for the strong separation probability when mu=(n-a,1^a), including the explicit a=1 case and singleton-block specialization. Our fixed-defect contribution is the direct reduced principal-part formula for arbitrary alpha and arbitrary residual lambda, not first computability or first rationality.
