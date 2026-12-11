@@ -53,3 +53,21 @@ theorem transversal_reps_inequivalent :
   (not (orbitEquivalent 12 8)) /\
   (not (orbitEquivalent 6 8)) := by
   decide
+
+
+def isTransversal (m : Nat) : Prop :=
+  forall x : Fin 4,
+    ((m / 2^x.val) % 2) + ((m / 2^(x.val+4)) % 2) = 1
+
+theorem hubMask_is_transversal :
+    forall n : Fin 16, isTransversal (hubMask n.val) := by
+  decide
+
+theorem every_transversal_is_hubMask :
+    forall m : Fin 256, isTransversal m.val ->
+      exists n : Fin 16, hubMask n.val = m.val := by
+  decide
+
+theorem hubMask_injective :
+    forall n m : Fin 16, hubMask n.val = hubMask m.val -> n = m := by
+  decide
