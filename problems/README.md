@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**389 open research dossiers · 199 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**390 open research dossiers · 199 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -575,3 +575,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Bianchi–Cornaro–Palacios–Torriero — mixed degree–Kirchhoff extremum](mixed-degree-kirchhoff-extremum/README.md) | Awaiting verification | Disproof of the conjectured asymptotic lollipop maximum 1/64; sharp unrestricted coefficient 1/48 via clique–path–star and a universal rooted geodesic inverse-degree bound. Two independent reviews and priority pending. [Candidate record](../results/records/mixed-degree-kirchhoff-extremum.md). |
 
 | [He–Zhu — maximum multiplicative degree–Kirchhoff index of cacti](cactus-multiplicative-kirchhoff-max/README.md) | Awaiting verification | Conjecture 1 proved by cycle averaging, block-tree transmission grafting and balanced adjacent swaps; independent reviews and source/priority needed. [Record](../results/records/cactus-multiplicative-kirchhoff-max.md). |
+| [Desai Remark 1.11 and Q17.4 — weighted parity rates](desai-overlap-weighted-asymptotics/README.md) | Open for research | A31 relative weighted saddle and Airy asymptotics, uniform sparse integral and critical k^2/n=log n+2log log n+x; qualitative near-full threshold externally solved, no count increment. Reviews/priority pending. |
