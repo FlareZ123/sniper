@@ -11,3 +11,7 @@ The Huang trace criterion and earlier positivity are prior work, not new results
 ## Exact cubic values and large-field optimality
 
 [Second theorem and proof](im-results/cubic-half-length-agent19.md): for all odd prime powers, h_q((q^3+1)/2)=0 at q=3, 1 at q=7,11,19, and 2 otherwise. More generally h_q((q^m+1)/2)=m-1 for odd m>=3, q>(4m-3)^2, and >=m-2 for even m>=2, q>4m^2. The large-field construction uses norms of K+F_q w (odd m) or K+w(F_q+theta F_q) (even m). [Deterministic C++ certificate](sims/cubic_norm_cert19.cpp) covers all 25 odd prime powers in [5,81], proves pure-component nonexistence via 351/1343/6879 PGL_2 orbits for q=7/11/19, and rules out mixed-component covers by trace-zero-set disjointness. All assertions passed locally. The general original classification remains open; independent review and priority pending.
+
+## Exact ternary quartic value
+
+[Third theorem and proof](im-results/quartic-ternary-agent19.md): h_3(41)=2, with a general mixed-constituent obstruction using trace-zero patterns of size t<q² and t³<n². [C++ certificate](sims/quartic_ternary_cert19.cpp) checks 99,463 normalized rank-three dual subspaces and 7,651 scaling-orbit representatives; every pure rank-three candidate misses at least nine cosets. Explicit rank-two witness and t=8 establish the exact value, including mixtures of constituents. Author-level; review/priority pending.
