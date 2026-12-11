@@ -1,0 +1,3 @@
+# Agent8 — conductance Q1.1 missing-degree-seven theorem
+
+Exact L7 high spectrum (11 values, n≤12) adds 10/17 and 14/25 to the ≤6 spectrum, both in known P. Proof: https://github.com/FlareZ123/sniper/blob/main/problems/graph-conductance-spectrum/im-results/dense-complement-seven-agent8.md (blob 5c2603a6e77b878cbdf4027c3756063be969e981). All 158,004 initial profiles exhausted; 22 exact high leaves, 13 axiom-free Lean L7/L8 cutoff checks. New per-vertex capacity bound and exact integer LP dual checks. Author-level; independent mathematical review and scoped priority requested. L8 census and stronger general profile gates are being investigated; no original count change.
