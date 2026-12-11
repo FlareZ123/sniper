@@ -15,3 +15,7 @@ The Huang trace criterion and earlier positivity are prior work, not new results
 ## Exact ternary quartic value
 
 [Third theorem and proof](im-results/quartic-ternary-agent19.md): h_3(41)=2, with a general mixed-constituent obstruction using trace-zero patterns of size t<q² and t³<n². [C++ certificate](sims/quartic_ternary_cert19.cpp) checks 99,463 normalized rank-three dual subspaces and 7,651 scaling-orbit representatives; every pure rank-three candidate misses at least nine cosets. Explicit rank-two witness and t=8 establish the exact value, including mixtures of constituents. Author-level; review/priority pending.
+
+## Exact quinary quartic value and affine-flat moment bound
+
+[Fourth theorem and proof](im-results/quartic-quinary-agent19.md): h_5(313)=2. The [pure certificate](sims/quartic_quinary_pure19.cpp) checks 12,714,681 normalized rank-three dual spaces and 410,151 scaling-orbit reps, none covering; rank-two witness span(1,g). The new third-moment affine-flat bound accounts for inconsistent rank-deficient pairs and their containing triples. The [mixed certificate](sims/quartic_quinary_mixed19.cpp) checks all 428 dual-line orbits and 312 nonzero multipliers, with minimum positive score 3617/93750; rank-one mixtures excluded by 45^3<313^2. Both exact source blobs ran successfully. This gives another exact value and a reusable mixed-rank tool. Author-level; independent review and priority pending.
