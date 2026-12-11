@@ -144,7 +144,7 @@ def exact_complete(G,ctx):
     ctx.witness=labels
     return True
 
-def new_masks(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx):
+def new_masks(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx,pairinfo=None):
     """Enumerate all next-layer nonempty masks; recurse on exact compression."""
     q=len(front);need=max(0,rankM-(q-rankV))
     if not any(s):return exact_complete(G,ctx)
@@ -182,11 +182,14 @@ def new_masks(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx):
     for i,j in combinations(range(q),2):
         for sg in (-1,1):ys.append(tuple(int(k==i)+sg*int(k==j) for k in range(q)))
     cap=[floor(60*quad(M,y)) for y in ys]
+    if pairinfo:cap+=list(pairinfo['caps'])
+    numcost=len(cap)
     if any(x<0 for x in cap):return False
     assert all(x<2**60 for x in cap)
     cs=[]
     for ns,extra in cand:
         c=[60//(6-len(ns))*sum(y[i] for i in ns)**2 for y in ys]
+        if pairinfo:c+=list(pairinfo['costs'][ns])
         if any(a>b for a,b in zip(extra,budget)) or any(a>b for a,b in zip(c,cap)):continue
         cs.append((ns,extra,np.array(c,dtype=np.int64),
                    sum(1<<(q*i+j) for i,j in combinations(ns,2))))
@@ -197,13 +200,13 @@ def new_masks(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx):
     low=[]
     for i in range(q):
         rows=[c//len(ns) for ns,_,c,_ in cs if i in ns]
-        low.append(np.min(rows,axis=0) if rows else np.zeros(len(ys),dtype=np.int64))
+        low.append(np.min(rows,axis=0) if rows else np.zeros(numcost,dtype=np.int64))
     cap=np.array(cap,dtype=np.int64)
     def rec(left,cap,eb,used,arr,prev):
         ctx.tick('mask_nodes')
         rem=sum(left)
         if len(arr)>dmax or len(arr)+ceil(F(rem,3))>dmax or len(arr)+rem<need:return False
-        if np.any(sum((left[i]*low[i] for i in active),np.zeros(len(ys),dtype=np.int64))>cap):return False
+        if np.any(sum((left[i]*low[i] for i in active),np.zeros(numcost,dtype=np.int64))>cap):return False
         if not rem:
             if len(arr)<need:return False
             nslist=[cs[k][0] for k in arr];L=[row[:] for row in M];U0=[row[:] for row in M]

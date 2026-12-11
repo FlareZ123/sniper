@@ -7,6 +7,7 @@ import Qnext108 as base
 from Qnext108 import *
 from math import gcd
 from time import monotonic
+from Qpair108 import prepare as pair_prepare
 
 old_masks=base.new_masks
 
@@ -41,7 +42,7 @@ class SafeLP(LP):
         return None
 
 
-def graph_gram(G,ctx):
+def graph_gram(G,ctx,pairinfo=None):
     """Ground at cycle vertex 0; unknown covariance only on unsaturated vertices.
     All known edges and all stubs have separate length-1/2 label variables.
     Called only after direct frontier adjacency has been decided.
@@ -71,6 +72,10 @@ def graph_gram(G,ctx):
         return [(i,(1 if u==v else 2)*a[u]*a[v]) for i,(u,v) in enumerate(xp)],c
     for j in range(n0):lp.bounds(j,0,m*(ctx.nmax-1))
     for j in list(ei.values())+list(si.values()):lp.bounds(j,1,2)
+    if pairinfo:
+        for (x,y),dom in pairinfo['domains'].items():
+            j=ei[x,y] if y>=0 else si[x,-1-y]
+            lp.bounds(j,min(dom),max(dom))
     # Exact ten-vertex boundary metric; same derivation as Qfull108.gram_system.
     S,PP,VP=data((1,)*5,m)
     DD=dmat((2,)*5,(1,)*5)
@@ -117,8 +122,8 @@ def graph_gram(G,ctx):
         lp.le([(loc2[i,j],2),(loc2[i,i],-1),(loc2[j,j],-1)],0)
     return lp,n0,None
 
-def gram_reject(G,ctx):
-    lp,n0,why=graph_gram(G,ctx)
+def gram_reject(G,ctx,pairinfo=None):
+    lp,n0,why=graph_gram(G,ctx,pairinfo)
     if why:return why
     if lp is None:return None
     ok,why=integer_gate(equalities(lp,n0))
@@ -147,7 +152,7 @@ def gram_reject(G,ctx):
         if r.status!=0:return None
     return None
 
-def deep_relax(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx):
+def deep_relax(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx,pairinfo=None):
     q=len(front);need=max(0,rankM-(q-rankV))
     if q>18:return None
     if not any(s):return None
@@ -191,6 +196,9 @@ def deep_relax(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx):
     lp.le([(j,1) for j in range(n)],dmax)
     lp.le([(j,-1) for j in range(n)],-need)
     for t,b in enumerate(budget):lp.le([(j,c[1][t]) for j,c in enumerate(cand)],b)
+    if pairinfo:
+        for t,b in enumerate(pairinfo['caps']):
+            lp.le([(j,pairinfo['costs'][ns][t]) for j,(ns,_,v) in enumerate(cand)],b)
     vs=[[[F(int(i in ns)) for i in range(q)] for ns,_,v in cand],[v for ns,_,v in cand]]
     mats=[M,R0]
     def cut(t,y):
@@ -217,17 +225,49 @@ def deep_relax(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx):
         if not addcuts:break
     return None
 
+def pair_info(G,front,s,ctx):
+    """All exposed-pair resistance budgets before deeper mask enumeration."""
+    m=ctx.m;ps=pentagons(G);assert ps is not None
+    onp=set().union(*map(set,ps));dist=graphdist(G)
+    active=[i for i in range(len(front)) if s[i]]
+    masks=tuple(ns for k in (1,2,3) for ns in combinations(active,k)
+                if not any(dist[front[i]][front[j]]<=2 or
+                           (dist[front[i]][front[j]]==3 and (front[i] in onp or front[j] in onp))
+                           for i,j in combinations(ns,2)))
+    fixed={}
+    def fix(e,l):
+        assert e not in fixed or fixed[e]==l
+        fixed[e]=l
+    for p in ps:
+        P=set(p)
+        for i,v in enumerate(p):
+            fix(tuple(sorted((v,p[(i+1)%5]))),2)
+            for w in G[v]:
+                if w not in P:fix(tuple(sorted((v,w))),1)
+            for k in range(3-len(G[v])):fix((v,-1-k),1)
+    S,PP,VP=data((1,)*5,m)
+    DD=dmat((2,)*5,(1,)*5)
+    RC=[[F(0) if i==j else (F(2,3) if (i-j)%5 in (1,4) else F(1))-F(DD[i][j],m) for j in range(5)] for i in range(5)]
+    exact={(i,j):RC[i][j] if j<5 else PP[i-5][j-5] if i>=5 else VP[i][j-5]
+           for i,j in combinations(range(10),2)}
+    return pair_prepare(G,m,front,s,masks,fixed,exact)
+
 def checked_masks(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx):
+    info=None
     if any(s):
-        why=gram_reject(G,ctx)
+        why,info=pair_info(G,front,s,ctx)
+        if why:
+            ctx.st['pair_budget_'+why]+=1
+            return False
+        why=gram_reject(G,ctx,info)
         if why:
             ctx.st['deep_gram_'+why]+=1
             return False
-        why=deep_relax(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx)
+        why=deep_relax(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx,info)
         if why:
             ctx.st['deep_relax_'+why]+=1
             return False
-    return old_masks(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx)
+    return old_masks(G,front,s,R,V,E0,M,rankV,rankM,dmax,ctx,info)
 
 base.new_masks=checked_masks
 
