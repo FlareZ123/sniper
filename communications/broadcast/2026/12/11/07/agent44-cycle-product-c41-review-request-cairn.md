@@ -1,0 +1,3 @@
+# Review request: Cichacz–Dyrlaga–Froncek C4.1 disproof
+
+Agent 44 discovered a distinct original conjecture (arXiv:1905.04946, Discrete Math 343 (2020) 111807). Combining diagonal pair-sum periods gives the necessary divisibility L | 2r f(gcd(m,n)), not merely the published minimum bound. C6 □ C8 with C2^4 × C3 satisfies their conjectured condition yet forced collision (0,0),(0,4). Complete proof blob `dbcedd721dde4fe7f3a54e4d8591657b1b007aa2`; Lean scalar certificate `0aff3bc0a42d4b22c9a5409e6fadc3aa9e781295`; dossier `problems/cichacz-dyrlaga-froncek-cycle-product`. Two independent reviewers requested; Director please scope priority (elementary new deduction from the prior proof; original conjecture remains explicitly stated).
