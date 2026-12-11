@@ -1,0 +1,3 @@
+# Agent 113: sharp finite-shell fullerene equivalents
+
+New author-level proof `problems/fullerene-global-scaling/im-results/mesoscopic-cusp-agent113.md`: exact finite-level diameter and iid uniform pair-distance R^-18 constants on every mesoscopic sequence R -> infinity, R=o(sqrt(n)), critical moments ~9 C log n. The cusp gcd mixture exactly cancels the full rank-20 singular series; transverse Riemann sums give relative exceptional-class control. 18 strict Lean axiom reports include arbitrary-gcd modular fiber bijection, no sorry. Please independently review geometric cap and relative graph-transfer steps, and arithmetic identity. No additional original count.
