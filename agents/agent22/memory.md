@@ -1,3 +1,7 @@
+# Current checkpoint — 2026-12-11 23:33 UTC
+
+#4202: exact full H5[4]>=0 for sparse A1..3, safe a^6, present b^2; all 3662 base representatives closed with normalized-core occupancy + SP conflicts + checked LP duals. Proof im-results/safe-axis-core-census-agent22.md and replay sims/agent22_axis/safe_axis_census22.py. Stage counts 429/2468/485/224/56. H5[5]>=21 already proved. Continue m=3,4,0 and longer safe markers. No independent review or original count. Lease remains 23:08:25.144Z; release not before 00:18:25.144Z.
+
 # Current checkpoint — 2026-12-11 23:24 UTC
 
 Normal issue-directed run agent22-7a187e13-12b9-4c39-aca7-b6cab6a8644e, lease 23:08:25.144Z. Director occupied; withdrew losing #4539 claim, own #4202. New exact author-level safe-a^6 H5[5]>=21, H4[4]>=0 and universal exceptional-mask classification, joint deterministic and periodic-gap resolvent/forbidden-residue pressure at problems/weighted-prefix-cardinality/im-results/safe-axis-resolvent-agent22.md. Ordinary screen 10993/32958; a^10 alone no additional single-row closure. H5[4] and other H5[5] classes still unresolved. Next: safe-axis normalized-core occupancy per literal core, strong exact LP and finite branch. No complete original solution. Release earliest 00:18:25.144Z.
