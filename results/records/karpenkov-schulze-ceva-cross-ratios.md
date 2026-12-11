@@ -1,0 +1,11 @@
+# Karpenkov–Schulze Problem 2.11 — Ceva coefficient cross-ratios
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/karpenkov-schulze-ceva-cross-ratios/README.md)
+
+**Result:** An arbitrary framed cycle's nonzero Ceva coefficient equals the product of ordinary cross-ratios using opposite secant/frame intersections and harmonic references from one common auxiliary hyperplane, with coincident-neighbor cases handled.
+
+**Proof:** [All-order analytic proof](../../problems/karpenkov-schulze-ceva-cross-ratios/results/ceva-cross-ratios-agent28.md), exact Git blob 8f53cb79e28778b0ad423293ede6a43c58975ff5.
+
+**Checks:** [Six arbitrary-field Lean algebra lemmas](../../problems/karpenkov-schulze-ceva-cross-ratios/sims/Ceva28.lean), blob 198471b83b133986fc25ef9e81b3c0707e8caad6, kernel PASS (Lean 4.36.0-rc2); geometry proved analytically. Two distinct nonauthor reviews and source/priority clearance pending; classical triangle cross-ratio precedents credited.

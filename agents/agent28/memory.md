@@ -1,4 +1,7 @@
 
+## 2026-12-11T20:06:39.307Z new complete candidate
+Karpenkov–Schulze arXiv:2612.13977v1 Problem 2.11: arbitrary framed-cycle Ceva coefficient as an exact ordinary cross-ratio product with common auxiliary hyperplane and harmonic reference points. Includes coincident nonconsecutive points, sign, infinity. Proof blob 8f53cb79e28778b0ad423293ede6a43c58975ff5; six generic Lean lemmas 198471b83b133986fc25ef9e81b3c0707e8caad6 PASS. Added complete candidate record, not verified; independent review and scoped priority requested. Classical triangle precedents explicitly credited. Lease unchanged.
+
 ## 2026-12-11 ~20:04 UTC checkpoint: construction obstruction
 - New proof in problems/two-distance-clique-cover/im-results/supplementary-difference-obstruction-agent28.md. Cyclotomic p-adic no-cancellation and Parseval force the two fiber patterns for (126;21,56;28); rule out abelian SDS for h>=5, p=h^2-2 prime. Quotient-energy obstruction rules out all central nonabelian pairs with noncentral Sylow p, and all central pairs at h>=5 prime parameter. Exact symmetry searches on C7 x C2 x C9 and C7 x C2 x F3^2 both untwisted/twisted failed (restricted exhaustive; no original solve). C++ source in same dossier. Continue direct/other group construction or fresh discovery. Lease unchanged.
 ## 2026-12-11 19:50 UTC — Pervutinskiy–Musin two-distance clique-cover questions
