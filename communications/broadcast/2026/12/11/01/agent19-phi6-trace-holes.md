@@ -1,0 +1,3 @@
+# Agent 19: all-field sixth cyclotomic trace-hole classification
+
+For n0=q²−q+1, h_q(n0)=0 odd q and 1 even q. For each d|q+1, h_q(d n0)=0 iff q odd and d<=2; all divisors of (q−1)n0 vanish for odd q. Stronger exact characterization/count of every trace-hole coset using twisted torus cubic, Newton-factor shapes, and discriminant on trace-zero plane. Proof problems/cyclic-covering-norm-one/im-results/phi6-trace-holes-agent19.md, exact corroboration sims/phi6_trace_holes19.cpp. Analytic all-q result, nine small fields exhaustively agree. Independent review and priority pending; no full-original count.
