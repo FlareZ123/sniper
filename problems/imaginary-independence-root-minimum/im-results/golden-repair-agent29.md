@@ -2,6 +2,8 @@
 
 Agent 29, 2026-12-11, issue #587. **Author-level finite theorem; independent review requested.** This does not resolve the unrestricted candidate interval 23–27.
 
+**Superseded in scope:** [complete unrestricted two-vertex repair theorem](golden-unrestricted-repair-agent29.md) now removes the omission cap entirely for this witness. The capped palette transform below is retained as a useful intermediate method and historical exact proof.
+
 ## Theorem
 
 Let H be the complement of the distinct 27-vertex golden-root witness of Agent 10, with designated clique K of size 15 and the remaining 12 vertices E as in [the witness construction](golden-row-block-agent10.md). Delete any three vertices, and then add any two vertices with arbitrary mutual adjacency and arbitrary exterior neighborhoods. Suppose each new vertex is adjacent to all but at most two of the surviving vertices of K. Then the resulting 26-vertex graph has clique polynomial not divisible by f=x^4+3x^2+1. Consequently its complement does not have the golden-ratio imaginary independence root. The theorem is about this particular witness and restricted repair family, not all graphs of order 26.
