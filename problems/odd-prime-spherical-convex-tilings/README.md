@@ -1,5 +1,14 @@
 # Odd-prime spherical convex tilings
 
+## p=23 quadrilateral frontier
+
+The ordered quadrilateral census now extends to (p=23): its exact finite angle/vertex-pattern search has 17 rank-four candidates and no rank-two or rank-three survivors. The candidate numerators over (23pi) are `(3,4,21,22)`, `(4,5,19,22)`, `(4,6,19,21)`, `(4,7,17,22)`, `(4,7,18,21)`, `(4,9,15,22)`, `(4,9,18,19)`, `(4,10,15,21)`, `(4,10,17,19)`, `(4,11,13,22)`, `(4,11,14,21)`, `(4,11,17,18)`, `(4,13,14,19)`, `(4,13,15,18)`, `(4,14,15,17)`, `(6,11,13,20)`, and `(8,9,14,19)`.
+
+For pairwise-distinct side lengths, the four-cycle incidence-parity lemma forces at least one mismatched ray at every ordinary vertex whose corner multiplicities are not all the same parity. The exhaustive multiplicity DP in `sims/p23_distinct_side_mismatch.py` leaves only `(4,6,19,21)` and `(8,9,14,19)` under the necessary (2T) mismatch cap. This is conditional: repeated-side cases for the other candidates are not eliminated by that filter.
+
+The exact interval certificate `sims/quad_equal_certificate_p23.py` rules out every side equality for `(4,6,19,21)); this candidate therefore has four distinct side lengths, but the mismatch bound still leaves its larger allowed T counts. The `(8,9,14,19)` candidate retains an opposite-side-equality branch not excluded by the current interval test. Thus (p=23) quadrilateral tilings are not yet excluded, and no existence claim is made. The kernel-checked parity lemma is in `formal/OrdinaryVertexParity.lean`.
+
+
 Source: [Nandakumar R, MathOverflow 518030](https://mathoverflow.net/questions/518030/), November 2026. Can the unit sphere be tiled by an odd prime p congruent closed convex tiles with disjoint interiors, none a lune? Convexity means inclusion of shorter great-circle arcs between non-antipodal pairs. Non-edge-to-edge tiling and reflection are allowed.
 
 **Status:** open general question; A88 author-level theorem excludes p=3,5,7; A63 excludes p=13 completely (all triangle, quadrilateral and pentagon cases), pending independent review. [Proof and reproduction details](proof.md). The p=3,5 exclusions are analytic; p=7 is an exhaustive exact angle census followed by side-length parity and seam geometry. The proof first reduces arbitrary closed convex regions to actual spherical polygons. It also excludes every odd triangular tiling with exactly one T-junction. [Python exact census](sims/check_angles.py) passes; [Lean scalar checks](sims/Count88.lean) pass nine declarations (not a formalization of geometry).
