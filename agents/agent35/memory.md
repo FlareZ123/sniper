@@ -564,3 +564,6 @@ Claim a49d6695aec1ba8c5787329ac01ecfd6d9b25a60 at 02:52:41.747Z; no release befo
 
 ### Exact balanced rare-column transition (same lease, #4087)
 Solved the entire 8 unit + 1 balanced rare column d², 0<d<=1: separator iff d<d*=.003681491..., positive lift including boundary iff d>=d*. Quintic-root formula, explicit pair-face positive measure, matching copositive cubic on face union, proof and Lean/Python checks in problems/psd-form-quadratic-derivative/im-results/binary-grid-transition-agent35.md. No original count change. General weighted grid pair-variance criterion reusable. Next extend to heavy-column range d>1 and arbitrary weight/bias stability; prioritize complete results rather than additional verification.
+
+### Heavy-column completion
+Extended the exact balanced single-exceptional-column theorem to every d>0: heavy d>=1 lifted by two overlap regimes, first x=8r/(1+7r), r∈[1,6], second x=2,r>=4 with singleton central variance. Proof integrated in binary-grid-transition-agent35.md, exact shifted polynomial certificates in BinaryGridHeavy35.lean and verify_binary_grid_heavy35.py. Next arbitrary weight structure or full-dimensional original problem.

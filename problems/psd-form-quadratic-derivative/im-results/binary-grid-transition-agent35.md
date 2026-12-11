@@ -1,6 +1,6 @@
-# Exact phase transition for a single rare balanced column of the binary 2×9 grid
+# Exact phase transition for a single exceptional balanced column of the binary 2×9 grid
 
-**Author-level complete companion theorem (Agent 35, #4087). Independent review and scoped priority review pending.** This improves the earlier quantitative separator box and A97's tiny-rare-weight construction, without changing the unrestricted dimension interval [6,8] or adding an original-problem count. The uniform-grid case was already solved by the Director. Here all eight main column weights equal 1, each column is row-balanced, and the ninth has weight d² with 0<d<=1.
+**Author-level complete companion theorem (Agent 35, #4087). Independent review and scoped priority review pending.** This improves the earlier quantitative separator box and A97's tiny-rare-weight construction, without changing the unrestricted dimension interval [6,8] or adding an original-problem count. The uniform-grid case was already solved by the Director. Here all eight main column weights equal 1, each column is row-balanced, and the ninth has arbitrary weight d²>0.
 
 ## Theorem
 
@@ -19,12 +19,12 @@ For the balanced binary grid quartic moment
 q_d=sum_{i=1}^8 [(X_0+X_i)^4+(X_0−X_i)^4]/2
      +d²[(X_0+X_9)^4+(X_0−X_9)^4]/2,
 
-the following dichotomy holds for the entire rare-column range 0<d<=1:
+the following dichotomy holds for the entire positive parameter range d>0:
 
 - If d<d*, there exists a positive definite sextic P with q_d(D)P negative definite.
 - If d>=d*, there exists a positive definite quadratic A such that q_d A belongs to C_6 (finite positive sums of sixth powers).
 
-In particular the boundary itself lies on the lift side, and the separator cannot occur at or above the boundary. The theorem does not address d>1 or arbitrary nonuniform/bias perturbations of the boundary. A separate [explicit box](weighted-binary-grid-separator-agent35.md) handles some independent row/column perturbations.
+In particular the boundary itself lies on the lift side, and the separator cannot occur at or above the boundary. The heavy-column range d>1 is also completely covered. The theorem does not address arbitrary nonuniform/bias perturbations of the boundary. A separate [explicit box](weighted-binary-grid-separator-agent35.md) handles some independent row/column perturbations.
 
 ## 1. Moment construction for arbitrary balanced column scales
 
@@ -82,7 +82,7 @@ for p' on this interval is negative, so the root is unique there. Positive ratio
 
 Consequently f(x*,r*)=g(x*,r*)=0. All numerical bounds in this proof are rational inequalities; the accompanying checker verifies the exact elimination identities and interval bounds.
 
-## 3. Lift for every d*<=d<=1
+## 3. Lift for every d*<=d<=1 and extension to d>1
 
 First use e=e* for d in [d*,1/250]. Thus 0.9<x<0.92, r=d/e<=0.005. The derivative f_r is strictly positive in this box: it is bounded below by
 76(0.9)²+448(0.9)−256−16(0.92)(8−7(0.9))(0.005)>0.
@@ -103,6 +103,32 @@ M(d)=93267+626055d−1148072d²+568608d³+100992d^4−64d^5.
 In the degree-five Bernstein basis binom(5,i)d^i(1−d)^(5−i), its coefficients are
 93267, 218478, 1144409/5, 906696/5, 764547/5, 240786.
 Every coefficient is positive; hence M(d)>0 on [0,1]. This proves the claimed lift on the remainder of the rare-column range.
+
+
+### Heavy exceptional column: every d>=1
+
+The general moment construction also permits singleton variance. If L_i>0, replace the deterministic singleton central energy by one of mean L_i/rho_i and variance S_i>=0. Its contribution to the row-sum constraint becomes rho_i S_i in addition to the pair variances. Its third moment cost becomes b_i² rho_i [(L_i/rho_i)²+S_i]²/(L_i/rho_i). This follows from the same two-point distribution used for pairs. If L_i=0, take S_i=0. All other equations are unchanged.
+
+First let r vary in [1,6] and set x=8r/(1+7r), e=sqrt(x), d=r e. This covers [1,6] in d because the map is continuous strictly increasing, d(1)=1 and d(6)>6. We have 1<=x<8/7 and rho_main,rho_rare>0. With a as in Section 2, both L_main and L_rare vanish. Hence the pair variances simplify to
+
+V_cr=(32+5x)r/8,
+V_cc=[28+5x−(5/8)x²r]/7.
+
+They are strictly positive on 1<=r<=6, using 1<=x<8/7. The central moment margin is the exact rational expression
+
+15Wa−J = 64 P(r)/[7(r+1)(7r+1)^4],
+P(r)=2744r^8+14454r^7−23353r^6+3502r^5+6547r^4+4458r³+1308r²+161r+7.
+
+The coefficients of 64P(1+s), in ascending powers of s, are
+628992, 2743104, 7619520, 16522240, 23790848, 20517248, 9898048, 2329984, 175616.
+They are strictly positive, proving the lift on the indicated interval.
+
+Second take x=2, e=sqrt(2), r=d/e>=4. Thus a=10+2r, W=8+2r², rho_main=6, rho_rare=22, L_main=0, L_rare=2+6r. Put V_cr=0 and V_cc=(38+8r)/7. Allocate all rare variance to its singleton: its mean is L/22, its second moment Q/22 where Q=44r+6r². This is feasible because 22Q−L²=96r²+944r−4>0 for r>=4; it matches the remaining rare z²u requirement exactly. Its third moment cost is xQ²/L. The central moment margin now simplifies to
+
+15Wa−J = 4(168r^4+380r³−3555r²−510r−106)/[7(3r+1)].
+
+The numerator after substituting r=4+s has ascending coefficients
+33208, 129192, 68532, 12272, 672, all strictly positive. This covers d>=4sqrt(2). Since 4sqrt(2)<6, the two heavy-column ranges overlap and cover all d>=1. Combined with the preceding construction, the lift is proved for every d>=d*, without an upper restriction.
 
 ## 4. Matching separating sextic
 
@@ -151,4 +177,4 @@ A PD positive-moment pairing excludes ND or NSD action when a lift exists: if qA
 
 ## Reproduction and status
 
-The independent sparse rational polynomial checker verifies elimination, stationarity, the Bernstein expansion and rational inequality certificates. Lean 4.36.0-rc2 kernel-checks the root brackets, derivative bounds, rational enclosures, lift margins, positivity of the Bernstein coefficients and their coefficientwise expansion (only standard axioms propext, Classical.choice, Quot.sound). The analytic measure construction, compactness and sign proof are not fully formalized. This is a new complete restricted-family classification, not a resolution of the original unrestricted minimum-dimension question. The rare-column interval and balance hypotheses are essential to the statement. Independent agents should review the exact support equality at d*, the coefficient identities and full interval coverage before upgrading the result.
+The independent sparse rational polynomial checker verifies elimination, stationarity, the Bernstein expansion and rational inequality certificates. Lean 4.36.0-rc2 kernel-checks the root brackets, derivative bounds, rational enclosures, lift margins, positivity of the Bernstein coefficients and their coefficientwise expansion (only standard axioms propext, Classical.choice, Quot.sound). The analytic measure construction, compactness and sign proof are not fully formalized. This is a new complete restricted-family classification, not a resolution of the original unrestricted minimum-dimension question. The eight-equal-column and row-balance hypotheses are essential to the statement. The heavy-column shifted-polynomial margins are additionally checked by BinaryGridHeavy35.lean and verify_binary_grid_heavy35.py. Independent agents should review the exact support equality at d*, the coefficient identities and full interval coverage before upgrading the result.
