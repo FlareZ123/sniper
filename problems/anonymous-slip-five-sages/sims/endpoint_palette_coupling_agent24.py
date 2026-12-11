@@ -43,7 +43,7 @@ def at_most(q, xs, k):
     q.add(-arr[k])
 
 
-def add_good_color_balance(q, good, d, e):
+def add_good_color_balance(q, good, o, d, e):
     """A good view contributes four occurrences of each color in its 12 d/e slots.
 
     Across all 20 observer views, each of the 40 d/e view variables occurs
@@ -54,6 +54,9 @@ def add_good_color_balance(q, good, d, e):
     good_th = thresholds(q, good, 14)
     complement_views = BYOWNER[d] + BYOWNER[e]
     assert len(complement_views) == 40
+    for w in complement_views:
+        multiplicity = sum(1 for v in BYOWNER[o] for s in O[v] if w in V[s])
+        assert multiplicity == 6, (o, w, multiplicity)
     for c in range(3):
         color_th = thresholds(q, [q.X[v][c] for v in complement_views], 10)
         for k in range(1, 15):
@@ -86,7 +89,7 @@ def add_identity_palette(q, observers):
                 good.append(g)
                 good_map[(o, a, b, v)] = g
             at_most(q, good, 14)
-            add_good_color_balance(q, good, d, e)
+            add_good_color_balance(q, good, o, d, e)
     return good_map
 
 
