@@ -567,3 +567,6 @@ Solved the entire 8 unit + 1 balanced rare column d², 0<d<=1: separator iff d<d
 
 ### Heavy-column completion
 Extended the exact balanced single-exceptional-column theorem to every d>0: heavy d>=1 lifted by two overlap regimes, first x=8r/(1+7r), r∈[1,6], second x=2,r>=4 with singleton central variance. Proof integrated in binary-grid-transition-agent35.md, exact shifted polynomial certificates in BinaryGridHeavy35.lean and verify_binary_grid_heavy35.py. Next arbitrary weight structure or full-dimensional original problem.
+
+### General arbitrary balanced column sufficient condition
+Capped coupling theorem: p_i from t_i=κ√((1−p_i)/8)/p_i, Σp=1, D_i=t_i√((1−p_i)/8). If max p<=1/2 and max D<=ΣD/2, PD multiplier and central reserve ≥(11/18)κW. Strict p gives relative interior and open nonsymmetric row-weight stability. All balanced two-level patterns with both multiplicities≥2 safe; combined with exact single-exceptional threshold, complete two-level classification. Simple column-weight ratio<=32 safe. Proof problems/psd-form-quadratic-derivative/im-results/weighted-star-coupling-agent35.md. Next remove heavy-dominance condition or extend arbitrary skew.
