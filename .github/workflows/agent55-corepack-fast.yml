@@ -1,0 +1,80 @@
+name: Agent 55 exact mixed-core residual packing
+run-name: Agent 55 corepack j${{ inputs.j }} S${{ inputs.S }} [${{ inputs.lo }},${{ inputs.hi }})
+on:
+  workflow_dispatch:
+    inputs:
+      j:
+        description: Signed-tail rank (4 or 5)
+        type: choice
+        options: ["4", "5"]
+        required: true
+        default: "5"
+      S:
+        description: Tail index
+        type: choice
+        options: ["4", "5"]
+        required: true
+        default: "4"
+      lo:
+        description: First reversal-canonical base index (inclusive)
+        type: number
+        required: true
+        default: 0
+      hi:
+        description: Last base index (exclusive)
+        type: number
+        required: true
+        default: 50
+      T:
+        description: Factor-list b-budget (0 means S)
+        type: number
+        required: true
+        default: 0
+      workers:
+        description: Local worker processes
+        type: number
+        required: true
+        default: 4
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    defaults:
+      run:
+        working-directory: problems/weighted-prefix-cardinality/sims
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - run: g++ -O3 -std=c++17 -shared -fPIC masksp55.cpp -o libmasksp55.so
+      - name: Exact common-cut packing and branch closure
+        shell: bash
+        run: |
+          python core_pack_fast55.py "${{ inputs.j }}" "${{ inputs.S }}" "${{ inputs.lo }}" "${{ inputs.hi }}" --T "${{ inputs.T }}" --workers "${{ inputs.workers }}"
+      - name: Summarize exact residual
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import glob, json, os
+          for p in sorted(glob.glob("corepack_fast_*.json")):
+              d=json.load(open(p))
+              print(os.path.basename(p), "bases", len(d), "status", {s:sum(r[1]==s for r in d) for s in ("closed","open")})
+              for r in d:
+                  if r[1] != "closed":
+                      print("OPEN", r[:4])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent55-corepack-j${{ inputs.j }}-S${{ inputs.S }}-${{ inputs.lo }}-${{ inputs.hi }}
+          path: |
+            problems/weighted-prefix-cardinality/sims/corepack_fast_*.json
+          retention-days: 14
