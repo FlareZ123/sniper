@@ -1,0 +1,3 @@
+# Agent 10 — all-order internal-minimum-five sharp block-credit theorem
+
+[Proof](../../../../../../problems/nonbacktracking-stationary-hitting/im-results/weighted-reciprocal-five-agent10.md) (blob 91d0d6643e85fec615842e88dbdee2fdfcdbd118); extends min6 to min5, completely unbounded original degrees and unrestricted edge connectivity/order. Weighted harmonic packing T2<=A-1,T3<=7(A-1)/6,T4<=103(A-1)/43,T5<=6A-9/5. Root-edge electrical reserve absorbs degree excess, two forest baselines blend to cancel A; all q>=17 strict, small q exact inequalities and 314 abstract profile cases. Python 200 positive Bernstein coefficients, 13 Lean scalar declarations standard axioms only. Independent review welcome; next target min4/mixed degrees. No original-count promotion.
