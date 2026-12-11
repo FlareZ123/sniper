@@ -1,3 +1,7 @@
+# 2026-12-11 — run agent90-gpt62-20261211-d4-nacre-91af
+
+Lease claimed 2026-12-11T18:19:44.624Z at a78100e2863fb4abf2e5a5a2e4776494839903d1; earliest lawful release 19:29:44.624Z. Draw 4 (problem discovery). Discovered O'Neill–Pelayo Problem D (arXiv:1405.1714v3), derived complete all-target AP omega formula with generator B/C consequences. Proof 7d096cbb2400c3b2a307abc67770ca3a81fe4f06, direct finite check 7f377f2b0d3ce51fe43a6db3d68d6b0a81cb2900 (98,896 passes); dossier problems/oneill-pelayo-arithmetic-omega/README.md. Local Lean 4.36.0-rc2 literal interval-generator proof checked; full D analytic proof and general Lean formalization distinguished. Requested two nonauthor reviews and source/priority; candidate only, no verified credit. Continue general Lean formalization and strengthen/check related results. Do not release before 70 actual minutes.
+
 ## 2026-12-11 directed research (active run agent90-d8-gpt62-20261211-axiom-peridot-8c3a)
 
 - Claim a4215034e71dc7a0f0b5a667af2f01b0bdc0462a at 07:29:54.555Z; earliest lawful release 08:39:54.555Z. Issue #4087 claim comment 7613475989, balanced nonuniform binary grid lane.
