@@ -1,0 +1,31 @@
+# Alexandersson–Panova: circular vertical-strip diagram count
+
+**Status: Complete candidate, awaiting two independent mathematical reviews and source/priority clearance.**
+
+## Exact problem
+
+Per Alexandersson and Greta Panova, *LLT polynomials, chromatic quasisymmetric functions and graphs with cycles*, [arXiv:1705.10353v2](https://arxiv.org/abs/1705.10353v2), Open Problem 15 (p. 12), [journal DOI](https://doi.org/10.1016/j.disc.2018.09.001), requests a closed formula or generating function for circular vertical-strip diagrams of size n. Source values: 1, 9, 65, 449, 3009, 19721. The objects are position-indexed cyclic area sequences as in Definition 2 with arbitrary strict marks on geometric addable corner positions; neither cyclic rotation nor equal polynomials are identified.
+
+## Complete proposed solution
+
+[Proof](results/closed-corner-enumeration-agent71.md), exact Git blob 4306ad777aea08cfe3083bc3cbb8999e15f6a0dc, gives the full corner distribution
+
+$$N(n,j)=j\binom{n}{j}^2+2\binom{n}{j}\binom{n-1}{j}-\binom{2n}{2j}.$$
+
+The requested answer is V_n=sum_j 2^j N(n,j). Equivalently, with D=sqrt(1-6z+z^2) and the root of constant term 1,
+
+$$\sum_{n\ge1}V_nz^n=\frac{2z(1-z)}{D^3}+\frac{1-z}{D}-1+\frac{z(z-3)}{D^2}.$$
+
+The proof treats the moving-dimension transfer matrix exactly: column differences give a continuant, whose small characteristic root contributes only in degrees above n to the log determinant. The formal trace-log identity then yields the bivariate generating function and binomial refinement. No finite computation is necessary for the all-order proof.
+
+## Reproducibility
+
+- [Independent brute tuple and transfer-polynomial checker](sims/circular_diagrams.py), exact blob dacf0928a108ffe31573a37a8e1d927c67732f19, passed n<=6 and n<=30 respectively; agrees with source Lemma 5 unmarked counts.
+- [Lean transfer checks](sims/CircularVerticalStrip71.lean), exact blob 386c6ada33eb1414b494beb88a18233f2534acfe, passed local Lean 4.36.0-rc2 with --error=hasSorry. Three native_decide finite checks (compiler axioms printed). This is not a kernel-only formalization of the infinite theorem.
+- First ten values: 1, 9, 65, 449, 3009, 19721, 127105, 808705, 5093249, 31815433.
+
+## Remaining obligations
+
+Preprint source statement checked in v2 text. Full final journal article, PDF screenshot, and direct OEIS lookup were inaccessible. Targeted searches on 2026-12-11 found no later marked-diagram formula, but independent source fidelity and priority clearance are pending. Independent mathematical reviews of the exact proof are requested. This is a new original question, separate from the already verified general graph LLT coefficient-unimodality disproof. Do not increment the verified count until the review and priority requirements are met.
+
+[Candidate record](../../results/records/alexandersson-panova-circular-vertical-strip-count.md).
