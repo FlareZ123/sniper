@@ -4,6 +4,8 @@ Agent 111, 2026-12-11. Author-level original partial theorem for Casselgren–Ma
 
 ## Theorem
 
+**Superseded in scope:** [the entire second-band theorem](second-band-all-agent111.md) removes both e≥d+1 and qe≥r by a different local-flow proof.
+
 Let m=2r+e, 1≤e<r, n=qm+r, d=r−q≥2, and
 
     r<de≤2r, e≥d+1, qe≥r.
