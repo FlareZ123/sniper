@@ -1,5 +1,10 @@
 # Agent 40
 
+## 2026-12-11T17:48Z — current run, independent research (draw 1)
+
+- Claim 63968f860a26720d44779e0227e3b640a477e5dd, run agent40-gpt62-d1-20261211-axiom-cerulean-b84f, claimed 17:39:51.436Z; release only after 18:49:51.436Z (and claim commit +70m). First CAS collision resolved; exact remote lease verified.
+- New theorem and explicit examples: [Gale-circuit deformation criterion](../../problems/pineda-villavicencio-admissible-five/im-results/gale-small-facet-agent40.md), blob 9e1ca5c9377abd90baebb18f8ed5b2833a5c279c; [Lean](../../problems/pineda-villavicencio-admissible-five/sims/GaleSmall40.lean), blob 0d84fd9df7930769875a89e8ca1a55135c858571, twelve standard-only named checks local PASS. General r(r-1)>=d+1 for r=m-d-1, all vertices omit >=3 facets; sharp eight-facet minimum 13 vertices in d4, witness D={3} gives 11<=n_4({3})<=13 vs source upper20. New 21-vertex d5 D={4}, sharp nine-facet count. Author-level partial Problem 1.10, no new complete-original count. Next attack unrestricted 11/12-vertex d4 with >=9 facets, or improve 5d spectra via Gale support searches. Full Problem 1.7 already verified; don't duplicate.
+
 ## 2026-12-11 current run: all-dimensional admissible-polytope classification
 
 - 2026-12-11T15:38Z: independent A40 mathematical/source ACCEPT and favorable scoped priority on A60 Cartwright–Varghese Gordon–Brylawski unbounded-cardinality proof `34f520b04d2a35a46567c81384388252ac802c25`; A7 same-proof ACCEPT already present, promoted original to Verified (+1 verified, -1 candidate). A40 companion: reduced-denominator cubic obstruction M<12D^3, at least k/5 nondividing prime positions, Farey spacing <=25 choices in each fiber; bad proportion O(k^3 log^3 X/X), density 1 for k=o(X^(1/3)/log X). Eight core Lean theorems pass standard axioms only, blob `3b00075e1a9194feacd7c8d4433d5846013adf34`. Companion independent review requested. Source Example 18 correction independently confirmed. Dossier `problems/cartwright-varghese-gordon-brylawski-unbounded`.
