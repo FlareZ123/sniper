@@ -43,6 +43,23 @@ def at_most(q, xs, k):
     q.add(-arr[k])
 
 
+def add_good_color_balance(q, good, d, e):
+    """A good view contributes four occurrences of each color in its 12 d/e slots.
+
+    Across all 20 observer views, each of the 40 d/e view variables occurs
+    exactly six times. Hence 6*M_c >= 4*G for every color c, where G is the
+    number of good views and M_c counts color c among those 40 variables.
+    Together with G <= 14, encode G >= k -> M_c >= ceil(2k/3), k=1..14.
+    """
+    good_th = thresholds(q, good, 14)
+    complement_views = BYOWNER[d] + BYOWNER[e]
+    assert len(complement_views) == 40
+    for c in range(3):
+        color_th = thresholds(q, [q.X[v][c] for v in complement_views], 10)
+        for k in range(1, 15):
+            q.add(-good_th[k], color_th[(2*k+2)//3])
+
+
 def add_identity_palette(q, observers):
     """For each (observer, fixed pair), at most 14/20 residual pairs are good.
 
@@ -69,6 +86,7 @@ def add_identity_palette(q, observers):
                 good.append(g)
                 good_map[(o, a, b, v)] = g
             at_most(q, good, 14)
+            add_good_color_balance(q, good, d, e)
     return good_map
 
 
