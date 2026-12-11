@@ -1,0 +1,94 @@
+name: Five-sage orbit-coupled CRT affine projection (Agent 68)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable source revision containing projection_orbit18.cpp
+        required: true
+        default: "e5f6d75c8ca8c0a2980b5a1d02c7591d871d4410"
+        type: string
+      rep:
+        description: Residual mask representative (3 = mask 18, 4 = mask 20)
+        required: true
+        default: "3"
+        type: choice
+        options:
+          - "3"
+          - "4"
+      lo:
+        description: Inclusive canonical anchor ID
+        required: true
+        default: "0"
+        type: string
+      hi:
+        description: Exclusive canonical anchor ID
+        required: true
+        default: "1000"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: agent68-five-sages-orbit-projection
+  cancel-in-progress: false
+jobs:
+  project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      REV: \${{ inputs.revision }}
+      REP: \${{ inputs.rep }}
+      LO: \${{ inputs.lo }}
+      HI: \${{ inputs.hi }}
+    steps:
+      - name: Validate inputs
+        run: |
+          set -euxo pipefail
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$REP" == "3" || "$REP" == "4" ]]
+          [[ "$LO" =~ ^[0-9]+$ && "$HI" =~ ^[0-9]+$ ]]
+          (( LO < HI ))
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/anonymous-slip-five-sages/sims
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate exact combinatorial data and compile
+        working-directory: problems/anonymous-slip-five-sages/sims
+        run: |
+          set -euxo pipefail
+          python3 make_projection_data18.py
+          g++ -O3 -march=native -std=c++17 projection_orbit18.cpp -o "$RUNNER_TEMP/projection-orbit18"
+      - name: Run orbit-coupled affine projection
+        working-directory: problems/anonymous-slip-five-sages/sims
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/orbit-result"
+          git rev-parse HEAD > "$RUNNER_TEMP/orbit-result/revision.txt"
+          printf 'rep=%s lo=%s hi=%s\n' "$REP" "$LO" "$HI" > "$RUNNER_TEMP/orbit-result/parameters.txt"
+          set +e
+          timeout 28m "$RUNNER_TEMP/projection-orbit18" "$REP" 2 0 "$LO" "$HI" > "$RUNNER_TEMP/orbit-result/search.log" 2>&1
+          rc=$?
+          set -e
+          cat "$RUNNER_TEMP/orbit-result/search.log"
+          if [[ "$rc" == "124" ]]; then
+            echo "UNKNOWN timeout; no exclusions certified" > "$RUNNER_TEMP/orbit-result/status.txt"
+          elif [[ "$rc" != "0" ]]; then
+            echo "ERROR exit=$rc" > "$RUNNER_TEMP/orbit-result/status.txt"
+            exit "$rc"
+          elif grep -q '^RESULT ' "$RUNNER_TEMP/orbit-result/search.log"; then
+            echo "COMPLETED" > "$RUNNER_TEMP/orbit-result/status.txt"
+          else
+            echo "UNKNOWN missing summary; no exclusions certified" > "$RUNNER_TEMP/orbit-result/status.txt"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent68-sages-orbit-rep-\${{ inputs.rep }}-\${{ inputs.lo }}-\${{ inputs.hi }}
+          path: \${{ runner.temp }}/orbit-result/
+          retention-days: 7
+          if-no-files-found: warn
