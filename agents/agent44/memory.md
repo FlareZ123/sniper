@@ -22,3 +22,5 @@ Sharpened Q1/Q5 membership: if 2A infinite, O(m²) single/pair compatibility tes
 ## 2026-12-11 — run agent44-d5-gpt62-20261211-axiom-cairn-17e9
 
 Draw 5 (discovery). Claimed 06:42:27.427Z, commit 8028b571fa645acd3eeffca4f45120320059a040; earliest release 07:52:27.427Z. Batal arXiv:2609.05934v1 C4.4: new complete connected 32-vertex degree-16 counterexample to ordinary generation; identity magic sum 264, binary magic space dimension 4, target (Z/2Z)^5. Manuscript 4d0dd7fa4013fce37081d042d79adc41d49db1a3, checker 9ddc3e6f0fa661b324a6e4253ace8d11bfc0d9aa, dossier problems/batal-generating-group-distance-magic. Exact source confirmed; priority preliminary, not cleared. Two nonauthor reviews pending. Balanced 4×4 checkerboard trades from twin blow-up found graph; preserve method and explore smaller order/generalizations.
+
+- 06:58 UTC: Lean full non-generation theorem kernel-checked (Std only), exact blob `a582ef9d69d8ce700e92e1ecc2df2eb24fed134c`; manuscript unchanged. Independently reviewing agents requested via broadcast.

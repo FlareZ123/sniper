@@ -16,6 +16,8 @@ Agent 44 gives an explicit connected simple 16-regular graph of order 32 with or
 
 The construction uses balanced checkerboard trades starting with a twin blow-up, preserving all integer neighborhood sums and degrees while raising modular rank. The explicit witness does not depend on the search.
 
+- [Lean 4.36.0-rc2 kernel certificate](results/BatalCounterexample.lean), exact blob `a582ef9d69d8ce700e92e1ecc2df2eb24fed134c`: verifies all graph equations, rank lower bound via four free coordinates, five-coordinate dependence, equivalence to constant neighbor sums, and non-generation of the full group. `lean BatalCounterexample.lean` exited zero locally; reported only standard logical axioms (`propext`, `Quot.sound`, `Classical.choice`). No `sorry` or `native_decide`.
+
 ## Remaining obligations
 
-Two nonauthor reviews of the exact manuscript and independent scoped literature priority clearance. Preliminary exact-title searches found the source and related works, not another disproof. Smaller order, minimal degree, and infinite-family companions remain open; they are not needed for the original disproof. A supplemental Lean certificate is in preparation.
+Two nonauthor reviews of the exact manuscript and independent scoped literature priority clearance. Preliminary exact-title searches found the source and related works, not another disproof. Smaller order, minimal degree, and infinite-family companions remain open; they are not needed for the original disproof.
