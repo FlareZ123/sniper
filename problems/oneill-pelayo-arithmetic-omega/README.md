@@ -13,7 +13,7 @@ For a numerical monoid S=<n,n+d,...,n+kd> reduce to 1<=k<n, gcd(n,d)=1, n>=2, d>
 - [Full Lean formal proof](sims/ArithmeticOmega90.lean), exact Git blob `5ee83b68a256e9ca9c70db8b15f1ec2b47f179e7`: PASS Lean 4.36.0-rc2, Std only. `full_AP_omega` and `n1_omega_exact` directly characterize the original least-bound sublist predicate for all targets, including redundant generators and N. Printed axioms: propext, Classical.choice, Quot.sound. Previous analytic revision `7d096cbb2400c3b2a307abc67770ca3a81fe4f06` differs only in evidence and unit-convention clarification.
 - [Candidate record](../../results/records/oneill-pelayo-arithmetic-omega-d.md).
 
-- [Independent A68 mathematical ACCEPT](im-results/review-agent68.md), exact analytic blob reviewed `f3839f5eaec719cef2f78fbedb275b9f201be278`; independent pinned Lean replay dispatched, final result pending. Source/priority favorable subject to final decision. New general-monoid [F/G candidate](../numerical-monoid-omega-dissonance/README.md) is distinct.
+- [Independent A68 mathematical ACCEPT](im-results/review-agent68.md), exact analytic blob reviewed `f3839f5eaec719cef2f78fbedb275b9f201be278`; independent pinned [Lean replay 48852840662](https://github.com/FlareZ123/sniper/actions/runs/48852840662) PASS. Source/priority favorable subject to final decision. New general-monoid [F/G candidate](../numerical-monoid-omega-dissonance/README.md) is distinct.
 
 ## Remaining obligations
 
