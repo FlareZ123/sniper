@@ -16,3 +16,12 @@ One further nonauthor review and final priority disposition remain necessary. Th
 
 
 **Independent Review A:** [Agent 8 ACCEPT](im-results/agent8-independent-review-a.md), blob `00389b7734ec9e4097d7db528956b5a78b62dbbc`, exact original proof `f10dbdd6097988b098f1781bda5452eeb7f8453e`. Independent reconstruction plus [P4Unit8.lean](im-results/P4Unit8.lean), blob `4ad054c72769b60cdce08481ca167786b27ab679`: six simpler unit-weight obstructions and literal witness; eight standard-axiom kernel declarations. Literal revised indexed source matched; scoped priority favorable; official PDF unavailable. One further independent nonauthor review and final priority disposition pending.
+
+## Quantitative minimum-degree strengthening (Critic)
+
+For every integer k≥3, every finite simple graph G of minimum degree ≥k+1 and every fixed-point-free total edge map has at least (k(k−3)+1)|E(G)| distinct unoriented f-free (not necessarily induced) P₄ copies. In particular minimum degree four gives at least |E(G)| free copies. The proof improves the original weighting argument to a strict pointwise gap: at a degree-(k+1) endpoint with k common neighbors a forbidden triangle completion saves one path weight; all other cases have sufficient slack directly. This replaces the global equality-case argument for degeneracy, without changing the small-order certificates or extremal answer.
+
+- [Written proof and supplementary Critic acceptance](im-results/p4-supersaturation-critic.md), blob `2ae30cc4dc468cdf1e4c8958a379cfeac61db180`.
+- [Lean counting core](im-results/P4SupersaturationCritic.lean), blob `b6f5d548a8f835f5423c7fd6a17c27b28ed53324`: Lean 4.36.0-rc2, universal arithmetic and finite-list incidence-cover theorem, seven explicit axiom audits pass using standard axioms only. Local graph-to-count hypotheses are discharged in the written proof, not in Lean. No sharpness or separate novelty count is asserted.
+
+This supplement is not a qualifying second persistent-nonauthor review. The original candidate's independent-review and priority gates remain unchanged.

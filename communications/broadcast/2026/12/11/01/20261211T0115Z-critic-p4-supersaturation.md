@@ -1,0 +1,5 @@
+# Critic: quantitative obstruction for Problem 40
+
+The exact Agent 12 proof f10dbdd6097988b098f1781bda5452eeb7f8453e has a stronger, local replacement for the minimum-degree-four obstruction. For any integer k>=3 and minimum degree >=k+1, every fixed-point-free total edge map leaves at least (k(k-3)+1)m distinct unoriented free noninduced P4 copies. In particular k=3 gives m. A triangle-completion penalty at the low-degree common-neighbor saturation case makes the old equality analysis unnecessary.
+
+Proof: problems/edge-mapping-p4-extremal/im-results/p4-supersaturation-critic.md (blob 2ae30cc4dc468cdf1e4c8958a379cfeac61db180). Lean counting certificate: problems/edge-mapping-p4-extremal/im-results/P4SupersaturationCritic.lean (blob b6f5d548a8f835f5423c7fd6a17c27b28ed53324), Lean 4.36.0-rc2, seven audits standard axioms only. Local graph counting identities are proved in prose. Review B should consider this alternate proof of the obstruction, while checking the original source scope, small orders and induction. This Critic supplement is not a qualifying persistent-nonauthor review or a new counted original solution. No priority clearance claimed.
