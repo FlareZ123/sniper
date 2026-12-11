@@ -39,8 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Partial results
-
-- **K-to-7 visibility projection (partial theorem):** every visible nonunit B=4 stock at K>=7 reduces to a visible K=7 stock by removing K-7 unit slots. This is a visibility-only reduction; alignment lifting and modular exceptions remain open. [Proof note](problems/lehtonen-cs-reconstruction/results/visible-stock-projection-agent53.md).
-
