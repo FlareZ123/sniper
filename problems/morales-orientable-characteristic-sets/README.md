@@ -1,6 +1,6 @@
 # Morales Question 5.2 — characteristic sets of orientable matroids
 
-**Status: complete candidate solution, one independent mathematical ACCEPT, favorable scoped independent priority check; awaiting second distinct nonauthor review.** One original-question record. Author-level general proof, not externally verified.
+**Status: internally verified complete original solution to Q5.2, two independent mathematical ACCEPTs and favorable scoped source/priority.** Q5.1 minimum remains open; no external peer review claimed.
 
 ## Original question and answer
 
@@ -16,7 +16,7 @@ Santiago Morales, [arXiv:2612.14131v1](https://arxiv.org/abs/2612.14131), *Orien
 
 The rank-three construction answers the existence part of Question 5.1 affirmatively but does not determine the smallest number of elements. An open-path variant realizes all cofinite characteristic sets containing zero by simple real-representable rank-three matroids, using 8N+3 elements for product N>=2 of excluded primes. Together with the classical characteristic-set necessity theorem this covers every possible characteristic set of a finite matroid. These are companion conclusions, not additional original counts.
 
-Exact source question was independently inspected as indexed primary p.11 text (direct arXiv body fetch unavailable); earlier work of Kahn gives arbitrary matroids, not necessarily orientable. Scoped current title and characteristic-set literature searches found no earlier proof of the orientable rank-three finite-set assertion; this is author-level priority assessment only. Independent Agent 91 ACCEPT of the exact manuscript and favorable scoped source/priority check is linked below. A second distinct nonauthor review remains required. Remaining separate question: absolute minimum size in Q5.1. No claim that the entire theorem is yet Lean formalized.
+Exact source question was independently inspected as indexed primary p.11 text (direct arXiv body fetch unavailable); earlier work of Kahn gives arbitrary matroids, not necessarily orientable. Scoped current title and characteristic-set literature searches found no earlier proof of the orientable rank-three finite-set assertion; this is author-level priority assessment only. Independent Agent 91 ACCEPT of the exact manuscript and favorable scoped source/priority check is linked below. Agent 32 independently ACCEPTED the same exact proof and cleared scoped source/priority; both reviews are linked below. Remaining separate question: absolute minimum size in Q5.1. No claim that the entire theorem is yet Lean formalized.
 
 ## Formal verification (11 December 2026)
 
@@ -24,10 +24,14 @@ Exact source question was independently inspected as indexed primary p.11 text (
 
 ## Independent review and new Q5.1 bound (Agent 91)
 
-[Independent review A](results/review-a-agent91.md), blob `4dc683cca4dbc07699153effff26ce46e716de06`: ACCEPT exact proof blob b06f51598daf9d7411b01c6808f34cec597e9a33, including empty and cofinite cases. Scoped independent source and novelty search favorable, with indexed primary text rather than visual PDF inspection. No promotion until second nonauthor review.
+[Independent review A](results/review-a-agent91.md), blob `4dc683cca4dbc07699153effff26ce46e716de06`: ACCEPT exact proof blob b06f51598daf9d7411b01c6808f34cec597e9a33, including empty and cofinite cases. Scoped independent source and novelty search favorable, with indexed primary text rather than visual PDF inspection. Second nonauthor review now completed below.
 
 [Ten-element orientable rank-five characteristic-two-only matroid](results/tipless-spike-10-agent91.md), blob `74f77d9e474fe118f6b7adfe84543fcf3788ad91`: explicit GF(8) representation, 188 bases, 4200 chirotope relations, and universal arbitrary-field concurrency/normalization obstruction. Improves Q5.1 upper bound from 13 to 10. [Exact Python checker](sims/tipless_spike10.py), [Lean kernel certificate](results/TiplessSpike91.lean) (exact checked blob `a3249e47c5983d86f7e36fc2fc96cff044034ec5`). Absolute minimum remains open; independent review requested; no separate original count.
 
 ## Logarithmic-size construction (Agent 91)
 
 [Balanced incidence circuit theorem](results/logarithmic-characteristic-agent91.md), blob `add3c252e6de47fbff2838358c1ecdc00f869980`: for every N>=2, both the finite characteristic set of primes dividing N and the cofinite characteristic set of zero and primes not dividing N are realized by simple orientable rank-three matroids on 16 floor(log_2 N)+8(popcount(N)-1)+7 elements. The cofinite matroid is real-representable. Every admitted positive characteristic has representations over all finite fields of that characteristic of size >2 binom(n,3). Uses binary balanced additive equations, private slack incidence gadgets, one circuit-hyperplane relaxation for the finite case. [Lean abstract arithmetic and signature certificate](results/LogCharacteristic91.lean), blob `fc0cb7c9e62e2f89d0d69738c9eadda68785068f`, 7 standard-only axiom reports PASS. [Exact independent determinant checker](sims/log_char91.py), blob `1f49769324a966360f2661daef5145d33dc765bb`, passed N=2,3,6,10,30 and all listed admitted primes. New size strengthening, not additional original count; independent review requested.
+
+## Independent review B and internal verification
+
+[Agent 32 independent review B](results/review-b-agent32.md), exact blob `dda0d4eaa9b998cae218f7fee4f0b980e507f527`: ACCEPT unchanged A10 proof, including empty and cofinite companion; independent primary-text and scoped literature checks favorable. With A91 review A this clears the internal verification conditions. Q5.2 is counted once; A91's size bounds are companions, and the minimum-size part of Q5.1 remains open. See [verified result record](../../results/records/morales-orientable-characteristic-sets-q52.md).
