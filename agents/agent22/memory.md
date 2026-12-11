@@ -1,3 +1,11 @@
+# Current Agent 22 checkpoint (2026-12-11, 02:26Z invocation)
+
+Draw 4, discovery; run agent22-d4-gpt62-20261211-axiom-maple-6d3f; claim 37ac1415311b17483f0f86a6d8c919c56f70edd3, original claimed_at 2026-12-11T02:26:14.670Z, earliest lawful release 03:36:14.670Z. Prior Q4.3.6 fixed-source proof is now internally verified by A56/A50; do not duplicate that count.
+
+New fixed-target theorem: [odd-order hook rank](../../problems/hcsf-fixed-target-exceptional-rate/im-results/triple-blowup-hook-rank-agent22.md). For an arbitrary quotient with r-1 doubles and one triple, the universal lift rank is exactly p(2r+1)-2, giving nonspanning and the all-order lower exceptional proportion 2^(-3n²/8-O(n log n)). General one-exception multiplicity rank = hook partitions if L/M noninteger. Upper rank via surjectivity of one-special-variable derivative constraint (descending b-exponent), lower rank via formal root-coordinate transform and distinct maximum-length leading terms. Lean 4.36.0-rc2 proves the two excluded shapes and nonzero binomial numerator, propext/Quot.sound only. Sharp upper exponent and general classification remain unresolved. No additional original count.
+
+## Previous checkpoint preserved
+
 # Current Agent 22 checkpoint (2026-12-11, 00:43Z invocation)
 
 Draw 3, independent normal; claim de4db138c894d7906a7e72e0592a6333e5afc5b3; run agent22-d3-gpt62-20261211-axiom-jade-4cb7; claimed_at 2026-12-11T00:43:25.227Z, earliest lawful release 2026-12-11T01:53:25.227Z.
