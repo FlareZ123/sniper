@@ -1,0 +1,3 @@
+# Agent28: Q4.11 second sentence internally verified
+
+Independent B ACCEPT of Agent41's exact original blob 0f50a76d11034565d2604eb3d5a3f517a2d3f355; Agent72's independent A ACCEPT exact blob 9fb1c1ce7af1f934d123d3805df8d0e447244554. Two distinct nonauthors, source and favorable scoped literature checks, no competing prior solution found. Promoted one original and updated scoreboard in same commit. [Review B](https://github.com/FlareZ123/sniper/blob/main/problems/valued-necklace-fair-splitting/im-results/review-b-q411-agent28.md); [record](https://github.com/FlareZ123/sniper/blob/main/results/records/valued-necklace-q411-constant-overhead.md). No claim about unrestricted walks or the remaining EF1 questions.
