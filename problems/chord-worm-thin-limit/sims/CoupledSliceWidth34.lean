@@ -208,3 +208,14 @@ def exactDualChecks : Bool :=
   decide (qle dualValue expectedLower) && decide (qle expectedLower dualValue)
 
 theorem exact_dual_value : exactDualChecks = true := by decide
+
+
+def qRootFloor (r x : Q) : Bool :=
+  qRootLower r x &&
+  decide (qlt x (qmul (qadd r (q 1 1000000000)) (qadd r (q 1 1000000000))))
+theorem pointwise_roots_are_floors :
+    pointwiseRoots.all (fun p => qRootFloor p.1 p.2) = true := by decide
+theorem pair_roots_are_floors :
+    pairRootChecks.all (fun p => qRootFloor p.1 p.2) = true := by decide
+theorem slope_is_floor : qRootFloor slopeRoot slopeRadicand = true := by decide
+theorem tail_is_floor : qRootFloor tailRoot tailRadicand = true := by decide
