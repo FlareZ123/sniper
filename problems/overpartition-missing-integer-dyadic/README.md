@@ -38,9 +38,22 @@ Thus eventual 16-periodicity is exactly an eight-term same-parity window conditi
 
     Mbar(2^(n+2) M)-Mbar(2^n M) == 8D+16R(M)+16*[n odd]*D (mod32).
 
-Hence all odd rays have eventual period dividing 8, exactly 8 for square M; nonsquare M with D=2 mod4 has exact period 2 or 4 according as its sole odd-exponent prime is 1,3 or 5,7 mod8; otherwise period divides 2. Analytic proof combines exact rescaling, weighted-involution theorem and two quadratic representation parities; [integer diagnostic](sims/verify_odd_ray62.py) exact blob `60f056a0fdd014718068941801cbaae2606c6594` PASS 222 step and 46 period checks plus 384 exact rescalings. New companion, not another original count; independent review and external novelty pending. General k>=4 still open.
+Hence all odd rays have eventual period dividing 8, exactly 8 for square M; nonsquare M with D=2 mod4 has exact period 2 or 4 according as its sole odd-exponent prime is 1,3 or 5,7 mod8; otherwise period divides 2 (completely distinguished by the finite-base criterion below). Analytic proof combines exact rescaling, weighted-involution theorem and two quadratic representation parities; [integer diagnostic](sims/verify_odd_ray62.py) exact blob `60f056a0fdd014718068941801cbaae2606c6594` PASS 222 step and 46 period checks plus 384 exact rescalings. New companion, not another original count; independent review and external novelty pending. General k>=4 still open.
 
 [Generalized kernel proof](sims/SarmahKalitaOdd62.lean), exact blob `035414b2d68e793f587026db4214a6965bcd9971`, extends A62's independent module. The final theorem `SarmahKalitaOdd62.literalS_ray_full` proves the complete all-M divisor formula above for all h>=3 and positive odd M, including the exact exceptional-divisor bijection. `literalC_ray_period4` proves literal c(2^(n+4)M)==c(2^n M) mod4 for every n>=2 with M<=2^n; `T_scale_exact` and `C_scale_exact` prove exact integer rescalings. Strict Lean 4.36.0-rc2 PASS, 17 standard-only axiom reports. In `sims/`, run `lean --error=hasSorry -o SarmahKalita62.olean SarmahKalita62.lean` then `LEAN_PATH=. lean --error=hasSorry SarmahKalitaOdd62.lean`. The new modulo-32 series/representation argument remains analytic.
+
+## Complete finite-base residues and least periods
+
+[Agent62's refined theorem](im-results/odd-ray-residues-agent62.md), exact blob `ba22ae828a6ea3acad39b72390234bb9e2e115f9`, removes the remaining ambiguity for every odd M. With p=n mod2, j=floor(n/2), C_p=c(2^p M), S_p=S(2^p M), H(M)=number of positive x<y with x²+y²=M, and ell_r=#{k>=1:2^k r²<M} for each r|M, set J_0=sum floor(ell_r/2), J_1=sum ceil(ell_r/2). For n>=max(2,ceil(log2 M)),
+
+    V_n=C_p+2S_p+2j(R(M)+(p-1)D)-2J_p,
+    c(2^n M)==V_n (mod4),
+    Mbar(2^n M)==2[p=0,M square]+4(n+1)D+8V_n
+      +16((n²D²+(n+1)D+sigma(M))/2+H(M)) (mod32).
+
+For 4|D the least period is 1+chi, where chi is D/4+(C_1-C_0)/2+H(M)+sum(ell_r mod2) modulo 2. Thus all periods and eventual residues can be computed without evaluating coefficients at enormous 2^n M; e.g. M=21 gives the constant tail 16 mod32.
+
+The new [Lean module](sims/SarmahKalitaFour62.lean), blob `0527771ede38d44ef7cce27fa45fb34fa925216e`, proves `literalS_four` for every odd positive M, the exact square-boundary and divisor parity, the full finite-base recurrence `literalC_finite_base`, actual exception vanishing `X_zero`, and `literalC_eventual_base` at the threshold. 19 clean axiom checks. Build both prior modules to .olean with LEAN_PATH=. before strict-checking the third. The representation and generating-series coefficient reductions remain analytic. [Diagnostic](sims/verify_odd_residue62.py) exact blob `5e345b61d6c7b0aaa9b55151a1a264bdd64de72f` passed 32,768 S(4M) checks, 638 signed-divisor and coefficient comparisons each. Among odd M<=255: 25 constant, 61 period2, 34 period4, 8 period8. Independent review and novelty assessment pending.
 
 ## Independent verification
 
