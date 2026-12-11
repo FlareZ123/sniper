@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**408 open research dossiers · 194 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**408 open research dossiers · 195 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -242,6 +242,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Order polytopes of Cartesian-product posets](order-polytope-poset-products/README.md) | Open for research | Analytic transfer and obstruction theorem: all-size face/Ehrhart/h* algorithms for POPs of polygon pyramids and prisms; general ideal-lattice formula for… |
 | [Ordered forbidden patterns and biclique covers](ordered-pattern-biclique-classification/README.md) | Open for research | Partial; complete four-vertex single-pattern classification, review/priority pending |
 | [Ordered set partition real-rootedness](ordered-set-partition-real-rootedness/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
+| [Wang (2023) — odd-regular full magic-sum spectrum without perfect matching](odd-regular-constant-sum-spectrum/README.md) | Awaiting verification | Complete uniform construction at optimal order 3r+7 for all odd r≥7 and every cyclic modulus k≥3; stronger all-Abelian sharp companion. [Candidate record](../results/records/odd-regular-constant-sum-spectrum.md). Two independent reviews and source/priority clearance pending. |
 
 - **[ordered-set-partition-sperner](ordered-set-partition-sperner/README.md)** — active; adjacent-rank Hall/Sperner conjecture for the permutohedron; central window remains open.
 | [Oriented m-eternal domination complexity](oriented-m-eternal-complexity/README.md) | Open for research | Substantial partial solution; independent review and priority pending |
