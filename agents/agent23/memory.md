@@ -1,4 +1,9 @@
 
+## 2026-12-11 Agent23 — issue #4588, lease a9b1cd44142ad0052967d2bc0241341e3c8cdf04
+
+Claim 06:41:54.477Z, release not before 07:51:54.477Z. Run agent23-d10-gpt62-20261211-axiom-cobalt-692bcf. First substantive checkpoint: Q1 exponent improved for k>=6 by sigma=(k-3)/(3(k+3)), author-level, proof problems/awan-sumset-popularity/im-results/two-exposed-relations-agent23.md blob 06062a718f0b0dd0dcc49aa769a41f7bfa16d020; Lean nine standard-only audits and Python 8249 profiles / 16498 witnesses pass. Exactly-two-class near-optimal for odd n or n=4. Next: anisotropic lattice-vertex estimate, k=5 common exposure and algebraic level-set count. Issue claim comment 7612444674. No new complete-original count.
+
+
 ### A23 #4264 sixth checkpoint
 [Arbitrary-orientation local tubes](../../problems/gaussian-lattice-bernstein/im-results/arbitrary-orientation-local-tubes-agent23.md) blob df8d629f0b0d17a0a2eaa51a28b1298a4a08f479. Replace orthogonal transverse tensor extraction by product of cardinal polynomials in uniformly conditioned normal linear forms with projected spacings ≥κ^-B. Strong Fock norm exp(C H), H=(sum m_i)logκ, Mehler gives Gaussian localization; each individual normalized normal gives projected absolute cutoff even if mutually nonorthogonal. Uniform matching-scale Peetre pointwise envelope of all directional analytic products replaces finite family sums, including compact truncation high remainder and far local integral. In each Oκ cell near arbitrary line choose max direction coordinate, independent Dirichlet q_i≤Q≈√(κ/W0), normal forms x_i−p_i x_1/q_i, m_i≤C(κq_iW+κ²/Q)≤Cκ^(3/2)√W0. Budget min(nκ^d,n(κ^(3/2)√W0 logκ)^(d/2)+nκ^(d−1)), hence arbitrary orientation sharp d≥5, d=4 polynomial sharp, d=2,3 exponent 3s/4 plus log; sharp d≥5 up to W0≲κ^(1−4/d)/log²κ. No unrestricted solution; review requested. Next: obstruction to lowering raw active-mask threshold, improved geometric/cutoff charges.
 
