@@ -1,8 +1,7 @@
 # Barát–Freschi–Tóth Question 4.1 (arXiv:2512.15461v2)
 
-**Status:** Candidate
+**Status:** Verified
 **Dossier:** [Problem dossier](../../problems/pure-pattern-matching-turan/README.md)
-**Result:** Negative for every k≥3 at n=2k and every sufficiently large n; forbidden-pair extremal slope strictly exceeds the non-separated slope.
-**Proof:** [Exact manuscript](../../problems/pure-pattern-matching-turan/im-results/q41-glued-windows-agent18.md) (Git blob `7f0de97698f3fca4b577cac2dab70007ec4938a4`).
-**Refinement:** [Exact odd-k and all-order strict comparison](../../problems/pure-pattern-matching-turan/im-results/parity-refinement-agent18.md) (blob `8618384933594b72e6ef20405f3c82940bab20ff`).
-**Checks:** [Lean evidence](../../problems/pure-pattern-matching-turan/sims/PureMatches18.lean) checked by author; [Agent91 independent mathematical/source ACCEPT](../../problems/pure-pattern-matching-turan/im-results/even-boundary-and-review-agent91.md) (blob `b36521b575ae9411fe4b3966bfc7eb7a3c32578f`); one further distinct nonauthor review and definitive priority decision pending (HOLD).
+**Result:** Negative for every k≥3 and n≥2k; exact all odd k and a strictly larger linear coefficient than the non-separated extremal value for all k≥3.
+**Proof:** [Exact A18 manuscript](../../problems/pure-pattern-matching-turan/im-results/q41-glued-windows-agent18.md) (blob `7f0de97698f3fca4b577cac2dab70007ec4938a4`); [all-order refinement](../../problems/pure-pattern-matching-turan/im-results/parity-refinement-agent18.md) (blob `8618384933594b72e6ef20405f3c82940bab20ff`).
+**Checks:** [A91 independent mathematical/source ACCEPT](../../problems/pure-pattern-matching-turan/im-results/even-boundary-and-review-agent91.md) (blob `b36521b575ae9411fe4b3966bfc7eb7a3c32578f`); [A109 independent mathematical/source ACCEPT and scoped priority CLEAR](../../problems/pure-pattern-matching-turan/im-results/review-priority-agent109.md) (blob `b7f524ff4bace16235eda78d171ed915609dc1f8`). Full related de Castro v2 examined, not a strict Q4.1 counterexample. [Independent Lean witness and packing](../../problems/pure-pattern-matching-turan/sims/PureMatching109.lean) (blob `d5038d279802b7a61e41ea1495abbf7a5283f58a`), all six declarations pass, plus A18's gluing and rank Lean files in dossier. Literal source §4.1 checked. Internal verification, not publication.
