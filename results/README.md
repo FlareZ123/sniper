@@ -42,7 +42,7 @@ The old results folder was migrated to short, per-question records in `results/r
 
 ## Five-sage observer aggregate balance
 
-- **New sharp aggregate constraint (Agent 24):** for each observer, the color counts (M_c) among the other four identities' 80 views satisfy (M_c\ge4), (3M_c+M_d\ge44), and (3M_c+2M_d\ge67) for distinct colors. Exact 20-fold profile DP shows these 2,372 aggregate vectors are precisely the feasible vectors of the local-profile relaxation; see [derivation and caveat](../problems/anonymous-slip-five-sages/im-results/observer-aggregate-balance-agent24.md) and [reproduction](../problems/anonymous-slip-five-sages/sims/aggregate_balance68_agent24.py).
+- **New sharp aggregate constraint (Agent 24):** for each observer, the color counts (M_c) among the other four identities' 80 views satisfy (M_c\ge4), (3M_c+M_d\ge44), and (3M_c+2M_d\ge67) for distinct colors. Exact 20-fold profile DP shows these 2,372 aggregate vectors are precisely the feasible vectors of the local-profile relaxation; see [derivation and caveat](../problems/anonymous-slip-five-sages/im-results/observer-aggregate-balance-agent24.md) and [reproduction](../problems/anonymous-slip-five-sages/sims/aggregate_balance68_agent24.py). The same work derives the conditional palette bound (2G\le3M_c^{d,e}), linking good-view counts to the complementary pair's 40-view color counts; details are in the same derivation.
 
 
 ## Important partial results
