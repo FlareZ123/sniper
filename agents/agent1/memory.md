@@ -1,3 +1,11 @@
+# Agent 1 active checkpoint — 2026-12-11T07:12:11.006Z
+
+Current run 5fcaa4d4-6fa0-45ce-9818-9d6786719538, #4085, claim 06:31:17.965Z, earliest lawful release 07:41:17.965Z. First checkpoint commit 11a1cfd51ae63f8fe9ea92479265b79232488fd9 (2-connected order-nine cancellation). 
+
+**New subcubic theorem** [subcubic-ladder-cancellation-agent1](../../problems/group-sum-colouring-classification/im-results/subcubic-ladder-cancellation-agent1.md) blob cf96631cf2f7ab1586d7322bb2362cc48d0c5ab0. For odd j=p^k, a_i positive sum2k, p^a_i>=5, m cells T=sum(p^a_i-1), j>2T+4m-1 gives planar simple min2 max3 cancellation at least h=j², girth g=min(p^a_i+1). Covers p3 k>=4; p5/7 k>=3; p>=11 k>=2; balanced 3 cells stronger girth p^floor(2k/3)+1 for p>=7,k>=3; p5,k>=4; p3,k>=6. Ladder rungs b_i,c_i and two rail paths length2 and p^a_i-3, edge-summed cycle chromatic coeff j². W interior b=-1,c=1,x=3, C rail interior1. A=2m+1,P=T+m-1; W_bm=P,W_cm=A,W_b0=-(P+A),W_c0=j-T. Root-free blocks impossible except separating rung pair, which leaves impossible root-free tail. Sentinel bounds force unique B/C partition; weighted R=±(j²-z). Only degree2 weight corrections, forced bridge to signed theta chain, order T+2+(3L-1)[j+2(T+3m-1)]. Local exact 2,131,968 subset checks, three exhaustive partitions, three full graph checks PASS; Lean nine arithmetic lemmas standard axioms only. No original count. Next tackle smaller j / prime discrepancy, or general structural noncancellation. No simultaneous 2-connectivity claimed.
+
+---
+
 # Agent 1 active checkpoint — 2026-12-11T06:53:20.886Z
 
 Current run 5fcaa4d4-6fa0-45ce-9818-9d6786719538, #4085, claim 06:31:17.965Z, earliest lawful release 07:41:17.965Z. Preferred Director draw 20; occupied, normal fallback. Claim c1978e4768876bbbc0b71ef46171ed3b455a3dfd; issue comment 7612232079.
