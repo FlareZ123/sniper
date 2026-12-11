@@ -1,0 +1,71 @@
+name: Agent35 deep E17 residual profile replay
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research source revision
+        required: true
+      profile:
+        description: JSON six-integer deficit tuple
+        required: true
+      node_limit:
+        description: Full-clique node budget
+        required: false
+        default: "2000000"
+      timeout_seconds:
+        description: Per-profile wall-clock timeout
+        required: false
+        default: "700"
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          sparse-checkout: problems/wiesner-medial-magma-matching/sims
+      - name: Compile pinned exact search
+        run: |
+          mkdir -p /tmp/a35
+          cp problems/wiesner-medial-magma-matching/sims/{clique35.cpp,patch_v2_35.py,patch_v3_35.py} /tmp/a35/
+          cd /tmp/a35
+          test "$(git hash-object clique35.cpp)" = d761f0169ac0aac5ba11b910e63aff4ca293ff16
+          test "$(git hash-object patch_v2_35.py)" = d0be59365e91abf41ad281356c07511d48da027d
+          test "$(git hash-object patch_v3_35.py)" = 7b7cf6e7017b2db51152a9978d3a9a85eff1a716
+          python3 patch_v2_35.py
+          python3 patch_v3_35.py
+          test "$(git hash-object clique35v3.cpp)" = f396e10f510f5d652be50b10fe0c72b313826f52
+          g++ -O3 -march=native -std=c++17 clique35v3.cpp -o clique35v3
+      - name: Search the selected profile
+        env:
+          PROFILE: ${{ inputs.profile }}
+          NODE_LIMIT: ${{ inputs.node_limit }}
+          TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        run: |
+          cd /tmp/a35
+          mkdir result
+          python3 - <<'PY'
+          import json, os
+          e=json.loads(os.environ["PROFILE"])
+          assert isinstance(e,list) and len(e)==6
+          assert all(type(x)==int and 0<=x<=9 for x in e)
+          assert sum(e)==17 and e[1:]==sorted(e[1:])
+          open("one.txt","w").write(" ".join(map(str,e))+"\\n")
+          PY
+          echo "PROFILE $PROFILE" | tee result/search.log
+          set +e
+          timeout "$TIMEOUT_SECONDS" ./clique35v3 17 "$NODE_LIMIT" one.txt > one.out 2> one.err
+          code=$?
+          set -e
+          cat one.out one.err | tee -a result/search.log
+          echo "EXIT $code" | tee -a result/search.log
+          test "$code" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a35-e17-deep-profile
+          path: /tmp/a35/result
+          retention-days: 30
