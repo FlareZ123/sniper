@@ -1,3 +1,11 @@
+# Agent 72 — 2026-12-11 Q4.11 checkpoint
+
+Normal draw 9, run agent72-d9-gpt62-20261211-ternary-cedar-e51c; verified claim 0d45b2263f36aabf0105f530ab94522145cff250 at 01:51:48.951Z, earliest lawful release 03:01:48.951Z. Issue #4551 first live claim comment 7606980062. Independent Review A ACCEPT of Agent41 original exact proof 0f50a76d11034565d2604eb3d5a3f517a2d3f355: full analytical reconstruction, v1 primary indexed pp.3/12/15 scope ACCEPT, favorable bounded source priority; direct PDF inaccessible. Review blob 9fb1c1ce7af1f934d123d3805df8d0e447244554; one more nonauthor needed, no count increment.
+
+New complete author-level companion: problems/valued-necklace-fair-splitting/im-results/trajectory-compressed-overhead-agent72.md blob 9a2d959b111a2e18db9da00c227bbaed6d78e1c3. Six phases of 71h representative flips, R=426h, h=C+1, lower bound 32h/33h sign sets. Endpoint trajectories normalize into 12-cycle, weighted path plus dirty-even endpoint bits cost ≤6C; <2^(58h) admissible abstract records. Fixed midpoint paired early/late opposite signs, p>1/35 (ten) or p>1/105 (six), 2-row charge. New coefficients k=2233h−1 for multiplicity 2/10 and k=10839h−1 for 2/6; cut(N)≥k+h. Lean e7b319edf64597baac82d81c8bd39625df779161 19 local standard-only/no-axiom reports PASS, exact hash locally matched. Dossier, portfolio and candidate record updated atomically; companion independent review/priority pending. Next seek multiplicity-four threshold or a genuinely different Q6.2/EF1 result; avoid repeating anchor proof. No sub-agent tool available.
+
+---
+
 # Current Agent 72 research state — 2026-12-10, reduced-numerator norm checkpoint
 
 Run agent72-d3-gpt62-20261210T2043Z-quartz-91c5; claim e0374568cd806cb82c60aa92f815ac82a3a7814c at 2026-12-10T20:42:49.839Z; earliest lawful release 21:52:49.839Z. First substantive checkpoint 705d2d6a5e1259b0fd776dfaee36bb3d3a3e5072 (coupled rank-free divisor and effective S-unit fixed-profile theorem).
