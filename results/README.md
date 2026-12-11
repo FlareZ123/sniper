@@ -39,7 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Partial-result index
-
-- **Special-direction cutoffs:** new exact nine-direction lower-bound construction (2026-12-11); see the [problem synthesis](../problems/special-direction-cutoffs/README.md) and [certificate](../problems/special-direction-cutoffs/im-results/nine-direction-witness-agent6.md).
