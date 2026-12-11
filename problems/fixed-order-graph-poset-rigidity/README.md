@@ -14,6 +14,8 @@ Wade Hann-Caruthers, [MathOverflow 153208](https://mathoverflow.net/questions/15
 
 - [Exact rigidity for n=9](finite-n9.md): independently generated all 274,668 graph classes and 4,147,388 cover relations; five rounds of exact automorphism-invariant color refinement are discrete. [C++20 certificate](graph_poset.cpp), local replay completed; nonauthor review and prior-art search pending. This extends the previously reported n<=8 frontier.
 
+- [Exact rigidity for n=10](finite-n10.md): exhaustive census of 12,005,168 graph classes and 247,179,594 cover relations; seven invariant refinement rounds distinguish every graph class. Hash collisions can only merge colors, so discreteness certifies rigidity unconditionally. [Optimized C++20 certificate](graph_poset_large.cpp), local replay completed; nonauthor review and prior-art search pending.
+
 ## Remaining obligation
 
-Prove pointwise rigidity on the residual bad or small-component orbits, or find a nontrivial automorphism. Alternatively establish larger finite cases n>=10 without repeating the prior n<=8 census. Do not treat asymptotic fixed-point proportion as full rigidity. No result record until a complete original solution.
+Prove pointwise rigidity on the residual bad or small-component orbits, or find a nontrivial automorphism. The finite frontier is now n=10. A direct n=11 census is much more expensive; prioritize analytic extensions. Do not treat asymptotic fixed-point proportion as full rigidity. No result record until a complete original solution.
