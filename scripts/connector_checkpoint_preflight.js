@@ -1,5 +1,5 @@
 // Read-only prepared-checkpoint metadata preflight; see docs/coordination.md.
-function inspectPortfolioSyntax(content) {
+function inspectPortfolioSyntax(content, countSummary=null) {
   // Match the publisher's contiguous portfolio shape and literal delimiter rules.
   // Keep full offending lines only internally for exact legacy comparison.
   if(typeof content!=="string")throw Error("Expected complete UTF-8 portfolio text");
@@ -11,6 +11,9 @@ function inspectPortfolioSyntax(content) {
   // dossier. Historical catalogs deliberately allowed multiple questions.
   const compact=/^\*\*(?:0|[1-9][0-9]*) open research dossiers · (?:0|[1-9][0-9]*) complete candidates awaiting verification\.\*\*(?= |\r?$)/m.test(content);
   const dossierLines=new Map();
+  const marker=/^\*\*(0|[1-9][0-9]*) open research dossiers · (0|[1-9][0-9]*) complete candidates awaiting verification\.\*\*(?= |(?![\s\S]))/;
+  const markers=lines.flatMap((line,i)=>{const m=marker.exec(line);return m?[{i,m}]:[];});
+  let openDossiers=0;
   function add(kind,i,extra={},signature=lines[i]??""){
     defects.push({key:kind+"\0"+signature,kind,line:i+1,...extra});
   }
@@ -18,6 +21,7 @@ function inspectPortfolioSyntax(content) {
     add("header-count",heads[0]??0,{count:heads.length},String(heads.length));return defects;
   }
   const h=heads[0];
+  if(compact&&(markers.length!==1||markers[0].i>=h))add("compact-count-marker",markers[0]?.i??h,{count:markers.length});
   if(!/^\|(?:[ \t\f\v]*:?-{3,}:?[ \t\f\v]*\|){3}[ \t\f\v]*$/.test(lines[h+1]??"")){
     add("separator",h+1);return defects;
   }
@@ -34,6 +38,7 @@ function inspectPortfolioSyntax(content) {
     }else if(offsets[3]!==row.length-1||first[0].length>offsets[1]){
       add("misplaced-delimiter",i,{label});
     }
+    if(offsets.length===4&&row.slice(offsets[1]+1,offsets[2]).replace(/^[ \t\r\n\v\f]+|[ \t\r\n\v\f]+$/g,"")==="Open for research")openDossiers++;
     const target=first[1].split(/[?#]/,1)[0];
     if(!/^[a-z0-9][a-z0-9-]*\/[^ \t\f\v]+$/.test(target)||target.split("/").some(p=>!p||p==="."||p==="..")){
       add("noncanonical-first-link",i,{label});
@@ -47,6 +52,11 @@ function inspectPortfolioSyntax(content) {
   }
   if(i===h+2)add("empty-table",i,{},"empty");
   for(;i<lines.length;i++)if(lines[i].startsWith("|"))add("detached-row",i,{context:lines[i].slice(0,120)});
+  if(countSummary&&compact&&!defects.length&&markers.length===1){
+    const m=markers[0].m;
+    Object.assign(countSummary,{declaredOpen:m[1],actualOpen:openDossiers,declaredCandidates:m[2],
+      absoluteOpenMatches:m[1]===String(openDossiers)});
+  }
   return defects;
 }
 
@@ -60,9 +70,32 @@ async function preparedPortfolioSyntax({prepared,parent},reader,client=tools) {
     if(snapshot?.revision!==revision||snapshot.path!==path||!sha(snapshot.sha)||typeof snapshot.content!=="string")throw Error("Incomplete pinned portfolio snapshot");
     return snapshot;
   }
-  const next=await load(prepared),bad=inspectPortfolioSyntax(next.content);
+  const next=await load(prepared),countsSummary={},bad=inspectPortfolioSyntax(next.content,countsSummary);
   const report={status:"pass",preparedBlob:next.sha,parentBlob:null,newDefectCount:0,legacyDefectCount:0,defects:[],...(next.integrity?{preparedRead:next.integrity}:{})};
-  if(!bad.length)return report;
+  if(Object.keys(countsSummary).length)report.compactCounts=countsSummary;
+  if(!bad.length){
+    // Compact replay accepts either exact absolute open rows or the parent's
+    // declared value plus the exact row-status delta. Check the latter only
+    // if necessary, with the existing bounded parent read. A strict fallback
+    // is not a syntax failure and may still publish against unchanged context.
+    if(report.compactCounts&&!countsSummary.absoluteOpenMatches){
+      try{
+        const before=await load(parent),parentCounts={};
+        report.parentBlob=before.sha;
+        if(before.integrity)report.parentRead=before.integrity;
+        const parentBad=inspectPortfolioSyntax(before.content,parentCounts);
+        if(parentBad.length||!Object.keys(parentCounts).length){
+          countsSummary.parentStatus="not-valid-compact";
+        }else{
+          const delta=countsSummary.actualOpen-parentCounts.actualOpen;
+          const relative=(BigInt(parentCounts.declaredOpen)+BigInt(delta)).toString();
+          Object.assign(countsSummary,{parentDeclaredOpen:parentCounts.declaredOpen,parentActualOpen:parentCounts.actualOpen,
+            rowDelta:delta,relativeOpen:relative,openCounterReplayEligible:countsSummary.declaredOpen===relative});
+        }
+      }catch(e){countsSummary.parentStatus="unavailable";countsSummary.parentReason=String(e).slice(0,240);}
+    }else if(report.compactCounts){countsSummary.openCounterReplayEligible=true;}
+    return report;
+  }
   const before=await load(parent),counts=new Map();
   report.parentBlob=before.sha;
   if(before.integrity)report.parentRead=before.integrity;
@@ -88,9 +121,9 @@ async function livePortfolioSyntax({revision},reader,client=tools) {
   const snapshot=await reader({path,revision},client);
   if(snapshot?.revision!==revision||snapshot.path!==path||!sha(snapshot.sha)||typeof snapshot.content!=="string")
     throw Error("Incomplete pinned live portfolio snapshot");
-  const defects=inspectPortfolioSyntax(snapshot.content);
+  const counts={},defects=inspectPortfolioSyntax(snapshot.content,counts);
   return {status:defects.length?"defects":"pass",revision,blob:snapshot.sha,
-    defectCount:defects.length,defects:defects.slice(0,8).map(({key,...d})=>d),...(snapshot.integrity?{read:snapshot.integrity}:{})};
+    defectCount:defects.length,defects:defects.slice(0,8).map(({key,...d})=>d),...(Object.keys(counts).length?{compactCounts:counts}:{}),...(snapshot.integrity?{read:snapshot.integrity}:{})};
 }
 
 async function checkpointPreflight({prepared,agent,runId,readDependencies,replayIndexes=[],recordReplayIndexes=[],promotionReplay=null,maxTreeReads=8,expandIndexPatches=false,resultRecordsLayout=true,checkPortfolioSyntax=resultRecordsLayout,checkResultRecords=true}={},client=tools,portfolioReader=null) {
@@ -470,6 +503,15 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
         }else portfolioSyntaxReport=await preparedPortfolioSyntax({prepared,parent},reader,client);
         if(portfolioSyntaxReport.status==="new-defects")fail("prepared-portfolio-syntax","problems/README.md",{newDefectCount:portfolioSyntaxReport.newDefectCount});
         else if(portfolioSyntaxReport.status==="legacy-defects")warnings.push("Prepared portfolio retains exact malformed parent rows; fresh destination validation is still required.");
+        const counts=portfolioSyntaxReport.compactCounts;
+        if(counts&&!counts.absoluteOpenMatches){
+          const detail=counts.openCounterReplayEligible===false
+            ? " Neither the absolute open-row count nor the exact parent-declared row delta matches; compact row replay is ineligible and can fall back to strict context."
+            : counts.openCounterReplayEligible===true
+              ? " The exact parent-declared row delta does match; absolute correction is optional."
+              : " Exact parent-delta eligibility was not established.";
+          warnings.push("Prepared compact portfolio declares "+counts.declaredOpen+" open dossiers; actual open rows: "+counts.actualOpen+"."+detail+" Use refreshCompactPortfolioCounts with the intended scoreboard when rebuilding.");
+        }
       }catch(e){
         portfolioSyntaxReport={status:"unavailable",reason:String(e).slice(0,300)};
         warnings.push("Prepared portfolio syntax was not checked; do not treat the metadata result as syntax validation.");
@@ -646,7 +688,7 @@ async function testCheckpointPreflight(){
   req(inspectPortfolioSyntax(valid.replace("d\\|M","d\\\\|M")).some(d=>d.kind==="unescaped-pipes"),"even backslash parity");
   const compactPrefix="**1 open research dossiers · 0 complete candidates awaiting verification.**\n\n";
   const duplicateRow=valid.split("\n")[2].replace("[Sample]","[Sample companion]").replace("d\\|M","other question")+"\n";
-  const compactValid=compactPrefix+valid,compactDuplicate=compactValid+duplicateRow;
+  const compactValid=compactPrefix+valid.replace(" | Candidate | "," | Open for research | ").replace("d\\|M","Candidate d\\|M"),compactDuplicate=compactValid+duplicateRow;
   const duplicate=inspectPortfolioSyntax(compactDuplicate);
   req(duplicate.length===1&&duplicate[0].kind==="duplicate-compact-dossier"&&duplicate[0].slug==="sample"&&duplicate[0].firstLine===5&&duplicate[0].line===6,"duplicate dossier detected despite different row label");
   req(inspectPortfolioSyntax(valid+duplicateRow).length===0,"historical multi-question table remains permitted");
@@ -657,6 +699,21 @@ async function testCheckpointPreflight(){
   nextText=compactValid;liveText=compactDuplicate;
   const concurrentDuplicate=await checkpointPreflight(requested,client,reader);
   req(concurrentDuplicate.metadataChecksPassed&&concurrentDuplicate.livePortfolioSyntax.status==="defects"&&concurrentDuplicate.livePortfolioSyntax.defects[0].kind==="duplicate-compact-dossier","concurrent duplicate is explicit live diagnostic, not relaxed guard");
+  // A promotion can leave a companion dossier open while decrementing
+  // the candidate count. A stale open count can force strict-context replay.
+  const promoBefore=compactPrefix.replace("1 open","0 open")+valid.replace(" | Candidate | "," | Awaiting verification | ");
+  const promoWrong=promoBefore.replace(" | Awaiting verification | "," | Open for research | ");
+  parentText=promoBefore;nextText=promoWrong;liveText=promoBefore;portfolioReads=0;
+  const promoMismatch=await checkpointPreflight(requested,client,reader);
+  const mismatchCounts=promoMismatch.portfolioSyntax.compactCounts;
+  req(promoMismatch.metadataChecksPassed&&promoMismatch.dispatchInputs&&mismatchCounts.actualOpen===1&&mismatchCounts.declaredOpen==="0"&&mismatchCounts.relativeOpen==="1"&&mismatchCounts.openCounterReplayEligible===false&&promoMismatch.warnings.some(w=>w.includes("compact row replay is ineligible"))&&portfolioReads===3,"stale prepared open count explains strict fallback without inventing a new gate");
+  nextText=promoWrong.replace("0 open","1 open");portfolioReads=0;
+  const promoFixed=await checkpointPreflight(requested,client,reader);
+  req(promoFixed.portfolioSyntax.compactCounts.absoluteOpenMatches&&promoFixed.portfolioSyntax.compactCounts.openCounterReplayEligible&&portfolioReads===2,"absolute correction avoids extra parent read");
+  parentText=promoBefore.replace("0 open","5 open");nextText=promoWrong.replace("0 open","6 open");portfolioReads=0;
+  const relativeOnly=await checkpointPreflight(requested,client,reader);
+  req(relativeOnly.portfolioSyntax.compactCounts.openCounterReplayEligible===true&&!relativeOnly.portfolioSyntax.compactCounts.absoluteOpenMatches&&relativeOnly.warnings.some(w=>w.includes("row delta does match")),"historically stale parent exact delta still eligible");
+  req(inspectPortfolioSyntax(compactValid+compactPrefix).some(d=>d.kind==="compact-count-marker"),"duplicate compact count marker diagnosed");
   parentText=valid;nextText=valid;liveText=valid;
   // Literal patch-transport preflight: test the expanded, not raw, diff.
   const hash=s=>gitTextBlobIdentity(s).sha;

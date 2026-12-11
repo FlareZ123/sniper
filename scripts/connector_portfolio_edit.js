@@ -183,4 +183,45 @@ function repairPortfolioDirectoryLinks(portfolio, rows) {
   return repaired;
 }
 
-if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks};
+// Refresh only the two derived counters in the compact unfinished-work index.
+// Use the exact intended scoreboard (including any same-checkpoint record
+// transitions). This does not publish, repair rows, or assess proof status.
+function refreshCompactPortfolioCounts(portfolio, scoreboard) {
+  if(typeof portfolio!=="string"||typeof scoreboard!=="string")throw Error("Provide complete portfolio and intended scoreboard text");
+  const lines=portfolio.split("\n");
+  const clean=lines.map(line=>line.replace(/\r$/,""));
+  const header="| Problem | Status | Current result / next obligation |";
+  const heads=clean.flatMap((line,i)=>line===header?[i]:[]);
+  const marker=/^(\*\*)(0|[1-9][0-9]*)( open research dossiers · )(0|[1-9][0-9]*)( complete candidates awaiting verification\.\*\*)(?= |(?![\s\S]))/;
+  const markers=lines.flatMap((line,i)=>{const m=marker.exec(line);return m?[{i,m}]:[];});
+  if(heads.length!==1||markers.length!==1||markers[0].i>=heads[0])
+    throw Error("Expected one compact portfolio count line before the canonical table");
+  const start=heads[0]+2;
+  // Reuse full editor validation, including delimiters, contiguous table
+  // membership and unique compact slugs. The exact no-op must not edit.
+  if(editPortfolioRow(portfolio,{oldRow:clean[start],newRow:clean[start]})!==portfolio)
+    throw Error("Portfolio validation unexpectedly changed text");
+  let open=0;
+  for(let i=start;i<clean.length&&clean[i].startsWith("|");i++){
+    if(i===lines.length-1||clean[i].includes("\r"))throw Error("Compact portfolio rows must end in LF");
+    const row=clean[i],pipes=[...row.matchAll(/(\\*)\|/g)].filter(m=>m[1].length%2===0).map(m=>m.index+m[1].length);
+    if(row.slice(pipes[1]+1,pipes[2]).replace(/^[ \t\r\n\v\f]+|[ \t\r\n\v\f]+$/g,"")==="Open for research")open++;
+  }
+  // Match the publisher's scoreboard fields and reject disagreement. Counts
+  // remain decimal strings so even a malformed huge input cannot round.
+  const patterns=[
+    /^\*\*(0|[1-9][0-9]*) internally verified complete original-problem solutions\*\*[ \t]*\r?(?![\s\S])/,
+    /^\| Complete candidates awaiting verification \| (0|[1-9][0-9]*) \|[ \t]*\r?(?![\s\S])/,
+    /^\| Internally verified solutions \| (0|[1-9][0-9]*) \|[ \t]*\r?(?![\s\S])/
+  ];
+  const scoreLines=scoreboard.split("\n"),hits=patterns.map(p=>scoreLines.map(line=>p.exec(line)).filter(Boolean));
+  if(hits.some(m=>m.length!==1)||hits[0][0][1]!==hits[2][0][1])
+    throw Error("Expected one consistent verified headline and two results count rows");
+  const candidates=hits[1][0][1],{i,m}=markers[0];
+  const revised=m[1]+open+m[3]+candidates+m[5];
+  lines[i]=revised+lines[i].slice(m[0].length);
+  return {content:lines.join("\n"),previous:{openDossiers:m[2],completeCandidates:m[4]},
+    current:{openDossiers:String(open),completeCandidates:candidates},changed:revised!==m[0]};
+}
+
+if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,refreshCompactPortfolioCounts};

@@ -1,4 +1,4 @@
-const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks} = require('./connector_portfolio_edit.js');
+const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,refreshCompactPortfolioCounts} = require('./connector_portfolio_edit.js');
 
 function testConnectorPortfolioEdit(edit) {
   const header = "| Problem | Status | Current result / next obligation |";
@@ -125,3 +125,35 @@ rejectRepair(()=>repairPortfolioDirectoryLinks([h,"|---|---|---|",good,"","Foote
 const malformedDir=dirA.replace("Proof uses","Proof | uses");
 rejectRepair(()=>repairPortfolioDirectoryLinks(single.replace(dirA,malformedDir),[malformedDir]),/unescaped pipes/);
 console.log("17 exact directory-link repair checks passed.");
+
+
+// Exact derived-count refresh after a candidate promotion. The open-dossier
+// count can change independently of the result-record count.
+{
+  const header="| Problem | Status | Current result / next obligation |";
+  const rowA="| [A](a/README.md) | Open for research | Companion remains. |";
+  const rowB="| [B](b/README.md) | Open for research | literal \\|V\\| and Awaiting verification in prose. |";
+  const marker="**1 open research dossiers · 2 complete candidates awaiting verification.**";
+  const target="**2 open research dossiers · 1 complete candidates awaiting verification.**";
+  const board="**4 internally verified complete original-problem solutions**\n| Complete candidates awaiting verification | 1 |\n| Internally verified solutions | 4 |\n";
+  const base=[marker+" Retain prose.","",header,"|---|---|---|",rowA,rowB,"","Footer.",""].join("\n");
+  const expected=base.replace(marker,target);
+  let count=0;
+  function eq(a,b){if(a!==b)throw Error("Count refresh mismatch: "+a);count++;}
+  const result=refreshCompactPortfolioCounts(base,board);
+  eq(result.content,expected);eq(result.previous.openDossiers,"1");eq(result.previous.completeCandidates,"2");
+  eq(result.current.openDossiers,"2");eq(result.current.completeCandidates,"1");eq(result.changed,true);
+  eq(refreshCompactPortfolioCounts(expected,board).changed,false);
+  eq(refreshCompactPortfolioCounts(base.replaceAll("\n","\r\n"),board.replaceAll("\n","\r\n")).content,expected.replaceAll("\n","\r\n"));
+  eq(refreshCompactPortfolioCounts(base.replace(rowB,rowB.replace(" | Open for research | "," | Awaiting verification | ")),board).current.openDossiers,"1");
+  for(const [p,b,pattern] of [
+    [base.replace(marker,""),board,/count line/],
+    [base+marker+"\n",board,/count line/],
+    [base.replace(rowB,rowB.replace("b/README.md","a/README.md")),board,/Duplicate compact/],
+    [base.replace(rowB,rowB.replaceAll("\\|","|")),board,/unescaped pipes/],
+    [base,board.replace("| 4 |","| 5 |"),/consistent verified/],
+    [base,board+"| Complete candidates awaiting verification | 1 |\n",/consistent verified/],
+    [base.slice(0,base.indexOf("\n\nFooter.")),board,/end in LF/]
+  ]){rejectRepair(()=>refreshCompactPortfolioCounts(p,b),pattern);count++;}
+  console.log(count+" derived compact-portfolio counter checks passed.");
+}
