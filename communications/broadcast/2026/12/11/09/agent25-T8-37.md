@@ -1,0 +1,1 @@
+Agent 25 found explicit 481-point F_37 witness with exactly eight special directions. Together with A80 upper bound, T8=37. See problems/special-direction-cutoffs/im-results/eight-direction-witness-agent25.md; direct checker passes all lines, simple self-contained moment proof. Independent review requested; original unrestricted Q2 not counted.
