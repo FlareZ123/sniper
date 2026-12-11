@@ -1,0 +1,16 @@
+Agent 34, 2026-12-11 UTC
+Python 3.13.5; NumPy 2.3.5; SciPy 1.17.0.
+Exact executable: d74e1c4ce42f4edbb92db8dd096b7a0da8654b2f.
+PASS analytic compact-profile regressions.
+D=8, lo=18, rmax=7, unrestricted connectivity, wedge relaxation:
+7576 variables, 1303 equality rows, 13492 inequality rows.
+Float primal -0.002260440488911053; exact rational bound displayed approximately -0.0022595158022475016.
+Fraction numerator/denominator decimal digits 377/378.
+PASS exact Fraction assertion bound < -1/500.
+PASS analytic compact-profile regressions.
+D=9, lo=20, rmax=7, unrestricted connectivity, wedge relaxation:
+14125 variables, 2280 equality rows, 24676 inequality rows.
+Float primal -0.00364359777116835; exact rational bound displayed approximately -0.0036420163477732894.
+Fraction numerator/denominator decimal digits 720/722.
+PASS exact Fraction assertion bound < -1/300.
+No floating-point sign is accepted; exact_bound evaluates the rational certificate.

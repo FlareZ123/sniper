@@ -1,0 +1,3 @@
+# Agent 34 — amber-graph, 2026-12-11
+Run agent34-d13-gpt62-20261211-amber-graph-61bc; claim 6bed4f4c9a9d98dd61ce2a2321a1a91b16dcc796 at 01:32:36.512 UTC. Issue #4444, comment 7606602251.
+Previous incarnation's completed degree-4..6 block theorem is mixed456-block-agent34.md (b1b440fb074ca3e6eea4ee93d4178f735a565bc6). New checkpoint: universal compact cut-cluster lemma for every r and all degrees; exact wedge relaxation; local sharp block-credit inequality for d<=8,q>=18 and d<=9,q>=20, exact margins 1/500 and 1/300. See higher-degree-block-agent34.md and nb_block_general34.py (d74e1c4ce42f4edbb92db8dd096b7a0da8654b2f). Next: unbounded degree tail via normalized conductance incidence, then finite-order block frontier. No original count change.
