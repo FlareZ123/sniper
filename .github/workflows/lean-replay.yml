@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: Exact tracked problem-local .lean path (ignored if problem is set)
+        description: Exact problem-local .lean path, or .lean.gz for single named/strict/inventory audits
         required: false
         type: string
         default: problems/graph-digraph-degree-count/im-results/review-agent17-tree-arithmetic.lean
@@ -20,7 +20,7 @@ on:
         type: string
         default: ''
       audit_blob:
-        description: Required for audit; full expected source Git blob SHA
+        description: Required for audit; exact Git blob SHA of tracked source (archive blob for .lean.gz)
         required: false
         type: string
         default: ''
@@ -99,6 +99,10 @@ jobs:
           elif [[ -n "$LEAN_AUDIT_DECLARATIONS$LEAN_AUDIT_BLOB$LEAN_AUDIT_REVISION$LEAN_AUDIT_ALLOW$LEAN_AUDIT_STATEMENTS" || "$LEAN_AUDIT_KERNEL_REPLAY" == true || "$LEAN_AUDIT_STATEMENT_SUBSET" == true ]]; then
             test -n "$LEAN_AUDIT_DECLARATIONS"
             test -z "$LEAN_PROBLEM"
+            if [[ "$LEAN_SOURCE" == *.lean.gz ]]; then
+              python3 scripts/test_lean_ci_audit.py
+              python3 scripts/test_lean_audit_diagnostics.py
+            fi
             subset_args=()
             if [[ "$LEAN_AUDIT_STATEMENT_SUBSET" == true ]]; then
               python3 scripts/test_lean_ci_statement.py

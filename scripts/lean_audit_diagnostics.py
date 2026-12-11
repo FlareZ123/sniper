@@ -80,6 +80,10 @@ def describe(directory, root):
     phases = {name: fields(record[name], ("status", "exit_code", "seconds", "error"))
               for name in PHASES if isinstance(record.get(name), dict)}
     info["phases"] = phases
+    if isinstance(record.get("source_transport"), dict):
+        info["source_transport"] = fields(record["source_transport"],
+            ("format", "archive_blob", "archive_sha256", "archive_bytes",
+             "decoded_blob", "decoded_sha256", "decoded_bytes"))
     results = record.get("results")
     if isinstance(results, list):
         info["cases"] = [fields(row, ("id", "status", "exit_code", "error")) for row in results[:4]

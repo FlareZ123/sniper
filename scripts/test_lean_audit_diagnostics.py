@@ -70,6 +70,18 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual(log["log"], "01/audit.log")
         self.assertEqual(second["outside_allowlist"][0]["axioms"], ["X.extra"])
 
+    def test_gzip_transport_pins_are_distinct(self):
+        transport = {"format": "gzip", "archive_blob": "a" * 40,
+                     "archive_sha256": "b" * 64, "archive_bytes": 77,
+                     "decoded_blob": "c" * 40, "decoded_sha256": "d" * 64,
+                     "decoded_bytes": 120, "unexpected": "omit"}
+        write_manifest(self.root, {"source": "proof.lean.gz", "source_blob": "c" * 40,
+                                  "source_transport": transport})
+        result = capture(self.root)[0]
+        self.assertEqual(result["source_blob"], "c" * 40)
+        self.assertEqual(result["source_transport"],
+                         {k: v for k, v in transport.items() if k != "unexpected"})
+
     def test_no_follow_symlink_or_untrusted_log_field(self):
         write_manifest(self.root, {"status": "compile-failed", "compile": {"status": "fail", "log": "../secret"}})
         secret = self.root.parent / "secret"

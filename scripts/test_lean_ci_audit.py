@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline exact-commit selection tests; no Lean or network required."""
+import gzip
 import json
 from pathlib import Path
 import subprocess
@@ -7,8 +8,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from lean_ci_audit import git, prepare, run
-from audit_lean_axioms import blob_sha
+from lean_ci_audit import MAX_GZIP_ARCHIVE, MAX_GZIP_DECODED, git, prepare, run
+from audit_lean_axioms import blob_sha, sha256
 
 
 class PinTests(unittest.TestCase):
@@ -127,6 +128,99 @@ class PinTests(unittest.TestCase):
             with self.subTest(overrides=overrides), self.assertRaises((ValueError, subprocess.SubprocessError)):
                 self.invoke(**overrides)
             self.assertFalse(self.out.exists())
+
+
+    def add_gzip(self, archive):
+        source = self.source + ".gz"
+        (self.repo / source).write_bytes(archive)
+        git(self.repo, "add", "--", source)
+        git(self.repo, "commit", "-qm", "archive")
+        rev = git(self.repo, "rev-parse", "HEAD").decode().strip()
+        return dict(source=source, expected_blob=blob_sha(archive), revision=rev)
+
+    def test_gzip_named_strict_inventory_modes_retain_both_pins(self):
+        archive = gzip.compress(self.original, mtime=0)
+        pins = self.add_gzip(archive)
+        expected = {"format": "gzip", "archive_blob": pins["expected_blob"],
+                    "archive_sha256": sha256(archive), "archive_bytes": len(archive),
+                    "decoded_blob": self.blob, "decoded_sha256": sha256(self.original),
+                    "decoded_bytes": len(self.original)}
+        for i, (runner, options) in enumerate((
+                ("audit", {}),
+                ("strict_audit", {"statements_json": '{"a":"True"}'}),
+                ("inventory", {"declarations": "@inventory", "allowed": ""}))):
+            with self.subTest(runner=runner):
+                self.out = self.root / f"prepared-{i}"
+                request = self.invoke(**pins, **options)
+                self.assertEqual(request["source_transport"], expected)
+                self.assertEqual((self.out / "source.lean").read_bytes(), self.original)
+                self.assertEqual((self.out / "source.lean.gz").read_bytes(), archive)
+                target = self.root / f"audit-{i}"
+
+                def fake_runner(*args, **kwargs):
+                    self.assertEqual(args[0], self.out / "source.lean")
+                    self.assertEqual(kwargs["expected_blob"], self.blob)
+                    self.assertEqual(kwargs["source_label"], pins["source"])
+                    self.assertEqual(kwargs["revision"], pins["revision"])
+                    target.mkdir()
+                    (target / "manifest.json").write_text(json.dumps({
+                        "source": pins["source"], "claimed_revision": pins["revision"],
+                        "source_blob": self.blob, "source_sha256": sha256(self.original)
+                    }))
+                    return 0
+
+                with patch("lean_ci_audit." + runner, side_effect=fake_runner) as mock:
+                    self.assertEqual(run(self.out, target, kernel_replay=True), 0)
+                    self.assertEqual(mock.call_count, 1)
+                result = json.loads((target / "manifest.json").read_text())
+                self.assertEqual(result["source_transport"], expected)
+                self.assertEqual((target / "source.lean.gz").read_bytes(), archive)
+
+    def test_gzip_invalid_archive_rejected_before_output(self):
+        valid = gzip.compress(self.original, mtime=0)
+        for archive in (b"not gzip", valid[:-3], gzip.compress(b"\xff"),
+                        gzip.compress(b"bad\0source"),
+                        gzip.compress(b"version https://git-lfs.github.com/spec/v1\n"),
+                        gzip.compress(b"x" * (MAX_GZIP_DECODED + 1)),
+                        b"x" * (MAX_GZIP_ARCHIVE + 1)):
+            with self.subTest(archive_length=len(archive)), self.assertRaises(ValueError):
+                self.invoke(**self.add_gzip(archive))
+            self.assertFalse(self.out.exists())
+
+    def test_gzip_wrong_pin_and_symlink_rejected(self):
+        pins = self.add_gzip(gzip.compress(self.original))
+        with self.assertRaises(ValueError):
+            self.invoke(**{**pins, "expected_blob": self.blob})
+        link = self.repo / "problems/sample/sims/link.lean.gz"
+        link.symlink_to("proof.lean.gz")
+        git(self.repo, "add", "--", str(link.relative_to(self.repo)))
+        git(self.repo, "commit", "-qm", "link")
+        with self.assertRaises(ValueError):
+            self.invoke(source=str(link.relative_to(self.repo)),
+                        expected_blob=blob_sha(b"proof.lean.gz"),
+                        revision=git(self.repo, "rev-parse", "HEAD").decode().strip())
+        self.assertFalse(self.out.exists())
+
+    def test_gzip_prepared_archive_decoded_source_and_metadata_tamper_rejected(self):
+        archive = gzip.compress(self.original)
+        request = self.invoke(**self.add_gzip(archive))
+        target = self.root / "audit"
+        for filename, replacement in (
+                ("source.lean.gz", gzip.compress(b"theorem wrong : True := True.intro")),
+                ("source.lean", b"theorem changed : True := True.intro"),
+                ("request.json", json.dumps({
+                    **request, "source_transport": {**request["source_transport"],
+                                                   "decoded_bytes": 1}
+                }).encode())):
+            path = self.out / filename
+            old = path.read_bytes()
+            path.write_bytes(replacement)
+            with self.subTest(filename=filename), patch("lean_ci_audit.audit") as mock:
+                with self.assertRaises(ValueError):
+                    run(self.out, target)
+                mock.assert_not_called()
+            self.assertFalse(target.exists())
+            path.write_bytes(old)
 
 
 if __name__ == "__main__":

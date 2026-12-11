@@ -1,14 +1,65 @@
 #!/usr/bin/env python3
 """Prepare and audit a pinned Git blob without checking out historical scripts."""
 import argparse
+import gzip
+import io
 import json
+import zlib
 from pathlib import Path
 import subprocess
 
-from audit_lean_axioms import NAME, SHA, audit, blob_sha, sha256
+from audit_lean_axioms import NAME, SHA, audit, blob_sha, checkpoint, sha256
 from audit_lean_statements import MAX_JSON_BYTES, parse_statements, strict_audit, statement_audit_scope
 from replay_lean import SOURCE_PATH
 from inventory_lean_declarations import inventory, page_spec
+
+
+# Compressed sources are optional single-file audit transport, not a new
+# Lean module format. Bound both the Git object and its expanded UTF-8 bytes.
+MAX_GZIP_DECODED = 2 * 1024 * 1024
+MAX_GZIP_ARCHIVE = MAX_GZIP_DECODED + 64 * 1024
+
+
+def gzip_source(source):
+    return (isinstance(source, str) and source.endswith(".lean.gz")
+            and SOURCE_PATH.fullmatch(source[:-3]) is not None)
+
+
+def ordinary_lean_bytes(data):
+    data.decode("utf-8")
+    if b"\0" in data or data.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
+        raise ValueError("invalid Lean source bytes")
+
+
+def decode_gzip_source(archive, expected_blob):
+    if (len(archive) > MAX_GZIP_ARCHIVE or not archive.startswith(b"\x1f\x8b")
+            or not SHA.fullmatch(expected_blob) or blob_sha(archive) != expected_blob):
+        raise ValueError("invalid, oversized or mismatched gzip source archive")
+    try:
+        with gzip.GzipFile(fileobj=io.BytesIO(archive), mode="rb") as stream:
+            data = stream.read(MAX_GZIP_DECODED + 1)
+    except (OSError, EOFError, zlib.error) as exc:
+        raise ValueError("invalid or incomplete gzip source archive") from exc
+    if len(data) > MAX_GZIP_DECODED:
+        raise ValueError("expanded gzip Lean source exceeds 2 MiB")
+    ordinary_lean_bytes(data)
+    transport = {"format": "gzip", "archive_blob": expected_blob,
+                 "archive_sha256": sha256(archive), "archive_bytes": len(archive),
+                 "decoded_blob": blob_sha(data), "decoded_sha256": sha256(data),
+                 "decoded_bytes": len(data)}
+    return data, transport
+
+
+def verify_prepared_gzip(prepared, request):
+    with (prepared / "source.lean.gz").open("rb") as stream:
+        archive = stream.read(MAX_GZIP_ARCHIVE + 1)
+    data, transport = decode_gzip_source(archive, request["blob"])
+    if transport != request["source_transport"]:
+        raise ValueError("prepared gzip transport metadata changed")
+    with (prepared / "source.lean").open("rb") as stream:
+        if stream.read(MAX_GZIP_DECODED + 1) != data:
+            raise ValueError("prepared decoded Lean source changed")
+    return archive, transport
 
 
 def names(csv, *, required=False):
@@ -47,8 +98,9 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
     else:
         declarations, allowed = names(declarations, required=True), names(allowed)
         validate_statement_scope(raw, declarations, statement_subset)
-    if not SOURCE_PATH.fullmatch(source) or len(source) > 1024:
-        raise ValueError("source must be an exact ordinary problem-local .lean path")
+    compressed = gzip_source(source)
+    if len(source) > 1024 or not (compressed or SOURCE_PATH.fullmatch(source)):
+        raise ValueError("source must be an exact ordinary problem-local .lean or .lean.gz path")
     if not SHA.fullmatch(expected_blob):
         raise ValueError("audit requires the full lowercase expected Git blob SHA")
     revision = revision or git(root, "rev-parse", "HEAD").decode("ascii").strip()
@@ -70,13 +122,22 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
     mode, kind, blob = header.decode("ascii").split()
     if mode not in {"100644", "100755"} or kind != "blob" or blob != expected_blob:
         raise ValueError("source is not an ordinary file or its Git blob differs from the review pin")
-    data = git(root, "cat-file", "blob", blob)
-    data.decode("utf-8")
-    if b"\0" in data or data.startswith(b"version https://git-lfs.github.com/spec/v1\n") or blob_sha(data) != blob:
-        raise ValueError("invalid or mismatched Lean source bytes")
+    if compressed and int(git(root, "cat-file", "-s", blob)) > MAX_GZIP_ARCHIVE:
+        raise ValueError("gzip source archive exceeds compressed byte limit")
+    archive_or_source = git(root, "cat-file", "blob", blob)
+    if compressed:
+        data, transport = decode_gzip_source(archive_or_source, blob)
+    else:
+        data, transport = archive_or_source, None
+        ordinary_lean_bytes(data)
+        if blob_sha(data) != blob:
+            raise ValueError("invalid or mismatched Lean source bytes")
     out.mkdir(parents=True, exist_ok=False)
     (out / "source.lean").write_bytes(data)
     request = {"source": source, "revision": revision, "blob": blob}
+    if transport is not None:
+        (out / "source.lean.gz").write_bytes(archive_or_source)
+        request["source_transport"] = transport
     if selection is not None:
         request["inventory"] = selection
     else:
@@ -92,13 +153,40 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
 
 def run(prepared, out, *, lean="lean", kernel_replay=False):
     request = json.loads((prepared / "request.json").read_text(encoding="utf-8"))
+    compressed = gzip_source(request.get("source"))
+    if compressed != ("source_transport" in request):
+        raise ValueError("prepared gzip source and transport metadata disagree")
+    expected = request["blob"]
+    if compressed:
+        archive, transport = verify_prepared_gzip(prepared, request)
+        expected = transport["decoded_blob"]
+    code = run_prepared(prepared, out, request, expected, lean=lean, kernel_replay=kernel_replay)
+    if compressed:
+        # The existing audit checks the expanded source pin. Preserve the
+        # exact archive-to-source derivation in the top-level audit artifact.
+        record = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+        if (record.get("source") != request["source"]
+                or record.get("claimed_revision") != request["revision"]
+                or record.get("source_blob") != expected
+                or record.get("source_sha256") != transport["decoded_sha256"]):
+            raise ValueError("audit manifest does not describe the verified decoded source")
+        (out / "source.lean.gz").write_bytes(archive)
+        record["source_transport"] = transport
+        checkpoint(out, record)
+    return code
+
+
+def run_prepared(prepared, out, request, expected_blob, *, lean, kernel_replay):
     if "inventory" in request:
         selection = request["inventory"]
-        if (set(request) != {"source", "revision", "blob", "inventory"}
+        keys = {"source", "revision", "blob", "inventory"}
+        if "source_transport" in request:
+            keys.add("source_transport")
+        if (set(request) != keys
                 or not isinstance(selection, dict) or set(selection) != {"offset", "limit"}):
             raise ValueError("invalid prepared inventory request")
         return inventory(prepared / "source.lean", out, lean=lean,
-                         expected_blob=request["blob"], revision=request["revision"],
+                         expected_blob=expected_blob, revision=request["revision"],
                          source_label=request["source"], **selection)
     subset = request.get("statement_subset", False)
     if "expected_statements_sha256" in request:
@@ -109,12 +197,12 @@ def run(prepared, out, *, lean="lean", kernel_replay=False):
         validate_statement_scope(raw, request["declarations"], subset)
         extra = {"named_declarations": request["declarations"]} if subset else {}
         return strict_audit(prepared / "source.lean", raw, out, lean=lean,
-                            expected_blob=request["blob"], revision=request["revision"],
+                            expected_blob=expected_blob, revision=request["revision"],
                             source_label=request["source"], allow=request["allowed_axioms"], **extra)
     validate_statement_scope(b"", request["declarations"], subset)
     extra = {"kernel_replay": True} if kernel_replay else {}
     return audit(prepared / "source.lean", request["declarations"], out,
-                 lean=lean, expected_blob=request["blob"], revision=request["revision"],
+                 lean=lean, expected_blob=expected_blob, revision=request["revision"],
                  source_label=request["source"], allow=request["allowed_axioms"], **extra)
 
 
