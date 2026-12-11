@@ -15,10 +15,15 @@ jobs:
         run: g++ -O3 -std=c++17 orbit39.cpp -o orbit39
       - name: Verify exact-Q component-system rank census
         working-directory: problems/lehtonen-cs-reconstruction/sims
-        run: python3 rank_systems_four39_agent53.py > rank-census.log
+        run: |
+          python3 rank_systems_four39_agent53.py > rank-census.log
+          head -n 3 rank-census.log
+          tail -n 3 rank-census.log
       - name: Audit certificate encoding against literal labelled BFS
         working-directory: problems/lehtonen-cs-reconstruction/sims
-        run: python3 test_orbit39_k7_agent53.py
+        run: |
+          python3 test_orbit39_k7_agent53.py > k7-test.log 2>&1
+          tail -n 10 k7-test.log
       - name: Generate the K=7, B=4 all-stock cylinder cover
         working-directory: problems/lehtonen-cs-reconstruction/sims
         run: |
@@ -73,6 +78,8 @@ jobs:
             problems/lehtonen-cs-reconstruction/sims/k7-generation.log
             problems/lehtonen-cs-reconstruction/sims/k7-verify.log
             problems/lehtonen-cs-reconstruction/sims/rank-census.log
+            problems/lehtonen-cs-reconstruction/sims/k7-test.log
+            problems/lehtonen-cs-reconstruction/sims/k7-summary.md
             problems/lehtonen-cs-reconstruction/sims/k7.partial.jsonl
           retention-days: 90
           compression-level: 9
