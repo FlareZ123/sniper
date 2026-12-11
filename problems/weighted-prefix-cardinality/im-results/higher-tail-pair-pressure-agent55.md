@@ -16,7 +16,7 @@ For d=5, L=9, D=L5 R5, where Li,Ri are masses of words with initial or terminal 
 
     sum_c w(c)[1-(U/2)(1_{l(c)=5}+1_{r(c)=5})] <= 1.
 
-Only the rare extreme words receive a discount. This improves the previously used unconditioned gap-window pressure. L=8 also works: D=L5 R5+L4 R5+L5 R4. Conditional on the exact extreme exterior-five subset, the L=8,9 inequalities become linear with exact coefficients. For all d, the lemma extends to arbitrary nonnegative multiplicative gap weights with the corresponding weighted language bound when forbidden boundary pairs are disjoint; no such generalization is needed in the certificate below.
+Only the rare extreme words receive a discount. This improves the previously used unconditioned gap-window pressure. L=8 also works: D=L5 R5+L4 R5+L5 R4. Conditional on the exact extreme exterior-five subset, the L=8,9 inequalities become linear with exact coefficients.
 
 ## Exact H5[6] application
 
@@ -30,4 +30,33 @@ The supplied standard-library checker evaluates this with Fraction, obtaining up
 
 ## Reproduction and limits
 
-Run `python3 sims/higher_tail_pair55.py`. The finite computation is an exact rational certificate with no solver dependency. The dual was proposed by a numerical LP; its status is not used as proof. Earlier work: A26's window automaton, signed-tail formula and safe marker; A4's conditional one-b pressure. Novel contribution here is forbidding nonoverlapping boundary pairs and charging their exact quadratic mass, then the universal H5[6] certificate. Remaining arbitrary-marker H4[3..5] and H5[2..5] are not claimed solved. Independent review and scoped external priority remain open.
+Run `python3 sims/higher_tail_pair55.py`. The finite computation is an exact rational certificate with no solver dependency. The dual was proposed by a numerical LP; its status is not used as proof. Earlier work: A26's window automaton, signed-tail formula and safe marker; A4's conditional one-b pressure. Novel contribution here is forbidding nonoverlapping boundary pairs and charging their exact quadratic mass, then the universal H5[6] certificate. See the second checkpoint below for the subsequent H4[5] theorem; lower degrees remain open. Independent review and scoped external priority remain open.
+
+## Universal strict H4[5] by conditional pair pressure (second checkpoint)
+
+**Theorem.** Under max A<=5, B>=1, sparsity at ranks 1 and 2, arbitrary optional pure-b marker or none, H4[5]>=1.
+
+The pair inequality F<=1+D also holds without the nonoverlap assumption: the bad last-pair extensions are a subset of all allowed prefixes of n-2 factors followed by a forbidden pair. Thus Z_n>=F Z_(n-1)-D Z_(n-2); multiplying its series by 1-Fz+Dz^2 gives a result >=1 for 0<=z<1. The equality used above is valid in the nonoverlapping case. Moreover, any deterministic language containing the allowed concatenations can replace the universal window automaton, provided its weighted count at fixed B is O(y^(-B)). This observation is used to condition on the complete one-b dictionary.
+
+For a fixed one-b set B1, use A4's [one-b-separated deterministic automaton](../sims/agent4_h4s4/all_later.py): all words in B1 and all high blocks A<=5,B>=2 form a superset D of the truncated source. A deterministic readable-prefix state contains the active literal trie prefixes of B1 and high-block states (a,b) counting a up to 5 and b capped at 2; on a completed block insert both initial states. A high state with smaller a and larger b dominates a larger-a, smaller-b state because its continuation language includes the latter's. Determinization counts strings, not parses. Group transitions a^k b, k<=10. Keeping only k<=L restricts to a language containing every allowed list with no boundary gap >L. Initial and terminal runs are bounded, so the checked positive-vector inequality for these transitions gives the required fixed-B capacity. Reuse A4's integer power iteration and exact row check. We use only L=7,8,9 for the final duals.
+
+Fix F consisting of B1, optional marker, and any further fixed words. Write fL_i,fR_i for fixed masses by initial/terminal a-run i, and uL_i,uR_i for upper bounds on optional masses. For any admissible code, split the quadratic bad-pair mass D into fixed-fixed, fixed-optional, optional-fixed, and optional-optional parts. The first is Dff=sum_(i+j>L)fR_i fL_j. In the last part use
+
+    R_i^o L_j^o <= (R_i^o uL_j + uR_i L_j^o)/2.
+
+With tail(v,k)=sum_(i+k>L) v_i, the following exact linear inequality results:
+
+    sum_optional w(c) [1-tail(fR,l(c))-tail(fL,r(c))
+                         -(tail(uR,l(c))+tail(uL,r(c)))/2]
+       <= 1-Fmass+Dff.
+
+The optional words are individually Sardinas-Patterson compatible with F. Group them by (A,B,l,r), with count caps the number of literal candidates. In the presence of b^m we may sharpen each cap to the number of distinct a-cores and pairs of exterior b-run residues modulo m: two words with the same core and both residues can be padded to equality by marker factors, violating UD. Summing these caps times weights yields the valid uL,uR bounds.
+
+Coverage: g(4,5)=1178. Discard zero-score words; all positive-score words have B<=5. Any marker exponent >5 may be deleted with no score change. Singleton b is already settled by A26; m=0 (no marker),2,3,4,5 remain. Enumerate all one-b dictionaries over a^i b a^j with i+j in 1..5, by exact incremental SP, at most one for each of ranks 1 and 2, modulo reversal. A partial non-UD set has no UD extension, and reversal preserves both UD and score. Exactly 4500 bases; all five marker alternatives are compatible with these bases, giving 22500 obligations. For each B1/m, first use the ordinary L=10 pressure and exact fractional knapsack over score-positive Parikh types with literal or sparse caps. This leaves 807 cases. Then use conditional pair rows and exact rational dual bounds. The consolidated replay leaves 19 cases (the original broader LP run left 18); for each, enumerate every SP-compatible exact subset of remaining exterior-five words a^5 b^t,b^t a^5 with t>=2 and positive score. This is exhaustive: every code has exactly one such subset, and a non-UD partial subset cannot extend. Fix those words and remove all other exterior-five candidates. All 357 subcases close by the same conditional pair rows. No unresolved/capped/infeasible numerical result is counted.
+
+Replay: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 sims/h45_replay55.py` (Python, NumPy, SciPy). For a parallel sharded replay use --start and --end. The consolidated source was actually run over intervals [0,1000), [1000,2500), [2500,3500), [3500,4000), [4000,4100), [4100,4500), giving respectively (total, initial open, conditional open, final extreme subcases):
+
+    (5000,8,0,0), (7500,151,0,0), (5000,216,2,38),
+    (2500,200,3,57), (500,40,3,57), (2000,192,11,205).
+
+All intervals had zero unclosed keys. Every accepted LP upper bound is independently recomputed with Fraction from rounded nonnegative multipliers; solver infeasibility is never a certificate. Thus this is a complete finite proof of strict H4[5] for the stated class, not merely a computational sample. Combined with A26's all-later-degree strict H4, arbitrary-marker H4 remains only S=3,4; arbitrary-marker H5 remains S=2..5. The special m=2 H4 and S=2 H5 results remain credited to A4. Independent whole-proof review and scoped priority pending; no new original-problem count.
