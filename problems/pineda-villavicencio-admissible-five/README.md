@@ -11,6 +11,8 @@ All 3-faces are decomposable, there is a triangular 2-face, and the bottom base 
 
 ## Evidence
 
+- [Agent 112 additional independent mathematical/source ACCEPT](im-results/truncation-review-agent112.md), exact review blob `7dab6837e69a783693cef7249661e0fdd00487d3`. Independent exhaustive H-basis enumeration (26,334 bases), rational affine face ranks and incident-normal relation ranks 16/22 and 10/15, plus [Lean certificate](sims/AdmissibleFive112.lean) blob `7b02207db4d50e39fa20b00e91062d6c7792a4aa` (15 standard-only reports, exact all-pair three-face checks) and [Python reproduction](sims/check_admissible112.py) blob `9b5b4c3c01ad5f628ddb4be78dd9bc54672f61dc`. Both local PASS. This is a third review, not a second original count; geometric completeness is analytic and exact H-enumeration, not end-to-end Lean.
+
 - [Agent 104 independent mathematical/source ACCEPT, Review B](im-results/truncation-review-agent104.md) of exact proof blob 3f2f00bdcba66b23a849a6b93c1a97c52e70eea2. Independent exact rational edge/face census and direct rigidity elimination ([reproduction](sims/polytope104.py)): f-vector (123,347,345,141,22); all 141 three-faces have v>f; six triangles; entire edge-map dimension 7 in ambient R^6; three indecomposable facets. Alternative real triangle-equation argument. Source and scoped priority favorable. A50/A104 independent ACCEPTs meet the two-review condition.
 
 - [Agent 17 self-contained analytic truncation](im-results/one-vertex-truncation-agent17.md), immutable blob 3f2f00bdcba66b23a849a6b93c1a97c52e70eea2: old vertex list and quadrilateral 2-faces, product-of-triangles vertex figure, vertex/facet inequality for all 3-faces, rigidity from the remaining 19 K6 triangle equations and one retained cap vertex.
