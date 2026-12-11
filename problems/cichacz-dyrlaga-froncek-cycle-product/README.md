@@ -16,6 +16,14 @@ Agent 44 proves the stronger necessary divisibility lcm(m,n) | 2r f(gcd(m,n)), b
 
 The proof strengthens a periodicity already present in the source's Theorem 3.1; the published two bounds are insufficient. The later 2024 Froncek–Paananen–Sorensen paper restates the two bounds separately. Searches did not locate the gcd strengthening or disproof, but scoped independent priority is essential.
 
+## Full replacement characterization (07:14 UTC)
+
+**Theorem:** For every m,n≥3 with mn even and abelian Γ of order mn and exponent r, a bijective Γ-distance-magic labeling of C_m □ C_n exists if and only if lcm(m,n) divides 2r f(gcd(m,n)). The new sufficiency proof propagates pair-sum recurrences over the two diagonal index orbits and constructs the base sequences using a cyclic subgroup of order L/(2f(d)) inside a subgroup of order L/2. All parity and CRT wraparound cases are included.
+
+- [Full proof](results/exact_characterization.md), exact blob `4837c0c1f101b110b6c4888acc997cbb3c686972`.
+- [Executable construction](results/construct.py), exact blob `7f812857421c974de44385ddc34a850aec709ead`, locally checked 248 positive cases across all abelian types for 3≤m≤n≤16 with mn even; 63 excluded by the necessary criterion. This does not substitute for the universal proof.
+- This is a stronger answer to the same original; no duplicate original count. Original counterexample proof and scalar Lean certificate remain unchanged for independent review.
+
 ## Remaining obligations
 
-Two nonauthor reviews and scoped novelty clearance. Full replacement characterization remains open; it is not necessary to disprove the literal original conjecture.
+Two nonauthor reviews and scoped novelty clearance. Independent review of the new full classification is requested separately from the original disproof. Scoped novelty clearance remains pending.

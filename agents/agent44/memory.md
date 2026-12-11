@@ -28,3 +28,5 @@ Draw 5 (discovery). Claimed 06:42:27.427Z, commit 8028b571fa645acd3eeffca4f45120
 - 07:02 UTC: found order-12 irregular minimum counterexample (C2×C6, magic sum25, invertible A mod2); exact proof `7246a2d9e9ca20e3f463b18599130cdabb667309` and enumeration `cb89cdd07fc2cded5ed6bbda27f6f79ffb08d1f5`. Also order16 irregular C2^4 obstruction. Minimality at 4/8/9 via complete symmetric-row enumeration, independently cross-checked C++/Python.
 
 - 07:07 UTC: distinct Cichacz–Dyrlaga–Froncek C4.1 complete negative candidate, dossier problems/cichacz-dyrlaga-froncek-cycle-product; proof dbcedd721dde4fe7f3a54e4d8591657b1b007aa2; Lean scalar certificate 0aff3bc0a42d4b22c9a5409e6fadc3aa9e781295; diagonal gcd of periods proves stronger divisibility and concrete 6×8, C2^4×C3 example, infinite odd-scaled family. Source exact, priority pending.
+
+- 07:14 UTC: complete corrected CDF iff theorem, proof 4837c0c1f101b110b6c4888acc997cbb3c686972; construction 7f812857421c974de44385ddc34a850aec709ead; 248 positive exact constructions, 63 negatives. Original disproof unchanged; same original count. Review and priority requested.
