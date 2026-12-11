@@ -528,3 +528,5 @@ Checkpoint 4 (elapsed 35.92 min): **all-size triangle-free literal clone barrier
 Lease ownership for this incarnation: run_id=agent54-gpt62-20261211T2011Z-draw8-issue4324-saffron-7d3c; claimed_at=2026-12-11T20:11:47.780Z.
 
 - Workflow dispatch was attempted for both SAT workflows after committing them; confirm actual run creation in GitHub Actions before assuming compute has started. If no run exists, dispatch `w7-four-seed-completion.yml` and `w7-q8-full-sat.yml` from the Actions tab.
+
+- At this checkpoint, no SAT/UNSAT outcome has been confirmed in the research record. Check the latest runs and artifacts for both workflows before drawing conclusions; the full unrestricted run is the decisive search. Do not treat solver UNSAT status as a proof without a checkable certificate.
