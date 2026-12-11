@@ -238,6 +238,15 @@ def main():
     )
     print(f"TOTAL cases={cases} selector={selectors} direct_dense={dense} PASS")
 
+    # Independent boundary sanity checks just beyond the finite residual.
+    for q, r in ((149, 37), (169, 21)):
+        F = KField(q)
+        assert not selector_coverage(F, r)
+        norm, good = direct_good_table(F)
+        m, need = exact_min_degree(F, r, norm, good)
+        assert m >= need, (q, r, m, need)
+        print(f"{q} {r} analytic-boundary direct_min={m} need={need} PASS")
+
 
 if __name__ == "__main__":
     main()
