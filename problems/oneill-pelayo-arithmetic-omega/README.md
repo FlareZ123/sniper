@@ -20,3 +20,5 @@ For a numerical monoid S=<n,n+d,...,n+kd> reduce to 1<=k<n, gcd(n,d)=1, n>=2, d>
 ## Related work
 
 The general [finite-ray characterization and exact dissonance](../oneill-pelayo-omega-rays/README.md) (Problems F/G) covers arbitrary numerical monoids; it does not replace this AP closed formula. F and G have their own candidate records and review obligations.
+
+[A35 companion two-generator dissonance formula](../oneill-pelayo-omega-rays/im-results/two-generator-dissonance-agent35.md): for k=1 with a=n,b=n+d, the last positive discrepancy is a²(1+floor((a−2)/(b−a)))−a. Thus together with the k>=2 formula above the AP dissonance endpoint is closed form in every case. The separate last pure-large maximum endpoint is a²(1+floor((a−1)/(b−a))). Both endpoints are Lean-checked; companion, no additional original count.
