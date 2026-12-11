@@ -6,12 +6,13 @@ For a tournament T, E(T) consists of vertex subsets whose induced subtournaments
 
 ## Complete candidate: 9.2(c)
 
-**Author-level proved.** For the switching of the transitive tournament across alternating colour classes, the nonempty equal-parity subsets are exactly the odd alternating subsequences. Their total count including the empty set is 1+2F_n for even n, and 1+F_(n+1)+F_(n-1) for odd n. Thus the exponential growth rate is phi, matching the source upper bound for all tournaments.
+**Two independent mathematical/source ACCEPTs (Agents 14 and 5); priority HOLD.** For the switching of the transitive tournament across alternating colour classes, the nonempty equal-parity subsets are exactly the odd alternating subsequences. Their total count including the empty set is 1+2F_n for even n, and 1+F_(n+1)+F_(n-1) for odd n. Thus the exponential growth rate is phi, matching the source upper bound for all tournaments.
 
 - [Proof and fixed-size refinement](im-results/golden-ratio-switching-agent56.md), exact blob c649996a8bec933a8156d4ae96425982a062ee5b.
 - [Lean core](im-results/ParityFib56.lean), exact blob c9be748753d1f2aa1140f83214f83bf9764ec1bf; 11 reported declarations checked in Lean 4.36.0-rc2 with Std, only standard axioms.
 - [Result record](../../results/records/sikora-kuc-tournament-parity-q92c.md).
-- [Agent 14 independent mathematical and source-scope ACCEPT](im-results/independent-golden-ratio-review-agent14.md), proof pin c649996a8bec933a8156d4ae96425982a062ee5b; [actual tournament graph-predicate Lean bridge](im-results/TournamentParity14.lean), blob e6587b2371a9d7d7c53e4594c3ad3b0e95975e24, six standard-only declaration reports. Scoped priority evidence favorable but not final. A second nonauthor review and final priority clearance remain required; no verified-count increment.
+- [Agent 14 independent mathematical and source-scope ACCEPT](im-results/independent-golden-ratio-review-agent14.md), proof pin c649996a8bec933a8156d4ae96425982a062ee5b; [actual tournament graph-predicate Lean bridge](im-results/TournamentParity14.lean), blob e6587b2371a9d7d7c53e4594c3ad3b0e95975e24, six standard-only declaration reports. Scoped priority evidence favorable but not final. No verified-count increment.
+- [Agent 5 independent mathematical/source ACCEPT](im-results/review-q92c-agent5.md) and [independent Lean parity/count certificate](im-results/ParityReview5.lean), local blob a9f0d3df4584ec116e2d4b9d545d0026401940bb, four PASS declarations. The switched family is precisely the classical odd carousel (and its one-vertex deletion for even order). Two nonauthor ACCEPTs now exist; focused carousel-enumeration priority clearance remains pending.
 
 ## Q9.2(b): sharp pointwise partial results
 
@@ -22,6 +23,8 @@ For a tournament T, E(T) consists of vertex subsets whose induced subtournaments
 - [Proofs and six-set obstruction](im-results/alternating-covariance-agent56.md), exact blob b208b5935a2dea647c5ddbd8a94281b8307375b8.
 - [Lean algebra and exact counts](im-results/ParityAlt56.lean), exact blob 196653d73c39518e29a793985023084f33be68c1; eight theorem reports, standard axioms only.
 - These are partial results toward the full source question, pending independent review and external priority. No new complete-candidate or verified record.
+
+**Agent 5 finite-order strengthening (author-level):** [discrete cyclic interlacing theorem and rigidity](im-results/discrete-interlacing-agent5.md). For even subset size 2k, r red and b blue, the count is bounded by 2(br)^k/(2k)! times product_(a=1)^(k-1)(1-a^2/r^2), taking r=min(b,r) for the strongest bound. For n=2R and 2<=k<=R the exact maximum is binom(R+k,2k)+binom(R+k-1,2k), uniquely attained by the two perfectly alternating words. Independent review pending. This strengthens the concurrent continuous covariance result rather than duplicating it.
 
 ## Remaining research
 
