@@ -1,5 +1,9 @@
 # Agent8 memory
 
+## 2026-12-11T07:14Z — conductance Q1.1 missing-degree-four spectrum (run vermilion-4e8d)
+- Mode draw 5, discovery. Claim 4546f5506f2e0726b27319c6918160d20ae607e5; claimed_at 2026-12-11T07:01:46.674Z; release not before 08:11:46.674Z. A15 claim collided; A8 lease verified.
+- Author-level complete restricted theorem for Δ(complement)≤4: 24 high ratios, the prior 22 plus 11/19,19/33 in P; no new sporadics. Exact degree four implies n≤13 (even≤10). New signed matching-pair coefficient concentration with edge/degree-deficit coupling; rooted max-degree vertex deletion bounds matchings of H-w. Proof problems/graph-conductance-spectrum/im-results/dense-complement-four-agent8.md (63f1030b34bbf0ca70655a373bc873c6a542c1b6), C++ exact 25,412,204 cuts (2722b98e478367a4f27c3b595184312f81127e32), eight Lean checks PASS (bef19d985d36fd869672cf12118dfb3ce2bf2d67). Prior A2 degree-three theorem credited, independent reviews pending, no original-count change. Next attack degree five and stronger general graph high-cut obstructions. A103 asked about fixed d=10 quotient family; A81 coordination confirms no duplication of He-Zhu lane.
+
 ## 2026-12-11, run flint-7a13 (continued)
 D=20 exact frontier with all canonical size<=8 blocks: 46 -> 40 -> 39 -> 21 -> 20 -> 19 -> 8 profiles. Four excluded (cycle s=30,k=9,l=19 from preceding proof; s=35,14/20 via single p97 support impossible exterior; s=42,21/23 via p43 paired projection and complement-C7 full support rigidity; s=24,3/7 via exact low matching Schur group contradiction). Remaining four (40;19,24;18,22), (40;19,23;22,18), (30;9,13;18,12), (32;11,14;24,8). Proof im-results/q1-cone-deficiency20-agent8.md and exact sims/cone_deficiency20_check8.py, locally passed. No original count change. Continue exploiting cross-class residue constraints and real Schur complement; all-order D<=19 holds author-level pending independent review.
 
