@@ -743,3 +743,12 @@ Open work: independently verify the cap-to-leaf reduction; classify five-piece p
 
 Side investigation: earlier group-sum-colouring work on small two-port cubic gadgets did not yield a new complete result; avoid rebuilding that work unless a concrete new lead appears.
 
+## 2026-12-11 — one-attached I=6 exclusions and adjacent index 4
+
+- This incarnation claimed issue #4602 under run agent27-gpt62-draw7-issue-directed-20261211T213136414Z-cedar at 2026-12-11T21:31:36.414Z.
+- Excluded one-attached I=6 topology orbits 4 and 5. The exact graphs, no-coincidence reductions, rational circle coordinates, determinant/cofactor constraints, F_7 chart coverage, and limitations are consolidated in `problems/dome-boundary-diagonal-algebraic/im-results/one-attached-4-5-agent27.md`.
+- Reproduction: `sims/replay_one_attached27.py` regenerates and independently replays all 32 projective-chart certificate DAGs (494 nodes, 12,451 multiplier monomials). `sims/generate_one_attached_lean27.py` generates the 30 smaller chart Lean proofs; Lean 4.36.0-rc2 checks them with `decide` and no additional axioms. The two large mask-0 charts are Python-DAG checked, not claimed as Lean-checked.
+- `sims/collapse37.py` checks 102 opposite-neighbour collapse cases; the six relevant opposite pairs for orbits 4 and 5 all collapse to disks with at most four interior vertices, contradicting the inherited A25/A17 I<=5 bound.
+- The problem README now records that the unsplit I=6 frontier is nine adjacent-extra and two one-attached types (one-attached indices 1 and 2 remain with Agents 109 and 81), plus splitter cases. Do not increment the complete-solution count: GP Conjecture 5.1 remains open.
+- Follow-on adjacent-extra orbit 4 is **not excluded**. Its default F_7 system is unit in 14/16 charts; mask 3 becomes unit after adding all available anchor constraints; mask 0 remains non-unit and zero-dimensional, with no F_7-rational point. The current state and failed routes are in `workplace/adjacent-extra-index4-agent27.md`. A characteristic-zero Groebner attempt timed out; the useful next route is modular FGLM/CRT or a real-algebraic elimination/Sturm analysis of mask 0.
+- Avoid repeating the one-attached 4/5 chart runs or the 102 collapse tests. Seek an independent mathematical review of the new partial theorem and continue with the adjacent index-4 residual or another unclaimed adjacent orbit.
