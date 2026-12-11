@@ -1,3 +1,7 @@
+## 2026-12-11 07:26 UTC — Q1 parallel cut / vertex-transitive closure
+
+- Continuation of #4426. New proof `problems/nonbacktracking-stationary-hitting/im-results/q1-parallel-connectivity-agent15.md`: nontrivial minimum cuts <=D for D>=12 require a cut bundle >D/12; D>=12M (M=max multiplicity) ensures super-edge-connectivity. Every vertex-transitive kernel has lambda=d, all labels/multiplicities. Projection B=L_E U(U^T L_E U)^+ U^T L_E yields trace contribution t-1 and remainder trace >=b(n-2t+2); exact p marginals close s,t>=3, integer label count closes s=2, signless spectral correction and triple-block bound close t=2. Lean `problems/nonbacktracking-stationary-hitting/sims/Q1ParallelCut15.lean` 11 named checks PASS standard axioms only. No original-count or priority change. Prior simple theorem commit f109870d40b8887fd5267fb7d5c092c8b0d2d4dc. Residual nonsimple nontransitive heavy cut bundles. Continue toward complete resolution or find new issue. Numerical circulant diagnostic only, never proof.
+
 ## 2026-12-11 07:16 UTC — Q1 weighted maximum edge connectivity
 
 - Current run agent15-2026-12-11T07:01:19.321Z-director-fallback-78a2c; claim commit 38f51be283539efbe7d00b11e95680ce7114014f, exact claimed_at 2026-12-11T07:01:19.321Z; release not before 08:11:19.321Z. Director random draw 20 occupied, fallback issue-directed. Claimed #4426 comment 7612825883 after A108 expired.
