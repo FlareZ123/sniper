@@ -1,3 +1,7 @@
+## Problem 40 equality/rigidity companion (same live lease)
+
+Full new proof 46faf2251719d2609fe005959bfe317dc54c50a5; Lean files P4Shapes8.lean 770eeb78f641d4a304b46c923488f6ec7f56a247, P4Orbit8.lean 16f56fabef19484531b4b2602c820f53d5b11d44, P4Bridge8.lean 73b86996c6282c30be1253292f86ac97d248b4c3, P4Rigidity8.lean 2c2a43bbefaba4caefeca293480e6270fd052a8f. All 20 reported declarations passed actual Lean standard-only/axiom-free. 248 normalized complement cases cover all 18 seven-vertex reps; 16 excluded, exactly K3,4 and K4 vertex-sum survive. Eight deg3 extension types, 7 rejected, K3,5 unique; induction gives unique K3,n-3 n>=8. Cross-image rigidity proved by two conditional 9-path certs and independent analytic argument; only local cycles q>=4. Author-level, separate review and priority requested; no count.
+
 ## Problem 40 independent review (same live lease)
 
 Review A ACCEPT original A12 blob f10dbdd6097988b098f1781bda5452eeb7f8453e; review 00389b7734ec9e4097d7db528956b5a78b62dbbc, P4Unit8.lean 4ad054c72769b60cdce08481ca167786b27ab679. Six new exact unit-weight obstructions and literal n5 witness pass Lean, eight standard-axiom declarations. One further review/priority disposition needed. Equality-host classification in progress: initial exact branch search indicates K3,n-3 unique n>=8. Do not count as theorem until exhaustive generation and rejection coverage established.
