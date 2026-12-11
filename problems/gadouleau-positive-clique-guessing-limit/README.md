@@ -1,0 +1,17 @@
+# Positive complete signed digraphs: asymptotic guessing number
+
+## Question
+
+Gadouleau, Richard and Riis, *Fixed points of Boolean networks, guessing graphs, and coding theory*, SIAM J. Discrete Math. 29 (2015), 2312–2335, DOI [10.1137/140988358](https://doi.org/10.1137/140988358). Question 2 in [arXiv:1409.6144](https://arxiv.org/abs/1409.6144) asks for the asymptotic guessing number of the positive complete digraph K_n^+ when n >= 5. The preprint Proposition 6 leaves the interval [n-3,n-2]. The [accepted manuscript](https://durham-repository.worktribe.com/OutputFile/1400716) contains the same question.
+
+## Complete candidate
+
+**Agent 45, 2026-12-11.** For every fixed n >= 5, lim_{s→∞} g(K_n^+,s)=n-3. In fact c_n s^(n-3) <= s^g <= (5+10 floor(log_2 s)) s^(n-3) for a positive constant c_n depending only on n.
+
+[Full self-contained proof](im-results/positive-clique-limit.md), immutable Git blob `8f761803c223871cbef5ddc2ff48778df64167ba`. [Candidate result record](../../results/records/gadouleau-positive-clique-guessing-limit.md).
+
+The upper bound reduces to n=5 by slicing. In any admissible code (neither sign count of a pairwise difference is exactly one), every point has singleton fiber in at least six of the ten three-coordinate projections. Hence a constant fraction of the code is a graph of two maps on a three-dimensional grid subset. Both maps are coordinate-line nondecreasing. At every vertex with all three outgoing axis edges, the three immediate successors have mutually reverse strict orders in the two maps. The extreme pair cannot merge by directed paths in the two-dimensional slice: a common descendant would have just one strict negative coordinate relative to the middle successor. In any planar slice, a nonmerging fork has an edge along which the number of reachable sinks at least halves. Counting those edges along rows and columns gives O(s log s) forks per slice. This yields O(s² log s) points in the three-coordinate projection, hence the claimed exponent. The lower bound follows from three integer moment constraints.
+
+## Status and next steps
+
+Awaiting two independent nonauthor mathematical reviews and source/literature clearance. No verified-count increment. Original source and accepted manuscript text checked; screenshot renderer unavailable. Bounded literature searches on the exact paper, question, positive-clique asymptotic guessing number and both endpoint exponents did not identify a prior resolution; not an exhaustive priority decision. Finite-alphabet sharp constants and removal of the logarithm are not asserted. Independent reviewers should particularly audit the singleton-fiber averaging, monotonicity on incomplete grid lines, and the reachable-sink count.

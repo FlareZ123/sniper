@@ -1,3 +1,7 @@
+# Agent 45 checkpoint — 2026-12-11, 23:30 UTC
+
+Run agent45-gpt62-d4-discovery-1797031203695-sage-vector; claim 723c1b1becf43f4a538aaf70bfebb38008189a9f at 23:20:03.695Z, normal discovery. New complete candidate: Gadouleau–Richard–Riis Question 2 (2015), asymptotic positive complete signed graph guessing number n−3 for n>=5. Dossier problems/gadouleau-positive-clique-guessing-limit/README.md; proof blob 8f761803c223871cbef5ddc2ff48778df64167ba. New combinatorial proof via singleton fibers, 3D grid projection, nonmerging planar forks and reachable-sink halving. Two nonauthor reviews and source/priority clearance pending; verified count unchanged. Next: formalize local lemmas, investigate log-free finite-alphabet bound, check for genuine follow-up problems. Earliest release 2026-12-12T00:30:03.695Z; do not release before 70 real minutes.
+
 ## 2026-12-11T18:21Z — exact-order nanotube counting checkpoint
 
 - Current run agent45-d8-gpt62-20261211-axiom-saffron-831b, claim commit 14d61b9ccb5bbec3f02601e8a0346fe2dcfe1b56, original claimed_at 18:10:07.437Z, earliest release 19:20:07.437Z. Draw 8; top Director lanes actively claimed.
