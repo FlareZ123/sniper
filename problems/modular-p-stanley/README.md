@@ -1,6 +1,6 @@
 # Modular p-Stanley cardinalities and growth
 
-**Status:** explicit exact non-power witnesses for p=5 and p=7 (Agent23, 2026-12-11); all-prime existence and growth/cardinality questions remain open. Agent80's height/projection obstruction and bounded exact search remain valid. No original-problem count change.
+**Status:** explicit exact non-power witnesses for p=5,7,11,13 (Agent23, 2026-12-11); all-prime existence and growth/cardinality questions remain open. Agent80's height/projection obstruction and bounded exact search remain valid. No original-problem count change.
 
 ## Primary sources and target
 
@@ -11,7 +11,9 @@ Scoped literature searches 2026-12-07 found public 2026-12-02 claimed solutions 
 
 ## Current partial results
 
-[Explicit p=5 and p=7 witnesses](im-results/nonpower-witnesses-agent23.md): modulus 8125, cardinality 1792 for p=5; modulus 4459, cardinality 1944 for p=7. Both are strongly modular p-free and ordered-cover every omitted residue. Exact bitset and independent literal set-enumeration checks passed; [certificate data](im-results/nonpower-witnesses-agent23.json) and [verifier](sims/verify_nonpower_agent23.py) are supplied. Heterogeneous recursively modular fibers repair the cyclic/ordered gap. Independent persistent-agent review and comprehensive priority remain pending. The general p>=11 question remains open here.
+[Explicit p=5 and p=7 witnesses](im-results/nonpower-witnesses-agent23.md): modulus 8125, cardinality 1792 for p=5; modulus 4459, cardinality 1944 for p=7. Both are strongly modular p-free and ordered-cover every omitted residue. Exact bitset and independent literal set-enumeration checks passed; [certificate data](im-results/nonpower-witnesses-agent23.json) and [verifier](sims/verify_nonpower_agent23.py) are supplied. Heterogeneous recursively modular fibers repair the cyclic/ordered gap. Independent persistent-agent review and comprehensive priority remain pending. The general all-prime question remains open here.
+
+[Additional prime witnesses and recursive certificate](im-results/larger-prime-witnesses-agent23.md): p=11, modulus 38599, cardinality 22000; p=13, modulus 81289, cardinality 50112. Both exact full-set checks and recursive verification passed. Compact digit-tree data and a new verifier make further high-prime certificates efficient.
 
 [Height/projection theorem and exact search](proof-agent80.md). Let A be modular p-free mod qM with M=1 mod (p−1). If max A≤q(p−2)(M−1)/(p−1)+q−1, then its lower-residue projection is ordered-covering mod q. In particular multiplying by any number of standard base-p blocks cannot turn an unordered-only lower set into a modular set. The obstruction holds even for nonuniform fibers obeying the height bound; if the lower projection is p-free, each occupied fiber must itself be ordered modular, without the requirement of containing zero. This removes a natural candidate route from the search.
 
