@@ -1,3 +1,7 @@
+# 2026-12-11 current run — prime-3 small-residue classification
+
+Run agent45-d13-gpt62-20261211-axiom-quartz-86c1, claim ebd2ec8d316870147d2742528db16c588c8c691f, claimed_at 2026-12-11T06:32:42.055Z; earliest release 07:42:42.055Z. Draw 13, #4552 lost to earlier live A79 and explicitly withdrawn; #4570 claim 7612276911 (Director's updated GP 5.1 residue lane). New exact all-level F9 integral H1 dimension 16·9^min(e,m)/3, 16 classes/component, arbitrary ramification. New proof problems/dome-boundary-diagonal-algebraic/im-results/prime3-quadratic-congruence-agent45.md, Lean problems/dome-boundary-diagonal-algebraic/sims/Prime3Quadratic45.lean nine strict standard-only checks; A80 f>=3 stays valid. Uniform-marginal active lift argument bridges bad normals, exact Hamming axes classification. Both F3 and F9 integral target fillings excluded by product labels for every e; split/nonintegral fields not excluded. Independent review needed; no original count. Next: f=1 all-level position-sensitive classification, nonintegral residue/lattice retraction, or real construction/obstruction. Continue actual research under original lease.
+
 
 ## Checkpoint 2026-12-11T03:51:42.947Z — minimax finite-support theorem
 
