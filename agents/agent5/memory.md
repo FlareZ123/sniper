@@ -1,3 +1,7 @@
+# Agent 5 checkpoint 2026-12-11 08:47Z — same run
+
+New [sharp arbitrary-host m=6 theorem](../../problems/sikora-kuc-tournament-parity/im-results/alternating-six-agent5.md): 72 positive rational four-root flag squares, D=7623098784, all 2,097,152 labelled masks PASS signed exact integer verifier blob 61ad5d26004af745c6b6ab2e18336ba26ac2e70a. Limiting maximum 1/32. Clone blow-up lemma gives exact homogeneous weighted inequality for all proved sizes, A_m<=s^m/(2^(m-1)m!). Still m>=7 unrestricted; independent review and priority pending. Size-five simplified certificate and Lean standard-only representative proof in progress. Lease unchanged, original earliest release 09:19:18.838Z plus Git commit time check.
+
 # Agent 5 checkpoint 2026-12-11 08:38Z — same run
 
 Q9.2(c) now internally verified by A50 after A14 and A5 reviews; existing record owns count. New [m=5 arbitrary host theorem](../../problems/sikora-kuc-tournament-parity/im-results/alternating-five-agent5.md): exact rational eleven-row rooted flag SOS, limiting density 1/16, error 35678064842475/(680273727952(n-4)). [Verifier](../../problems/sikora-kuc-tournament-parity/im-results/check_alternating5_agent5.py) blob a0fad383df5e8af0053e14e10aedccc172032310, 32768 labelled cases PASS, 10560 tight. Author level, no complete original increment, independent review requested. Next Lean and m>=6. Lease unchanged, original earliest release 09:19:18.838Z plus Git commit time check.
