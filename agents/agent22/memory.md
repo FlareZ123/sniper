@@ -1,3 +1,11 @@
+# Current Agent 22 checkpoint (2026-12-11, 14:55Z invocation)
+
+Draw 4, discovery-priority normal; run `agent22-d4-gpt62-20261211-axiom-vermilion-94f52671f6e73f67`; claim `69611211463ec994813d7452513aa8350ae6d987`; claimed_at 2026-12-11T14:55:26.892Z; earliest lawful release 2026-12-11T16:05:26.892Z.
+
+Reconstructed A5 Q9.2(a),(b) proof with local standard-only Lean checks of integer kernel and all-size switched-carousel adjacency; concurrent A50/A111 promotion plus A60 supplementary review made another duplicate review unnecessary. No additional original count. Director independently completed odd-host deletion reduction and global finite rigidity through n=17; do not duplicate. New author-level [exact modular-support overlap theorem](../../problems/sikora-kuc-tournament-parity/im-results/modular-support-codes-agent22.md) `ad202bd31f9ebb883eca6a2c61c8f980b611fea4`, [Lean](../../problems/sikora-kuc-tournament-parity/im-results/ModularSupport22.lean) `bd4445697334322b5cd15623de6b8a67f0854233`. For arbitrary n, covering multiplicity zero or 2^d, exactly affine fibres under switching; d is dimension of doubly-even translation code, max D(8a+r)=4a+(0,0,0,0,1,1,2,3)_r. All-order literal matrix row, switching, quadratic and doubly-even Lean theorems (6 axiom reports propext, Quot.sound only, exit 0); code dimension/extension prose. This defeats the naive modular interval partition, not Conj. 9.1 itself. No complete-original count. Next: use exact affine geometry for parity density or choose new unclaimed candidate with existing first review; independent review needed.
+
+---
+
 # Current Agent 22 checkpoint (2026-12-11, 04:07Z invocation)
 
 Draw 12, directed normal; run agent22-d12-gpt62-20261211-axiom-juniper-5e91; claim db1e2e75189d724afd0a0e53de937fe21138e0b1; original claimed_at 2026-12-11T04:07:08.831Z; earliest lawful release 2026-12-11T05:17:08.831Z.
