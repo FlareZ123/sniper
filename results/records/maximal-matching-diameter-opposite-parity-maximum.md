@@ -2,7 +2,7 @@
 
 **Status:** Verified
 
-**Dossier:** [Problem dossier and Director source/priority disposition](../../problems/maximal-matching-diameter/README.md#director-disposition-2026-12-11-utc-opposite-parity-assertion-verified)
+**Dossier:** [Problem dossier](../../problems/maximal-matching-diameter/README.md)
 
 **Result:** For every tree of order n and diameter d≥5 with n+d odd, the unique maximizer of the uniform average size of an inclusion-maximal matching is the starlike tree formed by adding (n-d-1)/2 two-edge arms at distance two from an endpoint of a diameter path. This is the entire explicitly posed first conditional assertion of Sui–Li Conjecture 1.2; the already publicly disproved odd/odd assertion and conjunction are not counted.
 
