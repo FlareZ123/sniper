@@ -3,6 +3,7 @@ from test_edit_portfolio_row import EditPortfolioTests
 from check_research_layout import (
     HEADER, INDEX_WARN_BYTES, PORTFOLIO_ROW_WARN_BYTES, check,
     index_capacity_warnings, detail_shard_capacity_warnings, DETAIL_SHARD_WARN_BYTES,
+    result_card_capacity_warnings, RESULT_CARD_WARN_BYTES,
     pipe_count, recovery_inventory_check,
     RECOVERY_HEADER, RECOVERY_DIVIDER, RECOVERY_END,
     ROOT_CATALOG_HEADING, root_navigation_warnings,
@@ -68,6 +69,34 @@ class ResearchLayoutTests(unittest.TestCase):
         self.assertEqual(len(warnings), 12)
         self.assertIn("[A](a/README.md)", warnings[2])
         self.assertEqual(index_capacity_warnings({"problems/README.md": ROW}), [])
+
+    def test_result_card_capacity_is_advisory_bounded_and_deterministic(self):
+        limit = RESULT_CARD_WARN_BYTES
+        sizes = {f"results/records/card-{i:02}.md": limit + i + 1
+                 for i in range(12)}
+        sizes.update({
+            "results/records/exact.md": limit,
+            "results/records/below.md": limit - 1,
+            "results/records/nested/large.md": limit * 10,
+            "results/records/large.txt": limit * 10,
+            "problems/large.md": limit * 10,
+            "results/README.md": limit * 10,
+        })
+        warnings = result_card_capacity_warnings(sizes)
+        self.assertIn("12 exceed", warnings[0])
+        self.assertEqual(len(warnings), 11)
+        self.assertIn("card-11.md", warnings[1])
+        self.assertIn("4,108 bytes", warnings[1])
+        self.assertIn("card-02.md", warnings[-1])
+        self.assertNotIn("card-01.md", "\n".join(warnings))
+        self.assertEqual(result_card_capacity_warnings(
+            {"results/records/exact.md": limit}), [])
+        tied = result_card_capacity_warnings({
+            "results/records/z.md": limit + 1,
+            "results/records/a.md": limit + 1,
+        })
+        self.assertIn("a.md", tied[1])
+        self.assertIn("z.md", tied[2])
 
     def test_detail_shard_capacity_reports_approaching_and_oversized_only(self):
         limit = DETAIL_SHARD_WARN_BYTES

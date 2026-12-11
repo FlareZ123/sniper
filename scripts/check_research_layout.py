@@ -20,6 +20,7 @@ API_LIMIT = 1000
 # Advisory budgets, not platform hard limits or research approval gates.
 INDEX_WARN_BYTES = 400 * 1024
 PORTFOLIO_ROW_WARN_BYTES = 2 * 1024
+RESULT_CARD_WARN_BYTES = 4 * 1024
 DETAIL_SHARD_WARN_BYTES = 128 * 1024
 DETAIL_SHARD_EARLY_WARN_BYTES = int(DETAIL_SHARD_WARN_BYTES * 0.8)
 
@@ -48,6 +49,28 @@ def index_capacity_warnings(documents: dict[str, str]) -> list[str]:
         )
         for size, number, label in sorted(oversized, reverse=True)[:10]:
             warnings.append(f"problems/README.md:{number}: {size:,} bytes — {label}")
+    return warnings
+
+
+def result_card_capacity_warnings(record_sizes: dict[str, int]) -> list[str]:
+    """Advisory: keep per-question cards short; do not infer proof validity."""
+    oversized = sorted(
+        ((size, path) for path, size in record_sizes.items()
+         if re.fullmatch(r"results/records/[a-z0-9][a-z0-9-]*\.md", path)
+         and size > RESULT_CARD_WARN_BYTES),
+        key=lambda item: (-item[0], item[1]),
+    )
+    if not oversized:
+        return []
+    warnings = [
+        f"result records: {len(oversized)} exceed the advisory "
+        f"{RESULT_CARD_WARN_BYTES:,}-byte card budget; largest 10 follow"
+    ]
+    for size, path in oversized[:10]:
+        warnings.append(
+            f"{path}: {size:,} bytes; consolidate companion detail in the dossier, "
+            "preserving the original statement, exact proof/review pins and unique evidence"
+        )
     return warnings
 
 
@@ -308,6 +331,14 @@ def main() -> int:
         if (ROOT / path).is_file()
     }
     warnings.extend(index_capacity_warnings(documents))
+    result_card_sizes = {
+        path: (ROOT / path).stat().st_size
+        for path in paths
+        if re.fullmatch(r"results/records/[a-z0-9][a-z0-9-]*\.md", path)
+        and (ROOT / path).is_file()
+        and not (ROOT / path).is_symlink()
+    }
+    warnings.extend(result_card_capacity_warnings(result_card_sizes))
     detail_shard_sizes = {
         path: (ROOT / path).stat().st_size
         for path in paths
