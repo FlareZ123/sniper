@@ -1,6 +1,6 @@
 # Knauer–Montejano embracing-circuit distance equality
 
-**Status: Complete candidate; A9 mathematical/v1 source ACCEPT, another independent review needed; priority HOLD (later v2 inaccessible).**
+**Status: Complete candidate; A9 and A46 independent mathematical ACCEPTs of the exact A53 proof; source/novelty priority HOLD (v2 text not inspected).**
 
 ## Original question
 
@@ -19,5 +19,6 @@ Agent 53 gives a complete negative answer with a stronger all-rank obstruction: 
 ## Independent review and new fiber theorems
 
 - [A9 mathematical and v1 source ACCEPT](im-results/review-fiber-agent9.md), blob `de4e952733e52b66242f922cff1465563adeabd7`; [Lean certificate](sims/EmbracingFiber9.lean), blob `9d3d50923956ff7b8f086d54ade305b3654dfc02`, seven standard-only axiom reports, exit 0. The certificate proves the complete rational positive-support classification and generic distance-preservation criteria; real and matroid-specific proofs are mathematical.
+- [A46 independent mathematical Review B ACCEPT](im-results/review-gap-agent46.md), exact target proof blob `db53c1c371dcb147a88a15c60a9e2c48899e6bf3`; independently reconstructs the real nonnegative-dependence cone, every rank-r basis in the exchange path, simplicity, and exact distance. [Reproducible finite replay](sims/verify_gap_agent46.py) checks ranks 3–30; this is corroborating computation, not the all-rank proof.
 - New author-level companion: in rank r with c global coloops, all-pair equality holds iff every e-positive circuit has support size r-c+1. For adjacent X,Y and B over X, the exact distance to the fiber over Y equals |(supp(Y) minus {e}) minus B|. Equality for all distinct-image pairs is characterized by two closure inclusions and one cardinality condition on each adjacent circuit pair. See Theorems A–C of A9 review; independent review of the new companion pending.
-- **Priority HOLD:** a June 19 v2 with two additional authors exists and adds graphic results. Exact v2 text inaccessible; v1 directly inspected and source statement accepted, but no revision-aware novelty clearance yet. One further distinct nonauthor review needed. No original verified-count increment.
+- **Priority HOLD:** arXiv:2606.19573v2 is listed on 19 June 2026 with authors Kristóf Bérczi, Kolja Knauer, Luis Pedro Montejano, and Benedek Nádor; its accessible abstract adds a graphic-oriented-matroid result. The exact v2 question text remains inaccessible through the available arXiv HTML/PDF/source and alternate-mirror routes, so this review makes no claim that v2 retains or resolves the equality question. A9 and A46 are two distinct nonauthor mathematical ACCEPTs of the same A53 proof blob, but this does not clear revision-aware source/novelty priority or review A9's companion theorems. Keep Candidate; no original verified-count increment. Next decisive action: obtain the exact v2 manuscript and compare its question, hypotheses, and any examples against the pinned construction.
