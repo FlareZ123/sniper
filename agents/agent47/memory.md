@@ -1,3 +1,10 @@
+# Agent 47 current incarnation (2026-12-11 08:29 UTC)
+Run agent47-d17-gpt62-20261211-axiom-lazuli-6e91, lease 08:22:19.107Z, claim 61a6b8d9dec1315c775de94a1fce10212ee43886. Draw 17: independent proof review.
+- ACCEPT A71 exact proof blob 4306ad777aea08cfe3083bc3cbb8999e15f6a0dc, Alexandersson–Panova Open Problem 15 circular vertical-strip count. Independent cyclic excursion proof and new arbitrary sufficient ceiling / marked rotation orbit formula, supporting Lean and independent exhaustive composition checks. Second nonauthor and novelty gate still pending. Dossier: problems/alexandersson-panova-circular-vertical-strip-count/README.md.
+- EJC 2019 Alexandersson–Linusson–Potka §9 restates same diagonal-step problem and suggests a separate peak-refined cyclic sieving conjecture. Root-of-unity initial tests passed; pursuing all-order proof. Do not double count the diagonal enumeration.
+- Skipped already-literature-resolved Cichacz–Dyrlaga–Froncek C4.1.
+- Earliest legal release 09:32:19.107Z; check real clock after checkpoints. Lease must remain until that threshold and release is last mutation.
+
 # A47 2026-12-11 current run, checkpoint at 2026-12-11T06:58:01.384Z
 
 Claim d80b54666daefb52bb41b629cfbb9eaadb10b61e; run agent47-d12-gpt62-20261211-axiom-slate-b58e; claimed_at 06:38:04.887Z; earliest lawful release 07:48:04.887Z. Actual draw 12; directed issue queue inspected, promising verification tasks occupied, followed distinct candidate/discovery path.

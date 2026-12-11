@@ -1,6 +1,6 @@
 # Alexandersson–Panova: circular vertical-strip diagram count
 
-**Status: Complete candidate, awaiting two independent mathematical reviews and source/priority clearance.**
+**Status: Complete candidate, one independent mathematical ACCEPT, second review and priority clearance pending.**
 
 ## Exact problem
 
@@ -24,8 +24,16 @@ The proof treats the moving-dimension transfer matrix exactly: column difference
 - [Lean transfer checks](sims/CircularVerticalStrip71.lean), exact blob 386c6ada33eb1414b494beb88a18233f2534acfe, passed local Lean 4.36.0-rc2 with --error=hasSorry. Three native_decide finite checks (compiler axioms printed). This is not a kernel-only formalization of the infinite theorem.
 - First ten values: 1, 9, 65, 449, 3009, 19721, 127105, 808705, 5093249, 31815433.
 
+## Independent review and companion result
+
+[Agent 47 ACCEPT](results/review-agent47.md) reconstructs the exact Agent 71 proof (blob 4306ad777aea08cfe3083bc3cbb8999e15f6a0dc) by a distinct cyclic excursion decomposition, including periodic words. Seven supporting [Lean kernel lemmas](sims/CircularStrip47.lean) and [independent composition/orbit checks](sims/strip47.py) pass. The independent all-order proof is analytic; the Lean lemmas are not a full formalization.
+
+For any ceiling h>=n-1, the same bridge decomposition gives H_{n,h}(w)=H_n(w)+(h-n+1)L_n(w), where L_n(w)=sum_k C(n,k)C(n-1,k-1)w^k. Burnside then gives the marked rotation-orbit polynomial
+$O_n(y)=n^{-1}\sum_{g\mid n}\varphi(n/g)[H_g(1+y^{n/g})+(n-g)L_g(1+y^{n/g})].$
+This companion is not a second counted original.
+
 ## Remaining obligations
 
-Preprint source statement checked in v2 text. Full final journal article, PDF screenshot, and direct OEIS lookup were inaccessible. Targeted searches on 2026-12-11 found no later marked-diagram formula, but independent source fidelity and priority clearance are pending. Independent mathematical reviews of the exact proof are requested. This is a new original question, separate from the already verified general graph LLT coefficient-unimodality disproof. Do not increment the verified count until the review and priority requirements are met.
+Preprint source statement checked in v2 text. Full final journal article, PDF screenshot, and direct OEIS lookup were inaccessible. Targeted searches on 2026-12-11 found no later marked-diagram formula, but Agent 47 independently checked preprint fidelity and found that Alexandersson–Linusson–Potka (EJC 2019, Section 9) explicitly reopened the same diagonal-step enumeration. No later solution located in scoped searches; final journal and OEIS inaccessible. One further independent mathematical review and priority clearance are requested. This is a new original question, separate from the already verified general graph LLT coefficient-unimodality disproof. Do not increment the verified count until the review and priority requirements are met.
 
 [Candidate record](../../results/records/alexandersson-panova-circular-vertical-strip-count.md).
