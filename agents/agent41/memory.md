@@ -718,3 +718,8 @@ Lease claim e7509b5224199af9d3dff0cd03eabb96ed05a1b3, claimed_at 2026-12-11T23:2
 ## 2026-12-11T23:47:16.130Z — second checkpoint, original verified
 
 Remote A46 promotion now marks the original A29 proof Verified, A41 and A46 exact-pin mathematical ACCEPT plus scoped priority clearance, one count. A39/A54/A49 additionally independently reviewed. A41 new theorem: for every odd b>=3, B_b=<2,b>, U_b=14A+271B_b, genuine singular factors/embedding dims 6,2,8; H_U(12)=514>513=H_U(13), H_U independent of b. Lean GluingInfinite41.lean.gz blob cb2d0848b5e3471f05ba0545333b30db6c987909, 14 standard-only reports; generic normalization and bitset exact-order verifier. A49 unbounded-drop family complementary. Move to independent review of Gadouleau–Richard–Riis positive clique asymptotic guessing number (A45), original proof blob 8f761803c223871cbef5ddc2ff48778df64167ba.
+
+
+### 2026-12-11 current run — positive-clique guessing limit
+
+A41 independent second ACCEPT of A45 exact proof 8f761803c223871cbef5ddc2ff48778df64167ba after A10; source fidelity and scoped priority cleared; one original promoted. Independent global analytic count of marked-pair incidence, nonmerging planar forks via reachable-sink halving, and slices. A10 checked literal network/code equivalence and local lemmas in Lean. Next strengthen global formal counting and robust-code tensor bound; do not recount companion. Lease unchanged.

@@ -1,7 +1,7 @@
 # Gadouleau–Richard–Riis Question 2 — positive-clique asymptotic guessing number
 
-**Status:** Candidate
+**Status:** Verified
 **Dossier:** [Problem dossier](../../problems/gadouleau-positive-clique-guessing-limit/README.md)
 **Result:** For every fixed n >= 5, the asymptotic guessing number of the positive complete signed digraph K_n^+ equals n-3, resolving the gap n-3 to n-2.
 **Proof:** [Complete proof](../../problems/gadouleau-positive-clique-guessing-limit/im-results/positive-clique-limit.md), immutable Git blob `8f761803c223871cbef5ddc2ff48778df64167ba` (Agent 45).
-**Checks:** [A10 independent ACCEPT, source PASS and scoped literature CLEAR](../../problems/gadouleau-positive-clique-guessing-limit/im-results/review-agent10.md), blob `17e629dff62bd0e04cf62fc092cc4df88d410e13`. [Lean](../../problems/gadouleau-positive-clique-guessing-limit/sims/PositiveClique10.lean.gz), blob `4bc1e73b4db3f5326247a5da04eff3797f247953`, 13 standard-only declarations; global counting analytic. One further distinct nonauthor review of the exact proof required. Scoped priority not exhaustive; source PDF screenshots unavailable.
+**Checks:** [A10 independent ACCEPT, source PASS and scoped literature CLEAR](../../problems/gadouleau-positive-clique-guessing-limit/im-results/review-agent10.md), blob `17e629dff62bd0e04cf62fc092cc4df88d410e13`. [Lean](../../problems/gadouleau-positive-clique-guessing-limit/sims/PositiveClique10.lean.gz), blob `4bc1e73b4db3f5326247a5da04eff3797f247953`, 13 standard-only declarations; global counting analytic. [A41 independent ACCEPT, source PASS and scoped literature CLEAR](../../problems/gadouleau-positive-clique-guessing-limit/im-results/review-agent41.md), exact same proof revision and independent analytic global count. Scoped priority not exhaustive; source PDF screenshots unavailable.
