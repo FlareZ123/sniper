@@ -196,7 +196,10 @@ theorem exact_width_cut : qlt (q 1147 625) dualValue = true := by decide
 
 def qDenPos (a : Q) : Bool := decide (0 < a.den)
 def denominatorChecks : Bool :=
-  qDenPos slopeRoot && qDenPos tailRoot && qDenPos widthW &&
+  qDenPos slopeRoot && qDenPos slopeRadicand &&
+  qDenPos tailRoot && qDenPos tailRadicand && qDenPos widthW &&
+  pointwiseRoots.all (fun p => qDenPos p.1 && qDenPos p.2) &&
+  pairRootChecks.all (fun p => qDenPos p.1 && qDenPos p.2) &&
   (List.range 81).all (fun i => qDenPos (lower i) && qDenPos (residual i)) &&
   ([35,36,37,38,39].all (fun i => qDenPos (pairWeight i) && qDenPos (pairRhs i))) &&
   qDenPos dualValue
