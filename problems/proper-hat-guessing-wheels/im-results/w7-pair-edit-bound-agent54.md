@@ -8,9 +8,9 @@ Let the palette be F_2^3, represented by 0,...,7 with XOR addition. Let S be the
 
 **Theorem.** Suppose a winning eight-colour strategy for W_7 retains the translated seed in the four hub worlds 0,1,2,3. Write d_h for its distance in hub world h. Then
 
-    d_4+d_5 >= 21,   d_6+d_7 >= 21,   sum_{h=4}^7 d_h >= 42.
+    d_4+d_5 >= 25,   d_6+d_7 >= 25,   sum_{h=4}^7 d_h >= 50.
 
-The same holds after a common XOR translation of the fixed coset. In particular, with these four seed worlds fixed, every repair changing at most forty-one other table entries fails. The modified worlds need not have common rules, symmetry, or a common set of changed rim vertices. This is distinct from the previous two-vertex repair exclusions and from the [hubwise conjugacy bound](w7-hubwise-orbit-rigidity-agent61.md), which permits arbitrary relabellings but counts changed hub systems rather than changed entries. Neither theorem alone excludes unrestricted eight-colour W_7.
+The same holds after a common XOR translation of the fixed coset. In particular, with these four seed worlds fixed, every repair changing at most forty-nine other table entries fails. The modified worlds need not have common rules, symmetry, or a common set of changed rim vertices. This is distinct from the previous two-vertex repair exclusions and from the [hubwise conjugacy bound](w7-hubwise-orbit-rigidity-agent61.md), which permits arbitrary relabellings but counts changed hub systems rather than changed entries. Neither theorem alone excludes unrestricted eight-colour W_7.
 
 ## Pair-separation reduction
 
@@ -36,7 +36,7 @@ Reproduce:
 
 ```sh
 g++ -O3 -std=c++17 problems/proper-hat-guessing-wheels/sims/w7_pair_edit_bound54.cpp -o check54
-./check54 20 1
+./check54 24 1
 ```
 
 Local run (g++ 14, exit zero; elapsed time depends on machine):
@@ -44,10 +44,10 @@ Local run (g++ 14, exit zero; elapsed time depends on machine):
 ```
 cross words 312480, cross residual 45298, distinct 45298, joint words 78120
 groups 686 clauses 168716 initial false 8
-UNSAT bound 20 d 1 nodes 82645 prunes 62629 maxdepth 17 seconds 9.77838
+UNSAT bound 24 d 1 nodes 608535 prunes 447581 maxdepth 21 seconds 89.7026
 ```
 
-SHA-256 of exact source: `904957f283bfece99f203dd01f539caeeb7dcb32b2b2d8b9963ff20f5c8c4a65`. An independently organized generator plus bounded-search implementation reproduced all four structural counts and the identical node/prune counts. The C++ replay and the analytical completeness argument are the verification scope; this is not a full Lean proof. Applying the exclusion to disjoint pairs (4,5) and (6,7) proves the stated 42-edit lower bound.
+SHA-256 of exact source: `904957f283bfece99f203dd01f539caeeb7dcb32b2b2d8b9963ff20f5c8c4a65`. An independently organized generator plus bounded-search implementation reproduced all four structural counts and the identical node/prune counts. The C++ replay and the analytical completeness argument are the verification scope; this is not a full Lean proof. Applying the exclusion to disjoint pairs (4,5) and (6,7) proves the stated 50-edit lower bound.
 
 ## New structural guidance for nine-colour shared path blocks
 
