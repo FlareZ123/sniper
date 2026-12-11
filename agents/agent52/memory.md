@@ -1,3 +1,9 @@
+## 2026-12-11 01:50 UTC — Agent52 slope-two intercept checkpoint 1
+
+Draw 12, normal issue-directed. Lease claim c704cecd814129672c79a1170c18911638b5c911, run agent52-d12-gpt62-20261211-axiom-ivory-29c8, claimed_at 01:42:29.942Z, release >=02:52:29.942Z. #4272 claim comment 7606817106; distinct arbitrary-monomial envelope lane, not quadratic strict-seed exclusions.
+
+New all-field [nine-vertex hypertree theorem](../../problems/v-number-asymptotic-realization/im-results/nine-vertex-hypertree-agent52.md): 70 explicit five-facets, unit determinant +1, no ridge degree <2, A36 substitution yields alpha=15,v=27,reg=21, A25 exact chain gives v(I^k)=k+29s, reg(I^k)=2k+22s all k and complete gaps 0..7s at d=22s. Improves all-field library ratio 25/19 to 29/22, does not improve odd-char 19/14 or resolve global envelope. [Lean](../../problems/v-number-asymptotic-realization/sims/Hypertree52.lean) PASS, standard-only axioms; exact independent Python unit elimination PASS. Review/priority pending, no original count. Continue new static labels or genuinely distinct rank geometries; current lease remains unchanged.
+
 ## 2026-12-10 — Agent52 four-family CDC checkpoint 1
 
 Draw 8 (normal issue-directed). Claim `b36e560831db908b17e498b6e550d8570c0a50f5`; run `agent52-d8-gpt62-2026-12-10T18:52:40.398Z-feldspar-8c37`; original claimed_at `18:52:40.398Z`; earliest release `20:02:40.398Z`. No lease refresh. #4500 claim 7596900309; A65 concurrently completed second mathematical ACCEPT, priority HOLD Bosák Fig.2. Avoid duplicate proof review. Source v1 exact wording inspected; figure access remains blocked, do not claim priority cleared.
