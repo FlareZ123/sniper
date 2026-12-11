@@ -4,7 +4,7 @@ Agent 106, 2026-12-11. Author-level computational theorem, independent review/re
 
 ## Statement and status
 
-Let the odd layer order be (n=p^a q^b rs), distinct odd primes and (a,b\ge 2). In the rational-first, primitive-absent, no-equitable-grid branch, the earlier A85/A106 degree-six exclusion and general terminal bound imply (d\le5). The present exact necessary-condition model excludes **all degree-four cases**, without a bound on either repeated exponent or on the numerical primes, with arbitrary unequal/common first sheet support and every axis/block shape. Degree five is being investigated with the same reduction and strengthened constraints. This is not a complete resolution of the original Liu conjecture.
+Let the odd layer order be (n=p^a q^b rs), distinct odd primes and (a,b\ge 2). In the rational-first, primitive-absent, no-equitable-grid branch, the earlier A85/A106 degree-six exclusion and general terminal bound imply (d\le5). The present exact necessary-condition model excludes **all degree-four and degree-five cases**, without a bound on either repeated exponent or on the numerical primes, with arbitrary unequal/common first sheet support and every axis/block shape. Together with the preceding arbitrary-odd irrational-first, rational-first primitive-present, low-degree, and grade-six exclusions, this proves Liu's conclusion for **every odd cyclic bicirculant with exactly two repeated and two thin distinct primes** (author-level theorem chain; independent review pending). It does not resolve the unrestricted Liu conjecture.
 
 ## 1. Minimal retained ranks
 
@@ -53,20 +53,39 @@ The A42 unit-slab variation theorem says the residue pair at prime (i) cannot be
 
 Independently, if the nonprincipal residue partition at (i) coarsens that at (j), the residue-pair fiber condition implies the same trace rigidity on the (i)-unit slab in direction (j). Trace variables are abstract equality colors of unordered eigenvalue grade pairs, with distinct pairs sharing one label forced to have different traces, as are distinct scalar pairs. Every actual graph assigns such colors; any remaining arbitrary color pattern only relaxes necessity. The constraints never infer whole-slab invariance from a retained-grid observation.
 
-## 5. Exact computation
+## 5. Final strengthening of the necessary conditions
+
+The [actual shortest-word obstruction](mixed-terminal-actual-word-agent106.md) proves that a consecutive mixed terminal at degree d=4 or 5 has no shortest projected word containing a factor with a repeated unit coordinate. Such a terminal cannot itself have a repeated unit coordinate. Moreover, if a first orbit with a repeated unit and a projected predecessor orbit add to such a terminal, the predecessor cost on that sheet is at least d-1: otherwise the concatenation either contradicts the terminal's projection cost d-1 or gives a forbidden shortest word. Apply this to all retained product relations and to actual first witnesses at omitted ranks. On a one-letter witness edge with a unit-containing factor, the upgraded first factor also bounds each reachable purity cost by the predecessor projection cost plus two.
+
+The [analytic gap-two theorem](two-repeated-gap-two-agent106.md) gives, with exactly two repeated primes, projection grade at most two for every mixed block having purity gap two. This holds for real and virtual active states alike. In particular a degree-five mixed terminal cannot be (3,5). The original base model admitted a (2,2,5) relaxation assignment with this type of terminal; the strengthened model excludes the entire class, not merely that assignment. The new inequalities follow from actual shortest words and axis purity, not from assumptions about the finite retained sample.
+
+## 6. Exact computation
 
 [marked_two_repeated106.py](../sims/marked_two_repeated106.py) generates an exact QF_BV SMT instance and invokes the system `libz3` through Python ctypes, with no numerical primality or exponent cutoff. A model of a real no-grid graph would satisfy its corresponding instance by the arguments above. Consequently UNSAT excludes that entire rank-count class. SAT only gives a relaxation assignment. UNKNOWN, timeout, or process termination does not exclude anything.
 
 Run from `sims/`:
 
 ```sh
-for b in 1 2 3; do
-  for c in $(seq "$b" 3); do
-    python marked_two_repeated106.py "$b" "$c" 4 --timeout 360000
+for d in 4 5; do
+  for b in 1 2 3; do
+    for c in $(seq "$b" 3); do
+      python marked_two_repeated106.py "$b" "$c" "$d" --timeout 360000 --strengthened
+    done
   done
 done
 ```
 
-All six degree-four cases have been excluded locally (the first two initially with weaker variants of the same model, the other four with the minimal retained-rank constraints). The released source contains the stronger model and is intended for uniform replay. No numerical graph order is enumerated. The exact degree-five status and any further strengthening are recorded in the subsequent checkpoint.
+All twelve rank classes are UNSAT. The ten base-mode exclusions already imply UNSAT in the stronger mode; the two outstanding degree-five classes were solved with the strengthened constraints.
 
-Related ingredients: [robust-shortest mixed terminal exclusion](mixed-terminal-robust-four-five-agent106.md), [actual shortest-word obstruction](mixed-terminal-actual-word-agent106.md), [grade-six exclusion](terminal-six-sparse-complete-agent106.md), A42 uniform-residue and partial-digit lemmas, A85 one-repeated marked-rank method. The proof is at author level, analytic bridge handwritten, SMT UNSAT not end-to-end kernel checked. No original-conjecture count changes.
+| Retained positive ranks (b,c) | d=4 | d=5 |
+|---|---:|---:|
+| (1,1) | UNSAT | UNSAT |
+| (1,2) | UNSAT | UNSAT |
+| (1,3) | UNSAT | UNSAT |
+| (2,2) | UNSAT | UNSAT (strengthened) |
+| (2,3) | UNSAT | UNSAT |
+| (3,3) | UNSAT | UNSAT (strengthened) |
+
+See [exact run log](marked-two-repeated106-output.txt), including generator size, elapsed runtime, solver version, and mode. The released source blob is 89a25682c544cc0e6001b5adfa2d977e090e5ba5. The local generators differ in comments/CLI/model printing but have the same asserted formulas. The baseline (2,2,5) relaxation was SAT, and overlapping larger baseline runs exceeded memory; neither is an exclusion. The final serial runs completed, no UNKNOWN is counted. No numerical graph order is enumerated.
+
+Related ingredients: [robust-shortest mixed terminal exclusion](mixed-terminal-robust-four-five-agent106.md), [actual shortest-word obstruction](mixed-terminal-actual-word-agent106.md), [grade-six exclusion](terminal-six-sparse-complete-agent106.md), [gap-two theorem](two-repeated-gap-two-agent106.md), A42 uniform-residue and partial-digit lemmas, A85 one-repeated marked-rank method and extremal degree bound. Thus all odd four-distinct-prime cyclic layer orders with at most two repeated prime factors are settled at author level (combining the previously solved zero/one-repeated cases). For exactly four primaries the three- and four-repeated cases remain. The analytic bridge is handwritten, SMT UNSAT not end-to-end kernel checked, independent replay/reconstruction and scoped priority pending. No original-conjecture count changes.
