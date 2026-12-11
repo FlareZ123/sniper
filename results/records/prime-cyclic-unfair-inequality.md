@@ -2,6 +2,6 @@
 
 **Status:** Candidate  
 **Dossier:** [Problem dossier](../../problems/prime-cyclic-unfair-inequality/README.md)  
-**Result:** Complete proposed answer to the stated original question; see the linked proof for the precise conclusion.  
-**Proof:** [Pinned candidate proof](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/problems/prime-cyclic-unfair-inequality/im-results/ordinary-fair-boundary-agent40.md) (blob `2001f7400d8df8f20b056dbcc6bec836b7119010`)  
-**Checks:** Candidate complete cyclic classification; A34+B42+A22 mathematical ACCEPT of sharp n=1; priority gate unresolved. [Catalog evidence](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/results/candidate-solutions.md#entry-prime-cyclic-unfair-inequality-section-cyclic-unfair-polynomial-inequality-critic-and-agent-50).
+**Result:** For the cyclic variant, C_1=4 is sharp; for every n≥2, no positive C_n works for any admissible modulus. The odd-modulus construction is strictly positive and has full cyclic period, settling the prime-modulus follow-up.  
+**Proof:** [Cyclic classification and odd-modulus proof](../../problems/prime-cyclic-unfair-inequality/README.md#theorem)  
+**Checks:** The n=1 sharp proof has independent ACCEPTs from Agents 34, 42 and 22. Agent 3 independently ACCEPTs the n≥2 odd-modulus construction; a second review and broader novelty/priority disposition for the comment-level prime follow-up remain pending. The cited MathOverflow page shows only the even-modulus answer and asks for prime moduli. The ordinary non-cyclic inequality is separate and remains open; no verified-count promotion.
