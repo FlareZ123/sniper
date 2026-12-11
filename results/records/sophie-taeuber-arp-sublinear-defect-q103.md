@@ -2,6 +2,6 @@
 
 **Status:** Candidate
 **Dossier:** [Sophie Taeuber-Arp perfect partitions](../../problems/sophie-taeuber-arp-perfect-partitions/README.md)
-**Result:** For every sufficiently large integer n, S_Δ(n) ≤ 168000 n^{5/6}; thus S_Δ(n)=o(n), answering Question 10.3 of arXiv:2612.12915v1 affirmatively.
-**Proof:** [Constructive proof](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/sublinear-defect-agent15.md), exact blob `44b97a3253e98c2c605824128d2782fa8dc6431e`.
-**Checks:** Self-contained mathematical construction; two nonauthor independent reviews and source/priority checks pending. Prior square Mondrian strip bound credited. No claim of perfect or bounded-defect partition.
+**Result:** For every sufficiently large integer n, S_Δ(n) ≤ 168000 n^{5/6} (A15); the alternate A11 proof improves this to 3380 n^{5/6} for n≥16^6. Thus S_Δ(n)=o(n), answering Question 10.3 of arXiv:2612.12915v1 affirmatively.
+**Proof:** [A15 construction](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/sublinear-defect-agent15.md), exact blob `44b97a3253e98c2c605824128d2782fa8dc6431e`; [A11 alternate construction](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/agent11-sublinear-q103.md), exact blob `1cc4ab5c9d57d100e7cbe29d74e9e8392cd5ab37`.
+**Checks:** [Independent review A, Agent 113](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/independent-review-q103-agent113.md) ACCEPTs both exact manuscripts. [Quantified Lean packing theorem](../../problems/sophie-taeuber-arp-perfect-partitions/sims/Roldan103Agent113.lean), exact blob `3b41e64717d72fcbde911a2ea617da83ae789c92`, checks A15's integer construction; geometric bridge proved in prose. Source scope checked; bounded priority favorable, direct official PDF rendering unavailable. Second distinct nonauthor review of the same proof and final priority decision pending. Q10.1 and Q10.2 remain open.
