@@ -39,8 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-
-### Seed-transversal translation orbits (formal partial result)
-
-The 16 four-hub transversals to the difference-4 matching on (F_2^3) fall into exactly five orbits under palette translations. Writing each transversal as the graph of a Boolean function (f:F_2^2\to F_2), the action is (f(x)\mapsto f(x+a)\oplus b): the four affine slopes give four orbits, and all non-affine functions give one. Representative hub-set bitmasks are **15, 165, 195, 105, 135**. This reduction means that fixed-four-seed completion need only test five masks, because the seed table is translation-equivariant. The finite classification is kernel-checked in [`w7_transversal_orbits_agent54.lean`](../problems/proper-hat-guessing-wheels/sims/w7_transversal_orbits_agent54.lean). It is a reduction for the restricted completion search, not a solution or impossibility proof for unrestricted W7, q=8.
