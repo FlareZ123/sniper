@@ -31,7 +31,7 @@ def insertion_order(P):
 
 def B(h,w,n):return math.comb(h-w+n,n) if 0<=w<=h else 0
 
-def examine(u,v,h,ds,i):
+def examine(u,v,h,ds,i,return_deficit=False):
     P={}
     for a,b,d in ds:
         if weight(d)>h:continue
@@ -84,7 +84,7 @@ def examine(u,v,h,ds,i):
         if c==-d and val(forms2[a])==val(forms2[b]):continue
         if rank([f for k,f in enumerate(forms2) if k not in (a,b)])==R2-2:
             term_ok=True;break
-    return ok or term_ok,R,len(forms),last is not None
+    return D if return_deficit else (ok or term_ok,R,len(forms),last is not None)
 
 def run(h,trials,seed=222):
     rng=random.Random(seed);stats=Counter();audit=Counter()
@@ -103,5 +103,25 @@ def run(h,trials,seed=222):
         for r in res:audit[m,r]+=1
     print('h,trials,seed',h,trials,seed,'stats',sorted(stats.items()),'total',sum(stats.values()),'PASS')
     print('orientations passing',sum(v for (m,r),v in audit.items() if r[0]),'of',sum(audit.values()))
+def literal_check():
+    for h in (12,20,40):
+        rng=random.Random(222);count=0
+        for _ in range(100000):
+            u=tuple(rng.randint(-h,h) for _ in range(3));u+=(-sum(u),)
+            v=tuple(rng.randint(-h,h) for _ in range(3));v+=(-sum(v),)
+            if max(weight(u),weight(v))>h:continue
+            normal=cross(u[:3],v[:3]);A=normal+(0,)
+            if math.gcd(*normal)!=1 or len(set(A))!=4:continue
+            ds=directions(u,v,h)
+            if not generic(ds) or sum(weight(d)<=h for a,b,d in ds)<4:continue
+            sums={a*A[0]+b*A[1]+c*A[2] for a in range(h+1)
+                  for b in range(h+1-a) for c in range(h+1-a-b)}
+            D=math.comb(h+3,3)-len(sums)
+            assert all(examine(u,v,h,ds,i,True)==D for i in range(4))
+            count+=1
+            if count>=30:break
+        assert count==30
+        print(h,count,'literal hA comparisons PASS')
 if __name__=='__main__':
     for h in (20,40,80):run(h,15000)
+    literal_check()
