@@ -1,0 +1,16 @@
+{"m": 1, "exact": true, "roots": 0, "numerator": 0, "denominator": 1, "local": 0.0, "global12": 0.0}
+{"m": 2, "exact": true, "roots": 5, "numerator": 0, "denominator": 1, "local": 0.0, "global12": 0.0}
+{"m": 3, "exact": true, "roots": 5, "numerator": 0, "denominator": 1, "local": 0.0, "global12": 0.0}
+{"m": 4, "exact": true, "roots": 10, "numerator": 0, "denominator": 1, "local": 0.0, "global12": 0.0}
+{"m": 5, "exact": true, "roots": 10, "numerator": 10, "denominator": 243, "local": 0.0411522633744856, "global12": 0.49382716049382713}
+{"m": 6, "exact": true, "roots": 20, "numerator": -10, "denominator": 729, "local": -0.013717421124828532, "global12": -0.1646090534979424}
+{"m": 9, "exact": true, "roots": 45, "numerator": 170, "denominator": 2187, "local": 0.07773205304069501, "global12": 0.9327846364883402}
+{"m": 10, "exact": true, "roots": 50, "numerator": -70, "denominator": 2187, "local": -0.03200731595793324, "global12": -0.3840877914951989}
+{"m": 19, "exact": true, "roots": 170, "numerator": 123292520, "denominator": 1162261467, "local": 0.10607984821026506, "global12": 1.2729581785231807}
+{"m": 20, "exact": true, "roots": 205, "numerator": -59048870, "denominator": 1162261467, "local": -0.05080515157438322, "global12": -0.6096618188925986}
+{"m": 29, "exact": true, "roots": 420, "numerator": 8000967641390, "denominator": 68630377364883, "local": 0.11658055730703237, "global12": 1.3989666876843885}
+{"m": 30, "exact": true, "roots": 460, "numerator": -1346679824110, "denominator": 22876792454961, "local": -0.05886663642909269, "global12": -0.7063996371491122}
+{"m": 39, "exact": true, "roots": 775, "numerator": 495750220091387300, "denominator": 4052555153018976267, "local": 0.1223302833329918, "global12": 1.4679633999959016}
+{"m": 40, "exact": false, "roots": 800, "local": -0.06354977592390335, "global12": -0.7625973110868401}
+{"m": 59, "exact": false, "roots": 1750, "local": 0.12868439813417357, "global12": 1.544212777610083}
+{"m": 60, "exact": false, "roots": 1820, "local": -0.06895404454695529, "global12": -0.8274485345634635}
