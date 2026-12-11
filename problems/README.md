@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**403 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**403 open research dossiers · 195 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -10,6 +10,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Glazyrin–Pak — unit triangle dome diagonal obstruction](dome-boundary-diagonal-algebraic/README.md) | Awaiting verification | Author proof: valuation-finite wheel rank lemma (all residue characteristics), mod-2 chain boundary elimination, monic integer relation and complex all-pole polygon. Candidates [5.17](../results/records/dome-boundary-diagonal-algebraic.md), [5.7](../results/records/dome-boundary-diagonal-algebraic-q5-7.md), [5.9](../results/records/dome-boundary-diagonal-algebraic-q5-9.md). Independent review and source/priority pending. |
 | [Moscariello–Strazzanti Q4.4 — canonical reduction and type](positioned-semigroup-type/README.md) | Open for research | A37 partial theorem: t≤10 generally, t≤7 when the nonmultiplicity three-generator subsemigroup is symmetric, t≤4 when the largest Apéry element has a unique factorization. Exact pattern search; multifactorization case remains open. |
 | [Rossi P4.9 — complete-intersection semigroup Hilbert monotonicity](ci-semigroup-hilbert-monotonicity/README.md) | Open for research | A37 exact residue-frontier event formula and max-plus gluing decomposition; 85,821 generated CI cases tested with no decrease. Need all-gluing control or a counterexample; review pending. |
 | [Contact-simplex iteration — exact transverse rate and first integrals (MO 512943)](contact-simplex-iteration/README.md) | Open for research | Prior global convergence and monotonicity; author proof of exact q(D)^2 transverse spectrum, explicit center transport, exact vector rate and analytic retraction; edge-only quadratic approximation, finite closed-form invariants and companion review/priority open. |
