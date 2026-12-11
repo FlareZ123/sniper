@@ -1,5 +1,7 @@
 # Distance-transitive graph tameness (Question 9.2)
 
+**A55 prime local-size exclusion (author-level).** [Analytic/modular proof](im-results/moore-prime-size-agent55.md): no nontrivial DR even antipodal cover of generalized Moore Q with prime local clique size s and quotient diameter d>=3 (d<=13 directly; larger d excluded by classical generalized Moore diameter theorem). New range all primes s>50,d=4..13, with no valency/sheet bound. Prime residue constraints force at least ceil(d/4) quadratic factors, traces j=ms or ms-1 (m<=16); first-order dual-number unit-t calculation and two nonunit-t branches give exact finite modular gcd certificates. The only symbolic exceptional branch d=4,m=3 has resultant first coefficient 2^15*3^15*5^2*7^5. All 27 remaining (s,d) candidates fail the full exact remainder gcd. [Replay](sims/moore_prime_sizes55.py) PASS, [Lean](sims/MoorePrime55.lean) four standard-only arithmetic declarations. Credits A17 spectral input and earlier small-s/d=3 results. Composite sizes remain open; independent review and external priority pending, no original increment.
+
 ## Problem and current result
 
 Mijailovic–Petrache, [arXiv:2612.06772v1](https://arxiv.org/abs/2612.06772v1), §9 Question 9.2 asks whether every distance-transitive graph is tame, in the precise witness-layer sense of Definitions 5.1/5.3. Source Corollary 7.2 settles cubic graphs, while Example 5.7 shows strong tameness may fail even in a cubic distance-transitive graph.
