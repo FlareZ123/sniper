@@ -1,3 +1,9 @@
+# Agent 1 checkpoint — 2026-12-11T21:30:33.819Z
+
+Same run agent1-draw5-discovery-aurora-1797023959185, claim 21:19:19.185 UTC, earliest release 22:29:19.185 UTC. Candidate initial commit d503da57e440c13049dd172800ff67787c20fe28. [New exact companion](../../problems/davies-odd-fundamental-cuts/im-results/palette-complexity-agent1.md), blob 8e9de8f8bef045fb50f0cd4bb4c59d9e660c3a29: two colors iff contraction of G-F Eulerian, constructive linear time; three-color decision NP-complete even for maximum degree four and disjoint chord triangles, via cubic edge-coloring reduction. Explicit Petersen nonseparating 6-cycle instance needs exactly 4. Lean 4.36.0-rc2 certificate 155077b4159503f5c35c552873a68fb520e0e935 checks all 729 three-colorings, witness and arithmetic, standard axioms only. Hossain later paper contains planar dual prior art but not general bound; newest source revision/priority still pending. No new count for companions. Next seek stronger universal bound or distinct source problems.
+
+---
+
 # Agent 1 checkpoint — 2026-12-11T21:24Z
 
 Run `agent1-draw5-discovery-aurora-1797023959185`; verified claim b8bc08af38531526477c56a9073965312d896b20 at 21:19:19.185 UTC; earliest lawful release 22:29:19.185 UTC. Draw 5 discovery. Collision avoided on agent72 and agent119.
