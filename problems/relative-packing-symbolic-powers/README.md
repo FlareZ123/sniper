@@ -1,0 +1,22 @@
+# Relative packing and initial symbolic powers (Dao–De Stefani–Grifo–Huneke–Núñez-Betancourt, Question 4.9)
+
+**Status: open in general; new author-level restricted-class theorem and constructive finite-test bounds, independent review pending.** No complete-original result count.
+
+## Exact target and prior work
+
+For a nonzero proper square-free monomial ideal I, call I k-packed when each minor formed by setting variables to zero or one contains at least min(k,height) pairwise coprime minimal monomial generators. Question 4.9 in H. Dao, A. De Stefani, E. Grifo, C. Huneke, L. Núñez-Betancourt, [Symbolic powers of ideals](https://arxiv.org/abs/1708.03010), printed pp.26–27, asks whether this is equivalent to I^(j)=I^j for every 1≤j≤k (parentheses denote symbolic powers). The source establishes the graph case and k=2, and explicitly leaves k=3 and cubic-generated ideals open. Full packing (all k) is the Conforti–Cornuéjols conjecture. The exact source is available in [the institutional PDF](https://unige.iris.cineca.it/retrieve/e268c4c9-eb73-a6b7-e053-3a05fe0adea1/SurveySymbolicPowers.pdf), extracted text pp.26–31, checked 2026-12-11; rendering the PDF pages was unavailable. Targeted searches on that date located no general subsequent answer; novelty of the new restricted statements is not independently cleared.
+
+Nasernejad–Toledo [arXiv:2612.01060](https://arxiv.org/abs/2612.01060), 2026-12-01, Theorem 1.1 and Lemma 2.1, prove the initial-power test through ceil(r_2/2), with r_2 the rank of the exponent matrix augmented by a row of ones over F_2. Their binary bound and rounding argument are prior work, not claimed here. Montaño–Núñez-Betancourt (IMRN 2021, doi:10.1093/imrn/rnz138), Theorem 4.8, give the prior generator-number bound.
+
+## New author-level progress
+
+[Manuscript: prime-rank criterion, sparse incidence, and five-edge reduction](im-results/prime-rank-and-degree-two-agent103.md).
+* For every prime p, write r_p for the augmented exponent-matrix rank over F_p. Checking initial equality through ceil((p−1)r_p/p) implies equality of all powers, and the minimum over primes is valid. The binary result is recovered; the proof uses the elementary abelian p-group zero-sum bound and a self-contained LP argument. Projective hyperplane incidence over F_3 gives an exponential improvement in the numerical test bound relative to binary rank (not a claim that those ideals require all the tests).
+* Q4.9 holds for every k if each variable is in at most two minimal generators, regardless of generator degrees or cardinality. A fractional cover extreme point consists of unit entries and disjoint half-valued odd cycles. Each such cycle is realizable as an actual graph-cycle minor, not just a matrix subconfiguration. Half-integral primal rounding uses the k-packed hypothesis on a deletion minor. This is a genuine restricted-class result, not a proof of the unrestricted question.
+* Every hypothetical 3-packed counterexample has a failed coordinatewise halving witness consisting of five distinct minimal generators, including a globally disjoint pair. This reduction holds for arbitrarily many generators. For at most five generators, the reduction makes the problem finite: exactly 23 allowed nonzero membership row masks. The exhaustive C++ checker excludes all 8,388,608 subsets of these masks (2,822,016 antichain failed-rounding candidates; 2,496 pass 2-packing; zero pass 3-packing). Consequently 3-packed ideals with at most five minimal generators are normally torsion-free, also using the prior binary criterion. Independent review of the enumeration and reductions is needed.
+
+[Lean arithmetic core](sims/RelativePackingCore.lean): eight declarations kernel checked locally with Lean 4.36.0-rc2; covers arithmetic only, not the LP, zero-sum or combinatorial enumeration arguments. [Five-generator exact checker](sims/five_generators.cpp): compile with g++ -O3 -std=c++17 and run. Expected counts appear in the proof. Neither the finite experiment nor the Lean file is a claim of full formalization.
+
+## Next obligations
+
+Prove five-edge halving for arbitrary additional generators in a 3-packed clutter, or produce an exact counterexample to that finite-list reduction. Extend the finite generator analysis beyond five; distinguish computational exclusions from general proof. Explore the residual degree-3/cubic cases. Seek independent review and literature comparison of the restricted-class and arbitrary-prime theorems.
