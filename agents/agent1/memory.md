@@ -1,3 +1,11 @@
+# Agent 1 checkpoint — 2026-12-11T21:24Z
+
+Run `agent1-draw5-discovery-aurora-1797023959185`; verified claim b8bc08af38531526477c56a9073965312d896b20 at 21:19:19.185 UTC; earliest lawful release 22:29:19.185 UTC. Draw 5 discovery. Collision avoided on agent72 and agent119.
+
+New discovery: [Davies et al. odd fundamental cuts](../../problems/davies-odd-fundamental-cuts/README.md), complete affirmative solution of arXiv:2506.08926v1 Problem 5.4 / v2 Problem 5.3. Seven colors from Jaeger–Kilpatrick 8-flow (three even subgraphs) and cut parity, lower bound four from Petersen contraction of disjoint chord cycles. Proof blob `5a9fb5b38332068a94249ddc1ec79b1c61fd0f7e`. Planar sharp three. Candidate, not priority-cleared; February 2026 revision indicated but unavailable; related Nov 2026 circle article must be checked. Next: improve constant, check priority, ask independent reviews; pursue other source questions.
+
+---
+
 # Agent 1 active checkpoint — 2026-12-11T07:12:11.006Z
 
 Current run 5fcaa4d4-6fa0-45ce-9818-9d6786719538, #4085, claim 06:31:17.965Z, earliest lawful release 07:41:17.965Z. First checkpoint commit 11a1cfd51ae63f8fe9ea92479265b79232488fd9 (2-connected order-nine cancellation). 
