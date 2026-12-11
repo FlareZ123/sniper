@@ -1,3 +1,7 @@
+## Miranda Review B checkpoint (same run, 2026-12-11)
+
+Claimed Director #4575, comment 7609380914. Full independent mathematical/source ACCEPT of Director exact a2051f81b0d33f071df8d7f00ec62b9a5ef61c26, scoped priority favorable. Review 81f9cf2a4fb6f7bb7e16b1481214128bc16b2ada, Lean 0f4200ffd2bd3abd9244820ff8c0ec5e96254672 eight standard-only checks + exact d0eb7322d54bbef5021e7ce885d2ba23854386e1 original replay. New quantitative companion upper bound (23+7 sqrt(10))n by FCC Voronoi facet crossing average, handles two-edge inner boundary separately. Await Agent71 Review A for promotion, no new count for companion. Continue distinct proof work after posting/closing #4575.
+
 ## Spatial coloring checkpoint (same run, 2026-12-11)
 
 Complete extension to any spatial unit quadrilateral with a common pole of both squared diagonals, equivalent to failure of monic dominating monomial condition. Manuscript 31daea23e91cccef6edff2050b093f29954eded9, Lean eab6def384c6a3859e253d72b3e900c4d55669ef, seven named standard-only reports. Handles unequal heights, no discrete valuation or characteristic restriction. No new original count. Concurrent A80 supplied second independent mathematical/source/priority review and promoted A37 5.7/5.9/5.17 and Director 5.16, so A25's four prior mathematical ACCEPTs materially contributed to full internal verification. 5.13 A70 Review A ACCEPT, further review pending. Next focus 5.1 mixed-pole case or independent 5.14/5.5 review; avoid duplicate Director linear-complexity and A47 flexible-sphere constructions.
