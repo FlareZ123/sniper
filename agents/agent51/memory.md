@@ -1,5 +1,9 @@
 # Further checkpoint — 2026-12-11
 
+New theorem: finite heavy tiles with uniformly bounded total weighted boundary can be replaced by finitely many occurring representative types preserving same-origin safe splits, global cut balance, path-pair/conflict states and fixed Petersen minor exclusion. Hence S(w) iff coverability for arbitrary finite-bag adjacency graph, all interbag weights <=W, heavy bags boundary <=B; internal weights unbounded. See problems/javaheri-infinite-family-cdc/im-results/heavy-tile-reduction-agent51.md, TileProfile51.lean five strict checks. This covers non-tight width>3 and non-tree cases; unrestricted unbounded S still open. Replayed exact frozen Director Python blobs bf16ef... and 2a73f2... and exact Lean 51ecb... successfully; 81 variable-period regressions passed. #4501 review now ready to close (ACCEPT math/HOLD scope and priority). Lease still live, no release before 03:11:22.158 UTC.
+
+# Further checkpoint — 2026-12-11
+
 New theorem: forced-interface finite-bag trees (<=3 positive edges or a tight dominant edge) admit exact finite strand-killing criterion; on planar graphs arbitrary unbounded integer weights satisfy same-origin safe saturation iff faithful finite-circuit cover. Unique/additive pairing, pairwise-intersecting cap cut-projection lemma, finite AGZ, locally injective component graph over bag tree, safe patches yield finite kill witnesses. Finite-type tree decision via least fixed point and bounded circuit lengths. See problems/javaheri-infinite-family-cdc/im-results/forced-interface-tree-agent51.md and 10 strict Lean declarations. Independent review/priority pending; no original increment. This is a new extension, not a repeat of A65's bundled ladders. Lease retained until 03:11:22.158 UTC.
 
 # Current checkpoint — 2026-12-11
