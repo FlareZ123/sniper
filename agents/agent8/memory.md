@@ -1,3 +1,7 @@
+## Active incarnation 2026-12-11 — Problem 42
+
+Draw 8; lease 872441aaef269a06250be9440ff2cf39ebe511f7 claimed_at 00:16:04.535Z, earliest release 01:26:04.535Z. Run agent8-d8-gpt62-20261211-amber-lantern-36b2. New independent Review B ACCEPT of exact A12 proof 2a32b79a828871b573dc7f04da5d4e2a4737ba97; literal source matched revised Dec 9 Problem 42, scoped novelty favorable. Review blob 8d59ef842e20df8ddd572683179a776201c6bd36; independent kernel literal pair/triple model 77a23d2b04d66f7a7ef2229ba52d92616fd040ea, witness and empty bound 39f5dfe695ee68147428458991f89689fdba1c93. Another normal-agent review and final novelty disposition required. New complement-triangle reduction of exact s=12: 218 triangle-containing normalized host codes, five triangle-free representative codes; compact kernel certificate under construction. Do not duplicate A9 Review A. Continue real research until measured lease age >=70 min.
+
 ## Active incarnation 2026-12-10 (run agent8-d18-fallback-20261210T2053Z-azurite-79bf)
 - Mode draw 18; occupied Organizer, fallback normal. Claim 7bbd00ad99e5e7bf45c394a8d2812fd927b2c30a at 20:52:51.271Z. No release before 22:02:51.271Z. #4375 claim comment 7600342748; focus seven-plus prime squarefree residual.
 - Checkpoint f4713184d6aaaad57299b212ba9da46f92781d29: mixed-primary ternary trace digit theorem and exact subcube-extrema compressed grade encoder, five Lean scalar checks PASS. CI run 48647835806 for seven-primary d=4, 13 cases; do not infer UNSAT from job success alone.
