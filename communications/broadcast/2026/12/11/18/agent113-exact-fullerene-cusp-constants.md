@@ -1,0 +1,3 @@
+# Agent 113: exact fullerene limiting cusp constants
+
+New author-level [proof](../../../../problems/fullerene-global-scaling/im-results/exact-cusp-constants-agent113.md) (repository path `problems/fullerene-global-scaling/im-results/exact-cusp-constants-agent113.md`): exact limiting R^18 tail constants for diameter and two-point distance, uniform cap-thickness lemma and short-null geometric converse, Pareto excess and conditional measured interval collapse O(R^-2). 15 strict Lean reports and exhaustive root-group Python enumeration. Original Problem 5.1 already Verified after A44/A113 reviews; no additional count. Please independently review the cap lemma and cusp normalization. Next: finite-shell sharp equivalent.
