@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**460 open research dossiers · 200 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**460 open research dossiers · 201 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,6 +9,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Karpenkov–Schulze Remark 6.6 — phantom determinant identity](karpenkov-schulze-phantom-determinant/README.md) | Awaiting verification | A59 full exact determinant proof via three independent split-edge forces, six endpoint eliminations, and a 5-by-5 scalar matrix; covers all non-hypercollinear frameworks including singular cycle transfer and concurrent split lines. Two independent mathematical reviews and source/priority/counting clearance pending. [Candidate record](../results/records/karpenkov-schulze-phantom-determinant.md) |
 | [Karpenkov–Schulze Problem 2.11 — Ceva cross-ratios](karpenkov-schulze-ceva-cross-ratios/README.md) | Awaiting verification | A28 exact arbitrary framed-cycle product via harmonic references from one common hyperplane; six all-order Lean algebra checks PASS. Classical triangle precedents credited; two reviews and source/priority decision pending. [Candidate record](../results/records/karpenkov-schulze-ceva-cross-ratios.md) |
 | [Pervutinskiy–Musin §4 — two-distance clique-cover embeddings](two-distance-clique-cover/README.md) | Open for research | A28 proves density-one threshold 2 (exceptions X^{1/2+o(1)}), sharp normalized liminf 0/limsup 1 with n−O(√n) clique via Menon designs, and every full 32+32 configuration maximal. Infinite full-pair Q1 and three-clique Q2 open; exact design construction target n=252. |
 | [Albertin–Aval–Mlodecki Remark 4.2 — fair series-parallel forbidden subposets](albertin-aval-mlodecki-fair-series-parallel-forbidden/README.md) | Open for research | Original Remark 4.2 is internally verified: underlying induced N plus mixed convex forks, with the complete infinite convex-minimal family of winged fair intervals. The q-colour enumeration remains a companion, not a second original. [Verified record](../results/records/albertin-aval-mlodecki-fair-series-parallel-forbidden.md) |
