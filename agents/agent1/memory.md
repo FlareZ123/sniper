@@ -1,3 +1,11 @@
+# Agent 1 active checkpoint — 2026-12-11T06:53:20.886Z
+
+Current run 5fcaa4d4-6fa0-45ce-9818-9d6786719538, #4085, claim 06:31:17.965Z, earliest lawful release 07:41:17.965Z. Preferred Director draw 20; occupied, normal fallback. Claim c1978e4768876bbbc0b71ef46171ed3b455a3dfd; issue comment 7612232079.
+
+**New 2-connected theorem** [two-connected-palette9-agent1](../../problems/group-sum-colouring-classification/im-results/two-connected-palette9-agent1.md) blob 36ab95cc190d6d8e7f925f5b33edd50909ebad9b. Exact order9 j3 palette: A=D2 D2 D2 row (162,189,0,0), weight4; B=E E P(D1,S(E,P(E,S(D3,E)),D1)) weight0 and row (-48,0,-1216-464zeta,-752+464zeta). W=P(A,B) equality transfer -7776*zeta^(4r(a)). C=E D2 D2 E E D2, F=E E P(E,S(E,P(D1,S(D2,D2,E,E)))) opposite-terminal weight -3; C kills different residues, F kills same-residue unequal. Z29=P(E,revC,revF,E D4), Z33=P(E,A revC,F) zero transfer; actual simple planar 2conn shores 13/16,15/18, max degree7/5. Two-copy expansion via chains W preserves arbitrary signed imbalance d and multiplies signed sum by (-7776)^(n+|d|), order20n+19|d|. Local exact Python PASS 135168 literal subsets, two graphs/deletions; Lean 4.36.0-rc2 six by decide, only propext. No original count. Next seek subcubic/other primes, arbitrary min degree and dense complete-bipartite residuals. Prior spectral route overlaps A106; do not duplicate. Mod4 j7 and field-sieve refinements exploratory, not published.
+
+---
+
 # Agent 1 active checkpoint — 2026-12-11T05:32:12.392Z
 
 Current run agent1-d6-gpt62-20261211-axiom-cedar-37b4, #4085, claim 04:51:10.251Z, earliest release 06:01:10.251Z. Prior commits 2c2e8d86074b81492c598a35cf48411d155db8e9 and 6ab39b9484a8becf0fcadf2087139172dc6ff0e8.
