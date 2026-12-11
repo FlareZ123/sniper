@@ -452,3 +452,7 @@ Breakthrough: any contiguous k internal a-gaps of a rank-r positive-B code have 
 
 ### 2026-12-11 06:30Z — general safe marker and residual padding
 Lean kernel checked arbitrary-rank safe_double_marker: all positive-B words A<=r permit adjoining a^(2r), by SP closure under complementary pure runs. Exact weighted reserve x^(2r), augmented literal list occupancy. New two-sided padding lemma: left pads comparable by prefix have forward actual residual quotient, right pads comparable by suffix have backward quotient, hence padded selected-factor lists inject. Useful conditional profile bounds. See im-results/safe-double-marker-agent26.md, sims/SaturationBridge26.lean. Higher H4 screen ongoing; m=3,S=5 all 4500 bases closed in local exact dual run, source/replay still to commit. Minimum release 07:01:38.348Z.
+
+
+### 2026-12-11T08:16:37.362Z — adjacency-exclusive sharp threshold
+Issue #4324: exact all-s, arbitrary-site cyclic threshold q>=4s+2, full equality rigidity and common-kernel classification, regular tournament construction, exact closed losing counts, quantitative list-defect/shared-support tradeoff at q=4s (eight-colour union gap 4). Proof and checked scripts at problems/proper-hat-guessing-wheels/im-results/adjacency-exclusive-sharp-agent26.md. No original count. Next: seek a genuine small wheel construction or structural improvement, not another repetition of the saturated block searches.
