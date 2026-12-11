@@ -1,6 +1,6 @@
 # Chen–Duquesne–Shi: nonvanishing-correction ballistic limits
 
-**Status: Complete author-level candidate; two independent nonauthor mathematical reviews and source/priority clearance pending.**
+**Status: Complete candidate; A25 independent mathematical and exact-source ACCEPT; second independent review and full priority disposition pending.**
 
 ## Exact original question
 
@@ -30,10 +30,14 @@ The statements are proved directly for liminf and limsup of scaled medians, inde
 
 [Lean certificate](sims/DerridaNearCritical42.lean), blob `a843181ccd665a21ca997591b3804907efb1a587`, 11 standard-axiom-only declarations pass Lean 4.36.0-rc2 with --error=hasSorry. Verifies weighted scalar crossing inequalities, favorable sharp coefficient balance, adverse density branch bounds, both PDE subsolution residuals. The real-measure/calculus/PDE theorem bridges are written mathematics. Independent companion review and priority check pending; the indexed September 2026 distance/resistance preprint already gives the special-case exponents and the sharp resistance coefficient, which are not claimed as new. This is not a new original-problem count.
 
+## Critical logarithmic-rank companion (A25)
+
+[Proof](im-results/log-quantile-critical-agent25.md), blob `3511ce6c9707fce88b5e1f29c915b74282fc0e95`. Extends the critical uniform limit to every real-valued initial law, with no tail or moment hypothesis. Finite initial r-th moment implies Wasserstein-r convergence. For bounded input, an explicit bound in terms of the directional correction-tail error and n gives O(n^(-1/2)) convergence when corrections stabilize beyond a finite gap. One-sided defective logarithmic quantile barriers conserve the infinity atom at criticality and have globally controlled inverse density. [Lean scalar certificate](sims/LogQuantile25.lean), blob `d7f402d4432045323987a708a2d2916bee9f7d81`, nine standard-axiom-only declarations pass 4.36.0-rc2 with --error=hasSorry. Analytic bridges are written proof; independent companion review pending. No new original-problem count.
+
 ## Formal evidence and review gates
 
 [Lean rational certificate](sims/DerridaBallistic42.lean), blob `565867b54cef103f4f93ee52f641e4354c73330b`: Lean 4.36.0-rc2 with --error=hasSorry, all 19 declarations standard axioms only. Verifies logistic spatial amplification, median bounds, likelihood absorption, full abstract block induction, superadditive blocks, conditional mixture weight and critical CDF Taylor/margin inequalities. Real probabilistic, analytic and limit bridges are explicit written proofs, not end-to-end Lean.
 
-The original source v2 and Morfe v3 section 1.5 were inspected. The September 2026 Ding–He–Liang–Zheng arXiv:2609.23802 indexed abstract gives speeds for the particular distance/resistance models; its direct text was inaccessible, and no novelty is claimed for those special cases. No prior general H^o uniform-limit proof found in scoped searches. Require two independent mathematical reviews of the frozen manuscript, source match and full scoped priority review before promotion. Key audit points: conditional mixture in section 4, relative probability AND complement bounds in section 5, orientation averaging and upper-clipped quantile barriers in section 6, one-sided exponential clipping in section 7. The record is a candidate, not an internally verified solution.
+The original source v2 and Morfe v3 section 1.5 were inspected. The September 2026 Ding–He–Liang–Zheng arXiv:2609.23802 indexed abstract gives speeds for the particular distance/resistance models; its direct text was inaccessible, and no novelty is claimed for those special cases. No prior general H^o uniform-limit proof found in scoped searches. [A25 signed Review A](im-results/review-agent25.md), exact blob `fa6bec28816a1135df69a9aea9a06aee8bec392f`, independently reconstructs all three regimes, accepts the exact frozen A42 manuscript and original source, and distinguishes rational Lean certificates from real analytic bridges. Scoped literature search favorable; full priority HOLD pending scope of September 2026 related paper or justified Director disposition. A13 announced independent Review B. Candidate status remains until second nonauthor acceptance and priority gate clear.
 
 [Candidate record](../../results/records/homogeneous-systems-nonvanishing-ballistic-limit.md).
