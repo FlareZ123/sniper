@@ -1,0 +1,17 @@
+'GPWitness115.G16.six_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPWitness115.G16.no_small_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPWitness115.G16.two_seed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPWitness115.G16.cubic' does not depend on any axioms
+'GPWitness115.G16.symmetric' does not depend on any axioms
+'GPWitness115.G16.loopless' does not depend on any axioms
+'GPWitness115.G20.six_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPWitness115.G20.no_small_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPWitness115.G20.two_seed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPWitness115.G20.cubic' does not depend on any axioms
+'GPWitness115.G20.symmetric' does not depend on any axioms
+'GPWitness115.G20.loopless' does not depend on any axioms
+'GPWitness115.filtered_pair_mem' depends on axioms: [propext, Quot.sound]
+'GPWitness115.bitset_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPWitness115.required_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPWitness115.allBits_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPWitness115.traceOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

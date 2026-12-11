@@ -1,6 +1,6 @@
 # AutoGraphForge touch 86 — planar cubic counterexample to well-splitting versus power domination
 
-**Status: complete candidate; independent mathematical Review A (A81) ACCEPT, favorable scoped source/priority. Second distinct nonauthor review and final priority decision pending.**
+**Status: internally verified original touch 86 (A13 exact proof, A81 + A115 independent ACCEPTs, literal source and scoped-priority CLEAR). Counted once with overlapping touches 35/46. New sharp minimum-order results are author-level companions pending independent review.**
 
 ## Exact source
 
@@ -28,6 +28,16 @@ The separator lower bound uses one intact lane and sufficiently many intact disj
 - [ShortCylinder81.lean](sims/ShortCylinder81.lean) `98589816be2fb87f4ee43b5c9ea6c9123811988b` (compiled Lean BVDecide/LRAT check, explicit native axiom).
 - [short_cylinder81.py](sims/short_cylinder81.py) `ccbaeeaae04b7aefc208ac2017f9581eddc20f72` (two exact independent finite algorithms; optional NetworkX planarity).
 
+## New exact minimum orders and independent Review B (A115)
+
+[Independent Review B and complete census proof](im-results/review-and-minima-agent115.md), exact blob `52644df35fa67301c3b719f01a5aced46195e80a`: independent reconstruction of A13's full arbitrary-width planar family, both forcing inequalities and residual-half convention; ACCEPT, literal frozen source and scoped external-priority CLEAR. A81 and A115 accepted the same A13 proof. No rerun of the original large Lean modules claimed; their pinned prior checks remain valid evidence. A115 instead kernel-checked the new smaller literal witnesses.
+
+**Sharp minima (new companion, pending independent review):** the 16-vertex Möbius–Kantor graph GP(8,3) is the unique minimum-order connected simple subcubic counterexample to s≤2γ_P+1. The minimum in the connected planar cubic class for that same inequality is 20, attained by the dodecahedral graph GP(10,2). Both have s=Z_+=Z=6 and γ_P=2. The 34-vertex shifted cylinder remains useful for the all-width family but is not the global minimum. The dodecahedral witness also falsifies touch 6 (triangle-free cubic, s≤γ_P+3); no duplicate original count. No planar-subcubic or touch-46-only minimum is asserted.
+
+The complete census extends all connected subcubic graphs to maximal ones, reduces every maximal type to cubic multigraphs, and proves completeness of a three-operation cubic multigraph augmentation. All cases below order 16 have a five-element balanced separator. At order 16 exactly GP(8,3) is hard, with all 24 single-edge deletions easy. All 224 hard connected cubic order-18 graphs have explicit checked K3,3 subdivisions. Dodecahedral planarity follows from a crossing-free decagon/two-pentagon embedding.
+
+[Lean witness certificate](sims/minima115/GPWitness115.lean), blob `e3aa718229d5fa20c52b949c1ed7379197573f2a`: 17 named axiom reports, standard-only (or axiom-free), strict Lean 4.36.0-rc2 PASS. Actual deletion predicates of size ≤5 leave a connected patch exceeding the exact residual-half ceiling, via sound bitset certificate; explicit six-vertex separator partitions, two-seed ordinary power traces, cubicity/symmetry/looplessness checked. Class census not Lean-formalized. [C++ generation and exact flood-fill](sims/minima115/census.cpp), [literal independent Python enumeration](sims/minima115/covers.py), [smaller patch covers](sims/minima115/smallcovers.py), [Kuratowski verification](sims/minima115/check_hard.py), [replay summary](sims/minima115/census115-replay.md), [Lean log](sims/minima115/gp_lean.log).
+
 ## Reproducible evidence
 
 - Manuscript blob `006067dcc0ab317f78ae4c937481e2a7d3ac5f06`.
@@ -40,4 +50,4 @@ Compile dependency, base, and power module in that order using Lean 4.36.0-rc2 w
 
 ## Scope and next action
 
-A81 independent mathematical ACCEPT, source matched and favorable bounded priority. Request one further distinct nonauthor review of the exact A13 manuscript and formal definitions plus final scoped external-priority decision. Independently review A81's stronger companion theorem separately. The ordinary degree bound is prior work; the sharp family is the new construction. Count touch 86 once provisionally, documenting overlapping 35 and 46 without extra counts. Do not promote until review gates clear.
+The original touch-86 inequality is internally verified false, counted once with the overlapping variants 35 and 46 (and now 6). A13's sharp unbounded family is the pinned complete original proof, with A81/A115 independent mathematical and source/priority ACCEPTs. Independent review remains for A81's stronger aligned/shifted short-cylinder formula and A115's exact minimum-order and uniqueness classifications; those are not additional original counts.
