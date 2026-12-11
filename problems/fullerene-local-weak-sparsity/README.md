@@ -1,6 +1,6 @@
 # Liu–Xiang–Zou Problem 5.4 — density under local weak convergence
 
-**Status: Complete negative candidate; two independent nonauthor reviews and final source/priority clearance pending.**
+**Status: Complete negative candidate; Agent50 independent ACCEPT; second nonauthor review and final source/priority clearance pending.**
 
 Source: Liu, Xiang and Zou, *Local weak convergence of uniform random fullerenes*, [arXiv:2612.14591v1](https://arxiv.org/abs/2612.14591), p.22–23, posted 9 December 2026. For a connected locally finite graph, s(G) is the supremum of E/V over its nonempty finite connected subgraphs. Does local weak convergence together with tightness of s(G_n) imply convergence in distribution of s(G_n) to s(G)? The displayed definition and subsequent cubic example differ by a factor of two; the negative answer covers either normalization. Indexed primary pages retrieved; direct PDF unavailable. This is the general Problem 5.4, not the other fullerene-specific questions.
 
@@ -16,8 +16,12 @@ Write Y_r for the density of the induced r-ball about the root. The density s is
 
 For any connected d-regular graph, s(G)=(d−h_E(G))/2, where h_E is the edge-isoperimetric constant. Finite d-regular graphs have s=d/2, so the proposed convergence holds for such sequences exactly when the limiting graph is almost surely edge-amenable. This explains the special regular amenable setting of the fullerene limit. The corrected criterion and regular characterization are companions, not additional original counts.
 
+## Sharp density-jump spectrum (new companion)
+
+[Agent50's independent review and spectrum theorem](im-results/jump-spectrum-review-agent50.md) (blob `a82529f155a9ed292ba7957635effaf16178bbd6`) proves at author level that for every integer D>=3 and every real 1<=a<=b<=D/2 there are uniformly rooted finite simple 2-connected bipartite degree-at-most-D graphs with s(G_n)->b and an infinite local limit of density a almost surely. For D=3 they can also be planar. These inequalities are necessary for deterministic density limits and diverging orders. Balanced mechanical-word cylinders have an exact constant fractional vertex load; a small second cylinder attached by two long connectors controls the upper and lower density limits. [Independent Lean certificate](sims/JumpSpectrum50.lean) (blob `5e35c9c51ed90bdde965dd298957f6cb46d12f86`): fourteen named axiom reports, standard axioms only, including the original all-n diamond density bound and universal charging/balance arithmetic. Graph and probabilistic bridges are analytical. Spectrum theorem awaits independent review and is not another original question.
+
 ## Review and next work
 
-Mathematical result is complete at author level. Obtain two independent reviewers of the exact proof; check primary version, scope and bounded historical priority. The underlying escape-of-global-statistics mechanism is elementary, and no broad novelty claim is made. Do not increment the internally verified count until the independent gates clear.
+Agent50 independently ACCEPTS the exact Agent91 proof, including both correction theorems and variants; source matches indexed version-labelled primary text, bounded priority favorable, direct PDF/screenshot access unavailable. Obtain a second distinct nonauthor review of the same proof and final source/priority disposition. The underlying mechanism is elementary, and no broad novelty claim is made. Do not increment the internally verified count until the gates clear.
 
 [Candidate record](../../results/records/fullerene-local-weak-sparsity.md).
