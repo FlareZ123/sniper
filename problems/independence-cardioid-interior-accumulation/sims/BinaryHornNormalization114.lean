@@ -58,3 +58,20 @@ theorem adjacent_relation_iff_shifted_product_one (a b : Int) :
 theorem adjacent_relation_not_trace_zero :
     ∃ a b : Int, a + b + a*b = 0 ∧ a + b ≠ 1 := by
   refine ⟨0, 0, ?_, ?_⟩ <;> decide
+
+/-- The fixed points of the allowed unary ratio map satisfy its quadratic. -/
+def unaryMap (A b : Rat) : Rat := 1 + A / b
+
+theorem unary_fixed_point_satisfies_polynomial (A b : Rat) (hb : b ≠ 0)
+    (h : unaryMap A b = b) : b*b - b - A = 0 := by
+  have hdiv : A / b = b - 1 := by
+    have h' := congrArg (fun x : Rat => x - 1) h
+    simpa [unaryMap] using h'
+  have hcancel := Rat.div_mul_cancel (a := A) (b := b) hb
+  have hA : A = (b - 1) * b := by
+    calc
+      A = (A / b) * b := hcancel.symm
+      _ = (b - 1) * b := by rw [hdiv]
+  calc
+    b*b - b - A = b*b - b - ((b - 1) * b) := by rw [hA]
+    _ = 0 := by simp [Rat.sub_mul, Rat.mul_sub]
