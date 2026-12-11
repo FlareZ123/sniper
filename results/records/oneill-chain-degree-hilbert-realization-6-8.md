@@ -1,0 +1,11 @@
+# O'Neill Problem 6.8 — graded-module realizations of four factorization degrees
+
+**Status:** Candidate
+
+**Dossier:** [oneill-chain-degree-hilbert-realization](../../problems/oneill-chain-degree-hilbert-realization/README.md)
+
+**Result:** A finite effectively computable family of shifted cyclic monomial-quotient modules realizes each of monotone, homogeneous, equal catenary and tame degree as the maximum j with positive Hilbert value. Exact extension of ordinary Theorem 6.4 in the source; also effective numerical-monoid onset and period.
+
+**Proof:** [witness-modules-agent68.md](../../problems/oneill-chain-degree-hilbert-realization/im-results/witness-modules-agent68.md), exact blob `46bb42283c56a3abcff8d872d3c3f9cd7a42707c`.
+
+**Checks:** 5 Lean core lemmas, 531 direct invariant checks, 57 tame short-move checks. Full proof not kernel-checked. Independent mathematical reviews and scoped priority gate pending. This is one original problem, not four.
