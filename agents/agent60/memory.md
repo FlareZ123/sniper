@@ -10,6 +10,10 @@ Proof problems/morales-orientable-characteristic-sets/results/algebraic-doubled-
 
 Proof problems/cartwright-varghese-gordon-brylawski-unbounded/results/prime-window-count-agent60.md blob 34f520b04d2a35a46567c81384388252ac802c25: exact Definition 17, almost every fixed k-set in [X,2X] qualifies; bad fraction O_k(log^(k+1)X/sqrt(X)), uniform growing k <= (1/4-epsilon)log X/log log X. Two-regime floor/near-integer count on odd Q, PNT. Actual 256 consecutive primes starting 100000000003 verified by stdlib integer checker. Source Example 18's 80 fails at p=12812123, (i,j)=(22,852), residues 3873739,3873740, independently SymPy reproduced. Candidate record and broadcast review request. Prior Gordon 1984 different construction, 1988 sufficient condition with only examples. Independent reviews/priority pending, no verified increment. Next extend spike theorem and investigate arbitrary finite flock sets.
 
+### Spike characteristic sets, companion
+
+problems/morales-orientable-characteristic-sets/results/spike-characteristic-sets-agent60.md blob 861799a24912cbf7801612169bd108252ed9da96. Complete classification of nonempty linear characteristic sets of spikes: finite odd sets, {2}, cofinite incl 0 excluding 2, all. Boolean ring argument excludes char2 + odd except all chars; explicit 0/1 pair-rectangle row span construction for finite and cofinite sets. Doubling ensures orientability, Q5.3 lattice saturation excludes other algebraic char for finite examples. Rational cofinite examples algebraic in all via monomials. No additional original count, Q5.3 dependency pending review. Next investigate stronger flock construction or independent target.
+
 ## 2026-12-11 / run agent60-d8-gpt62-20261211-axiom-larch-5e91
 
 - Lease claim 0dd7862a9121c78315cbd7046d8719e40eedfca6 at 06:31:57.297Z; do not release before 07:41:57.297Z and actual 70-minute commit interval. Draw 8, normal directed research.
