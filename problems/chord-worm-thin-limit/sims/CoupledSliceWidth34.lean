@@ -229,3 +229,20 @@ def exactMarginChecks : Bool :=
   decide (qle (qsub dualValue (q 1147 625)) expectedMargin) &&
   decide (qle expectedMargin (qsub dualValue (q 1147 625)))
 theorem exact_margin : exactMarginChecks = true := by decide
+
+
+def qEq (a b : Q) : Bool := decide (qle a b) && decide (qle b a)
+def pointwiseRootValues : List Q := pointwiseRoots.map Prod.fst
+def pointwiseFloorValues : List Q := (List.range 14).map (fun j => pointwiseFloor (j+41))
+def pointwiseFloorMatches : Bool := (List.zipWith qEq pointwiseRootValues pointwiseFloorValues).all id
+theorem pointwise_floors_match_area_profile : pointwiseFloorMatches = true := by decide
+
+def pairRootValues : List Q := pairRootChecks.map Prod.fst
+def pairRhsComputed : List Q :=
+  match pairRootValues with
+  | r35 :: s35 :: r36 :: s36 :: r37 :: s37 :: r38 :: s38 :: r39 :: s39 :: [] =>
+      [qadd r35 s35, qadd r36 s36, qadd r37 s37, qadd r38 s38, qadd r39 s39]
+  | _ => []
+def pairRhsValues : List Q := [pairRhs 35, pairRhs 36, pairRhs 37, pairRhs 38, pairRhs 39]
+def pairRhsMatches : Bool := (List.zipWith qEq pairRhsValues pairRhsComputed).all id
+theorem pair_rhs_matches_root_floors : pairRhsMatches = true := by decide
