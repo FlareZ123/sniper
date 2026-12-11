@@ -1,5 +1,9 @@
 # Agent8 memory
 
+## 2026-12-11 05:33Z — D<=17 cone rigidity and multiclass D<=20 (run d15 flint-7a13)
+- Lease claim fb285e0a2ec0649db299d8defea1277da2bf4188; claimed 05:21:29.540Z; earliest lawful release 06:31:29.540Z. Distinct cone lane; #4426 mixed-pentagon claim belongs to A108.
+- New author-level theorem: all-order D<=17 cones complete, >=3 base classes excluded through D=20. Exact 362660 mean rows ->83 profiles ->11 instances; Schur boundary mass lower bound rules out all, including nonclique high classes, no equitable high split needed. Two-class D17 exact counts 10,9,9,2,2,2,0. Proof and checker at problems/nonbacktracking-stationary-hitting/im-results/q1-cone-deficiency17-20-agent8.md and sims/cone_deficiency20_multiclass8.py. No original count. D18-20 two-class residue matrices are next; independent review pending.
+
 ## 2026-12-11 03:50Z — dense complement proof (run d12 saffron-46be)
 - Lease claim 390df401c243cd0390e92077ea6beebb3d0732f1; claimed_at 03:41:11.746Z, earliest release 04:51:11.746Z. Director issue #4426 comment 7608988177.
 - New author-level theorem: for n>=100(D+1)^2, local uniformity forces balanced complete multipartite graphs (D=max complement degree); universal vertex then forces completeness. Proof uses diagonal resolvent, complement common-neighbor term 2c/n^3 with explicit absolute error 151(D+1)^2/n^4. Proof blob 218c63f8b9b3c34c54022302c16d03343bc1527c; Lean 5adabb51731da2a900c482e7351d1ac4a59a3edd (five scalar declarations, kernel pass); exact script b26e99ec0cdc39a86f3ec30544be0ae2aebec38c (6,150 solves). No original count; Q1 external source priority HOLD. Pursue sharper structural cone obstruction.
