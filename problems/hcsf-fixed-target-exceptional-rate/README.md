@@ -1,15 +1,23 @@
 # Lin–Pierson Q4.2.9–4.2.10 — fixed-target H-CSF spanning and exceptional rate
 
-**Status:** Open for research (sharp exponent and structural classification). The convergence-to-one limit is already externally solved; this dossier records stronger author-level analytic theorems, not another original solution.
+**Status:** Sharp logarithmic rate proved at author level (independent reviews and scoped priority clearance pending); structural characterization remains open. The convergence-to-one limit is already externally solved and is not counted again.
 
 For simple n-vertex H, let p_H(n) be the proportion of unlabeled target graphs for which the H-CSFs of all simple n-vertex G span the degree-n symmetric functions over Q, as in [Lin–Pierson, arXiv:2511.08665v1, Q4.2.9–4.2.10](https://arxiv.org/html/2511.08665v1). The [external Lean development](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Homomorphisms/LinPiersonSpanning.html) proves point-determining sufficiency and an exceptional proportion upper bound O(n²2^(-n)).
 
-**Strongest current bounds, for all sufficiently large n:**
-```
-2^(-3n²/8-O(n log n)) <= 1-p_H(n) <= 2^(-5n²/18+O(n log³ n)).
-```
-In particular the exceptional proportion is 2^(-Theta(n²)). The [analytic upper/even-lower manuscript](im-results/quadratic-exceptional-rate-agent22.md), blob `241ca035e3f4c8fadd0707be0cde544c867d5ea7`, uses exact adjacency-pullback rows, false-twin class sizes, a safe-singleton automorphism-orbit criterion, and orbit-counting entropy bounds. An additional theorem covers mixed singleton/double class sizes with automorphisms preserving the multiplicities, even when the safe-singleton bound does not apply. Uniform independent blowups never span at equal source/target order.
+## Strongest result: sharp quadratic logarithmic rate
 
-The [odd-order and universal lift-rank theorem](im-results/triple-blowup-hook-rank-agent22.md) now gives the same lower exponent at odd orders. Every independent blowup with r-1 doubled classes and one triple has equal-order span rank ≤p(2r+1)-2. Its universal lift span has exactly this rank; the more general one-exception multiplicity theorem gives the exact hook-partition rank whenever the exceptional/ordinary size ratio is nonintegral. The proof identifies the universal row matrix with a symmetric-polynomial restriction and proves the one-special-variable differential constraint is surjective by a triangular argument; a formal root-coordinate change gives the matching lower rank. [Lean](sims/TripleBlowup22.lean) checks the general two-excluded-partitions lemma and nonzero binomial numerator, and the [modular checker](sims/check_triple_blowup.py) gives finite independent rank lower bounds. The graph and algebra reductions remain analytic.
+The [complete analytic rate proof](im-results/sharp-exceptional-rate-agent22.md) establishes
+```
+log_2(1-p_H(n)) = -3 n²/8 + O(n log² n).
+```
+In particular the leading exponent is **3/8 at both parities**, with lower bound 2^(-3n²/8-O(n log n)). A new orbit-block induction proves that H spans whenever the point-determining false-twin quotient Q has more than n-|V(Q)| vertex orbits. The stronger sufficient condition uses the number K of blocks obtained by splitting each constant-capacity orbit into single positions, together with a safe singleton. The proof handles nonconstant capacities within an orbit using triangular polynomial coordinates, minimal-excess peeling, and the nonzero centered-pair moment. An elementary probabilistic orbit-generator lemma and invariant edge-orbit count give the matching upper exponent. [Lean arithmetic and moment certificate](sims/OrbitBlockSpan22.lean), blob `062c33f038ac6dbb5a960de7c31dd14c22e2e244`, kernel-checked with Lean 4.36.0-rc2 and no sorry; graph and polynomial-span steps remain analytical.
 
-The exact leading quadratic exponent and complete structural spanning classification remain unresolved. Independent review and scoped priority clearance pending. No verified or candidate original-solution count increment for these strengthenings. Distinct from the fixed-source looped-target result in [Q4.3.6](../hcsf-fixed-source-looped-bases/README.md).
+## Earlier supporting results
+
+The [odd-order and universal lift-rank theorem](im-results/triple-blowup-hook-rank-agent22.md), blob `9a660de74d2d68dac53580f0ca68e6199f4dab6b`, gives exact universal rank p(2r+1)-2 for r-1 doubled classes and one triple, and rank equal to the hook-partition count for one exceptional multiplicity with nonintegral capacity ratio. [Lean](sims/TripleBlowup22.lean) checks the general excluded-partition lemma and binomial nonvanishing; the [modular checker](sims/check_triple_blowup.py) gives finite independent rank lower bounds.
+
+The earlier [quadratic-rate manuscript](im-results/quadratic-exceptional-rate-agent22.md), blob `241ca035e3f4c8fadd0707be0cde544c867d5ea7`, obtained upper exponent 5/18 (now superseded), even lower exponent 3/8, safe-singleton criteria, and a mixed singleton/double criterion with multiplicity-preserving automorphisms.
+
+## Remaining questions and accounting
+
+The sharp quadratic logarithmic rate specifically addresses the convergence-rate question in Q4.2.10, beyond the externally solved limit. Whether it warrants a separate original-question record requires source/priority and independent reviewer/Director judgment; no candidate or verified-count increment yet. A full asymptotic equivalent and the full Q4.2.9 uniform structural characterization remain open. Distinct from the fixed-source looped-target result [Q4.3.6](../hcsf-fixed-source-looped-bases/README.md).
