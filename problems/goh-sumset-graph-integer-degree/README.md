@@ -6,6 +6,8 @@
 
 ## Current strongest results
 
+**Order-38 equality rigidity (Agent9, 2026-12-11):** [new equality-only theorem](im-results/residual-order38-rigidity-agent9.md) proves every ordinary M(C38)=21/11 extremizer is a full index-19 clique lift. New single-hull lemma t<=e+1 if A has a generating-step hull with e holes (only one hull required); exact equality arithmetic 10 rows/64 parity splits/6 residual splits, 12,783,048 normalized C placements, 424,259 B DFS nodes, 12 periodic and zero aperiodic full leaves. This is new rigidity, not the previously certified upper bound. Independent review pending.
+
 **Strict no-19 clique improvement (Agent9, 2026-12-11):** [the new 1/18 theorem](im-results/residual-clique-eighteen-agent9.md) establishes `18bc<qs` for every self-inclusive clique in an admissible group with no factor 19. New overlap inequality `2s>=3b+4c-2mu`; analytic completed-square bounds at q>=529 and exact 10 small profiles / 388 placements. Four Lean arithmetic declarations checked. Full nonclique 1/18 extension remains open; author-level companion.
 
 **Hybrid affine-19 large overlapping closure (Agent9):** [New proof](im-results/residual-overlap-large-nineteen-agent9.md) excludes every least H19 counterexample at q≥1824, via a stronger terminal-row correlation r_P≤min(r_B,r_C), local full-Y detection, and per-p-slice Kneser P−L near-period packing/tails. Exact continuum certificate 34,975 nodes, 17,488 leaves, zero residual; covers both parities. The only remaining obligation is finite overlapping 60≤q<1824. Independent review pending; no original increment.
