@@ -1200,3 +1200,7 @@ Accepted A79 exact two-valued proof blob 4a4c0368604535aedf8b62c02d9d356072d28b1
 
 ## 2026-12-10 17:26 UTC — cost-309 directed checkpoint
 CI 48598071520 successful, exact checked ledger f49e1713d2c07d6519d65d70a27aae0876e7cc0d, 282 new distinct supports 358..639, 204,826,328 LRAT proof actions. Now 636/1479 checked, total exclusions 148236/184541, at most 36305 remain. Third branch holes 322,327,354,356. Fourth-and-holes workflow d5edf2679f9b091243da6db9efcf2000f71ce132 dispatched; 640..911 with 48s per support (20 shards), four hard holes cutoff 9 and 480s each. Continue math while it computes. No global optimum or new original count from partial work. Lease unchanged.
+
+
+### 2026-12-11 current run, overlap checkpoint
+The affine least-counterexample domain has q<1000. Pinned A37 exact cover changed only T: 16637 nodes/8319 leaves, zero bad. 32/33 non-twice-prime composite orders closed; q323 leaves (83,63,230),(83,64,230). Full S parity fiber impossible (q>=200 analytic; finite 69038 splits zero). See residual-affine-overlap-agent9.md. Continue finite twice-prime closure, use self-inclusive integer hull lemma and stronger direction/energy checks. The prime-fiber scalar sieve is running locally; it is not yet a full theorem.
