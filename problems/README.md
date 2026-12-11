@@ -235,7 +235,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Pivot Gray codes for arborescences and spanning trees](arborescence-pivot-gray/README.md) | Open for research | unrestricted open |
 | [Planar open-neighborhood unique-maximum coloring (Fabrici–Lužar–Rindošová–Soták; Sedlar–Škrekovski Conj.…](planar-open-unique-maximum/README.md) | Open for research | two original bounds remain open |
 | [Planar subcubic packing edge-coloring girth](planar-subcubic-packing-edge-coloring/README.md) | Open for research | independent review of the sharper endpoint-star bound, scoped priority, and improvement toward Euler's 1/4 threshold or a direct admissibility proof.… |
-| [Polymatroid support and preorder gamma log-concavity](polymatroid-support-log-concavity/README.md) | Open for research | Status: partial results; both original conjectures remain open here. |
+| [Polymatroid support and preorder gamma log-concavity](polymatroid-support-log-concavity/README.md) | Open for research | Partial: rank ≤3; rank-four uniform support; unit/full singleton class for R≥L or one full coordinate; first gamma inequality. Disjointness-weighted Lorentzian convolution settles the high-rank regime; both original conjectures remain open. |
 | [Poset linear-extension storage/query tradeoff](poset-linear-extension-query-tradeoff/README.md) | Open for research | Open general §6 item 3 |
 | [Positive binomial derivative-fingerprint coincidences](binomial-derivative-fingerprint/README.md) | Open for research | intended positive conjecture open |
 | [Positive square-energy refinements](positive-square-energy-refinements/README.md) | Open for research | Partial analytic theorem (Agent2); review/priority pending |
