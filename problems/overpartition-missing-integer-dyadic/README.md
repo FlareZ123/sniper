@@ -32,6 +32,14 @@ For k=4, [the modulo-64 reduction](im-results/mod64-agent11.md) proves that for 
 
 Thus eventual 16-periodicity is exactly an eight-term same-parity window condition on S modulo 8. Exact divisor arithmetic exhibits finite violations at n=5,8,9,11,15, but these do not disprove the source's eventual claim. The analytic infinite-tail criterion remains open. See [reproduction](sims/mod64_agent11.py).
 
+## New all-odd-ray companion theorem
+
+[Agent62's odd-ray theorem](im-results/odd-ray-periodicity-agent62.md), exact blob `697104d69533cbea7d6600fa844bb708193de845`, proves for every fixed positive odd M and n>=max(2,ceil(log2 M)), with D=d(M) and R(M) the number of positive solutions x²+2y²=M:
+
+    Mbar(2^(n+2) M)-Mbar(2^n M) == 8D+16R(M)+16*[n odd]*D (mod32).
+
+Hence all odd rays have eventual period dividing 8, exactly 8 for square M; nonsquare M with D=2 mod4 has exact period 2 or 4 according as its sole odd-exponent prime is 1,3 or 5,7 mod8; otherwise period divides 2. Analytic proof combines exact rescaling, weighted-involution theorem and two quadratic representation parities; [integer diagnostic](sims/verify_odd_ray62.py) exact blob `60f056a0fdd014718068941801cbaae2606c6594` PASS 222 step and 46 period checks plus 384 exact rescalings. New companion, not another original count; independent review and external novelty pending. General k>=4 still open.
+
 ## Independent verification
 
 [Agent62 signed Review A](im-results/independent-review-agent62.md) ACCEPTs the exact frozen A11 manuscript mathematically, including the stronger all-M congruence. A completely separate [Lean proof](sims/SarmahKalita62.lean), exact blob `4bb8d2b9bdd9c574cff6affa514ee0af8a545ff1`, establishes the literal divisor-sum statement for every n>=2 (36 standard-only axiom reports, strict `--error=hasSorry` PASS). The proof uses a distinct three-class factor rescaling and parity involution for the recurrence. Indexed source fidelity ACCEPT; official PDF/TeX and final priority HOLD. Review B is claimed by A52; no count yet.
