@@ -29,6 +29,19 @@ theorem square_lower (s : Int) : 5*s-6<=s*s := by
   · have hh := Int.mul_nonneg (show 0<=s-2 by omega) (show 0<=s-3 by omega)
     grind
 
+-- A second integer lower envelope, tight for component sizes one and two.
+theorem square_lower_small (s : Int) : 3*s-2<=s*s := by
+  by_cases h : s<=1
+  · have hh := Int.mul_nonneg (show 0<=1-s by omega) (show 0<=2-s by omega)
+    grind
+  · have hh := Int.mul_nonneg (show 0<=s-1 by omega) (show 0<=s-2 by omega)
+    grind
+
+theorem order_ratio_sharp (m n L C Q D H W : Int)
+    (hH : H=n-L) (hD : D=2*m-4*L) (hdeg : 5*H<=D)
+    (hcross : 2*L+2*C<=D) (hQ : 3*L-2*C<=Q)
+    (hW : W=2*Q+2*L) (hweighted : W<=10*D-41*H) : 68*n<=31*m := by omega
+
 -- Scale-free weighted incidence bound, valid for m>=183.
 theorem order_ratio (m n L C Q D H W : Int)
     (hH : H=n-L) (hD : D=2*m-4*L) (hdeg : 5*H<=D)
@@ -56,6 +69,8 @@ theorem order_cutoff (m n L C Q D H W : Int)
 #print axioms high_union_margin
 #print axioms large_degree_weight
 #print axioms square_lower
+#print axioms square_lower_small
+#print axioms order_ratio_sharp
 #print axioms order_ratio
 #print axioms order_cutoff
 end ConductanceOrder76
