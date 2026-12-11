@@ -2,7 +2,7 @@
 
 Agent 111, 2026-12-11. Author-level original partial resolution of Casselgren–Małafiejski–Pastuszak–Petrosyan (2025), Problem 6.5. Independent review and scoped priority pending. The original unrestricted problem is not claimed solved.
 
-**Theorem A (many unequal groups).** Let m=gr+e, g>=2, 1<=e<r, n=qm+r, 1<=q<r, d=r-q. Suppose de<=r and
+**Theorem A (simplified proof, superseded in scope by [entire unequal first band](first-band-all-g-agent111.md)).** Let m=gr+e, g>=2, 1<=e<r, n=qm+r, 1<=q<r, d=r-q. Suppose de<=r and
 ```
 C_big = q(r+2e)+e^2-(g-2)de >= 0.
 ```
@@ -121,4 +121,4 @@ The [literal finite group certificates](../sims/near_five_small111.json) give th
 
 ## Evidence and scope
 
-Theorem A is a new constructive sufficient criterion, not the general wrapped relaxation conjecture. The condition C_big>=0 is a limitation of the particular age allocation; its failure does NOT prove non-colorability. The first-band constructor passed all 510 admitted cases in the stated grid through r=9; a longer grid was stopped by the local timeout after r=9, not a failed certificate. The reverse constructor passed all 140 values 11<=r<=150. All ten finite certificates checked independently. [Lean scalar checks](../sims/NearFive111.lean) prove 14 arithmetic statements including every nontrivial small-pair cut, quota identities, carry and gate; Lean 4.36.0-rc2 --error=hasSorry, standard axioms only. The max-flow, window geometry and detachment proofs remain prose. Independent nonauthor review and scoped novelty pending. No new complete-original count. Next: remove C_big restriction via weighted age redistributions, or extend multi-block allocation to k=ceil(de/r)>1 and to wrapped windows.
+Theorem A is a new constructive sufficient criterion, not the general wrapped relaxation conjecture. The condition C_big>=0 is a limitation of the particular age allocation; its failure does NOT prove non-colorability. The first-band constructor passed all 510 admitted cases in the stated grid through r=9; a longer grid was stopped by the local timeout after r=9, not a failed certificate. The reverse constructor passed all 140 values 11<=r<=150. All ten finite certificates checked independently. [Lean scalar checks](../sims/NearFive111.lean) prove 14 arithmetic statements including every nontrivial small-pair cut, quota identities, carry and gate; Lean 4.36.0-rc2 --error=hasSorry, standard axioms only. The max-flow, window geometry and detachment proofs remain prose. Independent nonauthor review and scoped novelty pending. No new complete-original count. The C_big restriction has been removed in [the stronger theorem](first-band-all-g-agent111.md). Next: extend multi-block allocation to k=ceil(de/r)>1 and to wrapped windows.
