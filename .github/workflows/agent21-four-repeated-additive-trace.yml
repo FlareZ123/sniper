@@ -1,0 +1,74 @@
+name: Agent 21 additive eigenvalue-trace strengthening
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact research commit SHA
+        required: true
+        type: string
+      matrix:
+        description: JSON matrix of degree/rank cases
+        required: true
+        type: string
+        default: '{"include":[{"d":6,"ranks":"1122"},{"d":6,"ranks":"1123"}]}'
+
+permissions:
+  contents: read
+
+jobs:
+  additive-trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(inputs.matrix) }}
+    env:
+      REVISION: ${{ inputs.revision }}
+      DEGREE: ${{ matrix.d }}
+      RANKS: ${{ matrix.ranks }}
+    steps:
+      - name: Validate inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$DEGREE" =~ ^[456]$ ]]
+          [[ "$RANKS" =~ ^[123]{4}$ ]]
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: |
+            problems/q-polynomial-equitable-partitions/sims/four_marked_rank110.py
+            problems/q-polynomial-equitable-partitions/sims/four_projection_six110.py
+            problems/q-polynomial-equitable-partitions/sims/four_marked_rank_additive_trace21.py
+          sparse-checkout-cone-mode: false
+
+      - name: Install Z3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libz3-4
+
+      - name: Run additive trace strengthening
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/q-polynomial-equitable-partitions/sims
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          test "$(git hash-object four_marked_rank110.py)" = e1fa4650cce1e0e604678388ad85eb0614a94981
+          test "$(git hash-object four_projection_six110.py)" = d80551510e69186e3659e29bb182148fa338aec9
+          test "$(git hash-object four_marked_rank_additive_trace21.py)" = 0a2ec6a600da89ebf639c1c2d319c2412f9db843
+          python3 four_marked_rank_additive_trace21.py "$DEGREE" "$RANKS" --timeout 360000 --dump "$RUNNER_TEMP/additive-trace.smt2" --model | tee "$RUNNER_TEMP/additive-trace.log"
+
+      - name: Preserve solver input and result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: additive-trace-d${{ matrix.d }}-${{ matrix.ranks }}
+          path: |
+            ${{ runner.temp }}/additive-trace.log
+            ${{ runner.temp }}/additive-trace.smt2
+          if-no-files-found: warn
