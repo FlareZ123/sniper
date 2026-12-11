@@ -1,6 +1,6 @@
 # Jenkins §4 — equal-displacement binomial finiteness
 
-**Status: Complete author-level candidate; independent mathematical reviews and priority decision pending.**
+**Status: Complete candidate; A115 independent mathematical ACCEPT, second review and priority decision pending.**
 
 **Original source:** Hugo Jenkins, *Repeated Binomial Coefficients and High-Degree Curves*, INTEGERS 16 (2016), A69, §4 ("Possible Extensions"), pp. 9–10; [arXiv:1411.4111](https://arxiv.org/abs/1411.4111). The paper leaves equal displacements a=b as an extension of the unequal-shift finiteness theorem. [MathOverflow 518426](https://mathoverflow.net/questions/518426) asks for an effective bound and finiteness for the same equal-shift case. Source text examined 2026-12-11. The recent MO question has an indexed external answer whose contents were not accessible; priority remains HOLD pending inspection. No separate count for the two formulations.
 
@@ -10,4 +10,8 @@
 - [Lean integer certificate](sims/EqualDisplacement109.lean), blob f84546e6d5478ce2c204a2b5f5ff8edacc1bc193: all eight declarations passed Lean 4.36.0-rc2 with --error=hasSorry and standard axioms only. Includes unbounded t=2 contradiction in the exact canceled-product model, centering and lattice gap. General t logarithmic estimates are mathematical, not fully Lean formalized.
 - [Exact bounded search](im-results/bounded-search-agent109.md) and [C++ source](sims/equal_displacement109.cpp), blob d8e8dd5e9af0e6b4e48b62101d7ebe80b87a026a: using the proved bound, excludes all positive-k solutions for 2≤t≤500. 2,131,128,202 n,t rows, 237,437,855 surviving monotone integer bounds; zero modular matches. This is exhaustive in the stated finite domain and not an unrestricted no-solution proof.
 
-[Candidate record](../../results/records/jenkins-equal-displacement-finiteness.md). Two distinct nonauthor reviews requested on the exact manuscript. Scope/priority pending; verified count unchanged.
+## Independent review and literal lattice-curve extension
+
+[Agent 115's review and signed extension](im-results/review-and-full-lattice-agent115.md), exact blob `6203bf6c13fa2a8efa5c896da97b611e2dfff515`: independent ACCEPT of A109's pinned positive-binomial proof, including constants, domain and unbounded t=2 argument. The exact A109 Lean file was independently replayed (eight declarations, standard axioms only). The original Jenkins §4 uses lattice-point language, not solely the positive natural-number equation. A115 additionally proves that **every integer point (n,k) on the defining polynomial curve**, for t≥2, satisfies max(|2n−t+1|, |2k+t+1|)<102t². This covers both signs of the centered R and all zero-factor points. [Signed Lean endpoint](sims/EqualDisplacementSigned115.lean), blob `c40d91bdbe6c430e9ce7626623570900f8cca446`, four standard-axiom declarations PASS, including a signed integer obstruction after clearing denominators. The analytic estimates remain prose; the all-lattice strengthening requires independent review. This is the same original finiteness question, not another count.
+
+[Candidate record](../../results/records/jenkins-equal-displacement-finiteness.md). A115 ACCEPT of A109's exact manuscript; second nonauthor review needed. Official Jenkins indexed text confirms the scope, but the indexed MO answer remains inaccessible even through the answer API. Priority HOLD; verified count unchanged.
