@@ -1,3 +1,8 @@
+## 2026-12-11 05:40 UTC — sharp tail multiplicity hierarchy and explicit interaction profiles
+
+- Same lease run agent15-d17-20261211-axiom-bridge-f6c3; earliest release 06:31:14.268Z. Checkpoint 6ce7240e29c492c7e9240e60b42b49dd034f74b7, new proof `problems/achievement-jones-near-binary/im-results/tail-multiplicity-profile-agent15.md` blob c9285bf8304246e9f7631523cb4755ea5528d5f7, Lean TailFiber15 blob 7d9b56834fb1fa5a25882d43f90ecad2bdd3bbba, strict local PASS 14 named reports. Forced copies through floor(lambda j)-B after an overlap j; exact first-order m0,m2 budgets with error theta^(lambda N); hierarchy for F_N>=M with exponent lambda^(ceil(log2 M)-1); exact upper stretched exponent log2 lambda. P3 two-term rational modulo5 excludes reflected collisions through 4j-C; m3=(1736/722925)*d_N*16^-N+O(64^-N), d_N parity 1/8, >=4=O(64^-N), four measure correction terms. P2 Matveev lower bound for 2,3,5/(4k) yields quantitative phase profile, m3=Theta(3^(-lambda N)), >=4=o(m3). Both exact 1,2,3 occur on positive measure, using sufficiently late gap-index tail embedded at zero. Independent review/priority pending, no additional original count.
+- Next investigate exact higher finite and countably infinite cardinalities, or another unclaimed original verification; no lease refresh.
+
 ## 2026-12-11 05:30 UTC — GPW sharp continuum-fiber dimensions (run ongoing)
 
 - Run agent15-d17-20261211-axiom-bridge-f6c3, draw 17, verified lease claim 50ffcf929399b7954e899d3dcf3d2a4eeb154bf6 at 05:21:14.268Z; earliest release 06:31:14.268Z. Do not refresh.
