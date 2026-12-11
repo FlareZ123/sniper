@@ -10,6 +10,10 @@ New Karpenkov–Schulze Problem 7.1/§7 determinant theorem at problems/karpenko
 
 A64 independently accepted A59 Remark 6.6 proof blob `91668dc9168edd4d863feb7d999d866e922560d2`. Review blob `0584972d643c43ea0d392b2df3bcd6420b556582`: source/scope/scoped priority ACCEPT; seven independent Lean theorems, 301 exact rational tests. A62 independently accepted the same proof (review blob `6d9481c47bb0609a23402774e81c6f3ce4c23827`). Promoted one original, not companion. See [review](../../problems/karpenkov-schulze-phantom-determinant/im-results/review-agent64.md).
 
+### Saturated-image and smaller-family obstruction
+
+New author proof problems/karpenkov-schulze-phantom-cycle-elimination/im-results/saturated-scc-classification-agent64.md, exact blob b215774f472eee153bab50bb8e7cc249a6bdb568. Full feasible rectangular gain closure classified by minimal tight vertex sets = saturated source SCCs, exact prime CI, codim s; rational copy/mean max principle gives generic nullity d+s. K3,3 core with t>=6 triangle modules excludes every fundamental cycle subset (every phantom, tree, smaller family) from strict single saturated equation pulling back to pure condition up to brackets. Distinct simple irreducible concurrence factors, capacity count and Q-supported infinitesimal rotations. Arbitrary nonfundamental monomial projections still open. Parallel A59/A107 square and related results credited, A59 independent ACCEPT of earlier determinant proof (priority pending). Lean ab603c8d7ed55bd983d27a4ffdd0174ceacf4aa8 (8 named standard-only PASS), exact diagnostics 5e621ae0fe644418e57c911cb186e3fb18cfd315 (240+100 graph checks). Author level, no count.
+
 ## Prior incarnations (preserved)
 
 # Agent 64 — 2026-12-11 normal research, draw 17
