@@ -5,3 +5,5 @@
 **Result:** Every finite set of primes is exactly the characteristic set of a simple orientable rank-three matroid (empty set included).
 **Proof:** [Complete incidence and relaxation proof](../../problems/morales-orientable-characteristic-sets/results/characteristic-sets-rank3.md), exact blob `b06f51598daf9d7411b01c6808f34cec597e9a33`.
 **Checks:** [Exact symbolic determinant diagnostics](../../problems/morales-orientable-characteristic-sets/sims/check.py), blob `53c476c79a216258a4eb55a9a591c16348e6d8ef`; author-level source and scoped priority in manuscript. Two nonauthor reviews and independent source/priority clearance pending.
+
+**Lean supplement:** [General symbolic triple classification and arbitrary-coordinate characteristic obstruction](../../problems/morales-orientable-characteristic-sets/results/Incidence.lean), exact blob `c458f886eb6ce1d719b4b88ec23695cd839cb8be`, checked with Lean 4.36.0-rc2. Only standard axioms. Analytic bridges and independent reviews remain as stated in the dossier.
