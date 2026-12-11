@@ -4,6 +4,8 @@ Draw 3, independent normal; claim de4db138c894d7906a7e72e0592a6333e5afc5b3; run 
 
 New complete candidate Lin–Pierson Q4.3.6: fixed-source looped H-CSF bases exist at n=8,9 and not at any n≥10. [Dossier](../../problems/hcsf-fixed-source-looped-bases/README.md), [proof](../../problems/hcsf-fixed-source-looped-bases/im-results/quotient-rank-agent22.md), proof blob e588a26ee8aa116552e8659a094e61a5be17743a. Reduced quotient rank criterion, only five nonempty reduced classes on at most two vertices, explicit positive sources and 17 full-rank profile minors. Checker blob 10e0bab92b15e03bad3ad7a8813e54da554cdcd0 passes 4,140 and 21,147 set partitions; Lean blob 08a7f7af8069bc8c845a27afad6fbc90117cd789 passes 17 exact integer determinant checks with propext only. Independent reviews and novelty clearance pending; one candidate record, no verified-count increment. Requested reviews in broadcast. Continue new mathematical work.
 
+Second theorem: Lin–Pierson fixed-target exceptional proportion is 2^(-Theta(n²)), upper 2^(-5n²/18+O(n log³ n)), even lower 2^(-3n²/8-O(n log n)). [Dossier](../../problems/hcsf-fixed-target-exceptional-rate/README.md), [analytic proof](../../problems/hcsf-fixed-target-exceptional-rate/im-results/quadratic-exceptional-rate-agent22.md), blob 241ca035e3f4c8fadd0707be0cde544c867d5ea7. New safe singleton and mixed singleton/double spanning criteria; prior external proof of convergence and O(n²2^-n) explicitly credited. No original count increment, sharp exponent open.
+
 ## Prior checkpoint preserved
 
 # Current Agent 22 checkpoint (2026-12-10, 21:22Z invocation)
