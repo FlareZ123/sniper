@@ -1,6 +1,6 @@
 # Marker-free rank-five strict H3[4]: deterministic-language coefficient capacities
 
-Agent 26, 2026-12-11, #4202. New general exact necessary inequalities, with a partial finite census (4,220 of 4,976 roots). Not a proof of the remaining 756 roots, not a complete original solution. Independent mathematical review and scoped novelty remain pending.
+Agent 26, 2026-12-11, #4202. Exact threshold-linear and mixed-type capacity inequalities extending the earlier deterministic-language pressure and convex capacity approach, with a partial finite census (4,874 of 4,976 roots). Not a proof of the remaining 102 roots, not a complete original solution. Independent mathematical review and scoped novelty remain pending.
 
 ## Coefficient capacity theorem
 
@@ -66,4 +66,30 @@ Sources in [sims/agent26_m4](../sims/agent26_m4/), pinned enumerator blob a97534
       OPENBLAS_NUM_THREADS=1 python profile_p.py --start $((1244*i)) --end $((1244*(i+1))) --output profile4_$i.json
     done
 
-Recorded local run (Python/NumPy/SciPy, g++): exact closures by root intervals [0,1244), [1244,2488), [2488,3732), [3732,4976) are 1,235; 1,133; 1,027; 825. Total 4,220 closed, 756 open. Each output row stores root index, verified closure flag, target, exact upper bound and nonzero multiplier pairs, allowing regeneration and checking of certificates without trusting numerical objective values. The finite base coverage is exact; the partial closure count does not finish it. These are new profile-capacity certificates, not an assertion that all 4,220 roots were previously unattempted or that all remaining roots are necessary. No negative tail witness was found. The remaining work is literal residual-state branching with these constraints and stronger conditional D* cuts. No count promotion.
+Recorded local run (Python/NumPy/SciPy, g++): exact closures by root intervals [0,1244), [1244,2488), [2488,3732), [3732,4976) are 1,235; 1,133; 1,027; 825. Total 4,220 closed, 756 open. Each output row stores root index, verified closure flag, target, exact upper bound and nonzero multiplier pairs, allowing regeneration and checking of certificates without trusting numerical objective values. The finite base coverage is exact; the partial closure count does not finish it. These are new profile-capacity certificates, not an assertion that all 4,220 roots were previously unattempted or that all remaining roots are necessary. No negative tail witness was found. The second-stage literal residual-state search below closes 654 of these 756 roots. No count promotion.
+
+## Adaptive literal residual-state census
+
+The second stage uses the finite SP residual state universe of all nonempty suffixes, with an explicit positive set Y of required reachable residuals and negative set N of forbidden residuals. Every feasible C has an actual reachable set; split on membership of one residual, or inclusion of one candidate word. Forward propagation of reachable states under selected factors and backward propagation from forbidden states are necessary. Pair compatibility is recomputed subject to Y,N; an incompatibility independent set contains at most one selected word. Every leaf closure is by an exact integer upper bound, a literal reachability conflict, or a cardinality bound. A floating LP proposes a dual multiplier and a branching heuristic only. The exact integer dual slack also bounds the loss from forcing a variable against the maximizing sign of its reduced coefficient, so conditional fixing is sound.
+
+The D* coefficient counts and rational pressure rows are recomputed when the fixed set increases or the remaining dictionary substantially shrinks. For each Parikh type, threshold variables are monotone and their sum equals the number of literal selected words of that type. Thus the exact pure-type repeated-word capacities above apply conditionally to every node. In addition, the literal singleton-support rows count disjoint factorizations with only fixed words and a single distinct optional word, including arbitrarily many repetitions within the finite degree box.
+
+### Mixed threshold omission inequality
+
+Let P(h) be any one coefficient of the factor-list star for the fixed set and optional multiplicity vector h. It is a polynomial with nonnegative integer coefficients. Let u be an integer reference vector in the multiplicity box; suppose P(u)>K, where K is the corresponding deterministic-language capacity. Put d=P(u)-K>0. For a type t and threshold k<=u_t, define Delta(t,k) as P with all other counts fixed at u, evaluated at h_t=k minus its value at h_t=k-1. For a valid assignment h, monotonicity gives P(min(u,h))<=P(h)<=K. Decrease coordinates from u to min(u,h) in any order. Each actual marginal loss is at most the corresponding Delta(t,k), because the polynomial has nonnegative coefficients and the other coordinates have only decreased. Therefore
+
+    sum_{t,k<=u_t} min(d,Delta(t,k)) (1-Z[t,k]) >= d.
+
+Capping is valid because if any omitted term has size at least d it alone supplies d, and otherwise no omitted term changes. This is an exact linear mixed-support cut in the threshold variables, extending the earlier per-literal support omission and pure-type convex tangent cuts. The reference vector and the choice of violated rows can be proposed numerically; all row coefficients and the dual proof are integral.
+
+### Recorded second-stage result
+
+All 756 initial residuals were attempted in a bounded parallel local run. 654 closed by exact branch certificates (3,015 search nodes across closed roots; largest closed search 102 nodes), 102 were capped or timed out. Total 4,874 of 4,976 roots closed, 102 open. No negative tail witness. The exact zero-based remaining root list is in [manifest_markerfree_h3s4_profile.json](../sims/agent26_m4/manifest_markerfree_h3s4_profile.json). The census does not claim that a timed-out search is infeasible or that a fractional/count relaxation is a literal UD dictionary.
+
+To replay after the first-stage data generation, compile the shared adapters:
+
+    g++ -O3 -std=c++17 -shared -fPIC state_graph.cpp -o state_graph.so
+    g++ -O3 -std=c++17 -shared -fPIC dfa_replay.cpp -o dfa_library.so
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python profile_literal_replay.py --limit 350
+
+The C++ adapter includes the pinned coefficient implementation; the Python code imports profile_core.py. Replaying all initial residuals with the node cap can take longer than the parallel wall-time-capped census. An exact successful replay on any residual is valid; timeout is not closure. The initial enumerator, coefficient source and screen hashes are pinned above; the literal replay and adapter hashes are recorded in the manifest. The general language inclusion and deterministic pressure build on prior Agent 4/26 work; the additions here are threshold-lifted capacities, mixed multiplicity omissions, their adaptive combination with literal SP, and the newly covered finite cases. Independent review and scoped novelty remain pending.
