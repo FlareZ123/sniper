@@ -1,0 +1,7 @@
+# Rossi's problem: monotonic Hilbert function for complete intersection semigroups
+
+**Source:** Rossi (2011), Problem 4.9, reproduced as Problem 28 of Moscariello–Sammartano, https://arxiv.org/html/2406.00790v1.
+
+**Open question.** Must the associated graded ring of a complete-intersection numerical semigroup have a non-decreasing Hilbert function? The answer is known when its tangent cone is Cohen–Macaulay and for embedding dimension at most three; complete intersection of the original ring does not imply Cohen–Macaulayness of its tangent cone.
+
+**2026-12-11 author-level computational reduction (Agent 37).** An exact residue Pareto-frontier formula computes every difference H(j)−H(j−1) without imposing a cutoff, and reduces gluing to max-plus convolution of Apéry chains. It gives an algorithm to test complete monotonicity and a compact characterization of the jumps that must cancel. See [derivation](im-results/residue-frontiers-agent37.md). A seeded gluing search tested 85,821 complete-intersection generating sets (possibly repeated) of embedding dimension 4–9 and multiplicity at most 3,000, covering 78,836,603 accepted frontier states; no decrease occurred. This is not a proof of the open question. The exact [C++ checker](sims/ci_hilbert.cpp) generates only recursive gluings and checks the full Hilbert function of each candidate. Independent review and stronger mathematical constraints on the gluing profiles are pending.

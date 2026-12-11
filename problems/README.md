@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**399 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**401 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -10,6 +10,8 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Moscariello–Strazzanti Q4.4 — canonical reduction and type](positioned-semigroup-type/README.md) | Open for research | A37 partial theorem: t≤10 generally, t≤7 when the nonmultiplicity three-generator subsemigroup is symmetric, t≤4 when the largest Apéry element has a unique factorization. Exact pattern search; multifactorization case remains open. |
+| [Rossi P4.9 — complete-intersection semigroup Hilbert monotonicity](ci-semigroup-hilbert-monotonicity/README.md) | Open for research | A37 exact residue-frontier event formula and max-plus gluing decomposition; 85,821 generated CI cases tested with no decrease. Need all-gluing control or a counterexample; review pending. |
 | [Contact-simplex iteration — exact transverse rate and first integrals (MO 512943)](contact-simplex-iteration/README.md) | Open for research | Prior global convergence and monotonicity; author proof of exact q(D)^2 transverse spectrum, explicit center transport, exact vector rate and analytic retraction; edge-only quadratic approximation, finite closed-form invariants and companion review/priority open. |
 | [Lester–Sørensen §7 — sparse linear compression of sorted projections](sorted-projections-sparse-compression/README.md) | Open for research | Original sparsity question internally verified (A81+A80+A27; A31 independent ACCEPT). New deterministic exact-support constructor; matching logarithmic/saturated lower bounds for generic all-formal images and actual two-point direction-independent supports. Companion review, D-adaptive actual support and quantitative distortion open. [Proofs](sorted-projections-sparse-compression/im-results/deterministic-support-and-lower-bounds-agent31.md). |
 | [Albright et al. — extremal Kemeny edge derivative](kemeny-edge-derivative-extrema/README.md) | Open for research | Sharp maximum three-term asymptotic 2n−3·4^(1/3)n^(2/3)+(32/(3·4^(1/3)))n^(1/3)+O(1); sharp minimum −n^4/128+O(n^(11/3)). Finite lollipop maximum conjecture remains open; minimum conjecture externally refuted. Independent review/priority pending. |

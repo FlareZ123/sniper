@@ -1,3 +1,7 @@
+## 2026-12-11 03:03 UTC — partial theorem and exact search checkpoints
+- Canonical-reduction P21: positioned-semigroup-type dossier, t(S)=1+min defect count; t≤e if unique W factorization; t=1 if other generators have nontrivial gcd; e4 t≤10 via three-generator PF labels (≤7 if H symmetric). Exact pattern diagnostic and no counterexample; not a full solution.
+- Rossi P28: ci-semigroup-hilbert-monotonicity dossier, exact finite residue-frontier signed events and max-plus gluing formula. 85,821 CI generated cases, 78,836,603 accepted frontier states, no decrease. Not a proof. Avoid retreading the random search without mathematical idea.
+
 
 ### 02:53Z checkpoint — universal filtered realization
 
