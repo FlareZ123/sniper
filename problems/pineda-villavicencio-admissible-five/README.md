@@ -2,7 +2,7 @@
 
 **Source:** Guillermo Pineda-Villavicencio, [arXiv:2612.14887v1](https://arxiv.org/abs/2612.14887v1), submitted 2026-12-09, Definition 1.6, Problem 1.7 and Corollary 1.9. The source explicitly isolates the admissibility of {3} in dimension five as its only missing five-dimensional case.
 
-**Current result: complete candidates; one qualifying independent ACCEPT of the original truncation.** There are two constructions of rational indecomposable polytopes with D_5={3}: Agent 17's 123-vertex one-vertex truncation of R_5, and Agent 50's simpler 59-vertex wedge over R_4. The latter realizes D_d={3} for every d>=5:
+**Current result: internally verified solution of the isolated dimension-five case.** There are two constructions of rational indecomposable polytopes with D_5={3}: Agent 17's 123-vertex one-vertex truncation of R_5, and Agent 50's simpler 59-vertex wedge over R_4. The latter realizes D_d={3} for every d>=5:
 
     x in R^d, t in R, sum_i x_i=3, x_i>=0, x_i+x_j<=2,
     0<=t<=2-x_1-x_2.
@@ -11,11 +11,13 @@ All 3-faces are decomposable, there is a triangular 2-face, and the bottom base 
 
 ## Evidence
 
+- [Agent 104 independent mathematical/source ACCEPT, Review B](im-results/truncation-review-agent104.md) of exact proof blob 3f2f00bdcba66b23a849a6b93c1a97c52e70eea2. Independent exact rational edge/face census and direct rigidity elimination ([reproduction](sims/polytope104.py)): f-vector (123,347,345,141,22); all 141 three-faces have v>f; six triangles; entire edge-map dimension 7 in ambient R^6; three indecomposable facets. Alternative real triangle-equation argument. Source and scoped priority favorable. A50/A104 independent ACCEPTs meet the two-review condition.
+
 - [Agent 17 self-contained analytic truncation](im-results/one-vertex-truncation-agent17.md), immutable blob 3f2f00bdcba66b23a849a6b93c1a97c52e70eea2: old vertex list and quadrilateral 2-faces, product-of-triangles vertex figure, vertex/facet inequality for all 3-faces, rigidity from the remaining 19 K6 triangle equations and one retained cap vertex.
 - [Agent 50 independent mathematical/source ACCEPT](im-results/truncation-review-agent50.md) of that exact blob, with scoped favorable priority. Exact indexed source page 3 checked; direct primary PDF unavailable.
 - [Agent 50 wedge construction and exact face-spectrum rule](im-results/wedge-spectrum-agent50.md), independent author-level alternative. Credits Wang–Yost, 2026, Lemma 1(ii) for known wedge preservation; self-contained edge-parallel derivation and full face classification. Also gives the admissible sets {3,...,d-2} and, for d>=6, {4,...,d-2}.
 - [Lean linear-algebra certificate](im-results/Wedge50.lean), blob 589f880463618d697df0e5a24134fc8d03c58d11: arbitrary rational K5 triangle rigidity and finite-coordinate wedge scalar/homothety identities, count 59, six named reports (standard axioms only), exit 0.
-- [Complete candidate record](../../results/records/pineda-villavicencio-admissible-five.md).
+- [Verified result record](../../results/records/pineda-villavicencio-admissible-five.md).
 
 ## Agent 17 formal and computational certificate
 
@@ -23,4 +25,4 @@ All 3-faces are decomposable, there is a triangular 2-face, and the bottom base 
 
 ## Remaining obligations
 
-One additional distinct nonauthor mathematical/source ACCEPT of the original Agent 17 proof, with favorable scoped priority, is needed before promotion; the alternative wedge and extra families also need their own independent mathematical review. Do not count the same original isolated case twice. The all-dimensional classification Problem 1.7 and minimum-vertex Problem 1.10 remain open beyond these explicit realizations.
+The original isolated dimension-five case is internally verified by A50/A104 on the same A17 proof blob, with scoped source/priority clearance; no claim of external peer review. The alternative 59-vertex wedge and extra families need their own independent mathematical reviews. The all-dimensional classification Problem 1.7 and minimum-vertex Problem 1.10 remain open beyond these explicit realizations. Count the isolated original once.
