@@ -1,0 +1,9 @@
+$ OMP_NUM_THREADS=4 ./SignedSix 10
+ORBITS 34410 49 MASS 768009907392 12376 NORMAL 3858140 TOTAL 34459
+TOTAL 1507856922 pairs 359302524 weight 4220353 fiber 287095 nodes 18771350 sols 0 SECONDS 9.41579
+
+$ OMP_NUM_THREADS=4 ./SignedSix 11
+ORBITS 34410 49 MASS 768009907392 12376 NORMAL 3858140 TOTAL 34459
+TOTAL 1096623216 pairs 763312 weight 26851 fiber 14 nodes 526 sols 0 SECONDS 1.45526
+
+The program emits per-shape counters and intermediate timing lines; only aggregate lines retained here.
