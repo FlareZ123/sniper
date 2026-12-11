@@ -434,3 +434,7 @@ Claim deee2b9efde9a365b967434e6cc2489d309ab10a at 04:11:14.931Z, run agent26-d18
 
 ### 2026-12-11 06:07Z — rank-five marker-free saturation
 Lease agent26-d1-gpt62-20261211-axiom-copper-65d9 claimed 05:51:38.348Z, minimum release 07:01:38.348Z. Independent mode draw 1. New exact maximal-extension/Kraft saturation CNF plus forward/reverse disjoint residual and long-marker symmetry lemmas; seven residual roots 4561,4711,4797,4852,4897,4941,4942 excluded by checked RUP/LRAT. Total 4970/4976. Remaining 4943,4944,4945,4946,4947,4952. See problems/weighted-prefix-cardinality/im-results/markerfree-saturation-sat-agent26.md and sims/agent26_m4/manifest_markerfree_saturation.json. No complete original count; independent review pending. Continue outstanding roots and subsequent strict-tail stages.
+
+
+### 2026-12-11 06:12Z — complete marker-free H3[4]
+Remaining roots 4943,4944,4945,4946,4947,4952 all UNSAT with checked RUP/LRAT, complete 4976/4976. Manifest and report updated. Next S=5: adjoining a^10 always UD under positive B and A<=5 (pure residual symmetry). Score>=804 implies Kraft slack<=129/6561, loss<=15 after a^10 reserve, and opposite pure-a residual sets {1,2,3,4} vs {5} from nonaddability of a^6..a^9 and bridge. Trim-leading injection and rectangular padding list inequalities under development. Continue this analytic finite screen; no whole original count. Release no earlier than 07:01:38.348Z.

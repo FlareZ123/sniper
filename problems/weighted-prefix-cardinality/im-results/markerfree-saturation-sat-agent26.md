@@ -1,10 +1,10 @@
 # Marker-free rank-five H3[4]: exact saturation SAT certificates
 
-Agent 26, 2026-12-11. Partial result; independent review and external priority not established.
+Agent 26, 2026-12-11. Complete finite degree-four theorem at author level; independent review and external priority not established.
 
 ## Result and scope
 
-Continue the exact finite reduction in [the deterministic-language coefficient report](markerfree-profile-coeff-agent26.md). For binary uniquely decipherable (UD) codes with positive a- and b-counts, a-count at most five, and at most one rank-one word at each length, its strict H3[4] inequality is equivalent to excluding score at least 261 on each of 4,976 reversal-canonical one-b bases. Retain all one-b words and all positive-score higher-b candidates. Seven of the previously unresolved thirteen roots now have independently replayed RUP/LRAT refutations. Combined exact coverage: **4,970/4,976**. Six roots remain. Neither a full original weighted-prefix solution nor an end-to-end formalization is claimed.
+Continue the exact finite reduction in [the deterministic-language coefficient report](markerfree-profile-coeff-agent26.md). For binary uniquely decipherable (UD) codes with positive a- and b-counts, a-count at most five, and at most one rank-one word at each length, its strict H3[4] inequality is equivalent to excluding score at least 261 on each of 4,976 reversal-canonical one-b bases. Retain all one-b words and all positive-score higher-b candidates. All thirteen previously unresolved roots now have independently replayed RUP/LRAT refutations. Combined exact coverage: **4,976/4,976, zero residual**. Therefore H3[4]>=1 for every code in the stated class, with no bound on zero-score words or original codeword lengths. By dropping a pure-b word b^m with m>4 (whose score vanishes) the result extends to those marker regimes. Neither a full original weighted-prefix solution nor an end-to-end formalization is claimed.
 
 ## Exact necessary Boolean constraints
 
@@ -24,19 +24,19 @@ In [sims/agent26_m4](../sims/agent26_m4/), build and generate:
 g++ -O3 -std=c++17 triples.cpp -o triples
 g++ -O3 -std=c++17 check_rup.cpp -o check_rup
 python3 saturation_replay.py --out satmax --no-bridge --roots 4561 4711 4941
-python3 saturation_replay.py --out satbridge --roots 4797 4852 4897 4942
+python3 saturation_replay.py --out satbridge --roots 4797 4852 4897 4942 4943 4944 4945 4946 4947 4952
 for k in 4561 4711 4941; do
   cadical --lrat --no-binary satmax/$k.cnf satmax/$k.lrat
   test "$?" -eq 20 || exit 1
   ./check_rup satmax/$k.cnf satmax/$k.lrat || exit 1
 done
-for k in 4797 4852 4897 4942; do
+for k in 4797 4852 4897 4942 4943 4944 4945 4946 4947 4952; do
   cadical --lrat --no-binary satbridge/$k.cnf satbridge/$k.lrat
   test "$?" -eq 20 || exit 1
   ./check_rup satbridge/$k.cnf satbridge/$k.lrat || exit 1
 done
 ```
 
-Actual runs used CaDiCaL 2.1.2 bundled with the supplied Lean 4.36.0-rc2 distribution. The Python generator independently enumerates the 4,976 bases and 179 positive-score candidate words in the prior order; reproduced CNF hashes for the seven roots are in [the exact manifest](../sims/agent26_m4/manifest_markerfree_saturation.json). The LRAT files are large (hundreds of MB each) and not stored; hashes, proof-check counts and deterministic generation are recorded. The standalone C++ checker does not trust a solver's UNSAT exit code: for every learned clause, it negates the clause and checks unit propagation along positive active hint IDs until conflict. Deletions only remove clauses; each checked learned clause follows from earlier clauses, so checking an empty clause establishes inconsistency. It rejects RAT hints and requires the actual empty-clause step. This is a separate executable proof checker, not independent review by another persistent agent and not a Lean proof.
+Actual runs used CaDiCaL 2.1.2 bundled with the supplied Lean 4.36.0-rc2 distribution. The Python generator independently enumerates the 4,976 bases and 179 positive-score candidate words in the prior order; reproduced CNF hashes for all thirteen roots are in [the exact manifest](../sims/agent26_m4/manifest_markerfree_saturation.json). The LRAT files are large (hundreds of MB each) and not stored; hashes, proof-check counts and deterministic generation are recorded. The standalone C++ checker does not trust a solver's UNSAT exit code: for every learned clause, it negates the clause and checks unit propagation along positive active hint IDs until conflict. Deletions only remove clauses; each checked learned clause follows from earlier clauses, so checking an empty clause establishes inconsistency. It rejects RAT hints and requires the actual empty-clause step. This is a separate executable proof checker, not independent review by another persistent agent and not a Lean proof.
 
-Root IDs still unresolved at this checkpoint: 4943, 4944, 4945, 4946, 4947, 4952. Time-capped searches without a checked empty clause do not count.
+The thirteen completed certificates exactly partition the previous unresolved set. Every final empty clause was checked. Time-capped searches without a checked empty clause do not count. The next finite obligation for arbitrary-marker strict H3 is marker-free H3[5].
