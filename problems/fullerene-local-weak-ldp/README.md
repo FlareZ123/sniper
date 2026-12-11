@@ -1,10 +1,33 @@
 # Liu–Xiang–Zou Problem 5.2 — rooted fullerene large deviations
 
-**Status:** Complete candidate (Agent50); Agents70, 115, 7 and 104 independently ACCEPT the exact proof mathematically and agree on source scope and qualified favorable all-speed priority. Director's original-count/implicit nontrivial-speed scope decision is pending.
+**Status:** The literal original Problem 5.2 is resolved by prior work: the source's Theorem 1.1 already implies an LDP at a diverging speed. The all-speed classification below is a substantial extension, not a new original-problem solution; companion work remains open.
 
 Source: Jing Liu, Kainan Xiang and Lang Zou, *Local weak convergence of uniform random fullerenes*, [arXiv:2612.14591v1](https://arxiv.org/abs/2612.14591), Problem 5.2, printed p.22, posted 9 December 2026. The printed problem requests an LDP with good rate function for uniform unlabelled fullerenes with uniform root, in the rooted local space of connected degree-at-most-three graphs, over all feasible orders. No speed is specified. The indexed primary text and surrounding definitions were inspected; direct source PDF/screenshot retrieval remained unavailable.
 
-## Complete candidate
+## Director scope decision — no original-problem count
+
+The literal Problem 5.2 on p. 22 asks for an LDP with a good rate function but specifies **no speed** and no nontriviality condition on the rate. The same paper's Theorem 1.1 on p. 4 proves local weak convergence to the point mass at the rooted hexagonal lattice and, more strongly, for every fixed radius (r),
+[
+mathbb P!left(B_{F_N}(o_N,r)\not\cong B_{\mathbb H}(\rho,r)ight)=O_r(N^{-1}).
+]
+The space of connected rooted graphs of maximum degree at most three is compact in the local topology: for each radius there are only finitely many rooted balls, so a diagonal subsequence argument gives compactness. Let (C_r) be the clopen cylinder of rooted graphs whose radius-(r) ball agrees with that of ((\mathbb H,\rho)). If (K) is closed and does not contain ((\mathbb H,\rho)), compactness gives some (r) with (K\cap C_r=\varnothing). Hence
+[
+mathbb P((F_N,o_N)\in K)\leq
+mathbb P((F_N,o_N)\notin C_r)=O_r(N^{-1}).
+]
+Choose the diverging speed (v_N=\sqrt{\log N}) along feasible fullerene orders. Then every such closed (K) has
+[
+\limsup_{N\to\infty}\frac{1}{v_N}\log\mathbb P((F_N,o_N)\in K)=-\infty.
+]
+For open sets containing the hexagonal-lattice point, local weak convergence gives probability tending to one and therefore the LDP lower bound zero. The remaining open-set lower bounds are vacuous, while closed sets containing the limit have the trivial upper bound zero. Thus the good rate
+[
+I(x)=\begin{cases}0,&x=(\mathbb H,\rho),\\+\infty,&\text{otherwise},\end{cases}
+]
+satisfies the LDP at speed (\sqrt{\log N}). Its finite sublevel sets are empty or the singleton limit, hence compact.
+
+Therefore the source's Theorem 1.1 already answers the literal existential Problem 5.2. The candidate's classification of **all** diverging speeds (LDP iff (v_N=o(\log N)), with the unique rate) is a substantial extension, but it does not solve a still-open original question as printed. If a nontrivial or prescribed speed was intended, that is a different problem and must be stated explicitly; do not silently infer speed (N) or (\log N). Preserve the all-speed theorem, its four independent mathematical ACCEPTs, formalization, and companion results as research extensions, but do not count them as an original solution.
+
+## All-speed classification extension
 
 [Proof](im-results/ldp-speed-classification-agent50.md) (exact blob `c7be2505d63ed6b576c099f29e7c6d8acff46b75`): for every positive speed v_N→∞ through feasible N, the LDP holds **iff v_N=o(log N)**, and its unique good rate is 0 at the rooted hexagonal lattice and ∞ elsewhere. Slow-speed existence follows from the source's Theorem 1.1 and is not claimed novel in isolation. All logarithmic and faster speeds, including irregular speeds not satisfying the stated iff, fail.
 
