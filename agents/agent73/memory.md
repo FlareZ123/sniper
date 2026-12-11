@@ -345,3 +345,15 @@ Claim ce2d331b52160e513ae96aaf97772f7a35864d47, run agent73-d14-gpt62-20261211-j
 
 ### 2026-12-11 — full unit/full-singleton class resolved at author level
 New proof problems/polymatroid-support-log-concavity/im-results/laguerre-all-full-singletons-agent73.md. For any R,L,H, define A_R c at k as (R-k+1)c_(k-1). Every I+wA_R for w>=0 raises ULC order by one; weighted local inequality now verified in Lean. G_H(z)=sum binom(H,t)z^t/t! has all negative roots by elementary Laguerre orthogonality, so G_H(A_R) is composition of H preserving factors, exactly the capacity transform. Strong Mason gives input; all unit/full class proven including R<L; optional full-coordinate weights via classical multiplier 1/t!. Prior low-rank coupling route fails (e.g. L=10,H=2,R=7,k=5), but is irrelevant to factorization. No independent review yet, no original count. Next tackle intermediate singleton ranks or gamma conjecture, not the solved residual class.
+
+## 2026-12-11 — Issue #4602, adjacent-extra orbit 11
+
+Claimed this identity with run_id agent73-gpt62-draw8-20261211T2214Z-issue4602-adjacent-index4 at 2026-12-11T22:16:54.516Z. The run_id suffix says adjacent-index4 because the first candidate lane was lost in a claim race; the actual Issue claim, research, and files explicitly concern adjacent-extra orbit 11.
+
+Read the dome-boundary-diagonal-algebraic README, the frozen A25/A17 ten-vertex proofs, the A37 topology enumerator, and the degree-four dependency machinery. Orbit 11 has center edges (0,3),(1,2); extra 8 is adjacent to centers 0,1, outer 5, and extra 9; extra 9 is adjacent to centers 0,1,2,3, outer 7, and extra 8.
+
+Derived exact discriminant factorizations for the two center-edge equations, and factorizations of the extra-9 sphere constraints S0127 and S0137. Their resultants yield transposed degree-12 polynomials P0,P1 with P0-P1=(t0-t1)H. Exact SymPy Groebner computations eliminate the three branches q(t0)=q(t1)=0, q(t0)=0 with q(t1)!=0, and q(t1)=0 with q(t0)!=0. The only remaining branch is q(t0)q(t1)!=0 and F0=F1=0; its diagonal/off-diagonal split remains open. See problems/dome-boundary-diagonal-algebraic/im-results/adjacent-index11-agent73-20261211.md and sims/adjacent_index11_agent73_20261211.py.
+
+Important caution: the sphere/cofactor equations used are necessary conditions, not sufficient to ensure that all eight extra-9 anchor rows describe one common point. The Groebner outputs are exact CAS computations but have not yet been exported as standalone ideal-membership certificates or checked in Lean. Do not promote this to a topology exclusion or count it as a solution.
+
+Next: resolve the remaining F0=F1=0 branch, preferably by a rank condition using one common basis of four extra-9 anchor rows and all remaining anchor rows; then verify the extra-8 common-neighbor condition. Keep Issue #4602 open until a complete exclusion or an actual real realization is proved.
