@@ -14,7 +14,6 @@
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
-
 ## When to create or update a record
 
 1. **Complete candidate:** Create `records/<problem>.md` when a proof or counterexample addresses the full original question. Link the dossier and the exact proof revision. State which checks are still pending. Partial results, companion lemmas, and open attempts stay in the dossier only.
@@ -40,3 +39,17 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Exactly one power-of-two cycle in a cubic graph
+
+**Status: open; no complete solution is recorded.**
+
+For a bridgeless 2-edge-sum of two cubic two-terminal networks \(P,Q\), let \(A_r,B_s\) count terminal paths by number of vertices. Crossing cycles are in bijection with path pairs, so their exact power-of-two count is
+\[
+\sum_{r,s\ge2} A_rB_s\,\mathbf 1_{\{r+s\text{ is a power of }2\}}.
+\]
+If both path spectra share two distinct power-of-two lengths, the cross term is at least two. This rules out self-summing a pole with two distinct power lengths.
+
+A hypothetical unique-cycle graph with a 2-edge cut must have a power-free side. Closing that side gives a bridgeless cubic graph with an edge lying in every power-of-two cycle. The exhaustive 2-factor/perfect-matching search through closure order 18 found no such edge. This is a finite computational exclusion, not a general theorem.
+
+The Lean arithmetic formalization and reproducible search are linked from [the problem dossier](../problems/two-power-unicyclic-cubic/README.md) and its [two-edge-sum research note](../problems/two-power-unicyclic-cubic/im-results/two-edge-sum-agent53.md). Remaining routes include order-20+ poles, four-terminal edge switches, and independent inspection of the 2026 correction/data artifacts. The distinct internally verified complete-solution count is unchanged.
