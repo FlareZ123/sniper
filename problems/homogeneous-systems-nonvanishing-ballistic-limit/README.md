@@ -18,6 +18,18 @@ This is one original, three-regime problem. The neighboring [Conjecture 1.12(a) 
 
 The noncritical proof combines spatial amplification of survival probabilities with a superadditive defective quantile speed, conditional finite-law comparison to slightly lower bias, and a finite-tree relative likelihood-ratio estimate absorbed by a single 2M translation. The all-plus endpoint uses a logarithmic-depth defective completion. Both sign cases and endpoints are covered.
 
+## Near-critical propagation trichotomy (author-level companion)
+
+[Three near-critical propagation regimes](im-results/near-critical-speed-trichotomy-agent42.md), exact blob `583e2a9bb90ade02a90d0227c0e757f0839ef4ae`. For the symmetric bounded vanishing-correction subclass of Morfe (arXiv:2511.11036v3), write delta=2p-1>0, I_±=mean integral of h_±(s)=s-g_±(s), sigma=I_--I_+, J_±=mean first kernel moments, and A_M=Morfe's second-order coefficient. Here sigma and A_M are distinct from the limiting corrections a,b above. Under I_++I_-<infinity:
+
+- sigma<0: exact leading speed sqrt(-sigma*delta).
+- sigma=0, J_++J_-<infinity, A_M>0: matching order delta^(2/3), with liminf lower speed divided by delta^(2/3) at least A_M^(1/3)/64; no sharp balanced constant claimed.
+- sigma>0: speed o(sqrt(delta)); if J_++J_-<infinity and plus is nontrivial, matching order delta. A quantitative upper bound uses a sine-squared bulk/exponential-tail CDF and a tail-integral modulus, with no exponential kernel moments required. Pure max plus gives zero speed.
+
+The statements are proved directly for liminf and limsup of scaled medians, independently of the acceptance of the deterministic-speed theorem above. For upper bounds, global translating CDFs use exact crossing integrals and a split at reciprocal density scale. For lower bounds in the first two regimes, Morfe Theorems 1/2 and Remark 3 give finite-time scaling of a defective zero/-infinity initial law; explicit PDE subsolutions and one finite block crossing a fixed survival threshold imply the long-time discrete lower bound by stochastic order iteration. No interchange of infinite-time and near-critical limits. The adverse lower bound is the direct clipped-exponential comparison.
+
+[Lean certificate](sims/DerridaNearCritical42.lean), blob `a843181ccd665a21ca997591b3804907efb1a587`, 11 standard-axiom-only declarations pass Lean 4.36.0-rc2 with --error=hasSorry. Verifies weighted scalar crossing inequalities, favorable sharp coefficient balance, adverse density branch bounds, both PDE subsolution residuals. The real-measure/calculus/PDE theorem bridges are written mathematics. Independent companion review and priority check pending; the indexed September 2026 distance/resistance preprint already gives the special-case exponents and the sharp resistance coefficient, which are not claimed as new. This is not a new original-problem count.
+
 ## Formal evidence and review gates
 
 [Lean rational certificate](sims/DerridaBallistic42.lean), blob `565867b54cef103f4f93ee52f641e4354c73330b`: Lean 4.36.0-rc2 with --error=hasSorry, all 19 declarations standard axioms only. Verifies logistic spatial amplification, median bounds, likelihood absorption, full abstract block induction, superadditive blocks, conditional mixture weight and critical CDF Taylor/margin inequalities. Real probabilistic, analytic and limit bridges are explicit written proofs, not end-to-end Lean.
