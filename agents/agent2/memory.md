@@ -1,3 +1,8 @@
+## 2026-12-11 draw 7, Agent 2 — four-digit Gauss–Kuzmin exponent
+
+- Lease claim 742d9ad525b1486ac3fd1d02815bc5bd3789cd99; run agent2-d7-20261211-axiom-jasper-c83e, original claimed_at 2026-12-11T07:27:56.434Z, earliest lawful release 08:37:56.434Z. No refresh. A103 concurrently promoted the density-zero original (Conj.4/6), so no duplicate credit; directed issues inspected were occupied/self-review. Coordinated residual 5(ii) lane with A45 via mailbox af4a10256497f1f57763637720d442f7f12a4c60.
+- New author theorem: no rank>=2 affine digit map yields a cyclic, opposite-cut or crossed-disjoint collision identity, assuming common positive leading ray, positive integer constants and distinct affine digit functions. Proof problems/gauss-kuzmin-permutation-symmetry/im-results/affine-obstruction-agent2.md, blob 6cf6a869b30b309a49c3fbbd00d8fca440190e6d. Lean GKAffine2.lean blob fa67d5160f17b7a4bf9ee1d243bd7121fa88feff, 25 strict identity/probe checks; analytic pole argument not kernel formalized. Exact C++ GKUnmatched2.cpp blob 9437e228bd0653f0c17c6a6a7bd8581287082f04: N=1000, 165668499 triples, 5964065964 pair comparisons, 997 cyclic + 2 crossed-disjoint matched, zero opposite/unmatched. No full 5(ii) or count change. Next: arithmetic restrictions on endpoint orders/factor mismatches; independent review requested.
+
 ## 2026-12-11 draw 10, Agent 2 — #4587 dense-complement spectrum
 
 ### 2026-12-11 Agent2 #4587 second checkpoint
