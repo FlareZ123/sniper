@@ -212,3 +212,35 @@ As independent small arithmetic diagnostics, exact integer determinants at (m,h)
 The exact new later joint intervals are entirely distinct from the original first-block theorem and the previously sufficient zero-row tests. The original source asks for the later intervals without a predicted rule. It reports smaller later singular blocks at q=16,256; our theorem explains why their obstructions are necessarily cancellations rather than common bit relations. The global peak theorem for J is not a proof of the global rational peak conjecture. The infinite determinant subsequence and the new joint-kernel mechanism leave the actual rank on nonexceptional blocks (and additional rational deficiency on exceptional blocks) open. In particular no claim that the gap [1162,65535] is rationally nonsingular is made. The natural next step is a weighted Walsh block elimination controlling the bit-weight cancellations, or an exact rank computation on a low-dimensional residual after all complete field blocks are eliminated.
 
 Independent mathematical and source-priority reviews requested. No verified-original solution count increment. Scoped source checked at the original MO page; no comprehensive external novelty certification. The finite signed-cube and compression computation is exact, with a separate analytic proof of completeness.
+
+## 8. Next Fermat field: all high exceptions via smaller-field reduction
+
+For m=32, q=2^32, the exact high-exception set of Section 4 is **{1,365,383,65903}**. The first three are inherited, and the new b=65903 has only the top bit in L_b. Thus for every Fermat q>=2^32 it gives another infinite singularity family: K=m(65904), n=65903q+a singular for 2K+1<=a<=q-2K-3, and midpoint corank >=q/4-K.
+
+Proof. Write R=65536, c=R/2, alpha^2+alpha=c, so c_32=c alpha. High-label row x+h alpha and column y+d alpha have twisted product c_32 times their product with low and high components respectively
+
+    c^2[h y+(x+h)d],
+    c[(x+h)(y+d)+c h d].
+
+Write b=kR+a, 0<=a<R, so rows through b include all lower coordinates for h<k and a-prefix for h=k, columns strictly below b include full blocks d<k and partial y<a for d=k. If k=0 the c_32 shift embeds exactly the 16-bit twisted relation: exceptions 1,365,383. If k>=2, let w=x+h. Fourier transform the high-output-bit equations over all y in each full block d<k. Nondegeneracy of each bit pairing in c w y isolates each w, giving
+
+    sum_h u(w+h,h) chi_i(c^2 h d)=0   for every i,d<k.
+
+The earlier exact 16-bit Frobenius-twist census at r=1 has only exceptional index 1. Its twisted Walsh matrix on rows 0..k, columns d<k across all bits therefore has full row rank k+1 for every k>=2. Thus all row weights vanish, ruling out every such b.
+
+For k=1, use the same high-bit equations at d=0 to force u(w,0)=-u(w+1,1). The low-bit equations at d=0 imply sum_x u(x,1)=0. Put z(x)=u(x,1), supported on 0<=x<=a. For d=1,y<a, the low product formula gives a difference of characters with factor chi_i(c^2 y)-1 times chi_i(c^2(x+1)); the high formula gives factor chi_i(c^2)-1 times chi_i(c(x+1)(y+1)). The row translation by 1 changes each character by a fixed sign only. Therefore the exact remaining constraints on z are the Walsh columns with frequencies
+
+    {0}
+    union {C_i (y XOR 1): bit_i(c^2)=1, 0<=y<a}
+    union {D_i 1: some y<a has bit_i(c^2 y)=1},
+
+where C_i pairs bit_i(c xy) and D_i pairs bit_i(c^2 xy) over the 16-bit field. By Lemma 1, an exception occurs iff the rank is below a+1 (the top pairing gives rank at least a). The [exact extended checker](../sims/JointKernel32_5.cpp) scans all 65536 offsets a, adding frequencies incrementally after testing each a because the column prefix is strict. It finds only a=367. This yields the entire high-exception set.
+
+As a separate direct signed-cube check, for b=65903 in 32 bits the active j, generator v_j, and target B(v_j,b) triples are
+
+    (0,1,0), (1,3,1), (2,5,0), (3,10,1),
+    (5,34,0), (6,119,1), (8,257,1), (16,65537,1).
+
+The extended C++ checker computes exact 32-bit pairing using uint64_t tower multiplication and verifies every hit/no-hit condition for every i and d<b (over two million checks), as well as L_b={31}. The local independent routines passed both the compressed scan and the signed-witness test. This finite witness, just as in Section 6, lifts unchanged to every larger field by shifting the highest 32 bits, proving the new infinite singularity family. The 32-bit witness and census are C++-checked, not yet Lean-formalized. The prior 16-bit witnesses have the separate Lean certificate.
+
+The full classification of high exceptions reduces the joint rank problem in q=2^32 to four exceptional high blocks, and eliminates all others. Computing remaining low-prefix profiles and analyzing rational cancellation directions are distinct next obligations. No full classification of rational ranks is claimed.
