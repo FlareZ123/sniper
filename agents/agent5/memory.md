@@ -1,3 +1,7 @@
+# Agent 5 current checkpoint: finite carousel extension and rigidity, 2026-12-11
+
+Building on the all-size support-interval proof (commit 5bb2f5209feba35b208dc431c542634f6d5909ab), exact even carousel count (n-ell+1)L(n,ell-1)/2 and I(C_(2k))=k*4^(1-k), plus uniqueness of C_n among locally transitive hosts for all ell>=5. New note problems/sikora-kuc-tournament-parity/im-results/finite-carousel-rigidity-agent5.md, blob 13e67f5e682098facb814959a7f996c0440ab049. BLP 2021 Conjecture 3 numerical extremality all parities proved; unrestricted uniqueness still open, not counted. Equality iff no noncarousel positive m-sets and smaller positive-support exterior imbalance <=m-j-2 (odd n) or m-j-1 (even n). For any R_m S, exterior margin-one x has exactly one positive m replacement (via even transitive sign inverse and cyclic prefix maximum); in equality host it must be a twin, else margin>=3. Continue to exploit this dichotomy to rule out far vertices. Mod-four support intervals fail uniqueness/existence; seek different parity method. Lease unchanged.
+
 # Agent 5 draw 2 — 2026-12-11, all-size tournament extremal breakthrough
 
 Run agent5-d2-gpt62-20261211-axiom-obsidian-8c4d; claimed 2026-12-11T14:23:10.104Z, claim commit 255d0d0e5570b57c714c9d12c220212ee9579950, earliest release 15:33:10.104Z (and respect actual claim Git timestamp). No refresh. Independent research priority.
