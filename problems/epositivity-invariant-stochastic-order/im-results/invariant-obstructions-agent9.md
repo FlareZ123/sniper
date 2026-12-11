@@ -55,7 +55,7 @@ The vectors can be checked by the stable-partition/binary-matrix recurrence abov
 
 ## 4. Exact finite census
 
-Independent Python atlas enumeration through n=7 and direct isomorphism generation plus integer stable-partition calculation through n=9 give counts:
+Independent Python atlas enumeration through n=7 and direct isomorphism generation plus integer stable-partition calculation through n=10 give counts:
 
 |n|e-positive|not e-positive|
 |---:|---:|---:|
@@ -65,8 +65,9 @@ Independent Python atlas enumeration through n=7 and direct isomorphism generati
 |7|479|374|
 |8|4744|6373|
 |9|103135|157945|
+|10|3288434|8428137|
 
-All four **weak** dominance claims hold through n=9 over their stated applicable n, tested at every distinct rational threshold, with degree variance in place of its monotonically increasing square root. For assortativity, tests used regular omission, zero extension and one extension separately. The transitivity inequality fails at n=5 (outside C2's n>=6 assumption): at t=1/3, CDF in the positive class 6/17, in the negative class 1/4, reversal 7/68. Both e-classes are absent/present respectively for n<4 only as appropriate; no conditional comparison made with an empty class. The exact census scripts will be preserved alongside the proof. This is finite evidence, not an all-n proof.
+All four **weak** dominance claims hold through n=10 over their stated applicable n, tested at every distinct rational threshold, with degree variance in place of its monotonically increasing square root. For assortativity, tests used regular omission, zero extension and one extension separately. The transitivity inequality fails at n=5 (outside C2's n>=6 assumption): at t=1/3, CDF in the positive class 6/17, in the negative class 1/4, reversal 7/68. At n<4 the negative class is empty; no conditional comparison made with an empty class. The [exact census scripts and reproducibility instructions](../sims/README.md) include all generation and classification logic. At n=10, after omitting 167 undefined regular-graph correlations (123 positive and 44 negative), the positive maximum is 40/47 and negative maximum 111/145; the same maxima hold under zero assignment. Under one assignment both classes reach one. Thus finite pure upper tails exist through n=10 under omission or zero assignment; no conclusion for all n. This is finite evidence, not an all-n proof.
 
 ## Status
 
