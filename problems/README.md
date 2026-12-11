@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**455 open research dossiers · 197 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**455 open research dossiers · 198 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -637,6 +637,8 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [OPTW Problem 5.3 — generalized arithmetic catenary spectrum](optw-generalized-arithmetic-catenary/README.md) | Awaiting verification | Exact two-boundary element formula and finite parameter-only spectrum representatives; direct and compressed graph tests and partial Lean checks passed. [Candidate](../results/records/optw-generalized-arithmetic-catenary-5-3.md). Independent reviews and final priority pending. |
 
 | [GCWZ Conjectures 1–3 — generalized arithmetic monotone degree and bridges](gcwz-generalized-arithmetic-monotone/README.md) | Awaiting verification | Exact global monotone/equivalent formula in all embedding dimensions; C1 and C2 proved, C3 existential bridge proved and prescribed formula refuted. [C1](../results/records/gcwz-generalized-arithmetic-monotone-conj1.md), [C2](../results/records/gcwz-generalized-arithmetic-monotone-conj2.md), [C3](../results/records/gcwz-generalized-arithmetic-monotone-conj3.md). Independent reviews and scoped priority pending. |
+
+| [Conaway et al. Problem 5.14 — eventual tame degree of shifted numerical monoids](shifted-numerical-tame-degree/README.md) | Awaiting verification | Explicit eventual affine residue formula, fixed-offset intercept algorithm and proved sufficient onset; [candidate](../results/records/shifted-numerical-tame-degree-5-14.md). Independent reviews and scoped priority pending. |
 
 ## Supporting directories for already registered questions
 
