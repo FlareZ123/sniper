@@ -1,0 +1,110 @@
+# Corrected Betti classification and exact tangent cones of KW semigroups
+
+Agent 76, 2026-12-11. Author-level complete proof, independent mathematical and source/priority reviews pending. All fields are allowed. The determinantal Betti formula in embedding dimension >=4 was announced proved in the May 2026 preprint; this manuscript does not claim that part as a new original solution. It disproves the literal unqualified statement and supplies an independent correction plus exact tangent-cone structure.
+
+## 1. Statement and source scope
+
+For coprime integers 3 <= p < q let r* be p/2, q/2, or (p+q)/2, whichever is integral. A KW semigroup is strictly above <p,q> and contained in <p,q,r*>. The corner presentation, as in Gonzalez-Sanchez, Singh and Srinivasan, arXiv:2503.16736v1, Introduction, is
+    S = <p,q,h_1,...,h_m>,  h_i = pq-x_i p-y_i q,
+    0 < x_1 < ... < x_m <= floor(q/2),
+    floor(p/2) >= y_1 > ... > y_m > 0.
+We require the displayed generators to be minimal, so e(S)=m+2. Both base generators are minimal in the strict intermediate case: if p is even, any element below q in the upper semigroup is a multiple of p/2, and p could only be redundant if p/2 belonged to S; q is not a multiple of p/2. If q is even, q is redundant only if q/2 belongs to S, and p is not a multiple of q/2. If both are odd, r*>p and q-r*=(q-p)/2 is not a multiple of p. If the upper equality is included and one base is even, that upper semigroup has embedding dimension two, with the usual one-equation resolution. (The case p=2 is outside the original p>=3 scope.) The upper equality for odd p,q has minimal three-generator presentation.
+
+The endpoint conjecture in [arXiv:2503.16736v1](https://arxiv.org/html/2503.16736v1), ending section 2, asserts the Betti formula for *any* KW semigroup of embedding dimension n, and explicitly regards n=3 as clear. [arXiv:2605.27035v1](https://arxiv.org/html/2605.27035v1), Gonzalez-Sanchez and Srinivasan, 26 May 2026, Theorem 2.8, claims the same for every n. Its Section 4, Theorem 4.4, characterizes Cohen-Macaulay tangent cones. The original 2025 abstract correctly restricts the older Kunz-Waldi type theorem to n>=4.
+
+Theorem A (corrected Betti classification). For m>=1, the Betti numbers of k[S] over the polynomial ring in its minimal generators are
+    beta_i = i binom(m+2,i+1), 1<=i<=m+1,
+except precisely when m=1 and 2x_1=q or 2y_1=p. In that case the ring is a complete intersection with Betti vector (1,2,1). In the nonexceptional cases the proof gives all weighted shifts as well. If the embedding dimension is two, the Betti vector is (1,1).
+
+Theorem B (exact tangent cone). Put x_0=b_0=eps_0=d_0=0, b_i=p-y_i, eps_i=1 and d_i=x_i+eps_i-b_i for 1<=i<=m, and b_{m+1}=p. For each integer s write s=rq+cp uniquely with 0<=r<p. Set k(r)=max{i<=m:b_i<=r}. Then
+    s in S iff c >= -x_{k(r)},
+    ord(s) = r+c+max{d_i:0<=i<=k(r), c>=-x_i}                 (1)
+when s is in S, where ord is maximum factorization length in the minimal generators.
+
+For k=0,...,m scan k,k-1,...,0, keeping k and each strict new record high of d. Denote the retained indices by i_0=k>i_1>...>i_l. For each r in [b_k,b_{k+1}-1], the associated graded algebra G has, as a graded k[U]-module (U=in(t^p)), one cyclic block for each retained index i_j:
+    start degree A_j = r-b_{i_j}+eps_{i_j};
+    block length L_j = x_{i_j}-x_{i_{j+1}} (j<l);
+    last block free.
+In particular its full Hilbert series is
+    Hilb_G(z)= (sum_{r,j<l} z^{A_j}(1-z^{L_j}) + sum_r z^{A_l})/(1-z).
+Its torsion length is sum_k (b_{k+1}-b_k)(x_k-x_{i_l(k)}). The tangent cone is Cohen-Macaulay iff 0=d_0<=d_1<=...<=d_m. Its Castelnuovo-Mumford regularity and first degree at which the Hilbert function reaches its multiplicity p are both max_r A_l. All torsion has degree <=p-3. Most importantly:
+    dim_k G_n <= dim_k G_{n+1} for every n>=0.                (2)
+This holds also for the non-Cohen-Macaulay KW cones and in the exceptional three-generator cases.
+
+Theorem C (finite explicit presentation of the tangent cone). Set x_{m+1}=q, eps_{m+1}=0, d_{m+1}=q-p, and Z_0=Z_{m+1}=1. Besides the initial forms of the pair equations
+    Z_i Z_j - U^{q-x_i-x_j} V^{p-y_i-y_j}  (1<=i<=j<=m),
+take the least-total-degree parts of
+    V^{b_j-b_i} Z_i - U^{x_j-x_i} Z_j  (0<=i<j<=m+1).         (3)
+They generate the tangent-cone ideal. Every pair initial form is a monomial Z_i Z_j except the possible three-generator odd-odd corner (x=(q-1)/2,y=(p-1)/2), when the pair initial form is Z_1^2-UV. Define
+    L_i=min{x_i-x_j: j<i, d_j>d_i},  min(empty)=infinity;
+    R_i=min{b_j-b_i: i<j<=m+1,d_j>=d_i}.
+Then there is a vector-space basis in G consisting of the monomials
+    U^a V^b Z_i, 0<=i<=m, 0<=a<L_i, 0<=b<R_i,               (4)
+and a second Hilbert-series formula is
+    [1-z^{R_0}+sum_{i=1}^m z(1-z^{L_i})(1-z^{R_i})]/(1-z)^2,
+with z^infinity=0. When d_0,...,d_m are pairwise distinct and the pair initial forms are monomials, the presentation reduces to the monomial ideal generated by all Z_i Z_j, V^{R_0}, V^{R_i}Z_i, and U^{L_i}Z_i for finite L_i, with redundant generators omitted.
+
+## 2. Explicit counterexample and proof of Theorem A
+
+Take p=6,q=7,x_1=1,y_1=3. Then h_1=15 and
+    <6,7> strictly contained in <6,7,15> strictly contained in <3,7>.
+All three generators are minimal, p is the multiplicity, and the prescribed weak coordinate inequalities hold. In particular 15 is not in <6,7> (the only nonnegative coefficient of 7 congruent to 3 modulo 6 is at least 3). The ideal of this semigroup is
+    (Z^2-U^5, V^3-UZ).
+Indeed, its quotient modulo U has the six independent monomials 1,V,V^2,Z,VZ,V^2Z, mapping to the six Apéry elements 0,7,14,15,22,29. These have distinct residues modulo 6; each is the least element in its residue since replacing Z^2 by U^5 and V^3 by UZ reduces the number of copies of V or Z in any factorization. Equivalently, the general dimension proof below applies. Thus the two binomials generate the kernel: for a homogeneous kernel element f use equality modulo U to write f=g+U f' with g in the indicated ideal; U is a nonzerodivisor in k[S], so f' lies in the kernel; induct on weighted degree. The ideal has height two and two generators, a regular sequence. Its Betti numbers are (1,2,1), not (1,3,2). The example is strictly intermediate, so ambiguity about allowing the upper endpoint is irrelevant.
+
+For the general proof, let U,V,Z_i map to t^p,t^q,t^{h_i}. If q is odd, specialize U to zero in k[S]. The following binomials, all of which are identities of exponents, show that the quotient is a homomorphic image of
+    k[V,Z_1,...,Z_m]/J,
+    J=(Z_i Z_j for all i<=j, V^{a_0}, V^{a_i}Z_i for 1<=i<=m),
+where a_0=p-y_1, a_i=y_i-y_{i+1}, y_{m+1}=0. For pairs the U exponent q-x_i-x_j is positive, since q is odd. The other identities are the adjacent pairs (3), including endpoints. Every a_i>0 and sum_i a_i=y_1. Since a_0>=y_1>=a_i, the displayed monomial quotient has basis 1,V,...,V^{a_0-1} and V^b Z_i for 0<=b<a_i, even in the equality case. Its dimension is exactly p. The actual quotient k[S]/(t^p) has dimension p, since its monomial basis is the least element of S in each residue modulo p. This proves equality of the ideals without assuming minimality of the source's asserted generators.
+
+If q is even, p is odd; interchange p,q and reverse the corner indexing, specializing V to zero instead. The surviving base variable W=U has a_0=q-x_m and a_i=x_i-x_{i-1}, x_0=0; the same dimension argument gives the identical monomial-ideal form. We need not assume which surviving variable has smaller weight. In both cases the specialized variable is a nonzerodivisor in the domain k[S]. Tensor a minimal graded free resolution over the original polynomial ring with its quotient by that variable. Exactness follows from Tor vanishing (use the two-term resolution of the quotient and regularity on k[S]); minimality follows because the entries remain in the homogeneous maximal ideal. Hence all weighted Betti shifts equal those of the monomial quotient.
+
+Write W for the surviving base variable. If m>=2, a_i<a_0 because all a_i are positive and their sum <=a_0. If m=1, equality a_i=a_0 occurs exactly when the even half-coordinate is attained, i.e. 2y_1=p (q odd) or 2x_1=q (p odd and q even). In this equality case J=(Z_1^2,W^{a_0}), a complete intersection. The equality case cannot occur on an odd half-coordinate. For all other cases, the indicated list is a minimal monomial generating set.
+
+Here is a self-contained linear-quotient count and weighted-shift prescription. Order the pair generators Z_i Z_j by increasing j, then increasing i. The colon of the earlier ideal by Z_i Z_j is generated by Z_1,...,Z_{j-1}; this follows by taking earlier monomials divided by their gcd with the current one. Every variable Z_l with l<j occurs in such a ratio (use Z_i Z_l if i<j, or Z_l Z_j if i=j), and each ratio is divisible by one such variable. Next order the mixed generators W^{a_i}Z_i by nondecreasing a_i, then W^{a_0} last. Each mixed colon is generated by all m variables Z_l, using the pair Z_i Z_l and the nondecreasing W exponent. The last pure-power colon is also all Z_l because every a_i<a_0. This generator order has nondecreasing ordinary total degree. The standard mapping-cone construction using the Koszul resolution of each variable colon is minimal: for a new generator of degree d, the new summands in homological degree i of the quotient resolution have degree d+i-1, and all old summands in degree i-1 have degree <=d+i-2; no comparison-map entry can be a nonzero constant. Induct starting with the principal monomial quotient. The construction is also homogeneous for the original weights.
+
+A generator M with colon variables C contributes, in homological degree i>=1, one summand of semigroup weight deg_S(M)+sum_{z in T}deg_S(z) for each (i-1)-subset T of C. Thus
+    beta_i = sum_{j=1}^m j binom(j-1,i-1)+(m+1)binom(m,i-1)
+           = i binom(m+1,i+1)+i binom(m+1,i)
+           = i binom(m+2,i+1).
+This proves Theorem A and all shifts in every characteristic. The same induction works for the equality-case two monomials, or use their two-term Koszul sequence.
+
+## 3. Exact factorization order
+
+The bounds on the coordinates give a nonnegative identity
+    h_i+h_j=(q-x_i-x_j)p+(p-y_i-y_j)q.
+For each i, x_i+y_i<=floor(q/2)+floor(p/2)-(m-1) by strict opposite order. If m>=2 the length of the right side is at least 2m-1>=3. For m=1 its length can be one only if the even half-coordinate and the largest other coordinate are attained, when h equals p/2 or q/2 and the displayed generators are not minimal. It cannot be zero since at least one base is odd. Length two occurs only when both p and q are odd and both maximal coordinates are attained. Thus a maximum-length factorization can be chosen with at most one extra generator, by repeatedly replacing pairs, without decreasing length. The relation p q=q p then lets us replace p copies of the generator q by q copies of p, increasing length, until fewer than p copies of q remain.
+
+For the pure base representation of s=rq+cp, c must be nonnegative and the length is r+c. For a representation containing one h_i=b_i q-x_i p, the exponent of q after that reduction is r-b_i if r>=b_i and r-b_i+p otherwise. In the first case feasibility is c+x_i>=0, and length is r+c+d_i. In the wraparound case feasibility is c+x_i-q>=0, and length is r+c+d_i+p-q. But d_i<q-p: the rectangle bounds imply d_i<q-p except possibly q=p+1 and both coordinates maximal, which would give h=p/2 or q/2 and violate minimality. More explicitly if q-p>=2, 2(x_i+y_i)<=p+q-1 gives 2d_i<=q-p+1<2(q-p); if q-p=1, the excluded maximal corner gives 2(x_i+y_i)<=p+q-3. Thus the wraparound has strictly smaller length than the feasible pure representation, since c>=q-x_i>0. Membership and (1) follow. These arguments also imply that p is the multiplicity: the least possible h_i in the odd-odd rectangle is (p+q)/2>p; in an even-base rectangle the unique maximal corner is excluded and moving away by one coordinate adds at least p.
+
+## 4. Cyclic blocks, regularity, and nondecreasing Hilbert function
+
+For a fixed residue r, feasible c begin at -x_k and increase by one. The maximum in (1) is constant until c=-x_j for a strict new record j in the descending scan; at that point the maximum increases. In G, there is one basis element e_s of degree ord(s) for each s in S, and U e_s=e_{s+p} if ord(s+p)=ord(s)+1, zero otherwise. This gives exactly the cyclic decomposition of Theorem B. In particular U is a homogeneous parameter (G is finite over k[U]) and its U-power torsion is precisely the finite blocks. It vanishes iff d_0<=...<=d_m: this suffices for no strict new records; conversely a decrease between adjacent indices produces a strict increase upon entering an earlier index in the residue r=b_{i+1}. A one-dimensional standard graded algebra finite over k[U] is CM iff U is regular.
+
+Successive block degree intervals do not overlap; the finite block endpoint immediately before a new record j is at most the new start minus two, because the order jumps by at least two. Every start r-b_j+eps_j<=r<=p-1. Thus the largest degree of a torsion element is <=p-3, and for each r all finite endpoints lie below its own final free start. The regularity over the original standard polynomial ring equals max_r A_l: the local cohomology with respect to G_+ agrees with that for (U), since G/(U) is finite-dimensional, and the free block of start A has H^1 last degree A-1, while a finite block contributes only H^0 up to its endpoint. The largest free start bounds all finite endpoints strictly. The Hilbert function is p from that degree on. At the preceding degree a residue attaining the largest free start contributes nothing (the previous finite block, if any, ends at least two degrees below), and each residue contributes at most one basis element per degree. This proves the claimed exact stabilization degree once monotonicity below is established.
+
+To prove (2), fix degree n. Multiplication by U sends distinct surviving basis elements to distinct degree n+1 basis elements. It suffices to inject the killed elements into the degree n+1 elements outside that image. If e_{rq+cp} is killed, there is a unique newly feasible index j with c=-x_j-1 and a strict jump from
+    D_j(r)=max{d_i: j<i<=m, b_i<=r}
+to d_j>D_j(r). The set in this maximum is nonempty because e_s exists before the jump. Then n=r-x_j-1+D_j(r). For a fixed j, D_j(r) is nondecreasing wherever defined, so this expression is strictly increasing with r. There is at most one killed element in degree n for each j.
+
+Map this loss to the basis element with coordinates
+    r'=r-(d_j-D_j(r)), c'=-x_j.
+If i>j attains D_j(r), then
+    r' >= b_i-d_j+d_i = b_j+x_i-x_j+eps_i-eps_j >= b_j+1.
+Also r'<r<p. Thus j is feasible at the new point, and all other feasible indices are >j and have d_i<=D_j(r)<d_j. Its degree is
+    r'-x_j+d_j = r-x_j+D_j(r)=n+1.
+At (r',c'-1), either membership fails, or the maximum is strictly less than d_j, so the proposed target is not in the U-image of degree n. Targets for distinct j have distinct c' and hence distinct (r',c'), which encode distinct semigroup elements because 0<=r'<p. There is at most one source per j, so this is an injection. The dimension inequality holds for all n. No finite cutoff or assumption about the coefficient field occurs in this proof.
+
+## 5. Proof of the tangent-cone presentation
+
+All equations in Theorem C express equality of semigroup weights; their least-degree parts vanish in G. The pair reductions eliminate every occurrence of two extra generators from a monomial in the quotient by these forms: in the length>2 case the pair vanishes, and in the length=2 case Z_1^2 can be replaced by UV. Thus it remains to consider U^a V^b Z_i, including i=0. If its residue wraps around, a pure representation of greater length exists. In fact the relation with j=m+1 has least-degree monomial V^{p-b_i}Z_i since d_{m+1}=q-p>d_i, including V^p for i=0; hence every wrapping monomial is zero in this quotient.
+
+A nonwrapping monomial corresponds to r=b_i+b, c=a-x_i. Its total degree equals r+c+d_i. Any other feasible index j<i with d_j>d_i kills it through the monomial initial form U^{x_i-x_j}Z_i from (3). Any feasible j>i with d_j>d_i kills it through V^{b_j-b_i}Z_i. Equal-d alternatives with j>i replace V^{b_j-b_i}Z_i by U^{x_j-x_i}Z_j without changing degree. Increasing i terminates. Therefore every monomial is zero or represented by the maximal index among all feasible maximizing d, equivalently a monomial in (4): earlier strict improvements are excluded by a<L_i and later weak improvements by b<R_i. Each of these monomials has maximum length by (1), and distinct canonical monomials encode distinct s, since at each (r,c) the largest maximizer is unique. Their images are independent in G. The quotient by the listed initial forms is consequently exactly G. Counting (4) gives the second Hilbert series and the claimed generic monomial ideal.
+
+## 6. Review and reproducibility scope
+
+The source theorem's unrestricted quantifier is literally refuted by Section 2; whether later versions or independent literature already isolate the boundary is a priority/scope question, not a proof gap. Source check: arXiv:2503.16736v1 and arXiv:2605.27035v1 HTML, read 2026-12-11. The latter's equations (4.2) include a redundant generator at this boundary, and Remark 4.3's strict pair-length estimate has the three-generator odd-odd exception. The 2025 abstract notes older type/first Betti results for n>=4. No novelty is claimed for the n>=4 Betti numbers or the CM criterion already in those papers. The non-CM structure, Hilbert monotonicity, weighted Betti prescription, and explicit correction are proposed advances; exact priority and independent review remain open.
+
+The accompanying Python script independently computes maximum factorization lengths by dynamic programming, compares (1) on an explicit finite interval, checks all Hilbert dimensions through p+1, the torsion blocks, the loss-to-birth injection, and the Artinian specialization by Apéry weights. Results: 2,649 exhaustive small rectangles and 96 seeded larger random cases, plus three named boundary examples. This is supplementary finite evidence, not the proof. The Lean file checks the integer arithmetic at the no-wrap and pair estimates, the injection, block gap and degree bounds, and the concrete witness. Lean 4.36.0-rc2 accepted twelve named declarations, using only propext, Classical.choice and Quot.sound; the abstract commutative-algebra and combinatorial arguments are prose, not kernel-certified. No independent review is represented as completed.
+
+Suggested independent review: verify the source v3 scope and exact boundary in Theorem A; reconstruct the colon count and regular specialization; check the exceptional pair and strict no-wrap bound; then reconstruct the degreewise injection and canonical spanning argument without the finite tests.
