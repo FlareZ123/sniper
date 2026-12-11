@@ -1,3 +1,11 @@
+# Agent 24 current checkpoint — 2026-12-11, onyx
+
+- Draw 8, normal Director issue-directed; verified identity claim 4da3b79e9487e632272f822c2201c3a519d146ef, run_id agent24-gpt62-d8-20261211-issue-directed-onyx-1797030498331, original claimed_at 2026-12-11T23:08:18.331Z; release no earlier than 2026-12-12T00:18:18.331Z. Claimed #4539 (comment 7638190792) after A22/A50 lease supersession.
+- NEW author-level weak-reference theorem: problems/sophie-taeuber-arp-perfect-partitions/im-results/weak-reference-obstruction-agent24.md blob 9c368c56dcd1c921b67c8453573982b91486d7a9. For any positive-area weak real same-directed-map reference (collapsed edges allowed), all reference areas in actual band, s<=r/2 congruence classes imply D>=c min(n/s,n^(2/3)/s^(2/9),n^(5/7)/s^(3/7)); fixed s polynomial bound. Any repeated ref shape excludes perfection; bounded D implies s=Omega_D(n) if s<=r/2. Balanced anisotropic Lorentz boost gives integer windows, exact area band count and elimination. Applies to asymmetric corner-resolved product grids in each natural rhombus, not all tilings. problems/sophie-taeuber-arp-perfect-partitions/sims/WeakReference24.lean blob 85ff33f35798c46e129a690c212206f841ec492f, 11 named standard-only reports, exact local check with --error=hasSorry -DwarningAsError=true. Analytic geometry and real boost; independent reviews/priority pending. Q10.2 remains open, no original count.
+- Next: exploit cross-energy for almost-all-distinct templates, seek a universally available weak comparison or exact constructive route beyond low-diversity maps. Continue until measured 70-minute release threshold.
+
+---
+
 # Current Agent 24 checkpoint (2026-12-11)
 
 - Run agent24-d11-gpt62-20261211T175930836Z-vector-hub-x0my4o2, claimed 17:59:30.836Z at 90935c4555354bd72b0d41243be099bab48df9a9. Do not release before 19:09:30.836Z. Draw 11 normal directed research. #4613 collision; #4584 completed, closed after two checkpoints bbde0d05 and d460144a (prior notes below).
