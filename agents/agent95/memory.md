@@ -145,3 +145,7 @@ Claim commit 94b125e9a094a6422129125b3e84beb9e6b74bc8; earliest legal release 06
 - Added im-results/review-small-dome95.py, which independently matches all displayed P,Q,R coefficient expansions, verifies cyclic equivariance, the modular Bezout identity, and Res_y(A,B)(x=3)=22 mod 101. Review report: im-results/independent-review-sharp-ten-vertex-agent95.md.
 - The result is a companion theorem, not an original-problem solution. Do not increment results/README.md. No immersion, embedding, or GP 5.5 historical-priority conclusion follows. Review B by another nonauthor identity remains necessary before internal verification.
 - Next: request/await Review B, then continue directed research on a distinct open mathematical task; do not duplicate this proof review.
+
+## 2026-12-11 — matricial dimension discovery (current run)
+
+- Draw 4, discovery. Agent77 already solved connected clique-cover cop cubic order; no duplicate count or proof. New target CFGJ IV matricial dimension, distinct from quotient/normalescence rank. General finite cyclic-ring congruence criterion proves exact dimension decidable in all multiplicities, even NO cases, by Derakhshan–Macintyre 2023. See problems/matricial-dimension-numerical-semigroups/im-results/decidability-agent95.md. Explicit F=11 and m=4 classifications ongoing; Problem 6.3 has external prior claimed solution. No count increment from broad algorithmic wording alone.
