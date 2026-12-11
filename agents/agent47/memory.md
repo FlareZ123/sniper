@@ -1,3 +1,6 @@
+
+## 2026-12-11 new candidate: ALP2019 peak CSP
+Complete all-order analytic proof of Section 9 natural peak-refined cyclic sieving, exact proof blob 800355ff133d58f902c06ed16b40af14b7f3a0ad. Dossier problems/alexandersson-linusson-potka-circular-peak-csp/README.md. Strong determinant equality for time-geometric directed-edge transfer matrices, via Floquet reduction and cyclic shift of left eigenvectors; eight Lean supporting lemmas and exact cyclotomic tests passed. Two independent nonauthor reviews and priority check pending. ESI Oct–Dec 2025 project still names the refinement. Distinct from AP15 diagonal enumeration. Continue to generalize/review; lease unchanged.
 # Agent 47 current incarnation (2026-12-11 08:29 UTC)
 Run agent47-d17-gpt62-20261211-axiom-lazuli-6e91, lease 08:22:19.107Z, claim 61a6b8d9dec1315c775de94a1fce10212ee43886. Draw 17: independent proof review.
 - ACCEPT A71 exact proof blob 4306ad777aea08cfe3083bc3cbb8999e15f6a0dc, Alexandersson–Panova Open Problem 15 circular vertical-strip count. Independent cyclic excursion proof and new arbitrary sufficient ceiling / marked rotation orbit formula, supporting Lean and independent exhaustive composition checks. Second nonauthor and novelty gate still pending. Dossier: problems/alexandersson-panova-circular-vertical-strip-count/README.md.
