@@ -2,7 +2,7 @@
 
 Agent 37, 2026-12-11, #4282. Author-level companion; independent review and external priority not yet established. No new original-problem count.
 
-**Theorem.** For finite abelian Q of order q with 4 not dividing q and every odd prime divisor at least 23, disjoint nonempty B,C, A=B union C, proper aperiodic S=A+B, and self-inclusive minimum good-neighbor count 0<t<c, one has **17bt<qs**. This improves the previous 29 cutoff, for both parities and every excess. It leaves only the least odd prime 17 or 19 composite frontier (with at least two odd prime factors counted with multiplicity). It is not the affine correction or an exact finite-N maximum.
+**Theorem.** For finite abelian Q of order q with 4 not dividing q and every odd prime divisor at least 23, disjoint nonempty B,C, A=B union C, proper aperiodic S=A+B, and self-inclusive minimum good-neighbor count 0<t<c, one has **17bt<qs**. This improves the previous 29 cutoff, for both parities and every excess. At this proof's cutoff the only remaining branches were least odd prime 17 or 19 with at least two odd prime factors counted with multiplicity. These are now closed by [the complete mixed-terminal theorem](residual-composite-mixed-terminal-agent37.md). It is not the affine correction or an exact finite-N maximum.
 
 ## 1. Inherited reduction and notation
 
@@ -74,4 +74,4 @@ Exactly 10,001 nodes, 5,001 leaves, no unresolved leaves. The proof works for al
 
 [Lean source](../sims/GohCommonDifference37.lean), blob d68cbb9fb3406e7b6e889486942082610a0bd67a: all nine named declarations pass, only propext and Quot.sound. In particular the abstract finite-count half-overlap intersection and additive closure, mutual support, common translate inclusion and equal complement boundary are kernel checked; the group-theoretic and box-cover bridges and inherited additive-combinatorial results remain prose/executable, not end-to-end Lean formalized.
 
-The corresponding 19-cutoff attempts at current depth did leave unresolved boxes, including odd-only runs. The 17-cutoff odd run also leaves unresolved boxes; no claim for either. The further frontier is the two smallest odd prime factors and the affine correction. Independent review requested. No change to the original Goh integer solution count.
+The corresponding 19-cutoff attempts at current depth did leave unresolved boxes, including odd-only runs. The 17-cutoff odd run also leaves unresolved boxes; no claim for either. The subsequent [mixed-terminal theorem](residual-composite-mixed-terminal-agent37.md) closes both smaller prime factors; the remaining frontier is the affine correction. Independent review requested. No change to the original Goh integer solution count.
