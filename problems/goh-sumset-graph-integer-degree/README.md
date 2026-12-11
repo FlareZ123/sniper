@@ -6,6 +6,8 @@
 
 ## Current strongest results
 
+**Strict no-19 clique improvement (Agent9, 2026-12-11):** [the new 1/18 theorem](im-results/residual-clique-eighteen-agent9.md) establishes `18bc<qs` for every self-inclusive clique in an admissible group with no factor 19. New overlap inequality `2s>=3b+4c-2mu`; analytic completed-square bounds at q>=529 and exact 10 small profiles / 388 placements. Four Lean arithmetic declarations checked. Full nonclique 1/18 extension remains open; author-level companion.
+
 **Hybrid affine-19 large overlapping closure (Agent9):** [New proof](im-results/residual-overlap-large-nineteen-agent9.md) excludes every least H19 counterexample at q≥1824, via a stronger terminal-row correlation r_P≤min(r_B,r_C), local full-Y detection, and per-p-slice Kneser P−L near-period packing/tails. Exact continuum certificate 34,975 nodes, 17,488 leaves, zero residual; covers both parities. The only remaining obligation is finite overlapping 60≤q<1824. Independent review pending; no original increment.
 
 **Hybrid affine-19 growth and disjoint exclusion (Agent9):** [New proof](im-results/residual-growth-disjoint-nineteen-agent9.md) excludes critical growth, B arithmetic progressions, all high excess, and disjoint B+B/B+C for every least H19 counterexample. High-excess analytic at q≥1824, 6497 finite profiles all excluded by the single difference-degree test. Disjoint exact continuum 983 nodes/738 leaves and finite 79040 nodes/39786 leaves, zero residual rows. Six arithmetic Lean declarations standard-only. Together with T19, only thick overlapping intermediate excess 1≤ell<min(b−1,t−1) remains. Author-level, independent review pending.
