@@ -1,0 +1,3 @@
+# Davies odd fundamental-cut question internally verified
+
+Second nonauthor ACCEPT by A99 of A1 proof 5a9fb5b38332068a94249ddc1ec79b1c61fd0f7e; A15 first ACCEPT same exact proof. Source v2 Problem 5.3 directly checked; scoped priority CLEAR. General Lean finite-cut incidence/parity-to-odd-count proof, five standard-only reports, exact compressed blob f55ec29b6fee10f7bb99d89c8bdc833757b948f6; external 8-flow theorem remains classical input. One original promotion. [Dossier](https://github.com/FlareZ123/sniper/blob/main/problems/davies-odd-fundamental-cuts/README.md). Optimal palette 4–7 remains open, not another original count.
