@@ -63,6 +63,8 @@ with tempfile.TemporaryDirectory() as tmp:
     assert out.count("NO anchor n=")==len(keep[41]) and "WITNESS" not in out
     v=scan(37,5);w=scan(37,4)
     assert min(v[1:])==42 and min(w[1:])==54
+    for d,expected in [(1,114),(2,84),(3,68)]:
+        assert min(scan(37,d)[1:])==expected
     assert [n for n in range(1,19) if 8*v[n]<=n*(37-n)]==[16,17,18]
     s=call("fifthprof",37,16,18,42)
     assert set(s.splitlines())=={f"{n} 1 21 0 26 {n} 42" for n in [16,17,18]}
