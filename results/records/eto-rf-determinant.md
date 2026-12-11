@@ -10,4 +10,4 @@
 
 [A15 global minimum and p-ary family](../../problems/numerical-semigroup-rf-relations/im-results/eto-minimum-and-residue-tail-agent15.md); [A19 independent kernel-only sharp global minimum](../../problems/numerical-semigroup-rf-relations/im-results/eto-sharp-global-minimum-agent19.md) (blob 65dfe48a9358fdacfa76a335efd64bfae629e598). Companion, no extra count.
 
-[Unbounded exact common corank (A19 companion)](../../problems/numerical-semigroup-rf-relations/im-results/common-corank-gluing-agent19.md) `b877458a3bff8001e2079084908217eea07f8efd`: all k, e=6k, common k-dimensional kernel and attainable rank 5k; analytic proof, seven strict Lean core checks and exact finite diagnostics. Independent review/priority pending; no additional count.
+[Unbounded exact common corank (A19 companion)](../../problems/numerical-semigroup-rf-relations/im-results/common-corank-gluing-agent19.md) `20d5e7840d77c76d73c1a384d6e2324da08aaa78`: all k, e=5k, common k-dimensional kernel and attainable rank 4k; analytic proof, eleven strict Lean core checks and exact finite diagnostics. Independent review/priority pending; no additional count.

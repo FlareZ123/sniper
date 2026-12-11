@@ -40,10 +40,11 @@ def frobenius(g):
     return max(dist)-m
 
 
-def seed(t):
-    b = 6*t+1
+def seed(param):
+    b,j=param
+    assert b>=5 and b%2 and b%3 and 0<=j<=4
     c = 4*b-3
-    return (12,3*b,c,c+3,c+6,c+9),9*b-12,2*c+3
+    return (12,3*b,c,c+3,c+6),9*b-12,2*c+3*j
 
 
 def factorizer(g):
@@ -82,7 +83,7 @@ def seed_check(t):
     assert all(not fac(F+gi-d) for gi in g)
     cross = fac(F+d)
     assert cross and all(sum(x[2:])==2 for x in cross)
-    assert rank([r for rs in opts for r in rs]) == 5
+    assert rank([r for rs in opts for r in rs]) == 4
     return len(cross),sum(map(len,opts))
 
 
@@ -96,46 +97,51 @@ def allrows_for_glue(ts):
     F=sum(p*f for p,f in zip(ps,Fs))+(len(ts)-1)*D
     fac=factorizer(g)
     assert not fac(F)
+    # Membership of all residues in one multiplicity-long conductor block.
+    # For larger k this is expensive; the direct factorization check below
+    # remains independent of the analytic CRT decomposition.
     assert frobenius(g)==F
     assert all(len(fac(gi))==1 for gi in g)
     opts=rf_rows(g,F,fac)
     flat=[r for rs in opts for r in rs]
     k=len(ts)
-    assert rank(flat)==6*k-k
+    assert rank(flat)==5*k-k
     for i,(gg,fi,d) in enumerate(data):
-        wi=[0]*(6*k); gi=[0]*(6*k)
-        wi[6*i+2:6*i+6]=[1]*4; gi[6*i:6*i+6]=gg
+        wi=[0]*(5*k); gi=[0]*(5*k)
+        wi[5*i+2:5*i+5]=[1]*3; gi[5*i:5*i+5]=gg
         v=[d*F*w-2*F*x+2*fi*y for w,x,y in zip(wi,gi,g)]
         assert any(v)
         assert all(sum(x*y for x,y in zip(r,v))==0 for r in flat)
-    # Choose cross factorizations consistently and a rank-five local matrix.
-    # A rank of the union alone cannot prove attainable rank.
+    # Choose cross factorizations consistently and a rank-four local matrix.
+    # Construct rows by the exact independent local options (not by taking
+    # a rank of the union, which alone cannot prove attainable rank).
     local=[]; cross=[]
     for gg,fi,d in data:
         ff=factorizer(gg)
         rr=rf_rows(gg,fi,ff)
+        # Choose each tail row j>0 to point to j=0.
         local.append([next(x for x in rows if i<3 or x[2]==1) for i,rows in enumerate(rr)])
-        assert rank(local[-1])==5
+        assert rank(local[-1])==4
         cross.append(ff(fi+d)[0])
     matrix=[]
     for i in range(k):
-        for j in range(6):
+        for j in range(5):
             row=tuple(v for h in range(k) for v in (local[i][j] if h==i else cross[h]))
-            assert row in opts[6*i+j]
+            assert row in opts[5*i+j]
             matrix.append(row)
-    assert rank(matrix)==5*k
+    assert rank(matrix)==4*k
     return F,len(flat),rank(matrix)
 
 
 if __name__=='__main__':
-    rows=[seed_check(t) for t in range(1,41)]
+    rows=[seed_check((b,j)) for b in range(5,125,2) if b%3 for j in range(5)]
     print('seed tests',len(rows),'cross options',sum(x for x,y in rows),'RF row options',sum(y for x,y in rows))
-    for ts in [(1,),(1,2),(1,3),(2,3)]:
+    for ts in [((5,0),),((5,0),(5,1)),((5,1),(5,2)),((7,1),(13,1))]:
         print('direct full glue',ts,allrows_for_glue(ts))
     # Explicit unbounded pairwise-coprime recursion, no primality theorem.
     ds=[]; D=1
     for _ in range(8):
-        d=seed(D)[2]
+        d=seed((6*D+1,1))[2]
         assert all(gcd(d,x)==1 for x in ds) and d%5
         ds.append(d); D*=d
     print('pairwise coprime recursion verified for 8 terms (largest bit length',ds[-1].bit_length(),')')
