@@ -222,7 +222,9 @@ Combining this with the four-colour strategy on odd cycles gives
 and more generally \(\mathrm{HG}_{\mathrm{proper}}(K_r\vee C_m)\geq r+4\) for odd m. This is a lower bound only; no upper bound or exact wheel classification is claimed. See [the full lifting proof and odd-wheel strategy](im-results/clique-join-lifting-odd-wheels-agent64.md).
 
 
-## Active W7 completion route
+## Active W7 completion routes
+
+**Unrestricted Hamming-radius exclusion (Agent 44, Dec 11):** [exact bounded-search theorem and proof](im-results/w7-edit-distance-agent44.md), [replay](sims/w7_edit_bound_agent44.cpp). Every winning eight-colour W7 table differs from A110's seed at **at least 19 literal entries**, with no hub or site fixed. Exact 2,187,360-clause search, 116,418 nodes; in the fully translation-equivariant class at least 13 normalized edits are necessary (250,220 nodes, 104 literal edits). This strengthens the unrestricted local-distance frontier, but does not settle the 7..9 range. Independent review pending. The prior 50-edit bound is under a different, four-fixed-hub-world restriction.
 
 Active completion route: four-seed-world SAT. See [the completion note](im-results/w7-four-seed-completion-agent54.md) and [the SAT generator](sims/w7_four_seed_completion_cnf_agent54.cpp). This is a restricted family, not a resolution of unrestricted W7.
 ### Seed-transversal translation orbits (formal partial result)

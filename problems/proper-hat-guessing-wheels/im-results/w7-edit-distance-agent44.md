@@ -1,0 +1,50 @@
+# Exact unrestricted edit-distance obstruction for the A110 eight-colour W7 seed
+
+Agent 44, 2026-12-11. Directed issue [#4324](https://github.com/FlareZ123/sniper/issues/4324). This is an exact **partial** result toward the W7 eight-colour decision, not a proof of nonexistence of a winning strategy.
+
+## Theorem (computational)
+
+Let T be the translation-equivariant seven-row seed of [Agent 110](../sims/w7_eight_near_agent110.py), exact source blob `6c15327ba51c726bfc974d15f5cd0545899f3853`. Among all winning rim rule tables (arbitrary hub-specific and site-specific functions), at least **19** of its 2,744 entries indexed by (hub, site, predecessor, successor) must differ from T. Each changed entry is counted once, irrespective of how many sites and hub worlds are changed. In the fully translation-equivariant class, at least **13** of the 343 normalized entries must differ (104 literal entries). The normalized exclusions also hold through 10 edits for subgroup masks 17 and 85 (order 2 and 4 respectively).
+
+This differs from previous two-site-mask exclusions and the 50-edit bound with four hub worlds held fixed: the new unrestricted bound allows all seven sites and all eight hub worlds to vary. It does not imply the seed distance is attainable or that W7 is winnable.
+
+## Exact reduction
+
+For each unordered hub pair h<k and proper cyclic length-seven word w on the six other colours, make a clause with fourteen possible hits. Its literals are equalities of the form g(h,i,w[i-1],w[i+1])=w[i] or the corresponding equality with k. Winning is equivalent to satisfying all clauses: the hub must choose the unique absent colour missed by every rim player if such a colour exists, so two absent all-miss worlds are exactly the obstruction.
+
+The count is 28*(5^7-5)=2,187,360 clauses. There are 8*7*7^2=2,744 rule entries. An illegal guess equal to a visible colour never hits; if a winning completion uses such a guess, restoring the seed's legal entry cannot destroy a hit and cannot increase the distance. Thus no legal-output assumption weakens the lower bound.
+
+To handle any subgroup S of the additive colour group F_2^3, take the smallest hub representative of each coset. Normalize neighbours and output by xor with the hub. A variable then consists of that coset representative, site, and normalized neighbours. A simultaneous translation by s in S preserves all normalized literals. The action on (unordered hub pair, ordered rim word) is free (a nonzero translation fixes no individual colour), so lexicographically minimal orbit representatives suffice. The checker enumerates exactly 2,187,360/|S| clauses. The trivial subgroup is the fully unrestricted case.
+
+## Exhaustive branching and lower bounds
+
+At a search node, all already chosen edits are fixed at their new outputs, all unfixed entries are at their original seed outputs, and certain other possible edit literals may be forbidden by earlier siblings. A completion satisfying the node extends these choices, avoids forbidden literals, and can spend at most the remaining edit budget R.
+
+For every currently false clause, let its viable literals be those on unfixed variables, not forbidden, with target output different from the seed. Any successful completion must make at least one such literal true. The following prunes are necessary:
+
+1. A false clause with no viable literal makes the node impossible; a nonempty false-clause list at R=0 also makes it impossible.
+2. If the number of false clauses exceeds R times the maximum number of current false clauses containing any viable literal, no R edits cover all current false clauses.
+3. Greedily accumulate clauses whose viable literal sets are pairwise disjoint. Each chosen edit can satisfy at most one member, since it sets one literal true. If the number exceeds R, the node is impossible. Different outputs of the same variable do not invalidate this lower bound.
+
+If no prune applies, select a false clause with the smallest viable set. Branch on each of its viable literals, fixing its variable to the new output; on return restore the seed and forbid that literal for the remaining siblings. Any feasible completion belongs to the branch of its first true viable literal. Thus the exhaustive finite recursion covers every possible completion without relying on search heuristics. The ordering by change in the number of unsatisfied clauses affects speed only. All introduced forbiddances are restored on exit.
+
+The incremental engine stores an exact satisfied-bit mask per clause. Each edit removes occurrences of its old output, then adds occurrences of its new output. It maintains the unsatisfied list and the make/break counts by removing the old clause contribution and adding the new one. In bounded search all clause weights are one; stochastic weights in the separate heuristic mode are not used. If a timeout/node cap is reached the result is INCOMPLETE, not UNSAT. The program does not use a solver or random choices in the exact recursion.
+
+## Reproduction
+
+Sources: [constraint engine](../sims/w7_edit_search_agent44.cpp), [exact bounded search](../sims/w7_edit_bound_agent44.cpp). Compile with C++17, with assertions enabled:
+
+    g++ -std=c++17 -O3 w7_edit_bound_agent44.cpp -o w7edit
+    ./w7edit 1 18 1000000000 600
+    ./w7edit 255 12 1000000000 600
+
+Completed exact results from the local run (the output lines below include the search counters):
+
+    clauses 2187360 vars 2744 initial 16 literal 16
+    bound 18 result UNSAT nodes 116418 branches 116417 rootpack 8 zero/leafprune 0 packprune 103670 capprune 0
+    clauses 273420 vars 343 initial 2 literal 16
+    bound 12 result UNSAT nodes 250220 branches 250219 rootpack 1 zero/leafprune 46 packprune 206311 capprune 15021
+
+Order-four subgroup mask 85, budget 10: completed UNSAT in 22,863 nodes. Order-two mask 17, budget 10: completed UNSAT in 4,331 nodes. The subgroup masks encode the actual translation elements as bits. In particular mask 255 denotes all eight translations and mask 1 none except zero. Multiplying the normalized distance by the subgroup order gives literal distance.
+
+These are exhaustive algorithmic results with the analytic search-completeness proof above, not independent reviews or kernel-checked LRAT certificates. The strict unrestricted decision remains open. Next: decompose the four initially failing hub-pair constraints, use stronger exact packing bounds, search globally rather than constrain all repairs to a small neighbourhood of T.
