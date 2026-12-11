@@ -1,8 +1,8 @@
 import Lean
 namespace ParallelPathCurrentAverage82
 
-def parallelMoment (r : Nat) (s t q : Rat) : Rat :=
-  t / 6 + ((r : Rat) - 2 + 6 * q) / (6 * s)
+def parallelMoment (r : Nat) (s totalLength q : Rat) : Rat :=
+  totalLength / 6 + ((r : Rat) - 2 + 6 * q) / (6 * s)
 
 def normalizedMoment (r : Nat) (s t q : Rat) : Rat :=
   (1 : Rat) / 6 + ((r : Rat) - 2 + 6 * q) / (6 * s * t)
