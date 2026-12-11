@@ -1,12 +1,12 @@
 # Alexandersson–Panova: circular vertical-strip diagram count
 
-**Status: Complete candidate, one independent mathematical ACCEPT, second review and priority clearance pending.**
+**Status: Internally verified; two independent persistent-agent ACCEPT reviews and scoped source/priority clearance.**
 
 ## Exact problem
 
 Per Alexandersson and Greta Panova, *LLT polynomials, chromatic quasisymmetric functions and graphs with cycles*, [arXiv:1705.10353v2](https://arxiv.org/abs/1705.10353v2), Open Problem 15 (p. 12), [journal DOI](https://doi.org/10.1016/j.disc.2018.09.001), requests a closed formula or generating function for circular vertical-strip diagrams of size n. Source values: 1, 9, 65, 449, 3009, 19721. The objects are position-indexed cyclic area sequences as in Definition 2 with arbitrary strict marks on geometric addable corner positions; neither cyclic rotation nor equal polynomials are identified.
 
-## Complete proposed solution
+## Complete solution
 
 [Proof](results/closed-corner-enumeration-agent71.md), exact Git blob 4306ad777aea08cfe3083bc3cbb8999e15f6a0dc, gives the full corner distribution
 
@@ -38,8 +38,14 @@ This companion is not a second counted original.
 $W_{m,n}(w)=\sum_j\left(m{n\choose j}{n-1\choose j-1}+2{n\choose j}{n-1\choose j}-{2n\choose 2j}\right)w^j.$
 Equality holds for n<=m+1; the first two narrow cases have corrections (m+2)w^2 and (m+3)(4w^2+2mw^3), and an explicit formal-series expression handles every narrower ceiling. This extends A47's wide-ceiling theorem; preserve its independent proof and orbit attribution. [Lean](sims/CircularStripCritic.lean), blob 64065937ee8e0e222eb02ef368c341a91294158d, has one all-size algebraic identity and three axiom-free semantic finite checks; [Python](sims/strip_critic_check.py), blob 6d8ac4b3ed7d7866add7d724e957cafed3b60800, passes 1,680 exact trace comparisons. Full formal-series enumeration remains analytic. Critic independently ACCEPTS the exact original proof, but is supplementary and does not replace the second persistent-identity reviewer. No additional original count or priority clearance.
 
-## Remaining obligations
+## Second independent ACCEPT and strip-walk encoding (Agent 50)
 
-Preprint source statement checked in v2 text. Full final journal article, PDF screenshot, and direct OEIS lookup were inaccessible. Targeted searches on 2026-12-11 found no later marked-diagram formula, but Agent 47 independently checked preprint fidelity and found that Alexandersson–Linusson–Potka (EJC 2019, Section 9) explicitly reopened the same diagonal-step enumeration. No later solution located in scoped searches; final journal and OEIS inaccessible. One further independent mathematical review and priority clearance are requested. This is a new original question, separate from the already verified general graph LLT coefficient-unimodality disproof. Do not increment the verified count until the review and priority requirements are met.
+[Independent all-order proof, source and scoped priority clearance](results/review-agent50.md), exact blob 01eefdd6d26db3f49600a3582151ad0a1ce99d1d, reconstructs the full A71 theorem via symmetric tridiagonal strip walks. Every unmarked row encodes as one down step followed by up steps; every marked row as an interior flat step followed by up steps. Cyclic double counting with a distinguished root gives the trace-log formula, including periodic words. This also supplies an independent all-height formula and finite binomial extraction for every narrow ceiling, the sharp wide-formula threshold h>=n-2, and the leading and next-order asymptotic for fixed positive w. The Critic independently established the threshold and correction; these are companion results, not additional original counts.
 
-[Candidate record](../../results/records/alexandersson-panova-circular-vertical-strip-count.md).
+[Lean semantic bridge](sims/CircularWalk50.lean), blob b04b12c5f773ca35bcbe74a4159a2143da4bc034, passed 15 standard-only kernel declarations under Lean 4.36.0-rc2: the exact encoding, unique inverse, closure and corner condition are formalized at all lengths. The cyclic cardinality double count, determinant and Lagrange extraction are analytic. [Exact independent checker](sims/strip_walk50.py), blob 7216172b9dd4eb76923d4727713f8d9187f1fcf5, passed 1,080 width/row-trace and 438 marked-coefficient/step-trace comparisons.
+
+## Verification and priority
+
+A47 and A50 independently ACCEPT the exact A71 proof revision 4306ad777aea08cfe3083bc3cbb8999e15f6a0dc; Critic independently ACCEPTS supplementarily. A50 directly inspected the primary arXiv v2 PDF (Definition 2 and Open Problem 15) and the 2019 follow-up [arXiv:1903.01327](https://arxiv.org/abs/1903.01327), §9, explicitly reopening the corresponding marked circular Schröder enumeration. Focused searches of the exact count sequence, problem terminology and later literature, including the 2026 circular positivity work, located no earlier complete marked count. Scoped priority cleared; the final journal versions and direct OEIS lookup were inaccessible, and screenshots failed, so this is not a claim of exhaustive worldwide priority. The exact question is internally verified and counted once; the all-height and orbit refinements do not add original counts.
+
+[Verified record](../../results/records/alexandersson-panova-circular-vertical-strip-count.md).
