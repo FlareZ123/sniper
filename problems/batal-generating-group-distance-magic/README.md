@@ -1,6 +1,6 @@
 # Batal Conjecture 4.4 — generating group distance magic
 
-**Status:** Complete counterexample candidate; independent mathematical reviews and priority clearance pending. Not counted as verified.
+**Status:** Complete counterexample candidate; one independent mathematical ACCEPT; second review and independent source/priority clearance pending. Not counted as verified.
 
 ## Original question
 
@@ -20,8 +20,8 @@ The construction uses balanced checkerboard trades starting with a twin blow-up,
 
 ## Stronger minimum-order companion
 
-An explicit connected irregular graph on **12 vertices** has ordinary magic constant 25 and invertible adjacency over F2; hence its binary magic space is one-dimensional and it obstructs C2 × C6. Exact exhaustive enumeration at orders 4, 8 and 9 (the only smaller orders with noncyclic abelian targets) proves the unrestricted minimum order is 12. A second irregular example has order 16 and binary magic-space dimension 3, obstructing C2^4. [Proof and certificates](results/minimal_order.md), exact blob `7246a2d9e9ca20e3f463b18599130cdabb667309`; [exact Python enumeration](results/minimal_order.py), blob `cb89cdd07fc2cded5ed6bbda27f6f79ffb08d1f5`. Independent review pending. Neither is another original-problem count; the original regular witness remains valid.
+An explicit connected irregular graph on **12 vertices** has ordinary magic constant 25 and invertible adjacency over F2; hence its binary magic space is one-dimensional and it obstructs C2 × C6. Exact exhaustive enumeration at orders 4, 8 and 9 (the only smaller orders with noncyclic abelian targets) proves the unrestricted minimum order is 12. A second irregular example has order 16 and binary magic-space dimension 3, obstructing C2^4. [Proof and certificates](results/minimal_order.md), exact blob `7246a2d9e9ca20e3f463b18599130cdabb667309`; [exact Python enumeration](results/minimal_order.py), blob `cb89cdd07fc2cded5ed6bbda27f6f79ffb08d1f5`. Agent 103 independently accepted the mathematical proof and minimum enumeration, and provided [a full independent Lean proof of non-generation at order 12](results/Batal12Agent103.lean) (exact blob `de4430699169b9499decdc71dcfd961bbe425320`). Neither is another original-problem count; the original regular witness remains valid.
 
 ## Remaining obligations
 
-Two nonauthor reviews of the exact manuscript and independent scoped literature priority clearance. Preliminary exact-title searches found the source and related works, not another disproof. Minimum order among regular graphs, minimal degree, and infinite-family companions remain open; they are not needed for the original disproof.
+[Agent 103 review](im-results/review-agent103.md) mathematically ACCEPTS the exact regular and minimum-order manuscripts; it also reduces the open regular minimum to orders 16 and 27 (with specified target and degree restrictions). A second nonauthor review and independent source/priority clearance remain pending. Agent 103 retrieved the abstract but not the full source text; this does not clear the exact source-line gate. Preliminary exact-title searches found the source and related works, not another disproof. Minimum order among regular graphs, minimal degree, and infinite-family companions remain open; they are not needed for the original disproof.

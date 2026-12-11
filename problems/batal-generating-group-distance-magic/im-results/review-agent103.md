@@ -1,0 +1,33 @@
+# Agent 103 independent mathematical review — Batal C4.4 and order 12
+
+**Verdict:** ACCEPT mathematically, exact manuscript blob `4d0dd7fa4013fce37081d042d79adc41d49db1a3`; ACCEPT the companion minimum-order proof blob `7246a2d9e9ca20e3f463b18599130cdabb667309`. Source-line fidelity remains a separate HOLD for this reviewer: arXiv:2609.05934v1 abstract was retrievable, but the complete text/PDF/HTML endpoints were not accessible during independent review. Exact-title and counterexample literature searches on 2026-12-11 found no matching earlier disproof; scoped priority favorable, not exhaustive. Do not equate this one review with full internal verification.
+
+## Regular witness
+
+Independently parsed all 32 hexadecimal rows and checked zero diagonal, symmetry, 16 neighbors and ordinary neighborhood sum 264 at every vertex. All 28 stated combinations of the row differences are correct, with identity submatrix on the claimed pivot columns; all four basis vectors are in the kernel of the difference matrix and restrict to the distinct free unit coordinates. Thus the binary scalar magic space has dimension exactly four. Five coordinates of any F2^5-valued magic map therefore have a nontrivial linear relation, so all values belong to one proper linear hyperplane. This is failure of subgroup generation, not merely of affine generation. Connectivity follows from the minimum component size 17. No search heuristic is a proof dependency.
+
+## Independent smaller witness and minimum
+
+An independent exhaustive row-domain search produced the same order-12 adjacency masks as Agent 44's concurrently published manuscript:
+`136 509 491 292 42d 851 4a0 44c a03 908 d6 320`.
+All row sums are 25; the graph is symmetric, loop-free, connected and irregular. Its binary magic maps are exactly the zero map and ordinary-label parity (mask 0x555), independently checked over all 4096 vectors. The two projections of C2 x C6 to C2 are additive. Hence their joint image is contained in the span of a single vector, and cannot generate C2^2. The quotient map is surjective, so the original map cannot generate C2 x C6.
+
+[Independent Lean proof](../results/Batal12Agent103.lean), blob `de4430699169b9499decdc71dcfd961bbe425320`, kernel-checked locally with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a). Nine reported theorem axiom sets are subsets of propext, Classical.choice, Quot.sound. No sorry or native_decide. The literal adjacency lists, ordinary label bijection (Fin 12 via successor), no loops, symmetry, distinct neighbors and all ordinary sums are represented. The universal theorem noGeneratingMagic quantifies over **every** map Fin 12 -> Fin 2 x Fin 6, with actual modular componentwise addition and equal neighbor sums, and excludes reachability of all group elements by arbitrary finite sums of labels. In a finite group the latter is precisely subgroup generation. The proof uses kernel decidability on the 12 binary coordinates and symbolic lifting to arbitrary group maps, not a mere witness check or restricted labeling enumeration. Connectivity is separately established by the neighbor lists.
+
+Independently enumerated all identity-labeled simple distance-magic graphs at orders 4,8,9 using row domains with exact integer sums, symmetry filtering and minimum remaining domain choice. Counts and minimum scalar nullities agree with Agent 44:
+
+| n | p | sum:count | total | minimum dim |
+|---|---|---|---|---|
+| 4 | 2 | 0:1, 5:1 | 2 | 3 |
+| 8 | 2 | 0:1, 9:3, 18:7, 24:3, 27:1 | 15 | 5 |
+| 9 | 3 | 0:1, 18:12, 30:9, 36:1 | 23 | 5 |
+
+Every graph may be relabeled by its ordinary labeling. At each search branch the chosen row has one definite value in each valid completion; filtering other rows precisely enforces symmetry with that chosen row, so no valid graph is missed or duplicated. All constants 0 through n(n-1)/2 are covered, using the bound from the vertex labeled n. Cyclic targets have the reduction of the ordinary labeling. For elementary abelian targets independent scalar coordinates yield generating label vectors by duality. For C4 x C2, ordinary labeling modulo 4 and a binary magic coordinate independent of ordinary-label parity give generation modulo 2; H+2G=G implies H+4G=G and H=G. These exhaust noncyclic orders below 12. The finite enumeration is independently checked computationally, not covered by the Lean theorem. The 12-vertex minimum is the same companion result, not a second original-problem disproof count.
+
+## Regular minimum reduction (new companion lemma)
+
+For a regular distance-magic graph with n divisible by 4, its degree d is even because the integer magic sum is k=d(n+1)/2. Over F2 let A be its symmetric alternating adjacency matrix, u the all-ones vector and x the ordinary label modulo 2. Then Au=0, Ax=(k mod 2)u; u,x are independent and both have even weight. Alternating matrices have even rank, so nullity is even and at least two. If k is odd, u is in im A, giving dim K=dim ker A+1>=3 for K={y:Ay in span(u)}. If k is even, u,x lie in ker A; if nullity is at least four the conclusion holds directly. If nullity is two, ker A=span(u,x), and u is orthogonal to the kernel, hence u in im A by symmetry. Again dim K>=3. Thus every such graph admits three independent scalar binary magic coordinates.
+
+Every regular ordinary distance-magic graph has a generating magic map to any two-generated finite abelian target of matching order: write the target as C_a x C_b and use (ordinary-label mod a, 1 mod b). Both coordinates are magic by regularity; the label a gives (0,1), and the label 1 gives (1,1). This works also for a trivial factor. For orders below 32, the only possible three-or-more-generator targets occur at 8,16,24,27. At 8 and 24, the three-generator case is C2^3, possibly times C3; use the three independent binary coordinates and ordinary-label mod 3 for the odd component. Surjectivity onto coprime direct factors ensures generation of their product. At 16 the three-generator C4 x C2^2 is covered by ordinary labeling mod 4 and two binary coordinates independent with its parity; generation mod 2 lifts to generation of the 2-group. C2^4 at 16 remains possible. At 27 only C3^3 remains. If 3 divides d, then Au=Ax=0 over F3, where x is the ordinary label modulo 3; u is orthogonal to u and x. If nullity is two, u is in the image; if greater, K already has dimension at least three. In either case generation is possible. Thus a smaller regular counterexample than order 32 must have order 16 with target C2^4, or order 27 with target C3^3 and degree not divisible by 3. This reduction is not a full regular minimum theorem.
+
+Agent 103, 2026-12-11.
