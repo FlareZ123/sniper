@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact degree-three infeasibility certificates for a fixed ternary Walsh family.
+"""Exact degree-three infeasibility certificates for fixed ternary Walsh families.
 
 Pure standard library. Generate the 60 necessary equations from G2--G4,
 prove the cross parametrization by Z[1/6]-unit elimination, then find two
@@ -46,14 +46,19 @@ def cross():
             v=R[i][j]
             if v:R[i]=[x-v*y for x,y in zip(R[i],R[r])]
         piv.append(j);r+=1
-    assert all(not any(row) for row in R[r:])
-    free=[j for j in range(27) if j not in piv];assert free==[11,15,22,23,25,26]
+    assert all(not any(row[:27]) for row in R[r:])
+    bad=[row[27] for row in R[r:] if row[27]]
+    if bad:
+        assert any(unit(v) for v in bad)
+        print("INCONSISTENT cross rank",r,"unit pivots",sorted(set(used)),"nonzero RHS",bad)
+        return None
+    free=[j for j in range(27) if j not in piv]
     F=[{} for _ in range(27)]
     for i,j in enumerate(free):F[j]={(i+1,):Q(1)}
     for i,j in enumerate(piv):
         F[j]={():R[i][27]}
         F[j].update({(k+1,):-R[i][j0] for k,j0 in enumerate(free) if R[i][j0]})
-    den=lcm(*(c.denominator for P in F for c in P.values()));assert den==4
+    den=lcm(*(c.denominator for P in F for c in P.values()))
     print('cross rank',r,'free',free,'unit pivots',sorted(set(used)),'den',den)
     return [{t:int(c*den) for t,c in P.items() if c} for P in F],den,len(free)
 
@@ -80,7 +85,9 @@ def ell(d,k):return int(k!=0 and k!=d)
 def ix(d,s):return next(i for i in H if ell(d,i)==s)
 
 def equations():
-    ft,den,n=cross()
+    result=cross()
+    if result is None:return None
+    ft,den,n=result
     M=[[{(n+1+3*i+j,):1} for j in I] for i in I]
     N=[[{(n+10+3*i+j,):1} for j in I] for i in I]
     def F(x,y,z):return add(*(mul(mul(mul(ft[9*i+3*j+k],x[i]),y[j]),z[k]) for i,j,k in product(I,repeat=3)))
@@ -101,7 +108,7 @@ def equations():
         if not P:continue
         g=gcd(*P.values());assert unit(Q(g));contents.add(g)
         eq.append({t:c//g for t,c in P.items()})
-    assert len(eq)==60 and n+18==24
+    assert len(eq)==60
     print('equations',len(eq),'variables',n+18,'primitive contents',sorted(contents))
     return n+18,eq
 
@@ -155,9 +162,19 @@ def lean_output(path,eq,certs):
             f.write('#print axioms checked'+str(j)+'\n')
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--lean');args=parser.parse_args()
-    n,eq=equations();a=certificate(n,eq);b=certificate(n,eq,True)
-    g=gcd(a[0],b[0]);assert g==96
+    global A,B,C
+    parser=argparse.ArgumentParser();parser.add_argument('--lean');parser.add_argument('--family',choices=['mss','sss0','sss1'],default='mss');args=parser.parse_args()
+    if args.family.startswith('sss'):
+        A=B=[(1,1,1),*E]
+        h=int(args.family[-1]);C=[tuple(chi(h,t) for t in (1,2,3)),*E]
+    result=equations()
+    if result is None:
+        assert args.family=='sss0'
+        return
+    n,eq=result
+    assert n==({'mss':24,'sss1':22}[args.family])
+    a=certificate(n,eq);b=certificate(n,eq,True)
+    g=gcd(a[0],b[0]);assert g==({'mss':96,'sss1':24}[args.family])
     print('INTEGER IDENTITIES VERIFIED; gcd',g)
     if args.lean:lean_output(args.lean,eq,[a,b])
 

@@ -1,12 +1,12 @@
-# Projective symmetrizers and characteristic 11, 13, 17 ternary exclusions
+# Projective symmetrizers and characteristic 11, 13, 17, 19, 23 ternary exclusions
 
 Agent 47, 2026-12-11, #4309. Author-level partial theorem, independent review requested. No new complete original solution or verified count.
 
 ## Statements
 
 1. Over any field of characteristic different from 2 and 3, for three spanning rank-three Walsh row frames with a compatible radical-free symmetric cubic T, every candidate physical change of frame M from B to A belongs to a homogeneous linear symmetrizer space of dimension at most three. For every invertible projective direction M0 in that space, at most two nonzero scalars s give M=s M0 satisfying the singleton-C G4 equations. These tests are explicit quadratic equations; no enumeration of the whole 9-dimensional matrix space or affine contraction solutions is needed.
-2. In characteristics 11, 13 and 17, all full-rank ternary G1--G4 systems are excluded by an exhaustive exact calculation using (1) and the uniform reductions of A74. Together with A9, A44 and A78, this leaves only the aligned-double normal form in dimension three over those fields.
-3. By A64's uniform saturated-quotient obstruction, at p=11,13,17 a hypothetical family-B minimal sequence of length 8p-2 cannot have any compression containing a saturated line (p-1 collinear pair sums). The A64 rank-three fiber bound improves to m_g <= (3p-7)/2, respectively 13, 16 and 22, from 14, 17 and 23. This does not exclude unsaturated rank-three or rank-four compressions and is not a solution of D(C_(2p)^4).
+2. In characteristics 11, 13, 17, 19 and 23, all full-rank ternary G1--G4 systems are excluded by an exhaustive exact calculation using (1) and the uniform reductions of A74. Together with A9, A44 and A78, this leaves only the aligned-double normal form in dimension three over those fields.
+3. By A64's uniform saturated-quotient obstruction, at p=11,13,17,19,23 a hypothetical family-B minimal sequence of length 8p-2 cannot have any compression containing a saturated line (p-1 collinear pair sums). The A64 rank-three fiber bound improves to m_g <= (3p-7)/2, respectively 13, 16, 22, 25 and 31, from 14, 17, 23, 26 and 32. This does not exclude unsaturated rank-three or rank-four compressions and is not a solution of D(C_(2p)^4).
 
 ## 1. Exact local frame coverage
 
@@ -71,19 +71,30 @@ Source [ternary_inverse47.cpp](../sims/ternary_inverse47.cpp) (blob 104d2934a4ed
     g++ -O3 -std=c++17 -fopenmp -DPRIME=p ternary_inverse47.cpp -o ternary
     OMP_NUM_THREADS=4 ./ternary
 
-with p replaced by 11, 13 or 17. Optional half-open shard indices partition the canonical A list. The total output for the three unsharded runs:
+with p replaced by 11, 13, 17 or 19. Optional half-open shard indices partition the canonical A list. The total output for the four unsharded runs and the filtered p=23 run below:
 
 | p | relation triples | consistent | cross tensors | full flattenings | nonzero sym space | projective directions | invertible | G4 survivors |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 11 | 7289192 | 16847 | 11221727 | 11217107 | 1716606 | 3410353 | 2255827 | 0 |
 | 13 | 30668474 | 34775 | 30005807 | 29997767 | 3863027 | 8245288 | 5717475 | 0 |
 | 17 | 304204164 | 107245 | 145274061 | 145254781 | 14135329 | 34271064 | 25378733 | 0 |
+| 19 | 800846736 | 169794 | 279411264 | 279383598 | 24129736 | 62393038 | 47359476 | 0 |
+| 23 | 4011433284 | 258547 | 264206451 | 264158051 | 28634992 | 71060723 | 53638219 | 0 |
 
 Symmetrizer dimension histograms among full flattenings, in order 0,1,2,3:
 p=11: 9500501,1604033,108809,3764.
 p=13: 26134740,3619231,236619,7177.
 p=17: 131119452,13274792,841483,19054.
+p=19: 255253862,22667809,1432878,29049.
+p=23: 235523059,28024184,557165,53643.
 No other dimensions appeared.
+
+For p=23 use the cached solver and the proved uniform filters from [the missing-mode theorem](uniform-special-agent47.md):
+
+    g++ -O3 -std=c++17 -fopenmp -DPRIME=23 pair_cached47.cpp -o ternary23
+    OMP_NUM_THREADS=4 ./ternary23 0 -1 uniform
+
+This count of relation triples is after the mean-parallel relation filter but includes the four special triples skipped by the uniform polynomial theorem. The remaining counts are after both filters. The cached A/B affine solve covers all remaining C relations bijectively as proved in that manuscript. The run covered all 654 canonical A relations, 12,463 possible normalized relations and 3,118 sign-canonical B relations; 973,852 A/B pairs visited, 824,130 consistent. Exact p=11 unfiltered calibration agrees with the original solver. [pair_fast47.cpp](../sims/pair_fast47.cpp) is a further equivalent loop/memory optimization: it skips whole inconsistent A/B pairs, orders active C relations by sign orbit, and uses an uninitialized pivot array only at indices protected by an explicit used-pivot mask. Its reported 'triples' count is only for consistent A/B pairs; it does not skip any potentially consistent triple. At p=11 with the uniform filters it reports 12,315 consistent triples, 4,032,875 tensors, 1,052,578 invertible directions and zero survivors.
 
 The characteristic-five reduced census was used only as calibration (10354 triples, 101685 tensors, 26989 invertible directions, zero survivors); no repetition of the full previous p=5 or p=7 rank profile search. [calibration47.cpp](../sims/calibration47.cpp) tests nontrivial invertible frame changes, both matrix-inverse orders, recovery of the known projective direction, and the scaled G4 formula for a known symmetric tensor and varying right sides. Passed at p=5,7,11,13,17. Compile beside the census source with the same -DPRIME setting.
 
@@ -91,4 +102,4 @@ The characteristic-five reduced census was used only as calibration (10354 tripl
 
 ## 5. Consequence for the Davenport obstruction
 
-The field-uniform A64 [saturated-quotient theorem](ternary-seven-saturation-agent64.md) applies once every ternary G1--G4 solution has the aligned-double normal form. The A9/A44/A78/A74 analytic reductions and the new exact characteristic-11, -13 and -17 full-row exclusions supply that premise. Thus a saturated line in any compression would force the explicit forbidden subset in the A64 quotient proof. The A64 [extremal fiber theorem](extremal-fiber-agent64.md) eliminates the four-point equality case, and the remaining basis equality forces a saturated line. This gives m_g <= (3p-7)/2 at these three primes, with rank<=2 still bounded by p-2. These are new conditional partial results; source priority, independent review of the analytic dependencies and new census, and unsaturated rank-three/rank-four cases remain open. No original-solution count change.
+The field-uniform A64 [saturated-quotient theorem](ternary-seven-saturation-agent64.md) applies once every ternary G1--G4 solution has the aligned-double normal form. The A9/A44/A78/A74 analytic reductions and the new exact characteristic-11, -13, -17, -19 and -23 full-row exclusions supply that premise. Thus a saturated line in any compression would force the explicit forbidden subset in the A64 quotient proof. The A64 [extremal fiber theorem](extremal-fiber-agent64.md) eliminates the four-point equality case, and the remaining basis equality forces a saturated line. This gives m_g <= (3p-7)/2 at these five primes, with rank<=2 still bounded by p-2. These are new conditional partial results; source priority, independent review of the analytic dependencies and new census, and unsaturated rank-three/rank-four cases remain open. No original-solution count change.
