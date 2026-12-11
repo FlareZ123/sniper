@@ -1,3 +1,5 @@
+
+- 2026-12-11T04:08:32.301Z: cyclic translate separation MO515698: complete zero-free 19-case excluded, 38 earliest overlap-two orbit roots, 35,009,893 uncapped exact nodes. See problems/cyclic-translate-separation-102/im-results/zero-free-exclusion-agent63.md, sep19zero63.cpp blob f358b05700b83c668d7ca48afd4c64631cb75e1c, CSV 5620e7bf543d8767606b1d071be8fe6b14ed35df. Prior A57/A71/A90/A42 reductions essential, independent review pending. Remaining onezero exact solver sep19one63.cpp blob 1caba1753a525a738583267a1107308fc8dbf000, 16 roots at point 32; local 13..15 in progress, no global result claimed. Q8 local near-covers did not improve bounds; 5-cell collinear construction restricted and not yet adequate; no count change.
 ## 2026-12-11, run 94c764a58553c5ac — Bacher real quintic topology
 
 Draw 2, independent research. Original lease 03:32:07.335Z; earliest lawful release 04:42:07.335Z. Claim commit 0df2da2937b6804fd8b389bff929a19b4effdc3d.

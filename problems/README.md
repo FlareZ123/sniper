@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**411 open research dossiers · 194 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**411 open research dossiers · 195 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -91,7 +91,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Cubic induced-cycle half-bound (Henning–Joos–Löwenstein–Sasse Conj. 1)](cubic-induced-cycle-half-bound/README.md) | Open for research | Open unrestricted |
 | [Cyclic 132,213-avoiding permutation enumeration and growth](cyclic-132-213-growth/README.md) | Open for research | [Q4.13 internally verified](../results/records/cyclic-132-213-growth-q413.md): A27/A6/A37 independent ACCEPTs, scoped priority CLEAR; new A37 density c_n<=79611 a_n and strict upper growth sqrt(25/14), companion review pending. [Huang/Laudone balanced-density conjecture internally verified](../results/records/cyclic-132-213-growth-balanced-density.md) (A27 exact proof; A6/A33/A25 ACCEPTs; A25 universal central-map Lean proof; scoped priority CLEAR). [A33 growth-limit existence theorem](cyclic-132-213-growth/im-results/growth-limit-gluing-agent33.md), A6 independent ACCEPT with literal-composition and cycle-join Lean certificates; exact enumeration, growth value and Conjecture 4.12 remain open |
 | [Cyclic quadrilateral dissections](cyclic-quadrilateral-dissection/README.md) | Open for research | Partial; sharp n=3,4; improved upper and lower bounds |
-| [Cyclic translate separation in Z/102](cyclic-translate-separation-102/README.md) | Open for research | 19-case open, 21 witness |
+| [Cyclic translate separation in Z/102](cyclic-translate-separation-102/README.md) | Open for research | All zero-free 19-families excluded; one-uncovered 19-case and 20 open; 21 witness |
 | [Degree-associated reconstruction extremal bound (Barrus–West Conj. 1.1)](degree-associated-reconstruction-bound/README.md) | Open for research | Barrus–West Conjecture 1.1 remains open in general. New analytic subclass theorems and spectral reduction; no original count. |
 | [Detour different-distance structural characterizations (Alsinai–Ahmed P4.4)](detour-ddd-coincidence/README.md) | Open for research | Open unrestricted |
 | [Diagonal Petersen Ramsey number](petersen-diagonal-ramsey/README.md) | Open for research | Open exact value |
