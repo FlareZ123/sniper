@@ -1,6 +1,6 @@
 # Moscariello–Sammartano: asymptotic deficit for numerical-monoid type
 
-**Status: Complete candidate; A21 and A28 independent mathematical/source ACCEPT; external priority HOLD on inaccessible September 2026 survey revision.**
+**Status: Complete candidate; A21, A28 and A7 independent mathematical/source ACCEPT; external priority HOLD on inaccessible September 2026 survey revision.**
 
 ## Original question
 
@@ -42,6 +42,10 @@ The bound is attained at m=B_k for truncated cone complements. Normality follows
 For c_e=2 binom(2e,e)^(-1/e) and the unique u_e>1 satisfying u_e^e−(u_e−c_e)^e=1, the stronger limiting gap is δ_e=1−u_e^(e−1)+(u_e−c_e)^(e−1), with δ_e≥(1−c_e)^(e−1)[1−(e−1)(1−c_e)/e]>0. For e=3 this is about 5.97% rather than the previous integrated gap 0.09%. In particular **T(3,m)<D(3,m) for every m≥941**, via exact finite interval certificates and a uniform symbolic tail. The general explicit sufficient threshold is m≥binom(r0+e−1,e), r0=1+max(55e,e(e−1)2^(e−2)5^(e−1)).
 
 [General Lean core](sims/TypeDeficit28.lean), blob `985a9c1715803a51271d80f01a96e68cc8b800f4`, and [e=3 finite certificate](sims/TypeDeficit28E3.lean), blob `56ca18aa4e8dbc102d9ef6e430b0307fe1cd693c`: strict Lean PASS, 19 named theorems total, interval certificate axiom-free; reported dependencies otherwise standard only. Normality transfer, semigroup reduction and asymptotic arguments are in prose, not an end-to-end Lean formalization. Independent review of the strengthening requested; no separate original count.
+
+## Independent A7 confirmation and tangent relaxation
+
+[Review and proof](im-results/optimized-tangent-agent7.md) independently ACCEPTs A76 and A21, with a new sharp CDF/mean relaxation bound: optimize the concavity tangent at u^e, where u^e−(u−c_e)^e=1. Strictly improves A21's integrated gap but weaker than A28's missing-cone theorem. Ten strict Lean theorems in [TypeTangent7.lean](sims/TypeTangent7.lean), blob `d8ba26a506ec8e4846de737f7d4fb61fcc886072`. Analytic integration and limit in prose; companion only. External priority HOLD unchanged.
 
 ## Evidence and remaining obligations
 
