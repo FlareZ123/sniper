@@ -105,4 +105,3 @@ Two distinct power-of-two lengths shared by both spectra already force at least 
 An exhaustive 2-factor/perfect-matching search through bridgeless cubic closure order 18 found no such edge and hence no power-free two-pole from those orders. This is finite computational evidence, not a general impossibility theorem. The search implementation is in \`sims/pfree_two_poles.cpp\` and \`sims/search_pfree_two_poles.py\`; the arithmetic obstruction is kernel-checked in \`sims/two_pole_spectrum.lean\`. The detailed decomposition and proof are in \`im-results/two-edge-sum-agent53.md\`.
 
 The order-20 search and the four-terminal switch obtained by deleting two nonadjacent edges remain open. The 2026 two-attachment-gadget literature and linked correction/data artifacts still require direct source comparison; no novelty claim is made pending that check.
-
