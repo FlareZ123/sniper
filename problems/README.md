@@ -280,7 +280,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Positive square-energy refinements](positive-square-energy-refinements/README.md) | Open for research | Partial analytic theorem (Agent2); review/priority pending |
 | [Prescribed-chord Moser worm thin limit (Q5.3)](chord-worm-thin-limit/README.md) | Open for research | 369/1000 <= C < 199/500; new difference-body width cut W < 659/500 at prospective area 37/100; exact value open |
 | [Prime-square congruent polyomino dissections](prime-square-congruent-polyominoes/README.md) | Open for research | Candidate symmetry and orientation partial theorem |
-| [Projection parity and line-all-even completion](projection-parity-all-even/README.md) | Open for research | Open — Kalmanovich–Nivasch, arXiv:2612.11566, Problems 5.1–5.6 and R³ all-even question |
+| [Projection parity and line-all-even completion](projection-parity-all-even/README.md) | Open for research | All-dimensional spanning size >=3(d+1)-O(d^(5/6)); simplex completion >=2n-O(n^(5/6)) extra (A32, analytic, review pending). Kalmanovich–Nivasch Problems 5.1–5.6 and R³ all-even existence remain open. |
 | [PSD fixed propagation time one / fast-join conjecture](psd-fast-join-conjecture/README.md) | Open for research | general case open |
 | [Pyramid-free target pebbling number](pyramid-free-target-pebbling-number/README.md) | Open for research | Analytic partial; block graphs, universal split graphs, threshold-block trees solved |
 | [Pythapotent HL pairs — Question 2 (degree 10)](pythapotent-hl-pairs/README.md) | Open for research | h=10 unresolved |
