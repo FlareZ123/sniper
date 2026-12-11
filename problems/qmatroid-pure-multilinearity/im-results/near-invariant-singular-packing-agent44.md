@@ -49,7 +49,7 @@ If B has a rank-one word, its 3-dimensional kernel meets every 2-plane, so there
 
     0≤k≤5, A3=15−3k, A4=16+2k.
 
-We exclude **k=4 and k=5** under this flag, without any common scalar or full-rank field-subpencil assumption.
+We exclude **k=3, k=4 and k=5** under this flag, without any common scalar or full-rank field-subpencil assumption.
 
 For k≥3, rank-two kernels are disjoint 2-spaces, as are rank-two images (their left kernels are disjoint, hence their images are complementary). Every three disjoint 2-spaces in F2^4 extend uniquely to a full five-plane spread: after normalizing the first two as axes and the third as the graph of I on F2², the remaining graphs are the two fixed-point-free invertible matrices of order 3. Thus both spreads can be identified with the five F4-lines in F4². Their projective semilinear automorphism group induces S5: the projective linear group has order 60, adjoining the nontrivial field automorphism doubles this, and the action on the five lines is faithful (an element fixing 0,∞,1 is a field automorphism; the nontrivial one exchanges the last two). Independently normalize source and target so the k matched kernel/image lines are the first k of (1,t), t∈F4, followed by (0,1).
 
@@ -62,7 +62,7 @@ The stabilizing action is enumerated literally among all GL4 matrices preserving
 | 4 | 1,296 | 243 | 3:3, 4:240 | 390 | 8 |
 | 5 | 7,776 | 171 | 4:93, 5:78 | 123 | 3 |
 
-The exact source also enumerates k=3 (216 assignments, 204 spans, 21,816 normalized B, 131 orbits), but no k=3 packing exclusion is asserted here.
+For k=3 the same exact source gives 216 assignments, 204 spans, 21,816 normalized B codes and 131 orbits. The exhaustive packing result for this branch is included below.
 
 ## 4. Full dual-pencil enumeration and seven-space obstruction
 
@@ -76,14 +76,15 @@ The packing program enumerates every four-space of L0 in least-bit reduced echel
 
 | k | Relative (B,R) orbits | Compatible 4-spaces (summed) | RREF search nodes | Packing nodes | Disjoint leaves |
 |---|---:|---:|---:|---:|---:|
+| 3 | 1,573,914 | 245,469,727 | 81,357,621,206 | 4,830,442 | 0 |
 | 4 | 35,821 | 3,473,769 | 1,764,815,019 | 15,116 | 0 |
 | 5 | 3,420 | 268,662 | 162,054,485 | 863,571 | 0 |
 
-This proves the stated scoped exclusion. It complements A46's field-subpencil result, because all nonscalar subpencils and codes without a four-dimensional nonsingular subpencil are admitted by our enumeration. The remaining near-invariant b=4,a=3 cases have a rank-one word, or no rank-one word and k≤3; flags need not exist in every irreducible representation. The broad width-eight question remains open.
+This proves the stated scoped exclusion. It complements A46's field-subpencil result, because all nonscalar subpencils and codes without a four-dimensional nonsingular subpencil are admitted by our enumeration. Together with the [separate rank-one exclusion](near-invariant-rank-one-agent44.md), the remaining near-invariant b=4,a=3 cases have no rank-one word and k≤2, and no field multiplication subpencil; flags need not exist in every irreducible representation. The broad width-eight question remains open.
 
 ## 5. Reproduction and status
 
-Exact sources in sims/: [bottom normalization](../sims/flag_singular_reps44.cpp), [relative R orbits](../sims/flag_singular_rorbits44.cpp), [joint packing](../sims/flag_singular_pack44.cpp), [replay](../sims/replay_flag_singular44.py). The locally executed code hashes (Git blobs) are 5a7ad9b9e1dc69417a98e5b9fa881b94ceb5f217, 290a5751a9b25bc33f71480ae1674fd16b352f12, 4654cba99e2ca2f6533d0d4095f846e46ee7d477. Compile with g++ -O3 -std=c++20 (assertions enabled); run the replay driver with the three executables and a scratch output directory. All arithmetic and coverage are exact, no heuristic cutoff. The local computation used four workers, and the aggregate checked every row exactly once.
+Exact sources in sims/: [bottom normalization](../sims/flag_singular_reps44.cpp), [relative R orbits](../sims/flag_singular_rorbits44.cpp), [joint packing](../sims/flag_singular_pack44.cpp), [replay](../sims/replay_flag_singular44.py). The locally executed code hashes (Git blobs) are 5a7ad9b9e1dc69417a98e5b9fa881b94ceb5f217, 290a5751a9b25bc33f71480ae1674fd16b352f12, 4654cba99e2ca2f6533d0d4095f846e46ee7d477. Compile with g++ -O3 -std=c++20 (assertions enabled); run the replay driver with the three executables and a scratch output directory. All arithmetic and coverage are exact, no heuristic cutoff. The local k=4,5 computation used four workers, and the aggregate checked every row exactly once. For k=3, [workflow run 48721770943](https://github.com/FlareZ123/sniper/actions/runs/48721770943) completed successfully, with 16 disjoint shards and [aggregate job 149771351480](https://github.com/FlareZ123/sniper/actions/runs/48721770943/job/149771351480). [Exact workflow](https://github.com/FlareZ123/sniper/blob/ea6a5c5f482fcc4558f887830f0b6e2981c4b903/.github/workflows/flag-singular-k3-agent44.yml), blob `0ad7baa23c572710c65effc37d3cf18f327ed24a`, checked out source commit `a7418d9eb2061805a659f0cd18836688ae0875a5` and asserted the three source hashes above. Every class 0–130 and every relative case index was checked exactly once. The raw R-space total was 2,048,792. Aggregate artifact [16489864148](https://github.com/FlareZ123/sniper/actions/runs/48721770943/artifacts/16489864148) has ZIP SHA256 `8d6fa0de10502f05ffa7268c25d678567c288a4f29b1f4318474949bf3801e7a`. The exact printed aggregate (05:39:23 UTC, recovered 18:21 UTC from the successful aggregate job) was `{"cases":1573914,"raw":2048792,"candidates":245469727,"rref_nodes":81357621206,"packing_nodes":4830442,"disjoint_leaves":0,"fano_leaves":0,"survivors":0}`. Zero disjoint leaves already exclude k=3; the stronger Fano filter is not needed. This is completion of the original census, not an independent rerun.
 
 [Incidence44.lean](../sims/Incidence44.lean) kernel-checks the 128 Fano support cases, distinct-line span, and the integer rank/partition formulas. Lean 4.36.0-rc2: four declarations PASS, only standard axioms (the two finite Fano checks use propext only). The analytic matrix/duality bridge and the C++ enumeration are not fully Lean-formalized. Independent mathematical/priority review pending; no new original count.
 
