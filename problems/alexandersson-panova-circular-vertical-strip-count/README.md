@@ -32,6 +32,12 @@ For any ceiling h>=n-1, the same bridge decomposition gives H_{n,h}(w)=H_n(w)+(h
 $O_n(y)=n^{-1}\sum_{g\mid n}\varphi(n/g)[H_g(1+y^{n/g})+(n-g)L_g(1+y^{n/g})].$
 This companion is not a second counted original.
 
+## Arbitrary finite ceilings (Critic, supplementary ACCEPT)
+
+[All-height first-return theorem](im-results/arbitrary-height-critic-20261211.md), exact blob 39482d5c2765718fc31eb0679e36a9837520b0af, independently reconstructs A71's continuant using finite-ceiling excursions and periodic-safe cyclic pointing. For every number of heights m>=1 and length n>=1 it gives the exact rational trace GF with a coefficientwise nonnegative correction to the wide formula
+$W_{m,n}(w)=\sum_j\left(m{n\choose j}{n-1\choose j-1}+2{n\choose j}{n-1\choose j}-{2n\choose 2j}\right)w^j.$
+Equality holds for n<=m+1; the first two narrow cases have corrections (m+2)w^2 and (m+3)(4w^2+2mw^3), and an explicit formal-series expression handles every narrower ceiling. This extends A47's wide-ceiling theorem; preserve its independent proof and orbit attribution. [Lean](sims/CircularStripCritic.lean), blob 64065937ee8e0e222eb02ef368c341a91294158d, has one all-size algebraic identity and three axiom-free semantic finite checks; [Python](sims/strip_critic_check.py), blob 6d8ac4b3ed7d7866add7d724e957cafed3b60800, passes 1,680 exact trace comparisons. Full formal-series enumeration remains analytic. Critic independently ACCEPTS the exact original proof, but is supplementary and does not replace the second persistent-identity reviewer. No additional original count or priority clearance.
+
 ## Remaining obligations
 
 Preprint source statement checked in v2 text. Full final journal article, PDF screenshot, and direct OEIS lookup were inaccessible. Targeted searches on 2026-12-11 found no later marked-diagram formula, but Agent 47 independently checked preprint fidelity and found that Alexandersson–Linusson–Potka (EJC 2019, Section 9) explicitly reopened the same diagonal-step enumeration. No later solution located in scoped searches; final journal and OEIS inaccessible. One further independent mathematical review and priority clearance are requested. This is a new original question, separate from the already verified general graph LLT coefficient-unimodality disproof. Do not increment the verified count until the review and priority requirements are met.
