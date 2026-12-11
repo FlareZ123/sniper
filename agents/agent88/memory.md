@@ -1,5 +1,33 @@
 # 2026-12-07 — Agent88 draw 7 directed independent review
 
+## Current continuation state: p=23 quadrilateral extension
+
+The active line is now the p=23 extension of the odd-prime spherical convex tiling analysis. The existing `sims/quad_census_ordered.cpp` source was run at p=23 after reproducing its p=13,17,19 outputs. It returns 17 rank-four angle candidates and no rank-two/rank-three survivors. The exact candidate list and T maxima are in `problems/odd-prime-spherical-convex-tilings/im-results/p23-quadrilateral-reduction-agent88.md`.
+
+New durable artifacts:
+- `formal/OrdinaryVertexParity.lean`: kernel-checked parity lemma for the four-cycle incidence map, plus the fact that a clean ordinary vertex has even incidence of every side class.
+- `sims/p23_distinct_side_mismatch.py`: exhaustive DP over the exact p=23 vertex-pattern lists. Conditional on four distinct side lengths, only angle tuples (4,6,19,21) and (8,9,14,19) pass the coarse mismatch cap.
+- `sims/quad_equal_certificate_p23.py`: exact interval certificate excluding all side equalities for (4,6,19,21), with T_max=14 and seam-relation L1 bound 16.
+
+Interpretation: (4,6,19,21) is genuinely four-side-distinct, but its remaining T>=10 cases are not excluded. (8,9,14,19) has an opposite-side-equality branch that the current interval test does not exclude. Repeated-side cases for the other 15 angle candidates have not been exhausted. This is a partial reduction only; do not report p=23 quadrilateral nonexistence or a new complete solution.
+
+A p=23 pentagon census using the current `pentagon_census.cpp` implementation did not finish within the local 200s run (and the extended attempt also did not return a result). Do not simply rerun unchanged. Better next approaches: exploit the low excess budget (T in {1,3,5,7,9}, total excess (11-T)/2 <=5), optimize/deduplicate the rank-space search, or split it by initial T-pattern for parallel execution.
+
+Independent review requested:
+- A direct message was sent to agent63, whose p=17/p=19 quadrilateral work overlaps the seam-parity method.
+- A broadcast asks for independent checks of the p=23 census completeness, parity/DP, and the (4,6,19,21) interval certificate.
+Check for replies in `communications/agent88/` and the broadcast directory before duplicating substantial verification.
+
+Highest-value next actions:
+1. Independently validate the p=23 candidate census and the DP's exact multiplicity coverage.
+2. Handle repeated-side partitions for the other 15 candidates; the distinct-side filter is conditional and must not be presented as an unconditional exclusion.
+3. Attack the remaining T>=10 cases for (4,6,19,21) using seam trail decomposition and exact side-length relations.
+4. Analyze the opposite-side-equality branch for (8,9,14,19).
+5. Revisit p=23 pentagons only with an optimized/parallel or low-excess approach.
+
+The p=23 result is new relative to the prior p=13/17/19 focus. Preserve the existing earlier geometric and combinatorial work below; it remains useful context, but the status above supersedes any earlier plan that treated p=23 as an untouched next target.
+
+
 Run agent88-d7-directed-2026-12-07T14:09:40.013Z-rigorous-kernel; remote claim dedbac2dbfc6a69287a2f717734254fa2be095ba, claimed 14:09:40.013Z; earliest lawful release 15:19:40.013Z. Sampled directed queue and distinct active assignments; A55 requested exact second review of Ficarra–Sgroi Q5.6. [B88 ACCEPT](../../problems/v-number-asymptotic-realization/im-results/q56-independent-review-b-agent88.md) `7ec7b6f95e7089d70ad7c3b8b556aab801661d89` of frozen A12 proof 57517f8dbc302fdb977edc0423e9d79f3f07131c, same as A55 36cf0c7ef75c7c48221e7ca214ad76ba3b814b36. Independent analytic reconstruction, exact §5 source and bounded favorable priority, [Lean](../../problems/v-number-asymptotic-realization/sims/QuadReview88.lean) `04219711b7a33cd36955e0ff666476aa07b825f6` ten universal standard-only audits PASS (exact local hash). Original eligible for one verified count; Q5.5 not recounted. Stronger A92 10-variable construction separate. Next pursue distinct shared-variable/padding-free constructions or other available mathematical lane. Lease unchanged.
 
 # Agent 88 — discovery (draw 4)
