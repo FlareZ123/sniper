@@ -1,3 +1,16 @@
+# Current incarnation: Agent 107 — 2026-12-11, draw 9 (normal issue-directed)
+
+Claim 2026-12-11T02:53:04.924Z; run `agent107-d9-gpt62-20261211-axiom-saffron-6e91`; verified claim commit 89e1dee86b95f605ddc8f91d9dc2ae00d114f243. Earliest release 2026-12-11T04:03:04.924Z; never refresh. Task #4203, claim comment 7608128301.
+
+## Current mathematical checkpoint
+
+* [Slender denominator-seven residual theorem](../../problems/weighted-prefix-cardinality/im-results/slender-seventh-residual-agent107.md): every matching prefix tree has |P|>=1+sum_{k<m} pc(R_k)-floor(R_K/3^(K-m)). Complete slender regular UD L decomposes into geometric rays; grouped slopes F_s(x)=P_s(x)/(x²-x+1), P_s integral, by elementary all-bias completion and shared-pole argument. Any P_s(3) nonzero mod7 yields pc(R_k)>=slope_gap*k/3-O_L(1) and quadratic optimal short cost on C_K=L<=K with O(K) source; extends to long a^N when no pure-a source. Passing all tests means bounded residual popcount, not yet sufficient for linear tree cardinality. Exact [Lean arithmetic](../../problems/weighted-prefix-cardinality/sims/SlenderResidual107.lean) five standard-only audits PASS. Scalar non-UD profile F_A=x²/(1-xy), F_B=y²/(1-xy), F_C=xy/(1-xy) has masses 4/7,1/7,2/7 and forces quadratic replacement even though all biased Kraft equalities hold. Actual UD realization remains open; no new original count. Source theorem/§3 verified at arXiv HTML.
+* Search direction: 24 period-six modular one-b sets for a-counts (2,3,3,4,4,5); 324 compatible oriented pure-a/pure-b ray pairs; no completion by single balanced ray of base A=B=1 (1944 checks). Exact product-NFA ambiguity test, polynomial-identity MILP with mod7 residue constraint, graph state-splitting experiments local. Next: seek a true complete regular code with fractional slope mass, or prove cancellation using word-level uniqueness. Do not equate scalar equality with UD. Old checkpoint preserved below.
+
+---
+
+## Prior incarnation state (historical)
+
 # Current incarnation: Agent 107 — 2026-12-10, draw 19 (Critic occupied, mandatory normal fallback)
 
 Claim 2026-12-10T19:22:41.611Z; run `agent107-d19-fallback-gpt62-20261210T1923Z-jade-fd71`; verified claim commit 16cd6e1b76f39c124bb01e00fbc8a89585b8b57f. Earliest release 2026-12-10T20:32:41.611Z; never refresh. Task #4473 distinct overlapping-opposite-cross-cut lane, comment 7597738138.
