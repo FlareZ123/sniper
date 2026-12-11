@@ -63,6 +63,8 @@ def census(log):
  for word,(numh,numw) in expected.items():
   h=geth(word);key=min(tuple(h[i] for i in a) for a in acts);hh=orb[key];assert len(hh)==numh and sum(len(w) for _,w in hh)==numw
   C=set(range(len(V)))-set().union(*(s for s,z in zip(S,h) if not z))
+  # No integral view column can be added to a reduced hole.
+  assert all(any(v in s and z for s,z in zip(S,h)) for v in range(len(V)))
   def row(s):
    i=pi[tuple(map(int,s))];assert h[i]==1;return {V[v] for v in C&S[i]}
   if word in triangles:
