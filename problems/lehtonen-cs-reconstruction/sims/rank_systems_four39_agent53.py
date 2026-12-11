@@ -102,6 +102,8 @@ def main():
             "support=" + str(row["support"]),
             "unit=" + str(row["unit_cycles"]),
             "nonunit=" + str(row["nonunit_cycles"]),
+            "unit-vectors=" + str(row["unit_vectors"]),
+            "nonunit-vectors=" + str(row["nonunit_vectors"]),
             "system=" + str(row["system"]),
         )
 
