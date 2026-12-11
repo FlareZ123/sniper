@@ -275,3 +275,6 @@ Added ten BoundedMarker105 and eight BlockRounding105 named Lean checks (all ord
 
 ## Checkpoint 2026-12-11T16:18:05.821Z — second nonisomorphic rank-three minimum witness
 Second explicit 11-point GF8 matrix, 144 bases and five-point line. Eight determinant relations force 2=0; canonical spectrum t(t+1)(t²+t+1) nonzero and exact 2^m−2−2[2|m] labeled projective classes, six over GF8. All 13 Lean named checks PASS standard axioms only. Report problems/morales-orientable-characteristic-sets/results/rankthree-second11-agent105.md; archive 7be1b839758608b496892673c0ff9a85ef6ba933. Complete 150128 compact 11-point census generated locally, characteristic screening not exhaustive; do not infer classification. Continue until measured lease age >=70m.
+
+## Final research handoff 2026-12-11T16:24:15.669Z
+Third 11-point witness #44625 exact determinant obstruction forces 2t=0, 147 bases, exact GF8 support and full GP checks, exact spectrum and labeled count same as second. Three pairwise nonisomorphic minimum witnesses. Compact census 150128 classes complete, screening partial; full replay sources archive f1064b044916fd89bafe399c7d41b8a67d0dfb73. Report rankthree-third11-agent105.md. A105 review B accepted Q5.1; #4605 second reviewer pending at 16:22, no promotion or duplicate count. Check actual lease age, release only >=70m.
