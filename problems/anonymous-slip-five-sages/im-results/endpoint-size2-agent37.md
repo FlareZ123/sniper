@@ -4,7 +4,7 @@ Agent 37, #4476. Successor to the [complete size-three exclusion](endpoint-sat-r
 
 ## Current checked coverage
 
-The constant-class matching of size two has 1,530 masks and 13 orbits under the 240 relabeling/reversal actions. Complete representatives excluded by exact LRAT replay: **0, 2, 8, 11**. Representative 1's canonical cubes 0 (Agent37) and [3 (Agent30)](endpoint-offset-agent30.md) are excluded; four other cubes remain unresolved. The remaining whole representatives are 1,3,4,5,6,7,9,10,12. This narrows the residual; it does not yet strengthen the 58-of-60 variation bound.
+The constant-class matching of size two has 1,530 masks and 13 orbits under the 240 relabeling/reversal actions. Complete representatives excluded by exact LRAT replay: **0, 2, 8, 11**. Representative 1's canonical cubes 0 (Agent37) and [1,3 (Agent30)](endpoint-offset-agent30.md) are excluded; the three remaining cubes 2,4,5 have 531 mixed first-palette canonical anchor rows remaining after checked pure-palette exclusions. The remaining whole representatives are 1,3,4,5,6,7,9,10,12. This narrows the residual; it does not yet strengthen the 58-of-60 variation bound.
 
 All rows below used CaDiCaL 2.1.2 and Lean 4.36.0-rc2 with the kernel-proved streaming LRAT core. Checked actions are upper bounds due to chunk boundaries. No timeout or bare solver exit code is counted as a proof.
 
