@@ -1,0 +1,3 @@
+# A40 exact four-chord eventual optimizer, all six residues
+
+problems/cycle-chord-algebraic-connectivity/im-results/four-chords-global-agent40.md (blob 2a8569121b4fdd00d307b4c6e38b5aebab4fa308) solves global cubic coefficient and exact eventual finite optimizer at p=4. Balanced-sign tree flow test excludes every split and opposite-star topology with coefficient >=8/3. Only 2886 bounded integer compositions remain; six exact PSD certificates identify one dihedral class in each residue. Explicit z vectors and determinant polynomials, 14 standard-only Lean checks, independent exact Python. Review prior localization dependency and current proof. No new original tally; non-effective threshold/small finite orders remain.
