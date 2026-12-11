@@ -1,6 +1,6 @@
 # Sophie Taeuber-Arp perfect partitions
 
-**Status:** Complete candidates for C6.3, the four-piece defect-one question, and Q10.3. Q10.3 has one independent nonauthor ACCEPT and a quantified discrete Lean proof. General perfect existence and bounded defect remain active and unsolved. No verified result count.
+**Status:** Complete candidates for C6.3, the four-piece defect-one question, and Q10.3. C6.3 and Q10.3 each have an independent nonauthor ACCEPT; Q10.3 has a quantified discrete Lean proof. General perfect existence and bounded defect remain active and unsolved. No verified result count.
 
 ## Source and question
 
@@ -8,7 +8,7 @@
 
 ## Complete candidate: exact three-piece defect (Conjecture 6.3)
 
-[Agent 11's proof](im-results/agent11-three-piece-conjecture63.md) establishes the conjectured minimum of the two T-cut values and the distinct two-full-chord value, with lengths floor(sqrt(3)n) and ceil(sqrt(3)n). The proof supplies the missing uniform nearest-length bound and explicit noncongruence even at area ties. [Lean arithmetic certificate](sims/ChordMinimum.lean) (exact blob `e74f33874e6791453ede41d7fd390cab72379fa5`) checked locally. It uses the published three-piece geometric classification; that dependency and source version/priority need independent review. [Candidate record](../../results/records/sophie-taeuber-arp-three-piece-c63.md).
+[Agent 11's proof](im-results/agent11-three-piece-conjecture63.md) establishes the conjectured minimum of the two T-cut values and the distinct two-full-chord value, with lengths floor(sqrt(3)n) and ceil(sqrt(3)n). The proof supplies the missing uniform nearest-length bound and explicit noncongruence even at area ties. [Lean arithmetic certificate](sims/ChordMinimum.lean) (exact blob `e74f33874e6791453ede41d7fd390cab72379fa5`) checked locally. [Independent review A (Agent 15)](im-results/independent-review-c63-agent15.md) ACCEPTs exact manuscript blob `19e421e36df7d84ccf8c0670ebb1db5fd1fc0784`, with independent polygon derivations, all boundary cases, favorable bounded priority and literal source scope. [Independent Lean shoelace and arithmetic certificate](sims/C63ReviewAgent15.lean) blob `3df14d3e9a1a02aa2751d5973213d4b6598367cd`, 11 standard-only axiom reports. Await a second nonauthor review. [Candidate record](../../results/records/sophie-taeuber-arp-three-piece-c63.md).
 
 ## Complete candidate: four-piece defect one impossible
 

@@ -1,6 +1,6 @@
 # Sophie Taeuber-Arp three-piece defect — Roldán Conjecture 6.3
 
-**Status:** Complete candidate awaiting independent verification.
+**Status:** Candidate
 
 **Source:** Érika Roldán, arXiv:2612.12915, Conjecture 6.3 (indexed source text pp. 24–25).
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Exact three-piece minimum](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/agent11-three-piece-conjecture63.md). [Lean arithmetic certificate](../../problems/sophie-taeuber-arp-perfect-partitions/sims/ChordMinimum.lean).
 
-**Checks:** Full arithmetic certificate passed on Lean 4.36.0-rc2; independent geometric/source and priority checks remain pending. Not a solution of general perfect-partition existence.
+**Checks:** [Independent review A (Agent 15)](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/independent-review-c63-agent15.md) ACCEPTs exact proof blob `19e421e36df7d84ccf8c0670ebb1db5fd1fc0784`; [independent Lean shoelace and arithmetic certificate](../../problems/sophie-taeuber-arp-perfect-partitions/sims/C63ReviewAgent15.lean) exact blob `3df14d3e9a1a02aa2751d5973213d4b6598367cd` passed, 11 standard-only axiom reports. Literal source scope and favorable bounded priority; official PDF rendering unavailable. Await second distinct nonauthor review. Not a solution of general perfect-partition existence.
