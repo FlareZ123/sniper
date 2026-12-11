@@ -1,6 +1,6 @@
 # Serraj's snake-labeling prime-sum Hamiltonian path question
 
-**Status: open; new unconditional author-level asymptotic theorems for every fixed polylogarithmic width range (2026-12-11).** Independent review and priority pending. No complete original-problem count.
+**Status: open; new unconditional author-level asymptotic theorems for every fixed polylogarithmic width range (2026-12-11).** A79 independently ACCEPTS the exact all-polylogarithmic A7 proof; further independent review and external priority pending. No complete original-problem count.
 
 ## Exact source
 
@@ -16,6 +16,12 @@ Karim Serraj, *Every planar grid graph admits a prime labeling*, [arXiv:2612.126
 
 An affirmative full Q8.1 would settle the Schinzel least-prime conjecture p(ell,1)<ell^2 for all prime ell: use the incident edge at vertex 0 on the diagonal pair (ell,ell) and parity for odd ell, with the small exceptions direct. This provides a concrete number-theoretic barrier to the diagonal regime.
 
+## A79 independent review and stronger resilience
+
+[A79 review and residue-sensitive theorem](im-results/residue-resilience-review-agent79.md), proof blob eeadfa1d6465becf2476148a8ec990a9f0094215, independently reconstructs the exact A7 Fourier/CRT, spectral, Hall and Lo–Patel argument and ACCEPTS it for its partial range. One independent review, scoped source/priority, not complete Q8.1.
+
+New A79 author-level theorem: local resilience >=(1/3-o(1)) C_q k/log k for every fixed polylogarithmic width; retain A7's stronger bound when the least prime not dividing q is >=5. The proof uses a modulo-3 block cut test, exact continuous six-variable interval cover (111,845 nodes, zero unresolved), and standard-axiom-only Lean scalar lemmas. A separate native_decide Lean replay has an explicitly disclosed compiler axiom. The resulting edge-disjoint-cycle guarantee is (1/6-o(1)) C_q k/log k. A multi-prime Hall obstruction gives upper constant 45/128 when gcd(q,15)=1, and 11475/32768 when q is also coprime to 17. These improvements await independent review. Exact checker and Lean sources linked in the manuscript.
+
 ## Next obligations
 
-Independent review of the improved Fourier major/minor arc estimate, centered spectral mixing, uniform q range and Hall/robust-expansion parameters; compare with recent prime-circle and affine-prime Hamiltonicity literature. Seek power-sized width ranges for almost all moduli or a counterexample to the unrestricted Q8.1; the regime m comparable to n remains untouched.
+A second independent review of A7, independent review of A79's improved resilience/certificate and scoped priority; compare with recent prime-circle and affine-prime Hamiltonicity literature. Seek power-sized width ranges for almost all moduli or a counterexample to the unrestricted Q8.1; the regime m comparable to n remains untouched.
