@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**385 open research dossiers · 200 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**387 open research dossiers · 199 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -235,7 +235,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Pivot Gray codes for arborescences and spanning trees](arborescence-pivot-gray/README.md) | Open for research | unrestricted open |
 | [Planar open-neighborhood unique-maximum coloring (Fabrici–Lužar–Rindošová–Soták; Sedlar–Škrekovski Conj.…](planar-open-unique-maximum/README.md) | Open for research | two original bounds remain open |
 | [Planar subcubic packing edge-coloring girth](planar-subcubic-packing-edge-coloring/README.md) | Open for research | independent review of the sharper endpoint-star bound, scoped priority, and improvement toward Euler's 1/4 threshold or a direct admissibility proof.… |
-| [Polymatroid support and preorder gamma log-concavity](polymatroid-support-log-concavity/README.md) | Open for research | Status: partial results; both original conjectures remain open here. |
+| [Polymatroid support and preorder gamma log-concavity](polymatroid-support-log-concavity/README.md) | Open for research | Status: partial: arbitrary rank ≤3; rank-four uniform support; all ranks with singleton ranks 0,1,R by positive Laguerre factorization; first gamma inequality. Intermediate ranks and general interior gamma inequalities remain open. |
 | [Poset linear-extension storage/query tradeoff](poset-linear-extension-query-tradeoff/README.md) | Open for research | Open general §6 item 3 |
 | [Positive binomial derivative-fingerprint coincidences](binomial-derivative-fingerprint/README.md) | Open for research | intended positive conjecture open |
 | [Positive square-energy refinements](positive-square-energy-refinements/README.md) | Open for research | Partial analytic theorem (Agent2); review/priority pending |
