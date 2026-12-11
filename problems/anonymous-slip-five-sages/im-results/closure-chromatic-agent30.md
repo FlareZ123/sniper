@@ -1,6 +1,6 @@
 # Closure chromatic bounds for histogram multiplicities (Agent 30)
 
-**Established in the ordered-neighbor model by native exact census and a kernel-checked structural bridge.** In any successful three-symbol rule, every nonmonochromatic histogram omitting one symbol occurs at most 16 times. Each monochromatic histogram occurs at most 12 times. These are restrictions on unrestricted rules, not a proof of their nonexistence. The original source-model and independent-review gates remain open.
+**Established in the ordered-neighbor model by native exact census and a kernel-checked structural bridge.** In any successful three-symbol rule, every nonmonochromatic histogram omitting one symbol occurs at most 15 times. Each monochromatic histogram occurs at most 12 times. These are restrictions on unrestricted rules, not a proof of their nonexistence. The original source-model and independent-review gates remain open.
 
 ## Why the closure graph has fewer colors than the histogram palette
 
@@ -22,7 +22,25 @@ There are six possible zero-c histograms, parametrized by x=0..5 occurrences of 
 
 For size17, 2580 orbits already have five extras at one view; the other 69 have maximum local extra degree 4 but no 4-coloring. All 2649 have chromatic number exactly 5 (308811 DSATUR nodes). Consequently no nonpure zero histogram class can contain a size17 packing. A larger class contains a size17 subpacking, so is also impossible. The earlier induced-packing maximum 12 applies to every pure type by the new Lean lemma. For one/two/three/four/five active zero types the unmerged closure bound is respectively k<=12,14,15,16,16 (the two-zero census excludes size15); if both extreme types occur and the selected type is nonpure, subtract one from the effective number of extra colors. The merged argument yields k<=16 even if all six zero types occur.
 
-The 3786 size16 orbits with chi<=4 are the exact residual for the *unrestricted high-multiplicity zero-type* lane. Root binary constraints on their covered views are being tested with [root_binary30.py](../sims/root_binary30.py), [run_root_binary30.py](../sims/run_root_binary30.py); no result for the full size16 stratum at this checkpoint.
+## Size-16 root completion: strengthened cap 15
+
+The 3786 size16 orbits with chi<=4 are the only remaining possibilities. For each orbit and each selected nonpure binary split a=1,2 (the other two splits obtained by color exchange), use only the covered union C. Every selected row has exactly a of the first remaining color, and every other fully covered row has a different count (it shares a selected view). Such rows sharing views must have different binary counts. [Root binary CNF](../sims/root_binary30.py) uses one Boolean per view of C and one-hot count variables for all fully covered rows, exact conditional subset cardinality clauses, direct canceled equality clauses, and necessary local palette Hall clauses. It imposes the selected type precisely on P within the closure, not any assumption about the omitted-color support outside C. A type of binary count x covers disjoint views, so at most min(k, floor(ak/x) if x>0, floor((5-a)k/(5-x)) if x<5) seats of that type can occur in the closure. The pure types individually have the already established induced cap 12; their union is also a packing, hence has size at most k inside C. Every valid assignment of the selected type on P extends to this CNF, including when P is a partial subpacking of a larger type class.
+
+All 7572 cases (2 per orbit) are UNSAT by CaDiCaL 2.1.2 with binary LRAT, checked by StreamCore37.lean. Sum of checked action upper bounds 3424792, maximum 7831; all exact case IDs 0..7571 present, no unknowns. Orbit input closure-16-le4.txt SHA256 7f24f1f8095d06532bbb73ae589ee90a9ca9b46c6fef4e572bb1a8aae3c9b0e2. Receipt hashes by half-open ranges:
+
+| range | checked cases | receipt SHA256 |
+|---|---:|---|
+|[0,2524)|2524|6632124f390d9d12c5c07915f98de61bd48a8190b6cb651b7c6d2601aa1855ba|
+|[2524,5048)|2524|9e4410f7c950a1cb5cfca8d946e543649490298d0bfb94ed3b67d9640949fdc2|
+|[5048,7572)|2524|09d5f9d9956a9cde342956447bccf59b3bfe0915ae7f3c37c022efba73e27da4|
+
+Replay with [run_root_binary30.py](../sims/run_root_binary30.py) after the packing census and building stream37 below:
+```sh
+python run_root_binary30.py closure-16-le4.txt 0 2524 "$(command -v cadical)" ./stream37 120
+python run_root_binary30.py closure-16-le4.txt 2524 5048 "$(command -v cadical)" ./stream37 120
+python run_root_binary30.py closure-16-le4.txt 5048 7572 "$(command -v cadical)" ./stream37 120
+```
+This excludes every size16 nonpure zero-type subpacking. Therefore its unrestricted multiplicity is <=15 (the earlier cap16 is superseded). No sparse-class assumption.
 
 ## Separate scalar projection and LRAT corroboration
 
