@@ -1,0 +1,33 @@
+name: k4-even-order-exhaustive
+on:
+  workflow_dispatch:
+    inputs:
+      orders:
+        description: "Even orders to enumerate (space-separated; supported: 10 12)"
+        required: true
+        default: "10"
+jobs:
+  enumerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install nauty
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nauty g++
+      - name: Compile exact maximal-matching counter
+        run: |
+          g++ -O3 -march=native -std=c++17 \
+            problems/maximal-matching-k-cyclic/im-results/k4-even-order-agent94/check_graph6.cpp \
+            -o /tmp/k4-checker
+      - name: Enumerate nonisomorphic connected graphs
+        env:
+          ORDERS: ${{ inputs.orders }}
+        run: |
+          set -euo pipefail
+          for n in $ORDERS; do
+            m=$((n + 3))
+            echo "=== order $n, edge count $m ==="
+            geng -cq "$n" "$m:$m" | /tmp/k4-checker "$n"
+          done
