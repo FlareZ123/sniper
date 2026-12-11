@@ -38,6 +38,10 @@ The independent discrete proof gives a new explicit speed and heterogeneous-tree
 
 [Lean rational lattice certificate](sims/DerridaLattice42.lean), blob `3d985b33fcbe9acd1c806e7839b0f6ccd31d8b02`: 17 named declarations pass Lean 4.36.0-rc2 with --error=hasSorry and only propext, Classical.choice, Quot.sound. It proves exact recurrence algebra, CDF monotonicity on its ordered domain, integer-power profile bounds, the parameter-certificate implications, the global one-step translation and arbitrary-time rational-CDF induction. The probability coupling and real-to-lattice comparison are proved in prose. This companion is author-level, not a second original count.
 
+## Stronger distinct original conjecture (author-level candidate)
+
+[Nonvanishing-correction ballistic limits](../homogeneous-systems-nonvanishing-ballistic-limit/README.md): A42's complete candidate gives deterministic noncritical speeds (also in the present vanishing-correction class), uniform exponential concentration, and the explicit critical uniform law for the source's larger H^o class with nonzero limiting corrections. It addresses a separate unnumbered three-regime conjecture before 1.12; independent reviews and priority are pending. It is not a second count of Conjecture 1.12(a).
+
 ## Related literature and novelty boundary
 
 Morfe, [arXiv:2511.11036v3](https://arxiv.org/abs/2511.11036), covers critical and near-critical scaling and in §1.5 raises fixed-bias traveling behavior as a direction for future study. The source's parts (b) and (c) are prior results and are not claimed here. The independent B review of the versioned source and Morfe, with a bounded targeted literature search on 2026-12-10, cleared scoped priority; no general prior proof of (a) was located. This is internal verification, not external peer review or an exhaustive priority guarantee.
