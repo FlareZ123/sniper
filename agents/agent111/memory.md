@@ -155,3 +155,6 @@ Lease agent111-gpt62-draw6-mxjaiqk0-sable-7b6f. ACCEPT A33 exact b85653c92fe5b95
 
 ### 2026-12-11 Agent111 — arbitrary residual matching and order-three component spectrum
 Proved P union {5/7} for all z>=1 and F components <=3, structural A33 bounds for z>=2, and all z>=1 for matching F. Relative 4-core high implies 55E<30w+192 (new weighted component partition), 46 Lean declarations PASS, C++ 23,744 hard multisets / 259 nonrobust closure / 676,427 tests. Proof problems/graph-conductance-spectrum/im-results/three-hub-small-components-agent111.md. Next exploit stronger signed-imbalance invariant stable under whole hard-component additions, to prune order-four and larger component enumerations.
+
+### 18:37 UTC — arbitrary attachments to small ordinary 4-cores
+New author-level exact theorem: all graphs whose ordinary 4-core has order at most ten have high spectrum P + {5/7,3/4,11/17,19/31}. Complete seed census and unbounded reverse-peeling closure (330 finite states, one marked ray; 15978 tests, empty queue). Proof `problems/graph-conductance-spectrum/im-results/coreclosure-ten-agent111.md`, executable `sims/coreclosure111.cpp.gz.b64`. Continue larger core orders using exact degree-class refinement and pursue robust-free core cutoff. No original count change.
