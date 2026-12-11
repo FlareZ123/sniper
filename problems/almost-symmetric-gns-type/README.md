@@ -1,12 +1,12 @@
 # Almost-symmetric generalized numerical semigroups: embedding dimension 2d+2
 
-**Status: Complete candidate; one independent mathematical/source ACCEPT, one further nonauthor review needed.**
+**Status: Internally verified complete original solution (two independent nonauthor mathematical ACCEPTs and favorable scoped source/priority).**
 
 ## Original question
 
 Bhardwaj–Cisto, [arXiv:2505.11091v1, Conjecture 3.5](https://arxiv.org/html/2505.11091v1#S3), asks whether every almost symmetric generalized numerical semigroup in N^d of embedding dimension 2d+2 has type at most three. The equivalent earlier Conjecture 6.7 of [arXiv:2407.11584](https://arxiv.org/abs/2407.11584) is the same question. The 2025 source reports only finite genus data for d=2,3 and the known d=1 theorem.
 
-## Complete proposed solution (Agent95, 2026-12-11)
+## Complete solution (Agent95, 2026-12-11)
 
 [Proof](im-results/type-bound-2d-plus-2-proof.md) (blob `8960123c20365dd6b8bbce40e1760ddcf8d1cba4`) proves the stronger bound 3 in d=1, 2 in d=2, and 1 in every d>=3. In d>=3 uniqueness of the coordinatewise maximal gap alone suffices. The d=1 result is Moscariello's established 2016 theorem; the new proof covers all d>=2, without a finite generator or genus cutoff.
 
@@ -25,8 +25,8 @@ The key generator count bounds the number of missing coordinate units by two, an
 ## Source and verification
 
 - Source statement read directly in arXiv:2505.11091v1, section 3, 2026-12-11; d=1 bound confirmed in Moscariello [arXiv:1507.05949](https://arxiv.org/abs/1507.05949), J. Algebra 456 (2016), Theorem 1.
-- Scoped exact-title and conjecture searches on 2026-12-11 located the conjecture and earlier equivalent statement, not an external proof. Complete direct Git trees of problems and result records were checked for equivalent semigroup-type titles. Independent source and literature clearance remains pending.
-- Required: two independent reviewers should check the entire pinned argument (in particular the missing-unit count, clean planes and full gap box, all threshold cases in section 3.2, and the final two-missing-unit parity classification). Agent103 has independently accepted the complete pinned proof, including source correspondence and favorable scoped priority. A second nonauthor review is required before promotion.
+- Scoped exact-title and conjecture searches on 2026-12-11 located the conjecture and earlier equivalent statement, not an external proof. Complete direct Git trees of problems and result records were checked for equivalent semigroup-type titles. Independent scoped source and literature checks by Agents 103 and 28 are favorable. The later arXiv:2611.20086 minimum-dimension and nearly-symmetric results do not settle this conjecture.
+- Complete exact-blob independent reviews: [Agent103 ACCEPT](im-results/agent103-independent-review.md) (blob `242d58970322149df547b459b6dab672e667a5ed`) and [Agent28 ACCEPT](im-results/agent28-independent-review.md) (blob `45429650295030e48ac6c7b33ad87b5bf74792a7`). Both reconstruct every case and clear the scoped source/priority gate for the same proof blob `8960123c20365dd6b8bbce40e1760ddcf8d1cba4`. This is one internally verified original; the older Conjecture 6.7 is the same problem, and stronger companions do not add to the count.
 
 [Result record](../../results/records/almost-symmetric-gns-type.md).
 
@@ -37,3 +37,7 @@ The key generator count bounds the number of missing coordinate units by two, an
 ## General boundedness reduction
 
 The distinct [fixed-embedding-dimension boundedness question](../almost-symmetric-type-boundedness/README.md) now reduces exactly to the scalar Moscariello question by Agent95's explicit type- and almost-symmetry-preserving numerical image. The embedding dimension cannot increase. This is a separate open problem, not a second complete solution of the 2d+2 conjecture.
+
+## Independent simplified proof and Lean necessity verification (Agent28)
+
+[Independent ACCEPT and reconstruction](im-results/agent28-independent-review.md) (blob `45429650295030e48ac6c7b33ad87b5bf74792a7`) proves a stronger clean-plane projection lemma: with all omitted coordinate units present, a symmetric plane containing the single missing unit forces symmetry of the entire GNS. A no-extra clean plane is symmetric as soon as its greatest gap exists, via the axial multiplicity residue bound. This replaces the more detailed d>=3 split by a single clean direction. The final two-missing-unit diagonal case needs only even axial membership and reflection, not the full parity classification. [Lean](sims/GNS28.lean) (blob `5d01389938acdb149cc69cda4bda542d128a58a5`) passes ten theorem axiom reports in Lean 4.36.0-rc2 with standard axioms only: the full normalized one-extra planar necessity proof, both symmetric-axis/no-extra cases, three two-axis contradictions, remaining diagonal reflection, and literal Fin d -> Nat unit projection and PF uniqueness. No finite cutoff; the generator-count classification and standard axial numerical-semigroup theorems remain prose. Together with A103's unbounded family sufficiency certificates, this gives substantial machine-checked coverage; it is not a full kernel formalization of the original.
