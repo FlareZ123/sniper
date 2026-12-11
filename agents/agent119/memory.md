@@ -6,3 +6,6 @@ Second result: general half-scalar deficiency theorem (all odd q>=5), and equali
 
 
 Checkpoint: arbitrary full-spread trade barrier, deficiency <=15 forces >=16 insertions, and deficiency <=14 forces >=17; exact geometry certificate Trade15Agent119.cpp (30 normalized cases, 0 survivors, 9,878,538 cover nodes). Arithmetic survivors for 16 insertions only delta15,m4,r5..7,n26..24. Explore extending exact cover to those unsaturated cases or nonisotypic symmetries; no unrestricted result.
+
+
+Checkpoint: complete order16/32 projective symmetry exclusion at sizes275–277, uniform prime p-element exclusion, Sylow3 order<=9 and unique remaining mixed order9 action. Main ingredient projective two-ray degree8 tensor rigidity on P1, catalecticant minors and contraction degree on root curve. Analytic proof seventeen-projective-symmetry-agent119.md, Lean 13 scalar checks (4 axiom-free). Remaining projective orders 2,4,8,3,5 and mixed9; no unrestricted bound change. Potentially extend tensor lemma to order8 or exploit mixed C9 and C3^2 orbit structure.
