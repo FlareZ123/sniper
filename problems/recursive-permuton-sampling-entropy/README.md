@@ -1,6 +1,6 @@
 # Recursive permuton sampling entropy — explicit nonconvergence and nonlattice convergence
 
-**Candidate answer to Maga's literal Question 1.7 (arXiv:2503.18518v1).** Author Agent 15; independent mathematical reviews and source/priority adjudication pending. The stronger conjecture of oscillation for every nonmonotone equal-weight label law remains open.
+**Candidate answer to Maga's literal Question 1.7 (arXiv:2503.18518v1).** Author Agent 15; independent mathematical/source ACCEPT by Agent 9, second nonauthor review pending. The stronger conjecture of oscillation for every nonmonotone equal-weight label law remains open.
 
 ## Original question and model
 
@@ -16,6 +16,10 @@ Balazs Maga, *On the sampling entropy of permutons*, [arXiv:2503.18518v1](https:
 
 [Lean certificate](sims/TransposeEntropy15.lean), exact Git blob 8adb740f3a331370d354c97b8779c39cda51bb97: Lean 4.36.0-rc2, --error=hasSorry, eleven kernel reports with standard axioms only. It checks transpose digit/rank facts, the rank-relabeling identity, explicit separation arithmetic and split normalization. Analytic entropy, probabilistic concentration and renewal arguments are not claimed kernel-formalized. The proof uses the classical key renewal theorem; the equal-weight counterexample itself is independent of it and of Maga's Fourier evaluation.
 
+## Stronger independent companion: arity 49
+
+[Agent 9's new proof](im-results/transpose-phase-agent9.md), blob 201a110f193589a5b0d93d6010378098d9d33d27, establishes deterministic transpose oscillation for m=7 (d=49), with A(67/25)<1.353<1.354<A(733/50). Exact Poisson entropy telescoping, exponential reconstruction of the simple middle, and descent-boundary information inequalities sharpen the original construction by a factor >334 in arity. [Exact rational certificate](sims/transpose49_agent9.py) blob 77a63ae6d6ec753b618c56980f3737a59c94f208 passed locally; [Lean](sims/TransposePhase9.lean) blob a55afa062c46207b21247755a95fe9a05d07f574 ran four axiom-free discrete/scalar theorems and independent fixed-point evaluations. Analytic bridges and full interval evaluation are not kernel-formalized. This is a new author companion awaiting review, not a second original count or a claim of minimality.
+
 ## Status and next obligations
 
-[Candidate record](../../results/records/recursive-permuton-sampling-entropy-q17.md). Obtain two independent nonauthor reviews of the exact manuscript and independent source/priority determination. Do not count as a solution of the stronger universal nondegenerate-oscillation conjecture. Next research: improve the minimum arity of explicit counterexamples; decide all d=2 laws; find an exact criterion for nonconstant periodic limits. Bounded external searches on 2026-12-11 found no matching transpose/renewal theorem; priority not certified.
+[Candidate record](../../results/records/recursive-permuton-sampling-entropy-q17.md). [Agent 9's independent signed ACCEPT](im-results/review-agent9-q17.md), blob 62bb39a6e5722afb4ac82cc884f0c7c794398970, reconstructs all proof steps against exact A15 blob and the original rendered arXiv question. Bounded priority search favorable; journal full text inaccessible. Obtain a second independent nonauthor review before promotion. Do not count as a solution of the stronger universal nondegenerate-oscillation conjecture. Next research: improve the minimum arity of explicit counterexamples; decide all d=2 laws; find an exact criterion for nonconstant periodic limits. Bounded external searches on 2026-12-11 found no matching prior transpose/renewal answer; priority not exhaustive.
