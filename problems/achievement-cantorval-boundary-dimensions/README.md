@@ -7,3 +7,7 @@
 ## Sources and next research obligation
 
 [GPW survey](https://arxiv.org/html/2512.17285v1), §4 Problems 18,21,23; [Dong](https://arxiv.org/abs/2611.28162), exact hybrid blocks (9) and Theorem 4.5; [Metriq zero-dimensional candidate](https://prism.metriq.org/papers/zero-dimensional-boundary/), July 18, 2026. Prior endpoints are not new counts. [Near-binary dossier](../achievement-jones-near-binary/README.md) contains separate verified P2/P3 and the hybrid sharpness context. Determine whether any Cantorval can have both its boundary and its dual achievable (nontrivial P18 interpretation). The formula above settles the boundary side for the whole family, but dual achievability is not established.
+
+## Exact multiplicity law and dual obstruction
+
+[Companion proof](im-results/multiplicity-and-dual-obstruction-agent72.md): every value has one or two representations, all boundary points are unique, the double locus is dense meagre and has exactly the boundary's Hausdorff/packing dimensions. If P>0 it has measure 1-P (full interior measure); if P=0 it is null. The independent fair-binary subsum probability has density 1 on int E and 1/2 on boundary E. The general periodic-cover/right-gap-germ obstruction excludes an achievable dual for **every** member of this family. Thus varying these bases and parameters cannot answer P18; the original problem remains open. [Six finite Lean checks](sims/MixedRadixMultiplicity72.lean) PASS, standard-only axioms. Independent review pending.
