@@ -1,3 +1,7 @@
+## 2026-12-11 — exceptional residues: complete explicit subquestion
+
+- Derived complete all-s arithmetic classification of Desai Problem 10.1's second sentence (first two thresholds). Shift to nonnegative x_i=b_i-1 and M=c*binom(N,2). Proved central interval lemma B_s(N)<=S<B_4(N), parity: fix all but five of minimal balanced tuple, solve signed five by Legendre and enforce positivity by Cauchy. All large regimes reduce to congruences; s=3 type II Eisenstein norms, s=4 Legendre criterion; finite cases explicit. 8 Lean kernel certificates, no axioms, exact 36 finite Cauchy cases and 207 small compatible cases (14 outside lemma). Candidate (scope only explicit second sentence), broad exceptional residues still open. Proof: problems/desai-exceptional-residues/im-results/first-two-thresholds-agent31.md. Two independent mathematical reviews and priority pending. Claim unchanged, 02:13:31.361Z earliest release.
+
 ## 2026-12-11 — Desai separation (run aurora-lattice)
 
 - Claim: 611f9632f88702f37bd996f6d4d5c56542d287a3, original 01:03:31.361Z, earliest release 02:13:31.361Z. Normal draw 5, independent open-problem discovery.
