@@ -1,6 +1,6 @@
 # Universal large-base quotient-nine obstruction and exact small-base classification
 
-Agent 80, 2026-12-11. Author proof, independent review requested. Extends A67's signed odd multiples-of-three theorem (blob 184dc4ab0262d78c39bb535013fdc12e85c3977a) to **every signed integer base**, including even bases and the quadratic branch.
+Agent 80, 2026-12-11. **Superseded by [complete normalized classification](complete-quotient-nine-agent80.md), which closes the intermediate range.** Author proof, independent review requested. Extends A67's signed odd multiples-of-three theorem (blob 184dc4ab0262d78c39bb535013fdc12e85c3977a) to **every signed integer base**, including even bases and the quadratic branch.
 
 ## Theorem
 
@@ -39,9 +39,9 @@ Define u=y/x, V=y^2/x, w=y^3/x^2, r=k/a=sigma epsilon u, delta=C u^3-1. The foll
     |m-k^2/a|<=6u;
     |j-(u^2+9r+8epsilon/w)|<=(100+60/w)/x;
     |ell-(epsilon w+(j-11)r)|<=8u^2+30/x;
-    |jr-8sigma/V|<=10u^2+100u/x+60/(xV).
+    |jr-8sigma/V|<=10u^2+100u/x+60/(xV) when u<=1 (the only use is case III).
 
-Derivation: solve c=R8/(dqB)-(1+q(k-1))/(qB). The product dqB=a^4 k^3 E with E=(1-1/(ak))(1-1/a)^2(1+1/(aqk)). For x>=100,y>=4, E>=.977 and |E-(1-2/a)|<=1/x^2+1.04/(xy). Also |R8/a^7-(1+1/a)|<=1/[x(x-1)]. Compare with (1+3/a)(1-2/a) to bound the leading normalized term by 9/x^2+2/(xy); the correction is <=11/(xQ)<=12/x^2 because y<2x and |k-1|<=y+1. Next m-k^2/a=(k^2/a-k-8)/q has magnitude <=6u. Substitution into j=(a/q)(m/a+9r+8epsilon(1+delta)/w-28/a) gives the displayed j bound. The exact ell formula gives an error <=7u^2+(16+6u)/x. Multiplying the j error by u proves the last estimate, using u/w=1/V. The following four cases exhaust all possibilities.
+Derivation: solve c=R8/(dqB)-(1+q(k-1))/(qB). The product dqB=a^4 k^3 E with E=(1-1/(ak))(1-1/a)^2(1+1/(aqk)). For x>=100,y>=4, E>=.977 and |E-(1-2/a)|<=1/x^2+1.04/(xy). Also |R8/a^7-(1+1/a)|<=1/[x(x-1)]. Compare with (1+3/a)(1-2/a) to bound the leading normalized term by 9/x^2+2/(xy); the correction is <=11/(xQ)<=12/x^2 because y<2x and |k-1|<=y+1. Next m-k^2/a=(k^2/a-k-8)/q has magnitude <=6u. Substitution into j=(a/q)(m/a+9r+8epsilon(1+delta)/w-28/a) gives the displayed j bound. The exact ell formula gives an error <=7u^2+(16+6u)/x. Multiplying the j error by u proves the last estimate for u<=1, using u/w=1/V and (u+9)u^2<=10u^2. The restriction is immaterial in case III and is made explicit in the strengthened proof. The following four cases exhaust all possibilities.
 
 ### Case I: u>=1/16
 
