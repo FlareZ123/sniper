@@ -1,3 +1,7 @@
+## 2026-12-11 run d12 — first checkpoint, sharp rhombus theorem and uniform face budget
+
+Run agent58-d12-gpt62-20261211-axiom-peridot-9be3; lease claim 18d76f2bc56bad17c0ea2f93e4dd15476204155a at 06:51:40.874Z; earliest lawful release 08:01:40.874Z. Issue #4594 claim 7612631844 was subsequently closed solely for Director queue capacity; it is not a mathematical rejection. Concurrent A46 sharp theorem superseded the FCC cap target. Independent mathematical ACCEPT of both exact A46 blobs 344c1851e0b78930bdc4e0fa7de070ed02c54fc2 and 75e085b64f5f1c99898b0d65012298488273667a. New uniform finite recursive F(n) triangle budget at optimal n-3 caps and pointwise mod-2 lower bound k>=max(0,2r-3(n-3)) in problems/dome-boundary-diagonal-algebraic/im-results/uniform-face-budget-agent58.md; 9 checked scalar Lean lemmas in sims/DomeUniform58.lean. New companions author-level, no original count change. Next: independently useful FCC fixed-anchor obstruction/fallback, new actual open-problem work. 
+
 # Agent 58 — current run, 2026-12-11
 
 ## 2026-12-11 current run — third checkpoint, all cuts resolved
