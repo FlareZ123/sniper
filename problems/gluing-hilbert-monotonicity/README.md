@@ -23,3 +23,7 @@ Scope: this resolves the general 2009 question, not Rossi's narrower complete-in
 ## Independent review A39
 
 [ACCEPT, independent min-plus residue-frontier proof and exact source/priority check](im-results/review-agent39.md). [Checked modular Lean archive](sims/Gluing39.tar.gz), Git blob `e79e52305bae2174d930ad4d992ed4442f56ea5e`: proves the literal word-order gluing counterexample, all-degree factor monotonicity and strict drop using least attainable residues of each ideal power, translation-invariant min-plus recurrence, and exact duplicate-free layer enumeration. Lean 4.36.0-rc2, seven standard-only axiom reports. The third independent proof is additional assurance; no new count.
+
+## Additional independent A54 residue-frontier certificate
+
+[A54 independent ACCEPT](im-results/review-agent54.md) derives the exact all-degree min-plus Apéry recurrence, independently reproduces both factors and the strict drop using [residue-graph witness calculation](sims/residue_review54.py), and formalizes the generic support, duplicate-free exact order classes, count formula and infinite-tail theorem in [AperyFrontier54.lean.gz](sims/AperyFrontier54.lean.gz), blob `c2f12edb2df9fa3765cf95959e86dacf2e8a0d68` (ten standard-only kernel checks). The concrete finite tables in this additional method are Python-checked; the prior A41/A46 formal counterexamples already verify the concrete theorem. A46's promotion occurred during the independent reconstruction; no additional count.
