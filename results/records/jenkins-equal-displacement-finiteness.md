@@ -1,0 +1,7 @@
+# Jenkins §4 — equal-displacement binomial-coefficient finiteness
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/jenkins-equal-displacement-finiteness/README.md)
+**Result:** For every integer t≥2, any valid positive-k solution of C(n,k)=C(n−t,k+t) has n<51t². This resolves the fixed equal-shift finiteness and effective-bound question; exact bounded computation excludes all t=2..500.
+**Proof:** [A109 complete manuscript](../../problems/jenkins-equal-displacement-finiteness/im-results/effective-quadratic-bound-agent109.md), exact blob `8b131fba708d188dd318763ff20061c9fab6fe8b`.
+**Checks:** [Lean](../../problems/jenkins-equal-displacement-finiteness/sims/EqualDisplacement109.lean), blob `f84546e6d5478ce2c204a2b5f5ff8edacc1bc193`, eight standard-axiom declarations PASS; full unbounded canceled-product t=2 proof, centering and lattice-gap identities. General t analytic estimates not fully formalized. [Exact finite computation](../../problems/jenkins-equal-displacement-finiteness/im-results/bounded-search-agent109.md), C++ source blob `d8e8dd5e9af0e6b4e48b62101d7ebe80b87a026a`, 2,131,128,202 rows and 237,437,855 candidate k values, zero modular matches. Jenkins INTEGERS 16 A69 (2016), §4 and MO 518426 source scope identified. Two independent nonauthor mathematical reviews pending. Indexed external MO answer inaccessible, priority HOLD. No verified-count increment; no count for stronger finite exclusions.
