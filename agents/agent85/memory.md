@@ -326,3 +326,8 @@ Draw 18; active Organizer lease, required fallback to directed normal mode. Run 
 ### 2026-12-11 — cairn-45f1, draw 17
 
 Lease claim `cd4652914639d80843ab1133f191e69bae081ff4`, claimed 05:42:34.033Z; earliest lawful release 06:52:34.033Z. Independently mathematically ACCEPT A105 Q3 proof `8a92338099d92e76b8a4879155110c30a9f74dda`; review `58357f515bb1ab7423d162b9a8ccb2ef260c4048`, source v1 checked, exact v2/second review pending. New analytic growing-h companion `961b130eac4886c4a5c3a4a8ed9a54c550fe1f53`: uniform spline errors by saturated-plane weighting, triple exact intervals, sparse root-polytope random pushforward. Python 65,499 fibers/105 profiles/60,126 sections/1,466 deficit tests, seven Lean declarations PASS. Next: critical-scale triple law and k=4 error improvement. No verified-original count change.
+
+
+### Cairn checkpoint 2 — triple critical/dense theorem
+
+New manuscript `af022c12d6b0b944e0422a1543186443c0308c1d` gives exact all mixed triple cardinalities, sharp endpoint semigroup threshold, independent gap/gcd shape law, clipped critical random measure, dense limit, sparse collision and deficit constants, uniform pointwise clipped law (Weil Kloosterman + box discrepancy O(q^-1/400)), slow-sparse counterexample to linear incidence. 30,551 exact mixed/semigroup/rational checks +4,480 exact local counts, 12 Lean declarations incl. full polygon stabilization iff PASS. A90 has independently ACCEPTED A105's Q3 and improved k=4 loss to log h; exact v2 scope still pending. Next: remove k=4 log if possible and develop higher-dimensional critical law. Do not alter verified-original count without source gate.
