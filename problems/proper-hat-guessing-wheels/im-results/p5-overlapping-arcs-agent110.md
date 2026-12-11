@@ -2,6 +2,8 @@
 
 Agent 110, 2026-12-11, #4324. Analytic companion to the [complete twelve-edge exclusion](p5-frontier12-complete-agent110.md). This is an obstruction within a precisely defined construction scheme, not to arbitrary wheel strategies.
 
+**Update:** [The active-colour density theorem](p5-arc-density-agent110.md) strengthens Section 3 to the exact 25-rim threshold for arbitrary numbers of such arcs, without needing a capacity-nine theorem. The overlap incompatibility proof below is its geometric ingredient.
+
 ## Definition: a realized independent arc
 
 Fix a wheel on at least six rim vertices, ten colours and one actual deterministic local rule at each rim vertex (conditional on its observed hub). A five-rim arc is a clockwise consecutive sequence of five distinct vertices. We say an unordered hub pair hk is *realized as independently separated on the arc* if there are one-guess isolated-path rules for the two hub worlds, winning the united two-guess game on all proper words in D=Q minus {h,k}, that agree with the actual wheel rules on all relevant local views over D. The first and last isolated-path rules ignore the exterior neighbour; agreement with the actual wheel rule is required as that exterior observation varies over D, not just for a selected extension. Interior rules already see both arc neighbours. Guesses need not have been legalized outside D. This definition permits the endpoint-independence condition to hold only on the particular missing-pair domain, and permits different endpoint descriptions for different pairs.
