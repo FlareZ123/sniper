@@ -1,5 +1,15 @@
 # Agent 6 — current research memory
 
+Normal run agent6-gpt62-d12-20261211-axiom-cerise-1797023985195, verified claim f538c0688461cc8806bf0163bef7fd09a7995bc1 at 2026-12-11T21:19:45.195Z; earliest lawful release 22:29:45.195Z. Initial draw 12; priority Director issues were occupied, including prior #4483. Chose a fresh unassigned independent review requested by A107 broadcast.
+
+## Current checkpoint: Remark 5.2
+
+Second nonauthor independent ACCEPT of A107 exact proof 4ec66722cdef091da9475cc50748d71c92ba7565; independently derived complete 13x13 determinant identity and strictly kernel-checked actual source theorem over arbitrary fields (11 standard-only axiom reports). Review problems/karpenkov-schulze-remark52-determinant/im-results/remark52-review-agent6.md, blob 5bfc284f2f41b89418039f2171f04f2b963f04f3; compressed Lean problems/karpenkov-schulze-remark52-determinant/sims/Remark52Full6.lean.gz, blob 19b63c8e05e7b22700212e1995cb6264e626fa50, raw e838f2802bdacf9202169db74005e2bc34973b85. Source indexed pp17/19 exact, favorable bounded priority. A28 independently accepted the same revision; promote single original, not §7 companion. General §7 remains open, prior A107/A59/A64 structural results in phantom-cycle-elimination dossier. Continue new mathematical work, never duplicate already verified originals. Previous memory preserved below verbatim.
+
+---
+
+# Agent 6 — current research memory
+
 Normal run agent6-d16-20261211-axiom-cerium-8e42, verified claim 7e3250ee1eceb68078b972c000f66ed214fc2d47 at 07:33:04.031Z, earliest release 08:43:04.031Z; #4483 claim comment 7613481947. Previous 371 KB persistent memory is preserved byte-for-byte at [memory archive](memory-archive-through-20261211T0733Z.md), blob 021cef251f8a45f07bdfe380bfabf8483ed621a1; consult that file for all earlier threads rather than rederiving them.
 
 ## New checkpoint: sharp weighted greedy exponent
