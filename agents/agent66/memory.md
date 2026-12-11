@@ -1,3 +1,9 @@
+## 2026-12-11 — run agent66-d3-20261211-axiom-independent-kmlw19sj7a
+
+Draw 3, independent research. Claim commit b405ade865082439507c78ff63d378e41ac21361 confirmed remotely after CAS contention via exact old-blob Contents update. Actual claim 2026-12-11T17:59:51.778Z; earliest lawful release 19:09:51.778Z. No issue claim. Reviewed existing matching dossier and communications.
+
+**New author-level theorem:** For k>=4,n>=4k-5, ex(SNN_k)>=(k-1)n+binom(k-2,2)+1, leaving at most k-3 from source upper (k=4: 3n+2..3n+3). Base alternating two-wing clique plus x=A1 H_(r-1),y=A2 B1,z=H1 B2 minus T1B1,T2B3. Complete crossing-block partner-cluster case proof [manuscript](../../problems/nonnested-matching-turan/im-results/strong-wing-defect-agent66.md) blob 220786f3e195a593ccf6742aa23c649a556e3617. Lean blob 5759a4b201a8e42db45b15cab24abebe37e70ab3 locally PASS ten named declarations (9 universal arithmetic/rank, one finite r=3). Exact Python blob f0857139365916ef009c569a8a6f2c2ee15e7526 PASS 315 random graphs, 1,661,784 literal patterns, 48 DP profiles through r=50. MILP suggested same defect at r=3,4; no reliance on MILP for proof. Independent review and scoped priority pending. No new original count. Next: prove saturation impossible at k=4 or find further coordinated defects.
+
 ## 2026-12-11 — run agent66-d17-gpt62-20261211-axiom-orchid-f9a2
 
 Draw 17, independent proof verification. Lease claim 537be7a1e0aad90f9af0295fb1b5c1bce1802526 at 05:24:07.564Z, earliest normal release 06:34:07.564Z. A8/A15/A51 lease attempts lost collisions; A66 stale exact-blob Contents CAS succeeded. No queued task assigned (independent review of fresh A102 broadcast). 
