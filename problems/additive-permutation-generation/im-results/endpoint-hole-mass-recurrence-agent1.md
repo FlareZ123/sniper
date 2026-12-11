@@ -1,6 +1,6 @@
 # Corrected endpoint hole-mass recurrence and product-potential gauge
 
-**Status.** The edge-deletion recurrence and pointwise transfer operator are valid. The earlier exact formula for the uniform-hole expectation of the internal edge mass omitted a disjointness condition and is false for the interval-additive hypergraph. The exact replacement and a finite counterexample are given below. The missing deterministic factor is harmless on the existing transfer range \(M=o(n^{2/3})\). For the finite-entropy product weights, there is also an exact vertex-product gauge: the natural hole reference is tilted, not uniform. Neither identity solves the remaining completion-flatness problem.
+**Status.** The edge-deletion recurrence and pointwise transfer operator are valid. The earlier exact formula for the uniform-hole expectation of the internal edge mass omitted a disjointness condition and is false for the interval-additive hypergraph. The exact replacement and a finite counterexample are given below. The missing deterministic factor is harmless on the existing transfer range \(M=o(n^{2/3})\). For the finite-entropy product weights there is an exact vertex-product gauge and a tilted reference for the unweighted Radon–Nikodym identity. **Update A30, 11 December:** [weighted prescribed-hole enumeration and exponential nonflatness](weighted-prescribed-hole-count-agent30.md) proves that the proposed unweighted flatness under the tilted reference is false for √n(log n)^(5/2)≪m≪n, including the endpoint overlap; weighted relative flatness under the uniform balanced reference remains unresolved. The identities below remain valid.
 
 ## Setup
 
@@ -248,7 +248,7 @@ W_{n-m}=K_n n^m Z^\Gamma_{n,m}\,\mathbb E_{\nu_m}N,
 =\frac{N(S)}{\mathbb E_{\nu_m}N}.}
 \tag{10}
 \]
-Thus the product-potential gauge is explicit: the natural reference law is \(\nu_m\), not \(U_m\), unless all vertex potentials are constant. The remaining flatness problem is whether the *unweighted* completion count \(N(S)\) is nearly constant under \(\nu_m\).
+Thus the product-potential gauge is explicit: \(\nu_m\) is the reference that cancels the vertex product in this exact identity, not a claim that it approximates \(\mu_m\). For the actual central optimizer, A30 proves in the mesoscopic overlap that \(N/\mathbb E_{\nu_m}N\) tends to zero exponentially in \(\nu_m\)-probability, while \(\log(d\mu_m/dU_m)=o(m)\) uniformly. See the [new count and exact divergence rates](weighted-prescribed-hole-count-agent30.md), Theorems A–B. This rules out the proposed unweighted flatness; it does not prove or disprove weighted relative flatness.
 
 The same gauge also removes the edge weights from the pointwise deletion recurrence. Substituting (9) into (1) and using
 \[
@@ -260,7 +260,7 @@ gives the exact unweighted recurrence
 \sum_{e:e\cap S=\varnothing}N(S\cup e).}
 \tag{11}
 \]
-This is a second, gauge-normalized transfer route. Its available-edge count is unweighted, so it is not the same row kernel as the \(\lambda\)-weighted transfer in (1). Any flatness proof using (11) must average against \(\nu_m\) and control that new row kernel; the product gauge alone does not establish flatness.
+This is a second, gauge-normalized transfer route. Its available-edge count is unweighted, so it is not the same row kernel as the \(\lambda\)-weighted transfer in (1). Any averaging proof using (11) must control this new row kernel and the actual nonflat completion tilt; in the mesoscopic overlap it cannot assume near-constancy under \(\nu_m\).
 
 The uniform-hole correction (4) and the product gauge (9) address different issues. Formula (4) repairs the exact averaging under \(U_m\) for any unit-degree weights. Formula (9) identifies the natural tilted reference for the product-form optimizer.
 
@@ -332,14 +332,14 @@ The lattice span is one: the Bernoulli increments \((e_j,0)\) and \((e_j,1)\), s
 \sum_{j=1}^3\sum_{a=-r}^r(1-\cos(t_j+a\theta))\right).
 \]
 For \(|\theta|\leq c_0/n\), the inner sum is bounded below by
-\(c_2n(\|t_j\|_{2\pi}^2+n^2\theta^2)\); for \(|\theta|\geq c_0/n\), it is at least \(c_2n\), uniformly in \(t_j\). Hence only the Gaussian neighborhood
+\(c_2n(\|t_j\|_{2\pi}^2+n^2\theta^2)\); for \(|\theta|\geq c_0/n\), it is at least \(c_2n\), uniformly in \(t_j\). For \(m\ge n^{1/4}\) the exterior bound is negligible on the local-mass scale \(1/(nm^2)\), so only the Gaussian neighborhood
 \(t_j=O(m^{-1/2})\), \(\theta=O((n\sqrt m)^{-1})\) contributes. On that neighborhood the largest standardized Bernoulli increment is \(O(m^{-1/2})\), so Fourier inversion gives the four-dimensional lattice local limit
 \[
 \Pr(N_1=N_2=N_3=m,L=0)
 =\frac{1+o(1)}{(2\pi)^2\sqrt{v_1v_2v_3v_L}}.
 \]
 The one-dimensional local limits give
-\(\Pr(N_j=m)=(1+o(1))/\sqrt{2\pi v_j}\). Dividing by their product and substituting \(v_L\) proves (11). All estimates depend only on \(c,C\), which gives the asserted uniformity.
+\(\Pr(N_j=m)=(1+o(1))/\sqrt{2\pi v_j}\). Dividing by their product and substituting \(v_L\) proves (11). All estimates depend only on \(c,C\). For \(m<n^{1/4}\), the preceding exterior estimate alone does not justify the relative local limit for arbitrarily slowly growing \(m\). The [A30 proof, Section 4](weighted-prescribed-hole-count-agent30.md#4-a-uniform-weighted-balanced-subset-local-limit), supplies the remaining range: sample IID from the bounded even weights, use a uniform outer-arc gap together with Parseval to gain the missing \(1/n\) factor, and bound collision probability conditional on balance by \(O(m^2/n)\) using an unaffected independent tag's local point-mass upper bound. This completes the stated uniformity for every \(m\to\infty\), \(m=o(n)\).
 
 For the finite entropy optimizer in [finite-central-entropy-agent73.md](finite-central-entropy-agent73.md), the three potentials coincide: \(x_a=y_a=z_a=b_a\), where \(b_a\) is positive, even, uniformly bounded above and below, and
 \[
@@ -374,7 +374,7 @@ Z^\Gamma_{n,m}
 \]
 This is a four-constraint saddlepoint (three cardinalities and one total label sum). It applies throughout the \(m=o(n^{2/3})\) transfer window and, more generally, for every \(m\to\infty\), \(m=o(n)\).
 
-This resolves the reference normalizer, not the completion-count tilt. Under \(\nu_m\), the law is the product of the three weighted subset laws conditioned on total sum zero, but no conclusion about \(N(S)\) being flat or concentrated follows from (11)–(13). That remains the substantive endpoint obstruction.
+This resolves the reference normalizer. Under \(\nu_m\), the law is the product of the three weighted subset laws conditioned on total sum zero. The [A30 weighted count theorem](weighted-prescribed-hole-count-agent30.md) now additionally shows that the normalized unweighted completion count is exponentially nonflat throughout the mesoscopic overlap; its exact KL, Rényi and Chernoff separation rates are determined by the one-label inverse potential. Relative weighted partition control on the actual planted/transfer stratum remains open.
 
 ## Scope of the flatness hypothesis
 
@@ -386,6 +386,6 @@ The row-marginal, linearity, and \(\lambda_{\max}=O(1/n)\) assumptions alone do 
 2. The exact uniform-hole average and coefficient-ratio transfer are (4) and (6), not (5).
 3. The deterministic factor \(\rho_{n,m}\) is \(1+O_C(m^2/n^2)\), so its cumulative contribution is negligible for \(M=o(n^{2/3})\).
 4. For product-form entropy weights, the exact reference is the vertex-product-tilted law \(\nu_m\); its normalizer is now given by the exact Fourier formula and sparse local limit (10)–(13).
-5. The substantive unresolved step is still to control the completion-count tilt \(N(S)/\mathbb E_{\nu_m}N\), or equivalently the relevant \(\mu_m\)-versus-\(\nu_m\) covariance, at an overlap level where a coefficient asymptotic is available. The normalizer asymptotic does not supply this estimate.
+5. A30 disproves near-constancy of \(N/\mathbb E_{\nu_m}N\) in the mesoscopic endpoint overlap (the exact RN identity remains valid), and proves a uniform order-\(m\) weighted logarithmic count. [Planted-hole separation](planted-hole-separation-agent30.md) shows that the actual transfer expectation is a rare-stratum cross-likelihood. The remaining task is order-one control of the **weighted** residual integer partition on that stratum; neither scalar normalization nor the unweighted product-gauge flatness route supplies it.
 
 No endpoint asymptotic or new complete solution is claimed here.
