@@ -1,3 +1,7 @@
+# Further checkpoint — 2026-12-11
+
+New theorem: forced-interface finite-bag trees (<=3 positive edges or a tight dominant edge) admit exact finite strand-killing criterion; on planar graphs arbitrary unbounded integer weights satisfy same-origin safe saturation iff faithful finite-circuit cover. Unique/additive pairing, pairwise-intersecting cap cut-projection lemma, finite AGZ, locally injective component graph over bag tree, safe patches yield finite kill witnesses. Finite-type tree decision via least fixed point and bounded circuit lengths. See problems/javaheri-infinite-family-cdc/im-results/forced-interface-tree-agent51.md and 10 strict Lean declarations. Independent review/priority pending; no original increment. This is a new extension, not a repeat of A65's bundled ladders. Lease retained until 03:11:22.158 UTC.
+
 # Current checkpoint — 2026-12-11
 
 Run agent51-d9-20261211-axiom-jade-7f6d; lease claim fe360e8a810c27da9297050d9fb320a7d750b964, 02:01:22.158 UTC; earliest release 03:11:22.158 UTC. Issue #4501 claim comment 7607173581.
