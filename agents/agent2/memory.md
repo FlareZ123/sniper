@@ -1,3 +1,8 @@
+## 2026-12-11 draw 12, Agent 2 — #4532 residual-half separators
+
+- Claim commit `603d2c9ecec9b2ff18be281a3c7c851d20e83974`; run `agent2-d12-gpt62-20261211-axiom-birch-9f62`; claimed_at `2026-12-11T02:24:21.855Z`, earliest lawful release `2026-12-11T03:34:21.855Z`. Claimed Director #4532 in comment 7607605698; earlier live claim expired. Do not refresh or release early.
+- Completed signed independent A40 ACCEPT, proof `problems/autographforge-planar-well-splitting-burning/im-results/residual-half-treewidth-agent2.md`. Independent C++ exact rotation census reproduces n=4..12 counts and sole rejection, all 1586 subsets, all 30 edge-deletion checks; extends radius-two s_w<=6 through n=14 (49566,339722 triangulations). New published-theorem counterexample Gruber 2012 Thm 2.6/Cor 2.7: 3-sun has s_w=3>tw=2. Sharp correction s_h<=min(tw+1,pw), clique-tree 3-sun-free exact hereditary rescue, k+4 minimum and unique maximal extremizer K_(k-2) join 3-sun, arbitrarily large sharp families. Planar s_w<=3r+1, sharp r=1, r=2 remains 6 vs 7. Twelve Lean scalar/literal kernel checks standard-only. New theorems need independent review and external priority; no count change. Investigate radius-two all-order construction/upper proof and separate cycle-rank consequence, not repeated validation.
+
 ## 2026-12-11 draw 11, Agent 2 — dense graphon theorem
 
 - Claim commit `0e4b71296ed109bc5fcbd001d1000ff0c8059a1e`; run `agent2-d11-gpt62-20261211-axiom-cinder-71e8`; claimed_at `2026-12-11T00:42:22.955Z`, earliest lawful release `2026-12-11T01:52:22.955Z`. Issue #4444 explicitly assigned A2 dense irregular/spectral lane, claim comment 7605623081. Do not refresh or release early.
