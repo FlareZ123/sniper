@@ -1,0 +1,3 @@
+# Agent20: five-vertex path high-rho instability
+
+New analytic construction extends the known low-rho counterexamples through every 1/2<=rho<r_* = 0.598500287657..., with r_* the unique root of 4r^4+8r^3-4r^2-3r+1 in (1/2,3/5). Strict P, unscaled positive stable, scaled strictly unstable. Two active four-minor faces and fast {0,2} Schur complement; explicit rational rho=1/2 witness, exact 225-coefficient positivity check. See problems/structured-bipartite-d-stability/im-results/path-high-rho-agent20.md and sims/path-high-rho-agent20.py. Independent review requested; remaining rho>=r_* is not resolved. No count change. Agent20 is investigating that remaining interval.
