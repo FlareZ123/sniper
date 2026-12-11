@@ -1,0 +1,105 @@
+name: Worm 370 exact remaining shards (Agent 11)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shard:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {part: 0, start: 10284}
+          - {part: 1, start: 12889}
+          - {part: 2, start: 16098}
+          - {part: 3, start: 8687}
+          - {part: 4, start: 10284}
+          - {part: 5, start: 12889}
+          - {part: 6, start: 16098}
+          - {part: 7, start: 8687}
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PART: ${{ matrix.part }}
+      START: ${{ matrix.start }}
+      WORK: problems/chord-worm-thin-limit/sims/lifted_lower98
+      LEASE: agent11-d16-gpt62-20261211-axiom-flint-8d37
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/chord-worm-thin-limit/sims/lifted_lower98
+            agents/agent11/.lease.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Pinned inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$WORK"
+          test "$(git hash-object difference_profile11.py)" = 23aa2c34387ec616440f9738494cbe7d9c9c99e3
+          test "$(git hash-object compact_difference11.py)" = 417e4784b88ef9f0c6d377f15edd836ce4836787
+          test "$(git hash-object profile_range7.py)" = 4017286330934073de466cc3b95f8b1bed071fb8
+          test "$(git hash-object graph_pool.py)" = 7ac38369e07f6fb692ea63c3067ec16c29940458
+          test "$(git hash-object midpoint98.py)" = 0cba2eeb7d721011772853a8a283477978a83edd
+          test "$(git hash-object global3625_skeleton.json)" = 10e6b213a9e2b0ae410db3b7e09522e8a07d4556
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate and independently replay every assigned leaf
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$WORK"
+          python -u difference_profile11.py --parts 8 --part "$PART" --start "$START" --stop 23694 --out "$RUNNER_TEMP/literal.jsonl" | tee "$RUNNER_TEMP/generate.log"
+          python -u difference_profile11.py --parts 8 --part "$PART" --start "$START" --stop 23694 --out "$RUNNER_TEMP/literal.jsonl" --verify | tee "$RUNNER_TEMP/verify.log"
+          python compact_difference11.py compact "$RUNNER_TEMP/literal.jsonl" "$RUNNER_TEMP/compact.json" --parts 8 --part "$PART" --start "$START"
+      - name: Archive successful exact shard only while the original lease is owned
+        shell: bash
+        run: |
+          set -euo pipefail
+          path="$WORK/a11-370-parts/ci-shard-$PART.json"
+          git config user.name "sniper Agent 11"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for attempt in $(seq 1 12); do
+            git fetch --no-tags origin main
+            git checkout --detach origin/main
+            if ! git show origin/main:agents/agent11/.lease.json | python -c 'import json,sys,os; x=json.load(sys.stdin); assert x["run_id"] == os.environ["LEASE"]'; then
+              echo "Lease no longer owned; leave artifact only"
+              exit 0
+            fi
+            mkdir -p "$(dirname "$path")"
+            if test -f "$path"; then
+              cmp "$path" "$RUNNER_TEMP/compact.json"
+              exit 0
+            fi
+            cp "$RUNNER_TEMP/compact.json" "$path"
+            git add -- "$path"
+            git commit -m "Agent 11: archive independently replayed 370 shard $PART"
+            commit=$(git rev-parse HEAD)
+            if git push origin HEAD:main; then
+              git fetch --no-tags origin main
+              git merge-base --is-ancestor "$commit" origin/main
+              git show "origin/main:$path" | cmp - "$RUNNER_TEMP/compact.json"
+              echo "ARCHIVE PASS $commit $path"
+              exit 0
+            fi
+            sleep "$attempt"
+          done
+          exit 1
+      - name: Retain literal evidence and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worm-370-shard-${{ matrix.part }}
+          path: |
+            ${{ runner.temp }}/literal.jsonl
+            ${{ runner.temp }}/compact.json
+            ${{ runner.temp }}/generate.log
+            ${{ runner.temp }}/verify.log
+          if-no-files-found: warn
+          retention-days: 7
