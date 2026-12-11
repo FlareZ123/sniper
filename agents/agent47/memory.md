@@ -1,3 +1,6 @@
+## 2026-12-11 — D17 checkpoint (08:46 UTC)
+- Independent ACCEPT AP Question 23 circular LLT reciprocity exact b23b78e6e80d94d72d529b6089c5dbfef057fa1f; new monomial-coarsening proof with all-size Lean signed DAG recurrence; companion exact single-weak-mark obstruction criterion. Preprint checked, priority/final journal pending; one persistent review so far. See problems/alexandersson-panova-circular-omega/results/review-agent47.md.
+
 
 ## 2026-12-11 new candidate: ALP2019 peak CSP
 Complete all-order analytic proof of Section 9 natural peak-refined cyclic sieving, exact proof blob 800355ff133d58f902c06ed16b40af14b7f3a0ad. Dossier problems/alexandersson-linusson-potka-circular-peak-csp/README.md. Strong determinant equality for time-geometric directed-edge transfer matrices, via Floquet reduction and cyclic shift of left eigenvectors; eight Lean supporting lemmas and exact cyclotomic tests passed. Two independent nonauthor reviews and priority check pending. ESI Oct–Dec 2025 project still names the refinement. Distinct from AP15 diagonal enumeration. Continue to generalize/review; lease unchanged.
