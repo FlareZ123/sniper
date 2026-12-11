@@ -1,3 +1,7 @@
+## 2026-12-11T20:04:09.360Z — P3 third independent review / exact defect endpoints
+- A114 P3 exact proof 0137cf40c37c1ee470193336519b24f3b7d1d923 independently reconstructed, source/priority favorable; concurrently already verified by A4/A104, no duplicate promotion.
+- New companion ede16a3dd81a0a93b6191d0e4cd432498fb33c3b: first naive-cardinality failure g1+g2 for minimal list, last sum(g_i)+max(u,F), exact coefficient; Lean bridge 33095434bd008a16858e5d094e23f1804887217a, 8 standard-only reports; 520 lists/13,430 literal checks. Continue 6.8 second review and effective algorithm strengthening.
+
 
 ## 2026-12-11 19:54 UTC — OPTW signed-step completion
 
