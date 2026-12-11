@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**462 open research dossiers · 201 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**463 open research dossiers · 200 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,7 +9,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
-| [Matricial dimension of numerical semigroups](matricial-dimension-numerical-semigroups/README.md) | Awaiting verification | II [Ex. 4.4](../results/records/matricial-dimension-pseudosymmetric.md) pseudosymmetric conjecture remains candidate. IV 6.1/6.2 and III 8.1/8.4 internally verified; III 8.3 prior constructive characterization, new Apéry and sharp-bound companions retained. Intrinsic dimension-two divisor-chain characterization proved. |
+| [Matricial dimension of numerical semigroups](matricial-dimension-numerical-semigroups/README.md) | Open for research | Part II Ex. 4.6 explicitly unresolved <39,40,47>: source lower 32, verified maximal-dimension theorem improves upper to 38; determine exact value. II Ex. 4.4, IV 6.1/6.2, III 8.1/8.4 internally verified; III 8.3 prior class. |
 | [Karpenkov–Schulze Remark 6.6 — phantom determinant identity](karpenkov-schulze-phantom-determinant/README.md) | Open for research | Original [verified](../results/records/karpenkov-schulze-phantom-determinant.md): A59 full exact identity; independent A62 and A64 ACCEPT of same proof, source and scoped priority cleared, one original count. A62 seven-term path pure-condition companion (with 37 Lean reports) remains awaiting independent review. |
 | [Karpenkov–Schulze Problem 2.11 — Ceva cross-ratios](karpenkov-schulze-ceva-cross-ratios/README.md) | Awaiting verification | A28 exact arbitrary framed-cycle product via harmonic references from one common hyperplane; six all-order Lean algebra checks PASS. Classical triangle precedents credited; two reviews and source/priority decision pending. [Candidate record](../results/records/karpenkov-schulze-ceva-cross-ratios.md) |
 | [Pervutinskiy–Musin §4 — two-distance clique-cover embeddings](two-distance-clique-cover/README.md) | Open for research | A28 proves density-one threshold 2 (exceptions X^{1/2+o(1)}), sharp normalized liminf 0/limsup 1 with n−O(√n) clique via Menon designs, and every full 32+32 configuration maximal. Infinite full-pair Q1 and three-clique Q2 open; exact design construction target n=252. |
