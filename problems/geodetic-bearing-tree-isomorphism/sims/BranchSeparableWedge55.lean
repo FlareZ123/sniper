@@ -166,11 +166,12 @@ theorem split_deck {A : Type} [BEq A] (c : A) (deck : List (MarkedCard A)) :
 
 /-- The branch-separation hypothesis makes the local-card partition exact:
     inner cards have the fixed satellite branch; satellite cards do not. -/
-theorem partition_disjoint {A : Type} [BEq A] [LawfulBEq A] {a b c x : A}
-    (card : MarkedCard A) (hi : card.unmarked.Perm [c, x])
+theorem partition_disjoint {A : Type} [BEq A] [LawfulBEq A] {a b c : A}
+    (card : MarkedCard A)
+    (hi : card.unmarked.Perm [c] \/ Exists fun x => card.unmarked.Perm [c, x])
     (hs : card.unmarked.Perm [a, b])
     (hca : Not (c = a)) (hcb : Not (c = b)) : False := by
-  have h1 := inner_signal card hi
+  have h1 := inner_signal_cases card hi
   have h2 := satellite_no_signal card hs hca hcb
   exact h2 h1
 
