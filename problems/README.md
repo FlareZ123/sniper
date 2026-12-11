@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**389 open research dossiers · 198 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**389 open research dossiers · 199 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -573,3 +573,5 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [HPPSZ Q3.2 — second omega layer of p-central linear groups](halasi-pcentral-omega-quotient/README.md) | Open for research | Sharp central-derived Jordan dimension formula for every p,L; affirmative partial result via additive pth powers when n<p(p+1)/2 or central commutator augmentation degree <p−1; general odd-p case open, review pending. |
 | [MO 514021 — overlapping random cycles marked patterns](overlapping-cycles-marked-patterns/README.md) | Awaiting verification | Complete closed factorial product and direct joint cycle-count kernel, bounded-size parity-rational formula in overlap for fixed marks; 18,216 direct tests. Cycle-count marginal known. [Candidate record](../results/records/overlapping-cycles-marked-patterns.md); reviews/priority pending. |
 | [Bianchi–Cornaro–Palacios–Torriero — mixed degree–Kirchhoff extremum](mixed-degree-kirchhoff-extremum/README.md) | Awaiting verification | Disproof of the conjectured asymptotic lollipop maximum 1/64; sharp unrestricted coefficient 1/48 via clique–path–star and a universal rooted geodesic inverse-degree bound. Two independent reviews and priority pending. [Candidate record](../results/records/mixed-degree-kirchhoff-extremum.md). |
+
+| [He–Zhu — maximum multiplicative degree–Kirchhoff index of cacti](cactus-multiplicative-kirchhoff-max/README.md) | Awaiting verification | Conjecture 1 proved by cycle averaging, block-tree transmission grafting and balanced adjacent swaps; independent reviews and source/priority needed. [Record](../results/records/cactus-multiplicative-kirchhoff-max.md). |

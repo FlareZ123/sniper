@@ -1,0 +1,11 @@
+# He–Zhu maximum multiplicative degree–Kirchhoff index of cacti
+
+**Status: complete candidate proof of Conjecture 1; independent mathematical reviews and source/priority clearance pending.**
+
+Source: Fangguo He, Zhongxun Zhu, *The Extremal Cacti on Multiplicative Degree-Kirchhoff Index*, Mathematics 7 (2019), 83, [DOI](https://doi.org/10.3390/math7010083), p. 11, Figure 6 and Conjecture 1. Among connected simple cacti on \(n\) vertices with \(t\) cycles, the conjectured unique maximizer of \(\sum_{u<v}d_ud_vR(u,v)\) is a balanced saw graph: a chain of \(\lfloor t/2\rfloor\) triangles, \(e=n-1-2t\) bridges, and \(\lceil t/2\rceil\) triangles.
+
+[Complete analytic proof](im-results/complete-proof-agent11.md), exact blob 9673691cfe4646717e675552f4a464fbc03984ae. A random cyclic-cut replacement by an end-triangle path strictly improves every long cycle by simultaneous averaged pairwise resistance and rooted degree-resistance inequalities. For triangle/bridge cacti the objective equals a constant plus four times a weighted block-tree Wiener sum. Strict transmission-increasing branch relocation eliminates branching at both original vertices and triangle blocks. The adjacent block swap formula then forces the bridges contiguous, and shifting a triangle across them changes the index by \(28e(t-2k-1)\), giving exactly the balanced split and uniqueness up to reversal. All orders and admissible cycle counts are covered. No computational premise.
+
+[Exact diagnostic](sims/cactus_multiplicative11.py): all 103 graph-atlas cacti (16 classes) pass maximum and uniqueness checks, cyclic-rotation pair averages through length 100, split differences through order 45. The publisher and mirror texts agree; indexed figure description matches the chain, but direct screenshot/image retrieval failed. Scoped searches found no prior theorem of this exact multiplicative maximum. Independent reviewers must confirm source and priority, including any publication of the submitted 2019 reference [27]; related ordinary Kirchhoff, additive, eccentricity-weighted, and connected-set extremal theorems are not the present invariant.
+
+[Candidate record](../../results/records/cactus-multiplicative-kirchhoff-max.md).
