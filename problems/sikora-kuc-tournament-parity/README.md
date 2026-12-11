@@ -13,6 +13,19 @@ For a tournament T, E(T) consists of vertex subsets whose induced subtournaments
 - [Result record](../../results/records/sikora-kuc-tournament-parity-q92c.md).
 - Two independent nonauthor mathematical/source reviews and a scoped external priority decision pending. No claim of verification or novelty clearance yet.
 
+## Q9.2(b): sharp pointwise partial results
+
+**Author-level proved.** For every transitive ambient tournament and every size m, the weighted alternating count A_m is at most 2^(1-m)s^m/m! (s total mass), and for even m=2k the stronger bound is 2(beta rho)^k/(2k)!. The proof uses circular interlacing, a covariance Gram determinant and rotational averaging. Odd sizes follow from complement doubling of the ordered word and paired covariance eigenvalues. For arbitrary 2-coloured tournaments the size-four case is sharp: alt_4 <= beta^2 rho^2/12, by balanced colour reweighting and the parity Fourier identity.
+
+**Method obstruction:** an explicit balanced-colour finite-type tournament limit has six-vertex parity-coloured probability 4009/128000 > 1/32. This disproves the direct generalization of the auxiliary parity bound, not Q9.2(b), since the latter requires transitivity.
+
+- [Proofs and six-set obstruction](im-results/alternating-covariance-agent56.md), exact blob b208b5935a2dea647c5ddbd8a94281b8307375b8.
+- [Lean algebra and exact counts](im-results/ParityAlt56.lean), exact blob 196653d73c39518e29a793985023084f33be68c1; eight theorem reports, standard axioms only.
+- These are partial results toward the full source question, pending independent review and external priority. No new complete-candidate or verified record.
+
 ## Remaining research
 
-The exact finite maximum in Question 9.2(a), fixed-size pointwise extremal estimates in Question 9.1, and alternating coloured transitive subtournament bounds in Question 9.2(b) are not settled by the exponential-rate result. Preserve the distinctions between exact finite maxima, fixed-size counts and total exponential growth. The Fibonacci construction also supplies exact lower counts at each odd size, not general upper bounds.
+- Q9.2(b) in arbitrary ambient tournaments for m>=5 remains open here; all m are now established in the transitive ambient subclass and m=4 in arbitrary hosts.
+- Conjecture 9.1 asks for a uniform absolute-constant bound on odd-size equal-parity subtournament densities, scaled by 2^(1-m).
+- Q9.2(a) asks whether the inducibility of odd carousels R_(2k+1) is 4^(-k), and whether it is O(4^(-k)). These remain distinct open obligations here.
+- Exact finite total parity-set maxima are a possible separate strengthening of Q9.2(c), not the statement of Q9.2(a).
