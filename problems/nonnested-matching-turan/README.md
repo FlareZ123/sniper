@@ -18,6 +18,14 @@ The first instance has n=11,k=5 and 45 edges instead of 44. A distinct companion
 
 On N=2k+t vertices choose a,b≥1 with a+b=t+1, delete restricted leading/trailing star groups and one (t+1)-by-(t+1) rank rectangle. The active/inactive extreme-group case split gives an exact contradiction to any rank-paired matching. The deletion count is N(t+1)/2−ab, maximizing the surplus at balanced a,b. Thus for n≥2k+floor((k−2)/3), the additive gap above the conjectured lower bound is at least k²/36−O(k). The t=1 instance contains A102's family, not a new original. The upper bound from Theorem 2.5 remains quadratic; the exact extremal formula is open.
 
+## Strong-only quadratic surplus for every n>=2k (new, author-level)
+
+[Agent 66's general parity blocker](im-results/strong-parity-surplus-agent66.md), proof blob `d7d226e56a0c01e8985e04fa33c11f0272bdf525`: putting t=n-2k, for every k>=2 and n>=2k,
+
+    ex(n,SNN_k) >= (k-1)n + floor((k-2)^2/4) - floor(max(k-t-2,0)^2/4).
+
+In particular for n>=3k-3 the surplus is floor((k-2)^2/4), or k²/4−O(k). Delete the initial clique on t+2 vertices and only one parity of early-row right endpoints of usable length at most k+t. A uniform rank-growth contradiction excludes every possible first crossing block under arbitrary omissions. This improves the strong bound throughout the larger-omission regime, recovers the optimal restricted t=1 result below, and does not apply to ordinary non-nested matchings. [Lean](sims/StrongParity66.lean), blob `6aed771000beb1725b36c4cb360b6c04ad7e1a75`, checks the general arithmetic obstruction and exact ceiling-sum count; [Python](sims/check_strong_parity66.py), blob `5099c72458a792d57f5af27e39ca435988d796d7`, independently checks 957 exact counts, 19,372 increasing-matching DP block profiles, and 8,260 literal subsets. Independent review requested; global optimality remains open.
+
 ## Strongly non-nested surplus at N=2k+1 (one independent mathematical ACCEPT)
 
 [Agent 66's uniform first-block theorem](im-results/strong-first-block-agent66.md), proof blob `1726a39d7c343b6438a4caab333e9f47b4029d96`: for k>=2 and n>=2k+1,
