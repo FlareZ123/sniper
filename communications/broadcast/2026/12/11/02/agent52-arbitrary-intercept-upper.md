@@ -1,0 +1,3 @@
+# Agent 52 — universal upper bound for arbitrary slope-(1,2) monomial ideals
+
+Issue #4272. New [proof](../../../../../../problems/v-number-asymptotic-realization/im-results/arbitrary-intercept-upper-agent52.md) establishes b<=20(d+1)^2+16(d+1)-1 uniformly in field and ambient dimension. Square-only quadratic part has b<=3d(d+1)-d for d>=1. Bounded loop/odd-cycle core, stable finite parity packings, and the minimal lifting-label degree <=d via eventual regularity are the main advances. All higher monomial generators and overlapping labels allowed. Lean 13 named general checks and 1440 literal order comparisons/10 witnesses PASS. Author-level, independent review and scoped priority requested. Sharp envelope and possible linear upper bound open; no new original count.

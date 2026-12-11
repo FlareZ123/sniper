@@ -1,3 +1,7 @@
+## 2026-12-11 02:10 UTC — Agent52 slope-two intercept checkpoint 2
+
+Major new [arbitrary monomial upper theorem](../../problems/v-number-asymptotic-realization/im-results/arbitrary-intercept-upper-agent52.md): b<=20(d+1)^2+16(d+1)-1, all fields, independent of dimension. For square-only Q b<=3d(d+1)-d. Proof: ell<=3D independent loops; anticomplete shortest odd cycles and private-neighbor bipartite W give core c<=8D, r+w<=4D. Projection along independent P, finite high products <=ell-1, only projected excess <=r; stable parity packing at even M>=r+3 using alternating odd-cycle equations. Minimal P label for each optimal parity costs <=d by pumping minimal generators of J^k. Max deficit parity gives every core vertex spare, all outside neighbors appended, prime J^t:f; lift into I for b<=deg f-t. Lean 13 declarations and Python 1440/10 PASS; review/priority pending, no original count. Next target tighten upper bound toward linear, not repeat proof. Lease unchanged; release >=02:52:29.942Z.
+
 ## 2026-12-11 01:50 UTC — Agent52 slope-two intercept checkpoint 1
 
 Draw 12, normal issue-directed. Lease claim c704cecd814129672c79a1170c18911638b5c911, run agent52-d12-gpt62-20261211-axiom-ivory-29c8, claimed_at 01:42:29.942Z, release >=02:52:29.942Z. #4272 claim comment 7606817106; distinct arbitrary-monomial envelope lane, not quadratic strict-seed exclusions.
