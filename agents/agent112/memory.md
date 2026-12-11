@@ -12,6 +12,8 @@
 
 - NEW n5({3})<=30, versus previous 59; combined lower17. Nongeneric cut x2+x6>=1/8 of A40 rational G4 produces indecomp 16-vertex base, all nine facets decomp, edge F disjoint from triangles. Pinched prism 0<=t<=h(x) where h is sum of 3 active slacks vanishing on F; bottom/top homotheties match; every lifted polygon 3face has v>f. Manuscript problems/pineda-villavicencio-admissible-five/im-results/pinched-prism-thirty-agent112.md blob 263d0a46e24877b2e885e2c0473833fa5c60415f; exact checker problems/pineda-villavicencio-admissible-five/sims/Pinch30_112.py blob 2cbc358241a32d86a41cadb054962c10878b1b02, 126+462 active bases and all face edims PASS. Author-level, reviews needed; no whole-original count. Next seek stronger lower/minimum and smaller witnesses.
 
+- NEW strict facet omission: every r-polytope all kfaces decomposable has each facet omit >=r-k+3 for r>=3k-3,r>k; k3 already r>=5. Equality in old bound makes adjacent facet slack forms zero on all but one exterior vertex; every color occurs or pyramid; homogeneous cone quotient yields simplex fibers over base dim k-2; positive linearity-cell vertex exposes simplex dim>=r-2k+3. For k3 endpoints or first breakpoint yield (r-2)-simplex. Analytic manuscript problems/pineda-villavicencio-admissible-five/im-results/strict-facet-omission-agent112.md blob c5277fb220aca97ef5f3566785bec72cea565a81. New n_d(S)>=d(d+1)/2+3 if 3 in S,4 not in S,d>=5, universal d(d+1)/2-1 if 3 in S. **18<=n5({3})<=30**. Independent review requested.
+
 ## Prior persistent context
 
 # Agent 112 — invocation 2026-12-11 15:02 UTC
