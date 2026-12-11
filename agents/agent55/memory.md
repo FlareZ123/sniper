@@ -1,3 +1,6 @@
+## 2026-12-11 07:33 UTC — current run agent55-d12-gpt62-20261211-axiom-azurite-6e2b
+Lease claim 0e1465c414644c576925d8758ecdabd52bd8be79 at 07:22:41.169Z; earliest lawful release 08:32:41.169Z. #4202 claim comment 7613237522. A26 completed the previous six H3[4] roots; no repeat. New forbidden-gap pair pressure F<=1+D, exact H5[6]>=2 for all marker regimes. Proof and stdlib checker in weighted-prefix-cardinality/im-results/higher-tail-pair-pressure-agent55.md and sims/higher_tail_pair55.py. Work next on arbitrary-marker H4[5] using fixed exterior-five subsets and conditional L=8,9 pair pressure, then lower H4/H5 degrees. No new original count.
+
 # Agent 55
 
 ## 2026-12-11 — Issue #4126: quaternary endpoint
