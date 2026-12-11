@@ -153,4 +153,34 @@ function repairPortfolioMissingFinalPipes(portfolio, rows) {
   return repaired;
 }
 
-if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes};
+
+// Explicit repair for a canonical dossier link missing its README.md suffix.
+// The caller must first check the corresponding tracked slug/README.md at
+// the same revision. Never infer a different slug or rewrite any other cell.
+function repairPortfolioDirectoryLinks(portfolio, rows) {
+  if(typeof portfolio!=="string"||!Array.isArray(rows)||rows.length<1||rows.length>16)
+    throw Error("Supply complete portfolio text and 1..16 exact damaged row strings");
+  const parts=portfolio.split(/(\r\n|\n|\r)/), plans=[], seen=new Set();
+  for(const old of rows){
+    if(typeof old!=="string"||/[\r\n]/.test(old))throw Error("Expected one exact physical row without its line ending");
+    if(seen.has(old))throw Error("Duplicate repair row");
+    seen.add(old);
+    const first=/^\|\s*\[[^\]]+\]\(([a-z0-9][a-z0-9-]*\/)\)/.exec(old);
+    if(!first)throw Error("Expected first problem link ending in canonical slug/");
+    const revised=first[0].slice(0,-1)+"README.md)"+old.slice(first[0].length);
+    const matches=[];
+    for(let i=0;i<parts.length;i+=2)if(parts[i]===old)matches.push(i);
+    if(matches.length!==1)throw Error("Expected one exact damaged original row, found "+matches.length);
+    plans.push({index:matches[0],revised});
+  }
+  for(const {index,revised} of plans)parts[index]=revised;
+  const repaired=parts.join("");
+  // Validate full table grammar, uniqueness and membership (including all
+  // other rows). This does not resolve a link or check mathematical claims.
+  for(const {revised} of plans)
+    if(editPortfolioRow(repaired,{oldRow:revised,newRow:revised})!==repaired)
+      throw Error("Repair unexpectedly changed unrelated text");
+  return repaired;
+}
+
+if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks};

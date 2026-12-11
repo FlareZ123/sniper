@@ -215,7 +215,7 @@ def record_lines(data, path, *, legacy_bad_rows=None):
             target = first.group(1).split(b"#", 1)[0].split(b"?", 1)[0]
             require(re.fullmatch(rb"[a-z0-9][a-z0-9-]*/[^\s]+", target)
                     and all(p not in {b"", b".", b".."} for p in target.split(b"/")),
-                    "Noncanonical portfolio problem link")
+                    f"Noncanonical portfolio problem link at line {i+1}: {label}; expected a problem-relative file path")
             records[i] = first.group(0)
             i += 1
         require(records and not any(line.startswith(b"|") for line in plain[i:]),
@@ -492,7 +492,9 @@ def compact_portfolio(data):
     for i in range(start, end):
         row = lines[i]
         m = re.match(rb"^\|\s*\[[^\]]+\]\(([a-z0-9][a-z0-9-]*)/README\.md\)", row)
-        require(m is not None and row.endswith(b"\n"), "Noncanonical compact portfolio row")
+        label = records[i].decode("utf-8", errors="replace")[:160]
+        require(m is not None and row.endswith(b"\n"),
+                f"Noncanonical compact portfolio row at line {i+1}: {label}; expected slug/README.md and newline")
         slug = m.group(1)
         if slug in rows:
             raise ValueError(f"Duplicate compact portfolio dossier {slug.decode()} at line {i+1}; "

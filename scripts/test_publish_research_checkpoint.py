@@ -492,6 +492,26 @@ class ExactReplayTest(unittest.TestCase):
                     ValueError, r'Malformed portfolio row at line 5: x/README.md; 6 unescaped pipes'):
                 p.build_tree(parent, specs, guards)
 
+    def test_portfolio_directory_link_reports_exact_line_in_all_modes(self):
+        path = 'problems/README.md'
+        prefix = '# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
+        row = '| [X](x/README.md) | open | proof |\n'
+        damaged = row.replace('x/README.md', 'x/')
+        self.put(path, prefix + row)
+        parent = self.commit('portfolio fixture')
+        self.put(path, prefix + damaged)
+        prepared = self.commit('Agent 1: accidental directory-only link')
+        for replay, record in (([], []), ([path], []), ([path], [path])):
+            specs, guards = p.prepare(parent, prepared, 'agent1', replay, {}, record_replay=record)
+            with self.subTest(replay=replay, record=record), self.assertRaisesRegex(
+                    ValueError, r'Noncanonical portfolio problem link at line 5: x/;'):
+                p.build_tree(parent, specs, guards)
+
+        compact = ('**1 open research dossiers · 0 complete candidates awaiting verification.**\n\n'
+                   + prefix + row.replace('x/README.md', 'x/other.md')).encode()
+        with self.assertRaisesRegex(ValueError, r'Noncanonical compact portfolio row at line 7: .*x/other\.md'):
+            p.compact_portfolio(compact)
+
     def test_portfolio_misplaced_delimiter_rejected(self):
         data = b'# Portfolio\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n| [X](x/README.md) | open | slack |C\\|\n'
         with self.assertRaisesRegex(ValueError, 'misplaced table delimiter'):

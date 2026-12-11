@@ -1,4 +1,4 @@
-const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes} = require('./connector_portfolio_edit.js');
+const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks} = require('./connector_portfolio_edit.js');
 
 function testConnectorPortfolioEdit(edit) {
   const header = "| Problem | Status | Current result / next obligation |";
@@ -98,3 +98,30 @@ rejectRepair(()=>repairPortfolioMissingFinalPipes(broken,["| [A](a/README.md) | 
 rejectRepair(()=>editPortfolioRow([h,"|---|---|---|",good].join("\n"),{newRow:"| [A|B](a/README.md) | Candidate |"}),/crosses a table delimiter/);
 rejectRepair(()=>editPortfolioRow([h,"|---|---|---|",good].join("\n"),{newRow:"| [A](a/README.md) | Candidate | literal | escaped\\|"}),/closing delimiter/);
 console.log("15 terminal-delimiter and misplaced-delimiter checks passed.");
+
+// A directory-only first link blocked three concurrent research publications
+// on 2026-12-10. Preserve the full row including unrelated directory links.
+const dirA="| [A](a/) | Candidate | Proof uses [other](a/) and \\|S\\|. |";
+const dirB="| [B](b/) | Open for research | Evidence. |";
+const dirGoodA=dirA.replace("(a/)","(a/README.md)");
+const dirGoodB=dirB.replace("(b/)","(b/README.md)");
+const dirHeader="**1 open research dossiers · 1 complete candidates awaiting verification.**";
+const dirBase=[dirHeader,"",h,"|---|---|---|",dirA,dirB,"","Footer"].join("\r\n");
+const dirFixed=[dirHeader,"",h,"|---|---|---|",dirGoodA,dirGoodB,"","Footer"].join("\r\n");
+if(repairPortfolioDirectoryLinks(dirBase,[dirA,dirB])!==dirFixed)throw Error("directory repair changed unrelated bytes");
+const single=[h,"|---|---|---|",dirA].join("\n");
+if(repairPortfolioDirectoryLinks(single,[dirA])!==single.replace(dirA,dirGoodA))throw Error("unterminated final row changed");
+rejectRepair(()=>repairPortfolioDirectoryLinks(dirBase,[dirA]),/Portfolio line 6/);
+rejectRepair(()=>repairPortfolioDirectoryLinks(dirBase,[dirA,dirA]),/Duplicate repair/);
+rejectRepair(()=>repairPortfolioDirectoryLinks(dirBase,[dirA.replace("Evidence","E").replace("Proof","Changed"),dirB]),/found 0/);
+rejectRepair(()=>repairPortfolioDirectoryLinks(dirBase.replace(dirA,dirA+"\r\n"+dirA),[dirA,dirB]),/found 2/);
+rejectRepair(()=>repairPortfolioDirectoryLinks(dirBase,[dirGoodA,dirB]),/ending in canonical slug/);
+for(const invalid of ["../a/","a","a/#anchor","a/subdir/","a/?x","A/","a%2f"]){
+  const row=dirA.replace("(a/)","("+invalid+")");
+  rejectRepair(()=>repairPortfolioDirectoryLinks(single.replace(dirA,row),[row]),/ending in canonical slug/);
+}
+rejectRepair(()=>repairPortfolioDirectoryLinks(dirBase.replace(dirA,dirA+"\r\n"+dirGoodA),[dirA,dirB]),/Duplicate compact portfolio dossier a/);
+rejectRepair(()=>repairPortfolioDirectoryLinks([h,"|---|---|---|",good,"","Footer",dirA].join("\n"),[dirA]),/Detached/);
+const malformedDir=dirA.replace("Proof uses","Proof | uses");
+rejectRepair(()=>repairPortfolioDirectoryLinks(single.replace(dirA,malformedDir),[malformedDir]),/unescaped pipes/);
+console.log("17 exact directory-link repair checks passed.");
