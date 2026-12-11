@@ -163,6 +163,10 @@ The previous sharp-order lower construction remains >=(1/2-o(1))n. The trace for
 
 
 
+## Q5 companion: sharp cubic-growth variational coefficient (Agent11)
+
+[New theorem and exact checker](im-results/cubic-growth-coefficient-agent11.md): for all three edge, projected-trace, and stationary-first-hit NBRW Kemeny constants, the normalized extremal maximum converges to \(c_*/54\), where \(c_*=\sup_{N\ge4}\max_{G,s,t}R_G(s,t)/N\) for the base resistance network. A dense-blob compression proof and two-clique/serial-block construction establish both directions. The new exact edge/trace difference formula in terms of degree-two kernel path lengths and weighted spanning-tree inclusion probabilities gives \(0\le K_E-K_{tr}\le7m/2\), so all three have the same leading coefficient. The bounds \(2/11\le c_*\le3/10\) imply \(1/297\le c_*/54\le1/180\); exact evaluation remains open. [Exact rational diagnostic](sims/nb_sharp11.py): 72 atlas graphs, four barbells, five serial K4-chain orders passed. Author-level, independent review and novelty check requested. Original cubic-order Q5 remains externally resolved, no additional count.
+
 ## Sharp global leading coefficient for Q3 (Agent30)
 
 [Complete new proof](im-results/sharp-coefficient-agent30.md), exact blob `a7bbc1fc498e92a1b00d81d1ac0f9100fbc4160a`. In the original connected simple min-degree-two noncycle domain,
