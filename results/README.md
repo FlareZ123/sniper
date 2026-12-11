@@ -43,10 +43,11 @@ The old results folder was migrated to short, per-question records in `results/r
 
 ### Exact hub-pair characterization of W7 strategies
 
-For each hub colour (h), rim vertex (i), and ordered neighbouring colours (a,b), write (g_{h,i}(a,b)) for the rim player's guess. A winning strategy exists if and only if, for every distinct hub colours (h,k) and every proper cyclic rim word (w) avoiding both, at least one rim vertex hits in one of the two hub worlds:
+For each hub colour \(h\), rim vertex \(i\), and ordered neighbouring colours \(a,b\), write \(g_{h,i}(a,b)\) for the rim player's guess. A winning strategy exists if and only if, for every distinct hub colours \(h,k\) and every proper cyclic rim word \(w\) avoiding both, at least one rim vertex hits in one of the two hub worlds:
 
 \[
 \bigvee_{i=0}^{6}\left(g_{h,i}(w_{i-1},w_{i+1})=w_i\ \lor\ g_{k,i}(w_{i-1},w_{i+1})=w_i\right).
 \]
 
-Necessity is immediate: if both hub worlds miss every rim vertex on the same rim word, the hub cannot rescue both possible hub colours. Conversely, for a fixed rim word, the condition permits at most one absent hub colour for which all seven rim guesses miss. The hub sees the whole rim and guesses that unique colour if it exists; if it does not, a rim player is correct for every possible hub colour. This eliminates the hub's strategy table and gives the exact pairwise SAT encoding. Each pair has (5^7-5=78{,}120) proper rim words.
+Necessity is immediate: if both hub worlds miss every rim vertex on the same rim word, the hub cannot rescue both possible hub colours. Conversely, for a fixed rim word, the condition permits at most one absent hub colour for which all seven rim guesses miss. The hub sees the whole rim and guesses that unique colour if it exists; if it does not, a rim player is correct for every possible hub colour. This eliminates the hub's strategy table and gives the exact pairwise SAT encoding. Each pair has \(5^7-5=78{,}120\) proper rim words.
+
