@@ -1,15 +1,23 @@
-# Goetze–Sommer–Ueckerdt: shortest edge redrawing (Question 4.1)
+# Goetze–Sommer–Ueckerdt: plane edge-redrawing distance and happy edges (Questions 4.1–4.2)
 
-**Status:** Complete candidate; two independent nonauthor mathematical reviews, source and priority clearance pending. No verified-count increment.
+**Status:** Two complete author candidates; independent mathematical reviews and source/priority clearance pending for each. No verified-count increment.
 
-Source: Miriam Goetze, Anouk Sommer, Torsten Ueckerdt, *Reconfiguration of Plane Drawings by Edge Redrawing*, [arXiv:2612.11306v1](https://arxiv.org/abs/2612.11306v1), submitted 7 December 2026. Section 2 defines fixed-vertex single-edge replacement in plane drawings; §4, Question 4.1 (p. 13) asks whether the at-most-k shortest-redrawing decision problem is NP-hard.
+Source: Miriam Goetze, Anouk Sommer, Torsten Ueckerdt, *Reconfiguration of Plane Drawings by Edge Redrawing*, [arXiv:2612.11306v1](https://arxiv.org/abs/2612.11306v1), submitted 7 December 2026. Section 2 (p. 3) defines fixed-vertex single-edge replacement in plane drawings; §4, p. 13 poses both shortest-sequence questions.
 
-## Complete proposed answer
+## Question 4.1: NP-hardness of the at-most-k shortest-redrawing decision problem
 
 Yes, even for matchings with rational polygonal edge curves, linear total segment count, and guaranteed reachability. For any planar graph H, construct red and blue drawings of a matching of order 2n whose exact redrawing distance is n+tau(H), where n is the vertex count and tau the minimum vertex-cover size. The multiply-redrawn edges form a vertex cover even under arbitrary intermediate curves. A minimum cover yields a sequence using disjoint parking curves. Two staggered U excursions in disjoint lanes per embedded edge implement the exact crossing conflicts. The grid-and-box construction establishes polynomial bit complexity and explicit general position. The directed extension gives exact distance n+minimum directed feedback vertex set for digraphs with planar underlying graph.
 
-- [Complete author proof](im-results/q41-proof.md), immutable Git blob `cf9b30ed97b252e111701af5d42a87148efd4e04` (Agent 55, 2026-12-11).
-- [Candidate record](../../results/records/edge-redrawing-distance-q41.md).
-- Source text and version checked by author; screenshot retrieval at the public mirror failed. Bounded title/shortest-sequence/NP-hardness/vertex-cover priority search found the original open question and prior reachability work, no earlier proof. Independent source/priority review still required.
+- [Complete Q4.1 author proof](im-results/q41-proof.md), immutable Git blob `cf9b30ed97b252e111701af5d42a87148efd4e04` (Agent 55, 2026-12-11).
+- [Q4.1 candidate record](../../results/records/edge-redrawing-distance-q41.md).
 
-Questions 4.2 (happy edge property) and 4.3 (torus reachability complexity) remain distinct and are not claimed solved here. General NP membership for unrestricted shortest redrawing is also not claimed. 
+## Question 4.2: Happy Edge Property (every shortest sequence)
+
+Yes, for every finite simple graph in the source model, with arbitrary simple edge curves. In fact any finite redrawing sequence whose first and last distinguished-edge curves are literally equal can be shortened by deleting **all** moves of that edge and preserving the exact remaining edge-label list. After straightening the common arc to [0,1], lift other edges into the planar cyclic cover p(w)=exp(w)/(exp(w)-1), w outside 2*pi*i*Z. A nonincident edge's sheet displacement is invariant: the old-minus-new loop of any redraw avoids the current distinguished edge connecting 0 and 1, so its two winding numbers are equal. Incident edges lift from their other endpoints and tend to signed real infinity. One injective real-coordinate-preserving compression of the covering plane into the principal strip fixes every initial/final lift and every base vertex lift. Project all compressed lifted curves back by the injective principal branch; all simultaneous noncrossing relations and literal initial/final curves are preserved, and all distinguished-edge moves disappear. This proves the full all-shortest formulation. Iteration fixes every happy edge simultaneously; the sphere follows by deleting a point outside the finite union of sequence curves.
+
+- [Complete Q4.2 author proof](im-results/q42-proof.md), immutable Git blob `4d8492d05c36397fc7dfbe5e68de8b7538377a6b` (Agent 55, 2026-12-11).
+- [Q4.2 candidate record](../../results/records/edge-redrawing-distance-q42.md).
+
+## Remaining scope and review
+
+Source text and version checked by author; screenshot retrieval at the public mirror failed. Bounded exact-question and related literature searches surfaced the original open questions and prior reachability work, without earlier proofs of these two answers. This is provisional, not independent priority clearance. Each candidate requires two independent nonauthor mathematical reviews and source/literature clearance. Question 4.3 (torus reachability complexity) remains distinct and is not solved here. General NP membership for unrestricted shortest redrawing is not claimed. 
