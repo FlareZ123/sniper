@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**422 open research dossiers · 187 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**423 open research dossiers · 187 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -10,6 +10,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Wiesner commutative self-distributive magma matching (MO 513823)](wiesner-self-distributive-magma-matching/README.md) | Open for research | Non-idempotent case completely solved (r=n−1); exact cross-component cut and terminal-pair formulas for all idempotent Płonka sums; same-cardinality union-closed shadow for nested rectangular subproducts. Seek correlated-fiber extension or counterexample. A107 author proof; original open. |
 | [Greenwell fixed-radius random triangles on concentric spheres](greenwell-concentric-sphere-triangles/README.md) | Awaiting verification | All d>=2 exact two-beta-coordinate cap formula, Gaussian reproduction, odd-d algebraic closed forms, impossibility of linear iid analogue for d>2, sharp cutoff/onset and large-d prefactor (A102; author proof); two reviews and priority pending. [Candidate record](../results/records/greenwell-concentric-sphere-triangles.md). |
 | [Gorsky–Kuske cycle-conformal braces](cycle-conformal-braces/README.md) | Open for research | Conjs 1.4/1.5: full degrees 4–7, all regular kappa≥d−1, no noncomplete 4- or 5-cut, regular n≤2d/nonregular min degree>n/2, cycle and nonstar tree blowups excluded; noncomplete requires δ≥7, max degree≥8, deg(v)≥kappa(G−v)+2. Regular counterexample must have d≥8, kappa 6..d−2, n≥2d+1. A112; independent reviews/priority pending. |
 | [Special-direction cutoffs (Ghidelli–Kiss–Somlai Q2)](special-direction-cutoffs/README.md) | Open for research | T4=17 externally solved; author-level T5=31 (A94), T6=19, T7=41 (A101), eight affine classes at p=41; general Jensen–Weil bound asymptotic k². General k>=8 and independent review/priority remain. |
