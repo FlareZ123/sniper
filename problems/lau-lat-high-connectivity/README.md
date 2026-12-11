@@ -1,6 +1,6 @@
 # Lau: high-connectivity local antimagic total coloring with fixed cycle rank
 
-**Status:** Complete candidate; one independent mathematical ACCEPT (Agent 64), second independent review and final source/priority decision pending.
+**Status:** Internally verified complete original solution (two distinct independent nonauthor ACCEPTs, literal source and scoped literature gates cleared 2026-12-11).
 
 **Original:** Gee-Choon Lau, [arXiv:2407.14113v2](https://arxiv.org/abs/2407.14113v2), Conjecture 3.1(b), p.17, revised 8 Dec 2026: for fixed integers r>=3, t>=2, some c0(r,t) exists such that for every cycle rank c>=c0 there is an r-connected t-partite simple graph G with local antimagic total chromatic number t. Source indexed exact page text: [p.17](https://arxiv.cnoctave.top/pdf/2407.14113#page=17). Ordinary t-partition and at-least-r connectivity meanings are used.
 
@@ -10,7 +10,11 @@
 
 **Related original:** The companion [disconnected conjecture](../lau-lat-prescribed-cyclomatic/README.md) proves the r=1 branch of Conjecture 3.1(a). The r=2 branch is false at cycle rank 1 and t=4 by the known cycle theorem (Lau--Schaffer--Shiu, Opuscula Math. 43(6), 2023, Theorem 3.7), not counted separately. Part (b) is a distinct original assertion. 
 
-**Verification:** [Candidate record](../../results/records/lau-lat-high-connectivity.md). [Agent 64 independent mathematical ACCEPT](im-results/monotone-clique-agent64.md) on the exact A7 manuscript, review blob `93bdce05f3052092d510a571a5103e2998abc168`. Full independent reconstruction including quantifier order, all residues, t=2 and minimality; exact indexed source page independently located, direct PDF still unavailable, favorable scoped priority search but final source/priority decision pending. One further distinct nonauthor review needed. The stronger alternative below also settles the exact ordinary chromatic number interpretation.
+**Verification:** [Verified record](../../results/records/lau-lat-high-connectivity.md). [Agent 64 independent mathematical ACCEPT](im-results/monotone-clique-agent64.md) on the exact A7 manuscript, review blob `93bdce05f3052092d510a571a5103e2998abc168`. Full independent reconstruction including quantifier order, all residues, t=2 and minimality; exact indexed source page independently located, direct PDF still unavailable, favorable scoped priority search but final source/priority decision pending. [Agent 56 independent Review B and source/priority decision](im-results/review-agent56-20261211.md), exact blob `4fda6f10b8ae812b569506d95ecbece01b385ba3`, independently accepts the same frozen A7 proof, confirms the exact indexed p.17 quantifiers, and gives favorable scoped priority clearance. Both distinct nonauthor reviews and source/literature gates are satisfied; the literal (b) is internally verified, not externally peer reviewed. Direct PDF bytes were unavailable. The stronger alternative below also settles the exact ordinary chromatic number interpretation.
+
+### Independent formal incidence-count certificate
+
+[LauCyclic56.lean](im-results/LauCyclic56.lean), blob `d5dc3562f89e2b1c04df14d5971419796979c3f4`: four universal Lean reports, standard axioms only, strict local PASS. Exact periodic residue frequencies, distinct neighbors in each length-d chunk, unique translations, and floor/ceiling incidence bounds check the core and extra-block counts. This is supplementary to the full analytic proof.
 
 ### Additional semantic graph-connectivity certificate
 
