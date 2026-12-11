@@ -1,0 +1,27 @@
+name: q41 exact extremal ratio 54/29
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exact finite profile and set census
+        run: |
+          set -euo pipefail
+          python3 --version
+          g++ --version
+          python3 -I -u problems/goh-sumset-graph-integer-degree/sims/q41-ratio-54-29-replay.py --out "$RUNNER_TEMP/q41-54-29"
+      - name: Preserve exact profiles and census logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q41-exact-ratio-54-29-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q41-54-29/
+          if-no-files-found: ignore
+          retention-days: 30
