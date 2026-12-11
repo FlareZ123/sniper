@@ -25,10 +25,20 @@ theorem parent_zero_requires_child_product (left right : RootedBinTree) (z : Rat
     rho left z * rho right z = -z := by
   change 1 + z / (rho left z * rho right z) = 0 at hzero
   have hdiv : z / (rho left z * rho right z) = -1 := by
-    simpa using hzero
+    have h' := congrArg (fun q : Rat => q - 1) hzero
+    calc
+      z / (rho left z * rho right z) =
+          (z / (rho left z * rho right z) + 1) - 1 := by
+            symm
+            exact Rat.add_sub_cancel
+      _ = (1 + z / (rho left z * rho right z)) - 1 := by
+            rw [Rat.add_comm]
+      _ = 0 - 1 := h'
+      _ = -1 := by rw [Rat.sub_eq_add_neg, Rat.zero_add]
   have hcancel := Rat.div_mul_cancel (a := z) (b := rho left z * rho right z) hden
   have hneg : (-1 : Rat) * (rho left z * rho right z) =
-      -(rho left z * rho right z) := by simp
+      -(rho left z * rho right z) := by
+    rw [Rat.neg_mul, Rat.one_mul]
   calc
     rho left z * rho right z =
         -(-(rho left z * rho right z)) := by simp
@@ -65,13 +75,23 @@ def unaryMap (A b : Rat) : Rat := 1 + A / b
 theorem unary_fixed_point_satisfies_polynomial (A b : Rat) (hb : b ≠ 0)
     (h : unaryMap A b = b) : b*b - b - A = 0 := by
   have hdiv : A / b = b - 1 := by
+    change 1 + A / b = b at h
     have h' := congrArg (fun x : Rat => x - 1) h
-    simpa [unaryMap] using h'
+    calc
+      A / b = (A / b + 1) - 1 := by
+        symm
+        exact Rat.add_sub_cancel
+      _ = (1 + A / b) - 1 := by rw [Rat.add_comm]
+      _ = b - 1 := h'
   have hcancel := Rat.div_mul_cancel (a := A) (b := b) hb
   have hA : A = (b - 1) * b := by
     calc
       A = (A / b) * b := hcancel.symm
       _ = (b - 1) * b := by rw [hdiv]
+  have hmul : (b - 1) * b = b*b - b := by
+    rw [Rat.sub_eq_add_neg, Rat.add_mul, Rat.neg_mul, Rat.one_mul]
+    rw [← Rat.sub_eq_add_neg]
   calc
     b*b - b - A = b*b - b - ((b - 1) * b) := by rw [hA]
-    _ = 0 := by simp [Rat.sub_mul, Rat.mul_sub]
+    _ = b*b - b - (b*b - b) := by rw [hmul]
+    _ = 0 := Rat.sub_self
