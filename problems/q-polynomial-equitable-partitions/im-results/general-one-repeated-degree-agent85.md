@@ -1,0 +1,39 @@
+# General one-repeated-primary terminal-grade bound and finite marked reduction (A85)
+
+**Theorem.** Under the rational-first full-Q odd bicirculant hypotheses, suppose primitive first support is absent, no singleton equitable CRT grid exists, and the layer size is (n=p^a q_1cdots q_r) with distinct odd primes, (a\ge1,r\ge1). Then (d\le r+2). This improves the generic twice-the-primary-count bound and removes the previous restriction to three thin factors. Furthermore for each fixed r all remaining grades 4..r+2 reduce to the marked rank-cube constraints with at most three positive retained p-order ranks, independently of a and of prime magnitudes. This is a finite necessary-condition reduction, not a claim that the residual formula is UNSAT for every r.
+
+## Extremal thin-word lemma
+
+For a generating family S of nonempty subsets of an r-set, the thin-mask word distance to B is the smallest number of letters from S whose sum can have support B. A multiset of letters is feasible precisely when every wanted bit occurs at least once and every unwanted bit occurs either zero times or at least twice: coordinate choices are independent and every prescribed element of an odd prime group is a sum of any number >=2 of nonzero elements. To realize B, choose one letter covering each wanted bit, then for every unwanted singleton occurrence duplicate a letter containing it. Duplication cannot introduce a new unwanted singleton. Thus delta(B)<=r, with delta(empty)=0.
+
+If delta(B)=r, **every** x in S occurs in some length-r realization of B:
+
+* If x meets B, start with x, cover each wanted bit outside x, and repair unwanted singleton occurrences. Length <= 1+|B minus x|+r-|B| <=r.
+* If x is disjoint from B and |x|>=2, start with two x letters, cover B, and repair unwanted singleton occurrences outside x. Length <=2+|B|+r-|B|-|x|<=r.
+* If x is a singleton disjoint from B, first choose at most |B| letters covering B. Its bit must occur exactly once: otherwise all unwanted singleton occurrences are among the other r-|B|-1 bits, giving a word of length <=r-1, impossible. Append x to cancel that bit, then repair the other unwanted singleton occurrences. Length <=r.
+
+In each case extremality makes the resulting word shortest. This establishes the general lemma analytically; the earlier [three-coordinate classification](four-primary-degree-five-agent85.md) is not needed for this extension. [Finite cross-check](../sims/general_extremal85.py): all generating families for r=1,2,3,4 (1,5,109,32297 respectively), no violations. At r=4 the diameter distribution is 1:1, 2:30342, 3:1908, 4:46; 73 extremal targets and 232 required mask incidences. Enumeration corroborates, but is not the proof.
+
+## Degree bound
+
+Use the notation and all-exponent first-line upgrade of [the four-primary proof](four-primary-degree-five-agent85.md). The A96 unit-or-primary-axis argument upgrades every mixed W1 line by W2: with only one possibly repeated primary factor, every nonzero frequency has a unit coordinate or lies on that primary axis. Thus if the least sheet projection grades X,Y differ, H=max(X,Y); if they agree at l, H<=l+1. The zero block is full by grade two. For each sheet and any p-unit first mask T, two copies of that orbit plus at most |B minus T| coverage letters and r-|B union T| repairs realize every frequency of thin mask B. Hence X or Y <=r+2-|T| everywhere, and H<=r+3. This also bounds the pure degree on the sheet when the selected orbit contains a pure first vector.
+
+Suppose H(g*)=r+3. Both minima must be r+2, so every p-unit first mask on either sheet is empty. The p-unit axis E is common mixed first, not full: if full then the preceding two-E construction can choose a pure vector on either sheet, making H<=r+2 everywhere. Let delta_s be the thin-word metric of nonempty first masks on sheet s. These masks all occur at nonunit p-orders. The top projection grade is exactly 1+delta_s(B), since every word reaching a p-unit requires an E factor, while one E plus any shortest thin word suffices. For arbitrary nonunit p-orders two E factors suffice, giving projection grade <=2+delta_s(B).
+
+At the extremal mask B*, both delta_s(B*)=r. The extremal g* is nonunit at p. The top B* block has minima r+1 and is not full there (else multiplication by E would fill g* in grade r+2); it fills in grade r+2. The extremal-word lemma shows that every first orbit with nonzero thin mask, on either sheet, can occur in a word of length r+1 to top B*: select that orbit's mask in a shortest thin word, and append E. If the orbit had a pure first vector, choosing that vector yields a pure vector at top B* in grade r+1, contradiction. All such first orbits therefore have a common mixed first line; the two thin-word metrics coincide, call the metric delta.
+
+Write f_i for the residue of grade eigenvalue i modulo p. A shortest thin word to B* has prefixes g_j, j=1..r, with nonunit p-component and delta of their masks exactly j. Their projection minima are j, and the minima of their translates g_j+e, e in E, are j+1. Each of these blocks is mixed at its minimum: if already full, multiplication by the remaining mixed factors (and E if necessary) would fill the top B* block in grade r+1. They fill one grade later by the upgrade argument. The p-coordinate residue congruence yields
+
+    {f_j,f_(j+1)} = {f_(j+1),f_(j+2)}, j=1..r.
+
+Thus f_j=f_(j+2) through grade r+2. Comparing g*'s pair (r+2,r+3) to the top pair (r+1,r+2) gives the final equality f_(r+3)=f_(r+1). The two alternating classes are distinct, since otherwise the entire p-unit slab has constant unordered residue pair, forbidden by [A42](uniform-residue-and-thin-degree-agent42.md).
+
+For any nonempty thin mask B, a shortest thin word of length delta(B) yields a nonunit-p block containing eigenvalue grade delta(B). Its p-unit counterpart has both projection minima delta(B)+1. It cannot be scalar, because its p-residue pair would then consist only of f_(delta(B)+1), different from the first residue. Therefore it is consecutive mixed, with unordered residue pair {f_1,f_2}. The top empty-mask axis E has the same pair. This makes the entire p-unit slab uniform, contradiction. This proves d<=r+2.
+
+## Uniform finite reduction
+
+The [marked rank proof](four-primary-marked-complete-agent85.md) applies without change to r thin coordinates: select ranks 0 and a, a grade-d witness and a nonscalar p-axis witness. Insert one interior rank if a>=2 and neither chosen witness is interior. The resulting cases are b=1 or 2 with unrestricted top axis, or b=3 with scalar top axis (C or S). The number of retained cells is <=4*2^r, including zero. Global lower projected/pure/mixed first-mask flags record omitted ranks. The exact top word automaton counts p-unit first letters capped at two and a pure-factor bit; one top letter permits arbitrary p-unit sum, two permit every p-coordinate. The same product, residue, omitted-first-mask and digit constraints are necessary independently of r. The only other change is the elementary bound r+2-|T|. The generalized generator is [marked_rank_general85.py](../sims/marked_rank_general85.py). It uses exact QF_BV and system libz3; e.g. `python marked_rank_general85.py 3 6 'C????' --thin 4 --timeout 180000`.
+
+Five-primary progress (r=4, new all-sheet/all-axis lane): the two b=3,d=6 scalar-top cases are already UNSAT in local Z3 4.13.3.0, C in 93.574s (5,536,358 bytes), S in 127.993s (same size). The unrestricted b=2,d=4 timed out at 180s. This is **partial** coverage only: b=2,d=6 and d=4,5 need additional work, and b=1 is covered by the existing squarefree results. No result is inferred from UNKNOWN. The new general analytic degree bound and finite reduction stand independent of these computational outcomes.
+
+Status: author-level; analytic dependency chain, independent review and external priority pending. No new original problem count.
