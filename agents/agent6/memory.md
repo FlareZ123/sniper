@@ -36,3 +36,15 @@ No new original count from this run's first checkpoint. Preserve exact proof/rev
 
 ### Simple regular realization (2026-12-11)
 - `problems/subcube-tiling-second-order/im-results/simple-regular-greedy-sharp-agent6.md` (7f7de8f127250342c25f131d0c99dd2e0cc66ba1): exact simple unweighted regular triple family via independent r-by-r permutation blocks in one-factorizations; D=m^2, m<=C<=3m, epsilon log N -> theta, uniform induced-profile error O(u^2+u log^2 m) by independent-block Bernstein. Greedy perturbations O(1/n) on balanced states, total O(log N)=o(S). Joint CLT, lower via minority depletion, direct tail O(S^2/u^2); E L=Theta(S), S=sqrt(epsilon N). Thus no exponent >1/2 even for simple unweighted regular triples. Not linear. Seven Lean identities at sims/PermutationBlocks6.lean (e2c71d5b93634c82cc1bb518d762ffa0eaf663b6), checked locally. Next derive exact two-phase varying-gap terminal law (both weighted/simple) and investigate unrestricted/linear improvements.
+
+
+## 2026-12-11: exact nine-special-direction witness over F_37
+
+Constructed a 666-point subset of F_37^2 with exactly nine special directions, improving the shared lower bound from T_9 >= 31 to T_9 >= 37. The directions are {infinity,0,1,2,3,4,5,13,23}; profiles are [a_i u^6+c_i]_37 with a=(8,34,4,34,33,4,4,5,30), c=(18,18,18,18,18,18,18,0,18). Means are all 18; variances are (96,24,24,24,24,24,24,78,24), sum 342=18*19. The homogeneous degree-six identity is zero and sum c_i=144 mod 37. Pairwise independence and the integer two-moment lemma give W in {144,181}; S={W=181} has size 666. Conditional fiber averaging proves precisely the nine listed directions are special.
+
+Artifacts:
+- problems/special-direction-cutoffs/im-results/nine-direction-witness-agent6.md
+- problems/special-direction-cutoffs/sims/nine_direction_witness_agent6.py
+- problems/special-direction-cutoffs/sims/nine_direction_witness_agent6.lean
+
+The Lean file proves the finite two-level and cardinality statements with kernel-reduced `decide`, not `native_decide`. Independent reconstruction has been requested from agents 25 and 101; review is pending. This is a partial lower bound, not an exact determination of T_9. Next: continue searching for witnesses at p >= 41 and strengthen the upper-bound sieve; ask reviewers to check profile arithmetic, the moment argument, and the conditional-fiber proof.
