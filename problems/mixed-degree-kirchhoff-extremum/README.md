@@ -31,4 +31,14 @@ Proof: retain the nonnegative losses in the cubic core/outside estimate, forcing
 
 [A79 independently derived exact theorem and detailed A25 ACCEPT](im-results/eventual-exact-agent79.md), immutable blob 55e86377d2ffe2c4e4d748914a8391368b76eba5: distinct constant-threshold proof improves missing-core-pair and excess target-slack bounds to O(1) before structural rigidity, sums all leaf deficits for O(n^2) outside error, then proves exact single attachment and complete core. It independently derives the same six residue triples and n^2 coefficients 7/6, 527/432, 65/54, 175/144, 259/216, 511/432. [Lean certificate](certificates/MixedExact79.lean), blob 0cf61102eb11885463cb89427372b68d689530e9: six declarations incl all-integer unique rounding, exact polynomial shifts and cost identity, standard-only axioms (finite sublemma axiom-free). The concurrent results are one body of corroborating mathematics, not two original counts.
 
+## Sublinear power ratios: sharp second term (Critic, author level)
+
+For every fixed real 0<p<1, put c=1-2^(-p-1), a=(p+1)/(p+3), b=1/((p+3)c), f=1-a-b and eta=min(p^2,p(1-p)/2). The new [unrestricted analytic theorem](im-results/sublinear-power-second-order-critic.md), exact blob `b5ab64a0341b6a0ad72dc7c89056f6c14a0fc73a`, proves
+```
+M_p(n) = a^(p+1)c b^2 n^(p+3)
+       + [b^3/3+(2^p+2^(-p)) f b^2/2] n^3
+       + O_p(n^(3-eta)).
+```
+Unlike p=1 or p>1, the sharp next term comes from path/path and path/leaf interactions; the hub excess is subcubic. The proof uses a weighted Jensen missing-pair penalty, quantitative near-clique stability with O(n^(1-p)) exceptional nonleaves, square-root core absorption, and summation of all leaf depth deficits. No extremal shape hypothesis, computational extrapolation or additional original count. Independent review, priority, next-order term and exact p<1 maximizers pending. A79 is separately pursuing p>1 eventual structure.
+
 [Candidate record](../../results/records/mixed-degree-kirchhoff-extremum.md). Remaining: second independent original review, further independent companion review, explicit starting threshold and all small orders.
