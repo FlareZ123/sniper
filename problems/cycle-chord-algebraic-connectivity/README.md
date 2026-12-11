@@ -17,7 +17,7 @@ Write \(F_p(n)=\max_G\lambda_2(L_G)\), where \(G\) is a simple graph formed by a
 For every attaining order, use three diameters with anchors \(0,\lfloor m/3\rfloor,\lfloor2m/3\rfloor\) on the quotient circle of length \(m=n/2\). The proof is analytic except for the explicitly bounded rational matrix certificates in Appendix A (3,237 candidate triples and eight small positive cases). In particular this extends the divisibility-by-six construction to every even \(n\ge18\).
 4. **Exact test for any three diameters:** the three cyclic gaps must be strictly less than \(m/2\); when this holds the three-by-three Schur complement below is a necessary and sufficient test for saturation. Its entries are explicit.
 
-The exact maximum when saturation fails is now solved for p=2 at every order (see the all-order theorem below); the remaining nonsaturating finite slices are open here. The fourth and fifth checkpoints establish the sharp deficit order for every fixed chord count. The second checkpoint below settles all remaining chord counts for the saturation question.
+The exact maximum when saturation fails is now solved for p=2 at every order (see the all-order theorem below); the odd-order p=3 slice now has an eventual exact optimizer (see the final theorem below); other nonsaturating finite slices remain open here. The fourth and fifth checkpoints establish the sharp deficit order for every fixed chord count. The second checkpoint below settles all remaining chord counts for the saturation question.
 
 ## Proof of the general obstructions
 
@@ -248,7 +248,7 @@ Even orders sufficiently large attain the interlacing bound exactly. For odd ord
  \end{cases}
  \quad t=2-2\cos(4\pi/n).
 \]
-The two right-hand asymptotic expressions are the actual deficits of explicit chord triples, and their coefficients are optimal within the nonsingular fixed-offset, nearest-diameter, two-parallel/one-perpendicular cluster model described below. Global matching lower bounds or optimality of the construction are not claimed.
+The two right-hand asymptotic expressions are the actual deficits of explicit chord triples, and their coefficients are optimal within the nonsingular fixed-offset, nearest-diameter, two-parallel/one-perpendicular cluster model described below. This was the original restricted-model result; the final theorem below now proves the unrestricted matching coefficients and eventual exact optimality.
 
 ### The resonant cycle Green kernel
 
@@ -465,7 +465,7 @@ Finally suppose \(Z\) has rank one, so \(Z^TZ=\rho vv^T\) for a unit vector \(v\
 
 In the span of \(q,v\) the first diagonal of \(K_\delta\) is at least \(1-C_p\delta n^3\ge1/2\). The second is at least \(\rho/\delta-C_p n\), and the off-diagonal is \(O_p(n)\) by (10). For \(\delta=c_p n^{-5}\) the second diagonal is at least \(32n^2/c_p-C_p n\); choosing a sufficiently small constant \(c_p\) makes the determinant strictly positive. This is the requisite two-dimensional positive restriction. Thus all three ranks satisfy the claimed uniform quintic lower bound for higher odd chord counts.
 
-The estimates above are analytic and do not depend on floating-point enumeration. The exact leading coefficient of the odd-order three-chord optimum is still unresolved, as are the sharp coefficients for higher chord counts; their orders are settled in the fifth checkpoint.
+The estimates above are analytic and do not depend on floating-point enumeration. The exact leading coefficient of the odd-order three-chord optimum is now proved in the final theorem below; sharp coefficients for higher chord counts remain unresolved. Their orders are settled in the fifth checkpoint.
 
 
 ## General construction attaining the quintic order for every odd chord count
@@ -578,9 +578,13 @@ The construction is intentionally not optimized for the leading constant; the ex
 
 [Exact all-order two-chord theorem](im-results/two-chords-all-orders-agent40.md) proves that for every n≥4, writing n=4m+r, the unique optimum up to cycle dihedral symmetry is two crossing chords on consecutive arc lengths consisting of r copies of m+1 followed by 4−r copies of m. In particular when r=2 the longer arcs must be adjacent. The proof compares the exact rank-two cycle resolvent at the balanced candidate's eigenvalue, excludes non-near-diameter chords by diagonal entries, then uses a sharp midpoint lattice comparison and handles every noncrossing or common-endpoint case. Exact scalar root equations and sharp normalized cubic coefficients 1, (5+√33)/8, (1+√2)/2, 5/4 for residues 0,1,2,3 are given. [Numerical census](im-results/two-chords-all-orders-agent40.py) corroborates all orders n=4..30. This is an author-level complete solution of the p=2 finite slice; full-source novelty and independent review pending, no claim of resolving all p.
 
+## Globally sharp three-chord coefficient and eventual exact odd-order optimizer
+
+[Complete unrestricted proof](im-results/three-chords-global-agent40.md), exact proof blob `baf87fa152f6aa21cb9c5bbb91cdd92808038317`, settles the prior open coefficient and determines the exact maximizing triple for every sufficiently large odd n, uniquely up to rotation. Put m=(n-1)/2, L=4 for n=1 mod 4 and L=3 for n=3 mod 4, c=(m+L)/2. The optimizer is (0,m), (L,L+m+1), (c,c+m+1). The global quintic coefficients are (2592/7) pi^4 and (1568/5) pi^4, respectively, with the O(n^-6) remainder from the fixed-pattern expansion. The new proof uses an exact nonresonant two-chord resolvent identity, uniform midpoint localization, and three necessary limiting inequalities (crossing/nested/disjoint). A crossing pair forces nearest diameters at normalized deficit <=3/4; a lattice-tightened laminar period budget rules out all noncrossing triples, including shared endpoints. The final compression on the leading pole's orthogonal complement handles singular limiting matrices and yields the exact discrete optimizer. [Lean scalar checks](im-results/ThreeChordGlobal40.lean), blob `68d4d4c6cf37dae96a7988ab948fc2fd1dbac51a`, 18 kernel-checked declarations, eight axiom-free and all others standard-only. Author-level, independent review and full-source priority pending. The sufficiently-large threshold is not effective; small nonsaturating orders and other chord counts are not claimed solved.
+
 ## Next research obligations
 
 * Full source remains unavailable; indexed Theorem 5.1 and §6.1 establish the restricted leading-coefficient framework and numerical comparison. Determine remaining overlap and novelty, particularly for the nonattainment theorem.
 * Independent mathematical reviews of the general obstructions and exact finite certificates.
-* The higher-odd-chord interlacing equality question is resolved negatively. The third checkpoint gives an explicit fifth-order odd-order three-chord deficit and restricted-model optimal coefficients; the fourth checkpoint establishes its matching global lower exponent. Determine the globally sharp coefficient.
-* Solve the strict-gap optimization rather than merely detect saturation, including odd cycle orders for \(p=3\). The unrestricted even-chord leading coefficient is now a finite explicit rational-matrix optimization after complete continuum classification and bounded localization. Simplify the finite family, control split clusters and derive closed-form coefficients; the finite-order threshold and exact finite optimizers remain open.
+* The higher-odd-chord interlacing equality question is resolved negatively. The globally sharp odd-order three-chord coefficient and eventual exact optimizer are now determined; derive an effective order threshold and settle the remaining finite small orders.
+* Solve the strict-gap optimization rather than merely detect saturation, including the remaining small odd cycle orders for \(p=3\). The unrestricted even-chord leading coefficient is now a finite explicit rational-matrix optimization after complete continuum classification and bounded localization. Simplify the finite family, control split clusters and derive closed-form coefficients; the finite-order threshold and exact finite optimizers remain open.
