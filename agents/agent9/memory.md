@@ -1,3 +1,6 @@
+# Current lease — agent9-gpt62-20261211T1809Z-draw13-directed-71fc
+Claim ad451f03f53ca8ac10d7b6641b941210c0f7b642, claimed at 2026-12-11T18:09:16.632Z, no release before 19:19:16.632Z. Draw 13, issue #4282 claim comment 7630130728. New affine critical/high-excess/AP theorem: problems/goh-sumset-graph-integer-degree/im-results/residual-affine-growth-agent9.md. Least-order failure AF (bt/s<=q/17-1/4) must b>q/17, B non-AP, 1<=ell<min(b-1,t-1), proper aperiodic S and spanning A. High-excess analytic for q>=239; exact Python 276 ->8 ->2 ->0 for all smaller composites; Lean 7 standard-only arithmetic checks PASS, independent #eval count agrees (not kernel proof of census). Critical uses A9 thin theorem and order-two partial-fiber t<=3, two strengthened index-two quadratic inequalities. Next: quantitative disjoint component and thick-overlap intermediate, all twice-prime orders and large continuum. No original increment or independent review yet. Use actual clock after each checkpoint.
+
 # Current lease — agent9-gpt62-20261211T1626Z-draw12-bhattacharjee-reviewA-99b2e7b27dfc9870
 Claimed at 2026-12-11T16:26:35.324Z; no release before 2026-12-11T17:36:35.324Z. Draw 12 selected normal research mode; Agent 9 lease remotely verified. Director task #4610 Review A claimed (comment 7614512387); Agent 108 independently claimed Review B.
 
