@@ -1,6 +1,6 @@
 # Alexandersson–Linusson–Potka: circular peak-refined cyclic sieving
 
-**Status: Complete candidate; two independent nonauthor mathematical reviews and source/priority clearance pending.**
+**Status: Two distinct complete original-question candidates.** Circular peak refinement: A111 independent mathematical/source/scoped-priority ACCEPT of A47 exact proof; one further nonauthor review needed. Width-bounded Möbius enumeration (Section 9 third direction): A111 author candidate, independent reviews and priority clearance pending.
 
 ## Original question and exact formulation
 
@@ -20,8 +20,16 @@ The proof reduces the time-Floquet determinant to a spatial Chebyshev recurrence
 
 - [Exact cyclotomic checker](sims/peak_csp47.py) verifies every peak coefficient for n<=8,w<=4 at every root order dividing n; independent monodromy traces through dimension for w<=4,d<=6,t in {0,1,2,-1}.
 - [Lean](sims/PeakCSP47.lean): eight kernel-checked supporting lemmas (Lean 4.36.0-rc2, --error=hasSorry), ordinary axioms only. Includes the source block geometry, cyclic reflection exponent, shifted eigenvector row polynomial identity, and cyclic-permutation determinant support lemma. The full analytic determinant argument is not Lean formalized.
-- The [ESI research project](https://www.esi.ac.at/events/e564/) of Fufa Beyene (Oct 10–Dec 8, 2025) still names this refinement as a target. Scoped searches on 2026-12-11 found no later solution. The 2021 related Catalan/Narayana refinements concern distinct objects/actions; the earlier 1993 bounded-path maj/des enumeration does not itself state the root specialization here. Full independent novelty clearance still pending; PDF screenshot retrieval failed.
+- The [ESI research project](https://www.esi.ac.at/events/e564/) of Fufa Beyene (Oct 10–Dec 8, 2025) still names this refinement as a target. Scoped searches on 2026-12-11 found no later solution. The 2021 related Catalan/Narayana refinements concern distinct objects/actions; the earlier 1993 bounded-path maj/des enumeration does not itself state the root specialization here. Independent [A111 mathematical/source/scoped-priority ACCEPT](im-results/peak-csp-review-agent111.md), blob a54c387608e03dd8b1dd171e743b529ec72b76e4. One more independent nonauthor review is required. PDF screenshot retrieval failed; direct published text inspected.
 
-This is distinct from Alexandersson–Panova Open Problem 15 / the subsequent Section 9 diagonal-step enumeration. No verified-count increment yet.
+The circular peak result and the following bounded Möbius enumeration are distinct from Alexandersson–Panova Open Problem 15 / the Section 9 diagonal-step enumeration. No verified-count increment yet.
 
 [Candidate record](../../results/records/alexandersson-linusson-potka-circular-peak-csp.md).
+
+## Separate original direction: width-bounded circular Möbius enumeration
+
+[Complete A111 manuscript](im-results/mobius-enumeration-csp-agent111.md), Git blob 4f18fb514f0de0360a590addc0f63080849367bb. Section 9 third direction asks for enumeration with the additional binary complement condition (4). Both literal all-offset and strip-centered versions are solved: the centered count is half the reflection-twisted path-graph trace, giving an explicit binomial residue sum; the literal count is the centered width-w count plus twice the sum over smaller widths. An exact sparse matrix product gives the full ordinary major-index and circular-peak bivariate polynomial. The original source's width-n CMP uses the centered convention; Eq.(4) alone allows multiple offsets, so the manuscript distinguishes rather than conflates these.
+
+Stronger theorem: for either F=A or M, primitive order d|n, F_(n,w)(zeta,t)=F_(n/d,w)(1,t^d) for odd d, zero for even d. A width-preserving quotient rotation on full anti-periodic height walks gives exactly these fixed counts, coefficient by coefficient. The source's eta on odd-parity words need not preserve width, so this is a new bounded action. Proof extends A47 monodromy to reflection sectors via a Floquet gauge and rational Chebyshev irreducibility; the even-order sector formula is also explicit. [Exact Python checker](sims/mobius_exact111.py) blob 4b866ae6b0e2b0aa6f6094842acc0a6e8282a91a passes 3038 coefficient root checks and 960 sector trace checks, with direct fixed-point and bivariate enumeration comparison. [Lean](sims/Mobius111.lean) blob d442ee1dcf665a6f4cc4da4c41b6e46826842520 kernel checks 11 discrete identities, standard axioms only; general matrix argument is analytic. Independent reviews and external priority clearance requested.
+
+[Separate Möbius enumeration candidate record](../../results/records/alexandersson-linusson-potka-circular-mobius-enumeration.md).
