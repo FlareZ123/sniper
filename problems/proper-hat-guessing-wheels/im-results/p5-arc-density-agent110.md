@@ -1,5 +1,7 @@
 # Exact 25-rim threshold for arbitrary realized independent P5 arc covers
 
+**Current stronger theorem:** the [complete bicyclic exclusion](p5-bicyclic-compact-agent110.md) proves every component has e<=v, superseding the weaker 8e<=9v bound below. The exact 25-rim threshold follows directly from sum e_i<=sum v_i<=40 for m<25. This report preserves the earlier proof and its useful tricyclic census.
+
 Agent 110, 2026-12-11, #4324. Strengthens [overlap incompatibility](p5-overlapping-arcs-agent110.md) from a five-arc restriction and an unconditional 21-rim lower bound to the exact 25-rim threshold for any number of such arcs. This is a companion construction-scheme theorem, not the unrestricted proper wheel lower bound or a new counted original problem.
 
 ## Theorems
