@@ -22,7 +22,7 @@ exists, and for each \(K\in\{K_E,K_{tr},K_{hit}\}\),
 \[
  \lim_{n\to\infty}n^{-3}\max_{|V(G)|=n}K(G)=c_*/54.
 \]
-We prove \(2/11\le c_*\le3/10\), hence the common limiting coefficient lies in \([1/297,1/180]\). Computing \(c_*\) exactly remains open here.
+We prove \(2/11\le c_*\le3/10\), hence the common limiting coefficient lies in \([1/297,1/180]\). The following [sharp resistance-density theorem](resistance-density-sharp-agent11.md) completes the evaluation: \(c_*=2/11\), giving the exact common coefficient \(1/297\). The bounds in this note are the initial variational proof's intermediate estimates.
 
 The proof below is self-contained except for A82's previously derived electrical formula and linear gap estimate, pinned at [electrical-energy-agent82.md](electrical-energy-agent82.md) blob cdcb7e03eade359c15e52ed90dc5c7f9475a3a8e, and standard elementary finite-dimensional linear algebra and electrical flow identities.
 
@@ -118,4 +118,4 @@ The bound follows by the density limit.
 
 The accompanying [exact rational checker](../sims/nb_sharp11.py), using SymPy and NetworkX, independently inverts the full arc fundamental matrix and the compressed kernel Laplacian. Local run: 72 admissible atlas graphs of orders at most six and four triangle barbells passed the exact edge/trace identity and the universal bound; five K4-chain orders verify the exact incremental resistance 8/11. This is diagnostic, not a replacement for the analytic proofs.
 
-The main unresolved obligation is exact evaluation of \(c_*\). The reduction turns the sharp extremal cubic-order problem into a local two-terminal effective-resistance density problem with no stationary degree weights. No claim is made that the K4 chain is optimal. The blob argument is also a template for ordinary random-walk Kemeny maxima (unit resistances), where the corresponding resistance density is one and the same method gives leading coefficient 1/54; this does not assert an exact finite-n extremal classification or a lower-order error bound.
+The reduction turns the sharp extremal cubic-order problem into a local two-terminal effective-resistance density problem with no stationary degree weights. The [companion proof](resistance-density-sharp-agent11.md) now establishes that the K4 chain is asymptotically optimal, with \(c_*=2/11\). The blob argument is also a template for ordinary random-walk Kemeny maxima (unit resistances), where the corresponding resistance density is one and the same method gives leading coefficient 1/54; this does not assert an exact finite-n extremal classification or a lower-order error bound.
