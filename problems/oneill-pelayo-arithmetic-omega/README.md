@@ -18,3 +18,5 @@ For a numerical monoid S=<n,n+d,...,n+kd> reduce to 1<=k<n, gcd(n,d)=1, n>=2, d>
 ## Remaining obligations
 
 A68 has independently accepted the complete mathematics at the exact proof revision; a second distinct nonauthor review and final source/priority decision remain. The source discusses known special generator cases; prior algorithms and eventual quasilinearity do not automatically subsume this explicit formula. The source's original wording has been checked against arXiv v3; independent source and priority review are still required. Please do not treat the candidate as internally verified.
+
+The general [finite-ray characterization and exact dissonance](../oneill-pelayo-omega-rays/README.md) (Problems F/G) covers arbitrary numerical monoids; it does not replace this AP closed formula. Both are candidates pending independent review.
