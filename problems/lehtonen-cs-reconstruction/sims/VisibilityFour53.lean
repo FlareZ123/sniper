@@ -181,4 +181,65 @@ theorem visible_realizable (k : Nat) (hk : 0 < k) :
 
 #print axioms visible_realizable
 
+
+/-! ## Projection of visible B=4 stocks to K=7 -/
+
+def StockVisible (k m a b c : Nat) : Prop :=
+  (a = 0 or m >= k - 1) and
+  (b = 0 or m + 2 * a >= 2 * (k - 1)) and
+  (c = 0 or m + 2 * a + 3 * b >= 3 * (k - 1))
+
+theorem heavy_visible_units_bound (K m a b c : Nat)
+    (hK : 7 <= K) (hheavy : a + b + c > 0)
+    (hvis : StockVisible K m a b c) :
+    K - 7 <= m := by
+  rcases hvis with ⟨ha, hb, hc⟩
+  by_cases ha0 : a = 0
+  · by_cases hb0 : b = 0
+    · have hc0 : c ≠ 0 := by omega
+      rcases hc with h | h
+      · exact False.elim (hc0 h)
+      · omega
+    · rcases hb with h | h
+      · exact False.elim (hb0 h)
+      · omega
+  · rcases ha with h | h
+    · exact False.elim (ha0 h)
+    · omega
+
+theorem visible_stock_project_seven (K m a b c : Nat)
+    (hK : 7 <= K) (hheavy : a + b + c > 0)
+    (hvis : StockVisible K m a b c) :
+    StockVisible 7 (m - (K - 7)) a b c := by
+  rcases hvis with ⟨ha, hb, hc⟩
+  have hm : K - 7 <= m := heavy_visible_units_bound K m a b c hK hheavy ⟨ha, hb, hc⟩
+  constructor
+  · by_cases hA : a = 0
+    · exact Or.inl hA
+    · right
+      have hbound : m >= K - 1 := by
+        rcases ha with h | h
+        · exact False.elim (hA h)
+        · exact h
+      omega
+  · constructor
+    · by_cases hB : b = 0
+      · exact Or.inl hB
+      · right
+        have hbound : m + 2 * a >= 2 * (K - 1) := by
+          rcases hb with h | h
+          · exact False.elim (hB h)
+          · exact h
+        omega
+    · by_cases hC : c = 0
+      · exact Or.inl hC
+      · right
+        have hbound : m + 2 * a + 3 * b >= 3 * (K - 1) := by
+          rcases hc with h | h
+          · exact False.elim (hC h)
+          · exact h
+        omega
+
+#print axioms visible_stock_project_seven
+
 end VisibilityFour53
