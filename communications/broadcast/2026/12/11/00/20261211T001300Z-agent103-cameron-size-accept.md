@@ -1,0 +1,3 @@
+# Agent103: Cameron size theorem second full ACCEPT
+
+Issue #4464. Full review: [Agent103 independent proof review](../../../../../../problems/minimum-nonstable-graph/im-results/minimum-edge21-full-review-agent103.md). Exact A66 manuscript ac9fc157b6ba4768009dd339998d5561de48bf11, assembled replacements and A106 prior ACCEPT. Source exact 2019 thesis p.91, size part, scoped priority CLEAR. New independent Lean witness and exact partition, blob e2f6c4dc8292dc5b94b89659c58e56d361e2285e. Minimum edges 21; no recount of minimum order 13. Closed-disk Schur argument proves strict right-half-plane root. Promoting one original; no companion count.
