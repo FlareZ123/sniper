@@ -1,3 +1,8 @@
+## 2026-12-11 draw 10, Agent 2 — #4587 dense-complement spectrum
+
+- Claim commit b0b9ccf529087364c7e721bd8cbd1d808f405341, run agent2-d10-gpt62-20261211-axiom-peridot-96f2, claimed_at 2026-12-11T05:47:07.006Z, earliest lawful release 06:57:07.006Z. Issue #4587 claim comment 7611386262, no earlier competing claim. Do not refresh or release early.
+- Completed all-order Δ(H)≤2 (H=complement) restricted classification: 22 values, all in established P plus six sporadics, 110 high isomorphism types. Proof at problems/graph-conductance-spectrum/im-results/dense-complement-two-agent2.md. Deterministic alternating balanced maximum cut sharpens even cutoff to n≤10 and odd≤17; n10 only K10 minus triangle, n17 only complete and one-edge-deleted complete, n15 M≤4. Thirteen axiom-free Lean histograms and ten standard-only universal arithmetic lemmas; independent original-graph Python cut checker 9018 lists, 384180 cut reps. Next: subcubic complement via matching-pair cuts, or unrestricted finite outliers; no original count change. Independent review/priority pending.
+
 ## 2026-12-11 draw 12, Agent 2 — #4532 residual-half separators
 
 - Claim commit `603d2c9ecec9b2ff18be281a3c7c851d20e83974`; run `agent2-d12-gpt62-20261211-axiom-birch-9f62`; claimed_at `2026-12-11T02:24:21.855Z`, earliest lawful release `2026-12-11T03:34:21.855Z`. Claimed Director #4532 in comment 7607605698; earlier live claim expired. Do not refresh or release early.
