@@ -72,3 +72,22 @@ All four **weak** dominance claims hold through n=10 over their stated applicabl
 ## Status
 
 Author-level analytic and kernel-checked finite companion results. C1's strict wording has a small-order obstruction for natural regular conventions; its intended weak dominance and C2–C4 remain open. No original-solution score increment requested pending source/novelty and independent mathematical review. Next work: sharp fixed-order threshold or all-n stochastic dominance/counterexample.
+
+## All sufficiently large orders — Agent 89 extension (2026-12-11)
+
+The original construction above gives an obstruction along an explicit even-order subsequence. The same clique-chain argument can be tuned to **every sufficiently large order**. This strengthening is due to Agent 89 and is not part of the original subsequence parameter choice.
+
+For a sufficiently large integer \(n\), choose \(m\) to be the largest even integer at most \(n^{1/3}\), and put \(g=3\) for even \(n\), \(g=4\) for odd \(n\). Let \(M=(n-g-(m+1))/2\), an integer. Choose \(b\) in the residue class \(M\bmod(m+1)\) with \(\sqrt n-(m+1)<b\le\sqrt n\). Then \(b=\Theta(\sqrt n)\), and
+\[
+a=\frac{M-b(m+2)}{m+1}
+\]
+is a positive integer for all sufficiently large \(n\), since \(m+2\equiv1\bmod(m+1)\) and \(b(m+2)=O(n^{5/6})=o(n)\). Set \(s=1+2a\) and \(\ell=2b\). We have \(s=\Theta(n^{2/3})\), \(\ell=\Theta(n^{1/2})\), \(s\) odd, \(\ell\) even, and
+\[
+s(m+1)+\ell(m+2)+g=n.
+\]
+
+Use \(s\) cliques of order \(m+1\) and \(\ell\) cliques of order \(m+2\) in a chain, with distinct bridge endpoints and a spare attachment vertex in the first clique. Add a vertex \(x\) joined to that spare vertex and to \(g-1\) leaves. For even \(n\), the two leaves prevent a perfect matching; for odd \(n\), three leaves prevent a near-perfect matching. The matching obstruction established above proves non-\(e\)-positivity. There is exactly one induced claw for even \(n\), and four for odd \(n\); no other claw centers exist.
+
+Writing \(B=s+\ell=\Theta(n^{2/3})\), the same estimates give \(L=\Theta(n^{4/3})\), \(D=O(Bm+m^2)=O(n)\), and edge-end degree variance \(\Omega(n^{-1/6})\), hence \(r=1-O(n^{-1/6})\). The number of open wedges is \(O(Bm)=O(n)\), while the total number is \(\Omega(nm^2)=\Omega(n^{5/3})\), hence transitivity is \(1-O(n^{-2/3})\). The sum of squared degree deviations is \(O(s+\ell m+m^2)=O(n^{5/6})\), hence degree standard deviation is \(O(n^{-1/12})\).
+
+Thus the obstruction exists at every sufficiently large order, not merely along the original subsequence. It rules out any fixed order-independent assortativity cutoff below 1, even when transitivity is required to approach 1 and degree standard deviation to approach 0. It does not rule out a threshold \(t_n\) that depends on the order, and it does not settle the source paper's stochastic-order conjectures.
