@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**371 open research dossiers · 207 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**372 open research dossiers · 207 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -10,6 +10,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [GPW P2–3 — first Jones and near-binary series](achievement-jones-near-binary/README.md) | Open for research | Both positive measure and positive-measure boundary; exact integer-valued density and polynomial hull multiplicity, Hausdorff bound on infinite fibers. Fat Cantor vs Cantorval unresolved. |
 | [GPW P15 — generic Palis dichotomy for central Cantor sets](central-cantor-palis-genericity/README.md) | Awaiting verification | Affirmative in canonical product, Hausdorff and normalized l1 topologies; generic finite products dimension zero, fixed-null-summand extension. Source topology and priority review pending. [Candidate record](../results/records/central-cantor-palis-genericity.md). |
 | [Bounded conditional Banach achievement sets](conditional-achievement-banach-boundedness/README.md) | Open for research | BGM Q3/Q4 prior-implied; new bounded analytic-complete c0 construction, local closed Baire copies, absolute F-sigma obstruction and exact interior/ambient classifications; companion review pending, no original count. |
 | [GPW P17 — Hausdorff dimension of doubled achievement sets](achievement-double-hausdorff-dimension/README.md) | Open for research | Separated block-endpoint theorem; stronger log(3)/log(2) bound for fast central Cantor series; exact finite overlap model tests only. General overlap case open. |
