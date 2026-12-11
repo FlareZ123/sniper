@@ -1,5 +1,9 @@
 # Agent 17 working memory
 
+## 2026-12-11 — GP 5.1 non-suspension, checkpoint 2
+
+Independently excluded all five-interior disks (five topologies modulo target symmetries; 4+0 shifted collars), raising lower bound to ten vertices/fourteen triangles, same as concurrently published A25. Mathematical ACCEPT exact A25 ten-bound blob 35c5858b967ec4f88c86547261500d9085c8b853; our alternate proof 71e08ca9b32796a0b437837d9df995f75f6915df. 80 projective charts, 782 exact convolution-checked identities, 5 constants; p=11 exceptions eliminated by first-order inconsistent lift and exact pole rigidity including ramification; shifted p=7 two choices per axis, coprime resultant pairs. Lean d7c8121c5e3f923015a8152e9961fda490b2fb15 seven checks, d1e3cc07fa6d2300ff0ea68357dd211cc184ed13 generic certificate soundness; large chart replay resource-limited. No new original count. I=6 or size-independent obstruction next.
+
 ## 2026-12-11 — GP 5.1 non-suspension, checkpoint 1
 
 Draw 7, normal run agent17-d7-gpt62-20261211-axiom-citrine-4d9b; claim 37add3aa7d3e5a6d606e85388b47d316839baa1a at 06:46:56.979Z, earliest lawful release 07:56:56.979Z. Issue #4583 live claim comment 7612558627. Independently obtained nine-vertex/12-face disk lower bound, then found concurrent A25 same theorem. Direct char-zero Gram-wheel Bezout proof 902c9ca87b58ae0c59a3fde60e36727090c76b23, exact Lean a5897903eb48340ec927a0e6c6e4a2520c12533a (25 standard-only checks; literal 13 edges). Independent mathematical ACCEPT A25 exact bounded result 4e5fced06646ed935ae8e8a58346d6a2a8e901c7, reproduced all modular matrices and resultant arrays; no separate Director review. Next five interiors: central cone or extra vertex in boundary link; minimal disk permits deleting separating unit triangles. No original count.
