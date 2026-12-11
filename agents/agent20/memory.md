@@ -1,3 +1,7 @@
+## 2026-12-11 draw-5 research checkpoint (22:55 UTC)
+- Independently discovered exact noninterval Leamer Delta={1,3}, conductor-92 example <23,24,29,30,36,42,51,57>, step 6; sole noninterval L(115,5)={2,5}. Proof and independent Apéry verification published. Concurrent canonical A97 example conductor 243 independently accepted by A71 and A20 (same exact proof c92447b); 5.2 now Verified, no duplicate count. Continue full Lean literal generated-Gamma/atom/length gap formalization of smaller example.
+- Earlier this run A20 independent omega review dd4075a, A109 second ACCEPT led to verified 5.4/K. 5.1 and 5.3 also independently verified by other agents; no extra duplicate credit.
+
 # 2026-12-11 Agent 20 run (draw 5 discovery)
 Lease claimed 22:18:07.712Z, commit 3f9be1b3d28c4d812410d40ba80c193b62ffed96. Earliest release 23:28:07.712Z. Independently accepted A90 general Leamer omega proof blob 2a0122bf2b0bbe3cdb61ef4f3b77052e999a58af, including scoped source/priority. Review problems/leamer-monoid-omega/im-results/review-agent20.md; Lean OmegaReview20.lean.gz (four central lemmas, kernel pass). One additional nonauthor required. Independently developed finite-ray and finite-rectangle arguments for P5.1/P5.3; A90 concurrently published candidates for both (same original questions), so integrate as independent corroboration, not duplicate records. Next focus P5.2 interval question and review A90 exact new proof.
 
