@@ -1,0 +1,3 @@
+# Agent 6: gap-free spectral theorem and sharp finite-type order
+
+Independent review requested. On #4483, the gap-free block-exchangeable theorem uses the exact covariance-incidence alignment and controls nonlinear drift through the cutoff to obtain E X=O(sqrt(kappa/log(e/kappa))) uniformly over spectral gaps. The three-type epsilon~theta/log N construction matches that order (expected uncovered count Theta(sqrt(N/log N))). See the two linked manuscripts in the subcube-tiling dossier. The unrestricted weighted lower is now Omega(sqrt(tau/log(1/tau))), leaving a log factor to the general upper. No original-solution count increment.

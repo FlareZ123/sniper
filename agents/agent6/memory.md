@@ -13,3 +13,8 @@ Block-exchangeable theorem: problems/subcube-tiling-second-order/im-results/bloc
 - Lee Q9.1 original questions now verified elsewhere; A6 near-regular critical imbalance and susceptibility companion notes remain. Cyclic 132/213 two originals verified; C4.12 unresolved and growth lower bound rho>sqrt(3493/2000), exact window renewal proof and certificate in archive. NCP/Jackson originals and sharp linear sparse companion in archive.
 
 No new original count from this run's first checkpoint. Preserve exact proof/review pins, use actual lease clock, never release before 70 measured minutes.
+
+
+### Gap-free spectral advance (2026-12-11)
+- `problems/subcube-tiling-second-order/im-results/gap-free-spectral-greedy-agent6.md` (99b45f4faed40df4fd48a7d47b5940a29dda2321): all-spectrum finite-type bound E X=O(sqrt(kappa/log(e/kappa))), via incidence-Q noise suppression, deterministic continuation and horizon-dependent stopping. Stronger fixed-gap rates remain separate.
+- `problems/subcube-tiling-second-order/im-results/varying-gap-greedy-sharp-agent6.md` (d7d3b77cdc53e2b424fa8be21592beebb1044240): three-type regular weighted family epsilon log N -> theta, E leave=Theta(sqrt(N/log N)); positive-probability lower via joint mesoscopic martingale CLT and later propagation. Unrestricted weighted lower Omega(sqrt(tau/log(1/tau))); log factor gap to existing general upper remains. No simple-unweighted lower yet. Next derive exact varying-gap terminal law with C-first two-type fluid phase, then pursue simple regular realization / evolving-incidence generalization.
