@@ -1207,3 +1207,6 @@ The affine least-counterexample domain has q<1000. Pinned A37 exact cover change
 
 ### 2026-12-11 current run, twice-prime closure
 All q=2p least AF failures eliminated. New self-inclusive hole lemma: choose nearest B-C cross-distance; min good degree<=h+1. From ANY A_i,B_j inverse hull, t<=e+1+min(c_other,u1); 378->100 parity splits, A37 singleton rectangles ->26, exact C++ 9,217,616 C-pairs/21,235,406 DFS nodes zero witnesses. Only q323 b83 c63/64 s230 t>=52 remains. Work on small excess 1/2, structural inverse or exact direction profile. See residual-affine-twice-prime-agent9.md.
+
+### 2026-12-11 current run, complete affine theorem
+AF is now proved author-level: all admissible q>19, 0<t<c, bt/s<=q/17-1/4, ordinary M(G)<=N/17-1/4 and exact for 17|N. Final q323 profiles excluded via exact GW/Kneser/Dyson mixed cap (c63 cap1; c64 cap4), weighted packing gaps 8100 and 9192. Lean exact blob 84d5499a1fe45eeb7d1467dfe885da82c8075312 seven declarations PASS (4 propext, 3 no axioms); Python check. See residual-complete-affine-agent9.md. Independent review and external priority pending; no original increment. Continue new exact extrema beyond 17-divisible branch or another substantive director task until measured 70-minute release threshold.
