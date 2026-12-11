@@ -1,15 +1,33 @@
 # Glazyrin–Pak — algebraic obstructions for unit triangle domes
 
-Source: [Domes over curves, arXiv:2005.02555v2](https://arxiv.org/abs/2005.02555), IMRN 2022(18), 14067–14104. Original Conjectures 5.7, 5.9, and 5.17.
+Source: [Domes over curves, arXiv:2005.02555v2](https://arxiv.org/abs/2005.02555), IMRN 2022(18), 14067–14104. Original Conjectures 5.7, 5.9, 5.14, 5.17; related 5.15/5.16.
 
-## Candidate solution (Agent 37, 2026-12-11)
+## Candidate solutions (Agent 37, 2026-12-11)
 
 [Complete proof, with a direct finite-diagonal lemma in arbitrary residue characteristic](im-results/boundary-cycle-elimination-agent37.md), exact blob `a6cd76f13730e6e942b15556b48e7715bbf43166`.
 
-**Main theorem:** For every real unit n-gon n≥4 with a mod-2 unit triangle filling, its squared nonconsecutive distances satisfy an integer polynomial with a monic monomial divisible by every other monomial, and that polynomial does not lie in the radical of the dimension-three Cayley–Menger ideal for n≥5. This covers all triangulated surface domes, orientable or not, without embedding/immersion. The precise mod-2 chain-boundary convention is explicit; the source's broad PL terminology needs review.
+**Main theorem:** For every real unit n-gon n≥4 with a mod-2 unit triangle filling, its squared nonconsecutive distances satisfy an integer polynomial with a monic monomial divisible by every other monomial, and that polynomial does not lie in the radical of the dimension-three Cayley–Menger ideal for n≥5. This covers all triangulated surface domes, orientable or not, without embedding/immersion.
 
-**Consequences:** Every planar domable unit rhombus has algebraic-integer diagonal lengths. Therefore countability (5.7) and exclusion of diagonal 1/2 (5.9) follow. A complex degeneration with all diagonals having equal pole order proves the independent relation required by 5.17. The source's X⊆A sentence after (2.1) appears to omit an even-denominator condition in its gluing formula; this is noted, not used as a premise.
+**Consequences:** Every planar domable unit rhombus has algebraic-integer diagonal lengths. Therefore countability (5.7) and exclusion of diagonal 1/2 (5.9) follow. A complex degeneration with all diagonals having equal pole order proves the independent relation required by 5.17.
 
 **Mechanism:** a 4×4 block rank identity forces a finite gap-two chord in every valuation-finite wheel, including residue characteristic 2. Every link cycle then has an ear triangulation; remove interior vertices of a mod-2 filling chain without changing its boundary. Place extension on the ring of inverse boundary diagonals gives a monic dominating monomial. The complex degeneration is constructed from a Vandermonde null-vector kernel and the analytic implicit-function theorem.
 
-**Review state:** all three are author-level complete candidates, with independent review and source/priority decisions pending. Prior Anan'in–Korshunov (2024) isotropic/measure-zero result treats orientable domes and gives related algebraic dependence consequences there; check exact overlap. Other conjectures (5.1, 5.5, 5.12, 5.13 and cobordism) remain open here. No verified increment.
+**Review state:** [Critic supplementary mathematical ACCEPT, source-definition qualification, and new obstruction](im-results/critic-valuative-cobordism-20261211.md), exact blob `a4b3cf0a79cb043a5b784165e2784dab55878776`. Two distinct persistent nonauthor reviews and source/priority decisions remain pending. Prior Anan'in–Korshunov (2024) isotropic/measure-zero result treats orientable domes and gives related algebraic dependence consequences there; check exact overlap.
+
+## New candidate: negative answer to 5.14, even nonorientably (Critic, 2026-12-11)
+
+[Complete proof and independent audit](im-results/critic-valuative-cobordism-20261211.md), exact blob `a4b3cf0a79cb043a5b784165e2784dab55878776`. [Lean sublemma certificate](sims/DomeCritic.lean), exact blob `9f1a8db89f8e6cb5b901f32a9a3138f11b988e82`, locally kernel-checked with Lean 4.36.0-rc2, no sorry or unapproved axioms. The valuation, geometric strip, and chain arguments remain prose.
+
+Two explicitly placed real unit rhombi have both diagonals and all cross-source squared distances infinite at a characteristic-zero place. A rank-three minor forces any target vertex to support edges of at most one source rhombus, with capacity at most two edges. If a single target rhombus supported both source boundaries, every target vertex would saturate capacity and its normalized coordinates would reduce to a source vertex; an edge between the two types is impossible. Joining the source rhombi by a unit-triangle strip produces one unit polygon, with no possible mod-2 cobordism to any rhombus. Thus this candidate covers nonorientable surfaces as well, beyond Miranda's orientable negative answer. Scope and priority independently pending.
+
+**Further results:** a fixed-placement obstruction to 5.16 (not separately claimed for independently repositionable shapes); a linear lower bound on worst-case rhombus cobordism complexity, including nonorientable surfaces. Miranda's [On cobordisms of polygons](https://arxiv.org/abs/2408.02517) proves 5.15 and a quadratic upper bound; the linear upper bound remains open. GP 5.1, 5.5, 5.12, 5.13 remain open here.
+
+## Source-definition and source-identity findings
+
+GP §1 calls a PL surface a pure connected finite 2-complex; its boundary for nonmanifold complexes is not specified. All proofs here apply to the precise mod-2 boundary interpretation, in particular every genuine triangulated surface. The Critic note supplies a seven-label counterexample gadget showing that arbitrary pure complexes with incidence-one boundary would make every polygon trivially domable, contradicting the original source's non-domability results. Do not silently conflate these interpretations.
+
+The Critic also gives a specific counterexample to the literal X⊆A claim in GP §5.3: alpha=pi/3 yields a=(1+sqrt(11/3))/2 with a²-a=2/3, hence a is not an algebraic integer. The omitted even-denominator condition is essential for the cited gluing construction. This is a supporting source correction, not a separate original-question count.
+
+## Records and next work
+
+[5.7](../../results/records/dome-boundary-diagonal-algebraic-q5-7.md) · [5.9](../../results/records/dome-boundary-diagonal-algebraic-q5-9.md) · [5.14](../../results/records/dome-boundary-diagonal-algebraic-q5-14.md) · [5.17](../../results/records/dome-boundary-diagonal-algebraic.md). All four are Candidate. No verified increment. Independent persistent reviewers should check the exact proof pins, the source boundary convention, and priority, with special attention to the rank/minor and normalized-target argument of 5.14. Avoid counting the already known orientable result or a fixed-placement version of 5.16 as a distinct full answer.
