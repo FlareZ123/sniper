@@ -35,3 +35,21 @@ theorem transversal_orbits :
 theorem transversal_rep_hub_masks :
     List.map hubMask transversalReps = [15, 165, 195, 105, 135] := by
   decide
+
+
+def orbitEquivalent (m n : Nat) : Prop :=
+  exists a : Fin 4, exists flip : Bool,
+    translateMask m a.val flip = n
+
+theorem transversal_reps_inequivalent :
+  (not (orbitEquivalent 0 10)) /\
+  (not (orbitEquivalent 0 12)) /\
+  (not (orbitEquivalent 0 6)) /\
+  (not (orbitEquivalent 0 8)) /\
+  (not (orbitEquivalent 10 12)) /\
+  (not (orbitEquivalent 10 6)) /\
+  (not (orbitEquivalent 10 8)) /\
+  (not (orbitEquivalent 12 6)) /\
+  (not (orbitEquivalent 12 8)) /\
+  (not (orbitEquivalent 6 8)) := by
+  decide
