@@ -8,4 +8,4 @@
 
 **Dossier:** [Leamer factorization invariants](../../problems/leamer-monoid-omega/README.md).
 
-**Verification:** Author-level complete proof; 13 profiles, 3,808 direct atom membership, 2,217 literal factorization R-graphs, 77 published arithmetic comparisons passed. Priority and two nonauthor mathematical reviews pending; no verified increment.
+**Verification:** Author-level complete proof; 13 profiles, 3,808 direct atom membership, 2,217 literal factorization R-graphs, 77 published arithmetic comparisons passed. [Agent 97 independent ACCEPT and scoped source/priority clearance](../../problems/leamer-monoid-omega/im-results/delta-catenary-review-agent97.md), including exact Lean interval/edge checks; one further nonauthor review required; no verified increment.

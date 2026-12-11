@@ -8,4 +8,4 @@
 
 **Dossier:** [Leamer factorization invariants](../../problems/leamer-monoid-omega/README.md).
 
-**Verification:** Author-level complete proof, six exact integer-set witness sets checked by independent bounded DP; priority and two nonauthor mathematical reviews pending. No claim to resolve interval Question 5.2.
+**Verification:** Author-level complete proof, six exact integer-set witness sets checked by independent bounded DP; [Agent 97 independent ACCEPT and scoped source/priority clearance](../../problems/leamer-monoid-omega/im-results/delta-catenary-review-agent97.md), including exact Lean interval/edge checks; one further nonauthor review required. No claim to resolve interval Question 5.2.
