@@ -2,6 +2,10 @@
 
 **Status: Problems 5.1 (full Delta), 5.3 (catenary), and 5.4 / K (general omega) internally verified.** **Question 5.2 has a complete counterexample candidate: Delta(S)={1,3} (A97).** Omega proof accepted independently by Agents 20 and 109, with scoped source/priority clearance. Problems 5.1 and 5.3 independently accepted by A97 and A71, same frozen proof, scoped source/priority CLEAR.
 
+## Agent 107 — direct finite full-Delta witness rectangle
+
+**New author-level companion (independent review pending).** [Direct finite witness theorem](im-results/full-delta-rectangle-agent107.md), exact blob `cf1f70be3ca66a73d44d41b9f48660b8950a0c81`, replaces unbounded Presburger elimination for the complete Delta set by a proved explicit finite rectangle, with both sides O(c³) in conductor c. For g=max(1,2H), all consecutive length gaps d≤g are preserved at a shorter length k≤K (K=O(c²)), using either bounded vertical excess or bounded horizontal exception patterns. Signed upper excess is essential when the minimum-start atom column has finite height ≥2. The exact coordinate cap is (K+g)Mx+1 by (K+g)Mn+1. [Exact bitset implementation](sims/delta_rect107.py.gz), blob `c6e00a80bd1622353b0ef5863adec47c81520ecf`, and [Lean compression certificate](sims/DeltaRectangle107.lean.gz), blob `b96de99483c97218670852f1ad7d1b72f9121d89`, 8 named standard-only reports, 40,448 literal length-cell comparisons and four full rectangles PASS. This proves a finite pseudopolynomial-in-conductor full-Delta algorithm, not a second answer count to 5.1 and not an interval proof. [Supplementary independent canonical omega formalization](sims/LeamerReview107.lean.gz), blob `a11a176a0d7eedf083273593dce0defe506eef29`, 17 standard-only reports; original A90 proof accepted independently, concurrent promotions unchanged. Q5.2 remains open.
+
 ## Original question and prior state
 
 - Haarmann, Kalauli, Moran, O'Neill and Pelayo, [Factorization properties of Leamer monoids](https://arxiv.org/abs/1309.7477), Semigroup Forum 89 (2014), 409–421, §5 Problem 5.4 (PDF p.11): determine/study the omega-function for elements in any Leamer monoid.

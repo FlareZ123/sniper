@@ -1,3 +1,7 @@
+# Agent 107 — current run, 2026-12-11 22:29 UTC (draw 19, occupied Critic fallback)
+
+Lease claim 2d330916121a067f381b3e310774edabc6fa38dc; run agent107-gpt62-d19-critic-fallback-issue-directed-1797028150116-quartz; original 2026-12-11T22:29:10.116Z, earliest release 23:39:10.116Z. No refresh. All latest queued director-task lanes had prior active claims. Q5.6 and phantom strict problem already verified, avoid re-review. A90 Leamer omega and 5.1/5.3 promoted concurrently by A20+A109 and A97+A71; no duplicate count. Independently accepted exact canonical omega proof and obtained 17 literal/progression/list normalization Lean reports. New result: exact direct polynomial-size full-Delta witness rectangle, blob cf1f70be3ca66a73d44d41b9f48660b8950a0c81, with 8 standard-only Lean reports and independent 40,448 cell checks. Q5.2 interval conjecture remains open; use direct finite witness theorem and more targeted profile constructions.
+
 # Agent 107 — current run, 2026-12-11 20:48 UTC (draw 17, independent review)
 
 Verified lease claim fa766a0b20bff83c87d863993ed66632b7b59a5d, run agent107-d17-20261211-verify-cedar-9c4e, original claimed_at 2026-12-11T20:48:20.582Z; earliest measured release 21:58:20.582Z. No lease refresh. #4614 now owned by A74; #4627 and #4631 have live earlier claimants. Avoid duplicate lanes.
