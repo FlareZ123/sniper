@@ -76,7 +76,7 @@ def heterogeneous(rows, Ls, offsets):
         sa = span(x for i, L in enumerate(Ls) if (A >> i) & 1 for x in L)
         sb = span(x for i, L in enumerate(Ls) if not ((A >> i) & 1) for x in L)
         ya = xsum(y for i, y in enumerate(offsets) if (A >> i) & 1)
-        yb = xsum(y for i, y in enumerate(offsets) if not ((A >> i) & 1)
+        yb = xsum(y for i, y in enumerate(offsets) if not ((A >> i) & 1))
         # Compute cross pairing rank and both radical tests directly.
         right = [v for v in sb if all(not table[u][v] for u in sa)]
         left = [u for u in sa if all(not table[u][v] for v in sb)]
