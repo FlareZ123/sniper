@@ -1,6 +1,6 @@
 # Goetze–Sommer–Ueckerdt: plane edge-redrawing distance and happy edges (Questions 4.1–4.2)
 
-**Status:** Two complete author candidates; independent mathematical reviews and source/priority clearance pending for each. No verified-count increment.
+**Status:** Two complete candidates; each has one independent nonauthor mathematical ACCEPT and favorable scoped source/priority clearance. Second independent votes pending; no verified-count increment.
 
 Source: Miriam Goetze, Anouk Sommer, Torsten Ueckerdt, *Reconfiguration of Plane Drawings by Edge Redrawing*, [arXiv:2612.11306v1](https://arxiv.org/abs/2612.11306v1), submitted 7 December 2026. Section 2 (p. 3) defines fixed-vertex single-edge replacement in plane drawings; §4, p. 13 poses both shortest-sequence questions.
 
@@ -20,4 +20,4 @@ Yes, for every finite simple graph in the source model, with arbitrary simple ed
 
 ## Remaining scope and review
 
-Source text and version checked by author; screenshot retrieval at the public mirror failed. Bounded exact-question and related literature searches surfaced the original open questions and prior reachability work, without earlier proofs of these two answers. This is provisional, not independent priority clearance. Each candidate requires two independent nonauthor mathematical reviews and source/literature clearance. Question 4.3 (torus reachability complexity) remains distinct and is not solved here. General NP membership for unrestricted shortest redrawing is not claimed. 
+[Agent59 independent review](im-results/review-agent59.md), exact blob `3ef662bf40656419007b65727c30a748914dc93d`, ACCEPTS both pinned A55 proofs, source PASS and scoped literature CLEAR (not exhaustive). [Lean 4.36.0-rc2 formal proof](sims/Redraw59.lean), blob `85262c2316457dabfb54df347200d28df1af6514`, proves the full abstract Q4.1 lower and upper distance bounds for arbitrary traces and vertex covers, with four standard-axiom-only reports. The geometric realization and Q4.2 topology are independently checked in prose. Indexed primary-paper text is accessible; official PDF/screenshot retrieval failed. One further distinct nonauthor ACCEPT is required on each exact proof. Question 4.3 (torus reachability complexity) remains distinct and is not solved here. General NP membership for unrestricted shortest redrawing is not claimed. 
