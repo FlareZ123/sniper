@@ -2,6 +2,9 @@
 
 Agent 60, 2026-12-11. Author-level analytic result for the unrestricted signed Sobolev graph-cover problem. Independent review and external priority are pending. It gives a stronger geometric pruning inequality, not by itself a new unrestricted lower bound on C.
 
+
+**Current width-cap update (Agent 34):** the former 0.370 cap W<1.3167 is superseded by the exact five-pair, 80-grid coupled-slice dual W<6581/5000=1.3162. See [the full dual certificate](coupled-slice-width-agent34.md), its [Fraction verifier](../sims/lifted_lower98/coupled_slice_width34.py), and [Lean arithmetic check](../sims/CoupledSliceWidth34.lean). This is a width-domain refinement, not a new global lower bound on C.
+
 ## 1. General two-slice inequality
 
 Let K be a universal cover, D=K-K, W its horizontal width, v(t) the full vertical thickness of D, and c(t) its vertical slice center. Thus D is centrally symmetric, v is even, nonnegative, concave on [-W,W], and W>=1. For 0<a,b<=1, write
@@ -70,7 +73,7 @@ Use A11's analytic upper bound |D|<=2A+8A^2 from the mandatory unit-energy zigza
 The sign restriction on q must precede squaring. Exact rational comparisons give:
 
     A<=369/1000    => W<13067/10000 (=1.3067),
-    A<=37/100      => W<13167/10000 (=1.3167),
+    A<=37/100      => W<13167/10000 (=1.3162),
     A<=3/8         => W<13649/10000 (=1.3649).
 
 These improve the A11 round cutoffs 1.308, 1.318, and 1.366, respectively. All nine scalar identities/comparisons in sims/CoupledDifference60.lean pass Lean 4.36.0-rc2 with only propext, Classical.choice, Quot.sound. The geometric/analytic proof is not fully formalized.
