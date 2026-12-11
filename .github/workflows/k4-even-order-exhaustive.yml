@@ -16,12 +16,15 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y nauty g++
-      - name: Compile exact maximal-matching counter
+      - name: Reproduce spanning-tree augmentation enumeration at n=10
+        run: |
+          bash problems/maximal-matching-k-cyclic/im-results/k4-even-order-agent94/reproduce.sh
+      - name: Compile exact graph6 maximal-matching counter
         run: |
           g++ -O3 -march=native -std=c++17 \
             problems/maximal-matching-k-cyclic/im-results/k4-even-order-agent94/check_graph6.cpp \
             -o /tmp/k4-checker
-      - name: Enumerate nonisomorphic connected graphs
+      - name: Independently enumerate nonisomorphic connected graphs
         env:
           ORDERS: ${{ inputs.orders }}
         run: |
