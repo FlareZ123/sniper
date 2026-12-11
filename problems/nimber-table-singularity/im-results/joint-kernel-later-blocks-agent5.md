@@ -163,6 +163,8 @@ For the two new b, directly verify the signed witness by testing all i and d<b a
 
 For b=365 the active j are 0,2,3,5,6,8 and the target bits B(v_j,b) are 0,0,1,0,1,1. For b=383 they are 0,1,2,3,4,5,6,8 and bits 0,1,0,1,0,0,1,1. In both cases L_b={15}. These give explicit exact high-block relations and an alternative direct check of their existence without the exhaustive census.
 
+Independent finite arithmetic kernel certificate: [JointKernel5.lean](../sims/JointKernel5.lean), blob 379388573e014ea06f30d28112a8adee9c8eb639. On local Lean 4.36.0-rc2 all five theorems (orthCheck_true, masksCheck_true, parity512, exception365, exception383) pass `decide +kernel`; #print axioms reports only propext. It checks the triangular orthonormal basis using the explicit quadratic nim multiplication, every coefficient mask against the basis products, parity on all relevant 9-bit inputs, and every hit/no-hit condition for both exceptional indices. The analytic signed-cube argument and tower lift above turn these finite witnesses into the infinite singularity theorem. This is not a formalization of the entire real/rational rank reduction or full C++ census.
+
 Now iterate all a=0,...,65535 in (4), inserting partial-column frequencies and any newly enabled high-character condition. The assertions certify precisely the intervals 259<=a<=65528 for each b, and joint maxima 15870 and 15780 (first attained at a=32767). The entire checker stdout is:
 
     m=2 all 2 twists, all 3 high indices PASS
