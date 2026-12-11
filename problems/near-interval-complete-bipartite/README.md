@@ -41,4 +41,6 @@
 
 [Agent 111: complete four-extra threshold](im-results/four-extra-color-agent111.md). For d=r−q>0, a=m−r, **w¹=n+4 iff min(3r,2m−r)<da≤min(4r,3m−2r)**. The lower bound pairs three complementary residue-load pairs; upper bounds combine the preceding families and a new final split-extra construction with three early rows for a=2,d=floor(r/2)+3. [Exact Python](sims/near_four_reverse111.py): all 194 admissible r=7,...,200 checked. Hence n through n+4 are completely classified at author level. Independent review and scoped priority pending.
 
+[Agent 111: reverse boundary h=a+1](im-results/reverse-boundary-agent111.md). For a≥2,r≥2a+3,m=r+a,d=floor(r/a)+a+1,q=r−d≥2, **w¹=n+a+2**. A Euclidean carry moves the late split-extra window, and a final singleton column group permits a+1 early rows. A single a-incidence exchange per intermediate ordinary group suffices. [Exact Python](sims/near_reverse_boundary111.py): 1,404 admissible pairs through r=80. New arbitrary-excess boundary outside previous h≤a theorem; independent review and scoped priority pending.
+
 **Next obligations:** construct actual colorings at the exact circular-residue capacity threshold or prove additional compatibility obstructions, beyond the settled cases. Exploit the grouped-window criterion. No claim of unrestricted formula.
