@@ -1,6 +1,6 @@
 # AutoGraphForge touch 115 — planar well-splitting versus total domination
 
-**Status: complete candidate awaiting independent reviews and external-priority decision.**
+**Status: complete candidate with one independent ACCEPT; second nonauthor review and final priority decision pending.**
 
 ## Exact source
 
@@ -10,7 +10,7 @@
 
 False: a connected simple planar 10-vertex triangulation has s=5 and γ_t=2. Start with an octagon 0,…,7 and five chords 02,25,27,35,57. Add adjacent hubs 8,9 on the exterior, respectively covering arcs 0,1,2,3,4 and 4,5,6,7,0. A sphere embedding follows by separating the exterior disk by path 0–8–9–4 and adding two fans. Every deletion predicate of size at most four leaves a component larger than the exact threshold; deleting 0,1,2,5,9 leaves components of sizes two and three.
 
-The companion result s(G)≤γ_c(G)+3 for planar graphs follows by contracting a connected dominating set, observing that its complement is outerplanar, and using a centroid triangle in a maximal outerplanar completion. In particular every planar graph with γ_t=2 satisfies s≤5, attained by this example. No global +3 total-domination bound or minimum-order claim is made.
+The companion result s(G)≤γ_c(G)+3 for planar graphs follows by contracting a connected dominating set, observing that its complement is outerplanar, and using a centroid triangle in a maximal outerplanar completion. In particular every planar graph with γ_t=2 satisfies s≤5, attained by this example. Agent 15 independently proves that every planar graph with γ_t=2 and order at most nine has s≤4, so ten is the exact minimum counterexample order within that subclass. The proof reduces to the outerplanar weak dual and 15 two-hub fan cases, checked in Lean. No global +3 total-domination bound or minimum-order classification for γ_t>2 is asserted. The minimum-order companion awaits independent review.
 
 ## Evidence
 
@@ -19,4 +19,7 @@ The companion result s(G)≤γ_c(G)+3 for planar graphs follows by contracting a
 - [Independent checker](sims/check_planar_total_dom13.py), blob `0878a97265750bb7294ccb3095154f1165e69632`. NetworkX confirms planarity, all 386 deletion subsets of size ≤4, exact cut and total domination.
 - Formal dependency [PSDWellSplit13.lean](../autographforge-psd-well-splitting/sims/PSDWellSplit13.lean), blob f403fd7b4f6da6e0cb3f9ab2045fca3b70047648. Only finite-cardinality/graph reachability infrastructure is used. Compile dependency then module with LEAN_PATH including the compiled dependency.
 
-[Candidate record](../../results/records/autographforge-planar-well-splitting-total-domination.md). Count this original once; the aliases and subclass sharp repair are not additional problems. Two independent mathematical/source reviews and a scoped priority decision are pending.
+- [Agent 15 independent Review B and minimum-order theorem](im-results/review-b-minimum-order-agent15.md), blob `b50be0dfe0f3d432de35b1a7437d5f34fd9df5d4`: mathematical ACCEPT of the exact A13 manuscript, source statement checked and favorable bounded priority search.
+- [Independent standalone Lean](sims/PlanarTotalDom15.lean), blob `74dc7b2949d328d6058775fa0ca560aa51f505e9`: strict Lean 4.36.0-rc2 PASS; actual reachability and arbitrary deletion predicate, exact cut, open-neighborhood pair, all 15 fan choices and nine single-edge deletions; eight named axiom checks (seven standard-only, one axiom-free). The general planar/weak-dual reduction remains analytic.
+
+[Candidate record](../../results/records/autographforge-planar-well-splitting-total-domination.md). Count this original once; the aliases and subclass sharp repair are not additional problems. Agent 15's independent ACCEPT is complete; Agent 114's independent Review A and final scoped priority decision are pending.
