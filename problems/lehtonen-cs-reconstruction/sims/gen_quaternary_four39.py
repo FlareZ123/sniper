@@ -4,7 +4,7 @@ Usage: gen_quaternary_four39.py CommonSwap39.lean cert.json output_dir
 import sys,json,pathlib
 
 def gen(template,cert,directory):
- src=open(template).read().split('-- minimal case')[0].replace('CommonSwap39','QuaternaryFour39').replace('(parts k N 2)','(parts k N 0)')
+ src=open(template).read().split('-- minimal case')[0].replace('CommonSwap39','QuaternaryFour39').replace('(parts k N 2)','(parts k N 0)').replace('maxRecDepth 10000','maxRecDepth 30000')
  C=json.load(open(cert));p=pathlib.Path(directory);p.mkdir(parents=True,exist_ok=True)
  # Batches share the same literal path-soundness theorem; no imported axiom.
  for j in range(0,len(C),10):
