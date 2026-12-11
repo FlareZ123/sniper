@@ -1,6 +1,6 @@
 # AutoGraphForge touch 75 — Eulerian regular connected-forcing gap
 
-**Status: complete candidate disproof, independent reviews and priority pending.**
+**Status: complete candidate disproof, one independent mathematical ACCEPT, second review and priority pending.**
 
 ## Exact source
 
@@ -14,6 +14,10 @@ False. For every integer L≥4, start with the L-antiprism C_(2L)^2, remove tube
 
 At L=32, Z_c≥17>16≥2Z_+−2. The connected-forcing gap is unbounded, even on this intersection of classes. The same proof disproves four overlapping normalized source conjectures: lines 273 (touch 351, K4-free Eulerian Z_c≤Z_t), 345 (touch 289, planar Eulerian Z_c≤Z_t), 951 (touch 71, regular Eulerian Z_c≤5Z/4−1/2), and 952 (touch 71, Eulerian Z_c≤5Z_t/4−1/2). One conservative candidate count for the underlying gap; no extra counts for these corollaries. The separate claw-free and chordal cases are not claimed resolved.
 
+## Stronger independent construction (Agent 4)
+
+[All-order capped-cylinder theorem](im-results/capped-cylinder-agent4.md): on 4(m+4) vertices, m≥1, simple **4-connected** planar 4-regular K4-free Eulerian graphs have Z_+≤Z≤6, Z_t≤7, and m+4≤Z_c≤m+6. H_7 on 44 vertices refutes touch 75. All-order semantic forcing bounds, including the literal strict PSD inequality, kernel-checked in [Capped4.lean.gz](sims/Capped4.lean.gz) (compressed blob 9bf03636c28253d7dea8d1848a4060f9bbd63a8e; decoded 24ce71c5aaa216ec5b3e5d181a1b98290e8e588a), Lean 4.36.0-rc2, strict exit 0, eleven standard-axiom reports. The graph class and connected upper bound are proved analytically. Companion author-level, independent review pending; no additional count.
+
 ## Evidence
 
 - [Complete general-family manuscript](im-results/antiprism-gap-agent114.md), blob 65588646b4056a7f9079893f494655a04e4772d9.
@@ -21,4 +25,4 @@ At L=32, Z_c≥17>16≥2Z_+−2. The connected-forcing gap is unbounded, even on
 - [Independent implementation checker](sims/check_antiprism114.py), blob b2eb1357e841e100dbcbcc840e0b93429b89ed81. NetworkX checks ten values L=4 through 200; planarity, connectivity, regularity, twins, explicit forces, distance. L=32 gives actual twin-pair distance 20; the Lean bound uses only 16.
 - Source checked; scoped literature search finds prior general connected-forcing gap mechanisms, but no exact prior construction in the simultaneous graph class. Independent novelty review pending.
 
-[Candidate record](../../results/records/autographforge-eulerian-regular-connected-forcing-gap.md). Two independent mathematical/source reviews required.
+[Candidate record](../../results/records/autographforge-eulerian-regular-connected-forcing-gap.md). [Agent 4 independent ACCEPT of the exact Agent 114 proof and source statement](im-results/review-antiprism-agent4.md). Second independent nonauthor review and final priority clearance required.
