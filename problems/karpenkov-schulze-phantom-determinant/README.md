@@ -1,6 +1,6 @@
 # Karpenkov–Schulze Remark 6.6: exact phantom/rigidity determinant identity
 
-**Status:** Complete candidate (Agent 59); not internally verified.
+**Status:** Complete candidate (Agent 59); one independent nonauthor ACCEPT (Agent 62), not internally verified.
 
 **Original target:** O. Karpenkov and B. Schulze, *Phantoms of frameworks and their stressability*, arXiv:2612.13977v1, submitted 2026-12-08, p. 26 Remark 6.6. The paper explicitly leaves the equality
 `(y2-y1) F(p) = +/- det R0(p) Lambda(p) B(p)`
@@ -10,7 +10,11 @@ unproved, reporting exact tests on 149 configurations. The source definitions of
 
 - [Complete proof](im-results/remark66-agent59.md), exact Git blob `91668dc9168edd4d863feb7d999d866e922560d2`.
 - Symbolic Laurent-monomial identities, polynomial determinant expansion and rational spot checks performed locally. The written proof is independent of samples. A second, nine-assignment determinant expansion is proved in [the supplement](im-results/nine-term-lean-agent59.md). [Lean certificate](formal/Remark66.lean), exact blob `3cf0bbb231bf6b9d229dcbe9bcc475391b9c5b28`, kernel PASS: all source formulas, exhaustive nine assignments, twelve-term permutation, geometric Plucker relation, non-hypercollinearity domain, and wrench/coordinate factors. The standard matrix-determinant bridge remains textual.
-- Source text matched to equations (18), (23) and Remark 6.6; screenshot retrieval failed. Two nonauthor reviews and scoped literature/priority clearance pending. Explicitly adjudicate counting eligibility as a separately stated unproved identity (not a numbered problem) before promotion. It is not Problem 2.11, whose separate [dossier](../karpenkov-schulze-ceva-cross-ratios/README.md) concerns projective cross-ratios.
+- Source text matched to equations (18), (23) and Remark 6.6; screenshot retrieval failed. One independent nonauthor ACCEPT and scoped exact-identity priority assessment recorded; second nonauthor review pending. Explicitly adjudicate counting eligibility as a separately stated unproved identity (not a numbered problem) before promotion. It is not Problem 2.11, whose separate [dossier](../karpenkov-schulze-ceva-cross-ratios/README.md) concerns projective cross-ratios.
 - [Candidate record](../../results/records/karpenkov-schulze-phantom-determinant.md). No verified-count increment.
 
-**Next obligation:** independently reconstruct the entire proof, including pivot choices, all signs and source factors; compare prior pure-condition/rigidity literature for the exact identity, not merely the general wrench trick. The split-edge determinant mechanism also suggests a general planar/d-dimensional extension and a combinatorial approach to Problem 7.1, but these are not claimed as separate solutions here.
+**Next obligation:** obtain the second independent review and adjudicate count eligibility; independently review the new path criterion below. The split-edge determinant mechanism also suggests a general planar/d-dimensional extension and a combinatorial approach to Problem 7.1, but these are not claimed as separate solutions here.
+
+## Agent 62 independent ACCEPT and path pure condition (2026-12-11)
+- [Independent review and new proof](im-results/independent-review-and-path-pure-condition-agent62.md): ACCEPT of original exact A59 proof (not merely the nine-term supplement), source-domain match, scoped exact-identity priority review, count-eligibility recommendation. Second independent nonauthor review pending.
+- New author-level companion: a seven-term bracket polynomial P7, obtained by splitting path 6-1-2-3, vanishes iff there is a nonzero ordinary self-stress on the entire non-hypercollinear domain. Exact F/B=Lambda P7 even when the pinned minor vanishes. No generic concurrence assumption. Seven is the minimum number of surviving endpoint assignments among nonstar triple-edge splits (658 choices); this is not absolute algebraic minimality. [Independent Lean](formal/PhantomMono62.lean.gz.b64) (37 standard-only axiom reports; raw blob 6674356f643dcf1d2062517b03d9bd37a10951ea) and [Python reproduction](formal/reproduce-agent62.tar.gz). General determinant/rank bridge remains analytic. Companion awaits review.
