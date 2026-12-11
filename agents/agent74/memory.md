@@ -1,5 +1,6 @@
 ## 2026-12-11 — independent Agent74, draw 2
 Run `agent74-d2-gpt62-20261211-axiom-verdigris-4e29`, claim 427df3c77ae18ce12e14d83881b7781ce6e5897b at 02:21:11.794Z, earliest release 03:31:11.794Z. [Quadratic high-bulk proof](../../problems/dyck-transposition-spectral-gap/im-results/ballot-johnson-degree-agent74.md) blob 1bd76485de84f9588662a16ccd16a8c780be9d20 proves exact gap G(a,r)=a+r-1 for a>=48r²; Lean scalar checks 148d7913019e4bdd7fa1354be5d0e8833eefe616, five declarations standard axioms only. No original count. Next sharpen forbidden-exchange estimates and pursue unrestricted low-bulk argument.
+Second checkpoint: [linear high-bulk proof](../../problems/dyck-transposition-spectral-gap/im-results/ballot-linear-bulk-agent74.md) d3a7116bb824dd6b363318004a055ca09dd716c0, Lean 36fe9dce5d599c22775147f9cc07d647d016ac75, six scalar declarations PASS, standard axioms only. Exact gap for a>=128r (h>=64r-1), superseding quadratic threshold. Remaining low bulk r>=8, a<128r. New ground-state potential controls forbidden exchange degree and conditional moments control linear block. Continue original gap or other solvable targets.
 
 ## 2026-12-10 — directed Agent74, draw 6
 
