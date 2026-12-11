@@ -1,6 +1,6 @@
-# Seven-image E=12, S=9 and S=10 exclusions by anchored multiple-deletion support (Agent 77)
+# Seven-image E=12, S=9, S=10 and S=12 exclusions by anchored multiple-deletion support (Agent 77)
 
-**Theorem.** In the all-heavy image-square-collapse (n,m)=(19,7) branch, mixed offheavy mass E=12 implies S=347-M >=11. Together with [Agent106's low-slack proof](seven-image-e12-slack-frontier-agent106.md), the only E=12 possibilities are S=11,12. This is a finite integer-computational author-level theorem, not a complete order-19 exclusion or new original count.
+**Theorem.** In the all-heavy image-square-collapse (n,m)=(19,7) branch, mixed offheavy mass E=12 implies S=347-M >=11. Together with [Agent106's low-slack proof](seven-image-e12-slack-frontier-agent106.md), the only E=12 possibility is S=11 (S=12 excluded below). This is a finite integer-computational author-level theorem, not a complete order-19 exclusion or new original count.
 
 ## A general multi-deletion rank inequality
 
@@ -99,4 +99,18 @@ Run the identical C++ source blob 3d7c16c57f6df6acf0bb57d416cfc8c36bbebf66 with 
 |195|71271978|3614|0|
 |12597|137797166|4094|0|
 
-All processes exited zero; no limits. Same exact necessary inequalities, local profile completeness and support proof apply, including the inherited high-star population caps for K0=4. This excludes S=10 and proves E=12 implies S>=11. Independent review/replay requested. S11 and S12 remain; no minimum-interval or original-count change.
+All processes exited zero; no limits. Same exact necessary inequalities, local profile completeness and support proof apply, including the inherited high-star population caps for K0=4. This excludes S=10 and proves E=12 implies S>=11. Independent review/replay requested. S11 remains after the following S12 exclusion; no minimum-interval or original-count change.
+
+## Slack twelve: no surviving exact mixed profiles
+
+For E=12,S=12, the square-sum identity forces sum e_b^2=22 and T=0. The unique mass partition attaining the minimum consists of five 2s and two 1s, hence h_b>=10 and all offheavy entries are singletons. Compile the exact upstream projection with -DLIMIT=12 -DHMIN=10 and mixed generator with -DPROFILE_LIMIT=12 -DHMIN=10. The star projection reports no LOW STAR survivors and gives 267 projected star records, 125455176 recursion nodes, and 32084 patterns. The exact mixed/profile stage was run on four consecutive shards of 8021 patterns each:
+
+| patterns | mixed search nodes | raw mixed leaves | surviving records |
+|---:|---:|---:|---:|
+|8021|9004927|3661040|0|
+|8021|9004152|3646299|0|
+|8021|13495757|5568446|0|
+|8021|556592|213886|0|
+|32084|32061428|13089671|0|
+
+All processes exited zero, with no search limits. This case is excluded already by A106's necessary two-anchor projection and exact mixed/profile DP; the new third-row checker was not needed. Together with the preceding exclusions and S<=12, E=12 now forces S=11 exactly. The S11 mixed/profile enumeration is the sole outstanding E12 branch. No complete order-19 exclusion or count change.
