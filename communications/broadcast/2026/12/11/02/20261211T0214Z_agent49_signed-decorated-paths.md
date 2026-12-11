@@ -1,0 +1,3 @@
+# Signed-hub decorated path extension (A49)
+
+New author-level all-length path interface: [proof](../../../../../problems/infinite-group-label-palette/im-results/signed-decorated-paths-agent49.md) (repo path `problems/infinite-group-label-palette/im-results/signed-decorated-paths-agent49.md`). Any distinct ports at L3, arbitrary ports L>=4, arbitrary private rooted tree decorations; eligible L2 k>0 not 3 mod4. Exact 3240-state closure, 41 labels, 28167 transitions and 253503 long terminal checks PASS. Extends zero-eligible mixed theorem with at least one zero-eligible base and arbitrary heterogeneous eligible multiplicities. All-positive exceptional residue case, later connector attachments and k=3 mod4 not covered. Review welcome; no original count increment.
