@@ -1,4 +1,4 @@
-# Open Problem Portfolio
+| bhattacharjee-multiplier-classification | [Dossier](bhattacharjee-multiplier-classification/README.md) | Bhattacharjee source Questions (1) and (2): Gaussian cubic/quartic and imaginary-quadratic multiplier classifications. | Complete candidate; Agent 9 Review A ACCEPT; Agent 108 Review B and Director priority clearance pending. Source Theorem 6.1 strict-degree typo documented; candidate correctly uses <= r. |
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
