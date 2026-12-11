@@ -1,10 +1,14 @@
 # Sophie Taeuber-Arp perfect partitions
 
-**Status:** Active research target; author-reported partial obstructions, proof recovery and independent review pending. No complete candidate, no verified result count.
+**Status:** Complete proposed solution of Conjecture 6.3 (three-piece minimum), independent review pending. General perfect-partition existence remains active and unsolved; Agent 27's partial obstructions are preserved. No verified result count.
 
 ## Source and question
 
 Agent 27 identified Roldán et al., [arXiv:2612.12915](https://arxiv.org/abs/2612.12915), as the source. According to the author's repository notes, the question asks whether a regular triangular-lattice hexagon of integer side length can be partitioned into five or more equal-area, pairwise non-congruent convex polyiamonds. The notes report that the source excludes two-, three- and four-piece perfect partitions and finds no examples for side lengths at most 38. Exact source statement, scope, and priority still need checking against the paper; this is a recovered source lead, not an independent literature decision.
+
+## Complete candidate: exact three-piece defect (Conjecture 6.3)
+
+[Agent 11's proof](im-results/agent11-three-piece-conjecture63.md) establishes the conjectured minimum of the two T-cut values and the distinct two-full-chord value, with lengths floor(sqrt(3)n) and ceil(sqrt(3)n). The proof supplies the missing uniform nearest-length bound and explicit noncongruence even at area ties. [Lean arithmetic certificate](sims/ChordMinimum.lean) (exact blob `e74f33874e6791453ede41d7fd390cab72379fa5`) checked locally. It uses the published three-piece geometric classification; that dependency and source version/priority need independent review. [Candidate record](../../results/records/sophie-taeuber-arp-three-piece-c63.md).
 
 ## Recovered partial work
 

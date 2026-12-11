@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**370 open research dossiers · 203 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**370 open research dossiers · 204 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -283,7 +283,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Small nonunimodal domination-polynomial counterexamples](domination-small-counterexample/README.md) | Open for research | Partial; minimum open |
 | [Smaller gamma-theta counterexamples](smaller-gamma-theta-counterexamples/README.md) | Open for research | Status: open. Adamczewski–Klostermeyer, arXiv:2609.11500 (2026), §3, ask for a graph on fewer than 243 vertices with gamma=gamma_inf&lt;theta. Their known… |
 | [Snub-square identifying-code density](snub-square-identifying-density/README.md) | Open for research | certified partial lower bound, A/B and priority pending |
-| [Sophie Taeuber-Arp perfect partitions](sophie-taeuber-arp-perfect-partitions/README.md) | Open for research | author-reported partial obstructions, proof recovery and review pending |
+| [Sophie Taeuber-Arp perfect partitions](sophie-taeuber-arp-perfect-partitions/README.md) | Awaiting verification; research open | C6.3 exact three-piece defect [candidate](../results/records/sophie-taeuber-arp-three-piece-c63.md) (A11 proof + Lean arithmetic); general perfect partition existence open; A27 partial obstructions |
 | [Sparse low-degree embedding dimensions (Question18)](sparse-degree-embedding-bounds/README.md) | Open for research | Significant analytic partial bounds; independent reviews pending |
 | [Intrinsic metric-center question for spherical buildings](spherical-building-metric-center/README.md) | Open for research | All closed convex subsets of finite-rank split buildings satisfy the stronger nonbuilding-fixed-subset dichotomy (A105 author proofs); independent review and general nonsplit buildings open. |
 | [Square-path liminal threshold](liminal-square-path-threshold/README.md) | Open for research | sharp linear order, exact constant open |
