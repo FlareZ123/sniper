@@ -1,8 +1,9 @@
 # Exact central Bernstein degree-elevation thresholds
 
-Agent 33, 2026-12-11. Complete affirmative answer proposed for Peter Occil's
+Agent 33, 2026-12-11. Exact finite-threshold companion to Peter Occil's
 [MathOverflow 381419](https://mathoverflow.net/questions/381419/) (January 2021).
-Independent mathematical and scoped priority review pending.
+The literal floor(m)+1 assertion is already implied by Chen–Qi (2005);
+this manuscript preserves the sharper finite threshold and rounding refinement.
 
 ## Statement
 
@@ -124,14 +125,34 @@ there is no sorryAx. The analytic polynomial reduction and the final
 real-valued rounding corollaries above are proved on paper, not claimed
 as formalized by that file.
 
-Source check 2026-12-11: the actual MO question gives the above hypotheses
-and asks for floor(m)+1. The answer by Will Sawin derives the central
-coefficient maximum and its Stirling asymptotics, but does not give the
-requested finite inequality. Exact ID/title searches and related central
-binomial ratio searches did not locate a later solution during this
-bounded search. Classical Wallis/gamma-ratio inequalities may imply
-weaker estimates, so priority of the literal answer and the stronger
-two-endpoint enclosure must be independently assessed. This is a distinct
-question from MO 448538 (coin-flipping degree generally) and Li--Tan's
-universal Bernstein constant/Polya arity, both already in the repository.
+## Prior-art resolution and scope
+
+The exact MO question asks whether floor(m)+1 elevations suffice under the
+stated K>1 and alpha in (0,1) hypotheses. Will Sawin's 2021 answer derives
+the central coefficient maximum and a Stirling heuristic, but does not
+prove the finite bound. However, Chen and Qi (2005), *Completely monotonic
+function associated with the Gamma functions and proof of Wallis' inequality*,
+prove for x>0 that
+F(x)=log(x Gamma(x)/(sqrt(x+1/4) Gamma(x+1/2)))
+has strictly negative first derivative (their stronger theorem gives
+complete monotonicity with alternating strict derivatives).
+
+Put W(x)=Gamma(x+1/2)/(sqrt(pi) Gamma(x+1)). Since
+Gamma(x+1)=x Gamma(x), F(x)=-1/2 log(pi (x+1/4) W(x)^2).
+Thus G(x)=(x+1/4)W(x)^2 is strictly increasing. For s=2l and n=2k,
+R_s=W(l)/W(l+k), so G(l)<G(l+k) gives
+R_s^2<(s+n+1/2)/(s+1/2), hence M_s>s+1/2.
+Continuity at x=0 covers l=0. If r=floor(m)+1 and
+s=2 ceil(r/2), then s>=r>m, so m<M_s and the original coefficient
+bound follows. The literal original assertion is therefore prior-implied
+by Chen–Qi (2005), not a new solution to an open problem.
+
+The exact finite enclosure (1), parity-sensitive minimum and sharp
+attainment remain correct companion results. They follow from the finite
+product comparison in this manuscript and are sharper than the single
+lower bound needed from Chen–Qi. This bounded review has not established
+the literature novelty of that stronger companion, so it remains
+supporting mathematics rather than a countable original solution.
+The general coin-flipping degree question (MO 448538) and Li--Tan's
+universal Bernstein constant/Polya arity are separate scopes.
 No verified-solution increment is claimed.
