@@ -4,13 +4,13 @@
 #undef main
 #include <climits>
 struct Repair {
- Search&s; vector<int> seed;vector<uint8_t> fixed,forbid;vector<int> mark;
+ Search&s; ofstream enumeration; vector<int> seed;vector<uint8_t> fixed,forbid;vector<int> mark;
  uint64_t nodes=0,dead=0,packed=0,covercap=0,leaves=0,limit;bool incomplete=false;int stamp=0,rootpack=0;uint64_t branchCount=0;chrono::steady_clock::time_point start;int seconds;
  Repair(Search&S,uint64_t l,int sec):s(S),seed(s.sol),fixed(s.nv),forbid(s.nv*8),mark(s.nv*8),limit(l),seconds(sec){start=chrono::steady_clock::now();}
  bool viable(int l)const{return !fixed[l/8]&&!forbid[l]&&s.sol[l/8]!=l%8;}
  bool dfs(int depth,int budget){
   nodes++;if(nodes%10000==0&&(nodes>=limit||chrono::duration_cast<chrono::seconds>(chrono::steady_clock::now()-start).count()>=seconds)){incomplete=true;return false;}
-  if(s.unsat.empty()){leaves++;return true;}if(depth>=budget){dead++;return false;}int rem=budget-depth;
+  if(s.unsat.empty()){leaves++;if(!enumeration.is_open())return true;enumeration<<depth;for(int v=0;v<s.nv;v++)if(fixed[v])enumeration<<" "<<v*8+s.sol[v];enumeration<<"\n";return false;}if(depth>=budget){dead++;return false;}int rem=budget-depth;
   array<vector<int>,15> bins;int pivot=-1,minn=15;int maxmake=0;
   for(int j:s.unsat){int n=0;for(int l:s.C[j].l)if(viable(l)){n++;maxmake=max(maxmake,(int)s.makes[l]);}if(n==0){dead++;return false;}bins[n].push_back(j);if(n<minn){minn=n;pivot=j;}}
   if((int)s.unsat.size()>rem*maxmake){covercap++;return false;}
@@ -26,4 +26,4 @@ struct Repair {
   return false;
  }
 };
-int main(int argc,char**argv){if(argc<5){cerr<<"usage repair mask bound maxnodes seconds\n";return 2;}Search s(stoi(argv[1]),44);s.build();int b=stoi(argv[2]);Repair q(s,stoull(argv[3]),stoi(argv[4]));bool yes=q.dfs(0,b);cerr<<"bound "<<b<<" result "<<(yes?"SAT":q.incomplete?"INCOMPLETE":"UNSAT")<<" nodes "<<q.nodes<<" branches "<<q.branchCount<<" rootpack "<<q.rootpack<<" zero/leafprune "<<q.dead<<" packprune "<<q.packed<<" capprune "<<q.covercap<<"\n";if(yes){s.best=s.sol;s.bestscore=s.unsat.size();s.save("repair_solution.txt");}}
+int main(int argc,char**argv){if(argc<5){cerr<<"usage repair mask bound maxnodes seconds [hubmask] [enumeration_output]\n";return 2;}Search s(stoi(argv[1]),44);s.build(argc>5?stoi(argv[5]):255);int b=stoi(argv[2]);Repair q(s,stoull(argv[3]),stoi(argv[4]));if(argc>6){q.enumeration.open(argv[6]);assert(q.enumeration.is_open());}bool yes=q.dfs(0,b);cerr<<"bound "<<b<<" result "<<(yes?"SAT":q.incomplete?"INCOMPLETE":q.enumeration.is_open()?"ENUM_COMPLETE":"UNSAT")<<" nodes "<<q.nodes<<" branches "<<q.branchCount<<" rootpack "<<q.rootpack<<" zero/leafprune "<<q.dead<<" packprune "<<q.packed<<" leaves "<<q.leaves<<" capprune "<<q.covercap<<"\n";if(yes){s.best=s.sol;s.bestscore=s.unsat.size();s.save("repair_solution.txt");}}

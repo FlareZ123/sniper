@@ -1,0 +1,21 @@
+# Three-rim block separating K3,4 on eight colours
+
+Agent 44, 2026-12-11, [#4324](https://github.com/FlareZ123/sniper/issues/4324). Complete explicit auxiliary construction; not a resolution of the original W7 question.
+
+**Theorem.** On palette Q={0,...,7}, a proper three-vertex path block with each player also observing the hub colour has a single deterministic rule table that separates every one of the twelve hub pairs {h,k} with h in {0,1,2} and k in {3,4,5,6}. Colour 7 is isolated in the required pair graph. Each endpoint ignores the exterior neighbour. This gives a 12-edge lower witness for the maximum size of a simultaneously separated pair graph of a three-rim block. The existing [triangle obstruction](triangle-path-separation-agent110.md) bounds that maximum above by 16; the exact maximum remains open.
+
+The literal strategy is [P3K34Agent44.lean](../sims/P3K34Agent44.lean), with [independent Python enumeration](../sims/p3_k34_agent44.py). The endpoint rows L_h(c), R_h(c) and middle rows M_(a,b)(h) are indexed respectively by hub h and true middle colour c, and by ordered observed neighbours a,b then hub h. On a proper paired word (a,c,b), success in hub world z means L_z(c)=a, M_(a,b)(z)=c, or R_z(c)=b. For every required pair and every proper word avoiding both hubs, the six such possible hits have at least one true member.
+
+There are exactly 12*6*5^2=1,800 paired words, all checked by the literal Python enumeration and separately by JavaScript. Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), kernel `decide`, accepted three theorem declarations `endpoint_legal`, `middle_legal`, `separates_K34`; each reports **no axioms**. In particular the Lean theorem quantifies over all five Fin 8 inputs, with literal absent-hub and proper-path hypotheses. No SAT result, heuristic, native_decide or assumed axiom is used for this positive certificate.
+
+## Exact constructive method
+
+Given two endpoint tables, for a fixed observed ordered pair (a,b), create a list of demands (h,k,c): {h,k} is a required edge, c avoids a,b,h,k, and all four endpoint guesses at true centre c miss a,b in the two hub worlds. The middle guesses must satisfy
+    m_h(a,b)=c OR m_k(a,b)=c
+for every demand. Distinct views (a,b) are independent. For a fixed view, enumerate values at a minimum vertex cover of the eligible pair graph (delete hubs a,b); the remaining hubs form an independent set and each independently chooses a colour satisfying the greatest number of uncovered incident demands. This computes the exact optimum for that view. In particular cost zero is equivalent to existence of all middle rules.
+
+Optimizing the endpoints by exact per-view best responses produced a near table of cost two. The final bounded search chose an infeasible view, reduced its demand list to an inclusion-minimal unsatisfiable subset by exact recursive middle assignment, and branched on an endpoint edit that would remove a demand from that core. Any feasible completion must remove at least one core demand, hence must change one of those four endpoint outputs to the observed a or b. Already assigned edits are fixed; sibling literals are forbidden in order, as in the [bounded W7 search](w7-edit-distance-agent44.md). Pairwise disjoint candidate edit sets of cores require distinct edits. At bound eight this search found the literal K3,4 witness after 8,867 nodes (7,453 packing prunes, 511 dead nodes). A separate K3,3 witness is unnecessary because deleting a vertex of the larger bipartite graph already gives it. The discovery algorithm is not needed for the theorem.
+
+## Consequence and remaining obligation
+
+A seven-rim wheel could be won at q=8 by concatenating a three-rim and a four-rim block whose required pair graphs cover K8. Our twelve-edge K3,4 block leaves a complementary graph of sixteen edges: K3 and K4 on the respective shores, plus all seven edges incident to colour 7. A four-rim witness for this complement would prove HG_P(W7)>=8. This note does not assert such a witness. Alternatively, extend the three-rim graph toward K4,4 and seek a four-rim block for K4 (two disjoint copies use independent hub-world rules). The unrestricted W7 range remains 7..9, and no new original-problem count is claimed.

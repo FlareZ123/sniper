@@ -33,10 +33,11 @@ struct Search{
   for(int s:sub){int a=min(h^s,k^s),b=max(h^s,k^s);if(a<h ||(a==h&&b<k))return false;if(a==h&&b==k){for(int i=0;i<7;i++){int x=w[i]^s;if(x<w[i])return false;if(x>w[i])break;}}}return true;
  }
  void add(int h,int k,const A&w){if(!canonical(h,k,w))return; Clause z;for(int i=0;i<7;i++){z.l[2*i]=lit(h,i,w[(i+6)%7],w[(i+1)%7],w[i]);z.l[2*i+1]=lit(k,i,w[(i+6)%7],w[(i+1)%7],w[i]);}C.push_back(z);}
- void build(){A w;for(int h=0;h<8;h++)for(int k=h+1;k<8;k++){
+ void build(int hubmask=255){assert(hubmask==255||sub.size()==1);A w;for(int h=0;h<8;h++)for(int k=h+1;k<8;k++){
+  if(!(hubmask>>h&1)||!(hubmask>>k&1))continue;
   bool skip=false;for(int s:sub){int a=min(h^s,k^s),b=max(h^s,k^s);if(a<h||(a==h&&b<k))skip=true;}if(skip)continue;
   auto go=[&](auto&&self,int i)->void{if(i==7){if(w[6]!=w[0])add(h,k,w);return;}for(int c=0;c<8;c++)if(c!=h&&c!=k&&(i==0||w[i-1]!=c)){w[i]=c;self(self,i+1);}};go(go,0);
- }assert(C.size()*sub.size()==2187360);for(uint32_t j=0;j<C.size();j++)for(int i=0;i<14;i++)occ[C[j].l[i]].push_back(j*16+i);reset();best=sol;bestscore=unsat.size();cerr<<"clauses "<<C.size()<<" vars "<<nv<<" initial "<<bestscore<<" literal "<<bestscore*sub.size()<<"\n";}
+ }if(hubmask==255)assert(C.size()*sub.size()==2187360);else{unsigned k=__builtin_popcount((unsigned)hubmask);assert(C.size()==k*(k-1)/2*78120u);}for(uint32_t j=0;j<C.size();j++)for(int i=0;i<14;i++)occ[C[j].l[i]].push_back(j*16+i);reset();best=sol;bestscore=unsat.size();cerr<<"clauses "<<C.size()<<" vars "<<nv<<" initial "<<bestscore<<" literal "<<bestscore*sub.size()<<"\n";}
  void unadd(int j){auto &c=C[j];assert(c.pos==-1);c.pos=unsat.size();unsat.push_back(j);for(auto l:c.l)makes[l]+=c.weight;}
  void unremove(int j){auto &c=C[j];assert(c.pos>=0);int p=c.pos,back=unsat.back();unsat[p]=back;C[back].pos=p;unsat.pop_back();c.pos=-1;for(auto l:c.l)makes[l]-=c.weight;}
  void reset(){fill(makes.begin(),makes.end(),0);fill(breaks.begin(),breaks.end(),0);unsat.clear();for(int j=0;j<(int)C.size();j++){auto &c=C[j];c.sat=0;c.pos=-1;c.weight=1;for(int i=0;i<14;i++){auto l=c.l[i];if(sol[l/8]==l%8)c.sat|=1u<<i;}if(!c.sat)unadd(j);else if((c.sat&(c.sat-1))==0)breaks[c.l[__builtin_ctz(c.sat)]]++;}fill(last.begin(),last.end(),-1000000000);}
@@ -65,4 +66,4 @@ struct Search{
   if((int)unsat.size()<bestscore){bestscore=unsat.size();best=sol;lastbest=step;cerr<<"BEST "<<bestscore<<" literal "<<bestscore*sub.size()<<" step "<<step<<"\n";save(p);if(bestscore==0)break;}
  }cerr<<"DONE "<<step<<" best "<<bestscore<<" literal "<<bestscore*sub.size()<<"\n";}
 };
-int main(int argc,char**argv){if(argc<5){cerr<<"usage: search subgroup_bitmask seed seconds output [restart] [noise_per_mille] [policy] [load]\n";return 2;}Search s(stoi(argv[1]),stoull(argv[2]));s.build();if(argc>8)s.load(argv[8]);s.run(stoi(argv[3]),argv[4],argc>5?stoi(argv[5]):50000,argc>6?stoi(argv[6]):10,argc>7?stoi(argv[7]):1);}
+int main(int argc,char**argv){if(argc<5){cerr<<"usage: search subgroup_bitmask seed seconds output [restart] [noise_per_mille] [policy] [load]\n";return 2;}Search s(stoi(argv[1]),stoull(argv[2]));s.build();if(argc>8)s.load(argv[8]);s.run(stoi(argv[3]),argv[4],argc>5?stoi(argv[5]):50000,argc>6?stoi(argv[6]):10,argc>7?stoi(argv[7]):1);return 0;}
