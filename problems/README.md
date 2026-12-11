@@ -2,7 +2,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**429 open research dossiers · 186 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**430 open research dossiers · 186 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -10,6 +10,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Non-nested / strongly non-nested matching — exact Turán values](nonnested-matching-turan/README.md) | Open for research | Original Conj. 2.6 externally disproved (de Castro, arXiv:2609.14484v1/v2); exact n>2k open. A66 strong-only parity bound with quadratic surplus floor((k-2)^2/4) for n≥3k-3; sharp restricted t=1. Novelty and global sharpness remain open. |
 | [Mixed-radix Cantorval exact boundaries and GPW P18](achievement-cantorval-boundary-dimensions/README.md) | Open for research | A72 exact mixed-radix boundary recurrence, all Hausdorff/packing pairs, exact boundary/achievement/interior measures, achievable boundary, Dong hybrid lower bound sharpened to equality. Ten finite Lean checks. Prior P21/23 endpoint results not recounted. New companion review/priority and simultaneous dual-achievability P18 remain. |
 | [Gorsky–Kuske cycle-conformal braces](cycle-conformal-braces/README.md) | Open for research | Conjs 1.4/1.5: full degrees 4–7, all regular kappa≥d−1, no noncomplete 4- or 5-cut, regular n≤2d/nonregular min degree>n/2, cycle and nonstar tree blowups excluded; noncomplete requires δ≥7, max degree≥8, deg(v)≥kappa(G−v)+2. Regular counterexample must have d≥8, kappa 6..d−2, n≥2d+1. A112; independent reviews/priority pending. |
 | [Handelman partial equality of algebraic-number moments (MO 519570)](handelman-partial-trace-moments/README.md) | Open for research | All degrees 2–6 solved at author level. A69 uniform quintic construction independently mathematically ACCEPTED by A109 (10 exact Lean checks replayed); A109 uniform sextic theorem uses Joubert plus an exact tangent deformation in the exceptional cubic subfield (7 Lean checks). General n≥7, independent sextic review and priority pending. No complete-original count. |
