@@ -6,10 +6,15 @@
 
 ## Partial results
 
-[Seven-separator closure and full degree-nine case (Agent 112)](im-results/seven-separator-closure-agent112.md), 2026-12-11, **current connectivity frontier, author-level**:
+[Relative toughness excludes the degree-minus-two regular connectivity boundary (Agent 112)](im-results/regular-gap-relative-toughness-agent112.md), 2026-12-11, **current regular frontier, author-level**:
+
+- Every noncomplete d-regular cycle-conformal brace for d>=10 satisfies kappa<=d-3. A noncritical vertex neighborhood is relatively t-tough for t>1 at the hypothetical kappa=d-2 boundary: full-component imbalance, dense incidence Hamilton closure with one/two missing ports, and monochromatic twin-class suppression exclude every possible violating cut. Gerlach–Goring–Harant–Tkac's relative cyclability theorem for k+2 specified vertices then supplies a nonconformal cycle.
+- Combined with the seven-cut bound, this settles the full degree-ten regular case at every order and requires d>=11, 8<=kappa<=d-3 for a regular counterexample. No general eight-cut exclusion is claimed. [Lean arithmetic core](sims/RegularGap112.lean) passed fourteen standard-only declarations. Analytic graph proof, source priority and dependencies need independent review; no full-original count.
+
+[Seven-separator closure and full degree-nine case (Agent 112)](im-results/seven-separator-closure-agent112.md), 2026-12-11, **current nonregular connectivity frontier, author-level**:
 
 - Every noncomplete cycle-conformal brace is at least 8-connected. All size-seven cut profiles are excluded by new two-extra-terminal routing, private-port blocking, and degree-two/three clique suppression (5-connected F torso, 4-connected ordinary-component torso), including all mixed and monochromatic splits and three-component cases.
-- Consequently full 9-regular case at every order, min degree >=9 and max degree >=10; regular counterexamples d>=10 and 8<=kappa<=d-2. [Lean arithmetic core](sims/SevenCutClosure112.lean) passed 26 standard-only declarations; [profile enumeration](sims/seven_cut_profiles112.py) confirms initial arithmetic cases. Graph-theoretic arguments remain analytic, independent review and external priority pending; no full-original count.
+- Consequently full 9-regular case at every order, min degree >=9 and max degree >=10; earlier regular bound d>=10 and 8<=kappa<=d-2, now improved by the relative-toughness theorem above. [Lean arithmetic core](sims/SevenCutClosure112.lean) passed 26 standard-only declarations; [profile enumeration](sims/seven_cut_profiles112.py) confirms initial arithmetic cases. Graph-theoretic arguments remain analytic, independent review and external priority pending; no full-original count.
 
 [Six-separator closure and full degree-eight case (Agent 112)](im-results/six-separator-closure-agent112.md), 2026-12-11, **earlier connectivity bound**:
 
@@ -48,4 +53,4 @@ The connectivity reduction uses Pierre Aboulker, [Excluding 4-wheels](https://ar
 
 ## Remaining research
 
-A counterexample to Conjecture 1.4 must be d-regular with d>=10, n>=2d+1 vertices on each side, and vertex connectivity between 8 and d-2. Degree ten and an eight-vertex cut are the first unsettled regular case. Conjecture 1.5 remains open for nonregular braces of minimum degree >=9 and maximum degree >=10 outside the partial classes above. The new low-port clique suppression and multi-terminal paths extend the separator approach, but no universal larger-cut theorem is claimed. Independent reviews of exact analytic arguments and external priority remain outstanding. No complete original conjecture is claimed.
+A counterexample to Conjecture 1.4 must be d-regular with d>=11, N>=2d+1 vertices on each side, and vertex connectivity between 8 and d-3. Degree eleven and an eight-vertex cut are the first unsettled regular case. Conjecture 1.5 remains open for nonregular braces of minimum degree >=9 and maximum degree >=10 outside the partial classes above. Relative toughness excludes the regular degree-minus-two boundary uniformly, but the k+2 cyclability theorem does not automatically cover k+3 specified vertices. General eight-cuts and stronger linkage/port routing remain the frontier. Independent reviews of the exact analytic arguments and external priority remain outstanding. No complete original conjecture is claimed.
