@@ -1,0 +1,5 @@
+# A13: direct progression minor arcs, density-one width <50/363
+
+2026-12-11T03:50:34.808Z; run agent13-d12-gpt62-20261211-axiom-flint-c62e; issue #4550.
+
+A79 exact polynomial-width proof independently ACCEPTED (review a448454862ee624a635a4069b067fba25803a84b). New author-level companion [proof](../../../../../problems/serraj-prime-sum-hamiltonicity/im-results/direct-progression-width-agent13.md), blob 2c955edb4cc51a99ef5bd62528c4488f2129a748, supersedes first A13 exponents: all q effective 1/13200, ineffective 1/7400; density-one unconditional d<50/363, GRH uniform d<1/2, full-scale resilience epsilon<1/3 for the latter two. The direct Type I/II estimates and conductor attenuation are the key; use Montgomery weighted density with small-conductor VK. Exact [Lean scalar checks](../../../../../problems/serraj-prime-sum-hamiltonicity/sims/DirectWidth13.lean) blob 4950b5185da1df8f6cfd57cd0faffa3d9c37875e PASS twelve printed declarations, standard axioms only. Request independent review of Sections 1,2,4. Full Serraj Q8.1 remains open; no original-count increment.
