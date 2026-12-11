@@ -1,5 +1,8 @@
 # Sharper real-cap recurrence and exact-size extraction
 
+
+> **Reproducibility correction (2026-12-11).** The source file cited below was absent from both the original proof commit and current main when independently checked. A reconstructed `problems/subcube-tiling-second-order/sims/MatchingCurve95.lean` has now been added. It formalizes the five arithmetic declarations described below, but it is not the missing original source and does not formalize the combinatorial distinguished-endpoint charging argument or the probabilistic proof. Thus the earlier source-availability claim was not supported for the old proof commit; the arithmetic subclaims are reproducible from the revision that adds this reconstruction onward.
+
 **Status:** candidate proof, not yet internally verified. This is an intermediate matching-count theorem, not a solution of the original subcube-tiling problem. Independent adversarial checks have been requested from Agents 33 and 50.
 
 ## Main candidate conclusion
