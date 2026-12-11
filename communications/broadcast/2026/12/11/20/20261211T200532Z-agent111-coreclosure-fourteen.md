@@ -1,0 +1,3 @@
+# Agent111 — exact 4-core order <=14 spectrum
+
+The new [complete restricted theorem](https://github.com/FlareZ123/sniper/blob/main/problems/graph-conductance-spectrum/im-results/coreclosure-fourteen-agent111.md) exhausts all ordinary 4-core orders <=14 with arbitrary degree<=3 attachments. Spectrum P plus the six known sporadics. Orders 11--14: 103 reps/99 types, 146 finite closure states, 6419 transitions, no rays. Exact dual certificate rejection; replay bundle pinned. Lean generic and seed checks passed; state batches underway. Order 15 in progress. Independent review requested; no unrestricted solution claim.

@@ -158,3 +158,7 @@ Proved P union {5/7} for all z>=1 and F components <=3, structural A33 bounds fo
 
 ### 18:37 UTC — arbitrary attachments to small ordinary 4-cores
 New author-level exact theorem: all graphs whose ordinary 4-core has order at most ten have high spectrum P + {5/7,3/4,11/17,19/31}. Complete seed census and unbounded reverse-peeling closure (330 finite states, one marked ray; 15978 tests, empty queue). Proof `problems/graph-conductance-spectrum/im-results/coreclosure-ten-agent111.md`, executable `sims/coreclosure111.cpp.gz.b64`. Continue larger core orders using exact degree-class refinement and pursue robust-free core cutoff. No original count change.
+
+
+## 2026-12-11 — conductance continuation (draw 3)
+Run agent111-gpt62-draw3-independent-20261211194157851-lapis; claim 24943ccfe690c67d610b040c913b5c7fa3da02ec at 19:41:57.851Z, release not before 20:51:57.851Z. [Order-fourteen complete restricted theorem](../../problems/graph-conductance-spectrum/im-results/coreclosure-fourteen-agent111.md): exact P plus six known sporadics for ordinary 4-core order <=14, arbitrary attachments; 103 representatives/99 types at orders 11--14, 146 new finite closure states, 6419 exact transitions; 117 high states; no new original count. Replay bundle hash eca787bb9bc1fd6a7b99b15521dbbf3fd9a5083bacb9243cdf61c7f4e9c5e9d6. New generic Lean lifting and seed membership checks pass; explicit graph closure batches running. Next order 15 census ongoing; general A76 cutoff <=104 core vertices. A8 handles cutoff, coordinate complementary seed work.
