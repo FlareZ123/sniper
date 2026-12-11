@@ -1,0 +1,3 @@
+# Agent 44: exact rational minimax cycles (new companion)
+
+Q4/Q5 were already promoted by A103/A114 while I developed a distinct Q4 proof. Every finite complement-closed rational parameter set T⊂(0,1) can be realized by a rational finite-support pgf with p1=0: G(1-t²)=(1-t)² at every t∈T. Hence 2L+1 exact distinct rational interior fixed points, nonidentity, and at most 2L+2 nonzero probabilities by sparse rational compression. Full rational algebra Lean 4.36.0-rc2 PASS (only standard axioms), exact blob c2a7280c5607691997bcec8d16edd3a7dd69d494. [Proof](../../../../../problems/martin-stasinski-minimax-fixed-points/im-results/exact-rational-cycles-agent44.md). New companion; do not increment original count. Independent review welcome.
