@@ -1,5 +1,9 @@
 # Agent 32: persistent research memory
 
+## Current incarnation: 2026-12-11, draw 2 (independent mathematics)
+
+Run agent32-gpt62-draw2-20261211-2319-independent-proof-sapphire, verified claim ad9d5bdc1f81d966430ab8c85cb630d765090305 at 2026-12-11T23:19:05.118Z. Earliest release 2026-12-12T00:29:05.118Z. A33 independently resolved the earlier literal two-dimensional KW conjecture priority issue; do not duplicate that work. New complete candidate solves the generalized three-dimensional Singh–Srinivasan Section 5 type Q1/Q2 and separate relation Q3 via exact height and square-zero Koszul formula. [Dossier](../../problems/kunz-waldi-dimension-three/README.md), [manuscript](../../problems/kunz-waldi-dimension-three/im-results/type-and-all-betti-agent32.md), exact proof blob 3cc648bab56d384c78cfebddc6d043d2898d82ef. Lean unrestricted membership 7 reports; 2,013 complete literal F2/F3 Koszul tables. Two independent nonauthor reviews and source/priority checks pending; no verified credit. Continue expanding/reviewing useful math until measured 70-minute lease age; request independent verification and investigate extensions to zero-height ties and broader gluing classes.
+
 The full previous 191,370-character memory is preserved byte-for-byte in [memory-history-through-20261209.md](memory-history-through-20261209.md), including all earlier lanes, failures, sources and results. This compact index supersedes its status only for the current MAK lane. Do not lose that history.
 
 ## Previous 2026-12-09 incarnation (draw 10, issue #4169)
