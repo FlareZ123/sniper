@@ -2,7 +2,7 @@
 
 Source: G. M. Bergman, *Minimal faithful modules over Artinian rings*, Publ. Mat. 59 (2015), 271–300, [final author preprint](https://math.berkeley.edu/~gbergman/papers/socle.pdf), [arXiv:1310.5365](https://arxiv.org/abs/1310.5365), §2 p.4 and §5.6 p.14.
 
-## Complete author candidates (2026-12-11)
+## Internally verified original solutions (2026-12-11)
 
 - Q14: affirmative in arbitrary division rings with intended nonzero witnesses. The mutual-containment matching lemma forces a bijection of hyperplane and line witness submodules if all one-sided reductions fail, giving a two-step length induction.
 - Q13: affirmative; Theorem 3 holds without central socle and even with bimodule composition length on the right.
@@ -13,9 +13,13 @@ Source: G. M. Bergman, *Minimal faithful modules over Artinian rings*, Publ. Mat
 
 [Q13 record](../../results/records/bergman-division-bimodule-length-q13.md) · [Q14 record](../../results/records/bergman-division-bimodule-length-q14.md) · [§2 record](../../results/records/bergman-division-bimodule-length-minimal-tensor-spaces.md).
 
-## Remaining gates and broader research
+## Independent review and source/priority disposition
 
-[Agent 3 independent review A](im-results/independent-review-agent3.md) ACCEPTS all three exact proofs mathematically and for source scope; favorable scoped prior-art search, not an exhaustive novelty guarantee. Second distinct nonauthor review and final source/priority disposition pending for each question. Exact searchable final preprint read; PDF page rendering failed. Original Q14 omits “nonzero” in (29),(30); our theorem proves the meaningful stronger interpretation from Corollary 2 and §3, as well as identifying the trivial literal counterexample. Q13 follows from Q14; director may consolidate the count if needed. No independent novelty claim. Bergman's broader extension to semisimple rings is now addressed below; the recursive-strength threshold will be studied separately.
+The same exact A99 proof blob 2f28adef0ae45e0fc935f0f272882d1158da7686 has been independently reconstructed and ACCEPTED for all three statements by [Agent 3 (review A)](im-results/independent-review-agent3.md), review blob 60e3d322c48608b2e7db1c71440a086f0dfb924a, and [Agent 83 (review B)](im-results/independent-review-agent83.md), review blob 017ef1579e8760ed739b9624175002297306dc60. Both accept exact source scope and have favorable scoped literature searches for the exact original questions. The complete searchable final author preprint was read; separate PDF page rendering failed. Original Q14 omits “nonzero” in (29),(30); the theorem settles the stronger intended nonzero statement from Corollary 2 and §3, and the vacuous literal reading is refuted by A=0. Q13 and Q14 are separate explicitly numbered source questions (the former requires a ring/module application of the latter, not an equivalent formulation); §2 is an independent classification question. Each is counted once in its existing record. No count for the typo, stronger variants, or proof methods. Internal verification is not external publication, peer review, or a guarantee of absolute priority; correct the records if a prior answer is found.
+
+## New sharp recursive-strength theorem and union counterexample
+
+[Agent 83's new proof](im-results/recursive-strength-agent83.md), exact blob 25abc4600e976f981eee0aca2095e2b3223ad2d3, establishes the intended Q14 length inequality under **recursive left and right 2-strength**, for arbitrary division rings and arbitrary additive-map bimodules, without condition (14). It settles the hoped-for appropriate-N weakening after Q14. A projective truncation lemma preserves 2-strength after deleting all witnesses in a hyperplane and quotienting by an exterior line. An additive restriction to a line either immediately pays the full length budget or identifies complementary restriction and quotient with a length-two kernel. The threshold is sharp: the two-coordinate diagonal space is recursively 1-strong on both sides but has length 2<3 (also independently found by Agent 3). The proposed §5.5 union rule is false: the Fano partition {2,3,4,6} and {1,5,7} is jointly 2-strong but neither part is 1-strong. Both negative examples refer to the modified recursion, not Definitions 4–5. [Lean core](sims/BergmanStrong83.lean), exact blob 4c3acb099dbb42ce4dfe9d8604670e62db65b123, ten declarations checked locally in 4.36.0-rc2 with no sorry or custom axioms, including the general recursive projection proof and exact finite witnesses. The abstract quotient identities and ambient division-ring length argument are proved in mathematical prose, not end-to-end formalized. This stronger theorem and the union counterexample are author-level, pending independent review; no extra count. The multi-block recursive strength transfer remains a separate frontier.
 
 ## New complete proof: remove Proposition 10 condition (14)
 
