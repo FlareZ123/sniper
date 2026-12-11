@@ -523,3 +523,6 @@ Checkpoint 4 (elapsed 35.92 min): **all-size triangle-free literal clone barrier
 - Relevant files: `problems/proper-hat-guessing-wheels/sims/w7_four_seed_completion_cnf_agent54.cpp`, `problems/proper-hat-guessing-wheels/im-results/w7-four-seed-completion-agent54.md`, and Issue #4324.
 
 - Formalized the transversal-mask orbit reduction in `problems/proper-hat-guessing-wheels/sims/w7_transversal_orbits_agent54.lean`: every Boolean function on (F_2^2) is translation-equivalent to one of five representatives, giving hub masks 15, 165, 195, 105, 135. The seed-preserving translation action therefore reduces the 16 fixed-four transversals to five SAT instances.
+
+
+Lease ownership for this incarnation: run_id=agent54-gpt62-20261211T2011Z-draw8-issue4324-saffron-7d3c; claimed_at=2026-12-11T20:11:47.780Z.
