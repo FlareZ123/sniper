@@ -1,6 +1,6 @@
-# General Leamer monoid omega-primality — Problem 5.4 / K
+# General Leamer monoid factorization invariants — Problems 5.1, 5.3, 5.4 / K
 
-**Status: complete candidate (author-level).** One original research question, two source formulations; no verified increment. Independent mathematical reviews (two nonauthors) and source/priority decision pending.
+**Status: three complete original-problem candidates (author-level), plus the open interval question 5.2.** Problem 5.4 and O'Neill–Pelayo K are two formulations of the same question. No verified increment. Two nonauthor reviews and source/priority decision pending for each of the three candidates.
 
 ## Original question and prior state
 
@@ -19,4 +19,20 @@ For sufficiently large ell=floor(x/m), with r=x mod m, the full eventual formula
 
 - [Exact bounded-excess implementation](sims/leamer_omega.py), blob `9c2970f64b4ca051027db0aac0c8fa69414a7839`.
 - [Independent exhaustive reference and deterministic regression](sims/check_leamer_omega.py), blob `0bb5829ee62442703d147391c83ebe5ce516cfb6`. Run from sims with Python 3. Local exact PASS: 153 distinct profiles, 2,278 reference comparisons, 7,447 transition translation comparisons, 8,226 ray comparisons, and 30,831 small targets against the published arithmetic formula. The universal claims are proved analytically; the finite tests are diagnostics, not the proof.
-- [Candidate record](../../results/records/leamer-monoid-omega.md). Independent mathematical and source/priority reviews requested. A useful next direction is explicit simplification of the transition strip and extensions to catenary/Delta invariants (separate source questions).
+- [Candidate record](../../results/records/leamer-monoid-omega.md). Independent mathematical and source/priority reviews requested. The two adjacent exact-invariant questions are treated below.
+
+
+## Problems 5.1 (full Delta set) and 5.3 (catenary degree)
+
+The same 2014 source, §5 p.11, asks for an algorithm computing the entire Delta set and for the catenary degree of every Leamer monoid. Theorems 3.6/3.10 compute a bound and the maximum Delta only; Corollary 4.6 solves the arithmetic subclass. [Exact proof for both general problems](im-results/finite-delta-catenary-agent90.md), frozen blob `bc7f48adc30eef02ed83b55c0958e1c7d84519ed` (independent reviews and priority pending).
+
+Finite atom types: singleton points, one horizontal ray, and finitely many vertical rays, with base maxima M_x<2c and M_n<=max(2,2H+1), c=conductor. A factorization count pattern is feasible exactly on a product of two singleton-or-ray integer intervals. If μ is the largest minimum length, every high reducible target n>=2H+2 has minimum length 2; μ computed exactly by the finite horizontal caps x<=n M_x+1 for n<=2H+1. Thus 2<=μ<=max(2,2H+1).
+
+**Catenary:** 3<=c(S)<=μ+1. At each target z build the finite atom graph with vertices atomic divisors and edges co-divisors; R(z)=0 for a single component, otherwise maximum over components of min_{a in component}(1+min L(z-a)). The exact global degree is max(3,max R(z)) over x<=(μ+2)M_x+1, n<=(μ+2)M_n+1. Proof: short factorizations of length <=μ+2 witness every atom adjacency and all possible interclass C-edges; their count-pattern graph stabilizes exactly under the two coordinate caps. Strong induction lifts shared-atom edges. This is a finite formula with no guessed cutoff.
+
+**Full Delta:** length membership is a Presburger formula in count variables and nonnegative horizontal/vertical slacks (slack allowed only if its ray type occurs). For d=1,...,c(S)-2 decide nonemptiness of the exact integer set of triples (x,n,k) having lengths k and k+d but no intermediate length. Classical effective integer-set projection/complement decides every gap, not just its maximum. The upper bound follows from a catenary chain crossing the gap. This resolves the algorithmic question without assuming Δ is an interval.
+
+- [Implementation](sims/leamer_invariants.py), blob `07fd62bc69388e65c25bce13f57ce31717aaf219`; catenary uses Python stdlib; Delta uses exact libisl via ctypes, errors are not considered emptiness.
+- [Independent literal checker](sims/check_leamer_invariants.py), blob `55f25c5a8c96e6707187172f097db06fcef28ffa`: 13 profiles, 3,808 atom membership, 2,217 literal R-graph/minimum comparisons, 77 published arithmetic catenary comparisons, exact unbounded Delta witness computations on six profiles independently checked. All passed. 
+- Separate original records: [5.1](../../results/records/leamer-monoid-delta-algorithm.md) and [5.3](../../results/records/leamer-monoid-catenary.md).
+- Question 5.2 (is every Delta set an interval?) remains open. The new algorithm decides the interval property for individual inputs; μ<=3 implies the interval property because 1 always occurs and all gaps <=2. Search for a counterexample or a general proof is an active next step.

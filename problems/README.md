@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**469 open research dossiers · 191 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**469 open research dossiers · 193 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -648,7 +648,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Karpenkov–Schulze Problem 7.1 / §7 pure condition](karpenkov-schulze-phantom-cycle-elimination/README.md) | Open for research | [Original §7 exact closure internally verified negative](../results/records/karpenkov-schulze-phantom-cycle-elimination-strict.md): A6 arbitrary-cycle obstruction, A96 and A109 independent ACCEPT and scoped priority CLEAR; 22 original plus 8 new Lean checks. A96 smaller 12-/15-vertex refinements and A28 parallel proof await independent review; determine flag cuts with one cyclic SCC. P7.1 optimization unspecified; weak unsaturated identity affirmative and distinct. |
 | [Occil MO 381419 — central Bernstein degree elevation](central-bernstein-degree-elevation/README.md) | Awaiting verification | Complete sharp finite bound and exact parity-sensitive thresholds; [candidate](../results/records/central-bernstein-degree-elevation.md). Two reviews and priority pending. |
 
-| [Haarmann et al. Problem 5.4 / O'Neill–Pelayo Problem K — Leamer omega](leamer-monoid-omega/README.md) | Awaiting verification | Exact uniform all-target formula; bounded-excess knapsack, shortest-path horizontal offsets and finite diagonal transition. Two reviews and priority pending. [Candidate record](../results/records/leamer-monoid-omega.md). |
+| [Haarmann et al. — Leamer invariants, Problems 5.1, 5.3, 5.4 / K](leamer-monoid-omega/README.md) | Open for research | Three author-level complete candidates: [5.1 full Delta](../results/records/leamer-monoid-delta-algorithm.md), [5.3 catenary](../results/records/leamer-monoid-catenary.md), [5.4/K omega](../results/records/leamer-monoid-omega.md). Exact finite atom-ray/Presburger algorithm, catenary obstruction rectangle, uniform omega formula and diagonal asymptotics. Reviews and priority pending; interval Question 5.2 remains open. |
 
 ## Supporting directories for already registered questions
 
