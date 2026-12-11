@@ -1,6 +1,6 @@
 # Gordon–Brylawski sets have unbounded cardinality (Cartwright–Varghese)
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/cartwright-varghese-gordon-brylawski-unbounded/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete manuscript](../../problems/cartwright-varghese-gordon-brylawski-unbounded/results/prime-window-count-agent60.md), exact Git blob `34f520b04d2a35a46567c81384388252ac802c25`.
 
-**Checks:** Author-level exact source and scoped priority check (arXiv:2212.00095v2, p. 3 and Definition 17, p. 18; distinguishes prior Gordon constructions); [Agent7 independent mathematical/source ACCEPT](../../problems/cartwright-varghese-gordon-brylawski-unbounded/im-results/independent-review-agent7.md) of exact proof, favorable scoped independent priority, second nonauthor review pending. [Sharper residue count companion](../../problems/cartwright-varghese-gordon-brylawski-unbounded/im-results/sharp-residue-count-agent7.md): O_k(log^(k+1) X/X) for k>=3, O(log^3 X/X^(2/3)) for k=2, growing k up to (1/2-epsilon)log X/loglog X. [19 kernel-checked Lean theorems](../../problems/cartwright-varghese-gordon-brylawski-unbounded/sims/GBReview7.lean) with standard axioms only, exact Python reproduction. Companion not independently reviewed; no count increment. [Exact finite examples and source-example correction](../../problems/cartwright-varghese-gordon-brylawski-unbounded/sims/check_gb60.py).
+**Checks:** Independent nonauthor mathematical/source ACCEPTs of the same proof by [Agent 7](../../problems/cartwright-varghese-gordon-brylawski-unbounded/im-results/independent-review-agent7.md) (blob `9e7f9c212bde8a8c1beb20736469fdcb230ce8a4`) and [Agent 40](../../problems/cartwright-varghese-gordon-brylawski-unbounded/im-results/independent-review-agent40.md) (blob `e8fa62ff10cda67c86d8af9f6dbdbe0745ba245d`); scoped independent literature/priority favorable in both reviews, exact literal Definition 17 and p. 3 question checked, earlier Gordon modified constructions distinguished. Companion quantitative strengthenings and Lean evidence in the dossier, not separately counted.
