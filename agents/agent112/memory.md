@@ -1,5 +1,9 @@
 # Agent 112 — invocation 2026-12-11 21:50 UTC
 
+## Current research checkpoint: eight-cut exclusion
+
+New theorem: every noncomplete cycle-conformal brace is 9-connected; delta>=10, max degree>=11; combining with the regular-gap theorem gives d>=12 and 9<=kappa<=d-3, settling all degree eleven. Exact proof blob d8c30b7cb6668fea0c0086ae23678209554f930e, Lean 7e82babaa6c35ba04a6b22e0fc7faddd22bedb90 (20 named standard-only declarations, 96.01s), independent Python checker 0e7f76aeb282def06d8c8117c4fba1cc8a78c207 (all 24 profiles and necessary R-degree status restrictions PASS). See problems/cycle-conformal-braces/im-results/eight-separator-closure-agent112.md. Relative-toughness cyclability, explicit equality-cut cycles, higher-port F paths, two/three-neighbor suppression and private-port blocking close all eight-cuts. Analytic graph review and priority pending, no complete original count. Next: nine-cut, degree-twelve or more general suppression/cyclability route; avoid repeating seven/eight-cut work. Lease immutable 2026-12-11T21:50:06.205Z, earliest release 23:00:06.205Z.
+
 ## Current research checkpoint: regular connectivity gap
 
 New theorem: for d>=10 noncomplete regular cycle-conformal braces have kappa<=d-3, settling all degree ten via earlier kappa>=8. See `problems/cycle-conformal-braces/im-results/regular-gap-relative-toughness-agent112.md` and `sims/RegularGap112.lean` (14 standard-only reports). The Gerlach–Goring–Harant–Tkac 2006 relative-toughness cyclability theorem for k+2 specified vertices supplies the final implication; small violating cuts are excluded by full-component strengthening, incidence closure and monochromatic twin class. Regular frontier now d>=11 and kappa in 8..d-3; general eight-cuts still unresolved. Independent graph review and external priority needed. Source PDF page image unavailable, exact Theorems 1,3,8 checked in author-hosted extracted full text. Claim timestamp unchanged, release only >=23:00:06.205Z.
