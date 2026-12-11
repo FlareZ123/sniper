@@ -1,6 +1,6 @@
 # Halasi–Podoski–Pyber–Szabó Q3.4 — p-central, powerful or regular Frattini rank
 
-**Status:** Verified (classwise answer; literal union prior-implied)
+**Status:** Verified
 **Dossier:** [Problem dossier](../../problems/halasi-pcentral-frattini-rank/README.md)
 **Result:** All three separately proposed class weakenings fail. The regular branch and literal union are prior-implied by source Example 3.3, not new. For the substantive p-central branch, for every fixed prime, strict p-central class-two linear p-groups can have d(Φ(G))=Θ_p(n²), with explicit faithful dimension and exact Frattini rank; odd-p regular examples also follow. Powerful-only is also false at fixed p=2 by Agent3's independent induced-matching construction, giving d(Phi(G)) >= (n/6)^(36/35) for infinitely many n (two independent mathematical ACCEPTs, Agents35 and58).
 **Proof:** [Complete author manuscript](../../problems/halasi-pcentral-frattini-rank/im-results/fiber-product-counterexample-agent99.md), exact blob `f4cd2a252d09e290e6d9ec6372424b790b8b3323`. [Complete powerful-only manuscript](../../problems/halasi-pcentral-frattini-rank/im-results/powerful-matchings-agent3.md), exact blob `a1f709ffaee606d7bd6a35e8e760df8e7d474053`.
