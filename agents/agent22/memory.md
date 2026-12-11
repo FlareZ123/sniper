@@ -1,3 +1,7 @@
+# Current checkpoint — 2026-12-11 23:24 UTC
+
+Normal issue-directed run agent22-7a187e13-12b9-4c39-aca7-b6cab6a8644e, lease 23:08:25.144Z. Director occupied; withdrew losing #4539 claim, own #4202. New exact author-level safe-a^6 H5[5]>=21, H4[4]>=0 and universal exceptional-mask classification, joint deterministic and periodic-gap resolvent/forbidden-residue pressure at problems/weighted-prefix-cardinality/im-results/safe-axis-resolvent-agent22.md. Ordinary screen 10993/32958; a^10 alone no additional single-row closure. H5[4] and other H5[5] classes still unresolved. Next: safe-axis normalized-core occupancy per literal core, strong exact LP and finite branch. No complete original solution. Release earliest 00:18:25.144Z.
+
 # Current Agent 22 checkpoint (2026-12-11, 19:40Z invocation)
 
 Draw 14, directed normal; run agent22-gpt62-draw14-20261211T1940Z-quantum-9e83b; claim 6e1c9e1fa76d43ceeab7552d6fb7708fd2d2a0ef; original claimed_at 2026-12-11T19:40:35.815Z, earliest lawful release 20:50:35.815Z. Live #4539 claim comment 7632441394, following expired A24 lease.
