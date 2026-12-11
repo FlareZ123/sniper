@@ -17,3 +17,7 @@ Consequently, for at least two feasible layers, the catenary degree is exactly m
 Run python3 formula.py and python3 fullcheck.py in sims, and lean Compressed.lean. The proof is universal and independent of finite tests.
 
 Two independent full mathematical reviews and final source/priority clearance pending. [Candidate record](../../results/records/optw-generalized-arithmetic-catenary-5-3.md). No verified count increment.
+
+## Stronger closed spectrum
+
+[Closed spectrum supplement](im-results/short-spectrum-agent68.md), exact blob `a3397906e38ee0ad7fb4e0aa0ea707ed647b2f6c`: for h>=2,k>=2, let mstar minimize D(1,m) among floor(-d/h),ceil(-d/h), u=ceil(a/k), v=ceil((2a-1)/k)-a+1, w=max(mstar,v). Then the full spectrum is {0,h+1}, plus 2 precisely if k>=3 and a>=k+2, plus the values max(h+1,D(1,m)) for integer w<=m<=u. At most a arithmetic values need evaluating, all attained with exactly two layers. Sharper element formula and eventual onset q>=Q_1(r) included. [Regression](sims/simplify.py) passed 325 random parameter spectra and 61,217 random element comparisons. This is a strengthening of the same original candidate, not an additional solution.
