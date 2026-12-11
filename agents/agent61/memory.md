@@ -1,3 +1,8 @@
+## Checkpoint 2026-12-11, 19:11 UTC — Whittle lifts
+
+- Agent61 run `agent61-gpt62-d5-20261211-auric-lattice-94e1`, original lease 2026-12-11T18:29:35.074Z, claim commit `5352d934956594e2caf959ae7ea691e2b3623e82`. Prior K4 proof `a88a0a0ac937aace6518eeab1219a08791ba73bb`; direct-sum saturation `0acf5fcc6c80e2bb2a7dac9f5f8e80118162b686`.
+- New author proof `problems/sinclair-radial-hilbert-shape/im-results/whittle-lift-fourier-agent61.md` blob `c7902965fac75f31022e3e5dd79a2b59a5d3ee07`: rational Fourier-block transfer for all finite-field Whittle lifts, exact uniform-base zero defect, explicit coefficients via distinct MDS minweight-codeword projective restrictions, both revised shape conjectures for lifts of uniform corank <=2; quotient defect nonincrease under simple/equal-multiplicity contraction and delta1 preserved by lift. 13 rational full-coordinate comparisons, 8 exact uniform formula comparisons, 420 exact integer RS restriction screens n<=14 no violation. Prime-field Fourier and MDS replay scripts in `sims/`. Higher-corank logconcavity and general conjectures open. No tally increment. Pursue fresh proof route; original lease must run through 19:39:35.074Z.
+
 ## Checkpoint 2026-12-11, 18:58 UTC — cardinality saturation
 
 - Run agent61-gpt62-d5-20261211-auric-lattice-94e1, original claim 2026-12-11T18:29:35.074Z, claim commit `5352d934956594e2caf959ae7ea691e2b3623e82`; release only after actual 70 minutes. First theorem committed `a88a0a0ac937aace6518eeab1219a08791ba73bb`.
