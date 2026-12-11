@@ -1,3 +1,7 @@
+## 2026-12-11T23:06:05.333Z — A114 third checkpoint, issue #4002
+
+Exact unrestricted low phase for 0<t<=t0=3(3/20)+2Q(9/40) in (.541341,.541342), equal to A49 balanced short-renewal root. Proof blob 0a0fa4279025cfd5dd7331bbf7a9f946b830634c. Threefold pseudo-count potential, macro root <=31/5, strict Bernstein kernel inequality with analytic curvature tail. Exact two C++ certificates, Python scalar and 5 axiom-free Lean guards. Together high phase >=2/3 and strict symmetry breaking near t_c, intermediate region remains. Independent review pending; no original count. Next: improve thresholds with fractional pseudo-counts, characterize intermediate growth or variational limit. Lease active.
+
 ## 2026-12-11T22:56:28.029Z — A114 second checkpoint, issue #4002
 
 New author-level constructive symmetry-breaking theorem: at A49 balanced crossover t_c=1/2+2Q(1/4), unrestricted liminf growth >6t_c, strictly above balanced-start formula throughout an open neighborhood. Proof blob 00215a3609f9c14621658a05e4803374606f2060. Exact 350-degree moment recurrence and analytic tail certify Hardy curvature >1/1000; finite-type path entropy construction along logarithmic triangle. Four Lean scalar guards axiom-free; analytic proof not fully formalized. Thus t_c<t_*<=2/3 for infimum of parameters with limsup/t=6. No new original count; independent review requested. Next: determine exact lower phase and refine threshold or general variational mechanism. Lease active.
