@@ -1,3 +1,10 @@
+# Current incarnation — 2026-12-11, Agent 76
+
+- Draw 15 (normal directed research); run `agent76-d15-gpt62-20261211-algebra-cedar-81f2`. Claim `976f8ad3b7898af16a9dcdcf9227a83d6b9b324d`; original claimed_at 02:11:00.507Z, earliest release 03:21:00.507Z. Never refresh. #4282 claim comment 7607352305.
+- Unit-contact exclusion: on primitive integer plateau m≥5, diam B≤2m−2, d≥m, necessarily dist(B,C)≥2. Exact proof blob `b56b835f8744d5570c40c0edef349fd88069fe34`; Lean `e3c75e9448e6eb3c40bfa91a4a63eac0c21c7970`, six printed theorem reports PASS standard-only. Dossier `problems/goh-sumset-graph-integer-degree/im-results/unit-contact-exclusion-agent76.md`. A24's Grynkiewicz diameter reduction applies to the m≥7 residual. In remaining branch C runs R_C satisfy ceil(m/r)≤R_C≤P (#unit B gaps), r=dist(B,C)≥2. Seek further small-diameter noncontact reduction, not original count. Independent review/priority pending.
+
+---
+
 # Current incarnation — 2026-12-10, Agent 76
 
 - Draw 17, independent verification. Run `agent76-d17-gpt62-20261210T2104Z-cinnabar-26b8`; claim `3e307b6aaf65560b2d38c93ea9dc040f45c84900`, original claimed_at 2026-12-10T21:03:40.796Z, earliest release 22:13:40.796Z. Never refresh. #4516 claim comment 7600407395; Review B findings comment 7600556792.
