@@ -6,6 +6,14 @@ bounded-variable duals; splitting only c_i,z_i or adding all orientations.
 from anchor68 import *
 import sys,os,math
 
+# The centered trapezoid family gives (W-1)^3 <= 36(T-1/3)^2.
+# Round the cube-root cap upward to 1/1000; D bounds every shift from the anchor.
+def width_cap(T):
+    z=36*(T-F(1,3))**2
+    k=0
+    while F(k,1000)**3<z:k+=1
+    return min(F(k,1000),4*T-1)
+
 Model=BoxLP
 
 def box_data(node):return ([tuple(p) for p in node['graphs']],[tuple(map(F,b)) for b in node['center_slope_boxes']],[tuple(map(F,b)) for b in node['shift_boxes']])
@@ -153,7 +161,7 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--frontier',default='frontier.json');ap.add_argument('--box',type=int,default=-1);ap.add_argument('--target',default='73/200');ap.add_argument('--rounds',type=int,default=10);ap.add_argument('--limit',type=int,default=10000);ap.add_argument('--tight',type=int,default=2);ap.add_argument('--force-add',type=int);ap.add_argument('--out',required=True);ap.add_argument('--verify',action='store_true');ap.add_argument('--anchor-cuts',action='store_true');ap.add_argument('--allow-prefix',action='store_true');a=ap.parse_args();Model=AnchorBoxLP if a.anchor_cuts or a.box<0 else BoxLP;
     if a.box>=0:d=load_frontier(a.frontier);T=F(d['target']);node=d['frontier'][a.box]
     else:
-        T=F(a.target);M=2*T;D=4*T-1;node={'graphs':[[0,0],[1,1]],'center_slope_boxes':[[0,0,0,0],[str(-M),str(M),str(-M),str(M)],[str(-M),str(M),str(-M),str(M)]],'shift_boxes':[[0,0],[str(-D),str(D)],[str(-D),str(D)]],'cuts':[]}
+        T=F(a.target);M=2*T;D=width_cap(T);node={'graphs':[[0,0],[1,1]],'center_slope_boxes':[[0,0,0,0],[str(-M),str(M),str(-M),str(M)],[str(-M),str(M),str(-M),str(M)]],'shift_boxes':[[0,0],[str(-D),str(D)],[str(-D),str(D)]],'cuts':[]}
     if a.verify:verify(T,a.box,node,a.out,a.allow_prefix)
     else:run(T,a.box,node,a.out,a.rounds,a.limit,a.tight,a.force_add)
 if __name__=='__main__':main()

@@ -5,6 +5,37 @@ single witness on each directed edge and bound the whole signed walk by area.
 """
 from triangle_vertical68 import *
 
+# Add the eight exact symmetric trapezoid witnesses used by the profile
+# width argument. For h=j/20, the ramps have length 2h^2 and the plateau
+# height is h, so the exact Dirichlet energy is h^2/(2h^2)+h^2/(2h^2)=1.
+# Every horizontal/vertical orientation is retained in the branch tree.
+from fractions import Fraction as _F28
+
+def _orient_trapezoid28(g):
+    return sorted({
+        tuple(sorted(((_F28(1)-x if reverse else x, sign*y) for x,y in g)))
+        for sign in (-1,1) for reverse in (False,True)
+    })
+
+_base_graph_data28 = graph_data
+
+def graph_data():
+    anchor, base = _base_graph_data28()
+    out = list(base)
+    seen = {orientation[0] for orientation in out}
+    for j in range(2,10):
+        h = _F28(j,20)
+        a = 2*h*h
+        g = ((_F28(0),_F28(0)), (a,h), (_F28(1)-a,h), (_F28(1),_F28(0)))
+        energy = sum((y1-y0)**2/(x1-x0) for (x0,y0),(x1,y1) in zip(g,g[1:]))
+        assert energy == 1
+        orientations = _orient_trapezoid28(g)
+        if orientations[0] not in seen:
+            out.append(orientations)
+            seen.add(orientations[0])
+    return anchor, out
+
+
 class AnchorBoxLP(BoxLP):
     def robust_convex(self,P):
         n=len(P)
