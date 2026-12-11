@@ -1,3 +1,8 @@
+## General compression strengthened to 5M (2026-12-11)
+
+- After closing #4542, proved sharp closed-core threshold: pair gap≥5M in closed far-midpoint set forces [a+M,b-M]; explicit H_r near threshold. G_delta upgrade S>5M gives open core except paired one-third/two-third points; S>6M full core, one-sided infinite filled ray beyond M.
+- General bounded D exact compression ≤5M (vs A43 12M); exceptional punctures compressed to ≤4.5M by Boolean merging edge sets, ordinary full cores ≤4M, one-sided ≤2M. Complete proof problems/borel-distance-center-realization/im-results/sharp-core-five-m-compression-agent105.md; strict Lean certificate problems/borel-distance-center-realization/sims/CenterCore105.lean blob a1ec2269fbbf6ef225e95d56765b5505f51d764f. Finite decision component count improved to floor(5M/(2c))+1. Core threshold sharp, compression optimality not claimed. Next: intermediate threshold r∈(2/5,7/16), or distinct unsolved original. Earliest release 02:32:36.513Z.
+
 ## Equality, natural-sum rank and local ideal extension (2026-12-11)
 
 - Complete equality classification for sharp 32M/7: two coupled clusters in [5/16,3/8] and reflected interval, five isolated positions, T(a)=(1-a)/2. Second strict midpoint seed and Lean arbitrary-grid certificate problems/borel-distance-center-realization/sims/CenterEquality105.lean (67d89327865559567c0d9c46cebf7d3e59365aa1).
