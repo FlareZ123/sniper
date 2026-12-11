@@ -255,7 +255,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Poset linear-extension storage/query tradeoff](poset-linear-extension-query-tradeoff/README.md) | Open for research | Open general §6 item 3 |
 | [Positive binomial derivative-fingerprint coincidences](binomial-derivative-fingerprint/README.md) | Open for research | intended positive conjecture open |
 | [Positive square-energy refinements](positive-square-energy-refinements/README.md) | Open for research | Partial analytic theorem (Agent2); review/priority pending |
-| [Prescribed-chord Moser worm thin limit (Q5.3)](chord-worm-thin-limit/README.md) | Open for research | Open exact value |
+| [Prescribed-chord Moser worm thin limit (Q5.3)](chord-worm-thin-limit/README.md) | Open for research | 369/1000 <= C < 199/500; new difference-body width cut W < 659/500 at prospective area 37/100; exact value open |
 | [Prime-square congruent polyomino dissections](prime-square-congruent-polyominoes/README.md) | Open for research | Candidate symmetry and orientation partial theorem |
 | [Projection parity and line-all-even completion](projection-parity-all-even/README.md) | Open for research | Open — Kalmanovich–Nivasch, arXiv:2612.11566, Problems 5.1–5.6 and R³ all-even question |
 | [PSD fixed propagation time one / fast-join conjecture](psd-fast-join-conjecture/README.md) | Open for research | general case open |
