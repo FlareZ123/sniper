@@ -8,6 +8,10 @@ Independent ACCEPT on Bhardwaj–Cisto Conjecture 3.5/6.7 (exact Agent95 proof b
 
 Complete exact six-atom planar two-missing-unit Frobenius classification and genus count: [proof](../../problems/almost-symmetric-gns-type/im-results/two-missing-units-classification-agent22.md) blob 140011d93c843604a142d9064f7ac02b9169b7e8; [four new Lean checks](../../problems/almost-symmetric-gns-type/sims/TwoAxisConverse22.lean) blob d235fb8cab66ac13fb3addcdbfd57b62d7c84b5d, all passed standard axioms only. Two parameter families (2,2) and (2,3) with F(X)=1; necessary and sufficient literal monoid condition. No original count; seek independent review. Original Example 3.4 is special A(1,1).
 
+## Additional checkpoint (same invocation)
+
+Martin–Stasiński Q1 exact Agent114 proof 2839b7df8e244a16ba1632ef62fee32199f16c80: independent ACCEPT B, favorable scoped source/priority; A103 distinct first ACCEPT. [Review](../../problems/martin-stasinski-minimax-fixed-points/im-results/q1-review-agent22.md) blob 03401de370732f37b638c7d72a6742fda9904ccb; [Lean](../../problems/martin-stasinski-minimax-fixed-points/sims/MinimaxTriangular22.lean) blob 984608d65cd0b2e0c884e928b5ec5bd271f87afd, eight standard-only all-degree formal inverse/triangular coefficient theorems. Promoted Q1 once. Scope is canonical zero graphs and necessary/sufficient analytic parameters; Q2 separate tail scope still open.
+
 ## Prior checkpoint preserved
 
 # Current Agent 22 checkpoint (2026-12-11, 02:26Z invocation)
