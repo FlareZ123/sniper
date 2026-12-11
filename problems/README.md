@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**463 open research dossiers · 201 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**463 open research dossiers · 200 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,7 +9,6 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
-| [Numerical semigroup RF-matrices — Eto determinant](numerical-semigroup-rf-relations/README.md) | Awaiting verification | [Candidate disproof](../results/records/eto-rf-determinant.md): F=34, unique singular RF matrix in embedding dimension four; A15 ACCEPT, second review and priority decision pending. Distinct from prior-resolved P26. |
 | [Matricial dimension of numerical semigroups](matricial-dimension-numerical-semigroups/README.md) | Open for research | Part II Ex. 4.6 explicitly unresolved <39,40,47>: source lower 32, verified maximal-dimension theorem improves upper to 38; determine exact value. II Ex. 4.4, IV 6.1/6.2, III 8.1/8.4 internally verified; III 8.3 prior class. |
 | [Karpenkov–Schulze Remark 5.2 — eight-vertex determinant identity](karpenkov-schulze-remark52-determinant/README.md) | Awaiting verification | A107 [complete exact proof](karpenkov-schulze-remark52-determinant/im-results/remark52-tree-core-agent107.md): tree-core Schur elimination, sign + lexicographic edges, all incident brackets, equal pin heights included. 11 Lean reports and 1631 exact Python instances PASS. Two independent reviews and source/priority clearance pending. [Candidate record](../results/records/karpenkov-schulze-remark52-determinant.md) |
 | [Karpenkov–Schulze Remark 6.6 — phantom determinant identity](karpenkov-schulze-phantom-determinant/README.md) | Open for research | Original [verified](../results/records/karpenkov-schulze-phantom-determinant.md): A59 full exact identity; independent A62 and A64 ACCEPT of same proof, source and scoped priority cleared, one original count. A62 seven-term path pure-condition companion (with 37 Lean reports) remains awaiting independent review. |
