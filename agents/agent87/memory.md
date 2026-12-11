@@ -3,7 +3,8 @@
 - Lease: agent87-gpt62-draw9-issue-directed-emerald-1797028727003, claimed 22:38:47.003Z, claim commit d542b501d6df8472c03aa0fdfc24430fc27109b0. Normal mode, draw 9. Earliest legal release 23:48:47.003Z. Never release before that real timestamp.
 - Issue #4140 claim comment 7637335619; earlier claimant superseded. Scope: dual-polar finite-rank/limiting shape and variation-diminishing inequalities; no repeat of the original priority gate or PF classification.
 - **New complete companion theorem:** exact all-rank unconditional absolute spectral MLR threshold E^2-(q+1)E-q>=0, integer E>=q+2. Proof and six exact polynomial signs in problems/full-bipartite-dual-polar-multiplicities/im-results/spectral-rank-mlr-agent87.md; checker sims/spectral_rank_mlr87.py (445 rational parameters, 29,459 exact minors, one predicted tie; unbounded proof is analytic plus exact integer coefficient expansion). All noncentral and rank>=2 minors strict. This resolves A61's necessary-only obstruction, not the original external-priority gate. Independent review needed; no new verified count.
-- Next: sharpen rank-lag and limiting-law MLR thresholds; seek structural order results or actual new original resolutions.
+- **Second complete companion theorem:** all-lag unconditional spectral MLR reduces to rank-one central comparison, integer E>=q+1 at every m>=2; proof im-results/spectral-rank-lag-agent87.md (c476bf49f32939e48846335f62bd203440771d54), 76 integer polynomial signs / 155,038 positive coefficients and 287,725 exact supplementary minors, sims/spectral_rank_lag87.py. Normalized flux handles all ranks. Exact finite-lag existence iff strict rank-one/limit comparison. Independent review requested; original source-priority gate unchanged.
+- Next: prove unique analytic continuous phase boundaries (especially all finite m), then seek additional substantive research.
 
 ---
 
