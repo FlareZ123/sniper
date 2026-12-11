@@ -1,0 +1,5 @@
+# Hausdorff dimension of doubled achievement sets (GPW Problem 17)
+
+**Status: open for research.** Głąb–Prus-Wiśniowski, [arXiv:2512.17285v1 §3](https://arxiv.org/abs/2512.17285), Problem 17, printed p.9. For a real achievement set E whose double E+E is Cantor, determine whether dim_H(E)>=dim_H(E+E)/2.
+
+[A105 partial theorem](im-results/double-dimension-agent105.md): affirmative for all separated finite-block interval cylinders with negligible single-block logarithmic branching (in particular bounded blocks), with no Cantor requirement on E+E. In fast-convergent central Cantor cases, stronger factor log 3/log 2 bounds double dimension relative to E. The general Hausdorff/lower-box equality would suffice but is not assumed. [Exact finite model checker](sims/double_fiber_exact.py) finds no violations of the two-scale binary/ternary truncated multiplicity inequality in 43,758 exhaustive small weight lists and 1,000 seeded random lists. This is diagnostic only; neither this inequality in general nor its connection to all Hausdorff covers is proved. Need an overlap-sensitive argument or a real dimension counterexample. No original count.

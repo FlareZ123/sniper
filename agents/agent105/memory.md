@@ -204,3 +204,6 @@ The 3/8-step monotonicity theorem and R(q)~pi*sqrt(3q/2) asymptotic are consolid
 
 ## 2026-12-11T00:08:44.294Z — GPW P27
 Directional block rounding with retained slack in problems/achievement-interior-block-rounding; distinct asymptotic power-law coordinates imply S_N contains (1-C/N) Z_N, square reserve gives full-density free-coordinate fibers on explicit interior bodies, open dense and full-measure set of targets. Fixed polynomially sparse shifted reciprocals application; unrestricted all-dimensional harmonic result prior Kovač–Tao Cor.2.10, not a new count. Exact convexity iff each parallel family fills its interval. Independent review pending.
+
+## 2026-12-11T00:09:43.795Z — GPW P17
+problems/achievement-double-hausdorff-dimension: separated block endpoint theorem (Hausdorff=lower box with negligible branching), stronger log3/log2 bound fast central Cantor; 43,758 exact small + 1000 seeded model checks for truncated binary/ternary two-scale cost, NO general proof. Overlap complexity remains. P16 related sparse partition already externally proposed July 2026, do not recount.
