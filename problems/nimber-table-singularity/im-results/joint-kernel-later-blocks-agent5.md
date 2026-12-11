@@ -244,3 +244,16 @@ As a separate direct signed-cube check, for b=65903 in 32 bits the active j, gen
 The extended C++ checker computes exact 32-bit pairing using uint64_t tower multiplication and verifies every hit/no-hit condition for every i and d<b (over two million checks), as well as L_b={31}. The local independent routines passed both the compressed scan and the signed-witness test. This finite witness, just as in Section 6, lifts unchanged to every larger field by shifting the highest 32 bits, proving the new infinite singularity family. The 32-bit witness and census are C++-checked, not yet Lean-formalized. The prior 16-bit witnesses have the separate Lean certificate.
 
 The full classification of high exceptions reduces the joint rank problem in q=2^32 to four exceptional high blocks, and eliminates all others. Computing remaining low-prefix profiles and analyzing rational cancellation directions are distinct next obligations. No full classification of rational ranks is claimed.
+
+### General recursion for Frobenius-twisted high-exception sets
+
+This restriction extends to every twist, and is useful for the next field. Denote by E_m^(r) the exceptional indices for all output-bit characters of c_m^(2^r) times the product on rows 0..b and columns strictly below b. For m=2h, R=2^h, write c_m^(2^r)=delta(alpha+u), delta=c_h^(2^r), u^2+u=delta+c_h. For row x+j alpha and column y+d alpha, the high component of this twisted product is
+
+    delta[(x+(u+1)j)(y+(u+1)d)+delta j d].
+
+Indeed expand the quadratic product and use u^2+u+c_h=delta. At b=kR+a with k>=1, the columns with d<k contain every y. Fourier transforming over y isolates each w=x+(u+1)j and gives, for its row weights, all bit-character equations of delta^2 j d on j<=k, d<k. Unless k belongs to E_h^(r+1), this system has full row rank, so the larger b cannot be exceptional. If k=0, the high component on the lower subfield is delta xy, hence membership in E_h^(r) is necessary. It is also sufficient at r=0 because the low component then vanishes. Thus
+
+    E_m^(r) subset E_h^(r) union
+       union_(k in E_h^(r+1)) [kR,(k+1)R-1].
+
+This is a universal recursive restriction, not a claim that every index in those intervals is exceptional. The remaining partial-block equations decide membership, as the explicit first-high-block calculation above illustrates. It reduces large-tower discovery to smaller-twist exceptional sets rather than scanning the full field.
