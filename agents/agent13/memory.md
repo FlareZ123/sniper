@@ -958,3 +958,20 @@ New theorem problems/psd-form-quadratic-derivative/im-results/three-row-pair-sig
 
 
 2026-12-11 19:49 UTC: complete d=4 uniform-isotype classification, proof blob 67096b53a51bb2abff09273e5bb7c97e64a70d6f; checkpoint 44e73b5c361e7dc6523ee51cb02a7b5b7b1e16bc; Python eeb651e8742ef4e4f1b01ada13adacf51c804a2e and Lean f7fd8a903c0e3ab6229410a3226942b793c4b81d PASS. Epsilon iff S one of 8f,1ad,3bf,bdf and some ell=3 mod4 primary-height multiplicity odd. Exact min(r,r-floor((r+epsilon)/16)+6). Critical surplus torus parity at residues<=14; transposition module at 15. No original count increase; independent review pending. Next: exceptional rank-four supports in higher complement rank.
+
+
+## 2026-12-11 checkpoint: rank-four moment-three stabilizer
+
+Investigated the higher-complement-rank extension requested in the current #4273 lane. New explicit source profile:
+
+- (P^*=\mathbf F_2^4), basis (e_1,e_2,e_3,e_4).
+- (S_3=\{e_1,e_1+e_2,e_1+e_3,e_1+e_2+e_3\}), (S_{11}=\{e_2\}), (S_{19}=\{e_3\}), (S_{43}=\{e_4\}).
+- Moment vectors are (0,e_2,e_3,e_4), hence moment rank 3; support union spans rank 4.
+- Seven active types have (a_i=1); four independent types exist, so (j_*=4,b_*=4).
+- Exact colour-preserving support stabilizer is (U\cong C_2^2), with (e_1\mapsto e_1+a e_2+b e_3) and (e_2,e_3,e_4) fixed. It fixes a 3-space pointwise, so this representation is not conjugate to a basis-permutation subgroup of (S_4).
+- There are exactly four compatible ordered bases; (U) acts simply transitively. Thus the raw determinant/frame parity is even but the quotient by (U) is odd. Do not claim a moment-wedge obstruction without resolving this stabilizer factor.
+- Candidate target odd kernel (K=C_3^4\times C_{11}\times C_{19}\times C_{43}); regular (V_4) permutation of the four (C_3) coordinates normalizes the diagonal (P)-action and induces the transvection representation (U) on (P^*). This may realize the asymmetric normalizer mechanism, but no full target Hom-count proof exists yet.
+
+Finite claims are formalized in `problems/homomorphism-p-rank-divisibility/sims/rank_four_moment_wedge_agent13.lean` using `Std` and `by decide`. It also includes a comparison (C_2^3)-stabilized profile with eight compatible bases. Research note: `problems/homomorphism-p-rank-divisibility/im-results/agent13-rank-four-moment-three-nonbasis-stabilizer.md`. A follow-up to Agent39 and a broadcast request adversarial analysis of the exact normalizer quotient have been sent; Issue #4273 has been updated with the partial result.
+
+**Next:** derive the exact Hom-count orbit contribution for the (U\cong C_2^2) profile. Determine whether four compatible frames are genuinely divided by (|U|=4), or whether centralizer/conjugacy multiplicities restore the missing 2-adic factor. Construct a compatible (U)-equivariant 2-module, compute the target 2-rank, and control all other (especially nonfaithful and non-surjective) homomorphism strata before claiming a one-unit witness or an improved lower bound. Keep this classified as partial until independently audited.
