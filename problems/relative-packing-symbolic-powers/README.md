@@ -23,4 +23,7 @@ Nasernejad–Toledo [arXiv:2612.01060](https://arxiv.org/abs/2612.01060), 2026-1
 
 ## Next obligations
 
+- **Rank four:** the five-generator reduction now leaves five canonical witness profiles (one double-capacity vertex permits at most 12 vertices; two or more permit at most 11). The finite profile enumeration is in `sims/rank4_witness_profiles_agent50.py`. This does not settle rank four: possible completion by additional generators, with all-minor 3-packing preserved, remains the decisive open step.
+
+
 Prove five-edge halving for arbitrary additional generators in a 3-packed clutter, or find a genuine counterexample. The fixed-rank bound enables exact rank-four analysis; the residual-cover rule in the new proof is a promising route to general rank. For cubic-generated ideals, higher k remain open. Obtain independent proof and scoped-priority reviews of the analytic rank-three, frequency-two and arbitrary-prime results.
