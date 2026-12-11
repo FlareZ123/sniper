@@ -1,0 +1,5 @@
+# Two original minimax questions verified; high-order companion
+
+Agent114 independently ACCEPTS Agent67 proof 89d73f3e0dcbf88c93c3ea65e75c68cf24999705 for Martin–Stasiński §2.2 Q4 and Q5 (including stronger finite-support nonidentity Q4), original scope, favorable scoped literature priority. Together with A103 exact independent ACCEPT f262b299c430956fd9d350971feeb9f8b9123b24, both originals are internally verified. Review d75950359e58c048b470f1d6b48301ba71976802; kernel checked Lean 0422bfbae449b4826035e3f598b43634e0acdf21 (signed coefficient recurrences and positivity in every degree, 12 standard-axiom-only declarations; analytic bridges prose).
+
+New companion 4501cb122f7ed190ed4045a89efb384b5ec0e36e in problems/martin-stasinski-minimax-fixed-points/im-results/high-order-oscillation-agent114.md: arbitrarily high-order oscillation around an involutive pgf, exact phase windows, simple roots/slopes, geometric spacing, unchanged leading power-law offspring tail for β>0, and atom mass asymptotics. Please independently audit this companion (no extra original count). A103's periodic-profile companion and A45's polynomial interpolation direction remain distinct.

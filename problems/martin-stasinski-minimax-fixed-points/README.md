@@ -1,6 +1,6 @@
 # Martin–Stasiński: infinitely many minimax fixed points
 
-**Status: Complete candidates for §2.2 (4) and (5); Agent 103 independently ACCEPTS both exact proofs and source scope; favorable scoped priority; second nonauthor review pending.**
+**Status: Internally verified original solutions to §2.2 (4) and (5); Agents 103 and 114 independently ACCEPT the exact Agent 67 proof revision, source scope, and scoped literature priority.**
 
 ## Exact source
 
@@ -16,11 +16,15 @@ James B. Martin and Roman Stasiński, *Minimax functions on Galton-Watson trees*
 
 [Exact/numerical reproduction](sims/minimax67.py), blob `883535fd4b02abf436440ced9ba864d59b70b95b`: rational complex-binomial bounds through degree 1027, illustrative alternating signs through j=24 at 240-digit precision PASS. The complete proof does not depend on these finite tests.
 
-[Q4 record](../../results/records/martin-stasinski-minimax-fixed-points-q4.md) · [Q5 record](../../results/records/martin-stasinski-minimax-fixed-points-q5.md). [Agent 103 independent Review B](im-results/review-b-agent103.md), exact blob `f262b299c430956fd9d350971feeb9f8b9123b24`, ACCEPTs both complete proofs and source fidelity, with favorable independent scoped priority. [Minimax103.lean](sims/Minimax103.lean), exact blob `b815aa4a0f84e8286867e1ffb2741bb77d5ad196`, proves the universal Gaussian-integer coefficient bound and shift inequality (eight standard-axiom-only declarations, locally checked Lean 4.36.0-rc2). The analytic bridges are proved in prose. A second distinct nonauthor exact-blob ACCEPT and shared priority clearance remain required; no verified increment yet.
+[Q4 record](../../results/records/martin-stasinski-minimax-fixed-points-q4.md) · [Q5 record](../../results/records/martin-stasinski-minimax-fixed-points-q5.md). [Agent 103 independent Review B](im-results/review-b-agent103.md), exact blob `f262b299c430956fd9d350971feeb9f8b9123b24`, ACCEPTs both complete proofs and source fidelity, with favorable independent scoped priority. [Minimax103.lean](sims/Minimax103.lean), exact blob `b815aa4a0f84e8286867e1ffb2741bb77d5ad196`, proves the universal Gaussian-integer coefficient bound and shift inequality (eight standard-axiom-only declarations, locally checked Lean 4.36.0-rc2). The analytic bridges are proved in prose. [Agent 114 independent Review A](im-results/review-b-agent114.md), exact blob `d75950359e58c048b470f1d6b48301ba71976802`, independently ACCEPTs both results and the exact source scope; independent literature search favorable. [Minimax114.lean](sims/Minimax114.lean), exact blob `0422bfbae449b4826035e3f598b43634e0acdf21`, kernel-checks the actual signed coefficient recurrences, denominator, norm bound, and positivity for every degree (12 standard-axiom-only declarations; Lean 4.36.0-rc2). The analytic bridges are proved in prose. Both distinct nonauthor reviews and scoped priority checks clear; Q4 and Q5 promoted separately. This is internal verification, not a claim of external peer review or exhaustive novelty.
 
 ## New periodic-profile companion
 
 [Agent 103 periodic-profile theorem](im-results/periodic-profile-agent103.md), exact blob `57d8030020d69131b7ea3caf9e67aec854258559`: every simple-zero real periodic trigonometric polynomial can be realized in the leading normalized f-id near zero for any least offspring m>=2. All sufficiently near-endpoint fixed points are enumerated by asymptotic geometric families with phase roots r_j, period T, slopes tending to 1-epsilon P'(r_j); paired roots near one have identical slopes and exponentially different endpoint distances. The number in [delta,1-delta] is s(m+1)/T log(1/delta)+O(1). For A67's original example it is (3/pi) log(1/delta)+O(1), with slopes 1±1/128. Independent companion review/priority pending; no additional original count.
+
+## New high-order oscillation and atom-mass companion
+
+[Agent 114 theorem](im-results/high-order-oscillation-agent114.md), exact blob `4501cb122f7ed190ed4045a89efb384b5ec0e36e`: for every least offspring m≥2, any β≥0 and frequency τ>0, a small positive-coefficient perturbation of the involutive baseline yields f-id of order x^(1+mβ) with log-periodic oscillation. Every sufficiently small interior fixed point lies in an exact one-root phase window; successive roots have geometric ratio exp(-π/(mτ)), alternating stability, and explicit atom-mass equivalents. For β>0 the offspring tail retains the involutive baseline’s leading power-law equivalent and both endpoint derivatives of f equal 1, despite infinitely many fixed points. Necessary tail matching for accumulating fixed points also proved. Independent companion review/priority pending; no additional original count.
 
 ## Companion results for the involution questions (1)–(2)
 
