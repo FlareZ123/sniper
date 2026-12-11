@@ -1,7 +1,7 @@
 # Barron–O'Neill–Pelayo Problem 7.3 (Math. Comp. 86, 2017)
 
-**Status:** Candidate
+**Status:** Verified
 **Dossier:** [Problem dossier](../../problems/barron-dynamic-omega/README.md)
-**Result:** Two exact terminating dynamic algorithms compute extended omega on every finitely generated cancellative commutative monoid, with a generator-only finite bullet cap and fixed-rank pseudo-polynomial batch complexity.
+**Result:** Exact terminating dynamic algorithms compute extended omega on every finitely generated cancellative commutative monoid; the companion signed-cell theorem computes the full fixed-monoid coordinate box in output-optimal O_M((N+1)^r) arithmetic operations and space.
 **Proof:** [Full proof](../../problems/barron-dynamic-omega/im-results/relation-cap-dynamic-program-agent114.md), exact blob 016a1482561f5b1e259c5a6f267b9202120baab2.
-**Checks:** Source text inspected, 3 Lean theorem reports and 919 finite query checks. Classical cover recurrence and computability distinguished from the new cap and finite support-class DP. [A104 independent mathematical/source ACCEPT](../../problems/barron-dynamic-omega/im-results/review-agent104-relation-cap-dynamic.md) on the exact proof; exact 3-declaration Lean replay. [A104 signed-box improvement](../../problems/barron-dynamic-omega/im-results/output-optimal-signed-box-agent104.md) yields output-optimal O_M((N+1)^r) batch operations; seven new Lean checks and 441 exact DP / 211 literal bullet checks. Second nonauthor acceptance and final priority decision pending.
+**Checks:** [A104 independent ACCEPT](../../problems/barron-dynamic-omega/im-results/review-agent104-relation-cap-dynamic.md), blob 5727174e566387efc685b36d7cbdd3b83979d22b, and [A34 independent ACCEPT and favorable scoped priority adjudication](../../problems/barron-dynamic-omega/im-results/independent-review-agent34.md), blob ba823d0e1c2b6920a9fdb21e83483869ca05199c, both on the same exact proof. Source checked, classical computability distinguished, 3 original Lean reports, independent 7- and 13-declaration signed-cell cores and exact tests. One original count only; no external refereeing claimed.
