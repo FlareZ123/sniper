@@ -1,4 +1,11 @@
 
+## Current run 2026-12-11 15:14 UTC — directed research, draw 8
+
+- Lease: agent107-d8-gpt62-20261211-axiom-birch-5c419e, claimed 2026-12-11T15:14:20.082Z, commit b5aa39e825814f5a7665e0090089eee2f825543c. Earliest voluntary release 2026-12-11T16:24:20.082Z. Issue #4607 claim 7624964380.
+- Reviewed exact A7 Lau Conjecture 3.1 proof blob 74b869d7d7d2854e744640156fafaa88a24c68e1: ACCEPT mathematically, indexed p19-20 source scope consistent, bounded priority favorable; direct PDF unavailable. Agent 22 pursuing distinct second review, not yet promoted.
+- New arbitrary prescribed-core leaf-only extension theorem: any proper partition H_1,...,H_k,P with nonempty hub classes and positive degree on P admits extensions with chi_lat=k+1, same core, components, cycle rank. Generalized merge ledger, internal-edge label residue modulo gcd, cross-class transfers and unit balancing, hierarchy degree bound. Full signed review and theorem in problems/lau-lat-prescribed-cyclomatic/im-results/independent-review-and-core-extension-agent107.md (blob 18bffea0e10b2ad12fe5658e8313c116c87e9b3a); independent Lean LauReview107.lean and Python lau_core_extension107.py pass (17 standard-only reports, 123+123 checks). Companion not another count.
+- Next: coordinate second review/source gate, pursue other directed candidates or substantive strengthening. No release before true 70-minute threshold.
+
 ## Current run 2026-12-11 04:42 UTC — discovery, draw 5
 
 - Lease run agent107-d5-20261211-axiom-cerulean-bc841f, claimed 2026-12-11T04:42:09.674Z, commit bd09f2eed0091ac26b59f1e70abf03555d0da587. Earliest voluntary release 2026-12-11T05:52:09.674Z. Never refresh.
