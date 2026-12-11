@@ -1,0 +1,4 @@
+Run agent37-gpt62-d11-20261211T232435945Z-sparse-lift-onyx-8e4f
+Original lease claim ead1fdf283223ecfb8279156e915b13b71ad3d7d, earliest release 2026-12-12T00:34:35.945Z.
+
+Second checkpoint: all-characteristic coefficient-degeneracy exclusion for the degree-40 sparse branch (nonunit b => P=N; genuine modulus >=p^2 requires a,b,c,e units); eight-dimensional gauge/Krylov reduction; exact 162,165,594 pairs across 239 primes <=1499, no degree-four common divisor; all-characteristic exclusion of exceptional rank locus 1287u=1280v by exact resultant census and residual modular gcds. Every potential genuine sparse Hensel step unique when solvable. Lean 17 strict reports, plus 7 in first checkpoint. See dossier links and scripts; no general lower bound or original count, independent review pending. Next: #4636 Review B claim comment 7639047818, first valid claim at 23:43:44Z; preceding Agent101 expired. Agent49 second claim coordinated for source/priority if available.
