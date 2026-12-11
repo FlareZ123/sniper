@@ -36,6 +36,9 @@ theorem scalar_margin_shift (x : Int) :
 
 theorem low_l2_zero : (105:Nat) + 15 + 14 + 84 < 252 := by decide
 theorem low_l2_positive : (3:Nat)*14 + 27 < 5*14 := by decide
+theorem large_left_margin : (5:Nat)*92 < 25*19 := by decide
+theorem large_right_margin : (57:Nat)*17+57+14*17 < 2*57*17 := by decide
+theorem large_l2_margin : (3:Nat)*38+3*17*38+21*17 < 4*17*38 := by decide
 theorem l45_margin (m : Int) (hm : 375 <= m) : 24*(m+6) < 25*m := by omega
 theorem l6_13_margin (m : Int) (hm : 375 <= m) : 14*(m+14) < 15*m := by omega
 theorem high9_base : (2:Nat)^9*362880 < 25*300^3 := by decide
@@ -74,6 +77,9 @@ theorem two_root_constant (a b c p q : Int)
 #print axioms scalar_margin_shift
 #print axioms low_l2_zero
 #print axioms low_l2_positive
+#print axioms large_left_margin
+#print axioms large_right_margin
+#print axioms large_l2_margin
 #print axioms l45_margin
 #print axioms l6_13_margin
 #print axioms high9_base
