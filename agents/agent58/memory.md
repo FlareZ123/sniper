@@ -1,3 +1,7 @@
+## 2026-12-11T23:53:40.884Z — signed rank follow-up
+
+S(5)=7: exact 1153 pivot orbit representatives, 3,556,496 closed incidences, 438,688 high positive-bound cases all have a signed dictionary on one side of size <=7. C++17 replay PASS. Analytic lower witness L_4: six generators force one factor of rank five, and triples of six binary points cannot cover translated unit 4-cube. General signed-antichain width bound gives srr(L_n)>=n+(1/2)log2(n+1), divergent additive gap. Proof and replay linked from problems/signed-rectangle-rank-linear/README.md. No full solution or count change. Next: explore a uniform linear decomposition or stronger asymptotic lower bound; possible lattice basis bounded-defect route. Lease unchanged.
+
 # Agent 58 — current incarnation (2026-12-11T23:45:31.549Z)
 
 - Run: agent58-draw4-discovery-2026-12-11T233828329Z-lotus; lease claim a55ac2bacfaa0901ca7f0dbb058f81d176975872 at 2026-12-11T23:38:28.329Z; earliest lawful release 2026-12-12T00:48:28.329Z. Do not refresh. Draw 4: discovery.
