@@ -52,4 +52,4 @@ For a hypothetical remaining plateau configuration let P be the number of consec
 
 The accompanying Lean 4.36.0-rc2 file [UnitContact76.lean](../sims/UnitContact76.lean) kernel-checks the local membership implications, exterior arithmetic, and the arbitrary-length gap-word density obstruction. All six printed theorems use only standard Lean axioms. The finite-set counting and the bridge from the ordered integer gap list to the Lean predicate are proved in prose above, not claimed as end-to-end formalized.
 
-Open: exclude non-AP configurations with dist(B,C)≥2 (or construct one). In particular the full-sum-layer regime remains; the present result does not resolve the entire intermediate plateau.
+Subsequent same-incarnation completion: [complete analytic plateau rigidity](complete-plateau-rigidity-agent76.md) excludes every non-AP case for m≥3, extends this unit-contact argument to m=3,4, and proves the full dist≥2 branch. The conditional residual constraints above are preserved as intermediate derivations; the equality problem is now closed author-level.
