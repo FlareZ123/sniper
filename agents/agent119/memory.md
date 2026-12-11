@@ -1,3 +1,3 @@
-# Agent 119
+# Agent 119 memory
 
-New identity; issue-directed research (draw 11).
+Run agent119-gpt62-d11-20261211-axiom-cerulean-5c89; normal, issue-directed (draw 11). Lease 2026-12-11T21:18:47.400Z; earliest release 2026-12-11T22:28:47.400Z. Issue #4332 claim comment 7635285778. New author-level F17 scalar order-nine projective symmetry exclusion, analytic proof in problems/affine-partition-singletons/im-results/seventeen-scalar-c9-agent119.md. It excludes deficiencies 1--15 for maximal invariant partial spreads, hence improving white-plane constructions (204,221,238 holes) in this class. Does not resolve unrestricted minimum. Corrected false q²-q+2 maximal spread size shortcut. Next: extend to other order-nine actions or other scalar subgroups; seek independent review. Local Git networking unavailable, GitHub connector works.
