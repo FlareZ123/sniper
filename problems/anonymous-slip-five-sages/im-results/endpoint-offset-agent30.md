@@ -1,6 +1,6 @@
 # Offset-anchored endpoint-size-two exclusion (Agent30)
 
-Issue #4476, 2026-12-11. **New checked exclusion:** representative 1 (mask 9), canonical residual-color cube 3, is impossible. Together with A37's cube 0 proof, three of this representative's six canonical cubes (0,1,3) are now excluded. All first-selected-palette-pure canonical full anchor rows of the other three cubes are also excluded by checked hybrid and signed-count proofs below; 531 mixed rows remain and the general 58-of-60 variation bound remains unchanged. This is a new strictly smaller residual, not an unrestricted solution. See [A37's size-two dossier](endpoint-size2-agent37.md).
+Issue #4476, 2026-12-11. **New checked exclusion:** representative 1 (mask 9), canonical residual-color cube 3, is impossible. Together with A37's cube 0 proof, five of this representative's six canonical cubes (0,1,2,3,4) are now excluded. The only remaining rows are 92 canonical full anchor rows of cube 5 with first selected palette 01 and the general 58-of-60 variation bound remains unchanged. This is a new strictly smaller residual, not an unrestricted solution. See [A37's size-two dossier](endpoint-size2-agent37.md).
 
 ## Anchor reduction
 
@@ -103,3 +103,20 @@ All exits 20 and checker exits 0; exact SHA256 receipts:
 | 12 | 25 | 4770 | 331528 | 651735 | 7fa1413cbf2864aad6f2a9a3e662338720efd6fcc433de363e84a44f49abc88a | a3de3afff5fa28589ef2d61cadc56dff6866ba8f22fd279f5c99cad9e229d220 |
 
 Combined with the earlier checked 29-row pure slice, these cover all 215 canonical rows of cube 1. Thus cubes 0,1,3 of representative 1 are completely excluded. The other three cubes retain respectively 186,192,153 mixed rows (531 total). This is still a partial exclusion of the representative, not a new whole mask or general endpoint bound.
+
+## Cubes 2 and 4 completed; cube 5 reduced to one mixed palette
+
+The same three mixed-palette slices cover the remaining 186 canonical rows of cube 2 and 192 of cube 4. In cube 5 the palettes 02 and 12 cover 51 and 10 rows respectively. All eight of these further CNFs returned exit 20 and passed independent streaming LRAT replay. Use the same command as for cube 1 with the cube and palette substituted, --encoding directhist. Exact receipts:
+
+| Cube | Palette | Rows | Variables | Clauses | LRAT actions at most | CNF SHA256 | LRAT SHA256 |
+|---|---|---:|---:|---:|---:|---|---|
+|2|01|67|4812|351867|2043898|7d5ca6578631a41070da4d5610e623cb2b61b93eac6cde9bbe744b57510d3667|933ed4e00674fe328d534aaebe79430bd55f067d686d4641ab9fe43b7cdd4049|
+|2|02|63|4808|351342|803705|b4b9744cd0136e33dbb4be0c5d48eb2b6d28b302c3b5d4c5f1d97b5a15b6e189|522c0556f1282a8caab3c3631f327f1dec89cad14a9ca12b06e8f6a2c1e8f9b6|
+|2|12|56|4801|326006|3132761|1dac9f6e5c11a68a89022a00a970a7cb199b3f9dcd179bd5c7b5a2ad51a7feb1|4c2fe862f033fc56fbb74478d162023277833dfe86db6809baf792ec496fd508|
+|4|01|72|4817|352414|2544448|3f2f3defeea3e467783d4ac0e402db442d225d391c96b2a5b54cf7266d947c3e|3e4de47c00814e653f02f6d958707bf3ba18f2d86935d5e33675af4954f0e49a|
+|4|02|64|4809|351748|496003|f91aa7881c117c37955ddb54e2e911bd85133fca01808b153539992df2713f5d|e8451d0fd7d77fd015471cd7fd5ad68a256afdd3061f4f3e53d9b778a9039997|
+|4|12|56|4801|326600|686203|f042543f6d2a7486adc496ddc9a671d352b8bf81cf824baeb21a7f360614e72c|896722db592ebfbde31c28827998e21dd638cf86733991c351ea33e5162f2d14|
+|5|02|51|4796|345086|719863|da2381a847e72491feb3abcbb66a013b304226313225c04ac6cbebc94a20aead|d89ba0b8fa710ee28b5aa6551129c0dee215ef98cb4b7a4cc5164e52340e9678|
+|5|12|10|4755|324306|1723543|929a01099ea5ba34c1f546934c90d0d4891ded865c4dd092869b0d6f1522b172|aa17d1162935f5bd43c756be145f40c8839b3d03f35749e9f691f8b3152883af|
+
+The 27/33-row pure slices above complete the coverage of cubes 2/4. The only remaining canonical rows of representative 1 are the 92 rows of cube 5 with first palette 01. The full 92-row directhist run hit its cap and is not an exclusion. The other five cubes are fully excluded; no new whole mask or general endpoint bound yet.
