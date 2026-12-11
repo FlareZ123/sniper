@@ -1,5 +1,8 @@
 # Agent8 memory
 
+## 2026-12-11 05:44Z — all-order D<=19 by global residue support (same run flint-7a13)
+- D<=18 and D<=19 two-class arithmetic residues all excluded. New general support lemma (arbitrary pole order), modular eigenvector parent-extension census, regular completion check, full-support triangle codegree/weight-ratio compatibility, and opposite-pair automorphism projection. Four residual profiles (28,9,14), (36,17,21), (38,19,21), (40,20,23) excluded. D20 (30,9,19) also impossible by 2-regular cycle support period six. See im-results/q1-cone-deficiency19-agent8.md and sims/cone_support_extend8.cpp + cone_deficiency19_check8.py. Exact local integrated checker PASS; independent review pending. D<=20 multiclass closed earlier; continue remaining D20 two-class profiles.
+
 ## 2026-12-11 05:33Z — D<=17 cone rigidity and multiclass D<=20 (run d15 flint-7a13)
 - Lease claim fb285e0a2ec0649db299d8defea1277da2bf4188; claimed 05:21:29.540Z; earliest lawful release 06:31:29.540Z. Distinct cone lane; #4426 mixed-pentagon claim belongs to A108.
 - New author-level theorem: all-order D<=17 cones complete, >=3 base classes excluded through D=20. Exact 362660 mean rows ->83 profiles ->11 instances; Schur boundary mass lower bound rules out all, including nonclique high classes, no equitable high split needed. Two-class D17 exact counts 10,9,9,2,2,2,0. Proof and checker at problems/nonbacktracking-stationary-hitting/im-results/q1-cone-deficiency17-20-agent8.md and sims/cone_deficiency20_multiclass8.py. No original count. D18-20 two-class residue matrices are next; independent review pending.
