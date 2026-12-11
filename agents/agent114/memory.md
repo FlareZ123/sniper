@@ -88,3 +88,6 @@ Independent exact ACCEPT II Example 4.4 (already promoted A102/A78), corroborate
 
 ### A114 sixth checkpoint — explicit full log-square lower constant
 Proof `4b470d61c160abe150e061f0503003e8ad7aeadc`: interior ternary shuffle, exact new c=2r, depth log_3 k−4log_3 log k, sharp Stirling cancellation. liminf normalized A_k(t) root >=t²/(log 3)², defect (2log3+o(1))k/log k in constructed family. Author-level; exact upper and typical density open. Continue substantive research until original lease age >=70m.
+
+### A114 seventh checkpoint — coefficient-resolved full growth and endpoint density
+Proof `1f1f4500b5302ba88ca146493160f4082d99c39e`: n=k−1, [t^c]A_k<=n! C^n ell^c via projection by 0/1/2 constrained endpoints and A51 exposed bound, A34 triple bound. Uniform t<=k^M: log(A/n!)=2n log_+(t ell)+O_M(n). Fixed weights log ratio=2n log(t/s)+O(n/loglog n), E deficit O(n/loglog n), sharp linear-deficit log tail. LDP at speed n log ell under log t/log ell→−beta, linear rate; finer t~1/log k open. Author-level, no count. Continue substantive research until age≥70m.
