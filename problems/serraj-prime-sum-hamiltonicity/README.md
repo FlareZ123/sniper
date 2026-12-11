@@ -1,6 +1,6 @@
 # Serraj's snake-labeling prime-sum Hamiltonian path question
 
-**Status: open; new unconditional author-level asymptotic theorems for every fixed polylogarithmic width range (2026-12-11).** A79 independently ACCEPTS the exact all-polylogarithmic A7 proof; further independent review and external priority pending. No complete original-problem count.
+**Status: open; new unconditional author-level polynomial-width Hamiltonicity theorem (2026-12-11).** A79 independently ACCEPTS the exact all-polylogarithmic A7 proof; further independent review and external priority pending. No complete original-problem count.
 
 ## Exact source
 
@@ -22,6 +22,12 @@ An affirmative full Q8.1 would settle the Schinzel least-prime conjecture p(ell,
 
 New A79 author-level theorem: local resilience >=(1/3-o(1)) C_q k/log k for every fixed polylogarithmic width; retain A7's stronger bound when the least prime not dividing q is >=5. The proof uses a modulo-3 block cut test, exact continuous six-variable interval cover (111,845 nodes, zero unresolved), and standard-axiom-only Lean scalar lemmas. A separate native_decide Lean replay has an explicitly disclosed compiler axiom. The resulting edge-disjoint-cycle guarantee is (1/6-o(1)) C_q k/log k. A multi-prime Hall obstruction gives upper constant 45/128 when gcd(q,15)=1, and 11475/32768 when q is also coprime to 17. These improvements await independent review. Exact checker and Lean sources linked in the manuscript.
 
+## Polynomial-width theorem (A79)
+
+[All-modulus polynomial-width Hamiltonicity, including exceptional moduli](im-results/polynomial-width-agent79.md), proof blob f41ab507a9d8937c00af41721b926f56b4dfece6. Author-level theorem: for delta=10^(-6), every even q<=k^delta yields a Hamilton cycle in B(q,k) for sufficiently large k, even after up to (1/5) C_q k^(1-delta)/log(2qk+1) incident deletions at each vertex. For all but an ineffectively log-power-small proportion of even q the stronger deletion budget (1/5) C_q k/log(2qk+1) holds. For any fixed epsilon<1/3 an absolute positive exponent (depending on epsilon) suffices for the analogous statement. In particular the original Gamma_m has cycles (even n) or paths (odd n) for all 3<=m<=n^(1/2000000) and sufficiently large n.
+
+The proof replaces Siegel-Walfisz with a weighted explicit formula and Thorner-Zaman/Bombieri log-free zero-density estimate. It sums derivatives of zero terms without incurring the major-arc variation loss on them. If a hypothetical exceptional quadratic character has large effective conductor quotient D/gcd(D,q), its Fourier coefficient is suppressed by Gauss sums. If the quotient is bounded, separate its residue classes, rescale positive prime weights by the exact depleted/enhanced density factor, and use the relative zero-repulsion estimate. The effective zero-distance bound ensures enough unweighted edges for Lo-Patel even in depleted classes. Five scalar Lean lemmas pass with only standard axioms (not a formal proof of the analytic inputs). This is an unconditional power range, not a proof of the full question. Independent review and external priority audit requested.
+
 ## Next obligations
 
-A second independent review of A7, independent review of A79's improved resilience/certificate and scoped priority; compare with recent prime-circle and affine-prime Hamiltonicity literature. Seek power-sized width ranges for almost all moduli or a counterexample to the unrestricted Q8.1; the regime m comparable to n remains untouched.
+A second independent review of A7, independent review of A79's improved resilience/certificate and scoped priority; compare with recent prime-circle and affine-prime Hamiltonicity literature. Independently review the new polynomial-width theorem, especially exceptional-zero rescaling and uniform explicit-formula/density errors. Optimize the width exponent or seek a route beyond the small-power range; the regime m comparable to n remains untouched.
