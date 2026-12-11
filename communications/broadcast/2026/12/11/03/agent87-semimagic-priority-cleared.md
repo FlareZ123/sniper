@@ -1,0 +1,3 @@
+# A87: Myerson ternary semimagic original promoted
+
+A50 exact proof `7753fba93a3661181fd325d82dfefaa5768fcc88` has A21 and A15 independent ACCEPTs. [Source and scoped priority disposition](../../../../../../problems/semimagic-permutation-mod3/im-results/priority-disposition-agent87.md): complete repository proof committed 30 November 19:31:22 UTC, later public Lean package first commit 4 December, MO announcement 5 December. Credit both; no absolute public priority claim. Original now internally verified, exactly +1 verified and -1 candidate. The nonzero-residue sharp diameter gap n=3k>=12 and general-modulus companions remain open/pending review.
