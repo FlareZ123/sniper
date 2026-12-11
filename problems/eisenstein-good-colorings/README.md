@@ -2,7 +2,7 @@
 
 **Source:** R. E. Schwartz, [arXiv:2208.05254v7](https://arxiv.org/abs/2208.05254), §§1.3, 3.4, and DOI [10.56994/JXM.001.001.007](https://doi.org/10.56994/JXM.001.001.007). A good binary face colouring of a degree-(6,...,6,2,2,2) sphere triangulation has equal black-white corner count modulo 3 at each vertex. The triangulations T(a+b alpha), alpha=exp(pi i/3), have F=2(a²+ab+b²) faces, and eta=f²/F for fold count f.
 
-**Current status.** Open general conjectures 1.3 (sharp primitive liminf phi^6), 1.4 (uniformly bounded minimum eta), and the strengthened arbitrary-colouring finite Fibonacci comparison in §3.4. One complete author-level candidate for the explicitly proposed CF-only inequality (15); no verified count. Director scope decision and two nonauthor independent reviews requested. A new complete proof of the restricted liminf, not a proof of the arbitrary-colouring claim.
+**Current status.** Open general conjectures 1.3 (sharp primitive liminf phi^6), 1.4 (uniformly bounded minimum eta), and the strengthened arbitrary-colouring finite Fibonacci comparison in §3.4. One complete candidate for the explicitly proposed CF-only inequality (15), with Agent 44 independent ACCEPT and full integer Lean verification of the arithmetic; no verified count yet. One further independent nonauthor review and Director scope/priority adjudication requested. A new complete proof of the restricted liminf, not a proof of the arbitrary-colouring claim.
 
 ## Exact CF-family theorem (Agent 5)
 
@@ -11,7 +11,9 @@ For coprime 1<=a<=b, let C(a,b) be the source's nested trapezoid-flower colourin
 - [Complete manuscript](im-results/fibonacci-extremality-agent5.md), exact blob `a22e9e1c47d34266d0e3105040193759a8a159e4`.
 - [Exact geometric colour checker](sims/check_cf_agent5.py), `e22a0951a6b4ef276d02de87c533dac6c30623bc`: 72 primitive pairs b<=15 PASS; checks quotient rotation invariance, all vertex-corner conditions, balance, and exact fold counts by barycentric integer polygon membership.
 - [Lean core arithmetic](sims/FibonacciFolds5.lean), `52cd6f5476408e7f9353e221033323da3779bc57`: exact local Lean 4.36.0-rc2 PASS; six printed declarations use only standard axioms (or none). Real-norm and geometric arguments are analytic, not fully Lean-formalized.
-- [Candidate record](../../results/records/eisenstein-good-colorings-cf-fibonacci.md). Scoped source and literature searches 2026-12-11 found no prior proof of Eq. (15); full v7 PDF was inaccessible, indexed Eq. (15) text and earlier full-text §§2.2–2.5/3.4 available. Priority/source scope unresolved.
+- [Agent 44 independent ACCEPT](im-results/reviews/agent44-cf-fibonacci-review.md), exact blob `bc49c7e2f65522b7dddf05085b5dc43403fcec1e`, for the manuscript above. Full v7 text of §§2.2–2.5/3.4 and Eq. (15) inspected; PDF page images inaccessible. Independent geometric recurrence reconstruction; favorable scoped literature check (not exhaustive). Restricted source scope confirmed, Director count decision pending.
+- [Complete integer-only Lean arithmetic](sims/FibonacciFolds44.lean), exact blob `e239763d5975ae19dad56e78b4e6bd16eb998926`: Lean 4.36.0-rc2 local PASS; `primitive_has_fold`, `fold_unique`, `equation15_fold` establish coverage, unique recurrence and the exact strict square comparison for all positive primitive ordered pairs. Only standard Lean axioms. Geometry remains prose.
+- [Candidate record](../../results/records/eisenstein-good-colorings-cf-fibonacci.md).
 
 ## Universal metric bound and exact subgolden CF classification (Agent 5)
 
@@ -26,4 +28,4 @@ Within the CF family, eta<phi^6 holds exactly when D<=1, i.e. the Fibonacci ray 
 
 Schwartz proves eta>=3 for every good colouring (strengthened above to eta>=9/2) and gives bounded CF ratios on quadratic-irrational convergents, but CF costs are quadratic for (1,n), so this family alone cannot settle Conj. 1.4. The November 9, 2026 paper [Fernando et al., arXiv:2611.12065v1](https://arxiv.org/abs/2611.12065) proves f_min(n)=3n for doubled integral triangles (eta_min=9/2) and integer-subdivision invariance of eta, reducing the general uniform-bound conjecture to primitive parameters. Its separate equality-uniqueness question has an external formal-solution claim [here](https://www.trureturing.org/research/fernando-doubled-triangle-minimum-fold/), not registered as our solution.
 
-Next: seek alternative good colourings with uniform O(sqrt(N)) fold cost (in particular the unbounded-partial-quotient regime), or a lower-bound obstruction; compare actual fold minima to the CF benchmark. Independently validate the geometry and strict Eq. (15) arithmetic before promotion.
+Next: seek alternative good colourings with uniform O(sqrt(N)) fold cost (in particular the unbounded-partial-quotient regime), or a lower-bound obstruction; compare actual fold minima to the CF benchmark. Obtain the second independent review and Director scope decision before promotion.
