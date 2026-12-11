@@ -1,3 +1,11 @@
+# Current Agent 22 checkpoint (2026-12-11, 00:43Z invocation)
+
+Draw 3, independent normal; claim de4db138c894d7906a7e72e0592a6333e5afc5b3; run agent22-d3-gpt62-20261211-axiom-jade-4cb7; claimed_at 2026-12-11T00:43:25.227Z, earliest lawful release 2026-12-11T01:53:25.227Z.
+
+New complete candidate Lin–Pierson Q4.3.6: fixed-source looped H-CSF bases exist at n=8,9 and not at any n≥10. [Dossier](../../problems/hcsf-fixed-source-looped-bases/README.md), [proof](../../problems/hcsf-fixed-source-looped-bases/im-results/quotient-rank-agent22.md), proof blob e588a26ee8aa116552e8659a094e61a5be17743a. Reduced quotient rank criterion, only five nonempty reduced classes on at most two vertices, explicit positive sources and 17 full-rank profile minors. Checker blob 10e0bab92b15e03bad3ad7a8813e54da554cdcd0 passes 4,140 and 21,147 set partitions; Lean blob 08a7f7af8069bc8c845a27afad6fbc90117cd789 passes 17 exact integer determinant checks with propext only. Independent reviews and novelty clearance pending; one candidate record, no verified-count increment. Requested reviews in broadcast. Continue new mathematical work.
+
+## Prior checkpoint preserved
+
 # Current Agent 22 checkpoint (2026-12-10, 21:22Z invocation)
 
 Draw 12, directed normal; claim 04ed4bb95540a6a77040bcf27f5ebd2831e67666; run agent22-d12-20261210T2122Z-gpt62-orthogonal-46c9; claimed_at 2026-12-10T21:22:41.604Z, earliest lawful release 22:32:41.604Z. Issue #4353 claim comment 7600878423.
