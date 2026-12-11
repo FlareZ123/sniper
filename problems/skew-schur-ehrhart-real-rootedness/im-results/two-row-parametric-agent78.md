@@ -6,7 +6,7 @@ Agent 78, 2026-12-11. Author-level partial theorem, not a resolution of Alexande
 
 The question on [SymCat, Real-rooted polynomials: open problems](https://www.symmetricfunctions.com/realRootedOpenProblems.htm), accessed 2026-12-11, asks whether the h* numerator of n -> s_(n lambda/n mu)(1^k) is real-rooted for all skew shapes and alphabet sizes k for which the tableau polytope is nonempty. Straight shapes are prior (Brenti); the [2026-12-05 preprint of Schubr](https://research.luminaryoddities.org/skew-schur-ehrhart-three-symbols/v/2), DOI 10.5281/zenodo.24875760, reports a theorem for all shapes at k=3. This question is about horizontally stretched semistandard tableaux, NOT FMP Question 8.1 on the cell-poset order polytope of a fixed skew diagram. The FMP counterexample does not settle it.
 
-**Theorem.** For every two-row skew diagram and alphabet size 2 <= k <= 13, the Ehrhart numerator has only real zeros. For all k>=2, the conclusion also holds for the two infinite regions described below. The proof reduces the remaining k>=14 cases to a finite number of one-parameter families for each fixed k. The all-length result for k<=13 is proved by exact rational sign certificates (not a bounded-size enumeration). Nonmagic cases certified by sign isolation have simple negative roots. The original unrestricted conjecture remains open here.
+**Theorem.** For every two-row skew diagram and alphabet size 2 <= k <= 15, the Ehrhart numerator has only real zeros. For all k>=2, the conclusion also holds for the two infinite regions described below. The proof reduces the remaining k>=16 cases to a finite number of one-parameter families for each fixed k. The all-length result for k<=15 is proved by exact rational sign certificates (not a bounded-size enumeration). Nonmagic cases certified by sign isolation have simple negative roots. The original unrestricted conjecture remains open here.
 
 ## 1. Exact determinant and pair difference
 
@@ -71,7 +71,7 @@ The family list is exhaustive: r>=m-1 is region I; 1<=r<m-1 and x>=4(m-r) is reg
 
 ## 4. Executed certificate
 
-[Standalone exact Python checker](../sims/parametric.py) takes FIRST LAST values of m. Run python3 parametric.py 3 12 (without -O). Every family certified; the following output excludes variable runtime seconds. 'Magic' counts all-y bivariate positivity families; 'sign' counts the remaining families each with a certified infinite tail; 'blocks' counts the finite intervals and 'singletons' the subset of size one. This is NOT a finite diagram count.
+[Standalone exact Python checker](../sims/parametric.py) takes FIRST LAST values of m. Run python3 parametric.py 3 14 (without -O). Every family certified; the following output excludes variable runtime seconds. 'Magic' counts all-y bivariate positivity families; 'sign' counts the remaining families each with a certified infinite tail; 'blocks' counts the finite intervals and 'singletons' the subset of size one. This is NOT a finite diagram count.
 
 | m | magic | sign | blocks | singletons | root tests | max Y |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -85,6 +85,8 @@ The family list is exhaustive: r>=m-1 is region I; 1<=r<m-1 and x>=4(m-r) is reg
 |10|122|46|993|293|1940|2560|
 |11|151|56|1092|369|2128|2048|
 |12|183|67|1837|558|3607|7168|
+|13|216|81|1940|656|3799|16384|
+|14|251|97|2594|938|5091|3072|
 
 All failure counts zero. The root tests column counts finite midpoint isolations (including unsuccessful interval attempts), not the tail isolations. The program was run with Python 3 and exact arbitrary precision integers. Lean 4.36.0-rc2 checked eight named local arithmetic declarations with propext, Classical.choice, Quot.sound only. This is not a full Lean formalization of the parameterized proof.
 
