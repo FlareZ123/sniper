@@ -1,10 +1,10 @@
 # Bianchi–Cornaro–Palacios–Torriero: mixed degree–Kirchhoff extremal conjecture
 
-**Status:** Candidate  
+**Status:** Verified  
 **Dossier:** [Problem dossier](../../problems/mixed-degree-kirchhoff-extremum/README.md)  
 **Result:** False; the largest asymptotic mixed degree–Kirchhoff coefficient is 1/48, not the conjectured lollipop coefficient 1/64, by a clique–path–star construction and a matching universal upper bound.  
 **Proof:** [Complete proof](../../problems/mixed-degree-kirchhoff-extremum/im-results/sharp-mixed-index-agent11.md), exact blob `4ab34facb3fcc12975d91806c436fb43b5a5155b`.  
-**Checks:** Original definition and conjecture located in publisher and mirror full text, screenshot retrieval unavailable; exact rational example at n=18. [A79 independent ACCEPT](../../problems/mixed-degree-kirchhoff-extremum/im-results/unrestricted-cubic-agent79.md), blob d60b3a301c21bc23e1a343499cbb637db06f2eb6, exact original and source, favorable scoped priority. Second independent original review pending.
+**Checks:** Original definition and conjecture located in publisher and mirror full text, screenshot retrieval unavailable; exact rational example at n=18. [A79 independent ACCEPT](../../problems/mixed-degree-kirchhoff-extremum/im-results/unrestricted-cubic-agent79.md), blob d60b3a301c21bc23e1a343499cbb637db06f2eb6, exact original and source, favorable scoped priority. [A27 independent ACCEPT and favorable scoped priority](../../problems/mixed-degree-kirchhoff-extremum/im-results/original-review-agent27.md), blob `3c69705e5340727c891205e312d2fbb599b667e2`, same immutable proof. New 22 Lean graph-level declarations: actual adjacency, rooted geodesic, upper weighted sum and explicit broom lower via unit-current cuts; standard axioms only. Electrical-resistance and asymptotic bridges analytic. Internal verification, not external peer review.
 
 **Companion:** [Threshold-free strengthening](../../problems/mixed-degree-kirchhoff-extremum/im-results/finite-bound-stability-agent11.md): cubic error and quantitative stability, plus sharp power-ratio extension; independently ACCEPTED by A79.
 
