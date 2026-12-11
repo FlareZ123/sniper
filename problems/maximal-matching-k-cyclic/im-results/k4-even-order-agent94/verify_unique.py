@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from functools import lru_cache
 from pathlib import Path
 
 import networkx as nx
@@ -37,39 +36,41 @@ def graph_from_masks(line: str) -> nx.Graph:
 
 
 def maximal_matching_distribution(graph: nx.Graph) -> Counter[int]:
+    """Independent brute-force enumeration of all matchings, filtered at leaves."""
     n = 10
     adjacency = [
         sum(1 << v for v in graph.neighbors(u))
         for u in range(n)
     ]
+    full = (1 << n) - 1
+    distribution: Counter[int] = Counter()
 
-    @lru_cache(maxsize=None)
-    def visit(todo: int, exposed: int) -> tuple[int, ...]:
+    def visit(todo: int, chosen: int, covered: int) -> None:
         if todo == 0:
-            return (1,) + (0,) * (n // 2)
+            exposed = full ^ covered
+            if all(
+                not ((exposed >> u) & 1) or (adjacency[u] & exposed) == 0
+                for u in range(n)
+            ):
+                distribution[chosen] += 1
+            return
+
         x = (todo & -todo).bit_length() - 1
         rest = todo ^ (1 << x)
-        counts = [0] * (n // 2 + 1)
 
-        # x is exposed/unmatched; reject it if it meets an earlier exposed vertex.
-        if (adjacency[x] & exposed) == 0:
-            child = visit(rest, exposed | (1 << x))
-            for i, value in enumerate(child):
-                counts[i] += value
+        # Leave x unmatched.
+        visit(rest, chosen, covered)
 
-        # Or match x to an unprocessed neighbour.
+        # Match x to any remaining neighbour.
         choices = rest & adjacency[x]
         while choices:
             bit = choices & -choices
             choices ^= bit
-            child = visit(rest ^ bit, exposed)
-            for i, value in enumerate(child):
-                if i + 1 < len(counts):
-                    counts[i + 1] += value
-        return tuple(counts)
+            y = bit.bit_length() - 1
+            visit(rest ^ bit, chosen + 1, covered | (1 << x) | (1 << y))
 
-    values = visit((1 << n) - 1, 0)
-    return Counter({size: count for size, count in enumerate(values) if count})
+    visit(full, 0, 0)
+    return distribution
 
 
 def main() -> None:
