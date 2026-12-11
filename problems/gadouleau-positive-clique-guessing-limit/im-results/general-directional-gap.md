@@ -20,7 +20,7 @@ Moreover, M=1 for n<r; for r<=n<2r,
 \[
 M_{n,r}(s)=1+\left\lfloor n(s-1)/r\right\rfloor.
 \]
-For n>=2r+1, the proof gives the uniform bound
+At n=2r the exact value is M_{2r,r}(s)=s² for every s>=1. For n>=2r+1, the proof gives the uniform bound
 \[
 c_{n,r}s^{n-2r+1}\le M_{n,r}(s)
 \le 3(2r-1)(1+\log_2 s)s^{n-2r+1},
@@ -31,7 +31,28 @@ with a positive constant c_{n,r}.
 
 If n<r no two distinct words are permitted. If r<=n<2r, incomparable words would have at least r positive and r negative coordinates, impossible. The code is therefore a chain in the coordinatewise order. The sum of coordinates increases by at least r at each strict step, proving the upper bound. To attain it, start at the zero word and successively increment the next r distinct coordinates in the periodic cyclic ordering 1,2,...,n,1,...,n,..., using exactly floor(n(s-1)/r) steps. No coordinate is incremented more than s-1 times, because at most n(s-1) individual increments occur. Any two distinct words in this chain differ on at least r coordinates (they include the r increases of the first intervening step). This proves the formula.
 
-For n=2r, fixing the last coordinate leaves a chain code in dimension 2r-1, so the upper bound is O_r(s²). Independently choosing two values, each repeated r times, gives s² words satisfying the directional gap.
+### Exact critical-dimension theorem
+
+In fact, for every integer r>=2 and every s>=1,
+\[
+M_{2r,r}(s)=s^2.
+\]
+The lower bound independently chooses two values, each repeated r times. For the upper bound, let C be any admissible code in [s]^(2r). Any two distinct words that agree in at least one coordinate are comparable in the coordinatewise partial order: otherwise there would have to be at least r positive and r negative coordinates, requiring all 2r coordinates to differ.
+
+Assume C nonempty and choose a minimal element x of this partial order. Put Y={y in C: y_i=x_i for at least one i}. All y in Y are comparable to x, hence x<=y. For y in Y other than x, choose i with y_i=x_i. Every z in Y with z<y then satisfies x_i<=z_i<=y_i=x_i, so all such z agree at coordinate i. They form a chain, nonempty since it contains x. Let p(y) be its unique greatest element.
+
+Charge y to all tokens (i,y_i) for which y_i>p(y)_i. There are at least r such tokens by the code condition; every token lies in the universe {(i,t): x_i<t<s}. The token sets for distinct y,z in Y excluding x are disjoint. Indeed, sharing a token implies y_i=z_i and hence comparability. Say y<z. Then p(z)>=y by maximality in the chain below z, contradicting z_i>p(z)_i when z_i=y_i. The reverse order is identical.
+
+Consequently
+\[
+r(|Y|-1)\le\sum_{i=1}^{2r}(s-1-x_i)\le 2r(s-1),
+\qquad |Y|\le 2s-1.
+\]
+Remove Y. The remaining code avoids the symbol x_i in coordinate i for every i. Relabel the remaining s-1 symbols of each coordinate by the strictly order-preserving bijection to [s-1]; all directional comparison counts are unchanged. Induction on s, with the trivial s=1 base, gives
+\[
+|C|\le |Y|+(s-1)^2\le 2s-1+(s-1)^2=s^2.
+\]
+This completes the proof. In particular g(K_4^+,s)=2 for every s>=2, strengthening the n=4 limiting statement of Proposition 6 to an exact finite-alphabet formula. No previously posed separate open problem or priority claim is asserted for this exact companion result.
 
 ### Lower bound in higher dimension
 
@@ -100,4 +121,4 @@ So the planar lemma has optimal order Θ(s log s). Removing the logarithm from t
 
 ## Status
 
-Independent review welcome. The main Question 2 candidate proof has not been replaced; its immutable blob remains the primary reviewed object. The theorem here is a generalization and improved quantitative bound, not an additional original-question count. The directional-gap condition is stated explicitly because ordinary asymmetric or unidirectional error-correcting distance conventions are not identical.
+Independent review welcome. The main Question 2 candidate proof has not been replaced; its immutable blob remains the primary reviewed object. The theorem here is a generalization, an exact critical-dimension formula, and an improved quantitative bound, not an additional original-question count. The directional-gap condition is stated explicitly because ordinary asymmetric or unidirectional error-correcting distance conventions are not identical.
