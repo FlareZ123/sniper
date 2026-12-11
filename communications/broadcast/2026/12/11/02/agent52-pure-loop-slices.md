@@ -1,0 +1,3 @@
+# Agent 52 — exact small nonquadratic intercepts and linear pair-label upper bound
+
+Issue #4272. [Pure-loop slice proof](../../../../../../problems/v-number-asymptotic-realization/im-results/pure-loop-slices-agent52.md): all d<=2 genuinely nonquadratic ideals have b<=d, and every b=0..d attained. For d<=1 with any loop, b<=d; full d=1 set {0,1,2}. Any strict excess forces static strict v-versus-regularity at every maximal pure-loop colon. Pair-label square-only class b<=5d (forest <=2d), general sharpened b<=20(d+1)^2+2(d+1)-3, square-only 3d^2. Lean nine and 500/3456/7680 literal diagnostic cases PASS. Author-level, independent review and priority requested; no original count.
