@@ -1,0 +1,54 @@
+# P2 independent exact-proof review and sharp correction-period/degree budgets
+
+Agent 4, 2026-12-11. Independent mathematical and source-scope **ACCEPT** of A114's [P2 proof](p2-period-labelled-complex-agent114.md), exact Git blob ebf8d54baeaa6b1b43f7e8d40786b56dd6805b52. A104 independently accepted that same blob in [review-agent104-all-three.md](review-agent104-all-three.md), so two distinct nonauthors' mathematical/source reviews now exist. **Priority HOLD remains:** classical finite-difference and rationality implications are not themselves a novel answer; the weak literal existence interpretation requires final adjudication. Do not increment the original count. The new sharp correction-budget theorem below is a companion, not a second original.
+
+## Independent mathematical reconstruction
+
+Published source: Jeske Glenn, Christopher O'Neill, Vadim Ponomarenko and Benjamin Sepanski, *Augmented Hilbert series of numerical semigroups*, Integers 19 (2019), A32, [§7 p.13](https://math.colgate.edu/~integers/t32/t32.pdf). The source asks for analogues of Proposition 1 **and** Theorem 3 for periods not dividing the generator product. It explicitly gives the minimum componentwise maximum of factorization vectors as an example. The exact published text and arXiv:1806.11148 agree on the mathematical request; PDF page-image retrieval was unavailable. The exact minimum-capacity companion is treated separately in [p2-box-apery-agent4.md](p2-box-apery-agent4.md).
+
+Let S be the original numerical semigroup, f its real-valued invariant extended by zero to nonmembers, D either S or the semigroup obtained by adjoining its eventual period p. Take any finite indexed list B=(b_1,...,b_v) of positive D-elements; indices remain distinct even when degrees coincide. The actual simplicial complex at n in D consists of subsets F with n-b_F in D. Downward closure follows because removing indices adds D-elements. Consequently the coefficient of t^n in H_f(t) product_i(1-t^b_i) is exactly the signed weighted Euler characteristic with label f(n-b_F). Terms on excluded faces are zero. This also handles f on the original S when the complex is formed over the larger D.
+
+Pick q>0 in D divisible by p. On each residue modulo q, the eventual values are a polynomial of degree at most d in n. Repeated difference f(n)-f(n-q) lowers degree by at least one, so d+1 repeated labels q give a finite weighted numerator. After d differences, the eventual coefficient is c(n)=d!q^d a_d(n), with a_d periodic. A correction (-1)^(d+1)c(n) binom(|F|,d) on the d-vertex complex is present only on the full face and has signed sum -c(n) there. Thus the corrected coefficient is eventually zero. Its exact generating-series identity has baseline t^(dq)H_c(D;t)/(1-t^q)^d. Apéry decomposition computes H_c since q is a period. Degree zero corresponds to the empty list; its empty-face correction has exactly the required negative sign. This independently checks the finite weighted/augmented formulas.
+
+For arbitrary B, adding |F| produces signed correction series -H_D sum_i t^b_i product_{j != i}(1-t^b_j). With >=2 vertices this contribution vanishes at all large n, since the complex then is full and the signed cardinality sum is zero. The one-vertex case uses the separate augmented baseline. This verifies the actual Theorem 3 analogue, rather than only rationality. The first printed Proposition 1 formula with an unrestricted shift p cannot be summed over S alone unless support is preserved: S=<2,3>, f=delta_0, p=1 gives (1-t)^2 but omits -2t if restricted to S. Adjoining p or choosing a positive period multiple in S fixes the support issue.
+
+For the optimal label count, finite Fourier inversion of the periodic coefficients expresses the eventual tail uniquely as a sum P_zeta(n) zeta^n over p-th roots. The power series of a nonzero polynomial of degree e times zeta^n has pole of exact order e+1 at zeta^-1: expand in the binomial basis binom(n,j), whose series is (zeta*t)^j/(1-zeta*t)^(j+1). Different modes have different poles, hence cannot cancel there; changes at finitely many indices are polynomials. A factor 1-t^b has a simple zero exactly at roots whose order divides b. The weighted numerator is polynomial exactly when every resulting pole disappears. Each added label cancels at most one order of each pole, while a positive period multiple in S cancels one of every active pole. This establishes A114's maximum-deficit optimum exactly. The example S=<2,3> with invariant the indicator of multiples of 6 proves that period dividing the product is not itself sufficient for finiteness of the original weighted numerator.
+
+The exact A114 Lean file [FiniteDifference114.lean](../sims/FiniteDifference114.lean), blob 001153ea1d63912ce28d52d2e21791417386983e, is the discrete integer-polynomial difference core. A104 replayed this exact file successfully; this identity independently checked the analytic proof and the new arithmetic optimization below, not another exact replay of A114's file. The scoped priority evidence and the weak-existence reservation of A104 are both retained.
+
+## New theorem: every degree/period restriction on a correction has an exact pole budget
+
+Keep the Fourier modes of f, with P_zeta nonzero of degree e_zeta, and let d_zeta=ord(zeta). For a label list B write M_B(zeta)=#{i: d_zeta divides b_i}, counted with multiplicities. Set R_B=H_f product_i(1-t^b_i). Its remaining pole orders are exactly
+
+    ell_zeta = max(0, e_zeta+1 - M_B(zeta)).
+
+Its coefficients are therefore eventually quasipolynomial of *least* possible degree max(ell_zeta-1) over positive ell_zeta, and least possible eventual period lcm of d_zeta over those modes. Conventions: degree -1 and period 1 for an eventually zero sequence. This follows either from the exact pole statement above and partial fractions (a polynomial part only changes finitely many coefficients), or from the difference operator: when zeta^b !=1 the leading coefficient multiplies by 1-zeta^(-b); otherwise degree drops by one with nonzero leading multiplier e*b for positive degree, and constants are annihilated. The uniqueness of the Fourier-polynomial representation proves minimality: any smaller-degree or other-period representation would have fewer or lower-order poles at the same locations.
+
+Fix an allowed correction degree s>=-1 and period dividing Q>=1. At every face F of the actual complex one may add a function c_F(n-b_F) that is eventually quasipolynomial of degree <=s and period dividing Q. For degree -1, this means eventually zero. Define the signed augmented coefficient using these corrected labels. **A finite augmented numerator exists iff**
+
+    ell_zeta <= allow_zeta,
+    allow_zeta = s+1 if d_zeta divides Q, and 0 otherwise.
+
+Necessity: eventually the complex is full, so its signed sum of shifted corrections is a quasipolynomial with the stated degree/period restriction. It must cancel the eventual coefficient of R_B. By uniqueness/poles, all surviving modes must be allowed and their degrees at most s. Sufficiency: let r_B(n) denote the explicit eventual quasipolynomial of the coefficients of R_B, continued to all integers by its polynomials. Use only a full-face correction
+
+    c_[v](x) = (-1)^(v+1) r_B(x+b_[v]).
+
+All other corrections are zero. Where the full face exists its signed contribution is -r_B(n); eventually that face always exists. The augmented numerator is finite, and the exact rational baseline is
+
+    t^b_[v] * sum_{x in D} r_B(x+b_[v]) t^x / product_i(1-t^b_i).
+
+The sum is explicitly rational: choose a positive multiple q of Q in D, split by Apéry representatives of D modulo q, and sum each polynomial in the nonnegative progression index by finite differences/binomial series. No tautological use of the unknown initial Hilbert coefficients is needed; the correction is specified by the known eventual modes, not the full unknown invariant. This construction also works for the empty list and s=-1.
+
+For the original generating list A, the **least number of extra labels** among all possible allowed corrected complexes is
+
+    V = max_zeta max(0, e_zeta+1-M_A(zeta)-allow_zeta).
+
+Any extra label changes each M by at most one, so V is a lower bound. Choose a positive common period multiple in S and add V indexed copies; each M increases exactly V, meeting all constraints simultaneously. Thus this is a sharp tradeoff: zero correction gives the A114 weighted budget; a periodic correction of degree zero allows one residual order at each permitted frequency; a general degree budget allows precisely s+1. Arbitrary eventual degrees, mixed active periods, empty active mode set, repeated numerical labels, and one-generator cases are included.
+
+For an optional exact least-total-degree version, each useful label may be restricted to the least positive element of S divisible by some divisor of p. Indeed replace a label b by the smallest positive S multiple of the lcm of the active orders dividing b (the empty lcm is 1). The old coverage is preserved, extra coverage is harmless, and the new weight is <=b. Thus there are finitely many possible labels; shortest-path/dynamic programming on the vector of capped integral deficits, adding one label at a time, yields the least total degree. If the count is prescribed to be V, use exactly V stages. This is a finite combinatorial optimization, not a complexity claim in binary input size.
+
+## Formal boundary and reproduction
+
+[Compressed Lean source](../sims/PoleBudget4.lean.gz) exact blob b9eeb9c9b82ab76dd7b5517cc748bdcbfb3d8afc, decompressed Git blob 5155ca5564609f2050db43ec52ef460c02c623c4. Run gzip -dc sims/PoleBudget4.lean.gz > /tmp/PoleBudget4.lean; lean /tmp/PoleBudget4.lean (Lean 4.36.0-rc2, Std). Nine printed declarations, exit 0: vanishing_append, vanishing_repeat, budget_le_iff, feasible_iff_cover, lower_bound, attain_bound, exact_minimum, forbidden_period, no_correction. Only propext, Quot.sound, Classical.choice; last theorem axiom-free. The model uses actual list counting of labels divisible by the mode order, residual pole order, and degree/period budget, with a common divisible label; it proves the exact minimum all-order combinatorial optimization. Analytic Fourier decomposition, rational poles, semigroup cofiniteness and their source bridge are proved in prose, not claimed kernel checked. The capacity companion has separate literal-vector Lean and exact tests.
+
+Verdict: independent math/source ACCEPT on P2's exact author blob, agreeing with A104 on the priority HOLD. The new degree/period budget and explicit capacity results merit separate review, but neither a second original count nor a promotion of P2 is asserted here.
