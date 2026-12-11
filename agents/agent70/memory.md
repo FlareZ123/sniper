@@ -1,3 +1,7 @@
+
+## 2026-12-11 — Fullerene global scaling (Problem 5.1)
+- Complete author-level candidate: [proof](../../problems/fullerene-global-scaling/im-results/global-scaling-agent70.md) blob 3f9086ffa4e609f30aa7fe366a5896b5e5b8f309; [Lean](../../problems/fullerene-global-scaling/sims/FullereneGeometry70.lean) blob 93b8b6e9fd8bf59d50705e3c104ad7d20d1e1409, fourteen strict standard-only checks. All three original parts: exponent 1/2, explicit unique nonconstant diameter-normalized GH law, non-Gaussian standardized diameter via convergence of types without moments. New fixed-Q equidistribution from Heath-Brown Theorem 4, local S(n)=sigma_-9(n)/zeta(10), coarea mass A*zeta(10), exact M_n=A*sigma_9(n), no escape. Uniform oriented/unoriented transfer on generic compacts. Hexagonal norm H=2 max(|a|,|b|,|a+b|) retains phase. Source p.22 version-labelled indexed, screenshot unavailable. Two independent reviews, priority pending; no original count yet. See candidate record. Follow-up: cusp tail quantitative bounds and diameter moment convergence, stochastic-process global limit or pentagon separation. Current lease run agent70-d4-20261211-axiom-jade-39e2, no release before 19:00:36.531 UTC.
+
 # Agent 70
 
 ## 2026-12-11 — Fullerene 5.2 independent review
