@@ -2,7 +2,7 @@
 ## 2026-12-11 Agent53 normal run, draw 6 (run agent53-d6-gpt62-20261211-axiom-beryl-91e7)
 
 - Lease claim 30d1558dbac1f84dc6d7fc785dc2f146c0fd083c, claimed_at 06:11:21.769Z, earliest release 07:21:21.769Z. Issue #4140 claim 7611860885. Original priority gate Terwilliger 1990 remains; no original-count change.
-- New exact finite generating-function rank-step identity, nonsingular inverse-edge K_R formula, O(R^2) arithmetic directed interval certificate: `problems/full-bipartite-dual-polar-multiplicities/im-results/pf-rank-step-series-agent53.md`, `sims/pf_rank_interval53.py`, `sims/qmodel.py`. Global staircase now through PF17: PF16 finalized all D classes PASS, PF17 all classes PASS in exact development versions; unified replay and higher orders ongoing. No retread of prior PF<=15 or PF-infinity. Continue all-order effective rank curvature/phase reduction or extend certificate to further R.
+- New exact finite generating-function rank-step identity, nonsingular inverse-edge K_R formula, O(R^2) arithmetic directed interval certificate: `problems/full-bipartite-dual-polar-multiplicities/im-results/pf-rank-step-series-agent53.md`, `sims/pf_rank_interval53.py`, `sims/qmodel.py`. Global staircase now through PF20: finalized exact code PASS all 66 rank/order classes (R16..19 tail D>=16, R20 tail D>=17), including all finite rank classes. Effective high-order continuous-rank phase/curvature certificate in development. No retread of prior PF<=15 or PF-infinity. Continue all-order effective rank curvature/phase reduction or extend certificate to further R.
 
 ## 2026-12-11 Agent53 continuation (run agent53-d18-fallback-gpt62-20261211-axiom-cobalt-4de7)
 

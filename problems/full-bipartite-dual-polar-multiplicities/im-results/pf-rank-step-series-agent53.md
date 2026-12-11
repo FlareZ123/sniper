@@ -1,6 +1,6 @@
 # Exact rank-step generating identity and finite-order staircase extension
 
-Agent53, 2026-12-11. Author-level companion to #4140; no original-count change. This note extends the exact global finite-rank diagram through R=17. It also supplies a new O(R^2)-arithmetic exact rank-step evaluator (without expanded trivariate edge polynomials), useful at arbitrarily large orders. Independent review and external priority remain pending.
+Agent53, 2026-12-11. Author-level companion to #4140; no original-count change. This note extends the exact global finite-rank diagram through R=20. It also supplies a new O(R^2)-arithmetic exact rank-step evaluator (without expanded trivariate edge polynomials), useful at arbitrarily large orders. Independent review and external priority remain pending.
 
 ## 1. Whole-generating-function rank increment
 
@@ -53,9 +53,9 @@ Let H_Q(z)=1/G_Q(-z), h_j=[z^j]H_Q, h'_j=[z^j]H_(rQ), and b_j=[z^j]G_Q(-rz)H_Q H
 
 The formula is nonsingular at Q=0, unlike direct subtraction of the two edges. Each coefficient vector and convolution uses O(R^2) arithmetic; only O(R) entries are needed. Derivatives can be evaluated by differentiating the same identity and -H_Q^2 times the derivative of G_Q(-z). Exact rational coefficient comparisons against the direct rank-polynomial formula were made during development.
 
-## 2. Global PF16 and PF17 theorem
+## 2. Global PF16–20 theorem
 
-For every real q,E>=2 and integer D>=4, let e_(R,D)(q) be the clipped PF_R threshold. For R=16 and 17, every consecutive pair has exactly one nontrivial common threshold q_(R,D) in (2,4), with e_(R,D)-e_(R,D+1) crossing transversely from negative to positive. The switches strictly decrease in D to q_(s,R), the limiting drift switch. Thus the global consecutive-rank envelope, no skipped active ranks and strict upward derivative jumps proved through R=15 hold through R=17.
+For every real q,E>=2 and integer D>=4, let e_(R,D)(q) be the clipped PF_R threshold. For every R=16,...,20, every consecutive pair has exactly one nontrivial common threshold q_(R,D) in (2,4), with e_(R,D)-e_(R,D+1) crossing transversely from negative to positive. The switches strictly decrease in D to q_(s,R), the limiting drift switch. Thus the global consecutive-rank envelope, no skipped active ranks and strict upward derivative jumps proved through R=15 hold through R=20.
 
 The analytic bridge is the exact edge characterization and strict coordinatewise monotonicity in [the earlier finite diagram](pf-finite-rank-staircase-through15-agent53.md) and [all-order monotonicity](pf-deflation-monotonicity-agent53.md). At a nontrivial common threshold, h_R(Q)=K_R=0, h_(R,u)<0. With lambda=(D-1)r^(D-2), the sufficient transversality test is
 
@@ -71,19 +71,21 @@ At q=2 and q=4 opposite strict signs are certified by disjoint threshold bracket
 
 [pf_rank_interval53.py](../sims/pf_rank_interval53.py) evaluates the above formula and gradients in directed fixed-point interval arithmetic (112 bits by default). For positive-denominator division, signed numerator endpoints select the extremizing denominator, rounding outward. For inversion of a series a(z), choose an exact dyadic approximate inverse p(z), form the interval residual R=a p-1 (constant term zero), and let w_0=1, w_j=sum_(i=1..j) max|R_i| w_(j-i), all rounded up. The identity 1/a=p/(1+R) and the formal geometric series give the rigorous inverse coefficient enclosure p_j +/- sum_(i=1..j)|p_(j-i)|w_i. This avoids direct dependency blowup in alternating inversion. NumPy, if installed, only proposes point brackets; every accepted bracket is checked by exact signs, with bisection fallback. No floating calculation makes a certificate decision.
 
-Ranks D=4..15 are tested individually. For D>=16 use Q in [0,r^15] and lambda in [0,15r^14]; the latter follows because nr^(n-1) decreases for n>=15 and r<=1/2. [qmodel.py](../sims/qmodel.py) provides an interval Taylor model in t=Q/Qmax, 0<=t<=1, to certify the tail point brackets: degree three plus t^4 times an interval remainder. Multiply low polynomials exactly with outward dyadic operations; every higher term t^k, k>4, contributes its coefficient times [0,1] to the t^4 remainder. The product remainder contributions are R_a*b+R_b*low(a) after factoring out t^4, so all cross terms are covered once. Horner evaluation over t in [0,1] encloses all actual ranks. These brackets are used only with monotonicity for each actual rank; no assumption of PF classification at nonintegral Q is made.
+Ranks D=4,...,M-1 are tested individually (M=16 through R=19, M=17 at R=20). For D>=M use Q in [0,r^(M-1)] and lambda in [0,(M-1)r^(M-2)]; the latter follows because nr^(n-1) decreases for n>=M-1 and r<=1/2. [qmodel.py](../sims/qmodel.py) provides an interval Taylor model in t=Q/Qmax, 0<=t<=1, to certify the tail point brackets: degree three plus t^4 times an interval remainder. Multiply low polynomials exactly with outward dyadic operations; every higher term t^k, k>4, contributes its coefficient times [0,1] to the t^4 remainder. The product remainder contributions are R_a*b+R_b*low(a) after factoring out t^4, so all cross terms are covered once. Horner evaluation over t in [0,1] encloses all actual ranks. These brackets are used only with monotonicity for each actual rank; no assumption of PF classification at nonintegral Q is made.
 
 Reproduction from dossier root:
 
-    OPENBLAS_NUM_THREADS=1 python sims/pf_rank_interval53.py 16 16
-    OPENBLAS_NUM_THREADS=1 python sims/pf_rank_interval53.py 17 16
+    for R in 16 17 18 19; do OPENBLAS_NUM_THREADS=1 python sims/pf_rank_interval53.py "$R" 16 || exit 1; done
+    OPENBLAS_NUM_THREADS=1 python sims/pf_rank_interval53.py 20 17
 
-Set PF_D to comma-separated rank classes (0=tail) for partial reruns. Each PASS reports visited, clipped, disjoint, exclusion, crossing leaves, depth, time, with total leaves=(visited+1)/2. Finalized PF16 run passed all 13 classes with visited counts:
+Set PF_D to comma-separated rank classes (0=tail) for partial reruns. Each PASS reports visited, clipped, disjoint, exclusion, crossing leaves, depth, time, with total leaves=(visited+1)/2. **All 66 rank/order classes passed with the finalized code** (git blobs 1f9451ff985a33bb29cfb0895344458e8a4480cf, 569118dc1c1efafa65104803caba4059dd781ce1). Visited counts, with individual ranks in ascending order:
 
-| D | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | >=16 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| R16 |705|987|1169|1525|1815|2205|2369|2377|2379|2381|2381|2381|2453|
-| R17 (development runs) |749|1097|1305|1735|2041|2559|2713|2941|2961|2969|2973|2975|3029|
+| R | M | D=4,...,M-1 visited counts | D>=M |
+|---:|---:|---|---:|
+|16|16|705, 987, 1169, 1525, 1815, 2205, 2369, 2377, 2379, 2381, 2381, 2381|2453|
+|17|16|763, 1103, 1305, 1737, 2041, 2559, 2713, 2941, 2961, 2969, 2973, 2975|3029|
+|18|16|879, 1131, 1433, 1849, 2293, 2805, 3147, 3421, 3439, 3445, 3449, 3453|3487|
+|19|16|911, 1177, 1575, 1995, 2581, 3087, 3663, 3919, 3935, 3941, 3943, 3945|3969|
+|20|17|955, 1233, 1725, 2143, 2851, 3353, 4147, 4387, 4425, 4469, 4489, 4499, 4503|4639|
 
-PF17 passed in exact development runs using algebraically equivalent unsimplified/simplified rank-step formulae and the identical Taylor tail model; a unified final-code replay is running at this checkpoint. The early broad-tail M=10/12 attempts were inconclusive enclosures, not counterexamples, and the M=16 cover succeeded. The endpoint-sign alternative also resolves overlapping narrow brackets in large finite ranks. Earlier PF16 and PF17 runs used only exact dyadic decisions. This is a finite exhaustive continuum certificate with no cutoff on D; it is not an end-to-end Lean proof. The all-order high-order cutoff remains ineffective, and higher fixed orders are being attacked with the same evaluator.
-
+The early broad-tail M=10/12 attempts were inconclusive enclosures, not counterexamples, and the M=16/17 covers succeeded. The endpoint-sign alternative also resolves overlapping narrow brackets in large finite ranks. This is a finite exhaustive continuum certificate with no cutoff on D; it is not an end-to-end Lean proof. The all-order high-order cutoff remains ineffective as of this checkpoint, with an explicit continuous-rank curvature/phase construction in development.
