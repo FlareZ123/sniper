@@ -438,3 +438,7 @@ Lease agent26-d1-gpt62-20261211-axiom-copper-65d9 claimed 05:51:38.348Z, minimum
 
 ### 2026-12-11 06:12Z — complete marker-free H3[4]
 Remaining roots 4943,4944,4945,4946,4947,4952 all UNSAT with checked RUP/LRAT, complete 4976/4976. Manifest and report updated. Next S=5: adjoining a^10 always UD under positive B and A<=5 (pure residual symmetry). Score>=804 implies Kraft slack<=129/6561, loss<=15 after a^10 reserve, and opposite pure-a residual sets {1,2,3,4} vs {5} from nonaddability of a^6..a^9 and bridge. Trim-leading injection and rectangular padding list inequalities under development. Continue this analytic finite screen; no whole original count. Release no earlier than 07:01:38.348Z.
+
+
+### 2026-12-11 06:18Z — complete arbitrary-marker strict H3
+Breakthrough: any contiguous k internal a-gaps of a rank-r positive-B code have total <=r(k+1). The (r+1)-state surplus automaton s'=max(0,s+g-r)<=r yields universal rational pressure. For r=5 x=671/1000, y=333859410227/1e12, one exact score-price row plus trivial type caps gives H3[5]>=1 without sparsity; x=2/3 gives all S>=6. Combined with prior S<=4 and new completed saturation SAT census: all-length strict H3, every marker or none, sparse rank one. New H4[6], H5[7] and later-degree cutoffs reduce higher frontiers. See im-results/rank-five-window-pressure-agent26.md and sims/window_h3_certificate.py. No original count change. Investigate H4<=5 and H5<=6 via stronger window/conditional pressure and analytical reductions. Minimum lease release still 07:01:38.348Z.
