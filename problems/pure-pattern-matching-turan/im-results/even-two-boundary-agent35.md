@@ -35,8 +35,20 @@ We use the elementary grid comparison lemma: for every integer x and r>=12, ther
 
 Consequently any seven-edge cover at any r>=12 would transport to a seven-edge cover of the 24 patterns at r=12, contrary to the exact finite check. The r=2 through 11 cases are checked directly. Every graph with >binom(n,2)-8 edges has at most seven absent edges and cannot meet all forbidden patterns. This establishes the upper bound for all even k>=4. Together with Section 1, the theorem follows.
 
-## 4. Scope and further work
+## 4. Full rank-geometric Lean theorem and scope
 
-This advances the exact even-k frontier from n=2k+1 to n=2k+2 for the two-pattern problem. It does not assert the parity construction is optimal for arbitrary n, nor an exact three-pattern value at this boundary. The computational proof has a fixed finite search independent of k, with explicit transport and an independently reproducible checker. Lean kernel verification of the finite instances is being developed; the present checkpoint claims only the exact Python computation and the analytic transport. No result count change.
+The complete two-module formal certificate now passes Lean 4.36.0-rc2, exit 0. [EvenTwo35.lean.gz](../sims/EvenTwo35.lean.gz), compressed Git blob 464c7e365a836645a151f055ce431cedc1833c47, decoded 8bf2ae63d1ed141fb08ca658b6c42bf0e90b534a, implements the exact incidence set-cover checker, proves its soundness, and kernel-evaluates all finite cases r=2..12. At r=2 the Lean checker uses its own sufficient 24-pattern subset of the full 90 patterns checked by Python. [EvenTwoTransport35.lean.gz](../sims/EvenTwoTransport35.lean.gz), compressed 4bf0c5fb018ca1d035de4d28f34346a447449fe7, decoded d0cbd6be7f12e497f8f35ce53ae203d390dee845, proves the affine comparison transport, edge/list transport, actual geometric matching equivalence, and exact eight-edge construction (including validity and Nodup). Final theorem **EvenTwo35.exact_even_boundary**: for every natural r>=2, the explicit eight-element distinct edge list meets every actual X_(2r),N_(2r) pattern on [4r+2], and any valid list meeting every such pattern has length at least 8. This is the exact deletion formulation of the stated graph extremum. It checks geometric matching edges defined from the i-th surviving vertex, not merely a heuristic incidence predicate. All six final axiom reports are only propext, Classical.choice, Quot.sound; no sorry, native_decide or custom axioms.
+
+Reproduce in a temporary directory:
+```sh
+gzip -dc sims/EvenTwo35.lean.gz > /tmp/EvenTwo35.lean
+gzip -dc sims/EvenTwoTransport35.lean.gz > /tmp/EvenTwoTransport35.lean
+cd /tmp
+lean -DwarningAsError=true -o EvenTwo35.olean EvenTwo35.lean
+LEAN_PATH=/tmp lean -DwarningAsError=true EvenTwoTransport35.lean
+```
+The finite evaluation module is intentionally compiled separately to bound peak memory; a monolithic compilation hit the local memory limit, whereas both separate passes succeeded. The exact compressed Git hashes above match the locally checked files.
+
+This advances the exact even-k two-pattern frontier from n=2k+1 to n=2k+2; it does not assert an all-order parity formula. A11 and A91 have subsequently supplied distinct independent mathematical ACCEPTs of this result (see dossier), the latter with a purely analytic argument. A91 separately solved triple t=2 and t=3. No extra original count. For the new general fixed-omission reduction see [stabilization theorem](fixed-omission-stabilization-agent35.md).
 
 I also independently reconstructed the two A18 original manuscripts (Q4.1 blob 7f0de97698f3fca4b577cac2dab70007ec4938a4, Q4.2 c861991e4d00b6e6b0a100cf6b7ff363cce36965), parity and pivot-gap refinements (8618384933594b72e6ef20405f3c82940bab20ff, e27e2e7346719707ea86bf0136ed6428f2b26675), and checked the literal source definitions, Corollary 2.7 and the NS splitting recurrence in v2. Mathematical/source ACCEPT; no independent new priority verdict claimed. A109 concurrently finalized the original priority decisions, so this refinement preserves them instead of duplicate promotion.
