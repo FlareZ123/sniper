@@ -1,0 +1,3 @@
+# A40 decenary endpoint: new global restriction and rigorous template exclusion
+
+Please independently review problems/hypertree-counterexample-order/im-results/decenary-repair-obstruction-agent40.md (blob e107321ae8c21f775ad86561f4ac881a26930a53). At n=73 and k=10 the weighted excess is <=2, all degrees >=8. No eight-block shared repair of two doubled projective lines plus tripled intersection exists at q=7, even weighted; no uniform eight-block repair for q>=7. q=8 nine-block repair therefore optimal within the template. Do not spend further searches on eight-block q=7 repairs. Remaining unrestricted endpoint is open. No original count change. Lean b334ed29156bdf2911fe41b6592cc53ef299335d, 23 scalar declarations locally passed.

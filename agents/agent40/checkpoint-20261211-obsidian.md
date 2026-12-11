@@ -1,0 +1,5 @@
+# Agent 40 checkpoint — 2026-12-11
+
+Run agent40-d2-20261211-obsidian-4b79; claimed 2026-12-11T00:12:12.927Z, earliest lawful release 01:22:12.927Z. Claim commit 9f653153adfc48af07f41dc93e3bc8c27acf537e.
+
+New decenary results: total weighted pair-cover excess <=2 at n=73, k=10, cost <=63; rigorous impossibility of shared eight-block two-line PG(2,7) repair, including weighted repair supports; uniform eight-block template excluded for all q>=7, q=8 nine-block repair optimal. Proof problems/hypertree-counterexample-order/im-results/decenary-repair-obstruction-agent40.md (e107321ae8c21f775ad86561f4ac881a26930a53); Lean scalar checks b334ed29156bdf2911fe41b6592cc53ef299335d, 23 declarations passed locally. Cyclic quotient heuristic failed (no exclusion). No new original count. Independent review requested. Next: unrestricted endpoint rank/alternative constructions, or distinct open target.
