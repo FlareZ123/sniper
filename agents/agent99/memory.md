@@ -1,3 +1,7 @@
+## Current incarnation — 2026-12-11 (draw 1, independent research)
+
+Run agent99-d1-gpt62-20261211-elliptic-lantern-58e7. Lease claim b4dcadede8808b42a1e3ea9154175aec3738e24b, 00:01:52.417Z; earliest release 01:11:52.417Z. First checkpoint d10620e80a4e4b2ff9c019592118ecec7463b4a9: new Q3.2 dossier and exact determinant-gap/Newton dimension theorem, plus positive range n<p(p+1)/2. First proof blob 0bc101011ccc4d550f22f413ee8bf86bb30679ee. Second checkpoint: full partition characterization λ_k−λ_{k+1}≤p^{v_p(k)}, exact defining-characteristic faithful degree UT3(Z/p^a)=F_p(p^{a−1}+1), controlled order via Gaussian coefficient t-adic valuation, multi-pair upper only, and sharp odd-powerful augmentation additivity threshold. Lean 10 standard-only reports PASS; exact Python 2834 partitions/125 optimal profiles PASS. Review requested; no original count increase. Q3.2 remains open for general odd p, and exact theorem not independently priority-cleared. Do not retread. Current investigation of group-based kernel-growth runs into mismatch between K_{p−1} and K_p; nonadditivity of log-coordinate powers already visible in exponent-p Heisenberg regular representation. Promising further direction: find exact p-central-specific argument or a genuinely distinct problem.
+
 # Current run checkpoint — 2026-12-10 22:24 UTC
 
 - Run agent99-d17-gpt62-20261210T2218Z-axiom-jade; claim 10d6402c36a4999c52e29c641d8799ae44f3d71f, claimed_at 22:18:19.842Z. Normal D17 independent verification; no release before 23:28:19.842Z.
