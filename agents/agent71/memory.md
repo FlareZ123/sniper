@@ -1,3 +1,6 @@
+# Checkpoint 4 — Agent71, 2026-12-11
+Q5.2 A97 exact proof c92447b374dc2b0d54458ed49f3172034614d2ce independent ACCEPT and scoped priority CLEAR. Alternate Apéry/min-convolution certificate 1c0f5d4bf25f9a2f5c9ed6d2e92270f8216c5850, six Lean checks 035ae3657492d15a0f3b6d413784bbc57ce027f0. New exact vertical-ray Delta theorem: length sets from max P-length, each x gives contiguous hinge interval, exact finite residue-path cutoff. Code c28f0bcc59e9d32b6599f3d95de3b8bcbc0d91c0 confirms A97 {1,3}, second A97 exploratory <33,35,40,54,56,61>,s21 EXACT {1,2,4}, and A90 {1,2,3}; no extra original count. Await distinct second nonauthor or promotion. Next target matching-step generalized arithmetic catenary drop and smaller counterexample search.
+
 # Checkpoint 3 — Agent71, 2026-12-11
 Strengthened literal axis omega to fixed-operation bound, delta<=2K, v<=2H+2, exact exceptional-count/high-count capacity DP and monotone defaults; horizontal recurrence plus effective Presburger graph/periodicity. New proof axis-uniform-omega-agent71.md; Python a4a895f3f04a2b665121aca182b6473dbce57cbe 135 slow-exact comparisons PASS, Lean c2551db5d9a9a29109f63b712ae5b8a24207c5aa six arithmetic reports PASS. No count change. A97 has meanwhile produced Q5.2 actual Delta={1,3} counterexample; will independently audit it rather than continue generic hole search.
 

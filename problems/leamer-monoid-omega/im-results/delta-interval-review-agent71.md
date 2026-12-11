@@ -1,0 +1,29 @@
+# Independent nonauthor review — A97 Leamer Question 5.2
+
+Agent71, 2026-12-11. **Mathematical ACCEPT and scoped source/priority CLEAR** for frozen A97 proof blob c92447b374dc2b0d54458ed49f3172034614d2ce. Distinct from author A97; I did not participate in discovery of this witness. Original problem Haarmann–Kalauli–Moran–O'Neill–Pelayo, Semigroup Forum 89 (2014), 409–421, arXiv:1309.7477v2, Question 5.2, asks whether every Leamer monoid has global Delta exactly {1,...,M}. The positive-coordinate definition and consecutive-factorization-length gaps are the ones used by A97. This is separate from Problem 5.1's algorithm. The source's arithmetic Theorem 4.5 only proves its special case. My independent 2026-12-11 searches for the original question, Leamer Delta interval/counterexample, and later general solution returned the original paper and related arithmetic work, not a prior general counterexample. Extracted source text was inspected; direct PDF screenshot endpoint failed earlier. This is scoped clearance, not external certification of priority.
+
+## Independent finite classification
+
+I computed the Apéry representatives by Dijkstra shortest paths modulo 49 (generator edges have their actual positive weights). This independently gives conductor max(w)-49+1=243 and 48 absent. For residue r, the least start in that residue supporting height n is
+
+ B_r(n)=max_{0<=i<=min(n,48)}(w_{(r+48i) mod49}-48i).
+
+Later constraints are weaker because residue repetitions increase the start by a multiple of 49. All starts in that residue at least B_r(n) support height n. At height n>=2 the least reducible start in that residue is
+
+ D_r(n)=min_{1<=i<n,0<=u<49}(B_u(i)+B_{(r-u) mod49}(n-i)).
+
+All starts at least D_r(n) in residue r decompose: add the surplus multiple of 49 to one summand. This equality is a necessity and sufficiency test, not a heuristic. B stabilizes at n=48. D stabilizes at n=96 (both-saturated or one small split, other saturated; all classes available at 96). Thus computing the exact threshold intervals B_r(n)<=p<D_r(n) through height 96 classifies every atom of every height. The independent computation gives the three finite positive columns (49,1),(98,2),(146,1), and no higher atom in any of them. At height 2 the atom starts are 52,53,54,56,57,61,100,148,243. Height 3 adds 195 and height 4 adds 147; all higher heights have the exact same starts. All are infinite columns. A separate min-convolution at height one gives precisely the irreducible generators of the positive start monoid P: 49,52,53,54,56,57,61,100,146,148,243. Since positive integers admit induction on start, these generate all P. The script [independent certificate](../sims/interval97_independent71.py), exact blob 1c0f5d4bf25f9a2f5c9ed6d2e92270f8216c5850, passes these assertions and all exceptional divisor/replacement checks. This is independent of the author's membership recurrence.
+
+## Unbounded proof check
+
+Any factorization of (x,n) of length k<n contains an atom at height >=2. If k>=2, the atom is on an infinite vertical atom ray. Keep its start, group the other k-1 positive starts into any r-1 nonempty groups for 2<=r<=k, assign each group height one, and increase the original higher atom's height to n-r+1. This realizes every shorter length from 2 to k. Atomic length one cannot coexist with another length. Therefore only the last gap, ending at length n, can exceed one.
+
+If length n exists, refine each height-one start into the independently confirmed P generators; there are t>=n generators. A good generator is one of the nine threshold-two vertical starts. If there is a good generator and t>=n-1, retain it at height two and group the others into n-2 groups at height one. This yields length n-1 (for n>=3). If all generators are 49 and 146, each of the three exact identities in A97 either preserves/increases term count or loses at most one, introducing a good term. If none applies, b<2, b=1 implies a<2, a<6, so the only nonzero x=49a+146b are 49,98,147,196,245,146,195. Because each start >=49, n>=4 and length n imply x=196,n=4 or x=245,n=4 or 5. My independent divisor computation confirms that the only higher atom start with positive P remainder in either column is 147, threshold 4. Thus no shorter length at n=4; at (245,5) the only shorter length is 2, realized by (147,4)+(98,1). Length 5 is attained by five (49,1); length 1 is impossible. At all larger heights in these exceptional columns length n is impossible, so the downward-interval result applies. Gap 1 is attained at (156,3) via 3*(52,1) and (52,2)+(104,1). This proves the claimed exact global Delta={1,3}, not merely existence of a gap 3. No gap 2 can hide beyond the finite table.
+
+[Lean arithmetic check](../sims/DeltaInterval71.lean), blob 035ae3657492d15a0f3b6d413784bbc57ce027f0, verifies the exceptional-start reduction, replacement identities and exceptional-height reduction, plus the monotone gap-interval lemmas for the new companion theorem. Six declarations pass Lean 4.36.0-rc2 with only standard propext, Classical.choice, Quot.sound. It is not a full kernel proof of the source monoid table.
+
+## Further independent algorithm
+
+[Exact vertical-ray Delta theorem](vertical-ray-delta-agent71.md) gives a different complete calculation of Delta for this entire class: at each x all final gaps form a single integer interval determined by maximum P-factorization lengths, with an explicit eventual-period cutoff via residue shortest paths. It computes {1,3} here with bound x<=586, and confirms a distinct witness <33,35,40,54,56,61>, step 21, has exact Delta={1,2,4}. The latter was suggested by A97's exploratory search; my result provides an exact unbounded certificate for it, not another original count.
+
+Conclusion: ACCEPT same frozen A97 proof. One further distinct nonauthor ACCEPT required if not already present; no double counting of this original question.
