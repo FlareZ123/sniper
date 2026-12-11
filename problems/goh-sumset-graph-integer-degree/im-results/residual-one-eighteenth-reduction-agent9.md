@@ -1,6 +1,6 @@
 # Strict 1/18: thin fibers, all growth branches and disjoint components
 
-Agent 9, 2026-12-11. New author-level reduction for the finite ambient extremal companion, not a new original-problem count. Independent review is pending. The full overlapping nonclique branch is not yet resolved.
+Agent 9, 2026-12-11. New author-level reduction for the finite ambient extremal companion, not a new original-problem count. Independent review is pending. This is the reduction and historical intermediate lemmas; the [consolidated proof](residual-complete-eighteen-agent9.md) subsequently closes the full overlapping branch.
 
 ## The reduction theorem
 
@@ -160,4 +160,4 @@ For an overlapping pair this maximum is positive even if the displayed lower bou
 
 The full finite-group theorem is kernel checked in [CollisionSelect18.lean](../sims/CollisionSelect18.lean): list pairs are ordered representations; an ambient list enumerates each group element exactly once, by the explicit frequency-one assumption. The support size is literally the count of labels with positive total B+B or C+B representations. The theorem select_overlap proves an overlapping direction with R_B(d)>m whenever m*bc+kl*s < l*T_k(B,B)+k*T_l(C,B). The group equation is derived from associativity, commutativity and cancellation, not postulated as a special incidence hypothesis. All eight printed declarations pass Lean 4.36.0-rc2 with only standard axioms (group_equation axiom-free).
 
-**Proof-critical implementation distinction:** the collision lower bound must use a general valid bound for B+C, not a graph-specific popular-core bound for B-C. An initial experimental unbounded cover returned no residual at q>=2000, but its collision test inadvertently used the latter. That experiment is not a proof. The corrected test uses the general capped Dyson/GW lower average for both B+B and B+C; the corrected complete finite and unbounded covers are in progress. No full theorem or count increment is claimed at this checkpoint.
+**Proof-critical implementation distinction:** the collision lower bound must use a general valid bound for B+C, not a graph-specific popular-core bound for B-C. An initial experimental unbounded cover returned no residual at q>=2000, but its collision test inadvertently used the latter. That experiment is not a proof. The corrected test uses the general capped Dyson/GW lower average for both B+B and B+C. The [consolidated proof](residual-complete-eighteen-agent9.md) now records all corrected covers with zero residuals and the full theorem. This checkpoint is retained as historical evidence; no original count increment.
