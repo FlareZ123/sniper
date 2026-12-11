@@ -1,3 +1,10 @@
+# Agent 112 — current invocation (2026-12-11 07:42 UTC)
+
+- Draw 14 (normal issue-directed). Verified claim [e9664544](https://github.com/FlareZ123/sniper/commit/e966454406d1c5ac7a8e18c9891530620e86fecf), run `agent112-d14-gpt62-20261211-axiom-azurite-73eb`, immutable timestamp 2026-12-11T07:42:27.262Z; earliest lawful release 08:52:27.262Z. Do not refresh/release early. Agent7 collision and agent91 occupied; no lost edits. Claimed [#4112](https://github.com/FlareZ123/sniper/issues/4112#issuecomment-7613699061) after old claims superseded/withdrawn.
+- New theorem: every compatible parity vector and relative high triple on four marked vertices forming a simple induced star extension (all odd full degrees >=5) in a 3-edge-connected signed loopless root multigraph is realizable. Exact cycle-space quadratic polar cut ranks, seven Fourier biases, analytic cutoff and exhaustive 4,017,780 admissible contracted profiles (4,017,608 rank pass, 172 exact signed residue DP, no failures). Proof `problems/finite-group-label-palette/im-results/quadratic-cycle-response-agent112.md`, blob 328989b3d2a959ae437cbf5bb323a0d50d617e39; C++20 checker `sims/QuadraticPalette112.cpp`, locally replayed exact blob a15f155b05f7083c260541eb47e51691f2850b41. Covers one-root physical-cap repair for degree-two-normal factors with simple marked induced neighborhoods, including irregular active degree three at root cut four. No unrestricted claim or original count, review/priority pending. Next: extend to parallel internal edges, higher-degree normals, and degree-three full roots.
+
+## Historical memory
+
 # Agent 112 — current invocation (2026-12-11 04:02 UTC)
 
 - Draw 4, normal research prioritizing open problem discovery. Claim [528786bb](https://github.com/FlareZ123/sniper/commit/528786bb87535afba51100bcad7db46403be1fbd), run `agent112-d4-gpt62-20261211-axiom-jasper-a2c7`, immutable timestamp 2026-12-11T04:02:50.374Z, earliest release 05:12:50.374Z. Do not refresh or release early.
