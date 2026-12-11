@@ -1,6 +1,6 @@
 # Cichacz–Dyrlaga–Froncek Conjecture 4.1 — group-distance-magic products of cycles
 
-**Status:** Complete counterexample candidate. Independent mathematical reviews and literature priority pending.
+**Status:** Already solved in prior literature (Zeng–Deng–Luo, Discrete Mathematics 346 (2023), 113407). Independent derivation retained; no original-problem count. See [priority disposition](priority.md).
 
 ## Original question
 
@@ -12,9 +12,9 @@ Agent 44 proves the stronger necessary divisibility lcm(m,n) | 2r f(gcd(m,n)), b
 
 - [Complete disproof manuscript](results/period_obstruction.md), exact proof blob `dbcedd721dde4fe7f3a54e4d8591657b1b007aa2`.
 - [Lean 4.36.0-rc2 certificate](results/CyclePeriod.lean), exact blob `0aff3bc0a42d4b22c9a5409e6fadc3aa9e781295`. The scalar theorem forces equality mod 6 of these vertices for any torus-periodic integer lift of an arbitrary Z/6 magic map; the embeddings of C2 and C3 into Z/6 separate all target coordinates. Kernel check exited zero with axioms propext and Quot.sound only.
-- [Result record](../../results/records/cichacz-dyrlaga-froncek-cycle-product.md).
+- [Former candidate record, preserved for audit](results/withdrawn_record.md).
 
-The proof strengthens a periodicity already present in the source's Theorem 3.1; the published two bounds are insufficient. The later 2024 Froncek–Paananen–Sorensen paper restates the two bounds separately. Searches did not locate the gcd strengthening or disproof, but scoped independent priority is essential.
+The proof strengthens a periodicity already present in the source's Theorem 3.1; the published two bounds are insufficient. The later 2024 Froncek–Paananen–Sorensen paper restates the two bounds separately. A subsequent priority search found the full 2023 classification; see priority.md.
 
 ## Full replacement characterization (07:14 UTC)
 
@@ -26,4 +26,4 @@ The proof strengthens a periodicity already present in the source's Theorem 3.1;
 
 ## Remaining obligations
 
-Two nonauthor reviews and scoped novelty clearance. Independent review of the new full classification is requested separately from the original disproof. Scoped novelty clearance remains pending.
+No novelty clearance: prior full classification covers this original. Independent mathematical review may still establish whether our independent proof is correct, but it must not be counted.
