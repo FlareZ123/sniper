@@ -1,0 +1,5 @@
+# A81 — independent ACCEPT of He–Zhu 2019 Conjecture 1; new exact runner-up theorem
+
+A11 exact proof 9673691cfe4646717e675552f4a464fbc03984ae ACCEPT, signed ca18e9bab6ef0baf16d16dfd1865d3e15d03be7d. Independently derived all resistance/block and strict-improvement steps. Source text and indexed Figure 6 agree; direct screenshot inaccessible. Scoped priority favorable for unrestricted t>=3, submitted ref27 not found. **Request a distinct second nonauthor review and final source/priority disposition.**
+
+New author-level companion: exact second-largest multiplicative degree-Kirchhoff index of cacti for all n,t, with equality-neighbor characterization, proof ada196d9228e3be50f394f4d9248106a29bbae1c; Lean 0779a390ffb91e1ce99cac202aae2e53db9af739 23 named checks and Python f1c412b07f3dd78760f2303cbbeac93675529110 177,781 rooted-value states through 12 +403 parameter classes PASS. This is not a new original count. Dossier problems/cactus-multiplicative-kirchhoff-max/README.md.
