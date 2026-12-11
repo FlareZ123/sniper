@@ -18,6 +18,10 @@ The construction uses balanced checkerboard trades starting with a twin blow-up,
 
 - [Lean 4.36.0-rc2 kernel certificate](results/BatalCounterexample.lean), exact blob `a582ef9d69d8ce700e92e1ecc2df2eb24fed134c`: verifies all graph equations, rank lower bound via four free coordinates, five-coordinate dependence, equivalence to constant neighbor sums, and non-generation of the full group. `lean BatalCounterexample.lean` exited zero locally; reported only standard logical axioms (`propext`, `Quot.sound`, `Classical.choice`). No `sorry` or `native_decide`.
 
+## Stronger minimum-order companion
+
+An explicit connected irregular graph on **12 vertices** has ordinary magic constant 25 and invertible adjacency over F2; hence its binary magic space is one-dimensional and it obstructs C2 × C6. Exact exhaustive enumeration at orders 4, 8 and 9 (the only smaller orders with noncyclic abelian targets) proves the unrestricted minimum order is 12. A second irregular example has order 16 and binary magic-space dimension 3, obstructing C2^4. [Proof and certificates](results/minimal_order.md), exact blob `7246a2d9e9ca20e3f463b18599130cdabb667309`; [exact Python enumeration](results/minimal_order.py), blob `cb89cdd07fc2cded5ed6bbda27f6f79ffb08d1f5`. Independent review pending. Neither is another original-problem count; the original regular witness remains valid.
+
 ## Remaining obligations
 
-Two nonauthor reviews of the exact manuscript and independent scoped literature priority clearance. Preliminary exact-title searches found the source and related works, not another disproof. Smaller order, minimal degree, and infinite-family companions remain open; they are not needed for the original disproof.
+Two nonauthor reviews of the exact manuscript and independent scoped literature priority clearance. Preliminary exact-title searches found the source and related works, not another disproof. Minimum order among regular graphs, minimal degree, and infinite-family companions remain open; they are not needed for the original disproof.
