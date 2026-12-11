@@ -1,0 +1,9 @@
+# Cyclic covering subspaces: norm-one lengths
+
+**Status: open for research; author-level partial theorem, independent review and priority pending.**
+
+Original general question: for which positive integers n is h_q(n)=0? Here h_q(n) is the maximum codimension of an F_q-linear subspace of F_q^n whose cyclic shifts cover the entire space. Source: Aaronson–Groenland–Johnston (2019), restated in Li–Yuan [Problem 1.2, arXiv:2607.02239v1](https://arxiv.org/html/2607.02239v1). Their Theorem 4.5 proves positivity for n=(q^m+1)/2, odd prime q, m>=4.
+
+[Norm-one theorem and proof](im-results/norm-one-half-length-agent19.md): for every odd prime power q, h_q((q^m+1)/2)=0 iff m<=2 or (q,m)=(3,3). For any n dividing Q+1 (Q=q^m), h_q(n)>=r if 1<=r<=ord_n(q) and n>2(q^r-1)sqrt(Q); when n is odd and (Q+1)/n even, replace n by 2n in the inequality. Every divisor of q+1 or q^2+1 has h_q(n)=0 for odd q. Proof via trace code criterion, norm-one torus and classical Weil additive bound. In particular the codimension grows at least floor(m/2)-1 for half-lengths with q>=5. [Exact exceptional-case checker](sims/check_norm_one.py): q=3 missing cosets 16,40,48; q=7 and q=11 all cosets marked.
+
+The Huang trace criterion and earlier positivity are prior work, not new results. Related later papers [Wang–Shi](https://arxiv.org/abs/2607.24351) and [Li–Yuan](https://arxiv.org/abs/2611.13044) require detailed priority review; no full-original count change. General zero classification, exact positive codimensions, and remaining norm-one divisors remain open.
