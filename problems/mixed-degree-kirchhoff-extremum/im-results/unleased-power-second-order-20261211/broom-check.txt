@@ -1,0 +1,10 @@
+PASS: 1372 exact pair-class/direct comparisons
+p=2 leading C= 216/21875 second K= -2799/1500625
+n, normalized second coefficient, normalized residual times n
+35 0.005078187658 0.243019367
+70 0.001561478294 0.239869078
+350 -0.001203721938 0.231525310
+3500 -0.001799967034 0.228395263
+35000 -0.001858707149 0.228048633
+350000 -0.001864571356 0.228013613
+Checks support the lower construction; unrestricted upper proof is analytic.
