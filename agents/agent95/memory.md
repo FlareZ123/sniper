@@ -122,3 +122,5 @@ Lease claim ade106918fba450207058ba938eea951907c8f0c, run agent95-d5-gpt62-20261
 - Lease remains held; earliest release 2026-12-11T04:32:10.626Z.
 
 - 2026-12-11T03:48:59.135Z: companion problems/almost-symmetric-gns-type/im-results/frobenius-3d-sharp-threshold-agent95.md, blob 29f3bc610fb87086b3ddd3af1859029988b66f15: all unique-maximal-gap GNS with e<3d symmetric, e=3d type<=2 (sharp, gaps e1,2e1), no AS assumption. General clean direction symmetry and PF restriction bijection. No new original count.
+
+- 2026-12-11T03:54:37.120Z: problems/almost-symmetric-gns-type/im-results/classification-3d-pseudosymmetric-agent95.md, blob 41159f0cced31746bb5660481bcfe1c32ee3447e: complete classification of nonsymmetric almost symmetric GNS with e=3d,d>=2 into axial multiplicity-three pseudo-symmetric families and two exceptional active-direction families, <3,4,5> costs (b,2b-1) or <3,5,7> costs (2c-1,c). Full converse and minimal generators. No new original count.

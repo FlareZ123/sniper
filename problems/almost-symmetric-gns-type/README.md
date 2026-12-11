@@ -18,6 +18,10 @@ The key generator count bounds the number of missing coordinate units by two, an
 
 [Author-level companion theorem](im-results/frobenius-3d-sharp-threshold-agent95.md) (blob `29f3bc610fb87086b3ddd3af1859029988b66f15`): any GNS with a unique coordinatewise maximal gap is symmetric when e(S)<3d, and has type at most two at e(S)=3d, without requiring almost symmetry. The bound is sharp in every dimension: the semigroup with only gaps e1 and 2e1 has type two and embedding dimension 3d. The proof generalizes the clean-direction criterion to arbitrary axial embedding dimension, handles two/three missing units by coordinate restrictions, and reduces equality with one missing unit to a three-generated axial semigroup and at most one active transverse direction inside the gap box. The PF projection is a bijection. This is a companion, not another original-question record; independent review and external priority remain pending.
 
+## Complete nonsymmetric equality-case classification
+
+[Classification theorem](im-results/classification-3d-pseudosymmetric-agent95.md) (blob `41159f0cced31746bb5660481bcfe1c32ee3447e`): for d>=2, the nonsymmetric almost symmetric GNS with e=3d are precisely three families, up to coordinate permutation. The first is an axial multiplicity-three pseudo-symmetric numerical semigroup with both degree-one and degree-two mixed generators of transverse cost one in every other direction. The two exceptional families have one active transverse direction, axial semigroup <3,4,5> with costs (b,2b-1), or <3,5,7> with costs (2c-1,c), with b,c>=2, and all other transverse costs one. Exact minimal generators, gap sets, Apéry parametrizations and both proof directions are given. All have type two. This includes the full nonsymmetric classification at the original d=2 embedding dimension six. Independent review and priority pending; no additional original count.
+
 ## Source and verification
 
 - Source statement read directly in arXiv:2505.11091v1, section 3, 2026-12-11; d=1 bound confirmed in Moscariello [arXiv:1507.05949](https://arxiv.org/abs/1507.05949), J. Algebra 456 (2016), Theorem 1.
