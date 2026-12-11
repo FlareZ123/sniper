@@ -93,3 +93,44 @@ Apply (1), (2), and (3), taking V=sum_j v_j, to obtain the formula in the theore
 These agree with the theorem; no numerical rank estimate is used in the proof.
 
 The sufficient pivot method does not decide all b. Some symbolic residuals vanish modulo 2^h before elimination is complete, or have no single-monomial pivot at the minimum valuation. Such a failure is **not** evidence that M_(bq-1) is singular, nor a proof that no 2-adic argument can handle the length. The weighted high-component correction in (2) must then be examined more closely. The unrestricted rational gap and the global rational corank conjecture remain open; the new results are exact nonsingularity/valuation families. Independent mathematical review and scoped priority review pending. No new original-problem count.
+
+## 4. Unbounded family one block before a complete subfield rectangle
+
+The cases b=3 and 15 above admit an analytic generalization to **every** power-of-two h>=2 and R=2^h, b=R-1, without symbolic elimination. For m>=h,
+
+    M_(q(R-1)-1) is nonsingular,
+    v_2(det M_(q(R-1)-1)) =
+      v_2(det M_(qR-1)) - q(3m/2-1),
+
+where the full-rectangle valuation is given in the earlier manuscript. In particular b=255,65535,... are also covered.
+
+Proof. Retain the notation of Section 1 with all R high labels at first. The matrix K_full has high labels a,d=1,...,R-1 and commuting q-square permutation coefficients P_(m-h+j). Let W_* be the R-1 square Walsh minor obtained from the full standard additive Walsh matrix of F_R by removing zero row/column. Fourier transforming each high column in D_j gives
+
+    (-2/R) D_j W_* = Q_j,
+
+where Q_j is the permutation on nonzero high labels to their nonzero bit-pairing frequencies for bit_j(c_h ad). This uses the nondegeneracy of each bit pairing on the entire F_R and cancellation of the constant term at nonzero frequency. The same transform on K_full gives
+
+    K_full (W_* tensor I_q)=-(R/2) A,
+    A=sum_(j<h) 2^j (Q_j tensor P_(m-h+j)).
+
+The matrix A is invertible over Z_2 because its reduction is a permutation matrix. Consequently
+
+    L=2^(h-1) K_full^(-1)=-(W_* tensor I_q) A^(-1)
+
+is integral, and every one of its q-square high blocks is the same invertible permutation matrix modulo 2: W_* is all ones modulo 2, and the leading A term is Q_0 tensor P_(m-h). The cofactor formula gives |det W_*|=R^(R/2-1), so
+
+    v_2(det K_full)=q[(h-1)(R-1)-h(R/2-1)]
+                  =q[hR/2-R+1].
+
+Delete just the last high label R-1 from K_full, leaving K for b=R-1. Let T be that q-square complementary block and P all remaining indices. The block L_TT is invertible over Z_2, hence the complementary inverse block (K_full^(-1))_TT is nonsingular. The complementary-minor identity shows K is nonsingular and gives
+
+    v_2(det K)=v_2(det K_full)-q(h-1)
+              =q[hR/2-R-h+2].
+
+The inverse of K is the Schur complement of (K_full^(-1))_TT in K_full^(-1). Therefore
+
+    2^(h-1) K^(-1) = L_PP - L_PT L_TT^(-1) L_TP
+
+is integral. The sufficient condition in Section 1 holds with e=h-1. Equations (1) and (3) give the stated valuation formula, or equivalently use V=hR/2-R-h+2 in the theorem formula with b=R-1. Subtracting this valuation from the full-rectangle value simplifies to q(3m/2-1). This proves the claimed infinite family.
+
+For deleting several high labels, the scaled complementary inverse block has all its high blocks equal modulo 2, so the one-block argument does not automatically generalize. In particular the first low-coordinate two-block difference of the leading inverse Walsh contribution vanishes modulo 2 after its first factor of 2, since bit_0(c_h)=0 for h>=2. Further cancellation analysis is needed; no unrestricted near-rectangle claim is made.
