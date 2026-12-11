@@ -11,10 +11,10 @@
 // These pairwise clauses are equivalent to existence of a winning hub rule.
 //
 // Symmetry break: any winning rule can be made legal (never guess h,a,b).
-// Choose any local view with distinct neighbour colours; its output is
-// distinct from h and both neighbours. A global palette permutation sends
-// (h,a,b,output) to (0,1,2,3), and a rim rotation sends the vertex to 0.
-// Hence fixing g[0,0](1,2)=3 loses no solutions up to symmetry.
+// Choose a local view with distinct neighbour colours. A palette permutation
+// sends (h,a,b,output) to (0,1,2,6), and a rim rotation sends the vertex to 0.
+// The seed table has g[0,0](1,2)=6, so this normalization preserves its
+// near-solution as the initial preferred assignment.
 #include <array>
 #include <cassert>
 #include <fstream>
@@ -22,6 +22,15 @@
 #include <vector>
 using namespace std;
 constexpr int Q=8,M=7;
+const string seed[M]={
+ "6666636666765455472526677233664723444472346646234",
+ "6666742666364375257526665622634374453437436665652",
+ "6656325644544166561557612121637333374777456666343",
+ "6766632716771161166117117711611161177777356166642",
+ "7455354645631174527116161111616111177277726366636",
+ "4322333511531141124115115311411241153222224322333",
+ "5555444511113141111413363331212223221233313422232"};
+int seedGuess(int i,int a,int b,int h){int aa=a^h,bb=b^h;return (seed[i][7*(aa-1)+(bb-1)]-'0')^h;}
 int varid[Q][M][Q][Q][Q]{};
 vector<int> groups[Q][M][Q][Q];
 ofstream out;
@@ -33,7 +42,9 @@ void buildVars(){
   for(int a=0;a<Q;a++)if(a!=h)
    for(int b=0;b<Q;b++)if(b!=h){
     auto&g=groups[h][i][a][b];
-    for(int x=0;x<Q;x++)if(x!=h&&x!=a&&x!=b){
+    int s=seedGuess(i,a,b,h);
+    varid[h][i][a][b][s]=++n;g.push_back(n);
+    for(int x=0;x<Q;x++)if(x!=h&&x!=a&&x!=b&&x!=s){
      varid[h][i][a][b][x]=++n;g.push_back(n);
     }
    }
@@ -78,7 +89,7 @@ int main(int argc,char**argv){
  out<<"p cnf 14112 "<<expected<<"\n";
  addOneHot();
  // Valid global colour/dihedral symmetry break.
- emit({varid[0][0][1][2][3]});
+ emit({varid[0][0][1][2][6]});
  addPairClauses();
  out.close();assert(written==expected);
  cerr<<"variables=14112 clauses="<<written<<"\n";
