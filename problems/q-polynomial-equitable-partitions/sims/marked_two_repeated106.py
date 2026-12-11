@@ -4,14 +4,18 @@ Requires Python3 and libz3; compressed ranks b,c retain witnesses, not exponents
 """
 import argparse,ctypes,ctypes.util,itertools as it,time, functools
 
-def solve(smt):
+def solve(smt,names=None):
  z=ctypes.CDLL(ctypes.util.find_library('z3') or 'libz3.so.4')
  z.Z3_mk_config.restype=ctypes.c_void_p
  z.Z3_mk_context.argtypes=[ctypes.c_void_p];z.Z3_mk_context.restype=ctypes.c_void_p
  z.Z3_del_context.argtypes=[ctypes.c_void_p];z.Z3_del_config.argtypes=[ctypes.c_void_p]
  z.Z3_eval_smtlib2_string.argtypes=[ctypes.c_void_p,ctypes.c_char_p];z.Z3_eval_smtlib2_string.restype=ctypes.c_char_p
  c=z.Z3_mk_config();ctx=z.Z3_mk_context(c);z.Z3_del_config(c)
- try:return z.Z3_eval_smtlib2_string(ctx,smt.encode()).decode()
+ try:
+  ans=z.Z3_eval_smtlib2_string(ctx,smt.encode()).decode()
+  if names and ans.strip()=='sat':
+   print(z.Z3_eval_smtlib2_string(ctx,('(get-value ('+' '.join(names)+'))').encode()).decode(),flush=True)
+  return ans
  finally:z.Z3_del_context(ctx)
 def And(*xs):
  xs=[x for x in xs if x!='true'];return 'false' if 'false' in xs else 'true' if not xs else xs[0] if len(xs)==1 else '(and '+' '.join(xs)+')'
@@ -48,7 +52,7 @@ def words(d):
   req[key]=[tuple(m for m in range(15) if (v>>m)&1) for v in keep]
  return req
 
-def build(b,c,d,timeout=30000,virtual=True,products=True,axis_types='??',slab=True,exact_trace=False):
+def build(b,c,d,timeout=30000,virtual=True,products=True,axis_types='??',slab=True,exact_trace=False,strengthened=False):
  exps=(b,c,1,1);z=(0,0,0,0);cells=list(it.product(*(range(e+1) for e in exps)));nz=cells[1:];idx={x:i for i,x in enumerate(cells)}
  mask=lambda x:sum(1<<i for i in range(4) if x[i]==exps[i]);axis=lambda i,j:tuple(j if k==i else 0 for k in range(4));ua=[axis(i,exps[i]) for i in range(4)]
  wd=4;tw=5;B=lambda j:f'(_ bv{j} {wd})';Le=lambda x,y:f'(bvule {x} {y})';Lt=lambda x,y:f'(bvult {x} {y})';Add=lambda x,j:f'(bvadd {x} {B(j)})';Sum=lambda x,y:f'(bvadd {x} {y})'
@@ -68,6 +72,8 @@ def build(b,c,d,timeout=30000,virtual=True,products=True,axis_types='??',slab=Tr
   ass(Imp(Lt(x,y),Eq(h,y)));ass(Imp(Lt(y,x),Eq(h,x)))
   PL[m]=df('pl'+name,Ite(Lt(x,y),x,h));PR[m]=df('pr'+name,Ite(Lt(y,x),y,h))
   F[m]=df('first'+name,Eq(l,B(1)),'Bool');D[m]=df('diag'+name,Or(Ne(x,y),Eq(l,h)),'Bool');M[m]=df('mix'+name,And(Eq(x,y),Lt(l,h)),'Bool')
+  # Analytic two-repeated gap-two theorem.
+  if strengthened:ass(Imp(And(M[m],Eq(h,Add(l,2))),Le(l,B(2))))
  for m in nz:state(m,str(idx[m]),mask(m))
  ass(Not(F[tuple(exps)]))
  # Select the compressed ranks minimally: zero, top, one terminal
@@ -177,9 +183,12 @@ def build(b,c,d,timeout=30000,virtual=True,products=True,axis_types='??',slab=Tr
      ass(Imp(And(active,zc,preach[s,t,zz,k]),Le(p[m],B(k))))
  # The independent exact robust-shortest terminal certificate excludes
  # M_(d-1) wherever a robust <=d-1 word exists on either sheet.
+ def term(m):return And(M[m],Eq(L[m],B(d-1)),Eq(H[m],B(d)))
  for m,t in masks.items():
+  # Exact actual-shortest-word theorem: no repeated unit factor.
+  if strengthened and t&3:ass(Imp(act[m],Not(term(m))))
   for side in range(2):
-   ass(Imp(And(act[m],M[m],Eq(L[m],B(d-1)),Eq(H[m],B(d))),Not(reach[side,1,t,0,d-1])))
+   ass(Imp(And(act[m],term(m)),Not(reach[side,1,t,0,d-1])))
  # If all ranks of a relevant mask are retained (both top), same flags and exact word test are already imposed.
  # A pure unit-containing witness purifies every rank of its axis by grade 2.
  for s,p in enumerate((PL,PR)):
@@ -202,6 +211,8 @@ def build(b,c,d,timeout=30000,virtual=True,products=True,axis_types='??',slab=Tr
       if m!=u and m!=v:ass(Le(g[m],Sum(g[u],g[v])))
       if m!=u:ass(Le(p[m],Sum(p[u],g[v])))
       if m!=v and u!=v:ass(Le(p[m],Sum(g[u],p[v])))
+      if strengthened and masks[u]&3:ass(Imp(And(term(m),Eq(g[u],B(1))),Le(B(d-1),g[v])))
+      if strengthened and masks[v]&3:ass(Imp(And(term(m),Eq(g[v],B(1))),Le(B(d-1),g[u])))
  # Rank-sensitive one-letter edges from each actual first witness,
  # including witnesses at omitted ranks. Only exact even codes can
  # equal a retained rank; odd codes are intervals, not numeric ranks.
@@ -226,6 +237,8 @@ def build(b,c,d,timeout=30000,virtual=True,products=True,axis_types='??',slab=Tr
       g,p=((X,PL),(Y,PR))[side]
       ass(Imp(cond,And(Le(g[a],Add(g[b0],1)),Le(g[b0],Add(g[a],1)),Le(p[a],Add(p[b0],1)),Le(p[b0],Add(p[a],1)))))
       if ty!=2:ass(Imp(cond,And(Le(p[a],Add(g[b0],1)),Le(p[b0],Add(g[a],1)))))
+      if strengthened and t:ass(Imp(cond,And(Le(p[a],Add(g[b0],2)),Le(p[b0],Add(g[a],2)))))
+      if strengthened and t&3:ass(Imp(cond,And(Imp(term(a),Le(B(d-1),g[b0])),Imp(term(b0),Le(B(d-1),g[a])))))
  # Only first-flag witness products, not arbitrary virtual products.
  if virtual and products:
   binary={t:tuple(exps[i] if t>>i&1 else 0 for i in range(4)) for t in range(1,16)}
@@ -310,14 +323,13 @@ def build(b,c,d,timeout=30000,virtual=True,products=True,axis_types='??',slab=Tr
   for u,v in edges:ass(Imp(Not(flag),And(Pair(rl[i][u],rh[i][u],rl[i][v],rh[i][v]),Eq(tm[u],tm[v]))))
   for jj,u,v,on in vedges:
    if jj==j and masks[u]>>i&1:ass(Imp(And(Not(flag),on),And(Pair(rl[i][u],rh[i][u],rl[i][v],rh[i][v]),Eq(tm[u],tm[v]))))
- names=[sigma]+[X[m] for m in nz]+[Y[m] for m in nz]+[H[m] for m in nz]+[f for p in fs for f in p]+[f for p in pure for f in p]+mix
+ names=[sigma]+[X[m] for m in nz]+[Y[m] for m in nz]+[H[m] for m in nz]+[f for p in fs for f in p]+[f for p in pure for f in p]+mix+[X[m] for m in masks if m not in idx]+[Y[m] for m in masks if m not in idx]+[H[m] for m in masks if m not in idx]+list(vary.values())+[q for pp in gpos.values() for q in pp.values()]
  return '\n'.join(lines+['(check-sat)'])+'\n',names
 
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('b',type=int);ap.add_argument('c',type=int);ap.add_argument('d',type=int);ap.add_argument('--timeout',type=int,default=30000);ap.add_argument('--axes',default='??');ap.add_argument('--novirtual',action='store_true');ap.add_argument('--noproducts',action='store_true');ap.add_argument('--model',action='store_true');ap.add_argument('--dump');args=ap.parse_args()
- t=time.monotonic();s,names=build(args.b,args.c,args.d,args.timeout,not args.novirtual,not args.noproducts,args.axes)
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('b',type=int);ap.add_argument('c',type=int);ap.add_argument('d',type=int);ap.add_argument('--timeout',type=int,default=30000);ap.add_argument('--axes',default='??');ap.add_argument('--novirtual',action='store_true');ap.add_argument('--noproducts',action='store_true');ap.add_argument('--model',action='store_true');ap.add_argument('--dump');ap.add_argument('--strengthened',action='store_true');args=ap.parse_args()
+ t=time.monotonic();s,names=build(args.b,args.c,args.d,args.timeout,not args.novirtual,not args.noproducts,args.axes,strengthened=args.strengthened)
  if args.dump:open(args.dump,'w').write(s)
  print('SMT bytes',len(s),'build',round(time.monotonic()-t,3),flush=True)
- ans=solve(s).strip();print(args.b,args.c,args.d,args.axes,ans,'seconds',round(time.monotonic()-t,3),flush=True)
- if ans=='sat' and args.model:print(solve(s+'(get-value ('+' '.join(names)+'))\n'),flush=True)
+ ans=solve(s,names if args.model else None).strip();print(args.b,args.c,args.d,args.axes,ans,'seconds',round(time.monotonic()-t,3),flush=True)
 if __name__=='__main__':main()
