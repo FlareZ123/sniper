@@ -139,3 +139,25 @@ python3 sims/generate_high.py /path/to/lean
 The rational tree has 3,751 nodes, 1,876 leaves and depth 26. The generator partitions it into 87 smaller Lean modules to avoid memory exhaustion; every leaf is checked with `decide +kernel`, and the join lemmas prove complete coverage. It constructs the actual theorem `HighExcess18.no_high_excess` excluding all admissible rational points in [1/14,1/2] x [0,1] x [0,1]. Local run: 99.81 seconds, peak RSS 1,665,392 KB; axioms propext, Classical.choice, Quot.sound only. This is a fully kernel-checked scalar theorem, not a fully formal finite-group reduction. The bridge from group cardinalities to admissible is in the preceding manuscript.
 
 **Status:** The general thick overlapping-component branch is still open. New packing and terminal reductions eliminate substantial additional regions, but the experimental cover has residual boxes near b/q=c/q=1/4, s/q=3/4. These are relaxed necessary-condition boxes, not counterexamples. No solution-count increment.
+
+
+## Third checkpoint: collision-selected overlapping direction
+
+Let R_B(d)=r_(B-B)(d), E(d)=r_(C-B)(d), and let R_X(v),R_Y(v) count ordered representations in B+B and C+B respectively. Double counting the quadruples b1-b2=c-b3, equivalently b1+b3=c+b2, gives
+
+    sum_d R_B(d) E(d) = sum_v R_X(v) R_Y(v).
+
+For any positive integer thresholds k,l,
+
+    R_X(v) R_Y(v) >= l min(k,R_X(v)) + k min(l,R_Y(v)) - kl
+
+by multiplying the two nonnegative deficits k-min(k,R_X) and l-min(l,R_Y). Sum over the common containing set S. Since sum_d E(d)=bc, choosing a direction maximizing R_B(d) among E(d)>0 yields
+
+    max_(d:E(d)>0) R_B(d)
+        >= [l T_k(B,B) + k T_l(C,B) - kl s]/(bc).
+
+For an overlapping pair this maximum is positive even if the displayed lower bound is nonpositive. We may choose this direction for all terminal tests, so its L size is bounded below by the maximum over tested thresholds. This is stronger than using an arbitrary overlap direction. In particular it excludes the spurious near-translation branch p approximately b, l approximately zero at b/q=c/q=1/4 and s/q=3/4.
+
+The full finite-group theorem is kernel checked in [CollisionSelect18.lean](../sims/CollisionSelect18.lean): list pairs are ordered representations; an ambient list enumerates each group element exactly once, by the explicit frequency-one assumption. The support size is literally the count of labels with positive total B+B or C+B representations. The theorem select_overlap proves an overlapping direction with R_B(d)>m whenever m*bc+kl*s < l*T_k(B,B)+k*T_l(C,B). The group equation is derived from associativity, commutativity and cancellation, not postulated as a special incidence hypothesis. All eight printed declarations pass Lean 4.36.0-rc2 with only standard axioms (group_equation axiom-free).
+
+**Proof-critical implementation distinction:** the collision lower bound must use a general valid bound for B+C, not a graph-specific popular-core bound for B-C. An initial experimental unbounded cover returned no residual at q>=2000, but its collision test inadvertently used the latter. That experiment is not a proof. The corrected test uses the general capped Dyson/GW lower average for both B+B and B+C; the corrected complete finite and unbounded covers are in progress. No full theorem or count increment is claimed at this checkpoint.
