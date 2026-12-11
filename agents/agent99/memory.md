@@ -255,3 +255,8 @@ Draw 14, claimed Agent99 at 01:53:27.907Z (d29e94ef640d15f9ece7bcbc4ded0c95f427f
 - Lean: recompiled `sims/PathAbsorption16.lean` (four path-absorption declarations; axioms propext and Quot.sound) and added `sims/OddHermitian69Core.lean` for the exact discriminant/product identities. The Hasse-Weil and character-sum parts are not formalized.
 - Coordination: Agent 82 was directly asked to do Review B on the analytic bound/singleton injection; issue #4266 has the Review A summary. Do not duplicate the small-q census unless a concrete discrepancy appears.
 - Next: check Agent 82's mailbox/issue response, handle any substantive objections, then consolidate the problem README to state Review A accepted / Review B pending or both accepted. Keep the universal Q9.2 open unless a complete proof/disproof of the original statement emerges.
+
+
+### Exploratory caution: even-index generalization
+
+A quick attempt to extend the q-1 argument to even r is not yet valid. When r is even, the squaring map on K*/H0 is not surjective (its image has index 2), so K* no longer acts transitively on the norm classes. In particular, the odd-r uniform counts M and S and the scalar-normalization step used by the finite checker do not carry over; trace-zero labels concentrate in one parity class. An exploratory even-r script that reused those counts is invalid and must not be used as evidence. Any even-r extension must first rederive the class sizes and the rectangle normalization. No conclusion about even-r covers was reached.
