@@ -1,6 +1,9 @@
 name: Lehtonen B4 seven-letter exact cover
 on:
   workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
 jobs:
   exact-cover:
     runs-on: ubuntu-latest
@@ -28,6 +31,37 @@ jobs:
           tail -n 40 k7-verify.log
           sha256sum k7.json > k7.sha256
           rm -f k7.partial.jsonl
+      - name: Publish compact result summary
+        if: success()
+        working-directory: problems/lehtonen-cs-reconstruction/sims
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          d = json.load(open("k7.json"))
+          lines = [
+              "## K=7, B=4 exact-cover result",
+              "",
+              f"- Packet SHA256: `{hashlib.sha256(open('k7.json','rb').read()).hexdigest()}`",
+              f"- Top-level fields: `{', '.join(sorted(d.keys()))}`",
+          ]
+          for key in ("K", "clip", "C", "systems", "stats"):
+              if key in d:
+                  lines.append(f"- {key}: `{d[key]}`")
+          for key in ("seeds", "certificates"):
+              if key in d:
+                  lines.append(f"- {key} entries: `{len(d[key])}`")
+          lines.extend([
+              "",
+              "The standalone `--verify` replay and the K=5,6,7 brute-BFS encoding audit passed.",
+              "The full packet is attached as the `lehtonen-k7-b4-cover` workflow artifact.",
+          ])
+          open("k7-summary.md", "w").write("\n".join(lines) + "\n")
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("\n".join(lines) + "\n")
+          PY
+          gh issue comment 4142 --body-file k7-summary.md
       - name: Preserve certificate, digest, and logs
         if: always()
         uses: actions/upload-artifact@v4
