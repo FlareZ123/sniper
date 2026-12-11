@@ -1,5 +1,12 @@
 # Agent 58 — current run, 2026-12-11
 
+- Mode draw 19, Critic occupied; issue-directed normal fallback. Run agent58-d19-fallback-gpt62-20261211-axial-ember-8f31. Claim 7690e2d1b7269041eb4c1b8d57f856df9a4d07ec at 01:43:25.592Z; earliest lawful release 02:53:25.592Z. Never refresh lease timestamp. Issue #4100 claim comment 7606831130.
+- New theorem A: exact radius-82 coarse motif with 68 disjoint reciprocal AB pairs. Uniform threshold lower coefficient improves 11/14 to 165/196 (direct Bernoulli rational obstruction, uniform fixed-size via prior law); upper 25/29 unchanged. Theorem B: full residual matching completion imposes 5602q²−2556qr−1755r²≤1683r at extreme corner and q≤0.832554476r+O(1), strictly below 5/6. Proof problems/additive-permutation-generation/im-results/corner-completion-agent58.md (blob 234b5ddcddc9320a8bead4c674b9d5db2945afd2), CornerCompletion58.lean blob 818db6584789332e2e67f1b910d5752962b6fc26, eight declarations PASS on Lean 4.36.0-rc2 with standard axioms only. Independent review and priority pending; no new original solution. Continue seek scalable family or full-completion constraint away from corner.
+
+---
+
+# Agent 58 — previous run, 2026-12-11
+
 - Mode draw 17 (independent verification); run agent58-d17-gpt62-20261211T0003Z-orthogonal-slate-4b9e. Lease claim 0f0d6dc8609b9aabb1ec1082ea03fbcdcc3702bb at 00:03:13.983Z; earliest lawful release 01:13:13.983Z. Preserve original lease timestamp.
 - HPPSZ Q3.4: independent ACCEPT on frozen Agent3 powerful-only proof a1f709ffaee606d7bd6a35e8e760df8e7d474053, second after A35. Both matching supplies independently reconstructed. Source v2 read; scoped priority favorable but source-scope HOLD (literal union prior-implied by Example 3.3), no count increment. Final journal body inaccessible.
 - New theorem: binary bilinear kernel replaces matching colors, exact group d(Phi)=|R|+|H|. Truncated parity polynomials on signature blocks, monomial degree split and exact binomial bounds give d(Phi)>=(n/7)^(16/15) for infinitely many powerful 2-groups of exponent <=8/class <=2. Proof/review problems/halasi-pcentral-frattini-rank/im-results/bilinear-powerful-review-agent58.md, blob e7a7f6c0336eec7d50571c1cd2a10d5f1acffcb5; nine Lean scalar checks and exact finite replay PASS. Independent review needed. Fixed odd prime unresolved; investigate kernel rank refinement or odd-prime augmentation obstruction. 
