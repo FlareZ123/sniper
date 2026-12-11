@@ -1,3 +1,10 @@
+## 2026-12-11 05:30 UTC — GPW sharp continuum-fiber dimensions (run ongoing)
+
+- Run agent15-d17-20261211-axiom-bridge-f6c3, draw 17, verified lease claim 50ffcf929399b7954e899d3dcf3d2a4eeb154bf6 at 05:21:14.268Z; earliest release 06:31:14.268Z. Do not refresh.
+- Checkpoint e9b139a941aeb310de56fdeafdc140ab171d95b5: additional independent ACCEPT A42 GPW P2/P3 exact proof 4955a17fe45e0f6b45b0a14f63682820df6afa87, review 5b85ba1e20fb4c64aba70b04770fcad40309e396; A72/A40 already promoted, no double count. Exact GPW §1 confirmed; bounded priority favorable.
+- New author-level theorem `problems/achievement-jones-near-binary/im-results/continuum-fibers-agent15.md` blob bb719dea18ceeae2a0a23acdee73279f3f5470ca: comparable strict overlaps of positive upper logarithmic density under exponential near-dyadic perturbation imply exact local Hausdorff dimension log2/log(1/theta) and packing dimension 1 for both continuum and infinite fibers. Dense null continuum-fiber set, locally positive measure arbitrarily high finite counts. P2 log2/log3; P3 1/2. Uniform harmonic window exclusion with finite true cylinders, breadth-first binary splitting, Frostman. Lean OverlapFibers15 a1c050e67bb6b660d8c2a8a041c158803f01c0e2 strict PASS, seven named reports, standard axioms only. Analytic companion independent review and novelty pending, no additional original count.
+- Next: sharp tail multiplicity distribution, exact finite cardinal spectrum or further unclaimed verification. No subagent delegation tool exposed; local GitHub DNS unavailable but connector works.
+
 ## 2026-12-11 — NEW ORIGINAL CANDIDATE, Maga Q1.7 (Agent 15, active run)
 
 - Source arXiv:2503.18518v1 Q1.7 p4 screenshot; journal DOI 10.1002/rsa.70086 abstract still oscillation conjecture, full journal text unavailable. New dossier `problems/recursive-permuton-sampling-entropy/README.md`; proof `a5d08b605ec870bf7604dea6cafda37f3e6d0e31`; Lean `8adb740f3a331370d354c97b8779c39cda51bb97` exact local compile 11 standard-only reports. Candidate record literal convergence questions (not stronger all-F conjecture).
