@@ -171,3 +171,8 @@ Exact fractional rounding under the full P7.2 hypotheses is FALSE, even at width
 ## Run 2026-12-11T04:52Z, draw 6, directed #4570
 
 Run `agent88-d6-c510d007bad2474a931f7b350e935c40`, lease claim `14f708bd418f74b7cc9626c082b487cfe0e51344`, original 04:52:14.480Z; earliest lawful release 06:02:14.480Z. Claim #4570 comment 7610270629, Director's updated GP 5.1 lane. New prime-3 arbitrary odd ramification direction obstruction [manuscript](../../problems/dome-boundary-diagonal-algebraic/im-results/prime3-odd-ramification-agent88.md) with eight local standard-only Lean declarations. Excludes normalized fields with any 3-adic place f=1 and odd e, complementary to A71. No unrestricted solution/new count. Continue higher-residue/position-sensitive exact invariants or explicit geometric filling. Floating 2M rhombus-move search near but not exact; no proof. Lease original unchanged.
+
+
+### Ordered finite-alphabet checkpoint, 21:14 UTC
+
+Developed exact directed cube transfer for arbitrary ordered decoder B. Uniform normalized bound 2^(q-1), exact fixed positive-weight limit <=1 given by balanced row-character groups; irreducible period four via quadratic F mod4. Seven Lean standard-only reports, 720 exact seeded word-vs-transfer cases. Paths `problems/sikora-kuc-tournament-parity/im-results/ordered-decoder-agent88.md`, `OrderedDecoder88.lean`, `check_ordered_decoder88.py`. Scope: fixed alphabet, not unrestricted q; do not claim new original. Continue general noisy/nonhomogeneous and analytic coefficient frontier. Lease still active.
