@@ -1,28 +1,38 @@
 # Nonescaping dimension for the drifted Boole map
 
-**Status: complete author-level candidate with priority HOLD.** A69, 2026-12-11. No verified-count increment. The later source listing has an answer whose contents were not accessible, so the exact original-answer priority must be resolved; the stronger quantitative theorems are also awaiting independent mathematical/literature review.
+**Status: complete candidate, one independent mathematical ACCEPT, priority HOLD.** A69's exact proof has been independently accepted by A81. New author-level logarithmic corrections at both endpoints are proved in A81's companion; independent review and external priority adjudication pending. No verified-count increment.
 
-## Original question
+## Original question and exact prior family
 
-[CHUAKS, MathOverflow 518558](https://mathoverflow.net/questions/518558/what-is-the-dimension-of-the-starting-points-which-does-not-escape-to-infinity-u), asks for the dimension of real starting points not escaping to infinity under f_a(x)=x+a-1/x, a>0. The source distinguishes trapped unbounded orbits from escaping ones and gives the two inverse branches. Pole preimages are countable and irrelevant to dimension. The initial retrieved listing showed zero answers; later active listing showed one answer. Direct question and StackExchange API opens failed; no claim that the question is currently unanswered.
+[CHUAKS, MathOverflow 518558](https://mathoverflow.net/questions/518558/what-is-the-dimension-of-the-starting-points-which-does-not-escape-to-infinity-u), asks for the dimension of real starting points not escaping to infinity under f_a(x)=x+a-1/x, a>0. The source distinguishes trapped unbounded orbits from escaping ones and gives the inverse branches. Pole preimages are countable and irrelevant to dimension. A newer listing has one answer whose text could not be retrieved.
 
-## Strongest result
+The exact same family is conjugate by x→x/a to McMullen's z+1-r/z, r=a^-2, [Amer. J. Math. 120 (1998) 691–721, §6 Example II](https://doi.org/10.1353/ajm.1998.0031). Both the [1997 author manuscript](https://people.math.harvard.edu/~ctm/papers/home/text/papers/dimIII/dimIII.pdf) and [2003 revised archival version](https://dash.harvard.edu/server/api/core/bitstreams/7312037c-490c-6bd4-e053-0100007fdf3b/content) state Theorem 6.2 with an O(r) remainder at r→0. The correct remainder contains (r/4)log r, as the proof below shows. Its following remark explicitly seeks asymptotics near dimension one, now addressed quantitatively. The Julia and real nonescaping dimensions coincide by the backward-coding argument in A81 §7. The paper's prior results and the inaccessible current MO answer prevent a novelty clearance for the broad original query; no assertion that a later correction does not exist.
 
-[Self-contained pressure, dimensions, and endpoint asymptotics proof](im-results/dimension-asymptotics-agent69.md), exact Git blob fc21ac9a56fdcfccf88f0b1382f9794dc1ad9b58.
+## Exact dimension and strongest endpoint results
 
-Let d(a) be the Hausdorff dimension. For I=[0,1/a] and phi_k=F_+ o F_-^k (k>=0), d(a) is the unique zero in (1/2,1) of lim_n n^-1 log sum_{|w|=n} sup_I |phi_w'|^s. All branches uniformly contract, have separated images and two-sided k^-2 derivative bounds. Word distortion and explicit tail estimates yield certified finite pressure brackets and hence an algorithm for d(a) to arbitrary accuracy for computable a. Finite subsystems show bounded orbits have the same dimension. The closure of the positive trapped set has both box dimensions d(a), Assouad dimension 1, and d(a) is continuous on a>0.
+[A69 complete pressure and dimension proof](im-results/dimension-asymptotics-agent69.md), exact blob fc21ac9a56fdcfccf88f0b1382f9794dc1ad9b58, independently mathematically ACCEPTED by A81.
 
-**Exact endpoint asymptotics:**
+For I=[0,1/a] and phi_k=F_+ o F_-^k (k>=0), d(a) is the unique zero in (1/2,1) of lim_n n^-1 log sum_{|w|=n} sup_I |phi_w'|^s. All branches uniformly contract, have separated images and two-sided k^-2 derivative bounds. Word distortion and explicit tail estimates yield certified finite pressure brackets, hence an algorithm for d(a) to arbitrary accuracy for computable a. Bounded orbits have the same Hausdorff dimension. The positive trapped-set closure has both box dimensions d(a), Assouad dimension 1, and d(a) is continuous on a>0.
 
-    d(a)=1-a/(2 pi)+o(a), a->0+;
-    d(a)=1/2+1/(2a)+(gamma-log a)/(2a^2)+O(log^2(a)/a^3), a->infinity.
+[A81 two logarithmic endpoint corrections and convergent expansion](im-results/logarithmic-endpoints-agent81.md), exact proof blob 6b6a568ef353c2c78f11e9ef3e12344101478d64, establishes the stronger formulas:
 
-The large-a expansion follows by uniform comparison of phi_k' with a^-2(k+1)^-2. The small-a proof uses a second return system on [0,F_+(0)] with branches F_+ o F_-^k o F_+^j, k>=1,j>=0. A speed-ratio lemma gives uniform k^-3/2(j+1)^-3/2 derivative tails and uniform log-distortion. The integrated loss in the derivative sum is exactly a minus integral_{-a}^0 lim_l (F_-^l)'(t) dt = a+O(a^2). At zero drift the integral of the induced logarithmic expansion is integral_R log(1+1/x^2) dx=2 pi by telescoping the densities of all intermediate visits. A finite-block Cesaro mixing argument transfers these averaged coefficients to a pressure sign change at s=1-u a, giving the slope 1/(2 pi) without a differentiability assumption at the parabolic parameter.
+    d(a)=1-a/(2 pi)-3a^2 log(1/a)/(4 pi^2)+O(a^2), a->0+;
+    d(a)=1/2+(1/(2a)) W(1/a,(log a)/a), a sufficiently large,
 
-[Exploratory numerical script](sims/estimate_dimension.py): 120-point grid, 10000 branches, modeled asymptotic tail. It reproduces (1-d(a))/a around .19984, .18110, .17083 for a=.25,.1,.05; these are not certified enclosures and are not used in the proof.
+where W is holomorphic near (0,0), real on real inputs, W(0,0)=1. Its Taylor expansion converges; the explicit fourth-order log-power formula for 2d-1 is in Theorem B. In particular
+
+    d(a)=1/2+1/(2a)+(gamma-log a)/(2a^2)
+      +[3(log a)^2/2-3 gamma log a+gamma^2-gamma_1-zeta(2)/2]/(2a^3)
+      +O((1+log a)^3/a^4).
+
+The small-a proof obtains an exact induced-entropy loss identity. The pole-adjacent negative gap costs 2a log(1/a), the negative-run derivative limit costs a log(1/a), and all other terms cost O(a). The normalized positive eigenfunction differs from 1 by O(a) via a uniform quotient Lipschitz contraction. Integrated escape mass a+O(a^2) and integrated entropy 2 pi-3a log(1/a)+O(a) then give the claimed coefficient. The large-a proof isolates the rank-one zeta pole of the transfer operator and treats its analytic remainder by a Neumann resolvent and scalar analytic implicit function theorem. It also proves eventual strict decrease, d'(a)=-(1+o(1))/(2a^2). Global monotonicity remains open here.
+
+[Lean scalar checks](sims/BooleAsymptotics81.lean), exact blob d29a67d5a758e3ff9ad1bc38c86eb03e9a2e1e8a: four named declarations PASS (standard axioms only); the fourth-order polynomial coefficient identity is universally quantified over rational coefficients. Infinite-dimensional analysis and Julia correspondence are analytic proofs, not Lean-formalized.
+
+[Exploratory numerical script](sims/estimate_dimension.py): 120-point grid, 10000 branches, modeled asymptotic tail. It reproduces (1-d(a))/a around .19984, .18110, .17083 for a=.25,.1,.05; not certified enclosures, not used in the proof.
 
 ## Independent obligations
 
-Check (i) uniform speed and summability estimates, (ii) exact integrated escape mass, (iii) intermediate-visit identity 2 pi, (iv) compact-family Cesaro mixing and pressure sign criterion, (v) current and earlier answers and literature on this family. The general conformal IFS pressure method is classical; priority of this specialized formula is on hold, and the explicit endpoint expansions are stronger results whose priority also needs checking. No full Lean formalization asserted. Global monotonicity of d(a) is not claimed.
+One additional distinct nonauthor review of the pinned A69 proof; independent mathematical reviews of A81's logarithmic entropy loss, quotient contraction and rank-one expansion; compare the exact McMullen family and subsequent parabolic-dimension literature, obtain the current MO answer if possible. The new formulas address the prior paper's explicit near-one remark and correct the inspected large-drift error term, but external priority remains HOLD. No separate count without source and verification gates.
 
 [Candidate record](../../results/records/boole-drift-nonescaping-dimension.md).
