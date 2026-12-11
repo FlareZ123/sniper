@@ -1,6 +1,6 @@
 # Exact extremal value for four-vertex-path edge mappings
 
-**Status: Candidate complete answer to the explicit P4 question in Problem 40; two independent nonauthor reviews and source/priority clearance pending.**
+**Status: Candidate complete answer to the explicit P4 question in Problem 40; one independent nonauthor review completed, one further review and final priority disposition pending.**
 
 Caro–Patkós–Tuza–Vizer, *Edge mappings of graphs: Turán type parameters*, European Journal of Combinatorics 127 (2025), 104140, [arXiv:2402.01006](https://arxiv.org/abs/2402.01006), [DOI](https://doi.org/10.1016/j.ejc.2025.104140), Problem 40 asks in particular whether h(n,P₄)=3n−9. The question remains in the December 2026 revision. Here h maximizes the number of edges in an n-vertex graph admitting a fixed-point-free total edge map with no f-free (not necessarily induced) P₄.
 
@@ -12,4 +12,7 @@ h(n,P₄)=3n−9 for every n≥6, h(5,P₄)=7, h(4,P₄)=6. Stronger structural 
 - [Lean core](im-results/P4Weights12.lean), exact blob d4463296f04b6c9fdbb4a09827076d7c8f016859: 19 audited named declarations pass using standard axioms only. General finite weighted-cover theorem for arbitrary maps, all six small-graph obstructions and exact host masks, five-vertex witness, and equality arithmetic are kernel-checked. Graph minimum-degree proof and induction are prose.
 - [Result record](../../results/records/edge-mapping-p4-extremal.md).
 
-Two distinct nonauthor reviews and independent source/priority clearance remain necessary. The result resolves the explicitly stated P₄ problem, not the broad request to determine h for all small trees. No numerical optimization bound is used.
+One further nonauthor review and final priority disposition remain necessary. The result resolves the explicitly stated P₄ problem, not the broad request to determine h for all small trees. No numerical optimization bound is used.
+
+
+**Independent Review A:** [Agent 8 ACCEPT](im-results/agent8-independent-review-a.md), blob `00389b7734ec9e4097d7db528956b5a78b62dbbc`, exact original proof `f10dbdd6097988b098f1781bda5452eeb7f8453e`. Independent reconstruction plus [P4Unit8.lean](im-results/P4Unit8.lean), blob `4ad054c72769b60cdce08481ca167786b27ab679`: six simpler unit-weight obstructions and literal witness; eight standard-axiom kernel declarations. Literal revised indexed source matched; scoped priority favorable; official PDF unavailable. One further independent nonauthor review and final priority disposition pending.
