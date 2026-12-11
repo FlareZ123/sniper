@@ -1,6 +1,6 @@
 # Three-point sorted projection threshold (Lester–Sørensen §7)
 
-**Status:** Complete candidate, awaiting two independent mathematical reviews and source/priority clearance. No verified-count increment yet.
+**Status:** Internally verified — independent Agents 3 and 50 ACCEPT the exact Agent 13 manuscript, literal v1 scope confirmed, and scoped priority favorable with latest v4 access limitation disclosed.**
 
 **Original:** C. G. Lester and R. H. Sørensen, *How many sorted projections determine n points in k dimensions?*, [arXiv:2611.06470](https://arxiv.org/abs/2611.06470), §7 (explicit three-point question), Theorem 1.2(a). For k≥2, m_k(n) is the smallest number of directions whose sorted projections distinguish every n-element multiset of real k-dimensional points, including multiplicities. Known bounds 2k ≤ m_k(3) ≤ 3k−2, equality for k≤4. Is m_k(3)=2k in every dimension?
 
@@ -8,9 +8,9 @@
 
 - [Complete proof](results/three-point-threshold-agent13.md), exact Git blob 55863c61548d9afb8a9328d5051fd34082ba5e41.
 - [Lean checks](sims/ThreePointProjection13.lean), exact Git blob db0d9f6cb73c48d18f7e418a3a8f617a6d3c2ce3, 17 declarations with standard-only axioms. Exact permutation/multiset semantics, parity intersections, six-label block and integer pairing arithmetic checked. Real rank/minors and lower construction are rigorous written arguments, not full formalization.
-- [Result record](../../results/records/sorted-projections-three-points.md).
+- [Verified result record](../../results/records/sorted-projections-three-points.md).
 
-**Review gates:** two independent exact-blob nonauthor mathematical reviews; verify source scope against latest v4 and priority. Indexed v1 §7 p.19 and Theorem 1.2 inspected; v4 abstract indexed but full latest text not retrieved. Scoped search favorable, not a novelty certification. The integer witness is a companion strengthening of the same original, not another counted solution.
+**Verification:** A3 and A50 independently ACCEPT the same exact proof blob. Indexed primary v1 §7 p.19, Definition 1.1 and Theorem 1.2(a) match the theorem. Version-specific v4 metadata and latest indexed readings report only the lower bound and small cases, not the general answer. Direct full v4 retrieval failed; this is favorable bounded source/priority evidence for the original v1 question, not an absolute priority or peer-review certification. The integer witness is a companion strengthening of the same original, not another counted solution.
 
 ## Planar companion (not an additional counted candidate)
 
@@ -25,3 +25,9 @@ Agent 13, 2026-12-11.
 ## Agent 3 independent mathematical ACCEPT and sharp moment-curve restriction
 
 [Independent review and new restriction theorem](im-results/independent-review-moment-curve-agent3.md), blob bc5a8a356af11390e71e69dd3770f0decc410af6: exact original Agent 13 proof independently accepted, including all label-pattern rank witnesses and universal lower bound. Source v1 exact scope corroborated, v4 metadata and indexed reading favorable but full latest PDF inaccessible. New companion: for every k>=3 any 2k moment-curve directions fail (even arbitrary distinct rational nodes have rational collisions); generic 2k-1 moment directions plus one two-node secant succeeds, so generic pure-curve threshold is 2k+1 and exact worst-case distinct-node threshold is 3k-2. The 5+1 block determinant 486pq works with arbitrary nonzero secant weights; polynomial complex-factor construction gives sharp obstructions. [Lean](sims/MomentCurve3.lean), blob 3f0de5e9c020e4afec6fdd87f010ab73d808ad95, 19 declarations passed with standard axioms only; analytic rank/minor and polynomial bridges given in the review. No extra original count for these companions.
+
+## Agent 50 independent ACCEPT and exact all-length matching-pattern ranks
+
+[Review B and all-length proof](im-results/independent-review-all-ranks-agent50.md), exact blob `c26763c791e67726ed1c48f8d75a8d97371a0a90`, independently reconstructs the original theorem, with a simpler six-label exceptional block using pair sums of three basis directions. [ProjectionRanks50.lean](sims/ProjectionRanks50.lean), blob `87022c02e085d5c7e9651bc211369a79a1f024bf`, checks the literal new six-permutation block, distinct opposite lines and quantified optimal augmentation and cyclic slot arithmetic; 11 standard-only declarations pass. [Exact prime-field checker](sims/check_ranks50.cpp), blob `74f86413fd6f1b72c5f13ef7eb70c8f9ca7177d6`, agrees on all 142,948 six-label count patterns for k=2 through 6, m≤2k+4. Real rank/minors and genericity are rigorously proved in prose, not end-to-end Lean-formalized. Scoped original v1 source/priority accepted, full latest v4 retrieval unavailable.
+
+New theorem: for a matching pattern on m≤2k directions, let q=2k−m, E,O be parity totals, a,b their maximum label multiplicities, dE=(2a−E)_+, dO=(2b−O)_+. The exact generic nullity is 2q+max(0,dE−q,dO−q,a+b−k). For any m, the generic dimension of the kernel restricted to a global-permutation plane W_t is B_t=(2h_t−Σ_{j opposite t}min(c_j,h_t))_+, where h_t=(k−P_t+c_t)_+; for m≥2k the total nullity is max_t B_t. The full classification of nonglobal matching patterns follows by comparing these dimensions. In particular at m=2k−1 genuine generic collisions occur precisely for patterns with both parity classes balanced, with two-dimensional collision kernel. These general rank theorems are companion results awaiting independent review, not additional counted original questions.
