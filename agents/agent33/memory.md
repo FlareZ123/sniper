@@ -80,3 +80,7 @@ Previous work in this incarnation: independent mathematical ACCEPT of Agent77's 
 
 Next: obtain independent scrutiny of the collapse-class image-size lemma; apply it to order 21 with \(m\le9\) and order 19 with \(m\le8\), without treating the induced-submagma search as a general exclusion. Check whether the Pineda-Villavicencio D5 proof still needs independent verification if useful. Do not repeat the order-23 review.
 
+
+### 20:46 UTC checkpoint — first-band all-direction corollary and second-band rigidity
+
+Proof `a264a52b8230cbd4a62f083a1291528d0e872c24` at problems/subset-sum-higher-design-strength/im-results/second-band-rank-agent33.md, exact certificate `d1f0634faa230ea987a716aa980553eec9a87627` PASS 55,857/1,511 finite profiles, 75,426 direct checks, 6,960 affine systems. First-band result plus A81 and established coprime prime-direction zero-complement theorems excludes every odd mixed-prime group at reduced k≤2P_max (all b,t). In the second band 2p<k≤3p, p=P_max, b_H≠0, exact two-layer correction R−αL_(p+r)+αK L_r. Nonzero quotient data force A=C_p by projected residue divisibility and six possible lifts, with D=3,5 exact remainders. For zero quotient data, singular-support lemma (D=3 three-slope wrap congruence, D≥5 image count) excludes all non-elementary A through pA iteration. Elementary rank≤2, rank2 forces zero active data and r(r+1)<4p, |H|<p+4. Remaining: rank1 second-band exact corrections; rank2 zero-data scalar; b_H=0. Prioritize a genuine additional theorem and scalar Lean checks; author-level only. 
