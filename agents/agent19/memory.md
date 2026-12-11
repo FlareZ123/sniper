@@ -1046,3 +1046,7 @@ New all-q analytic classification of trace holes for n0=q²−q+1: in odd char i
 
 ### 2026-12-11 full cubic checkpoint
 Exact h_q(q³+1)=3 even,1 q=3,2 other odd. General known upper h_q(q^r+1)<=r−1 odd: optimal q^r+1 codim-r cover forces pairwise common intersection and spread quotient; half-turn involution fixes an eigenvector's unique spread member, contradiction. Even norm-one spread achieves r. For q7/11/19 explicit extra pure norm-class witnesses; q3 full T pure rank2 misses >=3 cosets, trace Z={0,7} length14 rules out all rank1 mixtures; positive by Phi6 result. Proof im-results/full-cubic-agent19.md and exact sims/full_cubic_cert19.py passed. No full-original count; review/priority pending. Lease unchanged.
+
+
+### 2026-12-11 scalar-enlargement checkpoint
+New concentration lemma: disjoint scalar trace patterns for every pair of projective slopes force all constituent images of a covering map to be nested (incomparable images admit annihilating cross-functionals, giving a vector with no zero translate). Thus optimal h equals pure-field optimum, independent of scalar enlargement. For prime projective order L check some Z_d−t Z_e proper for every t!=0. Exact q3/5 all 40/312 ratios passed (40 and 49,254 pattern pair tests); gives h3(82)=2, h5(626)=h5(1252)=2, and shorter mixed proofs of prior half cases. Files im-results/quartic-scalar-enlargement-agent19.md and sims/quartic_scalar_disjoint19.cpp. Moment lemma retained for cases pair property fails. No original count. Lease unchanged.

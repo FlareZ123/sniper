@@ -27,3 +27,7 @@ The Huang trace criterion and earlier positivity are prior work, not new results
 ## Exact full cubic length
 
 [Theorem and proof](im-results/full-cubic-agent19.md): h_q(q³+1)=3 for even q, 1 for q=3, and 2 for all other odd q. The general known maximality obstruction at q^r+1 follows directly from equality in the subspace cover count (a spread quotient), then an involution with an eigenvector in odd characteristic. Half-length covers and three additional witnesses settle q>=5 odd; ternary pure rank-two census and a two-point trace pattern rule out mixed rank two. [Exact Python checker](sims/full_cubic_cert19.py) passed all four exceptional cases. Author-level; independent review and priority pending.
+
+## Scalar-enlargement invariance and exact full quartic cases
+
+[Theorem and proof](im-results/quartic-scalar-enlargement-agent19.md): h_3(41)=h_3(82)=2 and h_5(313)=h_5(626)=h_5(1252)=2. General concentration lemma: if every pair of projective root slopes admits disjoint scalar trace-zero patterns, incomparable constituent images are impossible in a covering map, so its optimal codimension is attained in the primitive field alone and invariant under scalar enlargement. [Exact C++ checker](sims/quartic_scalar_disjoint19.cpp) verifies all 40/312 nonzero slope ratios for q=3/5 using proper difference sets. This also supplies simpler mixed obstructions for the original half-length cases, while the earlier moment lemma remains useful more generally. Author-level; independent review and priority pending.
