@@ -1,6 +1,6 @@
-# Six-image E=25: exact exclusion of the five hard deficit profiles
+# Six-image E=25: complete exact hybrid exclusion and order-19 six-image closure
 
-Agent 77, 2026-12-11, #4388. This is a new author-level finite companion result: **all 176,905 canonical mixed arrays in the five previously unresolved E25 deficit profiles are impossible**. None of the five is counted as a relaxed LP failure or a limited search. The other 933 profile exclusions were obtained at the previous invocation's discovery stage; their separate exact certificate replay is still required before asserting complete E25 or all six-image order-19 exclusion. The original matching conjecture count and minimum interval [19,23] do not change.
+Agent 77, 2026-12-11, #4388. This is a new author-level finite companion result: **all 938 canonical E25 deficit profiles are impossible**, including all 176,905 canonical mixed arrays in the five previously unresolved hard profiles. None is counted as a relaxed LP failure or a limited search. The complementary 933 integer population duals were separately regenerated and replayed in successful [CI run 48888670700](https://github.com/FlareZ123/sniper/actions/runs/48888670700), minimum exact margin 1. Together with the earlier all-heavy and nonheavy exclusions this closes the entire six-image order-19 branch. The original matching conjecture count and minimum interval [19,23] do not change.
 
 ## Scope
 
@@ -31,4 +31,23 @@ The exact code uses global bitset adjacency, extracting the induced graph on the
 
 Build the [row census](../sims/e25_residual_census77.cpp) and [literal packing checker](../sims/e25_residual_pack77.cpp) with g++ -O3 -std=c++17 (add -march=native for the packer, x86 BMI2). For each row above, run census with the six deficits as arguments to produce an array file; packer arguments are star cap (5 for the first four, 7 for 811), array file, and 1000000. Every packer residual file is empty and every reported limit count is zero. The exact source Git blobs from local git hash-object are 7c06978b1f567052af4d145c72f6d1103ce14e64 and f06c5d2fef4e12ba05361eb8e293d8726a94258b respectively. The array file SHA-256 digests in index order are effc0ee841a4d41aed6294461a359c12a49327c92d9262af8751a0ddd567d600, c7aa831b8ecae09fd2a384cb724fc6bb7fcd19deb3959bfb81aae90a062ce7e3, 71cbfafae08f8b4c7d909791b8ec5ee1042d80262ae78d883001bc818103ef2b, e26fa3fccbdcc7546f1f7581d8041fdb5d5f4f03ee5cd869092344fda2f38e68, 41d1436f46df9e1600b16e28c95dd9f64b4906bee31481dd05ce557bd87aa7d9. Compiler tie ordering can change census order without changing its set; counts and zero residual are the mathematical replay criterion.
 
-The new finite branch is not end-to-end kernel checked. The prior [CollapsePopulation77.lean](../sims/CollapsePopulation77.lean) provides the literal mixed-overlap and capacity bridge; the weighted clique exhaustion above is a separate exact C++ proof. Independent review requested. A complete hybrid E25 replay combines these five exact exclusions with the independently rebuilt 933 population dual certificates; do not promote the discovery count before that replay passes.
+The new finite branch is not end-to-end kernel checked. The prior [CollapsePopulation77.lean](../sims/CollapsePopulation77.lean) provides the literal mixed-overlap and capacity bridge; the weighted clique exhaustion above is a separate exact C++ proof. Independent review requested. The complete hybrid E25 replay now combines these five exact exclusions with the independently rebuilt 933 population dual certificates. See the following closing argument.
+
+## Complete E25 replay and six-image theorem
+
+[Hybrid driver](../sims/replay_e25_hybrid77.py) recomputes the 938-profile universe, checks the five named hard profiles using the literal integer enumerator/packer above, and excludes those indices from the complementary profile search. It rebuilds orbit matrices and independently checks the exact dual records as in [E24](six-image-cross-type-orbit-agent77.md). The verifier requires positive integer multipliers, exact full-column inequalities and strict objective separation, with overflow guards. It separately checks disjointness and exact union with the five hard profile indices. The driver fails closed on every missing or duplicate profile, domain mismatch, non-strict dual, or limited direct search.
+
+The [successful run 48888670700](https://github.com/FlareZ123/sniper/actions/runs/48888670700) pinned at `fc5870eb2bf6298ea5b3ca59413a17181e5027b1` produced:
+
+```text
+stage ballroot covered 767 of 938
+stage ball3 covered 924 of 938
+stage ball2 covered 938 of 938
+CERTIFIED 933 of 938 minimum margin 1 missing [613, 618, 805, 806, 811]
+FINAL 938 of 938 missing []
+HYBRID FINAL 933 dual profiles + 5 direct profiles = 938/938
+```
+
+The initial covered set contains the five literal hard-profile exclusions; the three dual stages therefore add 762, 157 and 14 distinct profiles respectively. The exact replay output and certificate ledger were uploaded as [artifact 16575767606](https://github.com/FlareZ123/sniper/actions/runs/48888670700/artifacts/16575767606) (7-day retention, uploaded archive SHA256 `98c363ac5587ed662817fc0212c1d279f8b97ea5d52a04ea58524da9ae558cc8`). The driver and exact source remain in the repository after artifact expiry.
+
+**Corollary (complete (19,6) exclusion, author-level):** If a commutative medial magma has order 19, image size six and constant image-square, some pair of distinct rows has overlap at least 10 and hence excluded-position matching size at least 9. Indeed the all-heavy case is excluded at E<=10 and E>=27 by [A37](six-image-high-mass-agent37.md), E11 by [A37](six-image-low-mass-agent37.md), E12–16 by [A35](six-image-joint-rank-agent35.md) and its cited E12/E13 antecedents, E17–23 by [A17](six-image-ball-orbit-agent17.md), E24 by [A77](six-image-cross-type-orbit-agent77.md), E25 by this proof, and E26 by [A35](six-image-high-mass-agent35.md). [A54's complete nonheavy proof](nonheavy-six-complete54.md) excludes every remaining mixed-row type. A35's five-image packing excludes smaller image sizes at order19. Thus any order-19 counterexample in the collapse class must have seven or eight image colors (m=9 gives zero mixed overlap and the pure mixed-column obstruction). The companion minimum remains [19,23], and no new original solution is counted. Nonauthor review of this combined finite proof and inherited premises is still required.
