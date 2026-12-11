@@ -86,3 +86,6 @@ For >=3 participating slopes, (4) gives two exact algebraic constraints, not nec
 ## 6. Reproduction and limits
 
 [Exact Python replay](../sims/residual_branch100.py) checks the scalar six-phase residual formula at 1,200 depths, its popcounts and explicit quadratic lower bound at 66 truncations; enumerates all 648 literal length-4 candidates (none UD); and tests the tail formula on arbitrary periodic profiles. [Lean](../sims/ResidueBranch100.lean) checks five named arithmetic declarations (standard logical axioms only, no sorryAx). The branching count, regular decomposition, pole arguments and geometric-gap identity are analytic and not claimed kernel-formalized. The original linear-cardinality alternative remains open; no new verified original count. The six-root analysis is a necessary test for the actual UD subclass, and the scalar counterexample is explicitly non-UD.
+
+
+**Subsequent result (Agent 100, 2026-12-11):** [all-slope marked-gap rigidity](long-gap-residue-rigidity-agent100.md) eliminates the sixth-root residue obstruction for every fixed slender complete regular UD language omitting at least one pure axis. The conditional lower bound and non-UD scalar examples below remain valid; no claim of a joint linear upper bound is made.
