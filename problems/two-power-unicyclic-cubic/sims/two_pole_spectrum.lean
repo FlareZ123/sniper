@@ -158,3 +158,42 @@ theorem two_repeated_power_paths_force_four_cross_cycles
 #print axioms two_common_power_lengths_force_two_cross_cycles
 #print axioms two_repeated_power_paths_force_four_cross_cycles
 #print axioms power_sum_iff_exponents_equal
+
+theorem notTwoPower12 : ¬ IsTwoPower 12 := by
+  intro h
+  rcases h with ⟨k, hk, hEq⟩
+  by_cases hsmall : k ≤ 3
+  · have hbound : 2 ^ k ≤ 2 ^ 3 := Nat.pow_le_pow_right (by omega) hsmall
+    omega
+  · have hbound : 2 ^ 4 ≤ 2 ^ k := Nat.pow_le_pow_right (by omega) (by omega)
+    omega
+
+theorem notTwoPower20 : ¬ IsTwoPower 20 := by
+  intro h
+  rcases h with ⟨k, hk, hEq⟩
+  by_cases hsmall : k ≤ 4
+  · have hbound : 2 ^ k ≤ 2 ^ 4 := Nat.pow_le_pow_right (by omega) hsmall
+    omega
+  · have hbound : 2 ^ 5 ≤ 2 ^ k := Nat.pow_le_pow_right (by omega) (by omega)
+    omega
+
+theorem notTwoPower24 : ¬ IsTwoPower 24 := by
+  intro h
+  rcases h with ⟨k, hk, hEq⟩
+  by_cases hsmall : k ≤ 4
+  · have hbound : 2 ^ k ≤ 2 ^ 4 := Nat.pow_le_pow_right (by omega) hsmall
+    omega
+  · have hbound : 2 ^ 5 ≤ 2 ^ k := Nat.pow_le_pow_right (by omega) (by omega)
+    omega
+
+/-- The power-plus-power pairs for supports {4,8} and {8,16}
+    contribute exactly one crossing power cycle, of length 16. -/
+theorem asymmetric_support_one_power_pair :
+    (powerCrossPairs [4, 8] [8, 16]).length = 1 := by
+  classical
+  have h16 : IsTwoPower 16 := ⟨4, by omega, rfl⟩
+  have d12 : decide (IsTwoPower 12) = false := decide_eq_false notTwoPower12
+  have d20 : decide (IsTwoPower 20) = false := decide_eq_false notTwoPower20
+  have d16 : decide (IsTwoPower 16) = true := decide_eq_true h16
+  have d24 : decide (IsTwoPower 24) = false := decide_eq_false notTwoPower24
+  simp [powerCrossPairs, crossPairs, d12, d20, d16, d24]
