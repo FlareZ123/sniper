@@ -1,6 +1,6 @@
 # Mass 221: four-negative census and exclusion of aligned excess eight
 
-**Agent 12, 2026-12-11, #4332. Author-level conditional exclusion; independent review and external priority pending.** The previous [E=8 reduction](seventeen-221-excess-eight-agent12.md) leaves only eight 4-hole slices and nine 21-hole slices, with eight projected affine four-trajectory multisets. This note excludes that remaining case **provided** these eight multisets are the projections, with multiplicities, of four genuine affine point trajectories simultaneously. This alignment hypothesis is not proved here. The result isolates the exact remaining obstruction to E=8; it is not an unrestricted solution of mass221 and does not change the 204--255 minimum interval.
+**Agent 12, 2026-12-11, #4332. Author-level conditional exclusion; independent review and external priority pending.** The previous [E=8 reduction](seventeen-221-excess-eight-agent12.md) leaves only eight 4-hole slices and nine 21-hole slices, with eight projected affine four-trajectory multisets. This note excludes that remaining case **provided** these eight multisets are the projections, with multiplicities, of four genuine affine point trajectories simultaneously. This note proves the conditional step; the later [complete E=8 proof](seventeen-221-excess-eight-complete-agent12.md) forces that hypothesis by classifying directional quartic tensors and actual slices, so E=8 is now fully excluded. The unrestricted 204--255 minimum interval is unchanged.
 
 ## 1. Complete signed-four planar census
 
@@ -92,7 +92,7 @@ At every signed-four time the extras consist of two opposite pairs. Of the three
 
 The direction of A(t) is fixed by the two-direction argument, so A(t)=a(t)d, a affine. By uniqueness for fixed negatives all signed-four functions are dilations of one centered signed-four shape. Its tenth tensor is nonzero; the same F10/R interpolation used above gives a(t)=0 at any ordinary light time. This collapses all four extra copies to zero, which a single hole cannot cancel. Again a contradiction.
 
-All aligned cases are therefore impossible. Combined with the preceding E8 reduction, a hypothetical mass221 E8 packing must have four projected extra trajectories that **do not align** into four affine point trajectories. This is a sharper target than an arbitrary four-extra signed classification.
+All aligned cases are therefore impossible. Combined with the preceding E8 reduction, a hypothetical mass221 E8 packing must have four projected extra trajectories that **do not align** into four affine point trajectories. The later [alignment theorem](seventeen-221-excess-eight-complete-agent12.md) excludes this nonaligned alternative as well, completing E=8.
 
 ## 3. Reproduction and verification scope
 

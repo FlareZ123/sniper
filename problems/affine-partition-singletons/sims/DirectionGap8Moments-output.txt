@@ -1,0 +1,33 @@
+root sets=2380 affine classes=11 split polynomials=4845
+class 0 1 2 14 q2=4913 q3=561 generated=9537 split>=8=289 valid=289 spurious=0
+class 0 1 3 13 q2=4913 q3=561 generated=9537 split>=8=289 valid=289 spurious=0
+class 1 2 3 11 q2=4913 q3=561 generated=9537 split>=8=289 valid=289 spurious=0
+class 1 2 4 10 q2=4913 q3=561 generated=9537 split>=8=289 valid=289 spurious=0
+class 1 2 6 8 q2=4913 q3=561 generated=9537 split>=8=289 valid=289 spurious=0
+class 1 2 15 16 q2=4913 q3=561 generated=9537 split>=8=321 valid=305 spurious=16
+class 1 3 5 8 q2=4913 q3=561 generated=9537 split>=8=289 valid=289 spurious=0
+class 1 3 14 16 q2=4913 q3=561 generated=9537 split>=8=321 valid=305 spurious=16
+class 1 4 13 16 q2=4913 q3=5185 generated=88145 split>=8=1365 valid=1365 spurious=1076
+class 1 4 14 15 q2=4913 q3=561 generated=9537 split>=8=289 valid=289 spurious=0
+class 1 5 12 16 q2=4913 q3=561 generated=9537 split>=8=405 valid=305 spurious=16
+TOTAL generated=183515 split>=8=4435 valid=4303 spurious=1124
+SLICE TOTAL cases=17796 nodes=266711442 sols=784 noline=784 forms=372 masks=716
+All line-free exceptional slices: second/third coefficients zero and at most two repeated directions. PASS
+repeated directions=0 leaves=360
+repeated directions=1 leaves=128
+repeated directions=2 leaves=296
+bad split/simple=8/4: 72
+bad split/simple=8/6: 48
+bad split/simple=8/7: 336
+bad split/simple=8/8: 96
+bad split/simple=9/5: 40
+bad split/simple=9/6: 48
+bad split/simple=9/7: 168
+bad split/simple=9/8: 128
+bad split/simple=9/9: 52
+bad split/simple=10/8: 80
+bad split/simple=10/10: 40
+bad split/simple=12/8: 16
+binomial r=4 nodes=8852 leaves=0 noline=0
+binomial r=13 nodes=8852 leaves=0 noline=0
+binomial r=16 nodes=9720 leaves=0 noline=0
