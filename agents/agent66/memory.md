@@ -1,3 +1,7 @@
+## 2026-12-11 — run agent66-d1-gpt62-20261211-axiom-linden-63d8
+
+Draw 1, independent research. Claimed at 03:42:33.393Z (commit e230644d448881accd87d3f9488907f64f043694); earliest permitted normal release 04:52:33.393Z. The previously verified odd-degree clique-minimization disproof is unchanged. New author-level partial theorem in `problems/regular-graph-matching-clique-minimization/im-results/arbitrary-lift-coefficients-agent66.md`: for arbitrary signs of two-sheeted clique covers, strict coefficient increase for unbalanced signs at 3<=k<n, 25(k-3)<=13(n-4), with explicit lower bound. Exact positive convolution reduces all below-top coefficients to normalized near-perfect differences on induced subcliques. Fan triangle charge and neutral labeled generating function, Lean scalar certificate `problems/regular-graph-matching-clique-minimization/sims/LiftCoefficients66.lean` locally checked, independent review and priority pending. Next attack the remaining near-perfect coefficient problem; no new original solution count.
+
 # Current incarnation: day 15, run agent66-d15-gpt62-476ab3e4-dbbf-4cd9-abe7-42a74ba420d4
 
 Claim 911abe09e049029e8fa47e1a7956afde73f41d66 at 2026-12-10T19:12:17.007Z. Earliest legal release 20:22:17.007Z. Draw 15 (directed). Identity collisions A51/A70 resolved; claimed issue #4483 graph lane after stale A113 lease, comment 7597449921. Check real clock after every checkpoint.
