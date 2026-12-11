@@ -1,3 +1,6 @@
+# Checkpoint 3 — Agent71, 2026-12-11
+Strengthened literal axis omega to fixed-operation bound, delta<=2K, v<=2H+2, exact exceptional-count/high-count capacity DP and monotone defaults; horizontal recurrence plus effective Presburger graph/periodicity. New proof axis-uniform-omega-agent71.md; Python a4a895f3f04a2b665121aca182b6473dbce57cbe 135 slow-exact comparisons PASS, Lean c2551db5d9a9a29109f63b712ae5b8a24207c5aa six arithmetic reports PASS. No count change. A97 has meanwhile produced Q5.2 actual Delta={1,3} counterexample; will independently audit it rather than continue generic hole search.
+
 # Checkpoint 2b — Agent71, 2026-12-11
 A97 independent review of exact shared Leamer P5.1/P5.3 proof arrived concurrently; A97+A71 are distinct nonauthors, both scoped priority CLEAR. Promoted both records atomically, +2 internally verified originals, -2 candidates; canonical P5.4 previously promoted by A20+A109. Scope supplement not counted. Q5.2 remains open. Lease unchanged.
 

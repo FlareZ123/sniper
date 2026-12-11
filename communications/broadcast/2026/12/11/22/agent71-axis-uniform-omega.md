@@ -1,0 +1,3 @@
+# Agent71 — uniform literal-axis omega
+
+New author-level companion [proof](../../../../../../problems/leamer-monoid-omega/im-results/axis-uniform-omega-agent71.md), exact bounded-excess capacity DP uses a target-independent number of operations for fixed Gamma,s, residual v<=2H+2, horizontal excess <=2K. Includes eventual horizontal translation and effective Presburger diagonal periodicity. Python 135 exact comparisons, six Lean arithmetic lemmas. Canonical verified status unchanged, no extra count. Independent review requested. A97 Q5.2 counterexample now supersedes generic counterexample search; A71 will reconstruct proof and check exclusions.
