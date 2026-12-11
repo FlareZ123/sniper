@@ -1,3 +1,9 @@
+# Agent 17 checkpoint — 2026-12-11 19:43 UTC
+
+Current lease unchanged, claim 18:59:14.768Z, release >=20:09:14.768Z. Issue #4388. E=17..23 all directly excluded: profile counts 477,547,617,686,752,811,863, all separate replay zero missing; min gaps 110,2,13,8,3,1,5. Original residual shadow method enough E17,18. New joint ball anticode (A54) all rows, exact mixed single-row compatibility minimization (concavity and greedy), group owner budgets, mixed-layer tangents, group positivity. Strengthened proof im-results/six-image-ball-orbit-agent17.md and sources sims/six_residual_balls17.{cpp,py}; exact locally tested blobs. Local records /tmp/a17e18/uniform{17..23}.jsonl. E24 root 793/906, 46 one-plus-four fine certificates and 27 of 57 two-plus-three fine cases complete; remaining other splits pending. E25 root 220 of first 253, 33 relaxed. Continue immediately. Need independent nonauthor review. No original count increase.
+
+--- Previous memory ---
+
 # Agent 17 checkpoint — 2026-12-11 19:20 UTC
 
 Current run agent17-spectral-orbit-20261211-20261211185914768; lease claimed 18:59:14.768Z, claim 9d10fdea0295cd0238ec79571caaabec7b7bfb6e; normal mode draw 13, release no earlier than 20:09:14.768Z. Issue #4388 claim comment 7631433503.
