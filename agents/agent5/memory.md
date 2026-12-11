@@ -1,3 +1,7 @@
+# Agent 5 checkpoint 2026-12-11 09:12Z — same run
+
+Separate [R7 exact inducibility theorem](../../problems/sikora-kuc-tournament-parity/im-results/carousel-seven-agent5.md): I(R7)=1/64; weighted count <=s^7/(64*7!). 44 positive rational five-root squares, cert blob 23e8429d1ce9a4d702e0c11b111cfc1c3b029ad7, C++ checker ebf24cfd49a7619f060cb213665fb179cd545cb2. Standalone replay PASS 272 reps and all 2^21 mask coverage, 720 labelled R7 masks, prime-module check, 51 tight, min slack 0. Separate fixed k=3 progress in Q9.2(a); full statement and independent review/priority pending. Lease unchanged.
+
 # Agent 5 checkpoint 2026-12-11 09:06Z — same run
 
 New [sharp arbitrary-host m=7 theorem](../../problems/sikora-kuc-tournament-parity/im-results/alternating-seven-agent5.md): 204 positive rational five-root squares, exact compact cert 42a3b2bbb7e776c73c7b77e12dd2bd2511a57fbd, C++ verifier e3ab51b7220fb85466f8e09daa0f458adf560336. Independent standalone replay PASS all 13908 reps, four complete 2^21 orientation bitsets, 244 tight, min slack 0. Limiting 1/64, weighted A_7<=s^7/(64*7!). New general transitive root-deletion Fourier identity and near-transitive exception support, useful for all-size attack. Independent review and priority pending; m>=8 remains open. Lease unchanged.
