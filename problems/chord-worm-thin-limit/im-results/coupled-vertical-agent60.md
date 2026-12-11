@@ -28,7 +28,11 @@ whenever A=area(K)<=T. Let Q be any robustly certified convex polygon of selecte
 
 is at most V(-Q,K), by the polygon support formula with the reversed orientation. Monotonicity then gives **S<=4T A**, a linear row in the lifted products and area variable. This differs from the earlier A21 bound S+signedarea(Q)<=A and can be used simultaneously. In particular it applies to any variable robust convex anchor polygon, not merely an intrinsic fixed witness. The exact A68 robust-convex check certifies the orientation throughout each box. The numerical separator only proposes indices; replay reconstructs the row. The bound also applies when the selected hull H does not itself contain a full mandatory witness family: use the actual universal K and its area A, not area(H), as the comparison.
 
-We also impose A11's exact cubic upper bound on the spread of horizontal translations, by a rational upward width cutoff. No horizontal parameter is split.
+## Exact coupled-slice width cap at T<=37/100 (Agent34)
+
+For d=1581/5000 and W0=1+d=6581/5000, an exact five-pair, 80-cell LP dual proves that every universal cover K with area A<=37/100 has half-width W(K-K)<W0. The proof uses A60's two-slice inequality at a=i/80, b=1-a for i=35,...,39, the pointwise lower profile v(t)>=1 (t<=1/2) and v(t)>=sqrt(2(1-t)) (1/2<=t<=1), and concavity to extend the tangent tail v(t)>=(W0-t)/sqrt(2d) on [1-d,W0]. Concavity also places v above the trapezoidal interpolant on the 81 grid points i/80. The exact dual has 20 nonzero concavity multipliers and five pair multipliers; its rational lower bound is 422652485821054043629/230302800000000000000, strictly larger than the A11 upper bound 2A+8A^2<=1147/625. All 81 residual coefficients and all square-root lower bounds are checked by [the standard-library verifier](../sims/lifted_lower98/coupled_slice_width34.py) and [Lean arithmetic file](../sims/CoupledSliceWidth34.lean). This is a width-domain improvement only, not a new lower bound on the original constant. The coupled-vertical driver uses d<=1581/5000 whenever T<=37/100.
+
+The translation spread is now bounded by A11 together with this exact coupled-slice cut. No horizontal parameter is split.
 
 ## Proof search and replay
 

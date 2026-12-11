@@ -57,7 +57,7 @@ def interval(g,h,T):
     return None if not good else (min(good),max(good))
 
 def width_cap(T):
-    """A11's necessary spread bound, upward rounded to 1/1000."""
+    """A11 spread bound, strengthened by Agent34's exact coupled-slice dual."""
     d = 4*T-1
     if T<=F(3,8):
         q = 2*T+8*T*T-F(5,3)
@@ -68,6 +68,10 @@ def width_cap(T):
         while F(k,1000)**3 < rhs:
             k += 1
         d = min(d,F(k,1000))
+    # Exact 80-cell/five-pair certificate: area(K)<=37/100 forces
+    # half-width(K-K)<6581/5000, hence translation spread <1581/5000.
+    if T<=F(37,100):
+        d = min(d,F(1581,5000))
     return d
 
 @lru_cache(1)
