@@ -7,6 +7,8 @@ from fractions import Fraction
 from math import factorial
 from itertools import product
 import sympy as S
+import sys
+FULL = "--full" in sys.argv
 
 t,u,v=S.symbols('t u v')
 D=4
@@ -63,7 +65,7 @@ assert S.expand(ld-expectedD)==0
 print('PASS: exact four coefficient identities for both log ratios')
 
 # Coefficientwise positive majorants. All inequalities use exact rationals.
-V=S.Rational(7,5)
+V=S.Integer(2) if FULL else S.Rational(7,5)
 z=S.Rational(1,100)
 
 def majorant_term(j,eps,eta=None):
@@ -100,23 +102,25 @@ def tail_bounds(M,N,bound):
     assert 0<=mt and 0<=et and mt+et<bound
     print('PASS: majorant tails <',bound, '(display:',float(mt+et),')')
 
-tail_bounds(MP,NP,610)
-tail_bounds(MD,ND,690)
+BP,BD=(3000,3500) if FULL else (610,690)
+tail_bounds(MP,NP,BP)
+tail_bounds(MD,ND,BD)
 
 # Sum bound for forced probabilities at each weighted degree.
 # Includes factor 2 for Hamilton ratios; degree 1 admits a sharper bound.
 from math import comb
 W={w:sum(2*comb(2,e)*2**(w-2*e)*V**(w-e)/factorial(w-2*e)
          for e in range(3) if w>=2*e) for w in range(1,6)}
-assert W[2]<14
-assert W[3]+W[4]/10000<24
-assert 2*W[5]<70
+W2,W34,W5,BE,BL,hmin=(24,54,269,1020,9000,50000) if FULL else (14,24,70,320,2000,10000)
+assert W[2]<=W2
+assert W[3]+W[4]/10000<W34
+assert 2*W[5]<W5
 s=S.Rational(1,10000)
-err=V**2*(2*V*40+14*10000*s+24*200000*s**2)+70
-assert err<320
+err=V**2*(2*V*40+W2*10000*s+W34*200000*s**2)+W5
+assert err<BE
 assert NP.subs(t,s)<S.Rational(1,1000)
 assert ND.subs(t,s)<S.Rational(1,1000)
-assert (320+690)*s**5<S.Rational(9,1000)
-assert (930+1010)*S.Rational(100,99)*(1+2*s)**2<2000
-assert S.Rational(2000,10000)<S.Rational(9,40)
+assert (BE+max(BP,BD))*s**5<S.Rational(9,1000)
+assert (2*BE+BP+BD)*S.Rational(100,99)*(1+2*s)**2<BL
+assert S.Rational(BL,hmin)<S.Rational(9,40)
 print('PASS: weighted forced-event tails, logarithm and integer margin constants')
