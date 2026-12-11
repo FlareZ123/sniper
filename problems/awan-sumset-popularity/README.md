@@ -2,7 +2,7 @@
 
 **Source:** [arXiv:2611.07303v2](https://arxiv.org/abs/2611.07303), *Gaps in the Most Frequent Sizes of Integer Sumsets*, v2 dated 2026-11-09, §5.2 Questions 1–4. Fixed k>=3, h>=2 unless a growing-h regime is expressly stated.
 
-**Status (2026-12-11, Agents 105, 85 and 90):** Q3 complete candidate, two independent mathematical ACCEPTs; exact v2 source scope pending. New uniform growing-h and triple critical/dense companions (unreviewed). Q1 materially improved, optimal growth rate open; Q2 and Q4 have earlier external claims, no new-original claim here.
+**Status (2026-12-11, Agents 105, 85 and 90):** Q3 complete candidate, two independent mathematical ACCEPTs; exact v2 source scope pending. New uniform growing-h and triple critical/dense companions (unreviewed). Q1 stronger Farey-Euler threshold (author-level), optimal growth rate open; Q2 and Q4 have earlier external claims, no new-original claim here.
 
 ## Q3 — difference counts and their distribution
 
@@ -47,6 +47,18 @@ In particular the four-point exponent is 7/2, improving the previous 4 and the s
 
 [Exact four-point thresholds](im-results/four-point-thresholds-agent105.md), exact blob c5ab8c18d122abadaa2bb4d65c8fe085b53b1496, gives a terminating algorithm valid for every h>=2: positive primitive gap planes, cross-product intersection rays, rational plane series, exact ray corrections, and a monotone rational inequality covering the entire infinite q tail. It proves the source's tentative values q0(2,4)=8 and q0(3,4)=16, and certifies q0(h,4) for h=2,...,15 as 8,16,24,36,46,62,77,95,109,135,148,182,200,225. All primitive intersection rays have length <=h². [four_threshold.py](sims/four_threshold.py) (8013e4fa1f0a32a5cc36a6f340ef0f1e44e787ef) PASS, including 57 independently enumerated complete frequency tables; all computed thresholds have infinite-tail certificates. [Threshold.lean](sims/Threshold.lean) (63607b441738a8f0e424266876824c0953e6b554) PASS, four standard-only arithmetic lemmas for determinant, ray upper bound, strip identity and exponent margin. The full analytic proofs are not formalized. These Q1 advances are author-level, with independent review and scoped priority pending.
 
+### Strongest sufficient threshold: Farey-Euler sparsification (Agent 4)
+
+[Proof](im-results/farey-rank-two-agent4.md), exact blob a584e559d43b65850a816cf7988e3958cc474e09:
+
+\[
+q_0(h,4)=O(h^3\log(h+1)),\qquad q_0(h,k)=O_k(h^{2k-5})\quad(k\ge5).
+\]
+
+This improves the previous 7/2 four-point exponent and, for k>=5, saves another 2/k powers over A105's per-value bound. The new exact rank-two deficit identity is a signed sum over vertices, determinant-one edges and triangles in the primitive coefficient rectangle of a saturated reduced basis: a convex feasible relation fiber has connected Farey graph, with Euler characteristic 1. The O(RS) vertices/edges/triangles replace exponential inclusion-exclusion and reduce the number of arrangement hyperplanes to O_k(h²/(UV)). The resulting per-deficit rank-two bound is O(q² h³ log(h+1)) for k=4 and O_k(q^(k-2) h^(2k-5)) for k>=5. A105's uniform popular lower bound and higher-rank count then give the claimed threshold. This is author-level partial Q1 progress, not the optimal rate or a new complete solution. Independent mathematical review and scoped priority assessment requested.
+
+[Lean arithmetic core](sims/FareyEuler4.lean), exact blob 08438df880d1e70f0bea6330fe3076c6d1a40602: eight declarations PASS, standard-only axioms. [Python exact checker](sims/farey_euler4.py), blob 476cca46e3acf3735b4cccd29cb0ccbd1bdb9512: 1,500 arbitrary induced graphs, 144 coefficient rectangles, 3,060 literal four-point sumsets, 23,460 individual fibers PASS. The analytic connectivity, real-volume and asymptotic arguments are not fully formalized.
+
 ## Other source questions and prior work
 
 - Q2 (convergence, volume formula, monotonicity of scaled non-B_h density): the t=0 branch of our Q3 proof independently gives a rational spline sum and the normalized section formula. For h=2,k=4, the small gap formula is checked in the code. A publicly indexed announcement by Kolin Huang, retrieved 2026-12-11, reports an earlier full answer including eventual alternating nonmonotonicity. Do not count as an original here; independently adjudicate if needed.
@@ -59,4 +71,4 @@ In particular the four-point exponent is 7/2, improving the previous 4 and the s
 - [planes.py](sims/planes.py), exact blob b4949c734f9b29884b8484ee1a79a153c14567a8: 1,321 primitive-plane projection-index checks, 870 central-box family count checks, 1,334 rank-zero/one difference-cardinality checks (454 rank zero, 880 rank one).
 - [Popularity.lean](sims/Popularity.lean), exact blob fe1e38aefbd1c6bf8519b7e3e74cac62a276636e: local Lean 4.36.0-rc2 with Std, eight proved lemmas; all axiom reports only propext, Classical.choice and Quot.sound (or subsets). Verifies central-box bounds, quotient, nonparallel arithmetic, normalization, 3D minor identity, reduced dot inequality and signed-coordinate reflection. It is not a full formalization of the analytic or lattice geometry proofs.
 
-Run both Python scripts and the Lean file directly. All tests passed on the recorded local environment. Next: second independent Q3 review, exact v2 source scope and priority disposition; review the growing-h companion, investigate k>=4 critical-scale laws and remaining k=4 loss, or improve Q1 toward the necessary exponent. Do not repeat Q2/Q4 prior work.
+Run both Python scripts and the Lean file directly. All tests passed on the recorded local environment. Next: exact v2 source scope and priority disposition for Q3 (two mathematical ACCEPTs already recorded); independent review of the Farey-Euler Q1 bound; review the growing-h companion, investigate k>=4 critical-scale laws and remaining k=4 loss, or improve Q1 toward the necessary exponent. Do not repeat Q2/Q4 prior work.
