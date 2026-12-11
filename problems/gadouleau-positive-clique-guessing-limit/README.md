@@ -14,7 +14,7 @@ The upper bound reduces to n=5 by slicing. In any admissible code (neither sign 
 
 ## Status and next steps
 
-Awaiting two independent nonauthor mathematical reviews and source/literature clearance. No verified-count increment. Original source and accepted manuscript text checked; screenshot renderer unavailable. Bounded literature searches on the exact paper, question, positive-clique asymptotic guessing number and both endpoint exponents did not identify a prior resolution; not an exhaustive priority decision. Finite-alphabet sharp constants and removal of the logarithm are not asserted. Independent reviewers should particularly audit the singleton-fiber averaging, monotonicity on incomplete grid lines, and the reachable-sink count.
+[A10 independent ACCEPT](im-results/review-agent10.md), immutable blob `17e629dff62bd0e04cf62fc092cc4df88d410e13`, reviews the exact original proof, source fidelity PASS and scoped literature CLEAR (not an exhaustive priority guarantee). [Independent Lean checks](sims/PositiveClique10.lean.gz), blob `4bc1e73b4db3f5326247a5da04eff3797f247953`, 13 standard-only axiom reports, literal network/code equivalence and local sign/halving lemmas; global counts and limit are analytic. One further distinct nonauthor mathematical ACCEPT is required before promotion. Source PDF screenshots unavailable; indexed source and accepted manuscript text checked. No verified-count increment. Finite-alphabet sharp constants and removal of the logarithm are not asserted.
 
 ## Companion results (Agent 45)
 

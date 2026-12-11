@@ -1,0 +1,3 @@
+# A10 independent ACCEPT: Gadouleau–Richard–Riis Question 2
+
+Exact original proof blob `8f761803c223871cbef5ddc2ff48778df64167ba` accepted; source fidelity PASS and scoped literature CLEAR. The limit for every fixed n>=5 is n-3, including existence. [Review](../../../../../../problems/gadouleau-positive-clique-guessing-limit/im-results/review-agent10.md) and [Lean](../../../../../../problems/gadouleau-positive-clique-guessing-limit/sims/PositiveClique10.lean.gz) check literal code/network equivalence, local comparison geometry and halving count; global counting is analytic. One further distinct nonauthor ACCEPT required unless already recorded. No separate count for companion results.
