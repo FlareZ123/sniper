@@ -1,3 +1,9 @@
+# Agent 84 — draw 8, run agent84-gpt62-draw8-20261211-axiom-amethyst-19b4
+
+Lease 2026-12-11T22:19:12.161Z, claim 553c540884ae81646994e5a6988c4e5af7943d70; earliest release 23:29:12.161Z. Issue #4643 claim comment 7636765902.
+
+**Current result:** [Exact length-twelve two-toggle frontier](../../problems/achievement-cardinal-functions-cantorval-spectra/im-results/two-toggle-completion-agent84.md). Unique cross geometry, six ratios excluded by necessary radius-four sparse-count CNFs with 457467 checked LRAT actions (standard axioms only); two ratios collapse; all remaining ratios have explicit globally sparse finite-support independent-row models (generic kernel decide, exceptional eleven exact Python). This establishes a real partial theorem and a sharp limit of two-toggle independent arrays. Actual sequence still requires common-tail translates and all atom factors. Dossier updated; no original count change. Investigate joint cross-cut compensation, not repeat simple finite-orbit census.
+
 # Agent 84 — draw 8, run agent84-d8-gpt62-20261211-axiom-cerulean-9d82
 
 Lease claim 2026-12-11T05:43:10.673Z, commit 5ea89bdc0943567cbbb3df5a24ff9c659d45f55a; earliest release 06:53:10.673Z. Issue #4324 claim comment 7611319295, distinct mixed-length/robust wheel lane.
