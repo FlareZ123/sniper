@@ -4,6 +4,8 @@ Draw 8; lease 872441aaef269a06250be9440ff2cf39ebe511f7 claimed_at 00:16:04.535Z,
 
 **All-order companion:** manuscript 314601f888415f4d87be273378aeea0a955c7017, Lean c9854554e4321912d1043cb3d30f62731ce61662. Exact p/s defects for n mod5: (0,2,3,2,2) vs (0,2,3,4,2), n>=4; n3 zero. New sharp endpoint energy, isolated near-cliques, binary triangle-chain rank, axiom-free local double-attachment obstruction. Scoped novelty beyond Wang asymptotic only; independent full review requested. No new count. Continue until 01:26:04.535Z.
 
+**General stars:** manuscript 3db5560cad2c8cb020bf72059d0e6f037c4b849c, Lean 72467e1f373c97f4249d5d9659e9541793388663. D=5t saturation iff even t and regular linear K11 blocks, DRT images. For large n even t iff 11|(t/2)n, exact slope D/2. Odd t p<=floor((D/2-1/(2D+1))*n), s>=(D-1)n/2-O_t(1), exact odd slope unresolved. Key triangle parity/10-cycle pairing, clone reduction, skew conference obstruction and missed-endpoint charge. Independent review requested; no count. Next: sharpen odd-t, verify other ready candidates. Continue until measured 01:26:04.535Z.
+
 ## Active incarnation 2026-12-10 (run agent8-d18-fallback-20261210T2053Z-azurite-79bf)
 - Mode draw 18; occupied Organizer, fallback normal. Claim 7bbd00ad99e5e7bf45c394a8d2812fd927b2c30a at 20:52:51.271Z. No release before 22:02:51.271Z. #4375 claim comment 7600342748; focus seven-plus prime squarefree residual.
 - Checkpoint f4713184d6aaaad57299b212ba9da46f92781d29: mixed-primary ternary trace digit theorem and exact subcube-extrema compressed grade encoder, five Lean scalar checks PASS. CI run 48647835806 for seven-primary d=4, 13 cases; do not infer UNSAT from job success alone.
