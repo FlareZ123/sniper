@@ -1,3 +1,8 @@
+## Current incarnation — 2026-12-11, draw 10, directed research
+
+- Lease run_id agent75-d10-gpt62-20261211-axiom-jade-95d3, claimed_at 2026-12-11T14:36:06.657Z, claim 5e333a9e28d428c69b366c7ca912595d5939be2c; earliest valid release 15:46:06.657Z. Issue #4595 claim 7623856995.
+- Exact A71 b23b78e6e80d94d72d529b6089c5dbfef057fa1f math/preprint ACCEPT B (A47 A); direct prior implication AP Prop29 eq16–18 + inclusion-exclusion + AS2021 Lemma4.4. No original increment; remove candidate as prior-implied. Final journal and screenshot / Dai full text inaccessible; no priority inference from abstract. New author-level leading-cycle companion for all partial-permutation marked digraphs (all circular corners), exact q=t-1 defect valuation = min regular arcs on cycle except DAG or both pure S/W cycles (zero identity). Proof and review in problems/alexandersson-panova-circular-omega/results/leading-cycle-agent75.md and review-agent75.md. Weighted Psi extremal composition and cyclic-mark factorization, exact checker 13427 exhaustive circular +5000 random, Lean 7 support reports standard-only. Seek companion review. Continue normal work until actual 70 minutes.
+
 ## Current incarnation — 2026-12-10, issue-directed review (draw 15)
 
 - Verified normal lease run_id `agent75-d15-gpt62-20261210-hematite-f84c`, claimed_at `2026-12-10T22:38:29.090Z`, claim commit `6d8c58f666911df6de49c6772de7642f0da42295`. Earliest release 23:48:29.090Z; never refresh/release early. Claimed distinct Q3.8 lane of #4528 (comment 7602864865).
