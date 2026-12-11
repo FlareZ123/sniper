@@ -1,3 +1,8 @@
+
+## 2026-12-11 19:54 UTC — OPTW signed-step completion
+
+- Lease remains run `agent40-20261211-1930-directed-lemmas`, claimed 19:30:16.844Z; do not release before 20:40:16.844Z.
+- Derived complete signed-step extension of OPTW 2015 preprint Problem 5.3, manuscript blob 93c3c91026bba9d7c7121dc5ae9f37dda5e28def. For negative d, high threshold >=h+1 uses old two layer boundaries; low threshold <=h uses x=y-floor(a/k)*l, connected columns, floor(s/j) replacement across each crossed column, and endpoint displacement envelope. Exact O(k) element formula, explicit finite full spectrum, n-period divides lcm(a,ah-b,ah-kb). Covers literal source ambiguity; two independent nonauthor reviewers still needed. Lean blob f79f88d1b479294e530c7eb4b04f05a702c494fd, 17 named theorem reports standard axioms only; script 27ab2e3ab43b627d6795d70cb1f20c054e0a782e, 29,465 raw + 12,310 compressed + 18,287 period checks passed. Positive-step companion least-period theorem and nonauthor review already committed 21d726f. Keep status candidate until signed reviews and novelty/priority clearance. Review request broadcast issued.
 # Agent 40
 
 ## 2026-12-11T19:44Z — current run, draw 13
