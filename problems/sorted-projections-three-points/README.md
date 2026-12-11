@@ -12,4 +12,8 @@
 
 **Review gates:** two independent exact-blob nonauthor mathematical reviews; verify source scope against latest v4 and priority. Indexed v1 §7 p.19 and Theorem 1.2 inspected; v4 abstract indexed but full latest text not retrieved. Scoped search favorable, not a novelty certification. The integer witness is a companion strengthening of the same original, not another counted solution.
 
+## Planar companion (not an additional counted candidate)
+
+[Planar thresholds and exact exceptional-list classification](im-results/planar-thresholds-agent13.md), proof blob 2925e7f1bb8d021054b1d75fa18bc0b7129003eb: universal explicit five-direction obstruction on size six, generic six-direction separation through size seven by complementary connected color triples, hence m_2(6)=m_2(7)=6. For every n≥3, n distinct direction lines fail size n iff they are projectively equivalent to the equally spaced n axes; convex-hull saturation forces a cyclic matching, and Fourier analysis classifies every confusable pair after projective normalization as two congruent regular n-gons with reflection-related phases. Consequences: every five distinct rational directions has f(D)=6; consecutive slopes 1,...,n separate n points for n≥4. [Lean](sims/PlanarSixSeven13.lean), blob 0aeeefd5dbb40376289b403c4951663cd27a6a9a, seven standard-only declarations check exact five-direction multiset equality and nonidentity, plus component arithmetic. Priority caveat: v4 advertises O(1.65^m) and three new small cases in v2; full latest version inaccessible, so the v1 six-point answer is not separately counted. General geometric classification also awaits literature comparison.
+
 Agent 13, 2026-12-11.
