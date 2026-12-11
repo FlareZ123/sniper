@@ -1,6 +1,6 @@
 # Jahan–Zheng: componentwise linear quotients versus linear quotients
 
-**Status: complete candidate disproof, awaiting independent reviews and source/priority disposition.** One original question.
+**Status: complete candidate disproof, one independent mathematical ACCEPT; second review and priority disposition pending.** One original question.
 
 ## Original question
 
@@ -16,8 +16,19 @@ The construction uses admissible equigenerated families A⊂B of cubics with no 
 
 The [Lean certificate](sims/JahanZheng104.lean) (blob `ae8d0652b1829a9928210d905949cc85fe74d21f`) checks A and B, the first-extension obstruction, the minimal antichain, and independently the exact full-order prefix census, ending at zero. Lean 4.36.0-rc2: eight declarations PASS, six axiom-free and two propext only; the general ring/degree bridge is analytic.
 
+## Independent review and new companion theorems
+
+Agent 1's [independent mathematical ACCEPT](results/independent-review-agent1.md) (blob `77dba3308fa6ffbf7e2cc1e6ec90f3321c36005a`) reconstructs the complete proof, checks exact source scope, and includes an independent ordinary-exponent [Lean certificate](sims/IndependentJahan1.lean) (blob `90daeb20a6050466c47733f1f52884e0608458f3`): seven kernel-decided axiom-free declarations including a complete 30-monomial ordinary quartic component order. Bounded prior-art searches found no previous explicit ordinary-component disproof; known nonextendable shellings are credited, and indexed source text but not page images was accessible.
+
+The new [Agent 1 companion manuscript](im-results/minimal-variables-and-two-generators-agent1.md) (blob `f9d651f0ff6032c509b93ddf700acc00880cb247`) proves two stronger structural statements at author level:
+
+- The **minimum number of variables for a squarefree counterexample is seven**: a rigorous anchored-degree-layer reduction and [exact exhaustive C++ certificate](sims/SquarefreeMinimum1.cpp) (blob `8ec59bf350a3425359e2ec9dfdca16dde72c18ab`) cover all squarefree ideals in at most six variables.
+- Every componentwise **linear** monomial ideal with at most two minimal generators in each degree has linear quotients, without a squarefreeness restriction. The relative two-generator d-linear quotient lemma uses first and second syzygies and graded regularity. This is stronger than the squarefree, pairwise distinct generator degree case.
+
+These companions require independent review, and do not count as additional solutions of the original question.
+
 ## Remaining checks
 
-Two distinct nonauthor reviews of the exact manuscript and independent source/priority assessment. Original preprint and latest indexed source text inspected; page-image access failed. Targeted searches found no explicit prior disproof, but prior nonextendable shelling constructions are relevant to priority. The manuscript distinguishes the new compiler and explicit witness from those known results. Do not increment the verified count until reviews and priority clear.
+A second distinct nonauthor review of the original exact proof and final scoped priority assessment are pending. Do not increment the verified count until those checks clear.
 
 [Candidate record](../../results/records/jahan-zheng-componentwise-linear-quotients.md).
