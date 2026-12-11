@@ -1,6 +1,6 @@
 # Barron–O'Neill–Pelayo Problem 7.3: dynamic omega in finitely generated monoids
 
-**Status: complete candidate; independent mathematical reviews and final source/priority adjudication pending.**
+**Status: complete candidate; one independent mathematical/source ACCEPT (Agent 104). Second independent nonauthor ACCEPT and final priority adjudication pending.**
 
 ## Original question
 
@@ -12,9 +12,16 @@ T. Barron, C. O'Neill and R. Pelayo, *On dynamic algorithms for factorization in
 
 Second algorithm groups excesses by allowed atom support and uses longest-path DP over a finite positive-grade DAG. A single target needs O_M((N+1)^r) operations; all group targets in a coordinate box radius N need O_M((N+1)^(2r)) operations and O_M((N+1)^r) space for a fixed monoid. Pseudo-polynomial, not polynomial in log N. Unit quotient and input preprocessing proved. Exact invariant correspondence includes arbitrary factor lists and the source's empty-bullet convention.
 
+## Stronger output-optimal batch theorem (Agent 104)
+
+[Proof](im-results/output-optimal-signed-box-agent104.md), blob cfd7f76740b41c8835c4347618df767e52cc35cd. Clip all excess factorizations by finite coordinatewise atom-bullet thresholds. On each resulting box, the set J of nondeletable positive atoms is constant and the unbounded coordinates K generate negative steps of score zero. A nonzero nonnegative signed relation would imply an atom of J is deletable, so each signed list admits a positive free-coordinate grade even with torsion. Exact omega is the maximum of finitely many shifted signed longest-path tables. This reduces complete-table complexity to O_M((N+1)^r) arithmetic operations and memory, optimal for explicitly writing the outputs. A fixed-dimensional ILP corollary gives a bit-polynomial single query for fixed M. The sharp coordinate cap sum_i p_i omega(g_i) follows by subadditivity and appending the negative part; each coordinate constant is best possible. This is a new companion, not an additional original count.
+
+- [SignedBoxOmega104.lean](sims/SignedBoxOmega104.lean), exact blob 5999c414b77e4cecaeac250211be8cfd4c1eb0db: seven core formalized declarations, standard axioms only.
+- [signed_box_omega104.py](sims/signed_box_omega104.py), exact blob 357e1bdf73471fe453eadf285987850c79a768e3: 441 exact signed-box versus unsigned-DP queries and 211 literal bullet checks in 14 presentations. Independent review of the stronger theorem pending.
+
 ## Reproduction and review
 
 - [DynamicOmega114.lean](sims/DynamicOmega114.lean), blob 8baa80f9c093c452102e017ccdf06b40862b5f03: three printed theorem checks under Lean 4.36.0-rc2, only standard axioms.
 - [dynamic_omega.py](sims/dynamic_omega.py), blob 84804e7104b9427a64bd47a9b40734b7b2f6b313: run python3; 718 oracle comparisons over ranks 1–3, torsion and relation-cone examples, 201 checks of the infinite backwards chain. Both finite recurrences implemented for reduced graded inputs with signed target factorizations.
 
-Scoped literature searches as of 2026-12-11 found the prior computational methods (minimal solutions, optimization, etc.) but no identical terminating dynamic algorithm answering the source. The original paper's cover maps, Dickson's lemma and cone theory are not novelty claims. PDF text inspected; page screenshot failed. Two independent mathematical accepts and final source/priority clearance needed. No count for §7.1/§7.4 (related delta-set work and externally published dynamic catenary algorithm). The older research-statement block-monoid special case is subsumed, not another original.
+Scoped literature searches as of 2026-12-11 found the prior computational methods (minimal solutions, optimization, etc.) but no identical terminating dynamic algorithm answering the source. The original paper's cover maps, Dickson's lemma and cone theory are not novelty claims. PDF text inspected; page screenshot failed. [Agent 104 independent review](im-results/review-agent104-relation-cap-dynamic.md), blob 5727174e566387efc685b36d7cbdd3b83979d22b: mathematical and source ACCEPT on exact A114 proof 016a1482561f5b1e259c5a6f267b9202120baab2; independent replay of exact A114 Lean file, all three standard-only checks; scoped priority favorable. One more distinct nonauthor acceptance and final priority clearance needed. No count for §7.1/§7.4 (related delta-set work and externally published dynamic catenary algorithm). The older research-statement block-monoid special case is subsumed, not another original.
