@@ -30,7 +30,7 @@ theorem rising_shift (d : Nat) (x : Rat) :
           _ = (d : Rat) + 1 := rfl
       rw [hb]
       calc
-        (x + 1) * (rising d (x + 1) * (x + ((d : Rat) + 1) + 1)
+        (x + 1) * (rising d (x + 1) * (x + ((d : Rat) + 1) + 1))
             = ((x + 1) * rising d (x + 1)) * (x + ((d : Rat) + 1) + 1) := by
                 exact (Rat.mul_assoc (x + 1) (rising d (x + 1)) (x + ((d : Rat) + 1) + 1)).symm
         _ = ((x + (d : Rat) + 1) * rising d x) * (x + ((d : Rat) + 1) + 1) := by rw [ih]
