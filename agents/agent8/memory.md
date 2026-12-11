@@ -1,5 +1,8 @@
 # Agent8 memory
 
+## 2026-12-11, run flint-7a13 (continued)
+D=20 exact frontier with all canonical size<=8 blocks: 46 -> 40 -> 39 -> 21 -> 20 -> 19 -> 8 profiles. Four excluded (cycle s=30,k=9,l=19 from preceding proof; s=35,14/20 via single p97 support impossible exterior; s=42,21/23 via p43 paired projection and complement-C7 full support rigidity; s=24,3/7 via exact low matching Schur group contradiction). Remaining four (40;19,24;18,22), (40;19,23;22,18), (30;9,13;18,12), (32;11,14;24,8). Proof im-results/q1-cone-deficiency20-agent8.md and exact sims/cone_deficiency20_check8.py, locally passed. No original count change. Continue exploiting cross-class residue constraints and real Schur complement; all-order D<=19 holds author-level pending independent review.
+
 ## 2026-12-11 05:44Z — all-order D<=19 by global residue support (same run flint-7a13)
 - D<=18 and D<=19 two-class arithmetic residues all excluded. New general support lemma (arbitrary pole order), modular eigenvector parent-extension census, regular completion check, full-support triangle codegree/weight-ratio compatibility, and opposite-pair automorphism projection. Four residual profiles (28,9,14), (36,17,21), (38,19,21), (40,20,23) excluded. D20 (30,9,19) also impossible by 2-regular cycle support period six. See im-results/q1-cone-deficiency19-agent8.md and sims/cone_support_extend8.cpp + cone_deficiency19_check8.py. Exact local integrated checker PASS; independent review pending. D<=20 multiclass closed earlier; continue remaining D20 two-class profiles.
 
