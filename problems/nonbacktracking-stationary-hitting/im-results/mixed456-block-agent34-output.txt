@@ -1,0 +1,9 @@
+PASS compact profile inequalities [23257,1472,1238]
+PASS 76 exact rational LP certificates; all normalized upper bounds < -1/50000.
+Worst case (20,20,'two',3,False), upper bound approximately -0.000023232349663447055 (sign verified in Fraction).
+q>=40 unrestricted: upper approximately -0.0036844818763782845 (strict rational).
+PASS q 3 graphs 1 allocations 27 root_checks 81 topology_filtered 27 exact_fallback 0 equalities 0 strict_min 7526387371/76818677760
+PASS q 4 graphs 3 allocations 243 root_checks 972 topology_filtered 234 exact_fallback 0 equalities 0 strict_min 2003666333/307274711040
+PASS q 5 graphs 10 allocations 2430 root_checks 12150 topology_filtered 2172 exact_fallback 5 equalities 5 strict_min 21502549/9602334720
+PASS q 6 graphs 56 allocations 33283 root_checks 199698 topology_filtered 29820 exact_fallback 0 equalities 0 strict_min 148236661/153637355520
+PASS q 7 graphs 468 allocations 597055 root_checks 4179385 topology_filtered 546558 exact_fallback 0 equalities 0 strict_min 1244713/15363735552
