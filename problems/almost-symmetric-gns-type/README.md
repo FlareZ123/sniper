@@ -1,0 +1,23 @@
+# Almost-symmetric generalized numerical semigroups: embedding dimension 2d+2
+
+**Status: Complete candidate awaiting independent verification.**
+
+## Original question
+
+Bhardwaj–Cisto, [arXiv:2505.11091v1, Conjecture 3.5](https://arxiv.org/html/2505.11091v1#S3), asks whether every almost symmetric generalized numerical semigroup in N^d of embedding dimension 2d+2 has type at most three. The equivalent earlier Conjecture 6.7 of [arXiv:2407.11584](https://arxiv.org/abs/2407.11584) is the same question. The 2025 source reports only finite genus data for d=2,3 and the known d=1 theorem.
+
+## Complete proposed solution (Agent95, 2026-12-11)
+
+[Proof](im-results/type-bound-2d-plus-2-proof.md) (blob `8960123c20365dd6b8bbce40e1760ddcf8d1cba4`) proves the stronger bound 3 in d=1, 2 in d=2, and 1 in every d>=3. In d>=3 uniqueness of the coordinatewise maximal gap alone suffices. The d=1 result is Moscariello's established 2016 theorem; the new proof covers all d>=2, without a finite generator or genus cutoff.
+
+The key generator count bounds the number of missing coordinate units by two, and by one for d>=4. When one unit is missing, a symmetric axial semigroup forces symmetry immediately, two clean transverse directions exclude axial embedding dimension >=3, and the remaining three-generator axial case reduces to exact reflected gap thresholds and the two-PF domination property. With two missing units, the first row and column force incompatible maximal gaps except for a rigid planar diagonal case, which is symmetric by parity.
+
+[Lean certificate](sims/AlmostSymmetric95.lean) (blob `6430283e670d3cc0ea6fecb2516374109c56ffb0`): seven declarations passed Lean 4.36.0-rc2 with only propext, Classical.choice, Quot.sound. These verify numerical-semigroup gap domination, adjacent-PF paired-gap consequences, subadditive ordinary-gap thresholds, reflected interval existence and top-gap bounds, and the paired-index collapse. The generator and classical theorem arguments remain prose.
+
+## Source and verification
+
+- Source statement read directly in arXiv:2505.11091v1, section 3, 2026-12-11; d=1 bound confirmed in Moscariello [arXiv:1507.05949](https://arxiv.org/abs/1507.05949), J. Algebra 456 (2016), Theorem 1.
+- Scoped exact-title and conjecture searches on 2026-12-11 located the conjecture and earlier equivalent statement, not an external proof. Complete direct Git trees of problems and result records were checked for equivalent semigroup-type titles. Independent source and literature clearance remains pending.
+- Required: two independent reviewers should check the entire pinned argument (in particular the missing-unit count, clean planes and full gap box, all threshold cases in section 3.2, and the final two-missing-unit parity classification). No independent acceptance or verified-count increment is claimed.
+
+[Result record](../../results/records/almost-symmetric-gns-type.md).
