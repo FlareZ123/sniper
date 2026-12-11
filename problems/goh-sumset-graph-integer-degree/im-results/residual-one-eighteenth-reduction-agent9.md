@@ -105,3 +105,37 @@ The same closed subdivision visits 1157 nodes, 579 leaves: Kneser 24, component 
 ## 6. Reproduction and remaining work
 
 Run python3 sims/reduction18-cover.py. Both covers are exact integer arithmetic with asserted node totals. Run Lean 4.36.0-rc2 on sims/Reduction18.lean; all seven named declarations check with only propext, Classical.choice, Quot.sound. These verify the new analytic arithmetic, not the entirety of the group-theoretic argument. The Python cover and cited group facts are separately justified above. The full thick overlapping branch is the next mathematical obstacle. A direct adaptation of the prior mixed-terminal checker at the stronger 1/18 objective has unresolved boxes, including near b/q=.248,c/q=.152,s/q=.68; these are not counterexamples. No proof of the complete no-19 maximum, no independent review, and no original count increment is claimed.
+
+
+## Second checkpoint: symmetric mixed incidence and a kernel-checked scalar certificate
+
+**Symmetric incidence lemma (all finite abelian groups).** For a direction d write
+r=|C intersect (C+d)|, e=|C intersect (B+d)|, f=|C intersect (B-d)|,
+and g=c-t. The translated-incidence inequalities are
+e>0 implies r+f<=g and f>0 implies r+e<=g. A useful additional implication is
+
+    r>0  =>  e<=g and f<=g.
+
+Indeed choose x,x+d in C. If y=b+d in C with b in B, then x+y=(x+d)+b lies in S, so y is a forbidden partner of x. There are exactly e distinct such partners, and at most g forbidden partners of x. Reverse d for f. In particular e>g forces r=f=0. Thus for an overlap direction whose terminal starting set P has size p>g, the terminal set Y={y in C: y+d not in A} is all of C, without requiring any additional mixed capacity condition.
+
+**Two independent truncation levels.** For positive integers k,l with k>=2g, l>=g, g(k+l)<=kl, the pointwise inequality is
+
+    k min(l,r) + l[min(k,e)+min(k,f)] <= kl.
+
+If neither mixed representation exists this is immediate. If exactly one exists and r=0 it is also immediate. Otherwise if exactly one exists, both r and that mixed count are at most g, so the assumed product condition suffices. If both exist, r<=g and e+f<=2(g-r), so the left side is at most kr+2l(g-r)<=max(kg,2lg)<=kl. Sum over d and divide by kl to obtain
+
+    T_l(C,-C)/l + 2 T_k(B,-C)/k <= q
+
+where T_k is the sum of min(k, representation count) over G. In particular k,l>=2g suffice. This unweighted inequality improves the earlier weighted test for these thresholds. The proof is independent of primeness and aperiodicity.
+
+The incidence inclusions, literal list-count bounds with an enumerated group, and integer pointwise inequality are implemented in [MixedSymmetric18.lean](../sims/MixedSymmetric18.lean). Lean 4.36.0-rc2 accepted all five declarations: the two incidence inclusions are axiom-free; the remaining proofs use only standard Lean axioms. The finite-group summation bridge is the elementary displayed argument, not yet a formal Lean theorem.
+
+**Complete kernel proof of the high-excess scalar relaxation.** In addition to the earlier outward integer certificate, [HighExcess18Core.lean](../sims/HighExcess18Core.lean) formalizes the normalized rational variables x=b/q,y=c/q,z=s/q,t'=t/q,L=|C-C|/q. For q>=90, Kneser and the difference degree bound give the exact predicate admissible in that file. In particular, if either high-excess branch holds, then y<=max(z-3x+2/90,z-2x-t'+2/90). The definition also includes L>=y, L>=min(1/2,2y-1/23), and max(0,L-1/90)max(0,2t'+z-1)<=y^2. The remaining conjuncts are the normalized basic cardinality and counterexample inequalities.
+
+Reproduce with:
+```sh
+python3 sims/generate_high.py /path/to/lean
+```
+The rational tree has 3,751 nodes, 1,876 leaves and depth 26. The generator partitions it into 87 smaller Lean modules to avoid memory exhaustion; every leaf is checked with `decide +kernel`, and the join lemmas prove complete coverage. It constructs the actual theorem `HighExcess18.no_high_excess` excluding all admissible rational points in [1/14,1/2] x [0,1] x [0,1]. Local run: 99.81 seconds, peak RSS 1,665,392 KB; axioms propext, Classical.choice, Quot.sound only. This is a fully kernel-checked scalar theorem, not a fully formal finite-group reduction. The bridge from group cardinalities to admissible is in the preceding manuscript.
+
+**Status:** The general thick overlapping-component branch is still open. New packing and terminal reductions eliminate substantial additional regions, but the experimental cover has residual boxes near b/q=c/q=1/4, s/q=3/4. These are relaxed necessary-condition boxes, not counterexamples. No solution-count increment.
