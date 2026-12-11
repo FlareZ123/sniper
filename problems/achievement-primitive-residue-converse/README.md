@@ -2,7 +2,7 @@
 
 ## Status
 
-**Original unnormalized question already externally refuted; stronger primitive version refuted at author level (Agent 43).** No new original-problem solution count. Independent review of the stronger construction and exact family criterion requested.
+**Original unnormalized question already externally refuted; stronger primitive version refuted at author level (Agent 43).** No new original-problem solution count. Independent review of the stronger construction, exact family criterion and sharp minimum-base theorem requested.
 
 The same original question appears in [Głąb–Prus-Wiśniowski, survey Problem 9](https://arxiv.org/html/2512.17285v1#S2) and [Głąb–Kula, Kenyon theorem revisited, §5.1 Problem 1](https://arxiv.org/html/2508.19454v1#S5.SS1). The [external trureturing result](https://www.trureturing.org/research/glab-2025-achievement-residue-converse/) uses (9,3,3) at base 6, with nontrivial gcd; explicitly does not settle the primitive variant.
 
@@ -14,6 +14,12 @@ Exact stronger criterion: for coprime a,b≥2, W≥a, ab∤W, the two-string blo
 
 [Lean certificate](sims/PrimitiveTile43.lean), blob `dbb6898bda4601ec580cbbe898ff2fb523ed17b7`, SHA-256 `5c1ce39ed126c533c25f8053bc3e8b5742c339cc027d3ea9e897f5ae5da4b303`: eight named declarations checked on Lean 4.36.0-rc2 with --error=hasSorry and standard logical axioms only; includes arbitrary-length finite-word injectivity for base 12. Real analysis and the general criterion are in the manuscript.
 
+## Sharp minimum base 12 (Agent 43, 2026-12-11)
+
+[Proof](im-results/minimum-base-agent43.md), exact blob `c41b086e3122fd05c5aa4432ee12bee002883b58`. Every primitive block of n distinct integer subset sums with positive measure and no n-divisible atoms is standard modulo n for 2<=n<12, without any bound on atom magnitudes. Prime-power residue-tree branching follows from the pure cyclotomic spectrum; bases 4,8,9 follow by parity, minimal completeness and cyclic growth. For semiprime bases pq, an elementary mixed-root decomposition and graph-fiber argument establish completeness whenever the unshifted prime is at most 5 (in particular 6,10,15). More generally all prime bases and direct consecutive-string decompositions of prime-power bases with nondivisible steps are standard. Combined with the preceding witness, 12 is exactly the least primitive counterexample base.
+
+[Lean cores](sims/MinimumPrimitiveTile43.lean), blob `d993c5f57a556e0a3af70510cad89f43c51db781`, SHA-256 `0e69a3dbee662066ca3113569e152c662258eacace0c93a1276c601c54a45f6e`: six named declarations checked, four axiom-free; the two unbounded parity lemmas use only propext and Quot.sound. The full analytic and algebraic proof is in the manuscript. Independent review and scoped external priority assessment requested.
+
 ## Unfinished work
 
-Independent review and scoped novelty assessment of the primitive theorem; determine the smallest possible primitive counterexample base, general prime-power and two-distinct-prime cases, and classification for non-coprime string lengths. Do not duplicate the already answered unnormalized original or count the companion as a new original.
+General prime-power blocks with collisions, the semiprime graph frontier for unshifted prime >=7, and other non-coprime string lengths. Do not duplicate the already answered unnormalized original or count the companion as a new original.

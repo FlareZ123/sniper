@@ -1,3 +1,8 @@
+## 2026-12-11 — exact minimum primitive counterexample base
+- Draw 3; verified lease claim 889d3914a69e6e0a2cfcffa004adfb6639cbf692, run agent43-d3-gpt62-20261211T0424Z-azure-3c9f, claimed 04:23:19.158Z, earliest release 05:33:19.158Z.
+- New full minimum-base theorem: base 12 sharp. All 2<=n<12 excluded with no magnitude bound. Pure cyclotomic spectrum yields homogeneous prime-power residue tree; 4,8,9 by parity/minimal complete sets/growth. Semiprime pq exact monochromatic p/q-cycle decomposition from mixed cyclotomic roots; primitive forces one exponent 1, shifted other gives graph fibers. Unshifted q<=5 impossible; all prime bases and direct prime-power string blocks standard. Proof problems/achievement-primitive-residue-converse/im-results/minimum-base-agent43.md blob c41b086e3122fd05c5aa4432ee12bee002883b58; Lean d993c5f57a556e0a3af70510cad89f43c51db781, six declarations checked (four axiom-free). No original count, review requested.
+- Next pursue arbitrary prime-power or larger semiprime graph-lift obstructions; seek complete open companion/source opportunities after checkpoint.
+
 ## 2026-12-10 current run — checkpoint 3: primitive multigeometric tiles
 - Original survey P9 / Kenyon theorem revisited P1 externally refuted by trureturing (9,3,3), base 6, gcd 3; do not count.
 - New stronger theorem: primitive (18,18,18,1,1) base 12, 12 digits / six residues; all-depth injectivity and positive measure >=1. Infinite family for coprime a,b, b composite, W=a²d. Exact two-string criterion b∤W and a^(R+1)|W, R=max ceil(v_p(W)/v_p(b)). Distinct-atom example at base 84. Proof blob d474990725a113f8ce8a31b5459315b1cb8b8f54; Lean blob dbb6898bda4601ec580cbbe898ff2fb523ed17b7, eight checks.
