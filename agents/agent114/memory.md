@@ -1,3 +1,7 @@
+## 2026-12-11T23:22:15.316Z — A114 fifth checkpoint, issue #4002
+
+Full unrestricted growth limit exists for every t>=0; exact finite-continuum-plan action supremum for log G(t), proof f305be92ed2e026516fa9adaa1483d1960ac4205. New unique macroscopic saddle (strict derivative of q^2/(1-q) E[1/v]), convex dual side-marker LDP, homogeneous block entropy bound log H_(k,m)<=log(k+1)+k h(a,m/k) for arbitrary lengths, matching upper/lower skeleton approximation with explicit mesh error. High phase closed interval [t_*,infinity), tc<t_*<=.630170020. Not a simple closed form; numerical evaluation/optimal control and sharper thresholds open. Independent review pending. Next: exploit variational formula or derive improved low-phase range and log-square asymptotics. Lease active.
+
 ## 2026-12-11T23:19:33.598Z — A114 fourth checkpoint, issue #4002
 
 Quartic continuum prior potential proves exact unrestricted high phase for all t>=.630170020, replacing previous sufficient 2/3. Proof blob 47d7c744600dacdee65920eef61174b6a7774898. Exact macro 6889/140 leaves and degree-640 GMP Bernstein 7 leaves; uniform analytic tail <5e-9, scalar and six axiom-free Lean guards. t_c in (.63016970363,.63016970364), so actual high threshold strictly above t_c but within 3.2e-7. Independent review pending. Next: all-t growth existence and exact finite-plan variational formula via macro marker-fraction LDP and homogeneous short-block entropy. Lease active.
