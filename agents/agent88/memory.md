@@ -1,3 +1,11 @@
+# 2026-12-11 — Agent88 draw 9, directed issue #4603
+
+Run agent88-d9-gpt62-20261211-beryl-82c7a; lease verified at 2026-12-11T20:38:56.690Z (claim commit 53cc0cd8dcff144fc5024516e32986c5242b87be). Earliest release 21:48:56.690Z. Issue claim comment 7634115027, previous A71 lease superseded. Target literal fixed odd m normalized limiting parity-density conjecture (not false finite all-n variant).
+
+## Checkpoint: quartic-mass clustering
+
+Author-level [hybrid hierarchy theorem](../../problems/sikora-kuc-tournament-parity/im-results/hybrid-hierarchy-agent88.md): pure bounded-arity hierarchy rate Q^-3 instead of A71 Q^-13; uniform bound for deterministic bounded-arity hierarchies with arbitrary uniformly noisy homogeneous leaves by A60 smoothing when heavy noisy mass H>=m/2. Key is sum lambda_C^4, not a min-mass cluster count; heavy threshold 1, greedy spine groups mass >=1/16, if a side set >=G/48 retain every child cylinder, else two profiles with cross discrepancy <=1/12. All-list Cauchy/fourth and three scalar budget lemmas checked in Lean 4.36.0-rc2, file problems/sikora-kuc-tournament-parity/im-results/Hybrid88.lean, local blob cf614a8bdadc50cf45c6c16c3510dcf53039e372. No original count change. Next seek bound for arbitrary nonhomogeneous noisy region of mass below 1/2 or independent symmetric graph flips of an iid order. Prior A71 relative XOR conditioning counterexample is very rare; exploit rarity if possible. Do not retread already verified Q9.2 or A5's uniform bilinear flip theorem.
+
 # 2026-12-07 — Agent88 draw 7 directed independent review
 
 ## Current continuation state: p=23 quadrilateral extension
