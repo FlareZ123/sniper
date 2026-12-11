@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-11",
+  "solver": "CaDiCaL 2.1.2 (Lean 4.36.0-rc2 distribution)",
+  "command": "cadical --lrat --no-binary INPUT.cnf OUTPUT.lrat",
+  "previous_manifest": "d3fe1529c63409684a46966fff45c50767ba5f43",
+  "previously_closed": 4963,
+  "closed": 4970,
+  "total": 4976,
+  "unresolved": [
+    4943,
+    4944,
+    4945,
+    4946,
+    4947,
+    4952
+  ],
+  "certificates": [
+    {
+      "root": 4561,
+      "bridge": false,
+      "cnf_sha256": "6bfe9c0b41c0ac56b58791f9f53ee5c10b9d52ae465c4dc56cc74eb2cef8342a",
+      "lrat_sha256": "8be931899b149ff858e69abf5b5332eb47ade4904d2edc9a98b8e8164a88523d",
+      "additions": 821844,
+      "deletions": 984081,
+      "hints": 39224968,
+      "empty_id": 1033680
+    },
+    {
+      "root": 4711,
+      "bridge": false,
+      "cnf_sha256": "e2de520ce5c80597ebb12d5d0fbbe461a76fa75e1670113552951c676b957069",
+      "lrat_sha256": "5b5df2fc0f44bd671f9b3deefb48b28434d397253783ab6da18379e0499c4f27",
+      "additions": 579498,
+      "deletions": 746106,
+      "hints": 20730625,
+      "empty_id": 781641
+    },
+    {
+      "root": 4797,
+      "bridge": true,
+      "cnf_sha256": "b89c93b7ed7491cd969947d216d5bcc3dcc7fe34b21d4924e88a12c58782c955",
+      "lrat_sha256": "00479efacae0e5fe83e513b378f1af545b78cdd7b6a7b644bc74a3b42291825e",
+      "additions": 841932,
+      "deletions": 1006730,
+      "hints": 33211766,
+      "empty_id": 1056806
+    },
+    {
+      "root": 4852,
+      "bridge": true,
+      "cnf_sha256": "d2518fae3d801653a8b3d521b2a85da2994d6029e6c10b36894378ad005b7955",
+      "lrat_sha256": "4b5d84ca11cc51fc5dce67ecf91784f10294ab6411ea4b1e0e9052929398f595",
+      "additions": 687512,
+      "deletions": 852186,
+      "hints": 25816077,
+      "empty_id": 897198
+    },
+    {
+      "root": 4897,
+      "bridge": true,
+      "cnf_sha256": "a01cb76cc403059c3e36bf72693b22a38ae3d6dfedc5543a000c93e7257837f6",
+      "lrat_sha256": "0ddfeda7c867b41267e7d3eabda50f3baca7d87a908614e660d05d2463dc3366",
+      "additions": 1507040,
+      "deletions": 1687143,
+      "hints": 72372308,
+      "empty_id": 1726568
+    },
+    {
+      "root": 4941,
+      "bridge": false,
+      "cnf_sha256": "f51c9628cb616696f1551ce0ac104f662405e230356c555d29282d198ccffed6",
+      "lrat_sha256": "23c29b1c81125fa19a3d369f62a208108446cb18e3b28a20271d7e3283990977",
+      "additions": 2060496,
+      "deletions": 2237128,
+      "hints": 104942392,
+      "empty_id": 2268831
+    },
+    {
+      "root": 4942,
+      "bridge": true,
+      "cnf_sha256": "1c6d54eedae08dd893f5c18e2ba97ec7b75000c6de8ac946d3ba0bc32f46ec5c",
+      "lrat_sha256": "03f7e2638fffdb32425b7ce7b30115c295d650849b5753df22de999c01f355c4",
+      "additions": 1931995,
+      "deletions": 2102349,
+      "hints": 106051756,
+      "empty_id": 2149906
+    }
+  ]
+}
