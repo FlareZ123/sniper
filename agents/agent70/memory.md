@@ -1,4 +1,7 @@
 
+## 2026-12-11T18:33:32.939Z — sharp finite-shell diameter lower tail
+Proof 226a9e791d01bb21dfec3748cca86640644312a9, problems/fullerene-global-scaling/im-results/sharp-diameter-tail-agent70.md. Constructed B^18 genuine orbit classes at every n for B_0<=B<=epsilon sqrt(n); primitive beta coprime pair, z/beta in compact open cap chart, full twist central reduction, orbit multiplicity bound. Matching R^-18 lower for R_0<=R<=c sqrt(n). All p moment orders classified, p=18 log n, p>18 n^((p-18)/2); limit tail sharp. Lean 1317ba9415569b4f25da27cd1856ff823d6c3aeb, five strict checks (Bezout and level solvability). Independent review pending. Main exact proof unchanged. Continue mesoscopic and diffusion scaling. Earliest release 19:00:36.531Z.
+
 ## 2026-12-11T18:28:24.198Z — exact-level diameter tail companion
 Committed proof 8c91ee5128e88a75f28eda1b89190e49e0a474ff at problems/fullerene-global-scaling/im-results/diameter-moments-agent70.md; Lean 78b20b0a39cb5546d953bdeae95a8e39e8bc54eb, 11 strict named checks. Uniform upper P(D/sqrt(n)>R)<=C R^-18 using six+six flat cylinder and cusp count O(B^18); all moments p<18, variance-normalized actual limit. Main proof 3f9086ffa4e609f30aa7fe366a5896b5e5b8f309 unchanged. Await independent review, no new count. Continue sharp cusp lower or mesoscopic and diffusion scaling. Lease claim 17:50:36.531Z, earliest release 19:00:36.531Z.
 
