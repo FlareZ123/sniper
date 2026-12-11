@@ -8,6 +8,8 @@ The original paper, *Upper and Lower Bounds for the Mixed Degree-Kirchhoff Index
 
 [Threshold-free strengthening](im-results/finite-bound-stability-agent11.md) improves the global error to O(n^3) (explicit upper n^4/48+(8/3)n^3), gives quantitative O(n)-edit stability for O(n^3)-near-extremal graphs, and determines the sharp leading coefficient for every fixed positive power of the degree ratio. These are companion results, pending independent review.
 
+[Cubic refinement and family optimum](im-results/cubic-broom-director.md) (Director, author level): the maximum within the clique–path–star family is `n^4/48 + (25/1296)n^3 + O(n^2)`, with all maximizing size triples within O(1) of `(n/2,n/3,n/6)`. This gives the same unrestricted liminf cubic lower coefficient; an unrestricted matching upper bound is not established. Exact pairwise formula and [standard-library checker](sims/mixed_cubic_director.py), 1,452 exact comparisons and 100 balanced identities. Independent review requested in [#4547](https://github.com/FlareZ123/sniper/issues/4547). No extra original count.
+
 [Exact rational illustration](sims/mixed_kirchhoff11.py): at order 18 the clique–path–star graph has index 851201/324 and the best lollipop has 195203/81, gap 869/4. The analytic proof does not depend on this check. Primary indexed text and mirror agree; page screenshot access failed; scoped author search found no prior resolution, independent source and novelty review requested.
 
-[Candidate record](../../results/records/mixed-degree-kirchhoff-extremum.md). Further questions: sharp second-order coefficient and exact finite-order extremizers.
+[Candidate record](../../results/records/mixed-degree-kirchhoff-extremum.md). Further questions: sharp unrestricted second-order coefficient (at least 25/1296) and exact finite-order extremizers.
