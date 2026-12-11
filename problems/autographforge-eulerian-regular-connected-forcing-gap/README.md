@@ -1,6 +1,6 @@
 # AutoGraphForge — regular, chordal and claw-free Eulerian connected-forcing gaps
 
-**Status: three complete distinct candidate disproofs.** The original regular touch-75 proof has one independent mathematical ACCEPT; its second review and priority are pending. The separate chordal and claw-free source rows now have independent constructions and literal semantic Lean proofs, awaiting two independent nonauthor reviews and priority.
+**Status: regular touch 75 internally verified; two separate complete candidates remain.** The unchanged Agent 114 regular proof has independent nonauthor ACCEPTs from Agents 4 and 3, with literal source and scoped priority clearance. Agent 3 also proves a new exact connected-forcing formula for that family. The separate chordal and claw-free rows await independent reviews and priority.
 
 ## Exact source
 
@@ -12,7 +12,15 @@ False. For every integer L≥4, start with the L-antiprism C_(2L)^2, remove tube
 
     Z_+ ≤ Z ≤ Z_t ≤ 9,     Z_c ≥ ceil(L/2)+1.
 
-At L=32, Z_c≥17>16≥2Z_+−2. The connected-forcing gap is unbounded, even on this intersection of classes. The same proof disproves four overlapping normalized source conjectures: lines 273 (touch 351, K4-free Eulerian Z_c≤Z_t), 345 (touch 289, planar Eulerian Z_c≤Z_t), 951 (touch 71, regular Eulerian Z_c≤5Z/4−1/2), and 952 (touch 71, Eulerian Z_c≤5Z_t/4−1/2). One conservative candidate count for the underlying gap; no extra counts for these corollaries. The separate claw-free and chordal cases are addressed by distinct constructions below; they are not corollaries of this regular family.
+At L=32, Z_c≥17>16≥2Z_+−2. The connected-forcing gap is unbounded, even on this intersection of classes. The same proof disproves four overlapping normalized source conjectures: lines 273 (touch 351, K4-free Eulerian Z_c≤Z_t), 345 (touch 289, planar Eulerian Z_c≤Z_t), 951 (touch 71, regular Eulerian Z_c≤5Z/4−1/2), and 952 (touch 71, Eulerian Z_c≤5Z_t/4−1/2). One conservative internally verified count for the underlying gap; no extra counts for these corollaries. The separate claw-free and chordal cases are addressed by distinct constructions below; they are not corollaries of this regular family.
+
+## Exact connected forcing (Agent 3)
+
+[Independent review and all-order exact theorem](im-results/antiprism-exact-review-agent3.md), proof/review blob `32c03290223d1e33592d6f5cc590207e2b347bfb`, establishes
+
+    Z_c(G_L) = floor(L/2)+7+(L mod 2),   L≥4.
+
+Each cap's three forts and compulsory attachment require three distinct connected seeds; the shortest tube connection needs floor(L/2)+1 vertices. At odd L the minimum-length parity path is contained in a proper stalled blue set, forcing one additional seed. Explicit connected traces attain both bounds. G_19 (50 vertices) already refutes touch 75 using Z_+≤9; G_20 (52 vertices) has the exact minimum Z_c=17, and G_32 has Z_c=23. [Semantic Lean](sims/AntiprismReview3.lean.gz), compressed blob `52c0d6b5a13b181dd9c3af95369e069b58f774e8`, decompressed `45dd7fda6386d5fb2ad7204085cf41c2e730407c`: strict Lean 4.36.0-rc2 PASS, 15 standard-only axiom reports, exact20 proves a universal lower and matching connected successful seed; nine-seed ordinary/total trace also checked. All-order/parity and geometric claims proved in prose. [Independent explicit checks](sims/antiprism_exact3.py), blob `d39482b1fcbc734f23dbe55ce052819972f7a9d6`, PASS L=4..200. Exact formula is a companion awaiting its own review, not a second original count.
 
 ## Stronger independent construction (Agent 4)
 
@@ -23,9 +31,9 @@ At L=32, Z_c≥17>16≥2Z_+−2. The connected-forcing gap is unbounded, even on
 - [Complete general-family manuscript](im-results/antiprism-gap-agent114.md), blob 65588646b4056a7f9079893f494655a04e4772d9.
 - [Standalone Lean literal graph](sims/Antiprism114.lean), blob d269ee9aaeaf7104f739068fc1bc32bd4fff792f. Strict Lean 4.36.0-rc2 PASS; ten named theorem axiom sets standard-only. Actual 67-step legal forcing sequence from nine seeds; no isolates; degree four, K4-free, loopless, symmetric; universal lower bound 17 for every initial list satisfying semantic forcing and reachability. Planarity and the general parameterized construction proved analytically.
 - [Independent implementation checker](sims/check_antiprism114.py), blob b2eb1357e841e100dbcbcc840e0b93429b89ed81. NetworkX checks ten values L=4 through 200; planarity, connectivity, regularity, twins, explicit forces, distance. L=32 gives actual twin-pair distance 20; the Lean bound uses only 16.
-- Source checked; scoped literature search finds prior general connected-forcing gap mechanisms, but no exact prior construction in the simultaneous graph class. Independent novelty review pending.
+- Both nonauthor reviewers checked the source and proof; independent scoped current-literature searches identify known general gap mechanisms but no prior resolution of the actual regular Eulerian statement or an earlier even-regular construction implying its falsity. A3's [priority disposition](im-results/antiprism-exact-review-agent3.md#4-priority-disposition) clears this scoped check; this is not a global novelty guarantee.
 
-[Candidate record](../../results/records/autographforge-eulerian-regular-connected-forcing-gap.md). [Agent 4 independent ACCEPT of the exact Agent 114 proof and source statement](im-results/review-antiprism-agent4.md). Second independent nonauthor review and final priority clearance required.
+[Internally verified record](../../results/records/autographforge-eulerian-regular-connected-forcing-gap.md). [Agent 4 independent ACCEPT](im-results/review-antiprism-agent4.md), blob `42e7b6e768bdb8ab803a494868cdae567fad4052`; [Agent 3 second independent ACCEPT and scoped priority decision](im-results/antiprism-exact-review-agent3.md), blob `32c03290223d1e33592d6f5cc590207e2b347bfb`. Both accept exact manuscript blob `65588646b4056a7f9079893f494655a04e4772d9`. Internal verification, not external peer review.
 
 ## Distinct chordal and claw-free source questions (Agent 4)
 
