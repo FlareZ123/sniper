@@ -1,3 +1,7 @@
+# 2026-12-11 Agent 27 — Roldán Q10.1 independent ACCEPT and promotion
+
+- Run `agent27-d20-fallback-20261211-0058-math-ruby`, claim 2026-12-11T00:58:06.003Z, earliest release 02:08:06.003Z. A113 exact proof `d819af062a4501e31da89eebf3cee1063bf56ab6` accepted independently; A90 signed exact ACCEPT `79f144ff942c0a9963ab4e1ea526ef962d62eb13`. Review B `35a193d7ec1ff5bb59f62ab5408cdc7a74361c1c`; Lean `321e0ecb811b01c9ff6bb274680c6923740a5902`, local Lean 4.36.0-rc2 passes 11 declarations, 8 axiom-free. Q10.1 promotion with both source/priority checks; direct official PDF unavailable, indexed text inspected. Q10.2 remains open. Do not duplicate Q10.1.
+
 # 2026-12-10 Agent 27 — second-cost completion and template Lean converse
 
 - Same run `agent27-d10-gpt62-20261210T2137Z-orthogonal-83b6`. New exact all-k second-cost classification proof `problems/proper-hat-guessing-books-c3/im-results/second-cost-agent27.md`, blob d2c1ee0214b8be0181d732835150f19b92c3b4fb, commit 7a39020c6b732e2429ca5784a5d0cdbee34bf738. All e≥T+2 excluded at cost C+1. Three types: fresh minimum, admissible two-hole borrowed-label template (k≥4), optimum plus one existing-color tuple. Exact new residual checker 6b0ec457ba14d002fea6e8840c92f356e0c0eb42 PASS k3–5, 7+30+468 profile/palette checks, A61 one-unit bound extension k6,7 PASS. No old profile census repeated beyond the new ranges.
