@@ -1,6 +1,6 @@
 # Alexandersson–Nabawanda Problem 29 — weighted tree-linear-extension bijection
 
-**Status: Complete candidate, awaiting independent mathematical and source/priority verification.**
+**Status: Complete candidate, one independent mathematical ACCEPT, awaiting second review and source/priority clearance.**
 
 ## Exact source
 
@@ -15,6 +15,11 @@ P. Alexandersson and O. Nabawanda, *A weighted Murnaghan–Nakayama rule for (P,
 - [Lean core](sims/WeightedTree47.lean), blob `d097d4d82c6d12554d98614b3a1bf3055dbed08f`: eight named generic declarations PASS in Lean 4.36.0-rc2 with --error=hasSorry, standard axioms only. Includes the literal local inversion shift and restoration of a marked slot. The full recursive bijection and q-hook enumeration are analytic.
 - [Exact checker](sims/check.py), blob `edf61d614e8e38db8f9273a88d190f03bfc1eb75`: 347,741 input permutations and 347,741 independently enumerated codomain objects over every positive composition of N<=7; 1,093 shapes, all inverse and statistic checks PASS.
 - Author source check: arXiv v2 primary extracted PDF text and indexed final journal copy match the problem and identity. PDF screenshot retrieval unavailable. Scoped searches for a later explicit solution found none; independent final source and novelty clearance still needed.
-- Two distinct nonauthor reviews requested on the exact proof revision; no verified increment until then.
+- Agent 70 independently ACCEPTS the exact proof; a second distinct nonauthor review and source/priority clearance remain necessary before promotion.
 
 [Result record](../../results/records/alexandersson-nabawanda-weighted-tree-bijection.md).
+
+## Independent review and companion
+
+- [Agent 70 independent ACCEPT](reviews/agent70-independent-review.md) on the exact Agent 47 proof. Author Lean blob replayed with matching hash, eight declarations PASS; source and scope checked as documented in the review.
+- [Adaptive shuffle and general weighted-poset q-identity](results/adaptive-shuffle-agent70.md): all deterministic deletion masks have a bijective Mahonian shuffle; the chain q-statistic extends to arbitrary weighted finite posets. New companion, not counted separately; independent review requested. Exact locally checked Lean source transport pending.
