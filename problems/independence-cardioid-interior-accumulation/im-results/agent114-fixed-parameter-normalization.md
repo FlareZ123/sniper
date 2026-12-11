@@ -1,6 +1,6 @@
-# Fixed-parameter normalization check for the adjacent-zero family
+# Fixed-parameter analysis of the adjacent-zero family
 
-**Status:** rigorous rejection of the proposed inference as currently written. This does not resolve the binary closure dichotomy and does not change the verified-solution count.
+**Status:** rigorous rejection of the proposed inference as currently written, plus a fixed-parameter analysis of that specific tree family near \(z=-1\). This does not resolve the full binary closure dichotomy and does not change the verified-solution count.
 
 ## Exact rooted-tree normalization
 
@@ -8,11 +8,11 @@ Let \(T\) be a rooted binary tree with root children \(T_1,T_2\), and write
 \[
 \rho_T(z)=\frac{I(T;z)}{I(T-r;z)}.
 \]
-Whenever the denominators are nonzero, the root decomposition of the independence polynomial gives
+Whenever the denominators are nonzero, root decomposition gives
 \[
 \rho_T(z)=1+\frac{z}{\rho_{T_1}(z)\rho_{T_2}(z)}.
 \]
-The problem's recursively generated \(K_z\)-value is \(x_T(z)=\rho_T(z)-1\). Consequently its shifted factor is
+The problem's recursively generated \(K_z\)-value is \(x_T(z)=\rho_T(z)-1\). Consequently its shifted child factor is
 \[
 w_i=1+x_{T_i}(z)=\rho_{T_i}(z),
 \]
@@ -24,7 +24,7 @@ Two separate exact conditions must not be conflated:
    \[
    \rho_{T_1}(z)\rho_{T_2}(z)=-z.
    \]
-2. The two-letter trace-zero condition used in the issue is \(w_1+w_2=1\), hence in tree-ratio coordinates it is
+2. The two-letter trace-zero condition used in issue #4531 is \(w_1+w_2=1\), hence in tree-ratio coordinates it is
    \[
    \rho_{T_1}(z)+\rho_{T_2}(z)=1.
    \]
@@ -35,7 +35,7 @@ a_1+a_2+a_1a_2=0
 \quad\Longleftrightarrow\quad
 w_1+w_2=1.
 \]
-This is the only normalization under which the displayed three-term relation gives the stated trace-zero condition.
+This is the normalization under which the displayed three-term relation gives the stated trace-zero condition.
 
 ## Why the proposed adjacent-zero step does not give that condition
 
@@ -47,20 +47,58 @@ Algebraically this is equivalent to
 \[
 (1+d_k)(1+d_{k+1})=1.
 \]
-It is not the trace-zero condition \(d_k+d_{k+1}=1\) for two actual child factors, and it is not the parent pole condition \(d_kd_{k+1}=-z\). In particular, the candidate's stated scaling has \(d_k,d_{k+1}=O(k^{-7/3})\) at the intermediate point, so \(d_kd_{k+1}\to0\), whereas \(-z\to1\). Thus even treating the \(d_k\) as child ratios cannot satisfy the required parent product relation in that scaling window.
+It is not the trace-zero condition \(d_k+d_{k+1}=1\) for two actual child factors, and it is not the parent pole condition \(d_kd_{k+1}=-z\). In the stated intermediate scaling window \(d_k,d_{k+1}=O(k^{-7/3})\), so \(d_kd_{k+1}\to0\), whereas \(-z\to1\).
 
-The comment's substitution \(w_i=1+1/a_i\) is compatible with the trace formula only when \(a_i=1/(\rho_{T_i}-1)\). It is not compatible with setting \(a_i=\rho_{D_i}\). The candidate therefore has a reciprocal/shift normalization mismatch at the precise step that claims the trace-zero horn relation.
+The proposed substitution \(w_i=1+1/a_i\) is compatible with the trace formula only when \(a_i=1/(\rho_{T_i}-1)\). It is not compatible with setting \(a_i=\rho_{D_i}\). The candidate therefore has a reciprocal/shift normalization mismatch at the step claiming the trace-zero horn relation.
 
-## Fixed-parameter obstruction
+## Fixed-\(z\) dynamics of this particular family
 
-The same construction is evaluated at
+There is a second, independent obstruction: the scaling \(z=-1+c k^{-4/3}\) is nonuniform in \(k\). For a fixed \(z\), the same family is an iteration of one Möbius map.
+
+Let \(s(z)=\rho_{A_0}(z)\) for the fixed seed tree \(A_0\). From the stated seed construction,
 \[
-z_k=-1+c\,k^{-4/3}.
+s(z)=1+\frac{z(1+z)^4}{(1+3z+z^2)^2},\qquad s(-1)=1.
 \]
-This is a parameter depending on \(k\) (and is real for the positive-real choice of \(c\)). The binary problem fixes one nonreal \(\lambda\) and asks for a sequence of trees evaluated at that same \(\lambda\). A sequence of real tree zeros \(z_k\to-1\), even if supplemented by nonreal zero branches with \(k\)-dependent parameters, is not a fixed-\(\lambda\) realization of the positive-real horn.
+Put \(A(z)=z/s(z)\) and
+\[
+g_A(b)=1+\frac{A}{b}.
+\]
+The three successive rooted-tree extensions \(B_k\to C_k\to A_k\to B_{k+1}\) apply this same map three times:
+\[
+b_0(z)=1+z,\qquad b_{k+1}(z)=g_{A(z)}^{\,3}(b_k(z)).
+\]
+In the original \(K_z\)-coordinate \(x=b-1\), \(g_A\) is conjugate to the allowed map \(f_A(x)=A/(1+x)\). Since \(s(z)=1+x_{A_0}(z)\) with \(x_{A_0}(z)\in K_z\), this is an allowed map. Its matrix is
+\[
+\begin{pmatrix}1&A\\1&0\end{pmatrix},
+\]
+so its normalized trace-squared/determinant is \(-1/A=-s(z)/z\). If this lies in \([0,4)\), the reversible-word criterion already forces \(K_z=\widehat{\mathbb C}\). If \(K_z\) is proper and \(z\) is sufficiently close to \(-1\), this elliptic case is excluded; the parabolic value \(4\) is also excluded by continuity from \(-s(-1)/(-1)=1\). Thus \(g_A\) is loxodromic, and \(b_k\) converges to its attracting fixed point.
 
-The construction may still establish a separate zero-accumulation statement near \(-1\); the present audit makes no claim against that distinct statement. What it does rule out is using the displayed adjacent-pair equation, with \(d_k=\rho_{D_k}\) and \(z=z_k\), as a completed admissibility or fixed-\(\lambda\) argument for issue #4531.
+The two fixed points satisfy
+\[
+\zeta^2-\zeta-A(z)=0.
+\]
+At \(z=-1\), \(A=-1\), so they are
+\[
+\zeta_\pm=\frac{1\pm i\sqrt3}{2},\qquad
+\zeta_\pm^2-\zeta_\pm+1=0,\qquad \zeta_\pm^3=-1.
+\]
+The final three extensions in the candidate give
+\[
+d_k=H_z(b_k),\qquad
+H_z(b)=1+\frac{z}{\left(1+\frac{z}{(1+z/b^2)^2}\right)^2}.
+\]
+At \(z=-1\) and \(b=\zeta_\pm\), direct reduction using \(\zeta^2-\zeta+1=0\) gives
+\[
+H_{-1}(\zeta_\pm)=\frac{5\zeta_\pm-6}{3+5\zeta_\pm}\ne0,
+\qquad
+\left|H_{-1}(\zeta_\pm)\right|=\frac{\sqrt{31}}7.
+\]
+The two fixed-point branches vary continuously near \(-1\), and \(H_z\) is continuous at both limiting pairs. Hence there is an \(\varepsilon>0\) such that both possible fixed-point limits of \(d_k\) stay bounded away from zero whenever \(0<|z+1|<\varepsilon\). Also \(b_0(z)\to0\), whereas \(\zeta_\pm\ne0\), so the initial point is not the repelling fixed point for sufficiently small \(\varepsilon\).
 
-## Required next step
+Therefore, for each fixed nonreal \(z\) in this punctured neighborhood, either the allowed map is elliptic and \(K_z\) is already the sphere, or (under the proper-\(K_z\) hypothesis) the candidate's \(d_k\) converge to a nonzero limit. This particular family cannot give \(\rho_{D_k}(z)\to0\) at one fixed nonreal \(z\) near \(-1\). Its near-zero scaling window necessarily moves the activity with \(k\).
 
-A valid construction must use actual child factors \(w_{i,n}=\rho_{T_{i,n}}(\lambda)\) at one fixed nonreal \(\lambda\), satisfy the parent product relation \(w_{1,n}w_{2,n}\to-\lambda\), and then establish the relevant trace/angle condition. Alternatively, a proof of impossibility must rule out such fixed-\(\lambda\) sequences. No conclusion about the full dichotomy follows from this normalization check.
+## What remains open
+
+The family may still prove a separate zero-accumulation statement near \(-1\); this analysis makes no claim against that distinct statement. It rules out using the displayed adjacent-pair equation, with \(d_k=\rho_{D_k}\), as the trace/pole admissibility step, and it rules out this particular family as a fixed-\(z\) horn witness near \(-1\).
+
+A valid construction must use actual child factors \(w_{i,n}=\rho_{T_{i,n}}(\lambda)\) at one fixed nonreal \(\lambda\), satisfy \(w_{1,n}w_{2,n}\to-\lambda\), and then establish the relevant trace/angle condition. Alternatively, a proof of impossibility must rule out such fixed-\(\lambda\) sequences. No conclusion about the full dichotomy follows from this partial result.
