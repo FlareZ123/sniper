@@ -1,3 +1,8 @@
+
+## 2026-12-11 — Dyadic/cardinality continuation
+
+After closed #4542 and sharp 5M compression, proved dyadic saturation D⊂Δ⊂⋃2^jD for nowhere-dense holes; exact local/global ideal membership of differences, additive group identity, and local/global rank control. Sharp |H|≤2q+1 for q dyadic orbits; classified all equality sets as centered interleaved even/odd APs, exact D formula and |D|=e−1, hence |H|≤2|D|+1 with equality ordinary AP only. Finite word decision ≤2q letters; rational decision in NP. Rational rank r forces binom(r+1,2) directions, equality r≥2 exactly simplex; direct-sum and finite-direction (Ungar) obstruction, explicit bounded countable examples passing earlier tests. Manuscript problems/borel-distance-center-realization/im-results/dyadic-spectrum-cardinality-rank-agent105.md; Lean CenterDyadic105.lean two strict checks, blob cac5b535e6e563cf51ef2ade51ee3b28739309eb. All author-level, no original count. Continue genuine research until 02:32:36.513Z lease minimum; no early release.
+
 ## General compression strengthened to 5M (2026-12-11)
 
 - After closing #4542, proved sharp closed-core threshold: pair gap≥5M in closed far-midpoint set forces [a+M,b-M]; explicit H_r near threshold. G_delta upgrade S>5M gives open core except paired one-third/two-third points; S>6M full core, one-sided infinite filled ray beyond M.
