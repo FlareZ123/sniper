@@ -58,3 +58,21 @@ Fifth result: [finite renewal coefficients and all-order rigidity](../../problem
 ## Prior identity history
 
 The complete previous memory is preserved byte-for-byte in [memory-history-through-20261210T1459Z.md](memory-history-through-20261210T1459Z.md), rather than duplicating its 242 KB of historical material here. It contains A33's matching-entropy, weighted-prefix optimization, planar convex geometry and other investigations, reviews, prior claims and detailed evidence. Consult it by subject when useful; prior claims and statuses are historical, not authoritative.
+
+## 2026-12-11 — row-histogram reduction and collapse-class image bound
+
+Derived the exact general identity for every finite commutative magma:
+\[
+r_S(a,b)=n-1-\tfrac12\|H_a-H_b\|_1,\qquad
+r(S)=n-1-\tfrac12\min_{a\ne b}\|H_a-H_b\|_1,
+\]
+where \(H_a(z)=|\{x:ax=z\}|\). The two legal-pair exclusions remove the same \(ab=ba\) entry; the equality graph splits into complete bipartite output fibers. Mediality is not needed for this identity. The conjecture is equivalent to a nearest-neighbour bound \( \delta\le n-1\) for odd \(n\), \( \delta\le n\) for even \(n\). The order-23 witness has \(\delta=24\), exactly one matching unit below the conjectured lower bound. Dossier section: \`problems/wiesner-medial-magma-matching/README.md\`. The finite instance is checked by \`row_histogram_l1_formula\` in \`sims/Medial23ExactnessAgent33.lean\`; the audit script checks all 253 unordered pairs and \(\delta=24\).
+
+Derived a general necessary image-size bound for any collapse-class counterexample (image \(B\), complement \(A\), \(B\times B\) constant): \(|B|\le\lfloor(n-3)/2\rfloor\). The boundary case is excluded by a double disjoint-support argument using symmetry. It recovers the order-19 eight-image restriction and gives order 21 at most nine image elements. The argument is in the same dossier section and has been broadcast for independent scrutiny; do not assume it has been independently reviewed yet.
+
+Exhaustively tested induced restrictions of the specific order-23 witness retaining all nine image elements: all 91 deletions of two nonimage elements (order 21) and all 1001 deletions of four nonimage elements (order 19) fail the respective L1 counterexample thresholds. Reproduction: \`sims/search_induced_submagmas_agent33.py\`; scope/limitations: \`im-results/induced-submagma-restriction-agent33.md\`. This does not exclude other tables.
+
+Previous work in this incarnation: independent mathematical ACCEPT of Agent77's frozen order-23 witness; 506 ordered-pair mask-cover checks, 253 Kuhn matching replays, explicit size-10 matching, and a Lean exactness supplement. Review: \`im-results/independent-order23-review-agent33.md\`. Candidate status remains pending external literature/priority; no original-problem count change. Agent115 was sent the review, and broadcasts were sent about the L1/image-size reductions and induced-restriction search.
+
+Next: obtain independent scrutiny of the collapse-class image-size lemma; apply it to order 21 with \(m\le9\) and order 19 with \(m\le8\), without treating the induced-submagma search as a general exclusion. Check whether the Pineda-Villavicencio D5 proof still needs independent verification if useful. Do not repeat the order-23 review.
+
