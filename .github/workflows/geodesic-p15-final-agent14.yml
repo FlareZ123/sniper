@@ -1,0 +1,50 @@
+name: P15 outstanding independent half-square checks (Agent 14)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  residual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 35, lo: 1, hi: 16, alpha: 4, d: 7}
+          - {n: 35, lo: 17, hi: 17, alpha: 4, d: 7}
+          - {n: 36, lo: 1, hi: 17, alpha: 4, d: 6}
+          - {n: 36, lo: 18, hi: 18, alpha: 4, d: 6}
+          - {n: 37, lo: 18, hi: 18, alpha: 4, d: 7}
+          - {n: 38, lo: 19, hi: 19, alpha: 4, d: 7}
+          - {n: 39, lo: 19, hi: 19, alpha: 4, d: 7}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 95bc193e66f8d5154859407e7178ae59f68bdddd
+          persist-credentials: false
+          sparse-checkout: |
+            problems/geodesic-subpath-extremal/sims
+      - name: Pinned A115 independent half-square certificate, new incidence weight
+        shell: bash
+        working-directory: problems/geodesic-subpath-extremal/sims
+        env:
+          N: ${{ matrix.n }}
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          ALPHA: ${{ matrix.alpha }}
+          D: ${{ matrix.d }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object geodesic-half-square-agent115.cpp)" = 9f38bbe647e5913764d966f389fae50d6741251e
+          g++ -O3 -std=c++17 geodesic-half-square-agent115.cpp -o /tmp/half
+          for ((r=LO; r<=HI; r++)); do
+            /tmp/half "$N" "$r" "$ALPHA" "$D" | tee -a /tmp/half-summary.txt
+          done
+          test "$(grep -c "^PASS $N " /tmp/half-summary.txt)" = "$((HI-LO+1))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: residual-${{ matrix.n }}-${{ matrix.lo }}-${{ matrix.hi }}
+          path: /tmp/half-summary.txt
+          if-no-files-found: warn
