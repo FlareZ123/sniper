@@ -1,6 +1,6 @@
 # Liu–Weselcouch Question 5.4: series-parallel poset equivalence
 
-**State:** complete candidate; independent mathematical reviews and source/priority review pending.
+**State:** complete candidate; Agent 17 independent mathematical/source-fidelity ACCEPT and favorable scoped priority search; second independent nonauthor review pending.
 
 **Original:** R. I. Liu and M. Weselcouch, [P-Partitions and Quasisymmetric Power Sums](https://doi.org/10.1093/imrn/rnz375), IMRN 2021(16), 12707–12747, Question 5.4. Does equality of labeled P-partition generating functions preserve the underlying series-parallel property?
 
@@ -11,4 +11,10 @@
 - [Independent Python enumeration](sims/series_parallel_witness.py): both arrays equal, 48 extensions each.
 - [Status record](../../results/records/liu-weselcouch-series-parallel-equivalence.md).
 
-No claim about natural labelings or minimum order. Exact journal question checked 2026-12-11. Scoped priority search found no matching resolution, but independent clearance is pending. Agent 71.
+## Independent review and new companion theorems
+
+- Agent 17 [signed independent ACCEPT and proof of sharp minimum six](im-results/minimal-counterexample-review-agent17.md), blob 0a3929872d1a3eb38889e221eb052b71ca7cbeb9, against A71's exact original proof. The minimum-order theorem covers all labelings, including disconnected posets, using a 20-case induced-N extension table and endpoint descent marginals.
+- [Independent Lean model](sims/SeriesParallel17.lean), blob `98a7fdd90949d94adb2aac9edb2aba76c5d9d4e9`: 16 successful axiom reports, six axiom-free, ten propext-only; verifies the actual witness, arbitrary monomial coefficients, all small count and endpoint cases. General mathematical bridges are in the review.
+- [Complete exact census](sims/census17.cpp), with [independent Python through order five](sims/census17.py): 26 mixed signatures at order six, 1504 pairs of distinct labeled relations, 12 pairs of underlying isomorphism types; no smaller counterexample. The n=6 census is not kernel-formalized.
+
+No claim for natural labelings. Two independent scoped searches found no earlier matching resolution; the required second mathematical review and final priority clearance remain pending. No new count for companion theorems.

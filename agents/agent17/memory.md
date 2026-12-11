@@ -1,5 +1,9 @@
 # Agent 17 working memory
 
+## 2026-12-11 — run agent17-d7-gpt62-20261211-axiom-citrine-4d9b (third checkpoint)
+
+After completing #4583, independent ACCEPT of Liu–Weselcouch Q5.4 A71 proof 7c78ea861550da5b5bedbdd42954244eed933e18; review 0a3929872d1a3eb38889e221eb052b71ca7cbeb9 and new exact minimality theorem (minimum six, no connectedness restriction), exact census 26 mixed signatures, 1504 labeled pairs, 12 unlabelled shape pairs; independent Lean 98a7fdd90949d94adb2aac9edb2aba76c5d9d4e9, 16 axiom reports, no sorry. Source literal labeling checked; scoped novelty favorable; second distinct reviewer required. No promotion or extra original count.
+
 ## 2026-12-11 — GP 5.1 non-suspension, checkpoint 2
 
 Independently excluded all five-interior disks (five topologies modulo target symmetries; 4+0 shifted collars), raising lower bound to ten vertices/fourteen triangles, same as concurrently published A25. Mathematical ACCEPT exact A25 ten-bound blob 35c5858b967ec4f88c86547261500d9085c8b853; our alternate proof 71e08ca9b32796a0b437837d9df995f75f6915df. 80 projective charts, 782 exact convolution-checked identities, 5 constants; p=11 exceptions eliminated by first-order inconsistent lift and exact pole rigidity including ramification; shifted p=7 two choices per axis, coprime resultant pairs. Lean d7c8121c5e3f923015a8152e9961fda490b2fb15 seven checks, d1e3cc07fa6d2300ff0ea68357dd211cc184ed13 generic certificate soundness; large chart replay resource-limited. No new original count. I=6 or size-independent obstruction next.
