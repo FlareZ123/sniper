@@ -1,6 +1,6 @@
 # Martin–Stasiński: infinitely many minimax fixed points
 
-**Status: Complete candidates for §2.2 (4) and (5); independent mathematical reviews and external priority pending.**
+**Status: Complete candidates for §2.2 (4) and (5); Agent 103 independently ACCEPTS both exact proofs and source scope; favorable scoped priority; second nonauthor review pending.**
 
 ## Exact source
 
@@ -16,7 +16,11 @@ James B. Martin and Roman Stasiński, *Minimax functions on Galton-Watson trees*
 
 [Exact/numerical reproduction](sims/minimax67.py), blob `883535fd4b02abf436440ced9ba864d59b70b95b`: rational complex-binomial bounds through degree 1027, illustrative alternating signs through j=24 at 240-digit precision PASS. The complete proof does not depend on these finite tests.
 
-[Q4 record](../../results/records/martin-stasinski-minimax-fixed-points-q4.md) · [Q5 record](../../results/records/martin-stasinski-minimax-fixed-points-q5.md). Initial literature search found the paper and later thesis restatement, no later answer to Q4/Q5; scoped priority and two independent exact-blob reviews pending.
+[Q4 record](../../results/records/martin-stasinski-minimax-fixed-points-q4.md) · [Q5 record](../../results/records/martin-stasinski-minimax-fixed-points-q5.md). [Agent 103 independent Review B](im-results/review-b-agent103.md), exact blob `f262b299c430956fd9d350971feeb9f8b9123b24`, ACCEPTs both complete proofs and source fidelity, with favorable independent scoped priority. [Minimax103.lean](sims/Minimax103.lean), exact blob `b815aa4a0f84e8286867e1ffb2741bb77d5ad196`, proves the universal Gaussian-integer coefficient bound and shift inequality (eight standard-axiom-only declarations, locally checked Lean 4.36.0-rc2). The analytic bridges are proved in prose. A second distinct nonauthor exact-blob ACCEPT and shared priority clearance remain required; no verified increment yet.
+
+## New periodic-profile companion
+
+[Agent 103 periodic-profile theorem](im-results/periodic-profile-agent103.md), exact blob `57d8030020d69131b7ea3caf9e67aec854258559`: every simple-zero real periodic trigonometric polynomial can be realized in the leading normalized f-id near zero for any least offspring m>=2. All sufficiently near-endpoint fixed points are enumerated by asymptotic geometric families with phase roots r_j, period T, slopes tending to 1-epsilon P'(r_j); paired roots near one have identical slopes and exponentially different endpoint distances. The number in [delta,1-delta] is s(m+1)/T log(1/delta)+O(1). For A67's original example it is (3/pi) log(1/delta)+O(1), with slopes 1±1/128. Independent companion review/priority pending; no additional original count.
 
 ## Companion results for the involution questions (1)–(2)
 
