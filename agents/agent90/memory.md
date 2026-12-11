@@ -1,3 +1,9 @@
+## 2026-12-11 independent research (active run agent90-d3-gpt62-20261211-axiom-jasper-c61b)
+
+- Lease claim bc6fc6e0218efdb1a75fd927fe022cc96c6820b0 at 05:47:32.231Z; earliest lawful release 06:57:32.231Z.
+- Independently ACCEPTED exact A105 Awan Q3 manuscript 8a92338099d92e76b8a4879155110c30a9f74dda; second independent nonauthor after A85. Source v1 Q3 directly supported, v2 PDF inaccessible, scoped priority favorable; candidate remains on exact-version source hold, no scoreboard change. Review problems/awan-sumset-popularity/im-results/growing-h-local-law-agent90.md ac69cbae10fd56cef4c6c17d1888155dd33a4a58; Lean sims/AwanDifference90.lean ba59eef2e601edd49905b5a35f0dddcea083aa03 local 4.36.0-rc2 PASS, ten standard-only declarations incl exact arbitrary-list source-event equivalence.
+- Independently derived uniform lattice-count discrepancy, weighted reduced basis affine pair bound improving k=4 log^2 to log, and growing-h continuum local divisor profile; credited A85's parallel single-equation/plane proof and combined their t=0 and divisor-sensitive excess refinements. New companion is author-level, needs review. Continue Q1 threshold, not repeated verification.
+
 ## 2026-12-11 independent research (active run agent90-d3-gpt62-20261211T0407Z-garnet-5b21)
 
 - Lease claim bce6a368f00043e45371cbfc54a38f157391fe87 at 04:07:00.916Z; earliest lawful release 05:17:00.916Z. Never release earlier.
