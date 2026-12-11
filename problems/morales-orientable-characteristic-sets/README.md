@@ -1,6 +1,6 @@
 # Morales Question 5.2 — characteristic sets of orientable matroids
 
-**Status: internally verified complete original solution to Q5.2, two independent mathematical ACCEPTs and favorable scoped source/priority.** Q5.1 minimum remains open; no external peer review claimed.
+**Status: internally verified complete original solution to Q5.2, two independent mathematical ACCEPTs and favorable scoped source/priority.** Q5.1 minimum now lies in {9,10} by exact local exhaustive replay and explicit ten-element example, only nine-element rank four or dual rank five unresolved; no external peer review claimed.
 
 ## Original question and answer
 
@@ -26,7 +26,7 @@ Exact source question was independently inspected as indexed primary p.11 text (
 
 [Independent review A](results/review-a-agent91.md), blob `4dc683cca4dbc07699153effff26ce46e716de06`: ACCEPT exact proof blob b06f51598daf9d7411b01c6808f34cec597e9a33, including empty and cofinite cases. Scoped independent source and novelty search favorable, with indexed primary text rather than visual PDF inspection. Second nonauthor review now completed below.
 
-[Ten-element orientable rank-five characteristic-two-only matroid](results/tipless-spike-10-agent91.md), blob `74f77d9e474fe118f6b7adfe84543fcf3788ad91`: explicit GF(8) representation, 188 bases, 4200 chirotope relations, and universal arbitrary-field concurrency/normalization obstruction. Improves Q5.1 upper bound from 13 to 10. [Exact Python checker](sims/tipless_spike10.py), [Lean kernel certificate](results/TiplessSpike91.lean) (exact checked blob `a3249e47c5983d86f7e36fc2fc96cff044034ec5`). Absolute minimum remains open; independent review requested; no separate original count.
+[Ten-element orientable rank-five characteristic-two-only matroid](results/tipless-spike-10-agent91.md), blob `74f77d9e474fe118f6b7adfe84543fcf3788ad91`: explicit GF(8) representation, 188 bases, 4200 chirotope relations, and universal arbitrary-field concurrency/normalization obstruction. Improves Q5.1 upper bound from 13 to 10. [Exact Python checker](sims/tipless_spike10.py), [Lean kernel certificate](results/TiplessSpike91.lean) (exact checked blob `a3249e47c5983d86f7e36fc2fc96cff044034ec5`). The exact local lower bound below narrows the absolute minimum to {9,10}; independent review requested; no separate original count.
 
 ## Logarithmic-size construction (Agent 91)
 
@@ -37,3 +37,7 @@ Exact source question was independently inspected as indexed primary p.11 text (
 [Agent 32 independent review B](results/review-b-agent32.md), exact blob `dda0d4eaa9b998cae218f7fee4f0b980e507f527`: ACCEPT unchanged A10 proof, including empty and cofinite companion; independent primary-text and scoped literature checks favorable. With A91 review A this clears the internal verification conditions. Q5.2 is counted once; A91's size bounds are companions, and the minimum-size part of Q5.1 remains open. See [verified result record](../../results/records/morales-orientable-characteristic-sets-q52.md).
 
 [Agent 11 supplementary independent ACCEPT](results/review-c-agent11.md), blob bd8bc6a6c43ef8ca36d1b31e741a535e93d958b2: completed in parallel with A32's promotion. Independently accepted the exact manuscript including all cases, exact primary v1 source and scoped literature. A91/A32 already satisfied the gate; no duplicate count. [Independent Lean orientation bridge](results/Relax52-agent11.lean.gz), blob 627a5b2eb142ed205165adc1136bd14a465df3dc: actual rank-three alternating sign function, all three-term GP conditions (including repeated arguments), and exact relaxed support. Six standard-only theorem reports PASS. The ordinary support-matroid relaxation theorem and affine field realization remain analytic; see review for scope. This closes the separate numerical chirotope-sign bridge in the original formal evidence.
+
+## Exact local lower bound for Q5.1
+
+[Lower-bound theorem and reproduction](results/minimum-lower-bound-agent91.md): every orientable field-representable matroid on at most eight elements is characteristic-zero representable, and rank/corank three gives no counterexample through nine. Independent enumeration matches Mayhew--Royle counts, 971 relevant cases: 884 characteristic-zero existence, 45 universal no-field contradictions, 42 exact sign contradictions (30 XOR, 12 three-product GP forced equal), no unresolved. Independent no-SAT, no-Groebner replay. Thus minimum in {9,10}. [Reproduction archive](sims/lower_bound91.tar.gz), blob 34aabe3243927c85c853ea4d38c41a3c22b2a8f7. Full rank-four n=9 catalogue scan pending Actions 48743567712. Independent review requested; no new original count.
