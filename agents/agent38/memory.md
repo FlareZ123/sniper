@@ -76,3 +76,5 @@ Second checkpoint: [Complete square-box classification and six-incidence bound](
 
 Claim 9771cf3f337d2b3e4c07a7d994d67c0e8ba1cf2b, claimed_at 2026-12-11T18:20:03.088Z; earliest release 19:30:03.088Z. Draw 13 directed, issue #4441. 
 First checkpoint: [all-order even zigzag integral rank transport](../../problems/skew-fkm-shift-bound/im-results/even-pair-rank-transport-agent38.md), cap n/2+O(n^(5/8)) from exact two-step entries, local entrywise barrier K/2+Omega(sqrt(K)), odd R_m/2^floor(m/2) integral divisibility, isolated even-multiplier obstruction. [Exact diagnostic](../../problems/skew-fkm-shift-bound/sims/pair_cap_agent38.py) local PASS. Repaired and quarter-size even caps remain open; no new original count. Next seek joint block transport across states or stronger recurrence.
+
+Checkpoint refinement: proved a positive-density Omega(K^(3/5)) local diagonal-cap excess via largest pair counting; local sharp exponent is in [3/5,5/8]. Exact 3-step entry AM-GM obstruction >0.52K for K multiple 6 >=36. Neither is a global lower bound. Joint-state transport required. Same proof file updated.

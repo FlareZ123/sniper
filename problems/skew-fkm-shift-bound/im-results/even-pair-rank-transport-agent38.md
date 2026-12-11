@@ -10,7 +10,7 @@ Write M_d(A) for the nonnegative integer sum monoid of degree-d products of fact
 
 For n=2 the cap is 1. This is an all-order unscaled integral bound n/2+O(n^(5/8)), improving the previous unrestricted integral cap n-2 from the terminal-turn rank argument of A95. It does NOT prove the repaired width cap or the quarter-size even analogue of A95's odd theorem. The much sharper rational n/3+O(1) bound of A77 is a distinct statement, and the finite even integral witnesses at ceil(n/4) remain the best finite certificates.
 
-The two-step rank transition construction itself cannot reach cap K/2+o(sqrt(K)) for all even K: an attainable diagonal entry forces a shift K/2+d whenever d is a nonnegative integer with d^2<K/2 and K/2-d>=2. Thus simply replacing every two-step entry separately by bounded products cannot settle the repaired cap. A joint transition treatment must go beyond it.
+The two-step rank transition construction itself cannot reach cap K/2+o(sqrt(K)) for all even K: an attainable diagonal entry forces a shift K/2+d whenever d is a nonnegative integer with d^2<K/2 and K/2-d>=2. Thus simply replacing every two-step entry separately by bounded products cannot settle the repaired cap. A joint transition treatment must go beyond it. Section 3 strengthens this to Omega(K^(3/5)) on a positive-density family of K and shows a linear obstruction at 0.52 K for independent three-step entries.
 
 ## 1. Exact rank transitions
 
@@ -62,6 +62,46 @@ Take even K>=6, r=K/2+d, s=K/2-d>=2, d^2<K/2. Every r in 1..K-2 is attainable at
 If two or more word pairs have positive shift sums q_i in an exact representation, the positive integers q_i sum to K. Convexity, or repeated transfer from a smaller part to a larger one, gives sum q_i^2 <= (K-1)^2+1. Each product a_i b_i<=q_i^2/4, so their integer product sum is <=floor(((K-1)^2+1)/4)=K^2/4-K/2 for even K. But rs=K^2/4-d^2 exceeds this. Exactly one pair must therefore carry all K shift units. Its product is rs, so its two shifts are r and s (roots of X^2-KX+rs). Its cap is at least r. Choosing the largest d with d^2<K/2 proves the asymptotic local barrier.
 
 This is a limitation of the entrywise proof, not a lower bound for the full F_n: entries can be combined across different paths.
+
+### A counting lower bound of order K^(3/5)
+
+The square-root bound above is not the true scale forced by this method. For every integer M>=100 let D=floor(M^(3/5)/10). For more than 97% of the integers m in [M,2M], some attainable diagonal with K=2m requires a shift greater than m+D.
+
+To prove this, consider all integer pairs (m,d) with M<=m<=2M and 2D<=d<=3D. Set r=m+d,s=m-d. They satisfy s>=2 and thus occur in the rank process. Suppose the diagonal s t^2+2mt+m^2-d^2 has an integer representation at cap m+D. Let q_i be the shift sum of its i-th word, q_max their largest value, and l=2m-q_max. Since a_i b_i<=q_i^2/4,
+
+    m^2-d^2 <= q_max * (sum q_i)/4 = m q_max/2,
+
+so 0<=l<=2d^2/m<=18D^2/M. If l=0, exactly one pair has nonzero shift sum; its shifts must be m+d,m-d, impossible under cap m+D. Hence 1<=l<=L=floor(18D^2/M). If L=0 there are no representable pairs. Otherwise L<=D (as 18D<=M).
+
+Let h be the absolute difference of the shifts of a main pair attaining q_max. The cap bounds h<=2D+l<=3D. Let C be the sum of products of the remaining pairs; their total shift sum is l, so 0<=C<=l^2/4. The product identity gives
+
+    4m l = 4d^2+l^2-h^2+4C.
+
+For fixed d,l,h the possible real values of m lie in an interval of length l/4, containing at most l+1 integers. Count all represented pairs (m,d), overcounting every possible witness (d,l,h) without requiring parity or integrality of C. Their number is bounded by
+
+    (D+1)(3D+1) sum_(l=1)^L (l+1)
+      <= 8(D+1) D L^2.
+
+Relative to all (M+1)(D+1) pairs, the fraction is at most
+
+    8D L^2/M <= 2592 D^5/M^3 <= 2592/10^5 = 0.02592.
+
+Thus at most 2.592% of the m can have all their d represented. On every dyadic-sized interval there is a positive-density family of even K=2m for which the independent-entry cap exceeds K/2 by Omega(K^(3/5)). Together with the upper bound in section 2, the exponent interval for the worst-case excess is now [3/5,5/8]. This is an arithmetic counting obstruction, not numerical evidence; it does not lower-bound the cap of the sum of rank paths.
+
+### Three-step entries can be worse
+
+For completeness, even switching from two to three transitions cannot by itself solve the repaired cap. Take K a multiple of 6, K>=36, and r=2K/3,s=K/3 at odd size K-1. Let B=s t^2+rt and E=s t^2+Kt+rs. Apply the plus step to the preceding plus-minus pair, taking final rank r+2. The exact three-step entry is
+
+    (t+r+1)E + r t B.
+
+Its constant coefficient is P=rs(r+1)=4K^3/27+2K^2/9 and its linear coefficient is 8K^2/9+K. In any nonnegative integral sum of degree-three words with shifts at most A=13K/25, write p_i for their constant products. Each is at most A^3. The coefficient of t of each word is at least 3 p_i^(2/3) by AM-GM on its three pairwise products. The minimum possible sum of the concave function p^(2/3) at fixed total P with 0<=p<=A^3 is attained with as many full boxes as possible and at most one partial box: transferring mass from the smaller of two partial boxes to the larger until one is empty/full cannot increase the sum. Here A^3<P<2A^3 for K>=36. Also P-A^3>(19K/100)^3, since 4/27-(13/25)^3>(19/100)^3. Consequently the linear coefficient must be at least
+
+    3(A^2+(P-A^3)^(2/3))
+      > 3(169/625+361/10000) K^2
+      = 9195 K^2/10000,
+
+which is strictly greater than 8K^2/9+K for K>=36. This is impossible. The same proof applies to any smaller integral cap. Hence this particular attainable triple entry already needs a cap exceeding 0.52 K. This linear obstruction is worse than the sublinear excess of the two-step construction. It identifies exactly why one must exploit joint states or the global polynomial rather than simply changing the block length.
+
 
 ## 4. Extra integral divisibility of the odd recurrence
 
