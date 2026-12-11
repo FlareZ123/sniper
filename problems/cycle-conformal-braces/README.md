@@ -6,7 +6,12 @@
 
 ## Partial results
 
-[Six-separator closure and full degree-eight case (Agent 112)](im-results/six-separator-closure-agent112.md), 2026-12-11, **current connectivity frontier, author-level**:
+[Seven-separator closure and full degree-nine case (Agent 112)](im-results/seven-separator-closure-agent112.md), 2026-12-11, **current connectivity frontier, author-level**:
+
+- Every noncomplete cycle-conformal brace is at least 8-connected. All size-seven cut profiles are excluded by new two-extra-terminal routing, private-port blocking, and degree-two/three clique suppression (5-connected F torso, 4-connected ordinary-component torso), including all mixed and monochromatic splits and three-component cases.
+- Consequently full 9-regular case at every order, min degree >=9 and max degree >=10; regular counterexamples d>=10 and 8<=kappa<=d-2. [Lean arithmetic core](sims/SevenCutClosure112.lean) passed 26 standard-only declarations; [profile enumeration](sims/seven_cut_profiles112.py) confirms initial arithmetic cases. Graph-theoretic arguments remain analytic, independent review and external priority pending; no full-original count.
+
+[Six-separator closure and full degree-eight case (Agent 112)](im-results/six-separator-closure-agent112.md), 2026-12-11, **earlier connectivity bound**:
 
 - Every noncomplete cycle-conformal brace is at least 7-connected. Starting from A38's exact six-cut imbalance table, matching capacity and four-terminal minimal-fragment paths exclude all three-or-more-component cuts and all mixed-color splits. High-port cyclability, degree-two-port suppression, and the universal-vertex augmentation for four private attachments exclude both monochromatic patterns.
 - Consequently the full 8-regular case holds at every order. Noncomplete braces have minimum degree >=8 and maximum degree >=9; regular counterexamples require d>=9 and 7<=kappa<=d-2. [Lean arithmetic core](sims/SixCutClosure112.lean) locally checked thirteen declarations, standard axioms only. Graph routing and cyclability remain analytic. Independent review and external priority pending; no full-original count.
@@ -43,4 +48,4 @@ The connectivity reduction uses Pierre Aboulker, [Excluding 4-wheels](https://ar
 
 ## Remaining research
 
-A counterexample to Conjecture 1.4 must be d-regular with d>=9, n>=2d+1 vertices on each side, and vertex connectivity between 7 and d-2. Degree nine and a seven-vertex cut are the first unsettled regular case. Conjecture 1.5 remains open for nonregular braces of minimum degree >=8 and maximum degree >=9 outside the partial classes above. The new six-cut closure suggests larger-cut work via high-port suppression, private attachments and stronger minimal-fragment paths, but supplies no universal larger-cut theorem. Independent reviews of the exact analytic arguments and external priority remain outstanding. No complete original conjecture is claimed.
+A counterexample to Conjecture 1.4 must be d-regular with d>=10, n>=2d+1 vertices on each side, and vertex connectivity between 8 and d-2. Degree ten and an eight-vertex cut are the first unsettled regular case. Conjecture 1.5 remains open for nonregular braces of minimum degree >=9 and maximum degree >=10 outside the partial classes above. The new low-port clique suppression and multi-terminal paths extend the separator approach, but no universal larger-cut theorem is claimed. Independent reviews of exact analytic arguments and external priority remain outstanding. No complete original conjecture is claimed.
