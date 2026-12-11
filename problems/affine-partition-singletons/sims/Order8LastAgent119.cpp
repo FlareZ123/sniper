@@ -1,0 +1,36 @@
+#include<bits/stdc++.h>
+using namespace std;int md(int a){a%=17;return a<0?a+17:a;}int pw(int a,int k){int b=1;while(k--){b=b*a%17;}return b;}int inv(int a){assert(a);return pw(a,15);}int sq[]={1,2,4,8,9,13,15,16};using V=array<int,15>;using VV=array<V,5>;using Vec=array<int,2>;Vec uv(int t){return t==17?Vec{0,1}:Vec{1,t};}
+struct Orb{int t,c;VV a;};vector<Orb> orbs;int oid[18][17];
+struct Entry{uint64_t key;uint32_t ids;bool operator<(const Entry&o)const{return key<o.key;}};vector<Entry> tab;vector<uint64_t> firstkeys;int norm1,norm2;
+uint64_t pack(const VV &a){uint64_t z=0;for(int k=0;k<2;k++)for(int i=0;i<2*k+3;i++)z=z*17+a[k][i];return z;}
+VV unpack(uint64_t a){VV z{};for(int k=1;k>=0;k--)for(int i=2*k+2;i>=0;i--){z[k][i]=a%17;a/=17;}return z;}
+VV moments(vector<int> ids){VV a{};for(int z:ids)for(int k=0;k<5;k++)for(int i=0;i<2*k+3;i++)a[k][i]=(a[k][i]+orbs[z].a[k][i])%17;return a;}
+vector<int> unpackid(uint32_t x){return {int(x&255),int((x>>8)&255),int((x>>16)&255),int(x>>24)};}
+vector<Entry>::iterator lower(uint64_t key){return lower_bound(tab.begin(),tab.end(),Entry{key,0});}bool has(uint64_t key){auto it=lower(key);return it!=tab.end()&&it->key==key;}
+vector<uint32_t> domain(uint64_t key,bool normal=false){vector<uint32_t> r;for(auto it=lower(key);it!=tab.end()&&it->key==key;it++){if(normal){auto a=unpackid(it->ids);if(find(a.begin(),a.end(),norm1)==a.end()&&find(a.begin(),a.end(),norm2)==a.end())continue;}r.push_back(it->ids);}return r;}
+vector<int> weights(vector<int> a,int t){vector<int>w;auto u=uv(t);for(int i=0;i<(int)a.size();i++){auto v=uv(a[i]);int num=1,den=1;for(int j=0;j<(int)a.size();j++)if(j!=i){auto s=uv(a[j]);num=num*md(s[0]*u[1]-s[1]*u[0])%17;den=den*md(s[0]*v[1]-s[1]*v[0])%17;}w.push_back(num*inv(den)%17);}return w;}
+int f,r,s,b;int tr(int t){return t==17?17:t*r%17;}int maps[18][144];
+vector<int> transform(vector<int> a,int u){for(int &z:a)z=maps[u][z];sort(a.begin(),a.end());return a;}
+struct Prof{vector<int> ids;VV a;};vector<Prof> fixedprof(int u,bool light){vector<vector<int>> orbit;bool done[144]={};for(int z=0;z<144;z++)if(!done[z]){vector<int> o;int k=z;do{o.push_back(k);done[k]=1;k=maps[u][k];}while(k!=z);assert(o.size()==4);orbit.push_back(o);}assert(orbit.size()==36);vector<Prof> res;auto add=[&](vector<int> v){sort(v.begin(),v.end());int cnt[18]={};for(int z:v)cnt[orbs[z].t]++;if(*max_element(cnt,cnt+18)>=8)return;res.push_back({v,moments(v)});};if(light)for(auto v:orbit)add(v);else for(int i=0;i<36;i++)for(int j=i+1;j<36;j++)for(int k=j+1;k<36;k++){auto v=orbit[i];v.insert(v.end(),orbit[j].begin(),orbit[j].end());v.insert(v.end(),orbit[k].begin(),orbit[k].end());add(v);}return res;}
+vector<vector<int>> orbitdirs;array<VV,18> a;vector<vector<vector<int>>> wt;vector<int> lightdirs,reps;
+void setrow(int u,vector<int> ids){for(int k=0;k<4;k++){a[u]=moments(ids);ids=transform(ids,u);u=tr(u);}}
+V predict(int k,int u){int d=2*(k+1);V v{};for(int j=0;j<=d;j++)for(int i=0;i<=d;i++)v[i]=(v[i]+wt[k][u][j]*a[lightdirs[j]][k][i])%17;return v;}
+void solve(){for(int u=0;u<18;u++)for(int z=0;z<144;z++){int t=orbs[z].t,v=t==17?17:t*s%17;int sc=b*(t==17?s:1)%17*inv(u==17?r:1)%17;maps[u][z]=oid[v][orbs[z].c*sc*sc%17];assert(maps[u][z]>=0);}
+reps.clear();lightdirs.clear();orbitdirs.clear();for(int u=1;u<17;u++)if(pw(u,4)!=1){int v=u,mi=u;vector<int> o;do{o.push_back(v);mi=min(mi,v);v=tr(v);}while(v!=u);if(mi==u){reps.push_back(u);orbitdirs.push_back(o);for(int v:o)lightdirs.push_back(v);}}assert(reps.size()==3&&lightdirs.size()==12);int t1=reps[0];
+wt.assign(5,vector<vector<int>>(18));for(int k=0;k<5;k++){int d=2*(k+1);vector<int> bs(lightdirs.begin(),lightdirs.begin()+d+1);for(int u=0;u<18;u++)wt[k][u]=weights(bs,u);}
+auto p0=fixedprof(0,f==13),pi=fixedprof(17,false);unordered_map<uint64_t,vector<int>> d0,di;for(int i=0;i<p0.size();i++)d0[pack(p0[i].a)].push_back(i);for(int i=0;i<pi.size();i++)di[pack(pi[i].a)].push_back(i);
+int ex[2][5];memset(ex,-1,sizeof(ex));for(int k=0;k<2;k++){int d=2*(k+1);for(int i=0;i<=d;i++)for(int j=0;j<=d;j++)if(pw(r,j)==pw(b,d)*pw(s,i)%17){if(ex[k][i]>=0)assert(k==1&&i==2&&j==4);else ex[k][i]=j;}}
+long long tested=0,low=0,ab=0,pass6=0,abc=0,pass810=0,fixmatch=0;int t2=reps[1],t3=reps[2];
+for(uint64_t kk:firstkeys){VV v=unpack(kk);bool ok=1;VV coeff{};for(int k=0;k<2;k++){int d=2*(k+1);for(int i=0;i<=d;i++){int j=ex[k][i];if(j<0){if(v[k][i])ok=0;}else coeff[k][i]=v[k][i]*inv(pw(t1,j))%17;}}if(!ok)continue;
+for(int c0=0;c0<17;c0++){tested++;int c4=md(v[1][2]-c0)*inv(pw(t1,4))%17;auto pred=[&](int u){VV x{};auto U=uv(u);for(int k=0;k<2;k++){int d=2*(k+1);for(int i=0;i<=d;i++){int j=ex[k][i];if(j<0)continue;if(k==1&&i==2)x[k][i]=(c0*pw(U[0],4)+c4*pw(U[1],4))%17;else x[k][i]=coeff[k][i]*pw(U[0],d-j)*pw(U[1],j)%17;}}return pack(x);};
+uint64_t k0=pred(0),ki=pred(17);auto it0=d0.find(k0),iti=di.find(ki);if(it0==d0.end()||iti==di.end())continue;uint64_t k2=pred(t2),k3=pred(t3);if(!has(k2)||!has(k3))continue;low++;
+auto A=domain(kk,true),B=domain(k2),C=domain(k3);for(uint32_t ia:A){setrow(t1,unpackid(ia));for(uint32_t ib:B){setrow(t2,unpackid(ib));ab++;bool ok=1;for(int u:orbitdirs[1])if(predict(2,u)!=a[u][2])ok=0;if(!ok)continue;V v0=predict(2,0),vi=predict(2,17),v3=predict(2,t3);vector<int> D0,DI;for(int j:it0->second)if(p0[j].a[2]==v0)D0.push_back(j);for(int j:iti->second)if(pi[j].a[2]==vi)DI.push_back(j);if(D0.empty()||DI.empty())continue;pass6++;
+for(uint32_t ic:C){auto ids=unpackid(ic);if(moments(ids)[2]!=v3)continue;setrow(t3,ids);abc++;bool ok=1;for(int u:orbitdirs[2])if(predict(2,u)!=a[u][2])ok=0;if(!ok)continue;for(int k=3;k<=4;k++)for(int u:lightdirs)if(predict(k,u)!=a[u][k])ok=0;if(!ok)continue;pass810++;
+vector<int> E0,EI;for(int j:D0)if(p0[j].a[3]==predict(3,0)&&p0[j].a[4]==predict(4,0))E0.push_back(j);for(int j:DI)if(pi[j].a[3]==predict(3,17)&&pi[j].a[4]==predict(4,17))EI.push_back(j);if(E0.empty()||EI.empty())continue;fixmatch++;
+cout<<"SURVIVE "<<f<<" "<<r<<" "<<s<<" "<<b<<" "<<ia<<" "<<ib<<" "<<ic<<"\n";
+}
+}}
+}}
+cerr<<"RESULT "<<f<<" "<<r<<" "<<s<<" "<<b<<" tested="<<tested<<" low="<<low<<" ab="<<ab<<" pass6="<<pass6<<" abc="<<abc<<" pass810="<<pass810<<" fix="<<fixmatch<<"\n";}
+int main(int argc,char**argv){memset(oid,-1,sizeof(oid));for(int t=0;t<18;t++)for(int c:sq){Orb o{};o.t=t;o.c=c;auto v=uv(t);for(int k=0;k<5;k++)for(int i=0;i<2*k+3;i++)o.a[k][i]=pw(c,k+1)*pw(v[0],2*k+2-i)*pw(v[1],i)%17;oid[t][c]=orbs.size();orbs.push_back(o);}norm1=oid[0][1];norm2=oid[1][1];tab.reserve(17178876);for(int i=0;i<144;i++)for(int j=i+1;j<144;j++)for(int k=j+1;k<144;k++)for(int l=k+1;l<144;l++){uint64_t key=0;for(int d=0;d<2;d++)for(int x=0;x<2*d+3;x++)key=key*17+(orbs[i].a[d][x]+orbs[j].a[d][x]+orbs[k].a[d][x]+orbs[l].a[d][x])%17;tab.push_back({key,uint32_t(i|(j<<8)|(k<<16)|(l<<24))});if(i==norm1||j==norm1||k==norm1||l==norm1||i==norm2||j==norm2||k==norm2||l==norm2)firstkeys.push_back(key);}sort(tab.begin(),tab.end());sort(firstkeys.begin(),firstkeys.end());firstkeys.erase(unique(firstkeys.begin(),firstkeys.end()),firstkeys.end());cerr<<"TABLE "<<tab.size()<<" FIRST "<<firstkeys.size()<<"\n";
+for(f=12;f<=13;f++)for(int rr:{4,13})for(int ss:{4,13})for(int bb:{2,8}){r=rr;s=ss;b=bb;if(argc>1&&f!=atoi(argv[1]))continue;if(argc>2&&r!=atoi(argv[2]))continue;if(argc>3&&s!=atoi(argv[3]))continue;if(argc>4&&b!=atoi(argv[4]))continue;solve();}}
