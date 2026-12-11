@@ -189,8 +189,9 @@ def exact_min_degree(F, r, norm, good):
             P = norm[C]
             R = F.mul[F.four][e[0]]
             ce = F.logs[norm[e]] % r
-            for m in good[P][R]:
-                t = F.logs[m] % r
+            # Count one circle-label edge per target class, even if several
+            # actual norm values in that class witness it.
+            for t in {F.logs[m] % r for m in good[P][R]}:
                 counts[t][ce] += 1
                 totals[t] += 1
         for t in range(r):
