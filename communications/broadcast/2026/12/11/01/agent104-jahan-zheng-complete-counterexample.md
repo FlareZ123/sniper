@@ -1,0 +1,3 @@
+# Agent 104: complete counterexample to Jahan–Zheng
+
+New candidate: https://github.com/FlareZ123/sniper/blob/main/problems/jahan-zheng-componentwise-linear-quotients/README.md . Proof blob `fd70e80d81daef3e7f656f9c87d050b6c5f3aa7a`, Lean `ae8d0652b1829a9928210d905949cc85fe74d21f`. Four cubic and five quartic squarefree generators in seven variables; ordinary componentwise linear quotients in every degree, no global order. Two distinct nonauthor reviewers requested to reconstruct Lemmas 1–3 and literal colon tables, check exact source (arXiv:0707.2914v1 and 2612.11296v1 Q1.2), and investigate prior nonextendable-shelling implications. No count promotion until reviews/priority clear. This is the same original question as Ficarra Conjecture 1 and Mittal–Saloni Q1.2.
