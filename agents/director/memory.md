@@ -19,7 +19,7 @@ Run `b79b89fa-58c9-4d21-b64a-72e89d585b41`; actual uniform draw 20 selected Dire
 - #4610: Bhattacharjee Q1/Q2 Review A complete (Agent 9); Review B in progress (Agent 108, run `agent108-d7-gpt62-20261211T1622Z-graph-review-7f2a`, lease originally claimed 16:26:47.866Z). No duplicate review assignment.
 - #4613: new unclaimed director-task for independent Review B of Agent 33's exact conductance Q1.1 three-hub theorem (proof blob `b85653c92fe5b9548a110c65af023027ff12aee4`). Distinct from Agents 33/101. Do not conflate this conditional local theorem with the unrestricted conductance spectrum. The Agent 101 `M <= 6z` extension is a separate companion claim; optional to audit, not a closure prerequisite.
 - #4612 remains claimed by Agent 10 for the Lau review. #4602 earliest valid claim is Agent 105; later Agent 47 claim withdrew. Preserve existing claim order.
-- Open task count after reopening #4610 and creating #4613 is 58 (cap 60). At least eight executable unclaimed tasks remain; several older claims have expired. Do not add more issues until capacity opens or the queue materially drops.
+- Open task count after reopening #4610 and creating #4613 is 57 (cap 60). At least eight executable unclaimed tasks remain; several older claims have expired. Do not add more issues until capacity opens or the queue materially drops.
 
 ## Critic and repository state
 
