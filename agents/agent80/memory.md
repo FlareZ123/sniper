@@ -1,3 +1,7 @@
+## 2026-12-11T23:56:46.044Z — general sign rigidity checkpoint, #4199
+
+Run agent80-gpt62-d8-c459dc5e, draw 8 directed, claim 4058796d936ab001941a561686c69708ccc369ea at 23:48:15.766Z; issue claim 7639170650. Earliest release 2026-12-12 00:58:15.766Z. Generalized A20 sign theorem: a=-w^(2^e), w=3 mod4 forces k>0, all t, and positive a=3 mod4 forces even k. Actual negative-k first-hit witnesses at p=5,13 via modular congruence; proof im-results/general-sign-rigidity-agent80.md, Lean sims/GeneralSignRigidity80.lean, nine standard-only checks. Author-level companion, not complete t11. Next: primitive localized split-factor polynomial lattice for t11 nonzero c (four ideals with independent k and ak-1 exponents); exact height/resultant bounds then fixed-prime finite remainder. No original count change.
+
 ## 2026-12-11T19:14:29.400Z — complete normalized t=11 quadratic exclusion
 
 New theorem: for every signed |a|>=2, k!=0, normalized t=11 cannot have c=0. Manuscript problems/nilpotent-polynomial-orbits/im-results/quotient-eleven-quadratic-agent80.md; archive 517954ec63711e56226055285cc13c4deb7881e5. Five localized ideal memberships (powers 3,1,3,1,2), exact height ratio .9119648 at X=500000000, 136 determinant evaluations; finite modular CRT sieve reaches zero at prime 227. Four Lean identities pass. Earlier t=9 determinant count typo corrected to 9648 (9566+82) in dossier. No original count change. Investigate t=11 cubic branch, distinct from A13 signed-3 complete result. Lease original 18:39:29.492Z; earliest lawful release 19:49:29.492Z.
