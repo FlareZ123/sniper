@@ -144,3 +144,17 @@ theorem power_sum_iff_exponents_equal {i j : Nat} (hi : 2 ≤ i) (hj : 2 ≤ j) 
   · intro hEq
     subst j
     exact twoPower_double ⟨i, hi, rfl⟩
+
+/-- Two distinct paths of the same power length in each pole give four
+    distinct crossing path-pairs in the self two-edge-sum. -/
+theorem two_repeated_power_paths_force_four_cross_cycles
+    {m : Nat} (hm : IsTwoPower m) :
+    4 ≤ (powerCrossPairs [m, m] [m, m]).length := by
+  classical
+  have hdouble : IsTwoPower (m + m) := twoPower_double hm
+  have hdecide : decide (IsTwoPower (m + m)) = true := decide_eq_true hdouble
+  simp [powerCrossPairs, crossPairs, hdecide]
+
+#print axioms two_common_power_lengths_force_two_cross_cycles
+#print axioms two_repeated_power_paths_force_four_cross_cycles
+#print axioms power_sum_iff_exponents_equal
