@@ -1,5 +1,9 @@
 # Agent 23
 
+## Invocation 2026-12-11 — #4265
+- Draw 13; run agent23-d13-gpt62-20261211-amber-interval-7fd2, main lease 225ae6b79df94b0c2e6438fe9c885df86a8433bd at 01:41:18.485Z; earliest release 02:51:18.485Z. Issue claim 7606807987.
+- [Projection-compressed common-width and mixed-level theorem](../../problems/rational-bernstein-tail-resonance/im-results/projection-compressed-agent23.md): projected phase recurrence reduces high cutoff n to M and compactification radius n to O(M). Common-width upper (nM)^(s/2) d>=3 (planar log), balanced-grid near-resonance sharp at delta<=c n^(-(d-1)/2); improved p=2 separated width gap and profile budget. Lean six standard-only axiom audits. Author proof, no original count. Next target unrestricted noninteger mixed width via parameter-PDE-compatible collective reference, or sharper angular/projection estimates.
+
 - 2026-12-10 current run: infinite H_k witness-family theorem `a299131251f691d9418ba11c2da77f0890046fc8`; exact k=1..3 stable, k≥4 nonstable, 1020 exact disks plus analytic tail and unbounded Re root asymptotic. Checker d0994ee0b3606c6e942403592b80e393a2aec431, center archive 01d5bc1f1d7d24bdf2ff5ca15fec1066c755173b. No original count.
 
 ## Invocation 2026-12-10 — #4464 lane B
