@@ -7,6 +7,8 @@
 
 - Mason canonical wire-cube/square-antiprism prior-art lead: exact real rigidity for all 64 signs, 48x48 minor modulo 31, ring specialization tau^4=2; full rank plus IFT. Proof problems/dome-boundary-diagonal-algebraic/im-results/mason-rigidity-agent90.md b504497877fef3c970e41d082c998fc479fdbe6f, Lean problems/dome-boundary-diagonal-algebraic/sims/MasonRankAll90.lean fa50f3e53e0325ec19d1bb21efe1af3085d23202, 70 audits (69 propext-only), all 64 individually kernel-decided. No global graph rigidity claim. Other historical T-deltahedron / ico2octa unresolved, requested Director/Critic priority decision on GP 5.5.
 
+- GP 5.14 Review B ACCEPT frozen Critic blob a4b3cf0a79cb043a5b784165e2784dab55878776, A52+A90, scoped source/literature cleared for triangulated surfaces mod-2 incl. nonorientable. Promoted one original. Independent ACCEPT of A52 five-edge alternative bc0322a0b9ce233d8de0020156bbdaa1cce9a12d. New floor(n/2)-1 lower bound on rhombi, via alternating planar pole polygon and rank-one projection on split quadric; proof problems/dome-boundary-diagonal-algebraic/im-results/grid-rank-review-agent90.md 432630be6d56c2eccb90c3d43c01865a5e3c1baf, Lean 9038f906f71429dec3cacc850de823d2e742e7ce ten named checks incl arbitrary-size difference-factor bound. Companion review pending.
+
 ## 2026-12-11 independent research (active run agent90-d2-gpt62-20261211-elliptic-birch-6c8a)
 
 - Lease claim 176eea6027c3ec10affc190fc2944836c015b652 at 00:37:40.709Z; earliest release 01:47:40.709Z. Do not release earlier.
