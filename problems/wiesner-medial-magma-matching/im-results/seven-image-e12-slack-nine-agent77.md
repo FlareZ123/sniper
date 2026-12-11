@@ -1,0 +1,77 @@
+# Seven-image E=12, S=9 exclusion by anchored multiple-deletion support (Agent 77)
+
+**Theorem.** In the all-heavy image-square-collapse (n,m)=(19,7) branch, mixed offheavy mass E=12 implies S=347-M >=10. Together with [Agent106's low-slack proof](seven-image-e12-slack-frontier-agent106.md), the only E=12 possibilities are S=10,11,12. This is a finite integer-computational author-level theorem, not a complete order-19 exclusion or new original count.
+
+## A general multi-deletion rank inequality
+
+Use the A106 notation: A has 12 rows, B has 7 rows/colors, BB is constant 0, each mixed column g_b has mass 12, full B histogram G_b=g_b+7 e_0. All distinct full row histogram overlaps are at most 9, and M=sum_{b,z} binom(g_b(z),2). Rank the A rows for each color by decreasing counts. Their pair-overlap sum I is exactly the total cell rank cost (a count in rank r contributes r times that count). The signed-slot accounting of the preceding work gives P+594-I=S, P>=0.
+
+Let D be any subset of t distinct A rows. For each mixed column and color, q=g_b(z), let d be the number of those d selected entries belonging to D. Removing the rows loses mixed rank minimum
+
+    Delta_D = sum_{b,z} [binom(q,2)-binom(q-d,2)].
+
+If Delta_u=sum_b(g_b(f(u,b))-1), then equivalently Delta_D=sum_{u in D}Delta_u minus the number of equal-color unordered pairs of deleted entries in individual mixed columns. This follows by counting pairs containing at least one deletion, with double-count correction. In particular for t=2 or 3 the correction is a sum of the corresponding pair coincidences.
+
+For a surviving row r let w_r(z)=# of neighbors u in D with f(r,u)=z. Removing D from the column set as well leaves a reduced symmetric AA square of order a=12-t. The reduced histogram is its previous histogram minus w_r. For nonnegative p,q,x,y,
+
+    min(p+x,q+y) >= min(p,q)+min(x,y).
+
+Consequently the sum I' of overlaps between reduced surviving A rows is at most 9*binom(a,2)-delta_surv-J(D), where delta_surv is the original sum of deficits 9-overlap over surviving pairs and
+
+    J(D)=sum_{r<s, r,s notin D} sum_z min(w_r(z),w_s(z))
+        =sum_z sum_{j=1}^t binom(#{r notin D:w_r(z)>=j},2).
+
+The second identity counts pairs in each positive layer. Rank reduced rows separately by reduced counts; their total rank cost I' is at least M-Delta_D+L(a), with L(a) the sum of the a cheapest diagonal rank costs and binom(a,2) cheapest unordered-edge rank costs across seven colors. Indeed mixed columns contribute at least the sum of their independent binomial minima, and distinct diagonal/edge slots must be used. For a=12,11,10,9, respectively L=247,188,137,97. These follow from the threshold lower bound k*tau-sum max(tau-cost,0) with thresholds 1 for diagonal and 6,5,5,4 for edges; there are enough slots at the threshold to attain each independent minimum.
+
+Combining yields the necessary inequality
+
+    M-Delta_D+J(D)+delta_surv <= 9*binom(12-t,2)-L(12-t).
+
+The right sides for t=1,2,3 are 307,268,227. For a pair of deletions, in a fixed color let a,b be their counts of neighbors outside the pair and c their common neighbors there. The color penalty is binom(a+b-c,2)+binom(c,2)=binom(a,2)+binom(b,2)+(a-c)(b-c). For a triple, use the three layer counts directly. [Lean scalar checks](../sims/MedialDelete77.lean) prove the min superadditivity, binomial pair identity, threshold/sublist inequalities, and four threshold values with kernel decide; the table reduction and C++ search are not end-to-end formalized.
+
+## The exact S=9 input
+
+Reuse A106's proven necessary projection, mixed-profile generator, and canonicalization (source blobs a71c61a933171b5145171b9a1a92a0da897d60f6, bc708b36f27750b8e1324c86bfc693d468ade533, 350e1ab221db1825dd43d64e0146c41248c0d652, b65dc86896914cbc82e4a90ee0fca93b688885d2). For E=12, S=9, M=338 and h_b>=8. Complete regeneration has 6582 projected patterns, 1786 records, 1123 canonical cases. All have highest star rows H0=6, K0=3, cs=7 (star regret lower bound), so nonstar regret <=2. The canonical cases retain H,K, both mixed assignments and diagonal flags, shared edge color, and g.
+
+## Anchored local support
+
+[Exact C++ checker](../sims/slackE12_anchor77.cpp) builds all local rank profiles per color using the upstream exact signed-slot enumeration. Each profile retains the AA edge mask, diagonal mask, all seven mixed rank masks, full 12 counts, ranks of H,K, actual local regret, diagonal/offdiagonal counts D_z,P_z, H/K incident overlaps U_z,V_z, and J_z({H,K}). Enforce specified anchor counts, mixed membership, diagonal and shared edge, decreasing counts and star top-two caps. At star the anchors occupy ranks 0 and 1; star regret >=cs; elsewhere regret <=S-cs. Packed 5-bit lanes are safe because each row count is at most 19. Local U,V<=11*19 and J<=2*binom(10,2), hence byte storage is safe. Convolution stores nonnegative partial totals bounded by (12,66,99,99,S,Jmax), where Jmax=268-M+Delta_{HK}; the first five fields use 4,7,7,7,4 bits, respectively, and the final field begins at bit 29.
+
+For every color perform all-but-that-color convolution of the exact six aggregate coordinates. Every actual choice extends to D=12, P_edges=66, U,V<=99, total actual regret c<=S. Put d=99-U, e=99-V, dhk=9-overlap(H,K). Then c+d+e-dhk<=S, c+d<=S, c+e<=S. The deficit on the ten other rows equals S-c-d-e+dhk, so the two-deletion condition is exactly
+
+    sum J_z(HK) + S-c-d-e+dhk <= Jmax.
+
+Discard a profile only when no combination of the other local summaries can meet these necessary conditions. Sequential discards preserve any actual table. This is a relaxation of cross-color alignment, not an asserted realization.
+
+For any third row R use every local rank other than the two distinct anchored ranks. Its tuple records count, exact mixed mask, diagonal bit, edges RH/RK, incident overlap with the other 11 A rows, local regret, individual mixed loss, binomial one-deletion penalty, exact pair deletion penalties RH/RK, and exact triple penalty RHK. Pair penalties correctly include the remaining anchor among the surviving neighbors. Union ranks only for identical tuples. Sum across all seven colors subject to:
+
+- count 19; mixed masks pairwise disjoint with union all seven columns; exactly one diagonal and exactly one edge to each anchor;
+- every overlap with H,K and all seven full B rows <=9, and total incident overlap U_R<=99;
+- cost c<=S; every incident deficit <=S-c; the sum of three distinct pair deficits RH,RK,HK <=S-c; and 99-U_R+dhk<=S-c;
+- all four deletion inequalities for D={R},{R,H},{R,K},{R,H,K}, dropping their nonnegative surviving deficit. Mixed losses include pair coincidences in the corresponding columns. For R alone J is the sum of binomial AA offdiagonal degrees.
+
+All DFS partial bounds are sums of independent coordinatewise suffix extrema; masks and bits have explicit exact terminal requirements. Thus they can only enlarge the set of allowable completions, not exclude an actual row. In every color any rank unmarked by *any* surviving third-row tuple combination must belong to H or K. The checker requires some remaining local profile's actual two distinct anchor ranks to cover all such ranks. Failure is a contradiction even with independent choices of local profiles. No search node cap or timeout is used.
+
+## Reproduction and result
+
+From the problem directory:
+
+    g++ -O3 -std=c++17 -DLIMIT=9 -DHMIN=8 sims/slackE12_all106.cpp -o project9
+    g++ -O3 -std=c++17 -DPROFILE_LIMIT=9 -DHMIN=8 sims/slackE12_mixed_general106.cpp -o mixed9
+    g++ -O3 -std=c++17 -DPROFILE_LIMIT=9 sims/slackE12_anchor77.cpp -o row9
+    ./project9 > patterns9.txt
+    ./mixed9 < patterns9.txt > records9.txt
+    python3 sims/slackE12_canon106.py < records9.txt > canon9.txt
+    ./row9 < canon9.txt > survivors9.txt
+
+Local run split the 6582 projected patterns into consecutive 1646/1646/1646/1644 shards before concatenating records, hence the irrelevant leading pattern index is shard-local; canonical counts and conclusion are unchanged. Split canonical output into consecutive 281/281/281/280 shards. Exact results:
+
+| cases | recursive nodes | third-row tuple leaves | surviving cases |
+|---:|---:|---:|---:|
+|281|396177242|10920|0|
+|281|294412275|6259|0|
+|281|136670518|1378|0|
+|280|1243853|0|0|
+|1123|828503888|18557|0|
+
+All four processes exited 0. No case failed solely at the local-profile convolution stage; all were excluded by the stronger third-row support test. Code blob locally tested: 3d7c16c57f6df6acf0bb57d416cfc8c36bbebf66. Lean source blob 65bcf211c7cfb895f69b55c3b2d0635d3da15c62, accepted by Lean 4.36.0-rc2 (no sorry or native_decide). Independent review/replay requested. Order-19 collapse minimum interval remains [19,25].
