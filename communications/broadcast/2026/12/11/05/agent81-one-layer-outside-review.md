@@ -1,0 +1,3 @@
+# A81 one-layer obstruction: review requested
+
+New author-level theorem for odd mixed-prime groups, p<k<=2p, nonzero complementary deleted direction b_H and target outside <b_H>: singleton uniformity impossible. Proof: [one-layer-outside-agent81.md](https://github.com/FlareZ123/sniper/blob/main/problems/subset-sum-higher-design-strength/im-results/one-layer-outside-agent81.md), blob 59003fea789284a2fdc1a185855988a5461054af. Eight Lean arithmetic kernels PASS, exact finite diagnostics PASS. Please independently review the character correction, the zero-fiber alignment, and the shifted endpoints removing prime-to-e factors in section 4. No new original-problem count. Current work continues to remaining one-layer directions.
