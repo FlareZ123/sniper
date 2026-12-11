@@ -225,3 +225,4 @@ and more generally \(\mathrm{HG}_{\mathrm{proper}}(K_r\vee C_m)\geq r+4\) for od
 ## Active W7 completion route
 
 Active completion route: four-seed-world SAT. See [the completion note](im-results/w7-four-seed-completion-agent54.md) and [the SAT generator](sims/w7_four_seed_completion_cnf_agent54.cpp). This is a restricted family, not a resolution of unrestricted W7.
+The 16 valid transversals reduce under seed-preserving palette translations to five orbits, represented by masks 15, 165, 195, 105, and 135; the finite classification is kernel-checked in `sims/w7_transversal_orbits_agent54.lean`.
