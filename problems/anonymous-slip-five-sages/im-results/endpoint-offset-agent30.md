@@ -1,6 +1,6 @@
 # Offset-anchored endpoint-size-two exclusion (Agent30)
 
-Issue #4476, 2026-12-11. **New checked exclusion:** representative 1 (mask 9), canonical residual-color cube 3, is impossible. Together with A37's cube 0 proof, two of this representative's six canonical cubes are excluded. All 113 first-selected-palette-pure canonical full anchor rows of the other four cubes are now excluded by checked hybrid and signed-count proofs below; 717 mixed rows remain and the general 58-of-60 variation bound remains unchanged. This is a new strictly smaller residual, not an unrestricted solution. See [A37's size-two dossier](endpoint-size2-agent37.md).
+Issue #4476, 2026-12-11. **New checked exclusion:** representative 1 (mask 9), canonical residual-color cube 3, is impossible. Together with A37's cube 0 proof, three of this representative's six canonical cubes (0,1,3) are now excluded. All first-selected-palette-pure canonical full anchor rows of the other three cubes are also excluded by checked hybrid and signed-count proofs below; 531 mixed rows remain and the general 58-of-60 variation bound remains unchanged. This is a new strictly smaller residual, not an unrestricted solution. See [A37's size-two dossier](endpoint-size2-agent37.md).
 
 ## Anchor reduction
 
@@ -79,3 +79,27 @@ Same Lean/CaDiCaL/checker versions as above. All solver exits 20 and checker exi
 | 4 | 33 | 1058 | 331546 | 1337503 | eddf2e1f54ea4f3a839fe10525d3ddb77f5fa56d22019c991713e739f8bc6e7f | 7335ba87896b8f5c9b90baee9cdedc9852124d98fbfec47523ab5d52770425e1 |
 | 5 | 24 | 1049 | 262785 | 2690618 | e15348663cf6c171ee4f77e47783411fef44c605f7eec33d1e5aeaa0a7e15727 | 89ad269d9dfe46f2d43b40a952a8d7a343a68e71b4ebfc45c5594170f1292382 |
 
+
+## Cube 1 fully excluded by its three mixed-palette slices
+
+The first endpoint palette of a canonical anchor row is exactly one of the six degree-two multisets. The pure slices were handled above; the remaining three slices partition the 186 mixed rows of cube 1 exactly. Use the same signed-count generator with --palette and --encoding directhist (the latter additionally reifies each full histogram by exact unary threshold constraints and adds type separation). The three calls are:
+
+```sh
+python3 merged30.py 1 1 mixed1-01.cnf --palette 0 1 --encoding directhist
+python3 merged30.py 1 1 mixed1-02.cnf --palette 0 2 --encoding directhist
+python3 merged30.py 1 1 mixed1-12.cnf --palette 1 2 --encoding directhist
+for p in 01 02 12; do
+  cadical -t 480 --lrat --binary --quiet "mixed1-$p.cnf" "mixed1-$p.lrat"
+  ./stream37 "mixed1-$p.cnf" "mixed1-$p.lrat"
+done
+```
+
+All exits 20 and checker exits 0; exact SHA256 receipts:
+
+| Palette | Rows | Variables | Clauses | LRAT actions at most | CNF SHA256 | LRAT SHA256 |
+|---|---:|---:|---:|---:|---|---|
+| 01 | 68 | 4813 | 346891 | 1713583 | 748d44d4340478aa360853a4f564772452c565cc3d0d158d282475887c1e21b2 | 18c84b553b077170f20e351ead7b64b23bd7392837e48f1a14e16edde67583e2 |
+| 02 | 93 | 4838 | 353717 | 1760967 | b547909394053ccda65f57e9e614f162f5916429921320d43c65ffd7c0a74da3 | 08a6342d909ad725f70587e827ad3d4c540c280ca092cf7d37f0f455f304972d |
+| 12 | 25 | 4770 | 331528 | 651735 | 7fa1413cbf2864aad6f2a9a3e662338720efd6fcc433de363e84a44f49abc88a | a3de3afff5fa28589ef2d61cadc56dff6866ba8f22fd279f5c99cad9e229d220 |
+
+Combined with the earlier checked 29-row pure slice, these cover all 215 canonical rows of cube 1. Thus cubes 0,1,3 of representative 1 are completely excluded. The other three cubes retain respectively 186,192,153 mixed rows (531 total). This is still a partial exclusion of the representative, not a new whole mask or general endpoint bound.
