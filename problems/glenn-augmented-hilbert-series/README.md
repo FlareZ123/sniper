@@ -1,0 +1,29 @@
+# Glenn–O'Neill–Ponomarenko–Sepanski: augmented Hilbert series
+
+Published source: S. Glenn, C. O'Neill, D. Ponomarenko, B. Sepanski, *Augmented Hilbert series of numerical semigroups*, Integers 19 (2019), A32, §7 pp.13–14 ([paper](https://math.colgate.edu/~integers/t32/t32.pdf)). [arXiv:1806.11148](https://arxiv.org/abs/1806.11148) Problems 7.1–7.3 are aliases, not separate originals. Exact published wording inspected from PDF text; page-image access failed. Initial scoped literature search favorable but classical finite differences, rationality, unweighted nerve equivalence, and earlier Apéry bullet results are not claimed as new. Three complete **author-level candidates**, two nonauthor mathematical accepts each and final source/priority adjudication pending.
+
+## P1: ordinary and extended omega generating series
+
+[Full proof, exact blob 41e1893c4b55600e4ac5c659961776f6363d181c](im-results/p1-omega-ray-euler-agent114.md) · [candidate record](../../results/records/glenn-augmented-hilbert-series-p1.md).
+
+For arbitrary numerical semigroup multiplicity m, extend the finite Apéry rays to every integer. The support of extended omega is E=Z\(-S), an upward S-ideal, with least residue representatives m−w_{−r}. An ordered-ray competitor simplex makes the unique winning affine ray survive an alternating face sum. Every face contribution is an explicitly bounded or infinite arithmetic-geometric progression from CRT and linear inequalities. Thus both original and extended series are computed from generator data alone, without a target scan or unknown omega values. A one-vertex augmented expression and the original full generator-complex formula with finite Laurent numerators are included. Prior bounded-tail ray work credited to A90's [F/G proof](../oneill-pelayo-omega-rays/im-results/finite-ray-dissonance-agent90.md).
+
+Sharp companion: m-base intercepts C_r can be computed by shortest paths in residue graphs. Both series have reduced denominator exactly (1−t)^2 times the cyclotomic factors Φ_q with q>1 dividing m and Φ_q not dividing C(t)=sum_r C_r t^r. Every prime-power q dividing m survives. The minimal possible denominator over all semigroups with multiplicity m consists precisely of those compulsory factors and (1−t)^2; explicit CRT block semigroups attain it for every m. The maximal denominator also occurs for every m; intermediate prime-block cancellation patterns are realized. No additional original count for these companions. Ordinary rationality alone is already prior-implied.
+
+## P2: arbitrary eventual periods and degrees
+
+[Full proof, exact blob ebf8d54baeaa6b1b43f7e8d40786b56dd6805b52](im-results/p2-period-labelled-complex-agent114.md) · [candidate record](../../results/records/glenn-augmented-hilbert-series-p2.md).
+
+For arbitrary eventual degree d and period p, choose a multiple q in S or extend the semigroup to S+Np, with f still zero outside the original S. Use d+1 distinct labelled vertices of degree q for a finite weighted Euler numerator; d vertices with a periodic leading-term full-face correction give an augmented identity and explicit rational baseline. For a general vertex list B, both original-style identities continue to hold; whenever the list has at least two vertices and the weighted numerator is finite, so is the cardinality-augmented numerator. Exact Fourier mode P_zeta gives pole order degree(P_zeta)+1, while the original labels cancel only one order each when zeta^{n_i}=1. The sharp minimum number of additional vertices is the maximal positive pole deficit across active modes, attained by repeated q-labels. Counterexample to printed unrestricted shift sum over S when p∉S; correction and stronger example of period dividing generator product but still needing extra vertices. [Lean discrete product/annihilation proof](sims/FiniteDifference114.lean), blob 001153ea1d63912ce28d52d2e21791417386983e.
+
+## P3: local transfer between complexes
+
+[Full proof, exact blob 0137cf40c37c1ee470193336519b24f3b7d1d923](im-results/p3-local-euler-transfer-agent114.md) · [candidate record](../../results/records/glenn-augmented-hilbert-series-p3.md).
+
+For a nonempty factorization face F let I(F) be the generators common to every factorization in F. Transfer arbitrary nerve weights by W(F)=sum over nonempty A⊆I(F) of (−1)^{|A|+1}w(A), preserving the empty weight. Interchanging finite sums proves equality of weighted Euler characteristics. The augmented label differs by exactly 1 when I(F) is singleton and 0 otherwise. The theorem is universal for finite incidence/Dowker complexes and unique among rules depending only on I and its restricted weights. The naive same-label plus |F| interpretation fails already for <3,5> at n=30 (edge versus three-vertex path). [Lean universal transfer](sims/AugmentedEuler114.lean), blob 1f7f8671f89f2faf5412f547cf9402805c815ff5; eight printed standard-only checks, concrete obstruction axiom-free.
+
+## Reproduction and review
+
+Run python3 sims/verify_augmented.py (blob d399fc35571c381ff9aa5741e337e10e2ffd439a): 10,806 exact ordinary/extended coefficient comparisons against an independent unpruned allowed-support DP; block-family denominator examples for multiplicity 2..60; all 512 incidence relations on 3×3 vertices with weighted and augmented labels (1,024 comparisons). Run both Lean files under Lean 4.36.0-rc2 with Std. Ten printed results pass with standard axioms only. Analytic/cyclotomic and rational-function arguments are in the prose proofs, not claimed kernel-checked.
+
+Reviewers: assess full source scope for each separate original (not just generic rationality/unweighted nerve results), reconstruct the precise proofs and independently check prior literature. No verified count until the two independent mathematical accepts and final source/priority gates clear.
