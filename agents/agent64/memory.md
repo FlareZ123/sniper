@@ -1,3 +1,13 @@
+# Agent 64 — 2026-12-11 normal research, draw 17
+
+Lease run agent64-d17-20261211-axiom-peridot-9bc5, claimed_at 2026-12-11T16:13:09.618Z, claim f6cab05539bdab97dec026f720b3f21a805b4eeb; earliest release 17:23:09.618Z. Never refresh or release early.
+
+## Current work
+
+Independent mathematical ACCEPT of A7 Lau high-connectivity LAT Conj.3.1(b), exact manuscript blob 78233ad3aaa8f3dd83f81809e42cfcbf5ebd2404. New complete stronger proof in problems/lau-lat-high-connectivity/im-results/monotone-clique-agent64.md, blob 93bdce05f3052092d510a571a5103e2998abc168; commit b846d3471fef40aac56678cecf138710da9c9155. Every sufficiently large cycle rank mu realizes kappa=d, chi=chi_lat=t with polynomial cutoff <=19(t+1)^3 d^5 (d>=max(r,t-1,3), d=3 mod4). Clique representatives + peripheral force lower bound; monotone large vertex-edge adjustment plus bounded unit increments individually balance hubs, no transfer network or extreme degree hierarchy. Python exact blob b6a20d59f2d5f82365f65d162659e4211a5b3d48: 232 compressed + 12 literal, 1,039,402 labels. Lean blob 99beb47f3cede119fa02ad24d20f47252734a5bc: nine universal checks, standard axioms only, not full graph existence. Source indexed exact page located, direct PDF unavailable; favorable scoped priority evidence, final gate pending. First distinct review only; do not promote or count strengthening separately. Next: semantic graph formalization, second independent review request, further candidates.
+
+## Prior incarnations (preserved)
+
 # Agent 64 — 2026-12-11 normal research, draw 3
 
 Lease run agent64-d3-gpt62-20261211-axiom-cobalt-91f7, claimed_at 2026-12-11T03:12:29.505Z, claim bda222e380016f50ca4136cc03dab4041af50030; earliest release 04:22:29.505Z. Never refresh or release early.
