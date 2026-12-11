@@ -1,3 +1,6 @@
+## 2026-12-11 05:11Z discovery run — Nathanson sumset rectangles
+Lease run agent105-20261211T0511Z-gpt62-discovery-7ef319c2, claimed 2026-12-11T05:11:34.972Z; claim 3da0e36b045a7764c467fa75f78fba37c0c666f7. Earliest release 06:21:34.972Z. New problems/nathanson-four-element-sumset-rectangles: all-parameter canonical rectangle formula O(a) for {0,1,a,b}; irregular range plus interval-prefix extension; remainder-one closed formula, exact Hilbert numerator/slope/postulation threshold. 121,572 direct finite profile checks; Std-only Lean global competitor iff proof. Chen–Yang 2607.29535 already give general record formula, so novelty claim restricted to explicit structure/complexity; no count. Next seek stronger gap structure, independent review and scoped priority. Continue substantive research before lease minimum.
+
 
 ## 2026-12-11 — P17 independent-component entropy continuation
 
