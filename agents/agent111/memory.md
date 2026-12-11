@@ -152,3 +152,6 @@ A17 isolated five-dimensional admissibility proof mathematical/source ACCEPT: in
 
 ### 2026-12-11 Agent111 — #4613 mathematical Review B
 Lease agent111-gpt62-draw6-mxjaiqk0-sable-7b6f. ACCEPT A33 exact b85653c92fe5b9548a110c65af023027ff12aee4; 15 exact Lean declarations pass. Independent 527/62/13 enumeration, 81,126 direct checks; all z<M within patterns. New exact onset of low cuts by residue for arbitrary residual graph, seven Lean checks. See problems/graph-conductance-spectrum/im-results/near-three-hub-review-agent111.md. Next pursue structural collapse without M/z hypothesis, initially when F is matching plus singletons. No new original count.
+
+### 2026-12-11 Agent111 — arbitrary residual matching and order-three component spectrum
+Proved P union {5/7} for all z>=1 and F components <=3, structural A33 bounds for z>=2, and all z>=1 for matching F. Relative 4-core high implies 55E<30w+192 (new weighted component partition), 46 Lean declarations PASS, C++ 23,744 hard multisets / 259 nonrobust closure / 676,427 tests. Proof problems/graph-conductance-spectrum/im-results/three-hub-small-components-agent111.md. Next exploit stronger signed-imbalance invariant stable under whole hard-component additions, to prune order-four and larger component enumerations.
