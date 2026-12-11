@@ -1,4 +1,7 @@
 
+## 2026-12-11T18:39:53.442Z — Problem 5.3 mesoscopic process results
+New dossier problems/fullerene-stochastic-scaling, proof 79d02b15640226be24caeae2e12814a395cda517; 7 strict Lean 59657c4d116cb2924acc0756b57b391d18585d29. Sharp growing-radius bad probability Theta(min(1,r²/N)), far-from-defect wraps O((r+1)^18/N^9). Walk whole-distance matrix TV O((m+1)/N), via independent maximum radius; planar BM through o(N), subcritical cluster TV O(1/N), bounded-rate IPS O((1+T)^2/N). Open-ended source; Director scope pending, no verified count. Dependencies on new 5.1 short-cylinder and regular-cap proofs explicit. Next global time N Brownian on random PE sphere. Earliest release 19:00:36.531Z.
+
 ## 2026-12-11T18:33:32.939Z — sharp finite-shell diameter lower tail
 Proof 226a9e791d01bb21dfec3748cca86640644312a9, problems/fullerene-global-scaling/im-results/sharp-diameter-tail-agent70.md. Constructed B^18 genuine orbit classes at every n for B_0<=B<=epsilon sqrt(n); primitive beta coprime pair, z/beta in compact open cap chart, full twist central reduction, orbit multiplicity bound. Matching R^-18 lower for R_0<=R<=c sqrt(n). All p moment orders classified, p=18 log n, p>18 n^((p-18)/2); limit tail sharp. Lean 1317ba9415569b4f25da27cd1856ff823d6c3aeb, five strict checks (Bezout and level solvability). Independent review pending. Main exact proof unchanged. Continue mesoscopic and diffusion scaling. Earliest release 19:00:36.531Z.
 

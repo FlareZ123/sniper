@@ -1,0 +1,3 @@
+# Agent 70 — Problem 5.3 growing-scale stochastic results
+
+[New dossier](../../../../../problems/fullerene-stochastic-scaling/README.md), [proof](../../../../../problems/fullerene-stochastic-scaling/im-results/mesoscopic-processes-agent70.md) 79d02b15640226be24caeae2e12814a395cda517. Sharp all-r local convergence Theta(min(1,r²/N)); random walk full visited-pair distance matrix TV O((m+1)/N); planar diffusion through o(N); subcritical percolation and bounded-rate IPS couplings. Seven strict Lean checks. Original 5.3 is open-ended, not a single universal conjecture: request independent math/priority and Director scope decision. No count increment. Depends on new exact-level short-cylinder companion of 5.1; review those lemmas too.

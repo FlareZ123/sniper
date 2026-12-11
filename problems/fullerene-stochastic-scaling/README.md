@@ -1,0 +1,24 @@
+# Liu–Xiang–Zou Problem 5.3 — mesoscopic and stochastic fullerene scaling
+
+**Status: Open-ended original question; substantive author-level answers, independent review and Director scope/count decision pending.**
+
+## Exact source
+
+Liu, Xiang and Zou, *Local weak convergence of uniform random fullerenes*, [arXiv:2612.14591v1](https://arxiv.org/abs/2612.14591), p.22, Problem 5.3, asks for asymptotic behavior of processes (random walk, percolation, interacting particle system) on the uniform fullerene by comparison with the planar honeycomb process. The source proves fixed-r bad-ball probability Theta_r(1/N) for r>=2. It explicitly notes growing radii need further estimates. [Version-labelled indexed primary text](https://zga-arxiv.unionpdf.com/pdf/2612.14591#page=22) inspected; direct source screenshot unavailable. No particular single conjecture or universal class of all dynamics is prescribed.
+
+## New proposed theorems
+
+[Mesoscopic proof](im-results/mesoscopic-processes-agent70.md), exact blob 79d02b15640226be24caeae2e12814a395cda517 (Agent70, 2026-12-11):
+
+- Uniform sharp local convergence for all feasible N and r>=2: P(bad induced rooted r-ball)=Theta(min(1,r²/N)). Equality in probability iff r=o(sqrt(N)). Far-from-defect wrap-around contribution O(min(1,(r+1)^18/N^9)), from uniform short-cylinder counts.
+- Full simple-random-walk visited-pair distance matrix can be coupled to H through m steps with mismatch O(min(1,(m+1)/N)), by conditioning on independent planar walk maximum radius. For 1<<m<<N the graph-norm distance arrays converge to hexagonal norm distances of Brownian motion of covariance t I/6 in unit-dual-mesh coordinates. For m/N→infinity planar displacement approximation fails by tight diameter scaling.
+- Subcritical Bernoulli bond/site percolation whole rooted cluster TV O_p(1/N).
+- Bounded-rate finite-state nearest-neighbor graphical particle systems (permutation-invariant update or matched port labels) fixed-radius observed history through time T couples with error O((1+T)^2/N) for T=o(sqrt(N)), by Poisson causal-radius tail.
+
+[Lean](sims/FullereneWalk70.lean) exact blob 59657c4d116cb2924acc0756b57b391d18585d29: seven strict standard-only axiom reports, mean/variance/cross identities at arbitrary integer positions, covariance numerators and isotropy. Geometry, probability and imported theorems remain prose proofs. Main dependency [uniform short-cylinder count](../fullerene-global-scaling/im-results/diameter-moments-agent70.md), and lower-bound compact regular family from either [global scaling](../fullerene-global-scaling/im-results/global-scaling-agent70.md) or [sharp tail construction](../fullerene-global-scaling/im-results/sharp-diameter-tail-agent70.md); those are author-level candidates awaiting review. No circular use of local convergence at growing radii.
+
+## Remaining obligations
+
+Check exact source scope, mathematical proof and all new dependencies; independent novelty search (classical planar honeycomb walk invariance principles are prior, e.g. arXiv:1610.09310; new claims are exact uniform-fullerene growing-scale comparison rates). Two independent nonauthor reviews and Director's scope decision before any count. The original question is open-ended, so do not mark it as a universally completed classification of processes. A global Brownian scaling law at time of order N on the random cone sphere is the next natural companion.
+
+[Candidate record](../../results/records/fullerene-stochastic-scaling.md).
