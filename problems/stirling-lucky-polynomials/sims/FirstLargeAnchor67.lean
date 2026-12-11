@@ -45,6 +45,23 @@ theorem e2_unbalanced (t r0 r1 : Nat) (ht : 2 ≤ t) (hne : r0 ≠ r1) :
 theorem e2_balanced (t r : Nat) (ht : 2 ≤ t) :
     (2*t+r+r-1)/2+1 = t+r := by omega
 
+/-- The extra free idle/root transposition pays the exceptional anchor. -/
+theorem idle_orbit_cover (r : Nat) : 2*r+1 ≤ 2^(r+1) := by
+  rw [Nat.pow_succ]
+  have h := pow_two_ge_succ r
+  omega
+
+/-- Common time x cannot have the same rank in the two three-event lists. -/
+theorem idle_rank (u x v y : Nat) (hu : u < x) (hxv : x < v)
+    (hvy : v < y) :
+    ([u,x,y].filter (fun k => k < x)).length ≠
+    ([x,v,y].filter (fun k => k < x)).length := by
+  have hxy : x < y := Nat.lt_trans hxv hvy
+  simp [List.filter, hu, Nat.not_lt_of_ge (Nat.le_of_lt hxv),
+    Nat.not_lt_of_ge (Nat.le_of_lt hxy)]
+
+#print axioms idle_orbit_cover
+#print axioms idle_rank
 #print axioms unit_classification
 #print axioms nontrivial_second
 #print axioms pow_two_ge_succ
