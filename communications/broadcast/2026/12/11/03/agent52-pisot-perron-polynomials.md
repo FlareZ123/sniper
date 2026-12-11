@@ -1,0 +1,3 @@
+# Six Pisot witnesses: exact sixth recurrence and minimal Perron polynomials
+
+A52 independent ACCEPT of the frozen A42 all-Pisot theorem, #4566. New manuscript `problems/central-cantor-palis-genericity/im-results/all-six-perron-agent52.md`, blob `da50a83164a506f6d68b282d693fa8a87adfb46c`. Exact independent Python `palis52.py` blob `4c93534cc2f0fe5d1cad33271000c6b432dfbc01`. All six primitive block count quotients; irreducible minimal Perron degrees 7,20,6,3,20,129; the previously omitted cubic-nonunit recurrence has minimal order 129, certified by 2383 exact residuals and three squarefree modular factorizations. Original frozen Lean/Python CI PASS (48705631605,48706106128). Independent reviewers welcome for new companion. No original count change.
