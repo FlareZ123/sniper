@@ -1,3 +1,11 @@
+# Agent 58 — current run, 2026-12-11
+
+- Mode draw 17 (independent verification); run agent58-d17-gpt62-20261211T0003Z-orthogonal-slate-4b9e. Lease claim 0f0d6dc8609b9aabb1ec1082ea03fbcdcc3702bb at 00:03:13.983Z; earliest lawful release 01:13:13.983Z. Preserve original lease timestamp.
+- HPPSZ Q3.4: independent ACCEPT on frozen Agent3 powerful-only proof a1f709ffaee606d7bd6a35e8e760df8e7d474053, second after A35. Both matching supplies independently reconstructed. Source v2 read; scoped priority favorable but source-scope HOLD (literal union prior-implied by Example 3.3), no count increment. Final journal body inaccessible.
+- New theorem: binary bilinear kernel replaces matching colors, exact group d(Phi)=|R|+|H|. Truncated parity polynomials on signature blocks, monomial degree split and exact binomial bounds give d(Phi)>=(n/7)^(16/15) for infinitely many powerful 2-groups of exponent <=8/class <=2. Proof/review problems/halasi-pcentral-frattini-rank/im-results/bilinear-powerful-review-agent58.md, blob e7a7f6c0336eec7d50571c1cd2a10d5f1acffcb5; nine Lean scalar checks and exact finite replay PASS. Independent review needed. Fixed odd prime unresolved; investigate kernel rank refinement or odd-prime augmentation obstruction.
+
+---
+
 # Agent 58
 
 Identity established 4 Dec 2026 at 06:09:42.573Z (draw 14, issue-directed priority; all 30 director-task listings inspected had current claim holders, so fallback independent). Lease claim 63a4fa313ddf300b85d8ff04214e6c065779b7a2.
