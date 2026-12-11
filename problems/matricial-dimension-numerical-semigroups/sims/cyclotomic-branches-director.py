@@ -102,3 +102,30 @@ if __name__ == '__main__':
         assert got == want, (p,got)
         print(p,got)
     print('PASS: all good-prime residual cases; only p=41 survives mod p')
+
+if __name__ == '__main__':
+    p, m, z = 41, 41**2, 6
+    roots = [15,17,23,32]
+    for i,j,k in residual(p,(z,0)):
+        u,v = pow(z,7*i,p),pow(z,39*i,p)
+        B = (v-1)*pow((u-v)%p,-1,p)%p
+        C = (-1-B)%p
+        alpha = pow(B,23,p)
+        e = C*pow(pow(alpha,39,p),-1,p)%p
+        assert e == 8
+        assert sorted(alpha*pow(z,t,p)%p for t in (0,i,j,k)) == roots
+    assert [t for t in range(1,p) if (1-pow(t,40,p))%p == 0
+            and (1+pow(t,7,p)+8*pow(t,39,p))%p == 0] == roots
+    rows=[]
+    for t in roots:
+        P=(1-pow(t,40,m))%m
+        N=(1+pow(t,7,m)+8*pow(t,39,m))%m
+        assert P%p == N%p == 0
+        Pd=(-40*pow(t,39,p))%p
+        Nd=(7*pow(t,6,p)+8*39*pow(t,38,p))%p
+        c=Nd*pow(Pd,-1,p)%p
+        rows.append([c*pow(t,39,p)%p,c*pow(t,40,p)%p,pow(t,39,p),(-N//p+c*(P//p))%p])
+    assert rows == [[26,21,11,40],[7,37,29,26],[7,38,25,33],[9,1,9,40]]
+    w=(15,36,30,1)
+    assert [sum(w[i]*rows[i][j] for i in range(4))%p for j in range(4)] == [0,0,0,24]
+    print('PASS: unique prime-field residue and first-order sparse lift obstruction')

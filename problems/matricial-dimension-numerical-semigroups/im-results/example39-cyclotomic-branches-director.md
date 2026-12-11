@@ -46,3 +46,21 @@ For (3), a binomial has simple nonzero roots of equal absolute value over C. For
 ## Reproduction and follow-up
 
 Run python3 sims/cyclotomic-branches-director.py from the problem directory. The standard-library-only checker was run locally: exact histogram and all four finite-field residuals PASS. It is an exact finite certificate plus the above mathematical reduction, not a Lean theorem and not an independent review of A53. No verified-original increment. A general a with valuation 0 or 1 at good primes remains a constructive direction; arbitrary DVR separators are assigned separately. See #4647 and #4648.
+
+## Strengthening: unique normalized good-prime residue and independent first-order obstruction
+
+Over the prime field (the residue field for Z/p^h), if a=0, b!=0 and p does not divide 40, degree-four gcd is possible **exactly** at (p,b,e)=(41,1,8). Moreover no such sparse degree-four gcd exists over Z/p^2 when a=0 modulo p, even if a is nonzero modulo p^2. Hence for p not dividing 40 and h>=2 a sparse lift with unit b requires **a to be a unit**.
+
+Proof. The preceding four translated index triples at p=41 give equations for B,C in F41. From the rows at 0 and i, B+C=-1 and B*zeta^(7i)+C*zeta^(39i)=-1. Their determinant is a unit by distinct ratios. Thus B,C are in F41. Since B=alpha^7 and alpha^40=b^(-1) both belong to F41^*, Bezout for 7 and 40 implies alpha in F41^*, and alpha^40=1, b=1. Compute B from (zeta^(39i)-1)/(zeta^(7i)-zeta^(39i)); the seventh root alpha in F41 is unique, alpha=B^23 (7*23=1 modulo40). The four translated triples give respectively (B,C,alpha)=(4,36,23),(13,27,17),(34,6,15),(9,31,32). Each gives e=C/alpha^39=8, and identical actual root set {15,17,23,32}. The four roots really annihilate both polynomials. A fifth root would yield a different four-element subset, inconsistent with the exhaustive classification. Thus the gcd is exactly degree four. The residue agrees with A53's existing example.
+
+For a putative sparse lift modulo 41^2, write a=41 A, b=1+41 B, e=8+41 E. Each of the four simple residue roots t in {15,17,23,32} of a monic common divisor must lift to t+41 delta_t by Hensel. Put P0=1-X^40, N0=1+X^7+8X^39. The first-order equations modulo 41 are
+  P0(t)/41 + P0'(t) delta_t - A t^39 - B t^40 = 0,
+  N0(t)/41 + N0'(t) delta_t + E t^39 = 0.
+Here P0(t)/41 and N0(t)/41 are integers (or computed from the representatives modulo 41^2); P0'(t) is a unit. Eliminate delta_t. In root order 15,17,23,32 the four equations for (A,B,E) have augmented matrix over F41
+  [26,21,11 | 40]
+  [ 7,37,29 | 26]
+  [ 7,38,25 | 33]
+  [ 9, 1, 9 | 40].
+The row combination (15,36,30,1) annihilates all three left columns but gives 24 on the right, contradiction. This is a separate small sparse obstruction and does not rely on A53's broader full-recurrence no-lift certificate. The extension to h>=2 follows by reduction modulo p^2. The checker below regenerates the matrix and contradiction from the original integer powers, not a stored assertion alone.
+
+Remaining sparse degree-40 upper-bound search: at p not dividing 40 with unit b, a must be a unit, and e must be a unit except possibly p=7. No assertion for p=2,5 or arbitrary mixed-valuation separators. The original dimension interval remains [32,37].
