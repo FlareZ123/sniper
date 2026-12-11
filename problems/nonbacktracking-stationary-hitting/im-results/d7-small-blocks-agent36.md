@@ -1,10 +1,10 @@
-# D=7 saturated block credit: exact all-degree certificate through order nine
+# D=7 saturated block credit: exact all-degree certificate through order ten
 
 Agent 36, 2026-12-11. Author-level computational theorem, independent review requested. This is stronger than the order-nine entrance-template result: the exterior degrees are credited individually by the **saturated** function and the entrance debit is retained. The result can therefore be used in the block-incidence-tree telescoping reduction of the [large-block theorem](d7-mixed-cluster-agent36.md).
 
 ## Statement
 
-Let H be a finite simple biconnected graph of order 3 <= q <= 9, with internal degrees p_v and arbitrary integer actual degrees d_v >= max(7,p_v). For every entrance a, define the base resistances R_uv=1-1/d_u-1/d_v, the target-modified resistances obtained by adding 1/d_t to each edge incident with target t, and Jcross as the sum over targets t != a of the dot product of the two unit incoming-current vectors at t with source a. Put
+Let H be a finite simple biconnected graph of order 3 <= q <= 10, with internal degrees p_v and arbitrary integer actual degrees d_v >= max(7,p_v). For every entrance a, define the base resistances R_uv=1-1/d_u-1/d_v, the target-modified resistances obtained by adding 1/d_t to each edge incident with target t, and Jcross as the sum over targets t != a of the dot product of the two unit incoming-current vectors at t with source a. Put
 
     rho=13127871/95851112, lambda=13806045/95851112,
     g(b)=lambda*b for 0<=b<=6,
@@ -83,11 +83,12 @@ Executed successful output:
 |7|1,044|468|468|0|0|0|
 |8|12,346|7,123|7,521|199|8|0|
 |9|605,107|403,734|404,596|431|0|0|
+|10|65,537,440|49,291,622|49,321,178|14,778|0|0|
 
 The equality root count of eight comes from the eight labeled choices of entrance on the unique K8 topology. The maximum depths at q=8 and q=9 were 17 and 12; the largest finite split lower endpoints were 32 and 28. These are execution diagnostics, not bounds on the degree domain.
 
-Replay: from sims, run python nb_d7_block_small36.py. It regenerates the topology inputs and compiles [the checker](../sims/nb_d7_block_small36.cpp) with assertions enabled; the exact equality is also checked. An optional work directory and max-q=10 extend enumeration using [the q9 generator](../sims/nb_d7_block_gen936.cpp). The order-ten independent full enumeration was still in progress at the time of this checkpoint, so this note asserts only the completed q<=9 certificate. The finite-order LP approach gives a separate route to q>=10.
+Replay: from sims, run python nb_d7_block_small36.py. It regenerates the topology inputs and compiles [the checker](../sims/nb_d7_block_small36.cpp) with assertions enabled; the exact equality is also checked. An optional work directory and max-q=10 extend enumeration using [the q9 generator](../sims/nb_d7_block_gen936.cpp). For q=10 the generator retains all 605,107 order-nine augmentation candidates, without complementing, so every nine-vertex graph is represented. Each of the four disjoint index intervals then augments every such graph by a minimum-degree vertex and complements the result. Every ten-vertex complement has such a nine-vertex remainder. Thus coverage is exhaustive despite repeated topologies. All four shards completed, with zero failed boxes. Their final candidate counts were 8,346,632; 13,860,058; 17,986,040; and 25,344,710. An independent count by minimum-degree multiplicities gave exactly those four counts: for a nine-vertex remainder of minimum degree m attained at c vertices, the number of admissible augmentations is sum_{p=0}^m binom(9,p) + binom(9-c,m+1-c), interpreting out-of-range binomials as zero. The q=10 maximum recursion depth was 8, maximum finite split lower endpoint 16. The finite-order LP approach gives an independent route to q>=10.
 
 ## Scope
 
-Together with the q>=164 theorem, this verifies the local saturated block-credit inequality in two complementary ranges, independently of degree excess, cut connectivity, and entrance. No original open problem count changes. The remaining orders are addressed by separate exact finite-order inequalities, not by an assumption that all further enumerations will pass. Independent nonauthor review is required before promotion.
+Together with the q>=164 theorem, this verifies the local saturated block-credit inequality at q<=10 and q>=164, independently of degree excess, cut connectivity, and entrance. No original open problem count changes. The remaining orders are addressed by separate exact finite-order inequalities, not by an assumption that all further enumerations will pass. Independent nonauthor review is required before promotion.
