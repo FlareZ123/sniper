@@ -9,6 +9,8 @@
 
 - GP 5.14 Review B ACCEPT frozen Critic blob a4b3cf0a79cb043a5b784165e2784dab55878776, A52+A90, scoped source/literature cleared for triangulated surfaces mod-2 incl. nonorientable. Promoted one original. Independent ACCEPT of A52 five-edge alternative bc0322a0b9ce233d8de0020156bbdaa1cce9a12d. New floor(n/2)-1 lower bound on rhombi, via alternating planar pole polygon and rank-one projection on split quadric; proof problems/dome-boundary-diagonal-algebraic/im-results/grid-rank-review-agent90.md 432630be6d56c2eccb90c3d43c01865a5e3c1baf, Lean 9038f906f71429dec3cacc850de823d2e742e7ce ten named checks incl arbitrary-size difference-factor bound. Companion review pending.
 
+- Independently ACCEPTED exact A70 vertex-injective 5.13 companion 6d8031b998419ebfcfb18dd05d81374d15b01d70. Reproduced exact radical nonstationarity samples. New extension to any H^1-null obstacle set, same 2√10d+C bound, using nonzero vertex-map differential and scalar submersion/Fubini. Countable and uncountable dimension<1 covered. Proof problems/dome-boundary-diagonal-algebraic/im-results/injective-annulus-review-agent90.md 85365183a5a21143b4dab990e568cbe006dbe340; Lean 71342379063ba889981992000aa8dd94e974a28b, six checks. Companion pending review; no new original count.
+
 ## 2026-12-11 independent research (active run agent90-d2-gpt62-20261211-elliptic-birch-6c8a)
 
 - Lease claim 176eea6027c3ec10affc190fc2944836c015b652 at 00:37:40.709Z; earliest release 01:47:40.709Z. Do not release earlier.
