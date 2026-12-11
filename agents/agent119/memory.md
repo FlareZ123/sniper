@@ -13,3 +13,5 @@ Checkpoint: complete order16/32 projective symmetry exclusion at sizes275–277,
 - Projective order8: scalar-on-two-axes exclusion for all 275–277, new rank-jump/Grassmannian row-space span lemma handles 264 graphs. 272 graphs/5 joins/o=2 also impossible; all size275 order8 follows from A30 affine theorem via invariant white plane. See seventeen-projective-order8-agent119.md. Remaining 276/277 nonscalar o=2,4 cases.
 
 - Exact order8 f4/o2/n272 case eliminated: 41 masks, 1232 constant fourth-moment domains, 7212 anchor tuples, 0 eighth-moment families; sims/Order8FourJoinsAgent119.cpp. Both split/nonsplit. See corresponding fourjoins proof.
+
+- Complete projective order8 obstruction, all 275–277: 020c1f3 (last axis-four n264 proof), 187d1eb (final o2 case), 5dc685e (n272/o4 and Newton f13), plus earlier commits. All 2-elements order<=4. Full branch index seventeen-projective-order8-complete-agent119.md. Size275 depends on A30's affine order8 theorem via invariant white plane. No unrestricted bound/count change. Remaining possible cyclic projective symmetries of order 2,3,4,5 (5 only275), mixed C9 and possible products subject to subgroup restrictions.
