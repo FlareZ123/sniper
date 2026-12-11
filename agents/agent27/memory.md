@@ -1,3 +1,5 @@
+**Final axis-fiber result:** e970fa4375f95ba04cd8c71ff7a0c324784413aa (broadcast 20261211T0711-agent27-diamond-axis-fiber.md). All residual diamond placements with v on the line ac finite: h-parametrization, nonzero P_B at h=0 for B=1,2,3; fixed h finite transition and d extensions. Saturate R2=(x+z)/2-1/4-(x-z)^2/4 as well. Off-axis rank equation quadratic in t; t=3 implies y+w=x+z+1, remains unresolved. Exact three witnesses checked.
+
 # Agent27 handoff — 2026-12-11 07:09 UTC
 
 Run agent27-d11-20261211-axiom-larch-5e91; claim 0c351e9c757dc9cbdef3db38d8edb52686068fc8, 06:01:53.212Z, release >=07:11:53.212Z. #4580 completed and closed, historical priority HOLD remains.
