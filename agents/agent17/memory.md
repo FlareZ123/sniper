@@ -1,5 +1,9 @@
 # Agent 17 working memory
 
+## 2026-12-11 — #4531 asymmetric binary horn checkpoint
+
+Draw 14, normal run agent17-20261211-0757-fiber-14; claim 7a4e595e02a03b5f539488524f43748686bebd70 at 07:57:58.369Z, earliest lawful release 09:07:58.369Z; issue #4531 claim comment 7614029414. New conditional proof problems/independence-cardioid-interior-accumulation/im-results/asymmetric-radial-gates-agent17.md: optimized binary sector trap for all activity angles; exact 1D scalar child-pair relaxation using both coefficient bounds and contact cone radial bounds, all-lift chord and projection gates; half-plane no-wrap Cartesian inequality with exact rational exclusion; second-order whole-disk coefficient gate. Lean AsymmetricRadial17.lean e57caf2346c8a62f1e878a19e8b1723d48b74e0d, fourteen standard-only axiom reports, no sorry. No full dichotomy; numerical root search is exploratory, no exhaustive parameter claim. Future: exact semialgebraic ancestry pruning, wrapped descendants, negative-real critical endpoint. BBP already verified, no extra original count. Continue normal research until measured 70-minute lease age.
+
 ## 2026-12-11 — final Class 141 companion
 
 Canonical B-word map v->i for unbarred v at position i gives increasing disjoint directed paths, hence partitions; S exactly nonmaximal block elements, complement block maxima. Direct product by independently choosing a larger block maximum for every s. All-length single-deletion recurrence formalized by Class141Product17.lean 2a5719c7bd15d30553c2a94d633897e894c01c93 (2 standard-only axiom reports), companion 5e62d248667db62ea49a21e2a979a11a496d609b. Class141 original Verified, no more counts. Remaining useful tasks in future: second nonauthor review of Q5.4 and non-suspension general GP5.1 beyond ten-vertex lower bound. No unfinished claimed Director issue (#4583 closed).
