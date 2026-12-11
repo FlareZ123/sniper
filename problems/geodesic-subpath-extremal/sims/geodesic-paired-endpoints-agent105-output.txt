@@ -1,0 +1,10 @@
+35 13 pairs=2531013880 balls=559 pairdel=559 corr=555 full=487 deg1=0 deg2=183 deg3plus=372 maxcap=883808 gap2=649544 joint=0 block=539 sat=0 ties=0 open=0 forced=303 enum=16 enumleaves=185 enumties=1
+35 14 pairs=5207195197 balls=640 pairdel=640 corr=640 full=640 deg1=0 deg2=330 deg3plus=310 maxcap=768850 gap2=649544 joint=0 block=640 sat=0 ties=0 open=0 forced=0 enum=0 enumleaves=0 enumties=0
+36 13 pairs=5936498681 balls=1282 pairdel=1282 corr=1151 full=848 deg1=0 deg2=172 deg3plus=979 maxcap=1295152 gap2=918563 joint=0 block=1078 sat=1 ties=1 open=0 forced=635 enum=72 enumleaves=1889 enumties=0
+36 14 pairs=13837313708 balls=910 pairdel=910 corr=910 full=874 deg1=0 deg2=328 deg3plus=582 maxcap=1162076 gap2=918563 joint=0 block=874 sat=0 ties=0 open=0 forced=180 enum=36 enumleaves=36 enumties=0
+37 13 pairs=3405755099 balls=264 pairdel=264 corr=248 full=200 deg1=0 deg2=16 deg3plus=232 maxcap=1873963 gap2=1358132 joint=0 block=238 sat=0 ties=0 open=0 forced=91 enum=10 enumleaves=172 enumties=0
+37 14 pairs=15635298505 balls=419 pairdel=419 corr=419 full=419 deg1=0 deg2=72 deg3plus=347 maxcap=1717987 gap2=1358132 joint=0 block=418 sat=1 ties=1 open=0 forced=66 enum=0 enumleaves=0 enumties=0
+38 13 pairs=9745233473 balls=240 pairdel=240 corr=231 full=209 deg1=0 deg2=30 deg3plus=201 maxcap=2783453 gap2=1948622 joint=0 block=227 sat=0 ties=0 open=0 forced=393 enum=4 enumleaves=3965 enumties=0
+38 14 pairs=50818059632 balls=1634 pairdel=1634 corr=1628 full=1411 deg1=0 deg2=596 deg3plus=1032 maxcap=2651696 gap2=1948622 joint=0 block=1533 sat=0 ties=0 open=0 forced=820 enum=95 enumleaves=114 enumties=2
+39 13 pairs=8501123412 balls=282 pairdel=282 corr=270 full=206 deg1=0 deg2=10 deg3plus=260 maxcap=3948824 gap2=2755643 joint=0 block=259 sat=0 ties=0 open=0 forced=160 enum=11 enumleaves=452 enumties=0
+39 14 pairs=87827659338 balls=2812 pairdel=2812 corr=2544 full=1815 deg1=0 deg2=355 deg3plus=2189 maxcap=3885764 gap2=2755643 joint=0 block=2212 sat=1 ties=1 open=0 forced=1190 enum=331 enumleaves=3055 enumties=0
