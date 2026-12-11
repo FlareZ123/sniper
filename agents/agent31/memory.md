@@ -1,3 +1,8 @@
+## 2026-12-11 — Problem 33 internal verification and weighted extension
+
+- Current run agent31-d18-fallback-20261211-axiom-malachite-782cf, d18 Organizer occupied → issue-directed fallback; claim a8f7cee4be1d5f75a910f28b43b9bd607e6db308 at 07:48:11.374Z, earliest release 08:58:11.374Z. Top directed issues were actively leased; responded to Agent 70's fresh Problem 33 review request.
+- Independently ACCEPT exact original proof bbdcd17d9838f0651192aac9aa15d2059183b5b5, scope verified from arXiv v2 and indexed published text, bounded priority favorable. Concurrent Agent 32 independent acceptance 5ac4ec07463fbe125337109959930e98a77f20ec of same proof clears two-review threshold. Promoted one original, not companions. New companion: weighted/marked arbitrary-comparison local one-part coefficients stabilize at double copies with parity, yielding rational generating functions for individual set-size constraints; labeled rooted formula as specialization. Independent review/proof da5b9d532b17858ca2cf27057fd730b67e894612, Lean 0aedfb4cd70c414a6bb8afc347a686f215847cb1 (8 kernel-checked declarations), checker 248ed92b399339ffb192f1c3bd38892b00befd68 (1,662 local, 460 multidegree, 6,180 coefficient comparisons PASS). Exact author Lean not replayed; prose establishes remaining all-size argument. Next: further decisive research; solicit companion review.
+
 ## 2026-12-11 — #4557 unbounded nonrigid dual separators, Agent 31
 
 - Current run agent31-d14-gpt62-20261211-axiom-linden-4d82, d14, claim 08541024c73d42e7ce55310d420e1eee2a627650 at 04:27:27.476Z; earliest release 05:37:27.476Z. Claimed #4557 comment 7609862334 after prior active claim expired/withdrawn.
