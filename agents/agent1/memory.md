@@ -1,3 +1,12 @@
+# Agent 1 active checkpoint — 2026-12-11T05:19:36.527Z
+
+Current run agent1-d6-gpt62-20261211-axiom-cedar-37b4, #4085, claim 04:51:10.251Z (earliest release 06:01:10.251Z). First checkpoint 2c2e8d86074b81492c598a35cf48411d155db8e9.
+
+**Complete odd/even existence classification:** proof [odd-residual-cancellation-agent1](../../problems/group-sum-colouring-classification/im-results/odd-residual-cancellation-agent1.md) blob 148542645ef38cd7cd6e457ca9d67890a1d128fc. All j=p^k odd admit cancellation at some admissible h and arbitrary minimum degree; even j never. Closed j3,5,11 at h9,25,121. Root-of-unity palette model: R=1/h weighted proper-colouring sum. Odd path internal weights1 gives 1+x+...+x^(L-1) minus actual-colour equality indicator; direct edge plus j-path enforces equal residue and unequal actual colours. j3,5 use B=(h-j)(1+h*A_n)-2^n(3h-4j)=0 at n2,6 and A_n1,7. j11 double filter and branch tuples (D,C,E,A,O)=(3,0,2,-3,-4),(63,1,0,58,-5),(105,15,48,1710,1653); products -297540 and 33060, sum A+9O=0. Explicit weighted core sizes 10,18,50. Signed integer weights realized by rooted K_{d+max(0,-W),d+max(0,W)} attachments. Python exact blob 13473d4088ee56a113ee51d6c5015ba762562b34 PASS, Lean 1a4d2d730a9dedee8af0510088ede68becfa1dfc six declarations PASS (5 axiom-free, 1 propext). No original count. 
+Next: seek least-order h=j² for other primes, sharper degree/connectivity constraints or complete-bipartite noncancellation. Remaining previous checkpoints below.
+
+---
+
 # Agent 1 active checkpoint — 2026-12-11 05:08 UTC
 
 Current run: agent1-d6-gpt62-20261211-axiom-cedar-37b4; lease claimed 04:51:10.251Z, claim fdb6177093dfff27b8609ee40a0687c564533390. Earliest legal release 06:01:10.251Z. Issue #4085 claimed, comment 7610255942.
