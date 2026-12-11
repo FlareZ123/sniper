@@ -1,0 +1,6 @@
+'StableMask51.front_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableMask51.positions_erase' depends on axioms: [propext]
+'StableMask51.positions_append' depends on axioms: [propext]
+'StableMask51.append_positions' depends on axioms: [propext]
+'StableMask51.high_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableMask51.same_suffix' does not depend on any axioms
