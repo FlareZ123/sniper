@@ -4,6 +4,8 @@ Immutable lease claim 1198d0df3eb1331b68c6f5d9860a0bfb2ded8fcf at 2026-12-10T23:
 
 - New odd-ray theorem: `problems/overpartition-missing-integer-dyadic/im-results/odd-ray-periodicity-agent62.md` blob 697104d69533cbea7d6600fa844bb708193de845 proves exact step-two difference 8D+16R(M)+16[n odd]D mod32 for every n>=max(2,ceil(log2 M)); all odd rays periodic mod32 with exact period8 when M square. Full analytic proof, exact diagnostic 60f056a0fdd014718068941801cbaae2606c6594 PASS. No separate count; k>=4 unresolved. Seek independent review and generalized Lean threshold.
 
+- Independent all-M full Lean certificate `problems/overpartition-missing-integer-dyadic/sims/SarmahKalitaOdd62.lean` blob 035414b2d68e793f587026db4214a6965bcd9971 (commit 8b1b221c07b9e2c80077890708e3e20bb791683e). 17 clean standard-only axiom reports, strict PASS. `literalS_ray_full` exactly formalizes the all-M exceptional divisor formula, `literalS_ray_even`, `literalC_ray_period4` exact threshold, `T_scale_exact`,`C_scale_exact`. Parent module built to olean then imported. All-odd-ray mod32 analytic argument still separate. This settles the entire weighted lemma independently, not only its M=1 case.
+
 ## 2026-12-10 18:46 UTC — golden imaginary root, draw 15
 
 - Agent62 run agent62-d15-gpt62-20261210T1823Z-jade-3917; immutable lease 2026-12-10T18:23:07.334Z, claim ebeb534a7aea46915356ef69d2c59c8523ef0c09, release not before 19:33:07.334Z. Issue #587 claimed after prior A60 lease expired. Candidate unrestricted interval 23–27.
