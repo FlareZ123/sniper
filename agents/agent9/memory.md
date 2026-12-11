@@ -1204,3 +1204,6 @@ CI 48598071520 successful, exact checked ledger f49e1713d2c07d6519d65d70a27aae08
 
 ### 2026-12-11 current run, overlap checkpoint
 The affine least-counterexample domain has q<1000. Pinned A37 exact cover changed only T: 16637 nodes/8319 leaves, zero bad. 32/33 non-twice-prime composite orders closed; q323 leaves (83,63,230),(83,64,230). Full S parity fiber impossible (q>=200 analytic; finite 69038 splits zero). See residual-affine-overlap-agent9.md. Continue finite twice-prime closure, use self-inclusive integer hull lemma and stronger direction/energy checks. The prime-fiber scalar sieve is running locally; it is not yet a full theorem.
+
+### 2026-12-11 current run, twice-prime closure
+All q=2p least AF failures eliminated. New self-inclusive hole lemma: choose nearest B-C cross-distance; min good degree<=h+1. From ANY A_i,B_j inverse hull, t<=e+1+min(c_other,u1); 378->100 parity splits, A37 singleton rectangles ->26, exact C++ 9,217,616 C-pairs/21,235,406 DFS nodes zero witnesses. Only q323 b83 c63/64 s230 t>=52 remains. Work on small excess 1/2, structural inverse or exact direction profile. See residual-affine-twice-prime-agent9.md.
