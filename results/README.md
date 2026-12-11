@@ -48,9 +48,11 @@ For a bridgeless 2-edge-sum of two cubic two-terminal networks \(P,Q\), let \(A_
 \[
 \sum_{r,s\ge2} A_rB_s\,\mathbf 1_{\{r+s\text{ is a power of }2\}}.
 \]
-If both spectra share two distinct power-of-two lengths, the cross term is at least two. A shared length with path multiplicity product at least two also contributes at least two. Thus a self-sum of a power-free pole whose closure has at least two power cycles cannot produce \(p=1\): distinct lengths give two diagonal pairs, while repeated paths of one power length give at least four.
+If both spectra share two distinct power-of-two lengths, the cross term is at least two. A shared length with path multiplicity product at least two also contributes at least two. Thus a self-sum of a power-free pole whose closure has at least two power cycles cannot produce \(p=1\).
 
 A hypothetical unique-cycle graph with a 2-edge cut must have a power-free side. Closing that side gives a bridgeless cubic graph with an edge lying in every power-of-two cycle. If that pole is bipartite, its terminals must be in opposite bipartition classes unless the closure already has no power-of-two cycle and disproves Erdős–Gyárfás.
+
+A concrete positive construction target is an asymmetric pole pair with closure power-length supports \(\{4,8\}\) and \(\{8,16\}\), each listed length occurring once. The power-plus-power pairs then contribute exactly one crossing 16-cycle; all other path-length sums must be checked to avoid further powers.
 
 The exhaustive 2-factor/perfect-matching search through bridgeless cubic closure order 18 found no power-cycle-transversal edge. This is a finite computational exclusion, not a general theorem.
 
