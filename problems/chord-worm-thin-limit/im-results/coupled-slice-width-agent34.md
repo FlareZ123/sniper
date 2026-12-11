@@ -156,7 +156,7 @@ This contradicts the A11 area upper bound. Therefore W<W0.
 ## Reproducibility and scope
 
 - [Pure-standard-library exact verifier](../sims/lifted_lower98/coupled_slice_width34.py): recomputes every floor square root, all 81 residuals, the dual value and the strict comparison using Fraction only.
-- [Lean arithmetic check](../sims/CoupledSliceWidth34.lean): checks the square-root lower bounds, multiplier/residual nonnegativity and the final rational inequality using Std only. It does not formalize the continuum geometry or the generic LP-duality argument.
+- [Lean arithmetic check](../sims/CoupledSliceWidth34.lean): checks exact floor status for every square-root bound (both the lower square and the next-grid upper square), denominator positivity, all 81 residuals, nonnegative multipliers, the exact dual value and the strict final comparison using Std only. It does not formalize the continuum geometry or the generic LP-duality argument.
 - The exact cap d<=1581/5000 is integrated into [A60's vertical driver](../sims/lifted_lower98/coupled_vertical60.py) for every target T<=37/100.
 
 The previous vertical workflow completed 14 of 16 depth-four shards; shards 1 and 3 reached the former 45-minute timeout. The updated workflow allows 60 minutes per shard and uses the narrower exact cap. Full coverage and literal replay are still required before claiming a global 0.370 vertical-only bound. The existing unrestricted lower bound C>=369/1000 is unchanged. This is an author-level partial result; independent review and external priority are pending.
