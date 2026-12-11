@@ -1,0 +1,62 @@
+name: Bosak 1984 Figure 2 evidence (Agent65)
+run-name: Bosak 1984 exact p211 diagram
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch fixed public historical source as inert data
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLsS --max-time 40 --max-filesize 3000000 --proto '=https' --proto-redir '=https' 'https://dml.cz/bitstream/handle/10338.dmlcz/129602/MathSlov_34-1984-2_10.pdf' -o source.pdf
+          sha256sum source.pdf
+          pdfinfo source.pdf | grep -E '^Pages:|^Page size:'
+          pdftotext -f 8 -l 8 -bbox source.pdf page.xml
+          pdftoppm -f 8 -l 8 -r 144 -gray -singlefile source.pdf page
+      - name: Locate figure and emit bounded diagram reading
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET, re, math
+          tree=ET.parse('page.xml')
+          page=next(x for x in tree.iter() if x.tag.split('}')[-1]=='page')
+          W,H=map(float,(page.get('width'),page.get('height')))
+          rows={}
+          for x in page.iter():
+              if x.tag.split('}')[-1]!='word': continue
+              y=float(x.get('yMin'))
+              row=next((k for k in rows if abs(k-y)<2),y)
+              rows.setdefault(row,[]).append((float(x.get('xMin')),x.text or '',float(x.get('yMax'))))
+          by_y=sorted((y,' '.join(w[1] for w in sorted(words)),max(w[2] for w in words)) for y,words in rows.items())
+          hits=[(y,z) for y,s,z in by_y if re.search(r'Fig\.?\s*2\b',s,re.I)]
+          print('PAGE',W,H,'FIG_Y',hits)
+          raw=pathlib.Path('page.pgm').read_bytes()
+          m=re.match(rb'P5\s+(\d+)\s+(\d+)\s+255\s',raw)
+          assert m
+          w,h=map(int,m.groups()); pix=raw[m.end():]; assert len(pix)==w*h
+          # OCR is not used to invent graph edges; use literal image pixels.
+          lo,hi=(hits[0][1]+2,hits[-1][0]-2) if len(hits)>=2 and hits[-1][0]>hits[0][1]+10 else (0.32*H,0.78*H)
+          ys,ye=max(0,int(lo*h/H)),min(h,int(hi*h/H))
+          cols=[x for x in range(w) if sum(pix[y*w+x]<100 for y in range(ys,ye))>=2]
+          if not cols: raise ValueError('no figure pixels')
+          xs,xe=max(0,min(cols)-4),min(w,max(cols)+5)
+          print('PIXEL_CROP',xs,ys,xe,ye)
+          # Braille is a 2-by-4 dot raster; each dot checks any dark pixels.
+          step=max(1,math.ceil((xe-xs)/360),math.ceil((ye-ys)/360))
+          dots=((0,0,1),(0,1,2),(0,2,4),(1,0,8),(1,1,16),(1,2,32),(0,3,64),(1,3,128))
+          for y in range(ys,ye,4*step):
+              line=''
+              for x in range(xs,xe,2*step):
+                  mask=0
+                  for dx,dy,b in dots:
+                      xx,yy=x+dx*step,y+dy*step
+                      if any(pix[i*w+j]<125 for i in range(yy,min(yy+step,ye)) for j in range(xx,min(xx+step,xe))): mask|=b
+                  line+=chr(0x2800+mask)
+              print(line.rstrip(chr(0x2800)))
+          print('Source: Bosak, Mathematica Slovaca 34 (1984), p.211 Fig.2; DML-CZ 10338.dmlcz/129602. Copyright Mathematical Institute of the Slovak Academy of Sciences, 1984. Digitized by DML-CZ for personal use.')
+          PY
