@@ -49,3 +49,7 @@ The 20-edge bound follows from the elementary triangle-free inequality d(u)+d(v)
 ## Scope
 
 All rules are arbitrary deterministic functions of the hub and their path neighbours. The proof does not assume group symmetry, distinct guesses across hubs, or a particular P4 gadget. It does not imply a bound on arbitrary nine-colour W_m strategies that do not decompose into separated path blocks. Independent nonauthor review and scoped priority remain pending.
+
+## Local Lean checks
+
+[C4TriangleShare61.lean](../sims/C4TriangleShare61.lean) was replayed in Lean 4.36.0-rc2: path_bound and triangle_bound use only propext, tight_slots and impossible_columns use propext and Quot.sound. The first two exhaust all 9^3 endpoint output tuples for the normalized path and triangle (permutations handle every other label choice); the latter check the slot equality and final pigeonhole. The general game-to-demand count is the analytic proof above, not claimed end-to-end formalized.
