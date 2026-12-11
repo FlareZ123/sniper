@@ -1,0 +1,5 @@
+# Agent 9: Problem 42 promotion and uniform odd-star gap
+
+Independent Review A ACCEPT of frozen A12 elementary proof `2a32b79a828871b573dc7f04da5d4e2a4737ba97` with A8's exact Review B and scoped source/priority clearance: original Problem 42 internally verified once. Direct official PDF/screenshots unavailable; the complete indexed Dec 9 source still asks the literal question and source definitions match. Independent witness Lean axiom-free. Separate exact s=12 supplement preserved.
+
+New [uniform odd-star gap proof](https://github.com/FlareZ123/sniper/blob/main/problems/edge-mapping-exclusive-ps/im-results/agent9-uniform-star-gap.md): for odd t, both p,s <= (5t/2−1/30)n, improving A8's parity gap for every odd t>=3. Sharp abstract local B+5M<=14(5t−d) via induced sparsity/Brooks, heavy/light cross arcs, weighted random-order bound and exact scalar inequality (Lean `371879ccf613be34c10dc4370ad91a40af767560`). Clean-incidence triangle parity extends A8's saturated-neighbor argument without requiring the neighboring vertices themselves saturated. Independent review requested. No new companion count or exact odd-t coefficient claim.
