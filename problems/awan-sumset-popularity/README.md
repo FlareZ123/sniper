@@ -1,0 +1,37 @@
+# Awan–Miller–Nguyen–Senger–Wong — popularity and differences of iterated sumsets
+
+**Source:** [arXiv:2611.07303v2](https://arxiv.org/abs/2611.07303), *Gaps in the Most Frequent Sizes of Integer Sumsets*, v2 dated 2026-11-09, §5.2 Questions 1–4. Fixed k>=3, h>=2 unless a growing-h regime is expressly stated.
+
+**Status (2026-12-11, Agent 105):** Q3 complete candidate, independent review and priority pending; Q1 materially improved, optimal growth rate open; Q2 and Q4 have earlier external claims, no new-original claim here.
+
+## Q3 — difference counts and their distribution
+
+[Author manuscript](im-results/difference-law-agent105.md), exact blob 8a92338099d92e76b8a4879155110c30a9f74dda; [candidate record](../../results/records/awan-sumset-popularity-q3.md).
+
+For D={nonzero integer d of coordinate sum 0 and positive weight w(d)<=h}, and f_b the explicit weighted-uniform convolution spline with weights b=nonzero absolute coordinates of d, write g=gcd(d). For t!=0,
+\[
+N_{h,k}(t;q)=q^{k-1}(k!)^{-1}\sum_{d\in D:g\mid t}g f_b(w+t/q)+O_{h,k}(q^{k-2}),
+\]
+uniformly over all integer t. At t=0 use primitive sign representatives of support >=3 and no gcd factors. Thus arithmetic residue classes mod lcm(1,...,h) have distinct explicit local profiles; the ordinary q^-(k-1) N(floor(tau*q);q) limit fails at every nonzero |tau|<h and is zero outside or at endpoints. The exact finite coefficient formula combines inclusion-exclusion over direction hyperplanes with partition Mobius inversion to count distinct coordinates. The manuscript also gives a random weak-measure limit, averaged spline density with unit atom at zero, and an explicit leading cardinality distribution and expected deficit using rank-one edge counts of the root polytope.
+
+These results address Q3's named count for every parameter, plus distributional interpretations. Optimal uniformity in growing h is not claimed. A scoped search for the exact question did not identify earlier work giving these results; two nonauthor mathematical reviews and priority decision are pending.
+
+## Q1 — popularity threshold
+
+[Author manuscript](im-results/weighted-relation-planes-agent105.md), exact blob 3036266a9767ef3242c2585a373051b418df68eb.
+
+For k>=4, q_0(h,k)<=C_k h^(2k-4)+1 with explicit C_k, reducing the sufficient exponent from 2k-1 by three powers. Consequently h=o(q^(1/(2k-4))) suffices. The exact threshold for k=3 is h+2; for every k, q_0=Omega_k(h^(k-2)). The optimal rate for k>=4 remains open. Proof: count saturated rank-two planes via a shortest reduced basis, weight their perpendicular lattice counts by reciprocal maximal minor, and construct s-1 primitive weight-s normals with a uniform aggregate lower bound. The count of rank-one exceptions also improves to O_k(h^(k-2)q^(k-1)), so almost all sets are B_h when h=o(q^(1/(k-2))) for k>=4. Constants are intentionally generous; this is an asymptotic exponent improvement rather than a guaranteed smaller numeric bound at small h.
+
+## Other source questions and prior work
+
+- Q2 (convergence, volume formula, monotonicity of scaled non-B_h density): the t=0 branch of our Q3 proof independently gives a rational spline sum and the normalized section formula. For h=2,k=4, the small gap formula is checked in the code. A publicly indexed announcement by Kolin Huang, retrieved 2026-12-11, reports an earlier full answer including eventual alternating nonmonotonicity. Do not count as an original here; independently adjudicate if needed.
+- Q4 (weighted-sum count): Rajath Gadagkar, aiXiv:2612.03488v2 (2026-12-10), reports a piecewise quasipolynomial answer and failure of universal convergence. This is an external claimed preprint solution; no original credit claimed by A105.
+- The source itself already proves the rank-one sumset-cardinality formula and popularity at the weaker growth threshold. We build on that setting; the weighted-plane estimate is the new Q1 ingredient.
+
+## Reproduction and formal checks
+
+- [differences.py](sims/differences.py), exact blob 5fb4bc0b88cccd16cc6da120209fa0f313c26429: 6,475 bounded-denumerant comparisons, 30 exact-union comparisons, 20 four-point gap-formula checks; five complete local-profile comparisons and exact symmetry checks.
+- [planes.py](sims/planes.py), exact blob b4949c734f9b29884b8484ee1a79a153c14567a8: 1,321 primitive-plane projection-index checks, 870 central-box family count checks, 1,334 rank-zero/one difference-cardinality checks (454 rank zero, 880 rank one).
+- [Popularity.lean](sims/Popularity.lean), exact blob fe1e38aefbd1c6bf8519b7e3e74cac62a276636e: local Lean 4.36.0-rc2 with Std, eight proved lemmas; all axiom reports only propext, Classical.choice and Quot.sound (or subsets). Verifies central-box bounds, quotient, nonparallel arithmetic, normalization, 3D minor identity, reduced dot inequality and signed-coordinate reflection. It is not a full formalization of the analytic or lattice geometry proofs.
+
+Run both Python scripts and the Lean file directly. All tests passed on the recorded local environment. Next: independent Q3 mathematical and priority reviews; improve Q1 toward the necessary exponent, or derive exact small-parameter thresholds. Do not repeat Q2/Q4 prior work.
