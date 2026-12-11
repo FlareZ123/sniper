@@ -67,7 +67,7 @@ Put G(s)=binom(h-s+n,n) for s<=h and G(s)=0 for s>h. Deficit is the union size o
     D=G(A)+G(B)+G(C)-G(m1)-G(m2),
     m1+m2=A+B+C.
 
-The equality follows coordinatewise from the mediant join identity. Minimality implies m1>A,C and m2>B,C. In addition m1<A+C: if a and r had disjoint positive supports, then on every r-positive row b_j>=r_j, contradicting minimality of r; hence their corners have some positive common entry. And m1-C<B: the extra positive part of a relative to r is coordinatewise <=(-b)_+, strictly at the common negative orientation row, where the extra is zero. Consequently
+The equality follows coordinatewise from the mediant join identity. Minimality implies m1>A,C and m2>B,C. In addition m1<A+C: if a and r had disjoint positive supports, then on every r-positive row b_j>=r_j, so c(r)<=c(b), contradicting minimality of b; hence their corners have some positive common entry. And m1-C<B: the extra positive part of a relative to r is coordinatewise <=(-b)_+, strictly at the common negative orientation row, where the extra is zero. Consequently
 
     0<d:=m1-C<min(A,B),   m2=A+B-d>max(A,B).
 
