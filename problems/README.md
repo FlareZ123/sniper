@@ -47,7 +47,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Awan — connected-partition truncation thresholds](awan-connected-partition-truncation/README.md) | Open for research | Open general threshold |
 | [Banana-tree gonality](banana-tree-gonality/README.md) | Open for research | Analytic partial family classification and algorithms |
 | [Binary plaquette periodic extreme points](binary-plaquette-periodic-extremes/README.md) | Open for research | Open original |
-| [Binary twofold radius-one covering of Q8 (OEIS A004045)](binary-twofold-covering-eight/README.md) | Open for research | 62<=K<=64; new folded-edge-energy obstruction Q>=98 at M62, residual 37/956 excess profiles at M62/63. |
+| [Binary twofold radius-one covering of Q8 (OEIS A004045)](binary-twofold-covering-eight/README.md) | Open for research | 62<=K<=64; exact class-distance certificates force Q>=106 and tau>=2 at M62; 21/956 residual necessary histograms at M62/63. |
 | [Binary-grid monochromatic-rectangle minima](box-rectangle-minima/README.md) | Open for research | unrestricted open |
 | [Bipartite degree realizability](bipartite-degree-realizability/README.md) | Open for research | Open unrestricted complexity |
 | [Bipartite identification-critical graphs (MO 351610)](bipartite-identification-critical/README.md) | Open for research | exact exclusion through order 16, no full solution |
