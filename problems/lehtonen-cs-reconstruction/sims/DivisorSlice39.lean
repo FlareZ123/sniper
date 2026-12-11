@@ -314,3 +314,75 @@ theorem positive_slice_units_fin (k d m : Nat) (u : Fin k -> Nat)
   | succ q => simp
 
 end DivisorSlice39
+
+
+namespace DivisorSlice39
+
+def DivisorPairingEdgeInSlice (d k m : Nat) (Q : List (Nat × Nat))
+    (r x y : Fin k -> Nat) : Prop :=
+  exists v : Fin k -> Nat,
+    sumFin k r + d * sumFin k v = m ∧
+    DivisorPairingEdge d k Q (fun i => r i + d * v i) x y
+
+def ScaledPairingEdgeOfMass (k q : Nat) (Q : List (Nat × Nat))
+    (x y : Fin k -> Nat) : Prop :=
+  exists v : Fin k -> Nat,
+    sumFin k v = q ∧ ScaledPairingEdge k Q v x y
+
+theorem divisorSliceEdgeOfMass_iff {k : Nat} (d m q : Nat) (hd : 0 < d)
+    (Q : List (Nat × Nat)) (r x y x' y' : Fin k -> Nat)
+    (hmass : sumFin k r + d * q = m)
+    (hx : forall i, x i = r i + d * x' i)
+    (hy : forall i, y i = r i + d * y' i) :
+    DivisorPairingEdgeInSlice d k m Q r x y ↔
+      ScaledPairingEdgeOfMass k q Q x' y' := by
+  constructor
+  · rintro ⟨v, hvMass, hEdge⟩
+    have hSlice := divisorSliceEdge_iff d hd Q r v
+      (fun i => r i + d * v i) x y x' y' (by intro i; rfl) hx hy
+    have hScaled := hSlice.mp hEdge
+    have hMul : d * sumFin k v = d * q :=
+      Nat.add_left_cancel (hvMass.trans hmass.symm)
+    have hq : sumFin k v = q := Nat.eq_of_mul_eq_mul_left hd hMul
+    exact ⟨v, hq, hScaled⟩
+  · rintro ⟨v, hq, hScaled⟩
+    have hSlice := divisorSliceEdge_iff d hd Q r v
+      (fun i => r i + d * v i) x y x' y' (by intro i; rfl) hx hy
+    have hEdge := hSlice.mpr hScaled
+    refine ⟨v, ?_, hEdge⟩
+    rw [hq]
+    exact hmass
+
+def sliceLift {k : Nat} (d : Nat) (r : Fin k -> Nat) (x : Fin k -> Nat) : Fin k -> Nat :=
+  fun i => r i + d * x i
+
+theorem sliceLift_injective {k : Nat} (d : Nat) (hd : 0 < d) (r : Fin k -> Nat) :
+    Function.Injective (sliceLift d r) := by
+  intro x y hxy
+  funext i
+  have hi := congrFun hxy i
+  have hmul : d * x i = d * y i := Nat.add_left_cancel hi
+  exact Nat.eq_of_mul_eq_mul_left hd hmul
+
+theorem sliceLift_residue {k : Nat} (d : Nat) (r x : Fin k -> Nat)
+    (hr : forall i, r i < d) :
+    forall i, sliceLift d r x i % d = r i := by
+  intro i
+  simp [sliceLift, Nat.add_mod, Nat.mod_eq_of_lt (hr i)]
+
+theorem sliceLift_surjective_on_residue {k : Nat} (d : Nat) (r x : Fin k -> Nat)
+    (hres : forall i, x i % d = r i) :
+    exists x', sliceLift d r x' = x := by
+  refine ⟨fun i => x i / d, ?_⟩
+  funext i
+  simp [sliceLift, ← hres i, Nat.mod_add_div]
+
+theorem sliceLift_residue_iff {k : Nat} (d : Nat) (r x : Fin k -> Nat)
+    (hr : forall i, r i < d) :
+    (forall i, x i % d = r i) ↔ exists x', sliceLift d r x' = x := by
+  constructor
+  · exact sliceLift_surjective_on_residue d r x
+  · rintro ⟨x', rfl⟩
+    exact sliceLift_residue d r x' hr
+
+end DivisorSlice39
