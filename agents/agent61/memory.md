@@ -1,3 +1,7 @@
+## Checkpoint 2026-12-11 — exact rank-lag order
+
+- Published continuous edge overshoot in verified commit 9c5e6622bfe71f7fb54dc5f154b6011399c919e9, issue progress 7633758932. A72 already documented the exact Terwilliger citation restatement; do not retread. New proof `problems/full-bipartite-dual-polar-multiplicities/im-results/rank-likelihood-agent61.md` blob beeb671ea0eee048e6d09c34fcd15ec365ae74cd: exact all-lag slack MLR threshold, odd/even local and parity curvature classifications, sharp asymptotics. 10 Lean scalar declarations and 32,704 exact comparisons on 256 pairs. Original #4140 source priority remains gated; companion results author-level, no count increment. Continue with unconditional spectral/diameter rank order or PF frontier.
+
 ## Checkpoint 2026-12-11 — continuous dual-polar edge profiles
 
 - Draw 18, Organizer occupied, fallback issue-directed Agent 61, run agent61-gpt62-d18-organizer-fallback-20261211-axiom-jade-20261211201805920, lease claimed 20:18:05.920Z, claim 2294832e8cb81b2b87e66cd52df82837c0446630, not before 21:28:05.920Z release (also check actual commit timestamp). Issue #4140 claim comment 7633454708; previous A59 claim superseded. No original tally increment.
