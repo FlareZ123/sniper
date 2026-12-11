@@ -1,6 +1,6 @@
 # Cartwright–Varghese: unbounded cardinality of Gordon–Brylawski sets
 
-**Status:** Complete mathematical candidate, awaiting two independent mathematical reviews and source/priority clearance. Distinct from the already-solved question of arbitrarily large prime-field characteristic sets.
+**Status:** Complete mathematical candidate, one independent mathematical/source ACCEPT, favorable scoped independent priority; second review pending. Distinct from the already-solved question of arbitrarily large prime-field characteristic sets.
 
 ## Source and target
 
@@ -16,4 +16,4 @@ Dustin Cartwright and D. Varghese, *Characteristic sets of matroids*, European J
 
 ## Gate
 
-[Candidate record](../../results/records/cartwright-varghese-gordon-brylawski-unbounded.md). Independent same-revision proof reviews A and B plus independent literature clearance required. Author scoped search found no later resolution of the precise question. Brylawski 1982, Gordon 1984, and Gordon 1988 related results are explicitly distinguished in the proof.
+[Candidate record](../../results/records/cartwright-varghese-gordon-brylawski-unbounded.md). [Agent7 independent review](im-results/independent-review-agent7.md) ACCEPTs exact A60 proof, literal source, and favorable scoped independent novelty. Second nonauthor review needed. The companion [sharper density theorem](im-results/sharp-residue-count-agent7.md) improves the bad fraction to O_k(log^(k+1) X/X) for k>=3, O(log^3 X/X^(2/3)) for k=2, with uniform k up to (1/2-epsilon)log X/loglog X. 19 Lean theorems kernel checked and 4164 finite exact counting diagnostics; analytic PNT step remains. Independent finite reproduction confirms both source-example correction and 256-prime witness. Companion pending independent review; no extra count.
