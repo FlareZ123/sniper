@@ -24,7 +24,7 @@ permissions:
 jobs:
   census:
     runs-on: ubuntu-latest
-    timeout-minutes: 13
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 16
@@ -61,7 +61,7 @@ jobs:
           import json, os
           E=int(os.environ["E"])
           profiles=json.loads(os.environ["PROFILES"])
-          assert isinstance(profiles,list) and 1<=len(profiles)<=64
+          assert isinstance(profiles,list) and 1<=len(profiles)<=1000
           assert len({tuple(e) for e in profiles})==len(profiles)
           for e in profiles:
               assert isinstance(e,list) and len(e)==6 and all(type(x)==int and 0<=x<=9 for x in e)
