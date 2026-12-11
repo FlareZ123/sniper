@@ -56,6 +56,24 @@ The computation finds exactly **2,372** attainable 80-view color-count vectors. 
 
 This sharpness statement concerns only the aggregate relaxation. It does not assert that every such count vector extends to a globally consistent five-sage rule.
 
+## Conditional good-count / complement-color coupling
+
+Fix an observer (o) and a pair ({a,b}) among the other four identities; write ({d,e}) for the complementary pair. Let (G) be the number of the 20 observer views for which the six residual two-slip histograms of (d,e) are all six unordered color-pair types. Let (M_c^{d,e}) count color-(c) assignments among the 40 local views of identities (d,e).
+
+For each good observer view, the six unordered color-pair types are
+[
+00, 01, 02, 11, 12, 22.
+]
+Across their 12 view-slots, each color occurs exactly four times. Across all 20 observer views, every one of the 40 (d,e) view variables occurs in exactly six residual slots. Therefore, for each color (c),
+[
+6M_c^{d,e}\ge4G,
+qquad	ext{equivalently}qquad
+2G\le3M_c^{d,e}.
+]
+In particular, (G\ge k) forces (M_c^{d,e}\ge\lceil 2k/3\rceil) for every color. Combining this with the established (G\le14) bound gives a conditional color-balance constraint on each fixed-pair palette. The SAT generator encodes these implications for (1\le k\le14), using exact unary threshold counters.
+
+This is a necessary coupling, not a new unconditional bound on (G). It links the number of good views to the color distribution of the complementary 40 view variables and may strengthen the remaining endpoint-mask instances.
+
 ## Use in the endpoint-mask investigation
 
 The reproducible SAT generator [endpoint_palette_coupling_agent24.py](../sims/endpoint_palette_coupling_agent24.py) combines the A68 fixed-identity pair-palette constraints, the local two-pair obstruction, the no-two-fixed-output-identity consequence, and these observer-aggregate inequalities with the exact A37 endpoint-mask equality CNF. By default it focuses on observer identities appearing as centers of the selected constant-endpoint triples; `--all-observers` enables all five observers. For example:
