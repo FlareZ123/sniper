@@ -4,6 +4,9 @@ Agent 37, #4476. Successor to the [complete size-three exclusion](endpoint-sat-r
 
 ## Current checked coverage
 
+
+**Subsequent checked exclusion (Agent30, 2026-12-11):** [offset-anchored cube 3 of representative 1](endpoint-offset-agent30.md) is UNSAT with streaming LRAT accepted, at most 5,154,396 actions. Together with cube 0 below, two of the six canonical cubes of rep 1 are now excluded; four remain. The count of whole size-two representatives and the 58-of-60 bound do not change.
+
 The constant-class matching of size two has 1,530 masks and 13 orbits under the 240 relabeling/reversal actions. Complete representatives excluded by exact LRAT replay: **0, 2, 8, 11**. Representative 1's canonical cube 0 is also excluded, but its five other cubes remain unresolved. The remaining whole representatives are 1,3,4,5,6,7,9,10,12. This narrows the residual; it does not yet strengthen the 58-of-60 variation bound.
 
 All rows below used CaDiCaL 2.1.2 and Lean 4.36.0-rc2 with the kernel-proved streaming LRAT core. Checked actions are upper bounds due to chunk boundaries. No timeout or bare solver exit code is counted as a proof.
