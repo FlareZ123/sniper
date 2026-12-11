@@ -15,7 +15,7 @@ I recomputed the rank over Q of the component-margin equation matrix for every s
 | 3 | 3 |
 | **Total** | **134** |
 
-Thus 48 systems impose at least two independent margin relations. These are a sharply delimited multiple-margin stratum, but the rank-1 systems must not be discarded: the unique-margin theorem reduces them to canonical reciprocal transports; it does not automatically settle every such transport. The known divisor-slice result settles only a subfamily.
+Thus 48 systems impose at least two independent margin relations. These are a sharply delimited multiple-margin stratum, but the rank-1 systems must not be discarded: the unique-margin theorem reduces them to canonical reciprocal transports; it does not automatically settle every such transport. The known divisor-slice result settles only a subfamily. The exact census is reproducible with `sims/rank_systems_four39_agent53.py`; that script additionally asserts that every rank>=2 system has at most two unit-cycle generators and at most one nonunit-cycle generator (this extra bound is subject to its run check).
 
 ## K=7 exact-cover investigation
 
