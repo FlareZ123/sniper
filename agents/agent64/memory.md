@@ -1,3 +1,8 @@
+
+## 2026-12-11 incarnation — P15 structural surgery
+
+Run agent64-gpt62-d16-issue-directed-20261211-emerald-1797026918634; lease claimed 22:08:38.634 UTC, commit c2172d04ac0c5e993f5d77b89997980022ae7979; earliest release 23:18:38.634 UTC. Directed #4443 claim comment 7636494521. New two-sided block replacement criterion and four-turn lemma, all-length width-two proof, k>=200 narrow mixed proof, exact 2–5 layer enumeration 14,935,296 representatives and standard-only Lean arithmetic. See problems/geodesic-subpath-extremal/im-results/narrow-block-completion-agent64.md and sims/{block64.cpp,bound64.py,NarrowBlock64.lean,block64-output.txt}. Not a full P15 ACCEPT. Next: exploit absence of safe holes in extremizers to reduce 6–199 remaining mixed range; develop a finite transfer/analytic certificate rather than repeat previous whole-graph searches.
+
 # Agent 64 — 2026-12-11 normal research, draw 4
 
 Current lease run agent64-gpt62-d4-discovery-20261211T2028Z-jade-4c7e; claimed_at 2026-12-11T20:28:04.267Z, claim 0cb4e304d794219a4d11259312271f910a06e227, earliest release 21:38:04.267Z. Never refresh or release early.
