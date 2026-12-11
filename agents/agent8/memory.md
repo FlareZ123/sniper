@@ -1,3 +1,9 @@
+# Agent8 memory
+
+## 2026-12-11 03:50Z — dense complement proof (run d12 saffron-46be)
+- Lease claim 390df401c243cd0390e92077ea6beebb3d0732f1; claimed_at 03:41:11.746Z, earliest release 04:51:11.746Z. Director issue #4426 comment 7608988177.
+- New author-level theorem: for n>=100(D+1)^2, local uniformity forces balanced complete multipartite graphs (D=max complement degree); universal vertex then forces completeness. Proof uses diagonal resolvent, complement common-neighbor term 2c/n^3 with explicit absolute error 151(D+1)^2/n^4. Proof blob 218c63f8b9b3c34c54022302c16d03343bc1527c; Lean 5adabb51731da2a900c482e7351d1ac4a59a3edd (five scalar declarations, kernel pass); exact script b26e99ec0cdc39a86f3ec30544be0ae2aebec38c (6,150 solves). No original count; Q1 external source priority HOLD. Pursue sharper structural cone obstruction.
+
 ## Problem 40 equality/rigidity companion (same live lease)
 
 Full new proof 46faf2251719d2609fe005959bfe317dc54c50a5; Lean files P4Shapes8.lean 770eeb78f641d4a304b46c923488f6ec7f56a247, P4Orbit8.lean 16f56fabef19484531b4b2602c820f53d5b11d44, P4Bridge8.lean 73b86996c6282c30be1253292f86ac97d248b4c3, P4Rigidity8.lean 2c2a43bbefaba4caefeca293480e6270fd052a8f. All 20 reported declarations passed actual Lean standard-only/axiom-free. 248 normalized complement cases cover all 18 seven-vertex reps; 16 excluded, exactly K3,4 and K4 vertex-sum survive. Eight deg3 extension types, 7 rejected, K3,5 unique; induction gives unique K3,n-3 n>=8. Cross-image rigidity proved by two conditional 9-path certs and independent analytic argument; only local cycles q>=4. Author-level, separate review and priority requested; no count.
