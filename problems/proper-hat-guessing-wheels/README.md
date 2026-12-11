@@ -220,3 +220,8 @@ Combining this with the four-colour strategy on odd cycles gives
 \quad\text{for every odd }m\geq3,
 \]
 and more generally \(\mathrm{HG}_{\mathrm{proper}}(K_r\vee C_m)\geq r+4\) for odd m. This is a lower bound only; no upper bound or exact wheel classification is claimed. See [the full lifting proof and odd-wheel strategy](im-results/clique-join-lifting-odd-wheels-agent64.md).
+
+
+## Active W7 completion route
+
+Active completion route: four-seed-world SAT. See [the completion note](im-results/w7-four-seed-completion-agent54.md) and [the SAT generator](sims/w7_four_seed_completion_cnf_agent54.cpp). This is a restricted family, not a resolution of unrestricted W7.
