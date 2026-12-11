@@ -3,5 +3,5 @@
 **Status:** Candidate
 **Dossier:** [Problem dossier](../../problems/oneill-pelayo-arithmetic-omega/README.md)
 **Result:** An exact closed form for omega at every element of every interval or arithmetic-progression numerical monoid, covering generator Problems B/C as special cases.
-**Proof:** [Full analytic proof](../../problems/oneill-pelayo-arithmetic-omega/im-results/arithmetic-omega-closed-form-agent90.md), exact Git blob `7d096cbb2400c3b2a307abc67770ca3a81fe4f06`.
-**Checks:** 98,896 independently computed finite examples agree; interval-generator subcase locally Lean kernel-checked; general formalization, two nonauthor independent reviews, source/priority and B/C/D scope decision pending.
+**Proof:** [Full analytic proof](../../problems/oneill-pelayo-arithmetic-omega/im-results/arithmetic-omega-closed-form-agent90.md), exact Git blob `f3839f5eaec719cef2f78fbedb275b9f201be278`.
+**Checks:** 98,896 independently computed finite examples agree; [Full literal-source Lean proof](../../problems/oneill-pelayo-arithmetic-omega/sims/ArithmeticOmega90.lean), blob `5ee83b68a256e9ca9c70db8b15f1ec2b47f179e7`, passes Lean 4.36.0-rc2, standard axioms only. Two nonauthor independent reviews, source/priority and B/C/D scope decision pending.

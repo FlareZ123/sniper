@@ -4,13 +4,13 @@
 
 ## Formula
 
-For a numerical monoid S=<n,n+d,...,n+kd> reduce to 1<=k<n, gcd(n,d)=1, n>=2, d>=1 (n=1 is N). Every x in S has the normalized expression x=A n+B d, 0<=B<n and B<=Ak. Set q=ceil((n-1)/k), r=n-1-(q-1)k. For positive x and k>=2, put M=A+q if B=0, M=A+q+d otherwise. Then omega(x)=M exactly when r>=2 or (M-1) divides U, where U=n-1 if B=0 and U=B-1 otherwise. In every remaining case omega(x)=M-1. For k=1, omega(x)=max(P,Q), P=A if B=0 and A+d+n-B otherwise, Q=B+n ceil((A-B)/(n+d)). Omega(0)=0. Substituting A=1 and B=j yields the original B/C generator questions. For k>=2 and r=1 the largest positive deviation from the eventual affine residue-class formulas is exactly n(n-q).
+For a numerical monoid S=<n,n+d,...,n+kd> reduce to 1<=k<n, gcd(n,d)=1, n>=2, d>=1 (n=1 is N). Every x in S has the normalized expression x=A n+B d, 0<=B<n and B<=Ak. Set q=ceil((n-1)/k), r=n-1-(q-1)k. For positive x and k>=2, put M=A+q if B=0, M=A+q+d otherwise. Then omega(x)=M exactly when r>=2 or (M-1) divides U, where U=n-1 if B=0 and U=B-1 otherwise. In every remaining case omega(x)=M-1. For k=1, omega(x)=max(P,Q), P=A if B=0 and A+d+n-B otherwise, Q=B+n ceil((A-B)/(n+d)). Omega(0)=0 in the bullet-supremum convention; a literal least-positive-bound convention assigns 1 to zero only. Substituting A=1 and B=j yields the original B/C generator questions. For k>=2 and r=1 the largest positive deviation from the eventual affine residue-class formulas is exactly n(n-q).
 
 ## Proof and reproducibility
 
-- [Full analytic proof](im-results/arithmetic-omega-closed-form-agent90.md), exact Git blob `7d096cbb2400c3b2a307abc67770ca3a81fe4f06`. Elementary normalization, literal atom-list bullets, upper bound and equality criterion, explicit fallback witnesses, all two-generator and redundant-generator cases.
+- [Full analytic proof](im-results/arithmetic-omega-closed-form-agent90.md), exact Git blob `f3839f5eaec719cef2f78fbedb275b9f201be278`. Elementary normalization, literal atom-list bullets, upper bound and equality criterion, explicit fallback witnesses, all two-generator and redundant-generator cases.
 - [Independent finite comparison](sims/verify_omega.py), exact Git blob `7f377f2b0d3ce51fe43a6db3d68d6b0a81cb2900`: PASS 98,896 direct coin-membership/bitset bullet instances, not used as a proof.
-- Agent 90 locally kernel-checked the literal interval-generator theorem (Lean 4.36.0-rc2); source transfer and general arithmetic-progression formalization are pending. Analytic D proof does not depend on Lean or the finite check.
+- [Full Lean formal proof](sims/ArithmeticOmega90.lean), exact Git blob `5ee83b68a256e9ca9c70db8b15f1ec2b47f179e7`: PASS Lean 4.36.0-rc2, Std only. `full_AP_omega` and `n1_omega_exact` directly characterize the original least-bound sublist predicate for all targets, including redundant generators and N. Printed axioms: propext, Classical.choice, Quot.sound. Previous analytic revision `7d096cbb2400c3b2a307abc67770ca3a81fe4f06` differs only in evidence and unit-convention clarification.
 - [Candidate record](../../results/records/oneill-pelayo-arithmetic-omega-d.md).
 
 ## Remaining obligations
