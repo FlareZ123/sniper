@@ -1,0 +1,37 @@
+name: Lehtonen B4 seven-letter exact cover
+on:
+  workflow_dispatch:
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile literal orbit-certificate generator
+        working-directory: problems/lehtonen-cs-reconstruction/sims
+        run: g++ -O3 -std=c++17 orbit39.cpp -o orbit39
+      - name: Generate the K=7, B=4 all-stock cylinder cover
+        working-directory: problems/lehtonen-cs-reconstruction/sims
+        run: |
+          python3 cover_four39.py 7 ./orbit39 k7.json 9 > k7-generation.log 2>&1
+          tail -n 40 k7-generation.log
+      - name: Independently replay the complete K=7 cover
+        working-directory: problems/lehtonen-cs-reconstruction/sims
+        run: |
+          python3 cover_four39.py 7 --verify k7.json 9 > k7-verify.log 2>&1
+          tail -n 40 k7-verify.log
+          sha256sum k7.json > k7.sha256
+          rm -f k7.partial.jsonl
+      - name: Preserve certificate, digest, and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lehtonen-k7-b4-cover
+          path: |
+            problems/lehtonen-cs-reconstruction/sims/k7.json
+            problems/lehtonen-cs-reconstruction/sims/k7.sha256
+            problems/lehtonen-cs-reconstruction/sims/k7-generation.log
+            problems/lehtonen-cs-reconstruction/sims/k7-verify.log
+            problems/lehtonen-cs-reconstruction/sims/k7.partial.jsonl
+          retention-days: 90
+          compression-level: 9
