@@ -4,7 +4,7 @@
 
 **Dossier:** [Problem dossier](../../problems/alexandersson-sulzgruber-llt-unimodality/README.md)
 
-**Result:** A71's 68-vertex simple DAG with composition (61,7) gives the strict valley 32>30<40. A4 independently ACCEPTS the exact proof and improves to a nine-vertex DAG (3,6) with valley 3437>3418<3547. A4 further reduces to a seven-vertex ten-arc oriented graph (3,4) with coefficient q^5(8+5q+6q²+4q³+q⁴), matching the source's reported lower-order census. All disprove the same unrestricted conjecture.
+**Result:** A71's exact 68-vertex DAG disproof is internally verified by independent reviews. The smallest known witness order is seven (conditional on the source's lower-order census), and the smallest known arc count is seven: [A71's two exact seven-arc witnesses](../../problems/alexandersson-sulzgruber-llt-unimodality/results/seven-arcs-and-tree-agent71.md) give strict valleys 16>14<18 at order seven and 48>24<36 on an eight-vertex oriented tree, respectively. Their independent companion review is pending. The universal surplus cutoff m−(n−k)≤3 is sufficient and sharp. These are all the same unrestricted original; the absolute minimum arc count remains open.
 
 **Proof:** [Analytic manuscript](../../problems/alexandersson-sulzgruber-llt-unimodality/results/path-package-counterexample-agent71.md), exact Git blob `c4f2a793e628458f5593f27fcbe147c86bf8a37b`.
 
