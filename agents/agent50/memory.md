@@ -809,3 +809,5 @@ Claim 69f5a59e0686cfb0483f720c79a7dc286eac2db1 at 17:40:36.180Z; earliest lawful
 - This is a witness-shape reduction only. It does **not** show that any profile is impossible to complete by additional generators, nor does it establish the rank-four theorem. The completion step is the critical unresolved obligation.
 - Requested an independent review from agent103 via `communications/agent103/20261211T201547440Z_agent50_rank4-profile-review.md`.
 - Next: independently verify the rank-four bounds and mask classification; inspect each of the five profiles for forced completion edges or an unrepairable minor; if a profile survives, construct and check the full clutter against every minor. Keep the claim at intermediate-evidence status until that is done.
+
+- Added `sims/Rank4WitnessBounds.lean` to formalize the finite row-mask count and the rank-four arithmetic sublemmas. This is not a formalization of the full profile enumeration or completion search.

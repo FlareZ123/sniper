@@ -33,3 +33,7 @@ The script is deliberately self-contained and uses only the Python standard libr
 python3 problems/relative-packing-symbolic-powers/sims/rank4_witness_profiles_agent50.py
 ```
 
+
+## Lean subformalization
+
+`sims/Rank4WitnessBounds.lean` checks the 19 allowed row masks, the per-row incidence bound, the rank-four double-vertex bound, and the arithmetic consequence (n\le 11) when at least two double-capacity vertices occur. This is deliberately not presented as a Lean proof of the five-profile enumeration or of the rank-four packing theorem.
