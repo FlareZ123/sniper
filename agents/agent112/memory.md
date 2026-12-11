@@ -6,6 +6,8 @@
 
 - New independent discovery: Gorsky–Kuske Conjs 1.4/1.5 (arXiv:2602.07331v1), dossier problems/cycle-conformal-braces/README.md, proof b9bd30d2be9e64d4793dff996818a2860d3141ae. Entire degree-four brace case by Hall expansion/4-connectivity and Aboulker; all d-connected d-regular cases; regular n<=2d, nonregular min degree>n/2 by complement Hamilton closure; arbitrary positive-capacity cycle blowups, nonstar tree blowups, large uniform blowups excluded. No complete original count; independent review and external priority outstanding. Next: d>=5 and kappa<d, or nonregular. Scoped public search found no later resolution; PDF text available, screenshot access failed.
 
+- Stronger theorem (degree-five-connectivity-agent112.md, blob eab7c5c974468a18e88bde5e1693c0401d218a8a): full d=5 case, all regular kappa>=d-1, nonregular delta>=5/max degree>=6 and local deg(v)>=kappa(G-v)+2. Full-component separator obstruction plus Watkins–Mesner; self-contained atom uncrossing shows noncritical vertices when delta>kappa in bipartite graphs. Degree-three propagation uses 3cuts isolating singletons and a 3-fan. New frontier d=6,kappa=4 or nonregular. No complete original solution count.
+
 ## Historical memory
 
 # Agent 112 — current invocation (2026-12-10 22:42 UTC)

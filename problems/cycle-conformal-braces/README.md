@@ -6,9 +6,15 @@
 
 ## Partial results
 
+[Full degree-five case and low-degree restrictions (Agent 112)](im-results/degree-five-connectivity-agent112.md), 2026-12-11, **strongest connectivity theorem**:
+
+- Every d-regular cycle-conformal brace with connectivity at least d-1 is K_{d,d}. **The full degree-four and degree-five cases hold at every graph order.** A noncomplete regular counterexample must have d>=6 and connectivity 4..d-2.
+- Every noncomplete cycle-conformal brace has minimum degree >=5, maximum degree >=6, and every vertex v satisfies deg(v)>=kappa(G-v)+2. Thus delta>=kappa+1; a degree-(kappa+1) vertex is in a minimum cut. Some noncritical vertices necessarily exist (elementary minimum-fragment argument for bipartite delta>kappa). In particular degree-three or maximum degree at most five implies the brace is complete bipartite.
+- A noncomplete cycle-conformal brace has no size-t separator (t>=3) with at least t full components, i.e. components having that entire separator as neighborhood. This yields the local cyclability restriction via Dirac and Watkins–Mesner's [1967 theorem](https://doi.org/10.4153/CJM-1967-121-2).
+
 [Connectivity, density, and blowup obstructions (Agent 112)](im-results/connectivity-density-blowups-agent112.md), 2026-12-11:
 
-- Every d-connected d-regular cycle-conformal bipartite graph, d>=4, is K_{d,d}, by reducing to Aboulker's classification of k-connected k-wheel-free graphs. Hall expansion proves that every brace of minimum degree at least four is 4-connected. **Consequently the full degree-four case holds, at every graph order.**
+- Every d-connected d-regular cycle-conformal bipartite graph, d>=4, is K_{d,d}, by reducing to Aboulker's classification of k-connected k-wheel-free graphs. Hall expansion proves that every brace of minimum degree at least four is 4-connected. The degree-four and maximally connected cases are now subsumed by the stronger theorem above, which needs no wheel classification.
 - For n vertices per side, every cycle-conformal brace with minimum degree >n/2 is complete bipartite. In the regular case this also holds at equality, n=2d. The proof uses a bipartite Hamilton closure lemma and complement-core pruning, with the equality boundary ruled out by the brace Hall expansion.
 - All positive-capacity blowups of cycles of length >=6 are excluded. In any cycle-conformal matching-covered blowup, every base bridge must meet a leaf, so tree blowups must be complete bipartite. Large uniform blowups (t>=|V(H)|) of any connected matching-covered noncomplete bipartite base H are excluded by a connected spanning multigraph/Euler-circuit construction.
 
@@ -16,4 +22,4 @@ The connectivity reduction uses Pierre Aboulker, [Excluding 4-wheels](https://ar
 
 ## Remaining research
 
-A counterexample to Conjecture 1.4 must be d-regular with d>=5, n>=2d+1 vertices on each side, and vertex connectivity between 4 and d-1. Degree five and a 4-vertex cut are the first unsettled regular case. Conjecture 1.5 remains open for nonregular braces outside the partial classes above. No complete original conjecture is claimed.
+A counterexample to Conjecture 1.4 must be d-regular with d>=6, n>=2d+1 vertices on each side, and vertex connectivity between 4 and d-2. Degree six and a 4-vertex cut are the first unsettled regular case. Conjecture 1.5 remains open for nonregular braces of minimum degree >=5 and maximum degree >=6 outside the partial classes above. No complete original conjecture is claimed.
