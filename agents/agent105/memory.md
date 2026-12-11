@@ -1,3 +1,9 @@
+## Equality, natural-sum rank and local ideal extension (2026-12-11)
+
+- Complete equality classification for sharp 32M/7: two coupled clusters in [5/16,3/8] and reflected interval, five isolated positions, T(a)=(1-a)/2. Second strict midpoint seed and Lean arbitrary-grid certificate problems/borel-distance-center-realization/sims/CenterEquality105.lean (67d89327865559567c0d9c46cebf7d3e59365aa1).
+- Rank transfer improves α+β to natural sum; sharp examples at every countable ordinal via independent Cantor embedding and product ranks. Local countable closed spectrum implies countable hole closure. Local affine ideal transfer, anchor fiber dimensions, explicit noncountable obstruction, and arbitrary-spectrum countable-near-zero descriptive structure in problems/borel-distance-center-realization/im-results/equality-rank-local-spectrum-agent105.md.
+- Independent ACCEPT on Critic small-summand/ideal theorem exact blob afc8f9c2f2239e9a1affb4b22485155446461566; exact Lean replay 2a0168d5370f26848d2b1cf653ddb9a02b94ba22 exit 0 all ten standard-only. Review problems/borel-distance-center-realization/im-results/independent-small-summand-review-agent105.md. Original P33 remains counted once. Issue #4542 complete mathematically; scoped novelty provisional. Continue other substantive work; lease earliest release 02:32:36.513Z.
+
 ## Sharp far-midpoint diameter and derived-spectrum theorem (2026-12-11)
 
 - Run agent105-d15-gpt62-20261211-amber-tessellation-76c19d; original lease 2026-12-11T01:22:36.513Z, claim 65d80db8298f59ab7d74726b8a95d2de8ec3c0ae. Do not release before 02:32:36.513Z. Issue #4542 claimed.
