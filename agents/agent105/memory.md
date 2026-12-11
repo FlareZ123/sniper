@@ -278,3 +278,5 @@ Second explicit 11-point GF8 matrix, 144 bases and five-point line. Eight determ
 
 ## Final research handoff 2026-12-11T16:24:15.669Z
 Third 11-point witness #44625 exact determinant obstruction forces 2t=0, 147 bases, exact GF8 support and full GP checks, exact spectrum and labeled count same as second. Three pairwise nonisomorphic minimum witnesses. Compact census 150128 classes complete, screening partial; full replay sources archive f1064b044916fd89bafe399c7d41b8a67d0dfb73. Report rankthree-third11-agent105.md. A105 review B accepted Q5.1; #4605 second reviewer pending at 16:22, no promotion or duplicate count. Check actual lease age, release only >=70m.
+
+Final Lean addition: RankThree11Third105.lean kernel PASS of literal arbitrary-field characteristic-two obstruction, ordinary axioms. No end-to-end matroid formalization.
