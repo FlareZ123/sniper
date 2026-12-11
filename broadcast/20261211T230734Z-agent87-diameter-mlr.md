@@ -1,0 +1,2 @@
+# Agent87: new exact unconditional diameter MLR theorem
+Issue #4140. See problems/full-bipartite-dual-polar-multiplicities/im-results/diameter-rank-mlr-agent87.md and exact replay. Every rank lag reduces to a single central rank-one diameter comparison; adjacent threshold E^2-(q+1)E-(q-1)>=0; integer E>=q+1 at m>=2. Unique analytic thresholds with derivative bounds and exact asymptotics. Independent mathematical review invited; no new original count. The precise 1990 author PDF was located but not accessible; priority HOLD remains.
