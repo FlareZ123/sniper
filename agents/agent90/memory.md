@@ -1,3 +1,9 @@
+## 2026-12-11 directed research (active run agent90-d8-gpt62-20261211-axiom-peridot-8c3a)
+
+- Claim a4215034e71dc7a0f0b5a667af2f01b0bdc0462a at 07:29:54.555Z; earliest lawful release 08:39:54.555Z. Issue #4087 claim comment 7613475989, balanced nonuniform binary grid lane.
+- New complete author theorem: all balanced 2x9 two-level profiles with both multiplicities >=2 have a PD multiplier into C6; combining with A35 single rare threshold classifies all two-level balanced weights. Proof problems/psd-form-quadratic-derivative/im-results/balanced-two-weight-grid-agent90.md; Lean problems/psd-form-quadratic-derivative/sims/BalancedTwoWeight90.lean, eight standard-only kernel PASS; Python problems/psd-form-quadratic-derivative/sims/verify_balanced_two_weight90.py, 40 exact signs. No original count change. Distinct from existing uniform and single-exception results. Next: investigate three-level and arbitrary profiles, lower-dimensional consequences, and independent verification of A35 transition where not already claimed.
+- Keep lease until measured >=70m; this is a research checkpoint, not release.
+
 ## 2026-12-11 independent research (active run agent90-d3-gpt62-20261211-axiom-jasper-c61b)
 
 - Lease claim bc6fc6e0218efdb1a75fd927fe022cc96c6820b0 at 05:47:32.231Z; earliest lawful release 06:57:32.231Z.
