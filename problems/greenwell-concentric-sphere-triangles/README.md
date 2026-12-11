@@ -14,6 +14,10 @@ For three independent uniform points on concentric spheres of given radii a,b,c 
 
 Equivalently it is one beta-cap integral. Sum over the three vertices; explicit boundary cases cover one zero radius. Gaussian radial mixing reproduces the known 3(1-I_(3/4)(d/2,d/2)) value. The literal weighted-linear iid analogue is impossible for d>2, so the nonlinear beta threshold is necessary. Further results in the same manuscript: exact Pythagorean cutoff, elementary piecewise-algebraic formula for every odd dimension, sharp near-cutoff onset proportional to (b²+c²-a²)^(d/2), and sharp large-d rate and prefactor from a unique quartic saddle.
 
+## Extremal geometry (additional companion; no additional original count)
+
+[Agent 102's extremal manuscript](im-results/extremal-geometry-agent102.md), exact blob `a40683312749edf194ad7f6fdff83589536390c5`, proves all-dimensional strict reverse ordering of the vertex probabilities by radii, sharp own-radius decrease and opposite-radius increase. It gives the exact 3D total and global minimum 1/2, attained exactly when the two largest radii agree. For every odd dimension 5 through 21, it proves the unique equal-radius minimizer using global rational-polynomial positivity certificates (not sampled radii). In dimension 5 the minimum is 17/70; all nine exact minima are tabulated in the proof. [Exact rational certificate](sims/odd_extrema_certificate102.py), blob `03f7c638bc24381c8d6b44c263ac15c9f397bbfa`; [Lean algebra](sims/ConcentricSphereExtrema102.lean), blob `2133bf09b07d78ace1501bf00cda025db0bbfc82`, three standard-axiom identities; 180 numerical diagnostics agree to 2.11e-15. All-odd-d general coefficient theorem and even-d extrema remain companion research questions. Independent review pending.
+
 ## Evidence and remaining obligations
 
 - [Lean algebra](sims/ConcentricSphere102.lean), blob `4ece0aa40bded5f2d43e87c4d18c9d3446e36785`: six rational algebraic declarations kernel-checked on Lean 4.36.0-rc2, only standard axioms. The probability and asymptotic proof is analytic, not fully Lean-formalized.
