@@ -90,6 +90,19 @@ async function runLiteralIndexTests(apply, commit, portfolioEditor) {
       times++;return{status:"conflict",stage:"before-write",head:S};
     },portfolioEditor);
     eq(guarded.stage,"literal-index-precondition");eq(times,1);n++;
+    // Current compact literals opt in by default; exact legacy callers
+    // and an explicit false retain literal-only behavior.
+    const marker="**2 open research dossiers · 0 complete candidates awaiting verification.**\n\n";
+    const modern={...pc,mcp__GitHub__fetch_file:async({ref})=>({result:{encoding:"utf-8",sha:ref===R?B:D,content:marker+header+a+"\n"+b+"\n"}})};
+    for(const mode of [undefined,false,true]){
+      const r=await commit({...opts,maxRebases:0,indexPatches:[pf],...(mode===undefined?{}:{refreshPortfolioCounts:mode})},modern,async args=>{
+        eq(args.refreshPortfolioCounts,mode===false?undefined:true);
+        eq(args.changes[0].content,marker+header+a2+"\n"+b+"\n");
+        return {status:"published"};
+      },portfolioEditor);
+      eq(r.status,"published");n++;
+    }
+    await rejectAsync(()=>commit({...opts,indexPatches:[pf],refreshPortfolioCounts:"invalid"},modern,async()=>{throw Error("unexpected write");},portfolioEditor),"refreshPortfolioCounts");
   }
   return n;
 }

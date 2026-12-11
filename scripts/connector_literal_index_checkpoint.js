@@ -88,7 +88,7 @@ function insertNewProblemRow(source, {slug,newRow}, editor) {
 
 async function commitLiteralIndexCheckpoint({
   revision,message,indexPatches,changes=[],readDependencies=null,maxRebases=0,
-  branch="main",onPrepared=null,indexReadMode="auto",blobMode="auto"
+  branch="main",onPrepared=null,indexReadMode="auto",blobMode="auto",refreshPortfolioCounts=true
 }={}, client=tools, checkpoint=commitResearchFiles,
 portfolioEditor=typeof editPortfolioRow==="function"?editPortfolioRow:null,
 indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader:null) {
@@ -143,6 +143,7 @@ indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader
   for(const c of changes) if(!c||paths.has(c.path))throw Error("Index paths may not also be whole-file changes");
   for(const d of readDependencies??[]) if(!d||paths.has(d.path))throw Error("Use an in-index guard, not a duplicate whole-file dependency");
   if(!["auto","contents","blob","ranges"].includes(indexReadMode))throw Error("indexReadMode must be auto, contents, blob or ranges");
+  if(typeof refreshPortfolioCounts!=="boolean")throw Error("refreshPortfolioCounts must be boolean");
   if(!["auto","inline","staged"].includes(blobMode))throw Error("blobMode must be auto, inline or staged");
   if(indexReadMode==="blob"&&typeof indexReaderFactory!=="function")
     throw Error("Blob mode requires canonicalIndexReader from connector_index_snapshot.js");
@@ -192,9 +193,14 @@ indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader
     // or uploading a catalog again. Only a changed canonical index warrants
     // reconstructing literal patches at the already-checked descendant.
     const budget=maxRebases-rebases;
+    // A literal row edit has no caller-supplied whole-index byte contract.
+    // Let the atomic writer derive compact counters from the intended
+    // scoreboard at each attempted base, including its internal CAS retries.
+    const compact=prepared.some(p=>p.path==="problems/README.md"&&
+      /^\*\*(?:0|[1-9][0-9]*) open research dossiers · (?:0|[1-9][0-9]*) complete candidates awaiting verification\.\*\*(?= |\r?$)/m.test(p.content));
     const result=await checkpoint({revision:base,branch,message,
       changes:[...changes,...prepared],readDependencies,
-      maxRebases:budget,onPrepared,blobMode},client);
+      maxRebases:budget,onPrepared,blobMode,...(refreshPortfolioCounts&&compact?{refreshPortfolioCounts:true}:{})},client);
     const used=result.rebases??0;
     if(!Number.isInteger(used)||used<0||used>budget)
       throw Error("Invalid atomic-writer rebase accounting");

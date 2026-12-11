@@ -9,9 +9,10 @@
 // is available for broad edits when a complete recursive snapshot fits.
 // A new problem-local reviewed-blob archive may copy a guarded source from the
 // base tree by object ID, without downloading or re-encoding its bytes.
+// Optional refreshPortfolioCounts derives only compact portfolio counters at each CAS base.
 // The separate identity/role lease protocol remains authoritative.
 
-async function commitResearchFiles({revision, changes, message, branch = "main", treeMode = "targeted", maxRebases = 0, readDependencies = null, onPrepared = null, blobMode = "auto"} = {}, client = tools) {
+async function commitResearchFiles({revision, changes, message, branch = "main", treeMode = "targeted", maxRebases = 0, readDependencies = null, onPrepared = null, blobMode = "auto", refreshPortfolioCounts = false} = {}, client = tools) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const fullSha = x => typeof x === "string" && /^[0-9a-f]{40}$/i.test(x);
@@ -26,6 +27,7 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
   if (!["auto","inline","staged"].includes(blobMode)) throw new Error("blobMode must be auto, inline or staged");
   if (!Array.isArray(changes) || changes.length === 0) throw new Error("Nonempty changes required");
   if (!Number.isInteger(maxRebases) || maxRebases<0 || maxRebases>2) throw new Error("maxRebases must be 0, 1 or 2");
+  if (typeof refreshPortfolioCounts!=="boolean") throw Error("refreshPortfolioCounts must be boolean");
   if (onPrepared!==null && typeof onPrepared!=="function") throw new Error("onPrepared must be a synchronous function or null");
   const explicitReadPlan = readDependencies !== null;
   if (readDependencies===null) {
@@ -68,7 +70,7 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
   // Legacy tables retain their original format. A compact index cannot
   // become a legacy one merely by dropping its count marker.
   const compactMarker=/^\*\*(?:0|[1-9][0-9]*) open research dossiers · (?:0|[1-9][0-9]*) complete candidates awaiting verification\.\*\*(?= |$)/;
-  let compactPortfolio=false;
+  let compactPortfolio=false, portfolioOpenCount=0;
   if (portfolio && portfolio.content===null) throw Error("Cannot delete the canonical portfolio");
   if (portfolio && typeof portfolio.content === "string") {
     const lines=portfolio.content.split(/\r\n|\n|\r/);
@@ -98,10 +100,27 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
         if(dossierLines.has(m[1]))
           throw Error("Duplicate compact portfolio dossier "+m[1]+" at line "+(i+1)+"; first at line "+dossierLines.get(m[1]));
         dossierLines.set(m[1],i+1);
+        if(row.slice(positions[1]+1,positions[2]).replace(/^[ \t\r\n\v\f]+|[ \t\r\n\v\f]+$/g,"")==="Open for research")
+          portfolioOpenCount++;
       }
     }
     if(i===heads[0]+2||lines.slice(i).some(line=>line.startsWith("|")))
       throw Error("Portfolio: empty or detached canonical table");
+  }
+  if(refreshPortfolioCounts&&!compactPortfolio)
+    throw Error("refreshPortfolioCounts requires a compact problems/README.md write");
+  // Reuse the same scoreboard grammar for both record-transition validation
+  // and optional derived portfolio counters. Never infer record status.
+  function scoreboardCounterMatches(content){
+    const patterns=[
+      /^(\*\*)(0|[1-9][0-9]*)( internally verified complete original-problem solutions\*\*[ \t]*\r?)$/gm,
+      /^(\| Complete candidates awaiting verification \| )(0|[1-9][0-9]*)( \|[ \t]*\r?)$/gm,
+      /^(\| Internally verified solutions \| )(0|[1-9][0-9]*)( \|[ \t]*\r?)$/gm
+    ];
+    const matches=patterns.map(p=>[...content.matchAll(p)]);
+    if(matches.some(m=>m.length!==1)||matches[0][0][2]!==matches[2][0][2])
+      throw Error("Results scoreboard has malformed or mismatched count lines");
+    return matches;
   }
   for (const path of specs.keys()) {
     const parts = path.split("/");
@@ -302,14 +321,7 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
             return {status:"conflict",revision,stage:"blob-precondition",path:root,expectedBlob:spec.expectedBlob,actualBlob:actual?.sha??null};
           if(!actual||actual.mode!=="100644"||typeof spec.content!=="string")throw Error("Missing ordinary results scoreboard");
           const original=await readExact(root,spec.expectedBlob);
-          const patterns=[
-            /^(\*\*)(0|[1-9][0-9]*)( internally verified complete original-problem solutions\*\*[ \t]*\r?)$/gm,
-            /^(\| Complete candidates awaiting verification \| )(0|[1-9][0-9]*)( \|[ \t]*\r?)$/gm,
-            /^(\| Internally verified solutions \| )(0|[1-9][0-9]*)( \|[ \t]*\r?)$/gm
-          ];
-          const matches=patterns.map(p=>[...original.matchAll(p)]);
-          if(matches.some(m=>m.length!==1)||matches[0][0][2]!==matches[2][0][2])
-            throw Error("Results scoreboard has malformed or mismatched count lines");
+          const matches=scoreboardCounterMatches(original);
           const deltas=[dv,dc,dv];
           let patched=original;
           for(const [m,i] of matches.map((a,i)=>[a[0],i]).sort((a,b)=>b[0].index-a[0].index)){
@@ -321,6 +333,43 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
           if(patched!==spec.content)throw Error("Results README must change only the counters, matching record status changes");
         }
       }
+    }
+    // The full-file writer is exact by default. When explicitly requested,
+    // refresh only the two derived numeric fields, on every attempted base.
+    // The intended scoreboard has already passed the transition checks if
+    // changed; otherwise read its immutable blob at this attempt's revision.
+    // The branch CAS still guards publication, even if main advances here.
+    let revisedPortfolio=null, portfolioCountRefresh=null;
+    if(refreshPortfolioCounts){
+      const path="problems/README.md",root="results/README.md",actual=entries.get(path);
+      if((actual?.sha?.toLowerCase()??null)!==portfolio.expectedBlob)
+        return {status:"conflict",revision,stage:"blob-precondition",path,expectedBlob:portfolio.expectedBlob,actualBlob:actual?.sha??null};
+      const rootEntry=treeMode==="recursive"?entries.get("results"):
+        (await readTree(baseTree)).get("results");
+      if(rootEntry?.type!=="tree")throw Error("Portfolio count refresh requires the current results layout");
+      const resultTree=await readTree(rootEntry.sha.toLowerCase());
+      if(resultTree.get("records")?.type!=="tree")
+        throw Error("Portfolio count refresh requires the current result-record layout");
+      const scoreEntry=resultTree.get("README.md");
+      if(scoreEntry?.type!=="blob"||scoreEntry.mode!=="100644")
+        throw Error("Portfolio count refresh requires the ordinary results scoreboard");
+      let score=specs.get(root)?.content;
+      if(!specs.has(root)){
+        const f=(await client.mcp__GitHub__fetch_file({repository_full_name:repository,path:root,ref:revision})).result;
+        if(f?.sha?.toLowerCase()!==scoreEntry.sha.toLowerCase()||f.encoding!=="utf-8"||
+           typeof f.content!=="string"||f.git_lfs_pointer)
+          throw Error("Incomplete pinned scoreboard for portfolio count refresh");
+        score=f.content;
+      }
+      const candidates=scoreboardCounterMatches(score)[1][0][2];
+      revisedPortfolio=portfolio.content.replace(/^(\*\*)(0|[1-9][0-9]*)( open research dossiers · )(0|[1-9][0-9]*)( complete candidates awaiting verification\.\*\*)(?= |\r?$)/m,
+        (_,lead,oldOpen,middle,oldCandidates,tail)=>{
+          portfolioCountRefresh={previous:{openDossiers:oldOpen,completeCandidates:oldCandidates},
+            current:{openDossiers:String(portfolioOpenCount),completeCandidates:candidates},
+            baseScoreboardBlob:scoreEntry.sha,scoreboardChangedInCheckpoint:specs.has(root)};
+          return lead+portfolioOpenCount+middle+candidates+tail;
+        });
+      if(!portfolioCountRefresh)throw Error("Validated compact portfolio marker could not be refreshed");
     }
     const elements=[];
     for (const [path,{expectedBlob,content,archive}] of specs) {
@@ -337,7 +386,7 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
       // All archive sources are checked by the write/read preconditions
       // before tree creation, including source file mode and ancestors.
       // Use non-executable mode and .blob suffix for archival data.
-      elements.push(archive?{path,mode:"100644",type:"blob",sha:archive.expectedBlob}:content===null?{path,mode,type:"blob",sha:null}:{path,mode,type:"blob",content});
+      elements.push(archive?{path,mode:"100644",type:"blob",sha:archive.expectedBlob}:content===null?{path,mode,type:"blob",sha:null}:{path,mode,type:"blob",content:path==="problems/README.md"&&revisedPortfolio!==null?revisedPortfolio:content});
     }
     const treeElements=await stageTreeElements(elements);
     const createdTree=requireSha((await client.mcp__GitHub__create_tree({repository_full_name:repository,base_tree_sha:baseTree,tree_elements:treeElements})).result.sha,"new tree");
@@ -351,7 +400,9 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     // omitted it. Include inferred unchanged archive-source dependencies.
     // These are not a declaration that all mathematical inputs were supplied.
     if (onPrepared!==null) onPrepared({revision,commit,tree:createdTree,
-      ...(explicitReadPlan?{readDependencies:Object.fromEntries(guards)}:{})});
+      ...(explicitReadPlan?{readDependencies:Object.fromEntries(guards)}:{}),
+      ...(portfolioCountRefresh?{portfolioCountRefresh}:{})});
+    const refreshDetails=portfolioCountRefresh?{portfolioCountRefresh}:{};
     let updateError=null;
     try {
       const r=await client.mcp__GitHub__update_ref({repository_full_name:repository,branch_name:branch,sha:commit,force:false,expected_sha:revision});
@@ -361,13 +412,13 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     let observed;
     try{
       observed=await head();
-      if(observed===commit)return {status:"published",revision,commit,tree:createdTree,head:observed,updateError};
-      if(observed===revision)return {status:updateError?"not-published":"unconfirmed",revision,commit,tree:createdTree,head:observed,updateError};
+      if(observed===commit)return {status:"published",revision,commit,tree:createdTree,head:observed,updateError,...refreshDetails};
+      if(observed===revision)return {status:updateError?"not-published":"unconfirmed",revision,commit,tree:createdTree,head:observed,updateError,...refreshDetails};
       const comparison=(await client.mcp__GitHub__compare_commits({repo_full_name:repository,base:commit,head:observed})).result;
-      if(comparison.status==="ahead" && comparison.behind_by===0 && comparison.ahead_by>0) return {status:"published",revision,commit,tree:createdTree,head:observed,updateError};
-      if(comparison.status==="diverged" || comparison.status==="behind")return {status:"conflict",revision,commit,tree:createdTree,head:observed,stage:"publication",updateError};
-      return {status:"unconfirmed",revision,commit,tree:createdTree,head:observed,updateError,verificationError:"Unexpected comparison status"};
-    }catch(e){return {status:"unconfirmed",revision,commit,tree:createdTree,head:observed??null,updateError,verificationError:String(e)};}
+      if(comparison.status==="ahead" && comparison.behind_by===0 && comparison.ahead_by>0) return {status:"published",revision,commit,tree:createdTree,head:observed,updateError,...refreshDetails};
+      if(comparison.status==="diverged" || comparison.status==="behind")return {status:"conflict",revision,commit,tree:createdTree,head:observed,stage:"publication",updateError,...refreshDetails};
+      return {status:"unconfirmed",revision,commit,tree:createdTree,head:observed,updateError,...refreshDetails,verificationError:"Unexpected comparison status"};
+    }catch(e){return {status:"unconfirmed",revision,commit,tree:createdTree,head:observed??null,updateError,...refreshDetails,verificationError:String(e)};}
   }
   // The caller's exact expectations do not change between attempts. Every
   // retry uses a freshly observed descendant as parent, rechecks all write

@@ -31,7 +31,7 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
         if(path==="problems/README.md"&&ref===a&&opts.portfolioBefore!==undefined)
           return {result:{sha:opts.portfolioSnapshotSha??pBlob,encoding:"utf-8",content:opts.portfolioBefore}};
         if(!opts.modern||ref!==a)throw Error("Unexpected content snapshot");
-        if(path==="results/README.md")return {result:{sha:rootBlob,encoding:"utf-8",content:scoreboard(0,1)}};
+        if(path==="results/README.md")return {result:{sha:opts.scoreSha??rootBlob,encoding:"utf-8",content:opts.scoreText??scoreboard(0,1)}};
         if(path==="results/records/a.md")return {result:{sha:cardBlob,encoding:"utf-8",content:card("Candidate")}};
         throw Error("Unexpected file "+path);
       },
@@ -452,6 +452,67 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     }
     await expectError(mock({modern:true}),{...input,changes:[dossier,{...cardChange,content:relabelled+"**Dossier:** malformed duplicate\n"},tally]},/Malformed result record/);
     await expectError(mock({modern:true}),{...input,changes:[dossier,{...cardChange,content:relabelled.replace("problems/example/","problems/other/")},tally]},/Record cannot change dossier/);
+  }
+  // Counter refresh is opt-in for complete text, modifies only the marker,
+  // and reads an unchanged scoreboard at the exact attempted revision.
+  {
+    const marker="**9 open research dossiers · 8 complete candidates awaiting verification.**";
+    const source=marker+" Keep this prose.\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n| [X](x/README.md) | Open for research | cardinality \\|C\\| |\n| [Y](y/README.md) | Awaiting verification | exact proof |\n";
+    const portfolio={path:"problems/README.md",expectedBlob:pBlob,content:source};
+    const expected=source.replace(marker,"**1 open research dossiers · 1 complete candidates awaiting verification.**");
+    {
+      const m=mock({modern:true,portfolioBefore:source}),prepared=[];
+      const r=await commitResearchFiles({...input,changes:[portfolio],refreshPortfolioCounts:true,onPrepared:p=>prepared.push(p)},m.client);
+      equal(r.status,"published","refresh compact counters against pinned scoreboard");
+      equal(m.calls.find(([k])=>k==="tree")[1].tree_elements[0].content,expected,"only exact counter spans rewritten");
+      equal(r.portfolioCountRefresh.current,{openDossiers:"1",completeCandidates:"1"},"published counter diagnostic");
+      equal(prepared[0].portfolioCountRefresh,r.portfolioCountRefresh,"prepared diagnostic matches actual content");
+      equal(portfolio.content,source,"caller input unchanged");count++;
+    }
+    {
+      const m=mock({modern:true,portfolioBefore:source}),r=await commitResearchFiles({...input,changes:[portfolio]},m.client);
+      equal(r.status,"published","whole-file exact default");
+      equal(m.calls.find(([k])=>k==="tree")[1].tree_elements[0].content,source,"exact default never rewrites caller text");count++;
+    }
+    {
+      const m=mock({modern:true,portfolioBefore:source});
+      const changes=[portfolio,{path:"problems/example/review.md",expectedBlob:null,content:"exact review"},
+        {path:"results/records/a.md",expectedBlob:cardBlob,content:card("Verified")},
+        {path:"results/README.md",expectedBlob:rootBlob,content:scoreboard(1,0)}];
+      const r=await commitResearchFiles({...input,changes,refreshPortfolioCounts:true},m.client);
+      equal(r.status,"published","same-checkpoint transition");
+      equal(m.calls.find(([k])=>k==="tree")[1].tree_elements[0].content,source.replace(marker,"**1 open research dossiers · 0 complete candidates awaiting verification.**"),"use intended rather than old candidate count");
+      equal(r.portfolioCountRefresh.scoreboardChangedInCheckpoint,true,"indicate intended scoreboard");count++;
+    }
+    await expectError(mock({modern:true,portfolioBefore:source,scoreSha:g}),{...input,changes:[portfolio],refreshPortfolioCounts:true},/Incomplete pinned scoreboard/);
+    await expectError(mock({modern:true,portfolioBefore:source,scoreText:scoreboard(1,2).replace("Internally verified solutions | 1","Internally verified solutions | 0")}),{...input,changes:[portfolio],refreshPortfolioCounts:true},/malformed or mismatched/);
+    // Rebase after a disjoint result-count change with the portfolio blob
+    // unchanged. The second exact attempted tree must use the new count.
+    {
+      const rt2="b3".repeat(20),root2="c3".repeat(20),score2="d3".repeat(20),commit2="e3".repeat(20),tree2="f3".repeat(20);
+      let head=a,attempts=0;const written=[],seen=[];
+      const rootEntries=[{path:"problems",type:"tree",mode:"040000",sha:pTree},{path:"results",type:"tree",mode:"040000",sha:e}];
+      const resultEntries=[{path:"records",type:"tree",mode:"040000",sha:newRecordsTree},{path:"README.md",type:"blob",mode:"100644",sha:rootBlob}];
+      const trees=new Map([[b,rootEntries],[root2,rootEntries.map(x=>x.path==="results"?{...x,sha:rt2}:x)],
+        [pTree,[{path:"README.md",type:"blob",mode:"100644",sha:pBlob}]],
+        [e,resultEntries],[rt2,resultEntries.map(x=>x.path==="README.md"?{...x,sha:score2}:x)]]);
+      const client={
+        async mcp__GitHub__fetch({url}){const last=url.split("/").pop();let obj;
+          if(url.includes("/git/refs/heads/"))obj={object:{type:"commit",sha:head}};
+          else if(url.includes("/git/commits/"))obj={sha:last,tree:{sha:last===a?b:root2}};
+          else if(trees.has(last))obj={sha:last,truncated:false,tree:trees.get(last)};
+          else throw Error("unexpected tree "+url);return {result:{content:JSON.stringify(obj)}};},
+        async mcp__GitHub__fetch_file({path,ref}){assert(path==="results/README.md","only scoreboard content read");seen.push(ref);return {result:{sha:ref===a?rootBlob:score2,encoding:"utf-8",content:ref===a?scoreboard(0,1):scoreboard(0,2)}};},
+        async mcp__GitHub__create_tree(args){written.push(args.tree_elements[0].content);return {result:{sha:args.base_tree_sha===b?c:tree2}};},
+        async mcp__GitHub__create_commit(args){return {result:{sha:args.parent_sha===a?f:commit2}};},
+        async mcp__GitHub__update_ref(args){if(++attempts===1){head=g;throw Error("non-fast-forward");}head=args.sha;return {result:{success:true}};},
+        async mcp__GitHub__compare_commits(args){return {result:args.base===f?{status:"diverged",ahead_by:1,behind_by:1}:{status:"ahead",ahead_by:1,behind_by:0}};}
+      };
+      const r=await commitResearchFiles({...input,changes:[portfolio],refreshPortfolioCounts:true,maxRebases:1,readDependencies:[]},client);
+      equal([r.status,r.rebases],["published",1],"guarded rebase with changed derived scoreboard");
+      equal(seen,[a,g],"scoreboard read at each actual base");
+      equal(written,[expected,expected.replace("1 complete candidates","2 complete candidates")],"fresh candidate count, unchanged literal rows");count++;
+    }
   }
   return count;
 }
