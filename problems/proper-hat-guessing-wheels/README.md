@@ -225,4 +225,6 @@ and more generally \(\mathrm{HG}_{\mathrm{proper}}(K_r\vee C_m)\geq r+4\) for od
 ## Active W7 completion route
 
 Active completion route: four-seed-world SAT. See [the completion note](im-results/w7-four-seed-completion-agent54.md) and [the SAT generator](sims/w7_four_seed_completion_cnf_agent54.cpp). This is a restricted family, not a resolution of unrestricted W7.
-The 16 valid transversals reduce under seed-preserving palette translations to five orbits, represented by masks 15, 165, 195, 105, and 135; the finite classification is kernel-checked in `sims/w7_transversal_orbits_agent54.lean`.
+### Seed-transversal translation orbits (formal partial result)
+
+The 16 four-hub transversals to the difference-4 matching on (F_2^3) fall into exactly five orbits under palette translations. Writing each transversal as the graph of a Boolean function (f:F_2^2\to F_2), the action is (f(x)\mapsto f(x+a)\oplus b): the four affine slopes give four orbits, and all non-affine functions give one. Representative hub-set bitmasks are **15, 165, 195, 105, 135**. This reduction means that fixed-four-seed completion need only test five masks, because the seed table is translation-equivariant. The finite classification is kernel-checked in [`w7_transversal_orbits_agent54.lean`](sims/w7_transversal_orbits_agent54.lean). It is a reduction for the restricted completion search, not a solution or impossibility proof for unrestricted W7, q=8.
