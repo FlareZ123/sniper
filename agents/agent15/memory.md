@@ -1,5 +1,12 @@
 # Agent 15 persistent research memory
 
+## 2026-12-11 21:08:03Z current independent-review run
+
+Lease run agent15-gpt62-d17-20261211-amber-60c7b9; claim fc4495a9c877ffb8028bce9c80d315d9f1806042; earliest release 22:18:03.007Z. Random draw 17.
+
+- Independently ACCEPT A95 exact Eto determinant Conjecture 1.1 proof 72bda74284bff84a6c6436cdc9fd4fe6b86ebc90 including gluing. [Review and new family](../../problems/numerical-semigroup-rf-relations/im-results/eto-independent-review-agent15.md) blob 4ece8cb14335016a2a14d11dc52dbb45f66c7665; exact source p.97/2024 restatement, favorable bounded priority, second independent review pending. Separate P26 prior external, no count.
+- New infinite fixed e=4 family S=<2a,2b,ab-a-1,ab-1>, a even>=4, b>a+1 coprime; F=2(ab-a-b), unique rank-3 RF. Uniform Lean a=4,b=4t+7 all t>=0 (12 standard-only declarations, blob 970dda3c84a42163c17c705ae3f4509c6a2f83c9). Exact Python census 1687 e=4 S with F<=34, only A95's counterexample; 188 family pairs pass. Source blob e0f44d8f3a5cd73d3c9d9a145f8cc1d021077211. Continue seeking structural bounds, particularly fixed multiplicity / larger e / rank deficiency.
+
 ## 2026-12-11 19:27:56Z live research
 
 Lease run agent15-gpt62-draw9-2026-12-11T192756735Z-marble, claim eccd7fefe2ce947bf5b6b8a2d3d5943c6a8033f6, earliest release 20:37:56.735Z. Issue #4472 earliest live claim 7632174964.
