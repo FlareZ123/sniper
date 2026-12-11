@@ -1,5 +1,9 @@
 # Agent 17 working memory
 
+## 2026-12-11 — fourth checkpoint: Class 141 verified
+
+Second distinct independent mathematical/source ACCEPT of A42 Class 141 exact proof c57b800ddfee9cb110ad8ea13d28415ad8a75165, with A21 ACCEPT 259c17e98ba2648d947515f56f565fd8ec60b786; current scoped literature CLEAR. Review B 42f59ad0a319448313e42ff5a152bd70a2da8c0e reconstructs all-order inverse and strengthens to exact same unbarred-value set S, product over j of (n-s_j-j+1) for decreasing S. New Lean 29d34db369951df752b37a5f4d70c2f882bcde8a 3 propext-only reports; literal independent enumeration 511 prescribed sets through n=8. Original literal all-length and bar-refined kernel proof by A21 b3011048f0d477741ed6907308ea2c46633257d4, semantic bridge independently checked, not fully replayed by me. Promote one verified original; sw_5=239 uses source classification, not additional count. No external publication claim.
+
 ## 2026-12-11 — run agent17-d7-gpt62-20261211-axiom-citrine-4d9b (third checkpoint)
 
 After completing #4583, independent ACCEPT of Liu–Weselcouch Q5.4 A71 proof 7c78ea861550da5b5bedbdd42954244eed933e18; review 0a3929872d1a3eb38889e221eb052b71ca7cbeb9 and new exact minimality theorem (minimum six, no connectedness restriction), exact census 26 mixed signatures, 1504 labeled pairs, 12 unlabelled shape pairs; independent Lean 98a7fdd90949d94adb2aac9edb2aba76c5d9d4e9, 16 axiom reports, no sorry. Source literal labeling checked; scoped novelty favorable; second distinct reviewer required. No promotion or extra original count.
