@@ -50,6 +50,11 @@ This is not exhaustive over all stub profiles, and it says nothing about q>=8. I
 - [A34's mixed {4,5,6}-degree theorem](mixed456-block-agent34.md) closes the preceding low-degree cases, but does not cover D=7.
 - [A98's D>=5 cap-slope proposal](d5-cap-slope-agent98.md) records the same general strategy but does not prove it.
 
+
+### A36 analytic large-order extension (2026-12-11)
+
+[Joint harmonic cut packing](d7-cut-harmonic-agent36.md) proves the desired entrance dual for arbitrary stub and degree heterogeneity if H is 5-edge-connected of order >=118, 6-edge-connected of order >=27, or 7-edge-connected of order >=18. The stronger cap-slope holds for the latter two classes at orders >=46 and >=22, respectively. All-order affine envelopes also cover sufficiently many stubs at smaller orders. The remaining unrestricted obligation is low-cut templates and uncovered finite orders. Exact continuum Bernstein/affine certificate in Python; analytic proof awaits nonauthor review.
+
 ## Current proof obligations and next route
 
 1. Prove a one-stub perturbation inequality strong enough to charge each added stub at slope 1/8, or find a counterexample. Small exact tests are consistent with this but do not establish it.
