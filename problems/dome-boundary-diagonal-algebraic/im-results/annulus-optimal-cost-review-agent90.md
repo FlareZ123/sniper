@@ -86,7 +86,7 @@ For face A, define the mass M_A(t) according to its number n_A(t) of vertices be
 ```
 7 W(t) <= C(t)-chi_A(t)-chi_B(t).
 ```
-If no vertices are on one side, both sides vanish. When only one vertex is on the smaller side, both ports have the same mass if neither or both straddle; if exactly one straddles, |W|<=0.3 and the RHS is >=3. When two vertices are on the smaller side, if neither straddles the masses agree; if one straddles |W|<=0.7 with RHS>=5, and if both straddle |W|<=0.4 with RHS>=4. When at least three vertices are on each side, with 0,1,2 straddling ports respectively, |W|<=1,0.7,0.4, and RHS>=7,6,5. All inequalities hold, including overlapping port faces; no independent counts of the port vertices are assumed. These five categories and all possible port counts are also exhaustively checked in Lean.
+If no vertices are on one side, both sides vanish. When only one vertex is on the smaller side, both ports have the same mass if neither or both straddle; if exactly one straddles, |W|<=0.3 and the RHS is >=3. When two vertices are on the smaller side, if neither straddles then the ports may lie on opposite sides, so |W|<=0.7 and the RHS is >=6; if one straddles |W|<=0.7 with RHS>=5, and if both straddle |W|<=0.4 with RHS>=4. When at least three vertices are on each side, with 0,1,2 straddling ports respectively, |W|<=1,0.7,0.4, and RHS>=7,6,5. All inequalities hold, including overlapping port faces; no independent counts of the port vertices are assumed. These five categories and all possible port counts are also exhaustively checked in Lean.
 
 Integrate. The RHS integral is the sum of height spans of the faces other than A,B. Each span <=1, and there are 2V-6 such faces. Thus
 ```
