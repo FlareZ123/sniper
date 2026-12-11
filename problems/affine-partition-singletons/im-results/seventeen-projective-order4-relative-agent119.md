@@ -32,3 +32,13 @@ For any W linear functional ℓ, the scalar moment identity P2=P1² holds at all
 The [prior degree-12 Newton identity and six-orbit census](seventeen-projective-order8-axisfour-agent119.md), section 2, uses only the relative C4 row shape and polynomial moments, not the extra order-eight action. Thus it applies unchanged: the 13 two-orbit used rows force the Newton defect identically zero; of 156,238,908 heavy profiles exactly 6,528 radial-line-free profiles survive, all three opposite pairs. Then H4 vanishes at the five unused directions, so everywhere. The two-orbit used rows become half-rays, and the rank-jump H8 proof excludes them.
 
 Hence at size277 the only remaining relative C4 count case is j=7, f=17, n=260. At size276 j=5,6,7 remain, and at size275 j=5,6,7 remain. These restrictions are not an unrestricted solution.
+
+## Next-case analytic cut: j=7, f=17 (size277)
+
+There is exactly one unused direction on each axis, u_* and w_*. Fix a nonzero W functional ℓ. For k=1,2,3,4 let P_k(u)=(1/4)Σ_{w∈K(u)}ℓ(w)^{4k}, homogeneous polynomial of degree 4k (the full W sum vanishes since each ℓ value occurs 17 times). For k<4 the selected join contributes zero, so P_k is the power sum of the residual quarter-ray projected values cℓ(v_t)^4. For k=4 the selected join instead contributes 4 if ℓ is nonzero on its W endpoint, and 0 otherwise. Put E2=(P1²−P2)/2, E3=(P3−P1 P2+E2 P1)/3 and D=P4−P1 P3+E2 P2−E3 P1. This is homogeneous of degree16. At every used U direction, its three residual quarter-ray values have fourth elementary symmetric sum zero; Newton's identity therefore gives D=4 times the indicator that ℓ does not annihilate the join endpoint. At the single unused row, all seven quarter-rays are residual and D=−4e4 of their seven projected values.
+
+For any homogeneous binary polynomial of degree16 over F17, the sum of its evaluations on (1,t), t∈F17, and (0,1) is zero: every monomial sums to zero, including y^16 whose finite sum −1 cancels its infinity value. The used join endpoints are exactly all W directions other than w_*. Thus if ker ℓ=w_*, the sum over used U directions is 17·4=0; otherwise it is 16·4=−4. Consequently the heavy row must satisfy the exact scalar condition
+
+    e4({c_i ℓ(v_i)^4 : i=1,…,7}) = 0 if ker ℓ=w_*, and −1 otherwise.
+
+This applies to all 18 projective functional directions, since rescaling ℓ scales e4 by its 16th power (=1). Normalize w_* to infinity and enumerate seven distinct labels among the 72, excluding full radial lines, using this two-valued elementary-symmetric condition. No census of this final branch has been executed. It is an explicit necessary condition for the remaining size277 relative C4 case and does not rely on an order-eight symmetry.
