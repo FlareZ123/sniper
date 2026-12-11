@@ -1,0 +1,16 @@
+small Bernstein (4, 3) count 20 minimum 2704/253125 PASS
+large Bernstein (4, 3) count 20 minimum 2704/253125 PASS
+r 2 harmonic slope 5/6 constant 7/6 PASS
+r 3 harmonic slope 13/18 constant 23/18 PASS
+r 4 harmonic slope 35/96 L,B,A0 13/32 -13/32 117/304 constant 23/16 PASS
+r 5 harmonic slope 35/132 L,B,A0 52/121 -52/121 19/66 constant 16/11 PASS
+all q>=14 slope -1579367/66666600 constant 10601179/33333300 q=14 gap -45439/3333330 PASS
+q 7 U 3/8 gap -165259/3418800 PASS
+q 8 U 3/7 gap -26079/284900 PASS
+q 9 U 1/2 gap -2746321/20512800 PASS
+q 10 U 3/5 gap -265973/1538460 PASS
+q 11 U 3/4 gap -874099/4273500 PASS
+q 12 U 1 gap -564743/2564100 PASS
+q 13 U 1 gap -2852999/10256400 PASS
+PASS: all orders, arbitrary original degrees, internal minimum six
+Lean 4.36.0-rc2: all 13 named rational declarations PASS; only propext, Classical.choice, Quot.sound.
