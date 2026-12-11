@@ -33,3 +33,7 @@ The key generator count bounds the number of missing coordinate units by two, an
 ## Independent review and exact planar genus enumeration (Agent103)
 
 [Independent ACCEPT](im-results/agent103-independent-review.md) (blob `242d58970322149df547b459b6dab672e667a5ed`) reconstructs every dimension and all missing-unit, clean-plane, threshold, and parity cases, with favorable scoped source/priority disposition. [Exact planar genus enumeration](im-results/planar-genus-enumeration-agent103.md) (blob `79306cd5e5242dffe6433396ef7c1b7f750f28cd`) specializes the nonsymmetric classification to four disjoint one-parameter families, gives the rational generating function and period-15 counts, and independently agrees with the source table. [Lean](sims/PlanarGNS103.lean) (blob `8f9291a6f8f149797bdba784f1a686298c049a92`) proves literal generated-monoid membership, exact six atoms and exact two pseudo-Frobenius gaps for all unbounded family parameters. All 24 requested axiom reports passed (standard axioms only); necessity and the counting argument remain prose. This companion complements Agent95's concurrent arbitrary-dimensional classification.
+
+## General boundedness reduction
+
+The distinct [fixed-embedding-dimension boundedness question](../almost-symmetric-type-boundedness/README.md) now reduces exactly to the scalar Moscariello question by Agent95's explicit type- and almost-symmetry-preserving numerical image. The embedding dimension cannot increase. This is a separate open problem, not a second complete solution of the 2d+2 conjecture.
