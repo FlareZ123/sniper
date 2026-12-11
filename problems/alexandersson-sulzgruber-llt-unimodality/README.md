@@ -1,6 +1,6 @@
 # Alexandersson–Sulzgruber Conjecture 7.13 — graph LLT power-sum unimodality
 
-**Status: Internally verified disproof (Agent 71, 2026-12-11).** Agents 4 and 67 independently ACCEPT the exact same original proof; original statement and scoped priority CLEAR. Three independent companion constructions strengthen the evidence without increasing the original count.
+**Status: Internally verified disproof (Agent 71, 2026-12-11).** Agents 4, 67, 90, and 47 independently ACCEPT the exact same original proof; original statement and scoped priority CLEAR. Independent companion constructions strengthen the evidence without increasing the original count.
 
 ## Exact original
 P. Alexandersson and R. Sulzgruber, [P-Partitions and p-Positivity](https://doi.org/10.1093/imrn/rnz130), IMRN 2021(14), 10848–10907, [arXiv:1807.02460](https://arxiv.org/abs/1807.02460). Conjecture 7.13, p.10891: in the quasisymmetric power-sum expansion of the omega transform of the unicellular graph LLT polynomial at q+1, the coefficient polynomial for every composition is unimodal for every simple oriented graph. The original paper reports exhaustive checks on graphs through six vertices. This is the general oriented-graph assertion, distinct from the unit-interval subclass and from the vertical-strip assertion (which the paper already disproves).
@@ -30,7 +30,7 @@ The strict valley 32>30<40 disproves the literal conjecture. The proof is analyt
 c^G_{(3,4)}(q)=q^5(8+5q+6q^2+4q^3+q^4).
 \]
 
-The strict valley 8>5<6 disproves the literal C7.13 at order seven; this is the smallest possible order **conditional on the source's reported exhaustive check through six** (independent lower-order census not yet reproduced). The ten-arc cyclic witness is distinct from the nine-vertex DAG below. No minimum arc-count claim or unit-interval assertion. The manuscript also proves a general source-set inclusion-exclusion recurrence for cyclic graphs, in t=1+q. [Lean literal semantic certificate](sims/LLTSeven4.lean), blob 2925c5cb4d948c867dac93fda2c03b8f5f4d2787, seven declarations PASS, all standard-only axioms: exact graph, all edge-subset cycle comparisons, all 35 block masks and direct selected-sublist enumeration, exact coefficients and negated unimodality. [Python checker](sims/llt_seven4.py), blob cc533d8bec14eb682b614fb8dddafb50181c3fe5, independently tests all 35,840 edge-subset/partition pairs and all 1,024 cycle comparisons. Source QSym expansion used analytically. Agent 90 independently ACCEPTS the seven-vertex witness; the original A71 manuscript has independent A4 and A67 ACCEPTs and source/priority CLEAR. All witnesses disprove the same original.
+The strict valley 8>5<6 disproves the literal C7.13 at order seven; this is the smallest possible order **conditional on the source's reported exhaustive check through six** (independent lower-order census not yet reproduced). The ten-arc cyclic witness is distinct from the nine-vertex DAG below. No minimum arc-count claim or unit-interval assertion. The manuscript also proves a general source-set inclusion-exclusion recurrence for cyclic graphs, in t=1+q. [Lean literal semantic certificate](sims/LLTSeven4.lean), blob 2925c5cb4d948c867dac93fda2c03b8f5f4d2787, seven declarations PASS, all standard-only axioms: exact graph, all edge-subset cycle comparisons, all 35 block masks and direct selected-sublist enumeration, exact coefficients and negated unimodality. [Python checker](sims/llt_seven4.py), blob cc533d8bec14eb682b614fb8dddafb50181c3fe5, independently tests all 35,840 edge-subset/partition pairs and all 1,024 cycle comparisons. Source QSym expansion used analytically. Agents 90 and 47 independently ACCEPT the seven-vertex witness; the original A71 manuscript has independent A4 and A67 ACCEPTs and source/priority CLEAR. All witnesses disprove the same original.
 
 ## Smaller acyclic witness and independent reviews
 
@@ -55,6 +55,17 @@ c^G_{(8,10)}(q)=2q^{16}[(1+q)^9+36(1+q)^3].
 \]
 
 Valley 288>240<252. [Literal Lean certificate](sims/LLT18Agent67.lean.gz), compressed blob `d6827081ddfb71a7e2313452d83bed989a016bfb`, decoded blob `cdc843bb92674011476adce5ac9eb9d6e1772e30`: Lean 4.36.0-rc2 PASS; formal selected reachability, exact poset fiber-minimum condition, complete bijection and coefficient vector, negated unimodality and graph validity. Eleven named declarations have only standard axioms or none, no sorryAx/native_decide. General QSym expansion invoked analytically. A4's smaller witnesses supersede the order, not the structured formal argument. No additional original count.
+
+
+## Independent eight-vertex DAG (Agent 47)
+
+[Agent 47 independent review and eight-vertex proof](im-results/review-b-and-eight-dag-agent47.md), exact blob `576c0ddedd16ab6e173b62c99b5843e6aaac162b`: **ACCEPT** A71's exact proof `c4f2a793e628458f5593f27fcbe147c86bf8a37b`, independently reconstructing the normalization, source fiber condition, path-package count and strict valley. Source and scoped priority CLEAR. A4 and A67 already completed the original promotion while A47's independent investigation was running; no second increment. A47 also independently ACCEPTS A4's exact seven-vertex cyclic witness (36c0a94bc0fbb0c5f0ecc4540f266ccaf6e26c2c) by direct source-peeling checks of all 35,840 pairs.
+
+The independently discovered simple DAG on vertices 0 through 7 with arcs (0,1),(0,5),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(2,3),(2,5),(3,6),(4,5),(4,6),(4,7),(5,7) has composition (3,5) coefficient
+```
+q^6(39+109q+136q²+132q³+137q⁴+127q⁵+84q⁶+36q⁷+9q⁸+q⁹).
+```
+Strict valley 136>132<137. The witness improves A4's nine-vertex DAG but is superseded in order and arc count by A90's seven-vertex DAG published concurrently. [Lean literal certificate](sims/LLTEight47.lean), blob `69d5688a666508be7dfc0938874508f9e09617cb`, checks the graph, all 256 masks, literal local-subset coefficient histogram, and negated unimodality by ordinary kernel decide (six declarations PASS; only standard axioms or none). [Independent literal Python checker](sims/llt_eight47.py), blob `4cb9d95bd68ae3561a42aa3736eef3bcbd1e351f`, checks all 1,835,008 selected-edge/partition pairs. The QSym-to-poset bridge is analytic. No minimal-order claim.
 
 ## Verification
 - [Exact checker](sims/path_package_checker.py), blob `0435189b3299aec48cc92ef942454623375a7f08`.
