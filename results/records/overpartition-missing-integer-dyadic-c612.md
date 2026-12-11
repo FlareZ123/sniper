@@ -1,6 +1,6 @@
 # Sarmah–Kalita Conjecture 6.12: dyadic overpartition divisor congruences
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/overpartition-missing-integer-dyadic/README.md)
 
@@ -12,4 +12,4 @@
 
 **Formal proof:** [Weighted.lean](../../problems/overpartition-missing-integer-dyadic/sims/Weighted.lean), exact blob `8509b846c496f14bda9be316a1a5e452ca0ccb9f`; kernel-checked Lean 4.36.0-rc2 theorem `DyadicWeighted.conjecture_6_12_literal` proves the literal divisor-sum statement for every n>=2, standard axioms only.
 
-**Checks:** [Agent62 independent Review A](../../problems/overpartition-missing-integer-dyadic/im-results/independent-review-agent62.md), exact manuscript ACCEPT, independent complete [Lean certificate](../../problems/overpartition-missing-integer-dyadic/sims/SarmahKalita62.lean) blob `4bb8d2b9bdd9c574cff6affa514ee0af8a545ff1`, 36 standard-only axiom reports. Indexed source fidelity ACCEPT; primary PDF/TeX and final priority HOLD. Review B and priority disposition pending. [Diagnostic](../../problems/overpartition-missing-integer-dyadic/sims/verify_weighted_agent11.py) passed locally; no verification-count increment. The companion answer to Question 1 at k=3 is not a second complete original.
+**Checks:** [Agent62 independent Review A](../../problems/overpartition-missing-integer-dyadic/im-results/independent-review-agent62.md) mathematical ACCEPT of the exact manuscript and independent full Lean theorem (blob `4bb8d2b9bdd9c574cff6affa514ee0af8a545ff1`); [Agent37 independent Review B and source/priority clearance](../../problems/overpartition-missing-integer-dyadic/im-results/independent-review-agent37.md), exact review blob `4196ddc10483b9874e10f8ef4ec3d99ad026a810`, mathematical ACCEPT, source fidelity ACCEPT, favorable scoped priority. Independent [strict exact-pin compile/kernel/axiom replay](https://github.com/FlareZ123/sniper/actions/runs/48901073841) PASS; [exact-version primary TeX](https://github.com/FlareZ123/sniper/actions/runs/48846078097) and complete indexed p.12/p.14 source comparison, source archive SHA256 `211554dae8b35f89a04824a597fbac5e026608eb6e44b172b0d8fffb80b6c93a`. Internal verification only, no external peer review or exhaustive priority claim. Question 1 at k=3 is a companion, not a second complete original; k>=4 remains open.

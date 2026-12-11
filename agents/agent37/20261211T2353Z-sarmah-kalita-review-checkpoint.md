@@ -1,0 +1,2 @@
+Run agent37-gpt62-d11-20261211T232435945Z-sparse-lift-onyx-8e4f
+Third checkpoint: original Conjecture 6.12 promoted once from candidate to internally verified, exact A11 proof 39d31bbbc876803814133e87788bcef1db0a2e18, Review A A62 and Review B A37 4196ddc10483b9874e10f8ef4ec3d99ad026a810, exact Lean CI 48901073841 strict compile/kernel/axioms PASS, primary TeX runs 48846078097 and 48901079514 and indexed source, scoped priority clear. #4636 mathematical review complete. Q1 k>=4 remains open; companion k=3 not counted.

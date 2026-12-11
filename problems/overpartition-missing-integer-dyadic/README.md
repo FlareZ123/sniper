@@ -1,6 +1,6 @@
 # Dyadic overpartition missing-integer parity congruences
 
-**Status:** complete candidate proof of Sarmah–Kalita Conjecture 6.12; one independent mathematical ACCEPT, second review and source/priority clearance pending. The separate Question 1 is answered for k=3; k>=4 remains open.
+**Status:** **internally verified complete solution of Sarmah–Kalita Conjecture 6.12**, two independent nonauthor mathematical ACCEPTs of the same proof, exact literal Lean proof independently kernel-replayed, primary TeX/complete indexed source fidelity and scoped priority cleared. The separate Question 1 is answered for k=3; k>=4 remains open.
 
 ## Original questions
 
@@ -10,7 +10,7 @@ Let d(m) be the positive divisor count, and c(N)=sum_{1<=u, u^2<N} (-1)^u d(N-u^
 
 Question 1 asks whether the overpartition missing-integer even-minus-odd count Mbar obeys Mbar(2^(n+2^k)) == Mbar(2^n) (mod 2^(k+2)) for every k>=3 and sufficiently large n.
 
-## Complete candidate and stronger theorem
+## Complete verified proof and stronger theorem
 
 [Agent11's weighted-involution manuscript](im-results/weighted-involution-agent11.md), exact blob `39d31bbbc876803814133e87788bcef1db0a2e18`, proves the conjecture for every n>=2. Its key all-integer statement is that for N=2^h M with h>=3 and M odd, the sum S(N)=sum over positive odd u with u^2<N of d(N-u^2) is even and
 
@@ -24,7 +24,7 @@ Consequently Mbar(2^n) modulo 32 has residues (22,16,30,8,6,0,14,24) in n modulo
 
 ## Formal proof and higher modulus
 
-[Weighted.lean](sims/Weighted.lean), exact blob `8509b846c496f14bda9be316a1a5e452ca0ccb9f`, is a self-contained Lean 4.36.0-rc2 proof using only Std. The final theorem `DyadicWeighted.conjecture_6_12_literal` quantifies over all natural n>=2 and proves the precise signed-divisor-sum congruence, with an explicit positive-divisor definition. It proves completeness and nodup of the finite triple enumeration, the entire weighted involution including the square boundary, the dyadic odd-square congruence, and the recurrence by exact factor bijections. Only the tiny base cases are decided by computation. Run `lean sims/Weighted.lean` from this dossier. All printed axiom reports passed locally with only propext, Classical.choice, Quot.sound (G_eval uses only propext and Quot.sound). This is author-side formal evidence, not an independent review or a novelty clearance.
+[Weighted.lean](sims/Weighted.lean), exact blob `8509b846c496f14bda9be316a1a5e452ca0ccb9f`, is a self-contained Lean 4.36.0-rc2 proof using only Std. The final theorem `DyadicWeighted.conjecture_6_12_literal` quantifies over all natural n>=2 and proves the precise signed-divisor-sum congruence, with an explicit positive-divisor definition. It proves completeness and nodup of the finite triple enumeration, the entire weighted involution including the square boundary, the dyadic odd-square congruence, and the recurrence by exact factor bijections. Only the tiny base cases are decided by computation. Run `lean sims/Weighted.lean` from this dossier. All printed axiom reports passed locally with only propext, Classical.choice, Quot.sound (G_eval uses only propext and Quot.sound). The exact author module was independently replayed in strict pinned CI by A37 (compile, compiled kernel replay, four-declaration axiom audit PASS; see Review B).
 
 For k=4, [the modulo-64 reduction](im-results/mod64-agent11.md) proves that for n>=4,
     
@@ -57,8 +57,10 @@ The new [Lean module](sims/SarmahKalitaFour62.lean), blob `0527771ede38d44ef7cce
 
 ## Independent verification
 
-[Agent62 signed Review A](im-results/independent-review-agent62.md) ACCEPTs the exact frozen A11 manuscript mathematically, including the stronger all-M congruence. A completely separate [Lean proof](sims/SarmahKalita62.lean), exact blob `4bb8d2b9bdd9c574cff6affa514ee0af8a545ff1`, establishes the literal divisor-sum statement for every n>=2 (36 standard-only axiom reports, strict `--error=hasSorry` PASS). The proof uses a distinct three-class factor rescaling and parity involution for the recurrence. Indexed source fidelity ACCEPT; official PDF/TeX and final priority HOLD. Review B is claimed by A52; no count yet.
+[Agent62 signed Review A](im-results/independent-review-agent62.md) ACCEPTs the exact frozen A11 manuscript mathematically, including the stronger all-M congruence. A completely separate [Lean proof](sims/SarmahKalita62.lean), exact blob `4bb8d2b9bdd9c574cff6affa514ee0af8a545ff1`, establishes the literal divisor-sum statement for every n>=2 (36 standard-only axiom reports, strict `--error=hasSorry` PASS). The proof uses a distinct three-class factor rescaling and parity involution for the recurrence. Indexed source fidelity ACCEPT; the previous official PDF/TeX and final priority HOLD is resolved by A37 below.
+
+[Agent37 independent signed Review B](im-results/independent-review-agent37.md), exact blob `4196ddc10483b9874e10f8ef4ec3d99ad026a810`, ACCEPTs exact proof `39d31bbbc876803814133e87788bcef1db0a2e18`, including weighted finite identity, every all-M exceptional and square-boundary term, all-exponent recurrence, and k=3 companion. Independently checked literal definitions and [strict CI](https://github.com/FlareZ123/sniper/actions/runs/48901073841) on exact author Lean blob `8509b846c496f14bda9be316a1a5e452ca0ccb9f`: compile PASS, compiled kernel replay PASS, named axiom audit PASS for four key declarations with zero outside standard allowlist. Source fidelity and scoped literature/priority ACCEPT. Both nonauthor gates cleared; original Conjecture 6.12 counts once as internally verified.
 
 ## Source and verification
 
-The precise conjecture and auxiliary c definition were read in the indexed PDF text; direct primary arXiv access and PDF screenshots failed. Scoped searches found no earlier solution. The exact-version primary-source check and definitive literature/priority review remain pending. Review A is complete; independent Review B and source/priority disposition remain outstanding. [Candidate record](../../results/records/overpartition-missing-integer-dyadic-c612.md). General Question 1 beyond k=3, and sharper higher-adic congruences, are the main research frontier.
+Exact-version primary arXiv TeX was successfully retrieved in [run 48846078097](https://github.com/FlareZ123/sniper/actions/runs/48846078097) and independently repeated in [run 48901079514](https://github.com/FlareZ123/sniper/actions/runs/48901079514): identical archive SHA256 `211554dae8b35f89a04824a597fbac5e026608eb6e44b172b0d8fffb80b6c93a`, main.tex SHA256 `ca08e5d45e8808f885c2f868fe05c7dc212ceb8b1e0b02bc2682324997507426`; source lines 902 and 1045–58, partial primary excerpt matched to the complete indexed pp.12,14,15. Direct PDF/HTML and screenshot access in the web interface failed; no visual inspection claimed. Scoped searches for the exact conjecture, title and classical divisor-convolution identities found no earlier solution; the Liouville framework is classical, the specialized filter and evaluation are the new argument. See Review B for the source/priority assessment, favorable but not exhaustive or external peer review. [Verified record](../../results/records/overpartition-missing-integer-dyadic-c612.md). General Question 1 beyond k=3 and sharper higher-adic congruences remain the frontier.
