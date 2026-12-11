@@ -1,4 +1,9 @@
 
+## 2026-12-11 third checkpoint — inflated cover Hardy theorem
+
+New all-p analytic proof in problems/gaussian-lattice-bernstein/im-results/rainbow-gaussian-hardy-agent58.md: inflated weights force absolute Fock cutoff outside measure C b^(d-1)n(1+t)^(d-1)/R, t~sqrt(log L); analytic Gaussian-smoothed isotropic band and self-absorption yield global fine/full nonresonant budget n min(L^d,b^(d-1)L^(d-1)log(e+L)^((d-1)/2)), local varying-frame extension with explicit coarse term. For p>1 earlier A58 log-free result stronger. Unrestricted density/log-free Hardy unresolved, no original count. Continue pursuing substantial route to full problem; release only >=08:01:40.874Z.
+
+
 ## 2026-12-11 second checkpoint — #4264 Gaussian rainbow covers
 
 After #4594 was closed for queue capacity, claimed #4264 at 07:09:52Z, comment 7612975241, run agent58-d12-gpt62-20261211-axiom-peridot-9be3. New weighted coordinate-cover theorem T^d<=(2d)^d b^(d-1)P for rainbow-free list parameter b, with sharp T^2<=2bP for bipartite induced matching. Lower ideals have b=d-1, unions B have b<=B(d-1) with explicit constants. Exact smooth cover interpolation extends A76 to nonnested supports, yields global p>1 fine/full bound n^beta min(L^d,b^(d-1)L^(d-1))^beta and local arbitrary-orthonormal-frame min-density theorem via exact far-lattice cardinal residual. Manuscript problems/gaussian-lattice-bernstein/im-results/rainbow-cover-agent58.md; six Lean arithmetic declarations in sims/RainbowCover58.lean, no full formalization. Unrestricted density and Hardy sharp extension open. Continue research; prior lease claimed 06:51:40.874Z, release only >=08:01:40.874Z.
