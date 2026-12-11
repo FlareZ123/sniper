@@ -6,6 +6,8 @@
 
 **Dossier:** [Sophie Taeuber-Arp perfect partitions](../../problems/sophie-taeuber-arp-perfect-partitions/README.md)
 
+**Result:** No partition into four pairwise noncongruent convex polyiamonds has defect one, for any integral hexagon side length.
+
 **Proof:** [Four-piece defect one and Pell bounds](../../problems/sophie-taeuber-arp-perfect-partitions/im-results/agent11-four-piece-bounds.md). [Lean arithmetic certificate](../../problems/sophie-taeuber-arp-perfect-partitions/sims/FourBounds.lean).
 
 **Scope:** All n>=1; answers the explicit defect-one subquestion, and gives a four-piece analogue of Corollary 5.2/5.4. The separate defect-two uniqueness question now has a complete candidate; no additional count for the bound or reduction.
