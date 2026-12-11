@@ -1,0 +1,13 @@
+# Geometric thinning: Cantorval ratios (GPW Problems 5 and 6)
+
+**Original disposition: negative, prior externally claimed, no new count.** [Survey arXiv:2512.17285v1 §1](https://arxiv.org/html/2512.17285v1) P5 asks if every positive strictly slowly convergent sequence admits a Cantorval subsequence; P6 restricts to q^n for q in (1/2,1). [Cavalcante, July 31, 2026, Zenodo DOI](https://doi.org/10.5281/zenodo.21726480) explicitly asserts no golden-ratio geometric subsequence yields a Cantorval. P5 is also negative because that sequence satisfies strict slow convergence. Full PDF was inaccessible, but the independent elementary proof below validates the negative mathematical conclusion. No result record/count is created for prior work.
+
+## New companion theorem (A40; author-level)
+
+[Complete proof](im-results/multinacci-thinning-agent40.md), exact manuscript blob faca39099b652f1a86a31d5e2517801d8f5aaab3. For beta_d^d=1+beta_d+...+beta_d^(d-1), q_d=1/beta_d, d>=2, and any infinite retained A:
+- Finite omission sets give finite interval unions; infinite omissions give Cantor sets. For d>=3, every infinite omission schedule gives nullity (uniform holes at infinitely many scales).
+- For d=2, with omissions b_1<b_2<..., the exact criterion for positive Lebesgue measure is convergence of sum q_2^(b_(j+1)-b_j). This distinguishes sparse fat Cantor sets from sparse full-dimensional null Cantor sets. Necessity uses distributed hole removal at varying scales, not a density argument alone; sufficiency counts distinct normalized prefix sums rather than selectors.
+- Every zero-density omission schedule has Hausdorff dimension 1, for any q>1/2, by the sum with the zero-box-dimensional omitted achievement set.
+- For general q, if the limsup L(1/q) of consecutive gaps in the finite binary power spectrum is <q^h and q^(h+1)/(1-q)<1 for an integer h>=1, all sufficiently long periodic retained blocks with h intervening omissions yield Cantorvals. The strict finite interval-cover criterion certifies an open co-countable affirmative subset of (1/sqrt(2),1), by Feng's JEMS 2016 Theorem 1.4.
+
+[Uniform Lean finite core](sims/Multinacci40.lean), blob 3e569e9e65841af4f1c7dde71d627ef90a88d6da, 11 named declarations PASS on Lean 4.36.0-rc2 with --error=hasSorry and standard-only axioms. Actual finite normalization for arbitrary d and all integer recurrences, suffix bound and highest-bit separation; real recurrence transfer and measure/dimension/interval arguments are analytic. No full formalization or independent verification is asserted. Scoped searches did not locate the new exact measure criterion; full Cavalcante text, independent companion review, priority and the remaining ratios are open.
