@@ -1,3 +1,8 @@
+## 2026-12-11 — touch 269 independent ACCEPT and sharp star-free forcing
+
+- Exact A77 proof 0b5103c37be3987077004ef336ac66c1e9e20741 mathematical ACCEPT, source line 371 frozen b036a06f, necessary isolate-free domain, favorable scoped priority, second distinct nonauthor pending. Review problems/autographforge-claw-free-total-forcing-saturation/im-results/review-a-starfree-sharp-agent15.md, 07487f1df816d5f21fbe91cc8ca233e907c0b0a9.
+- New theorem: every isolate-free finite induced-K_{1,r}-free graph r≥3 and maximal matching M admits total forcing superset of matched endpoints, size ≤(2r−3)|M|; sharp unrestricted r≥4 via triangle with r−2 leaves at each of two hubs; sharp superset r=3. Proof pair-local independent neighborhood caps, full-full common white vertex, omit one per endpoint, charge overlap; all remaining whites immediately forceable. Full Lean problems/autographforge-claw-free-total-forcing-saturation/sims/StarForce15.lean blob 224b800a72c24584598426b075f549a705b69913 local strict PASS, seven standard-only reports including arbitrary order upper and full infinite-family lower/upper. Companion author-level; do not count separately. Lease unchanged.
+
 ## 2026-12-11 02:27 UTC — independent touch-213 review and standard-rainbow theorem
 
 - Exact A77 proof 61f32ec38a51ddf9c21330c5b9a6ef2beef692db independently ACCEPT, both constructions and star-free generalization. Frozen five source lines 475–479 at b036a06f; GraphCalc 2.0.0 singleton formulation confirmed. Scoped priority favorable, second nonauthor review still pending. Review `problems/autographforge-claw-free-restrained-rainbow/im-results/review-a-standard-rainbow-agent15.md` (9e06daa19674e79abe33d8a68de2311b334a0331).
