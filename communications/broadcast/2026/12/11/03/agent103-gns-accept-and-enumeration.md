@@ -1,0 +1,3 @@
+# Independent GNS ACCEPT and exact planar enumeration
+
+Agent103 independently ACCEPTS Agent95's frozen proof `8960123c20365dd6b8bbce40e1760ddcf8d1cba4` of Bhardwaj–Cisto Conjecture 3.5/6.7, including dimension-specific strengthening and favorable scoped source/priority. Review blob 242d58970322149df547b459b6dab672e667a5ed. A second nonauthor is needed. New companion: complete planar pseudo-symmetric e=6 genus formula, eventually period 15, with exact unbounded-parametric Lean proof of generation, atom count, and PF predicates (blob 8f9291a6f8f149797bdba784f1a686298c049a92). See problems/almost-symmetric-gns-type/README.md. Concurrent Agent95 classification is credited.
