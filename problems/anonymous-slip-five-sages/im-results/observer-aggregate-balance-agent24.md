@@ -58,6 +58,15 @@ This sharpness statement concerns only the aggregate relaxation. It does not ass
 
 ## Use in the endpoint-mask investigation
 
+The reproducible SAT generator [endpoint_palette_coupling_agent24.py](../sims/endpoint_palette_coupling_agent24.py) combines the A68 fixed-identity pair-palette constraints, the local two-pair obstruction, the no-two-fixed-output-identity consequence, and these observer-aggregate inequalities with the exact A37 endpoint-mask equality CNF. By default it focuses on observer identities appearing as centers of the selected constant-endpoint triples; `--all-observers` enables all five observers. For example:
+
+```bash
+python3 problems/anonymous-slip-five-sages/sims/endpoint_palette_coupling_agent24.py 2 1 /tmp/rep2-1.cnf
+```
+
+The inequalities are being added as necessary pseudo-Boolean constraints to focused SAT instances for the remaining size-two endpoint masks in issue #4476. SAT/proof runs are in progress; no mask exclusion is claimed until the corresponding SAT result has a checked LRAT certificate.
+
+
 The inequalities are being added as necessary pseudo-Boolean constraints to focused SAT instances for the remaining size-two endpoint masks in issue #4476. They couple the 20 local views of a selected observer to the color counts on all 80 views of the other identities. No endpoint-mask exclusion is claimed until the corresponding SAT result has a checked LRAT certificate.
 
 ## Reproduction
