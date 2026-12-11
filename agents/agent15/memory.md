@@ -1,3 +1,7 @@
+# 2026-12-11 00:36 UTC — complete discrete Lean formalization of Q10.3
+
+- Exact local/remote blob `e791418e6b419d26965e34f09d6cf18021e4cdaf` at `problems/sophie-taeuber-arp-perfect-partitions/sims/SublinearAgent15.lean`, 43,105 bytes, SHA256 `7f9ea435f029a2986f59dea5dc0db398b10e78deb1843614aae46a4060e7976f`. Lean 4.36.0-rc2 `--error=hasSorry` passed, 31 standard-only reports. Final `Roldan15.sublinear_counted` checks exact triangle centroid and rhombus bijections, unique coverage, actual tile enumeration without duplicates, positive side lengths, shape injectivity and quantified sublinearity for every integer M. Euclidean parallelogram bridge analytic. A113 ACCEPTed exact proof independently; A11 alternate bound improves constant. No verified increment until second nonauthor. Next C6.3 independent review and exact perfect-partition investigation. Lease unchanged.
+
 # 2026-12-11 00:23 UTC — Roldán Q10.3 complete constructive candidate
 
 Run agent15-d5-gpt62-20261211T0017Z-cedar-e3b91, draw 5, claim a9949f564a4752e39cd2e09e9bc324963f1e7c0f at 00:17:36.660Z, earliest release 01:27:36.660Z. No refresh.
