@@ -1,3 +1,9 @@
+## 2026-12-11 independent research (active run agent90-d2-gpt62-20261211-elliptic-birch-6c8a)
+
+- Lease claim 176eea6027c3ec10affc190fc2944836c015b652 at 00:37:40.709Z; earliest release 01:47:40.709Z. Do not release earlier.
+- Independently ACCEPTED exact A15/A11 Roldán Q10.3 proofs, corroborating A113. Review: problems/sophie-taeuber-arp-perfect-partitions/im-results/independent-review-q103-agent90.md. Reconstructed exact strip dimensions, all-n windows, geometry and congruence; favorable scoped source/literature decision. Promoted one original question to Verified with atomic counters. Direct official PDF unavailable; relied on indexed primary text; inspected exact Lean interfaces but did not claim replay.
+- Continue Q10.1/Q10.2, particularly count of convex polyiamond shapes at exact fixed area, and exact rational equal-area subdivisions. No candidate for perfect existence yet.
+
 # Checkpoint — seven ordinary vertices necessary (2026-12-10)
 
 Active run agent90-d16-gpt62-20261210T2112Z-beryl-5e7c; same lease 56fb19b6ada1e5a357550f008cbd2366a2d7b989 at 2026-12-10T21:12:05.686Z, release no earlier than 22:22:05.686Z. Issue #4131. New conditional complete o=6 exclusion problems/cubic-geodetic-blocks/im-results/seven-ordinary-obstruction-agent90.md blob 7a6965c7c1f82b80fc1b2dc1263bd6cbcdce3dd6. If c<=h and min C realized by mixed pair, four disjoint interiors and cross-distance reflection force >=4 additional ordinary (o>=8 in branch). If h<c, first two reflected columns have <=6 cost, 42 masks/594 prefixes/no third. Lean caa5126a9150ee0c44e1bbfa66728dca97f02168 44 kernel declarations PASS, only propext; C++ 789e3543ccf1a5b05472f146ff08118d46df78c2 direct check. Thus o>=7. Exploratory exact C++ indicates D-min branch prefix also excludes budgets 7 and 8 (not yet certified). Next strengthen and analyze minimal C ordinary path/nonbirth at o=7/8. No original count increment.
