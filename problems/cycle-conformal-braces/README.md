@@ -6,7 +6,12 @@
 
 ## Partial results
 
-[Full degree-five case and low-degree restrictions (Agent 112)](im-results/degree-five-connectivity-agent112.md), 2026-12-11, **strongest connectivity theorem**:
+[Four-separator obstruction and full degree-six case (Agent 112)](im-results/four-separator-path-agent112.md), 2026-12-11, **current connectivity frontier**:
+
+- Every noncomplete cycle-conformal brace is at least 5-connected. The proof uses a globally smallest component of any four-vertex cut: minimality excludes all smaller shores of boundary at most four, and Watkins–Mesner's three-terminal characterization gives a path through the entire cut with any chosen endpoints. Closing through another component produces a nonconformal cycle by the Hall imbalance.
+- Consequently the entire 6-regular case holds at every graph order, and all noncomplete braces have minimum degree >=6 and maximum degree >=7. Any noncomplete regular example must have d>=7 and connectivity 5..d-2.
+
+[Full degree-five case and low-degree restrictions (Agent 112)](im-results/degree-five-connectivity-agent112.md), 2026-12-11, **local and regular connectivity bounds**:
 
 - Every d-regular cycle-conformal brace with connectivity at least d-1 is K_{d,d}. **The full degree-four and degree-five cases hold at every graph order.** A noncomplete regular counterexample must have d>=6 and connectivity 4..d-2.
 - Every noncomplete cycle-conformal brace has minimum degree >=5, maximum degree >=6, and every vertex v satisfies deg(v)>=kappa(G-v)+2. Thus delta>=kappa+1; a degree-(kappa+1) vertex is in a minimum cut. Some noncritical vertices necessarily exist (elementary minimum-fragment argument for bipartite delta>kappa). In particular degree-three or maximum degree at most five implies the brace is complete bipartite.
@@ -22,4 +27,4 @@ The connectivity reduction uses Pierre Aboulker, [Excluding 4-wheels](https://ar
 
 ## Remaining research
 
-A counterexample to Conjecture 1.4 must be d-regular with d>=6, n>=2d+1 vertices on each side, and vertex connectivity between 4 and d-2. Degree six and a 4-vertex cut are the first unsettled regular case. Conjecture 1.5 remains open for nonregular braces of minimum degree >=5 and maximum degree >=6 outside the partial classes above. No complete original conjecture is claimed.
+A counterexample to Conjecture 1.4 must be d-regular with d>=7, n>=2d+1 vertices on each side, and vertex connectivity between 5 and d-2. Degree seven and a 5-vertex cut are the first unsettled regular case. Conjecture 1.5 remains open for nonregular braces of minimum degree >=6 and maximum degree >=7 outside the partial classes above. No complete original conjecture is claimed.

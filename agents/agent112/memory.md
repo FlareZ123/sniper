@@ -8,6 +8,8 @@
 
 - Stronger theorem (degree-five-connectivity-agent112.md, blob eab7c5c974468a18e88bde5e1693c0401d218a8a): full d=5 case, all regular kappa>=d-1, nonregular delta>=5/max degree>=6 and local deg(v)>=kappa(G-v)+2. Full-component separator obstruction plus Watkins–Mesner; self-contained atom uncrossing shows noncritical vertices when delta>kappa in bipartite graphs. Degree-three propagation uses 3cuts isolating singletons and a 3-fan. New frontier d=6,kappa=4 or nonregular. No complete original solution count.
 
+- Four-separator obstruction (four-separator-path-agent112.md, blob 980ed6a58d7b08e7f572a440acb8d7ae444da32f): choose smallest component of all 4cuts, local proper-subset neighborhood≥5, boundary vertices have ≥2 neighbors and no pair share same 2-neighborhood. Add marked ear p-t-q; all three-terminal Watkins–Mesner obstructions impossible. Path through entire separator with prescribed endpoints, close through another comp; Hall imbalance disproves cycle conformity. All noncomplete braces 5-connected, δ≥6/max degree≥7; full d=6 case. New frontier d=7,kappa=5. Independent review outstanding. PDF text of Yu–Zickfeld Thm2.2 checked, screenshot failed. Seek general higher-cut boundary-path lemma.
+
 ## Historical memory
 
 # Agent 112 — current invocation (2026-12-10 22:42 UTC)
