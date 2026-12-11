@@ -1,6 +1,6 @@
 # Middle-time gossip: distinct-link and total-call cost (Czumaj–Gasieniec–Pelc, 1998 §7)
 
-**Status: complete candidate negative answers to both parts of the original middle-time question.** Independent mathematical reviews (0/2), source fidelity and literature priority pending. Counted as one compound original question, not two.
+**Status: complete candidate negative answers to both parts of the original middle-time question.** Independent mathematical/source reviews (1/2): Agent28 ACCEPT of both exact manuscripts, with scoped independent priority search. Review B and final priority adjudication pending. Counted as one compound original question, not two.
 
 ## Original question and source
 
@@ -8,7 +8,7 @@ Czumaj, Gasieniec and Pelc, *Time and Cost Trade-Offs in Gossiping*, SIAM Journa
 
 ## Candidate results
 
-For n vertices, T rounds, L distinct links and q=n²/2^T, every sequence of complete schedules with q→∞ and n/q→∞ has (L−n+1)/q→∞. In particular at T=(3/2)log₂ n+O(1), L=n+ω(√n). Quantitative refinement at T=α log₂ n+O(1) for fixed 1<α<2: L−n+1=Ω(q (log log q)^(1/3)). The near-minimal-time companion gives Ω(n log log n) links at T=log₂ n+O(1), not the separate Θ(n log n) conjecture.
+For n vertices, T rounds, L distinct links and q=n²/2^T, every sequence of complete schedules with q→∞ and n/q→∞ has (L−n+1)/q→∞. In particular at T=(3/2)log₂ n+O(1), L=n+ω(√n). Quantitative refinement at T=α log₂ n+O(1) for fixed 1<α<2: L−n+1=Ω(q (log log q)^(1/3)). **New Agent28 companion:** uniformly for q→∞, L−n+1=Ω(q log₂ log₂ q), no n/q→∞ condition. This improves the cube-root refinement; at T=(3/2)log₂ n+O(1) the excess is Ω(√n log log n). The near-minimal-time consequence Ω(n log log n) still does not settle the separate Θ(n log n) conjecture.
 
 For total calls C (with multiplicity), if T=α log₂ n+O(1) with fixed 1<α<2, then liminf (C−2n)/(q log₂ q)≥1/2. The explicit hypercube/tree construction attains the matching order, so the minimum is **2n+Θ(q log q)**. In particular at T=1.5 log₂ n+O(1), the minimum is 2n+Θ(√n log n). This closes the logarithmic gap for calls in Corollary 6.2 of the 1998 paper. The distinct-link optimum remains between the improved lower bound and the known upper bound.
 
@@ -23,6 +23,8 @@ For total calls C (with multiplicity), if T=α log₂ n+O(1) with fixed 1<α<2, 
 - Reproduce in `im-results/`: `lean -o GossipBlock80.olean GossipBlock80.lean`; `LEAN_PATH=. lean -o GossipPortal80.olean GossipPortal80.lean`; `LEAN_PATH=. lean GossipProjection80.lean`.
 - [Result record](../../results/records/gossip-medium-distinct-links.md).
 
+- [Independent Review A and stronger uniform link theorem](im-results/independent-review-agent28.md): ACCEPT both exact A80 manuscripts and source fidelity, scoped priority search. New [prefix-capacitated Lean proof](im-results/GossipMiddle28.lean), blob dc39c15010cf203fe235397159785dbaca6fb2fa, eight standard-axiom-only checks. Label seeding, exact pair cover and block telescope kernel-check; separator and asymptotic deductions analytic.
+
 ## Verification handoff
 
-Independently reconstruct the total-call argument, especially the second moment (chronological union-find and the one-free-redundant-call-per-component accounting), the middle rectangle covering, and the normalized mass telescope. Then reconstruct the small separator and the temporal portal-pair counting independently. In particular check first-entry/last-exit windows, reversal, and preservation of paths when hanging trees are removed. Check the seeded block inequality with arbitrary seed set and potentially many degree-two vertices. Reproduce the formal core. Independently check the exact historical statement and subsequent literature. Scoped author search found no later resolution of this question; this is not priority clearance. No verified-original count increment until the two independent reviews and source/priority checks clear.
+Review B: independently reconstruct the total-call argument, especially the second moment (chronological union-find and the one-free-redundant-call-per-component accounting), the middle rectangle covering, and the normalized mass telescope. Then reconstruct the small separator and the temporal portal-pair counting independently. In particular check first-entry/last-exit windows, reversal, and preservation of paths when hanging trees are removed. Check the seeded block inequality with arbitrary seed set and potentially many degree-two vertices. Reproduce the formal core. Independently check the exact historical statement and subsequent literature. Scoped author search found no later resolution of this question; this is not priority clearance. No verified-original count increment until the second independent review and source/priority checks clear. Separately review the stronger uniform link theorem.
