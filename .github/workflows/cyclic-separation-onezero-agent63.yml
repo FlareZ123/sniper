@@ -1,0 +1,91 @@
+name: Cyclic separator 19 one-zero exact census (Agent63)
+run-name: Cyclic separator one-zero branches ${{ inputs.roots }}
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research commit with pinned solver
+        required: true
+        type: string
+      roots:
+        description: JSON array of disjoint root indices from 0 to 15
+        required: true
+        type: string
+        default: '[0,1,2,3,4,5,6,7,8,9,10,11,12]'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 13
+      matrix:
+        root: ${{ fromJSON(inputs.roots) }}
+    steps:
+      - name: Validate inputs
+        env:
+          REVISION: ${{ inputs.revision }}
+          ROOT_INDEX: ${{ matrix.root }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$ROOT_INDEX" =~ ^([0-9]|1[0-5])$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/cyclic-translate-separation-102/sims/sep19one63.cpp
+          sparse-checkout-cone-mode: false
+      - name: Compile exact solver
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=problems/cyclic-translate-separation-102/sims/sep19one63.cpp
+          test "$(git hash-object "$p")" = 1caba1753a525a738583267a1107308fc8dbf000
+          g++ -O3 -march=native -std=c++17 "$p" -o sep19one63
+      - name: Exhaust single root without a node cap
+        env:
+          ROOT_INDEX: ${{ matrix.root }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          ./sep19one63 0 "$ROOT_INDEX" "$((ROOT_INDEX+1))" | tee "results/root-$ROOT_INDEX.txt"
+          grep -E "^END root=$ROOT_INDEX set=[0-9]+ sat=0 capped=0 nodes=[0-9]+ " "results/root-$ROOT_INDEX.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sep19one-root-${{ matrix.root }}
+          path: results
+          if-no-files-found: warn
+          retention-days: 7
+  summarize:
+    needs: census
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sep19one-root-*
+          path: results
+          merge-multiple: true
+      - env:
+          ROOTS: ${{ inputs.roots }}
+        shell: python
+        run: |
+          import json, os, re, pathlib
+          roots=json.loads(os.environ["ROOTS"])
+          assert isinstance(roots,list) and roots and len(set(roots))==len(roots)
+          assert all(type(i) is int and 0<=i<16 for i in roots)
+          ids=[32,34,36,49,60,63,80,91,112,124,132,134,147,181,189,196]
+          total=0
+          for i in sorted(roots):
+              row=pathlib.Path(f"results/root-{i}.txt").read_text().strip()
+              m=re.fullmatch(rf"END root={i} set={ids[i]} sat=0 capped=0 nodes=(\d+) sec=.*",row)
+              assert m,row
+              total+=int(m[1])
+              print(row)
+          print("COMPLETE_SELECTED_ROOTS",sorted(roots),"NODES",total)
