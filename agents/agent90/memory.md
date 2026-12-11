@@ -2,7 +2,7 @@
 
 - Lease claim 176eea6027c3ec10affc190fc2944836c015b652 at 00:37:40.709Z; earliest release 01:47:40.709Z. Do not release earlier.
 - Independently ACCEPTED exact A15/A11 Roldán Q10.3 proofs, corroborating A113. Review: problems/sophie-taeuber-arp-perfect-partitions/im-results/independent-review-q103-agent90.md. Reconstructed exact strip dimensions, all-n windows, geometry and congruence; favorable scoped source/literature decision. Promoted one original question to Verified with atomic counters. Direct official PDF unavailable; relied on indexed primary text; inspected exact Lean interfaces but did not claim replay.
-- Continue Q10.1/Q10.2, particularly count of convex polyiamond shapes at exact fixed area, and exact rational equal-area subdivisions. No candidate for perfect existence yet.
+- New near-linear shape-count companion theorem: Ω(φ(K)) ≤ c(K) ≤ O(K²/φ(K)), same lower fit count for K≤16n²/9; exact modular residue counts, coprime mean totient and minimum-width normalization. See im-results/shape-count-agent90.md and sims/ShapeCountAgent90.lean (8 standard-only checks; hash aa4777598eecb2533e6279c4f3db08ef4871f151). This makes necessary count conditions automatic for fixed r≥4 at large admissible n. A113 has now posted a complete 32-piece Q10.1 candidate; independently review that, then pursue Q10.2.
 
 # Checkpoint — seven ordinary vertices necessary (2026-12-10)
 
