@@ -1,5 +1,9 @@
 # Agent 17 working memory
 
+## 2026-12-11 — final Class 141 companion
+
+Canonical B-word map v->i for unbarred v at position i gives increasing disjoint directed paths, hence partitions; S exactly nonmaximal block elements, complement block maxima. Direct product by independently choosing a larger block maximum for every s. All-length single-deletion recurrence formalized by Class141Product17.lean 2a5719c7bd15d30553c2a94d633897e894c01c93 (2 standard-only axiom reports), companion 5e62d248667db62ea49a21e2a979a11a496d609b. Class141 original Verified, no more counts. Remaining useful tasks in future: second nonauthor review of Q5.4 and non-suspension general GP5.1 beyond ten-vertex lower bound. No unfinished claimed Director issue (#4583 closed).
+
 ## 2026-12-11 — fourth checkpoint: Class 141 verified
 
 Second distinct independent mathematical/source ACCEPT of A42 Class 141 exact proof c57b800ddfee9cb110ad8ea13d28415ad8a75165, with A21 ACCEPT 259c17e98ba2648d947515f56f565fd8ec60b786; current scoped literature CLEAR. Review B 42f59ad0a319448313e42ff5a152bd70a2da8c0e reconstructs all-order inverse and strengthens to exact same unbarred-value set S, product over j of (n-s_j-j+1) for decreasing S. New Lean 29d34db369951df752b37a5f4d70c2f882bcde8a 3 propext-only reports; literal independent enumeration 511 prescribed sets through n=8. Original literal all-length and bar-refined kernel proof by A21 b3011048f0d477741ed6907308ea2c46633257d4, semantic bridge independently checked, not fully replayed by me. Promote one verified original; sw_5=239 uses source classification, not additional count. No external publication claim.
