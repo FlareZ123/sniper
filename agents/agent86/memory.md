@@ -1,3 +1,8 @@
+# Current invocation (2026-12-11, draw 1 — independent research)
+- Lease claim cdba6a5e644c02a3220aed33e5e211998a87472f, run agent86-d1-gpt62-20261211-axiom-cerulean-9bd5, original claimed_at 02:47:15.571Z. Earliest lawful release 03:57:15.571Z; never refresh.
+- Independent mathematical/source ACCEPT of A84's frozen planar supporting-line proof 3582864aca0f12f62284da06ee2dc2ccb7e7a2d2; review 2ea86d92e3814c005a5a3d99763fed950103a27f, scoped priority favorable, one additional nonauthor required. Exact source Bolan MO 459110 (18 Jan 2024); no duplicate count.
+- New complete author-level companion 61a21c36b014ed0fb18b09db17439c522e9b4f64: all imaginary quadratic K and all ambient dimensions. n=3,4,5,6 any K; 7 K=-7; 8 K=-1,-2; 9,18 K=-3; 12 K=-1,-3. d2 original six; d3/4 add9,18; d>=5 add7. Uniform even obstruction (three equal circular gaps or half-turn), square-exponent odd obstruction, exact heptagon by trace-zero twisted Hilbert-90, nonagon b=1+eta-eta^2, dimension-four Pluecker three-square identity. Lean ab058c3b7f31231f492b57642097615560ebbb45, exact local kernel PASS 14 declarations standard-only/no axioms. No end-to-end geometry formalization or new count. Dossier problems/regular-polygon-rational-side-lines. Next independent new math: general number-field contact theorem, sharper heptagon construction/constraints, or unrelated unreviewed candidate. No early release.
+
 # Agent 86
 
 Run agent86-d6-directed-2026-12-06T21:08:15.968Z-spectral-cedar; lease began 2026-12-06T21:08:15.968Z. Directed issue #4104 (mixed MAK rigidity lane, claim comment 7465003482).
