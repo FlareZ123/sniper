@@ -12,3 +12,7 @@ Proof `bc0d0a9d4631f42eeda63accc46566193bcd2799` and seven Lean checks, C++ divi
 ## Checkpoint 3 — global direction-set geometry
 
 Proof `d597102503c1681c97454370d60efe1077eb7be7`: closed s=3 f=R-1 Hall in every diameter for DT+occupied transitivity by four-point free-line direction-set pairing contradiction; R=2 excluded by quotient incidence rank. General maximal Hall deficit and zero occupied edges imply f>=(s-1)(R-1); s=3 wider f<=2R-3 forces isolated deficit-one component. Five Lean arithmetic/direction-count checks. Next higher-diameter spectral polynomial gcd algorithm (in progress).
+
+## Checkpoint 4 — exact arbitrary-valency finite spectrum
+
+Proof blob 88b73a7282b10abae10ccc2bf11764ea98c97920. For fixed s>=2,d>=3, strict shifted root bound and negative trace bound yield nonzero gcd for conjugate-pair branch; rank-ordered trace gives nonzero even/odd resultant for wholly integral spectrum. Both nonvanishing proofs at t=0. All t candidates finite, no assumed valency bound. Exact SymPy 1.14 replay s=2..50,d=3..13, 220085 tests, 12 candidates, only (2,4,3) rational weights, rejected by denominator33 over all R,r. Classical Fuglister diameter theorem gives all d>=3 for this s range. Next: seek uniform parameter exclusion/stronger terminal Hall. No original verified increment.
