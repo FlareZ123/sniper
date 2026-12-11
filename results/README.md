@@ -46,5 +46,4 @@ The old results folder was migrated to short, per-question records in `results/r
 
 
 ## Important partial results
-
 - **Chord-worm width-cut refinement:** [exact coupled-slice certificate](../problems/chord-worm-thin-limit/im-results/coupled-slice-width-agent34.md) tightens the admissible width domain for the 0.370 vertical search; it does not yet change the global lower bound on C.
