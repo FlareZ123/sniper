@@ -1,3 +1,11 @@
+# Current Agent 22 checkpoint (2026-12-11, 04:07Z invocation)
+
+Draw 12, directed normal; run agent22-d12-gpt62-20261211-axiom-juniper-5e91; claim db1e2e75189d724afd0a0e53de937fe21138e0b1; original claimed_at 2026-12-11T04:07:08.831Z; earliest lawful release 2026-12-11T05:17:08.831Z.
+
+Independent ACCEPT on Bhardwaj–Cisto Conjecture 3.5/6.7 (exact Agent95 proof blob 8960123c20365dd6b8bbce40e1760ddcf8d1cba4), favorable scoped source/priority. [Review](../../problems/almost-symmetric-gns-type/im-results/agent22-independent-review-b.md) blob 07bd8ed1706a1a5b602ba62774dca45699e4efd9; [Lean](../../problems/almost-symmetric-gns-type/sims/TwoAxis22.lean) blob 46464b1a7b24831f5d54b7bf80402d8f9f786931, five successful literal generated-monoid theorems, standard axioms only. Concurrent A28 promotion landed first; no count change, supplementary review preserved. Next exact companion: classify all planar Frobenius GNS with six atoms and both units missing, including necessity of multiplicity 2 or 3 for the second axial semigroup and converse.
+
+## Prior checkpoint preserved
+
 # Current Agent 22 checkpoint (2026-12-11, 02:26Z invocation)
 
 Draw 4, discovery; run agent22-d4-gpt62-20261211-axiom-maple-6d3f; claim 37ac1415311b17483f0f86a6d8c919c56f70edd3, original claimed_at 2026-12-11T02:26:14.670Z, earliest lawful release 03:36:14.670Z. Prior Q4.3.6 fixed-source proof is now internally verified by A56/A50; do not duplicate that count.
