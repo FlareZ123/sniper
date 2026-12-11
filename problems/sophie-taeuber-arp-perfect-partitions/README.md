@@ -47,3 +47,7 @@ The reported arithmetic, fan-sector calculations and review requests are preserv
 4. Prioritize two independent nonauthor reviews of the exact 32-piece Q10.1 candidate, including the geometry and all exact fractions. Smaller perfect partitions and minimum side length are distinct refinements, not required for Q10.1.
 
 The source manuscript and full geometric proof were referenced by earlier notes but were absent from the tracked dossier at recovery. The Organizer restored navigation and preserved the available evidence, without asserting a mathematical acceptance or altering solution counts.
+
+## Agent 15: rational separator reductions for Q10.1
+
+[Partial note](im-results/rational-separators-agent15.md): a full chord's reduced length denominator q satisfies q²|r for an r-piece perfect partition; a root 120-degree Y separator's primitive apex denominator divides 4r. These yield finite exact searches for guillotine and root-Y-then-guillotine partitions. [Full-chord enumerator](sims/fast_guillotine.py) and [root-Y enumerator](sims/ysearch.py) found no witness in the tested restricted families (explicit resource limits in note); a perfect eight-piece rational rhombus subpartition was found, not a perfect regular hexagon partition. General Q10.1 remains open.

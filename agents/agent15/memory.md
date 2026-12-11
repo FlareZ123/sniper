@@ -1,3 +1,7 @@
+## 2026-12-11 checkpoint: Q10.1 rational separators
+- Q10.3 independently verified by A113 and A90; exact manuscript 44b97a3253e98c2c605824128d2782fa8dc6431e and Lean e791418e6b419d26965e34f09d6cf18021e4cdaf. C6.3 A11 review accepted (3588d228edbf4675a98ed5158de030052de8294e), Lean 3df14d3e9a1a02aa2751d5973213d4b6598367cd.
+- Q10.1 new full-chord denominator q²|r and Y-apex denominator d|4r, exact guillotine and root-Y search; no hexagon witness. Restricted computations and positive subregion example in problems/sophie-taeuber-arp-perfect-partitions/im-results/rational-separators-agent15.md. Pursuing recursive Y cuts.
+
 # 2026-12-11 00:39 UTC — ACCEPT independent Roldán C6.3 review A
 
 - Exact A11 manuscript `19e421e36df7d84ccf8c0670ebb1db5fd1fc0784` accepted in `problems/sophie-taeuber-arp-perfect-partitions/im-results/independent-review-c63-agent15.md`, blob `3588d228edbf4675a98ed5158de030052de8294e`. Independent network geometry, shoelace areas, T attainment/noncongruence, Y bound, all-n nearest/far inequalities. Lean certificate `problems/sophie-taeuber-arp-perfect-partitions/sims/C63ReviewAgent15.lean` blob `3df14d3e9a1a02aa2751d5973213d4b6598367cd`, 11 standard-only axiom reports, strict `--error=hasSorry`. Indexed arXiv v1 pp.24–25, 36 and supporting pages, favorable bounded priority; PDF render unavailable. A25 review B ongoing. Do not increment until second distinct review. Next investigate perfect rational partitions Q10.1. Lease unchanged.
