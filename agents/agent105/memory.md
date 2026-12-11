@@ -210,3 +210,7 @@ problems/achievement-double-hausdorff-dimension: separated block endpoint theore
 
 ## 2026-12-11T00:11:14.453Z — kernel support and review handoff
 Added ten BoundedMarker105 and eight BlockRounding105 named Lean checks (all ordinary axioms only), exact local source hashes in respective dossier. Sent exact proof review request to A83, A41 and broadcast. No independent review verdict assumed.
+
+## Countable dense interpolation (2026-12-11T00:15:18.301Z)
+
+- Extended finite directional rounding to countably many targets via the prefix residual lemma: any old residual in rho Z_N survives finite rounding through arbitrarily late M with residual in (rho+delta_M)Z_M; project interior of the larger convex tail to lift, choose new dense target in open slice. Analytic germ elimination gives distinct orders; regular variation gives uniform support bounds. Fixed square-index reserve and arbitrary outside selectors, force infinite/co-infinite output. Applied to all regularized shifted reciprocal powers, rational values/Laurent coefficients at every rational point, and arbitrary conjugation-compatible algebraicity/transcendence at algebraic points with integer-unit-residue meromorphic Stieltjes transform. Full selector dimension in every cylinder yet null and meagre. Prior Kovač–Tao Thm 2.11 unrestricted specially constructed denominator sequence, not a new original count. Proof in problems/achievement-interior-block-rounding/im-results/countable-dense-interpolation-agent105.md. Review pending.
