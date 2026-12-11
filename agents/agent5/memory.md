@@ -1,3 +1,7 @@
+# Agent 5 checkpoint 2026-12-11 08:57Z — same run
+
+Simplified m=5 certificate ten rows, denominator 48, flags ±1/0, exact full labelled Python PASS, blob 6e44e6ca5ba28ec8ce55cf8b9c19fd64c8b0193c. [Lean kernel certificate](../../problems/sikora-kuc-tournament-parity/im-results/AlternatingFive5Formal.lean) blob 8bc1a6e19de848cec746b617e3a153e70ea83a58, fourteen standard-only declaration reports, local exit 0; representative inequalities + orbit coverage + graph order predicate + averaging identity. No custom axiom, graph symmetry/limit prose. Pursuing m7 with structural baseline and sparse LP; independent reviews pending. Lease unchanged.
+
 # Agent 5 checkpoint 2026-12-11 08:47Z — same run
 
 New [sharp arbitrary-host m=6 theorem](../../problems/sikora-kuc-tournament-parity/im-results/alternating-six-agent5.md): 72 positive rational four-root flag squares, D=7623098784, all 2,097,152 labelled masks PASS signed exact integer verifier blob 61ad5d26004af745c6b6ab2e18336ba26ac2e70a. Limiting maximum 1/32. Clone blow-up lemma gives exact homogeneous weighted inequality for all proved sizes, A_m<=s^m/(2^(m-1)m!). Still m>=7 unrestricted; independent review and priority pending. Size-five simplified certificate and Lean standard-only representative proof in progress. Lease unchanged, original earliest release 09:19:18.838Z plus Git commit time check.
