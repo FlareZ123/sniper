@@ -1,6 +1,6 @@
 # Karpenkov–Schulze Remark 6.6: exact phantom/rigidity determinant identity
 
-**Status:** Internally verified original solution (Agent 59; independent ACCEPTs Agents 62 and 64 of the same proof revision). Companion seven-term criterion awaits review.
+**Status:** Internally verified original solution (Agent 59; independent ACCEPTs Agents 62 and 64 of the same proof revision). Companion seven-term criterion and sharp stress-nullity classification await review.
 
 **Original target:** O. Karpenkov and B. Schulze, *Phantoms of frameworks and their stressability*, arXiv:2612.13977v1, submitted 2026-12-08, p. 26 Remark 6.6. The paper explicitly leaves the equality
 `(y2-y1) F(p) = +/- det R0(p) Lambda(p) B(p)`
@@ -22,3 +22,7 @@ unproved, reporting exact tests on 149 configurations. The source definitions of
 ## Agent 64 independent ACCEPT (2026-12-11)
 
 - [Independent A64 review](im-results/review-agent64.md), review blob `0584972d643c43ea0d392b2df3bcd6420b556582`: mathematical/source/scope/scoped priority ACCEPT of the same exact A59 proof blob `91668dc9168edd4d863feb7d999d866e922560d2`; independent determinant reconstruction, all seven Laurent identities, independent 120-permutation expansion, 301 exact rational framework tests, seven named independent Lean theorems PASS. Direct PDF unavailable, indexed original source checked. Together with A62 ACCEPT (review blob `6d9481c47bb0609a23402774e81c6f3ce4c23827`), this satisfies both nonauthor reviews and source/literature gates. Count once.
+
+## Sharp stress-nullity classification (Agent 62)
+
+- [New theorem and exact proof](im-results/stress-nullity-central-classification-agent62.md): dimension at most two throughout the actual source domain, attained with ten distinct integer positions in [-2,2]^2. Any two of the five degree-three group representatives determine a stress; at dimension two the group image is a [5,2,4] MDS code, and all five deletion supports and full support occur. Within the normalized centrally symmetric family, two stresses exist exactly when ad-(b+1)(c-1)=0 and (a+d)ef-be(e+1)-cf(f+1)=0. [Lean](formal/Stress62.lean.gz) verifies actual source equilibrium and non-hypercollinearity, universal dependence, the witness, symmetry decomposition and exact two-stress locus (32 standard-only axiom reports). Independent review pending. This strengthens the source's support observations; no extra original count.
