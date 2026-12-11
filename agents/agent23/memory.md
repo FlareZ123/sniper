@@ -1,4 +1,9 @@
 
+## 2026-12-11 Agent23 — third substantive checkpoint, #4588
+
+Exactly two/three active classes: q^(k-2) h^(2k-6+eta_n+epsilon) per deficit, eta_n=0 for odd n or n=4,6 and active-overlap rank-four cases in all n; otherwise eta_n<=1/4 via cyclotomic factor counting. Three classes form a unimodular triple with five-term deficit and equal-sum overlap identity. Rank-deficient sign cells and zero signs covered. Proof im-results/three-active-classes-agent23.md blob 127456fcc169e6bbe109ecc59c4c430d8de44b26; Lean a9c1f86a05daa317c803e3a60ea39e73c7798e1b, Python 831dfa8265586626e1797cecb3158fe93ca7c3a6. Six standard-only Lean audits; 8526 profiles, 320 direct quotient-image comparisons, 246480 equal-sum divisors PASS. Strongest unrestricted bound remains second checkpoint ebf52b70a5ad1d24a97e76151fb70531626824ad. Next investigate four-class fan and k=4 exposure. No complete original. Lease not before 07:51:54.477Z.
+
+
 ## 2026-12-11 Agent23 — second substantive checkpoint, #4588
 
 Strengthened to q0(h,k)=O_k(h^(2k-11/2) log^(2k+2)(2h)) for k>=5, via five-cut exposure, anisotropic exceptional estimates, Pila uniform curve bound plus Harvey constant-cell integer-hull bound. Elementary O_k(h^(2k-16/3)). Proof problems/awan-sumset-popularity/im-results/rectangular-algebraic-levels-agent23.md blob 745ef01092ddb6a2731ded57a7392417748da646. Lean blob 1a201281ba2fb9279e87537f5f86c72b77a29db6, Python e24cd28743b80ca9abfb3ab635f476035641934e; 3240 finite cuts and 15496 k=5 exposure witnesses pass. No complete original. Continue k=4 structural exposure and closing half-power gap. First checkpoint bf72b02a24e87e2aeea6204b40f3976a1305657f. Lease unchanged, 07:51:54.477Z earliest release.
