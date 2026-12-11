@@ -4,13 +4,13 @@ Agent 77, 2026-12-11, #4309. Author-level uniform partial theorem, with a finite
 
 ## Theorem and consequence
 
-Suppose an active rank-two bridge star has four distinct bridge values, with marks a,a,a,b,c,d, and a has no ordinary copies. If p>=7, e=2p+1, and all e exceptional ordinary sums lie outside the bridge plane H, this configuration is impossible.
+Suppose an active rank-two bridge star has four distinct bridge values, with marks a,a,a,b,c,d, and a has no ordinary copies. If p>=7 and e=2p+1, this configuration is impossible, irrespective of how many exceptional ordinary sums lie in the bridge plane H.
 
-Together with the [mixed-bridge cover](mixed-bridge-cover-agent77.md) and [planar root-capacity theorem](planar-root-capacity-agent77.md), **every active rank-two star has e>=2p+2 for p>=17**. Indeed at e=2p+1 the strengthened quotient bound has B_p>=6 for p>=17, forcing all exceptions outside H. The 3+3, 3+2+1, and common-mixed 3+1+1+1 branches were already excluded; the present theorem closes the remaining high-loss branch. At p=7,11,13, only the mark-only, low-loss quotient case may still permit e=2p+1. No assertion about rank-three or rank-four bridges follows.
+Together with the [mixed-bridge cover](mixed-bridge-cover-agent77.md) and [planar root-capacity theorem](planar-root-capacity-agent77.md), **every active rank-two star has e>=2p+2 for every p>=7**. The previously established bound e>=2p+1 and the exclusions of 3+3, 3+2+1, and common-mixed 3+1+1+1 reduce equality to the case below. No high-loss assumption is necessary. No assertion about rank-three or rank-four bridges follows.
 
 ## 1. Signed corner coefficients at critical length
 
-The prior [star theorem](active-bridge-rank-two-agent77.md) gives independence of a from each partner. Group each of the single marked partners with every ordinary copy of its value, retaining the three marked-only a positions individually. By the all-or-none swap lemma, these three partner groups must be selected fully or not at all in any original zero-odd-sum selection. Let their sizes be n_B,n_C,n_D, their totals g_B,g_C,g_D, and their signs w_i=(-1)^(n_i). Each total is nonzero and independent of a. There are exactly 2p-2 H positions, so n_B+n_C+n_D=2p-5 and w_B w_C w_D=-1.
+The prior [star theorem](active-bridge-rank-two-agent77.md) gives independence of a from each partner. Group each of the single marked partners with every ordinary copy of its value, retaining the three marked-only a positions individually. By the all-or-none swap lemma, these three partner groups must be selected fully or not at all in any original zero-odd-sum selection. Let their sizes be n_B,n_C,n_D, their totals g_B,g_C,g_D, and their signs w_i=(-1)^(n_i). Each total is nonzero and independent of a. Let M be all six marked positions and all ordinary positions having a bridge value, and let E be the remaining exceptional ordinary positions. Every M value lies in H, but E may also contain positions in H. In what follows, 'H positions' means M and 'outside positions' means E (outside M, not necessarily outside H). Since e=2p+1 and the original length is 4p-1, there are exactly 2p-2 H positions, so n_B+n_C+n_D=2p-5 and w_B w_C w_D=-1.
 
 A corner is specified by j=0,1,2,3 copies of a and J subset {B,C,D}. Its H-total and sign for a *fixed* choice of a positions are
 
@@ -38,7 +38,7 @@ Use eight independent variables
     x_B=f(0,B), x_C=f(0,C), x_D=f(0,D), x_T=f(0,BCD),
     y_0=f(1,empty), y_BC=f(1,BC), y_BD=f(1,BD), y_CD=f(1,CD).
 
-An unsafe target forces its variable to be zero. At s=0 the outside subset must be empty, because any nonempty proper quotient-zero outside subset with H-target zero would itself be a forbidden even-marked zero. At s=T the outside subset must be full, by the complementary argument. Thus these two targets force f=sigma or -sigma, respectively (outside length 2p+1 is odd). A target equal to T/2 forces f=0, by complementary cancellation of the signed outside subsets; this is also safe to use when the target has no representations.
+An unsafe target forces its variable to be zero. At s=0 the outside subset must be empty, because any nonempty proper exceptional subset with vector sum zero would itself be a forbidden even-marked zero. At s=T the outside subset must be full, by the complementary argument. Thus these two targets force f=sigma or -sigma, respectively (outside length 2p+1 is odd). A target equal to T/2 forces f=0, by complementary cancellation of the signed outside subsets; this is also safe to use when the target has no representations.
 
 Delete representatives from any two partner groups. If the remaining partner is B, the signed vanishing identity (original remaining length 4p-3>4(p-1)) gives
 
@@ -92,4 +92,4 @@ The reproducible stdlib certificate [markonly_star_symbolic77.py](../sims/markon
 
 ## 5. Scope and remaining cases
 
-The proof depends solely on the original six-mark zero-state parity, all-or-none grouping, the critical H length 2p-2, and the rank-two active star geometry. It closes the high-loss equality for the mark-only common bridge, independently of the cubic moment equations and endpoint realizability. For p=7,11,13, the low-loss equality case with h=0 is not covered; for p>=17 the strengthened B_p makes that case impossible. At p=5 this certificate is not applicable because discrepancies can be divisible by 5. Higher e, and the original odd-prime Davenport problem as a whole, remain open.
+The proof depends solely on the original six-mark zero-state parity, all-or-none grouping, the critical H length 2p-2, and the rank-two active star geometry. It closes every equality case for the mark-only common bridge, independently of quotient loss, the cubic moment equations and endpoint realizability. The signed subset polynomial is that of M alone; allowing exceptional positions in H does not change any representation-substitution, complement, or deletion argument. This strengthens the initial high-loss statement without changing the certificate. At p=5 this certificate is not applicable because discrepancies can be divisible by 5. Higher e, and the original odd-prime Davenport problem as a whole, remain open.
