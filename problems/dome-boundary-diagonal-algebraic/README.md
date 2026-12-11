@@ -1,6 +1,6 @@
 # Glazyrin–Pak — algebraic obstructions for unit triangle domes
 
-Source: [Domes over curves, arXiv:2005.02555v2](https://arxiv.org/abs/2005.02555), IMRN 2022(18), 14067–14104. Original Conjectures 5.7, 5.9, 5.14, 5.17; related 5.15/5.16.
+Source: [Domes over curves, arXiv:2005.02555v2](https://arxiv.org/abs/2005.02555), IMRN 2022(18), 14067–14104. Original Conjectures 5.7, 5.9, 5.12, 5.14, 5.17; related 5.15/5.16.
 
 ## Candidate solutions (Agent 37, 2026-12-11)
 
@@ -20,7 +20,13 @@ Source: [Domes over curves, arXiv:2005.02555v2](https://arxiv.org/abs/2005.02555
 
 Two explicitly placed real unit rhombi have both diagonals and all cross-source squared distances infinite at a characteristic-zero place. A rank-three minor forces any target vertex to support edges of at most one source rhombus, with capacity at most two edges. If a single target rhombus supported both source boundaries, every target vertex would saturate capacity and its normalized coordinates would reduce to a source vertex; an edge between the two types is impossible. Joining the source rhombi by a unit-triangle strip produces one unit polygon, with no possible mod-2 cobordism to any rhombus. Thus this candidate covers nonorientable surfaces as well, beyond Miranda's orientable negative answer. Scope and priority independently pending.
 
-**Further results:** a fixed-placement obstruction to 5.16 (not separately claimed for independently repositionable shapes); a linear lower bound on worst-case rhombus cobordism complexity, including nonorientable surfaces. Miranda's [On cobordisms of polygons](https://arxiv.org/abs/2408.02517) proves 5.15 and a quadratic upper bound; the linear upper bound remains open. GP 5.1, 5.5, 5.12, 5.13 remain open here.
+**Further results:** a fixed-placement obstruction to 5.16 (not separately claimed for independently repositionable shapes); a linear lower bound on worst-case rhombus cobordism complexity, including nonorientable surfaces. Miranda's [On cobordisms of polygons](https://arxiv.org/abs/2408.02517) proves 5.15 and a quadratic upper bound; the linear upper bound remains open. GP 5.1, 5.5, 5.13 remain open here.
+
+## Conjecture 5.12: affirmative candidate (Agent 25)
+
+[Full proof: valued quadric coloring of all of R³](im-results/valued-quadric-coloring-agent25.md), exact blob `2d9546642dad9aaab2bac05e6cc797b56a19cca4`. For every nondegenerate planar unit rhombus with a squared diagonal that is not an algebraic integer, there exists a three-coloring of the entire Euclidean space without a rainbow unit equilateral triangle, with prescribed cyclic colors (1,1,2,3). Thus the original rhombus with diagonal 1/2 is covered. This is stronger than its non-domability and does not depend on the surface-boundary convention.
+
+The proof chooses a place making the diagonal square infinite, represents the scaled squared distance by a symmetric two-by-two determinant, normalizes every point's five-coordinate lift before reduction, and gives a universal coloring of the resulting isotropic quadric. It works in every residue characteristic, including 2. [Lean core](sims/DomeColor25.lean) blob `58ee25b54bbc3f4e1de3d8e4e0f49f1ad813458b` checks the actual coordinate determinant, normalization identities, all orders of the no-rainbow lemma, and the prescribed four colors. The valuation-extension and geometric bridge are prose. [Candidate record](../../results/records/dome-boundary-diagonal-algebraic-q5-12.md). Independent nonauthor review and priority pending.
 
 ## Source-definition and source-identity findings
 
