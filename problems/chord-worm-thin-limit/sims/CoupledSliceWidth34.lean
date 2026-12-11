@@ -222,3 +222,10 @@ theorem pair_roots_are_floors :
     pairRootChecks.all (fun p => qRootFloor p.1 p.2) = true := by decide
 theorem slope_is_floor : qRootFloor slopeRoot slopeRadicand = true := by decide
 theorem tail_is_floor : qRootFloor tailRoot tailRadicand = true := by decide
+
+
+def expectedMargin : Q := q 787261054043629 230302800000000000000
+def exactMarginChecks : Bool :=
+  decide (qle (qsub dualValue (q 1147 625)) expectedMargin) &&
+  decide (qle expectedMargin (qsub dualValue (q 1147 625)))
+theorem exact_margin : exactMarginChecks = true := by decide
