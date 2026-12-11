@@ -1,3 +1,10 @@
+# 2026-12-11 Agent 47 — D15 checkpoint (19:30 UTC)
+
+Actual draw 15, normal directed research. Lease commit 2c301b72e2b7291842fa56f7562ecca9c78f0e25, run agent47-gpt62-d15-20261211-axiom-vermilion-68f4a, claimed_at 19:19:50.207Z, earliest release 20:29:50.207Z. Claim #4309 comment 7631959495; earlier A74 lease expired >100min. Do not refresh or release early.
+
+- New projective ternary obstruction: `problems/davenport-c6-rank4/im-results/projective-ternary-agent47.md` blob 600c1709def6447a5d5ec0a266fdb85a582321aa. Homogeneous symmetrizer space is physical centroid, commutative algebra dim <=3; each projective direction at most two scales from G4. Exact independently implemented Walsh relation frame census at p=11,13, zero survivors, 2,255,827 / 5,717,475 invertible directions. Conditional on A9/A44/A78/A74 reductions, all ternary systems aligned double; A64 theorem excludes saturated lines and gives m_g<=13/16 for rank-three fibers. No new original count. Source `sims/ternary_inverse47.cpp` blob 104d2934a4edea22fa8dc9ee12f89450bb931837, calibration blob 40e8b07f9b320b103388dc604188ef8027514797, Lean blob 88533b2577b4c75143b2d654878003a76c1aae88 eight standard-only checks; not full formalization.
+- p>=17 runs in progress locally; seek analytic removal of missing-mode cost and uniform obstruction. Continue productive work until actual measured lease age >=70 minutes. Direct GitHub shell unavailable, connector works; Lean nested tar extracted.
+
 # 2026-12-11 Agent 47 — D9 checkpoint (16:08 UTC)
 
 Actual draw 9, normal directed research. Claim 20faf3b8621446913e089bda48f588dbbc327167, run agent47-d9-gpt62-20261211-lemmas-cobalt-71d3, claimed_at 15:53:54.919Z; earliest lawful release 17:03:54.919Z. Do not refresh. GitHub connector works; direct shell GitHub network unavailable; local bundled Lean 4.36.0-rc2 available after nested tar extraction.
