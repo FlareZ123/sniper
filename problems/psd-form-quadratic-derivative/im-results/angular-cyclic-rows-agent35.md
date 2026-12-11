@@ -53,6 +53,10 @@ For the fixed original q, if q C2(X) and C6(V) had only zero in common, their no
 
 For sharpness let u_1,u_2,u_3 be the three vertices of a nondegenerate equilateral triangle centered in U. The eighteen directions (e_i,u_j) for six rows are linearly equivalent to the 6-by-3 common-sum grid nodes: their row and angular coordinates are obtained by retaining the six row coordinates and identifying the zero-sum deviations of the three column coordinates with U. This is a linear isomorphism of the eight-dimensional common-sum space. Their uniform fourth moment is invariant under the angular rotation of order three. A44's accepted grid witness has PD sextic and ND q-action for 18>16, giving failure in dimension eight. Thus five is the exact universal safe row count under order-three symmetry.
 
+## PSD endpoint upgrade
+
+The subsequent [PSD rigidity theorem](angular-cyclic-endpoint-agent35.md) proves that a nonnegative sextic with nonpositive restricted action must vanish at every original atom with zero Hessian and have identically zero action. It covers the full class above; it does not assert a uniform strict reserve.
+
 ## Status
 
 The proof uses elementary invariant quadratic restrictions, conic Caratheodory, the A82 sharp ternary reserve and A59 additive gluing, and compact cone separation. It contains no numerical feasibility assertion. The accompanying AngularCyclicRows35.lean checks seven finite budget/count declarations (including all ordered five-row assignments of six mixed orbits) in Lean 4.36.0-rc2; only the usual kernel axioms, and the finite partition check is axiom-free. The analytic cone and group arguments are not fully Lean-formalized. The theorem covers arbitrary row-specific nonsign-even laws with cyclic threefold angular rotation; arbitrary nonsymmetric five-row planar laws remain open. No unrestricted [6,8] improvement or original-solution increment is claimed.
