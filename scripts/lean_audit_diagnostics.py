@@ -7,6 +7,9 @@ from pathlib import Path
 
 MAX_MANIFEST = 2 * 1024 * 1024
 LOG_BYTES = 1024
+MAX_NAME = 1024
+MAX_AUDIT_LOG = 256 * 1024
+INVENTORY_SCHEMA = "sniper-lean-declaration-inventory-v1"
 PHASES = {"compile": "compile.log", "kernel_replay": "kernel.log",
           "audit": "audit.log", "inventory": "inventory.log",
           "statement_check": "named-audit/statement-check.log"}
@@ -57,6 +60,98 @@ def preview_log(path, root, phase):
               head=head.decode("utf-8", "replace"), tail=tail.decode("utf-8", "replace")))
 
 
+def preview_inventory(record, label):
+    """Expose the successful, already parsed page without artifact transport."""
+    if (record.get("schema") != INVENTORY_SCHEMA or
+            record.get("status") != "inventoried-not-statement-checked"):
+        return
+    page = record.get("page")
+    if not isinstance(page, dict):
+        emit(dict(manifest=label, inventory_preview="invalid-page"))
+        return
+    total, offset, limit = (page.get(k) for k in ("total", "offset", "limit"))
+    rows = page.get("rows")
+    valid = (all(type(v) is int for v in (total, offset, limit)) and
+             total >= 0 and 0 <= offset <= 1000000 and 1 <= limit <= 32 and
+             isinstance(rows, list) and len(rows) == max(0, min(limit, total - offset)))
+    if valid:
+        end = offset + len(rows)
+        expected_next = end if end < total else None
+        actual_next = page.get("next_offset")
+        valid = (actual_next == expected_next and
+                 (actual_next is None or type(actual_next) is int) and
+                 "next_offset" in page and all(
+                     isinstance(row, dict) and isinstance(row.get("name"), str)
+                     and bool(row["name"]) and row.get("kind") in ("theorem", "axiom")
+                     and type(row.get("private")) is bool
+                     and type(row.get("simple_nonprivate_name")) is bool
+                     and isinstance(row.get("type"), str)
+                     and type(row.get("type_truncated")) is bool
+                     and isinstance(row.get("axioms"), list)
+                     and all(isinstance(a, str) for a in row["axioms"])
+                     for row in rows))
+    if not valid:
+        emit(dict(manifest=label, inventory_preview="invalid-page"))
+        return
+    if any(rows[i-1]["name"] >= rows[i]["name"] for i in range(1, len(rows))):
+        emit(dict(manifest=label, inventory_preview="invalid-page"))
+        return
+    emit(dict(manifest=label, inventory_page=dict(total=total, offset=offset,
+              limit=limit, next_offset=expected_next, rows=len(rows)),
+              scope="navigation-only; complete types and axioms in manifest"))
+    for index, row in enumerate(rows, offset):
+        name = row["name"]
+        ty = row["type"]
+        emit(dict(manifest=label, inventory_row=index,
+                  name=name if len(name) <= MAX_NAME else None,
+                  name_omitted=len(name) > MAX_NAME, kind=row["kind"],
+                  private=row["private"], simple_nonprivate_name=row["simple_nonprivate_name"],
+                  axiom_count=len(row["axioms"]), type_preview=ty[:240],
+                  type_preview_truncated=row["type_truncated"] or len(ty) > 240))
+
+
+def preview_unresolved_names(record, directory, root, label):
+    """Match only requested names at their generated Lean command lines."""
+    if (record.get("schema") != 1 or
+            record.get("status") != "audit-failed-or-input-changed" or
+            not isinstance(record.get("audit"), dict) or record["audit"].get("status") != "fail"):
+        return
+    names = record.get("declarations")
+    if (not isinstance(names, list) or not 1 <= len(names) <= 16 or
+            not all(isinstance(n, str) and 0 < len(n) <= MAX_NAME for n in names)):
+        return
+    path = directory / "audit.log"
+    if not ordinary(path, root):
+        return
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(MAX_AUDIT_LOG + 1)
+        if len(raw) > MAX_AUDIT_LOG:
+            return
+        missing = set()
+        for line in raw.splitlines():
+            msg = json.loads(line)
+            if not isinstance(msg, dict) or msg.get("severity") != "error":
+                continue
+            pos = msg.get("pos")
+            if not isinstance(pos, dict) or type(pos.get("line")) is not int:
+                continue
+            number = pos["line"]
+            index = (number - 2) // 2
+            if not 0 <= index < len(names):
+                continue
+            name = names[index]
+            prefix = "Unknown identifier" if number % 2 == 0 else "Unknown constant"
+            if msg.get("data") == prefix + " " + chr(96) + name + chr(96):
+                missing.add(name)
+    except (OSError, ValueError, UnicodeError):
+        return
+    if missing:
+        emit(dict(manifest=label, unresolved_requested_names=[n for n in names if n in missing],
+                  inventory_selector="@inventory:0:32",
+                  hint="Inspect exact source-local names in a separate pinned inventory request; no automatic renaming or audit acceptance."))
+
+
 def describe(directory, root):
     path = directory / "manifest.json"
     label = str(path.relative_to(root))
@@ -98,6 +193,8 @@ def describe(directory, root):
         if isinstance(record.get(key), list):
             info[key + "_count"] = len(record[key])
     emit(info)
+    preview_inventory(record, label)
+    preview_unresolved_names(record, directory, root, label)
     bad = [name for name, result in phases.items() if result.get("status") not in ("pass", "not-run")]
     status = record.get("status", "")
     if not bad and phases and isinstance(status, str) and not (

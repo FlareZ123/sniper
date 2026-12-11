@@ -151,6 +151,7 @@ jobs:
         if: startsWith(env.LEAN_AUDIT_DECLARATIONS, '@inventory')
         run: |
           python3 scripts/test_lean_ci_audit.py
+          python3 scripts/test_lean_audit_diagnostics.py
           SNIPER_LEAN_INVENTORY_LIVE=1 python3 scripts/test_inventory_lean_declarations.py
       - name: Audit pinned declarations or inventory (120-second timeout per phase)
         if: env.LEAN_AUDIT_BATCH == '' && env.LEAN_AUDIT_DECLARATIONS != ''

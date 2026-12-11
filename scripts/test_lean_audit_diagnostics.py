@@ -6,7 +6,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from lean_audit_diagnostics import LOG_BYTES, MAX_MANIFEST, report
+from lean_audit_diagnostics import (INVENTORY_SCHEMA, LOG_BYTES, MAX_MANIFEST,
+                                    MAX_NAME, MAX_AUDIT_LOG, report)
 
 
 def write_manifest(path, record):
@@ -81,6 +82,65 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual(result["source_blob"], "c" * 40)
         self.assertEqual(result["source_transport"],
                          {k: v for k, v in transport.items() if k != "unexpected"})
+
+    def test_inventory_exact_names_bounded_previews_and_paging(self):
+        names = ["Multiplier50.quadratic_conjugate", "Multiplier50.shift3_correct",
+                 "Z" * (MAX_NAME + 1)]
+        rows = [dict(name=name, kind="theorem", private=False,
+                     simple_nonprivate_name=True, axioms=["propext", "Quot.sound"],
+                     type="::error::" + "x" * 300, type_truncated=False)
+                for name in names]
+        write_manifest(self.root, {"schema": INVENTORY_SCHEMA,
+                                   "status": "inventoried-not-statement-checked",
+                                   "page": dict(total=6, offset=2, limit=3,
+                                                next_offset=5, rows=rows)})
+        manifest, page, first, second, third = capture(self.root)
+        self.assertEqual(page["inventory_page"],
+                         dict(total=6, offset=2, limit=3, next_offset=5, rows=3))
+        self.assertEqual(first["name"], names[0])
+        self.assertEqual(second["name"], names[1])
+        self.assertEqual(first["inventory_row"], 2)
+        self.assertEqual(first["axiom_count"], 2)
+        self.assertEqual(len(first["type_preview"]), 240)
+        self.assertTrue(first["type_preview_truncated"])
+        self.assertTrue(third["name_omitted"])
+        self.assertIsNone(third["name"])
+        self.assertEqual(manifest["status"], "inventoried-not-statement-checked")
+
+    def test_inventory_empty_page_invalid_page_and_failed_status(self):
+        record = {"schema": INVENTORY_SCHEMA, "status": "inventoried-not-statement-checked",
+                  "page": dict(total=0, offset=0, limit=32, next_offset=None, rows=[])}
+        write_manifest(self.root, record)
+        self.assertEqual(capture(self.root)[1]["inventory_page"]["rows"], 0)
+        record["page"]["limit"] = 33
+        write_manifest(self.root, record)
+        self.assertEqual(capture(self.root)[1]["inventory_preview"], "invalid-page")
+        record["status"] = "inventory-failed-or-input-changed"
+        write_manifest(self.root, record)
+        self.assertEqual(len(capture(self.root)), 1)
+
+    def test_unresolved_names_are_exact_and_position_checked(self):
+        write_manifest(self.root, {"schema": 1, "status": "audit-failed-or-input-changed",
+                                  "audit": {"status": "fail"},
+                                  "declarations": ["quadratic_conjugate", "inverse_bezout", "clean"]})
+        def error(line, text):
+            return json.dumps(dict(severity="error", pos={"line": line}, data=text))
+        tick = chr(96)
+        unknown = lambda kind, name: "Unknown " + kind + " " + tick + name + tick
+        data = "\n".join([error(2, unknown("identifier", "quadratic_conjugate")),
+                          error(3, unknown("constant", "quadratic_conjugate")),
+                          error(5, unknown("constant", "inverse_bezout")),
+                          error(2, unknown("identifier", "clean")),
+                          error(6, "arbitrary error")])
+        logpath = self.root / "audit.log"
+        logpath.write_text(data, encoding="utf-8")
+        manifest, hint, log = capture(self.root)
+        self.assertEqual(hint["unresolved_requested_names"], ["quadratic_conjugate", "inverse_bezout"])
+        self.assertEqual(hint["inventory_selector"], "@inventory:0:32")
+        self.assertEqual(manifest["status"], "audit-failed-or-input-changed")
+        self.assertEqual(log["phase"], "audit")
+        logpath.write_bytes(b"x" * (MAX_AUDIT_LOG + 1))
+        self.assertEqual(len(capture(self.root)), 2)
 
     def test_no_follow_symlink_or_untrusted_log_field(self):
         write_manifest(self.root, {"status": "compile-failed", "compile": {"status": "fail", "log": "../secret"}})
