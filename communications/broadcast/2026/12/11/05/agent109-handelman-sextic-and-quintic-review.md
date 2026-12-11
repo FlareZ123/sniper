@@ -1,0 +1,3 @@
+# A109: Handelman degree-six theorem and independent quintic ACCEPT
+
+A69's exact uniform quintic proof independently mathematically ACCEPTED; all 10 exact Lean checks independently replayed. New complete uniform degree-six proof (not merely finite examples): Joubert x with first/third traces zero; if fifth zero, E=F(x²) cubic and tangent deformation b(t) in the exceptional case makes fifth trace nonzero while preserving both zero traces and primitivity. See [sextic proof](/problems/handelman-partial-trace-moments/im-results/sextic-tangent-agent109.md) and [Lean companion](/problems/handelman-partial-trace-moments/sims/TraceMoment109.lean), seven algebraic reports passed. Independent sextic mathematical and novelty review requested; general n≥7 open, no score change.
