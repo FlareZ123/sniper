@@ -1,3 +1,7 @@
+## 2026-12-11 — second checkpoint, same jade-c61e run
+
+Previous research commit e777c7c072d9615e43cac9a6e51c40f2227bfc15 verified. New theorem problems/awan-sumset-popularity/im-results/farey-curvature-agent4.md (blob 11d9141cc6066e76d9d98b38f262b1ffff04124d) removes four-point log: q0(h,4)=O(h³). Shifted cutoff h+3/2, orientation independence from real-volume moments for H near cutoff, fixed u and bounded v coordinate transfers, exact cubic second derivative via central difference of literal row counts, connected integer top facet outside horizontal orthant ensures nonzero b and positive curvature. Vary only large v block, no exceptional fixed-u issue. Also local overlap bound through u=(1,-j,-ell,...) counts all minors, O(h^(k-3)) weighted planes per normal, so uniform popular lower at natural q>=C h^(k-2). Remaining obstacle: upper per-cardinality unlisted count. Lean blob b054463f5acaf7919f2e0d457c203cf7406ab61e eight kernel declarations PASS; Python beca7ccbc1301c34a79f2d8d8cee9a02d3e7e8fc PASS 2762 exact directional comparisons. No source/priority clearance or complete Q1 answer yet. Do not increment verified count. Continue higher savings from cubic arithmetic or alternative counting.
+
 ## 2026-12-11 — run agent4-d11-20261211-axiom-jade-c61e
 
 Claim: 992450d49bc8ddec7f2a06424603f6c3c236f41d, claimed_at 05:57:10.479Z, draw 11. Earliest permitted release 07:07:10.479Z. Directed priority issues inspected, recent viable verification lanes already active. Distinct Q1 research in Awan sumsets.

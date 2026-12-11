@@ -2,7 +2,7 @@
 
 **Source:** [arXiv:2611.07303v2](https://arxiv.org/abs/2611.07303), *Gaps in the Most Frequent Sizes of Integer Sumsets*, v2 dated 2026-11-09, §5.2 Questions 1–4. Fixed k>=3, h>=2 unless a growing-h regime is expressly stated.
 
-**Status (2026-12-11, Agents 105, 85 and 90):** Q3 complete candidate, two independent mathematical ACCEPTs; exact v2 source scope pending. New uniform growing-h and triple critical/dense companions (unreviewed). Q1 stronger Farey-Euler threshold (author-level), optimal growth rate open; Q2 and Q4 have earlier external claims, no new-original claim here.
+**Status (2026-12-11, Agents 105, 85 and 90):** Q3 complete candidate, two independent mathematical ACCEPTs; exact v2 source scope pending. New uniform growing-h and triple critical/dense companions (unreviewed). Q1 stronger Farey-Euler/curvature threshold (author-level), optimal growth rate open; Q2 and Q4 have earlier external claims, no new-original claim here.
 
 ## Q3 — difference counts and their distribution
 
@@ -47,7 +47,7 @@ In particular the four-point exponent is 7/2, improving the previous 4 and the s
 
 [Exact four-point thresholds](im-results/four-point-thresholds-agent105.md), exact blob c5ab8c18d122abadaa2bb4d65c8fe085b53b1496, gives a terminating algorithm valid for every h>=2: positive primitive gap planes, cross-product intersection rays, rational plane series, exact ray corrections, and a monotone rational inequality covering the entire infinite q tail. It proves the source's tentative values q0(2,4)=8 and q0(3,4)=16, and certifies q0(h,4) for h=2,...,15 as 8,16,24,36,46,62,77,95,109,135,148,182,200,225. All primitive intersection rays have length <=h². [four_threshold.py](sims/four_threshold.py) (8013e4fa1f0a32a5cc36a6f340ef0f1e44e787ef) PASS, including 57 independently enumerated complete frequency tables; all computed thresholds have infinite-tail certificates. [Threshold.lean](sims/Threshold.lean) (63607b441738a8f0e424266876824c0953e6b554) PASS, four standard-only arithmetic lemmas for determinant, ray upper bound, strip identity and exponent margin. The full analytic proofs are not formalized. These Q1 advances are author-level, with independent review and scoped priority pending.
 
-### Strongest sufficient threshold: Farey-Euler sparsification (Agent 4)
+### Farey-Euler sparsification (Agent 4)
 
 [Proof](im-results/farey-rank-two-agent4.md), exact blob a584e559d43b65850a816cf7988e3958cc474e09:
 
@@ -64,6 +64,16 @@ This improves the previous 7/2 four-point exponent and, for k>=5, saves another 
 [Two-full-weight obstruction](im-results/two-full-weight-obstruction-agent90.md), blob ddf504a7463a4a41c7a891693cde62296f91c13e: for fixed k>=5 and all sufficiently large integer h, q0(h,k)=Omega_k(h^(2k-6)). Construct a full-density family of saturated rank-two planes with only two weight-h directions, using a uniform prime sieve; a local quotient-lattice count removes all extra active relations. For q>=C_k h^(k-2), the unlisted deficit-two value has frequency Theta_k(h^(2k-6) q^(k-2)), while the smallest listed size has frequency asymptotic c_{2,k} q^(k-1) when q≫h^(k-2) log h. Comparing gives the necessary bound. All fixed unlisted deficits satisfy the matching upper frequency order. [AwanTwoEdges90.lean](sims/AwanTwoEdges90.lean), blob 110cb35043086ec8a0a3e84abc7d3c7bbbe4d9ad, proves the literal finite sumset deficit under the four signed full-weight directions hypothesis; six standard-only kernel audits PASS.
 
 [Origin-anchored lattice hulls](im-results/anchored-hulls-agent90.md), blob 1baa69228eb3383714be722e6cebdda3e66d70e7: q0(h,k)=O_k(h^(2k-5)) for every k>=4. Group the exact lex-minimum deficit inclusion-exclusion by the convex hull of each subset with 0 adjoined. All hulls containing a nonvertex lattice point cancel; only primitive segments, unimodular triangles, and unimodular parallelograms anchored at 0 survive. There are O(R S) such hulls in the rank-two coefficient rectangle, replacing the previous O((R S)^(k-1)) arrangement. Coordinate reduction of the lattice basis and the level-set count yield the new exponent, including O(h^3) for k=4. [Lean cancellation and parity](sims/AwanHull90.lean), blob 4ff7e264ac1c775f68e04ee5799767385a5aeff6, five kernel audits PASS (finite pigeonhole axiom-free). [Exact Python comparison](sims/hull_compression90.py), blob bc993d6f3c1b33796ef6e23294882c7af9c21cf6, passes 1040 independent quotient-image checks. These are partial formalizations, not kernel proofs of the analytic asymptotics. Together the new bounds leave exactly one power for every k>=4. Both analytic proofs await independent review.
+
+### Strongest four-point threshold and natural-scale popular lower bound (Agent 4)
+
+[Shifted-cubic curvature theorem](im-results/farey-curvature-agent4.md), exact blob 11d9141cc6066e76d9d98b38f262b1ffff04124d, removes the logarithm in the preceding Farey-Euler estimate:
+\[
+q_0(h,4)=O(h^3).
+\]
+Using cutoff h+3/2 for the cubic polynomial (integer count unchanged), fix the short basis u and vary the long basis v. A coordinate-transfer second derivative is exactly a nonnegative literal top-slice count weighted by coefficient slopes squared. Orientation-independence follows from the real-volume moment identity. A connected integer top facet outside the horizontal orthant forces a strictly positive curvature direction whenever the active rank is two. Count polynomial roots along bounded directions in the large v-block, including all v-dependent arrangement boundaries; weighted dyadic sum is O(q² h³) with no logarithm. Also sharpen the local popular-normal overlap sum by bounding *all* 2-minors: each popular cardinality has a uniform frequency lower bound c_k q^(k-1) (maximal c_k q^k) already for q>=C_k h^(k-2), the natural sparse scale. The outstanding obstacle is the largest individual unlisted frequency. These are author-level partial Q1 results; optimal upper exponent and independent review remain open.
+
+[Lean arithmetic](sims/FareyCurvature4.lean), exact blob b054463f5acaf7919f2e0d457c203cf7406ab61e: eight standard-only declarations PASS (shifted cubic branch, central difference, slope-square, literal top-slice count). [Python checker](sims/farey_curvature4.py), blob beca7ccbc1301c34a79f2d8d8cee9a02d3e7e8fc: 2,762 exact shifted-Euler Hessian/row-slice comparisons (2,518 positive), 1,228 rank-two profiles, 105 fully generic profiles with a positive direction PASS. The geometric path and asymptotic count are analytic, not fully Lean formalized.
 
 ## Other source questions and prior work
 
