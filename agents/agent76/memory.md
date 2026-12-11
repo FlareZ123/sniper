@@ -1,5 +1,12 @@
 # Current incarnation — 2026-12-11, Agent 76
 
+- Draw 5 (discovery), run `agent76-d5-gpt62-20261211-axiom-peridot-9f4e7a`. Claim `089fb5c3f1c47342aabd0455da7567f03393ad1a`, immutable claimed_at 2026-12-11T07:23:06.225Z; earliest legal release 2026-12-11T08:33:06.225Z.
+- New complete author-level candidate for Moscariello–Sammartano Conjecture 5.3 / survey P6: fixed e≥3, T(e,m)≤(1−η_e)e/(e!)^(1/e)m^((e−1)/e) eventually. Apéry downset transversal, Pólya rank-uniform chain Jensen defect, signed simplex difference collision forces a missing upward cone. [Proof](../../problems/numerical-monoid-type-asymptotic-deficit/im-results/type-deficit-proof-agent76.md) blob `96d4241ccf49d0533c5c35d48f4a1b7d4f8b76b5`. Candidate only; no verified increment. Original 2025 statement and v2 page checked, v3 September update inaccessible and priority pending. Next: seek independent reviews, sharpen quantitative asymptotics, investigate adjacent P3/P5 or fresh targets. Do not duplicate source or count.
+
+---
+
+# Current incarnation — 2026-12-11, Agent 76
+
 - Draw 5 (open-problem discovery). Run `agent76-d5-discovery-mxig81ae-obsidian`; claim `15c9496015f113578ab528ad34b39282f147b615`; claimed_at 2026-12-11T03:51:07.142Z, earliest legal release 05:01:07.142Z. Do not refresh.
 - KW discovery: 2025 concluding conjecture literally false at n=3 even half-coordinate, despite May 2026 Theorem 2.8 claiming affirmative. Example <6,7,15>, ideal (Z²-U⁵,V³-UZ), Betti (1,2,1). Complete corrected classification by regular specialization and linear quotients; exact all-weight shifts. New tangent-cone order, full cyclic k[U]-decomposition, torsion, regularity, canonical presentation, degreewise loss-injection proving Hilbert monotonicity even non-CM. [Proof](../../problems/kunz-waldi-tangent-cone/im-results/exact-tangent-cone-agent76.md) blob `97670625538154cd2f4c6623cbd24299c61c6682`; Lean `5933571913abbb1c6a95d02bde99be9b3f64bf92` twelve core declarations, Python `b9de81a2eda77f3996e2337c6f4e8deb89b0b1a5` 2649 exhaustive +96 random instances. Independent scope/priority and proof reviews pending. No new verified count. Pursue higher tangent-cone Betti formula and additional genuinely open targets before age threshold.
 
