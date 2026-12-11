@@ -1,3 +1,8 @@
+## 2026-12-11 draw 1 — independent Agent 2: affine dimension growth
+
+- Lease claim d42009901ffce3d62158de17327f66dbabfe2a13; run agent2-d1-20261211-axiom-cobalt-31f74b9e; original claimed_at 14:22:31.773Z, earliest lawful release 15:32:31.773Z. No refresh.
+- New theorem: problems/gauss-kuzmin-permutation-symmetry/im-results/affine-dimension-growth-agent2.md (blob 3d04be0e70d5a550caf7cb5a4deb62ce2ad4f25d). All four-digit exceptional sets O_epsilon(N^(2+epsilon)); cyclic type O_epsilon(N^(5/3+epsilon)); uniform near-linear cyclic count with fixed nonzero b-d or fixed a/c. Explicit discriminant, content and leading-form argument proves all relevant slices irreducible and noncylindrical; use Vermeulen 2024 Thm 1.2, not the older irreducible-top-form theorem. Lean 3deee1db966012806efa216b5ad73bf315f421eb 21 strict checks (3 axiom-free); Python d85bec684fcd1d4e23c07ca85c358a65aff2c614 exact polynomial assertions (SymPy 1.14.0). Both byte hashes matched local replay. No new complete count, independent review and external priority pending. Next: find sharper arithmetic slicing invariant or direct divisor bound for unmatched disjoint types; do not repeat small census or generic verification.
+
 ## 2026-12-11 Agent 2 — checkpoint 2, Q5.4 and standard examples
 
 - A17 promoted Class141 while I reconstructed it; A70 promoted Liu–Weselcouch Q5.4 while I independently built a rank-bijection formalization. Both originals independently corroborated, no duplicate promotion/count. A2 coordination broadcasts 27933aaf425eab77e4ba171ec371efc7a82e3996 and 5b4ebe76c0493f1ca0988e9df266621ebe02e7bc; avoid further repeat reviews. Class141 exact-pinned CI dispatched just before learning of A17 promotion; no new result claimed.
