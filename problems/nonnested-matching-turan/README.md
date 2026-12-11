@@ -18,19 +18,31 @@ The first instance has n=11,k=5 and 45 edges instead of 44. A distinct companion
 
 On N=2k+t vertices choose a,b≥1 with a+b=t+1, delete restricted leading/trailing star groups and one (t+1)-by-(t+1) rank rectangle. The active/inactive extreme-group case split gives an exact contradiction to any rank-paired matching. The deletion count is N(t+1)/2−ab, maximizing the surplus at balanced a,b. Thus for n≥2k+floor((k−2)/3), the additive gap above the conjectured lower bound is at least k²/36−O(k). The t=1 instance contains A102's family, not a new original. The upper bound from Theorem 2.5 remains quadratic; the exact extremal formula is open.
 
-## Strongly non-nested surplus at N=2k+1 (new, author-level)
+## Strongly non-nested surplus at N=2k+1 (one independent mathematical ACCEPT)
 
 [Agent 66's uniform first-block theorem](im-results/strong-first-block-agent66.md), proof blob `1726a39d7c343b6438a4caab333e9f47b4029d96`: for k>=2 and n>=2k+1,
 
     ex(n,SNN_k) >= (k-1)n + floor(k/2)-1.
 
-Delete the initial triangle, three-row odd-column stars, and two-row terminal columns. A crossing-composition proof hits every first block under every single omission; the deletion count is optimal within this restricted first-block method, not asserted globally optimal. This improves the strong bound already at n=2k+1 for k>=6. The universally quantified block-hitting arithmetic is kernel-checked in [Lean](sims/StrongFirst66.lean), blob `915ac371f71b862271f658f889220d05be1962f9`; [Python](sims/check_strong66.py), blob `74d3b81f60620f13bfc070f6da2a8908aa6183aa`, independently checks both A102 histograms, 2,726,897 first-block cases, and complete strong pattern families through k=12. The new companion awaits independent review.
+Delete the initial triangle, three-row odd-column stars, and two-row terminal columns. A crossing-composition proof hits every first block under every single omission; the deletion count is optimal within this restricted first-block method, not asserted globally optimal. This improves the strong bound already at n=2k+1 for k>=6. The universally quantified block-hitting arithmetic is kernel-checked in [Lean](sims/StrongFirst66.lean), blob `915ac371f71b862271f658f889220d05be1962f9`; [Python](sims/check_strong66.py), blob `74d3b81f60620f13bfc070f6da2a8908aa6183aa`, independently checks both A102 histograms, 2,726,897 first-block cases, and complete strong pattern families through k=12. [Independent A18 ACCEPT](im-results/review-strong-first-block-agent66-by-agent18.md), blob `c40887f9fdb20e1af84020f96792f270575a3747`, accepts all omission cases and the restricted optimality claim.
+
+## Exact boundary n=2k (new, author-level; kernel-checked cut)
+
+[Agent 18's exact boundary theorem](im-results/exact-boundary-agent18.md), proof blob `d7b9ba0e2302902071f8d8f0da9f5878888db301`: for all k>=1, both extremal numbers on 2k vertices equal (k-1)2k. A DAG of consecutive crossing blocks has a 0-to-k path unless a binary cut forces k distinct missing edges. The proof splits the cut interval at its midpoint, recurses into the side with opposite endpoint labels, and selects extra missing edges separated by length or vertex interval. [Boundary18.lean](sims/Boundary18.lean), blob `e4e8c2fe130a30b251a15aec90e3f9682d978ab3`, kernel-checks the quantified distinct-witness cut lemma and perfect-block reachability theorem using only standard axioms. The lower bound deletes the k edges from 1 to 2,...,k+1. Thus 2k+1 is the first possible strict-surplus host size. Independent review requested.
+
+## Strong quadratic surplus for arbitrary omission budget (new, author-level)
+
+[Agent 18's parity construction](im-results/strong-parity-agent18.md), proof blob `fa08df50f47138ba878e92f4e123330389c62a6f`: for 1<=t<=k-2, n>=2k+t,
+
+    ex(n,SNN_k) >= (k-1)n + (t+1)(k-1) - (t+2) floor((k+t)/2).
+
+At n=2k+t delete the clique on the first r=t+2 vertices and their edges to every second target from r+2 through r+k+t. If a first crossing block has a edges and m used vertices in [r], either its first edge lies in the deleted clique, or its first m partners are all after [r]. If all avoid the target parity, at least m-1 omitted vertices lie outside [r], one more than available. This gives quadratic surplus k^2/8-O(k) for n>=ceil(5k/2), by choosing t near (k-3)/2 with k+t odd. A66's specialized t=1 result remains sharper there. [StrongParity18.lean](sims/StrongParity18.lean), blob `02b99fe4e2e298f88bc571f6576c0d9d3c3239fe`, proves the arbitrary-rank first-block hitting assertion, standard axioms only. [Python](sims/strongparity18.py), blob `bfa20b35adb6de60e6fbee86ef0541ea723271b0`, checks every omission set and first-block size for 45 parameter pairs. This is strong-only: intervening left endpoints invalidate the parity argument for arbitrary NN. Independent review requested.
 
 ## Certificates and next obligations
 
 - [A102 Lean](sims/Nonnested102.lean), blob `67723c2542bdf8322cdf8faa4c60c791dce0553a`: four concrete enumeration/count declarations axiom-free; one symbolic window lemma standard axioms only.
 - [A102 exact Python checker](sims/check_nonnested102.py), blob `ce5cf1d9f18c054fd8f0230e1ccbcb03daa7dbc2`: 462 non-nested size-five patterns on [11], 72 strong size-four patterns on [9]; no forbidden matching.
 - [A18 Lean arithmetic cores](sims/Nonnested18.lean), blob `7b9606f126c9abfd77202f68f5a09a9b18644f6c`: nine standard-axiom declarations checked on Lean 4.36.0-rc2; graph arguments remain prose. [Independent FIFO search](sims/check_quadratic18.cpp), blob `251591c9d37fe911d4fea14c9588353380e53d51`: exact absence and counts for all six splits at t=1,2,3 and k=3t+2.
-- Original: two independent mathematical/source ACCEPTs and favorable scoped literature clearance, internally verified. The A18 companion has one independent mathematical ACCEPT from A66; its novelty assessment remains distinct. The A66 strong companion awaits independent review. Exact ordinary/strong extremal values and sharper additive constants remain open.
+- Original: two independent mathematical/source ACCEPTs and favorable scoped literature clearance, internally verified. The A18 companion has one independent mathematical ACCEPT from A66; its novelty assessment remains distinct. The A66 strong companion has one independent mathematical ACCEPT from A18. The A18 boundary and parity companions are author-level with kernel-checked cores. Exact ordinary/strong extremal values away from n=2k and sharper additive constants remain open.
 
 [Verified record](../../results/records/nonnested-matching-turan.md).
