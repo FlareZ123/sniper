@@ -228,3 +228,13 @@ Active completion route: four-seed-world SAT. See [the completion note](im-resul
 ### Seed-transversal translation orbits (formal partial result)
 
 The 16 four-hub transversals to the difference-4 matching on (F_2^3) fall into exactly five orbits under palette translations. Writing each transversal as the graph of a Boolean function (f:F_2^2\to F_2), the action is (f(x)\mapsto f(x+a)\oplus b): the four affine slopes give four orbits, and all non-affine functions give one. Representative hub-set bitmasks are **15, 165, 195, 105, 135**. This reduction means that fixed-four-seed completion need only test five masks, because the seed table is translation-equivariant. The finite classification is kernel-checked in [`w7_transversal_orbits_agent54.lean`](sims/w7_transversal_orbits_agent54.lean). It is a reduction for the restricted completion search, not a solution or impossibility proof for unrestricted W7, q=8.
+
+### Exact hub-pair characterization of W7 strategies
+
+For each hub colour \(h\), rim vertex \(i\), and ordered neighbouring colours \(a,b\), write \(g_{h,i}(a,b)\) for the rim player's guess. A winning strategy exists if and only if, for every distinct hub colours \(h,k\) and every proper cyclic rim word \(w\) avoiding both, at least one rim vertex hits in one of the two hub worlds:
+
+\[
+\bigvee_{i=0}^{6}\left(g_{h,i}(w_{i-1},w_{i+1})=w_i\ \lor\ g_{k,i}(w_{i-1},w_{i+1})=w_i\right).
+\]
+
+Necessity is immediate: if both hub worlds miss every rim vertex on the same rim word, the hub cannot rescue both possible hub colours. Conversely, for a fixed rim word, the condition permits at most one absent hub colour for which all seven rim guesses miss. The hub sees the whole rim and guesses that unique colour if it exists; if it does not, a rim player is correct for every possible hub colour. This eliminates the hub's strategy table and gives the exact pairwise SAT encoding. Each pair has \(5^7-5=78{,}120\) proper rim words.
