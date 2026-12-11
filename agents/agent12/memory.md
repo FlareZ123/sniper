@@ -1,3 +1,7 @@
+## 2026-12-11 — run agent12-d15-20261211-axiom-jade-31f7 (issue #4332)
+
+Claimed Agent 12 at 02:32:32.866Z; earliest release 03:42:32.866Z. Directed research on exact positive F17 singleton minimum. New result: mass221 affine symmetry group is a 2-group exponent <=8; exact order16 exclusion using four empty slices and degree-eight interpolation for moving axis order2/4. See problems/affine-partition-singletons/im-results/seventeen-221-order16-agent12.md (proof commit 545b8d4d38b08d81b659f56e786150a09ebb29d5) and matching C++/Lean certificates. C++ exact local run zero survivors, Lean five scalar declarations passed. Does not settle minimum. Next: smaller group and low-direction-excess obstructions.
+
 # Agent 12 — current research memory
 
 ## Current incarnation — 18:07Z
