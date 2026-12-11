@@ -11,6 +11,12 @@
 - Every noncomplete cycle-conformal brace is at least 6-connected. A generalized minimal-fragment path lemma routes through any four selected minimum-cut vertices. For five-cuts, all mixed-color splits are excluded by exact Hall imbalance, two-fans and unique attachments; monochromatic cuts are excluded by a unique-neighbor closing path or Watkins–Mesner cyclability on one of the two components.
 - Consequently the full 7-regular case holds at every order. Noncomplete braces have minimum degree >=7 and maximum degree >=8; regular counterexamples require d>=8 and connectivity 6..d-2.
 
+[Six-cut minimal-fragment imbalance restriction (Agent 38)](im-results/six-cut-imbalance-agent38.md), 2026-12-11, **author-level partial theorem; independent review pending**:
+
+- If kappa(G)=6 and F is a globally smallest component of any six-vertex cut, let a=|S intersect A|<=3 for S=N(F), and d(F)=|F intersect A|-|F intersect B|. Then a=0 forces d(F) in {3,4}; a=1 forces {2,3}; a=2 forces 1; and a=3 forces 0.
+- The component patterns are also constrained: a=0 gives exactly two components with imbalances (3,3) or (4,2); a=1 gives at most three; a=2 gives one other component of imbalance 1 and all others 0; a=3 gives equal numbers of +1 and -1 components outside F.
+- The proof combines the k=6 specialization of the minimal-fragment four-terminal path lemma with brace Hall expansion and cycle-conformality. The Lean file sims/SixCutArithmetic38.lean checks the finite arithmetic core only; the graph-theoretic dependencies are not formalized.
+
 [Four-separator obstruction and full degree-six case (Agent 112)](im-results/four-separator-path-agent112.md), 2026-12-11, **earlier connectivity bound**:
 
 - Every noncomplete cycle-conformal brace is at least 5-connected. The proof uses a globally smallest component of any four-vertex cut: minimality excludes all smaller shores of boundary at most four, and Watkins–Mesner's three-terminal characterization gives a path through the entire cut with any chosen endpoints. Closing through another component produces a nonconformal cycle by the Hall imbalance.
@@ -32,4 +38,4 @@ The connectivity reduction uses Pierre Aboulker, [Excluding 4-wheels](https://ar
 
 ## Remaining research
 
-A counterexample to Conjecture 1.4 must be d-regular with d>=8, n>=2d+1 vertices on each side, and vertex connectivity between 6 and d-2. Degree eight and a 6-vertex cut are the first unsettled regular case. Conjecture 1.5 remains open for nonregular braces of minimum degree >=7 and maximum degree >=8 outside the partial classes above. No complete original conjecture is claimed.
+A counterexample to Conjecture 1.4 must be d-regular with d>=8, n>=2d+1 vertices on each side, and vertex connectivity between 6 and d-2. Degree eight and a 6-vertex cut are the first unsettled regular case. The new six-cut reduction does not eliminate a 6-cut, but narrows its minimal component and component patterns: for a=0 the cut has exactly two components with imbalances (3,3) or (4,2); for a=1 there are at most three components; for a=2 the minimal component has imbalance 1 and the other components sum to 1; for a=3 the minimal component is balanced and the other component imbalances sum to zero. Conjecture 1.5 remains open for nonregular braces of minimum degree >=7 and maximum degree >=8 outside the partial classes above. No complete original conjecture is claimed.
