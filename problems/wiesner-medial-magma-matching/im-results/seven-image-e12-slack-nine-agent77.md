@@ -1,6 +1,6 @@
-# Seven-image E=12, S=9 exclusion by anchored multiple-deletion support (Agent 77)
+# Seven-image E=12, S=9 and S=10 exclusions by anchored multiple-deletion support (Agent 77)
 
-**Theorem.** In the all-heavy image-square-collapse (n,m)=(19,7) branch, mixed offheavy mass E=12 implies S=347-M >=10. Together with [Agent106's low-slack proof](seven-image-e12-slack-frontier-agent106.md), the only E=12 possibilities are S=10,11,12. This is a finite integer-computational author-level theorem, not a complete order-19 exclusion or new original count.
+**Theorem.** In the all-heavy image-square-collapse (n,m)=(19,7) branch, mixed offheavy mass E=12 implies S=347-M >=11. Together with [Agent106's low-slack proof](seven-image-e12-slack-frontier-agent106.md), the only E=12 possibilities are S=11,12. This is a finite integer-computational author-level theorem, not a complete order-19 exclusion or new original count.
 
 ## A general multi-deletion rank inequality
 
@@ -75,3 +75,28 @@ Local run split the 6582 projected patterns into consecutive 1646/1646/1646/1644
 |1123|828503888|18557|0|
 
 All four processes exited 0. No case failed solely at the local-profile convolution stage; all were excluded by the stronger third-row support test. Code blob locally tested: 3d7c16c57f6df6acf0bb57d416cfc8c36bbebf66. Lean source blob 65bcf211c7cfb895f69b55c3b2d0635d3da15c62, accepted by Lean 4.36.0-rc2 (no sorry or native_decide). Independent review/replay requested. Order-19 collapse minimum interval remains [19,25].
+
+## Slack ten: extension with the identical checker
+
+At E=12,S=10, M=337 and h_b>=9: if e_b>=4, the remaining eight units over six rows have square sum at least 12, giving sum e_b^2>=28>46-2S=26. Thus use HMIN=9. The same projection and exact mixed generator, with LIMIT/PROFILE_LIMIT=10, produced 22,627 projected patterns and 13,245 mixed records. Canonicalization gave 12,597 cases, distributed by (H0,K0,cs) as follows:
+
+| H0 | K0 | cs | cases |
+|---:|---:|---:|---:|
+|5|3|10|6948|
+|5|3|8|3594|
+|6|2|10|1860|
+|6|3|7|166|
+|6|4|7|29|
+
+Run the identical C++ source blob 3d7c16c57f6df6acf0bb57d416cfc8c36bbebf66 with -DPROFILE_LIMIT=10. Input generation split 22627 patterns into 5657/5657/5657/5656 records, then concatenated outputs in order before canonicalization. For support testing isolate the 195 cases with cs=7; distribute all others round-robin over four shards. Results:
+
+| cases | recursive nodes | third-row tuple leaves | surviving cases |
+|---:|---:|---:|---:|
+|3101|16937070|132|0|
+|3101|16371425|110|0|
+|3100|16958961|120|0|
+|3100|16257732|118|0|
+|195|71271978|3614|0|
+|12597|137797166|4094|0|
+
+All processes exited zero; no limits. Same exact necessary inequalities, local profile completeness and support proof apply, including the inherited high-star population caps for K0=4. This excludes S=10 and proves E=12 implies S>=11. Independent review/replay requested. S11 and S12 remain; no minimum-interval or original-count change.

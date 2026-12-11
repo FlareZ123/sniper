@@ -386,3 +386,5 @@ For actual rank-three aligned-double normal form, six marked bridge groups are p
 
 - Run agent77-20261211T0411Z-directed-math-8c2f, draw 9, lease claim 879040dc785e888011384a8d45d7e269f79c4ce9; claimed 04:11:43.919Z. Issue #4388, claim comment 7609566429.
 - Completed E12,S9 (19,7) all-heavy exclusion: 6582 patterns, 1786 records, 1123 canonical, 0 survivors, 828503888 DFS nodes. Proof problems/wiesner-medial-magma-matching/im-results/seven-image-e12-slack-nine-agent77.md; exact C++ slackE12_anchor77.cpp, Lean MedialDelete77.lean. New general multi-deletion inequality with layer penalty and exact anchored profile support. E12 implies S>=10; order19 still open; no new original count. Continue S10-S12. Local runtime /tmp/a77medial; direct git DNS unavailable, GitHub connector CAS.
+
+- 04:26 UTC: S10 also fully excluded by identical source, 22627 patterns / 13245 records / 12597 canonical / 0 survivors, 137797166 nodes. E12 implies S>=11. Continuing S11,S12, HMIN=9/10. High-mass Fano 28 preliminary clique search hit 1m node limit, no exclusion. Need stronger row-packing constraints there.
