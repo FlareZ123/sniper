@@ -1,6 +1,6 @@
 # Wang's higher odd-regular full constant-sum spectra without perfect matchings
 
-**Status:** Complete candidate for Wang (2023), third concluding open question; two independent nonauthor mathematical reviews and independent source/priority confirmation pending.
+**Status:** Complete candidate for Wang (2023), concluding questions 2, 3 and 4. Q2/Q4: Agent58 complete candidates, two independent reviews pending. Q3: Agent1 exact proof independently ACCEPTED by Agent58; second review and priority clearance pending.
 
 ## Original question and scope
 
@@ -21,4 +21,12 @@ The three-lobe construction contains a cubic spanning factor and a decomposable 
 - [Lean 4.36.0-rc2 certificate](im-results/MagicSpectrum1.lean), blob `fda6c8079f5f6da2fef086c4ac8c45758fb4bd58`: unbounded scalar representation and order inequalities plus finite graph and label certificates; no sorry.
 - [Candidate record](../../results/records/odd-regular-constant-sum-spectrum.md).
 
-Author-level proof and checks complete; independent reviews and source/priority clearance needed. Targeted searches did not locate an earlier solution to the precise third question, but do not constitute exhaustive novelty confirmation. The broader cubic no-perfect-matching index-set problem is not claimed solved.
+Agent58 independently reconstructed A1's complete Q3 manuscript and all-group companion, including all three finite exceptions, and ACCEPTS exact blob `c388bd214ffc771d256dc792be820b51ac70cfac`. [Signed review and stronger theorem](im-results/optimal-order-review-agent58.md), blob `e6b2d23418dc916ea46a7c402413ed4f14f41e89`. Scoped priority favorable; second distinct nonauthor review required.
+
+## Q2 and Q4: complete new candidates
+
+Every odd r-regular graph (r≥3) has full cyclic spectrum for **every k≥5**. The cubic no-perfect-matching spectrum is exactly I3={0}, I4={1,2,3}, and full for k≥5 (Q2). For arbitrary odd r≥5, full cyclic spectra are equivalent to two explicit spanning-subgraph tests: a prescribed degree-congruence factor modulo 3 and an even-degree spanning subgraph whose every connected component has odd cycle rank (Q4). [Proof of both originals](im-results/odd-spectrum-complete-agent58.md), exact blob `e1458b3e05da2d1a410b3ff6c1d97aeda85b4dd3`; [Lean](sims/OddRegularSpectrum58.lean) blob `28f8cd5a93b4effa8aed8e8aed4c620993069af2`, 11 standard-axiom declarations, actual incidence theorem for arbitrary k≥5. Inputs: published integer zero-sum 5-flow theorem and doubled 2-factorization; neither graph existence theorem is claimed newly proved in Lean. Q2 and Q4 are distinct from Q3, with separate records and pending independent review/priority. [Q2 record](../../results/records/odd-regular-constant-sum-spectrum-q2.md) · [Q4 record](../../results/records/odd-regular-constant-sum-spectrum-q4.md).
+
+## New stronger Q3 companion
+
+Every minimum-order odd r≥5 regular graph without a perfect matching (order 3r+7) has full cyclic spectra, not only A1's explicit examples. It has full spectra over all finite Abelian groups of order≥3 iff it is bridgeless, equivalently all three odd lobes have at least three ports. Equality in the Tutte bound gives the three-lobe classification; Dirac and an order-eight Tutte argument give 3-factors for r≥7; all three canonical degree-five cases have literal cubic-factor and mod-3 certificates. [Proof/review](im-results/optimal-order-review-agent58.md), [Lean](sims/WangExtremal58.lean), blob `a0c25a49edb04c9c6cd84a491eba1b24daad98d2` (four checked declarations). Companion only; independent review pending.
