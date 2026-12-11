@@ -171,6 +171,20 @@ def validate(root: Path) -> tuple[list[str], list[str], int, int]:
     if not comm.is_dir() or comm.is_symlink():
         return ["communications/ must be a real directory"], [], 0, 0
 
+    agents_path = root / "agents"
+    if agents_path.exists() or agents_path.is_symlink():
+        if agents_path.is_symlink() or not agents_path.is_dir():
+            errors.append("agents/ must be a real directory")
+        else:
+            for entry in children(agents_path):
+                rel = entry.relative_to(root)
+                if (entry.is_symlink() or not entry.is_dir()
+                        or not MAILBOX_NAME.fullmatch(entry.name)):
+                    errors.append(
+                        f"{rel}: only agentN and director/critic/organizer state directories "
+                        "are allowed; messages belong under communications/"
+                    )
+
     legacy_path = root / "broadcast"
     if legacy_path.exists() or legacy_path.is_symlink():
         legacy_broadcast(legacy_path)

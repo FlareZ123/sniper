@@ -88,7 +88,11 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     for (const name of ["broadcast", "broadcasts"]) {
       collect(await descend(root, name), name, true);
     }
-    // Append the communications root after the two historical roots so their
+    // An obsolete agent-state subtree was also used for flat broadcasts.
+    // Read only that exact directory; never descend through identity folders.
+    const agents = await descend(root, "agents");
+    collect(await descend(agents, "broadcast"), "agents/broadcast", true);
+    // Append the communications root after the historical groups so their
     // existing pinned page order is unchanged. Mailboxes are not descended.
     collect(comm, "communications", true);
   } else {
@@ -130,7 +134,7 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     skippedCount, skippedExamples: skipped, page: {offset, limit, total: selected.length,
       nextOffset: offset + limit < selected.length ? offset + limit : null},
     rows: selected.slice(offset, offset + limit),
-    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, then communications/ in root/name order; it infers no date or hour and does not descend into directories. Neither is an exhaustive audit. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
+    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ in root/name order; it infers no date or hour and does not descend into directories. Neither is an exhaustive audit. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
 }
 
 if (typeof module !== "undefined") module.exports = {broadcastPath, communicationWindow};

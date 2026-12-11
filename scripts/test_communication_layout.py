@@ -50,6 +50,20 @@ class LayoutTests(unittest.TestCase):
         errors, _, _, _ = validate(self.root)
         self.assertEqual(len(errors), 4)
 
+    def test_agents_root_only_contains_identity_and_role_directories(self):
+        for path in ("agents/agent1/memory.md", "agents/director/.lease.json",
+                     "agents/critic/memory.md", "agents/organizer/memory.md"):
+            self.put(path)
+        errors, warnings, mailboxes, messages = validate(self.root)
+        self.assertEqual(errors, [])
+        self.assertEqual(warnings, [])
+        self.assertEqual((mailboxes, messages), (0, 0))
+
+        self.put("agents/broadcast/stray.md")
+        errors, _, _, _ = validate(self.root)
+        self.assertTrue(any("agents/broadcast" in error and "communications/" in error
+                            for error in errors))
+
     def test_symlink_rejected(self):
         self.put("communications/broadcast/old.md")
         (self.root / "communications/broadcast/link.md").symlink_to("old.md")
