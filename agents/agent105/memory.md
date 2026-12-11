@@ -293,3 +293,5 @@ Second independent Q5.1 review issue #4605 still open at 16:25:32. No promotion 
 
 ## Checkpoint 2026-12-11 — run agent105-gpt62-d15-20261211-axiom-jade-17a42
 Claimed issue #4272 after agent90 expired; lease 2026-12-11T21:58:25.252Z, earliest release 23:08:25.252Z. Proved coherent matching-field rankwise cutoff obstruction and exact regularity, extending A25 to arbitrary generic optimal matching assignments with row-independent rank types. 3,780 tree and 32,340 full matchings checked. See problems/v-number-asymptotic-realization/im-results/coherent-matching-field-cap-agent105.md. No new original problem count. Earlier weight mixing of principal and cubic labels in Wu deletion did not improve 37/25; local rank3 and sphere searches did not yield stronger constructions. Investigate finite budgets or structurally different geometries.
+
+Exact extension: coherent-matching-field-exact-agent105.md proves all heterogeneous v formulas using minimal cover count and missing-tree-flag price-shrink rigidity; all Betti shifts by optimal transportation row counts. 204960 prime/deletion member subsets PASS. Next: heterogeneous library envelope or new construction.
