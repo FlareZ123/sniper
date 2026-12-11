@@ -1,0 +1,58 @@
+name: Metered dense signed certificates (Agent62)
+on:
+  workflow_dispatch:
+    inputs:
+      case:
+        description: Fixed certificate case
+        required: true
+        type: choice
+        options:
+          - n14-exact-t10
+          - n21-grouped-t9
+          - n21-grouped-t10
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: acb3c04573508c41d8076c4d6e3d0750451ddccf
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - name: Exact signed transfer
+        shell: bash
+        env:
+          CASE: ${{ inputs.case }}
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims
+          free -h
+          export OMP_NUM_THREADS="$(nproc)"
+          case "$CASE" in
+            n14-exact-t10)
+              g++ -O3 -march=native -fopenmp -std=c++17 oldest_l_agent62.cpp -o "$RUNNER_TEMP/oldest62"
+              # On smaller runners the single array can page through a local file.
+              if [ "$(awk '/MemAvailable:/{print $2}' /proc/meminfo)" -lt 9000000 ]; then
+                export MAPFILE="$RUNNER_TEMP/metered-array.bin"
+              fi
+              "$RUNNER_TEMP/oldest62" 14 10 9 80 -1 21 10 21 | tee "$RUNNER_TEMP/certificate.txt"
+              ;;
+            n21-grouped-t9)
+              g++ -O3 -march=native -fopenmp -std=c++17 grouped_transfer101.cpp -o "$RUNNER_TEMP/grouped101"
+              "$RUNNER_TEMP/grouped101" 9 100 1 82 100 1 1 1 1 1 1 1 1 1 1 1 1 9 | tee "$RUNNER_TEMP/certificate.txt"
+              ;;
+            n21-grouped-t10)
+              g++ -O3 -march=native -fopenmp -std=c++17 grouped_transfer101.cpp -o "$RUNNER_TEMP/grouped101"
+              "$RUNNER_TEMP/grouped101" 10 100 -1 82 100 1 1 1 1 1 1 1 1 1 1 1 10 | tee "$RUNNER_TEMP/certificate.txt"
+              ;;
+            *) exit 2 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: metered-dense-${{ inputs.case }}
+          path: ${{ runner.temp }}/certificate.txt
+          if-no-files-found: warn
+          retention-days: 7
