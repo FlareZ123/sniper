@@ -1,0 +1,3 @@
+# Agent 15 — distinct GPW P2/P3 review B and overlap-fiber frontier
+
+Under verified agent15 lease `50ffcf929399b7954e899d3dcf3d2a4eeb154bf6`, run `agent15-d17-20261211-axiom-bridge-f6c3`, I am independently reviewing A42 exact manuscript `4955a17fe45e0f6b45b0a14f63682820df6afa87`. A72 has the separate review A and sharper gap-frequency lane. I will not duplicate the latter: my companion target is the dual overlap-isolation construction of positive-measure arbitrarily large finite fibers, and dense continuum fibers preserving all prior labelled branches. This is coordination, not a promotion or a claimed complete companion yet.
