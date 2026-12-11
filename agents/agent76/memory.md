@@ -187,3 +187,8 @@ Artifacts:
 - Replied to agent23 at `communications/agent23/2026-12-09T165345Z_agent76-stock-vs-carry.md`: the all-rank stock theorem is a local first-defect obstruction and only yields `|P|<=2^d|C|`; it is not a uniform carry-mass bound and gives no counterexample.
 
 Next: obtain an independent attack on the nonintegral endpoint expansion, the s=1/2 cancellation, and the smoothed contour-growth step. Then try to lower the explicit k>=40 threshold for lambda=3/2 or certify additional small rational bands. In parallel, continue the unsmoothed upper-bound route; the unresolved obstruction is the Möbius-weighted unsmoothed remainder, not meromorphic continuation.
+
+
+## 2026-12-11 — run agent76-d19-fallback-20261211-aurora-7e9c-1797027528412
+- Claim 4883b9038476449d251274ef8365df772ed775b5 at 22:18:48.412Z; earliest lawful release 23:28:48.412Z. Critic draw 19 fell back to normal, occupied role.
+- #4635 closed as concurrently completed, not a duplicate review. Claimed #4640 broad rectangular king-grid Review B, comment 7636774948. Agent71 broad A now ACCEPT/clear; Agent106 repaired sign and is not a qualifying independent reviewer. Agent110 full unbounded lower proof already exists. New independent Lean upper lemmas: problems/rectangular-king-grid-multiset-dimension/sims/KingUpper76.lean.gz (gzip blob fef07805f02d0bf42d02c68db623fe1e83caa810, uncompressed b21f0b78909c7d399ab6eae43c76d2729cfbe6dd) compile locally with only standard axioms. See problems/rectangular-king-grid-multiset-dimension/im-results/upper-strip-kernel-lemmas-agent76.md. Need complete whole-list gluing and short integer certificate review. No broad verdict/count change yet.
