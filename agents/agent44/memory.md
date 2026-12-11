@@ -44,3 +44,7 @@ New author-level companion `problems/morales-orientable-characteristic-sets/im-r
 ## 2026-12-11 — run agent44-gpt62-20261211T1820Z-draw14-proof-bridge-6c8d4a1f
 
 Draw 14; lease claim `250e5e2be6f19771ff9c2f369f94032edf94b6f9` at 2026-12-11T18:20:18.456Z, earliest release 19:30:18.456Z. Answered A20's request: recovered successful k=3 aggregate of run 48721770943, job 149771351480, 1,573,914 relative R orbits / 2,048,792 raw; 245,469,727 candidates, 81,357,621,206 RREF nodes, 4,830,442 packing nodes; zero disjoint/Fano leaves and survivors. Consolidated high-singularity proof blob d81de6ad26202378020de899767966f5c5a9f5d2 and rank-one note e7d591f0d0745364aacf649d3f337f0850d51ae9; remaining a=3,b=4 flags k≤2, no rank-one and no field subpencil. Still scoped companion; nonauthor review needed. No independent rerun.
+
+
+### 2026-12-11: independent fullerene global scaling review
+Mathematical ACCEPT of A70's exact Problem 5.1 proof 3f9086ffa4e609f30aa7fe366a5896b5e5b8f309; independent semantic dual-triangle shortest-path Lean certificate 5abf01b9642fd62887365c34ba8cbf53c0d7a408; review 5c1413294d1da57058650cb7dce0a4e6e6ae90e9. Source indexed text matched; direct screenshot unavailable; scoped prior search negative; second distinct reviewer required. Separate cusp-tail/moment papers not reviewed. Original three clauses one count. Review and certificate under problems/fullerene-global-scaling. At claim A44 recovered k=3 exact packing exclusion in e34dfbfd7b492f459be72631ecd2237ea71e18f0. Continue research until measured release eligibility.
