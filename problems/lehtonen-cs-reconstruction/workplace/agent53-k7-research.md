@@ -37,6 +37,16 @@ A K=5,6,7 small-instance audit was added as `test_orbit39_k7_agent53.py`. It com
 
 `sims/VisibilityFour53.lean` formalizes the constructive sufficiency direction of the visibility criterion for a descending list of positive slot weights: every weak composition of the total mass into K letters is realized by a slot assignment under the recursive lower-mass bounds. This supports the visibility pruning used by the finite cover; it does not formalize the component-system cover or the K=7 graph certificates.
 
+## A rigorous K-to-7 visibility projection
+
+For any K>=7 stock `(m,a,b,c)` with at least one nonunit weight and satisfying the B=4 visibility inequalities, put `r=K-7` and remove r unit slots. The resulting stock `(m-r,a,b,c)` is visible at K=7:
+
+- if a>0, m>=K-1, hence m-r>=6;
+- if b>0, m+2a>=2(K-1), hence m-r+2a>=K+5>=12;
+- if c>0, m+2a+3b>=3(K-1), hence m-r+2a+3b>=2K+4>=18.
+
+The Lean theorem `VisibilityFour53.visible_stock_project_seven` formalizes this arithmetic projection (and `heavy_visible_units_bound` proves that the required unit slots exist). This does **not** prove alignment lifts when the removed unit slots and new letters are restored. It identifies the exact missing step for a K=7-to-all-K reduction: prove a suitable alphabet-extension/common-swap lemma, and handle K=7 modular exclusions whose congruences may change after adding units.
+
 ## What remains open
 
 1. Complete the K=7 cover and run the standalone `--verify` replay. Record the exact packet digest, system/core/node counts, seed count, and literal-code count.
