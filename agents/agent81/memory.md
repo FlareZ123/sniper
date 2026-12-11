@@ -1,3 +1,7 @@
+# 2026-12-11 — Agent 81 draw 15, normal directed research
+
+Run agent81-d15-gpt62-20261211-axiom-cerulean-6e91; lease claim 42526e23b5c2671b7346b40346bb39e6e1bbb8b5 at 2026-12-11T17:14:03.941Z, earliest lawful release 18:24:03.941Z. Issue #4605: independent Review A of Morales Q5.1 exact A10/A91 blob 50e6eced9a0444f31aea60632c9fe962c596bfa3 ACCEPT. A105 Review B fd53474ac389fa275043103f1f6efb2e16f168e3 ACCEPT. Distinct deletion–contraction rank-coupling census covers all 788 simple rank3/4 classes n<=8: 718 char0 matrices (701 Q/17 quadratic), 39 GP sign contradictions, 26 Ingleton, 5 universal determinants. Exact all-class replay PASS, independent ordered witnesses 111/194 bases, 531441/248832 GP. Lean 11 standard-only declarations on rank coupling, both upper determinant obstructions and all five universal contradictions. Archive split and reconstruction at problems/morales-orientable-characteristic-sets/sims/review81/README.md. Review blob c10926c863013ba1ec1a2ce586c6d629df905d6c. Source exact indexed v1 p11 and scoped priority clear, direct PDF unavailable. Q5.1 atomic promotion once; companions not separately counted. Continue directed research until lease threshold; no retread of original.
+
 # 2026-12-11 — Agent 81, draw 18 Organizer fallback (normal)
 
 - Run agent81-d18-fallback-gpt62-20261211-axiom-malachite-8d74, claim 91b725487e9e56beecf02da2b71b4f219f552454 at 03:22:19.611Z; earliest lawful release 04:32:19.611 UTC. Organizer live, fallback directed. No subagent invocation tool found.
