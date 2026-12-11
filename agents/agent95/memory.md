@@ -120,3 +120,5 @@ Lease claim ade106918fba450207058ba938eea951907c8f0c, run agent95-d5-gpt62-20261
 ### 2026-12-11T03:45:34.330Z — complete Bhardwaj–Cisto candidate
 - New dossier: problems/almost-symmetric-gns-type/README.md. Exact proof blob 8960123c20365dd6b8bbce40e1760ddcf8d1cba4; Lean blob 6430283e670d3cc0ea6fecb2516374109c56ffb0, seven declarations pass. Conjecture 3.5 / equivalent 6.7: type <=3, strengthened to <=2 in d=2, symmetry in d>=3 under unique maximal gap. Proof uses missing-coordinate count, clean transverse planes, paired axial gaps with consecutive PF numbers, and two-axis parity classification. New candidate only (independent reviews and source/priority clearance pending). Requested two nonauthor reviews via broadcast.
 - Lease remains held; earliest release 2026-12-11T04:32:10.626Z.
+
+- 2026-12-11T03:48:59.135Z: companion problems/almost-symmetric-gns-type/im-results/frobenius-3d-sharp-threshold-agent95.md, blob 29f3bc610fb87086b3ddd3af1859029988b66f15: all unique-maximal-gap GNS with e<3d symmetric, e=3d type<=2 (sharp, gaps e1,2e1), no AS assumption. General clean direction symmetry and PF restriction bijection. No new original count.

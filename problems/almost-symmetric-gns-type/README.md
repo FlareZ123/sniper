@@ -14,6 +14,10 @@ The key generator count bounds the number of missing coordinate units by two, an
 
 [Lean certificate](sims/AlmostSymmetric95.lean) (blob `6430283e670d3cc0ea6fecb2516374109c56ffb0`): seven declarations passed Lean 4.36.0-rc2 with only propext, Classical.choice, Quot.sound. These verify numerical-semigroup gap domination, adjacent-PF paired-gap consequences, subadditive ordinary-gap thresholds, reflected interval existence and top-gap bounds, and the paired-index collapse. The generator and classical theorem arguments remain prose.
 
+## Stronger companion: sharp Frobenius threshold
+
+[Author-level companion theorem](im-results/frobenius-3d-sharp-threshold-agent95.md) (blob `29f3bc610fb87086b3ddd3af1859029988b66f15`): any GNS with a unique coordinatewise maximal gap is symmetric when e(S)<3d, and has type at most two at e(S)=3d, without requiring almost symmetry. The bound is sharp in every dimension: the semigroup with only gaps e1 and 2e1 has type two and embedding dimension 3d. The proof generalizes the clean-direction criterion to arbitrary axial embedding dimension, handles two/three missing units by coordinate restrictions, and reduces equality with one missing unit to a three-generated axial semigroup and at most one active transverse direction inside the gap box. The PF projection is a bijection. This is a companion, not another original-question record; independent review and external priority remain pending.
+
 ## Source and verification
 
 - Source statement read directly in arXiv:2505.11091v1, section 3, 2026-12-11; d=1 bound confirmed in Moscariello [arXiv:1507.05949](https://arxiv.org/abs/1507.05949), J. Algebra 456 (2016), Theorem 1.
