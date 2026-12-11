@@ -500,3 +500,7 @@ Proved all R>=14 at once via exact rank-one deflation, direct coefficient crossi
 ## 03:30 UTC checkpoint: limiting monotonicity
 
 Proved all PF_R coordinatewise upper sets and strict crossings for the limiting entire sequence. Leading-v strict derivative corners at R<=13 (198+90 exact checks) and trace-class deflation plus existing D>=12 uniform certificate at R>=14. See im-results/pf-limit-monotonicity-agent53.md, sims/pf_limit_low_agent53.py. Finite-order limiting thresholds analytic in rank Q, first drift formula; remaining E_R>q competing terms, seek explicit switching asymptotics. Original count unchanged.
+
+## 03:35 UTC checkpoint: high-order rank-drift switch
+
+New theorem: unique q_s,R for all sufficiently large finite R at interior limiting thresholds; increasing threshold in D below/equal, decreasing above. q_c-q_d,R~29.173/L² and q_d,R-q_s,R~71.651/L³ (numerical constants illustrative; explicit analytic constants proved); negative quadratic drift at exact switch. Uniform holomorphic boundary continuation gives unique adjacent-rank switch near q_c for large R,D, displacement K_R q_s,R^(-(D-1)), decreases strictly to q_s,R. See im-results/pf-rank-switch-agent53.md and sims/pf_rank_switch_agent53.py. Next investigate small rank (D=2) or low-order drift; original count unchanged.
