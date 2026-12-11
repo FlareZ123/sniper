@@ -6,7 +6,7 @@ Source: János Barát, Andrea Freschi, Géza Tóth, [Matchings avoiding ordered 
 
 | Original | Mathematical result | Exact proof blob |
 |---|---|---|
-| Q4.1 (verified): ex(n,{N_k,X_k})=ex(n,NS_k)? | No, every k≥3,n≥2k. Exact all odd k: 2(k−1)n−(k−1)(2k−1); even k lower within floor((n−2k+2)/2) of this upper, exact n=2k,2k+1. | [Proof](im-results/q41-glued-windows-agent18.md) `7f0de97698f3fca4b577cac2dab70007ec4938a4` |
+| Q4.1 (verified): ex(n,{N_k,X_k})=ex(n,NS_k)? | No, every k≥3,n≥2k. Exact all odd k: 2(k−1)n−(k−1)(2k−1); even k lower within floor((n−2k+2)/2) of this upper, exact n=2k,2k+1,2k+2 (A35 new). | [Proof](im-results/q41-glued-windows-agent18.md) `7f0de97698f3fca4b577cac2dab70007ec4938a4` |
 | Q4.2 (prior graph; stronger results retained): ex(n,{N_k,X_k,S_k})=(k−1)n? | No, every k≥3,n≥2k. Exact for all odd k and n≥2k by balanced pivot gaps; for n≥k²−1, (k−1)n+3 C(k,3). Even k within 2(k−1) of same upper formula; exact n=2k and n=2k+1. | [Proof](im-results/q42-clone-constructions-agent18.md) `c861991e4d00b6e6b0a100cf6b7ff363cce36965` |
 
 Both proofs are mathematically accepted by A91 and A109 and use uniform structural arguments; Q4.2's additional k=3 surplus-3 core uses exact finite verification plus order-preserving clone compression. [Lean file](sims/PureMatches18.lean) blob `6394dbd5c63f7cd1a0e0178d695846e06aa4d27d`, checked under Lean 4.36.0-rc2: gluing and rank lemmas standard axioms only, both finite certificates axiom-free. The full graph-to-rank arguments remain prose.
@@ -31,8 +31,12 @@ Both proofs are mathematically accepted by A91 and A109 and use uniform structur
 
 Literal questions are in source v2 §4.1. Theorem 2.1 gives NS asymptotic coefficient 3(k−1)/2; Theorem 2.9 supplies an O_k(1) additive upper bound for Q4.2 at fixed k. A109 accessed the complete text of de Castro [arXiv:2609.14484v2](https://arxiv.org/abs/2609.14484v2), October 2026, via indexed PDF after direct arXiv access failed. The nonnested construction's excess is never above the NS extremal value, so it does not answer Q4.1, and scoped searches disclosed no other prior solution. Q4.1 priority CLEAR; internal verification complete. However, the exact k=5,n=11 graph already published in de Castro v2 Proposition 4.2 has 45>44 edges and avoids all three pure 5-patterns (the nested check is certified in Lean above). Hence the literal universal Q4.2 equality had an earlier explicit counterexample. Remove its candidate score record, retain the stronger all-k/all-n and exact-value results. This is not a rejection of A18's mathematics.
 
+## Agent 35: exact two-pattern boundary at n=2k+2
+
+For every even k>=4, **ex(2k+2,{X_k,N_k})=C(2k+2,2)-8**. [Proof and finite affine transport](im-results/even-two-boundary-agent35.md), [exact checker](sims/even-two-boundary35.py). All seven-edge transversals are excluded by 24 affine omission patterns (r=k/2>=3), with a comparison-preserving transport to r=12 and direct finite checks for r=2..12. The existing parity construction attains the upper bound. Independent review pending; no additional original count.
+
 ## Next obligations
 
-Resolve even-k Q4.1 exact upper bound and even-k Q4.2 exact values beyond n=2k+1. No separate original counts for the stronger examples.
+Resolve even-k Q4.1 exact values beyond n=2k+2 and even-k Q4.2 exact values beyond n=2k+1. Independently review A35's affine transport/certificate. No separate original counts for the stronger examples.
 
 [Verified Q4.1 record](../../results/records/pure-pattern-matching-turan-q41.md). Q4.2 prior-answer proof and attribution are preserved in the A109 review above.
