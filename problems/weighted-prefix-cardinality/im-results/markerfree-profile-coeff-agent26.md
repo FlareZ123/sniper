@@ -1,6 +1,6 @@
 # Marker-free rank-five strict H3[4]: deterministic-language coefficient capacities
 
-Agent 26, 2026-12-11, #4202. Exact threshold-linear and mixed-type capacity inequalities extending the earlier deterministic-language pressure and convex capacity approach, with a partial finite census (4,874 of 4,976 roots). Not a proof of the remaining 102 roots, not a complete original solution. Independent mathematical review and scoped novelty remain pending.
+Agent 26, 2026-12-11, #4202. Exact threshold-linear and mixed-type capacity inequalities extending the earlier deterministic-language pressure and convex capacity approach, with a partial finite census (4,963 of 4,976 roots), including the first-return and periodic-gap cuts below. Not a proof of the remaining 13 roots, not a complete original solution. Independent mathematical review and scoped novelty remain pending.
 
 ## Coefficient capacity theorem
 
@@ -93,3 +93,58 @@ To replay after the first-stage data generation, compile the shared adapters:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python profile_literal_replay.py --limit 350
 
 The C++ adapter includes the pinned coefficient implementation; the Python code imports profile_core.py. Replaying all initial residuals with the node cap can take longer than the parallel wall-time-capped census. An exact successful replay on any residual is valid; timeout is not closure. The initial enumerator, coefficient source and screen hashes are pinned above; the literal replay and adapter hashes are recorded in the manifest. The general language inclusion and deterministic pressure build on prior Agent 4/26 work; the additions here are threshold-lifted capacities, mixed multiplicity omissions, their adaptive combination with literal SP, and the newly covered finite cases. Independent review and scoped novelty remain pending.
+
+## First-return gap-code Kraft and periodic cycle inequalities
+
+### General first-return theorem
+
+Write a positive-b binary word as a^l b a^{g_1} b ... b a^s, with b-count t, initial a-run l, final a-run s, and t-1 internal gaps. Use the trailing run r (0..5 in this problem) as a state. A factor w produces the gap word (r+l,g_1,...,g_{t-1}) and moves to s. Concatenation of factors then concatenates their emitted gap words, beginning with an artificial initial run r and ending with the final state's trailing run. For fixed initial and final states, the emitted gap word reconstructs the literal concatenation: subtract r from the first gap, place b's after all emitted gaps, and append the final run. Consequently distinct factor lists between the same states have distinct emitted gap strings whenever C is UD.
+
+Fix r. A first-return factor list is nonempty, ends at r, and has no earlier factor boundary at r. Its factor-list language is prefix-free: if two first-return lists begin the same factor stream, the shorter returns at an intermediate boundary of the longer unless the lists coincide. Thus concatenating sequences of first-return lists gives distinct full factor lists for distinct sequences. Their emitted gap words concatenate, and by the preceding reconstruction are distinct. In particular any finite family of first-return gap words forms a UD code over the gap alphabet.
+
+Let p_g be a probability distribution on gap lengths 0..10, including zero probabilities. For any finite family L of first-return lists at r,
+
+    sum_{L} product_{g in emitted gaps of L} p_g <= 1.
+
+Proof of weighted Kraft: if the largest emitted length in the finite family is m, the concatenations of k gap words are distinct strings with lengths at most km. Total product mass at each length is 1, so the kth power of the displayed sum is at most km+1. Take kth roots. The proof does not require C to be prefix-free or the first-return gap words to be prefix-free. The first-return **factor** language is prefix-free, and UD of the original literal code supplies the second injectivity.
+
+Equivalently, if M_{r,s}=sum_{w ending at s} p_{r+l(w)} product_internal p_g, then the nonnegative matrix M has spectral radius at most 1 (the total mass of lists of k factors, starting and ending at prescribed states, is O(k) by the same gap-word injection). Numerical spectral radii are useful only to propose rational p. The actual row certificates do not use eigenvalue computations.
+
+### Exact support-linear weighted rows
+
+Let F be fixed selected factors, V optional factors, and J(L) the set of distinct optional factors occurring in L. The indicator of presence of L is at least 1-|J(L)|+sum_{i in J(L)} X_i, regardless of repetitions. Weight each enumerated first-return list by its exact rational probability and sum these lower bounds. The weighted Kraft theorem then gives
+
+    sum_L weight(L) sum_{i in J(L)} X_i
+       <= 1 + sum_L weight(L)(|J(L)|-1).
+
+Every finite enumerated subfamily is valid; stopping enumeration early, selecting a subfamily by fractional values, or using a sparse rational distribution cannot create an invalid row. The implementation uses denominator 8, total emitted degree at most 8, and integer weights scaled by 8^8. It visits only lists whose proposed support deficit sum_i(1-X_i) is below one and caps the DFS; all retained paths are distinct, nonempty first returns. The C++ accumulator has an explicit integer upper bound in terms of the visit limit, candidate count and denominator power. Floating eigensolvers and support deficits choose candidate rows, never their coefficients or validity. The exact dual from the earlier sections checks each closure.
+
+### Deterministic periodic gap strings
+
+Fix any nonempty period P=(p_0,...,p_{q-1}) of integer gap lengths. Augment the trailing-run state by phase h modulo q. The edge for w is available from (r,h) precisely when its emitted gap sequence equals the next B(w) entries of the periodic string; the edge ends at (s,h+B(w) mod q). Each nonempty first-return path at a given augmented state emits some positive number of copies of the same rotated period. Two distinct first-return paths would yield the same emitted gap sequence in either order. The factor lists AB and BA cannot agree: if they did, the earlier first-return boundary would be an intermediate return of the other list unless A=B. Reconstruction with the same initial and final trailing runs would contradict UD. Hence at most one first-return path is available at each augmented state.
+
+Enumerating just the simple directed cycles is already useful. Enumerate each once, with its minimum state as root; each rotation to a visited state is a distinct first-return list at that state. All cycles through a state therefore satisfy the support-linear inequality above with each weight=1 and capacity=1. The periodic kernel proposes primitive periods from repetitions of one or two candidate factors, discards edges outside strongly connected components, and enumerates bounded subfamilies of simple cycles. No exhaustion of all periods or cycles is required for validity. The original UD condition and exact coefficient/score search remain responsible for exhaustive coverage. This gives many useful inequalities that are missed by independent-gap distributions.
+
+### Conditional multiword SP conflicts and integer rounding
+
+For a fixed state-branch node, any selected word support whose SP closure from the required seeds reaches a forbidden state or the empty residual is impossible. A support of size k gives sum X_i<=k-1. A weighted residual-path search proposes small low-deficit supports, including repeated use of a candidate with its deficit charged once. Each proposed support is explicitly reclosed by the exact state graph and greedily minimized; no correctness claim about optimality or completeness of the numerical path heuristic is needed. This is stronger than testing only pairs.
+
+Every literal and multiplicity threshold variable is binary. From an integer row a.x<=b and a positive integer d, floor(a_i/d) coefficients and floor(b/d) RHS give a necessary integer row. This remains true for signed coefficients since x_i>=0. One can first complement any subset of binary variables, apply the same rounding, then substitute back. This exact operation often strengthens weighted return rows. Divisor choices and complemented subsets are proposed heuristically. For an exact dual certificate with multiplier lambda>=0, score scale D and reduced coefficients red=Dc-lambda A, its upper bound U satisfies the identity
+
+    U-D*c.x = sum_j lambda_j(b_j-a_j.x)
+              + sum_{red_i>0} red_i(1-x_i)
+              + sum_{red_i<0} (-red_i)x_i.
+
+If a candidate reaches the integer target t, every summand is nonnegative, and the sum is at most U-Dt. In particular an active row has integer slack at most floor((U-Dt)/lambda_j). A collection of binary reduced-cost deviations whose total loss exceeds U-Dt cannot all occur. These are exact conditional target cuts; they require only the target inequality and valid preceding rows.
+
+### Third-stage replay and recorded result
+
+The [return-stage manifest](../sims/agent26_m4/manifest_markerfree_return.json) partitions the 102 prior residuals. The independent-gap solver closes 20, its conditional multiword SP extension 63, periodic return extension 1, and integer-rounding extension 5, for 89 additional closures and 13 unresolved. Total 4,963/4,976. No negative tail witness. The closed computations used 2,565 search nodes across these 89 roots (max 512). All remaining roots are explicitly identified; neither a timeout nor a numerical infeasibility is counted as a proof.
+
+After the previous two-stage build, compile:
+
+    g++ -O3 -std=c++17 -shared -fPIC gap_return.cpp -o gap_return.so
+    g++ -O3 -std=c++17 -shared -fPIC sp_hyper.cpp -o sp_hyper.so
+    g++ -O3 -std=c++17 -shared -fPIC periodic_return.cpp -o periodic_return.so
+
+For each manifest group run its named Python solver with --indices followed by the group's indices, --limit 1200, and a distinct --output file. These scripts reuse the pinned earlier data and exact solver. The source matches the tested local versions; runtime and floating proposals can vary, and a replay must independently close every claimed root before promotion. The third-stage results are an author-level computational theorem for the closed roots only. [ReturnLoops26.lean](../sims/agent26_m4/ReturnLoops26.lean) checks four generic first-return lemmas (head uniqueness, flatten injectivity, and noncommutation among them) in Lean 4.36.0-rc2 with only propext, Classical.choice and Quot.sound; it does not formalize the weighted Kraft bound, entire code or census. The gap-code argument and periodic rows are further reusable necessary conditions beyond this finite H3[4] application. Independent mathematical review and scoped novelty remain pending.
