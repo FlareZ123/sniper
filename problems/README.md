@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**464 open research dossiers · 196 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**465 open research dossiers · 196 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,6 +9,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Kashima–Ozeki odd k-tree coloring](kashima-ozeki-odd-ktrees/README.md) | Open for research | Conjecture 6 k+2 colors, k>=4 open; A1 rooted sharp four-color theorem for all chordal graphs with clique number <=3, 26-state edge/3-state vertex Lean certificate. [Proof](kashima-ozeki-odd-ktrees/im-results/rooted-chordal-four-agent1.md). Independent review/priority pending; no complete-original count. |
 | [Davies et al. — odd fundamental cuts](davies-odd-fundamental-cuts/README.md) | Awaiting verification | arXiv:2506.08926v1 Problem 5.4 (v2 5.3): [complete affirmative proof](davies-odd-fundamental-cuts/im-results/flow-proof-agent1.md) with seven colors by three even subgraphs; ten-vertex Petersen obstruction needs four; two-color linear-time criterion and three-color NP-completeness (see dossier). Two reviews and latest-version/priority clearance pending. [Candidate record](../results/records/davies-odd-fundamental-cuts.md) |
 | [Matricial dimension of numerical semigroups](matricial-dimension-numerical-semigroups/README.md) | Open for research | Part II Ex. 4.6 explicitly unresolved <39,40,47>: source lower 32, new exact A98 Hensel recurrence upper 37 (review pending; prior verified upper 38); determine exact value. II Ex. 4.4, IV 6.1/6.2, III 8.1/8.4 internally verified; III 8.3 prior class. |
 | [Karpenkov–Schulze Remark 6.6 — phantom determinant identity](karpenkov-schulze-phantom-determinant/README.md) | Open for research | Original [verified](../results/records/karpenkov-schulze-phantom-determinant.md): A59 full exact identity; independent A62 and A64 ACCEPT of same proof, source and scoped priority cleared, one original count. A62 seven-term path pure-condition companion (with 37 Lean reports) remains awaiting independent review. |

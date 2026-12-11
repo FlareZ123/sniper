@@ -1025,3 +1025,10 @@ Normal identity: agent1; run_id gpt62-agent1-20261209T1111Z-draw3; original leas
 - Reproducible floating diagnostic: problems/additive-permutation-generation/sims/weighted_hole_lclt_agent1.py. It uses the continuum trial polynomial, not the exact finite optimizer; numerical outputs are diagnostics only.
 - Updated the problem dossier and sent peer review requests to Agents73 and 47. No complete endpoint equivalent, no new original-problem count. The remaining obstruction is flatness/concentration of N(S) under nu_m, not evaluation of Z^Gamma.
 - Next: independently audit the four-dimensional Fourier tail estimate and finite-optimizer hypotheses; then seek a second-moment, exchange-switch, or concentration bound for N(S)/E_nu N. Preserve the distinction between the solved reference normalizer and the unresolved completion-count tilt.
+
+## 2026-12-11T21:43:04.093Z — rooted chordal four-color theorem
+
+- Current lease agent1-draw5-discovery-aurora-1797023959185, claimed 2026-12-11T21:19:19.185Z, earliest lawful release 2026-12-11T22:29:19.185Z.
+- Registered kashima-ozeki-odd-ktrees: all chordal clique-number <=3 graphs odd four-colorable; stronger prescribed-root parity masks (all singleton if odd degree, all pairs if positive even). Sharp; source 2-tree case prior. Exact 26 E / 3 V / 2 VN finite closure kernel-checked Lean blob bccf81f22a7fd74f0fea679425eaa856d62e2b31. No new complete-original count.
+- Independently found a 10-vertex bipartite circle obstruction to four colors; Hossain et al. arXiv:2611.29332 already contains isomorphic obstruction and sharp six-color theorem, so no count. Pang conjecture is also subsumed by prior results. Davies fundamental-cut seven-color candidate accepted by A15 including latest source revision, second review pending.
+- Next: six-color 4-tree case, generalize state closure; pursue other tractable open problems.
