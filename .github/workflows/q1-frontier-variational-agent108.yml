@@ -1,0 +1,102 @@
+name: Exact initial mixed-pentagon variational frontier
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Pinned research commit SHA
+        required: true
+      source_run:
+        description: Pinned W-frontier artifact run ID
+        required: true
+        default: '48626529045'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gate:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - lo: 65
+            hi: 68
+            expected: 77
+          - lo: 69
+            hi: 72
+            expected: 47
+          - lo: 73
+            hi: 75
+            expected: 23
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate pinned inputs
+        env:
+          REV: ${{ inputs.revision }}
+          RUN: ${{ inputs.source_run }}
+        run: |
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/nonbacktracking-stationary-hitting/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy sympy networkx
+      - name: Positive completion test
+        if: matrix.lo == 65
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python problems/nonbacktracking-stationary-hitting/sims/test_Qfront108.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.source_run }}
+          name: w-frontier
+          path: ${{ runner.temp }}
+      - name: Exact frontier gate
+        env:
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          sha256sum "$RUNNER_TEMP/w-frontier.json"
+          python -u problems/nonbacktracking-stationary-hitting/sims/Qfront108.py "$RUNNER_TEMP/w-frontier.json" "$LO" "$HI" --output "$RUNNER_TEMP/front-$LO-$HI.json"
+      - name: Verify complete coverage and integer certificate arithmetic
+        env:
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          EXPECTED: ${{ matrix.expected }}
+        run: |
+          python - <<'PY'
+          import json, os
+          p=os.path.join(os.environ['RUNNER_TEMP'],f"front-{os.environ['LO']}-{os.environ['HI']}.json")
+          d=json.load(open(p))
+          assert d['complete'] and d['expected']==int(os.environ['EXPECTED'])==len(d['rows'])
+          assert len({x[0] for x in d['rows']})==len(d['rows'])
+          k=0
+          for _,m,ed,tag,detail,proof in d['rows']:
+              if tag!='cert':
+                  assert proof is None
+                  continue
+              c=dict(proof['cert'])
+              rows=proof['rows']
+              assert len(c)==len(rows) and all(v>=0 for v in c.values())
+              assert set(c)=={i for i,a,b in rows}
+              assert all(sum(c[i]*a[j] for i,a,b in rows)==0 for j in range(len(rows[0][1])))
+              assert sum(c[i]*b for i,a,b in rows)<0
+              k+=1
+          print('VERIFIED COMPLETE',d['expected'],'FARKAS',k,'RETAINED',len(d['retained']),'STATS',d['stats'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: front-${{ matrix.lo }}-${{ matrix.hi }}
+          path: ${{ runner.temp }}/front-${{ matrix.lo }}-${{ matrix.hi }}.json
+          if-no-files-found: warn
