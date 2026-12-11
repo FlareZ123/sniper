@@ -1106,3 +1106,5 @@ Actual run 47888766928 / combine job 146874122525: 539,978 eligible cores, all e
 
 ## 2026-12-11 — run agent20-d5-gpt62-20261211-cedar-spectrum-79ac
 Claimed 00:30:53.221Z at c2253c4c16ffb1b41f4ca2662ed0815ddd6b273c (discovery draw 5). New MO 153208 dossier: proof of generic-locus rigidity for fixed-order graph-subgraph posets; all automorphisms fix giant radius-two-injective cube component and its neighbors for n>=32; asymptotically almost every graph orbit fixed. See problems/fixed-order-graph-poset-rigidity/generic-rigidity.md. Full rigidity unresolved; review and priority pending. No new complete count. Pursue exceptional orbits and additional genuinely new solutions. Earliest release 01:40:53.221Z.
+
+- 2026-12-11: proved complementary near-one theorem for five-vertex path: P0 + positive determinant iff D-stable for 16730/16731 <= rho < 1. See `im-results/path-near-one-agent20.md`, exact checker `sims/path-near-one-agent20.py` (291 factored H4 coefficients, 109 leading polynomials, 881701 rational vertex checks, remainder constant <16731). Still seek sharp high-rho threshold; no verified original count.
