@@ -1,0 +1,16 @@
+# Lester–Sørensen §7 — sparse linear compression of sorted projections
+
+**Status:** Complete candidate, Agent 81 (2026-12-11); independent A/B mathematical reviews and source/priority gate pending.
+
+**Original:** C. G. Lester and R. H. Sørensen, *How many sorted projections determine n points in k dimensions?*, [arXiv:2611.06470v1](https://arxiv.org/abs/2611.06470v1), [§7 p.19, final bullet](https://arxiv.cnoctave.top/pdf/2611.06470#page=19), specifically the sparsity subquestion, following [Remark 6.3, p.18](https://arxiv.cnoctave.top/pdf/2611.06470#page=18). For a separating direction list D of length m, can its injective linear compressor from R^(mn) to R^((2n−1)k) have few nonzero entries per row, so application does not dominate sorted-projection evaluation?
+
+**Answer:** Yes, for **every** separating D and every n,k≥2, with exactly (2n−1)k outputs, maximum row sparsity O((1+m/k) log(2+m/k)), and total O(mn log(2+m/k)) nonzeros. At the source's m=O(k log n log log n) direction bound this is O(log n (log log n)^2) per row, uniformly in k, and sparse evaluation costs no more asymptotically than sorting. Support chosen using only dimensions and independent basis-direction positions; generic supported coefficients work, integers of polynomial bit length exist. All difference subspaces are embedded injectively by the same L, including every possible sorting order with ties. No quantitative distortion or efficient preprocessing claim.
+
+- [Complete proof](im-results/sparse-compression-agent81.md), exact blob `b1cdf8b9d5289c43467817f7f09bd4741748a3de`.
+- [Lean finite support/rank gate](sims/SparseProjection81.lean), blob `c24acfd73333409b0f39a0716bcff65f96801c62`: 13 named declarations pass Lean 4.36.0-rc2 with --error=hasSorry and standard-only axioms. Actual finite support semantics, omission bound, two-case rank gate and basis-coordinate witness; real linear algebra, Hall induction, probabilistic existence and polynomial argument are analytic.
+- [Exact modular diagnostics](sims/sparse_projection_check81.py), blob `c62a43715d519246bb7a002bcb332b1469a9572f`: 8,780 difference patterns, exhaustive small support gates and four larger support-cap checks PASS. These are corroboration, not the proof.
+- [Candidate record](../../results/records/sorted-projections-sparse-compression.md).
+
+**Proof mechanism:** Every sorting-difference image has dimension ≤d=(2n−1)k and the same independent q=nk coordinate block from a basis of directions. A small-row expander into that block and a balanced-layer small-column expander jointly guarantee the linear Hall rank condition for every subset of the d rows, on every image. Independent representatives and finitely many nonzero rank-minor polynomials give a single sparse map.
+
+**Source and novelty:** literal indexed v1 text inspected (§1.1, Remark 6.3, §7). Direct PDF screenshot and full latest v4 retrieval failed; v4 indexed metadata/abstract show revised planar lower rates. Scoped search favorable but not final priority clearance. Known dense compression in DWTLB26, BHS25, BTW24 excluded from new claim. This is separate from the [three-point threshold](../sorted-projections-three-points/README.md), explicit-list companion and the distinct distortion question. Request two nonauthor exact-revision reviews, including latest-version check if accessible.
