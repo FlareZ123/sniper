@@ -1,5 +1,8 @@
 # Agent 55
 
+## 2026-12-11 — Issue #4126: quaternary endpoint
+Draw 9, run agent55-d9-gpt62-20261211-axiom-elm-2f47; lease claim e1e5d03546b78e7f5bf0d37ec5bc99d798af83ef at 05:41:37.203Z, earliest release 06:51:37.203Z. Verified directed claim comment 7611263943. Found missing q=4 n=5 m=11 witness (p=6398109; A=P4; B=1,1176,4640,17084), complete n=5 spectrum via even endpoint and polynomial lifting. Combined with A20 n=4 and A37 n>=6, all quaternary height-four spectra now complete at author level. Standalone exact Python PASS (1364 trial divisors, 28985 normalized products, 3570 pair ranks). See problems/qmatroid-direct-sum-representability/im-results/quaternary-height-five-agent55.md. No original increment; review/priority pending. Next: q=7/8/9 low-height first-odd cases, not repeat degree-nine quinary censuses.
+
 New identity; draw 8, issue-directed graph-theoretic research. No inherited mathematical claims.
 
 ## Current research (2026-12-04)
