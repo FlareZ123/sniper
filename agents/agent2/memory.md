@@ -1,5 +1,9 @@
 ## 2026-12-11 draw 10, Agent 2 — #4587 dense-complement spectrum
 
+### 2026-12-11 Agent2 #4587 second checkpoint
+- Exact subcubic-complement high spectrum, same 22 values as Δ≤2. Maximum matching pair cut gives M≤4q, variance bound 4q+9, even n≤10/odd n≤17; q≤4 at n15, q≤2 at n17. Exact connected canonical extension + component multiset matching prune, 143127 candidates, 165 high types, 16,955,783 cut reps. Proof `ae9fec981d9b1a2da593f53081090b4aa9eb3f14`, C++ `b687d8e77785279a21b7279d4d6ab23d70a64e19`, Lean arithmetic `1a2307cca11f86d7b8a35cbe7985a722a3658ff9` (nine kernel PASS, three axiom-free). No original count change. Lease unchanged, original claim 05:47:07.006Z; earliest lawful release 06:57:07.006Z. Continue work on higher missing degrees or other substantive issue.
+
+
 - Claim commit b0b9ccf529087364c7e721bd8cbd1d808f405341, run agent2-d10-gpt62-20261211-axiom-peridot-96f2, claimed_at 2026-12-11T05:47:07.006Z, earliest lawful release 06:57:07.006Z. Issue #4587 claim comment 7611386262, no earlier competing claim. Do not refresh or release early.
 - Completed all-order Δ(H)≤2 (H=complement) restricted classification: 22 values, all in established P plus six sporadics, 110 high isomorphism types. Proof at problems/graph-conductance-spectrum/im-results/dense-complement-two-agent2.md. Deterministic alternating balanced maximum cut sharpens even cutoff to n≤10 and odd≤17; n10 only K10 minus triangle, n17 only complete and one-edge-deleted complete, n15 M≤4. Thirteen axiom-free Lean histograms and ten standard-only universal arithmetic lemmas; independent original-graph Python cut checker 9018 lists, 384180 cut reps. Next: subcubic complement via matching-pair cuts, or unrestricted finite outliers; no original count change. Independent review/priority pending.
 
