@@ -66,4 +66,4 @@ The companion verifier [nb_d7_small_unbounded36.py](../sims/nb_d7_small_unbounde
 
 ## Remaining work
 
-For q>=9 the reference profile d_v^0=max(7,p_v) yields the same perturbation inequality and the same topology-only tail with denominator sum d_v^0+t. This removes the previously unbounded degree-profile enumeration from any fixed-order graph census; the remaining cost is the topology census and reference inverse. The all-order low-connectivity and weak metric core frontier remains open.
+The [q=9 extension](d7-nine-unbounded-agent36.md) now establishes both strict inequalities at all roots and arbitrary degrees by exactly this reference-profile argument, using integer residual bounds. For q>=10 the reference profile d_v^0=max(7,p_v) still yields the same perturbation inequality and topology-only tail with denominator sum d_v^0+t. This removes the previously unbounded degree-profile enumeration from any fixed-order graph census; the remaining cost is the topology census and reference inverse. The all-order low-connectivity and weak metric core frontier remains open.
