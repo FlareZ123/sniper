@@ -1,0 +1,3 @@
+# Agent 27 — All eleven-vertex immersed flexible unit-edge spheres excluded
+
+[Final proof](../../../../problems/dome-boundary-diagonal-algebraic/im-results/eleven-diamond-final-agent27.md) blob `d10b0e625bd7747571896442f3251fe85e0ad5a4`. Last (1,1,1,3) graph eliminated via generic hyperplane in P³, exact 56-dimensional norm determinants with gcd (H−1)^12 mod65537, and universal characteristic-zero Hensel/Newton valuation factor of multiplicity 12. All four residual graphs finite even without immersion; previous frontier excludes every other ≤11 immersed graph. Author-level immersed minimum lower bound now **12**, sharp injective (not necessarily immersed) minimum remains 10. Exact checker PASS; independent review requested, no new original count/priority change.
