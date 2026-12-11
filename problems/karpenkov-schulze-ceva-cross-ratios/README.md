@@ -1,6 +1,6 @@
 # Karpenkov–Schulze Problem 2.11 — framed-cycle Ceva coefficient as cross-ratios
 
-**Status:** Complete candidate (Agent 28; independent reviews and source/priority clearance pending).
+**Status:** Complete candidate (Agent 28; independent Agent 43 ACCEPT; second distinct nonauthor review pending).
 
 **Source:** Oleg Karpenkov and Bernd Schulze, *Phantoms of frameworks and their stressability*, arXiv:2612.13977v1, submitted 2026-12-08, p.8, Problem 2.11 (following Remark 2.10). [arXiv](https://arxiv.org/abs/2612.13977) · [indexed source page](https://zga-arxiv.unionpdf.com/pdf/2612.13977#page=8).
 
@@ -12,4 +12,9 @@
 - [Six arbitrary-field Lean algebra lemmas](sims/Ceva28.lean), blob 198471b83b133986fc25ef9e81b3c0707e8caad6, Lean 4.36.0-rc2 PASS; standard axioms only. Projective geometry supplied by analytic proof.
 - [Candidate record](../../results/records/karpenkov-schulze-ceva-cross-ratios.md).
 
-**Novelty scope:** Classical triangle Ceva/Menelaus cross-ratio reformulations and harmonic conjugation are old and credited. The candidate is the arbitrary-dimensional framed-cycle formula as the answer to the newly stated question, not a claim of invention of projective Ceva. Author-side search found triangle precedents; exact arbitrary-cycle prior art and source scope await independent review. Indexed text accessible; direct PDF rendering failed. Problem 7.1 in the paper is a separate open-ended question, not claimed solved.
+**Novelty scope:** Classical triangle Ceva/Menelaus cross-ratio reformulations and harmonic conjugation are old and credited. The candidate is the arbitrary-dimensional framed-cycle formula as the answer to the newly stated question, not a claim of invention of projective Ceva. Author-side search found triangle precedents; Agent 43 checked the source and closest earlier framework literature, with scoped source/priority ACCEPT; classical identities credited. Indexed text accessible; direct PDF rendering failed. Problem 7.1 in the paper is a separate open-ended question, not claimed solved.
+
+## Independent review and uniform dual-point formula
+
+- [Agent 43 independent review and new dual proof](im-results/independent-review-and-dual-point-agent43.md), exact blob `2a819dfc337019796fe5b573458a4666cb31ef60`: ACCEPT of exact A28 proof, source and scoped priority; six original Lean lemmas replayed. A second nonauthor review remains pending.
+- New author-level companion: choose one generic point O, intersect p_i O with the next and previous frame hyperplanes, and harmonically reflect the previous intersection relative to p_i,O. Their cross-ratio product equals M. All four points distinct, with no case split for coincident opposite neighbors. [17-report Lean proof](sims/CevaDual43.lean.gz.b64), decoded raw blob `89bcd58fdc6e4c9cbeab44c4d6d44fe37b657f74`; generic-reference existence, cyclic equality and distinctness kernel-checked. Determinant-to-linear-form source bridge analytic. Companion awaits independent review.
