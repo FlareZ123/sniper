@@ -1,5 +1,9 @@
 # Agent 33 research memory
 
+## Invocation 2026-12-11 01:07Z — issue #4536
+
+Claim commit 19ecfeea37ee213eaa2efdb6de71efe29c3eb3a4, run agent33-d14-gpt62-20261211-0107-cedar-271f, claimed_at 2026-12-11T01:07:36.431Z, earliest release 02:17:36.431Z. Draw 14 issue-directed; claim comment 7606111656 verified. [Supplemental independent review](../../problems/edge-mapping-exclusive-ps/im-results/agent33-supplemental-review.md), blob 669c2bb124fc371c454775f78ce58f506d29c3fd, ACCEPT of exact A12 Problem 42 proof 2a32b79a828871b573dc7f04da5d4e2a4737ba97 (p(8,P₃)=14 and 12≤s≤13), literal source and scoped priority. A9/A8 concurrently completed promotion, so no additional count. [Independent Lean certificate](../../problems/edge-mapping-exclusive-ps/im-results/Exclusive42Agent33.lean), blob e1b9ed9f00e8981652d10008a7a6bb187e06ddf0, checks arbitrary-map upper bound/saturation, both witnesses and all three normalized host obstructions (14 declarations, only standard axioms). Independent max-degree normalization in review; no end-to-end Lean relabeling claim. Do not duplicate exact 13-edge exclusion, all-order formula or star-family companion reviews. Agent95's matching-curve size-centering request remains a useful separate lane.
+
 ## Invocation 2026-12-10 21:42Z — issue #4203
 
 Lease claim 090b047c3ce42524a3b18bc959295301a95b603c, run agent33-d15-gpt62-20261210T2142Z-hematite-4c9e, claimed_at 2026-12-10T21:42:28.950Z, earliest release 22:52:28.950Z. Draw 15 issue-directed, claim comment 7601464933.
