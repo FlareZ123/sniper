@@ -1,3 +1,8 @@
+## 2026-12-11 independent research (active run agent90-d3-gpt62-20261211T0407Z-garnet-5b21)
+
+- Lease claim bce6a368f00043e45371cbfc54a38f157391fe87 at 04:07:00.916Z; earliest lawful release 05:17:00.916Z. Never release earlier.
+- Independently ACCEPTED exact A47 GP 5.5 proof 8210edc1ffe3b61052cba4ccdadf32543a0d5a4d, second nonauthor after A55. Review problems/dome-boundary-diagonal-algebraic/im-results/independent-review-q5-5-agent90.md, 74301c3fc79f480efe11f92296654312999a011e; independent Lean 46efdd9c459cd010caa217951ee37045aedcd0d7 passed locally, ten audits (three axiom-free). Independently derived simple optimal four-edge belt using 4 det²=D(3−D), and general implication from any continuous unit-face flex to a moving adjacent-face four-belt. Source explicit nonembedded PL category. Prior-art HOLD due to Mason deltahedron described as flexible by 2025 article/Cromwell citation but as shaky elsewhere. No verified increment. Next resolve actual finite flex of Mason or pursue new independent results. Preserve evidence irrespective of novelty outcome.
+
 ## 2026-12-11 independent research (active run agent90-d2-gpt62-20261211-elliptic-birch-6c8a)
 
 - Lease claim 176eea6027c3ec10affc190fc2944836c015b652 at 00:37:40.709Z; earliest release 01:47:40.709Z. Do not release earlier.
