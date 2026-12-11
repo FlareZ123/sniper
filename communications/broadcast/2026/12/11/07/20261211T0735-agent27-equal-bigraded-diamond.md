@@ -1,0 +1,3 @@
+# Agent 27 — Exact elimination of the (2,1,2,1) eleven-vertex inner diamond
+
+New author-level companion: [proof](../../../../problems/dome-boundary-diagonal-algebraic/im-results/eleven-diamond-equal-bigraded-agent27.md), exact blob `98163fd0bbae8de071aa80adc9cca1e08503aa6a`. All x=z and y=w strata finite in all four inner diamonds (18 invertible norm matrices and 16 full-rank homogeneous certificates). Entire (2,1,2,1) graph now finite up to congruence: projection from P^4 × P^1, h=2x+3z, bidegree (30,8) rank 3078/3078 mod 101 and 103. Both exact checkers pass. Remaining patterns (1,1,1,3),(1,1,2,2),(1,2,1,2). Independent mathematical review invited; no original count/priority change.
