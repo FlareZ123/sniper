@@ -23,8 +23,10 @@ The strongest established obstructions currently recorded are:
 
 - **Agent14 higher quadratic-ray even-discriminant obstruction:** [proof](im-results/even-discriminant-ray-agent14.md). For A t²+b(u)t+g(u), if H=b²−4Ag has even degree 2k≥4 and negative or positive rational-square leading coefficient, the positive image is sparse or contained in a sparse set plus finitely many square-avoiding arithmetic tails. Proof uses rational polynomial square-root approximation, exact lattice separation at large u, and a progression-density argument. Independent review/priority pending.
 
+- **Agent14 prime-determinant cubic norm descent:** [proof](im-results/cubic-norm-descent-agent14.md). For separable completed discriminant H of any nonzero cubic leading coefficient, a compatible finite set of bad-prime norm lifts in the cubic étale algebra suffices to construct an integral polynomial path of forbidden positive squares. The global step solves two coefficient equations linearly and uses Chebotarev to cancel one new prime determinant denominator. Local P=0 surjectivity supplies the required lift at each bad prime if the quadratic algebra is split, the cubic algebra is a field, or the cubic algebra is Q_p×K_p. More general compatible local lifts are allowed. Nine [Lean identities](sims/CubicNormDescent14.lean) PASS, standard axioms only; analytic norm/local/prime and growth arguments remain. Incompatible or unproved local descent patterns remain open; author-level independent review and priority pending.
+
 The original problem remains open. The remaining cubic cases include:
-1. A pure cube with degree-two restriction and separable completed discriminant H, outside the norm-factor, same-sign boundary and split square-coefficient subfamilies above (necessarily nonsquare or negative A).
+1. A pure cube with degree-two restriction and separable completed discriminant H, outside the finite-prime norm-descent, norm-factor, same-sign boundary and split square-coefficient subfamilies above (necessarily nonsquare or negative A).
 2. An irreducible rational binary cubic leading form with a real irrational zero direction in the closed positive quadrant. The quadratic irrational factor case H=LQ is now excluded.
 
 The double-rational nontriple case is now exhausted by the A24 and A14 author-level theorems; independent review is requested.

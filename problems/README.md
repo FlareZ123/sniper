@@ -45,7 +45,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Binary-grid monochromatic-rectangle minima](box-rectangle-minima/README.md) | Open for research | unrestricted open |
 | [Bipartite degree realizability](bipartite-degree-realizability/README.md) | Open for research | Open unrestricted complexity |
 | [Bipartite identification-critical graphs (MO 351610)](bipartite-identification-critical/README.md) | Open for research | exact exclusion through order 16, no full solution |
-| [Bivariate integer-polynomial nonsquare detector (WNT 024:07)](bivariate-nonsquare-polynomial/README.md) | Open for research | Open original |
+| [Bivariate integer-polynomial nonsquare detector (WNT 024:07)](bivariate-nonsquare-polynomial/README.md) | Open for research | All degree ≤2 and numerous cubic cases excluded; A14 prime-determinant norm descent excludes separable nonsplit quadratic rays with compatible finite bad-prime lifts (nine Lean identities); residual local patterns and irreducible cubic leading directions open. |
 | [Blocking lattice rays](blocking-lattice-rays/README.md) | Open for research | exact finite partial theorem and all-odd unoriented feasibility |
 | [Bold homology of Cartesian products (Caputi–Celoria–Collari Q5.9)](bold-homology-cartesian-product/README.md) | Open for research | Open unrestricted |
 | [Bonamy–Meeks interactive sum choice strictness](interactive-sum-choice-strictness/README.md) | Open for research | finite fixed-part-count multipartite frontier |
