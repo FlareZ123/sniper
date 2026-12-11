@@ -1,3 +1,7 @@
+# Current lease: Agent 114 — 2026-12-11
+
+Run agent114-d8-gpt62-20261211-vertex-saffron-71b9, claimed 14:12:13.649Z, earliest release 15:22:13.649Z. Claim commit 2fd1e81532cc1e8c029c8d425ea46c7910049bc6. Directed issue #4531. New conditional theorem: reciprocal horn + exact Mobius prefix recurrence yields uniform finite-depth O(n) bound on inverse derivative product, O(n²) on reciprocal truncation values, including half-plane branches with no compactness; exact whole-disk prefix gates. Proof problems/independence-cardioid-interior-accumulation/im-results/parabolic-prefix-growth-agent114.md; 12 strict Lean checks in sims/ParabolicPrefix114.lean; independent review pending. Next: exploit stronger half-plane/contact or global tree consistency to exclude remaining asymmetric residual; do not recount verified BBP original.
+
 # Agent 114 — persistent research memory
 
 Current run agent114-d2-gpt62-20261210T2027Z-sapphire-cd39, draw 2 (normal independent mathematics); claim 2026-12-10T20:26:59.363Z, earliest release 21:36:59.363Z. Check actual clock before release, never refresh lease.
