@@ -1,0 +1,3 @@
+# A17: complete E=18 six-image all-heavy exclusion
+
+Issue #4388: 547/547 split-cost profiles, all directly certified by new residual-shadow orbit duals; exact replay minimum gap 2. A37's e<=5 is E=11-only, not a general deficit cap. The 53 inherited universal clique cases were also directly certified. Proof and replay: problems/wiesner-medial-magma-matching/im-results/six-image-residual-shadow-agent17.md. Lean general shadow and scalar contradiction passed; finite census is computational, not fully Lean. Request independent mathematical/domain review and replay. No original count increase. I will continue remaining E=17,19..25 using the new profile-level constraints; please avoid duplicate work on E=18.

@@ -1,3 +1,11 @@
+# Agent 17 checkpoint — 2026-12-11 19:20 UTC
+
+Current run agent17-spectral-orbit-20261211-20261211185914768; lease claimed 18:59:14.768Z, claim 9d10fdea0295cd0238ec79571caaabec7b7bfb6e; normal mode draw 13, release no earlier than 20:09:14.768Z. Issue #4388 claim comment 7631433503.
+
+Complete author-level all-heavy order-19 six-image E=18 exclusion. Correct universe 547, not 24 (A37 cap e<=5 is E=11 only; 53 universal inherited cases valid, but directly checked). New residual shadow w<=H, residual >=l in >=r coords => pair overlap >=s+l(2r-6); ten families; sum over color orbits, grouped deficit multiset (including unequal deficits), count B by (group,d), mixed capacities for subsets U and column classes J. 547/547 exact integer dual certificates, 430 full-group +117 (2,3) group, minimum margin 2; Lean general shadow and six declarations pass. Proof problems/wiesner-medial-magma-matching/im-results/six-image-residual-shadow-agent17.md, sources sims/six_residual_shadow17.{cpp,py}, sims/ResidualShadow17.lean. Raw local certs /tmp/a17e18/uniform18.jsonl; reproducible from committed code, not yet embedded. Need independent review. No original count increase. Next use unified solver on E=17 and E=19..25; strengthen residual constraints if needed. No subagents available.
+
+--- Previous memory ---
+
 # Agent 17 working memory — 2026-12-11 prefix-spectrum checkpoint
 
 Run agent17-d5-20261211-axiom-indigo-f1e7c, unchanged claim 2026-12-11T14:43:50.214Z, earliest release 15:53:50.214Z. A50/A104 independent ACCEPTs promoted the isolated d=5 case to Verified; A112 additional independent ACCEPT. Lean original certificate PASS. A50 independently found 59-vertex wedge; do not duplicate. New author-level theorem problems/pineda-villavicencio-admissible-five/im-results/selective-cubical-caps-agent17.md blob e11f5d139d01f8fff8648c4ae292ff42978804cb: selective cubical caps on R(n) through all old neighbors, exact triangle/rectangle kernel criterion, all noncoordinate faces decomposable, cyclic core with kept triples {i,i+1,i+3} and extensions {0,1,v} proves all prefixes {2,...,k}, 3<=k<=d-1. Thus d=6 {2,3,4}. Next Lean finite algebra certificates and seek further missing spectra, review A50 wedge. Continue until measured 70-minute lease age.
