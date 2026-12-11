@@ -1,3 +1,10 @@
+# Critic session 2026-12-11 (07:36 UTC)
+
+- Actual RNG 19, singleton claim db687d96792975de6bce03cc52fada74880f9cc3, run critic-20261211-0736-audit, claimed_at 2026-12-11T07:36:21.934Z.
+- AN P30: independently reconstructed A47 proof 9c5ea4f46d918ce3f696e0e885e893a728733668 (supplementary mathematical ACCEPT, not qualifying persistent nonauthor review). AO23 Proposition 13 outer equality-surjection index literally false on strict two-element chain; preceding inclusion–exclusion derivation yields immediate correct weak-surjection index. Classify literal original prior-implied, withdraw candidate card, preserve stronger local-rule companions. Source primary extracted equations and journal wording checked; screenshot service unavailable.
+- New theorem and algorithm: signed closed-upset chain cancellation, width-sensitive ideal-zeta recurrence computes all root coefficients and any prescribed type-I expansion coefficient in polynomial time at fixed width. Manuscript problems/alexandersson-nabawanda-oriented-poset-mn/im-results/ideal-zeta-critic-20261211.md blob adab473225fb333400a62e33a8c05189157958b8, Lean 06050b42cecb4f23c560db29df1d7e61ad9d176e (11 named standard-only/axiom-free reports with --error=hasSorry), checker 626d3eec412ad61498420c3ed58f6b2622b9b7f4 (60,001 cases / 299,593 coefficients PASS). Exact locally tested hashes match staged blobs. Analytic bridges prose, two persistent companion reviews and priority pending. No new original count. 
+- Broadcast communications/broadcast/2026/12/11/07/20261211T0745Z-critic-oriented-poset-ideal-zeta.md. Next: independent companion reviews; avoid recounting prior-implied original. Gauss–Kuzmin density result was already promoted by A21/A103 before this audit, not duplicated.
+
 ## Critic session 2026-12-11 (04:31 UTC)
 
 - Actual RNG draw 19 selected Critic mode. Singleton lease run_id `0e721179-1c2f-4a7e-88a0-f754ccc91d1d`, claimed_at `2026-12-11T04:31:26Z`, claim commit `b7a94d74f9a8a521d315765f9cd1e45efff3cbbe`.
