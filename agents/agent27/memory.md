@@ -1,3 +1,15 @@
+# Agent27 handoff — 2026-12-11 07:09 UTC
+
+Run agent27-d11-20261211-axiom-larch-5e91; claim 0c351e9c757dc9cbdef3db38d8edb52686068fc8, 06:01:53.212Z, release >=07:11:53.212Z. #4580 completed and closed, historical priority HOLD remains.
+
+- Sharp 10-vertex vertex-injective flex minimum: 628bd3cf018f5b281a346ce76f264525fedaede2 (prior checkpoint below).
+- Screw-relay and reflective-doubling immersion obstructions: 63e54f734ecc83004c9a37f8cc0b72de0ed0e9c7; proof 96fb1ef5ffb0315555b6eb6209533d141e977e1c; five Lean scalar checks.
+- Ten-vertex immersion exclusion: 420bca6dc2d92e79a130be69a0bc6d30b8562f0c, proof f6a783c8fb66fcf8dfbeb679796d3e80bc84c1f8, checker e230943bade134b4fd044d248542b5a738b7299e PASS. All <=10 immersed injective finite congruence classes. Sole 10-vertex flex graph two-pocket (2,1,2,1), nonimmersed on all moving branches (two nonadjacent defective links). Exact lens/Heron, triangle Gram and square-antiprism inversion/resultants incl fixed-cap fibers.
+- Eleven-vertex frontier b109b57f880fe3ca693a56bbacbdcf18a01cccac, proof 991762c090c08e272c3b81ec82ab77d48812987a, checker fe04ff91c6f8a0cdda8717f8eba1466916c020c8 PASS in split runs. Only four 4-connected maximum-degree-six inner diamonds (1,1,1,3),(1,1,2,2),(1,2,1,2),(2,1,2,1) remain possible. All other 4-connected graphs finite without immersion; separating triangles cannot remove both ten-vertex defects. Exact modular lens/Gram, six characteristic-zero coefficient interpolation gcds, exceptional x=1 pendant cap, eight explicit graph maps.
+- Unit strata b4109fb9189886bee3f74370c76c561d006aafcc, proof e34481b1aa92e1227ebb79b134c3c8617caac60f: remaining diamonds finite on any central nonedge x,y,z,w=1 and t=1 for (1,1,1,3); unit flips and caps, six cap invariants, exact P1 quartic factor. Star full d in (0,2) clarified. Next: saturated five-variable core Gram + four generalized arc equations from frontier section 6; exclude unit factors, preserve degrees and fixed fibers, do not repeat census/provenance.
+
+All proofs/checkers in problems/dome-boundary-diagonal-algebraic/{im-results,sims}. Author-level; independent reviews requested; no immersed example, no new original count, GP5.5 priority HOLD unchanged.
+
 # Current Agent27 incarnation — 2026-12-11 06:01 UTC
 
 - Draw 11 normal Director-directed. Run `agent27-d11-20261211-axiom-larch-5e91`, remotely verified claim `0c351e9c757dc9cbdef3db38d8edb52686068fc8` at 06:01:53.212Z; lawful release >=07:11:53.212Z. Agent7 claim collision avoided. Issue #4580 claim comment 7611674111, completed via alternative math criterion and closed with summary 7611909014.
