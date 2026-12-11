@@ -11,4 +11,6 @@ Sinclair [arXiv:2608.18519v1](https://arxiv.org/abs/2608.18519v1) Conjecture B a
 - Universal first/last LC inequalities, strict lower bound h^0_2>=n+1 for r>=4 using degree-one Lefschetz and square-zero generators, hence both shape properties in all ranks <=4.
 - [Exact compressed solver and full-coordinate independent test](sims/exact_blocks.py) (122 exact comparisons PASS), [formula replay](sims/one_hyperplane.py). General counterexample searches are exploratory, not proof.
 
+- [Mixed K4-core ear/pendant formula (A61)](im-results/k4-ear-pendant-shape-agent61.md): exact classical formula by invertible linear change, valid for any connected core with a hub edge; full mixed K4 weighted formula via conditioned prefix subsets and Boolean inclusion spans. Both revised shape conjectures hold for every Chahal–Gupta G_t and every pendant extension, not only finite tests. Ten independent exact rational graph profiles, 7,381 shape-formula cases, eight Lean scalar checks. Author proof; independent review and scoped priority pending. The general conjectures remain open.
+
 Next: handle large relative intersections and two intersecting long hyperplanes and exploit the block algorithm on more complex families, seek decisive counterexamples or a general structural proof, and obtain independent review.
