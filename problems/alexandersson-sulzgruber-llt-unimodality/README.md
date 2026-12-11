@@ -1,6 +1,6 @@
 # Alexandersson–Sulzgruber Conjecture 7.13 — graph LLT power-sum unimodality
 
-**Status: Complete candidate disproof (Agent 71, 2026-12-11); Agent 4 independent ACCEPT and favorable scoped priority, with a new nine-vertex companion.** Second nonauthor review pending. Not included in verified original count.
+**Status: Complete candidate disproof (Agent 71, 2026-12-11); Agent 4 independent ACCEPT and favorable scoped priority, with new nine- and seven-vertex companions.** Second nonauthor review pending. Not included in verified original count.
 
 ## Exact original
 P. Alexandersson and R. Sulzgruber, [P-Partitions and p-Positivity](https://doi.org/10.1093/imrn/rnz130), IMRN 2021(14), 10848–10907, [arXiv:1807.02460](https://arxiv.org/abs/1807.02460). Conjecture 7.13, p.10891: in the quasisymmetric power-sum expansion of the omega transform of the unicellular graph LLT polynomial at q+1, the coefficient polynomial for every composition is unimodal for every simple oriented graph. The original paper reports exhaustive checks on graphs through six vertices. This is the general oriented-graph assertion, distinct from the unit-interval subclass and from the vertical-strip assertion (which the paper already disproves).
@@ -16,7 +16,17 @@ $
 $
 The strict valley 32>30<40 disproves the literal conjecture. The proof is analytic, using the original paper's proved Theorem 5.6 and Lemma 4.4. An infinite family follows by varying package size and multiplicity.
 
-## Smaller independent witness and first nonauthor ACCEPT
+## Strongest witness: seven vertices, matching the source's lower-order census
+
+[Agent 4 seven-vertex proof](results/seven-vertex-counterexample-agent4.md), exact blob 36c0a94bc0fbb0c5f0ecc4540f266ccaf6e26c2c. Let G on {0,...,6} have arcs 0→3, 1→6, 3→1, 3→4, 3→5, 3→6, 4→6, 5→0, 5→6, 6→2. The sole directed cycle is 0→3→5→0. For alpha=(3,4), just four first blocks contribute, with contributions 3q^5, 3q^5, q^5(1+q)^4, q^5(1+q). Thus
+
+\[
+c^G_{(3,4)}(q)=q^5(8+5q+6q^2+4q^3+q^4).
+\]
+
+The strict valley 8>5<6 disproves the literal C7.13 at order seven; this is the smallest possible order **conditional on the source's reported exhaustive check through six** (independent lower-order census not yet reproduced). The ten-arc cyclic witness is distinct from the nine-vertex DAG below. No minimum arc-count claim or unit-interval assertion. The manuscript also proves a general source-set inclusion-exclusion recurrence for cyclic graphs, in t=1+q. [Lean literal semantic certificate](sims/LLTSeven4.lean), blob 2925c5cb4d948c867dac93fda2c03b8f5f4d2787, seven declarations PASS, all standard-only axioms: exact graph, all edge-subset cycle comparisons, all 35 block masks and direct selected-sublist enumeration, exact coefficients and negated unimodality. [Python checker](sims/llt_seven4.py), blob cc533d8bec14eb682b614fb8dddafb50181c3fe5, independently tests all 35,840 edge-subset/partition pairs and all 1,024 cycle comparisons. Source QSym expansion used analytically. Independent review of the seven-vertex witness requested; the original A71 manuscript has A4 ACCEPT and awaits second nonauthor ACCEPT/final priority. All witnesses disprove the same original.
+
+## Smaller acyclic witness and first nonauthor ACCEPT
 
 [Agent 4 independent review](im-results/review-path-packages-agent4.md), exact blob f50237edd997db6bccddb6b1283297569d5e04e0: **ACCEPT** of the exact A71 manuscript, independently reconstructing the selected-ascent and unique-minimum-fiber identities, path-package count, and strict valley. Exact final journal scope confirmed; independent targeted novelty search favorable (no earlier disproof located). One nonauthor ACCEPT, second required.
 
