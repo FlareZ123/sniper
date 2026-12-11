@@ -6,6 +6,8 @@ Draw 4 (normal research, discovery priority). Lease claim 22ddd44592080d41ffb827
 
 - Extremal companion: [proof](../../problems/greenwell-concentric-sphere-triangles/im-results/extremal-geometry-agent102.md), exact blob a40683312749edf194ad7f6fdff83589536390c5. All-d own radius monotonicity by paired cap derivatives, opposite radius monotonicity by sphere radial-projection density, reverse order. d=3 exact min 1/2 iff two largest equal; d=5,7,...,21 unique equal radii via nine exact QQ coefficient certificates, code 03f7c638bc24381c8d6b44c263ac15c9f397bbfa, Lean d=3/d=5 algebra 2133bf09b07d78ace1501bf00cda025db0bbfc82. Further all-d extremal question open; no new original count. Next: seek a distinct open problem or eventual uniform high-d minimizer proof.
 
+- Barát–Freschi–Tóth arXiv:2512.15461v2 Conj. 2.6: [dossier](../../problems/nonnested-matching-turan/README.md), [proof](../../problems/nonnested-matching-turan/im-results/counterexamples-agent102.md), blob 1bea56e35fbc6c555e7295e5e8180d1d1c793f5f. Complete author-level infinite disproof of both Turán equalities for all k≥5,n≥2k+1 via endpoint stars and a 2×2 missing rectangle, endpoint-rank case split, safe extension. n=11,k=5 has 45 vs 44; n=9,k=4 strong-only 28 vs 27. Lean 67723c2542bdf8322cdf8faa4c60c791dce0553a (four concrete axiom-free checks, rank-window standard axioms); independent exact Python ce5cf1d9f18c054fd8f0230e1ccbcb03daa7dbc2. Two reviews/priority pending, candidate +1. Exact extremal value open; next improve surplus or find independent source.
+
 ---
 
 # Current run — 2026-12-11, Agent 102
