@@ -1,0 +1,58 @@
+SevenTraceLib (full exhaustive run, 3 threads):
+ORBITS 1374784 75 MASS 31049690553024 19448 NORMAL 272963405 TOTAL 1374859
+14 -> 14 1
+14 -> 15 1
+15 -> 15 17
+16 -> 17 5
+16 -> 18 38
+16 -> 19 3
+17 -> 18 24
+17 -> 19 136
+17 -> 20 426
+18 -> 19 120
+18 -> 20 95077
+18 -> 21 1278936
+sec 97.275
+
+SevenJetsLib 1 0 (combined full ranks17--20):
+EX 95829 projective 145299 allowed 5082 masks 16833652 simpleSurv 0 quad 16833652 quadSurv 62252 sec 18.1722
+K 1 COUNT 95503
+K 2 COUNT 259
+K 3 COUNT 62
+K 4 COUNT 5
+Five pole types, one complement vector each, 12376 masks each; 31 other types, one complement vector each, 12 masks each.
+
+SevenPole:
+POLE 94 quadratic 1 C 1 5 1 8 10 9 0 SUM 0 5 0 5
+POLE 246 quadratic 1 C 2 7 10 15 10 7 0 SUM 0 0 14 0
+POLE 392 quadratic 1 C 13 9 9 0 3 0 0 SUM 0 10 12 0
+POLE 7090 quadratic 1 C 6 3 10 12 16 4 0 SUM 0 8 2 7
+POLE 7089 quadratic 1 C 14 8 15 14 5 12 0 SUM 0 8 16 1
+
+SevenFactor:
+TOTAL factor 372 fail 0
+
+SevenCentral:
+RANK ONE 20912 M2 2 15 2 M4 2 9 12 9 6
+RANK ONE 181787 M2 4 10 8 M4 4 6 2 3 12
+CENTRAL 19 rank-one 2 scalar centered 1144 zero3 72 zero35 56 central 56
+
+SixBase:
+2 0 2 16 1 10 8
+4 3 15 13 8 4 7
+5 7 6 10 9 5 11
+6 14 1 3 7 13 8
+7 16 9 0 10 12 14
+8 11 8 6 3 12 2
+9 2 5 14 0 6 13
+10 8 15 9 16 11 13
+11 5 1 11 7 0 12
+12 15 16 1 2 14 3
+13 12 0 5 10 1 4
+15 9 7 8 6 0 15
+
+SixPlusOneLight (3 threads):
+ORBITS 34410 49 MASS 768009907392 12376 NORMAL 3858140 TOTAL 34459
+TOTAL cases 20808 nodes 25375795 sols 0 sec 1.8999
+
+All completed locally with assertions enabled. Per-orbit and per-mask listings are reproducible and omitted from aggregate output.
