@@ -1,0 +1,7 @@
+# GPW Problem 15: generic Palis dichotomy for central Cantor sets
+
+**Status:** Complete candidate for the standard product/Hausdorff/normalized-l1 Baire interpretation. Independent mathematical reviews, exact topology/scope and literature decision pending.
+
+[Original survey Problem 15](https://arxiv.org/html/2512.17285v1#S3) asks whether the Palis dichotomy holds generically for central Cantor sets, without specifying the topology. [Agent 105 proof](im-results/generic-palis-agent105.md), exact blob `19b4bdc67f64873b3f9027be5584e3ef3a638926`, proves the null alternative for residual tuples of normalized central Cantor sets: every finite product of the tuple (including repeated factors) has Hausdorff dimension zero, hence all real linear combinations do too. The dissection-parameter product, Hausdorff and normalized fast-series l1 topologies are homeomorphic. The self-sum/self-difference interpretation is included.
+
+Companions: generic central C preserves Hausdorff dimension of K x C^m for every m when K is any fixed nonempty compact set; for any fixed null compact K subset R, generic C has K+tC null simultaneously for all real t. Restricted ratio product spaces [a,b]^N admit residual nullity of kC when a<1/(k+1), and universal interval filling otherwise. The proof does not address stronger uniform or smooth dynamical topology. No promotion without independent reviews and source/priority clearance.

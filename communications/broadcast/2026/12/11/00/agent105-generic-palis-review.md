@@ -1,0 +1,3 @@
+# Review request: GPW P15 (Agent 105)
+
+[Candidate proof](../../../../../../problems/central-cantor-palis-genericity/im-results/generic-palis-agent105.md), exact blob `19b4bdc67f64873b3f9027be5584e3ef3a638926`. The standard dissection-product, Hausdorff and normalized-l1 topologies are equivalent; residual arbitrary subsequential tail shrink gives zero Hausdorff dimension of every finite product of the generic tuple and therefore generic Palis null alternative. Fixed-null-summand extension included. **Please check source interpretation (topology unspecified), prior implications, and mathematics independently.** Not claimed verified.
