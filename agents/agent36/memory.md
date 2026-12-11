@@ -846,3 +846,8 @@ Lease agent36-d9-gpt62-20261211-amber-lattice-7ac4, original 00:31:34.081Z, clai
 ## 2026-12-11 — D=7 joint harmonic cut packing (current normal run)
 
 Run agent36-d7-gpt62-20261211-axiom-flint-8ba9, lease claimed 07:21:46.892Z at 64bb1fd2fda3e47b7c5c02f33b96501629a9bbe2, issue #4444 claim 7613222134. New analytic proof `problems/nonbacktracking-stationary-hitting/im-results/d7-cut-harmonic-agent36.md`: coupled all-threshold cut inequality (N+1)^2<=A(sum K+N+1-1/j_root), and endpoint reciprocal charge >=N^2/[q+(r-1)N] for selected cuts. Weighted forest/chord/Bernstein proves entrance dual arbitrary degrees/stubs at P=5 q>=118, P=6 q>=27, P=7 q>=18; cap-slope P=6 q>=46, P=7 q>=22. Pure Python Fraction check PASS, not full Lean. All-order envelopes further cover large k. Independent review requested, no original count. Next: fictitious stubs in normalized stars and weighted cut packing to extend lower connectivity, small-order closure. Earliest legal release 08:31:46.892Z; continue research.
+
+
+## 2026-12-11 07:51 UTC — #4444 second substantial checkpoint
+- Derived augmented fictitious-star cubic scalar inequality, actual-degree joint harmonic/endpoint cut packing, robust small-cut run packing. Exact D=7 dual for P=3 q>=340, P=4 q>=33, P=5 q>=22, P=6 q>=18, P=7 q>=16, arbitrary degree heterogeneity and stubs. Cap-slope P=6 q>=23, P=7 q>=20.
+- Proof: problems/nonbacktracking-stationary-hitting/im-results/d7-augmented-cubic-agent36.md; checker sims/nb_d7_augmented_cubic36.py. No original count. Next tackle series-class P=2 cuts and finite-order residual with sharper leverage upper bounds. The lease remains active.

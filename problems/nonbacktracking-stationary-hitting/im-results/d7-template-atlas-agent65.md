@@ -63,3 +63,6 @@ This is not exhaustive over all stub profiles, and it says nothing about q>=8. I
 3. If the cap-slope inequality fails, preserve the smallest exact violating template and use the variational theorem to construct a better asymptotic family. If it holds, formalize the finite algebraic reductions and obtain independent reviews before promoting any complete result.
 
 No change is made to the authoritative results index: this remains an intermediate investigation, not an internally verified solution.
+
+
+**A36 strengthened all-order thresholds (2026-12-11):** [augmented star cubic cancellation](d7-augmented-cubic-agent36.md) proves the exact D=7 entrance dual for arbitrary degrees and stubs in P-edge-connected templates at orders P=3:340, P=4:33, P=5:22, P=6:18, P=7:16. This supersedes the earlier large-order thresholds. Exact rational Bernstein and nonnegative dual certificates; remaining P=2 and smaller orders. Author-level, independent review requested.
