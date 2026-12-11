@@ -58,4 +58,4 @@ Reproduce in the sims directory, without disabling assertions:
     for i in $(seq 0 53); do qsize=100; test "$i" != 27 || qsize=64; /tmp/q19gram "$i" "$qsize" 18 0 < /tmp/q19plans; done > /tmp/q19gram.out
     diff -u q19_gram_height111.out /tmp/q19gram.out
 
-The previous arithmetic sieve and finite exclusions still apply; intersect them with s<227133. The prior 54012 signed-case residual is now only an upper bound until this intersection is evaluated. No original count.
+The previous arithmetic sieve and finite exclusions still apply; intersect them with s<227133. The intersection was evaluated with the existing exact six-core sieve: `q19_exponent_sieve111 227132 100000000 list < cores`. Raw post-descent count 12,019 positive + 24,534 negative = 36,553; apply the previous exact exclusions s<=13, negative s=20, the seven signed bases in the MITM note, and positive powers of 19. The new residual is **12,011 positive + 24,523 negative = 36,534**, compared with 54,012 at cutoff 334036. This count is conditional on the same inherited proofs as the previous count. No original count.
