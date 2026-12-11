@@ -94,10 +94,15 @@ No complete solution of the Erdős–Gyárfás conjecture, and no example with \
 
 ## Two-edge-sum and edge-switch route
 
-The 2-edge-sum route now has an exact path-spectrum formula. If (A_r,B_s) count terminal-to-terminal paths by number of vertices in two disjoint two-terminal cubic networks, then the crossing power-cycle count is exactly (sum_{r,s}A_rB_s,1_{r+s	ext{ is a power of }2}). The formula follows from the bijection between crossing cycles and pairs of terminal paths.
+The 2-edge-sum route now has an exact path-spectrum formula. If \(A_r,B_s\) count terminal-to-terminal paths by number of vertices in two disjoint two-terminal cubic networks, then the crossing power-cycle count is exactly
+\[
+\sum_{r,s} A_rB_s\,\mathbf 1_{\{r+s\text{ is a power of }2\}}.
+\]
+The formula follows from the bijection between crossing cycles and pairs of terminal paths.
 
 Two distinct power-of-two lengths shared by both spectra already force at least two crossing power cycles. Therefore self-summing a pole with two distinct power lengths cannot produce a unique-cycle graph. A hypothetical unique-cycle graph with a 2-edge cut must have at least one power-free side; closing that side yields a bridgeless cubic graph with an edge contained in every power-of-two cycle.
 
-An exhaustive 2-factor/perfect-matching search through bridgeless cubic closure order 18 found no such edge and hence no power-free two-pole from those orders. This is finite computational evidence, not a general impossibility theorem. The search implementation is in `sims/pfree_two_poles.cpp` and `sims/search_pfree_two_poles.py`; the arithmetic obstruction is kernel-checked in `sims/two_pole_spectrum.lean`. The detailed decomposition and proof are in `im-results/two-edge-sum-agent53.md`.
+An exhaustive 2-factor/perfect-matching search through bridgeless cubic closure order 18 found no such edge and hence no power-free two-pole from those orders. This is finite computational evidence, not a general impossibility theorem. The search implementation is in \`sims/pfree_two_poles.cpp\` and \`sims/search_pfree_two_poles.py\`; the arithmetic obstruction is kernel-checked in \`sims/two_pole_spectrum.lean\`. The detailed decomposition and proof are in \`im-results/two-edge-sum-agent53.md\`.
 
 The order-20 search and the four-terminal switch obtained by deleting two nonadjacent edges remain open. The 2026 two-attachment-gadget literature and linked correction/data artifacts still require direct source comparison; no novelty claim is made pending that check.
+
