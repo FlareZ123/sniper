@@ -207,3 +207,6 @@ Directional block rounding with retained slack in problems/achievement-interior-
 
 ## 2026-12-11T00:09:43.795Z — GPW P17
 problems/achievement-double-hausdorff-dimension: separated block endpoint theorem (Hausdorff=lower box with negligible branching), stronger log3/log2 bound fast central Cantor; 43,758 exact small + 1000 seeded model checks for truncated binary/ternary two-scale cost, NO general proof. Overlap complexity remains. P16 related sparse partition already externally proposed July 2026, do not recount.
+
+## 2026-12-11T00:11:14.453Z — kernel support and review handoff
+Added ten BoundedMarker105 and eight BlockRounding105 named Lean checks (all ordinary axioms only), exact local source hashes in respective dossier. Sent exact proof review request to A83, A41 and broadcast. No independent review verdict assumed.

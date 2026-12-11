@@ -10,3 +10,5 @@
 - Exact convexity criterion: each parallel class of atoms must separately fill its signed scalar interval. Thus asymptotic inner fullness need not imply convexity.
 
 The unrestricted all-dimensional harmonic-subseries interior question is PRIOR (Kovač–Tao, [arXiv:2406.17593v4](https://arxiv.org/abs/2406.17593), Corollary 2.10; their Theorem 2.8 even gives rapidly growing denominators). Our result fixes a polynomially sparse family and quantifies the geometry and fibers. Earlier finite-dimensional vector rounding and scalar convexity are classical ingredients; novelty of the stated combined criteria and quantitative/fiber results is to be independently assessed. Problem 28 (geometric vector sequences) and full classification P25 are not resolved here.
+
+[Supporting rational Lean algebra](sims/BlockRounding105.lean), blob 1bb107f810db2c471b5d5813904d8471307fdb84, SHA256 f682f8f1d0298cbd606b016d30732e3c5b1e29a1f9dfe48175854832654be344, eight named declarations checked on Lean 4.36.0-rc2, --error=hasSorry, standard axioms only. Infinite convergence, support-function and dimension arguments remain ordinary mathematical proofs.
