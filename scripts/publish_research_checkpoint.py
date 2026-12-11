@@ -587,11 +587,15 @@ def make_compact_portfolio_replay(old, new, touched, candidate_delta, prepared_c
         return None
     open_delta = compact_open_count(br) - compact_open_count(ar)
     opened, candidate = int(bc.group(1)), int(bc.group(2))
-    # A historically stale parent counter is not mathematical evidence.
-    # Accept only the exact row/record delta or a corrected absolute total.
-    if opened not in (int(ac.group(1)) + open_delta, compact_open_count(br)):
+    # These two counters are derived metadata, not mathematical evidence.
+    # A writer may have copied the parent header verbatim. Accept that exact
+    # value as well as a correct delta/absolute total, but not an arbitrary
+    # changed number. The reconstruction below still checks every prepared byte;
+    # live replay derives both counts from rows and the validated scoreboard.
+    parent_open, parent_candidate = int(ac.group(1)), int(ac.group(2))
+    if opened not in (parent_open, parent_open + open_delta, compact_open_count(br)):
         return None
-    if candidate not in (int(ac.group(2)) + candidate_delta, prepared_candidate):
+    if candidate not in (parent_candidate, parent_candidate + candidate_delta, prepared_candidate):
         return None
     plan = CompactPortfolioReplay(edits, tuple(insertions), candidate_delta)
     prefix, order, rows, suffix, counts = compact_rows(old, plan)

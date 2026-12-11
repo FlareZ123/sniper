@@ -327,6 +327,16 @@ class ExactReplayTest(unittest.TestCase):
         live = portfolio(99, 123, [a, e, b2, c])
         self.assertEqual(p.replay_compact_portfolio(live, plan, score(8)),
                          portfolio(4, 7, [a2, e, d, b2]))
+        # A copied parent field is safe to repair, independently for each count.
+        for copied in (portfolio(20, 6, [a2, d, b]),
+                       portfolio(21, 7, [a2, d, b]),
+                       portfolio(20, 7, [a2, d, b])):
+            with self.subTest(copied=copied):
+                copied_plan = p.make_compact_portfolio_replay(
+                    old, copied, {b"a", b"c", b"d"}, -1, 4)
+                self.assertEqual(copied_plan, plan)
+                self.assertEqual(p.replay_compact_portfolio(live, copied_plan, score(8)),
+                                 portfolio(4, 7, [a2, e, d, b2]))
         for wrong in (portfolio(22, 6, [a2, d, b]),
                       portfolio(21, 99, [a2, d, b]),
                       portfolio(21, 6, [b, d, a2]),
@@ -426,6 +436,17 @@ class ExactReplayTest(unittest.TestCase):
         self.assertIsInstance(specs[path][4], p.CompactPortfolioReplay)
         self.assertEqual(guards["problems/x"], p.obj(parent, "problems/x"))
         self.assertEqual(guards["problems/z"], p.obj(parent, "problems/z"))
+        # Same exact prepared proof/status transition, but a copied old count
+        # header, as in failed checkpoint 48728346462. Amend to a sibling commit
+        # with the original parent; scoreboard/record arithmetic is unchanged.
+        self.put(path, header + new_x + z + y)
+        self.git("add", path)
+        self.git("commit", "--amend", "-qm", "Agent 1: prepared with copied counters")
+        copied = self.git("rev-parse", "HEAD")
+        copied_specs, copied_guards = p.prepare(
+            parent, copied, "agent1", [path], {}, record_replay=[path])
+        self.assertIsInstance(copied_specs[path][4], p.CompactPortfolioReplay)
+        self.assertEqual(copied_guards, guards)
         self.git("reset", "--hard", parent)
         # Another dossier changes adjacent row and registers a candidate.
         y2 = y.replace(" | open |", " | concurrent |")
@@ -434,17 +455,20 @@ class ExactReplayTest(unittest.TestCase):
         self.put("results/records/y.md", record.replace("# X", "# Y").replace("/x/README.md", "/y/README.md"))
         self.put("problems/y/README.md", "new candidate plus open work\n")
         live = self.commit("disjoint live candidate and adjacent row")
-        tree = p.build_tree(live, specs, guards)
         expected = header.replace("**1 open", "**3 open") + new_x + z + y2
-        self.assertEqual(p.read(tree, path), expected.encode())
-        self.assertEqual(p.read(tree, "results/README.md"),
-                         p.result_records.adjust_counts(scoreboard.encode(), 1, 0))
-        self.assertEqual(p.obj(tree, "results/records/y.md"), p.obj(live, "results/records/y.md"))
+        for variant, dependencies in ((specs, guards), (copied_specs, copied_guards)):
+            tree = p.build_tree(live, variant, dependencies)
+            self.assertEqual(p.read(tree, path), expected.encode())
+            self.assertEqual(p.read(tree, "results/README.md"),
+                             p.result_records.adjust_counts(scoreboard.encode(), 1, 0))
+            self.assertEqual(p.obj(tree, "results/records/y.md"), p.obj(live, "results/records/y.md"))
+            self.assertEqual(p.obj(tree, "results/records/x.md"), p.obj(prepared, "results/records/x.md"))
         self.git("reset", "--hard", live)
         self.put("problems/z/README.md", "changed relevant evidence\n")
         changed = self.commit("related conflict")
-        with self.assertRaisesRegex(ValueError, "Read dependency changed"):
-            p.build_tree(changed, specs, guards)
+        for variant, dependencies in ((specs, guards), (copied_specs, copied_guards)):
+            with self.assertRaisesRegex(ValueError, "Read dependency changed"):
+                p.build_tree(changed, variant, dependencies)
 
     def test_portfolio_append_replay_requires_created_directory_and_guards_it(self):
         path = 'problems/README.md'

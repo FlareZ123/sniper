@@ -74,10 +74,10 @@ async function preparedPortfolioSyntax({prepared,parent},reader,client=tools) {
   const report={status:"pass",preparedBlob:next.sha,parentBlob:null,newDefectCount:0,legacyDefectCount:0,defects:[],...(next.integrity?{preparedRead:next.integrity}:{})};
   if(Object.keys(countsSummary).length)report.compactCounts=countsSummary;
   if(!bad.length){
-    // Compact replay accepts either exact absolute open rows or the parent's
-    // declared value plus the exact row-status delta. Check the latter only
-    // if necessary, with the existing bounded parent read. A strict fallback
-    // is not a syntax failure and may still publish against unchanged context.
+    // Compact replay accepts exact absolute open rows, the parent's declared
+    // value plus the exact row-status delta, or a verbatim copy of that value.
+    // Check parent-based cases only when necessary, within the bounded read.
+    // A strict fallback is not a syntax failure.
     if(report.compactCounts&&!countsSummary.absoluteOpenMatches){
       try{
         const before=await load(parent),parentCounts={};
@@ -89,8 +89,10 @@ async function preparedPortfolioSyntax({prepared,parent},reader,client=tools) {
         }else{
           const delta=countsSummary.actualOpen-parentCounts.actualOpen;
           const relative=(BigInt(parentCounts.declaredOpen)+BigInt(delta)).toString();
+          const copiedParentOpen=countsSummary.declaredOpen===parentCounts.declaredOpen;
           Object.assign(countsSummary,{parentDeclaredOpen:parentCounts.declaredOpen,parentActualOpen:parentCounts.actualOpen,
-            rowDelta:delta,relativeOpen:relative,openCounterReplayEligible:countsSummary.declaredOpen===relative});
+            rowDelta:delta,relativeOpen:relative,copiedParentOpen,
+            openCounterReplayEligible:copiedParentOpen||countsSummary.declaredOpen===relative});
         }
       }catch(e){countsSummary.parentStatus="unavailable";countsSummary.parentReason=String(e).slice(0,240);}
     }else if(report.compactCounts){countsSummary.openCounterReplayEligible=true;}
@@ -506,10 +508,12 @@ async function checkpointPreflight({prepared,agent,runId,readDependencies,replay
         const counts=portfolioSyntaxReport.compactCounts;
         if(counts&&!counts.absoluteOpenMatches){
           const detail=counts.openCounterReplayEligible===false
-            ? " Neither the absolute open-row count nor the exact parent-declared row delta matches; compact row replay is ineligible and can fall back to strict context."
+            ? " Neither the absolute open-row count, the exact parent-declared row delta, nor the copied parent value matches; compact row replay is ineligible and can fall back to strict context."
             : counts.openCounterReplayEligible===true
-              ? " The exact parent-declared row delta does match; absolute correction is optional."
-              : " Exact parent-delta eligibility was not established.";
+              ? counts.copiedParentOpen&&counts.declaredOpen!==counts.relativeOpen
+                ? " The unchanged parent value is eligible for derived-count repair if the other compact replay guards pass."
+                : " The exact parent-declared row delta does match; absolute correction is optional."
+              : " Parent-based counter eligibility was not established.";
           warnings.push("Prepared compact portfolio declares "+counts.declaredOpen+" open dossiers; actual open rows: "+counts.actualOpen+"."+detail+" Use refreshCompactPortfolioCounts with the intended scoreboard when rebuilding.");
         }
       }catch(e){
@@ -700,13 +704,17 @@ async function testCheckpointPreflight(){
   const concurrentDuplicate=await checkpointPreflight(requested,client,reader);
   req(concurrentDuplicate.metadataChecksPassed&&concurrentDuplicate.livePortfolioSyntax.status==="defects"&&concurrentDuplicate.livePortfolioSyntax.defects[0].kind==="duplicate-compact-dossier","concurrent duplicate is explicit live diagnostic, not relaxed guard");
   // A promotion can leave a companion dossier open while decrementing
-  // the candidate count. A stale open count can force strict-context replay.
+  // the candidate count. A copied open count is repairable by compact replay;
+  // an arbitrary changed value is still ineligible.
   const promoBefore=compactPrefix.replace("1 open","0 open")+valid.replace(" | Candidate | "," | Awaiting verification | ");
   const promoWrong=promoBefore.replace(" | Awaiting verification | "," | Open for research | ");
   parentText=promoBefore;nextText=promoWrong;liveText=promoBefore;portfolioReads=0;
   const promoMismatch=await checkpointPreflight(requested,client,reader);
   const mismatchCounts=promoMismatch.portfolioSyntax.compactCounts;
-  req(promoMismatch.metadataChecksPassed&&promoMismatch.dispatchInputs&&mismatchCounts.actualOpen===1&&mismatchCounts.declaredOpen==="0"&&mismatchCounts.relativeOpen==="1"&&mismatchCounts.openCounterReplayEligible===false&&promoMismatch.warnings.some(w=>w.includes("compact row replay is ineligible"))&&portfolioReads===3,"stale prepared open count explains strict fallback without inventing a new gate");
+  req(promoMismatch.metadataChecksPassed&&promoMismatch.dispatchInputs&&mismatchCounts.actualOpen===1&&mismatchCounts.declaredOpen==="0"&&mismatchCounts.relativeOpen==="1"&&mismatchCounts.copiedParentOpen&&mismatchCounts.openCounterReplayEligible===true&&promoMismatch.warnings.some(w=>w.includes("eligible for derived-count repair"))&&portfolioReads===3,"copied parent open count is eligible for repair, not a syntax pass for the entire replay");
+  nextText=promoWrong.replace("0 open","2 open");portfolioReads=0;
+  const arbitraryCounter=await checkpointPreflight(requested,client,reader);
+  req(arbitraryCounter.metadataChecksPassed&&!arbitraryCounter.portfolioSyntax.compactCounts.copiedParentOpen&&arbitraryCounter.portfolioSyntax.compactCounts.openCounterReplayEligible===false&&arbitraryCounter.warnings.some(w=>w.includes("compact row replay is ineligible"))&&portfolioReads===3,"arbitrary changed count still explains strict fallback");
   nextText=promoWrong.replace("0 open","1 open");portfolioReads=0;
   const promoFixed=await checkpointPreflight(requested,client,reader);
   req(promoFixed.portfolioSyntax.compactCounts.absoluteOpenMatches&&promoFixed.portfolioSyntax.compactCounts.openCounterReplayEligible&&portfolioReads===2,"absolute correction avoids extra parent read");
