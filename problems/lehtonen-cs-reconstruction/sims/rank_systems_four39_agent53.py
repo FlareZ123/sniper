@@ -65,6 +65,8 @@ def census():
                     "rank": rank,
                     "unit_cycles": len(unit_cycles),
                     "nonunit_cycles": len(nonunit_cycles),
+                    "unit_vectors": [cycle_vector(cycle) for cycle in unit_cycles],
+                    "nonunit_vectors": [cycle_vector(cycle) for cycle in nonunit_cycles],
                 }
             )
             index += 1
@@ -88,6 +90,8 @@ def main():
         assert len(row["system"]) == 4
         assert all(len(left) == len(right) == 1 for left, right in row["system"])
         assert row["unit_cycles"] == 1 and row["nonunit_cycles"] == 0
+        assert row["unit_vectors"] == [(1, 1, 1, 1)]
+        assert row["nonunit_vectors"] == []
     print("134 systems; exact Q-rank census:", dict(sorted(counts.items())))
     print("48 multiple-margin systems; all have <=2 unit and <=1 nonunit cycle.")
     print("The 3 rank-3 systems are singleton-block 4-cycles with stock ray (1,1,1,1).")
