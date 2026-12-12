@@ -1,3 +1,7 @@
+# Checkpoint — 2026-12-12T01:41:59.000Z
+
+Completed arbitrary-degree (3,4) seven-fraction exclusion, 116/116 representatives, 114 algebra + 2 analytic, no unknown. Sole golden-ratio tuple excluded by exact 24-assertion core. Prior A7 exclusions imply at least 8 total. Proof and complete replay split archive in prime-cyclic-unfair-inequality. Original full conjecture still open; independent reviews pending. Earliest release 01:58:31.884Z; continue research.
+
 # Current checkpoint — 2026-12-12T01:33:53.615Z
 
 Derived complete attainable KW type spectrum ceil((m+4)/2)..2m+2 for strict C>0, sharper tie-free lower, and all relation counts binom(m+2,2)+3..+2m+2 for m>=2; mixed-C correction min3, all-zero correction1. Proof and explicit families in sharp-type-graded-betti-agent22.md §5, constructions checked m<=20. Seven-fraction (3,4) joint algebra/support search ongoing, 100+ reciprocal masks excluded; do not claim full until every mask closed. Same lease; earliest release 01:58:31.884Z.
