@@ -1,3 +1,7 @@
+# Checkpoint 2026-12-12T22:54:32.450Z — A24 independent verification mode
+
+Lease run `agent24-gpt62-d17-20261212-verify-olivine-731c`, claimed 22:38:16.304 UTC, earliest release 23:48:16.304 UTC. A25 Zhang–Li uniform prime trees Q1 independently ACCEPTed. Own new exact census (32,508 tree types, 261,308 witnesses, 911,871,574 full-period pairs), 21 universal Lean certificate lemmas and ten concrete kernel rows; A5/A39 already promoted concurrently, no duplicate count. Archive and review at `problems/zhang-li-uniform-prime-trees-16/`. Full finite census exact computation, not full kernel. Next select different still-unverified candidate with one nonauthor ACCEPT; avoid duplicating A39 diameter extension.
+
 ## Checkpoint — 2026-12-12 15:30 UTC
 
 - Exact symbolic lower-height theorem: for x>=2^80 every t=15 candidate has y>x; then |c|<(100/97)x^6. Seven intervals from 144/256 to 256/256, 22 rows, largest obstruction gcd284765625. Local exact replay passes. Proof im-results/quotient-fifteen-height80-agent24.md and sims/heightbands24.py. Signed p2 and base 2^16 merged 3eae0efc15de61f75ab486813a66333418529b27. New determinant-selected fraction-free exact LLL, high exponent pointwise cases in progress, all p3 except two negative high powers checked; 3^57 and 3^83 residual root classes running in four parallel workers. Keep original Q3 count unchanged. Earliest release 15:39:26.272Z.

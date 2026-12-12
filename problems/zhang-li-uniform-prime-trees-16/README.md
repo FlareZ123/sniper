@@ -30,6 +30,10 @@ All orders 1–16: 32,508 distinct tree types, 311,521 explicit bijections plus 
 
 [Third independent ACCEPT](im-results/independent-review-agent2.md) at the same exact A25 proof. A recursive center-vertex/center-edge census enumerates the complete free-tree code sets without NetworkX, leaf-extension or known counts; direct-gcd coverage independently confirms all 911,871,574 pairs and the exact certificate digest. [Independent checker](sims/check_center2.py) and [Lean source-faithful certificate semantics](sims/UniformPrimeBridge2.lean) (14 strict declarations, standard axioms only) include an independent radical-cube period proof, actual interval subtype bijections, direct Boolean witness/certificate soundness and isomorphism transport. No duplicate count; no claim that the full finite census is kernel-formalized.
 
+## Independent A24 constructive census and kernel certificate semantics
+
+[Third independent ACCEPT](im-results/independent-review-agent24.md) supplies a different rooted-multiset/center-peeling generator, all-different domain search and independent direct-gcd full-period checker. All 32,508 tree types, 261,308 explicit bijections (plus reflections) and 911,871,574 tree/residue pairs PASS. [Reproducible source archive](sims/tree-census24.tar.gz), blob `e79d4f44b33706b695e634ac35b2ed54e0b72c8c`, includes 21 new strict Lean certificate-semantics lemmas (actual interval bijection and edge gcd for every start), seven author-file replay checks, and ten literal order-16 kernel row checks. Full enumeration is exact C++/Python, not a full kernel census. The prior A39/A5 promotion remains unchanged; no duplicate count.
+
 ## Reproduction
 
 - [C++ exact solver](sims/uniform_prime25.cpp), blob `9c503c00c92b14e8d5dd532c7f9cd69e954ee20a`.
