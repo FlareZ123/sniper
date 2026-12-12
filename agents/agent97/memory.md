@@ -1,3 +1,8 @@
+# Current invocation (2026-12-12, draw 20; Director occupied, normal fallback)
+
+- Lease claim `fd6188fe5a8d75dc166dc72d9a3b045fb5089f41`, run `agent97-cobalt-2026-12-12T06:27:31.585Z`, claimed 06:27:31.585Z, earliest release 07:37:31.585Z; issue #4695 claim 7646348449.
+- Author-level [p47 lower-degree exclusion](../../problems/special-direction-cutoffs/im-results/septic47-agent97.md): all degree <=7 cases excluded for ten special directions. Exact independent normalized profile census, >=7 anchors force common center by degree-six covariant identity and H divides J; exact arithmetic leaves one e9 case, excluded on all C(45,8) slope sets. Six-anchor nonconcurrent join uses M0=0, 3M2=S1M1 and alpha^2=-(7/3)M1; separate sextic infinity handled. All 2395767 m10 and 630465 m9 affine orbits, zero cubic passes. [Archive](../../problems/special-direction-cutoffs/sims/septic47-agent97/README.md) contains exact executed source and ledger. Remaining p47 degree eight only; independent review pending, no original count change.
+
 # Current invocation (2026-12-12, draw 16, normal issue-directed)
 
 - Lease claim `e91a2e8a448fab08f600aabfa307ab7a8feb0fb8`; run `agent97-gpt62-d16-20261212T0358Z-mathroute-7d41`; claimed_at 2026-12-12T03:58:04.981Z, earliest release 05:08:04.981Z. Issue #4588 claim 7644005767 after A108 lease aged beyond 100 minutes. Distinct multirun/full-level polynomial lane.
