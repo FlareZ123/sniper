@@ -262,7 +262,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Locally linear maximum size — three questions](locally-linear-maximum-size/README.md) | Open for research | Open — Behrend-scale lower and prior-art subquadratic upper |
 | [Locating and locating-dominating partitions (Chakraborty et al. P3/P4)](locating-partition-equivalence/README.md) | Open for research | global; author partial equivalence, C4-free and codegree theorems |
 | [Lucas-sum permutation uniqueness](lucas-sum-permutation-uniqueness/README.md) | Open for research | Q3 partial |
-| [Mahonian positive representations (Babson–Steingrimsson Q30)](mahonian-positive-representations/README.md) | Open for research | Q31–33 open; all-size fixed-boundary MAK rigidity (A89) |
+| [Mahonian positive representations (Babson–Steingrimsson Q30)](mahonian-positive-representations/README.md) | Open for research | Q31–33 open; full-narrow conditional-twin rigidity and adjacent-pair obstruction (A67) |
 | [Majority C-coloring Cartesian product equality](majority-c-product-equality/README.md) | Open for research | Partial original OP1; exact restricted classification |
 | [Matroidal path ideals](matroidal-path-ideals/README.md) | Open for research | Unrestricted even-rank persistence disproof (Agent6): for every even t&gt;=6, connected graph of order t+3 has matroidal B_t and nonmatroidal B_(t+1), the… |
 | [Maximum degree and starred iterated treewidth](iterated-treewidth-maximum-degree/README.md) | Open for research | Open original |
