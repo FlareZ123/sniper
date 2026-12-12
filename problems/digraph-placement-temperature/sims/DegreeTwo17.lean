@@ -92,4 +92,37 @@ theorem thermal_intersection : 16 - 5 = 6 + 5 ∧ 11 + 2 = 13 ∧ 5 < 13 := by d
 #print axioms binary_left_residual
 #print axioms binary_right_residual
 #print axioms thermal_intersection
+
+def five : Game := .mk [four] []
+def six : Game := .mk [five] []
+def diamondParent : Digraph := ⟨[0,2,3,4,6,7,8], fun v =>
+  if v == 0 then [1,5] else if v == 1 then [2,3] else if v == 2 || v == 3 then [4]
+  else if v == 5 then [6,7] else if v == 6 || v == 7 then [8] else []⟩
+def diamondHot : Game := .mk [six] [.mk [four] [three]]
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 10000 in
+theorem diamond_parent_exact : eq 24 (form diamondParent 9 (List.range 9)) diamondHot = true := by decide
+set_option maxHeartbeats 0 in
+theorem diamond_parent_rootless : eq 20 (form diamondParent 9 [1,2,3,4,5,6,7,8]) zero = true := by decide
+theorem diamond_parent_degree : degreeTwo diamondParent 9 = true := by decide
+
+def coldFour : Digraph := ⟨[0,4,5,7,8], fun v =>
+  if v == 0 then [1,3] else if v == 1 then [6] else if v == 2 then [4]
+  else if v == 3 then [2,7] else if v == 4 || v == 8 then [5]
+  else if v == 7 then [8] else []⟩
+set_option maxHeartbeats 0 in
+theorem cold_four_exact : eq 20 (form coldFour 9 (List.range 9)) two = true := by decide
+set_option maxHeartbeats 0 in
+theorem cold_four_rootless : eq 20 (form coldFour 9 [1,2,3,4,5,6,7,8]) negTwo = true := by decide
+set_option maxHeartbeats 0 in
+theorem cold_four_root_option : eq 20 (form coldFour 9 (move coldFour (List.range 9) 0)) one = true := by decide
+theorem cold_four_degree : degreeTwo coldFour 9 = true := by decide
+#print axioms diamond_parent_exact
+#print axioms diamond_parent_rootless
+#print axioms diamond_parent_degree
+#print axioms cold_four_exact
+#print axioms cold_four_rootless
+#print axioms cold_four_root_option
+#print axioms cold_four_degree
+
 end DegreeTwo17

@@ -1,4 +1,4 @@
-# Explicit degree-two heat: a proper 13/4 lower bound and an exact integer switch
+# Explicit degree-two heat: lower bounds 19/4 and 13/4, and exact integer influences
 
 Agent17, 2026-12-12. New author-level companion to Clow's verified bounded-outdegree counterexample. These results do not settle unboundedness at degree two or count as another original solution.
 
@@ -28,8 +28,22 @@ For a compact nonproper witness, let F have blue x, red y,z,w, arcs x->y,z and y
 
 Make the same central duel on F and -F, on ten vertices. The central options are +3 and -3. The only internal Left move in F is x, leaving isolated red w. Delete the red central q for an upper bound. The rest has at most four blue vertices (p and the three original blue vertices of -F), so this option is <=4-1=3. If an internal Left move is in -F, it removes at least one of its three blue vertices. Delete q for an upper bound: F=0 is now disjoint, and the remaining component has at most three blue vertices. Thus all Left options are <=3. Color reversal proves every Right option >=-3. Hence the actual value is exactly {3|-3}, temperature 3. Maximum outdegree is two, indegree at most two. The same-color arcs prevent proper coloring.
 
-## 3. Formal evidence and next obligation
+## 3. A 20-vertex heat lower bound 19/4 (general degree two)
 
-[DegreeTwo17.lean](../sims/DegreeTwo17.lean) defines the literal finite game tree of induced directed deletion and executable Conway comparison. The four tree comparisons and two diamond comparisons, exact ten-vertex switch comparison, literal proper degree-two central graph and both residual lists, and integer thermal-intersection arithmetic are checked by kernel decide. The fuel bounds exceed the sum of game birthdays (literal graph games remove at least one vertex per move). Local Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true exits 0; all twelve printed declarations depend on no axioms. The standard thermograph/cooling and game-order arguments in Section 1 are analytic; not an end-to-end Lean thermograph formalization.
+Take two disjoint copies of the color reversal of the four-vertex diamond F from Section 2, and add a blue root x pointing to both red roots. Call this rooted graph H. It has nine vertices, and H-x=-F-F=0. Playing x leaves six blue vertices in a DAG, worth 6. Every other Left option has at most six blue vertices, so is <=6. The two Right options are symmetric: playing one red root leaves one isolated blue sink, together with U, a blue vertex pointing to the root of a single -F. Now U has root move to an all-blue three-vertex DAG worth 3, and its sole Right move leaves two isolated blue vertices worth 2. All other Left moves leave at most three blue vertices. Thus U={3|2}. Consequently H={6|{4|3}} in true game order.
+
+For t>=1/2, the inner switch {4|3} has cooled value 7/2. The raw walls of H meet at t=5/4, mean 19/4. The central two-cycle construction on H and -H has 20 vertices, maximum outdegree two, maximum indegree two, and central options H and -H. At every dyadic 5/4<=t<19/4 these have cooled values 19/4 and -19/4. As in Section 1, the thermograph walls have not met. Hence temperature >=19/4. The only directed cycle is the central two-cycle. The diamond's same-color arcs prevent proper coloring.
+
+## 4. A cold nine-vertex integer influence of four
+
+The following different rooted DAG has exact integer influence four, rather than only a large mean. Its vertex IDs are 0,...,8, blue set {0,4,5,7,8}, and arc list
+
+    0->1,3; 1->6; 2->4; 3->2,7; 4->5; 7->8; 8->5.
+
+All other out-neighborhoods are empty. Write C for this game, with root 0. Literal Conway comparison yields C=2, C-0=-2, and the root move equals 1. These exact values are checked directly by the finite recursive game semantics in the Lean artifact, not by thermographic or floating-point estimation. The recursion uses the definition G<=H iff no Left option of G is >=H and no Right option of H is <=G; its fuel exceeds the total birthdays of the compared games. Thus the results certify true game-order equivalence. The root deletion difference is 4. The central duel on C and -C therefore gives temperature at least 4 directly from its literal numeric options.
+
+## 5. Formal evidence and next obligation
+
+[DegreeTwo17.lean](../sims/DegreeTwo17.lean) defines the literal finite game tree of induced directed deletion and executable Conway comparison. The four tree comparisons and two diamond comparisons, exact ten-vertex switch comparison, literal proper degree-two central graph and both residual lists, and integer thermal-intersection arithmetic are checked by kernel decide. The fuel bounds exceed the sum of game birthdays (literal graph games remove at least one vertex per move). Local Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true exits 0; all nineteen printed declarations (including the seven new diamond-parent and cold-four checks) depend on no axioms. The standard thermograph/cooling and game-order arguments in Section 1 are analytic; not an end-to-end Lean thermograph formalization.
 
 Next: classify/optimize binary rooted influence means and exploit more general directed sharing or same-color choices; a bound or unbounded construction at degree two remains open. The older degree-three exact-switch and degree-four proper acyclic families remain the established unboundedness routes. No independent review or external priority clearance is claimed here.
