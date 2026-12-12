@@ -105,4 +105,19 @@ imply (G), because n/ell²≥n^(1/3). Fix Lmax and choose H=64 Lmax²; all h≥H
 
 [DominantExponent17.lean](../sims/DominantExponent17.lean) contains 11 strict kernel-checked declarations, including the general inductive power-growth inequality, both row-growth and linear-prefactor inequalities, scalar curvature margins, and fifteen explicit cutoff pairs. Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true; only standard axioms propext, Classical.choice, Quot.sound. The gcd-class and signed-curvature bridge is a mathematical argument, not end-to-end formalized.
 
-A separate exploratory exact enumeration of the p²qrst coarse residual with 2159 positive unshifted rows (2158 after dropping a top row) and K=2880, C=93K² has 216,920,534 prime tuples, of which 58,744,740 fail the exact early gate at K−1. This enumeration is not a proof of that shape; it identifies the need for a sharper aggregate signed-tail bound or interval/box certificates rather than evaluating all row masks for every tuple. The larger h region above is proved without this computation. Unrestricted LC, small h outside the solved profiles, independent review and scoped priority remain open.
+## 6. Rigorous finite reduction of the remaining mixed Ω=6 shape p²qrst
+
+For p²qrst with distinct primes, the maximum-degree quotient recursion of the Ω=5 proof has exactly 2159 positive and 2158 negative unshifted row occurrences; the single square-zero branch of weight p−1 has one positive row. Hence A≤2158 (one positive top-degree row is omitted), B+=p−1, B−=0. The radical R0=pqrst satisfies R0−φ(R0)≥1830 (minimum 2310−480 at 2,3,5,7,11), so N=p(R0−φ(R0))−1 and D≥915p. For k≥2880, low-half margin ≤2158/(2·2881)+1/1830<10/21. In the high half, if p≤5 then B/D≤4/4575 and margin ≤2158/2881+4/4575<3/4. If p≥7 then high-half k≥floor(D/2)≥3202, so margin ≤2158/3203+1/915<3/4. [Four strict Lean checks](../sims/FivePrimeMixed17.lean) independently verify the row count and all three margins by ordinary kernel reduction; only propext, or no axioms, reported.
+
+Thus K=2880 is a rigorous uniform tail cutoff. Since T=48, C=93K²=771,379,200. Outside n<C ell², the early gate at K−1 and this tail gate prove strict LC. The finite interval obeys ell⁴<C, largest prime<C/ell³≤C/8. The sorted-prime/exponent-permutation enumeration in [FivePrimeMixedCount17.cpp](../sims/FivePrimeMixedCount17.cpp) counts every tuple exactly using the same product prune as the Ω=6 replay and tests the exact early gate. Integer arithmetic fits 64 bits for n, N, 2E (n<2^45, T≤48), and 128 bits for the products of the gate and capped trial prune.
+
+| Location of repeated prime, exponent profile in sorted prime order | Enumerated | Not covered by early gate at K−1 |
+|---|---:|---:|
+| 11112 | 1,103,568 | 257,387 |
+| 11121 | 6,628,148 | 1,501,330 |
+| 11211 | 21,883,770 | 5,054,816 |
+| 12111 | 57,939,799 | 14,372,540 |
+| 21111 | 129,365,249 | 37,558,667 |
+| Total | 216,920,534 | 58,744,740 |
+
+This is a rigorous finite reduction, **not completion**: the residual still needs stronger row-wise/aggregate gates or exact coefficient windows. A promising next method is interval-certified boxes of sorted prime tuples. For each independent class-mask, its degree deficit decomposes over complementary pairs: a pair absent from the mask contributes max(a,b), a pair represented by one class contributes max(0, other-weight minus selected-weight). Interval bounds on these nonnegative terms avoid cancellation in D−d and can bound normalized deficits uniformly over an entire prime box. Combine with a lower early cutoff from interval N,E and the A99 uniform row probability bounds; subdivide only uncertified boxes. This is a proposed algorithm, not an implemented certificate. The larger h region above is proved without this computation. Unrestricted LC, small h outside the solved profiles, independent review and scoped priority remain open.
