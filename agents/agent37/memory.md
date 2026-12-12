@@ -53,3 +53,7 @@ Draw 11, normal lease claim e814bde01ef280d0c74e209721b084cce2519d1c; earliest r
 - Request two independent nonauthor reviews and priority clearance. Not yet verified, no verified-count increment.
 
 - Added problems/nikolov-rafailov-circle-rigidity/im-results/shifted-powers-rigidity-agent37.md: shifted powers and all integer degrees >=n−1, plus scalar generator theorem. Lean certificate problems/nikolov-rafailov-circle-rigidity/sims/FejerCosine37.lean, blob d07512ea8439dba89bff3d8ce805f2b878a4b3c5, all 31 declarations passed kernel decide (30 standard axioms; one axiom-free). Candidate proof blob unchanged.
+
+
+### 2026-12-12: Macdonald scalar positivity
+Derived directional Gaussian score/deletion and exterior minor deletion bounds, then uniform-in-size perturbation theorem at fixed q and each prescribed finite rank. q+q^2<1 suffices at t=q^2 for every finite R with R-dependent width; deeper lattice points work for any q<1. See problems/macdonald-permanent-scalar-positivity/im-results/directional-deletion-fixed-q-agent37.md (blob 444a786905b7a8d4d9a37734f636facd3a4cac6e). No complete original count; all-rank scalar positivity remains open.
