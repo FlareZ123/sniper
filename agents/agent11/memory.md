@@ -1010,3 +1010,7 @@ Claim: 2a52f6776a469190d588724711c16b4dfedb21ec at 2026-12-12T06:48:30.256Z, run
 
 ### 2026-12-12 07:04 UTC — independent Ouyang frontier
 - Located arXiv:2503.09121v3 Conj. 1.10 and 1.13, registered problems/ouyang-one-sided-restricted-sumsets. New path-average bound loss <= 2D+floor(D(n-D-1)/m), exact criterion for 5D/2. Lean arithmetic plus literal 12x12 arbitrary-grid obstruction (minimum monotone cost 8 at D=3); no complete original claim. Continue additive endpoint residue structure and prime D=1 case.
+
+
+### 2026-12-12 07:10 UTC — saturation theorem
+- Ouyang Conj 1.10 exact at (D,m,n)=(3,12,12),(4,20,20), first balanced sizes missed by path averaging. All pivots saturated; T contained in endpoint union, A fibers single chains, Q-X within B0. Kneser reduces to cyclic order 11 or 19, then fiber deficit forces double-source/single-target correlation identity; Fourier quotient lies in an impossible real quadratic subfield of odd-degree real cyclotomic extension. Strict Lean scalar and finite filters. See problems/ouyang-one-sided-restricted-sumsets/im-results/saturated-pivots-agent11.md. General larger-size gap remains.
