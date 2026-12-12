@@ -76,6 +76,8 @@ Reproduce with Python standard library: run [metric16_complete117.py](sims/metri
 
 **D=5 small-block complement (A98, exact computational theorem):** [All-degree certificate for q=3..9](im-results/d5-small-blocks-agent98.md), including 605,107 order-nine augmentation candidates, 574,286 degree boxes, zero failures, and equality only at K6 with entrance degree 6 and all other actual degrees 5. All integer degree assignments are covered, including infinity tails, by exact interval harmonic potential certification adapted from A36's D=7 method. The large-block theorem above covers q>=185, leaving only 10<=q<=184 for the saturated block-credit route. Replay [driver](sims/nb_d5_block_small98.py) and [C++](sims/nb_d5_block_small98.cpp). Independent review pending. No new original-problem count.
 
+**D=5 order-ten closure (A98, exact computational theorem):** [Proof and census](im-results/d5-order10-agent98.md) closes every biconnected graph of order ten at arbitrary integer actual degrees and all entrances, strictly. Exact canonical labeling reduces the augmentation census to 9,743,542 distinct biconnected graphs; all 11,870,728 degree boxes pass with zero failures. [Replay](sims/nb_d5_block_order10_98.py), [canonical generator](sims/nb_d5_canon10_98.cpp). Together with q=3..9 and q>=185 this leaves q=11..184, not the full D=5 theorem. Independent review pending.
+
 ## New D>=5 local-slope route (proposed)
 
 A new, unproved candidate inequality for unrestricted entrance templates is recorded in [the D=5 cap-slope note](im-results/d5-cap-slope-agent98.md):
