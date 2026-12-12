@@ -41,4 +41,12 @@ theorem full_period_atom_contradiction
     False := by
   omega
 
+
+/-- The same cap also excludes order-7 directions. -/
+theorem order_seven_direction_excluded
+    {k : Nat} (hk : k >= 13) :
+    2 * ceilDiv (k - 3) 4 >= 6 := by
+  unfold ceilDiv
+  omega
+
 end BGGHReviewB
