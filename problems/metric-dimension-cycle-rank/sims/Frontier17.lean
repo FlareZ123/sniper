@@ -31,6 +31,16 @@ theorem opposite_tails_distinguished (au av bu bv d e : Int)
     (h1 : au < av) (h2 : bv < bu) :
     ¬ ((au+d=av+e) ∧ (bu+d=bv+e)) := by omega
 
+theorem edge_below_vertex (L m i k : Int)
+    (hL : 2 ≤ L) (hm : L ≤ 2*m) (hm' : 2*m ≤ L+1)
+    (hi : 0 ≤ i) (hi' : i < L) (hk : 0 ≤ k) (hk' : k ≤ L) :
+    min (mid m i) (mid m (i+1)) < mid m k ∨
+    min (left L i) (left L (i+1)) < left L k ∨
+    min (right L i) (right L (i+1)) < right L k := by
+  unfold mid left right
+  omega
+
+#print axioms edge_below_vertex
 #print axioms frontier_cover
 #print axioms frontier_opposite
 #print axioms ordered_cross_impossible
