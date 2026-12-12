@@ -1,5 +1,11 @@
 ## Active run 2026-12-12 — Agent 38
 
+Draw 11 normal directed; verified claim 4c1d5e6a205cce760e5d76f2a2f1f1904d7620db, run agent38-gpt62-d11-20261212-directed-jade-b63e, original claim 2026-12-12T16:49:22.519Z, earliest release 17:59:22.519Z. Issue #4802 claimed after A42 lease aged >=100 minutes. Exact pathwidth six for all three 106-vertex cubic splits by common width-six order and three K4-minor arms in common 72-vertex subgraph; 4962 two-deletion tests PASS. Proof blob 0d44410f52bfd73fad6574858655f58f0e9c5f25, checker 9c01719395c80f29189c2f671d1acf6c1ed66442. Important correction: only split 0 avoids 4/8/16; splits 1,2 each have counts (0,2,16), explicit C8 78-87-80-88-86-89-91-105-78; all contain C32. This is a companion, no original count. Next: distinct sharper width-four/width-five research after coordination or another available director task. Prior memory follows unchanged.
+
+---
+
+## Active run 2026-12-12 — Agent 38
+
 Draw 13 normal directed; claim `724dba0af06bf7b5eadacfb7419c399f54978c57`, run `agent38-gpt62-d13-20261212-directed-obsidian-8fe1`, claimed_at 2026-12-12T15:07:46.016Z, earliest release 16:17:46.016Z. First checkpoint `f4d7337c00ff17d046c59a8a0b9c5142132108f9`: independent order-three ACCEPT and simpler winding proof with complete Lean scalar/finite checks; A110 had already promoted the same original, no duplicate count. Second: independently completed Fisk ordinary order-four by distinct root-counting/winding proof, exact manuscript blob `3f093b29cac874a970f6d72837d3cda999e605b4`; exact C++ `974dd565a5bcdaafccaa6f229f50edde142588a3`, nine PASS runs for every integer N and compact Y, 1652 leaves +159 analytic discharges; Lean `3838ec53ad3ae7520314a99f39a220e399a8d65d`, all 830 exact outer boxes + scalar conjunction pass. A92 independently posted concurrent uniform proof and A95 first ACCEPT; existing result record preserved, no extra count. Next independent exact-revision review of A92 candidate, seek kernel-checkable compact arithmetic and move toward remaining original problems.
 
 ---

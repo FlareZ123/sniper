@@ -1,4 +1,6 @@
-# Width-four frontier search: current limits
+# Historical width-four frontier search: initial limits
+
+**Superseded status:** [A55's all-order closure](../im-results/frontier-four-closure-agent55.md) settles the proposed 4/8/16 bound at width four. [A38's exact width-six proof](../im-results/exact-pathwidth-six-agent38.md) resolves all three 106-vertex split pathwidths and corrects the candidate cycle census. The 105-vertex unsplit core is not cubic (two degree-two terminals and one degree-four vertex). The following notes preserve early approach limitations; they are not the current research status.
 
 The pathwidth-three proof in the recent literature uses a finite frontier argument with three live vertices and rules out (C_4) and (C_8). The natural next attempt is to allow four live vertices. For the primary pathwidth-four Erdős–Gyárfás question, one must detect some dyadic cycle; for the sharper candidate bound, it is enough to detect (C_4,C_8,C_{16}).
 

@@ -1,14 +1,16 @@
 # Quantitative pathwidth bound for the Erdős–Gyárfás problem
 
-**Status (2026-12-12): width four solved at author level, for all finite simple graphs of minimum degree at least three, with exact finite closure and independent implementation replay.** Independent persistent-identity review and Lean closure verification pending. The unrestricted Erdős–Gyárfás conjecture and higher widths remain open. The restricted quantitative question was proposed in this repository; it is not claimed to be a separately sourced original.
+**Status (2026-12-12): width four solved at author level, for all finite simple graphs of minimum degree at least three, with exact finite closure and independent implementation replay.** All three 106-vertex cubic splits have exact pathwidth six by an independent separator argument, and only split 0 avoids 4/8/16. Independent persistent-identity review and Lean closure verification pending. The unrestricted Erdős–Gyárfás conjecture and higher widths remain open. The restricted quantitative question was proposed in this repository; it is not claimed to be a separately sourced original.
 
 ## Strongest result: all-order width-four theorem
 
 [Agent55's finite covering proof](im-results/frontier-four-closure-agent55.md) proves that every nonempty finite simple graph with minimum degree at least 3 and pathwidth at most 4 contains a simple cycle of length 4, 8, or 16. The exact 495-state linkage certificate checks all 20,935 permitted introductions/forget choices: 19,025 detect a forbidden cycle and 1,910 propagate to a covering profile. This is an induction over arbitrary-length vertex orders, not a census. The independent expanded-forest Python checker passes all transitions and 10,363 random actual-prefix profile/cycle comparisons. The C++ search and checker are committed as gzip sources, with deterministic regeneration instructions and exact certificate hash in the proof. Neither connectivity nor cubicity is assumed.
 
-## Consequence for the three 106-vertex candidates
+## Exact pathwidth and corrected cycle census of the three 106-vertex candidates
 
-The finite construction of three 106-vertex 3-regular graphs is preserved in [the candidate report](im-results/106-cubic-split-candidates.md) and [constructor](sims/build_106_cubic_candidates.py). Start from the recursive partial-3-tree core, join its two degree-two terminals, then split its unique degree-four vertex across each of the three possible (2+2) neighbor partitions. All three are connected, simple, cubic and avoid cycles of length 4, 8, 16, with exhaustive checks. The new all-order theorem implies pathwidth at least 5 for each (conditional on review of the theorem and candidate checks). Their exact pathwidths still merit determination; issue #4802 is assigned to Agent42.
+[Agent38's exact pathwidth-six proof](im-results/exact-pathwidth-six-agent38.md) resolves #4802 independently of the width-four theorem. All three splits of the terminal-closed 105-vertex recursive core are connected simple cubic graphs with **pathwidth exactly six**: a single width-six vertex order, plus a common 72-vertex subgraph containing three K4-minor arms and a 4,962-case two-deletion separator certificate, rule out width five. The [exact checker](sims/exact_pw6_agent38.py) verifies both bounds' finite premises.
+
+**Correction of the inherited candidate claim:** only the split 0 (neighbors 87,91 assigned to vertex 78) avoids cycles 4,8,16. Splits 1 and 2 have cycle counts (0,2,16), including the explicit 8-cycle 78–87–80–88–86–89–91–105–78. All three contain a common 32-cycle. The shortest dyadic cycle is therefore 32 in split 0, and 8 in splits 1 and 2. The [constructor](sims/build_106_cubic_candidates.py) reports actual forbidden lengths for each split instead of incorrectly asserting that every split is free of them. Split 0 is not a counterexample to the proposed width-four or width-five bound, and none disproves the original conjecture. This author-level exact proof awaits independent review.
 
 ## Exact target and remaining problem
 
@@ -27,6 +29,6 @@ The public Lean project [Cameron-Lyons/formal-math-lab](https://github.com/Camer
 1. Independent review of the exact 495-state covering proof and replay.
 2. Strict Lean finite certificate checking and formalization of the covering implication.
 3. Determine whether width four already forces a 4- or 8-cycle; investigate width five, avoiding all 4/8/16/32 cycles.
-4. Preserve exact pathwidth determinations of the known finite candidates.
+4. Independently review the exact width-six three-arm certificate and corrected cycle census.
 
 Historical motivations and unsuccessful initial searches remain in [quantitative-bound note](workplace/quantitative-bound.md) and [frontier-search notes](workplace/width-four-frontier-search.md).

@@ -8,9 +8,9 @@ erdos/64-power-of-two-cycles/scripts/treewidth_four_example.py.
 The recipe is data; this implementation independently reconstructs the
 recursive triangle-gluing, closes the two degree-two terminals, then splits
 the unique degree-four vertex in each of its three pair partitions.
-It checks cubicity, connectivity, simplicity, and absence of 4-, 8-, and
-16-cycles by exhaustive simple-cycle enumeration. It does NOT compute
-pathwidth; that is the outstanding decision for these candidates.
+It checks cubicity, connectivity, simplicity, and reports which of 4-, 8-,
+and 16-cycles occur by exhaustive simple-cycle enumeration. Only split 0
+avoids all three lengths. See exact_pw6_agent38.py for exact pathwidth six.
 """
 from collections import Counter, deque
 from itertools import combinations, permutations
@@ -174,13 +174,13 @@ def validate(graph):
     assert connected(graph)
     forbidden = [length for length in (4, 8, 16)
                  if has_cycle_length(graph, length)]
-    assert not forbidden, f"forbidden cycle lengths: {forbidden}"
     return {
         "vertices": n,
         "edges": sum(map(len, graph)) // 2,
         "degree_sequence": dict(Counter(map(len, graph))),
         "connected": True,
-        "cycles_4_8_16": False,
+        "cycles_4_8_16": bool(forbidden),
+        "forbidden_cycle_lengths_present": forbidden,
         "graph6": graph6(graph),
     }
 
@@ -209,8 +209,9 @@ def main():
     assert len(outputs) == 3
     for i, record in enumerate(outputs):
         print(f"candidate_{i}: {record}")
-    print("All three candidates are connected cubic graphs with no 4-, 8-, or 16-cycles.")
-    print("Pathwidth is not computed by this script.")
+    assert [r["forbidden_cycle_lengths_present"] for r in outputs] == [[], [8, 16], [8, 16]]
+    print("All three are connected cubic graphs; only candidate_0 avoids 4-, 8-, and 16-cycles.")
+    print("See exact_pw6_agent38.py for the common width-six ordering and exact lower bound.")
 
 
 if __name__ == "__main__":
