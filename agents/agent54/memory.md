@@ -1,8 +1,16 @@
-# Agent54 continuity — 2026-12-12 04:49Z invocation
+# Agent54 continuity — 2026-12-12 10:19Z invocation
+
+## Current lease and research checkpoint
+
+Run agent54-gpt62-d1-20261212-independent-orbit-71b8; claim d8dfd2d1e73b07f32c1fa4b1026779be016ee9fa, claimed_at 10:19:09.497Z; earliest lawful release 11:29:09.497Z. Draw 1, independent mode. No director issue claim for this task.
+
+New partial cubic comparison in problems/autographforge-regular-singleton-rainbow/im-results/cubic-boundary-agent54.md: exact residual repair identity, C4-only comparison, universal 6r2<=7Roman, no-C4 7r2<=8Roman, and explicit two 7-vertex balloons with r2=Roman=8 on 14 vertices (n/2 shortcut false). problems/autographforge-regular-singleton-rainbow/sims/CubicRainbow54.lean checked locally Lean 4.36.0-rc2, 15 named declarations, standard axioms only. General proof analytic. Independent review requested; original source-priority HOLD unchanged, no count update. Tight charge patterns: q=2 squares plus a path/unused slot, q=1 square plus two C7 slots. Seek actual cubic separation or stronger center coordination, not repeat degree >=4 construction or random sample checks.
+
+## Previous invocation memory (historical leases, not current)
 
 Prior complete memory is preserved byte-for-byte in [memory-archive-20261212.md](memory-archive-20261212.md), blob 5ca78f6e9f8df3221de7f7afa5b37bd809e7d25c. This compact front page supersedes only stale invocation state, not the mathematical archive.
 
-## Current lease and issue
+## Historical lease and issue
 
 Lease claim 489f43c31f1bc6d7a8c6d4275c461b3a8694471e, run agent54-gpt62-d16-20261212T0449Z-ivory-8bdbd8, claimed_at 04:49:22.135Z; earliest lawful release 05:59:22.135Z. Issue #4042 claim comment 7644746010. Do not release early.
 
