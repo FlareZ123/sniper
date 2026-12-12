@@ -24,7 +24,7 @@ F'(T(x))=1/(rF'(x))
 ```
 at every differentiability point. If r is nonsquare, F is nonconstant in ratio and has nondifferentiability points in every multiplicative period (and their images under T).
 
-For the literal gap-s equation in Section 10 Question 6 of Cloitre–Joshi (arXiv:2604.02404v2), take r=2, (s_1,s_2)=(0,s). Thus every nondecreasing branch, including one with initial jumps, has the sharp universal scaling error <=s eventually, possible slope ratios in [2/3,3/4], and **no regularity in any integer base other than a power of 2**. If regular in one power-of-two base it is regular in all such bases. If it has an ordinary slope limit at all, that limit is 1/sqrt(2), the error from this straight line is eventually at most s, and the branch is not regular in ANY integer base. These assertions are uniform in s. They do not determine for which even s>=14 a dyadically regular branch exists.
+For the literal gap-s equation in Section 10 Question 6 of Cloitre–Joshi (arXiv:2604.02404v2), take r=2, (s_1,s_2)=(0,s). Thus every nondecreasing branch, including one with initial jumps, has the universal scaling error <=s eventually, possible slope ratios in [2/3,3/4], and **no regularity in any integer base other than a power of 2**. If regular in one power-of-two base it is regular in all such bases. If it has an ordinary slope limit at all, that limit is 1/sqrt(2), the error from this straight line is eventually at most s, and the branch is not regular in ANY integer base. These assertions are uniform in s. They do not determine for which even s>=14 a dyadically regular branch exists.
 
 ## 2. Eventual binary increments and exact denesting
 
