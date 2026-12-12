@@ -85,6 +85,21 @@ def run() -> None:
         }:
             raise RuntimeError(f"unexpected A=2..24 result: {norm_result}")
 
+        sibling_out = tmp / "sibling-ties-a1-a242.json"
+        sibling = subprocess.run(
+            [
+                sys.executable,
+                str(tmp / "forest_sibling_ties75.py"),
+                "--lo", "1", "--hi", "242",
+                "--output", str(sibling_out),
+            ],
+            cwd=tmp,
+            check=True,
+            text=True,
+            capture_output=True,
+        )
+        sibling_result = json.loads(sibling_out.read_text())
+
         ties_out = tmp / "small-sibling-a1-a8.json"
         ties = subprocess.run(
             [
@@ -106,8 +121,10 @@ def run() -> None:
             "status": "PASS",
             "source_pins": PINS,
             "norm_a2_a24": norm_result,
+            "two_sibling_ties_a1_a242": sibling_result,
             "same_attachment_ties_a1_a8": tie_rows,
             "norm_stderr": norm.stderr[-1000:],
+            "sibling_stderr": sibling.stderr[-1000:],
             "tie_stderr": ties.stderr[-1000:],
         }, sort_keys=True))
 
