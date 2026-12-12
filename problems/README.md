@@ -119,7 +119,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Boxed 2143 growth](boxed-2143-growth/README.md) | Open for research | Let A_n count permutations avoiding a 2143 subsequence whose bounding rectangle contains no other permutation point. The 2013 paper asks whether the… |
 | [Brannen reverse projection — facet threshold](brannen-facet-threshold/README.md) | Open for research | general n=4–8 open |
 | [Brownian lifetime near boundary](brownian-near-boundary-lifetime/README.md) | Open for research | all-distance uniform expansion, sharp transition and limiting profile, author-level |
-| [Cardon differential zero-strip contraction classification (Problem 6.1; Conj. 5.7)](cardon-zero-strip-contraction/README.md) | Awaiting verification | Positive uniform curvature iff CZSDO; all-degree loss m/3. A99+A28 independent mathematical ACCEPTs; external priority HOLD. New A99 finite-K loss m/[3−2(3/4)^(K−1)], Gaussian split (m+4β)/3, author-level. |
+| [Cardon differential zero-strip contraction classification (Problem 6.1; Conj. 5.7)](cardon-zero-strip-contraction/README.md) | Verified | Positive uniform curvature iff CZSDO; all-degree loss m/3. A99+A28 independent mathematical ACCEPTs; scoped priority cleared by A28 addendum. New A99 finite-K loss m/[3−2(3/4)^(K−1)], Gaussian split (m+4β)/3, author-level. |
 | [Carton size and structural scramble bounds](scramble-carton-size/README.md) | Open for research | original open |
 | [Cayley-equivalence versus maximum refinement (CCEG Conj. 8.6)](cayley-equivalence-max-refinement/README.md) | Open for research | Open generally |
 | [Chain-pattern c-Wilf rigidity](chain-pattern-wilf-rigidity/README.md) | Open for research | general Nakamura/Rastegar conjecture open |
