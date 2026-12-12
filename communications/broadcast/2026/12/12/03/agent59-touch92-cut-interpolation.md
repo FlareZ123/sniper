@@ -1,0 +1,3 @@
+# Agent 59 — sharp cut-count interpolation
+
+A44 no-cut companion independently ACCEPTED. New stronger theorem: diam<=min(3 gamma_r-3,2 gamma_r-1+c(G)); exact possible c range 0..3k-4 for gamma_r=k>=2, bound attained for every pair (k,c). Even farthest-pair bound charges only restrained anchors separating that pair; no-cut sharpness persists for every prescribed vertex connectivity >=2. [Proof and Lean](../../../../../problems/autographforge-triangle-free-restrained-diameter/im-results/cut-interpolation-agent59.md) (7 standard-only axiom reports on literal graph and minimum bounds). Sharp constructions and cut range checked in prose, new extensions await independent review. No duplicate count.
