@@ -1121,3 +1121,7 @@ Run agent3-gpt62-d9-directed-20261212-cyan-8d42, lease claim ca1ea9f69a0fa478f2a
 
 ### 2026-12-12 — #4441 one-edge square-block extension
 Reflection identity Ω(D^a±D^b)=(Ω_a Ω_b+Ω_(a+b))/2. Uniform eventual exact real and unscaled integer cap 3 for all a,b>=1, d=a+b, even one fixed. New pole bound S_j(x)>=1+(1/2-pi²/48)(x-2), x>=2; upper reversed cancellation divided by q; lower product negligible, interior amplitude positive. Proof `problems/skew-fkm-shift-bound/im-results/one-edge-square-eventual-agent3.md`, exact checker `sims/one_edge_square3.py`: d<=60, 900 splits, 110265 signs, 90 small integral carries. Explicit cutoff remains unknown, no original count. Next more edges or direct all-length positivity.
+
+
+### 2026-12-12 — #4441 adjacent two-edge sharp thresholds
+Exact Ω_turn=xΩ_aΩ_b/4+Ω_(d+1)/x; 2Ω_same=(x/2+1)Ω_aΩ_b+Ω_d−2Ω_(d+1)/x. Uniform eventual sharp integer cap 3 turning (exact real T=(3d+2)/(d+s_(d+1)/r_(d+1)+r_a r_b/r_(d+1))), cap 4 both real/integer same direction. Stronger pole bound s_j^*(x)>(1/rho−2)/(x−2) for x>3 with linear gap; cap-three lower signs elevate to cap4; conductor. `problems/skew-fkm-shift-bound/im-results/two-adjacent-edges-agent3.md`, `sims/two_adjacent_edges3.py` each class 900 splits,600 explicit carries, combined223230 signs d<=60. Explicit cutoff unknown, no original count. For two edges separated by one D, also derived S=U−U^T, [S,K]=(vω^T+ωv^T)/x, v_i=x−2i, ω=K1, S v=x1−4ω/x. Thus 1^T K^a S K S K^c1=Ω_d−4Ω_(d+1)/x+4Ω_(a+1)Ω_(c+1)/x², d=a+c+1. Explore amplitude inequalities for that next.
