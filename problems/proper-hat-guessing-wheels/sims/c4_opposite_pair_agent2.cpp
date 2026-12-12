@@ -1,0 +1,8 @@
+// Exact pairing of overload patterns emitted by c4_opposite_pack_agent2.cpp 15.
+// The common diagonal rectangle is normalized by its four label categories.
+#include <bits/stdc++.h>
+using namespace std;using U=uint64_t;struct P{U O,M;bool operator<(const P&b)const{return tie(O,M)<tie(b.O,b.M);}};
+int pc(U x){return __builtin_popcountll(x);}U perm(U m,const array<int,49>&p){U z=0;for(;m;m&=m-1)z|=1ull<<p[__builtin_ctzll(m)];return z;}
+vector<array<int,49>> perms(int t){array<int,7>p; iota(p.begin(),p.end(),0);vector<array<int,49>>out;int sizes[]={3+t,2-t,2-t,t},cat[7],i=0;for(int j=0;j<4;j++)for(int k=0;k<sizes[j];k++)cat[i++]=j;do{bool ok=true;for(int a=0;a<7;a++)if(cat[a]!=cat[p[a]])ok=false;if(ok){array<int,49>a;for(int b=0;b<7;b++)for(int d=0;d<7;d++)a[7*b+d]=7*p[b]+p[d];out.push_back(a);}}while(next_permutation(p.begin(),p.end()));return out;}
+U diag(int t){int both=3+t,only=2-t;U D=0;for(int b=0;b<7;b++)for(int d=0;d<7;d++)if(b<5&&(d<both||(d>=5&&d<5+only)))D|=1ull<<(7*b+d);assert(pc(D)==25);return D;}
+int main(int argc,char**argv){vector<P>pat[3][16];int t,k;U O,M;while(cin>>t>>k>>O>>M)pat[t][k].push_back({O,M});int k1=atoi(argv[1]),k2=atoi(argv[2]);for(int t=0;t<3;t++){auto ps=perms(t);U D=diag(t);set<P>exp;for(auto q:pat[t][k2])for(auto p:ps)exp.insert({perm(q.O,p),perm(q.M,p)});vector<P>v(exp.begin(),exp.end());int best=99;P bp,bq;long long tests=0;for(auto p:pat[t][k1])for(auto q:v){int e=pc(D&~(p.O|q.O));if(e>=best)continue;e+=pc((p.O&q.M)|(q.O&p.M));tests++;if(e<best){best=e;bp=p;bq=q;}}cout<<"t="<<t<<" reps="<<pat[t][k1].size()<<" expanded="<<v.size()<<" minExtra="<<best<<" tested="<<tests<<"\n";if(best<99)cout<<bp.O<<" "<<bp.M<<" "<<bq.O<<" "<<bq.M<<"\n";}}
