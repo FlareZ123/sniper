@@ -57,7 +57,39 @@ def channels(mask,vs,R):
         A.extend([E,T])
     return np.array(A).T
 
+def residual_conflicts(q,vs,R,cap=729):
+    """Add exact canceled-histogram nogoods on small slice domains.
+
+    All singleton colors are unit clauses of the support table. For each
+    conflict, cancel shared views, then enumerate the residual color domains
+    only if their product is bounded. An equal-histogram assignment is
+    forbidden by its nonsingleton literals. This is a consequence of the
+    full model and the unary slice restrictions, not a heuristic cut.
+    """
+    from geometry107 import PR
+    from collections import defaultdict
+    D={int(v):tuple(sorted(set(map(int,R[:,i])))) for i,v in enumerate(vs)}
+    for v in range(100):D.setdefault(v,(0,1,2))
+    n0=len(q.cl)
+    for L,B in PR:
+        fields=L+B
+        cost=1
+        for v in fields:cost*=len(D[v])
+        if cost>cap:continue
+        side=[]
+        for F in (L,B):
+            hmap=defaultdict(list)
+            for w in itertools.product(*(D[v] for v in F)):
+                h=count(list(w))
+                hmap[h].append(tuple(-q.x(v,c) for v,c in zip(F,w) if len(D[v])>1))
+            side.append(hmap)
+        for h in sorted(side[0].keys() & side[1].keys()):
+            for x in side[0][h]:
+                for y in side[1][h]:q.add(*x,*y)
+    return len(q.cl)-n0
+
 def table_formula(mask,o,vs,R,ids,C,mode):
+    cuts=mode.startswith('cut-');coremode=mode.removeprefix('cut-')
     marks,wi,roots=geom(mask);trans.MARKS=marks;trans.WI=wi
     q=trans.CNF().build(int(o))
     ix={int(v):i for i,v in enumerate(vs)}
@@ -90,7 +122,7 @@ def table_formula(mask,o,vs,R,ids,C,mode):
             for y in B:
                 by=bits.get(y,0)
                 if by and by!=universe and not bx&by:q.add(-x,-y)
-    if mode=='factor':
+    if coremode=='factor':
         sel=[q.var() for r in rows];q.add(*sel)
         support={}
         for i,(s,row) in enumerate(zip(sel,rows)):
@@ -102,7 +134,7 @@ def table_formula(mask,o,vs,R,ids,C,mode):
         for D in domains:
             for x in D:
                 if x in support and bits[x]!=universe:q.add(-x,*support[x])
-    elif mode!='pair':raise ValueError(mode)
+    elif coremode!='pair':raise ValueError(mode)
     # A row plus its own selector satisfies every restriction, independently
     # of whether any row has a completion. Pair mode need not be exact.
     for cl in q.cl[start:]:
@@ -110,6 +142,7 @@ def table_formula(mask,o,vs,R,ids,C,mode):
         for x in cl:
             b=bits.get(abs(x),0);truth|=b if x>0 else universe^b
         assert truth==universe,cl
+    if cuts:residual_conflicts(q,vs,R)
     return q,len(roots)
 
 def prepare(mask,out):
@@ -186,11 +219,12 @@ def run_mask(mask,args):
     print('TASKS',mask,len(tasks),'shard',args.shard,'of',args.shards,'selected',len(chosen),'rows',sum(b-a for _,a,b in chosen),flush=True)
     def solve(o,a,b,mode):
         if certify(mask,o,a,b,vs,groups,mode,args):return b-a
-        if mode=='pair' and b-a<=args.chunk//2:
-            if certify(mask,o,a,b,vs,groups,'factor',args):return b-a
+        factor='cut-factor' if mode.startswith('cut-') else 'factor'
+        if mode.endswith('pair') and b-a<=args.chunk//2:
+            if certify(mask,o,a,b,vs,groups,factor,args):return b-a
         if b-a<=1:return 0
         m=(a+b)//2
-        return solve(o,a,m,'factor')+solve(o,m,b,'factor')
+        return solve(o,a,m,factor)+solve(o,m,b,factor)
     done=0
     for o,a,b in chosen:done+=solve(o,a,b,args.mode)
     print('SHARD_COMPLETE',mask,args.shard,'checked',done,'assigned',sum(b-a for _,a,b in chosen),flush=True)
@@ -202,7 +236,7 @@ def main():
     p.add_argument('--shard',type=int,required=True);p.add_argument('--shards',type=int,required=True)
     p.add_argument('--chunk',type=int,default=800);p.add_argument('--seconds',type=int,default=45)
     p.add_argument('--max-tasks',type=int,default=0)
-    p.add_argument('--mode',choices=['pair','factor'],default='pair')
+    p.add_argument('--mode',choices=['pair','factor','cut-pair','cut-factor'],default='pair')
     p.add_argument('--cadical',default='cadical');p.add_argument('--checker',required=True)
     p.add_argument('--replay',type=Path)
     a=p.parse_args();assert 0<=a.shard<a.shards and a.chunk>0 and a.seconds>0
