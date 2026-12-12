@@ -66,4 +66,7 @@ jobs:
               E.clear()
               if ok and A==b-1:break
           print("FINAL",n,"gaps",bad,flush=True)
+          if n==33 and 7 in bad:
+              import pair_star_anchor_agent23 as P
+              P.diagnostic(n,7)
           PY
