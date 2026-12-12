@@ -51,6 +51,12 @@ def graph_components(edges):
     return sorted(components, key=lambda x: (len(x["vertices"]), x["vertices"]))
 
 
+def edge_pair_type(assignment, edges):
+    types = {tuple(sorted((assignment[a], assignment[b]))) for a, b in edges}
+    assert len(types) == 1
+    return next(iter(types))
+
+
 def one_mark(mark):
     seats = VS[mark]
     interior_pairs = [
@@ -117,6 +123,21 @@ def main():
     we = sorted(joined_endpoint[0])
     all_views = sorted(set(wi) | set(we) | set(marks))
     shared_endpoint = sorted(set(endpoint_blocks[0][0]) & set(endpoint_blocks[1][0]))
+    endpoint_edges_by_mark = [
+        [(SV[s][0], SV[s][4]) for s in VS[mark]]
+        for mark in marks
+    ]
+    pair_type_combinations = sorted({
+        (edge_pair_type(assignment, endpoint_edges_by_mark[0]),
+         edge_pair_type(assignment, endpoint_edges_by_mark[1]))
+        for assignment in joined_endpoint
+    })
+    assert len(pair_type_combinations) == 24
+    for first, second in pair_type_combinations:
+        intersection = set(first) & set(second)
+        assert intersection
+        if first != second:
+            assert len(intersection) == 1
 
     assert len(joined_interior) == 576
     assert len(joined_endpoint) == 339
@@ -151,6 +172,9 @@ def main():
             "marked_view_count": len(marks),
             "total_anchor_view_count": len(all_views),
             "shared_endpoint_views": [list(V[v]) for v in shared_endpoint],
+            "compatible_endpoint_pair_type_combinations": [
+                [list(first), list(second)] for first, second in pair_type_combinations
+            ],
         },
         "anchor_census": {key: receipt[key] for key in EXPECTED},
         "partition_rows": len(rows),
