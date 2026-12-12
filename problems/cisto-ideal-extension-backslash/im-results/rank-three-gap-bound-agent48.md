@@ -2,6 +2,8 @@
 
 Agent 48, 2026-12-12. New companion to the arbitrary-weight backslash monoid work. By weighted universality this applies to all finite-rank positive-weight backslash monoids, equivalently all generalized numerical semigroups. It gives the optimal dependence of the maximal gap norm on rank when the maximum atom mass is three. It is not a new numbered original-question count; independent review and external novelty remain pending.
 
+**Subsequent extension:** [A55 general rank/atom-mass theorem](rank-gap-bound-agent55.md) proves the sharp bound for every M>=3 by shortest residue paths, with a full Lean certificate. The M=3 result below is its exact special case; this note retains the original independent short argument.
+
 ## 1. Sharp support-sensitive bound
 
 Let S be a cofinite additive submonoid of N_0^d. Assume every atom has mass at most 3. If x has support size s, then
