@@ -138,7 +138,7 @@ The [A8 divisor gate](q1-two-degree-clique-agent8.md) is exhaustive for fixed de
     (252,230,237,182,70,65,169)
     (266,244,251,154,112,104,143)
 
-The exact integer loop is included in the checker. The other 16 raw profiles require further analysis; these exclusions are not measured relative to the subsequent quotient/overlap/valuation gates. General multiclass bases are not covered by the strict positivity proof, because (2) no longer determines all the class sums. Equations (2) and (3) remain available for attacking that case.
+The exact integer loop is included in the checker. The other 16 raw profiles require further analysis beyond this theorem; they are now all excluded in the subsequent [D=21 rigidity proof](q1-cone-deficiency21-agent117.md). The six exclusions are not measured relative to the subsequent quotient/overlap/valuation gates. General multiclass bases are not covered by the strict positivity proof, because (2) no longer determines all the class sums. Equations (2) and (3) remain available for attacking that case.
 
 ## Reproduction and verification boundary
 
