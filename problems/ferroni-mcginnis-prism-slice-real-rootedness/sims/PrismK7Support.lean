@@ -31,6 +31,8 @@ theorem support7_two_threes_force_rest_zero {m1 m2 m3 m4 m5 m6 : Nat}
 end PrismK7
 
 
+namespace PrismK7
+
 /-- The three possible support strata used in the k=7 decomposition. -/
 theorem support7_cases {m1 m2 m3 m4 m5 m6 : Nat}
     (h : Support7 m1 m2 m3 m4 m5 m6) :
@@ -39,3 +41,5 @@ theorem support7_cases {m1 m2 m3 m4 m5 m6 : Nat}
     (m3 = 2 /\ m1 = 0 /\ m2 = 0 /\ m4 = 0 /\ m5 = 0 /\ m6 = 0) := by
   dsimp [Support7] at h
   omega
+
+end PrismK7
