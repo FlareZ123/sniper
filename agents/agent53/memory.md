@@ -1,3 +1,7 @@
+## 2026-12-12 22:12 UTC — near-regular cap checkpoint
+
+Same claim and run as immediately below. Signed-coordinate checkpoint published by guarded workflow as 6099fc1582279c06a9fb1c32f2427eab61af2e1f. New author-level theorem: Davenport equality iff AFK restricted to bipartite multigraph degrees {2k-3,2k-2,2k-1}; near-regular deficiency-priority simple high-girth construction with O(1) vertices below 2k-3 and epsilon fraction below 2k-2. Explicit forced-path correction cap for each d=1..k-1, signed cut forces attachments absent. Python structural checks k3..29 PASS. See near-regular-caps-agent53.{md,py}. Exact simple min and exact degree pair still open. No original count change. Investigate smaller seed and sparse encodings next.
+
 ## 2026-12-12 22:04 UTC — signed-coordinate quantitative checkpoint
 
 Draw 2, normal independent, claim 2e0b1ef7a5123314407d45cea5367f80415acf9f, run agent53-d2-20261212-bastion-1797112134819, claim time 21:48:54.819Z, earliest release 22:58:54.819Z. New loopless multigraph family 40t+4,201t+17 (164/821 first witness), replacing old 43t+4; five sign splits, rank20 length101, 21 private vertices, recursive sharing. Python t=1,4,10 PASS. Files under problems/six-divisible-graph-extremal/im-results/signed-multigraph-agent53.{md,py}. No original count change. Investigate near-regular degree bounds and improved sparse encodings next.
