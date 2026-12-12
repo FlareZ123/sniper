@@ -1,3 +1,6 @@
+## 2026-12-12T19:07:36.807Z — Q4.2 reproducible checks
+- Published proof at f680c32569675150d1c57223b9464351763451dc, exact blob 82233c9773b0004a3b6e1fe3b979be7592dd5da6. Lean 4.36.0-rc2 checked 11 named elementary lemmas (only standard axiom dependencies), exact file e25b711dd0a85bb3b6e970d0f89bec69acf0f57c. Exact subset ranks on 1,172 nonuniform simple matroids, 10,108 endpoint coefficient comparisons: 672 forbidden-restriction passes, 76 failures, all assertions pass. Script 7516c72e31b2041e4ca222c907419324734b044a; source and limits in problems/liu-yang-guan-tutte-bound/im-results/checks-agent45.md.
+
 ## 2026-12-12T19:03:28.903Z — complete new Q4.2 candidate
 - Liu–Yang–Guan (2026), arXiv:2610.34985, Q4.2: exact necessary/sufficient b >= min(c_g,n-r), where b is smallest broken-circuit count. Excluded U_(g-1,g+1) restriction iff b<c_g, so threshold b>=n-r. Complete proof problems/liu-yang-guan-tutte-bound/im-results/proof-agent45.md, blob 82233c9773b0004a3b6e1fe3b979be7592dd5da6; new candidate only, two reviews/priority pending. CM h-vectors, Artinian monomial shadow, exact boundary terms; source PDF text checked (image unavailable). Proceed to Lean elementary shadow, exact diagnostics, and investigate distinct Q1.6 source boundary inconsistency.
 
