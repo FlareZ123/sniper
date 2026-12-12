@@ -17,7 +17,7 @@ This is an established partial reduction, **not** a complete solution. Full proo
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 192 |
+| Complete candidates awaiting verification | 193 |
 | Internally verified solutions | 1082 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)

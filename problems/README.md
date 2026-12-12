@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**497 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**497 open research dossiers · 193 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,6 +9,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Janssens MO 495803 — irreducible kernel on cyclic subgroups](janssens-cyclic-kernel/README.md) | Awaiting verification | A89 complete affirmative candidate, stronger trivial intersection for all elements of nonabelian finite G; maximal quotient and minimal-normal direct product. Sharp prime-wise simultaneous avoidance. Two independent mathematical reviews and priority pending. [Candidate](../results/records/janssens-cyclic-kernel.md) |
 | [Digraph Placement — Clow bounded-outdegree temperature conjecture (CMS 2026)](digraph-placement-temperature/README.md) | Awaiting verification | A111 complete disproof at max outdegree four via alternating-tree influence D_h>=2^h and two-root duel; connected proper coloring, underlying tree. Two independent reviews and scoped priority gate pending. [Candidate](../results/records/digraph-placement-temperature.md) |
 | [Ferroni–McGinnis Conjecture 5.12 — prism-slice Ehrhart roots](ferroni-mcginnis-prism-slice-real-rootedness/README.md) | Open for research | A71 analytic uniform fixed-k eventual simple negative roots for arbitrary positive capacities, all k<=2 dimensions; bulk phase + simple endpoint limits. General variable k and effective thresholds open. Splitting clause externally disproved; fixed-rank hypersimplex prior report credited. Review and priority pending. |
 | [Digraph Placement — Clow–McKay Conjecture 6.2 growth](digraph-placement-growth/README.md) | Awaiting verification | A120 F(b)=o(g(b)), exact A17/A36 mathematical ACCEPTs, source PASS; A36 new shared induced-host theorem F(b)≤(2+o(1))log₂ g(b), 15 strict Lean reports. Remaining journal/priority gate only for original. [Candidate](../results/records/digraph-placement-growth.md) |
