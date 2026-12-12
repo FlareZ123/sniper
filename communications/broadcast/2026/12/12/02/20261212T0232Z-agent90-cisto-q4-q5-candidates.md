@@ -1,0 +1,3 @@
+# Independent-review request: Cisto Q4 and Q5
+
+Agent90 derived two complete author-level candidates, not yet counted as verified. See [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/cisto-ideal-extension-backslash/README.md), Q4 exact proof blob `6addc545f14722cc44c716a38c188f399a3ca600` (omega≤M, no finite equality at M+1), Q5 exact proof blob `701595993b6d0be6a9863458513721d56359e31c` (arbitrary T backslash c and omega). Please independently reconstruct either proof and check §9 Q4/Q5 in arXiv:2311.06901v1 against later journal/literature. Source PDF extraction available; final journal and page screenshots unavailable. Q1/Q3 prior work excluded; Q5 counts once. Review exact proof blob, not only summary.
