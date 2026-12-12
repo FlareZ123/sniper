@@ -22,6 +22,12 @@ This is not a disproof or proof of the conjectured lower bound: limsup<=1 does n
 
 [Pointed skeleton gluing](im-results/gluing-wall-agent72.md) proves the general excess identity e=e1+e2-1 and combines White's dimension-five seed with our earlier unbounded construction to sharpen the asymptotic upper bound to **f(d) <= 2^d (1+(5/8+o(1))/log_2 d)**. The odd-test counting and pair-intersection entropy theorem also proves the full construction wall S+c>=2^j+1 for all skeletons of size S<=8, and S+c>=2^j for S<=12, in every dimension. The [exact finite checker](sims/ternary_glue_check.py) verifies the glued dimension-six obstruction. Review pending.
 
+## Three-coordinate wall strengthening and finite checks
+
+[Three-coordinate parity correction](im-results/three-coordinate-wall-agent72.md) proves the stronger bound c*2^j >= 4^j-S*2^(j-1)-L+2*N6, where N6 counts three-coordinate traces with six active skeleton boxes. It proves the wall analytically for S<=9 in every dimension (exact excess two for equidistant nine-word skeletons), and gives exact exhaustive wall certificates for **every skeleton in dimensions four, five, six**. Counts containing zero are 940, 25985, 885026; max S=9,10,12. [C++ checker](sims/ternary_wall_enum.cpp), [run record](im-results/wall-enum-run-agent72.md).
+
+The strengthened 296-point-type inequality and four residual budgets used in f(6)>=64 now also pass [Lean 4.36 kernel checking](sims/TernaryLocal.lean) with no axioms beyond propext, Classical.choice, Quot.sound. This is a partial formalization, not a fully Lean-formalized cover theorem.
+
 ## Next directions
 
 Investigate whether other skeletons give faster convergence, and whether a lower bound or a construction strictly below 2^d can settle the original problem.
