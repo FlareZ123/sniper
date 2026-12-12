@@ -31,7 +31,7 @@ For each integer (k), breadth-first search starts at the empty set and adds one 
 
 The verifier uses an incremental boundary update: adding (v) can only change boundary membership for (v) and its already-processed neighbors. It also independently checks connectedness, 3-regularity, absence of (C_4,C_8), and existence of (C_{16}).
 
-Run from this directory's parent with:
+Run from the problem directory with:
 
 ```bash
 python3 sims/verify_pathwidth_census.py
