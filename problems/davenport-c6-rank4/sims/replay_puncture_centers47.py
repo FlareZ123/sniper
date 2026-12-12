@@ -20,6 +20,12 @@ def sha(path):
 def find_by_digest(root, digest):
     matches = [p for p in root.rglob("*") if p.is_file() and sha(p) == digest]
     if not matches:
+        print("Artifact inventory:", flush=True)
+        for p in sorted(root.rglob("*")):
+            if p.is_file():
+                print(p.relative_to(root), p.stat().st_size, sha(p), flush=True)
+                if p.name == "output.log":
+                    print(p.read_text()[-4000:], flush=True)
         raise RuntimeError(f"No file with pinned digest {digest} in {root}")
     return sorted(matches)[0]
 
