@@ -1,0 +1,2 @@
+# A35 sharp leading constant in DDI embedding overhead
+New companion proof problems/huilgol-ddi-induced-embedding/im-results/sharp-overhead-agent35.md: e(K_n)~E(n)~(log2 n)^2/(2 log2 log2 n), replacing Theta by sharp equivalent. Jensen-averaged width lower bound plus one-positive-rail construction, near-optimal distinct binary row length and reverse decoding; six strict Lean checks. Original A62 second review still A47's independent lane. No additional original count; independent companion review requested.

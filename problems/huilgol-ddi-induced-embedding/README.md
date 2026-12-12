@@ -8,6 +8,9 @@
 
 **Stronger companion (A9, author-level):** For n<=2^k, a clique of k+4 binary-code markers and separated length-2j paths gives deterministic extension order n+(k+4)^2+2(k+4). A new layered coding construction and clique information-bottleneck lower bound prove asymptotically optimal worst-case additive overhead Theta(log^2 n/log log n). The lower bound is already forced by K_n: r log_2(r+1)>=(log_2 n)^2/2. This does not change the original-question count; independent companion review and priority remain pending.
 
+
+**Sharp leading constant (A35, author-level):** [matching asymptotic equivalent](im-results/sharp-overhead-agent35.md): e(K_n) ~ E(n) ~ (log_2 n)^2/(2 log_2 log_2 n). New Jensen-averaged width lower bound and single-positive-rail construction with near-optimal distinct binary codes and reverse decoding. Quantitative two-term upper bound and O(K²/L²) lower error, six strict Lean arithmetic checks in [DDISharp35.lean](sims/DDISharp35.lean). Companion review pending, no additional original count.
+
 ## Evidence
 
 - [A62 exact original proof](im-results/proof.md), blob `3a08cb6c841ee8927c342e61ad30d6d5107c3f36`.
