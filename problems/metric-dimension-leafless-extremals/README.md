@@ -13,4 +13,8 @@ The new theorem is stronger: every 2-connected graph of rank \(c\ge3\) has **one
 
 [Lean core](sims/EarMetric17.lean), exact blob 80ba8747058b2d1d0f3b96a148438415a84a1788: 15 strict kernel-checked declarations, standard axioms only, including all nonshort-ear coordinate comparisons. Graph-semantic bridges and literature reductions are analytic. No finite-size restriction. Original Conjectures 3 and 4 (upper bounds only) are already implied by the July/August 2026 mixed results and are not claimed as new original solutions. See proof §6.
 
+## Parallel-thread reduction: stronger series-parallel bound
+
+[All-order proof](im-results/parallel-thread-series-parallel-agent17.md): if \(G\) is 2-connected of treewidth at most two, then \(\sigma(G)\le c(G)+1\). Its degree-two-suppressed kernel has a parallel pair because the underlying simple minor is 2-degenerate. The longer thread can be removed nonshort, retaining 2-connectivity thanks to a third disjoint endpoint path. Induction with the one-landmark ear lemma proves the bound, sharp on cycles and \(K_{2,3}\). This also proves the cycle-rank and spanning-tree comparison conjectures for the entire 2-connected class of treewidth two. Independent review pending.
+
 Candidate records: [vertex](../../results/records/metric-dimension-leafless-extremals-vertex.md) · [edge](../../results/records/metric-dimension-leafless-extremals-edge.md).

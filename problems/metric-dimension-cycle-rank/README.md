@@ -31,4 +31,6 @@ The new ingredient is that every cycle made entirely of subdivided kernel edges 
 
 The new [leafless extremal theorem](../metric-dimension-leafless-extremals/README.md) gives \(\dim,\operatorname{edim}\le2c-2\) for 2-connected \(c\ge3\), using a simultaneous resolving set. Thus the original conjecture, also with edge dimension, holds for such graphs if \(Z\ge c-2\), which includes \(c_L\ge c-3\). For all connected leafless noncycles the older bound \(2c-1\), now implied by the 2026 mixed results, gives the conjecture if \(Z\ge c-1\), including \(c_L\ge c-2\).
 
+The [parallel-thread reduction](../metric-dimension-leafless-extremals/im-results/parallel-thread-series-parallel-agent17.md) proves the stronger bound \(\max(\dim,\operatorname{edim})\le c+1\) for every 2-connected graph of treewidth at most two, so the original conjecture holds on that whole class regardless of \(Z,c_L\). It also establishes the stronger Bousquet et al. spanning-tree comparison on that class.
+
 **Next obligation:** handle mixed kernels with unsubdivided nonbridge edges, especially small \(Z(G)\) relative to \(c(G)\); test whether every zero forcing set can be augmented by at most one landmark per feedback edge. Full conjecture remains open. Independent proof and scoped-priority reviews needed.
