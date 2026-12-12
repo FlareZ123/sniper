@@ -27,7 +27,8 @@ async function runTests(broadcastPath, communicationWindow) {
     [h(32)]: [dir("01",33)], [h(33)]: [dir("00",34)],
     [h(34)]: [msg("wrong-root-split.md",111), msg("ignore.md",112,"120000")],
     [h(40)]: [dir("broadcast",41)],
-    [h(41)]: [msg("old-agent49.md",122), msg("old-agent8.md",123), msg("new-agent36.md",124)]
+    [h(41)]: [msg("old-agent49.md",122), msg("old-agent8.md",123), msg("new-agent36.md",124), dir("2026-11-25",42)],
+    [h(42)]: [dir("03",43)], [h(43)]: [msg("old-nested-agent120.md",125),msg("symlink.md",126,"120000")]
   };
   const calls = [];
   const client = {mcp__GitHub__fetch: async ({url}) => {
@@ -87,7 +88,35 @@ async function runTests(broadcastPath, communicationWindow) {
   const rootFilter = await communicationWindow({scope:"misrouted-flat",terms:["C5","review"]},client,()=>now);
   eq(rootFilter.rows.map(x=>[x.path,x.blob]),[["communications/stray-c5-review.md",h(120)]]);
   eq(rootFilter.rootLayout.unexpectedCount,3);
+  const beforeNested = calls.length;
+  const nested = await communicationWindow({scope:"misrouted-nested",limit:3},client,()=>now);
+  eq(nested.rows.map(x=>x.path),["broadcast/2026/12/01/00/wrong-root-split.md","broadcasts/2026-11-30/23/previous-hour-review.md","broadcasts/2026-12-01/00/wrong-root-review.md"]);
+  eq(nested.page.total,5); eq(nested.page.nextOffset,3); eq(nested.skippedCount,2);
+  eq(nested.nestedScan.roots.map(r=>[r.path,r.exists,r.eligibleChildren]),[["broadcast",true,1],["broadcasts",true,2],["agents/broadcast",true,1],["communications/broadcast",true,1]]);
+  const nestedPage = await communicationWindow({scope:"misrouted-nested",revision:nested.revision,asOf:nested.asOf,offset:3},client,()=>now+86400000);
+  eq(nestedPage.rows.map(x=>[x.path,x.blob]),[["agents/broadcast/2026-11-25/03/old-nested-agent120.md",h(125)],["communications/broadcast/2026-12-01/00/wrong-canonical-date.md",h(108)]]);
+  eq(nestedPage.page.nextOffset,null);
+  eq(calls.slice(beforeNested).some(u=>u.endsWith("/"+h(4)) || u.endsWith("/"+h(11))),false);
+  eq(calls.slice(beforeNested).some(u=>u.includes("recursive")),false);
+  const nestedFilter = await communicationWindow({scope:"misrouted-nested",terms:["OLD","agent120"]},client,()=>now);
+  eq(nestedFilter.rows.map(x=>x.blob),[h(125)]);
+  // Aliased empty subtrees still count as visited paths; never return a
+  // plausible-looking incomplete page on overflow.
+  const original = entries[h(41)];
+  entries[h(41)] = Array.from({length:65},(_,i)=>dir("bucket-"+i,50));
+  entries[h(50)] = [];
+  await rejects(()=>communicationWindow({scope:"misrouted-nested"},client,()=>now),"directory/depth bound");
+  entries[h(41)] = [dir("large",50)];
+  entries[h(50)] = Array.from({length:4097},(_,i)=>msg("m"+i+".md",200+i));
+  await rejects(()=>communicationWindow({scope:"misrouted-nested"},client,()=>now),"entry bound");
+  entries[h(41)] = [dir("deep",50)];
+  for(let i=50;i<58;i++) entries[h(i)] = [dir("next",i+1)];
+  entries[h(58)] = [];
+  await rejects(()=>communicationWindow({scope:"misrouted-nested"},client,()=>now),"directory/depth bound");
+  entries[h(41)] = original;
   entries[h(1)] = [dir("communications",2),dir("broadcast",30)];
+  const missingNestedRoot = await communicationWindow({scope:"misrouted-nested"},client,()=>now);
+  eq(missingNestedRoot.nestedScan.roots.map(r=>[r.path,r.exists]),[["broadcast",true],["broadcasts",false],["agents/broadcast",false],["communications/broadcast",true]]);
   const missingRoot = await communicationWindow({scope:"misrouted-flat"},client,()=>now);
   eq(missingRoot.groups.map(g=>[g.path,g.exists]),[["broadcast",true],["broadcasts",false],["agents/broadcast",false],["communications",true]]);
   entries[h(1)] = [dir("communications",2),msg("broadcast",119)];

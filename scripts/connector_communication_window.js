@@ -11,7 +11,7 @@ function broadcastPath(filename, now = Date.now()) {
 
 async function communicationWindow(options = {}, client = tools, clock = Date.now) {
   const {revision: requested, asOf: requestedTime, scope = "recent", identity, offset = 0, limit = 30, terms = []} = options;
-  if (!["recent", "legacy", "mailbox", "misrouted", "misrouted-flat"].includes(scope)) throw Error("Use scope recent, legacy, mailbox, misrouted or misrouted-flat");
+  if (!["recent", "legacy", "mailbox", "misrouted", "misrouted-flat", "misrouted-nested"].includes(scope)) throw Error("Use scope recent, legacy, mailbox, misrouted, misrouted-flat or misrouted-nested");
   if (scope === "mailbox" && (typeof identity !== "string" || !/^(?:agent[1-9][0-9]*|director|critic|organizer)$/.test(identity))) throw Error("Use an exact mailbox identity");
   if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50) throw Error("Use offset >= 0 and limit 1..50");
   if (!Array.isArray(terms) || terms.length > 8 || terms.some(t => typeof t !== "string" || !t.trim() || t.length > 128)) throw Error("Use up to eight nonempty literal path terms");
@@ -59,6 +59,7 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     examples:unexpectedRoot.slice(0,10).map(e=>({path:"communications/"+e.path,blob:e.type==="blob"?e.sha:null,type:e.type,mode:e.mode}))};
   const selected = [], groups = [], skipped = [];
   let skippedCount = 0;
+  const nestedScan = scope === "misrouted-nested" ? {roots:[],directories:0,entries:0,maxDirectories:64,maxEntries:4096,maxDepth:8} : null;
   function collect(dir, path, ignoreDirectories = false) {
     const group = {path, exists: dir !== null, markdownCount: 0};
     groups.push(group);
@@ -95,6 +96,36 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     // Append the communications root after the historical groups so their
     // existing pinned page order is unchanged. Mailboxes are not descended.
     collect(comm, "communications", true);
+  } else if (scope === "misrouted-nested") {
+    // Older nested stray notices are invisible in both the two-hour window
+    // and the flat census. Traverse only the named forbidden subtrees; never
+    // visit identity directories or the canonical year-sharded archive.
+    // Count paths, not just distinct object IDs, to bound aliased subtrees.
+    async function walk(parent, name, path, depth) {
+      if (++nestedScan.directories > nestedScan.maxDirectories || depth > nestedScan.maxDepth)
+        throw Error("Misrouted nested scan exceeds directory/depth bound; inspect pinned subtrees separately");
+      const dir = await descend(parent, name);
+      if (!dir) return;
+      nestedScan.entries += dir.size;
+      if (nestedScan.entries > nestedScan.maxEntries)
+        throw Error("Misrouted nested scan exceeds entry bound; inspect pinned subtrees separately");
+      collect(dir, path, true);
+      for (const e of [...dir.values()].filter(e=>e.type === "tree").sort((a,b)=>a.path < b.path ? -1 : a.path > b.path ? 1 : 0)) {
+        await walk(dir, e.path, path + "/" + e.path, depth + 1);
+      }
+    }
+    async function scanChildren(parent, path, filter = () => true) {
+      const children = parent ? [...parent.values()].filter(e=>e.type === "tree" && filter(e.path)).sort((a,b)=>a.path < b.path ? -1 : a.path > b.path ? 1 : 0) : [];
+      nestedScan.roots.push({path,exists:parent !== null,eligibleChildren:children.length});
+      for (const e of children) await walk(parent, e.path, path + "/" + e.path, 1);
+    }
+    for (const name of ["broadcast", "broadcasts"])
+      await scanChildren(await descend(root, name), name);
+    const agents = await descend(root, "agents");
+    await scanChildren(await descend(agents, "broadcast"), "agents/broadcast");
+    const canonical = await descend(comm, "broadcast");
+    if (!canonical) throw Error("Missing canonical broadcast directory");
+    await scanChildren(canonical, "communications/broadcast", name=>/^\d{4}-\d{2}-\d{2}$/.test(name));
   } else {
     const broadcast = await descend(comm, "broadcast");
     if (!broadcast) throw Error("Missing canonical broadcast directory");
@@ -130,11 +161,11 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     }
   }
   if (offset > selected.length) throw Error("Offset exceeds matches in this snapshot");
-  return {revision, asOf, scope, ...(scope === "mailbox" ? {identity} : {}), terms, groups, obsoleteRoots, rootLayout,
+  return {revision, asOf, scope, ...(scope === "mailbox" ? {identity} : {}), terms, groups, obsoleteRoots, rootLayout, ...(nestedScan ? {nestedScan} : {}),
     skippedCount, skippedExamples: skipped, page: {offset, limit, total: selected.length,
       nextOffset: offset + limit < selected.length ? offset + limit : null},
     rows: selected.slice(offset, offset + limit),
-    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ in root/name order; it infers no date or hour and does not descend into directories. Neither is an exhaustive audit. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
+    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ in root/name order; it infers no date or hour and does not descend into directories. Misrouted-nested traverses nested directories under broadcast/, broadcasts/, agents/broadcast/ and hyphenated date directories under communications/broadcast/ at any age, in root order and lexical depth-first order; it excludes direct flat notices and aborts above 64 visited directories, 4096 entries or depth 8. These scopes are not exhaustive outside their named roots. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
 }
 
 if (typeof module !== "undefined") module.exports = {broadcastPath, communicationWindow};
