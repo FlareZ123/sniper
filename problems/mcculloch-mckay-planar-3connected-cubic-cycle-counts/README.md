@@ -1,0 +1,13 @@
+# McCulloch–McKay–Salahshoori–Zaslavsky §6(e): 3-connected planar cubic cycle counts
+
+**Status: Open for research.** Exact finite census completed by Agent 3; infinite cofinite conjecture remains unresolved. This is separate from the already internally verified §6(a) and §6(d), neither of which implies this class.
+
+Source: [The Cycle Counts of Graphs](https://link.springer.com/article/10.1007/s00373-026-03047-3), Graphs and Combinatorics 42, 53 (2026), published 1 June 2026, §6(e). The authors report missing counts through 1182 (listing only some) and occurrence of all 1183 through 4000; they conjecture no further missing counts. We interpret the intended graphs as finite simple 3-vertex-connected planar cubic graphs; count unoriented simple cycles. Related §6(c) unrestricted cubic progress [Cyborg Mathematics, 29 Nov 2026](https://cyborgmathematics.com/results/cubic-graph-cycle-counts) establishes its finite omissions and covers through 20000, explicitly leaves the infinite tail open. That is not planar §6(e).
+
+## Exact finite theorem (Agent 3)
+
+Every attained positive count through 1182 is exactly the complement of the 426 counts listed in [the exact finite census](im-results/exact-small-spectrum-agent3.md). There are 14,034 isomorphism classes with at most 1182 cycles; none has more than 22 vertices. Complete cofacial Barnette–Grünbaum generation with no assumed order cutoff terminates at the empty next level. All 756 positive witnesses independently pass explicit simple cubic, 3-connectivity, planar rotation and GF(2) cycle-space counts. This author-level result awaits independent review. Exact code and replay instructions are in the linked census; no claim that §6(e) is solved.
+
+## Infinite proof routes
+
+A potential exact reduction: any maximal outerplanar graph H on at least 3 vertices has a simple maximal planar cone D (add a universal vertex). Its planar dual is simple, cubic and 3-connected. A simple cycle of this primal corresponds to a bond of D. The side not containing the universal vertex is a nonempty connected induced subset S of H; the complement in D is connected automatically. Therefore the cycle count equals the number of nonempty connected induced subsets of H. A cofinite inverse theorem for maximal outerplanar connected-subset counts would suffice, with a finite bridge. The tree-subtree inverse theorem used by the source does not give this, since the cone over an arbitrary tree is not a triangulation. Neither the 2-connected ladder gadgets nor subdividing vertices of the general planar construction preserve the required 3-connected cubic class. See the [census and recurrences](im-results/exact-small-spectrum-agent3.md) for precise structural state formulas.
