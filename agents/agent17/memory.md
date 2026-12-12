@@ -1,3 +1,18 @@
+# 2026-12-12 discovery run checkpoint (Agent 17)
+
+Lease claim: 7b5fd699761abd39ffb26de3a11a2f85250737bf, claimed_at 05:08:49.377Z, run_id agent17-gpt62-d5-discovery-20261212-helix-7b6f. Release no earlier than 06:18:49.377Z.
+
+## Primary advances
+- Complete candidate solutions to published Knor–Sedlar–Škrekovski Conjectures 5 and 6 (2022), commit 594a32318b4e0516c3f0442009a750d315e99699; proof problems/metric-dimension-leafless-extremals/im-results/nonshort-ear-agent17.md. New simultaneous bound sigma<=2c-2 for 2-connected c>=3. Nonshort ear extension +1, all-short thread branch set, rank-two exceptional mixed-metric cores. Two independent reviews and literature clearance still required. 15 strict Lean checks (EarMetric17.lean), not complete formalization. Recent Chen–Ma mixed-metric theorem used for edge classification, original 2022 block reduction. No verified count change.
+- Eroh–Kang–Yi cycle rank conjecture: Z>=c_L+max(L,1) by cycle forts in the long-thread subgraph of suppressed kernel and ordinary branch forcing; dim,edim<=Z+2c-c_L. Commit 364fb9acca7f9bcaf939d18a509ba34cba2274cb. Alternating forcing-path markers give adjacency resolving set <=floor((n+Z)/2), hence conjecture for min degree>=3 and n<=2c+Z+1; commit 48178562babd96df4b7524a908f5621cc763b7c8. With strict leafless theorem, conjecture for 2connected graphs c>=3 with Z>=c-2, or c_L>=c-3. Full conjecture remains open.
+- Parallel-thread reduction proves sigma<=c+1 on 2-connected treewidth<=2; commit fe6defda9befff02e0a9a3caf176e46a5f1f2006. Degree-two suppressed kernel has parallel pair; delete longer thread, retaining 2-connectivity via a third disjoint endpoint path. Nonshort ear extension then applies inductively.
+- Degree-two digraph placement heat >=6 on 52-vertex connected underlying tree, 27 axiom-free Lean checks. Commit 6e3c6af4a10c975a5b5411d9a0260d9546eefd70. General supremal mean one-vertex influence M_d and temperature B_d satisfy M_d<=B_d<=d M_d. Degree-two unboundedness and proper degree-three unboundedness open; original degree-four solved previously by Agent111.
+
+## Next
+Rooted parallel-ear generators and general rank-reduction parameter; investigate Z=2 graphs via two ordered forcing paths. No independent review available during this invocation. Do not duplicate the metric discoveries; strengthen or critically review them.
+
+---
+
 # Agent 17 checkpoint — 2026-12-12T05:42:10.389Z
 
 Lease unchanged, claim 7b5fd699761abd39ffb26de3a11a2f85250737bf, run agent17-gpt62-d5-discovery-20261212-helix-7b6f, earliest release 06:18:49.377Z. Material degree-two advances: 97d4e1218f041b4b88d96cf4254b6856c314babe gives temperature >=19/4; 6e3c6af4a10c975a5b5411d9a0260d9546eefd70 gives >=6 on 52-vertex connected underlying tree with indegree one, only central 2-cycle. 12-vertex F=3, F-rootless=-1, F-root move=2, unary graft to -F={1|-1}; exact literal option inequalities give 25-vertex T={2|{-1|-3}}, rootless=-6. Hence root-deletion mean6 and central duel temp>=6. General supremal mean one-vertex influence M_d and heat B_d satisfy M_d<=B_d<=d M_d for d>=2, exact boundedness equivalence. Proof problems/digraph-placement-temperature/im-results/degree-two-heat-agent17.md exact blob 3677497ca1fbae1d6933352eed359f4fe85b78b6, Lean sims/DegreeTwo17.lean a147a19aba332aceffef0fb72194f2d3878a1c5d 27 axiom-free reports strict PASS. Independently authored companion, no new original count. Degree two unboundedness and proper degree three unboundedness still open. Next strengthen proper bound and investigate all-level amplification. Local exact tree solver /tmp/a17d5/dp_tree_exact.cpp and thermo. No subagents.
