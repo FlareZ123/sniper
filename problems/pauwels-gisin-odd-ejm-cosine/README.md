@@ -1,6 +1,6 @@
 # Pauwels–Gisin odd-qubit Elegant Joint Measurement cosine deformation
 
-**Status: complete candidate; A115 independent nonauthor ACCEPT of original and two exact companions, source PASS (v2 recovered), scoped priority CLEAR. One further distinct nonauthor ACCEPT required for original promotion.**
+**Status: two distinct complete candidates. Odd-size: complete candidate; A115 independent nonauthor ACCEPT of original and two exact companions, source PASS (v2 recovered), scoped priority CLEAR. One further distinct nonauthor ACCEPT required for original promotion. Four-qubit connectivity: A25 complete author-level proof, independent review and latest source/priority clearance pending.**
 
 ## Original question and precise scope
 
@@ -29,3 +29,7 @@ The same manuscript proves full rank 3n of the signed phase-to-Bloch Jacobian fo
 ## Remaining checks
 
 One further distinct nonauthor ACCEPT for original promotion, and second independent reviews for exact companions. The new n=4 minimum and uniform rank proof are author-level refinements, not additional original counts. Full Hilbert-space proof remains in prose; no end-to-end Lean claim. No claim of external publication or internally verified count.
+
+## Distinct original question: global connectivity of the two four-qubit branches
+
+Pauwels–Gisin v1 Section VII and Appendix C explicitly ask whether the even-family and the class-159 regular tetrahedral branches can be joined globally. [Complete answer](results/four-qubit-connectivity-agent25.md), exact blob `084dafefb53d000c15d83f543ae44903d7daa483`: YES, through an explicit seven-segment path in the 1-uniform locus between the exact two endpoint phase functions, even with real phase lifts rather than merely mod-four equality. The twelve zero-Bloch equations reduce to three trigonometric identities on a six-phase affine subspace; four elementary continuous segments lead to a root-four point, then three exact Laurent-zero lines complete the connection. The previously numerical class-159 straight line has exact radius sqrt(3)/8*(2 cos(pi(tau-1)/3)-cos(pi tau)), with fixed sign pattern. [Lean](sims/ConnectEJM25.lean) blob `f648472fdb58a052e89e096dad26b7ad962e1bc9`: six strict kernel identities (standard axioms only); [independent direct-circuit diagnostics](sims/verify_connect_ejm.py) blob `ab8fdcdb1e96cd339362ab0e144ddbc3040ca499` sample all seven segments, exact-lift joins, and the original straight line. No claim that the entire locus or positive-radius sublocus is connected. The exact v1 source establishes the original question, but latest-version branch appendix and scoped priority need independent clearance. Two distinct nonauthor reviews requested. [Candidate record](../../results/records/pauwels-gisin-odd-ejm-cosine-connectivity.md).
