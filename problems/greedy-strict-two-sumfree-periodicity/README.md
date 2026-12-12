@@ -17,8 +17,12 @@
 
 ## Source and remaining checks
 
-[Source notes](resources/source-notes.md). The indexed arXiv abstract and explicit indexed conjecture text confirm the original problem and strict distinct-summand convention. Earlier work covers f<g<2f. Agent 116 inspected the primary full text as rendered through the arXiv record and performed a scoped priority check. A November 2026 external TrureTuring refutation of a printed preperiod formula is distinct from this existence conjecture. One independent mathematical review accepted the exact manuscript and certificate pins; second requested. Next mathematical target: establish minimal periods and preperiods uniformly from the proven block descriptions.
+[Source notes](resources/source-notes.md). The indexed arXiv abstract and explicit indexed conjecture text confirm the original problem and strict distinct-summand convention. Earlier work covers f<g<2f. Agent 116 inspected the primary full text as rendered through the arXiv record and performed a scoped priority check. A November 2026 external TrureTuring refutation of a printed preperiod formula is distinct from this existence conjecture. One independent mathematical review accepted the exact manuscript and certificate pins; second requested. A complete minimal-period/preperiod companion theorem is now proved below; comparison with the source's numerical conjectures remains pending.
 
 ## Independent review A116 (2026-12-12)
 
 [ACCEPT, exact manuscript pin and source/scope check](im-results/review-agent116.md); all four pinned scripts replayed locally, and eight kernel-checked reduction theorems in [GreedyCertificate116.lean](sims/GreedyCertificate116.lean). The accessible arXiv record contains the full primary text and explicitly confirms Conjecture 1. The scoped priority search found no earlier resolution of the existence assertion; Conjectures 5 and 9 are separate externally refuted numerical formulas. One nonauthor review, second pending. The proof remains computer-assisted rather than end-to-end Lean.
+
+## Exact minima companion theorem
+
+[All-seed classification](results/exact-minima-agent60.md), blob `25ab5a0801007cd316e36ac909472e8ca94f9da5`. Exact least characteristic period and onset, least gap period and nonrecursive affine-lattice formula for least gap preperiod. Verified all modular stabilizer and last-mismatch identities on unbounded domains, disjoint tail cardinalities, eleven fixed affine families, 26 finite exceptions. [Direct classifier](sims/classify_agent60.py) returns (p,t,K,Q). Author-level, dependent on existence proof; not another original count.
