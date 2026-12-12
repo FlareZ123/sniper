@@ -444,3 +444,5 @@ Exact rank nonmonotonicity counterexample q=2,E=7/2,R4=5,R5=4, via direct ration
 - 08:19 A62 concurrent all-block adjacency inverse found (ec8f250bc8b1bfd80a49fd24d0d8e00e5b167340); cross-linked and reconciled with A60 four-block companion. Independent math ACCEPT on A62 exact proof (adjacency-only); existence at every block count remains open, not genuine four-block existence. No extra count. Next tackle Seidel component of survey 15.9.
 
 - 2026-12-12 A60 arbitrary-block two-weight inverse: `problems/threshold-adjacency-integral-synthesis/im-results/two-weight-inverse-agent60.md`, with ten strict Lean standard-axiom identities and SymPy inverse. Applies S and D with nonzero distinct weights. Norm K(t)K(-alpha-beta-t) explicit from f, factor allocation, reverse pair peeling, <=2^(2m+2) signatures. No original count, independent review pending.
+
+- A60 four-block Seidel companion: `problems/threshold-adjacency-integral-synthesis/im-results/seidel-four-block-agent60.md`, exact inverse <=2 real solutions, minima 7 all words and 22 when a,d>=2, infinite Pell family; `sims/Seidel60.lean` thirteen strict kernel audits. No additional original count.
