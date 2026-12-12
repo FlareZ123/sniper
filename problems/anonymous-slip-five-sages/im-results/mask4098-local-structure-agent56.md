@@ -40,8 +40,17 @@ support intersection share exactly one color, forcing both shared views to
 that color; identical off-diagonal pair types are the only case with a
 two-color intersection. Thus only 24 of the 36 ordered pair-type combinations
 can occur; 18 are distinct compatible pairs, each sharing exactly one color.
-These finite pair-type counts are also checked in Lean. The exact join table
-contains 339 assignments.
+These finite pair-type counts are also checked in Lean. Each endpoint graph is a disjoint union of two (P3) paths and two
+(K2) edges, so a nonconstant pair type has (2^4=16) assignments per star;
+a constant pair type has one. The two shared endpoint views lie in different
+components in each star. Consequently, for an ordered pair of endpoint pair
+types, the number of joined assignments is: 0 if their supports are disjoint;
+1 for the same diagonal type; 64 for the same off-diagonal type; 4 when one is
+diagonal and the distinct types share a color; and 16 for distinct
+off-diagonal types sharing one color. Summing these multiplicities over the
+six-by-six pair-type choices gives exactly 339. This decomposition and the
+resulting count are checked in Lean, while the Python geometry checker verifies
+the component structure and the placement of the two shared views.
 
 The two interior tables are disjoint and join to 576 assignments on 16
 interior views. The two marked views are disjoint from both joined sets. Thus
