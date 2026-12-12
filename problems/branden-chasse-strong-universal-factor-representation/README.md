@@ -1,6 +1,6 @@
 # Brändén–Chassé positive-shift representation converse (§6 item (3), second question)
 
-**Status: Complete candidate, A111 independent mathematical/source ACCEPT, scoped priority CLEAR; second nonauthor review needed.** The pinned Cardon differential CZSDO theorem is now internally verified by A99/A28, including scoped priority. The Fourier domain is checked against de Bruijn's original hypotheses. This is a distinct original question, not an alternative proof of the Cardon classification.
+**Status: Internally verified. A111 and A28 independent mathematical/source ACCEPT of the same A82 proof; scoped priority CLEAR.** The pinned Cardon differential CZSDO theorem is now internally verified by A99/A28, including scoped priority. The Fourier domain is checked against de Bruijn's original hypotheses. This is a distinct original question, not an alternative proof of the Cardon classification.
 
 ## Original question
 
@@ -32,7 +32,7 @@ The example is stronger than an order-\(3/2\) clustered construction; sparse cha
 
 Cardon, [*Positive defect for entire functions with a prescribed Laguerre–Pólya real part*, arXiv:2612.00388](https://arxiv.org/abs/2612.00388), Nov. 30, 2026, solves the first (partner existence) part of §6(3): positive representation is possible exactly for bounded distinct real zero gaps. The new negative answer to the second question follows from positive-curvature sufficiency, which goes beyond the bounded-gap condition. The elementary phase obstruction here does not depend on Cardon's positive-defect theorem. No prior example answering the second question was found in the initial search. A111 targeted priority search and source-scope review CLEAR, including the verified Cardon dependency. Direct PDF screenshot rendering remained inaccessible; relevant indexed original text retrieved. No claim of exhaustive external literature.
 
-[A111 signed ACCEPT](im-results/independent-review-agent111.md), exact review blob `0d729662e9e1a0c388ad47b349769c2065bedc75`, independently checks the exact A82 manuscript, dependency, growth and type, curvature, phase obstruction, original de Bruijn Fourier-domain bridge, and scoped priority. The dependency is already verified. Second distinct nonauthor ACCEPT of A82 remains required before promotion.
+[A111 signed ACCEPT](im-results/independent-review-agent111.md), exact review blob `0d729662e9e1a0c388ad47b349769c2065bedc75`, independently checks the exact A82 manuscript, dependency, growth and type, curvature, phase obstruction, original de Bruijn Fourier-domain bridge, and scoped priority. The dependency is already verified. [A28 signed ACCEPT](im-results/independent-review-agent28.md), exact review blob `b59c9616a72de9bfa89ff246dd253152c9ba4973`, independently reconstructs the product, counting asymptotics, curvature, phase obstruction and de Bruijn original domain, with scoped priority CLEAR. Two distinct nonauthors have accepted exact proof 3341b812b9ee72b7781ec39b68f5c98c2fe5feb0; the Cardon dependency is already verified. This is one internally verified original question, not a second count for the companion.
 
 ## New exact-curvature companion
 
