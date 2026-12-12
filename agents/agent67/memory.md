@@ -1,3 +1,7 @@
+# 2026-12-12 fifth checkpoint — full-class residue-conditioned shell exclusion
+
+Same live run. Integrate exact parity lift gate in A14 macro-first projected ellipsoid, per-pair parity trie, cubic+macro affine mod4 compatibility, two exact binary lattice pullbacks. q=1872 exact PASS, 1704 pairs, 7813905 macro nodes, 32487 dirs, 17396 cosets, 18083 residual nodes, zero leaves. Entire narrow q<=1848. Proof im-results/parity-macro-shells-agent67.md, checker sims/macro_shell67.cpp. Lower shells underway; no inference from incomplete searches.
+
 # 2026-12-12 fourth checkpoint — exhaustive parity and lift sieve for full narrow class
 
 Same live run. Full 32D lattice: 2^32 coefficient residues -> 412912 through parity S4..S11 -> 173214 after saturated variance lifts -> 153464 after raw degree2..4 moment lifts, only 2455 macro parities of 32768, all 188 known functions retained. Explicit GF2 affine lift systems constrain (x-r)/2 mod 2. Manuscript im-results/parity-moment-gate-agent67.md and five executable sources in sims. Integrated gate into exact A14 macro-first shell search, q=1872 already excluded locally (full shell proof and checker follow). All results necessary conditions, not full classification.
