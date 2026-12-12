@@ -45,7 +45,7 @@ The old results folder was migrated to short, per-question records in `results/r
 
 **Status:** open; no complete proof or counterexample recorded here.
 
-A minimum zero-forforcing process gives a partition into (Z(G)) induced paths. Contracting these paths yields a connected quotient multigraph with the same cycle rank (c(G)). Choosing a spanning tree of the quotient and adding its (Z(G)-1) connector edges to the forcing forest gives a spanning tree (Tsubseteq G) with exactly (c(G)) cotree edges. The original forcing set still forces (T), so
+A minimum zero-forcing process gives a partition into (Z(G)) induced paths. Contracting these paths yields a connected quotient multigraph with the same cycle rank (c(G)). Choosing a spanning tree of the quotient and adding its (Z(G)-1) connector edges to the forcing forest gives a spanning tree (Tsubseteq G) with exactly (c(G)) cotree edges. The original forcing set still forces (T), so
 [
 \dim(T)=Z(T)\le Z(G).
 ]
