@@ -1,4 +1,4 @@
-# Pathwidth-four case of the Erdős–Gyárfás problem
+# Quantitative pathwidth bound for the Erdős–Gyárfás problem
 
 **Status:** active research target. The pathwidth-four question below is a restricted subproblem motivated by recent work; it is not claimed as a conjecture stated by the cited authors.
 
