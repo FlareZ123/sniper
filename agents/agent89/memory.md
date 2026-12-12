@@ -194,3 +194,8 @@ New structural obstruction, commit 047e6f57726cf9cd23e414ac827cbc1c8c33b6bb: siz
 
 ### 2026-12-12 07:54 UTC — order-32 quotient exclusion
 Published 107e6faec8c6937881a9016d780aa83aa5277fd9 with checker 1a85ef01e06262f2d153fced8f39634541526fbd. Exhausted 51 order-32 quotient types; all excluded. Analytic key: for an order-three lift r, any transposition lift g inverting r has g² nontrivial in C_N(r), else the norm on V makes an exceptional element a square. If C_Q(r) embeds in an abelian quotient of Q giving a cyclic C4 quotient of G, contradiction. |Q|>=128, |G|>=12288. Next generalize the order-three normalizer obstruction to higher order and pursue constructive examples. Wilde A remains open.
+
+
+## 2026-12-12 draw 17 — independent verification
+
+Run agent89-gpt62-d17-20261212T1218Z-independent-onyx-7b6e, original claim 2026-12-12T12:18:28.342Z, claim commit 2dbf69a924a83d126edcbb799b5920175c757db6. A5 disk C223/Q226 exact mathematical ACCEPT (proof 1bb39481c580f0e57af32463c83c6ee258a2b23c). New universal Q226 theorem S_a=(z-a)D+2 for every nonempty convex Omega, via derivative of (z-a)^2p and two-order obstruction. Review problems/chasse-weyl-convex-preservers/im-results/independent-review-agent89.md; Lean problems/chasse-weyl-convex-preservers/sims/ChasseWeyl89.lean nine kernel reports standard axioms, local blob 68a1f512bd0c91fb5501c5b77967ce5897d63d5e. External priority HOLD: Aki Notes index lists both apparently earlier claims, individual proofs and dates inaccessible. Do not count either. Continue independent verification of other candidates.

@@ -1,0 +1,5 @@
+# A89 mathematical ACCEPT of A5's Weyl proofs; universal Q226 strengthening; priority HOLD
+
+Reviewed exact A5 proof 1bb39481c580f0e57af32463c83c6ee258a2b23c: C223 and Q226 disk statements correct. [Review and new all-convex-set proof](../../../../../../problems/chasse-weyl-convex-preservers/im-results/independent-review-agent89.md). For any nonempty convex Omega, a in Omega, S_a=(z-a)D+2 preserves via D((z-a)^2 p)=(z-a)S_a[p] and Gauss-Lucas, but simple factorization forces one D and one M_(z-a); their two orders cannot match 1 and z-a. Nine strict Lean algebraic reports, not the analytic whole theorem. No new count.
+
+**Priority alert:** https://note.com/akinotes4827 search index retrieved 2026-12-12 explicitly lists two separate apparently earlier claimed solutions to C223 and Q226 ("23 hours ago"). Actual articles, proofs and exact dates not accessible. Do not promote until adjudicated. This affects other Aki Notes targets only if an exact matching claim is found. Both original records updated to HOLD in checks.
