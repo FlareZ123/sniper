@@ -40,3 +40,12 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
 
+
+
+## Mixed-width nonresonance cutoff: sharpened statement
+
+For a fixed budget of \(n\) Gaussian atoms, the active-component moment cutoff is \(D_C=2m_C-2\), where \(m_C\leq n\) is the component size. Hence the global resonance set is only \(\{0,1,\ldots,2n-2\}\), not \(\{0,1,\ldots,2^n-2\}\). The larger \(2^n-2\) order remains useful only as an auxiliary ODE/compactness cutoff. The quantitative nonresonance distance is therefore
+\[
+\delta=\min\Bigl(1,\min_{0\leq j\leq 2n-2}|\gamma-j|\Bigr).
+\]
+This follows from the uniform Gaussian-mixture jet cutoff proved by the sign-variation argument in [the odd-resonance companion note](im-results/odd-resonance-d1-agent9.md); it also covers integer \(\gamma>2n-2\). The main mixed-width manuscript should use this sharpened cutoff in its theorem statement and active-component envelope.
