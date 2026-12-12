@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**534 open research dossiers · 203 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**535 open research dossiers · 204 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -725,3 +725,5 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 ## Supporting directories for already registered questions
 
 - [numerical-monoid-omega-dissonance/README.md](numerical-monoid-omega-dissonance/README.md): A68's independent parallel proof of [canonical F/G](oneill-pelayo-omega-rays/README.md), preserved as support, no duplicate records.
+
+| [Auffinger–Cable — d-ary min-plus tree transition question (c)](auffinger-cable-dary-min-plus/README.md) | Awaiting verification | Author complete transition candidate: d>=3 finite a.s. for p<=1/d, mixed finite/infinite for 1/d<p<1-1/d, divergence a.s. above; exact critical x^-1/2 tail and linear mean, positive exponential-order divergence on infinite event, finite conditional exponential moments off criticality. [Record](../results/records/auffinger-cable-dary-min-plus.md) |
