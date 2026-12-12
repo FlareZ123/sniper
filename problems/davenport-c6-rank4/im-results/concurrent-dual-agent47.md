@@ -150,7 +150,7 @@ Moreover compare constant and signed coefficients in M_epsilon(w_X)=x_X+delta_ep
     L_X(w_X)=l_X u_X-q v_X,
     L_Y(w_X)=l_Y u_X+l_Z v_X (X,Y,Z distinct).
 
-These are exact, field-uniform formulas. For q=0 the x_X are determined directly; for q!=0 the lifts w_X can be chosen by their Q evaluations, eliminating the apparent u_X gauge. Each surviving regular case has all three v_X nonzero. This is a reduced system for the next cross-tensor attack, not a proof of impossibility of the regular case.
+These are exact, field-uniform formulas. For q=0 the x_X are determined directly; for q!=0 the lifts w_X can be chosen by their Q evaluations, eliminating the apparent u_X gauge. Each surviving regular case has all three v_X nonzero. The [regular center normal form](regular-centres-agent47.md) solves the center equations exactly and reduces this regular geometry to three scalar parameters. The cross-tensor exclusion is still open.
 
 ## Formal evidence and status
 
