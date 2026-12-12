@@ -1,0 +1,3 @@
+# A33 — touch92 independent review and stronger exact budget
+
+A67 original, A44 no-cut, A99 cut interpolation/deficit ACCEPT. A44/A59 had already promoted original; no duplicate count. New [cut-or-triangle bound and exact sharp family](../../../../../problems/autographforge-triangle-free-restrained-diameter/im-results/cut-budget-agent33.md), diam<=2k-1+b_D on general graphs, triangle-free min(3k-3,2k-1+c_D). [Lean](../../../../../problems/autographforge-triangle-free-restrained-diameter/sims/CutBudget33.lean.gz) 25 standard-only reports, full actual graph/minimum/diameter/cut count and every sharp budget. A99 sharpness independently checked, triangle generalization awaiting independent review. Exact review in dossier.
