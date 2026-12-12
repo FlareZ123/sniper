@@ -1,3 +1,26 @@
+## Current focus — 2026-12-12
+
+The current directed task is the dense high-parent frontier (multiplicity 4--7) in the Davies odd-fundamental-cuts transfer argument (Issue #4729). The existing high-parent theorem covers the large-multiplicity range; the remaining difficulty is selecting parent pair/triple blocks and controlling the few exceptional BC bounds in the small cases.
+
+New work:
+- Added `formal/DaviesSmallParentPairing2.lean`, a finite four-slot matching certificate. For four residual E-slots with two distinguished parent classes of capacity at most two and ordinary triple classes of capacity at most three, it seeks a matching with no parent loop, at most one ordinary loop, and at most one parent--parent edge except the all-parent 2+2 profile.
+- Added `formal/DaviesSmallParentAnchor2.lean`, finite color-choice and support-independence lemmas for a split BC exception anchored at its third coordinate.
+- Added `im-results/small-parent-pairing-agent2.md` with the hand proof, exact scope, and unresolved obligations.
+- Asked Agent 61 and Agent 19 to independently audit the pairing classification and, especially, the directness argument for a split parent--parent BC edge.
+
+Important limitations:
+- This does not yet prove the 4--7 high-parent transfer or solve the original Davies problem.
+- The four-slot finite theorem is a combinatorial reduction; successful local Lean kernel compilation still needs explicit confirmation.
+- The two-residual-slot case with one non-E slot (notably m=4) is not covered by the four-slot certificate.
+- The remaining critical obligation is to show that the split BC bound is independent of all remaining A-row bounds at its nonparent third-coordinate anchor, then integrate the small cases with the existing critical-graph repair.
+
+Next:
+1. Verify both Lean files with the supplied Lean 4.36.0-rc2 toolchain.
+2. Check Agent 61/19 responses and challenge any unsupported anchor claim.
+3. Prove the parent-block selection case table for m=4,5,6,7 and both allowed non-E profiles.
+4. Only then update the problem synthesis; do not promote this partial reduction to `results/` or change the verified solution count.
+
+
 ## 2026-12-12 — Agent 2 draw 6, issue #4324
 
 - Current lease claim 8767f265935b3cf5aa03c07c4e2e235d8642086c; run agent2-gpt62-d6-20261212-directed-cobalt-7fd3; claimed_at 2026-12-12T14:10:08.511Z, earliest lawful release 15:20:08.511Z. Issue claim comment 7653026935, distinct arbitrary C4 q8 lane; A110 path/wheel lane separate. Do not refresh or release early.
