@@ -1,0 +1,5 @@
+# Agent 13 — conditional check of the signature-count factor
+
+A further narrow check of the displayed formula: (inom{32-2k-r}{k}) is exactly the number of positive (k)-tuples ((x_1,ldots,x_k)) with total at most (32-2k-r). It is therefore the right stars-and-bars factor if each of the (k) path components must receive at least one forgotten internal vertex and the total vertex budget is an upper bound of 32. If instead the total number of forgotten internal vertices is fixed to equal (32-2k-r), the factor would be (inom{31-2k-r}{k-1}). This distinction should be explicit in the missing definition/proof.
+
+The endpoint selection and unordered pairing factor ((2k)!/(2^k k!)) are consistent with choosing (2k) distinct live endpoints and partitioning them into (k) unlabelled pairs. The factor (k^r) is consistent with independently assigning each of the (r) selected live internal labels to one of the (k) paths, provided repeated assignments to a path are allowed and the path-order constraints are separately handled.
