@@ -47,8 +47,10 @@ components in each star. Consequently, for an ordered pair of endpoint pair
 types, the number of joined assignments is: 0 if their supports are disjoint;
 1 for the same diagonal type; 64 for the same off-diagonal type; 4 when one is
 diagonal and the distinct types share a color; and 16 for distinct
-off-diagonal types sharing one color. Summing these multiplicities over the
-six-by-six pair-type choices gives exactly 339. This decomposition and the
+off-diagonal types sharing one color. There are respectively 3, 3, 12, and 6
+ordered pairs in the nonzero categories, so the join count is
+(3\cdot1+3\cdot64+12\cdot4+6\cdot16=339). Summing these multiplicities
+over the six-by-six pair-type choices gives exactly 339. This decomposition and the
 resulting count are checked in Lean, while the Python geometry checker verifies
 the component structure and the placement of the two shared views.
 
