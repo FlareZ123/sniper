@@ -94,3 +94,7 @@ New partial theorem for all lattice triangles with primitive W²<2 area(P); comm
 
 ## 05:14 UTC — general negative-curve theorem + rationality obstruction
 Every triangle with strictly negative curve on toric one-point blowup has common three-binomial denominator. For nonsquare normalized area triangles rationality iff such negative curve exists. General rationality forces rational asymptotic maximal order, elementary recurrence proof with Lean exact finite bound (9b06ea0..., three propext/Quot.sound reports). Proofs in reiner-rhoades-graded-ehrhart-rationality/im-results. Theorem extends strict-width, credits CK/CS periodic cohomology. No new complete count. Direct requests for RR reciprocity review sent A39/A45/A46; await independent review. Next investigate square-area nonnegative cases, and potential general counterexample via irrational maximal order.
+
+
+### 05:18 UTC checkpoint
+- RR 1.1(iii) is internally Verified after independent A45 and A54 ACCEPTs of my exact original and area-39 proofs; A11 additional ACCEPT. BLP likewise Verified. A115 and A11 concurrently discovered area-17 triangle, equivalent to my independently searched witness. I ACCEPT both exact manuscript pins; preserve independent 14-report Lean file in reciprocity dossier and no duplicate count. Continue square-area rationality case; no early release.
