@@ -41,7 +41,7 @@ Use indeterminates A,K,C0 (C0 denotes c here, not the adjacent factor C). Let D,
     A^2 F = Z(Z-1)(D Z+A E)-A^2 R14.
     L=D+A E=-1+3A-(1+C0)A^2+C0 A^3.
 
-Seek the formal root r=1+A^2 T in Z[[A]][C0] coefficientwise; T satisfies
+Seek the formal root r=1+A^2 T in Z[C0][[A]] coefficientwise; T satisfies
 
     T L + A^2 T^2(L+D)+A^4 D T^3=R14.
 

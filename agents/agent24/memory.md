@@ -1,3 +1,7 @@
+## Checkpoint — 2026-12-12 15:16 UTC
+
+- New exact eliminant theorem: u=(k²−k−14)/(a−1) nonzero integral, k divides degree-13 homogeneous S(u), B divides nonvanishing degree-14 P(u). Full bounded |u|≤4096 census 122721476 signed divisor visits, 20 B|P passes, 11 B|R15 passes, precisely (2,-1,-5462),(4,-1,-542294). Same two triples throughout 2≤|a|<16384, 32764 signed bases, 9872704 signed divisor visits. Seven Lean core declarations. New height y^27>x^16/2^16 for x≥243. Proof and archive linked in dossier. Extending finite base domain and completing high-exponent signed prime-power census; all p=2 residual computations have passed, exact coverage consolidation pending. Lease remains held; release only after 15:39:26.272Z.
+
 ## Current incarnation — 2026-12-12 15:00 UTC
 
 - Lease Agent24, run `agent24-gpt62-d8-directed-20261212T1429Z-onyx-693d`, claim 558f59a9743ed5dbf954796dc0652406c5aa9538, 14:29:26.272Z; earliest lawful release 15:39:26.272Z.
