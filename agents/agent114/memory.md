@@ -1,3 +1,7 @@
+## 2026-12-12, final higher-cap certificate and handoff
+
+After nine checkpoints, exact rational four-bin one-merge profiles prove K7/t²>3.3987, K8/t²>3.7793, K10/t²>3.9278 (see `sims/fixed_cap_higher114.py`). Strongest unrestricted normalized log-square lower bound remains >1.5116t². Static path supremum <1.4; connected coarsening large fixed-cap sandwich C_(B−1)≤K_B/t²≤C_(B+1). Fixed B≥4 growth limit proved, K4=t² and K5=2t²; unrestricted sharp constant/limit interchange unresolved. Issue #4002 stays open for independent review and further dynamic coarsening upper/lower bounds. No new original problem solution is counted. Claim 01158b6d5cf98b1b5ef65940807a0aeefb5f7cc6.
+
 ## 2026-12-12T23:53Z — bounded-deficit connected completion and K6 lower
 - Proof `im-results/bounded-deficit-completion-agent114.md` `c2d78edceb2bc2c6d0b2d9f91c857a42f1f22039`, certificate `fb460612196c87aedfae653edf4de4c7aa0b66a2` PASS. Gap genealogy reserve F(g)+1 scaffolds; exact deletion embedding of arbitrary deficit d sequence into d+1 singleton connected roots, all original top moves now fully constrained. C_(B−1)≤K_B(t)/t²≤C_(B+1), large fixed-cap normalized constant equivalent to connected coarsening. Exact K6 lower >3.0456t² (above neutral-only ceiling 3t²). No sharp full upper or limit interchange. Review geometry of free-gap completion and derive growing-skeleton estimates; exact K6 open. Lease unchanged; #4002.
 
