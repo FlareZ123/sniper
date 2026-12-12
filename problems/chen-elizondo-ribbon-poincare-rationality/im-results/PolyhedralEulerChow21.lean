@@ -5,7 +5,7 @@ namespace PolyhedralEulerChow21
 -- All numerical statements are over exact rational numbers. The same identities
 -- and positivity arguments work in the real numerical divisor space.
 def quad (N a b c : Rat) : Rat :=
-  (5*N^2-22*N+25)*a^2 + (20*N^2-400*N+400)*(b^2+c^2) +
+  (5*N^2-22*N+25)*a^2 + (20*N^2-420*N+400)*(b^2+c^2) +
   2*(-N+100)*a*b + 2*(-N+100)*a*c + 800*b*c
 
 private theorem sq_nonneg (a : Rat) : 0 ≤ a^2 := by
@@ -21,7 +21,7 @@ private theorem sq_nonneg (a : Rat) : 0 ≤ a^2 := by
 theorem gram_lower (N a b c : Rat) (hN : 1000 ≤ N) :
     (19/20)*N^2*(5*a^2+20*b^2+20*c^2) ≤ quad N a b c := by
   have h1 : 0 ≤ N-100 := by grind
-  have h2 : 0 ≤ N-400 := by grind
+  have h2 : 0 ≤ N-420 := by grind
   have h3 : 0 ≤ N := by grind
   have ha := sq_nonneg a
   have hb := sq_nonneg b
@@ -38,7 +38,7 @@ theorem gram_lower (N a b c : Rat) (hN : 1000 ≤ N) :
   have p7 := Rat.mul_nonneg (by decide : (0:Rat) ≤ 25) ha
   have p8 := Rat.mul_nonneg (by decide : (0:Rat) ≤ 400) (by grind : 0 ≤ b^2+c^2)
   have r1 : 0 ≤ N/4-24 := by grind
-  have r2 : 0 ≤ N-402 := by grind
+  have r2 : 0 ≤ N-422 := by grind
   have p9 := Rat.mul_nonneg (Rat.mul_nonneg h3 r1) ha
   have p10 := Rat.mul_nonneg (Rat.mul_nonneg h3 r2) (by grind : 0 ≤ b^2+c^2)
   unfold quad
