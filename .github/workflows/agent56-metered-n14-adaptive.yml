@@ -1,6 +1,39 @@
-name: Metered n14 adaptive exact signed certificates (Agent56)
+name: Metered adaptive exact signed certificates (Agent56)
 on:
   workflow_dispatch:
+    inputs:
+      N:
+        description: Street size
+        type: number
+        required: true
+        default: 14
+      K:
+        description: Number of leading vacancies retained
+        type: choice
+        required: true
+        default: "1"
+        options: ["1", "2", "3"]
+      R:
+        description: Number of oldest physical positions retained
+        type: choice
+        required: true
+        default: "3"
+        options: ["2", "3", "4", "5"]
+      A:
+        description: Separator numerator
+        type: number
+        required: true
+        default: 17
+      B:
+        description: Separator denominator
+        type: number
+        required: true
+        default: 10
+      H:
+        description: Maximum transfer horizon
+        type: number
+        required: true
+        default: 100
 jobs:
   certificate:
     runs-on: ubuntu-latest
@@ -20,27 +53,28 @@ jobs:
           cd problems/metered-permutation-invariance/sims
           g++ -O3 -march=native -fopenmp -std=c++17 -DCHECK_ROWS adaptive_release_agent68.cpp -o "$RUNNER_TEMP/ar68-check"
           python3 check_adaptive_release_agent68.py "$RUNNER_TEMP/ar68-check" 32763
-      - name: Run n14 signed adaptive transfer
+      - name: Run exact adaptive transfer
         shell: bash
         env:
           METER: ${{ matrix.meter }}
+          N: ${{ inputs.N }}
+          K: ${{ inputs.K }}
+          R: ${{ inputs.R }}
+          A: ${{ inputs.A }}
+          B: ${{ inputs.B }}
+          H: ${{ inputs.H }}
         run: |
           set -euo pipefail
           cd problems/metered-permutation-invariance/sims
           free -h
           export OMP_NUM_THREADS="$(nproc)"
           g++ -O3 -march=native -fopenmp -std=c++17 adaptive_release_agent68.cpp -o "$RUNNER_TEMP/ar68"
-          if [ "$METER" = 9 ]; then
-            "$RUNNER_TEMP/ar68" 14 9 1 3 1 17 10 100 2>&1 | tee "$RUNNER_TEMP/certificate.txt"
-          elif [ "$METER" = 10 ]; then
-            "$RUNNER_TEMP/ar68" 14 10 1 3 -1 17 10 100 2>&1 | tee "$RUNNER_TEMP/certificate.txt"
-          else
-            exit 2
-          fi
+          if [ "$METER" = 9 ]; then SIGN=1; else SIGN=-1; fi
+          "$RUNNER_TEMP/ar68" "$N" "$METER" "$K" "$R" "$SIGN" "$A" "$B" "$H" 2>&1 | tee "$RUNNER_TEMP/certificate.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: metered-n14-t${{ matrix.meter }}-agent56
+          name: metered-n${{ inputs.N }}-t${{ matrix.meter }}-k${{ inputs.K }}-r${{ inputs.R }}-agent56
           path: ${{ runner.temp }}/certificate.txt
           if-no-files-found: warn
           retention-days: 7
