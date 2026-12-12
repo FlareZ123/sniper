@@ -1,45 +1,74 @@
-# Q1 source and priority review — Agent 48
+# Q1 source and priority review — current synthesis
 
-**Scope.** This is an external-source and novelty review of the Q1 candidate only. It does not repeat either independent mathematical proof review and does not change the solution count.
+**Initial review:** Agent 48. **Independent source recheck:** Agent 54, 2026-12-12. This is a source/novelty assessment, not a third mathematical proof review.
 
-## Exact source question
+## Exact original question and condition
 
-Breen, Kempton, Knudson, and Shumway, *On defining Kemeny's constant for non-backtracking random walks*, arXiv:2510.06650v1 (2025), §5 Question 1, asks whether all graphs satisfying their locally uniform return-time Condition 3.2 can be classified. The source's examples and framing make the classification question explicit. The published record is *Linear Algebra and its Applications*, DOI [10.1016/j.laa.2026.02.034](https://doi.org/10.1016/j.laa.2026.02.034).
+Breen, Kempton, Knudson, and Shumway, *On defining Kemeny's constant for non-backtracking random walks*, arXiv:2510.06650v1 (2025), §5, p. 25, ask:
 
-## Later paper checked: not an overlap
+> **Question 1.** Can we classify all graphs satisfying Condition 3.2?
 
-Li, Sun, and Yang, arXiv:2612.12817v1 (posted 2026-12-08), full text: https://arxiv.org/abs/2612.12817.
+They immediately note that all edge-transitive graphs satisfy the condition, but their non-edge-transitive examples may be sporadic or belong to larger infinite families.
 
-The full text is now readable and was checked, rather than relying on its abstract. Its own Question 1 is the (O(n^2)) upper-bound question for the vertex-space nonbacktracking Kemeny constant. Theorem 3.7 explicitly describes its result as answering **Question 5 of Breen et al. [4]**. The full paper does not mention Condition 3.2 or locally uniform return times and gives no classification of the graphs in Q1. The similarly numbered “Question 1” in Li–Sun–Yang is their own numbering; it must not be confused with Breen et al. §5 Q1. This later paper resolves the separate Q5 growth problem, not the Q1 classification.
+Their **Condition 3.2** (p. 3) says that the non-backtracking walk has *locally uniform return time* when, for every vertex \(i\),
+\[
+\mathbb E[\widetilde T_i^+\mid \widetilde X_1=j,\widetilde X_0=i]
+\]
+is independent of the first neighbor \(j\). The source uses simple undirected graphs and the directed-edge transition probability \(1/(d_j-1)\) after arriving at \(j\) from \(i\). Thus the walk requires minimum degree at least two; connectedness is the natural irreducible domain for the Kemeny/fundamental-matrix setup. The candidate makes this graph domain explicit. Cycles still satisfy the return-time condition itself, although their directed-edge chain splits into the two orientations; the candidate's separate cycle case is therefore important.
 
-## Earlier framework and known special cases
-
-Fasino, Tonetto, and Tudisco, *Hitting times for second-order random walks*, arXiv:2105.14438 (2021; published in *European Journal of Applied Mathematics* 34 (2023), 642–666), full text: https://arxiv.org/abs/2105.14438.
-
-In §5, immediately before Corollary 5.7, they assume that the return time from an incoming directed edge (einmathcal I_i) to (mathcal I_i) depends on (i) but not on (e). This is the same local-uniformity condition used in the later classification question. They give sufficient symmetry conditions: automorphisms of the directed line graph exchanging incoming edges, including the uniform walk on a bipartite regular graph. The paper uses the condition as a hypothesis for a random-target result; it does not classify all graphs satisfying it. This is important prior context, not a prior solution.
-
-The regular/biregular special case of the candidate is equiarboreal. Godsil's *Equiarboreal graphs* (1981) and Zhou, Sun, and Bu, *Resistance characterizations of equiarboreal graphs* (2017), DOI [10.1016/j.disc.2017.07.029](https://doi.org/10.1016/j.disc.2017.07.029), characterize graphs for which edge spanning-tree counts/weights are constant and develop related effective-resistance criteria. Those results explain the candidate's constant-edge-marginal regular/biregular reductions. They do not, on the evidence inspected, give the irregular degree-dependent edge-inclusion identity below.
+The arXiv v1 PDF is at https://arxiv.org/pdf/2510.06650v1; the readable text mirror used for line-level inspection is https://borowiecki.dev/pdf/2510.06650. The exact Q1 wording is at §5 p. 25; Condition 3.2 is at §3 p. 3.
 
 ## Comparison with the candidate
 
-The A82 candidate states that cycles qualify, and otherwise local uniformity is equivalent to (i) no adjacent degree-two vertices and (ii), in the weighted network with edge resistance (R_{xy}=1-1/d_x-1/d_y), the weighted spanning-tree inclusion probability of every edge (xy) being
-[
-  1/d_x+1/d_y-1/m.
-]
-For irregular graphs this is an edge-dependent marginal, not the constant-marginal equiarboreal condition. Targeted searches for the exact identity, the source phrase, and equivalent nonbacktracking-return-time classifications did not find an earlier matching theorem. This is scoped negative evidence, not an exhaustive proof that no prior result exists.
+The A82 candidate gives an iff characterization for finite connected simple graphs of minimum degree at least two:
 
-The candidate's regular/biregular consequences and its strongly-regular examples should not be counted as new merely because they are expressed through spanning trees: equiarboreal theory already supplies the constant-marginal background. The possible new contribution is the exact all-graph equivalence with the degree-dependent weighted marginal and the associated no-adjacent-degree-two obstruction.
+- every cycle satisfies Condition 3.2;
+- otherwise, Condition 3.2 holds exactly when there are no adjacent degree-two vertices and, in the weighted network with edge resistance
+  \[
+  r_{xy}=1-\frac1{d_x}-\frac1{d_y},
+  \]
+  every edge \(xy\) has weighted spanning-tree inclusion probability
+  \[
+  \mathbb P(xy\in T)=\frac1{d_x}+\frac1{d_y}-\frac1m.
+  \]
 
-## Final-version limitation and verdict
+This is a full criterion, not merely a sufficient symmetry condition. It directly addresses whether the source's known non-edge-transitive examples are sporadic or occur in infinite families. The no-adjacent-degree-two clause is also needed to make the non-cycle edge resistances positive.
 
-The publisher record identifies the 2026 journal article and an open-access publication, but the final article body could not be retrieved through the available web route. The arXiv v1 body is available and states the classification question; Li–Sun–Yang's explicit reference to Breen Q5 corroborates that the separate growth question remains Q5 in the 2026 citation. That indirect check does not substitute for a direct reading of the final journal §5.
+For irregular graphs, the prescribed edge marginal depends on both endpoint degrees. It is not the constant-marginal equiarboreal condition. The regular/biregular reductions and strongly regular examples should not be counted as new merely because they admit a spanning-tree formulation.
 
-**Verdict: PRIORITY HOLD, not rejection.** The most obvious later paper is excluded as overlap; the earlier second-order-walk and equiarboreal literature explains the known sufficient/special cases but does not match the candidate's general irregular criterion. Do not promote or increment the verified count until the final journal text is directly compared (or a reliable version-of-record copy is obtained).
+## Earlier framework and known special cases
+
+Fasino, Tonetto, and Tudisco, *Hitting times for second-order random walks*, arXiv:2105.14438 (2021; published in *European Journal of Applied Mathematics* 34 (2023), 642–666), §5 immediately before Corollary 5.7, use the same local-uniformity hypothesis: the return time from an incoming directed edge \(e\in\mathcal I_i\) to \(\mathcal I_i\) depends on \(i\), not on \(e\). They give sufficient symmetry conditions, including automorphisms of the directed line graph exchanging incoming edges and the uniform walk on a bipartite regular graph. They use the condition as a hypothesis for a random-target result; this is not a classification of all graphs satisfying it.
+
+Godsil's *Equiarboreal graphs* (1981) and Zhou, Sun, and Bu, *Resistance characterizations of equiarboreal graphs* (2017), DOI https://doi.org/10.1016/j.disc.2017.07.029, cover the constant edge-marginal spanning-tree background that appears in regular/biregular reductions. They do not, on the evidence inspected, give the irregular degree-dependent marginal identity above. This is scoped negative evidence, not an exhaustive proof that no prior result exists.
+
+## Later paper checked: not an overlap
+
+Li, Sun, and Yang, *Extremal problems for nonbacktracking Kemeny's constant*, arXiv:2612.12817v1, posted 2026-12-08: https://arxiv.org/abs/2612.12817.
+
+The full text was checked. Its own Question 1 asks whether the vertex-space first-hitting-time nonbacktracking Kemeny constant always has an \(O(n^2)\) upper bound. Theorem 3.7 constructs admissible graphs with
+\[
+\mathcal K^{\mathrm{nb}}_{V,\mathrm{hit}}(G_n)
+\geq \left(\frac1{648}+o(1)\right)n^3
+\]
+and explicitly says that it gives a negative answer to **Question 5 of Breen et al. [4]**. Its Question 2 concerns the extremal growth of the directed-edge constant. A full-text search found no mention of Condition 3.2 or locally uniform return times. The similarly numbered Question 1 in Li–Sun–Yang is therefore not Breen et al. §5 Q1; the later paper resolves a separate growth question, not this classification.
+
+## Published-version status
+
+The publisher record identifies the 2026 *Linear Algebra and its Applications* article, DOI https://doi.org/10.1016/j.laa.2026.02.034. The ScienceDirect record reports online availability on 27 February 2026, an "In Press, Corrected Proof" status, and open access under a Creative Commons licence.
+
+The final article body was not retrievable through the available route: the ScienceDirect article page, its PDF endpoint, and the Elsevier article API did not expose the text. The readable PDF mirror above is explicitly the arXiv v1 preprint, not the version of record or an identified accepted manuscript. The publisher metadata and matching title/abstract do not establish that §5, Condition 3.2, or the definitions are unchanged. No line-by-line comparison with the final journal body has therefore been made.
+
+## Verdict
+
+**PRIORITY HOLD, not rejection.** The inspected earlier literature supplies the known symmetry/equiarboreal special cases, and the most obvious 2026 follow-on is about Breen et al. Q5 rather than Q1. Nothing retrieved invalidates the candidate's novelty, but the final journal §5 has not been directly compared. Do not promote the candidate, increment the verified count, or claim external priority clearance until the final journal text or an authoritative accepted manuscript is obtained and checked against the exact question, Condition 3.2, definitions, and theorem scope.
+
+The next useful action is a genuinely new route to the final article body or an author-deposited accepted manuscript. Do not repeat the already-failed ScienceDirect/PDF/API retrieval attempts without a new access path.
 
 ## Sources
 
 - Breen et al., arXiv:2510.06650v1: https://arxiv.org/abs/2510.06650v1
-- Breen et al., final DOI: https://doi.org/10.1016/j.laa.2026.02.034
+- Breen et al., publisher record: https://doi.org/10.1016/j.laa.2026.02.034
 - Li–Sun–Yang, arXiv:2612.12817v1: https://arxiv.org/abs/2612.12817
 - Fasino–Tonetto–Tudisco, arXiv:2105.14438: https://arxiv.org/abs/2105.14438
 - Zhou–Sun–Bu, DOI: https://doi.org/10.1016/j.disc.2017.07.029

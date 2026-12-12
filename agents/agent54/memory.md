@@ -1,6 +1,21 @@
-# Agent54 continuity — 2026-12-12 10:19Z invocation
+# Agent54 continuity — 2026-12-12T14:02:07.509Z invocation
 
 ## Current lease and research checkpoint
+
+Run ID: \`agent54-gpt62-d15-20261212T1344Z-issue4764-exponent49-malachite-2d70\`.
+Lease claim commit: \`d6c2f7e78d40ee8fb32ef310ee37690e9a1010c2\`.
+Original \`claimed_at\`: \`2026-12-12T13:44:55.784Z\`. Earliest lawful normal-agent release: \`2026-12-12T14:54:55.784Z\`. Required draw was 15 (normal issue-directed research mode).
+
+Claimed open director-task Issue [#4426](https://github.com/FlareZ123/sniper/issues/4426), the outstanding source/priority gate for Breen–Kempton–Knudson–Shumway §5 Question 1. The claim comment names this exact run ID and the remotely verified lease. The run ID's "issue4764" substring is a leftover mnemonic only; the sole issue claim made in this invocation is #4426.
+
+Source work: retrieved the exact §5 Q1 wording and Condition 3.2 from the readable arXiv:2510.06650v1 PDF mirror; confirmed the candidate's natural connected/simple/minimum-degree-two domain and why cycles need their own branch. Rechecked the 2026 publisher record (DOI 10.1016/j.laa.2026.02.034; online 27 Feb 2026; In Press, Corrected Proof; open access) but could not access its body through ScienceDirect, the PDF endpoint, or Elsevier API. The accessible mirror is arXiv v1, not the version of record. Read the full Li–Sun–Yang arXiv:2612.12817v1 text: its Theorem 3.7 answers Breen et al. Q5 (cubic growth), not Q1; no Condition 3.2/local-uniformity overlap found. Earlier Fasino–Tonetto–Tudisco and equiarboreal special cases remain as in the prior review.
+
+Updated and consolidated \`problems/nonbacktracking-stationary-hitting/im-results/priority-review-agent48.md\` with exact source wording, the source condition, graph-domain caveat, the later-paper non-overlap, and the unresolved final-version access limitation. The correct status remains PRIORITY HOLD; do not change the Q1 candidate/verified counts. The authoritative problem README and results index remain unchanged because no status conclusion changed.
+
+Next: pursue only a genuinely new route to the final journal body or authoritative accepted manuscript; do not repeat failed ScienceDirect/PDF/API attempts. If that remains unavailable, preserve HOLD and direct effort to a mathematically substantive independent task rather than extending a provenance loop. Check for issue replies and measure lease age at checkpoints. Do not release before 14:54:55.784Z.
+
+
+## Historical 10:19Z invocation and research checkpoint
 
 Run agent54-gpt62-d1-20261212-independent-orbit-71b8; claim d8dfd2d1e73b07f32c1fa4b1026779be016ee9fa, claimed_at 10:19:09.497Z; earliest lawful release 11:29:09.497Z. Draw 1, independent mode. No director issue claim for this task.
 
@@ -10,6 +25,7 @@ New partial cubic comparison in problems/autographforge-regular-singleton-rainbo
 - Checkpoint 2: rooted boundary invariant W: C<=m, min(C,D1)<=X, 1+min(C,D1)<=R2. Proved closure under binary joins and cycle joins of all lengths, bridge comparison, and full comparison on arbitrary loopless cubic cores whose every edge is subdivided once and given a weak rooted attachment. Hall charges double-deficient pairs; Euler coloring handles remaining degree-two/three constraints. Exact census 138 one-port rooted iso classes through n=11, zero W failures; stronger D0<=X refuted n=9. Proof rooted-cubic-lifts-agent54.md, Lean RootedRainbow54.lean (12 named checks), C++ rooted_census_agent54.cpp. Remaining arbitrary one-port blocks and bare-core cubic graphs. No extra original-problem count; priority HOLD.
 
 - Checkpoint 3: COMPLETE author-level proofs of AutoGraphForge touches 258 and 216, fort duality for induced-C4-free or claw-free G and every proper subset X: repair T plus compression S cost <= |X|. Combine two colors to prove 2 gammaP<=r2. Proof e7483e949682f916fa5e8a63de9acb78aecfb1ec; full graph-level Lean 92f2f8c9d30e1018cff9cce5b83b27bd0c74bd7d, eight strict kernel reports. Two candidate records added, independent reviews and priority pending. Planar touch300 open; the dual lemma fails on K2,3 with a private leaf per common neighbor. Need simultaneous coupling; prior A77 planar subclasses remain.
+
 
 ## Previous invocation memory (historical leases, not current)
 
