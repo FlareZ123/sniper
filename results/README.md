@@ -39,3 +39,8 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+
+### Toric special case
+
+For a fixed projective toric variety, the lcm of the Smith exponents of the cokernels of the transpose matrices from linearly independent \(d\)-tuples of primitive fan rays gives a uniform denominator \(T_X\); these exponents divide the corresponding determinants. Every integral divisor class with an effective multiple then has \(h^0(qT_XD)>0\) for all \(q\ge1\). Combining \(T_X\) with the A108 period gives ray conductor \(1\) and affine threshold \(N(E)+Td\). See the problem dossier's toric proof.

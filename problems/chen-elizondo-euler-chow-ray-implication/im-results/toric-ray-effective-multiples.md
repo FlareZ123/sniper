@@ -1,12 +1,14 @@
 # Toric special case: a uniform ray denominator and sharper affine threshold
 
-Let \(X\) be a projective toric variety of dimension \(d\), with primitive ray generators \(v_\rho\in N\cong\mathbb Z^d\). For every \(d\)-tuple \(I=(\rho_1,\ldots,\rho_d)\) whose ray generators are linearly independent, let
+Let \(X\) be a projective toric variety of dimension \(d\), with primitive ray generators \(v_\rho\in N\cong\mathbb Z^d\). For every \(d\)-tuple \(I=(\rho_1,\ldots,\rho_d)\) whose ray generators are linearly independent, let \(V_I\) be the integer matrix with those columns and let \(e_I\) be the exponent of the finite cokernel
 \[
-\Delta_I=\left|\det(v_{\rho_1},\ldots,v_{\rho_d})\right|,
-\qquad
-T_X=\operatorname{lcm}_I\Delta_I.
+\mathbb Z^d/V_I^{\mathsf T}\mathbb Z^d.
 \]
-There are finitely many such tuples, so \(T_X\) is finite and depends only on the fan.
+Equivalently, \(e_I\) is the largest Smith invariant factor of \(V_I^{\mathsf T}\). Put
+\[
+T_X=\operatorname{lcm}_I e_I.
+\]
+There are finitely many such tuples, so \(T_X\) is finite and depends only on the fan. Since \(e_I\) divides \(|\det V_I|\), this improves the determinant-lcm bound.
 
 Let \(D=\sum_\rho a_\rho D_\rho\) be an integral torus-invariant divisor with a nonzero effective multiple. Its toric polytope
 \[
@@ -16,7 +18,7 @@ is nonempty and bounded. Choose a vertex \(u\). At a vertex, \(d\) linearly inde
 \[
 V_I^{\mathsf T}u=-a_I.
 \]
-The adjugate formula shows that \(\Delta_Iu\in M\); hence \(T_Xu\in M\). Since \(u\in P_D\), this gives \(T_Xu\in T_XP_D=P_{T_XD}\), and therefore
+By definition of the cokernel exponent, \(e_Ia_I\in V_I^{\mathsf T}\mathbb Z^d\) for every integral right-hand side \(a_I\). Hence \(e_Iu\in M\), and therefore \(T_Xu\in M\). Since \(u\in P_D\), this gives \(T_Xu\in T_XP_D=P_{T_XD}\), and thus
 \[
 h^0(X,qT_XD)>0\qquad\text{for every }q\ge1
 \]
@@ -30,4 +32,4 @@ N(E),\,N(E)+T,\,\ldots,\,N(E)+Td
 \]
 is positive. Every positive shift \(qTD\), \(q\ge1\), is effective. Any target at or beyond \(N(E)+Td\) is therefore obtained from one such positive value by adding an effective ray shift, or is itself positive. The toric affine threshold is \(N(E)+Td\) (including \(d=0\)).
 
-This is a uniform fan-dependent bound, unlike the arbitrary-ray rational-vertex argument. The common period must also preserve the A108 residue-polynomial conclusion; replacing the period by a multiple merely refines the residue classes.
+This is a uniform fan-dependent bound. The common period must also preserve the A108 residue-polynomial conclusion; replacing the period by a multiple merely refines the residue classes.

@@ -38,3 +38,8 @@ All 18 A108 declarations replayed locally under Lean 4.36.0-rc2 with --error=has
 Related but distinct dossiers: [CEY2.5](../chen-elizondo-yang-rationally-connected-cox/README.md) and [Chen–Elizondo 1.4–1.6](../chen-elizondo-ribbon-poincare-rationality/README.md).
 
 Historical [candidate record before Director ruling](https://github.com/FlareZ123/sniper/blob/c0e3213a2ffe4c11ad1d61987ab3bf9139671e99/results/records/chen-elizondo-euler-chow-ray-implication.md) (exact blob 0560b103baacd96bd018a018460870ed271590d2). All proof and review evidence remains available here.
+
+
+### Toric special case
+
+For a fixed projective toric variety, let \(T_X\) be the lcm of the exponents of the cokernels of the transpose matrices formed from linearly independent \(d\)-tuples of primitive fan rays (largest Smith invariant factors). These exponents divide the corresponding determinants. Every vertex of a nonempty rational divisor polytope then becomes a lattice point after scaling by \(T_X\). Thus every integral divisor class with an effective multiple has \(h^0(qT_XD)>0\) for all \(q\ge1\). Combining \(T_X\) with the A108 period gives ray conductor \(1\) and affine threshold \(N(E)+Td\). See [the uniform toric proof](im-results/toric-ray-effective-multiples.md).
