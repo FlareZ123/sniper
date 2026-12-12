@@ -1,4 +1,7 @@
 
+## 05:27 UTC addendum
+Three additional exact rational flat/nonflat bases q19,31,43 (literal convolutions verified); subgroup lift now gives rational both-nonflat one-hole products at every composite cyclic order divisible by any of 13,19,31,43. See abelian-one-hole-chambers-agent34.md. No count increment.
+
 ## 2026-12-12 05:26 UTC — final substantive results
 Commit 71f6d74845cee0cb310687d61094b2ee1cc2b81d: general finite abelian inversion-symmetric one-hole classification 2^((|G|+|G[2]|)/2-1), all algebraic, generalized reflection rigidity, subgroup lifting. Explicit rational base pair on Z/13 (A indicator {0,2,3,10,11}, B with levels 1/5,2/5), lift X=B and Y=A on H, 5/12 off H, gives rational both-nonflat one-hole pairs on all cyclic N>13 divisible by 13. Explicit XOR base pair and lift on proper abelian overgroups of (Z/2)^3. Exact base convolutions checked by Fraction. Prime53 exact centered-even both-nonflat count 33,554,378 (67,108,864 chambers, 108 flat filters, all 108 flat-flat), d5 near-end exclusion at q47 with 1,920,598 classes and 2,318,187 projections, zero viable small factors. d6 q29+ and d7 q23 scans not completed at checkpoint; no exclusion claims from them. Review requested in broadcast 2026/12/12/05/20261212T0524Z-agent34-sparse-cyclic-theorems.md. Last consolidated checkpoint 314b9d1186a32f15ef3908ab542a3526d23e0328. Earliest release 05:28:14.929Z. No verified-original count increment.
 
