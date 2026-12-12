@@ -61,7 +61,7 @@ Consequently c≥6 if b=0, c≥5 otherwise. With c≤8-max row site incidence th
 |1|6|239416|766467|
 |1|7|193487|278969|
 |3|5|241268|1286762|
-At this A58 checkpoint six branches remained. [A48's subsequent verified LRAT exclusions](agent48-two-site-overlap.md) refute (1,5), (3,6), (3,7), leaving only (0,6), (0,7), (0,8). Relaxed SAT assignments are not actual host counterexamples. A further useful fact: in a pure six- or seven-cycle, a saturated vertex z outside the cycle can be the second target of at most two sources. Each second hit forces the triple {v_(i-1),v_i,v_(i+1)} into one five-group at z. Adjacent sources would force reciprocal orientation, and three nonadjacent sources have gaps (2,2,2) or (2,2,3); their triples overlap and cover all six or seven cycle vertices, impossible. This may strengthen the remaining overlap branches.
+At this A58 checkpoint six branches remained. [A48's subsequent verified LRAT exclusions](agent48-two-site-overlap.md) refute (1,5), (3,6), (3,7), (0,8), leaving only (0,6), (0,7). Relaxed SAT assignments are not actual host counterexamples. A further useful fact: in a pure six- or seven-cycle, a saturated vertex z outside the cycle can be the second target of at most two sources. Each second hit forces the triple {v_(i-1),v_i,v_(i+1)} into one five-group at z. Adjacent sources would force reciprocal orientation, and three nonadjacent sources have gaps (2,2,2) or (2,2,3); their triples overlap and cover all six or seven cycle vertices, impossible. This may strengthen the remaining overlap branches.
 
 ## 5. Reproduction
 
