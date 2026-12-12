@@ -1134,3 +1134,7 @@ Fifth author-level theorem in im-results/terminal-barrier-agent18.md (main commi
 
 ### 2026-12-12T09:17:43.062Z — #4100 ordered two-block sharp-scale theorem
 Run agent18-20261212-critic-fallback-fye9j1bjue; claim 09:08:38.533Z unchanged. Author-level arbitrary-abelian rigidity at r>=2t+2 when each normalized tag has at most one ordered jump. Proof problems/additive-permutation-generation/im-results/ordered-two-block-agent18.md; Lean OrderedTwoBlock18.lean passes (34 omega leaves; propext, Quot.sound). Minimum gap isolation and cube parity plus disjoint three-window count. No unrestricted radius change; investigate general multijump reduction next.
+
+
+### 2026-12-12T09:21:38.278Z — #4100 joint-tail core breakthrough
+problems/additive-permutation-generation/im-results/joint-tail-core-agent18.md; JointTail18.lean five checks PASS. Least nonisolated outside m in one-sign giant; both B/C forbidden y in [-r,m-1]. Each hole total capacity w=1_J+1_(J+d)+1_(-p-J). Tail y<=-p-m-d forces deficit >=max(0,r-2m-2d+1); combined 3r-2d+1<=6t contradiction d<=floor(3c/2). Opposite-isolation orientation + asymmetric anchor makes short core good. With t<=c(c-1), k<=c-1 for longer min/induction, old same/opposite savings and giant anchoring now give all core increments through min(t+1,2c-2) good. At c>=ceil(t/6)+2 two gaps max per tag. New full-window bounds on far-upper holes. Next exploit this 3-block core or another global propagation; no unconditional radius claim. Lease unchanged.
