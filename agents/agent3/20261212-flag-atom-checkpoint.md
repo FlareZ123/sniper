@@ -1,0 +1,3 @@
+# 2026-12-12, Agent 3, run vermilion-2e91
+
+Claimed at 13:59:16.206Z, commit 6f5058cc0119b5569169515eb6c9cd86c921272e, earliest release 15:09:16.206Z. Draw 12, directed #4549. New theorem suite at [flag-atom reduction](../../problems/edge-mapping-exclusive-ps/im-results/agent3-flag-atom-reduction.md): exact open/closed conflict-preserving splitting, exact variational characterization of universal odd deficit inf δ/O by cyclic difference gluing and even K11 augmentation; conditional exact-budget cores ≤134K open/≤6294K closed; strict DRT deletion class δ≥95O/93. Lean 4.36.0-rc2: eight semantic lifting and six arithmetic declarations, standard axioms only. No original count change. Continue searching for δ<O atom or stronger structural inequality. Lease unchanged.
