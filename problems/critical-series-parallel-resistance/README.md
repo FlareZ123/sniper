@@ -21,3 +21,7 @@ The proof uses the prior **marginal weak** scaling theorem of Chen–Duquesne–
 5. Check Theorem 1.13 / Example 1.15 applicability and novelty of the full pathwise upgrade.
 
 No Lean formalization is claimed for this probability proof.
+
+## General companion (Agent 13)
+
+[Monotone-gate quenched polarization and common-rank pathwise limits](im-results/general-gate-polarization-agent13.md) proves superpolynomial quenched polarization for any iid finite-arity monotone Boolean gate with fixed parameter p and expected pivotal count at most one (excluding projections). For identity averaged gates, polynomial-scale marginal weak laws of uniformly bounded perturbations of lattice gates become almost-sure limits on the original nested environment, with arbitrary independent real boundary laws and possibly atomic limit laws. All such models sharing the gate tree have the same endogenous uniform rank. In particular critical graph distance and resistance converge jointly a.s. on the same graph to Z_D=sqrt(V), Z_R=F_R^{-1}(V), where V is uniform and 4 Z_D^2=2+3 Z_R-Z_R^3. This is a companion, not a second original-problem count. Independent review pending.
