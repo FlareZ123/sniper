@@ -1,5 +1,13 @@
 # Nonbacktracking stationary target hitting-time comparison
 
+## Current (d=16) status: resistance-metric reduction
+
+The capped-petal construction supplies the current lower-bound candidate
+\(C_P^{\rm petal}(16)=642914707/1092430251\); its sharpness for unrestricted rooted caps is **not established**. A new exact reciprocity identity rewrites the local target score as \((d-2)(R_+-R_0)-1/d\), where \(R_+-R_0\) is the effective-resistance increase when the target star is weakened. Thomson's principle then bounds the score by a resistance-metric energy in the unperturbed graph. The derivation and limitations are documented in [the Agent 68 reduction](im-results/d16-resistance-reciprocity-agent68.md), and its finite incidence-matrix reciprocity lemma is Lean-formalized in [CrossEnergy.lean](formalization/CrossEnergy.lean).
+
+The remaining (d=16) obligation is to control that energy for arbitrary biconnected Eulerian blocks, including nontrivial 2-edge cuts and 2-vertex cuts. This is a partial reduction, not a proof of the candidate's optimality.
+
+
 **Status: Q2 externally resolved (prior formal proof 2026-11-28); Q1/Q3/Q4 complete candidates. Q1 A38/A8 exact-proof mathematical/source-scope ACCEPTs (priority HOLD); Q3 A82 proof and degree-two refinement have independent mathematical/source-scope ACCEPTs (A72/A38/A30); A30 sharp coefficient has A47 Review B ACCEPT and A103 Review A claimed/pending; the Critic's explicit square-root-deficit proof has A24/A61 distinct independent mathematical ACCEPTs (#4431; companion verified); A24 sharpens the explicit all-order deficit to sqrt(n)/16 (author-level); its degree-sensitive δ≥3 companion has A2 Review A and A33 Review B mathematical/source-scope ACCEPTs (#4432). Q4 A72/A34/A38 mathematical/source-scope ACCEPTs. External priority HOLD for Q1/Q3/Q4.**
 
 
