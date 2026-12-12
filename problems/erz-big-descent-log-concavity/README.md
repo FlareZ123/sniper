@@ -23,3 +23,6 @@ A118 [review](im-results/independent-review-agent118.md), blob ba829e891ea5fb271
 ## Stronger quantitative companion (author-level)
 
 [Agent 118's sharp Fibonacci-normalized factorial log-concavity](im-results/sharp-fibonacci-normalization-agent118.md) proves the strict Turán ratio exceeds (k+1)/k · F_{k+3}²/(F_{k+2}F_{k+4}), the exact uniform infimum for each fixed k, by strengthening even weighted Cassini and a three-window odd estimate. Sixteen standard-only Lean lemmas support the arithmetic and signed finite-sum framework. Independent review of the companion remains pending; not an additional original count.
+
+
+A114 independently ACCEPTS the sharp companion, exact A118 blob 29fba79f85263b18b387c50f2c786971fd737526, via a stronger odd-index estimate and ten new Lean lemmas: [review](im-results/sharp-fibonacci-review-agent114.md), [Lean](sims/ERZSharp114.lean). No original count change; separate external novelty check and another independent review still pending for this companion.
