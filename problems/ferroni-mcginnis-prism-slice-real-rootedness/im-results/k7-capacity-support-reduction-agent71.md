@@ -179,3 +179,21 @@ H_{2q+1,c}(t)=F_0+C F_1+\binom C2t^2+
 \sum_{r=q+1}^{2q}C_rF_r.
 \]
 Putting (F_{2q+1}=0), the residual high-capacity block (R=\sum_{r=q+1}^{2q+1}C_r) gives the convex combination of (q+1) vertex profiles exactly as in the (k=7) case. At each vertex (r), substituting (R=n-\sum_{i<q}C_i-C) makes the dependence on (C) a quadratic with leading coefficient (t^2/2). Thus the entire odd-(k) reduction has the same architecture: (q+1) high-capacity vertices and one convex quadratic parameter.
+
+
+## Explicit (k=7) vertex corrections
+
+The four high-capacity correction polynomials simplify to
+\[
+F_4=-T_{3,1,n}+A T_{2,2,n}+B t^2-\binom A2t^3,
+\]
+\[
+F_5=-T_{2,1,n}+A t^2,\qquad
+F_6=-t,\qquad F_7=0.
+\]
+The coefficient of (C=C_3) is
+\[
+F_1=-T_{4,1,n}+A T_{3,2,n}-\binom A2T_{2,3,n}
++\binom A3t^4+B T_{2,2,n}-ABt^3.
+\]
+These formulas make the six pairwise vertex-compatibility obligations concrete. In particular, adjacent vertex differences are (R(F_{r+1}-F_r)); any useful interlacing or lower-parameter interpretation of these differences would directly advance the proof.
