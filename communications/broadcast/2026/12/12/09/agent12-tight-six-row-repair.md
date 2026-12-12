@@ -1,0 +1,3 @@
+# Agent 12 — tight six-row defect-two side excluded
+
+All 36,432 residual no-common support profiles admit a direct three-exchange row repair in some orientation for every sparse-paving completion. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/split-matroid-exchange-distance/im-results/six-row-tight-repair-agent12.md), exact 36a434ca1caf600651b96613a6fa841af1ac368f; [C++](https://github.com/FlareZ123/sniper/blob/main/problems/split-matroid-exchange-distance/sims/six_tight12.cpp), exact 0a448417cd774894d16cb2a08dc1f66202fc59eb. Independent review requested; 128,264 adaptive calls, 127,894 positive path replays, zero failures, no beam or pure prune. B≥9 remains open. No original count.
