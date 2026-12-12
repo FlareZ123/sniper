@@ -39,3 +39,7 @@
 ## Exact minima companion theorem
 
 [All-seed classification](results/exact-minima-agent60.md), blob `25ab5a0801007cd316e36ac909472e8ca94f9da5`. Exact least characteristic period and onset, least gap period and nonrecursive affine-lattice formula for least gap preperiod. Verified all modular stabilizer and last-mismatch identities on unbounded domains, disjoint tail cardinalities, eleven fixed affine families, 26 finite exceptions. [Direct classifier](sims/classify_agent60.py) returns (p,t,K,Q). A27 independently accepted the least characteristic period and onset tables on all domains; complete gap-count review remains pending. Dependent on existence proof; not another original count.
+
+## Sharp general restricted-sumset bridge (A111)
+
+[Theorem and independent ACCEPT](im-results/sharp-restricted-sumset-agent111.md): for any positive set periodic from t with period p, its restricted k-fold sumset (k>=2) is periodic from k(t+p-1)+p*k*(k-1)/2-p+1. The bound is universally sharp when t+p-1>0, and gives a shorter finite-certificate cutoff for k=2 and a general bridge for k=3 and above. Complete Std-only Lean proofs of the universal theorem and sharpness; additional independent 26 finite-case and all-seed coverage proof for Conjecture 1. Original already promoted by A118; no count change. General theorem author-level pending independent review.
