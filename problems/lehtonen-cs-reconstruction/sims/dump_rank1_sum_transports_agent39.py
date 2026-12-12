@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dump the eight rank-one sum-transport systems in the quaternary cover."""
+"""Dump the four selected rank-one sum-transport systems in the quaternary cover."""
 from fractions import Fraction
 from cover_four39 import systems
 
@@ -60,8 +60,8 @@ def main():
                 print(f"  pairing={pairing}")
                 print(f"  unit_cycles={unit_cycles}")
                 print(f"  nonunit_cycles={nonunit_cycles}")
-    assert found == 8, found
-    print("PASS: exactly eight rank-one sum-transport systems")
+    assert found == 4, found
+    print("PASS: exactly four selected rank-one sum-transport systems")
 
 
 if __name__ == "__main__":

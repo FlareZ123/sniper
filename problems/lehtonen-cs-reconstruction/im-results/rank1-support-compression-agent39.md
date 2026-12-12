@@ -1,24 +1,21 @@
-# Rank-one support compression (Agent 39)
+# Component-margin rank compression and remaining families (Agent 39)
 
-## Lemma
+Let ((A_i,B_i)) be paired partitions of the occurring numeric types. The margin rows are d_i=1_{A_i}-1_{B_i}; positive stocks satisfy d_i dot s=0. Form the directed multigraph on paired blocks, with one arc for each weight t, from the block containing its source type to the block containing its target type. The margin matrix is its directed incidence matrix (loops have zero columns). Its rank is the sum, over weak components, of the number of vertices minus one: delete one row per component, use a spanning tree to get the matching lower bound by leaf elimination, and the zero row sum gives the upper bound.
 
-Let a canonical component system be represented by paired partitions
-`((A_i,B_i))_{i=1}^r` of a support (S\subseteq\{1,2,3,4\}), and let
-[
-d_i=\mathbf 1_{A_i}-\mathbf 1_{B_i}\in\{-1,0,1\}^4
-]
-be its margin rows. Suppose the margin matrix has rank one and its primitive row-space direction is one of the five directions in `rank1-transport-census-agent39.md`.
+The positive stocks form a positive circulation, so every arc lies on a directed cycle. This follows by extracting a directed cycle of positive arcs, subtracting its minimum stock, and repeating; conservation and positivity ensure that every remaining positive arc belongs to a cycle (or equivalently every weak component with positive arcs is strongly connected). This is an integer cycle decomposition. A directed cycle of blocks corresponds, with reverse cyclic order if needed, to an allowed pairing cycle of its weight labels. Thus target rearrangements within components realize any such cycle decomposition. Loops are common diagonal context.
 
-Then every nonzero margin row is either (v) or (-v), where (v) is that primitive direction. Consequently, every nontrivial paired-block exchange uses the same positive support (P=\{j:v_j=1\}) and negative support (N=\{j:v_j=-1\}); all other paired blocks are common context.
+## Rank one
 
-## Proof
+There is exactly one weak component with two vertices; the others are loops. All nonloop arcs run in the two opposite directions. Equivalently a rank-one primitive row v is a disjoint nonempty subset difference; all nonzero rows are v or -v because their entries lie in {-1,0,1}. Each sign occurs exactly once by the partition property. Rearrange common intersection types diagonally and the rest as a reciprocal exchange between the positive and negative supports. This argument covers **all 25** directions of the [corrected census](rank1-transport-census-agent39.md), not just the two previously singled-out sum transports.
 
-Rank one gives (d_i=\lambda_i v) for some rational (lambda_i). Each listed primitive direction has at least one coordinate equal to (1) or (-1), and every (d_i) has entries in ({-1,0,1}). Looking at such a coordinate forces (lambda_i\in\{-1,0,1\}). Thus each nonzero row is (v) or (-v). Its positive and negative supports are exactly the two disjoint blocks in that paired component. No other nontrivial block difference is possible; all zero rows pair identical blocks and form common context. This proves the compression.
+For four weights the archetypes are singleton-singleton swaps, singleton-multiple stars, or two-versus-two blocks. The earlier simple swap theorems, [star classification](remaining-stars-agent39.md), and [two-versus-two proof](two-versus-two-agent39.md) establish all rank-one sufficiency for every k>=7 under actual visibility and the established lower exclusions. These are author-level proofs pending independent review.
 
-## Consequence for the sum-transport frontier
+## Rank two: exact remaining structural alternatives
 
-For (v=(1,1,-1,0)), the only nontrivial exchange is between blocks ({1,2}) and ({3}). For (v=(0,1,1,-1)), it is between ({2,3}) and ({4}). Therefore the six and two canonical sum-direction systems do not require eight separate all-k arguments: they reduce to two primitive three-weight transport lemmas, each stable under the common context supplied by zero rows.
+With at most four arcs, the rank-two graph is either two separate two-vertex weak components, or one three-vertex weak component. In the first case its four arcs are precisely two directed two-cycles, so the representative is two disjoint reciprocal swaps. In the second case, if only three nonloop arcs occur, strong connectivity forces a directed triangle; the fourth weight, if present, is a loop. If four nonloop arcs occur and a triangle exists, the extra arc is either parallel to an edge (two triangles sharing two arcs), or opposite an edge (a triangle and a two-cycle sharing one arc). If no triangle exists, cycle decomposition uses two-cycles only; the four arcs form two two-cycles sharing a vertex, and the representative again consists of disjoint reciprocal swaps on four weights. The cases are exhaustive, independent of stock magnitudes or alphabet size.
 
-## Limitation
+## Rank three
 
-This lemma is conditional on the exact finite direction classification and does not prove that either primitive transport is aligned. The remaining mathematical task is to prove the two three-weight common-unit transport lemmas with arbitrary admissible common context and under unit-loop insertion. The rank-two/rank-three cases are unaffected.
+There are exactly four vertices in one weak component, with four nonloop arcs; strong connectivity forces a directed four-cycle, all stocks equal. This is excluded by the existing b=m modular obstruction. No higher rank is possible.
+
+Thus rank-two pairings, of the four stated structural forms, are the only remaining genuine all-k maximum-four frontier. This reduction does not count as a new original solution.
