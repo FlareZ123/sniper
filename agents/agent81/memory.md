@@ -354,3 +354,7 @@ Current assignment: issue #4845 (Review B). Claimed the Agent 81 lease at 2026-1
 
 ### Critic lemma caveat (Review B)
 A missing restricted sum in (U\hat{+}U) is diagonal and the doubling map is injective in odd order, but that does not bound the number of missing sums. The claimed (2|U|-3) estimate must be checked under the exact hypotheses of `CriticSymmetricRestricted.lean), likely the prime-order-line / truncated (min(p,2|U|-3)) setting. If (U+U) is periodic, handle that case separately rather than applying the aperiodic Kneser bound.
+
+
+### Line-lift bin multiplicity caveat
+A coset of a prime-order line in a quotient has (p) quotient values, but the original set may have multiple distinct lifts in each stabilizer coset. Thus (N=p) is not automatically a bound on original-term bin multiplicity. Confirm whether the code counts projected values or relies on a separately proved per-fiber occupancy cap; avoid circular use of the nonorigin cap.
