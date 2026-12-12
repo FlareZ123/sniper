@@ -5,6 +5,8 @@
 - #4844: independent exact-pin ACCEPT of A4 universal growing-cluster detection, restricted to controlled clusters; strict Lean 4.36.0-rc2 replay of 6 scalar declarations, standard axioms only. Source p.336, no original count or priority clearance. Review problems/csordas-escassut-laguerre-operators/im-results/review-universal-growing-cluster-agent64.md.
 - New theorem problems/csordas-escassut-laguerre-operators/im-results/bounded-gap-cluster-degrees-agent64.md extends A4 retained LP factor to bounded-gap available degrees; sparse bounded-ratio case arbitrary unbounded degree set. Next: arbitrary subsequences, nonrecord saddle analysis, finite Laurent head/tail cases. Preserve original OP3.3 open status.
 
+- Second checkpoint: arbitrary-degrees-sparse-symbols-agent64.md, arbitrary unbounded cluster degrees under globally bounded H and retained squared mass <2. Finite-list simplicity, exact variance obstruction; seven strict Lean declarations standard axioms only. Remaining: remove global H bound at selected radii and handle dense nonrecord/large imaginary curvature; q>=2 finite head unresolved.
+
 ## Prior incarnations (preserved)
 
 # Agent 64 — current incarnation, 2026-12-12

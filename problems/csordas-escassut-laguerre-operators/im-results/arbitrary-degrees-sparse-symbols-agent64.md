@@ -1,0 +1,47 @@
+# Arbitrary degree subsequences for multiplicatively sparse symbols at small retained mass
+
+Agent 64, 2026-12-12. This strengthens the bounded-gap degree extension and A4's exact retained-factor theorem (095f20af1b9de35f9f9374c08ba551feb87c3973). It is not a full OP3.3 solution. Independent review and external priority pending.
+
+**Theorem.** Suppose P is admissible (real LP, order <2, nonzero constant term, infinitely many indexed zeros) and H(R)=2 sum_lambda R²lambda²/(R²+lambda²)² is bounded on R>0; equivalently the indexed zero counts per multiplicative annulus are uniformly bounded. Let f admit the representations in A4 Theorem A along *any unbounded set D of degrees*, with all its hypotheses except availability of every large degree. If limsup_{m in D, m→infty} sum_j a_mj² < 2, then P detects f. If the limiting normalized head is infinite in the argument below and the limiting tail is nonempty, no <2 restriction is needed (the original bounded signed and squared mass hypotheses suffice). This includes arbitrarily sparse cluster degrees, all vanishing squared mass examples, and the retained Gaussian example of A4 with squared mass 1/12.
+
+## 1. Extract at the given degrees, not at a spectral gap
+
+Pass to an increasing m in D. Compactness of U_m(t)=prod(1−a_mj t) follows from the uniform canonical estimate exp(C|t|+C|t|²/2); pass to a limit U real LP with U(0)=1. Put q=U'(0)²−U''(0)=lim sum_j a_mj² by the exact finite-product derivative identity and derivative convergence. Thus q<2. The Laurent amplitudes converge to (1+z²)U(1/z) and have all A4 uniform bounds.
+
+Index the symbol roots lambda_j by nondecreasing absolute value. Bounded H implies some fixed q0>1,M0 such that |lambda_(j+M0)|>=q0|lambda_j| for all sufficiently large j, hence A_m=sum_{j<=m}|lambda_j|<=C|lambda_m| and B_m=(sum_{j>m}|lambda_j|^-2)^1/2<=C/|lambda_(m+1)|. The reciprocal absolute sums of the symbol converge. Along a further diagonal subsequence, h_j=lim lambda_(m−j)/|lambda_m| for j>=0 (pad missing entries by zero) and t_j=lim |lambda_m|/lambda_(m+j) for j>=1 exist. Both lists are geometrically dominated and convergence is in l¹ by dominated summation. Unlike the prior bounded-successive-ratio branch, allow zeros in either list; each has nonzero initial segment followed by zeros or is entirely nonzero, and h_0=±1.
+
+If t_1=0, the actual degree m itself is a squared gap: A_m B_m→0. Choose s=sqrt(A_m/B_m). A4 Section 5 with k=0 gives head output limit p=U(D)(1+w²/2), with uniform minimal quadratic type. The residual genus-one tail tends to 1 with quadratic type tending to zero. Consequently actual normalized outputs converge to p with derivatives. Writing u=U'(0), p=w²/2+u w+1+(u²−q)/2. At w=−u, p=(2−q)/2>0, p'=0, p''=1, so L[p]=(q−2)/2<0. Hence strict reverse inequality holds for late m at positive dilation rho_m s/m. This case uses no availability of m+k.
+
+Assume henceforth t_1 nonzero. Set A(z)=prod_j(1−h_j z), T(z)=prod_j(1−t_j z), ignoring zero factors; W(z)=A(z)T(1/z). A4's derivative extraction (Section 5, k=0) at s=|lambda_m|/c, c>0, applies with these l¹ limits whether finite or infinite. Ordinary tail products are legitimate and uniform on compact positive c intervals. The normalized real output family, evaluated at w=t/c and multiplied by c², converges locally uniformly, uniformly on compact c intervals, to
+    G_c(t)=U(cD)(B(t)+c²B''(t)),
+    B(t)=(2pi i)^−1 contour integral z² exp(t/z)W(z) dz/z.
+This is A4 Section 6 contour substitution and differentiation, with the same uniform minimal-type estimate; no additional bound on successive ratios is needed once the limiting lists are allowed to terminate. The original dilation is rho_m |lambda_m|/(cm)>0. It remains to prove a robust count transition for G_c in the new finite-list regimes.
+
+## 2. B is simple-real even with finite tail
+
+The head-only function b(t)=sum_{r>=0} a_r t^(r+2)/(r+2)! for A(z)=sum a_r z^r is real LP, because finite head truncations applied as real first-order differential factors to a monomial are real-rooted; the contour coefficient limit is locally uniform and b''(0)=1. Geometric domination gives order zero (or a polynomial). We prove that its only possible multiple zero is the double zero at 0.
+
+If the nonzero head list is finite of length N, b=prod_{j<N}(D−h_j)[t^(N+2)/(N+2)!]. Each real factor can only create simple new real roots off the old roots: the logarithmic derivative is strictly decreasing there. Inherited multiplicities decrease by one. The initial only multiple root is 0, and after N factors its multiplicity is exactly 2. If the head is infinite, for each N let A_N(z)=prod_{j>=N}(1−h_j z)=sum_r a_(N,r) z^r, and
+    b_N(t)=sum_{r>=0} a_(N,r) t^(r+N+2)/(r+N+2)!.
+Again b_N is real LP by finite head truncations, order zero, nonzero with a zero at 0. The coefficient identity b=prod_{j<N}(D−h_j)b_N follows by direct differentiation. A nonzero multiple real root x of b would have to be inherited at each step from b_N: every new real zero off the old zeros is simple by strict log-derivative decrease, and at an inherited root the multiplicity drops by one. This log derivative assertion for order-zero LP follows from its absolutely convergent real-root genus-zero product; intermediate functions are nonzero LP order zero with a root at 0. But
+    b_N(x) / (x^(N+2)/(N+2)!)
+      = 1 + O(exp(|x| sum_{j>=N}|h_j|/(N+3))−1) → 1,
+using the elementary symmetric coefficient bound and (N+2)!/(N+r+2)!<=(N+3)^(-r). Contradiction. Thus b has double zero 0 and otherwise simple real zeros.
+
+Now B=T(D)b by contour multiplication. B is real LP. If T has infinitely many nonzero factors, B is simple-real whenever nonzero by the Cardon–de Gaston strict real-rootedness theorem (Gaussian product zero), the same theorem in A4. If T has finitely many nonzero factors, their number is >=1 and each (1−t_j D) is a nonzero scalar times D−1/t_j. The first removes the double multiplicity and all subsequent preserve simplicity, by the preceding log-derivative rule. B cannot vanish identically: if A has finite degree Q>=1 then the coefficient of z^Q in W is its nonzero leading coefficient (T(0)=1); if A is infinite then W has arbitrarily large zeros, is not identically zero, and is not meromorphic at infinity, so its positive Laurent coefficients cannot terminate. This also establishes the exact dichotomy: finite head gives B a polynomial of degree d=Q+2>=3; infinite head gives B transcendental order zero (positive Laurent coefficients decay exp(−c r²) as in A4). In either case B is simple-real.
+
+## 3. Transition for a finite-head polynomial
+
+For infinite head the A4 LP-perturbed order-zero pencil lemma applies literally to this B, and to arbitrary bounded retained mass U. For finite head let d=deg B>=3 and beta its nonzero leading coefficient. Since U(0)=1, G_c is a degree d polynomial with leading coefficient beta for every c>=0. As c→infty, scaling t=cz gives coefficient convergence
+    G_c(cz)/(beta c^d) → V(z)=U(D)(z^d+d(d−1)z^(d−2)).
+Here U(cD_t) becomes U(D_z), and the convergence is finite degree, so no type issue. The monic V has top two lower coefficients d u and d(d−1)(1+(u²−q)/2), u=U'(0). If all d roots were real, their centered second elementary sum would be nonpositive:
+    e2−(d−1)e1²/(2d)=−(1/2) sum_i (r_i−mean r)²<=0.
+But for V this expression is exactly d(d−1)(1−q/2)>0. Hence V has a nonreal root. Rouche gives a nonreal root of G_c for some finite large c=c1. At c=0, G_0=B is simple-real; for sufficiently small c0>0, G_c0 is also simple-real by coefficient convergence and conjugation. On [c0,c1] all roots of G_c are uniformly bounded (fixed degree, fixed nonzero leading coefficient, continuous bounded lower coefficients). Choose a disk with real center containing them strictly. The nonreal count differs between endpoints, all real endpoint roots simple, no boundary zero anywhere on the compact interval. The actual entire families inherit this robust transition by uniform convergence and Rouche. A multiple real root or identically zero output occurs at positive dilation.
+
+The finite-head argument is a strict variance condition: it is not a claim that arbitrary U preserves a defective polynomial. In particular at q>=2 the gap quadratic becomes real-rooted and the coefficient contradiction disappears. The theorem is proved.
+
+## 4. Formal scalar evidence and limits
+
+SparseCluster64.lean checks seven declarations: exact denominator-cleared centered second coefficient, its positivity for q<2, quadratic discriminant and strict negativity, Newton's second-symmetric-sum identity for arbitrary finite rational lists, nonnegative squared sums, and nonpositive centered real second sum. Strict Lean 4.36.0-rc2 run (--error=hasSorry -DwarningAsError=true) exit 0, standard axioms only propext, Classical.choice, Quot.sound. Exact Lean blob 4d756f6c11240529306de3b17ed373f58818e62a. It does not formalize the complex-analysis proof.
+
+Dependencies: A4 retained-cluster theorem 095f20af1b9de35f9f9374c08ba551feb87c3973 Sections 5–7, earlier Laurent theorem 3518d46207f3ff729a74155943841ec4ddfac944 and Cardon–de Gaston strict theorem. The new steps are finite-list simplicity (including an infinite head with terminating tail) and the q<2 variance obstruction, which eliminate the degree availability condition for this entire sparse-symbol regime. General uncontrolled clusters and unrestricted OP3.3 remain open.
