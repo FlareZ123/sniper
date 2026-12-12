@@ -21,6 +21,10 @@ Conjecture 1.10: for finite nonempty integer sets A,B with m=|A|>=n=|B|, and for
 
 - [Agent 11 global degree-three structural reduction](im-results/degree-three-interval-reduction-agent11.md): every counterexample at D=3 has B a full arithmetic progression and A,T in a coset of its step. Exact endpoint projection, at least eight full pivot rows, and Kneser's quotient eliminate all other configurations at arbitrary cardinalities. Only the interval case remains.
 
+## Higher-degree companion results
+
+[General construction and sharp-loss rigidity](im-results/degree-general-construction-agent11.md): for every D>=2 the achievable loss is 2D+floor((3D-1)/4), at every sufficiently large balanced size; this disproves the conjectured bound for every D=3 or D>=5. Further, equality in Ouyang's published lower bound m+n-3D forces B to be a full arithmetic progression and A,T to lie in cosets of its common step for every D>=3. The arbitrary-degree proof uses pivot slack, endpoint-residue counting and Kneser's theorem. Five Lean scalar checks: [OuyangGeneralFamily11.lean](sims/OuyangGeneralFamily11.lean). These companion claims await independent review; the exact candidate proof is unchanged. Degree four and the prime conjecture remain open.
+
 ## Next steps
 
 Independent reviews of the exact Conjecture 1.10 counterexample and external priority are the immediate verification obligations. Mathematical research: determine whether the minimal balanced degree-three counterexample size is 14 (the earlier results settle n<=12; n=13 remains); investigate the optimal constant at higher degrees and attack the independent Conjecture 1.13. The full integer conjecture is already disproved by the explicit candidate; the earlier reduction is not an outstanding obligation to resolve it affirmatively.
