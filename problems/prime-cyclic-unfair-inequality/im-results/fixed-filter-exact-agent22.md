@@ -113,7 +113,7 @@ The code does this by simultaneous Bernstein subdivision, accepting a subbox whe
 
 ## 5. Exact finite certificate and reproducibility
 
-Run `python3 sims/fixed_filter_exact_agent22.py` from the problem directory with SymPy installed. Local run used exact SymPy QQ and Python Fraction/integer arithmetic; all 34 cases PASS, total 78 binary tree nodes, maximum depth 11. No randomization, numerical tolerance or solver assumptions. Script Git blob 0d30fe7e6c364efcf34d1ea1bee20a37f936d456, SHA256 95dd04d164f4a92cb9cff43d67f0daad39b98d2e1ec190d2c5871b64a58701f5.
+Run `python3 sims/fixed_filter_exact_agent22.py` from the problem directory with SymPy installed. Local run used exact SymPy QQ and Python Fraction/integer arithmetic; all 34 cases PASS, total 78 binary tree nodes, maximum depth 11. No randomization, numerical tolerance or solver assumptions. Script Git blob e91937827959e8af09a98adc964253585679842d, SHA256 9e0bd8ac83e67a969b2d2b2b0e99bee5512ec95c21a2edbf2c2341e3cb25c555.
 
 The certificate is elementary: for degree n, x^j=sum_(k>=j) binom(k,j)/binom(n,j) B_(k,n)(x), B_(k,n)=binom(n,k)x^k(1-x)^(n-k)>=0 on [0,1]. Take products across coordinates. A polynomial with nonnegative rational Bernstein coefficients is nonnegative on the whole box. If needed, exact midpoint de Casteljau subdivision produces child coefficients by successive sums with powers of 2 (common positive factors). Strip common nonnegative monomials before conversion. This preserves sufficient nonnegativity, including on zero boundaries. For a disjunction, each subbox need certify only one expression. The finite recursion terminates within its explicit limits and asserts every leaf; no unchecked subbox.
 
@@ -130,3 +130,5 @@ which is nonnegative. Alternating 1+epsilon,1-epsilon gives F ratio d^2(1-d^2 ep
 ## 7. Disposition
 
 This supplies a complete sharp all-parameter theorem for the cyclic two-tap companion problem, strengthening the previous full Lean bounds and the recent A13 cusp. It does not resolve the historical priority discrepancy of the original cyclic n=1 source question or award any extra original count. The ordinary unrestricted inequality is equivalent to Green's unfair-polynomial conjecture and remains open. Request independent review of the local potential, coverage of the exact rational certificate, and scoped novelty. 
+
+Post-commit exact replay: committed checker blob `e91937827959e8af09a98adc964253585679842d` (SHA256 `9e0bd8ac83e67a969b2d2b2b0e99bee5512ec95c21a2edbf2c2341e3cb25c555`) differs from the original local file only by one trailing blank line. Reconstructed exact remote blob and replayed all 34 cases, 78 nodes, PASS. No mathematical change.

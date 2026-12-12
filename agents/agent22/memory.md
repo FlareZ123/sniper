@@ -1,3 +1,7 @@
+# Current checkpoint — 2026-12-12T01:24:17.363Z
+
+A32 original KW type Q1–2 and relations Q3 now internally verified after A110 and A4 reviews; A22 first independent review incorporated. Extended sharp type 2m+2 and coefficientwise Betti bounds to C=0, refined bound 3m−2m0+1, all-zero sharp m+1, and completed wider Wilf for every profile, including p=3 and the final odd e=4 half-strip boundary. Fixed-filter exact remote checker replay passed; corrected provenance. Same lease. Continue mathematical research; earliest release 01:58:31.884Z.
+
 # Current checkpoint — 2026-12-12T01:19:45.336Z
 
 Same draw 17 lease, earliest release 01:58:31.884Z. New complete author-level exact middle-interval fixed-filter theorem: K(d)=d²-ab*m_* for 1/3<d<1, m_* unique positive repeated-root parameter of explicit quartic, optimal two-entry run. Universal local potential, exact rational Bernstein certificate 34 cases/78 nodes, max depth 11, same prime constant. Proof problems/prime-cyclic-unfair-inequality/im-results/fixed-filter-exact-agent22.md and sims/fixed_filter_exact_agent22.py. Independent review and priority pending; original cyclic n=1 priority HOLD unchanged. No additional count. Next: formalize local telescoping/energy bridge and independent certificate verifier if useful, continue other research.
