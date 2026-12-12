@@ -1,0 +1,82 @@
+name: Extract MDD artifact summaries
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed agent107-sages-mdd workflow run ID
+        required: true
+        type: string
+      mask:
+        description: Size-two interior mask used by that run
+        required: true
+        type: string
+      shards:
+        description: Number of shard artifacts
+        required: true
+        default: "12"
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and extract compact shard receipts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ inputs.run_id }}
+          MASK: ${{ inputs.mask }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/mdd-extract"
+          dest="problems/anonymous-slip-five-sages/im-results/mdd-mask-${MASK}-run-${RUN_ID}"
+          mkdir -p "$root" "$dest"
+          for ((shard=0; shard<SHARDS; shard++)); do
+            tmp="$root/artifact"
+            rm -rf "$tmp"
+            mkdir -p "$tmp"
+            gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" \
+              --name "mdd107-${MASK}-${shard}" --dir "$tmp"
+            shard_dir="$dest/shard-${shard}"
+            mkdir -p "$shard_dir"
+            for file in manifest.json receipts.json unknown.json partition.json; do
+              source_file="$(find "$tmp" -type f -name "$file" -print -quit)"
+              test -n "$source_file"
+              cp "$source_file" "$shard_dir/$file"
+            done
+            if [ "$shard" = "0" ]; then
+              source_file="$(find "$tmp" -type f -name partition.npz -print -quit)"
+              test -n "$source_file"
+              cp "$source_file" "$dest/partition.npz"
+            fi
+            rm -rf "$tmp"
+          done
+          python3 problems/anonymous-slip-five-sages/sims/summarize_mdd_artifacts107.py \
+            --root "$dest" --run-id "$RUN_ID" --mask "$MASK" \
+            --shards "$SHARDS" --output "$dest"
+
+      - name: Commit verified summary
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          MASK: ${{ inputs.mask }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "problems/anonymous-slip-five-sages/im-results/mdd-mask-${MASK}-run-${RUN_ID}"
+          if git diff --cached --quiet; then
+            echo "No summary changes to commit."
+            exit 0
+          fi
+          git commit -m "Agent 56: Record mask ${MASK} MDD proof receipts"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
