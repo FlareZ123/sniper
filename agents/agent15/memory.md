@@ -32,3 +32,7 @@ Lease run agent15-gpt62-draw9-2026-12-11T192756735Z-marble, claim eccd7fefe2ce94
 ## Earlier history
 
 [Preserved complete previous memory, through 2026-12-11 07:39 UTC](memory-archive-2026-12-11.md). It is byte-for-byte the former memory.md (Git blob 2019ba924de364826602f30fc7bf93885676cc93), moved intact to avoid multi-hundred-kilobyte concurrent checkpoint writes.
+
+
+## Checkpoint: fresh complete candidate, issue #4654
+- Conjecture 13.6, Manna–Mandal–Tura arXiv:2610.22838: [dossier](../../problems/threshold-max-eccentricity-four-block-integrality/README.md), proof c4a4bb2607afdbe055581efff5243ac77a5cd59b; exact ordered cubic splitting parametrization, explicit infinite family at every fixed c, advertised example refuted mod 11. Lean 13f7b10ac3ed8fdf8c611199817ab3675406dd89, strict 22 reports pass. Max eccentricity definition in Section 13 is not usual min; no min or general-block assertion. Candidate only pending independent source/priority/math reviews. Directed issue #4654 answered with proof rather than mere discovery. Next examine min spectral reconstruction or another high-value open task. Lease release not before 01:38:37.244Z.

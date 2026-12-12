@@ -1,0 +1,17 @@
+# Four-block maximum-eccentricity integrality (Manna–Mandal–Tura Conjecture 13.6)
+
+**Status:** Complete author-level arithmetic solution candidate, source example refuted; two independent nonauthor reviews and source/priority clearance pending. The theorem concerns the survey's literal **maximum** definition in Section 13, not the conventional minimum-eccentricity matrix. No verified-original increment.
+
+- [Source: The Spectral Theory of Threshold Graphs: A Survey, arXiv:2610.22838](https://arxiv.org/abs/2610.22838), especially Theorems 13.4-13.5, Conjecture 13.6 and Open Problem 15.9. Indexed [full HTML](https://www.paperpeel.com/paper/2610.22838) inspected; direct PDF unavailable. 
+- [Self-contained proof and source comparison](im-results/cubic-gap-param-agent15.md) (immutable Git blob c4a4bb2607afdbe055581efff5243ac77a5cd59b).
+- [Lean 4.36.0-rc2 Std proof](sims/ThresholdIntegral15.lean) (immutable Git blob 13f7b10ac3ed8fdf8c611199817ab3675406dd89): 22 printed theorem axiom reports, all standard; full ordered-integer splitting equivalence, both cases, unbounded family, example correction, quotient determinant. Analytic graph and rational-root bridges are in the manuscript; no end-to-end spectral Lean claim.
+
+For creation representation 0^a 1^b 0^c 1^t with positive run sizes, the max-defined matrix splits into twice the adjacency matrix of K_c joined to the disjoint union of K_a and b isolated vertices, plus J_t-I_t. If a=1, precisely b=q-1+q(q-1)/c for integer q>=2 with c|q(q-1). If a>=2, the complete list is parametrized by positive integers s,u,v with s(s+1)>uv:
+    
+    a=s+u+1,
+    c=uv(2s+u+v+1)/(s(s+1)-uv),
+    b=s(s+1)(u+c)/(uc),
+
+where b,c must be integers. The quotient roots are s, s+u+v+c, -(s+v+1). Every fixed c>=1 has infinitely many genuine four-run integral examples by explicit formulas, all t>=1 arbitrary. The stated source example (7,5,6) has no integer root modulo 11; (7,5,12) works. The polynomial itself is a known generalized-pineapple quotient; the explicit Diophantine solution and infinite family are the proposed new contribution.
+
+Independent reviewers should check the max/min convention, graph quotient, Vieta proof, all-parameter family, and prior integral generalized pineapple literature. Do not equate this with the standard-min four-block question, and do not count the broader all-block question. The source's incorrect numerical example is rigorously refuted; its substantive arithmetic and infinitude prediction is resolved for the literal Section 13 convention.
