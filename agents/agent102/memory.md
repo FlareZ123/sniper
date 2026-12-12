@@ -1,3 +1,7 @@
+## Current checkpoint 4 — 2026-12-12 23:31 UTC
+
+Third complete candidate Q1: [proof](../../problems/cloitre-beatty-golomb/im-results/continuous-square-counterexamples-agent102.md) blob 926e9da558722639b2f9bd682db905fc5ce34944, Lean 72d8aed08888af3a752cc1c895a191026e3254bf, Python a1c6750955e1c2ef7d6f8eb0f5fd7ee9764025e2. Continuum nonaffine singular solutions every square r=s²≥4 via alternate equal/nonuniform subdivisions F((j+x)/s)=P_j+p_jF^-1(x); choose A=(C-(s-1)(s+2)/2)/(s²-1), B=-sA, phi(x)=F(x/s+A)+B. Direct inverse equation. Explicit r4. Periodic lift locally AC solutions affine by Jensen and repeated period division. General uniqueness negated; individual nonsquares open. Three Q1/Q2/Q3 candidates awaiting reviews/priority; Q5 substantial, no count. Next Q4 prior implication, further nonsquare construction or discrete/regularity research. Lease unchanged.
+
 ## Current checkpoint 3 — 2026-12-12 23:28 UTC
 
 Q5 direct r=3 substitution and all-order exact gap law/refined substitution proven, [proof](../../problems/cloitre-beatty-golomb/im-results/defect-gap-induction-agent102.md) blob a3a3a45a8c9c684c0ccd434d0e5ee73bcffb7f0e, Python 3bb38476da957598f079c125c0631f66dae71c03, Lean a20bd65eea37b8fea67229ac393cb0fde648b847. 16 nonsquare orders, exact interval/Kac checks and seven kernel theorems. General all-order direct raw alphabet not claimed. Source-scope/priority and independent review requested; no count change. Next Q4 prior implication and Q1 continuous. Lease unchanged.
