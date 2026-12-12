@@ -46,12 +46,12 @@ class CNF(Base):
   for m in TV:
    if m not in MARKS:
     for h in H(2):self.add(*(-EP[s][h] for s in VS[m]))
-  Z={}
+  Z={};Qs={}
   for s,w in enumerate(SV):
    if s in marked:
-    m=marked[s];other=[v for v in w[1:4] if v!=m];assert all(v in known for v in other);r=count([known[v] for v in other]);Z[s]={plus(h,r):t for h,t in starT[m].items()}
+    m=marked[s];other=[v for v in w[1:4] if v!=m];assert all(v in known for v in other);r=count([known[v] for v in other]);Z[s]={plus(h,r):t for h,t in starT[m].items()};Qs[s]={plus(r,count([c])):self.x(m,c) for c in range(3)}
    else:
-    Q=self.channel(w[1:4],known);D={plus(e,h):None for e in EP[s] for h in Q};D={h:self.var() for h in sorted(D)};self.one(list(D.values()));Z[s]=D
+    Q=self.channel(w[1:4],known);Qs[s]=Q;D={plus(e,h):None for e in EP[s] for h in Q};D={h:self.var() for h in sorted(D)};self.one(list(D.values()));Z[s]=D
     for e,a in EP[s].items():
      for h,b in Q.items():self.add(-a,-b,D[plus(e,h)])
     if mode!='forward':
@@ -65,6 +65,7 @@ class CNF(Base):
   if mode=='hybrid':
    for A,B in PR:
     if len(A)==3:self.neqhist(A,B)
+  self.Z=Z;self.Q=Qs;self.EP=EP
   return self
 
 def main():

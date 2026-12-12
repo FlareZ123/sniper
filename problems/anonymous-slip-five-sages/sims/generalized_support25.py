@@ -89,7 +89,7 @@ def residual_conflicts(q,vs,R,cap=729):
     return len(q.cl)-n0
 
 def table_formula(mask,o,vs,R,ids,C,mode):
-    cuts=mode.startswith('cut-');coremode=mode.removeprefix('cut-')
+    stars=mode.startswith('star-');cuts=mode.startswith('cut-') or stars;coremode=mode.removeprefix('cut-').removeprefix('star-')
     marks,wi,roots=geom(mask);trans.MARKS=marks;trans.WI=wi
     q=trans.CNF().build(int(o))
     ix={int(v):i for i,v in enumerate(vs)}
@@ -143,6 +143,9 @@ def table_formula(mask,o,vs,R,ids,C,mode):
             b=bits.get(abs(x),0);truth|=b if x>0 else universe^b
         assert truth==universe,cl
     if cuts:residual_conflicts(q,vs,R)
+    if stars:
+        from star_cycle25 import strengthen
+        strengthen(q,vs,R)
     return q,len(roots)
 
 def prepare(mask,out):
@@ -219,7 +222,7 @@ def run_mask(mask,args):
     print('TASKS',mask,len(tasks),'shard',args.shard,'of',args.shards,'selected',len(chosen),'rows',sum(b-a for _,a,b in chosen),flush=True)
     def solve(o,a,b,mode):
         if certify(mask,o,a,b,vs,groups,mode,args):return b-a
-        factor='cut-factor' if mode.startswith('cut-') else 'factor'
+        factor='star-factor' if mode.startswith('star-') else 'cut-factor' if mode.startswith('cut-') else 'factor'
         if mode.endswith('pair') and b-a<=args.chunk//2:
             if certify(mask,o,a,b,vs,groups,factor,args):return b-a
         if b-a<=1:return 0
@@ -236,7 +239,7 @@ def main():
     p.add_argument('--shard',type=int,required=True);p.add_argument('--shards',type=int,required=True)
     p.add_argument('--chunk',type=int,default=800);p.add_argument('--seconds',type=int,default=45)
     p.add_argument('--max-tasks',type=int,default=0)
-    p.add_argument('--mode',choices=['pair','factor','cut-pair','cut-factor'],default='pair')
+    p.add_argument('--mode',choices=['pair','factor','cut-pair','cut-factor','star-pair','star-factor'],default='pair')
     p.add_argument('--cadical',default='cadical');p.add_argument('--checker',required=True)
     p.add_argument('--replay',type=Path)
     a=p.parse_args();assert 0<=a.shard<a.shards and a.chunk>0 and a.seconds>0
