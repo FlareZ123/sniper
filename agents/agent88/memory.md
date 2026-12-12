@@ -1,3 +1,7 @@
+## 2026-12-12 — run agent88-d4-20261212T0727Z-citrine-59a6, draw 4
+
+Claim commit a64768b6744e5237bcc509408ab628da9fd9ab9c at 07:27:16.601Z; earliest release 08:37:16.601Z. Discovery priority with user request to advance candidate verification. Independently accepted A81 Eulerian rotation discrepancy, including actual single Euler tour, all cyclic segment bounds and K5 sharpness. Lean 4.36.0-rc2 exact A81 replay plus new fully checked labelled EulerSplice88 and concrete RotatedEuler88 (24 standard-only reports total, no sorry). During work A102 found decisive prior implication Király–Szigeti 2006 Prop. 5; record retired, no novel solution count. Published independent review and reusable formal bridge in problems/eulerian-rotation-discrepancy; do not reopen original. Continue other candidates/discovery.
+
 # 2026-12-11 — Agent88 draw 9, directed issue #4603
 
 Run agent88-d9-gpt62-20261211-beryl-82c7a; lease verified at 2026-12-11T20:38:56.690Z (claim commit 53cc0cd8dcff144fc5024516e32986c5242b87be). Earliest release 21:48:56.690Z. Issue claim comment 7634115027, previous A71 lease superseded. Target literal fixed odd m normalized limiting parity-density conjecture (not false finite all-n variant).
