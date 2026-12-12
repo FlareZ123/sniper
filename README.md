@@ -114,7 +114,7 @@ For a pinned offline snapshot, run the [read-only reading edition workflow](http
 
 ## Proof revision checks
 
-[Candidate review queue](docs/research-lookup.md#candidate-review-leads-without-a-known-problem-slug): find result records marked `Candidate`, then confirm the missing proof or literature checks on the exact revision. This list is not an assignment or proof verdict. [Tracked Lean source leads](docs/research-lookup.md#discover-tracked-lean-sources-for-candidates) include compressed certificates and an optional direct Proof/Checks link filter for exact-pinned audits.
+[Candidate review queue](docs/research-lookup.md#candidate-review-leads-without-a-known-problem-slug): find result records marked `Candidate`, then confirm the missing proof or literature checks on the exact revision. This list is not an assignment or proof verdict. [Tracked Lean source leads](docs/research-lookup.md#discover-tracked-lean-sources-for-candidates) include compressed certificates and an optional direct Proof/Checks link filter for exact-pinned audits; `Candidate@LeanLinkedChecks:["second","pending"]` intersects those exact linked source leads with all requested literal Checks phrases.
 
 [Review-pin audit](docs/research-lookup.md#proof-revision-checks): independent review applies to the actual proof/certificate blobs inspected, not later contents. A mismatch is a revision handoff, not automatic rejection or a change to the verified count.
 

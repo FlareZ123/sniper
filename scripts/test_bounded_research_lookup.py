@@ -554,6 +554,82 @@ class TestBoundedLookup(unittest.TestCase):
                             page["rows"][0]["lean_blob"])
 
 
+    def test_result_status_linked_lean_with_checks_conjunction(self):
+        self.make_records(7)
+        root = "problems/alpha/sims/"
+        p, q = root + "P.lean", root + "Q.lean.gz"
+        self.write(p, "theorem p : True := trivial\n")
+        # Metadata only: deliberately not a valid gzip archive.
+        self.write(q, "not gzip\n")
+        link = lambda name: f"[source](../../{root}{name})"
+        for i, proof, checks in (
+                (0, link("P.lean") + " " + link("Q.lean.gz#theorem"),
+                 "x" * 350 + " ACCEPT; second independent review pending [literal.*]"),
+                (2, "analytic proof", "second independent review pending " + link("P.lean")),
+                (4, "ACCEPT " + link("P.lean"), "second independent review pending"),
+                (6, "analytic proof", "ACCEPT; second independent review pending"),
+                (1, link("Q.lean.gz"), "ACCEPT; second independent review pending")):
+            path = f"results/records/card-{i:04d}.md"
+            card = (self.repo / path).read_text(encoding="utf-8")
+            card = card.replace("**Proof:** proof link", "**Proof:** " + proof)
+            card = card[:card.index("**Checks:** ")] + "**Checks:** " + checks + "\n"
+            self.write(path, card)
+        self.git("add", ".")
+        self.git("commit", "-qm", "linked Lean Checks fixture")
+        self.rev = self.git("rev-parse", "HEAD")
+        pinned = self.rev
+        terms = ["accept", "SECOND", "pending"]
+        query = "Candidate@LeanLinkedChecks:" + json.dumps(terms)
+        page = self.page("result-status", query, limit=1)
+        self.assertEqual(page["field_selector"], "LeanLinkedChecks")
+        self.assertEqual(page["checks_literals"], terms)
+        self.assertEqual(page["total_matching_records"], 1)
+        self.assertEqual(page["total_matching_pairs"], 2)
+        self.assertEqual(page["total_matching_files"], 2)
+        self.assertEqual(page["next_offset"], 1)
+        row = page["rows"][0]
+        self.assertEqual(row["title"], "Card 0")
+        self.assertEqual(row["lean_path"], p)
+        self.assertEqual(row["lean_blob"], self.git("rev-parse", pinned + ":" + p))
+        self.assertEqual(row["linked_fields"], ["Proof"])
+        self.assertTrue(row["checks_truncated_before"])
+        self.assertIn("ACCEPT", row["checks_preview"])
+        self.assertLessEqual(len(row["checks_preview"]), 240)
+        self.assertTrue(row["checks_url"].endswith("#L" + str(row["checks_line"])))
+        self.assertIn(pinned, row["checks_url"])
+        exact = bounded.record_page(self.repo, pinned, row["source"], row["checks_line"], row["blob"])
+        self.assertIn("second independent review pending", exact["text"])
+        tail = self.page("result-status", query, offset=1, limit=1)
+        self.assertEqual(tail["rows"][0]["lean_path"], q)
+        self.assertEqual(tail["rows"][0]["lean_transport"], "gzip")
+        self.assertIsNone(tail["next_offset"])
+        self.assertEqual(self.page("result-status", query.replace("Candidate", "Verified"))
+                         ["total_matching_records"], 1)
+        self.assertEqual(self.page("result-status", 'Candidate@LeanLinkedChecks:["[literal.*]"]')
+                         ["total_matching_records"], 1)
+        self.assertEqual(self.page("result-status", 'Candidate@LeanLinkedChecks:["literal.Z"]')
+                         ["total_matching_records"], 0)
+        self.assertEqual(self.page("result-status", 'Candidate@LeanLinkedChecks:["second","absent"]')
+                         ["total_matching_pairs"], 0)
+        for suffix in ("", "[]", '["a","A"]', '["a",3]', '["a","b\\n"]',
+                       '["\\ud800"]', json.dumps([str(i) for i in range(9)])):
+            with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                self.page("result-status", "Candidate@LeanLinkedChecks:" + suffix)
+        cases = [{"kind": "result-status", "query": "Candidate@LeanLinked", "limit": 1},
+                 {"kind": "result-status", "query": query, "limit": 1}]
+        with mock.patch.object(result_lookup, "load_lean_inventory",
+                               wraps=result_lookup.load_lean_inventory) as inventory:
+            batch = bounded.batch_page(self.repo, pinned, json.dumps(cases))
+            self.assertEqual(inventory.call_count, 1)
+        self.assertEqual([case["page"]["total_matching_pairs"] for case in batch["cases"]], [4, 2])
+        self.assertNotIn("checks_literals", batch["cases"][0]["page"])
+        self.write(p, "theorem p : True := by trivial\n")
+        self.git("add", p)
+        self.git("commit", "-qm", "new source")
+        self.rev = self.git("rev-parse", "HEAD")
+        self.assertEqual(bounded.lookup_page(self.repo, pinned, "result-status", query, limit=1), page)
+        self.assertNotEqual(self.page("result-status", query)["rows"][0]["lean_blob"], row["lean_blob"])
+
     def test_result_status_lean_archive_and_record_link_filter(self):
         import gzip
 

@@ -27,21 +27,21 @@ DOSSIER_RELATIONS = {"all", "both", "record-only", "portfolio-only", "unindexed"
                      "unindexed-with-results", "missing-directory"}
 
 
-def checks_any_literals(term: str) -> list[str]:
-    """Decode bounded literal alternatives without changing legacy syntax."""
+def checks_any_literals(term: str, *, selector: str = "ChecksAny", minimum: int = 2) -> list[str]:
+    """Decode bounded literal strings; the legacy union requires at least two."""
     try:
         values = json.loads(term)
     except (ValueError, RecursionError) as exc:
-        raise ValueError("ChecksAny requires a JSON array of 2..8 literal strings") from exc
-    if (not isinstance(values, list) or not 2 <= len(values) <= 8
+        raise ValueError(f"{selector} requires a JSON array of {minimum}..8 literal strings") from exc
+    if (not isinstance(values, list) or not minimum <= len(values) <= 8
             or any(not isinstance(value, str) or not value.strip()
                    or any(ord(c) < 32 or ord(c) == 127
                           or 0xD800 <= ord(c) <= 0xDFFF
                           or c in "\x85\u2028\u2029" for c in value)
                    for value in values)):
-        raise ValueError("ChecksAny requires 2..8 nonempty single-line literal strings")
+        raise ValueError(f"{selector} requires {minimum}..8 nonempty single-line literal strings")
     if len({value.casefold() for value in values}) != len(values):
-        raise ValueError("ChecksAny alternatives must be distinct ignoring case")
+        raise ValueError(f"{selector} literals must be distinct ignoring case")
     return values
 
 
@@ -54,18 +54,20 @@ def parse_query(query: str) -> tuple[str, str, str]:
     Status@LeanLinked[:literal] restricts that inventory to local Proof/Checks links.
     Status@Portfolio[:relation] joins records to exact current portfolio rows.
     Status@ChecksAny:["literal", "alternative"] unions literal Checks matches.
+    Status@LeanLinkedChecks:["literal", "literal"] intersects linked Lean paths
+    with all specified literal Checks matches.
     """
     head, sep, term = query.partition(":")
     status, at, field = head.partition("@")
     if (status not in ("Candidate", "Verified") or (sep and not term.strip())
-            or (at and (field not in ("Proof", "Checks", "Evidence", "Lean", "LeanLinked", "Portfolio", "ChecksAny")
+            or (at and (field not in ("Proof", "Checks", "Evidence", "Lean", "LeanLinked", "Portfolio", "ChecksAny", "LeanLinkedChecks")
                         or (field not in ("Lean", "LeanLinked", "Portfolio") and not sep)
                         or (field == "Portfolio" and sep and term not in PORTFOLIO_RELATIONS)))):
-        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal], @LeanLinked[:literal], @Portfolio[:relation] or @ChecksAny:[JSON literals]")
+        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal], @LeanLinked[:literal], @Portfolio[:relation] or @ChecksAny/@LeanLinkedChecks:[JSON literals]")
     if len(query) > 200 or any(ord(c) < 32 or ord(c) == 127 for c in query):
         raise ValueError("result-status query must be single-line text of at most 200 characters")
-    if field == "ChecksAny":
-        checks_any_literals(term)
+    if field in ("ChecksAny", "LeanLinkedChecks"):
+        checks_any_literals(term, selector=field, minimum=1 if field == "LeanLinkedChecks" else 2)
     return status, field if at else "Checks", term
 
 
@@ -199,7 +201,8 @@ def load_lean_inventory(repo: Path, revision: str, records: list[dict]) -> tuple
 
 
 def lean_status_page(repo: Path, corpus: dict, query: str, status: str, term: str,
-                     offset: int, limit: int, *, linked_only: bool = False) -> dict:
+                     offset: int, limit: int, *, linked_only: bool = False,
+                     checks_literals: list[str] | None = None) -> dict:
     """Page record/source pairs; file presence is not proof or statement fidelity."""
     revision = corpus["revision"]
     selected = [entry for entry in corpus["records"] if entry["status"] == status]
@@ -210,7 +213,12 @@ def lean_status_page(repo: Path, corpus: dict, query: str, status: str, term: st
     rows = []
     total = 0
     matching_records, matching_files, matching_dossiers = set(), set(), set()
+    patterns = [re.compile(re.escape(value), re.IGNORECASE) for value in checks_literals or []]
     for entry in selected:
+        # Literal conjunction on Checks only, never on a proof, title, or another record.
+        check_matches = [pattern.search(entry["checks"]) for pattern in patterns]
+        if any(match is None for match in check_matches):
+            continue
         root = entry["dossier"].removesuffix("/README.md")
         # A local link is only an explicit navigation witness, not a proof pin.
         linked = {field: {path for _, path in local_targets(entry["source"], entry[field.lower()])}
@@ -238,12 +246,28 @@ def lean_status_page(repo: Path, corpus: dict, query: str, status: str, term: st
                 "lean_transport": "gzip" if path.endswith(".lean.gz") else "plain",
                 "linked_fields": linked_fields,
             })
+            if checks_literals is not None:
+                value = entry["checks"]
+                position = min(match.start() for match in check_matches)
+                start = max(0, min(position - 40, len(value) - CHECKS_CHARS))
+                stop = min(start + CHECKS_CHARS, len(value))
+                rows[-1].update({
+                    "checks_line": entry["checks_line"],
+                    "checks_url": base + quote(entry["source"], safe="/") + "#L" + str(entry["checks_line"]),
+                    "checks_preview": value[start:stop],
+                    "checks_preview_start": start,
+                    "checks_truncated_before": start > 0,
+                    "checks_truncated_after": stop < len(value),
+                })
     issues = corpus["issues"]
     return {
         "schema": "sniper-result-lean-source-page-v1", "revision": revision,
         "record_tree": corpus["record_tree"], "kind": "result-status",
         "query": query, "status": status,
-        "field_selector": "LeanLinked" if linked_only else "Lean", "path_literal": term,
+        "field_selector": ("LeanLinkedChecks" if checks_literals is not None else
+                           "LeanLinked" if linked_only else "Lean"),
+        "path_literal": term,
+        **({"checks_literals": checks_literals} if checks_literals is not None else {}),
         "inventory_formats": ["plain", "gzip"],
         "direct_entries": corpus["direct_entries"], "parsed_counts": corpus["parsed_counts"],
         "unclassified_count": len(issues), "unclassified_examples": issues[:5],
@@ -262,7 +286,10 @@ def lean_status_page(repo: Path, corpus: dict, query: str, status: str, term: st
                        "not decoded text, for gzip). No Lean source or archive was read, decoded or executed; "
                        "existence does not establish theorem coverage, "
                        "kernel acceptance, statement fidelity, review status, or novelty. "
-                       "Shared sources outside the dossier and unclassified records are excluded."),
+                       "Shared sources outside the dossier and unclassified records are excluded." +
+                        (" LeanLinkedChecks additionally requires all literal Checks phrases in the same record; "
+                         "the bounded preview may omit some matches. These phrases do not identify independent reviewers "
+                         "or establish any pending obligation." if checks_literals is not None else "")),
     }
 
 
@@ -528,11 +555,13 @@ def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path
     fields = ("Proof", "Checks") if selector == "Evidence" else ("Checks",) if literals is not None else (selector,)
     if not 0 <= offset <= 1_000_000 or not 1 <= limit <= 20:
         raise ValueError("offset must be 0..1000000; limit must be 1..20")
-    if selector in ("Lean", "LeanLinked"):
+    if selector in ("Lean", "LeanLinked", "LeanLinkedChecks"):
         if repo is None:
             raise ValueError("Lean path lookup requires the pinned research repository")
-        return lean_status_page(repo, corpus, query, status, term, offset, limit,
-                                linked_only=selector == "LeanLinked")
+        checks = (checks_any_literals(term, selector=selector, minimum=1)
+                  if selector == "LeanLinkedChecks" else None)
+        return lean_status_page(repo, corpus, query, status, "" if checks is not None else term,
+                                offset, limit, linked_only=selector != "Lean", checks_literals=checks)
     if selector == "Portfolio":
         if repo is None:
             raise ValueError("portfolio link lookup requires the pinned research repository")
