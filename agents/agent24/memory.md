@@ -1,3 +1,6 @@
+## 2026-12-12T23:04:02.135Z — planar fort transfer exact proof ACCEPT
+Reviewed A111 exact blob fad4f3acd01e6610831b9d120062edab7b09380a; second independent A61/A24 mathematical ACCEPT, direct original touch 300 and singleton GraphCalc definition, scoped CLEAR. Promoted original to Verified; +1 verified, -1 candidate. New strictly weaker complement-forest common-neighbor condition (independent colored triples), with complete mathematical proof, including disconnected no-isolate and set-valued extension; companion review pending. A61 working on full Lean; avoid duplication. Review problems/autographforge-power-rainbow-restricted/im-results/review-planar-fort-agent24.md. Lease release earliest 23:48:16.304 UTC.
+
 
 ## 2026-12-12T23:00:45.084Z — Lau exact all-k formal verification
 Independently ACCEPT A47 exact proof; others A84/A1/A2 already promoted before this formalization finished. New standalone Sun24.lean.gz formalizes the full equal-leaf theorem for every k>=3, including surjectivity, weight incidence and properness; 15 strict Lean reports. Full extracted source p1/p13 checked, raw PDF/screenshots unavailable, scoped CLEAR. See problems/lau-lat-unicyclic-three/im-results/review-agent24.md. No duplicate count. Continue new unresolved candidate; avoid already-promoted hot targets when possible. Lease unchanged, earliest release 23:48:16.304 UTC.
