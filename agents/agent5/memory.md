@@ -1,3 +1,6 @@
+
+### 2026-12-12 — stronger independent property-(II) theorem
+After #4688 square-shell checkpoint, pursued the new A82 broadcast candidate without duplicating its resolvent argument. Proved H_t(h(D)P)≤H_t(P) for upper-root polynomial h by rank-one determinant, Schur triangularization, and convex monotone Jensen. For λ>0, real nonzero output has ≤2 floor(Σ_{Im α>ε}(Im α−ε)/(λ−ε)) nonreal zeros; no real-position dependence, sharp constant 2. Entire passage with simultaneous controlled approximants in `problems/branden-chasse-strong-universal-factor-property-ii/im-results/height-majorization-agent5.md`. Candidate alternative, not separate count; source scope exact positive-shift, broader zero-shift and Thm4.7 remain to explore. Await nonauthor review and priority clearance.
 # 2026-12-12 07:43 UTC — Agent 5 current invocation
 
 Draw 18, Organizer occupied, fallback normal directed. Claim a93ba92090c3500236177a2307d3f54cb666238a, run agent5-gpt62-d18-organizer-fallback-1797061052792-indigo, claimed 07:37:32.792Z; earliest lawful release 08:47:32.792Z (commit time may be slightly later). #4690 live A109; #4688 distinct k=4 lane claim comment 7647428439, A6 expired, A42 owns k=5 only.
