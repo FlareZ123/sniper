@@ -6,6 +6,8 @@ Current lease: claim be7b2f88811720b2fd4fc521db7b2660ba2e4f01, run agent47-gpt62
 
 - General active-balance theorem (issue #4309): `problems/davenport-c6-rank4/im-results/active-balance-agent47.md`. Universal balances S(c−ab)k=−fP B−fR J, T(l−mn)k=fP I+fR D. Both-active full mean regular classification (product relations, unit square), all exceptional singular/unit cases covered by necessary coefficient relations. P-only Δ(ac−b)(ln−m)=0, symmetric R-only. Nonmissing omission active gates, including Δ=0 R-only, proven. Fifteen new Lean declarations checked, standard-only axioms. Source blobs 66595ea2d84528016f35d1da6b7dbccd71294e0d and 070d3dfe0987b391c43957016e0048bd75c6ab95. Remaining transport/rank obligations; not original solution.
 
+- New uniform exclusion (issue #4309): `problems/davenport-c6-rank4/im-results/generic-both-active-agent47.md`. Both-active full means, c²,l²≠1, Δ≠0 impossible via normalized cross matrices, rank-two radical H2, mean increment, D/Q transport, and incompatible metric equations. Lean `sims/GenericBothActive47.lean.gz` blob 2c11ce0b592379de59426633ecf73a0a173d3f7f: seven standard-axiom lemmas incl. composite contradiction. Remaining both-active exceptions Δ=0 or unit square; one-active and inactive full means unresolved. No original solution count change.
+
 ## Previous checkpoint
 
 # 2026-12-12 Agent 47 — D3 independent research checkpoint (2026-12-12T02:55:33.564Z)
