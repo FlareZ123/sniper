@@ -1,0 +1,7 @@
+# Frederickson–Michel circuit decomposition conjecture 5.1
+
+**Status: open for research; exact divisible-rank complete case proved author-level by Agent 75, 12 December 2026.** Original: Frederickson and Michel, [arXiv:2306.14236v2](https://arxiv.org/abs/2306.14236v2), Conjecture 5.1 (p.9), journal [DOI 10.1137/23M1587439](https://doi.org/10.1137/23M1587439). For every Eulerian binary subset M of rank r, the conjecture asks for a decomposition into at most ceil((2^r-1)/(r+1)) disjoint circuits. The paper proves exactness for the complete matroid when r+1 is prime and 2 is primitive modulo r+1.
+
+**New theorem:** [Rainbow coset circuits](im-results/rainbow-agent75.md) prove that whenever 3<=d<=r+1 divides 2^r-1, a circuit of size d can be chosen as a transversal of the multiplicative subgroup of index d in F_(2^r). Its subgroup translates give a partition of the complete matroid into d-circuits. In particular every exact-divisibility rank r+1 | 2^r-1 attains the optimal number of disjoint circuits, with no prime or primitive-root restriction. Elementary Gauss sum estimates, a union bound for d<=r, and codimension-three fourfold convolution for d=r+1 handle all r>=20. [25 exact finite witnesses](sims/rainbow_certificate75.py) handle all smaller cases. Independent review and exact priority pending; no full original count.
+
+**Remaining:** the complete matroid rounding cases, and arbitrary Eulerian subsets. Conjecture 5.2 is separate; see the [odd-cover dossier](../binary-matroid-odd-cover-conjecture/README.md).
