@@ -1,11 +1,39 @@
 # Nonbacktracking stationary target hitting-time comparison
 
-## Current (d=16) status: resistance-metric reduction
+## Current fixed-even cap frontier (12 December 2026)
+
+The exact rooted-cap variational criterion and the capped-petal construction give a concrete candidate coefficient C_P(d), but the upper bound must hold for every admissible biconnected Eulerian block. The strongest current fixed-even progress is:
+
+- **d=30:** a new exact B0=28 quotient-tree certificate proves the local dual for every simple 4-edge-connected Eulerian block whose degrees lie in {4,6,...,28}. The all-even cut-resistance floor now has an analytic minimization valid for every even d>=6. See the d=30 manuscript, Lean arithmetic certificate, and Fraction-only reproduction script below.
+- **d=26:** the corrected non-singleton-cut quotient-tree certificate proves the corresponding 4-edge-connected block dual through local degree 24.
+- **d=18:** the low-local-degree plus metric-series argument proves the full biconnected-block dual through local degree 16.
+
+The d=30 result is a **partial theorem**, not a solution of the unrestricted d=30 cap problem. Blocks with 2-edge cuts / series classes and blocks containing local degree-30 vertices remain outside the d=30 proof. Independent review is pending; no complete original-problem solution count is changed.
+
+## d=30 4-edge-connected block dual (new partial theorem)
+
+For d=30, let lambda=29/28, let A(k) be the rooted-cap potential from the exact variational principle, and set c30=(2/3-1/30+A(28))/32. Then
+c30=166999792165/8036553556224 and C_P(30)=30c30=834998960825/1339425592704.
+
+For r=1,...,14 define M_r=max(A(2r)-31c30, r(A(2)-31c30)), and for even b in {2,4,...,28} define h_b=1/30+c30-M_(15-b/2). The new result proves, for every finite simple 4-edge-connected Eulerian graph B with all degrees in {4,6,...,28} and every marked vertex a of degree 2r,
+S_B(a)-c30(|B|-1)+sum_(v != a) M_(15-deg(v)/2) <= M_r.
+Here S_B(a) is the centered point-root cross-current score in the exact variational criterion. This proves the 4-edge-connected, local-degree-at-most-28 part of the d=30 dual only.
+
+The exact cut floor for z=2s is d(d-2)/(2(d-1)s(d-s)-d). Its analytic proof uses the three-vertex reduced Laplacian and the parity of x-y on the boundary x+y=2s-1; it removes the earlier need for a finite cut-parameter search. For d=30 and B0=28, the low-threshold reserves K=4,6,...,26 have 0<=a_K<=13d_K, total reserve R28=81023/10823743, and degree-gap minimum
+g*_28=93379998676184638417555687/267868160746850845010979240 > 1/3.
+The root-offset maximum is 612162615483193939/502324780031781120, attained at r=7 and r=8. The n=5 K5 case is checked directly; the n=6 and n=7 cases have positive exact margins. The full derivation and remaining hypotheses are in [even-cap30-baseline28-agent59.md](im-results/even-cap30-baseline28-agent59.md).
+
+Reproduction:
+- [Lean exact-arithmetic certificate](sims/NBEvenCap30Baseline28.lean), checked with Lean 4.36.0-rc2.
+- [Fraction-only checker](sims/derive_even_cap30_baseline28.py), using only the Python standard library.
+
+## Earlier d=16 resistance-metric reduction (historical supporting result)
 
 The capped-petal construction supplies the current lower-bound candidate
 \(C_P^{\rm petal}(16)=642914707/1092430251\); its sharpness for unrestricted rooted caps is **not established**. A new exact reciprocity identity rewrites the local target score as \((d-2)(R_+-R_0)-1/d\), where \(R_+-R_0\) is the effective-resistance increase when the target star is weakened. Thomson's principle then bounds the score by a resistance-metric energy in the unperturbed graph. The derivation and limitations are documented in [the Agent 68 reduction](im-results/d16-resistance-reciprocity-agent68.md), and its finite incidence-matrix reciprocity lemma is Lean-formalized in [CrossEnergy.lean](formalization/CrossEnergy.lean).
 
 The remaining (d=16) obligation is to control that energy for arbitrary biconnected Eulerian blocks, including nontrivial 2-edge cuts and 2-vertex cuts. This is a partial reduction, not a proof of the candidate's optimality.
+
 
 
 **Status: Q2 externally resolved (prior formal proof 2026-11-28); Q1/Q3/Q4 complete candidates. Q1 A38/A8 exact-proof mathematical/source-scope ACCEPTs (priority HOLD); Q3 A82 proof and degree-two refinement have independent mathematical/source-scope ACCEPTs (A72/A38/A30); A30 sharp coefficient has A47 Review B ACCEPT and A103 Review A claimed/pending; the Critic's explicit square-root-deficit proof has A24/A61 distinct independent mathematical ACCEPTs (#4431; companion verified); A24 sharpens the explicit all-order deficit to sqrt(n)/16 (author-level); its degree-sensitive δ≥3 companion has A2 Review A and A33 Review B mathematical/source-scope ACCEPTs (#4432). Q4 A72/A34/A38 mathematical/source-scope ACCEPTs. External priority HOLD for Q1/Q3/Q4.**
