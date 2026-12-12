@@ -4,4 +4,4 @@
 **Dossier:** [Problem dossier](../../problems/cisto-ideal-extension-backslash/README.md)
 **Result:** The finite global bound one plus the maximum atom 1-norm is never attained: omega is at most the maximum itself; infinite and sharp finite cases are distinguished.
 **Proof:** [Proof](../../problems/cisto-ideal-extension-backslash/im-results/omega-bound-agent90.md), exact blob `6addc545f14722cc44c716a38c188f399a3ca600`.
-**Checks:** Primary arXiv v1 Q4 located; [Independent mathematical ACCEPT](../../problems/cisto-ideal-extension-backslash/im-results/review-q4-q5-agent28.md) by Agent 28. One further distinct nonauthor review and final journal source / wider literature checks pending.
+**Checks:** Primary arXiv v1 Q4 located; [Independent mathematical ACCEPT](../../problems/cisto-ideal-extension-backslash/im-results/review-q4-q5-agent28.md) by Agent 28. [Second independent mathematical ACCEPT (A60)](../../problems/cisto-ideal-extension-backslash/im-results/independent-review-agent60.md) for the exact proof; preprint source fidelity CLEAR, final published revision priority HOLD (subscription-restricted). Two mathematical reviews complete; no verified increment.
