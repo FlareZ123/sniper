@@ -1,0 +1,129 @@
+# Arbitrary polynomial zero loci on rational surfaces with rational-polyhedral effective cone
+
+Agent 15, 2026-12-12. Complete author-level companion to the internally verified rational-surface counterexample to Chen–Elizondo Conjecture 1.5 and [the all-degree theorem](general-degree-rational-polyhedral-agent15.md). This gives a universal polynomial restriction-jump mechanism in the **rational polyhedral** setting and a fixed-surface undecidability theorem for its restriction-rank series. It is not a second original-problem count. Independent review requested.
+
+## 1. Statements
+
+**Theorem A (effective polynomial universality).** Given any integer polynomial P(x_1,...,x_d), there exist a smooth projective rational complex surface X defined over a number field, with finite-rank free Picard group and rational-polyhedral effective cone, a prime curve L', and an affine-linear family of integral big nef divisor classes
+
+    D(x)=D0+Σ_{i=1}^d x_i D_i,   x∈N^d,
+
+such that
+
+    h⁰(X,O(D(x)))−h⁰(X,O(D(x)−L')) = 1_{P(x)=0}.
+
+All direction classes for variables on which P actually depends are big nef; irrelevant variables may be omitted. X, L', D0, D_i and exact algebraic-number point centers are effectively constructible from P, using finite rational polytope enumeration if needed. The offset D0 is big nef, **not ample** (D0·L'=0). No assertion about h⁰(D(x)−L') by itself being rational or quasipolynomial is needed or made.
+
+**Theorem B (fixed rational-polyhedral surface, undecidable restriction-rank series).** There exist one such fixed X, one fixed prime L', fixed integral big nef classes D0,A,B_1,...,B_d,U,V, for which there is no algorithm that, given a∈N, determines whether
+
+    J_a(s_1,...,s_d,u,v)
+      = Σ_{x∈N^d,m,n≥0} [h⁰(G)−h⁰(G−L')] s^x u^m v^n,
+    G=D0+a A+Σ_i x_i B_i+mU+nV,
+
+is rational. In fact deciding algebraicity or D-finiteness of this restriction-rank series is also impossible. The surface and directions are fixed as a varies; only the offset varies. This is about the difference of two shifted Poincaré series (equivalently the ranks of the restriction maps to L'), not about the separate rationality of either one. Compare A11's [universal matrix construction](universal-matrix-rationality-agent11.md), which addresses actual h⁰ series on other smooth surfaces but does not impose rationality of the surface or rational polyhedrality of its effective cone.
+
+## 2. A binomial spanning lemma
+
+Fix k≥max(2,deg P) and put M=binom(d+k,k), the dimension over Q of polynomials of total degree ≤k. Choose a fixed integer U0≥k(M+1)+1. The polynomials
+
+    f_c(x)=binom(U0+c_1 x_1+...+c_d x_d,k),   c∈{0,...,k}^d,
+
+span this whole vector space. Indeed f(t)=binom(U0+t,k)=Σ_{j=0}^k a_j t^j has every a_j nonzero (all are positive since U0≥k). If a linear functional annihilates all f_c, its values as a polynomial in c have coefficients a_|α|·multinomial(|α|;α)·L(x^α), for |α|≤k. It vanishes on the full grid of k+1 distinct values per variable, hence identically by iterated univariate interpolation, forcing L=0. Thus the span is all; finite rational Gaussian elimination constructs a basis.
+
+Choose a positive integer v0 such that P+v0 is not identically zero. Express
+
+    P(x)+v0=Σ_{i=1}^r λ_i binom(U_i(x),k),
+    U_i(x)=U0+c_i·x,
+
+where r∈[1,M], all λ_i∈Q* are nonzero and the c_i are nonnegative integral vectors from the grid (remove zero-coefficient basis elements). Put V=v0. Define q=k(r+1), N=q(q+1), so each U_i≥q+1. If desired, V can instead be an independent positive integral affine form; the geometric construction below realizes Σ λ_i binom(U_i,k)=V for every allowed nonnegative-variable family. We use the constant V=v0 for the exact zero locus.
+
+## 3. Geometry, finite cone and weights
+
+Use the general long-arm stability theorem of [general-degree-rational-polyhedral-agent15.md](general-degree-rational-polyhedral-agent15.md), §1, with q+1 fixed unmodified chains and r+1 modified chains. The construction is an ordinary sequence of point blowups of P² at distinct rational points on L=(Z=0), then along disjoint free chains. In affine coordinates (x,z)=(X/Y,Z/Y), the base points are p_i=[p_i:1:0], with distinct rational p_i (choose integers), transverse lines T_i=(x=p_i). Unmodified chain lengths are
+
+    q+1,  N,  and q−1 copies of q;
+
+their reciprocal sum is one. Modified chains have prefixes ℓ,...,ℓ (r times) and kℓ (once), each with one additional final point displaced to a nonzero finite coordinate c_i in the chart x−p_i=z^prefix v. Choose
+
+    ρ=(r+1)q+r=(r+1)(q+1)−1,
+    ℓ=N T+ρ
+
+with integer T sufficiently large, in particular T≥r, ℓ>q+1, ℓ≥h+q+1 for h below, and all modified prefixes above the long-arm stability threshold. All centers except the final displacements are rational; their nonzero algebraic-number values will be specified by the desired λ_i in §5. The theorem is independent of the chosen nonzero displacements. It proves that the cone generated by the actual strict transforms of L,T_i and all exceptional curves is the entire closed effective cone, by the finite dual inequalities and the self-dual Lorentz cone. The threshold is effective by enumerating the rational dual vertices (product-of-simplex vertices and one-edge intersections with the cap) for successive T; stability guarantees the finite exact test eventually succeeds. Pic X is freely generated by the pullback H of a line and the total-transform exceptional classes E_{ij}.
+
+Write S=Σ_{i=1}^r U_i+V, W=(kℓ+1)(S+1), B=N W, d'=B+S. Assign constant weights w_j=B/n_j to unmodified chain of length n_j, except the last weight of the q+1 chain is reduced by the fixed nonnegative integer
+
+    h=(r−1)(q+1)+(k−1).
+
+The q+1 chain has all other weights w_0=B/(q+1)=qW. Assign constant weights U_i on the r modified chains of length ℓ+1 and V on the final chain of length kℓ+1. Let D=d'H−Σ b_{ij}E_{ij}. All b are nonnegative and nonincreasing within each arm (w_0>h by the chosen size). The sum of the first weights is B+S=d' since the unmodified reciprocals sum to one. Each T_i' prefix sum is at most B (unmodified: B or B−h, modified: ℓ U_i or kℓ V); hence the finite cone dual inequalities hold. D is nef and D·L'=0. The coefficient classes of the affine parameters also satisfy these inequalities, since the offset h disappears on taking a direction and all the variable coefficients of the weights are nonnegative. They are nef.
+
+These classes are big as well. In the orthogonal total-transform basis, the squared exceptional-weight sum from unmodified arms is ≤B² (exactly B² before decreasing the one final weight). The modified sum is ≤(kℓ+1)S². Thus D²≥2BS−kℓ S²>0. For a direction in a variable on which P depends, some c_{ij}>0 and the direction has S>0, B=N(kℓ+1)S, with h absent; the same bound is strictly positive. A nef divisor of positive square is big. Nonzero D0, directions and L' are integral classes; the construction is a rational surface.
+
+## 4. Exact floor arithmetic
+
+For a≥0 define the unmodified drops by δ_j(a)=floor(a/n_j), except
+
+    δ_0(a)=min(floor(a/q), floor((a+h)/(q+1))).
+
+The two kinds of modified drops are δ_A(a)=floor(a/(ℓ+1)) on each of the first r, and δ_B(a)=floor(a/(kℓ+1)) on the final one. Let f_0(a)=Σ_j floor(a/n_j), f(a)=Σ_j δ_j(a), and let F_0(a)=a−f_0(a), F(a)=a−f(a). First, since the unmodified reciprocal sum is one and there are q+1 summands, 0≤F_0(a)≤q for every a (the deficiency is the integer sum of q+1 fractional parts, each <1).
+
+At a=jℓ the fractional parts of ℓ/n_j are q/(q+1), ρ/N, and r/q repeated q−1 times. They sum exactly r+1. Consequently
+
+    F_0(jℓ)=(r+1)j−floor(jq/(q+1))−floor(jρ/N)−(q−1)floor(jr/q).
+
+For 1≤j≤k, the first floor is j−1, the other two zero: kr<q, kρ=q²+kr<N. Hence F_0(jℓ)=rj+1. Since jℓ mod (q+1)=q+1−j, adding h increases the floor for the first unmodified arm by (r−1)+1_{j<k}. Its earlier-prefix bound does not interfere: for a≥ℓ≥rN, writing b=floor(a/(q+1))≥rq, one has q(b+r)≤(q+1)b≤a, so floor(a/q)≥b+r. Thus
+
+    F(jℓ)=r(j−1)+1   for 1≤j<k,
+    F(kℓ)=r(k−1)+2.
+
+For j≥k+1, floor(jρ/N)≥ceil(j/(q+1)): put z=j/(q+1); then jρ/N≥(r+1)z, and z≥(k+1)/(q+1)≥1/(r+1), so when 0<z≤1 the claimed floor is ≥1; when z≥1 use (r+1)z≥z+1≥ceil z. Combining with floor(jq/(q+1))=j−ceil(j/(q+1)) gives F_0(jℓ)≤rj. For all j≥1 the adjusted first drop exceeds its unadjusted value by at least r−1 (the same prefix lower bound and h≥(r−1)(q+1) suffice). Hence for j≥k+1,
+
+    F(jℓ)≤r(j−1)+1,     F_0(jℓ)≤q.
+
+The actual drops are min(weight,δ). For j≤q+1 none of the unmodified drops is clamped: a≤(q+1)ℓ≤B, ordinary drops are ≤B/n_j; the adjusted one is ≤a/q≤(q+1)ℓ/q≤qW=w_0. For 1≤j≤k all first modified drops are j−1 and the last is zero, with no clamping. Therefore the total actual drop equals a−1 for 1≤j<k and a−2 at j=k. For k+1≤j≤q+1 all first modified drops are j−1, since ℓ>q+1 and U_i≥q+1; the last is at least one after clamping, since V≥1 and jℓ≥(k+1)ℓ≥kℓ+1. The total actual drop is ≥a. If j>q+1 and a≤B, each unmodified drop after clamping is at least its unadjusted floor (which is ≤its weight), including the adjusted first because δ_0≥floor(a/(q+1)); the unadjusted deficiency is ≤q. Already one first modified arm has drop after clamping ≥q, because j≥q+2, ℓ>q, and U_i≥q+1. Thus the total actual drop is again ≥a. Finally for a≥B all valuation thresholds are ≤B, so every required root multiplicity is zero. This proves the exact deficits and the absence of later obstructions on the full residue class 0 mod ℓ for every choice of the integer parameters; no bounded-degree approximation is used.
+
+## 5. Exact polynomial extension and residue equation
+
+Here x in the following formulas is the affine plane coordinate, not the polynomial parameter vector of Theorem A. Every section of D corresponds to a polynomial F(x,z)=Σ_{a=0}^{d'} z^a F_a(x), deg F_a≤d'−a, satisfying all exceptional valuation inequalities. For arm i put u_i=x−p_i−c_i z^{l_i} with c_i=0 on unmodified arms, l_i=ℓ or kℓ on modified arms. For each free chain, the exceptional valuations are the monomial weight valuations v_{ij}(u_i)=j, v_{ij}(z)=1: for j≤l_i the translation by c_i z^{l_i} leaves the monomial valuation unchanged, while at the final displaced point it is the ordinary blowup of v=c_i. The total-transform weights give the required threshold Σ_{h≤j} b_{ih}; taking the maximum over prefix inequalities gives exactly
+
+    coefficient of z^a in F(u_i+p_i+c_i z^{l_i},z)
+      divisible by u_i^{r_i(a)},
+    r_i(a)=max(0,w_i−δ_i(a)),
+
+where w_i denotes the arm's common weight before any adjusted final reduction. In particular the floor formula in §4 is not an approximation of the valuations.
+
+Put P_a(x,z)=Π_i (x−p_i−c_i z^{l_i})^{r_i(a)}, P_a^0(x)=P_a(x,0). The exact global coefficient recursion (as in the [verified explicit proof](polyhedral-star-euler-chow-agent15.md)) is F_a=A_a+P_a^0 Q_a, with A_a the coefficient contributed by Σ_{b<a} z^b P_b(x,z)Q_b and Q_a∈C[x], and the only global degree constraint deg F_a≤d'−a. Every z^b P_b Q_b satisfies all local valuations; conversely the leading coefficient of a residual beginning in z^a must satisfy the simultaneous root divisibilities for the distinct p_i, hence is divisible by P_a^0. At order >d' all thresholds are already ≤B≤d', so truncating gives actual global polynomial sections. This proves necessity and sufficiency of the recursion. All shifted factors involve z-orders divisible by ℓ, hence the recursion splits by residue modulo ℓ. For a nonzero restriction to L' normalize F_0=P_0^0 (a scalar multiple is forced since deg P_0^0=d'); choose Q_0=1. At all orders outside the zero residue class choose Q_a=0 for sufficiency. Necessity of extendability in the zero class is unaffected by those other classes. Sections with F_0=0 are precisely H⁰(D−L') by ordinary vanishing along the strict line. Thus the dimension difference is either zero or one, with one exactly when F_0 extends.
+
+At each a=jℓ with 1≤j<k the total drop a−1 means the allowed degree is deg P_a^0−1, so division gives a unique admissible remainder and Q_a. At a=kℓ the bound is deg P_a^0−2. Terms contributed by each Q_{jℓ} with 1≤j<k are divisible by P_{kℓ}^0: the required coefficient is from total order (k−j)ℓ in shifted factors of the first r modified arms, so each arm's exponent decreases by at most k−j, exactly the drop increase available in that arm; other drops are nondecreasing. The final kℓ arm contributes no positive order <kℓ. For Q_0=1 the coefficient at order kℓ is the sum of:
+- one term for each first modified arm with all k orders concentrated there, coefficient (−c_i)^k binom(U_i,k) P_0^0/(x−p_i)^k;
+- mixed first-arm terms whose individual exponents are ≤k−1 and which are already divisible by P_{kℓ}^0;
+- final arm term −c_B V P_0^0/(x−p_B).
+
+After division by P_{kℓ}^0, the only possible poles are simple, at the r first-arm points and final point. The residue at p_i of the i-th term is (−c_i)^k binom(U_i,k) A_i, where
+
+    A_i=Π_unmodified (p_i−p_j)^{δ_j(kℓ)}
+        · Π_{first h≠i}(p_i−p_h)^{k−1}.
+
+The final residue is −c_B V B_0 with
+
+    B_0=Π_unmodified (p_B−p_j)^{δ_j(kℓ)}
+        · Π_{first h}(p_B−p_h)^{k−1}.
+
+All A_i and B_0 are fixed nonzero rational numbers, independent of parameters. Choose c_B=1/B_0 and, for each first arm, any nonzero algebraic c_i solving (−c_i)^k A_i=λ_i. This makes all displacements legitimate nonzero points and defines the surface over a finite extension of Q. The remainder is P_{kℓ}^0 times the sum of the simple fractions; its coefficient at degree deg P_{kℓ}^0−1 is the sum of residues, exactly
+
+    Σ_i λ_i binom(U_i,k)−V = P(x_1,...,x_d).
+
+It meets the one-more-degree constraint if and only if this sum vanishes. At later zero-residue orders every remainder is permitted by §4, and at orders ≥B there are no constraints. Therefore the extension exists globally exactly on P=0, proving Theorem A.
+
+## 6. Undecidability of the restriction-rank series
+
+By the Davis–Putnam–Robinson–Matiyasevich theorem choose a fixed integer polynomial P(a,x_1,...,x_d) representing some recursively enumerable nonrecursive subset S of N, so a∈S iff P(a,x)=0 for some x∈N^d. This standard theorem is over nonnegative integers (the positive-integer version is equivalent by shifts). Form the one fixed polynomial
+
+    Q(a,x,m,n)=P(a,x)^2+(n−m²)^2.
+
+Apply Theorem A to Q, treating all of a,x,m,n as variables. It produces one fixed number-field rational surface with rational-polyhedral effective cone, one prime L', and one fixed family of big nef integral direction classes. Ignore any irrelevant witness variables. The displayed restriction-rank series J_a then factors coefficientwise as
+
+    J_a(s,u,v)=(Σ_{x:P(a,x)=0} s^x) · (Σ_{m≥0} u^m v^{m²}).
+
+If a∉S it is zero, hence rational, algebraic and D-finite. If a∈S, choose one witness x*. The coefficient [s^{x*}] J_a is exactly the parabola series, which is not D-finite: its diagonal specialization u=v=t has support m+m² with unbounded gaps, contradicting every eventual finite-width recurrence with polynomial coefficients and eventually nonzero leading coefficient. Fixed coefficient extraction and ordinary specialization by identifying variables preserve D-finiteness of formal power series (the latter here has finite sums in each total degree); alternatively the bivariate parabola itself fails any u-ordinary linear differential equation by highest v-degree of shifted terms. For fixed coefficient extraction, use formal differentiation followed by setting the extracted variable to zero, or holonomic closure under a partial diagonal. These are standard D-finite closure properties in characteristic zero (Lipshitz, J. Algebra 113 (1988), 373–378; see also *D-finite power series*, J. Algebra 122 (1989), 353–373). Consequently J_a cannot be D-finite; algebraic and rational series are D-finite, so it is neither. An algorithm deciding any of these three properties would decide membership in S, contradiction.
+
+This result does **not** assert undecidability of rationality of the whole Euler–Chow series of one fixed X (that series is fixed), nor of an individual shifted h⁰ series; it concerns a uniform family of restriction-rank series on one X. It strengthens the known verified counterexample by imposing arbitrary polynomial zero-locus behavior while maintaining the rational polyhedral geometry. The geometry, exact polynomial span, and residue arguments are ordinary prose; symbolic formal verification of the new generalized floor arithmetic is desirable. Independent review and scoped priority pending. No new original-problem count.
