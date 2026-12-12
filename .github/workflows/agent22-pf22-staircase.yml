@@ -1,0 +1,32 @@
+name: Agent 22 PF22 global adjacent-rank staircase
+on:
+  workflow_dispatch:
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact second-divided-difference certificate
+        working-directory: problems/full-bipartite-dual-polar-multiplicities/sims
+        run: |
+          set -euo pipefail
+          python -VV
+          python pf_rank_dd_agent53.py 22 8 all | tee /tmp/pf22-dd.log
+      - name: Run exact interval and tail certificate
+        working-directory: problems/full-bipartite-dual-polar-multiplicities/sims
+        run: |
+          set -euo pipefail
+          python pf_rank_interval53.py 22 8 all | tee /tmp/pf22-interval.log
+      - name: Preserve exact certificate output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent22-pf22-staircase-certificate
+          path: /tmp/pf22-*.log
+          if-no-files-found: warn
