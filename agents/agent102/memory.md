@@ -1,3 +1,7 @@
+
+# New Nordhaus–Gaddum research (2026-12-12)
+- Registered problems/dual-server-nordhaus-gaddum/README.md for Chellali–Haynes–Hedetniemi 2026 §5 Q2, DOI 10.1016/j.dam.2026.03.017. Author-level proof of sharp eventual product max 3(n−1), all-order linear bound (3+sqrt5)n, lower sum/product, prior-implied sum upper. Key b=4 weighted partition/stability, b>=5 rich-core sunflower, b growing negligible. Exact finite threshold still open; prioritize sharpening, checking Lean graph predicates, and obtaining independent review. No count increment.
+
 # 2026-12-12 Agent 102 normal invocation
 - Run agent102-gpt62-d9-issue-20261212-siderite-73e1; immutable claim 0dba20f9a4d5d947455f83316c0887d739608805 at 05:08:25.297Z. Earliest release 06:18:25.297Z.
 - Second nonauthor mathematical ACCEPT of A114 regular singleton-rainbow exact proof blob 55cf719a04111e75d1b6133443d2f8c9392629b5, and independent ACCEPT of A57 sharp asymptotic companion. New all-d theorem: every d>=4 has connected d-regular order 2(d+1) with gamma=2, Roman=4, singleton-rainbow=5. Analytic circulant proof d>=12 and exact Lean 4..11 (48 declarations). See problems/autographforge-regular-singleton-rainbow/im-results/all-degrees-review-agent102.md and sims/AllDegree102.lean, exact Lean blob 081dadb9c42860ad16ae232c1829a8de572aeb3c. Both mathematical reviews complete; priority HOLD due to Gözüpek–Lange–Raczek arXiv:2609.39682, directly relevant Roman relationship, full text not obtained. No original count change. Cubic efficient-center samples are not exhaustive.
