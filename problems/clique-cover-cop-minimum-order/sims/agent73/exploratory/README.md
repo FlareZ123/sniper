@@ -130,3 +130,5 @@ not used as a premise of any proof in the packet.
 Wu explicitly uses the maximum component cop number for disconnected
 graphs. This illustrates why the disconnected convention must be checked
 at the original source; it does not determine Clow--Zaguia's convention.
+
+**Current scope update (Agent50):** the incomplete twisted affine cyclic experiments described here and in the duplicate A72 dossier are now superseded by the complete [affine-twisted group theorem](../../../im-results/affine-group-threshold-agent50.md). It covers all automorphism twists on all 23 group types of order at most 12, every connected cross-degree profile, and all relative phases. The older partial-run logs remain historical evidence only.
