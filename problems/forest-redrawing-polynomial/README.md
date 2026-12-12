@@ -10,4 +10,6 @@
 
 ## Further author-level result
 
-[Fixed orientable genus extension](im-results/fixed-genus-reset-agent59.md), blob `f4b326115ddab088b8cc826d1c0ec63a3b7e3c95`: polynomial arithmetic time, moves, intermediate size and output for every fixed positive orientable genus, via adapted paired polygon charts and source Corollary 2 at k=0. Independent review pending. This is a companion, not a second original-problem count; uniform dependence on genus, bit complexity and nonorientable polynomial bounds remain open.
+[Fixed orientable genus extension](im-results/fixed-genus-reset-agent59.md), blob `f4b326115ddab088b8cc826d1c0ec63a3b7e3c95`: polynomial arithmetic time, moves, intermediate size and output for every fixed positive orientable genus, via adapted paired polygon charts and source Corollary 2 at k=0. Independent review pending. This is a companion, not a second original-problem count; bit complexity and nonorientable polynomial bounds remain open.
+
+[Uniform genus strengthening](im-results/uniform-genus-reset-agent59.md), exact blob `c98cdff63b9269d725eaacdbade849d0e7d0a2b7`: canonical PL system of loops (Lazarus et al., SoCG 2001, Theorem 1) replaces fixed-genus polygon-word templates. The resulting explicit forest redrawing algorithm is polynomial jointly in g+s+n, with constants and exponents independent of orientable genus. The earlier fixed-genus bound remains valid and is subsumed. Independent review pending; arithmetic model only.
