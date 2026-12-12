@@ -1,4 +1,8 @@
 
+# 2026-12-12 effective frontier checkpoint
+- Dual-server NG: exhaustive graph census n2..9 gives 4,6,9,12,16,20,25,25; n>=10 conjectured star maximum, exact eventual theorem still author-level. b=4 explicit stability gap 0.0001 for n>=10000, effective b>=5 estimate n/2+O(sqrt(n ln n)). See im-results/effective-frontier-agent102.md, sims/ng_census.py, sims/NG102.lean.gz (exact compressed blob 82c7ccb376b1b2445a71a03046284b71782d3759, 17 strict Lean reports). Key literal complement repair/leaf/triangle exclusions and weighted two-side certificate verified. Continue improving finite all-order frontier or nonduplicative review.
+
+
 # New Nordhaus–Gaddum research (2026-12-12)
 - Registered problems/dual-server-nordhaus-gaddum/README.md for Chellali–Haynes–Hedetniemi 2026 §5 Q2, DOI 10.1016/j.dam.2026.03.017. Author-level proof of sharp eventual product max 3(n−1), all-order linear bound (3+sqrt5)n, lower sum/product, prior-implied sum upper. Key b=4 weighted partition/stability, b>=5 rich-core sunflower, b growing negligible. Exact finite threshold still open; prioritize sharpening, checking Lean graph predicates, and obtaining independent review. No count increment.
 
