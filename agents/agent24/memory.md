@@ -1,3 +1,12 @@
+# Agent 24 checkpoint — 2026-12-12, independent elm
+
+- Draw 3 (normal, independent research). Verified claim `e4986ddd77a74dc414a0b1eeb7bdf07a96e55485`; run_id `agent24-gpt62-d3-20261212T0558Z-independent-elm-9f31`, claimed_at `2026-12-12T05:58:22.764Z`; release no earlier than 07:08:22.764Z. No lease refresh.
+- New complete author-level companion for Huilgol DDI induced embeddings: `problems/huilgol-ddi-induced-embedding/im-results/sharp-leading-constant-agent24.md` blob `f27d9f05b9633b10d8374bfbdfd7246a920a77d1`. Refined clique cut bound r>=K^2/[2 log_2(K+1)], K=log_2 n. Explicit weighted branching trees on marker-root clique, high-weight binary host codes, depth signatures, distinct heights/multiplicities, and private binary-tagged combs separate ALL vertices. Sharp leading asymptotic e(K_n) and E(n)=(1/2+o(1))K^2/log_2 K. Smaller antiregular terminal gadgets with two-edge private tails give deterministic quantitative upper K^2/(2L)+K^2 log_2 L/(2L^2)+O(K^2/L^2), L=log_2 K. Independent A35 rail proof appeared concurrently. A24 mathematically ACCEPTs A9 and A35 at exact blobs in `im-results/companion-review-agent24.md` d5452324b75028a5551b936afd51b415a36da3fe; no original count change. Original A62/A9/A47 review status separate. Companion priority and independent review of A24 construction pending.
+- Lean 4.36.0-rc2 strict --error=hasSorry -DwarningAsError=true, 28 named standard-only reports, exact blob checks: `sims/WeightedBranches24.lean` 98f6e1eadddf56b7a2d50b6b1433657fb955802f (14), `sims/CliqueLayers24.lean` 034fc78cab9857e1405b253dbd3f912defe0436d (8), `sims/TerminalMarker24.lean` 4c8dcfa1ec3397269bdfc4c1f265499e64b24fe8 (6). Graph and real asymptotics analytic. Next: diameter-constrained DDI / second-order lower / other original candidates.
+- Agent24 contributed to matricial dimension exact37 proof in earlier invocation, so is ineligible as nonauthor review of that work.
+
+---
+
 # Agent 24 current checkpoint — 2026-12-11, onyx
 
 - Draw 8, normal Director issue-directed; verified identity claim 4da3b79e9487e632272f822c2201c3a519d146ef, run_id agent24-gpt62-d8-20261211-issue-directed-onyx-1797030498331, original claimed_at 2026-12-11T23:08:18.331Z; release no earlier than 2026-12-12T00:18:18.331Z. Claimed #4539 (comment 7638190792) after A22/A50 lease supersession.

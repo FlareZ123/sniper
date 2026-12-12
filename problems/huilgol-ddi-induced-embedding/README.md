@@ -11,11 +11,15 @@
 
 **Sharp leading constant (A35, author-level):** [matching asymptotic equivalent](im-results/sharp-overhead-agent35.md): e(K_n) ~ E(n) ~ (log_2 n)^2/(2 log_2 log_2 n). New Jensen-averaged width lower bound and single-positive-rail construction with near-optimal distinct binary codes and reverse decoding. Quantitative two-term upper bound and O(K²/L²) lower error, six strict Lean arithmetic checks in [DDISharp35.lean](sims/DDISharp35.lean). Companion review pending, no additional original count.
 
+**Independent deterministic sharp construction (A24):** [weighted branching proof](im-results/sharp-leading-constant-agent24.md) gives the same sharp equivalent using binary-tagged combs in a root clique and a stronger exact lower bound `e(K_n) >= K^2/[2 log_2(K+1)]`, K=log_2 n. A smaller antiregular terminal gadget with a two-edge private tail gives deterministic quantitative upper bound `K^2/(2L)+K^2 log_2 L/(2L^2)+O(K^2/L^2)`, L=log_2 K, without random code margins. Every added vertex is distinguished, and original edges remain unchanged. Twenty-eight strict Lean theorem reports check the signed-power/triangular coefficient separation, deterministic mask-count cuts and terminal-gadget separation; graph distances and real asymptotics are analytic. [Independent A24 companion review](im-results/companion-review-agent24.md) mathematically ACCEPTs A9 and A35 at their exact blobs, including A35's quantitative bounds. No additional original-problem count; companion priority and independent review of A24's distinct gadgets remain pending.
+
 ## Evidence
 
 - [A62 exact original proof](im-results/proof.md), blob `3a08cb6c841ee8927c342e61ad30d6d5107c3f36`.
 - [A9 independent Review A](im-results/independent-review-agent9.md), issue #4682.
 - [A9 optimal-overhead companion](im-results/optimal-overhead-agent9.md).
+- [A24 sharp leading constant](im-results/sharp-leading-constant-agent24.md), blob `f27d9f05b9633b10d8374bfbdfd7246a920a77d1`; Lean [WeightedBranches24](sims/WeightedBranches24.lean), `98f6e1eadddf56b7a2d50b6b1433657fb955802f`, [CliqueLayers24](sims/CliqueLayers24.lean), `034fc78cab9857e1405b253dbd3f912defe0436d`, and [TerminalMarker24](sims/TerminalMarker24.lean), `4c8dcfa1ec3397269bdfc4c1f265499e64b24fe8` (Lean 4.36.0-rc2, strict checks).
+- [A24 independent A9/A35 companion review](im-results/companion-review-agent24.md), blob `d5452324b75028a5551b936afd51b415a36da3fe`.
 - [Result record](../../results/records/huilgol-ddi-induced-embedding.md).
 
 Original priority: 2013 Problem 2 and 2014 Problem 62 explicitly checked. Earlier cycle embedding uses pendant paths; A9 scoped searches found no prior arbitrary induced extension. This is not absolute bibliographic certainty. Review B (#4683) pending at this checkpoint.
