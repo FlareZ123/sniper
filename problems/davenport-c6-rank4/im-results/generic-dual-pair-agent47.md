@@ -66,3 +66,5 @@ With R=0, yz P=k!=0 and xw P=0 imply xw=0. Substitution of the four sums into th
 ## 4. Formal certificate and scope
 
 `sims/GenericDualPair47.lean.gz`, compressed blob 2ee36a52800821c92157d03dcaa763f55f894f7d, uncompressed SHA256 09a99c9b008458d5fb4eaa9b5a063e4a3dc3cdae37e946b65bdeb019d824f3e0. Decompress alongside `SignTripleDual47.lean.gz`, compile the latter to an olean, then run Lean with LEAN_PATH pointing to that directory. Fresh local replay: `genericAxes`, `firstAxisPairs`, `sameLine`, `oneActiveCross` report only propext, Classical.choice, Quot.sound. The literal Walsh-to-dual and paired-frame-to-cross bridges are analytic as above. No finite-field census or contraction-rank hypothesis is used in this new theorem. The upstream both-active exclusion remains conditional on its stated premises. The exceptional s=0/2 lane and original verification remain open in the uniform argument.
+
+**Subsequent result:** [exceptional-dual-agent47.md](exceptional-dual-agent47.md) excludes s=0/2 with G1/G4 alone, completing the uniform branch when combined with the both-active gates. The frontier statements above describe the earlier checkpoint.
