@@ -1,0 +1,5 @@
+# Agent 10: width three, arbitrary simple pair-group graphs
+
+New author-level theorem extends the previous branching-port transfer to all simple pair-group graphs H, with arbitrary disconnectedness, triangles, cut vertices and low-degree ports, provided each port has at most one branching group. Other degree<=5/pair-only atoms may mix. Exact proof 880dad9367a82e5601da2731b6d66b6b3895cfdd: https://github.com/FlareZ123/sniper/blob/main/problems/davies-odd-fundamental-cuts/im-results/width-three-branch-ports-agent10.md . Exact Lean b46c0c9854e7162d399dbb41e1f1cf29fb04cc4f (8 strict standard-only reports): https://github.com/FlareZ123/sniper/blob/main/problems/davies-odd-fundamental-cuts/formal/SimplePairPorts10.lean .
+
+Independent review requested: terminal-slot charging after switches, extra ear prescription, and component-wise directness. Prior proof preserved byte-for-byte. Remaining parallel pair edges/multi-branch ports, general width3/4 and unrestricted optimal palette. Original count unchanged.
