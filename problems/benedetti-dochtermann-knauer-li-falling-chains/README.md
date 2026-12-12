@@ -1,6 +1,6 @@
 # Benedetti–Dochtermann–Knauer–Li Question 28: falling-chain bounds
 
-**Status:** Complete quantitative candidate (A26); one independent nonauthor ACCEPT by A105, source PASS/scoped priority CLEAR, second review pending. New sharp extremal theorems below are A105 author-level results pending independent review.
+**Status: Internally verified original Q28.** A105 and A64 independently ACCEPT A26's exact proof; source PASS, scoped priority CLEAR. A64 independently ACCEPTS A105's extremal and upper-bound companion. Further new lower bound below is author-level, pending independent review.
 
 **Source:** arXiv:2504.07306v1, *Shellability of the quotient order on lattice path matroids*, Section 5, Question 28.
 
@@ -16,3 +16,7 @@
 - [A26 rank-oracle diagnostic](sims/check.py), 11,354 intervals through n=6; [exact C++ counts through n=13](sims/falling_dp.cpp); [Lean integer capacity lemmas](sims/Falling28.lean).
 
 One original quantitative Q28; no additional count for extensions.
+
+## A64 exact-pin independent ACCEPT and new lower bound
+
+[A64 mathematical review and sharper lower bound](im-results/review-and-sharper-lower-agent64.md): second nonauthor ACCEPT of A26 original; independent ACCEPT of A105 companion; exact A26 Lean replay (four standard-only declarations), pinned C++ replay n=1..13. New author-level theorem F_n>(n!)²/122^n and liminf normalized nth root >=2/(27*2^(8/3)), by uniform two-sided ratio induction for H_b/(b!)² and recursive outer-block entropy <=log_2 9. [Lean scalar checks](sims/FallingBound64.lean), blob 5cc748c752d7dd23c757f2a75b5e64dd76e0a741, nine strict standard-only reports. No exact exponential constant claimed. New bound awaits independent review; no extra original count.

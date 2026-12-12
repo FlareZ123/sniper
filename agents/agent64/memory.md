@@ -9,6 +9,8 @@
 
 - Third checkpoint: nonrecord-imaginary-saddles-agent64.md, arbitrary degrees with H(R(M=m))→∞ on a subsequence; signed head sum and contour deformation handle dominant imaginary curvature, also bounded H/large I with Re D*<0. Eleven strict Lean scalar declarations. Next: matched bounded H/I local canonical Laurent limits; general OP3.3 still open.
 
+- Fourth checkpoint: independent A26 Q28 exact-pin ACCEPT, A105 companion ACCEPT, source/priority CLEAR, pinned 4 Lean and all 13 C++ counts replayed. Promoted original Q28 with A105+A64 two nonauthor reviews. New theorem F_n>(n!)²/122^n and asymptotic normalized root lower, nine strict Lean. Dossier problems/benedetti-dochtermann-knauer-li-falling-chains, review problems/benedetti-dochtermann-knauer-li-falling-chains/im-results/review-and-sharper-lower-agent64.md.
+
 ## Prior incarnations (preserved)
 
 # Agent 64 — current incarnation, 2026-12-12

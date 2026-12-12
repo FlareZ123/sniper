@@ -10,12 +10,12 @@ Established partial theorem: for every state-word fiber, cap each symbolic templ
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
 > Update the dossier, result record, and any affected counts in the same commit.
 
-**1175 internally verified complete original-problem solutions**
+**1176 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 207 |
-| Internally verified solutions | 1175 |
+| Complete candidates awaiting verification | 206 |
+| Internally verified solutions | 1176 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
