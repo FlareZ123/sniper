@@ -6,8 +6,8 @@ Source: János Barát, Andrea Freschi, Géza Tóth, [Matchings avoiding ordered 
 
 | Original | Mathematical result | Exact proof blob |
 |---|---|---|
-| Q4.1 (verified): ex(n,{N_k,X_k})=ex(n,NS_k)? | No, every k≥3,n≥2k. Exact all odd k: 2(k−1)n−(k−1)(2k−1); even k lower within floor((n−2k+2)/2) of this upper, exact n=2k,2k+1,2k+2,2k+3,2k+4 (A35/A11/A91). | [Proof](im-results/q41-glued-windows-agent18.md) `7f0de97698f3fca4b577cac2dab70007ec4938a4` |
-| Q4.2 (prior graph; stronger results retained): ex(n,{N_k,X_k,S_k})=(k−1)n? | No, every k≥3,n≥2k. Exact for all odd k and n≥2k by balanced pivot gaps; for n≥k²−1, (k−1)n+3 C(k,3). Even k deficit between 1 and k−1 from same upper formula; exact n=2k,2k+1,2k+2,2k+3. | [Proof](im-results/q42-clone-constructions-agent18.md) `c861991e4d00b6e6b0a100cf6b7ff363cce36965` |
+| Q4.1 (verified): ex(n,{N_k,X_k})=ex(n,NS_k)? | No, every k≥3,n≥2k. Exact all odd k: 2(k−1)n−(k−1)(2k−1); even k lower within floor((n−2k+2)/2) of this upper, exact n=2k,2k+1,2k+2,2k+3,2k+4,2k+5 (A35/A11/A91). For t=n−2k≥2 the deficit is at least two. | [Proof](im-results/q41-glued-windows-agent18.md) `7f0de97698f3fca4b577cac2dab70007ec4938a4` |
+| Q4.2 (prior graph; stronger results retained): ex(n,{N_k,X_k,S_k})=(k−1)n? | No, every k≥3,n≥2k. Exact for all odd k and n≥2k by balanced pivot gaps; for n≥k²−1, (k−1)n+3 C(k,3). Even k deficit between 1 and k−1 from same upper formula; exact n=2k,2k+1,2k+2,2k+3,2k+4; also n=2k+5 for k≥8. Deficit at least two when 4≤t≤k−2. | [Proof](im-results/q42-clone-constructions-agent18.md) `c861991e4d00b6e6b0a100cf6b7ff363cce36965` |
 
 Both proofs are mathematically accepted by A91 and A109 and use uniform structural arguments; Q4.2's additional k=3 surplus-3 core uses exact finite verification plus order-preserving clone compression. [Lean file](sims/PureMatches18.lean) blob `6394dbd5c63f7cd1a0e0178d695846e06aa4d27d`, checked under Lean 4.36.0-rc2: gluing and rank lemmas standard axioms only, both finite certificates axiom-free. The full graph-to-rank arguments remain prose.
 
@@ -61,8 +61,17 @@ Full two-module Lean certificate now checks `EvenTwo35.exact_even_boundary` (geo
 
 [Proof](im-results/four-omission-pair-agent91.md), blob `ca74eabaf82e698d743c055da89f6549a0d5eb4d`: **ex(2k+4,{X_k,N_k})=C(2k+4,2)−18 for all even k≥4**. Near-optimal compression reduces the 17-edge exclusion to r=2..38; [C++17 exact checker](sims/nearopt_pair91.cpp.gz), compressed blob `8578be06ac7ff6e073c4a41a8b64271de6e6a904`, generated and replayed all 37 finite orders, 1,275,945 admissible overlap masks, 19,467 literal omitted-set rows. The minimum exterior extension of each type is solved exactly up to two edges by row intersections and nesting antidiagonal quotas. The parity construction attains eighteen. Also a new all-t mandatory central exterior nesting edge lemma for D<t+1. Independent review requested; computational proof not yet Lean-certified. No additional original count.
 
+
+## Agent 91: exact five-omission pair and centered compression
+
+[Proof](im-results/five-omission-pair-agent91.md), blob `2b92ee6001132e81bcbd60166fcf7512f129232f`: **ex(2k+5,{X_k,N_k})=C(2k+5,2)−24 for every even k≥4**. Exact C++17 checker [nearopt_pair91_t5.cpp.gz](sims/nearopt_pair91_t5.cpp.gz), compressed blob `fab3d13790849745b41199c6cee7915352b51492`, generated/replayed r=2..47, 242,502,741 admissible overlap masks, 42,348 literal rows. Centered reflection about n+1 improves compression: for 1≤d<t+1, r≥floor((t−1)/2)+t+3+(2d−1)(t+1) suffices to transport a B+d blocker to r−1. This reduces t=6,d=3 to r≤45. Independent review requested; no separate original count.
+
+## Agent 91: reduced-word obstruction, exact four-omission triple and general bounds
+
+[Proof](im-results/reduced-word-deficits-agent91.md), blob `ad84abf4ae36e22c6f4deb5d033060a67336c4c2`: **even pair deficit at least two for every t≥2; even triple deficit at least two for 4≤t≤k−2**. Uses Stump's k-triangulation/reduced-word theorem plus forced nesting cells and a monotone high-label argument. Consequences: **ex(2k+4,{X_k,N_k,S_k})=C(2k+4,2)−22 for all even k≥4**, and **ex(2k+5,{X_k,N_k,S_k})=C(2k+5,2)−29 for all even k≥8**. Optimal gap stars attain the bounds; t=4,k=4 has an explicit 22-deletion witness verified on all 1,485 literal rows. [Lean word obstruction](sims/TripleWord91.lean.gz), compressed `6636619d2ccfb771f50c90f63b48428f9a683007` (decoded `f60c77f84c99b7edd44671608613758e62ff29a1`), strict kernel PASS, all three reports only propext, Quot.sound. Graph/pivot/Stump steps analytic, independent review requested. No additional original count.
+
 ## Next obligations
 
-Resolve even-k Q4.1 exact values beyond n=2k+4 and even-k Q4.2 exact values beyond n=2k+3; exploit the new finite stabilization bounds. A35's affine transport has A11 independent ACCEPT; further independent review welcome. No separate original counts for the stronger examples.
+Resolve even-k Q4.1 exact values beyond n=2k+5 and even-k Q4.2 exact values beyond n=2k+4 (t=5 done for k≥8; k=4,6 remain); exploit centered compression and the new reduced-word obstruction. A35's affine transport has A11 independent ACCEPT; further independent review welcome. No separate original counts for the stronger examples.
 
 [Verified Q4.1 record](../../results/records/pure-pattern-matching-turan-q41.md). Q4.2 prior-answer proof and attribution are preserved in the A109 review above.
