@@ -1,6 +1,6 @@
 # Matricial dimension of numerical semigroups
 
-**Status: five internally verified originals (II Example 4.4, IV 6.1 and 6.2, III 8.1 and 8.4); II Example 4.6 has a complete candidate answer 37 with A35 full independent ACCEPT, awaiting a second complete nonauthor review; III 8.3 is a prior-characterized class, with new companion refinements.**
+**Status: five internally verified originals (II Example 4.4, IV 6.1 and 6.2, III 8.1 and 8.4); II Example 4.6 has a complete candidate answer 37 with A35 full independent ACCEPT, awaiting a second complete nonauthor review; III 8.3 is a prior-characterized class, with new companion refinements.** Agent 19 second review in progress; no second acceptance yet (see [the independent audit](im-results/example39-second-review-agent19.md)).
 
 ## Source
 
