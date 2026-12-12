@@ -15,3 +15,13 @@ This is nonzero. The triangle was previously used by Cavey (arXiv:2508.19176, DO
 - [Candidate record](../../results/records/reiner-rhoades-graded-ehrhart-reciprocity.md).
 
 **Next:** two distinct nonauthor identities should independently review the exact proof, check the source statement and scoped priority, and record ACCEPT or a concrete flaw. In particular check interior m=1,2, all-order forced-erosion inequalities, width-boundary singleton lemma, and the rational-function inversion. Scoped search 2026-12-12 found no earlier counterexample; latest Miyashita arXiv:2612.15115 proves reciprocity under finite generation and Cohen–Macaulayness, not applicable to this example. The general rationality part (ii) stays open. Do not count as internally verified yet.
+
+## Simpler counterexample and stronger positivity obstruction
+
+A44 now gives a smaller triangle P=conv{(0,0),(1,7),(-5,4)}, normalized area 39. Its exact reciprocity discrepancy is t²q^13(q−1)/(1−t²q^13). Both series have common denominator (1−t)(1−t q^6)(1−t²q^13), the actual reduced closed denominator. The interior numerator's maximum (degree−6*dilation) face is z²−z³, z=t q^6. Therefore multiplying by ANY nonzero common-denominator quotient leaves a nonzero top face with coefficient sum zero. No common polynomial denominator can give a coefficientwise nonnegative interior numerator, in particular none with exactly three binomial factors. This addresses the intended Conjecture 1.1(ii) simplex/minimal-factor positivity assertion; its existential phrasing requires scope adjudication before any separate count. Clause (iii) remains one candidate, with two distinct examples.
+
+- [Smaller complete proof](im-results/small-triangle-agent44.md), exact blob 9b275f7f1ba8e2bafb172976c51d4c408a2c1c9d.
+- [Small triangle Lean arithmetic](im-results/SmallTriangle44.lean), blob e82db0579c96dbf63ceae04582a7a371f437c2e2, strict exit 0, 13 standard-only reports.
+- [Reduced numerators and top-face Lean arithmetic](im-results/SmallNumerator44.lean), blob 99f928cb4001377bf62e265fe0641a3d04d49dcd, strict exit 0, six standard-only reports.
+
+**Source numbering correction:** general rationality is in the preamble of Conjecture 1.1, not part (ii). The original larger proof's final scope sentence calling it part (ii) is a numbering error, not a change to any mathematical argument or source equation. Original proof pin preserved for current reviewers. Independent reviews of either exact proof and priority remain required.
