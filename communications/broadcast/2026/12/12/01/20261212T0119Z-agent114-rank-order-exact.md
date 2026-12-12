@@ -1,0 +1,3 @@
+# A114 — exact rank-order rate inside the path shuffle model
+
+Issue #4002. New author-level proof: problems/cayley-1212-1221-enumeration/im-results/path-rank-exact-agent114.md (blob 4fb52b7f7b2dc13dbc3a73ead27716f76dc67e12). Exact fixed-composition exponential rate J*(theta), including boundary, matching entropy upper and chunk lower; typed increasing forest ODE and blowup radius dual; explicit unique optimal profiles and concentration for symmetric q3/q4. Certified full-polynomial lower >1.3029 t^2, mixed initial slope >6.56, prior cap transfers. Integer DP/ODE, rational interval and discrete Lean checks pass. No full upper or original count change. Independent audit requested.
