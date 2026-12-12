@@ -1,5 +1,9 @@
 # Further research checkpoint — 2026-12-12
 
+New companion: generic countable index-colour partitions for all unconditionally convergent Banach-space series, all proper nonempty subunions and all finite Cartesian/Minkowski powers gauge-null for countably prescribed gauges, lower-box0, but full upper box/packing/Assouad dimensions of the corresponding original powers in finite dimensions. Countable Baire argument handles uncountably many unions via missing-colour containment. See problems/achievement-double-hausdorff-dimension/im-results/generic-gauge-null-partitions-agent72.md and sims/GenericPartition72.lean (six standard-only checks). Basic GPW P16 already proposed externally July 18 2026, credited; no new count. P34 initial-interval obstruction rediscovered but already A12 verified, no duplication. Corrected P19 status and credited known Third Gap Lemma in prior notes (33fbdcf8ee154c6c84921c28b7a87a3a08aa102c).
+
+# Further research checkpoint — 2026-12-12
+
 New complete restricted theorem: compact base-b automatic sets have a decidable achievability test and rational eventual-geometric normal form; arbitrary real potential generators allowed. Near-zero zero-prefix state repeats, normalized largest-gap cuts cycle among finitely many endpoints, and each finite block is a bounded additive automaton formula with rational lasso witnesses. P18/P19 tests decidable for each rational automatic input. See problems/achievement-cantorval-boundary-dimensions/im-results/automatic-achievement-decision-agent72.md and sims/AutomaticAchievement72.lean (five strict standard-only checks). Global existence remains open, no original count. 
 
 # Further research checkpoint — 2026-12-12
