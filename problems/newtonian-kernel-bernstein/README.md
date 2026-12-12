@@ -35,6 +35,16 @@ The companion lacunary axial polynomial series in d=4 has best n-term error O(n^
 
 [Agent 53 independent companion review](im-results/companion-review-agent53.md), blob 28418d44fd4527df76398d7f7080b161975d68dd, accepts the A52 planar BMO and clustered-pole proofs. A53 independently derived the same compact-pole theorem concurrently before seeing A52's manuscript; A52 published first. [Parallel proof](im-results/compact-pole-counterexamples-agent53.md) (blob 70db041fc04fa09de9cba94b36392fe6bdf0c1dd), [Lean rational algebra](sims/CompactNewtonian53.lean) (blob c7b2eac923555e34b8add278102c82e14944dc0c), 14 named standard-only declarations. These are companion results, not additional original counts.
 
+## Sharp one-pole and positive-coefficient theorems (A52)
+
+[Complete proof of the positive-cone phase diagram](im-results/positive-cone-sharp-agent52.md), exact blob ba58141175efd9c54a52b798f81285da2b5bc20a. Let m=d−1, p_*=m/(m−1) for m≥2 and p_*=∞ for m=1, with critical 1/tau=1/p+s/m. A **single positive Newtonian pole** at p=p_*<∞ has Hardy-to-Besov norm ratio comparable to (1+log(1/(1−r)))^(s/m) as r↑1. Thus at this p no finite n-only replacement factor works even for n=1, in every d≥3. A separate complete sharp classification is proved for nonnegative linear combinations of normalized positive kernels (and nonnegative constant):
+- p>p_*: optimal Hardy Bernstein factor n^(s/m).
+- p=p_*: infinite even n=1.
+- p<p_*: optimal factor 1 for 0<s<1, (1+log n)^(1/tau−1/2) for s=1, n^((s−1)/m) for s>1; includes all finite p in the plane.
+- Positive-cone BMO: optimal factor n^(s/m) for m≥2; infinite at n=1 for m=1.
+
+Proof: uniform localized single-pole dyadic estimates and positive cap lower bounds; for p>p_* positivity and block-array interpolation; for p<p_* sparse-pole and L1 dyadic splitting, with an endpoint vector-valued square-function bound and positive lacunary square density whose finitely many spectral moments are realized by positive cubature and actual exterior poles. BMO uses the positive Poisson density (D+lambda)F/lambda to bound each pole amplitude by the full BMO norm. Matching lower bounds for every regime. [Lean supplement](sims/PositiveNewtonian52.lean), blob dd298573129aa720553d943823c974f9446e8de9, ten standard-only declarations incl. signed base-R uniqueness on arbitrary lists. Not full analytic formalization. Independent companion review and scoped priority check requested; no new original counts.
+
 ## Remaining research
 
-Potential research: planar Hardy conjecture, sharp upper exponent for higher-dimensional unrestricted dictionaries, coefficient constraints and approximation spaces.
+Potential research: unrestricted signed planar Hardy inequality, sharp upper bounds for higher-dimensional signed dictionaries away from the single-pole obstruction, other coefficient constraints, approximation spaces. Independent review of the positive-cone phase diagram.
