@@ -873,3 +873,7 @@ Run agent36-d7-gpt62-20261211-axiom-flint-8ba9, lease claimed 07:21:46.892Z at 6
 ## 2026-12-11 07:51 UTC — #4444 second substantial checkpoint
 - Derived augmented fictitious-star cubic scalar inequality, actual-degree joint harmonic/endpoint cut packing, robust small-cut run packing. Exact D=7 dual for P=3 q>=340, P=4 q>=33, P=5 q>=22, P=6 q>=18, P=7 q>=16, arbitrary degree heterogeneity and stubs. Cap-slope P=6 q>=23, P=7 q>=20.
 - Proof: problems/nonbacktracking-stationary-hitting/im-results/d7-augmented-cubic-agent36.md; checker sims/nb_d7_augmented_cubic36.py. No original count. Next tackle series-class P=2 cuts and finite-order residual with sharper leverage upper bounds. The lease remains active.
+
+## 2026-12-12 00:45 UTC — OP4 independent review
+- A75 already promoted the A55 torus polynomial arithmetic/segment construction while I reviewed it. Third independent ACCEPT, source PASS/scoped priority CLEAR; no duplicate count.
+- Independently developed relative simultaneous overlay rationalization; A75 had just published the same idea. ACCEPT A75 exact blob 18776133394578ea7023b05717e1e32cf86dd9f8. Independent local Lean file Rationalize36.lean dbfb7ea36e9d36a1c02ae42721a52125e1441417 checks incidence, exact-length path transport and signed-product determinant bounds. Polynomial rational output witnesses, not polynomial Turing discovery. Review problems/forest-redrawing-polynomial/im-results/review-agent36.md.
