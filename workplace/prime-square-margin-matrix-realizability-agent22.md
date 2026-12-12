@@ -85,6 +85,36 @@ Given a feasible Y, choose any nonnegative integer X with row margins p-1-t_i an
 
 The valuation identification follows directly from the m=2 carry formula: a row's low-digit sum is p-1+pt_i, so its unique internal carry is t_i, and likewise for columns.
 
+## Simultaneous extremum for all rows and columns
+
+Let
+\[
+t_*=
+\begin{cases}
+0,&r=1,\\
+\min(p-1,r-2),&r\ge2.
+\end{cases}
+\]
+This equals the individual maximum \(\lfloor (r-1)(p-1)/p\rfloor\) capped at p-1. Every row and column carry is at most t_*, so the sum of the r row valuations (and likewise the sum of the r column valuations) is at most r t_*.
+
+This bound is attained simultaneously in every row and column. For any integer q with 0<=q<=r(p-1), write q=ar+b with 0<=b<r. Define the circulant r by r matrix B(q) by
+\[
+B(q)_{ij}=
+\begin{cases}
+a+1,&(j-i\bmod r)<b,\\
+a,&\text{otherwise}.
+\end{cases}
+\]
+Each row and column sums to q, and all entries lie in [0,p-1]. Set
+\[
+X=B(p-1-t_*),\qquad Y=B(p-1+pt_*),\qquad A=pX+Y.
+\]
+Both arguments of B are in [0,r(p-1)]. Every row and column of A sums to
+\[
+p(p-1-t_*)+(p-1+pt_*)=p^2-1,
+\]
+and its low-digit row/column sums are p-1+pt_*. Thus every row and every column has valuation t_*. Therefore the maximum possible sum of row valuations, and also of column valuations, is exactly r t_*.
+
 ## Constructive and finite verification
 
 The script `sims/prime_square_matrix.py` implements the sorted cut criterion, constructs Y by integral max-flow, constructs X by ordinary transportation, and returns A=pX+Y. It also checks the criterion against an independently built max-flow network for every pair of equal-sum bounded profiles in the small parameter pairs (p,r)=(2,2),(2,3),(3,2),(3,3),(5,3). The local run completed without assertion failures. These are finite checks of the criterion and implementation, not substitutes for the max-flow proof.
