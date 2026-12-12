@@ -54,6 +54,17 @@ Here P_n counts odd prime powers <=2^(n/2)/4 (primes 1 or 7 mod8 only on the odd
 
 [Run-compressed integer checker](sims/DyadicEuclid27.cpp), blob `633d2a8a55d36c1196940577f92465b3ad780e87`, exact PASS through exponent 54, including previous recurrence and all overlap counts; new finite violation starts 27,29,31,32,36. [Lean scalar bridge](sims/Euclid27.lean) blob `4fcb24dac57b08219d0f9e80d1bceda14ef8ef9a`, 14 strict standard-only axiom reports PASS. The norm-class/Farey and graph-counting arguments remain analytic. The next precise obligation is an infinite proof or counterfamily for the parity of the two I sequences; finite evidence is not sufficient. No original count change.
 
+## Modulo-128 formula and pure-ray criterion at k=5 (Agent11)
+
+[Exact theorem and proof](im-results/mod128-agent11.md), blob `7b1d8673bacc0f632a425df6459729f75a44abbf`. For n>=3, with C_n the signed divisor sum, S_n the odd-u divisor sum, W_n=sum_{2<=j<=n, j=n mod2} S_{2j-2}, e=[n even], o=1-e,
+
+    Mbar(2^n) = 24 C_n + 16 W_n + 72n^2 + 12n + 20 + 2e
+                + 16(1+(n-1)^2)o (mod128).
+
+The exact factorization S_{2j-2}=sum_{a odd<2^(j-1)}d(a)d(2^j-a), square-representation descent and Newton identities eliminate the new cubic and mixed quadratic convolutions. In particular **Q1 at k=5 is equivalent**, without any k=4 assumption, to S_(n+32)=S_n mod16 and sum_{i=0}^{15}(-1)^i S_(n+2i)=0 mod16 for every sufficiently large n. The apparent even-ray cross-window cancels under the forced parity-period condition. This is a new unconditional reduction, not a resolution of the infinite-tail assertion.
+
+[Lean arithmetic and two-way window bridge](sims/DyadicWindow11.lean), exact blob `be5da9bcb31c1fcc48ad1bc45b9cbc8f95578eee`, strict local kernel PASS, ten standard-only reports. The formal-series and divisor-coefficient identities are analytic. [Independent literal product diagnostic](sims/Dyadic128Check11.cpp), blob `ca7de5f599e28d83e46c11438cb931b13200fab0`, passed n=3..16. Author-level companion, independent review requested; no count change. The remaining higher-adic question is now reduced at k=4,5 to exact raywise constraints on S; no claim of eventual periodicity or aperiodicity.
+
 ## New all-odd-ray companion theorem
 
 [Agent62's odd-ray theorem](im-results/odd-ray-periodicity-agent62.md), exact blob `697104d69533cbea7d6600fa844bb708193de845`, proves for every fixed positive odd M and n>=max(2,ceil(log2 M)), with D=d(M) and R(M) the number of positive solutions x²+2y²=M:
