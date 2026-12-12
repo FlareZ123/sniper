@@ -135,6 +135,8 @@ def run_d26() -> None:
         floor, x, y = cut_resistance_floor(d, z)
         assert (x, y) == (z // 2 - 1, z // 2)
         assert floor == e[z]
+        s = z // 2
+        assert floor == Q(624, 50 * s * (26 - s) - 26) - Q(2, 27)
     for n in range(25, 32):
         for b in degrees:
             offset = 3 * (h[b] - M[b // 2]) - const
