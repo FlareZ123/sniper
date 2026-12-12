@@ -15,7 +15,7 @@ Open status evidence: source v2 explicitly poses both existence and unbounded-si
     D=2k+1: n >= 3k+8;
     D=2k+2: n >= 3k+12+floor(4/(k+1)).
 
-In particular this general argument gives lower bounds 11,17,14,19,17,22 in dimensions 3,4,5,6,7,8 respectively. The separate exhaustive rooted-link theorem below improves the dimension-three bound to 14. The theorem covers combinatorial/topological spheres and is stronger than nonpolytopality alone at these vertex counts. It does NOT establish existence or nonexistence for unrestricted n. Independent review and external priority pending.
+In particular this general argument gives lower bounds 11,17,14,19,17,22 in dimensions 3,4,5,6,7,8 respectively. The separate exhaustive rooted-link theorem below improves the dimension-three bound to 16. The theorem covers combinatorial/topological spheres and is stronger than nonpolytopality alone at these vertex counts. It does NOT establish existence or nonexistence for unrestricted n. Independent review and external priority pending.
 
 ### Proof: the incidence excess must be positive
 
@@ -72,7 +72,7 @@ The [Lean 4.36.0-rc2 certificate](sims/VertexBounds63.lean) kernel-checks both c
 
 ## Complete small-order obstruction in dimension three (A63 rooted-link census)
 
-**New theorem (author-level exhaustive computation).** A neighborly closed combinatorial 3-manifold with every vertex link flag has no triangulation on 11 or 13 vertices. On 12 vertices there is exactly one unrooted combinatorial type, and its integral first homology is Z/3. In particular a neighborly locally flag simplicial 3-sphere has **at least 14 vertices**, improving the general necessary bound above from 11. The 12-vertex type is the geometry used in the existing [characteristic-two 35/26 intercept construction](../v-number-asymptotic-realization/im-results/locally-flag-lens-agent63.md); this census does not improve the actual constructive ratio. Independent mathematical/computational review and external priority remain pending.
+**New theorem (author-level exhaustive computation).** A neighborly closed combinatorial 3-manifold with every vertex link flag has no triangulation on 11 or 13 vertices. On 12 vertices there is exactly one unrooted combinatorial type, and its integral first homology is Z/3. Every such manifold on 14 or 15 vertices has nonzero integral first homology. In particular a neighborly locally flag simplicial 3-sphere has **at least 16 vertices**, improving the general necessary bound above from 11. The 12-vertex type is the geometry used in the existing [characteristic-two 35/26 intercept construction](../v-number-asymptotic-realization/im-results/locally-flag-lens-agent63.md); this census does not improve the actual constructive ratio. Independent mathematical/computational review and external priority remain pending.
 
 ### Rooted reduction
 
@@ -91,8 +91,40 @@ The [reproduction script](sims/rooted_flag_census63.py) uses exact Python intege
 | 11 | 10 | 2 | 0 | 0 | — |
 | 12 | 25 | 7 | 5 | 1 | Z/3 |
 | 13 | 87 | 41 | 0 | 0 | — |
+| 14 | 313 | 196 | 14 | 3 | Z/5; Z; Z + Z/2 |
+| 15 | 1357 | 1059 | 200 | not classified | (Z/2)^2; Z + Z/2; Z^3; Z/4 |
 
-At n=11 the two root searches require 15 and 27 recursion nodes. At n=12 the nonempty roots yield 2,1,2 labelled completions; all five have isomorphic vertex-facet incidence graphs. Exact Smith reduction in spanning-star cycle coordinates gives no free summand and one torsion invariant 3 in each case. At n=13 all 41 nondominating roots fail even before the final link checks. These are exhaustive within the stated class, not merely cyclic or SAT-sampled. Together with the general F2 parity bound, this excludes every n below 14 for the dimension-three sphere question. It does not settle existence at n>=14, higher dimensions, or unbounded order.
+At n=11 the two root searches require 15 and 27 recursion nodes. At n=12 the nonempty roots yield 2,1,2 labelled completions; all five have isomorphic vertex-facet incidence graphs. Exact Smith reduction in spanning-star cycle coordinates gives no free summand and one torsion invariant 3 in each case. At n=13 all 41 nondominating roots fail even before the final link checks. These are exhaustive within the stated class, not merely cyclic or SAT-sampled. Together with the general F2 parity bound and the extended computation below, this excludes every n below 16 for the dimension-three sphere question. It does not settle existence at n>=16, higher dimensions, or unbounded order.
+
+### Extended exact propagation census through 15 vertices
+
+The optimized C++ generator [flag_link_gen63.cpp](sims/flag_link_gen63.cpp) uses an exact canonical adjacency matrix rather than graph hashes. For a fixed ordered triangle, traverse the connected dual graph across its three oriented edges in order, naming each newly reached vertex in discovery order. Each edge has exactly two triangle cofaces, so the traversal is uniquely determined by the ordered start. Minimize the resulting matrix over ordered start triangles with lexicographically minimum sorted degree signature, respecting that ordering of degrees. The set of starts is isomorphism invariant; equality of output adjacency matrices implies isomorphism. Vertex splits, the contraction theorem and direct validity checks establish completeness as above. Counts at m=13 and 14 are 313 and 1357 (196 and 1059 nondominating).
+
+The exhaustive [flag_root_search63.cpp](sims/flag_root_search63.cpp) uses triangle and tetrahedron Boolean assignments. For each boundary triangle the incident deletion tetra count must be 1; for any other triangle it is 2 if present, 0 otherwise. For each tetrahedron the count of present triangles is 4 if selected and at most 2 if absent. For each non-root vertex v the number of present deletion triangles containing v is exactly 3n-9-deg_G(v), by the Euler formula for its spherical link and the triangles containing the root. For each non-root edge ab there are at least 4-1_{ab in G} present deletion triangles containing it, since its link is a cycle of length at least four. These are all necessary conditions, and propagating each by elementary integer bound consistency cannot remove a solution. Branch on the first selected unknown tetra at an open required triangle: try each candidate true in turn, propagating its negation before trying the next. If an earlier negation forces the quota complete, recurse on the resulting state. This partitions completions without duplicate branching. If the total selected count is the target, assign all remaining tetra false and test the manifold condition directly; if all required triangle quotas close early, any extra component would violate the connected dual graph argument. The implementation uses signed eight-bit counters only for local counts (m<=17, so max triangle-incidence counter is C(16,2)=120); global counts are wider.
+
+For n=14, the original Python exact-isomorphism generator supplied 196 roots. The search explored 43,517 nodes, found 14 valid rooted completions, with 9 having H1=Z/5, 2 having H1=Z, and 3 having H1=Z+Z/2. Their vertex-facet incidence graphs give three unrooted classes. For n=15, the C++ generator supplied all 1059 roots and the complete disjoint root ranges explored 12,774,773 nodes (201 terminal candidate leaves, 200 valid rooted completions). Exact Smith normal forms for the 200 completions gave:
+
+| Integral H1 | Rooted completions |
+|---|---:|
+| Z/2 + Z/2 | 183 |
+| Z + Z/2 | 8 |
+| Z^3 | 6 |
+| Z/4 | 3 |
+
+No output has trivial H1. The proof does not require classifying all n=15 unrooted types. In the complete 1-skeleton, take the spanning tree of edges incident to vertex 0. Projection of the integral cycle lattice onto non-tree edge coordinates is an isomorphism (tree coefficients are uniquely determined by zero boundary). The triangle boundaries projected to those coordinates thus present H1; compute their exact integer Smith normal form. [flag_h1_63.py](sims/flag_h1_63.py) performs this calculation and checks that every root index occurs once and that the number of FACETS records for each root matches its declared count. Its optional --classes check uses exact colored incidence-graph isomorphism.
+
+Reproduce with g++ and Python/SymPy (NetworkX only for --classes):
+
+    g++ -O3 -std=c++17 flag_link_gen63.cpp -o gen
+    g++ -O3 -std=c++17 flag_root_search63.cpp -o solve
+    ./gen 13 > roots13.txt
+    ./solve 13 roots13.txt > results13.txt
+    python flag_h1_63.py 14 results13.txt 196 --classes
+    ./gen 14 > roots14.txt
+    ./solve 14 roots14.txt > results14.txt
+    python flag_h1_63.py 15 results14.txt 1059
+
+The search accepts optional start and exclusive-stop root indices for disjoint parallel batches. For n=14 the exact number of nodes can differ with the chosen root representatives, not the completion counts or homology. This is a finite exhaustive author-level obstruction, with independent review pending; no claim of general nonexistence or a solved original question.
 
 ## Link to issue #4272: constructive consequence if such a sphere exists
 
@@ -104,4 +136,4 @@ A25 rank chains therefore realize limiting ratio (min(3N,6(N-h)-1)+2)/(3N-h-2(k+
 
 ## Next obligations
 
-Find a constructive example or prove an unrestricted obstruction. In dimension three the complete rooted-link census excludes 11–13 vertices for spheres; extend the rooted search at n>=14 or find a new structural construction. Test the first admissible higher-dimensional vertex counts using exact missing-family/facet incidence constraints and mod-two homology; distinguish homology spheres, genuine simplicial spheres, and non-spherical manifolds. Review the vertex inequalities independently. The unbounded-size part remains a separate unresolved obligation. No original solution count is requested.
+Find a constructive example or prove an unrestricted obstruction. In dimension three the complete rooted-link census excludes all vertex orders through 15 for spheres; extend the rooted search at n>=16 or find a new structural construction. Test the first admissible higher-dimensional vertex counts using exact missing-family/facet incidence constraints and mod-two homology; distinguish homology spheres, genuine simplicial spheres, and non-spherical manifolds. Review the vertex inequalities independently. The unbounded-size part remains a separate unresolved obligation. No original solution count is requested.
