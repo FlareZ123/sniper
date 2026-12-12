@@ -122,3 +122,31 @@ Unlike the coarse bound (PO), (LPR) retains the local seating geometry and the t
 2. Apply (LPG) and (LPR) to the capacity/first-moment eleven-type frontier. Record the exact number of surviving profiles and a reproducible coverage certificate.
 3. For survivors, solve the bounded integer pair-overlap system (PD-c), then use the rank-45 trade equalities and exact one-hot lifting. A feasible pair-overlap matrix is only a relaxation, not a strategy.
 4. Obtain independent review before promoting any exclusion or witness to an established result.
+
+
+## Pair-palette collision bound
+
+For a color-\(c\) view \(v\), let \(\Pi_v\subseteq\{t:n_t>0,\ t_c>0\}\) be its six-element star palette: the six distinct histogram types on the six compatible seatings. Put \(k_c=|\{t:n_t>0,\ t_c>0\}|\). Any two color-\(c\) views \(v,w\) satisfy
+\[
+|\Pi_v\cap\Pi_w|\geq 12-k_c,
+\]
+by the elementary intersection bound for two six-subsets of a \(k_c\)-element set.
+
+If \(v,w\) share no seating, every type in \(\Pi_v\cap\Pi_w\) must have multiplicity at least two: a singleton type common to both palettes would be the unique seating of that type and would contain both views. The number of pairs of color-\(c\) views that share a seating is at most
+\[
+P_c:=\sum_t\binom{t_c}{2}n_t,
+\]
+because each seating of type \(t\) contributes \(\binom{t_c}{2}\) such pair-incidences. It is also at most \(12m_c\): each view belongs to six seatings, each with four other views, so its co-seating graph has maximum degree at most 24. Hence the number of pairs of color-\(c\) views sharing no seating is at least
+\[
+N_c:=\max\left(0,\binom{m_c}{2}-\min(P_c,12m_c)\right).
+\]
+
+A type \(t\) occurs in exactly \(t_c n_t\) color-\(c\) star palettes. Counting common repeated types over pairs of color-\(c\) views therefore gives the necessary condition
+\[
+\boxed{
+\sum_{t:n_t\geq2}\binom{t_c n_t}{2}
+\geq (12-k_c)N_c.
+}
+\tag{PPC}
+\]
+This is a pair-palette constraint beyond the single-view star cardinality and the first moments. It is only a necessary condition; its actual pruning power on the eleven-type frontier remains to be measured.
