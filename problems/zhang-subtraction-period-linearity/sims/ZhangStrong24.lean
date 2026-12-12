@@ -13,8 +13,9 @@ theorem startup_period (r x : Nat) (hr : r < 17) (hx : 616 ≤ x) :
   rw [row_early r (by omega)]
   have hb := startup_cut_bound r hr
   have he : ((x:Int)-(startup r).cut)%14 = (((x+14:Nat):Int)-(startup r).cut)%14 := by omega
-  simp [earlyRow, hr, startVal, show ¬(x:Int)<(startup r).cut by omega,
-    show ¬((x+14:Nat):Int)<(startup r).cut by omega, pv, he]
+  simp only [earlyRow, if_pos hr, startVal,
+    if_neg (show ¬(x:Int)<(startup r).cut by omega),
+    if_neg (show ¬((x+14:Nat):Int)<(startup r).cut by omega), pv, he]
 
 theorem left_period (r x : Nat) (hr : 17 ≤ r)
     (hx : x+14 < 250+95*((r-17)/5)) :
