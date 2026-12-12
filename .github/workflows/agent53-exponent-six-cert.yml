@@ -1,0 +1,37 @@
+name: Agent53 exponent-six certificate
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agent53-exponent-six-cert-20261212
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Generate and independently verify exact certificates
+        working-directory: problems/balandraud-aperiodic-subset-sums/sims
+        run: |
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python ExponentSix53Scalar.py > /tmp/exponent-six-rows.txt
+          python ExponentSix53Profiles.py generate ExponentSix53Profiles.json.gz /tmp/exponent-six-rows.txt
+          python ExponentSix53Profiles.py check ExponentSix53Profiles.json.gz
+          python ExponentSix53Geometry.py /tmp/exponent-six-rows.txt
+          g++ -O3 -std=c++17 ExponentSix53Census.cpp -o /tmp/sixcensus
+          /tmp/sixcensus
+          sha256sum ExponentSix53Profiles.json.gz
+      - name: Publish certificate only to dedicated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add problems/balandraud-aperiodic-subset-sums/sims/ExponentSix53Profiles.json.gz
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Agent 53: regenerate and exact-check exponent-six certificates"
+          git push origin HEAD:refs/heads/agent53-exponent-six-cert-20261212
