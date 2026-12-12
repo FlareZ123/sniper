@@ -1,0 +1,11 @@
+# Eulerian tours with low circular discrepancy
+
+**Status: Complete candidate; independent review and external priority pending.**
+
+**Original:** hbm, [MathOverflow 507778, Eulerian tours with low discrepancy](https://mathoverflow.net/questions/507778/eulerian-tours-with-low-discrepancy), 4 February 2026. For a finite connected Eulerian graph with arbitrary circular incidence orders, is a constant bound on the discrepancy of the entering versus leaving darts in every segment possible, and can it be two?
+
+**[A81 complete proof](im-results/adjacent-pairing-agent81.md)** (exact blob `1843e850b41f52b1cc2a887e89dac9f62e9f49d9`): **yes, and two is sharp** even on a simple K5 with the specified rotation. Pair successive darts in each local order; the union of edge and local matchings admits alternating signs. This gives balanced orientation, hence an Euler tour, and only two boundary darts can contribute to a segment. An odd triangle with its two incident edges in equal parity positions at every vertex excludes discrepancy one. The individual optimum-one decision reduces to linear-time parity equations, and an optimal tour is constructible in linear time.
+
+[Lean formal core](sims/RotationDiscrepancy81.lean) (blob `370d2ed651881115f3acde8f6899ce04244ff0b7`): arbitrary two fixed-point-free involutions admit common sign assignment; arbitrary integer pair-canceling unit sequence has segment discrepancy ≤2; sharp Boolean triangle obstruction. Strict `--error=hasSorry` passes with standard axioms only (triangle axiom-free). Euler splicing and graph correspondence are prose. [Python construction and independent brute comparator](sims/rotation_discrepancy_agent81.py) (blob `feb5c9a3e7ec66135c08f9dc0133ddbbc7c415a7`): K5 exact optimum two, 3,000 seeded Eulerian multigraphs checked, 1,304 exhaustive small optimum comparisons.
+
+**Source and priority:** exact MO statement retrieved, no displayed answers in the retrieved (earlier-crawled) copy; scoped searches found no exact prior answer. Classical transition-system pairing and Hierholzer are credited, not claimed novel. Two distinct nonauthor reviews and independent source/priority gate pending. [Candidate record](../../results/records/eulerian-rotation-discrepancy.md).
