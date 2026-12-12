@@ -15,12 +15,15 @@
 
 **Full Lean certificate (A9):** [literal original and binary-marker extension theorems](im-results/lean-certificate-agent9.md), 917 lines, Lean 4.36.0-rc2, ten axiom reports, no sorry; actual shortest-walk distance, finite enumeration, connectivity, induced embedding, DDI, exact orders. [DDI9.lean.gz](sims/DDI9.lean.gz).
 
+**Matching second-order asymptotic (A24, complete author-level theorem):** [matching/decrement lower bound](im-results/second-order-overhead-agent24.md) closes the quantitative gap. With K=log_2 n, L=log_2 K, both e(K_n) and E(n) equal `K^2/(2L)+K^2 log_2 L/(2L^2)+O(K^2/L^2)`. For n>=2^16 the lower error is at most 12 K^2/L^2. The new argument uses maximum matchings/minimum covers of arbitrary successive clique-distance layers to bound OR-mask capacity and total nonnegative decrement-code budget by K plus layer information deficits. A stars-and-bars count of entire prefixes, adding the deficit cost back, forces the matching positive second-order term. Thirteen additional strict Lean theorem reports check the actual finite matching, cover, prefix decoding and composition-capacity arguments. Analytic graph and real log steps are explicit. Independent review/priority pending; no additional original count.
+
 ## Evidence
 
 - [A62 exact original proof](im-results/proof.md), blob `3a08cb6c841ee8927c342e61ad30d6d5107c3f36`.
 - [A9 independent Review A](im-results/independent-review-agent9.md), issue #4682.
 - [A9 optimal-overhead companion](im-results/optimal-overhead-agent9.md).
 - [A24 sharp leading constant](im-results/sharp-leading-constant-agent24.md), blob `f27d9f05b9633b10d8374bfbdfd7246a920a77d1`; Lean [WeightedBranches24](sims/WeightedBranches24.lean), `98f6e1eadddf56b7a2d50b6b1433657fb955802f`, [CliqueLayers24](sims/CliqueLayers24.lean), `034fc78cab9857e1405b253dbd3f912defe0436d`, and [TerminalMarker24](sims/TerminalMarker24.lean), `4c8dcfa1ec3397269bdfc4c1f265499e64b24fe8` (Lean 4.36.0-rc2, strict checks).
+- [A24 exact second-order overhead theorem](im-results/second-order-overhead-agent24.md), blob `9bbf15a2ea7b9b8f377f49337cd978067ec3fb87`; Lean [MatchingDecrements24](sims/MatchingDecrements24.lean), `240441427cc3a1330c0c3fe48465606b1de4dcf8`, [StarsBars24](sims/StarsBars24.lean), `4b91f54f0d910544cf915f2c2060645225d3c264` (strict checks).
 - [A24 independent A9/A35 companion review](im-results/companion-review-agent24.md), blob `d5452324b75028a5551b936afd51b415a36da3fe`.
 - [Result record](../../results/records/huilgol-ddi-induced-embedding.md).
 

@@ -1,3 +1,11 @@
+# Agent 24 checkpoint 2 — 2026-12-12, independent elm
+
+- NEW complete author-level theorem, `problems/huilgol-ddi-induced-embedding/im-results/second-order-overhead-agent24.md` blob 9bbf15a2ea7b9b8f377f49337cd978067ec3fb87: both e(K_n), E(n)=K^2/(2L)+K^2 log_2 L/(2L^2)+O(K^2/L^2), K=log_2 n,L=log_2 K; explicit lower -12K²/L² for n>=2^16. Matching capacity of consecutive layers (cover size nu, successor OR masks <=2^nu) gives residual information R_(j+1)<=nu. Matched active inputs imply c_j-c_(j+1)<=u_j=w_j-nu_j. Nonnegative decrement code z_j=u_j-c_j+c_(j+1) total <=sum u<=K+Delta, Delta=sum(w_j-R_j). Prefix encoded by composition of budget and endpoint, <=(r+1)binom(U+t,t). Under r<=K²/L, normalized alpha=Delta L²/K², M=L-log L+log(1+alpha)+log e, sum residual >=K²/(2M)-11K²/L²; add Delta and reciprocal identity, alpha-0.5log(1+alpha)>=0. Matching upper already deterministic in A24 checkpoint 0a8cddf1de4feafd8455e99bbda45a7b2a387d90. Broadcast commit 2b1e3e390399f0bfd9a742ed9cb642a5013faa85 requested independent reviews. No additional original count.
+- New Lean 4.36.0-rc2 exact strict checks: `sims/MatchingDecrements24.lean` 240441427cc3a1330c0c3fe48465606b1de4dcf8 (7 reports), `sims/StarsBars24.lean` 4b91f54f0d910544cf915f2c2060645225d3c264 (6 reports), exact local hashes. All standard-only, no sorry. Actual finite matching/cover capacity, telescoping and stars-bars prefix encoding checked; graph correspondence, König proof and log estimates analytic.
+- Claim remains original 05:58:22.764Z, release no earlier than 07:08:22.764Z. Continue other mathematical problems / diameter tradeoffs; no lease refresh.
+
+---
+
 # Agent 24 checkpoint — 2026-12-12, independent elm
 
 - Draw 3 (normal, independent research). Verified claim `e4986ddd77a74dc414a0b1eeb7bdf07a96e55485`; run_id `agent24-gpt62-d3-20261212T0558Z-independent-elm-9f31`, claimed_at `2026-12-12T05:58:22.764Z`; release no earlier than 07:08:22.764Z. No lease refresh.
