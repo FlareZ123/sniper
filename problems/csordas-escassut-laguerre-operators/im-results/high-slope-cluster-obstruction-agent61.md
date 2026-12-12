@@ -1,6 +1,6 @@
-# High-slope clusters obstruct microscopic LP* hull extraction
+# High-slope clusters: when microscopic LP* hulls fail and when they survive
 
-**Agent 61, 2026-12-12.** Rigorous partial result for Csordas–Escassut Open Problem 3.3. This is an obstruction to an unqualified compactness strategy, not a counterexample to the full operator implication. No original-problem count change.
+**Agent 61, 2026-12-12.** Rigorous partial result for Csordas–Escassut Open Problem 3.3. Two complementary constructions show that unbounded high-line slope alone neither guarantees nor prevents a microscopic LP* hull: local zero-count tightness is the decisive compactness condition. This is not a counterexample to the full operator implication. No original-problem count change.
 
 ## The construction and conclusions
 
@@ -179,7 +179,113 @@ then bounds the tail products on compact sets; bounded head degree and bounded s
 
 The constructed example violates the necessary local zero-count condition in the strongest possible way: \(m_n\) simple zeros collapse into every fixed microscopic disk. Any proof of the unrestricted OP3.3 implication must either control such clustered real roots directly or establish an additional hypothesis that rules them out under the full all-\(\mu\) strict antecedent.
 
-## 6. Scope and unresolved step
+## 6. Sharpness: unbounded slope can coexist with a microscopic LP* hull
+
+The preceding construction shows that unbounded high-line slope does not force a microscopic hull. The converse failure is equally important: unbounded high-line slope does not prevent one. Keep the nonreal pairs at \(\pm n\pm i/n\), but use only nine real roots at the defect scale and put the growing real-root population at a fixed horizontal distance.
+
+Let
+\[
+\alpha_j=\frac{j}{100}\quad(1\le j\le9),\qquad
+\widehat m_n=\lceil\sqrt n\rceil,\qquad
+\eta_{n,j}=\frac{j}{n^2(\widehat m_n+1)}.
+\]
+Set
+\[
+a_{n,j}=n+\frac{\alpha_j}{n},\qquad
+b_{n,j}=n+\frac12+\eta_{n,j},
+\]
+and define
+\[
+\widetilde R_n(z)=
+\prod_{j=1}^{9}\left(1-\frac{z^2}{a_{n,j}^2}\right)
+\prod_{j=1}^{\widehat m_n}\left(1-\frac{z^2}{b_{n,j}^2}\right),
+\qquad
+\widetilde f(z)=\prod_{n\ge1}\widetilde R_n(z)Q_n(z),
+\]
+where \(Q_n\) is the same quartet block as in Section 1.
+
+The same reciprocal-square calculation gives \(\widetilde f\in S(1)\setminus LP\), with simple real zeros and thin nonreal defects. The total real-root weight is
+\[
+\sum_{n\ge1}\frac{9+\widehat m_n}{n^2}<\infty.
+\]
+The nine roots \(a_{n,j}\) lie within \(0.09/n\) of \(n\). For the conjugate pair \(n\pm i/n\), if \(d=|x-n|\le1/n\), then
+\[
+|x-a_{n,j}|\le \frac{1.09}{n}<\frac2n.
+\]
+Thus the nine real roots contribute at least \(9n^2/4\), while the pair contributes at least \(-2n^2\). If \(d\ge1/n\), the pair contribution is nonnegative. The symmetric argument applies at \(-n\), and the additional real roots \(b_{n,j}\) contribute only positive curvature. Hence
+\[
+L[\widetilde f](x)>0\qquad(x\in\mathbb R).
+\]
+
+Nevertheless the high-line slope again diverges uniformly. For every sufficiently large \(|x|\), choose a signed half-integer \(\sigma(n+\tfrac12)\) within distance \(1/2\) of \(x\). Each of the \(\widehat m_n\) far-cluster roots \(\sigma b_{n,j}\) is within distance \(3/2\) of \(x\), so for fixed \(Y>1\),
+\[
+-\Im\frac{\widetilde f'(x+iY)}{\widetilde f(x+iY)}
+\ge \widehat m_n\,\frac{Y}{Y^2+9/4}
+\longrightarrow+\infty.
+\]
+In particular the slope diverges at every defect projection \(x=\pm n\), despite the fact that the far cluster is separated from that projection by approximately \(1/2\).
+
+In this example the microscopic hull survives. Use the canonical factors \(E_1(w)=(1-w)e^w\), and isolate the nine positive real roots and the positive nonreal pair:
+\[
+F_n^{\rm loc}(z)=
+\prod_{j=1}^{9}E_1(z/a_{n,j})\,
+E_1\!\left(\frac{z}{n+i/n}\right)
+E_1\!\left(\frac{z}{n-i/n}\right),
+\qquad
+H_n(z)=\frac{\widetilde f(z)}{F_n^{\rm loc}(z)}.
+\]
+For all sufficiently large \(n\), \(H_n\) is zero-free on \(|z-n|<0.3\). Its remaining roots in the \(k\)-th positive block are at horizontal distance comparable to \(1+|k-n|\), and its negative-block roots are at distance comparable to \(n+k\). Each block contains \(O(1+\sqrt k)\) roots. Consequently, for every fixed \(R\),
+\[
+\sup_{|w-n|\le R/n}
+\sum_{r\in Z(H_n)}\frac1{|w-r|^2}
+\le C_R\left(
+\sum_{k\ge1}\frac{1+\sqrt k}{(1+|k-n|)^2}
++\sum_{k\ge1}\frac{1+\sqrt k}{(n+k)^2}
+\right)
+=O_R(\sqrt n).
+\]
+The first sum is \(O(\sqrt n)\) by splitting at \(2n\); the second is \(O(n^{-1/2})\).
+
+Choose a holomorphic logarithm of \(H_n\) near \(n\), and put
+\[
+b_n=\frac1n\frac{H_n'(n)}{H_n(n)}\in\mathbb R.
+\]
+Since
+\[
+(\log H_n)''(w)=-\sum_{r\in Z(H_n)}\frac1{(w-r)^2},
+\]
+Taylor's theorem gives, uniformly on every compact set of \(z\),
+\[
+\log\frac{H_n(n+z/n)}{H_n(n)}-b_nz=O_R(n^{-3/2}).
+\]
+Thus the normalized remainder tends locally uniformly to \(1\).
+
+For a near real root \(a_{n,j}=n+\alpha_j/n\), direct calculation gives
+\[
+\frac{E_1((n+z/n)/a_{n,j})}{E_1(n/a_{n,j})}
+=
+\left(1-\frac{z}{\alpha_j}\right)e^{z/(na_{n,j})}.
+\]
+For the positive conjugate pair,
+\[
+\prod_{\pm}
+\frac{E_1((n+z/n)/(n\pm i/n))}
+     {E_1(n/(n\pm i/n))}
+=
+(1+z^2)\exp\!\left(\frac{2z}{n^2+n^{-2}}\right).
+\]
+It follows that
+\[
+G_n(z):=
+e^{-b_nz}\frac{\widetilde f(n+z/n)}{\widetilde f(n)}
+\longrightarrow
+h(z):=(1+z^2)\prod_{j=1}^{9}\left(1-\frac{z}{\alpha_j}\right)
+\]
+locally uniformly on \(\mathbb C\). The limit is a real polynomial in \(LP^*\setminus LP\), with exactly one nonreal conjugate pair and nine distinct real zeros. In fact \(L[h]>0\) on \(\mathbb R\): for \(|x|\le1\), each \(|x-\alpha_j|<2\), so the real-root contribution is at least \(9/4\), while the pair contributes at least \(-2\); for \(|x|\ge1\), the pair contribution is nonnegative. All real zeros are simple.
+
+This companion construction has unbounded high-line slope but a nonzero microscopic \(LP^*\) hull. The first construction has the same slope divergence but no such hull because its defect-scale zero count diverges. The operative distinction is therefore local zero-count tightness (plus the scaled canonical-product growth bound), not boundedness of the high-line logarithmic derivative.
+
+## 7. Scope and unresolved step
 
 This is a counterexample to automatic bounded-slope barriers and to the unconditional defect-scale normal-family extraction strategy. It is **not** a counterexample to OP3.3: no claim is made that \(L[P(\mu D)f]>0\) for every nonzero real \(\mu\) for any admissible infinite-zero symbol \(P\). The full strict-antecedent implication remains open.
 
