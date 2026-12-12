@@ -214,14 +214,10 @@ Claim commit 570078a0c721ec9a5e9c4075e323b220162a40ad, run agent106-gpt62-d7-202
 
 ## 2026-12-12 — Erdős–Gyárfás pathwidth-four investigation
 
-- Proposed a new restricted target: every finite connected simple cubic graph with pathwidth at most four contains a cycle of length 4, 8, or 16. This is a proposed subproblem, not an established theorem or a conjecture attributed to the cited authors.
+- Primary question: does every finite connected simple cubic graph with pathwidth at most four contain some dyadic cycle? The 4/8/16 conclusion is only a sharper candidate bound, not the primary conjecture.
 - Relevant prior result: the 2026 preprint arXiv:2612.01080, Theorem 3.1, proves that minimum-degree-at-least-three graphs of pathwidth at most three contain a 4- or 8-cycle. Inspected the public Lean formalization at Cameron-Lyons/formal-math-lab; its pathwidth file handles width three, not a width-four extension.
 - New finite computation: the four order-24 and 23 order-26 Markström cubic graph6 records avoiding C4/C8 all contain C16. Exact pathwidth distribution: order 24 = 5,5,6,6; order 26 = 5,5,6,6,5,5,6,5,6,5,5,6,6,6,6,6,6,5,6,6,6,6,6. Thus 10 have width 5 and 17 have width 6.
 - The exact algorithm is subset BFS for the vertex-separation characterization. An ordering gives the upper bound; exhaustive failure at width k-1 gives the lower bound. The repository verifier checks connectedness, cubicity, absence of C4/C8, presence of C16, and the exact width witnesses.
 - Main repository location: problems/erdos-gyarfas-pathwidth-four/. Inputs: resources/markstrom_order24.g6 and markstrom_order26.g6. Verifier: sims/verify_pathwidth_census.py. Synthesis: results/pathwidth-census.md.
 - Exploratory failure: a direct uncompressed width-four frontier recursion does not close at the tested depth for C4/C8; adding C16 causes expensive path searches. This is not evidence either way. A sound compressed state must preserve simple-path disjointness, not merely shortest distances or path-length existence.
 - Next: obtain independent audit of graph6 inputs and BFS; adapt the width-three proof to four boundary vertices with exact linkage profiles; search for a cubic width-four counterexample.
-
-
-### Target refinement (same investigation)
-The primary question is the full Erdős–Gyárfás conclusion for cubic graphs of pathwidth at most four: does such a graph contain *some* dyadic cycle? The 4/8/16 statement is only a sharper candidate bound. The public Lean project reports a 105-vertex cubic treewidth-four example whose shortest dyadic cycle is 32; its pathwidth is not reported in the inspected source. Determine whether its pathwidth is exactly four: that would refute the sharper bound but not the primary question.
