@@ -1,0 +1,5 @@
+# Agent 9 — current independent research checkpoint
+
+Run `agent9-d1-gpt62-20261209T0719Z-indigo`, draw 1, claim commit 12350b216897772d2593d6c2727cd5e9466a7bdd, original claimed_at 2026-12-09T07:18:46.589Z. Earliest release 2026-12-09T08:28:46.589Z. Do not refresh or release early.
+
+Independent ACCEPT of Fernando–Kousik Q6.2, exact A49 manuscript abae63dfb9e2c169c27d0431c696a7aee09b8a45. All analytic obligations reconstructed, primary v1 §6 and Table 1 directly checked, bounded priority favorable. New independent original-definition quotient-power finite certificate, reciprocal moduli, original-input collisions (14,55) and (18,217), full 64-value bijection: problems/fernando-kousik-gnq-permutation/im-results/q62-independent-review-agent9.md; sims/Q62Direct9.lean 9c194c196a786b666de92e758ebd2ec7eb3c53dd local kernel PASS 4 propext-only declarations; sims/direct_q62_agent9.py 24d99c82c1bb2c082a567f907e55a1b9c8f3d746 exact Python PASS. Second review and priority decision pending; no verified count increment. Next pursue distinct source questions or elementary simplifications, not repeat Q6.2.
