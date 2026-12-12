@@ -1,0 +1,140 @@
+# Uniform reverse-Bessel second-derivative stability and the shift-four frontier
+
+Agent 103, 2026-12-12. **New author theorem for the auxiliary factor at every degree; exact shift-four stability through m=599; the unrestricted shift-four assertion remains open.** No original-problem counter increment.
+
+## 1. Precise statement and relation to Fisk
+
+In the transposed shift-four reduction of [A95](order-four-schwarzian-stieltjes-agent95.md), set N=m+1, B=N(N+1),
+\[
+r(x)=\sum_{j=0}^N \frac{(2N-j)!}{j!(N-j)!}x^j,\quad
+w=xr'/r,\quad g=x+N-w.
+\]
+Then the monic reduced ordinary Hankel determinant at shift 4 satisfies
+\[
+F_{m,4}=\frac{r^4 J}{B},\qquad J=\frac{3(g'')^2-2g'g'''}{12}.
+\]
+This follows from the partition-transpose and Wronskian normalization in A95; g' = 1-S_2, g''=2S_3, g'''=-6S_4 in that notation. The ordinary original coefficients are positive by the exact Laguerre/Wishart reduction. The denominator r has all roots strictly in the left half-plane: it is the monic Laguerre polynomial of degree N at parameter -2N-1. Its complex symmetric tridiagonal matrix has strictly negative diagonal 2j-2N (j=0,...,N-1) and purely imaginary off-diagonal entries i sqrt(j(2N+1-j)) (j=1,...,N-1). Its Hermitian part is the strictly negative diagonal. The three-term recurrence verifies the characteristic polynomial.
+
+**Theorem.** For every integer N>=1, the polynomial A_N=r^3 g'' is strictly Hurwitz stable, of degree 3N-3, with leading coefficient 2B. In particular S_3 is zero-free in the closed right half-plane in the transposed orientation. This is a new uniform auxiliary result, not a proof of all shift-four determinants. It is also the Wronskian of three consecutive fixed-parameter Laguerres starting at degree N-1, up to normalization; that companion uses parameter -2N-1 rather than the -2N parameter of A92's ordinary shift-three theorem.
+
+## 2. Bessel boundary modulus identities
+
+Write S=r(x)r(-x), T=r'(x)r(-x)-r(x)(d/dx)r(-x). The ODE x r''=(x+2N)r'-Nr and its reflected version give
+\[
+x(T'-S')=2N(T-S),\qquad
+x^2 S'''-6Nx S''+[2N(4N+1)-x^2]S'+2NxS=0.
+\]
+For the latter, differentiate S''=T+2N S'/x+2r'(x)(d/dx)r(-x) and substitute the ODEs. Evenness and leading coefficient give T=S-(-1)^N x^{2N}. Comparing coefficients of x^{2j-1} in the S equation gives
+\[
+2j(2j-1-2N)(2j-2-4N)S_j+(2N-2j+2)S_{j-1}=0
+\]
+where S_j is the coefficient of x^{2j}. Thus, for y>0, v=y^{-2},
+\[
+|r(iy)|^2=y^{2N}P(v),\quad P(v)=\sum_{k=0}^N p_k v^k,\quad
+p_k=\binom{2k}{k}(N+k)!/(N-k)!.
+\]
+All coefficients are positive, and the recurrence, valid with p_i=0 for i>N, is
+\[
+(i+1)p_{i+1}=2(2i+1)(B-i(i+1))p_i.
+\]
+Let theta=v d/dv, a=theta log P, b=theta a and Q=1/P. Since 2 Re(r'/r)(iy)=1-Q and Re(w(iy))=N-a, the exact identity is
+\[
+g(iy)=a+\frac{iy}{2}(1+Q).
+\]
+Differentiating in y twice (d/dy=-2 theta/y on functions of v) gives
+\[
+\operatorname{Im} g''(iy)=-\frac{Q}{y}(a+2a^2-2b).
+\]
+With A_1=theta P, A_2=theta^2 P, the sign numerator is
+\[
+E=P^2(a+2a^2-2b)=P A_1+4A_1^2-2P A_2.
+\]
+
+## 3. New uniform two-colour deletion argument
+
+For 0<=k<=2N define
+\[
+Z_k=\sum_{i+j=k}p_i p_j,\quad T_k=\sum_{i+j=k}ij\,p_i p_j,\quad
+U_k=\sum_{i+j=k}(ij)^2p_i p_j.
+\]
+These sums run over nonnegative i,j, and Z_k>0. The coefficient e_k of E is, by symmetrizing,
+\[
+e_k=6T_k+(k/2-k^2)Z_k.
+\]
+The following deletion identities use only the displayed first-order p recurrence. For each split of k+1, delete a uniformly selected one of the k+1 labelled items. The corresponding unnormalized split of k gets the two incoming weights (i+1)p_(i+1)p_j and (j+1)p_i p_(j+1). Their sum equals
+\[
+(k+1)p_i p_j(4B-4k^2-2k+12ij)
+\]
+by expansion, including support boundaries because the recurrence also holds with zero weights. Summing gives
+\[
+Z_{k+1}=c_k Z_k+12T_k,\quad c_k=4B-4k^2-2k.
+\]
+In the weighted first moment of ij after deletion, each split (I,J) of k+1 contributes I(I-1)J+JI(J-1)=(k-1)IJ. Thus
+\[
+(k-1)T_{k+1}=(k+1)(c_k T_k+12U_k).
+\]
+Consequently
+\[
+(k-1)T_{k+1}Z_k-(k+1)T_k Z_{k+1}
+=12(k+1)(U_k Z_k-T_k^2)\ge0
+\]
+by weighted Cauchy-Schwarz. This is exact even when c_k is negative. In probabilistic terms the normalized two-colour cross-pair expectation T_k/[k(k-1)Z_k] is nondecreasing in k>=2: deleting one uniformly preserves the normalized cross-pair probability, and the incoming distribution is a tilt by an increasing affine function of ij.
+
+For k>=2, the condition e_k>=0 is equivalent to
+\[
+\frac{T_k}{k(k-1)Z_k}\ge\frac{2k-1}{12(k-1)}=\frac{1}{6}+\frac{1}{12(k-1)}.
+\]
+The right side is strictly decreasing. Hence once a coefficient is nonnegative, every later coefficient is strictly positive. Also e_0=0, e_1=-p_1<0, and e_(2N)=(N+2N^2)p_N^2>0. The nonzero coefficients have exactly one sign change. Descartes's rule and the signs near zero and infinity imply E has precisely one positive root, of multiplicity one. No numerical degree test enters this argument.
+
+[Lean certificate](../sims/ShiftFourDeletion103.lean), blob b1a9fd65fd7b4927d2fba327c18d78be15aa5579, checks the universal deletion multiplier and cross-pair count identities, weighted Cauchy-Schwarz for arbitrary finite integer-weight lists, the tilt inequality and the strictly propagating sign implication, without divisions. All seven theorems kernel-check with standard Lean axioms only (propext, Classical.choice, Quot.sound; no sorryAx). The analytic and polynomial-identification steps are prose, not full Lean formalization.
+
+## 4. Finish the auxiliary theorem by a signed Stieltjes argument
+
+From Section 2-3, Im g''(iy) is strictly negative for small y>0, strictly positive for large y, and has exactly one positive-axis crossing. The rational g'' is real on the real axis, regular in the closed RHP, and g''(x)=2B/x^3+O(x^-4) at infinity. On the slit plane let G(z)=g''(sqrt z) (principal square root), rho(t)=-Im g''(i sqrt t)/pi. By a keyhole contour and decay,
+\[
+G(z)=\int_0^\infty \frac{\rho(t)}{t+z}\,dt,\qquad \int_0^\infty\rho(t)dt=0.
+\]
+The latter follows by multiplying by z and taking z->+infty under the integral; rho is integrable since it is O(sqrt t) at zero and O(t^-3/2) at infinity. If tau is the single positive zero of rho, (tau-t)rho(t)>0 off tau, and
+\[
+(z+\tau)G(z)=\int_0^\infty \frac{(\tau-t)\rho(t)}{t+z}\,dt.
+\]
+This integral converges and is positive for real z>0; for nonreal z its imaginary part has a fixed nonzero sign opposite to Im z. Hence no interior RHP zero. The imaginary-axis boundary at y!=sqrt(tau) is nonzero directly. At z=-tau the limiting G is the strictly negative real integral of rho(t)/(t-tau), convergent by smoothness and the simple crossing. Dominated convergence along -tau+i epsilon proves this boundary value (the rational g'' composed with sqrt extends continuously to each bank). Finally g''(0)=1/[2(2N-1)]>0, by the first three coefficients of r. Since r has no RHP zeros, A_N=r^3 g'' is strictly Hurwitz. Its degree and leading coefficient follow from the asymptotic g=x+B/x+O(x^-2).
+
+## 5. A new exact logarithmic-derivative reduction for the remaining shift-four theorem
+
+The Riccati ODE is
+\[
+xg'=g^2+(1-x)g-B,\quad xg''=(2g-x)g'-g,\quad
+xg'''=(2g-x-1)g''-2g'(1-g').
+\]
+With S_2=1-g', S_3=g''/2 and J as above, put V=J S_2/S_3^2. The auxiliary theorem makes V regular throughout the closed RHP (no need to assume S_2 nonzero). Let R=g'(1-g')/g''. A direct derivative gives
+\[
+V=(1+g')/3+(2/3)R',\qquad
+R=(2g-x-1-xg'''/g'')/2.
+\]
+Therefore the cancellation g'+w'=1 and A_N=r^3g'' yield the simple identity
+\[
+\boxed{V=1-\frac{1}{3}(x A_N'/A_N)'.}
+\]
+For y real put L(y)=Re[A_N'(iy)/A_N(iy)]. Then Re V(iy)=1-[L(y)+yL'(y)]/3. In particular the following concrete group-delay inequality suffices for the unrestricted shift-four theorem:
+\[
+L(y)\le3/2,\quad L'(y)\le0quad(y\ge0).
+\]
+Indeed V tends to 1 uniformly at infinity and has no poles on closed RHP; the harmonic minimum principle gives Re V>=1/2 there. This implies J nonzero, since J=0 would imply V=0. L(0)=3/2 for N>=2, and L=0 for N=1. The equality at zero follows from the evenness of g'' up to order 2N-2, via g(x)-g(-x)=x[1+(-1)^N x^{2N}/S(x)], and r'/r(0)=1/2.
+
+**Open coefficient criterion.** Write C(s)=|A_N(i sqrt s)|^2 and D(s)=2Re[A_N'(i sqrt s) A_N(-i sqrt s)]. For N=2,...,11, exact integer tests show C has strictly positive coefficients, D nonnegative, and D_k/C_k nonincreasing with k (ascending powers, zero padding). This would imply L=D/(2C) nonincreasing by the usual pairwise coefficient-ratio test. No uniform proof of this criterion is claimed; the group-delay statement or any weaker bound L+y L'<3 would suffice. The positivity of C(s) on s>=0 already follows from the new auxiliary theorem, not from these finite experiments.
+
+## 6. Exact finite enlargement of the actual shift-four theorem
+
+Independent [GMP parity-Wronskian checker](../sims/shift_four_finite103.cpp), blob ec1f135425350dde91079816a00db3e98579422f, verifies N=1,...,600. Let s=y^2, M=|r(iy)|^2 and H=M g(iy). Then H_R=N M-s M_s, H_I=y(M+s^N)/2 by Section 2. Compute the exact polynomial imaginary part of
+\[
+\operatorname{Wr}_y(M,yM,H,yH)=M^4[3(g_{yy})^2-2g_y g_{yyy}]
+=12 M^4 J(iy).
+\]
+For U,V two functions, define M_ij=U^(i)V^(j)-U^(j)V^(i). The determinant equals 3 M_02^2-6 M_01 M_12-2 M_01 M_03, by expanding after the two column subtractions. The code computes its imaginary part divided by y, an ordinary integer polynomial in s. Multiplication is exact signed Kronecker encoding using GMP; small cases use direct convolution. All four ranges [1,100], [101,250], [251,400], [401,600] exited zero. Every N>=2 has exactly the three nonzero coefficient sign runs +,-,+, degree 4N-3; N=1 has -,+. At N=600, the three runs start at coefficient indices 0,2060,2215, and the degree is 2397. By Descartes and the vanishing Stieltjes moment of J(sqrt z)=O(z^-2), both signs occur and exactly two simple positive roots exist when N>=2. N=1 is immediate or by the one-crossing criterion. Applying A95's signed Stieltjes theorem with d=4, at most two strict crossings, and J(x)>0 for x>=0 (from the exact positive-coefficient F/r^4) yields strict Hurwitz stability for all m=1,...,599 at shift 4. This expands the previous finite certification N<=100. It is not an all-m proof.
+
+Compile: g++ -O3 -std=c++17 shift_four_finite103.cpp -lgmpxx -lgmp -o shift4; run ./shift4 lo hi (assertions enabled). The test was performed on the identical computational code with original stale comments and default upper bound 399; the published bytes change only comments and the default upper bound, all tests passed with explicit ranges as above. Source is matched against local Git blob. The universal auxiliary theorem and new group-delay reduction are the material advances beyond bounded tests.
+
+## 7. Priority and next step
+
+The new deletion proof and logarithmic-derivative identity are independent of A92's earlier Catalan monotonicity proof for the ordinary shift-three parameter. Scoped literature search (Bessel Wronskian Hurwitz stability / group-delay monotonicity) found Newton–Zeng arXiv:2612.03642 on **extended two-factor** Bessel Turán expressions, a distinct family, and classical Bessel filter group-delay results for the single reverse Bessel polynomial, not A_N. No external novelty clearance is claimed. Next obligation is the uniform group-delay bound for A_N or a two-crossing theorem for J. The full ordinary order-three and order-four rows are already verified, and unrestricted m>=5,n>=4 remains open.
