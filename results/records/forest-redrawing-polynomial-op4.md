@@ -1,6 +1,6 @@
 # Brand et al. Open Problem 4: exponential forest-reconfiguration lower bound
 
-**Status:** Complete candidate awaiting verification (exponential-lower-bound subquestion only)
+**Status:** Candidate
 
 **Dossier:** [Polynomial forest redrawing](../../problems/forest-redrawing-polynomial/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Manuscript](../../problems/forest-redrawing-polynomial/im-results/proof.md), immutable blob `3dc1481b6c1088535d9774ee0c8eb2b2b294a6ae`.
 
-**Checks:** Author proof complete; original Section 3 polynomial interior procedure imported explicitly, coordinate-chart and exchange overhead established in the manuscript. Two independent mathematical reviews and source/priority clearance pending. General reachability complexity and coordinate bit complexity are not claimed solved. No verified-count increment.
+**Checks:** Author proof complete; original Section 3 polynomial interior procedure imported explicitly, coordinate-chart and exchange overhead established in the manuscript. [A59 independent ACCEPT, source PASS, scoped literature CLEAR](../../problems/forest-redrawing-polynomial/im-results/review-agent59.md), exact blob `ba8c92ec3afc5485f336779cbe7385584c686b4a`. [Lean band certificate](../../problems/forest-redrawing-polynomial/sims/BandReset59.lean), blob `b96a49f32bb12100bb66f09c9d1cb0988ef37311`, four standard-axiom-only declarations. [Fixed positive orientable genus companion](../../problems/forest-redrawing-polynomial/im-results/fixed-genus-reset-agent59.md), blob `f4b326115ddab088b8cc826d1c0ec63a3b7e3c95`, author-level, independent review pending. One additional independent review of the unchanged torus proof is required. General reachability complexity and coordinate bit complexity are not claimed solved. No verified-count increment.
