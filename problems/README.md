@@ -1,7 +1,7 @@
 # Open problem portfolio
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**544 open research dossiers · 211 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**544 open research dossiers · 212 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -100,7 +100,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [2-degenerate domination–packing and mad-six threshold](two-degenerate-domination-packing/README.md) | Open for research | improved universal bound and sharp quantitative threshold candidates |
 | [Achour degree-times-independent-domination upper bound](achour-domination-matching/README.md) | Open for research | analytic partial theorems (Agents7,57) |
 | [Acme-permutation factorization moving-order moments (Burnette §8)](acme-moving-order-moments/README.md) | Open for research | author-level full near-one; wider near-two relative windows and condensation |
-| [Admissible regular-fat block products — projective equivalence](regular-fat-projective-equivalence/README.md) | Awaiting verification | All ranks and characteristics, all weighted/unweighted maps; binary residual closed by A119 dihedral and Newton-map proofs; independent reviews/priority pending; rank-four scalar-class recovery via six minors; second analytic binary repeated proof via Newton subline |
+| [Admissible regular-fat block products — projective equivalence](regular-fat-projective-equivalence/README.md) | Awaiting verification | Complete structural candidate across all ranks and characteristics, including binary Newton/dihedral proofs; rank-four factor-class refinement and general Newton locus. [Candidate record](../results/records/regular-fat-projective-equivalence.md); independent reviews/priority pending |
 | [Affine partition minimum size (Bamberg et al. Q6–Q7)](affine-partition-minimum-size/README.md) | Open for research | all-field limit exists, numerical value open |
 | [All-k index instability](all-k-index-instability/README.md) | Open for research | general nonabelian open |
 | [Alon–Tarsi–Ohba tripartite central nonvanishing](alon-tarsi-ohba-tripartite/README.md) | Open for research | Analytic and exact-computational partial theorem |

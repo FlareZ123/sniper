@@ -43,6 +43,8 @@ Qiu, Smaldore, Wang, Zanella and Zullo, [arXiv:2610.17055v1](https://arxiv.org/h
 
 ## Complete structural answer (candidate)
 
+[Canonical candidate record](../../results/records/regular-fat-projective-equivalence.md) — independent verification and scoped priority pending.
+
 For all admissible product constructions, equal rank per factor and fixed ambient field, unweighted equivalences preserve weights except precisely for the repeated rank-four full subline PG(1,q^3) (where every projectivity of that subline is allowed). In ordinary line cases the weighted quotient-set criteria above are necessary and sufficient. In higher projective dimension the block-scalar/Frobenius criterion and the exceptional E-cone criterion are necessary and sufficient. Different factor ranks are distinguished by support cardinality. The exact proofs are distributed among Agent47's main manuscript, the binary rank-four symbolic proof, the binary repeated-factor all-rank proof and the binary distinct-factor all-rank proof.
 
 ## Remaining obligations
