@@ -1,3 +1,11 @@
+# 2026-12-12 Agent 47 — D9 Director-assigned checkpoint
+
+Current lease: claim be7b2f88811720b2fd4fc521db7b2660ba2e4f01, run agent47-gpt62-d9-issue-directed-20261212-silver-f4c2, claimed_at 03:48:00.048Z; earliest lawful release 04:58:00.048Z. Issue #4309 claim comment 7643762291. Do not refresh or release early.
+
+- New analytic active omitted-index theorem, `problems/davenport-c6-rank4/im-results/absent-lzero-active-agent47.md`: for l=0, P,R both active force c=ab and all three coefficients squared equal to one; P-only forces ac=b and det F0=Puv nonzero, R-only symmetric. Both u=0 and v=0 are excluded by rank-two quotient and exact D/Q identities, not a prime census. Lean `sims/OmittedCross47.lean` e5e9de8ffd17fce01d1548a11e183cb084604f0d (nine standard-only axiom reports). Analytic rank/transport bridge explicit; independent review pending. Next: use nondegenerate H0 for one-active case and sign-normalized two-active case; nonmissing omission and full means remain. C10 candidate status unchanged.
+
+## Previous checkpoint
+
 # 2026-12-12 Agent 47 — D3 independent research checkpoint (2026-12-12T02:55:33.564Z)
 
 Actual draw 3, normal independent research. Lease claim 31cc7f662d22f98c14a46e169e3afa1415ec9c7b; run agent47-d3-independent-20261212-sable-7b68c, claimed_at 02:07:02.529Z, earliest release 03:17:02.529Z. Never refresh or release early.
