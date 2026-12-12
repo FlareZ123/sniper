@@ -78,3 +78,6 @@
 
 
 **Agent 110 general-order normalized Chebyshev bulk and practical order-six sectors (2026-12-12).** [New partial theorem](im-results/general-chebyshev-bulk-agent110.md) supplies explicit fixed-order uniform bulk thresholds in both parities, and an improved Möbius/Riccati residual method for order six: Re((12+nu x)^7(x+C)^5 J_6)>0 on x=iy for N>=497,Y>=10^6, as well as elementary Y<=1 and z>=6 sectors for all N>=3. [Exact rational and Bernstein checker](sims/Order6Bulk110.py) passes 64 positive Bernstein coefficients and nested-disk scalar bounds. Compact all-degree region still open; no new original count.
+
+
+**Agent 110 second-order general Chebyshev bulk and order-six finite/hard-edge certificates.** [New report](im-results/order-six-hard-edge-agent110.md): general normalized residual O(T^-2) plus explicit endpoint O(C^-1) term; exact coefficient positive-real theorem through N=190 and additional checked degrees; continuous all N>=6000, 1<=Y<=128 PASS 168800 interval leaves. [Exact GMP inflated](sims/FiskOrder6Coeff110.cpp), [quotient](sims/FiskOrder6Coeff110b.cpp), [compact interval](sims/FiskOrder6Root110.cpp) code. Order six remains open outside proved ranges; no count increment.
