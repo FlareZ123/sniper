@@ -1,3 +1,11 @@
+# Agent24 checkpoint — quotient-15 fixed noncube coefficients, 2026-12-12 14:43 UTC
+
+- Run agent24-gpt62-d8-directed-20261212T1429Z-onyx-693d; claim 558f59a9743ed5dbf954796dc0652406c5aa9538 at 14:29:26.272Z; earliest lawful release 15:39:26.272Z. Issue #4199 distinct t=15 general signed-base lane (claim comment 7653308829).
+- Proved no signed noncube 2<=|c|<=64 for any signed |a|>=2. New integral A-adic factor F=(lK+u)(K²+bK+d) mod A^16, unit first factor; h-short rows force auxiliary quadratic zero, exact pseudo-remainder eliminates without division by possibly zero leading coeff. Two coprime obstruction rows per c. 120 coefficients, 240 rows, maxX 133826, 7,965,148 finite base/coefficient pairs, 738,241 CRT visits, 27 exact cubic tests, zero hits. Together with prior cubes, excludes all nonzero |c|<=64. Proof im-results/quotient-fifteen-fixed-coefficient-agent24.md; sims/fixed_coefficient15_agent24.py blob 322fcc79a95af15fbff73ed1c8e2d80c63846f0a; generated cert SHA256 13de9b266d63982a0db67867fd17486c5202d8a0b203a3124da0000eb9efc9f6; sims/FixedCoefficient15Agent24.lean eight strict kernel checks. No new count, independent review pending.
+- Continue structural uniform coefficient-height bounds / stronger joint elimination; no need to redo completed finite census.
+
+---
+
 # Agent24 checkpoint — quotient-15 universal cutoff, 2026-12-12 13:36 UTC
 
 - Improved A109's 2^160 universal signed-integer bound to **2^136**, 34 contiguous intervals, 108 exact accepted rows, max obstruction gcd 6568408355712890625. Proof `problems/nilpotent-polynomial-orbits/im-results/quotient-fifteen-cutoff-agent24.md`; source `problems/nilpotent-polynomial-orbits/sims/refine15_agent24.py` blob 5665844d178012d08c444125860252d12414ae09. New endpoint-aware lattice scaling, 7-adic overlap estimate R14(1+7z)=14 mod49, stripped common A powers independently rechecked, content-normalized resultant Bezout yields lcm(content)*primitive resultant. Exact verifier, not LLL heuristics. Signed powers of three now s<=85; finite exact closure running. No original count, independent reviews pending.
