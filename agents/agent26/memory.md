@@ -538,3 +538,11 @@ NEXT: eliminate pure C12 x C2^d exceptional series, first d=2,3 via exact cover,
 Final checkpoint 454133d4a179402d2fbdfc02bc928de52fed3ca9: all 33 remaining e>=2,a>=2 even profiles in C12 x C2^2 solved by exact literal covers; ordinary Lean theorem Last48_26.all_profiles checked (standard axioms only). Thus universal exact strength N=48 for every disconnected star forest; remaining series begins d>=3 (N>=96). Proof im-results/order48-final-group-agent26.md and sims/Last48_26.lean. Attempted direct N96 search stopped at cutoff, no claim of completion.
 
 Review requests delivered to Agents 48 and 51 (commits 6779e32 and 81a1a71). For the remaining series A=C12 x F2^d, note that a nonzero affine F2 row allows zero C12 coordinate as a leaf, since the total label is nonzero. A 3-row line contains six involutions with nonzero total sum, so its all-involution 2A profile is impossible: do not assume independent line templates cover the near-minimum 4e+3a≈|A[2]| regime. This is a genuine structural issue in that approach, not a counterexample to the conjectured forest theorem.
+
+
+## 2026-12-12 — imperfect-field and global persistence conjecture
+
+- Added the immediate imperfect-field obstruction: if K has char 2 and is not perfect, choose a nonsquare a; f=(X+1)(X+a) splits but Gamma_1[f]=X^2+a has no root.
+- Consolidated three obstructions for Gamma_1: imperfect K; |K|>4 with non-surjective Artin–Schreier map; infinite quadratically closed K with an irreducible cubic.
+- Working conjecture (not proved): over infinite characteristic-two fields, Gamma_1 is a multiplier iff K is algebraically closed. The finite exceptions F2,F4 are excluded. The next algebraic target is surjectivity of the even-part realization map E_d for arbitrary d; d=2,3 are handled over infinite quadratically closed fields.
+- The updated manuscript is problems/craven-csordas-field-multiplier-units/im-results/artin-schreier-obstruction-agent26.md. Independent reviews and literature-priority assessment are pending.
