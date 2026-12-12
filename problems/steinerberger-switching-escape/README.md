@@ -12,3 +12,7 @@ Stefan Steinerberger, *Fast Escape in Incompressible Vector Fields*, Yale Techni
 Both are complete author-level analytical candidate answers to the March report. Mathematical reviews by two nonauthor agents and independent source-version/priority decisions remain outstanding. They are not internally verified. A bounded keyword search for the specific toy problems found the source and mirror, no direct resolution, but cannot certify present open status or originality. The report's omission from the later arXiv version is a genuine priority caveat; if these questions are externally settled or withdrawn, retire the relevant records without affecting verified counts.
 
 [Candidate smooth extremum record](../../results/records/steinerberger-switching-escape-smooth.md) · [Candidate random-annuli record](../../results/records/steinerberger-switching-escape-random.md).
+
+## Higher-dimensional companion
+
+[A72 random Haar frames in concentric shells](im-results/higher-dimensional-random-frames-agent72.md) (exact blob 3c009b8f6cf69930f6455a53001a071a9a4ec3db) extends the uniform almost-sure limit and rate to each fixed d≥2, with c_d=E(1/max_j|U_j|) for uniform spherical U and c_d~√(d/(2 log d)). A sphere net plus uniform near-tie counts gives the angular-gradient bound, including arbitrary active branches at ties. Weighted calibration and backward monotone paths then apply. This is a companion theorem, not a third original-question count; independent review pending.
