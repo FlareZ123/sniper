@@ -1,0 +1,115 @@
+name: A92 exact k2 packing by dual-pencil type
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: 'Dual nonsingular three-pencil type index (0..6)'
+        required: true
+        default: '4'
+        type: choice
+        options: ['0','1','2','3','4','5','6']
+permissions:
+  contents: read
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/qmatroid-pure-multilinearity/sims
+      - name: Build and verify exact sources
+        run: |
+          set -euxo pipefail
+          P=problems/qmatroid-pure-multilinearity/sims
+          test "$(git hash-object "$P/bk2_census92.cpp")" = baac63ee329ab171ad22b7d886441cd13c3e22e0
+          test "$(git hash-object "$P/bk2_rorbits92.cpp")" = 8b363882525e9e2c88ed56286b5ef779839ec316
+          test "$(git hash-object "$P/bk2_pack92.cpp")" = 77340127de9d50252fa11fe3b0ea4526316aefc7
+          g++ -O3 -march=native -std=c++20 "$P/bk2_census92.cpp" -o /tmp/census
+          g++ -O3 -march=native -std=c++20 "$P/bk2_rorbits92.cpp" -o /tmp/rorbits
+          g++ -O3 -march=native -std=c++20 "$P/bk2_pack92.cpp" -o /tmp/pack
+      - name: Enumerate and check the full shard
+        env:
+          T: ${{ inputs.type }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          /tmp/census /tmp/bases.txt
+          echo 'cc11c9ec31de5be3c6f3838a2bfafe7ab8471fba05955bd793427d5e393c5794  /tmp/bases.txt' | sha256sum -c -
+          /tmp/rorbits /tmp/bases.txt $((3177*SHARD/32)) $((3177*(SHARD+1)/32)) "$T" > /tmp/cases.txt
+          python - <<'PY'
+          import os, subprocess, hashlib, json, concurrent.futures, gzip
+          from pathlib import Path
+          shard, typ = map(int,(os.environ['SHARD'],os.environ['T']))
+          path=Path('/tmp/cases.txt')
+          cases=[list(map(int,l.split())) for l in path.read_text().splitlines()]
+          lo,hi=3177*shard//32,3177*(shard+1)//32
+          assert all(len(c)==13 and c[0]==2 and lo<=c[1]<hi for c in cases)
+          assert len({(c[1],c[2]) for c in cases})==len(cases)
+          fields=['candidates','subnodes','packnodes','disjoint','fano','ground','survivors']
+          indices=[5,7,8,9,10,11,12]
+          def check(bounds):
+              start,end=bounds
+              data=subprocess.check_output(['/tmp/pack',str(path),str(start),str(end)],text=True)
+              lines=data.splitlines(); rows=[]; i=0
+              while i<len(lines):
+                  if lines[i].startswith('WITNESS '):
+                      assert i+7<len(lines)
+                      i+=8; continue
+                  row=list(map(int,lines[i].split())); assert len(row)==13
+                  rows.append(row); i+=1
+              assert [r[0] for r in rows]==list(range(start,end))
+              assert all(r[1:5]==cases[r[0]][:4] for r in rows)
+              totals=[sum(r[j] for r in rows) for j in indices]
+              return data, totals
+          chunks=[(i,min(i+4000,len(cases))) for i in range(0,len(cases),4000)]
+          sums=[0]*len(fields); digest=hashlib.sha256()
+          with gzip.open('out/rows.txt.gz','wt') as gz, concurrent.futures.ThreadPoolExecutor(max_workers=min(4,os.cpu_count() or 1)) as ex:
+              for i,(data,totals) in enumerate(ex.map(check,chunks)):
+                  gz.write(data); digest.update(data.encode()); sums=[a+b for a,b in zip(sums,totals)]
+                  print('completed',chunks[i], 'survivors',sums[-1],flush=True)
+          result=dict(shard=shard,type=typ,blo=lo,bhi=hi,cases=len(cases),raw=sum(c[3] for c in cases),cases_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),rows_sha256=digest.hexdigest(),**dict(zip(fields,sums)))
+          Path('out/summary.json').write_text(json.dumps(result,sort_keys=True)+'\n')
+          print(result)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a92-type-${{ inputs.type }}-shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 7
+  aggregate:
+    needs: shard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: a92-type-${{ inputs.type }}-shard-*
+          path: all
+      - name: Check coverage and aggregate
+        env:
+          T: ${{ inputs.type }}
+        run: |
+          python - <<'PY'
+          import json,os,hashlib,gzip
+          from pathlib import Path
+          rows=sorted([(json.loads(p.read_text()),p.parent) for p in Path('all').glob('*/summary.json')],key=lambda q:q[0]['shard'])
+          assert len(rows)==32
+          typ=int(os.environ['T']); fields=['cases','raw','candidates','subnodes','packnodes','disjoint','fano','ground','survivors']
+          for i,(r,p) in enumerate(rows):
+              assert (r['shard'],r['type'],r['blo'],r['bhi'])==(i,typ,3177*i//32,3177*(i+1)//32)
+              with gzip.open(p/'rows.txt.gz','rb') as f: assert hashlib.sha256(f.read()).hexdigest()==r['rows_sha256']
+          total={k:sum(r[k] for r,p in rows) for k in fields}; total['type']=typ
+          Path('aggregate.json').write_text(json.dumps({'total':total,'shards':[r for r,p in rows]},sort_keys=True,indent=2)+'\n')
+          print('COMPLETE COVERAGE:',json.dumps(total,sort_keys=True))
+          if total['survivors']: print('Survivors are unresolved, not certified representations.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a92-type-${{ inputs.type }}-aggregate
+          path: aggregate.json

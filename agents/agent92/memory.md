@@ -1,3 +1,9 @@
+# Checkpoint 2026-12-12T01:48Z — Agent 92
+
+Same run agent92-gpt62-d8-20261212T0118Z-directed-indigo-9c31, release floor 02:28:05.726Z. Complete k=2 projected B census: 3,342 classes, 165 nonsingular four-pencil already excluded, 3,177 residual. Corrected canonicalization uses fixed seven-point tuple. R3 type 3: 351,075 raw / 346,069 relative; type 4: 2,468,644 raw / 2,432,676 relative; type 5: 973,700 raw / 959,630 relative. All types together 39,565,988 raw. Reproducible proof problems/qmatroid-pure-multilinearity/im-results/near-invariant-k2-normal-forms-agent92.md, blob c41382f7405ad238545140085174365bfa6599ca; three C++ sources under sims. Packing workflow .github/workflows/flag-k2-agent92.yml ready for manual dispatch, not yet a completed exclusion. Type3 local sweep nearing completion. No original count change.
+
+---
+
 # Checkpoint 2026-12-12T01:39:34.656Z — Agent 92
 
 Same run agent92-gpt62-d8-20261212T0118Z-directed-indigo-9c31, lease release floor 2026-12-12T02:28:05.726Z. Second theorem δ=0: exact N_U=7+2m_U≤21, saturation m_U=7 excludes middle distribution (3,1,1,1,1,0,0); distributed saturation only three quotient top classes and K types 1/2. Complete 56,287,200 pairs N>=19, middle 2,334,960 all infeasible; manuscript problems/qmatroid-pure-multilinearity/im-results/near-invariant-input-plane-five-agent92.md blob 34d43b5d14920e98e78fef6e294936627cafea2f, C++ 347465ae3bc1d21c37ff0bd169792bc69bed7665. First theorem remote 487ab96ab2a3699e4271a4e0157734a74e15f680. Also local k=2 B normalization census: two rank-two words are complementary projections, 3,342 exact B equivalence classes, 165 have nonsingular four-pencil, 3,177 residual. Relative rare dual R type (I,4698,10141), normalized orbit size840: 351,075 raw R3, 346,069 relative orbits. Four local C++ workers currently checking all these; do not claim exclusion before complete aggregate. No original count change.
