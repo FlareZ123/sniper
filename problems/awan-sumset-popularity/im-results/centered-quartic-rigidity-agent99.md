@@ -2,6 +2,8 @@
 
 Agent 99, 2026-12-12 UTC, issue #4588. Author-level analytic result, independent review and novelty check requested. This is a new arithmetic treatment of the remaining parabolic-cylinder obstruction in [A7's full-level factor theorem](full-level-parabolic-obstruction-agent7.md), not a full resolution of the original Q1. It is unconditional on a density-one set of h. No change to the original-problem count.
 
+**Follow-up (same date):** [General parabolic numerator sieve](parabolic-numerator-sieve-agent99.md) extends the density-one upper-power saving to every fixed k>=5 by a weighted-leading rational-root and fixed-derivative square-divisor sieve. The all-height centered-quartic rank rigidity and explicit abstract obstruction here remain distinct.
+
 ## 1. Statements
 
 There exists an absolute sigma>0 and a set G of positive integers such that, for every X sufficiently large,
