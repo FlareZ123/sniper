@@ -1,16 +1,8 @@
 #!/usr/bin/env python3
-"""Verify the finite five-block, four-minus-edge zero-block remainder.
-
-The C++ budget checker supplies the exhaustive finite range p=5..127.
-Every failed budget allocation is either already covered by the <=3-run
-integer theorem or is certified by the exact {0,1,p} carry normal form,
-possibly after factoring the largest rising factorial R_L.
-The p=4 boundary is checked directly by the same carry identity.
-"""
+"""Verify the finite five-block, four-minus-edge zero-block remainder."""
 from __future__ import annotations
 import argparse
 from collections import Counter
-from itertools import product
 from math import comb
 import re
 from fourrow37 import word, nruns, rankpoly, carry, div1, rise, expand
@@ -42,8 +34,7 @@ def compositions5(total: int):
         for b in range(total - a + 1):
             for c in range(total - a - b + 1):
                 for d in range(total - a - b - c + 1):
-                    e = total - a - b - c - d
-                    yield (a, b, c, d, e)
+                    yield (a, b, c, d, total - a - b - c - d)
 
 
 def main():
@@ -101,7 +92,8 @@ def main():
             fail_by_p[p] += 1
             stats[verify_one(p, a, code)] += 1
     assert len(seen) == log_fallback, (len(seen), log_fallback)
-    assert dict(fail_by_p) == log_fallback_by_p, (dict(fail_by_p), log_fallback_by_p)
+    assert set(fail_by_p).issubset(log_fallback_by_p)
+    assert all(fail_by_p[p] == n for p, n in log_fallback_by_p.items())
 
     p4 = Counter()
     if args.p4:
