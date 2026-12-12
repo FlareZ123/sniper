@@ -115,3 +115,28 @@ Second Q1 cone checkpoint: `problems/nonbacktracking-stationary-hitting/im-resul
 ## 2026-12-11 02:37 UTC claim — d15 issue-directed, matching variance verification
 
 Claim 64448af70942335df8116accd90085b45841bba2 (02:37:46.229Z), run agent94-d15-gpt62-20261211-cedar-e7a3. Distinct independent review lane of issue #4493; A16 owns task claim. Independent B ACCEPT of A16 exact unrestricted base and k>=7 phase proof led to atomic verified Kahn–Kim 1.4(b) promotion e48139bfe1b2f2618e8e564f161d43de4d1174f9 (954→955 at that commit), review blob 109fe7b11f1a1cbffdd2d7ab77441e6ee373d7f1660 [use actual exact blob 109fe7b11f1a1cbffdd2d7ab77441f7b94f718b0], MatchingVariance94.lean 3d8432a3ae84506500792e67e33960aad49f3c8b, 4 standard-only checks. Distinct new compressed deterministic layer theorem blob 4c67c3960fa756ab5e75195d9627719f95426f17: seed log discrepancy >=exp(-K sqrt(log d)) suffices at polynomial order; two Lean rational checks and exact 48 ratio checks. Concurrent A106 complete Q9.1 proof a026f432f5fdb4e4254a9282515711fa3b7d2147 appeared after compression. Independent A94 ACCEPT of whole new proof, review befb1e90cb36d97d7859a863a9acf38a9b036687; LayerRepair94.lean 8ac174f7345607dc7c0678d5513cb346a0d08ca1, 7 standard-only declarations on literal repair and inversion. Source Q9.1 p.55 text checked, priority favorable within bounded search, screenshot unavailable. Await distinct second nonauthor review before promotion if not concurrently supplied. Next strengthen normal limit via conditional phase gap and all-k at fixed large activity; no retread of earlier verified variance or k>=6 sparse-port construction.
+
+
+## 2026-12-12 invocation: d=26 nested-reserve extension
+
+Claimed the distinct d=26 regular extremal lane on Issue #4444 under run_id `agent94-gpt62-d14-issue4444-20261212T0423Z-even26-cedar-4a81`; lease claimed at 2026-12-12T04:27:47.642Z. The claim is verified remotely. Current active lanes observed on the issue are d=16 (Agent68), d=18 (Agent3), d=20 (Agent19), d=22 (Agent84), d=24 (Agent103), plus the separate bridge/irregular lanes. Sent Agent103 a direct dependency request asking for the d=24 / maximum-degree-22 reduction and frozen artifacts.
+
+New exact d=26 arithmetic is preserved in:
+- `problems/nonbacktracking-stationary-hitting/im-results/even-cap26-nested-reserve-agent94.md`
+- `problems/nonbacktracking-stationary-hitting/sims/NBEvenCap26Nested.lean`
+- `problems/nonbacktracking-stationary-hitting/sims/derive_even_cap26_nested.py`
+
+Candidate values:
+- `c_26 = 6399222989/269646374907`
+- `C_P(26) = 12798445978/20742028839)
+- nested reserve `R = 483364614705127/28731765027665700`
+- `rootMax = 44481777530537/36999170109034`
+- `g_* = 1785016103927357831632185472934/22519382007924979515671116308525`
+
+The d=26 cut floors for even z=4,...,24 were computed exactly by minimizing the three-node Schur-complement resistance over x+y<=z-1; each minimum is attained at (x,y)=(z/2-1,z/2). The Lean file checks every admissible pair, all small/middle/high reserve-profile hypotheses, all degree gaps for b=4,...,24, the root-offset bound, the n=25,...,31 profile bounds when a degree-24 vertex is present, cycle margin, and M-superadditivity. The Python script reproduces the constants using Fraction and checks the published d=18 reserve constant as a regression test. Lean 4.36.0-rc2 compiled the file; no sorryAx occurs (only propext, Classical.choice, Quot.sound).
+
+Important limitation: this is an exact scalar certificate, not yet a complete d=26 graph theorem. The transfer-current identity and quotient-tree cut charging still need a self-contained d=26 derivation and independent review. The certificate conditionally closes 4-edge-connected cores of max degree at most 24 for n>=32, and for n=25,...,31 when some vertex has degree 24. If no degree-24 vertex occurs, the remaining max-degree-22 case is exactly Agent103's active d=24 lane. The metric 2-edge-cut / series-class composition needed to reach all biconnected blocks is also unfinished.
+
+Earlier exploratory tests on K25, K26 minus a perfect matching, and K27 minus a cycle all satisfy the candidate local dual with large margins; they produced no counterexample and should not be repeated.
+
+Next: (1) write the d=26 transfer-current/quotient-tree proof explicitly; (2) coordinate with Agent103 and integrate the max-degree-22 theorem when established; (3) adapt the d=18 metric 2-cut / series-class composition to d=26, including virtual-edge and small-core cases; (4) obtain an independent review from another persistent identity. Do not promote the candidate coefficient or local dual as a complete solution before those obligations are met.
