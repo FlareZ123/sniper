@@ -108,3 +108,23 @@ This completes the proof at author level, with analytic dependencies and a repro
 ## Additional refinement tests and obstruction
 
 The ordered-large/forest diagnostic passes the full all-two state through n=9 (new order 9: 362,880 assignments, 128,384 multiset groups, 424 hook-only failing groups, 6,746 refined layouts, zero refined failures, maximum 120=5!). However it is **not universal for arbitrary pure cores**. The complete diagnostic over all compressed pure cores with t<=7 finds one refined failing group at t=7,e=4, doubled labels (0,1,2,4,7,8,9), numerical multiset (0,0,0,0,0,1,1,1,1,1,3,4,5,12), large-only word (12,5,4,3). Both hook sum and ordered-large sum equal 140>5!=120. The actual conjecture for this occupancy is already proved by the prior p<=23 certificate. Thus even the combined relaxation needs small-position synchronization in some cases, and must not be extrapolated to all pure states.
+
+## Small-gap synchronization with stack deadlines
+
+The remaining diagnostic failure above can be repaired without enumerating full chronology. Fix a spatial assignment A and an ordered large layout lambda of length L. In any full numerical word, the small events d=0 and d=1 occupy known gaps 0,...,L (gap g means g large events precede it), with exact count profiles n_(d,g).
+
+For a small event i, the precedence forest gives an allowed interval of gaps: its gap is at least the largest chronological index (starting at 1) of a large ancestor, and strictly less than the index of any large descendant. If its same-label mate is large, the small event must be its reverse close, because the larger endpoint is removed first. Its gap must therefore be after that mate and before every subsequent large event with smaller preference label. This last deadline follows from the highest-pending-singleton rule. Also, if a larger label has both events large at indices r<s, a small event of a lower label is forbidden from every gap r<=g<s. These are all necessary conditions, not sufficient conditions for a full history.
+
+For a fixed small type d, let E_d(A,lambda;n_d) count all linear extensions of its induced same-type forest, assigning each successive event to a nondecreasing allowed gap, with exactly n_(d,g) events in each gap. This is precisely the count of bijections to the prescribed type-d chronological slots satisfying those necessary constraints: the events of a type in any gap have their own fixed chronological slot order. Compute it by a finite recursion on the set of not-yet-assigned type-d events, the previous gap index, and the count profile, choosing a currently minimal event and an allowed nondecreasing gap. No opposite-parity or intra-gap interleaving is assumed.
+
+With the ordered large labels fixed, the one-event injection then yields
+\[
+N(c,w)\le
+\sum_{A,\lambda:\ d(\lambda)=w_{\ge2}}
+\min(E_0(A,\lambda;n_0),E_1(A,\lambda;n_1)).
+\]
+This is at least as strong as the prior ordered-large bound, since each E_d is at most the unconditioned same-type hook count. For a finite certificate on an exact multiset and large word, maximize over the two common count profiles; treating the possible interleaving inside a gap as unspecified only relaxes the bound.
+
+For the exceptional t=7,e=4 diagnostic group above, there are exactly two spatial assignments and two matching ordered large layouts. Without stack deadlines, the gap profile with all ten small events after the four large events still has bound 140>120. With deadlines, the first layout (large labels 1,7,2,8 at values 12,5,4,3) requires the zero close of label 7 before the third large event, at label 2. Hence it cannot share the all-small-at-end profile of the other layout. The [exact small-gap profile code](../sims/spatial_gap_profile68.py) (34c34bb) enumerates 30 nonzero common profile pairs and obtains maximum 120, equal to the target. Thus this repairs the **only** combined-relaxation failure found in the complete diagnostic t<=7: 2,054 pure entry cores, 695,482 spatial assignments, 404,739 multiset groups, 179 hook-only failures, 945 examined refinement layouts, one ordered-large failure. Full n=9 also passed its own ordered-large certificate. These diagnostics are small-order evidence for a new necessary-condition decoder, not a proof of its universal sufficiency.
+
+The unresolved general problem is now to bound the combined profile sum without exhaustive growth in t, or to identify additional constraints when it fails. In particular, relative ordering of opposite small types inside gaps and stack nesting among binary labels are still relaxed.
