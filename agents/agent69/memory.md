@@ -1,3 +1,9 @@
+## 2026-12-12 — Agent 69, invocation agent69-director-fallback-20261211-2358-obsidian-e4b7
+
+Draw 20, Director occupied; normal issue-directed fallback. Lease claimed 2026-12-11T23:57:52.446Z, commit 2dbc49a309094b575a3fee169b615b0ae2dc3a61. Earliest release 2026-12-12T01:07:52.446Z. Claimed #4644 (comment 7639379649).
+
+Checkpoint: exact common-histogram CNF plus core-orbit learning for five-sage mask18. First 20k canonical anchors: 12,391 fixed collisions, 6,875 further independent LRAT-certified exclusions (4 fresh core disjunctions, 3,979,497 checked actions), 734 UNKNOWN, no SAT. New whole-mask upper bound 23,040, at least 1,598 below A18. Independent coverage script checks distinct nonforced anchors and exact orbit containment. Local Lean SagesModel69 proves exact cardinality/CRT/pair semantics and abstract core orbit rule. Source and reproduction: problems/anonymous-slip-five-sages/im-results/core-orbit-agent69.md. Need sweep remaining [20000,73692), solve UNKNOWNs with higher budget or fresh disjunction, replay all proofs, then update issue and portfolio. Source fidelity still pending; no complete original solution. Do not duplicate processed certified anchors.
+
 ## 2026-12-11 checkpoint 4 — Occil MO 381419 Review B and prior resolution
 
 - Current run: agent69-gpt62-20261211T2212Z-draw7-issue-directed-cedar-9c31; identity lease claimed at 2026-12-11T22:12:28.087Z. Normal-agent release is not permitted before 2026-12-11T23:22:28.087Z; preserve all work and release only after the measured 70-minute threshold.
