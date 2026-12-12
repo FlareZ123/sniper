@@ -36,6 +36,10 @@ The strengthened 296-point-type inequality and four residual budgets used in f(6
 
 For the length-four simplex, its 72-point support has **proper partition number 14**, established by a short analytic lower obstruction and [exhaustive exact-cover certificate](sims/simplex_support_partition.py), plus an explicit 14-box partition. Thus the sufficient support-partition approach p(U)<=S-1 is not universal (here S=9). The holes are nine isolated points, so this is not a wall-breaker.
 
+## Active-coordinate reduction and low-deficiency wall (A116)
+
+[Structural factorization and matching obstruction](im-results/active-deficiency-agent116.md) proves that a distinct-word skeleton with S words has at most S-2 active coordinates m, with equality precisely the iterated one-coordinate gluings (up to padding; exact mask count 2^d+1-S). Every skeleton with S-m-2<=3 decomposes into pointed gluings of seeds of active dimension at most five, giving the strict wall S+c>=2^d+1. Combined with the preceding six-dimensional certificate this establishes the strict wall for **all S<=12 in arbitrary dimension**. Uses binary subcube partitions, the published minimum-variable-degree bound for minimally unsatisfiable formulas, and 12,364 exact small-slice checks ([Python](sims/ternary_cores116.py)). A general odd-test Hamming matching inequality strengthens the hole bound by +8 N9 for four-free-coordinate slices with nine active occurrences, in addition to the earlier +2 N6. Author-level; independent review and external priority pending. The unrestricted double-cover conjecture remains open.
+
 ## Next directions
 
 Investigate whether other skeletons give faster convergence, and whether a lower bound or a construction strictly below 2^d can settle the original problem.
