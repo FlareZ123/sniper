@@ -285,6 +285,8 @@ where \(n_\tau(U,J)\) is the number of full-support subspaces \(S\leq U\) whose 
 \operatorname{ord}(Y_\tau)=\frac{M}{\gcd(M,a_\tau)}.
 \tag{5}
 \]
+The coordinate orders are independent. Filter the divided-power algebra by total ambient dimension. Each \(\Phi(Y_\tau)\) has leading nonconstant term \(a_\tau y_\tau\), in its own basis coordinate. In any relation among the \(\Phi(Y_\tau)\), first remove the factors of smallest dimension using their exact orders; the associated-graded component in that dimension then forces each remaining exponent to be divisible by \(M/\gcd(M,a_\tau)\). Induction on dimension proves that there are no cross-relations between the cyclic coordinates.
+
 The integer divisibility component of this argument is independently encoded in the existing Lean file
 **sims/RelationProfile44.lean**; the new file below checks the quadratic group law and the rank-two support identities.
 
