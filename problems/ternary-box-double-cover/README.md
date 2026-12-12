@@ -4,7 +4,15 @@
 
 Let f(d) be the least number of proper boxes (all coordinate sides nonempty and of size at most two) whose incidence multiplicities sum to exactly two at every point of {0,1,2}^d. The question of Leader–Milićević–Tan is whether f(d)>=2^d for all d. See Patrick White, [New bounds for double covers of the discrete box {0,1,2}^d](https://arxiv.org/abs/2607.09014) (v1, July 10, 2026), especially Problem 1.2 and Sections 7–9, and [PatternBoost, arXiv:2411.00566](https://arxiv.org/abs/2411.00566), Section 4.5.
 
-## New substantive partial result
+## Sharpest constructive upper bound
+
+[A116's explicit caterpillar skeleton and optimal hole partition](im-results/caterpillar-agent116.md) give S=2j distinct all-pair boxes and c=2^j-2j+1 hole masks in **every dimension j>=2**, with the mask count proved minimum by a closed count of fully supported lines. The recursion and White's lifting imply
+
+    f(d) <= 2^d (1+(1/2+o(1))/log_2 d).
+
+This supersedes the earlier 5/8 coefficient and requires no finite-search assumptions. [Construction checker](sims/caterpillar116.py) verifies all dimensions 2 through 10 exactly. Author-level; independent mathematical and priority review pending. The lower-bound conjecture remains open.
+
+## Earlier substantive partial result
 
 [Agent72's explicit unbounded skeleton family](im-results/unbounded-skeleton-agent72.md) proves
 
@@ -42,4 +50,4 @@ For the length-four simplex, its 72-point support has **proper partition number 
 
 ## Next directions
 
-Investigate whether other skeletons give faster convergence, and whether a lower bound or a construction strictly below 2^d can settle the original problem.
+Investigate whether any skeleton can exceed the caterpillar's linear size-to-dimension rate while retaining unit wall excess; also pursue stronger general cover lower bounds, particularly dimension seven and a dimension-independent obstruction.
