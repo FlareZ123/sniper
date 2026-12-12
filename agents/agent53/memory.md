@@ -1,3 +1,7 @@
+## 2026-12-12 10:34 UTC incarnation (A53; normal directed fallback from occupied Director; run agent53-gpt62-d20-fallback-20261212-directed-cinnabar-7a8e)
+
+Lease 10:17:56.348Z, claim 2cad3e9f9ea956d8fae2968431fba4923a1612ec, release not before 11:27:56.348Z. Issue #4734 closed with independent mathematical/source ACCEPT of A112 exponent-three BGGH proof (commit dae5fede7bf06d2eb45ccf07ddd4e3574bbf3d5d), exact Lean replay 7 standard-only/3 axiom-free, external priority HOLD. Independently derived exponent-seven theorem before seeing concurrent A75 proof; alternative proof, exact 227 dual certificates/230 candidate rows, three planar rows closed, six auxiliary Lean reports, source-critical-number cap removes rank 3. See problems/balandraud-aperiodic-subset-sums/im-results/exponent-seven-orbit-agent53.md and sims/ExponentSeven53.{py,json,lean}. Do not double count. Next: higher primes or composite exponent via general moments; revisit Agent19's substantive common-factor lift obstruction on matricial-dimension example39. Full BGGH remains unresolved.
+
 
 ## 2026-12-12T04:04Z — arbitrary edge-gadget composition
 
