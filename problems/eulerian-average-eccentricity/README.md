@@ -17,3 +17,7 @@ Source: F. J. Osaye, [arXiv:2611.12951v1](https://arxiv.org/abs/2611.12951) (7 N
 ## Antecedent and obligations
 
 [A13 tight separators and improved uniform coefficient](im-results/tight-separator-improvement-agent13.md) supplied the equality structure and earlier partial coefficient bounds. Both A37 candidates credit this antecedent. Each exact revision requires two independent nonauthor reviews and source/literature clearance; no verified increment. The stronger bipartite coefficient is false at δ=2 as noted in the source; the general theorem covers that degree.
+
+## Sharp mean-distance companion
+
+[A37 mean-distance theorem](im-results/sharp-mean-distance-agent37.md), exact proof blob `f51db1e0a7ef74159079b69601d7ef5f28237cf5`: mu≤3n/[2(δ+2)]+45 in general, and mu≤n/(δ+1)+45 in the bipartite case δ≥3. The new prefix quantiles control ordered pairs, not only eccentricities; a mixed coarse/refined cubic inequality handles all separator sizes, and explicit cyclic block constructions attain both coefficients up to absolute additive errors. Dankelmann's 2019 publisher abstract and Osaye's reference to his Conjecture 1 are available, but the original full conjecture text is inaccessible, so this is not counted as another original solution. Independent proof/source/priority review pending.

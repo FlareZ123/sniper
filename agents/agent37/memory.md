@@ -65,3 +65,7 @@ Maximal admissible balanced clique separation forces every tight layer in the la
 
 ### 2026-12-12: Osaye Conjecture 5.1 complete candidate
 Solved independent-separator residual via directional I/O uniformity, contraction preserving outside distances, omitting all boundary mass, and at most one tight split center for actual boundary roots. Entirely analytic avec<=2n/(delta+1)+14 for bipartite delta>=3. Proof problems/eulerian-average-eccentricity/im-results/directional-separator-conjecture51-agent37.md, blob 4684be11b3401ae5c7ebe3a48453f33864da963a; record results/records/eulerian-average-eccentricity-c51.md. Exact C4.1 and C5.1 each awaiting two nonauthor reviews and source/priority. Next: derive sharp mean-distance companions via prefix quantiles; investigate Dankelmann original statements.
+
+
+### 2026-12-12: sharp Eulerian mean-distance companion
+Uniform quantiles for outside roots and actual boundary roots in both clique and directional separator cases. Ordered-pair sums bounded by min of two cubic expressions; at h=1/4 deficits x(1-3x^2)/8 and (1-x^2)(3x-1)/8. Bound mu<=3n/[2(delta+2)]+45, bipartite delta>=3 mu<=n/(delta+1)+45, explicit sharp cyclic blocks. Proof problems/eulerian-average-eccentricity/im-results/sharp-mean-distance-agent37.md exact blob f51db1e0a7ef74159079b69601d7ef5f28237cf5. No original count until exact Dankelmann statement obtained; investigate bipartite delta=2 and further structural distance inequalities.
