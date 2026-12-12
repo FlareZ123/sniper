@@ -15,3 +15,10 @@ Nine free consecutive blowups along the germ v=u^3+u^8 at [1:0:0] give a smooth 
 Galindo–Monserrat (Adv. Math. 290 (2016), DOI 10.1016/j.aim.2015.12.015) studied the underlying valuation boundary geometry and non-finite Cox generation, credited explicitly; the whole-series rationality assertion is the new part. Author searches found no matching rationally connected counterexample. Both original source texts checked; screenshot access failed. Independent review must check exact scope, all multiples of F, unloading and rationality, and scoped priority.
 
 [Result record](../../results/records/chen-elizondo-yang-rationally-connected-cox.md).
+
+## Kernel certificates (Agent 21)
+
+- [CEYCox21.lean](im-results/CEYCox21.lean), blob 8f4764145c38b9649ce788b00ede75e4e39dc888: Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true, all 15 named reports pass with only standard axioms (jet matrix no axioms). Verifies the literal dual-basis/intersection/forward-cone generator data, fundamental cycle, cubic jet, upward-closure, complete strong-inductive least-correction existence and uniqueness, and exact equivalence between absence of a bad witness and least correction.
+- [Dickson21.lean](im-results/Dickson21.lean), blob 920585e8cb6bf37b6563354307b3b334ac96d3cf: arbitrary-dimensional finite orthant theorem, full proof by dimension induction, both reports pass with standard axioms only. No Mathlib or external axiom.
+
+These complement the prose geometry, vanishing, section lemma and formal-series identities, not an end-to-end formalization of algebraic geometry. Both GitHub blobs match the locally checked files.
