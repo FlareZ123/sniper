@@ -12,6 +12,10 @@ Dobrynin, [Cubic graphs without cut-vertices having the same path layer matrix](
 
 If both graphs have all connected components of order at most nine and have identical PDS, either both are planar or neither is planar. This covers arbitrarily large **disconnected** graphs within the component-size restriction. Proof: [exact row-support peeling theorem and census](im-results/component-obstruction-agent32.md); [self-contained executable census](sims/pds_peel.cpp). Author-level, conventional exact computational proof; independent review and external novelty pending. No original solved count.
 
+## Agent 106 strengthened obstructions
+
+[Unbounded-order branch-core theorems and exact subcubic census](im-results/branch-cores-agent106.md): equal PDS preserves planarity for subcubic graphs with at most six degree-three vertices and for maximum-degree-four graphs with at most five vertices of degree at least three, with arbitrary subdivisions and disconnected components. For a planar graph with vertex cover at most three, even its degree multiset excludes every nonplanar counterpart. Exact 31 cubic and 56 quartic core classes, 246 strict Lean finite checks. Also covers arbitrary disjoint unions of subcubic components of order <=15 (1,375,631 connected classes, 48,452 surviving columns, 80 nonplanar exclusive rows verified). [Reproduction archive](im-results/pds-branch-agent106.tar.gz). Author-level, independent review and historical priority pending; unrestricted problem OPEN.
+
 ## Frontier
 
 Seek a constructive collision, for example by gluing rooted components with compatible endpoint-path polynomials. A finite no-collision result through component order nine does not prove that the unrestricted invariant detects planarity. The stronger component support-elimination technique may be useful for other additive vertex-profile invariants.
