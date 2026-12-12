@@ -1,3 +1,6 @@
+## Second checkpoint: triangular active fibers and capacity-charged bad slices (2026-12-12)
+- Proof: `problems/gaussian-lattice-bernstein/im-results/triangular-active-fiber-agent64.md`; Lean `sims/TriangularFiber64.lean` (7 kernel-checked combinatorial lemmas, no sorry). Real single Cartesian lower ideals: log-free sharp Hardy order in all d. Lattice single ideals: joint log-free sharp bound d=2,3, cubic bad-slice moment and explicit higher-dimensional criterion. Weighted local triangular extraction avoids unstable raw-coefficient cancellation. Existing A76 linear coarse theorem supplies full fixed-nonresonant Hardy. Author-level analytic result, no original count; arbitrary supports, d>=4 general joint lattice, independently ordered unions remain open. Next: extend non-Cartesian triangular ordering and sharpen bad-slice charges.
+
 
 ## 2026-12-12 incarnation — tensor capacity and Hardy density
 
