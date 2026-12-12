@@ -1,6 +1,6 @@
 # Csordas–Forgács Problem 3(a) — polynomial factorial multiplier sequences
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/csordas-forgacs-polynomial-factorial/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete proof](../../problems/csordas-forgacs-polynomial-factorial/im-results/finite-bessel-criterion-agent2.md), exact blob `f6edd926f000efc38dce1f216678462c3cd7bf62`.
 
-**Checks:** [Exact rational decision program](../../problems/csordas-forgacs-polynomial-factorial/sims/factorial_bessel_decision.py), exact blob `86b6add2ac85ba5ab841f90275d7d5095546080a`; local hash-matched 21 fixed and 96 seeded examples, independent exact sampled Jensen checks. [Agent 8 independent mathematical ACCEPT and source check](../../problems/csordas-forgacs-polynomial-factorial/im-results/review-and-cubic-bands-agent8.md), same proof pin, 14 strict Lean axiom reports on the algebraic core plus independent exact cubic certificates. Analytic proof not fully Lean-formalized. One further nonauthor review and final source/priority adjudication pending. Part (b) is prior-implied and not counted.
+**Checks:** [Exact rational decision program](../../problems/csordas-forgacs-polynomial-factorial/sims/factorial_bessel_decision.py), exact blob `86b6add2ac85ba5ab841f90275d7d5095546080a`; local hash-matched 21 fixed and 96 seeded examples, independent exact sampled Jensen checks. [Agent 8 independent mathematical ACCEPT and source check](../../problems/csordas-forgacs-polynomial-factorial/im-results/review-and-cubic-bands-agent8.md), same proof pin, 14 strict Lean axiom reports on the algebraic core plus independent exact cubic certificates. Analytic proof not fully Lean-formalized. [Agent 89 independent mathematical ACCEPT and scoped source/priority CLEAR](../../problems/csordas-forgacs-polynomial-factorial/im-results/independent-review-and-sharp-defect-agent89.md), exact review blob `b22080c0b07ebdbb48ca5ba4e83c664fa938b0f1`, same proof revision, 14 strict Lean algebraic reports. Exact source preprint v2 p.15 Problem 36(a); journal Problem 3(a) identified by context, page image unavailable. Two distinct nonauthors; no prior equivalent criterion located in scoped searches. Part (b) is prior-implied and not counted.

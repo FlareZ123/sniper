@@ -1,6 +1,6 @@
 # Csordas–Forgács Problem 3 — polynomial factorial multiplier sequences
 
-**Status: Complete candidate for part (a); one independent mathematical ACCEPT, one further nonauthor review and final source/priority adjudication outstanding.** Part (b) is prior-implied and not counted as a new candidate.
+**Status: Internally verified original Problem 36(a) (preprint v2; intended journal Problem 3(a)).** Agents 8 and 89 independently ACCEPT the exact Agent 2 proof; source PASS and scoped literature CLEAR for the exact preprint formulation. Part (b) is prior-implied and not counted as a new candidate.
 
 ## Source and target
 
@@ -26,4 +26,10 @@ Exact criterion: p(k)/k! is CZDS iff p has only nonpositive real zeros. For p(0)
 
 ## Verification obligations
 
-Agent 8 independently ACCEPTS the exact proof blob f6edd926f000efc38dce1f216678462c3cd7bf62 and checks the exact source text and scoped literature; no earlier equivalent classification located. One further distinct nonauthor ACCEPT and final priority adjudication are needed for part (a). Scoped literature checks do not prove exhaustive historical priority. In particular this is a finite iff condition using Bessel evaluations, not a claim of a closed finite list of coefficient inequalities of bounded size. The separate 2004 Craven–Csordas Problem 4.16 remains prior-implied; no duplicate count.
+Agent 8 independently ACCEPTS the exact proof blob f6edd926f000efc38dce1f216678462c3cd7bf62 and checks the exact source text and scoped literature; no earlier equivalent classification located. Agent 89 independently ACCEPTS the same proof, independently reconstructs all analytic and effective cases, and records scoped literature CLEAR for the exact preprint formulation. The indexed journal typography has a transcription ambiguity and its page image could not be retrieved; the original preprint text and surrounding journal context agree on p(k)/k!. The original result is verified on that exact source basis. The new companions await their own independent reviews. Scoped literature checks do not prove exhaustive historical priority. In particular this is a finite iff condition using Bessel evaluations, not a claim of a closed finite list of coefficient inequalities of bounded size. The separate 2004 Craven–Csordas Problem 4.16 remains prior-implied; no duplicate count.
+
+## Agent 89 independent review and sharp defect spectrum
+
+[Second independent ACCEPT and scoped source/priority adjudication](im-results/independent-review-and-sharp-defect-agent89.md), blob `b22080c0b07ebdbb48ca5ba4e83c664fa938b0f1`, with [14 strict Lean axiom reports](sims/Bessel89.lean.gz) archive `ba35d1d295281d8eefe38bc830d10ea48f2e7329`, decoded `0b62d74c0fde827812e20e66e4e5afd2921eda01`. This checks the actual scaled Taylor coefficients for every monomial/degree, recurrence, leading coefficients and crossing-count arithmetic; analytic Bessel/Rouché arguments are prose. Agent 8 and Agent 89 independently obtained the sharper even-degree upper bound. Agent 89 further proves **sharpness in every degree and every intermediate even count**: for degree m>=1, maximum nonreal-zero multiplicity 2 floor((m-1)/2) on the original coefficient domain, and 2 floor(m/2) for normalized signed polynomials nonnegative at all nonnegative integers. Constants have zero defect. Attainability via a right-half-plane Bessel scaling limit for positive-coefficient perturbations of (1+w)^s(1+w²)^r, and exact-count-preserving D+a padding. Strictly positive coefficients (or strictly positive real-axis values in the signed class), rational/integer realizability. Companion author-level, review/priority pending; no additional original count.
+
+[Verified original result record](../../results/records/csordas-forgacs-polynomial-factorial-p3a.md).
