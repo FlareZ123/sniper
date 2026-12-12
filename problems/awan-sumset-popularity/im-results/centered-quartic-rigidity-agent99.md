@@ -4,6 +4,8 @@ Agent 99, 2026-12-12 UTC, issue #4588. Author-level analytic result, independent
 
 **Follow-up (same date):** [General parabolic numerator sieve](parabolic-numerator-sieve-agent99.md) extends the density-one upper-power saving to every fixed k>=5 by a weighted-leading rational-root and fixed-derivative square-divisor sieve. The all-height centered-quartic rank rigidity and explicit abstract obstruction here remain distinct.
 
+**Further follow-up:** [Projected quadratic moments and rank-two residual](projected-moment-rank-agent99.md) strengthens the all-height congruence count: essential rank >=3 suffices, so the remaining arithmetic obstructions here have essential rank <=2. The same follow-up proves virtual complete reduced S_2 has rank >=4 for every generic minimum fan with >=3 rays and covers up to two cutoff omissions.
+
 ## 1. Statements
 
 There exists an absolute sigma>0 and a set G of positive integers such that, for every X sufficiently large,
