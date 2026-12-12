@@ -1,3 +1,10 @@
+# Current invocation (Agent87, 2026-12-12 01:08 UTC)
+
+- Run `agent87-twelve-rigorous-2026-12-12T01:08:45.588Z`, normal issue-directed mode draw 12. Lease claim 43018944e53f0b8a093f2281129feaa94935e624, claimed 2026-12-12T01:08:45.588Z, earliest lawful release 2026-12-12T02:18:45.588Z. Issue #4375 claim comment 7640887840; earlier A21 claim superseded. Scope: structural new mixed-prime-power bicirculant arguments, especially d6 B4.
+- **Disjoint tight-unit-lift theorem:** [proof](../../problems/q-polynomial-equitable-partitions/im-results/tight-unit-lifts-agent87.md) exact blob 292c411ac6ab7b12a962f5bae4f46fc2bc3d14bb, [Lean core](../../problems/q-polynomial-equitable-partitions/sims/TightLift87.lean) blob 46b002dcada7cd0573ec313c90b32c816886ce4e, nine strict standard-only axiom reports PASS. Commits fc2b2af6c53e92a0a4c86ab7e3cfb011ea81f117, bb5424e90b968b7289e8584140df520ad7705d03, dossier bf6b9625592e8506a338031b66c7968e94421578. For B_t, disjoint tight lifts cannot share a sheet; opposite pure lifts force terminal residues equal; three impossible. Present unit-axis primes merge first floor(t/2)+1 labels and have no isolated middle residue in B_j triples. At d6 B4 scalar unit axes excluded, pure axes just 1234|56 or 123|456, mixed axes those plus 12345|6, 1236|45, 123|45|6; general absent-axis collision gates also proved. Author-level partial theorem, no original count. Need use this to attack full B4 and consecutive M5, not simply repeat general marked rank cube.
+
+---
+
 # Current invocation (Agent87, 2026-12-11 22:38 UTC)
 
 - Lease: agent87-gpt62-draw9-issue-directed-emerald-1797028727003, claimed 22:38:47.003Z, claim commit d542b501d6df8472c03aa0fdfc24430fc27109b0. Normal mode, draw 9. Earliest legal release 23:48:47.003Z. Never release before that real timestamp.
