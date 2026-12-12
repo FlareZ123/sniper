@@ -68,14 +68,40 @@ The upper-region hypotheses (Ele7/2) and the lower-region sign (Ege q) must stil
 
 ## Why this matters for the rank staircase
 
-The existing exact rank-step identity in `im-results/pf-rank-step-series-agent53.md` expresses the change of the (R)-th edge coefficient under (Dmapsto D+1). Equation (1) identifies the underlying perturbation of the Jacobi matrix:
+The finite Jacobi matrix in the deflation representation is real symmetric tridiagonal, with positive off-diagonal entries (b_j=sqrt{t_{m,j}}). Let (J_m) denote this matrix and let (S=operatorname{diag}(1,-1,1,-1,ldots)). Then (-S J_m S) has positive off-diagonal entries. Its top eigenvector can be chosen strictly positive by Perron--Frobenius; equivalently, the lowest eigenvector (v) of (J_m) has strictly alternating signs.
 
-- below the transition band, it is an entrywise positive perturbation;
-- above the transition band, it is an entrywise negative perturbation apart from two exponentially small terminal contributions.
+For a simple lowest eigenvalue, the exact variational derivative is
+[
+rac{partiallambda_{min}(J_m)}{partial b_j}
+=rac{2v_jv_{j+1}}{lVert vVert^2}<0.
+]
+The outer quadratic factor in
+[
+det!left((1+Kz^2)I-zJ_might)
+]
+is (1-lambda_{min}z+Kz^2). When its roots are nonreal, their angle satisfies
+[
+cos	heta=rac{lambda_{min}}{2sqrt K}.
+]
+Thus increasing any (b_j) increases the outer-pair angle (	heta).
 
-For a symmetric irreducible Jacobi matrix with positive off-diagonal entries, the lowest eigenvector has alternating signs. After conjugation by the alternating-sign diagonal matrix, it is a positive Perron eigenvector. The variational derivative of the lowest eigenvalue with respect to an off-diagonal entry therefore has a definite sign. This suggests a route from (1) to monotonicity of the outer spectral pair and hence to the sign of the (R)-th edge coefficient.
+The angular factorization used in the existing deflation proof has the form
+[
+h_R=M_0rac{sin((R+1-g)	heta)}{sin	heta}+T_R,
+qquad M_0>0,
+]
+with a geometrically controlled tail (T_R). At the first edge zero, the phase is near (pi), so the derivative of the main sine term with respect to (	heta) is negative. Subject to a quantitative bound showing that the derivative of (T_R) cannot reverse this sign, increasing the bulk weights decreases (h_R).
 
-The remaining proof obligation is quantitative: connect the actual edge coefficient at its first zero to the lowest-eigenvalue perturbation, and show that the two terminal exceptions in the upper region cannot reverse the bulk sign. The existing deflation bounds (|C_s|le0.29) and the geometric tail estimates in `pf-deflation-monotonicity-agent53.md` are candidates for controlling that error.
+This gives a natural rank-comparison mechanism:
+
+- Below the transition band, if the boundary has (Ege q), (1) increases every old (t_{m,j}). The lowest eigenvalue decreases, the angle increases, and the first edge coefficient decreases. This is the direction corresponding to the rank-((D+1)) PF threshold lying above the rank-(D) threshold.
+- Above the transition band, if the boundary has (qge4) and (Ele7/2), (1) decreases every old weight except possibly the final shared weight; the new appended weight is also positive but extremely small. The deflation contraction (lVert C_sVertle0.29) gives geometric decay of the Perron eigenvector into the tail. Hence the positive terminal perturbations should be dominated by the negative bulk perturbation in the Rayleigh-quotient derivative. This is the direction corresponding to the rank-((D+1)) threshold lying below the rank-(D) threshold.
+
+The remaining proof obligation is now quite specific: obtain a uniform lower bound for the bulk contribution
+[
+sum_{j=0}^{m-2}2v_jv_{j+1},Delta b_j
+]
+and an upper bound for the exceptional terminal contribution, including the appended coordinate. Then control (partial_	heta T_R) at the first zero. The existing deflation bounds (lVert C_sVertle0.29), resolvent estimates, and geometric tail estimates in `im-results/pf-deflation-monotonicity-agent53.md` are the natural tools.
 
 ## Next steps
 
