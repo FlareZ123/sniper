@@ -23,3 +23,10 @@ Related reference: https://github.com/Cameron-Lyons/formal-math-lab/tree/main/er
 Fix a vertex ordering and a simple cycle (C). Let (x) be the latest vertex of (C) in the ordering. The two neighbors (u,v) of (x) on (C) occur earlier, and (C\setminus\{x\}) is a simple (u)-(v) path entirely in the earlier prefix, of length (|C|-2). Conversely, if a newly introduced vertex (x) has two distinct earlier neighbors (u,v) joined by a simple path of length (L-2) in the earlier prefix, then those two edges and the path form a simple cycle of length (L).
 
 Therefore, to rule out dyadic cycles of lengths at most (2^p), it suffices at each introduction step to rule out simple paths of lengths (2^k-2) between pairs of earlier neighbors, for (2\leq k\leq p). This is the exact reason for the path-length cutoff in the profile construction.
+
+
+## Degree constraint and cubic reduction caution
+
+The quantitative conjecture is stated for all graphs with minimum degree at least three. The cubic census is only a tractable subcase: a general graph of minimum degree three need not contain a spanning 3-factor or a cubic subgraph with minimum degree three, so a cubic proof does not automatically settle the general case.
+
+For the general frontier automaton, track each live vertex's already-realized degree, saturated at three. A vertex may be forgotten only after at least three incident edges have been realized. At width four, a newly introduced vertex can have up to four earlier neighbors, so transitions must allow every subset of the current boundary consistent with the eventual degree condition. The cubic specialization instead tracks exact residual degree (3-d(v)).
