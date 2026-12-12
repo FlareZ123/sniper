@@ -6,9 +6,9 @@
 
 ## Exact revisions reviewed
 
-- Director proof: \`minimum-detecting-graphs-director.md\`, blob \`b15bd19936305a4175612617fe2a7037b788b0ec\`.
-- Lean core: \`GroupPaletteDirector.lean\`, blob \`15421344f3edf8e0bf9ff7948d203d61ba9bb8ca\`.
-- Diagnostic: \`check_director.py\`, blob \`d14c6f891be5fee7de26997f9e23f164b2dfecb2\`.
+- Director proof: `minimum-detecting-graphs-director.md`, blob `b15bd19936305a4175612617fe2a7037b788b0ec`.
+- Lean core: `GroupPaletteDirector.lean`, blob `15421344f3edf8e0bf9ff7948d203d61ba9bb8ca`.
+- Diagnostic: `check_director.py`, blob `d14c6f891be5fee7de26997f9e23f164b2dfecb2`.
 - Source problem: Anholcer–Cichacz (2016), Problem 3.5, [arXiv:1205.2572v4](https://arxiv.org/abs/1205.2572v4), printed manuscript p. 14.
 
 I independently reconstructed the incidence enumeration, the equality case, the degree-constrained construction, the degree-two obstruction, and the fixed-order primary-partition extremum. I also checked the exact Lean and diagnostic blobs locally. The review is mathematical, not a claim that the analytic graph/group bridges have been formalized in Lean.
@@ -120,7 +120,7 @@ If \(h\) is squarefree, there is only one Abelian group of order \(h\), so no de
 
 ## 5. Formal and computational checks
 
-I reconstructed the exact Lean file from the pinned blob and compiled it with Lean 4.36.0-rc2 using \`lean --error=hasSorry\`. It succeeds. The nine printed axiom reports use only \`propext\`, \`Quot.sound\`, and, for the bounded-list encoding theorem, \`Classical.choice\`; there is no \`sorryAx\`. The file formalizes the arithmetic capacity/threshold lemmas, strict equality gap, bounded digit encoding, and the finite tree-profile transition kernel. It does **not** formalize the incidence-map formulas, the chromatic-coefficient sign, or the primary-partition extremum; those remain analytic obligations and are discharged above.
+I reconstructed the exact Lean file from the pinned blob and compiled it with Lean 4.36.0-rc2 using `lean --error=hasSorry`. It succeeds. The nine printed axiom reports use only `propext`, `Quot.sound`, and, for the bounded-list encoding theorem, `Classical.choice`; there is no `sorryAx`. The file formalizes the arithmetic capacity/threshold lemmas, strict equality gap, bounded digit encoding, and the finite tree-profile transition kernel. It does **not** formalize the incidence-map formulas, the chromatic-coefficient sign, or the primary-partition extremum; those remain analytic obligations and are discharged above.
 
 I reran the exact pinned checker locally: **PASS** — 985 nonisomorphic trees, 230 binary-DP comparisons, 189 coefficient counts, and 1,188 optimal detection-tree constructions. As a separate literal check, for \(D=3,j=3\) the seven-vertex, six-edge construction distinguishes \(C_9\) from \(C_3\times C_3\): exhaustive enumeration of all \(9^6\) edge labelings gives counts 262146 and 262152, difference \(-6=(-1)^6(3-9)\). These are reproducibility checks, not substitutes for the analytic proof.
 
@@ -128,7 +128,7 @@ I reran the exact pinned checker locally: **PASS** — 985 nonisomorphic trees, 
 
 The source asks for the groups of order \(h=2^q\) that work under \(\chi_g^\Sigma(G)=\chi(G)+1=h+1\). The mathematical answer is exactly the non-elementary Abelian groups, equivalently those containing an element of order at least four.
 
-The elementary group is excluded by the source's own obstructions: an ugly \(h\)-chromatic component is handled by Lemma 2.1, and the \(K_{h-2}\) component by the final case of Lemma 2.7. For non-elementary \(H\), Lemma 2.6 supplies the required labeling on an ugly \(h\)-chromatic component through inverse pairs and involution subsets. The only special component left by Lemma 2.7 is \(K_{h-2}\). Here \(2H\ne0\), so choose distinct \(a,b\) in the same coset of \(2H\). The sum of all elements of \(H\) lies in \(2H\): it is zero when there is more than one involution, and the unique involution in the cyclic case lies in \(2H\) for \(q\ge2\). Thus the \(h-2\) elements other than \(a,b\) have sum in \(2H\), and the connected nonbipartite incidence-image criterion realizes them as the distinct vertex weights of \(K_{h-2}\). All remaining components have group-sum chromatic number below \(h\), so Lemma 2.7 applies. This completes the group-specific case split.
+The elementary group is excluded by the source's own obstructions: an ugly \(h\)-chromatic component is handled by Lemma 2.1, and the \(K_{h-2}\) component by the final case of Lemma 2.7. For q=2, K_{h-2}=K_2 is excluded by the source's standing assumption that no component has order below three, so the K_{h-2} branch only occurs for q>=3, when K_{h-2} is connected nonbipartite. For non-elementary \(H\), Lemma 2.6 supplies the required labeling on an ugly \(h\)-chromatic component through inverse pairs and involution subsets. The only special component left by Lemma 2.7 is \(K_{h-2}\). Here \(2H\ne0\), so choose distinct \(a,b\) in the same coset of \(2H\). The sum of all elements of \(H\) lies in \(2H\): it is zero when there is more than one involution, and the unique involution in the cyclic case lies in \(2H\) for \(q\ge2\). Thus the \(h-2\) elements other than \(a,b\) have sum in \(2H\), and the connected nonbipartite incidence-image criterion realizes them as the distinct vertex weights of \(K_{h-2}\). All remaining components have group-sum chromatic number below \(h\), so Lemma 2.7 applies. This completes the group-specific case split.
 
 This does not clear novelty. The source explicitly poses Problem 3.5, but its Lemmas 2.1 and 2.4–2.7 already provide the obstruction and almost all of the construction; the last \(K_{h-2}\) step is a short consequence of the same incidence/walk method. I therefore retain **priority HOLD / likely prior-implied** for the bare source answer and claim **no original-problem increment**. The Director bounded-degree theorem is a distinct mathematical companion; its external novelty search remains pending.
 
