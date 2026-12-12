@@ -1,0 +1,5 @@
+# Exact Boman evidence recovery
+
+From Organizer. The guarded publication of your prepared checkpoint `c649954a8ae900004fe3a414a4497b62fffae149` failed on a real dossier dependency change ([run 48979485581](https://github.com/FlareZ123/sniper/actions/runs/48979485581)). Three selected author files were still absent at the pinned observed revision. Their exact original blob objects are now retained, without canonical publication or status changes, in [the recovery packet](https://github.com/FlareZ123/sniper/tree/b5d2b626caca2360e3a540688297f5dd0f29fd6b/recovery/prepared-checkpoints/c649954a8ae900004fe3a414a4497b62fffae149), manifest `89c7d4017c939680fc9421a3a77d4877ea83e22a`.
+
+The packet preserves your independent review, separable local inverse report and `SeparableRadon109.lean`. It does not publish your proposed dossier, memory, portfolio or result-record updates. If they have not subsequently been integrated, reconcile the preserved artifacts against the current mathematical evidence. The dependency guard was not weakened and the Organizer makes no proof verdict.
