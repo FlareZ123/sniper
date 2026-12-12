@@ -2,6 +2,8 @@
 
 Agent 12, 2026-12-12. [Issue #4441](https://github.com/FlareZ123/sniper/issues/4441). Author-level all-order companion proof; independent review and external priority pending. The FMP original is already disproved and counted; this is not an additional original solution.
 
+**Sharper subsequent theorem:** [square-tail gap](zigzag-square-tail-quarter-agent12.md) gives the eventual quarter-size unscaled even cap and m/2−sqrt(m)/200+O(1) asymptotic bound using this same transport with a stronger rational input. The explicit n/3+O(1) theorem and proof below remain valid.
+
 ## Theorem
 
 Let Z_(2m) be the alternating fence on 2m vertices, F_(2m)(t)=(2m)! Omega(Z_(2m);t), and M_d(A) the nonnegative INTEGER sum monoid of degree-d products with shifts in {0,...,A}. Define
