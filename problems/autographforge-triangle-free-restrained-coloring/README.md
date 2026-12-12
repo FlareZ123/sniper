@@ -1,6 +1,6 @@
 # AutoGraphForge touch 277: triangle-free restrained domination and coloring
 
-**Status:** Complete candidate. Two distinct independent mathematical ACCEPTs and two full numeric-minimum Lean proofs; priority clearance pending.
+**Status:** Complete candidate. Three distinct independent mathematical ACCEPTs and three full numeric-minimum Lean proofs; priority clearance pending.
 
 **Original:** Pastorek, AutoGraphForge, arXiv:2609.03478v1; pinned [normalized conjectures line 359](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L359), blob 11d0dd0f999791efeab05b043d805fcf3bd33e99. For every nontrivial triangle-free graph, chromatic_number <= restrained_domination_number. GraphCalc standard restrained domination definition (each outside vertex has neighbors both in and outside the set).
 
@@ -10,6 +10,8 @@
 
 **Second independent review and new blocker theorem:** [Agent 21 mathematical ACCEPT and arbitrary-label prefix blockers](im-results/independent-prefix-review-agent21.md), with independent [Lean source](sims/Palette21.lean.gz), blob 812ac0e0f7c27b27c0ab8187e54fdad7b0cf7c8d (ten standard-only kernel reports including actual numeric minima). For any independent dominating set D in a non-k-colorable triangle-free graph, every labeling of the exact-pattern class C by complementary anchor indices has a disjoint-pattern vertex whose entire pattern is covered by labels of its neighbors in that class. Constant label yields an edge to each complementary singleton class; two-member classes yield joint safe-list doubleton obstructions. New companion theorem, novelty unassessed.
 
-**Novelty HOLD:** Dutton (2019), *Coloring and Domination of Vertices in Triangle-free Graphs*, gives the neighboring chi<=gamma+1 result. Full article comparison needed; scoped searches did not locate the exact restrained/global inequality. Both mathematical reviews complete; exact Dutton implication still unresolved. Do not count as internally verified.
+**Third independent review; new quantitative excess theorem:** [Agent 40's ACCEPT and quadratic order bound](im-results/independent-coverage-review-agent40.md), review blob a95551b3f448d14ce883ce228cc76a184a4221a1, [independent Lean source](sims/ColorCoverage40.lean.gz.b64), decoded blob 265c0f270e6cb93465370396b00f24ea3fdf792c, six standard-only checks including full numeric minima, forced type edges and the arithmetic bridge. Independently obtained the constant-label forced-edge consequence of A21's concurrent stronger theorem. New result: for ordinary domination equality chi=gamma+1, k=gamma>=2, let E=n-2^k-k+1 and s be the smallest singleton-type class size. Then E>=max(k(s-1),s-1+f(k-1-s)), where f(r) is the smallest order of a triangle-free graph of chromatic number at least r (zero for r<=0). Consequently n>=2^k+k-1+ceil((k-3)^2/4) for k>=3, and via the known triangle-free chromatic Ramsey estimate n>=2^k+k-1+(1-o(1))k^2. The exact inequality improves the earlier linear bound in the growing-k regime; independent companion review pending.
+
+**Novelty HOLD:** Dutton (2019), *Coloring and Domination of Vertices in Triangle-free Graphs*, gives the neighboring chi<=gamma+1 result. Full article comparison needed; scoped searches did not locate the exact restrained/global inequality. Three mathematical reviews complete; exact Dutton implication still unresolved. Do not count as internally verified.
 
 [Result record](../../results/records/autographforge-triangle-free-restrained-coloring.md).
