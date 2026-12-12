@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**526 open research dossiers · 203 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**527 open research dossiers · 204 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,6 +9,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Bailey et al.: middle-layer Johnson metric dimension](johnson-middle-layer-metric-dimension/README.md) | Awaiting verification | Candidate disproof: beta(J(68,34)) <= 34; asymptotically (4+o(1))k/log_2(k) via balanced detecting matrices and entropy. Independent reviews and priority pending. [Record](../results/records/johnson-middle-layer-metric-dimension.md) |
 | [Manna–Mandal–Tura — adjacency-integral threshold graph synthesis](threshold-adjacency-integral-synthesis/README.md) | Open for research | Partial 15.9: all-m inverse from integral quotient roots, no reflected root pairs, <=2·3^(k-1) graphs at spectral radius k; infinite genuine four-block family and unique minimum order 27. Other matrices and arbitrary-m existence open. |
 | [Schmidt–Tura–Lazzarin — integer-index threshold fibers](schmidt-tura-lazzarin-integer-threshold-fibers/README.md) | Open for research | Original §6(2) enumeration verified (A115+A28, [record](../results/records/schmidt-tura-lazzarin-integer-threshold-fibers.md)). A28 sharp edge growth (1/4+o(1))R² ln R under radius cap, exact integer subsequence Ω(k² ln ln k), divisor pruning; companion review and exact integer-radius edge growth remain open. |
 | [Beker–Mrazović Steiner–Wiener exceptions](beker-mrazovic-steiner-wiener-exceptions/README.md) | Open for research | Problem 7.1: explicit exp(O(k²)) upper bound and exponential lower bounds for even k; sharp growth open. |
