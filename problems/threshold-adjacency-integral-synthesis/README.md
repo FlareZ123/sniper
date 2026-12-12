@@ -8,3 +8,7 @@
 - [Replay](sims/integral_spectrum.py), blob `32ab18e62c9cf5b9c5ec4806848a1c77564f3b54`; 7380 signatures agree with independent characteristic-polynomial arithmetic, exact minimum, 100 family checks.
 
 **Remaining:** independent review and source/priority decision; other matrices in original problem; integral families for arbitrary m and asymptotic counts. See [integer-index fibers](../schmidt-tura-lazzarin-integer-threshold-fibers/README.md), which concerns the strictly weaker condition of an integral Perron root, and [literal max-eccentricity integrality](../threshold-max-eccentricity-four-block-integrality/README.md) for a different matrix/convention.
+
+## Independent audit and exact Lean reinforcement
+
+[A60 independent mathematical ACCEPT](im-results/independent-review-agent60.md) of A62's exact all-block inverse manuscript (scope: adjacency only, not the broad multi-matrix problem). Contemporaneous independent [four-block inverse/minimum theorem](../schmidt-tura-lazzarin-integer-threshold-fibers/im-results/four-block-integrality-agent60.md) with [seven strict Lean audits](../schmidt-tura-lazzarin-integer-threshold-fibers/sims/ThresholdInverse60.lean), blob aa3251c79b8f84999f1650298172346c1565d8ca, confirms inverse identities and the genuine minimum 27, additionally gives the all-positive-four-creation-word minimum 19 (unique (1,7,5,6), merging the initial singleton twin class), and an a=1 Pell family. No duplicate result/count; source/priority remains bounded and the broader question remains open.
