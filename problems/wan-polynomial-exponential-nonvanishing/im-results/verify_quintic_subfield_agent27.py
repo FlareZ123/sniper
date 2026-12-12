@@ -33,6 +33,24 @@ def log_coeff(c: int, j: int) -> Fraction:
     raise ValueError(j)
 
 
+def log_coeffs_by_recurrence(c: int, nmax: int) -> list[Fraction]:
+    """Compute log(H_c) coefficients independently by formal-series recurrence."""
+    h = [Fraction(1)]
+    rising = 1
+    factorial = 1
+    for n in range(1, nmax + 1):
+        rising *= c + n - 1
+        factorial *= n
+        h.append(Fraction(1, rising * factorial))
+    ell = [Fraction(0)] * (nmax + 1)
+    # From n*h_n = sum_{k=1}^n k*ell_k*h_{n-k}.
+    for n in range(1, nmax + 1):
+        ell[n] = h[n] - sum(
+            Fraction(k, n) * ell[k] * h[n - k] for k in range(1, n)
+        )
+    return ell
+
+
 def check_prime(p: int) -> tuple[int, tuple[int, int, int]]:
     if p % 5 == 2:
         h = (p - 2) // 5
@@ -72,6 +90,10 @@ def check_prime(p: int) -> tuple[int, tuple[int, int, int]]:
 
 
 def main() -> None:
+    for c in range(1, 25):
+        recurrence = log_coeffs_by_recurrence(c, 7)
+        for j in range(1, 8):
+            assert recurrence[j] == log_coeff(c, j), (c, j)
     checked = []
     for p in range(43, 10001):
         if is_prime(p) and p % 5 in (2, 3):
