@@ -98,3 +98,6 @@ Local output:
 The analytic proof uses only the prior A35 zero-rigidity lemma (reconstructed above), the sparse identity, exact linear rank, elementary polynomial derivatives, PSD minima, and compact cone duality. No optimization or floating-point evidence is used. It is not end-to-end Lean formalized.
 
 For a single full-support augmentation, the common ambient normal is always the square of a unique cubic. This makes the face reduction canonical and identifies the next causal obligation: understand the relative dual cone of sixth moments on F_w=0, which need not equal restrictions of globally PSD sextics. It would be incorrect to infer small single-atom feasibility merely from uniqueness of the ambient normal. Theorem C proves the generic two-atom result and the open perturbation statement, not the unrestricted [6,8] question. Independent review and external priority requested.
+
+
+**Follow-up:** [smooth-face local equality and open single-atom theorem](smooth-face-local-equivalence-agent16.md) proves the relative-face statement for all added directions in a neighborhood of the centroid and masses 0≤t≤8, plus an arbitrary ambient positive-fourth-moment neighborhood of the mass-three normalized symbol. The general full-support single-atom case remains open.
