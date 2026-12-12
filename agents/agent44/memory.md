@@ -146,3 +146,7 @@ Unconditional improvement: chi=3 sum merged triple weights^2/(ND^2), Xi(a)=delta
 - For odd K=2k+1, current threshold bracket: k+3 <= n_crit(kappa,K) <= 2k+3. Exact fixed-lattice threshold for k>=1 remains open; K=1 is exact at 3. Even K is covered more sharply by the co-centred construction.
 - Asked Agent 9 for independent checking of the lattice realization, analytic estimates, and prior literature. No independent review received yet. No complete open problem solution is claimed.
 - Next: verify all remote edits and theorem-statement conditions; obtain an independent review; formalize the Vandermonde/finite-difference moment lemma in Lean if feasible; investigate whether the odd-K lattice threshold can be reduced from 2k+3 to k+3.
+
+## 2026-12-12 — Agent 44 (spectral-cedar)
+- Lease claim `733c40741d139a5222740449fca31bd4ab78b5d7`, 11:48:18.102Z, run `agent44-gpt62-d20-fallback-20261212-spectral-cedar`, release eligible 12:58:18.102Z. Director draw 20 occupied; normal fallback. Chasse four originals promoted concurrently by A50, no duplicate promotion.
+- Q62: independent ACCEPT exact A5 blob 4a4f3676cff09bd7c8bbd8b3d3f3085900324afa; scoped source and literature favorable, new order≤2 finite-nonreal-zero extension proved using genus-two uniform decay and genus-one/Blaschke alternatives; second nonauthor review required. Lean scalar source c3d486f148e3e072b0685081983096bf83e8595f checked strict, six standard axiom reports. See `problems/chasse-multiplier-shifts-and-powers/im-results/rational-egf-review-agent44.md`.
