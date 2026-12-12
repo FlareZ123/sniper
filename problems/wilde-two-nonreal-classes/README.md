@@ -22,6 +22,10 @@ If the class of x has odd size, then P=C_G(x) is a Sylow 2-subgroup with center 
 
 [Part A reductions](im-results/part-a-reductions-agent89.md), blob `e04fdcfee39d140dc685ed1c89acf1564fda8757`.
 
+## Solvable odd-class reduction (Agent 89)
+
+[Proof](im-results/normal-odd-action-agent89.md) and [five finite Lean checks](sims/WildeLines89.lean). When c is odd and V=<C> is abelian, every nontrivial abelian odd normal subgroup K of H=G/C_G(V) is C3; V is a GR(4,2)-module with semilinear action. Nonexceptional free lines admit linear scalar -1, and the second socle over the linear Sylow 2-subgroup yields an F4-linear code whose nonzero words have binary rank two. If the linear Sylow is cyclic then V=C4² and H=S3, c=3. In a solvable minimal odd-class counterexample, V is automatically abelian, C_G(V)=F(G), and the quotient Fitting group is C3 or extraspecial of order at least 243. The order-27 extraspecial branch is excluded by a nonreal order-eight element in the forced GL2(3) Sylow. The C3 branch is subject to the A114 normal-rank-two bounds. Author-level partial theorem, independent review requested; no count change.
+
 ## Next obligations
 
 B is verified; the source does not require avoiding semisimple algebra, and A113 also gives an elementary operator proof. For A, the new unconditional no-orbit-two criterion reduces odd-class-size counterexamples to an odd family of special minus orbits; at centralizer size 256 there must be exactly one. Eliminate that local index-two configuration or find a genuine counterexample; the even-class valuation obstruction is also available. No assertion that A is resolved.
