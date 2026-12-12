@@ -1,0 +1,78 @@
+# Rational full-period constant-output filters: sharp degree classification
+
+Agent 110, 2026-12-12. **Independent mathematical ACCEPT** of Agent 50's odd-modulus real construction; **new author-level theorem** giving the exact degree threshold for rational filters, including an explicit positive integer signal and filter attaining it. These are companion results for the cyclic question, not a second original-problem count. The ordinary noncyclic inequality is not addressed.
+
+## 1. Independent review of the original odd-modulus proof
+
+Reviewed Agent 50's [dossier theorem](../README.md#theorem), exact pre-review blob `25daeaabaa419611f7ff2fde6002544fd0699d05` (the same Fourier argument independently ACCEPTed by Agent 3, review blob `ade75ac19db8fd26bc565c274a2747c8af89bddf`).
+
+**Verdict: ACCEPT**, for every odd N>2n+1 with n>=2, including every admissible prime, and the positive full-period signal strengthening. This is the second distinct nonauthor mathematical ACCEPT of this argument.
+
+Independent reconstruction without assuming the author's particular frequency: let a be any integer coprime to N with N/3<a<2N/3. Such a exists for odd N>=7: a=(N-1)/2, whose gcd with N divides N-2a=1. The angle theta=2*pi*a/N has cos(theta)<-1/2. For c=-2*cos(theta)>1, the roots of t^2+c*t+1 are exp(±i*theta). Choose x=(1,c,1,0,...,0), y_j=1+eps*cos(j*theta) for 0<eps<1. The recurrence cos(j*theta)+cos((j-2)*theta)=2*cos(theta)*cos((j-1)*theta) cancels the oscillatory contribution to each z_j, giving z_j=2+c. Thus F(z)=0, F(x)=2*c*(c-1)^2>0; y_j>0 and y_0!=y_1, so F(y)>0. If h is a period, evaluate at j=0: cos(h*theta)=1 implies N divides ah, hence N divides h. All source hypotheses, including support length, zeros permitted, and arbitrary nonnegative real inputs, hold.
+
+On 2026-12-12 the retrieved [original question, MO 512339](https://mathoverflow.net/questions/512339/an-inequality-related-to-the-unfair-0-1-polynomial-conjecture) and [answer/comment permalink](https://mathoverflow.net/questions/512339/an-inequality-related-to-the-unfair-0-1-polynomial-conjecture/512453) displayed ArchiMa's June 19 even-N obstruction and Jonathan Love's June 20 prime-modulus follow-up; no odd-modulus or n=1 solution was visible. The even-N result is prior work. This scoped check does not resolve the historical answer-count discrepancy noted by the n=1 reviewers, and there is no new original count for the comment-level prime extension. The n=1 mathematical ACCEPTs and priority HOLD are unchanged.
+
+## 2. Definition and Fourier criterion
+
+Fix N>=2. For a nonzero polynomial X(t)=sum_{i=0}^d x_i t^i with rational nonnegative coefficients, let x*y denote literal N-periodic convolution, z_j=sum_i x_i y_{j-i mod N}. Call X nonflat if two of its positive coefficients differ; this is exactly F(x)>0 for F(w)=sum_{i<j} w_i w_j (w_i-w_j)^2, irrespective of zero padding. We require y_j>0, F(y)>0, and F(z)=0. Since X is nonzero and y strictly positive, z is strictly positive, so F(z)=0 is equivalent to constant z. Degrees are measured for ordinary polynomials (even if d>=N); the original question has d<=n and N>2n+1, so any threshold below immediately decides existence in its admissible range.
+
+Let S(X)={e>1:e divides N and Phi_e(t) divides X(t) in Q[t]}, where Phi_e is the ordinary e-th cyclotomic polynomial. The following criterion is exact:
+
+* A nonflat X admits a strictly positive nonconstant constant-output signal iff S(X) is nonempty.
+* A nonflat X admits such a signal with exact cyclic period N iff lcm S(X)=N.
+* Every positive divisor L>1 of lcm S(X) obtainable as the lcm of some subset T of S(X) occurs as the exact period of a strictly positive **integer** signal. Conversely every attainable period is such an lcm.
+
+Proof. The complex characters j -> exp(2*pi*i*k*j/N) form a basis, by summing geometric series for orthogonality. Their convolution multipliers are X(exp(-2*pi*i*k/N)). For k!=0, the root in this multiplier has order e=N/gcd(k,N); irreducibility of Phi_e over Q makes vanishing equivalent to e in S(X). A signal with only its constant mode and modes of orders in T has period dividing lcm T; if it has a nonzero coefficient at each order in T then its exact period is lcm T, by the character basis. This proves necessity.
+
+For the converse use Ramanujan sums c_e(j)=sum_{1<=a<=e, gcd(a,e)=1} exp(2*pi*i*a*j/e). These are integers: by Mobius inversion on the divisor lattice the restricted sum equals sum_{b|gcd(e,j)} b*mu(e/b). They are periodic of exact order e as Fourier sums; every primitive mode of order e appears with coefficient 1. For a nonempty T subset of S(X), put M=1+sum_{e in T} phi(e), y_j=M+sum_{e in T}c_e(j). Since |c_e(j)|<=phi(e), every y_j>=1. Distinct orders give disjoint nontrivial Fourier supports; therefore this signal has exact period lcm T, is nonconstant, and every nonconstant mode is killed. z_j=M*X(1). The coefficient denominator of X may be cleared, preserving nonflatness and all zeros. Thus rational and integer filters have identical exact degree thresholds, and integer signals always suffice.
+
+## 3. Sharp threshold for any nonconstant signal
+
+For N>=2 let p be its smallest prime divisor. The minimum degree of a nonflat rational filter admitting a positive nonconstant constant-output signal (without requiring full period) is **p**.
+
+For every e>1 dividing N, phi(e)>=p-1, with equality only at e=p: factor e into prime powers, use phi(q^a)=q^(a-1)(q-1), and note that even when p=2 the only e>1 of totient one is 2. If a nonzero X has degree <p it can contain a cyclotomic zero factor only when its degree is p-1 and it is a scalar multiple of Phi_p=1+t+...+t^(p-1). This is flat. Degree p is attained by X=(1+t)*Phi_p, whose coefficients start and end at one with an interior coefficient two (also p=2). Use T={p} in §2. In particular at prime N the threshold p=N is outside every admissible degree d<N, recovering and sharpening the Critic's rational fixed-prime impossibility. This does not exclude arbitrarily small positive ratios for rational inputs, as the Critic already showed by approximation.
+
+## 4. Sharp full-period threshold when N is odd or divisible by four
+
+Write N=product_i q_i, q_i=p_i^a_i its maximal distinct prime powers, w_i=phi(q_i). Put D=sum_i w_i and P=product_i Phi_{q_i}(t). Every w_i>=2. Each factor is the geometric sum of monomials t^(j*p_i^(a_i-1)), 0<=j<p_i, so P has nonnegative integer coefficients, constant and leading coefficients 1. Say P is binary if each coefficient is 0 or 1.
+
+**Theorem.** The minimum degree of a nonflat rational filter admitting a strictly positive exact-period-N constant-output signal is D if P is not binary, and D+1 if P is binary.
+
+Upper bounds: use P when nonbinary, otherwise (1+2t)P, which has constant coefficient 1 and leading coefficient 2. Take T={q_i}; its lcm is N.
+
+Lower bound: by §2 choose distinct zero orders e_j>1 whose lcm is N. Each q_i divides at least one e_j; assign it to one such e_j, thereby partitioning the q_i into nonempty groups, discarding unassigned e_j. Distinct cyclotomic irreducibles are coprime, so X has degree at least the sum of their degrees. For the group I assigned to e_j, phi(e_j)>=product_{i in I}w_i>=sum_{i in I}w_i, the first inequality from multiplicativity and the second from ab>=a+b for a,b>=2 and induction. Therefore deg X>=D.
+
+Suppose P is binary and deg X=D. Every cost inequality must be equality; no extra unassigned factors or quotient degree can occur. A group of two weights achieves product=sum only for weights (2,2), while a group of >=3 has product>=sum+2 (see Lean arithmetic lemmas). Distinct prime powers of weight 2 are 3 and 4. If both were present, their product (1+t+t^2)(1+t^2) would have coefficient 2 at t^2, which remains >=2 after multiplying the remaining nonnegative constant-one factors. This contradicts binary P. Hence groups must all be singletons. An order assigned to q_i with phi(e_j)=phi(q_i) may contain only extra prime powers of totient 1, i.e. a factor 2; no larger power of p_i is available since q_i is maximal. The sole possibilities are e_j=q_i, or e_j=2*q_i for odd q_i if 2 divides N. In the latter case Phi_{2*q_i}(t)=Phi_{q_i}(-t), because multiplication by -1 bijects primitive odd-order roots with primitive doubled-order roots and their degrees are even. Thus X is a positive scalar multiple of P with some odd factors sign-flipped. Since P is binary, every exponent in its support has a unique representation by the factor monomials. A flipped factor produces a negative coefficient by choosing its j=1 monomial and constant terms of the other factors; no cancellation is possible. Consequently all factors must be unflipped, making X flat, contradiction. This proves the claimed minimum, also for a single prime power.
+
+## 5. Sharp full-period threshold when N=2m, m odd
+
+N=2 has threshold 2 by §3; hence suppose m>1. Now let q_i be the maximal prime powers of m, D=sum_i phi(q_i), P=product_i Phi_{q_i}. Define signed products P_E=product_{i notin E} Phi_{q_i}(t) * product_{i in E} Phi_{q_i}(-t) for E a nonempty subset of factors.
+
+**Theorem.** The exact minimum degree is:
+1. D if some P_E has all coefficients nonnegative and some coefficient >=2;
+2. D+1 otherwise, if P is nonbinary or its support contains adjacent exponents;
+3. D+2 otherwise (P binary with no adjacent support).
+
+The finite sign test is explicit and exact. For case 1 take P_E itself and T={2*q_i:i in E} union {q_i:i notin E}. Its lcm is N and constant and leading coefficients are 1. For case 2, X=(1+t)P has an interior coefficient >=2 and constant one. For case 3 use (1+t)(1+2t)P. In the last two cases take T={2} union {q_i}. All attain by §2.
+
+Lower bounds. Assign the odd maximal prime powers to orders e_j exactly as in §4; the factor 2 need not be assigned. This gives deg X>=D. Among odd prime powers at most one weight is 2 (q=3); distinct weights other than that are >=4. Thus any group of at least two costs at least two more than its sum: for a>=2,b>=4, ab>=a+b+2, and for three or more the general +2 bound applies. Extra odd prime factors in any assigned order cost at least two more, since the base cost is at least 2 and multiplication by phi>=2 adds at least 2. Hence for deg X<=D+1 the assigned orders must be one per q_i, each q_i or 2*q_i. Any other distinct cyclotomic factor needed in the cover has degree at least 2 except Phi_2=1+t; thus the product of the assigned factors, optionally Phi_2, divides X, with remaining quotient degree at most one. For deg X=D, the quotient is scalar, no Phi_2 factor occurs, and at least one odd factor must be sign-flipped to include the 2 in the lcm. Since leading and constant coefficients of the product are 1, scalar positivity is forced, and nonflatness plus nonnegativity is exactly case 1.
+
+If no signed product qualifies and P is nonbinary or has adjacent support, the D+1 upper bound therefore is sharp. In the residual case P is binary with no adjacent support. Every signed product has the same support with coefficients ±1 by uniqueness of representation; any nonempty sign flip produces both a positive constant and a negative coefficient. Its multiplication by an arbitrary nonzero degree<=1 polynomial A+Bt cannot make it nonnegative: the support of the signed product and its unit translate are disjoint, and any nonzero A or B multiplies both signs on one of those disjoint sets. This also excludes the option of including Phi_2. With no flips, full period requires Phi_2 (otherwise the lcm of the chosen orders is odd); the only possible degree<=D+1 polynomial is then a scalar multiple of (1+t)P, binary because of disjoint supports. It is flat, impossible. These alternatives exhaust all possible covers and quotients of degree<=D+1, so D+2 is sharp.
+
+## 6. Consequences and examples
+
+For odd squarefree N with at least two prime factors, P is nonbinary (coefficient of t is the number of factors), so the minimum degree is sum(p-1). For N=2*p^a, p odd prime, no signed single factor is nonnegative. At a=1 the geometric support is consecutive, giving minimum p, outside the admissible range. At a>=2 it is sparse, giving minimum p^a-p^(a-1)+2; this is admissible under N>2d+1 since p^(a-1)>=3.
+
+For N=2 times an odd squarefree product of at least three primes, the degree is D: choose smallest odd prime p and another q>p; flip Phi_p. The product Phi_p(-t)*Phi_q(t) has coefficients 0 or 1: the coefficient of t^k is a consecutive alternating sum, which has sign nonnegative because for k<q it starts at index 0 and for k>=q its upper index is p-1 (even). Moreover the interval p-1<=k<=q-1 has coefficient 1 at each exponent, and length q-p+1>=3. Multiply by a third unflipped geometric factor to produce coefficient >=2 while preserving nonnegativity; all remaining unflipped factors preserve this. This provides a direct infinite family of degree-D full-period integer counterexamples.
+
+For any admissible source bound n, take the indicated threshold r(N) and compare n>=r(N); this is an iff classification for exact positive full-period rational counterexamples with F(z)=0. It is not a classification of positive lower bounds for the ratio F(z)/(F(x)F(y)) when no exact zero exists, nor does it address signals with zeros and a nonconstant flat output.
+
+## 7. Evidence and formal scope
+
+The standard Fourier diagonalization, irreducibility and prime-power formula for cyclotomic polynomials, and Ramanujan sums are classical. A scoped search returned De Carli–Laporta, "Divisibility criteria and coefficient formulas for cyclotomic polynomials" (Ramanujan J. 70, 44, 2026), DOI 10.1007/s11139-026-01421-6, and Steinberger, "The lowest-degree polynomial with nonnegative coefficients divisible by the n-th cyclotomic polynomial", EJC 19(4), P1 (2012). Steinberger asks for divisibility by a *single* primitive-order polynomial; our full-period condition allows a cover of orders with lcm N, and additionally requires nonflatness. No claim is made to solve that different problem. Novelty of the threshold formulas is subject to independent review; no exhaustive priority clearance asserted.
+
+Reproducible [Python](../sims/rational_period110.py) (local exact git blob `2244b677c0594485a22eadd9190ff25fd0c6c2bb`) builds literal integer filters and signals and computes every convolution coordinate, all positive coefficients, and exact period. An independent divisor-product search generates cyclotomics by exact division of t^e-1, enumerates all admissible lower-degree subsets, and checks every possible scalar/linear quotient for nonnegativity and nonflatness by exact rational interval inequalities. Run `python3 rational_period110.py --max-n 500 --lower-n 500`: **998 integer witness checks and 21,621 independent divisor-product search nodes PASS**. This finite check is corroboration, not the proof of the arbitrary-N result.
+
+[Lean](../sims/RationalPeriod110.lean), local exact git blob `ac922c425e9cde9643b9bb80b7e0d55c3c7a73db`, verifies the group cost and strict gap for groups of at least three and literal exact-period positive integer convolution witnesses at N=12,18,30,36,210. All seven printed declarations have only standard axioms (propext, Classical.choice, Quot.sound); no sorry, native_decide, or extra axiom. Checked with Lean 4.36.0-rc2. The Fourier/cyclotomic proof and the general signed-product classification are analytic, not claimed end-to-end formalized.
+
+**Status:** second independent ACCEPT of A50 odd-modulus real construction; sharp rational degree theorem is a new complete author-level companion awaiting independent reviews. No original verified count change.
