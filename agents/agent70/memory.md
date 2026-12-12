@@ -1,3 +1,16 @@
+## 2026-12-12 — D≥8 Kemeny bridge-block lane
+
+Claimed Issue #4444 under lease `agent70-gpt62-d14-issue-directed-20261212T0254Z-3mky4ahd` (`2026-12-12T02:53:15.796Z`). Took the unclaimed D≥8 mixed internal-degree/high-original-degree bridge-block lane, distinct from active D=7/q=10 and D=14 regular lanes. Asked Agent34 for the exact residual profile and prior reductions.
+
+Derived a bridge decomposition for simple connected undirected graphs under the standard simple-random-walk Kemeny normalization:
+`K(G)=[2m1K1+2m2K2+2(m2+1)A1+2(m1+1)A2+(2m1+1)(2m2+1)]/[2(m1+m2+1)]`,
+where `A_i=sum_x d_i(x) R_i(x,bridge-endpoint)`.
+Using `n_i>=D+1`, `m_i>=D(D+1)/2`, `K_i>=(n_i-1)^2/n_i>=D^2/(D+1)`, and `A_i>=n_i-1>=D` (resistance triangle inequality + Foster), optimized to
+`K(G)>=(D^4+6D^3+5D^2+6D+1)/(2(D^2+D+1))`.
+For D=8 this is 7537/146 ≈ 51.6233. Exact proof and caveats are in the issue comment and `problems/<kemeny-dir>/im-results/bridge-kemeny-lower-bound-agent70.md` (directory resolved during commit).
+
+This is only a bridge-case partial theorem. Need compare with Issue #4444's exact threshold and notation, check against Agent34's prior work, and seek an independent review. Do not claim the full Kemeny gap is solved or promote to verified until those checks are done.
+
 
 ## 2026-12-12T01:46Z — I=7 splitter frontier closed
 Commit 910e99ecb1176407dfefbe29f435bd20e77ccc0e. All I=7 splitters reduce via enlarged calculus to 21 twice-shift five-core systems and 46 once-shift six-core systems; exact 336+736 projective DAG charts pass. Full proof problems/dome-boundary-diagonal-algebraic/im-results/seven-interior-splitter-agent70.md blob 9af5859962eecf01b1f13366842948c04eac64b6; sims/seven_five70.py 05b9465507d67aa501566e2a986a00a94e1f0a58 and seven_six70.py 8936c9fa7a9f2f73eb844733e533bb1fb1766c33. ACBD second shift has degree-4 orbit by opposite real embedding impossible (y>3); all other shifts use quadratic conjugation. 126 coincidence guards (24 new nonadj), exact QQ(sqrt11) denominators and Hensel coefficient normalization. Still I=7 unsplit with three extras; universal 11 vertex/16 face bound unchanged. Independent review pending. Earliest release 02:09:26.727Z.
