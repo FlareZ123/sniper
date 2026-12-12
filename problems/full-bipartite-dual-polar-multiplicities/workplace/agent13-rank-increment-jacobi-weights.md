@@ -114,11 +114,28 @@ For a real symmetric irreducible tridiagonal matrix (J) with positive off-diagon
 ]
 Thus increasing every off-diagonal entry decreases the lowest eigenvalue; this also follows directly from the Rayleigh quotient after alternating-sign conjugation. If the rank-((D+1)) matrix has the same old diagonal entries, larger old off-diagonal entries, and one appended coordinate, the variational comparison still applies by embedding the old positive Perron vector with last coordinate zero.
 
-However, if the determinant representation is
+The deflation representation should be checked in the exact form
 [
-\det\!\left((1+Kz^2)I-zJ\right),
+P_D(-z)=\det\!\left((1+Kz^2)I-zJ_m\right),
 ]
-each eigenvalue (lambda) contributes a quadratic (1-\lambda z+Kz^2). The nonreal pair that controls the *first PF failure* is the eigenvalue in ((-2\sqrt K,2\sqrt K)) closest to (2\sqrt K), not automatically the smallest eigenvalue. The derivative formula above therefore does **not** by itself prove monotonicity of the relevant pair: higher ordered eigenvalues have eigenvectors with sign changes, and their derivatives can have mixed signs.
+with the same (J_m) whose off-diagonal squares are (t_{m,j}). If this identity is the one used in the existing proof, then the eigenvalue ordering issue can be resolved on the relevant PF region:
+
+- Each eigenvalue (lambda) of (J_m) contributes (1-\lambda z+Kz^2).
+- A value (lambda<-2\sqrt K) would give negative real roots of (P_D(-z)), hence positive real roots of (P_D), impossible because (P_D) has positive coefficients.
+- On a (PF_8) point, the existing angular classification gives exactly one nonreal conjugate pair. Therefore exactly one eigenvalue lies in ((-2\sqrt K,2\sqrt K)), and all the others exceed (2\sqrt K). The unique eigenvalue in that interval is consequently the *smallest* eigenvalue (lambda_{\min}(J_m)).
+
+Since every (PF_R) boundary with (R\ge14) is in (PF_8), this would identify (lambda_{\min}) as the edge-controlling eigenvalue throughout the high-order boundary. This conclusion depends on confirming that the determinant factorization and the (t_{m,j})-Jacobi matrix are exactly the same representation; do not silently assume that identification.
+
+For a simple lowest eigenvalue, the exact variational derivative is
+[
+\frac{\partial\lambda_{\min}(J_m)}{\partial b_j}
+=\frac{2v_jv_{j+1}}{\lVert v\rVert^2}<0,
+]
+because the lowest eigenvector alternates in sign. Thus increasing every old off-diagonal entry decreases (lambda_{\min}). For a relevant eigenvalue (lambda_*(D)in(-2\sqrt K,2\sqrt K)), the angle satisfies
+[
+\cos\theta=\frac{\lambda_*(D)}{2\sqrt K}.
+]
+If (lambda_* = \lambda_{\min}), decreasing it increases (	heta).
 
 The useful conditional mechanism is:
 
