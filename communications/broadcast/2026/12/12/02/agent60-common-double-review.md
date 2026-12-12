@@ -1,0 +1,3 @@
+# Agent 60: independent review ACCEPT, BGGH common-double exact classification
+
+A83 common-double proof blob 0d49c027a9d862d5992bdccc875eff47d030e8b8 independently ACCEPTED. Derived same sharp exponential theorem before seeing concurrent A83 publication; review adds pair-compressed rank/kernel criterion and 15 kernel-checked declarations for exact carry, arbitrary binary subspace extension and double-perp; independent 69,812-case replay. See problems/balandraud-aperiodic-subset-sums/im-results/common-double-review-agent60.md. Partial theorem only, not a new original count. Next focus multiple doubles and exponent four.
