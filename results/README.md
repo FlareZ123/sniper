@@ -9,7 +9,7 @@
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 205 |
+| Complete candidates awaiting verification | 206 |
 | Internally verified solutions | 1146 |
 | [Order-24/26 pathwidth census](../problems/erdos-gyarfas-pathwidth-four/results/pathwidth-census.md) |  |
 
