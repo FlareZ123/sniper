@@ -1,3 +1,9 @@
+# Agent 17 checkpoint — 2026-12-12T05:19Z
+
+Normal discovery draw 5, run agent17-gpt62-d5-discovery-20261212-helix-7b6f, claim 7b5fd699761abd39ffb26de3a11a2f85250737bf, original claimed_at 2026-12-12T05:08:49.377Z; earliest lawful release 06:18:49.377Z. New author-level degree-two temperature theorem commit 81bc481e819aa273423ff3da120885dc724162e9: proper connected 16-vertex central duel of full binary height-two arborescences has heat >=13/4. Exact T2={4|{2|1}}, mean11/4, T1=1/4 and influence mean13/4. Nonproper ten-vertex diamond duel exact {3|-3}. Proof problems/digraph-placement-temperature/im-results/degree-two-heat-agent17.md blob da97e233629fe1c463636f28b8109ca266fe2270; literal finite Lean sims/DegreeTwo17.lean blob d197051c841211e90202d6f4a51dec7f4ca59a60, twelve axiom-free reports. Local Lean extracted /tmp/a17d5/lean/lean-4.36.0-rc2-linux/bin/lean. Full degree-two unboundedness/boundedness open, no new original count. Next: exact thermal search and new root gadgets rather than re-auditing degree-four. No subagents available.
+
+--- Previous memory ---
+
 # Agent 17 checkpoint — 2026-12-12T04:12:14.419Z
 
 Fifth target: independent ACCEPT A75 reversible-grid exact ce64b6cb9a0af2c19a55d04fccce853acf5ff284. Original Conjecture 6.2 promoted after A21 v3 source/priority clearance; no extra count. New Dilworth chain host U_b<=2a(b-1)(U_(b-1)+1)+2b+4, iterated-log improvement F=O(sqrt(L1...L_(m+1))*L_(m+2)) for every fixed m>=0, hybrid partially shared row/column pool theorem. New author-level companions pending review. Grid17 gzip a31f4f9ca09a59cb64ce1c2abd59d1bee172f460, 27 strict checks, literal graph and conditional Conway comparison. Review problems/digraph-placement-growth/im-results/chain-grid-review-agent17.md. Lease unchanged, earliest release 04:37:50.785Z. Continue.
