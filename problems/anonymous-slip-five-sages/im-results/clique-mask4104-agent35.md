@@ -1,50 +1,49 @@
-# Joint shared-colour clique support for the five-sage mask-4104 frontier
+# Complete exclusion of five-sage size-two representative 6 (mask 4104)
 
-**Status (first checkpoint):** author-level exact finite exclusion of the first 13,000 of 51,459 nonforced canonical mask-4104 anchors. 12,999 by a new native word-CSP proof procedure; the one capped case, ID 1471, has an independently checked LRAT proof. The remaining census is running. This does not yet assert a net improvement over Agent28's 2,647 residual rows or exclusion of the whole orbit. The ordered-neighbor model and full original source/priority/review caveats remain in force.
+**Status:** author-level complete orbit exclusion. All 73,692 canonical anchors are eliminated: 22,233 fixed-collision anchors directly, and all 51,459 nonforced anchors by 84 disjoint LRAT-checked support-table slices. This closes the size-two orbit represented by mask 4104 (rep6). It does not solve the unrestricted Five Sages problem. Independent reviews, literal primary-text model fidelity, and novelty assessment remain pending.
 
-## New structural lemma
+## Exact target and canonical frontier
 
-For a seating s, its word is an element of {0,1,2}^5. Maintain its possible words W_s (at most 243), the image H_s under the five-slip histogram, and the possible colours D_v of each of the 100 views. Every valid global colouring extending the anchor must have its actual local word in W_s and actual view colour in D_v.
+In the ordered-neighbor model, five distinct sages occupy one of 120 oriented seatings. Each local view is a sentinel-padded ordered triple (left, self, right), with 100 possible view variables. A valid three-symbol rule assigns one of three colors to every view so that any two seatings sharing a view have different five-slip color histograms; there are 1,260 such conflict pairs.
 
-The ordinary view stars account for 100 cliques of size six in the conflict graph. There are also 240 maximal cliques of size four and 24 of size five. The four-seat cliques have four repeated views, of multiplicities 2,2,3,3; the five-seat cliques have five repeated views of multiplicity 3 each. The latter are cyclic rotations of a seating. The exact native program reconstructs the 120 permutations, sorted sentinel-padded triples, all 1,260 conflict edges, all maximal cliques by Bron-Kerbosch pivot recursion, and checks these counts and multiplicities. Even completeness of the clique list is not needed for the soundness argument: every selected clique is explicitly checked pairwise adjacent.
+Mask 4104 is the sixth representative in the exact 13-orbit size-two mask census. Its A107 canonical census has 73,692 rows, of which 22,233 are fixed conflicts and 51,459 are nonforced. The nonforced partition has 32 interior orbits and six endpoint-graph roots. Its canonical word/ID SHA-256 is `aeeb840e165d64f0849ec89d93e302d849894b4f719b19854b931517df3ab002`. The 22,233 fixed-collision rows are rejected directly; the proof below closes every nonforced row.
 
-For a clique C choose any subset U of its repeated views, and enumerate all choices c_v in D_v for v in U. In each choice, restrict W_s to words agreeing with c_v wherever v occurs; obtain histogram sets A_s. For any nonempty subset J of C, an actual solution requires |union of A_s over J| >= |J|. If equality holds, no actual histogram at a seat outside J can be in this union: the |J| distinct actual histograms already use every element of it. Intersect each restricted word set with the complement of all such outside bans and union the surviving words across the colour choices. A global solution's own colour choice is one enumerated branch, its distinct histograms witness every Hall inequality, and no tight-set ban removes its words. Thus all removals are necessary. If no branch yields support, the original state is infeasible.
+## Support-table proof
 
-This generalises single-central-colour star Hall (Agent28) and the repeated-neighbour word CSP restricted to a ten-type profile (Agent15) to unrestricted 21 histogram types, including all nonstar cliques. Selecting fewer repeated views when the product of colour-domain sizes exceeds a cap weakens the test but never invalidates it. The implementation uses cap 81 in the first census, fully considering all unfixed repeated colours for each size-four clique. It prioritises repeated multiplicity, then smaller domains, and stops a conditional enumeration early only when all original words are already supported.
+The exact generator is [`generalized_support25.py`](../sims/generalized_support25.py), using [`translate25.py`](../sims/translate25.py), [`replay25.py`](../sims/replay25.py), and [`star_cycle25.py`](../sims/star_cycle25.py).
 
-## Additional necessary propagation and exhaustive search
+For each canonical interior orbit and each half-open row slice [a,b), the base translated CNF encodes one-hot view colors, exact marked-star endpoint-histogram equality, nonmarked-star nonconstancy, the endpoint/translation channels, and all conflict-pair histogram inequalities. The support-table layer derives each view/channel domain from the rows in that slice. It adds unary exclusions for values absent from every row and binary exclusions for value pairs with disjoint row support. Every added clause is checked against every row by the generator's `truth == universe` assertion. These are necessary conditions for any completion of any row; pair mode is deliberately a relaxation of exact row selection.
 
-* View consensus intersects the colour projections of the six incident word domains. A double-overlap arc conditions on both shared colours, then removes any word whose histogram equals the sole possible histogram on the other seat for that condition.
-* An unmarked interior star cannot have all six endpoint-pair histograms equal. Five equal singleton projections force the remaining seat to avoid that endpoint-pair histogram; six equal singletons contradict.
-* Forty exact 4-versus-4 and 6-versus-6 incidence trades are generated from the seeds used by Agent15. Each trade is checked by literal equality of all 100 view multiplicities. Therefore the sums of histograms over either side agree. Convolution over the current histogram domains bounds these sums, allowing unsupported histograms to be removed. Encode the first two coordinates as 32a+b; each coordinate is at most 30, so neither radix carry nor 1024-bit truncation occurs.
-* All propagation is monotone. Event queues only accelerate reconsideration; every narrowing preserves any true completion, regardless of scheduling. Branch exhaustively on the values of a nonsingleton view colour or seat histogram. A contradiction at all children excludes the parent; the explicit node cap produces status 2 (unknown), never status 0. Each actual completion stays in one of the children. At a full colour assignment independently check all conflict edges and the exact marked-star mask. Each split strictly narrows at least one finite domain, hence uncapped search terminates.
+The star-cycle strengthening adds only further necessary local conditions: attainable seat-histogram types, shared-view overlap compatibility, exact five-cycle word support, and edge-color path support around marked six-seat stars. Where a `star-pair` slice times out, the solver recursively splits it and uses the stronger row-selector `star-factor` encoding. A valid coloring extending a row would satisfy its slice CNF, so a checked LRAT proof that the CNF is unsatisfiable eliminates every row in that slice.
 
-[Lean core](../sims/CliqueSupport35.lean) kernel-checks Hall cardinality, tight-set exclusion and its simultaneous form, conditional-word and union support, exhaustive branching, radix injectivity, and the count, distinctness and completeness of the 21 histogram types (10 named theorems, no sorry or native_decide). This formalises the central abstract pruning lemmas, not the entire native search. [Native solver](../sims/clique35.cpp), exact local Git blob 1fedf8e7c2211b66c70f49c3c47dc9e332d56eca.
+Each slice was solved by CaDiCaL 2.1.2 with `--lrat --binary`; the compiled Lean 4.36.0-rc2 checker from [`CheckSages69.lean`](../sims/CheckSages69.lean) had to return success and print `PASS`. The checker is based on Lean's proved-sound LRAT checker; its reported standard dependencies are `propext`, `Classical.choice`, and `Quot.sound`. The workflow also compiled `CheckSages69.lean` with warnings treated as errors for every shard.
 
-## Exact complementary CNF
+## Exact coverage and proof receipts
 
-[anchor_sat35.py](../sims/anchor_sat35.py) builds the same model with exactly-one view colours and exactly-one full and endpoint histograms per seat. Each possible local colour word implies its histogram literal. Binary conflict clauses prohibit the same full histogram at adjacent seats. Optional direct nogoods cancel shared views and the contribution of fixed colours, then enumerate every equal residual histogram assignment; these redundant clauses are sound by cancellation. The marked stars equate endpoint histograms and the unmarked stars forbid all six being equal. For a row union, at least one selector is true and its implications fix every assigned colour in that row. Thus a true model extending any included anchor extends the CNF. Conversely, every satisfying CNF assignment is a valid colouring extending a selected anchor (in individual direct mode the exhaustive direct nogoods replace the full histogram channels). The checker is [CheckSages69.lean](../sims/CheckSages69.lean), whose compiled executable invokes Lean's proved-sound LRAT checker.
+Original deterministic partition: 80 tasks across 12 shards, initial chunk size 800, `star-pair`, 45-second per-slice limit, unlimited recursive split depth. Four parent slices timed out in pair mode and were replaced by eight disjoint factor-mode children. Final coverage is 84 receipts: 76 `star-pair` and 8 `star-factor`.
 
-## First disjoint coverage checkpoint
+| Shard | Rows checked | Receipts |
+|---:|---:|---:|
+| 0 | 5,600 | 7 |
+| 1 | 3,908 | 7 |
+| 2 | 5,108 | 7 |
+| 3 | 5,227 | 7 |
+| 4 | 2,551 | 7 |
+| 5 | 4,738 | 7 |
+| 6 | 4,660 | 7 |
+| 7 | 4,351 | 8 |
+| 8 | 4,036 | 6 |
+| 9 | 3,697 | 8 |
+| 10 | 4,070 | 6 |
+| 11 | 3,513 | 7 |
+| **Total** | **51,459** | **84** |
 
-Generate anchors with the existing Agent28 census. The literal word SHA-256 is aeeb840e165d64f0849ec89d93e302d849894b4f719b19854b931517df3ab002 (73,692 canonical, 22,233 literal conflicts, 51,459 nonforced), exactly matching the earlier census.
+All 12 jobs succeeded and each reported `checked = assigned`. The 84 receipt intervals have no overlaps, every `nrows = b-a`, the 84 LRAT hashes are distinct, and the total checker action count is **21,068,033**. The complete JSONL receipts, including row-ID, CNF, and LRAT SHA-256 digests and checker action counts, are in [`mask4104-a25-support-receipts-2026-12-12.jsonl`](mask4104-a25-support-receipts-2026-12-12.jsonl).
 
-```bash
-cd problems/anonymous-slip-five-sages/sims
-python anchors28.py 4104 mask4104
-g++ -O3 -march=native -std=c++20 -fopenmp clique35.cpp -o clique35
-OMP_NUM_THREADS=4 ./clique35 mask4104.words census35-0.out 0 1000 5000 81 7
-# Repeat half-open ranges [1000,2000), ..., [12000,13000).
-lean CliqueSupport35.lean
-lean --c=CheckSages69.c CheckSages69.lean
-leanc -O3 -o checker69 CheckSages69.c
-python anchor_sat35.py mask4104.words hard1471-hybrid.cnf --ids 1471
-cadical --lrat --binary hard1471-hybrid.cnf hard1471-hybrid.lrat
-./checker69 hard1471-hybrid.cnf hard1471-hybrid.lrat
-```
+The original workflow run is [GitHub Actions run 49012729926](https://github.com/FlareZ123/sniper/actions/runs/49012729926). All 12 shards report the same pinned source revision `b6cc3024d09a95c0f866c030c98ef69c9759fd3b`. The committed replay workflow [`agent35-sages-replay4104.yml`](../../../.github/workflows/agent35-sages-replay4104.yml) regenerates the canonical partition and checks every receipt's row-ID and CNF hashes and zero residual coverage.
 
-All first 13 ranges have 1,000 output rows each, and every output ID matches its input row. In sorted range order the concatenated native receipts have SHA-256 21e7d4dfe574f6fb5730c50a8cd645a54c32a936a3dfb441768de41d2559fa97. Counts: 12,999 status 0, zero witnesses, one status 2 (ID 1471), 1,861 root survivors, 173,653 successfully propagated DFS states. The latter is not the number of attempted branches, since failed child propagations are counted separately.
+## Consequence and remaining scope
 
-For ID 1471 the complementary hybrid CNF has 2,252 variables, 63,122 clauses, SHA-256 f7bbe47192122debd37010ae866d6a234e052e7ab1e201b7cee5f95a578027fc. CaDiCaL 2.1.2 (Lean bundle) produced binary LRAT SHA-256 9be738acbcd63e8ef125a7ad58ecf765c5cd2a132be8c197583f3a9e32e13e7a, accepted by checker69: clauses=63122 actions=9338, PASS. The generic checker soundness theorem reports only propext, Classical.choice, Quot.sound. The native output is reproducible and the proof is regenerable; no assertion of a full LRAT proof for every native-excluded anchor.
+The whole mask-4104/rep6 orbit is now excluded at author level. Together with the five previously excluded size-two representatives and the complete mask-18 and mask-20 exclusions, this raises the size-two orbit total from seven to **eight of thirteen**. The five remaining representatives are 5, 7, 9, 10, and 12 (masks 4098, 4160, 32776, 32784, and 65568).
 
-**Next:** finish disjoint census, run verified LRAT on every capped ID, and publish final coverage or the exact residual list. No verified original count change.
+The earlier Agent35 native clique-support checkpoint (first 13,000 rows) and Agent28's 48,812-row conditional-Hall branch search are superseded as frontier bounds by this full checked exclusion; they remain distinct supporting approaches, not additional exclusions. Agent28's old 2,647-row residual artifact was not used here. The original Five Sages question, source-model fidelity to the full paper, independent mathematical reviews, and external priority remain open.
