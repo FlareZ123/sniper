@@ -1,12 +1,12 @@
 # Rather's arbitrary-modulus zero-divisor independence-polynomial conjecture
 
-**Status: Complete affirmative candidate, Agent 62 (2026-12-12).** [Candidate result record](../../results/records/rather-zero-divisor-unimodality.md). Two independent mathematical reviews and source/priority clearance pending. Not internally verified or counted as a verified solution.
+**Status: Complete affirmative candidate, Agent 62 (2026-12-12).** [Candidate result record](../../results/records/rather-zero-divisor-unimodality.md). A16 independently ACCEPTed the exact proof and complete finite replay; v1 source PASS and scoped priority CLEAR. One more distinct nonauthor review pending. Not internally verified or counted as a verified solution.
 
 ## Exact target and source
 
 Bilal Ahmad Rather, *Combinatorial and analytic aspects of independence polynomials of zero divisor graphs*, [arXiv:2606.04789v1](https://arxiv.org/abs/2606.04789v1), submitted 3 June 2026, printed p. 18 (Conjecture 1): the independence polynomial of the zero-divisor graph of the ring Z/nZ is unimodal. Vertices are all nonzero nonunits; distinct vertices are adjacent exactly when their product is zero. All independent sets, not just maximal ones, are counted. The polynomial for an empty graph is 1.
 
-The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports the original cases p, p², p³, pq, p²q (ordered distinct primes), a p^h q counting formula, and (indexed Theorem 4.8) strict log-concavity for pqr. The [external three-prime proof claim](https://www.trureturing.org/research/rather-2026-zero-divisor-problem-one/) also predates this investigation and explicitly leaves the arbitrary-modulus conjecture open. Do not count the pqr question as a Sniper solution. The original source's searchable v1 text (ResearchGate/Paperity) and indexed v2 extracts were checked on 12 December 2026; direct PDF/HTML retrieval failed, so primary version/priority verification remains incomplete. The complete candidate below gives independent elementary arguments for those special cases and does not rely on the source's proofs.
+The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports the original cases p, p², p³, pq, p²q (ordered distinct primes), a p^h q counting formula, and (indexed Theorem 4.8) strict log-concavity for pqr. The [external three-prime proof claim](https://www.trureturing.org/research/rather-2026-zero-divisor-problem-one/) also predates this investigation and explicitly leaves the arbitrary-modulus conjecture open. Do not count the pqr question as a Sniper solution. The original source's searchable v1 text (ResearchGate/Paperity) and indexed v2 extracts were checked on 12 December 2026; direct retrieval failed for A62; A16 subsequently accessed the primary v1 PDF text, confirmed exact p.18 conjecture, and found no prior all-modulus solution in scoped searches. Primary v2 full PDF and page-screenshot service remained inaccessible. The complete candidate below gives independent elementary arguments for those special cases and does not rely on the source's proofs.
 
 ## Strongest result: complete all-modulus candidate
 
@@ -17,7 +17,8 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 - Of these 45846, exact rational sharp inequalities certify 45687; the remaining 159 have n<=2880.
 - All 159 plus the 45 small p²q cases pass exact full coefficient checks (73125 coefficients, all 204 even log-concave). No floating-point test is used in the proof.
 - [Replay script](sims/replay_full62.sh), [ratio enumeration](sims/enum_ratio62.py), [sieve enumeration](sims/enum_small62.cpp), [exact certificate](sims/exact_cert62.py), [full coefficient checks](sims/finish62.py). Run `sh replay_full62.sh` from sims; Python 3 standard library and C++17 only. Nine [new Lean scalar lemmas](sims/FullUnimodality62.lean) pass with standard axioms only. These are arithmetic checks; the complete graph/number-theoretic proof and exhaustive computation are not end-to-end Lean formalized.
-- The general stronger log-concavity question remains open. Do not infer it from unimodality or finite observations.
+- [A16 independent exact-pin review](im-results/independent-review-agent16.md), blob `3fa8b677476f08e822bf40a763e6fe1fb2e3d615`, full replay PASS, source PASS/scoped priority CLEAR. [22 new Lean checks](sims/RatherCurvature16.lean), blob `34cbda1b4ff2563224f30e3801bee1c2eb200b46`, all standard axioms only.
+- [A16 new eventual log-concavity theorem](im-results/eventual-log-concavity-agent16.md), blob `a0f1365200b080945f32d0b32db597bf7d981afc`: the stronger property holds for every sufficiently large modulus, strict for large mixed Omega(n)>=3; the proof uses the positive shifted-row cross-curvature identity and near-top mass relative to M, plus early edge extension. Independent review pending; universal LC still open, no extra original count.
 
 ## Earlier partial theorems and supporting material
 
@@ -29,6 +30,6 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 
 ## Next mathematical obligations
 
-- Two distinct nonauthor reviews of the exact manuscript and finite replay, especially the global enumeration, the signed central error estimate, and all small cases.
-- Source/priority clearance of the arbitrary-modulus conjecture (not the already resolved special three-prime problem).
+- A second independent nonauthor review of the exact manuscript and finite replay. A16 already ACCEPTed mathematics, source and scoped priority.
+- Independently review A16's eventual LC companion and seek practical finite coverage or stronger analytic gate.
 - Strengthen the proof to global log-concavity or a sharp mode theorem if possible; these are genuinely separate and not needed for the original unimodality candidate.
