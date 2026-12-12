@@ -128,6 +128,14 @@ small7_margin = (
 small5_margin = M[2] - (Q(59, 60) - 4 * c + 4 * M[13])
 assert small6_margin > 0 and small7_margin > 0 and small5_margin > 0
 
+cycle_cases = 0
+for n in range(3, 1001):
+    score = Q((n - 1) * (133 * n - 63), 15 * (14 * n + 1))
+    residual = score - Q((n - 1) * 19, 30)
+    assert residual == -Q(29 * (n - 1), 6 * (14 * n + 1))
+    assert residual <= M[1]
+    cycle_cases += 1
+
 print("d=30 exact B0=28 certificate: PASS")
 print("c30 =", c, "C_P(30) =", C_P)
 print("cut triples checked =", cut_cases)
@@ -139,3 +147,4 @@ print("root-tail margin =", 1 + W0 + Q(2, B0) + Q(8, 3) - 3 * root_max)
 print("small n=5 margin =", small5_margin)
 print("small n=6 margin =", small6_margin)
 print("small n=7 margin =", small7_margin)
+print("cycle cases checked =", cycle_cases)
