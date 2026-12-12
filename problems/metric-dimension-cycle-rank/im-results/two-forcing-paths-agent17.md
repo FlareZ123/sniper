@@ -56,3 +56,5 @@ It has size ≤h+2=c(G)+2 and contains both initial seeds. ∎
 ## Scope
 
 The result is a constructive special case of the original cycle-rank conjecture (not the unrestricted conjecture). The proof uses the standard chronological forcing-path decomposition plus a new invariant for a moving adjacent frontier. No case enumeration or recent mixed-metric literature is needed. The vertex argument is not asserted to prove the edge-metric version. Compare the earlier [alternating forcing theorem](alternating-forcing-agent17.md), the [parallel-thread reduction](../../metric-dimension-leafless-extremals/im-results/parallel-thread-series-parallel-agent17.md), and the [prescribed-edge extension](../../metric-dimension-leafless-extremals/im-results/rooted-parallel-reductions-agent17.md).
+
+**Lean certificate:** [Frontier17.lean](../sims/Frontier17.lean) checks the general integer frontier-cover disjunction, opposite preferences, chronological contradiction, and opposite-tail separation. Lean 4.36.0-rc2 with `-DwarningAsError=true` exits successfully; four declarations, only standard foundational axioms. The graph-semantic reductions in the manuscript remain analytic.
