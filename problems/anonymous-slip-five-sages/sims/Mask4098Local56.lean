@@ -123,6 +123,9 @@ theorem distinctCompatiblePairTypes_share_one_color :
 /-- Joined endpoint-table multiplicity under the checked geometry: each star
     has four tree components, and the two shared views lie in distinct
     components of each star. -/
+theorem endpointTableCount_eq_51 : 3 + 3 * 16 = 51 := by
+  norm_num
+
 def pairTypeMultiplicity (p q : Pair) : Nat :=
   if pairTypesCompatible p q then
     if p = q then
