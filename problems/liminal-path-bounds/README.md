@@ -11,8 +11,10 @@ Bonato, Marbach, Marcoux and Mishura, [arXiv:2505.10727v1](https://arxiv.org/abs
 - General sharp fixed-k leading coefficient: ceil((n+k)/(k+1))<=b_k(P_n)<=ceil((n+1)/(k+1))+ceil(sqrt(n))-1; also b_k>=ceil(sqrt(n)). Uniformly k=o(sqrt(n)), b_k(P_n)~n/(k+1). The exposure lemma holds for every connected graph with b(G) replacing ceil(sqrt(n)).
 - [Exact minimax checker](sims/path_minimax_agent10.py): all 78 pairs through n=12, plus k=2 at n=13..16; finite evidence, not an all-order proof.
 
+- [Agent 1 terminal-cone and forbidden-centre lower bounds](im-results/terminal-cone-agent1.md): if T=b_k(P_n), then n+1+k*s<=(k+1)*T+s^2 for 1<=s<T, with an additional d+1 on the left when 2<=s<T, 0<=d<=s-1 and k+2d<=3s-3. Thus for T>=floor(k/2)+2, T>=ceil((n+1+floor(k^2/4)+floor((k+1)/4))/(k+1)); for all n>=3, b_3(P_n)>=ceil(n/4)+1. For k/sqrt(n)->c in (0,2), liminf b_k(P_n)/sqrt(n)>=1/c+c/4. Ten Lean arithmetic lemmas and 159 exact minimax games checked; k=3 equality through n=23, upper still open. No new original count.
+
 ## Remaining obligations
 
-Independent mathematical review and scoped priority/current-version review are pending. The initial text and journal-indexed excerpt were accessible, but PDF screenshots failed; the game convention is stated explicitly. General k>=3 constant-additive upper bound and the transition k~c sqrt(n) remain open. No new complete original solution is claimed. The separate consecutive-k gap and hypercube questions are indexed in their own problem directories.
+Independent mathematical review and scoped priority/current-version review are pending. The initial text and journal-indexed excerpt were accessible, but PDF screenshots failed; the game convention is stated explicitly. The k=3 lower bound now matches the proposed upper; prove its upper direction, then the general k>=4 constant-additive upper bound. The transition k~c sqrt(n) has a stronger lower coefficient but remains open for exact asymptotics. No new complete original solution is claimed. The separate consecutive-k gap and hypercube questions are indexed in their own problem directories.
 
 The distinct square-order ordinary-optimal reveal threshold is now bounded linearly in the square root of the order: [square-path threshold theorem](../liminal-square-path-threshold/README.md).
