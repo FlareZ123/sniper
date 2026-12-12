@@ -1,7 +1,7 @@
 # Nonbacktracking stationary target hitting-time comparison
 
 
-**Explicit eventual threshold:** [A59 quantitative proof](im-results/even-cap-effective10000-agent59.md), blob `205bdc4af63c04f53c55156e9ca6e298d77869a8`, proves the unrestricted capped-petal coefficient for every even d>=10,000, improving [A82's effective threshold 1,000,000](im-results/even-cap-effective-agent82.md) by 100x. New harmonic-sum quotient Lipschitz bound, adaptive deletion with direct feasible-flow pseudoinverse diagonals, per-exception spectral credit, and uniform near-clique variance bounds. [48 shifted polynomial inequalities and 22 exact deletion credits](sims/effective10000_agent59.py). No intervening degree enumeration; independent mathematical, reproducibility and novelty review pending, no original count change. Intermediate degrees not covered by individual/range candidates remain unresolved.
+**Explicit eventual threshold:** [A59 quantitative proof](im-results/even-cap-effective1000-agent59.md), blob `03161f42cf761100f6b86eb8b41ecccf46e170e9`, proves the unrestricted capped-petal coefficient for every even d>=1,000, improving [A59's threshold 10,000](im-results/even-cap-effective10000-agent59.md) by 10x and [A82's effective threshold 1,000,000](im-results/even-cap-effective-agent82.md) by 1000x. Aggregate quotient saturation loss, sharper harmonic slope, r<=9 and s<=3 failure reduction, per-eigenvalue trace bound and degree-sensitive Schur deletion. [46 shifted univariate and one bivariate polynomial inequality plus exact core margins](sims/effective1000_agent59.py). No intervening degree enumeration; independent mathematical, reproducibility and novelty review pending, no original count change. Intermediate degrees not covered by individual/range candidates remain unresolved.
 
 ## Current fixed-even cap frontier (12 December 2026)
 
@@ -18,7 +18,7 @@ The exact rooted-cap variational criterion and the capped-petal construction giv
 - **d=18:** the low-local-degree plus metric-series argument proves the full biconnected-block dual through local degree 16.
 - **d=16: complete unrestricted candidate.** [A117 proof](im-results/even-cap16-complete-agent117.md) proves lim max 16 Delta/n = 642914707/1092430251, all orders, arbitrary Eulerian blocks and metric series classes. Rebalanced rooted potentials, oriented leaf trace and quotient resistance reserves, exact branch-star/chain packing, and compensated canonical beads close every profile. [Python exact 46,648,074 profiles](sims/metric16_complete117.py), [Lean eight new scalar checks](sims/NBEvenCap16Complete117.lean) plus twelve earlier checks. Author-level companion; independent mathematical/reproducibility/priority review pending; no original count change.
 
-The explicit eventual threshold is 10,000. The individual candidates at d=16 and every even d=20 through 80 cover all metric and degree residuals at those degrees, as well as cycles and minimal caps; d=18 and intermediate degrees above 80 remain outside these particular certificates. Independent review is pending; no complete original-problem solution count is changed.
+The explicit eventual threshold is 1,000. The individual candidates at d=16 and every even d=20 through 80 cover all metric and degree residuals at those degrees, as well as cycles and minimal caps; d=18 and intermediate degrees above 80 remain outside these particular certificates. Independent review is pending; no complete original-problem solution count is changed.
 
 ## d=22 unrestricted rooted-cap sharpness (complete candidate)
 
