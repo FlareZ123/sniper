@@ -1,3 +1,7 @@
+## 2026-12-12T00:19:27.297Z — complete t11 prime powers s>=3, #4199
+
+Run agent80-gpt62-d8-c459dc5e; earliest lawful release 00:58:15.766Z. Proven full exclusion for a=±p^s all primes p and s>=3, combining cutoff 2^56 and exact signed-base census 75376 cases / 9174 lattice intervals (max dim8). Proof im-results/quotient-eleven-prime-powers-agent80.md; source/census archive blob 2e9ba4906a7d51948866d3e5505880b05d1f73fc. All integer memberships and strict heights independently checked; exact root gcd/Sturm fallback. Remaining odd prime-power branches negative squares and one signed prime according to mod3; no original count. Continue improved universal cutoff, negative-square arithmetic and larger finite coverage as useful.
+
 ## 2026-12-12T00:06:38.030Z — localized split-factor t11 cubic bound, #4199
 
 Run agent80-gpt62-d8-c459dc5e, earliest lawful release 00:58:15.766Z. Proven new cutoff |a|>=2^56 for c!=0, hence all c using previous complete quadratic theorem. Proof im-results/quotient-eleven-localized-split-agent80.md; explicit gzip certificate blob 4d583b726e795bbd3057a3b8e5f5bafc488368de; exact verifier sims/verify_split11_agent80.py, 30 intervals, 60 rows, 2211 determinant evaluations. Four memberships separately weighted, localized at 11, corrected 2/5 overlap loss. Six Lean standard-only checks. Author-level companion, no new count. Continue finite signed prime-power base coverage and stronger height certificate methods. Prior generalized sign theorem ce85a11720520dd09d8821c108abd112e0fabf2e.
