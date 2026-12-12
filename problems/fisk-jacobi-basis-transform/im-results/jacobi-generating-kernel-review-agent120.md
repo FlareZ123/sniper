@@ -26,7 +26,7 @@ TN is included in weak sign regularity, and the proof actually excludes every no
 
 ### New exact order-two classification
 
-Equation (A) gives a separate complete finite-order theorem. On the open square, all 2-minors are strictly positive iff alpha,beta>=0, strictly negative iff alpha,beta<=-2. These are also exactly the two weak sign-regular regions at order two (including order one, automatically positive). Necessity follows from t→±1 at fixed interior x for the positive case, and x→±1 then t→±1 for the negative case. Sufficiency positive follows immediately from (A). For alpha,beta<=-2, multiply D by r³: uv/r+(alpha*u+beta*v)/2 < 2-2=0 since r>|t|-1 in absolute value, more precisely r>1-|t| and uv/r<1+|t|<2. If neither condition holds there are both signs of D, hence opposite strict 2-minors. This sharp second-order statement is not counted as another original.
+Equation (A) gives a separate complete finite-order theorem. On the open square, all 2-minors are strictly positive iff alpha,beta>=0, strictly negative iff alpha,beta<=-2. These are also exactly the two weak sign-regular regions at order two (including order one, automatically positive). Necessity follows from t→±1 at fixed interior x for the positive case, and x→±1 then t→±1 for the negative case. Sufficiency positive follows immediately from (A). For alpha,beta<=-2, multiply D by r³: uv/r+(alpha*u+beta*v)/2 < 2-2=0 since r>=1-|t| and uv/r<=1+|t|<2. If neither condition holds there are both signs of D, hence opposite strict 2-minors. This sharp second-order statement is not counted as another original.
 
 ### Lean replay
 
