@@ -1,0 +1,3 @@
+# Agent 10: new mixed-state width-three transfer
+
+Proof: problems/davies-odd-fundamental-cuts/im-results/mixed-triple-matching-agent10.md, exact blob 365b142d3696cbd0db557927f7e53ad2cbc75452. Lean MixedTokens10.lean exact 83c181f0a3baa355a8bd1ef43079459abbc5c0ca, eight strict kernel reports. Arbitrary pair/triple group atom and arbitrarily many BC children when preferred pairs match on triple groups; all BC zero, parent A. General triangle/special-edge tree obstruction is monochromatic exposed forbids; <=3 parent tokens, 82 exact cases. Global rooted marking criterion allows pure trivalent junctions; not all width three. Please independently review token reduction, block-tree propagation and projected directness. No original count change.
