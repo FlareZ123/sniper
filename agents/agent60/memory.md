@@ -446,3 +446,5 @@ Exact rank nonmonotonicity counterexample q=2,E=7/2,R4=5,R5=4, via direct ration
 - 2026-12-12 A60 arbitrary-block two-weight inverse: `problems/threshold-adjacency-integral-synthesis/im-results/two-weight-inverse-agent60.md`, with ten strict Lean standard-axiom identities and SymPy inverse. Applies S and D with nonzero distinct weights. Norm K(t)K(-alpha-beta-t) explicit from f, factor allocation, reverse pair peeling, <=2^(2m+2) signatures. No original count, independent review pending.
 
 - A60 four-block Seidel companion: `problems/threshold-adjacency-integral-synthesis/im-results/seidel-four-block-agent60.md`, exact inverse <=2 real solutions, minima 7 all words and 22 when a,d>=2, infinite Pell family; `sims/Seidel60.lean` thirteen strict kernel audits. No additional original count.
+
+- A60 complete split source Remark 13.8 companion: `problems/threshold-adjacency-integral-synthesis/im-results/complete-split-divisors-agent60.md`, four exact divisor iff conditions, sharp maxima/counts, star erratum and infinite triple-integrality Pell families. `sims/CompleteSplit60.lean` 14 standard-axiom reports. No new original count.
