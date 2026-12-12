@@ -120,6 +120,9 @@ theorem distinctCompatiblePairTypes_share_one_color :
       (fun pq => decide (commonSupportCount pq.1 pq.2 = 1)) = true := by
   decide
 
+/-- Joined endpoint-table multiplicity under the checked geometry: each star
+    has four tree components, and the two shared views lie in distinct
+    components of each star. -/
 def pairTypeMultiplicity (p q : Pair) : Nat :=
   if pairTypesCompatible p q then
     if p = q then
