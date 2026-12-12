@@ -17,3 +17,7 @@ Given $u,v\in(0,1)$, $u+v>1$, minimize planar area among convex bodies that cont
 The proof characterizes all equality bodies and computes the exact optimum systolic ratio in the symmetric class. Its key is the global convexity of area along parallel-translation shadow systems and a direct cap calculation after mapping the centered diamond to a square.
 
 An independent numerical rediscovery that the proposed trapezoid is nonoptimal motivated this work; the prior external solution precludes a new count for that finding. The next target is the genuinely unrestricted minimum, especially the asymmetric quadrilateral regime seen numerically.
+
+## Explicit asymmetric upper-bound branch
+
+[Trapezoid construction](im-results/asymmetric-trapezoid-branch-agent72.md): if u >= v and u >= 1-v+v^2, area (1+gamma^2/(gamma+v(1-v)))/2 is attainable; it is strictly below the centrally symmetric optimum throughout that region, and beats the source's conjectured trapezoid for strict inequality in the parameter condition. Numerical evidence suggests this branch and the original branch may give the exact unrestricted minimum, but the known cap lower bound is not sharp. A lower-bound proof and classification remain open.

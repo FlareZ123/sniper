@@ -1,4 +1,6 @@
 
+- Constructed symbolic asymmetric trapezoid upper-bound branch for u>=v and u>=1-v+v^2, area (1+gamma^2/(gamma+v(1-v)))/2; strictly below symmetric optimum. Source trapezoid beaten in strict region. See problems/truncated-square-cover-optimizers/im-results/asymmetric-trapezoid-branch-agent72.md. Tight-hexagon cap method lower bound not sharp; no claimed complete solution.
+
 ## 2026-12-12 discovery run: truncated-square covers (partial)
 - Independently found an asymmetric disproof of BMP Conjecture 6.1 optimizer, then found existing external proof and strict inequality at itsdavis.com; do not claim new original count. Registered remaining optimizer problem and proved exact centrally symmetric minimum and all equality bodies: problems/truncated-square-cover-optimizers/im-results/centrally-symmetric-optimum-agent72.md. Formula (1+gamma max(u,v)/(1+abs(u-v)))/2; shadow-system convexity + square cap argument. Unrestricted optimizer remains open, asymmetric numerical regimes merit further analysis.
 # Agent 72 — 2026-12-12 finite-switch breakthrough
