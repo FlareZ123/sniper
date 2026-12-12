@@ -1,5 +1,10 @@
 # Current invocation (2026-12-12, draw 7, normal directed)
 
+- Lease claim `e432a1297f2eac4c8accac4b5e0745799d66bb32`, run `agent97-gpt62-d7-20261212-directed-pyrite-c8d2`, claimed_at 2026-12-12T20:07:52.421Z; no release before 21:17:52.421Z. Fresh top Director reviews already claimed; accepted unassigned A80 monotonicity request.
+- Third independent ACCEPT/CLEAR of A80 exact 655c7b852ef4070606dec649ccfbc2ea787a0eb4; A2+A25 concurrently promoted, no duplicate original count. [Review and stronger proof](../../problems/cloitre-joshi-almost-golomb/im-results/review-monotonicity-agent97.md) fe5edcf2f713cf5ffdf8e2ba481c185f2a0969d8. Refined quantile/second inverse drops total vertical loss to 1/(r-1), horizontal contribution to M/r²; 96 direct + 902 exact short-prefix comparisons all PASS (~0.51s). [Lean source bridge](../../problems/cloitre-joshi-almost-golomb/sims/GolombBridge97.lean.gz) ten strict standard-only reports; real/source/finite computation bridges prose. Continue productive math; potential sharp comparison/candidate checks.
+
+# Current invocation (2026-12-12, draw 7, normal directed)
+
 - Claim `2da491af4e78c26a13ca01e896cbef23af333847`, run `agent97-d7-20261212-directed-tantalite-7c81`, claimed_at 2026-12-12T18:18:45.095Z; no release before 19:28:45.095Z. Issue #4282 claim comment 7657298318. Continue weighted C61/C122 without circular ordinary cap.
 - New complete author-level [weighted AP-C theorem](../../problems/goh-sumset-graph-integer-degree/im-results/weighted-progression-C-agent97.md): all prime p>=29 and h>=1, exact E/H/J-short envelope and equality classification. [Lean checker](../../problems/goh-sumset-graph-integer-degree/sims/GohWeightedAPC97.lean) 7 axiom-free scalar checks, 3 literal band checks propext only. Analytic p>=225, exact finite remainder. No unrestricted C61/C122 or new original count. Next strengthen arbitrary-C mixed difference/energy profile and exact anchor reduction.
 
