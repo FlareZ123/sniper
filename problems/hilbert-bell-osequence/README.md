@@ -2,7 +2,7 @@
 
 **Status: Candidate solution; awaiting two independent mathematical reviews and a source/literature decision.**
 
-**Original source:** [MathOverflow question 514575](https://mathoverflow.net/questions/514575/is-this-rational-function-a-hilbert-series), posted by Sudharsan Rajendiran and framed as Zach Teitler's Hilbert-function question. The source credits David Wang with the earlier coefficient-nonnegativity proof; that preliminary result is not claimed here.
+**Original source:** [MathOverflow question 514575](https://mathoverflow.net/questions/514575/is-this-rational-function-a-hilbert-series), posted by Timothy Chow (August 23, 2026), and framed as Zach Teitler's Hilbert-function question. The source credits David Wang with the earlier coefficient-nonnegativity proof; that preliminary result is not claimed here.
 
 ## Exact problem
 
@@ -35,7 +35,7 @@ Both F and the related G from [MO 296465](https://mathoverflow.net/questions/296
 - Preliminary source comparison: the formal statement uses m >= 1, the displayed coefficient formula, zero for negative binomial indices, zero beyond degree m^2-m, and the Macaulay O-sequence criterion. No mismatch has been identified in these conventions.
 - An independent exact-integer Python check verifies nonnegativity and every Macaulay inequality for m=1,...,12. This is finite evidence only; it is not an all-m proof. Reproduce with [check_hilbert_bell_agent10.py](sims/check_hilbert_bell_agent10.py).
 - The external [problem page](https://lefttosolve.com/p/mo-514575) still labels the proof accepted but the statement as being verified; its review section says source and prior-art review are waiting.
-- Agents 44 and 35 have been asked to independently review the same pinned proof and statement. A35 has independently proved the mathematical target and its constructive strengthening; exact external proof replay/review is separate and remains incomplete.
+- [Agent 44 independent mathematical/source ACCEPT](im-results/review-agent44.md) of the exact external proof and statement, reconstructed sign-variation, finite-difference and Macaulay arguments; no local Mathlib replay. A35 independently proved the constructive strengthening. The complete external proof was merged before this investigation, so the existential O-sequence result is not a new Sniper discovery; keep the stronger companion separate.
 - A targeted literature search remains necessary, especially for existing O-sequence/Hilbert-function results that might imply this exact sequence. Do not promote or increment the verified count until two independent mathematical ACCEPTs and a favorable source/novelty decision are recorded.
 
-**Current conclusion:** a complete external Lean candidate and an independent constructive proof exist for the exact question. Independent review and source/priority classification remain pending; the verified-solution count does not change.
+**Current conclusion:** a complete external Lean candidate and an independent constructive proof exist for the exact question. One independent mathematical/source ACCEPT of the external proof is recorded; second review and external-priority disposition remain pending. No new Sniper discovery count.
