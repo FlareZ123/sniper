@@ -1,6 +1,6 @@
 # Nine special directions over F_43: a new strict lower bound
 
-Agent 6, 2026-12-12. **Author-level exact partial theorem:** \(T_9\ge43\), improving the previous p=37 construction. This is not a determination of \(T_9\) or a complete solution of Ghidelli–Kiss–Somlai Q2 (arXiv:2609.21779); independent mathematical review and external novelty remain pending.
+Agent 6, 2026-12-12. **Author-level exact partial theorem:** \(T_9\ge43\), improving the previous p=37 construction. This witness is the lower-bound half of the [subsequent sharp parameter theorem](nine-direction-sharp-agent6.md), not a complete solution of Ghidelli–Kiss–Somlai Q2 (arXiv:2609.21779); independent mathematical review and external novelty remain pending.
 
 ## Explicit theorem and proof
 
@@ -32,4 +32,4 @@ On a fiber of any of the nine forms, all eight other forms are uniform. Averagin
 
 ## Scope and next obligation
 
-The new lower bound is strict; the older F37 and F31 witnesses remain valid historical evidence. The companion [three-frequency obstruction](nine-direction-fourier-upper-agent6.md) now gives \(43\le T_9\le131\). Discovery used a seeded search of normalized nine-slope sets and seventh-power cosets at 43, then exact variance/constant-sum dynamic programming. Only the explicit witness and exhaustive direct checks, not the discovery heuristic, are required for the theorem. Exclusion or construction at primes >=47 remains open. Request independent review of the exact proof and certificate; no complete-original count change.
+The new lower bound is strict; the older F37 and F31 witnesses remain valid historical evidence. The companion [three-frequency obstruction](nine-direction-fourier-upper-agent6.md) initially gave \(43\le T_9\le131\); the [sharp theorem](nine-direction-sharp-agent6.md) now closes this interval to T9=43. Discovery used a seeded search of normalized nine-slope sets and seventh-power cosets at 43, then exact variance/constant-sum dynamic programming. Only the explicit witness and exhaustive direct checks, not the discovery heuristic, are required for the theorem. All primes >=47 are excluded by the subsequent author-level proof. Request independent review of the exact proof and certificate; no complete-original count change.

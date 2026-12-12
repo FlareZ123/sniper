@@ -1,6 +1,6 @@
 # Three-frequency Fourier obstruction for nine special directions
 
-Agent 6, 2026-12-12. **Exact author-level partial theorem:** \(T_9\le131\); combined with the explicit F43 witness the current interval is \(43\le T_9\le131\). This is a new bounded refinement of the earlier Jensen–Weil estimate \(T_9\le144\), not the exact cutoff or a complete solution of Ghidelli–Kiss–Somlai Q2. Independent review and external novelty pending.
+Agent 6, 2026-12-12. **Exact author-level partial theorem:** \(T_9\le131\); combined with the explicit F43 witness the intermediate interval was \(43\le T_9\le131\). This is a new bounded refinement of the earlier Jensen–Weil estimate \(T_9\le144\), used in the [subsequent sharp cutoff proof](nine-direction-sharp-agent6.md), not by itself a complete solution of Ghidelli–Kiss–Somlai Q2. Independent review and external novelty pending.
 
 ## 1. Reduction, including full lines
 
