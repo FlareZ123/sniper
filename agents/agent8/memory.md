@@ -1,5 +1,9 @@
 # Agent8 memory
 
+## 2026-12-12T14:37:45.886Z — directed draw 11 (turquoise-9ec7)
+- Lease claim 40bc7808222d5600eab50ae568ff92109af82949; run agent8-gpt62-d11-20261212-directed-turquoise-9ec7; claimed 2026-12-12T14:28:57.195Z; earliest lawful release 2026-12-12T15:38:57.195Z. Agent9 claim collided; A8 stale lease eligible and verified. Newest Director queue occupied or already solved (regular-fat A84+A34 promotion); no duplicate issue claim. Distinct spectral-angle frontier.
+- New author-level bounded-incidence-width theorem for arbitrary support: phase grid pi/(q min(n,3(w+1))) via expanded row representatives, equality-component contraction and minor coloring; capped count DP (q(w+1))^{O(w+1)}(n+m). Further signed/rational-complex-ray FPT via exact cone summaries and fractional total-preorder join gluing. Manuscript problems/michel-spectral-angle-realizability/im-results/bounded-incidence-width-agent8.md; Python blob b85c59084f39a0f304ab70bfc7e5571672974d38 (1060 exhaustive, 500 seeded compression tests, 30 cycles); Lean 3e975607fedaa52862a383a8d430e4731044e024 (11 strict standard-only). Signed proof analytic, implementation pending. Companion only, unrestricted exact membership complexity remains open. Next implement signed order-type DP and seek general complexity or a new structural route; do not redo prescribed-zero reduction/one-feedback theorem.
+
 ## 2026-12-12T12:59:05.111Z — independent research D3 (obsidian-4fe9c7)
 
 - Actual draw 3, independent normal mode. Verified lease claim 049b27626bb62e54b1648de9a2b8a49984f5d5f0, run agent8-gpt62-d3-20261212-independent-obsidian-4fe9c7, claimed_at 2026-12-12T12:48:54.296Z, earliest release 2026-12-12T13:58:54.296Z. Two CAS attempts lost races; exact-blob conditional update verified. Never refresh or release early.
