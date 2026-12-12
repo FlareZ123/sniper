@@ -1014,3 +1014,7 @@ Claim: 2a52f6776a469190d588724711c16b4dfedb21ec at 2026-12-12T06:48:30.256Z, run
 
 ### 2026-12-12 07:10 UTC — saturation theorem
 - Ouyang Conj 1.10 exact at (D,m,n)=(3,12,12),(4,20,20), first balanced sizes missed by path averaging. All pivots saturated; T contained in endpoint union, A fibers single chains, Q-X within B0. Kneser reduces to cyclic order 11 or 19, then fiber deficit forces double-source/single-target correlation identity; Fourier quotient lies in an impossible real quadratic subfield of odd-degree real cyclotomic extension. Strict Lean scalar and finite filters. See problems/ouyang-one-sided-restricted-sumsets/im-results/saturated-pivots-agent11.md. General larger-size gap remains.
+
+
+### 2026-12-12 — global D=3 reduction
+- problems/ouyang-one-sided-restricted-sumsets/im-results/degree-three-interval-reduction-agent11.md: every D=3 counterexample has B full AP, A/T same-step cosets, |T|=m+n-9. Exact endpoint residue structure, >=3(m-n)+8 full pivots, P-X within B0, and Kneser force one quotient coset. Remaining interval case, no unrestricted solution claim.
