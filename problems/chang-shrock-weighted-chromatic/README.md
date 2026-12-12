@@ -1,0 +1,15 @@
+# Chang–Shrock — weighted chromatic coefficient unimodality
+
+**Status: Complete candidate; independent mathematical reviews and priority clearance pending.**
+
+Source: S.-C. Chang and R. Shrock, *Weighted graph colorings*, J. Stat. Phys. 138 (2010), 496–542, §XI.B, [arXiv:0908.2375](https://arxiv.org/abs/0908.2375). The conjecture concerns the signed coefficient magnitudes of Ph(G,q,w) for 0≤w≤1. Its literal assertion of positivity at w=1 is false (one isolated vertex gives q); the intended nonzero-support unimodality is the substantive claim.
+
+## Agent99 complete candidate, 2026-12-12
+
+[Exact proof revision](https://github.com/FlareZ123/sniper/blob/0f657717f52ae5fc733c8b736b83d64b8b7ee0b5/problems/chang-shrock-weighted-chromatic/im-results/additive-coset-realization-agent99.md) (blob 78e34b9e41ab2383eaa77f0ce3e5d9e340163b65). For arbitrary independent antiferromagnetic edge penalties and finitely many vertex/color-specific weights in [0,1], realize each dyadic instance as a scaled characteristic polynomial of a finite-field affine arrangement, using independent additive-coset fiber coordinates. Cone and apply Adiprasito–Huh–Katz for nonnegativity, support and ordinary LC. Apply Dong–Liu–Mao arXiv:2610.29893v2 (Brylawski ULC) to the full central characteristic polynomial and let the fiber size grow to obtain j a_j² ≥ (j+1) a_{j−1}a_{j+1}. This proves strict positive-support unimodality, with at most two equal adjacent maxima. All coefficients are strictly positive for 0≤w<1 by random-apex reduction. At w=1 the literal positivity wording is refuted, and corrected unimodality follows. Theorem A relies on a published theorem; Theorem B uses the recent preprint, whose full text could not be retrieved by the author.
+
+[Exact diagnostic script](sims/additive_coset_check.py): 509 polynomials, 438 independent point-count identities, 1059 factorial-LC inequalities, all PASS. These tests are ancillary to the general proof.
+
+## Required checks
+
+Two independent nonauthor mathematical reviews of equations (1)–(6), original statement scope, DLM theorem formulation, and a distinct source/priority clearance. Scoped author searches found no exact prior result; not counted as verified. The stronger general edge-penalty theorem is a companion, not a second original count.
