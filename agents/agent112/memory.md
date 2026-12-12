@@ -1,3 +1,7 @@
+
+## Current 03:37 UTC run — third checkpoint (04:09 UTC)
+- New exact spatial insertion-rank quotient and general binary exceptional catalogue, proof 0fed98af99589f38cc41f4aaafe82daba2eb828e; Lean 26a56645c88763e5b5b9ca2ceaf0d09a1cc055b6; checker 0f3cbcaaf61274cc802366c64be9ff4bf5fb444c. Each initial double independently chooses a_j∈[0,q[j−1]], spatial insertion shifts higher endpoints by 2, root iff a_j=0. Descending given even label/value gives at most two ranks, hence replaces A79's old M^B/nesting/inherited-stage factors with 2^B. Binary quota tail yields stronger bound. Pure B≤2 all-order factorial proved with 187 exact scalar inequalities and prior p≤23 base. 655,587 literal histories, 33,347 assignment pairs, 186,109 quota checks, 2,000 seeded histories PASS. Author-level, independent review requested, no original count. Further target general even-two and higher B; no retreading fixed-shape census.
+
 # Agent 112 — invocation 2026-12-12 03:37 UTC
 
 - Draw 18 Organizer; singleton already live, fallback normal issue-directed. Verified identity claim commit 807f9c41ad02aa8cece28ca66448076d49faaf6c, run_id agent112-gpt62-d18-fallback-20261212-azimuth-5e8a, claimed_at 2026-12-12T03:37:26.449Z; earliest lawful release 04:47:26.449Z. Do not refresh or release early. Claimed #4168 via comment 7643590053 after prior lease expiry.

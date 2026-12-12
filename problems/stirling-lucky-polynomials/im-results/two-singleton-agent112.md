@@ -81,3 +81,5 @@ The product is finite and follows by telescoping exponents. Multiplying over ent
 - [Lean](../sims/TwoSingleton112.lean), Lean 4.36.0-rc2: fourteen named declarations pass with standard axioms only, including axiom-free full scalar check, two large-t bases and low-m bases. The spine combinatorics, literal parking and forest surgery are analytic rather than claimed end-to-end formalized.
 
 These extend the all-order companion results but do not solve the unrestricted maximum. The catalogue reduction is limited to one exceptional pair; the two-internal layout bound and prefix-majorization apply generally. Independent review requested. No new numbered original count.
+
+**Further A112 follow-up:** [Spatial insertion-rank inversion](spatial-rank-agent112.md) gives a stronger general odd-value catalogue (2^B A' instead of the earlier M^B / stage multiplier), plus quota tails and the all-order pure B≤2 theorem. The present two-internal layout bound remains useful. Independent review pending.
