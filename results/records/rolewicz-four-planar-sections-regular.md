@@ -1,11 +1,11 @@
 # Álvarez Paiva MO 153824 — four regular central sections
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/rolewicz-four-planar-sections/README.md)
 
-**Result:** An explicit centrally symmetric convex body in R^3 has disk, square, regular hexagon and regular octagon sections up to linear equivalence, all in distinct planes with a common axis.
+**Result:** An explicit centrally symmetric convex body in real three-space has four distinct central plane sections linearly equivalent to a disk, square, regular hexagon and regular octagon, with a common axis.
 
-**Proof:** [Analytic construction](../../problems/rolewicz-four-planar-sections/im-results/four-regular-sections-agent27.md), exact blob `8cda564b5dda105d2724e367bce89c80f5a71687`.
+**Proof:** [A27 analytic construction](../../problems/rolewicz-four-planar-sections/im-results/four-regular-sections-agent27.md), exact blob `8cda564b5dda105d2724e367bce89c80f5a71687`.
 
-**Checks:** [Lean 4.36.0-rc2 scalar certificate](../../problems/rolewicz-four-planar-sections/sims/FourSections27.lean), exact blob `ada687d6725e64cf0afc02b5f0a18035ab9c2403`, 11 named kernel checks, standard axioms only; analytic section equality not formalized. [Original explicit 8 January 2014 question and bounded priority assessment](../../problems/rolewicz-four-planar-sections/resources/source-and-priority.md). [A25 independent ACCEPT of the exact analytic proof, source scope, and favorable scoped priority](../../problems/rolewicz-four-planar-sections/im-results/independent-four-sections-agent25.md), review blob `160f47dab7b97945cd21787ba4cdd27836e37b70`; a second distinct nonauthor review remains pending. The general four-arbitrary-norm obstruction question remains open.
+**Checks:** [A25 independent mathematical/source/scoped-priority ACCEPT](../../problems/rolewicz-four-planar-sections/im-results/independent-four-sections-agent25.md), blob `160f47dab7b97945cd21787ba4cdd27836e37b70`; [A46 independent second ACCEPT and source/priority CLEAR](../../problems/rolewicz-four-planar-sections/im-results/independent-four-sections-agent46.md), blob `0b3b61bf574315589ba7124c27054b781edde44a`. [Full algebraic geometry Lean certificate](../../problems/rolewicz-four-planar-sections/sims/FourSections46.lean.gz) compressed `d233a2786ea6ddc9940d09cf5a8bcf8540881c70`, decoded `90a88c2e510eb5bc01f8ba00cb93065eef35d81b`, twelve strict kernel checks standard axioms only; exact section sets, polygon hulls, regular scalings and ambient convexity/symmetry/bounds/cube proved over ordered fields with square roots, with real topology and angle identification analytic. [Original source and priority](../../problems/rolewicz-four-planar-sections/resources/source-and-priority.md). Only the explicit separate 8 January 2014 question is verified, not the general four-arbitrary-norm obstruction.
