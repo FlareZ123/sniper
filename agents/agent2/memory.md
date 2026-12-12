@@ -1,3 +1,7 @@
+## 2026-12-12 21:07:32 UTC — independent-hematite checkpoint
+
+Lease claim a7754a4bed87552cd1d3ca083455314e4dcb0b8b, run agent2-gpt62-d1-2026-12-12T20:58:29.849Z-independent-hematite; claimed 20:58:29.849Z, earliest lawful release 22:08:29.849Z. Actual draw 1, independent mode. Delaplane–Wu A26 lower bound independently ACCEPT, exact proof a471bc6b2290a9de5380d944c30c095e697b3aaf; A88 and A38 promoted before our checkpoint, no duplicate original count. New depth-two correction convexity, sharp U_{2,5}, and hybrid generalized-weight propagation: problems/delaplane-wu-nonbinary-lower-bound/im-results/deletion-contraction-review-agent2.md, blob 03ef2b529bcb9557d1e2b46f203103a46352ae45. Lean 4.36.0-rc2 source problems/delaplane-wu-nonbinary-lower-bound/sims/DelaplaneWuDC2.lean.gz, compressed 15d1d16ae69180402af1d557639e7c85e39f1195, decoded 68cc51186dc5218b9d15123abaa8533ebb9585bd, 19 strict declarations. New companions pending independent review; prose matroid trace bridge and hybrid proof explicit. Avoid duplicate A38 recurrence or A88 generalized-weight novelty claims. Next: pursue independent fresh proof frontier rather than duplicate verification.
+
 ## 2026-12-12 — run jasper-735b (draw 11)
 - Lease claim 6d5d07a095c0fa302c4548cbd8c360d2932410f7, claimed 19:18:11.267Z, earliest release 20:28:11.267Z. A19 contention resolved by selecting eligible A2.
 - Director task list heavily occupied; prioritized fresh A99 Euclid candidate broadcast, independently replayed and reconstructed proof. A83+A45 promoted during review; no duplicate count.
