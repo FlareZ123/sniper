@@ -1,6 +1,6 @@
 # Rank-two double-reciprocal relay reduction
 
-**Status:** rigorous conditional reduction; residual rank-one alignment obligations remain.
+**Status:** exact local-transition catalogue; not yet an alignment proof. The reverse-slot construction has a bipartite parity obstruction that must be resolved.
 
 ## Target pairing
 
@@ -21,7 +21,7 @@ with total content mass (N=3m+7=3k+4). Its left and right weight multisets are b
 
 We seek alignment on (k) labels. This note gives a reduction of every full-support content to a rank-one residual problem on (k-2) labels, except for one residual instance of the same rank-two family at (k-1).
 
-## Reverse-slot relay lemma
+## Reverse-slot transition lemma
 
 For a slot (X=(u,v)), let (X^*=(v,u)). Thus (A^*=B), (B^*=A), (C^*=D), and (D^*=C).
 
@@ -91,7 +91,7 @@ whenever the corresponding higher weight is present.
 
 In every residual row, with (m=k-1), the number of weight-1 slots is at least (m-2=k-3). Direct substitution in the displayed vectors gives the other two inequalities as well. Thus both shores of every residual transport are visible on the remaining (k-2) labels.
 
-## Induction and exact remaining obligations
+## How the catalogue could support an all-k proof
 
 The ((1,2)) row leaves (A^{k-2}B^{k-2}CD), which is precisely (P_{k-1}(k-2)). On (k-2) active labels it is a restriction of the (k-1)-label induction instance with one empty label. This is the sole recursive rank-two case.
 
