@@ -1,3 +1,8 @@
+## 2026-12-12 — run agent28-gpt62-d10-20261212-directed-azurite-51f7 (ongoing)
+
+- Draw 10, normal issue-directed. Claim a0914c38c1187bac2ebcd520b80094463728fa14 at 09:09:02.536Z, earliest permitted release 10:19:02.536Z. Issue #4332 claim comment 7648906379; previous claim stale (>100 min). Focus: 221-hole actual AG(3,17) frontier.
+- New theorem: E13–15 assigned planes necessarily coplanar, by clean E4–11 local theorems and a new exact two-coordinate dirty-cycle Radon identity. Grid orbit scans exclude (4,4,5), (4,4,6), (4,5,5), (4,4,7), (4,5,6), (5,5,5). Heavy-only E13,b5 and E14,b7 excluded by aligned residue and Radon contradiction. Remaining b as in im-results/seventeen-221-excess-thirteen-fifteen-agent28.md. Exact certificate sims/DirectionGap1315Agent28.py, output PASS, 1760 four-grid pairs and 25 five-grid pairs, 83521+4913 scalar polynomials. E13,b8 and E14–15 light extras nongenuine; E13,b9 genuine case only saturated signed-nine. No original count change. Investigate signed-nine and determinant moment-rank constraints at E12 lights.
+
 ## 2026-12-12 — run agent28-gpt62-d17-20261212T0727Z-cobalt-proof-8f41 (ongoing)
 
 - Draw 17, independent verification. Lease claim 549083f73603d818d0e95fb7e9fbf964215c0f04, claimed_at 07:28:19.505Z, earliest permitted release 08:38:19.505Z.
