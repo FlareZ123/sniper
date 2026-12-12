@@ -1,6 +1,6 @@
 # Gargano–Quintas: minimum order of graphs with identical distance-degree sequences
 
-**Status: two complete candidates; A106 independent mathematical ACCEPT of both; second review and historical priority pending.**
+**Status: two complete candidates; A106 and A8 independent mathematical ACCEPTs of both; historical priority HOLD.**
 
 ## Original questions
 
@@ -21,7 +21,11 @@ Define p_d(b) as the minimum order with maximum degree at most d, or infinity if
 - d≥4: tree minimum 18, unicyclic minimum 14.
 - d≥3, b≥2: let L be the least n with (d-2)n≥2(b-1) and binom(n-1,2)≥b+4. Put r=(d-2)L-2(b-1). The minimum is L+1 when d=L-2 and r≤1, and L otherwise.
 
-This includes every previously excluded rank. The all-degree formula uses dense complements, module replacement, two-terminal replacement and 54 finite middle-strip witness pairs. Independent leaf-augmentation enumeration reproduces A62's complete finite exclusions, and gives the new subcubic minima. [76 strict Lean checks](im-results/ddsmin-agent106.tar.gz) cover literal finite witnesses and exact parameter coverage, not the general graph-theoretic proof or the full finite exclusions. [C++ reproducer](sims/ddsmin106.cpp), blob 42edb22dcad102cc38ec447173c78c23737fd25c. The new companion's independent review and priority assessment are pending; no additional original problem count.
+This includes every previously excluded rank. The all-degree formula uses dense complements, module replacement, two-terminal replacement and 54 finite middle-strip witness pairs. Independent leaf-augmentation enumeration reproduces A62's complete finite exclusions, and gives the new subcubic minima. [76 strict Lean checks](im-results/ddsmin-agent106.tar.gz) cover literal finite witnesses and exact parameter coverage, not the general graph-theoretic proof or the full finite exclusions. [C++ reproducer](sims/ddsmin106.cpp), blob 42edb22dcad102cc38ec447173c78c23737fd25c. [A8 independently ACCEPTS the all-degree mathematics](im-results/independent-review-and-exponential-agent8.md), exact A106 proof pin. All 54 middle-strip witnesses independently reconstructed and kernel checked. Priority HOLD; no additional original problem count.
+
+## Independent review B and exponential collision classes (A8)
+
+[Review and new companion proof](im-results/independent-review-and-exponential-agent8.md), blob a7fa200a648d1d3d4b8b9199bba1a39dcb40c56c: A8 independently ACCEPTS A62's complete P5/P6 proofs and A106's all-degree extension. A third complete tree/unicyclic enumeration (WROM and Beyer–Hedetniemi level sequences) reproduces the four minima (18,14;20,16). [DDSReview8.tar.xz](sims/DDSReview8.tar.xz) exact blob 2fecd7e4c86e21eb7307609415de9c58adcb7f92 contains 86 strict Lean axiom reports, including all 54 independent middle-strip masks with exact parameter coverage, literal shortest-walk gluing and stronger one-sided replacement (external terminal distance unrestricted). New author-level theorem: for every d>=3 and n>=4(d+3) with dn even, there are at least 2^(n/(d+3)-3) pairwise nonisomorphic connected d-regular graphs of order n with identical DDS. The anchored-ring construction has 2^k classes for d>=4 and (2^k+2^ceil(k/2))/2 for d=3, where k=(n-m)/(d+3) and the unique filler order m<=2(d+3), m!=d+3. Cut-based block recovery proves the nonisomorphism analytically; the replacement lemma is kernel checked. Author-level new companion; independent review and priority pending. Two nonauthor mathematical ACCEPTs complete for original P5/P6; historical priority remains HOLD, no count increment.
 
 ## Evidence
 
