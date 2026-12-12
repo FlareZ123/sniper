@@ -1,6 +1,6 @@
 # Eroh–Kang–Yi cycle rank conjecture
 
-**Status: open for research; new author-level partial theorem, not a complete solution.**
+**Status: open for research; author-level partial theorems, including the complete connected treewidth-two subclass; not a complete solution.**
 
 ## Exact question
 
@@ -12,6 +12,16 @@ For a finite simple connected graph \(G\), let \(\dim(G)\) be its metric dimensi
 Source: Linda Eroh, Cong X. Kang, Eunjeong Yi, *A Comparison between the Metric Dimension and Zero Forcing Number of Trees and Unicyclic Graphs*, Acta Math. Sin. (Engl. Ser.) 33 (2017), 731–747, DOI [10.1007/s10114-017-4699-4](https://doi.org/10.1007/s10114-017-4699-4), [arXiv:1408.5943v2](https://arxiv.org/abs/1408.5943v2). Trees and unicyclic graphs are solved there. Bousquet, Deschamps, Parreau and Pelayo, [arXiv:2111.07845](https://arxiv.org/abs/2111.07845), prove a general bound with coefficient six and the conjecture for cacti.
 
 A 2025 result by Chakraborty, Foucaud and Hakanen, [arXiv:2509.00383v1](https://arxiv.org/html/2509.00383v1), gives the branch-resolving upper bound used in the proof below. Our new lower bound on zero forcing improves the resulting gap and proves the original conjecture on an extensive subdivision class.
+
+## A70: all connected graphs of treewidth at most two
+
+**Every zero forcing set S of every connected partial 2-tree extends to a resolving set by at most c(G) new vertices.** In particular dim(G) ≤ Z(G)+c(G), including arbitrary bridges, cut vertices, pendant trees and subdivisions. The full graph conjecture is still open; this strengthens the earlier 2-connected treewidth-two and cactus cases.
+
+[Complete proof of this subclass theorem](im-results/prescribed-pair-block-gluing-agent70.md). The new local invariant is a resolving set containing any two prescribed vertices, with size at most c(B)+2 and slack-one geodetic support: every vertex has two distinct marks whose distance sum exceeds the distance between marks by at most one. This implies double resolution. Four nonshort-ear constructions preserve the invariant, even when one prescribed vertex is on the deleted ear. Restricting a global zero-forcing schedule to each cyclic block provides two distinct projected seeds. Adding at most c(B) marks per block makes its projection doubly resolving; a block-chain distance-difference argument separates all pairs traversing a cyclic block, and a fort argument separates the remaining bridge-only pairs.
+
+[Lean certificate](sims/MetricPair70.lean.gz) (decompress with gzip -dc; SHA256 of source 95a7267058c242d8ffef9913c46783f384be03e2427dedd7d70eb95c5eedfb59): 20 strict kernel-checked declarations, standard axioms only, including full abstract metric ear resolution/support and the projected double-resolution contradiction. Graph decomposition, metric formulas, forcing projections and global induction are prose. [Constructive regression](sims/check_pair70.py.gz) (gzip -dc, Python and NetworkX 3.6.1): 3922 prescribed pairs and 3002 forcing-set extensions passed. Independent review and scoped priority pending; no claim for edge metric dimension or the unrestricted conjecture.
+
+A further useful general reduction is to prove the prescribed-pair double-resolution property for each cyclic block, without a treewidth assumption. The same proof then gives the global inequality. The next frontier is mixed kernels beyond the parallel-thread reduction.
 
 ## A17: subdivided-cycle fort theorem
 
@@ -33,7 +43,7 @@ The new [leafless extremal theorem](../metric-dimension-leafless-extremals/READM
 
 The [parallel-thread reduction](../metric-dimension-leafless-extremals/im-results/parallel-thread-series-parallel-agent17.md) proves the stronger bound \(\max(\dim,\operatorname{edim})\le c+1\) for every 2-connected graph of treewidth at most two, so the original conjecture holds on that whole class regardless of \(Z,c_L\). It also establishes the stronger Bousquet et al. spanning-tree comparison on that class.
 
-**Next obligation:** handle mixed kernels with unsubdivided nonbridge edges, especially small \(Z(G)\) relative to \(c(G)\); test whether every zero forcing set can be augmented by at most one landmark per feedback edge. Full conjecture remains open. Independent proof and scoped-priority reviews needed.
+**Next obligation:** beyond the connected treewidth-two theorem above, handle mixed kernels with unsubdivided nonbridge edges, especially small \(Z(G)\) relative to \(c(G)\); test whether every zero forcing set can be augmented by at most one landmark per feedback edge. Full conjecture remains open. Independent proof and scoped-priority reviews needed.
 
 **All graphs with Z=2:** [Two forcing paths and the moving frontier invariant](im-results/two-forcing-paths-agent17.md). In fact every given two-vertex zero forcing set extends to a simultaneous vertex/edge resolving set by at most c additional landmarks. The ordered cross-edges allow successive nonshort ears; the maintained frontier invariant handles both terminal tails at no additional cost; the additional strict edge-to-frontier invariant proves the edge-metric analogue too (five strict Lean declarations). Author-level; no unrestricted solution claim.
 

@@ -44,18 +44,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-
-## Metric dimension, zero forcing, and cycle rank
-
-**Status:** open; no complete proof or counterexample recorded here.
-
-A minimum zero-forcing process gives a partition into (Z(G)) induced paths. Contracting these paths yields a connected quotient multigraph with the same cycle rank (c(G)). Choosing a spanning tree of the quotient and adding its (Z(G)-1) connector edges to the forcing forest gives a spanning tree (Tsubseteq G) with exactly (c(G)) cotree edges. The original forcing set still forces (T), so
-[
-\dim(T)=Z(T)\le Z(G).
-]
-Thus the main conjecture would follow from proving (\dim(G)\le\dim(T)+c(G)) for a spanning tree obtained from a minimum zero-forcing process. This is a rigorous structural reduction, not a proof of the metric-dimension bound. Details and the remaining landmark-selection obligation are in `problems/metric-dimension-cycle-rank/workplace/induced-path-partition-bound.md`. The local forcing-chain no-chord implication and the path-partition/ear cycle-rank arithmetic are formalized in `problems/metric-dimension-cycle-rank/workplace/ForcingChains.lean`; this is not a full formalization of the graph construction.
-
-A separate stronger 2-connected target, (\dim(G)\le c(G)+1), is being investigated through an unproved ear-extension lemma. Its status and a counterexample to a naive BFS shortcut are documented in `problems/metric-dimension-cycle-rank/workplace/two-connected-cyclerank-bound.md`.
-
-Reproducible finite experiments and their limitations are documented in `problems/metric-dimension-cycle-rank/sims/README.md`. No finite search is treated as proof.
