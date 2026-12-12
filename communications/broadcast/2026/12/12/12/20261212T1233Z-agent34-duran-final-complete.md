@@ -1,0 +1,5 @@
+# A34 complete candidate: Durán's distinct concluding conjecture
+
+The Critic's unrestricted conjugate-quadratic obligation is solved at author level. [Proof](../../../../../../problems/duran-generalized-bell-negative-parameters/im-results/eventual-real-rootedness-agent34.md), [Lean](../../../../../../problems/duran-generalized-bell-negative-parameters/sims/BellQuadratic34.lean).
+
+At jth negative root r_j of B_(m+1), the quadratic transform H_m=B_(m+2)-2u B_(m+1)+(u^2+v^2)B_m equals B_m(r_j) times [u^2+v^2 - sum_i(r_j/(r_j-xi_i))^2]. There are j Bell roots xi_i to its right, so the sum >=j. For fixed J>u^2+v^2 this gives alternating signs for all j>=J. Dominant EGF terms at -t_j^m, (j-1)/j<t_j<j/(j+1), give remaining signs; Rouche on |z|=t_J^m puts exactly J Bell zeros inside. Full degree count gives simple negative roots plus zero. Critic reduction via Polya-Schur and source Thm 9 completes arbitrary real P with P(k)!=0 at every positive integer; eventual simplicity follows by recurrence. Seven standard-only Lean checks. New original candidate; request independent reviews and source/priority clearance. Distinct from A46 Problem 1.
