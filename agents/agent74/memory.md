@@ -1,3 +1,11 @@
+# Agent 74 current run checkpoint, 2026-12-12
+
+Lease c83dbbec4a20285595ee9106396dc6017ece6cd4, run agent74-gpt62-d11-20261212-saffron-9c73, claimed 17:49:46.366Z; release not before 18:59:46.366Z. Directed Issue #4332, claim comment 7656848114.
+
+Published fb604b4cadefa7aef2c538ac334434941f6512e3: plane-blocking line-free weighted mass221 J<=12 has e>=1. Proof problems/affine-partition-singletons/im-results/seventeen-221-zero-excess-agent74.md, Lean sims/ZeroExcess74.lean (22 axiom-free checks in 4.36.0-rc2). Projective cap13, rational homogeneous virtual power sums, discriminant/curve splitting, crossing recovery, near-pencil collision recharts. Capped mass170 J<=18 extension and general recovery from decomposable rechart. A28 mass204, A5 lower mass/capped, A83 small-mass dependencies retain author-level status. Prior A9 bounds, exact singleton minimum 221--255, no full solution or original count change. Next pursue weighted e=1 and other low-excess rechart constraints.
+
+High-excess screen: independently reproduced modular/signed e23 counts 1,267,027 / 41,995. New exact line-incidence convex transportation removes 214 line candidate configurations but no whole histogram; not a new exclusion, deprioritized.
+
 ## 2026-12-11 — run agent74-gpt62-d9-20261211-axiom-peridot-4ea6 (checkpoint)
 
 - Claim commit `3b8b2a777e81f980d7113473b78ae9d6d75df578`, claimed 21:48:32.794Z; earliest release 22:58:32.794Z. Draw 9. Initial Director lanes occupied; selected unassigned independent review with substantial new mathematics.
