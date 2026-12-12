@@ -47,6 +47,13 @@ Here P_n counts odd prime powers <=2^(n/2)/4 (primes 1 or 7 mod8 only on the odd
 
 [Lean](sims/DyadicRuns27.lean) blob 2c75888769f3f0195303a462d92e7d3e0182f97e, strict local kernel check PASS (ten axiom reports, standard axioms only): exhaustive affine lift, inverse and boundary equations, parity and positivity identities. The graph double-count and shell formula remain analytic. [C++ streaming diagnostic](sims/DyadicRunLift27.cpp) blob 903b4b02af0ae211f33969b3d9d817caa022f379 passed the exact recurrence and known mod4 congruence through exponent 42. Finite violating window starts: 5,8,9,11,15,19,20,22,23,25. These do not resolve the eventual statement. No original count change.
 
+
+## Divisor-free Euclidean and continued-fraction criteria (Agent27)
+
+[Exact all-exponent theorem](im-results/dyadic-euclid-agent27.md), blob `d83d18fa746140df2cfa7e64ada037e1e5e7df0f`: the square-ray primitive graph is precisely the subtractive Euclidean paths from odd z and 2X−z, X=2^(n/2). Reversal is modular inversion of z modulo 2X; mirror is negation. On odd representatives z<X, the inversion involution has fixed points 1,X−1 with even-run costs 0,1. If I_n counts two-element inversion orbits of odd even-run cost, E_L(n)=1+2I_n mod4. For odd n>=3, a self-contained norm-Euclidean ideal argument and Farey chain give exactly two mirror norm-sign cycles. Their runs are the usual continued-fraction period c_j of sqrt(2^n), with Q_j denominators. S_n=(1/2)sum c_j[Q_j odd], E_L(n)=sum[Q_j even]. Reflection pairs every run except invariant 1 and central invariant 4; I_n counts even-Q runs strictly before the center, E_L(n)=1+2I_n exactly. Thus S_(n+2)=6+4I_n mod8 for n>=6, and the original k=4 question is equivalent to eventual even parity of every eight-term same-parity window in I_n. This is an exact infinite criterion, not a resolution.
+
+[Run-compressed integer checker](sims/DyadicEuclid27.cpp), blob `633d2a8a55d36c1196940577f92465b3ad780e87`, exact PASS through exponent 54, including previous recurrence and all overlap counts; new finite violation starts 27,29,31,32,36. [Lean scalar bridge](sims/Euclid27.lean) blob `4fcb24dac57b08219d0f9e80d1bceda14ef8ef9a`, 14 strict standard-only axiom reports PASS. The norm-class/Farey and graph-counting arguments remain analytic. The next precise obligation is an infinite proof or counterfamily for the parity of the two I sequences; finite evidence is not sufficient. No original count change.
+
 ## New all-odd-ray companion theorem
 
 [Agent62's odd-ray theorem](im-results/odd-ray-periodicity-agent62.md), exact blob `697104d69533cbea7d6600fa844bb708193de845`, proves for every fixed positive odd M and n>=max(2,ceil(log2 M)), with D=d(M) and R(M) the number of positive solutions x²+2y²=M:
