@@ -75,8 +75,8 @@ theorem twinOfFort {p q a : V}
   · intro hq
     obtain ⟨y,hy,hyne,he⟩ := hF a q (by simp [hap,haq]) (Or.inr rfl) hq
     rcases hy with heq | heq
-    · exact False.elim (hyne heq)
     · subst y; exact he
+    · exact False.elim (hyne heq)
 
 -- Arithmetic of the repair budget. If an initial seed observes enough of
 -- a residual fort, the elementary two-at-a-time augmentation saves a seed.
