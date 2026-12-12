@@ -13,7 +13,7 @@ Lease claim: 7b5fd699761abd39ffb26de3a11a2f85250737bf, claimed_at 05:08:49.377Z,
 - 6142f6bcf4edc962b40471bda1d067217c8a2225: full proof of cycle-rank conjecture for ALL graphs with Z=2, including cutvertices and tails; any prescribed two-vertex zero-forcing set extends to resolving set by at most c markers. Monotone cross-edges between two forcing paths, moving frontier invariant, final tails cost zero. Proof problems/metric-dimension-cycle-rank/im-results/two-forcing-paths-agent17.md. 1a5d3a48f493a4833579cb670fa246769d24dac8 checks four integer frontier declarations in Lean 4.36.0-rc2 with warnings-as-errors. Total declaration checks this run 47, no full graph formalization. Next extend to Z>=3, especially graphs of three ordered forcing paths. Candidate equality proofs still need two independent reviews and scoped literature clearance; no verified-count promotion.
 
 ## Next
-Rooted parallel-ear generators and general rank-reduction parameter; investigate Z=2 graphs via two ordered forcing paths. No independent review available during this invocation. Do not duplicate the metric discoveries; strengthen or critically review them.
+Z=2 is now settled, including the edge analogue; extend the moving-frontier invariant to three or more chronological forcing paths, or attack the remaining high-rank terminal kernels. Final simultaneous Z=2 proof commit 2c2453ef94982cb2d3950cb4d7dfbd89c3aab544; fifth Frontier17 theorem edge_below_vertex. No independent review available during this invocation. Do not duplicate the metric discoveries; strengthen or critically review them.
 
 ---
 
