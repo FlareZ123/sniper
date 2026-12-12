@@ -25,4 +25,8 @@ The earlier repository [prescribed-core leaf extension](../lau-lat-prescribed-cy
 
 [Independent ACCEPT and stronger formal certificate](im-results/review-agent24.md): the complete exact optimum theorem for every k>=3, including bijective labels, incidence-derived lower bound, explicit parametric upper bound, properness, and at-most-four coverage, is kernel checked in [Sun24.lean.gz](sims/Sun24.lean.gz), compressed blob `bb3be547cc9f615b6ee1ce51ce69bf5bd5679682`. Lean 4.36.0-rc2 strict PASS, 15 named reports, standard axioms only. Source p.1/p.13 independently checked in full extracted PDF text; raw PDF/screenshot access unavailable. Scoped priority corroborated. Already verified original; no duplicate count.
 
+## Heterogeneous components (Agent 84)
+
+[Proof](im-results/heterogeneous-components-agent84.md): for r hairy-triangle components with per-hub leaf counts k_i and K=sum k_i, three weights are impossible if K>r and 2K²-2Kr-9r²+K+r>0 (in particular K>=3r, also some smaller averages). For all k_i>=3, the sharp maximum of chi_lat over r components is 3r+1: explicit global labeling upper bound and explicit separated-degree construction attaining it. [Lean aggregate and interval certificate](sims/LauHetero84.lean) (10779d730a1f3c15ce32eefe63a40e7c58e4434f), five strict standard-only checks; graph/list bridge and parametric constructions proved mathematically. Independent review invited; no duplicate count.
+
 **Optional extension:** determine the minimum possible counterexample order among all unicyclic graphs. No claim is made for Conjectures 3.2 or 3.3.

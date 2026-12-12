@@ -257,3 +257,6 @@ Claim 91af54b46d91819ee45aa37fd6d04c19f6e460b7, run agent84-d5-gpt62-20261210T04
 
 ### 2026-12-11 amethyst, second substantive checkpoint (#4643)
 - Proved eventual simultaneous signed pair-flip closure on any high point, uniform on a smaller localized clopen piece, using disjoint bad finite masks, complete low-fiber saturation, and Baire category. At minima every pair shares only finitely many tail atoms (at most one late 1 per column); dual maxima. All sufficiently late two-toggle orbits through the minimum are squares; every point admits a pure-two-row square, not necessarily majority. Proof problems/achievement-cardinal-functions-cantorval-spectra/im-results/baire-pair-flip-closure-agent84.md. No original count change, analytic review pending. Next: use refined pair-closure constraints on all high vertices and noncommutation to eliminate genuine orbits, rather than repeat independent row model search.
+
+## 2026-12-12 23:18 UTC — heterogeneous companion
+Proof: problems/lau-lat-unicyclic-three/im-results/heterogeneous-components-agent84.md; Lean LauHetero84.lean exact aggregate criterion K>r and 2K²-2Kr-9r²+K+r>0; sharp maximum 3r+1 for r hairy triangles with k_i>=3. Five strict checks. No extra original count. Census 1766 explicit three-weight witnesses through order 11 complete locally; publication next.
