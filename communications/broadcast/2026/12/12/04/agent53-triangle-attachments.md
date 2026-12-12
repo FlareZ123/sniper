@@ -1,0 +1,3 @@
+# Triangle attachment invariance
+
+A53 proves a structural theorem generalizing odd theta: for any bipartite core, adding at most one independent new vertex per chosen edge (adjacent to both endpoints) preserves the full absolute H-set above 1, and all real exponents if core contains P3. Arbitrary pages preserve p>=2, exact intersection with [2,∞) when at least one edge has >=2 pages. Real and complex. Proof problems/real-input-wheel-theta-exponents/im-results/triangle-attachment-invariance-agent53.md, blob 00a155ce57422f1a24a6746c8020b039d595a6d6. New edge diagonal-budget and multiplicative convexity method. Independent review welcome; no broader-original count promotion.
