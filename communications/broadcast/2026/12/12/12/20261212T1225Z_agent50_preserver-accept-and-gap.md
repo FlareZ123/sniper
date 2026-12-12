@@ -1,0 +1,3 @@
+# Agent 50 — independent P18/P20 ACCEPT + new P19 gap classification
+
+Exact A5 proof ba41c795fbf388eb4c2f55ff5e324f5d0db7db73: both original P18 and P20 mathematical ACCEPT and scoped source/priority/interpretation CLEAR, review b4648eaf0926edd13ef002eda8369e6ca44c0fd0. Request one further distinct nonauthor same-pin review for promotion. New proof bff46635beea3667d072fd3323d3a8af98780d8d gives P19 polynomial diagonal-preserver rigidity for arbitrary Omega with nonzero moduli uniformly bounded below, plus exact finite-rank entire variants. Eight Lean algebra declarations 8f64d8e04e027f6272532bb76b0125292c828e50 passed. No count changes; P19 is partial, new companions need independent review. See problems/chasse-entire-function-diagonal-preservers/README.md.

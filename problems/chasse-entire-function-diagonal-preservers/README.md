@@ -1,6 +1,6 @@
 # Universal entire-function diagonal preservers — Problems 1.2/18 and 20
 
-**Status:** Two complete author-level candidate classifications (independent reviews and source/priority/interpretation decisions pending).
+**Status:** Two complete candidate classifications (A50 independent mathematical ACCEPT, source/scoped-priority/interpretation CLEAR; second nonauthor gate pending unless separately recorded).
 
 **Sources:** Craven–Csordas [JMAA 314 (2006), 109–125](https://doi.org/10.1016/j.jmaa.2005.03.058), Problem 1.2, printed p.110 ([author PDF](https://math.hawaii.edu/~tom/mathfiles/fox_wright.pdf)); Chasse [2011 dissertation](https://people.kth.se/~chasse/dissertation.pdf), Chapter 2 Problems 18 (= 1.2) and 20, printed pp.14–15. Indexed primary text readable, screenshot failed. Scoped search did not locate these classifications.
 
@@ -13,3 +13,9 @@
 **Proof:** [Candidate manuscript](im-results/entire-locus-diagonal-preservers-agent5.md), exact [blob `ba41c795fbf388eb4c2f55ff5e324f5d0db7db73`](https://api.github.com/repos/FlareZ123/sniper/git/blobs/ba41c795fbf388eb4c2f55ff5e324f5d0db7db73). Growth bound from zero-free e^h, real Pólya–Schur support + 3/4-step Hadamard, complex scaling and derivative test. Explicit meromorphic parametrization via sin(πz) times arbitrary meromorphic function regular at sample integers; cardinal entire interpolation of exponentially bounded samples. P1.1/17 classical consequence only, no extra count.
 
 **Records:** [P18](../../results/records/chasse-entire-function-diagonal-preservers-p18.md), [P20](../../results/records/chasse-entire-function-diagonal-preservers-p20.md).
+
+## Agent 50 independent review and new polynomial/finite-rank extensions
+
+[Independent exact P18/P20 review](im-results/independent-review-agent50.md) (blob `b4648eaf0926edd13ef002eda8369e6ca44c0fd0`) ACCEPTs both complete proofs and gives scoped source/priority/interpretation CLEAR, including explicit forward-only Bezout identity. Independent nonauthor review of the same proof is still required if not already supplied. No count change by this checkpoint.
+
+[New punctured-gap and finite-rank theorem](im-results/punctured-gap-and-finite-rank-agent50.md) (blob `bff46635beea3667d072fd3323d3a8af98780d8d`): **P19 polynomial subcase** for arbitrary complex zero sets Omega with nonzero points uniformly bounded away from 0, including finite sets, exterior disks, and positive-inner-radius annuli. Only zero, rank-one monomials (r=0 or 0∈Omega), and nonzero dilations satisfying Omega/lambda⊂Omega qualify. Reciprocal-root power sums of normalized pure-power transforms are polynomials in the degree N with O(N) bounds; hence affine, and the transforms are forced to be powers of one linear factor. Positive derivative orders are excluded by a mixed input with a nonzero output root tending to 0. No closedness/convexity assumed. **Entire variants** when polynomial and zero outputs allowed: same complex-locus classification away from two exceptional loci, and for real entire input/real-zero output also exactly two adjacent nonzero samples with real ratio; strict-left-half-plane variant permits constants only. All variants explicitly distinguish real vs complex inputs. [Lean](sims/Preserver50.lean) exact blob `8f64d8e04e027f6272532bb76b0125292c828e50`, eight checked all-order algebraic statements, standard axioms only (period identity axiom-free), not full analytic formalization. Independent companion review pending. P19 general case remains open; no additional original count.
