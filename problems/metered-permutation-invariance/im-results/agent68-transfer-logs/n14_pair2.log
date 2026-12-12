@@ -1,0 +1,74 @@
+n=14 t=10 states=908107200 partitions=907200 patterns=256 bytes=1816214400 groups=2,1,1,1,2,1,1,1,
+h=1 g=7 l=1 min=-284 max=806 dot=0 mass=0
+block H=1 qmin=-13295 qmax=37728 off=-13763 D=1400 visited=908107200 seconds=4.59125
+h=2 g=6 l=1 min=-177656 max=423853 dot=0 mass=0
+block H=2 qmin=-16299 qmax=38885 off=-17077 D=714322 visited=908107200 seconds=6.46194
+h=3 g=5 l=1 min=-214529 max=484355 dot=0 mass=0
+block H=3 qmin=-18198 qmax=41085 off=-19356 D=772576 visited=908107200 seconds=2.39255
+h=4 g=4 l=1 min=-233216 max=566877 dot=0 mass=0
+h=5 g=4 l=2 min=-2833708 max=7755701 dot=0 mass=0
+block H=5 qmin=-15983 qmax=39122 off=-20117 D=11619468 visited=908107200 seconds=5.18199
+h=6 g=3 l=1 min=-186143 max=528401 dot=0 mass=0
+block H=6 qmin=-15813 qmax=44886 off=-19008 D=771470 visited=908107200 seconds=4.51889
+h=7 g=2 l=1 min=-186987 max=594393 dot=0 mass=0
+block H=7 qmin=-14421 qmax=45838 off=-17073 D=849786 visited=908107200 seconds=5.96367
+h=8 g=1 l=1 min=-166339 max=590969 dot=0 mass=0
+block H=8 qmin=-12922 qmax=45907 off=-15684 D=843626 visited=908107200 seconds=2.37514
+h=9 g=0 l=1 min=-140478 max=570054 dot=0 mass=0
+h=10 g=0 l=2 min=-1404095 max=6720389 dot=0 mass=0
+block H=10 qmin=-7981 qmax=37950 off=-14395 D=11530484 visited=908107200 seconds=3.92873
+h=11 g=7 l=1 min=-49936 max=247550 dot=0 mass=0
+block H=11 qmin=-5090 qmax=25228 off=-11388 D=643034 visited=908107200 seconds=2.38639
+h=12 g=6 l=1 min=-47142 max=192158 dot=0 mass=0
+block H=12 qmin=-7279 qmax=29668 off=-11003 D=424452 visited=908107200 seconds=3.99207
+h=13 g=5 l=1 min=-81288 max=239371 dot=0 mass=0
+block H=13 qmin=-10299 qmax=30327 off=-12911 D=517258 visited=908107200 seconds=2.7844
+h=14 g=4 l=1 min=-135943 max=305206 dot=0 mass=0
+h=15 g=4 l=2 min=-1541534 max=2860100 dot=0 mass=0
+block H=15 qmin=-12688 qmax=23349 off=-16614 D=7962696 visited=908107200 seconds=4.54854
+h=16 g=3 l=1 min=-139614 max=230086 dot=0 mass=0
+block H=16 qmin=-18136 qmax=29886 off=-23074 D=504518 visited=908107200 seconds=4.55867
+h=17 g=2 l=1 min=-210099 max=296402 dot=0 mass=0
+block H=17 qmin=-20480 qmax=28892 off=-24750 D=672308 visited=908107200 seconds=4.03469
+h=18 g=1 l=1 min=-232989 max=317560 dot=0 mass=0
+block H=18 qmin=-22090 qmax=30108 off=-27185 D=691208 visited=908107200 seconds=2.41357
+h=19 g=0 l=1 min=-266616 max=391130 dot=0 mass=0
+h=20 g=0 l=2 min=-2738185 max=4220509 dot=0 mass=0
+block H=20 qmin=-17540 qmax=26172 off=-27734 D=10230808 visited=908107200 seconds=4.01265
+h=21 g=7 l=1 min=-192744 max=332547 dot=0 mass=0
+block H=21 qmin=-20641 qmax=35611 off=-26297 D=611968 visited=908107200 seconds=4.33631
+h=22 g=6 l=1 min=-193590 max=403801 dot=0 mass=0
+block H=22 qmin=-16110 qmax=33602 off=-24047 D=787528 visited=908107200 seconds=2.47152
+h=23 g=5 l=1 min=-141893 max=371771 dot=0 mass=0
+block H=23 qmin=-13361 qmax=35006 off=-21238 D=695968 visited=908107200 seconds=2.61598
+h=24 g=4 l=1 min=-151104 max=384806 dot=0 mass=0
+h=25 g=4 l=2 min=-1249632 max=4023210 dot=0 mass=0
+block H=25 qmin=-8639 qmax=27532 off=-18104 D=9479932 visited=908107200 seconds=6.17099
+h=26 g=3 l=1 min=-102859 max=296948 dot=0 mass=0
+block H=26 qmin=-13312 qmax=38428 off=-15652 D=506394 visited=908107200 seconds=2.5567
+h=27 g=2 l=1 min=-150560 max=414282 dot=0 mass=0
+block H=27 qmin=-13622 qmax=37480 off=-16862 D=724360 visited=908107200 seconds=2.36343
+h=28 g=1 l=1 min=-142247 max=427547 dot=0 mass=0
+block H=28 qmin=-13030 qmax=39163 off=-17470 D=715428 visited=908107200 seconds=2.53554
+h=29 g=0 l=1 min=-151905 max=458271 dot=0 mass=0
+h=30 g=0 l=2 min=-1479673 max=4758960 dot=0 mass=0
+block H=30 qmin=-9480 qmax=30364 off=-16361 D=10229828 visited=908107200 seconds=3.93987
+h=31 g=7 l=1 min=-104472 max=351254 dot=0 mass=0
+block H=31 qmin=-12274 qmax=41266 off=-15593 D=557816 visited=908107200 seconds=4.14556
+h=32 g=6 l=1 min=-138473 max=399158 dot=0 mass=0
+block H=32 qmin=-12107 qmax=34898 off=-15024 D=749560 visited=908107200 seconds=2.46732
+h=33 g=5 l=1 min=-134460 max=371411 dot=0 mass=0
+block H=33 qmin=-13391 qmax=36987 off=-16880 D=658070 visited=908107200 seconds=2.58537
+h=34 g=4 l=1 min=-157436 max=461727 dot=0 mass=0
+h=35 g=4 l=2 min=-1521962 max=4999188 dot=0 mass=0
+block H=35 qmin=-10102 qmax=32239 off=-17420 D=9874088 visited=908107200 seconds=4.52086
+h=36 g=3 l=1 min=-107428 max=356092 dot=0 mass=0
+block H=36 qmin=-11877 qmax=39367 off=-15636 D=592774 visited=908107200 seconds=4.01745
+h=37 g=2 l=1 min=-101552 max=437951 dot=0 mass=0
+block H=37 qmin=-9277 qmax=40005 off=-15190 D=717416 visited=908107200 seconds=2.31038
+h=38 g=1 l=1 min=-86660 max=440473 dot=0 mass=0
+block H=38 qmin=-8232 qmax=41837 off=-12337 D=689948 visited=908107200 seconds=2.32774
+h=39 g=0 l=1 min=-86949 max=481112 dot=0 mass=0
+h=40 g=0 l=2 min=-859003 max=5391548 dot=0 mass=0
+block H=40 qmin=-5737 qmax=35366 off=-10775 D=9813524 visited=908107200 seconds=4.49483
+NO_CERTIFICATE H=40
