@@ -64,3 +64,36 @@ function exactSCC(n, arcs, q) {
 if(typeof module!=="undefined")module.exports=exactSCC;
 
 // Exhaustive labeled n=4 cyclic SCCs, q=2..5: 102784 comparisons with fixed-support reference PASS.
+
+// Run directly: node exact_unsigned_near_linear_agent36.js
+// Independent fixed-support closure; used ONLY for the finite regression.
+if(typeof require!=="undefined"&&require.main===module){
+function ref(n,arcs,q,S){
+ const inc=Array.from({length:n},()=>[]);
+ for(const [j,i]of arcs)if(S>>j&1)inc[i].push(j);
+ for(let i=0;i<n;i++){if((S>>i&1)&&!inc[i].length)return false;if(!(S>>i&1)&&inc[i].length===1)return false}
+ const g=Array.from({length:n},(_,i)=>i),p=Array(n).fill(0);
+ function merge(i,j,d){let a=g[i],b=g[j],s=(p[i]+d-p[j]+q)%q;if(a===b)return s===0?0:-1;for(let k=0;k<n;k++)if(g[k]===b){g[k]=a;p[k]=(p[k]+s)%q}return 1}
+ for(;;){let ch=false;
+  for(let i=0;i<n;i++){
+   const groups=new Map;for(const j of inc[i]){const k=g[j]*q+p[j];if(!groups.has(k))groups.set(k,[]);groups.get(k).push(j)}
+   const entries=[...groups],a=S>>i&1,t=g[i]*q+(p[i]+1)%q;let z=0;
+   if(a&&entries.length===1)z=merge(i,entries[0][1][0],1);
+   else if(entries.length===2&&((entries[0][1].length===1&&(!a||entries[1][0]===t))||(entries[1][1].length===1&&(!a||entries[0][0]===t))))z=merge(entries[0][1][0],entries[1][1][0],0);
+   if(z<0)return false;ch||=z>0
+  }
+  if(!ch)return true
+ }
+}
+let tested=0;
+for(let M=0;M<65536;M++){
+ const arcs=[];for(let a=0;a<16;a++)if(M>>a&1)arcs.push([a%4,a>>2]);
+ let strong=true;
+ for(let v=0;v<4;v++){let s=1<<v,t=0;while(s!==t){t=s;for(const [j,i]of arcs)if(s>>j&1)s|=1<<i}if(s!==15){strong=false;break}}
+ if(!strong)continue;
+ for(let q=2;q<=5;q++){let truth=false;for(let s=15;s>0;s--)if(ref(4,arcs,q,s)){truth=true;break}
+  if(exactSCC(4,arcs,q)!==truth)throw Error("mismatch "+M+" "+q);tested++
+ }
+}
+console.log("PASS",tested)
+}
