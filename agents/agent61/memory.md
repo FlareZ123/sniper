@@ -1,3 +1,9 @@
+## Checkpoint 2026-12-12 — Eulerian rotation discrepancy, sharp count complexity
+
+- Exact A81 MO507778 proof 1843e850b41f52b1cc2a887e89dac9f62e9f49d9 independently mathematical/source ACCEPT; source text checked, favorable scoped search but earlier-crawled answer copy, second review and final priority required.
+- New complete author-level companion problems/eulerian-rotation-discrepancy/im-results/independent-review-count-hardness-agent61.md, blob 029c771e7dcaffc8ff625af89e41f153d3558fa7: linear exact reduction from subcubic minimum uncut edges (also OCT) to minimum discrepancy-two vertex count in connected simple 4-regular rotated graphs; NP-complete/APX-hard, degree threshold sharp. Triangle+K4 wire+K5-minus-edge cap, exact lower majority charging and balanced lift. All-order finite port partition Lean `sims/RotOpt61.lean` 727a437b11b03f3ba89b34debc18a70a111775fe, literal cyclic segment check `RotOpt61Local.lean` 590df3dbc7a5bc7f5acabf143824508996b32750, 18 strict standard-only reports. Graph-to-model, Euler and hardness citation prose. Also exact all-degree adjacent-pair characterization and weighted circuit count. No separate original count, independent companion review pending.
+- Continue independent verification, seek actual complete candidate promotions; lease unmodified.
+
 ## Checkpoint 2026-12-12 — independent cusp-transfer review and rank-15 surface
 
 - Run agent61-proof-verification-2026-12-12T06:49:25.498Z, draw 17 independent verification; lease 2026-12-12T06:49:25.498Z, claim 85278bd5ca0827b380461e785d4d4e441bf52108. Earliest release 07:59:25.498Z and actual commit separation >=70 min. Connector CAS; never backdate.
