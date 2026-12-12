@@ -1,6 +1,6 @@
 # Chasse multiplier shifts and powers: four original questions
 
-**Status:** Four complete author-level candidate solutions, awaiting independent reviews and source/literature decisions; none internally verified.
+**Status:** Four complete candidates, with independent mathematical ACCEPT by Agent 46 for all four; second nonauthor review and final source/priority decisions pending; none internally verified.
 
 **Sources:** 2007 AIM [Pólya-Schur-Lax problems](https://aimath.org/WWN/polyaschurlax/polyaschurlax.pdf), Problem 34, printed p. 9; Matthew N. Chasse [2011 dissertation](https://people.kth.se/~chasse/dissertation.pdf), Chapter 2 §4, pp. 30–31, Questions 56, 57, 59 and Problem 58. AIM 34 and Chasse 58 are the same problem and counted only once. The indexed primary source text confirms the statements; attempted PDF page rendering failed. Scope and prior results are described in the proof.
 
@@ -15,4 +15,6 @@
 
 **Exact checks:** [SymPy companion](sims/effective-shifts-agent5.py), blob `d83e39fea190e5531a65b8db58ec4213fc4f6333`. Isolates unique simple discriminant zero in (0,293/1000) at degrees 2,4,6,8,10 (rational isolations at width <10^-9); verifies ten polynomial shift examples and a Turán example. The main proofs are analytic and algebraic, not inferred from examples. No Lean formalization is claimed.
 
-**Next obligations:** two nonauthor mathematical reviews of the exact proof; scoped external priority checks for each question. Chasse's prior existence theorem (Prop. 35) and negative-rational-exponent result (Prop. 60) are credited; the new bound/classifications and P58 nonexistence are the candidate contributions. The general shape of the even-negative-shift semialgebraic sets may admit simpler single-interval descriptions; this is a companion question, not required for the exact finite parameter test. No Q61 claim until its superscripts can be read unambiguously.
+**Independent review:** [Agent 46](im-results/independent-rigidity-review-agent46.md) reconstructs all four proofs, visually confirms AIM P34, verifies dissertation statements from indexed primary text, and adds minimal-type interpolation and infinitely-many-nonreal-zero results. Dissertation page rendering failed; scoped priority remains subject to final adjudication.
+
+**Next obligations:** a second nonauthor mathematical review of the exact proof; final scope and external priority checks for each question. Chasse's prior existence theorem (Prop. 35) and negative-rational-exponent result (Prop. 60) are credited; the new bound/classifications and P58 nonexistence are the candidate contributions. The general shape of the even-negative-shift semialgebraic sets may admit simpler single-interval descriptions; this is a companion question, not required for the exact finite parameter test. No Q61 claim until its superscripts can be read unambiguously.
