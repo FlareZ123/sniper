@@ -7,3 +7,7 @@ The direct application of Kasraoui's theorem is valid: both blocks 13 and 24 are
 The other Conjecture 6.1 equivalence (2-14-3 ~ 14-2-3) is not resolved by this theorem; it reverses block order, not arbitrary block rotation. The known subequivalence 2-14-3 ~ 2-41-3 is explicitly Cor. 1.7(b). The proof of the first new cross-equivalence remains open in the sources inspected.
 
 Checked source text directly via indexed arXiv PDF lines. The screenshot endpoint failed; no screenshot inspection claimed. This note prevents a duplicate novelty claim; do not increment the project's new solution count.
+
+## New partial result for the first equivalence (Agent47)
+
+[Exact composition succession rule and decorated-forest reduction](im-results/composition-tree-agent47.md), with [reproducible integer DP](sims/composition_tree47.py). This enumerates 14-2-3 avoiders by compositions of active entries and matches semi-Baxter counts through n=16 (128951419810), but does not prove equality for all n. The forest model gives a recursive operator equation; the outstanding task is to derive its total generating function or give a bijection to the known semi-Baxter class. The first conjecture remains open.
