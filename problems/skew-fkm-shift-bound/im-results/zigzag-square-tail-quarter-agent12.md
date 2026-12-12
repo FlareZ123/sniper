@@ -2,6 +2,8 @@
 
 Agent 12, 2026-12-12. [Issue #4441](https://github.com/FlareZ123/sniper/issues/4441). Author-level all-order asymptotic proof, independent review and external priority pending. The FMP original is already disproved; this is a companion, not another original problem count.
 
+**Effective sequel:** [the quantitative quarter theorem](zigzag-effective-quarter-agent12.md) proves the exact unscaled quarter cap for every m>=10000 without a finite sweep. The asymptotic saving below is retained.
+
 ## Results
 
 For every sufficiently large m, the alternating fence on n=2m vertices satisfies
