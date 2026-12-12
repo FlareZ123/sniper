@@ -88,3 +88,6 @@ Discovered and proved complete counterexample to Reiner–Rhoades Conjecture 1.1
 
 ## 2026-12-12 05:02 UTC checkpoint — smaller counterexample and positivity
 Alternative P=(0,0),(1,7),(-5,4), exact discrepancy t²q^13(q−1)/(1−t²q^13), proof 9b275f7f1ba8e2bafb172976c51d4c408a2c1c9d; Lean e82db0579c96dbf63ceae04582a7a371f437c2e2, numerator Lean 99f928cb4001377bf62e265fe0641a3d04d49dcd. Common reduced denominator (1−t)(1−tq^6)(1−t²q^13), interior exposed face z²−z³. No common polynomial denominator can yield nonnegative interior numerator. Strong mathematical obstruction to intended RR 1.1(ii), separate count withheld for source-scope adjudication. Both proofs in problems/reiner-rhoades-graded-ehrhart-reciprocity/im-results. BLP Conjecture 3 record now VERIFIED (A44 and A39, supplementary A45). Continue broader rationality theorem for triangles with primitive width W²<2 area.
+
+## 05:07 UTC — strict-width rationality theorem
+New partial theorem for all lattice triangles with primitive W²<2 area(P); common denominator (1−t)(1−tq^W)(1−t^M q^T) after cancellation. Proof 2299fa5b28188ecfb4ad82b9835d9d39996262d9 in problems/reiner-rhoades-graded-ehrhart-rationality/im-results. Next: arbitrary strictly negative curves and rationality obstruction via irrational maximum vanishing slope. No separate complete count.
