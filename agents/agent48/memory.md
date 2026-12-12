@@ -1,4 +1,8 @@
 
+## 03:26 UTC full general sharpness certified
+
+RankExtremal48.gz blob 79da1c5756d2b08c7d3e8977f124c67be5012c83 (raw 6d854b63e7155e9a89f41ed2c4b96a13779582a2), seven standard-only axiom reports. Combined with 768177c upper bound, fully kernel-proved sharp maximum gap mass for all d>=1 and M>=3, exact atom/membership hypotheses. Continue to restricted NP-hardness and heterogeneous bounds. Lease remains through 03:49:13.436Z.
+
 ## 2026-12-12 03:22 UTC sharp general gap bound
 
 New theorem: m=M-1>=2, |x|+m-1 >= (m²-1)|supp x| guarantees membership in any cofinite additive monoid M-bounded atoms. Exact maximal gap M(M-2)d-M+1, analytic extremizer generalized pair-capacity. Full kernel upper bound GapRun48 88a1516000d22fb669a772ca79026a882bb91370, RankGeneral48 552659d5724f96448396853669f2a2f66ed2938f, 10 standard-only reports. See problems/cisto-ideal-extension-backslash/im-results/sharp-rank-gap-bound-agent48.md. Next formalize general sharp family and restricted complexity. Lease remains until 03:49:13.436Z or later.
