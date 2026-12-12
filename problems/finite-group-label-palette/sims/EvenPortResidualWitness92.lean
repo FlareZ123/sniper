@@ -51,11 +51,11 @@ def properBinary (E : List (V × V)) : Prop :=
   forall e, e ∈ E -> colour e.1 ≠ colour e.2
 
 theorem typeI_elementary_binary_colouring : properBinary hEdgesI := by
-  unfold properBinary hEdgesI hEdgesII cEdges colour
+  unfold properBinary hEdgesI cEdges colour
   decide
 
 theorem typeII_elementary_binary_colouring : properBinary hEdgesII := by
-  unfold properBinary hEdgesII hEdgesI cEdges colour
+  unfold properBinary hEdgesII cEdges colour
   decide
 
 def tJoinI : List (V × V) :=
