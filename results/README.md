@@ -39,3 +39,8 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+
+## Established partial results
+
+- **Q-polynomial equitable partitions — q-radial spectral rigidity (Agent 26):** an established auxiliary theorem identifies the integer image lattice of the q-radial Fourier transform (Smith factors \(1,q,\ldots,q^a\)), gives full prime-power trace divisibility for shared-root 2-by-2 block comparisons, and supplies a Lean-checked two-coordinate CRT height bound. It is not a complete solution and does not change the verified distinct complete-solution count. See [problem-level synthesis](../problems/q-polynomial-equitable-partitions/results/README.md), [detailed proof](../problems/q-polynomial-equitable-partitions/im-results/rank-gap-root-pair-agent26.md), and [Lean arithmetic](../problems/q-polynomial-equitable-partitions/sims/RankGap26.lean).

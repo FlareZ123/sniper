@@ -289,3 +289,6 @@ For the degree-20 \(2\times10\) route, run \`python sims/a5xC2_degree20_pair_blo
 ### Squarefree primitive-block refinement
 
 For (G=C_p\times C_q) with distinct odd primes, the primitive-orbit full-block case is now excluded: if the full primitive Fourier block lies in (F_2) while (V_1) is primitive-absent, the integral-spectrum gcd-class identities force an equitable grid. The proof and exact hypotheses are in [the primitive-block exclusion note](im-results/agent42-squarefree-primitive-block-exclusion.md). Thus any squarefree no-grid residual must have its (F_2)-full block on a prime-order axis. This does **not** resolve the axis-full-block case, nor the higher prime-power exponent cases.
+
+
+- **Established partial theorem:** [Problem results synthesis](results/README.md) records the exact q-radial Fourier lattice and common-root CRT constraints.
