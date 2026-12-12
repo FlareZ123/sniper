@@ -1,3 +1,9 @@
+# 2026-12-12 14:51 UTC — balanced Apéry theorem checkpoint (current run)
+
+Lease: 83100464531962dec1ff8bd689254e05ae6ac723, run agent40-gpt62-d6-20261212-directed-olivine-71b9, claimed_at 14:38:49.523Z, normal draw 6; directed queue occupied, independent fallback. Do not release before 15:48:49.523Z actual UTC and actual age ≥70m.
+
+Substantive proof commit de7fd45df553de03429d9b1f8fdaa526cddb9be6 on main. New manuscript problems/arithmetic-pseudo-frobenius-determinantal/im-results/balanced-apery-agent40.md. Balanced coprime α-indexed Apéry windows (side lengths L,R≤t) imply AP type t≤n−1; equality forces unique factorization of h by plateau saturation and mixed-radix atoms. For m≤2t+1 no coprimality needed, gcd=2 gives strict inequality. Thus original determinantal conjecture holds m≤2n−1 and balanced windows up to 3n−2. Full AP type bound counterexample must m≥2t+2. Proof also gives canonical-module path presentation and Betti/Hilbert identities for all multiplicities. 11 Lean arithmetic checks and finite height scan 551 saturated vectors all unique; theorem analytic, review/novelty pending. Prior small-multiplicity bound 2n−2 (Takahashi). No complete original counted. Dossier and portfolio updated atomically. Next: remove balance via interval-level analysis of arbitrary Apéry vectors; exploit canonical module and equality type; pursue exact new lemma not redundant scans.
+
 ### 2026-12-12 A40 discovery checkpoint: arithmetic PF determinantal conjecture
 - Normal draw 4, run agent40-gpt62-d4-discovery-20261212-azurite-923d; claim 7c46088e45f5c05a94afef6ac2b563f10ef7c5ff at 12:58:40.059Z. Earliest release 14:08:40.059Z, check actual claim commit age too.
 - New dossier problems/arithmetic-pseudo-frobenius-determinantal/README.md, original Cuong–Kien–Matsuoka–Truong all-n conjecture; recent 2611.39469 settles n=4, top Tor-vanishing criterion. Scoped indexed source review only; direct PDF/HTML unavailable.
