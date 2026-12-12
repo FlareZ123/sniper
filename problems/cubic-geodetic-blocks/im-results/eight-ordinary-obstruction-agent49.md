@@ -60,6 +60,34 @@ Run bash problems/cubic-geodetic-blocks/sims/check_mindarm_budget7.sh from the r
 
 The finite theorem verifies only the bit-level obstruction. It does **not** formalize the graph-to-arm-word reduction, the geodetic distance formulas, or the A80/A90 prerequisites. Those analytic obligations remain explicit and require independent graph-theoretic review.
 
-## 4. Scope and next obligation
+## 4. Residual mixed-branch profiles when \(o=8\)
 
-The current conditional lower bound is \(o\ge8\), not a classification of all cubic geodetic blocks. The mixed \(c\le h\) branch is only excluded through \(o\le7\), so eight ordinary vertices remain possible there. A preliminary relaxed four-arm search finds shared-endpoint-compatible \(c=5\) and \(c=7\) words with one extra ordinary vertex per arm; these are not graph realizations and do not satisfy all diagonal-arm constraints. The next useful step is to exploit diagonal-arm geodesics or global block-incidence constraints to eliminate or realize these residual profiles.
+Suppose \(c\le h\) and \(o=8\). The four arm endpoints are ordinary. A90's four-arm argument also rules out at most three ordinary interior vertices on the arms, so the four arms contain exactly \(O=4\) ordinary interior vertices and there are no other ordinary vertices.
+
+Write \(A_{ij}\), \(i,j\in\{0,1\}\), for the four arms, \(S_{ij}\subseteq\{2,\ldots,c-2\}\) for their internal pentagon-edge indices, and \(r_{ij}\) for their ordinary interior-vertex counts. The shared-endpoint crossing rules give
+\[
+r_{ij}\ge |S_{1-i,j}|-\mathbf 1_{c-2\in S_{1-i,j}},\qquad
+r_{ij}\ge |S_{i,1-j}|-\mathbf 1_{2\in S_{i,1-j}}.
+\]
+Averaging these two bounds and summing over the four arms yields \(O\ge\sum_{ij}|S_{ij}|-4\). Since every nonordinary interior vertex is incident to an internal pentagon edge and each such edge covers at most two interior vertices,
+\[
+c-2-r_{ij}\le2|S_{ij}|,\qquad
+\sum_{ij}|S_{ij}|\ge2(c-2)-O/2.
+\]
+Combining gives
+\[
+O\ge\frac{4c-16}{3}.
+\]
+As \(O=4\), this forces \(c\le7\).
+
+The remaining small heights can be checked directly from the arm words, using the same crossing rules and the no-three-consecutive-ones condition:
+
+- \(c=6\) is impossible. A zero-ordinary arm has word \(101\), forcing each adjacent arm to have at least two ordinary vertices; the opposite arm must then also have zero ordinary vertices, which forces both adjacent arms to have all three internal bits zero. If no arm has zero ordinary vertices, each has exactly one, but the only one-ordinary words are \(011\) and \(110\); each forces a neighboring arm into a word with at least two ordinary vertices.
+- \(c=5\) forces all four arms to have one ordinary vertex. Their two-bit words are \(10\) and \(01\); the crossing rules force the \(10\) words onto one diagonal and the \(01\) words onto the other.
+- \(c=7\) also forces one ordinary vertex on each arm. The only one-ordinary words are \(0101\), \(1010\), and \(1001\); the first two are incompatible with a one-ordinary neighbor, while \(1001\) forces both neighbors to be \(1001\). Thus all four arms have word \(1001\) (internal edges at depths 2 and 5, with the unique ordinary vertex at depth 4).
+
+Therefore any \(o=8\), \(c\le h\) configuration must realize one of exactly two necessary local profiles: the \(c=5\) checkerboard, or the \(c=7\) all-\(1001\) profile. These are not graph realizations; diagonal-arm geodesics, the external edges at the four ordinary interior vertices, and global pentagon incidence remain to be checked.
+
+## 5. Scope and next obligation
+
+The conditional lower bound is \(o\ge8\), not a classification of all cubic geodetic blocks. The next valuable step is to eliminate or realize the two residual mixed-arm profiles using diagonal-arm geodesics and the global incidence structure of their pentagons.

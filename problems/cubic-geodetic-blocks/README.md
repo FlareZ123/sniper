@@ -116,6 +116,8 @@ Let c be the minimum C-birth height and h the minimum D-pair height, with infini
 
 Thus o <= 7 is impossible in every minimum-height case, giving o >= 8. The new proof is recorded in [Agent 49's extension](im-results/eight-ordinary-obstruction-agent49.md). The earlier [A90 derivation](im-results/seven-ordinary-obstruction-agent90.md) remains the source for the analytic distance formulas and the c <= h case; its budget-six D-pair finite certificate is superseded by [MinDArm90Budget7.lean](sims/MinDArm90Budget7.lean) and [the reproduction script](sims/check_mindarm_budget7.sh).
 
+The remaining (o=8), (c\le h) mixed branch is reduced by the four-arm crossing rules to two necessary local profiles only: a (c=5) checkerboard of the words 10/01, or (c=7) with all four arms having word 1001. These are not graph realizations; diagonal-arm geodesics and global pentagon incidence remain unresolved.
+
 **Evidence boundary:** Lean kernel-checks the finite bit obstruction (standard propext only; no sorry or native_decide). The graph-to-arm-word reduction and its A80/A90 dependencies remain analytic and await independent review. This is a conditional partial theorem, not a solution of Etgar-Linial section 4(2), and does not increase the verified complete-solution count.
 
 ## Two-layer defect at diameter r+2 (A36, 2026-12-11)
