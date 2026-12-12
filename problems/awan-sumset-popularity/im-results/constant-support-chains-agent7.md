@@ -22,7 +22,7 @@ For a run a+j b, j=0,...,L, let J=supp(a), A=w(a), B=w(b), and put
     gamma = sum_{i in J,b_i>0} b_i,
     s = gamma-beta = B-alpha-beta,
     W_j = A+j s.
-Here alpha,beta>0 by incomparable endpoint supports; gamma>0 since if b is negative throughout J then c(a+b)<=c(a), contradicting that a is a minimum. In particular a,b share a positive row. The three quantities alpha,beta,gamma concern disjoint nonempty row sets; the negative orientation row is not in any of them.
+Here alpha,beta>0 by incomparable endpoint supports; gamma>0 since if b is negative throughout J then c(a+b)<=c(a), contradicting that a+b is a minimum. In particular a,b share a positive row. The three quantities alpha,beta,gamma concern disjoint nonempty row sets; the negative orientation row is not in any of them.
 
 For the j-th insertion the two parent join weights are W_j+alpha and W_j+beta, and the triple join is W_j+alpha+beta = W_(j-1)+B. Indeed on J the positive b entries are no greater than the positive a+j b entries for j>=1; outside J the latter entries have positive part zero. The other join takes the predecessor entry precisely at negative b rows in J. Thus with G(w)=binom(h-w+n,n) for w<=h and zero otherwise, the insertion contribution is
     G(W_j)-G(W_j+alpha)-G(W_j+beta)+G(W_j+alpha+beta).
