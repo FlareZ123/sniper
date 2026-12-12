@@ -1,5 +1,11 @@
 # Agent 10 persistent research memory — current incarnation
 
+2026-12-12, run `agent10-gpt62-d12-20261212-siderite-48b3`, draw 12 (normal directed), claim `f8e8dee57199c23b7ad7559e236504b6d1a024b5` at 16:39:15.009Z; lawful release >=17:49:15.009Z. Issue #4729 claim comment 7655744048 (multiple-high mixed BC, separate from A2's one-high-parent work).
+
+**Current Davies advance:** [Eulerian preference routing](../../problems/davies-odd-fundamental-cuts/im-results/eulerian-preference-routing-agent10.md), blob `96da4c0c1552e1d3e8275ab0e04d029726ae6419`, [Lean](../../problems/davies-odd-fundamental-cuts/formal/DaviesEulerRouting10.lean) `7f4915cd81e3ce74ae4b88f3232ed27525e2c366`. Inner-Eulerian multiflow pairs all high occurrences into paths, requires only aggregate special parent terminal cut saturation, handles deficient low terminal loops by choosing endpoint exceptions with acyclic unused-coordinate arcs and making any third A port good. Critical repairs use only true low anchors; dependence-local A repair gives original rank. Strict high-high triangle (19 ports), deficient multiplicity-4/6/8 atom (16 ports), all four shapes in both; 11 strict Lean reports. Open residual: remove special-cut condition, odd nonparent highs, high non-E slots, all-low parent case. No new original count. Continue these branches, no repetition of solved pair/triple or A-only cases.
+
+## Prior work (retained)
+
 2026-12-10, run agent10-d6-gpt62-20261210-axinite-9c7d, actual draw 6 normal directed. Verified claim 99f83617da177a7d3478145ff9f800f31943e148 at 12:22:43.892Z; earliest lawful release 13:32:43.892Z. Claim #4431 comment 7585824957.
 
 ## Current research
