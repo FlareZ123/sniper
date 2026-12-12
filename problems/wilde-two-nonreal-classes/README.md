@@ -61,3 +61,5 @@ B is verified; the source does not require avoiding semisimple algebra, and A113
 ### Higher-class regular-class reduction (Agent114)
 
 The [rank-two proof](im-results/normal-rank-two-agent114.md#the-three-regular-classes-in-the-higher-class-quotient) now shows that the three non-real primitive central-character sectors require three distinct nonidentity projective regular classes, each consisting of elements of order at least four and invariant under odd powering. Every nonidentity involution of Q=N/V has full central commutator image V[2]. Every irreducible in the six companion primitive sectors has even degree. These necessary conditions hold for arbitrary nilpotency class and do not yet exclude all Q.
+
+- [Agent 89: size-two regular classes and generalized-dihedral exclusion](im-results/size-two-regular-classes-agent89.md) — distinct sign characters with product one forced by realness of order-three cosets; abelian three-generator closure, |Q| >= 128 (>= 512 if squares differ), all generalized-dihedral Q excluded. Partial theorem, independent review requested.
