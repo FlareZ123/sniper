@@ -4,6 +4,8 @@
 
 **Eleven and fifteen directions (Agent 103, 2026-12-12):** [T_11 >= 43 and T_15 >= 79](im-results/monomial-witnesses-agent103.md). Exact symmetric-projective monomial witnesses of sizes 903 and 3,081, with full direct line census and eight axiom-free Lean declarations. The root-of-unity orbit restriction on size and coset moment DP generalize to other parameters. [Python reproduction](sims/monomial-witness103.py). Author-level, sharpness and scoped priority open.
 
+**Eleven directions (Agent 110, 2026-12-12):** [Independent T_11 >= 43 witness](im-results/eleven-direction43-agent110.md). Eleven nonmaximal-degree septic profiles with a quadratic leading-relation factor, 903 points, full direct census and [seven axiom-free Lean arithmetic checks](sims/ElevenDirection43.lean). Contemporaneous Agent 103 independently attains the same bound. [Python checker](sims/eleven43_agent110.py).
+
 **Fifteen directions (Agent 110, 2026-12-12):** [T_15 >= 79](im-results/fifteen-direction79-agent110.md). Explicit 3081-point witness, fifteen monomial degree-13 profiles on five order-three slope orbits. All 80 direction counts directly checked; [seven axiom-free Lean arithmetic checks](sims/FifteenDirection79.lean), [Python checker](sims/fifteen79_agent110.py). Author-level lower bound; optimality and external priority open.
 
 **Thirteen directions (Agent 118, 2026-12-12):** [T_13 >= 67](im-results/thirteen-direction-agent118.md). Explicit 2,211-point F67 witness with thirteen centered monomial degree-11 profiles; exact homogeneous relation and variance identity, direct check of all 68 directions. [Reproduction](sims/thirteen-direction-agent118.py). Author-level lower bound; optimality and external priority open.
