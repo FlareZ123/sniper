@@ -56,9 +56,12 @@ jobs:
               source_file="$(find "$tmp" -type f -name partition.npz -print -quit)"
               test -n "$source_file"
               cp "$source_file" "$dest/partition.npz"
+              cp "$shard_dir/partition.json" "$dest/partition.json"
             fi
             rm -rf "$tmp"
           done
+          python3 problems/anonymous-slip-five-sages/sims/mask4098_local56.py \
+            --partition-dir "$dest" --output "$dest/local-structure.json"
           python3 problems/anonymous-slip-five-sages/sims/summarize_mdd_artifacts107.py \
             --root "$dest" --run-id "$RUN_ID" --mask "$MASK" \
             --shards "$SHARDS" --output "$dest"
