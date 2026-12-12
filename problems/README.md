@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**508 open research dossiers · 205 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**509 open research dossiers · 205 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -693,6 +693,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Bloom–Kennedy–Quintas: simultaneous DDI graph and complement](bloom-ddi-complement/README.md) | Awaiting verification | There is an 11-vertex graph with both it and its complement distance-degree injective. Eleven is the minimum order. Explicit 28-edge witness; Lean 4.36.0-rc2 kernel certificate (no axioms), and complete finite search below order 11 using disjoint low/high pairs. [Record](../results/records/bloom-ddi-complement.md) |
 | [Huilgol–Rajeshwari–Ulla: arbitrary induced DDI embedding](huilgol-ddi-induced-embedding/README.md) | Awaiting verification | Every n-vertex finite simple graph, even disconnected, embeds as an induced subgraph of a connected DDI graph on (n+3)+3(n+3)(n+4)/2 vertices. Analytic proof: join a 3-clique, attach distinct pendant paths of lengths 3i, recover depth by the first layer of size >=3 and arm identity by separated endpoint exponents of the distance polynomial. [Record](../results/records/huilgol-ddi-induced-embedding.md) |
 | [Bloom–Kennedy–Quintas: DDS and K5-subdivision planarity](bloom-dds-k5-planarity/README.md) | Awaiting verification | A planar seven-vertex graph and a subdivision of K5 on seven vertices have identical distance-degree sequences. Seven is the minimum order. Analytic wheel-plus-two-ears versus K5 with two disjoint edges subdivided; equal profiles, and degree-sequence rigidity excludes orders <=6. Priority-sensitive 1983 paper not obtained. [Record](../results/records/bloom-dds-k5-planarity.md) |
+| [Halberstam–Quintas / Huilgol P46: regular DDI minimum order and diameter](halberstam-quintas-regular-ddi-minima/README.md) | Open for research | A62 exact cubic diameter 5, quartic order 17 and diameter 4 (simultaneous witness), 5-regular order<=20 diameter<=5. Analytic reductions plus exact finite enumeration, three Lean kernel witnesses; all-degree question open. |
 
 ## Supporting directories for already registered questions
 

@@ -103,3 +103,5 @@ Immutable lease claim 1198d0df3eb1331b68c6f5d9860a0bfb2ded8fcf at 2026-12-10T23:
   - `problems/huilgol-ddi-induced-embedding` — `3a08cb6c841ee8927c342e61ad30d6d5107c3f36`
   - `problems/bloom-dds-k5-planarity` — `a67fd1a7fee52dd8075a26d0e72403f7e9e9fe31`
   All pending two distinct nonauthor reviews and source/priority clearance. No verified count change.
+
+- 2026-12-12 05:59 UTC: exact partial resolution of regular DDI minima (Huilgol P46 / 2021 P2) in `problems/halberstam-quintas-regular-ddi-minima`: cubic minimum diameter 5 (published order lower bound 18, profile count/parity + 96,744 forced-block completions), quartic minimum order 17 and diameter 4 (exact distant-pair partition enumeration up to order 16; 37,192,100 completed graphs at order 16), 5-regular order<=20, diameter<=5. Three explicit witnesses kernel-checked in Lean with no axioms. Proof `ab7273a1a21fdc71afdc6d8eb01fb73aef230ac9`. All-degree original open, no candidate count increment. Review and priority pending.
