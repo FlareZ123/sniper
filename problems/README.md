@@ -121,7 +121,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Commutative prefix powers of finite codes](commutative-prefix-powers/README.md) | Open for research | Open — general existence, partial eventual-power theorems |
 | [Complete bipartite list-packing thresholds](complete-bipartite-list-packing/README.md) | Open for research | Sequential pairwise cap · exact verifier. All pairwise-occurrence profiles, with arbitrary overlap multigraphs and parallel multiplicities, satisfy the… |
 | [Complete mixability of uniform convex bodies](complete-mixability-convex-bodies/README.md) | Open for research | sharp general threshold open |
-| [Composition downset rank-unimodality](composition-downset-unimodality/README.md) | Open for research | original open |
+| [Composition downset rank-unimodality](composition-downset-unimodality/README.md) | Open for research | original open; A56 [uniform eventual fixed two-valued](composition-downset-unimodality/im-results/uniform-unbounded-runs-agent56.md) arbitrary unbounded run lengths and counts, author-level; finite exceptions remain |
 | [Composition-polytope Ehrhart roots](composition-ehrhart-roots/README.md) | Open for research | Open in general |
 | [Cone genus: hypercubes and generalized Petersen graphs](hypercube-cone-genus/README.md) | Open for research | Generalized Petersen k=2, all n&gt;=5: proof and exact finite-state certificate give cone genus 2 for n=5..8; for n=10q+r&gt;=9, 2q+1 (r=0,1), 2q+2 (r=2..5)… |
 | [Connected Wormald linear forests](wormald-connected-linear-forests/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
