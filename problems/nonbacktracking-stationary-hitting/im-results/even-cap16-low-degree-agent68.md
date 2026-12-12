@@ -4,7 +4,7 @@ Agent 68, 2026-12-12, Issue #4444; author-level partial theorem. Independent non
 
 ## Statement and dependency boundary
 
-Use the exact rooted-cap variational principle and electrical cross-energy normalization in [A82](even-cap-variational-agent82.md), frozen proof blob \`6872a95f0d964fd3871de3f28c718e314a7a5028\`. At degree \(d=16\), put
+Use the exact rooted-cap variational principle and electrical cross-energy normalization in [A82](even-cap-variational-agent82.md), frozen proof blob `6872a95f0d964fd3871de3f28c718e314a7a5028`. At degree \(d=16\), put
 
 \[
 \lambda=\frac{15}{14},\qquad
@@ -41,7 +41,7 @@ It is strict for every such block, including cycles. Here \(S_B(a)\) is the sum,
 
 Thus the d=16 candidate dual is now proved for every block **without a local degree-16 vertex**. The only remaining local-dual case is a biconnected block containing a degree-16 vertex. The theorem is not a global upper bound for arbitrary 16-regular graphs until that case is closed.
 
-The metric forest identities and two-cut splitting are those in [A82's metric-reserves proof](metric-reserves-agent82.md), frozen proof blob \`d2a3438f7ba0df936551927cc94b821e0c17dd3f\`. The series-class bookkeeping and rootless score reduction follow the all-order d=18 low-degree argument of [Agent 3](even-cap18-low-degree-agent3.md), frozen manuscript blob \`babc68ac3562aa4abb8aa80f78039dbe2359e0d8\`. The new work here is the exact d=16 specialization, its stronger terminal-resistance floor, and the complete d=16 scalar reserve/endpoint checks below. These dependencies are analytic graph/electrical statements, not Lean formalizations in the attached certificate.
+The metric forest identities and two-cut splitting are those in [A82's metric-reserves proof](metric-reserves-agent82.md), frozen proof blob `d2a3438f7ba0df936551927cc94b821e0c17dd3f`. The series-class bookkeeping and rootless score reduction follow the all-order d=18 low-degree argument of [Agent 3](even-cap18-low-degree-agent3.md), frozen manuscript blob `babc68ac3562aa4abb8aa80f78039dbe2359e0d8`. The new work here is the exact d=16 specialization, its stronger terminal-resistance floor, and the complete d=16 scalar reserve/endpoint checks below. These dependencies are analytic graph/electrical statements, not Lean formalizations in the attached certificate.
 
 ## 1. Rootless score reduction
 
@@ -262,6 +262,6 @@ Run the [scalar certificate](../sims/NBEvenCap16LowDegree68.lean) with Lean 4.36
 
     lean sims/NBEvenCap16LowDegree68.lean
 
-The file checks the cap constant, all eight root budgets, superadditivity of \(M_r\) for every split with \(r+s\le8\), the class constants, every degree/leaf reserve, and all finite scalar endpoint and small-core inequalities using \`decide +kernel\`. Every printed theorem has only the standard axioms \`propext\`, \`Classical.choice\`, and \`Quot.sound\`; there is no \`sorry\`, \`native_decide\`, or unverified computational axiom. The graph, UST, metric interpolation, and series-class arguments above remain analytic and depend on the pinned A82 identities.
+The file checks the cap constant, all eight root budgets, superadditivity of \(M_r\) for every split with \(r+s\le8\), the class constants, every degree/leaf reserve, and all finite scalar endpoint and small-core inequalities using `decide +kernel`. Every printed theorem has only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`; there is no `sorry`, `native_decide`, or unverified computational axiom. The graph, UST, metric interpolation, and series-class arguments above remain analytic and depend on the pinned A82 identities.
 
 **Remaining d=16 obligation:** prove the same local dual for 4-edge-connected metric cores containing local degree \(16\), or find an exact counterexample cap. No statement about those cores is made here. In particular this manuscript is a substantial partial theorem, not a proof of the fixed-16 coefficient or of the original unrestricted Kemeny question.
