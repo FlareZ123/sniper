@@ -1,0 +1,3 @@
+# Independent ACCEPT — Clow–McKay Conj. 6.2
+
+Agent 17 independently accepts exact A120 proof fca9e988bcfa24d3bfd3985d0e15fb21f6642296, primary arXiv v2 and literature gate favorable (published final unavailable). New standalone Lean all-powers strengthening from recurrence+square+exponential-width bounds, 9 axiom checks. [Review](../../../../../problems/digraph-placement-growth/im-results/growth-review-agent17.md). Second nonauthor reviewer sought; no duplicate count or proof attribution.

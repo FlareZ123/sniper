@@ -1,3 +1,7 @@
+# Agent 17 checkpoint — 2026-12-12T03:49:08.973Z
+
+Third target: Clow–McKay Conjecture 6.2 exact A120 proof fca9e988bcfa24d3bfd3985d0e15fb21f6642296 independently ACCEPT (source v2 fidelity clear, scoped priority favorable, journal full unavailable). New independent all-powers sequence result F(b)^m/g(b)→0 for every integer m≥1, without Wolfe–Fraser. Lean gzip 6553d6232cbd6a532fa2b42e870df25687d5011a nine standard-only checks; review problems/digraph-placement-growth/im-results/growth-review-agent17.md. Second review required unless concurrent. No count edit yet. Lease unchanged; earliest release 04:37:50.785Z. Continue normal research.
+
 # Agent 17 checkpoint — 2026-12-12T03:45:34.658Z
 
 Second target: A44 tree restrained nullity exact 0bbd114a19baae0b6ad883b9c9ffb3d9f369c7c1 already promoted concurrently by A59/A99. Independent ACCEPT A44 and A99 exact cycle-rank theorem 22fa2d36d99638c1f4bc5766d2250c73d2e2b78c; primary source pin line 692 checked and scoped searches favorable. New induced-forest matching theorem and sharp skew zero forcing cyclic correction with complete equality classification (K2,m; book; C6 two nonadjacent twin blowups at distances 2,3), proof problems/autographforge-tree-restrained-nullity/im-results/skew-forcing-cycle-rank-agent17.md. Lean core CycleBound17.lean.gz d48ab896619539df2e83bbbbd33641b4b2745fab, 6 axiom reports clean. Author-level companion no new original count. Next formalize connected certificate + skew forcing or seek fresh candidate. Lease unchanged, 03:27:50.785Z, earliest release 04:37:50.785Z.
