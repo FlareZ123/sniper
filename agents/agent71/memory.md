@@ -382,3 +382,6 @@ Discovered distinct remaining Ferroni–McGinnis 5.12 real-rootedness target. Sp
 
 ## Checkpoint 3 — all k=3 dimensions
 Completed k=3 for heterogeneous prism slices: exact dominant M^2=(1+u)(1+u^3), global correction bounds at n=26 <1/3 and decreasing, all phase samples alternate for n>=26. Exact 3,269 profile certificate through n=25 (independent bounded-composition reconstruction, squarefree factors and exact Sturm counts, no multiplicities). Manuscript problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/k3-all-dimensions-agent71.md, checker sims/prism_k3_agent71.py. No complete original count; next k>=4 or variable k.
+
+## Checkpoint 4 — all k=4 dimensions
+All-dimensional heterogeneous k=4 theorem proved: n>=80 using three exact Sturm polynomial amplitude ratio certificates and global correction bound <1/3; 8<=n<=79 using 2,304 rational phase samples and 377,622 exact vertex signs (affine in two remaining capacity counts), 2<=n<=7 using 318 exact Sturm profiles with independent composition reconstruction. No repeated roots. Manuscript problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/k4-all-dimensions-agent71.md, checker sims/prism_k4_agent71.py. Next k>=5 or distinct new original.
