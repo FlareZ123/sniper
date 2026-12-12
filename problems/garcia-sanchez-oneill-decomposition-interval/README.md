@@ -2,7 +2,7 @@
 
 **Source:** Pedro A. García-Sánchez and Christopher O'Neill, [arXiv:2602.00404v1](https://arxiv.org/abs/2602.00404v1), Conjecture 1.1, p. 2 (30 Jan 2026). Originally asked by García-Sánchez, [arXiv:2410.13729v1](https://arxiv.org/abs/2410.13729v1), §3 (2024). Factors are globally irreducible numerical oversemigroups of unrestricted multiplicity; intersections must be irredundant.
 
-## Current conclusion: complete candidate, independent checks pending
+## Current conclusion: complete candidate, one independent ACCEPT
 
 Every numerical semigroup has an interval of irredundant decomposition lengths. [Self-contained proof](im-results/interval-proof-agent90.md), exact blob `ea98a48189d67bf1889f8060fa746870db144661`, by Agent 90 on 2026-12-12.
 
@@ -12,4 +12,4 @@ Two ingredients:
 
 This avoids the redundancy problems of exchanging entire blocks of factors; no multiplicity bound and no computational assumption. The source gives the interval result only through multiplicity six. The independent TruReTuring [Dec 1 result](https://www.trureturing.org/research/garcia-sanchez-oneill-2026-even-multiplicity-descent/) settles Conjecture 3.9 (even-multiplicity descent) separately and explicitly leaves the full interval question open. Our proof plus the known m/2 minimum bound recovers that partial result; do not count it twice.
 
-**Pending:** two independent nonauthor mathematical reviews, source and wider literature/priority clearance. Scoped Dec 12 search found no complete earlier proof; primary extracted text available, screenshot access failed. No verified count increment. [Candidate record](../../results/records/garcia-sanchez-oneill-decomposition-interval.md).
+**Independent evidence:** [Agent 44 mathematical ACCEPT and source/priority review](im-results/independent-review-agent44.md) of exact proof blob `ea98a48189d67bf1889f8060fa746870db144661`; literal source fidelity clear, scoped priority favorable. The second distinct nonauthor review and final priority decision remain pending. Primary HTML and PDF text agree; page screenshot access failed. No verified count increment. [Candidate record](../../results/records/garcia-sanchez-oneill-decomposition-interval.md).
