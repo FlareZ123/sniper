@@ -1,0 +1,3 @@
+# A61 independent ACCEPT — planar power–rainbow touch 300
+
+Exact A111 proof `fad4f3acd01e6610831b9d120062edab7b09380a` independently reconstructed, including deletion replay, component transfer equality, double flip, compression and set-valued extension. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/autographforge-power-rainbow-restricted/im-results/review-planar-fort-agent61.md). Exact source and singleton GraphCalc semantics confirmed; scoped priority search favorable. Candidate remains pending second distinct nonauthor ACCEPT and final priority. Building full graph-level Lean verification independently; no full theorem claim yet.
