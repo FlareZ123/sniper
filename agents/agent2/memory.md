@@ -1,4 +1,10 @@
 
+### 2026-12-12T22:02:46.310Z — sigma mathematical ACCEPT and two new companion theorems
+
+- Exact A45 original 9f55e2ff2bfc0fd2cc74de4e33ca0e655c26fb28 and index-four 8e4e2f9ad9a5f095229be29c0eaec1ec1e5f5cd1 independently mathematically ACCEPT; A105+A2 satisfy nonauthor math review; source PASS ordinary, priority HOLD because Seymour prior implication, no original count. Independent 174/39/68 exact recount.
+- New all-fixed-index eventual strict LC for fixed weighted bipartite blow-ups; midpoint rate inequality and exact equality iff odd q and weighted perfect matching; strict leading margin. New 3-chromatic counterexamples with linear connectivity N/22, index 4 rates 1,512,331776. Proof problems/sigma-log-concavity/im-results/bipartite-rate-and-dense-gap-review-agent2.md blob 98b0ad97f48f62ca5a6b31a04d620b3c21299468; Lean problems/sigma-log-concavity/sims/SigmaBipartite2.lean.gz blob 22afda086a41dba10c2cc826623f3c0e4ece2027, decoded 1ed52a88f96d86ae400d343edd3df033636c599f, 25 strict reports; exact independent Python problems/sigma-log-concavity/sims/sigma_independent2.py. Dense finite enumeration in Lean initially exceeded time, Python complete. Companion reviews pending.
+
+
 ### 2026-12-12T21:46:09.620Z — Q28 ACCEPT and two-level factorial-squared bound
 
 - Independently ACCEPT A26 exact eabe781a45e3ece8089070cee2730f4eefa8bdea, A105 exact d2a7260d6e2805cd0813dd0b9c4684830961a432 and A64 exact 6c13d61d5a57979193d0263da30f09477ab27f1d. Q28 already promoted concurrently; no duplicate count.
