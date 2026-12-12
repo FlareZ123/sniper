@@ -1,7 +1,7 @@
 # Open problem portfolio
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**542 open research dossiers · 201 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**542 open research dossiers · 202 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -113,7 +113,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Asymmetric anchor-free graphs](asymmetric-anchor-free/README.md) | Open for research | original open |
 | [Asymmetric depth: sparse and even graphs (Jajcayová–Pastorek, arXiv:2612.05515v1 Q1/Q2)](asymmetric-depth-sparse-even/README.md) | Open for research | Full author proof, precise scope and prior-theorem dependencies. Q2 and the stronger companion theorems require their own independent reviews and priority… |
 | [Asymptotic list- and DP-critical density (Bradshaw §1.3)](dp-critical-density-limit/README.md) | Open for research | Open limit-one conjecture |
-| [Average eccentricity of Eulerian digraphs](eulerian-average-eccentricity/README.md) | Open for research | Conjecture 4.1 full candidate: avec <= 3n/(delta+2)+16 via maximal balanced clique separators and piecewise-linear layer quantiles (A37; [record](../results/records/eulerian-average-eccentricity-c41.md)). Bipartite Conjecture 5.1 remains open; two reviews and source/priority pending. |
+| [Average eccentricity of Eulerian digraphs](eulerian-average-eccentricity/README.md) | Awaiting verification | Both original conjectures have complete A37 proofs: general avec ≤ 3n/(δ+2)+16 ([4.1](../results/records/eulerian-average-eccentricity-c41.md)); bipartite δ≥3 avec ≤ 2n/(δ+1)+14 ([5.1](../results/records/eulerian-average-eccentricity-c51.md)). Two reviews and source/priority pending for each. |
 | [Awan — connected-partition truncation thresholds](awan-connected-partition-truncation/README.md) | Open for research | Open general threshold |
 | [Banana-tree gonality](banana-tree-gonality/README.md) | Open for research | Analytic partial family classification and algorithms |
 | [Binary plaquette periodic extreme points](binary-plaquette-periodic-extremes/README.md) | Open for research | Open original |
