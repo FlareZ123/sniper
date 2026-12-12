@@ -118,7 +118,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Boxed 2143 growth](boxed-2143-growth/README.md) | Open for research | Let A_n count permutations avoiding a 2143 subsequence whose bounding rectangle contains no other permutation point. The 2013 paper asks whether the… |
 | [Brannen reverse projection — facet threshold](brannen-facet-threshold/README.md) | Open for research | general n=4–8 open |
 | [Brownian lifetime near boundary](brownian-near-boundary-lifetime/README.md) | Open for research | all-distance uniform expansion, sharp transition and limiting profile, author-level |
-| [Cardon differential zero-strip contraction classification (Problem 6.1; Conj. 5.7)](cardon-zero-strip-contraction/README.md) | Open for research | Unresolved; see dossier for the current research direction. |
+| [Cardon differential zero-strip contraction classification (Problem 6.1; Conj. 5.7)](cardon-zero-strip-contraction/README.md) | Complete candidate | Uniform logarithmic curvature m>0 is necessary and sufficient; loss at least m/3 in squared width, all admissible inputs. Two independent reviews and priority pending. |
 | [Carton size and structural scramble bounds](scramble-carton-size/README.md) | Open for research | original open |
 | [Cayley-equivalence versus maximum refinement (CCEG Conj. 8.6)](cayley-equivalence-max-refinement/README.md) | Open for research | Open generally |
 | [Chain-pattern c-Wilf rigidity](chain-pattern-wilf-rigidity/README.md) | Open for research | general Nakamura/Rastegar conjecture open |
