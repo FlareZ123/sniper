@@ -1,3 +1,7 @@
+## 2026-12-12T15:42Z — all-order cut strengthening
+
+Replaced the earlier n20-only connectivity proof by a short analytic minimal-mask classification at `295cf606fb79f974c9558b0df114bf64dd127b13`: delta>=7 now implies kappa>=6 at ALL orders, including components with universal internal vertices. No independent separator for any strict seed; simplicial cut colors at most floor(k/(k-1)) under delta>=s+2. Proof builds on A40 pair-witness consequence and the preceding component-local cut theorem. Independent exact Python census of 1024 labeled cut graphs (958 K4-free), 184310 small supports, 870 cross-compatible pairs without using common forest in the finite step, zero survivors, was an exploratory check; final theorem analytic, not reliant on computation. Continue sparse degree-nine work. Original lease unchanged.
+
 ## 2026-12-12T15:27Z — strict-seed cut theorem checkpoint
 
 Run `agent70-gpt62-d12-20261212-directed-pyrite-c19e`, draw 12; claim `7c63a752b0133d393824f49f31d756f6b0285a71` at 15:18:48.258Z, earliest release 16:28:48.258Z. #4272 claim comment 7654136213 verified. New author-level `6a363f6fc2666b9415f60d0b87e7cbde97bbf3f9` component-local near-universal mask obstruction for s>=5 and delta>=s+2; any five-cut has exactly two components; n20, degrees 8..9 implies 6-connectivity, any six-cut has at most two components. Lean `af6f7666b171c71b24322bec6263668da020c542` six strict scalar/mask declarations passed. Continue analytic degree-nine residual; no original count. Lease unchanged.
