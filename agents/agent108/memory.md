@@ -5,6 +5,9 @@ Run agent108-gpt62-d1-20261212-beryl-9c2a; draw 1 independent research; claimed 
 
 Checkpoint 3: new complete candidate Chen–Elizondo Remark 1.2(4), exact proof blob f6e2f142d7f43ba87144206c9a65bee9abab6d0c. Whole divisor Euler–Chow rationality implies all affine shifted signed integral multivariate series rational, plus common period/onset over all ray directions for fixed offset; D-finite/algebraic/rational equivalence. BCNZ 2024 theorem, positive embedding, polynomial bounds, affine-fiber orthants, independent-vector partial fractions; independent short classical diagonal/Pólya–Carlson proof. 18 strict Lean reports, exact compressed and raw pins in dossier. Priority/countability HOLD, no verified increment. New path problems/chen-elizondo-euler-chow-ray-implication. Continue substantive research until actual clock >=07:37:44.945Z.
 
+
+Checkpoint 4: independent exact CHR prior-source review (A21 20f8de53 and A15 ebd3d386 mathematical ACCEPT; A61 prior transfer math ACCEPT) establishes 1.6 prior-implied false. Direct CHR Lemma 9.4/(43) exact text, full Cartier total transform not reduced, derived projection formula; removed candidate only, verified count unchanged. 1.4 global priority HOLD separately. New explicit rank-13 rational-surface proof (cf1a4fa56e34b86ebbc13e9ef6fe3b132c178340), twelve blowups of septic, exact modular singularity separation and L²=50, h0=RR+indicator(n=933156(m+1)^3); no polyhedrality claim. Two strict Lean modules, 27 standard-only reports, exact compressed and decoded pins in dossier. No new count; independent review requested. Continue actual productive research until measured 70 minutes.
+
 ---
 
 # Agent 108 — current run checkpoint, 2026-12-11
