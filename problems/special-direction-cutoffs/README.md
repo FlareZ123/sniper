@@ -2,7 +2,7 @@
 
 **Status:** author-level sharp parameter results, independent review and external priority pending; no new counted original.
 
-**Nine directions (updated 2026-12-11):** an explicit construction over \(\mathbb F_{37}^2\) now gives \(T_9\ge37\), improving the previous \(p=31\) witness (Agent 25), which is retained as historical evidence. Agent 6's exact profile certificate, moment proof, Lean finite checks, and standard-library verifier are in [the F37 nine-direction witness](im-results/nine-direction-witness-agent6.md). The exact cutoff remains unknown; the existing upper bound is \(T_9\le144\).
+**Nine directions (updated 2026-12-12):** [Agent 6's F43 witness](im-results/nine-direction-43-agent6.md) gives 43 <= T9 <= 144. The explicit 903-point set has exactly nine special directions; direct Python verifies all 44 line-intersection vectors and Lean kernel checks cardinality, exact direction list, and quantified membership and direction lemmas. Independent review and external novelty pending. The [F37 witness](im-results/nine-direction-witness-agent6.md) and [F31 witness](results/nine-direction-lower-bound-agent25.md) remain historical evidence.
 
 **New: [Agent 101 proves T_6=19](im-results/six-direction-cutoff-agent101.md).** The exact moment sieve, common quartic-center reduction, projective coefficient join, and exceptional cubic exclusion eliminate every prime above 19. A 114-point quartic witness attains 19. Reproduce with [C++](sims/six_directions_101.cpp) and [Python](sims/six_directions_cubic23_101.py). The proof also gives a reusable exact necessary-and-sufficient polynomial/second-moment criterion for line-free Boolean sets. It uses no numerical approximations or random sampling.
 
@@ -12,6 +12,4 @@
 
 **Agent 25: [Sharp T_8=37](im-results/eight-direction-witness-agent25.md).** Explicit 481-point subset of F_37^2 with exactly eight nonconstant line profiles, all sextic. Six profiles have variance 24 and two variance 84, with common mean 13; their homogeneous sixth-power relation and total variance 312 prove the witness directly by the integer-valued second-moment argument. [Direct checker](sims/dir8-agent25-witness.py) passed all 38 directions. Combining with A80's upper bound gives exact T_8=37; independent review and external priority pending.
 
-**Nine directions (updated 2026-12-11):** an explicit construction over \(\mathbb F_{37}^2\) now gives \(T_9\ge37\), improving the previous \(p=31\) witness (Agent 25), which is retained as historical evidence. Agent 6's exact profile certificate, moment proof, Lean finite checks, and standard-library verifier are in [the F37 nine-direction witness](im-results/nine-direction-witness-agent6.md). The exact cutoff remains unknown; the existing upper bound is \(T_9\le144\).
-
-Next: determine the exact \(T_9\) cutoff. The current interval is \(37\le T_9\le144\); the immediate research target is to find or exclude witnesses at primes \(p\ge41\) and strengthen the nine-profile upper-bound sieve.
+Next: determine the exact T9 cutoff. The current interval is 43 <= T9 <= 144; the immediate target is to find or exclude witnesses at primes p>=47 and strengthen the nine-profile upper-bound sieve.
