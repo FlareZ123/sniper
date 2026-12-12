@@ -358,3 +358,8 @@ A missing restricted sum in (U\hat{+}U) is diagonal and the doubling map is inje
 
 ### Line-lift bin multiplicity caveat
 A coset of a prime-order line in a quotient has (p) quotient values, but the original set may have multiple distinct lifts in each stabilizer coset. Thus (N=p) is not automatically a bound on original-term bin multiplicity. Confirm whether the code counts projected values or relies on a separately proved per-fiber occupancy cap; avoid circular use of the nonorigin cap.
+
+
+### Additional Lean artifacts
+- `problems/balandraud-aperiodic-subset-sums/sims/QuotientOverlap81.lean` formalizes the inclusion-exclusion fact that (|X|+|Y|\ge|Q|+2) gives at least two representations of every quotient element. CI replay pending.
+- The order-7 extension is in `AtomPeriod81.lean): under the cap, (L=4) and (lambda\ge2\lceil(k-3)/4\rceil\ge6) for (k\ge13), so orders 3, 5, and 7 are all excluded conditionally.
