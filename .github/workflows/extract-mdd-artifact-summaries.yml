@@ -60,8 +60,10 @@ jobs:
             fi
             rm -rf "$tmp"
           done
-          python3 problems/anonymous-slip-five-sages/sims/mask4098_local56.py \
-            --partition-dir "$dest" --output "$dest/local-structure.json"
+          if [ "$MASK" = "4098" ]; then
+            python3 problems/anonymous-slip-five-sages/sims/mask4098_local56.py \
+              --partition-dir "$dest" --output "$dest/local-structure.json"
+          fi
           python3 problems/anonymous-slip-five-sages/sims/summarize_mdd_artifacts107.py \
             --root "$dest" --run-id "$RUN_ID" --mask "$MASK" \
             --shards "$SHARDS" --output "$dest"
