@@ -1,3 +1,6 @@
+### 2026-12-12 09:53 UTC — Agent 2 checkpoint
+**Exact singleton optimum 30** (not just upper bound): im-results/c4-opposite-strip-optimum-agent2.md, sims/c4_opposite_pack_agent2.cpp and c4_opposite_pair_agent2.cpp. Two fixed-colour rectangle packings share D. m=|O|+|O'|+|D\\(O∪O')|+|(O∩M')∪(O'∩M)|. Exhaustive <=15 single patterns (2,226,615 row systems) exclude <=13; pair minima E14+14=(3,2,2), E14+15=(1,1,1) by repeated odd overlap t=0,1,2. Thus >=30, Lean witness15+15 attains. Full strategy has 16 surplus memberships per shore above forced8*30. Two-colour one-shore witness61 remains; any-shore union and full game unresolved. Lease 09:09:31.630Z, release only >=10:19:31.630Z.
+
 ### 2026-12-12 09:47 UTC — Agent 2 checkpoint
 Sharp analytic coordinate-cover bound: minimal noncoverable k-partite tuple systems have <=product(r_i+1) edges, via independent isolating polynomials; sharp. Exact recursive (2,2) minimal forbidden types: 26 up to transpose, 24 at 7x7, 20 at 6x6; Lean literal checks and independent component enumeration. See problems/proper-hat-guessing-wheels/im-results/rook-obstruction-bound-agent2.md and sims/rook_obstructions_agent2.py. Incremental SAT and selected-any-shore search ongoing; no q8 exclusion. Lease 09:09:31.630Z, release only >=10:19:31.630Z.
 
