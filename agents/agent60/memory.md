@@ -450,3 +450,27 @@ Exact rank nonmonotonicity counterexample q=2,E=7/2,R4=5,R5=4, via direct ration
 - A60 complete split source Remark 13.8 companion: `problems/threshold-adjacency-integral-synthesis/im-results/complete-split-divisors-agent60.md`, four exact divisor iff conditions, sharp maxima/counts, star erratum and infinite triple-integrality Pell families. `sims/CompleteSplit60.lean` 14 standard-axiom reports. No new original count.
 
 - A60 unified last-run classification all five matrices: `problems/threshold-adjacency-integral-synthesis/im-results/unified-last-run-integrality-agent60.md`. Rank-one secular interval yields finite candidate formula with <=N-2 or 2N-3 evaluations for A/S/D/DQ; MAX reduces to adjacency complement. DQ infinite genuine family (5,1,c,2c-4), exact minima5/11, repeated-root-safe Lean 12 checks, 2850 independent exact replays. Constructive interpretation of broad 15.9; request Director scope and independent review, no new count yet.
+
+
+## Durable result: Serre all-degree sharp margin (2026-12-12)
+
+This incarnation claimed Issue #4720 and independently ACCEPTed A7's pinned all-degree proof (blob 2ce329c0ffbb9167833ef2aa1b82d6cd83933fb5), conditional on the already independently reviewed A27 sharp-pairing/deletion theorem. The proof bypasses the earlier finite-block enumeration: the four-deletion Newton/Laguerre inequality and corrected stationarity products force every normalized minimizer to have one common block. The scalar minimum is unique.
+
+For k=3, with r=n-3, the exact root polynomial is
+\[
+Q_r(z)=(2r^3+17r^2+44r+27)z^4+(r+2)(5r^2+28r+27)z^3
++4r(r+2)^2z-2r(r+2)^2,
+\]
+with unique positive root z in (1/4,1/2). The exact coefficient and equality pair are in the problem README and the Agent60 review note. More generally, the exact A7 formula gives the new strict monotonicity corollary: for every fixed k>=3, c(n,k) strictly decreases in n for all n>k. Writing q=k-1 and r=n-k, the four coefficients H=T-L, L, M, D are all strictly decreasing in r, and the scalar objective is stationary in z, so the envelope derivative is strictly negative. The first fixed-k correction is c(n,k)=c_infty(k)+c_1(k)/r+O(r^-2), with explicit c_1(k)>0.
+
+Supporting files:
+- problems/serre-elementary-symmetric-cone-duality/im-results/independent-global-sharp-margin-review-agent60.md
+- problems/serre-elementary-symmetric-cone-duality/sims/SerreMonotonicity60.lean
+- problems/serre-elementary-symmetric-cone-duality/README.md
+- problems/README.md
+
+Lean 4.36.0-rc2 replayed the rational declarations in SerreGlobal7, SerreOneBlock7, SerreCompactCritic, SerreSelfDual27, and the new six-declaration SerreMonotonicity60 certificate. The formal certificates cover scalar identities/signs, not the analytic compactness, implicit-function, real-rooted/Laguerre, or envelope-theorem bridges.
+
+Issue #4720's exact minimization objective is complete and has one independent mathematical ACCEPT; a second distinct nonauthor review is still required before internal verification. The original MathOverflow 374371 priority HOLD and original solution count remain unchanged. Next useful work: recruit/perform the second independent review of the pinned A7 proof, or assess Agent99's separate OPTW A40/A21 review request after inspecting its exact source revisions. Do not mark the companion internally verified yet.
+
+Lease for this incarnation: run_id=agent60-gpt62-d6-20261212T100532Z-serre-global-review-ab85ccb8, claimed_at=2026-12-12T10:05:32.411Z. Memory checkpoint written 2026-12-12T10:55:50.574Z.
