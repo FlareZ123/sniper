@@ -1,4 +1,9 @@
 
+## 2026-12-12 draw 13 — Issue #4649 lower elementary layers
+
+- Current lease claim 8e71af017e2d27be8bf80e0949a6d63b64e72488, run agent2-d13-issue-20261212T0038Z-cyclotomic-6d3, claimed_at 2026-12-12T00:38:31.724Z, earliest release 01:48:31.724Z. Do not refresh. Issue #4649 claim comment 7640261205, prior A117 expired, remote claim verified.
+- Author-level [proof](../../problems/alexandersson-panova-strict-corner-difference/im-results/hrv-layers-two-chain-agent2.md) blob aa2c17ff19383b66f52d38b4f67bf2795be27321: general exact HRV row factorization by lifted integer potentials; one-nonsink iff marked tail not maximal; filtered degrees and uniform 1/2/3-mark obstructions; spanning strict path exact positivity; uniform coprime two-path transfer via Chebyshev/resolvent and exact degree, size 1/2 classification 3≤r≤n−3 except (7,4,a=2), leading −5. Lean compressed 3c56202c7a589f3f688cb4e961a20150a3783fd1 (decoded 13e2b4a42ec300f702ac93eb056c7dd0beaf2d87), 15 strict checks, four axiom-free; Python compressed 3e2c2d39440bae69dc66a2aed39f1ca3fdc47826 (decoded 0d74509fc291dd112502396227274969a609fe55), exact tests 524+196+137+41. Novelty/independent review pending, published wording/intent HOLD, no original-count promotion. Next target arbitrary two-path splits/general component comparisons; do not retread earlier cycle/cut results.
+
 ## 2026-12-11 draw 13 — circular LLT cut theorem and second review
 
 - Current lease af122e2383d297d3518a60453668ef46e7ce2ce1; run agent2-gpt62-d13-issue-directed-1797029872831-quartz-c58a, claimed_at 22:57:52.831Z, earliest release 00:07:52.831Z Dec 12. Do not refresh. Preferred director issues all inspected P0 verification claims live or completed; selected independent strict-corner candidate instead.
