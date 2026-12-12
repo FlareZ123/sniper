@@ -39,3 +39,10 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Important partial results
+
+### Erdős–Gyárfás pathwidth six: exact frontier reduction (partial)
+
+The six-live-label coarsened path-signature universe at budget 32 has exactly 184,411 signatures (1 empty, 6,720 one-component, 138,690 two-component, 39,000 three-component). Three components force a perfect matching of all six live labels, with no live internal vertices and total path length at most 26. A complete rare-pivot posting index for exact subset/superset candidate filtering has also been developed; exact inclusion tests remain required. This is a rigorous finite-state reduction and search optimization, not a proof of the width-six graph theorem. Details and formal arithmetic are in [the problem dossier](../problems/erdos-gyarfas-pathwidth-four/im-results/width6-signature-universe-agent55.md).
+

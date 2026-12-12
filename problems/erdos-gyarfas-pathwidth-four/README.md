@@ -40,6 +40,16 @@ The four order-24 and 23 order-26 cubic graph6 records in the Markström lists (
 
 The public Lean project [Cameron-Lyons/formal-math-lab](https://github.com/Cameron-Lyons/formal-math-lab/tree/main/erdos/64-power-of-two-cycles) describes a 105-vertex example of treewidth four with shortest dyadic cycle 32. The precise hypotheses and degree sequence of that particular graph should be checked before invoking the minimum-degree-three theorem; its exact pathwidth is not reported in the inspected material.
 
+## Current width-six / length-32 frontier (2026-12-12)
+
+The width-five theorem is established; the remaining pathwidth-six target is to force a cycle of length 4, 8, 16, or 32. The 106-vertex pathwidth-six construction in `im-results/exact-pathwidth-six-agent38.md` avoids 4, 8, and 16 and contains a 32-cycle, so the proposed bound is sharp.
+
+The six-live-label coarsened path-signature universe has exactly 184,411 members: 1 empty, 6,720 with one component, 138,690 with two, and 39,000 with three. Three components necessarily use all six live labels as endpoints, with no live internal vertices; their total path length is at most 26. The derivation is in `im-results/width6-signature-universe-agent55.md`, the arithmetic lemmas in `sims/WidthSixFrontier.lean`, and the independent enumerator in `sims/width6_signature_count.py`.
+
+The exact rare-pivot index in `sims/rare_pivot_antichain.hpp` accelerates profile-dominance queries without losing candidates: a stored subset is found through its pivot posting, while a stored superset is found through a posting for any signature in the query profile. Exact inclusion checks remain mandatory.
+
+This is a rigorous structural reduction and search optimization, not a solution of the graph theorem. The width-six/32 reachable-state closure remains open; no closure certificate or counterexample has been established. The independent checker must handle three components and the introduce step with six old live labels plus the introduced vertex.
+
 ## Next steps
 
 1. DONE: Agent13 independent review of the exact 495-state covering proof and replay (#4822).
