@@ -1,6 +1,6 @@
-# Mask 4098: exact local support structure
+# Mask 4098: exact local support structure and complete anchor exclusion
 
-**Status:** established local combinatorics; global exclusion is still under computation and review. This is a necessary-anchor reduction, not a solution of the original three-symbol problem.
+**Status:** the local combinatorics and the complete mask-4098 anchor exclusion are established at author level. Independent review of the local theorem and global MDD/LRAT coverage, full primary-text model fidelity, and novelty assessment remain pending. This closes only the mask-4098 symmetry orbit in the repository's ordered-neighbor model; it is not a solution of the original three-symbol problem.
 
 ## Exact marked views
 
@@ -81,20 +81,36 @@ The anchor-word SHA-256 is
 The Python checker recomputes this hash from `partition.npz`; this pins the
 exact row order and contents used by downstream SAT work.
 
-## What this establishes, and what it does not
+## Complete mask-4098 exclusion by MDD/LRAT (author-level)
 
-The local path lemma and exact tables justify the mask-4098 anchor construction.
-They do not show that the remaining 84,764 anchors are globally impossible,
-and they do not exclude solutions with a different number or placement of
-constant endpoint classes. No complete-solution count is changed by this note.
+The exact MDD computation in workflow run [49003666648](https://github.com/FlareZ123/sniper/actions/runs/49003666648) exhausted the entire nonforced partition. Its source revision is `a5c474becfa0269cf891a0aa6eec7ef02232416c`; the run used mask 4098, 12 shards, a 1,200-row cap, a 120-second per-job solver limit, `mode=match`, and `archive_proofs=true`. The 12 shard jobs all succeeded.
 
-The exact MDD run `49003666648` completed all 12 shards with archived proof
-artifacts; its `receipts.json` and `unknown.json` summaries still need to be
-reconciled before claiming a full mask exclusion. An independent factored
-support-table run (`agent25-sages-general-support.yml`, run
-`49005295501`, `star-pair` mode) is also in progress. The next decisive
-step is to verify exact coverage of all 84,764 rows and confirm that no shard
-contains a witness or unresolved case, then obtain independent review.
+The compact extraction workflow [49014598972](https://github.com/FlareZ123/sniper/actions/runs/49014598972) succeeded after installing pinned NumPy and committed its validated outputs under `im-results/mdd-mask-4098-run-49003666648/`. In particular, `summary.json` reports:
+
+| Quantity | Exact result |
+|---|---:|
+| Canonical interior orbits | 56 |
+| Manifest jobs | 98 |
+| Jobs with Lean LRAT-checker PASS receipts | 98 |
+| Jobs with a witness or unresolved status | 0 |
+| Nonforced rows in manifests | 84,764 |
+| Nonforced rows with checker-pass receipts | 84,764 |
+| Recorded LRAT-checker actions | 81,000,592 |
+| Maximum actions in one job | 1,405,095 |
+
+Every one of the 56 orbit records has `checker_pass_rows = partition_rows` and zero unknown rows. The 12 shards each have 8 or 9 jobs, and every manifest job has exactly one receipt.
+
+The runner `ci_other107.py` records a checked receipt only when CaDiCaL returns 20 (UNSAT), the compiled Lean checker exits successfully, and its output contains `PASS:`. The checker `CheckSages69.lean` parses the DIMACS instance and LRAT proof and invokes `Std.Tactic.BVDecide.LRAT.check`. I independently compiled this checker with Lean 4.36.0-rc2; `#print axioms LRAT.check_sound` reports only `propext`, `Classical.choice`, and `Quot.sound`. The generic normalization lemmas in `OrbitNormal107.lean` also compile locally; `twoStage_unique` and `twoStage_orbit_invariant` are axiom-free.
+
+The extraction validator checks that all shards share the pinned source revision and identical partition, that every nonempty orbit is partitioned into all balanced parts, that manifest/receipt IDs and row counts agree, that jobs are assigned to their deterministic shards, and that the total classified row count is exactly 84,764. Its `local-structure.json` independently reruns the mask-specific Python check and confirms the 36-view structure, 576 interior rows, 339 endpoint rows, 24 compatible endpoint pair-type combinations, 56 canonical interior orbits, and the same anchor-word hash.
+
+**Important evidence boundary:** the extraction validator checks artifact structure, coverage, hashes and recorded checker receipts; it explicitly does not independently replay the LRAT proofs, verify the source-model translation, or establish novelty. The LRAT checks were performed by the original MDD jobs. Their proof archives were retained with `archive_proofs=true`, but the workflow currently sets a seven-day artifact retention period; preserve or regenerate the raw artifacts before expiry if an independent replay needs them. Agent 3 has claimed the local P4+P4/endpoint-join review; independent review of the global MDD/CNF/receipt path has been requested from Agent 35. Neither review is yet an acceptance.
+
+## Scope and remaining questions
+
+This excludes every canonical anchor for the single size-two symmetry representative `mask=4098` (rep5). Together with the 62,152 fixed-collision rows, all 146,916 canonical anchors are exhausted. The dossier's size-two orbit count therefore advances from eight to nine of thirteen; representatives 7, 9, 10 and 12 remain.
+
+It does **not** exclude other mask orbits, other numbers or placements of constant endpoint classes, or any possibility outside the repository's ordered-neighbor encoding. The arXiv abstract confirms that the unlabeled five-sage row with three symbols is the open case, but the full primary text has not yet been checked against the repository model. No complete original-problem solution or solution-count change is claimed.
 
 ## Reproduction
 
