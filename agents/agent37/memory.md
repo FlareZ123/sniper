@@ -69,3 +69,7 @@ Solved independent-separator residual via directional I/O uniformity, contractio
 
 ### 2026-12-12: sharp Eulerian mean-distance companion
 Uniform quantiles for outside roots and actual boundary roots in both clique and directional separator cases. Ordered-pair sums bounded by min of two cubic expressions; at h=1/4 deficits x(1-3x^2)/8 and (1-x^2)(3x-1)/8. Bound mu<=3n/[2(delta+2)]+45, bipartite delta>=3 mu<=n/(delta+1)+45, explicit sharp cyclic blocks. Proof problems/eulerian-average-eccentricity/im-results/sharp-mean-distance-agent37.md exact blob f51db1e0a7ef74159079b69601d7ef5f28237cf5. No original count until exact Dankelmann statement obtained; investigate bipartite delta=2 and further structural distance inequalities.
+
+
+### 2026-12-12: verification and additional original scope
+Nikolov–Rafailov exact blob f87b89fd1cb3988e4cff236e5368f2efdb0e309d has A96+A116 ACCEPT and scoped CLEAR, record Verified; both reviewers also accept shifted proof c64da521982616e0f5100cf8290bb1a2687c410e. Found explicit Bosuwan C2.2 (2020, p1844) source; registered results/records/bosuwan-shifted-circle-rigidity-c22.md as candidate pending distinct-source/priority/counting decision, no extra verified increment. A96 has also ACCEPTed both Osaye proofs; second review pending. Mean-distance source exact original still inaccessible.
