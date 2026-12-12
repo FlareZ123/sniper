@@ -405,7 +405,11 @@ where \({d\brack e}_p\) is a Gaussian binomial coefficient. For \(V=V_1\oplus V_
 {m+n\brack e}_p
 =\sum_{i+j=e}p^{(m-i)j}{m\brack i}_p{n\brack j}_p.
 \]
-This is the \(q\)-Vandermonde identity, and it identifies the exact twist missing from ordinary multiplicativity. A viable odd-prime theory likely needs a Hall/quantum profile product that records these graph extensions.
+This is the \(q\)-Vandermonde identity, and it identifies the exact twist missing from ordinary multiplicativity. Equivalently, in the quantum plane with generators \(X,Y\) and relation \(YX=pXY\),
+\[
+Z_d=(X+Y)^d=\sum_{e=0}^d {d\brack e}_p X^eY^{d-e}.
+\]
+The complement dimension \(d-e\) is essential: forgetting it collapses the quantum product to the invalid ordinary profile multiplication. A viable odd-prime theory likely needs a Hall/quantum profile product that records these graph extensions.
 
 ## 8. Novelty, verification status, and next obligations
 
