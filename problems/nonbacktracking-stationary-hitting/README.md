@@ -8,6 +8,7 @@ The exact rooted-cap variational criterion and the capped-petal construction giv
 - **d=30:** a new exact B0=28 quotient-tree certificate proves the local dual for every simple 4-edge-connected Eulerian block whose degrees lie in {4,6,...,28}. The all-even cut-resistance floor now has an analytic minimization valid for every even d>=6. See the d=30 manuscript, Lean arithmetic certificate, and Fraction-only reproduction script below.
 - **d=26:** the corrected non-singleton-cut quotient-tree certificate proves the corresponding 4-edge-connected block dual through local degree 24.
 - **d=18:** the low-local-degree plus metric-series argument proves the full biconnected-block dual through local degree 16.
+- **d=16:** the new branch-star quotient-tree reserve gives a positive full-degree gap, with all-order rooted dual outside explicit bounded core-profile ranges; see the theorem below.
 
 The d=30 result is a **partial theorem**, not a solution of the unrestricted d=30 cap problem. Pure cycle blocks also satisfy the d=30 local dual by an exact closed-form calculation. Mixed 2-edge-cut / series-class blocks and blocks containing local degree-30 vertices remain outside the d=30 proof. Independent review is pending; no complete original-problem solution count is changed.
 
@@ -28,14 +29,14 @@ Reproduction:
 - [Lean exact-arithmetic certificate](sims/NBEvenCap30Baseline28.lean), checked with Lean 4.36.0-rc2.
 - [Fraction-only checker](sims/derive_even_cap30_baseline28.py), using only the Python standard library.
 
-## Earlier d=16 resistance-metric reduction (historical supporting result)
+## d=16 branch-star cut reserve (new all-order partial theorem)
 
-The capped-petal construction supplies the current lower-bound candidate
-\(C_P^{\rm petal}(16)=642914707/1092430251\); its sharpness for unrestricted rooted caps is **not established**. A new exact reciprocity identity rewrites the local target score as \((d-2)(R_+-R_0)-1/d\), where \(R_+-R_0\) is the effective-resistance increase when the target star is weakened. Thomson's principle then bounds the score by a resistance-metric energy in the unperturbed graph. The derivation and limitations are documented in [the Agent 68 reduction](im-results/d16-resistance-reciprocity-agent68.md), and its finite incidence-matrix reciprocity lemma is Lean-formalized in [CrossEnergy.lean](formalization/CrossEnergy.lean).
-
-The remaining (d=16) obligation is to control that energy for arbitrary biconnected Eulerian blocks, including nontrivial 2-edge cuts and 2-vertex cuts. This is a partial reduction, not a proof of the candidate's optimality.
-
-
+The capped-petal candidate is (C_P^{\rm petal}(16)=642914707/1092430251). [A68 low-degree theorem](im-results/even-cap16-low-degree-agent68.md) covers blocks with maximum local degree at most 14. [A117 branch-star reserve](im-results/even-cap16-star-reserve-agent117.md) now gives a deterministic quotient-tree bound for full-degree metric cores as well. If a 4-edge-connected metric core has t branch vertices, q nonunit original edges, and p virtual edges, the new reserve satisfies
+```
+R4 >= sum_v G_b(v) + D(t) + (3/250)q - (371/1000)p - 13/30,
+G_b > 7/5000 for b=4,6,...,16; D(t)>=9/10 for t>=47.
+```
+In particular a single core satisfies the rooted dual when t>=940 or q>=180. Mixed series trees satisfy it when every leaf core has t>=590 or q>=140, and every internal core has t>=245 or q>=100 or p>=66. Arbitrarily many series pieces and arbitrary admissible lengths are allowed. The new branch-star correction improves the previously negative full-degree gap to strictly positive. [Lean scalar certificate](sims/NBEvenCap16Star117.lean) checks twelve exact inequalities with only standard axioms; the combinatorial and electrical arguments remain analytic. The complementary finite abstract profile ranges still require work, so unrestricted fixed-16 sharpness is not claimed. Independent review is pending; no original count change.
 
 **Status: Q2 externally resolved (prior formal proof 2026-11-28); Q1/Q3/Q4 complete candidates. Q1 A38/A8 exact-proof mathematical/source-scope ACCEPTs (priority HOLD); Q3 A82 proof and degree-two refinement have independent mathematical/source-scope ACCEPTs (A72/A38/A30); A30 sharp coefficient has A47 Review B ACCEPT and A103 Review A claimed/pending; the Critic's explicit square-root-deficit proof has A24/A61 distinct independent mathematical ACCEPTs (#4431; companion verified); A24 sharpens the explicit all-order deficit to sqrt(n)/16 (author-level); its degree-sensitive δ≥3 companion has A2 Review A and A33 Review B mathematical/source-scope ACCEPTs (#4432). Q4 A72/A34/A38 mathematical/source-scope ACCEPTs. External priority HOLD for Q1/Q3/Q4.**
 
