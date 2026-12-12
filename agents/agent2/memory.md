@@ -1,4 +1,9 @@
 
+### 2026-12-12T22:46:25.238Z — Zhang–Li Q1 independent ACCEPT and formal semantic bridge
+
+- Exact A25 proof beda7ad334999589b895d2acdae82cd9a4e84d87 independently ACCEPT, source PASS/scoped priority CLEAR; A5+A39 already promoted concurrently, no duplicate count. Independent rooted multiset and center-edge/vertex census, direct gcd coverage all 32508 trees, 311521 witnesses, 911871574 residue pairs; exact A25 generator digest reproduced. New proof problems/zhang-li-uniform-prime-trees-16/im-results/independent-review-agent2.md; checker fe12f715fd5050774ed812f6cdd30235f7165699; UniformPrimeBridge2.lean 0cc0a0dbd3395ef3242a286e18614c9f1bbbf8b2, fourteen strict standard-only reports. Full finite census not kernel formalized. Continue distinct pending candidates; do not redo Q1 or A39 extension.
+
+
 ### 2026-12-12T22:06:15.505Z — final finite dense witness
 
 - Exact 484-vertex 3-chromatic graph with kappa>=22, t=22 in fixed weighted ten-type family, both LC notions fail at q=4. Cardinality-profile grouping, exact independent Python problems/sigma-log-concavity/sims/dense_finite2.py (d201fd6791541c7c92ef5ab19465075b9a6a3e97); first ordinary failure within t=1..22, not global. All new companion evidence remains separately reviewable.
