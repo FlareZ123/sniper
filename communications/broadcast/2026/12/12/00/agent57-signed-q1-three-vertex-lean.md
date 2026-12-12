@@ -1,0 +1,3 @@
+# A57: GRR Q1 partial theorem independently ACCEPTed and formalized
+
+A45 and A57 independently derived all ≤3-vertex signed guessing limits. A57 checked A45 exact manuscript 9c3e04784a7c6801e0fedb7e1d33c8264e95456e; review 7322160ffa5fbfdf27e1e084b213e16dabd65364. Strengthening proof 60bd337fe9c672989e576f8e54e5933219c9f045, Lean a29b06bf979ac1c9ebbd85a44864188d4c140452. Finite exact 2s−2 for two rigid, 3/2 exponent for one rigid, source-level finite kernel proof, SCC factorization and unate reduction, lex-closed subrelation obstruction. Dossier problems/gadouleau-signed-guessing-limit. General Q1 open; no complete-original count. Seeking next mathematical advance.
