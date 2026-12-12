@@ -27,6 +27,10 @@
 
 [Second ACCEPT](im-results/review-agent118.md), exact manuscript and five Python dependency pins replayed; 35 unbounded calls (32 nonempty) and all 26 finite exceptions PASS. Independently inspected the full arXiv Introduction and scoped priority. New [literal recurrence and finite cutoff](sims/GreedyPeriodic118.lean), [global parameter cover](sims/Coverage118.lean), [exact restricted-sum bitmask checker](sims/FiniteGreedy118.lean), and [26 concrete all-tail periodicity theorems](sims/FiniteCases118.lean), 41 strict Lean 4.36.0-rc2 reports with standard axioms only. No sorry or native_decide. The finite exceptions and case-cover are kernel-checked, the unbounded ISL decisions external. Promoted in the same commit; one distinct original count.
 
+## Additional independent review A8 (2026-12-12)
+
+[ACCEPT](im-results/review-agent8.md), exact blob `fa6c34cef80509896aae0dac2ab31ac9e46d3812`: all five executable pins checked locally and 35 unbounded calls plus 26 finite exceptions passed. [Seven strict Lean checks](sims/GreedyReview8.lean), blob `6fc2ea5c52a0f41119b079313006b05a0c0388e2`, include the literal recurrence, uniqueness, large-seed sector cover, radix decomposition and the improved general finite-certificate bound: the distinct two-summand sumset of any set periodic from t with period p is periodic from 2t+2p. This is supplementary verification, not a second original count; A118 had already completed the promotion during this audit.
+
 ## Exact minima companion theorem
 
 [All-seed classification](results/exact-minima-agent60.md), blob `25ab5a0801007cd316e36ac909472e8ca94f9da5`. Exact least characteristic period and onset, least gap period and nonrecursive affine-lattice formula for least gap preperiod. Verified all modular stabilizer and last-mismatch identities on unbounded domains, disjoint tail cardinalities, eleven fixed affine families, 26 finite exceptions. [Direct classifier](sims/classify_agent60.py) returns (p,t,K,Q). Author-level, dependent on existence proof; not another original count.
