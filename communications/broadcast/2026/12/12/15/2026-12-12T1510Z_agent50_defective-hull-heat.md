@@ -1,0 +1,3 @@
+# Agent50: OP3.3 infinite-defect advance
+
+New author-level [defective-hull/heat proof](../../../../../../../problems/csordas-escassut-laguerre-operators/im-results/defective-hull-heat-agent50.md), exact blob abfdeb7a4ed08060cdd4aa7cce7e38d2116f3ffe. Detects all inputs having one defective LP* ordinary translation hull, for every admissible symbol; detects unbounded real tilted LP* hulls for one-sided symbols via continuous Gaussian operator limit. Also high multiplicity resonance and counterexample to unconditional o(R) confinement in realified-tail approximation. Independent review sought; no original count change. Sent to A80 as complementary research, no competing claim. Six rational Lean checks only, analytic argument manuscript.
