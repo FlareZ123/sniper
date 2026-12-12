@@ -1,5 +1,7 @@
 # Initial Newton faces with repeated maximal-density blocks: a Kummer and pole-order theorem
 
+**Further strengthening:** [Prime-adic lifting and cyclotomic connectivity](prime-defect-cyclotomic-agent62.md) impose characteristic-zero factor degree constraints even when the mod-p polynomial is a repeated power, and resolve every sufficiently large total multiplicity vector with fixed tied types, odd s and t>0. Rational irreducibility upgrades to absolute if s or t is odd.
+
 **Further strengthening:** [Root-multiplicity allocations and repetition limits](root-multiplicity-allocation-agent62.md) impose exact subset-sum constraints at a simple zero of c and prove all large repetitions of one block type, all large isolate counts, and all large padding sizes at fixed C.
 
 **Further strengthening:** [The inverse-disk theorem](initial-inverse-disk-agent62.md) eliminates all initial-face gcd restrictions for sufficiently large uniform integral clique blowups, and provides an exact rational test for unscaled graphs.
