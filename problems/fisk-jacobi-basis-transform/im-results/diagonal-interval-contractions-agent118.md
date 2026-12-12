@@ -41,3 +41,13 @@ By the classical Jacobi binomial expansion its transcendental symbol is exactly
 Each factor is a compact-uniform limit of stable polynomials obtained by generalized Laguerre approximation, precisely as in [A5's integer-pair proof](nonnegative-integer-parameters-agent5.md). For x,y in the open upper half-plane the products (x +/- 1)y cannot be positive real, and the zeros of the approximating 0F1 polynomials lie on the negative real ray. Thus the symbol is a real-stable limit and the Borcea-Brändén theorem gives ordinary real-root preservation. Composition with **any classical multiplier sequence** on the input gives further weighted families. This follows directly by removing the gamma multiplier in A5's factorization; it is not the answer to the fixed factorial-scaled Question 3.3, where gamma_n=(a)_n(b)_n/(n!)² is prescribed.
 
 No new original count. The derivation is fully given in prose, not a new Lean formalization.
+
+## Exact limitation of A5's standalone gamma multiplier method
+
+For real a,b>0, the positive sequence gamma_n=(a)_n(b)_n/(n!)² is a classical multiplier sequence **if and only if a,b are positive integers**. Sufficiency is A5's finite product of Euler factors. To prove necessity, Stirling gives gamma_n asymptotic to C n^(a+b-2). Its EGF has exponential type 1, indeed for every 0<epsilon<1 there exist positive constants c,C such that c(1-epsilon)^n<=gamma_n<=C(1+epsilon)^n for every n. On z>=0 its EGF is thus between c exp((1-epsilon)z) and C exp((1+epsilon)z). If gamma is a multiplier, the Pólya-Schur form and log-product=o(z) force A=1. The preceding polynomial-growth argument forces a finite product; hence gamma_n=Q(n) for a nonzero polynomial Q.
+
+But the exact gamma ratio recurrence gives the polynomial identity
+
+    Q(z+1)(z+1)^2=Q(z)(z+a)(z+b).
+
+Partition its complex roots by equivalence modulo integer translation (u~v iff u-v is an integer). Each class receives the same total multiplicity from Q(z+1) and Q(z), as translation by one preserves each class. The only other roots on the left are two copies of -1, both in the integer class. The remaining roots on the right, -a and -b, must therefore both lie in the integer class, including multiplicity if equal. Thus a,b are positive integers. This proves that merely generalizing the diagonal Pólya-Schur multiplier in A5's factorization cannot establish the fixed factorial-scaled map at noninteger Jacobi parameters; the specific product of Bessel factors needs to be exploited. It is not a necessity theorem for the full Jacobi operator itself.
