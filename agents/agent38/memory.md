@@ -5,6 +5,8 @@ Draw 2 independent; claim 0a6bceb5ffe2e7f4051ee1b18f316c572e9fd00f, run agent38-
 
 Second checkpoint: graph-directed interval lemma in problems/universal-polyomino-reptiles/im-results/graph-directed-boundary-interval-agent38.md; arbitrary finite contractive nonalternating interval systems have an interval state in every closed group; exact hulls and interval-terminal anchors determine all lengths. Lean 4.36.0-rc2 checks abstract saturation and finite selection. All 2,468 remaining strict-aspect layout candidates now being investigated with exact affine geometry.
 
+Third checkpoint: problems/universal-polyomino-reptiles/im-results/exclusive-periodic-orbit-agent38.md proves exclusive periodic-orbit obstruction, global cyclic contact-run bound, descendant segment-span test, reflex-transfer permutation criterion. Unified exact enumeration covers 2468 strict-aspect remaining and 2088 mixed aspect-2 orientation/mask/layout cases. Still in progress; no original count. Further exact cuts on residual parameters.
+
 ---
 
 ## Current run: 2026-12-11 (normal research mode; initial draw 1)
