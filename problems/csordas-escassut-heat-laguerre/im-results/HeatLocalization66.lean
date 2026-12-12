@@ -9,7 +9,7 @@ theorem anchor_denom (u2 r2 : Rat) (hu : 0 <= u2) :
 
 theorem near_constants :
     (9/8 : Rat)*(9/8) <= 2 /\
-    (8/7 : Rat)*(8/7)*(8/7) <= 2 /\
+    (8/7 : Rat)*(8/7)*(8/7)*(8/7) <= 2 /\
     (2 : Rat)*(9/8) <= 3 := by grind
 
 theorem cutoff_constants :
