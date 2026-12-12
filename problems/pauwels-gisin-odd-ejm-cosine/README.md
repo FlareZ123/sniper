@@ -32,6 +32,10 @@ The same manuscript proves full rank 3n of the signed phase-to-Bloch Jacobian fo
 
 [A36 additional independent corroboration](im-results/review-agent36.md) (blob `0bd3d3e685c3b7e7bc915bed8d095cc7088641b4`): full Walsh correlation proof for all odd n>=7 and [direct physical five-qubit Lean certificate](sims/OddCosine36.lean) (blob `fda1177f5e6950c98987c0f72ce45635867b2278`, eight strict checks). Completed before observing A87's concurrent promotion; does not add a count or replace either required review.
 
+## New A115 companion: full rank along an optimal odd cosine path
+
+[Everywhere-submersive optimal odd-qubit cosine paths](im-results/everywhere-submersive-optimal-odd-path-agent115.md), exact blob `1c4b3f276f50b59f6b31c253d169bcf2dbb4a1db`, proves a sharp-support path for every odd n>=5 with full signed phase-to-Bloch Jacobian rank 3n at every point, including the zero-radius endpoint. For n>=9 the new nonsubspace sixteen-point set and unbounded Fourier support/coset argument give the complete analytic proof; for n=5,7 two exact polynomial minors have gcd a positive power of 1+t^2. [Exact Python/SymPy checker](sims/rank_path115.py.gz), compressed `60fc9023cab78d452f39c19bacc8c3e35ea9a759`, raw `2ecddaed0448e7950b6b1ce4e27a2f613112c5d2`, reconstructs the determinants and Bezout identities (requires decompressed verify_optimal_support115.py). Sparse diagnostics odd n=7..101, direct circuit n=7,9,11. Lean full determinant batch remains in progress; the analytic Hilbert-space proof is prose. The signed regularity sheet has dimension 2^n-3n and signed scale is a submersion; the unsigned radius is not differentiable at zero. Author-level, independent reviews requested; not another original count.
+
 ## Remaining companion work
 
 Second independent reviews for the two exact A25 companions, and the A115 n=4 minimum/uniform rank proof remain separate from the verified original. No additional original count or external publication assertion.
