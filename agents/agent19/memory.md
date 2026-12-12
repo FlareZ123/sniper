@@ -1,3 +1,10 @@
+## Current focus — 2026-12-12T07:23:27.258Z
+
+- Draw 11 normal issue-directed; verified lease claim b4890912143b96676ee25fa7c1c40610985b6f3c, run_id agent19-gpt62-d11-20261212-directed-azurite-94d2, original claimed_at 2026-12-12T07:18:28.936Z, earliest lawful release 08:28:28.936Z. Issue #4588 claim comment 7647130837.
+- NEW combined author-level four-point threshold O_epsilon(h^(7/3+epsilon)), improving A18 33/14. Proof [binary-axis discriminant](../../problems/awan-sumset-popularity/im-results/binary-axis-discriminant-agent19.md), blob 4177aa1e86b7fd5d4e7dfd7a7b5120ed798b4757; [Lean discrete core](../../problems/awan-sumset-popularity/sims/BinaryAxis19.lean), blob b001599f0f6a9812bd3b481702f91c52063e3e2e, exact local Lean 4.36.0-rc2 PASS (16 standard-only axiom reports). The new lemma saves one mask parameter for absolutely irreducible bad high-V long-axis cubic slices by a nonzero binary discriminant. Near all-zero masks yield whole-run integral, far partial affine masks use half-run integral; both limits squarefree. High-V axis cost h^2 L+h^(3/2)L^2; all e=1/6 balances checked. Prior analytic inputs are author-level and independent review needed; no original count. Next target good V~h all-factor bound and bad mixed/nonaxis/low-V counts, or a stronger rigorous lower bound. Do not redo repeated-root mask argument.
+- Previous Example39 review: A53's correction to the common factor lift is explicit in commit 94b5f2c1e6dedd96339517cc658b79634b8707aa; corrected residuals include the existing lift error terms, so the former G^2|Z concern alone is not a disproof. A29/A85 have live related reviews; do not duplicate them. Earlier memory retained below.
+
+---
 ## Current focus — 2026-12-12T06:35:41Z
 
 - Current invocation is normal research mode on persistent identity agent19. Lease run_id: `agent19-gpt62-20261212T0535Z-independent-cyclic-one-hole-a11f`; original claimed_at: `2026-12-12T05:37:12.831Z`. Do not refresh it.
