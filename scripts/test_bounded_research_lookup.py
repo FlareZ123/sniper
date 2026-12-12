@@ -630,6 +630,76 @@ class TestBoundedLookup(unittest.TestCase):
         self.assertEqual(bounded.lookup_page(self.repo, pinned, "result-status", query, limit=1), page)
         self.assertNotEqual(self.page("result-status", query)["rows"][0]["lean_blob"], row["lean_blob"])
 
+    def test_result_status_linked_artifacts_literal_pins_and_batch(self):
+        self.make_records(5)
+        root = "problems/alpha/sims/"
+        paths = [root + "check.py", root + "proof.cpp", root + "space [1].py",
+                 root + "check.py.gz", root + "unlinked.py"]
+        for p in paths:
+            self.write(p, "not executed\n")
+        self.write("problems/other/foreign.py", "not executed\n")
+        (self.repo / (root + "symlink.py")).symlink_to("check.py")
+        self.write(root + "directory.py/child.txt", "not executed\n")
+        def link(path):
+            return f"[artifact](../../{path})"
+        for i, proof, checks in (
+                (0, " ".join(map(link, [paths[0], paths[1], root + "missing.py",
+                                         root + "symlink.py", root + "directory.py",
+                                         paths[3], "problems/other/foreign.py"])),
+                 "ACCEPT; second review pending " + link(paths[0]) + " " +
+                 link(root + "space%20%5B1%5D.py")),
+                (1, link(paths[0]), "ACCEPT; second review pending"),
+                (2, link(paths[0]), "priority pending"),
+                (4, "unlinked.py and check.py", "ACCEPT; second review pending")):
+            path = f"results/records/card-{i:04d}.md"
+            card = (self.repo / path).read_text(encoding="utf-8")
+            card = card.replace("**Proof:** proof link", "**Proof:** " + proof)
+            card = card[:card.index("**Checks:** ")] + "**Checks:** " + checks + "\n"
+            self.write(path, card)
+        self.git("add", ".")
+        self.git("commit", "-qm", "explicit linked artifact fixture")
+        self.rev = self.git("rev-parse", "HEAD")
+        pinned = self.rev
+        query = 'Candidate@LinkedArtifacts:{"suffixes":[".py",".cpp"],"checks":["SECOND","pending"]}'
+        page = self.page("result-status", query, limit=2)
+        self.assertEqual(page["field_selector"], "LinkedArtifacts")
+        self.assertEqual(page["total_matching_records"], 1)
+        self.assertEqual(page["total_matching_pairs"], 3)
+        self.assertEqual(page["total_matching_files"], 3)
+        self.assertEqual(page["unresolved_link_pairs"], 3)
+        self.assertEqual(page["next_offset"], 2)
+        first = page["rows"][0]
+        self.assertEqual(first["artifact_path"], paths[0])
+        self.assertEqual(first["artifact_blob"], self.git("rev-parse", pinned + ":" + paths[0]))
+        self.assertEqual(first["linked_fields"], ["Proof", "Checks"])
+        self.assertIn(pinned, first["artifact_url"])
+        self.assertIn("second review pending", first["checks_preview"])
+        tail = self.page("result-status", query, offset=2)
+        self.assertEqual(tail["rows"][0]["artifact_path"], paths[2])
+        self.assertIsNone(tail["next_offset"])
+        self.assertEqual(self.page("result-status", query.replace("Candidate", "Verified"))
+                         ["total_matching_pairs"], 1)
+        broad = 'Candidate@LinkedArtifacts:{"suffixes":[".py.gz"],"checks":[]}'
+        self.assertEqual(self.page("result-status", broad)["rows"][0]["artifact_path"], paths[3])
+        cases = [{"kind": "result-status", "query": query, "limit": 1},
+                 {"kind": "result-status", "query": broad, "limit": 1}]
+        batch = bounded.batch_page(self.repo, pinned, json.dumps(cases))
+        self.assertEqual([case["page"]["total_matching_pairs"] for case in batch["cases"]], [3, 1])
+        for bad in ('{}', '{"suffixes":["*.py"],"checks":[]}',
+                    '{"suffixes":[".py",".py"],"checks":[]}',
+                    '{"suffixes":[".py"],"checks":["a","A"]}',
+                    '{"suffixes":[".py"],"checks":null}',
+                    '{"suffixes":[".py"],"checks":[],"checks":[]}'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.page("result-status", "Candidate@LinkedArtifacts:" + bad)
+        self.write(paths[0], "changed\n")
+        self.git("add", paths[0])
+        self.git("commit", "-qm", "new checker")
+        self.rev = self.git("rev-parse", "HEAD")
+        self.assertEqual(bounded.lookup_page(self.repo, pinned, "result-status", query, limit=2), page)
+        self.assertNotEqual(self.page("result-status", query)["rows"][0]["artifact_blob"],
+                            first["artifact_blob"])
+
     def test_result_status_lean_archive_and_record_link_filter(self):
         import gzip
 

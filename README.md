@@ -124,6 +124,8 @@ For a pinned offline snapshot, run the [read-only reading edition workflow](http
 
 [Exact proof revision delta](docs/research-lookup.md#inspect-a-reviewed-to-current-text-revision-without-rereading-unchanged-lines): compare two immutable hash-checked text blobs and inspect only changed spans as a review handoff aid, without repinning or transferring a verdict.
 
+[Exact linked computational artifacts](docs/research-lookup.md#discover-exact-linked-computational-artifacts-for-reviews): locate revision-pinned Python, C++, SAT and other linked artifacts with literal same-record Checks filters before selecting an independent replay.
+
 ## Formal verification replay
 
 [Reproduction guide](docs/reproduction.md#formal-verification-replay): replay tracked Lean sources with pinned versions, logs, source hashes and checkpointed manifests. A pass establishes elaboration at the recorded configuration, not mathematical completeness, novelty or approved axiom dependencies.

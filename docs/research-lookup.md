@@ -193,6 +193,15 @@ Example batch, with direct review leads and a compressed-archive check:
 
 For a promising plain row, inspect the manuscript and Lean declaration, then use the existing [exact target dependency planner and strict statement audit](reproduction.md#automatic-dependency-closure-from-a-single-exact-target) with the returned commit/path/blob. For gzip rows use the [standalone named/strict/inventory gzip audit](reproduction.md#exact-pinned-gzip-lean-sources-single-standalone-audit), with the tracked archive blob, not a decoded pin; the independent batch audit accepts the same archive pins, while the dependent multi-module audit does not accept compressed paths. A finite arithmetic bridge or helper lemma is not a formalization of the full open problem. File existence, a local link, or a successful Lean run does not establish original-statement fidelity, approved axioms, independent review, or novelty. No review or count is changed by this read-only lookup.
 
+
+### Discover exact linked computational artifacts for reviews
+
+Use the existing bounded `result-status` lookup with `Candidate@LinkedArtifacts:{"suffixes":[".py",".cpp"],"checks":["second","pending"]}`. Select 1–8 distinct lowercase literal extensions (including compound ones such as `.lean.gz`, `.cnf.gz` or `.tar.gz`) and 0–8 distinct case-insensitive literal Checks phrases; every phrase must match the same record. An empty `checks` array selects without a Checks filter. `Verified` works identically. The whole query is limited to 200 characters. No regex or glob patterns are accepted.
+
+Each row contains the exact record and artifact blob, revision-pinned URLs, linked fields and a bounded Checks preview. Results include only explicitly linked ordinary tracked files inside that record's own dossier; no filename mentions, external URLs, shared paths, symlinks, or recursive manuscript traversal. Missing and nonordinary links are counted separately with up to five examples. Literal Git tree pathspecs and a shared per-batch metadata cache avoid scanning the whole dossier or fetching artifact bodies. The 20,000-pair bound fails rather than silently truncating. Page using the same revision, query, and `next_offset`.
+
+For runnable Python checker leads, inspect the proof, exact checker and required arguments/data before using the [pinned Python certificate replay](reproduction.md#pinned-python-certificate-replay-shared-ci); use the returned artifact blob at the returned revision. Do not treat a file extension, link, or keyword intersection as a valid replay command, a complete certificate, reviewed revision, proof verdict, or actual outstanding review. This is read-only navigation with no research gate or status change.
+
 [Archived catalog review and overlap tools](https://github.com/FlareZ123/sniper/blob/c42b82b4b055bbfdbaa92e3b62843de8a421db2d/docs/research-lookup.md#candidate-review-leads-without-a-known-problem-slug) still apply to snapshots with those catalogs. They do not describe the live queue.
 
 ## Proof revision checks

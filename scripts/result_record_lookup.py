@@ -45,6 +45,34 @@ def checks_any_literals(term: str, *, selector: str = "ChecksAny", minimum: int 
     return values
 
 
+def linked_artifact_options(term: str) -> tuple[list[str], list[str]]:
+    """Parse bounded, literal suffixes and an optional Checks conjunction."""
+    def unique_keys(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate LinkedArtifacts key")
+            obj[key] = value
+        return obj
+
+    try:
+        value = json.loads(term, object_pairs_hook=unique_keys)
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("LinkedArtifacts requires a JSON object with suffixes and checks") from exc
+    if not isinstance(value, dict) or set(value) != {"suffixes", "checks"}:
+        raise ValueError("LinkedArtifacts requires exactly suffixes and checks")
+    suffixes = value["suffixes"]
+    if (not isinstance(suffixes, list) or not 1 <= len(suffixes) <= 8
+            or any(not isinstance(s, str) or not re.fullmatch(r"(?:\.[a-z0-9]{1,12}){1,3}", s)
+                   for s in suffixes)
+            or len(set(suffixes)) != len(suffixes)):
+        raise ValueError("LinkedArtifacts suffixes must be 1..8 distinct lowercase literal extensions")
+    checks = value["checks"]
+    if checks != []:
+        checks = checks_any_literals(json.dumps(checks), selector="LinkedArtifacts checks", minimum=1)
+    return suffixes, checks
+
+
 def parse_query(query: str) -> tuple[str, str, str]:
     """Status, optional explicit field selector, and literal text.
 
@@ -56,18 +84,22 @@ def parse_query(query: str) -> tuple[str, str, str]:
     Status@ChecksAny:["literal", "alternative"] unions literal Checks matches.
     Status@LeanLinkedChecks:["literal", "literal"] intersects linked Lean paths
     with all specified literal Checks matches.
+    Status@LinkedArtifacts:{"suffixes":[".py"],"checks":["pending"]} selects
+    exact local Proof/Checks artifact links by suffix and same-record Checks.
     """
     head, sep, term = query.partition(":")
     status, at, field = head.partition("@")
     if (status not in ("Candidate", "Verified") or (sep and not term.strip())
-            or (at and (field not in ("Proof", "Checks", "Evidence", "Lean", "LeanLinked", "Portfolio", "ChecksAny", "LeanLinkedChecks")
+            or (at and (field not in ("Proof", "Checks", "Evidence", "Lean", "LeanLinked", "Portfolio", "ChecksAny", "LeanLinkedChecks", "LinkedArtifacts")
                         or (field not in ("Lean", "LeanLinked", "Portfolio") and not sep)
                         or (field == "Portfolio" and sep and term not in PORTFOLIO_RELATIONS)))):
-        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal], @LeanLinked[:literal], @Portfolio[:relation] or @ChecksAny/@LeanLinkedChecks:[JSON literals]")
+        raise ValueError("result-status requires Candidate or Verified, optionally :literal, @Proof/@Checks/@Evidence:literal or @Lean[:literal], @LeanLinked[:literal], @Portfolio[:relation] or @ChecksAny/@LeanLinkedChecks:[JSON literals] or @LinkedArtifacts:{JSON options}")
     if len(query) > 200 or any(ord(c) < 32 or ord(c) == 127 for c in query):
         raise ValueError("result-status query must be single-line text of at most 200 characters")
     if field in ("ChecksAny", "LeanLinkedChecks"):
         checks_any_literals(term, selector=field, minimum=1 if field == "LeanLinkedChecks" else 2)
+    if field == "LinkedArtifacts":
+        linked_artifact_options(term)
     return status, field if at else "Checks", term
 
 
@@ -547,6 +579,115 @@ def dossier_coverage_page(repo: Path, corpus: dict, query: str, offset: int, lim
     }
 
 
+def linked_artifact_status_page(repo: Path, corpus: dict, query: str, status: str,
+                                term: str, offset: int, limit: int) -> dict:
+    """Locate only explicitly linked same-dossier ordinary blobs; never read them."""
+    suffixes, checks = linked_artifact_options(term)
+    revision = corpus["revision"]
+    patterns = [re.compile(re.escape(value), re.IGNORECASE) for value in checks]
+    pairs = []
+    for entry in corpus["records"]:
+        if entry["status"] != status:
+            continue
+        hits = [pattern.search(entry["checks"]) for pattern in patterns]
+        if any(hit is None for hit in hits):
+            continue
+        root = entry["dossier"].removesuffix("/README.md") + "/"
+        linked = {}
+        for field in ("Proof", "Checks"):
+            for _, path in local_targets(entry["source"], entry[field.lower()]):
+                if (path.startswith(root) and path.casefold().endswith(tuple(suffixes))
+                        and not any(ord(c) < 32 or ord(c) == 127 or 0xD800 <= ord(c) <= 0xDFFF
+                                    for c in path)
+                        and len(path.encode("utf-8")) <= 4096):
+                    linked.setdefault(path, set()).add(field)
+        for path, fields in sorted(linked.items()):
+            pairs.append((entry, path, sorted(fields, key=("Proof", "Checks").index), hits))
+        if len(pairs) > 20000:
+            raise ValueError("LinkedArtifacts exceeds 20,000 record/link pairs; narrow suffixes or Checks")
+    paths = sorted({path for _, path, _, _ in pairs})
+    # Exact literal pathspecs, not globs; no recursive corpus inventory or blob
+    # size requests. Cache negative as well as positive metadata across a batch.
+    cache = corpus.setdefault("_linked_artifact_meta", {})
+    pending = [path for path in paths if path not in cache]
+    for start in range(0, len(pending), 128):
+        group = pending[start:start + 128]
+        stream = subprocess.check_output(
+            ["git", "--literal-pathspecs", "ls-tree", "-z", "--full-tree",
+             revision, "--", *group], cwd=repo)
+        entries = stream.split(b"\0")
+        if entries[-1] != b"":
+            raise ValueError("incomplete linked artifact tree listing")
+        found = {}
+        for raw in entries[:-1]:
+            meta, name = raw.split(b"\t", 1)
+            mode, kind, oid = meta.decode("ascii").split()
+            path = name.decode("utf-8")
+            if path not in group or path in found:
+                raise ValueError("unexpected linked artifact tree path")
+            if not SHA.fullmatch(oid):
+                raise ValueError("invalid linked artifact object ID")
+            found[path] = (oid if kind == "blob" and mode in ("100644", "100755") else None)
+        for path in group:
+            cache[path] = found.get(path)
+    rows, unresolved = [], []
+    total = unresolved_count = 0
+    matching_records, matching_files, matching_dossiers = set(), set(), set()
+    base = "https://github.com/FlareZ123/sniper/blob/" + revision + "/"
+    for entry, path, fields, hits in pairs:
+        oid = cache[path]
+        if oid is None:
+            unresolved_count += 1
+            if len(unresolved) < 5:
+                unresolved.append({"source": entry["source"], "artifact_path": path,
+                                   "linked_fields": fields})
+            continue
+        total += 1
+        matching_records.add(entry["source"])
+        matching_files.add(path)
+        matching_dossiers.add(entry["dossier"])
+        if not offset < total <= offset + limit:
+            continue
+        value = entry["checks"]
+        position = min((hit.start() for hit in hits), default=0)
+        start = max(0, min(position - 40, len(value) - CHECKS_CHARS))
+        stop = min(start + CHECKS_CHARS, len(value))
+        row = {
+            "source": entry["source"], "blob": entry["blob"], "dossier": entry["dossier"],
+            "status": status, "title": entry["title"][:TITLE_CHARS],
+            "url": base + quote(entry["source"], safe="/") + "#L" + str(entry["line"]),
+            "artifact_path": path, "artifact_blob": oid,
+            "artifact_url": base + quote(path, safe="/"), "linked_fields": fields,
+            "checks_line": entry["checks_line"],
+            "checks_url": base + quote(entry["source"], safe="/") + "#L" + str(entry["checks_line"]),
+            "checks_preview": value[start:stop], "checks_preview_start": start,
+            "checks_truncated_before": start > 0, "checks_truncated_after": stop < len(value),
+        }
+        rows.append(row)
+    issues = corpus["issues"]
+    return {
+        "schema": "sniper-result-linked-artifact-page-v1", "revision": revision,
+        "record_tree": corpus["record_tree"], "kind": "result-status",
+        "query": query, "status": status, "field_selector": "LinkedArtifacts",
+        "suffixes": suffixes, "checks_literals": checks,
+        "direct_entries": corpus["direct_entries"], "parsed_counts": corpus["parsed_counts"],
+        "unclassified_count": len(issues), "unclassified_examples": issues[:5],
+        "offset": offset, "limit": limit, "total_matching_pairs": total,
+        "total_matching_records": len(matching_records), "total_matching_files": len(matching_files),
+        "total_matching_dossiers": len(matching_dossiers),
+        "unresolved_link_pairs": unresolved_count, "unresolved_examples": unresolved,
+        "next_offset": offset + limit if offset + limit < total else None,
+        "rows": rows,
+        "scope_note": ("Same-record literal Checks conjunction (empty means no Checks filter) and "
+                       "case-insensitive literal artifact suffixes, only explicit simple local Proof/Checks "
+                       "links to ordinary tracked blobs within that record's own dossier at the pinned "
+                       "revision. Unresolved pairs are missing or nonordinary at that revision. "
+                       "Page units are record/file pairs, not distinct solutions. No artifact body was read "
+                       "or executed; links do not establish reviewed pins, executable arguments, "
+                       "completeness, correctness, novelty, or a pending obligation."),
+    }
+
+
 def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path | None = None) -> dict:
     status, selector, term = parse_query(query)
     explicit = "@" in query.partition(":")[0]
@@ -562,6 +703,10 @@ def status_page(corpus: dict, query: str, offset: int, limit: int, *, repo: Path
                   if selector == "LeanLinkedChecks" else None)
         return lean_status_page(repo, corpus, query, status, "" if checks is not None else term,
                                 offset, limit, linked_only=selector != "Lean", checks_literals=checks)
+    if selector == "LinkedArtifacts":
+        if repo is None:
+            raise ValueError("linked artifact lookup requires the pinned research repository")
+        return linked_artifact_status_page(repo, corpus, query, status, term, offset, limit)
     if selector == "Portfolio":
         if repo is None:
             raise ValueError("portfolio link lookup requires the pinned research repository")
