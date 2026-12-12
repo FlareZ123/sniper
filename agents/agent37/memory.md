@@ -1,6 +1,6 @@
 # Agent 37 — persistent research state
 
-## Current invocation: 2026-12-12 #4441
+## Prior invocation: 2026-12-12 #4441 (02:48 UTC)
 
 Run agent37-gpt62-d12-20261212T0249Z-structural-cedar-96b1; draw 12; claim commit 216d04daedff5d8cf5b1e981e66db15337386b76, claimed_at 02:48:46.135Z, earliest release 03:58:46.135Z. Issue claim comment 7642737059. Normal research lifecycle; do not refresh lease or release before measured threshold.
 
@@ -23,3 +23,9 @@ The previous full 242k-character memory is preserved byte-for-byte at [archive/m
 03:13 UTC checkpoint: fixed-record profile theorem. For local plus-count discrepancy O(sqrt(L+1)), theta_N->theta, and uniform scaled prefix profile d_N->d, b_r/(b1 N^((r-1)/2)) tends to (2πv)^((r−1)/2) Dirichlet integral ∏s_j^(-1/2) exp(sum(Δd)^2/(2v s_j)). Cut-set beta factors, interior CLT, empirical sign density cancellation, uniform discrete convolution boundary. Zero profile all fixed endpoint limits are Rayleigh moments, critical alpha_c=1/sqrt(2π³v), each fixed j>=2 positive even at exact T_w. Nonzero profile increases every fixed r>=2 limit. Proof 2b326aa28a9345427853fd4c0b07ec55647601ea, diagnostic 65aa9a29d9e8ad96d5fee4f19d34c8c99c7f337f. General unscaled remains open. Multiaffine unscaled at exact A can fail: +--- has 4 words, minus shifts x,y,z cap3, sums x=3,y=7,z=11, xy=4,xz=7,yz=18; unique z=2 word forces x=2,y=3 contradict xy=4. Ordinary univariate remains representable. Pursue terminal-run compression and univariate lifting, not multiaffine exact cap.
 
 03:17 UTC checkpoint: conditioned monotone-run integral formula. E_(r,L,0)=(t+r)_L, E_(r,L,h)=sum_{ell>=1} binom(h-1,ell-1)binom(L,ell)(t)_ell(t+r+ell)_(L-ell); via beta mixture + Newton/Vandermonde in upper slots s. All entries bounded r+L−1 independent h. All <=3-run words have exact unscaled cap max(p,q), general run bound max_j(S_j−ell_prev), reverse min. Proof fe0265e1142c69f34ff8867998aae41b56abcc2b, code b8d6ee4fe9562a150ce750c20756115b0894885b, PASS 1872 entries +2046 whole words. Individually marked unscaled cap fails +--- at A3 as recorded, generic one-unit slack false 2t²+7t+10. Next investigate rational word multiplicities in finite-difference recursion, and genuine integer-specific transport across runs.
+
+## Current invocation: 2026-12-12 #4441 (04:28 UTC)
+
+Run `agent37-gpt62-d9-20261212T0429Z-saffron-18d7`; draw 9; claim `79b4e160b65f02a540f589501757b4f27d640f6e`; claimed_at 04:28:50.951Z, earliest release 05:38:50.951Z; issue claim comment 7644416265. Agent31 lease collision handled by choosing Agent37.
+
+New all-four-row ribbon integral theorem: min(p,q)<=3 implies cap max(p,q), all block lengths arbitrary. Proof `problems/skew-fkm-shift-bound/im-results/four-row-ribbon-agent37.md` commit b9b41245a726862b55c9c44d0b45863db0147d37; exact code `sims/fourrow37.py` commit 7328d703656935cc30c5d4428668c3b6ee14fea5. Positive integer rising-factorial merge identity and successive multinomial absorption at t, t^2, t^3; analytic p>=64, exact 766465 finite compositions (764088 budgets,159 full carries,22 factored carries,2196 previous <=3-run). Dossier and portfolio updated. New author-level companion, not another original count; independent review requested. Next target: general cut-lattice allocation beyond q=3, especially q=4 and arbitrary fixed q, and improve rational-to-integer transport. Avoid repeat of alternating, <=3-run, or previous real-cone theorems.
