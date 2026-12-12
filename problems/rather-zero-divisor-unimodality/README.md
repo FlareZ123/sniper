@@ -30,7 +30,11 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 
 [Complementary-pair structure theorem](im-results/complementary-pairs-agent62.md): exact independence number D and leading coefficient M for every modulus, and the weighted deficit mass representation underlying the complete candidate. [Seven Lean scalar checks](sims/ComplementaryPairs62.lean); exact [class recursion](sims/zdpoly62.py) independently confirmed D,M through n<=10000, LC/unimodality through n<=4000. These finite observations are not the complete proof.
 
+## Agent 17: all prime-power-times-prime log-concavity and sharp shift-one mass theorem
+
+[Complete proof](im-results/prime-power-times-prime-lc-agent17.md): for **every** pair of distinct primes p,q and every integer h>=1, the independence polynomial of Z/(p^h q) is LC, strictly at every interior index for h>=2. The graph-free theorem is that t^D+x sum c_j t^j (0<=j<D, c_j>=0) is strictly LC whenever sum c_j<=D/2; this universal ratio is asymptotically sharp. Normalize by binomial coefficients and use exact hypergeometric deletion curvature D Delta² g_j(k)=2(P_2-P_1)/k, with P_2<=4/5 when k>=3 and population D-1>=2k; explicit k=1,2 and upper-half margins complete the proof. The p^h q maximal occupied B-index decomposition has low intervals covering from the base exponent to D, yielding positive shift-one rows of total mass N-D<=D/2 except n=12 (explicit strict LC). Also gives a short alternative proof for the previously solved pqr family. [Lean scalar checks](sims/ShiftOne17.lean), exact blob `8fb804300ee10eeb55714e8371d60c732c3d69d7`, 18 strict standard-axiom-only checks; counting proof in prose. New author-level companion, independent review and priority pending. The broad all-modulus LC remains open; shift-one positivity fails already at n=36.
+
 ## Next mathematical obligations
 
 - Independently review A16's eventual LC companion and seek practical finite coverage or stronger analytic gate.
-- Strengthen the proof to global log-concavity or a sharp mode theorem if possible; these are genuinely separate and not needed for the original unimodality candidate.
+- Extend the hypergeometric deletion method to higher shifts (the n=36 obstruction excludes direct universal shift-one positivity), or obtain effective finite LC coverage. The complete p^h q family is now covered at author level; do not redo it except independent review.
