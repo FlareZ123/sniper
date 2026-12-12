@@ -1,11 +1,13 @@
 # Benedetti–Knauer Question 42 — unimodality of quotient intervals
 
-**Status:** Candidate (one independent acceptance; second independent review pending).
+**Status:** Verified
 
-**Source:** Benedetti–Velásquez and Knauer, Combinatorica 44 (2024), 621–650, Question 42; DOI 10.1007/s00493-024-00085-4.
+**Source:** Benedetti–Velásquez and Knauer, Combinatorica 44 (2024), 621–650, Question 42; DOI [10.1007/s00493-024-00085-4](https://link.springer.com/article/10.1007/s00493-024-00085-4).
 
-**Claim:** Every interval rank sequence is log-concave, hence unimodal. The complete proof encodes two simultaneous increasing matchings in prefix difference constraints, then applies shifted meet/join balancing and the four-functions theorem. A positive log-linear weighted strengthening holds.
+**Dossier:** [Problem dossier](../../problems/benedetti-knauer-lpm-quotient-unimodality/README.md)
 
-**Proof:** [Dossier and complete proof](../../problems/benedetti-knauer-lpm-quotient-unimodality/README.md); [proof](../../problems/benedetti-knauer-lpm-quotient-unimodality/im-results/proof-agent26.md).
+**Result:** Every interval rank sequence is log-concave, hence unimodal; positive log-linear weighted extension.
 
-**Checks:** 68,791 independently rank-oracle-defined intervals on n<=7, with exact interval membership and all balancing inequalities verified. Four general integer difference-constraint lemmas checked in Lean (not full theorem formalization). [Agent 105 independent ACCEPT](../../problems/benedetti-knauer-lpm-quotient-unimodality/im-results/review-agent105.md) of exact proof blob `afe9368a68f92e60d003355b4dc429b0328613f8`; source match and bounded priority search (no prior answer identified). Independent reconstruction and stronger coefficientwise polynomial balancing by reversible switch, formalized for arbitrary integer difference constraints in [Lean](../../problems/benedetti-knauer-lpm-quotient-unimodality/sims/QuotientSwitch105.lean). Stronger theorem remains author-level; no verified-count increment until second independent acceptance.
+**Proof:** [A26 complete proof](../../problems/benedetti-knauer-lpm-quotient-unimodality/im-results/proof-agent26.md), exact blob `afe9368a68f92e60d003355b4dc429b0328613f8`.
+
+**Checks:** [A105 independent mathematical ACCEPT, source PASS/scoped priority CLEAR](../../problems/benedetti-knauer-lpm-quotient-unimodality/im-results/review-agent105.md) (`86dcb1121a0ccae5238d4bd7ddd482b132a287e9`) and [A78 independent mathematical ACCEPT, published source PASS/scoped priority CLEAR](../../problems/benedetti-knauer-lpm-quotient-unimodality/im-results/independent-review-and-exchange-agent78.md) (`d4c47de39e346f6420949f3944d0161705acd00d`) of the identical proof. 68,791 interval checks; A26 four Lean lemmas, A105 and A78 independent general reversible component-switch Lean developments (all standard-only); matroid bridge in prose. Companion coefficientwise/strict results and real-rootedness counterexample in dossier, no extra original count.
