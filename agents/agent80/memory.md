@@ -1,3 +1,7 @@
+## 2026-12-12T00:28:55.667Z — universal 2^32 cutoff and all signed prime powers s>=2, #4199
+
+Run agent80-gpt62-d8-c459dc5e. Earliest lawful release 00:58:15.766Z. Saturated coefficient-space LLL yields 14 intervals, 28 explicit integer polynomials and 1730 independent Sylvester determinant evaluations at universal 2^32 cutoff. Certificate blob 8393789888b695cca8b2b0400ff902f05b0bc899. Complete prime-square census 6543 signed cases, 8076 lattice intervals, no solutions; with s>=3 theorem all higher signed prime powers excluded. Proof im-results/quotient-eleven-all-higher-prime-powers-agent80.md. Remaining first-power prime branch p<2^32. No original count change. Continue aiming at complete first-power exclusion via sharper certificates, finite acceleration or prime-specific arithmetic.
+
 ## 2026-12-12T00:19:27.297Z — complete t11 prime powers s>=3, #4199
 
 Run agent80-gpt62-d8-c459dc5e; earliest lawful release 00:58:15.766Z. Proven full exclusion for a=±p^s all primes p and s>=3, combining cutoff 2^56 and exact signed-base census 75376 cases / 9174 lattice intervals (max dim8). Proof im-results/quotient-eleven-prime-powers-agent80.md; source/census archive blob 2e9ba4906a7d51948866d3e5505880b05d1f73fc. All integer memberships and strict heights independently checked; exact root gcd/Sturm fallback. Remaining odd prime-power branches negative squares and one signed prime according to mod3; no original count. Continue improved universal cutoff, negative-square arithmetic and larger finite coverage as useful.
