@@ -308,7 +308,7 @@ The standard falling-factorial divisibility argument now gives the exact order o
 =\frac{M}{\gcd(M,a_\tau)}.
 \tag{9}
 \]
-These cyclic periods are independent. Filter the divided-power algebra by total ambient dimension. Each \(\Phi(Y_\tau)\) has leading nonconstant term \(a_\tau y_\tau\) in its own basis coordinate. In any relation among the \(\Phi(Y_\tau)\), remove factors of smallest dimension using their exact orders; the associated-graded component in that dimension then forces each remaining exponent to be divisible by \(M/\gcd(M,a_\tau)\). Induction on dimension proves independence. Equations (8)--(9) show that the full profile modulo \(M\), and hence every normalized homomorphism-count table at fixed \(2^d\bmod M\), has at most
+The falling-factorial divisibility used here is the weighted divided-power arithmetic formalized in **sims/RelationProfile44.lean**; it uses the factorial coefficients in the multiplication and is not the corresponding assertion for an arbitrary nilpotent algebra. These cyclic periods are independent. Filter the divided-power algebra by total ambient dimension. Each \(\Phi(Y_\tau)\) has leading nonconstant term \(a_\tau y_\tau\) in its own basis coordinate. In any relation among the \(\Phi(Y_\tau)\), remove factors of smallest dimension using their exact orders; the associated-graded component in that dimension then forces each remaining exponent to be divisible by \(M/\gcd(M,a_\tau)\). Induction on dimension proves independence. Equations (8)--(9) show that the full profile modulo \(M\), and hence every normalized homomorphism-count table at fixed \(2^d\bmod M\), has at most
 \[
 \prod_{\tau\in\mathcal I_A}\frac{M}{\gcd(M,a_\tau)}
 \]
