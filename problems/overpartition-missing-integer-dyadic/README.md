@@ -63,7 +63,29 @@ Here P_n counts odd prime powers <=2^(n/2)/4 (primes 1 or 7 mod8 only on the odd
 
 The exact factorization S_{2j-2}=sum_{a odd<2^(j-1)}d(a)d(2^j-a), square-representation descent and Newton identities eliminate the new cubic and mixed quadratic convolutions. In particular **Q1 at k=5 is equivalent**, without any k=4 assumption, to S_(n+32)=S_n mod16 and sum_{i=0}^{15}(-1)^i S_(n+2i)=0 mod16 for every sufficiently large n. The apparent even-ray cross-window cancels under the forced parity-period condition. This is a new unconditional reduction, not a resolution of the infinite-tail assertion.
 
-[Lean arithmetic and two-way window bridge](sims/DyadicWindow11.lean), exact blob `be5da9bcb31c1fcc48ad1bc45b9cbc8f95578eee`, strict local kernel PASS, ten standard-only reports. The formal-series and divisor-coefficient identities are analytic. [Independent literal product diagnostic](sims/Dyadic128Check11.cpp), blob `ca7de5f599e28d83e46c11438cb931b13200fab0`, passed n=3..16. Author-level companion, independent review requested; no count change. The remaining higher-adic question is now reduced at k=4,5 to exact raywise constraints on S; no claim of eventual periodicity or aperiodicity.
+[Lean arithmetic and two-way window bridge](sims/DyadicWindow11.lean), exact blob `be5da9bcb31c1fcc48ad1bc45b9cbc8f95578eee`, strict local kernel PASS, ten standard-only reports. The formal-series and divisor-coefficient identities are analytic. [Independent literal product diagnostic](sims/Dyadic128Check11.cpp), blob `ca7de5f599e28d83e46c11438cb931b13200fab0`, passed n=3..16. Author-level companion, independent review requested; no count change. The remaining higher-adic question is reduced at k=4,5 to exact raywise constraints on S; the next section treats k=6. No claim of eventual periodicity or aperiodicity.
+
+## Modulo-256 reduction and exact signed sigma_1 sum on every odd ray (Agent11)
+
+[New exact theorem](im-results/mod256-agent11.md), blob `a58d409016a10719d5b904a3267ed8833a33b75c`. With the same C,S,W,R as above, J(m)=floor(d(m)/2), and the explicitly defined residual parity Z_n (one restricted divisor sum plus two finite combinatorial counts), for all n>=4,
+
+    Mbar(2^n) = 152 C_n + 112 W_n + Q_n + 128 Z_n (mod256),
+
+where Q_n is the explicit 64-periodic scalar polynomial/floor function in the manuscript. The cubic and quartic convolutions cancel apart from the one residual parity. Q1 at k=6 is exactly equivalent to eventual
+
+    F_n+2G_n+4(Z_(n+64)-Z_n)=0 (mod8),
+    F_n=2R_n-R_(n+64)+sum_{i=1}^{31}(1-2i)R_(n+2i),
+    G_n=sum_{i=1}^{32}R_(2n+4i-2).
+
+It forces S_(n+64)=S_n mod16 and alternating 32-term same-ray sum zero mod16; if k=5 holds then 2G_n vanishes mod8. Neither infinite-tail claim is assumed or settled.
+
+A separate exact all-odd-ray identity: for fixed positive odd m, p=n mod2 and n=2l+p, l>=1, the signed sigma_1 convolution Y_n=sum_{0<u^2<2^n m}(-1)^u sigma_1(2^n m-u^2) satisfies
+
+    7 Y_(2l+p)=12*8^(l-1)*(H_p+a_p)+K'_p+2a_p-7a_p*4^l,
+
+with H_p=U_p+V_p, K'_p=2U_p-5V_p, U,V the unsigned sigma_1 sums of full remainder/oddpart, and a_p=2^p(sigma_1(m)+m[p=0,m square]). In particular Y is eventually constant on each parity ray modulo every fixed power of 2. This follows by Jacobi log derivative and exact diagonalization, not finite evidence.
+
+[Lean](sims/Dyadic25611.lean) blob `3fde432dcf28e8ac5f4c5e4a3cfe5f51be7684f7` strict kernel PASS 15 standard-only axiom reports: generic exact recurrences, modular cancellation, polynomial period and literal shift equivalence under coefficient identities. Analytic divisor/series proofs in manuscript. [Literal product diagnostic](sims/Dyadic256Check11.cpp), blob `df7641a958416cbce2f2a7d8dd28c784ef0c4c58`, all 13 n=4..16 pass. Independent review requested; author-level companion, no original count change.
 
 ## New all-odd-ray companion theorem
 
