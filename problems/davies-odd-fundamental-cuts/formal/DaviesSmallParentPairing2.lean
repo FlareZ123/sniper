@@ -1,12 +1,8 @@
 /-!
-Finite pairing certificate for the small dense high-parent cases.
-
-The mathematical application supplies at most two distinguished parent-triple
-classes (each occurring at most twice) and ordinary true-triple classes
-(each occurring at most three times). Four residual E-occurrences admit a
-perfect matching with no same-parent loop, at most one ordinary loop, and at
-most one parent--parent edge unless both parent classes occur twice. In the
-last case the two parent--parent edges are parallel.
+Finite pairing certificate for four residual E-occurrences in the small
+dense high-parent cases. The two distinguished parent-triple classes each
+have capacity at most two; ordinary true-triple classes have capacity at
+most three.
 -/
 
 inductive PartnerClass where
@@ -39,21 +35,6 @@ def classAt (a b c d : PartnerClass) (i : Fin 4) : PartnerClass :=
   | 2 => c
   | _ => d
 
-def mate4 (p : Fin 3) (i : Fin 4) : Fin 4 :=
-  match p.val, i.val with
-  | 0, 0 => 1
-  | 0, 1 => 0
-  | 0, 2 => 3
-  | 0, _ => 2
-  | 1, 0 => 2
-  | 1, 1 => 3
-  | 1, 2 => 0
-  | 1, _ => 1
-  | 2, 0 => 3
-  | 2, 1 => 2
-  | 2, 2 => 1
-  | _, _ => 0
-
 def pair1 (p : Fin 3) : Fin 4 × Fin 4 :=
   match p.val with
   | 0 => (0, 1)
@@ -66,20 +47,21 @@ def pair2 (p : Fin 3) : Fin 4 × Fin 4 :=
   | 1 => (1, 3)
   | _ => (1, 2)
 
-def noParentLoop (p : Fin 3) (a b c d : PartnerClass) : Prop :=
-  forall i : Fin 4,
-    not (isParent (classAt a b c d i) /\
-      classAt a b c d i = classAt a b c d (mate4 p i))
-
 def isLoop (a b c d : PartnerClass) (q : Fin 4 × Fin 4) : Prop :=
   classAt a b c d q.1 = classAt a b c d q.2
 
 def isOrdinaryLoop (a b c d : PartnerClass) (q : Fin 4 × Fin 4) : Prop :=
-  isLoop a b c d q /\ not (isParent (classAt a b c d q.1))
+  isLoop a b c d q /\\ not (isParent (classAt a b c d q.1))
 
 def isSpecialPair (a b c d : PartnerClass) (q : Fin 4 × Fin 4) : Prop :=
-  (classAt a b c d q.1 = parentA /\ classAt a b c d q.2 = parentB) \/
-  (classAt a b c d q.1 = parentB /\ classAt a b c d q.2 = parentA)
+  (classAt a b c d q.1 = parentA /\\ classAt a b c d q.2 = parentB) \\/
+  (classAt a b c d q.1 = parentB /\\ classAt a b c d q.2 = parentA)
+
+def noParentLoop (p : Fin 3) (a b c d : PartnerClass) : Prop :=
+  not (isParent (classAt a b c d (pair1 p).1) /\\
+    classAt a b c d (pair1 p).1 = classAt a b c d (pair1 p).2) /\\
+  not (isParent (classAt a b c d (pair2 p).1) /\\
+    classAt a b c d (pair2 p).1 = classAt a b c d (pair2 p).2)
 
 def ordinaryLoopCount (p : Fin 3) (a b c d : PartnerClass) : Nat :=
   (if isOrdinaryLoop a b c d (pair1 p) then 1 else 0) +
@@ -89,18 +71,33 @@ def specialPairCount (p : Fin 3) (a b c d : PartnerClass) : Nat :=
   (if isSpecialPair a b c d (pair1 p) then 1 else 0) +
   (if isSpecialPair a b c d (pair2 p) then 1 else 0)
 
-/-- Four residual occurrences can be paired without a same-parent loop.
-The matching has at most one ordinary loop and at most one special edge,
-except when both parent classes occur twice, in which case both edges are
-necessarily parallel parent--parent edges. -/
+def goodPairing (p : Fin 3) (a b c d : PartnerClass) : Prop :=
+  noParentLoop p a b c d /\\
+  ordinaryLoopCount p a b c d <= 1 /\\
+  (parentACount a b c d = 2 /\\ parentBCount a b c d = 2 \\/
+   specialPairCount p a b c d <= 1)
+
+/-- One of the three perfect matchings has no parent loop, at most one
+ordinary-triple loop, and at most one parent--parent edge, except when the
+four slots are exactly two copies of each parent class. In that exceptional
+case both matched edges are parallel parent--parent edges. -/
 theorem small_parent_pairing_four :
   forall a b c d : PartnerClass,
     parentACount a b c d <= 2 ->
     parentBCount a b c d <= 2 ->
-    (forall x : PartnerClass, countClass x a b c d <= 3) ->
-    exists p : Fin 3,
-      noParentLoop p a b c d /\
-      ordinaryLoopCount p a b c d <= 1 /\
-      (parentACount a b c d = 2 /\ parentBCount a b c d = 2 \/
-       specialPairCount p a b c d <= 1) := by
+    countClass low0 a b c d <= 3 ->
+    countClass low1 a b c d <= 3 ->
+    countClass low2 a b c d <= 3 ->
+    countClass low3 a b c d <= 3 ->
+    goodPairing 0 a b c d \\/
+    goodPairing 1 a b c d \\/
+    goodPairing 2 a b c d := by
+  decide
+
+/-- Two matched parent--parent edges use exactly two occurrences of each
+distinguished parent class, so they are parallel copies of the same edge. -/
+theorem two_special_pairs_force_full_parent :
+  forall p : Fin 3, forall a b c d : PartnerClass,
+    specialPairCount p a b c d = 2 ->
+    parentACount a b c d = 2 /\\ parentBCount a b c d = 2 := by
   decide
