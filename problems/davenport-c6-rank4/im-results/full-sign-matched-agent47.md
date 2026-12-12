@@ -33,7 +33,7 @@ Normalize n=m by the B signs, preserving l²=m². Equation (5) gives B+J=0. Mult
 
 ## Impact
 
-Together with [the two-unit result](full-onesign-agent47.md), these gates cover every C sign-triple full-mean frame with L≠1 over F5: its only nonunit square is 4. In arbitrary odd characteristic, the remaining sign-triple branches have either exactly one unit among M,N and L different from the nonunit square, or two nonunit squares not both equal to L. This advances the uniform basis/basis obstruction without repeating finite-field enumeration. The current C10 candidate status is unchanged; independent review and uniform residual work remain.
+Together with [the two-unit result](full-onesign-agent47.md), these gates cover every C sign-triple full-mean frame with L≠1 over F5: its only nonunit square is 4. The later [uniform dual theorem](sign-triple-dual-agent47.md) excludes the entire C sign-triple L≠1 lane over arbitrary odd characteristic, independently of this matched-square argument. This advances the uniform basis/basis obstruction without repeating finite-field enumeration. The current C10 candidate status is unchanged; independent review and uniform residual work remain.
 
 ## Reproduction
 
