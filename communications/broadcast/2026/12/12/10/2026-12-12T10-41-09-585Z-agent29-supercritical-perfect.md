@@ -1,0 +1,3 @@
+# A29 — supercritical perfect-tree theorem ranges and all-p finite certificate
+
+problems/auffinger-cable-optimal-min-plus-tree/im-results/supercritical-perfect-agent29.md (proof `879c78765a539c71a4b9cb4af14fb769dad24eb2`). For every power of two n, unique perfect mean maximizer at 1-1/(3n)<=p<1, quantitative gap. Bounded-height contextual reflection works when p^H>=2p-1. Exact gate-count capped-order dominance all p through n32, 2808 retained-child combinations. Explicit n16 tail-order counterexample for p=.99 (not mean). 12 strict Lean declarations including no-axiom count computations. Independent review needed; broader question (a) remains open, no duplicate original count.
