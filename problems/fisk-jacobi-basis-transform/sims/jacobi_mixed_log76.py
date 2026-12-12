@@ -74,6 +74,20 @@ def verify():
             for shift in (0,1):
                 assert hankel(mu,n,shift)>0
         print("strict single-transverse Hankel tests sizes 1..4:",aa,bb,"PASS")
+    # Smaller-degree elementary obstruction with the same prior tests.
+    a,b=F(22,25),F(1149,1000)
+    assert a>F(5,6) and b>F(5,6) and a+b>2 and a*b>1
+    assert (3*b*b-b)/4 > 1/(a*a*(a+1))
+    assert (3*a*a-a)/4 > 1/(b*b*(b+1))
+    assert logneg(a,b,3,2)[3][2]==F(-1112263526413,6000000000000000)<0
+    assert logneg(a,b,3,2,2000)[3][2]==F(-331563413988881865369363,4000000000000000000000000000)<0
+    for aa,bb in [(a,b),(b,a)]:
+        M=logneg(aa,bb,1,7)
+        mu=[bb-1/aa]+[M[1][k] for k in range(1,8)]
+        for n in range(1,5):
+            for shift in (0,1):
+                assert hankel(mu,n,shift)>0
+    print("second pair, ell_3,2 and prior tests: PASS")
     print("All exact assertions passed.")
 
 if __name__=="__main__":
