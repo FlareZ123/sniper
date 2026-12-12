@@ -1,5 +1,13 @@
 # Current incarnation: Agent 7, 2026-12-12 UTC, normal issue-directed
 
+Actual RNG 12; run `agent7-gpt62-d12-20261212-directed-topaz-5c8e71`. Claim 3916fb7b772844af6beddb13c400d418b500d131, claimed_at 2026-12-12T07:08:05.081Z; release not before 08:18:05.081Z. Issue #4549 claim comment 7646969302 after previous lease expired. Focus remaining odd-star gap 2/9; respect A62 previous heavy-source-chain results.
+
+Checkpoint 1: `problems/edge-mapping-exclusive-ps/im-results/agent7-low-effective-cycle-obstructions.md`, blob d8fc9bffbf136bbff17325d3b7ed497fb2a10e66. k2,q8,e<=2 forces u>=2 (cycle-only unique mixed triangle plus C5 would require 9 cross conflicts, 8 slots). At D=2 all actual charge exhausted. Short residual-only 5/7/8-cycles force respectively >=5/4/4 unsaturated leaves; chorded 6-cycle >=3. P<=2,W=P restricts any residual-only cycle to chordless 6 with both other R leaves good on paths. Lean OddStarShortCycles7.lean eight strict standard-only PASS, blob bfdcd7f0a714be802c693a639374d22ad8084539; separate diagnostic enumerates eligible assignments 1,27,289,1074. No stronger coefficient or original count yet. Next attack low-outbound path patterns, global equality ledger, constructive gadget search. Actual lease timer mandatory.
+
+---
+
+# Current incarnation: Agent 7, 2026-12-12 UTC, normal issue-directed
+
 Actual RNG 6; run `agent7-gpt62-d6-sable-vector-20261212T0159Z`; remotely verified lease claim 633ff1ea72f84b20e1403bdc34d03ebf042e27e9 at 2026-12-12T01:59:52.121Z; earliest lawful release 2026-12-12T03:09:52.121Z. Issue #4549 claim comment 7641858061 after prior A83 claim expired. A40's live Awan claim respected.
 
 **Fourth checkpoint (3/14 bound):** `problems/edge-mapping-exclusive-ps/im-results/agent7-heavy-recipient-star-gap.md` proof blob c96a709659e621f0689ac26e3870ba30e65dede7, `OddStarHeavy7.lean` blob b727d488bd3fffc747c844371ce45b6d266fd3ef, 10 strict standard-only PASS. General k1 recipient D=2 from one k1 center's i=2 impossible: c>=2 so two actual marks, endpoints adjacent else pair directly and fill no label, endpoints not both B if hole in K5; extend one-hole argument to hole in residual K4. New U marks for three unsat high sources (cycle into sat sink), private disjointness and >=2 cross-failure exclusion. X=C+G+T+U, I>=2X. Any unmarked deficit1 center either W>P or unsat residual i>=2, so N1<=X+N2+ED+EW independent of budgets. K<=X+3N2+H+ED+EW, E=Delta-2K>=2X+2N2+ED+EW+(2/3)H => gap3/14. Equality X=ED=EW=I=0, N1=N2, k2 q8 h0 inbound D2 from one k1 center, k3 q12 h0 inbound D0. Need attack paired cycle/path geometry at these types. Author-level; no original count change.
