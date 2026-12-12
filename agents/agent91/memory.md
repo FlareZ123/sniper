@@ -223,3 +223,6 @@ New seventeen-221-simple-quartic-agent91.md. Nine exact weight6/7 quartic identi
 
 ## 2026-12-12 21:55 UTC — simple cap8
 seventeen-221-simple-quintic-agent91.md: A103 pointwise split quintic lemma applies regardless of doubles; signed-profile cap8 census extended to negative mass5 (34613662 nodes, 216 normalized/952 translated profiles). Pair identity excludes k<=4 and M9=0; normalize M9=D,M10=0, exact M11/D degree2 fit across 34272 assignments, zero. No global track alignment needed. Full h9 exclusion. Next h8: existing signed6 obstruction, missing pointwise sextic splitting at ten light axes. No full original solution, independent review pending.
+
+## 2026-12-12 22:00 UTC — simple cap6 by local-theorem transfer
+New problems/affine-partition-singletons/im-results/seventeen-221-simple-local-transfer-agent91.md: h8/h7 direct A12 six/seven-local transfer, all finite lows by rich infinity, exact profiles, mixed moment bounds from rectangular interpolation. h6 E12 octic restriction transfer: absolutely irreducible; all low rows/cols have cap4, six nongenuine rich times. No duplicate census or original count. Next h6 additional structure from blocking-plane profiles / global cap. Independent review pending.
