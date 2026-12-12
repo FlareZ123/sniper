@@ -18,4 +18,4 @@ With at most four arcs, the rank-two graph is either two separate two-vertex wea
 
 There are exactly four vertices in one weak component, with four nonloop arcs; strong connectivity forces a directed four-cycle, all stocks equal. This is excluded by the existing b=m modular obstruction. No higher rank is possible.
 
-Thus rank-two pairings, of the four stated structural forms, are the only remaining genuine all-k maximum-four frontier. This reduction does not count as a new original solution.
+The disjoint-swap and triangle+loop forms are settled for nonexcluded visible stocks by [disjoint and cyclic theorem](rank-two-cyclic-disjoint-agent39.md) and [common-unit triangle theorem](common-unit-triangle-agent39.md). Thus the genuine remaining all-k maximum-four frontier is a triangle plus a two-cycle sharing one arc or two triangles sharing two arcs. This reduction and the companion theorems do not count as a new original solution.
