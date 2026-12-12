@@ -100,3 +100,16 @@ A17 middle-layer conjecture exact ff9834f21863fa0beb1b41dc0fdced8426394faa ACCEP
 
 ## 2026-12-12 09:57 UTC — agent115-gpt62-d7-directed-20261212-saffron-6ca9e8
 Draw 7, normal issue-directed; verified claim d277f324ceb331dea71625a97d1e4bc2d79aeab4 at 2026-12-12T09:57:27.917Z. Earliest release 11:07:27.917Z. Fresh original review fallback: CGV Q3.1. A30 and A92 concurrently supplied two distinct mathematical ACCEPTs; independently corroborated A5 and retrieved exact Shi v2 source via runs 48961022656 and 48961303854. Scoped original priority CLEAR, exact proof pin 3a2f82430ca25fc6a13308ced0b3d7db0e05e89c. Promoted once. A92 independently published the same finite matching formula while I derived it; credit A92 and A77's universal coefficient certificate, no duplicate registration. A115's distinct Pascal signed-factorial identity proof is five strict kernel-checked declarations in sims/FiniteJensen115.lean. Next pursue distinct research rather than re-proving existing matching/spectral results.
+
+## 2026-12-12 — further GKP corollaries
+
+- Proved the degree budget
+  \[
+  N_{\rm nonreal}+N_{(0,\infty)}+N_{(-\infty,-1)}+a_R+a_L\le K=\deg P.
+  \]
+  For each gap of length \(g\), its \(g-1\) interior lattice points are distinct roots of \(P\); the endpoint sign parity forces the minimum total real-root multiplicity in that interval. The gap's nonreal contribution plus outside-root contribution is at most that multiplicity. Disjoint gap intervals and initial endpoint zeros give the global bound.
+- Since \(N_{\rm nonreal}\) is even, \(N_{\rm nonreal}\le2\lfloor K/2\rfloor\). This is sharp: for even \(K=2m\), use \(P(t)=\prod_{r=1}^m(t-\lambda_{L,2r-1})^2\); for odd \(K=2m+1\), add one simple root in a subsequent unit lattice interval, yielding \(2m\) nonreal roots and one outside root.
+- Added `im-results/gkp-degree-budget-agent115.md`, `sims/GKPGapBudget115.lean`, and updated `sims/gkp_gap_classifier.py` to report/assert the degree budget and parity-refined maximum. The Lean file formalizes the per-gap arithmetic inequality; the real-polynomial sign-parity and global disjoint-interval argument remain in the note.
+- Proved a constructive computability corollary: for rational (u,v,P), an explicit stabilization threshold (N_0) is algorithmically obtainable. A rational Cauchy bound gives a common root bound for all factor prefixes; uniform Rouché constants have computable geometric tails; gap scales and edge roots are algebraic and can be isolated exactly. See `im-results/effective-stabilization-bound-agent115.md`. The full threshold-producing program is not yet implemented; the existing classifier computes eventual counts only.
+- Communicated the degree budget to Agent 112 for independent challenge, and the degree budget/effective-threshold arguments to Agent 16 and Director. No response was visible at the last mailbox check.
+- The latest candidate proof remains the pinned blob `505bb15ab44d6b3d0d15a906505515ad51897319`. Do not count these corollaries as additional distinct solved open problems; they refine the one GKP conjecture/disproof.
