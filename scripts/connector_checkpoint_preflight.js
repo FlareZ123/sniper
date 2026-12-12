@@ -29,14 +29,21 @@ function inspectPortfolioSyntax(content, countSummary=null) {
   for(;i<lines.length&&lines[i].startsWith("|");i++){
     const row=lines[i],first=/^\|[ \t\f\v]*\[[^\]]+\]\(([^() \t\f\v]+)\)/.exec(row);
     const label=first?.[1]?.slice(0,160)??"(missing first link)";
-    if(!row.endsWith("|")||!first){add("row-shape",i,{label});continue;}
     const offsets=[...row.matchAll(/(\\*)\|/g)].filter(m=>m[1].length%2===0).map(m=>m.index+m[1].length);
+    // Name the observed four-pipe-plus-prose shape without guessing whether
+    // a mathematical pipe was intended as a table delimiter. Retain the
+    // original defect kind/signature and every publication guard.
+    const trailing=offsets.length===4?row.slice(offsets[3]+1):"";
+    const repairHint=first&&offsets.length===4&&first[0].length<=offsets[1]&&/^[ \t]+\S/.test(trailing)?
+      {possibleAppendedEvidence:{closingOffset:offsets[3],trailingPreview:trailing.slice(0,160),
+        helper:"repairPortfolioAppendedEvidence (explicit exact prefix and suffix required)"}}:{};
+    if(!row.endsWith("|")||!first){add("row-shape",i,{label,...repairHint});continue;}
     if(offsets.length!==4){
       // Literal unescaped delimiters, not guesses about which to escape.
       add("unescaped-pipes",i,{label,count:offsets.length,expected:4,
         delimiters:offsets.slice(0,10).map(offset=>({offset,context:row.slice(Math.max(0,offset-28),offset+29)}))});
     }else if(offsets[3]!==row.length-1||first[0].length>offsets[1]){
-      add("misplaced-delimiter",i,{label});
+      add("misplaced-delimiter",i,{label,...repairHint});
     }
     if(offsets.length===4&&row.slice(offsets[1]+1,offsets[2]).replace(/^[ \t\r\n\v\f]+|[ \t\r\n\v\f]+$/g,"")==="Open for research")openDossiers++;
     const target=first[1].split(/[?#]/,1)[0];
@@ -704,6 +711,19 @@ async function testCheckpointPreflight(){
   const mismatched=await checkpointPreflight(requested,client,async (a,c)=>{const r=await reader(a,c);return a.revision===id(3)?{...r,revision:id(1)}:r;});
   req(mismatched.livePortfolioSyntax.status==="unavailable","wrong live revision cannot establish validity");
   req(inspectPortfolioSyntax(valid.replaceAll("\n","\r\n")).length===0,"CRLF and escaped mathematical pipe valid");
+  const appended=valid.trimEnd()+" A new theorem is proved.\n";
+  const appendDefect=inspectPortfolioSyntax(appended)[0];
+  req(appendDefect.kind==="row-shape"&&appendDefect.possibleAppendedEvidence?.trailingPreview===" A new theorem is proved."&&
+    appendDefect.possibleAppendedEvidence.closingOffset===valid.split("\n")[2].length-1,"specific evidence-after-closing-pipe lead");
+  const escapedSuffix=inspectPortfolioSyntax(valid.trimEnd()+" New \\|S\\|\n")[0];
+  req(escapedSuffix.kind==="misplaced-delimiter"&&escapedSuffix.possibleAppendedEvidence?.helper.includes("explicit exact prefix"),"escaped terminal math pipe retains original defect and adds repair lead");
+  req(!inspectPortfolioSyntax(valid.trimEnd()+" extra | math\n")[0].possibleAppendedEvidence,"ambiguous extra unescaped pipe is not presented as repairable");
+  req(!inspectPortfolioSyntax(valid.trimEnd().slice(0,-1)+"\n")[0].possibleAppendedEvidence,"missing closing pipe is not an appended-evidence lead");
+  const appReader=async ({revision})=>{const content=revision===id(1)?valid:appended;return {revision,path:"problems/README.md",sha:gitTextBlobIdentity(content).sha,content};};
+  const appendTransition=await preparedPortfolioSyntax({prepared:id(2),parent:id(1)},appReader,client);
+  req(appendTransition.status==="new-defects"&&appendTransition.newDefectCount===1&&appendTransition.defects[0].possibleAppendedEvidence&&
+    !JSON.stringify(appendTransition.defects).includes("\\u0000"),"repair lead is bounded; prepared malformed row still rejected");
+
   req(inspectPortfolioSyntax(valid+"\nfooter\n"+valid.split("\n")[2]).some(d=>d.kind==="detached-row"),"detached row");
   const detached=valid.trimEnd()+"\n\n"+valid.split("\n")[2].replace("sample/README.md","other/README.md")+"\n";
   const gapDefect=inspectPortfolioSyntax(detached)[0];
