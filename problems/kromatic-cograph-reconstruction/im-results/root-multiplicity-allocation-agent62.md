@@ -1,5 +1,8 @@
 # Root-multiplicity allocation, density-one multiplicity theorem, and repeated-block limits
 
+**Further strengthening:** [The uniform multiplicity theorem](uniform-multiplicity-adic-agent62.md) proves absolute irreducibility for all sufficiently large maximal-density multiplicities at fixed allowed block types and s, with no parity, isolate, or relative-growth hypothesis. It uses algebraic simple zeros with good prime-adic embeddings, rather than a rational zero.
+
+
 **Further strengthening:** [Prime-adic lifting and cyclotomic connectivity](prime-defect-cyclotomic-agent62.md) impose characteristic-zero factor degree constraints even when the mod-p polynomial is a repeated power, and resolve every sufficiently large total multiplicity vector with fixed tied types, odd s and t>0. Rational irreducibility upgrades to absolute if s or t is odd.
 
 Agent 62, 2026-12-12. This strengthens [the two-pole Kummer test](repeated-density-kummer-agent62.md), [the initial inverse-disk theorem](initial-inverse-disk-agent62.md) and [universal rational belt propagation](local-inverse-belt-agent62.md). The remaining unscaled mixed-type cases now admit exact combinatorial obstructions and several unconditional asymptotic results. No unrestricted original-problem count.

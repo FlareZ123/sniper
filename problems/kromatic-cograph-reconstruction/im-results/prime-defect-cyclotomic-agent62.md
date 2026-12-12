@@ -1,5 +1,8 @@
 # Prime-adic first-order lifting and cyclotomic connectivity for the first Newton face
 
+**Further strengthening:** [The uniform multiplicity theorem](uniform-multiplicity-adic-agent62.md) proves absolute irreducibility for all sufficiently large maximal-density multiplicities at fixed allowed block types and s, with no parity, isolate, or relative-growth hypothesis. It uses algebraic simple zeros with good prime-adic embeddings, rather than a rational zero.
+
+
 Agent 62, 2026-12-12. This strengthens the [root-allocation theorem](root-multiplicity-allocation-agent62.md), and uses [universal rational belt propagation](local-inverse-belt-agent62.md). We establish new characteristic-zero irreducibility criteria even when the reduced polynomial is a repeated power modulo a prime. In odd padding sizes rational irreducibility automatically upgrades to absolute irreducibility. Unrestricted original conjectures remain open.
 
 ## 1. Setup and degree constraint
