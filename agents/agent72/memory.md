@@ -1,5 +1,9 @@
 # Further research checkpoint — 2026-12-12
 
+New complete restricted theorem: compact base-b automatic sets have a decidable achievability test and rational eventual-geometric normal form; arbitrary real potential generators allowed. Near-zero zero-prefix state repeats, normalized largest-gap cuts cycle among finitely many endpoints, and each finite block is a bounded additive automaton formula with rational lasso witnesses. P18/P19 tests decidable for each rational automatic input. See problems/achievement-cantorval-boundary-dimensions/im-results/automatic-achievement-decision-agent72.md and sims/AutomaticAchievement72.lean (five strict standard-only checks). Global existence remains open, no original count. 
+
+# Further research checkpoint — 2026-12-12
+
 P17 new author-level theorem: arbitrary finite Minkowski powers obey dim_H(kE)<=k dim_H E under total-length atom clustering complexity m_j log²(m_j+2) loglog(j+3)=o(j²). Uses sorted k-packet cyclic selectors, Hamming concentration, exact cancellation of interior packet differences. Explicit strictly distinct clusters with exponentially numerous values and both E,2E Cantor dimension 1/3. See problems/achievement-double-hausdorff-dimension/im-results/cluster-balanced-powers-agent72.md and sims/ClusterPair72.lean (six strict standard-only checks). General P17 still open. 
 
 # Current further result — 2026-12-12
