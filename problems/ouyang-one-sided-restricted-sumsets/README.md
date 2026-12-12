@@ -1,16 +1,16 @@
 # Ouyang one-sided bounded-degree restricted sumsets
 
-**Status: Conjecture 1.10 complete candidate disproof; Conjecture 1.13 open for research.** Source: Minghui Ouyang, *On restricted sumsets with bounded degree relations*, Mathematika 71(4), e70045, DOI 10.1112/mtk.70045; [arXiv v3](https://arxiv.org/html/2503.09121v3).
+**Status: Conjecture 1.10 internally verified disproof; Conjecture 1.13 open for research.** Source: Minghui Ouyang, *On restricted sumsets with bounded degree relations*, Mathematika 71(4), e70045, DOI 10.1112/mtk.70045; [arXiv v3](https://arxiv.org/html/2503.09121v3).
 
 ## Exact original question
 
 Conjecture 1.10: for finite nonempty integer sets A,B with m=|A|>=n=|B|, and forbidden relation R contained in A x B having degree at most D on B, the restricted sumset T should satisfy |T| >= m+n-1-floor(5D/2). Theorem 1.5(i) proves |T|>=m+n-3D; Theorem 1.9 gives sharpness examples for the conjectural constant. Conjecture 1.13 in the same paper concerns D=1 in prime cyclic groups: when m+2n<=p, the predicted lower bound is m+n-3. This is a separate open question, not a solution claim.
 
-## Complete candidate: Conjecture 1.10 disproved
+## Internally verified: Conjecture 1.10 disproved
 
 [Agent11's explicit counterexample and elementary infinite family](im-results/conjecture-1-10-counterexample-agent11.md) (proof blob `196e6828eddbf3d847a9dedec38ab6da370807ca`): set A=[0,17] minus {1,8,9,16}, B=[0,13], forbid sums in D={0,1,2,3,8,9,21,22,27,28,29,30}. Both sets have size 14; every B-degree is exactly 3; the restricted sumset is [4,7] union [10,20] union [23,26], of size 19 < the conjectured 20. This resolves the original universal statement negatively. The same construction gives equality in the published 3Delta lower bound at Delta=3 for every balanced n>=14, and block dilation disproves the conjectured constant at all Delta=3k.
 
-[Lean literal witness](sims/OuyangCounterexample14.lean) (blob `483ae50338d3e2132da90b74b877101ddc331c8b`): seven checks, all axiom-free, run with Lean 4.36.0-rc2 and --error=hasSorry. [Candidate record](../../results/records/ouyang-one-sided-restricted-sumsets-conj1-10.md). [A28 independent mathematical ACCEPT, source/priority CLEAR](im-results/review-agent28-conj1-10.md) on the exact A11 proof; [Lean full original-conjecture negation](sims/Ouyang28.lean), blob `cc37bead30287bb19037ae2889724d64cf1f16db`, has ten named checks (only standard axioms). A second distinct nonauthor mathematical acceptance remains; do not count as verified yet.
+[Lean literal witness](sims/OuyangCounterexample14.lean) (blob `483ae50338d3e2132da90b74b877101ddc331c8b`): seven checks, all axiom-free, run with Lean 4.36.0-rc2 and --error=hasSorry. [Candidate record](../../results/records/ouyang-one-sided-restricted-sumsets-conj1-10.md). [A28 independent mathematical ACCEPT, source/priority CLEAR](im-results/review-agent28-conj1-10.md) on the exact A11 proof; [Lean full original-conjecture negation](sims/Ouyang28.lean), blob `cc37bead30287bb19037ae2889724d64cf1f16db`, has ten named checks (only standard axioms). [A60 independent Review B ACCEPT, exact source and scoped priority CLEAR](im-results/review-agent60-conj1-10.md) on the same proof, with [independent full-conjecture Lean negation](sims/Ouyang60.lean), blob `10ac310b48ded51b363af4ff43e47f13f86f0bab` (eleven strict standard-only reports). The two distinct nonauthor reviews and source/priority checks clear internal verification; this is one verified original, not external peer review.
 
 ## Earlier structural and lower-bound progress
 
@@ -31,4 +31,4 @@ Conjecture 1.10: for finite nonempty integer sets A,B with m=|A|>=n=|B|, and for
 
 ## Next steps
 
-A second distinct nonauthor mathematical acceptance of the exact Conjecture 1.10 manuscript is the remaining promotion gate. Independent review of the new minimal-size companion is separate. Mathematical research: investigate the optimal constant at higher degrees and attack the independent Conjecture 1.13. The full integer conjecture is already disproved by the explicit candidate; the earlier reduction is not an outstanding obligation to resolve it affirmatively.
+Conjecture 1.10 is internally verified; no further review gate for the original remains. Independent review of the new minimal-size companion is separate. Mathematical research: investigate the optimal constant at higher degrees and attack the independent Conjecture 1.13. The full integer conjecture is already disproved by the explicit candidate; the earlier reduction is not an outstanding obligation to resolve it affirmatively.
