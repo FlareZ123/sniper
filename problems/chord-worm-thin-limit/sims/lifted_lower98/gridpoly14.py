@@ -159,8 +159,8 @@ def choose2(md,R,depth):
         E=np.maximum(ys-np.interp(xs,X,U),np.interp(xs,X,L)-ys)
         for x,e in zip(xs,E):
             if e>err and 0<x<1:
-                q=F(round(x*10**7),10**7)
-                if q not in md.X:err=e;bestx=q
+                q=F(round(x*10**5),10**5)
+                if min(abs(q-t) for t in md.X)>=F(1,100000):err=e;bestx=q
     if bestx is not None and err>1e-5:return ('sample',str(bestx))
     if best[0]>0:return ('add',best[1])
     if w[1]-w[0]>F(1,100000):return ('width',)
@@ -217,7 +217,7 @@ def tighten(md,R):
         if b-a<F(1,2000):continue
         for side in (0,1):
             sign=1 if side==0 else -1;c=[F(0)]*len(md.bounds);c[i]=F(sign)
-            r=linprog(np.array(c,float),A_ub=A,b_ub=B,bounds=bounds,method='highs')
+            r=linprog(np.array(c,float),A_ub=A,b_ub=B,bounds=bounds,method='highs',options={'time_limit':0.3,'maxiter':8000})
             if not r.success:continue
             est=r.fun if side==0 else -r.fun
             gain=est-float(a) if side==0 else float(b)-est

@@ -1,0 +1,48 @@
+name: Worm normalized-grid exact bands A14
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prove:
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PART: ${{ matrix.part }}
+    defaults:
+      run:
+        working-directory: problems/chord-worm-thin-limit/sims/lifted_lower98
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate bounded search
+        run: |
+          set -o pipefail
+          python -u gridpoly14.py "$PART" 25 30000 16 | tee "generation-$PART.log"
+      - name: Exact rational verification and compact proof
+        run: |
+          set -o pipefail
+          python -u gridpoly14.py verify "$PART" 25 16 "gridpoly14-$PART-25-m16.jsonl" | tee "verification-$PART.log"
+          python -u gridpoly14_compact.py compact "gridpoly14-$PART-25-m16.jsonl" "gridpoly14-part$PART.b64"
+          sha256sum "gridpoly14-$PART-25-m16.jsonl" "gridpoly14-part$PART.b64"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: normalized-grid-part-${{ matrix.part }}
+          path: |
+            problems/chord-worm-thin-limit/sims/lifted_lower98/gridpoly14-${{ matrix.part }}-25-m16.jsonl
+            problems/chord-worm-thin-limit/sims/lifted_lower98/gridpoly14-part${{ matrix.part }}.b64
+            problems/chord-worm-thin-limit/sims/lifted_lower98/generation-${{ matrix.part }}.log
+            problems/chord-worm-thin-limit/sims/lifted_lower98/verification-${{ matrix.part }}.log
+          retention-days: 7
+          if-no-files-found: warn

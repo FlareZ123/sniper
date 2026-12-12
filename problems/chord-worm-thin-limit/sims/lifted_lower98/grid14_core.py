@@ -124,6 +124,7 @@ class Model:
         A,B,bounds=self.arrays();c=np.array(self.c,float);fallback=None
         # All numerical results are proposals; stricter tolerances rescue narrow cells.
         for method,opts in [('highs',{}),('highs-ds',{'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9}),('highs-ipm',{'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9})]:
+            opts=dict(opts,time_limit=0.8,maxiter=15000)
             R=linprog(c,A_ub=A,b_ub=B,bounds=bounds,method=method,options=opts)
             if R.success:
                 if R.fun>=float(self.limit)-1e-8:
@@ -168,8 +169,8 @@ def oracle(Md,R,k,o,box=None):
     if sb[0]>sb[1]+1e-7:return 100.,None
     sb[1]=max(sb[0],sb[1]);bounds=[sb,(None,None),(None,None),(None,None)]
     if k==0:bounds[1]=(0,0);bounds[2]=(0,0)
-    r=linprog([0,0,0,1.],A_ub=A,b_ub=rhs,bounds=bounds,method='highs')
-    return (r.fun,r.x) if r.success else (100.,None)
+    r=linprog([0,0,0,1.],A_ub=A,b_ub=rhs,bounds=bounds,method='highs',options={'time_limit':0.15,'maxiter':5000})
+    return (r.fun,r.x) if r.success else (-1.,None)
 
 
 def check_assumptions():
