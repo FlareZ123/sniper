@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 from itertools import product
 
@@ -80,6 +81,12 @@ def one_mark(mark):
     ]
     assert len(interior_table) == 24
     assert len(endpoint_table) == 51
+    endpoint_type_counts = Counter(edge_pair_type(row, endpoint_pairs) for row in endpoint_table)
+    expected_endpoint_type_counts = {
+        (0, 0): 1, (0, 1): 16, (0, 2): 16,
+        (1, 1): 1, (1, 2): 16, (2, 2): 1,
+    }
+    assert endpoint_type_counts == expected_endpoint_type_counts
 
     profiles = set()
     for assignment in interior_table:
@@ -104,6 +111,10 @@ def one_mark(mark):
             for size, edge_count, degrees in endpoint_signature
         ],
         "endpoint_table_rows": len(endpoint_table),
+        "endpoint_pair_type_counts": {
+            f"{first}{second}": count
+            for (first, second), count in sorted(endpoint_type_counts.items())
+        },
     }, interior_table, endpoint_table
 
 
