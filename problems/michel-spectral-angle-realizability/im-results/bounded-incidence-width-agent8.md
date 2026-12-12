@@ -78,3 +78,18 @@ For signed real all-angle classification, the known order-n Farey stratification
 [Lean](../sims/AngleTW8.lean.gz) compressed blob 3e975607fedaa52862a383a8d430e4731044e024, decoded 067d2798ee32a9f18daad4b941c7590b548514ff. Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, run gzip -dc sims/AngleTW8.lean.gz >/tmp/AngleTW8.lean; lean --error=hasSorry -DwarningAsError=true /tmp/AngleTW8.lean. Eleven named general theorems pass; standard axioms only. They check capped-count append and exact code residue/injectivity/bounds/shift/separation, not the real row-span theorem, graph-minor bound or full DP gluing, which are proved in prose.
 
 Credit A36 general theorem and exact-support closure, A115 prescribed-zero reduction, and A8 one-feedback-vertex class. The exact-support and fixed-ray questions are the source's stronger variants, not a recount of the verified permissive original. The indexed [primary source p.2](https://zga-arxiv.unionpdf.com/pdf/2612.12926#page=2) agrees that the central original permits zero arc entries. The bounded 12 December search for exact spectral angles, digraph patterns and treewidth found no equivalent bounded-incidence-width result; direct full source/prior review remains pending. General tree-decomposition CSP methods are well established (Samer–Szeider, JCSS 76 (2010), 103–114, DOI 10.1016/j.jcss.2009.04.003); no novelty claimed for general DP or standard graph coloring. The contributions are the exact row summaries, width-controlled phase-coset compression, and integer-shift order-type gluing for this realization problem. Independent review requested. No verified original count change. General unrestricted unsigned complexity remains open.
+
+
+## Executable signed/rational-ray order-type DP
+
+The companion implementation is now available: [angle_ray_tw8.py.gz](../sims/angle_ray_tw8.py.gz), compressed Git blob `85b4a14e486ee2a786c91cae56f043c8b977e38e`, uncompressed Python blob `b155dbebb2079e7239beec4831ddd337b144b0e9`. It reuses the unsigned prototype's elimination-tree decomposition and implements exact integer-cell/fractional-rank tokens, cone summaries (including line/half-plane and full plane), prescribed active/zero coordinates, and join via ordered class alignments. Each alignment is a sequence of left-only, right-only, or matched classes, restricted by shared coordinate equalities; this enumerates exactly all merged total preorders, in at most exponential time in the boundary size. Distinct signed/complex arc phases are specified by their residues modulo 2Q. No floating-point geometric predicates are used.
+
+Run:
+
+```sh
+gzip -dc sims/angle_tw8.py.gz > /tmp/angle_tw8.py
+gzip -dc sims/angle_ray_tw8.py.gz > /tmp/angle_ray_tw8.py
+python /tmp/angle_ray_tw8.py
+```
+
+Local results 2026-12-12: 252 exhaustive signed cases (all order 1–2 signed patterns, three target angles), 26 feasible; 100 seeded order-3 rational-ray cases with optional support restrictions, 9 feasible; 53,248 cone/target comparisons (all subsets of 12 equally spaced rays and 13 zero/ray targets); eight directed signed-cycle checks. The independent small-instance oracle enumerates a uniform phase grid with first active phase fixed to zero, then tests all supporting half-planes of each input cone instead of using the compressed summary. The order-type gluing proof above, not finite regression evidence, establishes the unbounded theorem. Lean scope remains the unsigned count and modular lemmas.
