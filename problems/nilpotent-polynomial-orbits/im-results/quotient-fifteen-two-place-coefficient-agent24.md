@@ -10,9 +10,9 @@ a^15 = 1+qB+(k-1)B(B-1)+cB(B-1)(B-a).
 ```
 For both signs of a,k,c, if c!=0 then:
 * |a| >= 2^21 implies |c| > |a|;
-* |a| >= 2^66 implies |c| > |a|^(3/2).
+* |a| >= 2^54 implies |c| > |a|^2 (stronger than the earlier three-halves bound at 2^66).
 
-Consequently, using the existing c=0 exclusion, any solution at |a| >= 2^66 has |k| < 1.1 |a|^(5/2). This strengthens the earlier fourth-root growth, but does not by itself improve the universal base cutoff 2^136.
+Consequently, using the existing c=0 exclusion, any solution at |a| >= 2^54 has |k| < 1.1 |a|^(7/3). This strengthens the earlier fourth-root growth, but does not by itself improve the universal base cutoff 2^136.
 
 ## 1. Polynomial and height
 
@@ -78,11 +78,14 @@ The pseudo-remainder identity is e^2 F-(r1 K+r0)=(p3 e K+p2 e-p3 f)H. Consequent
 |20|12|1|21|3|1417176|
 |16|8|1|38|7|158723712000|
 |16|12|3/2|66|3|61|
+|24|20|2|54|3|30720|
 
-First line supersedes second (a smaller-modulus alternative). Earlier single-place searches reached exponents 1/2 and 3/4 at b=21 and 29 respectively, both subsumed by line 1. The lattice discovery search is not part of acceptance.
+First line supersedes second (a smaller-modulus alternative); the fourth line supersedes the third throughout its region. The fourth certificate has three reconstructed rows of 582 total terms each, with exact specialized gcd G0=30720, and independently passed the same integer/rational replay. Earlier single-place searches reached exponents 1/2 and 3/4 at b=21 and 29 respectively, both subsumed by line 1. The lattice discovery search is not part of acceptance.
 
 Source and two certificates: [twoplace15_agent24.tar.xz](../sims/twoplace15_agent24.tar.xz), Git blob ace49d059c6d3c227a2d89c30a4d52eff74dcc66, SHA256 c0dc1224ec2c30aae836d195481c711a7340960bca91672cf2d880a2a73b673f. Strongest linear certificate: [linear21_agent24.json.xz](../sims/linear21_agent24.json.xz), blob bd64a3e083a23d3b28ecbc93b67ad3a7cd72e33d, SHA256 f26b42651ef46f4deb5ab77c62562989128743da79710f8e0d97743473dd3594.
 
-Extract the archive into an empty directory, decompress the separate linear21 certificate to linear21.json, then run `python two_place_c24.py linear21.json linear.json three_halves.json` with Python and SymPy. All checks use exact integer/rational/polynomial arithmetic and resultants. Eight scalar algebraic declarations in TwoPlaceCoefficient15.lean passed Lean 4.36.0-rc2 with only standard axioms (run `lean TwoPlaceCoefficient15.lean`); the polynomial certificate computation is Python rather than kernel formalized.
+The new [squared certificate](../sims/squared54_agent24.json.xz) has Git blob 519ec5b0ff07bae18055dce658d1295cc75c0e09, SHA256 5f3c184e7f2a06cfb7af5a8a2c26fcb4231a6093c82477b681460b2fb914d045.
 
-**Remaining:** extend d and optimize b; exploit the new interval for k in the four-divisor symbolic lattice, and reduce the finite signed prime-power residual. Independent mathematical review requested.
+Extract the archive into an empty directory, decompress the separate linear21 and squared54 certificates to linear21.json and squared54.json respectively, then run `python two_place_c24.py linear21.json linear.json three_halves.json squared54.json` with Python and SymPy. All checks use exact integer/rational/polynomial arithmetic and resultants. Eight scalar algebraic declarations in TwoPlaceCoefficient15.lean passed Lean 4.36.0-rc2 with only standard axioms (run `lean TwoPlaceCoefficient15.lean`); the polynomial certificate computation is Python rather than kernel formalized.
+
+**Remaining:** extend d and optimize b; exploit the new interval for k in the four-divisor symbolic lattice, and reduce the remaining finite signed prime-power residual (the exponent>=12 range is now completely excluded in [high prime powers](quotient-fifteen-high-prime-powers-agent24.md)). Independent mathematical review requested.
