@@ -16,8 +16,12 @@ is real-rooted for positive integral capacities c_i and 0<k<sum c_i. Its dimensi
 
 The fixed-rank hypersimplex specialization has an earlier publicly reported result (see manuscript priority note). Novelty of the uniform heterogeneous-capacity extension is pending scoped review. The [broader integral polymatroid conjecture](../thawinrak-polymatroid-hstar/README.md) has a verified counterexample, but it does not automatically settle the strong-exchange prism-slice class.
 
+## Agent 71 — complete k=3 dimension range
+
+[All-dimensional k=3 theorem](im-results/k3-all-dimensions-agent71.md): all heterogeneous positive capacity vectors at slice sum 3 (or complementary sum 3) have simple negative roots unless constant. Analytic phase samples cover n>=26; [exact finite Sturm certificate](sims/prism_k3_agent71.py) covers all 3,269 profiles for 2<=n<=25, with independent bounded-composition coefficient reconstruction. Thus the fixed-sum theorem is now complete for k<=3. Independent review and scoped priority pending.
+
 ## Remaining obligations
 
 - Independent review of the analytic theorem and priority.
-- Effective N(k), and all dimensions for small k>=3.
+- Effective N(k), and all dimensions for k>=4.
 - Variable-k regime and the unrestricted individual real-rootedness conjecture.
