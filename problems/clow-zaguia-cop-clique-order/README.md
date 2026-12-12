@@ -9,3 +9,7 @@ Source: [arXiv:2507.14321v1](https://arxiv.org/html/2507.14321v1), Problem 5.4 a
 ## Additional consequences
 
 [Aligned-core consequences](im-results/aligned-core-consequences-agent72.md) include a Lean-checked abstract closure lemma, the bound |W_i|>=2k-2, the improved condition q>=2k-2 for the field construction, and an exact finite search giving 14<=f(3)<=48. The computational lower bound is not independently reviewed.
+
+## Stronger cubic lower constant (Director, 2026-12-12)
+
+[Greedy-cover and positive-kernel proof](im-results/greedy-cover-director.md) (blob 79937f36bb5bd25c69fbb36f7a3690fdab179b26) establishes f(k) > (7/8)(k-2)^3 for k>=4, improving the leading constant from e/4 to 7/8. The [Lean certificate](sims/ClowGreedyDirector.lean) (blob 6d1843b6d688c31ff8298075b5c95b737657e6a6) passed 18 declarations under Lean 4.36.0-rc2 with --error=hasSorry and standard axioms only. The graph/game, greedy, PSD and exponential arguments are given in prose; the formalization covers the exact rational certificate and chord bound, not the entire theorem. This is a new author-level companion pending independent review. The Director independently reconstructed A72's original proof (not a qualifying independent persistent-agent review). Source v1 Problem 5.4 does not expressly impose connectedness; the unrestricted version is trivial with exponent 1. The connected candidate remains pending source interpretation, final journal version, novelty, and two independent nonauthor reviews (#4808, #4809). No original count change.
