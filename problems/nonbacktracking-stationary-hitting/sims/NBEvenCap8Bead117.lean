@@ -40,6 +40,63 @@ def knew : Rat := 279868/1744155
 def bcnew : Rat := 411611/5846600
 def e4 : Rat := 7/90
 def a : Rat := 1/4
+
+/- Degree-at-most-two polynomial arithmetic. The bead formula contains only
+   products of affine expressions, so this truncated multiplication is exact. -/
+structure Poly2 where
+  c0 : Rat
+  c1 : Rat
+  c2 : Rat
+  deriving DecidableEq, Repr
+
+def pc (x : Rat) : Poly2 := ⟨x, 0, 0⟩
+def pv : Poly2 := ⟨0, 1, 0⟩
+def padd (p q : Poly2) : Poly2 := ⟨p.c0+q.c0,p.c1+q.c1,p.c2+q.c2⟩
+def pneg (p : Poly2) : Poly2 := ⟨-p.c0,-p.c1,-p.c2⟩
+def psub (p q : Poly2) : Poly2 := padd p (pneg q)
+def pscale (a : Rat) (p : Poly2) : Poly2 := ⟨a*p.c0,a*p.c1,a*p.c2⟩
+def pmul (p q : Poly2) : Poly2 :=
+  ⟨p.c0*q.c0,
+   p.c0*q.c1+p.c1*q.c0,
+   p.c0*q.c2+p.c1*q.c1+p.c2*q.c0⟩
+def psq (p : Poly2) : Poly2 := pmul p p
+def evalPoly2 (p : Poly2) (x : Rat) : Rat := p.c0+p.c1*x+p.c2*x*x
+
+def kPoly : Poly2 := pscale (1/126) (psub (pc 2) (pscale 9 pv))
+def sumW2 : Poly2 := padd (padd (pc (21*w0*w0)) (pscale 14 (psq (padd (pc w0) kPoly)))) (psq pv)
+def gradPoly : Poly2 := padd (pscale 14 (psq kPoly)) (pscale (4/9) (padd (pc (8/9)) (pscale 2 kPoly)))
+def ruvPoly : Poly2 := pscale (2/7) (psub (pc 1) pv)
+def beadRaw : Poly2 :=
+  padd (psub (pc (27*h8-(3-A0))) (pscale (3/2) (padd sumW2 gradPoly)))
+    (pmul (psub (pc 1) pv)
+      (padd (padd (pc w0) (pscale (1/2) ruvPoly)) (pscale (-3/2) pv)))
+def beadExpected : Poly2 := ⟨11388337/26309700,-145/126,-1/14⟩
+
+theorem bead_polynomial_expansion : beadRaw=beadExpected := by decide +kernel
+/- Clear the common denominator (7L+4)^2 in the two-bead class formula.
+   Equality of these coefficient triples is the all-length factorization. -/
+def Lpoly : Poly2 := pv
+def denPoly : Poly2 := padd (pscale 7 pv) (pc 4)
+def denSq : Poly2 := psq denPoly
+def classWNum : Poly2 :=
+  padd
+    (padd (psub denSq (pscale (7*A0) (pmul Lpoly denPoly))) (pscale 49 Lpoly))
+    (pneg (pscale (2/7) (pmul (padd (pscale 7 Lpoly) (pc 2)) denPoly)))
+def beadNum : Poly2 :=
+  padd (padd (pscale (11388337/26309700) denSq)
+    (pscale (-290/126) denPoly)) (pc (-4/14))
+def twoBeadRawNum : Poly2 :=
+  psub (padd (pscale (3-A0) denSq) (pscale 2 beadNum)) classWNum
+def twoBeadClosedNum : Poly2 :=
+  padd (pscale (5764191373/2302098750) denSq)
+    (pscale (1/625) (pmul (psub Lpoly (pc 3)) (padd (pscale 19831 Lpoly) (pc 6532))))
+
+theorem two_bead_factorization_polynomial : twoBeadRawNum=twoBeadClosedNum := by decide +kernel
+theorem two_bead_factorization_eval (x : Rat) :
+  evalPoly2 twoBeadRawNum x=evalPoly2 twoBeadClosedNum x := by
+  have h := congrArg (fun p : Poly2 => evalPoly2 p x) two_bead_factorization_polynomial
+  exact h
+
 theorem bead_polynomial_coefficients :
   beadR 0=11388337/26309700 /\
   2*(beadR 1+beadR 0-2*beadR (1/2))= -1/14 /\
@@ -59,6 +116,16 @@ def twoBeadDelta (L : Nat) : Rat :=
 theorem two_bead_F3_eval : 3-A0+2*beadR (2/25)-classW3=twoBeadF3 := by decide +kernel
 theorem two_bead_endpoint : twoBeadF3-3*rootMax=twoBeadMargin /\ twoBeadMargin>0 := by decide +kernel
 theorem two_bead_delta_at_three : twoBeadDelta 3=0 := by decide +kernel
+theorem two_bead_delta_nonneg (L : Nat) (hL : 3 <= L) : 0 <= twoBeadDelta L := by
+  have hL' : (3:Rat) <= (L:Rat) := Nat.cast_le.mpr hL
+  have h1 : 0 <= (L:Rat)-3 := sub_nonneg.mpr hL'
+  have h2 : 0 <= (19831:Rat)*(L:Rat)+6532 :=
+    add_nonneg (mul_nonneg (by decide) (Nat.cast_nonneg L)) (by decide)
+  have h3 : 0 <= (7:Rat)*(L:Rat)+4 :=
+    add_nonneg (mul_nonneg (by decide) (Nat.cast_nonneg L)) (by decide)
+  have h4 : 0 <= 625*((7:Rat)*(L:Rat)+4)^2 :=
+    mul_nonneg (by decide) (sq_nonneg ((7:Rat)*(L:Rat)+4))
+  exact div_nonneg (mul_nonneg h1 h2) h4
 def base : Rat := 4319/1800
 def baseGap : Rat := -4014511/52619400
 theorem global_base_gap : base-3*rootMax=baseGap /\ baseGap<0 := by decide +kernel
@@ -67,11 +134,15 @@ theorem global_base_gap : base-3*rootMax=baseGap /\ baseGap<0 := by decide +kern
 #print axioms potential_cycle_bounds
 #print axioms degree_two_charge
 #print axioms balanced_root_budgets
+#print axioms bead_polynomial_expansion
+#print axioms two_bead_factorization_polynomial
 #print axioms bead_positive_credit
 #print axioms target_star_constants
 #print axioms bead_class_compensation
+#print axioms two_bead_factorization_eval
 #print axioms two_bead_F3_eval
 #print axioms two_bead_endpoint
 #print axioms two_bead_delta_at_three
+#print axioms two_bead_delta_nonneg
 #print axioms global_base_gap
 end NBEvenCap8Bead117
