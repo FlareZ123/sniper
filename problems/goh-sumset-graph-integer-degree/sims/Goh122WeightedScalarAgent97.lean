@@ -1,6 +1,18 @@
 import Std
 namespace Goh122WeightedScalarAgent97
 
+def weightedDegree (d : Nat) (selfOutside : Bool) : Nat :=
+  if selfOutside then 2 * (d + 1) - 1 else 2 * d
+
+theorem weightedDegree_ge_twice (d : Nat) (selfOutside : Bool) :
+    2 * d <= weightedDegree d selfOutside := by
+  cases selfOutside <;> simp [weightedDegree] <;> omega
+
+theorem ordinary_bound_of_weighted (b d s t : Nat)
+    (hdegree : 2 * d <= t) (hweighted : 43 * b * t <= 234 * s) :
+    43 * b * d <= 117 * s := by
+  omega
+
 def eBound : Bool := (List.range 11).all fun e =>
   if e == 0 then true else decide (43 * (2 * e * (31 - 2 * e)) <= 234 * (61 - 2 * e))
 
@@ -48,6 +60,8 @@ theorem J8_12_attains : 17 * 8 * (2 * 12 - 1) = 92 * (3 * 8 + 12 - 2) := by deci
 
 theorem E9_attains : 43 * (2 * 9 * (31 - 2 * 9)) = 234 * (61 - 2 * 9) := by decide
 
+#print axioms weightedDegree_ge_twice
+#print axioms ordinary_bound_of_weighted
 #print axioms weighted_AP_scalar_envelope
 #print axioms clique_HJ_strict
 #print axioms exact_HJ_maxima
