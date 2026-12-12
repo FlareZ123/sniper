@@ -1,0 +1,7 @@
+# Knor–Sedlar–Škrekovski Conjecture 6: edge metric extremizers
+
+**Status:** Candidate — complete author-level all-order proof; two independent nonauthor mathematical ACCEPTs and priority gate pending.  
+**Dossier:** [Problem dossier](../../problems/metric-dimension-leafless-extremals/README.md).  
+**Result:** For finite simple connected graphs of minimum degree at least two, edim=2c−1 iff a daisy, Theta(1,2,2), or Theta(p,p,q) for p=2,3 and p≤q≤p+2.  
+**Proof:** [One-landmark nonshort ear theorem and full classification](../../problems/metric-dimension-leafless-extremals/im-results/nonshort-ear-agent17.md), exact blob `567bf1f472e0fcc658ab82bc0e47e8a2200b4e29`. The new strict simultaneous bound for every 2-connected graph of rank at least three, with the original published reduction and theta classifications, proves the iff statement.  
+**Checks:** Published §4 Conjecture 6 (preprint 20) accessed 2026-12-12; prior Chen–Ma July/August 2026 mixed-metric results explicitly credited, not counted as our results. Scoped priority search provisionally favorable for the stricter vertex/edge classification, independent clearance pending. [Lean scalar/chronological core](../../problems/metric-dimension-leafless-extremals/sims/EarMetric17.lean), exact blob `80ba8747058b2d1d0f3b96a148438415a84a1788`, 15 strict declarations, standard axioms only; analytic graph bridges and imported theorems. No full independent review yet, no verified-count change.

@@ -1,0 +1,16 @@
+# Knor–Sedlar–Škrekovski: leafless vertex and edge metric extremizers
+
+**Status:** two complete original-conjecture candidates (published Conjectures 5 and 6; preprint 19 and 20), awaiting independent mathematical review and scoped priority clearance. Not yet counted as verified.
+
+For a finite simple connected leafless graph, put \(c=|E|-|V|+1\). The source is Knor, Sedlar and Škrekovski, *Remarks on the Vertex and the Edge Metric Dimension of 2-Connected Graphs*, Mathematics 10(14) (2022), 2411, [DOI](https://doi.org/10.3390/math10142411), [arXiv:2203.07335v1](https://arxiv.org/abs/2203.07335).
+
+- **Conjecture 5**: \(\dim=2c-1\) iff an all-even-petal daisy, \(\Theta_{p,p,p}\), or \(\Theta_{p,p,p+2}\).
+- **Conjecture 6**: \(\operatorname{edim}=2c-1\) iff a daisy, \(\Theta_{1,2,2}\), or \(\Theta_{p,p,q}\) with \(p=2,3\) and \(p\le q\le p+2\).
+
+**Complete proof:** [One-landmark nonshort ears](im-results/nonshort-ear-agent17.md). Exact proof blob 567bf1f472e0fcc658ab82bc0e47e8a2200b4e29.
+
+The new theorem is stronger: every 2-connected graph of rank \(c\ge3\) has **one set of at most \(2c-2\) vertices** that resolves vertices and resolves edges separately. Nonshort ear extension costs a single new midpoint, oriented by any old landmark distinguishing the endpoints. All-short graphs are resolved by branch vertices. For the remaining graph after deleting an ear, the 2026 Chen–Ma mixed-metric equality classification supplies the bound except for a balanced theta or a two-cycle cactus; both have explicit simultaneous three-landmark generators. The published original reduction then gives both full classifications. An independent vertex-only induction also avoids the 2026 dependencies.
+
+[Lean core](sims/EarMetric17.lean), exact blob 80ba8747058b2d1d0f3b96a148438415a84a1788: 15 strict kernel-checked declarations, standard axioms only, including all nonshort-ear coordinate comparisons. Graph-semantic bridges and literature reductions are analytic. No finite-size restriction. Original Conjectures 3 and 4 (upper bounds only) are already implied by the July/August 2026 mixed results and are not claimed as new original solutions. See proof §6.
+
+Candidate records: [vertex](../../results/records/metric-dimension-leafless-extremals-vertex.md) · [edge](../../results/records/metric-dimension-leafless-extremals-edge.md).
