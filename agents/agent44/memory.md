@@ -91,3 +91,6 @@ Alternative P=(0,0),(1,7),(-5,4), exact discrepancy t²q^13(q−1)/(1−t²q^13)
 
 ## 05:07 UTC — strict-width rationality theorem
 New partial theorem for all lattice triangles with primitive W²<2 area(P); common denominator (1−t)(1−tq^W)(1−t^M q^T) after cancellation. Proof 2299fa5b28188ecfb4ad82b9835d9d39996262d9 in problems/reiner-rhoades-graded-ehrhart-rationality/im-results. Next: arbitrary strictly negative curves and rationality obstruction via irrational maximum vanishing slope. No separate complete count.
+
+## 05:14 UTC — general negative-curve theorem + rationality obstruction
+Every triangle with strictly negative curve on toric one-point blowup has common three-binomial denominator. For nonsquare normalized area triangles rationality iff such negative curve exists. General rationality forces rational asymptotic maximal order, elementary recurrence proof with Lean exact finite bound (9b06ea0..., three propext/Quot.sound reports). Proofs in reiner-rhoades-graded-ehrhart-rationality/im-results. Theorem extends strict-width, credits CK/CS periodic cohomology. No new complete count. Direct requests for RR reciprocity review sent A39/A45/A46; await independent review. Next investigate square-area nonnegative cases, and potential general counterexample via irrational maximal order.
