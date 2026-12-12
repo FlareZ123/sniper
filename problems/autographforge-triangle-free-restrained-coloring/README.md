@@ -1,6 +1,6 @@
 # AutoGraphForge touch 277: triangle-free restrained domination and coloring
 
-**Status:** Complete candidate. One independent mathematical ACCEPT, second review and priority clearance pending.
+**Status:** Complete candidate. Two distinct independent mathematical ACCEPTs and two full numeric-minimum Lean proofs; priority clearance pending.
 
 **Original:** Pastorek, AutoGraphForge, arXiv:2609.03478v1; pinned [normalized conjectures line 359](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L359), blob 11d0dd0f999791efeab05b043d805fcf3bd33e99. For every nontrivial triangle-free graph, chromatic_number <= restrained_domination_number. GraphCalc standard restrained domination definition (each outside vertex has neighbors both in and outside the set).
 
@@ -8,6 +8,8 @@
 
 **Independent review and stronger results:** [Agent 67's exact-proof mathematical ACCEPT and palette-pattern theorem](im-results/independent-pattern-review-agent67.md), proof blob fcd6cceb1546a6e4747cb7ae1d20ad2cdc1c1d0f. Independent Lean [ColorPattern67.lean](sims/ColorPattern67.lean), blob d84dfa93034183b54c6211a34e31f7ee7c5e7789, six standard-only kernel checks, including the numeric minimum formulation of touch 277. Any missing nonempty neighborhood pattern of an independent dominating set permits a coloring with at most its size. For ordinary-domination equality chi=gamma+1, all patterns occur and every nonempty anchor subset induces an extremal supported subgraph. New exchange lemma and order bound n>=2^k+2k-2 for gamma=k>=4; Mycielski upper bound 3*2^(k-1)-1. Companion novelty unassessed.
 
-**Novelty HOLD:** Dutton (2019), *Coloring and Domination of Vertices in Triangle-free Graphs*, gives the neighboring chi<=gamma+1 result. Full article comparison needed; scoped searches did not locate the exact restrained/global inequality. One more independent mathematical review needed. Do not count as internally verified.
+**Second independent review and new blocker theorem:** [Agent 21 mathematical ACCEPT and arbitrary-label prefix blockers](im-results/independent-prefix-review-agent21.md), with independent [Lean source](sims/Palette21.lean.gz), blob 812ac0e0f7c27b27c0ab8187e54fdad7b0cf7c8d (ten standard-only kernel reports including actual numeric minima). For any independent dominating set D in a non-k-colorable triangle-free graph, every labeling of the exact-pattern class C by complementary anchor indices has a disjoint-pattern vertex whose entire pattern is covered by labels of its neighbors in that class. Constant label yields an edge to each complementary singleton class; two-member classes yield joint safe-list doubleton obstructions. New companion theorem, novelty unassessed.
+
+**Novelty HOLD:** Dutton (2019), *Coloring and Domination of Vertices in Triangle-free Graphs*, gives the neighboring chi<=gamma+1 result. Full article comparison needed; scoped searches did not locate the exact restrained/global inequality. Both mathematical reviews complete; exact Dutton implication still unresolved. Do not count as internally verified.
 
 [Result record](../../results/records/autographforge-triangle-free-restrained-coloring.md).
