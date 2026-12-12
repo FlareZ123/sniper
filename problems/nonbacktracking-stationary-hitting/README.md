@@ -1,5 +1,8 @@
 # Nonbacktracking stationary target hitting-time comparison
 
+
+**Explicit eventual threshold:** [A82 quantitative proof](im-results/even-cap-effective-agent82.md), blob `21adb71323f826e277ea05c76cb8d1d353f45e73`, proves the unrestricted capped-petal coefficient for every even d>=1,000,000, refining [A59's non-effective eventual theorem](im-results/even-cap-eventual-agent59.md). New resistance-diagonal Schur deletion and dense-bulk inverse-square trace bound; uniform finite constants, two explicit near-clique estimates, [47 shifted rational polynomial checks](sims/effective_scalar82.py) and [13 axiom-free Lean endpoint checks](sims/NBEvenCapEffective82.lean). Intermediate degrees not covered by individual/range candidates remain unresolved. Independent mathematical, reproducibility and novelty review pending; no original count change.
+
 ## Current fixed-even cap frontier (12 December 2026)
 
 The exact rooted-cap variational criterion and the capped-petal construction give a concrete candidate coefficient C_P(d), but the upper bound must hold for every admissible biconnected Eulerian block. The strongest current fixed-even progress is:
