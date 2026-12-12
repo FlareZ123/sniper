@@ -144,3 +144,8 @@ so its discriminant is
 \left(L_r-\frac{t^2}{2}\right)^2-2t^2B_r,
 \]
 and its real vertex is (C_r^*=\frac12-L_r/t^2). Thus a sufficient condition for (Q_r(C)>0) for every real (C) is (Delta_r<0). On the actual integer interval (0\leq C\leq R), convexity reduces a positive-sign check to the endpoints and the nearest integer(s) to (C_r^*); a negative-sign check reduces to the two endpoints because a convex function attains its maximum on an interval at an endpoint. This is an exact reduction of the remaining (C)-parameter, not yet a bound on (Delta_r).
+
+
+## Compatibility reduction
+
+For each fixed (n,A,B,C), the four (H^{(r)}) are themselves h*-polynomials and therefore have nonnegative coefficients. A possible next step is to use the Chudnovsky–Seymour compatibility criterion: for a finite family of real polynomials with nonnegative coefficients, pairwise compatibility implies compatibility of the whole family. It would therefore suffice to establish the six pairwise compatibilities among (H^{(4)},H^{(5)},H^{(6)},H^{(7)}) for every admissible (n,A,B,C). This is stronger than checking that the four vertices are individually real-rooted, and it is exactly the missing condition needed to pass through the convex-combination identity.
