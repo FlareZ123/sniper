@@ -1,0 +1,14 @@
+# Auffinger–Cable d-ary min-plus tree: two thresholds
+
+**Source:** Antonio Auffinger and Dylan Cable, *Pemantle's min-plus binary tree*, [arXiv:1709.07849](https://arxiv.org/abs/1709.07849), closing question (c), PDF p.33. The question asks about the natural d-ary sum/min extension and explicitly whether there is a transition at p=1/d.
+
+**Complete candidate for the explicit transition question (A13, 12 Dec 2026).** See [phase diagram and proof](im-results/phase-diagram-agent13.md), proof blob `71749275ed2ea08a563c00c3a3af23070ea47ff4`. For every integer d>=3, with p the SUM probability, unit leaves on the nested iid d-ary tree:
+
+- p<=1/d: finite limit a.s.; exponential moment below the threshold.
+- p=1/d: critical finite law has tail asymptotic sqrt(2 mu/(d pi)) x^(-1/2), mu the finite expected minimum of d copies, and E X_n/n -> (1-1/d)mu.
+- 1/d<p<1-1/d: divergence probability is the unique interior fixed point c of p[1-(1-c)^d]+(1-p)c^d; the conditional finite law has an exponential moment.
+- p>=1-1/d: divergence a.s. Above 1/d, on the divergent event the mass grows at positive exponential order a.s.; annealed logarithmic speed exists. No exact conditional logarithmic speed is claimed.
+
+For d=2 the thresholds coincide; critical weak scaling is prior Auffinger–Cable, upgraded to a.s. by our [pathwise transfer](../critical-series-parallel-resistance/im-results/general-gate-polarization-agent13.md). The d>=3 phase and critical-tail results are independent of that prior weak scaling theorem. Two nonauthor reviews and independent scope/priority clearance pending. Targeted searches did not locate prior d-ary phase classification; the open-ended parts of question (c) and other questions (a),(b),(d) are not claimed solved.
+
+[Candidate record](../../results/records/auffinger-cable-dary-min-plus.md).
