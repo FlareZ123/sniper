@@ -45,3 +45,10 @@ Two disjoint two-terminal path components add (3\cdot14^2=588) possibilities, an
 ## Normalized introduce/forget sequence
 
 A path decomposition of width (p) can be refined to a sequence of single-vertex introduce and forget operations without increasing the maximum bag size. At a cut, let (B) be the introduced vertices that still have a neighbor not yet introduced; then (|B|\leq p). Every earlier neighbor of a newly introduced vertex lies in (B), and a vertex can be forgotten only after all its neighbors have been introduced. Thus the general minimum-degree-three condition is checked by requiring its saturated realized-degree counter to be at least three at forget time. This gives a precise transition system on which the path-forest profile automaton can operate.
+
+
+### Transition soundness/completeness observation
+
+On an introduce-(x) step, update each old forest signature independently: add any admissible subset of the new edges incident to (x), respecting degree at most two in the selected forest, and reject/dismiss any newly closed cycle as above. Do not combine components taken from different old signatures. Completeness follows because deleting (x) from any path forest in the enlarged graph yields a single old path forest (possibly split into two components), hence one signature already present in the old state. This avoids spurious combinations of paths that are individually realizable but not jointly vertex-disjoint.
+
+On a forget-(v) step, the underlying forest is unchanged; only its boundary annotation changes. A degree-two (v) becomes an internal path vertex and its two adjacent segment lengths are added. A degree-one (v) is a now-closed endpoint and its component can no longer participate in a future cycle. These operations are deterministic on each signature.
