@@ -107,4 +107,84 @@ theorem edge_bound (D n m K : Int) (hK : K=D*n-2*m)
 #print axioms joint_ledger
 #print axioms edge_bound
 
+
+-- Local weighted independent-set and higher-deficit payment arithmetic.
+theorem three_h3 (C T : Int) (hC : 0 ≤ C) (hT : 3+C ≤ T)
+    (hclique : T ≤ 4) : C+2 < 5 ∧ 0 < T := by omega
+
+theorem four_h4 (C T : Int) (hC : 0 ≤ C) (hT : 4+C ≤ T)
+    (hclique : T ≤ 4) : C+2 < 5 ∧ 0 < T := by omega
+
+theorem three_h2_low_cross (C T n2 N : Int)
+    (hC : 1 ≤ C ∧ C ≤ 2) (hT : 6+C ≤ T)
+    (hbudget : 2*n2 ≤ 6-C) (hN : N=T-n2) : 5 ≤ N := by omega
+
+theorem three_h2_high_cross (C T npos N : Int)
+    (hC : 3 ≤ C ∧ C ≤ 4) (hT : 6+C ≤ T)
+    (hbudget : npos ≤ 6-C) (hN : N=T-npos) : 5 ≤ N := by omega
+
+theorem four_h3_low_cross (C T n2 N : Int)
+    (hC : 1 ≤ C ∧ C ≤ 2) (hT : 7+C ≤ T)
+    (hbudget : 2*n2 ≤ 8-C) (hN : N=T-n2) : 5 ≤ N := by omega
+
+theorem four_h3_high_cross (C T npos N : Int)
+    (hC : C=3) (hT : 7+C ≤ T)
+    (hbudget : npos ≤ 8-C) (hN : N=T-npos) : 5 ≤ N := by omega
+
+theorem small_cross_pair (C a b : Int) (hC : C ≤ 2)
+    (ha : a ≤ 1) (hb : b ≤ 1) : C+a+b < 5 := by omega
+
+theorem independent_pair_no_cross (C : Int) (hC : C ≤ 4) :
+    C+0+0 < 5 := by omega
+
+theorem alpha_two_size (T E : Int) (hT : 0 ≤ T)
+    (hE : E ≤ 2*T) (hMantel : T*(T-2) ≤ 4*E) : T ≤ 10 := by
+  by_cases hh : T ≤ 10
+  · exact hh
+  · have hp : 0 < T := by omega
+    have hd : 0 < T-10 := by omega
+    have hm := Int.mul_pos hp hd
+    have hr : T*(T-2) = T*(T-10)+8*T := by
+      rw [Int.mul_sub, Int.mul_sub]
+      rw [Int.mul_comm T 2, Int.mul_comm T 10]
+      omega
+    omega
+
+theorem three_strict_slack (q h L : Int)
+    (hcase : (q ≤ 7 ∧ h ≤ q) ∨ (q=12 ∧ h ≤ 1))
+    (hL : L=32-(2*q+h)) : 7 ≤ L := by omega
+
+theorem four_strict_slack (q h L : Int)
+    (hcase : (q ≤ 11 ∧ h ≤ q) ∨ (q=16 ∧ h ≤ 2))
+    (hL : L=44-(2*q+h)) : 10 ≤ L := by omega
+
+theorem higher_ge_five (k A L : Int) (hk : 5 ≤ k)
+    (hA : 30*A ≤ 273*k) (hL : L=12*k-4-A) :
+    2*k+1 ≤ L := by omega
+
+theorem one_fifth_ledger (C G N0 H K I W L Delta n : Int)
+    (hK : K=C+G+N0+H) (hI : 2*(C+G) ≤ I)
+    (hW : G+2*N0 ≤ W) (hL : 2*H ≤ L)
+    (hDelta : Delta=I+W+L) (hD : Delta=12*K-4*n) :
+    G+L-2*H ≤ Delta-2*K ∧ 4*n+G ≤ 10*K := by omega
+
+theorem edge_one_fifth (D n m K G : Int) (hK : K=D*n-2*m)
+    (hG : 0 ≤ G) (h : 4*n+G ≤ 10*K) :
+    20*m+4*n+G ≤ 10*(D*n) ∧ 10*m+2*n ≤ 5*(D*n) := by omega
+
+#print axioms three_h3
+#print axioms four_h4
+#print axioms three_h2_low_cross
+#print axioms three_h2_high_cross
+#print axioms four_h3_low_cross
+#print axioms four_h3_high_cross
+#print axioms small_cross_pair
+#print axioms independent_pair_no_cross
+#print axioms alpha_two_size
+#print axioms three_strict_slack
+#print axioms four_strict_slack
+#print axioms higher_ge_five
+#print axioms one_fifth_ledger
+#print axioms edge_one_fifth
+
 end OddStarJoint7

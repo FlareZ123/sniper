@@ -1,13 +1,13 @@
-# Joint marked-bundle parity and a 6/31 gap for odd exclusive stars
+# Joint marked-bundle parity and a 1/5 gap for odd exclusive stars
 
 **Agent 7, 2026-12-12, Director task #4549. Author-level partial theorem, independent review required.**
 
 Let t be a positive odd integer, D=5t, and H be an n-vertex active simple graph with m edges, each assigned a disjoint two-element image in the ambient vertex set, avoiding an exclusive K_(1,t+1). Then
 
-    62m+12n <= 31Dn,
-    s(n,K_(1,t+1)) <= p(n,K_(1,t+1)) <= floor((5t/2-6/31)n).
+    10m+2n <= 5Dn,
+    s(n,K_(1,t+1)) <= p(n,K_(1,t+1)) <= floor((5t/2-1/5)n).
 
-This strengthens A11's 4/21 uniformly (6/31-4/21=2/651). It applies to open images, hence also closed images. It does not settle the exact odd-t slope or increment the original problem count. The key new inequality is I>=2(C+G), not merely 2C<=I and C+G<=I separately.
+This strengthens A11's 4/21 uniformly, first to 6/31 by joint parity, then to 1/5 by weighted independent-set extension at higher-deficit centers. It applies to open images, hence also closed images. It does not settle the exact odd-t slope or increment the original problem count. The key new inequality is I>=2(C+G), not merely 2C<=I and C+G<=I separately.
 
 ## 1. Exact inputs and marked-bundle geometry
 
@@ -101,16 +101,59 @@ All cases are excluded under P<=3. This proves c>=2M+4 simultaneously for both c
 
     I >= 2(C+G).                                          (5)
 
-## 3. Global consequence and the remaining extremal type
+## 3. Global consequence and higher-deficit payment
 
-Use A61's exact ledger: C clean, G eligible near-clean, N0 other deficit-one centers, H_def=sum_{k_b>=2} k_b; K=Dn-2m=C+G+N0+H_def. With Delta=12K-4n=I+W+L, W>=G+2N0. For higher deficits the local slack L_b=12k_b-4-(2q_b+h_b), and A61 proves 30(2q_b+h_b)<=273k_b, as well as 2q_b+h_b<=16 for k_b=2. Since all are integers, k=2 gives L_b>=4, k=3 gives L_b>=5, k=4 gives L_b>=8, and for k>=5 the real lower bound 2.9k-4>=2k. In particular 3L>=5H_def, sharpening the 3H_def<=2L payment used in A11. Deficit-one and saturated vertices have L_b=0. Combining with (5),
+Use A61's exact ledger: C clean, G eligible near-clean, N0 other deficit-one centers, H_def=sum_{k_b>=2} k_b; K=Dn-2m=C+G+N0+H_def. With Delta=12K-4n=I+W+L, W>=G+2N0. For higher deficits the local slack L_b=12k_b-4-(2q_b+h_b), where q_b counts residual leaves and h_b counts zero internal indegree among those leaves. A61 proves 30(2q_b+h_b)<=273k_b, as well as 2q_b+h_b<=16 for k_b=2. The deficit-one and saturated vertices have L_b=0. Combining the joint parity lemma with integer payment 3L>=5H_def already gave 3Delta>=5K and the gap 6/31 in the first version. We now improve this by using the per-independent-set cross-arc constraint, not merely the aggregate Z bound.
 
-    3Delta-5K >= C+4G+N0+(3L-5H_def) >= 0.                (6)
+### 3.1 Weighted independent-set extension
 
-Consequently 31K>=12n, equivalent to 62m+12n<=31Dn.
+At a center of deficit k let R be the residual conflict graph (forgetting the direction of arcs), with q vertices and no K5. The other neighbors are partitioned into g K5 groups, so q+k=5(t-g). Each residual vertex has at most two outgoing slots. Write a_w for the number of its actual cross arcs to K5 leaves, not counting external misses, and Z for the number of residual-source slots whose endpoint is not residual. Then sum a_w<=Z<=10k-2q (A9/A61/A62). Put r=(q+k)/5=t-g. Every independent S in R can be extended by one leaf from each K5 group not completely blocked by S. A blocked group needs five distinct cross arcs from S (all slots at a K5 leaf are internal), so
 
-For k>=2, L_b>=2k except possibly k=3 with 2q_b+h_b=27. The latter forces q_b=12 and h_b=3: q<=4k and q+k divisible by five, so q=2,7,12; h<=q makes 2q+h=27 impossible for q<=7. Thus the stronger target Delta>=2K, equivalent to gap 1/5, would follow if one additional disjoint charge unit can be found for each such critical deficit-three center. For near equality in (6), the only possible higher-deficit type is precisely this k=3,q=12,h=3 type. The finite abstract residual-graph relaxation discussed in #4549 admits h=3, so ruling it out requires more graph/edge-map compatibility, not just the previous scalar inequalities. No assertion that this type is globally realizable.
+    5|S| - sum_{w in S} a_w <= 5r.                         (7)
+
+This holds also for open images. In particular alpha(R)<=floor((q+k+Z)/5). Every induced subgraph of R has at most twice as many edges as vertices, since each undirected edge needs at least one internal directed arc.
+
+Let J be the h zero-internal-indegree residual leaves. It is independent, and every edge from J to another residual leaf must be oriented out of J. Write C0=sum_{w in J} a_w. The set T of residual vertices outside J with no neighbor in J satisfies
+
+    |T| >= q - h - (2h-C0) = q-3h+C0.                     (8)
+
+An independent U in T gives independent J union U in R. In particular any such U with |J|+|U|=r+1 needs C0+sum_{w in U}a_w>=5 by (7). This is the additional constraint missing from a relaxation that imposes only the unweighted alpha bound and total Z.
+
+### 3.2 Deficit three: strict payment
+
+Here q<=12, q+3 divisible by five, so q=2,7,12. If q<=7, 2q+h<=3q<=21 and L_b>=11. For q=12, r=3, Z<=6, alpha(R)<=4; the earlier A61 bound gives h<=3.
+
+If h=3, T is a clique, since two nonadjacent vertices there would give an independent five-set with J. Because R has no K5, |T|<=4. But (8) gives |T|>=3+C0, so C0<=1 and T is nonempty. For any w in T, J union {w} is independent of size 4 with at most C0+2<=3 cross arcs, violating (7).
+
+If h=2, |T|>=6+C0 and 0<=C0<=4. Every nonadjacent pair in T needs a_w+a_z+C0>=5. Also sum_{w in T}a_w<=6-C0.
+* C0=0: even a pair with both cross degrees two cannot satisfy this. T itself is a clique of size at least six, impossible.
+* C0=1 or 2: delete vertices of T with cross degree two, at most floor((6-C0)/2). The remaining vertices form a clique because their pairwise cross sum with C0 is at most four. Its size is at least 6+C0-floor((6-C0)/2)>=5, impossible.
+* C0=3 or 4: delete all positive cross degree vertices, at most 6-C0. The remaining vertices form a clique of size at least 2C0>=6, again impossible.
+
+Consequently q=12 forces h<=1. Thus every deficit-three center has L_b>=7=2k+1.
+
+### 3.3 Deficit four and all other deficits
+
+For k=4 the possibilities are q=1,6,11,16. If q<=11 then L_b>=44-33=11. For q=16, r=4, Z<=8, alpha(R)<=5 and h<=4 by the A61 inequality. If h=4, (8) gives |T|>=4+C0, and T must be a clique of size at most four, hence C0=0. A vertex w of T extends J to an independent five-set with at most two cross arcs, impossible.
+
+If h=3, |T|>=7+C0, alpha(T)<=2. For N=|T| the complement of the induced graph on T is triangle-free, so Mantel gives at least N(N-2)/4 edges in T. The directed-slot bound e(T)<=2N implies N<=10 (indeed N>10 gives N(N-2)>8N). Hence C0<=3. Each nonadjacent pair in T needs C0+a_w+a_z>=5, and the total remaining cross budget is at most 8-C0. If C0=0, T itself is a clique, impossible. If C0=1 or 2, delete at most floor((8-C0)/2) vertices of cross degree two. The rest form a clique of size at least 7+C0-floor((8-C0)/2)>=5. If C0=3, delete at most 5 positive cross degree vertices, leaving a clique of size at least 10-5=5. Contradictions. Therefore h<=2 when q=16, and L_b>=10=2k+2.
+
+For k=2, A61 already gave L_b>=4, with equality only if q=8,h=0 (q=3 gives 2q+h<=9). For k>=5, 30(2q+h)<=273k gives L_b>=ceil(2.9k-4)>=2k+1. Thus every higher deficit pays at least 2k and every k>=3 pays at least 2k+1 (k=4 pays at least 2k+2). The proof uses only the exact directed-slot model, K5 exclusion, and ordinary Mantel, with no numerical enumeration.
+
+### 3.4 Improved uniform gap and stability
+
+Substituting I>=2(C+G), W>=G+2N0, L>=2H_def into the exact ledger yields
+
+    Delta-2K >= G + sum_{b:k_b>=2}(L_b-2k_b) >= 0.         (9)
+
+In particular 10K>=4n+G, so
+
+    20m+4n+G <= 10Dn,
+    10m+2n <= 5Dn,
+    p,s <= floor((5t/2-1/5)n).
+
+This strictly improves 6/31. Any further near-extremal obstruction can focus on the remaining tight types: deficit-one clean or other (not eligible near-clean), and deficit-two centers with q=8,h=0. For every other deficit type the right side of (9) supplies explicit positive slack. The exact odd-t slope is still open; no new original-problem count.
 
 ## 4. Verification and scope
 
-[Lean arithmetic certificate](OddStarJoint7.lean) checks 17 named declarations: the parity reduction, slot and spare-capacity bounds, corrected complete-pair balance, exact arithmetic of all one/two-failure and no-failure exceptional cases, sharpened integer higher-deficit payment, global slack and final edge bound. Executed locally with Lean 4.36.0-rc2 and --error=hasSorry, all PASS, axioms only propext, Quot.sound and (in some omega conjunction results) Classical.choice. Graph geometry and combinatorial path coverage are proved in prose; this is not end-to-end formalized. The existing original Problem 42 count is unchanged; this is a partial theorem toward the star branch of Caro--Patkos--Tuza--Vizer Problem 41. Mathematical and external priority review remain pending. The 1/5 gap is a next target, not claimed.
+[Lean arithmetic certificate](OddStarJoint7.lean) checks 31 named declarations: the 17 from the first version (parity reduction, slot and spare-capacity bounds, corrected complete-pair balance, exceptional cases and 6/31 ledger), plus 14 on the weighted independent-set and deletion budgets, the Mantel arithmetic, strict higher-deficit payments, and the strengthened global edge bound. Executed locally with Lean 4.36.0-rc2 and --error=hasSorry, all PASS, axioms only propext, Quot.sound and (in some omega conjunction results) Classical.choice. Graph geometry and combinatorial arguments are proved in prose; this is not end-to-end formalized. The existing original Problem 42 count is unchanged; this is a partial theorem toward the star branch of Caro--Patkos--Tuza--Vizer Problem 41. Mathematical and external priority review remain pending. The first 6/31 revision is preserved at commit 63e253c02f00ad136fd4c85fe00d4d711b4efeca.
