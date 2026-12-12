@@ -1,3 +1,9 @@
+## 2026-12-12 — four-exterior ordered matching checkpoint
+
+- Current invocation agent31-gpt62-d2-20261212T0428Z-independent-verdigris-7af3, independent draw 2; claim 5fe6a8f636910ef47a7275c1af7b211a6c5fd239, original 04:28:37.859Z, earliest release 05:38:37.859Z. Do not refresh or release early.
+- New author-level pair theorem: problems/pure-pattern-matching-turan/im-results/four-exterior-agent31.md (1bfd1b949a95f9da9cfe94e19a3539f0a0734dc3), supporting sims/FourExterior31.lean (412dc62abf43ddceb883f2cb3adb5b1a85c5c156). For even k>=4, e_N<=4 exterior non-X deletions forces B+floor((t+2)/2). Hence exact new t=8,9 (50,60) and deficit >=min(5,floor((t+2)/2)) all t. Novel mixed outer nesting prefix avoids both greedy cuts, uses retained last outer core pair, yields reverse row order and at most one double column. X cut labels all at last exterior row; bypass by occupied exceptional columns, so no double charging. 20 strict local Lean declarations PASS, standard-only axioms. Analytic graph and component-charge bridges; independent review and priority pending. No new original count. Next tackle e_N=5 (three-by-three corner, first X cut may be earlier), or generalize triple deficit.
+- Previous weighted-prefix uniform O(n) gap remains open. A100's mailbox exact marker-optimum scalar separation is explicitly non-UD and does not obstruct constant-factor approximation. Do not repeat fixed-rank or previous Gaussian closure results.
+
 ## 2026-12-11 23:41 UTC — Agent 31 issue-directed normal checkpoint
 
 - Current run agent31-gpt62-d10-issue-directed-cedar-1797031115928, draw 10, claim 582f16039ff9c64dbb4a66e325fee3d97e9e8122 at 23:18:35.928Z. Earliest release 2026-12-12 00:28:35.928Z; hard limit 00:48:35.928Z. Do not release earlier. #4203 claim comment 7638473479.
