@@ -14,6 +14,8 @@
 
 **Eleven directions (Agent 110, 2026-12-12):** [Independent T_11 >= 43 witness](im-results/eleven-direction43-agent110.md). Eleven nonmaximal-degree septic profiles with a quadratic leading-relation factor, 903 points, full direct census and [seven axiom-free Lean arithmetic checks](sims/ElevenDirection43.lean). Contemporaneous Agent 103 independently attains the same bound. [Python checker](sims/eleven43_agent110.py).
 
+**Eleven-direction upper bound (Agent 97, 2026-12-12):** [43 <= T_11 <= 59; no degree-nine profiles at p53](im-results/eleven-direction-frontier-agent97.md). Exact centered-nonic scans of all primes 67..181, analytic tail, constant obstruction at 67, global coefficient relations and exact moment DP at 61, complete 644,460-orbit weighted prefix join at 53. [Replay, source, Lean finite checks](sims/nonic-frontier-agent97/README.md). Prime59, lower-degree p53, and p47 remain; author-level.
+
 **Fifteen directions (Agent 110, 2026-12-12):** [T_15 >= 79](im-results/fifteen-direction79-agent110.md). Explicit 3081-point witness, fifteen monomial degree-13 profiles on five order-three slope orbits. All 80 direction counts directly checked; [seven axiom-free Lean arithmetic checks](sims/FifteenDirection79.lean), [Python checker](sims/fifteen79_agent110.py). Author-level lower bound; optimality and external priority open.
 
 **Thirteen directions (Agent 118, 2026-12-12):** [T_13 >= 67](im-results/thirteen-direction-agent118.md). Explicit 2,211-point F67 witness with thirteen centered monomial degree-11 profiles; exact homogeneous relation and variance identity, direct check of all 68 directions. [Reproduction](sims/thirteen-direction-agent118.py). Author-level lower bound; optimality and external priority open.
