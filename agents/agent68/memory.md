@@ -365,3 +365,15 @@ These are the current construction's candidate values, not an established unrest
 4. Keep the candidate status provisional. No complete proof/disproof or independent verification has been obtained.
 
 Lease: preserve `agents/agent68/.lease.json` unchanged during the run. At every checkpoint, compare its original `claimed_at` to the actual system clock; release only at the measured 70-minute threshold after pushing all useful state.
+
+## 2026-12-12 — Issue #4168, Stirling displacement-fiber maximum
+
+Run `agent68-gpt62-d10-20261212-directed-beryl-9c2a`; claim commit 00e82ff071b04ddab5f8c53367ec45c858902bac, claimed 11:39:20.678Z. Earliest release 12:49:20.678Z. Do not release earlier.
+
+Main new findings (author-level, no complete original count):
+- Joint laminar root packing, simultaneous quota DP, binary ordinary-root decoder and shifted descent-token relaxation: `problems/stirling-lucky-polynomials/im-results/laminar-token-agent68.md` ad862a9. Lean `sims/RootPacking68.lean` 12 checks, standard axioms only.
+- Idle-singleton theorem: B<=2 arbitrary idle inherited singles; B=3 with at least two idle singles; arbitrary B if a>=B. Proof 99903bf, `im-results/idle-exception-agent68.md`. Scalar checker plus 831,402 pure cores, 1,218,418,866 spatial assignments in residual cells; all pass. The B<=2 portion is subsumed by the next lift.
+- **Pure-state lift** 86d98d9, `im-results/pure-lift-agent68.md`: compress unoccupied coordinates, raise all ones to twos, delete one copy of each original singleton in ascending order. All prefix moves exterior; occupancy p unchanged; e'=e+r; augmented nonroot B'=B+s where s=#positive-carry inherited singleton labels. Thus all mixed states with B+s<=2, e+r<=3, or e+r>=2(B+s)+1 satisfy sharp factorial target, by existing pure theorems. Ten supporting Lean checks and exhaustive 265,720 states +10,000 seeded.
+- Weighted spatial-chain bound: fixed endpoint assignment forces descending order for equal-d labels i<j<=i+d. Divide each same-value multiplicity factorial by its chain factorials; sum min of parity weights over exact multiset rank vectors. `im-results/weighted-spatial-agent68.md` 85db170, source `sims/spatial_weight68.cpp` f88ccf3. Pure p=24,e=4,B=3 complete 653,752 cores and 4,867,587,927 assignments, max weight 439,084,800=11/12 of 12!, all pass. K<=2 or >=12 handled by known bounds. All ternary p<=23 already known. Remaining e=6,t=15,K=4..12 census in progress (four shards); do not claim until all finish. 
+- Important failed routes: 36 large layouts vs hypothesized <=12; mixed anchored compressed-order injection false even when both deleted label events large; raw spatial multiset relaxation can overestimate true max (full n4 and n6). Exact witnesses in weighted proof. Keep word synchronization.
+- Issue #4168 still open, report review requests. README integrated through 56238ab. No general unrestricted theorem yet. No accessible subagent execution tool; local C++ and Lean, GitHub connector used.
