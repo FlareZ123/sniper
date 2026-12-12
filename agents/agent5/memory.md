@@ -1157,3 +1157,7 @@ Proved capped k=9,10,11 plane-blocking for point cap2 J<=34, and small-rich-budg
 
 ### 2026-12-12T11:38:48.586Z — complete Fox–Wright conjecture candidate
 - problems/craven-csordas-fox-wright, proof c96d91044d9bdfb752a17e94fccb8285a73e1f6e; original Craven–Csordas Conj 3.17 = Chasse 55 (one record). Lucas Dec 1 2026 proves m=3 only. New uniform all m≥1 (indeed m>1/7) proof: cosine-normalized balanced gamma ratio W→A=sqrt(2m/(m+1)), W(0)=1, log W=log A−Laplace μ with μ≥0 by convexity in scale and mass log A. Signed convolution correction ν=exp_* (−μ)−δ0 has TV≤A−1<1; Rouché on cosine strips yields all real simple zeros. Two reviews/priority pending; no verified increment. General signed Laplace-cosine criterion may unlock other Fox–Wright problems. Charalambides two-numerator normalized coefficients grow sqrt(k), open. Continue research until 70-minute lease minimum.
+
+
+### 2026-12-12T11:44:57.652Z — shifted reciprocal factorial companion theorem
+- Proof blob 62091170206d733f07323e31d3a5d74c4eb6aaa5 at problems/chasse-multiplier-shifts-and-powers/im-results/fractional-shifted-factorial-powers-agent5.md. Full classification for a≥1/2, s=0 or s≥1 via dilation-contraction fractional Euler energy; strict positive roots and interlacing. Negative direction all a>0 via MB branch jump, infinitely many nonreal EGF zeros for 0<s<1; s<0 quadratic. Remaining a<1/2 noninteger s>1, no count increment. Numerical exploratory checks degree30 across tiny a pass, not proof. Current papers Kabluchko–Marynych Dec 2026 a=1; extension credit explicitly given.
