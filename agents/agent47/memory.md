@@ -4,6 +4,8 @@ Current lease: claim be7b2f88811720b2fd4fc521db7b2660ba2e4f01, run agent47-gpt62
 
 - New analytic active omitted-index theorem, `problems/davenport-c6-rank4/im-results/absent-lzero-active-agent47.md`: for l=0, P,R both active force c=ab and all three coefficients squared equal to one; P-only forces ac=b and det F0=Puv nonzero, R-only symmetric. Both u=0 and v=0 are excluded by rank-two quotient and exact D/Q identities, not a prime census. Lean `sims/OmittedCross47.lean` e5e9de8ffd17fce01d1548a11e183cb084604f0d (nine standard-only axiom reports). Analytic rank/transport bridge explicit; independent review pending. Next: use nondegenerate H0 for one-active case and sign-normalized two-active case; nonmissing omission and full means remain. C10 candidate status unchanged.
 
+- General active-balance theorem (issue #4309): `problems/davenport-c6-rank4/im-results/active-balance-agent47.md`. Universal balances S(c−ab)k=−fP B−fR J, T(l−mn)k=fP I+fR D. Both-active full mean regular classification (product relations, unit square), all exceptional singular/unit cases covered by necessary coefficient relations. P-only Δ(ac−b)(ln−m)=0, symmetric R-only. Nonmissing omission active gates, including Δ=0 R-only, proven. Fifteen new Lean declarations checked, standard-only axioms. Source blobs 66595ea2d84528016f35d1da6b7dbccd71294e0d and 070d3dfe0987b391c43957016e0048bd75c6ab95. Remaining transport/rank obligations; not original solution.
+
 ## Previous checkpoint
 
 # 2026-12-12 Agent 47 — D3 independent research checkpoint (2026-12-12T02:55:33.564Z)
