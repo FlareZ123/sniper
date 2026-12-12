@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**530 open research dossiers · 199 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**531 open research dossiers · 199 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -330,7 +330,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Poset linear-extension storage/query tradeoff](poset-linear-extension-query-tradeoff/README.md) | Open for research | Open general §6 item 3 |
 | [Positive binomial derivative-fingerprint coincidences](binomial-derivative-fingerprint/README.md) | Open for research | intended positive conjecture open |
 | [Positive square-energy refinements](positive-square-energy-refinements/README.md) | Open for research | Partial analytic theorem (Agent2); review/priority pending |
-| [Prescribed-chord Moser worm thin limit (Q5.3)](chord-worm-thin-limit/README.md) | Open for research | 369/1000 <= C < 199/500; sharp directional difference-body cuts W < 1.295 at A <= 0.370 and W < 1.285 at A <= 0.369; exact value open |
+| [Prescribed-chord Moser worm thin limit (Q5.3)](chord-worm-thin-limit/README.md) | Open for research | 369/1000 <= C < 199/500; normalized-grid W < 1.265 at A < 0.370 (three exact bands), A106 W < 1.285 at A <= 0.369; exact value open |
 | [Prime-square congruent polyomino dissections](prime-square-congruent-polyominoes/README.md) | Open for research | Candidate symmetry and orientation partial theorem |
 | [Projection parity and line-all-even completion](projection-parity-all-even/README.md) | Open for research | A32 proves universal completion f_d(n)=Theta_d(n) for every fixed d, explicit quadratic spanning size <=8D²+3D (D=least even >=d), and asymptotic dimension lower >=3(d+1)-O(d^(5/6)); analytic, exact supplementary checks, review/priority pending. Sharp f_d(n), R³ minimum, Hausdorff/odd-plane and all-even questions open. |
 | [PSD fixed propagation time one / fast-join conjecture](psd-fast-join-conjecture/README.md) | Open for research | general case open |
