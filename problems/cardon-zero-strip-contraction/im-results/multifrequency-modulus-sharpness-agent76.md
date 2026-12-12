@@ -42,3 +42,24 @@ The difference in the last parentheses is positive because B_j^2/p_j^2<A^2/q^2 a
 ## Consequence for further optimization
 
 When a frequency is strictly inactive, one can improve the explicit modulus sum without using phases by respecting the fact that all ratios use the same pair centers and heights. The theorem proves a genuine strict gap, but not a quantitative improved constant. In the nonalignment case the strict gap instead uses the torus phase constraint. This distinguishes two independent obstructions to sharpness of the simple sum-of-individual-maxima bound. The general optimal finite-K and all-degree universal constants remain unresolved.
+
+## Exact joint modulus optimization reduces to two real variables
+
+For each c<A^2 define
+
+    M_K(c)=sup_{u>=0, 0<=h<=c} sum_j d_j
+      [((u+h-B_j^2)^2+4u B_j^2)/((u+h-A^2)^2+4u A^2)]^(K/2).
+
+The supremum is a maximum after adjoining u=infinity (limit sum d_j). This is the exact supremum of the normalized modulus sum over all inputs with at most K nonreal pairs, including arbitrary real factors, at real evaluation points. Indeed each nonreal factor gives a vector of nonnegative ratios r_(ij). Pad the list to K factors with vectors identically 1, corresponding to the infinite-center limit. Real linear factors only reduce each modulus ratio. Weighted Holder with K equal exponents yields
+
+    sum_j d_j prod_(i=1)^K r_(ij)
+       <= prod_(i=1)^K (sum_j d_j r_(ij)^K)^(1/K)
+       <= M_K(c).
+
+The reverse inequality follows by taking K identical quadratic factors at the maximizing u,h (or limits if h=0 or u=infinity). Thus no multivariate center/height optimization is needed for the joint modulus bound. If M_K(c)<1, the usual argument extrema proof gives realification and hence global square loss c. By closure this also holds at any limiting c from the strict region.
+
+At the original amplitude threshold c_*, M_K(c_*)<1 whenever condition 1 fails, by the equality argument in the theorem, so this exact two-variable optimization strictly improves that bound in the inactive-frequency case. For even K the test M_K(c)<1 can be checked purely by polynomial inequalities: put K=2m and D(u,h)=(u+h-A^2)^2+4uA^2>0; it is equivalent to positivity of
+
+    D(u,h)^m - sum_j d_j [(u+h-B_j^2)^2+4u B_j^2]^m
+
+for u>=0, 0<=h<=c (the infinite endpoint ratio is strictly below 1). For rational A,B_j,d_j,c, this is a finite real-algebraic decision problem, e.g. by quantifier elimination. No numerical optimization or rounding is required to certify the improved modulus radius. This is a sufficient realification test, not asserted to characterize all phase-dependent failures.
