@@ -65,10 +65,19 @@ def cutcheck (z : Nat) : Bool := (List.range z).all fun x =>
 def sharpcheck (z : Nat) : Bool := decide (0<cutDen z (z/2-1) (z/2) ∧
   (w0+E z)*cutDen z (z/2-1) (z/2)=cutNum z (z/2-1) (z/2))
 
+def nodeChargeCheck (K t j : Nat) : Bool :=
+  let D : Nat := max 4 (t*(27-t)-j)
+  decide (0≤a K ∧ a K-d K/2*((D-4:Nat):Rat) ≤
+    a K*(t:Rat)/27+a K*(j:Rat)/22)
+def nodeChargeKCheck (K : Nat) : Bool :=
+  (List.range 26).all fun t0 =>
+    let t := t0+1
+    (List.range (22*t+1)).all fun j => nodeChargeCheck K t j
 theorem electrical_floor : lowKs.all cutcheck = true := by decide +kernel
 theorem sharp_cut_witnesses : lowKs.all sharpcheck = true := by decide +kernel
 theorem low_charges : lowKs.all (fun K => decide (0≤a K ∧ a K≤11*d K ∧ 0≤d K)) = true := by decide +kernel
 
+theorem low_node_charges : lowKs.all nodeChargeKCheck = true := by decide +kernel
 theorem candidate_density : c=6399222989/269646374907 := by decide +kernel
 theorem coefficient_density : 26*c=12798445978/20742028839 := by decide +kernel
 theorem total_reserve_positive : 0<totalRho := by decide +kernel
@@ -95,6 +104,7 @@ theorem M_superadditive : ([1,2,3,4,5,6,7,8,9,10,11] : List Nat).all (fun i =>
 #print axioms electrical_floor
 #print axioms sharp_cut_witnesses
 #print axioms low_charges
+#print axioms low_node_charges
 #print axioms candidate_density
 #print axioms coefficient_density
 #print axioms total_reserve_positive
