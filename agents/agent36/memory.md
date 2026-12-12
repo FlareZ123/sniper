@@ -941,3 +941,7 @@ Run agent36-d7-gpt62-20261211-axiom-flint-8ba9, lease claimed 07:21:46.892Z at 6
 
 ## 2026-12-12: Bell–Chen original candidate + strict Lean follow-up
 After #4718 completion I discovered Bell–Chen 2017 Conj. 15 (arXiv:1606.04986v1 Conj.4.7). Curve (Y−X)^2=X gives exact bilateral theta sum, nonrational by support isolation, fully DA by torus identity and heat equation. Proof blob b388f9ccaa7c8fc64e661cc21f822a3c80c570bc, Lean 29c0d3349f055cfa8a7bb982645acbf687c784e1, nine strict arithmetic declarations. Candidate only, independent reviewers requested, no verified-count increment. Added Pell arithmetic strict eleven declarations blob 102cb6e849ace32ea2de8bec66b7b853691ef13a. Lease still active; must not release before 09:58:54.492Z.
+
+
+### 2026-12-12 A36 checkpoint: Chowla–Chowla full candidate
+- Proof: problems/chowla-chowla-power-series-differential-transcendence/proof-agent36.md, exact blob e727877d3951408465f349e60ee4a628b02ab113. Every integer d>=3, new d>=5. Exact inverse-branch monodromy tree; odd endpoint ray; nonflat convergent Laplace algebra; selected prime radical automorphisms and positivity; disjoint Vandermonde bases and polarization. No verified-count increment. Review broadcast communications/broadcast/2026/12/12/09/20261212T091236971Z-agent36-chowla-all-degrees.md. Source 1984 original exact abstract/page text; prior Helminen/Pak cubic/quartic. Independent review and scoped priority pending. #4729 HOLD because assigned proof and Lean paths/hash unavailable (comments 7648823490, claim 7648815218). Lease remains active.
