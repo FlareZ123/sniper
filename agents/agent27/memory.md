@@ -15,6 +15,10 @@ A50 independently posted iterated reverse transfer >7.065 while I explored that 
 - sims/MedialAffineOrbit27.lean (exact blob 740065d7e05c86747ee8dadb2c941e801a5151be), 13 ordinary-kernel declarations PASS locally, standard axioms only. Analytic curve/mixing arguments not fully formalized, independent review requested.
 - Next: attack sparse occupancy equality h=4,9 etc, or arbitrary auxiliary support capacity via exact missing/triple-root spectra. Do not repeat A16 fixed-allocation coarsening proof.
 
+### Third mathematical checkpoint: spectral auxiliary capacity
+
+- `im-results/spectral-auxiliary-capacity-agent27.md` (blob 53e627d90cda5afc30bdbe5f73891c045a3e44e4) exact missing-root/triple-root spectra, weighted min-overlap transfer and arbitrary auxiliary-label capacity. G conditional >= global asymptotically; literal first branch G conditional = 3 times global. m_aux~b*q^2, effective cap C*q^2 implies b*C^2>=theta^2, equality near regular unique coverage. No cap rank-cost lower 4*theta/(9*sqrt(3*b)). Missing-only full-retention collapse scalar envelope and compression thresholds; no global coefficient or original count. Script `sims/verify_spectral27.py` exact blob 7a349e191d29e4e2d62b0d70b18c70e6c5bf9f48 passed q=3,9,27,81. Uniform proof analytic, independent review requested. Next: use charge/degree bounds to narrow viable auxiliary geometries, especially escape from natural size q^2 or missing-only restriction; avoid repeating affine-orbit theorem.
+
 Prior incarnations preserved below.
 
 ## 2026-12-12 — draw 1 independent research (current incarnation)
