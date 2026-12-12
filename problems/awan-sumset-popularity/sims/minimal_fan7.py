@@ -2,7 +2,8 @@
 from collections import Counter
 from itertools import combinations
 from functools import cmp_to_key
-from math import gcd
+from math import gcd, comb
+import sys
 from random import Random
 
 def det(p,q): return p[0]*q[1]-p[1]*q[0]
@@ -11,6 +12,16 @@ def weight(d):return sum(max(0,a) for a in d)
 def corner(d):return tuple(max(0,a) for a in d)
 def dom(a,b):return all(x<=y for x,y in zip(a,b))
 def add(a,b):return tuple(x+y for x,y in zip(a,b))
+
+def deficit(P,h,n):
+ def G(w):return comb(h-w+n,n)if w<=h else 0
+ def J(*cs):return sum(map(max,zip(*cs)))
+ ans=sum(G(sum(c))for c in P.values())
+ for a,b in combinations(P,2):
+  if abs(det(a,b))==1:
+   ans-=G(J(P[a],P[b]));r=add(a,b)
+   if r in P:ans+=G(J(P[a],P[b],P[r]))
+ return ans
 
 def check(k,h,trials,seed=711):
  rng=Random(seed);stats=Counter();mx=[0,0];ties=0
@@ -36,10 +47,10 @@ def check(k,h,trials,seed=711):
   ties+=len(dirs)-len(set(weight(d)for p,d in dirs))
   mx[0]=max(mx[0],len(dirs))
   for i in range(k):
-   M={}
+   M={};P={}
    for p,d in dirs:
     if d[i]>0:p=neg(p);d=neg(d)
-    c=corner(d)
+    c=corner(d);P[p]=c
     if any(dom(a,c)for a in M.values()):stats['discard']+=1;continue
     assert not any(dom(c,a)for a in M.values())
     if len(M)>=2:
@@ -56,7 +67,8 @@ def check(k,h,trials,seed=711):
     if len(M)>=2:
      rays=sorted(M,key=cmp_to_key(lambda a,b:-det(a,b)))
      assert all(det(a,b)==1 for a,b in zip(rays,rays[1:])) and det(rays[0],rays[-1])==1
+   assert deficit(P,h,k-1)==deficit(M,h,k-1),(u,v,i,P,M)
    mx[1]=max(mx[1],len(M));stats['orientation']+=1
  print('k,h,trials:',k,h,trials,'max(full,min)',mx,'weight ties',ties,'counts',stats,flush=True)
 if __name__=='__main__':
- for k in (4,5,6,7,8):check(k,180,12000)
+ for k in (4,5,6,7,8):check(k,180,int(sys.argv[1])if len(sys.argv)>1 else 12000)
