@@ -10,9 +10,6 @@ on:
 permissions:
   contents: read
 
-env:
-  SOURCE_REVISION: d84b4c6ec7d5f31ad5a52a7a5a95b5bbd9e75a11
-
 jobs:
   m5:
     name: M5 retained ranks ${{ matrix.ranks }}
@@ -25,10 +22,8 @@ jobs:
           - ranks: "1122"
           - ranks: "1123"
     steps:
-      - name: Checkout pinned source
+      - name: Checkout triggering source commit
         uses: actions/checkout@v4
-        with:
-          ref: ${{ env.SOURCE_REVISION }}
       - name: Install Z3 runtime
         run: |
           sudo apt-get update
@@ -36,4 +31,5 @@ jobs:
       - name: Run exact M5 necessary-condition model
         working-directory: problems/q-polynomial-equitable-partitions/sims
         run: |
+          echo "Source commit: $GITHUB_SHA"
           python3 four_marked_rank110.py 6 "${{ matrix.ranks }}" --timeout 300000 --term M
