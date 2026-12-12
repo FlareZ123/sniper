@@ -22,11 +22,8 @@ with a fixed smooth annular resolution. For Hardy estimates use the radial norma
 \]
 There are no restrictions on width ratios, centre gaps, diameter, number of colliding parameters or coefficients. In particular this covers the full free dictionary, hence every lattice dictionary, at fixed n.
 
-Quantitatively let D=2^n-2 and delta=min(1,min_{0<=k<=D}|gamma-k|). For p in a fixed compact subinterval of (0,1] and delta>0,
-\[
- \|f\|_B\le C_{n,d,s,\phi,I}\delta^{-s/d}\|M_\rho f\|_p.
-\tag{2}
-\]
+Quantitatively let D_0=2^n-2,\qquad D_\star=2n-2,\qquad
+\delta_\star=\min\Bigl(1,\min_{0\leq k\leq D_\star}|\gamma-k|\Bigr).\]
 For 1<p<=P<infinity the uniform Lebesgue estimate is
 \[
  \|f\|_B\le C_{n,d,s,\phi,P}\min(1,-\gamma)^{-1/\tau}\|f\|_p.
@@ -34,7 +31,10 @@ For 1<p<=P<infinity the uniform Lebesgue estimate is
 \]
 The case n=1 in the Hardy range is vacuous. The bound D is deliberately not sharp; known Gaussian moment-rigidity estimates can improve the maximum first nonzero moment order. The constants here are not claimed polynomial in n. The exponents of the resonance approach in (2)-(3) are sharp in the one-sided support ranges of A19's fixed-width examples, since those are included in the mixed-width dictionary.
 
-## 2. Denominator-free local Fourier compactness
+## 2. Auxiliary ODE cutoff
+
+In this section and the base-block compactness normalization of Section 3, write \(D_0=2^n-2\). This larger order is retained only for the uniform ODE/compactness bounds; the resonance cutoff in the theorem is \(D_\star=2n-2\).
+
 
 We use Fourier convention exp(-i x dot xi), with g normalized so that its transform is exp(-|xi|^2/4). Let
 \[
@@ -111,39 +111,39 @@ Its L_p norm is unchanged. Extract p tending to p_0 if varying, block membership
 ## 4. Small-width cluster envelopes at every scale
 
 At a spatial scale t>0, call a whole base block active when r_B<=t, and inactive otherwise. On the active atoms connect centres at distances <=t and take components C with anchor a_C the least-index centre. All active normalized radii are <=1, all normalized centres relative to a_C are bounded by n-1, and different components have inter-centre distances >t. Let f_C be the actual Gaussian mixture on C and
-\[
- m_{C,\nu}=\int (x-a_C)^\nu f_C(x)\,dx,\qquad
- M_C(t)=\max_{|\nu|\le D}t^{-|\nu|}|m_{C,\nu}|,
- \quad E(t)=t^\gamma\max_C M_C(t).
-\tag{9}
-\]
+|\\nu|\\leq D_C[
+ m_{C,|\\nu|\\leq D_Cnu}=|\\nu|\\leq D_Cint (x-a_C)^|\\nu|\\leq D_Cnu f_C(x)|\\nu|\\leq D_C,dx,|\\nu|\\leq D_Cqquad
+ M_C(t)=|\\nu|\\leq D_Cmax_{||\\nu|\\leq D_Cnu||\\nu|\\leq D_Cle D}t^{-||\\nu|\\leq D_Cnu|}|m_{C,|\\nu|\\leq D_Cnu}|,
+ |\\nu|\\leq D_Cquad E(t)=t^|\\nu|\\leq D_Cgamma|\\nu|\\leq D_Cmax_C M_C(t).
+|\\nu|\\leq D_Ctag{9}
+|\\nu|\\leq D_C]
 Set E=0 if no active atom. These are precisely the absolute normalized Fourier jets of the mass-preserving rescaling t^d f_C(a_C+t y). Width-dependent Gaussian moments are included in (9); using centre moments alone would be incorrect.
 
 **Active upper.** The Fourier bound (iii) applied to each rescaled component and multiplied by the annular cutoff implies
-\[
- t^{-s}\|\phi_t*f^{act}\|_\tau\le C E(t).
-\tag{10}
-\]
+|\\nu|\\leq D_C[
+ t^{-s}|\\nu|\\leq D_C||\\nu|\\leq D_Cphi_t*f^{act}|\\nu|\\leq D_C|_|\\nu|\\leq D_Ctau|\\nu|\\leq D_Cle C E(t).
+|\\nu|\\leq D_Ctag{10}
+|\\nu|\\leq D_C]
 Indeed the rescaled convolution has a uniform Schwartz bound O(M_C(t)); scaling yields t^(d/tau-d-s)=t^gamma, and the number of components is at most n. The finite L_tau quasi-triangle inequality suffices also for tau<1.
 
 **Active lower ball.** Whenever E(t)>0 there is a ball B_t of radius c t, in a fixed O(t) neighborhood of an anchor maximizing M_C(t), on which
-\[
- |\rho_t*f^{act}(x)|\ge c t^{-d/p}E(t).
-\tag{11}
-\]
+|\\nu|\\leq D_C[
+ ||\\nu|\\leq D_Crho_t*f^{act}(x)||\\nu|\\leq D_Cge c t^{-d/p}E(t).
+|\\nu|\\leq D_Ctag{11}
+|\\nu|\\leq D_C]
 To prove this, divide by the largest normalized jet, rescale by t and translate its anchor to zero. Every component has jet <=1, one has jet one. By (iii), all component Gaussian convolutions have uniformly bounded Schwartz seminorms in coordinates about their anchors, including when widths tend to zero. If a uniform positive supremum on some fixed ball about zero failed, take a sequence with supremum tending to zero on balls of radii tending to infinity. Extract fixed memberships, local parameter limits, bounded-anchor limits and escaping anchors. The latter contributions vanish locally uniformly by the uniform Schwartz bound. By (iv) the bounded-anchor Fourier limits are polynomial-exponential sums; different components have disjoint centre sets at distance >=1, hence no coincident limiting parameter pair. The maximizing component retains a jet of modulus one. Independence gives a nonzero limiting total Fourier function, and convolution by rho multiplies by a nonzero Gaussian Fourier multiplier. Dominated Fourier convergence follows from (iii), so the total Gaussian-smoothed limit is nonzero, a contradiction. Uniform first derivative bounds for the smoothed components turn the positive supremum into a uniform lower ball, proving (11). This uses parameter independence, not disjoint spatial supports of positive-width Gaussians.
 
 **Inactive errors.** From Section 3, h_B is uniformly Schwartz with Gaussian Fourier decay and all Fourier derivatives rapidly decreasing. For h=t/r_B<1, the multiplier hat phi(h xi) hat h_B(xi) and all Schwartz seminorms are O(h^N) for every N, because it is supported at |xi| comparable to 1/h. Consequently for any L>0,
-\[
- t^{-s}\|\phi_t*f_B\|_\tau\le C_L A_B (t/r_B)^L .
-\tag{12}
-\]
+|\\nu|\\leq D_C[
+ t^{-s}|\\nu|\\leq D_C||\\nu|\\leq D_Cphi_t*f_B|\\nu|\\leq D_C|_|\\nu|\\leq D_Ctau|\\nu|\\leq D_Cle C_L A_B (t/r_B)^L .
+|\\nu|\\leq D_Ctag{12}
+|\\nu|\\leq D_C]
 Also the Gaussian smoothing is bounded in supremum norm by
-\[
- \|\rho_t*f_B\|_\infty\le C M_B r_B^{-d}
+|\\nu|\\leq D_C[
+ |\\nu|\\leq D_C||\\nu|\\leq D_Crho_t*f_B|\\nu|\\leq D_C|_|\\nu|\\leq D_Cinfty|\\nu|\\leq D_Cle C M_B r_B^{-d}
                          = C A_B r_B^{-d/p}
-\tag{13}
-\]
+|\\nu|\\leq D_Ctag{13}
+|\\nu|\\leq D_C]
 by the uniform supremum bound and L_1 mass of rho. Equations (10)-(12) give the total Besov block upper bound by C[E(t)+sum_(inactive B) A_B (t/r_B)^L]. The inactive term has uniformly bounded dyadic ell^tau norm O(max A_B) by finite quasi-triangle and geometric summation over t<r_B.
 
 ## 5. The Hardy norm controls the full scale envelope
@@ -176,18 +176,18 @@ This avoids the p-dependent maximal operator constant at p down to 1.
 ## 6. Only integer moment exponents can make a scale plateau
 
 The active set changes only at the finitely many class maximum radii. Its connected component partition changes only when a centre distance threshold is crossed or new atoms are activated. Thus the dyadic index set is a union of at most n+binom(n,2)+1 intervals on each of which the active components and their anchors are fixed. On each nonempty interval E is the maximum of at most n binom(D+d,d) geometric sequences
-\[
- v_{C,\nu}(j)=|m_{C,\nu}|\,2^{j(\gamma-|\nu|)}.
-\tag{17}
-\]
+|\\nu|\\leq D_C[
+ v_{C,|\\nu|\\leq D_Cnu}(j)=|m_{C,|\\nu|\\leq D_Cnu}||\\nu|\\leq D_C,2^{j(|\\nu|\\leq D_Cgamma-||\\nu|\\leq D_Cnu|)}.
+|\\nu|\\leq D_Ctag{17}
+|\\nu|\\leq D_C]
 This finite interval count, not the number of dyadic scales between widely separated widths, is the important point.
 
-For delta>0 every nonzero exponent in (17) has absolute value >=delta. For a finite interval, reverse it if necessary and write a sequence as V exp(-a i), 0<=i<ell, a=|\gamma-|\nu|| log 2. On an infinite final interval a growing sequence has zero coefficient if (15) or (16) holds. The initial interval with no active atoms is zero. For 0<tau<p,
-\[
- \frac{\|v\|_{\ell^\tau}}{\|v\|_{\ell^p}}
- \le C_{p,\tau}\max(1,a^{-1})^{1/\tau-1/p}.
-\tag{18}
-\]
+For delta>0 every nonzero exponent in (17) has absolute value >=delta. For a finite interval, reverse it if necessary and write a sequence as V exp(-a i), 0<=i<ell, a=||\\nu|\\leq D_Cgamma-||\\nu|\\leq D_Cnu|| log 2. On an infinite final interval a growing sequence has zero coefficient if (15) or (16) holds. The initial interval with no active atoms is zero. For 0<tau<p,
+|\\nu|\\leq D_C[
+ |\\nu|\\leq D_Cfrac{|\\nu|\\leq D_C|v|\\nu|\\leq D_C|_{|\\nu|\\leq D_Cell^|\\nu|\\leq D_Ctau}}{|\\nu|\\leq D_C|v|\\nu|\\leq D_C|_{|\\nu|\\leq D_Cell^p}}
+ |\\nu|\\leq D_Cle C_{p,|\\nu|\\leq D_Ctau}|\\nu|\\leq D_Cmax(1,a^{-1})^{1/|\\nu|\\leq D_Ctau-1/p}.
+|\\nu|\\leq D_Ctag{18}
+|\\nu|\\leq D_C]
 For completeness, the numerator sum of exponentials is at most min(ell,(1-exp(-tau a))^(-1)); the denominator sum is at least c_p min(ell,max(1,a^(-1))), by counting terms with i a<=1 (and the first term if a>=1). Taking powers proves (18), with the same argument for ell=infinity. Each sequence is pointwise bounded by E on its interval, and E^tau is bounded by the sum of their tau powers. The number of intervals and sequences is bounded only by n,d. Use (15),(18) and 1/tau-1/p=s/d, then add (12) and (7), to obtain (2). For p>1 all exponents are negative, and (16) plus the geometric ell-infinity-to-ell^tau sum gives (3). These constants are uniform on the stated compact parameter ranges; in the Lebesgue case the interval is bounded below by 1. This proves (1).
 
 All dyadic estimates are for the literal homogeneous LP norm, not an inhomogeneous norm or a quasi-Banach convolution inequality with an invalid use of Minkowski. The finite sums and all estimates after multiplier inversion use either pointwise Schwartz envelopes or the finite quasi-triangle inequality.
@@ -199,3 +199,6 @@ The paper's P5.3.1(a),(c),(d) asks about n-growth, the one-dimensional Bernstein
 Credit: A19's common-width proof introduced normalized centre-moment envelopes, disjoint ball volume allocation and the geometric resonance estimate. Here the new steps are the stable denominator-free exponential-quadratic compactification, independence of confluent mixed-width limits, base-block L_p extraction, and the inactive-width error summation. The common-width A19 result holds for general Schwartz generators; the mixed-width proof here is Gaussian-specific. A bounded source/title and mixed-width fixed-budget search on 2026-12-08 found the source and mirrors but no matching prior theorem; novelty is provisional. Direct source PDF and screenshot were unavailable, so exact source statements rely on indexed primary text and the already established dossier.
 
 Lean file [MixedGaussian9.lean](../sims/MixedGaussian9.lean) checks the arbitrary-length denominator-free annihilator schedule, exact order 2^m-1, polynomial support growth/shrinkage and monic jet uniqueness on formal integer coefficient sequences. Seven named axiom reports PASS under Lean 4.36.0-rc2, only propext and Quot.sound. These are algebraic support/jet certificates, NOT a kernel formalization of the complex analytic compactness or harmonic-analysis estimates. Formula (4), analytic integration (5), independence and the global profile/ball argument are proved above. Request independent review of Sections 2-5, especially the zero-width confluent limits, separation of base blocks and use of inactive errors in (14)-(15). No independent review or count change claimed.
+
+
+With the local cutoff, every exponent is \(\gamma-|\nu|\) with \(|\nu|\leq D_C=2m_C-2\leq D_\star=2n-2\). Hence the only possible zero exponent is an integer resonance \(\gamma\in\{0,1,\ldots,2n-2\}\). The theorem therefore applies whenever \(\gamma\notin\{0,1,\ldots,2n-2\}\), including integer \(\gamma>2n-2\).
