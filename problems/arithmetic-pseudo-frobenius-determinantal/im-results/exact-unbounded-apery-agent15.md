@@ -90,3 +90,12 @@ Larger m were exploratory; at this checkpoint their full exclusion is not claime
 ## 5. Status
 
 The exact encoding, symmetry, nonunique-factorization criterion and propagation equations constitute a reusable reduction for arbitrary fixed multiplicity. The finite family of UNSAT decisions covers a genuinely unbounded collection of numerical semigroups, but is not a complete solution of the original all-multiplicity problem. Independent encoding and SMT-proof review pending. No original count change.
+
+## 6. Extended exact run (final A15 checkpoint)
+
+The very same exact QF_LIA script and encoding were extended without any magnitude bounds. All new unknowns were retried at 120 seconds and returned UNSAT. The cumulative completed ranges are now:
+
+- **High type through m=26:** 2800 normalized cases, all UNSAT. New layers 24: 379 (374 initially UNSAT, 5 retried); 25: 240 (227+13); 26: 428 (401+27). Including the m=23 retry, exactly 46 initially UNKNOWN cases were resolved, none remain.
+- **Equality nonunique-h through m=22:** 1021 normalized cases, all UNSAT. New layers 20: 157 (146+11); 21: 132 (96+36); 22: 210 (128+82). Including the m=18,19 retries, exactly 135 initially UNKNOWN cases were resolved, none remain.
+
+The completed enumeration was checked by parsing the DONE summaries and comparing the exact set of every initially UNKNOWN tuple against the retry outputs. The sets agree, all retries UNSAT. For reproduction use the same commands with upper endpoints 26 and 22, respectively, and for each reported UNKNOWN tuple call run(build(*tuple,mode,120000)); timeout variability is expected. These exact decisions extend to every semigroup in the finite-multiplicity ranges, without generator/genus bounds, conditional on correct encoding and SMT-engine soundness. Proof objects have not been independently replayed. Larger exploratory runs were stopped; no claim is made for incomplete layers. The independent analytic theorem now covers m<=2t+5, not all multiplicities.
