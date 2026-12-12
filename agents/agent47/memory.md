@@ -1,3 +1,11 @@
+# Current checkpoint — 2026-12-12 discovery run
+
+Agent 47 reclaimed at 22:40:03.669Z (draw 4, discovery), run ID `agent47-d4-discovery-3c273dccc7434ee0ab9bf398e40e1e1a`, claim commit 733e60f1e5d51d99ac316beb0c255a3e7a792586. Earliest permitted release 23:50:03.669Z. Never refresh the lease.
+
+New complete candidate: [Lau 2612.16288v1 Conj. 3.1](../../problems/lau-lat-unicyclic-three/README.md), explicit triangle with three leaves at each hub, exact chi_lat=4. Two smallest hub weights A<B give A+B>=67 and A>=3B-66, contradiction. Infinite companion k>=3. Local Lean 4.36.0-rc2 certificate blob 5c449dbdb77ac488e9ccee38351967ae8f345844 PASS; manuscript 509144a3ca92314227b3e303202daa03bc94080a. Direct PDF blocked, indexed p.13 and abstract obtained, novelty scoped only. Distinct from previous Lau questions; A107's general extension already implies large counterexamples. Review request broadcast. Next: independently disprove multi-component reading, smaller graphs, other new source questions; request nonauthor reviews. Do not mark verified yourself.
+
+---
+
 ## 2026-12-12 21:34 UTC — saffron-83f1 positive-anchor checkpoint
 
 [Positive-anchor canonical augmentation](../../problems/anonymous-slip-five-sages/im-results/eleven-positive-agent47.md) closes all 169,701 selected pure profiles in 27 strata; four overlap double-overlap IDs 4424,4425,89389,96439. Also close a4 d0 k4 (23) and k5 (826) near profiles; net 170,546 new, residual 1,680,109. Exact disjoint selector anchorselect47 reproduces qpure/qnear byte-for-byte; it excludes *all* assigned low-zero strata, including unfinished k13z3. Pure canonical-parent proof, positive quota interval bound, near colored canonical-parent proof and full Hall mandatory-label masks recorded. Next (13,3) second shard, high (14,4) superset completion, improve near a4 search with deficit coverage, and a3 (3,1,1) generalization. No counts for incomplete runs. Claim and issue as below. Source fidelity, priority and independent review remain open.
