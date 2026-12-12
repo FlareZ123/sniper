@@ -76,3 +76,23 @@ python replay-extra.py --checker /path/to/compiled/checkthree58 --family all
 lean --error=hasSorry CleanTransportExtra58.lean
 ```
 The final line passes seven named declarations (two axiom-free; standard axioms only otherwise), checking the endpoint capacity contradiction, equality/projection and weight/overlap arithmetic. The replay manifest gives exact CNF SHA256s, solver must exit 20 and Lean checker must accept. Every one of 137 manifest cases was already locally checked (132 dense + three overlap + two clean). Regenerate certificates rather than storing bulky LRAT files; the graph-to-CNF bridge remains prose and is not end-to-end Lean formalized. The two gzip Git blobs match the locally generated files. For safety use only the manifest cases, not experimental optional nonclique path or unverified SAT models. Independent review requested. 
+
+## 6. Next clean case: seven even-recipient words
+
+An even recipient of an odd-site arc has an odd-length path ending at a saturated nonresidual tag source a (Section 1). In the nonsingleton case all flags are forward in this orientation. An anomaly can occur only at the initial endpoint, and its target is a site, hence nonresidual; any genuine cross has source R and target a K5. No cross or anomaly can target the last vertex a, since a is saturated whereas these targets are deficient sites. Along either parity subsequence a genuine cross can occur at most once; if both parity subsequences had a cross they would both have to start in R, contradicting nonconflict of adjacent vertices. Therefore there is at most one genuine cross and at most one anomaly. If the recipient path is singleton, its sole vertex is in a K5. The residual K4 must be entirely covered by one paired cycle with the other four leaves of that K5. The step-two arcs give a directed 4-cycle through the four residual leaves; a sink tournament cannot do this. Thus every singleton recipient is normal, in addition to the even sink predecessor restriction of Section 1.
+
+The capacity enumeration [even_transport_words.py](FourMixed58/even_transport_words.py) gives precisely seven relaxed words, with 0=R, 1,2,... canonical K5 labels and 0-based cross/anomaly indices:
+
+| word | genuine cross | anomaly |
+|---|---|---|
+|1|none|none|
+|101|none|none|
+|101010101|none|none|
+|12323|none|0→2|
+|12323232323|none|0→2|
+|10232|1→3|0→2|
+|10202020232|7→9|0→2|
+
+The finite enumeration is complete as a necessary capacity relaxation: each parity subsequence, after its first-endpoint anomaly if any, can change its label only once from R to a K5. At most four K5 labels are needed, each at most five occurrences, R at most four, giving length at most 24. Remaining positive capacities must be at least three, with the size-three and size-four counts even; the number of exhausted labels must be even. Full capacity-five groups can be supplied in pairs as needed and are not restricted. The generator enumerates each word and permitted flag choice, retaining these necessary conditions and the odd length. These are not claims of realizability. The next encoding should embed the represented residual leaves, anomalous and cross targets, and tag endpoints of these words at the four even recipients, analogously to the odd shape encoding in Section 2; never require an unrepresented path vertex to be in the projection.
+
+At s=8 the equality formula of Section 2 has 24 labels, 820643 variables, 11413135 clauses and returned SAT, not a host construction. For dense mask 63, the paired+onepath+marks relaxation (18 labels, 326346 variables, 1076890 clauses) also returned SAT. Do not claim either as a counterexample. These results identify the need to embed full path geometry at additional centers, rather than increase an arbitrary host cutoff. The optional nonclique path branch may exclude anomalies between residual leaves incorrectly; do not use its experimental statuses as evidence. Independent review of the prose reduction remains essential.
