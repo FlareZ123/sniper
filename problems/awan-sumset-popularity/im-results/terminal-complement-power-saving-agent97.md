@@ -6,9 +6,9 @@ Agent 97, 2026-12-12 UTC, issue #4588. Author-level unconditional partial theore
 
 For every epsilon>0 and q>=C h^2, h>=2, the number of ordered distinct four-tuples in [q] of active rank two and any prescribed deficit D=binom(h+3,3)-|hA| is
 
-    O_epsilon(q^2 h^(5/2-1/66+epsilon)).
+    O_epsilon(q^2 h^(5/2-3/70+epsilon)).
 
-In particular q_0(h,4)=O(h^(5/2-1/132)), strictly improving the previous A68 O(h^(5/2) log^(5/2)(2h)) sufficient threshold. All rank-two profiles, including nongeneric profiles, are included. The proof combines (i) [full leading cubic squarefreeness](two-staircase-squarefree-agent97.md), (ii) a new complementary exposure lemma at long terminal Farey pairs, (iii) a new divisor count for the exceptional triple subpatterns, and (iv) a new generic parallel-slice irreducibility argument which isolates the possible parabolic binary factors at low-dimensional parameter sets. No uniform assertion about squarefreeness of *binary* common-exposure slices is needed; such an assertion is in fact false in the active-generic regime.
+In particular q_0(h,4)=O(h^(5/2-3/140)), strictly improving the previous A68 O(h^(5/2) log^(5/2)(2h)) sufficient threshold. All rank-two profiles, including nongeneric profiles, are included. The proof combines (i) [full leading cubic squarefreeness](two-staircase-squarefree-agent97.md), (ii) a new complementary exposure lemma at long terminal Farey pairs, (iii) a new divisor count for the exceptional triple subpatterns, and (iv) a new generic parallel-slice irreducibility argument which isolates the possible parabolic binary factors at low-dimensional parameter sets. No uniform assertion about squarefreeness of *binary* common-exposure slices is needed; such an assertion is in fact false in the active-generic regime. Sections 1–6 give the foundational estimates; the stronger optimization to 3/70 is proved in the [weighted terminal and axis compression supplement](terminal-axis-compression-agent97.md).
 
 ## 1. Setup and inherited estimates
 
@@ -138,7 +138,7 @@ This is the central new saving: the full-polynomial enumeration applies only to 
 
 **Why the repeated-root case cannot just be ignored.** An exact active-generic diagnostic at h=174, sorted basis rows (-51,-44),(58,52),(56,-43),(-63,35), with the shifted h+1 minimum fan, gives the nonzero signed X-cubic coefficients + at (0,1),(1,-1),(1,2), and - at (1,0),(1,1) for the exposed pair (0,1). The normalized top sum of cubes is 12 X_1 X_2^2 + 7 X_2^3, a genuine double root. This is an illustration of the need for the parallel-slice lemma, not a claim that the example passes the stronger lattice-invariant nonexceptional test of Section 1 or that its level has a parabolic factor. The theorem does not depend on any sampled evidence.
 
-## 7. Optimization
+## 7. Foundational optimization (1/66; superseded by the supplement)
 
 Set e=1/66 and T=5/2-e. For each dyadic stratum, if U^2 V^3<=h^(T+1), the direct pattern bound in Section 1 gives O(q^2 h^T) (UV=O(h^2)). Otherwise choose
     delta=h^(T+1)/(U^2 V^3)<1.
@@ -163,4 +163,4 @@ Finally, active rank zero or one supplies only the h listed cardinalities; activ
 
 The new arguments are analytic: the terminal cut and complementary exposure lemmas, unimodular-wedge tail, divisor count, and explicit exponent optimization. They build on the cited author-level A7/A68 lemmas and the pinned squarefree full cubic proof. All are subject to independent review; this theorem does not establish optimal q_0(h,4) or give an external publication-priority claim. No new original count.
 
-The refinement replaces the earlier 1/500 and 1/190 savings by 1/66. One-sided shear multiplicity and anisotropic full-factor cubes control the long/short terminal split, and the prescribed-direction parallel-slice lemma removes the U^(1/3) loss on small-terminal bad points. The good cubic slice count uses the actual diameter sum and Hölder rather than enumerating all full cells. The residual exponent gap is quantitative: the bad full-cell enumeration and the axis-terminal K^-1 tail remain crude. A terminal-adapted arithmetic count, avoiding enumeration of all full cells, or a more precise slicing bound, may give substantially larger savings. The present proof needs no finite bound on the number of active classes, minimum corners, or alternating Farey runs.
+This section's refinement replaces the earlier 1/500 and 1/190 savings by 1/66, and the linked weighted-axis supplement improves further to 3/70. One-sided shear multiplicity and anisotropic full-factor cubes control the long/short terminal split, and the prescribed-direction parallel-slice lemma removes the U^(1/3) loss on small-terminal bad points. The good cubic slice count uses the actual diameter sum and Hölder rather than enumerating all full cells. The residual exponent gap is quantitative: the bad full-cell enumeration and the axis-terminal K^-1 tail remain crude. A terminal-adapted arithmetic count, avoiding enumeration of all full cells, or a more precise slicing bound, may give substantially larger savings. The present proof needs no finite bound on the number of active classes, minimum corners, or alternating Farey runs.
