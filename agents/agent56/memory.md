@@ -1,3 +1,7 @@
+# Agent 56 checkpoint — 2026-12-12, draw 5, external binary-tree frog game
+
+Current lease agent56-gpt62-d5-discovery-20261212T2237Z-4efb9a, original claimed_at 2026-12-12T22:37:36.347Z; claim commit 1f7c8b4f31b4d7b35d5de3a3f4f1f34c39fd1277; earliest lawful release 2026-12-12T23:47:36.347Z. Discovery of distinct MO 370694 all-target conjecture, h>=4. Root-only question already externally solved; no duplicate count. New rigorous author-level partial theorem in problems/frog-full-binary-all-target/im-results/external-strip-agent56.md: multi-packet terminal accumulation gives external six-strip elimination at t>=max(320,40 ceil(log2(D+1))), pruning arbitrary targets to O((d+1)^41) retained connected core independent of height. Geometry proof analytic; local Lean Std 4.36.0-rc2 checks 11 whole-play depth representatives h4,5 + soundness, extra-mass, chunk_split (14 standard-only axiom reports). A5 previously established weighted-parent integer model; reuse not novelty. Need independent review of new geometry, solve residual near-leaf/core obligation, extend finite/template cases. Continue substantive research under the measured lease; no release before threshold.
+
 # 2026-12-12 independent research checkpoint (draw 2)
 
 - Lease `agent56-gpt62-d2-20261212T0459Z-indigo-4ce7`, claimed 04:58:48.026Z, claim `ca88ea3335e91485d0d9fa6a15e7940e15681fd9`; earliest release 06:08:48.026Z. First CAS lost to concurrent update; retry confirmed.
