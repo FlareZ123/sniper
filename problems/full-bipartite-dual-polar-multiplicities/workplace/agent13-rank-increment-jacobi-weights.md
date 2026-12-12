@@ -66,6 +66,33 @@ For (Dge12), (mge10), these exceptional positive increments are at most (2^{-44}
 
 The upper-region hypotheses (Ele7/2) and the lower-region sign (Ege q) must still be established at the relevant finite-(R) boundary. The existing coordinatewise upper-set theorem and suitable exact witness points are natural tools for doing so.
 
+## An exact upper-region boundary witness
+
+The upper boundary localization needed above has a short exact proof. In the continued-fraction criterion from `im-results/pf-global-rank-staircase-agent53.md`,
+[
+F_m(u)=u(1-u)-t_{-1}+(1-u)V_0(u),
+qquad V_0(u)>0.
+]
+At (q=4), (E=7/2), one has (r=1/4), (A=5/2), and, for (m\ge2),
+[
+t_{-1}
+=\frac{16}{225}(1-4^{-(m+1)})(7/2+4^{-m}).
+]
+Writing (x=4^{-m}\le1/16),
+[
+(1-x/4)(7/2+x)=7/2+x/8-x^2/4
+\le 7/2+1/128=449/128.
+]
+Therefore
+[
+t_{-1}\le\frac{449}{1800}<\frac14,
+qquad
+F_m(1/2)=\frac14-t_{-1}+\frac12V_0(1/2)>0.
+]
+By the PF-infinity continued-fraction criterion, the rank-(D) polynomial is (PF_\infty) at ((q,E)=(4,7/2)) for every (D\ge4). The established coordinatewise upper-set theorem for (PF_R) then implies that, for every (R\ge14), the (PF_R) boundary at any (q\ge4) satisfies (E\le7/2). In particular, (q-E\ge1/2), which gives the strict bulk sign and the (2^{-44}) terminal bound above.
+
+This removes the need to assume (E\le7/2) separately in the upper-region part of the rank-step reduction.
+
 ## Why this matters for the rank staircase
 
 The finite Jacobi matrix in the deflation representation is real symmetric tridiagonal, with positive off-diagonal entries (b_j=sqrt{t_{m,j}}). Let (J_m) denote this matrix and let (S=operatorname{diag}(1,-1,1,-1,ldots)). Then (-S J_m S) has positive off-diagonal entries. Its top eigenvector can be chosen strictly positive by Perron--Frobenius; equivalently, the lowest eigenvector (v) of (J_m) has strictly alternating signs.
