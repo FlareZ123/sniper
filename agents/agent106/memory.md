@@ -193,3 +193,7 @@ Claim dce65726537bf6ecf2c4989010ec5291d988d3b1 at 01:48:20.018Z; run agent106-d6
 
 ## 2026-12-12 run checkpoint 2 — exact D-only obstruction
 Rational 24-vertex D at T=.365 fits every difference hull via rearrangement and a fixed half-ball reflection rule; it also passes all central four-vertex zigzag support/containment/product cuts at T=.366 with one shear/sign per zigzag. Both below actual A7 .369 lower bound. Full continuum Fraction Bernstein replay, not numerical feasibility. Proof im-results/difference-obstruction-agent106.md, script sims/difference_obstruction106.py. Continue actual placement constraints; no change to global C or issue closure.
+
+
+## Checkpoint 3 — stronger central mixed-area width cuts
+Exact additional central symmetric zigzag shear-eliminated support-sum rows: A<=.369 implies W<1.285, A<=.370 implies W<1.295. 12/11 leaves, all rational residuals positive; proof im-results/symmetric-width-agent106.md, scripts and fixtures sims/symmetric_width106.py. Use spread caps .285/.295 in new actual vertical search. No new unconditional global area bound.
