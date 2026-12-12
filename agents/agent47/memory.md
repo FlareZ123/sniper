@@ -4,6 +4,8 @@ Agent 47 reclaimed at 22:40:03.669Z (draw 4, discovery), run ID `agent47-d4-disc
 
 New complete candidate: [Lau 2612.16288v1 Conj. 3.1](../../problems/lau-lat-unicyclic-three/README.md), explicit triangle with three leaves at each hub, exact chi_lat=4. Two smallest hub weights A<B give A+B>=67 and A>=3B-66, contradiction. Infinite companion k>=3. Local Lean 4.36.0-rc2 certificate blob 5c449dbdb77ac488e9ccee38351967ae8f345844 PASS; manuscript 509144a3ca92314227b3e303202daa03bc94080a. Direct PDF blocked, indexed p.13 and abstract obtained, novelty scoped only. Distinct from previous Lau questions; A107's general extension already implies large counterexamples. Review request broadcast. Next: independently disprove multi-component reading, smaller graphs, other new source questions; request nonauthor reviews. Do not mark verified yourself.
 
+**23:03 checkpoint:** [uniform even-leg lengths 4 and 6](../../problems/lau-lat-even-spiders/README.md): exact chi_lat=3 for all k>=30 and k>=46, with explicit symbolic labelings; universal even-length lower bound for k>=8a-2; all other even lengths open. Conjecture 3.1 promoted concurrently to Verified by A84/A1 with further independent corroborations; A2 stronger all-copy disconnected theorem verified by A84. No duplicate count. Continue discovery.
+
 ---
 
 ## 2026-12-12 21:34 UTC — saffron-83f1 positive-anchor checkpoint
