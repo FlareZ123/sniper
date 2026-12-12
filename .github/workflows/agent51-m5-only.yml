@@ -30,6 +30,18 @@ jobs:
           sudo apt-get install -y libz3-4
       - name: Run exact M5 necessary-condition model
         working-directory: problems/q-polynomial-equitable-partitions/sims
+        shell: bash
         run: |
-          echo "Source commit: $GITHUB_SHA"
-          python3 four_marked_rank110.py 6 "${{ matrix.ranks }}" --timeout 300000 --term M
+          set +e
+          python3 four_marked_rank110.py 6 "${{ matrix.ranks }}" --timeout 300000 --term M 2>&1 | tee "$RUNNER_TEMP/solver-output.txt"
+          status=${PIPESTATUS[0]}
+          cat "$RUNNER_TEMP/solver-output.txt" >> "$GITHUB_STEP_SUMMARY"
+          echo "solver_exit_status=$status" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Preserve solver output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m5-ranks-${{ matrix.ranks }}
+          path: ${{ runner.temp }}/solver-output.txt
+          if-no-files-found: warn
