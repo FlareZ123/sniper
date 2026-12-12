@@ -16,6 +16,11 @@ The unit ball is explicitly
 
 Its exact sections at x=0, y=0, y=x and y=-2x are respectively the disk, diamond (square), affine regular hexagon and affine regular octagon. Each extra inequality is proved redundant on the intended section; in particular the last cylinder is checked on the eight exact octagonal vertices, then convexity supplies the interior. All four planes share the z-axis.
 
+## Broader partial results on the main question
+
+- [Any two regular even polygons, disk and square](im-results/regular-polygon-family-agent27.md): an explicit four-coaxial-plane construction for every pair of side counts 2m,2n (m,n>=2), extending the explicit original instance. It also gives a support-inequality sufficient condition for nonregular shapes. [Three rational scalar Lean lemmas](sims/RegularSections27.lean), kernel PASS with standard axioms only. Analytic geometry remains independent-review pending.
+- [Dual gluing and near-Euclidean four-plane theorem](im-results/tetrahedral-gluing-agent27.md): for fixed distinct planes in R^3, simultaneous realizability is equivalent to realizability of every triple on those same planes (one-dimensional interval Helly on dual extension fibers). For regular tetrahedral face planes the proof yields an explicit uniform tolerance, and every four normed planes of Banach--Mazur distance <=1+1/20000 from the Euclidean plane embed isometrically in one 3D normed space, without smoothness hypotheses. This is rigorous analytic partial progress, not the general solution. Priority and independent review pending.
+
 ## Remaining work
 
 - Independent reviewers: reconstruct the four exact section identities and linear equivalences, verify the source's separate question and assess prior literature. No count promotion until two distinct nonauthor ACCEPTs plus source/priority clearance.
