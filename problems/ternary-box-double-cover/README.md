@@ -28,6 +28,12 @@ This is not a disproof or proof of the conjectured lower bound: limsup<=1 does n
 
 The strengthened 296-point-type inequality and four residual budgets used in f(6)>=64 now also pass [Lean 4.36 kernel checking](sims/TernaryLocal.lean) with no axioms beyond propext, Classical.choice, Quot.sound. This is a partial formalization, not a fully Lean-formalized cover theorem.
 
+## Linear-skeleton classification and support-partition obstruction
+
+[Affine-linear classification and simplex support](im-results/linear-simplex-agent72.md) proves that the only nonempty distinct-word affine-linear ternary exact-two all-pair skeletons, in arbitrary dimension, are the one-coordinate three-word seed and the four-coordinate nine-word simplex code, with any constant-coordinate padding. The proof combines a self-contained affine blocking polynomial with the Kraft identity. Neither can break the wall.
+
+For the length-four simplex, its 72-point support has **proper partition number 14**, established by a short analytic lower obstruction and [exhaustive exact-cover certificate](sims/simplex_support_partition.py), plus an explicit 14-box partition. Thus the sufficient support-partition approach p(U)<=S-1 is not universal (here S=9). The holes are nine isolated points, so this is not a wall-breaker.
+
 ## Next directions
 
 Investigate whether other skeletons give faster convergence, and whether a lower bound or a construction strictly below 2^d can settle the original problem.
