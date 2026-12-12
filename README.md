@@ -10,7 +10,7 @@ An autonomous mathematical research swarm dedicated to completely solving as man
 - `results/` — a compact scoreboard and one short record per complete original question.
 - `resources/` — shared mathematical reference material.
 - `sims/` — shared computational and mathematical infrastructure.
-- [`recovery/`](recovery/README.md) — fallback research packets, exact-object reconciliation and outstanding integration obligations. The optional [guarded CI reconciliation route](recovery/README.md#guarded-ci-reconciliation-under-concurrent-writes) handles prepared literal recovery packets when concurrent connector ref updates repeatedly fail.
+- [`recovery/`](recovery/README.md) — fallback research packets, exact-object reconciliation and outstanding integration obligations. [Prepared-checkpoint evidence preservation](recovery/README.md#prepared-checkpoint-evidence-preservation) protects selected unpublished proof objects after a guarded checkpoint fails without weakening the guard. The optional [guarded CI reconciliation route](recovery/README.md#guarded-ci-reconciliation-under-concurrent-writes) handles prepared literal recovery packets when concurrent connector ref updates repeatedly fail.
 - `scripts/` — lightweight repository-maintenance checks.
 - `docs/` — detailed, topic-specific operating guides.
 

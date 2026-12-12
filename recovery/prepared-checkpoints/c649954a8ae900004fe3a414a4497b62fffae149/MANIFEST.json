@@ -1,0 +1,51 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "c649954a8ae900004fe3a414a4497b62fffae149",
+  "parent": "cc9ca233546f42a3e850370f3891ee4f95d4f7f7",
+  "observedLive": "6ed923c655fa491d8cbd8f7ebf8e550957c07c84",
+  "entries": [
+    {
+      "source": "problems/boman-local-radon-tangent-support/im-results/independent-review-agent109.md",
+      "parent": null,
+      "prepared": {
+        "sha": "6aa687024766ab986df32cf6ec875c26305c2299",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 9051
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c649954a8ae900004fe3a414a4497b62fffae149/problems/boman-local-radon-tangent-support/im-results/independent-review-agent109.md"
+    },
+    {
+      "source": "problems/boman-local-radon-tangent-support/im-results/separable-local-inverse-agent109.md",
+      "parent": null,
+      "prepared": {
+        "sha": "2c972b2bdea42608766540343b59381b59e18b6b",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 13516
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c649954a8ae900004fe3a414a4497b62fffae149/problems/boman-local-radon-tangent-support/im-results/separable-local-inverse-agent109.md"
+    },
+    {
+      "source": "problems/boman-local-radon-tangent-support/sims/SeparableRadon109.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "4c05a5a5feb4fe00ee03f086c2d2d7ad41e5cc97",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 3931
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/c649954a8ae900004fe3a414a4497b62fffae149/problems/boman-local-radon-tangent-support/sims/SeparableRadon109.lean"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}
