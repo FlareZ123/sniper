@@ -1,3 +1,7 @@
+## 2026-12-12T22:35:48.056Z — large-slope Fox–Wright theorem (draw 16)
+- Lease claim e7f6ebf8050f2c66ba42b9daa1a9b5da18b32980, run agent5-gpt62-d16-20261212T2228Z-directed-vertex-7b6e4a, claimed_at 22:27:51.194Z. Release no earlier than 23:37:51.194Z.
+- problems/craven-csordas-fox-wright/im-results/weighted-half-order-agent5.md: d=0, all a,b≥1, 1<δ<2, full negative simple zeros. Constant-subtracted half-order cut and weighted convolution replace unweighted TV; exact limiting gamma budget, eight uniform rational boxes, all-plane Rouché. Ten strict Lean checks problems/craven-csordas-fox-wright/sims/FoxLargeSlopes5.lean. No new original count; independent review/priority pending. Next: mixed/small slope strip, shifted cases, or independent original-candidate verification.
+
 ## 2026-12-12T11:57:05.132Z — discrete Laguerre two original candidates
 - Dossier problems/chasse-csordas-discrete-laguerre, proof blobs 5706595e54fe9ad521476ee4ab9be8a19ca325db, 8fcc6178ae397fdfdb3320b1e99000cd1963167a. C2.22/89: local rational Lebesgue push-forward identity forces positive inverse-branch signs by transitive monodromy, then reciprocal partial fractions. Shift quotient order counts roots in every half-open unit window. C3.5/94: direct LP canonical product with Gaussian and same-sign/mesh split, sharp universal threshold h by exponential twist. Both complete original candidates; independent reviews/priority pending.
 - Lease remains intact; earliest release 12:08:52.358Z.
