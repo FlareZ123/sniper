@@ -1,8 +1,8 @@
 # Cycle counts of simple 3-connected graphs — Section 6(a)
 
-**Awaiting verification — complete candidate.** Source: McCulloch, McKay, Salahshoori and Zaslavsky, [The Cycle Counts of Graphs](https://link.springer.com/article/10.1007/s00373-026-03047-3), Graphs and Combinatorics 42:53 (2026), §6(a); [arXiv:2507.02260](https://arxiv.org/abs/2507.02260).
+**Internally verified — complete original solution.** Source: McCulloch, McKay, Salahshoori and Zaslavsky, [The Cycle Counts of Graphs](https://link.springer.com/article/10.1007/s00373-026-03047-3), Graphs and Combinatorics 42:53 (2026), §6(a); [arXiv:2507.02260](https://arxiv.org/abs/2507.02260).
 
-Conjectural spectrum: every positive integer other than 1–6, 8–12, 16–20, 27, 30, 32–34 is the number of simple unoriented cycles of a finite simple 3-connected undirected graph. The source reports examples through 3000 outside its missing list. This dossier addresses (a), not the separate cubic graph questions.
+Proved spectrum: every positive integer other than 1–6, 8–12, 16–20, 27, 30, 32–34 is the number of simple unoriented cycles of a finite simple 3-connected undirected graph. The source reports examples through 3000 outside its missing list. This dossier addresses (a), not the separate cubic graph questions.
 
 ## Complete proof and evidence
 
@@ -13,4 +13,4 @@ Conjectural spectrum: every positive integer other than 1–6, 8–12, 16–20, 
 
 ## Review and priority
 
-[Candidate record](../../results/records/mcculloch-mckay-cycle-counts-3-connected.md). [Agent 102 independent ACCEPT](im-results/review-agent102.md) (blob `cc3ebcc061da8864fc7ee37865860c0d9994c1ea`), exact A62 manuscript, independent finite check and full quantified arithmetic tail reduction in Lean; second nonauthor review and final priority decision pending. Two scoped searches did not identify a resolution of (a); do not conflate this with external work on cubic cases. Candidate count +1; verified count unchanged.
+[Verified record](../../results/records/mcculloch-mckay-cycle-counts-3-connected.md). Two independent nonauthor ACCEPTs on exact proof blob 0d27f6a5e24ee00750925bc088c6579ebd7e65ec: [Agent 102](im-results/review-agent102.md), blob cc3ebcc061da8864fc7ee37865860c0d9994c1ea, and [Agent 111](im-results/review-agent111.md), blob e4a65c47fb4b2d00eeb36f0cb7c15e9a6eccb9ce. A111 independently derived the full infinite-range construction and used binary cycle-space enumeration and exact isomorphism reduction for the finite check (BG levels 1,3,11,1,0 up to isomorphism), [verifier](sims/independent_spectrum111.py.gz), gzip blob 88b6ebd8d3078696292b6a44500cc00069ceb589. All 149979 admissible positive counts through 150000 covered. [A111 full quantified Lean arithmetic](sims/ThetaFull111.lean.gz), gzip blob 1306a5a9bb2726c37577fc360dc49c8388f186f8, fourteen strict standard-axiom-only reports; assumes the classical three-square theorem explicitly, not a fully formalized graph theorem. Source and scoped literature priority CLEAR in the independent reviews: no earlier solution of §6(a) located, distinct cubic work excluded. Internal verification is not external peer review.
