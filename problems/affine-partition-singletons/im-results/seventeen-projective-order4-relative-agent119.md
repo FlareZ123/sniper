@@ -146,4 +146,76 @@ Completed local run (g++ -O3 -std=c++17, no cutoff, about 635 MB maximum residen
     H8 anchor tuples tested                         12
     all light H8 feasible                            0
 
-Consequently size276 j=6,n264,f12 is impossible even without the extra order-eight symmetry. This extends the earlier zero-defect proof to every nonzero class. Together with the preceding results, only j=7,n260,f16 remains at size276; size275 still has j=5,6,7. No unrestricted bound or original-count change.
+Consequently size276 j=6,n264,f12 is impossible even without the extra order-eight symmetry. This extends the earlier zero-defect proof to every nonzero class. This leaves the j=7,n260,f16 size276 branch addressed below; size275 still has j=5,6,7. No unrestricted bound or original-count change.
+
+
+## Size 276, j=7, n=260, f=16: two heavy rows and columns
+
+This completes the relative C4 exclusion at size 276. Normalize the two unused directions on each axis to 0 and infinity, and use the representatives v_t=(1,t) and v_infinity=(0,1). The two heavy rows have seven labels, the sixteen light rows three; the column counts are the same. Write A,B for the heavy row profiles at 0,infinity. For each profile R, let E4(R)(ell) be the fourth elementary symmetric polynomial of the projected labels c ell(v_t)^4.
+
+The degree-sixteen Newton expression D from the size277 section has projective sum zero. At each used row its contribution is 4 if ell does not annihilate the joined W direction and 0 otherwise; at a heavy row it is -4 E4. Since the used columns are all directions other than 0 and infinity, in F17 the heavy pair must satisfy the polynomial identity
+
+    E4(A)(ell)+E4(B)(ell) = -ell(v_0)^16-ell(v_infinity)^16.
+
+In particular the right side is -1 at the two endpoint-annihilating forms x,y and -2 at all other projective forms. Both heavy profiles are radial-line-free: four labels in one heavy-row cell would require an unused W direction (used W columns have capacity three), and then the missing join line would be entirely holes, contradicting maximality. Transposition gives the same identity for the two heavy column profiles, with labels inverted when comparing the original and transposed cells.
+
+### Exact complementary-profile census
+
+There are 72 labels, indexed 4t+i with infinity t=17 and c in the order (1,4,16,13). Every seven-subset has a label at some finite nonzero direction because each endpoint can hold at most three. The stabilizer of {0,infinity} on W consists of the 32 maps t -> a t or a/t, a nonzero, together with the four independent global fourth-power scalings of labels. On normalized representatives a matrix changes c to c times the fourth power of the coordinate normalization factor. Normalize A to contain (1,1) and choose the lexicographically smallest sorted ID list among all such representatives. To check canonicality, it suffices to try the two projective maps taking each occupied finite nonzero label to the anchor, with the unique global label scaling making its label 1. This covers all 128 transformations that can take a profile to one with the anchor. The common E4 identity is preserved (including the endpoint swap and the global scaling because d^4=1). Independently quotient B by global label scaling, also preserving E4; restore its relative scale later. Its scalar orbit is free because its cardinality is odd. Order its directional four-bit masks lexicographically; the first occupied mask is one of 1,3,5,7 and only mask 5 has a nonidentity stabilizer, rotation by two, resolved by comparing subsequent masks.
+
+The exact enumerator **Order4SevenPairEnumAgent119.cpp** visits all 143,218,999 = binom(71,6) anchor-containing A candidates and retains 11,506,487 canonical radial-line-free profiles. For each it stores the complement key for B, evaluated at the 17 distinct projective forms x and y-a x, a=0,...,15. These 17 values uniquely determine a homogeneous binary form of degree 16; the exact key consists of two base-17 digits in uint16 and fifteen in uint64 (17^15 fits). No floating-point or probabilistic equality is used. Values are computed with precomputed triple/quadruple elementary symmetric sums via the disjoint-union identity for E4. Every B canonical profile is looked up against all matching A records; a prefix bitset and collision-resolving hash table are only accelerators and the full key is checked. The exact B query count is
+
+    (binom(72,7)-18 binom(68,3))/4 = 368051904.
+
+There are exactly 2,509 normalized complementary ordered pairs. The local run used disjoint ranges of the first nonanchor ID for A, and the first occupied direction, first mask, and first tail ID for B. These ranges summed to the stated binomial counts; there were no time/node cutoffs in the completed ranges.
+
+### Heavy row/column crossings and scalar moment filters
+
+Let C,D be the heavy column profiles at W directions 0,infinity expressed in the transposed convention. The four intersection cells must agree as subsets of the four labels, with inversion c -> c^-1 after transposition. In addition, the combined number of labels from the two heavy rows in each light column must be at most three, and likewise for the two heavy columns in each light row.
+
+For every normalized complementary pair, restore the second profile's four relative scalings. For the transposed pair also apply all 128 coordinate transformations above to both members. Deduplicate the resulting domains by the four crossing masks and the ordered two vectors of label counts at the sixteen light U directions (each count 0..3, packed in two bits). Keep only pairs satisfying the light capacity constraints. This is a relaxation: each stored count domain represents at least one actual pair and no feasible pair is lost. For the original rows keep A normalized and restore B's four scalings, test crossing masks against the transposed domains, then impose scalar moment constraints for ell=x and ell=y.
+
+For fixed heavy row profiles and a compatible heavy column count vector, set n(t)=3 minus the number of labels in the annihilated heavy column at row t=1,...,16. There are exactly n(t) nonzero projected labels, each in mu4. For k=1,2,3 the scalar P_k has degree 4k in U. Its values at 0 and infinity are fixed by A,B. Enumerate all 17^3 quartics P1(t)=a+b t+c t^2+d t^3+e t^4 with the given a,e. For each t, the table of sums of n(t) (possibly repeated) members of mu4 specifies allowed P1(t); for n=0,1,2,3 every allowed first sum has a unique cube sum. This is checked by exhaustive four-way recurrence in the program, and the square sum has one or two possibilities. Necessarily, for any degree-d polynomial P with known P(0) and leading coefficient P(infinity),
+
+    sum_{t in F17} t^r P(t) = 0 for 0 <= r < 16-d,
+    sum_{t in F17} t^(16-d) P(t) = -P(infinity).
+
+Conversely these independent linear relations characterize degree <=d with the given leading coefficient: the degree <=16 interpolant of the finite values has its high coefficients fixed successively by the power-sum relations. Apply the five relations for d=12 to the forced cube sums, first for both x,y. Then apply the nine relations for d=8 to every possible square-sum assignment; the at most sixteen binary square choices are tested by an exact two-way subset-sum search over nine base-17 coordinates, preserving every possible match when reconstructing scalar solutions. Cache keys encode complete count vectors and endpoint moment data, not hashes alone.
+
+### Actual profile recovery and full fourth tensor
+
+The two scalar tests alone do not ensure that a single profile realizes both projections. Recover all actual C,D by rerunning the transposed transformations and requiring exact crossing masks and count vectors from the surviving scalar cases. For every recovered configuration, reconstruct every P1,P2,P3 scalar solution for x and y (including every square-sum match). For each t, enumerate all 59,640 three-subsets of the 72 labels as possible light rows, keyed by their exact two crossing masks and six scalar moment values. The mask at each heavy column must be the inverted label set of that column at t. Discard empty light domains. A necessary full tensor is H4(t)=sum c R4(v_s) over the three labels in that row. The values H4(0),H4(infinity) are already fixed. Choose three light anchors with smallest domains, enumerate every profile triple, interpolate the degree-four binary tensor in U by exact Gaussian elimination, and test that each other light row has a profile in its domain with the required H4. (The checker also has H8/H12 follow-on stages, but no H4-compatible case is reached.) This is again a relaxation, so zero feasible interpolants proves impossibility.
+
+Completed run of **Order4SevenPairCheckAgent119.cpp**:
+
+    normalized complementary pairs                     2509
+    transposed transformed members with cap          1076736
+    distinct crossing/count domains                  560016
+    nonempty crossing mask keys                         8073
+    original row pairs after capacity                   8412
+    original row pairs with a crossing domain           8280
+    row-pair/count-domain combinations              28940568
+    first ell P1/P3 feasible                           368272
+    both ell P1/P3 feasible                             17696
+    both ell P1/P2/P3 feasible                             32
+    actual heavy row/column configurations                 32
+    all scalar solution pairs                              32
+    all light profile domains nonempty                     24
+    full H4 anchor triples tested                      197472
+    full H4 feasible                                        0
+
+Reproduce in an empty scratch directory, with C++17 and about 0.6 GB RAM (intermediate A tables about 276 MB). Compile the two sources from sims with g++ -O3 -std=c++17, naming executables enum7 and check7. Then:
+
+    ./enum7 A 0 1
+    ./enum7 A 1 8
+    ./enum7 A 8 20
+    ./enum7 A 20 72
+    ./enum7 B 0 18 0 0 72 A_*.bin
+    ./check7 cross B_*.bin > cross.txt
+    ./check7 square cross.txt > square.txt
+    ./check7 configs square.txt B_*.bin > configs.txt
+    ./check7 full configs.txt
+
+The B command may instead be split by first-direction half-open range, first mask (0 for all masks), and first-tail half-open range; combine only disjoint ranges and check the total query count. Binary intermediates are local, architecture-native and need not be committed. The source blobs exactly match the locally compiled enumerator/checker.
+
+Thus **no maximal strictly partial spread of size 276 or 277 in PG(3,17) is invariant under the split relative scalar C4 action**. Size 275 still has j=5,6,7. This is not an exclusion of other projective order-four actions or an unrestricted lower-bound change. Independent review is pending.
