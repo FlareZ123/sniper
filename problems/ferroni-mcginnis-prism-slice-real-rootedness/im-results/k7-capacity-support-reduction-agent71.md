@@ -131,3 +131,16 @@ q\sum_{r\geq q}m_r\leq k-1,
 \sum_{r\geq q}m_r\leq\left\lfloor\frac{k-1}{q}\right\rfloor.
 \]
 Thus the numerator has total degree at most (lfloor(k-1)/q\rfloor) in the capacity-count variables (C_r) with (r\geq q). Taking (q=\lceil k/2\rceil) recovers the general affine high-capacity block and its vertex reduction. The odd-(k) refinement above isolates the next lower block as a decoupled quadratic. This filtration gives a systematic way to choose the next parameter block for a fixed-(k) attack.
+
+
+For clarity, the vertex quadratic can be written
+\[
+Q_r(C)=\frac{t^2}{2}C^2+
+\left(L_r-\frac{t^2}{2}\right)C+B_r,
+\]
+so its discriminant is
+\[
+\Delta_r=
+\left(L_r-\frac{t^2}{2}\right)^2-2t^2B_r,
+\]
+and its real vertex is (C_r^*=\frac12-L_r/t^2). Thus a sufficient condition for (Q_r(C)>0) for every real (C) is (Delta_r<0). On the actual integer interval (0\leq C\leq R), convexity reduces a positive-sign check to the endpoints and the nearest integer(s) to (C_r^*); a negative-sign check reduces to the two endpoints because a convex function attains its maximum on an interval at an endpoint. This is an exact reduction of the remaining (C)-parameter, not yet a bound on (Delta_r).
