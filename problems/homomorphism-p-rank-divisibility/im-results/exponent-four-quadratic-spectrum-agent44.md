@@ -288,13 +288,23 @@ where \(n_\tau(U,J)\) is the number of full-support subspaces \(S\leq U\) whose 
 The integer divisibility component of this argument is independently encoded in the existing Lean file
 **sims/RelationProfile44.lean**; the new file below checks the quadratic group law and the rank-two support identities.
 
-It remains to connect the profile to homomorphism counts. For a source \((V_0,K_0)\), group the admissible linear maps \(f:V_0\to U\) by their kernel \(L\). The induced relation space on \(V_0/L\) has a support \(S_L\). If its dimension is \(b\), the number of maps with this kernel is a sum over full-support target subspaces of dimension \(b\), weighted by their profile multiplicities and by the number of relation-preserving isomorphisms from \(S_L\). Once such an isomorphism is fixed, extending it to an injection of \(V_0/L\) into \(U\) contributes
+It remains to connect the profile to homomorphism counts. For a source \((V_0,K_0)\), group admissible linear maps \(f:V_0\to U\) by their kernel \(L\). Put \(Q_L=V_0/L\), let \(K_L=\Gamma^2(V_0\to Q_L)(K_0)\), and let \(S_L=\operatorname{supp}(K_L)\leq Q_L\). Write \(e_L=\dim Q_L\) and \(b_L=\dim S_L\). The relation space \(K_L\) is contained in \(\Gamma^2(S_L)\), and is full-support there. For a full-support target type \(\sigma=(V_\sigma,K_\sigma)\) of dimension \(b_L\), define
 \[
-\prod_{j=b}^{\dim(V_0/L)-1}(2^d-2^j).
+I((S_L,K_L),\sigma)=
+\left|\left\{\alpha:S_L\overset{\sim}{\longrightarrow}V_\sigma:
+\Gamma^2(\alpha)(K_L)\leq K_\sigma\right\}\right|.
 \]
-Thus every \(N_{K_0}(U,J)\) is an explicit integral linear combination of the profile multiplicities \(n_\tau(U,J)\).
+The number of maps with kernel \(L\) is exactly
+\[
+\sum_{\substack{\sigma\in\mathcal T_A\\\dim V_\sigma=b_L}}
+n_\sigma(U,J)\,
+I((S_L,K_L),\sigma)
+\prod_{j=b_L}^{e_L-1}(2^d-2^j).
+\tag{6}
+\]
+Indeed, first choose the full-support image \(T=f(S_L)\), then choose the relation-preserving isomorphism \(S_L\to T\), and finally extend it to an injection \(Q_L\to U\). The last product counts the ordered independent choices for the images of a complement of \(S_L\); no further relation constraints arise because \(K_L\) is supported on \(S_L\). Summing (6) over all \(L\leq V_0\) gives \(N_{K_0}(U,J)\).
 
-Ordering source types by dimension and then by relation type makes this transform triangular. Its diagonal coefficient at type \(\tau\) is \(a_\tau\). Hence the full family of normalized source counts recovers precisely the weighted coordinates \(a_\tau n_\tau(U,J)\), not necessarily the unweighted multiplicities. Formula (5) gives independent cyclic coordinate orders.
+Order full-support source types first by dimension and then by \(\dim K_0\). Terms with \(L\ne0\) have smaller quotient dimension. For \(L=0\), the coefficient is zero unless the source relation kernel embeds into the target relation kernel; at equal dimension this forces equality, and the diagonal coefficient is exactly \(|\operatorname{Aut}(V_0,K_0)|=a_\tau\). Thus the transform is triangular with diagonal \(a_\tau\). Hence the full family of normalized source counts recovers precisely the weighted coordinates \(a_\tau n_\tau(U,J)\), not necessarily the unweighted multiplicities. Formula (5) gives independent cyclic coordinate orders.
 
 For necessity, append a direct factor \(C_2^s\) outside \(W=\Phi(H)\), choosing \(s\) so that the new quotient dimension is divisible by \(o\). The normalized table is unchanged, since \(|\operatorname{Hom}(P,C_2^s)|=2^{s d(P)}\). Thus every normalized table can be read at \(x=1\), where the hom-count transform depends only on the weighted profile. For sufficiency, realize any prescribed product of the connected factors \(Y_\tau\) by relation direct sums, then add free generator directions with no new relation vectors until \(\dim U\) is divisible by \(o\). Equations (2)--(4) show that these free directions do not change \(Z(U,J)\), so at \(x=1\) they do not change the prescribed profile table. Finally append central \(C_2\)-padding inside the designated \(W\) to choose any desired \(t\in B\) without changing \(U\), \(J\), or the normalized table. The source \(C_4\) recovers the order coordinate in the raw table. Combining this with (5) proves the stated count.
 
