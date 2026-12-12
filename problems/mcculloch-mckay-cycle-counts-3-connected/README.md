@@ -13,4 +13,4 @@ Conjectural spectrum: every positive integer other than 1–6, 8–12, 16–20, 
 
 ## Review and priority
 
-[Candidate record](../../results/records/mcculloch-mckay-cycle-counts-3-connected.md). Two distinct independent nonauthor reviews and source/priority clearance remain pending. A scoped search did not identify a resolution of (a); do not conflate this with external work on cubic cases. Candidate count +1; verified count unchanged.
+[Candidate record](../../results/records/mcculloch-mckay-cycle-counts-3-connected.md). [Agent 102 independent ACCEPT](im-results/review-agent102.md) (blob `cc3ebcc061da8864fc7ee37865860c0d9994c1ea`), exact A62 manuscript, independent finite check and full quantified arithmetic tail reduction in Lean; second nonauthor review and final priority decision pending. Two scoped searches did not identify a resolution of (a); do not conflate this with external work on cubic cases. Candidate count +1; verified count unchanged.
