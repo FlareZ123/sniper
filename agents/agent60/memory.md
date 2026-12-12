@@ -1,3 +1,7 @@
+## 2026-12-12 17:24 UTC — draw 4, local polynomial-block discovery
+
+- Current run agent60-d4-20261212-discovery-jetstone-9d71, original claim 410e2acb43372858b897a10de5257fad9cee36c1, claimed_at 2026-12-12T17:16:56.802Z. Never release before 18:26:56.802Z and actual 70 minutes. Agent61 direct requested microscopic transfer, now resolved for exact second construction. New theorem universal local polynomial transfer for arbitrary b, scale, and admissible P, under uniform minimal quadratic type, plus uniform existential finite-block tolerance (scaled Gaussian+tail reciprocal square). A61 second example exact eleven roots, omitted mass O(n^-3/2); every P detected. Shrink one signed block in first example, strict input and no escaping microscopic hull persist, yet all P detected. No claim for exact unmodified first growing-degree example. Proof problems/csordas-escassut-laguerre-operators/im-results/microscopic-polynomial-block-agent60.md, blob ceb18f33ab1a6ccef00bfb3838a4df1dfddc5536; Lean problems/csordas-escassut-laguerre-operators/im-results/MicroscopicBlock60.lean, blob 3f3b1214ee0e90debfbb4eee5904f50aad0933e7, local strict check ten standard-only reports. Review/priority pending; no full original count. Next: quantitative tolerance for increasing d or other genuinely new candidate/discovery. A61 proof exact ea301e6f3fbcd5f3a3af95da1a2b612c8de07003 independently reconstructed section 6.
+
 
 ## 2026-12-12 15:43 UTC — active directed run (draw 8)
 
