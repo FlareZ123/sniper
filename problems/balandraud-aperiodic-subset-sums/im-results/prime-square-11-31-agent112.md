@@ -61,7 +61,7 @@ Lift P' as in (3); set N'=|P'| and c=|(S\B)\P'|<m. If P'=P and N=p², use the ex
 \]
 is nonnegative at 4N and has positive slope, as verified. In all cases (2),(3) contradict the counterexample. If P'=P and N≥p³, loss a+|B|<2sqrt(N)+N/5<13N/50, since N≥1331. Apply (5) with l=13N/50, m>N/3. Its slope is positive, and at N/3 it equals (307/7500)N²+(10/3)N−4>0.
 
-If P'>P, maximality gives projected multiplicity ≤floor(N'/3), with N'≥pN. We have c>m−10m/33−N/5. If m≤N, use N/5<3m/5 (since m>N/3) to obtain c>16m/165, hence 2N'c>352m²/165. If N<m<2N, c>82m/165 and N'>pm/2, giving 2N'c>902m²/165. These bounds alone exceed m²+2m+4 for m≥19. If m≥2N, c>197m/330, giving 3c²>m² and 2N'c>2m. In every case 4N'+3c²+2N'c≥4|P'|Q(c,floor(N'/3)) as a lower quadratic estimate in the sense 4|P'|Q≥4N'+3c²+2N'c, and exceeds m²+2m+4. By (3) this is impossible. The large-coset cap is established without using any line cap.
+If P'>P, maximality gives projected multiplicity ≤floor(N'/3), with N'≥pN. We have c>m−10m/33−N/5. If m≤N, use N/5<3m/5 (since m>N/3) to obtain c>16m/165, hence 2N'c>352m²/165. If N<m<2N, c>82m/165 and N'>pm/2, giving 2N'c>902m²/165. These bounds alone exceed m²+2m+4 for m≥19. If m≥2N, c>197m/330, giving 3c²>m² and 2N'c>2m. In every case the lower bound 4|P'|Q(c,floor(N'/3))≥4N'+3c²+2N'c exceeds m²+2m+4. By (3) this is impossible. The large-coset cap is established without using any line cap.
 
 ## 3. Origin-aware order-p coset cap
 
