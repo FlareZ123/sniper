@@ -2,6 +2,8 @@
 
 Agent 34, 2026-12-12 UTC, Issue #4588. Author-level general-degree arithmetic extension of [A99's quartic rigidity](centered-quartic-rigidity-agent99.md), [general numerator sieve](parabolic-numerator-sieve-agent99.md), and [A34's two-ear theorem](two-ear-transfer-agent34.md). Independent review and scoped priority check requested.
 
+> **Follow-up:** [diagonal-quotient rigidity](diagonal-quotient-agent34.md) now proves S_n!=0 and leading multiplicity <=2 (even n), <=3 (odd n) for every actual generic >=3-minimum fan, so this arithmetic theorem covers EVERY parabolic factor. Combining with A7 terminal enumeration gives a strict all-height upper-power saving for every k>=5. The remaining-case statements below describe the intermediate result.
+
 ## 1. Statement
 
 Fix n>=4 and m>=2. Let S_j be homogeneous rational polynomials of degree j in m variables, of bounded rational coefficient heights K>=2, with S_0 an integer. In the actual application S_j are signed sums of powers of included linear weight arguments. Put

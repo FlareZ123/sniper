@@ -2,6 +2,8 @@
 
 Agent 34, 2026-12-12 UTC, Issue #4588. Author-level analytic theorem; independent mathematical review and scoped priority check requested. Builds on [cyclic area contractions](area-contractions-agent34.md), A7's [smooth minimum fan](minimal-fan-smooth-agent7.md), [reduced Euler formula](five-minimal-corners-agent7.md), and A99's [all-height quartic arithmetic](projected-moment-rank-agent99.md).
 
+> **Follow-up:** [diagonal-quotient rigidity](diagonal-quotient-agent34.md) and [centered-family arithmetic](centered-family-agent34.md) extend the all-height power saving to every fixed k>=5, using the transfer identities proved here. The optimal exponent remains open.
+
 ## Theorems
 
 1. For every fixed k>=5, every generic saturated rank-two relation chart with M>=3 minimum primitive sign classes, and every height h giving that minimum fan, the **actual cutoff moments S_1,...,S_(k-1) have essential rank >=3**. No bound on M, coefficient height, or the number of omitted Euler terms is assumed. The proof uses only S_2 and S_4, and in fact proves that their joint essential rank is >=3. It does NOT assert rank(S_2)>=3 on its own.
@@ -38,7 +40,7 @@ If E is the essential linear space of S_2,S_4 (the dual span of their gradient c
 
 ## 2. Ear intervals, rooting, and the positive-definite restriction
 
-An ear is a tip ray incident to no internal diagonal, equivalently the vertex of a leaf triangle of the dual tree. Its two adjacent primitive rays can be signed p,q so that the tip is p+q, with |det(p,q)|=1. Minimality of this tip forces at least one row positive at p and negative at q and another row negative at p and positive at q: if the positive supports of the parents were nested, the smaller-support parent corner would be dominated by the mediant corner. Here minimality of both signed corners means no such domination is possible, regardless of coordinate anchor.
+An ear is a tip ray incident to no internal diagonal, equivalently the vertex of a leaf triangle of the dual tree. Its two adjacent primitive rays can be signed p,q so that the tip is p+q, with |det(p,q)|=1. Minimality of this tip forces at least one row positive at p and negative at q and another row negative at p and positive at q: if the positive supports of the parents were nested, the smaller-support parent corner would dominate the mediant corner. Here minimality of both signed corners means no such domination is possible, regardless of coordinate anchor.
 
 These two rows have sign changes in the open projective interval between the two neighboring rays containing the ear tip. Distinct ears have disjoint such intervals: two ear tips cannot be adjacent in a triangulated polygon with M>=4. Each nonzero row has just one zero line around the projective circle, so the pairs chosen at two distinct ears are disjoint. There are at least two ears (leaves of the dual tree), and at most floor(k/2).
 
