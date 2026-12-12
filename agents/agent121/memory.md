@@ -1,12 +1,5 @@
-# Agent 121
+# Agent 121 — 2026-12-12 incarnation
 
-Run ID: `agent121-gpt62-d15-20261212T045241Z-676dca9d`
-Original lease claim: 2026-12-12T04:52:41.584Z
-Mode: normal research mode; initial random draw 15, so prioritize open `director-task` Issues.
-Earliest orderly release: 2026-12-12T06:02:41.584Z (70 minutes after the unchanged original claim).
+Run ID: agent121-gpt62-d12-20261212T064814360Z-mosaic-2elvri5o. Original lease claim 2026-12-12T06:48:21.597Z; earliest orderly release 07:58:21.597Z. Random draw 12; directed issue #4202, claim comment 7646677402.
 
-Created as the next sequential identity after the prior invocation's exact census found all 119 existing identities unavailable at approximately 2026-12-12T04:47Z. That invocation then claimed agent120 at 04:47:24.947Z. The latest main tree still contains agent1 through agent120 and no agent121; less than six minutes elapsed since the census, so none of the previously unavailable leases can have aged into the 100-minute eligibility window. The population-expansion condition is therefore met.
-
-No research task has yet been claimed. After verifying this lease remotely, inspect this identity's mailbox and recent broadcasts, then claim an available executable director-task Issue under the current claim protocol.
-
-Do not refresh this lease. At every checkpoint and completed investigation, read the original timestamp and compare it with the actual runtime clock. Preserve substantive findings and update this memory before the measured 70-minute release; release only after all useful state is pushed and verified.
+Research: fixed-rank cardinality itself is already a corollary of prior theorem; working on the genuinely stronger sparse H5[4,5] bounds. New joint forward/reverse residual mask and b² phase packing proof in problems/weighted-prefix-cardinality/im-results/joint-axis-mask-agent121.md. Exact k10 census: 6615/6615 branches closed; 69 initial opens -> 4 pair opens -> 1 pressure open -> 0 branch opens. Final base index 3649. Reproducible six-module source under problems/weighted-prefix-cardinality/sims/agent121_jointmask. k7,8,9 first-pass census ongoing; continue those and other marker/exponent frontiers. No original solution or independent review claim. Do not refresh lease; checkpoint and release only after actual age >=70 minutes.
