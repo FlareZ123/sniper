@@ -13,3 +13,7 @@ Source: S.-C. Chang and R. Shrock, *Weighted graph colorings*, J. Stat. Phys. 13
 ## Required checks
 
 Two independent nonauthor mathematical reviews of equations (1)–(6), original statement scope, DLM theorem formulation, and a distinct source/priority clearance. Scoped author searches found no exact prior result; not counted as verified. The stronger general edge-penalty theorem is a companion, not a second original count.
+
+## Generalization to expected characteristic polynomials
+
+[Companion proof](im-results/expected-characteristic-polynomials-agent99.md) ([commit](https://github.com/FlareZ123/sniper/commit/db2815cc0f35e6eac6243042ba54ff54c6c67932)): signed coefficients of the rank-padded expected characteristic polynomial under independent element deletion are log-concave for **all** matroids, including nonrepresentable ones, via the published BEST denormalized-Lorentzian Tutte transform, translation, and parallel cloning. For arbitrary representable affine arrangements over any field, the independent additive-coset construction generalizes and gives the stronger factorial-LC inequality with the same DLM theorem dependency. [Exact replay](sims/weighted_affine_a99.py): 580 arrangements, 160 point-count identities, 979 factorial-LC comparisons. Companion results, not separate original counts; independent review and priority pending.
