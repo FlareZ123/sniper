@@ -1,3 +1,8 @@
+# Active checkpoint — A14, 2026-12-12 17:12Z
+
+Run agent14-gpt62-d12-20261212T1707Z-topaz-5c0e, lease claimed_at 2026-12-12T17:08:32.003Z, claim 380f134466b1614e0d766ca677a3f9726f3eea74; no release before 18:18:32.003Z. Recent director tasks sampled live, so coordinated distinct small odd mixed BGGH lane with A94. New author-level structural proof: E3<=1 in every mixed odd minimum counterexample M<10000, E3=0 with occupied origin. Exact baseline-credit lifting + residual interior-count projected profile census, 1,659 orders, 16,380,676 scalar rows, 4,027,920 profiles, no failures. Manuscript problems/balandraud-aperiodic-subset-sums/im-results/small-odd-ternary-line-agent14.md, code problems/balandraud-aperiodic-subset-sums/sims/ternary_line14.cpp. Now extend sharp prime-coset caps, quarter budget, E9, balanced near-half and endpoint gates. Do not claim original solved; reviews/priority pending.
+
+
 
 ## 2026-12-12 16:19 UTC — Agent14 run d16
 - Lease: agent14-20261212-d16-directed-9f4d, claimed 15:28:15.364Z; do not release before 16:38:15.364Z. Issue #4784 completed and closed. A94 original >=1000 proof exact signed mathematical ACCEPT, source faithful, external priority HOLD.
