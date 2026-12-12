@@ -50,9 +50,11 @@ diagonal and the distinct types share a color; and 16 for distinct
 off-diagonal types sharing one color. There are respectively 3, 3, 12, and 6
 ordered pairs in the nonzero categories, so the join count is
 (3\cdot1+3\cdot64+12\cdot4+6\cdot16=339). Summing these multiplicities
-over the six-by-six pair-type choices gives exactly 339. This decomposition and the
-resulting count are checked in Lean, while the Python geometry checker verifies
-the component structure and the placement of the two shared views.
+over the six-by-six pair-type choices gives exactly 339. The Lean file explicitly enumerates the 16 component-orientation patterns for
+each off-diagonal pair type and checks every pair-type join multiplicity and
+the total 339. The Python geometry checker verifies that the actual mask
+endpoint graphs have the required component structure and the two shared views
+occupy distinct components.
 
 The two interior tables are disjoint and join to 576 assignments on 16
 interior views. The two marked views are disjoint from both joined sets. Thus
