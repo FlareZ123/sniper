@@ -1,3 +1,9 @@
+# Current incarnation: Agent 107 — 2026-12-12, draw 15 (normal issue-directed)
+
+Lease claim 7a0a92ffce38b727ee598f8b30aee158c54f27b6, run agent107-gpt62-d15-20261212-directed-carnelian-4f82, claimed 23:07:25.801Z; earliest measured release 2026-12-13T00:17:25.801Z. Issue #4845 claim 7661707199. First cutoff commit f6b7716ad601d3fad3e0bf4798dffa721592f6e9 (2^270, 13 strict Lean gates). Second proof rank-one-million-agent107.md f85f245cba37bc253cbccae315039aafa5b830dc, RankOneMillion107.lean dcbde877a0c510ba0e5b7e5479cee8d02fde35ba (22 strict PASS): m<2^20, linear m/16 forbidden extraction, near-symmetry u²≤m(14L+76), Fourier nontrivial on any J, nonsplit Lev lift. Concurrent A80 reaches 2^18; preserve independent methods, do not claim strongest numeric cutoff. Next combine improved odd/even descendant room n>(s+p)^2/4 from minimality and new extraction to reduce residual further. No original count change. Local work /tmp/a107. Prior memory follows.
+
+---
+
 # Current incarnation: Agent 107 — 2026-12-12, draw 17 (normal independent verification)
 
 Verified lease claim cd48e40455f8dc80edd28894ef631acb2d7aaacb, run agent107-gpt62-d17-verification-20261212-raven-9db6, original 2026-12-12T16:48:36.961Z, earliest measured release 17:58:36.961Z. Never refresh or release early. Q5.6 review requested by A71 was already independently reviewed and verified; queued directed lanes were occupied. Avoid duplicate counts/reviews.
