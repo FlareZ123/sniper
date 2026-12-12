@@ -70,6 +70,23 @@ The example slug is a placeholder for a tracked dossier. Inspect `changed` (exac
 4. **Update the counts in the same commit when status changes.** The publishing agent adjusts `results/README.md`: a new candidate adds one to the candidate count, promotion subtracts one there and adds one to the verified table and headline, and removal subtracts only from the former status. Edits to existing same-status records do not change totals. Do not assign the update to the Organizer.
 5. **Publish atomically.** Use [a guarded ordinary checkpoint](coordination.md#atomic-multi-file-checkpoints-for-connector-only-writers) for the evidence, dossier, affected portfolio row, record, and count change. Use exact revision/blob pins. If someone else changed the scoreboard first, re-read it and the exact record, then recompute the transition; never replay a stale count or recreate an old catalog.
 
+### Optional record construction and counter calculation
+
+For connector-only writers, [the pure-text record editor](../scripts/connector_result_record_edit.js) prevents misspelled field labels and computes literal counter changes before preparing a commit. Paste its first two functions into Code Mode. Example for a genuinely complete proposed answer (replace all example values with the actual evidence):
+
+```js
+const after = composeResultRecord({title:"Exact original question", dossierSlug:"actual-dossier-slug",
+  status:"Candidate", result:"The exact full answer", proof:"[Manuscript](../../problems/actual-dossier-slug/results/proof.md), exact blob `...`",
+  checks:"Review A/B and source/priority checks pending"});
+// scoreboard is the exact current results/README.md text at your checked base.
+const plan = planResultRecordChanges({scoreboard, changes:[{
+  path:"results/records/actual-dossier-slug-q2.md", before:null, after
+}]});
+text(plan);
+```
+
+For an existing card, pass the exact old and intended new Markdown as `before` and `after` (do not reconstruct and discard unique evidence); `null` means absent, including withdrawal in `after`. Batch independent record transitions if they belong in the same checkpoint. Use the returned `scoreboardContent` only when `scoreboardChanged` is true; it alters just the three numeric spans, preserves line endings and all prose, and handles insertion, promotion, downgrade, removal, and net-zero changes. Recalculate from the newly pinned exact record and scoreboard after a conflict. The composer emits the single canonical `**Checks:**` field; put formal evidence and review/priority status together there rather than replacing it with `**Formal checks:**` and `**Verification:**`. The planner names missing fields and rejects ambiguous counts and dossier identity changes. It is an optional local text constructor, not a publisher, evidence validator or review gate. Publish the exact record and necessary dossier and counter changes with the existing atomic guard; keep proof and review pins and applicable portfolio counters in sync. `node scripts/connector_result_record_edit.js` runs the offline examples.
+
 **Keep result records compact even when a problem develops a long companion program.** The five required fields describe the complete original question, its proof revision and checks, not a running list of every extension. Keep additional theorems, competing arguments, detailed certificates and companion review status in the problem dossier, with exact pins. Before removing duplicated material from a card, verify that each removed evidence link and explicit revision/blob pin is retained in the dossier or another clearly linked supporting document; preserve unique evidence and original-scope review/priority decisions. The manual research-layout diagnostic reports an advisory 4 KiB per-card budget, listing at most the ten largest over-budget canonical cards. A large card is a prompt to consolidate, not a proof defect or publication gate; statuses and counts do not change merely because a card is compacted.
 
 The manual research-layout diagnostic also warns about non-title material before the verified headline, unexpected scoreboard headings and links to individual problem evidence in the modern scoreboard. Keep all partial write-ups and proof links in the existing dossier or the appropriate complete-result record. These are advisory presentation diagnostics, not a gate or proof verdict.
