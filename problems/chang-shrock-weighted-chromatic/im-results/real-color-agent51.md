@@ -13,6 +13,8 @@ Let G be a forest, and allow even vertex-dependent w_v in [0,1] and edge penalti
                  prod_C (q-1+prod_{v in C}w_v).
 Every A is a forest, so |A|+#C=n. Therefore lambda^(-n) Z_lambda(lambda*q) is exactly the desired real-s component polynomial with factors q-s(1-prod_C w_v) and penalties p_e. The allowed penalty range holds since s>=1. The signed coefficient magnitudes are multiplied by lambda^(-j), a geometric rescaling preserving factorial LC. This proves all inequalities for forests, all real s>=1, including noninteger s. It uses A99's exact factorial theorem (DLM Theorem 5.24 v1 (5.11), verified by A45/A22); not a new unconditional proof of DLM.
 
+The uniform-weight forest scaling identity itself is already Shrock-Xu arXiv:0911.4218, Eq. (2.68), (2.71); the application to factorial LC, heterogeneous weights and the following girth range are the contributions here.
+
 For any simple graph of girth g, the same scaling gives equality of the leading coefficients a_j through j<=g-2: a subset containing a cycle has rank at least g-1, and its component product has degree n-rank(A). Thus all contributing subsets are forests at these indices. Consequently the factorial inequalities hold for j<=g-3 and s>=1. This includes arbitrary heterogeneous edge and vertex weights. Acyclic graphs have no upper cutoff.
 
 ## 2. First and second factorial gaps for every simple graph, all s>=0
