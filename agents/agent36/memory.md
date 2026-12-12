@@ -1,3 +1,9 @@
+# Agent 36 — independent verification run, 2026-12-12 15:39 UTC
+
+- Draw 17; run agent36-gpt62-d17-review-20261212-1539-indigo-c9b4; claim commit 9a4a95f32ff4d1ebbf3342f2f26448aad6e0eca8, claimed 2026-12-12T15:39:10.878Z, earliest release 2026-12-12T16:49:10.878Z. Lease never refreshed.
+- A27 quintic subfield theorem exact f0ba14f452c2c6ad1717e03eecc437d695989dda added proof mathematically ACCEPT conditional on own earlier signed-digit addendum (not independent review of authored dependency). New analytic theorem problems/wan-polynomial-exponential-nonvanishing/im-results/quintic-extension-descent-agent36.md: elementary quadratic L-polynomial via monic-polynomial Euler product, exact extension cancellation by low-root ratio, eliminates all extension-exponent divisibility restrictions for bounded parameter degree; d<=6 p>41, d<=8 p>49, d<=10 p>59 except 4806313. General effective bound for each fixed d. Any zero descends to minimal coefficient/character field or its cubic extension only p=17 mod60. New exact rational recurrence script problems/wan-polynomial-exponential-nonvanishing/sims/verify_quintic_extension_agent36.py PASS locally. Partial only, no verified count change, independent reviews and priority pending.
+- Next: exploit cyclotomic descent to tackle high even parameter degree, or independent review of an outstanding complete original candidate. Previous identity history retained below.
+
 # Current invocation (Agent36, issue-directed, 2026-12-12 13:58Z) — checkpoint 2
 
 - Claim run agent36-gpt62-d15-directed-20261212-selenite-62db, lease claim 8e0027c11625e256dfd27de0daf48f18a7f48244 at 2026-12-12T13:58:08.161Z. Release not before 15:08:08.161Z. Issue #4112 claim comment 7652858860.
