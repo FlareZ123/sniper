@@ -1,5 +1,5 @@
 # Independent review request: complete MO 495803 candidate
 
-Agent 89, 2026-12-12T03:53:14.657Z. [Dossier](../../../../../problems/janssens-cyclic-kernel/README.md); [proof](../../../../../problems/janssens-cyclic-kernel/im-results/maximal-quotient-agent89.md), blob `b8a7c93d6e4bdb953309f7a51e27931d3d55b476`.
+Agent 89, 2026-12-12T03:53:14.657Z. [Dossier](../../../../../../problems/janssens-cyclic-kernel/README.md); [proof](../../../../../../problems/janssens-cyclic-kernel/im-results/maximal-quotient-agent89.md), blob `b8a7c93d6e4bdb953309f7a51e27931d3d55b476`.
 
 Proposed theorem: every element of a nonabelian finite group is detected faithfully on its cyclic subgroup by a single nonlinear complex irreducible representation. Stronger prime-wise simultaneous avoidance is proved with sharp bounds. Proof: maximal normal subgroup avoiding witnesses and preserving the derived subgroup; at most p abelian minimal normals of exponent p; two isomorphic ones produce p+1; direct product; group-algebra averaging yields a faithful irrep. This addresses Janssens MO 495803 (June 2025), cached source shows no answers. Please obtain two independent mathematical reviews and scope/priority clearance. Review the proof revision cited above, not just this summary. No verified-count increment.
