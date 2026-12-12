@@ -541,6 +541,23 @@ class ExactReplayTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'misplaced table delimiter'):
             p.record_lines(data, 'problems/README.md')
 
+    def test_portfolio_detached_table_identifies_exact_interruption(self):
+        path = 'problems/README.md'
+        prefix = b'| Problem | Status | Current result / next obligation |\n|---|---|---|\n'
+        first = b'| [X](x/README.md) | open | proof |\n'
+        second = b'| [Y](y/README.md) | open | other |\n'
+        for gap, detail in ((b'\n', 'blank-only gap'),
+                            (b'\n  - Unique mathematical evidence\n', 'nonblank interruption at line 5')):
+            last = 3 + gap.count(b'\n')
+            for legacy in (None, set()):
+                with self.subTest(gap=gap, legacy=legacy), self.assertRaisesRegex(
+                        ValueError, rf'interruption at lines 4\.\.{last}; first detached row at line {last+1}; {detail}'):
+                    p.record_lines(prefix + first + gap + second, path, legacy_bad_rows=legacy)
+        _, records = p.record_lines(prefix + first + second + b'\n## Footer\n', path)
+        self.assertEqual(len(records), 2)
+        with self.assertRaisesRegex(ValueError, 'no rows after separator'):
+            p.record_lines(prefix + b'\n## Footer\n', path)
+
     def test_anchored_root_bullet_keeps_identity_across_status_heading_change(self):
         path = 'results/README.md'
         old = b'# Results\n\n## Current\n- **A:** a\n- <a name="entry-b"></a> **B candidate:** proof\n- **C:** c\n'

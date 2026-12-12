@@ -218,8 +218,15 @@ def record_lines(data, path, *, legacy_bad_rows=None):
                     f"Noncanonical portfolio problem link at line {i+1}: {label}; expected a problem-relative file path")
             records[i] = first.group(0)
             i += 1
-        require(records and not any(line.startswith(b"|") for line in plain[i:]),
-                "Empty or detached portfolio table")
+        detached = next((j for j in range(i, len(plain)) if plain[j].startswith(b"|")), None)
+        if detached is not None:
+            nonblank = next((j for j in range(i, detached) if not re.fullmatch(rb"[ \t]*", plain[j])), None)
+            detail = "blank-only gap" if nonblank is None else (
+                f"nonblank interruption at line {nonblank+1}: "
+                f"{plain[nonblank][:160].decode('utf-8', errors='replace')!r}")
+            raise ValueError(f"Empty or detached portfolio table: interruption at lines {i+1}..{detached}; "
+                             f"first detached row at line {detached+1}; {detail}")
+        require(records, "Empty or detached portfolio table: no rows after separator")
     elif path == "results/README.md":
         # Only standalone top-level bold-led bullets, never a partial paragraph,
         # a count line, a multi-line block or a heading. A section move fails.

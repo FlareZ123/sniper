@@ -183,6 +183,42 @@ function repairPortfolioDirectoryLinks(portfolio, rows) {
   return repaired;
 }
 
+// Remove explicitly identified blank-only interruptions between two exact
+// existing rows. Never discard nonblank text, merge rows, or publish.
+// All other lines and their original line endings are preserved.
+function repairPortfolioBlankGaps(portfolio, gaps) {
+  if(typeof portfolio!=="string"||!Array.isArray(gaps)||gaps.length<1||gaps.length>16)
+    throw Error("Supply complete portfolio text and 1..16 explicit blank-gap selections");
+  const parts=portfolio.split(/(\r\n|\n|\r)/), lines=[];
+  for(let i=0;i<parts.length;i+=2)lines.push({text:parts[i],ending:parts[i+1]??""});
+  const remove=new Set();
+  for(const gap of gaps){
+    const {beforeRow,afterRow,blankLineCount}=gap??{};
+    if([beforeRow,afterRow].some(row=>typeof row!=="string"||/[\r\n]/.test(row)||!row.startsWith("|"))||
+       !Number.isSafeInteger(blankLineCount)||blankLineCount<1||blankLineCount>32)
+      throw Error("Supply two exact physical rows and blankLineCount in 1..32");
+    const hits=[];
+    for(let i=0;i+blankLineCount+1<lines.length;i++){
+      if(lines[i].text!==beforeRow||lines[i+blankLineCount+1].text!==afterRow)continue;
+      if(lines.slice(i+1,i+blankLineCount+1).every(line=>/^[ \t]*$/.test(line.text)&&line.ending))
+        hits.push(i);
+    }
+    if(hits.length!==1)throw Error("Expected one exact blank-only gap, found "+hits.length);
+    for(let j=hits[0]+1;j<=hits[0]+blankLineCount;j++){
+      if(remove.has(j))throw Error("Duplicate or overlapping gap selection");
+      remove.add(j);
+    }
+  }
+  const repaired=lines.filter((_,i)=>!remove.has(i)).map(line=>line.text+line.ending).join("");
+  // Validate both anchors as unique actual problem rows inside the fully
+  // repaired table, including all other rows and compact-dossier uniqueness.
+  for(const gap of gaps)for(const row of [gap.beforeRow,gap.afterRow]){
+    if(editPortfolioRow(repaired,{oldRow:row,newRow:row})!==repaired)
+      throw Error("Repair unexpectedly changed unrelated text");
+  }
+  return repaired;
+}
+
 // Refresh only the two derived counters in the compact unfinished-work index.
 // Use the exact intended scoreboard (including any same-checkpoint record
 // transitions). This does not publish, repair rows, or assess proof status.
@@ -224,4 +260,4 @@ function refreshCompactPortfolioCounts(portfolio, scoreboard) {
     current:{openDossiers:String(open),completeCandidates:candidates},changed:revised!==m[0]};
 }
 
-if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,refreshCompactPortfolioCounts};
+if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,repairPortfolioBlankGaps,refreshCompactPortfolioCounts};

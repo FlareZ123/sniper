@@ -1,4 +1,4 @@
-const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,refreshCompactPortfolioCounts} = require('./connector_portfolio_edit.js');
+const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,repairPortfolioBlankGaps,refreshCompactPortfolioCounts} = require('./connector_portfolio_edit.js');
 
 function testConnectorPortfolioEdit(edit) {
   const header = "| Problem | Status | Current result / next obligation |";
@@ -156,4 +156,41 @@ console.log("17 exact directory-link repair checks passed.");
     [base.slice(0,base.indexOf("\n\nFooter.")),board,/end in LF/]
   ]){rejectRepair(()=>refreshCompactPortfolioCounts(p,b),pattern);count++;}
   console.log(count+" derived compact-portfolio counter checks passed.");
+}
+
+
+// Exact blank-gap repair: detached rows blocked unrelated publications.
+{
+  const header="| Problem | Status | Current result / next obligation |";
+  const divider="|---|---|---|";
+  const marker="**2 open research dossiers · 1 complete candidates awaiting verification.**";
+  const a="| [A](a/README.md) | Open for research | \\|M\\| remains. |";
+  const b="| [B](b/README.md) | Awaiting verification | Preserve proof link. |";
+  const c="| [C](c/README.md) | Open for research | Other obligation. |";
+  const lines=[marker,"",header,divider,a,""," \t",b,"",c,"","## Footer","","Keep this blank line."];
+  const base=lines.join("\n");
+  const expected=[marker,"",header,divider,a,b,c,"","## Footer","","Keep this blank line."].join("\n");
+  const g1={beforeRow:a,afterRow:b,blankLineCount:2};
+  const g2={beforeRow:b,afterRow:c,blankLineCount:1};
+  let checks=0;
+  function eq(actual,want){if(actual!==want)throw Error("Gap repair changed unrelated bytes");checks++;}
+  eq(repairPortfolioBlankGaps(base,[g1,g2]),expected);
+  eq(repairPortfolioBlankGaps(base.replaceAll("\n","\r\n"),[g1,g2]),expected.replaceAll("\n","\r\n"));
+  eq(repairPortfolioBlankGaps([header,divider,a,"",b].join("\n"),[{...g1,blankLineCount:1}]),[header,divider,a,b].join("\n"));
+  eq(repairPortfolioBlankGaps(base,[g2,g1]),expected);
+  for(const [text,plan,pattern] of [
+    [base,[g1],/Detached/],
+    [base,[g1,g1,g2],/Duplicate or overlapping/],
+    [base,[{...g1,blankLineCount:1},g2],/found 0/],
+    [base,[{...g1,blankLineCount:0},g2],/blankLineCount/],
+    [base,[{...g1,afterRow:b+" changed"},g2],/found 0/],
+    [expected,[g1,g2],/found 0/],
+    [base.replace(" \t","  - A unique mathematical observation"),[g1,g2],/found 0/],
+    [base.replace(" \t","\u00a0"),[g1,g2],/found 0/],
+    [base.replace(a,a.replace("\\|M\\|","|M|")),[{...g1,beforeRow:a.replace("\\|M\\|","|M|")},g2],/unescaped pipes|three-column row/],
+    [base.replace(c,c.replace("c/README.md","a/README.md")),[g1,{...g2,afterRow:c.replace("c/README.md","a/README.md")}],/Duplicate compact portfolio dossier/],
+    [[header,divider,"",a].join("\n"),[{beforeRow:divider,afterRow:a,blankLineCount:1}],/three-column row|linked problem/],
+    [[header,divider,a,"","## Footer","",b].join("\n"),[{...g1,blankLineCount:3}],/found 0/]
+  ]){rejectRepair(()=>repairPortfolioBlankGaps(text,plan),pattern);checks++;}
+  console.log(checks+" exact blank-gap repair checks passed.");
 }

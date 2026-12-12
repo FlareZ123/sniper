@@ -51,7 +51,24 @@ function inspectPortfolioSyntax(content, countSummary=null) {
     }
   }
   if(i===h+2)add("empty-table",i,{},"empty");
-  for(;i<lines.length;i++)if(lines[i].startsWith("|"))add("detached-row",i,{context:lines[i].slice(0,120)});
+  // Diagnose the actual interruption instead of only listing downstream
+  // detached rows. Each row still has an exact legacy/new signature.
+  let previous=i-1;
+  for(;i<lines.length;i++)if(lines[i].startsWith("|")){
+    const interrupted=lines.slice(previous+1,i);
+    if(interrupted.length){
+      const blankOnly=interrupted.every(line=>/^[ \t]*$/.test(line));
+      const firstNonblank=interrupted.findIndex(line=>!/^[ \t]*$/.test(line));
+      const gap={firstLine:previous+2,lastLine:i,beforeLine:previous+1,afterLine:i+1,
+        lineCount:interrupted.length,blankOnly,
+        repairableBlankGap:blankOnly&&previous>=h+2&&interrupted.length<=32,
+        beforeContext:lines[previous].slice(0,160),
+        preview:interrupted.slice(0,3).map(line=>line.slice(0,160)),
+        ...(firstNonblank<0?{}:{firstNonblankLine:previous+2+firstNonblank,nonblankContext:interrupted[firstNonblank].slice(0,160)})};
+      add("detached-row",i,{context:lines[i].slice(0,120),gap},JSON.stringify([lines[previous],interrupted,lines[i]]));
+    }else add("detached-row",i,{context:lines[i].slice(0,120)});
+    previous=i;
+  }
   if(countSummary&&compact&&!defects.length&&markers.length===1){
     const m=markers[0].m;
     Object.assign(countSummary,{declaredOpen:m[1],actualOpen:openDossiers,declaredCandidates:m[2],
@@ -688,6 +705,20 @@ async function testCheckpointPreflight(){
   req(mismatched.livePortfolioSyntax.status==="unavailable","wrong live revision cannot establish validity");
   req(inspectPortfolioSyntax(valid.replaceAll("\n","\r\n")).length===0,"CRLF and escaped mathematical pipe valid");
   req(inspectPortfolioSyntax(valid+"\nfooter\n"+valid.split("\n")[2]).some(d=>d.kind==="detached-row"),"detached row");
+  const detached=valid.trimEnd()+"\n\n"+valid.split("\n")[2].replace("sample/README.md","other/README.md")+"\n";
+  const gapDefect=inspectPortfolioSyntax(detached)[0];
+  req(gapDefect.kind==="detached-row"&&gapDefect.gap.firstLine===4&&gapDefect.gap.lastLine===4&&gapDefect.gap.beforeLine===3&&gapDefect.gap.afterLine===5&&gapDefect.gap.blankOnly&&gapDefect.gap.repairableBlankGap,"exact blank gap identified before first detached row");
+  const proseGap=detached.replace("\n\n","\n  - Unique mathematical evidence\n");
+  const proseDefect=inspectPortfolioSyntax(proseGap)[0];
+  req(!proseDefect.gap.blankOnly&&!proseDefect.gap.repairableBlankGap&&proseDefect.gap.firstNonblankLine===4&&proseDefect.gap.nonblankContext.includes("Unique mathematical evidence")&&proseDefect.key!==gapDefect.key,"nonblank interruption diagnosed and never repairable by whitespace helper");
+  const multi=detached+"\n \t\n"+valid.split("\n")[2].replace("sample/README.md","third/README.md")+"\n";
+  req(inspectPortfolioSyntax(multi).filter(d=>d.gap).length===2,"each distinct interruption has its own gap context");
+  const gapAtStart=valid.replace("|---|---|---|\n","|---|---|---|\n\n");
+  req(inspectPortfolioSyntax(gapAtStart).some(d=>d.gap?.blankOnly&&!d.gap.repairableBlankGap),"separator gap not eligible for row-anchor helper");
+  const gapReader=async ({revision})=>{const content=revision===id(1)?detached:proseGap;return {revision,path:"problems/README.md",sha:gitTextBlobIdentity(content).sha,content};};
+  const gapTransition=await preparedPortfolioSyntax({prepared:id(2),parent:id(1)},gapReader,client);
+  req(gapTransition.status==="new-defects"&&gapTransition.newDefectCount===1&&!gapTransition.defects[0].gap.blankOnly,"changed gap text is a new defect even with identical detached row");
+
   req(inspectPortfolioSyntax(valid.replace("sample/README.md","sample/../README.md")).some(d=>d.kind==="noncanonical-first-link"),"noncanonical path");
   req(inspectPortfolioSyntax(valid.replace("d\\|M","d\\\\|M")).some(d=>d.kind==="unescaped-pipes"),"even backslash parity");
   const compactPrefix="**1 open research dossiers · 0 complete candidates awaiting verification.**\n\n";
