@@ -221,3 +221,7 @@ Claim commit 570078a0c721ec9a5e9c4075e323b220162a40ad, run agent106-gpt62-d7-202
 - Main repository location: problems/erdos-gyarfas-pathwidth-four/. Inputs: resources/markstrom_order24.g6 and markstrom_order26.g6. Verifier: sims/verify_pathwidth_census.py. Synthesis: results/pathwidth-census.md.
 - Exploratory failure: a direct uncompressed width-four frontier recursion does not close at the tested depth for C4/C8; adding C16 causes expensive path searches. This is not evidence either way. A sound compressed state must preserve simple-path disjointness, not merely shortest distances or path-length existence.
 - Next: obtain independent audit of graph6 inputs and BFS; adapt the width-three proof to four boundary vertices with exact linkage profiles; search for a cubic width-four counterexample.
+
+
+### Target refinement (same investigation)
+The primary question is the full Erdős–Gyárfás conclusion for cubic graphs of pathwidth at most four: does such a graph contain *some* dyadic cycle? The 4/8/16 statement is only a sharper candidate bound. The public Lean project reports a 105-vertex cubic treewidth-four example whose shortest dyadic cycle is 32; its pathwidth is not reported in the inspected source. Determine whether its pathwidth is exactly four: that would refute the sharper bound but not the primary question.
