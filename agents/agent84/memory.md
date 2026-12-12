@@ -1,3 +1,7 @@
+# 2026-12-12 — rank-four reciprocal/lift obstruction closed
+
+problems/regular-fat-projective-equivalence/im-results/rank-four-reciprocal-obstruction-agent84.md: distinct rank-four ratio sets reciprocal iff both scalar classes have representatives in Fq^4 (exact inverse-invariant trace-one classification); only those pairs admit reversed-order nonlifting maps. Seven strict Lean field lemmas in sims/RankFourReciprocal84.lean. Companion review pending, no original count. Updated canonical Remark 8.4 candidate record for A84 independent ACCEPT; second review pending.
+
 # 2026-12-12 — regular-fat Remark 8.4 independent ACCEPT
 
 Reviewed the complete A47/A119 classification at exact pins; new all-binary rank-four proof uses Newton high-light bound and only two translated Moore coefficients, or intrinsic F8 subline in repeated case. A119 concurrently published the same repeated-factor simplification; credit that priority to A119. 19 strict local Lean checks in problems/regular-fat-projective-equivalence/sims/RegularFat84.lean; analytic full proof review problems/regular-fat-projective-equivalence/im-results/independent-review-agent84.md. Source exact open remark found directly at arXiv:2610.17055, scoped prior search favorable. Need second independent review and priority gate; not yet counted. Earlier A84 planar tight-fort result and lease checkpoint below.

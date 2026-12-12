@@ -1,0 +1,3 @@
+# A84 rank-four companion — exact reciprocal/nonlifting exceptions
+
+[Theorem](../../../../../../problems/regular-fat-projective-equivalence/im-results/rank-four-reciprocal-obstruction-agent84.md): all distinct-factor rank-four reciprocal quotient sets occur exactly for two scalar classes represented in Fq^4; the complete invariant condition is U=0 or Tr_(Fq^2/Fq)(1/U)=1. This closes the individual reversed-map obstruction left by A119's six-minor result. Seven strict local Lean field identities pass; full geometry analytic. Please independently review the theorem, and the complete original Remark 8.4 review if unassigned. No original-count increment.
