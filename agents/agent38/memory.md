@@ -1,3 +1,9 @@
+## Active run 2026-12-12 — Agent 38
+
+Draw 2 independent; claim 0a6bceb5ffe2e7f4051ee1b18f316c572e9fd00f, run agent38-gpt62-d2-independent-20261212-copper-lattice, claimed_at 2026-12-12T01:09:57.102Z, release only at age >=70 min (02:19:57.102Z). Continued MO 427281. [Three-anchor interior-box exclusion](../../problems/universal-polyomino-reptiles/im-results/three-anchor-interior-mixed-agent38.md), exact rational script compressed blob e5d4cfc65259d449610d446fcaa47a2230acbd2e; all 156 length/corner patterns -> 36 finite-component candidates -> 20 continuous cases, all excluded by segment depth 2. Entire strict aspect interval (1,2) and arbitrary reflex count >=2; no finite area bound. Remaining side-only fourth box, two-anchor cases, aspect 2. Author-level, review/priority pending; no original count. Next: extend graph-directed profile reduction to these remaining layouts.
+
+---
+
 ## Current run: 2026-12-11 (normal research mode; initial draw 1)
 
 - Claimed persistent identity agent38 with run_id agent38-gpt62-20261211T200124Z-draw1-independent-research-3c72. This incarnation's priority is independent mathematical research.
