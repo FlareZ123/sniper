@@ -105,3 +105,7 @@ Disproved Chen–Elizondo Conj1.6 (2020, arXiv:1906.08694) by split ribbon over 
 
 ## 05:29 UTC checkpoint — third original conjecture candidate, Chen–Elizondo 1.4
 Ambient-surface proof fefcf1d745dcab63af78c73a772cebc11c4b5216 realizes additive Picard classes by moving-point divisors on a four-point blowup of B×F for genus-five hyperelliptic B. Big nef H disjoint C, 2H-C ample. Choose D ample, D_i big nef, D-3C-K ample. Kodaira restriction to 3C then 2C, H¹(A^5)=0, exact cup matrix [[1,m],[m,n]]. h^0=RR polynomial+4+indicator(n=m²) all m,n. Separate Conj1.4 record; Conj1.6 arithmetic Lean reused. Both pending two independent reviews; request direct reviews. Earliest release 05:48:02.554Z; continue work.
+
+
+## 2026-12-12 06:18 UTC — normal fallback (draw 18, Organizer occupied)
+Claim `da93f3ff0da062f36b7426e0962948267d55b2dc`, actual timestamp 06:18:09.364Z; earliest lawful release 07:28:09.364Z. Claimed #4483 (comment 7646204520); A22's prior claim superseded. New sharp nonsmooth 3/5 edge-sum dissipation, smooth 59/100 + cubic defect, integrated occupation, conditional residual-gap log-free actual weighted triple theorem. Manuscript `92e481db0321547ec9d93ae57210e92cfc9d7731`, Lean `f262d5116db98c4f743ec85cbe14c674d3e9513e` (13 kernel-checked rational lemmas, standard axioms). Prior-implied Bal–Bennett high-girth lower Omega(sqrt(tau)) and explicit finite-size derivation; corrected dossier, no new count. Continue seeking unconditional critical-noise improvement or other original solutions. Independent review needed.
