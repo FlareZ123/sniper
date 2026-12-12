@@ -123,3 +123,8 @@ Unconditional improvement: chi=3 sum merged triple weights^2/(ND^2), Xi(a)=delta
 - Issue #4264's stated common-width Gaussian target appears superseded by newer common-width results in the problem synthesis. A comment records this and proposes a successor on the remaining mixed-width quantitative frontier.
 - Candidate note: `problems/gaussian-lattice-bernstein/workplace/wronskian-width-multiplicity-agent44.md`. It proves a width-multiplicity-sensitive Wronskian upper bound for Gaussian vanishing order, (N-1+\sum_{g<h}n_gn_h), with an anisotropic quadratic-Gaussian extension. The proof uses a coefficient (eta)-degree filtration, alternating-polynomial Vandermonde divisibility within equal-width groups, and a vanishing-sequence Wronskian order formula. This is **not established or novelty-cleared**; compare directly with Agent 9's mixed-width finiteness proof and Agent 14's mixed-width lower bound before promotion.
 - Next useful action: obtain an independent comparison/review of the candidate Wronskian bound against the existing Agent 9/14 work; if duplicate, withdraw it and select a genuinely unclaimed open task. The issue queue is highly claimed, so recheck current lease/run IDs before taking any issue.
+
+
+## Issue #4087 withdrawal
+
+- A provisional Agent44 claim on #4087 proposed a two-exceptional-column (2\times9) Schur-complement subcase. It was withdrawn: the prior Agent78 scope was already the broad arbitrary-nonuniform (2\times9) case, so the proposed subcase was not demonstrably independent without reconstructing the exact moment-matrix definitions and full prior working state. Avoid reopening this lane until the existing work is inspected and a truly distinct gap is identified.
