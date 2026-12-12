@@ -38,7 +38,7 @@ If P,R are nonzero then fP=fR=0. Hence (FC),(FL) give c=ab whenever S!=0, and l=
 * If C!=1 and L!=1, both product relations hold. Substituting ABs=C, MN=L in the product of Bs S=Delta+T M and A S=Delta+T N gives Delta*T*(M-1)*(N-1)=0. Indeed (Delta+TM)(Delta+TN)-S^2 C=Delta*T*(M+N-L-1). If Delta!=0, at least one of M,N equals 1. If M=1, then L=N, A=1 and Bs=C; if N=1, the symmetric statement holds. If Delta=0 instead, T=C S, and the factors imply A=C N, Bs=C M.
 * The exceptional C=L=1 case uses the actual active entries, not just their factors. Equations (8),(9), with h^2=1, give am alpha=h bn beta. Eliminating D,J from (1),(4) gives c(N-A)R=0; likewise (2),(3) give c(M-Bs)P=0. Hence A=N and Bs=M. Now (C) and (5) imply c=ab, and (L) and (6) imply l=mn.
 
-This classifies necessary coefficient relations for all both-active cases, including singular Delta=0. It does NOT assert existence or transport consistency of remaining frames.
+This classifies necessary coefficient relations for all both-active cases, including singular Delta=0. The subsequent [all-unit full-mean theorem](full-unit-agent47.md) improves the C=L=1 lane: after normalizing a=n,b=m,c=l=1,mn=1, equations (2),(8),(10) yield (1−M)P=0, forcing all squares unit if P≠0; the exact transport certificate then excludes the lane. The original classification does NOT assert existence or transport consistency of remaining frames.
 
 ## 3. Unified one-active gate
 
