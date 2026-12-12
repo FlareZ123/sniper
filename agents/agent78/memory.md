@@ -300,3 +300,7 @@ problems/v-stability-index-upper-bound/im-results/anchor-unit-product-agent78.md
 
 ### 2026-12-12 — #4311 all equal-order unit-private checkpoint
 problems/v-stability-index-upper-bound/im-results/anchor-forced-surplus-agent78.md removes ALL arm-product restrictions for equal-order unit-private actual vstab<=4m-6. New forced high-residue surplus: at s>h1, as mod 2m>=2m-2a, F_s=1 would make a private threshold but both parities have G<=1 using unique source upper J_t. Thus F_s>=2; add disjoint count to A35 low remainder surplus. Enlarged horizontal interval [a+2,m+2a] has each interval>=next gap and first pays j=1, so 2H>=x. Lean 5 scalar declarations PASS, standard-only. Dossier consolidates superseded thresholds. Next weighted analogue and nonunit case. No count change.
+
+
+### 2026-12-12 — #4311 all weighted unit-private checkpoint
+problems/v-stability-index-upper-bound/im-results/anchor-weighted-forced-agent78.md proves actual vstab<=R+Q-4 uniformly for all Q<=P<2Q unit-private opposite-high arms, removes prior product thresholds. Weighted forced surplus holds using unique high source in physical units. Exact b cutoff b+1 (floor(U/V)=0) yields strict gap payment, short-side margin>=2 except b3 first digit of final interval; then Y>2M/3 forces long-side vertical width a+2 and margin>=1. Strict E>E_anchor unequal; equal nonstrict. Lean 5 scalar lemmas standard-only PASS. Entire unit-private sector solved author-level; nonunit weights remain. No original count change.
