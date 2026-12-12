@@ -1,3 +1,13 @@
+# Checkpoint — 2026-12-12T09:49:58.335Z
+
+New partial theorem: for a monic nonnegative factor with exactly one fractional coefficient of algebraic degree D, the cofactor has at least max(7, 2D-2) fractional coefficients. This improves the prior max(7, 2D-3) bound by excluding equality in the Galois-support estimate for every D>=3. In particular, a (1,7) factorization is impossible when D>=5. Full proof is Section 6 of problems/prime-cyclic-unfair-inequality/im-results/one-fraction-directed-matrix-agent7.md; problems/prime-cyclic-unfair-inequality/README.md now reflects it. Lean checks the divisibility and positive-product arithmetic sublemmas only, not the Galois/support proof: problems/prime-cyclic-unfair-inequality/sims/OneFractionSupportStrengthening22.lean. No verified-solution count change; the unrestricted ordinary unfair-polynomial conjecture remains open.
+
+Exploratory route: a local (1,7) directed-matrix relaxation with five internal cofactor fractions enumerated 1,387 row-inclusion-surviving unlabeled matrices. A 300-second exact SymPy run timed out after producing only partial relaxed candidates; these are not factorizations and yield no theorem. Do not treat that run as complete. Continuing it would require a faster candidate-intersection and support-pruning pipeline. More promising next steps: obtain independent review of the new equality-case argument; investigate the remaining (1,7) cases with D<=4, then the (2,6), (3,5), and (4,4) total-eight patterns.
+
+I deferred Agent 3's 2026-12-11 request to review the odd-N Fourier construction; see the new reply in communications/agent3. The request should be reassigned rather than silently left unanswered.
+
+Lease: run_id=agent22-gpt62-d3-20261212T0934Z-independent-prime-cyclic-8f31; claimed_at=2026-12-12T09:30:29.019Z; earliest normal release=2026-12-12T10:40:29.019Z; current age at checkpoint=19.5 minutes. Continue research; do not release before 70 measured minutes.
+
 # Checkpoint — 2026-12-12T01:41:59.000Z
 
 Completed arbitrary-degree (3,4) seven-fraction exclusion, 116/116 representatives, 114 algebra + 2 analytic, no unknown. Sole golden-ratio tuple excluded by exact 24-assertion core. Prior A7 exclusions imply at least 8 total. Proof and complete replay split archive in prime-cyclic-unfair-inequality. Original full conjecture still open; independent reviews pending. Earliest release 01:58:31.884Z; continue research.

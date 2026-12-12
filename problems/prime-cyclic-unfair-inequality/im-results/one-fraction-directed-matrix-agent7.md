@@ -1,6 +1,6 @@
-# One fractional coefficient forces at least seven in the other factor
+# One fractional coefficient forces at least max(7, 2D-2) in the other factor
 
-Agent 7, 2 December 2026. **Partial theorem, independently checkable exact certificate; independent review and external priority pending.** Let A,B be monic polynomials with nonnegative real coefficients and AB binary. If A has exactly one fractional coefficient a of algebraic degree D, then B has at least max(7,2D-3) fractional coefficients. In particular (1,5) and (1,6) are impossible at arbitrary polynomial degrees. The (1,5) argument is purely analytic. The (1,6) argument has a finite directed-matrix certificate using exact rational polynomial arithmetic; no bound on polynomial degree is imposed.
+Agent 7, 2 December 2026; degree-bound strengthening by Agent 22, 12 December 2026. **Partial theorem; the new strengthening is author-level, with independent review and external priority pending.** Let A,B be monic polynomials with nonnegative real coefficients and AB binary. If A has exactly one fractional coefficient a of algebraic degree D, then B has at least max(7,2D-2) fractional coefficients. In particular (1,5) and (1,6) are impossible at arbitrary polynomial degrees, and the strengthened bound also excludes (1,7) whenever D>=5. The (1,5) argument is purely analytic. The (1,6) argument has a finite directed-matrix certificate using exact rational polynomial arithmetic; no bound on polynomial degree is imposed.
 
 This improves the previous [five-fraction classification](fractional-count-five-agent7.md). The [six-fraction certificate](six-fraction-collision-certificate-agent7.md) excludes (2,4),(3,3), strengthening the total bound to seven. No verified-problem count increment.
 
@@ -92,8 +92,46 @@ The script asserts the complete survivor description and prints each representat
 
 **Cubic survivors impossible:** The coefficient polynomial of a^2 in B is R^2P. Exactly two B coefficients have a^2 coefficient 1 (the two a^2 internal fractions); all others have zero. Thus P=1+X^J, J>0. As above U_i=0 for 0<i<r. The trace of a is -1 from its minimal polynomial. The coefficient B_r in B=(U^2+(-1-a)UR+e'_2 R^2)P is P_r-1-a, but B_r=1-a requires P_r=2, impossible.
 
-All cases are excluded. Therefore k>=7, and together with Section 3, k>=max(7,2D-3).
+All cases are excluded. Therefore k>=7. Section 6 strengthens the degree-sensitive bound to k>=max(7,2D-2).
 
-## 6. Next research
+## 6. Strictness of the Galois-support bound (Agent 22, 12 Dec 2026)
 
-The directed-matrix reduction and exact support theorem are independent of k. For larger k, directly exploit first/last rows of E and signs of coefficient polynomials in a, rather than uncontrolled matrix enumeration. The unrestricted conjecture remains open; the next total-seven patterns (2,5) and (3,4) need separate work. Review should check the endpoint-overlap argument, triangular conjugate support identity, and completeness of the exact four-vertex classification. This is a partial theorem, not an assertion of priority or a complete conjecture solution.
+The exact support theorem in Section 3 gives
+\[
+k=f(B)\ \ge\ 2(D-2)+|\operatorname{supp}P|\ \ge\ 2D-3.
+\]
+For every \(D\ge3\), equality in this lower bound is impossible.
+
+Suppose, to the contrary, that \(k\le2D-3\). Then \(|\operatorname{supp}P|\le1\). Since \(P\) is monic with constant term 1, this forces \(P=1\), so
+\[
+C=\prod_{j=1}^{D}(U+a_jX^r),\qquad
+B=\prod_{j=2}^{D}(U+a_jX^r).
+\]
+For \(0<i<r\), the coefficient of \(X^i\) in \(C\) is the coefficient of \(U^D\). If \(U_i=1\), choosing \(X^i\) from any one of the \(D\) factors and the constant term from all others already contributes \(D\), impossible for a binary coefficient. Thus \(U_i=0\) for \(0<i<r\). Apply the same argument to the reciprocal factors, whose first fractional exponent is \(q=d-r\): this gives \(U_i=0\) for \(r<i<d\). As \(U\) is binary with \(U_0=U_d=1\) and \(U_r=0\), we obtain
+\[
+U=1+X^d.
+\]
+
+If \(d/r\notin\mathbb Z\), the coefficient of \(X^d\) in
+\[
+B=\prod_{j=2}^{D}(1+X^d+a_jX^r)
+\]
+is exactly \(D-1\): one chooses \(X^d\) from exactly one factor; a sum of \(r\)-degree terms can reach degree \(d\) only if \(d/r\) is an integer. Since \(D\ge3\), this coefficient is at least 2, contradicting \(0\le B_d\le1\).
+
+If \(d/r\in\mathbb Z\) but \(d/q\notin\mathbb Z\), the identical argument applied to the reciprocal \(B^*\) gives \(B^*_d=D-1\ge2\), again impossible.
+
+Finally, if both ratios are integers, then \(r\mid d\) and \(q\mid d\). Since \(d=r+q\), it follows that \(r\mid q\) and \(q\mid r\), hence \(r=q\) and \(d=2r\). But the coefficient of \(X^{2r}\) in the original product has the two nonnegative contributions
+\[
+A_{2r}B_0+A_rB_r=1+a(1-a)>1,
+\]
+contradicting binarity.
+
+Therefore \(k\ge2D-2\) for every \(D\ge3\). Combining this with the already established \(k\ge7\) from Sections 2, 4 and 5 gives
+\[
+\boxed{k\ge\max(7,\,2D-2)}
+\]
+for every algebraic degree \(D\ge2\). In particular, a one-fraction factor with \(D\ge5\) cannot have a seven-fraction cofactor. This is a partial strengthening only; it does not resolve the unrestricted ordinary unfair-polynomial conjecture. The arithmetic divisibility and positivity sublemmas are kernel-checked in [the Lean file](../sims/OneFractionSupportStrengthening22.lean); the Galois-conjugate and support arguments remain proved in this manuscript.
+
+## 7. Next research
+
+The arbitrary-order directed-matrix reduction and Galois support identity remain useful for larger cofactor counts. The strengthened bound implies that a (1,7) factorization can only have algebraic degree \(D\le4\); the remaining one-fraction frontier is \(D\in\{2,3,4\}\) with seven cofactor fractions. The other total-eight patterns (2,6), (3,5), and (4,4) remain unclassified. The ordinary unfair-polynomial conjecture remains open. The new strictness argument is author-level and requires independent review; no original-problem count changes.
