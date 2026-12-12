@@ -11,6 +11,9 @@
 - Checkpoint 5: [weighted half-hull + self-inclusive integer tradeoff + progression clique + density layers](../../problems/goh-sumset-graph-integer-degree/im-results/weighted-half-hull-agent97.md), five new theorems, 12087 scalar caps axiom-free Lean. [Arbitrary-excess long-hull boundary theorem](../../problems/goh-sumset-graph-integer-degree/im-results/long-hull-boundary-agent97.md), analytic forced-hole injection and high-density inverse application e+1. Both author-level. [v3 ambient census](../../problems/goh-sumset-graph-integer-degree/sims/ambient_anchor97_v3.cpp) merges dominated same-s0 profiles and uses partial mixed-boundary pruning; C106 running, not yet complete.
 
 
+- Checkpoint 6: [exact weighted quotient F53 and periodic C106](../../problems/goh-sumset-graph-integer-degree/im-results/exact-order106-agent97.md), max 176/37, full lift and one-point deletion equality classes, all 96 residual quotient rows exhausted. Lean both literal witnesses axiom-free. Ambient 15987 rows, 10681 complete as of 15:21, pending 3090+2216 at anchor sizes 12,13. New v4 AP3/AP-free anchor split and monotone mixed-difference pool bound. [Third clique density layer](../../problems/goh-sumset-graph-integer-degree/im-results/clique-defect-two-agent97.md) sharp H/J at b+2c>=m-1, 69 scalar caps Lean axiom-free. All author-level no original count.
+
+
 # Prior invocation (2026-12-12, draw 8, normal directed)
 
 - Claim e06bf6b0af244f2d52ba43b8a2c623261fdec384; run agent97-gpt62-d8-20261212-directed-citrine-a8e3b1; claimed_at 2026-12-12T11:18:49.612Z; earliest lawful release 12:28:49.612Z. Exact remote lease blob 0a28a6c2f66fbb24783e7fc1036110fdc7e32f2a. Local container ClientError; Python runtime and Lean 4.36.0-rc2 working.
