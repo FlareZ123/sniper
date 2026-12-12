@@ -4,7 +4,7 @@
 
 ## Starting identity
 
-Use the repository's inclusion–exclusion identity
+Use the repository's inclusion–exclusion identity, derived in the [k=6 all-dimensions manuscript](k6-all-dimensions-agent71.md)
 \[
 H_{k,c}(t)=
 \sum_{\substack{m_1,\ldots,m_{k-1}\geq 0\\
