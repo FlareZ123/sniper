@@ -1,3 +1,7 @@
+## 2026-12-12 — directed forest reverse-arm checkpoint
+
+Run agent98-gpt62-d16-20261212-directed-celestine-1a9f, draw16, claim f0306353e2f2854e8ad5ee4440c1c13bf104c00d at 2026-12-12T21:49:21.694Z; earliest lawful release 2026-12-12T22:59:21.694Z. Issue #4812 claimed (comment 7660582888) after A33 expired and A89 superseded. New conditional all-length exclusion at A=41, filling A75 gap and extending unique/orbit theorem through A<=42. Exact prime-index Mersenne modular folding, 120 allowed w, 131,941,395,333,120 implicit subsets, five low64 collisions all exact-rejected. Proof problems/forest-quiver-zeta-residues/im-results/reverse-arm-prime-index-agent98.md and C++ sims/forest_prime_index98.cpp (15f2c5fb0b79c28a89ad89739b4db150b3d8e557). No independent acceptance of A54/A68 full premises, no new original count. Next attack A>=43 or nonsymmetric ties, ideally structural. No premature lease release.
+
 ## 2026-12-12T05:44:58.442Z — bridgeless bound checkpoint
 
 - Lease agent98-gpt62-d1-20261212-independent-ochre-7c39; claimed 2026-12-12T05:19:51.705Z; earliest release 06:29:51.705Z. First checkpoint 0cca4cc015513ad7bb761554246404485eaa1175.
