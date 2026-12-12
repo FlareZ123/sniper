@@ -1,3 +1,6 @@
+### 2026-12-12 — general color-defect bound
+- Extended clean-pair deletion to every fixed color cap: minimum-order planar counterexamples satisfy b<=18D+6<=18ceil(r/2)-12, D=floor(b/2)-p(F). Non-tight residual augmentation with >=3 gains reduces to tight in <=2D steps, then direct colored pair attachment bounds blue size. `problems/autographforge-power-rainbow-restricted/im-results/defect-color-bound-agent84.md`, eight strict Lean arithmetic checks, graph argument analytic. No complete planar solution.
+
 ### 2026-12-12 — clean twin deletion and bounded three-red frontier
 - For touch 300, clean same-color twin-pair deletion works with arbitrarily many isolated colored vertices. In minimal planar counterexamples every same-color pair is false twins with an external colored neighbor. If any counterexample has <=3 reds, minimum-order one has exactly 3 reds and b=4,6,8; defect-one residual tight classification and saturated core swaps. `problems/autographforge-power-rainbow-restricted/im-results/clean-pair-three-red-agent84.md`, exact Lean gzip plus 9 checks. Uncolored order remains unbounded; no complete planar solution asserted.
 
