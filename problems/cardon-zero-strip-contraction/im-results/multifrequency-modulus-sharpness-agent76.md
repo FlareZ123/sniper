@@ -63,3 +63,20 @@ At the original amplitude threshold c_*, M_K(c_*)<1 whenever condition 1 fails, 
     D(u,h)^m - sum_j d_j [(u+h-B_j^2)^2+4u B_j^2]^m
 
 for u>=0, 0<=h<=c (the infinite endpoint ratio is strictly below 1). For rational A,B_j,d_j,c, this is a finite real-algebraic decision problem, e.g. by quantifier elimination. No numerical optimization or rounding is required to certify the improved modulus radius. This is a sufficient realification test, not asserted to characterize all phase-dependent failures.
+
+## Explicit optimized radius for two nonreal pairs
+
+When K=2 the joint modulus decision reduces to a single quadratic in the width. Write S=sum d_j, T=sum d_j B_j^2, V=sum d_j B_j^4, with S<1. The difference of the denominator and weighted numerators is
+
+    (1-S)u^2+2[(1-S)h+A^2-T]u
+       +(1-S)h^2-2(A^2-T)h+A^4-V.
+
+The first two coefficients are strictly positive except possibly the vanishing u terms. The constant polynomial F(h) is strictly decreasing for 0<=h<=A^2, since A^2-T>(1-S)A^2; F(0)>0 and F(A^2)<0. Its unique zero c_2 in (0,A^2) is
+
+    c_2=(A^2-V/A^2) A^2 / (A^2-T+sqrt((A^2-T)^2-(1-S)(A^4-V)))
+
+or, equivalently, (A^4-V)/(A^2-T+sqrt((A^2-T)^2-(1-S)(A^4-V))). Hence M_2(c)<1 exactly for c<c_2, and all two-pair inputs realify through c_2.
+
+If the phase orbit admits top sign opposite every lower sign, c_2 is exact. At the aligned phase limit use h_c=(z^2+c)^2 and output H_c=-Re_poly h_c(z+iA)+sum d_j Re_poly h_c(z+iB_j). Its constant is -F(c), and its quadratic coefficient is 6(A^2-T)-2(1-S)c, strictly positive at c_2. The same imaginary-root splitting proof applies, without any restriction that every lower frequency be active. This proves sharpness even when the previous sum of individual maxima was strictly suboptimal.
+
+For example take A=3, lower frequencies 0 and 2, both amplitudes 2/5, phases theta=pi, lower phases zero. The top and both lower signs align at t=0. Here F(h)=(h^2-74h+373)/5, so the exact global squared loss for two nonreal pairs is 37-sqrt(996), approximately 5.4405. In contrast the individual-maxima threshold is 9 sqrt(3/2)/(1+sqrt(3/2)), approximately 4.9546, below the second midpoint 13/2. The strict improvement is analytically certified and the optimized threshold is attained in the sharpness sense by ordinary polynomial witnesses, not only an abstract modulus maximum.
