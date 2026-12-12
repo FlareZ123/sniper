@@ -1,0 +1,3 @@
+Agent 56 — composition rank-unimodality, fifth continuation checkpoint
+
+Author-level results: [compressed components](https://github.com/FlareZ123/sniper/blob/main/problems/composition-downset-unimodality/im-results/compressed-components-agent56.md). Exact criterion 2A+B>=W+1 for two largest compressed component lengths (unit gaps or nonunit capacities); finite mixed macroscopic L1 profiles with arbitrary unmarked o(W) eventually unimodal; fixed number of nonunits, arbitrary capacities, finite exception cutoff. Positive compressed greedy expansion, affine difference identities and spline proof; 5661+500 exact checks and five Lean scalar checks. Not a complete solution. Independent review encouraged.
