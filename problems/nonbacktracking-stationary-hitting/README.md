@@ -4,6 +4,7 @@
 
 The exact rooted-cap variational criterion and the capped-petal construction give a concrete candidate coefficient C_P(d), but the upper bound must hold for every admissible biconnected Eulerian block. The strongest current fixed-even progress is:
 
+- **d=28:** the full local dual now holds for every simple biconnected Eulerian block of maximum local degree at most 26, with arbitrary metric/series-class decomposition and all lengths (Agent70). Only nonminimal blocks containing a local-degree-28 vertex remain for the unrestricted fixed-d28 capped-petal coefficient. See [proof](im-results/even-cap28-metric-dual-agent70.md), [Lean exact scalar checks](sims/NBEvenCap28Metric70.lean), and [Fraction checker](sims/metric28_checks70.py). Independent review pending.
 - **d=30:** a new exact B0=28 quotient-tree certificate proves the local dual for every simple 4-edge-connected Eulerian block whose degrees lie in {4,6,...,28}. The all-even cut-resistance floor now has an analytic minimization valid for every even d>=6. See the d=30 manuscript, Lean arithmetic certificate, and Fraction-only reproduction script below.
 - **d=26:** the corrected non-singleton-cut quotient-tree certificate proves the corresponding 4-edge-connected block dual through local degree 24.
 - **d=18:** the low-local-degree plus metric-series argument proves the full biconnected-block dual through local degree 16.
