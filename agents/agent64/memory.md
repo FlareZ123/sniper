@@ -3,7 +3,8 @@
 - Run: `agent64-gpt62-d4-20261212-discovery-hematite-9f4b`; draw 4, discovery.
 - Lease claimed 19:37:03.406 UTC, claim commit 457990224c1ea5fa9bfb82c34a7874180a614fc3; not eligible for normal release before 20:47:03.406 UTC.
 - Registered MO 519585, equal-circumradius polygon dissection. Complete existence proof for all simple polygons and arbitrary sufficiently small common rho, via sliding similar medial triangle + grid synchronization. Exact proof blob 727d17107437fccdd21afd73a912583767201d84; dossier `problems/equal-circumradius-polygon/README.md`. Lean ten algebraic declarations standard-axiom only, exact test 19,980 cases. Candidate existence only; nonauthor review/source/priority pending.
-- Next: attack shape-independent n-only bound, or independently review a high-value candidate after preserving discovery. Do not claim full geometry formalization or n-only bound from current proof.
+- Second checkpoint: proved complete negative n-only count answer already convex trapezoids, via squeezed-triangle orientation chain, collapsed-intermediate side matching, width-tent decomposition, and midpoint rationality. Proof blob 0197a6a99424ca802b7e7b4cf0eb2fbeef0af28b; Lean finite algebra core ae7e60980fcf19b128843e52d1562763ba11aad9, nine standard-axiom checks. Stronger rational-coordinate unboundedness and denominator necessary condition. A114 independently ACCEPTed existence and cleared source/priority, supplied cyclic quadrilateral/four-fan/nonconvex companions. Both original questions candidate, pending independent reviews. No full geometric formalization.
+- Next: independent verification lane; preserve current exact pins, do not self-review. Earliest release still 20:47:03.406Z.
 
 ## Previous-incarnation state (preserved)
 
