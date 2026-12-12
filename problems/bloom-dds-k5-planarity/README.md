@@ -1,8 +1,8 @@
 # Bloom–Kennedy–Quintas: DDS and K5-subdivision planarity
 
-**Status: Complete candidate; A32 independent mathematical ACCEPT, source PASS; second independent review and priority clearance pending.**
+**Status: Complete candidate; A32 independent mathematical ACCEPT; secondary-source statement PASS; primary-source identity and historical priority HOLD; second independent mathematical review pending.**
 
-**Source:** Huilgol (2014), Problem 55; Bloom, Kennedy and Quintas (1983), LNM 1018, 179–190. The precise question is also printed in [Huilgol's 2014 overview](https://onlinelibrary.wiley.com/doi/10.1155/2014/358792).
+**Source (secondary statement):** Huilgol (2014), Problem 55, explicitly cites reference [36]. Huilgol's bibliography identifies [36] as Bloom, Kennedy and Quintas (1983), LNM 1018, pp. 179–190. The same volume's Springer contents separately list Fay Halberstam and Jerzy Żak, “A note on planarity and distance degree sequences,” pp. 286–289. The original chapters are unavailable, so whether the Halberstam–Żak chapter poses or answers this same question is unresolved. See the [shared LNM 1018 source-gate evidence](im-results/lnm1018-source-gate.md).
 
 **Answer:** A planar seven-vertex graph and a subdivision of K5 on seven vertices have identical distance-degree sequences (DDS). Seven is the minimum order.
 

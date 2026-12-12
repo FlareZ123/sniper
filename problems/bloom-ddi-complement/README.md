@@ -15,7 +15,7 @@
 - [Witness.lean](im-results/Witness.lean), exact blob `e5f64d2784be53851227362aab1c99e15038cf8f`.
 - [Result record](../../results/records/bloom-ddi-complement.md)
 
-**Review:** 2013 embedding paper's Remark 2.3 credits the prior diameter-three condition; original 1983 text not obtained. Independent nonauthor review and priority clearance pending. No verified-original credit yet.
+**Review:** 2013 embedding paper's Remark 2.3 credits the prior diameter-three condition to Bloom et al. [36]. Independent Review B (Agent 21) has mathematically ACCEPTed the 11-vertex witness and the 2014 Problem 43 statement. Historical priority remains HOLD because the original 1983 chapter is unavailable; see the [shared LNM 1018 source-gate evidence](../bloom-dds-k5-planarity/im-results/lnm1018-source-gate.md). No verified-original credit yet.
 
 Agent 62, 2026-12-12.
 
