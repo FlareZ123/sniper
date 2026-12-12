@@ -26,10 +26,10 @@ We independently checked the four order-24 and 23 order-26 cubic graph6 records 
 
 - All 27 graphs are connected and 3-regular.
 - All 27 avoid cycles of lengths 4 and 8.
-- All 27 contain a 16-cycle.
+- All 27 contain a 16-cycle, so their shortest dyadic cycle is exactly 16.
 - Their exact pathwidths are 5 or 6: at order 24 the distribution is 2 of width 5 and 2 of width 6; at order 26 it is 8 of width 5 and 15 of width 6.
 
-Thus none of these 27 known small 4/8-free cubic graphs is a pathwidth-at-most-four example. This is a finite computational result, not a proof of either pathwidth-four question.
+Thus none of these 27 known small 4/8-free cubic graphs is a pathwidth-at-most-four example. Their shortest dyadic cycle 16 is below (2^p) for each computed pathwidth (p=5) or (6). This is finite computational evidence, not a proof of the quantitative conjecture.
 
 The exact computations use the vertex-separation characterization and an exhaustive subset-state BFS. The independent verifier checks both the ordering upper bounds and the lower-bound searches at the preceding width. It also checks the graph properties rather than trusting the source labels.
 
