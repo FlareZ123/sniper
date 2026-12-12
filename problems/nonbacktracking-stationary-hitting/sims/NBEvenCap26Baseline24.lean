@@ -65,6 +65,54 @@ def cutcheck (z : Nat) : Bool := (List.range z).all fun x =>
 def sharpcheck (z : Nat) : Bool := decide (0<cutDen z (z/2-1) (z/2) ∧
   (w0+E z)*cutDen z (z/2-1) (z/2)=cutNum z (z/2-1) (z/2))
 
+theorem quotient_node_deficit_core (t j D : Rat)
+    (ht1 : 1 ≤ t) (ht26 : t ≤ 26) (hD4 : 4 ≤ D)
+    (hD : t*(27-t) ≤ D+j) : max 0 (22-j) ≤ D-4 := by
+  have hp : 0 ≤ (t-1)*(26-t) := mul_nonneg (by linarith) (by linarith)
+  have heq : t*(27-t)-26 = (t-1)*(26-t) := by ring
+  have hprod : 26 ≤ t*(27-t) := by linarith
+  have hD0 : 0 ≤ D-4 := by linarith
+  by_cases hj : j ≤ 22
+  · have hbound : 26 ≤ D+j := le_trans hprod hD
+    have hsmall : 22-j ≤ D-4 := by linarith
+    exact max_le hD0 hsmall
+  · have hj' : 22 ≤ j := le_of_not_ge hj
+    have hsmall : 22-j ≤ 0 := by linarith
+    rw [max_eq_left hsmall]
+    exact hD0
+
+theorem small_node_charge_core (a d D j : Rat)
+    (ha0 : 0 ≤ a) (hd0 : 0 ≤ d) (had : a ≤ 11*d)
+    (hD0 : 0 ≤ D) (hDsmall : 22-j ≤ D) :
+    a-d/2*D ≤ a*j/22 := by
+  have h22 : (0:Rat) < 22 := by decide
+  have h2 : (0:Rat) < 2 := by decide
+  have hdhalf : 0 ≤ d/2 := div_nonneg hd0 (le_of_lt h2)
+  by_cases hj : j ≤ 22
+  · have hfac : (22-j)*(a-11*d) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hj) (sub_nonpos.mpr had)
+    have hdiff : 22*(a-d/2*(22-j))-a*j ≤ 0 := by
+      calc
+        22*(a-d/2*(22-j))-a*j = (22-j)*(a-11*d) := by ring
+        _ ≤ 0 := hfac
+    have hbase : a-d/2*(22-j) ≤ a*j/22 := by
+      apply (le_div_iff₀ h22).2
+      exact sub_nonpos.mp hdiff
+    have hprod : d/2*(22-j) ≤ d/2*D :=
+      mul_le_mul_of_nonneg_left hDsmall hdhalf
+    have hstep : a-d/2*D ≤ a-d/2*(22-j) := sub_le_sub_left hprod a
+    exact le_trans hstep hbase
+  · have hj' : 22 ≤ j := le_of_not_ge hj
+    have hprod : 22*a ≤ a*j := mul_le_mul_of_nonneg_left hj' ha0
+    have hbase : a ≤ a*j/22 := (le_div_iff₀ h22).2 hprod
+    have hneg : 0 ≤ d/2*D := mul_nonneg hdhalf hD0
+    exact le_trans (sub_le_self a hneg) hbase
+
+theorem large_node_charge_core (a t : Rat) (ha0 : 0 ≤ a) (ht27 : 27 ≤ t) :
+    a ≤ a*t/27 := by
+  have h27 : (0:Rat) < 27 := by decide
+  exact (le_div_iff₀ h27).2 (mul_le_mul_of_nonneg_left ht27 ha0)
+
 theorem electrical_floor : lowKs.all cutcheck = true := by decide +kernel
 theorem sharp_cut_witnesses : lowKs.all sharpcheck = true := by decide +kernel
 theorem low_charges : lowKs.all (fun K => decide (0≤a K ∧ a K≤11*d K ∧ 0≤d K)) = true := by decide +kernel
@@ -92,6 +140,9 @@ theorem M_superadditive : ([1,2,3,4,5,6,7,8,9,10,11] : List Nat).all (fun i =>
   ([1,2,3,4,5,6,7,8,9,10,11] : List Nat).all (fun j =>
     decide (if i+j≤12 then M i+M j≤M (i+j) else True)))=true := by decide +kernel
 
+#print axioms quotient_node_deficit_core
+#print axioms small_node_charge_core
+#print axioms large_node_charge_core
 #print axioms electrical_floor
 #print axioms sharp_cut_witnesses
 #print axioms low_charges

@@ -179,7 +179,7 @@ The earlier B0=50 route included K>=26 quotient-tree charges. Its literal all-fu
 
 ## 5. Reproduction and remaining work
 
-- sims/NBEvenCap26Baseline24.lean checks the cut floors, sharp witnesses, all low-threshold charge hypotheses, the B0=24 degree gaps and root tails, and the finite n=5,6,7 cases. Its checked theorems use only propext, Classical.choice, and Quot.sound; no sorryAx.
+- sims/NBEvenCap26Baseline24.lean checks the cut floors, sharp witnesses, all low-threshold charge hypotheses, the B0=24 degree gaps and root tails, and the finite n=5,6,7 cases. It also formalizes the generic quotient-node deficit implication and the small-/large-node rational charging steps; the graph-theoretic boundary lower bound itself remains analytic. Its checked theorems use only propext, Classical.choice, and Quot.sound; no sorryAx.
 - sims/derive_even_cap26_baseline24.py independently reproduces the B0=24 calculations using fractions.Fraction, including exact cut-floor checks and the strict inequalities g_24^*>1/3 and (3.2).
 - sims/derive_even_cap26_nested.py retains the prior B0=50 calculation as historical supporting work; its KeyError at degree 2 was fixed by populating C_b for b=2,4,...,26.
 - Independent review of the corrected graph-level argument is still required. Extending from 4-edge-connected blocks to all biconnected blocks via metric 2-edge cuts / series classes remains open. No complete original-problem solution or solution-count change is claimed.
