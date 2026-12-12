@@ -3,9 +3,9 @@ Finite pairing certificate for the small dense high-parent cases.
 
 The mathematical application supplies at most two distinguished parent-triple
 classes (each occurring at most twice) and ordinary true-triple classes
-(each occurring at most three times).  Four residual E-occurrences admit a
+(each occurring at most three times). Four residual E-occurrences admit a
 perfect matching with no same-parent loop, at most one ordinary loop, and at
-most one parent--parent edge unless both parent classes occur twice.  In the
+most one parent--parent edge unless both parent classes occur twice. In the
 last case the two parent--parent edges are parallel.
 -/
 
@@ -104,12 +104,3 @@ theorem small_parent_pairing_four :
       (parentACount a b c d = 2 /\ parentBCount a b c d = 2 \/
        specialPairCount p a b c d <= 1) := by
   decide
-
-/-- Two residual occurrences are harmless once the parent block has removed
-any repeated distinguished-parent partner. -/
-theorem small_parent_pairing_two :
-  forall a b : PartnerClass,
-    not (isParent a /\ a = b) ->
-    exists p : Fin 1, True := by
-  intro a b h
-  exact ⟨0, trivial⟩
