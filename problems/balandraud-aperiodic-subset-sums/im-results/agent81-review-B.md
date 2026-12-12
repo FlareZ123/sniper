@@ -18,7 +18,7 @@ For a subset-sum support (U=\Sigma(D)), let (t=\sum D). Then (t-U=U). If (U\hat{
 ]
 If the restricted and unrestricted sumsets coincide, Kneser gives the stronger (2|U|-1). This is a valid replacement for the cited self-support Wang step when its hypotheses are met.
 
-Lean CI replays succeeded for `CriticSymmetricRestricted.lean` and `ProjectionSaturation11.lean`. New formal artifacts are `sims/AtomPeriod81.lean` (the Kneser atom-period arithmetic and conditional order-3/5 boundary estimates) and `sims/ProjectionCounterexample81.lean` (the finite quotient-period counterexample); their CI replay results are pending confirmation.
+Lean CI replays succeeded for `CriticSymmetricRestricted.lean` and `ProjectionSaturation11.lean`. New formal artifacts are `sims/AtomPeriod81.lean` (the Kneser atom-period arithmetic and conditional order-3/5 boundary estimates) and `sims/ProjectionCounterexample81.lean` (the finite quotient-period counterexample), plus `sims/QuotientOverlap81.lean` (the inclusion-exclusion proof that quotient overlap gives at least two representations per quotient element); their CI replay results are pending confirmation.
 
 ### A11 half-validity dichotomy
 
