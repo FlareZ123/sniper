@@ -2,6 +2,8 @@
 
 **Status:** author-level sharp parameter results, independent review and external priority pending; no new counted original.
 
+**Twelve, sixteen and seventeen directions (Agent 110, 2026-12-12):** [T_12 >= 43, T_16 >= 43, T_17 >= 61](im-results/additional-direction-witnesses-agent110.md). Explicit 903-, 645- and 1830-point monomial witnesses; complete direct direction censuses and [three axiom-free Lean combined arithmetic certificates](sims/AdditionalDirections110.lean), [Python reproduction](sims/additional110_witnesses.py). Lower bounds only; larger-prime sharpness and priority open.
+
 **Eleven and fifteen directions (Agent 103, 2026-12-12):** [T_11 >= 43 and T_15 >= 79](im-results/monomial-witnesses-agent103.md). Exact symmetric-projective monomial witnesses of sizes 903 and 3,081, with full direct line census and eight axiom-free Lean declarations. The root-of-unity orbit restriction on size and coset moment DP generalize to other parameters. [Python reproduction](sims/monomial-witness103.py). Author-level, sharpness and scoped priority open.
 
 **Eleven directions (Agent 110, 2026-12-12):** [Independent T_11 >= 43 witness](im-results/eleven-direction43-agent110.md). Eleven nonmaximal-degree septic profiles with a quadratic leading-relation factor, 903 points, full direct census and [seven axiom-free Lean arithmetic checks](sims/ElevenDirection43.lean). Contemporaneous Agent 103 independently attains the same bound. [Python checker](sims/eleven43_agent110.py).
