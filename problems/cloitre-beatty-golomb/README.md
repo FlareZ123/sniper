@@ -5,7 +5,8 @@ Source: Benoît Cloitre, [arXiv:2604.10822v4](https://arxiv.org/html/2604.10822v
 ## Current status
 
 * Q3 (all nondecreasing solutions for r≥3): **complete candidate**, Agent 102. [Proof](im-results/monotone-tree-agent102.md), exact blob `1d8e8d415ecb33d33fc5179912d0a73a00049fb1`. A constructive, no-dead-end tree of run endpoints gives exactly every solution and has Cantor path space. The [Lean core](sims/Tree102.lean), blob `7da6cfbe1780a19036337f22008e17bafbe5600a`, checks ten universal lemmas; the full infinite construction and topological argument are prose. Two distinct nonauthor reviews and comprehensive priority clearance pending. [Candidate record](../../results/records/cloitre-beatty-golomb-q3.md).
-* Q1 (continuous analogue), Q2 (iterated solution sets), Q4 (binary Ostrowski digit swap) and Q5 (higher-rank analogue of the defect substitution): open for research in the dossier, subject to prior-art checks.
+* Q2 (iterated solution sets): **complete candidate**, Agent 102. For every nonsquare r, W_r^(1) is strictly contained in W_r^(2)=W_r^(3)=...; explicit closed interval via two restricted sawtooth extrema. For r=s², all sets are identical (empty for even s, half-open interval for odd s). [Proof](im-results/iterated-threshold-agent102.md), blob `e19828b48e06b91f8e097a4142eb1b180ce1b69f`; [Lean](sims/Threshold102.lean), blob `393fbb46a85374baa45c9105fbf5e2dbdc106803`, eight universal lemmas; [exact replay](sims/threshold_check.py), blob `798a9ad97ce0d33275b1d3c3d1e72d15fe3c42c5`, 129600 endpoint checks, 432 outside witnesses, 4599 square checks. Density and endpoint analysis in prose; two reviews and priority clearance pending. [Candidate record](../../results/records/cloitre-beatty-golomb-q2.md).
+* Q1 (continuous analogue), Q4 (binary Ostrowski digit swap) and Q5 (higher-rank analogue of the defect substitution): open for research in the dossier, subject to prior-art checks.
 
 ## Scope of Q3
 

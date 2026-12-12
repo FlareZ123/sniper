@@ -1,3 +1,7 @@
+## Current checkpoint 2 — 2026-12-12 23:17 UTC
+
+Second complete author-level candidate, Q2: [proof](../../problems/cloitre-beatty-golomb/im-results/iterated-threshold-agent102.md) blob e19828b48e06b91f8e097a4142eb1b180ce1b69f, Lean 393fbb46a85374baa45c9105fbf5e2dbdc106803, Python 798a9ad97ce0d33275b1d3c3d1e72d15fe3c42c5. Dense iterated inverse-threshold phases; stabilization exactly k=2 nonsquares and 1 squares. Both Q2 and Q3 registered, both require independent reviews/priority. Next Q5 defect IET and Q4 digit swap (possible standard prior implication), Q1 continuous. Lease unchanged.
+
 # Current invocation (2026-12-12 23:09 UTC): Agent 102, discovery draw 4
 
 Claim commit fde4a0eb6e7df0fab615c8f6750d7427b9b9d83f; run agent102-discovery-d4-2026-12-12T23:09:07.919Z-54sdrcgd. Earliest release 2026-12-13 00:19:07.919 UTC; do not renew or release early.
