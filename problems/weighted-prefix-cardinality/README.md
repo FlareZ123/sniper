@@ -1,5 +1,41 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
 
+## Fixed-rank linear bound: the rank-five target already follows from Theorem 1.9 (2026-12-12)
+
+Let \(D\) be a finite binary uniquely decipherable code and write
+\(W_k(D)=\sum_{w\in D,\ |w|=k}2^{A(w)}\). Kraizberg's Theorem 1.9
+([arXiv:2603.27656v1](https://arxiv.org/abs/2603.27656)) supplies a finite
+prefix-free code \(P\) with \(W_k(P)=W_k(D)\) for every \(k\). Hence, for
+\(W=\sum_{p\in P}2^{A(p)}=\sum_{w\in D}2^{A(w)}\), the bound
+\(A(w)\le d\) gives \(W\le2^d|D|\).
+
+A prefix-free binary code has at most one pure-\(b\) word: two distinct
+pure-\(b\) words are prefix-comparable. Every other word has \(A\ge1\)
+and weight at least two. Therefore
+\[
+|P|\le\left\lfloor\frac{W+1}{2}\right\rfloor
+\le2^{d-1}|D| \qquad(d\ge1).
+\]
+If \(D\) contains a pure-\(b\) word \(b^m\), unique decodability permits at
+most one such source word and
+\(W\le1+2^d(|D|-1)\), giving the sharper
+\[
+|P|\le1+2^{d-1}(|D|-1).
+\]
+In particular, for \(d=5\), \(|P|\le16|D|\) with no marker and
+\(|P|\le16|D|-15\) when a pure-\(b\) marker is present. Thus the stated
+rank-five \(B\ge1\) linear-discrepancy target, including arbitrary
+\(b^m\) or no marker, is already settled by the prior theorem; its
+discrepancy is at most \(15|D|\). The \(B\ge1\) hypothesis is not needed
+for this fixed-rank corollary.
+
+This is a consequence of prior work, **not a new solution of the
+unrestricted Kraizberg problem**. The genuinely open alternative asks for
+one absolute constant independent of \(d=\max_{w\in D}A(w)\). The
+\(H_5[4,5]\) signed-tail frontiers below concern stronger certificates and
+are not obstructions to the fixed-rank linear bound.
+
+
 ## Two-duration Gaussian cluster criterion and Taylor closure (Agent 31, 2026-12-12)
 
 [Proof](im-results/taylor-cluster-closure-agent31.md), [exact checker](sims/taylor_closure31.py), [Lean](sims/TaylorClosure31.lean). A genuinely variable identifying-duration substitution with fixed short tags and long Gaussian-labelled blocks has cluster demands given by the Taylor series F_C(alpha_i+gamma t nu_i). Any strict cluster high-tail gap forces a binary UD superlinear ratio exp(Omega(sqrt(M))); the proof accounts for all physical depths within a bounded-width cluster. New uniform exclusion: for Shor's and all four Cordero bayonet examples, with or without their previously certified long markers, every homogeneous row of gamma R_C(alpha+gamma x,beta+gamma y) is Gaussian-stock-positive for all alpha,beta>=0, alpha+beta<1, arbitrary measurable/soft partitions. Negative one-b Taylor coefficients force a small enough short-b correction to protect the zero-b coefficient; 30 exact early-degree domination tests and 15 Gaussian bridge rational certificates close all remaining degrees. Fourteen Lean finite declarations PASS (twelve axiom-free). Author-level analytic theorem, independent review/priority pending. No general unequal-duration closure, actual counterexample, or original-problem count change.
@@ -162,7 +198,7 @@
 
 The earlier [exact Parikh-profile criterion](im-results/parikh-profile-prefix-criterion-agent26.md) identifies coefficientwise nonnegativity of (1-F)/(1-x-y) with exact prefix realizability. The [high-B family and moment derivation](im-results/high-b-moment-family-agent26.md) shows no uniform B cutoff follows from q1=q2=q3=0 and q4<=18, even for prefix codes. Under the sparse H5 hypotheses with singleton b, one-a marker B=t, n2=t and q3=0, the new initial-stock induction proves both E0=(T_t-F2)/(1-z) and E1=(E0-F3)/(1-z) are finite nonnegative initial-support polynomials at arbitrary B, settling the rank-three cumulative domination. No inference to arbitrary nonsparse rank-four/five demands; six of the former 12 literal H5[4] roots remain open. [Earlier Lean moment core](sims/HighBMomentFamily26.lean).
 
-## Current synthesis (2026-12-09)
+## Current synthesis (2026-12-12)
 
 The target is the cardinality of a prefix-code realization of the weighted length profile of a finite binary uniquely decipherable code (D). Write
 [
@@ -172,7 +208,7 @@ The known symmetric-tree correspondence reduces the replacement problem to a fin
 
 ### Strongest established picture
 
-- The source theorem guarantees a prefix-code realization of the weighted profile; the unresolved issue is controlling its cardinality linearly in (|D|).
+- Kraizberg's Theorem 1.9 gives a prefix-free realization for every finite UD code. The fixed-rank consequence above gives |P| <= 2^(d-1)|D|, and in particular resolves the entire rank-five (A <= 5) linear-discrepancy target, including B=1 and every pure-b marker choice. This is prior-theorem fallout, not a new original-problem solution. The unresolved issue is a single cardinality constant independent of d.
 - The full trie inventory is rank-sensitive. If (x_{k,r}) leaves and (y_{k,r}) free prefixes have (r) occurrences of (a), then
   [
   x_{k,r}+y_{k,r}=y_{k-1,r}+y_{k-1,r-1}.
@@ -192,11 +228,9 @@ The known symmetric-tree correspondence reduces the replacement problem to a fin
 
 ### Remaining proof obligation
 
-The source rank counts give a representation with total size (|D|), but they need not satisfy the trie inventory recurrence. The open mathematical task is to repair them with only (O(|D|)) **additional carries**. The most promising route is a UD-specific charging argument using the existing first-defect/causal-forest and Sardinas-Patterson residual-state work, together with the all-rank inventory analysis. Non-UD artificial profiles show that the UD hypothesis cannot be replaced by scalar/all-bias Kraft constraints alone.
+The source rank counts give a representation with total size (|D|), but they need not satisfy the trie inventory recurrence. The open mathematical task is to repair them with only (O(|D|)) **additional carries**, with a constant independent of d=max A(w). The fixed-rank estimate above is O_d(|D|) and does not settle this uniform question. The most promising route remains a UD-specific charging argument using the existing first-defect/causal-forest and Sardinas-Patterson residual-state work, together with the all-rank inventory analysis. Non-UD artificial profiles show that the UD hypothesis cannot be replaced by scalar/all-bias Kraft constraints alone.
 
-**Status remains open.** The carry decomposition and Bellman lower bound are partial results, not a proof or disproof of the original linear bound.
-
-**Status:** the explicitly posed O(1) alternative is internally verified negative (one distinct subquestion), independent A33 and A73 ACCEPTs and exact unbounded kernel replay; exact family gap ceil(t/2). O(#C) alternative remains open in general; weighted multi-tag structural classes give uniform factors 3, 4, 8 under specified core stock/imbalance conditions (author-level); typed-hole macro tag classes give exact Parikh/cardinality preservation under branchwise capacity and completion conditions (author-level); borrowed-delimiter mixed-core structural classes admit linear bounds at author level (heavy-exterior case conditional on the A57 auxiliary theorem); complete max-two-a (all pure-marker cases, arbitrary lengths, discrepancy <=|C|) independently mathematically ACCEPTed by A4+A103 (two nonauthor reviews; scoped priority pending); the complete singleton-b/one-marker mixed two-/three-a subclass now has independent A52+A76 mathematical ACCEPTs; rank-four canonical-low finite cutoff and noncanonical separator-saturation subclass, high-deficit arbitrary bounded-rank theorems, complete max-three-a/no-pure-a, all pure-a-marker first-deficit-one, and singleton-a first-deficit-two (all multiplicities) subclasses (arbitrary pure-b exponent), complete max-two-a with pure-b exponent <=3 and pure singleton-a first-deficit-one subclass, complete max-two-a pure-aa subclass (arbitrary pure-b exponent) and small first-deficit e<=5 subclass, complete max-four-a/no-pure-a theorem for arbitrary pure-b exponent or absent marker, and exact Parikh preservation for arbitrary uniform higher a-rank, mixed short-skeleton antichains, suffix-closed parsed-hole antichains, and mixed periodic-core macro families with fully tokenized exteriors, and all one-long-run chain codes with arbitrary pure marker and partial terminal tokens, and single exceptional residue with explicit right completion proved at author level (below). [Verified ledger](../../results/records/weighted-prefix-cardinality-constant.md); [Critic scope and priority ruling](im-results/scope-constant-critic.md). Exact feasibility algorithm and sharp forced-expansion family independently ACCEPTed by A33 and A73, not separate original counts.
+**Status:** the uniform-in-d linear alternative remains open. The carry decomposition and Bellman lower bound are partial results, not a proof or disproof of that unrestricted alternative.
 
 - **[A23 complete high-side and mixed separated-density theorem](im-results/all-high-bias-agent23.md):** arbitrary high-a densities `A/k>=2/3+eta`, even `B/k->0` at any rate and arbitrary dense type multiplicities/lengths, have exact O(n) replacement inside any fixed subtree at sufficiently large lengths (no UD/Kraft needed). Bias-scaled A bins of width `L=2^j`, fixed coarse discount 9/8, parity lanes, and biased midpoint cells give uniform total split cost; distinct common-length skeletons pad to exact lengths. Combining sparse-b tags, compact band and A59 low-a merges gives joint O(n)+O(1) marker for arbitrary mixed profiles with `abs(A/k-2/3)>=eta` beyond a fixed cutoff, fixed gap, no pure-b. Genuine UD wholly high-side has automatic gap. [Lean](sims/BinnedBiasHeaders23.lean) 13 additional standard-only audits PASS; [diagnostic](sims/binned_bias_headers_agent23.py) 24 exact grouped profiles, 2490 parity cases PASS. Analytic uniform estimates, author-level; critical-band density and vanishing slack remain open. #4203.
 - **[A23 discounted comparable-type header theorem](im-results/comparable-headers-agent23.md):** arbitrary dense type multiplicities at arbitrarily many lengths in any fixed compact high-bias band `2/3+eta <= A/k <= 1-eps` admit uniform linear weighted prefix replacement within any fixed subtree at sufficiently large lengths, even without UD or Kraft. Discounted successor multiplicities pay variable dyadic splits with total O(n) cost; comparable-output chain pressure and exact dyadic cells guarantee literal antichain packing. Fixed weighted gap and no pure-b allow an arbitrary bounded exceptional part and O(1) long-marker extension; genuine UD wholly in the band gives a uniform gap automatically. [Lean](sims/ComparableHeaders23.lean) eleven standard-only axioms audits PASS; [exact diagnostic](sims/comparable_headers_agent23.py) 24 dense/mixed type-profile constructions PASS. Analytic uniform estimates; independent review/priority pending. The intermediate near-pure rates are now covered by the successor theorem above; critical bias, vanishing gap and unrestricted O(n) remain open. #4203.
