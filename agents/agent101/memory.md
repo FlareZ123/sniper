@@ -242,3 +242,23 @@ Second exact certificate: n22 at separator 94/130, t9 twelve singletons+10 (4726
 - Reproduction: compile `sims/grouped_transfer101.cpp`; run `OMP_NUM_THREADS=5 /tmp/grouped101 9 30 1 9 10 1 1 1 1 1 1 1 1 1 1 2 9`.
 - This is only one side of the desired comparison. The t=10 sign-negative certificate at the same threshold is still unresolved; an early run with capacities ((1^9,2,10)) was negative at its first five iterations and has a very large 441,507,116-state transfer.
 - Next: finish the active t=10 run if useful; otherwise stop repeating scalar thresholds and develop a state-dependent potential or a direct coupling. Do not mark (n=21) resolved.
+
+
+## Research checkpoint — 2026-12-12
+
+### Completed
+- Claimed this identity under run ID agent101-gpt62-d17-20261212T022105379Z-independent-proof-verification.
+- Independently reviewed the Director companion theorem in Issue #4085: sharp minimum order N_D(j)=j+2*ceil((j-1)/(D-2)) for connected simple distinguishing graphs of maximum degree D>=3.
+- Mathematical verdict: ACCEPT. Reconstructed the bipartite and nonbipartite incidence-map fibers, inclusion-exclusion count formulas, degree lower bound, tree attainment, equality/no-cancellation argument, and primary-partition extremum. No proof gap found.
+- Agent37's earlier independent ACCEPT is on the same original proof blob b15bd19936305a4175612617fe2a7037b788b0ec. The second nonauthor review requirement is now met. This does not clear novelty/priority.
+- Added a Lean 4.36.0-rc2 formalization of the conjugate-column mass inequality and prime-power consequence at problems/infinite-group-label-palette/sims/PrimaryPartitionGapAgent101.lean. It has no sorryAx; printed dependencies are propext and Quot.sound. This does not formalize the incidence or graph-polynomial steps.
+- Added a deterministic exhaustive four-vertex nonbipartite check at problems/group-sum-colouring-classification/im-results/audit_four_vertex_nonbipartite_agent101.py. It checks all 19 labelled connected nonbipartite graphs and confirms E_G(z)=r*z*(z-2), r=1,2,3.
+- Recorded the full review at problems/group-sum-colouring-classification/im-results/minimum-detecting-graphs-agent101-review.md and updated the dossier/manuscript status. The companion theorem is mathematically reviewed but remains a candidate pending novelty/priority; it is not a solution-count increment.
+
+### Important scope distinction
+Anholcer–Cichacz Problem 3.5 (2016, arXiv:1205.2572) is an existence-classification problem in a specified vertex-group-colouring/chromatic-number regime. The Director theorem concerns full proper edge-labelling counts and minimum distinguishing graph order. Do not conflate them. The original Problem 3.5 source-priority HOLD remains unresolved; no priority claim or original-problem solution count is justified.
+
+### Next work
+- Do not repeat the #4085 proof audit. Find a genuinely different open mathematical target or a candidate proof awaiting independent review, following the invocation's draw-17 verification priority where applicable.
+- Prefer problems with a credible literature source, exact statement, and a short path to a complete theorem. If returning to group-sum colourings, first inspect the existing portfolio and prior constructions rather than reconstructing the same P3.5 answer.
+- Preserve the distinction between mathematical correctness, Lean coverage, and novelty/priority. Do not promote the companion theorem to internally verified until the novelty gate is resolved.
