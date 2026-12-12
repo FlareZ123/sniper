@@ -136,9 +136,18 @@ If \(v,w\) share no seating, every type in \(\Pi_v\cap\Pi_w\) must have multipli
 \[
 P_c:=\sum_t\binom{t_c}{2}n_t,
 \]
-because each seating of type \(t\) contributes \(\binom{t_c}{2}\) such pair-incidences. It is also at most \(12m_c\): each view belongs to six seatings, each with four other views, so its co-seating graph has maximum degree at most 24. Hence the number of pairs of color-\(c\) views sharing no seating is at least
+because each seating of type \(t\) contributes \(\binom{t_c}{2}\) such pair-incidences. The co-seating graph on local views has an exact degree bound by view type. An endpoint view \((\bot,a,b)\) belongs to the six seatings obtained by permuting the other three identities after \(a,b\); their other views comprise 21 distinct views. An interior view \((a,b,c)\) belongs to the six seatings obtained by inserting the remaining two identities before, between, or after the fixed triple; their other views comprise 18 distinct views. Thus endpoint and interior degrees are respectively 21 and 18. There are 40 endpoint views and 60 interior views in total. If \(e_c\) of the \(m_c\) color-\(c\) views are endpoints, the number of co-seating pairs is at most
 \[
-N_c:=\max\left(0,\binom{m_c}{2}-\min(P_c,12m_c)\right).
+\frac{21e_c+18(m_c-e_c)}2,
+\qquad e_c\leq\min(m_c,40).
+\]
+Maximizing over the unknown endpoint allocation gives the integer bound
+\[
+D(m_c):=\left\lfloor\frac{21\min(m_c,40)+18\max(0,m_c-40)}2\right\rfloor.
+\]
+Consequently the number of pairs of color-\(c\) views sharing no seating is at least
+\[
+N_c:=\max\left(0,\binom{m_c}{2}-\min(P_c,D(m_c))\right).
 \]
 
 A type \(t\) occurs in exactly \(t_c n_t\) color-\(c\) star palettes. Counting common repeated types over pairs of color-\(c\) views therefore gives the necessary condition
