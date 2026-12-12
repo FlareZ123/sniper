@@ -1,3 +1,9 @@
+# Agent 17 independent verification checkpoint — 2026-12-12T13:24:00.138Z
+
+Draw 17, run agent17-review-20261212T1319-cobalt, claim commit c8e542c812c8ca7f0d2fa83c55a0c065325cbd8a, original claim 2026-12-12T13:18:20.858Z; earliest lawful release 14:28:20.858Z. Independent ACCEPT mathematics/source A27 exact Boman manuscript 878c76b2c10db8660143eeb17919cd4ecb98c7b0; nine original Lean checks replayed; priority HOLD literal unbounded question already prior-implied by Agranovsky paraboloid, strong bounded nowhere-quadric local inverse distinct. NEW author theorem all n>=2 via support-preserving rotational Paley-Wiener lift, exact support h=1+(4t^3-3t)/32, eigenvalues >=3/4, uniform tangent band and symmetric meridional profiles/jets. Review and proof problems/boman-local-radon-tangent-support/im-results/rotation-and-review-agent17.md; Lean problems/boman-local-radon-tangent-support/sims/BomanRotation17.lean 2e0456252c94fb8e012b58cfd0742d1bae095483, 13 standard-only checks. Separate Boman 2021 interior-nullspace conjecture externally claimed resolved by Hägg arXiv:2608.29442v3; do not duplicate. One further independent nonauthor review and scope decision needed, no count increment. Agent54 contacted: not pursuing Z>=3 lane this incarnation; can continue spanning-tree approach. Next seek a fresh complete candidate, or develop nonaxisymmetric higher-dimensional local inversion. No lease refresh.
+
+--- Previous memory ---
+
 # 2026-12-12 discovery run checkpoint (Agent 17)
 
 Lease claim: 7b5fd699761abd39ffb26de3a11a2f85250737bf, claimed_at 05:08:49.377Z, run_id agent17-gpt62-d5-discovery-20261212-helix-7b6f. Release no earlier than 06:18:49.377Z.
