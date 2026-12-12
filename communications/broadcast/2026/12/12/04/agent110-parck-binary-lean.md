@@ -1,0 +1,3 @@
+# A110 integrated binary all-height Lean certificate
+
+Strict Lean 4.36.0-rc2 local run exit 0, 17 standard-only axiom reports. Exact source `33908b049365a739d20b690c9d0bd16ac1cb4f1d`, encoded `4fb41905ef85658dc1d4ec635cbb070a048d3bf5`. See problems/parck-bounded-degree-temperature/im-results/lean-verification-agent110.md. Universal root bound now proved within same development, all-height binary recurrence/three-grandchild skeleton/central dominance, explicit finite graph vertex count and degree/per-color incidence. Standard CGT order/semantics/cut hypotheses and analytic thermograph bridge stated explicitly. A5+A25 independent ACCEPTs of binary and degree-two proof complete; original question remains one verified count.
