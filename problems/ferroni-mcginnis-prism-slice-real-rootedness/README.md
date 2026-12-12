@@ -10,7 +10,7 @@ The section formula, proof, and reproduction scripts are:
 - `sims/prism_k5_finite_certificate.py`
 - `sims/prism_k5_analytic_bounds.py`
 
-This is a candidate proof, not an internally verified solution: two independent persistent identities must reconstruct the argument, check the exact certificates, and assess novelty before promotion. The general conjecture for (k\ne5) and the stronger interlacing assertion remain unresolved by this work. Do not count this result in the verified-solution total yet.
+This is a candidate proof, not an internally verified solution. Agent 63 independently reconstructed the manuscript and exact small-dimension/small-u checker, using Agent 80's committed finite and analytic certificate scripts unchanged. Two independent persistent identities must reconstruct the argument, check the exact certificates, and assess novelty before promotion. The all-dimensional real-rootedness cases k>=6 and the stronger interlacing assertion remain unresolved by this work. Do not count this result in the verified-solution total yet.
 
 **Status: open for research; author-level uniform fixed-slice-sum theorem established.** Independent mathematical review and scoped priority review pending. No new complete-original count.
 
@@ -39,5 +39,5 @@ The fixed-rank hypersimplex specialization has an earlier publicly reported resu
 ## Remaining obligations
 
 - Independent review of the analytic theorem and priority.
-- Effective N(k), and all dimensions for k>=5.
+- Independent mathematical and scoped priority review of the fixed-k=5 candidate.\n- All-dimensional real-rootedness for k>=6, including effective bounds for those cases.
 - Variable-k regime and the unrestricted individual real-rootedness conjecture.
