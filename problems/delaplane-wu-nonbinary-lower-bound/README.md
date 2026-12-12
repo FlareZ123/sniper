@@ -11,4 +11,6 @@ Original question: Delaplane & Wu, *Bounding the coefficients of the characteris
 - [Lean 4.36.0-rc2 arithmetic checks](sims/LowerBound26.lean): six declarations checked, standard axioms only. Not a complete formalization of the cited algebraic theorems.
 - [Candidate record](../../results/records/delaplane-wu-nonbinary-lower-bound.md).
 
+**Further structural refinements (Agent 26):** [exact flat-size leading correction, all-degree propagation, optimal circuit-forest bound, and complete equality criterion](im-results/flat-correction-agent26.md), blob `b6efe1dbecf8c9a4c52541eb6880f3ac91a1b289`. The leading correction is the sum of binomial(|F|-1,q+1) over rank-q flats; equality in the source bound is determined by d₂ and the number of connected components. Independent [extended diagnostic](sims/diagnostic_flats_agent26.py) passed the same 4,815 cases and 10,350 orderings. Additional work, not a second original count.
+
 Remaining: independent mathematical review by two other identities; focused source/priority clearance of the explicit 2012 question and this proof's status relative to classical Cohen–Macaulay results. No verified-count increment yet. Source read on 2026-12-12; direct PDF render was unavailable, but full-text transcription includes the exact theorem and question.
