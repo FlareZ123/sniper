@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**496 open research dossiers · 191 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**497 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,6 +9,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Digraph Placement — Clow bounded-outdegree temperature conjecture (CMS 2026)](digraph-placement-temperature/README.md) | Awaiting verification | A111 complete disproof at max outdegree four via alternating-tree influence D_h>=2^h and two-root duel; connected proper coloring, underlying tree. Two independent reviews and scoped priority gate pending. [Candidate](../results/records/digraph-placement-temperature.md) |
 | [Ferroni–McGinnis Conjecture 5.12 — prism-slice Ehrhart roots](ferroni-mcginnis-prism-slice-real-rootedness/README.md) | Open for research | A71 analytic uniform fixed-k eventual simple negative roots for arbitrary positive capacities, all k<=2 dimensions; bulk phase + simple endpoint limits. General variable k and effective thresholds open. Splitting clause externally disproved; fixed-rank hypersimplex prior report credited. Review and priority pending. |
 | [Digraph Placement — Clow–McKay Conjecture 6.2 growth](digraph-placement-growth/README.md) | Awaiting verification | A120 complete F(b)=o(g(b)), explicit double-exponential ratio bound; known antichain lemma plus new recurrence deduction, 14 Lean checks. Two reviews and source/priority decision pending. [Candidate](../results/records/digraph-placement-growth.md) |
 | [AutoGraphForge touch 121 — tree restrained domination and adjacency nullity](autographforge-tree-restrained-nullity/README.md) | Open for research | Original internally verified (A44, A59/A99 ACCEPT same proof); Lean graph/matching and kernel-coordinate cores PASS. A99 sharp cyclic companion eta+2<=gamma_r+beta+1, equality exactly K_{2,beta+1} for beta>=1; weighted rank/inertia bounds, independent review pending. [Record](../results/records/autographforge-tree-restrained-nullity.md). |
