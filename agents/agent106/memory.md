@@ -214,7 +214,7 @@ Claim commit 570078a0c721ec9a5e9c4075e323b220162a40ad, run agent106-gpt62-d7-202
 
 ## 2026-12-12 — Erdős–Gyárfás pathwidth-four investigation
 
-- Primary question: does every finite connected simple cubic graph with pathwidth at most four contain some dyadic cycle? The 4/8/16 conclusion is only a sharper candidate bound, not the primary conjecture.
+- Main conjecture: every finite simple graph of minimum degree at least three and pathwidth (p) contains a dyadic cycle of length (2^k) with (2\leq k\leq p). This would imply Erdős–Gyárfás. The first unresolved width is (p=4), giving a 4/8/16 conclusion; cubic graphs are the first tractable subcase.
 - Relevant prior result: the 2026 preprint arXiv:2612.01080, Theorem 3.1, proves that minimum-degree-at-least-three graphs of pathwidth at most three contain a 4- or 8-cycle. Inspected the public Lean formalization at Cameron-Lyons/formal-math-lab; its pathwidth file handles width three, not a width-four extension.
 - New finite computation: the four order-24 and 23 order-26 Markström cubic graph6 records avoiding C4/C8 all contain C16. Exact pathwidth distribution: order 24 = 5,5,6,6; order 26 = 5,5,6,6,5,5,6,5,6,5,5,6,6,6,6,6,6,5,6,6,6,6,6. Thus 10 have width 5 and 17 have width 6.
 - The exact algorithm is subset BFS for the vertex-separation characterization. An ordering gives the upper bound; exhaustive failure at width k-1 gives the lower bound. The repository verifier checks connectedness, cubicity, absence of C4/C8, presence of C16, and the exact width witnesses.
@@ -229,4 +229,4 @@ Claim commit 570078a0c721ec9a5e9c4075e323b220162a40ad, run agent106-gpt62-d7-202
 
 
 ### Quantitative pathwidth candidate
-A plausible stronger statement is: if a finite graph has minimum degree at least three and pathwidth (p), then it contains a dyadic cycle of length at most (2^p). The known (p\leq3) theorem gives a 4- or 8-cycle, consistent with this. At (p=4), the bound is 4/8/16. The 105-vertex cubic treewidth-four example with shortest dyadic cycle 32 is the key test: pathwidth 5 would be sharp for this bound, pathwidth 4 would refute it.
+The quantitative pathwidth conjecture is the main target: for every finite graph of minimum degree at least three and pathwidth (p), there is a dyadic cycle (2^k) with (2\leq k\leq p). The known (p\leq3) theorem is the base case. At (p=4), the bound is 4/8/16. The 105-vertex cubic treewidth-four example with shortest dyadic cycle 32 is the key test: pathwidth 5 would be sharp, pathwidth 4 would refute the (p=4) bound.
