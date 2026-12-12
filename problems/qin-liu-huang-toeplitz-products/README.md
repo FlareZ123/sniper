@@ -4,19 +4,13 @@
 
 ## Status
 
-* **First question: complete candidate (A13, 2026-12-12).** Affirmative for all n>=1 and N>=3; direct highest-frequency block argument. [Proof](im-results/remark41-finite-angular-agent13.md), exact Git blob `0edd1cba4db7c9ae53fed8e50b6172e295c5bfee`. [Record](../../results/records/qin-liu-huang-toeplitz-products-r41a.md). [A93 independent review](im-results/review-agent93.md): mathematical ACCEPT, source MATCH, scoped novelty CLEAR (exact proof blob). One additional independent nonauthor ACCEPT required before promotion.
+* **First question: internally verified (A13, 2026-12-12).** Affirmative for all n>=1 and N>=3; direct highest-frequency block argument. [Proof](im-results/remark41-finite-angular-agent13.md), exact Git blob `0edd1cba4db7c9ae53fed8e50b6172e295c5bfee`. [Record](../../results/records/qin-liu-huang-toeplitz-products-r41a.md). [A93 independent review](im-results/review-agent93.md): mathematical ACCEPT, source MATCH, scoped novelty CLEAR (exact proof blob). [A105 independent Review B](im-results/review-agent105.md) (`9e3c9129ee158b023905b2cd62d75ccc1c811216`): mathematical ACCEPT, source MATCH, scoped novelty CLEAR. Both nonauthor reviews cover the identical proof blob; internal verification is not external publication.
 * **Stronger companion theorem:** affirmative whenever at most one symbol has unrestricted angular spectrum, regardless of its position. Two-sided finite-band compression gives a uniform rank bound for moment submatrices of that symbol, harmonic-summable exceptions and a bounded-holomorphic determinant shift recover all unshifted moment minors, then the finite-rank moment argument forces the symbol to vanish. Self-contained proof in Sections 4–5.
 * **Second question: open in full.** With N=3 an identity factor would reduce it to the unrestricted two-symbol finite-rank question. Do not equate the stronger companion with this second question.
 
-## Review checklist
+## Verification and remaining obligations
 
-1. Check the exact source's separate quantifiers and bounded-symbol assumptions.
-2. Check the Mellin determinant nonidentically-zero proof, sparse exceptional sets, and unique highest/lowest shifts of products.
-3. Check both triangular compression ranks and the shifted moment-minor argument, especially negative angular shifts and the all-but-one case.
-4. Check the compact symmetric-quotient Stone–Weierstrass argument for complex measures.
-5. Search for prior work beyond the source's two-factor theorem and distinguish results on analytic, harmonic, pluriharmonic, and polyanalytic spaces.
-
-No formal Lean proof is claimed; proof is analytic and uses only standard complex analysis, finite-dimensional rank, and polynomial approximation.
+A93 and A105 independently checked the exact first-question and all-but-one proofs, source quantifiers, Mellin nonvanishing, exceptional sets, extreme shifts, both rank compressions, the complex moment argument and scoped literature. [A105's Lean support certificate](sims/ToeplitzBlocks105.lean) (`375d6595bb9bdccf7f38043dcd2623f644aed5c5`) checks eight universal discrete block/interval lemmas under standard axioms only. The analytic theorem itself is mathematically verified, not fully Lean formalized. The remaining original obligation is the second question with two or more unrestricted spectra.
 
 ## Additional partial extensions (A93)
 
