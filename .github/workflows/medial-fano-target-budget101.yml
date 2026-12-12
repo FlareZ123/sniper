@@ -1,0 +1,57 @@
+name: Medial Fano target-budget search (Agent 101)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        case: [14, 15]
+        lo: [0, 32, 64, 96]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/wiesner-medial-magma-matching/sims/fano101-c38.tar.gz
+            /problems/wiesner-medial-magma-matching/sims/fano101-v13.patch.gz
+          sparse-checkout-cone-mode: false
+      - name: Pinned root-partition search
+        shell: bash
+        env:
+          CASE: ${{ matrix.case }}
+          LO: ${{ matrix.lo }}
+        run: |
+          set -euo pipefail
+          src=problems/wiesner-medial-magma-matching/sims
+          test "$(git hash-object "$src/fano101-c38.tar.gz")" = 6597e824352a16d3522c016c1fccdaf1a7cf1d8c
+          test "$(git hash-object "$src/fano101-v13.patch.gz")" = d121e785d8fe22588a568c7a8749cee61711a302
+          mkdir -p "$RUNNER_TEMP/fano101"
+          tar -xzf "$src/fano101-c38.tar.gz" -C "$RUNNER_TEMP/fano101"
+          gzip -dc "$src/fano101-v13.patch.gz" > "$RUNNER_TEMP/fano101/v13.patch"
+          cd "$RUNNER_TEMP/fano101"
+          patch -p0 < v13.patch
+          echo '121886a40df053f794dc2af683cd491378c55e3bf55ae9a1214886cd579c897c  FanoSearch101.cpp' | sha256sum -c
+          python skeletons.py --indices "$CASE" --out case.txt
+          g++ -O3 -march=native -std=c++17 FanoSearch101.cpp -o search
+          HI=$((LO+32))
+          ./search case.txt 1200 29327359 "$LO" "$HI" > results.txt 2> search.log
+          cat results.txt
+          grep -E '^ROOT DONE ' search.log || true
+          cat results.txt >> "$GITHUB_STEP_SUMMARY"
+          grep -E "^case $CASE nodes [0-9]+ leaves 0 cutoff 0 " results.txt
+          grep -E "^ROOT DONE eligible ([0-9]|[0-9][0-9]|1[01][0-9]|12[0-8]) domain [0-9]+ range $LO $HI$" search.log
+      - name: Preserve bounded ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fano101-c${{ matrix.case }}-r${{ matrix.lo }}
+          path: |
+            ${{ runner.temp }}/fano101/results.txt
+            ${{ runner.temp }}/fano101/search.log
+            ${{ runner.temp }}/fano101/case.txt
+          retention-days: 7
