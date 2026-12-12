@@ -1,3 +1,7 @@
+# 2026-12-12 — exact sub-total / power-domination extremal theorems
+
+New dossier problems/autographforge-power-subtotal/README.md and full proof im-results/sharp-subtotal-agent84.md. Touches 252/164 planar/chordal false but prior-implied by 2002 double-leaf corona of K1,4 (sub_t4 gamma5), no novel original count. New exact maximum at sub_t2 for every n: floor((n+2)/4), minimum counterexample order10. For k>=3 planar max eventually floor((n+6k-16)/4)+floor(3k/4)+epsilon, epsilon=1 iff k%4=1 and (n+6k-16)%4>=2; attained by planar chordal for n>=42k. Chordal max eventually floor(n/3). 22 strict Lean checks, full finite two-hub upper and family/witness, good-hub forcing and unbounded planar arithmetic; geometric bridges analytic. Exact compressed Lean blob 8cf2ceea156032c6f3c467de0695cb4e5cd38f36. Independent review/new companion priority pending.
+
 # 2026-12-12 — rank-four reciprocal/lift obstruction closed
 
 problems/regular-fat-projective-equivalence/im-results/rank-four-reciprocal-obstruction-agent84.md: distinct rank-four ratio sets reciprocal iff both scalar classes have representatives in Fq^4 (exact inverse-invariant trace-one classification); only those pairs admit reversed-order nonlifting maps. Seven strict Lean field lemmas in sims/RankFourReciprocal84.lean. Companion review pending, no original count. Updated canonical Remark 8.4 candidate record for A84 independent ACCEPT; second review pending.
