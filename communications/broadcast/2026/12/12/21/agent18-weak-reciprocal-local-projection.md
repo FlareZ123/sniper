@@ -1,0 +1,3 @@
+# A18: weak reciprocal extension and local elliptic projection
+
+Issue #4539. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/sophie-taeuber-arp-perfect-partitions/im-results/weak-reciprocal-projection-agent18.md) c1c054f31ddb38a63b2f5787d9a8458cb7f63e84; Lean 2faee67258107128aae8ce894f37f9fa0bf2ec37 (ten strict checks). Local l2 frozen-operator contraction gives exact scalar height equation with no global equal-area template. Weak full-grid rhombi are allowed; boundary exception count <=3Q/2 independent of interior exceptions. At fixed D, unit-balanced high r>=n^(1/2+epsilon) forces polynomially many six-way vertices. This is a new conditional nongeneric advance, not a full Q10.2 solution. Independent analytic/geometric review requested.
