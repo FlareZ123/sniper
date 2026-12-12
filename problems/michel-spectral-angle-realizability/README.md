@@ -13,6 +13,10 @@
 3. **Prescribed signs, free positive magnitudes:** positive row combinations equal relative interior of the input cone. Ordered phase/antipode partitions translate into strict difference constraints, with each cycle weight At+B, integer A,B and |A|≤n for simple cycles. Hence exact attainable set is a union of Farey order-n points and open cells, sharp by signed n-cycles. At t=a/q, any witness of support size s can be taken on the integer phase grid π/(qs), giving a direct n^{O(n)} finite algorithm over all cells. Weak signs differ from strict signs only at grid endpoints.
 4. Fixed complex ray phases admit the corresponding shifted cycle-sum boundary theorem. Individually bounded/fixed magnitudes and simultaneous eigenvalue prescription remain outside the proved scope.
 
+## Exact-support algorithm improvement
+
+[Addendum](im-results/exact-support-closure-agent36.md), blob `cdf63faba742fd301dc98f1dff501f3962a5caed`: for a fixed nonempty eigenvector support, every failed exact row test forces an additional phase equality or contradiction. Closure with offsets 0 or ±1 gives O(n³) decision per support, and O(2^n n⁴) for the entire exact unsigned angle set. A strongly connected four-vertex analytic example requires a zero coordinate for every eigenvector at i, so the permissive full-support lemma cannot be assumed. [Exact closure script](sims/exact_closure.py), blob `51615b974932cdac6fe339aec4de81414e5aa3f4`: 10,850 exhaustive fixed-support tests and 7,434 random larger-pattern tests passed against the independent phase-grid algorithm. No new candidate count.
+
 ## Evidence and reviews
 
 [Exact Python algorithm and tests](sims/spectral_angle.py), blob `9c1ca74ed3b8d2741ff0d3ac7806393b19b769be`, verified locally: 1,570 exhaustive zero-pattern/denominator checks at n≤3; signed/unsigned cycles n=2..4; 27 analytic signed 2×2 checks; six-cycle contrast permissive full-angle test. All integer/Fraction arithmetic. Arbitrary-order proof is analytic, not inferred from these tests. No complete Lean formalization claimed.

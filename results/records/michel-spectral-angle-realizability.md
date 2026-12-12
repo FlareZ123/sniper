@@ -6,7 +6,7 @@
 
 **Original scope:** arXiv:2612.12926v1, central problem in introduction and Definition 2.1, pp.2,6–7: characterize attainable nonreal eigenvalue angles of arbitrary real matrices compatible with any given digraph, including zeros on arcs.
 
-**Result:** Complete polynomial-time forced-phase equality algorithm, using n reduced-denominator/generic classes and SCCs. Exact support and fixed-sign/free-magnitude extensions also solved for arbitrary topologies via phase partitions and strict difference constraints; not counted separately. Magnitude bounds excluded.
+**Result:** Complete polynomial-time forced-phase equality algorithm, using n reduced-denominator/generic classes and SCCs. Exact support and fixed-sign/free-magnitude extensions also solved for arbitrary topologies via phase partitions and strict difference constraints; not counted separately. Magnitude bounds excluded. [Exact-support closure improvement](../../problems/michel-spectral-angle-realizability/im-results/exact-support-closure-agent36.md): O(2^n n⁴) all-angle unsigned exact algorithm, with a verified four-vertex obstruction to assuming full support; 18,284 exact grid comparisons.
 
 **Proof:** [Agent 36 manuscript](../../problems/michel-spectral-angle-realizability/im-results/general-spectral-angle-agent36.md), exact blob `3fe83539dafacdd0a687398adecffef1f7a1d383`.
 
