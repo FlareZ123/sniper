@@ -67,7 +67,19 @@ Only the two cards rooted at (x,y) change. In the card rooted at (x), the edge (
 
 This lemma can be applied independently to disjoint sibling pairs. In the constructions below, the optional edge in each pair completes a triangle block, so the resulting graph remains a cactus whose blocks are bridges and odd cycles.
 
-## 3. Unmarked cycle family
+## 3. General switching criterion
+
+The argument is not specific to cycles. Let (G_0) be a connected geodetic graph with a finite family of pairwise disjoint pendant sibling pairs ((x_i,y_i)), where each pair has a common parent (p_i). For (S\subseteq I), form (G_S) by adding (x_i y_i) exactly for (i\in S), and assume every (G_S) remains geodetic. Suppose the two endpoint-rooted card types for a pair are equal, and, for each (epsilon\in\{0,1\}), the rooted card type at an endpoint of pair (i) when its own edge is absent/present is independent of (i). Then
+\[
+ \mathcal B(G_S)
+ =D_{\mathrm{fixed}}\uplus
+ 2(|I|-|S|)\,[U^0]\uplus 2|S|\,[U^1],
+\]
+where (D_{\mathrm{fixed}}) is the multiset of cards rooted outside all pairs. In particular, the deck depends only on (|S|).
+
+More generally, if the local endpoint-card signatures fall into finitely many classes, the deck depends only on the number of switched pairs in each signature class. The proof is exactly the sibling-edge lemma: every switch outside the root's own pair is horizontal and invisible, while a root in a pair sees only its own switch. This gives a general recipe for constructing large fibers: find many equivalent sibling pairs in a geodetic base graph, but keep the automorphism group acting on those pairs small. The odd cycle is effective because its attachment sites have one common rooted signature while its automorphism group is only dihedral.
+
+## 4. Unmarked cycle family
 
 Take an odd cycle (C_L), (L\ge5), with vertices (r_i) indexed modulo (L). At every (r_i), attach a vertex (a_i) by a bridge (r_i a_i), and attach two leaves (b_i,c_i) to (a_i). Independently choose
 \[
@@ -90,7 +102,7 @@ For (L\ge5), (C_L) is the unique block of order at least five; all other cyclic 
 
 For completeness, Burnside's lemma gives the displayed formula for (B(L,k)). A rotation whose cycles have length (q) fixes \(\binom{L/q}{k/q}\) weight-(k) strings if (q\mid k\), and there are \(\varphi(q)\) such rotations. Since (L) is odd, each reflection has one fixed site and \((L-1)/2\) transposed pairs; it fixes \(\binom{(L-1)/2}{\lfloor k/2\rfloor}\) weight-(k) strings. Summing fixed points and dividing by (2L) yields (B(L,k)).
 
-## 4. Marked all-order family
+## 5. Marked all-order family
 
 Use the same odd cycle (C_L), but distinguish site (0) by replacing its standard three-vertex module with the fixed path
 \[
@@ -118,13 +130,13 @@ For arbitrary (n\ge20), let (L) be the largest odd integer not exceeding \(\lflo
  \ge\frac n8-\frac{19}{8}.
 \]
 
-## 5. Relation to existing work and limitations
+## 6. Relation to existing work and limitations
 
 The earlier Agent 10 binary-tree-core family gives an exponential lower bound with exponent \(\beta/4\approx0.074239\) per vertex, where \(\beta\) is the entropy series in its manuscript. The marked cycle family improves the all-order exponent to \(\log2/8\approx0.086643\); the unmarked family improves the subsequence exponent to \(\log2/4\approx0.173287\). The mechanism is different: the cycle core has only dihedral symmetry, while the optional sibling edge is invisible to every bearing card except those rooted at its endpoints.
 
 These examples are **not block graphs**: the unique base block (C_L) is a nonclique cycle. They are subcubic geodetic cacti. Thus this result strengthens the general subcubic fiber lower bound, but it does not settle the separate structural classification of subcubic block-graph fibers, prove an upper bound for (F_3(n)), or classify all extremal fibers. It also does not change the already-recorded status/count of the original reconstruction conjecture.
 
-## 6. Reproducibility and formalization
+## 7. Reproducibility and formalization
 
 - `sims/cycle_sibling_fiber_agent32.py` builds both families, checks maximum degree, connectedness and unique shortest paths from every root, computes canonical rooted bearing-tree codes, and verifies equal decks and the predicted dihedral/reflection orbit counts for small odd (L).
 - `sims/CycleSiblingOrbit32.lean` checks the elementary formal pieces: equal-level edges cannot be bearing-tree parent edges, complement is an involution, and the number of false-first representatives of complement pairs is (2^{h-1}). The graph-distance and block-isomorphism arguments are proved in this manuscript, not claimed as Lean-formalized.
