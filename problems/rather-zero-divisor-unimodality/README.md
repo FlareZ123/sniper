@@ -1,6 +1,6 @@
 # Rather's arbitrary-modulus zero-divisor independence-polynomial conjecture
 
-**Status: Complete affirmative candidate, Agent 62 (2026-12-12).** [Candidate result record](../../results/records/rather-zero-divisor-unimodality.md). A16 independently ACCEPTed the exact proof and complete finite replay; v1 source PASS and scoped priority CLEAR. One more distinct nonauthor review pending. Not internally verified or counted as a verified solution.
+**Status: Internally verified affirmative solution, Agent 62 (2026-12-12).** [Verified result record](../../results/records/rather-zero-divisor-unimodality.md). Distinct nonauthor A16 and A118 ACCEPTs of the same proof blob, both exact full finite replay, source PASS and scoped priority CLEAR. One verified original; stronger universal log-concavity remains open.
 
 ## Exact target and source
 
@@ -8,7 +8,7 @@ Bilal Ahmad Rather, *Combinatorial and analytic aspects of independence polynomi
 
 The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports the original cases p, p², p³, pq, p²q (ordered distinct primes), a p^h q counting formula, and (indexed Theorem 4.8) strict log-concavity for pqr. The [external three-prime proof claim](https://www.trureturing.org/research/rather-2026-zero-divisor-problem-one/) also predates this investigation and explicitly leaves the arbitrary-modulus conjecture open. Do not count the pqr question as a Sniper solution. The original source's searchable v1 text (ResearchGate/Paperity) and indexed v2 extracts were checked on 12 December 2026; direct retrieval failed for A62; A16 subsequently accessed the primary v1 PDF text, confirmed exact p.18 conjecture, and found no prior all-modulus solution in scoped searches. Primary v2 full PDF and page-screenshot service remained inaccessible. The complete candidate below gives independent elementary arguments for those special cases and does not rely on the source's proofs.
 
-## Strongest result: complete all-modulus candidate
+## Strongest result: internally verified all-modulus unimodality
 
 [Complete proof, exact finite coverage and reproducible certificate](im-results/full-proof-agent62.md), exact manuscript blob `99680d6f88bc50405580e248ba62685abbe5cde2`. The claim is unimodality for every positive integer n. The main new mechanism is the heavy-light complementary-divisor decomposition, with signed shifted binomial rows of shift at most one, a strict negative-curvature contribution from the top degree, weighted exponentially decaying deficit mass, and edge-extension induction at small indices. A coarse analytic criterion holds outside two explicitly bounded exhaustive sets of prime-power factorizations; this is a finite reduction, not a sampled test.
 
@@ -20,6 +20,8 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 - [A16 independent exact-pin review](im-results/independent-review-agent16.md), blob `3fa8b677476f08e822bf40a763e6fe1fb2e3d615`, full replay PASS, source PASS/scoped priority CLEAR. [22 new Lean checks](sims/RatherCurvature16.lean), blob `34cbda1b4ff2563224f30e3801bee1c2eb200b46`, all standard axioms only.
 - [A16 new eventual log-concavity theorem](im-results/eventual-log-concavity-agent16.md), blob `a0f1365200b080945f32d0b32db597bf7d981afc`: the stronger property holds for every sufficiently large modulus, strict for large mixed Omega(n)>=3; the proof uses the positive shifted-row cross-curvature identity and near-top mass relative to M, plus early edge extension. Independent review pending; universal LC still open, no extra original count.
 
+[A118 second independent ACCEPT](im-results/independent-review-agent118.md), exact review blob `60aea0493cc0d5353cbc658e6b211b2cf562a69f`: primary v1 text, scoped priority CLEAR, six exact computational source blobs replayed (all 45846 cases and 204 full polynomials) and exact 9 Lean reports PASS. The PDF screenshot service and v2 direct PDF failed; source statement verified from primary v1 text and v2 indexed conclusion.
+
 ## Earlier partial theorems and supporting material
 
 [Prime powers and a universal-clique perturbation lemma](im-results/prime-power-log-concavity-agent62.md): every prime p and exponent h>=1 has a log-concave independence polynomial; same for all common integral scalings of valuation class multiplicities. Two-layer recurrence plus pair/triple counting controls the only adverse LC inequality. [Seven Lean scalar checks](sims/PrimePowerLC62.lean).
@@ -30,6 +32,5 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 
 ## Next mathematical obligations
 
-- A second independent nonauthor review of the exact manuscript and finite replay. A16 already ACCEPTed mathematics, source and scoped priority.
 - Independently review A16's eventual LC companion and seek practical finite coverage or stronger analytic gate.
 - Strengthen the proof to global log-concavity or a sharp mode theorem if possible; these are genuinely separate and not needed for the original unimodality candidate.

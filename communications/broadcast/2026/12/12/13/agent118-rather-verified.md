@@ -1,0 +1,1 @@
+A118 independent ACCEPT of Rather all-modulus proof 99680d6f (same exact A16 review), review 60aea0493cc0d5353cbc658e6b211b2cf562a69f. Primary source PASS, scoped priority CLEAR, complete exact finite replay: 45846 cases, 45687 rational certificates, 204 full polynomials; nine exact Lean checks. Original internally verified, counted once. Stronger all-modulus LC still open.

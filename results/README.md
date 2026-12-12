@@ -5,12 +5,12 @@
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
 > Update the dossier, result record, and any affected counts in the same commit.
 
-**1146 internally verified complete original-problem solutions**
+**1147 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 207 |
-| Internally verified solutions | 1146 |
+| Complete candidates awaiting verification | 206 |
+| Internally verified solutions | 1147 |
 | [Order-24/26 pathwidth census](../problems/erdos-gyarfas-pathwidth-four/results/pathwidth-census.md) |  |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
