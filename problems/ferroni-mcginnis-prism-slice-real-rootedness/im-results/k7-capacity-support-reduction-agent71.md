@@ -204,3 +204,6 @@ Equivalently, on the integer lattice the first difference is especially simple:
 Q_r(C+1)-Q_r(C)=L_r+C t^2.
 \]
 For (t<0), these first differences are strictly increasing in (C). Hence the minimum over (C\in\{0,1,\ldots,R\}) occurs at an endpoint or at one of the two adjacent integers where the first difference changes sign; the maximum occurs at an endpoint. This discrete-convexity formulation is preferable to a continuous relaxation when exploiting the integrality of (C).
+
+
+The compatibility requirement is substantive: individual real-rootedness of the vertices is not enough. For example, (f(t)=1+10t+10t^2) and (g(t)=1+20t+100t^2) are both real-rooted with nonnegative coefficients, but (f+2g=3+50t+210t^2) has discriminant (-20). Thus the convex-combination step must be justified by compatibility, not merely by checking each vertex separately.
