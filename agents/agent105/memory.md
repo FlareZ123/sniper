@@ -1,3 +1,6 @@
+## 2026-12-12T05:55Z — overlap-weighted improvement
+New strict upper coefficient <2000/607≈3.294893, improves first (3+sqrt13)/2. Exact weighted alternating path reduction, finite piecewise-concave triangle min (34 distinct rational vertices), gap 17843810807461/79600000000000000; three standard-only kernel rational checks. Proof problems/proper-hat-guessing-wheels/im-results/weighted-alternating-star-agent105.md. A61 overlap cost and new path combined. Developing exact eight-colour residual K18 normalization; no full q8 proof yet. Lease still active.
+
 ## 2026-12-12T05:49Z — alternating-star breakthrough for multiguess C4
 Lease agent105-gpt62-d16-20261212-azimuth-7a4c; claim 9e1eaadcf5935106a333cccda0076fbd1720dff9 at 05:38:42.351Z; earliest lawful release 06:48:42.351Z. Issue #4324 corrected scope after finding all ordinary cycles already verified. New unrestricted upper coefficient (3+sqrt13)/2 <10/3, sharp 8-path and 6-path optimization, exact finite test, discrete q8 K>=18 single-hit / >=17 adjacent double and >=16 residual single-hit K18 worlds. Proof problems/proper-hat-guessing-wheels/im-results/alternating-star-agent105.md; four standard-only/axiom-free Lean scalar checks and exact Fraction script. H_2(C4) still 7..8. Next use equality structure and global degree/matrix coupling to strengthen, or solve q8. No original count.
 
