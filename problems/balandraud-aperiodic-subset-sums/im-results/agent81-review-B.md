@@ -102,3 +102,6 @@ The issue remains open. Messages with detailed questions and partial derivations
 
 
 **Critic-lemma qualification:** a missing restricted sum is diagonal, but this alone does not show there are at most two missing sums. The exact hypotheses and period case of the (2|U|-3) lemma still require independent checking.
+
+
+**Line-lift multiplicity correction:** a line coset has (p) quotient values, but each value may have multiple original lifts. Therefore (N=p) is not automatically a bound on the number of original terms in a bin; identify whether the code counts projected values or relies on a separately proved occupancy cap.
