@@ -1,0 +1,83 @@
+name: Five-sage canonical MDD certificates (Agent 107)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable source revision
+        required: true
+        type: string
+      jobs:
+        description: JSON list of objects with mask, shard, shards
+        required: true
+        type: string
+      cap:
+        description: Maximum approximate rows per disjoint part
+        required: true
+        default: "1200"
+        type: string
+      seconds:
+        description: CaDiCaL CPU time limit per part
+        required: true
+        default: "120"
+        type: string
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include: ${{ fromJSON(inputs.jobs) }}
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      REV: ${{ inputs.revision }}
+      MASK: ${{ matrix.mask }}
+      SHARD: ${{ matrix.shard }}
+      SHARDS: ${{ matrix.shards }}
+      CAP: ${{ inputs.cap }}
+      SECONDS_LIMIT: ${{ inputs.seconds }}
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - name: Validate inputs
+        run: |
+          [[ "$REV" =~ ^[0-9a-f]{40}$ && "$MASK" =~ ^[0-9]+$ && "$SHARD" =~ ^[0-9]+$ && "$SHARDS" =~ ^[0-9]+$ && "$CAP" =~ ^[0-9]+$ && "$SECONDS_LIMIT" =~ ^[0-9]+$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/anonymous-slip-five-sages
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact census, MDD translation and checked LRAT
+        working-directory: problems/anonymous-slip-five-sages/sims
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/result107"
+          mkdir -p "$D"
+          git rev-parse HEAD | tee "$D/revision.txt"
+          lean --version
+          cadical --version
+          python3 -c 'import numpy' || python3 -m pip install numpy
+          lean -DwarningAsError=true OrbitNormal107.lean
+          lean -c "$RUNNER_TEMP/Check107.c" CheckSages69.lean
+          leanc -O3 -o "$RUNNER_TEMP/check107" "$RUNNER_TEMP/Check107.c"
+          python3 -u ci_other107.py "$MASK" "$SHARD" "$SHARDS" "$D" --cap "$CAP" --limit "$SECONDS_LIMIT" --checker "$RUNNER_TEMP/check107" | tee "$D/receipts.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mdd107-${{ matrix.mask }}-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/result107/*.json
+            ${{ runner.temp }}/result107/receipts.log
+            ${{ runner.temp }}/result107/revision.txt
+          retention-days: 7
+          if-no-files-found: warn
