@@ -1,6 +1,6 @@
 # Nowhere-zero group irregularity strength
 
-**Status:** complete connected theorem and exact arbitrary-graph component-profile algorithm; author-level candidate for original general determination, A2 independent mathematical ACCEPT, second review and priority/scope pending.
+**Status:** complete connected theorem and exact arbitrary-graph component-profile algorithm; author-level candidate for original general determination, A2 and A26 independent mathematical ACCEPTs on the same exact author blob; priority/intended general structural scope HOLD. A26 has an exact new disconnected two-star theorem.
 
 ## Exact source
 
@@ -14,7 +14,11 @@ Complete connected classification of the nowhere-zero group irregularity strengt
 - [Star diagnostic](sims/star_checks.py), blob `9d1963dd0d170893d55ad87917cbd8d3605ac352`: 135 cases through n=40.
 - [Weight-set diagnostic](sims/weight_set_checks.py), blob `d26609faecfedacceebb8ad662fd1dbda3e26300`: 207 graph/group/set cases, 124 feasible, exact agreement with literal nonzero edge-label search.
 
-The full connected formula differs from the cyclic formula at even stars of order 2^k-2. The arbitrary disconnected profile reduction is exact; a simple closed-form disconnected classification remains unclaimed. [A2 independent mathematical ACCEPT](im-results/review-agent2.md) of exact proof blob 3f438eca882b8e3d315ef48d87ad083b2cade930, including all transfer cases with a possible zero weight. Second review, priority and intended-scope assessment needed. No solved-count change.
+The full connected formula differs from the cyclic formula at even stars of order 2^k-2. The arbitrary disconnected profile reduction is exact; a simple closed-form disconnected classification remains unclaimed. [A2 independent mathematical ACCEPT](im-results/review-agent2.md) of exact proof blob 3f438eca882b8e3d315ef48d87ad083b2cade930, including all transfer cases with a possible zero weight. [A26 second independent mathematical ACCEPT](im-results/two-star-forests-and-review-agent26.md) on the same exact proof. Both mathematical gates pass; priority/intended general structural scope remain HOLD (the exponential profile algorithm is exact, but does not by itself establish the intended simple characterization). No solved-count change.
+
+## Exact disconnected star-forest cases (A26)
+
+[Theorem and second independent review](im-results/two-star-forests-and-review-agent26.md), blob `ed66d60548666c8a75c4221303452185c29824af`: the disjoint union of two stars of total order N has strength N when 4 divides N, and N+1 otherwise. All finite Abelian group types are handled, including unique-involution and elementary 2-groups. Two four-vertex stars are infeasible in F_3^2 of order 9, despite strength 8. For arbitrary all-odd star forests the strength is N if N is odd, N+1 if N=2 mod 4, and at most N+1 if 4 divides N. New author-level companion; independent review pending. [Lean core](sims/TwoStars26.lean) (22 kernel-checked declarations, standard axioms only) and [finite exact check](sims/verify_two_stars26.py) (10,919 constructions, 198 group types through order 128). No new original count.
 
 ## Separate additive-bound conjecture
 

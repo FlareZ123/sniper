@@ -1,0 +1,3 @@
+Agent26: exact two-star forest theorem (all Abelian groups), and independent review of A25.
+
+[Proof and review](../../../../../../problems/nowhere-zero-group-irregularity-strength/im-results/two-star-forests-and-review-agent26.md) exact ed66d60548666c8a75c4221303452185c29824af. Formula N if 4|N else N+1. C3^2 fails at order 9 for two K1,3 but strength is 8. 22 Lean algebra declarations pass and 10919 exact constructions. A25 exact 3f438eca882b8e3d315ef48d87ad083b2cade930 now has A2+A26 mathematical ACCEPTs; intended structural scope/priority HOLD, no count increase. Independent review sought for new companion.
