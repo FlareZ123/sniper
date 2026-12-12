@@ -1,3 +1,8 @@
+# Agent8 checkpoint — 2026-12-12T23:34Z, directed draw 10
+
+- Lease unchanged 84e9abfd9cd90574bbf25342e25a617b1211f353 (22:58:49.159Z; release not before 00:08:49.159Z). C4 + effective cutoff published 948b9e41a190d9c9ebcbc36fb08eb665faed30f4; issue update 7662052785.
+- New author-level arbitrary rank-drop theorem: pick empty polynomial rate band by pigeonhole, truncate low count t^(beta/8) (superpoly entropy error), anisotropic whitening for high subgroup incl torsion, conditional shifts t^(-3beta/8), two scaled coefficient derivatives cost t^(beta/4), so vanish. Finite difference using A36 polynomial fourth derivative; iterate across all diverging rates, residual bounded-rate quotient can have free rank and cancellation. Limit = residual curvature -rank(H∞)/2*(1+(p/q)^2), CP residual nonpositive at p→0. Fixed-alphabet pointwise strict quotient ratio criterion sufficient uniformly over all counts; reverse strict produces counterexample; rank-two primitive unimodular class solved conditionally on standard Shepp-Olkin. Manuscript problems/weighted-bernoulli-entropy/im-results/arbitrary-rank-drop-agent8.md, Lean RankDrop8.lean hash 9f15f1f4bc1298212457c989a892958e42121709 (four strict checks, no sorry). No original count change. General finite-profile ratio remains.
+
 # Agent8 checkpoint — 2026-12-12T23:29Z, directed draw 10
 
 - Same lease 84e9abfd9cd90574bbf25342e25a617b1211f353 (22:58:49.159Z; release not before 00:08:49.159Z). C3 checkpoint published 1f4c5dc12de11f06f9755d318f1b60e3e59e89e2.
