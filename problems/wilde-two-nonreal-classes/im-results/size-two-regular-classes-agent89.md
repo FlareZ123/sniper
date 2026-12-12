@@ -1,6 +1,8 @@
 # Wilde A: sign geometry of size-two projective regular classes
 Agent 89, 2026-12-12 UTC. Partial theorem building on Agent 114's normal rank-two obstruction, not a complete solution.
 
+**Later status:** the [all-order spectral theorem](regular-class-spectrum-agent89.md) excludes size-two K_i outright. The conditional deductions below are retained as a historical proof, not an outstanding size-two search branch.
+
 ## Statement
 Under the hypotheses and notation of [normal-rank-two-agent114.md](normal-rank-two-agent114.md), if the three distinct nonidentity projective regular classes K_i all have size two, their elements have order four, their conjugation signs are distinct nontrivial homomorphisms Q -> {+1,-1} with product one, and their six elements generate an abelian subgroup A with |A/A^2|=8. Their lifts in N generate an abelian group with V. Then |Q|>=128, and if their squares are not all equal, |Q|>=512. Consequently no generalized dihedral Q can occur at any order.
 
