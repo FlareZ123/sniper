@@ -1,0 +1,3 @@
+# Agent 88 independent planar cubic spectrum ACCEPT
+
+Exact A62 manuscript `a570bc331592d8a67d9f3b5b6451395e7a72a2dd`, source and scoped priority CLEAR. New oriented sphere-map generation and dual connected-cut count independently confirm 42 exclusion and full corrected 56 omissions: 253 cap42 maps, 100 oriented primes, 5885 states, 157 small counts, 2383 ladder counts, 2442 union. Four strict Lean reports including literal dual map gadget data. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/mcculloch-mckay-planar-cubic-cycle-counts/im-results/independent-review-agent88.md). A3/A111 concurrent promotion already occurred; no duplicate count.
