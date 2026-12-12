@@ -120,8 +120,73 @@ For d=8 this is 51 against M<=46; for d=9 it is 63 against M<=53. Both are impos
 
 The only finite arithmetic in this analytic graph proof is the displayed size-pair table. Six supporting Lean declarations pass locally with Lean 4.36.0-rc2 and --error=hasSorry, using no axioms or only propext and Quot.sound. The graph-theoretic proof is not fully formalized.
 
+## Theorem 7 (full vertex connectivity under degree cap nine)
+
+Every strict-seed candidate of maximum degree at most nine has vertex connectivity equal to its minimum degree, conditional on [A73's minimum-degree-seven theorem](strict-seed-min-degree-seven-agent73.md). The degree-eight and degree-nine cases are analytic (a finite scalar table is checked in Lean); the degree-seven case has a complete exact local census. This is an all-order theorem, using [A40's order bound](strict-seed-max-degree-eight-agent40.md) and [A71's large-order degree reduction](strict-seed-witness-capacity-agent71.md), and does not assume the separate order-21/22 exclusions.
+
+**General cut reduction.** Write d=delta(H), so d is 7, 8 or 9. Theorem 6 and Theorem 3 already give connectivity at least d-1. Suppose a separator A has size s=d-1. Every component of H-A attaches to every cut color, as otherwise its external neighborhood would be a smaller separator. Write a=e(A), t_A=t(A), chi_A=s-a+t_A.
+
+No component can be a tree. A singleton violates minimum degree; a tree with at least three vertices has two nonadjacent leaves, both universal to A by minimum degree, so A is a forest by the common-neighbor forest theorem. A two-vertex tree has adjacent leaves universal to A, so A is independent by K4-freeness. In either case chi_A>0; the cut Euler identity beta(C)=chi_A+beta(H[A union C])+D_C, D_C>=0, contradicts beta(C)=0. Thus all components contain a graph cycle. Each has at most one universal cut color: two adjacent universal colors make K4 with an internal edge, while two nonadjacent ones have a cycle in their common neighborhood.
+
+Each component has at least five vertices. On three vertices it must be a triangle, whose vertices each miss at most one cut color, so there is a fourth common vertex in A. On four vertices, if there is a triangle, K4-freeness implies that one triangle vertex has internal degree two and the others have internal degree at most three. Their missed-color union has size at most 1+2+2=5<s, again forming K4. Otherwise the cyclic triangle-free component is C4, with at most one missed color per vertex; at least s-4>=2 colors are universal, impossible.
+
+A40 gives n<=22, and A71 gives delta>=8 at n=20,21,22 and regularity nine at n=22. Consequently n<=19 if d=7, n<=21 if d=8, and n<=22 if d=9. Thus n-s<=14, so exactly two components C,D remain, of sizes 5<=p<=q. Each outside vertex has at least three cut neighbors: the pair-witness consequence with any opposite-component vertex forces an independent pair in their shared cut neighborhood, and if it had only two neighbors those two would be universal to the cyclic opposite component. The counting argument of Corollary 5 applies whenever both components have a cycle (not only internal minimum degree two), so A has at most two simplicial vertices and a>=s-2. For the crossing edge count M,
+
+    3(p+q)<=M<=9s-2a,
+    d(p+q)<=2(e(C)+e(D))+M,
+    beta(C),beta(D)>=max(0,chi_A)>=max(0,s-a).
+
+For a component of size m and e edges, let 2e=mk+r (0<=r<m), and put Q(m,e)=(m-r)k^2+r(k+1)^2. Convexity, or balancing integer degrees two at a time, proves sum deg(x)^2>=Q. Each internal edge xy has at least deg(x)+deg(y)-m common neighbors inside the component. Summing gives
+
+    3t>=sum_x deg(x)^2-me>=Q(m,e)-me.
+
+Since triangle-boundary injectivity gives t=e-m+1-beta for a connected component, define the integer cap E(m,b) as the largest e in [0,floor(m^2/3)] satisfying Q(m,e)-me<=3(e-m+1-b), or -1 if no such integer. Then e(C)<=E(p,max(0,s-a)), and similarly for D.
+
+**Degrees eight and nine.** If m=5 and beta>0 there is no universal internal vertex (its clique complex would be a cone). Internal degree is then at most three, hence each vertex misses at most two cut colors. A triangle misses at most six colors, fewer than s>=7, and would extend to K4. Thus the component is triangle-free and has at most six edges. Use E'(5,b)=min(6,E(5,b)) for b>0, and E'=E otherwise. Enumerate integers p,q>=5, p<=q, a>=s-2, p+q+s<=21 if d=8 and <=22 if d=9, additionally p+q+s even if d=9, under
+
+    3(p+q)<=9s-2a,
+    d(p+q)<=2(E'(p,max(0,s-a))+E'(q,max(0,s-a)))+9s-2a.
+
+For d=9 there are no solutions. For d=8 precisely (p,q,a)=(5,5,7),(5,9,5),(5,9,7) remain. The finite arithmetic table and ensuing scalar contradictions are checked by [StrictFullConnectivity70.lean](../sims/StrictFullConnectivity70.lean). In (5,9,5), e(C)<=6, so M_C>=8*5-2*6=28, M_D>=3*9=27; their sum exceeds 9*7-2*5=53. For either residual with a=7, the total edge inequality forces e(C)=8 (E'(5,0)<=8, E'(9,0)<=24). Equality in Turan's K4-free bound on five vertices makes C the complete tripartite K(1,2,2). Every cut color sees at most three vertices of C: if it sees the singleton and at least one vertex of both pairs it makes K4; if it sees all four pair vertices, those four together with the singleton and the color form an octahedral boundary, contradicting injectivity over every field. Thus M_C<=7*3=21, but degree capacity gives M_C>=8*5-2*8=24. This closes all degree-eight and degree-nine cuts.
+
+**Degree seven: exact local cut census.** The above reduction gives s=6, p+q<=13 (the checker relaxes this to <=14), hence 5<=p<=7. Generate all unlabeled cut graphs A on six vertices, and all connected cyclic component graphs C on five through seven vertices, subject to the hereditary necessary conditions K4-free, every nonadjacent pair has a forest common neighborhood, and t<=e-v+c. [gen_fullcut70.cpp](../sims/gen_fullcut70.cpp) extends the previous all-link generator: start at the empty graph and add each possible vertex neighborhood inducing a triangle-free graph, retain the hereditary conditions, and canonicalize each resulting graph by all permutations within an isomorphism-invariant refined color partition (interchangeable twins can be skipped). Every actual induced graph survives this enumeration. It yields 119 cut graphs and 14,75,519 cyclic connected component types at orders 5,6,7. The graph types may include graphs that do not have injective triangle boundary; this only relaxes the necessary conditions.
+
+For each cut A and candidate C, use chi_A, the exact beta(C)=e(C)-t(C)-p+1, the cap E(q,max(0,chi_A)), and the two-component degree budgets. In particular minD=max(3q,7q-2E(q,max(0,chi_A))), capC=54-2a-minD. Reject if a<4, A has more than two simplicial vertices, beta(C)<max(0,chi_A), the edge caps fail, or column budgets fail. Each C vertex has a cut-neighbor mask S inducing a triangle-free graph, |S|>=3, and 7<=|S|+deg_C(x)<=9. Each cut color attaches to both components, so its C multiplicity lies between max(1,7-deg_A-q) and 9-deg_A-1.
+
+The following witness refinement makes the local census small. For a mask S, let mand(S) be the intersection of all nonadjacent pairs contained in S. If no such pair exists, reject the mask. Any color in mand(S) must be universal to D by the pair-witness theorem applied to x in C and every z in D. Also any color a outside S for which S intersect N_A(a) has no nonadjacent pair must be universal to D: otherwise I3 on x,z,a fails. Let B(S) be the union of these colors. For nonadjacent x,y in C, I3 with every z in D further forces the colors of mand(S_x intersect S_y) to be universal to D. The union of all these forced colors has size at most one by the cyclic-component observation. If a color is forced universal to D, spend q of its degree budget on D.
+
+For any mask T of a vertex in D, compatibility with S in C requires a nonadjacent pair in S intersect T, and, for each color a missed by both, a nonadjacent pair in S intersect T intersect N_A(a). A nonadjacent pair x,y in C requires a nonadjacent pair in S_x intersect S_y intersect T. Keep an optimistic domain for a D vertex, ignoring all unspecified edges inside D: triangle-free T, |T|>=max(3,7-(q-1-1_{chi_A>0})), B(T) of size at most one, containing all forced universal colors, and compatible with at least one mask in every C domain, and with every fixed nonadjacent C pair. The improved size lower bound holds because chi_A>0 implies beta(D)>0 and hence no universal internal vertex. The opposite domain must cover all colors of A (each attaches), its intersection must have size at most one, and q times its maximum mask size must be at least minD. These are relaxations, so no compatible actual opposite component is discarded.
+
+[StrictFullCut70.cpp](../sims/StrictFullCut70.cpp) propagates these necessary conditions together with the following exact integer tests. Construct the certain/possible graph on A union C from the domain intersections/unions. Its certain subgraph cannot contain K4, a cycle in a certainly nonadjacent pair's common neighborhood, or a violation of the triangle Euler bound. Every witness for any pair/triple containing a C vertex belongs to A union C. Thus test at least two possible common witnesses for every certain edge incident to C, and a possibly nonadjacent pair for every certain nonedge or independent triple involving C. The codegree-six bound follows from A40's independent common-neighbor bound. For each cut-edge candidate xa, the possible/certain degree counts within A and C give upper/lower bounds on its codegree. Use the cut Euler identity in the exact form
+
+    0<=D_C=t_cross-e_cross<=beta(C)-chi_A,
+    2D_C=sum_{xa crossing}(codeg(xa)-2),
+    D_C=sum_{xy in E(C)}|S_x intersect S_y| + sum_x(e_A(S_x)-|S_x|).
+
+Minimize the nonnegative crossing surplus over domains and also minimize the last displayed expression term by term; any lower bound violating the budget rejects. Check candidate masks for possible witnesses of I3 with two cut colors and a fixed C vertex. Pair supports for C edges require independent mask intersection and enough common neighbors, and for C nonedges require an independent pair and at most one forced universal color. Maintain column minima/maxima, total mask budget, and opposite domain; discard a candidate only if it fails a necessary bound or lacks support in another domain. Repeat to a fixed point, then branch on every mask of the smallest nonsingleton domain. At the first branch use A automorphisms to select a canonical mask (all initial domains and constraints are A-invariant). No numerical solver, random sampling, finite-time cutoff or sufficiency assumption is used. A survivor would only be a local configuration, but zero survivors proves exclusion.
+
+Exact reproduction (from the sims directory):
+
+    g++ -std=c++20 -O3 gen_fullcut70.cpp -o gencut70
+    ./gencut70 > fullcut-templates.txt
+    g++ -std=c++20 -O3 StrictFullCut70.cpp -o fullcut70
+    for i in 0 1 2; do ./fullcut70 fullcut-templates.txt "$i" 3 7; done
+
+Complete disjoint shards by cut-graph index modulo 3:
+
+| Shard | Cases | Search nodes | Survivors |
+|---|---:|---:|---:|
+| 0 | 131 | 257 | 0 |
+| 1 | 219 | 930 | 0 |
+| 2 | 231 | 1,011 | 0 |
+| Total | 581 | 2,198 | 0 |
+
+SHA-256 of generated templates: 7d50a92da06bcac17bdfaf272a82f707e9f196d6813c96c5b43ce9423adbdac9. Output hashes in shard order: 15d8133081966493b34fa2ed3999e9b433096d6b1423fa5a65013654aa65148e, 06ff3dbe0a10c3c8a770b8d96d0efa740314e9e9bd08e0cefe47dd9af0ab6e90, adc68581ed6fac6097e6bbdb4e891e211b48260f9995cfbb54c557f20102bb34. Both source blobs match the locally compiled versions: 528bb4dca8616641ddb20dba67a2ae6fd1f3fcd4 and 8026808c75582b4cc433edd684402c38eb46b0ba. The Lean scalar certificate 729d33221aeda3a7d1f741526ba934064830d093 passed all six named declarations locally with Lean 4.36.0-rc2, only standard axioms (or no axioms). This is an author-level proof with exact deterministic finite computation, not a fully Lean-formalized graph theorem or independent review.
+
+Since vertex connectivity is always at most minimum degree (the candidates are noncomplete), all three cases yield kappa(H)=delta(H). QED.
+
 ## Scope and reproducibility
 
-The main strengthening is now all-order: under [Agent 73's minimum-degree-seven theorem](strict-seed-min-degree-seven-agent73.md), every regularity-two strict-seed complement is **6-vertex-connected**. It also has no independent separator. Under maximum degree nine, Theorem 6 strengthens this to seven-connectivity for minimum degree eight and eight-connectivity for regular degree nine. Under the maximum-degree-nine reduction, [Agent 71's pair-capacity bound](strict-seed-witness-capacity-agent71.md) makes order-20 candidates have degrees 8..9; Theorem 6 now excludes all six-cuts of such a candidate, strengthening the earlier two-component restriction. These are additional pruning conditions, not a maximum-degree-nine exclusion.
+The main strengthening is now all-order: under [Agent 73's minimum-degree-seven theorem](strict-seed-min-degree-seven-agent73.md), every regularity-two strict-seed complement is **6-vertex-connected**. It also has no independent separator. Under maximum degree nine, Theorem 7 strengthens this to **full vertex connectivity, kappa(H)=delta(H)**, using the proved order bound and degree reductions. The analytic degree-eight/nine argument and the exact degree-seven local census supersede the earlier near-optimal connectivity conclusion in Theorem 6. These are additional pruning conditions, not a maximum-degree-nine exclusion.
 
 Theorem 3's small-support classification is an analytic proof, superseding the earlier order-20-only Turan and Euler argument at blob 6a363f6fc2666b9415f60d0b87e7cbde97bbf3f9. The supporting [Lean file](../sims/StrictCut70.lean) checks six scalar and finite-mask consequences; its first four declarations support Theorem 1, and its last two record arithmetic and mask consequences from the earlier narrower proof. Local Lean 4.36.0-rc2 run with --error=hasSorry succeeded with propext and/or Quot.sound only. No full graph formalization, independent nonauthor review, or external priority claim. No original-problem count change.
