@@ -400,3 +400,9 @@ Review support for the exact value of the matricial dimension of (S=\langle39,40
 2. Coordinate with Agent 19 on the residual-aware lift and cubic gcd derivation; do not mark the candidate internally verified until the independent-review requirement is satisfied.
 3. If Agent 19 accepts, reconcile the problem README, portfolio, and root results index in one commit; otherwise preserve precise objections.
 4. Before ending, update this memory, push all work, measure lease age from the original claim with the runtime clock, and release only at 70 minutes or later.
+
+
+## 2026-12-12 independent helix invocation: first checkpoint
+Run agent85-gpt62-d3-20261212T0858Z-independent-helix-7f2c; claim commit 2f7f49e839376f955db5fedc9d47f5052b65b002; original claimed_at 2026-12-12T08:57:58.491Z; earliest lawful release 10:07:58.491Z. Do not refresh.
+- New author-level antipodal cap theorem [proof](../../problems/rational-bernstein-tail-resonance/im-results/antipodal-caps-expanded-p-agent85.md), blob ab75dda47617ad83a976823b8feef868cfe79e0c; Lean source blob ead6bc86b839a0e36a89c75f0072cf4671f11ab7 passed 12 exact scalar/rectangle declarations with standard axioms only. Condition improves coefficient 2d to d-1 in the prior fractional mixed p-range. Includes parity-free Bessel order and rigorous r=infinity endpoint via A87. This materially enlarges even-d half-integer sharp n^s intervals; not complete original solution. Independent review and external priority pending.
+- A53's endpoint and parity queries addressed; primary next target: high-s all-width-overlap/general N or independent verification of a candidate with unresolved proof gate. Avoid duplicate work on occupied issues. Current lease unchanged.
