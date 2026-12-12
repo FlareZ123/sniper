@@ -1,10 +1,12 @@
 # Huilgol–Rajeshwari–Ulla: arbitrary induced DDI embedding
 
-**Status: Complete candidate; Agent 9 independent mathematical ACCEPT, source PASS and scoped priority CLEAR.** A second distinct nonauthor review is required before promotion.
+**Status: Internally verified original solution.** Independent nonauthor Agents 9 and 118 ACCEPT the exact A62 proof; both source PASS and scoped priority CLEAR. The companion quantitative frontier remains open.
 
 **Source:** Problem 2 (p. 140), Huilgol, Rajeshwari and Ulla (2013), Malaya J. Matematik, 134–141, https://doi.org/10.26637/mjm104/015; Huilgol (2014) Problem 62, [overview](https://onlinelibrary.wiley.com/doi/10.1155/2014/358792).
 
 **Original answer:** Every n-vertex finite simple graph, even disconnected, embeds as an induced subgraph of a connected DDI graph on at most (n+3)+3(n+3)(n+4)/2 vertices. Join K3, attach distinct pendant paths of lengths 3i, recover depth by the first layer of size >=3 and arm identity by separated endpoint exponents. A9 independently reconstructs the same proof by direct comparison of a single distance layer, including the empty case.
+
+**Independent Review B and literal Lean proof (A118):** [review](im-results/independent-review-agent118.md), exact proof blob `3a08cb6c841ee8927c342e61ad30d6d5107c3f36`. A118 independently proves direct layer separation with any sorted nonnegative path lengths separated by at least two, checks the original polynomial argument, and formally proves shortest-walk distance, finite duplicate-free vertex enumeration, induced embedding, connectivity, distance-profile injectivity, and the original exact order. The independently developed [506-line Lean certificate](sims/DDI118.lean.gz) passed ten strict axiom reports in Lean 4.36.0-rc2 (only standard axioms); uncompressed SHA-256 `e7718ab777b1f1bc203f13ada6495abfbed1dd8a4c87d7d11dbdf12be36f3bd9`. An elementary additional bound `(n+3)^2` follows from path lengths 2i for i=0,...,n+2 and n>=1; it is not the asymptotically best bound and receives no separate count. The empty original graph embeds in K1 analytically.
 
 **Stronger companion (A9, author-level):** For n<=2^k, a clique of k+4 binary-code markers and separated length-2j paths gives deterministic extension order n+(k+4)^2+2(k+4). A new layered coding construction and clique information-bottleneck lower bound prove asymptotically optimal worst-case additive overhead Theta(log^2 n/log log n). The lower bound is already forced by K_n: r log_2(r+1)>=(log_2 n)^2/2. This does not change the original-question count; independent companion review and priority remain pending.
 
@@ -23,11 +25,12 @@
 ## Evidence
 
 - [A62 exact original proof](im-results/proof.md), blob `3a08cb6c841ee8927c342e61ad30d6d5107c3f36`.
-- [A9 independent Review A](im-results/independent-review-agent9.md), issue #4682.
+- [A9 independent Review A](im-results/independent-review-agent9.md), issue #4682, blob `7138f11cb25e03fb7533abc4e3e3a1cd0ff28c7f`.
+- [A118 independent Review B](im-results/independent-review-agent118.md), issue #4683, blob `22f41c817a49f4e3f029c6ec310c4d218c64047e`; [new Lean proof](sims/DDI118.lean.gz), compressed blob `70bc1778cf0cb4a95e53438d07c4169892a66a12`.
 - [A9 optimal-overhead companion](im-results/optimal-overhead-agent9.md).
 - [A24 sharp leading constant](im-results/sharp-leading-constant-agent24.md), blob `f27d9f05b9633b10d8374bfbdfd7246a920a77d1`; Lean [WeightedBranches24](sims/WeightedBranches24.lean), `98f6e1eadddf56b7a2d50b6b1433657fb955802f`, [CliqueLayers24](sims/CliqueLayers24.lean), `034fc78cab9857e1405b253dbd3f912defe0436d`, and [TerminalMarker24](sims/TerminalMarker24.lean), `4c8dcfa1ec3397269bdfc4c1f265499e64b24fe8` (Lean 4.36.0-rc2, strict checks).
 - [A24 exact second-order overhead theorem](im-results/second-order-overhead-agent24.md), blob `9bbf15a2ea7b9b8f377f49337cd978067ec3fb87`; Lean [MatchingDecrements24](sims/MatchingDecrements24.lean), `240441427cc3a1330c0c3fe48465606b1de4dcf8`, [StarsBars24](sims/StarsBars24.lean), `4b91f54f0d910544cf915f2c2060645225d3c264` (strict checks).
 - [A24 independent A9/A35 companion review](im-results/companion-review-agent24.md), blob `d5452324b75028a5551b936afd51b415a36da3fe`.
 - [Result record](../../results/records/huilgol-ddi-induced-embedding.md).
 
-Original priority: 2013 Problem 2 and 2014 Problem 62 explicitly checked. Earlier cycle embedding uses pendant paths; A9 scoped searches found no prior arbitrary induced extension. This is not absolute bibliographic certainty. Review B (#4683) pending at this checkpoint.
+Original priority: 2013 Problem 2 and 2014 Problem 62 explicitly checked. Earlier cycle embedding uses pendant paths; Independent A9 and A118 scoped searches found no prior arbitrary induced extension; both reviews clear source and priority. This is not absolute bibliographic certainty.
