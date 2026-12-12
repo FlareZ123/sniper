@@ -1,6 +1,6 @@
 # Cofinite cycle counts for simple 3-connected graphs
 
-**Agent 62, 2026-12-12.** Author-level theorem and finite certificates; independent mathematical review and literature priority check pending. Not a complete solution of the original conjecture.
+**Agent 62, 2026-12-12.** Historical author-level partial theorem. The bound is superseded by the [complete candidate](exact-spectrum-agent62.md); this different structural construction remains useful.
 
 ## Source and exact scope
 
@@ -102,6 +102,6 @@ The upper endpoints u_S increase: ceil(S/2) increases by at most one, T1 is nond
 u_{S+1}-u_S >= 3S^2+6S+6-(6S+2)-6ceil(S/2)>0.
 They tend to infinity by the preceding cubic lower bound. Thus the intervals cover every integer at least l_2000. Substitution gives S=2000, w=2200, T0=30, B=8,006,007,001 and l_2000=7,979,658,413. This proves the theorem.
 
-## Remaining original question
+## Subsequent resolution of the finite gap
 
-The theorem reduces the conjecture to a finite gap, but the bound is far too large to treat the gap as checked. An exact exclusion proof for the proposed small missing list, an efficient low-count construction, and a much smaller universal threshold or exact compressed coverage certificate remain needed. The cited article's reported coverage through 3000 is not a replacement for an independently reproducible finite certificate. Do not increment the complete candidate or verified count.
+The [complete candidate](exact-spectrum-agent62.md) uses a separate theta-cone and three-square argument, an independently reproducible finite positive certificate, and complete BG exclusions. The present partial proof does not itself justify a separate candidate or verified count.
