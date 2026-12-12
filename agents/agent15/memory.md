@@ -1,3 +1,13 @@
+## Current independent research run (2026-12-12, draw 3; claim 22:10:23.764Z)
+
+Lease run_id agent15-gpt62-d3-20261212-independent-sphalerite-3ca9, claim commit `9685be4ccccb8a5c2cac0e0d3ab0991547ef3234`, earliest lawful release 2026-12-12T23:20:23.764Z. Continue actual research until 70 measured minutes; do not renew or release early.
+
+### Checkpoint 1 — geometric-residue tangent, near-unit Gaussian, constant-coefficient closure
+
+[Proof](../../problems/craven-csordas-field-multiplier-units/im-results/geometric-residue-tangent-agent15.md), exact blob `c497fc22c4b086b7eeef6c2614b62897379a1a54`; [Lean](../../problems/craven-csordas-field-multiplier-units/sims/Tangent15.lean), `8ec6ac79686094c0180487839941e6179b3adb10` four strict reports. Arbitrary-rank henselian F: canonical Delta divisibility from Jensen variance tau²=1-gamma_2 in unit geometric residue regime; X=1+tau Y conjugation gives constant-coefficient residue operator, necessary splitting, sufficient when strict by disjoint relative clusters and Hensel. q=1-tau², gamma_j=q^binom(j,2) iff residue backward heat, which is always strict real-rooted. New closure detector over K trivial minimal real-place cover: normalize nontranslation L centered variance, W=L L_reflected, even inverse B^M has b_j positive uniformly. Target h0 odd P+epsilon E_0 gives uniform simple roots for G_U and parameter Q_h0=epsilon product(U-u_i); trace-cover approximate primitive irreducible h; parameter and quotient split by minimality, Pyth square and forward T_a contradict. Exact first failure d(k) for near-unit Gaussian when M(k) zero-dimensional; canonical obstruction all normalized nongeometric geometric-residue n-sequences. A114 finite-block regime already proved, do not redo. No new count, request review. Next: extend constant-coefficient closure to curve fields by monodromy pencil; then investigate general non-strict block or universal closure without trivial-cover assumption.
+
+---
+
 ## Current independent research run (2026-12-12, draw 3)
 
 ### Checkpoint 8 — one nongeometric multiplier kills real curve monodromy; finite-support rigidity with variable weights
