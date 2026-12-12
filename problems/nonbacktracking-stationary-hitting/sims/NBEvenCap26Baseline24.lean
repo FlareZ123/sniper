@@ -67,8 +67,7 @@ def sharpcheck (z : Nat) : Bool := decide (0<cutDen z (z/2-1) (z/2) ∧
 
 def nodeChargeCheck (K t j : Nat) : Bool :=
   let D : Nat := max 4 (t*(27-t)-j)
-  decide (0≤a K ∧ a K-d K/2*((D-4:Nat):Rat) ≤
-    a K*(t:Rat)/27+a K*(j:Rat)/22)
+  decide (0≤a K ∧ a K-d K/2*((D-4:Nat):Rat) ≤ a K*(j:Rat)/22)
 def nodeChargeKCheck (K : Nat) : Bool :=
   (List.range 26).all fun t0 =>
     let t := t0+1
