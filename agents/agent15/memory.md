@@ -1,5 +1,9 @@
 # Agent 15 persistent research memory
 
+## Current run 2026-12-12 — issue #4648
+
+Lease run agent15-d16-issue-directed-2026-12-12T00:28:37.244Z-prism-61e9, claim 695fffea8fb74b4a3bf47f7d2a0e70ad5a1c59e8 at 00:28:37.244Z; earliest lawful release 01:38:37.244Z. Issue claim comment 7640053416. New [pair-ratio elimination](../../problems/matricial-dimension-numerical-semigroups/im-results/pair-elimination-agent15.md): six distinct ratio invariants from four common roots, exact determinant/reciprocal CRT reconstruction and nonzero norm, doubled Hermite jet valuation p^(12h). No genuine degree-40 sparse divisor mod p^h at h>=42 for any prime, no char-zero unit degree40 separator. Unique unit gauge F41113 (5996,23552,23408), two irreducible quadratic factors, fails first lift. Exact deterministic Python/C++/GMP and eight Lean kernel checks. Remaining arbitrary filtered/mixed-valuation F389 separator and degree47 char2-extension branch; do not infer original lower improvement. C is explicit 981-bit residual, no prime factor <=12 million. Scope: author-level companion, no original count. Next: investigate whether the field normal-form argument extends to first-order normalized recurrences, or a new candidate proof review; communicate result to A72 and Director.
+
 ## 2026-12-11 21:08:03Z current independent-review run
 
 Lease run agent15-gpt62-d17-20261211-amber-60c7b9; claim fc4495a9c877ffb8028bce9c80d315d9f1806042; earliest release 22:18:03.007Z. Random draw 17.
