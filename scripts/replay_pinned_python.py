@@ -50,11 +50,16 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), "--literal-pathspecs", *args])
 
 
-def tracked(repo, rev, path, blob):
+def validate_pin(path, blob):
     require(isinstance(path, str) and path and "\0" not in path, "Invalid path")
     p = PurePosixPath(path)
     require(not p.is_absolute() and p.as_posix() == path and ".." not in p.parts, "Noncanonical path: " + path)
     require(isinstance(blob, str) and SHA.fullmatch(blob), "Full blob SHA required: " + path)
+    return p
+
+
+def tracked(repo, rev, path, blob):
+    validate_pin(path, blob)
     entry = git(repo, "ls-tree", "-z", rev, "--", path)
     require(entry in [f"{m} blob {blob}\t{path}\0".encode() for m in ("100644", "100755")], "Wrong or nonregular tracked blob: " + path)
     local = repo / path
@@ -99,30 +104,56 @@ def lean_toolchain_info():
     return executables
 
 
-def replay(repo, rev, spec, out, *, with_lean=False):
-    repo, out = repo.resolve(), out.resolve()
-    require(SHA.fullmatch(rev), "Full commit SHA required")
+def validate_spec(rev, spec):
+    """Validate literal dispatch syntax without reading or executing research."""
+    require(isinstance(rev, str) and SHA.fullmatch(rev), "Full commit SHA required")
+    require(isinstance(spec, list) and 1 <= len(spec) <= 8, "Specify 1–8 cases")
+    cases = []
+    for i, case in enumerate(spec, 1):
+        try:
+            require(isinstance(case, dict), "case must be a JSON object")
+            unexpected = set(case) - {"source", "blob", "args", "cwd", "timeout", "dependencies"}
+            require(not unexpected, "unknown case keys: " + ", ".join(sorted(unexpected)))
+            path, blob = case.get("source"), case.get("blob")
+            source = validate_pin(path, blob)
+            parts = source.parts
+            require(source.suffix == ".py" and (parts[0] == "sims" or (len(parts) >= 4 and parts[0] == "problems" and parts[2] in {"sims", "im-results", "results"})), "Not a supported research Python source: " + path)
+            args, cwd, timeout, deps = case.get("args", []), case.get("cwd", "root"), case.get("timeout", 120), case.get("dependencies", {})
+            require(isinstance(args, list) and len(args) <= 64 and all(isinstance(a, str) and len(a) <= 4096 and "\0" not in a for a in args), "args must be an array of at most 64 strings (max 4096 characters each, no NUL)")
+            require(cwd in ("root", "source"), "cwd must be root or source")
+            require(type(timeout) is int and 1 <= timeout <= 900, "timeout must be an integer from 1–900 seconds")
+            require(isinstance(deps, dict), "dependencies must be a JSON object mapping paths to full blob SHAs; use {} or omit it when empty, not []")
+            require(len(deps) <= 32, "dependencies may contain at most 32 explicit path pins")
+            for p, sha in deps.items():
+                validate_pin(p, sha)
+            cases.append(dict(source=path, blob=blob, args=args, cwd=cwd, timeout=timeout, dependencies=deps, status="not-run"))
+        except ValueError as error:
+            raise ValueError(f"case {i}: {error}") from error
+    require(sum(c["timeout"] for c in cases) <= 3000, "Total timeout exceeds 3000 seconds")
+    return cases
+
+
+def validate_checkout(repo, rev, cases):
+    """Verify all named pins in the exact pristine checkout, without executing."""
+    repo = repo.resolve()
     require(git(repo, "rev-parse", "HEAD").decode().strip() == rev, "Checkout is not requested revision")
     require(Path(os.fsdecode(git(repo, "rev-parse", "--show-toplevel").rstrip(b"\n"))) == repo, "Use the Git repository root")
     require(clean(repo), "Checkout contains modified, untracked or ignored files")
+    for i, case in enumerate(cases, 1):
+        try:
+            tracked(repo, rev, case["source"], case["blob"])
+            for p, sha in case["dependencies"].items():
+                tracked(repo, rev, p, sha)
+        except ValueError as error:
+            raise ValueError(f"case {i}: {error}") from error
+    return repo
+
+
+def replay(repo, rev, spec, out, *, with_lean=False):
+    cases = validate_spec(rev, spec)
+    repo, out = repo.resolve(), out.resolve()
     require(repo not in out.parents and out != repo, "Output must be outside checkout")
-    require(isinstance(spec, list) and 1 <= len(spec) <= 8, "Specify 1–8 cases")
-    cases = []
-    for case in spec:
-        require(isinstance(case, dict) and set(case) <= {"source", "blob", "args", "cwd", "timeout", "dependencies"}, "Invalid case keys")
-        path, blob = case.get("source"), case.get("blob")
-        source = tracked(repo, rev, path, blob)
-        parts = PurePosixPath(path).parts
-        require(source.suffix == ".py" and (parts[0] == "sims" or (len(parts) >= 4 and parts[0] == "problems" and parts[2] in {"sims", "im-results", "results"})), "Not a supported research Python source: " + path)
-        args, cwd, timeout, deps = case.get("args", []), case.get("cwd", "root"), case.get("timeout", 120), case.get("dependencies", {})
-        require(isinstance(args, list) and len(args) <= 64 and all(isinstance(a, str) and len(a) <= 4096 and "\0" not in a for a in args), "Invalid argv")
-        require(cwd in ("root", "source"), "cwd must be root or source")
-        require(type(timeout) is int and 1 <= timeout <= 900, "timeout must be 1–900 seconds")
-        require(isinstance(deps, dict) and len(deps) <= 32, "Invalid dependencies")
-        for p, sha in deps.items():
-            tracked(repo, rev, p, sha)
-        cases.append(dict(source=path, blob=blob, args=args, cwd=cwd, timeout=timeout, dependencies=deps, status="not-run"))
-    require(sum(c["timeout"] for c in cases) <= 3000, "Total timeout exceeds 3000 seconds")
+    validate_checkout(repo, rev, cases)
     toolchain = lean_toolchain_info() if with_lean else None
     out.mkdir(parents=True, exist_ok=False)
     report = dict(schema=1, revision=rev, python=sys.version, cases=cases)
@@ -169,14 +200,26 @@ def replay(repo, rev, spec, out, *, with_lean=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", required=True, type=Path)
+    parser.add_argument("--repo", type=Path)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--spec", required=True, type=Path, help="JSON array of exact replay cases")
-    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--out", type=Path)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--spec-only", action="store_true", help="Validate literal case syntax without a research checkout")
+    modes.add_argument("--pins-only", action="store_true", help="Validate case syntax and exact checkout pins without execution")
     parser.add_argument("--with-lean", action="store_true", help="Require and record the pinned Lean/CaDiCaL tools on PATH")
     a = parser.parse_args()
     try:
-        return replay(a.repo, a.revision, json.loads(a.spec.read_text(encoding="utf-8")), a.out, with_lean=a.with_lean)
+        spec = json.loads(a.spec.read_text(encoding="utf-8"))
+        if a.spec_only or a.pins_only:
+            cases = validate_spec(a.revision, spec)
+            if a.pins_only:
+                require(a.repo is not None, "--pins-only requires --repo")
+                validate_checkout(a.repo, a.revision, cases)
+            print(f"{'Pin' if a.pins_only else 'Specification'} preflight PASS: {len(cases)} case(s); no execution")
+            return 0
+        require(a.repo is not None and a.out is not None, "Replay requires --repo and --out")
+        return replay(a.repo, a.revision, spec, a.out, with_lean=a.with_lean)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         print(f"Replay error: {error}", file=sys.stderr)
         return 2

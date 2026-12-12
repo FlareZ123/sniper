@@ -8,7 +8,8 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
-from replay_pinned_python import FAILURE_TAIL_BYTES, failure_log_tail, replay, show_failure_log
+from replay_pinned_python import (FAILURE_TAIL_BYTES, failure_log_tail, replay, show_failure_log,
+                                  validate_spec, validate_checkout)
 
 
 class ReplayTests(unittest.TestCase):
@@ -140,6 +141,52 @@ class ReplayTests(unittest.TestCase):
         with patch.dict(os.environ, {'PATH': self.fake_toolchain(split=True)}):
             with self.assertRaisesRegex(ValueError, 'same distribution'):
                 replay(self.repo, self.rev, [self.case('fail.py')], self.out, with_lean=True)
+        self.assertFalse(self.out.exists())
+
+    def test_spec_preflight_reports_exact_case_and_field(self):
+        good = self.case('good.py')
+        for bad, diagnostic in [
+            (self.case('fail.py', dependencies=[]), r'case 2: dependencies must be a JSON object'),
+            (self.case('fail.py', timeout=901), r'case 2: timeout must be an integer'),
+            (self.case('fail.py', timeout=True), r'case 2: timeout must be an integer'),
+            (self.case('fail.py', dependencies={'sims/data.txt': 'TODO'}), r'case 2: Full blob SHA required: sims/data.txt'),
+            (self.case('fail.py', args='--flag'), r'case 2: args must be an array'),
+            (self.case('fail.py', typo=1), r'case 2: unknown case keys: typo'),
+            (dict(good, source='../good.py'), r'case 2: Noncanonical path'),
+            (dict(good, source='scripts/controller.py'), r'case 2: Not a supported research'),
+        ]:
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, diagnostic):
+                validate_spec(self.rev, [good, bad])
+        with self.assertRaisesRegex(ValueError, 'Total timeout'):
+            validate_spec(self.rev, [dict(good, timeout=900)] * 4)
+        self.assertEqual(validate_spec(self.rev, [good])[0]['dependencies'], {})
+        self.assertFalse(self.out.exists())
+
+    def test_pin_preflight_checks_exact_checkout_without_execution(self):
+        # The source would deliberately fail if executed.
+        good = self.case('fail.py', dependencies={'sims/data.txt': self.git('rev-parse', 'HEAD:sims/data.txt')})
+        cases = validate_spec(self.rev, [good])
+        self.assertEqual(validate_checkout(self.repo, self.rev, cases), self.repo)
+        self.assertEqual(cases[0]['status'], 'not-run')
+        self.assertFalse(self.out.exists())
+        wrong = self.case('fail.py', dependencies={'sims/data.txt': '0'*40})
+        with self.assertRaisesRegex(ValueError, 'case 2: Wrong or nonregular tracked blob: sims/data.txt'):
+            validate_checkout(self.repo, self.rev, validate_spec(self.rev, [good, wrong]))
+
+    def test_cli_preflight_without_checkout(self):
+        spec = self.base / 'cases.json'
+        spec.write_text(json.dumps([self.case('fail.py')]))
+        script = Path(__file__).with_name('replay_pinned_python.py')
+        cmd = [os.sys.executable, '-B', str(script), '--revision', self.rev, '--spec', str(spec)]
+        spec_check = subprocess.run(cmd + ['--spec-only'], capture_output=True, text=True)
+        self.assertEqual(spec_check.returncode, 0, spec_check.stderr)
+        self.assertIn('no execution', spec_check.stdout)
+        pin_check = subprocess.run(cmd + ['--pins-only', '--repo', str(self.repo)], capture_output=True, text=True)
+        self.assertEqual(pin_check.returncode, 0, pin_check.stderr)
+        spec.write_text(json.dumps([self.case('fail.py', dependencies=[])]))
+        bad = subprocess.run(cmd + ['--spec-only'], capture_output=True, text=True)
+        self.assertEqual(bad.returncode, 2)
+        self.assertIn('case 1: dependencies must be a JSON object', bad.stderr)
         self.assertFalse(self.out.exists())
 
     def test_preflight_bad_pin_and_symlink(self):
