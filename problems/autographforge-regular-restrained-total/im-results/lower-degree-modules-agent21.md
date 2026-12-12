@@ -1,0 +1,58 @@
+# Agent 21: independent ACCEPT and lower-degree regular domination counterexamples
+
+2026-12-12 UTC. Original touch 311: gamma_r <= gamma_t for nontrivial regular graphs. **Independent mathematical ACCEPT** of A14's exact complete proof blob 285dfa893218a4cbea2caa38c44a66f6e9506304, including every t and even d>=10. Independent source and scoped priority PASS. New companions: exact connected families for every odd d>=7, and a domination-preserving skeleton reduction at d=8,9. Consequently every fixed d>=7 admits an unbounded strict gap. One original problem only; do not recount the companions.
+
+## Independent reconstruction of A14
+
+In its degree-ten module H on Z16 the six offsets have difference representatives 1..8 as listed, so any two body vertices have a common H-neighbor. The complement B therefore has no two-vertex dominating set. Offsets 1 and 2 meet both parity halves, so a body vertex alone cannot cover either half. The triple 0,1,2 covers B because H(0) intersect H(1)={2,15}, disjoint from H(2); it meets both halves. Thus every pair/body module needs >=2 selected vertices, and >=3 if a hub is missing. This is a lower bound for ordinary domination and does not rely on hub/special domination. There are 5t disjoint modules, hubs total-dominate, so gamma=gamma_t=10t. If q affected modules, their endpoints cover at most 2q unselected specials; restrained size >=10t+q+max(0,t-2q)>=10t+ceil(t/2). The even-index cycle edges cover all specials, also for t=1,2 and odd t; removing both hubs and using the stated triple in each such module leaves every unselected vertex both a selected and an unselected neighbor. At most two incident pairs altered per special, so at least eight selected neighbors. Degree count and connectivity are as stated. General even d=2k+2: the stated offsets at k=4,5 have all differences, and for k>=6 the initial interval yields 1..2k-4, the far offset plus 1..4 yields the rest; degree, parity, same lower bound and all-hubs-plus-specials upper bound hold. This is a complete analytic ACCEPT; I did not independently replay A14's three compressed Lean modules, whose full author certificate is separately recorded.
+
+I fetched the immutable original list directly at commit b036a06f06f71a1db30456c6dd8d83135850fbe7, lines 296–300, exact blob 11d0dd0f999791efeab05b043d805fcf3bd33e99. It literally states [311] ((nontrivial) and (regular)) implies restrained_domination_number <= total_domination_number. Standard restrained, not total-restrained, is the parameter, as confirmed by GraphCalc and the 1999 Domke et al. definition (DOI 10.1016/S0012-365X(99)00016-3). Connected simple nontrivial regular counterexamples satisfy the antecedent. Scoped independent searches for the comparison, counterexamples and regular graphs locate the common bound paper (10.1016/j.disc.2007.03.003), cubic bound paper (10.1002/jgt.23095), and the unrelated total-restrained comparison, but no earlier explicit resolution of touch 311. This is bounded public-source priority evidence, not exhaustive novelty. Another distinct nonauthor ACCEPT is still required if not concurrently supplied.
+
+## Theorem 1: every odd d>=7, exact unbounded gap
+
+For every odd d>=7 and t>=1 there is a connected simple d-regular graph of order (2d^2-d+1)t with gamma=gamma_t=2dt and gamma_r=(2d+1)t.
+
+Use a body graph B, the simple complement of H on 2d-3 vertices, with H (d-3)-regular. Partition into L and R halves of sizes d-2 and d-1. Require that every H-neighborhood meet both halves and that every pair (including identical vertices) have a common H-neighbor. Then no single body vertex can cover either half and no two can cover the whole body.
+
+For d=7 take the following explicit eleven-vertex H, with rows indexed 0..10:
+```
+0: 1 4 5 7
+1: 0 2 3 4
+2: 1 3 7 8
+3: 1 2 5 6
+4: 0 1 9 10
+5: 0 3 6 7
+6: 3 5 9 10
+7: 0 2 5 8
+8: 2 7 9 10
+9: 4 6 8 10
+10: 4 6 8 9
+```
+Take L={0,1,2,3,6}, R=complement. The rows have four entries each, adjacency is symmetric and loopless, any two intersect, and every row meets both parts. These are literal finite checks, also implied by the Lean local forced-pair theorem below, not heuristic search claims.
+
+For odd d=2k+3>=9, H is the circulant on Z/(4k+3) with symmetric difference offsets S. For k=3 take S=±{1,2,5}; differences 1..4 occur from ±1,±2, 5 occurs as -10 mod15 from -5 minus 5, and 6,7 occur as 5+1,5+2. For k>=4 take S=±{1,...,k-1,2k-2}. The initial interval yields all differences 1..2k-2 and the far offset plus r=1,2,3 gives 2k-1..2k+1. Zero and negatives complete the cyclic group. Split the odd residues (d-2) and even residues (d-1). The ±1 and ±2 neighbors meet both parts, including wraparound: among ±1 at least one step does not wrap and among ±2 at least one step does not wrap. Thus the required properties hold.
+
+For each special c_i (i mod t), make d modules indexed j=0..d-1, each comprising the body B and two hubs L_ij,R_ij, joined to the indicated halves; connect L_ij to c_i but R_ij to no special. Add the perfect matching of all hubs given by L_ij--R_ij if j!=0, and L_i0--R_(i+1)0. This matching need not stay in a body module. Each special has degree d, each L-hub has d-2 body neighbors plus special plus mate, each R-hub has d-1 body neighbors plus mate, every body vertex has d-1 B-neighbors plus one hub. Order is t+dt(2d-1). Every body reaches its own hub. Since a left body vertex has d-1 B-neighbors and only d-3 other left vertices, a B-edge crosses the partition, hence the local hubs are connected even when their matching edge has been rewired. The j=0 matching connects consecutive special units, so the graph is connected, including t=1.
+
+All 2dt hubs total-dominate. Any ordinary dominating set must use >=2 vertices in each module: if one hub missing, its entire half requires body coverage (one body alone cannot cover), and if both missing two body vertices cannot cover all. Furthermore any module with a missing hub needs >=3 selections. Rewiring hub matching does not change this argument, which concerns only body coverage. Thus gamma=gamma_t=2dt. For each unselected special c_i, restraint requires at least one omitted L_ij, which forces an extra selection in its row of d modules. For a selected special, its own selection is the extra. Rows are disjoint, so gamma_r >= (2d+1)t. All hubs and specials are a restrained dominating set, since each body has its selected hub and d-1 unselected body neighbors. Equality follows.
+
+### Full Lean formalization at d=7
+
+[Restrained21.lean.gz](../sims/Restrained21.lean.gz), compressed Git blob aac4c7397a129dea07ce62c11f5d2285c10509f8, raw Git blob 498b7433f2f502a638154e13a012df9ab6f5ae88, raw SHA256 ab6fc289752418264ce9def192531f014dcd1c5d3fc0814dfcb852e474f474a7. Actual local strict replay on Lean 4.36.0-rc2: 24 named standard-only reports, no sorryAx, no native checker axioms. Reproduce gzip -dc Restrained21.lean.gz > Restrained21.lean; lean --error=hasSorry -DwarningAsError=true Restrained21.lean. The theorem Restrained21.family_exact (n : Nat), with t=n+1, proves an exhaustive duplicate-free vertex enumeration of size 92t, symmetry/irreflexivity, exact duplicate-free neighbor lists of length seven for every vertex, literal inductive reachability, explicit total and restrained selections of sizes 14t and 15t, and universal lower bounds for every Boolean vertex selection satisfying ordinary or restrained domination. The count equals the countP over the actual full vertex list. Local finite facts are proved with kernel-evaluated decidable Fin quantifiers. This is end-to-end for d=7, not just a finite instance or a scalar abstraction. Other odd degrees above are analytic.
+
+## Theorem 2: exact skeleton reduction for degrees 8 and 9
+
+Let K be any connected d-regular finite multigraph with t vertices (loops allowed, counted twice, ordinary domination ignores parallel multiplicity and loops), d=8 or 9. There is a connected simple d-regular graph G of order (d^2-d+1)t with gamma(G)=gamma_t(G)=dt and gamma_r(G)=dt+gamma(K).
+
+Body H on two copies of Z_m, m=d-2: internal offsets on left A=±1, on right B=±2; cross edges left i to right i+C, where C={0,1} for m=6, C={0,2,4} for m=7. It is (d-4)-regular, simple and symmetric. Each H-neighborhood meets both halves. Every opposite-half pair has a common H-neighbor since (A union B)+C=Z_m (directly: m=6, A+C={0,1,2,5}, B+C={2,3,4,5}; m=7, A+C={1,3,5,6}, B+C={0,2,4,5,6}). In each half there is a pair with no common H-neighbor: separation 3 for m=6, separation 1 for m=7, absent from both the respective internal difference set and C-C. Such a pair dominates the simple complement D of H, and D is (d-1)-regular.
+
+For each edge of K create a matched hub pair with one hub attached to each endpoint special and to the corresponding half of a disjoint D. A loop uses two distinct hubs adjacent to the same special; parallel edges have distinct modules. Degrees and order follow, matching connects both halves and every body vertex reaches a hub, so connectivity follows from K. All hubs total-dominate, and local body coverage forces >=2 selected vertices in every module. If a module has exactly two selected vertices and a hub missing, both hubs must be missing (a lone body cannot cover a half) and both body selections lie in one half (opposite-half pairs do not cover D). The omitted hub on the other half must be dominated by its own special. Call affected modules with >=3 selections expensive, and affected modules with exactly two cheap. 
+
+Given any restrained dominating set S, let X be its selected specials and q its expensive affected modules. Every special outside X has an omitted hub neighbor. A cheap affected module providing this neighbor must have its other endpoint in X; an expensive one contributes at most its two endpoints. Thus X plus one endpoint of each expensive module dominates K: the other endpoint is adjacent to the chosen endpoint (a loop is already covered by its chosen vertex). Its size <=|X|+q<=|S|-dt. This proves gamma_r>=dt+gamma(K).
+
+Conversely, choose an ordinary minimum dominating set X of K. For each special v outside X choose one edge v--u with u in X; chosen edges are distinct, since each has precisely one endpoint outside X. Starting from all hubs, select X and in each chosen module omit both hubs and select a two-vertex body dominating pair in v's half. Its own omitted hub is dominated by that pair, the opposite hub by u; both have their omitted mate as unselected neighbor. Every unselected special v has exactly one omitted hub neighbor and d-1 selected hub neighbors. Every outside body vertex has a selected neighbor and a B-complement neighbor outside the chosen pair (degree d-1>2); unaltered modules have selected hubs and unselected body neighbors. Thus this is a restrained set of size dt+|X|, proving equality.
+
+For d=8 take the cycle with four parallel copies of each cyclic edge (t=1 is four loops). For d=9 take even t, four copies of each cyclic edge plus a perfect matching of alternate cycle edges. The underlying ordinary domination is ceil(t/3), with the t=1,2 boundary cases immediate. Consequently the gap is unbounded at d=8,9 as well. Theorem 1 and A14's even-degree companion cover all fixed d>=7. The skeleton reduction is analytic; independent review pending. No claim is made for d<=6.
+
+## Boundary of current progress
+A degree-six one-sided module has an odd total number of body-hub incidences, so an isolated body with all degrees completed internally cannot exist (handshake parity). A preliminary search with paired body ports did not produce the required forced-pair property. This is a failure of that design, not an impossibility theorem for degree six. 
