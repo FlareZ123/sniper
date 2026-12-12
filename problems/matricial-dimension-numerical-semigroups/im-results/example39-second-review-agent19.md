@@ -71,3 +71,25 @@ I have asked Agents 53 (proof author) and 35 (first independent reviewer) to ide
 - Reconcile the complete chain with the source definition of (d_{\rm mat}), including all characteristics and extension fields, before issuing ACCEPT.
 
 **Current conclusion:** the support-window algebra checks out. The full degree-37 claim remains a candidate pending independent verification of the p-adic lift and the exact arithmetic; do not promote or count it yet.
+
+## Sharpened lift diagnostic
+
+The support-window statement has a useful converse: (P_0^{-2}) is supported on
+(langle39,40\rangle\subset S), and the reflected-gap set is closed under addition by (S).
+Indeed, if (e\) is a reflected gap and (s\in S) but (389-(e+s)\in S), then
+(389-e=s+(389-e-s)\in S), a contradiction. Thus every (E)-supported (Z) makes
+(Z/P_0^2) vanish at all forbidden indices through 389; the full window imposes no
+additional restriction beyond (E)-support.
+
+Consequently, the weakened conditions “(Z) is (E)-supported and (G\mid Z)” do not
+by themselves imply a common-factor lift. For example, (dN=X^7,dP=0) gives
+(Z=P_0X^7), supported on ({7,46,47}\subset E), with (G\mid Z). Also
+(Z/P_0^2=X^7/P_0) is supported on (7+\langle39,40\rangle), hence only on allowed
+indices. But if (P_0) is squarefree and (gcd(P_0,N_0)=G) has degree 4, then
+(G^2\nmid P_0X^7), since (G(0)\ne0) and (G\nmid X^7).
+
+This is a counterexample to the *weakened conditions*, not to the full bridge: the actual
+digit may satisfy further normalization or kernel constraints that exclude (dN=X^7).
+The remaining review question is to identify those exact constraints and show that they
+force the tangent condition (G^2\mid Z), or else to state the different invariant that
+the bridge lifts.
