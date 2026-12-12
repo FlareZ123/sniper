@@ -58,8 +58,9 @@ def global_except_single(n,b,A,s,t):
                 assert E.spectrum(n,b,t,A,(d,l,h)),(d,l,h)
     return True
 
-def verify35():
-    n,b,A=35,9,11;s=global_pair_lower(n,b,A);assert s==3
+def verify_order(n):
+    assert n in (34,35)
+    b,A=9,11;s=global_pair_lower(n,b,A);assert s==3
     for t in range(1,b+1):
         if B.gb3(n,0,t,b,A) or B.gb3(n-t,t,b-t,b-t,A):continue
         if U.interleave(n,b,(max(s+1,t-1),max(s,t-2)),A,t) is not None:continue
@@ -80,5 +81,7 @@ def verify35():
                 assert star_spectrum(M,b,A,(d,l),Lg),(d,l)
                 print("PASS residual",d,l,flush=True)
             E.clear()
-    print("PASS n35 b9; cutoff 35")
-if __name__=="__main__":verify35()
+    print("PASS b9",n)
+def verify35():return verify_order(35)
+if __name__=="__main__":
+    for n in (34,35):verify_order(n)
