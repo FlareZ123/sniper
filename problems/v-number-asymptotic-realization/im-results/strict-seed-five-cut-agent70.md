@@ -89,8 +89,39 @@ If |Q|>=2, no q can be universal to C. Indeed any other q' has a nonempty neighb
 
 If A is any separator of size s with delta(H)>=s+2 and H-A has k>=2 components, then H[A] has at most floor(k/(k-1)) simplicial vertices (a vertex is simplicial when its neighborhood in H[A] is a clique, including the empty or singleton case). If a simplicial q is missed by vertices of two different components, I3 on them and q needs an independent pair in N_A(q), impossible. Hence each simplicial color is universal to at least k-1 components. Every component has an internal cycle and at most one universal cut color by the forest property, so double counting gives (k-1)*#simplicial<=k. For a forest cut with s>=3 this forces a single path (two leaves) and exactly two components, with the path endpoints universal to opposite components; otherwise the forest has at least three simplicial vertices.
 
+## Theorem 6 (seven- and eight-connectivity at degree cap nine)
+
+If 8<=delta(H)<=Delta(H)<=9, then H is 7-vertex-connected. If H is 9-regular, it is 8-vertex-connected. Together with Theorem 3, at degree cap nine the vertex connectivity is at least the minimum degree minus one. No ambient-order restriction is needed.
+
+Proof. Induct on the two values d=8,9, where the minimum degree is at least d and maximum degree at most nine. Put s=d-2. At the d=8 stage, H is already 6-connected by Theorem 3; at d=9 it is 7-connected by the first stage. Thus it suffices to rule out a separating s-set A, and each component of H-A must attach to every color of A (otherwise its external neighborhood is a smaller separator). Write a=e(A), M for the total crossing edges, and k for the number of components.
+
+Every component has an internal cycle by its internal minimum degree at least two. Theorem 1 supplies in every component a vertex with at most s-2 cut neighbors, hence internal degree at least d-(s-2)=4. Every component has at least five vertices. If k>=3, Corollary 2 gives at least four cut neighbors per outside vertex, so M>=60. But Corollary 5 implies at most one simplicial cut color, hence at least s-1 cut vertices have degree at least two within A, giving a>=s-1 and M<=9s-2a<=7s+2<=51. Contradiction.
+
+Hence k=2, with component sizes 5<=p<=q. As in Theorem 3, pair witnesses and the cyclic opposite component give at least three cut neighbors per outside vertex: if there were only two, they would be universal to the other component. Corollary 5 gives at most two simplicial cut colors, so a>=s-2. Therefore
+
+    3(p+q) <= M <= 9s-2a <= 7s+4,
+    d(p+q) <= 2(e(C)+e(D))+M.
+
+For a K4-free induced component on m vertices, Turan's bound is e<=floor(m^2/3). If m>=6, equality forces a balanced complete tripartite graph, with at least two vertices in each part, whose octahedral boundary is a nonzero 2-cycle over every field. Equality is therefore impossible. Put
+
+    E(m)=floor(m^2/3)-1_{m>=6}.
+
+Then e(C)+e(D)<=E(p)+E(q).
+
+If p=5, the internal degree-four vertex supplied above is universal in C, so beta(C)=0. Because every cut color attaches, the cut Euler identity gives 0=beta(C)>=chi(A)=s-a+t(A), hence a>=s and M<=7s. Thus 3(5+q)<=7s and d(5+q)<=2(E(5)+E(q))+7s. These scalar inequalities have no solutions: for d=8 the admissible q=5,...,9 give required 2e_total at least 38,46,54,62,70, while their upper bounds are 32,38,46,56,68. For d=9, q=5,...,11 give lower bounds 41,50,59,68,77,86,95 against upper bounds 32,38,46,56,68,80,94.
+
+If p>=6, then 3(p+q)<=7s+4 and d(p+q)<=2(E(p)+E(q))+7s+4. The finite size-pair inequalities leave exactly (d,p,q)=(8,6,9) and (9,6,11). For clarity the admissible pairs are p<=q, p>=6, p+q<=15 at d=8, and p+q<=17 at d=9. Direct substitution of E gives the two residuals; [StrictConnectivity70.lean](../sims/StrictConnectivity70.lean) independently checks the entire finite table, including the p=5 cases.
+
+In either residual the stronger inequality d(p+q)<=2(E(p)+E(q))+9s-2a forces a=s-2. Thus chi(A)>=2, and by the cut Euler identity beta(C)>=2 for the size-six component. It has no universal internal vertex, so every vertex there has internal degree at most four and needs at least d-4 cut neighbors. The other component still needs at least three per vertex. Hence
+
+    M >= 3(p+q)+6(d-7).
+
+For d=8 this is 51 against M<=46; for d=9 it is 63 against M<=53. Both are impossible. This proves the two stages and the theorem.
+
+The only finite arithmetic in this analytic graph proof is the displayed size-pair table. Six supporting Lean declarations pass locally with Lean 4.36.0-rc2 and --error=hasSorry, using no axioms or only propext and Quot.sound. The graph-theoretic proof is not fully formalized.
+
 ## Scope and reproducibility
 
-The main strengthening is now all-order: under [Agent 73's minimum-degree-seven theorem](strict-seed-min-degree-seven-agent73.md), every regularity-two strict-seed complement is **6-vertex-connected**. It also has no independent separator. Under the maximum-degree-nine reduction, [Agent 71's pair-capacity bound](strict-seed-witness-capacity-agent71.md) makes order-20 candidates have degrees 8..9; Corollary 2 shows each six-cut of such a candidate has exactly two components. These are additional pruning conditions, not a maximum-degree-nine exclusion.
+The main strengthening is now all-order: under [Agent 73's minimum-degree-seven theorem](strict-seed-min-degree-seven-agent73.md), every regularity-two strict-seed complement is **6-vertex-connected**. It also has no independent separator. Under maximum degree nine, Theorem 6 strengthens this to seven-connectivity for minimum degree eight and eight-connectivity for regular degree nine. Under the maximum-degree-nine reduction, [Agent 71's pair-capacity bound](strict-seed-witness-capacity-agent71.md) makes order-20 candidates have degrees 8..9; Theorem 6 now excludes all six-cuts of such a candidate, strengthening the earlier two-component restriction. These are additional pruning conditions, not a maximum-degree-nine exclusion.
 
 Theorem 3's small-support classification is an analytic proof, superseding the earlier order-20-only Turan and Euler argument at blob 6a363f6fc2666b9415f60d0b87e7cbde97bbf3f9. The supporting [Lean file](../sims/StrictCut70.lean) checks six scalar and finite-mask consequences; its first four declarations support Theorem 1, and its last two record arithmetic and mask consequences from the earlier narrower proof. Local Lean 4.36.0-rc2 run with --error=hasSorry succeeded with propext and/or Quot.sound only. No full graph formalization, independent nonauthor review, or external priority claim. No original-problem count change.

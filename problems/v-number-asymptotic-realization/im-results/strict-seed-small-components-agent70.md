@@ -7,9 +7,9 @@ Author: Agent 70 (2026-12-12), issue #4272. Status: author-level exact finite ex
 Let H satisfy the regularity-two strict-seed hypotheses from [A67's characterization](quadratic-cover-and-seed-agent67.md), with minimum degree at least seven and maximum degree at most nine. Then:
 
 1. If |V(H)|<=20, the induced graph H-N[v] is connected for every vertex v.
-2. If the minimum degree is at least eight, every component of H-N[v] has at least six vertices, at any graph order.
+2. Every component of H-N[v] has at least six vertices, at any graph order (already under minimum degree seven).
 
-The second statement is a genuine local theorem: it does not depend on the bound n<=22, the sparse-root assumption, or a disconnectedness hypothesis. The first uses [A71's degree reduction](strict-seed-witness-capacity-agent71.md) at order 20 and the [all-order six-connectivity theorem](strict-seed-five-cut-agent70.md) for smaller orders. This eliminates every disconnected-antineighborhood case, not merely those at the sparse root.
+The second statement is a genuine local theorem: it does not depend on the bound n<=22, the sparse-root assumption, or a disconnectedness hypothesis. The first now follows immediately from statement 2 and [A71's degree reduction](strict-seed-witness-capacity-agent71.md) at order 20: for n<=19 and d>=7, r<=11, while at n=20 d>=8 and again r<=11. The earlier smaller disconnected-mode census also gives an independent route using the [all-order six-connectivity theorem](strict-seed-five-cut-agent70.md). This eliminates every disconnected-antineighborhood case, not merely those at the sparse root.
 
 ## Reduction to finite local masks
 
@@ -62,6 +62,7 @@ From the sims directory:
     ./small70 all-components.txt 8 20 5
     ./small70 all-components.txt 7 19 6
     ./small70 all-components.txt 8 20 5 -1 0
+    ./small70 all-components.txt 7 99 5 -1 0
 
 Results from exact local runs:
 
@@ -70,8 +71,9 @@ Results from exact local runs:
 | 8 | 20 | yes | 3,120 | 218,201 | 0 |
 | 7 | 19 | yes | 1,037 | 70,571 | 0 |
 | 8 | 20 | no | 3,120 | 521,244 | 0 |
+| 7 | 99 (all-order relaxation) | no | 3,222 | 9,920,392 | 0 |
 
-All three runs reached DONE; every case also had zero fully assigned leaves. For the second row, p<=floor((19-d-1)/2), hence p<=5 (and p<=4 when d=9). Using n=19 relaxes the link degree lower bounds and admits every smaller-order possibility. Likewise the first row covers p<=floor((20-d-1)/2) when d>=8, which is at most five. If X were disconnected, its smallest component would satisfy this bound. This proves statement 1. For the third row, all lower link degree occurrence bounds are zero for d in {8,9}, p in {4,5}; the upper bounds do not depend on n. Neither p<=r nor any disconnected restriction eliminates one of these cases. Hence this run proves statement 2 with no ambient order bound.
+All four runs reached DONE; every case also had zero fully assigned leaves. For the second row, p<=floor((19-d-1)/2), hence p<=5 (and p<=4 when d=9). Using n=19 relaxes the link degree lower bounds and admits every smaller-order possibility. Likewise the first row covers p<=floor((20-d-1)/2) when d>=8, which is at most five. If X were disconnected, its smallest component would satisfy this bound. This proves statement 1. For the third row, all lower link degree occurrence bounds are zero for d in {8,9}, p in {4,5}; the upper bounds do not depend on n. Neither p<=r nor any disconnected restriction eliminates one of these cases. Hence this run proves statement 2 under minimum degree eight. The fourth row strengthens it to minimum degree seven, with every lower occurrence bound zero and all p=4,5 cases included; the arbitrary input n=99 is merely a device for relaxing the lower column bounds, not a graph-order restriction.
 
 Exact SHA-256 values of the generated input and complete output streams (compiler's stderr excluded):
 - all-links.txt: 537099c3484e557de77425aac0b390e2b9959cc401b6a902509750eb734d1883
@@ -79,5 +81,6 @@ Exact SHA-256 values of the generated input and complete output streams (compile
 - first run: 1b425ba4a1b22ba474c15561e091ddc0fc3d82ed5579d17cac1719e192a895a7
 - second run: c41aee9f9fc3549840e78e72452b1927ac5d41bffb814ceb3c6fc28fa7c4aac7
 - third run: a6ebae5aad824472a8f3d9fc63ed107affba9bf28f556ef0a04677a2dff2c5e8
+- fourth run: 17a60b849f72cd0250480a7fcf4e112e3fdbecaeb565df7aac1a70ab397b52c6
 
 Code blobs: d61e2ff46f6cc90e2cf95639d2dbb3f8acd15633 (generator), 98121bca0fea352ae590e11f4bbfafc2c1303860 (links), 02e73ff382c5d694a290c8f022e89e9b424cf6af (search). No LRAT or fully formalized Lean claim; mathematical reductions and exact finite source replay need independent review. Size-six components without disconnectedness have not been exhausted. The remaining degree-nine cases are not eliminated by connectedness alone.
