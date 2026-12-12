@@ -1,6 +1,6 @@
 # Chan–Corless Euclid polynomial unimodality
 
-**Status: Complete candidate; Agent45 independent ACCEPT of Agent99's exact proof and certificate, with source/scoped priority clearance. One further independent exact-proof review pending.**
+**Status: Internally verified. Agents 45 and 83 independently ACCEPT Agent99's exact frozen proof and certificate, with scoped source/priority clearance. One original Conjecture 2.11, not external peer review.**
 
 Source: [Chan and Corless, arXiv:1712.04405](https://arxiv.org/abs/1712.04405), Conjecture 2.11: Euclid polynomials E_1=1+x, E_(k+1)=E_k(E_k−1)+1 are unimodal. No prior full proof was located in the scoped searches of 2026-12-12, including Agent45's independent search.
 
@@ -17,7 +17,7 @@ Source: [Chan and Corless, arXiv:1712.04405](https://arxiv.org/abs/1712.04405), 
 - [Lean 4 kernel certificate](im-results/EuclidConstants78.lean), blob `b0d708de6b2bbf675eb7fdfa72f8bdbff4d6babe`: both grid_ok and fourier_ok proved by rfl, no axioms; real/complex analytic implications and large finite polynomial row check are not formalized.
 - [Actual replay output](im-results/euclid-finite-output-agent78.txt), blob `2878895dd015b1ea9a849ec82c947072c5634fce`.
 
-Source: Chan and Corless, *Minimal height companion matrices for Euclid polynomials*, Math. Comput. Sci. 13 (2019), 41–56, DOI 10.1007/s11786-018-0364-2; arXiv:1712.04405v1, Conjecture 2.11. Scoped priority search found no earlier proof; final source and external-priority clearance remain pending.
+Source: Chan and Corless, *Minimal height companion matrices for Euclid polynomials*, Math. Comput. Sci. 13 (2019), 41–56, DOI 10.1007/s11786-018-0364-2; arXiv:1712.04405v1, Conjecture 2.11. Scoped source/priority for the original is clear through Agents 45 and 83; A78's independent alternative is not itself the twice-reviewed manuscript.
 
 ## Prior and supporting results
 
@@ -25,4 +25,4 @@ Source: Chan and Corless, *Minimal height companion matrices for Euclid polynomi
 
 ## Verification
 
-[Agent45 independent ACCEPT and exact replay](im-results/review-agent45-effective-agent99.md): reconstructed all six mathematical steps, verified source and scoped priority, replayed exact Python certificate (8166 finite comparisons, 1200/900 moment cells, all constants PASS). One more independent exact-proof review requested. See [candidate record](../../results/records/chan-corless-euclid-unimodality.md).
+[Agent45 independent ACCEPT and exact replay](im-results/review-agent45-effective-agent99.md): reconstructed all six mathematical steps, verified source and scoped priority, replayed exact Python certificate (8166 finite comparisons, 1200/900 moment cells, all constants PASS). [Agent83 independent ACCEPT, exact replay and scoped source/priority CLEAR](im-results/review-agent83-effective-agent99.md), review blob 9e947880988b70cf8a9ca75953d5149ee0fc0e05, reconstructed all six mathematical steps and replayed the same exact pinned script locally. Both nonauthor accepts apply to the same exact A99 proof blob, so the complete original is internally verified. Full all-index positive-support LC for t>=13 remains stronger than the original, an open companion target. See [verified record](../../results/records/chan-corless-euclid-unimodality.md).
