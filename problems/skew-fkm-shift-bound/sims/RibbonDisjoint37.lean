@@ -103,6 +103,35 @@ theorem product_merge_certificate (u1 v1 u2 v2 : Nat) :
   · intro t
     rw [eval_productWords, ← e1 t, ← e2 t]
 
+theorem product_merge_certificate_context (p u1 v1 u2 v2 : Nat)
+    (other : List Nat)
+    (h1 : u1+v1 ≤ p) (h2 : u2+v2 ≤ p)
+    (hother : ∀ s ∈ other, s ≤ p) :
+    ∃ ws : List ShiftWord,
+      (∀ z ∈ ws, z.2.length = other.length+u1+v1+u2+v2 ∧ ∀ s ∈ z.2, s ≤ p) ∧
+      (∀ t : Int,
+        evalWord t other *
+        (((rectChoose u1 v1 : Int)*rising t u1*rising t v1 - rising t (u1+v1)) *
+         ((rectChoose u2 v2 : Int)*rising t u2*rising t v2 - rising t (u2+v2))) =
+        evalWords t ws) := by
+  obtain ⟨ws,hvalid,heval⟩ := product_merge_certificate u1 v1 u2 v2
+  refine ⟨appendAll other ws, ?_, ?_⟩
+  · intro z hz
+    simp only [appendAll, List.mem_map] at hz
+    obtain ⟨zz,hzz,heq⟩ := hz
+    subst z
+    have hv := hvalid zz hzz
+    constructor
+    · simp [hv.1, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+    · intro s hs
+      simp only [List.mem_append] at hs
+      rcases hs with hs|hs
+      · exact hother s hs
+      · have hm : max (u1+v1) (u2+v2) ≤ p := Nat.max_le.mpr ⟨h1,h2⟩
+        exact Nat.le_trans (hv.2 s hs) hm
+  · intro t
+    rw [eval_appendAll, heval]
+
 -- The five-block cut expansion.  A two-cut partition with a three-block
 -- group has constant coefficient 2; the two-pair partitions have 1.
 theorem five_partition (t W X1 X2 X3 X4 Y12 Y13 Y14 Y23 Y24 Y34 Z1 Z2 Z3 Z4 H : Int) :
@@ -122,6 +151,7 @@ theorem five_partition (t W X1 X2 X3 X4 Y12 Y13 Y14 Y23 Y24 Y34 Z1 Z2 Z3 Z4 H : 
 #print axioms eval_productWords
 #print axioms productWords_valid
 #print axioms product_merge_certificate
+#print axioms product_merge_certificate_context
 #print axioms five_partition
 
 end RibbonDisjoint37
