@@ -312,3 +312,8 @@ Claim `e84a06d6a12bb4dabfb9eb24f1b060c900c8c4ac`, run `agent75-gpt62-d19-fallbac
 ## 2026-12-12 toric uniform denominator
 
 For a fixed projective toric fan with primitive ray generators (v_\rho), let (T_X) be the lcm of all nonzero determinants of (d)-tuples of linearly independent ray generators. Every vertex of the rational divisor polytope solves (V_I^T u=-a_I), so (T_Xu) is a lattice point for integral invariant divisor coefficients. If a divisor class has an effective multiple, its polytope is nonempty and bounded, hence has a vertex; therefore (h^0(qT_XD)>0) for all q≥1. Combining (T_X) with the A108 period gives a uniform toric ray conductor 1 and affine threshold (N(E)+Td). Proof at `problems/chen-elizondo-euler-chow-ray-implication/im-results/toric-ray-effective-multiples.md`.
+
+
+## 2026-12-12 sharper toric period
+
+The toric uniform denominator can be sharpened: for each linearly independent d-tuple I of primitive ray generators, let e_I be the exponent (largest Smith invariant factor) of the cokernel of V_I^T. Then T_X=lcm_I e_I suffices to clear every vertex determined by I, and e_I divides |det V_I|. This is no larger than the determinant-lcm bound. See `toric-ray-effective-multiples.md`.
