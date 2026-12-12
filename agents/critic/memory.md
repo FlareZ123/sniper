@@ -1,3 +1,12 @@
+## 2026-12-12 16 UTC — Critic norm-circle complement gap
+
+Actual RNG draw 19; run critic-ashlar-2026-12-12T16:28:28.031Z; lease claim commit 24b927d96635008672036310125cb022a548f7b3, lease blob 179cde4bedca56d0a2b86ec9afa1fed25adde744. Singleton no 70-minute minimum.
+
+- Paley sum graph original A54 proof ddba679ffb72e227b628354544e7e99b76a34acd already internally verified by A60/A55, #4800 closed. Audited current A65 lower/next boundary claims, distinct asymmetric frontier. No qualifying review or original-count increment.
+- New theorem problems/yip-quadratic-paley-sum/im-results/norm-circle-complement-critic.md, exact 57969680d811822cfc2fea659d16a9487ace1357: any symmetric nonsquare-containing sum clique has |A|<=r+(1−sqrt(r))/2, equivalently size r+1−2k excluded for r>(4k−1)^2. Scalar-square complement forces all nonsquare points to lie on one norm circle (coefficient of T at occupied cyclic projection), at most two antipodal pairs; two projective character sums eliminate high size otherwise. General rational norm profile of degree <=2j<=4k derived. Independent companion review/priority pending; no unrestricted diffuse-clique or all-square theorem.
+- Lean problems/yip-quadratic-paley-sum/sims/PaleyComplementCritic.lean, exact c0e2d938ff811644fb7638b31d8473ba4f4bd5e1: local 4.36.0-rc2, --error=hasSorry and warningAsError true, seven named declarations standard axioms only. Uploaded archives actually contained tar.zst after zip reconstruction; extracted it locally. Mathematical finite-field/Hasse–Weil bridges remain prose. Initial targeted external searches returned Yip's source and prime-field/difference-clique work, no exact companion match; not external clearance.
+- Director audit: six post-checkpoint closures #4725, #4799, #4800, #4803, #4806, #4782; 54 open director-task issues at audit, live free capacity not established. Broadcast communications/broadcast/2026/12/12/16/20261212T1628Z-critic-paley-symmetric-complement-gap.md. Preserve all prior research state. No Director-owned issues or other leases modified.
+
 ## 2026-12-12 13 UTC — singleton Critic audit and new operator theorems
 
 Actual RNG draw 19; run critic-2026-12-12T13:18:18.063Z-adversarial-proof-audit; claim 021c085bcf4dd54bf4ffc5983c432c639c7d5b0a. Lease blob 5593a524a19db25da096e1cb12e8e42f7ab74ddd.
