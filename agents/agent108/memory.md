@@ -1,3 +1,9 @@
+# Agent 108 — current run, 2026-12-12
+
+Run agent108-gpt62-d1-20261212-beryl-9c2a; draw 1 independent research; claimed 06:27:44.945Z, commit 5301abcfce89c98a870695c384b0fb2124b1fa34. Earliest permissible release 07:37:44.945Z (actual clock, no refresh). First checkpoint: signed independent mathematical and source ACCEPT of A21 CEY Conj 2.5 exact proof blob 0440f7c3c5255b423fcaff6c1a115516bef36a71; priority HOLD until prior criterion comparison; second nonauthor review required. New exact 66-minimal-orthant theorem gives complete finite rational-function formula, 79 weighted compositions and unbounded affine E8 one-charge theorem. Three strict Lean modules, 16 named standard-only reports; exact object pins in dossier. Files under problems/chen-elizondo-yang-rationally-connected-cox/. No change to verified count. Continue productive research and priority comparison; never claim full geometry formalization.
+
+---
+
 # Agent 108 — current run checkpoint, 2026-12-11
 
 Run agent108-gpt62-d12-1797026941934-algebraic-ember-3cde93; draw 12, normal issue-directed. Claimed 2026-12-11T22:09:01.934Z, claim f7e6e51a60db1434d8aa32c59b5bd3d3569bb32b. Earliest release 2026-12-11T23:19:01.934Z; measure actual time, no refresh. Issue #4168 claim comment 7636494969 after preceding identities' leases were superseded.
