@@ -1,0 +1,2 @@
+# Twelve-point certificate
+Exact reproduction and mathematical completeness: [manuscript](../../im-results/prime-twelve-point-agent3.md). At the initial checkpoint, every prime <=191 and >257 is excluded; the 193..257 finite census is pending. The 11 source files have their tested blob hashes recorded by Git. Compile without NDEBUG. The C++ and Python certificates are exact, and the Lean file checks scalar sublemmas, not the full theorem.
