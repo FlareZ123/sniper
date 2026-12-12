@@ -197,3 +197,10 @@ F_1=-T_{4,1,n}+A T_{3,2,n}-\binom A2T_{2,3,n}
 +\binom A3t^4+B T_{2,2,n}-ABt^3.
 \]
 These formulas make the six pairwise vertex-compatibility obligations concrete. In particular, adjacent vertex differences are (R(F_{r+1}-F_r)); any useful interlacing or lower-parameter interpretation of these differences would directly advance the proof.
+
+
+Equivalently, on the integer lattice the first difference is especially simple:
+\[
+Q_r(C+1)-Q_r(C)=L_r+C t^2.
+\]
+For (t<0), these first differences are strictly increasing in (C). Hence the minimum over (C\in\{0,1,\ldots,R\}) occurs at an endpoint or at one of the two adjacent integers where the first difference changes sign; the maximum occurs at an endpoint. This discrete-convexity formulation is preferable to a continuous relaxation when exploiting the integrality of (C).
