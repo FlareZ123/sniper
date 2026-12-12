@@ -59,6 +59,38 @@ def graph6(graph: nx.Graph) -> str:
     return nx.to_graph6_bytes(graph, header=False).decode("ascii").strip()
 
 
+def check_bfs_counterexample():
+    graph = nx.Graph()
+    graph.add_edges_from([
+        ("r", "a"), ("r", "b"),
+        ("a", "v"), ("a", "w"), ("b", "v"), ("b", "w"),
+        ("v", "x"), ("v", "y"), ("w", "x"), ("w", "y"),
+    ])
+    tree_edges = {
+        frozenset(edge) for edge in [
+            ("r", "a"), ("r", "b"), ("a", "v"),
+            ("a", "w"), ("v", "x"), ("v", "y"),
+        ]
+    }
+    cotree = [
+        [u, v] for u, v in graph.edges()
+        if frozenset((u, v)) not in tree_edges
+    ]
+    distances = dict(nx.all_pairs_shortest_path_length(graph))
+    landmarks = ("r", "b", "w")
+    code_x = [distances["x"][s] for s in landmarks]
+    code_y = [distances["y"][s] for s in landmarks]
+    return {
+        "is_2_connected": nx.is_biconnected(graph),
+        "bfs_levels": nx.single_source_shortest_path_length(graph, "r"),
+        "cotree_edges": cotree,
+        "landmarks_from_shallower_endpoint_rule": list(landmarks),
+        "x_code": code_x,
+        "y_code": code_y,
+        "collision": code_x == code_y,
+    }
+
+
 def main() -> None:
     tested = 0
     edge_addition_tests = 0
@@ -157,6 +189,7 @@ def main() -> None:
 
     result = {
         "scope": "all 2-connected simple graphs in NetworkX graph atlas (n <= 7)",
+        "bfs_shallower_rule_regression": check_bfs_counterexample(),
         "tested_graphs": tested,
         "redundant_edge_cases": edge_addition_tests,
         "subdivision_cases": subdivision_tests,
