@@ -125,4 +125,50 @@ theorem cold_four_degree : degreeTwo coldFour 9 = true := by decide
 #print axioms cold_four_root_option
 #print axioms cold_four_degree
 
+
+def negFour : Game := .mk [] [negThree]
+def negSix : Game := .mk [] [.mk [] [negFour]]
+def negHalf : Game := .mk [negOne] [zero]
+def negThreeHalves : Game := .mk [negTwo] [negOne]
+def fiveHalves : Game := .mk [two] [three]
+-- A blue root 0, red controllers 1,2, two blue stars 3..5 and 6..8,
+-- one red star 9..11. All arcs directed outward.
+def controllerTree : Digraph := ⟨[0,3,4,5,6,7,8], fun v =>
+  if v == 0 then [1,9] else if v == 1 then [2,3] else if v == 2 then [6]
+  else if v == 3 then [4,5] else if v == 6 then [7,8]
+  else if v == 9 then [10,11] else []⟩
+def unaryController : Digraph := ⟨[0,2,3,10,11,12], fun v =>
+  if v == 0 then [1] else (controllerTree.out (v-1)).map (·+1)⟩
+def controllerMask : List Nat := List.range 12
+def controllerRootless : List Nat := (List.range 12).drop 1
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 10000 in
+theorem controller_exact : eq 24 (form controllerTree 12 controllerMask) three = true := by decide
+set_option maxHeartbeats 0 in
+theorem controller_rootless : eq 24 (form controllerTree 12 controllerRootless) negOne = true := by decide
+set_option maxHeartbeats 0 in
+theorem controller_root_option : eq 24 (form controllerTree 12 (move controllerTree controllerMask 0)) two = true := by decide
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 10000 in
+theorem controller_unary_exact : eq 24 (form unaryController 13 (List.range 13)) (.mk [one] [negOne]) = true := by decide
+set_option maxHeartbeats 0 in
+theorem controller_rootless_left_gap :
+  (controllerRootless.filter controllerTree.blue.contains).all (fun v =>
+    le 24 (form controllerTree 12 (move controllerTree controllerRootless v)) negThreeHalves) = true := by decide
+set_option maxHeartbeats 0 in
+theorem controller_rootless_right_gap :
+  (controllerRootless.filter (fun v => !controllerTree.blue.contains v)).all (fun v =>
+    le 24 zero (form controllerTree 12 (move controllerTree controllerRootless v))) = true := by decide
+theorem controller_degree : degreeTwo controllerTree 12 = true := by decide
+def heatSixForm : Game := .mk [two] [.mk [negOne] [negThree]]
+theorem heat_six_comparison : le 20 heatSixForm fiveHalves = true := by decide
+#print axioms controller_exact
+#print axioms controller_rootless
+#print axioms controller_root_option
+#print axioms controller_unary_exact
+#print axioms controller_rootless_left_gap
+#print axioms controller_rootless_right_gap
+#print axioms controller_degree
+#print axioms heat_six_comparison
+
 end DegreeTwo17

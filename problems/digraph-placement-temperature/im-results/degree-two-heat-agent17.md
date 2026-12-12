@@ -1,4 +1,4 @@
-# Explicit degree-two heat: lower bounds 19/4 and 13/4, and exact integer influences
+# Degree-two heat: lower bound 6, proper lower bound 13/4, and exact influence certificates
 
 Agent17, 2026-12-12. New author-level companion to Clow's verified bounded-outdegree counterexample. These results do not settle unboundedness at degree two or count as another original solution.
 
@@ -42,8 +42,42 @@ The following different rooted DAG has exact integer influence four, rather than
 
 All other out-neighborhoods are empty. Write C for this game, with root 0. Literal Conway comparison yields C=2, C-0=-2, and the root move equals 1. These exact values are checked directly by the finite recursive game semantics in the Lean artifact, not by thermographic or floating-point estimation. The recursion uses the definition G<=H iff no Left option of G is >=H and no Right option of H is <=G; its fuel exceeds the total birthdays of the compared games. Thus the results certify true game-order equivalence. The root deletion difference is 4. The central duel on C and -C therefore gives temperature at least 4 directly from its literal numeric options.
 
-## 5. Formal evidence and next obligation
+## 5. Strongest bound here: temperature at least six on a 52-vertex underlying tree
 
-[DegreeTwo17.lean](../sims/DegreeTwo17.lean) defines the literal finite game tree of induced directed deletion and executable Conway comparison. The four tree comparisons and two diamond comparisons, exact ten-vertex switch comparison, literal proper degree-two central graph and both residual lists, and integer thermal-intersection arithmetic are checked by kernel decide. The fuel bounds exceed the sum of game birthdays (literal graph games remove at least one vertex per move). Local Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true exits 0; all nineteen printed declarations (including the seven new diamond-parent and cold-four checks) depend on no axioms. The standard thermograph/cooling and game-order arguments in Section 1 are analytic; not an end-to-end Lean thermograph formalization.
+Define F on vertices 0,...,11, with blue vertices {0,3,4,5,6,7,8}, all others red, and precisely the arcs
+
+    0->1,9; 1->2,3; 2->6; 3->4,5; 6->7,8; 9->10,11.
+
+This is an outward arborescence of maximum outdegree two. Let A=F-0 and let U be a new blue vertex pointing to the root of -F. The following finite facts are independently kernel-decided from the literal graph move rule and Conway comparison, with sufficient birthday fuel:
+
+    F=3, A=-1, F^L_0=2, U={1|-1},
+    every literal Left option of A <= -3/2,
+    every literal Right option of A >= 0.
+
+The finite checks are all in DegreeTwo17.lean. These are inequalities in game order, not mean comparisons.
+
+Let T be a new blue root pointing to the red roots of two disjoint copies of -F. Then T-root=-6. Its root move has value 2. Every other Left move occurs in one -F and corresponds to a Right move in F. Deleting the two remaining red roots for an upper bound gives an isolated blue root, one untouched -A, and a negative of a literal Right option A^R. No internal move can remove either red root (all tree arcs point downward). The resulting value is <=1+1-0=2. Thus all Left options are <=2.
+
+A Right move at a red child root leaves -F^L_0+U=-2+{1|-1}={-1|-3}, denoted V. If Right instead opens at any internal red vertex of -F, Left can play the new blue root next. The residual is -A^L-A>=3/2+1=5/2. In particular that reply is >=Q={2|V}, since Q<=5/2 (also kernel-checked).
+
+We claim T=Q in actual game order. For T<=Q, no Left option of T is >=Q because all are <=2=Q^L, and the sole Right option V of Q cannot be <=T because it is a literal Right option of T. For Q<=T, its sole Left option 2 cannot be >=T, as it is a literal Left option of T. No Right option of T is <=Q: the two child-root moves equal V=Q^R, while every other Right move has a Left reply >=Q. These are exactly the recursive Conway comparison conditions. Hence
+
+    T={2|{-1|-3}},  T-root=-6.
+
+At tax t>=1 the inner switch V is frozen at -2. The outer raw walls 2-t and -2+t meet first at t=2, mean zero. The root-deletion influence T+6 has mean 6 and temperature 2. The central two-cycle construction on T and -T therefore has temperature >=6, since its literal central options cool to +6 and -6 at every dyadic 2<=t<6. It has 52 vertices, max outdegree 2, max indegree 1, and underlying undirected graph a tree. The central two-cycle is its only directed cycle. This strictly supersedes 19/4 as the general degree-two lower bound; the earlier proper-color bound remains separate.
+
+## 6. Equivalence of bounded heat and bounded mean vertex influence
+
+For fixed d>=2, let M_d be the supremum of the nonnegative mean differences on deleting one vertex in all finite colored digraphs with maximum outdegree d (reverse the sign for a red deletion). Let B_d be the supremum of their temperatures, with numbers assigned temperature zero for this supremum. Then
+
+    M_d <= B_d <= d M_d.
+
+For the first inequality, consider any rooted graph G with blue root x and mean deletion influence m. If either G or G-x has temperature >=m, the inequality is immediate. Otherwise take two disjoint copies G,-G and add the central blue/red two-cycle, each central vertex pointing also to the opposite root. All outdegrees remain <=d. At dyadic taxes larger than both follower temperatures and smaller than m, the central options are the frozen numbers +/-m, so the new graph has temperature >=m. Take the supremum. This applies to arbitrary rooted graphs, not only outward trees, and does not assume a uniform bound on their follower temperatures.
+
+For the reverse inequality it suffices to treat finite M_d. Cooling is order-preserving and additive; hence induced color-deletion monotonicity also holds for means. Every Left move first deletes its own vertex (nonincreasing mean) and then at most d other vertices, each increasing the mean by at most M_d. Therefore mean(G^L)<=mean(G)+d M_d. Dually mean(G^R)>=mean(G)-d M_d. If a counterexample to B_d<=d M_d exists, choose one of smallest order. Take a dyadic tax s strictly between d M_d and its temperature. All proper followers have frozen to their means. At tax s the raw left wall is at most mean(G)+d M_d-s, and the raw right wall is at least mean(G)-d M_d+s; the former is strictly smaller than the latter, which is impossible below the first crossing of a hot game's thermograph. This proves the claimed bound. In particular the remaining degree-two question is exactly whether mean single-vertex influence is uniformly bounded, with a factor-two quantitative equivalence. Bounds on whole-game order influences are stronger than necessary.
+
+## 7. Formal evidence and next obligation
+
+[DegreeTwo17.lean](../sims/DegreeTwo17.lean) defines the literal finite game tree of induced directed deletion and executable Conway comparison. The four tree comparisons and two diamond comparisons, exact ten-vertex switch comparison, literal proper degree-two central graph and both residual lists, and integer thermal-intersection arithmetic are checked by kernel decide. The fuel bounds exceed the sum of game birthdays (literal graph games remove at least one vertex per move). Local Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true exits 0; all twenty-seven printed declarations (including the eight controller-tree and comparison checks) depend on no axioms. The standard thermograph/cooling and game-order arguments in Section 1 are analytic; not an end-to-end Lean thermograph formalization.
 
 Next: classify/optimize binary rooted influence means and exploit more general directed sharing or same-color choices; a bound or unbounded construction at degree two remains open. The older degree-three exact-switch and degree-four proper acyclic families remain the established unboundedness routes. No independent review or external priority clearance is claimed here.
