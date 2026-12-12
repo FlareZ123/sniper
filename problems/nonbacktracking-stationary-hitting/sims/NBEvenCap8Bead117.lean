@@ -62,6 +62,17 @@ def pmul (p q : Poly2) : Poly2 :=
 def psq (p : Poly2) : Poly2 := pmul p p
 def evalPoly2 (p : Poly2) (x : Rat) : Rat := p.c0+p.c1*x+p.c2*x*x
 
+/- Cleared numerator of the B-coefficient in
+   (9Q + (g-1)B) * (Q/9 + kB), using Q^2=Q, QB=BQ=B, B^2=2B,
+   g-1=(9w-2)/(2(1-w)), and k=(2-9w)/126. -/
+def rankOneCoefficientNumerator : Poly2 :=
+  padd
+    (padd
+      (pscale 9 (pmul (psub (pc 2) (pscale 9 pv)) (psub (pc 1) pv)))
+      (pscale 7 (psub (pscale 9 pv) (pc 2))))
+    (pmul (psub (pc 2) (pscale 9 pv)) (psub (pscale 9 pv) (pc 2)))
+theorem rank_one_pseudoinverse_coefficient : rankOneCoefficientNumerator=pc 0 := by decide +kernel
+
 def kPoly : Poly2 := pscale (1/126) (psub (pc 2) (pscale 9 pv))
 def sumW2 : Poly2 := padd (padd (pc (21*w0*w0)) (pscale 14 (psq (padd (pc w0) kPoly)))) (psq pv)
 def gradPoly : Poly2 := padd (pscale 14 (psq kPoly)) (pscale (4/9) (padd (pc (8/9)) (pscale 2 kPoly)))
@@ -134,6 +145,7 @@ theorem global_base_gap : base-3*rootMax=baseGap /\ baseGap<0 := by decide +kern
 #print axioms potential_cycle_bounds
 #print axioms degree_two_charge
 #print axioms balanced_root_budgets
+#print axioms rank_one_pseudoinverse_coefficient
 #print axioms bead_polynomial_expansion
 #print axioms two_bead_factorization_polynomial
 #print axioms bead_positive_credit

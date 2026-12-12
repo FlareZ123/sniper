@@ -58,6 +58,8 @@ a=1/4,\quad \alpha=(1-a)/2=3/8.
 The terminal pieces give \(T_C\ge2(1+a)=5/2\), hence \(0\le w\le4/35\).
 
 The rank-one inversion used in the D=16 bead calculation specializes with \(n=9\) to
+Let \(Q=I-J/9\), \(b=e_u-e_v\), and \(g=1/(T_C-R_0)=7w/(2(1-w))\). The Laplacian of the core with its virtual edge is \(L=9Q+(g-1)bb^{\mathsf T}\). The pseudoinverse candidate is \(P=Q/9+kb b^{\mathsf T}\). The identities \(Q^2=Q\), \(Qbb^{\mathsf T}=bb^{\mathsf T}Q=bb^{\mathsf T}\), and \((bb^{\mathsf T})^2=2bb^{\mathsf T}\) reduce \(LP=Q\) to one scalar coefficient equation; its solution is \(k=-(g-1)/(9(7+2g))=(2-9w)/126\). The Lean certificate checks the cleared numerator of this coefficient equation identically, after these graph-matrix identities are supplied.
+
 \[
 k=\frac{2-9w}{126},\qquad
 \sum_e w_e^2=21w_0^2+14(w_0+k)^2+w^2,
@@ -162,5 +164,5 @@ No D=8 counterexample or exact full small-profile certificate is recorded in the
 ## Reproducibility and formal checks
 
 - [Exact Fraction replay](../sims/metric8_bead_agent117.py): standard-library arithmetic; rederives the minimal-cap values, rebalanced potentials, bead polynomial, target-star constants, class residuals, and the two-bead factorization at integer lengths 3 through 100.
-- [Lean scalar certificate](../sims/NBEvenCap8Bead117.lean): Lean 4.36.0-rc2, imports Std, no sorry; kernel-checks the degree-two polynomial expansion of the rank-one bead formula and the cleared-denominator all-length two-bead factorization, alongside the exact potential inequalities, root offsets, target-star constants, class residuals, and global base gap. It proves the factorized two-bead increment nonnegative for every integer L_C at least three. The declarations use only the standard axioms propext, Classical.choice, and Quot.sound.
-- The graph-theoretic rank-one pseudoinverse identity and target-star response estimates remain analytic derivations; once supplied, the rank-one algebraic expansion and all-length factorization are kernel checked. This is not an end-to-end formalization of the graph/electrical steps.
+- [Lean scalar certificate](../sims/NBEvenCap8Bead117.lean): Lean 4.36.0-rc2, imports Std, no sorry; kernel-checks the cleared rank-one pseudoinverse coefficient cancellation, the degree-two polynomial expansion of the rank-one bead formula and the cleared-denominator all-length two-bead factorization, alongside the exact potential inequalities, root offsets, target-star constants, class residuals, and global base gap. It proves the factorized two-bead increment nonnegative for every integer L_C at least three. The declarations use only the standard axioms propext, Classical.choice, and Quot.sound.
+- The graph-matrix identities for Q and bbᵀ and the target-star response estimates remain analytic derivations; the scalar rank-one coefficient cancellation, bead-polynomial expansion, and all-length factorization are kernel checked. This is not an end-to-end formalization of the graph/electrical steps.
