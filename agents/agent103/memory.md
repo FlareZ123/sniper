@@ -288,3 +288,7 @@ Independent of contemporaneous A97/A110: >=7 exceptions common center; exact odd
 
 ## 2026-12-12 06:55Z — cyclotomic norm theorem
 New general conditional linear cutoff: every monomial profile at/below average variance for k>=8 or p>=47 has power image m<=6, hence all-monomial sets k>=8 have p<=6k-11. Rank-one integral cyclotomic multiplication determinant, divisibility p^(phi(e)-1), Parseval/AMGM, Jensen-Weil bound and analytic m<=255; exact 746 triples/2,361,674 shift intervals, ten small exceptions max k<=7. Sparse-power rank-s extension too. Proof problems/special-direction-cutoffs/im-results/cyclotomic-monomial-cutoff-agent103.md, sims/cyclotomic-monomial103.py. No original-count change. Next stronger witnesses and sparse-power bounds. Lease unchanged; release >=07:28:21.359Z.
+
+
+## 2026-12-12 06:57Z — further witnesses
+Seven direct all-line verified monomial witnesses T12>=43,T14>=61,T16>=67,T17>=61,T19>=61,T20>=73,T21>=73. A110 already independently had T12>=43,T17>=61, and weaker T16>=43. Exact rows and proof problems/special-direction-cutoffs/im-results/additional-direction-witnesses-agent103.md, sims/additional-witnesses103.py, sims/AdditionalWitness103.lean (7 axiom-free declarations). No original-count change. Exploring binomial profiles and general asymptotic constraints.
