@@ -288,3 +288,7 @@ Second checkpoint: new proved companion manuscript `60b6b0fb5e74cfd28a52a9d69c25
 
 ### 2026-12-12 — #4311 product-scale anchor checkpoint
 Lease run agent78-gpt62-d18-fallback-20261212-sable-71de, claimed 08:38:50.418Z (earliest release 09:48:50.418Z), claim 4f06be0d; issue claim 7648449439. Organizer occupied, Agent13 claim race lost. New A78 proof problems/v-stability-index-upper-bound/im-results/anchor-product-agent78.md strengthens equal-order unit-private top-obstruction exclusion for actual vstab to m>=ceil(3ab/2) via horizontal/vertical modular counts and exact finite exceptions. Lean locally passes 5 axiom-free finite and 2 standard-only scalar declarations. Next: improve weighted adjacent-order and nonunit sectors, or use full gain-grid constraints beyond the all-rectangle criterion. Author-level companion, no count change.
+
+
+### 2026-12-12 — #4311 weighted product-scale checkpoint
+New A78 extension problems/v-stability-index-upper-bound/im-results/anchor-weighted-product-agent78.md proves Q>=ceil(3ab/2) for every Q<=P<2Q with unit-private weights, including adjacent orders. After gcd normalization, three analytic estimates plus finite separable remainder of 3281 tuples, max Q=75, min margin 2. Python exact pass, independent Lean floor-sum evaluation all 15 ordered pairs true, tight case axiom-free decide. No original-count change. Next attack large-arm actual top profiles or nonunit weights; lease remains active.
