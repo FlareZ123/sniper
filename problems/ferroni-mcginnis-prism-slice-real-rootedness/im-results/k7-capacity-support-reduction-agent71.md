@@ -1,0 +1,111 @@
+# The (k=7) capacity-support reduction
+
+**Status:** exact structural reduction; not a proof of real-rootedness. This note records a new reduction for the next fixed-parameter case after the repository's (k\leq 6) results. It should not be counted as a solved instance of Ferroni–McGinnis Conjecture 5.12.
+
+## Starting identity
+
+Use the repository's inclusion–exclusion identity
+\[
+H_{k,c}(t)=
+\sum_{\substack{m_1,\ldots,m_{k-1}\geq 0\\
+                  \sum_{r=1}^{k-1}r m_r<k}}
+(-1)^{j}\left(\prod_{r=1}^{k-1}\binom{C_r}{m_r}\right)
+T_{k-s,j,n}(t),
+\]
+where
+\[
+s=\sum_{r=1}^{k-1}r m_r,\qquad
+j=\sum_{r=1}^{k-1}m_r,\qquad
+T_{a,j,n}(t)=\sum_{q\geq0}
+[z^{aq-j}](1+z+\cdots+z^{a-1})^n t^q.
+\]
+Here (C_r) is the number of coordinates of capacity (r), with capacities at least (k) grouped into (C_k). For (k=7), the support condition is (s\leq6).
+
+## Exact support lemma
+
+For every supported exponent vector,
+\[
+m_3\leq2,\qquad m_4+m_5+m_6\leq1,
+\qquad m_3>0\Longrightarrow m_4=m_5=m_6=0.
+\]
+Indeed, (3m_3\leq6); two capacities from ({4,5,6}) have total weight at least eight; and a capacity-three selection together with any capacity at least four has weight at least seven.
+
+Consequently, the only possible dependence on (C_3,C_4,C_5,C_6) is:
+- degree at most two in (C_3);
+- affine in (C_4,C_5,C_6);
+- no mixed monomial involving (C_3) and one of (C_4,C_5,C_6);
+- no dependence on (C_7) in a nonempty inclusion–exclusion term.
+
+The unique quadratic (C_3)-term is
+\[
+\binom{C_3}{2}T_{1,2,n}(t)=\binom{C_3}{2}t^2,
+\]
+since (T_{1,2,n}(t)=t^2).
+
+## Explicit decomposition
+
+Put (A=C_1), (B=C_2), and (C=C_3). Define
+\[
+F_0(A,B;t)=
+\sum_{u+2v\leq6}
+(-1)^{u+v}\binom Au\binom Bv
+T_{7-u-2v,u+v,n}(t),
+\]
+\[
+F_1(A,B;t)=
+\sum_{u+2v\leq3}
+(-1)^{u+v+1}\binom Au\binom Bv
+T_{4-u-2v,u+v+1,n}(t),
+\]
+and, for (r\in\{4,5,6\}),
+\[
+F_r(A,B;t)=
+\sum_{u+2v\leq6-r}
+(-1)^{u+v+1}\binom Au\binom Bv
+T_{7-r-u-2v,u+v+1,n}(t).
+\]
+Then the inclusion–exclusion sum groups exactly as
+\[
+\boxed{
+H_{7,c}(t)=F_0+C F_1+\binom C2t^2+
+\sum_{r=4}^{6}C_rF_r.
+}
+\]
+All (F)'s depend on (A,B,t,n), not on the high-capacity counts.
+
+Let (R=n-A-B-C=C_4+C_5+C_6+C_7), and set (F_7=0). For (R>0), define the four vertex polynomials
+\[
+H^{(r)}=F_0+C F_1+\binom C2t^2+R F_r,
+\qquad r=4,5,6,7.
+\]
+The original numerator is their exact convex combination:
+\[
+\boxed{
+H_{7,c}(t)=\sum_{r=4}^{7}\frac{C_r}{R}H^{(r)}(t).
+}
+\]
+Thus, for fixed (A,B,C), all high-capacity profiles reduce to four extremal profiles. This is a reduction of the capacity parameter space, not yet a real-rootedness-preserving argument: real-rootedness of the four vertices alone does not imply real-rootedness of their convex combinations; a common interlacer or another compatibility theorem is still needed.
+
+## Remaining three-parameter problem
+
+For each vertex (r\in\{4,5,6,7\}), substitute (R=n-A-B-C):
+\[
+H^{(r)}(t)=
+\underbrace{F_0+(n-A-B)F_r}_{B_r}
++C\underbrace{(F_1-F_r)}_{L_r}
++\binom C2t^2.
+\]
+At every fixed (t<0), this is a convex quadratic in the real variable (C), with leading coefficient (t^2/2>0). This gives a further exact route:
+- on an interval where the desired sign is negative, convexity reduces the maximum to the two endpoints in (C);
+- where the desired sign is positive, one must also control the interior minimum (equivalently, the quadratic discriminant or the nearest integer to its vertex for the actual integer parameter).
+
+The unresolved work is therefore concentrated in the four (H^{(r)}) families, their compatibility in (A,B), and the quadratic-in-(C) minimum. The previous (k=6) common-sign Bernstein certificate does not automatically transfer: the extra quadratic parameter can move roots, so a common sample grid must be proved rather than assumed.
+
+## Verification boundary and next actions
+
+The support lemma is a direct arithmetic consequence of the exact inclusion–exclusion support. The displayed decomposition is obtained by partitioning that finite sum into the cases (m_3=0,1,2) and (m_4+m_5+m_6=0,1). No numerical experiment, root computation, or independent review is being used to claim real-rootedness here.
+
+1. Kernel-check the accompanying Lean support inequalities.
+2. Derive and test exact common-interlacer criteria for the four vertex families.
+3. Analyze the quadratic discriminant in (C) before attempting another continuous Bernstein certificate.
+4. Only promote a (k=7) real-rootedness claim after a complete proof covers every capacity profile and every degree case.
