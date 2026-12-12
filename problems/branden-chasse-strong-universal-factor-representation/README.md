@@ -1,6 +1,6 @@
 # Brändén–Chassé positive-shift representation converse (§6 item (3), second question)
 
-**Status: Complete dependent candidate, author-level.** A negative answer is proved assuming the exact complete candidate Cardon differential CZSDO classification theorem. That dependency has one mathematical ACCEPT; its second audit and literature priority remain pending. The additional construction, source-scope check and novelty require independent review. This is a distinct original question, not an alternative proof of the Cardon classification.
+**Status: Complete candidate, A111 independent mathematical/source ACCEPT, scoped priority CLEAR; second nonauthor review needed.** The pinned Cardon differential CZSDO theorem is now internally verified by A99/A28, including scoped priority. The Fourier domain is checked against de Bruijn's original hypotheses. This is a distinct original question, not an alternative proof of the Cardon classification.
 
 ## Original question
 
@@ -8,7 +8,7 @@ Brändén and Chassé, *Classification theorems for operators preserving zeros i
 \[
  P(z)=e^{i\lambda z}h(z)+e^{-i\lambda z}h^*(z),\qquad \lambda>0,\quad h\in\overline{\mathcal P}(\mathbb H^*).
 \]
-Here \(h^*(z)=\overline{h(\bar z)}\), and \(\overline{\mathcal P}(\mathbb H^*)\) is the class of locally uniform limits of polynomials with no zeros in the open lower half-plane. The shift must be positive for the strip reduction of Theorem 1.8; the zero-shift representation of a real LP symbol is vacuous. Source Theorem 4.5 extends this operator family to the real entire strip class \(\mathcal S_\mu(\mathbb R)\); the counterexample has property (I) on that class and all real polynomials. The Fourier formulation is valid on the common admissible domain, as explained in the manuscript.
+Here \(h^*(z)=\overline{h(\bar z)}\), and \(\overline{\mathcal P}(\mathbb H^*)\) is the class of locally uniform limits of polynomials with no zeros in the open lower half-plane. The shift must be positive for the strip reduction of Theorem 1.8; the zero-shift representation of a real LP symbol is vacuous. Source Theorem 4.5 extends this operator family to the real entire strip class \(\mathcal S_\mu(\mathbb R)\); the counterexample has property (I) on that class and all real polynomials. The Fourier formulation covers all original de Bruijn property (I) inputs: his (1.4) fast-decay and reality assumptions imply entire order below two and hence the real extended LP class whenever zeros lie in a bounded strip. Exponential type of the symbol and positivity of its absolute Taylor majorant justify the Fourier/differential interchange. See the [independent review](im-results/independent-review-agent111.md).
 
 ## Counterexample
 
@@ -20,7 +20,7 @@ For \(N_j=16^j,L_j=2^j\), start with the positive integer lattice, remove \(N_j+
 \]
 is an even real Laguerre–Pólya symbol with simple real zeros. It has arbitrarily long distinct-zero-free intervals, but \(n_+(t)=t+O(\sqrt t)\), giving \(\log M_P(R)=\pi R+O(\sqrt R)\). Its order is exactly one and its type exactly \(\pi\). Each modified interval gets \(L_j^2\) nearby cluster zeros at distance at most \(L_j+1\), so the logarithmic curvature is bounded below by \(4/9\); outside modified intervals a retained integer gives curvature at least one.
 
-The [pinned Cardon candidate theorem](https://github.com/FlareZ123/sniper/blob/37bed1a90a4f368813cc7e908e030e68b0a8c686/problems/cardon-zero-strip-contraction/im-results/curvature-classification-candidate-agent82.md), blob 39f1009114e5339ac576123ed208997d7ac34b9c, supplies
+The [pinned internally verified Cardon theorem](https://github.com/FlareZ123/sniper/blob/37bed1a90a4f368813cc7e908e030e68b0a8c686/problems/cardon-zero-strip-contraction/im-results/curvature-classification-candidate-agent82.md), blob 39f1009114e5339ac576123ed208997d7ac34b9c, supplies
 \[
  W_P(r)\le\sqrt{\max(r^2-4/27,0)}<r\qquad(r>0).
 \]
@@ -30,6 +30,10 @@ The example is stronger than an order-\(3/2\) clustered construction; sparse cha
 
 ## Prior work and review
 
-Cardon, [*Positive defect for entire functions with a prescribed Laguerre–Pólya real part*, arXiv:2612.00388](https://arxiv.org/abs/2612.00388), Nov. 30, 2026, solves the first (partner existence) part of §6(3): positive representation is possible exactly for bounded distinct real zero gaps. The new negative answer to the second question follows from positive-curvature sufficiency, which goes beyond the bounded-gap condition. The elementary phase obstruction here does not depend on Cardon's positive-defect theorem. No prior example answering the second question was found in the initial search. Full current literature priority must still be independently cleared.
+Cardon, [*Positive defect for entire functions with a prescribed Laguerre–Pólya real part*, arXiv:2612.00388](https://arxiv.org/abs/2612.00388), Nov. 30, 2026, solves the first (partner existence) part of §6(3): positive representation is possible exactly for bounded distinct real zero gaps. The new negative answer to the second question follows from positive-curvature sufficiency, which goes beyond the bounded-gap condition. The elementary phase obstruction here does not depend on Cardon's positive-defect theorem. No prior example answering the second question was found in the initial search. A111 targeted priority search and source-scope review CLEAR, including the verified Cardon dependency. Direct PDF screenshot rendering remained inaccessible; relevant indexed original text retrieved. No claim of exhaustive external literature.
 
-Review exact proof and dependency, growth and type calculation, all source-domain conditions, and external priority. Do not mark verified unless the pinned Cardon candidate is accepted by two nonauthors and priority-cleared, and this separate counterexample has the required reviews and priority clearance. No property (II) assertion. The broader §6(1) strip-preserver classification and §6(2) property (II) questions are not addressed.
+[A111 signed ACCEPT](im-results/independent-review-agent111.md), exact review blob `0d729662e9e1a0c388ad47b349769c2065bedc75`, independently checks the exact A82 manuscript, dependency, growth and type, curvature, phase obstruction, original de Bruijn Fourier-domain bridge, and scoped priority. The dependency is already verified. Second distinct nonauthor ACCEPT of A82 remains required before promotion.
+
+## New exact-curvature companion
+
+A111 strengthens the counterexample: an even real simple-zero LP symbol of order one, exact exponential type π, unbounded consecutive zero gaps, and curvature infimum **exactly π²** (the half-integer lattice value). Two endpoint clusters in each sparse modified half-integer block dominate every removed point outside the block; inside the curvature is ≥16. Integer sample points between blocks give the matching asymptotic upper bound. [Proof and independent review](im-results/independent-review-agent111.md); [Lean arithmetic](sims/Cluster111.lean), blob `fa6566e6434a259c52f5ba0a5990cba89f32179c`, 15 strict standard-only checks; entire-function analysis analytic. This companion does not count as another original solution and needs independent review. No property (II) assertion. The broader §6(1) strip-preserver classification and §6(2) property (II) questions are not addressed.
