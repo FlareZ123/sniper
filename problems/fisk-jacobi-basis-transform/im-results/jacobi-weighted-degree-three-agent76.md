@@ -18,7 +18,7 @@ Thus any real output root is strictly inside (-1,1); these statements do not by 
 
 **Theorem B.** For N=1,2,3, interval preservation through degree N is equivalent to a-c,b-c in E_N. All positive-degree outputs have distinct simple roots in (-1,1), even for repeated input roots.
 
-Theorem B is stronger than the previously established weighted sufficient region (min(a,b)-c and |a-b| in E_N). For example c=1,a=3.1,b=3.2 satisfies the new degree-three criterion but not the earlier normalized-gap sufficient criterion. The N>=4 sufficiency of the endpoint criterion is not asserted.
+Theorem B is stronger than the previously established weighted sufficient region (min(a,b)-c and |a-b| in E_N). For example c=1,a=3.1,b=3.2 satisfies the new degree-three criterion but not the earlier normalized-gap sufficient criterion. This algebraic certificate does not address N>=4. The subsequent [split beta kernel proof](jacobi-weighted-finite-sharp-agent76.md) establishes the endpoint criterion for every finite N (author-level, independent review pending).
 
 ## Proof of A
 
