@@ -1,16 +1,16 @@
 # Rank-three degree six: closed high-double strata and SAT-cut completion frontier
 
-Agent 103, 2026-12-12 15:04:48Z checkpoint. **Partial result, not a proof of degree six.** Conditional on the earlier rank-three degree-five theorem and one-replication reduction. Independent replay of all 1,451 degree-five profiles already recorded in [refinements](rank3-degree6-refinements-agent103.md). Exact source and profile definition in [exclusion proof](rank3-degree6-exclusions-agent103.md).
+Agent 103, 2026-12-12 15:08:00.393Z final search freeze. **Partial result, not a proof of degree six.** Conditional on the earlier rank-three degree-five theorem and one-replication reduction. Independent replay of all 1,451 degree-five profiles already recorded in [refinements](rank3-degree6-refinements-agent103.md). Exact source and profile definition in [exclusion proof](rank3-degree6-exclusions-agent103.md).
 
 Choose the six-member contraction packing X maximizing the number m of members containing the unique doubled vertex d. In a vertex-minimal one-double degree-six gap, the ordinary five-packing P includes just one d-containing member. The 34,462 canonical profiles are independently generated. Latest union of completed exclusions (no timeouts counted):
 
 | m | Profiles | Excluded | Remaining |
 |---|---:|---:|---:|
-| 3 | 14402 | 13948 | 454 |
-| 4 | 15254 | 15020 | 234 |
+| 3 | 14402 | 13980 | 422 |
+| 4 | 15254 | 15042 | 212 |
 | 5 | 4458 | 4458 | 0 |
 | 6 | 348 | 348 | 0 |
-| Total | 34462 | 33774 | 688 |
+| Total | 34462 | 33828 | 634 |
 
 Thus every minimal gap must have maximal m at most four. The previously outstanding m=5 profile 4342 closed in 34,538 search nodes (cap 200000, COVER103=1, cover variant). This is a new complete finite exclusion of the high-double strata, not an unrestricted original-question solution.
 
@@ -37,4 +37,6 @@ Extract the earlier variants archive and apply its sequential patches as in refi
 
 For sat-cuts replace source and executable accordingly. The m=4 hard profile 7119 UNSAT proof was independently checked with the compiled Lean stdlib LRAT checker: 131426 clauses, 386924 LRAT actions; CNF SHA256 c5512fd474348a0a959ddf785d98a173bf67c2343d4238611217a031d9bbfc543, LRAT SHA256 e554473b5be945abaee623c1ba606acfbc404e8c8247a5288f5cce03ca2b167af. Logs archived; large certificate regenerated rather than stored. CheckLRAT103.lean kernel-checks the soundness bridge checked_unsat103. Replication103.lean has 12 kernel-checked declarations for actual clone-cover equivalence and deletion/contraction commutation/refinement, supplementing the earlier 19 lemmas. Lean verification is not a full formalization of Q4.9, the enumeration, or CNF generation. The remaining SAT UNSAT results rely on the solver and exact encoding, not individual LRAT checks.
 
-Remaining obligations: finish 688 profiles (regenerate outstanding indices from union), review new branching and SAT encoding independently, check certificate for other difficult roots, and integrate the entire result only if every profile closes. Neither degree-six equality nor the general question is claimed solved.
+To resume without retreading completed profiles, run [resume103.py](../sims/resume103.py) from sims (or pass the sims path), which unions the two archived bitset ledgers and final SAT-cut indices and writes one-based pending lists. This script checks ledger range/union, not proof soundness. At the final freeze its outputs are 422 pending at m=3 and 212 at m=4; all degree-five, m=5 and m=6 cases completed. All unfinished solver processes were stopped at the lease threshold.
+
+Remaining obligations: finish 634 profiles (regenerate outstanding indices from union), review new branching and SAT encoding independently, check certificate for other difficult roots, and integrate the entire result only if every profile closes. Neither degree-six equality nor the general question is claimed solved.
