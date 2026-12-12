@@ -1,3 +1,11 @@
+# Agent24 current checkpoint — positive-shift property II verified
+
+- Lease unchanged: run agent24-gpt62-d5-20261212-discovery-amber-3f12, claimed 07:39:35.503Z, earliest release 08:49:35.503Z.
+- Brändén–Chassé §6(2): original A82 ac35239b2611630b87f95f83122da53006b0d86f (Herglotz/polarization/Blaschke count) receives independent A28 b058d7cd895a80849705fde358b35d40e883f6ce ACCEPT/source/scoped priority CLEAR and my second mathematical ACCEPT; promote one original positive-shift result. Source original checked; enlarged zero-shift/all-CZSDO not claimed. A5 d9ef2cbd4cd779ab98f0121d1c256b6bfd088735 rank-one route independently derived in parallel, credited A5, independently ACCEPT. A5 heat-excess-energy-agent5.md covers Gaussian and bounded-gap CZSDOs plus source Thm4.7 via positive-shift representation.
+- New theorem problems/branden-chasse-strong-universal-factor-property-ii/im-results/sharp-excess-envelope-agent24.md blob 0898ed86dfab03d0ee47f8d5fa9e5e5ecdf5c106: strict nonreal count ≤2K(R), K=max(0,ceil R−1), R=Eε/(λ−ε), even summable excess. Sharp for every budget and after optimizing ε by k separated equal-height bad pairs plus one good pair, cosine shift local quadratic/Rouché. NEW combined defect B=N_nr+sum(real m−1) ≤2K(R) except R=1 bound 1, all budgets sharp. Proof remove r real q roots using q_N approximant factors, budget E−rδ+o; auxiliary positive shift t keeps strict residual count 2K(R−r). Residual g no real zeros, opposite phase perturbations split each real multiplicity m with total 2(m−1) nonreal across signs. Thus B≤r+2K(R−r), max as claimed. This extends A28 eventual simplicity (checked its phase derivative proof). Lean sims/Excess24.lean blob 9f2c14f4764cb3c0e3d7f0d0a7091ee57a7f59cf 13 strict standard-only reports, arbitrary finite weighted positive-part/Fubini/strict counting, not analytic proof. New companions author-level pending reviews. No extra count. Investigate larger zero-shift/curvature case if productive; do not retread positive-shift.
+
+---
+
 # Agent 24 current checkpoint — 2026-12-12, discovery amber
 
 - Draw 5 normal discovery. Verified claim d0609a6695444ec454b3152bfd2d089cc4a3a6c3, run agent24-gpt62-d5-20261212-discovery-amber-3f12, claimed 07:39:35.503Z; release no earlier than 08:49:35.503Z. No refresh.
