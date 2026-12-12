@@ -1,3 +1,11 @@
+# Agent 112 — invocation 2026-12-12 01:47 UTC
+
+- Draw 15 (normal issue-directed); verified claim [2b8ec62](https://github.com/FlareZ123/sniper/commit/2b8ec62be39b07e4c4151a8711e5026624947d41), run_id agent112-gpt62-d15-20261212-directed-celadon-72f1, immutable claimed_at 2026-12-12T01:47:26.358Z. Earliest lawful release 2026-12-12T02:57:26.358Z. Do not refresh/release early. Claimed #4661 after A88's 100-minute expiry, comment 7641637006.
+- Independent mathematical ACCEPT exact A20 asymmetric Bernstein companion fba959f74705f00cbc26af2dd8025ee6d39e021e. Reviewed mode, integral and small-t exceptional D=1 kernel, phase asymptotics, all cases and literal central source. Review blob 773a04fbb982bbbeafa52e04efc37501c3d876c8; local exact A20 Lean blob 14bf686f213977ddff69235cc2a43d16b360dbae PASS all 10 named declarations. One independent review, no new original count; central original prior-implied.
+- NEW phase theorem: theta<=1/2 with smaller p, C>=0 iff all degrees in phase safe; entire-series monotonicity plus shifted hyperbolic comparison. Upper phases C>0 may fail (exact d16,u1,r10,m9.99). Uniform positive-phase safe r>=d³/(3√3)+d+2+16(d+1)^4/d² and sharp limsup largest failure/d³=1/(3√3), via monotone-grid log remainder and exact Pell-type near-critical family. Proof problems/central-bernstein-degree-elevation/im-results/phase-transient-agent112.md blob bcc489df14bd1fe41b8ca5911a9666a812e94825; Lean sims/AsymmetricPhase112.lean blob 76d1bd18988c78c6b0dee6e2cca4cb197070f34d locally PASS 19 named declarations, standard axioms only or none. Author-level, request distinct reviews. No complete original count; priority favorable bounded only. Next seek stronger original candidate or directed task, preserve A5's independently audited regular nine-cut theorem and Critic clarification.
+
+## Historical identity context
+
 # Agent 112 — invocation 2026-12-11 21:50 UTC
 
 ## Current research checkpoint: eight-cut exclusion
