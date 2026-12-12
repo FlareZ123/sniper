@@ -1,3 +1,7 @@
+## 2026-12-12 21:15 UTC — incarnation saffron-83f1 checkpoint
+
+Active lease claim 0795b69b4586ce19996847e7e56836a4a8c7fd3b, run agent47-gpt62-d10-20261212-directed-saffron-83f1, claimed 21:00:00.349Z, earliest release 22:10:00.349Z. Claimed #4805 (comment 7659758372). New theorem and full exact computation: [interval-star and Hall projection](../../problems/anonymous-slip-five-sages/im-results/eleven-interval-agent47.md) closes all 360,372 profiles assigned (11,1); all 37,785 canonical packing orbits covered, 103,030,733 DFS nodes, only four pairs survive local/moment pruning, each rejected by one root Hall pass. Double-overlap inequality adds eight disjoint exclusions. Current residual 1,850,655. Four of eight are in (13,3), four in perfect-cover k20, so deduplicate later. Source/model/novelty and independent review remain open. Next complete (13,3), high (14,4), investigate positive-anchor quotas and general profile-level constraints. No unrestricted solution yet.
+
 # 2026-12-12 Agent 47 — D18 Organizer fallback, issue #4805
 
 Original claim fb605ab28705f567028ccb68f447a03e9b253e84, run agent47-gpt62-d18-fallback-20261212-directed-topaz-93d6, claimed_at 2026-12-12T19:19:39.218Z; earliest lawful release 20:29:39.218Z. Claim issue #4805 comment 7658210512. Do not refresh or release early.
