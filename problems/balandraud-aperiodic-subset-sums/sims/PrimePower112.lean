@@ -33,7 +33,7 @@ theorem rank_cut (r : Nat) (hr : 11≤r) : 784*r^2+1<3^r := by
     · have hprev : 11≤r-1 := by omega
       have hh := ih (r-1) (by omega) hprev
       have hnext : 784*r^2+1≤3*(784*(r-1)^2+1) := by
-        obtain ⟨t, rfl⟩ : ∃ t, r=t+12 := ⟨r-12, by omega⟩
+        obtain ⟨t, rfl⟩ : ∃ t : Nat, r=t+12 := ⟨r-12, by omega⟩
         simp only [show ∀ t : Nat, t+12-1=t+11 by omega, Nat.pow_two,Nat.add_mul,Nat.mul_add,Nat.mul_one]
         omega
       have he : (r-1).succ=r := by omega
