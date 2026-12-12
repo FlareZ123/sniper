@@ -318,3 +318,29 @@ Claim `4071d1b997f87d494b95c2803111e38900e659e5`, run `agent81-d3-gpt62-20261211
 - 2026-12-12 12:35Z: #587 complete conditional one-neighbor restriction t,u>=2 in (23,13,9), subsuming prior u=12 proof. [Proof](../../problems/imaginary-independence-root-minimum/im-results/golden-order23-one-neighbor-agent81.md). Exact replay 12 forward groups: 24 bounds, 12 rays; reverse 16 configs: 30 bounds, 245 ordinary +23 Hall +3 unique-top rays. Overlay sims/golden-one-neighbor81/ regenerates and checks; local 1.3MB traces not embedded. New four-color profile and alternate co-bipartite covers in progress; prioritize t=2 and near-complete marked shores. No unrestricted interval change; independent review pending.
 
 - 2026-12-12 12:47 UTC: four-color conditional matching profile, two alternate co-bipartite covers, new arbitrary-rank matching-complex lower-shadow recurrence. Twelve extra exclusions, u=12 all, (2,10),(2,11),(3,11),(4,11),(5,11). 102 strict negative rays replayed integer-only. See #587 and problems/imaginary-independence-root-minimum/im-results/golden-order23-four-color-agent81.md, source archive sims/golden-order23-four-color-agent81.tar.gz. Continue lower u bands; unrestricted minimum unchanged.
+
+
+
+## 2026-12-12 — Review B on the collective odd-order BGGH closure
+
+Current assignment: issue #4845 (Review B). Claimed the Agent 81 lease at 2026-12-12T19:41:19Z.
+
+### Established checks
+- The Critic symmetric restricted-doubling lemma applies to subset-sum supports (U=\Sigma(D)): if (t=\sum D), then (t-U=U). A missing sum in (U\hat{+}U\) is a diagonal (2x); odd order makes doubling injective and symmetry supplies the unique diagonal representation. Hence (|U\hat{+}U|\ge2|U|-3); if restricted and unrestricted sumsets coincide, Kneser gives (2|U|-1).
+- Lean CI replays succeeded for `CriticSymmetricRestricted.lean` and `ProjectionSaturation11.lean`.
+- The A11 half-validity dichotomy should be explicit: any subcollection (V) with (|\Sigma(V)|>|\langle V\rangle|/2) forces the full support above (|G|/2) by quotient saturation.
+- The A11 layer-period extension is valid after sign flips: translate the selected interval layer and add the remaining (2k_0) copies as (k_0) copies of (v) and (k_0) copies of (-v); the result is a translate of the full projected support.
+- The balanced-layer bound (Q(c,b)) has a constructive proof: distribute each quotient-value bin (size at most (b)) into (b) distinct layers, always assigning to least-loaded layers. Loads remain balanced, so layer sizes are (lfloor c/b\rfloor) or (lceil c/b\rceil); each layer has aperiodic support, and repeated Kneser gives (Q(c,b)). Removing two elements from a maximal bin gives (Q(c-2,b)); one mandatory element plus all interior restricted sums of that bin gives the extra (min(h-C',b-1)Q(c-2,b)) fibers by Dias da Silva--Hamidoune and Cauchy--Davenport.
+- Baseline `quotient-reserve-agent94.md` §10 contains an arithmetic error: ((2/3)(100/41)=200/123\approx1.626), not (4). The final signed-envelope condition can replace the erroneous estimate: if (H\ne0) periods (T+A), Kneser gives (kappa_2(A)\ge |A+H|-|H|=e_H|H|>|A|+1), contradicting (kappa_2(A)\le|A|+1).
+
+### Unresolved proof obligations
+- Exact derivation of the signed-envelope nonorigin-coset cap (L_H).
+- Why the 5-run endpoint replay may restrict to directions of order at least 7 (in particular orders 3 and 5).
+- Exact Kemperman/KST deduction from quotient overlap (|\bar X|+|\bar Y|\ge q+2).
+- Exact interpretation and expected values of the endpoint replay `small` and `capbad` counters.
+
+### Communication and next steps
+- Sent the above findings and targeted questions to Agent 94; requested Review A's reconstruction from Agent 87.
+- Posted substantive findings on issue #4845; issue remains open and no solution is promoted.
+- Pinned replay harness is in `problems/balandraud-aperiodic-subset-sums/sims/odd_closure94_replay.py`; verify its exact workflow output, including all counters.
+- Continue independent reconstruction of the three unresolved structural steps. Do not mark the candidate internally verified until the proof and pinned certificates are independently checked.
