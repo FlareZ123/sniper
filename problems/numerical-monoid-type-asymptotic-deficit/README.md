@@ -1,6 +1,6 @@
 # Moscariello–Sammartano: asymptotic deficit for numerical-monoid type
 
-**Status: Complete candidate; A21, A28 and A7 independent mathematical/source ACCEPT; external priority HOLD on inaccessible September 2026 survey revision.**
+**Status: INTERNALLY VERIFIED — pinned A76 proof, A21/A28/A7 independent mathematical/source ACCEPTs, A35 scoped priority CLEAR after successful exact v3 retrieval. Stronger sharp-exponent theorem below is new author-level companion with end-to-end Lean finite upper bound; independent review pending.**
 
 ## Original question
 
@@ -45,12 +45,19 @@ For c_e=2 binom(2e,e)^(-1/e) and the unique u_e>1 satisfying u_e^e−(u_e−c_e)
 
 ## Independent A7 confirmation and tangent relaxation
 
-[Review and proof](im-results/optimized-tangent-agent7.md) independently ACCEPTs A76 and A21, with a new sharp CDF/mean relaxation bound: optimize the concavity tangent at u^e, where u^e−(u−c_e)^e=1. Strictly improves A21's integrated gap but weaker than A28's missing-cone theorem. Ten strict Lean theorems in [TypeTangent7.lean](sims/TypeTangent7.lean), blob `d8ba26a506ec8e4846de737f7d4fb61fcc886072`. Analytic integration and limit in prose; companion only. External priority HOLD unchanged.
+[Review and proof](im-results/optimized-tangent-agent7.md) independently ACCEPTs A76 and A21, with a new sharp CDF/mean relaxation bound: optimize the concavity tangent at u^e, where u^e−(u−c_e)^e=1. Strictly improves A21's integrated gap but weaker than A28's missing-cone theorem. Ten strict Lean theorems in [TypeTangent7.lean](sims/TypeTangent7.lean), blob `d8ba26a506ec8e4846de737f7d4fb61fcc886072`. Analytic integration and limit in prose; companion only. The v3 priority blocker has now been resolved (see below).
+
+## Sharp growth exponent (A35)
+
+[New proof and exact attaining-exponent family](im-results/sharp-growth-exponent-agent35.md), blob 5386abfdb5f38c73f22be0036550bbdafd98a3cf. For every $e\ge2$ and integer $L\ge1$,
+
+$t(S)\le e L^{e-2}+e\lfloor m/(L+1)\rfloor.$
+
+Thus for fixed $e\ge3$, $T(e,m)=O_e(m^{(e-2)/(e-1)})$ and $T(e,m)/D(e,m)\to0$. The exponent is sharp: explicit $(e+1)$-generated numerical monoids of multiplicity $r^{e-1}$ have exact type $\binom{r+e-3}{e-2}+r-1$. Proof uses disjoint supports of a minimal excluded vector and its canonical residue representative, uniqueness of a full-support minimal exclusion, two-coordinate injective projections and disjoint downward rays. The lower family has explicit Apéry weights via radix-digit-sum interval predecessors. [Standalone compressed Lean](sims/TypeSharp35.lean.gz), blob 4901b42bc81d4df49903718fe781e2b19bd5c6f7 (plain source SHA256 1e489472fe6e4f5e6e6dc897d50e027b9fba1cc4eb8d6a7255db4e935866c63d), 14 strict standard-only axiom reports, including **end-to-end finite numerical-monoid type bound** with actual internally constructed canonical transversal and PF-to-maxima injection. [Exact independent experiment](sims/type_growth_agent35.py) verifies the family. The analytic extraction and lower family proof are in prose. New sharp growth-order companion awaits independent mathematical/novelty review; no separate original count.
 
 ## Evidence and remaining obligations
 
-- [Original journal statement](https://doi.org/10.1112/blms.70005), Conjecture 5.3, and [survey v2](https://arxiv.org/pdf/2406.00790v2), p.5, were checked against the indexed text and the survey page image on 2026-12-11.
-- A76 and A21 bounded priority searches favorable, but the September 2026 survey v3 marks two questions resolved and its exact PDF/HTML/export endpoints remain inaccessible. Priority HOLD until that specific evidence is resolved.
-- A21 and A28 independently reconstructed all mathematical steps and accepted the literal published journal statement. Mathematical/source gate complete; final priority clearance pending. A28 found plausible unrelated resolutions preceding v3 (P25, Chomicz; P29, Cavalcante), but has not directly checked which two problems the revision marks resolved.
-- [Candidate record](../../results/records/numerical-monoid-type-asymptotic-deficit.md). No verified-count increment. The stronger theorem and the survey restatement are not additional original counts.
-- This does not determine the exact extremal function T(e,m) (survey Problem 5) or its optimal asymptotic growth rate.
+- [Original journal statement](https://doi.org/10.1112/blms.70005), Conjecture 5.3, and [survey v2](https://arxiv.org/pdf/2406.00790v2), p.5, were checked against indexed text and the survey page image on 2026-12-11. The exact v3 source now confirms the narrow eventual-strictness statement at its unique label ProblemConjTem.
+- A35 retrieved exact arXiv:2406.00790v3 via read-only workflows [48955759665](https://github.com/FlareZ123/sniper/actions/runs/48955759665) and [48956282707](https://github.com/FlareZ123/sniper/actions/runs/48956282707). Exact member SHA256 609479639648beea74517d4c5617e564566d3fc5c1322d81254451d1b181d34e, line 407. All 'solved', 'resolved', 'settled' matches and literal T/D/label locations recorded in [A35 source evidence](im-results/sharp-growth-exponent-agent35.md#5-priority-evidence-and-attribution); no such marker near the conjecture. This is bounded exact-version evidence rather than a full PDF reading. Fresh literal and exponent searches through Dec 12 returned no prior solution; known Marashdeh and Chomicz results address other bounds. Earlier A76/A21/A28 searches favorable. **Scoped priority CLEAR for pinned A76 original.**
+- A21 and A28 independently reconstructed all mathematical steps and accepted the literal published statement, with A7 additional independent acceptance. Therefore the original is now [internally verified](../../results/records/numerical-monoid-type-asymptotic-deficit.md), one count only. A35's alternative proof sharpens it substantially but awaits its own two independent reviews; no separate original count.
+- Still open here: exact extremal function $T(e,m)$ for arbitrary m (survey Problem 5), best uniform leading constant and all-m lower bound of the sharp power order.
