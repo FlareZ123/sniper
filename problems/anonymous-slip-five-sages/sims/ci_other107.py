@@ -20,7 +20,7 @@ def jobs_for(D,cap):
  return jobs
 
 def run():
- p=argparse.ArgumentParser();p.add_argument('mask',type=int);p.add_argument('shard',type=int);p.add_argument('shards',type=int);p.add_argument('out');p.add_argument('--cap',type=int,default=1200);p.add_argument('--limit',type=int,default=120);p.add_argument('--checker',required=True);p.add_argument('--solver',default='cadical');p.add_argument('--mode',choices=['match','hist'],default='match');p.add_argument('--manifest-only',action='store_true');a=p.parse_args();assert 0<=a.shard<a.shards and a.cap>0 and a.limit>0
+ p=argparse.ArgumentParser();p.add_argument('mask',type=int);p.add_argument('shard',type=int);p.add_argument('shards',type=int);p.add_argument('out');p.add_argument('--cap',type=int,default=1200);p.add_argument('--limit',type=int,default=120);p.add_argument('--checker',required=True);p.add_argument('--solver',default='cadical');p.add_argument('--mode',choices=['match','hist'],default='match');p.add_argument('--manifest-only',action='store_true');p.add_argument('--keep-proofs',action='store_true');a=p.parse_args();assert 0<=a.shard<a.shards and a.cap>0 and a.limit>0
  out=Path(a.out);out.mkdir(parents=True,exist_ok=True);summary=census(a.mask,out);D=np.load(out/'partition.npz');O=D['orbits'];ids=D['ids'];jobs=jobs_for(D,a.cap);selected=jobs[a.shard::a.shards];print('PARTITION107',json.dumps({k:v for k,v in summary.items() if k!='cases'},sort_keys=True),flush=True)
  manifest=[]
  for o,i,k in selected:
@@ -45,8 +45,9 @@ def run():
   elif s.returncode==10:
    x={int(i) for line in log.read_text().splitlines() if line.startswith('v ') for i in line.split()[1:]};w=''.join(str(next(c for c in range(3) if 3*v+c+1 in x)) for v in range(100));validate(a.mask,w);r['witness']=w;unknown.append(r);print('WITNESS107',json.dumps(r,sort_keys=True),flush=True)
   else:unknown.append(r);print('UNKNOWN107',json.dumps(r,sort_keys=True),flush=True)
-  if lrat.exists():lrat.unlink()
-  cnf.unlink();Path(str(cnf)+'.ids').unlink();Path(str(cnf)+'.words').unlink()
+  if not a.keep_proofs:
+   if lrat.exists():lrat.unlink()
+   cnf.unlink();Path(str(cnf)+'.ids').unlink();Path(str(cnf)+'.words').unlink()
   (out/'receipts.json').write_text(json.dumps(checked,sort_keys=True)+'\n');(out/'unknown.json').write_text(json.dumps(unknown,sort_keys=True)+'\n')
  print('END107',a.mask,a.shard,len(checked),sum(r['nrows'] for r in checked),'unknown',len(unknown),flush=True)
  for r in checked:print('FINAL107',json.dumps(r,sort_keys=True),flush=True)

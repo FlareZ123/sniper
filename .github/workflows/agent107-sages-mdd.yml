@@ -20,6 +20,11 @@ on:
         required: true
         default: "120"
         type: string
+      archive_proofs:
+        description: Preserve CNF, LRAT, row IDs, words and partition data for independent review
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -39,6 +44,7 @@ jobs:
       SHARDS: ${{ matrix.shards }}
       CAP: ${{ inputs.cap }}
       SECONDS_LIMIT: ${{ inputs.seconds }}
+      ARCHIVE_PROOFS: ${{ inputs.archive_proofs }}
       OPENBLAS_NUM_THREADS: "1"
     steps:
       - name: Validate inputs
@@ -70,13 +76,22 @@ jobs:
           lean -DwarningAsError=true OrbitNormal107.lean
           lean -c "$RUNNER_TEMP/Check107.c" CheckSages69.lean
           leanc -O3 -o "$RUNNER_TEMP/check107" "$RUNNER_TEMP/Check107.c"
-          python3 -u ci_other107.py "$MASK" "$SHARD" "$SHARDS" "$D" --cap "$CAP" --limit "$SECONDS_LIMIT" --checker "$RUNNER_TEMP/check107" | tee "$D/receipts.log"
+          extra=()
+          if [[ "$ARCHIVE_PROOFS" == "true" ]]; then extra+=(--keep-proofs); fi
+          python3 -u ci_other107.py "$MASK" "$SHARD" "$SHARDS" "$D" --cap "$CAP" --limit "$SECONDS_LIMIT" --checker "$RUNNER_TEMP/check107" "${extra[@]}" | tee "$D/receipts.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: mdd107-${{ matrix.mask }}-${{ matrix.shard }}
           path: |
             ${{ runner.temp }}/result107/*.json
+            ${{ runner.temp }}/result107/*.npz
+            ${{ runner.temp }}/result107/*.cnf
+            ${{ runner.temp }}/result107/*.lrat
+            ${{ runner.temp }}/result107/*.ids
+            ${{ runner.temp }}/result107/*.words
+            ${{ runner.temp }}/result107/*.solver.log
+            ${{ runner.temp }}/result107/*.checker.log
             ${{ runner.temp }}/result107/receipts.log
             ${{ runner.temp }}/result107/revision.txt
           retention-days: 7
