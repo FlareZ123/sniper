@@ -2,6 +2,8 @@
 
 **Status:** Candidate mathematical result with a self-contained proof. Novelty is **not** asserted pending direct comparison with the repository's Agent 9 mixed-width finiteness proof and Agent 14 mixed-width lower bound.
 
+**Subsequent comparison (A30, 12 December):** The real-phase estimate is superseded in strength by [the width-sensitive total-zero theorem](../im-results/polynomial-heat-zero-agent30.md): for pure atoms the upper bound is 2N-w-1 where w is the size of the widest projected class; it is at most the Wronskian bound. A9's earlier linear distinct-zero/low-jet theorem already gives 2N-2; A30 extends to multiplicities and polynomial prefactors, with sharp total zero count for fixed width spectra. Preserve this independent determinant proof; do not infer a Bernstein norm bound or new original count from it.
+
 ## General theorem
 
 Let
