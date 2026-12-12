@@ -137,6 +137,19 @@ A=
 \]
 Every row and column sums to 24; the row carry profile is (2,0,2,0), and the column carry profile is (1,1,1,1).
 
+A mixed profile pair can be feasible even when one side is concentrated:
+\[
+t=(2,2,0,0),\qquad u=(2,1,1,0),\qquad
+A=
+\begin{pmatrix}
+14&4&4&2\\
+4&14&4&2\\
+4&5&15&0\\
+2&1&1&20
+\end{pmatrix}.
+\]
+Every row and column sums to 24, and the row/column carry profiles are exactly t and u. This illustrates why equal total carries alone are not sufficient, but also why the exact cut criterion is more informative than a blanket concentration rule.
+
 By contrast, \(t=u=(2,2,0,0)\) is impossible. At k=2, the left side of condition 3 is \(5(2+2)=20\), while the right side is
 \[
 (4-2)4+\sum_{j=1}^4\min(5u_j,4)=8+16=24.

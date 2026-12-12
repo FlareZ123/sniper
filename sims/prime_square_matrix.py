@@ -132,6 +132,7 @@ def main():
     assert feasible is not None
     assert not profile_criterion(5, [2, 2, 0, 0], [2, 2, 0, 0])
     assert realize(5, [2, 2, 0, 0], [2, 2, 0, 0]) is None
+    assert realize(5, [2, 2, 0, 0], [2, 1, 1, 0]) is not None
 
     # Cross-check the closed cut criterion against max-flow for all bounded
     # equal-sum profiles in several small dimensions.
