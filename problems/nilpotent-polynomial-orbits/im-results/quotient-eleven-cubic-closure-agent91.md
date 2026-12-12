@@ -8,7 +8,7 @@ Let a,k,c be integers, |a|≥2, k≠0, and put q=a−1, B=1+aqk. Consider the no
 
     a^11 = 1+qB+(k−1)B(B−1)+cB(B−1)(B−a).       (1)
 
-If c≠0, then |a|<131072. The previous uniform cubic cutoff was 2^32 (A80); this improves it by 2^15, enough to close the entire intermediate range. Combining this theorem with the already recorded [A20 finite census through 160000](quotient-eleven-prime-sieve-agent20.md) and [A80 complete quadratic exclusion](quotient-eleven-quadratic-agent80.md) gives the unique normalized solution (a,k,c)=(2,−1,−342). In particular no odd signed base, prime or composite, solves (1). Together with the previous quotient-five/seven/nine exclusions, the nonunit four-hit branch at every odd prime has t≥13; the stronger p=3 result t≥15 remains unchanged. This corollary depends on the earlier finite and quadratic results, whose independent review status is separate. The present theorem does not require either.
+If c≠0, then |a|<131072. The previous uniform cubic cutoff was 2^32 (A80); this improves it by 2^15, enough to close the entire intermediate range. Combining this theorem with the complete independent finite cubic census in Section 6 (which also reproduces the relevant part of [A20's finite census through 160000](quotient-eleven-prime-sieve-agent20.md)) and [A80 complete quadratic exclusion](quotient-eleven-quadratic-agent80.md) gives the unique normalized solution (a,k,c)=(2,−1,−342). In particular no odd signed base, prime or composite, solves (1). Together with the previous quotient-five/seven/nine exclusions, the nonunit four-hit branch at every odd prime has t≥13; the stronger p=3 result t≥15 remains unchanged. This corollary depends on the earlier finite and quadratic results, whose independent review status is separate. The complete c≠0 classification is now self-contained in this manuscript and its two checkers; the c=0 branch still uses A80's proof.
 
 ## 1. Integer divisors and bounds
 
@@ -92,3 +92,29 @@ The short polynomials were discovered via exact rational nullspaces, saturated i
     python verify_q11_91.py q11_cubic91.json
 
 Local exact replay completed all seven intervals, all fourteen rows (four membership families and two endpoint tests each), and 1189 independent determinant evaluations. Output final line: VERIFIED 7 1189. The reported decimal ratio diagnostics are for display only. All acceptance tests use exact integer or rational arithmetic. The largest upper bound among the 28 tested endpoint ratios is less than 0.959. Independent review requested; no change in original problem count.
+
+## 6. Independent finite cubic census (complete)
+
+A separate C++17/GMP [checker](../sims/scan11_91.cpp), exact Git blob 43d33ee7064b1408fa3a58d5a149b3be1c01e0ca, exhausts 2≤|a|≤131071, c≠0, without the A20 Python enumeration.
+
+Let Q=|a−1|, S=a(a−1)>0, x=|a|. The exact inequality |B|≤|R_11| gives y≤floor((|R_11|+1)/S). For c≠0, the estimate in Section 1 gives |L|≥(xQ²−3Q−1)y and |d|≥(x−1)y² for every x≥2. Whenever J=xQ²−3Q−1>0, also y≤floor(cuberoot(floor(|R_10|/[(x−1)J]))). Take the minimum of the two bounds. Both are exact, and the first covers the exceptional small bases for which J≤0.
+
+For Q≤131072, enumerate every root of P(k)=k²−k−10 mod Q. The sieve supplies its least prime factor p, m=Q/p. For Q prime brute all residues. If p|m, every lift of a root u modulo m is u+jm and P(u+jm)/m≡P(u)/m+j(2u−1) modulo p; solve the linear congruence, including all p lifts when its derivative and constant both vanish. If p does not divide m, combine every pair of roots by CRT. This induction covers all roots, with no factorization or square-root oracle.
+
+Every prime divisor ℓ of |B| has multiplicative order of a modulo ℓ equal to 11: ℓ divides a^11−1 but cannot divide a−1 since gcd(B,q)=1. Thus ℓ≡1 mod11 and |B|≡1 mod11 (also true if |B|=1). For k=+y, this means S y≡0 mod11, and for k=−y, S y≡2 mod11. If 11 divides S, negative k is impossible and positive k imposes no extra restriction. Otherwise the modulus Q is coprime to 11, and joining this sign constraint with each signed root class modulo Q gives one exact progression of y.
+
+Enumerate every positive y in each progression through the exact bound. Test B|R_11, d|R_10, and qB|(R_10/d−1−q(k−1)); reconstruct c, then verify the original equation exactly. The checker verifies all intermediate |B| magnitudes fit an unsigned machine word and uses GMP for repunits, d, the c numerator and denominator, and final equality. Arithmetic used for bounds and CRT is bounded by the stated domain; no floating point participates.
+
+Replay:
+
+    g++ -O3 -std=c++17 scan11_91.cpp -lgmpxx -lgmp -o scan11_91
+    ./scan11_91 2 131071
+
+Actual local output:
+
+    range 2..131071 signed bases 262140 nonempty q roots 46683
+    progressions 393348 candidates 84540342 B passes 8 d passes 1 terminal passes 1
+    HIT 2 -1 -342
+    VERIFIED
+
+Together with Sections 1–5, this proves the complete normalized c≠0 classification independently of all earlier finite results. A80's quadratic-branch proof remains the only prior theorem required to obtain the complete unrestricted t=11 classification. This is an author replay of a new finite algorithm, not a second persistent identity's independent review.
