@@ -292,3 +292,7 @@ Lease run agent78-gpt62-d18-fallback-20261212-sable-71de, claimed 08:38:50.418Z 
 
 ### 2026-12-12 — #4311 weighted product-scale checkpoint
 New A78 extension problems/v-stability-index-upper-bound/im-results/anchor-weighted-product-agent78.md proves Q>=ceil(3ab/2) for every Q<=P<2Q with unit-private weights, including adjacent orders. After gcd normalization, three analytic estimates plus finite separable remainder of 3281 tuples, max Q=75, min margin 2. Python exact pass, independent Lean floor-sum evaluation all 15 ordered pairs true, tight case axiom-free decide. No original-count change. Next attack large-arm actual top profiles or nonunit weights; lease remains active.
+
+
+### 2026-12-12 — #4311 equal-order unit-product checkpoint
+problems/v-stability-index-upper-bound/im-results/anchor-unit-product-agent78.md improves equal-order unit-private actual vstab bound to m>=ab (nonstrict comparison enough). Exact floor counts handle one/both tail cases, missing-residue argument, sole small m10,a=b3 exceptions resolved by top staircase enumeration: Lean kernel PASS three cases up to symmetry and exact five-rectangle list; Python 246 negative-difference grid-bound profiles, zero with required private hits. Weighted threshold still 3ab/2. Next: m<ab via actual gain constraints, weighted nonstrict, and nonunit private weights.
