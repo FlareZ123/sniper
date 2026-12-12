@@ -54,7 +54,7 @@ If a saturated pair admits a third primitive active sign class, it has form a'd+
 
 Call a pair good if it is full-support, saturated, has weights h-a,h-b, and w(d+e),w(d-e)>h. The convex-combination argument shows that these conditions, when a,b<=C and h>2C, exclude *every* further nonzero vector in its lattice of weight <=h except +/-d,+/-e (multiples of either row are excluded by 2w>h). On the unit facet product, w(x+/-y)>=1 prevents collinearity: if collinear, w(x)=w(y)=1 gives x=+/-y. Compactness gives a uniform determinant lower bound there and for good pairs normalized by h for sufficiently large h.
 
-The good pair has exactly B(a) and B(b) edges in its two families. Within either family no two distinct edges can meet, because that would give a difference of two steps, of weight >h. Across the two families a shared endpoint would give a difference +/-d+/-e of weight >h between two h-compositions, also impossible. If there are no independent active directions, all nontrivial fibers are these disjoint pairs, giving deficit B(a)+B(b) exactly.
+The good pair has exactly B(a) and B(b) edges in its two families. Within either family no two distinct edges can meet, because that would give a difference of two steps, of weight >h. Across the two families a shared endpoint would give a difference +/-d+/-e of weight >h between two h-compositions, also impossible. If there are no additional independent active directions, all nontrivial fibers are these disjoint pairs, giving deficit B(a)+B(b) exactly.
 
 ## 3. Uniform control of exceptional tuples and third directions
 

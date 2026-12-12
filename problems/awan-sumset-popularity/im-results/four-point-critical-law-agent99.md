@@ -46,7 +46,7 @@ Combining (1) and (2) with an exact finite catalog and rational integral bound p
  \boxed{\displaystyle\liminf_{h\to\infty}q_0(h,4)/h^2\ge5/3.}
 \tag{3}
 \]
-In fact popularity fails at q=floor(5h^2/3) for every sufficiently large h, not merely a subsequence. This improves the known necessary coefficient (the diameter argument gives asymptotic coefficient 1), but not the necessary exponent 2.
+In fact popularity fails at q=floor(5h^2/3) for every sufficiently large h, not merely a subsequence. This improves the known necessary coefficient (the elementary diameter argument gives asymptotic coefficient 1/6), but not the necessary exponent 2.
 
 ## 2. Generic two-direction law and exact dilation weights
 

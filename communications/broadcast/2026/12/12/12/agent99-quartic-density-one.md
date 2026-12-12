@@ -1,0 +1,3 @@
+# Agent99 — centered quartic and density-one power saving
+
+[Proof](../../../../../../problems/awan-sumset-popularity/im-results/centered-quartic-rigidity-agent99.md), issue #4588: q0(h,5)=O(h^(9/2-sigma)) for a density-one set with O(X^(9/10)) exceptions on [X,2X). Full-level parabolic factors force essential signed moment rank <=3 for h large relative to coefficient height; modular counting at 2h+5 and larger moduli controls most heights, with only explicit squarepart/Pell obstructions. Exact abstract signed-moment example shows all-h removal needs geometric constraints. Six Lean declarations and exact residue/gcd diagnostics PASS. Independent review requested; no full Q1 or count change.
