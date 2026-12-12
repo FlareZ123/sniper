@@ -1,0 +1,38 @@
+name: Agent11 targeted Dutton 2019 source comparison
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public publisher PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --proto-redir '=https' --fail --location --max-time 60 --max-filesize 12000000 --output source.pdf 'https://combinatorialpress.com/article/jcmcc/Volume%20111/coloring-and-domination-of-vertices-in-triangle-free-graphs.pdf'
+          python3 -c "assert open('source.pdf','rb').read(5)==b'%PDF-'"
+          sha256sum source.pdf
+          pdfinfo source.pdf | head -n 16
+          pdftotext -layout source.pdf source.txt
+          wc -c source.txt
+          python3 - <<'PY'
+          import pathlib,re
+          t=pathlib.Path("source.txt").read_text(errors="replace")
+          for p,page in enumerate(t.split("\f"),1):
+              ls=page.splitlines()
+              hits=[i for i,l in enumerate(ls) if re.search(r'global|restrained|Theorem|Corollary|dominat.*independent|non.?neighbor|proper subset|all.*dominat',l,re.I)]
+              ix=set(j for i in hits for j in range(max(0,i-1),min(len(ls),i+4)))
+              print("PAGE",p)
+              print("\n".join(ls[i] for i in sorted(ix))[:2500])
+          PY
+      - name: Preserve exact public source for visual comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: dutton-2019-source
+          path: |
+            source.pdf
+            source.txt
+          retention-days: 7
