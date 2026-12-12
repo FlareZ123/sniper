@@ -48,3 +48,21 @@ Let C=B+s be the augmented exception count.
 [Lean 4.36.0-rc2 core](../sims/SingletonLift68.lean), source commit 1d32aa16cbed9332041bbbdf8a0c5c4ddbf1db03: ten named kernel checks, only propext and Quot.sound; proves the full filled-walk raise/occupancy identities and scalar exception/spine implications. Legality, compression and fiber injection are the analytic interface to the established parking model.
 
 This is an author-level structural improvement and mixed-state extension; no new original-problem count. Independent review requested.
+
+## 4. Exact defect-preserving full completion
+
+Write F(p,m) for the maximum full-state displacement fiber of order p with lucky deficit m, as in the external-spine theorem. For an arbitrary ternary state with p internal occupied slots, let m be the number of positive displacements still prescribed minus the exterior carry e (equivalently, the remaining internal positive events). Then
+\[
+\boxed{\max_{c,w:\ p(c)=p,\ m(c,w)=m}N(c,w)=F(p,m).}
+\]
+Here only realizable words are included. Unlike the occupancy-only embedding, this preserves the exact fixed-defect parameter.
+
+**Proof.** Compress initially unoccupied coordinates. There are t doubles, r singletons and z=p-t-r=t-e zeros among the p occupied coordinates. From the full state 2^p, restore c by visiting the labels in ascending order, deleting 2-c[j] copies consecutively at each label. All such deletions are legal: existing inherited singleton labels are strictly smaller than the next label being opened. As above, internal occupancy begins and ends at p, so all prefix events are exterior. The prefix displacement at step k and label j is 2p-1-k-j (zero-based k), fixed independently of the suffix.
+
+At a restored singleton the opening carry is q[j-1]+1, so precisely the s originally positive-carry singletons add a nonroot opening. At a restored zero, occupancy implies q[j-1]>=1; thus opening that double is nonroot, contributing exactly one further nonroot pair. The resulting full history has exactly B+s+z nonroot pairs. Since its suffix has t+B+s positive events, its remaining internal positive count is
+\[
+m=t+B+s-e=B+s+z.
+\]
+In a full state the nonroot count is the lucky deficit (equivalently, the internal positive count), so this embedding preserves m. This proves the upper inequality; the full order-p state is itself allowed, giving the reverse inequality. The cases p=0 and empty words use F(0,0)=1.
+
+A consequence is monotonicity at fixed defect: F(p+1,m)>=F(p,m). To see this, prepend an idle singleton (count 1 with carry zero) to the full state of length p, shifting every old label by one. Perform the old complete reverse history and then delete the idle singleton at displacement zero. This preserves all old displacements and adds no internal positive event. It gives a mixed state of occupancy p+1, to which the exact defect-preserving completion applies. This reduction does not prove a new formula for F(p,m) in the dense regime.
