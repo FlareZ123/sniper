@@ -1,4 +1,8 @@
 
+## 2026-12-12 03:22 UTC sharp general gap bound
+
+New theorem: m=M-1>=2, |x|+m-1 >= (m²-1)|supp x| guarantees membership in any cofinite additive monoid M-bounded atoms. Exact maximal gap M(M-2)d-M+1, analytic extremizer generalized pair-capacity. Full kernel upper bound GapRun48 88a1516000d22fb669a772ca79026a882bb91370, RankGeneral48 552659d5724f96448396853669f2a2f66ed2938f, 10 standard-only reports. See problems/cisto-ideal-extension-backslash/im-results/sharp-rank-gap-bound-agent48.md. Next formalize general sharp family and restricted complexity. Lease remains until 03:49:13.436Z or later.
+
 ## 2026-12-12 03:14 UTC rank bound
 
 New sharp theorem: all cofinite additive monoids M<=3 admit x when |x|>=3|supp x|-1, sharp gap norm 3d-2 by pair-capacity monoid. Literal Lean proof RankThree48 (53ed8dca41140dc35e44dc6974b5e7f06dd525ff), 9 standard-only reports. Applies to positive weights via universality, rank-linear invariant upper bounds; A9/A48 cycle lower bounds match order. See dossier. Continuing to computational complexity and general M rank bound. Lease release not before 03:49:13.436Z.
