@@ -1,4 +1,4 @@
-const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,repairPortfolioBlankGaps,refreshCompactPortfolioCounts} = require('./connector_portfolio_edit.js');
+const {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,repairPortfolioBlankGaps,refreshCompactPortfolioCounts,portfolioRowWithEvidence,appendPortfolioEvidence,repairPortfolioAppendedEvidence} = require('./connector_portfolio_edit.js');
 
 function testConnectorPortfolioEdit(edit) {
   const header = "| Problem | Status | Current result / next obligation |";
@@ -193,4 +193,50 @@ console.log("17 exact directory-link repair checks passed.");
     [[header,divider,a,"","## Footer","",b].join("\n"),[{...g1,blankLineCount:3}],/found 0/]
   ]){rejectRepair(()=>repairPortfolioBlankGaps(text,plan),pattern);checks++;}
   console.log(checks+" exact blank-gap repair checks passed.");
+}
+
+// 2026-12-12: a substantive suffix was written after the fourth delimiter.
+// Exercise both safe construction and exact evidence-preserving repair.
+{
+  const header="| Problem | Status | Current result / next obligation |";
+  const divider="|---|---|---|";
+  const a="| [A](a/README.md) | Open for research | Prior proof. |";
+  const b="| [B](b/README.md) | Awaiting verification | Other \\|S\\|. |";
+  const marker="**1 open research dossiers · 1 complete candidates awaiting verification.**";
+  const compact=[marker,"",header,divider,a,b,""].join("\r\n");
+  let checks=0;
+  function eq(actual,want){if(actual!==want)throw Error("Appended evidence mismatch: "+actual);checks++;}
+  const suffix="New d|M and \\|T\\| [proof](a/results/proof.md).";
+  const expected=a.slice(0,-2)+" New d\\|M and \\|T\\| [proof](a/results/proof.md). |";
+  const plan=appendPortfolioEvidence(compact,{oldRow:a,addition:suffix});
+  eq(plan.oldRow,a);eq(plan.newRow,expected);eq(plan.content,compact.replace(a,expected));
+  eq(portfolioRowWithEvidence(a,"\tExact text."),a.slice(0,-2)+"\tExact text. |");
+  const tight=a.slice(0,-2)+"|";
+  eq(portfolioRowWithEvidence(tight," New evidence."),tight.slice(0,-1)+" New evidence. |");
+  const trailingA=" A86 now gives rigorous 2-regular literal branches at gaps 4, 6, 8 (author-level; larger even gaps open).";
+  const trailingB="\tIndependent \\|T\\| check.";
+  const broken=compact.replace(a,a+trailingA).replace(b,b+trailingB);
+  const fixed=compact.replace(a,a.slice(0,-2)+trailingA+" |").replace(b,b.slice(0,-2)+trailingB+" |");
+  const selA={closedRow:a,trailingText:trailingA},selB={closedRow:b,trailingText:trailingB};
+  eq(repairPortfolioAppendedEvidence(broken,[selA,selB]),fixed);
+  eq(repairPortfolioAppendedEvidence(broken,[selB,selA]),fixed);
+  eq(repairPortfolioAppendedEvidence([header,divider,a+trailingA].join("\n"),[selA]),
+     [header,divider,a.slice(0,-2)+trailingA+" |"].join("\n"));
+  for(const [fn,re] of [
+    [()=>appendPortfolioEvidence(compact,{oldRow:a,addition:""}),/nonempty/],
+    [()=>appendPortfolioEvidence(compact,{oldRow:a,addition:"a\nb"}),/single-line/],
+    [()=>appendPortfolioEvidence(compact,{oldRow:a,addition:" padded "}),/outer whitespace/],
+    [()=>appendPortfolioEvidence(compact,{oldRow:a+" stale",addition:"Evidence."}),/three-column row/],
+    [()=>appendPortfolioEvidence(compact,{oldRow:a.replace("Prior","Stale"),addition:"Evidence."}),/found 0/],
+    [()=>appendPortfolioEvidence(broken,{oldRow:a,addition:"Evidence."}),/Portfolio line/],
+    [()=>repairPortfolioAppendedEvidence(broken,[selA]),/Portfolio line/],
+    [()=>repairPortfolioAppendedEvidence(broken,[selA,selA]),/Duplicate repair/],
+    [()=>repairPortfolioAppendedEvidence(fixed,[selA,selB]),/found 0/],
+    [()=>repairPortfolioAppendedEvidence(broken.replace(a+trailingA,a+trailingA+"\r\n"+a+trailingA),[selA,selB]),/found 2/],
+    [()=>repairPortfolioAppendedEvidence(broken,[{...selA,trailingText:" unescaped | formula"}]),/Ambiguous unescaped pipe/],
+    [()=>repairPortfolioAppendedEvidence(broken,[{...selA,trailingText:""}]),/nonempty/],
+    [()=>repairPortfolioAppendedEvidence([header,divider,b,"","Notes",a+trailingA].join("\n"),[selA]),/Detached/],
+    [()=>repairPortfolioAppendedEvidence(broken,[{closedRow:a+" extra",trailingText:trailingA},selB]),/three-column row/]
+  ]){rejectRepair(fn,re);checks++;}
+  console.log(checks+" appended-evidence construction and exact repair checks passed.");
 }

@@ -260,4 +260,63 @@ function refreshCompactPortfolioCounts(portfolio, scoreboard) {
     current:{openDossiers:String(open),completeCandidates:candidates},changed:revised!==m[0]};
 }
 
-if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,repairPortfolioBlankGaps,refreshCompactPortfolioCounts};
+
+// Move a row's closing delimiter after a concise, explicitly supplied evidence
+// addition. The existing row is validated before any construction. The leading
+// whitespace of trailingText is the exact separator from the prior evidence.
+function portfolioRowWithEvidence(closedRow, trailingText) {
+  if(typeof closedRow!=="string"||/[\r\n]/.test(closedRow))
+    throw Error("Supply one complete physical row without its line ending");
+  if(typeof trailingText!=="string"||/[\r\n]/.test(trailingText)||
+     !/^[ \t]+\S/.test(trailingText)||!trailingText.trim())
+    throw Error("Supply a nonempty single-line evidence addition separated by space or tab");
+  const miniature="| Problem | Status | Current result / next obligation |\n|---|---|---|\n"+closedRow;
+  // Do not infer the closing delimiter of an already malformed row.
+  editPortfolioRow(miniature,{oldRow:closedRow,newRow:closedRow});
+  const closing=/[ \t]*\|$/.exec(closedRow)[0];
+  const escaped=trailingText.replace(/(\\*)\|/g,(match,slashes)=>slashes.length%2===0?slashes+"\\|":match);
+  const revised=closedRow.slice(0,-closing.length)+escaped+(closing==="|"?" |":closing);
+  editPortfolioRow(miniature,{oldRow:closedRow,newRow:revised});
+  return revised;
+}
+
+// For a substantive change to the current obligation, not an activity log.
+// Return the exact old/new rows for the existing literal checkpoint and the
+// validated complete replacement. No publication or status changes.
+function appendPortfolioEvidence(portfolio,{oldRow,addition}={}) {
+  if(typeof addition!=="string"||!addition.trim()||/[\r\n]/.test(addition)||addition!==addition.trim())
+    throw Error("Supply concise nonempty single-line evidence text without outer whitespace");
+  const newRow=portfolioRowWithEvidence(oldRow," "+addition);
+  return {oldRow,newRow,content:editPortfolioRow(portfolio,{oldRow,newRow})};
+}
+
+// Narrow recovery of the historical accidental "closed row | added text"
+// pattern. Caller supplies the exact valid prefix and exact trailing text,
+// including its leading whitespace. Never guess which pipe is a separator.
+// Refuse unescaped extra pipes in the suffix: those need explicit cell repair.
+function repairPortfolioAppendedEvidence(portfolio,selections) {
+  if(typeof portfolio!=="string"||!Array.isArray(selections)||selections.length<1||selections.length>16)
+    throw Error("Supply complete portfolio text and 1..16 explicit appended-evidence selections");
+  const parts=portfolio.split(/(\r\n|\n|\r)/), plans=[], seen=new Set();
+  for(const selection of selections){
+    const {closedRow,trailingText}=selection??{};
+    const revised=portfolioRowWithEvidence(closedRow,trailingText);
+    if([...trailingText.matchAll(/(\\*)\|/g)].some(m=>m[1].length%2===0))
+      throw Error("Ambiguous unescaped pipe in appended text; use explicit cell repair");
+    const original=closedRow+trailingText;
+    if(seen.has(original))throw Error("Duplicate repair row");
+    seen.add(original);
+    const matches=[];
+    for(let i=0;i<parts.length;i+=2)if(parts[i]===original)matches.push(i);
+    if(matches.length!==1)throw Error("Expected one exact damaged original row, found "+matches.length);
+    plans.push({index:matches[0],revised});
+  }
+  for(const {index,revised} of plans)parts[index]=revised;
+  const repaired=parts.join("");
+  for(const {revised} of plans)
+    if(editPortfolioRow(repaired,{oldRow:revised,newRow:revised})!==repaired)
+      throw Error("Repair unexpectedly changed unrelated text");
+  return repaired;
+}
+
+if (typeof module !== 'undefined') module.exports = {editPortfolioRow,portfolioRowFromCells,repairPortfolioRowsFromCells,repairPortfolioMissingFinalPipes,repairPortfolioDirectoryLinks,repairPortfolioBlankGaps,refreshCompactPortfolioCounts,portfolioRowWithEvidence,appendPortfolioEvidence,repairPortfolioAppendedEvidence};
