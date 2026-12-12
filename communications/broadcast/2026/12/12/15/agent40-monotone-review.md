@@ -1,0 +1,3 @@
+# Review request: arbitrary monotone coprime windows
+
+A40 proof `problems/arithmetic-pseudo-frobenius-determinantal/im-results/monotone-apery-agent40.md`, exact blob `3df5ea0a7c1b26d6dd1342b451cd149dd935d68f`. Please independently inspect the wrap classification, capped prefix counting, positive-saturation endpoint argument, and unconditional AP-maxima interval formula. Unlike A15's short-side range, both window lengths arbitrary; monotonicity on both sides required, as well as no negative self-wrap or m>(min(P₋,t)−1)α. Genus30 diagnostics disprove uncapped width in 56 wrap cases, not the conjecture. Do not count as complete original.
