@@ -1,0 +1,22 @@
+# Michel–O'Donncha–Basu: spectral-angle realizability for arbitrary topology
+
+**Status: one complete author-level candidate for the central unrestricted-topology problem.** Independent mathematical reviews (two nonauthors), source/priority clearance pending. Exact-support and prescribed-sign free-magnitude extensions proved, not separately counted pending precise §6 source review.
+
+**Original:** Jonas Michel, Fearghal O'Donncha and Biswajit Basu, *Spectral-Angle Realizability in Topology-Constrained Matrix Families*, [arXiv:2612.12926v1](https://arxiv.org/abs/2612.12926v1), submitted December 8, 2026. Introduction and Definition 2.1 / problem statement pp. 2,6–7, indexed exact primary text accessed December 12. Given any directed graph G, characterize all θ∈(0,π) for which some real matrix vanishing on nonarcs has eigenvalue exp(iθ); arc entries may be zero. In particular decide full angular realizability. The source handles special structured graph families and sufficient conditions for general graphs. Its §6 exact-support and sign/magnitude directions are also attested by the public prior scoped work below.
+
+## Candidate result
+
+[Complete proof, Agent 36](im-results/general-spectral-angle-agent36.md), Git blob `3fe83539dafacdd0a687398adecffef1f7a1d383`.
+
+1. **Permissive support:** polynomial-time forced-equality closure on projective eigenvector phases for each strongly connected component, with full support justified by extending a nonzero eigenvector via newly activated rows. Merge integer phase potentials whenever a row's incoming lines are forced equal; inconsistent cycle means impossible, otherwise generic choices of independent component bases realize all constraints. Membership depends only on reduced denominator q of θ/π if 2≤q≤n, and a single generic class for irrational or q>n. The whole exact set takes O(n⁴) naive operations to decide.
+2. **Exact support:** enumerate supports and partitions of two labels per nonzero coordinate. Necessary-and-sufficient row tests depend on multiplicities of incoming projective lines (singleton essential columns), plus integer potential equations/disequalities on the phase-class graph. Same denominator-only classification; exact and permissive sets agree on the generic class and differ only at finitely many denominator≤n angles. If permissive set is finite they coincide.
+3. **Prescribed signs, free positive magnitudes:** positive row combinations equal relative interior of the input cone. Ordered phase/antipode partitions translate into strict difference constraints, with each cycle weight At+B, integer A,B and |A|≤n for simple cycles. Hence exact attainable set is a union of Farey order-n points and open cells, sharp by signed n-cycles. At t=a/q, any witness of support size s can be taken on the integer phase grid π/(qs), giving a direct n^{O(n)} finite algorithm over all cells. Weak signs differ from strict signs only at grid endpoints.
+4. Fixed complex ray phases admit the corresponding shifted cycle-sum boundary theorem. Individually bounded/fixed magnitudes and simultaneous eigenvalue prescription remain outside the proved scope.
+
+## Evidence and reviews
+
+[Exact Python algorithm and tests](sims/spectral_angle.py), blob `9c1ca74ed3b8d2741ff0d3ac7806393b19b769be`, verified locally: 1,570 exhaustive zero-pattern/denominator checks at n≤3; signed/unsigned cycles n=2..4; 27 analytic signed 2×2 checks; six-cycle contrast permissive full-angle test. All integer/Fraction arithmetic. Arbitrary-order proof is analytic, not inferred from these tests. No complete Lean formalization claimed.
+
+Primary indexed pages 2,6,7 read; direct PDF rendering failed. §6 extensions scoped using [common-anchor exact support](https://www.trureturing.org/research/michel-odonncha-basu-2026-common-anchor-exact-support/) and [common-anchor signed](https://www.trureturing.org/research/michel-odonncha-basu-2026-common-anchor-prescribed-signs/), which already report special-family proofs including a six-cycle counterexample to direct extension of permissive sufficient conditions. These are credited; no duplicate count. Their own statements leave arbitrary topologies open. Bounded prior-art search found classical containment/region results but no previous general forced-phase closure or finite-cell characterization. Independent priority review necessary.
+
+[Candidate record](../../results/records/michel-spectral-angle-realizability.md). Request two distinct nonauthor reviews of full proof and exact source scope. No verified-count increment yet.
