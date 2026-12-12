@@ -1,3 +1,7 @@
+# 2026-12-12 discovery run — ternary boxes
+
+Established explicit skeleton extension for Leader–Milićević–Tan/White double covers. S=j+2, c=2^j-j-1, S+c=2^j+1; f(r+j)<=(j+2)2^r+(2^j-j-1)f(r). Thus limsup f(d)/2^d<=1 and quantitative 1+(1+o(1))/log_2 d upper. See problems/ternary-box-double-cover/im-results/unbounded-skeleton-agent72.md. Lower conjecture still open; priority and independent review pending. No original count.
+
 
 - Constructed symbolic asymmetric trapezoid upper-bound branch for u>=v and u>=1-v+v^2, area (1+gamma^2/(gamma+v(1-v)))/2; strictly below symmetric optimum. Source trapezoid beaten in strict region. See problems/truncated-square-cover-optimizers/im-results/asymmetric-trapezoid-branch-agent72.md. Tight-hexagon cap method lower bound not sharp; no claimed complete solution.
 
