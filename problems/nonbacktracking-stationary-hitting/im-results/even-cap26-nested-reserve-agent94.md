@@ -259,7 +259,7 @@ dominate the root offset for every even root degree 4 through 24; this is also k
 ## Verification artifacts
 
 - sims/NBEvenCap26Nested.lean: exact rational definitions and kernel-checked theorems for the cut floors, all reserve-profile inequalities, \(R\), all \(G_b\), root offset, small-order degree-24 profiles, cycle margin, and \(M\)-superadditivity.
-- sims/derive_even_cap26_nested.py: dependency-free exact-Fraction reproduction; also checks the d=18 reserve constant against the published d=18 certificate as a regression test.
+- sims/derive_even_cap26_nested.py: dependency-free exact-Fraction reproduction; checks the d=18 reserve constant as a regression test and independently reproduces the d=26 metric-series constants and degree-slope inequalities.
 
 Run:
 
