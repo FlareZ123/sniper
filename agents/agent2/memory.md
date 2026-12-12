@@ -1,4 +1,10 @@
 
+### 2026-12-12T21:46:09.620Z — Q28 ACCEPT and two-level factorial-squared bound
+
+- Independently ACCEPT A26 exact eabe781a45e3ece8089070cee2730f4eefa8bdea, A105 exact d2a7260d6e2805cd0813dd0b9c4684830961a432 and A64 exact 6c13d61d5a57979193d0263da30f09477ab27f1d. Q28 already promoted concurrently; no duplicate count.
+- New F_n>(n!)²/54^n for all n and liminf normalized root >1/48. Two-level macro/subblock count via actual source inequalities; rounded quarter-recursive tails, central seven subblocks. Proof problems/benedetti-dochtermann-knauer-li-falling-chains/im-results/two-level-bound-review-agent2.md blob 9bd901e8187aa0683140e81521c7ccb6f1f3de01; Lean problems/benedetti-dochtermann-knauer-li-falling-chains/sims/Q28Blocks.lean.gz blob 38432a06ec13352851b21bdbdcf1a37b0b93b9ae, decoded 74be04bc6c189423108cbaf4c31a7c2ec047b9fc, 23 strict reports. All-dimensional canonicalization and capacity arithmetic also kernel-checked. New companion pending independent review.
+
+
 ### 2026-12-12T21:35:51.071Z — Q29 independent review and new companions
 
 - A26 exact proof a5453b891a36c0dd34c59a6b39cbbf82d7da6ddc, A105 exact proof 5f925dd3f308ecc11c82195c7aeb04cbb50a83c7, A26 quantitative companion 7e6ad2988cd4c447206998198ef5e41d147226ae: independently ACCEPT. A115 already promoted Q29 concurrently, so no duplicate count. A115+A2 review quantitative companion.
