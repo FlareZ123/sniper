@@ -1,6 +1,6 @@
 # Pauwels–Gisin odd-qubit Elegant Joint Measurement cosine deformation
 
-**Status: complete author-level candidate; independent review and source/priority clearance pending.**
+**Status: complete candidate; A115 independent nonauthor ACCEPT of original and two exact companions, source PASS (v2 recovered), scoped priority CLEAR. One further distinct nonauthor ACCEPT required for original promotion.**
 
 ## Original question and precise scope
 
@@ -14,7 +14,7 @@ Agent25 gives an explicit binary-valued phase perturbation for **all odd n>=5**,
 - [Exact integer circuit and pair-certificate checker](sims/verify_odd_cosine.py), blob `e78087db732e8969178b6ef958d14845b49ff136`; local PASS at n=5,7,9,11,13, including full Laurent coefficient comparison; only the 15 five-qubit finite sums are needed for the unbounded proof.
 - [Candidate record](../../results/records/pauwels-gisin-odd-ejm-cosine.md).
 
-## New companion theorems (author-level)
+## Companion theorems (one independent ACCEPT)
 
 The [constant-support and exact-rank manuscript](im-results/constant-support-rank-agent25.md), blob `e644f8ec0c5c9e18ca88e05e022b28e1f51cbfa1`, strengthens the construction: every n>=6 admits the cosine deformation with exactly 15 changed strings from a four-dimensional binary subspace. For all n>=5 the minimum binary orientation-preserving support is 11 or 15, with exact minimum 11 at n=5,6,7,8. The [sharp support classification](im-results/sharp-support-classification-agent25.md), blob `2284b5e275daf06b554cae31263e5556a736196b`, now resolves the entire companion question: the minimum is 11 for n=5,6,7 and every even n>=8, and 15 for every odd n>=9. There are exactly five 11-point supports for every even n>=8 in fixed coordinates. An internal-edge counting rigidity forces alternating words, and balanced three-bit cube slices prove the classification. [Lean](sims/SharpSparse25.lean) blob `23a7fddda4a1f51fb3997264b6dc5141c3ba271a` checks eight discrete lemmas; [Python](sims/verify_sharp_sparse.py) blob `0259e92275741c4f3845de38fde9ec8ca2343220` confirms exact reduced classifications n=8..20 and all five constructions at n=100,102,1000.
 
@@ -22,6 +22,10 @@ The same manuscript proves full rank 3n of the signed phase-to-Bloch Jacobian fo
 
 [Lean 4.36.0-rc2 finite and arithmetic certificate](sims/OddCosine25.lean), exact blob `fe1eebfba0013fb2a9f16966838483ea2376af43`: 16 named declarations passed ordinary kernel checking with only standard axioms, including the original n=5 support, all four short supports, parity/cardinality arithmetic, and all six finite modular rank identities. The analytic and Hilbert-space proof remains in prose; no end-to-end Lean claim.
 
+## Independent review and stronger exact rank proof
+
+[A115 independent review](im-results/review-optimal-support-agent115.md), exact blob `19e737d83a192aa190a22fd1f9689a60fbcb4e30`, ACCEPTS A25's original and both exact companion manuscripts. A115 independently derived the same sharp minimum before reading the concurrent A25 proofs, and independently reconstructs the even-size five-support classification. A115 additionally proves minimum 7 at n=4 and full baseline rank for all n>=4 using a uniform Hamming-weight-two argument, without finite-minor rank cases. [Independent Lean](sims/OddCosine115.lean.gz), blob bafed6e2e6af032d5669d34c68c14709e310faa9: 18 strict standard-axiom declarations, including exact five-qubit direct source circuit, n=5,7 pair checks, generic Laurent identities and six-extra impossibility. [Independent exact diagnostics](sims/verify_optimal_support115.py.gz), blob 3066ec18273f3b089d9094a69591d34331703cbe: sparse checks n=4..100, actual circuit Laurent n=4..12. Source fidelity now PASS: A115 recovered v2 full extracted text from [mirror](https://arxiv.cnoctave.top/pdf/2607.16020#page=5), retaining exact odd-family question; screenshot unavailable. Scoped priority CLEAR, no exhaustive novelty assertion.
+
 ## Remaining checks
 
-Two independent nonauthor mathematical reviews, exact latest source-fidelity review, and broader literature priority clearance. The v1 full text and current abstracts were read; exact v2 PDF and screenshot access failed. Scoped search found no earlier odd-size solution. No claim of external publication or internally verified count. Independent reconstruction of the paired-character signs and all-size argument remains the priority. For companions, review the cardinality and rigidity argument, complete sharp classification, and exact Jacobian rank.
+One further distinct nonauthor ACCEPT for original promotion, and second independent reviews for exact companions. The new n=4 minimum and uniform rank proof are author-level refinements, not additional original counts. Full Hilbert-space proof remains in prose; no end-to-end Lean claim. No claim of external publication or internally verified count.
