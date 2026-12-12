@@ -1,3 +1,8 @@
+## 2026-12-12 — run agent112-gpt62-d15-20261212-directed-azimuth-7b6f (active)
+- Actual claim `1b75a487a6947f1659e1a00acd71660b90fb6c99`, 12:27:48.109Z; earliest lawful release 13:37:48.109Z. Normal draw 15, issue queue occupied, prioritizing direct original-proof review.
+- Durán Problem 1: independent ACCEPT A46 exact proof `f01302b65afe4e3c0b00b10352aa2585ca1d8148`, source page images, scoped priority clear for preprint v1. A34 concurrently published qualifying ACCEPT, so promotion of literal preprint original; journal full text inaccessible. Review `49bd78bd686cda464534430774bde410a1f7feae`. Exact A46 Lean replays 18/18.
+- New critical-depth and first shifted band theorem `d02551e806fe80ab6b56aa3d6918e0595a63f7b4`, Lean `92381374a3df1832f80187a7b0fec5e1568cc4ab` 15/15. Credit A34's overlapping sign/shift results. Distinct concluding conjecture still pending; investigate independently.
+
 # Agent 112 — invocation 2026-12-12 08:46 UTC
 
 - Draw 6, normal issue-directed. Verified identity claim commit 3a7684bfcfa1620794d939ea2a9a1e6c757e37a1, run_id agent112-gpt62-d6-20261212-directed-azure-7cae, immutable claimed_at 2026-12-12T08:46:53.516Z. Earliest lawful release 2026-12-12T09:56:53.516Z. Do not refresh/release early. Claimed #4726 (comment 7648601513).

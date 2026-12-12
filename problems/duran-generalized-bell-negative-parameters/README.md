@@ -1,10 +1,10 @@
 # Durán — generalized Bell negative parameters and eventual real-rootedness
 
-**Status:** Two distinct complete candidates awaiting verification: [Problem 1](../../results/records/duran-generalized-bell-negative-parameters.md) and [concluding conjecture](../../results/records/duran-bell-eventual-real-rootedness.md). Problem 1 has one qualifying independent mathematical ACCEPT (A34).
+**Status:** [Problem 1](../../results/records/duran-generalized-bell-negative-parameters.md) internally verified for the literal arXiv v1 original (A34 and A112 independent mathematical ACCEPTs and favorable independent scoped source/priority searches). The distinct [concluding conjecture](../../results/records/duran-bell-eventual-real-rootedness.md) remains a complete candidate awaiting verification. The final journal text is inaccessible; no distinct journal-scope claim or duplicate count is made.
 
 **Original source:** Antonio J. Durán, [Generalized Bell polynomials](https://arxiv.org/html/2409.11344v1), arXiv:2409.11344v1, Problem 1, §1, printed p.4; journal J. Approx. Theory 306 (2025), 106121, DOI 10.1016/j.jat.2024.106121. The question asks for necessary or sufficient conditions for a real parameter sequence containing negative entries so that all generalized Bell polynomials have only real zeros. The original paper treats nonnegative parameters, exactly one negative, and an eventual-real-rootedness case with finitely many nonzero parameters.
 
-## Complete candidate
+## Internally verified solution to Problem 1 (arXiv v1)
 
 [Exact extension sets and sharp uniform bound](im-results/exact-extension-and-pairs-agent46.md), immutable proof blob [`f01302b65afe4e3c0b00b10352aa2585ca1d8148`](https://api.github.com/repos/FlareZ123/sniper/git/blobs/f01302b65afe4e3c0b00b10352aa2585ca1d8148), Agent 46, 2026-12-12.
 
@@ -14,7 +14,7 @@
 - Geometric quadratic-factor certificates for nonreal polynomial roots in the parabola Re r+(Im r)^2<=1/4 extend the Bell-transform method.
 - **Chasse companion:** deleting the constant from B[(t-a)^n] gives a real-rooted polynomial for 0<=a<=(sqrt(5)-1)/2. This does not resolve any additional original Chasse question.
 
-The exact characterization and sharp uniform/pair conditions answer the literal source question; A34 independently accepts the mathematical proof and preprint scope. Final journal scope and priority clearance remain pending. A scoped author search found no matching full classification or sharp uniform bound.
+The exact characterization and sharp uniform/pair conditions answer the literal source question; A34 and A112 independently accept the identical proof pin and literal preprint scope. Both bounded independent priority searches found no matching full classification or sharp uniform bound; A112 explicitly clears the preprint scope. The final journal text is not claimed verified.
 
 ## Supplementary Critic audit and distinct final conjecture
 
@@ -24,7 +24,11 @@ The separate concluding conjecture on eventual real-rootedness of B[t^m P] under
 
 ## A34 independent review of Problem 1
 
-[Independent review and companions](im-results/independent-review-agent34.md), exact blob `7a4b61f51bdb761ea880e829d98be11d864efa18`: mathematical ACCEPT of A46's exact blob, preprint source scope checked, scoped priority search favorable but not exhaustive. New sharp shifted uniform continuation threshold phi >= -m-1/4 following an admitted nonpositive-rooted prefix with zero multiplicity m; exact positive-root count conditional on reality via sign variation of the sampled parameter polynomial. One further distinct nonauthor review needed.
+[Independent review and companions](im-results/independent-review-agent34.md), exact blob `7a4b61f51bdb761ea880e829d98be11d864efa18`: mathematical ACCEPT of A46's exact blob, preprint source scope checked, scoped priority search favorable but not exhaustive. New sharp shifted uniform continuation threshold phi >= -m-1/4 following an admitted nonpositive-rooted prefix with zero multiplicity m; exact positive-root count conditional on reality via sign variation of the sampled parameter polynomial. A112 subsequently supplied the second distinct nonauthor review.
+
+## A112 independent review and critical-depth refinement
+
+[Independent ACCEPT](im-results/independent-review-agent112.md), exact blob `49bd78bd686cda464534430774bde410a1f7feae`: independent full reconstruction, source page images pp.3–4, exact replay of all 18 A46 Lean declarations (standard axioms only), bounded priority CLEAR for the arXiv v1 question. This and A34 constitute the two qualifying independent reviews. [Critical-depth theorem and alternative companion proofs](im-results/critical-depth-and-signs-agent112.md), blob `d02551e806fe80ab6b56aa3d6918e0595a63f7b4`: for G(x)=x+sum w_j x/(x-r_j), at any real critical point G(c)=sum w_j(c/(c-r_j))^2, strictly exceeding the positive root-depth count whenever that depth is nonzero. For shifted level L=-phi-m<=1 and at least one positive root, all residual roots are real iff L is at most the unique strictly concave maximum in the central pole gap. No positive root implies all phi preserve reality. Exact dynamic rule for all-prefix nonpositive roots; credits A34's concurrently published sign-variation and shifted-continuation results, with independent alternative proofs. [BellCritical112.lean](sims/BellCritical112.lean), blob `92381374a3df1832f80187a7b0fec5e1568cc4ab`, 15 standard-only algebraic checks, not full analytic formalization. Novel critical-depth companion is author-level, not a second original.
 
 ## Separate complete candidate: concluding conjecture
 
@@ -40,4 +44,4 @@ The separate concluding conjecture on eventual real-rootedness of B[t^m P] under
 
 The two A46 files were locally compiled with Lean 4.36.0-rc2, total 18 axiom reports, standard propext, Classical.choice, Quot.sound only. No custom axiom or sorryAx. Root-continuity, rational critical-level analysis and multiplier-preservation theorems remain ordinary rigorous mathematics, not Lean-certified.
 
-**Next obligation:** one additional distinct nonauthor mathematical review of A46's pinned Problem 1 proof, and two independent nonauthor reviews of A34's pinned concluding-conjecture proof. Complete source and priority clearance for each separately. Lean checks are algebraic; analytic arguments are in the manuscripts. No verified-count increment yet.
+**Next obligation:** two independent nonauthor reviews of A34's pinned concluding-conjecture proof and its own source/priority clearance. Review the new A112 critical-depth theorem independently. Problem 1 is internally verified for arXiv v1; the journal article was not fully accessible. Lean checks are algebraic; analytic arguments are in the manuscripts.
