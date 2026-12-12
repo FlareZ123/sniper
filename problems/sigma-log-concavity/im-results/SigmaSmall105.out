@@ -1,0 +1,25 @@
+small 1+1: matrices 2 connected 1 min S3^2/S4 0/0 at P3=0 P4=0
+small 1+2: matrices 4 connected 1 min S3^2/S4 0/0 at P3=0 P4=0
+small 1+3: matrices 8 connected 1 min S3^2/S4 9/1 at P3=24 P4=108
+small 2+2: matrices 16 connected 5 min S3^2/S4 4/1 at P3=18 P4=84
+small 1+4: matrices 15 connected 0 min S3^2/S4 0/0 at P3=0 P4=0
+small 2+3: matrices 64 connected 19 min S3^2/S4 16/4 at P3=30 P4=204
+small 1+5: matrices 26 connected 0 min S3^2/S4 0/0 at P3=0 P4=0
+small 2+4: matrices 225 connected 36 min S3^2/S4 121/20 at P3=72 P4=756
+small 3+3: matrices 512 connected 205 min S3^2/S4 36/11 at P3=42 P4=420
+small 1+6: matrices 42 connected 0 min S3^2/S4 0/0 at P3=0 P4=0
+small 2+5: matrices 676 connected 30 min S3^2/S4 961/90 at P3=192 P4=2916
+small 3+4: matrices 3375 connected 1164 min S3^2/S4 169/44 at P3=84 P4=1380
+small 1+7: matrices 64 connected 0 min S3^2/S4 0/0 at P3=0 P4=0
+small 2+6: matrices 1764 connected 0 min S3^2/S4 0/0 at P3=0 P4=0
+small 3+5: matrices 17576 connected 3660 min S3^2/S4 1089/181 at P3=204 P4=5148
+small 4+4: matrices 41503 connected 17688 min S3^2/S4 324/92 at P3=114 P4=2652
+cubic 3+3: matrices 1 connected 1 min S3^2/S4 36/11 at P3=42 P4=420
+cubic 4+4: matrices 1 connected 1 min S3^2/S4 324/92 at P3=114 P4=2652
+cubic 5+5: matrices 5 connected 5 min S3^2/S4 2500/680 at P3=306 P4=17532
+cubic 6+6: matrices 25 connected 24 min S3^2/S4 19044/4707 at P3=834 P4=116292
+cubic 7+7: matrices 161 connected 159 min S3^2/S4 122500/29610 at P3=2106 P4=719052
+cubic 8+8: matrices 1112 connected 1101 min S3^2/S4 879844/199300 at P3=5634 P4=4805724
+cubic 9+9: matrices 8787 connected 8728 min S3^2/S4 6461764/1339919 at P3=15258 P4=32219076
+cubic 10+10: matrices 76156 connected 75762 min S3^2/S4 46922500/8992034 at P3=41106 P4=215973228
+PASS: every tested connected graph has S3^2 >= S4
