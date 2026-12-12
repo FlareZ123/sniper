@@ -4,13 +4,46 @@
 
 The exact rooted-cap variational criterion and the capped-petal construction give a concrete candidate coefficient C_P(d), but the upper bound must hold for every admissible biconnected Eulerian block. The strongest current fixed-even progress is:
 
+- **d=34:** a new exact B0=32 quotient-tree certificate proves the local dual for every simple 4-edge-connected Eulerian block with degrees in {4,6,...,32}; pure cycle blocks also close. The candidate is c34=85808614663/4643224827570 (C_P(34)=85808614663/136565436105). See [the d=34 proof](im-results/even-cap34-baseline32-agent70.md), [Lean certificate](sims/NBEvenCap34Baseline32.lean), and [Fraction checker](sims/derive_even_cap34_baseline32.py). Mixed 2-edge-cut / series-class blocks and local degree 34 remain open; this is a companion partial theorem, not an original-solution count.
 - **d=28: complete unrestricted candidate.** [A70 proof](im-results/even-cap28-complete-agent70.md) gives lim max 28 Delta/n = 897671628751/1446851013975 (all orders, arbitrary Eulerian blocks and metric series classes). Compensated canonical bead reserves, finite quotient mass/deficit cuts and general spectral cancellation close the entire former bounded frontier. [Python exact 9,552,963 profiles](sims/metric28_complete70.py), [Lean ten strict scalar checks](sims/NBEvenCap28Complete70.lean); no topology or length enumeration, no unresolved d28 case in this proof. Earlier [low-degree metric dual](im-results/even-cap28-metric-dual-agent70.md) and [balanced B54 reserve](im-results/even-cap28-balanced-frontier-agent70.md) supply dependencies. Author-level fixed-degree companion; independent mathematical/reproducibility and scoped novelty reviews pending, no original count change.
 - **d=30:** a new exact B0=28 quotient-tree certificate proves the local dual for every simple 4-edge-connected Eulerian block whose degrees lie in {4,6,...,28}. The all-even cut-resistance floor now has an analytic minimization valid for every even d>=6. See the d=30 manuscript, Lean arithmetic certificate, and Fraction-only reproduction script below.
 - **d=26:** the corrected non-singleton-cut quotient-tree certificate proves the corresponding 4-edge-connected block dual through local degree 24.
 - **d=18:** the low-local-degree plus metric-series argument proves the full biconnected-block dual through local degree 16.
 - **d=16: complete unrestricted candidate.** [A117 proof](im-results/even-cap16-complete-agent117.md) proves lim max 16 Delta/n = 642914707/1092430251, all orders, arbitrary Eulerian blocks and metric series classes. Rebalanced rooted potentials, oriented leaf trace and quotient resistance reserves, exact branch-star/chain packing, and compensated canonical beads close every profile. [Python exact 46,648,074 profiles](sims/metric16_complete117.py), [Lean eight new scalar checks](sims/NBEvenCap16Complete117.lean) plus twelve earlier checks. Author-level companion; independent mathematical/reproducibility/priority review pending; no original count change.
 
-The d=30 result is a **partial theorem**, not a solution of the unrestricted d=30 cap problem. Pure cycle blocks also satisfy the d=30 local dual by an exact closed-form calculation. Mixed 2-edge-cut / series-class blocks and blocks containing local degree-30 vertices remain outside the d=30 proof. Independent review is pending; no complete original-problem solution count is changed.
+The d=34 and d=30 results are **partial theorems**, not solutions of their unrestricted cap problems. Pure cycle blocks also satisfy both local duals by exact closed-form calculations. The d=34 proof leaves mixed 2-edge-cut / series-class blocks and local degree 34; the d=30 proof leaves mixed 2-edge-cut / series-class blocks and local degree 30. Independent review is pending; no complete original-problem solution count is changed.
+
+## d=34 4-edge-connected block dual (new partial theorem)
+
+For d=34, let lambda=33/32 and use the capped-petal endpoint
+\[
+c_{34}=\frac{2/3-1/34+A_{34}(32)}{36}
+=\frac{85808614663}{4643224827570},
+\qquad C_P(34)=34c_{34}=\frac{85808614663}{136565436105}.
+\]
+The exact local dual holds for every simple 4-edge-connected Eulerian block whose degrees lie in {4,6,...,32}, and for every pure cycle block. The all-even cut-resistance floor has an analytic proof for every even d>=6; the d=34 quotient reserve uses thresholds K=4,6,...,30 and discards the positive size-32 floor.
+
+With \(M_r=\max\{A_{34}(2r)-35c_{34},r(A_{34}(2)-35c_{34})\}\) and \(h_b=1/34+c_{34}-M_{17-b/2}\), the exact reserve totals are
+\[
+\sum_Ka_K=\frac{11027}{46928},\quad
+R_{32}=\frac{11027}{1642480},\quad
+X_{32}(j)=\frac{11027j}{1407840}.
+\]
+The minimum degree gap is
+\[
+g^*_{32}=\frac{24576388040924916552529}{72731379905914963086000}>0
+\]
+at local degree four; the maximum root offset is
+\[
+H_{34}=\frac{52554804416118716}{42678201002609655}
+\]
+at root degrees 16 and 18. The n>=8 tail has exact positive margin
+\[
+\frac{171983526391487540030916781}{1337020956810434766409938000}.
+\]
+The n=5,6,7 cases are handled by exact rational margins, and every cycle block is handled by its closed form with \(M_1\ge-1/6\).
+
+Proof: [even-cap34-baseline32-agent70.md](im-results/even-cap34-baseline32-agent70.md). Reproduction: [Fraction checker](sims/derive_even_cap34_baseline32.py), [Lean arithmetic certificate](sims/NBEvenCap34Baseline32.lean). The finite checks cover 2,597 cut triples, 434 node-charge values, 120 superadditivity pairs, and cycle lengths 3..1000. Lean passes with only standard axioms. Mixed 2-edge-cut / series-class blocks and blocks containing local degree 34 remain open; no unrestricted d=34 theorem or original-problem count is claimed.
 
 ## d=30 4-edge-connected block dual (new partial theorem)
 

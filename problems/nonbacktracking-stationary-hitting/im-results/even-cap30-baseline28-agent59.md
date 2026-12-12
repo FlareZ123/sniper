@@ -128,8 +128,9 @@ D_X\ge4,\qquad D_X\ge t(31-t)-j.
 \]
 The reserve charge is
 \[
-a_Kq_K-d_KM_K
-=a_Kq_K-2d_K-\frac{d_K}{2}\sum_X(D_X-4).
+W_Kq_K-d_KM_K
+=a_Kq_K-2d_K-\frac{d_K}{2}\sum_X(D_X-4),
+\qquad a_K=W_K-d_K.
 \]
 For \(t\ge31\), \(a_K\le(a_K/31)t\). For \(t\le30\), \(D_X-4\ge\max(0,26-j)\); the scalar inequality \(a_K\le13d_K\) then gives
 \[
