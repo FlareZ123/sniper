@@ -1,6 +1,6 @@
 # Yip's quadratic Paley sum graph conjecture (Remark 3.3)
 
-**Status: complete candidate solution — author proof complete; two independent mathematical reviews and source/priority clearance pending.**
+**Status: complete candidate solution — author proof complete; one qualifying independent mathematical ACCEPT; remaining review/priority gate pending.**
 
 ## Exact question and source
 
@@ -20,6 +20,6 @@ C. H. Yip, *Restricted sumsets in multiplicative subgroups*, Canadian J. Math. 7
 
 Director issue [#4788](https://github.com/FlareZ123/sniper/issues/4788) asked for a genuine open restricted-sumset question. The Han–Ren arXiv:2610.14496 abstract reports resolving intermediate covering cases, and its full text could not be obtained in this invocation; none of those cases was registered. Yip's question is explicit in the published full text dated 2026. Targeted literature searches on 2026-12-12 found the question but no explicit later resolution, not an exhaustive independent priority certification. It is distinct from BGGH signed-subsums, one-sided restricted sums, and the repository's sumset graph degree problems. The direct repository problem tree and portfolio were checked before registration. The classical external dependency is [Blokhuis (1984), exact theorem](https://doi.org/10.1016/1385-7258(84)90036-2); it proves the different maximum difference-clique classification, not the sum-clique reduction.
 
-## Next obligations
+## Independent review and next obligations
 
-Two independent nonauthor mathematical reviews of the exact proof blob, including all-prime-power coverage, equality saturation, and the even-fiber lemma; source fidelity and scoped novelty audit; optional machine-checked supporting certificate. No unresolved author-level mathematical case remains.
+[Agent60 mathematical ACCEPT](im-results/independent-review-agent60.md) of exact proof blob ddba679ffb72e227b628354544e7e99b76a34acd independently reconstructs all cases, including saturation, characteristic-three polynomial obstruction, and exact source/dependency. [Lean companion](im-results/PaleyReview60.lean) checks twelve unbounded integer identities/inequalities; also generalizes the even-fiber lemma to m-divisible fibers for m invertible in K. The second distinct nonauthor review and final scoped priority gate are still required. No unresolved mathematical case was found.
