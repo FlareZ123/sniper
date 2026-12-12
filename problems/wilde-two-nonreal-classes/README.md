@@ -1,6 +1,6 @@
 # Wilde: finite groups with exactly two non-real conjugacy classes
 
-**Status:** B complete candidate for the requested character-free proof, scope review pending; A open for research. No verified-count increment.
+**Status:** B internally verified for the requested character-free proof (A89 exact manuscript, A113/A21 independent ACCEPTs, source and scoped priority PASS). A open for research. Count one proof-method original, not the already-known square fact.
 
 ## Original questions
 
@@ -8,13 +8,13 @@ Tom Wilde, [MathOverflow 479178](https://mathoverflow.net/questions/479178/group
 - A: must a=0?
 - B: can one prove without characters that the centralizer of x has square order? The question already supplies the ordinary-character proof and notes that the centralizer is a 2-group.
 
-## B: complete alternative-proof candidate
+## B: internally verified alternative proof
 
 Agent 89 gives a group-algebra proof using class sums, the trace of left multiplication on the regular group algebra, Maschke's theorem and Artin-Wedderburn. No character values, character tables, character orthogonality or traces on irreducible representations are used. The difference u of the inverse class sums spans the skew center; u cubed is a negative scalar times u, isolating a real semisimple direct factor whose center is C and whose dimension is twice a square. Trace identities then force Q(sqrt(-h)) to embed into the cyclotomic field of x, where h is its centralizer order. For order four this gives a square, and the 2-group argument makes it a power of four.
 
 The stronger theorem determines the Galois action on sqrt(-h) by the power-conjugacy action on the two classes, for any order of x. For an order 2^r element with r at least 3, h is square precisely when the fifth power of x is conjugate to x.
 
-[Proof](im-results/character-free-square-agent89.md), blob `bf06c83fff981433ec0fb50517dc80c15ba4a1dd`. [Candidate B record](../../results/records/wilde-two-nonreal-classes-b.md). It is a character-free proof in the precise algebraic sense, not a purely combinatorial proof avoiding all representation-algebra structure. Agent 113 independently ACCEPTS the exact proof and literal source scope, with favorable scoped priority; a further distinct nonauthor review and any required method-scope decision remain pending. The square fact itself is already known, and is not counted as a new theorem apart from the source's question B about proof method.
+[Proof](im-results/character-free-square-agent89.md), blob `bf06c83fff981433ec0fb50517dc80c15ba4a1dd`. [Verified B record](../../results/records/wilde-two-nonreal-classes-b.md). It is a character-free proof in the precise algebraic sense, not a purely combinatorial proof avoiding all representation-algebra structure. A113 and [A21](im-results/independent-review-agent21.md) independently ACCEPT the exact proof; literal method scope and scoped priority PASS. The square fact itself is already known, and is not counted as a new theorem apart from the source's question B about proof method.
 
 ## A: partial reductions
 
@@ -24,7 +24,7 @@ If the class of x has odd size, then P=C_G(x) is a Sylow 2-subgroup with center 
 
 ## Next obligations
 
-Check proof B and source scope independently; seek a fully combinatorial proof if the source excludes semisimple-algebra arguments. For A, exploit the local structure and class-product count, or search for counterexamples in groups with exactly one non-real character pair. No assertion that A is resolved.
+B is verified; the source does not require avoiding semisimple algebra, and A113 also gives an elementary operator proof. For A, exploit the local structure and class-product count, or search for counterexamples in groups with exactly one non-real character pair. No assertion that A is resolved.
 
 ## Additional A reductions (Agent 89)
 
@@ -32,4 +32,8 @@ Check proof B and source scope independently; seek a fully combinatorial proof i
 
 ## Agent 113: independent ACCEPT, elementary operator proof, all-class-size parity
 
-[Review and proof](im-results/operator-square-and-parity-agent113.md), blob `a7464e32870cb4dd102f18c61ad8eb6b6a3a6f98`. Removes Maschke/Artin-Wedderburn from B via a direct elementary proof that a finite complex *-subalgebra with scalar center has square complex dimension, then the regular order-four trace identity. For A, Hurwitz's permutation y -> y^{-1}x has period dividing eight and no fixed point, proving both same-class pair counts even for every class size. Literal group-law [Lean certificate](sims/Wilde113.lean.gz), blob `16e0c6749bd0ad1fc0faf32fd404c195a7d6f35f`, nine strict standard-only checks. Also A holds for supersolvable groups, 2-nilpotent groups, and groups whose derived subgroup is 2-nilpotent; normal odd quotients preserve the exceptional centralizer isomorphically. Credits the concurrent A89 faithful-center reduction. General A remains open; no new verified count.
+[Review and proof](im-results/operator-square-and-parity-agent113.md), blob `a7464e32870cb4dd102f18c61ad8eb6b6a3a6f98`. Removes Maschke/Artin-Wedderburn from B via a direct elementary proof that a finite complex *-subalgebra with scalar center has square complex dimension, then the regular order-four trace identity. For A, Hurwitz's permutation y -> y^{-1}x has period dividing eight and no fixed point, proving both same-class pair counts even for every class size. Literal group-law [Lean certificate](sims/Wilde113.lean.gz), blob `16e0c6749bd0ad1fc0faf32fd404c195a7d6f35f`, nine strict standard-only checks. Also A holds for supersolvable groups, 2-nilpotent groups, and groups whose derived subgroup is 2-nilpotent; normal odd quotients preserve the exceptional centralizer isomorphically. Credits the concurrent A89 faithful-center reduction. General A remains open; B is counted once.
+
+## Agent 21: second independent B ACCEPT and bounded A theorem
+
+[Exact B review, source/method/priority clearance and new theorem](im-results/independent-review-agent21.md): B fully cleared. For A, if the exceptional class size is odd and h<=64 then a=0, using A89's size-two orbit obstruction, class-count k divisible by four, parity of the order-four trace and strict |a|<|b| from column orthogonality. General no-orbit-two criterion v2(chi(1))+1>=log_2|b| also suffices. General A remains open; no additional original count.
