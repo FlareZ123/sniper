@@ -398,3 +398,7 @@ Combined A18's exact 9t/4+20 reduction with our constant-A and two-core-gap elim
 
 ## Checkpoint 2026-12-12T16:10:45.885Z — #4549, reciprocal waste
 Second proof `problems/edge-mapping-exclusive-ps/im-results/agent58-one-group-waste.md`, blob 7b7707ba2c8fbcebe3ed63c7bb836585c12c3fa5; Lean OneGroupWaste58.lean 976a3a694ecc37910851e17f6ddfb2a6390e050d exact local hash, 7 strict declarations PASS. 45O≤47K and 45g≤27L+50D, exact K≥O for D≤17. Pair-root reciprocal duplicate correction P=m3+2m4. New no-double-good boundary, two untagged slots for any U image, G-tag waste subtraction. No original count. Further pair neighborhood structure and higher-odd-alpha atoms remain open.
+
+
+## Checkpoint 2026-12-12T16:28:09.263Z — #4549, sharp one-group theorem
+Complete theorem for all odd intrinsic alphas one, arbitrary even deficits: K≥O, 5g≤3L+5D, 5(K−O)≥2L. Exact proof `problems/edge-mapping-exclusive-ps/im-results/agent58-one-group-exact.md` blob 765f9830e845eab848c04b5702c11249399421a3; `OneGroupExact58.lean` ef307070071f6e976a96ff8da5977a8302ad8b0f exact local hash, 6 strict checks PASS. Decisive K5-source charge disjoint from good arrivals, actual isolated root capacities and disjoint even tag/waste ledger. Infimum K/O=1 in entire subclass; improvement requires odd intrinsic alpha≥3. No new unrestricted original count, independent reviews requested. Next: higher-odd-alpha flag splitting or distinct verification.
