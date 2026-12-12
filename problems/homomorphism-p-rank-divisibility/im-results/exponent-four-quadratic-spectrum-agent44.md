@@ -411,6 +411,22 @@ Z_d=(X+Y)^d=\sum_{e=0}^d {d\brack e}_p X^eY^{d-e}.
 \]
 The complement dimension \(d-e\) is essential: forgetting it collapses the quantum product to the invalid ordinary profile multiplication. A viable odd-prime theory likely needs a Hall/quantum profile product that records these graph extensions.
 
+A restricted odd-prime support lemma is available under an additional hypothesis. For \(K\leq\Lambda^2(V)\oplus V\), write \(\operatorname{supp}(\omega)\) for the least subspace \(T\leq V\) with \(\omega\in\Lambda^2(T)\). Suppose
+\[
+(\omega,v)\in K\quad\Longrightarrow\quad v\in\operatorname{supp}(\omega).
+\tag{11}
+\]
+Then for every decomposition \(V=V_1\oplus V_2\), every block-diagonal relation kernel \(K=K_1\oplus K_2\) satisfying (11), and every subspace \(S\leq V\),
+\[
+K\cap(\Lambda^2(S)\oplus S)
+=
+\bigl(K_1\cap(\Lambda^2(S\cap V_1)\oplus(S\cap V_1))\bigr)
+\oplus
+\bigl(K_2\cap(\Lambda^2(S\cap V_2)\oplus(S\cap V_2))\bigr).
+\tag{12}
+\]
+Indeed, the exterior-square block-intersection identity first forces the two wedge components into \(\Lambda^2(S\cap V_i)\); condition (11) then forces the corresponding power components into \(S\cap V_i\). This gives a multiplicative full-support profile on the restricted class. The condition excludes pure power relations, so it is not automatic for exponent-\(p^2\) targets; its group-theoretic significance and the resulting stabilizer divisibility still need investigation.
+
 There is an exact parameterization for the general direct-sum profile. For \(V=V_1\oplus V_2\), every subspace \(S\leq V\) is uniquely specified by
 \[
 A=S\cap V_1,\qquad B=\pi_2(S)\leq V_2,\qquad
