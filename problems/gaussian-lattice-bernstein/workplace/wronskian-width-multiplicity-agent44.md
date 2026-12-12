@@ -113,6 +113,59 @@ m_N\le D+E-\binom{N-1}{2}=E+N-1.
 \]
 This is (1).
 
+
+
+## Exact three-term case
+
+For three distinct real quadratic phases \(q_j(t)=\alpha_jt^2+\beta_jt+c_j\), the worst-case maximal vanishing order is exactly:
+- \(2\) if all three \(\alpha_j\) are equal;
+- \(4\) if at least two \(\alpha_j\) are distinct.
+
+The common-\(\alpha\) case follows from the common-width bound \(N-1\), and order \(2\) is attained by a second finite difference of three distinct exponentials \(e^{\beta_jt}\).
+
+If exactly two \(\alpha\)'s agree, (1) gives the upper bound \(4\). It is attained, for example, by
+\[
+F(t)=e^{-t^2}\left(-\frac12-\frac12e^t+e^{t/2+t^2/8}\right),
+\]
+whose bracket has Taylor expansion \(t^4/192+O(t^5)\). Its three phases have quadratic coefficients \(-1,-1,-7/8\), all arising from positive-width Gaussians.
+
+It remains to sharpen the all-distinct-\(\alpha\) case. Suppose a nonzero combination had order at least \(5\) at \(0\). Its three vanishing orders \(m_1<m_2<m_3\) would satisfy \(m_1\ge0,m_2\ge1,m_3\ge5\). Since \(D=3\) and the Wronskian factor has degree at most \(3\), its polynomial factor \(R(t)\) would have a zero of order \(3\), hence would be a nonzero multiple of \(t^3\).
+
+For three terms the polynomial factor is explicitly
+\[
+R(t)=\prod_{i<j}(L_j-L_i)
++2\det\begin{pmatrix}1&1&1\\L_1&L_2&L_3\\
+\alpha_1&\alpha_2&\alpha_3\end{pmatrix},
+\qquad L_j=2\alpha_jt+\beta_j.
+\]
+Factoring out a common exponential, translating \(t\), rescaling \(t\), and relabelling, we may assume
+\[
+(\alpha_1,\alpha_2,\alpha_3)=(0,1,s),\quad s>1,
+\qquad (\beta_1,\beta_2,\beta_3)=(0,x,y).
+\]
+Then
+\[
+R(t)=(2t+x)(2st+y)(2(s-1)t+y-x)+2(sx-y).
+\]
+For \(R(t)\) to be a multiple of \(t^3\), its \(t^2,t,\) and constant coefficients must vanish:
+\[
+(2s-1)y+s(s-2)x=0,\qquad
+y^2+2(s-1)xy-sx^2=0,\qquad
+xy(y-x)+2(sx-y)=0.
+\]
+If \(x=0\), the second equation gives \(y=0\). If \(x\ne0\), put \(r=y/x\). The first two equations imply
+\[
+r=-\frac{s(s-2)}{2s-1},\qquad
+(s-1)(s^2-s+1)=0,
+\]
+which is impossible for \(s>1\). Thus \(x=y=0\). All three restricted functions are then \(e^{\alpha_jt^2}\), so their Taylor series are even; the \(3\times3\) coefficient matrix of \(1,t^2,t^4\) is a Vandermonde matrix in the distinct \(\alpha_j\), hence nonsingular. No nonzero combination can vanish to order \(5\). Therefore the order is at most \(4\).
+
+The bound \(4\) is attained with three distinct Gaussian widths by
+\[
+e^{-t^2}-2e^{-2t^2}+e^{-3t^2}
+=t^4+O(t^6).
+\]
+
 ## Scope and next verification
 
 - The result is an upper bound, not a sharpness theorem.
