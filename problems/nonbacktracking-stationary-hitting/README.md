@@ -8,7 +8,7 @@ The exact rooted-cap variational criterion and the capped-petal construction giv
 - **d=26:** the corrected non-singleton-cut quotient-tree certificate proves the corresponding 4-edge-connected block dual through local degree 24.
 - **d=18:** the low-local-degree plus metric-series argument proves the full biconnected-block dual through local degree 16.
 
-The d=30 result is a **partial theorem**, not a solution of the unrestricted d=30 cap problem. Blocks with 2-edge cuts / series classes and blocks containing local degree-30 vertices remain outside the d=30 proof. Independent review is pending; no complete original-problem solution count is changed.
+The d=30 result is a **partial theorem**, not a solution of the unrestricted d=30 cap problem. Pure cycle blocks also satisfy the d=30 local dual by an exact closed-form calculation. Mixed 2-edge-cut / series-class blocks and blocks containing local degree-30 vertices remain outside the d=30 proof. Independent review is pending; no complete original-problem solution count is changed.
 
 ## d=30 4-edge-connected block dual (new partial theorem)
 

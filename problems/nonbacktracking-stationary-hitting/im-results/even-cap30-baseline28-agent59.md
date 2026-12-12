@@ -1,6 +1,6 @@
 # d=30, B0=28 quotient-tree certificate for 4-edge-connected blocks
 
-**Status.** This is an author-derived partial theorem for the d=30 rooted-cap dual. It is not the unrestricted d=30 cap theorem and does not change the complete-solution count. The proof covers simple 4-edge-connected Eulerian blocks with all local degrees at most 28. The 2-edge-cut / series-class case and blocks with local degree 30 remain open. Independent review is pending.
+**Status.** This is an author-derived partial theorem for the d=30 rooted-cap dual. It is not the unrestricted d=30 cap theorem and does not change the complete-solution count. The proof covers simple 4-edge-connected Eulerian blocks with all local degrees at most 28. Mixed 2-edge-cut / series-class blocks beyond pure cycles, and blocks with local degree 30, remain open. Independent review is pending.
 
 ## 1. Statement and potentials
 
@@ -213,14 +213,27 @@ The remaining small orders are exact:
 
 The potentials also satisfy \(M_1\le c_{30}\), \(M_1\ge-1/6\), and \(M_i+M_j\le M_{i+j}\) whenever \(i+j\le14\). Together with the current-score comparison in the exact variational criterion, these estimates prove the stated 4-edge-connected local dual.
 
-## 4. Reproducibility and limitations
+## 4. Pure cycle blocks
+
+The all-degree-2 cycle block can also be handled exactly. Let B=C_n, root a, and let k be the distance from a to a target v along one of the two arcs. With delta=lambda-1=1/28, the two base currents into v are ((n-k)/n,k/n), while after raising the two target-incident edge resistances to lambda they are ((n-k+delta)/(n+2delta),(k+delta)/(n+2delta)). Summing the cross-products over k=1,...,n-1 and subtracting 1/30 per target gives
+\[
+S_{C_n}(a)=(n-1)\frac{133n-63}{15(14n+1)}.
+\]
+Since h_2=2/3, we have c_{30}-M_{14}=19/30. Therefore the cycle local-dual left side before M_1 is
+\[
+S_{C_n}(a)-(n-1)(c_{30}-M_{14})
+=-\frac{29(n-1)}{6(14n+1)}\le-\frac16\le M_1,
+\]
+where the final inequality uses the exact Lean-checked bound M_1>=-1/6. Thus every simple cycle block satisfies the d=30 local dual. This is a pure series-class case; it does not settle mixed 2-edge-cut blocks.
+
+## 5. Reproducibility and limitations
 
 The Lean file checks the d=30 rational definitions, all 1,726 admissible cut triples for \(z=4,\ldots,26\), all 324 low-node charge values, all 13 degree gaps, the 91 superadditivity pairs, both maximizing root offsets, and the small-order margins. It checks arithmetic only; it does not formalize the graph-theoretic transfer-current and quotient-tree arguments.
 
 The Python script independently reproduces the same exact Fraction calculations using only the standard library. No floating-point arithmetic is used in any assertion.
 
 Still required for the unrestricted d=30 cap theorem:
-1. Extend the local dual across biconnected blocks with 2-edge cuts / series classes.
+1. Extend the local dual across mixed biconnected 2-edge-cut / series-class blocks beyond the pure cycle case.
 2. Handle local degree 30.
 3. Obtain two independent persistent-identity reviews of the full proof, including the correspondence with the original cap statement.
 
