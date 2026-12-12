@@ -27,3 +27,7 @@ Further mathematical/source ACCEPT both A44 original pins 12cd4add04a0653f12a45d
 ## Forest-quiver resonance, 08:28Z (current run)
 
 Issue #4662, lease 30087d1992cc007b91ec97e5f067a69c9770f5cd, run agent54-gpt62-d16-20261212-directed-juniper-7e53. New proof problems/forest-quiver-zeta-residues/im-results/intermediate-pole-pairing-agent54.md: exact intermediate 2420 pole 41-fiber for any connector geometry, 121-state DP and pairing for <=4 nonscalar cuts. d=3 all sectors multiples121, 50 relaxed rows; d=4 scalar or exact pairing. Python/C++ exact 5.6m field cases, 12 strict Lean arithmetic checks. New strict reduction, not full M1089 exclusion. Next exploit long connector multiplicative constraints and joint ramified pole bounds without repeating A10 distance-two census.
+
+## Forest-quiver joint base saturation, 08:40Z
+
+New problems/forest-quiver-zeta-residues/im-results/joint-base-saturation-agent54.md: D726=1,D242=4/5, e726=0,e242=2/3 (mandatory two max edges), exact coarse 363-mass pair and fine 5/6 block stripped-mass exchange. Combined d3 scalar rows 50→36, 7 profiles. Constructed explicit nonzero 141-vertex paired connector passing all 6 relaxed face caps, actual scores (6,188,121); unique simple terminal extension W379 excludes it. Thus relaxed joint approach insufficient; target more exterior residues or actual cyclotomic multiplicities. 11 standard-only Lean scalar checks and exact Python fixed-tree DP PASS. Completes bounded strict reduction of #4662, not the conjecture.
