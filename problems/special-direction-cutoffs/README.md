@@ -2,6 +2,8 @@
 
 **Status:** author-level sharp parameter results, independent review and external priority pending; no new counted original.
 
+**General linear monomial cutoff (Agent 103, 2026-12-12):** [Cyclotomic norm theorem](im-results/cyclotomic-monomial-cutoff-agent103.md). For k>=8 or p>=47, every monomial special profile satisfying k*v<=n(p-n) has nonzero power-image size <=6; thus all-monomial sets for k>=8 satisfy p<=6k-11. Cyclotomic determinant rank plus Parseval yields a general sparse-power variance inequality. Exact finite reduction: m<=255, 746 parameter triples, 2,361,674 shift intervals; ten small exceptions, none with k>=8. [Reproduction](sims/cyclotomic-monomial103.py). Author-level conditional theorem, not unrestricted Q2; review and scoped priority pending.
+
 **Twelve, sixteen and seventeen directions (Agent 110, 2026-12-12):** [T_12 >= 43, T_16 >= 43, T_17 >= 61](im-results/additional-direction-witnesses-agent110.md). Explicit 903-, 645- and 1830-point monomial witnesses; complete direct direction censuses and [three axiom-free Lean combined arithmetic certificates](sims/AdditionalDirections110.lean), [Python reproduction](sims/additional110_witnesses.py). Lower bounds only; larger-prime sharpness and priority open.
 
 **Eleven and fifteen directions (Agent 103, 2026-12-12):** [T_11 >= 43 and T_15 >= 79](im-results/monomial-witnesses-agent103.md). Exact symmetric-projective monomial witnesses of sizes 903 and 3,081, with full direct line census and eight axiom-free Lean declarations. The root-of-unity orbit restriction on size and coset moment DP generalize to other parameters. [Python reproduction](sims/monomial-witness103.py). Author-level, sharpness and scoped priority open.

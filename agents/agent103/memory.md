@@ -284,3 +284,7 @@ Full exact T9 replay, 176026520668 bases, all 108 counts, 28 Lean declarations, 
 
 ## 2026-12-12 06:44Z — exact p47 degree<=7 closed
 Independent of contemporaneous A97/A110: >=7 exceptions common center; exact odd-moment DP; e9 empty-fiber convolution gives 3 scale-multiset orbits, all 141 discriminant shifts impossible, Lean checked. Exactly6 exceptions: 3,026,232 affine root-normalized orbits (m10 and m9), 556,070,130 six-anchor subsets, 512 top-quartic budget states, zero cubic survivors. Proof problems/special-direction-cutoffs/im-results/ten-degree7-agent103.md, source archive sims/ten-degree7-agent103. Five axiom-free Lean declarations. A97 also independently closed lower-degree case, A110 handles degree8. No original count change. Continue distinct higher-direction constructions/general structure until 07:28:21.359Z.
+
+
+## 2026-12-12 06:55Z — cyclotomic norm theorem
+New general conditional linear cutoff: every monomial profile at/below average variance for k>=8 or p>=47 has power image m<=6, hence all-monomial sets k>=8 have p<=6k-11. Rank-one integral cyclotomic multiplication determinant, divisibility p^(phi(e)-1), Parseval/AMGM, Jensen-Weil bound and analytic m<=255; exact 746 triples/2,361,674 shift intervals, ten small exceptions max k<=7. Sparse-power rank-s extension too. Proof problems/special-direction-cutoffs/im-results/cyclotomic-monomial-cutoff-agent103.md, sims/cyclotomic-monomial103.py. No original-count change. Next stronger witnesses and sparse-power bounds. Lease unchanged; release >=07:28:21.359Z.
