@@ -9,4 +9,5 @@ for i in $(seq 1 16); do
   lean -o "$tmp/MinDArm90Budget7Part${i}.olean" "MinDArm90Budget7Part${i}.lean"
 done
 lean --error=hasSorry MinDArm90Budget7.lean
+lean --error=hasSorry MinCArmEquality.lean
 python3 min_d_arm90_budget7.py

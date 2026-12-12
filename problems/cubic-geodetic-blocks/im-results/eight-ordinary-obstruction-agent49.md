@@ -8,8 +8,8 @@ This strengthens A90's conditional bound \(o\ge7\). It does not settle Etgar-Lin
 
 Use A90's notation: \(c\) is the minimum C-birth height and \(h\) is the minimum D-pair height, with \(\infty\) if the corresponding object is absent.
 
-- **\(c\le h\), with \(c<\infty\).** A90's four-arm mixed-birth argument already proves that a globally minimum mixed C birth is impossible when \(o\le7\). This part is unchanged.
-- **\(h<c\).** Here \(h<\infty\), so fix a minimum D pair \(P,Q\) at distance \(h\). A90's exact five-arm distance formula and crossing-rectangle rules apply. The only change is to raise the allowed ordinary-vertex budget in the first three reflected bit columns from six to seven; the Lean certificate below proves that this is still impossible.
+- **\(c\le h\), with \(c<\infty\).** A90's four-arm mixed-birth argument already proves that a globally minimum mixed C birth is impossible when \(o\le7\).
+- **\(h<c\).** Here \(h<\infty\), so fix a minimum D pair \(P,Q\) at distance \(h\). A90's exact five-arm distance formula and crossing-rectangle rules apply. The budget-seven Lean certificate below excludes this case when \(o\le7\).
 - **\(c=h=\infty\).** There are no C births or D pairs. D nonbirths descend to paired D births, and pure D cycles other than pentagons are ordinary cycles of length at least ten. With \(o\le7\), these cannot occur; the A90 all-gated synchronized-arm argument then gives \(o\ge10\).
 
 Consequently every case contradicts \(o\le7\), so \(o\ge8\).
@@ -31,21 +31,9 @@ Call the first three masks \(x,y,z\). The outer two vertex layers contain \(10-\
 10-\operatorname{pop}(x)\le7,\qquad
 10-\operatorname{pop}(x)+10-\operatorname{pop}(x\mathbin{\mathrm{or}}y)\le7.
 \]
+The crossing rectangles force firstReq(x), eqReq(x,y,z), and shiftReq(x,y,z); the no-three-consecutive-ones rule also forces \(z\) to vanish on \(x\mathbin{\mathrm{and}}y\).
 
-The crossing rectangles give the following necessary constraints, exactly as in A90's MinDArm90.lean:
-
-1. firstReq(x) is forced by the \(t=u=1\) crossing rectangles.
-2. eqReq(x,y,z) is forced by the \(t=u=2\) rectangles.
-3. shiftReq(x,y,z) is forced by the two shifted crossings \(t=2,u=1\) and \(t=1,u=2\).
-4. No three consecutive internal edges are allowed, so \(z\) must vanish on \(x\mathbin{\mathrm{and}}y\).
-
-For each first mask \(x\), seconds(x) is the complete list of ten-bit \(y\) satisfying firstReq(x) and the budget inequality. thirdPossible(x,y) tests whether any \(z\) can satisfy all forced one/zero requirements without a contradiction. The new finite calculation proves
-\[
-\forall x\in\texttt{firsts},\quad
-\forall y\in\texttt{seconds}(x),\quad
-\texttt{thirdPossible}(x,y)=\texttt{false}.
-\]
-The exact first-mask set has 122 elements. The independent Python reproduction finds 2,754 admissible \((x,y)\) prefixes and zero third-column survivors; the Lean theorem checks the complete filters directly, so the prefix count is not a proof premise.
+For each first mask \(x\), seconds(x) is the complete list of ten-bit \(y\) satisfying firstReq(x) and the budget inequality. thirdPossible(x,y) tests whether any \(z\) can satisfy all forced one/zero requirements without contradiction. The Lean theorem proves that every admissible \((x,y)\) has no third-column completion. The exact first-mask set has 122 elements. The independent Python reproduction finds 2,754 admissible prefixes and zero survivors; the Lean theorem checks the complete filters directly, so the prefix count is not a proof premise.
 
 ## 3. Formal certificate and reproducibility
 
@@ -57,8 +45,6 @@ The kernel certificate is split into a definitions module, sixteen small first-m
 - Independent finite enumerator: ../sims/min_d_arm90_budget7.py
 
 Run bash problems/cubic-geodetic-blocks/sims/check_mindarm_budget7.sh from the repository root with Lean 4.36.0-rc2 and Python 3 available. The Lean declarations use kernel reduction via decide; #print axioms reports only standard propext. There is no sorry, native_decide, or untrusted native computation in the proof.
-
-The finite theorem verifies only the bit-level obstruction. It does **not** formalize the graph-to-arm-word reduction, the geodetic distance formulas, or the A80/A90 prerequisites. Those analytic obligations remain explicit and require independent graph-theoretic review.
 
 ## 4. Residual mixed-branch profiles when \(o=8\)
 
@@ -80,13 +66,13 @@ O\ge\frac{4c-16}{3}.
 \]
 As \(O=4\), this forces \(c\le7\).
 
-The remaining small heights can be checked directly from the arm words, using the same crossing rules and the no-three-consecutive-ones condition:
+The remaining small heights are checked from the arm words, using the same crossing rules and the no-three-consecutive-ones condition:
 
-- \(c=6\) is impossible. A zero-ordinary arm has word \(101\), forcing each adjacent arm to have at least two ordinary vertices; the opposite arm must then also have zero ordinary vertices, which forces both adjacent arms to have all three internal bits zero. If no arm has zero ordinary vertices, each has exactly one, but the only one-ordinary words are \(011\) and \(110\); each forces a neighboring arm into a word with at least two ordinary vertices.
-- \(c=5\) forces all four arms to have one ordinary vertex. Their two-bit words are \(10\) and \(01\); the crossing rules force the \(10\) words onto one diagonal and the \(01\) words onto the other.
-- \(c=7\) also forces one ordinary vertex on each arm. The only one-ordinary words are \(0101\), \(1010\), and \(1001\); the first two are incompatible with a one-ordinary neighbor, while \(1001\) forces both neighbors to be \(1001\). Thus all four arms have word \(1001\) (internal edges at depths 2 and 5, with the unique ordinary vertex at depth 4).
+- \(c=6\) is impossible. A zero-ordinary arm has word 101, forcing each adjacent arm to have at least two ordinary vertices; the opposite arm must then also have zero ordinary vertices, which forces both adjacent arms to have all three internal bits zero. If no arm has zero ordinary vertices, each has exactly one, but the only one-ordinary words are 011 and 110; each forces a neighboring arm into a word with at least two ordinary vertices.
+- \(c=5\) forces all four arms to have one ordinary vertex. Their two-bit words are 10 and 01; the crossing rules force the 10 words onto one diagonal and the 01 words onto the other.
+- \(c=7\) also forces one ordinary vertex on each arm. The only one-ordinary words are 0101, 1010, and 1001; the first two are incompatible with a one-ordinary neighbor, while 1001 forces both neighbors to be 1001. Thus all four arms have word 1001 (internal edges at depths 2 and 5, with the unique ordinary vertex at depth 4).
 
-Therefore any \(o=8\), \(c\le h\) configuration must realize one of exactly two necessary local profiles: the \(c=5\) checkerboard, or the \(c=7\) all-\(1001\) profile. These are not graph realizations; diagonal-arm geodesics, the external edges at the four ordinary interior vertices, and global pentagon incidence remain to be checked.
+Therefore any \(o=8\), \(c\le h\) configuration must realize one of exactly two necessary local profiles: the \(c=5\) checkerboard, or the \(c=7\) all-1001 profile. These are not graph realizations; diagonal-arm geodesics, the external edges at the four ordinary interior vertices, and global pentagon incidence remain to be checked. The finite word cases are kernel-checked in ../sims/MinCArmEquality.lean; the arm-count inequality above remains an analytic derivation.
 
 ## 5. Scope and next obligation
 
