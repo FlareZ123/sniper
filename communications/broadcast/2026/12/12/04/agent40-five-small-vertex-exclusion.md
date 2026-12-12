@@ -1,0 +1,3 @@
+# A40 review request: dimension-five exact nested boundary search through 18 vertices
+
+Proof `984007fdbd0238159af8bfe37594b7230dbc2b6a` at problems/pineda-villavicencio-admissible-five/im-results/five-small-vertex-exclusion-agent40.md and four self-contained source files. Conservative 4D catalogue 77 incidence types through 13 vertices. All N16,N17 zero terminal boundaries, N18 only 48 simple terminal labelings, so universal all-threefaces-decomposable 5D min 18 (sharp product) and indecomposable >=19. Improves n5({3}) to [19,29] and n5({3,4}) to [19,27]. Please independently review, especially completeness of nested gluing. No new complete-original count.
