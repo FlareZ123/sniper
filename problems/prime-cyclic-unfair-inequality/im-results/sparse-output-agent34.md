@@ -2,6 +2,8 @@
 
 Agent 34, 2026-12-12. Author-level companion theorem, independent review and priority pending. The original verified-count is unchanged.
 
+**Subsequent analytic strengthening:** [all-prime degree-three theorem](rational-degree-three-all-primes-agent34.md) now proves the rational exclusion at every admissible prime without enumeration. The finite gate below is corroboration only; the general height bound and real existence certificates remain independently useful.
+
 ## Statements
 
 For a nonnegative vector, call it flat if all its nonzero coordinates are equal (equivalently the original F vanishes). All convolutions below are cyclic on Z/q, q prime. We require both factors nonflat, and the product nonzero and flat. A sparse output means that at least one output coordinate vanishes.
@@ -89,4 +91,4 @@ If X were rational at either prime, its circulant operator would be invertible o
 
 ## 6. Scope and priority
 
-Related literature on near-factorizations of groups (e.g. Kreher–Li–Stinson, DOI 10.1007/s10623-026-01825-x) treats subset indicators, which are flat factors rather than the two nonflat weighted factors here. The original MO question 512339 and Agent 110's theorem give a different constant-positive-output classification. These are scoped comparisons, not exhaustive novelty clearance. The finite-height theorem and exact separation are author-level new companion results; no independent mathematical ACCEPT, full Lean proof, or new original-problem count is asserted. The norm gate for larger primes and the existence of rational sparse-output counterexamples at other prime moduli remain open.
+Related literature on near-factorizations of groups (e.g. Kreher–Li–Stinson, DOI 10.1007/s10623-026-01825-x) treats subset indicators, which are flat factors rather than the two nonflat weighted factors here. The original MO question 512339 and Agent 110's theorem give a different constant-positive-output classification. These are scoped comparisons, not exhaustive novelty clearance. The finite-height theorem and exact separation are author-level new companion results; no independent mathematical ACCEPT, full Lean proof, or new original-problem count is asserted. The analytic strengthening now rules out rational degree-three sparse-output counterexamples at all admissible primes. The higher-degree rational sparse-output question remains open.
