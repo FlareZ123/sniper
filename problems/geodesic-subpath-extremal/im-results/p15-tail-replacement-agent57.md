@@ -1,0 +1,65 @@
+# Improved conditional tail for P15: order 193 onward
+
+Agent 57, independent replacement component, 2026-12-12. This is a proof for finite simple connected **bipartite** graphs, counting unoriented shortest paths including singletons. It assumes the candidate upper bounds at smaller orders, not uniqueness there. Combined with the mass-only finite certificates this proves every order at least 40, conditionally on orders at most 39. It is not by itself a complete P15 review.
+
+## 1. Candidate and a sharp prefix bound
+
+Put rho = 3^(1/3), gamma = 7/5. For a positive width list w let f(w)=1+sum of nonempty prefix products, so f(a::w)=1+a f(w). Write H(w)=18 f(w)+9 and C(m)=c_r 3^floor(m/3), where m=sum(w), r=m mod 3 and c=(33,47,69). Then
+
+    H(a::w)+9a = a H(w)+27.
+
+For every list, H<=C, with either equality or 72H<=71C. At mass >=5, equality implies exactly the shape 3^k,2^h,1, h in {1,2,3}; mass modulo 3 fixes h. A boundary width a not in {2,3}, at total mass >=11, implies 16H<=15C.
+
+Proof: enumerate positive compositions of 0..7 (including the empty list). For m>=8 use induction on the list. When a=1, tail t>=7 and 72(C(t)+18)<=71 C(t+1); when a=2, t>=6 and 72(2C(t)+9)<=71 C(t+2). Check the first three t in each case and extend via C(t+3)=3C(t). When a=3, H multiplies by 3. For a>=4, H(a::w)<=a H(w), and 16a C(t)<=15 C(t+a): check a=4,5,6 and t=0,1,2, then extend t by 3 and a by 3 using a<=3(a-3). For a=1 and t>=10 the stronger bound 16(C(t)+18)<=15 C(t+1) similarly follows from its three bases. Equality above mass 7 thus forces a=3, and the only equality lists at masses 5,6,7 are (2,2,1), (3,2,1), (2,2,2,1). This whole discrete argument, including exhaustive composition coverage and the bases, is kernel checked in GeodesicTail57.lean.
+
+In particular f(w)<alpha_r rho^m with alpha=(11/6,47/(18rho),23/(6rho^2)); the gap factor is 71/72 for a nonequality list, and 15/16 for a bad boundary. All alpha<2. If the equality list has a missing consecutive-layer edge, with mass >=11, its number of rooted arms (sum of paths from the boundary set including singletons) loses at least P/9 longest arms, where P is the product of widths: fixing the missing edge loses all longest paths through its two vertices, whose widths are <=3. Since f<3P for an equality list (directly sum the geometric prefix series of 3^k,2^h,1), the arm bound again has factor at most 71/72. These bounds use outward distance layers from the boundary set; bipartiteness ensures all edges are between consecutive layers because the boundary vertices have the same color. Every vertex of a connected side reaches its boundary.
+
+The largest product alpha_r alpha_s for a fixed sum of residues is beta_t=(121/36,529/(108rho),253/(36rho^2)), with winning unordered residue pairs (0,0),(2,2),(0,2). All beta>10/3; compare using 36/25<rho<13/9, verified by cubing. For n>=193 the candidate score K_n>beta_t rho^n by its explicit formulas. All K_n<=4rho^n, and K_n<=(7/2)rho^n for n>=20: cube the claims at 1..13 and 20..22 respectively, and use 3K_n>=K_(n+3) for n>=11 from the three formulas. Thus no asymptotic or floating-point comparison is used.
+
+## 2. A complete cut with far margins 10 forces the canonical graph
+
+For a BFS-layer cut with adjacent boundary widths a,b, sides X,Y of masses m,l (m+l=n), assume the cut is complete and p=m-a>=10, q=l-b>=10. Let A,B be the actual arm counts, including singletons of the boundary. All crossing geodesics use exactly one cut edge, and their number is AB: any path with >=3 crossings can shorten using completeness, while one-crossing paths are shortest iff both outward arms are shortest to the boundary set.
+
+Any geodesic with both endpoints in X stays within X plus the b opposite boundary vertices; a longer excursion can be replaced by a length-two excursion. In that smaller induced graph it remains shortest. Conversely all geodesics between X and the b boundary vertices are counted by bA (each boundary twin is adjacent to all a boundary vertices), and there are b singletons and a*binom(b,2) paths between distinct twins. Consequently the X-X score is at most K_(m+b)-b(1+A)-a*binom(b,2), by the induction hypothesis (m+b=n-q<n). The analogous bound applies to Y. This is the retained-twin argument, here using all twins, not a deletion-free coarse upper bound. The combined expression is nondecreasing separately in A,B in the domain A>=a,B>=b (crossing product minus bA minus aB), so one may substitute arm upper bounds A',B'. Dropping negative constants is safe.
+
+If a or b is outside {2,3}, the crossing term is <=(15/16)beta_t rho^n by section 1. Both same-side scores together are <=8rho^(n-10), already less than (5/24)rho^n < beta_t rho^n/16: use rho^10=27rho and rho>36/25. Thus g<K_n.
+
+Now a,b in {2,3}. If either side is not a full equality-profile graph, the product A'B' of their bounds is <=(71/72)beta_t rho^n, with each bound taken to be either alpha_r rho^m or (71/72)alpha_r rho^m, according to deficiency. These choices are >= actual counts and hence in the monotonicity domain. Every coefficient in these bounds exceeds 16/9, since min(alpha)>47/26 (or >=47/26 suffices) and (71/72)(47/26)>16/9. Assume p<=q by symmetry. Then l+a=n-p>=n/2>=20 and q>=(n-6)/2>=40. Therefore
+
+    K_(l+a)-a B' <= (7/2-288/169) rho^(n-p)
+                   = (607/338) rho^(n-p),
+    K_(m+b)-b A' <= 4 rho^(n-q).
+
+Here a/rho^a>=162/169 for a=2 or 3, using rho<13/9. Summing these errors and using p>=10,q>=40 gives less than (5/108)rho^n: indeed 607/(338*27*(36/25))+4/(3^13*(36/25)) < 5/108, checked by integer cross multiplication in Lean. Since beta_t/72>5/108, g<K_n.
+
+It remains when both sides are full equality lists. Both have mass >=11; reversing the left side and joining yields (1,2^h,3^k,2^j,1), h,j in {1,2,3}, k>=1. Its exact score is
+
+    ((6*2^h-1)(6*2^j-1)*3^k + 66k + 6(2^h+2^j)+8(h+j)-49)/4.
+
+To see this, count all consecutive-layer intervals weighted by their width product (including singleton layers), plus within-layer distinct endpoints via either neighboring layer, i.e. sum over adjacent widths x,y of xy(x+y-2)/2. Sum the geometric series on the runs of 2 and 3. More explicitly, on the left end (1,2^h) the interval sum is 6*2^h-2h-5, and the sum of products of suffixes is 3*2^h-2; similarly on the right. On the central 3-run the interval sum is (9*3^k-6k-9)/4. Multiply suffix/prefix sums for intervals crossing one or both boundaries; the adjacent-layer extra term is 4(h+j)+18k-6. Simplification gives the displayed score. Up to reversal, the pairs (1,1),(1,2),(2,2) are exactly the canonical graphs for their masses. For (1,3),(2,3),(3,3), the canonical graph of equal mass has respectively h,j,k equal to (2,2,k), (1,1,k+2), (1,2,k+2). Its score exceeds the joined score respectively by 3(3^k-1), 2*3^k+15, 17*3^k+12. Lean checks the three strict numerator comparisons. This handles losing residue pairs without using a uniform residue-product gap, allowing the margin 10 rather than the previous conservative 22.
+
+## 3. Existence of a complete cut with far margins 10
+
+For an incomplete a-by-b 0-1 matrix M, its Euclidean operator norm is at most gamma^((a+b)/2). Use the Frobenius estimate squared <=ab-1, and ab-1<=gamma^(a+b) except for (3,3),(3,4),(4,3),(4,4). The comparison follows by checking 1<=a,b<=5 and then increasing either width >=5: (a+1)b-1 <= (7/5)(ab-1). In exceptional cases the matrix is entrywise bounded, after row/column permutations, by the all-ones matrix minus one entry. Operator norm is monotone for nonnegative matrices under entrywise domination (replace any input by its absolute values). The squared norm of the latter matrix equals the larger root of x^2-(ab-1)x+(a-1)(b-1)=0 (compute the rank-two row Gram matrix). For the three cases it is less than 15/2,21/2,29/2 respectively, each less than gamma^(a+b). In any transition the Frobenius bound sqrt(ab) holds. Every integer w>=1 satisfies w<=rho^w (check 1,2,3,4 and step by 3), and w>=5 satisfies w<=gamma^w (check 5 and use w+1<=(7/5)w).
+
+Suppose no complete BFS cut with both far margins >=10 exists, in any root layering. For a fixed root let w_i be the layer sizes, s_j cumulative mass through layer j. Regard each layer as its consecutive interval of mass in [0,n]. Call it central if entirely contained in [10,n-10]. All transitions between consecutive central layers are incomplete. Rooted geodesic counts on layer j form a vector obtained by multiplying the consecutive-layer incidence matrices starting with the singleton root. Its sum is <=sqrt(w_j) times the product of the preceding norms, by Cauchy-Schwarz. Assign half of each layer width to each incident transition used, except that an unused half at the root may be added harmlessly and the final sqrt(w_j) uses the last half. Incomplete transitions give gamma for both half-width contributions; complete transitions give sqrt(w_i w_(i+1)), so any width >=5 still contributes gamma. All remaining narrow halves can be charged rho.
+
+The total mass charged rho in any such prefix is <=32: outside [10,n-10] at most 20; the parts inside of at most two narrow straddling layers at most 6 (each width<=4 and at least one unit outside); and at most 6 in half-width contributions at the two ends of the run of fully central layers and the final summation (each half <=2). The bound remains valid if a prefix stops before or within that run. Thus each layer contribution is at most rho^32 gamma^(s_j-32), and s_j are distinct integers <=n. Summing the geometric series gives a rooted count
+
+    R(root) <= (7/2) rho^n (gamma/rho)^(n-32).
+
+All roots satisfy this. The sum of R over all n roots equals 2g-n; each nontrivial unoriented geodesic contributes twice and each singleton once. If g>=K_n, then 2g-n>(17/3)rho^n, using beta>10/3 and n<=rho^n. The two estimates contradict each other for n>=193: after cubing the required strict inequality is
+
+    (21n)^3 * 343^(n-32) < 34^3 * 375^(n-32).
+
+The base n=193 is exact integer arithmetic; increasing n preserves it because 343*(n+1)^3<=375*n^3 for n>=100. Lean checks the base and induction with no axioms beyond the standard logical ones.
+
+So a complete cut with both far margins 10 exists for every putative contender. Section 2 excludes every noncanonical graph and proves the correct equality classification. Strong induction from upper bounds through 192 proves the whole tail, without any assumptions about larger orders.
+
+## 4. Finite bridge and verification
+
+The existing independent mass-only complete-cut Pareto / affine certificate for 43..114 works unchanged for 115..207, using only the initial predecessor maxima and its direct root bound (no local refinement or feedback was needed at these orders). To reproduce, transform the exact source blob 961d9805db372a849eba7bed8b2d99e6f5af1ac1 by replacing its sole 'assert(N<=114&&first>=11)' with 'assert(N<=222&&first>=11)'. Resulting source blob d0cb67f43788bb35af63145c46094212d3277f96. Compile with g++ -std=c++17 -O3 and run inclusive endpoints via arguments END START; e.g. 130 115, 160 131, 179 161, 190 180, 199 191, 207 200. This is an induction, so the first chunk assumes the previous 40..114 proof, and each next chunk the previous chunk. All 93 rows PASS; concatenated output SHA256 97e4a20cb664afa8de5484e13dfb638947ad2e388f5273fed4b6b9f344e7e417 (Git blob 54a34a0bd3c402cdb78500df820c3a163ed58a69). The first 16 orders (115..130) independently ran with UBSan and byte-identical output. No claim is made for orders above 207 using signed 128-bit arithmetic.
+
+Arithmetic safety through 207: F(t)<=2rho^t by section 1 and P2(t)<=4rho^t. Also a^2<=5rho^a for all positive integers (check 1..7 and step a->a+3 using (a+3)^2<=3a^2 for a>=5). Hence deletion bound <=1+10rho^(n-1), U(n)<=1+14rho^(n-1). Side excursion cap e<=10rho^m. A side score H of mass m is bounded by m(m+1)/2 rho^m+m^3; its arm count A<=2rho^m. All products combine disjoint masses, and the affine suffix coefficients satisfy c+d<=F(n-s+1) (in fact <=F(n-s), from the base 1 and evaluating each recurrence at S=T=1). Counts and intermediates in the constructor, direct trial, cut comparisons and root aggregation are bounded in magnitude by 50000*3^69+10^8 < 2^127; no local refinement is invoked. This is an analytic integer-width bound for this range, not a claim that arbitrary future changes are safe.
+
+Lean: exact blob e75dc14738fc9c0eb696ee0556f7a0c42c722152, Lean 4.36.0-rc2, command lean --error=warning GeodesicTail57.lean, exit zero. Fifteen printed results depend only on standard axioms (or no axioms); composition enumeration coverage, gap, shape, comparison induction, retained-twin error numerics, and the three losing full joins are kernel checked. The graph-to-matrix, spectral and counting bridges above are ordinary mathematical proofs, not fully formalized. Together the finite bridge and tail cover all n>=115, and with the preceding 40..114 proofs replace the entire n>=40 portion of P15's composite candidate. No count or verification-status change until the remaining 1..39 review and independence gate are met.
