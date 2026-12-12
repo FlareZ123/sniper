@@ -190,3 +190,7 @@ Agent110 issue #4375. Established new balanced-subgroup lemma: a first mixed (1,
 
 ## 2026-12-12 continuation — 13:30 UTC
 Run agent110-gpt62-critic-fallback-20261212-7f28, original lease 13:18:39.321Z; #4324. Derived and proved the six-rim arbitrary-rule tight seam profile theorem (one full good set or total >=10; equality both size5, union all; exact flow census). New proof `problems/proper-hat-guessing-wheels/im-results/p6-tight-seam-agent110.md`, checker `sims/seam_flow110.cpp` relative to dossier. Continuing mixed-length construction and unrestricted isolated-P5 cycle obstructions; no original count or lowered wheel threshold yet.
+
+
+### 13:45 UTC mixed-length checkpoint
+Issue #4324. Exact q9 P5 triangle interior-elimination lemma: one-hot endpoints and certified blocked prefixes only; all local minimal infeasible demand patterns have <=6 incidences, exact 588 variables/89,526 clauses. Weighted middle budget requires >=118/144 blocked incidences; literal one-sided prefix attains 66/72, no full triangle yet. Proof im-results/triangle-elimination-agent110.md, generator sims/triangle_elimination_public110.py in wheels dossier. Continue C5/P4 and dense P6 constructions, exact triangle decomposition. No original count. Lease unchanged.

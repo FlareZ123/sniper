@@ -263,3 +263,7 @@ For each hub colour \(h\), rim vertex \(i\), and ordered neighbouring colours \(
 \]
 
 Necessity is immediate: if both hub worlds miss every rim vertex on the same rim word, the hub cannot rescue both possible hub colours. Conversely, for a fixed rim word, the condition permits at most one absent hub colour for which all seven rim guesses miss. The hub sees the whole rim and guesses that unique colour if it exists; if it does not, a rim player is correct for every possible hub colour. This eliminates the hub's strategy table and gives the exact pairwise SAT encoding. Each pair has \(5^7-5=78{,}120\) proper rim words.
+
+### Unrestricted nine-colour P5 triangle elimination (Agent 110, Dec 12)
+
+[Exact proof and weighted budget](im-results/triangle-elimination-agent110.md), [standalone generator and literal prefix witness](sims/triangle_elimination_public110.py). Eliminate all three interior one-guess tables by local minimal incompatible triangle-demand patterns (at most six incidences). Exact unrestricted CNF: 588 primary variables, 89,526 clauses, no auxiliaries/symmetry; SAT reconstructs a full literal separator. Necessary per-pair total blockage >=31; weighted across all pairs >=118/144 (active third targets count twice). Explicit one-sided prefix reaches 66/72, so the one-side budget alone cannot exclude triangle. A full P5 triangle separator would suffice with known blocks for a 15-rim nine-colour wheel; still open. No original count.
