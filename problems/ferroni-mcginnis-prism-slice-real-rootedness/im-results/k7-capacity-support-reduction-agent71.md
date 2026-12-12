@@ -149,3 +149,33 @@ and its real vertex is (C_r^*=\frac12-L_r/t^2). Thus a sufficient condition for 
 ## Compatibility reduction
 
 For each fixed (n,A,B,C), the four (H^{(r)}) are themselves h*-polynomials and therefore have nonnegative coefficients. A possible next step is to use the Chudnovsky–Seymour compatibility criterion: for a finite family of real polynomials with nonnegative coefficients, pairwise compatibility implies compatibility of the whole family. It would therefore suffice to establish the six pairwise compatibilities among (H^{(4)},H^{(5)},H^{(6)},H^{(7)}) for every admissible (n,A,B,C). This is stronger than checking that the four vertices are individually real-rooted, and it is exactly the missing condition needed to pass through the convex-combination identity.
+
+
+### General odd-k decomposition formula
+
+The same grouping is explicit for (k=2q+1). Write (C_r) for the count of capacity (r), (A=(C_1,\ldots,C_{q-1})), (C=C_q), and (R=n-\sum_{i<q}C_i-C). With (m=(m_1,\ldots,m_{q-1})), (s(m)=\sum_{i<q}i m_i), and (j(m)=\sum_{i<q}m_i), define
+\[
+F_0(A;t)=
+\sum_{s(m)\leq2q}(-1)^{j(m)}
+\left(\prod_{i<q}\binom{C_i}{m_i}\right)
+T_{2q+1-s(m),j(m),n}(t),
+\]
+\[
+F_1(A;t)=
+\sum_{s(m)\leq q}(-1)^{j(m)+1}
+\left(\prod_{i<q}\binom{C_i}{m_i}\right)
+T_{q+1-s(m),j(m)+1,n}(t),
+\]
+and, for (r=q+1,\ldots,2q),
+\[
+F_r(A;t)=
+\sum_{s(m)\leq2q-r}(-1)^{j(m)+1}
+\left(\prod_{i<q}\binom{C_i}{m_i}\right)
+T_{2q+1-r-s(m),j(m)+1,n}(t).
+\]
+Then
+\[
+H_{2q+1,c}(t)=F_0+C F_1+\binom C2t^2+
+\sum_{r=q+1}^{2q}C_rF_r.
+\]
+Putting (F_{2q+1}=0), the residual high-capacity block (R=\sum_{r=q+1}^{2q+1}C_r) gives the convex combination of (q+1) vertex profiles exactly as in the (k=7) case. At each vertex (r), substituting (R=n-\sum_{i<q}C_i-C) makes the dependence on (C) a quadratic with leading coefficient (t^2/2). Thus the entire odd-(k) reduction has the same architecture: (q+1) high-capacity vertices and one convex quadratic parameter.
