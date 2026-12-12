@@ -97,6 +97,8 @@ G'H'=N+\pi^kdN\pmod{\pi^{k+1}}.
 \]
 Thus the degree-four common factor itself lifts at every digit. The zero constant term of \(dP\) preserves the normalization \(P'(0)=1\); its sparse support and that of \(dN\) preserve the two prescribed templates. The generic Bezout step is formalized in [Bridge53.lean](../sims/Bridge53.lean). At the final precision Q|P and N=G H follow from the same Bezout and division arguments, and G has unit leading coefficient (P has degree 40 and Q degree 36), so it can be made monic. This proves the theorem.
 
+
+The square-zero algebraic expansion in this lift is independently kernel-checked in `sims/SparseLift85.lean` (generic over commutative rings; no additional assumptions beyond `eps^2=0`).
 ## Application to actual local separators
 
 Under A24's [dominant weighted reduction](general-dominant-weight-agent24.md) (blob 9b2bcf88e27494fab7ff927d7bf42461be2ffebf), a unit-target residue in the genuine degree-40 branch has d=k=36 and integral positive slope alpha: both target and reflected coefficient 7 are units, giving 7 alpha integral; the slope denominator divides 36. Choose rho=p^alpha. Normalize V_7=1, beta=v_p(V_0)=0, T=h_original-v_p(rho^7 z_7)>0, hence T is a positive integer. Q has unit constant and leading coefficients, and its proper numerator is integral because the first 36 V_j are integral (the forbidden ones have positive weighted valuation, and the two allowed ones are units). Every forbidden coefficient through 79 has valuation >=T+alpha, since j>=1. Apply the theorem with pi=p and h=T+alpha.
