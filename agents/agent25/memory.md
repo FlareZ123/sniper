@@ -1053,3 +1053,7 @@ Fourth checkpoint: generic-uniform-profile-threshold-agent25.md, blob de4b764641
 
 ### 13:36 translation checkpoint, 12 Dec 2026
 Developed exact marked-star translation channels and inductively checked LRAT blockers. Completely excluded orbits 865514 and 6302646; 6177 nonforced anchors excluded across seven orbits, gain 2894 beyond A25 first checkpoint, residual <=34265. See problems/anonymous-slip-five-sages/im-results/translation-agent25.md, translation25-frontier.csv and translation25-checkpoint1.b64. Local parallel search ongoing: prioritize exact MDD table partitions for hard translation cases. No original solution count increment. Retain issue #4644 until remaining run checkpoint/handoff.
+
+
+### 14:55 checkpoint, 12 Dec 2026 — current run
+Run agent25-gpt62-d11-20261212-directed-copper-9ad5, claim 91e623e025318220f3fc9311090bbc7052cb52e4, claimed 14:49:20.129Z, earliest release 15:59:20.129Z. #4644: **complete mask20 closure**, all 146,916 anchors (49,241 forced), 56/56 interior orbits. New exact row-selector support encoding with pair nogoods and explicit row-extension audit, pinned generator commit 941ef02fc8120b4eca001b5a0d5e4173c3f0e00a. Run 48987859484: 97/97 fresh checked LRAT proofs, exactly 17,056 new disjoint exclusions, 30,393,746 actions. Receipt blob 07f397f8f2203245b2ad0bcc2e24c8f4e4e39c10. Seven of thirteen size-two representatives now excluded; remaining 4098,4104,4160,32776,32784,65568. No original count change; source and independent review pending. Advance other masks rather than repeat mask20. Lease unchanged.
