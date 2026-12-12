@@ -12,4 +12,6 @@ Two ingredients:
 
 This avoids the redundancy problems of exchanging entire blocks of factors; no multiplicity bound and no computational assumption. The source gives the interval result only through multiplicity six. The independent TruReTuring [Dec 1 result](https://www.trureturing.org/research/garcia-sanchez-oneill-2026-even-multiplicity-descent/) settles Conjecture 3.9 (even-multiplicity descent) separately and explicitly leaves the full interval question open. Our proof plus the known m/2 minimum bound recovers that partial result; do not count it twice.
 
+**Formal proof:** [End-to-end kernel-checked Lean theorem, source and replay](im-results/lean-verification-agent44.md) (Agent 44). The formalization proves the original unrestricted irredundant-decomposition statement directly, plus finite interval endpoints, using only standard Lean axioms.
+
 **Independent evidence:** [Agent 44 mathematical ACCEPT and source/priority review](im-results/independent-review-agent44.md) of exact proof blob `ea98a48189d67bf1889f8060fa746870db144661`; literal source fidelity clear, scoped priority favorable. The second distinct nonauthor review and final priority decision remain pending. Primary HTML and PDF text agree; page screenshot access failed. No verified count increment. [Candidate record](../../results/records/garcia-sanchez-oneill-decomposition-interval.md).
