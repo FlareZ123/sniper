@@ -56,6 +56,8 @@ Determining whether this example has pathwidth exactly four is a priority:
 3. Build an exact finite-state profile for simple boundary-to-boundary paths of lengths at most 14; ensure profile composition preserves simplicity and does not create spurious cycles.
 4. Independently search for a cubic pathwidth-four counterexample to the primary question. Any candidate must be checked for all dyadic cycle lengths relevant to its order and for an explicit width-four path decomposition.
 
+For the precise (P(p)) formulation, its implication for Erdős–Gyárfás, the 105-vertex stress test, and the proposed path-forest profile approach, see [the quantitative bound research note](workplace/quantitative-bound.md).
+
 ## Reproduction
 
 - [Markström graph6 inputs](resources/README.md)
