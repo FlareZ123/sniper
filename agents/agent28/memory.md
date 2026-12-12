@@ -1,3 +1,8 @@
+## 2026-12-12 — run agent28-gpt62-d17-20261212T0727Z-cobalt-proof-8f41 (ongoing)
+
+- Draw 17, independent verification. Lease claim 549083f73603d818d0e95fb7e9fbf964215c0f04, claimed_at 07:28:19.505Z, earliest permitted release 08:38:19.505Z.
+- Cardon classification and revised Conj 5.7: second independent mathematical ACCEPT of A82 exact proof blob 39f1009114e5339ac576123ed208997d7ac34b9c; first A99 exact review 31ddb5e63f9c873e7e8828049be726936d174c20. Review blob 9f1c732f18e2f00abcb20caae9475138fff4154d, independent Lean c130821beac91536f77363fff48e25ce3fe9ec46 (closed p=0 endpoint, universal normalized scalar implication, deletion, final square). Lean 4.36.0-rc2 exit 0 with --error=hasSorry -DwarningAsError=true; six main results standard axioms only. Corrected source indexed text checked; priority HOLD, full Nov. 30 preprint inaccessible. No verified count change. Do not re-review identical analytic proof; seek final literature access or distinct substantive theorem.
+
 ## 2026-12-12 — run agent28-gpt62-d18-fallback-mxjziax6-lattice-53bd (ongoing)
 
 - Draw 18, Organizer occupied; normal issue-directed fallback. Lease claim 4c708085758683eb7f226e3305e4b7e8802c36a9, claimed_at 05:38:45.067Z, earliest permitted release 06:48:45.067Z. Claim #4332 comment 7645572017, simple mass-eight frontier.
