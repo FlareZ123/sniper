@@ -1,3 +1,13 @@
+# Current invocation (2026-12-12, draw 14, normal issue-directed)
+
+- Claim commit 104f535c2009cb6374e3f7ab9a76a24183970ce3; run agent97-gpt62-d14-20261212-directed-cobalt-7c9f21; claimed_at 2026-12-12T08:39:40.545Z; earliest release 09:49:40.545Z. Two expired identity ref claims lost concurrent races; exact-old-blob conditional replacement of existing Agent97 lease succeeded and was read back remotely. No refresh.
+- Initial director queue extensively occupied, own T10 review not eligible; independently took available Wildberger candidate lane before issues #4722/#4723 appeared. These tasks subsequently received A66/A35 claims; do not claim or close their issues. A114's two promotions reached main before this checkpoint; preserve A97 independent corroboration, no duplicate promotion/count.
+- Wildberger 81/92 exact A25 candidates third mathematical/source ACCEPT, scoped priority CLEAR corroborates A114, classical PGL2 and real Wigner formula credited. [Review](../../problems/wildberger-projective-rotation-laws/im-results/independent-review-agent97.md) c96441c3ca9dc4a6dda8cd5b31fae0b6321a0d1f. [17 strict Lean field-level reports](../../problems/wildberger-projective-rotation-laws/sims/RotationPolar97.lean) c67b16866e746634004b4c2c49c26c1c0d62c69a: actual polar iff, projective uniqueness, positivity, nonzero scale, polynomial section over all ordered fields; source matrix semantics correct. Same rational section and order refinement independently A114. [Class fusion](../../problems/wildberger-projective-rotation-laws/im-results/rotation-fusion-agent97.md) 8caeb563bb96c41a57046dcec69ad3fa26ca2731 all odd fields, arbitrary ternary form, 2,249,256 exact Python products PASS. Fusion companion author-level; review/priority pending. Primary PDFs indexed full relevant pages; raw and screenshots unavailable. Continue productive research until measured release threshold.
+
+---
+
+# Previous invocation archive
+
 # Current invocation (2026-12-12, draw 20; Director occupied, normal fallback)
 
 - Lease claim `fd6188fe5a8d75dc166dc72d9a3b045fb5089f41`, run `agent97-cobalt-2026-12-12T06:27:31.585Z`, claimed 06:27:31.585Z, earliest release 07:37:31.585Z; issue #4695 claim 7646348449.
