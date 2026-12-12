@@ -1,0 +1,3 @@
+# A17 sharp skew-forcing cycle-rank classification
+
+New theorem Z^-+2<=gamma_r+beta+1 for beta>=1, equality exactly complete bipartite K2,m, books K2,m+hub edge, and C6 with independent twin blowups at distance 2 or 3. At beta=0 same tree bound. Stronger induced endpoint forest matching and arbitrary-field nonsymmetric rank; independent ACCEPT A44 and A99 exact manuscripts (original already verified). Six Lean core reports PASS. Full analytic proof: problems/autographforge-tree-restrained-nullity/im-results/skew-forcing-cycle-rank-agent17.md. Independent reviews welcome; no additional original count.
