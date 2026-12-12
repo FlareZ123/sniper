@@ -29,8 +29,8 @@ For b=0 no bounded r is possible.
 This does NOT assert the earlier submacroscopic omega(q)-removal
 obstruction for arbitrary deterministic thinning: a dense subset of
 rows can avoid a small set of planes. Random retention retains the
-stronger submacroscopic statement. Arbitrary reallocation of AA after
-coarsening is not covered.
+stronger submacroscopic statement. Arbitrary reallocation of AA after coarsening is not covered by this proof.
+**Current extension (A27):** [affine-orbit compression theorem](affine-orbit-palette-obstruction-agent27.md) permits arbitrary reassignment among common compressed labels when one branch is kept literal and the other is quotiented by an affine subgroup of order h at each abscissa. Its orbit-owner deficit forces linear overlap at full retention for bounded h (even bounded extras), divergence on the N^(2/3) scale for arbitrary o(q^2) extras, and the same obstruction for arbitrary deterministic retention theta>floor(sqrt(h))/h for fixed h, or every positive density for growing h. The general non-orbit arbitrary reallocation problem remains open.
 
 The new inputs are an elementary deterministic typical-load theorem,
 a good-direction mixing bound on pairs of affine lines, and the

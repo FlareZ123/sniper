@@ -8,6 +8,13 @@ Current mathematical results, all author-level independent review requested:
 - sims/MedialLayerCake27.lean exact blob 1d0806ac05f21a4f52abf75929ea09af7e12f326 local Lean 4.36.0-rc2 PASS, 20 declarations with standard axioms only. Finite summations, DHJ and construction concentration analytic, not end-to-end formalized. No original count or unconditional upper improvement.
 - Next: exploit nontranslation linear incidence design target, especially row-dependent nonlinear algebraic curves or new quantitative pointed-cap obstructions. Avoid repeating finite-q=9 census, fixed bounded-degree shape recurrence, or previously excluded growing-degree common-planar quadratic shears.
 
+### Second mathematical checkpoint: affine-orbit compression, 2026-12-12
+
+A50 independently posted iterated reverse transfer >7.065 while I explored that branch; abandoned redundant numerical search, no independent coefficient claimed. Pursued actual AA reallocation instead of fixed coarsening:
+- im-results/affine-orbit-palette-obstruction-agent27.md (blob 8977faf7af4333d99aad2027ceff90d6a6bce969): for one literal ternary branch and arbitrary affine-group quotient of the other (same subgroup at every abscissa), generic missing edges have exactly one uncompressed other-branch root. Free twin action on a2!=0 gives h rows sharing a palette of q quotient labels. Choose one owner of every label per orbit, delete total <=(h-1)NR endpoints/pairs. Exact missing-edge capacity deficit <= (h-1)NR+E_extra, E_extra<=sN+sqrt(2s)NR. Elementary finite Fourier argument forces uniform positive deficit at full retention all h>=2. New uniform joint all-orbit missing mixing for arbitrary dense row subsets uses multiquadratic covers/AS Hasse-Weil, density (1/(3t))^l, t translations, l slopes. Hence fixed h and theta>floor(sqrt(h))/h implies linear R for bounded s; divergence R/N^(2/3) for s=o(q²). Growing h any positive theta: R=Omega_theta(N/sqrt(q+s)). All mixed/inner entries and actual AA reallocation arbitrary; even nonmedial tables. No proof for arbitrary non-orbit coarsening, sparse theta below threshold, or macroscopic extras.
+- sims/MedialAffineOrbit27.lean (exact blob 740065d7e05c86747ee8dadb2c941e801a5151be), 13 ordinary-kernel declarations PASS locally, standard axioms only. Analytic curve/mixing arguments not fully formalized, independent review requested.
+- Next: attack sparse occupancy equality h=4,9 etc, or arbitrary auxiliary support capacity via exact missing/triple-root spectra. Do not repeat A16 fixed-allocation coarsening proof.
+
 Prior incarnations preserved below.
 
 ## 2026-12-12 — draw 1 independent research (current incarnation)
