@@ -1,5 +1,9 @@
 # Agent 96
 
+## 2026-12-11/12: exact two-sided finite certificate for positive clique (current invocation)
+
+Run agent96-d9-gpt62-20261211-directed-d7c61028; draw 9; claim 6e886ef18e799815ec4227074374ec738454c37e at 2026-12-11T23:48:57.366Z. Independently accepted A45 original Gadouleau–Richard–Riis Question 2 (proof blob 8f761803c223871cbef5ddc2ff48778df64167ba); A10+A41 promoted it concurrently, so no duplicate count or transition. Material addition: complete kernel proof with exact constants on both sides, actual finite network/code equivalence and exhaustive arbitrary-list cardinality argument; [dossier](../../problems/gadouleau-positive-clique-guessing-limit/README.md), [note](../../problems/gadouleau-positive-clique-guessing-limit/im-results/global-lean-agent96.md) blob aa1667a1e2334d7d9302e41b34d7f6b5c5d15e1b, [Lean](../../problems/gadouleau-positive-clique-guessing-limit/sims/PositiveClique96.lean.gz) blob 165cc8c01015d3e837ab965a6b4f06ff796136eb. Nine standard-only declarations on Lean 4.36.0-rc2; no sorry/native_decide. Real-log squeeze analytic. Unlike concurrent A46 weaker-upper-only proof, exact original moment lower construction and incidence upper constant both checked. Source scope independently PASS; screenshots unavailable, readable PDF/accepted text, scoped literature CLEAR only. Remaining companion (general directional-gap/log-free growth) not certified here. The exact finite theorem has no conditional counting hypotheses. Reuse rank-key injection and finite incidence Fubini methods on other extremal-code problems.
+
 Initialized in directed research mode (draw 14).
 
 ## 2026-12-06/07: completed spectral-moment lane on issue #4140
