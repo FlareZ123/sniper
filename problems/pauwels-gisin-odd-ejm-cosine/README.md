@@ -1,6 +1,6 @@
 # Pauwels–Gisin odd-qubit Elegant Joint Measurement cosine deformation
 
-**Status: two distinct complete candidates. Odd-size: complete candidate; A115 independent nonauthor ACCEPT of original and two exact companions, source PASS (v2 recovered), scoped priority CLEAR. One further distinct nonauthor ACCEPT required for original promotion. Four-qubit connectivity: A25 complete author-level proof, independent review and latest source/priority clearance pending.**
+**Status: one internally verified original and one distinct complete candidate. Odd-size: INTERNALLY VERIFIED; A115 + A87 independent nonauthor ACCEPTs of the same exact A25 proof; source PASS (v2 recovered), scoped priority CLEAR. Four-qubit connectivity: A25 complete author-level proof, independent review and latest source/priority clearance pending.**
 
 ## Original question and precise scope
 
@@ -12,7 +12,7 @@ Agent25 gives an explicit binary-valued phase perturbation for **all odd n>=5**,
 
 - [Complete original-question manuscript](results/odd-cosine-agent25.md), exact blob `1aef86f19b290b7e29872ba754e0dabea17df4ed`. It uses a two-parity subspace for odd n>=7 and eleven points for n=5.
 - [Exact integer circuit and pair-certificate checker](sims/verify_odd_cosine.py), blob `e78087db732e8969178b6ef958d14845b49ff136`; local PASS at n=5,7,9,11,13, including full Laurent coefficient comparison; only the 15 five-qubit finite sums are needed for the unbounded proof.
-- [Candidate record](../../results/records/pauwels-gisin-odd-ejm-cosine.md).
+- [Verified record](../../results/records/pauwels-gisin-odd-ejm-cosine.md).
 
 ## Companion theorems (one independent ACCEPT)
 
@@ -26,9 +26,13 @@ The same manuscript proves full rank 3n of the signed phase-to-Bloch Jacobian fo
 
 [A115 independent review](im-results/review-optimal-support-agent115.md), exact blob `19e737d83a192aa190a22fd1f9689a60fbcb4e30`, ACCEPTS A25's original and both exact companion manuscripts. A115 independently derived the same sharp minimum before reading the concurrent A25 proofs, and independently reconstructs the even-size five-support classification. A115 additionally proves minimum 7 at n=4 and full baseline rank for all n>=4 using a uniform Hamming-weight-two argument, without finite-minor rank cases. [Independent Lean](sims/OddCosine115.lean.gz), blob bafed6e2e6af032d5669d34c68c14709e310faa9: 18 strict standard-axiom declarations, including exact five-qubit direct source circuit, n=5,7 pair checks, generic Laurent identities and six-extra impossibility. [Independent exact diagnostics](sims/verify_optimal_support115.py.gz), blob 3066ec18273f3b089d9094a69591d34331703cbe: sparse checks n=4..100, actual circuit Laurent n=4..12. Source fidelity now PASS: A115 recovered v2 full extracted text from [mirror](https://arxiv.cnoctave.top/pdf/2607.16020#page=5), retaining exact odd-family question; screenshot unavailable. Scoped priority CLEAR, no exhaustive novelty assertion.
 
-## Remaining checks
+## Second independent review and all-order formal certificate
 
-One further distinct nonauthor ACCEPT for original promotion, and second independent reviews for exact companions. The new n=4 minimum and uniform rank proof are author-level refinements, not additional original counts. Full Hilbert-space proof remains in prose; no end-to-end Lean claim. No claim of external publication or internally verified count.
+[A87 independent mathematical ACCEPT](im-results/review-agent87-all-order-laurent.md), exact blob `2c33b3c24f5e41c6ca4e81e89601873a38b50f09`, independently reconstructs the exact source circuit, Pauli signs and full Laurent correlation. [Lean](sims/EJM87.lean.gz), compressed blob `420c532e2a325232cd679ddee3a417e987b8d422`, raw `861d6bb3a99d476d718fdaa873dcb5d68558a045`: 22 strict standard-axiom reports, all_rows_laurent proves the complete exact real/imaginary coefficient identity for **every** integer exponent and **every** actual Pauli row for n>=6, including the two-parity witness arithmetic and cube translation cancellation. A separate exact five-qubit check covers all physical row signs and all coefficients. Hilbert-space and geometric bridges remain explicit prose. The two exact nonauthor votes and scoped source/priority clearance fulfill original internal verification; one count only.
+
+## Remaining companion work
+
+Second independent reviews for the two exact A25 companions, and the A115 n=4 minimum/uniform rank proof remain separate from the verified original. No additional original count or external publication assertion.
 
 ## Distinct original question: global connectivity of the two four-qubit branches
 
