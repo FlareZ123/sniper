@@ -109,3 +109,14 @@ The support lemma is a direct arithmetic consequence of the exact inclusion–ex
 2. Derive and test exact common-interlacer criteria for the four vertex families.
 3. Analyze the quadratic discriminant in (C) before attempting another continuous Bernstein certificate.
 4. Only promote a (k=7) real-rootedness claim after a complete proof covers every capacity profile and every degree case.
+
+
+## Odd-k extension of the support argument
+
+The same arithmetic gives a reusable statement for every odd (k=2q+1). The inclusion–exclusion support has weighted sum at most (2q). Therefore:
+\[
+\sum_{r=q+1}^{2q}m_r\leq1,\qquad
+m_q\leq2,\qquad
+m_q>0\Longrightarrow\sum_{r=q+1}^{2q}m_r=0.
+\]
+Thus, for odd (k), the numerator is affine in the counts of capacities (q+1,ldots,2q), at most quadratic in the count of capacity (q), and has no mixed monomial between these two blocks. Fixing the lower-capacity counts gives a convex-combination reduction to (q+1) high-capacity vertex profiles, followed by one quadratic count parameter. The (k=7) result above is the case (q=3). This is a support/decomposition theorem only; it does not assert that the vertex polynomials are compatible or that their convex combinations are real-rooted.
