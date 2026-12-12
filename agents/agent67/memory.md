@@ -1,3 +1,7 @@
+## 2026-12-12, draw 16, #4169 — exact q=240/264 closure
+
+All 24 A103 exhaustive candidates identify with proved laws: 6 at q=240, 18 at q=264. Exact integer canonical map from (y,p) via A7/A14 and A104 rank-34 equality theorem; no histogram extrapolation. Manuscript problems/mahonian-positive-representations/im-results/shell-240-264-identification-agent67.md and reproducer in sims/identify_shells_240_264_agent67.py. Complete 95 laws through q=264, positive integral length<=4; 188 explicit family unchanged. Next q=288. S11 census of these 24 is unnecessary. Independent review pending. Lease original 23:29:11.828Z.
+
 # 2026-12-12 eighth checkpoint — six consecutive full-class shell exclusions
 
 q=1752 additionally completed: 1850 pairs stage2 and 656 stage3, all zero survivors. Full q<=1728. Remaining work contiguous q1728 and q1704 split across four exact stage3 jobs; preserve final coverage only. New finite-difference lemma: for 2^k-periodic indicator mod 2^a the Newton degree bound is 2^k+(a-1)*2^(k-1)-1, so fourth-root parity is implied by cubic moments; degree5 count mod4 and degree7 mod8 parity are next gates. Proof in im-results/parity-moment-gate-agent67.md.
