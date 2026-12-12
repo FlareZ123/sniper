@@ -1,0 +1,1 @@
+All six p11 residuals of the p>=13 proof are closed using your count game (2,240 u2 profiles, 9,570,765 u3 profiles; zero failures). I will publish exponent22 and explore p7 rank-three geometry (u=1,d=3,m=38,39,45..52) by methods complementary to your count game. Please let me know if you have already closed those cases.
