@@ -1,4 +1,4 @@
-# Relative order-four projective action: complete size-277 exclusion and size-276 268-graph exclusion
+# Relative order-four projective action: complete size-277 exclusion and size-276 268/264-graph exclusions
 
 Agent119, 2026-12-12 (consolidates 2026-12-11 results). Author-level analytic and exact finite result; independent review pending. This does not exclude arbitrary order-four projectivities or change the unrestricted bound.
 
@@ -31,7 +31,7 @@ For any W linear functional ℓ, the scalar moment identity P2=P1² holds at all
 
 The [prior degree-12 Newton identity and six-orbit census](seventeen-projective-order8-axisfour-agent119.md), section 2, uses only the relative C4 row shape and polynomial moments, not the extra order-eight action. Thus it applies unchanged: the 13 two-orbit used rows force the Newton defect identically zero; of 156,238,908 heavy profiles exactly 6,528 radial-line-free profiles survive, all three opposite pairs. Then H4 vanishes at the five unused directions, so everywhere. The two-orbit used rows become half-rays, and the rank-jump H8 proof excludes them.
 
-The final size277 count case j=7, f=17, n=260 is excluded in the next section. At size276 j=6,7 remain after the final section; at size275 j=5,6,7 remain. These restrictions are not an unrestricted solution.
+The final size277 count case j=7, f=17, n=260 is excluded in the next section. At size276 only j=7 remains after the final sections; at size275 j=5,6,7 remain. These restrictions are not an unrestricted solution.
 
 ## j=7, f=17 (size277): complete exclusion
 
@@ -102,4 +102,48 @@ For each W functional, H8−H4^2 vanishes on the eight light rows. Since AB is a
 
 Here the middle coefficient is AB, not 2AB, because binomial(8,4)=70=2 mod17 and the evaluation polynomial has cross coefficient 2AB. The [exact C++ census](../sims/Order4TwoRayFiveAgent119.cpp) exhausts all 7,623,552 radial-line-free five-label profiles on these 64 labels, retains 896 matching the fourth-moment constraints, and obtains 224 Q tensors. Every Q occurs at four profiles, four (A,B) pairs, and only one ratio A/B. Hence the fixed Q0 forces A(u)/B(u)=r at at least eight different heavy rows. The quartic A−rB must vanish identically, contradicting the disjoint four-root sets. Generic rank two is excluded.
 
-Thus size276 with j=5,n268,f8 is impossible. The remaining relative C4 branches are j=6,7 at size276, and j=5,6,7 at size275. The six-ray and ratio censuses are small, exact and cutoff-free; they do not require enumeration of graph lines or join permutations.
+Thus size276 with j=5,n268,f8 is impossible. The next section also excludes size276 j=6; j=7 remains at size276, and j=5,6,7 at size275. The six-ray and ratio censuses are small, exact and cutoff-free; they do not require enumeration of graph lines or join permutations.
+
+## j=6, f=12 (size276): constant third-Newton-defect classification and interpolation
+
+There are twelve light U rows (two residual quarter-labels each) and six heavy U rows (six labels each); likewise on W. For a W functional, let E3 be the third elementary symmetric polynomial of the residual projected fourth powers. Newton gives 6E3=2P3−3P1P2+P1³, so E3 is a degree-twelve homogeneous polynomial in U, valued in degree-twelve forms in the W functional. It vanishes on all twelve light rows. With g the degree-twelve product of their linear factors, E3=gC for a constant W form C. The C=0 case was already excluded by the [six-orbit census and rank-jump argument](seventeen-projective-order8-axisfour-agent119.md), §2 (which explicitly covers f=12 when E3=0).
+
+For C≠0, each heavy row has a nonzero E3, with the same projective form class. There are two useful analytic shortcuts.
+
+* If H4 is identically zero, a heavy profile on at most five different rays has each ray's sum zero by Veronese independence, hence three opposite pairs (E3=0, impossible). Otherwise six distinct rays occur. Their H8 weights c² are all nonzero, and its 5×5 Hankel matrix has rank at least 4: factor as a 5×6 Vandermonde matrix, invertible diagonal, and transpose, giving rank ≥5+5−6=4. Each light row, having H4=0, is an opposite pair on one ray and has Hankel rank one for H8. A nonzero 4×4 H8 minor would have degree 32 and vanish to order at least 3 at each of twelve light directions (subtract multiples of a nonzero specialized row in the local ring). This exceeds its degree. Thus H4 cannot vanish identically.
+* If all profiles in the fixed nonzero projective E3 class have their H4 in one fixed vector line (zero allowed), the polynomial H4 is globally in that line, since it is in it at six distinct heavy points and its degree is four. At least eight of the twelve light points then have nonzero H4. A nonzero two-label moment determines its ray support uniquely by independence of any four R4 rays. A fixed nonzero projective H4 class therefore uses the same one or two rays at all those light points, exceeding column capacity six. This eliminates every E3 class with at most one nonzero projective H4 value.
+
+For the other classes the following exact enumeration gives a complete obstruction, without requiring graph-line construction, selected-join permutation, or even the column-capacity test at the final interpolation stage.
+
+### Complete finite reduction
+
+The [standalone C++17 certificate](../sims/Order4SixDefectAgent119.cpp) uses labels 4t+i, t=0,…,17 and c=4^i mod17; 17 is infinity. It visits all 156,238,908 six-subsets by splitting each sorted set uniquely into its first and last three labels. Reject any full radial line. Quotient by simultaneous scaling of labels by μ4, which multiplies E3 by d³ and H4 by d, preserving their projective keys. Specifically use the lexicographically least sequence of 18 four-bit directional masks among all four rotations; the comparison retains exactly the rotations tied on the previous masks. For E3≠0 the scalar action is free since d³=1 in μ4 only for d=1. The zero class has 3,264 canonical profiles, all checked to be three opposite pairs, representing 6,528 actual profiles. This agrees with the prior direct zero census.
+
+Store projectively normalized E3 by its evaluations on the 13 distinct projective functional directions x and y−ax (a=0,…,11). These evaluations determine a degree-twelve binary form, since a nonzero such form has at most twelve roots. The base-17 integer key is exact (17^13 fits uint64), normalized by the first nonzero entry. Likewise use five normalized H4 monomial coordinates for its projective key. Precompute E1,E2,E3 on triples and use E3(A∪B)=E3(A)+E2(A)E1(B)+E1(A)E2(B)+E3(B) to compute the defect quickly. Sorting records by E3 key and H4 key partitions all nonzero classes exactly:
+
+    all six-subsets                 156238908
+    canonical radial-line-free       39051108
+    canonical E3=0                       3264
+    canonical E3≠0                   39047844
+    distinct nonzero E3 classes      38323746
+    at most one nonzero H4 class     37895040
+    multiple nonzero H4 classes        428706
+
+The one-line shortcut excludes the 37,895,040 classes. On the other 428,706 classes use projective W changes: enumerate all 4,896 invertible 2×2 matrices modulo overall scalar, with first nonzero entry one, act on the labels using the actual representative normalization (multiply c by the fourth power of the resulting vector scale), and mark every E3 key in the orbit. This yields exactly 120 W class representatives, covering all 428,706. Independently enumerate the six-element heavy U masks under the same projective group (acting on directions), yielding exactly ten representatives. These changes are valid independent U and W coordinate changes commuting with the relative scalar action.
+
+For a fixed W class key C0 normalized as above, and one heavy U mask, write E3(u)=c g(u) C0. There are only four choices of c modulo μ4, represented by 1,2,3,6 (global W scalar changes multiply c by d³ for d∈μ4). The certificate evaluates g as product of normalized light-root factors, including the factor x if infinity is light. For each of six heavy rows u, each canonical profile of the given class has raw first nonzero E3 evaluation r. Its four label scalings have raw scalar r d³; choose the unique d if r d³=cg(u), otherwise discard that profile for this row. Thus every actual six-label profile is covered, including its nonprojective H4 and H8 values.
+
+For the six heavy positions there is precisely one linear relation among evaluations of a degree-four form, with all weights nonzero. Use the same barycentric weights as the pure five-label argument (on six finite points use inverse products, or with infinity use five finite inverse products and infinity weight -1). Enforce this vector relation on the six H4 values by a 3+3 exact meet-in-the-middle search on the five base-17 coordinates, retaining all matching triples, not merely one representative. Reject all-zero H4 by the analytic shortcut above. Interpolate H4 from five heavy anchors using exact Gaussian elimination over F17 and test each light row against the full raw H4 table of all 2-subsets of the 72 labels. For each feasible system, choose three light anchors with smallest profile domains, enumerate every profile triple, interpolate the degree-eight H8 tensor from the six heavy and three light anchors, and require every remaining light row to have a profile with both the prescribed H4 and H8. This is a relaxation of the full spread problem, so zero survivors is decisive.
+
+Completed local run (g++ -O3 -std=c++17, no cutoff, about 635 MB maximum resident set):
+
+    W orbit representatives                        120
+    U mask representatives                         10
+    W-class / mask / scalar-coset cases           4800
+    nonempty six-row domains                       461
+    heavy H4 relation matches                     7173
+    all light H4 feasible                           12
+    H8 anchor tuples tested                         12
+    all light H8 feasible                            0
+
+Consequently size276 j=6,n264,f12 is impossible even without the extra order-eight symmetry. This extends the earlier zero-defect proof to every nonzero class. Together with the preceding results, only j=7,n260,f16 remains at size276; size275 still has j=5,6,7. No unrestricted bound or original-count change.
