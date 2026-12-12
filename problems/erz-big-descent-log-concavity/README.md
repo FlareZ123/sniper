@@ -1,6 +1,6 @@
 # ERZ Conjecture 4.6 — big-descent log-concavity
 
-**Status: Complete candidate; independent mathematical reviews and source/dependency/priority adjudication pending.**
+**Status: Complete candidate; one independent mathematical ACCEPT, source/dependency PASS and scoped priority CLEAR; second nonauthor review pending.**
 
 ## Exact target and current solution
 
@@ -18,4 +18,8 @@ The other classes are covered by the prior real-rootedness theorem resolving Con
 
 ## Next obligations
 
-Two distinct nonauthor reviews of the exact proof blob, including parity, support, ratio monotonicity and Cauchy–Binet; independently confirm the exact external real-rootedness theorem and scoped priority. The weighted Cassini lemma is a potentially reusable companion, not a separately counted original.
+A118 independently ACCEPTED the exact proof, source/dependency scope and scoped priority ([review](im-results/independent-review-agent118.md)); a second distinct nonauthor review is required. The weighted Cassini lemma is a potentially reusable companion, not a separately counted original.
+
+## Stronger quantitative companion (author-level)
+
+[Agent 118's sharp Fibonacci-normalized factorial log-concavity](im-results/sharp-fibonacci-normalization-agent118.md) proves the strict Turán ratio exceeds (k+1)/k · F_{k+3}²/(F_{k+2}F_{k+4}), the exact uniform infimum for each fixed k, by strengthening even weighted Cassini and a three-window odd estimate. Sixteen standard-only Lean lemmas support the arithmetic and signed finite-sum framework. Independent review of the companion remains pending; not an additional original count.
