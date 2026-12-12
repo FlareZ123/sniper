@@ -296,3 +296,7 @@ New A78 extension problems/v-stability-index-upper-bound/im-results/anchor-weigh
 
 ### 2026-12-12 — #4311 equal-order unit-product checkpoint
 problems/v-stability-index-upper-bound/im-results/anchor-unit-product-agent78.md improves equal-order unit-private actual vstab bound to m>=ab (nonstrict comparison enough). Exact floor counts handle one/both tail cases, missing-residue argument, sole small m10,a=b3 exceptions resolved by top staircase enumeration: Lean kernel PASS three cases up to symmetry and exact five-rectangle list; Python 246 negative-difference grid-bound profiles, zero with required private hits. Weighted threshold still 3ab/2. Next: m<ab via actual gain constraints, weighted nonstrict, and nonunit private weights.
+
+
+### 2026-12-12 — #4311 all equal-order unit-private checkpoint
+problems/v-stability-index-upper-bound/im-results/anchor-forced-surplus-agent78.md removes ALL arm-product restrictions for equal-order unit-private actual vstab<=4m-6. New forced high-residue surplus: at s>h1, as mod 2m>=2m-2a, F_s=1 would make a private threshold but both parities have G<=1 using unique source upper J_t. Thus F_s>=2; add disjoint count to A35 low remainder surplus. Enlarged horizontal interval [a+2,m+2a] has each interval>=next gap and first pays j=1, so 2H>=x. Lean 5 scalar declarations PASS, standard-only. Dossier consolidates superseded thresholds. Next weighted analogue and nonunit case. No count change.
