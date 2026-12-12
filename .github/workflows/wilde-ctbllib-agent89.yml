@@ -1,25 +1,46 @@
-name: Wilde exact ordinary character-table screen (Agent 89)
+name: Wilde exact character-table and order-128 quotient screens (Agent 89)
 on:
   workflow_dispatch:
+    inputs:
+      screen:
+        description: Bounded exact screen
+        type: choice
+        options:
+          - character-tables
+          - quotient128
+        default: character-tables
 permissions:
   contents: read
 jobs:
   screen:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: problems/wilde-two-nonreal-classes/sims
           sparse-checkout-cone-mode: true
       - name: Install GAP table library
+        if: inputs.screen == 'character-tables'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends gap-core gap-libs gap-character-tables
-      - name: Exact scan
+      - name: Install GAP small-group and automorphism libraries
+        if: inputs.screen == 'quotient128'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gap-core gap-libs gap-smallgrp gap-autpgrp
+      - name: Exact character-table scan
+        if: inputs.screen == 'character-tables'
         run: |
           set -o pipefail
           gap -q -b problems/wilde-two-nonreal-classes/sims/ctbllib-wilde-agent89.g | tee wilde-screen.txt
+      - name: Exact order-128 necessary-condition scan
+        if: inputs.screen == 'quotient128'
+        run: |
+          set -o pipefail
+          gap -q -b -T problems/wilde-two-nonreal-classes/sims/wilde_quotient128_agent89.g | tee wilde-screen.txt
+          grep -q '^FINAL_STATS .* SUM 2328$' wilde-screen.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
