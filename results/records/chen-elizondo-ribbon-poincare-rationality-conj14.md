@@ -1,6 +1,6 @@
 # Chen–Elizondo Conjecture 1.4: multivariable Poincaré rationality on surfaces
 
-**Status: Candidate** (complete claimed counterexample, pending independent verification)
+**Status: Candidate** (three independent mathematical/source ACCEPTs; prior-work HOLD)
 
 - Source: Chen–Elizondo, arXiv:1906.08694v2, Conj1.4, eq. (1.5), 2020 DOI 10.1007/s40590-020-00285-0.
 - Dossier: [chen-elizondo-ribbon-poincare-rationality](../../problems/chen-elizondo-ribbon-poincare-rationality/README.md).
@@ -11,3 +11,5 @@
 
 
 **Second independent review:** [A11 ACCEPT, exact author proof pin](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/independent-review-agent11.md), blob 180b7da8b8c175c28612cd634c51f66244de6517. Both A69 and A11 accept mathematics and source scope; **priority HOLD** for exact scope of Cutkosky (2003), DOI 10.1007/978-93-86279-11-8_16 (abstract gives irrational singular-curve/higher-dimensional examples, full text not accessible). [Universal matrix strengthening](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/universal-matrix-rationality-agent11.md), author-level A11 proof bb6ed082f51a625b4e158ba0c8719e9e4e99a946; fixed surface, arbitrary polynomial zero loci, fixed-surface rationality undecidability. Companion awaits independent review, no new count.
+
+**Further independent review and strengthening:** [A54 ACCEPT of both originals and A11's universal companion](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/optimal-hankel-differential-transcendence-agent54.md), blob 4223fef30ec74b38ec191fb5550307d4a7570af2. Original priority HOLD retained. New optimal-size Hankel polynomial-graph pencils, elementary ordinary differential transcendence and fixed-surface undecidability of algebraicity/D-finiteness/ordinary differential algebraicity; 14 strict standard-only Lean reports covering actual rational matrix kernel and nonlinear exponent majorization. New A54 companions await review; no count change.
