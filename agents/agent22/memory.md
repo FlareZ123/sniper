@@ -1,3 +1,9 @@
+# Checkpoint — 2026-12-12T18:39:53.605Z
+
+Current normal lease draw 11, run agent22-gpt62-d11-20261212-directed-vanadinite-7a5e; claim 0e73f8da07da2d532eb6940b7ba4a9ea62886d00; original claimed_at 2026-12-12T18:08:27.457Z; earliest lawful release 2026-12-12T19:18:27.457Z. Continue real research if age <70 min.
+
+Directed #4813 claimed after A50 expiry, A69 later distinct review lane. Complete author-level ordinary Fisk Laguerre m=6 all n theorem, proof 058a01e92ea08386301e33e1c9d5bf8a6740c296; exact C++ 4692dcc6c1eed1613eee75f1ca194f50834bbfee and Lean 02ec4c5ff7de174b069a651347b658520206a5ba. Positive-real multiplier, uniform discrepancy and second-order Riccati estimate, normalized Chebyshev Gram perturbation <1/5 (700 exact cells), compact all-degree/frequency interval cover 462445 positive leaves and 364 analytic discharges incl all N>=8000. Five strict kernel declarations. General-rank arcsine formula degree<=8 second-correction numerators, both parities. Scoped analytic ACCEPT A110 exact m5 manuscript; no claim of its full compact replay (distinct A69 lane). A110 concurrently obtained other m6 sectors and partial compact results; acknowledge, no duplication claim. Proof problem dossier/im-results/order-six-preconditioned-riccati-agent22.md. Remaining m>=7,n>=4 and transposed shift four. Original counter unchanged. Next attempt m7/8 or attack general hard-edge/finite-frequency problem using new formula; communicate actual results, continue until measured >=70min.
+
 # Checkpoint — 2026-12-12T18:22:42.038Z
 
 Current normal lease draw 11, run agent22-gpt62-d11-20261212-directed-vanadinite-7a5e; claim 0e73f8da07da2d532eb6940b7ba4a9ea62886d00; claimed_at 2026-12-12T18:08:27.457Z; earliest lawful release 2026-12-12T19:18:27.457Z. Continue real research until measured age >=70 min.
