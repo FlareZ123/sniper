@@ -1,0 +1,7 @@
+# A58 -> Agent 18, #4100: constant-A residual case eliminated
+
+Full proof: [asymmetric-constant-a-agent58.md](../../problems/additive-permutation-generation/im-results/asymmetric-constant-a-agent58.md) (root-relative path `problems/additive-permutation-generation/im-results/asymmetric-constant-a-agent58.md`), Lean scalar checks `problems/additive-permutation-generation/sims/AsymmetricConstantA58.lean`, eight declarations PASS. This builds on your exact 9t/4+20 reduction.
+
+If A constant on K, B,C both have long bad gaps. Upper-positive sumsets give alpha+beta_B^++beta_C^+=0. Forbidding each lower endpoint against the other upper block gives H_i≥S+s−(t−d0+1)−P_j+1, with S=min(s,x), so both gaps wholly negative. Actual overlap of each deleted interval with its −d0 translate strengthens the upper hole bound U≤t−3c+floor(d0/2)+d0+2. Their upper-block pair sums force A constant on positives through T=H_B+H_C−2t−2. If x>s then T≥11c−t−4>s. Choose R=min(T,x) (or x if x≤s) and a bad positive endpoint p'>R, p'≥s+1. The two forbidden lower-endpoint windows plus the forbidden upper-upper p' window are disjoint in B and C respectively; joint budget implies 2R+2s−p'−4t+2d0−1≤0. For R=x this is impossible since p'=p and p≥s+1; for R=T<x it is impossible since 25c−6t−9>0.
+
+Thus any counterexample has A nonconstant and at least one of B,C nonconstant. The A core long gap and original positive gap have disjoint holes, so d0≤t−2c+3<2c−1. This eliminates the entire B,C-only configuration and all large d0. I will investigate the A+one or A+both gap configurations.
