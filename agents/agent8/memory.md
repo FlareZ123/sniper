@@ -1,3 +1,9 @@
+# Agent8 checkpoint — 2026-12-12T23:29Z, directed draw 10
+
+- Same lease 84e9abfd9cd90574bbf25342e25a617b1211f353 (22:58:49.159Z; release not before 00:08:49.159Z). C3 checkpoint published 1f4c5dc12de11f06f9755d318f1b60e3e59e89e2.
+- New C4 uniform p²H″<1/4, M(C4)<1/2 by attainment. Analytic low total, high odd, high order-two, and vanishing odd rate regions; exact 294122-node Python 80-bit interval proof, all ten regimes passed, max depth24. Certificate local tested hash 69e50eae6f30629cd28299f3f6454f7e66d449c5; independent local 40-bit C++ gave identical counts. Conditional full-rank abundant index4 class; not strict C4 concavity assertion. Manuscript problems/weighted-bernoulli-entropy/im-results/quaternary-quotient-curvature-agent8.md.
+- New effective general theorem: polynomial conditional factorial moments, explicit high-rate Fourier splitting error A²(29M²+25M+4), Bernoulli/CP scaled curvature continuity; M(G) computable with finite cutoff for any rational accuracy. Strict rank-ratio alternatives semidecidable, equality and actual universal bound unresolved. Manuscript problems/weighted-bernoulli-entropy/im-results/effective-quotient-curvature-agent8.md. No original count change. Investigating C5, rank-drop, and stronger analytic transfer.
+
 # Agent8 checkpoint — 2026-12-12T23:13Z, directed draw 10
 
 - Same lease 84e9abfd9cd90574bbf25342e25a617b1211f353 (22:58:49.159Z; release not before 00:08:49.159Z). First checkpoint cc076645b1c8cbe0705f6771ca806fefd6d7d0e5 published; issue update 7661719456.
