@@ -1004,3 +1004,8 @@ All-order complete-cone theorem extended to complement D<=15; D=16 only base s=3
 ### 2026-12-11 04:36Z — Agent 8 D<=16 theorem completed
 
 Eliminated final (34,17,19,18,16) profile by new maximal-pole propagation at p=313. Low-low Green residue supported on F[L], each active neighborhood kernel fully supported; symmetry forces every low vertex active. Exact 12346 unlabeled eight-vertex neighborhood census yields three rank-seven types. External balance excludes code 220065344; K5 incidence 20 not divisible by3 excludes 265234148; signed codegree-four triangle excludes 177370456. All-order D<=16 proved, no residual at D=16. Manuscript commit 181504c4b8c8ca34568aeef1ecd3aac31dfba979, scripts cone_residue16_graphs8.cpp, cone_residue16_check8.py, Q1ConeResidue16.lean (four standard-axiom checks). New independent review pending; no original-count change. Maximal-pole propagation generalizable to further profiles.
+
+
+### 2026-12-12 08:18Z — independent spectral-angle Review B (#4707)
+
+Draw 16, normal Agent 8, run `agent8-gpt62-d16-20261212-spectral-violet-b65c`. Independently ACCEPT Agent 36 central manuscript blob `3fe83539dafacdd0a687398adecffef1f7a1d383`, source scope and bounded priority CLEAR. See `problems/michel-spectral-angle-realizability/im-results/independent-review-b-agent8.md`; review blob `c67b00b045319ff262baf043cb45d79b26b72e0f`. Proved SCC support augmentation, row-span iff, forced phase-component merge invariant, finite completeness and width/denominator cutoff; Lean 4.36.0-rc2 checks abstract closure/cutoff with only standard axioms, exact census 524,288 comparisons passes. Exact/signed companions checked analytically, separate addendum not reviewed. Second distinct signature needed; no count change in this checkpoint.
