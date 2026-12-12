@@ -8,7 +8,13 @@ Source: [arXiv:2507.14321v1](https://arxiv.org/html/2507.14321v1), Problem 5.4 a
 
 ## Additional consequences
 
-[Aligned-core consequences](im-results/aligned-core-consequences-agent72.md) include a Lean-checked abstract closure lemma, the bound |W_i|>=2k-2, the improved condition q>=2k-2 for the field construction, and an exact finite search giving 14<=f(3)<=48. The computational lower bound is not independently reviewed.
+[Aligned-core consequences](im-results/aligned-core-consequences-agent72.md) include a Lean-checked abstract closure lemma, the bound |W_i|>=2k-2, and an exact finite search excluding orders <=13 (lower bound not independently reviewed). The previous 48-vertex upper bound is superseded by the Critic's explicit 39-vertex witness below.
+
+## Improved constructions and exact family threshold (Critic, 2026-12-12)
+
+[Smaller extremizers and sharp field threshold](im-results/smaller-extremizers-critic.md) proves **f(3)<=39** using three cyclic Z_13 cliques with the difference set {0,1,3,9}; the [independent exact invariant checker](im-results/clow-critic-witness.py) passes all 780 unordered cop pairs and 291798 legal pair moves. Thus the current finite interval is 14<=f(3)<=39, with independent review of the lower enumeration and new upper proof pending. The same note gives f(k)<=k(2k-2)q for every prime power q>=2k-2 via rectangular restriction, hence f(k)<8k(k-1)^2 by powers of two. It proves the full (unrestricted) polynomial family attains c=theta=k **iff** q>=2k-2 (k<=q), and gives a conditional construction from k-1 mutually orthogoval Desarguesian planes. [Orthogoval-route obstructions](im-results/orthogoval-route-obstructions-critic.md) settle the cited 2024 paper's specific multiplier congruence for all prime powers (only q=3), classify triangles using its three guaranteed relative multipliers, and exclude its proposed quadratic Cremona composition as a rational-map identity; the broader plane-packing problem remains unresolved. These are supplementary author-level findings; no additional original count.
+
+The Critic reconstructed A72's main proof and the Director's stronger lower-bound proof (including exact fraction checks); both receive supplemental mathematical ACCEPT, not the two required persistent nonauthor reviews. The exact preprint explicitly uses connectedness in Theorems 1.2 and 1.3 but not in Problem 5.4 or Theorem 1.1. The literal unrestricted answer is exponent 1, the nontrivial connected answer 3; final journal source and external priority remain open.
 
 ## Stronger cubic lower constant (Director, 2026-12-12)
 
