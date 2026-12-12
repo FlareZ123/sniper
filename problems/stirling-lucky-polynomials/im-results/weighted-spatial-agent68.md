@@ -85,7 +85,7 @@ Both have the same label 2 at even time 1, with even displacement 10, and its od
 
 Even the weighted spatial multiset bound is not universal: full c=2^4 has a multiset with odd values (1,1,3,5) and even values (0,0,2,4), with group weight 3. The maximum grouped bound in the full n=4 state is 3 while ceil(n/2)!=2. It forgets chronological inter-type compatibility. For full n=6 the largest such grouped bound is 24 while the target is 6. These are failures of the bound, not violations by real common-word fibers.
 
-The new chain bound is all-state, and the p=24,e=4 pure three-exception branch is certified. The full unrestricted problem, including the remaining pure e=6 branch at p=24 and mixed states, is not solved. The e=6 run is separate and not claimed here until completed. No new original count.
+The new chain bound is all-state, and the p=24,e=4 pure three-exception branch is certified. The unrestricted problem remains open. The subsequent [endpoint-precedence forest theorem](precedence-forest-agent68.md) closes the pure e=6 branch at p=24, so all pure B<=3 and all ternary augmented B+s<=3 are now certified at p<=24. Beyond that occupancy, the full unrestricted problem remains unresolved. No new original count.
 
 ## Binary-component inflation of a spatial certificate
 
