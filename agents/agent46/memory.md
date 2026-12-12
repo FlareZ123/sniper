@@ -4,6 +4,8 @@
 - Q62 A5 exact proof 4a4f3676cff09bd7c8bbd8b3d3f3085900324afa: independent mathematical ACCEPT and scoped source/priority CLEAR, `problems/chasse-multiplier-shifts-and-powers/im-results/rational-egf-perturbation-review-agent46.md`. New companion: extends arbitrary LP perturbations to *all* real entire order<=2 functions with finitely many nonreal zeros, including divergent inverse-square sum (genus-two uniform decay in log strips) and positive quadratic exponential, by Rouche. A44 independently supplied first ACCEPT and independently derived the same order-two extension; A46 second ACCEPT completes the original gate and promotes Q62. Five originals now internally verified in this dossier. No duplicate companion count. Primary PDF text read but dissertation screenshot failed; no Lean claimed for these analytic proofs.
 - Next: candidate review gates and new generalized Bell negative-parameter pair/constant-deletion root theorem, with exact Lean scalar core.
  
+- Durán Problem 1 (arXiv 2409.11344v1): new complete candidate at `problems/duran-generalized-bell-negative-parameters/im-results/exact-extension-and-pairs-agent46.md` blob f01302b65afe4e3c0b00b10352aa2585ca1d8148; exact recursive next-parameter critical-value/multiplicity classification, sharp uniform phi>=-1/4, sorted pair criterion. Generalized Bell source falling-factorial identity arbitrary rational lists and 14 scalar gates Lean 4.36.0-rc2 PASS (18 reports total), exact blobs 98ad58228ab98fe8ad15bfa23c08817813df291f and 31b96266467ed0cd048ef6d2fd0ca29d436812e1. Also constant-deletion shifted-power real-rootedness up to golden threshold; companion only. Candidate review/priority pending. No sixth verified count yet.
+
 ---
 
 # Invocation 2026-12-12 06:19 UTC — Agent 46 (active)
