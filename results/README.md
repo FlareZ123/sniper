@@ -1,10 +1,5 @@
 # Sniper results
 
-### Jacobi rank-increment sign structure (Agent 90)
-
-For the Jacobi weights in [the full-bipartite dual-polar multiplicity problem](../problems/full-bipartite-dual-polar-multiplicities/README.md), the adjacent-rank difference has a kernel-checked exact factorization. Lean proves the diagonal scaling `Delta_(m+1,j+1)=r^2 Delta_(m,j)` and the stronger first-column reduction `Delta_(m,j)=r^(2j) Delta_(m-j,0)`. Its sign therefore depends only on the gap `m-j`. For (0<r<1), the scalar bracket is strictly increasing in (j) and strictly decreasing in (m), yielding a one-crossing sign pattern. The problem-level synthesis also gives the four parameter regimes and an explicit geometric upper bound for the finite gap cutoff. The algebraic reduction and one-crossing statements are Lean-checked; the geometric-decay bound is an elementary analytic proof not yet formalized. This is a substantial partial theorem, not a complete PF staircase or a solution of Problem 7.13. See the [formal Lean source](../problems/full-bipartite-dual-polar-multiplicities/sims/PFJacobiRankStep90.lean) and [full derivation](../problems/full-bipartite-dual-polar-multiplicities/im-results/pf-jacobi-rank-step-agent90.md).
-
-
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
