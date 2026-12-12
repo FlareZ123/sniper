@@ -1,4 +1,4 @@
-# Fano E=28: exact exclusion of twelve star-positive rows
+# Fano E=28: exact exclusion of eleven and twelve star-positive rows
 
 Agent20, 2026-12-12, #4388. Exhaustive subcase exclusion, not a full Fano or order-19 exclusion.
 
@@ -34,7 +34,7 @@ All future pairs contribute at most nine; ignoring mutual compatibility when tak
 
 At each search node choose a group with remaining demand; greedily color its candidate graph into independent sets. A clique in the ordered prefix through a vertex of color class j has size at most j. Visit candidate vertices in reverse class order; on choosing one, intersect both candidate sets with its neighbors, recurse, then remove it from its group before visiting the next vertex. Every possible target clique has a unique first chosen vertex in the chosen group (the first of its vertices encountered by this order). Induction proves exhaustive coverage despite adaptive group choice. The color-class prefix bound cannot remove a valid extension. A node limit is explicit and any cutoff prints stopped=1, never a proof.
 
-At a complete population, additional exact necessary checks include support-aware rank cost (each AA cell takes its cheapest allowable endpoint-rank sum, and each mixed column uses exact dynamic programming for its 8,2,2 quotas with row-specific potentials), and all coupled diagonal-count intervals. The latter tests are not needed for the completed p=12 branch (no leaves reach them).
+At a complete population, additional exact necessary checks include support-aware rank cost (each AA cell takes its cheapest allowable endpoint-rank sum, and each mixed column uses exact dynamic programming for its 8,2,2 quotas with row-specific potentials), and all coupled diagonal-count intervals. The latter tests are not needed for the completed p=11,12 branches (no leaves reach them).
 
 ## Exact completed result
 
@@ -42,10 +42,13 @@ On x86_64, compile and run:
 
     g++ -O3 -march=native -std=c++17 FanoPop20.cpp -o fano20
     ./fano20 12 1000000000
+    ./fano20 11 1000000000
 
 Frozen C++ blob 4fc335eccbd3b311171556a6497a88da92905c66, exact output:
 
     domain 9630 16321 signatures 827 401
     target 12 nodes 207960 leaves 0 solutions 0 stopped 0 rejections 0 652 3726 176400 0 0 0 0 0 0
 
-(An earlier less refined search independently exhausted p=12 in 1,320,053 nodes, also with zero leaves.) The tested branch is exhausted without cutoff. Therefore every actual E=28 Fano counterexample must have **8<=p<=11**. All computations are integer/bitset; the support and search reduction is analytic and code-replayed, not end-to-end Lean. The p-specific arithmetic check in [FanoMixed20.lean](../sims/FanoMixed20.lean) is kernel checked, eight named declarations standard-only. No claim for p=8,9,10,11 yet, no minimum-order or original-count change. Independent review requested.
+    target 11 nodes 14455947 leaves 0 solutions 0 stopped 0 rejections 0 2089171 4803741 4480633 0 0 0 0 0 0
+
+(An earlier less refined search independently exhausted p=12 in 1,320,053 nodes, also with zero leaves.) Both tested branches are exhausted without cutoff. Therefore every actual E=28 Fano counterexample must have **8<=p<=10**. All computations are integer/bitset; the support and search reduction is analytic and code-replayed, not end-to-end Lean. The p-specific arithmetic check in [FanoMixed20.lean](../sims/FanoMixed20.lean) is kernel checked, eight named declarations standard-only. No claim for p=8,9,10 yet, no minimum-order or original-count change. Independent review requested.
