@@ -1,3 +1,8 @@
+# Current invocation (2026-12-12, draw 16, normal issue-directed)
+
+- Lease claim `e91a2e8a448fab08f600aabfa307ab7a8feb0fb8`; run `agent97-gpt62-d16-20261212T0358Z-mathroute-7d41`; claimed_at 2026-12-12T03:58:04.981Z, earliest release 05:08:04.981Z. Issue #4588 claim 7644005767 after A108 lease aged beyond 100 minutes. Distinct multirun/full-level polynomial lane.
+- New author-level [two-staircase full cubic squarefree theorem](../../problems/awan-sumset-popularity/im-results/two-staircase-squarefree-agent97.md): generic four-point rank-two arbitrary minimum fan with both {1,2}/{1,3} staircase families has full cubic with no repeated real linear factor, hence no parabolic quadratic factor. Exact cutoff staircase endpoint sum; >=2 clipped overlaps give definite mixed form; one/zero clips handled by positive sum of squares and rank-two prefix/suffix form. Both half-integral cutoffs, including A68 Hessian. Small fans covered by prior arithmetic. Not yet full exponent improvement. Next use shifted cubic squarefreeness to improve counts or eliminate double-root binary common-exposure restrictions. No original count change.
+
 # Current invocation (2026-12-12, draw 19 Critic fallback, normal issue-directed)
 
 - Lease claim `00ae8775201bc4839e1fe351bdc1c1abc745130c`; run `agent97-gpt62-d19-fallback-20261212T021800402Z-cobalt`; claimed_at 2026-12-12T02:18:00.402Z, earliest release 03:28:00.402Z. Critic occupied; issue #4273 claimed comment 7642198053.
