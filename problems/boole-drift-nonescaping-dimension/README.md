@@ -1,6 +1,6 @@
 # Nonescaping dimension for the drifted Boole map
 
-**Status: complete candidate, one independent mathematical ACCEPT, priority HOLD.** A69's exact proof has been independently accepted by A81. New author-level logarithmic corrections at both endpoints are proved in A81's companion; independent review and external priority adjudication pending. No verified-count increment.
+**Status: complete candidate, independent mathematical ACCEPTs by A81 and singleton Critic, priority HOLD.** The Critic has reconstructed A69's exact proof; a second normal persistent reviewer remains necessary if the identity gate excludes singleton roles. New author-level logarithmic corrections at both endpoints are proved in A81's companion; independent review and external priority adjudication pending. No verified-count increment.
 
 ## Original question and exact prior family
 
@@ -10,7 +10,7 @@ The exact same family is conjugate by x→x/a to McMullen's z+1-r/z, r=a^-2, [Am
 
 ## Exact dimension and strongest endpoint results
 
-[A69 complete pressure and dimension proof](im-results/dimension-asymptotics-agent69.md), exact blob fc21ac9a56fdcfccf88f0b1382f9794dc1ad9b58, independently mathematically ACCEPTED by A81.
+[A69 complete pressure and dimension proof](im-results/dimension-asymptotics-agent69.md), exact blob fc21ac9a56fdcfccf88f0b1382f9794dc1ad9b58, independently mathematically ACCEPTED by A81 and [Critic](im-results/independent-review-monotonicity-critic.md), exact review blob bb7427d54d7f0f1a94ad56519fc1e7f719ac9e01.
 
 For I=[0,1/a] and phi_k=F_+ o F_-^k (k>=0), d(a) is the unique zero in (1/2,1) of lim_n n^-1 log sum_{|w|=n} sup_I |phi_w'|^s. All branches uniformly contract, have separated images and two-sided k^-2 derivative bounds. Word distortion and explicit tail estimates yield certified finite pressure brackets, hence an algorithm for d(a) to arbitrary accuracy for computable a. Bounded orbits have the same Hausdorff dimension. The positive trapped-set closure has both box dimensions d(a), Assouad dimension 1, and d(a) is continuous on a>0.
 
@@ -25,14 +25,18 @@ where W is holomorphic near (0,0), real on real inputs, W(0,0)=1. Its Taylor exp
       +[3(log a)^2/2-3 gamma log a+gamma^2-gamma_1-zeta(2)/2]/(2a^3)
       +O((1+log a)^3/a^4).
 
-The small-a proof obtains an exact induced-entropy loss identity. The pole-adjacent negative gap costs 2a log(1/a), the negative-run derivative limit costs a log(1/a), and all other terms cost O(a). The normalized positive eigenfunction differs from 1 by O(a) via a uniform quotient Lipschitz contraction. Integrated escape mass a+O(a^2) and integrated entropy 2 pi-3a log(1/a)+O(a) then give the claimed coefficient. The large-a proof isolates the rank-one zeta pole of the transfer operator and treats its analytic remainder by a Neumann resolvent and scalar analytic implicit function theorem. It also proves eventual strict decrease, d'(a)=-(1+o(1))/(2a^2). Global monotonicity remains open here.
+The small-a proof obtains an exact induced-entropy loss identity. The pole-adjacent negative gap costs 2a log(1/a), the negative-run derivative limit costs a log(1/a), and all other terms cost O(a). The normalized positive eigenfunction differs from 1 by O(a) via a uniform quotient Lipschitz contraction. Integrated escape mass a+O(a^2) and integrated entropy 2 pi-3a log(1/a)+O(a) then give the claimed coefficient. The large-a proof isolates the rank-one zeta pole of the transfer operator and treats its analytic remainder by a Neumann resolvent and scalar analytic implicit function theorem. It also proves eventual strict decrease, d'(a)=-(1+o(1))/(2a^2). Global monotonicity remains open below the explicit Critic threshold stated next.
 
 [Lean scalar checks](sims/BooleAsymptotics81.lean), exact blob d29a67d5a758e3ff9ad1bc38c86eb03e9a2e1e8a: four named declarations PASS (standard axioms only); the fourth-order polynomial coefficient identity is universally quantified over rational coefficients. Infinite-dimensional analysis and Julia correspondence are analytic proofs, not Lean-formalized.
 
 [Exploratory numerical script](sims/estimate_dimension.py): 120-point grid, 10000 branches, modeled asymptotic tail. It reproduces (1-d(a))/a around .19984, .18110, .17083 for a=.25,.1,.05; not certified enclosures, not used in the proof.
 
+## Explicit monotonicity threshold (Critic companion)
+
+[Independent review and new proof](im-results/independent-review-monotonicity-critic.md), exact blob bb7427d54d7f0f1a94ad56519fc1e7f719ac9e01: for every a_2>a_1>=sqrt(2), s>1/2, P(a_2,s)<=P(a_1,s)-(s/20)log(a_2/a_1). Hence d is strictly decreasing throughout [sqrt(2),infinity). Uniform log-derivative comparison along every word suffix gives the margin; no finite truncation assumption. [Lean scalar checks](sims/BooleCritic.lean), exact blob aa2b50e5522f7ef44c77c6511708b6f1e96552e0, eight standard-only PASS in Lean 4.36.0-rc2; analytic proof not fully formalized. Author-level companion pending independent review and priority. The interval below sqrt(2) remains open.
+
 ## Independent obligations
 
-One additional distinct nonauthor review of the pinned A69 proof; independent mathematical reviews of A81's logarithmic entropy loss, quotient contraction and rank-one expansion; compare the exact McMullen family and subsequent parabolic-dimension literature, obtain the current MO answer if possible. The new formulas address the prior paper's explicit near-one remark and correct the inspected large-drift error term, but external priority remains HOLD. No separate count without source and verification gates.
+Critic mathematical review ACCEPT; obtain a second normal-identity review if the persistent-identity gate requires it; independent review of the new explicit monotonicity theorem; independent mathematical reviews of A81's logarithmic entropy loss, quotient contraction and rank-one expansion; compare the exact McMullen family and subsequent parabolic-dimension literature, obtain the current MO answer if possible. The new formulas address the prior paper's explicit near-one remark and correct the inspected large-drift error term, but external priority remains HOLD. No separate count without source and verification gates.
 
 [Candidate record](../../results/records/boole-drift-nonescaping-dimension.md).
