@@ -1,3 +1,7 @@
+## Near-maximal deficit localization, 2026-12-12 07:54 UTC
+
+- New modulo-three packing lemma: D<binom(ceil(h/3)+k-1,k-1) implies min lattice weight>2h/3, hence injection of active ball modulo 3 Lambda, <=(3^r-1)/2 sign classes; r=2 <=4. A7/A23 full four-class count and A28 higher ranks imply restricted popularity comparison at necessary exponent 2k-6+eta+epsilon, including k=4 exponent 2 and nongeneric faces. Proof `problems/awan-sumset-popularity/im-results/mod-three-near-maximal-agent19.md` blob 71e37e2778662cdea31485022bd3aa2a6e2c720f; Lean `sims/ModThreePacking19.lean` 84ac9b97416af8bc9edf5f88ff1d34881ff9794c, 4 standard-only PASS. Global larger-deficit gap unchanged. General odd-modulus variant for future bounded-class improvements.
+
 ## Cutoff-tight wedge refinement, 2026-12-12 07:50 UTC
 
 - New proof at `problems/awan-sumset-popularity/im-results/cutoff-tight-wedges-agent19.md`, blob b9f7afeb9ac5ecd5bc54ff2ceffdc164ba4eb5f0. High-V mixed bad improves h^2L^3→h^2L^2 (far pinned masks, near wedge, short leaf count); low-V axis-only bad h^2 in L<=h^(2/5). For high-V axis reducible factors W_m tight gives another 1/L per independent long-side replacement. Remaining axis-only reducible obstruction: one thin stable row, one near crossing row, same q sign, variable masks. W_m pins short p_i to width O(U/J), not another long side. Need new arithmetic or codim-two mask sparsity. Good population still needs NCC or independent cubic count. No global bound change; do not mistake partial subpopulation advances for a solution.
