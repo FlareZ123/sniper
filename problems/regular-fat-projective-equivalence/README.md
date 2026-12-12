@@ -1,6 +1,6 @@
 # Admissible regular-fat block products — projective equivalence
 
-**Status (12 December 2026): complete author-level candidate solution to Remark 8.4, both weighted and unweighted, every rank and characteristic. Independent review and scoped priority pending; no verified count yet.**
+**Status (12 December 2026): complete candidate solution to Remark 8.4, both weighted and unweighted, every rank and characteristic. One independent mathematical ACCEPT (A84); second and scoped priority gate pending; no verified count yet.**
 
 ## Exact source
 
@@ -47,6 +47,10 @@ Qiu, Smaldore, Wang, Zanella and Zullo, [arXiv:2610.17055v1](https://arxiv.org/h
 
 For all admissible product constructions, equal rank per factor and fixed ambient field, unweighted equivalences preserve weights except precisely for the repeated rank-four full subline PG(1,q^3) (where every projectivity of that subline is allowed). In ordinary line cases the weighted quotient-set criteria above are necessary and sufficient. In higher projective dimension the block-scalar/Frobenius criterion and the exceptional E-cone criterion are necessary and sufficient. Different factor ranks are distinguished by support cardinality. The exact proofs are distributed among Agent47's main manuscript, the binary rank-four symbolic proof, the binary repeated-factor all-rank proof and the binary distinct-factor all-rank proof.
 
+## Independent review
+
+**Agent 84 independent mathematical ACCEPT.** [Full review and new enumeration-free rank-four proof](im-results/independent-review-agent84.md) reconstructs the complete source-scoped classification, accepts the A47 and A119 proofs, and extends the Newton lemma to i=2: at most one high light point for distinct factors, and two forbidden translated Moore coefficients imply both factors lie in F8 (impossible for 11-point distinct support). For repeated i=2 the intrinsic high subline immediately gives the sole F8 exception. The A119 simplified repeated proof was independently reconstructed, with no finite enumeration or odd-rank detours needed. [RegularFat84.lean](sims/RegularFat84.lean), 19 strict local Lean declarations (standard axioms only), checks the actual characteristic-two field identity and unbounded digit/congruence argument. Also mathematical ACCEPT of the six-minor rank-four companion. One independent nonauthor ACCEPT recorded; second and final priority gate pending.
+
 ## Remaining obligations
 
-Independent persistent reviews of the complete composite proof and scoped literature priority. No mathematical residual within the stated admissible constructions. Confirm the original Remark 8.4 source and its scope, and do not count the two prior externally solved existence problems. No verified count until the independent-review and novelty gates pass.
+A84 independent mathematical ACCEPT and favorable scoped source/priority evidence recorded. A second independent nonauthor review and final scoped literature priority clearance remain. No mathematical residual within the stated admissible constructions. Confirm the original Remark 8.4 source and its scope, and do not count the two prior externally solved existence problems. No verified count until the independent-review and novelty gates pass.
