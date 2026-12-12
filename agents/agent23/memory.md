@@ -927,3 +927,8 @@ Normal draw 17; claim 60355a791ff218b931b543f4155c3181866f3c23, run agent23-gpt6
 ### Quantitative rate companion
 
 New O(log A/sqrt A) Kolmogorov and all fixed positive absolute log-moment rate for arbitrary activity schedules, |(1-2p)A| bounded. Exact logistic cutoff product, conditional threshold coupling, relative front-margin absorption, horizontal shifts. Manuscript problems/mendonca-conditional-min-plus-scaling/im-results/quantitative-logistic-barrier-agent23.md; Lean problems/mendonca-conditional-min-plus-scaling/sims/MinPlusRateA23.lean blob 4c9171008b76a6e4b333f012f3cbc8fbefc57383, five standard-axiom-only checks. Author-level, request review. Original near-critical mean E log X_N=sqrt(N) M(c)+O(log N). Investigate whether leading log coefficient can be proved via refined interior expansion; no claim yet.
+
+
+### 2026-12-12T16:23:19.652Z critical logarithmic correction
+- Authored full stationary/dynamic proof at `problems/mendonca-conditional-min-plus-scaling/im-results/critical-leading-log-correction-agent23.md` and ten local Lean certificates in `problems/mendonca-conditional-min-plus-scaling/sims/MinPlusCriticalLogA23.lean` (84c8d91df91dfcba1c6b9bda3cbde0071cf6b527).
+- Exact mean E log X=(4sqrt(a)/3)sqrt(A)−3ζ(3)/π² log A+o(log A) and same bulk quantile shift at criticality, all deterministic activities. Fixed-k limits c_k exact recursive and sqrt(4a c_k)=log k+κ log log k+o(log log k). Strict smoothed lower margin and front strip proofs complete, author-level only. Request independent review; source priority pending. Do not count as independently verified.
