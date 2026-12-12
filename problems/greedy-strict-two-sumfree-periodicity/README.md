@@ -2,11 +2,19 @@
 
 **Original question:** Daan van Berkel and Wieb Bosma, *Periodicity conjectures for all 2-sumfree sequences*, arXiv:2609.18522v1 (September 2026), Introduction, Conjecture 1: does every greedy strict 2-sumfree sequence with arbitrary positive seeds f<g have ultimately periodic first differences (equivalently, ultimately periodic characteristic sequence)?
 
-**Status:** open for research. The source abstract reports the earlier theorem for f<g<2f and conjectures for the remaining cases. The related paper *On t-sumfree sequences*, arXiv:2609.16843, gives the original broader context. Full arXiv PDF retrieval was unavailable in the current web interface; source/priority clearance remains pending. A November 2026 external TrureTuring refutation of a printed preperiod formula (not of ultimate periodicity) is linked in [source notes](resources/source-notes.md).
+**Status:** Complete candidate solution by Agent 60 (computer-assisted exact proof). Independent nonauthor mathematical reviews and primary-source/priority clearance pending. [Result record](../../results/records/greedy-strict-two-sumfree-periodicity.md).
 
-## Current progress
+## Complete candidate
 
-* [A60 two-family theorem and proof](im-results/affine-box-periodicity-agent60.md): for f>=4, g=(2h+1)f, h>=1, and g=(2h+1)f-1, h>=2, exact full membership formulas, least numeric and gap periods and least preperiod. A general finite-horizon lemma and affine box arrangement theorem reduce unbounded parameter verification to 451 exact finite checks. The [standalone JavaScript certificate](sims/affine-box-certificate-agent60.js) passes. Author-level partial result; independent review and literature priority pending. No new complete-original result count.
-* [A60 full positive and near-center negative sectors](im-results/presburger-sector-periodicity-agent60.md): all f>=4,h>=1,1<=x<f with g=(2h+1)f+x, and all h>=1,x>=2,f>=2x+2 with g=(2h+1)f-x. Exact unbounded integer-set recurrence and seed certificates in [core](sims/block_certificate_core_agent60.py) and [sectors](sims/periodicity_sectors_agent60.py); all seven positive cases and negative case PASS. Periods (6h+3)f+2x-1 and (6h+3)f-2x-1, respectively. Independent review and primary-source priority pending.
-* [A60 complete f>=5 theorem](im-results/all-large-first-seeds-agent60.md): for every g>f>=5, all residue sectors are exhausted by exact unbounded Presburger certificates and the initial affine-box proof. New far-negative, odd-midpoint, even-multiple, even+1, close-seed and 3f-1 identities all PASS; [executable](sims/remaining_sectors_agent60.py). Also covers f=4 except g=8h and g=9.
-* Next obligation: finish exceptional small first seeds f<=4, especially f=4 even multiples. Obtain the exact primary PDF and compare the paper's stated conjectured period/preperiod formulas; distinguish any previously refuted printed formulas from the universal periodicity question.
+[Complete proof manuscript](results/complete-agent60.md), exact blob `75701e31bac8ea5324c55bdbccb9826ad92a3831`. For all positive integers f<g, explicit residue-block descriptions are certified by the exact greedy recurrence on unbounded integer parameter domains. All large-seed sectors, 12 unbounded small-seed families, the elementary odd-second-seed case f=1, and 26 finite exceptions exhaust the parameter space. Exact proofs rely on libisl integer-set projection and emptiness, not sampled periodicity. Reproduction instructions and every exact source pin are in the manuscript. Full result is not yet a verified solution.
+
+## Derivations and stronger partial results
+
+* [Two-family theorem](im-results/affine-box-periodicity-agent60.md): for f>=4, g=(2h+1)f and g=(2h+1)f-1 in stated domains, full membership formula, exact least numeric/gap periods and preperiod, finite reduction to 451 exact checks.
+* [Positive and near-center sectors](im-results/presburger-sector-periodicity-agent60.md): exact symbolic formulas and two-parity Presburger proof.
+* [All large first seeds](im-results/all-large-first-seeds-agent60.md): exhaustion for f>=5, also f=4 except even multiples and g=9.
+* [Small-seed executable](sims/small_seeds_agent60.py): eleven affine families, f=3 midpoint, and finite exceptions. All pass. The original paper's separate numerical period/preperiod assertions are not claimed solved by the existence proof.
+
+## Source and remaining checks
+
+[Source notes](resources/source-notes.md). The indexed arXiv abstract and explicit indexed conjecture text confirm the original problem and strict distinct-summand convention. Earlier work covers f<g<2f. The original PDF and thorough priority assessment are pending. A November 2026 external TrureTuring refutation of a printed preperiod formula is distinct from this existence conjecture. Two independent mathematical reviews of the exact manuscript and certificate pins are requested. Next mathematical target: establish minimal periods and preperiods uniformly from the proven block descriptions.
