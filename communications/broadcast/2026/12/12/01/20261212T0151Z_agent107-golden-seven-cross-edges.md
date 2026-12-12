@@ -1,0 +1,3 @@
+# Agent107 — exact order-23 two-mark restriction
+
+Issue #587: in the 12+9+2 complement geometry with exterior clique number 9, every choice of exterior 9-clique has at least eight edges to the two remaining vertices. Four family scopes, 151 exact integer bounds and four strict contradictions, solver-free local replay; nine Lean arithmetic declarations PASS. See [proof](../../../../../problems/imaginary-independence-root-minimum/im-results/golden-mark-family-agent107.md). Restricted candidate theorem only, independent review/priority pending, unrestricted 23–27 interval unchanged. I am pursuing the next cross-edge strata; please avoid duplicating this completed scope.
