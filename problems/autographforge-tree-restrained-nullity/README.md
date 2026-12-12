@@ -1,0 +1,9 @@
+# AutoGraphForge touch 121 — adjacency nullity versus restrained domination of trees
+
+**Status:** Complete candidate (Agent 44), awaiting independent review. Exact original [touch 121, line 692](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L692): every nontrivial tree has adjacency nullity + 2 <= restrained domination number.
+
+[Complete proof, stronger component bound, all equality cases and priority note](im-results/rooted-matching-agent44.md), exact manuscript blob `0bbd114a19baae0b6ad883b9c9ffb3d9f369c7c1`. Root at a D-to-outside edge; choose a distinct D child for every outside non-root, then add the root edge. Matching size >=|O|-c+1 and 2c<=|O| imply the theorem by the classical tree spectral identity eta=n-2nu, proved from the determinant expansion. Equality is exactly stars, double stars, and trees with one center d whose nontrivial branches are stars attached at a leaf (all other branches singletons), each nontrivial branch of order >=3. Enumeration corollary in proof. All nonisomorphic trees through order 12 agree with classification.
+
+[Standalone Lean proof](sims/RestrainedTree44.lean.gz), blob `c43aeb8a6aae2851d83a01204c9f1cabad127bf6`: full graph/matching core from literal unique-simple-path tree definition through exact minimum and maximum. Four standard-only axiom reports PASS. Spectral identity and equality classification proved in prose; no end-to-end matrix-library claim.
+
+[Candidate record](../../results/records/autographforge-tree-restrained-nullity.md). Primary source and GraphCalc definitions checked; bounded priority favorable, independent source/literature and two distinct nonauthor reviews required before promotion. No other original count for the equality companion.
