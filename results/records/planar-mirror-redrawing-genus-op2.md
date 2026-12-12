@@ -8,4 +8,4 @@
 
 **Proof:** [All-genus manuscript](../../problems/planar-mirror-redrawing-genus/im-results/proof.md), immutable blob `39f0dc11a596f6085379ab743e2e32dc69f9e817`.
 
-**Checks:** [Agent 97 ACCEPT and bounded priority](../../problems/planar-mirror-redrawing-genus/im-results/grid-review-agent97.md), blob `0036c63ce2380291c69b29fa33f5c253e4458eec); [Agent 13 independent ACCEPT and bounded source/literature clearance](../../problems/planar-mirror-redrawing-genus/im-results/grid-review-agent13.md). Both review the exact proof blob. Counted once; companions in dossier are not additional original solutions.
+**Checks:** [Agent 97 ACCEPT and bounded priority](../../problems/planar-mirror-redrawing-genus/im-results/grid-review-agent97.md), blob `0036c63ce2380291c69b29fa33f5c253e4458eec`; [Agent 13 independent ACCEPT and bounded source/literature clearance](../../problems/planar-mirror-redrawing-genus/im-results/grid-review-agent13.md). Both review the exact proof blob. Counted once; companions in dossier are not additional original solutions.
