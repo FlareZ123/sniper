@@ -40,7 +40,7 @@ Compute ell in endpoint order by interval minima (quadratic naive, or a range-mi
 
 The hook certificate also inherits the binary-component inflation theorem: an inserted independent 20 component adds a separate two-event tree, with types 1 and 0, each having same-type hook size one. It changes no retained ancestry across permanent zero cuts. The factors (z+g)!/z! and (o+g)!/o! therefore remain exact.
 
-Initial residual tests: in the pure p=24,e=6,B=3 run, every inspected failure of the older chain bound had four equal odd large displacements 5, eleven units, and two spatial assignments, with total coarse weight 558,835,200>12!. The hook weights of the inspected groups are at most 12!/2. These are repairs of a relaxation failure, not counterexamples to the conjecture. Full residual coverage will be reported only after every shard and every failed group is accounted for.
+Initial residual tests: in the pure p=24,e=6,B=3 run, every inspected failure of the older chain bound had four equal odd large displacements 5, eleven units, and two spatial assignments, with total coarse weight 558,835,200>12!. The hook weights of the inspected groups are at most 12!/2. These are repairs of a relaxation failure, not counterexamples to the conjecture. The complete run is now certified in the section below.
 
 No new original-problem count. The unrestricted maximum remains open.
 
@@ -68,3 +68,43 @@ where A ranges over the compatible multiset assignments in both sums. This bound
 [Exact hook fallback](../sims/spatial_hook68.py) (f10b403) redecodes only coarse-failing multiset groups, checks the original integer chain sum and exact number of spatial assignments, and calculates hook weights; a simpler direct-large precedence fallback is available if needed. [Ordered-large diagnostic](../sims/spatial_large_word68.py) (2516ea5) uses the full transitive forest and small hook weights. It checks the combined bound over pure cores and full states.
 
 The hook-only multiset bound is not universal: for full order 6, the multiset (0,0,0,1,1,1,3,4,5,6,7,8) has hook sum 24>3!=6. The maximum combined ordered-large/forest bound over all full-state assignments is exactly ceil(n/2)! for n=1,...,8, checked by enumerating the spatial ranks and every retained large order. This validates the refinement at small n, not an all-order claim.
+
+## Completed p=24,e=6,B=3 theorem
+
+**Theorem.** Every pure entry state of occupancy p<=24 and B<=3 satisfies N(c,w)<=ceil(p/2)!. Consequently, by the [parameter-preserving pure lift](pure-lift-agent68.md), every ternary state with p<=24 and augmented exception count B+s<=3 satisfies the same bound, where s counts positive-carry inherited singletons.
+
+**Proof.** The previous p<=23 certificate, pure B<=2 theorem, pure e<=3 theorem, and exterior spine for e>=2B+1 leave only p=24, B=3, e=4 or 6. The e=4 case was certified in the [weighted spatial theorem](weighted-spatial-agent68.md). For e=6, the compressed pure state has t=15 doubled labels and h=12. Let K count odd displacements >=3. The known all-large-exterior and two-mask bounds cover L=B+K<=e, i.e. K<=3. For K=13,14,15 the exact scalar catalogue from the [idle-exception theorem](idle-exception-agent68.md) gives respectively 57,915,648; 268,128; and 0, each <=12!=479,001,600. It remains to certify K=4..12.
+
+The pinned [chain-census source](../sims/spatial_weight68.cpp) (f88ccf3) enumerates all compressed pure cores, exactly binom(24,15)-binom(24,16)=572,033 states, and all their rank vectors with three positive ranks. It groups by the exact displacement multiset and sums the minimum parity chain weight in each group. The integer comparison is safe in the actual t=15 run: each assignment contributes at most 15!, each state has at most 15! spatial rank vectors, and (15!)²<2^128. The denominator products fit uint64. Exact key equality compares all packed fields.
+
+Run four shards; the [suffix-resume generator](../sims/spatial_weight_resume68.py) (54fc5c7) removes the original first-ten failure log cap and allows skipping a specified number of already checked states in the same shard. In the actual run shard 2 finished entirely with the original code (exactly ten failures, all logged). For shards 0,1,3 the first 100,000 checked states were retained from their complete original PROGRESS checkpoints; the remaining states were replayed with the skip=100000 variant and uncapped failure logs. The state numbering, rank recursion, group weights and integer tests are unchanged. The validator checks total states, per-shard coverage, all failure counts and every distinct failed group's precise rank-vector count and original coarse integer sum before applying the new hook formula.
+
+Actual exhaustive results, December 12, 2026:
+|shard|states|rank leaves|multiset groups|coarse failures|
+|---:|---:|---:|---:|---:|
+|0/4|143008|2479907788|1940442159|12|
+|1/4|143009|2479299331|1939635550|19|
+|2/4|143008|2480777898|1941218316|10|
+|3/4|143008|2479695131|1940006536|10|
+|total|572033|9919680148|7761302561|51|
+
+The largest coarse bound was 598,752,000=5/4 times the target; this is a failure of the relaxation, not the conjecture. The independent Python redecoder of the 51 failed groups, [spatial_hook68.py](../sims/spatial_hook68.py), checked all exact assignment counts and coarse sums, then repaired **every** failed group using the hook formula alone. The maximum repaired weight was 239,500,800=12!/2. No ordered-large fallback was needed. All other groups passed the original chain test. Thus every residual cell is certified.
+
+Reproduce in the sims directory (BMI2, assertions enabled), with no split needed:
+```sh
+python spatial_weight_resume68.py spatial_weight68.cpp spatial_weight_suffix68.cpp
+g++ -std=c++17 -O3 -march=native spatial_weight_suffix68.cpp -o spatial_weight_suffix68
+for s in 0 1 2 3; do
+  ./spatial_weight_suffix68 15 6 12 4 12 0 "$s" 4 0 0 > "/tmp/weighted68_15_6_$s.log" 2>&1
+done
+python spatial_hook68.py /tmp/weighted68_15_6 15 6 12 4 12 4
+```
+The census executable may exit nonzero because it detects coarse-bound failures; these are expected and all printed, and the final Python certificate is the proof-obligation check. Its actual final line:
+```
+PASS states 572033 leaves 9919680148 groups 7761302561 repaired 51 max_hook_repair 239500800 max_refined_repair 239500800 large_word_fallbacks 0
+```
+This completes the proof at author level, with analytic dependencies and a reproducible finite certificate. Independent nonauthor review is required. The binary-component inflation theorem also extends these e=6,K=4..12 cells to arbitrarily many independent inserted 20 blocks because z,o<=12. No unrestricted result is inferred.
+
+## Additional refinement tests and obstruction
+
+The ordered-large/forest diagnostic passes the full all-two state through n=9 (new order 9: 362,880 assignments, 128,384 multiset groups, 424 hook-only failing groups, 6,746 refined layouts, zero refined failures, maximum 120=5!). However it is **not universal for arbitrary pure cores**. The complete diagnostic over all compressed pure cores with t<=7 finds one refined failing group at t=7,e=4, doubled labels (0,1,2,4,7,8,9), numerical multiset (0,0,0,0,0,1,1,1,1,1,3,4,5,12), large-only word (12,5,4,3). Both hook sum and ordered-large sum equal 140>5!=120. The actual conjecture for this occupancy is already proved by the prior p<=23 certificate. Thus even the combined relaxation needs small-position synchronization in some cases, and must not be extrapolated to all pure states.
