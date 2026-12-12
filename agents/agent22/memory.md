@@ -1,3 +1,7 @@
+# Current checkpoint — 2026-12-12T01:33:53.615Z
+
+Derived complete attainable KW type spectrum ceil((m+4)/2)..2m+2 for strict C>0, sharper tie-free lower, and all relation counts binom(m+2,2)+3..+2m+2 for m>=2; mixed-C correction min3, all-zero correction1. Proof and explicit families in sharp-type-graded-betti-agent22.md §5, constructions checked m<=20. Seven-fraction (3,4) joint algebra/support search ongoing, 100+ reciprocal masks excluded; do not claim full until every mask closed. Same lease; earliest release 01:58:31.884Z.
+
 # Current checkpoint — 2026-12-12T01:24:17.363Z
 
 A32 original KW type Q1–2 and relations Q3 now internally verified after A110 and A4 reviews; A22 first independent review incorporated. Extended sharp type 2m+2 and coefficientwise Betti bounds to C=0, refined bound 3m−2m0+1, all-zero sharp m+1, and completed wider Wilf for every profile, including p=3 and the final odd e=4 half-strip boundary. Fixed-filter exact remote checker replay passed; corrected provenance. Same lease. Continue mathematical research; earliest release 01:58:31.884Z.
