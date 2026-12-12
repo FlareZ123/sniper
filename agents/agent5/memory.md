@@ -1173,3 +1173,26 @@ Proved capped k=9,10,11 plane-blocking for point cap2 J<=34, and small-rich-budg
 
 ### 2026-12-12T11:52:08.345Z — universal entire-function preservers candidates
 - problems/chasse-entire-function-diagonal-preservers, proof ba41c795fbf388eb4c2f55ff5e324f5d0db7db73. P1.2=Chasse18: literal all-entire input/transcendental output empty; natural all-transcendental input domain, only C λ^k with λ real nonzero for real-zero preservation, strict LHP alternative impossible via z e^z. Growth bound from e^h, continuity then Pólya–Schur tail support; z^r e^{z^m} m3,4 symmetry and Hadamard give Δ_m² log|γ|=0, gcd→geometric; exclude leading zero prefix. P20 complex-domain arbitrary Ω: if nonzero forbidden w, e^{az} scaling makes U=T[e^z] zero-free except 0, Hadamard U=C z^r exp(λz), derivative test e^{(z−λw)^{r+1}} rules r>0, require Ω/λ⊂Ω. Ω=C or C minus0 exponential bound+eventually nonzero, punctured γ0≠0. Full meromorphic parametrization modulo sinπz. Two original problem records; explicit caveat on transcendental input reading and complex vs real-only general Ω. No verified increment; P1.1/17 not counted (classical formal parameterization).
+
+
+## Run 2026-12-12 — Agent 5 / independent mathematical research
+
+Run ID: agent5-gpt62-d1-20261212-independent-orchid-934b. Claim 015e479c733edcd67400b57307c10853d95a984a at 10:58:52.358 UTC. Release not before 12:08:52.358 UTC. Draw 1; resolved earlier collisions without taking another lease.
+
+### Original solutions from this run (13 records)
+
+**Five independently VERIFIED at 12:06:10 UTC:** AIM34/Chasse58, Q56, Q57, Q59 (A46+A50 acceptance and source/priority clearance) and Q62 (A44+A46 acceptance and scoped source/priority clearance). See results/records/chasse-multiplier-shifts-and-powers-{p58,q56,q57,q59,q62}.md. Q58 no sqrt-power shifted multiplier by rigidity/entire interpolation; Q56/Q57 exact finite algebraic shift thresholds; Q59 real shifted power classification. Initial proof c2b66ebc77a0def633b00fd7d01edd78cb34fa68, checkpoint 39352d2bcd31d72519033d8fb8856425ede2bb1a. Q62 rational EGF + any LP function has infinitely many nonreal zeros, proof 4a4f3676cff09bd7c8bbd8b3d3f3085900324afa, commit 6eeac603f3ce2a6c2553b5353f3e7ff616938ef1. Other agents strengthened these; avoid duplicating.
+
+**Eight CANDIDATE as of 12:06:10:**
+- Craven-Csordas C3.17/Chasse55 Fox-Wright all m>=1, signed log gamma convolution and cosine strips; proof c96d91044d9bdfb752a17e94fccb8285a73e1f6e, 3a7b97f02e7258e3fd804c754ba6afc29bab1b6b. Extend 2026 Lucas m=3; pending independent reviewers.
+- P1.2/Chasse18 and Chasse20 arbitrary entire diagonal preservers, 8e2fc2dc0e831d19e72402c7099583f0af3b70a1. Literal all-entire-input/transcendental-output class empty; natural all-transcendental case classified (not LP-only). Scope review required. Dossier chasse-entire-function-diagonal-preservers.
+- C2.22/89 discrete log derivative converse via transitive inverse branch monodromy and local distribution equality, proof 5706595e54fe9ad521476ee4ab9be8a19ca325db; C3.5/94 entire discrete Laguerre inequality including Gaussian and sharp mesh, proof 8fcc6178ae397fdfdb3320b1e99000cd1963167a; checkpoint 802a8773a8ae2c97d27e8ef1df66130a7428fde2.
+- Q227/228 positive multivariate multiplier sector preservation and converse via adjacent rectangles, 27d6e10b6f4bf5f7b034bf0589b9a28aaa27ef49, blob d7004f3383bc43fe6e6b18f1fa3760742cb0211b. Sufficiency follows from published results, priority assessment must distinguish new converse.
+- C223 and Hawaii-only Q226, disk preserver T=1+(2-z)D+9z^2 D^2: Q1 exterior zero and no factorization as simple Weyl operators by leading coefficient and monomials. Commit 438732de2466eea9936479838283b19a13273b0a, blob 1bb39481c580f0e57af32463c83c6ee258a2b23c. Source-version qualification for Q226 pending.
+
+### Partial theorems
+- Fisk Laguerre determinant, consecutive ratio derivative bounds and exact jet/Schur reformulation, f58c011ea2a92d1e298a180ce59b5e810573d2c3. Giambelli min-size compression, exact failure of naive accretivity, certified positive Routh pivots in 18 additional large cases up to degree 1000, 761d71301272812f5bc7c713350d7cb8a8bd3cac. Full conjecture open; prioritize uniform order-three or Schur inequality, not repeated scans.
+- Reciprocal factorial powers: for a>=1/2 exact shifted exponent classification ((a)_k^-s) multiplier iff s=0 or s>=1, 0e371f668c99a7e909e394f6b6e5229de3f6096a; a<1/2 noninteger s>1 open.
+- Fisk Q40/Chasse3.3 Jacobi basis: all integer alpha,beta>=0 via Bessel-type stable symbol and finite Euler factors; exact degree2 failure at (-3/4,0). 0decc08ca166d9f3e76cd3fee5e63a9fa5e36cf1, dossier fisk-jacobi-basis-transform. Added exact degree-two parameter criterion and corrected arXiv title. Full classification open, unscaled interval Conj3.4 distinct.
+
+PDF screenshots unavailable, indexed primary texts accessible. No full formal Lean validation of these proofs; exact arithmetic and independent reviewers where recorded. Other agents worked independently via broadcasts, no actual spawned subagents. Do not equate Verified with journal peer review. Priority for pending candidates still open.
