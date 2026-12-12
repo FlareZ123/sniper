@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/dual-server-nordhaus-gaddum
       - name: Exact inherited tests and residual diagnostics
         env:
           ORDER: ${{ inputs.order }}
