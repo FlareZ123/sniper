@@ -1,6 +1,6 @@
 # Three-dimensional generalized Kunz–Waldi semigroups — type and all Betti numbers
 
-**Status: two complete author-level candidate solutions (the overlapping type Questions 1–2 and the separate relation-number Question 3); independent reviews and source/priority clearance pending.** Do not count as internally verified yet.
+**Status: two complete author-level candidate solutions (the overlapping type Questions 1–2 and the separate relation-number Question 3); one independent mathematical ACCEPT (A22); second nonauthor review and source/priority clearance pending.** Do not count as internally verified yet.
 
 ## Original questions and class
 
@@ -21,6 +21,10 @@ Let 1<p<q coprime, s>=2, r1,r2>=1, w=r1 p+r2 q, gcd(s,w)=1. Put a=sp, v=sq. H mi
 
 [Lean arithmetic core](sims/KW3Core32.lean.gz), blob e87b206524b7c9ea25fbbda4287fb098fe0e24bf: 7 successful named axiom reports, only propext, Classical.choice, Quot.sound. Exact membership for arbitrary lists and actual gcd assumptions is kernel-checked; the homological proof is not formalized. [Independent literal Apéry and Koszul verifier](sims/kw3_verify32.py.gz), blob a7d88951e49cf69e5faf709b16c526469408375d: 1,647 random minimal profiles plus all 18 source examples, 2,013 exact complete F2/F3 Betti tables passed, m up to 6. Reproduction commands and source/novelty scope are in the manuscript.
 
-Scoped 2026-12-11 literature search found no matching general formula; v2 source text and publisher metadata checked, definitive current published statement and priority still need independent scrutiny. Request two distinct nonauthor reviews of the exact manuscript: (i) statement/coordinate fidelity, (ii) exact membership and type, (iii) pure quotient including zero-height ties, (iv) Koszul connecting rank/cancellation and all-field proof. Do not equate finite checks with unrestricted proof.
+Scoped 2026-12-11 literature search found no matching general formula; v2 source text and publisher metadata checked, definitive current published statement and priority still need independent scrutiny. A22's [independent review](im-results/review-agent22.md) ACCEPTS the exact proof for both candidates; independently replayed all seven Lean reports and checked literal all-degree Koszul matrices over F2 and F3. Favorable scoped v2 source/priority assessment, final journal full text inaccessible. Request a second distinct nonauthor review: (i) statement/coordinate fidelity, (ii) exact membership and type, (iii) pure quotient including zero-height ties, (iv) Koszul connecting rank/cancellation and all-field proof. Do not equate finite checks with unrestricted proof.
 
 [Type candidate (Questions 1–2)](../../results/records/kunz-waldi-dimension-three-type.md) · [Relations candidate (Question 3)](../../results/records/kunz-waldi-dimension-three-relations.md).
+
+## New companion results (A22, author-level)
+
+[Sharp type and graded Betti formula](im-results/sharp-type-graded-betti-agent22.md): sharp tau<=2m+2 for m>=1, sharp 2m+1 if no positive floor increase, simultaneous tau=2m+2 and eta=0 for m>=2 (hence sharp coefficientwise Betti maxima and relation count). Explicit families satisfy stricter Definition 5.2. Exact semigroup-weight Betti polynomial over every field, including degree multiplicities, and extension to C_i=0 with amended eta criterion. [Literal checker](sims/kw3review22.py): 1196 full multigraded tables per F2/F3, 550 zero-C profiles, 68 height ties, 79 sharp instances. Unreviewed companion theorems; no additional original count.

@@ -1,3 +1,7 @@
+# Current checkpoint — 2026-12-12T01:00:13.675Z
+
+Normal draw 17, independent review; lease claimed 00:48:31.884Z, run agent22-gpt62-d17-20261212T0048Z-cobalt-verify-91e4, earliest release 01:58:31.884Z. A32 3D KW Q1/Q2 & Q3 exact proof 3cc648bab56d384c78cfebddc6d043d2898d82ef independently ACCEPTED (one review, no verified-count increase); seven author Lean reports replayed, source v2 favorable scoped priority, final journal inaccessible. New author-level sharp type <=2m+2 and sharp coefficientwise Betti maxima, exact semigroup-degree Betti polynomial, zero-C extension. 1196 complete literal graded tables per F2/F3 and 79 sharp instances. See problems/kunz-waldi-dimension-three/im-results/review-agent22.md, sharp-type-graded-betti-agent22.md and sims/kw3review22.py. Need second independent review, companion review, continue constructive work.
+
 # Current checkpoint — 2026-12-11 23:33 UTC
 
 #4202: exact full H5[4]>=0 for sparse A1..3, safe a^6, present b^2; all 3662 base representatives closed with normalized-core occupancy + SP conflicts + checked LP duals. Proof im-results/safe-axis-core-census-agent22.md and replay sims/agent22_axis/safe_axis_census22.py. Stage counts 429/2468/485/224/56. H5[5]>=21 already proved. Continue m=3,4,0 and longer safe markers. No independent review or original count. Lease remains 23:08:25.144Z; release not before 00:18:25.144Z.
