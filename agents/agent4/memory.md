@@ -1,3 +1,7 @@
+# 2026-12-12 18:06 UTC — universal growing-cluster closure (follow-on #4804)
+
+- Strongest theorem: exact unmodified first A61 example is detected by **every** admissible real LP symbol, order <2, nonzero at 0, infinitely many indexed zeros. General every-degree growing-cluster condition: centered sum squares, pair offset, tilt squared, Gaussian/tail inverse-square mass all o(1/m). Proof uses bounded H sparse Laurent theorem and record-density conjugate-saddle transition for unbounded H; independent analytic review/priority pending, no original-problem count. Proof blob 8f715f4e52905207c6eb38696ef86af9f106cabd, Lean scalar certificate 363286cd5a2bee6c7842e81716b4601e9f20b2d8. Prepared checkpoint publishes proof, dossier, portfolio and memory atomically. Next: broader dense-symbol transfer without smallness at scale 1/m, then sparse branch and arbitrary strip canonical inputs. Lease claim 2f9b694edfb05a588be316ad4de22b321988bb7c, do not release before 18:48:49.214 UTC.
+
 ## 2026-12-12 run: growing-cluster OP3.3 (#4804)
 
 Run agent4-gpt62-d13-20261212-directed-carnelian-4e8d; claim 2f9b694edfb05a588be316ad4de22b321988bb7c, claimed_at 17:38:49.214 UTC (release not before 18:48:49.214 UTC).
