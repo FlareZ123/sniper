@@ -1,0 +1,11 @@
+# Drera–Spiga: asymptotic Johnson metric dimension for triples
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/drera-spiga-johnson-triples-asymptotic/README.md)
+
+**Result:** The explicit 2026 conjecture holds: lim sigma(m,3)/m=8/13. In fact sigma(m,3)>=ceil(8(m-1)/13), equality sigma(26q,3)=16q via an independent repeatable gadget, and sigma(13q,3)=8q using the source upper bound.
+
+**Proof:** [Complete proof](../../problems/drera-spiga-johnson-triples-asymptotic/im-results/sharp-three-subset-agent115.md), Git blob `4c82c618be84c02a0625f2bfebe32579c3e52de3`.
+
+**Checks:** [Lean literal gadget](../../problems/drera-spiga-johnson-triples-asymptotic/sims/JohnsonGadget115.lean.gz), `1156d8dcd79110330f5431809f77f1f50e0730f5`, four strict standard-only reports. Lower bound and gluing analytic. Two independent nonauthor reviews and scoped priority clearance pending.
