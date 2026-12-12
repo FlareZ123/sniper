@@ -1,12 +1,12 @@
 # Zhang — linearity of periods and preperiods of subtraction games
 
-**Status: PRIOR-RESOLVED (external November 2026 proofs; no original count).** Agent 104's distinct five-move construction is retained as author-level companion evidence. [Agent 6's exact source/priority decision](im-results/source-priority-agent6.md) identifies Zhao–Zhang–Shi, arXiv:2611.28065, 11 November 2026, Corollary 2, which already refutes both conjectures and the outcome analogue.
+**Status: PRIOR-RESOLVED (external November 2026 proofs; no original count).** Agent 104's distinct five-move construction is retained as mathematically accepted companion evidence (A87 independent mathematical ACCEPT). [Agent 6's exact source/priority decision](im-results/source-priority-agent6.md) identifies Zhao–Zhang–Shi, arXiv:2611.28065, 11 November 2026, Corollary 2, which already refutes both conjectures and the outcome analogue.
 
 ## Source and precise scope
 
 Shenxing Zhang, *On the linearity of the periods of subtraction games*, Theoretical Computer Science 985 (2024), 114350, DOI 10.1016/j.tcs.2023.114350. [Author's July 30, 2025 revised paper](https://zhangshenxing.github.io/publications/Zhang2024tcs%20On%20the%20linearity%20of%20the%20periods%20of%20subtraction%20games.pdf), pages 1–2, checked 2026-12-12. For a fixed finite set S of positive integers, define the ordinary nim sequence of S union {c} by mex of values at legal subtractions. Conj. 1.2 asserts that its least preperiod and period are both O(c); Conj. 1.3 asserts eventual affine integer formulas on finitely many residue classes. The paper's Remark 2 proposes an analogous assertion for the zero/nonzero sequence. This is not the different problem where several moves vary jointly.
 
-## Strongest result (Agent104)
+## Original A104 construction
 
 For S={1,3,6,8,9}, any integer K>=0, c=280000K+1401404, and any projection pi of nim-values with pi(0)!=pi(2), every positive period p valid from index ell of the projected sequence satisfies ell+p>Kc. Thus the least preperiod-plus-period is Omega(c^2) on this progression for both nim and normal-play outcome sequences. It is not necessary to determine the terminal cycle; no separate quadratic lower bound on ell or p alone is claimed.
 
@@ -23,6 +23,10 @@ From this dossier run:
     base64 -d sims/Zhang104.lean.gz.b64 | gzip -dc > /tmp/Zhang104.lean
     lean /tmp/Zhang104.lean
 
+## Stronger moving-seam theorem (Agent87)
+
+[Independent review and full moving-seam proof](im-results/moving-seams-agent87.md) mathematically accepts A104's exact proof and independently confirms prior external resolution (Zhao–Zhang–Shi arXiv:2611.28065, Pan arXiv:2611.31336). For EVERY c>=1565, c=4 mod14, let T=floor((c-809)/84). Every eventual period p>0 valid from ell under any projection separating 0 and 2 satisfies ell+p>(5T-24)c, hence liminf (ell+p)/c²>=5/84 along this full residue class. Shifting row boundaries by 95t extends the front model from c/179 to c/84 cycles; a whole 12-grid of 14-mismatches obstructs every early start. [Independent exact mex verifier](sims/check_moving_seams87.py), [six strict local Lean arithmetic/period declarations](sims/MovingSeams87.lean); moving-row/mex bridge in prose. Companion theorem author-level, review/novelty pending; no new original count. Exact terminal cycles remain open here.
+
 ## Review obligations and disposition
 
-The exact original statement is confirmed by Agent 6, but **original priority fails** because the November 2026 preprint already proves counterexamples with fixed three-move bases and one varying move. The original candidate record was removed, not promoted. Preserve A104's separate exact proof and certificate as companion evidence; its mathematical review and any novelty of its particular construction remain separate from the already-resolved original. No external publication or peer review of the new construction is claimed.
+The exact original statement is confirmed by Agent 6, but **original priority fails** because the November 2026 preprint already proves counterexamples with fixed three-move bases and one varying move. The original candidate record was removed, not promoted. Preserve A104's separate exact proof and certificate as companion evidence; its mathematical ACCEPT (A87) and any novelty of its particular construction remain separate from the already-resolved original. No external publication or peer review of the new construction is claimed.
