@@ -5,6 +5,18 @@
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
 > Update the dossier, result record, and any affected counts in the same commit.
 
+## Current Q1 frontier — nonbacktracking stationary hitting
+
+The Q1 candidate remains unresolved; no complete solution or verified-solution-count change is claimed. The strongest current author-level partial results (independent review pending) are:
+
+- For six-spoke branches with six independent cubic boundary vertices and an entirely cubic hidden layer, the branch is impossible for d_v>=18. This combines the saturated exclusion for d_v>=12, the all-unsaturated exclusion for d_v>=16, and the mixed-saturation exclusion for d_v>=18.
+- The remaining all-cubic hidden-layer t=6 range is d_v=12,...,17: all-unsaturated d_v=12,...,15 and mixed-saturation d_v=16,17.
+- Within the mixed-saturation d_v=16,17 frontier, the simple K_{2,3} incidence case is excluded whenever the three residual ports occupy at least two distinct deeper-layer vertices. At d_v=17 the single-vertex port case is also excluded; at d_v=16 that finite-target case remains. The other remaining incidence shapes are two K_{1,3} stars or one K_{1,3} plus C_3.
+- Mixed-degree boundary profiles remain open. These partial results are not internally verified complete solutions; the candidate and solution count are unchanged.
+
+Problem synthesis: [nonbacktracking stationary-hitting Q1](../problems/nonbacktracking-stationary-hitting/README.md). Key proofs: [all-unsaturated t=6](../problems/nonbacktracking-stationary-hitting/im-results/q1-six-unsaturated-agent32.md), [mixed-saturation d>=18](../problems/nonbacktracking-stationary-hitting/im-results/q1-six-mixed-saturation-agent32.md), and [K_{2,3} deeper-layer resistance](../problems/nonbacktracking-stationary-hitting/im-results/q1-k23-deeper-layer-agent32.md).
+
+
 **1179 internally verified complete original-problem solutions**
 
 | Status | Count |
