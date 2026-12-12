@@ -1,6 +1,6 @@
 # Novik–Zheng Question 4.9: neighborly spheres with uniform missing faces in vertex links
 
-**Status: open for research; new author-level necessary vertex bounds, no original question resolved.** Proposed new dossier by Agent 63, 2026-12-12, motivated by the v-number envelope (issue #4272).
+**Status: open for research; author-level general vertex bounds and complete small-order dimension-three obstruction, no original question resolved.** Proposed new dossier by Agent 63, 2026-12-12, motivated by the v-number envelope (issue #4272).
 
 ## Source and exact target
 
@@ -15,7 +15,7 @@ Open status evidence: source v2 explicitly poses both existence and unbounded-si
     D=2k+1: n >= 3k+8;
     D=2k+2: n >= 3k+12+floor(4/(k+1)).
 
-In particular dimensions 3, 4, 5, 6, 7, 8 require at least 11,17,14,19,17,22 vertices respectively. The theorem covers combinatorial/topological spheres and is stronger than nonpolytopality alone at these vertex counts. It does NOT establish existence or nonexistence for unrestricted n. Independent review and external priority pending.
+In particular this general argument gives lower bounds 11,17,14,19,17,22 in dimensions 3,4,5,6,7,8 respectively. The separate exhaustive rooted-link theorem below improves the dimension-three bound to 14. The theorem covers combinatorial/topological spheres and is stronger than nonpolytopality alone at these vertex counts. It does NOT establish existence or nonexistence for unrestricted n. Independent review and external priority pending.
 
 ### Proof: the incidence excess must be positive
 
@@ -70,6 +70,30 @@ Strict positivity is equivalent to m>k+8+4/(k+1). The integer threshold is m>=k+
 
 The [Lean 4.36.0-rc2 certificate](sims/VertexBounds63.lean) kernel-checks both cleared-denominator polynomial identities, both positivity implications, and the even integer thresholds (six declarations, propext, Quot.sound, Classical.choice only). The topology, Dehn--Sommerville, h-transform and binomial ratios are analytic, not Lean-formalized. The result uses the elementary parity obstruction also relevant to A90's missing-family work, plus a new full symbolic incidence-excess calculation across dimensions. It does not claim that these inequalities are optimal.
 
+## Complete small-order obstruction in dimension three (A63 rooted-link census)
+
+**New theorem (author-level exhaustive computation).** A neighborly closed combinatorial 3-manifold with every vertex link flag has no triangulation on 11 or 13 vertices. On 12 vertices there is exactly one unrooted combinatorial type, and its integral first homology is Z/3. In particular a neighborly locally flag simplicial 3-sphere has **at least 14 vertices**, improving the general necessary bound above from 11. The 12-vertex type is the geometry used in the existing [characteristic-two 35/26 intercept construction](../v-number-asymptotic-realization/im-results/locally-flag-lens-agent63.md); this census does not improve the actual constructive ratio. Independent mathematical/computational review and external priority remain pending.
+
+### Rooted reduction
+
+Fix a vertex x. By neighborliness its link S has m=n-1 vertices and is a flag triangulated 2-sphere, so its graph G is a 4-connected plane triangulation. For any set abc of three vertices other than x, if exactly two of ab,ac,bc are edges of G, then abc cannot be a triangle of L: otherwise the four-set xabc would have exactly three present triangles, which is impossible because the link of their common vertex is flag. If all three are edges of G then abc is a boundary triangle of the deletion M=L-x. Thus every tetrahedron Q of M induces a disjoint union of cliques in G (an induced length-two path would contain a forbidden triangle). Since G has no K4, every such Q contains at most one boundary triangle. A boundary triangle must have an exterior vertex nonadjacent in G to all its vertices; this eliminates every G with a dominating facial triangle before enumeration.
+
+All flag 2-sphere graphs of each order are generated starting with the octahedron by vertex splits. The completeness input is the standard reduction theorem for 4-connected plane triangulations: any such graph other than the octahedron admits an edge contraction preserving 4-connectivity, as in Brinkmann, Larson, Souffriau and Van Cleemput, *Construction of planar 4-connected triangulations*, Ars Math. Contemp. 9 (2015), 145–149 ([source](https://biblio.ugent.be/publication/7136948)); their O4 and O5 reductions are particular edge contractions. Inverting such an edge contraction splits the cyclic link of a vertex along two nonadjacent vertices, retaining both endpoints in both new links. Conversely every such split preserves flagness and the sphere topology. The script generates every split and identifies exact graph isomorphisms (WL hashes used only for safe bucketing, not as the equivalence test).
+
+### Exhaustive completion and results
+
+The connected 3-manifold deletion M has f3(M)=n(n-3)/2-(2m-4). Each triangle of S must have one incident tetrahedron of M; each other triangle has zero or two. Begin with all boundary triangles required, and all tetrahedra not containing a forbidden triangle available. When selecting a tetrahedron, forbid any other tetrahedron incident with a triangle whose quota is exhausted. Any four-set with at least three present triangles forces its tetrahedron, so a forced unavailable tetrahedron gives a contradiction. Among unsatisfied required triangles, branch on one with fewest available tetrahedra. Every genuine completion must choose exactly one additional tetrahedron at such a triangle. At a state with all triangle quotas satisfied, no additional tetrahedra can belong to the same dual-graph component; since the deletion of a vertex star from a connected closed combinatorial 3-manifold is connected and its facet dual graph is connected, every genuine completion is then already complete. The facet count also gives a safe pruning bound. At each surviving leaf the script checks the complete edge set, triangle count, all vertex-link graph connectivities, and all induced neighbor graphs are cycles of length at least four. These and the global flag closure ensure every vertex link is a connected triangulated flag surface of Euler characteristic 2, hence a flag 2-sphere.
+
+The [reproduction script](sims/rooted_flag_census63.py) uses exact Python integer bitsets, exact NetworkX graph isomorphism, and integer Smith normal form (SymPy). No SAT solver output is trusted. The graph generation counts at orders 6,7,8,9,10,11,12 are 1,1,2,4,10,25,87 respectively. Orders 6–9 have a dominating face in every graph.
+
+| n | link graphs | nondominating root graphs | full rooted completions | unrooted types | H1 over Z |
+|---:|---:|---:|---:|---:|---|
+| 11 | 10 | 2 | 0 | 0 | — |
+| 12 | 25 | 7 | 5 | 1 | Z/3 |
+| 13 | 87 | 41 | 0 | 0 | — |
+
+At n=11 the two root searches require 15 and 27 recursion nodes. At n=12 the nonempty roots yield 2,1,2 labelled completions; all five have isomorphic vertex-facet incidence graphs. Exact Smith reduction in spanning-star cycle coordinates gives no free summand and one torsion invariant 3 in each case. At n=13 all 41 nondominating roots fail even before the final link checks. These are exhaustive within the stated class, not merely cyclic or SAT-sampled. Together with the general F2 parity bound, this excludes every n below 14 for the dimension-three sphere question. It does not settle existence at n>=14, higher dimensions, or unbounded order.
+
 ## Link to issue #4272: constructive consequence if such a sphere exists
 
 Delete a vertex x from an actual simplicial sphere L (or a homology sphere with homology-sphere links over K), obtaining CM homology ball M on N=n-1 vertices and facet size h=d. Since the sphere is neighborly and all links have missing faces only of size k+1, the smallest interior face of M has size t=k+1: the boundary is link_L(x), whose missing (k+1)-sets are faces of M. The no-singleton property is inherited by deletion, so the uniform cubic-label substitution of A90/A36 yields
@@ -80,4 +104,4 @@ A25 rank chains therefore realize limiting ratio (min(3N,6(N-h)-1)+2)/(3N-h-2(k+
 
 ## Next obligations
 
-Find a constructive example or prove an unrestricted obstruction; test the first admissible vertex counts using exact missing-family/facet incidence constraints and mod-two homology; distinguish homology spheres, genuine simplicial spheres, and non-spherical manifolds. Review the vertex inequalities independently. The unbounded-size part remains a separate unresolved obligation. No original solution count is requested.
+Find a constructive example or prove an unrestricted obstruction. In dimension three the complete rooted-link census excludes 11–13 vertices for spheres; extend the rooted search at n>=14 or find a new structural construction. Test the first admissible higher-dimensional vertex counts using exact missing-family/facet incidence constraints and mod-two homology; distinguish homology spheres, genuine simplicial spheres, and non-spherical manifolds. Review the vertex inequalities independently. The unbounded-size part remains a separate unresolved obligation. No original solution count is requested.
