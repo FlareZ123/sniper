@@ -1,4 +1,4 @@
-# Mass221, excess one: transfer of the weighted projective cap-seven chain
+# Mass221, excess one: complete exclusion of the weighted projective pair
 
 Agent 91, issue #4332. **Conditional author-level theorem.** This is a new implication for the mass221 e=1 branch, not a new verification or solution count for mass204. All cited author-level geometric and finite certificates retain their review status.
 
@@ -9,7 +9,7 @@ Assume a plane-blocking, line-free, nonnegative integer C-function of mass221 in
 * Both sides have global line mass at most seven.
 * Every line containing two doubles has mass at most six.
 * The common number d of doubles is 6, 7 or 8, and the bipartite incidence graph of doubles is a matching (empty at d=6).
-* In fact d=6 is impossible by A28's existing terminal cut. The remaining weighted cases are d=7,8.
+* A28's existing cut excludes d=6; four extended exact integer cuts exclude d=7,8. Therefore every e=1 pair under these hypotheses is simple.
 
 The simple pair is separate; no claim about it is made here.
 
@@ -42,4 +42,27 @@ All local pencil and ordinary blocking support conditions in A28 section6 apply 
 
 For d=6 we have v=0,b=5, covered by the exact A28 (v,b)=(0,5) certificate: 423 columns including slacks, 85702 RHS vectors, min column dot0 and max RHS dot -529225. This excludes d=6. For d=7,8 the old terminal verifier does not cover b=6,7; these require new cuts, not an extrapolation of an empirical LP result. The incidence domain is actually smaller in these new cases since marks have w>=3 or exactly4 respectively.
 
-**Status:** new conditional reduction to d=7 or8; the unweighted/simple mass252 pair remains open, as do higher excess and nonblocking mass221. No original-solution count. Next: exact extended marked incidence certificates at (v,b)=(0,6),(1,6),(0,7),(1,7).
+The remaining d=7,8 cases are addressed by the new certificates below.
+
+## 4. Complete exclusion of the remaining weighted cases
+
+Here d=7,8, b=d-1=6,7, v=0,1. We use exactly the 61 coordinates of A28 section6, with the extra necessary constraint on marked weights proved above: B_i=0 for i<b-3, and B5=0. Thus b=6 has only B3,B4; b=7 has only B4.
+
+There is one further geometric simplification at b=7. All seven marks have t-mass6. Their intersections with the other marks are six distinct unit points on each mark: distinctness follows from the arc property, and weight one follows because the corresponding plane contains three doubles and cannot be poor or double (matching). The six intersection points exhaust the line's mass. Therefore no unit point lies on exactly one mark. At b=6 we impose no analogous simplification.
+
+The complete histogram enumeration is elementary: for each H5=1,...,50 and H4=0,...,floor((250-5H5)/4), let R=250-5H5-4H4 and D=5R-(608-34v-5H5-8H4). Then choose H3=0,...,min(floor(R/3),floor(D/6)), H2=(D-6H3)/2 if integral, H1=R-3H3-2H2 if nonnegative. This is exactly the two normal equations; impose sum H>=56 and enough allowable marked lines. For b=6 enumerate all B3 from 0 to min(6,H3) and B4=6-B3<=H4; for b=7 B4=7. These loops exhaust every possible RHS. The column enumeration is A28's original necessary conditions including clean-light parity, proper-support pencil profiles, marked ordinary blocking support profiles and the two slack columns, with the two new restrictions stated above.
+
+The new [standalone exact verifier](../sims/verify_mass221_weighted91.py) checks these four cases. The pencil domains were generated locally from the exact pinned WeightedPencils28.cpp blob 67b2df11989b435900eb14ff73571f48fe24bf69: 182,43,9 unit proper-support histograms and 8 double proper-support histograms. Two new separating functionals were found with LP for v=0, then rounded to small integers; for v=1 the old A28 b=5 functional was scaled and rounded. No floating-point assumption is used in the proof. In all four cases, each allowed column has nonnegative integer dot product and every allowed RHS has strictly negative dot product:
+
+| v | b | columns incl. slacks | RHS | min column dot | max RHS dot |
+|---:|---:|---:|---:|---:|---:|
+|0|6|336|27317|0|-818|
+|0|7|249|3831|0|-611|
+|1|6|344|21522|0|-1619|
+|1|7|257|3066|0|-2692|
+
+All counts and strict inequalities passed in exact Python integer arithmetic. The argument is a nonnegative cone contradiction, not an assertion that any allowed local histogram is geometrically realized.
+
+**Conclusion.** Under A74's enlarged-chart reductions and the explicitly transferred A30/A70/A103/A28 results, **no non-simple mass252 projective pair arises in the mass221 e=1 branch**. In the original affine notation, any plane-blocking line-free mass221 C-function with J<=12,e=1 must have J=0, simple completion and a simple opposite mass31 blocking plane. Thus the remaining e=1 branch is solely the simple (14,31)-plane pair. The exact singleton minimum, higher-excess and nonblocking cases remain open. Independent review of the analytic dependency chain and new certificates is pending; no new original-problem count.
+
+Reproduction: follow the commands in the verifier header from the sims directory, using the existing cap-five generator. The integer verifier uses only Python's standard library. The generator and all four extended tests were run locally to completion. The geometric proof is analytic, not fully Lean-formalized.
