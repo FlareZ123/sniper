@@ -120,6 +120,20 @@ theorem distinctCompatiblePairTypes_share_one_color :
       (fun pq => decide (commonSupportCount pq.1 pq.2 = 1)) = true := by
   decide
 
+def pairTypeMultiplicity (p q : Pair) : Nat :=
+  if pairTypesCompatible p q then
+    if p = q then
+      if p.1 = p.2 then 1 else 64
+    else if p.1 = p.2 || q.1 = q.2 then 4
+    else 16
+  else 0
+
+def endpointJoinCount : Nat :=
+  (compatiblePairTypes.map (fun pq => pairTypeMultiplicity pq.1 pq.2)).sum
+
+theorem endpointJoinCount_eq_339 : endpointJoinCount = 339 := by
+  decide
+
 def profileOK (pq : Word4 × Word4) : Bool :=
   colors.all (fun c => decide (2 ≤ colorCount pq.1 pq.2 c ∧ colorCount pq.1 pq.2 c ≤ 3))
 
