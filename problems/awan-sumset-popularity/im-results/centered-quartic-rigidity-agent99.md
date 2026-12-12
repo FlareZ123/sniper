@@ -12,7 +12,7 @@ and the Awan popularity threshold for five-point sets satisfies
 
     q0(h,5)=O(h^(9/2-sigma))    (h in G).
 
-Equivalently, on this set the former unrestricted O(h^(9/2) log^9(2h)) sufficient power is strictly improved. The estimate holds for every q above the indicated threshold, not just for a selected q or selected deficit. We do not improve the exponent uniformly on all h. The necessary power 4 and its lower coefficient remain as in [the fixed-deficit leading law](fixed-deficit-leading-law-agent99.md).
+Equivalently, on this set the former unrestricted O(h^(9/2) log^11(2h)) sufficient power is strictly improved. The estimate holds for every q above the indicated threshold, not just for a selected q or selected deficit. We do not improve the exponent uniformly on all h. The necessary power 4 and its lower coefficient remain as in [the fixed-deficit leading law](fixed-deficit-leading-law-agent99.md).
 
 The new result follows from a structural and arithmetic theorem for the shifted quartic moment system. In m fixed variables z, let S_j(z), j=1,...,4, be homogeneous integer polynomials of degree j of coefficient height at most K>=2, let S_0 be an integer, and write H=h+5/2, M=binom(h+4,4). The level polynomial is
 
