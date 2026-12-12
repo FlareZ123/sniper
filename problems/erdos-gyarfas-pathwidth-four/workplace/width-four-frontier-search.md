@@ -40,3 +40,8 @@ For a four-vertex boundary and cutoff (L=14), a crude uncanonicalized universe i
 =168+2184+8736=11088.
 ]
 Two disjoint two-terminal path components add (3\cdot14^2=588) possibilities, and the empty signature adds one, for 11,677 raw signatures before symmetry reduction and graph-realizability constraints. This is only a crude signature-universe count, not a count of reachable automaton states. The state is itself a set of realizable signatures, so naive state enumeration is still potentially enormous; boundary-permutation canonicalization, saturated degree constraints, and sound dominance reductions are essential.
+
+
+## Normalized introduce/forget sequence
+
+A path decomposition of width (p) can be refined to a sequence of single-vertex introduce and forget operations without increasing the maximum bag size. At a cut, let (B) be the introduced vertices that still have a neighbor not yet introduced; then (|B|\leq p). Every earlier neighbor of a newly introduced vertex lies in (B), and a vertex can be forgotten only after all its neighbors have been introduced. Thus the general minimum-degree-three condition is checked by requiring its saturated realized-degree counter to be at least three at forget time. This gives a precise transition system on which the path-forest profile automaton can operate.
