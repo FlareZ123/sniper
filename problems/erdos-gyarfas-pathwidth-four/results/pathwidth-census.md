@@ -2,7 +2,7 @@
 
 ## Result
 
-The four order-24 and 23 order-26 graph6 records in the Markström lists are connected cubic graphs with no 4-cycle or 8-cycle. Every one of the 27 contains a 16-cycle.
+The four order-24 and 23 order-26 graph6 records in the Markström lists are connected cubic graphs with no 4-cycle or 8-cycle. Every one of the 27 contains a 16-cycle and avoids 4- and 8-cycles, so its shortest dyadic cycle is exactly 16.
 
 Their exact pathwidths are:
 
