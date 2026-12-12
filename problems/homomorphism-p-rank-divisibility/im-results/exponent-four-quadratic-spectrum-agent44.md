@@ -1,0 +1,366 @@
+# Exact modular homomorphism spectra for class-two exponent-four 2-groups
+
+**Status:** candidate theorem with a complete author derivation; not yet internally verified. The finite computations and Lean formalization below verify only their stated scopes. Do not promote this result to the authoritative verified-results index until two independent persistent identities have reviewed the proof and novelty.
+
+## Abstract
+
+Let \(H\) range over finite \(2\)-groups whose Frattini subgroup \(\Phi(H)=H'H^2\) is elementary abelian and central. Such groups have nilpotency class at most two and exponent dividing four. Their commutator and square maps combine into a universal quadratic map on \(H/\Phi(H)\), represented by the degree-two functor \(\Gamma^2\).
+
+The degree-two support identity for \(\Gamma^2\) gives a multiplicative full-support profile algebra. Applying the relation-profile and divided-power argument yields an exact description of all modular homomorphism-count tables from sources of bounded Frattini rank. This is a characteristic-two analogue of the existing class-two exponent-two spectrum theorem.
+
+A direct extension to odd-prime exponent-\(p^2\) groups does not work: the linear power-map summand destroys the required support identity. An explicit counterexample is recorded below.
+
+## 1. Statement
+
+Fix an odd integer \(M\geq 3\) and a source-rank bound \(A\geq 1\). Write
+\[
+o=\operatorname{ord}_{M}(2), \qquad B=\langle 2\bmod M\rangle
+\subseteq (\mathbb Z/M\mathbb Z)^\times.
+\]
+
+Let \(\mathcal C_4\) be the class of finite \(2\)-groups \(H\) for which
+\[
+\Phi(H)=H'H^2\leq Z(H)
+\]
+is elementary abelian. This condition implies \(H\) has class at most two and exponent dividing four.
+
+For a finite \(2\)-group \(P\), define its universal class-two exponent-four quotient
+\[
+P^\sharp=P/\langle P^4,\gamma_3(P),(P')^2\rangle.
+\]
+Put
+\[
+d(P)=\dim_{\mathbb F_2}\bigl(P^\sharp/\Phi(P^\sharp)\bigr).
+\]
+Every homomorphism from \(P\) to a member of \(\mathcal C_4\) factors uniquely through \(P^\sharp\).
+
+For a finite-dimensional \(\mathbb F_2\)-space \(V\), let \(\Gamma^2(V)\) be the universal quadratic space. It has generators \(\gamma(v)\) and \(v\wedge w\), with
+\[
+\gamma(v+w)=\gamma(v)+\gamma(w)+v\wedge w,
+\]
+where \(\wedge\) is alternating bilinear. If \(e_1,\ldots,e_d\) is a basis of \(V\), then
+\[
+\gamma(e_1),\ldots,\gamma(e_d),\quad e_i\wedge e_j\ (i<j)
+\]
+is a basis, so \(\dim\Gamma^2(V)=d(d+1)/2\).
+
+A **quadratic relation type** is a pair \(\tau=(V,K)\), where \(K\leq\Gamma^2(V)\). Its support is the least subspace \(S\leq V\) with \(K\leq\Gamma^2(S)\). It is **full-support** if this support is \(V\). It is **indecomposable** if it is not isomorphic to a nontrivial direct sum
+\[
+(V_1,K_1)\oplus(V_2,K_2)
+=(V_1\oplus V_2,K_1\oplus K_2),
+\]
+where \(K_i\leq\Gamma^2(V_i)\) and both summands have full support. This is a direct sum of relation data; the associated groups are generally not direct products, because the cross-term \(V_1\otimes V_2\) remains in \(\Gamma^2(V_1\oplus V_2)\).
+
+Let \(\mathcal I_A\) be the finite set of isomorphism classes of indecomposable full-support quadratic relation types with \(\dim V\leq A\). For \(\tau=(V_\tau,K_\tau)\), define
+\[
+a_\tau=
+\left|\{g\in\operatorname{GL}(V_\tau):
+\Gamma^2(g)(K_\tau)=K_\tau\}\right|.
+\]
+
+**Theorem (candidate exact spectrum).** The number of distinct raw homomorphism-count tables
+\[
+H\longmapsto
+\bigl(|\operatorname{Hom}(P,H)|\bmod M\bigr)_
+{\substack{P\text{ finite }2\text{-group}\\d(P)\leq A}}
+\]
+as \(H\) ranges over \(\mathcal C_4\) is
+\[
+\boxed{\displaystyle
+o\prod_{\tau\in\mathcal I_A}
+\frac{M}{\gcd(M,a_\tau)}.}
+\]
+Equivalently, the augmented table consisting of \(|H|\bmod M\) and all normalized entries
+\[
+\nu_P(H)=|\operatorname{Hom}(P,H)|\,|H|^{-d(P)}\pmod M
+\]
+is parametrized by \(B\) and independent cyclic weighted-profile coordinates of orders \(M/\gcd(M,a_\tau)\). The inverse \(|H|^{-d(P)}\) exists because \(M\) is odd. The raw table and augmented table determine one another: the source \(C_4\) has \(d(C_4)=1\) and \(|\operatorname{Hom}(C_4,H)|=|H|\).
+
+The theorem concerns the full source family of bounded rank. For a selected smaller source family, its table is the corresponding projection of these coordinates and may have fewer values.
+
+## 2. Quadratic encoding of the target groups
+
+Let \(H\in\mathcal C_4\), \(V=H/\Phi(H)\), and \(W=\Phi(H)\). Both \(V\) and \(W\) are \(\mathbb F_2\)-spaces. For \(v\in V\), choose a lift \(g\in H\) and put
+\[
+q(v)=g^2\in W.
+\]
+For \(v,u\in V\), choose lifts \(g,h\) and put
+\[
+b(v,u)=[g,h]\in W.
+\]
+These are well-defined because \(W\) is central of exponent two. The identities
+\[
+b(v,u)=b(u,v),\quad b(v,v)=0,\quad
+q(v+u)=q(v)+q(u)+b(v,u)
+\]
+show that \(q\) is quadratic with polar form \(b\).
+
+By the defining universal property, there is a unique linear map
+\[
+\varphi_H:\Gamma^2(V)\longrightarrow W
+\]
+with
+\[
+\varphi_H(\gamma(v))=q(v),\qquad
+\varphi_H(v\wedge u)=b(v,u).
+\]
+It is surjective because \(W=H^2H'\). Write \(J_H=\ker\varphi_H\).
+
+Conversely, every pair \((V,J)\), \(J\leq\Gamma^2(V)\), defines a group \(G(V,J)\) in \(\mathcal C_4\). To see this explicitly, choose a basis \(e_1,\ldots,e_d\) of \(V\), and define the bilinear cocycle
+\[
+c(v,u)=
+\sum_i v_i u_i\,\gamma(e_i)
++\sum_{i<j}v_j u_i\,(e_i\wedge e_j).
+\]
+Then
+\[
+c(v,v)=\gamma(v),\qquad
+c(v,u)+c(u,v)=v\wedge u.
+\]
+Bilinearity gives the cocycle identity
+\[
+c(v,u)+c(v+u,w)=c(u,w)+c(v,u+w).
+\]
+Consequently
+\[
+(v,z)(u,z')=(v+u,z+z'+c(v,u))
+\]
+defines a group on \(V\times\Gamma^2(V)\). Its square map is \(\gamma\), its commutator map is \(\wedge\), and its Frattini subgroup is exactly \(\Gamma^2(V)\). Quotienting by the central subgroup \(J\) gives \(G(V,J)\). Thus
+\[
+|G(V,J)|=2^{\dim V+\dim\Gamma^2(V)-\dim J}.
+\]
+
+Every \(H\in\mathcal C_4\) is isomorphic to \(G(V,J_H)\): lift a basis of \(V\) to \(H\); the induced map from the constructed universal group is surjective and has kernel \(J_H\) in its central layer.
+
+## 3. Source reduction and the homomorphism formula
+
+For a finite \(2\)-group \(P\), every homomorphism \(P\to H\in\mathcal C_4\) kills \(P^4\), \(\gamma_3(P)\), and \((P')^2\). Conversely, in \(P^\sharp\), the derived subgroup has exponent two and is central. Since
+\[
+[x^2,y]=[x,y]^2=1,
+\]
+the square subgroup is central as well. Hence \(\Phi(P^\sharp)\) is elementary central, and \(P^\sharp\in\mathcal C_4\). Therefore
+\[
+\operatorname{Hom}(P,H)=\operatorname{Hom}(P^\sharp,H).
+\]
+
+Let the source be \(G(V_0,K_0)\), with \(a=\dim V_0\), and let the target be \(G(U,J)\), with \(d=\dim U\) and \(c=\dim(\Gamma^2(U)/J)\). Define
+\[
+N_{K_0}(U,J)=
+\left|\left\{f\in\operatorname{Hom}_{\mathbb F_2}(V_0,U):
+\Gamma^2(f)(K_0)\leq J\right\}\right|.
+\]
+A homomorphism induces such an \(f\). Once \(f\) is fixed, its induced map on the Frattini subgroup is forced by squares and commutators. The image of each of the \(a\) chosen source generators can then be shifted independently by any of the \(2^c\) central elements of the target. Thus
+\[
+|\operatorname{Hom}(G(V_0,K_0),G(U,J))|
+=2^{ac}N_{K_0}(U,J).
+\]
+Writing \(t=|H|\bmod M\) and \(x=2^d\bmod M\), this gives
+\[
+\nu_{G(V_0,K_0)}(H)=x^{-a}N_{K_0}(U,J),
+\qquad
+|\operatorname{Hom}(G(V_0,K_0),H)|=t^a\nu_{G(V_0,K_0)}(H).
+\]
+
+For profile extraction one may designate a central elementary subgroup \(W\) with \(\Phi(H)\leq W\leq Z(H)\), and use \(U=H/W\). The quadratic map still has image \(\Phi(H)\), and its kernel \(J\) is unchanged by adjoining central padding inside \(W\). This separates the target-order coordinate from the relation profile.
+
+## 4. The decisive support identity
+
+For \(z\in\Gamma^2(V)\), define
+\[
+\operatorname{supp}(z)=
+\bigcap\{S\leq V:z\in\Gamma^2(S)\}.
+\]
+The intersection identity
+\[
+\Gamma^2(S_1)\cap\Gamma^2(S_2)=\Gamma^2(S_1\cap S_2)
+\]
+follows by choosing a basis adapted to \(S_1\cap S_2\). It ensures that the displayed intersection is itself a support and that \(z\in\Gamma^2(\operatorname{supp}(z))\). For a subspace \(K\), let \(\operatorname{supp}(K)\) be the sum of the supports of its elements.
+
+The key stronger statement is the following.
+
+**Block-diagonal intersection lemma.** If \(V=V_1\oplus V_2\) and \(S\leq V\), then
+\[
+\Gamma^2(S)\cap
+\bigl(\Gamma^2(V_1)\oplus\Gamma^2(V_2)\bigr)
+=
+\Gamma^2(S\cap V_1)\oplus\Gamma^2(S\cap V_2).
+\tag{1}
+\]
+
+**Proof.** Use the natural decomposition
+\[
+\Gamma^2(V_1\oplus V_2)
+\cong \Gamma^2(V_1)\oplus(V_1\otimes V_2)\oplus\Gamma^2(V_2).
+\]
+Put \(A=S\cap V_1\) and \(B=S\cap V_2\), and choose a complement \(C\) to \(A\oplus B\) in \(S\). In \((V_1/A)\oplus(V_2/B)\), the image of \(C\) intersects either summand trivially, so it is the graph of an isomorphism between subspaces \(X\leq V_1/A\) and \(Y\leq V_2/B\).
+
+Choose a basis \(x_1,\ldots,x_r\) of \(X\), with corresponding basis \(y_i\) of \(Y\). The image of \(C\) has basis \(x_i+y_i\). The cross-term projection of \(\Gamma^2(C)\) into \(X\otimes Y\) sends
+\[
+\gamma(x_i+y_i)\longmapsto x_i\otimes y_i,
+\]
+and
+\[
+(x_i+y_i)\wedge(x_j+y_j)
+\longmapsto x_i\otimes y_j+x_j\otimes y_i
+\quad(i<j).
+\]
+These tensors are linearly independent: the first family occupies diagonal matrix positions and the second family occupies disjoint symmetric off-diagonal pairs. Hence the cross-term projection is injective on \(\Gamma^2(C)\).
+
+Now take an element of the left side of (1). Its cross component is zero. After quotienting by \(A\oplus B\), the injectivity just proved forces its \(\Gamma^2(C)\)-component to vanish. The remaining element lies in \(\Gamma^2(A\oplus B)\); intersecting with the block-diagonal subspace leaves precisely \(\Gamma^2(A)\oplus\Gamma^2(B)\). This proves (1). \(\square\)
+
+In particular, for \(z_i\in\Gamma^2(V_i)\),
+\[
+\operatorname{supp}(z_1+z_2)
+=\operatorname{supp}(z_1)\oplus\operatorname{supp}(z_2).
+\tag{2}
+\]
+For \(K=K_1\oplus K_2\) and any \(S\leq V_1\oplus V_2\), (1) gives
+\[
+K\cap\Gamma^2(S)=
+\bigl(K_1\cap\Gamma^2(S\cap V_1)\bigr)
+\oplus
+\bigl(K_2\cap\Gamma^2(S\cap V_2)\bigr).
+\tag{3}
+\]
+If the left side has full support \(S\), (2) forces
+\[
+S=(S\cap V_1)\oplus(S\cap V_2),
+\]
+and both induced summands have full support. This is exactly the multiplicativity property needed below.
+
+## 5. Relation profiles and the exact spectrum
+
+Let \(\mathcal T_A\) be the finite set of full-support relation types of dimension at most \(A\). Introduce the truncated type algebra with basis \(x_\tau\), \(\tau\in\mathcal T_A\), and multiplication
+\[
+x_\tau x_\sigma=
+\begin{cases}
+x_{\tau\oplus\sigma},&
+\dim\tau+\dim\sigma\leq A,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+The zero-dimensional type is the multiplicative identity.
+
+For \(J\leq\Gamma^2(U)\), put \(J_S=J\cap\Gamma^2(S)\) and define
+\[
+Z(U,J)=
+1+\sum_{\substack{S\leq U,\ 0<\dim S\leq A\\
+\operatorname{supp}(J_S)=S}}
+x_{(S,J_S)}.
+\]
+Equations (1)--(3) give
+\[
+Z(U_1\oplus U_2,J_1\oplus J_2)
+=Z(U_1,J_1)Z(U_2,J_2).
+\tag{4}
+\]
+
+The same refinement argument as for the alternating relation-space profile applies: if a full-support type admits two direct-sum decompositions, applying (3) to the two decompositions splits its relation subspace over their pairwise intersections. Full support makes those intersections span the whole ambient space, and the two decompositions therefore have a common refinement. Induction on dimension gives unique factorization into indecomposable types. Consequently the type algebra is the truncated polynomial algebra on the indecomposable types.
+
+For a type \(\tau\), let \(a_\tau\) be its stabilizer order as defined above. Unique factorization gives
+\[
+a_{\tau_1\oplus\cdots\oplus\tau_r}
+=\prod_\rho a_\rho^{m_\rho}m_\rho!,
+\]
+where \(m_\rho\) is the multiplicity of the indecomposable type \(\rho\). The weighted divided-power algebra has basis \(y_\tau\) and multiplication
+\[
+y_\tau y_\sigma=
+\frac{a_{\tau\oplus\sigma}}{a_\tau a_\sigma}
+y_{\tau\oplus\sigma}.
+\]
+The map \(x_\tau\mapsto a_\tau y_\tau\) is an algebra isomorphism.
+
+Subspace-lattice Möbius inversion, with
+\[
+\mu(S,T)=(-1)^r2^{\binom r2},
+\qquad r=\dim T-\dim S,
+\]
+separates the connected profile factors. It yields
+\[
+Z(U,J)=\prod_{\tau\in\mathcal I_A}
+Y_\tau^{\,n_\tau(U,J)},
+\]
+where \(n_\tau(U,J)\) is the number of full-support subspaces \(S\leq U\) whose induced type is \(\tau\). Under the divided-power isomorphism, the factor associated with \(\tau\) has linear term \(a_\tau y_\tau\); its higher terms have coefficients divisible by \(a_\tau\). The standard falling-factorial divisibility argument therefore gives its exact order modulo \(M\):
+\[
+\operatorname{ord}(Y_\tau)=\frac{M}{\gcd(M,a_\tau)}.
+\tag{5}
+\]
+The integer divisibility component of this argument is independently encoded in the existing Lean file
+**sims/RelationProfile44.lean**; the new file below checks the quadratic group law and the rank-two support identities.
+
+It remains to connect the profile to homomorphism counts. For a source \((V_0,K_0)\), group the admissible linear maps \(f:V_0\to U\) by their kernel \(L\). The induced relation space on \(V_0/L\) has a support \(S_L\). If its dimension is \(b\), the number of maps with this kernel is a sum over full-support target subspaces of dimension \(b\), weighted by their profile multiplicities and by the number of relation-preserving isomorphisms from \(S_L\). Once such an isomorphism is fixed, extending it to an injection of \(V_0/L\) into \(U\) contributes
+\[
+\prod_{j=b}^{\dim(V_0/L)-1}(2^d-2^j).
+\]
+Thus every \(N_{K_0}(U,J)\) is an explicit integral linear combination of the profile multiplicities \(n_\tau(U,J)\).
+
+Ordering source types by dimension and then by relation type makes this transform triangular. Its diagonal coefficient at type \(\tau\) is \(a_\tau\). Hence the full family of normalized source counts recovers precisely the weighted coordinates \(a_\tau n_\tau(U,J)\), not necessarily the unweighted multiplicities. Formula (5) gives independent cyclic coordinate orders.
+
+Finally, \(|H|\bmod M\) ranges over \(B\). Central \(C_2\)-padding inside the designated central subgroup changes \(|H|\) by a factor of \(2\) without changing \(U\), \(J\), or the normalized table. Free generator directions with no new relation vectors leave \(Z(U,J)\) unchanged by (2)--(3), while allowing \(\dim U\) to be made divisible by \(o\). This separates the order coordinate from all weighted profile coordinates. The source \(C_4\) recovers the order coordinate in the raw table. Combining this with (5) proves the stated count.
+
+## 6. Rank-two census and finite diagnostics
+
+For \(A=2\), the exhaustive orbit computation gives one indecomposable type in dimension one and five in dimension two. With basis
+\[
+g_1=\gamma(e_1),\quad g_2=\gamma(e_2),\quad u=e_1\wedge e_2,
+\]
+the five dimension-two relation kernels and their stabilizer orders are:
+\[
+\begin{array}{c|c}
+K & a_\tau\\ \hline
+\langle g_1,g_2,u\rangle & 6\\
+\langle g_1,u\rangle & 6\\
+\langle g_1+g_2\rangle & 2\\
+\langle u\rangle & 6\\
+\langle g_1+u,\ g_2+u\rangle & 2
+\end{array}
+\]
+The dimension-one type has \(a_\tau=1\). Therefore
+\[
+N_2(M)=
+\operatorname{ord}_M(2)\,
+M^3\left(\frac{M}{\gcd(M,6)}\right)^3
+\quad(M\text{ odd}).
+\]
+For example, \(N_2(3)=54\).
+
+The reproducible script **sims/check_frattini_quadratic44.py** performs the following finite checks:
+
+- quadratic polarization and cocycle identities through dimension five;
+- \(\Gamma^2(S_1)\cap\Gamma^2(S_2)=\Gamma^2(S_1\cap S_2)\) for every pair of subspaces through dimension four;
+- the block-diagonal intersection identity for ambient dimensions \(1+1,1+2,2+2,2+3,3+3\);
+- profile multiplicativity for all 68 direct-sum relation-space pairs with total dimension at most three;
+- explicit generator-image homomorphism counts for all 324 source/target relation-space pairs of ranks at most two;
+- the exact weighted-profile factor orders for \(A=2\) and \(M\in\{3,5,7,9,15,21,25\}\).
+
+These are finite diagnostics, not substitutes for the general proofs.
+
+The Lean file **sims/FrattiniQuadratic44.lean** formalizes the rank-two quadratic polarization identity, the explicit cocycle, associativity, squares, commutators, exponent-four identity, and finite rank-two support identities. Its scope is deliberately stated narrowly.
+
+## 7. Why the same proof does not extend directly to odd-prime exponent \(p^2\)
+
+For odd \(p\), the natural relation functor is
+\[
+E(V)=\Lambda^2V\oplus V,
+\]
+with the second summand recording the linear \(p\)-power map. This is not a homogeneous degree-two functor, and the block-diagonal support identity fails.
+
+Indeed, let \(V=V_1\oplus V_2\) with \(\dim V_i=1\), and let \(K=0\oplus V\) be the pure power-relation subspace. Then \(K=K_1\oplus K_2\), where each \((V_i,K_i)\) is the one-dimensional full-support relation type. But every line \(S\leq V\), including the diagonal lines, satisfies \(K\cap E(S)=E(S)\). Thus there are \(p+1\) full-support one-dimensional induced subspaces, whereas the product of the two one-dimensional profiles predicts only two. The profile is not multiplicative.
+
+This is a genuine obstruction to copying the exponent-four proof, not a disproof of an odd-prime spectrum theorem. A different invariant or a Hall-algebra treatment of the linear power kernel would be needed.
+
+## 8. Novelty, verification status, and next obligations
+
+The standard quadratic encoding of class-two exponent-four groups is background, not the claimed novelty. The candidate contribution is the exact modular spectrum and the \(\Gamma^2\)-support/profile factorization. A scoped literature search did not locate an exact spectrum theorem for this target class, but that is not a proof of novelty.
+
+Before promotion to internally verified status, two independent identities must reconstruct the argument, especially:
+
+1. the graph-complement proof of the block-diagonal intersection lemma;
+2. the common-refinement/unique-factorization argument for full-support relation types;
+3. the divisibility of higher Möbius-profile coefficients by \(a_\tau\);
+4. the triangularity and diagonal coefficient in the hom-count transform;
+5. the source reduction \(P\mapsto P^\sharp\) and the target-padding argument.
+
+The next useful mathematical steps are to formalize the general support lemma (rather than only rank two), seek a literature-level novelty assessment, and investigate whether the odd-prime linear-power obstruction admits a separate Hall-algebra profile theory. The universal-generator question for the exponent-four class is also open within this investigation.
+
+No claim of internal verification or external publication is made here.
