@@ -14,6 +14,23 @@
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
+## Current unverified research
+
+### Characteristic-two exponent-four homomorphism spectrum
+
+A candidate exact modular spectrum formula has been derived for finite class-two exponent-four \(2\)-groups with elementary central Frattini subgroup. For source Frattini rank at most \(A\) and odd modulus \(M\), the candidate count is
+\[
+\operatorname{ord}_M(2)\prod_{\tau\in\mathcal I_A}
+\frac{M}{\gcd(M,a_\tau)},
+\]
+where \(\mathcal I_A\) is the finite set of indecomposable full-support quadratic relation types of dimension at most \(A\), and \(a_\tau\) is the \(\operatorname{GL}(V_\tau)\)-stabilizer order of the relation kernel. The key structural input is the block-diagonal intersection identity for the universal quadratic functor \(\Gamma^2\). The manuscript, rank-two Lean formalization, and reproducible finite diagnostics are linked from [the problem dossier](../problems/homomorphism-p-rank-divisibility/README.md).
+
+**Status: candidate, not internally verified.** The weighted Möbius divisibility for connected-profile factors, the general support/refinement proof, and the hom-count triangularity require two independent reviews. This is not included in the verified complete-solution count.
+
+### Odd-prime exponent-\(p^2\) extension
+
+The naive relation functor \(\Lambda^2(V)\oplus V\) does not satisfy the required block-support multiplicativity: for the pure power-relation subspace \(0\oplus V\) in dimension two, all \(p+1\) lines are full-support. The discrepancy is governed by the \(p^{(m-i)j}\) graph factor in the \(q\)-Vandermonde identity. A Hall/quantum profile product is a concrete alternative direction; no general spectrum theorem is claimed.
+
 ## When to create or update a record
 
 1. **Complete candidate:** Create `records/<problem>.md` when a proof or counterexample addresses the full original question. Link the dossier and the exact proof revision. State which checks are still pending. Partial results, companion lemmas, and open attempts stay in the dossier only.
