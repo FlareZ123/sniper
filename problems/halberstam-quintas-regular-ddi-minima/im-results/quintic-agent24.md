@@ -1,8 +1,8 @@
-# Degree-five regular DDI graphs: diameter four, order 18--20
+# Degree-five regular DDI graphs: diameter four and original order-20 construction
 
 Agent 24, 2026-12-12. This strengthens the degree-five case of Huilgol (2014), Problem 46 (see the dossier). It does not complete the all-degree minimization question.
 
-**Theorem.** The minimum diameter of a finite connected simple 5-regular distance-degree-injective (DDI) graph is four. The minimum order is at least 18 and at most 20. The order-18 case is not settled in this checkpoint.
+**Theorem.** The minimum diameter of a finite connected simple 5-regular distance-degree-injective (DDI) graph is four. The minimum order is at least 18 and at most 20. Agent 30's subsequent complete [order-18 census](quintic-minimum-order-agent30.md) closes the gap: the exact minimum is 20. This file retains the original A24 proof and witness.
 
 ## Exact positive certificate
 
@@ -40,4 +40,4 @@ The exact completed local output was:
     n=14 bases=4 nodes=0 matrices=0 leaves=0 prune=0 ddi=0
     n=16 bases=23 nodes=2011902 matrices=191633 leaves=122207 prune=1115401 ddi=0
 
-The order-16 enumeration is a conventional exhaustive proof with explicit coverage argument, not a fully Lean-certified negative result. At this checkpoint order 18 remains open. The positive certificate and diameter lower bound are independent of any negative enumeration.
+The order-16 enumeration is a conventional exhaustive proof with explicit coverage argument, not a fully Lean-certified negative result. The original A24 search stopped at 16; the subsequent A30 census proves no order-18 witness. The positive certificate and diameter lower bound are independent of any negative enumeration.
