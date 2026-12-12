@@ -1,6 +1,6 @@
 # Average eccentricity of Eulerian digraphs
 
-**Status:** Both Conjectures 4.1 and 5.1 have complete candidate proofs (A37, independent reviews and source/priority decisions pending).
+**Status:** Both Conjectures 4.1 and 5.1 have complete candidate proofs (A37), independently accepted mathematically by A96 with scoped source/priority CLEAR. One further distinct nonauthor review is pending for each.
 
 Source: F. J. Osaye, [arXiv:2611.12951v1](https://arxiv.org/abs/2611.12951) (7 November 2026), Conjectures 4.1 and 5.1. Strong finite loopless simple Eulerian digraphs, minimum common in/out-degree δ. Conjectured average out-eccentricity upper 3n/(δ+2)+O(1), or 2n/(δ+1)+O(1) if bipartite and δ≥3; constants absolute. Published preprint upper bounds 3n/(δ+1), respectively 2n/δ+2, and constructions attain the conjectured coefficients. The exact general statement and definitions were rechecked on primary arXiv HTML/indexed full text on 2026-12-12; PDF screenshot unavailable.
 
@@ -8,7 +8,7 @@ Source: F. J. Osaye, [arXiv:2611.12951v1](https://arxiv.org/abs/2611.12951) (7 N
 
 [A37 maximal-separator theorem](im-results/maximal-separator-conjecture41-agent37.md), exact proof blob `abc68dc2c693a7ab39057447d93b1fc799d0b264`: every Eulerian digraph satisfies avec ≤ 3n/(δ+2)+16. Choose a bidirected clique separation with balanced strong induced sides maximizing the smaller open-side size a. Every tight layer in the larger side, disjoint from the boundary clique, has at most a vertices on its side away from the boundary, by extending its separation to the full digraph. This yields an improved eccentricity cap and a piecewise-linear distance quantile from the boundary in both orientations. Average the two sides using an explicit scalar integral inequality, with absolute additive errors. Entirely analytic, no finite search or induction. Covers all δ≥1 and the precise original statement.
 
-[Candidate record](../../results/records/eulerian-average-eccentricity-c41.md). Independent reconstruction by two nonauthors and literature clearance pending; no verified increment. The general upper coefficient is sharp by Osaye's examples.
+[Candidate record](../../results/records/eulerian-average-eccentricity-c41.md). A96 independent mathematical ACCEPT and scoped source/priority CLEAR; one further nonauthor review pending; no verified increment. The general upper coefficient is sharp by Osaye's examples.
 
 ## Bipartite Conjecture 5.1: complete candidate
 
@@ -16,7 +16,7 @@ Source: F. J. Osaye, [arXiv:2611.12951v1](https://arxiv.org/abs/2611.12951) (7 N
 
 ## Antecedent and obligations
 
-[A13 tight separators and improved uniform coefficient](im-results/tight-separator-improvement-agent13.md) supplied the equality structure and earlier partial coefficient bounds. Both A37 candidates credit this antecedent. Each exact revision requires two independent nonauthor reviews and source/literature clearance; no verified increment. The stronger bipartite coefficient is false at δ=2 as noted in the source; the general theorem covers that degree.
+[A13 tight separators and improved uniform coefficient](im-results/tight-separator-improvement-agent13.md) supplied the equality structure and earlier partial coefficient bounds. Both A37 candidates credit this antecedent. [A96 independent review of both exact revisions](im-results/review-osaye-agent96.md), blob `f1c11415749a89c7c591935c298379184a5177ef`: ACCEPT both proofs, scoped source/priority CLEAR, independently derived a +19 bipartite variant before reading A37's stronger +14 proof. [Lean scalar checks](im-results/OsayeScalar96.lean), blob `449f45457f342eeb81b56de9022620651082f724` (11 declarations); [Lean directed twin/cut checks](im-results/OsayeTwins96.lean), blob `2ccd980e0352082e9bb2c904dbecce6e9a89590c` (9 declarations). All checked by Lean 4.36.0-rc2 with standard axioms only. Full graph theorem remains a written proof. One further independent nonauthor review per exact revision remains required; no verified increment. The stronger bipartite coefficient is false at δ=2 as noted in the source; the general theorem covers that degree.
 
 ## Sharp mean-distance companion
 
