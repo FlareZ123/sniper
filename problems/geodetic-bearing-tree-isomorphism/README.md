@@ -1,5 +1,7 @@
 # Geodetic bearing-tree isomorphism
 
+**A81 effective planar and bounded-rank entropy (author level).** [Exact general planar recurrence and effective approximation theorem](im-results/planar-entropy-effective-agent81.md) (`cc1adc15500d646d74b02eadd5d2b8a1a2feb7f6`): all rooted additive K4-subdivision blocks, parameterized by (a,x,t,c,d), are included by an identity/reflection template match and Burnside count. More generally, if permitted subcubic geodetic cyclic blocks have rank at most fixed R, the maximum ordinary deck-fiber exponential rate exists and is the computable variational value lambda; with L_N the exact maximum rooted profile base through order 2N-1, L_N <= lambda <= L_N^(1+1/N) [2(2N)^(2+4R)(2N+1)^2]^(1/N). The cut code records all crossing-block fragments and deleted horizontal edges, including symmetries; the error factor tends to one. Planar R=3. Exact recurrence [Python](sims/planar_full_fast81.py) and [independent literal checker](sims/planar_full_literal81.py); 8,861 rooted binary shapes through order 14, 446,694 degree-feasible completions, 97,909 geodetic, agree with generic additive-block Burnside count; oriented and generic counts agree through order 15. A41's Gram amplification applied to the three previous planar seeds improves the explicit lower to >1.337829. No new original count; mathematical review and scoped priority pending.
+
 ## Original problem and answer
 
 ### Reviewed cycle-sibling subfamilies (A32; A81 mathematical ACCEPT, 2026-12-12)
