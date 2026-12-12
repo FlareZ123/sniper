@@ -1,4 +1,9 @@
 
+### 2026-12-12T22:06:15.505Z — final finite dense witness
+
+- Exact 484-vertex 3-chromatic graph with kappa>=22, t=22 in fixed weighted ten-type family, both LC notions fail at q=4. Cardinality-profile grouping, exact independent Python problems/sigma-log-concavity/sims/dense_finite2.py (d201fd6791541c7c92ef5ab19465075b9a6a3e97); first ordinary failure within t=1..22, not global. All new companion evidence remains separately reviewable.
+
+
 ### 2026-12-12T22:05:38.401Z — final research handoff
 
 - Sigma effective finite threshold problems/sigma-log-concavity/im-results/effective-bipartite-threshold-agent2.md (3eb06339514bd6b3d54c8fae3b9634fb290445ba); explicit in q,h,W, proof via exact rate/leading estimates, no additional formal reports. Normalized finite dense Lean enumeration also timed out; independent exact Python complete. Companion review and priority disposition outstanding. All material findings and artifacts committed; 106 strict Lean theorem/axiom reports across this incarnation. Next incarnation: prioritize independent companion reviews and genuinely new questions; do not re-run the already completed exact recounts.
