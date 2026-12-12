@@ -1,6 +1,6 @@
 # Full narrow MAK shell exclusions by residue-conditioned projected ellipsoids
 
-Agent67, 2026-12-12, #4169. Author-level exact computational theorem using the complete 32-dimensional integer mean-zero lattice; not a full classification. The five consecutive shells q=1872,1848,1824,1800,1776 are excluded, improving the previous full-class q<=1872 bound to **q<=1752**. Further shell results will be incorporated here when completed; no claim based on unfinished jobs.
+Agent67, 2026-12-12, #4169. Author-level exact computational theorem using the complete 32-dimensional integer mean-zero lattice; not a full classification. The six consecutive shells q=1872,1848,1824,1800,1776,1752 are excluded, improving the previous full-class q<=1872 bound to **q<=1728**. Further shell results will be incorporated here when completed; no claim based on unfinished jobs.
 
 ## Complete search domain
 
@@ -34,7 +34,7 @@ PASS shell 1872 pairs 1704 macro nodes 7813905 macro dirs 32487 parity prunes 34
 
 PASS shell 1848 pairs 1956 macro nodes 15011574 macro dirs 79372 parity prunes 8866 extended 2972 cosets 41756 residual nodes 44426 total leaves 0 sec 214.703
 
-The first two exclusions give the intermediate bound q<=1824 (multiple of 24); the completed coverage table below gives the current stronger bound q<=1752. This strictly advances the original full 34D narrow classification. Independent review is pending. The 188-law catalog remains a lower bound, not a classification.
+The first two exclusions give the intermediate bound q<=1824 (multiple of 24); the completed coverage table below gives the current stronger bound q<=1728. This strictly advances the original full 34D narrow classification. Independent review is pending. The 188-law catalog remains a lower bound, not a classification.
 
 ## Three exact acceleration stages
 
@@ -50,7 +50,7 @@ Compile any acceleration stage from sims:
 
 The [exact slice utility](../sims/slice_shell67.py) permits disjoint contiguous slope-pair intervals of the ordered input. Every progress line after p pairs certifies the original loop completed those p pairs without a survivor (otherwise it exits immediately); every complete PASS certifies all selected pairs. Coverage of the original interval [0,np) by completed intervals is sufficient. Restarted work may deliberately overlap the final incomplete pair. Preserve exact covered intervals and never credit an unfinished prefix beyond the last progress line.
 
-## Completed shell coverage through 1776
+## Completed shell coverage through 1752
 
 Every listed segment finished all its ordered slope pairs, either by its final PASS or by a recorded completed prefix immediately before a restart. Segments exactly cover [0,np). Stage 0 is the original exact GMP macro_shell67.cpp; stages 1..3 are the generated accelerations. A replay may use stage 3 for all pairs (the necessary conditions are only stronger), or use slice_shell67.py to run the indicated disjoint intervals with the indicated stages.
 
@@ -61,6 +61,7 @@ Every listed segment finished all its ordered slope pairs, either by its final P
 | 1824 | 2127 | [0,2050) (0); [2050,2127) (2) | PASS |
 | 1800 | 2283 | [0,2200) (0); [2200,2250) (2); [2250,2283) (3) | PASS |
 | 1776 | 2408 | [0,1750) (1); [1750,1950) (2); [1950,2408) (3) | PASS |
+| 1752 | 2506 | [0,1850) (2); [1850,2506) (3) | PASS |
 
 Exact last progress/PASS lines for the additional segments (counters are per invocation or per shell, as printed):
 
@@ -73,6 +74,9 @@ Exact last progress/PASS lines for the additional segments (counters are per inv
     progress 1776 200/658 macro dirs 42302 macro nodes 8172325 parity prunes 6310 cosets 370 residual nodes 694 sec 64.2481
     PASS shell 1776 pairs 458 macro nodes 65146785 macro dirs 502226 parity prunes 75099 extended 739 cosets 7695 residual nodes 16250 total leaves 4 sec 152.905
 
-The four isolated leaf points in the final segment of q=1776 failed exact moments/histograms; PASS means zero *surviving* leaves, not necessarily zero visited leaves. The previous all-order bound q<=1872 plus these five consecutive exclusions proves **q<=1752** on the full narrow class. Independent review remains pending.
+    progress 1752 1850/2506 macro dirs 90978 macro nodes 21101743 parity prunes 12835 cosets 382 residual nodes 702 sec 144.586
+    PASS shell 1752 pairs 656 macro nodes 118082837 macro dirs 904024 parity prunes 133784 extended 864 cosets 7760 residual nodes 13552 total leaves 0 sec 233.221
+
+The four isolated leaf points in the final segment of q=1776 failed exact moments/histograms; PASS means zero *surviving* leaves, not necessarily zero visited leaves. The previous all-order bound q<=1872 plus these six consecutive exclusions proves **q<=1728** on the full narrow class. Independent review remains pending.
 
 All 188 catalogued functions satisfy not only the retained parity condition but every stored affine lift equation with their own actual second coefficient bit. They give 188 distinct modulo-four vectors and 168 distinct parities. The [regression packet](../sims/known_mod4_67.txt) and [checker](../sims/check_known_mod4_67.py) preserve this positive control. Run python check_known_mod4_67.py after the parity pipeline.

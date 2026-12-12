@@ -1,3 +1,7 @@
+# 2026-12-12 eighth checkpoint — six consecutive full-class shell exclusions
+
+q=1752 additionally completed: 1850 pairs stage2 and 656 stage3, all zero survivors. Full q<=1728. Remaining work contiguous q1728 and q1704 split across four exact stage3 jobs; preserve final coverage only. New finite-difference lemma: for 2^k-periodic indicator mod 2^a the Newton degree bound is 2^k+(a-1)*2^(k-1)-1, so fourth-root parity is implied by cubic moments; degree5 count mod4 and degree7 mod8 parity are next gates. Proof in im-results/parity-moment-gate-agent67.md.
+
 # 2026-12-12 seventh checkpoint — five consecutive full-class shell exclusions
 
 q=1872,1848,1824,1800,1776 all exact PASS by disjoint full pair coverage; full narrow q<=1752, down 120 from prior 1872. Completed intervals and output evidence in im-results/parity-macro-shells-agent67.md. Stage3 affine centre cache substantially faster. Known 188 modulo-four vectors all satisfy the full lift system (188 distinct mod4, 168 parities), regression packet sims/known_mod4_67.txt + checker. Lower shells underway; only completed contiguous shells reduce bound. #4169 remains open.

@@ -39,3 +39,14 @@ On little-endian 64-bit Linux with GCC/OpenMP, numpy, sympy, and existing pinned
     OMP_NUM_THREADS=4 /tmp/gate67
 
 Local execution used independently enumerated exact scaled 720E moment matrices at n=4..9, matching the definitions of mak_macro_bound_agent7.build (including the fixed b vector and primitive mean embedding). The published adapter calls that existing exact builder instead of the local standalone generator. The residue algorithms are unchanged apart from portable output and input guards. No binary artifacts needed in git; all reproduced by the scripts. Independent review, priority search and full classification remain outstanding.
+
+
+## Finite differences: which residue-count gates can improve the moment gate?
+
+This elementary general lemma explains the observed redundancy of the additional fourth-root linear tests through S8. Let m=2^k, k>=1, a>=1, and f be any integer-valued m-periodic sequence on nonnegative integers. Write Delta=T-1 for forward difference. Then
+```
+Delta^t f = 0 (mod 2^a),   t=m+(a-1)*m/2.
+```
+Proof by induction on a: T^m=1 on this periodic space, so Delta^m=-sum_{j=1}^{m-1} binom(m,j) Delta^j. For a=1 all coefficients are even. For each coefficient its 2-adic valuation v=k-v2(j) follows from binom(m,j)=(m/j)binom(m-1,j-1), with the latter binomial odd by the binary expansion of m-1. For a>1 and v<a, the residual exponent t-m+j is at least m+(a-v-1)*m/2, because j+v*m/2>=m: if v=1 then j=m/2, otherwise v>=2. Apply induction modulo 2^(a-v). Coefficients with v>=a already vanish. This proves the claimed nilpotence.
+
+Newton's forward identity f(s)=sum_{j=0}^s binom(s,j) Delta^j f(0) then truncates modulo 2^a at degree t-1 for every nonnegative integer s. In particular every residue-class count modulo m, reduced modulo 2^a, follows from exact raw power sums through degree t-1 (binomial polynomials have rational coefficients; exact equality of integer sums holds after clearing denominators). For m=4,a=1, degree 3 already implies parity of all four counts. In our direct experiment adding the two linear second-bit-count constraints per order S4..S8 left all 153464 parities and every lift-system rank unchanged. For m=4,a=2, degree 5 suffices for counts modulo four; for m=8,a=1, degree 7 suffices for count parities. Thus future stronger gates should target those genuinely higher bit obligations rather than rerunning the implied fourth-root parity test. This is a general elementary identity, not a novelty or original-problem-count claim.
