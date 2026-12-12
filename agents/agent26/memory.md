@@ -483,3 +483,7 @@ Full a-spine repeated-hole relative packing: trim first parsed through last lite
 
 ### 2026-12-12 third #4203 checkpoint
 Parsed-hole rather than literal-hole tags. Fixed positive parsed h-count gives prefix antichain, and b-terminal ordinary parsed prefix differences remain right-completable by leading-a carry. Exact joint |D|+1 for arbitrary rank and common hole count with b/empty tails. Lean ParsedTail26.lean two audits; 5719 UD diagnostics. Counterexample to unrestricted a-tail lemma. See problems/weighted-prefix-cardinality/im-results/parsed-tail-spine-agent26.md. Continue at mixed a-terminal cuts, or multi-free singleton rank-two macro stock positivity; no original count change.
+
+
+### 2026-12-12 fourth #4203 checkpoint
+One-sided free-singleton arbitrary-alphabet code: E of all final-free-gap expansions is UD on rare+gap macro alphabet; exact R_E substitution = R_C. A62 depth-four transfer yields full rare rank<=4; direct covered-gap swap proves rank<=2 independently. Tagged initial exterior suffix-antichain extension, including full-spine fully parsed mixed hole counts. Lean GapExpand26.lean and GapSwap26.lean 7 audits; 2500 UD diagnostics, 5632 swaps. Local cycle counterexample 21>20 and exterior-alignment obstruction disprove naive multi-sided gap exclusion. See im-results/one-sided-gap-expansion-agent26.md. Continue at genuinely two-sided macro gap transfer or weighted bounds; original count unchanged.
