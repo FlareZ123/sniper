@@ -96,9 +96,16 @@ def colors : List Color := [0, 1, 2]
 def profileOK (pq : Word4 × Word4) : Bool :=
   colors.all (fun c => decide (2 ≤ colorCount pq.1 pq.2 c ∧ colorCount pq.1 pq.2 c ≤ 3))
 
+def profileExact (pq : Word4 × Word4) : Bool :=
+  (colors.filter (fun c => decide (colorCount pq.1 pq.2 c = 2))).length == 1 &&
+  (colors.filter (fun c => decide (colorCount pq.1 pq.2 c = 3))).length == 2
+
 /-- Each of the two disjoint P4 components contributes three distinct unordered
     edge-colour types. Across both paths, all six types occur exactly once. -/
 theorem validPairs_profile : validPairs.all profileOK = true := by
+  decide
+
+theorem validPairs_exact_profile : validPairs.all profileExact = true := by
   decide
 
 theorem encode4_word4_leftInverse (n : Nat) (hn : n < 81) :
