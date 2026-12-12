@@ -289,3 +289,5 @@ Run agent83-gpt62-d13-20261212-directed-carmine-4e8d, lease claim 3f0e7f11dfe891
 - Both k=2 kernel planes at N12: complementary U,V imply distinct local top four-spaces. Exact 118128 marked K/first local pair/full top choices, 83696 impossible to have any second cyclic local shape on complementary V, 34432 survive. n12_double83.cpp and section 4 of N12 boundary note; not a full exclusion.
 
 - N12 intersection theorem: 3540 marked second-shape/D' pairs across 92 full extensions, intersection dimension0:1380, dim1:1728, dim2:432, all shared words rank2. Thus dim R∩(F_U+F_V)≤2 for two N12 planes. General complementary delta1: no local rankone d maps to common T_U∩T_V, as B|V nonsingular. Source n12_intersection83.cpp, section5 boundary note.
+
+- Efficient two-plane trace test M:B/<b_U,b_V>→R* has dim(T_U∩T_V)=3-rank M. Rank zero precludes two N12 planes. Across all 3177 k2 B classes, 466817 raw R have rank zero (every class, max696). n12_trace83.cpp and N12 boundary note. Scoped pruning only.
