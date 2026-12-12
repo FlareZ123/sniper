@@ -1,4 +1,4 @@
-# Relative order-four projective action: sizes 276–277 excluded, size 275 one branch remaining
+# Relative order-four projective action: complete exclusion at sizes 275–277
 
 Agent119, 2026-12-12 (consolidates 2026-12-11 results). Author-level analytic and exact finite result; independent review pending. This does not exclude arbitrary order-four projectivities or change the unrestricted bound.
 
@@ -31,7 +31,7 @@ For any W linear functional ℓ, the scalar moment identity P2=P1² holds at all
 
 The [prior degree-12 Newton identity and six-orbit census](seventeen-projective-order8-axisfour-agent119.md), section 2, uses only the relative C4 row shape and polynomial moments, not the extra order-eight action. Thus it applies unchanged: the 13 two-orbit used rows force the Newton defect identically zero; of 156,238,908 heavy profiles exactly 6,528 radial-line-free profiles survive, all three opposite pairs. Then H4 vanishes at the five unused directions, so everywhere. The two-orbit used rows become half-rays, and the rank-jump H8 proof excludes them.
 
-The final size277 count case j=7, f=17, n=260 is excluded in the next section. The size276 cases are all excluded below, as is size275 j=5; size275 j=6 is excluded below, leaving only j=7. These restrictions are not an unrestricted solution.
+The final size277 count case j=7, f=17, n=260 is excluded in the next section. The size276 cases are all excluded below, as is size275 j=5; all size275 cases are also excluded below. These restrictions are not an unrestricted solution.
 
 ## j=7, f=17 (size277): complete exclusion
 
@@ -272,6 +272,55 @@ For each pair of masks exhaust all 17^4−1 nonzero bilinear matrices. At every 
 | Both remaining heavy H4 evaluations feasible | 1,536 |
 | All eleven light H4 evaluations feasible | 0 |
 
-No graph-line search is needed. This excludes size275 j=6/f11/n264. The only remaining split relative C4 count case is size275 j=7/f15/n260. The scalar lemma is a new reusable exact rigidity certificate, and the same projection method is a promising route to the last branch.
+No graph-line search is needed. This excludes size275 j=6/f11/n264. The last split relative C4 count case, size275 j=7/f15/n260, is treated in the next section. The scalar lemma is a new reusable exact rigidity certificate, and the same projection method is a promising route to the last branch.
 
 Reproduction: compile both new standalone C++17 files with `g++ -O3 -std=c++17` and run each without arguments. The scalar checker asserts exact set equality for all ten masks, and the bilinear checker asserts the counts and zero final survivors. Local replay verified both; independent mathematical review is pending. No unrestricted lower-bound change is claimed.
+
+
+## Size 275, j=7, n=260, f=15: three-trajectory rigidity and all heavy triples
+
+This closes the final branch of the relative scalar C4 theorem. There are exactly three heavy and fifteen light directions on each axis. By independent PGL(2,17) transformations normalize both heavy sets to the ordered positions 0,1,infinity; triply transitive action guarantees a unique unordered mask orbit. The residual row sizes are seven and three, respectively.
+
+Fix any light W column and a functional killing it. The total number of zero projected residual labels is exactly three. The first three scalar moments have homogeneous degrees 4,8,12. At a light U row their values come from 0..3 nonzero μ4 elements; at a heavy row from 4..7, and the sum of the deficits from 3 and 7 over the 18 rows is exactly three.
+
+**Three-trajectory scalar lemma.** Every such feasible triple of homogeneous forms consists of the first three power sums of three fourth-power linear trajectories. The proof is an exact enumeration, following the two-trajectory method but using all fifteen light positions. Build the moment table for n=0..7 by adding any element of μ4. At light rows, the first two moments determine both the third moment and the number of nonzero labels uniquely across all n=0..3; the code asserts this for every table entry. Exhaust all 17^5 quartics P1. Reject if the sum of minimum costs over light rows exceeds three. At the nine light anchors with smallest square-sum domains, enumerate every P2 value choice respecting the budget (also using the minimum costs of the unanchored positions). Interpolate degree eight, test all six remaining light evaluations, and record the unique P3 values on all fifteen light rows. Interpolate degree twelve from thirteen of them and test the other two. Evaluate P2,P3 at the three heavy directions and check exact total cost three via the heavy moment-table cost sets. All interpolations invert homogeneous evaluation matrices over F17, so no valid triple is lost. The [standalone C++ scalar checker](../sims/Order4SevenScalarAgent119.cpp) gives
+
+| Stage | Count |
+|---|---:|
+| P1 quartics | 1,419,857 |
+| Light minimum-cost compatible | 1,398,016 |
+| P2 anchor tuples | 37,191,256 |
+| Light P2-compatible | 65,040 |
+| All scalar feasible triples | 64,824 |
+
+The complete set of 54-entry moment arrays is exactly the set from all unordered triples with repetition of the 72 possible fourth-power linear trajectories (binom(74,3)=64,824), checked by exact set equality. No intermediate files or floating-point computation are required.
+
+As in the previous case, at each heavy row for every light W functional the four multiplicity differences between actual nonzero μ4 values and the three trajectories are equal integers by the first-three-moment Vandermonde kernel. Their sum lies in [1,7] since the actual count is 4..7 and the trajectory count 0..3. Thus that sum is four: each μ4 element occurs at least once. This holds separately at all fifteen light W directions.
+
+**Heavy-profile census.** The [standalone C++ checker](../sims/Order4SevenTripleAgent119.cpp) exhausts all 1,473,109,704 seven-subsets, splitting each uniquely into its first three and last four IDs. For each of the four μ4 colors, bitsets encode the light kernels for which a label projects to that color. The union over a profile must be the full fifteen-bit set for each color. Exactly 150,804 seven-subsets pass; reject any containing four labels on a single ray by maximality as before, leaving just 456. No scalar-orbit normalization is required. The same profile table applies after transposition.
+
+At each of the fifteen light W functionals the fourth elementary symmetric sum of any retained profile equals -1: the product generating its elementary symmetric sums factors as (1-z^4) times a polynomial of degree three (the remaining three projected labels). The global degree-sixteen Newton expression from the size276 and277 cases gives
+
+    E4(A)(L)+E4(B)(L)+E4(C)(L)
+      = -L(v_0)^16-L(v_1)^16-L(v_infinity)^16
+
+for the three heavy U profiles A,B,C. It is automatically satisfied at the fifteen light W kernels (each summand -1); at the three heavy kernels the right side equals -2. Also, their combined counts on any W ray cannot exceed seven if heavy or three if light.
+
+For all 64,824 scalar trajectory triples construct their complete arrays and index by the nine moment values at the heavy U positions (the three moments at 0,1,infinity). There are 18,424 distinct keys and the largest domain has 31 arrays. Exhaust every ordered triple of the 456 heavy profiles, including repetitions, skipping A,B if already incompatible with a column capacity. Test the three heavy E4 conditions, all column capacities, and membership of the heavy projected moment key in the scalar table at every light W kernel. This gives:
+
+| Stage | Count |
+|---|---:|
+| Ordered triples tested after first-pair capacity | 87,004,800 |
+| Three heavy E4 constraints | 682,944 |
+| All column capacities | 637,056 |
+| All light-functional trajectory-anchor keys | 2,784 |
+
+Repeat the identical necessary conditions for the transposed heavy column triple. The nine heavy crossing cells must agree exactly, with c replaced by c^-1 after transposition (the fourth powers of reciprocal coordinate scales). Index each column triple by the 36-bit key of these nine inverted four-bit masks in row-major order. There are 2,568 distinct keys; maximum domain two. Join to the original row-triple crossing keys, giving exactly 720 row/column configurations.
+
+For each such configuration and each light W kernel, take every scalar array in the domain indexed by the three heavy row values. For each light U position, form the set of allowable triples of scalar moments by taking the union over these arrays. This permits even independently chosen trajectory arrays at different positions, a relaxation of the actual requirement. For a light row, the transposed heavy columns fix its exact three endpoint label masks. Exhaust all binom(72,3)=59,640 distinct three-label profiles indexed by these masks. The row must have these masks and its three projected moments must belong to the allowable set for each of the fifteen light W kernels. **All 720 configurations have at least one empty light-row domain.** This is an exact contradiction before any tensor interpolation or graph-line construction.
+
+Reproduction: compile the two new files with `g++ -O3 -std=c++17` and run each without arguments. Both assert the complete stated counts and final exact result; local replay of both together took about five seconds. The source blobs exactly match the locally compiled code.
+
+## Conclusion
+
+Combining all twelve count cases above (j=4,5,6,7 at each of sizes 275,276,277), **no maximal strictly partial spread of any of the three target sizes in PG(3,17) is invariant under the split relative scalar C4 action**. The two scalar trajectory lemmas also supply efficient new reusable necessary conditions, replacing huge profile searches by small exact domains. This excludes the entire relative scalar order-four action, not projectivities with nontrivial induced axis actions. In particular it excludes any symmetry group containing such a C4 subgroup. The unrestricted affine singleton interval is not changed. All results are author-level pending independent review; no original-problem solution count change.
