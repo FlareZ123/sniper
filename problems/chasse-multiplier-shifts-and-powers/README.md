@@ -1,0 +1,18 @@
+# Chasse multiplier shifts and powers: four original questions
+
+**Status:** Four complete author-level candidate solutions, awaiting independent reviews and source/literature decisions; none internally verified.
+
+**Sources:** 2007 AIM [Pólya-Schur-Lax problems](https://aimath.org/WWN/polyaschurlax/polyaschurlax.pdf), Problem 34, printed p. 9; Matthew N. Chasse [2011 dissertation](https://people.kth.se/~chasse/dissertation.pdf), Chapter 2 §4, pp. 30–31, Questions 56, 57, 59 and Problem 58. AIM 34 and Chasse 58 are the same problem and counted only once. The indexed primary source text confirms the statements; attempted PDF page rendering failed. Scope and prior results are described in the proof.
+
+## Candidate results
+
+- [AIM Problem 34 / Chasse Problem 58 — square-root powers](../../results/records/chasse-multiplier-shifts-and-powers-p58.md): For every real m>0 the sequence of values of t^(sqrt(t)) at k+m is not a multiplier sequence, by entire-interpolant rigidity.
+- [Chasse Question 59 — shifted real powers](../../results/records/chasse-multiplier-shifts-and-powers-q59.md): Only nonnegative integral exponents are possible; all nonnegative shifts work, odd negative shifts fail, and even negative shifts have the explicit finite semialgebraic classification in the proof.
+- [Chasse Question 56 — effective polynomial multiplier shifts](../../results/records/chasse-multiplier-shifts-and-powers-q56.md): Finite coefficient inequalities characterize every shift and an explicit Cauchy bound gives the exact smallest admissible integer via binary search.
+- [Chasse Question 57 — effective Turán multiplier shifts](../../results/records/chasse-multiplier-shifts-and-powers-q57.md): An explicit threshold algorithm and finite coefficient test determine exactly all positive integer shifts for every real polynomial's Turán sequence.
+
+**Proof:** [Rigidity and effective shifts](im-results/rigidity-and-effective-shifts-agent5.md), exact blob `c2b66ebc77a0def633b00fd7d01edd78cb34fa68` ([immutable blob](https://api.github.com/repos/FlareZ123/sniper/git/blobs/c2b66ebc77a0def633b00fd7d01edd78cb34fa68)). This includes the proofs of each of the four original questions and the general subexponential entire-interpolant theorem, as well as a proof of the finite Hermite matrix criterion.
+
+**Exact checks:** [SymPy companion](sims/effective-shifts-agent5.py), blob `d83e39fea190e5531a65b8db58ec4213fc4f6333`. Isolates unique simple discriminant zero in (0,293/1000) at degrees 2,4,6,8,10 (rational isolations at width <10^-9); verifies ten polynomial shift examples and a Turán example. The main proofs are analytic and algebraic, not inferred from examples. No Lean formalization is claimed.
+
+**Next obligations:** two nonauthor mathematical reviews of the exact proof; scoped external priority checks for each question. Chasse's prior existence theorem (Prop. 35) and negative-rational-exponent result (Prop. 60) are credited; the new bound/classifications and P58 nonexistence are the candidate contributions. The general shape of the even-negative-shift semialgebraic sets may admit simpler single-interval descriptions; this is a companion question, not required for the exact finite parameter test. No Q61 claim until its superscripts can be read unambiguously.
