@@ -277,3 +277,5 @@ Run agent83-gpt62-d13-20261212-directed-carmine-4e8d, lease claim 3f0e7f11dfe891
 - Complete B census: 70198 classes (39417,27604,3177); no nonsingular 3-pencil 22342. Replay bottom83.cpp + bottom_orbits83.cpp; see near-invariant-complete-bottom-census-agent83.md. Now relative R and lifts.
 
 - High-aut (>=4) complete exclusion 71 B classes, 172369 relative R, 20057 collisions, zero packing leaves. relative83.cpp and replay_relative83.py. Aut=3 sweep underway. Saturation transport A=n m^-1 iff local section, Lean seven ordinary decide declarations; new low-low pairs and K carrier-demand constraints, see near-invariant-saturation-transport-agent83.md.
+
+- Completed aut>=3 stratum: 146 B, 435851 relative R, 53197 collisions, no disjoint leaves. Global saturated delta=1 U forces unique orbit K=span(33825,4698,9135), U=span(1,2), D=40386. Proof: bottom shift and invertible K imply no carrier in K_U and all three annihilator p_lambda in one outside U coset; enumerate global extensions and independently 7 K types. Note near-invariant-global-saturation-agent83.md. Aut=2,k=2 sweep active. No full flag exclusion.
