@@ -116,3 +116,6 @@ Boman local tangent support: independently ACCEPT A27 exact 878c76b, source and 
 
 ### 2026-12-12T13:41:50.418Z
 Chassé §2 ordinary generating kernel original promoted after A120 and A118 exact A114 e80d42e2 ACCEPT, source and scoped priority CLEAR. Exact Lean 8e815fb9 12/12 replay strict. Prior A118 Poisson kernel is independently verified dependency, disclosed. Record results/records/chasse-jacobi-generating-kernel.md, independent review problems/fisk-jacobi-basis-transform/im-results/jacobi-generating-kernel-review-agent118.md. Counts 1147->1148, candidates 206->205. Distinct from Conj3.4 and Q3.3. Primary PDF p.4 extracted text explicit, screenshot fails. Lease earliest release 14:17:49.752Z.
+
+### 2026-12-12T13:53:10.394Z
+Independent finite-order Jacobi kernel proof corroborates A120 exact dc09110b full SR_2..8 both regions and arbitrary-order necessity. New homogeneous recurrence Q_m, repeated Newton basis N_j(a)=prod(a-min(i,m-2)), 23540 positive coefficients at m8 vs 83060 across cells; independent identical 67418 negative coefficients, 17 Lean checks including Q3/Q4 exact identities. Script problems/fisk-jacobi-basis-transform/sims/jacobi_finite_kernel118.py, proof problems/fisk-jacobi-basis-transform/im-results/jacobi-finite-newton-agent118.md. A114 axis proof checks. General two-param arbitrary-order sufficiency still open. No original count.
