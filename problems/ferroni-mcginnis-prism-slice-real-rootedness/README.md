@@ -1,5 +1,17 @@
 # Prism-slice Ehrhart real-rootedness — Ferroni–McGinnis Conjecture 5.12
 
+## Current status (2026-12-12)
+
+**Candidate solution for the fixed case (k=5); independent verification pending.** A self-contained proof for every positive integral capacity vector is at `im-results/k5-candidate-proof.md`. It covers all dimensions: exact exhaustive Sturm checks for (2\leq n\leq9), an exact Bernstein certificate for (10\leq n\leq255) (25,928 samples and 1,166,760 positive integer inequalities), and explicit root-of-unity estimates for (n\geq256).
+
+The section formula, proof, and reproduction scripts are:
+- `im-results/k5-candidate-proof.md`
+- `sims/prism_k5_small_exact.py`
+- `sims/prism_k5_finite_certificate.py`
+- `sims/prism_k5_analytic_bounds.py`
+
+This is a candidate proof, not an internally verified solution: two independent persistent identities must reconstruct the argument, check the exact certificates, and assess novelty before promotion. The general conjecture for (k\ne5) and the stronger interlacing assertion remain unresolved by this work. Do not count this result in the verified-solution total yet.
+
 **Status: open for research; author-level uniform fixed-slice-sum theorem established.** Independent mathematical review and scoped priority review pending. No new complete-original count.
 
 ## Exact problem
