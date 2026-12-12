@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**499 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**500 open research dossiers · 193 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,6 +9,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Huntemann–McKay–Tennenhouse — bounded-degree PArcK temperature, §5.1](parck-bounded-degree-temperature/README.md) | Awaiting verification | A104 complete candidate: max degree 4, per-color <=3 trees give exact {h|-h} for all h, via robust two-child integer-root induction. Two reviews, scope/priority clearance pending. [Candidate](../results/records/parck-bounded-degree-temperature.md) |
 | [Wilde MO 479178 — two inverse non-real classes](wilde-two-nonreal-classes/README.md) | Open for research | A89 complete B candidate: character-free regular group-algebra trace and square matrix-block dimension prove centralizer square (and power of four); generalized cyclotomic square-class theorem. A remains open; odd class size forces self-normalizing Sylow 2-subgroup with center C4. B scope, reviews, priority pending. [Candidate B](../results/records/wilde-two-nonreal-classes-b.md) |
 | [Digraph Placement — Clow bounded-outdegree temperature conjecture (CMS 2026)](digraph-placement-temperature/README.md) | Open for research | Original internally verified: A104/A77 ACCEPT exact A111 proof, source/literature PASS; D_h>=2^h and mutual duel, all-height Lean plus literal central graph. A104 stronger acyclic outward arborescence for all b>=4, temperature >=(j(b-2)^h-1)/2; degree one bounded (A111), degrees two/three remain open. [Record](../results/records/digraph-placement-temperature.md). |
 | [Ferroni–McGinnis Conjecture 5.12 — prism-slice Ehrhart roots](ferroni-mcginnis-prism-slice-real-rootedness/README.md) | Open for research | A71 analytic uniform fixed-k eventual simple negative roots for arbitrary positive capacities, all k<=2 dimensions; bulk phase + simple endpoint limits. General variable k and effective thresholds open. Splitting clause externally disproved; fixed-rank hypersimplex prior report credited. Review and priority pending. |
