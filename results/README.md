@@ -39,6 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-- **Odd-k prism-slice capacity reduction (intermediate; not a solution).** For (k=2q+1), the inclusion–exclusion support forces the capacity-count block (C_{q+1},\ldots,C_{2q}) to enter affinely, while (C_q) has degree at most two and has no mixed terms with that high block. Fixing lower-capacity counts reduces the high block to (q+1) vertex profiles; each vertex is quadratic in (C_q) with leading coefficient (t^2/2). The (k=7) decomposition, explicit corrections, Lean support lemma, and remaining pairwise-compatibility obligation are documented in [the research note](../problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/k7-capacity-support-reduction-agent71.md). This is an exact structural reduction, **not** a real-rootedness proof.
-
