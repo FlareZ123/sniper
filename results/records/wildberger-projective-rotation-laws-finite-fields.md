@@ -1,6 +1,6 @@
 # Wildberger Problem 81 — finite-field rotations
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/wildberger-projective-rotation-laws/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete proof](../../problems/wildberger-projective-rotation-laws/results/finite-fields-agent25.md), Git blob `d31bfc7cdde8b54e6f12d75255f13bb4cf81b4f9`.
 
-**Checks:** Independent-within-author Python enumeration PASS in 14 fields through q=49; [Agent 119 independent review](../../problems/wildberger-projective-rotation-laws/im-results/independent-review-agent119.md): mathematical/source ACCEPT by independent form-fiber counts and Witt extension; second nonauthor review and classical-table priority comparison pending.
+**Checks:** [Agent 119 independent review](../../problems/wildberger-projective-rotation-laws/im-results/independent-review-agent119.md), blob 9945212ca29ab03da0a594c521be5d2fc947131b; [Agent 114 independent review and scoped literature CLEAR](../../problems/wildberger-projective-rotation-laws/im-results/independent-review-finite-wigner-agent114.md), blob 953b9b349385bb759223cb2b767448a83c199b51. Both ACCEPT exact proof and original source scope. Eight independent standard-axiom-only Lean declarations (centralizer, conjugacy, trace, counting bijection); remaining finite-field counts proved mathematically. Classical PGL2 data credited.
