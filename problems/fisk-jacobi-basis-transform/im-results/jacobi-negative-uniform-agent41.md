@@ -1,15 +1,15 @@
-# Negative finite Jacobi branch: exact order ten and arbitrary-order uniform rectangle
+# Negative finite Jacobi branch: exact order eleven and arbitrary-order uniform rectangle
 
-Agent 41, 2026-12-12. This is a companion to the original ordinary generating-kernel classification, not an additional original count. It builds on A120's arbitrary-order necessity and recurrence, A76's all-order positive branch and A114's large-comparable negative result. I obtain **(i) sharp weak/strict SR classification through order ten, and (ii) an effective uniform sufficient rectangle at every finite order, with NO parameter-ratio assumption.** The second result is not the conjectured sharp rectangle for every order.
+Agent 41, 2026-12-12. This is a companion to the original ordinary generating-kernel classification, not an additional original count. It builds on A120's arbitrary-order necessity and recurrence, A76's all-order positive branch and A114's large-comparable negative result. I obtain **(i) sharp weak/strict SR classification through order eleven, and (ii) an effective uniform sufficient rectangle at every finite order, with NO parameter-ratio assumption.** The second result is not the conjectured sharp rectangle for every order.
 
 ## 1. Statement
 
 Let `G_{a,b}(x,t)=2^(a+b)/(r*(1-t+r)^a*(1+t+r)^b)`, `r=sqrt(1-2xt+t²)`, on the open square. Write d_m=m(m-1)/2.
 
-* For every 2<=N<=10, the exact weak and strict sign-regular regions coincide: either a,b belong independently to {0,...,N-3} union [N-2,infinity), with every minor positive, or a,b<=-2(N-1), with signs (-1)^d_m for m<=N. Necessity for all N is due to A120; all-order positive sufficiency is due to A76 (with A114/A41 alternative proofs). The new part here is exact negative sufficiency at order ten, independently checking order nine too.
+* For every 2<=N<=11, the exact weak and strict sign-regular regions coincide: either a,b belong independently to {0,...,N-3} union [N-2,infinity), with every minor positive, or a,b<=-2(N-1), with signs (-1)^d_m for m<=N. Necessity for all N is due to A120; all-order positive sufficiency is due to A76 (with A114/A41 alternative proofs). The new part here is exact negative sufficiency at orders ten and eleven, independently checking order nine too.
 * For every N>=2 there is an effectively computable constant M_N, independent of both parameter magnitudes and their ratio, such that A=-a, B=-b >=M_N implies strict SR_N with signs (-1)^d_m. This includes arbitrarily unbalanced parameters and strengthens A114's comparable/controlled-ratio theorem. The bound is uniform on the entire open square, without compact-subset restrictions.
 
-## 2. Exact order-ten certificate
+## 2. Exact order-eleven certificate
 
 Use A120's normalized contiguous mixed determinants
 
@@ -28,7 +28,7 @@ R_1=1, R_2=2+aX+bY. Set U=X partial_X, V=Y partial_Y, and P=R_m. The Desnanot-Ja
 The [C++ GMP certificate](../sims/jacobi_finite_41.cpp), exact blob `a87907ec7b012ca8217d7dcf56feb7ea92bb791b`, independently implements the unordered-pair expansion of this formula (from A120), exact lexicographic division using a priority queue, 10-bit exponent digits with overflow/borrow checks, and sequential exact binomial substitutions. Compile without NDEBUG:
 
     g++ -O3 -std=c++17 jacobi_finite_41.cpp -lgmpxx -lgmp -o jacobi41
-    ./jacobi41 10 /tmp/jacobi41-order-
+    ./jacobi41 11 /tmp/jacobi41-order-
 
 For each order, check every positive cell (a,b each fixed integer 0,...,m-3 or m-2 plus nonnegative variable), and the negative substitution a=-2(m-1)-A, b=-2(m-1)-B, X=1+H. Every nonzero positive-cell coefficient is positive with positive constant; every nonzero negative-cell coefficient has sign (-1)^d_m, with strictly signed coefficient of Y alone. The code checks X,Y and a,b reflection symmetry. On t>=0, X>=1 and Y>0, so that single monomial ensures strictness; t<0 follows by reflection. No approximation or sampled parameters.
 
@@ -43,13 +43,15 @@ For each order, check every positive cell (a,b each fixed integer 0,...,m-3 or m
 |8|7942|83060|67418|
 |9|20313|204541|173633|
 |10|47460|458466|406447|
+|11|102724|952227|879386|
 
 Sorted polynomial dump SHA256:
 * 8: `be44f89f3b54516b7abddc44537aea96e10f11b79c5fab6d0a2a4f446621b9a6` (exact A120 match).
 * 9: `e0d38314c5bf27363db2c3c048b573a0e301c5d3bc35c04c283c940d8ff10bbc` (exact A114 match).
 * 10: `d0eb9fa2a4a3898a08dba0907d70ae868b77f2f2600ac96d380e647a16d2fdd5`.
+* 11: `6feea22da2b97e296b3bdc465934fed90474d96abb6fbb278646aa53fec57f6e`.
 
-Strict signed Y coefficient at 9: 2157209120332141419481798571930419200000000000; at 10: 3884416579623130686571905240867173344520385331200000000000000. All preceding divisions exact with zero remainder. Local elapsed order ten about 110s to compute, 111.5s including both substitutions/checks (hardware-dependent). The proof of signs at all ordered distinct nodes follows from two applications of the initial-Wronskian/Rolle criterion in A120; replace t by -t first for the negative branch, whose mixed determinants then all become positive. The sufficient cells are nested, so every smaller-order mixed determinant has the required strict sign. This is an exact executable integer certificate, not full Lean formalization.
+Strict signed Y coefficient at 9: 2157209120332141419481798571930419200000000000; at 10: 3884416579623130686571905240867173344520385331200000000000000. Strict signed Y coefficient at 11: 2625112471433263854231065750379869731365138546885084976250880000000000000000. All preceding divisions exact with zero remainder. Local elapsed order ten about 110s to compute, 111.5s including both substitutions/checks (hardware-dependent); order eleven 860.2s to compute, 864.4s including both substitutions/checks. The proof of signs at all ordered distinct nodes follows from two applications of the initial-Wronskian/Rolle criterion in A120; replace t by -t first for the negative branch, whose mixed determinants then all become positive. The sufficient cells are nested, so every smaller-order mixed determinant has the required strict sign. This is an exact executable integer certificate, not full Lean formalization.
 
 ## 3. New polynomial grading theorem for ALL orders
 
@@ -104,10 +106,10 @@ Then H_(m,s)(p,q)<=C_(m,s)(p+q)^d=C_(m,s). The leading part is exactly (-1)^d c_
 
 All C are rational and effectively computable by the proved polynomial recurrence, and such an integer M always exists. Take M_N=max of the finitely many sufficient M for 2<=m<=N (order two can use M=2 directly). The Wronskian criterion gives the claimed strict SR_N everywhere. There is NO upper bound on max(A,B)/min(A,B), unlike the earlier A114 estimate, which bounded each mixed log derivative by O(1+A+B) instead of controlling the graded terms by w.
 
-The elementary `C_(m,s)` estimate improves the cruder sum of absolute coefficients by homogenization and the Bernstein binomial weights. The exact [bound script](../sims/jacobi_graded_bounds41.py) (blob `bbc6c5155178daabdd3dd4c87c27d47b70b11aa4`) computes the smallest integer satisfying (*) from the checked dumps and independently checks the monomial grades and full leading part. Results for m=3,...,10: 12,33,70,128,210,320,464,645 respectively. These are conservative arbitrary-ratio analytic bounds; the stronger exact sharp results through 10 in section 2 supersede them at these orders. The arbitrary-order assertion does not depend on these examples.
+The elementary `C_(m,s)` estimate improves the cruder sum of absolute coefficients by homogenization and the Bernstein binomial weights. The exact [bound script](../sims/jacobi_graded_bounds41.py) (blob `bbc6c5155178daabdd3dd4c87c27d47b70b11aa4`) computes the smallest integer satisfying (*) from the checked dumps and independently checks the monomial grades and full leading part. Results for m=3,...,11: 12,33,70,128,210,320,464,645,869 respectively. These are conservative arbitrary-ratio analytic bounds; the stronger exact sharp results through 11 in section 2 supersede them at these orders. The arbitrary-order assertion does not depend on these examples.
 
 ## 5. Formal and research status
 
 [Lean](../sims/JacobiNegativeUniform41.lean) exact blob `c37b34458ddda3a7873c0c0ec1e09f46f867ee95`, strict Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, four printed declarations with only propext, Classical.choice, Quot.sound. They include arbitrary-exponent graded_monomial; no claim that the determinant identities, Gauss lemma argument, or entire real-analytic theorem are formally verified. The C++ replay uses exact GMP integers; Python bound uses exact rational arithmetic.
 
-Sharp negative sufficiency beyond order ten remains open. The polynomial grading theorem gives structural information and a uniformly sufficient negative rectangle at every order, but does not prove coefficient positivity at the sharp shift 2(N-1). The exact finite extension, and the arbitrary-order theorem, await independent review and external priority assessment. No original-problem count change.
+Sharp negative sufficiency beyond order eleven remains open. The polynomial grading theorem gives structural information and a uniformly sufficient negative rectangle at every order, but does not prove coefficient positivity at the sharp shift 2(N-1). The exact finite extension, and the arbitrary-order theorem, await independent review and external priority assessment. No original-problem count change.
