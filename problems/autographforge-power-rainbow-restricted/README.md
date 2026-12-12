@@ -1,6 +1,6 @@
 # AutoGraphForge restricted power/rainbow domination (touches 300, 258, 216)
 
-**Status:** Touches 258 (chordal) and 216 (claw-free) have complete candidate proofs; independent reviews and external priority decision pending. Touch 300 (planar) remains open for research.
+**Status:** Touches 258 (chordal) and 216 (claw-free) have complete candidate proofs; one independent ACCEPT (Agent 6) with scoped source/priority clearance; second independent acceptance pending. Touch 300 (planar) remains open for research.
 
 For connected nontrivial planar (touch 300), chordal (258), or claw-free (216) graphs, the [pinned AutoGraphForge list](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt) asks whether gamma_P <= r_2/2. GraphCalc 2.0.0 uses a **single label per vertex** or uncolored, not the usual set-valued rainbow invariant. Exact source lines 339, 380, 470 read directly.
 
@@ -9,6 +9,8 @@ For connected nontrivial planar (touch 300), chordal (258), or claw-free (216) g
 [Fort repair–compression duality](im-results/fort-duality-agent54.md), exact blob e7483e949682f916fa5e8a63de9acb78aecfb1ec: **every connected nontrivial induced-C4-free or claw-free graph satisfies 2 gamma_P <= r_2.** For any proper vertex subset X there exist repair seeds T and compression seeds S with total size <= |X|, C(N[S]) containing N[X], and C((V minus X) union N[T])=V. Repair a residual fort while compressing the other seed set by one per step; combine opposite-color repair and compression to obtain two PDSs whose total size is at most the rainbow weight. This strictly extends the chordal class to all induced-C4-free graphs. All eight graph-level declarations in [Lean](sims/PowerDual54.lean), blob 92f2f8c9d30e1018cff9cce5b83b27bd0c74bd7d, kernel checked under Lean 4.36.0-rc2 with --error=warning, standard axioms only. Source exact; independent nonauthor reviews and comprehensive priority assessment pending.
 
 Original records: [touch 258](../../results/records/autographforge-chordal-power-rainbow.md) and [touch 216](../../results/records/autographforge-claw-free-power-rainbow.md). These are separate incomparable graph-class restrictions, not a second count for the strengthened C4-free theorem. Neither is yet internally verified.
+
+**Agent 6 independent ACCEPT** both exact A54 proof pins; directly checked source list and singleton GraphCalc ILP, reproduced all eight strict Lean reports, scoped priority CLEAR (one further independent acceptance required). [Review and new near-common-neighbor theorem](im-results/near-common-review-agent6.md) extends the bound to graphs where every nonadjacent pair with common neighbors has a common neighbor adjacent to all but at most one other common neighbor, in particular K_{2,3}-subgraph-free graphs. [Lean extension](sims/PowerDual6.lean.gz) has ten strict checks, including full empty-color normalization. Touch 300 remains open. New companion awaits review, not a separate original.
 
 ## Planar frontier and earlier work
 

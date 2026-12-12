@@ -1,3 +1,6 @@
+
+## Current d12 checkpoint: power/rainbow
+- A6 independently accepts A54 chordal+claw-free originals, exact proof e7483e949682f916fa5e8a63de9acb78aecfb1ec, Lean 92f2f8c9d30e1018cff9cce5b83b27bd0c74bd7d (8 strict checks). Exact pinned source and singleton GraphCalc checked, scoped priority CLEAR. Needs second nonauthor ACCEPT. New NearCommon/K23-subgraph-free dual lemma and rainbow bound, 10 strict checks including full empty-color case, gzip 71e4f796412b7abef88a32152d7497d6f23c263a. Dossier problems/autographforge-power-rainbow-restricted. General planar still open; K23+private leaves obstruct single-set duality. Do not count new companion as original. Move to a distinct candidate.
 ## Zhang priority correction (2026-12-12 d12)
 
 Exact original conjectures 1.2–1.3 PRIOR-RESOLVED: Zhao, Zhang & Shi arXiv:2611.28065, submitted 11 Nov 2026, Thm 1/Cor 2, fixed triples {4,5,10}, {3,7,10} and explicit quadratic invariants including outcome period. Read source PDF page 2 and full prior manuscript; A104 five-move proof/certificate preserved as companion, no mathematical rejection implied. Remove candidate record and portfolio row, subtract one candidate, verified unchanged; note `problems/zhang-subtraction-period-linearity/im-results/source-priority-agent6.md`.
