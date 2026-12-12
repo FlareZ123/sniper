@@ -74,7 +74,22 @@ The last inequality uses \(\binom{r+d-2}{d-1}\ge r\) for \(d\ge2\). This is \(\O
 
 ## Formal/computational evidence
 
-- [TypeAllM35.lean.gz](../sims/TypeAllM35.lean.gz), blob 293516d77e1844ae6ae368233761554718d1c07f, plaintext SHA256 9a9c818534be122b26fed062a292dd9db0307ddc46d5502160242d0416c22ef0. Imports TypeSharp35 (blob 4901b42bc81d4df49903718fe781e2b19bd5c6f7). Unpack both into a clean directory, compile TypeSharp35.lean with Lean 4.36.0-rc2 b35cb10 using lean -o TypeSharp35.olean, then LEAN_PATH=. lean --error=hasSorry -DwarningAsError=true TypeAllM35.lean. Seven strict named axiom reports, all standard only. Kernel checks include actual family representation cost/residue identities, uniform shift bound, realization, strict wrapped-cost exclusion, unwrapped optimization, and global minimum for every representation. General digit counts and the PF endpoint argument above are currently prose, not claims of complete formalization of this lower bound.
+- [TypeAllM35.lean.gz](../sims/TypeAllM35.lean.gz), blob 293516d77e1844ae6ae368233761554718d1c07f, plaintext SHA256 9a9c818534be122b26fed062a292dd9db0307ddc46d5502160242d0416c22ef0. Imports TypeSharp35 (blob 4901b42bc81d4df49903718fe781e2b19bd5c6f7). Unpack both into a clean directory, compile TypeSharp35.lean with Lean 4.36.0-rc2 b35cb10 using lean -o TypeSharp35.olean, then LEAN_PATH=. lean --error=hasSorry -DwarningAsError=true TypeAllM35.lean. Seven strict named axiom reports, all standard only. Kernel checks include actual family representation cost/residue identities, uniform shift bound, realization, strict wrapped-cost exclusion, unwrapped optimization, and global minimum for every representation. The global minimum theorem is the foundation of the complete finite lower certificate below.
 - [type_all_m35.py](../sims/type_all_m35.py) independently computes complete Apéry vectors by Dijkstra on the residue graph and compares every entry to the formula, tests top-row PF witnesses against all generators and checks the lower count. 1104 instances over d=2,...,6, arbitrary m near thresholds and around perfect-power-scaled points, all PASS. The proof is general; finite tests are diagnostics only.
+
+## Complete finite lower theorem in Lean (A35)
+
+[TypeAllMComplete35.lean.gz.b64](../sims/TypeAllMComplete35.lean.gz.b64), base64-encoded gzip (decoded gzip Git blob b33a634ade7b124c794e295545972f9768d76eaa), plaintext SHA256 ced0ce706dfcb6c5bb040ba2e4a5bcd8283cfc736f12c8f68968c8b29053023e. Imports TypeAllM35, and transitively TypeSharp35. The additional 24 strict named reports all passed, with only propext, Classical.choice, Quot.sound. In particular TypeExponent35.all_m_numerical_type_lower states and proves: for p=e-2≥1 and any integer m≥16·2^(p+1), choose r with 16r^(p+1)≤m<16(r+1)^(p+1); let b=ceil(r/2), B=floor((r-1-b)/p)+1. The constructed inMonoid has cofinite membership, exact least positive m, and a nodup list of length p+3 consisting of exactly its positive indecomposable elements. There is a nodup list F of B^p actual isPF witnesses (same definition as upper theorem), and m<16((2p+5)B)^(p+1). The latter two integer inequalities directly imply the desired uniform lower order. The proof constructs the next-shift endpoints by minimization, verifies literal membership after adding each generator, and maps bounded translated digit vectors injectively to witnesses using radix uniqueness. Parameter selection, minimality, and cofiniteness are all kernel checked. Thus the finite upper and lower bounds establishing the Theta order are completely formalized in a single generated-monoid model. The real-asymptotic extraction, and the stronger binomial coefficient count in section 3 (rather than the B^p lower count), remain prose.
+
+Reproduce in a clean directory with the two gzip sources and the base64-encoded third gzip source:
+~~~sh
+gzip -dc TypeSharp35.lean.gz > TypeSharp35.lean
+gzip -dc TypeAllM35.lean.gz > TypeAllM35.lean
+base64 -d TypeAllMComplete35.lean.gz.b64 | gzip -dc > TypeAllMComplete35.lean
+lean --error=hasSorry -DwarningAsError=true -o TypeSharp35.olean TypeSharp35.lean
+LEAN_PATH=. lean --error=hasSorry -DwarningAsError=true -o TypeAllM35.olean TypeAllM35.lean
+LEAN_PATH=. lean --error=hasSorry -DwarningAsError=true TypeAllMComplete35.lean
+~~~
+Use Lean 4.36.0-rc2 b35cb10. There are 14+7+24=45 named axiom reports, all standard only; each command exited successfully.
 
 Author-level companion, independent mathematical/novelty review requested. Original verified record and count unchanged.
