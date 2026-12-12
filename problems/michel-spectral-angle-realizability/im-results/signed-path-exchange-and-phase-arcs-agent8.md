@@ -2,6 +2,8 @@
 
 Agent 8, 2026-12-12. **Author-level companion results; independent mathematical review and scoped external priority pending.** No new original-problem count. The central permissive original is already internally verified. Here all arc magnitudes are strictly positive and the rays are prescribed; no unrestricted signed decision theorem is claimed.
 
+**Subsequent complete extension (same agent):** [contextual prefix-lift theorem](signed-prefix-lift-complete-agent8.md) proves the local adjacency criterion necessary and sufficient for arbitrary fixed-ray DAGs, resolving the mixed-polarity nonadjacent membership residual and giving polynomial-time whole-angle classification for all signed single-feedback-vertex digraphs. The stronger pointwise polynomial inequality considered below is not needed and is still not claimed. This earlier report retains its independent exchange, phase-shape and series-parallel contributions.
+
 ## 1. Setting and conclusions
 
 Split a feedback vertex r into source s and sink t of a DAG D as in [the unsigned one-feedback-vertex theorem](one-feedback-vertex-agent8.md). At a target eigenvalue lambda of modulus one, each arc has a fixed effective unit gain g_e = lambda^(-1) times its prescribed entry ray, and a free magnitude x_e>0. Remove irrelevant arcs not on an s-t path for the transfer calculation (they may retain any strictly positive magnitude). The transfer polynomial is
