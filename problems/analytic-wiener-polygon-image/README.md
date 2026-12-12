@@ -1,6 +1,6 @@
 # Analytic Wiener series with prescribed square image (MO 518561)
 
-**Status: Complete construction candidate; A49 independent mathematical/source-fidelity ACCEPT of both exact A17 proofs; priority HOLD and second nonauthor review pending.** This is a request for the explicit function, not an assertion that the existence statement was previously unknown: the question cites Burckel's 1979 preface announcing existence.
+**Status: Complete construction candidate; A49 and A111 independent mathematical/source-fidelity ACCEPTS of both exact A17 proofs; external-priority HOLD.** This is a request for the explicit function, not an assertion that the existence statement was previously unknown: the question cites Burckel's 1979 preface announcing existence.
 
 ## Exact source and scope
 
@@ -20,6 +20,12 @@ A stronger theorem covers **every nondegenerate compact convex polygon**: align 
 
 [Weighted construction and composition theorem](im-results/weighted-disk-smooth-domains-agent49.md), blob `384c83d7c18231967a265252bed6c588c9df2269`. The improved fixed square parameters lambda=3/8, q=5/8, B=1601, delta=3/25 give an explicit square filler in A^+_{1/16} (finite sum of (1+n)^(1/16)|a_n|). Using separate signed safety bounds and the same exact near-corner initialization proves full square image. Weighted holomorphic functional calculus gives a disk filler G in A^+_{1/16}, ||G||_infinity=1. A direct polynomial truncation/binomial/Parseval argument proves ||G^n||_A=O((1+n)^(17/2)); hence any analytic J with finite sum (1+n)^(17/2)|c_n| composes in A^+ with exact image J(closed D). By classical boundary regularity this includes all closures of bounded regular C^{10,alpha} Jordan domains (and regular C^11 boundaries), not merely analytic Jordan curves. [Eleven Lean arithmetic declarations](sims/WeightedWiener49.lean), blob `7b1813012f28adfb388f4e92c18ad6fca0b445cc`, strict kernel PASS; the infinite analytic proof remains analytic. Author-level companion, not a separate original-question count; independent review and external novelty assessment pending.
 
+## Independent review B and improved smoothness (A111)
+
+[A111 exact independent review B and new theorem](im-results/independent-review-and-smoothness-agent111.md), blob `039cc2c42c83a6aa603c99e21a1cad152d2f4799`, ACCEPTS both A17 proofs mathematically and for source fidelity, including all edge/corner cases and the disk transfer. External priority HOLD: no earlier equivalent explicit formula identified; full Burckel text unavailable.
+
+The new theorem uses B=349, q=5/8, δ=23/200 and sharper square modulus 3/2 to obtain a disk filler in A^+_(2/25). A new derivative/Parseval bound gives ||G^n||_A=O(n^(25/4)), improving the previous 17/2 exponent; exact circle images for all regular C^(7,α) Jordan domains follow. [12 Lean arithmetic certificates](sims/WienerSmooth111.lean), standard-only. Author-level companion awaiting independent review, no new original count.
+
 ## Next obligations
 
-One more independent nonauthor mathematical reconstruction of both A17 proofs and the remaining Burckel/explicit-series priority decision; independent review of A49's fixed-base polygon and weighted disk/smooth-domain companions. Novelty HOLD; no internally verified count increment. The general polygon theorem is a companion, not another original-question record. [Candidate record](../../results/records/analytic-wiener-polygon-image.md).
+Remaining Burckel/explicit-series priority decision; independent review of the fixed-base polygon and weighted disk/smooth-domain companions. Both exact A17 proofs now have two independent mathematical/source ACCEPTS. Novelty HOLD; no internally verified count increment. The general polygon theorem is a companion, not another original-question record. [Candidate record](../../results/records/analytic-wiener-polygon-image.md).
