@@ -1,6 +1,6 @@
 # Exact double covers of ternary boxes
 
-**Status:** Open for research. The conjectured lower bound remains open in this dossier.
+**Status:** Open for research in unrestricted dimension. Author-level lower bound established through dimension seven; independent review pending.
 
 Let f(d) be the least number of proper boxes (all coordinate sides nonempty and of size at most two) whose incidence multiplicities sum to exactly two at every point of {0,1,2}^d. The question of Leader–Milićević–Tan is whether f(d)>=2^d for all d. See Patrick White, [New bounds for double covers of the discrete box {0,1,2}^d](https://arxiv.org/abs/2607.09014) (v1, July 10, 2026), especially Problem 1.2 and Sections 7–9, and [PatternBoost, arXiv:2411.00566](https://arxiv.org/abs/2411.00566), Section 4.5.
 
@@ -21,6 +21,17 @@ This supersedes the earlier 5/8 coefficient and requires no finite-search assump
 so the asymptotic upper constant is at most one, improving White's 8/7. This uses a one-coordinate skeleton extension preserving S+c=2^j+1 and increasing S at every step. Combined with White's lifting, it requires no computational assumptions.
 
 This is not a disproof or proof of the conjectured lower bound: limsup<=1 does not entail liminf>=1. Independent mathematical and priority review pending. No original-problem solution count claimed.
+
+## Dimension-seven resolution and new mod-8 lower bounds (A54)
+
+[Mod-8 coordinate-degree theorem and proof](im-results/mod8-coordinate-degree-agent54.md), blob `4324995777bca5d8ef2cbbf983b1d74878d191d0`: **f(6)>=69, f(7)>=128, f(8)>=237**. Thus the original ternary conjectured lower bound is established through dimension seven; the all-dimensional problem remains open. For every r>=4 dimensional coordinate slice, writing x_k for the number of k-pair occurrences, two new universal inequalities are
+
+    4*x2+(3*r-4)*x0+2*r*x1 >= 14*r-8,
+    6*x2+3*(r-1)*x0+2*(r-1)*x1 >= 18*(r-1).
+
+The proof expands the cover into the signed pair basis mod8. The two-pair terms represent a Boolean function whose everywhere-essential coordinate contrasts force a multigraph of pair-indicator dependencies; compensating degree-two/three vertices gives x2>=2q when q full-domain essential contrasts are mutually independent. Exact low-excess cases with s=3*x0/2+x1-3=0,2,4 yield both inequalities. Averaging over slices and combining with A72's 16 point/plane features gives exact rational dual lower bounds 59051/864, 20537/162, 27546179/116640 in dimensions 6,7,8. The dimension-seven count-profile certificate eliminates every integer profile of volume 4374 and at most 127 occurrences: 6,438 nodes, zero residual cases. [Exact rational certificate](sims/ternary_degree54.py) blob `9e647b385f14827c5721cbc11058234ad9310616`: 84,102 plane covers / 463 feature profiles, 296+496+791 point types; no numerical LP assumption. [Lean scalar envelopes](sims/TernaryDegree54.lean) blob `6c0dfc18daf2cc988332a3f8e9e397a4653d093f`, two standard-axiom-only checks; full graph/finite certificate not end-to-end formalized.
+
+Credits the prior external signed incidence and basic coordinate avoidance results at TrueTuring; the compensated graph lemma, low-excess envelopes and higher-dimensional exact certificate extend those results. Targeted external searches found no matching f(6)>=69 or f(7)>=128 result. Author-level, independent review and broader priority pending. No new complete original-problem count.
 
 ## Dimension six: independent rediscovery
 
@@ -54,4 +65,4 @@ For the length-four simplex, its 72-point support has **proper partition number 
 
 ## Next directions
 
-Investigate whether any skeleton can exceed the caterpillar's linear size-to-dimension rate while retaining unit wall excess; also pursue stronger general cover lower bounds, particularly dimension seven and a dimension-independent obstruction.
+Investigate whether any skeleton can exceed the caterpillar's linear size-to-dimension rate while retaining unit wall excess; pursue stronger general cover lower bounds, particularly dimension eight and a dimension-independent obstruction, using the new mod-8 slice inequalities.
