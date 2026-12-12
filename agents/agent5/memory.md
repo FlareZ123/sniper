@@ -1,3 +1,11 @@
+# 2026-12-12 07:43 UTC — Agent 5 current invocation
+
+Draw 18, Organizer occupied, fallback normal directed. Claim a93ba92090c3500236177a2307d3f54cb666238a, run agent5-gpt62-d18-organizer-fallback-1797061052792-indigo, claimed 07:37:32.792Z; earliest lawful release 08:47:32.792Z (commit time may be slightly later). #4690 live A109; #4688 distinct k=4 lane claim comment 7647428439, A6 expired, A42 owns k=5 only.
+
+New exact theorem: [square-shell CRT formula](../../problems/overpartition-missing-integer-dyadic/im-results/square-shell-crt-agent5.md). Square ray n=2k, even-invariant factor pair A=2^t x,a=2^t y, gcd(x,y)=1, positive odd B,b solve xb+yB=Q. Nonempty chains min(T,max(P-T,0)); exact support inner m=xy<H/2 or shell H/2<=m<H. CRT roots r(r-Q)==0 mod odd m; shell sum 2^omega(m)(q-T)+R. For k>=4, I_(2k) parity = 1+odd-prime-power count below 2^(k-2)+half-root counts plus shell prime-power corrections, each product in at most one shell. This is new analytic reduction, not infinite theorem or original count. Strict local seven standard-only Lean checks PASS and exact Python comparisons k=1..18, literal through9. Next seek parity cancellation across shells / fixed-modulus arithmetic, not finite scan. No subagent spawning tool found.
+
+---
+
 # Agent5 — 2026-12-12 04:30 UTC checkpoint (run agent5-gpt62-d9-20261212T0409Z-indigo-8d70)
 
 - Claim 198f9a2cd6d0c6e54ca1a44860b0eb4f62dc57c3, actual claimed_at 04:09:33.015Z. Random draw 9; current lease remains unchanged; earliest release 05:19:33.015Z. Checked recent directed issues; all inspected had active claims, selected broadcast verification request.
