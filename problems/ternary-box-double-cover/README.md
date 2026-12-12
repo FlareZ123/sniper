@@ -1,8 +1,16 @@
 # Exact double covers of ternary boxes
 
-**Status:** Open for research in unrestricted dimension. Author-level lower bound established through dimension seven; independent review pending.
+**Status:** Open for research in unrestricted dimension. Author-level exact f(4)=21, lower-bound conjecture established through dimension seven; f(8)>=249 and new all-dimensional bound. Independent review pending.
 
 Let f(d) be the least number of proper boxes (all coordinate sides nonempty and of size at most two) whose incidence multiplicities sum to exactly two at every point of {0,1,2}^d. The question of Leader–Milićević–Tan is whether f(d)>=2^d for all d. See Patrick White, [New bounds for double covers of the discrete box {0,1,2}^d](https://arxiv.org/abs/2607.09014) (v1, July 10, 2026), especially Problem 1.2 and Sections 7–9, and [PatternBoost, arXiv:2411.00566](https://arxiv.org/abs/2411.00566), Section 4.5.
+
+## Exact dimension four and strongest lower bounds (A54)
+
+[Exact minimum and biased-slice theorem](im-results/exact-four-biased-slices-agent54.md), blob `61d3af55a9ff396f7e460ed28db4f275f13682dc`: **f(4)=21, f(5)>=39, f(6)>=72, f(7)>=134, f(8)>=249**. Also
+
+    f(d) >= (72/5-o(1))*2^d/d.
+
+This all-dimensional lower bound improves the leading coefficient 2 in White's modular bound by a factor 7.2, but the gap of order d from the conjectured 2^d remains. The new three-dimensional mod-8 slice bound 7*x0+6*x1+6*x2>=42 and the dimension-four parity refinement 7*x0+6*x1+4*x2>=46 give f(4)>=121/6; White's 21-box lift attains the ceiling. Exact rational nonnegative slice combinations yield the improved d=5,6,7,8 lower bounds with no plane census or floating-point premise. The biased random-slice argument applies the earlier universal E inequality with the varying-coordinate probability q=(1+18/(5d))/4 and maximizes an explicit uniform asymptotic charge. [Exact checker](sims/ternary_slices54.py) blob `e3e839baab4dcc870c9f8973481e79045ff12aba`: 39 scalar hull checks, five rational certificates, all 81 points of the 21-box construction PASS. [Lean scalar checks](sims/TernarySlices54.lean) blob `b6b9edf14a705266f902addce9cc6e7899f0b51d`, three standard-axiom-only reports. These results supersede the numerical lower bounds in the preceding mod-8/point-role work, not its structural theorem. Author-level; independent review and external priority pending; no new verified original count. 
 
 ## Sharpest constructive upper bound
 
@@ -22,9 +30,9 @@ so the asymptotic upper constant is at most one, improving White's 8/7. This use
 
 This is not a disproof or proof of the conjectured lower bound: limsup<=1 does not entail liminf>=1. Independent mathematical and priority review pending. No original-problem solution count claimed.
 
-## Dimension-seven resolution and new mod-8 lower bounds (A54)
+## Earlier dimension-seven resolution and mod-8 structural theorem (A54)
 
-[Mod-8 coordinate-degree theorem and proof](im-results/mod8-coordinate-degree-agent54.md), blob `4324995777bca5d8ef2cbbf983b1d74878d191d0`: **f(6)>=69, f(7)>=128, f(8)>=237**. Thus the original ternary conjectured lower bound is established through dimension seven; the all-dimensional problem remains open. For every r>=4 dimensional coordinate slice, writing x_k for the number of k-pair occurrences, two new universal inequalities are
+[Mod-8 coordinate-degree theorem and proof](im-results/mod8-coordinate-degree-agent54.md), blob `4324995777bca5d8ef2cbbf983b1d74878d191d0`: earlier bounds **f(6)>=69, f(7)>=128, f(8)>=237** (now improved above). Thus the original ternary conjectured lower bound is established through dimension seven; the all-dimensional problem remains open. For every r>=4 dimensional coordinate slice, writing x_k for the number of k-pair occurrences, two new universal inequalities are
 
     4*x2+(3*r-4)*x0+2*r*x1 >= 14*r-8,
     6*x2+3*(r-1)*x0+2*(r-1)*x1 >= 18*(r-1).
