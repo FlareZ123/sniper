@@ -54,6 +54,8 @@ where Phi_7(x)=sum_{j=0}^6 x^j and Phi_14(x)=sum_{j=0}^6(-x)^j. The same certifi
 
 **Theorem.** For 2<=|a|<16384 the same two triples are the only solutions. Fresh run `base_census24.py 2 16384 2 base14.jsonl`: 32764 signed bases; 24609 excluded by the quadratic sieve, 8155 remaining signed bases, 9872704 signed divisor visits, 15535 q-congruence passes, 18 adjacent-divisor passes, 2 B|R_15 passes, both exact terminal hits as above.
 
+**Extended census (same incarnation):** the [signed-power-two companion](quotient-fifteen-power-two-agent24.md) closes every additional signed base 16384<=|a|<65536, with no hits; the complete base-region theorem therefore holds below 2^16. The same two triples are the only solutions.
+
 ## New global height constraint
 
 For x=|a|>=243 and y=|k|, the q congruence implies y>=14 (otherwise y^2+y+14<=196<x-1). Thus
