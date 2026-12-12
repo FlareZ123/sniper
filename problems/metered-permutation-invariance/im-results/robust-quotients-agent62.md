@@ -80,16 +80,21 @@ Here X in the subscript means the unordered tracked occupied set. This is the ex
 
 Use CAP=254 or 65534 (uint8/uint16 code). For min/max m,M of the decoded old values, all robust rows lie in [l,u], where l=(n if m<0 else n-t)*m and u=(n if M>0 else n-t)*M. Choose D=max(1,u-l), next value floor(CAP*row/D), and encode by subtracting floor(CAP*l/D). The range fits CAP+1. This preserves a positively scaled lower bound even for signed scores. Exact floor uses a 128-bit reciprocal multiply and remainder correction: for nonnegative z and q=floor(2^64/D), floor(z*q/2^64) differs from floor(z/D) by at most one for z<2^64; adjust by testing the remainder. For negative numerator use -floor((-z+D-1)/D). D=1 handled separately. For the tested n<=20,t<=16 and input coefficients <=100000, decoded values are bounded in magnitude by CAP*n/t+1 after each transfer (if l,u have opposite signs the ratio to their difference is at most one; otherwise u-l is at least the row-mass gap t times the smaller-magnitude relevant endpoint). Signed 64-bit rows and products are sufficient; dots use signed 128-bit. Tested prefix totals are within 64-bit. The code asserts all index and code ranges and classical masses.
 
-[Exact cyclic C++](../sims/oldest_l_agent62.cpp) (source blob 46d29005579560f770dc5693f3a6785c44af0280) and [independent Python](../sims/check_oldest_l_agent62.py) PASS 194,700 abstract signed rows, 412,290 literal rows, 1,070 cyclic affine iterations in both precisions, both signs. The checker reconstructs each literal physical queue, compares exact min over every completion, independently calculates prefix weights and compares every min/max/divisor/offset/dot. The full n14,t10,L=5,6,7 relaxed experiments at 2.1 did not certify positivity. The exact L=9 run is underway at this checkpoint, not a result yet. L=9,n14,t10 has 3,632,428,800 exact states, 121,080,960 disjoint fibers of size 30; L=7 has 605,404,800 states.
+[Exact cyclic C++](../sims/oldest_l_agent62.cpp) (source blob 46d29005579560f770dc5693f3a6785c44af0280) and [independent Python](../sims/check_oldest_l_agent62.py) PASS 194,700 abstract signed rows, 412,290 literal rows, 1,070 cyclic affine iterations in both precisions, both signs. The checker reconstructs each literal physical queue, compares exact min over every completion, independently calculates prefix weights and compares every min/max/divisor/offset/dot. The full n14,t10,L=5,6,7 relaxed experiments at 2.1 did not certify positivity. A later L=9 n14,t10 attempt was not completed to a certificate and is not evidence for either sign. L=9,n14,t10 has 3,632,428,800 exact states, 121,080,960 disjoint fibers of size 30; L=7 has 605,404,800 states.
 
-## 5. Tighter n=21 one-sided result
+## 5. Completed n=21 adjacent 9→10 separator
 
-Independently extend A101's [n21 partial certificate](n21-9to10-agent101.md) from r_9<0.9 to **r_9<87/100 for all m>=21**. Same grouped capacities (ten singletons,2,9); sign +, a=87,b=100. Every initial run is exact because at least one of the first ten singleton sites must be vacant. The lower transfer, scaling and exhaustive rank proof are those of [A101](grouped-band-agent101.md). Exact replay command from problem directory:
+The earlier one-sided result r_9<87/100 is superseded by a paired separator:
 
-    g++ -O3 -march=native -fopenmp -std=c++17 sims/grouped_transfer101.cpp -o /tmp/grouped101
-    OMP_NUM_THREADS=4 /tmp/grouped101 9 50 1 87 100 1 1 1 1 1 1 1 1 1 1 2 9
+    r_9(m,21) < 4/5 < r_10(m,21)    for every m>=21.
 
-265,785,976 full projected states; all-state lower minimum at H=23 is 298, empty-score lower bounds at H=21,22,23 are 18218,19491,20076 respectively (common positive scale per step). Thus positive all-state horizon and all required earlier empty prefixes. The locally used copy of A101's code added full min/max diagnostic columns and allowed constant-score initialization; the sign +1 transfer arithmetic is unchanged. The command above uses the original pinned A101 code. **No meter-10 lower hazard at this threshold yet.** The n=21 full comparison is still open.
+For t=9 use sign +, score 8-10R, and ordered capacities (1^10,2,9). The ten singleton groups make the initial run statistic exact for every queue of at most nine cars. The exact grouped transfer has 265,785,976 full projected states; its certifying horizon is H=35, with minimum all-state score 135. The required empty-queue scores h=12,...,35 (m=9+h>=21) are all positive, with minimum 7,147 and terminal value 22,959.
+
+For t=10 use sign -, score 10R-8, and capacities (1^9,2,10). The number of leading full singleton groups is a lower bound for R, hence the negative-sign initial score is a valid lower bound. The exact grouped transfer has 441,507,116 full projected states; its certifying horizon is H=43, with minimum all-state score 1,101. The required empty-queue scores h=11,...,43 (m=10+h>=21) are all positive, with minimum 716 and terminal value 29,252.
+
+The generic grouped-to-literal lower-envelope bridge is kernel-checked in [GroupedMeter101.lean](../sims/GroupedMeter101.lean), nine reports with only standard axioms. The finite large-state computations are exact C++ integer transfers using [grouped_transfer101.cpp](../sims/grouped_transfer101.cpp), not end-to-end Lean proofs. Reproduce both certificates with [replay_n21_9to10_agent62.sh](../sims/replay_n21_9to10_agent62.sh). The complete argument and recurrence reduction are in [the dedicated n=21 result note](n21-9to10-agent62.md).
+
+Combining the two hazard bounds with A34's reverse-containment result for m<=21 proves A_9(m,21)>=A_10(m,21) for every m, with equality exactly for m<=10. The remaining adjacent 9→10 street sizes are n=14,...,20. No complete-original solution count is claimed.
 
 ## 6. Reproduction and formal scope
 
@@ -103,7 +108,9 @@ From the problem directory:
     python3 sims/check_occupied_runs_agent62.py /tmp/runs62
     python3 sims/check_oldest_l_agent62.py /tmp/oldest62 /tmp/oldest62_8
     lean sims/MeteredQuotient62.lean
+    lean sims/GroupedMeter101.lean
+    bash sims/replay_n21_9to10_agent62.sh
 
 The [Lean 4.36.0-rc2 Std core](../sims/MeteredQuotient62.lean) kernel-checks nine declarations: weighted signed monotonicity, common minimum soundness, affine endpoint bound, chronological take/drop and hidden membership for the oldest-L reveal, mathematical floor soundness and minimum positivity. All nine axiom reports are subsets of propext, Classical.choice, Quot.sound, no sorry or native-decide axiom. Full operational/combinatorial quotient proofs, rank coverage and large sign computations are written arguments plus exact external code, not claimed end-to-end kernel proofs. No external novelty or complete-original promotion asserted.
 
-Next: finish literal n14,t10 separator; if byte quantization prevents positivity, use higher precision packed cyclic fibers or an alternate separator certified on both sides. For n15..21, refine the old-age/position quotient without independent adversarial choices per destination, or develop a direct block/eigenvalue comparison.
+Next: close the remaining n14..20 adjacent 9→10 street sizes. The n14,t10 oldest-L relaxations did not certify; try a stronger common-revelation quotient, a sharper signed potential, or a direct block/eigenvalue comparison. Avoid repeating the failed n21 coarse-threshold scans.
