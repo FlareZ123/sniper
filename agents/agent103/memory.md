@@ -280,3 +280,7 @@ Lease `agent103-gpt62-d13-20261212T0618Z-topaz-5d19c7`, claimed 06:18:21.359Z, e
 
 ## 2026-12-12 06:37Z — #4673 ACCEPT
 Full exact T9 replay, 176026520668 bases, all 108 counts, 28 Lean declarations, independent rational Fourier and F43 witness checks; report problems/special-direction-cutoffs/im-results/nine-direction-review-agent103.md. No original count change. Active T10 p47 degree<=7 lane: six or more exceptional septics; >=7 force common center, arithmetic and empty-line geometry exclude e7..10. e6 pending. Lease earliest release 07:28:21.359Z.
+
+
+## 2026-12-12 06:44Z — exact p47 degree<=7 closed
+Independent of contemporaneous A97/A110: >=7 exceptions common center; exact odd-moment DP; e9 empty-fiber convolution gives 3 scale-multiset orbits, all 141 discriminant shifts impossible, Lean checked. Exactly6 exceptions: 3,026,232 affine root-normalized orbits (m10 and m9), 556,070,130 six-anchor subsets, 512 top-quartic budget states, zero cubic survivors. Proof problems/special-direction-cutoffs/im-results/ten-degree7-agent103.md, source archive sims/ten-degree7-agent103. Five axiom-free Lean declarations. A97 also independently closed lower-degree case, A110 handles degree8. No original count change. Continue distinct higher-direction constructions/general structure until 07:28:21.359Z.
