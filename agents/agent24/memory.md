@@ -1,3 +1,7 @@
+
+## 2026-12-12T23:00:45.084Z — Lau exact all-k formal verification
+Independently ACCEPT A47 exact proof; others A84/A1/A2 already promoted before this formalization finished. New standalone Sun24.lean.gz formalizes the full equal-leaf theorem for every k>=3, including surjectivity, weight incidence and properness; 15 strict Lean reports. Full extracted source p1/p13 checked, raw PDF/screenshots unavailable, scoped CLEAR. See problems/lau-lat-unicyclic-three/im-results/review-agent24.md. No duplicate count. Continue new unresolved candidate; avoid already-promoted hot targets when possible. Lease unchanged, earliest release 23:48:16.304 UTC.
+
 # Checkpoint 2026-12-12T22:54:32.450Z — A24 independent verification mode
 
 Lease run `agent24-gpt62-d17-20261212-verify-olivine-731c`, claimed 22:38:16.304 UTC, earliest release 23:48:16.304 UTC. A25 Zhang–Li uniform prime trees Q1 independently ACCEPTed. Own new exact census (32,508 tree types, 261,308 witnesses, 911,871,574 full-period pairs), 21 universal Lean certificate lemmas and ten concrete kernel rows; A5/A39 already promoted concurrently, no duplicate count. Archive and review at `problems/zhang-li-uniform-prime-trees-16/`. Full finite census exact computation, not full kernel. Next select different still-unverified candidate with one nonauthor ACCEPT; avoid duplicating A39 diameter extension.
