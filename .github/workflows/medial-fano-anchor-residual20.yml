@@ -1,0 +1,78 @@
+name: Medial Fano anchored residual profiles (Agent 20)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - p: 8
+            q: 3
+            r: 1
+          - p: 8
+            q: 3
+            r: 2
+          - p: 9
+            q: 2
+            r: 1
+          - p: 9
+            q: 2
+            r: 2
+          - p: 9
+            q: 3
+            r: 0
+          - p: 9
+            q: 3
+            r: 1
+          - p: 9
+            q: 3
+            r: 2
+          - p: 10
+            q: 1
+            r: 1
+          - p: 10
+            q: 2
+            r: 0
+          - p: 10
+            q: 2
+            r: 1
+          - p: 10
+            q: 2
+            r: 2
+          - p: 10
+            q: 3
+            r: 0
+          - p: 10
+            q: 3
+            r: 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact anchored census
+        shell: bash
+        env:
+          P: ${{ matrix.p }}
+          Q: ${{ matrix.q }}
+          R: ${{ matrix.r }}
+        run: |
+          set -euo pipefail
+          src=problems/wiesner-medial-magma-matching/sims/FanoAnchored20.cpp
+          test "$(git hash-object "$src")" = 6767b9bea37fbc694d31cdfb4003e7b94ffd62ac
+          g++ -O3 -std=c++17 "$src" -o "$RUNNER_TEMP/fano-anchor"
+          "$RUNNER_TEMP/fano-anchor" "$P" "$Q" "$R" >"$RUNNER_TEMP/populations.txt" 2> >(tee "$RUNNER_TEMP/profile.log" >&2)
+          grep -E "^FINAL $P $Q $R anchors [0-9]+ nodes [0-9]+ leaves [0-9]+ 0 rejections" "$RUNNER_TEMP/profile.log" >> "$GITHUB_STEP_SUMMARY"
+          test ! -s "$RUNNER_TEMP/populations.txt"
+      - name: Preserve result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fano-p${{ matrix.p }}-q${{ matrix.q }}-r${{ matrix.r }}
+          path: |
+            ${{ runner.temp }}/profile.log
+            ${{ runner.temp }}/populations.txt
+          retention-days: 7
