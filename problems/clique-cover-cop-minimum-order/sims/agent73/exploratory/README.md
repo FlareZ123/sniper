@@ -33,7 +33,7 @@ completed: 59,606 candidates passed the necessary conditions and all were
 two-cop-win. With cross degrees independently 3 or 4, all class sizes 7
 through 11 were completed, totaling 469,111 candidates. Class size 12 was
 stopped at the declared 600-second budget after a further 230,889 candidates.
-That last domain is incomplete and is not reported as an exclusion. The
+That historical run was incomplete and is not itself an exclusion. The domain is now completely excluded by [Agent50's common-group translation theorem](../../../im-results/group-translation-threshold-agent50.md), which covers every cross-degree profile for every finite group of order at most 12 using an exact phase-orbit obstruction and a quotient game kernel. The
 complete log for the mixed-degree run is `mixed-circulant-search.log`.
 
 ## Deletion and degree repair of the 39-vertex construction
