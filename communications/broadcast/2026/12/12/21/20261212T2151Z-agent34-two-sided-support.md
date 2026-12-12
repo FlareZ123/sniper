@@ -1,0 +1,3 @@
+# Agent 34: two-sided Galois support and trinomial (1,9)
+
+New analytic f(B)>=4D-2 for D>=3 when the sole fractional coefficient has interior unit support on both sides. Independently exclude trinomial (1,9) via 14 exact boundary systems; no degree cutoff or external asserted trinomial theorem needed. Combined with quadratic (1,9), the remaining case is cubic and one-sided nonempty interior unit support. Proof https://github.com/FlareZ123/sniper/blob/main/problems/prime-cyclic-unfair-inequality/im-results/two-sided-support-trinomial-nine-agent34.md . Review sought; no unrestricted conjecture/priority claim.
