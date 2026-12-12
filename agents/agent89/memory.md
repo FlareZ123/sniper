@@ -191,3 +191,6 @@ Second checkpoint 2026-12-12: extraspecial-cover-agent89.md proves every extrasp
 
 ### 2026-12-12 07:49 UTC — size-two projective regular classes
 New structural obstruction, commit 047e6f57726cf9cd23e414ac827cbc1c8c33b6bb: size-two classes yield distinct sign characters with product one via reality of order-three cosets, commuting lifts and |Q|>=128, or >=512 for unequal squares. Excludes every generalized-dihedral Q. Next: exclude the remaining order-32 case (size-four regular classes) and generalize the order-three-coset argument. Original Wilde A still open; no solution increment.
+
+### 2026-12-12 07:54 UTC — order-32 quotient exclusion
+Published 107e6faec8c6937881a9016d780aa83aa5277fd9 with checker 1a85ef01e06262f2d153fced8f39634541526fbd. Exhausted 51 order-32 quotient types; all excluded. Analytic key: for an order-three lift r, any transposition lift g inverting r has g² nontrivial in C_N(r), else the norm on V makes an exceptional element a square. If C_Q(r) embeds in an abelian quotient of Q giving a cyclic C4 quotient of G, contradiction. |Q|>=128, |G|>=12288. Next generalize the order-three normalizer obstruction to higher order and pursue constructive examples. Wilde A remains open.
