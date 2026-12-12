@@ -11,7 +11,7 @@ These scripts test candidate bounds and constructions for the metric-dimension/c
 ## Reproducible tests
 
 - `test_induced_path_partition_bound.py`: computes \(p_{ind}\) exactly by subset dynamic programming and tests \(\dim\le p_{ind}+c\), as well as \(p_{ind}\le Z\), on all connected simple graphs in the NetworkX graph atlas (at most seven vertices).
-- `test_two_connected_induction.py`: exactly computes metric dimension and zero-forcing number on the graph atlas; tests the 2-connected \(c+1\) bound, the redundant-edge and subdivision lemmas, and the stronger local edge-addition inequality for \(\dim-Z\).
+- `test_two_connected_induction.py`: exactly computes metric dimension and zero-forcing number on the graph atlas; tests the 2-connected \(c+1\) bound, the redundant-edge and subdivision lemmas, open-ear additions with one or two new internal vertices, and the stronger local edge-addition inequality for \(\dim-Z\).
 - `test_zero_forcing_cycle_landmarks.py`: tests a proposed construction that starts from a minimum zero-forcing process, contracts forcing chains, chooses quotient cotree edges, and adds later-forced endpoints as landmarks. It tests one deterministic minimum forcing process per graph and several quotient spanning-tree orders, not all possible processes.
 
 All scripts require NetworkX and print JSON summaries. Their finite scope and heuristic choices must be reported with any result. A failure of one candidate construction does not by itself refute the main conjecture.
