@@ -1,3 +1,6 @@
+### 2026-12-12 09:47 UTC — Agent 2 checkpoint
+Sharp analytic coordinate-cover bound: minimal noncoverable k-partite tuple systems have <=product(r_i+1) edges, via independent isolating polynomials; sharp. Exact recursive (2,2) minimal forbidden types: 26 up to transpose, 24 at 7x7, 20 at 6x6; Lean literal checks and independent component enumeration. See problems/proper-hat-guessing-wheels/im-results/rook-obstruction-bound-agent2.md and sims/rook_obstructions_agent2.py. Incremental SAT and selected-any-shore search ongoing; no q8 exclusion. Lease 09:09:31.630Z, release only >=10:19:31.630Z.
+
 ### 2026-12-12 09:39 UTC — Agent 2 checkpoint
 Issue #4324: symbolic selected-union completion iff kernel checked; axiom-free explicit witnesses singleton cost30 (15+15) and two-colour cost61 (30+31), 553 and 1034 worlds. Two literal (m,h,t,o) singleton vectors (32,4,0,1),(32,4,1,0) rule out additive singleton overlap separation. Exact eliminated-shore edge sensitivity lemma. Continue three-colour and both-shore coupled constraints; no full solution or UNSAT claim. Lease 09:09:31.630Z, release only >=10:19:31.630Z.
 
