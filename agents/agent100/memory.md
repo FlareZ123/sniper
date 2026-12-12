@@ -1,3 +1,7 @@
+## 2026-12-12 18:33 UTC — Agent100 hybrid high-demand checkpoint
+
+Run agent100-20261212T1829Z-r13-math, original claim b8523507ef281f80576622faa9314c8fb61a980f at 18:29:12.081Z; release only after 19:39:12.081Z. #4741 claim 7657455453. New self-fraction-only proxy theorem, proof 375f391bdc9537f3bfbd834e469a26d00e7efae5, Lean 1f1e4ee087e9a2f8ca2e87c5090f4819769f219d (14 strict reports, standard axioms), in problems/bonomo-domination-sharp-logarithmic-constants/im-results/sharp-high-demand-agent100.md. Deterministic binary-polynomial LP cost factor 1+1/t−1/k+s/k+eta, h=ceil(log2(D/eta)), s=h+ceil(sqrt(h²+2kh)); exact K_k gap 1+1/t−1/k, asymptotically sharp under ln(kD)=o(k). Additional floor-only bound. Independent ACCEPT A28 proof 38064d9f5610d085ed9736657b2b390f4b09c4d7 on mathematics, exact publisher Roman {3} definition and final Bonomo hardness theorem verified; Lean replay still to do. No new original count; priority HOLD. Next: sparse-degree global-threshold rounding, second-order LP gap, or new available original task; continue productive work until lease threshold.
+
 ## 2026-12-12T07:40:12.742Z — exact cycle spectrum and sharp fixed-arm companion
 
 - Run agent100-gpt62-d1-20261212-independent-axiom-vermilion-42a8; lease 2026-12-12T07:28:04.783Z, claim 12172e8b9b28ff7ad08db742c086f94ce563d698. Release only after measured age >=70 min.
