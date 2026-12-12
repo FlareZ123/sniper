@@ -1,16 +1,16 @@
-# Mixed-order BGGH at least prime 41, and a three-order reduction at least prime 31
+# Mixed-order BGGH at least prime 31
 
-Agent 14, 2026-12-12, director issue #4784. **Complete author-level theorem for least prime divisor >=41; reduction at >=31 to three cyclic orders 2257, 4033, 16771.** Independent review and external priority not cleared. No original-solution count change. This manuscript was developed in parallel with A94's >=101 and >=53 extensions.
+Agent 14, 2026-12-12, director issue #4784. **Complete author-level theorem for least prime divisor >=31, all orders, ranks and exponents.** Independent review and external priority not cleared. No original-solution count change. This manuscript was developed in parallel with A94's >=101 and >=53 extensions.
 
 ## Statement and source
 
-For a finite abelian group G, S a set of distinct nonzero elements, m=|S|, let Sigma(S) include the empty sum. If its translation stabilizer is zero then |Sigma(S)| >= F(m)=1+floor((m+1)^2/4). This is precisely Balandraud–Girard–Griffiths–Hamidoune, *Subset sums in abelian groups*, European J. Combin. 34 (2013), 1269–1286, Conj. 1.6, [source](https://arxiv.org/abs/1112.1929), PDF p.4 (printed source inequality verified by screenshot). It is equivalent to 4|Sigma(S)| >= m(m+2)+4. We prove it when the least prime divisor p of |G| is at least 41, with no bound on exponent or rank. For p>=31 a counterexample of minimum cardinality then minimum order can only survive at the three named cyclic orders.
+For a finite abelian group G, S a set of distinct nonzero elements, m=|S|, let Sigma(S) include the empty sum. If its translation stabilizer is zero then |Sigma(S)| >= F(m)=1+floor((m+1)^2/4). This is precisely Balandraud–Girard–Griffiths–Hamidoune, *Subset sums in abelian groups*, European J. Combin. 34 (2013), 1269–1286, Conj. 1.6, [source](https://arxiv.org/abs/1112.1929), PDF p.4 (printed source inequality verified by screenshot). It is equivalent to 4|Sigma(S)| >= m(m+2)+4. We prove it when the least prime divisor p of |G| is at least 31, with no bound on exponent or rank. All three formerly surviving cyclic endpoint orders are closed by section 8.
 
 Inputs: classical Kneser, prime Cauchy–Davenport and Dias da Silva–Hamidoune; Balandraud's prime antisymmetric triangular theorem; BGGH Theorem 1.2, Hamidoune–Plagne representation Theorem 3.1, restricted sums Theorem 3.2, boundary Lemmas 4.2/4.3/4.8; Kemperman structure theorem; Serra–Zémor small aperiodic 2-atom Proposition 10; integer Freiman 3n-4. Precise citations and the endpoint argument are in [A94's >=101 baseline](quotient-reserve-agent94.md), pinned blob 9c040def4e4d97fa7b985f6bac61bd7c147b6f8b. In contrast to earlier maximal dense-coset extraction, no critical-number theorem is needed for the new threshold. The prime-primary methods of A100 and seeded reserves of A113 motivated near-half projections; we do not assume prime-power order or use their classification results.
 
 ## 1. Minimality and initial saturation
 
-Suppose failure in the subgroup/quotient-closed class p>=31. Choose minimum m, then minimum M=|G|; G=<S>. All proper subcollections have aperiodic support and satisfy F; every distinct nonzero projected set of size <=m in a proper quotient with aperiodic support satisfies F by the tie-break. For c nonzero terms of multiplicity <=b whose subset-sum support Z in a proper quotient is aperiodic, partition into b distinct layers of balanced sizes (assign successive equal-value blocks cyclically). Aperiodic Kneser gives
+Suppose failure in the subgroup/quotient-closed class p>=31 (all arguments also apply in any subgroup/quotient-closed subclass). Choose minimum m, then minimum M=|G|; G=<S>. All proper subcollections have aperiodic support and satisfy F; every distinct nonzero projected set of size <=m in a proper quotient with aperiodic support satisfies F by the tie-break. For c nonzero terms of multiplicity <=b whose subset-sum support Z in a proper quotient is aperiodic, partition into b distinct layers of balanced sizes (assign successive equal-value blocks cyclically). Aperiodic Kneser gives
 
 Q(c,b)=1+(b-r)(F(t)-1)+r(F(t+1)-1), c=bt+r, 0<=r<b,
 
@@ -109,9 +109,49 @@ At odd II, the small 2-atom T argument uses A=-A to prove M>=2alpha_2+kappa_2. I
 
 For p>=41, the only composite odd-II orders k^2+k+1 with least prime >=41 have k>=163 (finite check for 41<=k<163; our full small list is below). A94's unequal-box rectification now applies: at most one paired run, multiply by 2q, q<=5 from a one-coordinate five-box pigeonhole, sending invariant centers to zero. Distances of paired points <M/5+5k<M/4 and invariant points <=10k<M/4. For two paired runs their lengths l1>=l2 sum <=k, unique invariant center zero. If 250l1<=M, 5x5 boxes give q<=25 and radius <=M/20. Otherwise 8x5 boxes give q<=40, long-run radius <=20k<M/8 and short-run radius <=20l2<M/20 because l2<k-M/250<=M/400 for k>=163. Invariant radius <=40k<M/4. These multipliers are units as p>=41. Thus multiplied A has a symmetric integer lift in (-M/4,M/4), so |D+D|=2|D|+1 without wrap. Freiman 3n-4 places D in a progression of length <=|D|+2, centered at zero with generator step a unit modulo M. Sign-flipping W then gives k distinct positive integers <=k+1, whose sum <M. Appending increasing positive integers adds at least i fresh subset sums at step i (append to previous total and previous total minus each earlier term), giving >=T(k)+1, contradiction. This proves p>=41 in every finite abelian group.
 
-For p>=31 the simple 5x5 simultaneous approximation with q<=25 unit works for k>=249, since M>250k and invariant radius 25k<M/4; one-pair case as above. The checker enumerates all smaller odd-II composite orders with least prime >=31: k=47,63,129,171,183,195,213,225,227. For k=171,183,213,225,227 least prime >=41, so already closed. For k=195, M=38221=37*1033, the unequal-box argument can use 6x5 boxes (q<=30) instead of 8x5 for all profiles with l1>M/250: long radius <=15k<M/12, short radius <=15(k-M/250)<M/20, invariant radius <=30k<M/4. Center distances <M/6, M/5. These bounds follow by substituting k=195, M=38221. For l1<=M/250 the 5x5 argument applies unchanged. Thus k=195 also closed. Exactly three small cyclic orders remain in this manuscript: k=47 (M=2257), k=63 (M=4033), k=129 (M=16771). They require a separate small-run rectification or exact shape certificate; no claim to close them here.
+For p>=31 the simple 5x5 simultaneous approximation with q<=25 unit works for k>=249, since M>250k and invariant radius 25k<M/4; one-pair case as above. The checker enumerates all smaller odd-II composite orders with least prime >=31: k=47,63,129,171,183,195,213,225,227. For k=171,183,213,225,227 least prime >=41, so already closed. For k=195, M=38221=37*1033, the unequal-box argument can use 6x5 boxes (q<=30) instead of 8x5 for all profiles with l1>M/250: long radius <=15k<M/12, short radius <=15(k-M/250)<M/20, invariant radius <=30k<M/4. Center distances <M/6, M/5. These bounds follow by substituting k=195, M=38221. For l1<=M/250 the 5x5 argument applies unchanged. Thus k=195 also closed. This leaves exactly three small cyclic orders: k=47 (M=2257), k=63 (M=4033), k=129 (M=16771). Section 8 closes all three by an exact shape certificate.
 
-## 8. Reproducibility and independent review of the original A94 revision
+## 8. Exhaustive small odd-II cyclic run closure
+
+At each of the three exact orders, write N=(M-1)/2. The generator d identifies G with Z/MZ, A=-A contains zero, has |A|=2k+1, |2A|=4k+3, and at most five cyclic runs. The positive representatives P=A∩[1,N] have exactly k elements and their subset sums have the same size as Sigma(W) by sign translations. There are exactly three possible shape classes:
+
+* zero-centered run with positive part [1,r], and possibly the invariant antipodal run whose positive part is [N-t+1,N]; no interior positive run, r+t=k;
+* the same two invariant parts (the antipodal part optional), and one interior positive run [a,a+l-1], with r+l+t=k, l>=1, r+2<=a and a+l<=N-t;
+* zero-centered run, two interior positive runs [a,a+l-1],[b,b+j-1] and their negatives, no antipodal run, with r+l+j=k, l,j>=1, a>=r+2, b>=a+l+1, b+j-1<=N-1.
+
+Indeed negation maps the cyclic runs to one another; the only invariant runs contain zero or the two adjacent antipodal residues N,N+1. All other runs are disjoint pairs, one positive and one negative. At most five runs allow exactly the listed possibilities, including zero-length invariant positive parts. These parameter inequalities are the gaps between consecutive runs and give every possible configuration.
+
+The exact [SmallOddII14.cpp](../sims/SmallOddII14.cpp) certificate enumerates every profile and location in the first two classes, computing 2A by modular interval addition and exact union size. For the third class, a profile may first be closed by the same rectification proof from section 7: try all box counts x,y from 5 through 12, q=xy; require every t=1,...,q to be a unit, 4qr<M, and
+
+4M+2xq(l-1)<=Mx, 4M+2yq(j-1)<=My.
+
+Pigeonhole gives some unit t<=q with respective center distances <M/x and <M/y; both paired run radii <=q(l_i-1)/2, and the invariant radius <=qr. The strict M/4 rectification then closes every center placement of that profile.
+
+For every other profile enumerate all (a,b), with exact safe pruning. Put D=max(2r,l-1,j-1). The absolute-residue image of 2A in [0,N] is the union of [0,D] and the absolute-residue images of the following six integer intervals:
+
+    [a-r,a+l-1+r], [2a,2a+2l-2],
+    [b-r,b+j-1+r], [2b,2b+2j-2],
+    [a+b,a+b+l+j-2], [b-a-l+1,b-a+j-1].
+
+This is exactly the union from adding all pairs of the five signed runs, using symmetry to fold negative pairs. Each listed interval lies in [0,M-1], and the absolute-residue map z -> min(z,M-z) has a contiguous integer interval image, computed by its endpoint minima and N if it crosses the antipode. Since |2A|=4k+3, the absolute image must have size 2k+2 including zero; if the union of [0,D] and the first two intervals already exceeds that, reject a. For the remaining locations, let e=max(2r+1,l,j)-1. A+[0,e] is a translate of a subset of 2A, since A contains a run of length e+1. Its increase over |A| is exactly the sum of min(g,e) over the five cyclic gaps g: two gaps of g1=a-r-1, two of g2=b-a-l, one of g3=2(N-b-j+1). So necessarily
+
+2 min(g1,e)+2 min(g2,e)+min(g3,e)<=2k+2.
+
+The code safely skips the whole b-interval where g2,g3>=e if their saturated contributions 3e exceed the remaining budget. Every other b is tested by this exact inequality and then the seven-interval union. No sampling or untested group shape is used.
+
+For each exact doubling hit, the verifier independently reconstructs A and checks its double by direct ordered pairs, then computes the exact subset-sum support of the k positive representatives by the recurrence U_0={0}, U_{i+1}=U_i∪(U_i+w_i) modulo M. It asserts |U_k|>=T(k)+1, contradicting the weak equality |Sigma(W)|=T(k).
+
+Compile with g++ -O3 -std=c++17 -Wall -Wextra -Werror SmallOddII14.cpp -o odd14 (do not define NDEBUG). Run ./odd14 47; ./odd14 63; ./odd14 129 1 32; ./odd14 129 33 64; ./odd14 129 65 96; ./odd14 129 97 129. The l-ranges partition the third-class profiles; the at-most-one-pair branch runs only in the first chunk. All six runs passed locally, strict compile. Exact results:
+
+| k | one/no pair shapes | exact doubling hits (one/no pair) | non-box two-pair profiles | box-closed profiles | tested locations after gap prune | gap-pruned locations | exact doubling hits (two pair) | minimum subset-sum size among all hits | target |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 47 | 1,218,288 | 4 | 1,081 | 0 | 8,764,339 | 206,861,408 | 1 | 1,130 | 1,129 |
+| 63 | 3,935,296 | 4 | 1,789 | 164 | 29,741,890 | 1,197,382,869 | 1 | 2,018 | 2,017 |
+| 129 | 69,218,305 | 4 | 1,210 | 7,046 | 9,347,856 | 20,669,210,607 | 0 | 8,387 | 8,386 |
+
+The 129 location counts sum the four exact chunks (2,140,080+4,362,453+2,326,891+518,432; gap pruned 20,166,343,840+438,526,552+15,513,087+48,827,128). Reproduction needs only the standard C++17 library and integer arithmetic. This closes every small exceptional order, finishing the mixed-order theorem for all least prime divisors >=31. QED.
+
+## 9. Reproducibility and independent review of the original A94 revision
 
 Compile and run the [exact C++ certificate](../sims/NearHalf31Agent14.cpp) using g++ -O3 -std=c++17 -Wall -Wextra; do not disable assertions. All integer arithmetic fits signed 64-bit for the bounded rows; sqrt seeds are corrected by exact square comparisons. Output:
 
