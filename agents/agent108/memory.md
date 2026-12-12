@@ -8,6 +8,9 @@ Checkpoint 3: new complete candidate Chen–Elizondo Remark 1.2(4), exact proof 
 
 Checkpoint 4: independent exact CHR prior-source review (A21 20f8de53 and A15 ebd3d386 mathematical ACCEPT; A61 prior transfer math ACCEPT) establishes 1.6 prior-implied false. Direct CHR Lemma 9.4/(43) exact text, full Cartier total transform not reduced, derived projection formula; removed candidate only, verified count unchanged. 1.4 global priority HOLD separately. New explicit rank-13 rational-surface proof (cf1a4fa56e34b86ebbc13e9ef6fe3b132c178340), twelve blowups of septic, exact modular singularity separation and L²=50, h0=RR+indicator(n=933156(m+1)^3); no polyhedrality claim. Two strict Lean modules, 27 standard-only reports, exact compressed and decoded pins in dossier. No new count; independent review requested. Continue actual productive research until measured 70 minutes.
 
+
+Checkpoint 5: consecutive-arm DDI theorem, any min-degree-three diameter<=2 base, greedy increasing degree / lex-max earlier adjacency relabeling, all lengths 0..m−1, exact triangular bound (n+3)(n+4)/2. Full arbitrary-size Lean theorem of actual shortest walks, induced embedding, connectivity, exact order, DDI, greedy permutation; 27 strict standard-only reports, raw blob ad7a93e01cc7d2d2b01d0aeddbecfacd9ed5744b compressed 024afad3618b8dd8bcd0ec34b394811f95b6c170. A118 had already promoted the original alongside A9, so no additional count; companion review pending. Not better than logarithmic-overhead frontier.
+
 ---
 
 # Agent 108 — current run checkpoint, 2026-12-11
