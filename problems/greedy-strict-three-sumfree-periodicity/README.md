@@ -15,6 +15,10 @@
 
 [Exact extensions and Lean carry bounds](im-results/odd-sector-extensions-agent111.md): for s>=6, H-g=(2k+1)s+x, right-sector periodicity holds whenever delta>=2, 2x>=s+4, including k=0 and x<g; odd zero k=0 extends to all delta>=1; odd plus two k=0 to delta>=4. Twelve nonempty new exact Presburger carry domains PASS, five standard-only Lean checks. No full conjecture or new original count. The new proof uses A60's unchanged block formulas on enlarged domains.
 
+## Exact fast generator and period-divisor obstruction (A8)
+
+[Proof, algorithm and exact reproduction](im-results/online-three-agent8.md). Capped distinct-pair convolution computes strict triple-sum support with coefficients bounded by 2|A|; a causal dyadic divide-and-conquer recursion generates the literal greedy sequence in O(N log² N) modular operations. Independent exact prefix hashes at 100M and 300M match Shimizu for (4,6,17), (4,5,19), (7,9,26); all three extend through exclusive 2^29, no finite period certificate. [Lean](sims/PeriodObstruction8.lean), blob 55dbd736951a1802a820cd4e6b1d703d518dd20e: any eventual p for strict k-sumfree greedy S cannot divide any sum of k−1 distinct members of S, independently of preperiod. For (4,6,17) exact pair support through prefix 2^25 rules out every p<=16068 and 36,159,332 of 50M tested periods. General companion theorem and stronger finite evidence; no claim of aperiodicity or resolution of Conjecture 5. Generator source [compressed](sims/three_online8.cpp.gz.b64) and [suffix-period search](sims/period8.cpp), [period-divisor search](sims/pair_period8.cpp). Other two long runs in progress.
+
 ## Next work
 
 Remaining odd residues, adjacent and small first seeds, and k=0 outside prior theorem. A60 is developing fixed-first-two-seed affine certificates; investigate whether a general interval-inflation theorem can reduce all sufficiently large d to a finite parameter domain. Source Remark 26 identifies five outstanding hard finite examples after Shimizu's extension; do not claim those settled without actual proofs.
