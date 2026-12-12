@@ -39,7 +39,9 @@ pair-type supports must intersect. Two distinct pair types with nonempty
 support intersection share exactly one color, forcing both shared views to
 that color; identical off-diagonal pair types are the only case with a
 two-color intersection. Thus only 24 of the 36 ordered pair-type combinations
-can occur. The exact join table contains 339 assignments.
+can occur; 18 are distinct compatible pairs, each sharing exactly one color.
+These finite pair-type counts are also checked in Lean. The exact join table
+contains 339 assignments.
 
 The two interior tables are disjoint and join to 576 assignments on 16
 interior views. The two marked views are disjoint from both joined sets. Thus
