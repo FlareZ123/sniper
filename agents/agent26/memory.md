@@ -479,3 +479,7 @@ Full a-spine repeated-hole relative packing: trim first parsed through last lite
 
 
 2026-12-12 second checkpoint, #4203: strict-cross pair packing fully proves full two-spine B(w)<=2(B+1) exact Parikh joint replacement, including genuinely overlapping first-hole pairs. Lean CrossSpine26.lean proves cross_pack_exists with standard axioms only. Constructor passed 5000 exact cases, 281 genuine overlap cases. See problems/weighted-prefix-cardinality/im-results/strict-cross-spine-agent26.md. Beyond 2H, same-left comparison and S-token-headed noncompletable differences occur; pursue relative Parikh-stock positivity for shifted profile. Corrected first checkpoint witness window count to three each. No original count change.
+
+
+### 2026-12-12 third #4203 checkpoint
+Parsed-hole rather than literal-hole tags. Fixed positive parsed h-count gives prefix antichain, and b-terminal ordinary parsed prefix differences remain right-completable by leading-a carry. Exact joint |D|+1 for arbitrary rank and common hole count with b/empty tails. Lean ParsedTail26.lean two audits; 5719 UD diagnostics. Counterexample to unrestricted a-tail lemma. See problems/weighted-prefix-cardinality/im-results/parsed-tail-spine-agent26.md. Continue at mixed a-terminal cuts, or multi-free singleton rank-two macro stock positivity; no original count change.
