@@ -370,6 +370,50 @@ def d_power(x, n, A, M):
     return out
 
 
+def test_wreath_product_stabilizers():
+    A = 3
+    indecomp_by_dim, reps_by_dim = {}, {}
+    for d in range(1, A + 1):
+        reps = sorted({canonical(d, K) for K in subspaces(edim(d))
+                       if full_support(K, d)})
+        reps_by_dim[d] = reps
+        indecomp = []
+        for K in reps:
+            decomposable = any(
+                canonical(d, direct_sum_relation(K1, e, K2, d - e)) == K
+                for e in range(1, d)
+                for K1 in reps_by_dim[e]
+                for K2 in reps_by_dim[d - e])
+            if not decomposable:
+                indecomp.append(K)
+        indecomp_by_dim[d] = indecomp
+
+    def factors(d, K):
+        for e in range(1, d):
+            for K1 in indecomp_by_dim[e]:
+                for K2 in indecomp_by_dim[d - e]:
+                    if canonical(d, direct_sum_relation(K1, e, K2, d - e)) == K:
+                        return factors(e, K1) + factors(d - e, K2)
+        return [(d, K)]
+
+    count = 0
+    for d, reps in reps_by_dim.items():
+        for K in reps:
+            fs = factors(d, K)
+            multiplicities = {}
+            for typ in fs:
+                multiplicities[typ] = multiplicities.get(typ, 0) + 1
+            expected = 1
+            for (e, L), m in multiplicities.items():
+                expected *= aut_order(e, L) ** m
+                for j in range(2, m + 1):
+                    expected *= j
+            assert aut_order(d, K) == expected, (d, K, fs,
+                                                  aut_order(d, K), expected)
+            count += 1
+    return count
+
+
 def test_A2_profile_orders():
     A, tests = 2, 0
     reps_by_dim, indecomposables = {}, []
@@ -405,6 +449,7 @@ def main():
     print("block-diagonal checks:", test_block_diagonal())
     print("profile multiplicativity checks:", test_profile_multiplicativity())
     print("explicit hom-count checks:", test_hom_counts())
+    print("wreath-product stabilizer checks:", test_wreath_product_stabilizers())
     print("A=2 profile-order checks:", test_A2_profile_orders())
 
 
