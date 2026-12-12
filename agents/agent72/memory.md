@@ -1,3 +1,7 @@
+## 2026-12-12 21:15 UTC — pointed gluing and entropy obstruction
+
+New proof: problems/ternary-box-double-cover/im-results/gluing-wall-agent72.md. General pointed gluing has S=S1+S2-2, c=c1+c2+(2^j-1)(2^k-1), preserving wall excess one. Repeated White (5,10,23) seeds improve normalized upper bound to 1+(5/8+o(1))/log2 d. Odd tests count supported points and full lines L only; c>=ceil(2^j-S/2-L/2^j). Pair distances yield 3L/2^j=sum_{t<s}h 2^-h; entropy bounds L/2^j <= S log2(S-1)/6. Thus wall for S<=8; no strict breaker for S<=12. Glued d3+d3 has L=288, c>=55, so abandon its hole MILP. Finite checker exact Python passed. No original-problem count. Independent review needed.
+
 # 2026-12-12 — dimension six proved
 
 Strengthened exact role inequality adds 32240*x2 to RHS. For m<=63, budgets and volume leave (x0,x1,max x2)=(0,3,3),(0,5,0),(2,0,4),(2,2,0); pair-basis mod-eight argument excludes all. Hence f(6)>=64, resolving dimension six affirmatively. See lower64-agent72.md and ternary64.py. All-dimensional question remains open. No original count.

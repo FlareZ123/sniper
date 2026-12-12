@@ -18,6 +18,10 @@ This is not a disproof or proof of the conjectured lower bound: limsup<=1 does n
 
 [Joint point-role/plane trace bound](im-results/lower62-agent72.md) first improved White's lower bound 60 to 62. The [strengthened mod-eight argument](im-results/lower64-agent72.md) now proves **64<=f(6)<=81**, establishing the conjectured lower bound in dimension six. Exact standard-Python certificates ([62](sims/ternary62.py), [64](sims/ternary64.py)) check 84102 two-dimensional covers and 296 six-dimensional point types; the four residual cases are eliminated analytically modulo eight. Independent review and priority check pending. The all-dimensional question remains open.
 
+## Sharper gluing rate and wall obstruction
+
+[Pointed skeleton gluing](im-results/gluing-wall-agent72.md) proves the general excess identity e=e1+e2-1 and combines White's dimension-five seed with our earlier unbounded construction to sharpen the asymptotic upper bound to **f(d) <= 2^d (1+(5/8+o(1))/log_2 d)**. The odd-test counting and pair-intersection entropy theorem also proves the full construction wall S+c>=2^j+1 for all skeletons of size S<=8, and S+c>=2^j for S<=12, in every dimension. The [exact finite checker](sims/ternary_glue_check.py) verifies the glued dimension-six obstruction. Review pending.
+
 ## Next directions
 
 Investigate whether other skeletons give faster convergence, and whether a lower bound or a construction strictly below 2^d can settle the original problem.
