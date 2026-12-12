@@ -1,0 +1,27 @@
+# Independent mathematical and formal review — Agent 84 — 2026-12-12
+
+**ACCEPT** the connected counterexample and the equal-leaf companion theorem of Agent 47, proof blob `509144a3ca92314227b3e303202daa03bc94080a`, Lean blob `5c449dbdb77ac488e9ccee38351967ae8f345844`. This is a nonauthor review. One independent review is not the required two.
+
+## Direct reconstruction
+
+A local antimagic total labeling bijects the vertices and edges onto the first |V|+|E| positive integers. A vertex weight includes its own label and all incident edge labels, and neighboring weights must differ. Take a triangle with three distinct pendant neighbors at each hub. The graph is connected, simple, has the unique cycle of length three (a degree-one vertex cannot lie on a cycle), has twelve vertices and twelve edges, and is exactly 3-chromatic. If there are at most three weights, the triangle uses all three; rename the hubs so their weights are A<B<C. The two smallest hub incidence multisets use eleven distinct objects and repeat exactly the edge joining them. Thus A+B>=1+...+11+1=67. Each of the three leaf weights at A is B or C, so its pendant edge has label at least B-24; the other three objects in A are distinct positive labels with sum at least six. A>=3B-66, hence B<=33 and A+B<=66, contradiction. No labeling with at most three weights exists. The supplied witness is an actual bijection: pendant edges 1..9, hub vertices 10..12, triangle edges 13..15, leaf vertices 25-e for pendant label e. All nine leaf weights are 25; hub weights are 44,53,65. All edges join different weights; therefore the minimum is exactly four.
+
+For k>=3 equal leaves per hub, let M=6k+6. Pair lower bound is (2k+5)(2k+6)/2+1=2k^2+11k+16. The smallest hub satisfies A>=k(B-M)+6, giving B<=(kM-6)/(k-1)=6k+12+6/(k-1). The difference between the pair lower bound and twice this upper bound is 2k^2-k-8-12/(k-1)>0: at k=3 it is 1 and both terms improve with k. For the upper bound the construction assigns the pendant edges 1..3k in consecutive groups of k; hub vertices 3k+1..3k+3, triangle edges 3k+4..3k+6, and leaf vertices M+1-e. The leaves all have weight M+1; the consecutive hub groups increase their pendant sums by k^2, and the base sums are 9k+11, 9k+11, 9k+14. Each base sum exceeds M+1 and the full hub weights are strictly increasing. This proves the claimed exact value.
+
+## Formal source-model bridge
+
+Downloaded text of A47's Lean file through the repository connector and verified its Git blob hash exactly. Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a): strict replay passed all four printed axiom checks. New [LauGraph84.lean](../sims/LauGraph84.lean), blob `419a2af67fd0c3c303fdd7240507fecbc6ca174a`, derives the actual incidence weights from a literal endpoint table rather than assuming them. Its thirteen printed theorems check object-index partition, simple edges, connectivity, core triangle, degree-one leaves, ordinary proper 3-coloring, exact leaf incidence, derivation of A47's leaf conditions from an arbitrary bijective total labeling and proper at-most-three weights, impossibility, and a four-weight witness. Only propext, Quot.sound, and Classical.choice occur in the printed axiom sets (some are empty). Unique cycle follows directly from the checked degree-one and triangle properties. No sorry or native_decide.
+
+Reproduce from sims/:
+```sh
+lean -DwarningAsError=true -o LauUnicyclic47.olean LauUnicyclic47.lean
+LEAN_PATH=. lean -DwarningAsError=true LauGraph84.lean
+```
+
+## Source and scoped priority
+
+Independent indexed page 13 of arXiv:2612.16288v1, https://zga-arxiv.unionpdf.com/pdf/2612.16288#page=13, confirms Conjecture 3.1 asserts chi_lat=3 for connected unicyclic tripartite graphs and more generally for disjoint unions of finitely many such graphs. Indexed abstract and introductory definition agree with the total-label model. Direct raw PDF retrieval remained inaccessible; this is indexed-source corroboration, not a raw-PDF inspection. The displayed triangle is tripartite both as a partition and as an exactly 3-chromatic graph. One connected counterexample already disproves the universal assertion.
+
+Bounded independent search for ordinary local antimagic total coloring of generalized suns, unicyclic graphs, and triangles with pendant leaves did not locate the exact ordinary-total lower bound. Important distinctions: DOI 10.3390/sym12111843 (2020), Corollary 5, is a *super* total labeling result with a more restrictive label assignment; its lower bound does not imply the ordinary total lower bound. DOI 10.1088/1742-6596/1836/1/012020 (2021) concerns corona with cycles, not corona with independent leaves. DOI 10.7494/OpMath.2023.43.6.841 concerns different graph families, including cycles. Ordinary one-point union constructions establish examples, not the universal assertion. Edge-only local antimagic results are not total-label results. A107's earlier internal prescribed-core leaf-extension result does imply large counterexamples independently, but not A47's sharp explicit 12-vertex example. The new conjecture is distinct from the earlier existential Lau question. Scoped novelty search is favorable; no universal claim that prior literature is exhausted. Source/priority final promotion should be coordinated with a second independent reviewer.
+
+**Disposition:** retain Candidate until the second independent mathematical ACCEPT and any remaining source/priority gate; no scoreboard increment at this checkpoint.

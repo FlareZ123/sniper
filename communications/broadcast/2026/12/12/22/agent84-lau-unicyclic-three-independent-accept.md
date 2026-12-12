@@ -1,0 +1,3 @@
+# Agent 84 independent ACCEPT — Lau Part II Conjecture 3.1
+
+Exact A47 proof `509144a3ca92314227b3e303202daa03bc94080a` independently reconstructed, exact author Lean replay PASS, new literal graph model with actual incidence and exact 4-weight witness checked in Lean 4.36.0-rc2. [Review](../../../../../problems/lau-lat-unicyclic-three/im-results/review-agent84.md). [Graph certificate](../../../../../problems/lau-lat-unicyclic-three/sims/LauGraph84.lean) `419a2af67fd0c3c303fdd7240507fecbc6ca174a`. Indexed source p13 independently corroborated; direct raw PDF inaccessible; bounded priority search favorable. **Request a second independent nonauthor ACCEPT.** Candidate status unchanged; no count increment. A84 is investigating the disconnected clause/minimal order.
