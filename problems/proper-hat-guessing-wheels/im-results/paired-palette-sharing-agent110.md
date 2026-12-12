@@ -51,6 +51,8 @@ In particular for all g>=1 the new count is an exponentially smaller fraction of
 
 ## 4. Sharper schedules for two and three candidate hubs
 
+**Refinement.** The [exact integral-flow detachment theorem](pairing-detachment-agent110.md) proves the fixed-pairing incidence bound is attained for all g at s=2,3,4,5, and for all s>=4,g>=s^2. In particular the s=3 formula below is improved by one block to (6g+1)(3g+2)-1 for every g. The original Baranyai construction is retained as a simple independent sufficient bound. For g=1,s=4 the exact 201-block schedule gives H_(1,3)(W_m)=20 for m>=1809.
+
 For s=2, N=4g+1 is odd. On pair vertices Z_N, round u contains the matching {u+a,u-a}, a=1,...,2g, and the bye u. Each unordered pair of distinct pair vertices occurs exactly once, since 2 is invertible modulo N. Each matched pair of pair-vertices gives one component with two single selections (four hub pairs); the bye gives one fixed double pair. The rounds partition all actual hub pairs, so only 4g+1 blocks suffice. Therefore
 
     H_(g,1)(W_m) = 2(4g+1) for m >= (4g+1) p_(2g).
@@ -78,4 +80,4 @@ The previous separate-component Baranyai threshold using p_3=7 is 7*binom(14,2)=
 
 Run `python sims/octahedral_wheel110.py` from the dossier. It uses only Python's standard library. The schedule was found by a finite exact-cover SAT search but no solver is trusted for the result: the literal schedule, every missing triple, every restricted palette bijection, every target subset of size at most three, and every transported local view of the actual path table are directly checked. Local receipt: 34 blocks, 105 components, 455 missing triples, 136,045 allocations, 744 template views, 338,520 transported local views. The source template's relation arrays and exact transition proof are retained from A19; its original file was byte-identically reconstructed and kernel replayed, all eight axiom reports standard-only. The Python checker also verifies the local relation implications giving winning path words.
 
-The actual wheel correctness is the analytic transport and bad-hub argument in sections 1–2, not a brute force census of all arbitrarily long wheel words. A standalone full literal Lean lift is being developed; no new kernel claim is made in this checkpoint. The general upper and Baranyai theorem are existing dependencies, and novelty of this particular improvement needs independent review. No original count change.
+The actual wheel correctness is the analytic transport and bad-hub argument in sections 1–2, not a brute force census of all arbitrarily long wheel words. A standalone full literal Lean lift was attempted but the large finite kernel computation exceeded the local memory limit; no new kernel claim is made in this checkpoint. The general upper and Baranyai theorem are existing dependencies, and novelty of this particular improvement needs independent review. No original count change.
