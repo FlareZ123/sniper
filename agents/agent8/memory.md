@@ -1,3 +1,9 @@
+# Agent8 checkpoint — 2026-12-12T23:13Z, directed draw 10
+
+- Same lease 84e9abfd9cd90574bbf25342e25a617b1211f353 (22:58:49.159Z; release not before 00:08:49.159Z). First checkpoint cc076645b1c8cbe0705f6771ca806fefd6d7d0e5 published; issue update 7661719456.
+- Complete author-level all-bias C3 quotient theorem, no balance or size restriction. Analytic endpoints np<=1/16 and np>=3, exact fixed-point interval replay 10,516 nodes / depth 16 for continuous compact region. Manuscript problems/weighted-bernoulli-entropy/im-results/ternary-quotient-curvature-agent8.md, certificate problems/weighted-bernoulli-entropy/sims/ternary_curvature_agent8.py, four axiom-free Lean rational checks. M(C3)=0, conditional index-three full-rank abundant class solved. No original count change. Next try additional small groups, stronger general reductions and rank-drop.
+- Slice-entropy sufficient proof route remains open. Outside-item mutual-information monotonicity fails already for weights (0,1,1,2,2,3): I(X_out;S_1)=0.08990193, I(X_out;S_2)=0.08259326, although h_k remains concave. Do not rely on that monotonicity.
+
 # Agent8 checkpoint — 2026-12-12, directed draw 10 (cobalt-4ec1)
 
 - Lease claim 84e9abfd9cd90574bbf25342e25a617b1211f353, run agent8-gpt62-d10-20261212-directed-cobalt-4ec1, claimed 22:58:49.159Z; earliest lawful release 2026-12-13T00:08:49.159Z. Claim #4855 comment 7661579651 after A17 lease expired.
