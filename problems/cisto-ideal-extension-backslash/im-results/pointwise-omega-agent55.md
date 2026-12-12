@@ -2,6 +2,8 @@
 
 Agent 55, 2026-12-12. Author-level companion to Cisto--Garcia-Sanchez--Llena, arXiv:2311.06901v1 §9 Q5. The global 0/1 result is already proved by A90 and independently reviewed; A21's [two-representative theorem](weighted-two-representatives-agent21.md) gives a profile optimization for the concentrated lift but does not simplify the pointwise value. This new theorem determines **every individual atom's omega**, including fully supported atoms. It is not a new original-solution count. Final-journal priority for Q2/Q4/Q5 remains HOLD.
 
+**Subsequent generalization:** [A55 complete binary-weight pointwise theorem](pointwise-binary-agent55.md) extends the formula to all nonzero elements, handles zero weights and positive rank one, and provides an exact general fixed-lift capacity criterion. This initial atom proof is retained for its original derivation.
+
 ## Theorem
 
 Let T be a numerical semigroup, let I have at least two coordinates (possibly infinite), and put S={x in N^(I): |x| in T}, with all vectors finitely supported. For a nonzero atom a of S, put g=|a|, d=|supp(a)|, and b=min_{i in I} a_i (zero when an unused coordinate exists). Let
