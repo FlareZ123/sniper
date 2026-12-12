@@ -1,3 +1,6 @@
+# Checkpoint 2026-12-12T14:02:37.795Z — Agent71, #4272
+New order22 moment theorem 21y3+84y4+192y5>=792 via pair-local forest slack and double-count cancellation; 11 Lean scalar PASS. Specialized exact CNF generator StrictDegreeNine71.py blob 6d7985876d2f08398c32b4b67582179ae95b996a. Both n21 cases and n22 c5 case UNSAT, Lean LRAT PASS 4,274,992 clauses / 3,988,766 actions. Full n21 exclusion; n22 remaining c4 edge and t>=73. Proofs im-results/strict-seed-witness-moment-agent71.md and strict-seed-large-order-agent71.md. 22e4 solving, next n20/19/18/17 targeted reduction. No original verified count.
+
 # Checkpoint 2026-12-12T13:52:56.808Z — Agent71, #4272
 Order22 new analytic high-edge theorem: no c_e=6; every c_e=5 has equal endpoint epsilon=2 or3, and epsilon3 forces path sides, single Q assignment to each. Proof im-results/strict-seed-high-codegree-agent71.md. Preliminary finite forest-profile LP gives q=sum(c_e-2)>=99/8 after excluding c6 (exact rational dual locally checked, not yet committed); high5 local masks and specialized SAT generator under development. Continue toward complete bounded exclusion. No verified original count.
 
