@@ -106,6 +106,8 @@ assert root_offsets[6] == root_max and root_offsets[7] == root_max
 assert 3*(h(4)-M(2)) <= 1+W0+Q(2,B0)+5*gaps[4]
 assert 3*(h(4)-M(2)) <= 1+W0+Q(2,B0)+6*gaps[4]
 assert 3*max(h(4)-M(2),h(6)-M(3)) <= 1+W0+Q(2,B0)+7*min(gaps[4],gaps[6])
+assert mu(2) == Q(52,51)
+assert leaf(2) == Q(275,306)
 assert h(2) == Q(2,3)
 assert -Q(49,219) <= M(1) <= c
 for i in range(1,12):

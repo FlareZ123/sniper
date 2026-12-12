@@ -93,6 +93,8 @@ theorem small6_root : 3*(h 4-M 2)≤1+w0+2/24+6*gap 4 := by decide +kernel
 theorem small7_root : 3*max (h 4-M 2) (h 6-M 3)≤
   1+w0+2/24+7*min (gap 4) (gap 6) := by decide +kernel
 
+theorem mu2_exact : mu 2=52/51 := by decide +kernel
+theorem degree2_leaf_bound : leaf 2=275/306 := by decide +kernel
 theorem cycle_density : h 2=2/3 := by decide +kernel
 theorem M1_upper : M 1≤c := by decide +kernel
 theorem M1_lower : -49/219≤M 1 := by decide +kernel
@@ -116,6 +118,8 @@ theorem M_superadditive : ([1,2,3,4,5,6,7,8,9,10,11] : List Nat).all (fun i =>
 #print axioms small5_root
 #print axioms small6_root
 #print axioms small7_root
+#print axioms mu2_exact
+#print axioms degree2_leaf_bound
 #print axioms cycle_density
 #print axioms M1_upper
 #print axioms M1_lower
