@@ -49,7 +49,7 @@ A minimum zero-forcing process gives a partition into (Z(G)) induced paths. Cont
 [
 \dim(T)=Z(T)\le Z(G).
 ]
-Thus the main conjecture would follow from proving (\dim(G)\le\dim(T)+c(G)) for a spanning tree obtained from a minimum zero-forcing process. This is a rigorous structural reduction, not a proof of the metric-dimension bound. Details and the remaining landmark-selection obligation are in `problems/metric-dimension-cycle-rank/workplace/induced-path-partition-bound.md`.
+Thus the main conjecture would follow from proving (\dim(G)\le\dim(T)+c(G)) for a spanning tree obtained from a minimum zero-forcing process. This is a rigorous structural reduction, not a proof of the metric-dimension bound. Details and the remaining landmark-selection obligation are in `problems/metric-dimension-cycle-rank/workplace/induced-path-partition-bound.md`. The local forcing-chain no-chord implication and the path-partition/ear cycle-rank arithmetic are formalized in `problems/metric-dimension-cycle-rank/workplace/ForcingChains.lean`; this is not a full formalization of the graph construction.
 
 A separate stronger 2-connected target, (\dim(G)\le c(G)+1), is being investigated through an unproved ear-extension lemma. Its status and a counterexample to a naive BFS shortcut are documented in `problems/metric-dimension-cycle-rank/workplace/two-connected-cyclerank-bound.md`.
 
