@@ -164,6 +164,57 @@ theorem mul_nonneg_iff_pos_left (p x : Rat) (hp : 0 < p) :
   · intro h
     exact Rat.mul_nonneg (Rat.le_of_lt hp) h
 
+/-- The bracket is invariant under the diagonal shift (m,j) -> (m+1,j+1). -/
+theorem bracket_diagonal (r E : Rat) (m j : Nat) :
+    bracket r E (m+1) (j+1) = bracket r E m j := by
+  have hExp : (m+1)-(j+1)-1 = m-j-1 := by omega
+  simp [bracket, hExp]
+
+/-- The adjacent-rank increment scales by r^2 under the same diagonal shift. -/
+theorem increment_diagonal_scaling (r A : Rat) (m j : Nat)
+    (hjm : j < m) (hr : r ≠ 0) (hA : A ≠ 0) (hr1 : r ≠ 1) :
+    increment r A (m+1) (j+1) = r^2 * increment r A m j := by
+  rw [rank_step r A (m+1) (j+1) (by omega) hr hA hr1,
+      rank_step r A m j hjm hr hA hr1,
+      bracket_diagonal]
+  have hExp : (m+1)+(j+1)+3 = (m+j+3)+2 := by omega
+  simp [hExp, Nat.pow_add]
+  grind
+
+/-- Every increment is a positive-power multiple of the first-column increment. -/
+theorem increment_from_first_column (r A : Rat) (m j : Nat)
+    (hjm : j < m) (hr : r ≠ 0) (hA : A ≠ 0) (hr1 : r ≠ 1) :
+    increment r A m j = r^(2*j) * increment r A (m-j) 0 := by
+  induction j generalizing m with
+  | zero => simp [increment]
+  | succ j ih =>
+    have hsmall : j < m-1 := by omega
+    have hshift := increment_diagonal_scaling r A (m-1) j hsmall hr hA hr1
+    have hM : m-1+1 = m := by omega
+    rw [hM] at hshift
+    have hbase := ih (m-1) hsmall
+    have hindex : (m-1)-j = m-(j+1) := by omega
+    rw [hshift, hbase, hindex]
+    have hpow : 2*(j+1) = 2*j+2 := by omega
+    simp [hpow, Nat.pow_add]
+    grind
+
+/-- For positive r, the sign of an increment is preserved by diagonal shift. -/
+theorem increment_diagonal_sign_iff (r A : Rat) (m j : Nat)
+    (hjm : j < m) (hr0 : 0 < r) (hA : A ≠ 0) (hr1 : r ≠ 1) :
+    0 ≤ increment r A (m+1) (j+1) ↔ 0 ≤ increment r A m j := by
+  rw [increment_diagonal_scaling r A m j hjm (Rat.ne_of_gt hr0) hA hr1]
+  exact mul_nonneg_iff_pos_left _ _ (Rat.pow_pos hr0)
+
+/-- The sign of every increment is the sign of the first-column increment at gap m-j. -/
+theorem increment_sign_from_first_column (r A : Rat) (m j : Nat)
+    (hjm : j < m) (hr0 : 0 < r) (hA : A ≠ 0) (hr1 : r < 1) :
+    0 ≤ increment r A m j ↔ 0 ≤ increment r A (m-j) 0 := by
+  have hr : r ≠ 0 := Rat.ne_of_gt hr0
+  have hrne : r ≠ 1 := Ne.symm (Rat.ne_of_gt hr1)
+  rw [increment_from_first_column r A m j hjm hr hA hrne]
+  exact mul_nonneg_iff_pos_left _ _ (Rat.pow_pos hr0)
+
 /-- The sign of the adjacent-rank increment is exactly the sign of the bracket. -/
 theorem increment_sign_iff (r A : Rat) (m j : Nat)
     (hjm : j < m) (hr0 : 0 < r) (hr1 : r < 1) (hA : A ≠ 0) :
@@ -212,6 +263,11 @@ end PFJacobiRankStructure90
 #print axioms PFJacobiRankStructure90.bracket_strictly_increasing
 #print axioms PFJacobiRankStructure90.prefactor_pos
 #print axioms PFJacobiRankStructure90.mul_nonneg_iff_pos_left
+#print axioms PFJacobiRankStructure90.bracket_diagonal
+#print axioms PFJacobiRankStructure90.increment_diagonal_scaling
+#print axioms PFJacobiRankStructure90.increment_from_first_column
+#print axioms PFJacobiRankStructure90.increment_diagonal_sign_iff
+#print axioms PFJacobiRankStructure90.increment_sign_from_first_column
 #print axioms PFJacobiRankStructure90.increment_sign_iff
 #print axioms PFJacobiRankStructure90.later_increment_positive
 #print axioms PFJacobiRankStructure90.all_later_increments_positive

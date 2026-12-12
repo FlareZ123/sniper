@@ -15,7 +15,7 @@ B_{m,j}(r,E)=E-\frac1r+(1+r)r^{m-j-1}.
 
 For (j<m), (r\ne0), (A\ne0), and (r\ne1), Lean proves
 \[
-t_{m+1,j}-t_{m,j}
+\Delta_{m,j}:=t_{m+1,j}-t_{m,j}
 =
 \frac{r^{m+j+3}}{A^2(1-r)} B_{m,j}(r,A+1).
 \]
@@ -30,16 +30,30 @@ B_{m,j+1}-B_{m,j}
 =(1+r)(1-r)r^{m-j-2}
 \quad (j+1<m).
 \]
-Consequently, for (0<r<1), (B_{m,j}) is strictly increasing in (j). Lean also proves that the scalar prefactor (r^{m+j+3}/(A^2(1-r))) is positive whenever (0<r<1) and (A\ne0). Thus the sign of (t_{m+1,j}-t_{m,j}) is exactly the sign of (B_{m,j}(r,A+1)).
+Consequently, for (0<r<1), (B_{m,j}) is strictly increasing in (j). The scalar prefactor (r^{m+j+3}/(A^2(1-r))) is positive whenever (0<r<1) and (A\ne0). Thus the sign of (Delta_{m,j}) is exactly the sign of (B_{m,j}(r,A+1)).
 
-The strongest corollary is a one-crossing theorem: if (0<r<1), (A\ne0), (j<k<m), and (t_{m+1,j}-t_{m,j}\ge0), then
+## Diagonal and first-column reduction
+
+Lean proves the diagonal identities
 \[
-t_{m+1,k}-t_{m,k}>0.
+B_{m+1,j+1}=B_{m,j},
+\qquad
+\Delta_{m+1,j+1}=r^2\Delta_{m,j}.
 \]
-So, as the index (j) increases, the adjacent-rank increments can change sign at most once, from negative to positive. This reduces the sign analysis for a fixed (m) to locating a single cutoff; it does not establish that a cutoff exists or locate it.
+More strongly, induction gives
+\[
+\boxed{\Delta_{m,j}=r^{2j}\Delta_{m-j,0}}.
+\]
+Hence the entire triangular array of adjacent-rank increments is determined by its first column. For (r>0), the sign of (Delta_{m,j}) is exactly the sign of (Delta_{m-j,0}); the sign depends only on the gap (m-j), not on (m) and (j) separately. This is an exact reduction of the two-index sign problem to a one-dimensional sequence.
+
+Combining this with strict increase of (B_{m,j}) in (j), Lean proves the one-crossing theorem: if (0<r<1), (A\ne0), (j<k<m), and (Delta_{m,j}\ge0), then
+\[
+\Delta_{m,k}>0.
+\]
+Thus, for fixed (m), the increment signs can change at most once, from negative to positive. The theorem does not assert that a crossing exists or locate it.
 
 ## Formal verification and scope
 
-The complete source is [`PFJacobiRankStep90.lean`](../sims/PFJacobiRankStep90.lean). It compiles with Lean 4.36.0-rc2 using only `import Lean`. The `#print axioms` reports for all declarations contain only `propext`, `Classical.choice`, and `Quot.sound), the standard rational-number dependencies; there is no `sorryAx` or project-specific axiom.
+The complete source is [`PFJacobiRankStep90.lean`](../sims/PFJacobiRankStep90.lean). It compiles with Lean 4.36.0-rc2 using only `import Lean`. The `#print axioms` reports for all declarations contain only `propext`, `Classical.choice`, and `Quot.sound`, the standard rational-number dependencies; there is no `sorryAx` or project-specific axiom.
 
-This is a genuine structural reduction for the Jacobi-weight rank-increment route. It does not by itself prove the finite-order PF staircase, the global crossing location, an effective cutoff, or the original Problem 7.13. In particular, the PF24 exact-certificate investigation remains separate and open.
+This is a genuine structural reduction for the Jacobi-weight rank-increment route. It does not by itself prove the finite-order PF staircase, the global crossing location, an effective cutoff, or the original Problem 7.13. In particular, the PF24 exact-certificate investigation remains separate.
