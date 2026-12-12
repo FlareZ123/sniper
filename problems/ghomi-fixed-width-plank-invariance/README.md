@@ -3,7 +3,7 @@
 ## Status
 
 - Planar question [MO 283370](https://mathoverflow.net/questions/283370/plank-invariant-measures-on-convex-bodies), 13 Oct 2017: must a convex planar body carrying a measure invariant on all proper planks of a single fixed width be a disk? **Complete substantive negative answer (author-level):** A27 gives a noncircular ellipse with a positive continuous interior area density of full support, all directions admissible and common mass strictly between zero and total. Earlier central-Dirac literal refutation is credited; no duplicate count or result record pending scope/priority adjudication. [Proof](im-results/full-support-ellipse-agent27.md), [eight scalar Lean checks](sims/PlankEllipse27.lean), [source and priority](resources/source-and-priority.md). Two independent mathematical reviews requested.
-- Related actual convex surface area question [MO 283109](https://mathoverflow.net/questions/283109/converse-of-the-archimedean-property-of-the-sphere): **open**. Arbitrary planar measure need not come from surface area of a convex 3D body. The new result refutes the proposed reduction through arbitrary planar measures; it does not refute the actual surface-area characterization.
+- Related actual convex surface area question [MO 283109](https://mathoverflow.net/questions/283109/converse-of-the-archimedean-property-of-the-sphere): **Resolved externally in 2026** by Ghomi, Howard and Lai, [arXiv:2610.06261](https://arxiv.org/abs/2610.06261), as confirmed by their abstract and Ghomi's posted answer. Arbitrary planar measure need not come from surface area of a convex 3D body. The new result refutes the proposed reduction through arbitrary planar measures; it does not refute the actual surface-area characterization.
 
 ## Main construction
 
@@ -14,4 +14,4 @@ Push the measure forward by A. For any direction with support radius R=|A^T u|, 
 
 ## Next
 
-Review the complete analytic proof, including holomorphy/positivity, integral substitution, and exact cap mass. Assess priority of the full-support strengthening separately from the known literal loophole. Explore the distinct surface-area question using geometric restrictions on projected measures rather than the now-refuted arbitrary-measure assertion.
+Review the complete analytic proof, including holomorphy/positivity, integral substitution, and exact cap mass. Assess priority of the full-support strengthening separately from the known literal loophole. Do not reopen the externally solved 3D surface-area question. Investigate planar rigidity under smaller widths or multiple incommensurate widths.
