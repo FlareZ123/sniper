@@ -132,6 +132,6 @@ Therefore \(k\ge2D-2\) for every \(D\ge3\). Combining this with the already esta
 \]
 for every algebraic degree \(D\ge2\). In particular, a one-fraction factor with \(D\ge5\) cannot have a seven-fraction cofactor. This is a partial strengthening only; it does not resolve the unrestricted ordinary unfair-polynomial conjecture. The arithmetic divisibility and positivity sublemmas are kernel-checked in [the Lean file](../sims/OneFractionSupportStrengthening22.lean); the Galois-conjugate and support arguments remain proved in this manuscript.
 
-## 7. Next research
+## 7. Current frontier (supersession, A34 12 December 2026)
 
-The arbitrary-order directed-matrix reduction and Galois support identity remain useful for larger cofactor counts. The strengthened bound implies that a (1,7) factorization can only have algebraic degree \(D\le4\); the remaining one-fraction frontier is \(D\in\{2,3,4\}\) with seven cofactor fractions. The other total-eight patterns (2,6), (3,5), and (4,4) remain unclassified. The ordinary unfair-polynomial conjecture remains open. The new strictness argument is author-level and requires independent review; no original-problem count changes.
+The proofs and exact certificates above remain valid. The subsequent [A34 one-versus-seven theorem](one-versus-seven-agent34.md) excludes the remaining (1,7) cases at arbitrary degree, including the two adjugate-consistent singular five-vertex matrices, and strengthens the general degree-sensitive bound to f(B)>=max(8,2D). This newer result awaits independent review and priority clearance. The other total-eight patterns (2,6), (3,5), and (4,4) remain open. The ordinary unfair-polynomial conjecture remains open and no original count is incremented.
