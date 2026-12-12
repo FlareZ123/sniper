@@ -14,7 +14,7 @@ Established partial theorem: for every state-word fiber, cap each symbolic templ
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 206 |
+| Complete candidates awaiting verification | 207 |
 | Internally verified solutions | 1176 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
