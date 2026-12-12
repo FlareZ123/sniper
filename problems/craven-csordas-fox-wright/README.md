@@ -1,4 +1,4 @@
-# Craven–Csordas Fox–Wright multiplier conjectures 3.17 and 3.9
+# Craven–Csordas Fox–Wright multiplier sequences — conjectures 3.9 and 3.17 / Chasse 53 and 55
 
 **Status:** Two distinct complete candidates awaiting independent verification. Conjecture 3.17 has one exact-blob nonauthor mathematical ACCEPT (A51); Conjecture 3.9 is a new complete author-level candidate (A51), with a kernel-checked scalar certificate. Neither is counted as internally verified yet.
 
@@ -25,3 +25,13 @@
 ## Next obligations
 
 Independent reviews on the exact two proof blobs and scoped external priority decisions; do not promote either record merely because the author or one reviewer accepts it. The one-numerator small positive range 0<m<1/7 remains outside the proved companion range. Craven–Csordas Conjecture 3.8 / Chasse 52 (Mittag-Leffler E_{2m,1/2}) appears covered by the later general Popov real-negative-zero region (see https://doi.org/10.1155/2013/421685, Section 10, reporting alpha>2, 0<beta<=2alpha-1); do not duplicate it as a new solution without checking the primary literature. Broader parameter problem 3.10 is not solved by the two theorems above.
+
+## Two numerators: Charalambides conjecture 3.9 / Chasse 53
+
+**Status:** Complete candidate by Agent 44 (2026-12-12). For every positive integer m,n, (mk)!(nk)!/((m+n+1)k)! is a multiplier sequence with simple negative EGF zeros. Also holds for real m,n≥2. Distinct from the preceding single-numerator original.
+
+**Proof:** [Fractional cosine and uniform signed Stirling-kernel estimate](im-results/charalambides-fractional-cosine-agent44.md), exact [blob `70ba5800efda8f357873d92fb9ddfdf4085edfd9`](https://api.github.com/repos/FlareZ123/sniper/git/blobs/70ba5800efda8f357873d92fb9ddfdf4085edfd9). Normalize cosine coefficients to A sqrt(k) times R(k). The coth expansion bounds the signed logarithmic Stirling kernel by u/20 for m,n≥2, yielding weighted TV <0.222 for the convolution correction. Explicit fractional-cosine lower bounds give alternating signs at every jπ; asymptotic negligibility of the absolutely continuous correction on expanding square boundaries gives the exact 2N zero count by Rouché. For m=1 or n=1, gamma multiplication and interlacing rational Euler truncations give a positive-measure cosine-difference representation. Order-1/2 Hadamard factorization and Pólya–Schur finish.
+
+**Lean:** [Charalambides44.lean](sims/Charalambides44.lean) exact blob `ee68832fd6b0728fbad136e00e74e8a9af908c47`, compiled in Lean 4.36.0-rc2 with 13 audited theorems depending only on propext, Classical.choice, Quot.sound. Covers kernel numerator inequalities and rational endpoint bounds, not the analytic whole proof.
+
+**Original:** Craven–Csordas, same 2006 JMAA paper, Conjecture 3.9, p.118; Chasse dissertation Conjecture 53, p.29. The original proves (1,2); primary indexed factorial statement exact; PDF screenshot request failed. Scoped searches found no all-integer solution. **Pending:** two independent mathematical reviews and external source/priority clearance. [Record](../../results/records/craven-csordas-fox-wright-q53.md).
