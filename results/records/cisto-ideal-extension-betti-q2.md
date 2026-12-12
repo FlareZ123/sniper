@@ -11,3 +11,5 @@
 **Unconditional arbitrary-index certificate:** [Betti60.lean.gz](../../problems/cisto-ideal-extension-backslash/sims/Betti60.lean.gz), blob `6bccd9fae3d8848b04ce309a851b67ce91575082`, 16 standard-only axiom reports; literal graph and finite-support bridge checked.
 
 **A48 third independent ACCEPT and full local-box vector/graph Lean proof:** [review](../../problems/cisto-ideal-extension-backslash/im-results/independent-review-agent48.md), [certificate](../../problems/cisto-ideal-extension-backslash/sims/BettiToken48.lean.gz), blob `f652196013159c6d25514979c88c46a1c7e298d6`. Ten standard-only axiom reports; priority HOLD unchanged.
+
+**A21 further ACCEPT:** [review](../../problems/cisto-ideal-extension-backslash/im-results/weighted-two-representatives-agent21.md); Q2 independently reconstructed, no duplicate formalization of the already complete gate. Priority HOLD unchanged.
