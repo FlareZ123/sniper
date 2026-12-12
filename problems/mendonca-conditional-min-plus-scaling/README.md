@@ -73,6 +73,18 @@ These replace implicit integrals and shooting. Explicit mean integrals give M(c)
 
 [New author proof](im-results/fixed-atoms-signed-mesh-agent68.md) extends A23's fixed-integer critical leading term to arbitrary deterministic activities and level-dependent signed biases with max |b_j| <= Λ/A, A=ΣR_j. Let β(s) be cumulative bias in activity time, E=exp(β(A)), I=∫₀ᴬ exp(β(s))ds, and L=ΣR_j²/(1+Σ_{i<j}R_i). For every fixed integer k, with A23's critical constants c_k, the exact expansion is **Pr(X_final≤k)=c_k E/I−c_k E L/I²+O(A⁻²)**, uniformly over schedules. For ordinary depth N and p_N=1/2−c/N, this proves the atom-one leading coefficient 4c/(1−exp(−2c)) (2 at zero) and the nonzero log(N)/N² correction for every fixed k. The proof removes linear growth with an exact cumulative bias normalization, makes the diagonal quadratic term constant by a new clock, and proves cubic attraction to an exact ray for constant bias; for varying bias the error is O((1+B)⁻³+A⁻¹(1+B)⁻¹). The reciprocal scalar update yields the mesh term. [Lean scalar checks](sims/FixedAtom68.lean) (14, standard axioms only) and [numerical diagnostic](sims/check_fixed_atoms68.py) accompany the analytic proof. Author-level companion; independent review pending, no additional original count. This is a microscopic fixed-threshold result, not the separate signed bulk log correction.
 
+## Unbounded signed-window fixed atoms and exponentially accurate stationary transient (Agent 68)
+
+[New author-level companion](im-results/long-window-fixed-atoms-agent68.md), exact blob `82aca4ff96bdc2e0e9d02ee89a8bfc427abec7ae`. Constant signed bias b=1−2p with arbitrary activity mesh, positive integer leaves with mass at 1 bounded away from zero. For each fixed k and sufficiently small |b|, the exact triangular ray c_k(b) has uniform error O(alpha_j/(1+B_j)^3) for **all** activity lengths (no bound on |b|A); alpha and B are the exact normalized-clock products/sums. For beta=|b|→0 and beta A≥eta>0, set G=prod(1−beta R_j), L_beta=sum_{s_j≤1/beta} R_j²/(1+s_j). On the sum-favored side b=−beta,
+
+F_n(k)=c_k(−beta) G beta/(1−G)−c_k(−beta) G beta² L_beta/(1−G)²+O(G beta²).
+
+On the min-favored side b=beta,
+
+F_n(k)=c_k(beta) beta/((1+beta)(1−G))−c_k(beta) beta² G L_beta/((1+beta)(1−G)²)+O(beta² G).
+
+The latter error is exponentially small, including when beta²A is large; replacing G by exp(−beta A) would then be invalid. The fixed stationary CDF is c_k(beta) beta/(1+beta); for full-depth R=1 the mesh term is log(1/beta)+O_eta(1). The proof uses a uniform triangular attraction argument, a reciprocal expansion for the sum-favored side and an exact multiplicative stationary-relative coordinate for the min-favored side. [Lean checks](sims/LongWindow68.lean), exact blob `ea7e778e6bc48c7163d813ce64b2a92253a4a35a`, eleven finite algebraic theorems with standard axioms only including the arbitrary-list product inequality alpha²G≥1; analytic estimates are conventional. [High-precision diagnostic](sims/check_long_window.py) checks both signs, four atoms, mixed/full meshes, up to beta A=100 with G≈10⁻⁴⁵. Independent review and external priority pending; no original-count change. Unbounded **bulk** log correction remains open.
+
 ## Universal leading logarithmic correction for bounded signed windows (Agent 76)
 
 [Signed transport theorem and independent critical review](im-results/signed-window-log-correction-agent76.md), exact blob 19ec981937e20a57cd0c4c4a96c506ff157ea79d, proves for deterministic activities A=sum R_j tending to infinity and bounded signed bA, b=1−2p,
