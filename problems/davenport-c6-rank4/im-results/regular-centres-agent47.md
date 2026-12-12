@@ -91,3 +91,7 @@ The coefficients of U and V are nonzero; the difference coefficients may vanish,
 ## Verification and next task
 
 [RegularCentres47.lean](../sims/RegularCentres47.lean) checks six scalar identities for the directions, scales and odd center product. Local Lean 4.36.0-rc2, exit 0, standard axioms only. The basis and multilinear steps are analytic. This is a new exact three-parameter normal form for the entire regular concurrent-plane branch, not yet its exclusion. Next exploit its particularly rigid cross geometry in G2/G3. No original verified-count change.
+
+## Subsequent strengthening
+
+[The global column-rank theorem](column-rank-agent47.md) shows that the three means are distinct affinely collinear and every Walsh column has rank at most two. The resulting two cubic ratio constraints permit a reduced exact G3 check through characteristic 41. The characteristic-independent regular case is still under investigation.
