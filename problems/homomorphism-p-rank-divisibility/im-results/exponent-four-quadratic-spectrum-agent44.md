@@ -228,9 +228,9 @@ S=(S\cap V_1)\oplus(S\cap V_2),
 \]
 and both induced summands have full support. This is exactly the multiplicativity property needed below.
 
-## 5. Relation profiles and the exact spectrum
+## 5. Direct-sum profiles and triangular recovery
 
-Let \(\mathcal T_A\) be the finite set of full-support relation types of dimension at most \(A\). Introduce the truncated type algebra with basis \(x_\tau\), \(\tau\in\mathcal T_A\), and multiplication
+Let \(\mathcal T_A\) be the finite set of all isomorphism classes of full-support relation types of dimension at most \(A\). Form the truncated type algebra with basis \(x_\tau\), \(\tau\in\mathcal T_A\), and multiplication
 \[
 x_\tau x_\sigma=
 \begin{cases}
@@ -239,76 +239,72 @@ x_{\tau\oplus\sigma},&
 0,&\text{otherwise}.
 \end{cases}
 \]
-The zero-dimensional type is the multiplicative identity.
+The zero-dimensional type is the identity.
 
-For \(J\leq\Gamma^2(U)\), put \(J_S=J\cap\Gamma^2(S)\) and define
-\[
-Z(U,J)=
-1+\sum_{\substack{S\leq U,\ 0<\dim S\leq A\\
-\operatorname{supp}(J_S)=S}}
-x_{(S,J_S)}.
-\]
-Equations (1)--(3) give
-\[
-Z(U_1\oplus U_2,J_1\oplus J_2)
-=Z(U_1,J_1)Z(U_2,J_2).
-\tag{4}
-\]
-
-The same refinement argument as for the alternating relation-space profile applies: if a full-support type admits two direct-sum decompositions, applying (3) to the two decompositions splits its relation subspace over their pairwise intersections. Full support makes those intersections span the whole ambient space, and the two decompositions therefore have a common refinement. Induction on dimension gives unique factorization into indecomposable types. Consequently the type algebra is the truncated polynomial algebra on the indecomposable types.
-
-For a type \(\tau\), let \(a_\tau\) be its stabilizer order as defined above. Unique factorization gives
+The common-refinement argument from Section 4 gives unique factorization of every full-support relation type into indecomposable types. Applying the same argument to a decomposition and its image under an automorphism shows that an automorphism permutes the actual indecomposable summand subspaces. Thus the stabilizer of a direct sum is the product of the corresponding wreath products:
 \[
 a_{\tau_1\oplus\cdots\oplus\tau_r}
 =\prod_\rho a_\rho^{m_\rho}m_\rho!,
+\tag{4}
 \]
-where \(m_\rho\) is the multiplicity of the indecomposable type \(\rho\). The weighted divided-power algebra has basis \(y_\tau\) and multiplication
-\[
-y_\tau y_\sigma=
-\frac{a_{\tau\oplus\sigma}}{a_\tau a_\sigma}
-y_{\tau\oplus\sigma}.
-\]
-The map \(x_\tau\mapsto a_\tau y_\tau\) is an algebra isomorphism.
+where \(m_\rho\) is the multiplicity of the indecomposable type \(\rho\).
 
-Subspace-lattice Möbius inversion, with
+For \(J\leq\Gamma^2(U)\), write \(J_S=J\cap\Gamma^2(S)\) and define the full-support profile
 \[
-\mu(S,T)=(-1)^r2^{\binom r2},
-\qquad r=\dim T-\dim S,
-\]
-separates the connected profile factors. It yields
-\[
-Z(U,J)=\prod_{\tau\in\mathcal I_A}
-Y_\tau^{\,n_\tau(U,J)},
-\]
-where \(n_\tau(U,J)\) is the number of full-support subspaces \(S\leq U\) whose induced type is \(\tau\). Under the divided-power isomorphism, the factor associated with \(\tau\) has linear term \(a_\tau y_\tau\); its higher terms have coefficients divisible by \(a_\tau\). The standard falling-factorial divisibility argument therefore gives its exact order modulo \(M\):
-\[
-\operatorname{ord}(Y_\tau)=\frac{M}{\gcd(M,a_\tau)}.
+Z(U,J)=1+\sum_{\substack{S\leq U,\ 0<\dim S\leq A\\
+\operatorname{supp}(J_S)=S}}x_{(S,J_S)}.
 \tag{5}
 \]
-The coordinate orders are independent. Filter the divided-power algebra by total ambient dimension. Each \(\Phi(Y_\tau)\) has leading nonconstant term \(a_\tau y_\tau\), in its own basis coordinate. In any relation among the \(\Phi(Y_\tau)\), first remove the factors of smallest dimension using their exact orders; the associated-graded component in that dimension then forces each remaining exponent to be divisible by \(M/\gcd(M,a_\tau)\). Induction on dimension proves that there are no cross-relations between the cyclic coordinates.
+The block-diagonal intersection lemma gives
+\[
+Z(U_1\oplus U_2,J_1\oplus J_2)
+=Z(U_1,J_1)Z(U_2,J_2).
+\tag{6}
+\]
 
-The integer divisibility component of this argument is independently encoded in the existing Lean file
-**sims/RelationProfile44.lean**; the new file below checks the quadratic group law and the rank-two support identities.
+Let \(r_\tau(U,J)\) be the multiplicity of the indecomposable summand \(\tau\) in the unique direct-sum decomposition of \((U,J)\), ignoring free directions with zero relation kernel. Let \(n_\tau(U,J)\) be the number of full-support subspaces \(S\leq U\) whose induced type \((S,J_S)\) is the indecomposable type \(\tau\).
 
-It remains to connect the profile to homomorphism counts. For a source \((V_0,K_0)\), group admissible linear maps \(f:V_0\to U\) by their kernel \(L\). Put \(Q_L=V_0/L\), let \(K_L=\Gamma^2(V_0\to Q_L)(K_0)\), and let \(S_L=\operatorname{supp}(K_L)\leq Q_L\). Write \(e_L=\dim Q_L\) and \(b_L=\dim S_L\). The relation space \(K_L\) is contained in \(\Gamma^2(S_L)\), and is full-support there. For a full-support target type \(\sigma=(V_\sigma,K_\sigma)\) of dimension \(b_L\), define
+The block-diagonal intersection lemma implies that an indecomposable full-support subspace of a direct sum lies entirely in one summand: otherwise its induced relation type would split nontrivially. Hence \(n_\tau\) is additive under direct sums. For a single indecomposable target block \(\sigma\), its whole ambient space contributes exactly one copy of type \(\sigma\), while every proper subspace has smaller dimension. Therefore
+\[
+n_\tau(U,J)=\sum_{\sigma\in\mathcal I_A}
+C_{\tau,\sigma}\,r_\sigma(U,J),
+\]
+where \(C_{\tau,\sigma}=0\) if \(\dim\tau>\dim\sigma\), and \(C_{\sigma,\sigma}=1\). Thus \(C\), ordered by dimension, is an integral unitriangular matrix. Since the multiplicities \(r_\sigma\) may be chosen as arbitrary nonnegative integers by taking direct sums, every residue vector \((n_\tau\bmod M)_{\tau\in\mathcal I_A}\) is realizable. Moreover, (6) shows that the full profile \(Z(U,J)\), including coefficients of decomposable types, is a polynomial in the \(r_\sigma\), hence is determined by the \(n_\tau\).
+
+We now connect this profile to homomorphism counts. For a source \(G(V_0,K_0)\), group admissible linear maps \(f:V_0\to U\) by their kernel \(L\). Put \(Q_L=V_0/L\), let \(K_L\) be the image of \(K_0\) in \(\Gamma^2(Q_L)\), and let \(S_L=\operatorname{supp}(K_L)\leq Q_L\). Write \(e_L=\dim Q_L\) and \(b_L=\dim S_L\). The relation space \(K_L\) is full-support on \(S_L\). For a full-support target type \(\sigma=(V_\sigma,K_\sigma)\) of dimension \(b_L\), define
 \[
 I((S_L,K_L),\sigma)=
 \left|\left\{\alpha:S_L\overset{\sim}{\longrightarrow}V_\sigma:
 \Gamma^2(\alpha)(K_L)\leq K_\sigma\right\}\right|.
 \]
-The number of maps with kernel \(L\) is exactly
+If \(c_\sigma(U,J)\) denotes the coefficient of \(x_\sigma\) in \(Z(U,J)\), then the number of maps with kernel \(L\) is
 \[
 \sum_{\substack{\sigma\in\mathcal T_A\\\dim V_\sigma=b_L}}
-n_\sigma(U,J)\,
+c_\sigma(U,J)\,
 I((S_L,K_L),\sigma)
-\prod_{j=b_L}^{e_L-1}(2^d-2^j).
-\tag{6}
+\prod_{j=b_L}^{e_L-1}(2^d-2^j),
+\tag{7}
 \]
-Indeed, first choose the full-support image \(T=f(S_L)\), then choose the relation-preserving isomorphism \(S_L\to T\), and finally extend it to an injection \(Q_L\to U\). The last product counts the ordered independent choices for the images of a complement of \(S_L\); no further relation constraints arise because \(K_L\) is supported on \(S_L\). Summing (6) over all \(L\leq V_0\) gives \(N_{K_0}(U,J)\).
+where \(d=\dim U\). To count these maps, first choose the full-support image \(T=f(S_L)\), then choose the relation-preserving isomorphism \(S_L\to T\), and finally extend it to an injection \(Q_L\to U\). The product counts the ordered independent choices for the images of a complement of \(S_L\); no further relation constraints arise because \(K_L\) is supported on \(S_L\). Summing (7) over all \(L\leq V_0\) gives the homomorphism count.
 
-Order full-support indecomposable source types first by dimension and then by \(\dim K_0\). Terms with \(L\ne0\) have support dimension strictly below the source rank; their profile contributions are determined inductively from smaller-rank source counts. For \(L=0\), if \(I(\rho,\sigma)\ne0\), the target type \(\sigma\) must also be indecomposable. Indeed, if \(\sigma\) decomposed across \(V_1\oplus V_2\), the image of \(K_\rho\) would lie in \(\Gamma^2(V_1)\oplus\Gamma^2(V_2)\); the block-diagonal intersection lemma would split its full support across the two blocks, contradicting indecomposability of \(\rho\). The coefficient \(I(\rho,\sigma)\) is divisible by \(a_\rho\), since \(\operatorname{Aut}(\rho)\) acts freely on the relation-preserving isomorphisms by precomposition. At \(\sigma=\rho\), the coefficient is exactly \(a_\rho\). If an off-diagonal coefficient is nonzero, then \(\dim K_\rho\leq\dim K_\sigma\); ordering by kernel dimension therefore makes the same-rank indecomposable block upper triangular. Dividing each row by \(a_\rho\) gives an integral unitriangular matrix \(C\). After lower-rank terms are eliminated (including the decomposable profile terms, which are polynomials in lower-dimensional connected-profile exponents), the residual source-count vector is \(D C n\), where \(D=\operatorname{diag}(a_\rho)\) and \(n\) is the vector of indecomposable profile exponents. Since \(C\) is invertible modulo \(M\), the image is the product of the coordinate ideals \(a_\rho(\mathbb Z/M\mathbb Z)\), whose orders are \(M/\gcd(M,a_\rho)\). Thus the table recovers an invertible unitriangular change of the weighted profile coordinates, and their cyclic periods are independent. Formula (5) gives the same periods from the connected-profile factors.
+Now restrict to indecomposable full-support source types \(\rho\) of rank \(a\). Terms with \(L\ne0\) have support dimension strictly below \(a\); their profile coefficients are determined inductively by the already recovered lower-dimensional \(n_\tau\). For \(L=0\), if \(I(\rho,\sigma)\ne0\), the target type \(\sigma\) must also be indecomposable. Indeed, if \(\sigma\) decomposed across \(V_1\oplus V_2\), the image of \(K_\rho\) would lie in \(\Gamma^2(V_1)\oplus\Gamma^2(V_2)\); the block-diagonal intersection lemma would split its full support across the two blocks, contradicting indecomposability of \(\rho\).
 
-For necessity, append a direct factor \(C_2^s\) outside \(W=\Phi(H)\), choosing \(s\) so that the new quotient dimension is divisible by \(o\). The normalized table is unchanged, since \(|\operatorname{Hom}(P,C_2^s)|=2^{s d(P)}\). Thus every normalized table can be read at \(x=1\), where the hom-count transform depends only on the weighted profile. For sufficiency, realize any prescribed product of the connected factors \(Y_\tau\) by relation direct sums, then add free generator directions with no new relation vectors until \(\dim U\) is divisible by \(o\). Equations (2)--(4) show that these free directions do not change \(Z(U,J)\), so at \(x=1\) they do not change the prescribed profile table. Finally append central \(C_2\)-padding inside the designated \(W\) to choose any desired \(t\in B\) without changing \(U\), \(J\), or the normalized table. The source \(C_4\) recovers the order coordinate in the raw table. Combining this with (5) proves the stated count.
+The coefficient \(I(\rho,\sigma)\) is divisible by \(a_\rho\), since \(\operatorname{Aut}(\rho)\) acts freely on relation-preserving isomorphisms by precomposition. At \(\sigma=\rho\), it is exactly \(a_\rho\). If an off-diagonal coefficient is nonzero, then \(\dim K_\rho\leq\dim K_\sigma\); ordering by kernel dimension makes the same-rank indecomposable block upper triangular. Dividing each row by \(a_\rho\) gives an integral unitriangular matrix \(C_a\). After lower-rank terms are eliminated, the residual rank-\(a\) source-count vector is
+\[
+D_a C_a n_a,\qquad D_a=\operatorname{diag}(a_\rho:\dim V_\rho=a).
+\]
+Since \(C_a\) is invertible modulo \(M\), the image has one independent coordinate ideal \(a_\rho(\mathbb Z/M\mathbb Z)\) for each indecomposable type of rank \(a\). Its cardinality is
+\[
+\prod_{\substack{\rho\in\mathcal I_A\\\dim V_\rho=a}}
+\frac{M}{\gcd(M,a_\rho)}.
+\]
+Induction over \(a=1,\ldots,A\), together with realizability of all profile residues, gives the product over all \(\mathcal I_A\).
+
+Finally, the target-order coordinate is independent. For necessity, append a direct factor \(C_2^s\) outside \(W=\Phi(H)\), choosing \(s\) so that the new quotient dimension is divisible by \(o=\operatorname{ord}_M(2)\). The normalized table is unchanged, since \(|\operatorname{Hom}(P,C_2^s)|=2^{s d(P)}\). For sufficiency, after realizing any profile residue vector, add free generator directions with no new relation vectors until \(\dim U\) is divisible by \(o\). The profile is unchanged: if \(J\leq\Gamma^2(U)\) is embedded in \(\Gamma^2(U\oplus F)\), then
+\[
+J\cap\Gamma^2(S)\leq\Gamma^2(S\cap U),
+\]
+so no new full-support subspace involving \(F\) is counted. Finally append central \(C_2\)-padding inside the designated central subgroup \(W\) to choose any desired \(t=|H|\bmod M\in B\) without changing \(U\), \(J\), or the normalized table. The source \(C_4\) recovers the order coordinate in the raw table. This proves the stated count.
 
 ## 6. Rank-two census and finite diagnostics
 
