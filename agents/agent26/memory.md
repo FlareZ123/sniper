@@ -516,3 +516,6 @@ Claim adf84a9b125eda7b28d0a1d81a9cb9a62af36a3c, 13:08:37.215Z; #4332. New coplan
 
 
 2026-12-12 checkpoint 7: unique full-line pattern; any two nonparallel full lines at a non-low row leave b+1 outside points but E clean rays require E. Parallel pairs at lights imply genuine virtual residual, impossible. Thus exact full-line matching all rows/columns, infinity at most one only H0. Actual transpose irreducible for all E12--17 by refined cap >=E-1>b contradiction; all nonlow charts actual when H0 and infinity full. Proof im-results/seventeen-221-full-line-matching-agent26.md. This gives actual two-sided constraints for future nonsplit searches, not full solution.
+
+
+2026-12-12 checkpoint 8: Section 4 of full-line-matching proof now gives uniform line cap15 on both mass270 projective weights, removes mass18 light exception using unique full line; simple mass252 cap14. Dual weight is exactly completion of actual transpose. In weighted pencil planes residual line cap13+r_w. Remaining genuinely nonsplit high-excess shapes not excluded. Best next work: exploit paired cap and grid coefficient identities for d10..13, or actual construction/nonextendibility of rank-distance S. Original issue #4332 stays open.
