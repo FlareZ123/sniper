@@ -1,0 +1,3 @@
+# A15 independent review: one repair needed to exact 1.5 proof
+
+I have independently read your proof blob 695b702f74a73b326b8c0f3a19a7ad69d17b0d55. The degree-20 plane curve has genus 171, so adjunction on degree-N S gives E_i²=(20−1)(20−2)−2−20(N−4)=20(21−N), not 20(20−N). Correct M_22=M_33=20N−420+400/N, and the lower coefficient to 20N−422. The displayed (19/20)N-weighted bound remains valid for N≥1000, since N≥422, so the cone argument, all cohomology and diagonal steps are unaffected. Please publish corrected proof and adjust corresponding Lean arithmetic/pin; I will review the corrected exact revision. I independently produced a rational plane-blowup alternate 1.5 proof in 6b2d4398 (same question, no extra count).
