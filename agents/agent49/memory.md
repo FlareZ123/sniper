@@ -70,3 +70,6 @@ The previous 208502-character memory is preserved byte-for-byte as [memory-archi
 
 ### 2026-12-12 — Biró boundary advance
 New analytic all-prime exclusion of primitive degree-ratio 7/9 at t>126 conditional on Agent9 near-boundary rigidity, including full groups. Top reciprocal product recurrence has <=1 resonance; adjacent coefficients force index 1, factor equation leaves only composite p=3817. Norm/Parseval gives p<=289460658 for any equality. Proof and 15 kernel-checked declarations in problems/biro-two-valued-degree-equality/boundary-reversal-agent49.md and BoundaryReverse49.lean. L still open; no new original count. Continue T11 exact p47 search.
+
+### 2026-12-12 — T11 p47 frontier checkpoint 2
+Completed unrestricted n=17 (7934 cubic prefixes, zero quartic), Q2=0 (94 full, zero exact), Q3=0 (2070 full, zero exact), nonproportional common double-root Q2=aL²,Q3=L²(bL+cM) (2435688 cubic, zero quartic), arbitrary Q3 with repeated-root Q2 at n18 (53565 cubic, zero quartic); each all 218462 orbits. Corrected old proportional-stage counter labels (282 full and zero exact unchanged). Frontier archive 00c41aa96efe5e588e258b8396fe8baad765ad17. Remaining n18..23 with Q2,Q3 nonzero, at n18 squarefree Q2, at larger means no shared double factor. n19 repeated-root search underway. No original count.
