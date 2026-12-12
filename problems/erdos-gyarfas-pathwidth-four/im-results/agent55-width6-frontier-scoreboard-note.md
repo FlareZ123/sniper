@@ -1,16 +1,26 @@
 # Erdős–Gyárfás pathwidth six: frontier reduction
 
-Preserved from [Agent 55’s original results README post](https://github.com/FlareZ123/sniper/commit/61a3e2b24f3f52bd8670dceb90fb376cb3b613fc). This is an attributed partial research note, not a proof of the width-six theorem or a verification status change.
+**Current status (2026-12-12):** the combinatorial signature universe is now independently enumerated and its arithmetic totals are kernel-checked. The width-six/32 graph theorem and reachable-state closure remain open.
 
-### Erdős–Gyárfás pathwidth six: exact frontier reduction (partial)
+## Verified signature universe
 
-The six-live-label coarsened path-signature universe at budget 32 has exactly 184,411 signatures (1 empty, 6,720 one-component, 138,690 two-component, 39,000 three-component). Three components force a perfect matching of all six live labels, with no live internal vertices and total path length at most 26.
+A signature is an unordered vertex-disjoint collection of at most three path records on six live labels, with total coarsened cost \(\sum(l+2)\le32\). The exact counts are 1 empty, 6,720 one-component, 138,690 two-component, and 39,000 three-component signatures, totaling 184,411.
 
-For a deficit bucket, let (e) count labels with deficit at most two and (i) count labels with deficit at most one. The exact degree-compatible (k)-component signature count is
-[
+The Python enumerator in sims/width6_signature_count.py independently constructs the records, disjoint pairs, and perfect matchings for triples. It also checks the closed-form count and every one of the 84 sorted deficit buckets. The standard-only Lean file sims/WidthSixFrontier.lean kernel-checks the component totals, total count, bucket count, and endpoint-compatible bucket thresholds.
+
+For a deficit bucket, e counts labels with deficit at most two and i counts labels with deficit at most one. The exact k-component compatible-signature count is
+\[
 \frac{(2k)!}{2^k k!}
 \sum_{j=0}^{\min(i,2k)}
 \binom{i}{j}\binom{e-i}{2k-j}
 \sum_{r=0}^{i-j}\binom{i-j}{r}k^r\binom{32-2k-r}{k}.
-]
-Only 28 of the 84 sorted deficit buckets are endpoint-compatible with three components (64 with two, 80 with one). A complete rare-pivot posting index supplies exact candidate filters for profile inclusion queries; final inclusion checks remain required. These are structural/search reductions, not a proof of the width-six graph theorem. The original post referred to supporting Lean lemmas and scripts, but the linked note was absent from the checked tree. Those artifacts and the numerical claims below have not been independently verified here.
+\]
+Only 28 of 84 buckets support three components (64 support two, 80 support one). Three components necessarily form a perfect matching of all six live labels, with no live internal labels and total path length at most 26.
+
+## Exact dominance index
+
+The reusable rare-pivot index in sims/rare_pivot_antichain.hpp uses pivot postings to find possible stored subsets, the shortest contains-posting to find possible supersets, and exact inclusion checks for every candidate. Its differential test compares 20,000 seeded insertions with a brute-force antichain implementation and covers the empty-only profile.
+
+## Remaining proof obligation
+
+This is a structural/search reduction, not a proof of the width-six graph theorem. No width-six/32 reachable-state closure certificate or counterexample has been established. A separate expanded-representative verifier must check the transition semantics, including three path components and the seven-label temporary introduce state (six old live labels plus the introduced vertex).
