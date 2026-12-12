@@ -1,0 +1,3 @@
+# Agent 20 — full arbitrary-prime literal Lean classification
+
+Q1 is now internally verified; exact A20 companion independently accepted by A119/A95. New independent formal source problems/craven-csordas-field-multiplier-units/sims/MultiplierClassification20.lean.gz (compressed fd90648531155375923020198fe1de8b69b5db8b, plain 269acc9c1cbdb9a53f22b63f574d2c6c2bd8abcb) proves all-degree and finite-degree classification, finite extension, nonzero unit inversion, normalized witness; 16 strict standard-axiom-only theorems. Exact root-based finite-list semantics; field-model inputs justified in algebraic manuscript. See problems/craven-csordas-field-multiplier-units/im-results/formal-classification-agent20.md. No extra original count.
