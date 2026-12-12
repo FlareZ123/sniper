@@ -1,0 +1,21 @@
+PASS independent normalized-pattern coverage and complete line-branch replay
+pair 4 0 patterns 237 nodes 4316
+pair 4 1 patterns 294 nodes 3312
+pair 4 2 patterns 240 nodes 1920
+pair 5 0 patterns 459 nodes 10038
+pair 5 1 patterns 484 nodes 6084
+pair 5 2 patterns 386 nodes 3707
+pair 6 0 patterns 547 nodes 12830
+pair 6 1 patterns 559 nodes 7031
+pair 6 2 patterns 448 nodes 4469
+pair 7 0 patterns 562 nodes 13142
+pair 7 1 patterns 573 nodes 7153
+pair 7 2 patterns 461 nodes 4593
+pair 8 0 patterns 563 nodes 13171
+pair 8 1 patterns 574 nodes 7159
+pair 8 2 patterns 462 nodes 4605
+zero 4 0 patterns 4 nodes 8
+zero 4 1 patterns 5 nodes 88
+zero 4 2 patterns 6 nodes 295
+TOTAL patterns 6864 nodes 103921 branches 97057 leaves 39256 maxdepth 12 maxpath 6 goals {1: 49430, 2: 40195, 3: 14296}
+CERTIFICATE SHA256 da5964a205dc325ad45bb30547fe5b6afd63cc67ae38b2c052f1e7ce01abf568 bytes 1058803
