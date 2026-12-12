@@ -47,7 +47,8 @@ with tempfile.TemporaryDirectory(prefix="odd-closure94-") as tmp:
     closure_file.write_text(closure_run.stdout, encoding="utf-8")
     asym_run = run([sys.executable, "odd_small_asym94.py", closure_file])
     assert "rows 2747 split bad 0" in asym_run.stdout
-    assert "residual 0" in closure_run.stderr
+    assert "residual0" in closure_run.stderr
+    assert "nonfaith residual0" in closure_run.stderr
     print("CLOSURE:", closure_run.stderr.strip())
     print("ASYMMETRIC SPLIT:", asym_run.stdout.strip())
 
