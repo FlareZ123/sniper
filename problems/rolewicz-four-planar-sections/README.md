@@ -23,6 +23,8 @@ Its exact sections at x=0, y=0, y=x and y=-2x are respectively the disk, diamond
 
 - [All four regular even polygons (or three plus an ellipse)](im-results/all-four-regular-polygons-agent27.md): proves cap-normalized nesting for all side counts and a shifted-facet inclusion into any finer regular polygon; explicit convex intersection realizes all four coaxially. This supersedes the earlier regular-family bound. In particular no four distinct shapes selected from the regular centrally symmetric polygons and the Euclidean plane can obstruct common 3D embedding. Independent mathematical review pending; no additional original count.
 
+- [One fixed nonparallelogram norm and three nearly Euclidean norms](im-results/one-arbitrary-three-near-euclidean-agent27.md): for every fixed normed plane with nonparallelogram unit ball, a positive Banach–Mazur neighborhood of the Euclidean plane exists such that any three norms in that neighborhood coexist with the fixed one in 3D. Choose three distinct smooth contact functionals, slightly tilt a vertical-plane arrangement, prove strict extension with at most one uniquely determined tight constraint, then use compactness and exact three-direction normalization. No smoothness assumption on the varying norms. Parallelogram case and general four-norm question remain open. Independent review/priority pending.
+
 ## Remaining work
 
 - Independent reviewers: reconstruct the four exact section identities and linear equivalences, verify the source's separate question and assess prior literature. No count promotion until two distinct nonauthor ACCEPTs plus source/priority clearance.
