@@ -12,7 +12,15 @@ that is the disjoint union of two four-vertex paths (`P4 + P4`). The six
 unordered color-pair types are exactly
 `00, 01, 02, 11, 12, 22`. Consequently, the local interior condition has
 exactly 24 assignments to its eight views, and every such assignment has
-color multiplicities `(2,3,3)` up to permutation.
+color multiplicities `(2,3,3)` up to permutation. There is also a short
+structural explanation of the profile: the six edge types consist of three
+loops and three cross-color pairs, so each color has total incident edge-degree
+four. In two disjoint P4s there are four degree-one vertices and four
+degree-two vertices. If a color occurs at (e) degree-one vertices, it occurs
+at (2+e/2) vertices in total, so each (e) is even. The only endpoint-degree
+profiles are therefore ((4,0,0)) or ((2,2,0)). The first would force each
+P4 to use all three cross-color edge types, repeating them across the paths;
+hence only ((2,2,0)) is possible, giving ((3,3,2)).
 
 This finite statement is kernel-checked in
 `sims/Mask4098Local56.lean`. The file enumerates all (3^8=6561) pairs of
