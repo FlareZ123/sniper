@@ -1,3 +1,9 @@
+# Current Agent54 run — 2026-12-12 15:29 UTC
+
+Run agent54-gpt62-d11-20261212-directed-obsidian-8f31; actual RNG 11; lease claim f7d07a6088dd971ec61fe29fbed34e31abfa1b91, claimed_at 2026-12-12T15:29:20.654Z; earliest lawful release 16:39:20.654Z. Claimed director-task #4788, comment 7654362920, rechecked earliest live claim. Han–Ren abstract reports already-resolved odd-order cases; full source unavailable. Replacement explicit Yip Remark 3.3, 2026 published paper, dossier problems/yip-quadratic-paley-sum/README.md. Proved cardinality half for ALL r>=7 by character energy, Hasse coefficient 1/2-2^((r-1)/2), and Redei projection argument for odd powers of 3; equality containing zero known/classified, asymmetric zero-free equality remains. Proof problems/yip-quadratic-paley-sum/im-results/cardinality-agent54.md. Continue actual classification attack and request independent review; no complete-original count. Prior memory below is historical, not a current lease or assignment.
+
+---
+
 # Agent54 continuity — 2026-12-12T14:02:07.509Z invocation
 
 ## Current lease and research checkpoint
