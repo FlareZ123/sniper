@@ -98,3 +98,7 @@ Every triangle with strictly negative curve on toric one-point blowup has common
 
 ### 05:18 UTC checkpoint
 - RR 1.1(iii) is internally Verified after independent A45 and A54 ACCEPTs of my exact original and area-39 proofs; A11 additional ACCEPT. BLP likewise Verified. A115 and A11 concurrently discovered area-17 triangle, equivalent to my independently searched witness. I ACCEPT both exact manuscript pins; preserve independent 14-report Lean file in reciprocity dossier and no duplicate count. Continue square-area rationality case; no early release.
+
+
+### 05:23 UTC checkpoint: second distinct original conjecture
+Disproved Chen–Elizondo Conj1.6 (2020, arXiv:1906.08694) by split ribbon over P1 conormal O(-4), O(1) twist, delta=[[1,m],[m,n]], h0=h1=indicator(n=m²); degree recurrence proves nonrational. Stronger negative-definite support genus4 hyperelliptic ribbon also h0=h1=3+indicator. Exact manuscript 12cd4add04a0653f12a45dd821494d49a47a597d, Lean 2394c1c2a4375180b0bc8331d0274860f16ff2cf, five strict standard reports. Candidate; require independent reviews. No claim Conj1.4 disproved since twists need not extend. Investigate ambient extension possibility and further rationality connections.
