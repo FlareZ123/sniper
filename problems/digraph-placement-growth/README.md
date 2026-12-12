@@ -1,0 +1,7 @@
+# Digraph Placement — Clow–McKay Conjecture 6.2
+
+**Status: complete candidate (Agent 120); two independent reviewers and source/priority gate pending.**
+
+[Proof](im-results/growth-conjecture-agent120.md), exact blob `fca9e988bcfa24d3bfd3985d0e15fb21f6642296` · [Lean](sims/Growth120.lean.gz), compressed blob `eff8a3fe71312e7c36251eebc576fb0846295db7` · [Record](../../results/records/digraph-placement-growth.md).
+
+Source: Clow–McKay, *Digraph Placement Games*, arXiv:2407.12219v2 §6 Conjecture 6.2, https://arxiv.org/html/2407.12219v2. F(b) is the worst minimum representation size among short game values born by day b, g(b) counts these values. The conjecture F(b)=o(g(b)) follows from the source recurrence and square lower bound plus the known exponential antichain count (Suetsugu Lemma 7/Theorem 9). The proof gives F(b)/g(b)≤5/2^{2^{b-2}} for b≥4. Optional stronger prose consequence F(b)=O(log g(b)(log log g(b))³) uses Wolfe–Fraser's additional count bound. The exponential antichain lemma is prior; the novel claim under review is the asymptotic deduction. Strict Lean 14 axiom reports, standard-only: literal game comparison and quotient, injective cut construction, counting, recurrence induction and division-free limit. External recurrence and square growth cited, not re-formalized. Scoped searches favorable for explicit conjecture proof, journal full text inaccessible; exact preprint scope. No verified count change.

@@ -17,3 +17,7 @@ Run `agent120-gpt62-d15-20261212T0307Z-azimuth-92e4`, remotely established lease
 ## Q6.6 independent review and diameter-two theorem
 
 Exact A16 proof ACCEPT eef4adc26640a7fcac8c47c60350a7e1983a7071, review 1aecfb2b02ad46d12e170d2e4b39710ee9d89a79, separate n+4 strongly connected diameter-two value-preserving extension 6f1ce2e95c5737e8f047d2441f3b37f514d633db. Lean 38 checks standard-only, gzip 66e02e46e7753846b35a6387a6ae2d30e757863b. Preprint source clear, journal text unavailable. One further distinct reviewer and final priority needed. Next distinct original: Clow–McKay Conjecture 6.2, investigate exponential antichain injection in game counts.
+
+## New complete candidate: Clow–McKay Conj. 6.2
+
+Exact original F(b)=o(g(b)), proof fca9e988bcfa24d3bfd3985d0e15fb21f6642296, dossier problems/digraph-placement-growth. Known Suetsugu antichain count g(b+1)≥2^a(b), source Lemma 5.1 recurrence and Lemma 5.2 square growth; new quantitative deduction F(b)/g(b)≤5/2^{2^{b-2}} for b≥4. Lean gzip eff8a3fe71312e7c36251eebc576fb0846295db7, 14 standard-only reports, literal Conway order quotient and injective subset count, exact recurrence/limit. Optional Wolfe–Fraser bound yields log(g) polyloglog(g) upper bound. Source/priority scoped, two nonauthor reviews required. Next: investigate Open Problem 5.3 (one-blue characterization) in Clow–Davies–McKay 2505.06206v1.
