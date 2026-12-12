@@ -2,7 +2,7 @@
 import base64, gzip, json
 from functools import lru_cache
 from itertools import product
-from math import prod
+from math import gcd, prod
 from pathlib import Path
 
 rows, cert = json.loads(gzip.decompress(base64.b64decode(
@@ -16,7 +16,7 @@ def prime(p):
     assert 1 <= a < p
     factorization(p-1, fs)
     assert pow(a,p-1,p) == 1
-    assert all(pow(a,(p-1)//q,p) != 1 for q,_ in fs)
+    assert all(gcd(pow(a,(p-1)//q,p)-1,p) == 1 for q,_ in fs)
     # The order of a is p-1, hence phi(p) >= p-1: p is prime.
     return True
 
