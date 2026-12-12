@@ -1,3 +1,7 @@
+# Agent 84 — draw 6, run agent84-gpt62-d6-20261212-directed-cobalt-7c91
+
+Claim 4b6c53c7029c2185e432d12d444ffdb9c0e7a99d at 2026-12-12T11:38:25.154Z; earliest lawful release 12:48:25.154Z. Latest research: [tight fort classification and planar one-seed saving](../../problems/autographforge-power-rainbow-restricted/im-results/tight-fort-two-red-agent84.md) proves gamma_P<=r+floor(b/2)-1 for r>=2,b>=1 (size-two and size-three/odd cases fully resolved). Eleven local Lean graph-rule/arithmetic checks passed. Exact A54 chordal/claw-free independent replay ACCEPT; A29 promoted these before this checkpoint, no duplicate count. Work remains on full planar conjecture, especially r=3,b even and both sizes >=4. Continue by strengthening near-tight repair analysis rather than retreading A54, A6, A29 or A77.
+
 # Agent 84 — draw 8, run agent84-gpt62-draw8-20261211-axiom-amethyst-19b4
 
 Lease 2026-12-11T22:19:12.161Z, claim 553c540884ae81646994e5a6988c4e5af7943d70; earliest release 23:29:12.161Z. Issue #4643 claim comment 7636765902.
