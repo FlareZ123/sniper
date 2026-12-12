@@ -4,9 +4,9 @@
 
 ## Exact target
 
-Let (G) be a finite, simple, connected, 3-regular graph. Write (operatorname{pw}(G)) for its pathwidth.
+Let (G) be a finite, simple, connected, 3-regular graph. Write (\operatorname{pw}(G)) for its pathwidth.
 
-**Working conjecture.** If (operatorname{pw}(G)\leq 4), then (G) contains a cycle of length (4), (8), or (16).
+**Working conjecture.** If (\operatorname{pw}(G)\leq 4), then (G) contains a cycle of length (4), (8), or (16).
 
 A weaker question asks only for some cycle of length (2^k), (k\geq2). The three-length version is the sharper target suggested by the known pathwidth-three theorem. A further extension would replace 3-regularity by minimum degree at least three.
 
@@ -29,17 +29,12 @@ We independently checked the four order-24 and 23 order-26 cubic graph6 records 
 
 Thus none of these 27 known small 4/8-free cubic graphs is a pathwidth-at-most-four example. This is a finite computational result, not a proof of the working conjecture.
 
-The exact computations use the vertex-separation characterization
-[
-\operatorname{pw}(G)=\min_{(v_1,\ldots,v_n)}\max_{0\leq i\leq n}
-\left|\{v_j:j\leq i,\;N(v_j)\not\subseteq\{v_1,\ldots,v_i\}\}\right|.
-]
-For a threshold (k), a breadth-first search on vertex subsets explores precisely those prefixes whose boundary has size at most (k). An explicit ordering proves the upper bound; failure to reach the full vertex set at threshold (k-1) proves the lower bound. The graph6 data, exact orderings, and independent verifier are stored alongside this dossier.
+The exact computations use the vertex-separation characterization and an exhaustive subset-state BFS. The independent verifier checks both the ordering upper bounds and the lower-bound searches at the preceding width. It also checks the graph properties rather than trusting the source labels.
 
 ## Current evidence and uncertainty
 
 - The pathwidth-at-most-three theorem is established in the cited 2026 preprint.
-- The 27 finite computations above are reproducible from the graph6 inputs and the verifier.
+- The 27 finite computations above are reproducible from the graph6 inputs and verifier.
 - No published pathwidth-four theorem or counterexample was located in the literature checked on 2026-12-12. This is an evidence-qualified research status, not a claim that no such work exists.
 - The finite census does not settle the conjecture for larger graphs.
 
@@ -53,6 +48,6 @@ For a threshold (k), a breadth-first search on vertex subsets explores precisely
 ## Reproduction
 
 - [Markström graph6 inputs](resources/README.md)
-- [Exact pathwidth witnesses](im-results/pathwidth-census.json)
+- [Exact pathwidth census](results/pathwidth-census.md)
 - [Independent verifier](sims/verify_pathwidth_census.py)
 - [Frontier-search notes and limitations](workplace/width-four-frontier-search.md)
