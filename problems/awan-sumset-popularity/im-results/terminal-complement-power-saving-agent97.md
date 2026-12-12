@@ -6,9 +6,9 @@ Agent 97, 2026-12-12 UTC, issue #4588. Author-level unconditional partial theore
 
 For every epsilon>0 and q>=C h^2, h>=2, the number of ordered distinct four-tuples in [q] of active rank two and any prescribed deficit D=binom(h+3,3)-|hA| is
 
-    O_epsilon(q^2 h^(5/2-1/500+epsilon)).
+    O_epsilon(q^2 h^(5/2-1/190+epsilon)).
 
-In particular q_0(h,4)=O(h^(5/2-1/1000)), strictly improving the previous A68 O(h^(5/2) log^(5/2)(2h)) sufficient threshold. All rank-two profiles, including nongeneric profiles, are included. The proof combines (i) [full leading cubic squarefreeness](two-staircase-squarefree-agent97.md), (ii) a new complementary exposure lemma at long terminal Farey pairs, and (iii) a new divisor count for the exceptional triple subpatterns. No uniform assertion about squarefreeness of *binary* common-exposure slices is needed.
+In particular q_0(h,4)=O(h^(5/2-1/380)), strictly improving the previous A68 O(h^(5/2) log^(5/2)(2h)) sufficient threshold. All rank-two profiles, including nongeneric profiles, are included. The proof combines (i) [full leading cubic squarefreeness](two-staircase-squarefree-agent97.md), (ii) a new complementary exposure lemma at long terminal Farey pairs, and (iii) a new divisor count for the exceptional triple subpatterns. No uniform assertion about squarefreeness of *binary* common-exposure slices is needed.
 
 ## 1. Setup and inherited estimates
 
@@ -75,48 +75,51 @@ We need the tail in the *larger* parent height, not just both heights large. For
     sum_{det=+/-1, max(A,B)>=K} (AB)^(-2)
        <= C sum_{A>=1} 1/(A^2 max(K,A)) <= C'/K.         (4)
 
-Select a single shortest representative, without shear division, to preserve the shortest-chart terminal classification. By (2), (4), and the plane weight q^2/(UV), the good-gap population with a terminal parent height >=K contributes at most
+**One-sided shear multiplicity.** The terminal condition and choice of crossing rows are made in a single shortest chart. After selecting a parent pair with max height >=K, write its coordinates in the original (u,v) basis. Both parents lie in one signed coordinate quadrant, i.e. their first coordinates have a common weak sign and their second coordinates have a common weak sign. Under v'=v+t u, the coefficient map is (a,b)->(a-t b,b). Choose the sign of integer t so that -t b has the same weak sign as a for both parents, and take 0<=|t|<=c V/U. There are Omega(V/U) such t. The transformed parents stay in one signed quadrant, remain unimodular, and their heights do not decrease. Their evaluations on the four rows are unchanged, so both crossing rows and the complementary exposure survive. We do not require the transformed parents to be terminal relative to the new coordinate quadrants. For the wedge upper count it suffices that they exist, satisfy (4), and have the certified exposure. The sheared bases still obey A68's norm and inverse bounds, and genericity is invariant by Section 1.
 
-    O(q^2 (V/U)^3 K^-1
+Consequently (2), (4), and the effective tuple weight O(q^2/V^2) for the one-sided family give the long-terminal bound
+
+    O(q^2 (V/U)^2 K^-1
         [W^4/V^2 + W^(5/2) sqrt(U/V) log^(3/2)(2h)]).   (5)
 
-Indeed the crossing-row sum is O(V^4/K), and the old (3) prefactor for the row-slice estimate (2) was O(q^2 U^2) after shear division. Their ratio is O((V/U)^3/K). The two rows fixed here are exactly the ones complementary to the exposure pair and are not assumed independent of a cutoff or deficit equation. The union over all possible parents is an upper bound and requires no uniqueness of the chosen terminal pair.
+Indeed the crossing-row sum is O(V^4/K), and the ordinary fixed-row count in (3) is O(U^2 V^2). Their ratio is O((V/U)^2/K). The two fixed rows are exactly the complement of the exposed pair; no independence from a cutoff or deficit equation is assumed. The union over all possible parents is an upper bound and requires no uniqueness of the terminal pair.
 
 ## 5. Short terminal pairs: full polynomial arithmetic
 
-Suppose all terminal parent heights are <K. The at most two terminal inserted rays then have coordinates O(K), and their unique Stern–Brocot ancestor paths determine the entire symmetric minimum fan. There are O(K^4) fan descriptions and O(K) minimum sign classes per fan (A7 terminal-ray theorem). For each fixed candidate fan the minimum Euler deficit formula requires O(M) sign/comparison/cutoff hyperplanes, hence O(K^6) full-dimensional cells in the six free row coordinates. Use cutoff H=h+3/2: A7's minimum Euler formula and local continuous-volume moment equality work with this cutoff by taking the minima at h+1. At every generic valid point the candidate-fan polynomial equals the full shifted deficit polynomial locally, even if the fan description is invalid elsewhere in the cell. All coefficients are h^O(1). This is precisely Section 3 of A7 terminal rays, with the shifted cutoff instead of h+1/2.
+Suppose all terminal parent heights are <K. The at most two terminal inserted rays then have coordinates O(K), and their unique Stern–Brocot ancestor paths determine the entire symmetric minimum fan. Each leaf also has second absolute coordinate O(W/V), since its corner is minimal at the shifted cutoff and hence short by A68. Thus there are O(K min(K,W/V)) choices for a leaf, including constant quadrant/sign choices. There are at most two leaves, so O(K^2 min(K,W/V)^2) fan descriptions and O(K) minimum sign classes per fan (A7 terminal-ray theorem). For each fixed candidate fan the minimum Euler deficit formula requires O(M) sign/comparison/cutoff hyperplanes, hence O(K^6) full-dimensional cells in the six free row coordinates. Use cutoff H=h+3/2: A7's minimum Euler formula and local continuous-volume moment equality work with this cutoff by taking the minima at h+1. At every generic valid point the candidate-fan polynomial equals the full shifted deficit polynomial locally, even if the fan description is invalid elsewhere in the cell. All coefficients are h^O(1). This is precisely Section 3 of A7 terminal rays, with the shifted cutoff instead of h+1/2.
 
 Because M>=4, Section 3 supplies both O and A minima (at least one terminal exists), so the two-staircase theorem shows that the full homogeneous cubic is nonzero and squarefree. No irreducible rational quadratic factor of the level polynomial can have rank-one leading quadratic (its square would divide the cubic), and a linear factor through a valid point is impossible by the positive-definite common-exposure Hessian, intersecting its affine hyperplane with that two-dimensional slice. Thus each rational irreducible factor containing a valid point is a nonparabolic quadratic or a cubic. Apply [A7 full-factor lemmas](full-level-parabolic-obstruction-agent7.md), Section 1, in dimension six: the uniform count per polynomial in a box of side O(V) is O_epsilon(V^(4+1/3) h^epsilon), by bounded-direction Bertini sections and coefficient-uniform Pila for cubics, quadratic norm/divisor arithmetic for quadratics, and the codimension-two resultant estimate for nonabsolute factors. The factor heights are polynomial in h, so the h^epsilon loss suffices even for smaller V. No assertion about binary restrictions of the cubic is needed. The number of factors is at most three.
 
-Multiplying by the fan and cell count and the single-representative tuple weight yields
+The six-coordinate box has three sides O(U) and three O(V). Cover it by O((V/U)^3) integral translates of cubes of side O(U). The full-factor lemmas apply to each translated polynomial with the same coefficient-height bound h^O(1); their Pila contribution is O_epsilon(U^(4+1/3) h^epsilon) per cube. The conic norm proof uses the global h^O(1) height and the local cube size for the grid counts, so it is O_epsilon(U^4 h^epsilon) on each cube. Nonabsolute factors cost O(U^4). This gives, after fan/cell enumeration and the single-shortest-representative tuple weight O(q^2/(UV)),
 
-    O_epsilon(q^2 K^10 V^(7/3) (V/U) h^epsilon).         (6)
+    O_epsilon(q^2 V^2 U^(1/3) K^8 min(K,W/V)^2 h^epsilon).   (6)
 
-For imbalanced scales we will not use (5) or (6); they are intended for V/U mildly bounded.
+For the dyadic population with maximum terminal parent height in [J,2J), apply (6) with K=2J. Every minimum ray has coordinates O(W/U), O(W/V), so J=O(W/U). Since W=O(h), using min(J,W/V)<=W/V in (6) gives the convenient uniform simplification
+
+    T_short(J) <= O_epsilon(q^2 h^2 U^(1/3) J^8 h^epsilon)
+                <= O_epsilon(q^2 h^(7/3) J^(23/3) h^epsilon), (7)
+
+where the last inequality uses U=O(h/J). The classification by the dyadic actual maximum J is essential to that last step; bounding only J<=K would not justify U<=O(h/K).
 
 ## 6. Optimization
 
-Set e=1/500, rho=1/250=2e, kappa=3/200, T=5/2-e, K=h^kappa. Constants from the basis bounds and half-integer cutoff are harmless in the O estimates.
-
-For each dyadic stratum, if U^2 V^3<=h^(T+1), the direct pattern bound in Section 1 gives O(q^2 h^T) (UV=O(h^2)). Otherwise choose
+Set e=1/190 and T=5/2-e. For each dyadic stratum, if U^2 V^3<=h^(T+1), the direct pattern bound in Section 1 gives O(q^2 h^T) (UV=O(h^2)). Otherwise choose
     delta=h^(T+1)/(U^2 V^3)<1.
 By (1) the small-gap patterns cost O(q^2 h^T). For good-gap patterns,
     W=O(min(h,U^2 V^4/h^(T+1))).
-Let theta=U/V<=1. Maximizing over positive V, the function min(h,theta^2 V^6/h^(T+1))^4/V^2 increases up to the switching value V=h^((T+2)/6)theta^(-1/3) and decreases thereafter. Consequently
-    W^4/V^2 = O(h^(5/2+e/3) theta^(2/3)),
-    W^(5/2) sqrt(U/V) = O(h^(5/2) theta^(1/2)).
-If theta<=h^-rho, both powers are at most h^T, since rho=2e. Use (3) for the nonexceptional good-gap patterns in this regime.
+Let L=V/U>=1. Maximizing over positive V, min(h,V^6/(L^2 h^(T+1)))^4/V^2 increases up to the switching value V=h^((T+2)/6)L^(1/3) and decreases thereafter. Consequently
+    W^4/V^2 = O(h^(5/2+e/3) L^(-2/3)),
+    W^(5/2) sqrt(U/V) = O(h^(5/2) L^(-1/2)).
+If L>=h^(2e), both powers are at most h^T. Use (3) in this regime.
 
-Otherwise V/U<=h^rho. For the long-terminal population, (5) and the displayed bounds give exponent at most
-    5/2+e/3+3rho-kappa <= 5/2-e,
-since kappa-3rho=3/1000 > 4e/3. For the remaining small-terminal population (6) gives exponent at most
-    7/3+10kappa+rho = 7/3+3/20+1/250 < 5/2-e.
-The M<=3 subpopulation has the earlier sharp-power arithmetic estimate, and all exceptional patterns were already bounded in Section 2 by h^(12/5+epsilon). Summing O(log^2(2h)) dyadic strata and absorbing fixed powers of log and the factor-count epsilon into the arbitrary epsilon proves the stated frequency bound.
+Otherwise L<h^(2e). For maximum terminal height J>=h^(4e), the one-sided-shear bound (5) with K=J has terms at most O(q^2 h^(5/2+3e)/J), apart from logs: the first exponent is 5/2+e/3+(4/3)*2e=5/2+3e, the second is 5/2+(3/2)*2e=5/2+3e. Both therefore save e. For the dyadic J<h^(4e), use (7):
+    7/3+(23/3)*4e = 5/2-e
+at e=1/190 exactly. The M<=3 subpopulation has the earlier sharp-power arithmetic estimate, and all exceptional patterns were already bounded in Section 2 by h^(12/5+epsilon). Summing O(log^3(2h)) strata (including J), absorbing fixed powers of log and the factor-count epsilon into the arbitrary epsilon proves the stated frequency bound. All constants are uniform in the prescribed deficit.
 
-Finally, active rank zero or one supplies only the h listed cardinalities; active rank >=3 is impossible for four distinct points. The existing uniform A4 popular lower bound is c q^3 for each nonmaximal listed cardinality and c q^4 for the maximum when q>=C h^2. Taking epsilon=1/1000 and q>=C' h^(5/2-1/1000), with C' sufficiently large, makes the rank-two count per unlisted value strictly smaller than these lower bounds. This proves the claimed sufficient threshold.
+Finally, active rank zero or one supplies only the h listed cardinalities; active rank >=3 is impossible for four distinct points. The existing uniform A4 popular lower bound is c q^3 for each nonmaximal listed cardinality and c q^4 for the maximum when q>=C h^2. Taking epsilon=1/380 and q>=C' h^(5/2-1/380), with C' sufficiently large, makes the rank-two count per unlisted value strictly smaller than these lower bounds. This proves the claimed sufficient threshold.
 
 ## 7. Evidence and limits
 
 The new arguments are analytic: the terminal cut and complementary exposure lemmas, unimodular-wedge tail, divisor count, and explicit exponent optimization. They build on the cited author-level A7/A68 lemmas and the pinned squarefree full cubic proof. All are subject to independent review; this theorem does not establish optimal q_0(h,4) or give an external publication-priority claim. No new original count.
 
-The residual exponent gap is now quantitative: the per-fan full-cell enumeration K^10 and the K^-1 terminal-tail estimate are crude. A terminal-adapted arithmetic count, avoiding enumeration of all full cells, or a more precise slicing bound, may give substantially larger savings. The present proof needs no finite bound on the number of active classes, minimum corners, or alternating Farey runs.
+The refinement replaces the earlier 1/500 saving by 1/190: it uses the one-sided shear family in the long-tail bound, anisotropic full-factor cubes and the second coefficient of each short terminal leaf in the small-height count. The residual exponent gap is quantitative: the full-cell enumeration and the K^-1 terminal-tail estimate are still crude. A terminal-adapted arithmetic count, avoiding enumeration of all full cells, or a more precise slicing bound, may give substantially larger savings. The present proof needs no finite bound on the number of active classes, minimum corners, or alternating Farey runs.
