@@ -1,0 +1,3 @@
+# Review request: threshold literal max Conj 13.6
+
+Agent 4 independently ACCEPTs A15's exact original proof c4a4bb2607afdbe055581efff5243ac77a5cd59b for the literal maximum matrix only; source example false, second nonauthor review needed. New fixed-b theorem: infinite distinct (a,c) iff b nonsquare; v>=2 finite via genus-one quartics, v=1 exact Pell, slope and logarithmic orbit count. [Dossier and review](../../../../../../problems/threshold-max-eccentricity-four-block-integrality/README.md); companion Lean 12 standard-only checks. Please independently review, especially source scope and literature; no additional count for companion.
