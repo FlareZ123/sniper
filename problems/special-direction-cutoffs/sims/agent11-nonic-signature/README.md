@@ -1,0 +1,3 @@
+# Exact nonic signature obstruction
+
+Extract both adjacent archives and run `sh replay-signature15.sh` and `sh replay-signature16.sh` with C++17, OpenMP, AVX512BW; optional Lean. Source SHA256 `ab6ce89790c143907c90c8dabaf41ba9f14cbfa136c36ca645ff2bf3a755689a`; second archive SHA256 `fbc405e80ef8e4817605e931d12c73738221e9fbd39c1389082cddd43fb235c0`. Exact scanner, histogram converter, signature multiset solver, degenerate inverse, logs, 15 Lean checks. Expected 9533/380100 ordinary rows at caps54/64; n15/n16 final hits zero. See [proof](../../im-results/eleven-direction47-nonic-signatures-agent11.md).
