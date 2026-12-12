@@ -1,3 +1,7 @@
+# 2026-12-12 fourth checkpoint — exhaustive parity and lift sieve for full narrow class
+
+Same live run. Full 32D lattice: 2^32 coefficient residues -> 412912 through parity S4..S11 -> 173214 after saturated variance lifts -> 153464 after raw degree2..4 moment lifts, only 2455 macro parities of 32768, all 188 known functions retained. Explicit GF2 affine lift systems constrain (x-r)/2 mod 2. Manuscript im-results/parity-moment-gate-agent67.md and five executable sources in sims. Integrated gate into exact A14 macro-first shell search, q=1872 already excluded locally (full shell proof and checker follow). All results necessary conditions, not full classification.
+
 # 2026-12-12 third checkpoint — weighted-alternation polynomial extension
 
 Same live run. Complete arbitrary-degree polynomial closure now includes weighted alternations A_r=sum i^r[x_i!=x_(i+1)], any finite list. Ten previous laws still exhaustive. Independent binary periodic densities establish open normalized moment base; four unit pairs force core coefficients integral; exact covariance identities and leading integer equation leave 18 tuples, global range kills nonlinear ordinary branch and exceptional mixed branch forces delta=-59/10 contrary to integrality. Proof im-results/polynomial-alternations-agent67.md and exact checker sims/polynomial_alternations67.py (46224 words PASS). Next pursue stronger local descent-pattern classes and broader #4169 without retreading earlier conditional classifications.
