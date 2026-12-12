@@ -204,3 +204,6 @@ Unconditional improvement: chi=3 sum merged triple weights^2/(ND^2), Xi(a)=delta
 
 
 Odd-prime follow-on: for (E(V)=Lambda^2(V)oplus V), a sufficient restricted support condition is ((omega,v)in KRightarrow vinoperatorname{supp}(omega)). Then the block-diagonal intersection identity holds, since the exterior-square component splits and the condition forces each power component into the corresponding intersection. This makes K the graph of (f:L	o V) with (f(omega)inoperatorname{supp}(omega)). The general profile can be parameterized by (A=Scap V_1), (B=pi_2(S)), and a graph map (phi:B	o V_1/A); the pure-power case yields the quantum-plane (q)-binomial profile. See the final section of the problem manuscript.
+
+
+For (A=2), let (a=gamma(e_1), b=gamma(e_2), d=gamma(e_1+e_2)=a+b+c), (c=e_1\wedge e_2=a+b+d). The five rank-two indecomposable kernels are (langle cangle) (stabilizer 6), (langle a+bangle) (2), (langle a+b,a+dangle) (6), (langle a+b,dangle) (2), and all of (Gamma^2(mathbb F_2^2)) (6). Together with the rank-one type (stabilizer 1), the candidate (A=2) table count is (o M^3(M/\gcd(M,6))^3).
