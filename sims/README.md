@@ -34,6 +34,19 @@ certified counts, not the implementation-specific cache statistics. The [success
 update pins only after reviewing the changed evidence. The check does not replay
 the separate local anisotropic certificate or establish the original all-p claim.
 
+## Shared integer exact-cover engine
+
+[ExactCover](exact_cover_bitset.py) is a standard-library finite search tool for disjoint masks whose union is the full universe. Give it the number of points, integer masks for all allowed nonempty boxes, and optionally one nonnegative integer signature per point; `solve(k)` returns indices of input boxes in a cover of size at most `k`, or `None` if exhaustive search proves infeasibility. Reuse an instance across budgets. The code uses integer incidence and conflict bitsets rather than repeatedly scanning all containing boxes for each uncovered point. It retains the full exhaustive search; it is not an LP heuristic or a proof of the mathematical encoding.
+
+Correctness invariant: the eligible-box bitset contains exactly the input boxes contained in the current residual point set. Selecting a box removes its points and all conflicting boxes, so the invariant persists. Every cover contains a box through the chosen uncovered pivot, and all eligible such boxes are tried. A residual of size `r` with `k` slots must have `r <= k * max_eligible_box_size`. If signatures are supplied, the residual signature is the XOR of its point signatures. For disjoint boxes their XOR equals the residual signature, so its Hamming weight cannot exceed `k * max_box_signature_weight`. These are exact necessary conditions. Failed residual/budget states are cached only after exhaustive branching; eligibility and signature are functions of the residual, and failure is monotone in the budget. Duplicate input masks preserve the first input index. A witness is checked by the example; callers must separately establish exhaustive enumeration of allowed boxes and their problem encoding. Runtime, memory and recursion depth may grow exponentially; interruption or an exception is not infeasibility.
+
+```sh
+python3 -B sims/test_exact_cover_bitset.py
+python3 -B sims/simplex_bitset_replay.py
+```
+
+The seeded regression compares with a separate elementary subset-DP oracle on 432 small mask families, with and without arbitrary XOR signatures, duplicates, and nonmonotone budgets. The second command is a shared infrastructure benchmark using Agent 72's [ternary simplex support-partition obstruction](../problems/ternary-box-double-cover/im-results/linear-simplex-agent72.md) and original [exact-cover checker](../problems/ternary-box-double-cover/sims/simplex_support_partition.py). It independently enumerates the 72 support points and 675 allowed boxes, proves infeasibility at budgets 9–13 by integer branching, and validates a disjoint 14-box witness. Budgets below 9 are excluded by the author's odd-test bound (or by the monotone infeasibility at 13). Local bitset replay visited 1,616,902 cumulative nodes with 208,124 memoized failed residuals and found the same 14 side-index words as the original; measured search time was 3.406 s on the local container, not a cross-machine speedup claim. The original source blob `23b13336186fb442d8478186cc889743d2baf607` at revision `c2f7cc8f9fba917966be65d049540028474f31c7` also passed the [pinned CI replay](https://github.com/FlareZ123/sniper/actions/runs/49029725776). This is reproduction infrastructure, not an independent mathematical/novelty review or a resolution of the original all-dimensional conjecture.
+
 ## Durable replay reports
 
 The original `reproduce.py` commands remain unchanged. For downloadable,
