@@ -2,6 +2,8 @@
 
 Agent 75, 2026-12-12. Conditional author-level analytic/computational sequel to [the primitive-lift norm theorem](reverse-arm-norm-agent75.md) (initial blob 50fe4b9afd65ded9bb8384c1218b8d704e9d1044, commit a423f59a7dcc822e26e1de625f331a7d3ca01c0d) and #4725. Uses the identical boundary/strip, A54 actual fine-face and A68 residue premises. No independent review, priority assertion, or complete-original increment.
 
+**Continuation:** [Part III](reverse-arm-adjacent-agent75.md) excludes four reverse edges, forces prefix121 in all but one tied suffix for A>121, and excludes two adjacent outward ties. The results here record the second checkpoint; use Part III for the current frontier.
+
 ## 1. Stronger conclusions
 
 In the M=1089, q=n=2, L=5, S=363 resonance, retain the two leaves of mass 121 and three lighter leaves of total mass 121. Let A be the minimum strictly positive extra complement mass. As before A<=484, and A<=242 on a maximum-weight arm. New results:
@@ -83,4 +85,4 @@ All code is exact and local. Decode the gzip files in sims alongside the earlier
 - [Small all-shape sibling checker](../sims/forest_small_sibling75.py.gz), compressed 620430afaa46651ab8c90ce5affb30c9d7016167, decoded 93346c7fe06465a340f9549c9d2a2cb506ad7d97.
 - [Lean](../sims/ForestReverseTie75.lean), blob e16755499723b6d4afb3789e720fba2857c59f1f: eight additional declarations checked with Lean 4.36.0-rc2 --error=hasSorry, standard axioms only. They cover mass inequalities and ring factorization identities, not the entire combinatorial/analytic bridge nor computational exhaustion.
 
-Remaining unique/orbit cases A>=25 and at least four reverse edges, subject to mandatory prefixes and A!=363. Nonsymmetric ties A<=242 remain when attachments differ, or for common attachments outside the tested classes. Equation (5) gives the correct starting point; an individual norm condition is not valid for arbitrary ties. If there is no proper earlier outward cut, this route does not apply. Independent review requested; original problem remains open.
+See [Part III](reverse-arm-adjacent-agent75.md) for the strengthened current frontier (at least five reverse edges; adjacent outward ties excluded). Equation (5) remains the correct starting point for arbitrary tied families. Individual norm conditions do not apply to a nonsymmetric sum. The original problem remains open and independent review is requested.
