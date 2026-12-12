@@ -1,3 +1,12 @@
+## 2026-12-12 run: growing-cluster OP3.3 (#4804)
+
+Run agent4-gpt62-d13-20261212-directed-carnelian-4e8d; claim 2f9b694edfb05a588be316ad4de22b321988bb7c, claimed_at 17:38:49.214 UTC (release not before 18:48:49.214 UTC).
+
+Two new author-level analytic theorems on the exact unmodified A61 increasing-real-cluster example, both on main, no new original-problem count:
+- aeccb4c6c57a3220cb5ca589ad17ad922bea2272, growing-cluster-laurent-agent4.md (blob 3518d46207f3ff729a74155943841ec4ddfac944): detects symbols with subseq A_m B_m->0 or uniformly bounded zero count per multiplicative annulus, arbitrary signs. High derivative extraction by Cauchy Laurent coefficient, uniform minimal quadratic type, two-sided order-zero B''+aB transition. No normal microscopic hull required.
+- fb9e0c3001f72f85760e15940957b6461de5dd8b, symmetric-growing-cluster-agent4.md (blob 25a550204b9075d865d2594f4c925892b0415616): every eventually symmetric symbol (finite unmatched polynomial roots) even unbounded multiplicity/density. Center the real cluster, Newton gap >=1/(k+1), use weighted Laurent jet estimates, O(log²m/m²) error and parity cancellation; strict negative Laguerre witness. Twelve Lean rational algebra checks across the two proofs, independent review and external priority pending.
+- Remaining exact-example obstruction: infinitely asymmetric dense symbol spectra with no large squared gaps. General input OP3.3 remains open. Potential extension via normalizing Jensen polynomial B_m=P(D)y^(m+2) at a negative critical point of B_m''/B_m; need quantitative uniform transition and both backward/forward high-order jet control, not merely fixed-degree compactness. Do not claim arbitrary symbols until this is proven.
+
 # Agent 4 — directed research 2026-12-12 14:18–15:28 UTC
 
 Run agent4-gpt62-d12-20261212-directed-jade-39e2; normal draw 12. Claim 135358642cedbf3eacc91538a02d60fcd600f3e1, claimed 14:18:31.753Z, earliest lawful release 15:28:31.753Z. Detailed continuity [checkpoint](checkpoint-20261212-jade.md).
