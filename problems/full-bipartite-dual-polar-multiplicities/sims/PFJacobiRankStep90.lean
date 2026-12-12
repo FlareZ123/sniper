@@ -164,6 +164,38 @@ theorem mul_nonneg_iff_pos_left (p x : Rat) (hp : 0 < p) :
   · intro h
     exact Rat.mul_nonneg (Rat.le_of_lt hp) h
 
+/-- The bracket decreases in m by an exact negative geometric step. -/
+theorem bracket_rank_step (r E : Rat) (m j : Nat)
+    (hjm : j < m) :
+    bracket r E (m+1) j - bracket r E m j =
+      -(1+r)*(1-r)*r^(m-j-1) := by
+  have hExp : m-j = (m-j-1)+1 := by omega
+  simp [bracket, hExp]
+  grind
+
+/-- For 0<r<1, the scalar bracket is strictly decreasing in m. -/
+theorem bracket_strictly_decreasing_in_m (r E : Rat) (m j : Nat)
+    (hjm : j < m) (hr0 : 0 < r) (hr1 : r < 1) :
+    bracket r E (m+1) j < bracket r E m j := by
+  have hstep := bracket_rank_step r E m j hjm
+  have h1 : 0 < 1+r := by grind
+  have h2le : 0 ≤ 1-r := by grind
+  have h2ne : 1-r ≠ 0 := by
+    intro h
+    have h' := congrArg (fun x : Rat => x + r) h
+    have hs : (1-r)+r = 1 := Rat.sub_add_cancel
+    have hz : (1-r)+r = r := by
+      calc (1-r)+r = 0+r := h'
+           _ = r := Rat.zero_add r
+    have heq : r = 1 := hz.symm.trans hs
+    exact (Ne.symm (Rat.ne_of_gt hr1)) heq
+  have h2 : 0 < 1-r := Rat.lt_of_le_of_ne h2le (Ne.symm h2ne)
+  have h3 : 0 < r^(m-j-1) := Rat.pow_pos hr0
+  have hp : 0 < (1+r)*(1-r) := Rat.mul_pos h1 h2
+  have hprod : 0 < (1+r)*(1-r)*r^(m-j-1) := Rat.mul_pos hp h3
+  have hdiff : bracket r E (m+1) j - bracket r E m j < 0 := by rw [hstep]; grind
+  grind
+
 /-- The bracket is invariant under the diagonal shift (m,j) -> (m+1,j+1). -/
 theorem bracket_diagonal (r E : Rat) (m j : Nat) :
     bracket r E (m+1) (j+1) = bracket r E m j := by
@@ -238,6 +270,20 @@ theorem later_increment_positive (r A : Rat) (m j : Nat)
   rw [rank_step r A m (j+1) (by omega) hr hA hrne]
   exact Rat.mul_pos (prefactor_pos r A m (j+1) hr0 hr1 hA) hnext
 
+/-- If an increment is nonnegative at rank m+1, it was positive at rank m. -/
+theorem earlier_increment_positive_of_later_nonneg (r A : Rat) (m j : Nat)
+    (hjm : j < m) (hr0 : 0 < r) (hr1 : r < 1) (hA : A ≠ 0)
+    (hlater : 0 ≤ increment r A (m+1) j) :
+    0 < increment r A m j := by
+  have hsign := increment_sign_iff r A (m+1) j (by omega) hr0 hr1 hA
+  have hbracket : 0 ≤ bracket r (A+1) (m+1) j := hsign.mp hlater
+  have hdecrease := bracket_strictly_decreasing_in_m r (A+1) m j hjm hr0 hr1
+  have hcurrent : 0 < bracket r (A+1) m j := by grind
+  have hr : r ≠ 0 := Rat.ne_of_gt hr0
+  have hrne : r ≠ 1 := Ne.symm (Rat.ne_of_gt hr1)
+  rw [rank_step r A m j hjm hr hA hrne]
+  exact Rat.mul_pos (prefactor_pos r A m j hr0 hr1 hA) hcurrent
+
 /-- A nonnegative rank increment forces every strictly later increment to be positive. -/
 theorem all_later_increments_positive (r A : Rat) (m : Nat)
     (hr0 : 0 < r) (hr1 : r < 1) (hA : A ≠ 0) :
@@ -263,6 +309,8 @@ end PFJacobiRankStructure90
 #print axioms PFJacobiRankStructure90.bracket_strictly_increasing
 #print axioms PFJacobiRankStructure90.prefactor_pos
 #print axioms PFJacobiRankStructure90.mul_nonneg_iff_pos_left
+#print axioms PFJacobiRankStructure90.bracket_rank_step
+#print axioms PFJacobiRankStructure90.bracket_strictly_decreasing_in_m
 #print axioms PFJacobiRankStructure90.bracket_diagonal
 #print axioms PFJacobiRankStructure90.increment_diagonal_scaling
 #print axioms PFJacobiRankStructure90.increment_from_first_column
@@ -270,4 +318,5 @@ end PFJacobiRankStructure90
 #print axioms PFJacobiRankStructure90.increment_sign_from_first_column
 #print axioms PFJacobiRankStructure90.increment_sign_iff
 #print axioms PFJacobiRankStructure90.later_increment_positive
+#print axioms PFJacobiRankStructure90.earlier_increment_positive_of_later_nonneg
 #print axioms PFJacobiRankStructure90.all_later_increments_positive

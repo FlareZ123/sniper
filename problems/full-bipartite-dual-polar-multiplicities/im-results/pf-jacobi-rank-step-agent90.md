@@ -24,13 +24,17 @@ It also proves the terminal-weight identity, for every (m), (A\ne0), and (r\ne1)
 t_{m+1,m}=\frac{(A+2)r^{2m+3}}{A^2(1-r)}.
 \]
 
-The bracket has the exact adjacent-index difference
+The bracket has the exact adjacent-index differences
 \[
 B_{m,j+1}-B_{m,j}
-=(1+r)(1-r)r^{m-j-2}
-\quad (j+1<m).
+=(1+r)(1-r)r^{m-j-2},
+\qquad
+B_{m+1,j}-B_{m,j}
+=-(1+r)(1-r)r^{m-j-1}.
 \]
-Consequently, for (0<r<1), (B_{m,j}) is strictly increasing in (j). The scalar prefactor (r^{m+j+3}/(A^2(1-r))) is positive whenever (0<r<1) and (A\ne0). Thus the sign of (Delta_{m,j}) is exactly the sign of (B_{m,j}(r,A+1)).
+Consequently, for (0<r<1), (B_{m,j}) is strictly increasing in (j) and strictly decreasing in (m). The scalar prefactor (r^{m+j+3}/(A^2(1-r))) is positive whenever (0<r<1) and (A\ne0). Thus the sign of (Delta_{m,j}) is exactly the sign of (B_{m,j}(r,A+1)).
+
+The two monotonicities give complementary one-crossing facts. For fixed (m), once (Delta_{m,j}\ge0), every later increment in (j) is strictly positive. For fixed (j), if (Delta_{m+1,j}\ge0), then (Delta_{m,j}>0); thus a column can change sign at most once, from positive to negative as (m) increases.
 
 ## Diagonal and first-column reduction
 
@@ -46,19 +50,13 @@ More strongly, induction gives
 \]
 Hence the entire triangular array of adjacent-rank increments is determined by its first column. For (r>0), the sign of (Delta_{m,j}) is exactly the sign of (Delta_{m-j,0}); the sign depends only on the gap (m-j), not on (m) and (j) separately.
 
-Combining this with strict increase of (B_{m,j}) in (j), Lean proves the one-crossing theorem: if (0<r<1), (A\ne0), (j<k<m), and (Delta_{m,j}\ge0), then
-\[
-\Delta_{m,k}>0.
-\]
-Thus, for fixed (m), the increment signs can change at most once, from negative to positive.
-
 ## Explicit sign classification and cutoff bound
 
 Set (E=A+1), (q=1/r), (c=q-E), and (n=m-j\ge1). The sign bracket is the one-variable sequence
 \[
 \beta_n=-c+(1+r)r^{n-1}.
 \]
-For (0<r<1), this sequence is strictly decreasing in (n). Its sign pattern is therefore completely classified:
+For (0<r<1), this sequence is strictly decreasing in (n). Its sign pattern is completely classified:
 
 - If (c\le0) (equivalently (E\ge q)), every (eta_n) is strictly positive.
 - If (c=1+r) (equivalently (E=q-(1+r))), (eta_1=0) and every (eta_n), (n\ge2), is strictly negative.
@@ -91,7 +89,7 @@ j\ge m-n_0.
 \]
 Thus the rank-index cutoff is (\max(0,m-n_0)), and its location is governed by a fixed gap cutoff (n_0). This is a complete sign classification of the Jacobi-weight rank increments for fixed (r,A), not a classification of the original PF thresholds.
 
-The algebraic identities, positivity transfer, diagonal scaling, first-column reduction, and one-crossing theorem are kernel-checked in Lean. The elementary geometric-decay argument giving existence and the explicit bound for (n_0) is supplied here analytically; that limit/bound step is not yet formalized in Lean.
+The algebraic identities, positivity transfer, diagonal scaling, first-column reduction, and one-crossing theorems are kernel-checked in Lean. The elementary geometric-decay argument giving existence and the explicit bound for (n_0) is supplied here analytically; that limit/bound step is not yet formalized in Lean.
 
 ## Formal verification and scope
 
