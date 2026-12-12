@@ -54,7 +54,7 @@ on:
         default: false
 
       audit_batch:
-        description: Optional JSON array of 2-4 independent exact-pinned named audit requests
+        description: Optional JSON array of 2-4 independent exact-pinned named audit requests (.lean or .lean.gz)
         required: false
         type: string
         default: ''

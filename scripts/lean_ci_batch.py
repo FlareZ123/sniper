@@ -8,7 +8,7 @@ import tempfile
 
 from audit_lean_axioms import NAME, SHA, blob_sha, checkpoint, sha256
 from audit_lean_statements import parse_statements, unique_object
-from lean_ci_audit import prepare, run
+from lean_ci_audit import gzip_source, prepare, run, verify_prepared_gzip
 from replay_lean import SOURCE_PATH
 
 MAX_BYTES = 60 * 1024
@@ -36,9 +36,9 @@ def parse_batch(raw):
         if not isinstance(entry, dict) or not REQUIRED <= set(entry) <= REQUIRED | OPTIONAL:
             raise ValueError("invalid batch request fields")
         source, revision, blob = (entry[k] for k in ("source", "revision", "blob"))
-        if (not isinstance(source, str) or len(source) > 1024 or not SOURCE_PATH.fullmatch(source)
+        if (not isinstance(source, str) or len(source) > 1024 or not (SOURCE_PATH.fullmatch(source) or gzip_source(source))
                 or not all(isinstance(s, str) and SHA.fullmatch(s) for s in (revision, blob))):
-            raise ValueError("every request needs an exact problem-local Lean path, commit and blob")
+            raise ValueError("every request needs an exact problem-local .lean or .lean.gz path, commit and blob")
         if (source, revision) in seen:
             raise ValueError("combine declarations for duplicate source/revision requests")
         seen.add((source, revision))
@@ -99,7 +99,15 @@ def validate_prepared(prepared):
         expected = {k: spec[k] for k in ("source", "revision", "blob", "declarations", "allowed_axioms")}
         if spec["statements_json"]:
             expected["expected_statements_sha256"] = sha256(spec["statements_json"].encode("utf-8"))
-        if (entry.get("id") != ident or entry.get("request") != expected
+        recorded = entry.get("request")
+        if not isinstance(recorded, dict):
+            raise ValueError("invalid prepared request: " + ident)
+        if gzip_source(spec["source"]):
+            # The archive pin is still the literal request blob. Only the
+            # derived transport metadata is additional; validate_entry
+            # independently checks it against the original archive and text.
+            expected["source_transport"] = recorded.get("source_transport")
+        if (entry.get("id") != ident or recorded != expected
                 or entry.get("kernel_replay") is not spec["kernel_replay"]):
             raise ValueError("prepared request metadata mismatch: " + ident)
         validate_entry(prepared, entry)
@@ -111,7 +119,10 @@ def validate_entry(prepared, entry):
     raw = (directory / "request.json").read_bytes()
     if sha256(raw) != entry["request_sha256"] or json.loads(raw) != entry["request"]:
         raise ValueError("prepared request changed: " + entry["id"])
-    if blob_sha((directory / "source.lean").read_bytes()) != entry["request"]["blob"]:
+    request = entry["request"]
+    if gzip_source(request["source"]):
+        verify_prepared_gzip(directory, request)
+    elif blob_sha((directory / "source.lean").read_bytes()) != request["blob"]:
         raise ValueError("prepared source changed: " + entry["id"])
     expected = entry["request"].get("expected_statements_sha256")
     if expected is not None and sha256((directory / "expected-statements.json").read_bytes()) != expected:
