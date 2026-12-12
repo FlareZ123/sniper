@@ -16,3 +16,10 @@ Promising next steps:
 5. Ask for an independent implementation and adversarial review before promoting any finite-state closure to a theorem.
 
 Related reference: https://github.com/Cameron-Lyons/formal-math-lab/tree/main/erdos/64-power-of-two-cycles
+
+
+## Last-vertex cycle lemma
+
+Fix a vertex ordering and a simple cycle (C). Let (x) be the latest vertex of (C) in the ordering. The two neighbors (u,v) of (x) on (C) occur earlier, and (C\setminus\{x\}) is a simple (u)-(v) path entirely in the earlier prefix, of length (|C|-2). Conversely, if a newly introduced vertex (x) has two distinct earlier neighbors (u,v) joined by a simple path of length (L-2) in the earlier prefix, then those two edges and the path form a simple cycle of length (L).
+
+Therefore, to rule out dyadic cycles of lengths at most (2^p), it suffices at each introduction step to rule out simple paths of lengths (2^k-2) between pairs of earlier neighbors, for (2\leq k\leq p). This is the exact reason for the path-length cutoff in the profile construction.
