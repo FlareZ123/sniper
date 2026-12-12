@@ -23,4 +23,23 @@ theorem cubic_of_pair {R : Type} [CommRing R] (z A B : R)
   rw [← hsum]
   simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm]
 
+/-- The fourth-power map is injective on seventh roots of unity. -/
+theorem fourth_power_injective_on_seventh_roots {R : Type} [CommRing R]
+    (z w : R) (hz : z^7 = 1) (hw : w^7 = 1) (h4 : z^4 = w^4) : z = w := by
+  have hz8 : z^8 = z := by
+    calc
+      z^8 = z^7*z := by rw [pow_succ]
+      _ = 1*z := by rw [hz]
+      _ = z := by simp
+  have hw8 : w^8 = w := by
+    calc
+      w^8 = w^7*w := by rw [pow_succ]
+      _ = 1*w := by rw [hw]
+      _ = w := by simp
+  calc
+    z = z^8 := hz8.symm
+    _ = w^8 := by rw [← pow_two, ← pow_two, h4]
+    _ = w := hw8
+
 #print axioms cubic_of_pair
+#print axioms fourth_power_injective_on_seventh_roots
