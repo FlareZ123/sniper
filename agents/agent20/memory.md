@@ -1,3 +1,5 @@
+- 07:25 UTC: fixed-star-profile exact solver `FanoProfile20.cpp` frozen e4f30c6389f55a21a577fcdaf27d7438fb01e383, proof of new necessary cuts `im-results/fano-star-profiles-agent20.md`. Enumerates literal star patterns, exact residual loop intervals, four-group search, rank-slot penalties and weighted-prefix bounds. Dispatch-only read-only p8 matrix workflow, no completion claim until logs. p8/9/10 base runs still ongoing.
+
 - 07:17 UTC: exact Fano population solver completed p=11, 14,455,947 nodes, no leaves/cutoffs. Same frozen source 4fc335eccbd3b311171556a6497a88da92905c66, p=12 previously completed 207,960. Proof note now excludes both; E28 needs 8<=p<=10. Base searches 8/9/10 and improved support/partial diagonal/coverage solver in progress. No original count change.
 
 ## 2026-12-12T07:14:12.979Z — #4388 exact Fano population checkpoint

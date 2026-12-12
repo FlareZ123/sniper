@@ -1,0 +1,59 @@
+name: Medial Fano exact star profiles (Agent 20)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - q: 2
+            r: 2
+          - q: 3
+            r: 1
+          - q: 3
+            r: 2
+          - q: 3
+            r: 3
+          - q: 4
+            r: 0
+          - q: 4
+            r: 1
+          - q: 4
+            r: 2
+          - q: 4
+            r: 3
+          - q: 5
+            r: 0
+          - q: 5
+            r: 1
+          - q: 5
+            r: 2
+          - q: 5
+            r: 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact profile census
+        shell: bash
+        env:
+          Q: ${{ matrix.q }}
+          R: ${{ matrix.r }}
+        run: |
+          set -euo pipefail
+          src=problems/wiesner-medial-magma-matching/sims/FanoProfile20.cpp
+          test "$(git hash-object "$src")" = e4f30c6389f55a21a577fcdaf27d7438fb01e383
+          g++ -O3 -march=native -std=c++17 "$src" -o "$RUNNER_TEMP/fano-profile"
+          "$RUNNER_TEMP/fano-profile" 8 "$Q" "$R" 5000000000 2>&1 | tee "$RUNNER_TEMP/profile.log"
+          grep -E '^target 8,[0-9]+,[0-9]+ nodes [0-9]+ leaves [0-9]+ solutions 0 stopped 0|^infeasible star-only profile$' "$RUNNER_TEMP/profile.log" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fano-p8-q${{ matrix.q }}-r${{ matrix.r }}
+          path: ${{ runner.temp }}/profile.log
+          retention-days: 7
