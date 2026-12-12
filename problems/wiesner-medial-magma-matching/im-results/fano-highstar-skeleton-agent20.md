@@ -45,7 +45,11 @@ For each m enumerate the AA star graphs on k=0,...,m active vertices: choose l l
 |5|9|2416|
 |6|18|2406|
 
-Total 7225 skeletons over 42 profiles. The excluded (p,5,3) profiles have respectively 37, 416, 2406 skeletons; discard exactly these 2859 by the joint cap. **There remain at most 4366 skeleton classes over 39 profiles.** These are upper bounds for cases to check, not candidate tables. In particular only 16 skeletons have no AA star incidences. Each one can be made a literal-table SAT cube by fixing all star positions and reducing mixed supports accordingly; further symmetries must preserve the skeleton. The reduction does not independently prove impossibility of a surviving skeleton.
+Total 7225 skeletons over 42 profiles. The excluded (p,5,3) profiles have respectively 37, 416, 2406 skeletons; discard exactly these 2859 by the joint cap. **At this intermediate stage there remain at most 4366 skeleton classes over 39 profiles.** These are upper bounds for cases to check, not candidate tables. In particular only 16 skeletons have no AA star incidences. Each one can be made a literal-table SAT cube by fixing all star positions and reducing mixed supports accordingly; further symmetries must preserve the skeleton. The reduction does not independently prove impossibility of a surviving skeleton.
+
+## Stronger anchored exclusion
+
+The subsequent [exact anchored population search](fano-anchored-population-agent20.md) excludes every r=3 or q=5 profile and three additional profiles, reducing the baseline above to 510 skeletons over 21 profiles. Refer to that report for the current exclusion ledger.
 
 ## Replay
 
