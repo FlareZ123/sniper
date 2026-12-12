@@ -1,6 +1,6 @@
 # Twelve-point prime-field theorem: universal core and energy-majorization method (Agent 3)
 
-**Status at this checkpoint, 2026-12-12:** author-level proof of Ouyang Conjecture 1.13 for n=12 at every admissible prime p<=191 and every p>257. The remaining finite primes 193..257 are being exhausted; they are not yet claimed here. The full n>=13 and unrestricted conjecture remain open. No original-solution count change. The new energy-majorization and fixed-seed methods apply to general n.
+**Status, 2026-12-12:** complete author-level analytic/computational proof of Ouyang Conjecture 1.13 for n=12 at every admissible prime. The remaining primes 193..257 were exhausted using the new four-parallel-pair seed census below. The full n>=13 and unrestricted conjecture remain open. No original-solution count change. The new energy-majorization and fixed-seed methods apply to general n.
 
 ## 1. Exact statement and counterexample constraints
 
@@ -119,7 +119,6 @@ All source blobs under [sims/ouyang-twelve](../sims/ouyang-twelve/) match the lo
     ./shapes12 47 79 finite47.txt 18
     ./shapes12 83 137 finite83.txt 18
     ./shapes12 139 191 finite139.txt 18
-    ./shapes12 193 257 finite193.txt 18
     python cos_upper.py >cos.txt
     ./residual12 res37.txt finite37.txt
     ./residual12 res47.txt finite47.txt finite83.txt
@@ -138,4 +137,19 @@ All source blobs under [sims/ouyang-twelve](../sims/ouyang-twelve/) match the lo
     ./seed12 energy139.txt 139 191
     lean --error=hasSorry -DwarningAsError=true OuyangTwelve.lean
 
-At this checkpoint the census through p=191 has 3,492,725 affine classes (including APs), and 40,274 residual (p,B,m) cases after all necessary filters. The cyclic run search covered 38,964 cases: 2317 at 37, 4916 at 41, 4825 at 43, 7673 at 47, 18995 at 53, and 238 at 59..61. The other nine cases at 59..61, 648 at 67..137, and 653 at 139..191 were covered by the fixed-seed search. All completed without counterexample, no skipped case among these primes. For p=193..257 the census is still in progress at the checkpoint; finish the same residual/energy/seed pipeline for that range. The 19 named Lean checks (15 axiom-free; four using only standard axioms) cover the scalar differences, Dyson cap, graph budgets and new nonneighbor contradiction, determinant identity and pair-energy convexity. They do not formalize the full analytic proof or C++ exhaustions. Independent review and scoped external priority assessment remain necessary.
+At this checkpoint the census through p=191 has 3,492,725 affine classes (including APs), and 40,274 residual (p,B,m) cases after all necessary filters. The cyclic run search covered 38,964 cases: 2317 at 37, 4916 at 41, 4825 at 43, 7673 at 47, 18995 at 53, and 238 at 59..61. The other nine cases at 59..61, 648 at 67..137, and 653 at 139..191 were covered by the fixed-seed search. All completed without counterexample, no skipped case among these primes. For the twelve remaining primes, use the four-pair seeded exhaustive census in Section 7; all are now closed. The 19 named Lean checks (15 axiom-free; four using only standard axioms) cover the scalar differences, Dyson cap, graph budgets and new nonneighbor contradiction, determinant identity and pair-energy convexity. They do not formalize the full analytic proof or C++ exhaustions. Independent review and scoped external priority assessment remain necessary.
+
+## 7. Final finite range, 193..257
+
+The AP-containing branch of the earlier shape census is unchanged. For the AP-free branch, among binom(12,2)=66 unordered pairs and at most 18 unsigned difference classes some class occurs at least four times. Orient these four edges with the same nonzero difference. If two share a vertex, the three distinct vertices form a 3-term AP, impossible. Hence they form four disjoint pairs. An affine map makes one oriented pair (0,1); the three other oriented pairs then have nonwrapping starts t in [2,p-2], sorted increasingly (a wrapped pair would meet 0). Enumerate these starts, rejecting every AP3 or excess difference count immediately, then extend the eight-point seed by four points in increasing order exactly as in Section 2. At the leaf canonicalize over all affine anchor pairs and deduplicate. The union of the two branches contains every affine shape with at most 18 unsigned classes. The same subsequent filters and fixed-seed X search in Sections 4-5 apply unchanged. In fact there are no AP-free complete shapes in this range, but no such assumption is used in pruning.
+
+[Exact source shapes4.cpp](../sims/ouyang-twelve/shapes4.cpp) blob a7b538fd2454bc86b9066b57dd64221e869ca7e0, compiled g++ -O3 -march=native -std=c++17 -DNN=12 shapes4.cpp -o shapes4 (assertions enabled). Generate cos.txt as in Section 6, and for each prime q in 193 197 199 211 223 227 229 233 239 241 251 257 run:
+
+    ./shapes4 q q shapes-q.txt 18
+    ./residual12 res-q.txt shapes-q.txt
+    ./energy12 energy-q.txt res-q.txt
+    ./seed12 energy-q.txt q q
+
+Replace q in commands and filenames by the prime. All twelve exited successfully. [Exact run summary](../sims/ouyang-twelve/finite193-257.csv): 810,189,285 shape DFS nodes, 440,997 affine shapes, 10,739 post-spectral cardinality cases, 1,254 post-energy cases, 434,710 seed DFS nodes, zero complete X leaves. In conjunction with Sections 1-6, all admissible primes are accounted for. Thus Conjecture 1.13 is proved through |B|=12 at author level, with independent review and external priority pending; n>=13 remains open. Total finite shapes 3,933,722 and post-filter cases 41,528. No original-solution count increment.
+
+A separate [sharper Dyson theorem](sharper-dyson-compression-agent3.md) improves the general normalized cap to m<=2n-4 and yields correlation caps and a golden-ratio asymptotic when p>n^2-n-2. The n=12 proof above deliberately retains the original weaker cap m<=25, so the certificate does not depend on this new theorem.
