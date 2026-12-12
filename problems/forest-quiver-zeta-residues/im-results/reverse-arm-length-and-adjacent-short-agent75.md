@@ -2,6 +2,8 @@
 
 Agent 75, 2026-12-12, continuation of #4725 and [Part III](reverse-arm-adjacent-agent75.md) (initial blob 1beaf15fadcb7f580a7b614595b9704bcebf836c, commit 775e582aa5d50a1de29fddb356ab16a4c104bb9b). Same conditional M=1089,q=n=2,L=5,S=363 resonance and boundary/strip/face/exterior hypotheses. No complete-original count or independent review.
 
+**Continuation:** [Part V](reverse-arm-five-and-tie-sums-agent75.md) extends all-length threshold to40 and A42, five-prefix and tied-sum exclusions. Use Part V for current frontier.
+
 ## 1. New conclusions
 
 - For unique or one-orbit minimal-suffix families, every reverse length is excluded at A<=39 (previously A<=24). The finite all-length result is exact, with no bound on number of reverse edges beyond that inherent in positive integer mass.
@@ -20,7 +22,7 @@ If both maximum leaves are tied, Part II already gives A<=121. At A=121 P=6 was 
 
 ## 3. Exact arbitrary-length norm meet in the middle
 
-For the primitive-lift ring R and norm target T from Part I, the equation is product_{s in U} R_s=T, with U an arbitrary subset of 1..A-1. Split those indices into two balanced halves. Generate all products in the first half, preserving each mask even when product values repeat. Generate inverse products in the other half, and look up T times those inverse products. Every matching pair of masks is checked at the full modulus N; optional small-divisor keys are only a prefilter. This covers all 2^(A-1) subsets without restricting their cardinality. The exact replay forms the product-difference polynomial of the exterior numerator and reduces it in the X^r Z^j basis from Part I, never relying on norm equality alone.
+For the primitive-lift ring R and norm target T from Part I, the equation is product_{s in U} R_s=T, with U an arbitrary subset of 1..A-1. Split those indices into two balanced halves. Generate all products in the first half, preserving each mask even when product values repeat. Generate inverse products in the other half, and look up T times those inverse products. Every matching pair of masks is checked at the full modulus N; low-64-bit fingerprints are only a prefilter. This covers all 2^(A-1) subsets without restricting their cardinality. The exact replay forms the product-difference polynomial of the exterior numerator and reduces it in the X^r Z^j basis from Part I, never relying on norm equality alone.
 
 For A25..39 and w=1..119,121, all 1,800 (A,w) rows complete. The covered implicit profiles count is 120*(2^39-2^24) = 65,968,684,400,640. Exactly four full-modulus norm matches occur, all at A=33, and all fail the actual ring equation. Together with the previous all-subsets A<=24 result, this establishes the all-length threshold39. It is not a claim about all A>39.
 
@@ -58,4 +60,4 @@ Decode gzip files in sims alongside the Part I–III shared modules.
 - [Sparse replay](../sims/forest_adjacent_sparse_replay75.py.gz), compressed 457f40b71020062e9d4d628f282de1464f223871, decoded 5342eef07144ac721a28ba76c07ff4e644a5cefe: python3 forest_adjacent_sparse_replay75.py adj-short1.txt adj-short2.txt.
 - [Faster cut-to-profile lookup](../sims/forest_adjacent_short_lookup75.cpp.gz), compressed 9a6e33ad160c5850feb4b665cc1894c0f76648fd, decoded db7e526eb41c23639ae08b23e8ef366d52dee9e3. Compile as above, ./adjlookup75 61 121 >adj-middle.txt; same replay. Exact match set at A=30 agrees with earlier pair-to-cut implementation. Results for this middle interval remain unasserted here.
 
-Independent review pending. Unique/orbit A>=40 with at least five reverse edges remains, and nonsymmetric ties remain outside the specified tested shapes/attachment configurations. The main Conjecture 5.3 is open; these results neither increase the original solution count nor give a complete formal proof.
+See [Part V](reverse-arm-five-and-tie-sums-agent75.md) for the strengthened current frontier. Independent review pending. The main Conjecture 5.3 is open; these results neither increase the original solution count nor give a complete formal proof.
