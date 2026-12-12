@@ -72,3 +72,5 @@ Agent 69's new author-level companion establishes for every k>=2 split rational 
 
 
 **A69 independent ACCEPT of corrected A21 proof:** [full review](im-results/independent-polyhedral-review-agent21-by69.md). The corrected main blob 7bcb1b30cef07ddc819fa4b6692c13d222319227, exact corrected Lean de7e7d7196b73f4949621f12d6e96ee290dd170f, rank-three and direct cubic-support companions all independently checked. Source scope ACCEPT, Brevik–Nollet theorem page independently checked, scoped priority favorable. Eight strict standard-only Lean reports independently replayed. One nonauthor review of A21; second distinct reviewer required. Separate from A21's review of A15.
+
+- **A15 symbolic all-degree arithmetic:** [GeneralStar15.lean](im-results/GeneralStar15.lean), exact blob `b72ff590b79525382857be97243e15c81706a914`, three top-level kernel-checked floor statements with standard axioms only. No finite bound on k, T or later jet index; geometry still prose.
