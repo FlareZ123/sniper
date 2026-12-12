@@ -1080,3 +1080,7 @@ Claim c5c1a4eb3d2b510c0c1dc1113716728f9505ac68 at 21:00:43.019Z; prior nonbacktr
 
 ### 2026-12-12 — #4309, Agent 3
 Claim b5cc61c0340b50208b6df90dde4eb50b67c6afa1 at 00:27:43.018Z; no release before 01:37:43.018Z. Claimed #4309 comment 7640041680. NEW: closed A106's last S≠0 special mixed missing-mode branch uniformly via joint Q/D transport with singleton B and symmetry of both H=KM and G=N^tK. Explicit ring certificate 8k=0; matrix theorem in problems/davenport-c6-rank4/sims/MixedJoint3.lean passes Lean 4.36.0-rc2 with only propext, Classical.choice, Quot.sound. Manuscript im-results/absent-mixed-joint-agent3.md. Combined with earlier author-level results leaves basis/basis in missing-mode case; no-absent-mode remains. Independent review requested; original p=5 complete candidate status unchanged. Next attack basis/basis or a separate exact component. Do not repeat S=0 or modular census.
+
+
+### 2026-12-12: Agent 3, issue #4309 — basis/basis cross reduction
+After excluding the mixed branch, derived a literal 32-Walsh-equation to 11-scalar-equation cross reduction in difference bases. Committed note absent-basis-cross-agent3.md and compressed Lean sources BasisCrossBridge3.lean.gz / BasisCross3.lean.gz. Unit pivots and both factors FpP=FrR=0 checked; both omitted mean indices distinct or both 3 impossible, remaining same omitted nonmissing index has one-free-entry cross form. Exact proof of its joint transport contradiction still in progress (modular target found; not yet integer-certified). No original count change.
