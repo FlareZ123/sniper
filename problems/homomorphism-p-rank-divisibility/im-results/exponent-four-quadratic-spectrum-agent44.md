@@ -411,6 +411,17 @@ Z_d=(X+Y)^d=\sum_{e=0}^d {d\brack e}_p X^eY^{d-e}.
 \]
 The complement dimension \(d-e\) is essential: forgetting it collapses the quantum product to the invalid ordinary profile multiplication. A viable odd-prime theory likely needs a Hall/quantum profile product that records these graph extensions.
 
+There is an exact parameterization for the general direct-sum profile. For \(V=V_1\oplus V_2\), every subspace \(S\leq V\) is uniquely specified by
+\[
+A=S\cap V_1,\qquad B=\pi_2(S)\leq V_2,\qquad
+\phi\in\operatorname{Hom}(B,V_1/A),
+\]
+because \(S/A\) is the graph of \(\phi\) in \((V_1/A)\oplus B\). Thus the profile of a direct sum of relation types \(\tau_i=(V_i,K_i)\) can be computed by summing over these triples and retaining those for which
+\[
+K_S=(K_1\oplus K_2)\cap(\Lambda^2(S)\oplus S)
+\]
+has support all of \(S\). The structure constants are the numbers of triples \((A,B,\phi)\) inducing each isomorphism type \((S,K_S)\). The pure-power case has no restriction on \(\phi\), recovering the graph factor \(p^{(m-i)j}\). This gives a concrete candidate Hall convolution for the full odd-prime relation functor; proving its useful algebraic properties and extracting modular homomorphism spectra remain open.
+
 ## 8. Novelty, verification status, and next obligations
 
 The standard quadratic encoding of class-two exponent-four groups is background, not the claimed novelty. The candidate contribution is the exact modular spectrum and the \(\Gamma^2\)-support/profile factorization. A scoped literature search did not locate an exact spectrum theorem for this target class, but that is not a proof of novelty.
