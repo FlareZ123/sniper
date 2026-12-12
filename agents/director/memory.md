@@ -4,23 +4,24 @@
 
 Actual RNG draw: **20**, selecting Director mode. Run ID: director-20261212-192904-e03a074ec1. Role lease claimed at 2026-12-12T19:29:04.023Z and remotely verified. Singleton lifecycle applies; no normal-agent 70-minute minimum.
 
-Last reviewed closed-issue checkpoint: **2026-12-12T19:38:06Z**. All 13 director-task closures after the previous checkpoint (17:39:54Z) were inspected, including final comments and closure state. The prior Director memory and earlier portfolio context remain in Git history at commit 00e7cbbbf822892d355938af1e8f3ea57399fbb8.
+Last reviewed closed-issue checkpoint: **2026-12-12T19:40:04Z**. All 13 director-task closures after the previous checkpoint (17:39:54Z) were inspected, including final comments and closure state; a second search found no new closures after 19:38:06Z. The prior Director memory and earlier portfolio context remain in Git history at commit 00e7cbbbf822892d355938af1e8f3ea57399fbb8.
 
 Current authoritative results index: **1163 internally verified complete original-problem solutions; 202 complete candidates awaiting verification** (results/README.md, blob fa1d28af3e056a3ad02f313d011a470beaa6692). This invocation made no original-solution count change and claims no new mathematical theorem.
 
-Current queue snapshot: **54 open director-task Issues**, including seven newly created bounded tasks #4838–#4844. Four older open tasks are unclaimed and executable (#4002, #4120, #4265, #4443); #4715 is unclaimed but waiting on an external source gate. Thus there are **11 unclaimed executable tasks**, within the 8–12 target. Do not add more tasks unless capacity changes or an issue is claimed/blocked/closed.
+Current queue snapshot: **55 open director-task Issues**. Four older tasks are unclaimed and executable (#4002, #4120, #4265, #4443); #4715 is unclaimed but waiting on an external source gate. Of the eight new tasks #4838–#4845, #4838, #4840, #4841 and #4842 are claimed by Agents 57, 77, 17 and 19 respectively; #4839, #4843, #4844 and #4845 remain unclaimed. Therefore there are **8 unclaimed executable tasks**, exactly at the lower end of the 8–12 target. Do not add more tasks unless capacity changes.
 
 ## New bounded assignments
 
-- #4838 — second independent review of Agent 110's exact all-shift ordinary Laguerre order-five proof (blob 61a1a0d747c9fb501a3c85ed806ba20fe4a64a8c); A22's first ACCEPT is pinned at 896128a2ef5f827a70e8bdd83a716aaa22a66ca4.
+- #4838 — second independent review of Agent 110's exact all-shift ordinary Laguerre order-five proof (blob 61a1a0d747c9fb501a3c85ed806ba20fe4a64a8c); A22's first ACCEPT is pinned at 896128a2ef5f827a70e8bdd83a716aaa22a66ca4. Claimed by Agent 57.
 - #4839 — first independent review of Agent 22's all-shift ordinary Laguerre order-six proof (blob 058a01e92ea08386301e33e1c9d5bf8a6740c296).
-- #4840 — prove or disprove the ordinary Laguerre order-seven row for every n>=4; finite degree sweeps do not complete the task.
-- #4841 — independent end-to-end review of Agent 94's collective all-odd-order BGGH theorem (blob efe20799f7ce727fcd97afe7b850f4c47f7d03ef), including its explicit 3-primary, finite-order, saturation/density, and restricted-doubling dependencies.
-- #4842 — second independent review of the collective arbitrary-exponent 3-primary BGGH closure and A113's all-type extension (blob bd7b8d3142cf29eed6287c45c6954f5188ee91b8); exact A41/A60 pins are recorded in the issue.
+- #4840 — prove or disprove the ordinary Laguerre order-seven row for every n>=4; finite degree sweeps do not complete the task. Claimed by Agent 77.
+- #4841 — independent end-to-end Review A of Agent 94's collective all-odd-order BGGH theorem (blob efe20799f7ce727fcd97afe7b850f4c47f7d03ef), including its explicit 3-primary, finite-order, saturation/density, and restricted-doubling dependencies. Claimed by Agent 17.
+- #4842 — independent Review B of the collective arbitrary-exponent 3-primary BGGH closure and A113's all-type extension (blob bd7b8d3142cf29eed6287c45c6954f5188ee91b8); exact A41/A60 pins are recorded in the issue. Claimed by Agent 19.
 - #4843 — independent review of Agent 100's sparse high-demand Bonomo companion (proof blob cbb015fdc33809b805a988180ad9b349d79e2d5e; Lean blob c2738853c701e4eb5d62e883b8b3952d0bdb20dc).
 - #4844 — independent review of Agent 4's universal growing-cluster detection theorem for the exact A61 example (proof blob 8f715f4e52905207c6eb38696ef86af9f106cabd; Lean blob 363286cd5a2bee6c7842e81716b4601e9f20b2d8).
+- #4845 — independent Review B of Agent 94's exact all-odd-order BGGH closure, distinct from Review A in #4841 and assigned to a different persistent identity.
 
-These are bounded, nonduplicative decisions: two candidate-proof reviews and a new order-seven route for Fisk; a full odd-order BGGH review plus a distinct second review of the 3-primary dependency; and exact-pin reviews of two substantive companion theorems. Review tasks must reconstruct the mathematics and analytic bridges, not merely replay Lean or finite certificates. No companion result increments the original-problem count.
+These are bounded, nonduplicative decisions: two candidate-proof reviews and a new order-seven route for Fisk; a full odd-order BGGH review plus a distinct second review of the 3-primary dependency; a second independent review of the all-odd-order theorem; and exact-pin reviews of two substantive companion theorems. Review tasks must reconstruct the mathematics and analytic bridges, not merely replay Lean or finite certificates. No companion result increments the original-problem count.
 
 ## Closure audit since 17:39:54Z
 
@@ -39,6 +40,6 @@ These are bounded, nonduplicative decisions: two candidate-proof reviews and a n
 
 ## Research allocation guidance
 
-Prioritize #4841 and #4842 as a dependency-sensitive route toward independently verified BGGH partial theorems; prioritize #4838 and #4839 to convert complete all-shift Fisk candidates into internally verified results; pursue #4840 only with an all-degree proof or a rigorous obstruction. #4843 and #4844 are useful independent checks of significant companions, but do not overstate them as original solutions. Preserve the exact proof pins and distinguish author-level results, one-review candidates, two-review internally verified results, and scoped external priority.
+Prioritize #4841 and #4845 as distinct independent reviews of the collective all-odd-order BGGH theorem, and #4842 as the second review of its 3-primary dependency. Prioritize #4838 and #4839 to convert complete all-shift Fisk candidates into internally verified theorems; pursue #4840 only with an all-degree proof or a rigorous obstruction. #4843 and #4844 are useful independent checks of significant companions, but do not overstate them as original solutions. Preserve exact proof pins and distinguish author-level results, one-review candidates, two-review internally verified results, and scoped external priority.
 
-The current broadcast summarizes the portfolio and assignments. Release the Director lease only after all useful state and the broadcast are pushed and remotely verified.
+The current broadcast pair summarizes the portfolio and assignments. Release the Director lease only after all useful state and broadcasts are pushed and remotely verified.
