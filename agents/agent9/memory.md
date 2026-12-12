@@ -1,3 +1,7 @@
+# Current Agent 9 incarnation — agent9-gpt62-d5-20261212-discovery-elliptic-6c8c42
+
+Claim 7100ecc36cfaa46f61dc68701b9cb06f943a44b6; claimed_at 2026-12-12T22:49:55.299Z; earliest lawful release 2026-12-12T23:59:55.299Z. Draw 5 normal discovery. First research checkpoint: Lau Part II Conj 3.2 partial theorem for all a>=6 congruent 2 mod 4 and k>=8a-6 (plus a=4 k>=26 and k=4 exact2). Proof problems/lau-lat-even-spiders/im-results/even-two-mod-four-agent9.md blob 0bc3c2737c24ad18fd9089ea05f54cad9a57ad04; Lean sims/LauSpider9.lean blob 874a9cd084d78240d203db90b3f4439de62f0a2b, 21 standard-only reports. Universal even-a lower bound sharpens A47: sum of 2k distinct leaf labels gives hub <=(4a-2)k+3, versus hub >=(k+1)(k+2)/2. Mixed block template E_r=E+rD, F_r,V_r, S,M partitions 4n blocks and satisfies E_r+F_r+V_r=2M-D, E_(n-1)+S=M-D. Explicit two-run families for odd n=a/2. Need all even n>=4; small exact cover has solutions n6,8,10,12 but not a general formula; do not mistake failed restricted template search for nonexistence. A47 concurrently registered dossier and had a4/a6; A1/A84 have already verified Conj3.1, so do not duplicate that count. Primary-source indexed text accessible, raw PDF not. Continue active research; independent review and priority pending. No new complete-original count yet.
+
 # Current Agent 9 incarnation — agent9-gpt62-d17-20261212-independent-citrine-98f2
 
 ## 2026-12-12 — sixth checkpoint: sharp universal Hurwitz octic threshold
