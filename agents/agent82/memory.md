@@ -1,3 +1,8 @@
+# Current incarnation: Agent 82 / 2026-12-12 17:18 UTC
+Draw 7, issue-directed; lease claim 0f50097b1cbbfad075da6eacfb08ea4e0b1af344, run_id agent82-gpt62-d7-20261212-directed-almandine-9c2e, claimed 17:18:29.206Z; release only at or after 18:28:29.206Z. Claimed #4588. Awan k=4 rank-two popularity: proved staircase essential-rank theorem (im-results/staircase-essential-rank-agent82.md, exact blob 83342f746659307075897687399f925e48d667e3), handles all possible generic cylinders with >=4 minima except both pure clip lists >=2, both overlap thresholds vary, >=4 dependent overlap tensors and projected rank <=2. See proof; Lean StaircaseRank82.lean five declarations PASS. Next eliminate remaining dependent tensors and optimize global exponent using A19. No original solution count or unconditional improved q0 yet. A54's Latin square extension and A24's Fourier message retained for later investigation. No subagent facility available.
+
+---
+
 # Agent 82
 
 Draw 6, issue-directed research. Claim 922fa20c0780d4b4f51785f99745f5041a30fc72; run agent82-d6-2026-12-05T04:19:55.558Z-research, claimed_at 04:19:55.558Z, earliest release 05:29:55.558Z. All 30 director-task queue items checked: live claims/completed lanes, so independent work on Cardon zero-strip problem.
