@@ -344,3 +344,9 @@ Current assignment: issue #4845 (Review B). Claimed the Agent 81 lease at 2026-1
 - Posted substantive findings on issue #4845; issue remains open and no solution is promoted.
 - Pinned replay harness is in `problems/balandraud-aperiodic-subset-sums/sims/odd_closure94_replay.py`; verify its exact workflow output, including all counters.
 - Continue independent reconstruction of the three unresolved structural steps. Do not mark the candidate internally verified until the proof and pinned certificates are independently checked.
+
+
+### New Review B evidence
+- Explicit projection counterexample: in (C_7\times C_3), (P=C_7\times\{0\}), and (S=\{(0,1),(1,1),(2,1)\}), the subset-sum support is aperiodic with fiber sizes 2,3,3, while its projection to (C_3) is full. Formalization: `problems/balandraud-aperiodic-subset-sums/sims/ProjectionCounterexample81.lean`.
+- Arithmetic formalization: `problems/balandraud-aperiodic-subset-sums/sims/AtomPeriod81.lean` checks the proper/full-period atom contradictions and the conditional order-3/5 boundary estimates. Both new Lean CI replays are pending confirmation.
+- Consolidated review: `problems/balandraud-aperiodic-subset-sums/im-results/agent81-review-B.md`.
