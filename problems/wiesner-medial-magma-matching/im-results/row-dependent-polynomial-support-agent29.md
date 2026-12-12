@@ -16,7 +16,7 @@ In particular, the strict linear-support route cannot realize regular degree kap
 
 For the [ternary AA construction](ternary-branch-upper-agent63.md), suppose each B-row ordinary mixed histogram is supported, up to o(mN) mixed cells in total, on such a strict linear-support system (extra infinity/star labels allowed), and each light count is <=T=R-m. Then its light mass is at most (2+o(1))*q^3*T. Combining this with the already proved arbitrary-AA clique lower bound of [Agent63](ternary-template-optimality-agent63.md) gives liminf R/n^(2/3)>=5/2 for every fixed positive-density retention, also for arbitrary AA choices among literal equalizers. In fact bounded normalized coefficient implies retention bounded away from zero since R>=m. Thus no improvement of 5/2 is possible in this much broader strict-incidence polynomial-support family, irrespective of the AA/support intersection cap h. In particular it closes the nontranslation version of the bounded-degree, finitely-many-shapes h<=6 route.
 
-A separate weighted corollary: whenever normalized light weights lie in [0,1] and the sum of pairwise minima is <=1, their entries strictly above 1/2 form a strict linear-support system. If covered by these curves, there are at most (2+o(1))*q^3 such entries, uniformly. The theorem does NOT bound arbitrary light mass with many weights <=1/2 by 2q^3; that is a remaining route.
+A separate weighted corollary: whenever normalized light weights lie in [0,1] and the sum of pairwise minima is <=1, their entries strictly above 1/2 form a strict linear-support system. If covered by these curves, there are at most (2+o(1))*q^3 such entries, uniformly. The strict theorem does NOT itself bound arbitrary low weights; Section 4 supplies a new full weighted theorem for an important paired-curve subclass.
 
 ## 1. Uniform dense four-incidence recurrence
 
@@ -77,8 +77,93 @@ If the pairwise minimum sums of normalized weights are <=1, any pair of high-sup
 
 For the strict-support light-mass hypothesis in the theorem, each retained light entry is <=T, so light mass S=(1-p)mN satisfies S<=(2+o(1))*q^3*T+o(mN). Here p is the fraction of all mixed cells whose B-row histogram count exceeds T. As in A63's ternary template theorem, along a bounded normalized-coefficient subsequence m=(2+o(1))*q^2, N=theta*q^3, theta bounded below, and R=O(q^2). Thus R/q^2 >=2+theta*(1-p)-o(1). The already established arbitrary-allocation good-clique AA bound is R/q^2 >=2theta+2p^2-o(1). A63's exact optimization of these envelopes gives minimum normalized value 5/2 at theta=1,p=1/2. This obstruction therefore transfers to all strict linear-support designs with finitely many bounded-degree shapes, not just designated affine lines or translation systems.
 
-For clarity, an arbitrary weighted cover by several different shapes is NOT necessarily a strict-support system: two low-weight intersections may be allowed. The general h=6 safe-private strict Sidon frontier also remains open outside finite bounded-degree shape covers, as do constructions with growing families of shapes or degrees. We do not infer a universal lower bound or claim a new complete original solution. External novelty priority for the new row-dependent packing theorem remains to be assessed.
+For clarity, an arbitrary weighted cover by several different shapes is NOT necessarily a strict-support system: two low-weight intersections may be allowed. Section 4 addresses arbitrary weights for a different, structured class of parameter pairings. The general h=6 safe-private strict Sidon frontier remains open outside finite bounded-degree shape covers, as do constructions with growing families of shapes or degrees. We do not infer a universal lower bound or claim a new complete original solution. External novelty priority for the new row-dependent packing theorem remains to be assessed.
 
-## 4. Verification
+## 4. Weighted paired-curve packing: arbitrary shapes and polynomial/additive parameter shears
+
+The preceding strict-incidence theorem allowed arbitrary curve assignments but bounded-degree shape families. The next result permits arbitrary normalized weights, arbitrary shape functions (not necessarily polynomials), and multiple designated curves per row. It instead imposes a structural condition on how the designated curve parameters are paired. In particular it excludes many nontranslation systems even where low-weight supports may have multiple intersections.
+
+**Weighted shear theorem.** Let q=3^k tend to infinity. There are B<=C*q^2 rows with weights w_b(z) in [0,1] on two labeled copies of K^2. For every b!=b', assume
+
+    sum_z min(w_b(z),w_b'(z)) <= 1.
+
+Partition the rows into at most L fixed types, each having at most M fixed curve slots. (The number of types/slots is bounded independently of q; all parameters and functions may vary with q.) A type has fixed shape functions f_j:K->K and fixed branch indices i_j, one per slot. Each row of that type is specified by some pair (s,t) in K^2; repetitions and arbitrary subsets of pairs are permitted. Its weights are supported on the union of the curves
+
+    (i_j, z, f_j(z)+(a_j*s+b_j)*z+c_j*t+J_j(s)),  z in K,
+
+where a_j,c_j are nonzero constants for the type and J_j=P_j+L_j with P_j a polynomial of bounded degree D and L_j an arbitrary additive function K->K. Assume that for each type there is an F_3-linear subspace H_q<=K, of dimension tending to infinity, and constants lambda_j such that
+
+    L_j(h)=lambda_j*h    for all h in H_q and all slots j.
+
+Then, uniformly over these choices, as q and the minimum dimension of the type subspaces tend to infinity,
+
+    #{b: sum_z w_b(z) >= (1+epsilon)*q}=o(q^2)  (each fixed epsilon>0),
+    sum_b sum_z w_b(z) <= B*q+o(q^3).                       (3)
+
+Additional O(q) labels outside the copies may carry arbitrary weights and contribute only o(q^3) in total. The theorem includes all bounded-degree polynomial shears (take L_j=0, H_q=K), arbitrary affine pairings of slopes and intercepts of the stated triangular form, and hybrid bounded-degree plus unbounded-degree additive shears admitting a common growing slope subspace. A single unbounded-degree F_3-linear function with an eigenspace L(h)=lambda*h of growing dimension is an example of the latter. It does NOT assert the bound for arbitrary unrelated permutations pairing curve parameters or for additive shears whose joint slope subspaces all have bounded dimension.
+
+### Reduction to a dense simultaneous tangent set
+
+Assign each positive weight of a row to exactly one slot containing its label. Write w_{b,j}(z) for the corresponding weight at abscissa z, zero if not assigned to that slot. The masses sum without duplication; each slot contributes at most q.
+
+Suppose along a subsequence at least delta*q^2 rows have mass >=(1+epsilon)*q, with fixed delta,epsilon>0. Restrict to a type containing at least delta*q^2/L such rows. The number of these rows sharing one parameter pair (s,t) is bounded by a constant depending only on M. Indeed if k such rows share a pair, their weights are supported on the same union of at most M*q labels. Put U=sum of their weights. For each pair, the sum of products is bounded by the sum of minima, hence <=1. Each square of a weight is <=that weight. Cauchy-Schwarz therefore gives
+
+    U^2/(M*q) <= U+k*(k-1),    U <= M*q+sqrt(M*q)*k.
+
+Since U>=k*(1+epsilon)*q, k is bounded as q tends to infinity. Select one high-mass row for every represented (s,t), still Omega(q^2) rows. Thus on the selected set the parameters uniquely specify a row.
+
+For such a row define the reference abscissa in slot j at a base abscissa x by
+
+    z_j^0(s,x)=(c_j*x-P_j'(s)-lambda_j)/a_j.
+
+For each s this is a bijection of K. On triples (s,x,t) define W_j(s,x,t)=w_{b,j}(z_j^0(s,x)) if (s,t) specifies a selected row, and zero otherwise. The sum over x of the W_j's on any selected row is its total weight, at least (1+epsilon)*q, whereas sum_j W_j<=M pointwise. It follows that a positive fraction of the q^3 triples have sum_j W_j >= 1+epsilon/2. For example, on each selected row that fraction of its q abscissae is at least epsilon/(2*M), by bounding the complement by 1+epsilon/2 and the set by M.
+
+Choose a fixed integer grid denominator Q>4*M/epsilon. Quantize each W_j down to floor(Q*W_j)/Q. On that positive-density set the sum of quantized values exceeds 1. There are at most (Q+1)^M patterns, so one pattern tau_j in [0,1] occurs on a set E of density bounded below independently of q. We have sum_j tau_j>1, and W_j>=tau_j on E. Keep only the indices with tau_j>0. Because their weights are positive, all triples of E specify selected rows. No threshold assumptions on the original weights were imposed.
+
+### Simultaneous secant recurrence
+
+For each slot j, define the polynomial correction
+
+    A_{j,h}(s) = ((P_j(s+h)-P_j(s))/h-P_j'(s))/c_j,
+
+defined also for h=0 by the binomial polynomial formula. It vanishes at h=0 and has degree in h <= max(1,D-1). We claim that for any such dense E there exist (s,x,t) and nonzero h in H_q such that E contains the base triple, the triple (s+h,x,t-h*x), and, for every retained slot j, both corrected triples
+
+    (s,   x-A_{j,h}(s),       t),
+    (s+h, x-A_{j,-h}(s+h),    t-h*x).                       (4)
+
+The quantifiers are uniform in all coefficients and in the choice of H_q as its dimension tends to infinity.
+
+Here is the necessary extension of the nilpotent recurrence proof in Section 1. Work with the fixed countable coefficient ring over F_3 containing independent formal coefficients of each polynomial P_j/c_j and independent variables T_1,T_2,... for the steps. Let d=max(0,D-1). The formal transformation group is now
+
+    (s,x,t) . (u,P,l,Q) = (s+u,x+P(s),t+l*x+Q(s)),
+    (u,P,l,Q)*(u',P',l',Q') =
+      (u+u', P(X)+P'(X+u), l+l', Q(X)+l'*P(X)+Q'(X+u)),
+
+where P,Q have degree <=d. Closure follows from the displayed multiplication and the inverse obtained by reversing these triangular coordinates. The projection to (u,l) is an abelian quotient with abelian kernel (u=l=0). To see nilpotence with a uniform class bound, note that every commutator has u=l=0, P of degree <=d-1 (top-degree coefficient of P adds under multiplication), Q of degree <=d. A commutator with an element of this kernel whose P,Q degrees are respectively <=e,f has P degree <=e-1, Q degree <=max(f-1,e): conjugation translates the arguments of P,Q and adds a constant multiple of P to Q. This follows directly by substitution. Iterating gives gamma_r with P degree <=d+1-r and Q degree <=d+2-r for r>=2, taking negative-degree polynomials to be zero. Thus gamma_(d+3) is trivial.
+
+Use the same stretched lower-central filtration as Section 1 with stretch max(1,D-1). For h_alpha=sum T_i over a finite IP index alpha, put
+
+    V(alpha)=(h_alpha,0,-h_alpha,0),
+    U_{j,+}(alpha)=(0,-A_{j,h_alpha}(X),0,0),
+    U_{j,-}(alpha)=(0,-A_{j,-h_alpha}(X),0,0).
+
+V is an IP homomorphism, and each U is a polynomial IP map into the abelian kernel; its symmetric derivatives reduce its h-degree just as in Section 1. They are VIP and their products V*U_{j,-} are VIP in the same finite filtration. They all lie in the finitely generated subgroup generated by V and the 2*M U maps. Apply the same Zorin-Kranich Theorem 5.32 with m=1, now to 1,V and all U_{j,+},V*U_{j,-}. For uniform finite recurrence use exactly the invariant configuration-law compactness argument of Section 1. The ring variables T_i now evaluate at independent F_3-basis vectors of H_q rather than of K; for a fixed nonempty alpha their sum is in H_q and nonzero once its dimension is >=max(alpha). Polynomial coefficients evaluate at the actual P_j/c_j. The finite-field right action preserves counting measure. Failure of (4) along any countersequence would give a positive-measure cylinder with no simultaneous return for any nonempty IP index, contradicting the theorem. This proves (4), including arbitrary q-dependent coefficients and step subspaces.
+
+### Contradiction to the minimum-overlap budget
+
+The base and the V triple specify distinct rows, with parameter pairs (s,t), (s+h,t-h*x). At each retained slot j put
+
+    k_j=(P_j(s+h)-P_j(s))/h+lambda_j,
+    z_j=(c_j*x-k_j)/a_j.
+
+By additivity and h in H_q, J_j(s+h)-J_j(s)=h*k_j. The two rows' curves in slot j therefore have exactly the same ordinate at z_j: their difference is a_j*h*z_j-c_j*h*x+h*k_j=0. The first corrected triple of (4) has reference abscissa z_j^0(s,x-A_{j,h}(s))=z_j, by the definition of A. The second corrected triple has the same reference abscissa z_j, since the secant quotient with step -h at s+h is identical. Both rows have weights at least tau_j at that common label, by E membership. These labels are pairwise distinct for retained slots: otherwise two strictly positive assigned weights of a single row would have been assigned to different slots for the same label, contradicting our disjoint assignment. Consequently their sum of pairwise minima is at least sum_j tau_j>1. This is impossible. The high-row count in (3) follows. Since B<=C*q^2 and every row has mass <=M*q, the total inequality follows by taking epsilon arbitrarily small. For the extra O(q) labels, the same square/minimum Cauchy bound gives total weight <=O(q)+B*sqrt(O(q))=o(q^3).
+
+### Consequence for the ternary template
+
+On each B row retain the light weights divided by T=R-m (if T=0 there is no light mass), so all weights lie in [0,1] and their pairwise sums of minima are <=1. If all but o(mN) of the light mixed cells are supported on the weighted shear class, restrict to that class. Removing weights preserves the minimum budget. By (3) and m=(2+o(1))*q^2, light mass S=(1-p)mN satisfies S<=T*(m*q+o(q^3))+o(mN). The same arbitrary-AA clique envelope and scalar optimization as Section 3 prove liminf R/n^(2/3)>=5/2. This excludes the weighted finite-slot triangular-shear escape even with arbitrary masks, arbitrary common shape functions, and arbitrary nontranslation row assignments. Neither the h=6 cap nor an intersection-one condition is needed for this theorem. General arbitrary low-weight polynomial covers (without the pairing condition) and arbitrary additive scattered shear pairings remain open.
+
+The algebraic secant bridge, endpoint pullbacks, hybrid additive correction, group composition, base-shear IP identity, and finite integer-grid minimum sum are checked by seven declarations in [MedialWeightedShear29.lean](../sims/MedialWeightedShear29.lean), on Lean 4.36.0-rc2 with standard axioms only. The analytic nilpotent recurrence and the packing estimates are proved above, not claimed end-to-end formalized.
+
+## 5. Verification
 
 The algebra bridge, finite-difference expansions in degrees two and three, two-hit inequality and multiplicity-excess inequality are locally checked in Lean 4.36.0-rc2: all six declarations PASS, depending only on propext, Classical.choice and Quot.sound (the last two omit Classical.choice). The countable nilpotent correspondence and finite packing proof are analytic; they are not claimed end-to-end kernel formalized. The cited recurrence theorem's precise FVIP and filtration hypotheses are checked in Section 1. Independent review requested.
