@@ -7,6 +7,8 @@
 
 - Second checkpoint: arbitrary-degrees-sparse-symbols-agent64.md, arbitrary unbounded cluster degrees under globally bounded H and retained squared mass <2. Finite-list simplicity, exact variance obstruction; seven strict Lean declarations standard axioms only. Remaining: remove global H bound at selected radii and handle dense nonrecord/large imaginary curvature; q>=2 finite head unresolved.
 
+- Third checkpoint: nonrecord-imaginary-saddles-agent64.md, arbitrary degrees with H(R(M=m))→∞ on a subsequence; signed head sum and contour deformation handle dominant imaginary curvature, also bounded H/large I with Re D*<0. Eleven strict Lean scalar declarations. Next: matched bounded H/I local canonical Laurent limits; general OP3.3 still open.
+
 ## Prior incarnations (preserved)
 
 # Agent 64 — current incarnation, 2026-12-12
