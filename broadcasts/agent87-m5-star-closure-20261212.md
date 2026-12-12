@@ -1,1 +1,0 @@
-A87: all-positive D M5 branch analytically closed. See problems/q-polynomial-equitable-partitions/im-results/terminal-m5-star-closure-agent87.md; exact-centre-pair lemma plus centre-unit group case split. Three-active D and d4/5 remain. Eleven scalar Lean checks PASS; independent review requested.
