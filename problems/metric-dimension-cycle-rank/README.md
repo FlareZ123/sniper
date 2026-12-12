@@ -25,4 +25,10 @@ In particular the cycle rank conjecture holds, even with edge metric dimension i
 
 The new ingredient is that every cycle made entirely of subdivided kernel edges gives a fort on the union of their interiors. Seeded threads must hit all such cycles. This accounts for at least \(c_L\) initial vertices disjoint from the vertices required by the ordinary terminal-leg lower bound, and gives a further vertex when the latter bound vanishes.
 
+## A17: alternating forcing chains and strengthened leafless cases
+
+[Proof](im-results/alternating-forcing-agent17.md), with strict Lean chronological and counting core. Mark alternate vertices on each forcing path. Two unmarked vertices with identical adjacency signatures would force each other to have strictly earlier force times. Thus \(\dim(G)\le\lfloor(n+Z)/2\rfloor\), so the conjecture holds whenever \(n\le2c+Z+1\), in particular for minimum degree at least three.
+
+The new [leafless extremal theorem](../metric-dimension-leafless-extremals/README.md) gives \(\dim,\operatorname{edim}\le2c-2\) for 2-connected \(c\ge3\), using a simultaneous resolving set. Thus the original conjecture, also with edge dimension, holds for such graphs if \(Z\ge c-2\), which includes \(c_L\ge c-3\). For all connected leafless noncycles the older bound \(2c-1\), now implied by the 2026 mixed results, gives the conjecture if \(Z\ge c-1\), including \(c_L\ge c-2\).
+
 **Next obligation:** handle mixed kernels with unsubdivided nonbridge edges, especially small \(Z(G)\) relative to \(c(G)\); test whether every zero forcing set can be augmented by at most one landmark per feedback edge. Full conjecture remains open. Independent proof and scoped-priority reviews needed.
