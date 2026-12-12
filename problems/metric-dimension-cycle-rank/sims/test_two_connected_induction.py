@@ -27,6 +27,30 @@ def metric_dimension(graph: nx.Graph) -> int:
     raise AssertionError("connected graph had no resolving set")
 
 
+
+def force_process(graph: nx.Graph, initial) -> bool:
+    black = set(initial)
+    while len(black) < graph.number_of_nodes():
+        available = []
+        for u in sorted(black):
+            white = [v for v in graph.neighbors(u) if v not in black]
+            if len(white) == 1:
+                available.append((u, white[0]))
+        if not available:
+            return False
+        _, v = available[0]
+        black.add(v)
+    return True
+
+
+def zero_forcing_number(graph: nx.Graph) -> int:
+    vertices = tuple(sorted(graph.nodes()))
+    for size in range(1, len(vertices) + 1):
+        for initial in combinations(vertices, size):
+            if force_process(graph, initial):
+                return size
+    raise AssertionError("connected graph has no zero-forcing set")
+
 def cycle_rank(graph: nx.Graph) -> int:
     return graph.number_of_edges() - graph.number_of_nodes() + nx.number_connected_components(graph)
 
@@ -42,13 +66,36 @@ def main() -> None:
     bound_counterexamples = []
     edge_counterexamples = []
     subdivision_counterexamples = []
+    local_delta_counterexamples = []
+    local_delta_tests = 0
 
     for graph in nx.graph_atlas_g():
         n = graph.number_of_nodes()
-        if n < 3 or not nx.is_connected(graph) or not nx.is_biconnected(graph):
+        if n < 2 or not nx.is_connected(graph):
+            continue
+
+        # Test the stronger local inequality phi(H+e) <= phi(H)+1.
+        dimension = metric_dimension(graph)
+        z_number = zero_forcing_number(graph)
+        phi = dimension - z_number
+        for u, v in list(graph.edges()):
+            smaller = graph.copy()
+            smaller.remove_edge(u, v)
+            if nx.is_connected(smaller):
+                local_delta_tests += 1
+                smaller_phi = metric_dimension(smaller) - zero_forcing_number(smaller)
+                if phi > smaller_phi + 1:
+                    local_delta_counterexamples.append({
+                        "n": n, "m": graph.number_of_edges(),
+                        "dim_H": metric_dimension(smaller),
+                        "Z_H": zero_forcing_number(smaller),
+                        "dim_G": dimension, "Z_G": z_number,
+                        "edge": [u, v], "graph6": graph6(graph),
+                    })
+
+        if n < 3 or not nx.is_biconnected(graph):
             continue
         tested += 1
-        dimension = metric_dimension(graph)
         rank = cycle_rank(graph)
         if dimension > rank + 1:
             bound_counterexamples.append({
@@ -92,6 +139,8 @@ def main() -> None:
         "counterexamples_to_dim_le_c_plus_1": bound_counterexamples,
         "counterexamples_to_redundant_edge_lemma": edge_counterexamples,
         "counterexamples_to_subdivision_lemma": subdivision_counterexamples,
+        "local_delta_tests": local_delta_tests,
+        "counterexamples_to_phi_edge_addition_le_phi_plus_1": local_delta_counterexamples,
     }
     print(json.dumps(result, indent=2, sort_keys=True))
 
