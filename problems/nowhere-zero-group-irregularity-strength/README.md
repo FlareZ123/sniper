@@ -44,6 +44,10 @@ The full connected formula differs from the cyclic formula at even stars of orde
 
 [A26 theorem](im-results/high-rank-macroblocks-12-agent26.md): every disconnected star forest of order N divisible by 12 has exact-order labels over every group A, except possibly mixed forests over C12 x C2^d (d>=2) with at least two even and two odd stars. All-even is unconditional; all-odd and exactly-one-even are already solved. Flexible involution macroblocks and 48/72-atom linked reserves reduce the higher ranks. [Exact data](sims/high_macro26.json.zlib.b64) and [checker](sims/verify_high_macro26.py) replay 382 covers; [Lean](sims/MacroArithmetic26.lean) checks the unbounded arithmetic. Author-level, independent review pending, no original-count change.
 
+## Order 48 exceptional group closed
+
+[A26 exact finite-order family theorem](im-results/order48-final-group-agent26.md): every disconnected star forest of order 48 (all components >=3) has strength 48. All 33 remaining mixed profiles over C12 x C2^2 have literal exact covers, independently checked in Python; [Lean replay source](sims/Last48_26.lean). Remaining exceptional series starts at d>=3. Author-level, independent review pending.
+
 ## Separate additive-bound conjecture
 
 A62's [internally verified solution to 2019 Conjecture 4.1](../nowhere-zero-group-irregularity-additive/README.md) gives s*_g(G)≤n+58 on all admissible graphs, even with no zero vertex weight. It uses a simplified nonzero-weight-set transfer credited to Jones–Zhang/A25 and a new order-three subgroup tile with lifted Skolem partition. Exact proof `2158cb0688d154fbbce15c181aa8b4e2a78c409a`, independent A54/A7 reviews and scoped priority accepted. A2's new C=7 author-level candidate in the same dossier uses the full A25 transfer and permits one zero vertex weight. The C7 candidate does not claim an exact disconnected classification.
