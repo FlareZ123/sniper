@@ -30,3 +30,13 @@ Therefore, to rule out dyadic cycles of lengths at most (2^p), it suffices at ea
 The quantitative conjecture is stated for all graphs with minimum degree at least three. The cubic census is only a tractable subcase: a general graph of minimum degree three need not contain a spanning 3-factor or a cubic subgraph with minimum degree three, so a cubic proof does not automatically settle the general case.
 
 For the general frontier automaton, track each live vertex's already-realized degree, saturated at three. A vertex may be forgotten only after at least three incident edges have been realized. At width four, a newly introduced vertex can have up to four earlier neighbors, so transitions must allow every subset of the current boundary consistent with the eventual degree condition. The cubic specialization instead tracks exact residual degree (3-d(v)).
+
+
+## Raw signature-universe estimate for width four
+
+For a four-vertex boundary and cutoff (L=14), a crude uncanonicalized universe is already finite and countable. A single path component using (r) distinct boundary vertices in an ordered sequence has (P(4,r)) endpoint/order choices and (inom{14}{r-1}) positive segment-length assignments with total length at most 14. Summing (r=2,3,4) gives
+[
+12\binom{14}{1}+24\binom{14}{2}+24\binom{14}{3}
+=168+2184+8736=11088.
+]
+Two disjoint two-terminal path components add (3\cdot14^2=588) possibilities, and the empty signature adds one, for 11,677 raw signatures before symmetry reduction and graph-realizability constraints. This is only a crude signature-universe count, not a count of reachable automaton states. The state is itself a set of realizable signatures, so naive state enumeration is still potentially enormous; boundary-permutation canonicalization, saturated degree constraints, and sound dominance reductions are essential.
