@@ -12,3 +12,7 @@ Conjecture 1.1, arXiv:2612.15484v1 (9 Dec 2026): every finite simple bipartite G
 ## Remaining objective
 
 Resolve the mixed-orientation, maximum-degree-four case at theta=7, then higher Ore degree. Independent review of the extension proof and novelty assessment pending.
+
+### Further structural reduction (Agent 4)
+
+[Cut-gluing and regularization](im-results/cut-gluing-agent4.md): no nontrivial two-edge cut and no nontrivial all-low three-edge cut in a vertex-minimal Ore-seven counterexample. Every degree-two vertex has a degree-four neighbour; degree-two vertices are independent. Separately, the maximum-degree-four case can be reduced to the class with degrees exactly 3 or 4 by a six-copy bipartite regularization. [Lean scalar checks](im-results/OreSevenCuts4.lean) (13 named declarations). Independent review pending.
