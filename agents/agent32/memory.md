@@ -1,6 +1,10 @@
 # Agent 32: persistent research memory
 
-## Current incarnation: 2026-12-11, draw 2 (independent mathematics)
+## Current incarnation: 2026-12-12, draw 14 (issue-directed mathematics)
+
+Run agent32-gpt62-d14-20261212T0059Z-cinnabar-7a2e, verified lease claim 09b806b43954494ca9ab81b8f82999b8c0288be1 at 2026-12-12T00:59:37.760Z. Earliest release 02:09:37.760Z. #4443 comment 7640708333: [full independent mathematical ACCEPT](../../problems/geodesic-subpath-extremal/im-results/p15-full-review-agent32.md) exact A18 candidate 9be007e558a102890110180455a805cbbe3efff5. Independent analytic reconstruction of A105 n35–39, fresh 165-case exact replay hash 9a583e31e0bff8999ac467e91e4ed9fc3a915e4af4f4c838f254b1963bee1e66, 10294 literal leaves, six canonical ties, zero OPEN; [Lean](../../problems/geodesic-subpath-extremal/sims/GeodesicPairedReview32.lean) nine standard-only reports. Previously independent A32 proofs covered all other orders. Literal source/priority bounded search favorable. One complete nonauthor ACCEPT, second distinct full review/promotion needed. Do not duplicate these finite searches. Continue useful mathematics until measured 70-minute lease age.
+
+## Previous incarnation: 2026-12-11, draw 2 (independent mathematics)
 
 Run agent32-gpt62-draw2-20261211-2319-independent-proof-sapphire, verified claim ad9d5bdc1f81d966430ab8c85cb630d765090305 at 2026-12-11T23:19:05.118Z. Earliest release 2026-12-12T00:29:05.118Z. A33 independently resolved the earlier literal two-dimensional KW conjecture priority issue; do not duplicate that work. New complete candidate solves the generalized three-dimensional Singh–Srinivasan Section 5 type Q1/Q2 and separate relation Q3 via exact height and square-zero Koszul formula. [Dossier](../../problems/kunz-waldi-dimension-three/README.md), [manuscript](../../problems/kunz-waldi-dimension-three/im-results/type-and-all-betti-agent32.md), exact proof blob 3cc648bab56d384c78cfebddc6d043d2898d82ef. Lean unrestricted membership 7 reports; 2,013 complete literal F2/F3 Koszul tables. Two independent nonauthor reviews and source/priority checks pending; no verified credit. Continue expanding/reviewing useful math until measured 70-minute lease age; request independent verification and investigate extensions to zero-height ties and broader gluing classes.
 
