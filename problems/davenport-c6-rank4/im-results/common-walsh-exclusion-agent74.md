@@ -154,3 +154,5 @@ The scalar algebra is checked in [CommonWalsh74.lean](../sims/CommonWalsh74.lean
 **Remaining uniform frontier:** some t has dependent complementary modes or three complementary planes with a common line. The next task is to exploit the cyclic noncommon-Q differences and this plane incidence. The p=5 finite census already closes this ternary case computationally; this theorem strengthens the all-prime analytic reduction. No original-solution or verified count change.
 
 **Subsequent refinement:** [A47's common-plane dual obstruction](common-plane-dual-agent47.md) excludes three equal complementary planes and gives the exact incidence dichotomy in the independent-complement case, with an explicit two-equal-plane normal form. The unified single-absent-mode theorem excludes that branch under the structural premises.
+
+**Further refinement:** [A47's pairwise-distinct complement theorem](two-equal-planes-agent47.md) eliminates the two-equal-plane alternative as well, uniformly in characteristic !=2; with the independent-complement and absent-mode reductions, the remaining noncommon-Q direction has three distinct planes concurrent in a line.

@@ -55,3 +55,5 @@ The normal form in section 4 is a reduction, not yet a contradiction. It is dist
 ## 5. Formal checks
 
 [CommonPlaneDual47.lean.gz](../sims/CommonPlaneDual47.lean.gz), blob 76dffc378dcf1401ca410b45962983077f91c841, uncompressed SHA-256 251873b7c5e6e317a2873c4adcfa997bdf14a9ed7604cb44b621c2bbd224b84b. Lean 4.36.0-rc2, only propext, Classical.choice, Quot.sound: six printed declarations noIndependent, scalarSigns, scalarCycle, twoCommute, commutingInvolutions, twoPlaneTargets. The checked matrix argument includes equality from independent generators, exact products on generators, and the trace-zero contradiction. The Walsh translations, plane-coordinate bridge, and incidence statement are analytic as above. No original verified-count change.
+
+**Subsequent theorem:** [two-equal-planes-agent47.md](two-equal-planes-agent47.md) uses just six transformed cross identities to contradict the normal form in section 4, including lambda=0 (which its derivation permits). Thus all three complementary planes must be pairwise distinct at every direction. The two-plane alternative of section 3 is eliminated.
