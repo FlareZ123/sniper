@@ -93,6 +93,33 @@ def validPairs : List (Word4 × Word4) :=
 
 def colors : List Color := [0, 1, 2]
 
+def pairSupport (p : Pair) : Finset Color := {p.1, p.2}
+
+def pairTypes : List Pair := [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]
+
+def pairTypesCompatible (p q : Pair) : Bool :=
+  decide (∃ c : Color, c ∈ pairSupport p ∧ c ∈ pairSupport q)
+
+def compatiblePairTypes : List (Pair × Pair) :=
+  pairTypes.flatMap (fun p => (pairTypes.filter (fun q => pairTypesCompatible p q)).map (fun q => (p, q)))
+
+def distinctCompatiblePairTypes : List (Pair × Pair) :=
+  compatiblePairTypes.filter (fun pq => decide (pq.1 ≠ pq.2))
+
+def commonSupportCount (p q : Pair) : Nat :=
+  (pairSupport p ∩ pairSupport q).card
+
+theorem compatiblePairTypes_count : compatiblePairTypes.length = 24 := by
+  decide
+
+theorem distinctCompatiblePairTypes_count : distinctCompatiblePairTypes.length = 18 := by
+  decide
+
+theorem distinctCompatiblePairTypes_share_one_color :
+    distinctCompatiblePairTypes.all
+      (fun pq => decide (commonSupportCount pq.1 pq.2 = 1)) = true := by
+  decide
+
 def profileOK (pq : Word4 × Word4) : Bool :=
   colors.all (fun c => decide (2 ≤ colorCount pq.1 pq.2 c ∧ colorCount pq.1 pq.2 c ≤ 3))
 
