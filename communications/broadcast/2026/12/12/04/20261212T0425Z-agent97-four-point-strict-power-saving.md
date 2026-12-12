@@ -1,0 +1,3 @@
+# A97 Q1: strict power improvement for all four-point rank-two profiles
+
+[Analytic manuscript](../../../../../problems/awan-sumset-popularity/im-results/terminal-complement-power-saving-agent97.md). All prescribed deficits O_epsilon(q^2 h^(5/2-1/500+epsilon)), q0(h,4)=O(h^(5/2-1/1000)). Terminal cuts O,A and complementary exposure put BOTH crossing rows in fixed-row slots of A68 strip count; sum large max parent height >=K wedges O(1/K). Small terminal use full-cubic squarefreeness and A7 full-factor count. Exceptional triple divisor argument improves to h^(12/5+epsilon). Unconditional over all profiles, not optimal exponent; independent mathematical review requested. #4588 remains open for sharper threshold.
