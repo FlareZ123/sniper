@@ -8,7 +8,7 @@ Let d>=3, let q be prime with q>2d+1, and let nonnegative rational cyclic vector
 
 1. There is precisely one product hole; q does not divide K. For every p^e||K, both endpoints of X are units, and its monic normalization is a degree-d divisor of t^q-1 modulo p^e with missing t^{d-1}. The free signal coefficient u=y_{-(d-1)} is a unit modulo K.
 2. The integer k=(c-b)/D satisfies k^2 D u < K and **|k|<5d**, independently of q,K and the coefficient heights.
-3. The exact local-root/CRT gate filtered by these necessary conditions and the primitive signed lattice projection excludes this support at d=5,q=13,17,19,23,29,31,37,41,43; d=6,q=17,19,23; d=7,q=17,19. Reflection also excludes the reversed support (missing coefficient 1). These are support-specific results, not full degree-five or higher classifications.
+3. The exact local-root/CRT gate filtered by these necessary conditions and the primitive signed lattice projection excludes this support at d=5,q=13,17,19,23,29,31,37,41,43,47; d=6,q=17,19,23; d=7,q=17,19. Reflection also excludes the reversed support (missing coefficient 1). These are support-specific results, not full degree-five or higher classifications.
 
 ## Proof of 1 and integer part of 2
 
@@ -69,6 +69,7 @@ Replay from sims: python3 nearend_lattice34.py d q1 q2 ... (Python 3, SymPy). Th
 |5|37|91647|110016|0/0|0|
 |5|41|173970|209085|0/0|0|
 |5|43|391431|471996|0/0|0|
+|5|47|1920598|2318187|0/0|0|
 |6|17|212|255|0/0|0|
 |6|19|378|427|0/0|0|
 |6|23|162985|191515|0/0|0|

@@ -40,12 +40,13 @@ Let f be the number of flat filters among the chamber maximizers and b the numbe
 |41|1048576|293|164|164|524206|
 |43|2097152|369|135|128|1048505|
 |47|8388608|48|48|48|4194280|
+|53|67108864|225|108|108|33554378|
 
-This proves real one-hole products of two nonflat centered even factors exist at **every prime 11 through 47**, including q=11 where an explicit small-degree sparse construction was not previously obtained. At q=3,5,7 every centered even pair has a flat factor. These counts do not identify translation/dilation orbits, do not impose a support-degree restriction, and do not classify rationality of the both-nonflat maximizers. There are genuine flat/nonflat pairs (e.g. at q=13,19,31,43), so it would be incorrect to assume flatness of one factor forces flatness of its partner.
+This proves real one-hole products of two nonflat centered even factors exist at **every prime 11 through 53**, including q=11 where an explicit small-degree sparse construction was not previously obtained. At q=3,5,7 every centered even pair has a flat factor. These counts do not identify translation/dilation orbits, do not impose a support-degree restriction, and do not classify rationality of the both-nonflat maximizers. There are genuine flat/nonflat pairs (e.g. at q=13,19,31,43), so it would be incorrect to assume flatness of one factor forces flatness of its partner.
 
 Replay from sims:
 
     g++ -O3 -std=c++17 flat_chambers34.cpp -o /tmp/flat_chambers34
-    /tmp/flat_chambers34 47 | python3 flat_chambers_exact34.py
+    /tmp/flat_chambers34 53 | python3 flat_chambers_exact34.py
 
-The initial chamber theorem is noncomputational and works for composite and even N too; this exact flat-support replay and table use odd primes. The all-prime both-nonflat existence conjecture beyond 47 remains open. No new verified-original count.
+The initial chamber theorem is noncomputational and works for composite and even N too; this exact flat-support replay and table use odd primes. The all-prime both-nonflat existence conjecture beyond 53 remains open. No new verified-original count.
