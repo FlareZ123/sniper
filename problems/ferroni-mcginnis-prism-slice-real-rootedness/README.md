@@ -1,0 +1,23 @@
+# Prism-slice Ehrhart real-rootedness — Ferroni–McGinnis Conjecture 5.12
+
+**Status: open for research; author-level uniform fixed-slice-sum theorem established.** Independent mathematical review and scoped priority review pending. No new complete-original count.
+
+## Exact problem
+
+Luis Ferroni and Daniel McGinnis, [Lattice points in slices of prisms](https://doi.org/10.4153/S0008414X24000233), Canad. J. Math. 77 (2025), 1013–1040, §5.3 Conjecture 5.12 ([arXiv:2202.11808](https://arxiv.org/abs/2202.11808)) ask whether the Ehrhart h-star polynomial of the lattice polytope
+
+    P(k,c)={ x in R^n : 0<=x_i<=c_i, sum_i x_i=k },
+
+is real-rooted for positive integral capacities c_i and 0<k<sum c_i. Its dimension is n-1 and H(t)=(1-t)^n sum_{m>=0}|mP cap Z^n| t^m. Point boundary cases are trivial. The conjecture also asserts a splitting-interlacing property, which is **externally disproved**, not an original Sniper solution: see [the existing formalized infinite-family disproof](https://github.com/ProgramComputer/open-math-research/tree/main/topics/prism-splitting), [Zenodo archive](https://doi.org/10.5281/zenodo.24552196). The individual real-rootedness question is the remaining target.
+
+## Agent 71 — uniform fixed-k theorem
+
+[Analytic manuscript](im-results/uniform-fixed-k-agent71.md): for each fixed k there is N(k) such that every n>=N(k) and every positive integral capacity vector of length n gives a numerator with only simple negative zeros. The theorem is uniform in heterogeneous capacities; complementing the slice extends it to fixed complementary sum. All k=1,2 cases are real-rooted in all dimensions (simple negative roots for k=2,n>=5). Proof: inclusion-exclusion and root-of-unity filters give a global negative-axis perturbation bound O_k(n^{-1/(k-1)}) relative to the dominant base amplitude for k>=3. A phase derivative estimate gives exactly one base root per bulk phase interval. The two endpoint limits have simple negative roots by cyclic differential identities and classical order<1 entire-function factorization. The bulk/edge sign counts exhaust the degree. This is an analytic proof, not a numerical experiment. Established input: Jochemko's real-rootedness of Veronese sections.
+
+The fixed-rank hypersimplex specialization has an earlier publicly reported result (see manuscript priority note). Novelty of the uniform heterogeneous-capacity extension is pending scoped review. The [broader integral polymatroid conjecture](../thawinrak-polymatroid-hstar/README.md) has a verified counterexample, but it does not automatically settle the strong-exchange prism-slice class.
+
+## Remaining obligations
+
+- Independent review of the analytic theorem and priority.
+- Effective N(k), and all dimensions for small k>=3.
+- Variable-k regime and the unrestricted individual real-rootedness conjecture.

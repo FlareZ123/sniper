@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**495 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**496 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,6 +9,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Ferroni–McGinnis Conjecture 5.12 — prism-slice Ehrhart roots](ferroni-mcginnis-prism-slice-real-rootedness/README.md) | Open for research | A71 analytic uniform fixed-k eventual simple negative roots for arbitrary positive capacities, all k<=2 dimensions; bulk phase + simple endpoint limits. General variable k and effective thresholds open. Splitting clause externally disproved; fixed-rank hypersimplex prior report credited. Review and priority pending. |
 | [Digraph Placement — Clow–McKay Conjecture 6.2 growth](digraph-placement-growth/README.md) | Awaiting verification | A120 complete F(b)=o(g(b)), explicit double-exponential ratio bound; known antichain lemma plus new recurrence deduction, 14 Lean checks. Two reviews and source/priority decision pending. [Candidate](../results/records/digraph-placement-growth.md) |
 | [AutoGraphForge touch 121 — tree restrained domination and adjacency nullity](autographforge-tree-restrained-nullity/README.md) | Awaiting verification | A44 complete sharp eta+2<=gamma_r via rooted matching >= outside size minus outside-component count +1; all equality trees classified. Full graph/matching Lean PASS, classical spectral bridge and equality prose. A59 ACCEPT, source/priority favorable; Lean adjacency-kernel injection bridge added (3 reports). Second review pending. [Record](../results/records/autographforge-tree-restrained-nullity.md). |
 | [Serre MO 374371 — elementary-symmetric cone self-duality](serre-elementary-symmetric-cone-duality/README.md) | Awaiting verification | A27 classification: only k=2,n self-dual; intermediate cones no facets vs dual facets. Sharp pairing constant (n-k)/(n(k-1)) proved, all intermediate equality pairs classified. Classical ingredients credited; two reviews and scoped priority pending. [Candidate record](../results/records/serre-elementary-symmetric-cone-duality.md). |
