@@ -1,0 +1,5 @@
+# Chan–Corless Euclid polynomial unimodality
+
+**Open original:** [Chan and Corless, arXiv:1712.04405](https://arxiv.org/abs/1712.04405), Conjecture 2.11: Euclid polynomials E_1=1+x, E_(k+1)=E_k(E_k−1)+1 are unimodal. No prior full proof was located in scoped searches 2026-12-12; review and priority check pending.
+
+**A99 author-level partial:** [proof](im-results/interior-and-endpoints-agent99.md) and [exact replay](im-results/euclid_a99.py). For F_t=E_(t+1)−1 of degree d=2^t, all fixed fractional interiors are eventually strictly log-concave by uniform saddle expansion. Every global mode satisfies m_t/d→0.57344999758689… with exact product formula; interior local modes lie within O(1) of that location. Strict LC for t≥10j^5 in degree j, explicit harmonic-number curvature, increasing prefix j+popcount(j−1)<t by tree double-counting, permanent 2048-coefficient log-concave high tail from exact t≤11 replay. Shifted Newton gap coefficients nonnegative for j≤100 (finite experiment); general positivity would solve the original. Ordinary LC induction fails for arbitrary inputs. Remaining shrinking endpoint windows unresolved. No candidate solution or count increment.
