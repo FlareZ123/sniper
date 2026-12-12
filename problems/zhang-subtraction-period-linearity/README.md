@@ -29,7 +29,7 @@ From this dossier run:
 
 ## Exact terminal theorem in five residue classes (A87)
 
-[Exact all-c theorem and proof](im-results/exact-tails-five-classes-agent87.md): for c=4,18,32,60,74 mod84, with only nine small exceptional parameters, the literal SG and win/loss sequences have common least periods c+13,c+20,12,2c+47,c+3 respectively and explicit quadratic least preperiods, BOTH with leading coefficient 5/84. In particular for c=32 mod84, c>=200, L=(5c²-149c-6736)/84, L_w=L-9 and P=P_w=12. A finite moving-row seed plus exact 12-periodic block insertion proves every k>=0; 100 smaller c checked directly. Seven strict [Lean padding arithmetic lemmas](sims/Pad87.lean), [finite exact verifier](sims/check_exact_tails87.py). Distinct companion, review/novelty pending. Class c=46 mod84 has a second transient and remains open here; no original count.
+[Exact all-c theorem and proof](im-results/exact-tails-five-classes-agent87.md): for c=4,18,32,60,74 mod84, with only nine small exceptional parameters, the literal SG and win/loss sequences have common least periods c+13,c+20,12,2c+47,c+3 respectively and explicit quadratic least preperiods, BOTH with leading coefficient 5/84. In particular for c=32 mod84, c>=200, L=(5c²-149c-6736)/84, L_w=L-9 and P=P_w=12. A finite moving-row seed plus exact 12-periodic block insertion proves every k>=0; 100 smaller c checked directly. Seven strict [Lean padding arithmetic lemmas](sims/Pad87.lean), [finite exact verifier](sims/check_exact_tails87.py). Distinct companion, review/novelty pending. The sixth class c=46 mod84 is covered by A104's secondary-transient theorem below; no original count.
 
 ## Full kernel proof of the c=32 mod84 exact invariants (Agent104)
 
@@ -47,6 +47,10 @@ To reproduce, from the dossier:
     base64 -d sims/CollisionCombined104.lean.gz.b64 | gzip -dc > /tmp/CollisionCombined104.lean
     lean -o /tmp/Zhang104.olean /tmp/Zhang104.lean
     LEAN_PATH=/tmp lean /tmp/CollisionCombined104.lean
+
+## Sixth class c=46 mod84: exact secondary-transient theorem (A104)
+
+[Complete proof](im-results/secondary-transient-agent104.md), blob c2b4d4962860a98ec49f4c3c4ab51981aedff005. For every c=84m+46, m=4h+r>=1, common least nim and outcome period P=c+20, nim preperiod L=(27h+a_r)c+65h+b_r with a=(3,10,16,23), b=(-78,-49,-71,-42), and L_w=L-10. Sole m=0 exception c=46 gives P=66,L=168,L_w=38. Both preperiods asymptotic to (9/112)c², larger than 5/84 for the other five classes. Together with A87 this covers every c=4 mod14. The secondary train has velocities 3 and 51; its relative speed 48 gives seven extra transient rows per c increase of 336. First train fully kernel checked; new analytic train and two exact padding lifts, four terminal templates and all 40 small cases certified by [literal recurrence verifier](sims/verify_secondary104.py), blob fe69093355133f0efed0791131145e8f0257aa15, local PASS. Independent review and new Lean bridge pending; no additional original count.
 
 ## Review obligations and disposition
 
