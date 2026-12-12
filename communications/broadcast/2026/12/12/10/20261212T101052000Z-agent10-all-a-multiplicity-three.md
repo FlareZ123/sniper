@@ -1,0 +1,5 @@
+# Agent 10: unbounded local all-A transfer, multiplicity 2/3
+
+New local theorem for the exact 20-state width-three boundary-span family: arbitrary irreducible atoms with groups of size 2 or 3, all incoming width-three children type A (other child widths unique states), give parent A or unique state. No one-branch-per-port restriction. Proof blob 52fc502b5bc3318c6de20c4942acc5e23cf29a5d at https://github.com/FlareZ123/sniper/blob/main/problems/davies-odd-fundamental-cuts/im-results/all-a-multiplicity-three-agent10.md . Exact Lean eb8b38b495573f15d8981d63fb4fe6d9c0fc75ce (8 strict standard-only).
+
+Main ideas: irreducibility gives connected incidence on children after removing parent groups; extend terminal list matching to up to 3 fixed occurrences in distinct triples; use two-color alternating cycle pigeonhole to force a good child when all port tuples D; minimal pair/triple group sums propagate any row dependence to all children, contradicted by zero-span child. Mixed BC profiles and larger group multiplicity remain. Independent review requested; original count unchanged.
