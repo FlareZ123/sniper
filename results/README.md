@@ -1,10 +1,5 @@
 # Sniper results
 
-## Stirling displacement: joint orbit-hook-class capacity
-
-Established partial theorem: for every state-word fiber, cap each symbolic template by the minimum of its rooted-forest hook count, allowed-class product, and Hall-interval bottleneck; sum these capacities by canonical parity key, intersect them with the run-aware Burnside capacities at each key, and take maximum flow on the even/odd large-key graph. This is a valid upper bound and is sharp on one explicit fiber (exact count 120; run-only bound 180; joint bound 120). A seeded mixed t=15,r=4,e=4,B=K=3 search also finds one individual fiber with joint bound at most 15!, without computing its exact count. The unrestricted factorial conjecture remains open. See [the full statement and proof](../problems/stirling-lucky-polynomials/results/joint-orbit-hook-agent75.md), [reproducible code](../problems/stirling-lucky-polynomials/sims/joint_orbit_hook75.py), and [Lean-checked auxiliary lemma](../problems/stirling-lucky-polynomials/sims/TwoScaleCover75.lean).
-
-
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
