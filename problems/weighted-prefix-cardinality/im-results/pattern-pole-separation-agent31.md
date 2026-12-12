@@ -21,7 +21,7 @@ Here u_j(s) is a vector on contexts; u_j(base) denotes the original ray's fixed 
     H0 = sum_{w in L, |w|<r} mu_xi(w) M_w,
     G = I + H0 + ... + H0^(r-1).
 
-Call a perturbation admissible if, for every resonant ray j, G u_j is constant on Z. This is a finite linear test over Q(xi). (All rational-field inputs may be chosen exactly; complex h are allowed for the proof.)
+Call a perturbation admissible if, for every resonant ray j, G u_j is constant on Z. The terminal-resolvent extension in Section 3 weakens this to additive separability across endpoints and rays. This is a finite linear test over Q(xi). (All rational-field inputs may be chosen exactly; complex h are allowed for the proof.)
 
 **Theorem.** For every admissible h,
 
@@ -91,6 +91,37 @@ All terms are finite at generic t, proving the rational identity claimed in the 
 For the full admissible linear space, take a generic h so any distinct normalized linear forms on that space evaluate distinctly. Their nonzero values produce distinct poles of t -> sum_j (c_j/d_j)/(1+t C_j/d_j); at each pole its class coefficient vanishes, and removing these terms gives the same conclusion for the zero form. (If the admissible space is zero-dimensional there is just one class, which still cancels.) Thus the criterion is a finite exact linear-algebra test, not a search over arbitrary analytic functions.
 
 A shared root of denominators from distinct slopes has p,q roots of unity, by eliminating exponents with the nonzero Parikh determinant. Since p+q=1 these are exactly the two primitive sixth roots. All denominator roots are simple; any pole unshared with a different slope cancels in that slope by total mass one. The slope-pure class condition cancels the shared poles; complex conjugation handles the other sixth root. The ray denominators are monic up to sign over Z[p]; division after all poles have canceled gives integer polynomials, as claimed.
+
+
+### Exact terminal resolvent and additive admissibility
+
+The entire blowup can be expressed on the finite terminal set Z, independently of the 2^r context dimension. For an arbitrary perturbation h (not necessarily admissible), define a_Z(z')=sum_(j:z_j=z') rho_j(t), choose z0 in Z, and set
+
+    B_(z,z')(t) = sum_(j:z_j=z') rho_j(t)
+                    [(G u_j)(z)-(G u_j)(z0)].
+
+Then there is the rational identity
+
+    a_Z^T (I-t B(t))^(-1) 1 = 0.                              (3)
+
+In particular the admissibility hypothesis in Theorem 1 can be weakened to additive separability: there exist alpha_z, beta_j with (G u_j)(z)=alpha_z+beta_j for every z in Z and every resonant j. This gives another finite linear test, containing the previous per-column constancy test.
+
+Proof. In (2), add b 1 e_(z0)^T to D as before; choose one fixed b such that D_b is invertible at t=0. Such b exists: at t=0, I-H0 is invertible on the quotient by constants, and the update changes its eigenvalue on the constants by b. Thus the rational matrix D_b is invertible for generic t, as is I-tB (the latter equals I at t=0). Solve D_b y=1. The invariant cofactor gives a_Z^T y_Z=0. The quotient equation gives
+
+    y_Z = eta 1 + t B(t)y_Z,    eta=y(z0).
+
+If eta=0, invertibility gives y_Z=0, then the full quotient equation gives [y]=0, and y(z0)=0 gives y=0, impossible. Dividing by eta proves (3). Under additive separability B(t)=d a_Z^T with d_z=alpha_z-alpha_(z0). Hence y_Z=eta 1 + t d a_Z^T y_Z=eta 1, and the same scalar pole cancellation follows. No rank or invertibility assumption at a pole is needed; every equality is rational on a nonempty generic set.
+
+There is also a direct finite literal formula for the entries of this test, avoiding the exponentially large context-shift matrix. Let suf_l(z) denote the final l letters and pre_k(P_j) the initial k letters. Then
+
+    (G u_j)(z)-(G u_j)(z0)
+      = sum_(w in L*, |w|<r) mu_xi(w)
+          sum_(1<=k<=r-|w|)
+             [ h(suf_(r+1-|w|-k)(z) w pre_k(P_j))
+              -h(suf_(r+1-|w|-k)(z0) w pre_k(P_j)) ].         (4)
+
+Indeed each H0^m corresponds to m short codewords. Any contribution whose concatenation w and k new letters fill the context forgets the initial state, so cancels in the difference. For the other terms the exact window is the displayed suffix, followed by w and the k-letter ray prefix. Unique decipherability counts each literal w once; any w of length <r has at most r-1 constituent nonempty words, all short. Formula (4) is exact even when the code has singleton words and permits symbolic sparse linear algebra in the finite set of boundary patterns actually used. This is a strengthening of the sufficient criterion, not a proof that additive separation always exists.
+
 
 ## 4. A strict scope example versus the earlier gap tests
 
