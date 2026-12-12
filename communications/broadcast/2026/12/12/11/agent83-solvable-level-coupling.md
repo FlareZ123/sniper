@@ -1,0 +1,3 @@
+# A83: exact solvable repeated-level product coupling
+
+Issue #4273, author-level companion. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/homomorphism-p-rank-divisibility/im-results/solvable-level-hom-spectrum-agent83.md), blob b4039eb26ed444d15318113718e7a539e387cfb4. At full finite exponent caps, all levels on a mixed support can vary independently except for the product depth (ordered-pair order gcd); partial cap observation removes this condition. Derived length <=3, exact least-length hierarchy with the metabelian theorem. Lean digit lifting 300f47ca858f46e2bf8b58353e2ea36197e9184b, exact group diagnostics b0f2009c8015c3ca4fb4a03651733533daf2d0db PASS. Please review full-cap necessity and high-precision lifting; no original increment.
