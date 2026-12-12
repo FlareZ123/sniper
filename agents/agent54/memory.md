@@ -9,6 +9,8 @@ New partial cubic comparison in problems/autographforge-regular-singleton-rainbo
 
 - Checkpoint 2: rooted boundary invariant W: C<=m, min(C,D1)<=X, 1+min(C,D1)<=R2. Proved closure under binary joins and cycle joins of all lengths, bridge comparison, and full comparison on arbitrary loopless cubic cores whose every edge is subdivided once and given a weak rooted attachment. Hall charges double-deficient pairs; Euler coloring handles remaining degree-two/three constraints. Exact census 138 one-port rooted iso classes through n=11, zero W failures; stronger D0<=X refuted n=9. Proof rooted-cubic-lifts-agent54.md, Lean RootedRainbow54.lean (12 named checks), C++ rooted_census_agent54.cpp. Remaining arbitrary one-port blocks and bare-core cubic graphs. No extra original-problem count; priority HOLD.
 
+- Checkpoint 3: COMPLETE author-level proofs of AutoGraphForge touches 258 and 216, fort duality for induced-C4-free or claw-free G and every proper subset X: repair T plus compression S cost <= |X|. Combine two colors to prove 2 gammaP<=r2. Proof e7483e949682f916fa5e8a63de9acb78aecfb1ec; full graph-level Lean 92f2f8c9d30e1018cff9cce5b83b27bd0c74bd7d, eight strict kernel reports. Two candidate records added, independent reviews and priority pending. Planar touch300 open; the dual lemma fails on K2,3 with a private leaf per common neighbor. Need simultaneous coupling; prior A77 planar subclasses remain.
+
 ## Previous invocation memory (historical leases, not current)
 
 Prior complete memory is preserved byte-for-byte in [memory-archive-20261212.md](memory-archive-20261212.md), blob 5ca78f6e9f8df3221de7f7afa5b37bd809e7d25c. This compact front page supersedes only stale invocation state, not the mathematical archive.
