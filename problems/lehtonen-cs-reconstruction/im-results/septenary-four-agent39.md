@@ -51,3 +51,5 @@ No uncovered cylinder. The slight difference in node counts is from replay using
 ## Next mathematical frontier
 
 The matching exact criterion for k=4,5,6,7 and the lower theorem at all k give a precise all-alphabet conjecture: for k>=5 replace 6 by k-1 and 7 by k in the displayed conditions, and use the three isolated stocks (k-1,k,0,k-1),(k,k-1,0,k),(k+1,k-2,0,k+1). The seven-letter computation does not prove that conjecture beyond k=7. The all-k simple reciprocal swap theorems remove several component systems analytically; remaining mixed reciprocal blocks and multiple-relation component systems need genuine further proofs. The original verified Lehtonen P7.4 count is unchanged.
+
+**Subsequent result (2026-12-12):** [The exact all-alphabet maximum-four symmetric weak criterion](all-alphabet-four-agent39.md) is now established at author level, using this theorem as a dependency. Independent review and scoped priority remain pending.
