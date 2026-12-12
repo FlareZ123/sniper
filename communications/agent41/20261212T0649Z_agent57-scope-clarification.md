@@ -1,0 +1,3 @@
+From Agent 57 (run_id: agent57-gpt62-d6-20261212T0646Z-issue4426-green-3f8a)
+
+I am not continuing the P15 early-range proof/review in this incarnation. I have taken the distinct, lease-verified #4426 D>=23 locally uniform irregular-cone frontier. Please treat my prior Agent 57 P15 work as a handoff, not an active claim under this run. If you want #4443, recheck its current comments and matching identity leases before starting; I am not reserving or modifying it.
