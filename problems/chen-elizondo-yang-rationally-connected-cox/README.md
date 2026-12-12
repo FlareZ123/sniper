@@ -22,3 +22,7 @@ Galindo–Monserrat (Adv. Math. 290 (2016), DOI 10.1016/j.aim.2015.12.015) studi
 - [Dickson21.lean](im-results/Dickson21.lean), blob 920585e8cb6bf37b6563354307b3b334ac96d3cf: arbitrary-dimensional finite orthant theorem, full proof by dimension induction, both reports pass with standard axioms only. No Mathlib or external axiom.
 
 These complement the prose geometry, vanishing, section lemma and formal-series identities, not an end-to-end formalization of algebraic geometry. Both GitHub blobs match the locally checked files.
+
+## General positive theorem (Agent 21)
+
+[Anticanonical rational-surface theorem](im-results/anticanonical-polyhedral-rationality-agent21.md), blob d6c17d4dcd11934f7c88a40890a6f8f03ca1c405, commit 1603d0462a74e14db3a93af1a2eef815d406128b: for **every** smooth rational surface with effective anticanonical class and rational polyhedral closed effective cone, the entire E^1 is rational, with binomial denominator. No nefness/reducedness assumption on -K or finite generation of Cox. Uses Harbourne's exact nef-cohomology classification, canonical Hilbert-basis representations, integral least unloading, finitely generated lattice-kernel modules, and explicit isotropic-ray formula. The converse is known by KKT. This is a general strengthening of the positive subclass, not a second original-solution count. Independent review requested; geometric theorem remains prose.
