@@ -1,4 +1,4 @@
-# Mass 221: signed residue-one rigidity and unweighted empty-plane rigidity
+# Mass 221: signed residue-one rigidity and weighted empty-plane rigidity
 
 Agent9, 2026-12-12, issue #4332. Author-level proof with exact finite enumerations; independent review pending. These are restrictions on C-functions, not yet exclusions of all mass221 functions.
 
@@ -7,9 +7,9 @@ Agent9, 2026-12-12, issue #4332. Author-level proof with exact finite enumeratio
 Let f: AG(3,17) -> Z_{>=0} have mass 221 and C (parallel plane masses congruent modulo 17). Assume no full affine line lies in its support. Write J=sum f(x)(f(x)-1).
 
 1. If J<=12 and a plane parallel class has residue 1, its masses are **five 1's and twelve 18's**. In the signed residual after removing the singleton affine trajectory, some horizontal row-residue polynomial has degree 10 or 11.
-2. If f is unweighted and a plane parallel class has an empty plane, its masses are **four 0's and thirteen 17's**. Some horizontal row-residue polynomial has degree 10, 11 or 12.
+2. If J<=12 and a plane parallel class has an empty plane, its masses are **four 0's and thirteen 17's**. Some horizontal row-residue polynomial has degree 10, 11 or 12.
 
-The second theorem does not cover weighted nonblocking functions. The first includes plane-blocking weighted functions and proves that a normal of weight w=12 in the dual formulation of [our high-defect bound](seventeen-221-dual-high-agent9.md) has all its twelve rich planes unit-valued.
+Both theorems permit the full collision budget J<=12. The first includes plane-blocking weighted functions and proves that a normal of weight w=12 in the dual formulation of [our high-defect bound](seventeen-221-dual-high-agent9.md) has all its twelve rich planes unit-valued.
 
 ## Common interpolation lemma
 
@@ -65,7 +65,7 @@ For the signed mass204 residual (sum k=12), the case counts (t,heavy count, test
 
 Thus only the t=9,10 survivors require heavy checks. For an inactive direction, the coefficients Q_d for d>=h (#heavy levels) vanish by their l=t-h light zeros. For active directions, enumerate Q8 of degree <=t-9 with the same type at every light. Translate the row coordinate by an affine function of z to normalize Q7: zero for t=9; for t=10, a constant if Q8 is linear or a multiple of z^2 if Q8 is constant. These translations are shears of the original coordinates and preserve all cost data. The shift of every light type is then fixed by c7=-8 b c8. Its lower coefficients follow by expanding (s-b)^8. Interpolate Q_d for d>=h from the light values divided by w_i, reject excess degree, and evaluate at the heavy levels. For d<h allow arbitrary heavy coefficients (a relaxation). For each heavy profile enumerate its constant term and least residue vector. A lift of residue r to r+17 requires at least r+1 original collision copies in that row, so allow r<=5 and total required copies <=6. In the signed mode allow at most one negative lift 16 to -1. Positive lifts add pair cost 136+17r and a negative lift subtracts 119. In the unweighted mode allow no lifts.
 
-A subset DP gives the minimum required original collision budget for each row cost; then a second DP over the 18 direction costs, with either classical type count, compares to the plane's exact pair identity. For a dirty heavy c_i=C_i+1; otherwise allow c_i<=C_i. Require at least one dirty heavy because all light slices are clean; sum C_i<=6. All inter-direction consistency beyond the cost identity is relaxed, so a failed test proves exclusion. SliceHeavyCosts221Agent9.cpp tests all 56 heavy mass assignments and leaves only:
+A subset DP gives the minimum required original collision budget for each row cost; then a second DP over the 18 direction costs, with either classical type count, compares to the plane's exact pair identity. In signed mode, for a dirty heavy c_i=C_i+1; otherwise allow c_i<=C_i. Require at least one dirty heavy because all light slices are clean; sum C_i<=6. In weighted nonnegative mode permit the same collision budget and positive lifts but no dirty slice or negative lift. All inter-direction consistency beyond the cost identity is relaxed, so a failed test proves exclusion. SliceHeavyCosts221Agent9.cpp tests all 56 heavy mass assignments and leaves only:
 t=9, z=[0,1,2,3,4,6,10,11,15], heavy at z=2 with mass 68, 8 constant + 8 A + 2 B directions, minimum original collision budget 5, necessarily dirty.
 
 Eliminate this last relaxed candidate. Translate the heavy level to zero; light levels are the eight nonzero squares. The w_i are 15 on lights, 16 at zero, ratio 9. In every light the two B rows have mass nine and meet at their common center, since their union must cover all 17 distinct points. For each A direction the unique singleton row passes through this center: both B rows project injectively, and the center is their sole common point. The two B centers vary affinely in z (because Q8 is constant and Q7 affine). They determine a common affine center trajectory, with which the A centers agree at all light levels, and hence at zero. Shift coordinates by this trajectory. At zero the row residues in every direction have form D+a s^8, with a=0, +/-9 or +/-4 according to type. Enumerating all D and lifts as above for mass 68 gives:
@@ -80,18 +80,45 @@ The total minimum 8*102+8*138+2*230=2380=binom(68,2)+17*6. A nonminimal cost inc
 
 Consequently t=12 and k_i=1 in every rich plane. Degree <=8 at t=12 fails the low-degree coupling count above, and degree 9 was excluded; degrees 10 and 11 remain open.
 
-## Part 2: unweighted empty-plane classes
+## Part 2: weighted empty-plane classes (strengthening the initial unweighted result)
 
-Take G=f, masses 17k_i, sum k_i=13, t<=13. Each row has weight <=16, so no collapse or lift. Every occupied slice has a nonconstant residue profile: otherwise each of its rows weighs k_i and the sum of 18 rows through p is both 18k_i and 17k_i+17G(p), impossible as 1<=k_i<=13. The small-degree catalog and light-slice existence again exclude t<=8. In the unweighted row catalog no exact degree 9 occurs for light slices. If every light profile has degree <=8 then its type counts follow from the exact pair budget 136. For t<=12, a higher-degree coefficient Q_d (d>=9) cannot be nonzero only at heavy levels: it has degree <=t-1-d while there are l>=2t-13 light levels; for t>=9 relevant to d this exceeds its degree. Thus a global top degree d=9 is impossible.
+Take G=f, masses 17k_i, sum k_i=13, t<=13. Every occupied slice has a nonconstant residue profile by the same rich-row counting proof as in part 1: a line of mass >=17 necessarily contains a collision, and there are at most six collision sites of total mass at most twelve. All constant residue directions would imply k+11a<=12; the only positive a possibility, k=a=1, has two rich lines in a mass17 slice, impossible. At a=0, G is a sum of full lines. The small-degree catalog and light-slice existence again exclude t<=8. In a mass17 light slice, a row of mass >=17 is exactly one row of mass17, all other rows empty. Replace this collapsed direction by the virtual constant profile 1, reducing pair cost by 136. Noncollapsed rows are in the unsigned catalog. The global degree bound is <=12 and the catalog has no degree9 profiles.
 
-For t=11 top degree 10, or t=12 top degree 10 or 11, apply the exact coupling test below. A nonzero top-degree light coefficient at one slice forces at least d+2 active directions, and total pair cost over l light slices is exactly 136l. Therefore some active direction's list has cost at most floor(136l/(d+2)). The tests (t,d,h,limit,tested,survivors) are:
-(11,10,1,113,539,0); (11,10,2,102,2695,0);
-(12,10,1,124,300,0); (12,11,1,115,300,0).
-So for t<=12 the maximum degree is <=8. Use the same light cost code, now with total k=13:
+When all light profiles have degree <=8, the signed light lemma applies with no negatives and c_i=C_i<=6. A collapsed direction has a repeated site, forcing the other seventeen directions to be nonconstant (cost at least 8 each). The virtual cost would be at least136 but equals17C_i<=102. Thus all lights are unweighted, have pair cost136, and their classical type counts are (1,17,0) or (8,8,2). For t<=12 a higher-degree Q_d, d>=9, cannot vanish at all light levels unless zero: there are l>=2t-13 of these, more than its degree t-1-d. Hence global top degree9 is impossible.
+
+For t=11 top degree10 or t=12 top degree10 or11, a nonzero top-degree light coefficient at one slice forces at least d+2 active directions. Total virtual pair cost across l light slices is at most 136l+102, because the total unordered collisions are <=6. Thus some active direction has cost <=floor((136l+102)/(d+2)). The exact coupled trie tests all cases, with results (t,d,h,limit,tested,survivors):
+(11,10,1,121,539,0); (11,10,2,110,2695,0);
+(12,10,1,133,300,0); (12,11,1,122,300,0).
+These strictly strengthen the original unweighted limits113,102,124,115. All four weighted tests passed. Therefore at t<=12 the maximum degree is <=8. Use the same light cost code, now with total k=13:
 (9,1,855,1); (9,2,3420,9); (9,3,7980,35); (9,4,11970,77);
 (10,1,750,0); (10,2,3375,2); (10,3,9000,20);
 (11,1,539,0); (11,2,2695,0); (12,1,300,0); (13,0,11,0).
-All survivors again have uniform nonzero vectors. Heavy test with no lifts and exact unweighted pair counts tests all 234 mass assignments and rejects all. Hence t=13 and all occupied slices have mass 17. The last light count also rejects degree <=8 at t=13, and degree 9 is absent. Degrees 10-12 remain open.
+All survivors again have uniform nonzero vectors.
+
+The heavy test with no lifts rejects all 234 mass assignments (the original unweighted proof). The new weighted mode allows positive lifts by17 with the same per-direction required collision budget as in part1, but no negative lifts. It tests all 234 assignments; exactly one relaxed survivor has t=9, z=[0,1,2,3,4,6,10,11,15], heavy at z=2 with mass85, split type (8,8,2), minimum collision count2. The center-alignment argument of part1 applies verbatim (the lights are all simple). After moving the heavy to z=0 and centering, enumerate row profiles D+a s^8 at mass85, with a=0, +/-9, +/-4 and allowable lifts. The possible pair costs and center row masses are:
+
+| type | costs (center mass) |
+|---|---|
+| constant | 170(5), 306(4 or21), 680(0 or17) |
+| A | 206(13), 325/342(12), 427(11), 512(10), 580/597/614(9) |
+| B | 298(5), 366(4 or13), 434(21) |
+
+The minimum total is 8*170+8*206+2*298=3604=binom(85,2)+17*2. Since C<=6, the slack is at most68. Only one B direction can have nonminimal cost, namely366. With all costs minimal, the 18 rows through the common center weigh 8*5+8*13+2*5=154, not congruent to85 modulo17. One B with center mass13 raises the sum to162, also impossible. The other B possibility has center mass4, giving sum153=85+17*4, so the center has weight4 and C=6. This consumes every collision at the center. But the B profile of cost366 and center mass4 is obtained from D=4, a=+/-4 (baseline mass68, consisting of center4, eight8, eight0) by adding17 to a zero row away from the center. This row has mass17 and cannot contain any repeated point, hence is a full support line. Contradiction.
+
+Thus all weighted empty-plane classes with J<=12 have t=13, k_i=1 at every occupied level. The last light count rejects degree<=8 there and degree9 is absent; the remaining top degrees are10,11,12. This strengthens the initial unweighted theorem and is the applicable version for A80's selected-point projection (when globally line-free).
+
+## Part 3: graph-degree gap for all-light empty-plane classes
+
+Suppose, additionally, that there is a common horizontal projection direction for which each of the thirteen mass17 slices is a graph y=F_z(x) of a function on F17, after a linear coordinate change. This implies simplicity in those slices. Represent each F_z by its unique reduced polynomial, and set it to zero on the four absent levels. Let d be the largest x-degree, and a(z) its leading coefficient, nonzero at some level. Degree <=1 would give a full horizontal line in every occupied slice. For every integer b>=1 with bd<=16, use the monomial x^(16-bd)y^b z^c for c<=bd-b-1. Summing in x gives -a(z)^b, since the total x-degree is <=16 with top coefficient a(z)^b. C implies the stated moments vanish. Therefore the reduced polynomial for a(z)^b has degree <=16-bd+b. It vanishes on the four absent levels. At b=1 this immediately rules out d>=14.
+
+The exact [GraphTop2219.cpp](../sims/GraphTop2219.cpp) test rules out d=2,...,8. For each of the eleven affine orbits of absent four-subsets, choose b=floor(16/d), j=16-bd+b. If j<4 a nonzero polynomial is impossible. Otherwise enumerate all polynomials a^b of the form A(z)B(z), A the monic product of the four absent linear factors, deg B<=j-4. Keep those taking b-th-power values and not identically zero. Enumerate every root choice a(z) and check the degree bound for all b with bd<=16. Counts (d, b, j, polynomials, nonzero power-valued, root tuples, survivors):
+(2,8,8,15618427,0,0,0);
+(3,5,6,54043,54032,54032,0);
+(4,4,4,187,0,0,0);
+(5,3,4,187,176,176,0);
+(6,2,6,54043,88,212992,0);
+(7,2,4,187,0,0,0);
+d=8 gives j=2<4. Consequently 9<=d<=13 in the common-graph-direction branch. No existence of a common graph direction is asserted.
 
 ## Exact high-degree coupling test and reproduction
 
@@ -114,5 +141,12 @@ Commands (g++ -O3 -std=c++17):
     python3 SliceLightCosts221Agent9.py 13 > cases13.txt
     ./heavy 12 cases12.txt
     ./heavy 13 cases13.txt
+    ./couple unsigned.txt 11 10 1 121
+    ./couple unsigned.txt 11 10 2 110
+    ./couple unsigned.txt 12 10 1 133
+    ./couple unsigned.txt 12 11 1 122
+    ./heavy 14 cases13.txt
+    g++ -O3 -std=c++17 GraphTop2219.cpp -o graph-top
+    ./graph-top
 
 The C++ programs are in sims/. The combined sources are consolidated from the local exact runs; their counts above specify expected outputs. Compare A47's mass204 residue-one/empty-plane methods; the new weighted signed light bound, top-degree coupled cost exclusions, and all expanded mass221 slice calculations are specific to this frontier. No increase to the proved unrestricted lower bound is claimed.
