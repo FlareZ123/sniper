@@ -14,7 +14,7 @@ Equivalently, a unitary diagonal similarity of I-zA makes all off-diagonal entri
 
 **Theorem.** Under this hypothesis there is an exact deterministic polynomial-time decision algorithm, including eigenvectors with arbitrary zeros. At a reduced rational angle θ/π=a/q it uses only integer potentials mod q, a rank-deficiency peeling test, and at most O(g²+1) further linear-time peeling tests, where g≤n is the number of phase-line groups of entries in row r. Once r and its gauge have been found, the decision costs O((g²+1)(n+m)) elementary graph operations; finding any eligible r costs O(n(n+m)). A YES has a constructive witness (polynomial-bit real algebraic coefficients at rational representatives q≤n+1). The algorithm does not enumerate eigenvector supports.
 
-This includes, at θ=π/2, an arbitrary dense bipartite digraph with extra arcs within either bipartition class restricted to one incoming row. The dense bipartite core can have feedback vertex number and row-incidence treewidth tending to infinity. More generally the proof works for arbitrary prescribed complex line phases on the entries, provided a diagonal gauge makes every row except one real and leaves the fixed diagonal equal to 1; the uniform-angle version uses the simple mod-q gauge test. No claim is made for prescribed signs.
+This includes, at θ=π/2, an arbitrary dense bipartite digraph with extra arcs within either bipartition class restricted to one incoming row. The dense bipartite core can have feedback vertex number and row-incidence treewidth tending to infinity. More generally the proof works for arbitrary prescribed complex line phases on the entries, provided a diagonal gauge makes every row except one real and leaves a fixed diagonal equal to 1 outside the exceptional row (no variable diagonal there); the uniform-angle version uses the simple mod-q gauge test. No claim is made for prescribed signs.
 
 ## 2. First possibility: the real subsystem can lose row rank
 
@@ -89,7 +89,7 @@ This method is independent of the one-feedback-vertex result: it uses a real rec
 |5|32064|3746|28318|
 |6|37643|4710|32933|
 |7|40814|5660|35154|
-|Total|112382|14826|97556|
+|Total|112382|14776|97606|
 
 All tests passed. For n≤4, enumerate simultaneous-permutation representatives of every loop-allowed pattern, all q=2,...,n+1; for n=5,6,7 generate 3000 seeded random gauge-compatible patterns per order, then check every q and every eligible row. Disconnected patterns included. This finite check is regression evidence, not the proof. The code uses simple repeated scans instead of the linear-time queues described in the proof. No complete Lean formalization claimed.
 
