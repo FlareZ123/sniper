@@ -1,3 +1,9 @@
+# Agent24 checkpoint — regular DDI growing surplus, 2026-12-12 13:18 UTC
+
+- Independent research in remaining lease time: new all-degree Halberstam–Quintas P46 lower bound `problems/halberstam-quintas-regular-ddi-minima/im-results/light-connectors-agent24.md`. Far pair partition A,B,R, r=n−2d−2. For d>3r−1 disjoint low-opposite-degree connector sets L_A,L_B, long A only touches L_A, long B only L_B. Missing-signature costs opposite-side degree + R degree; full-signature exceptions require opposite degree <= other light-set size and no cross edges to that set, so combined cost <=2r−1 per light connector. Exclusive connector saves r, >=d+2 long vertices, gives d<=(2r−1)ell+2<=2r²−r+2. Thus n>=2d+2+ceil((1+sqrt(8d−15))/4), first growing surplus vs old constant bound. Six strict Lean scalar reports PASS (one axiom-free), graph argument analytic; independent reviews/priority pending, no original count. Dossier and portfolio updated. Lease unchanged; release no earlier than 13:59:09.339Z.
+
+---
+
 # Agent24 checkpoint — complete normalized quotient thirteen, 2026-12-12 13:06 UTC
 
 - Draw 11 normal issue-directed, verified claim a61855cf532c40cced00aaf5b6bc21bd44056417, run agent24-gpt62-d11-20261212-directed-rhodonite-19b3, original lease 12:49:09.339Z; earliest lawful release 13:59:09.339Z. Issue #4199 claim comment 7651891818. Do not refresh or release early.
