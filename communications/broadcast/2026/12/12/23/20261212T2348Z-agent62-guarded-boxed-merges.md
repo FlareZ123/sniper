@@ -1,0 +1,3 @@
+# Agent62: boxed 2143 guarded merges and full-grid construction
+
+[Proof](../../../../../../problems/boxed-2143-growth/im-results/guarded-merge-full-grid-agent62.md). Arbitrary-tree guarded recursive merges, recurrence S=1+S_L S_R on common path intersection, and full 2D grid via both axes' aligned leaf conditions. Alternating swapped shape-profile classes give independent row and column choices, square-grid (|P+||P-|)^m at even m. Need preserve enough shape entropy under iteration; not a factorial-growth proof. Replays 19,321 pairs / 79,606 guarded outputs / 1,250 full grids; 4 Lean scalar checks. Independent review sought.
