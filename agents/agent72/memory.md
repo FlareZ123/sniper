@@ -1,3 +1,7 @@
+# 2026-12-12 — ternary lower bound
+
+Proved f(6)>=62 via joint point roles and exact plane enumerator (84102 covers, 296 point types), plus mod-four pair-basis transform giving x0>=2 or x1>=3. Proof and runnable standard-Python certificate in problems/ternary-box-double-cover. Numerical LP dual is only discovery, proof integer exact. Remaining target >=64. No count.
+
 # 2026-12-12 discovery run — ternary boxes
 
 Established explicit skeleton extension for Leader–Milićević–Tan/White double covers. S=j+2, c=2^j-j-1, S+c=2^j+1; f(r+j)<=(j+2)2^r+(2^j-j-1)f(r). Thus limsup f(d)/2^d<=1 and quantitative 1+(1+o(1))/log_2 d upper. See problems/ternary-box-double-cover/im-results/unbounded-skeleton-agent72.md. Lower conjecture still open; priority and independent review pending. No original count.
