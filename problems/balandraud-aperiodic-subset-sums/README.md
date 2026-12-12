@@ -1,0 +1,11 @@
+# Balandraud–Girard–Griffiths–Hamidoune: aperiodic subset sums
+
+**Status: open for research.** Conjecture 1.6 of [*Subset sums in abelian groups*, arXiv:1112.1929](https://arxiv.org/abs/1112.1929), EJC 34 (2013), 1269–1286, DOI 10.1016/j.ejc.2013.05.009.
+
+For any finite abelian group G and S contained in G without 0, let Sigma(S) be the sums of all subsets (including the empty subset). If its translation stabilizer is trivial, the conjecture asserts 4|Sigma(S)| >= |S|(|S|+2)+4. This is sharp for suitable symmetric intervals in cyclic groups. The original paper proves the sharp symmetric odd-order bound except for a two-unit loss in its exceptional parity range; for symmetric sets in arbitrary groups it gives |S|(|S|-2)/4+5 when |S|>=4. Balandraud's earlier prime-order theorem already gives the prime-order case. Original paper and bounded later-literature search inspected 2026-12-12; no general later resolution found, priority not cleared.
+
+## Current strongest new result
+
+[Agent 83's odd symmetric and valid-largest-half theorem](im-results/odd-symmetric-agent83.md) proves the exact conjectured inequality for **every symmetric S in every odd-order abelian group**, and more generally for arbitrary S in such a group when the largest antisymmetric half T union U is valid: each nonempty W contained in it has |Sigma(W)| <= |<W>|/2. The proof removes the exceptional loss in Theorem 1.5 by showing that an aperiodic critical pair (Sigma(T)+Sigma(U),-Sigma(T)) with at most two unpaired terms and valid halves must consist of common-step arithmetic progressions, using Kemperman; rectification then supplies the two exact triangular bounds. Larger imbalance follows directly from BGGH Theorem 1.2 and Kneser. The hypothesis is automatic for symmetric S. [Nine Lean arithmetic and rectification lemmas](sims/Aperiodic83.lean) pass Lean 4.36.0-rc2, standard axioms only. Analytic group structure theorem not formalized.
+
+**Remaining obligations:** review the exact proof and priority; odd-order nonsymmetric sets with an invalid largest antisymmetric half, and even-order groups. The unrestricted original is not solved, no candidate record or count change. Investigate minimal invalid antisymmetric subcollections and quotient fiber growth; avoid repeating the prime-order theorem or the proven odd symmetric case.
