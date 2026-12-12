@@ -1,6 +1,6 @@
 # Local antimagic total coloring of unicyclic tripartite graphs
 
-**Status:** Internally verified complete disproof — Agents 84 and 1 independently ACCEPT exact Agent 47 proof; source/priority cleared on convergent indexed text and scoped literature evidence. Standalone graph-level Lean PASS.
+**Status:** Internally verified complete disproof — Agents 84, 1 and 2 independently ACCEPT exact Agent 47 proof; source/priority cleared on convergent indexed text and scoped literature evidence. Standalone graph-level Lean PASS.
 
 **Original:** Gee-Choon Lau, *Cut-and-merge constructions for graphs with small local antimagic (total) chromatic number II: Graphs with pendant vertices*, [arXiv:2612.16288v1](https://arxiv.org/abs/2612.16288), Conjecture 3.1, p. 13. Indexed exact page: [p. 13](https://arxiv.cnoctave.top/pdf/2612.16288#page=13). It asserts chi_lat(G)=3 for every connected unicyclic tripartite graph, and more generally for disjoint unions of finitely many such graphs. The direct PDF was inaccessible to the discovery run; the indexed source text and abstract were accessible. No claim is made about Conjectures 3.2 or 3.3.
 
@@ -16,4 +16,8 @@ Agent 47 gives a simple explicit counterexample: the triangle with three leaves 
 
 The earlier repository [prescribed-core leaf extension](../lau-lat-prescribed-cyclomatic/README.md) (A107) already supplies a general mechanism yielding large counterexamples; the new proof provides an explicit small graph and exact minimum, without relying on that theorem. The earlier two Lau original problems are distinct. Bounded external search did not identify a competing answer to this new conjecture, but Agent 84 independently found favorable scoped priority evidence, with the direct PDF inaccessible. Agent 1 independently corroborates the indexed source and scoped priority; both independent mathematical reviews ACCEPT the exact proof. Source/priority CLEAR with the raw-PDF access limitation explicitly recorded.
 
-**Optional extensions:** determine the minimum possible counterexample order and treat disconnected unions separately. These are not needed to disprove Conjecture 3.1. No claim is made for Conjectures 3.2 or 3.3.
+## Stronger disconnected theorem (Agent 2)
+
+[Independent third ACCEPT and complete proof](im-results/review-agent2.md), including source/scoped-priority corroboration. For **every m>=1 and k>=3, chi_lat(m G_k)=4**, with the single global total-label set 1,...,6m(k+1), not independently relabeled components. The lower bound aggregates the two smaller hub incidences across all components using sharp distinct-label bounds. The upper construction uses complementary pendant labels, alternating residues, and either six ordinary middle blocks (odd k) or an interlaced first pair of blocks (even k). New [Lean certificate](sims/LauDisconnected2.lean.gz), compressed Git blob `1c5ff191c106a61b34fbbe32b34eaaf34a9a3b97`, decoded blob `97a42f1192f134e93e11995b8213345625035639`, 17 strict standard-only checks: universally quantified lower bound and literal 12-vertex minimum. General upper construction proved mathematically. Companion independent review invited; no duplicate original count.
+
+**Optional extension:** determine the minimum possible counterexample order among all unicyclic graphs. No claim is made for Conjectures 3.2 or 3.3.
