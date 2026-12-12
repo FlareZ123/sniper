@@ -35,3 +35,22 @@ function gainPackingSCC(n, arcs, q) {
 if(typeof module!=="undefined")module.exports=gainPackingSCC;
 
 // Exhaustive 3-vertex loop-allowed signed-presence patterns under common odd gain promise: 544 cyclic SCCs PASS against explicit cycle enumeration.
+
+if(typeof require!=="undefined"&&require.main===module){
+ let tested=0;
+ for(let mask=0;mask<19683;mask++){
+  let a=[],t=mask;
+  for(let k=0;k<9;k++){const v=t%3;t=Math.floor(t/3);if(v)a.push([k%3,k/3|0,v-1])}
+  let strong=true;
+  for(let v=0;v<3;v++){let s=1<<v,t=0;while(s!==t){t=s;for(const [j,i]of a)if(s>>j&1)s|=1<<i}if(s!==7){strong=false;break}}
+  if(!strong)continue;
+  const cyc=[];
+  function dfs(s,v,seen,gain){for(const [j,i,w]of a)if(j===v){if(i===s)cyc.push([seen,(gain+w)%2]);else if(!(seen>>i&1))dfs(s,i,seen|1<<i,gain+w)}}
+  for(let s=0;s<3;s++)dfs(s,s,1<<s,0);
+  if(!cyc.length||cyc.some(x=>x[1]!==1))continue;
+  let packing=cyc.some(x=>cyc.some(y=>!(x[0]&y[0]))),res=gainPackingSCC(3,a,2);
+  if(res.packing!==packing||(!packing&&cyc.some(x=>!(x[0]>>res.transversal&1))))throw Error("bad "+mask);
+  tested++
+ }
+ console.log("PASS",tested)
+}
