@@ -93,6 +93,16 @@ By the PF-infinity continued-fraction criterion, the rank-(D) polynomial is (PF_
 
 This removes the need to assume (E\le7/2) separately in the upper-region part of the rank-step reduction.
 
+## Candidate lower-region boundary localization
+
+The remaining sign condition below (q=7/2) has a potentially short spectral route. The existing global PF-infinity test proves that at (q=E=7/2), the continued-fraction function is negative for every (u\in[0,1]), for every rank parameter (m\ge2). Thus the rank-(4) polynomial is not (PF_\infty). Its degree is (8), so (PF_{16}=PF_\infty) for that rank.
+
+At this same point (E=q), (1) shows that every shared Jacobi weight strictly increases under (D\mapsto D+1), and (2) adds a positive terminal weight. The alternating-sign Perron argument below then shows that the smallest eigenvalue of the Jacobi matrix strictly decreases. If the smallest-eigenvalue pair is indeed the pair controlling the maximal PF order on this slice, its angle can only increase with rank. Since rank (4) already fails (PF_{16}), this would propagate failure of (PF_{16}) to every rank.
+
+Combined with the established coordinatewise upper-set theorem, failure at ((q,E)=(7/2,7/2)) would imply that every (PF_R) boundary with (q\le7/2), (R\ge16), has (E>7/2\ge q). This supplies exactly the lower-region sign needed in (1).
+
+The point still requiring verification is the spectral identification: show that the smallest-eigenvalue pair controls the first PF failure on this slice, including the possibility of additional nonreal pairs. This is not yet claimed as proved.
+
 ## Why this matters for the rank staircase
 
 The finite Jacobi matrix in the deflation representation is real symmetric tridiagonal, with positive off-diagonal entries (b_j=sqrt{t_{m,j}}). Let (J_m) denote this matrix and let (S=operatorname{diag}(1,-1,1,-1,ldots)). Then (-S J_m S) has positive off-diagonal entries. Its top eigenvector can be chosen strictly positive by Perron--Frobenius; equivalently, the lowest eigenvector (v) of (J_m) has strictly alternating signs.
