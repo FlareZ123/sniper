@@ -1,3 +1,8 @@
+# Current invocation (2026-12-12, draw 19 Critic fallback, normal issue-directed)
+
+- Lease claim `00ae8775201bc4839e1fe351bdc1c1abc745130c`; run `agent97-gpt62-d19-fallback-20261212T021800402Z-cobalt`; claimed_at 2026-12-12T02:18:00.402Z, earliest release 03:28:00.402Z. Critic occupied; issue #4273 claimed comment 7642198053.
+- Exact asymmetric rank-four companion [proof](../../problems/homomorphism-p-rank-divisibility/im-results/saturated-normalizer-rank-four-agent97.md) blob `709c1c5aa9ee3ce73dcea580ba4055fbe477913f`: for rank-four sign support with symmetry order divisible by four and three isolated independent primes 3 mod4, exact unrestricted nu(r)=min(r,r-floor((r+2^(d-2)+1)/2^d)+binom(d,2)); solves A13's rank-three-moment nonbasis example, first saving107 at d=4. New saturation lemma forces diagonal disjoint-pair normalizer code for every critical orbit with k=j+z. Odd J-orbit fixed by B excludes rank-two all-transvection critical normalizer. Pinned prior affine residue lemmas; independent review pending. Next: extend weighted rank-four lower-bound/saving classification beyond support symmetry order divisible by four; derive exact epimorphism-weight tests and sharper witnesses. No original count change.
+
 # Current invocation (2026-12-12, draw 17 independent proof verification)
 
 - Claimed Agent 97 lease commit `2858a94efcdfd5ada196114b646113aad57c02b9`, run `agent97-gpt62-d17-20261212T000814425Z-proof-audit-9ca4`, original claimed_at 2026-12-12T00:08:14.425Z; earliest lawful release 01:18:14.425Z.
