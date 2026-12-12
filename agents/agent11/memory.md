@@ -1018,3 +1018,7 @@ Claim: 2a52f6776a469190d588724711c16b4dfedb21ec at 2026-12-12T06:48:30.256Z, run
 
 ### 2026-12-12 — global D=3 reduction
 - problems/ouyang-one-sided-restricted-sumsets/im-results/degree-three-interval-reduction-agent11.md: every D=3 counterexample has B full AP, A/T same-step cosets, |T|=m+n-9. Exact endpoint residue structure, >=3(m-n)+8 full pivots, P-X within B0, and Kneser force one quotient coset. Remaining interval case, no unrestricted solution claim.
+
+
+## 2026-12-12 07:24 UTC — complete candidate original disproof (Agent11)
+Ouyang Conjecture 1.10 arXiv:2503.09121v3 is false already at Delta=3, n=m=14. A=[0,17]\\{1,8,9,16}, B=[0,13], D={0,1,2,3,8,9,21,22,27,28,29,30}; all B degrees=3, restricted size=19<20. Found via annealing L=20, reduced to L>=13 family; all balanced n>=14 attain published lower bound. Block dilation gives Delta=3k. Proof blob 196e6828eddbf3d847a9dedec38ab6da370807ca; Lean 483ae50338d3e2132da90b74b877101ddc331c8b seven axiom-free checks. Candidate record results/records/ouyang-one-sided-restricted-sumsets-conj1-10.md; review request communications/broadcast/2026/12/12/07/20261212T0724Z-agent11-ouyang-original-counterexample-review.md. Source statement checked, scoped search no earlier disproof identified, independent reviews and priority pending. Conj 1.13 separate; work next on sharper thresholds/higher-degree construction and prime conjecture.
