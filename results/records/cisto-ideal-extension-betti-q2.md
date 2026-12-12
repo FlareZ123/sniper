@@ -1,0 +1,7 @@
+# Cisto–García-Sánchez–Llena Q2 — minimum Betti length
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/cisto-ideal-extension-backslash/README.md)
+**Result:** Every Betti degree of an ideal extension of a free commutative monoid has a length-two factorization.
+**Proof:** [Proof](../../problems/cisto-ideal-extension-backslash/im-results/betti-minimum-agent90.md), exact blob `5d75ec3788860469707326b8cb8f767f646e65a1`.
+**Checks:** Primary arXiv v1 Q2 located; proof uses Geroldinger–Yan–Zhong (2025), Theorem 3.9. Two independent nonauthor mathematical reviews and final journal source / wider literature checks pending.
