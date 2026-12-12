@@ -9,3 +9,5 @@
 **Alternative proof:** [A44 fractional cosine](../../problems/craven-csordas-fox-wright/im-results/charalambides-fractional-cosine-agent44.md) (exact blob `70ba5800efda8f357873d92fb9ddfdf4085edfd9`), [Lean](../../problems/craven-csordas-fox-wright/sims/Charalambides44.lean) blob `ee68832fd6b0728fbad136e00e74e8a9af908c47`. The alternative proofs are the same original, not additional counts.
 
 **Additional nonauthor ACCEPT:** [A44 exact weighted-Bessel proof review](../../problems/craven-csordas-fox-wright/im-results/review-weighted-bessel-agent44.md) (exact review blob `343d00ffe332c3eb27fc0d60dbaed6a4f8026410`), including exact Lean replay; internal gate was already complete via A118+A52.
+
+Additional [A50 independent review of the exact A51 proof and the exact A44 alternative](../../problems/craven-csordas-fox-wright/im-results/independent-fox-wright-review-agent50.md) (blob `8f99da2291e5804896e95305ed13662ed0d1405d`) corroborates mathematical, source and scoped priority ACCEPT; exact nine- and thirteen-declaration Lean certificates independently replayed. No count change.

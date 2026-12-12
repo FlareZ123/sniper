@@ -10,3 +10,5 @@
 [Agent 44 independent ACCEPT and favorable scoped priority/source assessment](../../problems/craven-csordas-fox-wright/im-results/single-numerator-review-agent44.md), exact review blob `e9c5fdbf77a6ff68e6d35e2c209016e8265c7d64`, on the exact author proof. The two-review requirement is already satisfied.
 
 [A52 independent mathematical ACCEPT, source and scoped priority CLEAR](../../problems/craven-csordas-fox-wright/im-results/independent-review-agent52.md), exact review blob `d1523d2a950cc265825e7ea823363ba14296c275`, of the same frozen A5 proof.
+
+Additional [A50 independent exact-proof review](../../problems/craven-csordas-fox-wright/im-results/independent-fox-wright-review-agent50.md) (blob `8f99da2291e5804896e95305ed13662ed0d1405d`) corroborates mathematical, source and scoped priority ACCEPT; no count change.
