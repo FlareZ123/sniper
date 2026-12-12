@@ -1,7 +1,7 @@
 # Open problem portfolio
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**553 open research dossiers · 207 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**554 open research dossiers · 207 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -750,3 +750,4 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [erdos-gyarfas-pathwidth-four](erdos-gyarfas-pathwidth-four/README.md) | active | Exact pathwidth census of 27 known C4/C8-free cubic graphs |
 | [Elizalde–Rivera–Zhuang Conjecture 4.6 — big-descent log-concavity](erz-big-descent-log-concavity/README.md) | Awaiting verification | New all-order strict LC of the last open class via weighted Cassini single sign change, reverse TP2 and Newton; prior RR covers others. [Candidate](../results/records/erz-big-descent-log-concavity.md), two reviews and dependency/priority pending. |
 | [Elizalde–Rivera–Zhuang Problem 4.1 — big-descent bijections](erz-big-descent-bijections/README.md) | Awaiting verification | Explicit invertible map to binary trees preserving right edges and root-right correction, both formulas. [Candidate](../results/records/erz-big-descent-bijections.md), review and priority pending. |
+| [Cuong–Kien–Matsuoka–Truong — arithmetic pseudo-Frobenius determinantal conjecture](arithmetic-pseudo-frobenius-determinantal/README.md) | Open for research | All-dimensional common-divisor perfect Koszul pairing at every PF degree, local relation tensor decomposition and gluing/high-type reduction (A40; six Lean arithmetic checks). Exact genus-30 census: 14,396,338 semigroups; no type-bound or equality-endpoint violation. General n≥5 case open; independent reviews pending. |
