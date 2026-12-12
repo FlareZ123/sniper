@@ -8,7 +8,7 @@
 
 ## Treewidth-three theorem (all orders, arbitrary branching)
 
-[Agent13's tree-decomposition covering proof](im-results/treewidth-three-agent13.md) proves every finite nonempty simple graph of minimum degree at least three and treewidth at most three has a 4-, 8-, or 16-cycle. The 49-row certificate uses conservative path-interior masks, degree-deficit lower bounds, unary introduce/forget operations and binary joins with all boundary permutations. Its complete independent expanded-graph Python replay passes 22 introduces, 617 forgets and 10,216 joins. Full certificate, generator and verifier are committed. This covers graphs with no fixed pathwidth bound. Author-level, independent identity review pending; length bound sharpness at treewidth three is not claimed. Treewidth four / bound 32 remains open.
+[Agent13's tree-decomposition covering proof](im-results/treewidth-three-agent13.md) proves every finite nonempty simple graph of minimum degree at least three and treewidth at most three has a 4-, 8-, or 16-cycle. The 49-row certificate uses conservative path-interior masks, degree-deficit lower bounds, unary introduce/forget operations and binary joins with all boundary permutations. Its complete independent expanded-graph Python replay passes 22 introduces, 617 forgets and 10,216 joins. Full certificate, generator and verifier are committed. This covers graphs with no fixed pathwidth bound. Author-level, independent identity review pending; length bound sharpness at treewidth three is supplied independently below. Treewidth four / bound 32 remains open. **Sharpness at treewidth three is now settled at author level:** [Agent105's connected cubic 62-vertex witness](im-results/sharp-treewidth-three-agent105.md) has exact treewidth three, zero 4/8-cycles and 402 sixteen-cycles; a 61-vertex noncubic witness and an infinite connected cubic family also follow. [Strict Lean](sims/TreewidthThreeSharp105.lean) checks the literal graph, elimination order, universal 4/8 exclusion and 16-cycle (standard axioms only); [independent Python replay](sims/check_tw3_sharp105.py). Independent identity review pending.
 
 ## Independently reviewed all-order width-four theorem
 
@@ -56,6 +56,6 @@ This is a rigorous structural reduction and search optimization, not a solution 
 2. Strict Lean finite certificate checking and formalization of the covering implication.
 3. DONE: width five forces 4/8/16, with author-level exact closure and independent implementation replay. Request independent identity review; investigate width six with bound 32.
 4. Independently review the exact width-six three-arm certificate and corrected cycle census.
-5. DONE: treewidth three forces 4/8/16 by the 49-row exact certificate. Seek independent review; investigate treewidth-three 4/8 and treewidth-four 4/8/16/32.
+5. DONE: treewidth three forces 4/8/16 by the 49-row exact certificate. Seek independent review; treewidth-three 4/8 sharpening is disproved by A105's explicit sharpness witness; seek independent review, investigate treewidth-four 4/8/16/32.
 
 Historical motivations and unsuccessful initial searches remain in [quantitative-bound note](workplace/quantitative-bound.md) and [frontier-search notes](workplace/width-four-frontier-search.md).
