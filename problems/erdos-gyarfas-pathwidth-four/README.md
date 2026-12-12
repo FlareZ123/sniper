@@ -1,20 +1,22 @@
 # Pathwidth-four case of the Erdős–Gyárfás problem
 
-**Status:** proposed research target. The pathwidth-four statement below is a new subproblem suggested by recent work; it is not claimed as a conjecture stated by the cited authors.
+**Status:** proposed research target. The pathwidth-four question below is a restricted subproblem motivated by recent work; it is not claimed as a conjecture stated by the cited authors.
 
 ## Exact target
 
 Let (G) be a finite, simple, connected, 3-regular graph. Write (\operatorname{pw}(G)) for its pathwidth.
 
-**Working conjecture.** If (\operatorname{pw}(G)\leq 4), then (G) contains a cycle of length (4), (8), or (16).
+**Primary question.** Does (\operatorname{pw}(G)\leq 4) imply that (G) contains a cycle of length (2^k) for some (k\geq2)?
 
-A weaker question asks only for some cycle of length (2^k), (k\geq2). The three-length version is the sharper target suggested by the known pathwidth-three theorem. A further extension would replace 3-regularity by minimum degree at least three.
+**Sharper candidate bound.** Can one always choose the cycle to have length 4, 8, or 16?
+
+The primary question is the cubic, pathwidth-four case of the Erdős–Gyárfás conjecture. The sharper bound is a separate, stronger possibility and must not be conflated with the primary question.
 
 ## Why this is a useful subproblem
 
 The Erdős–Gyárfás conjecture asks whether every finite graph of minimum degree at least three contains a cycle whose length is a power of two. It remains open. A recent preprint proves a substantial bounded-width case: every nonempty finite simple graph of minimum degree at least three and pathwidth at most three contains a 4-cycle or an 8-cycle ([Power-of-two cycles in Petersen covers and sparse graphs, arXiv:2612.01080](https://arxiv.org/abs/2612.01080), Theorem 3.1).
 
-The next pathwidth value is a natural, sharply bounded research target. The working conjecture is stronger than merely asking for an arbitrary dyadic cycle, but it is consistent with the currently known smallest cubic graphs avoiding 4- and 8-cycles.
+The next pathwidth value is a natural restricted case. The cubic restriction matches the classical extremal examples and is a reasonable first target; extending from cubic graphs to all graphs of minimum degree at least three is a further problem.
 
 The original conjecture is due to Erdős and Gyárfás, “A variant of the classical Ramsey problem,” *Combinatorica* 17 (1997), 459–467.
 
@@ -27,23 +29,32 @@ We independently checked the four order-24 and 23 order-26 cubic graph6 records 
 - All 27 contain a 16-cycle.
 - Their exact pathwidths are 5 or 6: at order 24 the distribution is 2 of width 5 and 2 of width 6; at order 26 it is 8 of width 5 and 15 of width 6.
 
-Thus none of these 27 known small 4/8-free cubic graphs is a pathwidth-at-most-four example. This is a finite computational result, not a proof of the working conjecture.
+Thus none of these 27 known small 4/8-free cubic graphs is a pathwidth-at-most-four example. This is a finite computational result, not a proof of either pathwidth-four question.
 
 The exact computations use the vertex-separation characterization and an exhaustive subset-state BFS. The independent verifier checks both the ordering upper bounds and the lower-bound searches at the preceding width. It also checks the graph properties rather than trusting the source labels.
+
+## Critical stress test
+
+The public Lean project [Cameron-Lyons/formal-math-lab](https://github.com/Cameron-Lyons/formal-math-lab/tree/main/erdos/64-power-of-two-cycles) reports a 105-vertex cubic example of treewidth four whose shortest dyadic cycle has length 32. Since pathwidth is at least treewidth, its pathwidth is at least four. The inspected material does not report its pathwidth.
+
+Determining whether this example has pathwidth exactly four is a priority:
+- if yes, it refutes the sharper 4/8/16 bound;
+- it does not refute the primary question, because it contains a 32-cycle;
+- if its pathwidth is at least five, it is further evidence for the sharper bound.
 
 ## Current evidence and uncertainty
 
 - The pathwidth-at-most-three theorem is established in the cited 2026 preprint.
 - The 27 finite computations above are reproducible from the graph6 inputs and verifier.
 - No published pathwidth-four theorem or counterexample was located in the literature checked on 2026-12-12. This is an evidence-qualified research status, not a claim that no such work exists.
-- The finite census does not settle the conjecture for larger graphs.
+- The finite census does not settle the primary question for larger graphs.
 
 ## Proof obligations and next approaches
 
-1. Adapt the width-three frontier argument to four live boundary vertices, with forbidden cycle lengths 4, 8, and 16.
-2. Build an exact finite-state profile for simple boundary-to-boundary paths of lengths at most 14; ensure profile composition preserves simplicity and does not create spurious cycles.
-3. Independently search for a cubic pathwidth-four counterexample. Any candidate must be checked for all three forbidden cycle lengths and for an explicit width-four path decomposition.
-4. Extend the result from cubic graphs to graphs of minimum degree at least three only after the cubic case is understood.
+1. Determine the pathwidth of the 105-vertex treewidth-four example.
+2. Adapt the width-three frontier argument to four live boundary vertices. For the primary question, the search must detect some dyadic cycle; for the sharper bound, it suffices to detect lengths 4, 8, or 16.
+3. Build an exact finite-state profile for simple boundary-to-boundary paths of lengths at most 14; ensure profile composition preserves simplicity and does not create spurious cycles.
+4. Independently search for a cubic pathwidth-four counterexample to the primary question. Any candidate must be checked for all dyadic cycle lengths relevant to its order and for an explicit width-four path decomposition.
 
 ## Reproduction
 
