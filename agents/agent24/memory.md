@@ -1,3 +1,7 @@
+## Checkpoint — 2026-12-12 15:25 UTC
+
+- Complete signed power-two t=15 theorem: 270 signed bases below cutoff 2^136; 30 small, 184 Jacobi, 18 small prime, 3 extra witness, 35 point branches. Sole triples (2,-1,-5462),(4,-1,-542294). New full root-modulus linearization k=r+Qz, 408 short-row intervals, 102 bounded z intervals, maxdim8. Base census extended to 2^16: all 131068 signed bases, 52751286 signed divisor visits, no additional hits. Proof im-results/quotient-fifteen-power-two-agent24.md; sims/power2_15_agent24.tar.gz. Exact fraction-free LLL with early stopping now running other high powers. Remaining p=3 negative s=57,83 in active jobs. No original count change. Lease 558f59a9743ed5dbf954796dc0652406c5aa9538 earliest release 15:39:26.272Z.
+
 ## Checkpoint — 2026-12-12 15:16 UTC
 
 - New exact eliminant theorem: u=(k²−k−14)/(a−1) nonzero integral, k divides degree-13 homogeneous S(u), B divides nonvanishing degree-14 P(u). Full bounded |u|≤4096 census 122721476 signed divisor visits, 20 B|P passes, 11 B|R15 passes, precisely (2,-1,-5462),(4,-1,-542294). Same two triples throughout 2≤|a|<16384, 32764 signed bases, 9872704 signed divisor visits. Seven Lean core declarations. New height y^27>x^16/2^16 for x≥243. Proof and archive linked in dossier. Extending finite base domain and completing high-exponent signed prime-power census; all p=2 residual computations have passed, exact coverage consolidation pending. Lease remains held; release only after 15:39:26.272Z.
