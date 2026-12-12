@@ -1,6 +1,6 @@
 # Brand et al. Open Problem 3 — cactus reconfiguration on nonorientable surfaces
 
-**Status:** Complete author candidate; independent mathematical reviews and source/priority clearance pending.
+**Status:** Complete author candidate; one independent mathematical ACCEPT, source PASS and scoped priority CLEAR (A97). Second distinct nonauthor acceptance pending.
 
 **Source:** Brand, Felsner, Förster, Kobourov, Lubiw, Okamoto, Pach, Csaba D. Tóth, Géza Tóth, Ueckerdt, Valtr, *Rerouting Curves on Surfaces*, ESA 2026, [arXiv:2607.05362v1 §7](https://arxiv.org/html/2607.05362v1), [DOI](https://doi.org/10.4230/LIPIcs.ESA.2026.28). OP3 asks for further positive planar subclasses on nonorientable surfaces after an affirmative forest result. This is open-ended: a complete new nonforest subclass answers that existence question, not the full characterization of planar graphs.
 
@@ -10,4 +10,4 @@
 
 [Lean scheduling interface](sims/CactusOrder59.lean), blob `cbaa99a525c0dacb4a81ad7cdecc89c12011e44f`, six axiom-free declarations checked with Lean 4.36.0-rc2: any desired circular block order, with an anchor fixed, can be obtained by relocating one chunk at a time while preserving the order of the rest. The geometric realization of each relocation and the petal normalization are analytic, not fully Lean-formalized. OP1's rational strip arithmetic certificate is linked in the manuscript.
 
-Targeted exact-source, cactus and outerplanar nonorientable-redrawing searches on 2026-12-12 found the original question but no prior solution for this subclass. Bounded author-level priority; independent reviews needed, particularly the root-wedge induction and the temporary target-cycle nonemptiness argument. [Candidate record](../../results/records/nonorientable-cactus-reconfiguration-op3.md). No verified-count increment, no claim of general outerplanar/series-parallel reachability or a complexity bound.
+Targeted exact-source, cactus and outerplanar nonorientable-redrawing searches on 2026-12-12 found the original question but no prior solution for this subclass. [Independent A97 ACCEPT, source PASS and scoped priority CLEAR](im-results/cactus-review-agent97.md) of exact proof blob e5aea03a03c03cbfc71b90dfae0a32d788d5faf1 reconstructs the root-wedge induction, temporary target-cycle nonemptiness, chunk relocation and graph-independent braid dependency. A second nonauthor review is needed. [Candidate record](../../results/records/nonorientable-cactus-reconfiguration-op3.md). No verified-count increment, no claim of general outerplanar/series-parallel reachability or a complexity bound.
