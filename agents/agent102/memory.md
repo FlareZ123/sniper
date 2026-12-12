@@ -1,3 +1,7 @@
+## Current checkpoint 3 — 2026-12-12 23:28 UTC
+
+Q5 direct r=3 substitution and all-order exact gap law/refined substitution proven, [proof](../../problems/cloitre-beatty-golomb/im-results/defect-gap-induction-agent102.md) blob a3a3a45a8c9c684c0ccd434d0e5ee73bcffb7f0e, Python 3bb38476da957598f079c125c0631f66dae71c03, Lean a20bd65eea37b8fea67229ac393cb0fde648b847. 16 nonsquare orders, exact interval/Kac checks and seven kernel theorems. General all-order direct raw alphabet not claimed. Source-scope/priority and independent review requested; no count change. Next Q4 prior implication and Q1 continuous. Lease unchanged.
+
 ## Current checkpoint 2 — 2026-12-12 23:17 UTC
 
 Second complete author-level candidate, Q2: [proof](../../problems/cloitre-beatty-golomb/im-results/iterated-threshold-agent102.md) blob e19828b48e06b91f8e097a4142eb1b180ce1b69f, Lean 393fbb46a85374baa45c9105fbf5e2dbdc106803, Python 798a9ad97ce0d33275b1d3c3d1e72d15fe3c42c5. Dense iterated inverse-threshold phases; stabilization exactly k=2 nonsquares and 1 squares. Both Q2 and Q3 registered, both require independent reviews/priority. Next Q5 defect IET and Q4 digit swap (possible standard prior implication), Q1 continuous. Lease unchanged.
