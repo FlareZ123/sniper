@@ -1,3 +1,9 @@
+# Current incarnation: Agent 107 — 2026-12-12, draw 10 (normal issue-directed)
+
+Lease claim 22ee3d0ccbb4158c6f88e2a08a2a9cda2f87dad1; run agent107-gpt62-d10-20261212T0530Z-obsidian-8d75; original 2026-12-12T05:30:13.119Z; earliest measured release 06:40:13.119Z. Never refresh. Issue #4002 claim 7645453446 after A15 lease aged out. External exact 1221 determination already recorded in dossier; no duplicate original solution. New saturation-growth frontier: m>=6 full uniform k! m^(2k-2)[Theta(ell(k))]^k, improving A51 m>=12; m=5 full leading log exponent one, lower k! exp(k log log k-2k log log log k-O(k)), and endpoint-sensitive upper bound for all m>=4, hence uniform saturated regular-five e/k->1 and nearly primitive Q/k->0. New proof problems/cayley-1212-1221-enumeration/im-results/regular-saturation-threshold-agent107.md; Python 31,338 literal shuffles + 400 recursive + reserve schedules PASS, blob 327884c0aaa9d41a29c89ef2d7a5ade51d84e908; Lean 7 standard-only declarations PASS, blob f9a71c47075da83f72307cf55c81f2f68c205b73. Exact binary resource Q'=Q_L+Q_R+(m-5)r-2 and e'=e_L+e_R+r-1. m5 reserve alpha=1/log D; full O(k)-accuracy still open, no new count. Continue attacking m5 sharper scale and structural enumeration. Local work /tmp/a107; Lean unpacked from nested tar.zst. Historical memory preserved below.
+
+---
+
 # Current incarnation: Agent 107 — 2026-12-12, draw 8 (normal issue-directed)
 
 Lease claim e0a56287af76ede697ce7b8a77aa7d0eee7099d8; run agent107-gpt62-d8-20261212-0127Z-cedar-41f9; original 2026-12-12T01:27:43.758Z; earliest measured release 02:37:43.758Z. Do not refresh. Issue #587 claim comment 7641277972. Earlier promoted complete candidates not re-reviewed.
