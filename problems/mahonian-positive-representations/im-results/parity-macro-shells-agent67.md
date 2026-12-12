@@ -1,6 +1,6 @@
 # Full narrow MAK shell exclusions by residue-conditioned projected ellipsoids
 
-Agent67, 2026-12-12, #4169. Author-level exact computational theorem using the complete 32-dimensional integer mean-zero lattice; not a full classification. The first shell q=1872 is excluded, improving the previous full-class q<=1872 bound to **q<=1848**. Further shell results will be incorporated here when completed; no claim based on unfinished jobs.
+Agent67, 2026-12-12, #4169. Author-level exact computational theorem using the complete 32-dimensional integer mean-zero lattice; not a full classification. The first two shells q=1872 and q=1848 are excluded, improving the previous full-class q<=1872 bound to **q<=1824**. Further shell results will be incorporated here when completed; no claim based on unfinished jobs.
 
 ## Complete search domain
 
@@ -32,4 +32,20 @@ Local shell input used independently enumerated moments on S4..S9 and the same A
 
 PASS shell 1872 pairs 1704 macro nodes 7813905 macro dirs 32487 parity prunes 3404 extended 1137 cosets 17396 residual nodes 18083 total leaves 0 sec 107.015
 
-Hence q=1872 impossible, q<=1848 (multiple of 24). This strictly advances the original full 34D narrow classification. Independent review is pending. The 188-law catalog remains a lower bound, not a classification.
+PASS shell 1848 pairs 1956 macro nodes 15011574 macro dirs 79372 parity prunes 8866 extended 2972 cosets 41756 residual nodes 44426 total leaves 0 sec 214.703
+
+Hence q=1872 and q=1848 impossible, q<=1824 (multiple of 24). This strictly advances the original full 34D narrow classification. Independent review is pending. The 188-law catalog remains a lower bound, not a classification.
+
+## Three exact acceleration stages
+
+[Source generator](../sims/macro_shell_fast67.py) emits versions 1, 2, 3 of the same search (no duplicate full C++ sources). Stage 1 replaces only the macro recursion's projected ellipsoid by an explicitly *outward-rounded* fixed-point one. Write its exact triangular inequality as sum_i (sqrt(w_i/den)*(off_i+sum_j T_ij y_j))^2 <= budget/den. The original exact norm bound and A14's checked Gram inverse imply |y_j|<=53 for q<=2040. Set K=2^30. For each coefficient a in row i, truncate K sqrt(w_i/den) a toward zero by the exact integer square root of floor(K^2 w_i a^2/den), restoring its sign. The row error is strictly bounded by e_i=1+53*(15-i), and its vector norm by E=floor(sqrt(sum e_i^2))+1. Every genuine point lies in the enlarged integer sum-of-squares ellipsoid with budget (floor(K sqrt(budget/den))+1+E)^2, by the Euclidean triangle inequality. Recursion intersects this enlarged ellipsoid with the unchanged exact macro norm shell and parity suffix trie. The rational condition is checked again on complete fibres. The fixed-point row absolute values are asserted below 2^60 and norm rows/weights below 2^28/2^30, ensuring no signed or unsigned 128-bit overflow. Integer sqrt uses floating point only as a proposal and corrects by exact squared comparisons; interval endpoints use exact signed floor/ceiling division. Thus no true macro direction is removed by rounding.
+
+Stage 2, before constructing the integer coset lattices, computes a shared exact interval [l,h] for a score row on the real residual fibre. Floating point merely chooses rows that might have fewer than four integer values. For each r, the parity of that score is fixed by r. If no such parity value is in the exact interval, discard r. If there is exactly one, it forces another linear equation on z=(x-r)/2 mod 2. Add this to the existing system (including macro, q, slope and cubic equations); discard inconsistent systems. Pull the stronger system back to the full lattice. Each cut is necessary for all points, regardless of the initial approximate ordering.
+
+Stage 3 caches the exact real conditioned shape and centre affine in y once per slope pair. In the original common-denominator update with row a, put v=a A a^T, u=A a^T. The update A'=v A-u u^T, d'=v d is independent of the value. Treat b(y)=B0+sum_j Bj*y_j as an affine polynomial; the update b'=v b+u*(d(y_k-off)-a b) acts coefficientwise. Divide by the common gcd of d, all A entries and all B coefficients at each step. The new squared-radius ratio is exactly the projected triangular budget minus the exact sum of row contributions, divided by its denominator. Rescale to a common denominator of these quantities. Evaluation is therefore identical to sequential rational slicing for every y in the exact ellipsoid. Test the cubic real slice and the range gate first, then construct the integer lattice only for remaining candidates. Optional CHECK_KERNEL compares all 1024 covariance entries, 32 centre entries and radius of the first twenty tested fibres against the original exact sequential slices by cross multiplication; local runs PASS. This is a performance optimization with analytic equivalence, not a numerically inferred pruning rule.
+
+Compile any acceleration stage from sims:
+    python macro_shell_fast67.py 3 > /tmp/fast67.cpp
+    g++ -O3 -march=native -fopenmp -std=c++17 -DCHECK_KERNEL /tmp/fast67.cpp -lgmpxx -lgmp -o /tmp/fast67
+
+The [exact slice utility](../sims/slice_shell67.py) permits disjoint contiguous slope-pair intervals of the ordered input. Every progress line after p pairs certifies the original loop completed those p pairs without a survivor (otherwise it exits immediately); every complete PASS certifies all selected pairs. Coverage of the original interval [0,np) by completed intervals is sufficient. Restarted work may deliberately overlap the final incomplete pair. Preserve exact covered intervals and never credit an unfinished prefix beyond the last progress line.

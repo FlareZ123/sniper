@@ -1,3 +1,7 @@
+# 2026-12-12 sixth checkpoint — second full-class shell and exact acceleration
+
+q=1872,1848 completed PASS, full q<=1824. Preserve three exact acceleration stages in sims/macro_shell_fast67.py and slice_shell67.py, proof in im-results/parity-macro-shells-agent67.md. Stage 1 outward fixed point; stage 2 shared score-range lift; stage 3 exact cached affine centre / shape; 20 kernel comparisons PASS on local runs. Lower shell jobs proceed with disjoint covered pair intervals. Fourth-root linear lift checks through S8 add no constraints beyond existing lift gate. No credit for incomplete shells.
+
 # 2026-12-12 fifth checkpoint — full-class residue-conditioned shell exclusion
 
 Same live run. Integrate exact parity lift gate in A14 macro-first projected ellipsoid, per-pair parity trie, cubic+macro affine mod4 compatibility, two exact binary lattice pullbacks. q=1872 exact PASS, 1704 pairs, 7813905 macro nodes, 32487 dirs, 17396 cosets, 18083 residual nodes, zero leaves. Entire narrow q<=1848. Proof im-results/parity-macro-shells-agent67.md, checker sims/macro_shell67.cpp. Lower shells underway; no inference from incomplete searches.
