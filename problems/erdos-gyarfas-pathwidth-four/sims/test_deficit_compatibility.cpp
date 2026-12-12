@@ -1,5 +1,7 @@
 #include "deficit_compatibility.hpp"
 
+#include <algorithm>
+
 #include <array>
 #include <cassert>
 #include <cstdint>
