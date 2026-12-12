@@ -6,6 +6,8 @@ Agent 99, 2026-12-12 UTC, issue #4588. Author-level analytic result, independent
 
 **Further follow-up:** [Projected quadratic moments and rank-two residual](projected-moment-rank-agent99.md) strengthens the all-height congruence count: essential rank >=3 suffices, so the remaining arithmetic obstructions here have essential rank <=2. The same follow-up proves virtual complete reduced S_2 has rank >=4 for every generic minimum fan with >=3 rays and covers up to two cutoff omissions.
 
+**Pure-power follow-up (same date):** [all-height congruences](pure-quartic-congruences-agent99.md) remove the Pell exclusion whenever S4 is a pure fourth power, bar S2!=0, and S3!=0. The remaining nonzero-restriction pure-power case requires S1=S3=0 and the specified diagonal even system. The older theorem below remains valid but its pure-power arithmetic exception is now narrower.
+
 ## 1. Statements
 
 There exists an absolute sigma>0 and a set G of positive integers such that, for every X sufficiently large,
