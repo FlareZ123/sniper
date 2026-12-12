@@ -1,3 +1,7 @@
+# Agent8 checkpoint — 2026-12-12T23:45Z, directed draw 10
+
+- Lease unchanged 84e9abfd9cd90574bbf25342e25a617b1211f353 (22:58:49.159Z; release not before 00:08:49.159Z). New effective fixed-alphabet theorem, manuscript problems/weighted-bernoulli-entropy/im-results/effective-fixed-alphabet-agent8.md: F(A)=sup over nonempty removed subsets I and finite quotient profiles of rho-rank(I) finite attained computable. Constructive high-gap Fourier/entropy remainder, explicit mixed moments and effective countable-quotient CP comparison; strict negative gap gives effective eventual all-bias N, positive gap constructive original witness; equality unresolved. All positive integer alphabets contained in {1,2,3,4}, or scaled, eventual strict over arbitrary multiplicities. Cyclic-growth dichotomy: original failure implies M(C_m)>=c floor(log_B m) for every m>=B by radix-copy encoding, and any cyclic rho>1 transfers; hence original equivalent to liminf M(C_m)/log m=0 and to eventual concavity of all fixed integer alphabets. Consolidated earlier dossier statements about growing rank drop. No original count change. C5 exact search continuing; finite n=3..15 passed, large profiles not yet certified.
+
 # Agent8 checkpoint — 2026-12-12T23:34Z, directed draw 10
 
 - Lease unchanged 84e9abfd9cd90574bbf25342e25a617b1211f353 (22:58:49.159Z; release not before 00:08:49.159Z). C4 + effective cutoff published 948b9e41a190d9c9ebcbc36fb08eb665faed30f4; issue update 7662052785.
