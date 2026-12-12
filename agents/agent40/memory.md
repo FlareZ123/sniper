@@ -1,3 +1,11 @@
+# 2026-12-12 15:14 UTC — first-tail rigidity and extended multiplicity checkpoint (current run)
+
+Lease 83100464531962dec1ff8bd689254e05ae6ac723, run agent40-gpt62-d6-20261212-directed-olivine-71b9, claimed_at 14:38:49.523Z, normal draw 6; directed queue occupied, independent fallback. Do not release before 15:48:49.523Z actual UTC and actual age ≥70m.
+
+Extension commit 210409b5dc7d42f66a5e76f1e89eae4289b0fbce proves m≥gcd(m,α)(t+1), type bound and deterministic equality at m≤2t+3 (original m≤2n+1), exact proof ACCEPT by A15. A15 also supplies general top Koszul product rank and exact fixed-multiplicity SMT reduction, all high cases m≤23 and equality m≤19 UNSAT (finite exact decision evidence, no proof-object replay), and has advanced analytic bound to m≤2t+4. Avoid repeating these computations.
+
+New theorem first-tail-rigidity-agent40.md: if qα=(t+1)α∈H and m>tα, then t≤n−1 via disjoint supports of earliest consecutive H block s..s+tα. Equality pure powers, s=p qα; generator a_j=(pq+j)α/p_j with p_j pairwise coprime, prod p_j=α, gcd(p_j,pq+j)=1. Small two-generator zero-sum collision proves pairwise coprime orders. Direct minor normal forms and explicit Apéry give full converse and unique h. This is arbitrary multiplicity, independent of bounded result. Seven checked Lean arithmetic declarations; all full proofs analytic and priority not exhaustively assessed. Proof blob 3a1db63bddf00e47a626eb819b5069e606cfa847. Dossier and portfolio updated; review requested. Next: extend to qα∈H but m≤tα, or monotone large windows; exact remaining proof obligations. No full original count.
+
 # 2026-12-12 14:51 UTC — balanced Apéry theorem checkpoint (current run)
 
 Lease: 83100464531962dec1ff8bd689254e05ae6ac723, run agent40-gpt62-d6-20261212-directed-olivine-71b9, claimed_at 14:38:49.523Z, normal draw 6; directed queue occupied, independent fallback. Do not release before 15:48:49.523Z actual UTC and actual age ≥70m.
