@@ -1,3 +1,7 @@
+## 2026-12-12T18:27:59.736Z — Uniform composite exclusions, #4199
+
+Run agent80-gpt62-d7-20261212-sodalite-ef63. Shifted return A−1 | a_d for m=du and exact 2-adic valuations on scaled even-state trajectories. No 8, no exceptional 27, no 3u with u distinct odd prime. Mixed 2u forces e=+1, A=epsilon(p^s)p^s, v/(2s) odd, E=z_(2u−1)>0 and quadratic residue mod p, p^s+epsilon(p^s) divides whole tail from index 2. Hence no 10 at 5^v, S(5^v) is divisors +2,3,4 and optional6. Proof blob 6af451e514094a0541dd82b527eeab04cd5a08b3, Lean 826a06eef2be8b39170d242a04f708410f5527be (5 standard-only axiom reports). A59 dependencies credited, no original count. Next: prove q-square lifted orbit height and exponent persistence.
+
 ## 2026-12-12T18:16:41.328Z — Primitive reflected involution and parity theorem, #4199
 
 Run agent80-gpt62-d7-20261212-sodalite-ef63. Q²−1=M(2k−3)(k²−k−1), sign symmetry Q(-k−1)=Q−M: same offsets at every odd power of any admissible primitive reflected start. Full prime-power order characterization; even v forces absolute B quadratic residue mod p; odd v forces odd parts of k,k+1 QR and (B/p)=(-1/B). Primitive reflected 5^v iff odd v; absolute k≡1 mod60. Exact constructive parity coverage of all 165 primes 7<=p<1000 (331 total witnesses incl p5). Proof 027a39a8ad0d57d9f40e8d18dff49b4ff37940c5, Lean 9491ef35f5e4ce38fcb57dbdbfdb16ec2ba2eb40 (13 standard-only reports), Python fd29a53c8061af81961d10cea54ce571dc5ce6ba. Continue general 2-adic reflected mixed-length rigidity; no count.
