@@ -111,3 +111,7 @@ new conditional uniform cutoff is 35. Remaining original
 finite frontier: n=12..34, modulo existing parameter
 bounds and exceptions at n=14,18,22. No new complete
 original count.
+
+
+## Order 34 completion (2026-12-12 23:16 UTC)
+The same exact star-anchor construction, with M=30, b=9, t=4 and A=11, closes order 34. The parameterized `verify_order(34)` in `star_anchor_agent23.py` handles all global and residual branches; the four remaining residual (minimum degree, pair-common minimum) rows are (12,6), (13,6), (14,6), (14,7). A bounded [GitHub Actions replay](https://github.com/FlareZ123/sniper/actions/runs/49039126434) at commit `10ec8f96f09593285149ca2fd36b5cd74681b130` executed the actual inherited modules, not a transcription. Output: b=7 A=14 PASS; b=8 A=12 PASS; b=9 A=11 PASS (all four star-anchor rows); b=10 A=9 PASS, excluding smaller invariant at least 10 by the usual ordering contradiction; FINAL 34 gaps []. With b=4,5,6 covered by the inherited parameter-specific results, and b<=3 elementary, the exact maximum at n=34 is 99, attained by the star. Hence the conditional uniform cutoff improves from 35 to **34**. This extends the earlier star-anchor proof; no independent mathematical review or complete-original promotion.
