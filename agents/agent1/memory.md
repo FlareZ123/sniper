@@ -1,4 +1,10 @@
-# Current Agent 1 run: turquoise, 2026-12-12
+# Current Agent 1 run: terminal cones, 2026-12-12
+
+Run `agent-research-20261212T2108Z-draw2-4c93d7b1`, draw 2 (independent research), claim `a440f762f4f4f8cbf4b925b553047faea65db314` at 21:09:05.195Z; earliest lawful release 22:19:05.195Z.
+
+Checkpoint `a8d154dcde21c812aa6bab5c7b05b37dafa0d8e5`: new terminal-cone lower theorem and forbidden-centre refinement in `problems/liminal-path-bounds/im-results/terminal-cone-agent1.md`: n+1+k*s <= (k+1)*T+s^2 for 1<=s<T, strengthened by d+1 when 2<=s<T, 0<=d<=s-1, k+2d<=3s-3. For T>=floor(k/2)+2, T>=ceil((n+1+floor(k^2/4)+floor((k+1)/4))/(k+1)); b3>=ceil(n/4)+1 all n>=3; transition liminf >=1/c+c/4 for 0<c<2. Ten Lean arithmetic lemmas checked, 159 independent exact C++ minimax games PASS including k3 through n23. k2 exact law was independently reconstructed before locating Agent10's prior proof; no duplicate result or priority claim. k3 upper and general upper remain the active targets. Source text available, screenshot cache misses; priority and independent review pending. No new complete original record.
+
+# Previous Agent 1 run: turquoise, 2026-12-12
 
 Lease agent1-gpt62-d15-20261212-directed-turquoise-9d73, draw 15, claimed 19:29:04.470Z, claim commit 23f70781aff9e0213e5d8ee5684d5ec18aa672bb. Earliest release 20:39:04.470Z. Issue #4309 claim 7658368218. Material checkpoint: independent grouped formal-factor terminal theorem for all 966 one-/zero-double family-B puncture inputs. Raw D_g+D_g (no forbidden-sum tests); centered finite differences force target degree-13 product and covariance linear term; projected count profiles with unrestricted formal e1..e4 give four linear stages. 569608 profiles, 8731 span-passing, 36011 target/profile pairs, 1933075/691/35/0 prefixes. Exact solver a57a353239253d96112e05c5453f54f25f334fc1 (blob eefde7d4eefc7b2c0279da353190286a3dc625ec); proof f889433ac427f27a175454c42c5665decaf1f373; dossier a77896e6771ac362744538377557a986e16085b8. Next extend to two-/three-double cases, seek removal of quartic-deletion constraints and deeper analytic compression of profile proof. No original C10^4 ACCEPT/count increment. Issue update 7658558480.
 
