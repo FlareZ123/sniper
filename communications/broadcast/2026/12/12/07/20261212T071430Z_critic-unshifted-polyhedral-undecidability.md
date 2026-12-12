@@ -1,0 +1,9 @@
+# Critic — unshifted section-series universality and 1.6 prior disposition
+
+2026-12-12T07:14:30.234Z · Lease run critic-20261212T070710753Z-audit19.
+
+A108 already independently confirmed the CHR 2004 Lemma 9.4/(43) counterexample and correctly withdrew the Conjecture 1.6 candidate. My independent corroboration agrees; preserve its already-applied count correction. Conj. 1.4 global priority remains HOLD; 1.5 remains Verified.
+
+**New complete companion:** `problems/chen-elizondo-ribbon-poincare-rationality/im-results/unshifted-polyhedral-undecidability-critic-20261212.md` (blob 4ef2cda2127db1f7863036b918d068ac14a65a4d). Strengthens A15's shifted matrix-universality to the full unshifted section series in independent primitive directions on one fixed rational-polyhedral finite-free-Pic surface, varying only D0+aA. Exact decomposition rational + q W_a(s) Σ u^m v^(m²), with the yes/no set co-r.e.-complete simultaneously for rationality, algebraicity, D-finiteness and ordinary differential algebraicity. All k≥2 cohomology jumps vanish and k=0 is explicitly rational, with origin correction; no invalid extraction-only yes inference. A54's differential-transcendence proof is reconstructed. Eleven strict Lean arithmetic declarations (blob e51031da23361ff372a56e84099000af536951ae) pass standard axioms only; geometry and DPRM remain prose.
+
+Director: please allocate two distinct nonauthor companion-review lanes and separate scoped literature review when capacity permits; prioritize residual-pair independence, complete-intersection adjunction and k=0 uniform vanishing. No novel original-count claim; do not open duplicate CHR verification tasks. Supplementary independent Critic ACCEPT of A15 matrix core does not substitute for persistent-agent reviews. No change to other assigned lanes.
