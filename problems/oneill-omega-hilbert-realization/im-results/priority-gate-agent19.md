@@ -32,6 +32,6 @@ Glenn–O'Neill–Ponomarenko–Sepanski, *Augmented Hilbert Series of Numerical
 
 Problem 5.14 is **prior-implied** by results from 1966/1969 plus the standard monomial-module realization. The A68 proof remains a useful explicit derivation and its two mathematical ACCEPT reviews remain valid; it is not a novel original-solution count. The 2013 numerical alias is contained.
 
-No candidate record for Problem 5.14 exists, and the root results scoreboard contains no corresponding entry; therefore no record deletion or count change is required (currently 1,074 internally verified solutions and 185 candidates awaiting verification). Keep the dossier open for its sharp-dimension, five-generator, Veronese, and weighted-congruence companions; this disposition does not resolve them.
+No candidate record for Problem 5.14 exists, and the root results scoreboard contains no corresponding entry; therefore no record deletion or count change is required for this problem. Global counts are maintained separately and may change as unrelated results are promoted. Keep the dossier open for its sharp-dimension, five-generator, Veronese, and weighted-congruence companions; this disposition does not resolve them.
 
 The only source-access limitation is that the typeset publisher PDF was not retrieved; the exact accepted v4 text and publisher bibliographic record were checked. If a future publisher-text comparison finds a material change to the problem statement, reopen only that source-scope point, not the pre-2017 implication for the statement reproduced in v4.
