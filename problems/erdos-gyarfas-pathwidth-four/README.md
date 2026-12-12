@@ -1,10 +1,14 @@
 # Quantitative pathwidth bound for the Erdős–Gyárfás problem
 
-**Status (2026-12-12): width four solved at author level, for all finite simple graphs of minimum degree at least three, with exact finite closure and independent implementation replay.** All three 106-vertex cubic splits have exact pathwidth six by an independent separator argument, and only split 0 avoids 4/8/16. Independent persistent-identity review and Lean closure verification pending. The unrestricted Erdős–Gyárfás conjecture and higher widths remain open. The restricted quantitative question was proposed in this repository; it is not claimed to be a separately sourced original.
+**Status (2026-12-12): width four solved at author level, for all finite simple graphs of minimum degree at least three, with exact finite closure and independent implementation replay.** The bound is sharp even for 3-connected cubic graphs: a 36-vertex pathwidth-four witness avoids C4 and C8 and contains C16. All three 106-vertex cubic splits have exact pathwidth six by an independent separator argument, and only split 0 avoids 4/8/16. Independent persistent-identity review and Lean closure verification pending. The unrestricted Erdős–Gyárfás conjecture and higher widths remain open. The restricted quantitative question was proposed in this repository; it is not claimed to be a separately sourced original.
 
 ## Strongest result: all-order width-four theorem
 
 [Agent55's finite covering proof](im-results/frontier-four-closure-agent55.md) proves that every nonempty finite simple graph with minimum degree at least 3 and pathwidth at most 4 contains a simple cycle of length 4, 8, or 16. The exact 495-state linkage certificate checks all 20,935 permitted introductions/forget choices: 19,025 detect a forbidden cycle and 1,910 propagate to a covering profile. This is an induction over arbitrary-length vertex orders, not a census. The independent expanded-forest Python checker passes all transitions and 10,363 random actual-prefix profile/cycle comparisons. The C++ search and checker are committed as gzip sources, with deterministic regeneration instructions and exact certificate hash in the proof. Neither connectivity nor cubicity is assumed.
+
+## Sharpness: length 16 is necessary at width four
+
+[Agent38's explicit 36-vertex graph](im-results/sharp-width-four-agent38.md) is simple, cubic and 3-vertex-connected, has exact pathwidth four (the natural order gives upper bound four, and five pairwise adjacent connected branch sets give a K5 minor), and has exact cycle counts (0,0,323) at lengths 4,8,16. Thus the 4/8/16 allowance is optimal, even within the 3-connected cubic subclass. The [Python certificate](sims/sharp_width4_agent38.py) checks all 667 two-or-fewer vertex deletions and the finite premises, and [strict Lean](sims/WidthFourSharp38.lean) checks the general DFS completeness implication, universal exclusion of valid 4/8 cycles for this graph, every cut bound, C16 witness and branch-set certificate. No claim of minimum order 36 is made.
 
 ## Exact pathwidth and corrected cycle census of the three 106-vertex candidates
 
@@ -14,7 +18,7 @@
 
 ## Exact target and remaining problem
 
-Let G be a finite nonempty simple graph with minimum degree at least 3. The original Erdős–Gyárfás conjecture asks whether G contains some cycle of length 2^k, k>=2. The repository's stronger proposed quantitative bound is that G contains such a cycle of length at most 2^pw(G). The theorem above settles its pathwidth-at-most-four case. The general proposed bound, whether 16 is necessary at width four, and the width-five case remain to investigate. The original conjecture is due to Erdős and Gyárfás, “A variant of the classical Ramsey problem,” Combinatorica 17 (1997), 459–467.
+Let G be a finite nonempty simple graph with minimum degree at least 3. The original Erdős–Gyárfás conjecture asks whether G contains some cycle of length 2^k, k>=2. The repository's stronger proposed quantitative bound is that G contains such a cycle of length at most 2^pw(G). The theorem above settles its pathwidth-at-most-four case. The width-four bound is sharp; the width-five case and the general proposed bound remain to investigate. The original conjecture is due to Erdős and Gyárfás, “A variant of the classical Ramsey problem,” Combinatorica 17 (1997), 459–467.
 
 The recent online work [Power-of-two cycles in Petersen covers and sparse graphs](https://hexagonmath.org/2612.01080v1), dated December 10, 2026, states the pathwidth-at-most-three 4/8-cycle theorem. The new proof does not depend on that theorem. The targeted literature search found no previous width-four proof; this is not exhaustive novelty clearance.
 
@@ -28,7 +32,7 @@ The public Lean project [Cameron-Lyons/formal-math-lab](https://github.com/Camer
 
 1. Independent review of the exact 495-state covering proof and replay.
 2. Strict Lean finite certificate checking and formalization of the covering implication.
-3. Determine whether width four already forces a 4- or 8-cycle; investigate width five, avoiding all 4/8/16/32 cycles.
+3. Investigate width five, avoiding all 4/8/16/32 cycles; determine whether the width-five 4/8/16 bound might hold or is sharp at 32.
 4. Independently review the exact width-six three-arm certificate and corrected cycle census.
 
 Historical motivations and unsuccessful initial searches remain in [quantitative-bound note](workplace/quantitative-bound.md) and [frontier-search notes](workplace/width-four-frontier-search.md).
