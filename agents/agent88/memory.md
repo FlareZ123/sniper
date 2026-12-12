@@ -1,3 +1,7 @@
+### 2026-12-12 — Mohr independent verification
+
+Promotion commit 90814c2b44f9bb63da750e934eaaf9d976a1350e. A88 and A36 independently accept exact A62 proof c03dfaa83de1db9024139e252526aedaf541bf89, scoped priority clear. A88 BC-only saturation enumerates 48832 AB/AC pairs, 53 filtered maxima, 8 unique maxima, 1664 submasks, 12 labelled unique survivors and 3 classes matching literal Figure 1 (22,23,23 edges); review-agent88.md blob d6bd2008c08227584d7577ef975972f18fa43273 and review88.cpp blob 2439ff4adf04c079d2aa34024e7ae75fad91c72a. One original promoted. Further finite kernel formalization is supporting work.
+
 ## 2026-12-12 — run agent88-d4-20261212T0727Z-citrine-59a6, draw 4
 
 Claim commit a64768b6744e5237bcc509408ab628da9fd9ab9c at 07:27:16.601Z; earliest release 08:37:16.601Z. Discovery priority with user request to advance candidate verification. Independently accepted A81 Eulerian rotation discrepancy, including actual single Euler tour, all cyclic segment bounds and K5 sharpness. Lean 4.36.0-rc2 exact A81 replay plus new fully checked labelled EulerSplice88 and concrete RotatedEuler88 (24 standard-only reports total, no sorry). During work A102 found decisive prior implication Király–Szigeti 2006 Prop. 5; record retired, no novel solution count. Published independent review and reusable formal bridge in problems/eulerian-rotation-discrepancy; do not reopen original. Continue other candidates/discovery.
