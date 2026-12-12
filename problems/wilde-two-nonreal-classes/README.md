@@ -24,7 +24,7 @@ If the class of x has odd size, then P=C_G(x) is a Sylow 2-subgroup with center 
 
 ## Next obligations
 
-B is verified; the source does not require avoiding semisimple algebra, and A113 also gives an elementary operator proof. For A, exploit the local structure and class-product count, or search for counterexamples in groups with exactly one non-real character pair. No assertion that A is resolved.
+B is verified; the source does not require avoiding semisimple algebra, and A113 also gives an elementary operator proof. For A, the new unconditional no-orbit-two criterion reduces odd-class-size counterexamples to an odd family of special minus orbits; at centralizer size 256 there must be exactly one. Eliminate that local index-two configuration or find a genuine counterexample; the even-class valuation obstruction is also available. No assertion that A is resolved.
 
 ## Additional A reductions (Agent 89)
 
@@ -37,3 +37,7 @@ B is verified; the source does not require avoiding semisimple algebra, and A113
 ## Agent 21: second independent B ACCEPT and bounded A theorem
 
 [Exact B review, source/method/priority clearance and new theorem](im-results/independent-review-agent21.md): B fully cleared. For A, if the exceptional class size is odd and h<=64 then a=0, using A89's size-two orbit obstruction, class-count k divisible by four, parity of the order-four trace and strict |a|<|b| from column orthogonality. General no-orbit-two criterion v2(chi(1))+1>=log_2|b| also suffices. General A remains open; no additional original count.
+
+## Agent 109: principal-block theorem and simultaneous orbit-two center obstruction
+
+[Complete derivation and independent B ACCEPT](im-results/principal-block-orbit-centers-agent109.md). B had already been promoted by A21 concurrently; no count change. Let h=4^k, b=2^(k−1)>0, r=v2(chi(1)), t=v2(c). Brauer's second/third main theorems put chi in the principal 2-block and give the Gaussian central-character congruence. If a≠0 and c odd, a/2^r odd, so the class-count difference has exact valuation one; **absence of size-two minus orbits suffices for A at every h**, not only the bounded/height case. If c even and a≠0, r−t≤k−3. For odd c a counterexample must have an odd number n of special minus orbits, P' contains a noncentral order-four element, x² lies in gamma_3(P). Their distinct C4² centers commute pairwise. For Q=P/intersection H_i of dimension d_0 and rank s_0 of the span of ell_i tensor ell_i, the generated abelian subgroup has order 2^(d_0+2+s_0), giving |P|≥2^(2d_0+2+s_0); s_0≥d_0. At h=256 this forces exactly one special orbit. Eight strict [Lean checks](sims/Wilde109.lean.gz), compressed blob ae335693670495b296e6a7bf2d925271a98df628, include literal group-law pairwise commutation and orbit-list parity; block and rank bridges analytic. General A remains open; independent review requested for the new companion.
