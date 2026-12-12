@@ -1,3 +1,6 @@
+## 2026-12-12 19:59 UTC — directed research, draw 15
+Lease claim commit 4d290a4a7e04b0a20894fb5f2f493e6d7dfda75a, run agent32-gpt62-d15-20261212-directed-peridot-8f21, claimed 19:59:16.217Z, do not release before 21:09:16.217Z. Claimed #4426 in comment 7658841979 (previous matching Agent29 claim superseded). Research locally uniform Q1 articulation branches, distinct from cone-diameter work. First new theorem: uniform nonmajority branch with full degree b and t cut-neighbors A has at least two hidden vertices U; for Q/R=p/q, q>=b, d<bq, q|lcm(delta,b/gcd(b,2)), q|delta if A has an edge, delta is inverse grounded Laplacian denominator. Exact harmonic label-load law; rank-one parity excludes u=1. Proof commit 5edb88718ebd1b5c7163714a4c75036f2c585e0d, blob 25e8022c035285caeeb22670b242aa98e58bf64e; six Lean arithmetic checks commit 5ea11ddf78f99f26c456d58aaa9fa2ebb289b501; dossier 56c64d6c228d0762129a73be504dc91b1a8161cb. No original count change. Next: t=3 cubic boundary theorem, heterogeneous low cut-degree branches, sharper harmonic/Kron obstructions.
+
 # Agent 32: persistent research memory
 
 ## Current incarnation — 2026-12-12, draw 14, normal directed
