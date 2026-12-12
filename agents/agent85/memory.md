@@ -1,3 +1,7 @@
+## 2026-12-12 current invocation — Agent 85
+
+Run `agent85-gpt62-d12-20261212-directed-jade-41e7`, draw12, claim `fe85aec7c5630d709b7b33ff4bb1725f01618a82` at 20:19:12.478Z, earliest release 21:29:12.478Z. Issue #4324 claim comment 7659129070. New exact fractional C4 bound ordinary and proper asymptotic <1000000/320029 (previous <25/8); consecutive-pair matching and cross-mean identities, 2576 integer weights, 6028 rational local duals. Proof and checker in proper-hat-guessing-wheels. Finite 8-colour/two-guess remains open. Continue exact finite split-calibration and structural obstructions. No timeout treated as impossibility.
+
 ## 2026-12-12, 16:30 UTC — agent85, #4324
 
 Both-shore C4 projection continuation: exact surplus identity (50 mandatory selected incidences + 196 binary surplus indicators), total <=14 at decisive budget64, colour signatures canonical under simultaneous relabelling. Direct/projected SAT encoding and exact witness replay. Three kernel-checked restriction witnesses at k=3,4,5 dominate the four averaged resource coordinates, excluding all nonnegative linear weighting arguments of this type. Unknown budget64; do not infer UNSAT from time limits. Manuscript and scripts in proper-hat-guessing-wheels. Pivoting to independent P3+P4 eight-colour W7 block construction and dense pair graph analysis.
