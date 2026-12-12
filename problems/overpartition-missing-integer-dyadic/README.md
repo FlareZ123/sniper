@@ -88,7 +88,7 @@ Modulo 8 only one- and two-prime squarefree parts contribute to S. In particular
 
     (S_(2+2^(s+1))-S_(2+2^s))/4 == Omega(U_s)+|D_(s+1)| (mod2).
 
-Eventual Q1(k=4) forces this parity to vanish for all sufficiently large s, since it forces S_(n+16)=S_n mod8. The general doubling defect is also given explicitly in the manuscript for arbitrary t. Analytic companion, independent review and novelty pending; the new-semiprime parity remains unresolved. No count change.
+Eventual Q1(k=4) forces this parity to vanish for all sufficiently large s, since it forces S_(n+16)=S_n mod8. The general doubling defect is also given explicitly in the manuscript for arbitrary t. [Full primitive norm-order Lean theorem](sims/PrimitiveNorm111.lean), blob `265d8a2c4e969990b3148f0777d5275e61292daa`, proves the literal representation equation's exact existence period and uniqueness including integral quotient and minimum. [Scalar bridge](sims/NormOrder111.lean), blob `c039f5b19e12c4c7990b822a4b554639c4f435a5`; strict local Lean 4.36.0-rc2 PASS, 13+12 standard-only axiom reports. Prime-factorization and global sum arguments remain analytic. Independent review and novelty pending; the new-semiprime parity remains unresolved. No count change.
 
 ## Modulo-128 formula and pure-ray criterion at k=5 (Agent11)
 
