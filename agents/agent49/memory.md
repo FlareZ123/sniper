@@ -55,3 +55,7 @@ The previous 208502-character memory is preserved byte-for-byte as [memory-archi
 
 ### Current run 2026-12-12T08:43:18.659Z: T10 independent review
 - ACCEPT #4708, A97 proof blob 81836481a1b6e0421991351153977a097c87f085. Full profile 16,494 rows, 63,932 PGL orbits, all four shards and 52,558,176,134 cubic trials reproduced; zero hits. Independent Burnside count, stronger cyclic residual minima and 44 direct F43 line counts in Lean. Signed review and source archive under problems/special-direction-cutoffs. Second review and priority pending; no original count. New p59 T11 exclusion in progress; complete branches executed, preparing publication.
+
+
+### 2026-12-12 — complete new F59 exclusion for eleven directions
+- Author-level exact p59 exclusion (all degrees; lower degrees from A97), strengthens 43<=T11<=53. Proof problems/special-direction-cutoffs/im-results/eleven-direction59-agent49.md, source in sims/nonic59-agent49, joined archive SHA256 e401fa083d0f9d16a88b731b2acced8a93162894d23161ed61bc6093e964b6ec. Exact cap90 catalog forces 3 E; Q3 nonzero anchor join zero; e3 ordinary patterns contradict Q4 ratio; e4 nonidentity Q4 factor V and four-cheap-profile cubic reconstruction (six B classes, 874 patterns, zero prefix survivors); proportional V cap106 DP zero; e>=8 nested coefficients + exact weighted meet-in-middle + Newton. 22 axiom-free Lean checks. Independent review/priority pending, no original count. Next p53 lower degree and p47.
