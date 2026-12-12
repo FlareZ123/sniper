@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**475 open research dossiers · 191 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**475 open research dossiers · 192 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -652,6 +652,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Hambardzumyan–Lovett–Shirley: linear signed rectangle rank](signed-rectangle-rank-linear/README.md) | Open for research | Question 1.5 (arXiv:2510.02583v1; CCC 2026): srr(M)=O(rank(M))? Published O(r log r); A58 exact maxima 1,2,4,6,7 in ranks 1–5, exact two-sided closure/dictionary certificates; universal signed-antichain obstruction gives unbounded additive rank gap. Asymptotic question open, review and priority pending. |
 | [Brand et al. Open Problem 1 — forest reconfiguration on non-orientable surfaces](nonorientable-forest-reconfiguration/README.md) | Awaiting verification | A55 complete candidate: all closed nonorientable genera, affirmative for finite polylines via crosscap pure-braid generators and ordered star pushes; literal arbitrary continuous forests negative by endpoint spiral invariant, arbitrary continuous matchings affirmative. [Candidate record](../results/records/nonorientable-forest-reconfiguration-op1.md); two independent reviews and source/priority clearance pending. |
 | [Gadouleau–Richard–Riis Question 1 — signed guessing limit](gadouleau-signed-guessing-limit/README.md) | Open for research | A45 proves existence for every signed digraph on ≤3 vertices, including exact fractional exponent 3/2 for one rigid vertex; general extension-closure criterion. Symmetric signed cliques classified through order 6 except regular two-graph; general question unresolved. [Proof](gadouleau-signed-guessing-limit/im-results/three-vertex-limit.md). |
+| [Planar mirror redrawing on orientable surfaces](planar-mirror-redrawing-genus/README.md) | Awaiting verification | Brand et al. (2026) Open Problem 2: negative on the torus, even a 401-vertex maximal planar graph; obstruction generalizes to every fixed orientable genus. Independent mathematical reviews and priority check pending. |
 
 ## Supporting directories for already registered questions
 
