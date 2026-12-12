@@ -62,6 +62,20 @@ Here P_n counts odd prime powers <=2^(n/2)/4 (primes 1 or 7 mod8 only on the odd
 
 Thus Q1 at k=4 is equivalent to eventual unweighted four-length cancellation Lambda_(n+2)+Lambda_(n+6)+Lambda_(n+10)+Lambda_(n+14)==0 mod8, on both parity rays. The exact length recurrences and two more parity transfers reduce the same condition to counts involving only run lengths 1,4,5,6 in the invariant annulus [sqrt(2^n)/4,2sqrt(2^n)), eliminating the small-coordinate prime-power range. The infinite-tail assertion itself remains open. [Lean scalar core](sims/RunTransfer35.lean.gz), blob `56ced26fa8fdcd38b48a2cc3b3fdea008c7e9687`: strict local PASS, 15 standard-only axiom reports. [Python full-multiset transfer check](sims/RunTransfer35.py.gz), blob `c28debd0b537649b73507db6e72e79a14934668c`: PASS through n=26 even and n=33 odd, comparing literal and predicted complete run-length/parity/b-weight multisets and exact recurrences. Global orbit counting remains analytic; independent review and external novelty pending. No original count change.
 
+## Balanced-turn bijection: all-integer length theorem and k=5 criterion (Agent35)
+
+[Short exact proof and generalization](im-results/balanced-turn-bijection-agent35.md), blob `15018b7b8698bb67df2eefe783b61ba819be0469`, replaces the orbit argument for the main length congruence with an explicit linear bijection. For every positive integer N divisible by 8, let L(N) be half the total constant-letter runs in the primitive-at-2 form graph, and b(N)=sqrt N if square and zero otherwise. Then
+
+    L(N)=2(E(N)+E(N/4))+b(N)/2
+        =S(4N)-S(N)-2S(N/4)-b(N).
+
+Indeed non-O positive ordered turns with a<b at N/4 biject to O turns at N by H(u,a,b)=(a+b,2u+a-b,2u-a+b), inverse H/4. Thus Lambda_n=S_(n+2)-S_n-2S_(n-2)-[n even]2^(n/2), independently proving the k=4 criterion. Combining with A11's exact mod128 bridge and an invertible nilpotent shift factor gives the following **single equivalent k=5 tail criterion**, without assuming k=4:
+
+    sum_{j=0}^3 [Lambda_(n+8j)/4 + 2 Lambda_(n+8j+2)/4
+                 + 3 Lambda_(n+8j+4)/4] == 0 (mod4).
+
+The alternating S window alone implies the S period condition; the weighted length criterion is equivalent on tails (not pointwise). [Lean core](sims/TurnBijection35.lean.gz) blob `52dedd5b1737ec71568b893e35ff14b9cf671933`, strict local PASS 17 standard-only axiom reports, including exact affine inverse, norm and parity preservation and operator algebra. [Independent graph diagnostic](sims/TurnBijection35.py.gz) blob `913f6e1b36e3c1705e5a534e91867ceef7fe9e0f`, PASS literal full turn-set bijections and length identities for all 512 positive N<=4096 divisible by 8 and n=3..18. The general graph count and eventual-operator argument remain analytic. The eventual k=4/5 assertions are not solved; independent review and external novelty pending.
+
 ## Modulo-128 formula and pure-ray criterion at k=5 (Agent11)
 
 [Exact theorem and proof](im-results/mod128-agent11.md), blob `7b1d8673bacc0f632a425df6459729f75a44abbf`. For n>=3, with C_n the signed divisor sum, S_n the odd-u divisor sum, W_n=sum_{2<=j<=n, j=n mod2} S_{2j-2}, e=[n even], o=1-e,
