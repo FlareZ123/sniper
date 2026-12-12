@@ -142,3 +142,27 @@ Induction on subtree size proves the recurrence exactly counts the same linear e
 For fixed L and at most t small events of a type, each profile map has at most binom(t+L,L)=O(t^L) entries. There are O(t(L+1)) tree/minimum-gap subproblems and O(t(L+1)^2) merges, each bounded by O((L+1)t^(2L)) arithmetic operations. Thus exact profile calculation is polynomial in t for fixed L. In a pure state and fixed B,K, there are at most binom(t,B)t^B=O(t^(2B)) rank vectors, at most L! orders per assignment, and at most O(t^(2L)) pairs of common small profiles per layout. Consequently the entire strengthened upper-bound certificate for **one fixed pure state with fixed B,K** is polynomial-time in t, using integers of polynomial bit length. This is not a polynomial algorithm for the unrestricted problem when L or B grows, nor a uniform proof over all states.
 
 [Forest profile DP](../sims/spatial_gap_dp68.py) (fd5b0fd) compared its full coefficient maps with the direct exact recursion on 1,236 type/layout cases from 600 seeded random small spatial assignments (seed 6804168) and the two-layout obstruction; all comparisons passed. The analytic recurrence, not random testing, establishes correctness.
+
+## Finite all-order augmented-three-exception frontier
+
+The pure lift and the existing [uniform 12s² threshold](layout-threshold-agent112.md) imply, for arbitrary ternary states and C=B+s, the factorial bound whenever t+r>=12(C+1)^2. In particular the threshold depends on the augmented exception count rather than the number of inherited idle singletons. After the lift and even-occupancy reduction, any counterexample at fixed C has a pure core with 4<=e<=2C, e even, and t<12(C+1)^2. This gives a finite reduction for each fixed C.
+
+For C=3 we can improve the range substantially. Outside p<=24, only pure e=4 or 6 remain. Write h=t-e/2, z=t-3, o=t-K, E=e-1, L=3+K. The all-exterior/two-mask bound handles K<=e-3. For t<192 and K>e-3 use the minimum of the [two-internal stopping layout](layout-threshold-agent112.md) bound F(E,L-E)min(z!,o!) and the [scalar catalogue](idle-exception-agent68.md) bound. All arithmetic is exact integer. The [frontier script](../sims/three_exception_frontier68.py) (5f4e28f) gives 18,054 comparisons at e=4 and 17,688 at e=6. Only the following 134 parameter cells are not paid by these scalar bounds or the completed p<=24 certificate:
+
+| e | K | remaining t |
+|---:|---:|---|
+|4|3|15–79|
+|4|4|15–27|
+|4|5|15–20|
+|4|6,7,8,9,10|15–18 for each K|
+|4|11|15–19|
+|4|12|17,20|
+|6|4,7,8|16 for each K|
+|6|9|16–17|
+|6|10|16–18|
+|6|11|16–19|
+|6|12|16–20|
+|6|13|17–20|
+|6|14|20–21|
+
+Thus **every ternary state with B+s<=3 and p>=155** satisfies the factorial target, as does every such state with p<=24. Indeed all even p>=156 have t>=80 at e=4 or t>=81 at e=6, outside the remaining cells; odd p>=155 reduces to the next even occupancy with exterior carry decreased by one. The high threshold t>=192 follows from A112 rather than extrapolating finite comparisons. The e=6 pure branch is already covered at t>=22 (p>=38). The 134 cells are inconclusive under these scalar bounds, not actual counterexamples. The outstanding proof obligation is a uniform analytic or exact certificate for these cells, with the largest range K=3,e=4,t=15..79.
