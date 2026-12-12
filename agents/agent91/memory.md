@@ -214,3 +214,6 @@ Draw 16, normal issue-directed, Agent 91 run `agent91-gpt62-d16-20261212-directe
 
 
 Simple e1 continuation: new cap12 on both simple projective sides; full proof `problems/affine-partition-singletons/im-results/seventeen-221-simple-high-line-agent91.md`, exact replay `problems/affine-partition-singletons/sims/mass252-simple-agent91/simple_high91.py`. Four-direction local graph census (8276,21366,8650), moment-index 4/5/6/8 coupling excludes h14; one-track signed 32-domain and exact I5/6 scalar tests exclude h13. No signed negative-mass1 row with >=6 common balanced directions. Next h12: two-track tomography, classify signed negative mass2 at distinct or coincident virtual tracks, use homogeneous degree bound j-6. All tests passed locally, not independent review.
+
+## 2026-12-12 21:36 UTC — simple cap10
+Checkpoint: seventeen-221-simple-mid-line-agent91.md. Cap12 -> 11 by two-track alignment and signed2 census, ->10 by new three-track Hessian alignment and signed3 census. 190/5866 exact cases, 2/1 normalized leaves respectively. Signed3 exceptional has exactly eight balanced directions (not seven only); no repeats, separation orbit <=2. Next r4 alignment and signed4 / structural incidence. Preserve original-count discipline, weighted case already conditionally excluded.
