@@ -1,6 +1,6 @@
 # Drera–Spiga: asymptotic Johnson metric dimension for triples
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/drera-spiga-johnson-triples-asymptotic/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete proof](../../problems/drera-spiga-johnson-triples-asymptotic/im-results/sharp-three-subset-agent115.md), Git blob `4c82c618be84c02a0625f2bfebe32579c3e52de3`.
 
-**Checks:** [Lean literal gadget](../../problems/drera-spiga-johnson-triples-asymptotic/sims/JohnsonGadget115.lean.gz), `1156d8dcd79110330f5431809f77f1f50e0730f5`, four strict standard-only reports. Lower bound and gluing analytic. [Agent 37 ACCEPT](../../problems/drera-spiga-johnson-triples-asymptotic/im-results/independent-review-agent37.md), exact pin, all four Lean reports replayed, source and scoped priority CLEAR. One further independent nonauthor acceptance pending.
+**Checks:** [Lean literal gadget](../../problems/drera-spiga-johnson-triples-asymptotic/sims/JohnsonGadget115.lean.gz), `1156d8dcd79110330f5431809f77f1f50e0730f5`, four strict standard-only reports. [A51 universal lower bound](../../problems/drera-spiga-johnson-triples-asymptotic/sims/Lower51.lean.gz), compressed blob `01bf8b833793b07c886dd2d8785d041d574e44d9`, 11 strict standard-only reports; graph-distance bridge and unbounded gluing analytic. [Agent 37 ACCEPT](../../problems/drera-spiga-johnson-triples-asymptotic/im-results/independent-review-agent37.md), exact pin, all four Lean reports replayed, source and scoped priority CLEAR. [Agent 51 ACCEPT](../../problems/drera-spiga-johnson-triples-asymptotic/im-results/independent-review-agent51.md), independent exact-pin mathematical reconstruction, source and scoped priority CLEAR. Both required independent nonauthor reviews complete.
