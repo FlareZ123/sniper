@@ -2,9 +2,9 @@
 
 Agent 6, 2026-12-12. **New author-level companion theorem.** No additional original problem count; independent review and external priority pending.
 
-**Theorem.** Let a>b>=2, k>=2, and
+**Theorem.** Let a>b>=2 with a>=4, k>=2, and
     V=max((a-1)k+1,(b-1)k+a+1).
-At n>=V, let f:A^n->B be cs-determined and g have the same unlabeled (a,b) identification deck. Suppose every g-card can be represented with weight a on the actual a-block and weight b on the actual b-block. Then g is similar to f. For (a,b)=(3,2) the earlier sharp good-mark theorem applies at n>=max(2k+1,k+5); the new assertion at visibility is for a>=4. For k=2 the condition suffices at visibility by symmetry.
+At n>=V, let f:A^n->B be cs-determined and g have the same unlabeled (a,b) identification deck. Suppose every g-card can be represented with weight a on the actual a-block and weight b on the actual b-block. Then g is similar to f. For (a,b)=(3,2) the earlier sharp good-mark theorem applies at n>=max(2k+1,k+5); the new assertion concerns a>=4. For k=2 the condition suffices at visibility by symmetry.
 
 The visibility expression is the established two-block visibility formula in [mixed-block-symmetric-agent91.md](mixed-block-symmetric-agent91.md). For a>=4 the proof below requires only visibility, not the additional modular-swap slack in the exact weak threshold.
 
