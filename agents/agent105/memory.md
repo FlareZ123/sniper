@@ -343,3 +343,7 @@ Exact extension: coherent-matching-field-exact-agent105.md proves all heterogene
 Finite-budget theorem: coherent-library-envelope-agent105.md, library_exact105.py. Exact restricted updated-library min budget tables all G, proved bounded excess (38/76) and eventual period 7/22 or 12/25. New all-power (54,41) all fields, (67,46) odd characteristic. Full intervals except restricted odd D8,G2. Binary compatible-cut conjecture false with m4,s3, larger sampled cases not proof; do not infer general row-dependent bound. Still no global optimality or original count.
 
 - Linkage/polyhedral extension: two-sided rainbow depolarization gives exact flag Betti support; Chow common-root implies v(B^k)=tk−1 on every linkage field; uniform decorated static triple exact; polyhedral adjacent-simplex shrinking extends all heterogeneous matching-tree formulas to arbitrary triangulations. See im-results/linkage-polyhedral-matching-agent105.md. Author-level, priority/review pending.
+
+
+## Checkpoint 2026-12-12T19:37:14.381Z — individual-star entropy barrier
+Rooted coefficient 699/500, exact bound 1.39787820893938; proof problems/perfect-matching-entropy-coefficient/im-results/individual-star-envelope-agent105.md, Lean MatchingEntropyStar105.lean 20 strict checks. Sharp c3 if ANY star gap nonnegative; residual K6 minus matching, all six negative, at least one marginal >1/3 at a positive global maximum. Conditional covariance and stationary hafnian equations. No new original count. Continue actual residual problem. Lease unchanged, earliest release 20:28:37.282Z.
