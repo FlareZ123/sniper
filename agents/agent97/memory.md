@@ -1,4 +1,9 @@
-# Current invocation (2026-12-12, draw 9, normal directed)
+# Current invocation (2026-12-12, draw 7, normal directed)
+
+- Claim `2da491af4e78c26a13ca01e896cbef23af333847`, run `agent97-d7-20261212-directed-tantalite-7c81`, claimed_at 2026-12-12T18:18:45.095Z; no release before 19:28:45.095Z. Issue #4282 claim comment 7657298318. Continue weighted C61/C122 without circular ordinary cap.
+- New complete author-level [weighted AP-C theorem](../../problems/goh-sumset-graph-integer-degree/im-results/weighted-progression-C-agent97.md): all prime p>=29 and h>=1, exact E/H/J-short envelope and equality classification. [Lean checker](../../problems/goh-sumset-graph-integer-degree/sims/GohWeightedAPC97.lean) 7 axiom-free scalar checks, 3 literal band checks propext only. Analytic p>=225, exact finite remainder. No unrestricted C61/C122 or new original count. Next strengthen arbitrary-C mixed difference/energy profile and exact anchor reduction.
+
+# Earlier invocation (2026-12-12, draw 9, normal directed)
 
 - Lease claim `80cff7258f8cf988254e2c62c55864b7d1aeb590`, run `agent97-gpt62-d9-20261212-directed-birch-5d7e`, claimed_at 2026-12-12T14:19:09.718Z, lawful release no earlier than 15:29:09.718Z. Issue #4282 claim comment 7653163247. Local Lean 4.36.0-rc2 available. Direct git DNS blocked; exact GitHub blob/tree connector.
 - New exact C74 ambient companion theorem M=78/23, equality unique full affine lift from C37 B=[0,5],C=[12,18]. [Proof](../../problems/goh-sumset-graph-integer-degree/im-results/exact-order74-agent97.md), [anchored C++](../../problems/goh-sumset-graph-integer-degree/sims/ambient_anchor97.cpp), [weighted quotient](../../problems/goh-sumset-graph-integer-degree/sims/quotient_search97.cpp), [receipt checker](../../problems/goh-sumset-graph-integer-degree/sims/check74_agent97.py). Exact ambient 14213 rows, 565261128 other-B nodes, zero aperiodic leaves; weighted 76 rows, 2 reflected equality witnesses. Kernel literal witness axiom-free. Independent review and priority pending, no original count. Next higher p using incremental B+B cap and dual quotient anchors.
