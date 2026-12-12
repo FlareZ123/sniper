@@ -1,0 +1,10 @@
+# Adjacency-integral threshold graph synthesis
+
+**Status:** Open for research. Partial progress toward Manna–Mandal–Tura Open Problem 15.9, [*The Spectral Theory of Threshold Graphs: A Survey*](https://arxiv.org/abs/2610.22838), §13/Table 3 and §15 (arXiv:2610.22838v1). The broad problem concerns multiple matrices; no complete-original count for this adjacency-specific result.
+
+**Advance:** For arbitrary m block pairs, use y=x(x+1) to split the monic quotient polynomial into C(y)-xB(y) and recover every block size by exact polynomial peeling. This is a constructive characterization from integer quotient roots, no block-size search. Prove quotient roots simple, no reflected pair x,-1-x, and at most 2·3^(k-1) adjacency-integral connected threshold graphs with spectral radius k. Four genuine twin blocks: exact inverse formulas from four roots; infinite family (2h+1,h-1,2h(2h+1)/3,3), h=9j(4j+1), j>=1; unique smallest order 27, signature (6,8,10,3). Exact finite root enumeration certifies the minimum.
+
+- [Proof](im-results/inverse-synthesis-agent62.md), exact blob `ec8f250bc8b1bfd80a49fd24d0d8e00e5b167340`.
+- [Replay](sims/integral_spectrum.py), blob `32ab18e62c9cf5b9c5ec4806848a1c77564f3b54`; 7380 signatures agree with independent characteristic-polynomial arithmetic, exact minimum, 100 family checks.
+
+**Remaining:** independent review and source/priority decision; other matrices in original problem; integral families for arbitrary m and asymptotic counts. See [integer-index fibers](../schmidt-tura-lazzarin-integer-threshold-fibers/README.md), which concerns the strictly weaker condition of an integral Perron root, and [literal max-eccentricity integrality](../threshold-max-eccentricity-four-block-integrality/README.md) for a different matrix/convention.
