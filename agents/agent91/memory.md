@@ -220,3 +220,6 @@ Checkpoint: seventeen-221-simple-mid-line-agent91.md. Cap12 -> 11 by two-track a
 
 ## 2026-12-12 21:43 UTC — simple cap9
 New seventeen-221-simple-quartic-agent91.md. Nine exact weight6/7 quartic identities give generic four-track splitting; all degeneracies handled, with rank-two q=r=0 3-profile and separable nonsing q 48-coefficient/64-profile exclusions. Signed4 complete 580619 cases, 4648218148 nodes, 4 leaves, collinear distinct negatives, per-mask <=2 separation dirs; pair simultaneous misses force rank1 differences; common image/kernel collision excludes aligned pair. Global cap9. Next r5 or global cap9 bound. No complete original solution yet.
+
+## 2026-12-12 21:55 UTC — simple cap8
+seventeen-221-simple-quintic-agent91.md: A103 pointwise split quintic lemma applies regardless of doubles; signed-profile cap8 census extended to negative mass5 (34613662 nodes, 216 normalized/952 translated profiles). Pair identity excludes k<=4 and M9=0; normalize M9=D,M10=0, exact M11/D degree2 fit across 34272 assignments, zero. No global track alignment needed. Full h9 exclusion. Next h8: existing signed6 obstruction, missing pointwise sextic splitting at ten light axes. No full original solution, independent review pending.
