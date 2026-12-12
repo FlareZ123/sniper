@@ -1,8 +1,8 @@
-# Exact coupled-histogram UNSAT cores for mask 18 (Agent 69)
+# Complete coupled-histogram exclusion of mask 18 (Agent 69)
 
 ## Result, scope, and relation to earlier work
 
-For the five-sage **ordered-neighbor** model, at least 6,875 distinct canonical 36-view anchors for the exact size-two endpoint mask 18 are impossible beyond the 43,777 immediate fixed-collision exclusions. Thus at most **23,040** of its 73,692 canonical anchors remain. This is at least 1,598 fewer than the earlier 24,638 upper bound (A18's affine-hull work excluded 5,277 nonforced anchors in the *whole* mask). The sets need not be disjoint; this is a strict cardinality improvement, not a claim of 6,875 novel exclusions. Only the first 20,000 canonical indices have been searched here; 734 of these were left unresolved at the conflict limit. No satisfying coloring was found. Mask 18 is not closed, mask 20 is not treated here, and the original question remains open. The source-model fidelity issue in the dossier is unchanged. This is a partial result, not a candidate complete original solution.
+**Theorem (restricted ordered-neighbor model).** No valid three-symbol rule has exact constant-endpoint mask 18 (size-two representative 3). The entire 60-mask symmetry orbit is excluded. Of 73,692 canonical 36-view anchors, 43,777 have immediate fixed-histogram collisions and all 29,915 remaining anchors are impossible by independently replayed fresh LRAT certificates and an exact coverage audit. No UNKNOWN or SAT anchor remains. Six of thirteen size-two orbit representatives are now excluded, but the general 58/60 variation bound and unrestricted open question remain unchanged. This supersedes the first 20,000-anchor checkpoint (upper bound 23,040) and A18's affine-relaxation upper bound 24,638. It is not a complete original solution. Full primary-text source fidelity and independent review remain pending.
 
 Related: [A18's global affine-CRT reduction](affine-crt-agent18.md) (pinned earlier at commit 062e7a8696b6fadeee686e91fd99907a10579792).
 
@@ -20,60 +20,50 @@ The exact coupled CNF is not a separate affine projection over F2 and F3:
 * For each required pair of views, six one-hot pair-type variables, with a clause for each of the nine ordered color pairs implying its unordered type. The marked views enforce constant endpoint type and exhaustion of residual pair types; for every other interior view, prohibit all six seats having the same endpoint type. These are exact.
 * Redundant private-pattern collision clauses and direct five-color-pattern-to-histogram clauses strengthen propagation. Each follows from the preceding constraints. The choice of which conflict pairs get extra clauses depends only on the fixed set of anchor positions, not on their values.
 
-Each shard starts a fresh CaDiCaL 2.1.2 solver on this same 3,612-variable, 409,390-clause formula. For each canonical nonforced word, its 36 literals are assumptions. On UNSAT, the solver's failed assumptions form a core. Any word containing that core is impossible. The 4 x 6 images under the stabilizer and color permutations are also impossible: composing a valid rule with the inverse label/reversal and color symmetries preserves every conflict and the exact mask. Covered cores may be skipped. All these assertions are independently tested below, so incremental solver state or its returned core need not be trusted. A cutoff is UNKNOWN, not a rejection.
+Each first-pass shard starts a fresh CaDiCaL 2.1.2 solver on this same 3,612-variable, 409,390-clause formula. For each canonical nonforced word, its 36 literals are assumptions. On UNSAT, the solver's failed assumptions form a core. Any word containing that core is impossible. The 4 x 6 images under the stabilizer and color permutations are also impossible: composing a valid rule with the inverse label/reversal and color symmetries preserves every conflict and the exact mask. Covered cores may be skipped. All these assertions are independently tested below, so incremental solver state or its returned core need not be trusted. A cutoff is UNKNOWN, not a rejection.
 
 ## Independent proof replay and coverage
 
 For each shard, emit a **fresh** base CNF plus one disjunctive selector clause and implications from each selector to all literals of that core. UNSAT of this fresh formula proves every original core impossible, including any learned using earlier cores. The LRAT certificate is checked by Lean's proved-sound Std checker. An independent Python coverage checker reconstructs the geometry and all stabilizer maps, validates every reported failed word's exact marked conditions, normalization, canonicality, and absence of fixed collisions, verifies global distinctness of both IDs and words, and checks that every failed word contains an orbit image of a certified core. This avoids trusting the incremental orbit cache. These are executable finite certificates, not a fully kernel-formalized enumeration.
 
-| Canonical index range | Fixed | Fresh UNSAT cores | Orbit cache | UNKNOWN | SAT | Checked LRAT actions | Fresh clauses |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| [0,5000) | 3063 | 1791 | 17 | 129 | 0 | 769217 | 448352 |
-| [5000,10000) | 3246 | 1542 | 8 | 204 | 0 | 1096836 | 443320 |
-| [10000,15000) | 2935 | 1802 | 64 | 199 | 0 | 1108409 | 445445 |
-| [15000,20000) | 3147 | 1607 | 44 | 202 | 0 | 1005035 | 441501 |
-| Total | 12391 | 6742 | 133 | 734 | 0 | 3979497 | |
+The 300-conflict first pass excludes 26,566 nonforced anchors (26,155 fresh cores and 411 cache hits) and leaves 3,349 UNKNOWN. The 3,000-conflict second pass, restricted to those UNKNOWN anchors, excludes 3,329 more. The final 20 full anchors form a fresh disjunction, also UNSAT. Combine the two passes' cores and excluded words within each of the fifteen shards. The independent certificate checker accepts all fifteen combined core-disjunction proofs and the last 20-anchor proof, totalling 23,721,852 checked actions (upper bound for chunked streaming). No SAT result occurred.
 
-All four independent LRAT checks passed. Coverage passed on 1808, 1550, 1866, and 1651 distinct nonforced anchors respectively (total 6875). Orbit tests 42984, 37008, 43248, 38568. Counting gives 73692-43777-6875=23040 and 24638-23040=1598.
+A second independent census, [verify_anchor_set69.py](../sims/verify_anchor_set69.py), brute-forces the local tables by all 3^8 and 3^10 assignments and uses independent integer joins and base-3 codes to quotient and reject collisions. It finds exactly 29,915 nonforced canonical anchors and verifies **set equality** with the independently orbit-covered excluded words, not only agreement of cardinalities. SHA-256 of sorted nonforced base-3 codes as little-endian uint64: `3d486b9d0b0f58f774cabfee512802c717bc07d65d780db5e369d474a9aa0466`. The two independent enumerators agree on 1,757,376 raw anchors, 73,692 canonical and 43,777 fixed collisions. See [complete per-shard SHA-256 and checked-action receipts](core-orbit-mask18-receipts69.csv).
 
-The Lean 4.36.0-rc2 file [SagesModel69.lean](../sims/SagesModel69.lean) proves exact guarded count semantics (all 32 five-bit words and six counts), CRT histogram equality, common-multiplicity cancellation, unordered-pair index equivalence and range, and sound core extension and abstract symmetry transport. There are no sorry/admit/extra axioms. The finite cardinality and pair lemmas, and core transport use kernel-checkable proofs. LRAT.check_sound uses only propext, Classical.choice, Quot.sound. The DIMACS parser, native generator/coverage execution and semantic bridge above remain part of the trusted/reviewable computation.
+The Lean 4.36.0-rc2 file [SagesModel69.lean](../sims/SagesModel69.lean) proves exact guarded count semantics (all 32 five-bit words and six counts), CRT histogram equality, common-multiplicity cancellation, unordered-pair index equivalence and range, and sound core extension and abstract symmetry transport. There are no sorry/admit/extra axioms. The finite cardinality and pair lemmas, and core transport use kernel-checkable proofs. LRAT.check_sound uses only propext, Classical.choice, Quot.sound. [SagesGeometry69.lean](../sims/SagesGeometry69.lean) independently enumerates the literal five-label seating and padded-view lists and checks their equality with the native geometry table by kernel reduction, checks the exact marked IDs 22 and 26 and all four actual stabilizer actions on seats and views (inverses and full/endpoint/interior list permutations), and proves preservation of validity and exact mask. Both Lean files pass with standard axioms only. The DIMACS parser, native CNF generation, coverage computation and the complete semantic bridge to the encoded SAT formula remain trusted/reviewable; this is not end-to-end kernel normalization of the whole census. Some simultaneous full-certificate checks exceeded the local memory limit; the affected shards were rechecked successfully using the proved-sound streaming checker. No timeout or bare SAT solver exit is counted as a proof.
 
 ## Reproduction (Lean 4.36.0-rc2, bundled CaDiCaL 2.1.2)
 
-From sims/:
+From sims/ (Python 3 and NumPy required for the independent set audit):
 
 ```bash
 python3 anchor69_data.py > anchor69_data.hpp
 L="$(lean --print-prefix)/lib"
 g++ -O3 -std=c++20 core69.cpp "$L/lean/libcadical.a" "$L/libc++.a" "$L/libc++abi.a" -lpthread -o core69
 lean SagesModel69.lean
-lean -c CheckSages69.c CheckSages69.lean
-leanc -O3 -o checksages69 CheckSages69.c
-for b in 0 1 2 3; do
+lean SagesGeometry69.lean
+lean -c StreamCore37.c StreamCore37.lean
+leanc -O3 -o stream37 StreamCore37.c
+for b in $(seq 0 14); do
   ./core69 18 2 300 "$((5000*b))" "$((5000*(b+1)))" "core69-b$b"
-  ./core69 18 2 0 0 0 "core69-b$b-proof" - "core69-b$b.cores"
-  cadical --lrat --binary "core69-b$b-proof.cnf" "core69-b$b-proof.lrat" || test "$?" -eq 20
-  ./checksages69 "core69-b$b-proof.cnf" "core69-b$b-proof.lrat"
+  ./core69 18 2 3000 "$((5000*b))" "$((5000*(b+1)))" "core69-p2b$b" - - "core69-b$b.unknown"
+  cat "core69-b$b.cores" "core69-p2b$b.cores" > "core69-cb$b.cores"
+  cat "core69-b$b.fails" "core69-p2b$b.fails" > "core69-cb$b.fails"
+  ./core69 18 2 0 0 0 "core69-cb$b-proof" - "core69-cb$b.cores"
+  cadical --lrat --binary "core69-cb$b-proof.cnf" "core69-cb$b-proof.lrat" || test "$?" -eq 20
+  ./stream37 "core69-cb$b-proof.cnf" "core69-cb$b-proof.lrat"
 done
-python3 verify_core_cover69.py 18 core69-b0 core69-b1 core69-b2 core69-b3
+cat core69-p2b{0..14}.unknown > core69-p3.fails
+cut -d ' ' -f2 core69-p3.fails > core69-p3.cores
+./core69 18 2 0 0 0 core69-p3-proof - core69-p3.cores
+cadical --lrat --binary core69-p3-proof.cnf core69-p3-proof.lrat || test "$?" -eq 20
+./stream37 core69-p3-proof.cnf core69-p3-proof.lrat
+python3 verify_core_cover69.py 18 core69-cb{0..14} core69-p3
+OPENBLAS_NUM_THREADS=1 python3 verify_anchor_set69.py 18 core69-cb{0..14} core69-p3
 ```
 
-Source blobs: core69.cpp 4bc2a7c0ed99aa9ed022a12d77817f999f76940a; anchor69_data.py 22d7029ecd84d950624b5c0316632fe8a44f516f; CheckSages69.lean 7e1969d6f20d52201da6bda4f10e9883e17d80c1; verify_core_cover69.py b2ef66ebb07cf80eb8bec1b05b9929362dd758ee; SagesModel69.lean 026d142227f6888f43ac5d83d8eb73bb760b179b.
+The recorded run used the full Std LRAT checker for shards 0–3, 6, 7 and the last 20 anchors, and the proved-sound streaming checker for the remaining shards; replay with streaming alone may give slightly different chunk-boundary action upper bounds. The fresh CNFs and binary LRAT SHA-256 hashes are in the receipts CSV. Generated large certificates are reproducible and not committed. NumPy version in the independent set audit: 2.3.5.
 
-SHA-256 receipts from the run (large generated certificates intentionally not committed; the commands recreate them):
+Source blobs: core69.cpp 4bc2a7c0ed99aa9ed022a12d77817f999f76940a; anchor69_data.py 22d7029ecd84d950624b5c0316632fe8a44f516f; CheckSages69.lean 7e1969d6f20d52201da6bda4f10e9883e17d80c1; verify_core_cover69.py b2ef66ebb07cf80eb8bec1b05b9929362dd758ee; SagesModel69.lean 026d142227f6888f43ac5d83d8eb73bb760b179b; SagesGeometry69.lean 2d8427376e955dc825609e2337ac650efe1891ba; verify_anchor_set69.py b5d1f8e771b21cba4ec4161edc6d6fa06f7e2acb; StreamCore37.lean 1495ecc1418962d63fa05dae5a66bb6635f400ee.
 
-| b | cores | fails |
-|---:|---|---|
-|0|8730dcda7f0e4696cf9b86075f99728344d6c8e5693d92b520c2dfd56871f615|a6a2f60f57e5b8f764ff370fcf2615e9214e4f5791e22aeb69f57a84f974a248|
-|1|611e96c38ef15fd86b49fa8d470a833f4e7b63e53d9f8013bc90f049f880ac9c|93db199e0b7a27409a5b89cc8f499e561c9670bd160a0be8f14f45724eaae5a7|
-|2|1c9fe2c25f2075e673da22f1a21231cde3aa6e1ddbfbd3063e0c1e103f510cdc|c61d081524ab77d683c0a5040c83063ba6328da4dbd9f6a1cf0a584c3e149e58|
-|3|78c9442a445e85f2335b74aadb406f5f4aedaee51321f70bab1e22ccca8e8fa4|60673593b414b15f6b18b82f245a4858df59eb8513ff15acdadeb58449d8c873|
-
-| b | fresh CNF | binary LRAT |
-|---:|---|---|
-|0|8ff496c7b822e1608581ccc2fdf00a17d95a07a7a653dcde0ef488664f48e59f|616325047500ba484be5010fa0a2ca9f905156c74d190c84da19969ac867df34|
-|1|939a8fa07a94396da04408c56d0264d57efb5aeed3061c312889f24cafafe601|d59a4306293a841f20fdd20c5435560a19090cca0b9cf5da9dfa3cf35cbbd66b|
-|2|57967ead20bf3a7968f035a0c75ea13f78264b5f9e372900e41c7cb580119a5b|888359e3c3dcfa9083c209e973f79d7bf9760d053da8ad7efe7776c3a5b69519|
-|3|a35165a08643d53bc781b79719a0523cfbc813c5fff56140ae46403af6762f08|1966eddc6b8fbc701d7ab1babfb05f3246c9399e2fcca39b537763bb139981d9|
-
-Next: sweep [20000,73692), solve the UNKNOWN anchors via a disjunction of full anchors or higher-budget assumptions, and independently replay all new exclusions. A satisfying assignment must pass the literal conflict and exact-mask checks. Do not count this as an original solution.
+Next: close further size-two representatives, especially mask20, then address zero/one constant-class layers. The whole problem is still open; do not increment the original verified-solution count.
