@@ -359,6 +359,17 @@ Indeed, let \(V=V_1\oplus V_2\) with \(\dim V_i=1\), and let \(K=0\oplus V\) be 
 
 This is a genuine obstruction to copying the exponent-four proof, not a disproof of an odd-prime spectrum theorem. A different invariant or a Hall-algebra treatment of the linear power kernel would be needed.
 
+There is a concrete indication of the correct replacement. For the pure power-relation type \(\tau_d=(\mathbb F_p^d,0\oplus\mathbb F_p^d)\), every subspace is full-support, so its profile is
+\[
+Z_d=\sum_{e=0}^d {d\brack e}_p\,x_{\tau_e},
+\]
+where \({d\brack e}_p\) is a Gaussian binomial coefficient. For \(V=V_1\oplus V_2\), with dimensions \(m,n\), an \(e\)-subspace \(S\) is counted by first choosing \(A=S\cap V_1\) of dimension \(i\), then its projection \(B\leq V_2\) of dimension \(j=e-i\), and finally a graph map \(B\to V_1/A\). The number of graph maps is \(p^{(m-i)j}\). Consequently
+\[
+{m+n\brack e}_p
+=\sum_{i+j=e}p^{(m-i)j}{m\brack i}_p{n\brack j}_p.
+\]
+This is the \(q\)-Vandermonde identity, and it identifies the exact twist missing from ordinary multiplicativity. A viable odd-prime theory likely needs a Hall/quantum profile product that records these graph extensions.
+
 ## 8. Novelty, verification status, and next obligations
 
 The standard quadratic encoding of class-two exponent-four groups is background, not the claimed novelty. The candidate contribution is the exact modular spectrum and the \(\Gamma^2\)-support/profile factorization. A scoped literature search did not locate an exact spectrum theorem for this target class, but that is not a proof of novelty.
