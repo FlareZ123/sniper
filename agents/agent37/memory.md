@@ -57,3 +57,7 @@ Draw 11, normal lease claim e814bde01ef280d0c74e209721b084cce2519d1c; earliest r
 
 ### 2026-12-12: Macdonald scalar positivity
 Derived directional Gaussian score/deletion and exterior minor deletion bounds, then uniform-in-size perturbation theorem at fixed q and each prescribed finite rank. q+q^2<1 suffices at t=q^2 for every finite R with R-dependent width; deeper lattice points work for any q<1. See problems/macdonald-permanent-scalar-positivity/im-results/directional-deletion-fixed-q-agent37.md (blob 444a786905b7a8d4d9a37734f636facd3a4cac6e). No complete original count; all-rank scalar positivity remains open.
+
+
+### 2026-12-12: Osaye Conjecture 4.1 complete candidate
+Maximal admissible balanced clique separation forces every tight layer in the larger side to have away-boundary size <=a. BFS rooted at boundary yields stronger piecewise-linear forward/reverse quantiles; explicit integral inequality at h=1/4, monotonic in h, closes all degrees. Bound avec<=3n/(delta+2)+16, fully analytic. Proof problems/eulerian-average-eccentricity/im-results/maximal-separator-conjecture41-agent37.md, blob abc68dc2c693a7ab39057447d93b1fc799d0b264, record results/records/eulerian-average-eccentricity-c41.md. A13 equality antecedent credited. Two independent reviews and source/priority clearance pending; C5.1 still open. Next attempt bipartite independent separator, where short boundary distances need a new argument.

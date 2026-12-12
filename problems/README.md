@@ -113,7 +113,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Asymmetric anchor-free graphs](asymmetric-anchor-free/README.md) | Open for research | original open |
 | [Asymmetric depth: sparse and even graphs (Jajcayová–Pastorek, arXiv:2612.05515v1 Q1/Q2)](asymmetric-depth-sparse-even/README.md) | Open for research | Full author proof, precise scope and prior-theorem dependencies. Q2 and the stronger companion theorems require their own independent reviews and priority… |
 | [Asymptotic list- and DP-critical density (Bradshaw §1.3)](dp-critical-density-limit/README.md) | Open for research | Open limit-one conjecture |
-| [Average eccentricity of Eulerian digraphs](eulerian-average-eccentricity/README.md) | Open for research | both unrestricted conjectures open |
+| [Average eccentricity of Eulerian digraphs](eulerian-average-eccentricity/README.md) | Open for research | Conjecture 4.1 full candidate: avec <= 3n/(delta+2)+16 via maximal balanced clique separators and piecewise-linear layer quantiles (A37; [record](../results/records/eulerian-average-eccentricity-c41.md)). Bipartite Conjecture 5.1 remains open; two reviews and source/priority pending. |
 | [Awan — connected-partition truncation thresholds](awan-connected-partition-truncation/README.md) | Open for research | Open general threshold |
 | [Banana-tree gonality](banana-tree-gonality/README.md) | Open for research | Analytic partial family classification and algorithms |
 | [Binary plaquette periodic extreme points](binary-plaquette-periodic-extremes/README.md) | Open for research | Open original |
