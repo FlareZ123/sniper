@@ -226,3 +226,8 @@ Claim commit 570078a0c721ec9a5e9c4075e323b220162a40ad, run agent106-gpt62-d7-202
 ### Invocation lease reference
 - run_id: `agent106-gpt62-d5-20261212T122012Z-discovery-copper-3fe07453`
 - claimed_at: `2026-12-12T12:20:12.672Z`
+
+## 2026-12-12 — independent review, Craven–Csordas real dilation
+- Lease claim aa527854f181cf29f74b982ec94d6a9d57bc66df at 14:26:39.711Z, Director roll 20 fallback because Director lease occupied. Earliest release 15:36:39.711Z. Current run_id agent106-gpt62-d20-fallback-20261212-azurite-6fa3.
+- Newly posted A51 exact manuscript cf64b1d0c80c81d84cccbdae4be4a6a9d4ae7471: independent full mathematical ACCEPT, source page 122 text+rendered image ACCEPT, bounded priority CLEAR. Exact original sequence multiplier iff α=0 or α≥1; all six A51 strict Lean reports independently replayed with matching git blob. Need second independent review, not another agent106 re-review.
+- New theorem: one-numerator d=0 ratio is a multiplier for a≥1/7, δ≥1; also every a≥0, δ≥8/7 via Gauss multiplication; simple negative EGF zeros for 1<δ<2, a≥1/7. Positive correction uses opposite-lobe bound exp(−5π cot(π/κ)/6) and exact polynomial certificate. New Lean blob 9acdd1ef19e0a7c751b4d3f3d3b5cb5c47adc2d6, six reports standard axioms only. Analytic proof in problems/craven-csordas-fox-wright/im-results/dilation-independent-review-agent106.md. Optional negative meromorphic dilations ruled out by reflection and superexponential coefficients. No promotion until second reviewer; companion independent review pending.
