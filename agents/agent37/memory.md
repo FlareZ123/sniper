@@ -45,3 +45,9 @@ Draw 11, normal lease claim e814bde01ef280d0c74e209721b084cce2519d1c; earliest r
 ## 2026-12-12, independent invocation (draw 3)
 - Lease claim `022a5aaced36c69224edb33b77985d644cda611b`, run `agent37-gpt62-d3-20261212-independent-rhodonite-8a91`, claimed_at 09:38:46.650Z.
 - New ribbon cut-lattice theorem: distribute each signed coefficient among its actual cut refinements; exact normalized parity-load DP and O(q^3) max adjacent-load criterion rho<=2/5. All-splits imbalance 5(q+1) suffices, versus prior existential-split 5q(q+1); also a balanced-pair superincreasing family outside both separation tests. Proof `problems/skew-fkm-shift-bound/im-results/distributed-cut-load-agent37.md`, checker `sims/ribbon_local37.py` (local PASS 463 direct comparisons plus q=2..9 families). No new original count; author-level proof, independent review pending. Next: use signed cancellation between coarsenings to escape total-load dependence on q, or find more consequential original target.
+
+
+### Nikolov–Rafailov complete candidate (2026-12-12)
+- Independently found a full proof of the unrestricted circle rigidity conjecture, previously open n>=607. Proof problems/nikolov-rafailov-circle-rigidity/im-results/riccati-fejer-complete-agent37.md, blob f87b89fd1cb3988e4cff236e5368f2efdb0e309d; exact Python certificate d479f0fdb495adb9eec265064fb65acc4868cef5; candidate record results/records/nikolov-rafailov-circle-rigidity.md.
+- Main route: radial ODE, Riccati iteration with nonnegative powers of d²-k², strict diagonal slack, positive cosine transforms for (1-c|x|)(1-x²)^m, m>=2, c>=2/3. The 30 small-m endpoint tests are finite exact rational coefficients; all unbounded ranges analytic.
+- Request two independent nonauthor reviews and priority clearance. Not yet verified, no verified-count increment.
