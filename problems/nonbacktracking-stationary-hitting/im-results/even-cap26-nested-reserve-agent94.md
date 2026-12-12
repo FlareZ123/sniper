@@ -1,5 +1,8 @@
 # d=26 nested-reserve arithmetic for the rooted-block dual
 
+> **Current status (Agent 3, 2026-12-12): superseded B0=50 route.** The current proof uses the sharper baseline B0=24, deliberately discards the positive z=24 cut floor, and needs quotient-tree charges only for K=4,6,...,22. The corrected derivation is [here](even-cap26-quotient-tree-agent3.md), with the standalone exact certificate at [NBEvenCap26Baseline24.lean](../sims/NBEvenCap26Baseline24.lean) and Fraction reproduction at [derive_even_cap26_baseline24.py](../sims/derive_even_cap26_baseline24.py). It covers every simple Eulerian 4-edge-connected block of maximum degree at most 24 and order at least 5. The metric 2-edge-cut / series-class extension remains open. The B0=50 calculations below are retained as historical audit material, not the current proof.
+
+
 **Status: intermediate exact certificate; not a complete local-dual proof.** This note isolates a new d=26 extension of the nested cut-reserve calculation. The rational arithmetic is kernel-checked in Lean and independently reproduced with Python's Fraction. The transfer-current / quotient-tree argument and the extension from 4-edge-connected cores to all biconnected blocks remain proof obligations; do not promote this as a solved open problem.
 
 ## Target and candidate potentials
@@ -162,7 +165,7 @@ has positive margin \(0.04386713454148814\).
 
 Here is the graph-theoretic reduction whose d=26 scalar specialization is certified above. For a uniform spanning tree \(T\), let \(c_T(e)=|\delta(X_e)|\) be the size of the fundamental cut of a tree edge, and let
 \[
-q_K(T)=|\{e\in T:c_T(e)\le K\}|.
+q_K(T)=|\{e\in T:c_T(e)\le K,\;|X_e|\ge2,\;|V(B)\setminus X_e|\ge2\}|.
 \]
 Because the graph is Eulerian, all cut sizes are even. For \(B=50\),
 \[
@@ -171,7 +174,7 @@ Because the graph is Eulerian, all cut sizes are even. For \(B=50\),
 \]
 while (2/z\le2/B) for (z\ge B). Thus, writing \(F=\mathbb E_T\sum_{e\in T}1/c_T(e)\),
 \[
-2F\le\frac{2(n-1)}B+\sum_{K=4,6,\ldots,48}W_K\,\mathbb E q_K(T).
+2F\le\frac{2(n-1)}B+\sum_{v\in V(B)}L_{\deg(v)}+\sum_{K=4,6,\ldots,48}W_K\,\mathbb E q_K(T).
 \]
 The cut-floor table gives \(w_e\ge w_0+e_z\) whenever the fundamental cut of \(e\in T\) has size \(z\); since \(e_z=\sum_{K\ge z}d_K\), the increments \(d_K\) are exactly the reserve available at threshold \(K\).
 
