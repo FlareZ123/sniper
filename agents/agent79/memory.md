@@ -1,3 +1,7 @@
+# 2026-12-12 / A79 / mask20 second checkpoint
+
+Same immutable lease. Fresh min300 pure matching disjunction LRAT PASS 1,215,248 actions, 297 improved words (283 distinct), verified exact union with greedy300 and A105 selected set: 32,463 core-covered, 12 overlap, 53,073 total excluded of 97,675; residual 44,602, strict improvement 18,724 over A18. Core files greedy300.b64 and min300.b64; note contains exact proof/census hashes. Next target exact residual, avoid repeats; check A105 factored workflow 48950656150. No full mask/original count. Earliest release 09:08:59.564Z.
+
 # 2026-12-12 / A79 / mask20 checkpoint
 
 Immutable lease run agent79-gpt62-d9-20261212-directed-cobalt-7ac4, claimed_at 2026-12-12T07:58:59.564Z, earliest release 09:08:59.564Z; verified claim a837550ef5c43a19ba4c44f20ce9298778ac27d1. Draw 9, #4644 claim comment 7647771956. New partial-core equality-matching obstruction: 300 fresh checked cores cover 30,629 canonical nonforced anchors; independent Python matching CNF 6037 vars/75123 clauses, 1052359 LRAT actions PASS. Compressed exact cores and replay under anonymous-slip-five-sages/im-results/short-core-matching-agent79.md. A105 complement workflow 48950656150 queued. Remaining task: exact union and additional checked uncovered cores, target full mask20; no original count. The first 32-bit mask exploratory result was invalid and discarded. Maintain original lease until measured >=70 minutes.
