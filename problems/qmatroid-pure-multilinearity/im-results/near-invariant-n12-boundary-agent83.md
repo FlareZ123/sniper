@@ -68,3 +68,24 @@ All 1284 configurations admit at least one such assignment and shared local lift
 ## Replay and evidence
 
 Compile n12_embed83.cpp, n12_global83.cpp, n12_extensions83.cpp with g++ -O3 -std=c++17 in sims/, assertions enabled, and run each without arguments. Exact blob pins respectively 702f26452af594bbaa95dffeac6a52ab6395d33d, b245c7e2fa8265b327b1f9fe45715015e49521ca, 1c6035eda58b2d21d97854705ac546af55db8579. Logs SHA256 081e899fec9a6c11c199270e5ab140db21d771f1f589386e260e7099a9efe450, 6f74650f21473dabb267fcdc1eb23f0ef781ddb6084aee0b9112de41d894cbba, ee40c0a1cb1f85ca80fc3e99c0d10180dec4839fbd5784806df877438247b9f9. The source N12Shape83.lean (blob 969e4fdc5a9a36e63682d46889f998f3f184a672) checks invariant plane, twelve carrier identities, rank-three line and validity of all 16 extension representatives using four ordinary decide kernel declarations (all propext only). This does not formalize enumeration completeness or the geometric bridge. No independent review yet, no original-problem count. The global compatibility of the relative dual packing, complete tau and lifts remains open.
+
+## 4. Simultaneous N_U=12 at both rank-two kernel planes (k=2)
+
+A new complete local/top compatibility filter uses the same full K and the same full top T_H for both planes. The two bottom kernel planes U,V must be complementary (disjoint nonzero kernels). Their corresponding top four-spaces cannot coincide: F_U and F_V are disjoint four-spaces supported on complementary input tensor planes, each disjoint from R. Thus dim(L_U intersect L_V)=dim(R intersect (F_U+F_V))<=3; equality L_U=L_V would force dimension four. By annihilator duality T_U and T_V are distinct.
+
+For every one of the 92 full top extensions of the canonical pair, enumerate all 200787 four-spaces in T_H, excluding the original T_U, and compute the set of cyclic D' admitting the N12 carrier pattern and a local linear f. The exact histogram of the cardinalities of these D' sets is 12:36, 24:38, 30:6, 162:12 (92 total). For each of the 1284 normalized K/U/D/T_U orientations, let Q transport canonical (D0,T0) to the actual local pair (the domain X basis is free). For each of the 16 complementary planes V, all cyclic graph extensions of K|V are obtained by the same 16 possible fourth parameter values; conjugate their matrices by Q^-1 to compare with the stored D' sets. Retain the full top extension iff at least one of these matrices occurs in its set. Using one Q for each actual T_U orientation is exhaustive: different choices preserving T0 up to an X basis change permute the complete 92-element extension list.
+
+| K type | marked first-plane orientations | full top choices | admit a distinct second N12 local shape |
+|---:|---:|---:|---:|
+|0|204|18768|8940|
+|1|172|15824|3980|
+|2|164|15088|3528|
+|3|196|18032|1344|
+|4|228|20976|8352|
+|5|180|16560|5040|
+|6|140|12880|3248|
+|Total|1284|118128|34432|
+
+Thus **83,696 of 118,128 marked configurations cannot have both rank-two kernel planes at N12**, even before selecting B or R. These are configuration counts, not equivalence-class counts. All first-plane orientations have at least one full top extension surviving, so this is not an exclusion of any entire K type or of the whole N12 boundary. The 34,432 remaining cases still require relative B,R, simultaneous rank-one assignment, and actual shared lift. In the forced-bottom configurations of section 3, if both b_U and b_V are forced sums of their three rank-one words, their rank-two images must also be complementary, since the nonzero left kernels are disjoint; this is a cheap additional dual R test.
+
+Replay: g++ -O3 -std=c++17 n12_double83.cpp -o n12_double83, run without arguments. Exact blob ea9ab39a4af72136307882be8a6084396e825d26, log SHA256 744eecdbe797bc573c0691bf933973ea4142bcf30d1fea5dae78e9bc6681adfd. Independent review pending.
