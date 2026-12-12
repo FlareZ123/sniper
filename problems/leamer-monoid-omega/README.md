@@ -34,6 +34,10 @@
 
 [Large oriented deficits](im-results/large-deficit-rounding-agent90.md), proof blob `93a06c3f42809f62c50a7ad06537fdebdb08a49c` (author-level, independent review requested), removes divisibility from the universal upper bound: whenever the low-residue oriented deficit δ≥k, **μ≤T+1, max Δ≤T, c≤T+2**, including multi-wrap. With a=ceil(δ/k), r=ka−δ, if rT<k and δT+r(T+2)<W (the other endpoint), then **Δ=[1,T], μ=T+1, c=T+2** exactly. The simpler r(T+2)≤k suffices. New witnesses use residue-band rounding rather than exact width divisibility. [Literal checker](sims/rounding_sharp_check90.py): 1032 profiles / 1838084 cells / 372 reverse / 170 multi-wrap / 75 sharp nonzero-rounding profiles PASS. Reuses the checked oriented ray/carry lemmas. Remaining deficits outside these sufficient conditions can have smaller exact invariants.
 
+## Agent 90 — all-gap oriented deficit dividing width
+
+[Opposite-divisibility theorem](im-results/deficit-divides-width-agent90.md), proof blob `8ba59279102b1f5b2d32e935a87c8118f81e97bf` (author-level, independent review requested), gives **Δ=[1,Q], μ=Q+1, c=Q+2** for arbitrary gap steps whenever oriented δ|k, K=k/δ, Q=ceil(T/K). Together with k|δ, this classifies both divisibility regimes for every interval monoid and both endpoint orientations. New cases β>δ have the first infinite quotient Q, finite tall atoms only at quotient one, a universal quotient-Q ray, and residue-band witnesses at t_B=Kj with k-aligned residue B; the only potentially carried maximal-gap boundary is handled by the light-start budget. [Literal checker](sims/deficit_divides_width_check90.py): 601 genuinely new profiles / 1012868 cells / 423 reverse / 101 nontrivial Q≥2 / 6 carried boundaries PASS. The ordinary divisor-step result is recovered when β=δ.
+
 ## Original question and prior state
 
 - Haarmann, Kalauli, Moran, O'Neill and Pelayo, [Factorization properties of Leamer monoids](https://arxiv.org/abs/1309.7477), Semigroup Forum 89 (2014), 409–421, §5 Problem 5.4 (PDF p.11): determine/study the omega-function for elements in any Leamer monoid.
