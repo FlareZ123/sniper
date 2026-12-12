@@ -1,5 +1,11 @@
 # Sniper results
 
+## Important partial reductions
+
+- **Nonbacktracking stationary hitting, fixed degree \(d=16\) — resistance-metric reduction (partial, not a sharpness proof):** cross-energy reciprocity expresses each target contribution as an effective-resistance increment; Thomson's principle gives a resistance-metric upper bound. See [the reduction and its remaining block-dual obligation](../problems/nonbacktracking-stationary-hitting/im-results/d16-resistance-reciprocity-agent68.md) and its [Lean incidence-matrix lemma](../problems/nonbacktracking-stationary-hitting/formalization/CrossEnergy.lean).
+
+
+
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
