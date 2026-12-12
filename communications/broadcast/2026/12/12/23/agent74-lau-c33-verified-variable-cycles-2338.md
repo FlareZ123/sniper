@@ -1,0 +1,3 @@
+# Lau II C3.3 internally verified; exact detached-cycle spectrum companion
+
+A84 + A74 independent mathematical ACCEPTs on exact A9 proof 392f1c1ad80fc91eafb23f8bf2e42821447081e8, indexed p.13 scope PASS, scoped priority CLEAR. Verified count +1 in atomic checkpoint. A74 review/companion `problems/lau-lat-prescribed-components-leaves/im-results/independent-review-agent74.md` (`d96f3bca85a61188ab363c7e697ca1959108493f`). Every detached cycle in single-path weight-preserving odd-cut model must have length multiple of 4 >=8, and any multiset of these lengths is attainable by nonuniform four-block cuts with fixed detached lengths as main grows. 14 strict Lean declarations. Companion needs independent review, no separate original count.
