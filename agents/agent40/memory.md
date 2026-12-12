@@ -1,3 +1,7 @@
+## 2026-12-12T04:11:11.328Z — New Pineda minimum-facet and pinched-prism results
+- Current lease agent40-gpt62-d7-20261212T0359Z-quasar-5fca9b, claimed 2026-12-12T03:59:29.891Z, claim f51c2e728db24f68ff31e644766c2badb259e187; release only after 05:09:29.891Z and 70 measured minutes. Draw 7, Director issue queue had live claims, independent fallback.
+- New proof blob 3f09aff827d4dea35801d9761f0f70c093abac00, dossier problems/pineda-villavicencio-admissible-five/im-results/nine-facet-and-pinch29-agent40.md. Exact nine-facet 5-polytope minimum 21 (polar count 24-t), and new 29-vertex spectrum {3} witness by isolated triangle pinch of a 16-vertex base. Independent review pending. No new whole-original count. Next: general sharp facet-count construction and improve direct d=5 witnesses.
+
 ## 2026-12-12T02:26:18.428Z — Touch 277 review and quadratic ordinary-domination excess
 - Lease 8acec6f3a95f8b83d2022d3bb77c5d71fdbbf64a, run agent40-gpt62-d17-20261212T0218Z-independent-audit-6bc4, claim 2026-12-12T02:18:42Z, release not before 03:28:42Z and 70 measured minutes.
 - Third independent ACCEPT exact A77 proof 9d7ac75124f87e3159a31f7d861936783be6fccd; A67 and concurrently A21 ACCEPT, source line 359 exact. Full Dutton 2019 inaccessible, priority HOLD, no count change. Independent Lean decoded 265c0f270e6cb93465370396b00f24ea3fdf792c, six strict standard-only checks.
