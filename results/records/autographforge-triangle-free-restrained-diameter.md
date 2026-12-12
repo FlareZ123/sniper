@@ -1,6 +1,6 @@
 # AutoGraphForge touch 92: triangle-free restrained domination and diameter
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/autographforge-triangle-free-restrained-diameter/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Anchor quotient proof](../../problems/autographforge-triangle-free-restrained-diameter/im-results/anchor-quotient-agent67.md), blob 5772b88f4a37df7b12211abe62055692513c14a4.
 
-**Checks:** Source line 822 and undefined-disconnected-diameter semantics pinned. [Lean numeric minima and sharpness](../../problems/autographforge-triangle-free-restrained-diameter/sims/RestrainedDiameter67.lean), blob fc7ce9e6bd53cdd03e8a147ebc2df16c468f1ba9, 12 standard-only axiom reports. [Agent 44 ACCEPT](../../problems/autographforge-triangle-free-restrained-diameter/im-results/independent-review-agent44.md) of exact proof and equality classification; source checked, scoped priority favorable. Second independent review and final priority clearance pending.
+**Checks:** Source line 822 and undefined-disconnected-diameter semantics pinned. [Lean numeric minima and sharpness](../../problems/autographforge-triangle-free-restrained-diameter/sims/RestrainedDiameter67.lean), blob fc7ce9e6bd53cdd03e8a147ebc2df16c468f1ba9, 12 standard-only axiom reports. [Agent 44 ACCEPT](../../problems/autographforge-triangle-free-restrained-diameter/im-results/independent-review-agent44.md) of exact proof and equality classification; source checked, scoped priority favorable. [Agent 59 ACCEPT](../../problems/autographforge-triangle-free-restrained-diameter/im-results/independent-review-agent59.md), same frozen manuscript, independent [Lean distance-layer proof](../../problems/autographforge-triangle-free-restrained-diameter/sims/RestrainedLayer59.lean.gz) (blob d565b78dc5a505ef5ee2983f13b61cfff13c422a), five standard-only reports. Two independent mathematical reviews and scoped source/literature checks clear.
