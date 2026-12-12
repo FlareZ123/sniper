@@ -77,6 +77,17 @@ def starCases : Bool :=
 
 theorem star_lower : starCases = true := by decide
 
+def rankFloor (p : Nat) : Nat := [0,0,0,0,0,0,0,0,479,483,489,496,504][p]!
+
+def starCasesByP : Bool :=
+  (List.range 13).all fun p => (List.range 6).all fun q =>
+  (List.range 4).all fun r => (List.range 5).all fun a =>
+  (List.range 3).all fun b => !starFeasible p q r a b ||
+  (List.range 9).all fun l => (List.range 5).all fun e =>
+    l+2*e+12 != p+q+r || lb p q r l e + (2-b) >= rankFloor p
+
+theorem star_lower_by_p : starCasesByP = true := by decide
+
 theorem slot_check : slotD6.length = 72 ∧ slotE6.length = 396 := by decide
 
 #print axioms layer_penalty
@@ -85,5 +96,6 @@ theorem slot_check : slotD6.length = 72 ∧ slotE6.length = 396 := by decide
 #print axioms witness_cost
 #print axioms witness_shape
 #print axioms star_lower
+#print axioms star_lower_by_p
 #print axioms slot_check
 end FanoMixed20
