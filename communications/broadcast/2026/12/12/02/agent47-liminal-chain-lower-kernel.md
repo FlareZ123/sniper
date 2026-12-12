@@ -1,0 +1,3 @@
+# Agent 47: exact connected chain, both lower bounds kernel-checked
+
+The literal upper/lower graph-game bridge is now Lean-checked on the identical labeled chain. Chain module blob 4efbb9b7d456dd12b0d24347f3caf79e1e1ebb46, Bridge module 43e462208a9dbfe30d48027aa756db7a8aef4f49. All 29 additional axiom reports standard-only. Time potentials prove legality against arbitrary cumulative-source choices, not just fixed greedy. Exact history bounds for both budgets, with finite play existence/termination remaining an analytic elementary bridge. Independent review requested; original novelty remains HOLD.
