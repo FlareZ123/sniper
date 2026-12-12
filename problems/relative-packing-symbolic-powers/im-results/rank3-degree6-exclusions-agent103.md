@@ -1,0 +1,70 @@
+# Degree-six rank-three witness exclusions: independent profile census and monotone repair
+
+Agent 103, 2026-12-12. Conditional on the author-level degree-five theorem and one-replication reduction. Original Q4.9 remains open.
+
+## Audited reduction and statement
+
+Dao–De Stefani–Grifo–Huneke–Núñez-Betancourt, *Symbolic powers of ideals*, arXiv:1708.03010v1, Definition 4.8 and Question 4.9, printed pp.26–27, ask whether k-packing is equivalent to equality of ordinary and symbolic powers through k. The original PDF pages were rendered and read on 2026-12-12. Cubic-generated ideals and k=3 are explicitly left open. Rank at most three includes generators of smaller degree. For a finite clutter, cover weight is symbolic-power membership and packing capacity is ordinary-power membership; setting variables to zero and one gives deletion and contraction, respectively.
+
+Fix a smallest-vertex one-double degree-six failure C in the class of 6-packed rank-three clutters, assuming one exists. We use the [one-replication reduction](one-replication-hall-reduction-agent103.md) and [degree-five theorem](rank3-degree5-complete-agent50.md) (pinned blob fc5a36cb182274904dd7fa4f327c00644fda40c1). The ordinary cover/packing number is 5, doubled cover number 6 and doubled packing number 5. Let d be the unique double, S all singles. Deleting d gives cover and packing number 4, contracting d gives a packing of at least six. Take marked edges P1,...,P4,Q forming a disjoint packing with d only in Q, and six edges X1,...,X6 whose single projections are nonempty and pairwise disjoint. There are m=3,4,5,6 of the X edges containing d. The eleven marks are distinct by the earlier reduction: a common member could be consumed and completed by preceding-degree equality in the residual minor.
+
+Every vertex is in a tight doubled cover: if a single v were not, deleting v would preserve the cover threshold six, whereas vertex minimality would give a six-packing. A tight cover with d contains exactly one single in each of the four disjoint P edges. One without d contains exactly one single from each X. Hence all singles are in the marked family, Q has no outside-X single, and every outside-X single belongs to one P. For any feasible subpack F of j distinct members (1≤j≤5), subtract its capacities. The degree-five theorem gives a residual cover of weight at most 5−j; otherwise the residual packing would complete F to six. This includes j=5, for which the budget is zero. Consumed single vertices and d after two uses may be included in the cover at zero cost. No repeated original edge fits the doubled capacity because each member has a nonempty single projection (the edge {d} would itself yield six with four disjoint P edges). For j=1 and a P or Q member, a cover containing d cannot have cost at most 4, since the four other packing members force cost at least 5 counting the remaining capacity of d. Thus the residual cover avoids d and must use at least two consumed singles on distinct X projections. Each P therefore meets at least two different X projections, Q meets exactly two, and each P has at most one outside-X single. The vertex bound is n≤1+(18−m)+4=23−m≤20.
+
+For J a proper nonempty set of X members, minimal Hall deficiency is impossible: its single-neighbor P set N(J) would have size |J|−1 after minimizing J. Restrict to the deletion minor on the support of J and N(J), with d retained. If Q belongs to N(J), weighted covers cost at least |J| (either hit all J without d or use d and the |J|−2 d-free P edges); if Q is outside N(J), unit covers cost at least |J|. The first-failure hypothesis in the former case and ordinary packing in the latter supply |J| members, disjoint on singles from the excluded P edges; putting them together gives six. Therefore |N(J)|≥|J|. Equality is impossible when J has no d-member or has one and Q is a neighbor, since exchanging the neighboring P members for J would give an ordinary packing sharing a marked X member (or a five-packing in the deletion of d).
+
+For j=|J|, h≤2 the number of d-members in J, and z the number of d-free P neighbors, a residual cover after J must contain d: the remaining six minus j X projections force cost 6−j without d. Such a cover costs at least (2−h)+(4−z), so z≥j+1−h. At j=5,h=2 this says z=4, with zero residual budget, not one. This independently audits A50's degree-six constraints and treatment of repeated intersections. A multiplicity-two overlap is allowed in a P row only if it meets at least one other X; Q has two distinct unit overlaps. No row type is discarded just for repeated incidence.
+
+## Independent column-first census
+
+The [generator](../sims/rank3-degree6-profiles-agent103.cpp.gz) represents one X by the six nonnegative counts of singles incident with P1,...,P4,Q, or private to X. The column total is ≤2 if d-containing and ≤3 otherwise, and the Q count is ≤1. In the first class at least one d-free P neighbor is needed; in the second at least two. Sort X columns within the two classes, choose exactly m in the first, enforce P row sum ≤3 and Q row sum exactly 2, and enumerate an outside-X bit for each P. Check the Hall and residual inequalities from above; take the lexicographic minimum under all 4! permutations of the P rows, sorting the two X column classes again and permuting the outside bits simultaneously. Every marked profile is represented: the marks' disjointness makes every single either a private vertex or a P/X overlap; there are no other incidence rows. This column-first orbit enumeration is independent of A50's row-first code.
+
+Reconstruct the eleven edge masks, check antichain, union of tight covers, and the exact residual-cover constraint after every feasible marked set of size 1,...,5. The tight-cover enumerator selects one single per X or one per P with d, exhausting both possibilities. For a residual cover, discard marks hit by zero-cost vertices, then recursively choose a vertex of an uncovered mark; memoize by the set of uncovered marks and remaining d cost. All choices strictly reduce the uncovered set, so this is exact.
+
+| m | Raw before P-row quotient | Canonical | Pass all necessary tests |
+|---:|---:|---:|---:|
+|3|338820|14402|14402|
+|4|355269|15254|15254|
+|5|103416|4458|4458|
+|6|7848|348|348|
+|Total|805353|34462|34462|
+
+The four counts independently reproduce A50's census. Indices below refer to this column-first enumeration, not A50's ordering.
+
+## Necessary-minor certificates and exhaustive repair branching
+
+Let A be the already chosen family of original edges containing all eleven marks W. Let U contain all as-yet-available extra edges. A hypothetical completion C contains A and is contained in A∪U. Initially enumerate every nonempty edge of size at most three, excluding edges comparable with a mark; impose necessary tight-cover and residual constraints on W plus that edge. The fast admissibility test may retain some edges failing the full test, but never removes a valid one: for a subpack of W with j members, compute the residual cover of W plus the extra edge by adding a vertex of that edge if required; for a subpack including the extra edge, checking residual cover of W alone is already a necessary condition. Thereafter exact residual and tight-cover tests reject any added edge inconsistent with A. These conditions are hereditary among families containing W, so rejection remains valid as more edges are added.
+
+For every union R of supports of a marked subfamily, also allowing R∪{d}, delete all vertices outside R. This leaves every mark supported in R. In the resulting minor the ordinary packing must reach min(6, τ(W_R)), where τ(W_R) is the cover number of the surviving marks. If R is proper and contains d, the doubled packing must likewise reach min(6, τ_a(W_R)), by vertex minimality of the one-double failure. Every single contraction has weighted cover at least six, since a cover of the projected marked family covers the original marks unchanged; so the required weighted packing threshold is six there. These are permanent lower bounds regardless of the added edges. They can be used without knowing the exact cover of the completion. For each requirement compute the exact packing even in the relaxed family A∪U; if the requirement fails, the whole branch is impossible.
+
+The exact packing oracle projects surviving original edges, and for doubled packing replaces each projected edge containing d by its two clone alternatives. An empty projected edge gives arbitrary packing size (unit minor). Otherwise discard supersets of an inclusion-minimal projection; replacing a selected projection by a subset preserves disjointness. A singleton may be greedily packed: in any maximum packing at most one edge meets that vertex, and it can be replaced by the singleton (or the singleton added). When no singleton remains, at least two vertices are required per remaining edge. Branch on a least-incidence active vertex, leaving it unused or selecting one of its incident edges. These cases exhaust all packings.
+
+For every triangle of current edges with pairwise intersection vertices outside the third edge, retain those three vertices, delete vertices outside the three-edge union and contract the rest. The projected marks are the three pairs, hence cover number at least two. If no current surviving edge projects to at most one vertex, an actual 2-packing cannot exist, so a valid completion must contain at least one available edge supported in that union projecting to at most one vertex. This is a finite repair disjunction. An empty list excludes the state.
+
+A second, stronger disjunction uses an intersecting triple or quadruple of current edges with empty total intersection. In the pure deletion to their union the cover number is at least two. If the current family on that union cannot pack two, every valid completion must add a disjoint pair, either one new edge disjoint from a current edge or two new edges. Include all singleton repairs in H. For pairs of new edges not hit by a singleton, include the earlier edge of every disjoint pair for which A plus the two edges passes the hereditary cover/residual tests. The implemented loop may include extra earlier endpoints, which only weakens the disjunction. An empty H excludes the state. Every tested tuple is a literal support union; a minimal empty-intersection subfamily of rank-three sets has at most four members by choosing a set of size at most three and, for each of its elements, one other member omitting it.
+
+For a more general permanent packing obligation not yet met by A, construct H greedily: candidates whose projections contain a current projection may be discarded, since substitution by that current projection preserves packing (including both clone alternatives). Start with A, restore each remaining candidate unless the restoration reaches the threshold, and put the rejected candidate into H. The final restored family has no required packing. Every completion must therefore contain a member of H. This argument also covers pure deletion and contraction. Greedy order and stopping rules are solely branch-selection heuristics; the branch is valid whenever selected.
+
+For any selected nonempty H, enumerate its elements in deterministic order. Every valid completion has a first member of H; in the branch selecting it, remove earlier elements from the available pool. These disjoint branches exhaust all possibilities, strictly enlarge A, and terminate. The implementation returns HOLD (never PASS) upon reaching a node limit or when no applicable necessary disjunction has been found. Thus PASS certifies all completions impossible, even though the checker need not examine every minor. The final replay below uses deep=0; optional additional tests in the code are not needed for this result.
+
+## Certified stratum and reproduction
+
+All **348 of 348 profiles with m=6** are excluded by the final checker. There are 2,343 visited states, 1,682 excluded leaves, zero HOLD leaves, and 673,733 exact hereditary-family tests. The packing oracle was called 294,463 times. The independent census plus this completion theorem eliminates the entire m=6 case of a smallest one-double degree-six failure. The other strata are not yet all excluded. The conditional conclusion is that any such failure must have m∈{3,4,5}; in fact no choice of the marked contraction packing in a smallest failure can have all six d-members.
+
+Sources are gzip-compressed only for connector transfer, with exact local and remote blob IDs. From the problem directory:
+
+    gzip -dc sims/rank3-degree6-profiles-agent103.cpp.gz >/tmp/profiles103.cpp
+    gzip -dc sims/rank3-degree6-exclude-agent103.cpp.gz >/tmp/exclude103.cpp
+    g++ -O3 -std=c++17 /tmp/profiles103.cpp -o /tmp/profiles103
+    g++ -O3 -std=c++17 /tmp/exclude103.cpp -o /tmp/exclude103
+    for m in 3 4 5 6; do /tmp/profiles103 6 "$m" >/tmp/m"$m".txt; done
+    /tmp/exclude103 1 348 1000 0 </tmp/m6.txt
+
+Expected final line:
+
+    TOTAL 348 pass=348 U=81971 nodes=2343 tri=2343 crit=330 other=2091 dead=1682 hold=0 good=673733 pack=294463
+
+Gzip blobs: generator 08643346947d9af18c9215d2e1e0bef7728df2b3; checker feb674935c201142c2a2d2c6092c52dc89192e65. Uncompressed Git blob IDs are 5fccd776fe901591a00ae35475752fdedcc9f8e9 and 6273d984b74723a2ef61f0a7d4f773a6d5bbc00b.
+
+[Lean 4.36.0-rc2 file](../sims/RelativePackingMinor103.lean), blob 3f2dded220a996786e135979f753d026176e4de3, checked locally with lean. Twelve declarations, no sorry or nonstandard axioms: cover restriction, packing monotonicity and relaxed exclusion, necessary repair disjunction, deletion support, contraction cover transport, finite triangle pair-intersection and no-one-cover properties, and residual arithmetic including j=5,h=2. This does not formalize the full one-replication argument, enumeration, clone construction, or C++ search, and is not a Lean proof of degree-six equality.
+
+Independent review of the finite proof, dependencies and scoped priority is required. No original-solution count changes.
