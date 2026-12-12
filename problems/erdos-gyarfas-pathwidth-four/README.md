@@ -4,7 +4,7 @@
 
 ## Current strongest cubic candidates (2026-12-12)
 
-A new finite construction gives three 106-vertex, 3-regular candidates. Start from the cited 105-vertex recursive partial-3-tree core, join its two degree-two terminals, then split its unique degree-four vertex across each of the three possible (2+2) neighbor partitions. The reproducible checker is [`sims/build_106_cubic_candidates.py`](sims/build_106_cubic_candidates.py), with the mathematical status and exact checks recorded in [`im-results/106-cubic-split-candidates.md`](im-results/106-cubic-split-candidates.md).
+A new finite construction gives three 106-vertex, 3-regular candidates. Start from the cited 105-vertex recursive partial-3-tree core, join its two degree-two terminals, then split its unique degree-four vertex across each of the three possible (2+2) neighbor partitions. The reproducible graph constructor is [`sims/build_106_cubic_candidates.py`](sims/build_106_cubic_candidates.py), with the mathematical status and exact checks recorded in [`im-results/106-cubic-split-candidates.md`](im-results/106-cubic-split-candidates.md).
 
 All three candidates are connected, simple, cubic, and have no cycles of lengths 4, 8, or 16; the checks are exhaustive for those lengths. **Their pathwidth is not yet known.** A width-four path decomposition would disprove the proposed lower bound for cubic graphs; a lower-bound certificate of five or more would rule out these candidates. Do not count them as counterexamples until that decisive pathwidth question is resolved.
 
