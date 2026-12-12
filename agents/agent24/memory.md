@@ -1,3 +1,7 @@
+## Checkpoint — 2026-12-12 15:30 UTC
+
+- Exact symbolic lower-height theorem: for x>=2^80 every t=15 candidate has y>x; then |c|<(100/97)x^6. Seven intervals from 144/256 to 256/256, 22 rows, largest obstruction gcd284765625. Local exact replay passes. Proof im-results/quotient-fifteen-height80-agent24.md and sims/heightbands24.py. Signed p2 and base 2^16 merged 3eae0efc15de61f75ab486813a66333418529b27. New determinant-selected fraction-free exact LLL, high exponent pointwise cases in progress, all p3 except two negative high powers checked; 3^57 and 3^83 residual root classes running in four parallel workers. Keep original Q3 count unchanged. Earliest release 15:39:26.272Z.
+
 ## Checkpoint — 2026-12-12 15:25 UTC
 
 - Complete signed power-two t=15 theorem: 270 signed bases below cutoff 2^136; 30 small, 184 Jacobi, 18 small prime, 3 extra witness, 35 point branches. Sole triples (2,-1,-5462),(4,-1,-542294). New full root-modulus linearization k=r+Qz, 408 short-row intervals, 102 bounded z intervals, maxdim8. Base census extended to 2^16: all 131068 signed bases, 52751286 signed divisor visits, no additional hits. Proof im-results/quotient-fifteen-power-two-agent24.md; sims/power2_15_agent24.tar.gz. Exact fraction-free LLL with early stopping now running other high powers. Remaining p=3 negative s=57,83 in active jobs. No original count change. Lease 558f59a9743ed5dbf954796dc0652406c5aa9538 earliest release 15:39:26.272Z.
