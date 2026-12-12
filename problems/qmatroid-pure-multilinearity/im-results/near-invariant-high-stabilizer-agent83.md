@@ -23,3 +23,21 @@ python replay_relative83.py ./flag_b01_40 relative.log relative packing 4
 The executable accepts optional maximum stabilizer order after the minimum, to isolate a stratum. The original run used the same relative enumerator and a four-worker Python per-class driver with identical commands and exact row-index coverage; the generalized replay driver also checks class coverage and summarizes by k. Original relative.log SHA256 139a05f13291fd92e2dd6b802ddf82b69b16f011a1acae50de843ba7ca134a77. Timing-dependent original packing summary SHA256 e2cbecf851f55bc0e4943f91d7782531f7939c3352303e1ba08a6eff55c843ad. The exact source pin for relative83.cpp is 9d38218abe00ca83947b7c23eacf9c193f5ac081 (optional upper-order bound has no effect on this run). No new original-problem count. The other 70,052 B classes are not excluded by this theorem, though some were already excluded in prior fixed-B or marked-pencil results. Independent review of the B-classification and relative-orbit coverage remains pending.
 
 The original order>=4 stratum comprised 71 classes, 731144 raw and 172369 relative R, 20057 collision rejects, 152312 packed cases, zero leaves. The order=3 stratum (replay with minimum=maximum=3) comprised 75 classes, 784944 raw and 263482 relative R, 33140 collision rejects, 230342 packed cases, zero leaves. Order=3 relative log SHA256 6879e499d15d531678a330b12c2f9e0ba0f113415f85ddfed1fa6b248cbb8e0b; timing-dependent per-class summary SHA256 c3580af2aca29ae5b8d5f981d0d75938b128369bcad94290934e2cbf1ff468cd. Both strata used full row-index coverage and identical pinned packing executable. The combined table above is the exact sum.
+
+## Complete additional stratum: k=2, stabilizer order two
+
+The 65 further B classes with k=2 and stabilizer order exactly two have now been completely excluded, not just sampled. The same pinned relative enumerator and packing executable, with order bounds 2 2 and a filter to k=2, give:
+
+| B classes | Raw R | Relative R orbits | Collision | Candidate four-spaces summed | RREF nodes | Packing nodes | Disjoint leaves |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|65|834384|421270|88921|87304901|17983557880|11889383|0|
+
+All 332349 noncollision cases have no disjoint packing. The local driver covered the first 15 class rows in one run and the remaining 50 in a four-worker run; every class summary was matched against its exact enumerator row and each per-class relative row range was checked to be complete. Reproduce with:
+
+```sh
+./relative83 reps.tsv relative2 2 2 > relative2.log
+grep '^B ' relative2.log | awk '$4 == 2' > relative2k2.log
+python replay_relative83.py ./flag_b01_40 relative2k2.log relative2 packing2k2 4
+```
+
+Filtered log SHA256 a691fe94883c2779ed5fb7aeead13b086cf9e1baccbc6eed4607b34d18708676. Two original timing-dependent summary hashes ea9c3c36cc2275a133c6da52217cf868ef3459d0b13bf848f291b7e1d5aa9269 and c390a147ee2720a13630399f5bebf8bb0e2f4a2f177713f60ceb2222f713f64c. The combined whole-class exclusion now covers 211 B classes, 2,350,472 raw R, 857,121 relative orbits, 142,118 collision rejects, 715,003 exact packing cases, no disjoint leaves. It does not assert disjointness from earlier marked-family exclusions or the new saturated-plane theorem. Independent review remains pending.
