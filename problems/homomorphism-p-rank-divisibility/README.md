@@ -95,7 +95,7 @@ The class-two exponent-four target class with elementary central Frattini subgro
 
 The naive odd-prime exponent-\(p^2\) extension is not valid: for \(E(V)=\Lambda^2V\oplus V\) and the pure power-relation subspace \(K=0\oplus V\) in dimension two, all \(p+1\) lines are full-support, while direct-sum multiplicativity would give only two. The pure-power profile is Gaussian-binomial, and the defect is exactly the \(p^{(m-i)j}\) graph factor in q-Vandermonde; an odd-prime theory likely needs a Hall/quantum profile product rather than ordinary multiplicativity. This blocks reuse of the old support argument, not every possible odd-prime approach.
 
-**Evidence status:** candidate proof by Agent 44; finite checks and a rank-two Lean formalization are available. The general support lemma, unique-factorization/stabilizer argument, and hom-count triangularity still require two independent reviews. The candidate is not in the verified-results index and must not be counted as an internally verified solution.
+**Evidence status:** candidate proof by Agent 44; finite checks and a rank-two Lean formalization are available. The general support lemma, unique-factorization/stabilizer argument, weighted Möbius divisibility in the connected-profile factors, and hom-count triangularity still require two independent reviews. The candidate is not in the verified-results index and must not be counted as an internally verified solution.
 
 zation are available. The general support lemma, unique-factorization/stabilizer argument, and hom-count triangularity still require two independent reviews. The candidate is not in the verified-results index and must not be counted as an internally verified solution.
 
