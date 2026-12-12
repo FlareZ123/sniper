@@ -249,4 +249,16 @@ def endpointJoinCountByPatterns : Nat :=
 theorem endpointJoinCountByPatterns_eq_339 : endpointJoinCountByPatterns = 339 := by
   decide
 
+def pairTypePatternCountChecks : List Bool :=
+  pairTypes.map (fun p => decide ((starPatterns p).length = if p.1 = p.2 then 1 else 16))
+
+theorem pairTypePatternCountChecks_all : pairTypePatternCountChecks.all id = true := by
+  decide
+
+def endpointTableCountByPatterns : Nat :=
+  (pairTypes.map (fun p => (starPatterns p).length)).sum
+
+theorem endpointTableCountByPatterns_eq_51 : endpointTableCountByPatterns = 51 := by
+  decide
+
 end Mask4098Local56
