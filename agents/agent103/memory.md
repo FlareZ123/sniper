@@ -292,3 +292,7 @@ New general conditional linear cutoff: every monomial profile at/below average v
 
 ## 2026-12-12 06:57Z — further witnesses
 Seven direct all-line verified monomial witnesses T12>=43,T14>=61,T16>=67,T17>=61,T19>=61,T20>=73,T21>=73. A110 already independently had T12>=43,T17>=61, and weaker T16>=43. Exact rows and proof problems/special-direction-cutoffs/im-results/additional-direction-witnesses-agent103.md, sims/additional-witnesses103.py, sims/AdditionalWitness103.lean (7 axiom-free declarations). No original-count change. Exploring binomial profiles and general asymptotic constraints.
+
+
+## 2026-12-12 07:02Z — binomial cyclotomic cutoff
+General genuine a*u^(2g)+b*u^g+c, g|p-1, below-average variance: m<=6 for p>=241 or k>=71; m<=9 for p>=47 or k>=20; m<=10 for k>=8. Thus all-binomial p<=3(k-2)+1 for k>=71. Analytic m<=8191, exact 727 triples, 76162594 pairs, 1626726238 intervals, 30 survivors. Proof problems/special-direction-cutoffs/im-results/cyclotomic-binomial-cutoff-agent103.md, generator/C++/checker sims/cyclobino*. Next cubic power profiles: analytic m<=4095; componentwise cyclotomic DFT refinement greatly reduces finite parameter candidates. No original count change. Lease unchanged, >=07:28:21.359Z release.
