@@ -507,3 +507,6 @@ Claim adf84a9b125eda7b28d0a1d81a9cb9a62af36a3c, 13:08:37.215Z; #4332. New coplan
 
 
 2026-12-12 checkpoint 4: closed E12 signed mass34 quartic exception. All six omitted profiles quartic, common fourth-power kernel, global translation kills cubic terms. Exact SignedQuartic26.cpp/out (10 PGL orbits, 156 residue systems/lift leaves, zero survivors) gives two parallel lines, so refined-cap rechart/mass204 excludes E12 infinity splitting too. Proof im-results/seventeen-221-signed-quartic-agent26.md. Now every virtual non-low time in every surviving coplanar shape must be nongenuine. Next: use near-full two-sided split polynomial and projective owner structure to exclude nonsplit configurations.
+
+
+2026-12-12 checkpoint 5: no translation-symmetric full rank-distance extension (two missing pairs in distinct scalar cosets give invertible midpoint difference forcing projective owner); arbitrary nonprojective extension K upper 6/6/7/7/8/9 for b8..13. Actual partial code, no extension assumption: one full scalar coset forces projective owner; at most eleven full cosets, at most ten E14--17. h=4 integer collision-capacity/packing census plus E14 eight-quadratic sign contradiction. Proof im-results/seventeen-221-full-cosets-agent26.md; FullCosets26.cpp and Subowner26.py. Restricted only, mass204 dependency via no two full lines at infinity.
