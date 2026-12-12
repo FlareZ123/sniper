@@ -5,7 +5,7 @@ from translation_replay25 import CNF,anchor_rows,table,base,check
 from geometry107 import census
 from certtrans25 import write_formula
 from pathlib import Path
-import argparse,base64,zlib,json,hashlib,copy
+import argparse,base64,zlib,json,hashlib,copy,csv
 import numpy as np
 
 def load(p):return json.loads(zlib.decompress(base64.b64decode(Path(p).read_text().strip(),validate=True)))
@@ -33,6 +33,17 @@ def audit_translation(D,records,extra,a):
   assert table(q,vs,R[sel])==r['nodes'];f=a.out/f'{o}-extra-{cs[0]}.cnf';q.write(f);check(a,f,r['cnf_sha256']);act+=r['actions']
  return act
 
+def slice_receipts(path):
+ if path.suffix=='.csv':
+  for r in csv.DictReader(path.open()):
+   yield {k:int(v) if k in ('orbit','a','b','nodes','actions') else v for k,v in r.items()}
+ else:yield from json.loads(path.read_text())
+
+def slice_formula(D,mask,r):
+ if r.get('mode','forward')=='forward':return formula(D,mask,r['orbit'],r['a'],r['b'])
+ from strongtable25 import formula as strong
+ assert r['mode'] in ('strong','strong-hybrid');return strong(D,mask,r['orbit'],r['a'],r['b'],r['mode'])
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('im',type=Path);p.add_argument('--out',type=Path,default=Path('residual_replay25'));p.add_argument('--replay',action='store_true');p.add_argument('--cadical',default='cadical');p.add_argument('--checker',default='./check');p.add_argument('--receipts',type=Path,nargs='*',default=[]);p.add_argument('--flat-old',type=Path);a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True)
  if not Path('anchor.npz').exists():
@@ -42,8 +53,8 @@ def main():
  mask,closed=frozen(D,old,records,extra);assert int(mask.sum())==28708 and len(closed)==18;assert hashlib.sha256(np.packbits(mask,bitorder='little').tobytes()).hexdigest()=='02336c32770f02062f4fbfc08f41cf3a62b39c852e945dc1b76dc06cc800c8ff'
  print('TRANSLATION PASS',act,'actions; frozen residual',int(mask.sum()),'closed',len(closed),flush=True);remain=mask.copy();seen=set();extraact=0
  for f in a.receipts:
-  for r in json.loads(f.read_text()):
-   o,i,j=r['orbit'],r['a'],r['b'];q,ids,nodes=formula(D,mask,o,i,j);assert nodes==r['nodes'] and digest_ids(ids)==r['ids_sha256'];ss=set(map(int,ids));assert not seen.intersection(ss);seen.update(ss);assert remain[ids].all();f=a.out/f'{o}-residual-{i}-{j}.cnf';q.write(f);check(a,f,r['cnf_sha256']);remain[ids]=False;extraact+=r['actions']
+  for r in slice_receipts(f):
+   o,i,j=r['orbit'],r['a'],r['b'];q,ids,nodes=slice_formula(D,mask,r);assert nodes==r['nodes'] and digest_ids(ids)==r['ids_sha256'];ss=set(map(int,ids));assert not seen.intersection(ss);seen.update(ss);assert remain[ids].all();f=a.out/f'{o}-residual-{i}-{j}.cnf';q.write(f);check(a,f,r['cnf_sha256']);remain[ids]=False;extraact+=r['actions']
  print('RESIDUAL PASS',len(seen),'additional exclusions;',extraact,'actions; remaining',int(remain.sum()),'closed',56-len(np.unique(C1[remain])),flush=True)
  print('OPEN',sorted((int(((C1==o)&remain).sum()),int(o)) for o in np.unique(C1[remain])),flush=True)
 if __name__=='__main__':main()
