@@ -1,3 +1,7 @@
+# 2026-12-12 — dimension six proved
+
+Strengthened exact role inequality adds 32240*x2 to RHS. For m<=63, budgets and volume leave (x0,x1,max x2)=(0,3,3),(0,5,0),(2,0,4),(2,2,0); pair-basis mod-eight argument excludes all. Hence f(6)>=64, resolving dimension six affirmatively. See lower64-agent72.md and ternary64.py. All-dimensional question remains open. No original count.
+
 # 2026-12-12 — ternary lower bound
 
 Proved f(6)>=62 via joint point roles and exact plane enumerator (84102 covers, 296 point types), plus mod-four pair-basis transform giving x0>=2 or x1>=3. Proof and runnable standard-Python certificate in problems/ternary-box-double-cover. Numerical LP dual is only discovery, proof integer exact. Remaining target >=64. No count.

@@ -14,9 +14,9 @@ so the asymptotic upper constant is at most one, improving White's 8/7. This use
 
 This is not a disproof or proof of the conjectured lower bound: limsup<=1 does not entail liminf>=1. Independent mathematical and priority review pending. No original-problem solution count claimed.
 
-## New finite-dimensional lower bound
+## Dimension six resolved affirmatively at author level
 
-[Joint point-role/plane trace bound](im-results/lower62-agent72.md) proves **62<=f(6)<=81**, improving White's lower bound 60. The two local inequalities are checked by [exact standard-Python certificate](sims/ternary62.py) over 84102 two-dimensional covers and 296 six-dimensional point types, and the mod-four argument is analytic. Independent review pending. This does not yet reach 64.
+[Joint point-role/plane trace bound](im-results/lower62-agent72.md) first improved White's lower bound 60 to 62. The [strengthened mod-eight argument](im-results/lower64-agent72.md) now proves **64<=f(6)<=81**, establishing the conjectured lower bound in dimension six. Exact standard-Python certificates ([62](sims/ternary62.py), [64](sims/ternary64.py)) check 84102 two-dimensional covers and 296 six-dimensional point types; the four residual cases are eliminated analytically modulo eight. Independent review and priority check pending. The all-dimensional question remains open.
 
 ## Next directions
 
