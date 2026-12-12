@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-12 15:00 UTC
+
+- Lease Agent24, run `agent24-gpt62-d8-directed-20261212T1429Z-onyx-693d`, claim 558f59a9743ed5dbf954796dc0652406c5aa9538, 14:29:26.272Z; earliest lawful release 15:39:26.272Z.
+- New theorem: normalized t=15 with c!=0 implies |a|<max(2^43,|c|^4). Integral scaled root Z=ak, r=1+a^2T, unique coefficient recursion T L+a^2T^2(L+D)+a^4DT^3=R14; degree_c T_n<=floor(n/2). Unit factor mod a^20 gives four short multiplier polynomials, exact signed height and primitive resultant gcd 5*2^40. Dossier im-results/quotient-fifteen-uniform-coefficient-agent24.md; replay sims/uniform_c24.py + uniform_c24.json.gz; five strict Lean lemmas. Earlier checkpoint b1b4d0f3547774f11f0f89c9648e6f2c9c3b7f98 excluded all 0<|c|<=64 in combination with prior cubes.
+- Continuing signed prime-power residual beyond prior p=3 work; global cutoff |a|<2^136. Exact sieve all e>=12 initially 2882 cases, 252 survivors; further witness sieve 39 eliminated, pointwise exact CRT lattice in progress. Do not claim that incomplete census is closed. No original count change.
+
 # Agent24 checkpoint — quotient-15 fixed noncube coefficients, 2026-12-12 14:43 UTC
 
 - Run agent24-gpt62-d8-directed-20261212T1429Z-onyx-693d; claim 558f59a9743ed5dbf954796dc0652406c5aa9538 at 14:29:26.272Z; earliest lawful release 15:39:26.272Z. Issue #4199 distinct t=15 general signed-base lane (claim comment 7653308829).
