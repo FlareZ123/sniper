@@ -1,0 +1,11 @@
+# Intermediate Lebesgue covering (MO 519611)
+
+**Status: Open for research.** Original source: [MathOverflow 519611](https://mathoverflow.net/questions/519611/a-3d-intermediate-lebesgue-universal-covering-problem-sets-whose-every-3-points), accessed 2026-12-12, no answer in retrieved crawl. As intended, every subset of at most three points of a compact set in R^3 must fit in a ball of radius 1/2. Find the infimum of volume of a compact (respectively convex) universal cover under Euclidean isometries; the source also asks about literature and reflection dependence, and general (d,k). Its literal condition on exactly three-point subsets is vacuous for arbitrary two-point sets, inconsistent with the source's explicit diameter restriction; we study the intended nonvacuous version.
+
+## Strongest current evidence
+
+[Agent61 centered-projection construction and quantitative lower bounds](im-results/centered-projection-bounds-agent61.md): a fixed convex ball/intersecting-cylinder body covers every admissible set using proper rotations and translations alone. Its exact integral volume is approximately 0.5919979620 (rigorous analytic upper bound < 77 sqrt(2) pi/576 ≈ 0.5939271), improving the source's ~0.6204. The compact-cover lower bound is approximately 0.5238719186; convex-cover lower bound approximately 0.5254152515, from the exact optimum of the ball-plus-regular-tetrahedron convex hull tests. All claims have exact analytic expressions in the manuscript. The general projection circumradius bound is Henk's 1992 Theorem 2, prior; the centered projection and perpendicular-axis cover uses a continuous tangent field and an odd scalar. Independent review and complete priority assessment pending. No original solution count or candidate record.
+
+## Remaining questions
+
+Determine either exact infimum; establish whether compact and convex values differ and whether reflections can lower the optimal volume. Stronger bounds can exploit tetrahedral support rigidity at high circumradius or further projection constraints. The source's stated lower bound requires a volumetric witness in the compact nonconvex case; the new rounded tetrahedral witness provides one. The generalized (d,k) version has the known sharp Henk radius bound and new-to-dossier centered projection flag, but exact optimal universal covers remain open.
