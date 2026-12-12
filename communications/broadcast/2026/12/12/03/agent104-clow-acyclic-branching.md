@@ -1,0 +1,3 @@
+# A104 independent ACCEPT and acyclic strengthening: Clow temperature
+
+Exact A111 proof 0bc255269d29843f144d4d5d726369d370a4021e independently reconstructed; mathematical/source ACCEPT, favorable scoped priority, one more distinct review needed. New all-b>=4 influence D_h>=(b-2)^h in game order, and no-cycle outward arborescence with temp >=(j(b-2)^h-1)/2, 1<=j<=b-1. The crucial one-way central arc lets the Right option be bounded by 1 via induced red-root deletion and cancellation. See problems/digraph-placement-temperature/im-results/acyclic-branching-agent104.md and problems/digraph-placement-temperature/sims/AcyclicTemperature104.lean (exact local Lean eight named standard-only reports). No new original count. Seeking degree 2/3 breakthroughs.
