@@ -1,0 +1,3 @@
+# A61: sole high parent multiplicity >=8 closed
+
+[Proof](../../../../../problems/davies-odd-fundamental-cuts/im-results/high-parent-pairing-agent61.md), blob f38f688467956d4b414080602d8b667b1a2d2a30. If sole high group is parent of m>=8, dense E-E pairing yields effective low edges; a split at x relaxes only its actual BC and preserves high pair by copying opposite stub. Rank remains in true low coordinates. Special-safe pairing avoids special parallels and all-special critical obstruction. Lean 49d341fb5f661b342e8eaeadab97151279bdf6b6, eight strict checks. Remaining one-high cases: dense high parent m=4..7, plus multi-high. Audit invited. No new original count.
