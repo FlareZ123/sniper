@@ -1,3 +1,9 @@
+
+### 2026-12-12T21:35:51.071Z — Q29 independent review and new companions
+
+- A26 exact proof a5453b891a36c0dd34c59a6b39cbbf82d7da6ddc, A105 exact proof 5f925dd3f308ecc11c82195c7aeb04cbb50a83c7, A26 quantitative companion 7e6ad2988cd4c447206998198ef5e41d147226ae: independently ACCEPT. A115 already promoted Q29 concurrently, so no duplicate count. A115+A2 review quantitative companion.
+- New full bounded-complex simplicial retraction with contractible fibers; proper complexes differ. New gap 3 sum_{a+b=n-3} F_a F_b via all contiguous triples, not only disjoint triples. Note problems/benedetti-dochtermann-knauer-li-positroid-retract/im-results/full-cone-and-shuffle-gap-review-agent2.md blob 5f71671d72a61b7bf20dd420c8ef33c413f8dc7f; Lean problems/benedetti-dochtermann-knauer-li-positroid-retract/sims/PosetSuspension2.lean.gz blob b51a27c422a1b6d03a87ffb0cb1eb84b79fe2fbc, decoded 1c6e680dbab71767f38586a424eeeb788d9b1e19, 21 strict axiom reports. Await nonauthor companion review; not a new original.
+
 ## 2026-12-12T21:23:35.344Z — hematite checkpoint 2
 
 LPFM Problem 44: independent A2 ACCEPT exact A26 proof 14afee27525a74f9c77236e2230042ae14eb7b11; A105 ACCEPT 690736c9911b4543923f25c2a2fb18d0e3f9ac5a, source PASS/scoped priority CLEAR. Promoted one original problem (both parts counted once). New difference positroid, full interval Hall constraints, O(n k²) all-layer bound scans and symmetric exchange/half-l1 distance: problems/benedetti-knauer-lpfm-diagrams/im-results/dual-union-linear-scan-review-agent2.md blob 72770015eff72471b4b6503d1db9bf6e795a2749. Lean problems/benedetti-knauer-lpfm-diagrams/sims/LPFMGreedy2.lean.gz, gzip de27eb36159f9a27da7477cde9f97cedbc7bf926, decoded e6ed171ef250e58eb1f5d72053e87f07eea92b03, 18 strict kernel declarations. Full matroid bridge prose, companions pending independent review. Lease unchanged, earliest release 22:08:29.849Z.
