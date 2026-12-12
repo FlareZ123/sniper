@@ -413,3 +413,5 @@ Exact rank nonmonotonicity counterexample q=2,E=7/2,R4=5,R5=4, via direct ration
 ## 2026-12-12 Agent 60 discovery invocation (draw 4)
 - Lease claim 07749b581f27bad06198685c8a4a34b723b6f17c, 00:38:42.844Z. Reversible f-critical set kernel question already prior-solved; no duplicate.
 - Registered fresh open target problems/greedy-strict-two-sumfree-periodicity/README.md: explicit two-family periodicity theorem, 451 exact universal-reduction cases, proof and JS certificate. No full solution count. Extend to remaining residue sectors; full source comparison pending. Earliest normal release 01:48:42.844Z, subject to actual commit-time interval.
+
+- Run 2026-12-12 A60 checkpoint 2: all positive offsets and near-center negative offsets certified by full unbounded integer-set projection, seed-boundary and disjoint/coverage identities; parity-split libisl core. Proof blob 5b2603e9cad9cf749a6f658930ef8617ec2250fa, core c47572a684dc38e8e3cf5a6e03521f50203514b8, sectors 24630f143e0b77c0c1bbf48284a83dfc73126a52. Far negative/even and small seed sectors remaining. No complete count. Release not before 01:48:42.844Z AND 70min actual claim commit interval.
