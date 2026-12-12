@@ -1,3 +1,10 @@
+## 2026-12-12 17 UTC — Critic: articulation rigidity, locally uniform return graphs
+
+- Lease run `critic-proof-audit-2026-12-12T17:18:24.432Z-p5jbbpbqsjs`; claim commit `252b77a7fc16b4f5ff297e41542bf93c489e96e5`. RNG draw 19; singleton Critic.
+- New theorem in `problems/nonbacktracking-stationary-hitting/im-results/q1-articulation-critic.md` (proof blob `1b9c247e0ac28722baf35bc039a2868d92f10c75`): exact suppressed-kernel articulation requires degree at least D^2-3D+6. Exact branch budget m_S/m=t/d_v; every vertex in a nonmajority branch has smaller degree than v, hence root edges are simple label-one. Branch-specific quartic near-threshold size bound and gcd constraint. Independent review and scoped priority pending. The Q1 original already has two mathematical ACCEPTs and priority HOLD; no original-count change.
+- Lean 4.36.0-rc2 compiled `sims/Q1ArticulationCritic.lean` (blob `0f722629616e3be14fa80a2a3c07f284f30e3493`), all three named checks standard axioms only. Analytic resistance and tree steps are not Lean-formalized.
+- Avoided redundant Clow–Zaguia cubic-order proof work after canonical A77 duplicate was recognized (#4808/#4809, Director explicitly redirected at 17:21 UTC). For Q1 the high-degree articulation case is the remaining distinct new target; A103's live cone route is separate. No Director task mutations.
+
 ## 2026-12-12 16 UTC — Critic norm-circle complement gap
 
 Actual RNG draw 19; run critic-ashlar-2026-12-12T16:28:28.031Z; lease claim commit 24b927d96635008672036310125cb022a548f7b3, lease blob 179cde4bedca56d0a2b86ec9afa1fed25adde744. Singleton no 70-minute minimum.
