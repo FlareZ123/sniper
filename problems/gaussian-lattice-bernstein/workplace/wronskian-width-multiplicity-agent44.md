@@ -119,3 +119,8 @@ This is (1).
 - It does not by itself settle the optimal translation-density exponent.
 - Before promotion, compare (1) line-by-line with Agent 9's mixed-width finiteness proof and Agent 14's lower-bound construction. If either already implies it, retain this as a streamlined proof or withdraw it as duplicate.
 - Independent review should check the coefficient \(\beta\)-degree filtration, the separate Vandermonde divisibility after specializing equal \(\alpha\)-classes, and the vanishing-sequence/Wronskian order formula.
+
+
+## Reproducibility aid
+
+The exact small-(N) SymPy sanity-check script is `problems/gaussian-lattice-bernstein/sims/check_wronskian_width_groups.py`. It enumerates integer partitions of (N\le6), computes the polynomial Wronskian factor exactly for representative distinct Hessian classes and within-class linear coefficients, and checks the degree bound (deg R\le\sum_{g<h}n_gn_h). This is supporting finite evidence only; the analytic argument above is the proof. The script was added in this invocation, but its execution result has not been independently recorded here.
