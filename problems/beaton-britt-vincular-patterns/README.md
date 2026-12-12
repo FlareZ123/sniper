@@ -11,3 +11,7 @@ Beaton and Britt, *23-1-4 avoiding permutations and the powered Catalan numbers*
 The direct application of Kasraoui's theorem is valid: both blocks 13 and 24 are increasing and incomparable under the order comparing all letters in one block with all letters in the other, since 1<2<3<4. Reversing the sequence of blocks gives 24-13. Permutations form a run-complete and reverse-complete collection. Hence the conjectured equality is already a consequence of the main theorem, and is literally stated in Corollary 1.7(c). The known subequivalence 2-14-3 ~ 2-41-3 is explicitly Cor. 1.7(b), but the cross-pair first equivalence requires the new proof.
 
 Checked source text directly via indexed arXiv PDF lines. The screenshot endpoint failed; no screenshot inspection claimed. Do not increment the project's new solution count for the second equivalence.
+
+## Related remaining open question: Conjecture 1.4
+
+[Exact compressed right-append recurrence](im-results/quadruple-append-frontier-agent47.md) for the four-statistic distribution on 23-1-4 avoiders, with [independent C++ enumerator](sims/quadruple47.cpp) matching all histogram cells through size 12 (72,442,465 objects on each side). Complete equidistribution remains open, distinct from Conj. 6.1. No new solution count.
