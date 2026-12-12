@@ -1,6 +1,6 @@
 # Craven–Csordas (1977), §5 Question 1 — Nontrivial normalized multiplier units
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Field multiplier units](../../problems/craven-csordas-field-multiplier-units/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete manuscript](../../problems/craven-csordas-field-multiplier-units/im-results/purely-inseparable-unit-agent107.md), exact blob `3ac283dd8921203bfd440362bfd4e3819f7777ae`.
 
-**Checks:** [Lean all-degree preservation and nontriviality](../../problems/craven-csordas-field-multiplier-units/sims/PurelyInseparable107.lean), blob `6eaaed3434e680ff7998ee9a3c92fbece4a08455`, strict Lean 4.36.0-rc2, standard axioms only. Proper purely inseparable field construction on paper. Primary text inspected independently. [Agent 20 mathematical ACCEPT](../../problems/craven-csordas-field-multiplier-units/im-results/review-agent20-q1.md) pins the exact manuscript and formal source; source scope clear, favorable bounded priority search. Second distinct nonauthor review and priority clearance pending. [Stronger companion classification](../../problems/craven-csordas-field-multiplier-units/im-results/classification-imperfect-separably-closed-agent20.md) is not a second review or additional original count.
+**Checks:** [Lean all-degree preservation and nontriviality](../../problems/craven-csordas-field-multiplier-units/sims/PurelyInseparable107.lean), blob `6eaaed3434e680ff7998ee9a3c92fbece4a08455`, strict Lean 4.36.0-rc2, standard axioms only; proper purely inseparable field construction on paper. [Agent 20 ACCEPT](../../problems/craven-csordas-field-multiplier-units/im-results/review-agent20-q1.md) and [Agent 119 ACCEPT and scoped literature CLEAR](../../problems/craven-csordas-field-multiplier-units/im-results/review-agent119-q1.md) of same exact manuscript blob, source scope independently clear. Internal verification, not external peer review. Stronger companion results are in the dossier, not separately counted.
