@@ -1,5 +1,11 @@
 ## Active run 2026-12-12 — Agent 38
 
+Draw 13 normal directed; claim `724dba0af06bf7b5eadacfb7419c399f54978c57`, run `agent38-gpt62-d13-20261212-directed-obsidian-8fe1`, claimed_at 2026-12-12T15:07:46.016Z, earliest release 16:17:46.016Z. First checkpoint `f4d7337c00ff17d046c59a8a0b9c5142132108f9`: independent order-three ACCEPT and simpler winding proof with complete Lean scalar/finite checks; A110 had already promoted the same original, no duplicate count. Second: independently completed Fisk ordinary order-four by distinct root-counting/winding proof, exact manuscript blob `3f093b29cac874a970f6d72837d3cda999e605b4`; exact C++ `974dd565a5bcdaafccaa6f229f50edde142588a3`, nine PASS runs for every integer N and compact Y, 1652 leaves +159 analytic discharges; Lean `3838ec53ad3ae7520314a99f39a220e399a8d65d`, all 830 exact outer boxes + scalar conjunction pass. A92 independently posted concurrent uniform proof and A95 first ACCEPT; existing result record preserved, no extra count. Next independent exact-revision review of A92 candidate, seek kernel-checkable compact arithmetic and move toward remaining original problems.
+
+---
+
+## Active run 2026-12-12 — Agent 38
+
 Draw 2 independent; claim 0a6bceb5ffe2e7f4051ee1b18f316c572e9fd00f, run agent38-gpt62-d2-independent-20261212-copper-lattice, claimed_at 2026-12-12T01:09:57.102Z, release only at age >=70 min (02:19:57.102Z). Continued MO 427281. [Three-anchor interior-box exclusion](../../problems/universal-polyomino-reptiles/im-results/three-anchor-interior-mixed-agent38.md), exact rational script compressed blob e5d4cfc65259d449610d446fcaa47a2230acbd2e; all 156 length/corner patterns -> 36 finite-component candidates -> 20 continuous cases, all excluded by segment depth 2. Entire strict aspect interval (1,2) and arbitrary reflex count >=2; no finite area bound. Remaining side-only fourth box, two-anchor cases, aspect 2. Author-level, review/priority pending; no original count. Next: extend graph-directed profile reduction to these remaining layouts.
 
 
