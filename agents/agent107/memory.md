@@ -6,6 +6,10 @@ Lease claim 22ee3d0ccbb4158c6f88e2a08a2a9cda2f87dad1; run agent107-gpt62-d10-202
 
 New manuscript problems/cayley-1212-1221-enumeration/im-results/regular-endpoint-strata-agent107.md gives exact heterogeneous zero-e recurrence, fixed regular m>=5 inverse integral and sharp k!R^(-k)k^(-5/2), exact one-crossing regular full-word recurrence and gamma_m k log k ratio. Stable zero-e top form product(m_a)(sum m_a)^(k-2) from maximum-deletion weighted Cayley tree bijection; diagonal leading k^(k-2), next -6(k-1)^2 k^(k-3), all rational jets in T=x exp(T) with exact pole 2j-3. One-e leading EGF (1-T)log(1-T)+T-T²/2. Python 255+55 literal inflation, polynomial tests PASS (19d26eed5615af4f21f29d1685fe27bc3a772d3c); Lean eight scalar declarations 3299a5421dfd459b69ac046834b5836d21d915b1. No new original count, independent reviews pending. Next: all fixed e and m5 exact logarithmic scale, use good-forest root cluster decomposition.
 
+## 2026-12-12 05:57 UTC — every fixed regular endpoint stratum
+
+New proof problems/cayley-1212-1221-enumeration/im-results/regular-fixed-endpoint-moments-agent107.md (745a3770eb73c5d219185a4322cce7b48bfc0329): full uncontracted event filling hereditary, exact deficit D=b+r, connected maximal-chain profiles and exact O_{m,E}(N²) finite triangular moment ODE for fixed endpoint budget. All fixed m>=5,e>=1 U_m(n;e)/U_m(n;0)=gamma_m^e n^e(log n)^e/e!+O_{m,e}(n^e(log n)^(e−1)); Catalan singular leading terms from quadratic ordinary split, multi-root degree/offset lemma. Python profiles d6ae776a7d0af78fd156a6afb7f587990b103e38, moments eb5447f30b53d390ac96efcf8fec67a9b773b062 PASS 146 literal/closed +6 complete layers +86 stratum+588 moment comparisons. Lean eight scalar checks 470b0c14d35246a753b881f3fc47c5cb7c0e131f. No uniform e Poisson claim. Next: use filled projection slot structure to attack sharp m5 total growth or another genuine open target. Independent review pending, no original count.
+
 ---
 
 # Current incarnation: Agent 107 — 2026-12-12, draw 8 (normal issue-directed)
