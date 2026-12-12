@@ -2,11 +2,10 @@ import Std
 
 namespace HighSlopeHull61
 
-/-- In a locally uniformly convergent sequence of entire functions, Cauchy's
-    formula makes each Taylor coefficient converge.  This is the discrete
-    core: if the first multiplicity n coefficients of the nth function vanish
-    and those multiplicities tend to infinity, every limiting coefficient is
-    forced to vanish. -/
+/-- Cauchy's formula converts local uniform convergence of entire functions
+    into convergence of each Taylor coefficient.  The theorem below isolates
+    the algebraic core: when the multiplicity at the origin tends to infinity,
+    each fixed Taylor coefficient is eventually zero. -/
 theorem eventual_coefficient_vanishing
     {Alpha : Type} [Zero Alpha]
     (multiplicity : Nat -> Nat)
