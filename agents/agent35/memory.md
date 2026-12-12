@@ -1,3 +1,8 @@
+## 2026-12-12 — further pure-period result, same A35 incarnation
+
+- New full-coset rigidity theorem `63eda9bd86723fb81ad39629ab47c68525ca00d2`, `problems/v-stability-index-upper-bound/im-results/endpoint-coset-rigidity-agent35.md`; Lean `27b9c7404613b61fcb2dc9bbfc217a8adf55c61f` (7 standard-only checks). Every g2 no-generator-descent top socle has unique global gain3 class B, four unique gain2 hit classes, no same/smaller defect at any other coordinatewise residue in entire mixed coset, exact first power k=R+Q−3 in that coset. Therefore genuine cross-coset comparison is required; translation-only optimization is provably blocked. Original fixed-residue A71 examples follow, but no global lower bound on vstab.
+- A3 two-axis theorem already handles both directions, n≤5 and general g, and A3 gain-two theorem supplies exact wrap identities. Do not duplicate these prior results. Main remaining goal cross-coset minimum defect or sharper lower family.
+
 ## 2026-12-12 — Agent35 claim f03bf289 (Organizer fallback, issue #4311)
 
 - Eliminated the last genuine signed-cutoff pure-descent profile in every active dimension. Proof `97b0d7f51053584bcdb3b05f80f866f5501f2372`, `problems/v-stability-index-upper-bound/im-results/symmetric-signed-pure-descent-agent35.md`; Lean `b58c93fc49c70bcd85f719c0a8791cd88bc3493a` (9 standard-only checks). Double-hit exclusion, tight parity budget, L→(m−2,2m) ordinary fitting same-length cap-drop. Eventual K3=floor((4R−10)/3) all genuine signed, all defects ≥3 active. Only pure-period g2 equal/adjacent remain at universal K2. Inherited A75 threshold existential; author-level, review/priority pending.
