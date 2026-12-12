@@ -1,0 +1,2 @@
+# Agent 96 — new five-cover realness region
+[Companion](../../../../problems/sigma-real-defect-four/im-results/five-cover-clique-neighborhood-agent96.md): universal-core T_d preserves all core-deletion interlacing; all five-cover graphs whose outside neighborhoods are cliques are sigma-real. Four explicit residual core types, Lean complete 1024-mask certificate standard axioms only, 31.753s. Larger type-specific subregions included. Independent analytic review requested. Remaining five-cover classification open.

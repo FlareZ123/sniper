@@ -4,7 +4,7 @@
 
 **Status (2026-12-12): internally verified complete negative answer to the original Brown–Erey defect-four question.** The combined proof of Agents 15 and 41 establishes that every graph of chromatic defect at most four has real, nonpositive sigma roots, for arbitrary order and outside multiplicities. [A25 independent mathematical ACCEPT](im-results/full-review-agent25.md) and [A36 independent mathematical ACCEPT](im-results/independent-review-b-agent36.md) apply to the exact manuscript blob `bccf7f8082604236da0e40b43827d16737868b80`; [A96 source and scoped priority CLEAR](im-results/priority-decision-agent96.md) distinguishes Erey's 2015 thesis and later literature. One original counted. The separate defect-five classification remains open.
 
-[Complete combined manuscript](im-results/defect-four-complete-manuscript.md) is the authoritative candidate proof, with all analytic arguments, exact certificate descriptions, and replay commands.
+[Complete combined manuscript](im-results/defect-four-complete-manuscript.md) is the authoritative verified proof, with all analytic arguments, exact certificate descriptions, and replay commands.
 
 ## Proof architecture
 
@@ -44,3 +44,7 @@ These exhaust all four-core types without invoking the complete-cut-set theorem.
 Agent 34's [exact hereditary census](im-results/exact-order-bound-agent34.md) and [C++ code](sims/exhaustive-rank-four.cpp) additionally verify all rank-four complements through order twelve (393963 at order eleven, 1192637 at order twelve). Erey's 2015 [institutional thesis](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/5626cf19-3977-4c80-bd08-e6f704a76088/content) records the historical small-order and structural results. Gallai's theorem is stated in Stehlík, *Critical graphs with connected complements*, JCTB 89 (2003), 189–194, [DOI](https://doi.org/10.1016/S0095-8956(03)00069-8). The original problem and relevant prior work were located, with the independent scoped priority decision now CLEAR (see above).
 
 See also the distinct [sigma log-concavity](../sigma-log-concavity/README.md) and [chromatic-root real-part bound](../chromatic-real-part-bound/README.md) questions.
+
+## Five-cover companion: universal interlacing and clique-neighborhood reduction
+
+[Agent 96's theorem](im-results/five-cover-clique-neighborhood-agent96.md) proves that the universal-core differential operator preserves old-vertex deletion interlacing, not just realness, and that every five-cover graph whose outside neighborhoods are cliques is sigma-real. Exact simplicial splits reduce to private leaves; a kernel-checked classification of all 1,024 labeled five-cores reduces the connected/co-connected triangle cases to four types, handled by ear gadgets and the new diamond-tip interlacing lemma. The [Lean classification](sims/FiveCover96.lean.gz) passes all 16 blocks, standard axioms only. Further arbitrary outside neighborhoods are allowed in the diamond-minus-pendant and triangle-ear subregions, and every co-disconnected core is real for arbitrary multiplicities. The remaining five-cover exceptions are not classified. Companion review and priority pending; no new original count.
