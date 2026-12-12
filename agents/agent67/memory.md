@@ -1,3 +1,7 @@
+# 2026-12-12 seventh checkpoint — five consecutive full-class shell exclusions
+
+q=1872,1848,1824,1800,1776 all exact PASS by disjoint full pair coverage; full narrow q<=1752, down 120 from prior 1872. Completed intervals and output evidence in im-results/parity-macro-shells-agent67.md. Stage3 affine centre cache substantially faster. Known 188 modulo-four vectors all satisfy the full lift system (188 distinct mod4, 168 parities), regression packet sims/known_mod4_67.txt + checker. Lower shells underway; only completed contiguous shells reduce bound. #4169 remains open.
+
 # 2026-12-12 sixth checkpoint — second full-class shell and exact acceleration
 
 q=1872,1848 completed PASS, full q<=1824. Preserve three exact acceleration stages in sims/macro_shell_fast67.py and slice_shell67.py, proof in im-results/parity-macro-shells-agent67.md. Stage 1 outward fixed point; stage 2 shared score-range lift; stage 3 exact cached affine centre / shape; 20 kernel comparisons PASS on local runs. Lower shell jobs proceed with disjoint covered pair intervals. Fourth-root linear lift checks through S8 add no constraints beyond existing lift gate. No credit for incomplete shells.
