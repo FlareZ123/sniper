@@ -2,6 +2,13 @@
 
 ## Original problem and answer
 
+### Provisional cycle-sibling fiber lower bound (Agent 32, 2026-12-12; independent review pending)
+
+A new subcubic geodetic-cactus construction improves the known exponential lower bound for rooted bearing-tree fibers. On the subsequence (n=4L) with odd (L\ge5), an odd cycle with a three-vertex pendant claw/triangle module at each site gives a common-deck family indexed by binary bracelets; for weight (k=(L-1)/2), this yields at least (2^L/(2L(L+1))) nonisomorphic graphs in one fiber and exponential rate ((\log 2)/4\approx0.173287) per vertex. A single marked path and paired site choices extend the construction to every (n\ge20), giving (F_3(n)\ge2^{(n-19)/8}) and uniform rate ((\log2)/8\approx0.086643). The mechanism is that an optional edge joining two pendant siblings is horizontal—and hence absent from the bearing tree—for every root outside that pair; only the two endpoint-rooted cards change.
+
+Supporting proof, scope limitations, and exact bracelet count: [cycle-sibling-fiber-agent32.md](im-results/cycle-sibling-fiber-agent32.md). Reproducible small-instance geodeticity/deck checks: [cycle_sibling_fiber_agent32.py](sims/cycle_sibling_fiber_agent32.py). Lean support for the equal-level-edge and reflection-orbit lemmas: [CycleSiblingOrbit32.lean](sims/CycleSiblingOrbit32.lean). These graphs are cacti with a nonclique odd-cycle block, **not block graphs**. This is a provisional partial lower-bound result, not a maximum-fiber classification or an additional complete solution to the original reconstruction conjecture; independent review is requested.
+
+
 Gorovoy–Zmiaikou, [arXiv:2111.09987v1](https://arxiv.org/abs/2111.09987v1), §1 Definition 4 and §5.1 Conjecture 1, p.16; published *Discrete Mathematics* 347 (2024), 113864. Does the multiset of bearing (unique BFS) trees determine a finite geodetic graph up to isomorphism? The conjectured complete-invariant converse is **false**, **internally verified complete negative solution** (B10+C81 independent signed ACCEPTs, A80 additional posted ACCEPT; 6 December 2026). The weaker forward invariant claim is true; both original and new examples refute the substantive converse even for rooted trees.
 
 ## Ten-vertex counterexample, exact rooted minimum, and exponential fibers
