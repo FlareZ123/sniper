@@ -19,7 +19,7 @@ For the four sign triples epsilon with product +1 put M_epsilon=sum_X epsilon_X 
 2. Exactly one, exactly two, or all four vanishing delta_epsilon are impossible. If exactly three vanish, q!=0, and a compensated sign translation normalizes l_A=l_B=l_C=-q. Then ALL THREE W_X are on Kr, and there is a three-parameter dual normal form below.
 3. If all four delta_epsilon are nonzero, every even-W transversal (choose S_X or W_X with an even number of W choices) is a basis. Six eigenline slopes and the full L covectors admit an explicit four-equation normal form, without choosing a tensor-contraction rank.
 
-This narrows the residual distinct-concurrent incidence uniformly. It does not settle the regular case or the remaining three-singular common-eigenline case.
+This narrows the residual distinct-concurrent incidence uniformly. The [subsequent three-singular proof](concurrent-three-singular-agent47.md) excludes the remaining common-eigenline case, so all four signed sums must be regular.
 
 ## 1. Reciprocal alignment is impossible without an absent mode
 
@@ -124,7 +124,7 @@ If W_A were not on Kr, M_B and M_C would both restrict to Q_A on E_A. As Q_B=Q_C
 
     S_X = lambda_X [ e_X + (c_Y-c_Z-2) r /4 ],
 
-where (X,Y,Z) runs cyclically and lambda_X!=0. This follows from the kernel of Q_X-L_X on E_X, since (Q_X-L_X)(r)=2. In particular S_A,S_B,S_C are a basis and sum_X S_X/lambda_X=-r/2. The U/V targets are now six small affine systems in only c_A,c_B,c_C. The remaining cross/tensor constraints on this normal form are not yet solved.
+where (X,Y,Z) runs cyclically and lambda_X!=0. This follows from the kernel of Q_X-L_X on E_X, since (Q_X-L_X)(r)=2. In particular S_A,S_B,S_C are a basis and sum_X S_X/lambda_X=-r/2. The U/V targets are now six small affine systems in only c_A,c_B,c_C. The [three-singular continuation](concurrent-three-singular-agent47.md) solves these cross/tensor constraints and excludes this normal form entirely.
 
 ## 6. Regular case: a four-equation slope normal form
 
