@@ -68,6 +68,8 @@ def main() -> None:
     subdivision_counterexamples = []
     local_delta_counterexamples = []
     local_delta_tests = 0
+    ear_counterexamples = []
+    ear_tests = 0
 
     for graph in nx.graph_atlas_g():
         n = graph.number_of_nodes()
@@ -78,6 +80,28 @@ def main() -> None:
         dimension = metric_dimension(graph)
         z_number = zero_forcing_number(graph)
         phi = dimension - z_number
+        # Add an ear (a new internally disjoint u-v path) and test
+        # whether metric dimension rises by at most one.
+        for u, v in combinations(list(graph.nodes()), 2):
+            for internal_count in (1, 2):
+                ear_graph = graph.copy()
+                new_vertices = list(range(n, n + internal_count))
+                ear_graph.add_nodes_from(new_vertices)
+                ear_path = [u] + new_vertices + [v]
+                ear_graph.add_edges_from(zip(ear_path, ear_path[1:]))
+                if nx.is_biconnected(ear_graph):
+                    ear_tests += 1
+                    ear_dimension = metric_dimension(ear_graph)
+                    if ear_dimension > dimension + 1:
+                        ear_counterexamples.append({
+                            "n": n, "m": graph.number_of_edges(),
+                            "dimension_before": dimension,
+                            "dimension_after": ear_dimension,
+                            "endpoints": [u, v],
+                            "internal_vertices": internal_count,
+                            "graph6": graph6(graph),
+                        })
+
         for u, v in list(graph.edges()):
             smaller = graph.copy()
             smaller.remove_edge(u, v)
@@ -141,6 +165,8 @@ def main() -> None:
         "counterexamples_to_subdivision_lemma": subdivision_counterexamples,
         "local_delta_tests": local_delta_tests,
         "counterexamples_to_phi_edge_addition_le_phi_plus_1": local_delta_counterexamples,
+        "ear_extension_tests": ear_tests,
+        "counterexamples_to_ear_increase_le_one": ear_counterexamples,
     }
     print(json.dumps(result, indent=2, sort_keys=True))
 
