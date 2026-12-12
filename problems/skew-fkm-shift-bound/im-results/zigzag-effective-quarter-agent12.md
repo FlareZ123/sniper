@@ -17,6 +17,8 @@ We use the [positive square-coordinate expansion](zigzag-variable-radix-agent12.
 
 The q sequence changes sign at most once from negative to positive, sum q_j=0, C_0=2m-1, and the ordinary coefficients c_i of G are positive integers with c_0=m!(m-1)!. These facts and the central-factorial identity are proved in the linked manuscripts.
 
+**Finite remainder closed:** [the complete quarter theorem](zigzag-complete-quarter-agent12.md) adds exact certificates for all m=1..9999, so the exact unscaled quarter cap holds for every m>=1.
+
 ## 1. Effective square-tail gap
 
 For all m>=10000 and 1<=h<m we prove
