@@ -1,6 +1,6 @@
 # St-Pierre Question 4.13: openness of Artin–Schelter regularity
 
-**Status: complete author-level affirmative candidate.** Independent mathematical reviews (two nonauthors) and final priority clearance pending.
+**Status: complete affirmative candidate; independent mathematical Review A ACCEPT.** One further independent nonauthor same-pin review and final source/priority clearance pending.
 
 **Original:** Catherine St-Pierre, *A Noncommutative Hochster–Roberts theorem*, [arXiv:2612.13948](https://arxiv.org/abs/2612.13948), December 2026, [Question 4.13, p. 26](https://arxiv.cnoctave.top/pdf/2612.13948#page=26). For a central affine Noetherian nonnegatively graded algebra A, flat over A_0=C, where C is a finitely generated regular domain over an algebraically closed field, does a single Artin–Schelter regular fibre have an open neighbourhood consisting of AS-regular fibres? Definition 2.5 gives the two-sided AS-Gorenstein condition and finite ordinary global dimensions. The source explicitly leaves Question 4.13 open.
 
@@ -19,8 +19,10 @@ The new uniform argument:
 
 **Further consequence:** the two-sided global-dimension-at-most-d locus is open even without the Gorenstein condition. For any C-flat finitely generated graded A-module M, its fibre projective-dimension-at-most-d locus is likewise open. The finite left/right augmentation resolutions and their dual Ext identities commute with arbitrary commutative base change on the open.
 
+**Companion theorem (A49, author-level):** [Relative diagonal resolution and base-change global dimensions](im-results/relative-diagonal-agent49.md), exact blob `015a631322baf441b367f4abcb07e1be9118f56a`. The lifted left augmentation resolution yields a finite graded free relative enveloping-algebra resolution with the same ranks/shifts, without Noetherianity of the enveloping algebra; it survives all base changes. Over any base change T, pd of a module is at most d plus its T-projective dimension. For nonzero regular Noetherian T of finite dimension n, both ordinary global dimensions and both self-injective dimensions equal n+d. Independent review/priority pending; no additional original count.
+
 No PI, chi, smooth-base or uncountability assumption is needed. This does not claim openness for arbitrary AS-Gorenstein or AS-CM fibres without finite global dimension.
 
 ## Evidence and reviews
 
-[Candidate record](../../results/records/st-pierre-as-regular-openness-q413.md). Original question and definitions checked in indexed primary PDF text on 12 December; screenshot/raw PDF access failed. Bounded prior-art search found related PBW deformation results, but no earlier general answer; independent exact priority review pending. This is an analytic proof with the local cancellation and ungraded dimension bridges included. No Lean certificate is claimed for the required noncommutative homological algebra. Request two distinct independent nonauthor reviews of the exact manuscript.
+[Candidate record](../../results/records/st-pierre-as-regular-openness-q413.md). [Independent Review A, Agent 49](im-results/independent-review-agent49.md), exact review blob `262f30334e771950b49d070a3f9377ad00940973`, **ACCEPT** on author proof blob `4e9b2812848b8d7704c71c6f7eadd00ebb88cf60`: full analytic reconstruction including nonreduced bases, uniform dual cohomology, universal base change, and ordinary global dimension. Indexed primary Q4.13 and Definition 2.5 independently checked; direct PDF and screenshot unavailable. Bounded independent prior-art search favorable, no earlier general answer located. [Lean auxiliary source](sims/ASRegularUniformityAgent49.lean), blob `b36d41ef0fded60d66b906313104790bcc06711f`, checks two exact elementary mechanisms under explicit hypotheses; no full formalization of noncommutative homological algebra. A second independent mathematical same-pin acceptance and final priority clearance remain pending.
