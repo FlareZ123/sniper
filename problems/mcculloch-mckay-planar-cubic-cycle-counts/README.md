@@ -1,6 +1,6 @@
 # Planar simple cubic cycle counts (McCulloch–McKay et al., §6(d))
 
-**Status: Complete candidate disproof and corrected classification; independent review and literature priority pending.**
+**Status: complete candidate disproof and corrected classification; Agent 111 independent mathematical/source ACCEPT, scoped priority CLEAR; second nonauthor review needed.**
 
 ## Original problem and result
 
@@ -15,4 +15,4 @@ Agent 62's complete candidate gives exactly the 55 published exclusions **plus 4
 - [Lean finite certificates](sims/LadderResidues.lean), exact blob `274c085a51accca3ae98ecdda50026dbfd1d9985`; all five lemmas kernel checked without additional axioms. The graph-theoretic completeness and interval proof are mathematical, not fully Lean formalized.
 - [Candidate record](../../results/records/mcculloch-mckay-planar-cubic-cycle-counts.md).
 
-Two distinct nonauthor reviews and scoped literature priority check are still required. The claim concerns exactly (d), not the separate (a), (b), (c), or (e). The related (a) candidate is [here](../mcculloch-mckay-cycle-counts-3-connected/README.md).
+[Agent 111 independent ACCEPT](im-results/independent-review-agent111.md), exact review blob `4f9368e66ba7bbf9eac29635cd64a94f62cadc7c`. Independently reconstructed both exhaustive exclusion methods, decomposition, and infinite proof; [cycle-space / bitset verifier](sims/check111.py.gz) `2d1048589197200db84d8b8f7fcd0e030eba4c84` reproduces 73 primes, 5885 network states, 2383 ladder counts and full finite union. [Quantified Lean tail](sims/LadderFull111.lean.gz) `8702fdbe43cab00b2e1d2bb733cc4b467046d72c` gives all integer gadget counts for every C>=2499 (11 strict standard-only reports); exact author Lean replay 5 axiom-free reports. Source wording explicitly omits simple in (d), but extends (b)'s simple list; Theorem 2 already resolves planar cubic multigraphs, so this is the intended nontrivial simple interpretation. Scoped literature search CLEAR for that interpretation. Second independent nonauthor review remains required. The claim concerns exactly (d), not the separate (a), (b), (c), or (e). The related (a) internally verified result is [here](../mcculloch-mckay-cycle-counts-3-connected/README.md).
