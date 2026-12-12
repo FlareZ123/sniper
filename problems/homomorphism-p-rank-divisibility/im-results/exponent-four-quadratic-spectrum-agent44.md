@@ -161,7 +161,7 @@ Writing \(t=|H|\bmod M\) and \(x=2^d\bmod M\), this gives
 |\operatorname{Hom}(G(V_0,K_0),H)|=t^a\nu_{G(V_0,K_0)}(H).
 \]
 
-For profile extraction one may designate a central elementary subgroup \(W\) with \(\Phi(H)\leq W\leq Z(H)\), and use \(U=H/W\). The quadratic map still has image \(\Phi(H)\), and its kernel \(J\) is unchanged by adjoining central padding inside \(W\). This separates the target-order coordinate from the relation profile.
+For an unpadded target take \(W=\Phi(H)\). Two independent paddings are useful. Appending a direct factor \(C_2^s\) and leaving it outside \(W\) increases \(d=\dim(H/W)\), but does not change the normalized table: for a source of rank \(a\), both \(|\operatorname{Hom}(P,H)|\) and \(|H|^a\) are multiplied by \(2^{sa}\). Appending a direct factor \(C_2^s\) and including it in the designated central subgroup \(W'=\Phi(H)\times C_2^s\) leaves \(U\) and \(J\) unchanged while multiplying \(|H|\) by \(2^s\). The second padding makes the target-order coordinate independent of the relation profile.
 
 ## 4. The decisive support identity
 
@@ -296,7 +296,7 @@ Thus every \(N_{K_0}(U,J)\) is an explicit integral linear combination of the pr
 
 Ordering source types by dimension and then by relation type makes this transform triangular. Its diagonal coefficient at type \(\tau\) is \(a_\tau\). Hence the full family of normalized source counts recovers precisely the weighted coordinates \(a_\tau n_\tau(U,J)\), not necessarily the unweighted multiplicities. Formula (5) gives independent cyclic coordinate orders.
 
-Finally, \(|H|\bmod M\) ranges over \(B\). Central \(C_2\)-padding inside the designated central subgroup changes \(|H|\) by a factor of \(2\) without changing \(U\), \(J\), or the normalized table. Free generator directions with no new relation vectors leave \(Z(U,J)\) unchanged by (2)--(3), while allowing \(\dim U\) to be made divisible by \(o\). This separates the order coordinate from all weighted profile coordinates. The source \(C_4\) recovers the order coordinate in the raw table. Combining this with (5) proves the stated count.
+For necessity, append a direct factor \(C_2^s\) outside \(W=\Phi(H)\), choosing \(s\) so that the new quotient dimension is divisible by \(o\). The normalized table is unchanged, since \(|\operatorname{Hom}(P,C_2^s)|=2^{s d(P)}\). Thus every normalized table can be read at \(x=1\), where the hom-count transform depends only on the weighted profile. For sufficiency, realize any prescribed product of the connected factors \(Y_\tau\) by relation direct sums, then add free generator directions with no new relation vectors until \(\dim U\) is divisible by \(o\). Equations (2)--(4) show that these free directions do not change \(Z(U,J)\), so at \(x=1\) they do not change the prescribed profile table. Finally append central \(C_2\)-padding inside the designated \(W\) to choose any desired \(t\in B\) without changing \(U\), \(J\), or the normalized table. The source \(C_4\) recovers the order coordinate in the raw table. Combining this with (5) proves the stated count.
 
 ## 6. Rank-two census and finite diagnostics
 
