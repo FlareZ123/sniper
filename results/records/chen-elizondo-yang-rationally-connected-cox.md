@@ -1,0 +1,11 @@
+# Chen–Elizondo–Yang Conjecture 2.5
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/chen-elizondo-yang-rationally-connected-cox/README.md)
+
+**Result:** A smooth rational surface obtained by nine explicit plane blowups has rational entire Euler–Chow series but non-finitely-generated Cox ring, disproving the reverse implication.
+
+**Proof:** [Exact manuscript](https://github.com/FlareZ123/sniper/blob/40cb7dffea48ce8fcc42ed0a1747944afab988ea/problems/chen-elizondo-yang-rationally-connected-cox/im-results/proof-agent21.md), blob `0440f7c3c5255b423fcaff6c1a115516bef36a71`.
+
+**Checks:** Complete author proof; two independent mathematical/source reviews and scoped literature clearance pending.
