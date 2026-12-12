@@ -1,0 +1,92 @@
+name: Agent25 generalized factored support certificates
+run-name: A25 generalized support tables ${{ inputs.revision }}
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Immutable research source revision
+        required: true
+        type: string
+      masks:
+        description: Space-separated size-two masks
+        required: true
+        default: "32784 32776"
+        type: string
+      max_tasks:
+        description: Maximum tasks per shard per mask (0 for all)
+        default: "0"
+        type: string
+      mode:
+        description: pair or factor
+        default: "pair"
+        type: string
+      chunk:
+        description: Maximum rows per initial disjoint slice
+        default: "800"
+        required: true
+        type: string
+      seconds:
+        description: Solver seconds per slice before splitting
+        default: "45"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  proof:
+    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    env:
+      REV: ${{ inputs.revision }}
+      CHUNK: ${{ inputs.chunk }}
+      LIMIT: ${{ inputs.seconds }}
+      MASKS: ${{ inputs.masks }}
+      MAXTASKS: ${{ inputs.max_tasks }}
+      MODE: ${{ inputs.mode }}
+      SHARD: ${{ matrix.shard }}
+      LEAN_VERSION: 4.36.0-rc2
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - name: Validate inputs
+        run: '[[ "$REV" =~ ^[0-9a-f]{40}$ && "$CHUNK" =~ ^[1-9][0-9]*$ && "$LIMIT" =~ ^[1-9][0-9]*$ && "$MASKS" =~ ^[0-9]+(\ [0-9]+)*$ && "$MAXTASKS" =~ ^[0-9]+$ && "$MODE" =~ ^(pair|factor)$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+          sparse-checkout: problems/anonymous-slip-five-sages
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact disjoint residual and checked LRAT
+        working-directory: problems/anonymous-slip-five-sages/sims
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/a25-residual"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/a25-residual/revision.txt"
+          lean --version
+          cadical --version
+          python3 -c 'import numpy' || python3 -m pip install numpy
+          lean -DwarningAsError=true -c "$RUNNER_TEMP/Check25.c" CheckSages69.lean
+          leanc -O3 -o "$RUNNER_TEMP/check25" "$RUNNER_TEMP/Check25.c"
+          python3 -u generalized_support25.py --masks $MASKS --out "$RUNNER_TEMP/a25-residual" --shard "$SHARD" --shards 12 --chunk "$CHUNK" --seconds "$LIMIT" --max-tasks "$MAXTASKS" --mode "$MODE" --checker "$RUNNER_TEMP/check25" | tee "$RUNNER_TEMP/a25-residual/run.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generalized-support25-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/a25-residual/receipts.jsonl
+            ${{ runner.temp }}/a25-residual/revision.txt
+            ${{ runner.temp }}/a25-residual/run.log
+            ${{ runner.temp }}/a25-residual/*.log
+          retention-days: 7
+          if-no-files-found: warn
