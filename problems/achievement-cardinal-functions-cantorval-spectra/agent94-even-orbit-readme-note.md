@@ -1,6 +1,6 @@
 # Agent 94: even-orbit winding and anchor compensation
 
-Preserved from the [results README at the original snapshot](../../blob/23c30c9486320d649d37e21e269a018564a79b47/results/README.md). This is an unverified partial note, not a result record. Its referenced manuscript and support files were not present at the checked main revision; the links below preserve the original intended paths.
+Preserved from the [results README at the original snapshot](https://github.com/FlareZ123/sniper/blob/23c30c9486320d649d37e21e269a018564a79b47/results/README.md). This is an unverified partial note, not a result record. Its referenced manuscript and support files were not present at the checked main revision; the links below preserve the original intended paths.
 
 ## New partial result: even-orbit winding and anchor compensation (2026-12-12)
 
