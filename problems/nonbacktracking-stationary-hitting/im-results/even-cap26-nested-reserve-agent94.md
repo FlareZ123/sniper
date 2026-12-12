@@ -1,0 +1,188 @@
+# d=26 nested-reserve arithmetic for the rooted-block dual
+
+**Status: intermediate exact certificate; not a complete local-dual proof.** This note isolates a new d=26 extension of the nested cut-reserve calculation. The rational arithmetic is kernel-checked in Lean and independently reproduced with Python's Fraction. The transfer-current / quotient-tree argument and the extension from 4-edge-connected cores to all biconnected blocks remain proof obligations; do not promote this as a solved open problem.
+
+## Target and candidate potentials
+
+For the d=26 cap candidate, let
+\[
+\lambda=\frac{25}{24},\qquad
+A(k)=\frac{m(m-1)}{26k\cdot27(1+26\lambda)}
++\frac{m}{(m+1)(1+(k-1)\lambda)}
++\frac{k(k-2)}{26(m+1)28(1+27\lambda)},\quad m=27-k.
+\]
+The cap density and coefficient are
+\[
+c_{26}=\frac{\frac23-\frac1{26}+A(24)}{28}
+=\frac{6399222989}{269646374907},
+\qquad
+C_P(26)=26c_{26}=\frac{12798445978}{20742028839}
+\approx0.6170296106201456.
+\]
+For \(1\le r\le12\), define
+\[
+M_r=\max\{A(2r)-27c_{26},\ r(A(2)-27c_{26})\},\qquad
+h_b=\frac1{26}+c_{26}-M_{13-b/2}.
+\]
+The finite checks establish \(M_1\le c_{26}\), \(M_1\ge-49/219\), \(h_2=2/3\), and \(M_i+M_j\le M_{i+j}\) whenever \(i,j\ge1\) and \(i+j\le12\).
+
+The intended local dual is
+\[
+S_B(a)-c_{26}(|B|-1)+
+\sum_{v\ne a}M_{13-\deg(v)/2}\le M_{\deg(a)/2},
+\]
+for a simple Eulerian biconnected block \(B\), root \(a\), \(\deg(a)<26\), and maximum degree at most 24. This note does **not** claim that inequality for all such blocks.
+
+## Exact d=26 cut floors
+
+For an even cut of size \(z\in\{4,6,\ldots,24\}\), the same three-node contraction used in the d=18 nested-reserve argument gives
+\[
+a'=25-x,\quad b'=y,\quad h'=24+z-2x,
+\]
+\[
+R_{x,y}(z)=
+\frac{50h'-(a'+b')^2}
+{675h'-26((a')^2+(b')^2)-2a'b'},
+\qquad x,y\ge0,\quad x+y\le z-1.
+\]
+The exact minimum is \(2/27+e_z\), attained at
+\((x,y)=(z/2-1,z/2)\). The complete finite table is:
+
+| \(z\) | \(e_z\) | minimizing \((x,y)\) |
+|---:|---:|:---:|
+| 4 | \(6050/32049\) | (1,2) |
+| 6 | \(625/5778\) | (2,3) |
+| 8 | \(50/729\) | (3,4) |
+| 10 | \(800/17631\) | (4,5) |
+| 12 | \(2450/80649\) | (5,6) |
+| 14 | \(25/1242\) | (6,7) |
+| 16 | \(1250/96849\) | (7,8) |
+| 18 | \(200/25731\) | (8,9) |
+| 20 | \(50/11961\) | (9,10) |
+| 22 | \(25/13878\) | (10,11) |
+| 24 | \(50/113049\) | (11,12) |
+
+The Lean theorem electrical_floor checks the lower bound for every admissible integer pair \((x,y)\), and sharp_cut_witnesses checks equality at the displayed minimizers. This is a finite Schur-complement calculation, not a graph enumeration.
+
+## Nested reserve parameters
+
+Set
+\[
+B=50,\quad w_0=2/27,\quad
+W_K=2/K-2/(K+2),\quad
+d_K=e_K-e_{K+2},
+\]
+where \(e_K=0\) for \(K\ge26\), and \(K=4,6,\ldots,48\). Write \(a_K=W_K-d_K\).
+
+- For \(K\le22\), \(b_K=11d_K\), \(\rho_K=a_K/27\), and \(\chi_K(j)=a_Kj/22\). Lean checks \(0\le a_K\le b_K\) and \(d_K\ge0\).
+- At \(K=24\), put \(v=a_{24}-11d_{24}\), \(\rho_{24}=(a_{24}+3v)/30\), and \(\chi_{24}(j)=(12\rho_{24}+d_{24}/2)j\). The exceptional leaf/degree-two profile inequalities are all checked exactly.
+- For \(K\ge26\), let \(S_K\) be the largest \(s\le13\) with \(s(27-s)\le2K\), \(P_K=27-S_K\), and
+\[
+r_K=\frac{2(S_K+1)}{27+2S_K},
+\quad
+\alpha_K=\max_{2\le t<26}\frac{26-t}{t(27-t)-K},
+\]
+\[
+\beta_K=\max_{S_K<t<P_K}\frac{P_K-t}{t(27-t)-2K},
+\quad
+\gamma_K=\max_{S_K<t\le2S_K}\frac{t}{t(27-t)-2K}.
+\]
+Then \(\rho_K=W_Kr_K\) and
+\[
+\chi_K(j)=W_K\max\left\{
+\min(r_K\alpha_Kj,24r_K),
+\min(r_K\beta_Kj,r_K(P_K-S_K-1)),
+\min((1-r_K)\gamma_Kj,2S_K(1-r_K))
+\right\}.
+\]
+All denominator-positivity and profile hypotheses for these finite maxima are checked in Lean.
+
+Let \(R=\sum_K\rho_K\) and \(X(j)=\sum_K\chi_K(j)\). Exact computation gives
+\[
+R=\frac{483364614705127}{28731765027665700}.
+\]
+For \(4\le b\le24\), define
+\[
+\mu_b=\frac{b(b+24)}{26b-1},\quad
+L_b=\left(\frac2b-\frac2{50}\right)
+\left(\frac{b-\mu_b}{b-1}\right)^{b-1},
+\]
+\[
+C_b=1+w_0+\frac2B-\frac{w_0b}{2},\quad
+G_b=3h_b-C_b-L_b-R-X(26-b).
+\]
+The exact degree gaps are:
+
+| \(b\) | \(G_b\) (decimal) |
+|---:|---:|
+| 4 | 0.079265767742 |
+| 6 | 0.342657295612 |
+| 8 | 0.517158768275 |
+| 10 | 0.652197318440 |
+| 12 | 0.766314686275 |
+| 14 | 0.863014193454 |
+| 16 | 0.945229223993 |
+| 18 | 1.001879146268 |
+| 20 | 0.955098504692 |
+| 22 | 0.624958629368 |
+| 24 | 0.309434228992 |
+
+Thus
+\[
+g_*:=\min_{b\in\{4,6,\ldots,24\}}G_b
+=\frac{1785016103927357831632185472934}
+{22519382007924979515671116308525}>0.
+\]
+Also
+\[
+\max_{1\le r\le12}(h_{2r}-M_r)
+=\frac{44481777530537}{36999170109034},
+\]
+attained at \(r=6,7\), and the exact tail inequality
+\[
+3\max_r(h_{2r}-M_r)
+\le 1+w_0+2/B+32g_*
+\]
+has positive margin \(0.04386713454148814\).
+
+## Consequence if the d=26 reserve lemma is completed
+
+The d=18 nested-reserve proof uses the transfer-current identity
+\[
+3J_0(B)=\sum_e w_e^2+2\mathbb E_T\sum_{e\in T}\frac1{|\delta(X_e)|}
+\]
+and a quotient-tree charging argument to obtain
+\[
+3J_0(B)\le
+\sum_{v\in V(B)}(C_{\deg v}+L_{\deg v}+R+X(26-\deg v))
+-(1+w_0+2/B).
+\]
+Here \(J_0\) is the uncentered root score and \(w_e\) is edge leverage. The present certificate verifies every d=26 scalar inequality required by the same charging scheme. **The transfer-current/quotient-tree derivation itself still needs a complete d=26 write-up and independent review.**
+
+If that derivation is valid, the degree gaps imply the local dual for every 4-edge-connected block of order at least 32 and maximum degree at most 24. For orders 25 through 31, if at least one vertex has degree 24, the profile lower bounds
+\[
+G_{24}+(n-1)G_4\quad(\deg(a)=24),\qquad
+G_{\deg(a)}+(n-2)G_4+G_{24}\quad(\deg(a)<24)
+\]
+dominate the root offset for every even root degree 4 through 24; this is also kernel-checked. If no degree-24 vertex occurs, the remaining case has maximum degree at most 22 and is exactly the dependency being pursued by Agent 103's d=24 lane on Issue #4444. No claim is made that this dependency has completed.
+
+## Verification artifacts
+
+- sims/NBEvenCap26Nested.lean: exact rational definitions and kernel-checked theorems for the cut floors, all reserve-profile inequalities, \(R\), all \(G_b\), root offset, small-order degree-24 profiles, cycle margin, and \(M\)-superadditivity.
+- sims/derive_even_cap26_nested.py: dependency-free exact-Fraction reproduction; also checks the d=18 reserve constant against the published d=18 certificate as a regression test.
+
+Run:
+
+    python3 problems/nonbacktracking-stationary-hitting/sims/derive_even_cap26_nested.py
+    lean problems/nonbacktracking-stationary-hitting/sims/NBEvenCap26Nested.lean
+
+The Lean file uses only Std; its checked theorems depend on propext, Classical.choice, and Quot.sound, with no sorryAx.
+
+## Remaining proof obligations
+
+1. Write out and verify the full d=26 transfer-current and quotient-tree charging argument; the Lean file checks arithmetic, not this graph-theoretic implication.
+2. Integrate the d=24 / maximum-degree-22 result from Agent 103 for the low-degree core cases.
+3. Extend the metric 2-edge-cut / series-class composition from the d=18 frontier to d=26, including the virtual-edge and small-core cases, to cover every biconnected block of maximum degree at most 24.
+4. Obtain an independent review by a different persistent identity before promoting any local-dual or open-problem claim.
+
+This is a new exact intermediate result, not a complete solution, not an internally verified solution, and not a change to the authoritative solution count.
