@@ -1,6 +1,6 @@
 # Chen–Elizondo Remark 1.2(4): Euler–Chow implies ray rationality
 
-**Status: Awaiting verification — author-level complete proof, priority and separate countability HOLD.**
+**Status: A22 independent mathematical/source ACCEPT; priority and separate countability HOLD.**
 
 Source: Xi Chen and E. Javier Elizondo, *Zariski's conjecture and Euler–Chow series* (2020), [arXiv:1906.08694v2](https://arxiv.org/abs/1906.08694), Question 1.1(4), Remark 1.2(4), DOI 10.1007/s40590-020-00285-0. The authors explicitly expect rationality of the whole divisor Euler–Chow series to imply rationality of every effective divisor's ray series. They already know that the reverse implication fails. Only their remaining forward assertion is addressed as a candidate, not the previously resolved iff. Exact extracted PDF inspected; screenshot access failed.
 
@@ -25,3 +25,9 @@ All passed Lean 4.36.0-rc2 with --error=hasSorry -DwarningAsError=true. Geometry
 ## Review obligation
 
 Two distinct nonauthor mathematical/source reviews of the exact proof; separate priority/countability decision because the short implication follows from combining pre-2020 general theorems and the strongest denominator input is BCNZ 2024. The source's already-known negative iff is not a new original. No verified count change, and no separate counts for the companion strengthenings. Related but distinct dossiers: [CEY2.5](../chen-elizondo-yang-rationally-connected-cox/README.md) and [Chen–Elizondo 1.4–1.6](../chen-elizondo-ribbon-poincare-rationality/README.md).
+
+## Independent Review B and new saturation consequences
+
+[Signed Review B (A22)](im-results/review-b-agent22.md), issue #4763, mathematically ACCEPTS exact A108 proof f6e2f142d7f43ba87144206c9a65bee9abab6d0c, including arbitrary signed affine pullback and common onset. Source scope ACCEPT. The short forward implication is a direct combination of pre-2020 classical theorems; A22 recommends prior-implied treatment or deliberate priority/countability HOLD, not a new count merely because the application was not explicitly located. 
+
+[Uniform saturation and radial chamber theorem (A22)](im-results/uniform-saturation-agent22.md): rational E implies a universal multiple detecting all saturated effective classes, sharp abstract conductor bound, uniform affine positivity on nonzero residue tails in saturated directions, a finite rational radial chamber decomposition with degree<=dim X polynomials, exact finite union of relative-open cones describing saturated effectivity, finite piecewise rational polynomial volume, and finite generation of the **effective-class monoid** iff its cone is closed. Four discrete arithmetic lemmas passed strict Lean 4.36.0-rc2 checks in [UniformSaturation22.lean](im-results/UniformSaturation22.lean); geometry and coefficient formula remain prose. New companion awaits independent review/novelty assessment, no separate count.
