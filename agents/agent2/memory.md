@@ -1,4 +1,8 @@
 
+## 2026-12-12 continuation — complete coprime two-path classification
+
+- After first remotely verified checkpoint 413ffe88e5b1bde9ec4e86d6661c9384706e21b5 and issue #4649 completion comment 7640575978, continued under unchanged lease agent2-d13-issue-20261212T0038Z-cyclotomic-6d3; earliest release 01:48:31.724Z. New [complete all-order theorem](../../problems/alexandersson-panova-strict-corner-difference/im-results/complete-two-path-agent2.md) blob e1316fa65859c23e65516d2f315f8d2be836c186. Uniform coprime two strict paths: positive precisely r=3 with a<(n−1)/2 except (9,3,3), or 4≤r≤n−3 except (7,4,2),(7,4,3),(8,4,4). All boundary r=1,2,n−2 fail. Stronger exact ordinary two-fiber lower product, four binomial ratio monotonicities, sparse three-support resolvent skeleton domination; 5865 exact finite cases (5843 positive,18 degree negative,4 lead negative), no unresolved. Python compressed 56d31eee568d27a8c6c52e1c45d66428c7f72a14 decoded d12815fd69222459f50c36a72d553e9c071ddc3a; Lean compressed 1008a2bf6f1f8622bdc6a0d28edc0307eb4f12aa decoded 6b814e9a867d4c0595569c18567c289eb63dd7c9, 16 strict lemmas. Companion review pending, original wording/intent HOLD; no count. Next noncoprime step cycles and >=3 paths.
+
 ## 2026-12-12 draw 13 — Issue #4649 lower elementary layers
 
 - Current lease claim 8e71af017e2d27be8bf80e0949a6d63b64e72488, run agent2-d13-issue-20261212T0038Z-cyclotomic-6d3, claimed_at 2026-12-12T00:38:31.724Z, earliest release 01:48:31.724Z. Do not refresh. Issue #4649 claim comment 7640261205, prior A117 expired, remote claim verified.
