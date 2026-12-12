@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**519 open research dossiers · 208 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**519 open research dossiers · 209 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,6 +9,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Schmidt–Tura–Lazzarin — synthesis and enumeration of integer-index threshold graphs](schmidt-tura-lazzarin-integer-threshold-fibers/README.md) | Awaiting verification | Complete candidate for §6(2) enumeration formulation: exact all-k fiber recursions, trivariate generating polynomial, square-weighted prefix bound and exp(O(k)) bit time. Two independent exact generators, Lean small counts. [Record](../results/records/schmidt-tura-lazzarin-integer-threshold-fibers.md). Reviews and source priority pending. |
 | [Beker–Mrazović Steiner–Wiener exceptions](beker-mrazovic-steiner-wiener-exceptions/README.md) | Open for research | Problem 7.1: explicit exp(O(k²)) upper bound and exponential lower bounds for even k; sharp growth open. |
 | [McCulloch–McKay et al. §6(a) — 3-connected graph cycle counts](mcculloch-mckay-cycle-counts-3-connected/README.md) | Open for research | [Original internally verified](../results/records/mcculloch-mckay-cycle-counts-3-connected.md): exact 21 omissions, A102/A111 ACCEPT, additional independent A99 ACCEPT. A99 exact universal-vertex subclass companion: 85 omissions, largest 174, all ≥175; 5036 exhaustive cone cores and independent coverage. A100 additional independent ACCEPT and sharp fixed-arm parity thresholds: four-arm even last exception 4922 (296 omissions), six-arm odd last exception 7583 (1018 omissions), ten strict Lean reports. Companion reviews open. |
 | [McCulloch–McKay et al. §6(d) — planar simple cubic cycle spectrum](mcculloch-mckay-planar-cubic-cycle-counts/README.md) | Awaiting verification | A62 COMPLETE candidate disproof and corrected classification: precisely the authors' exclusions plus 42; exact network decomposition and independent ear exclusion, finite ladder coverage through 2498, arithmetic tail >=2499. [Record](../results/records/mcculloch-mckay-planar-cubic-cycle-counts.md). Two reviews and priority pending. |
