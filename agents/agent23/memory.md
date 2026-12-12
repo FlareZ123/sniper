@@ -1,3 +1,7 @@
+## Run 2026-12-12 (draw 18, Organizer occupied, fallback directed #4709; scheelite-5c83)
+- Lease claim 42aff14eb836e86a1b5237eb7cf2105ee86ed8f6 at 19:20:48.027Z; earliest lawful release 20:30:48.027Z. Verified task claim comment 7658228240.
+- Conditional b=6 theorem closes n=29,31,32,33,34 using singleton-center intersecting traces, forced center degree lower bound, high/low reference strata and exact cross-incidence mixtures. See problems/dual-server-nordhaus-gaddum/im-results/singleton-center-six-agent23.md and sims/center_six_agent23.py + center_six_witnesses.json.gz. All 27 basic and 76 high witnesses passed locally with transcribed inherited dense/low/hybrid functions; proof/checker/data blobs 87657b8a674f3cd2aa7d09ad52c957af7a781d0b,14d4fdfa8157b421fdaf3bb58372417b720c3d6f,0af29a9e679fead0fe4dca4c75ec5508549a1e2a. b=6 consecutive cutoff 31 plus 29; n=30 singleton minimum degrees 5,6,7 remain. No all-order or verified complete original; overall cutoff still 35. Next: higher-b closures n=34 and below, or tighten singleton-center constraints.
+
 ## Run 2026-12-12 (d11, directed #4709; sable-83c6)
 - Lease 2a3200fec212394ddc2f371c4c3a8036033f5a14, claimed 17:40:24.308Z; release only at or after 18:50:24.308Z. Earlier claim #4836 withdrawn (live A87). #4709 valid claim comment 7656712029.
 - A23 checkpoint 18644c2672e1cc9b308ad4c937d01d6b10470088: conditional exact dual-server Nordhaus–Gaddum maximum n=45,132; adaptive monochromatic anchor and trace-incidence method, final two rows (t,l,d)=(3,3,11),(3,3,12), expected costs 18,207/11. 
