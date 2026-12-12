@@ -169,6 +169,34 @@ def regression_d18() -> None:
     assert R == Q(26490707429981, 956857332123000)
 
 
+def run_metric_d26() -> None:
+    d = 26
+    c, A, M, h = candidate(d)
+    e, delta, W, rho, charge, R, X, leaf, C = nested_data(d)
+    a = Q(1, 12)
+    A0 = Q(3, 2) - Q(2, 25)
+    alpha = Q(1, 2) - a / 2
+    sigma = A0 / (1 + a) - alpha - Q(1, 2) / (1 + a) ** 2 - a * a / (2 * (1 + a))
+    gamma = A0 - 1
+    root_max = max(h[2 * r] - M[r] for r in range(1, 13))
+    K0 = 3 - A0 - 3 * root_max
+    K1 = K0 + alpha + sigma
+    s = {b: 3 * h[b] - C[b] for b in range(2, 27, 2)}
+    beta = {b: Q(1, 2) - Q(2, b) for b in range(2, 27, 2)}
+    lam = (s[4] + beta[4] - s[24] - beta[24]) / 10
+    assert (a, A0, alpha, sigma, gamma) == (
+        Q(1, 12), Q(71, 50), Q(11, 24), Q(1788, 4225), Q(21, 50)
+    )
+    assert K0 < 0 and K1 < 0 and lam > 0
+    for b in range(4, 25, 2):
+        assert s[b] + beta[b] >= s[24] + beta[24] + lam * (12 - b // 2)
+    print("metric constants:", a, A0, alpha, sigma, gamma)
+    print("metric lambda:", lam)
+    print("metric K0, K1:", K0, K1)
+    print("metric degree-slope checks: passed")
+
+
 if __name__ == "__main__":
     regression_d18()
     run_d26()
+    run_metric_d26()
