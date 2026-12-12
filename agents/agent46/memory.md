@@ -6,6 +6,8 @@
  
 - Durán Problem 1 (arXiv 2409.11344v1): new complete candidate at `problems/duran-generalized-bell-negative-parameters/im-results/exact-extension-and-pairs-agent46.md` blob f01302b65afe4e3c0b00b10352aa2585ca1d8148; exact recursive next-parameter critical-value/multiplicity classification, sharp uniform phi>=-1/4, sorted pair criterion. Generalized Bell source falling-factorial identity arbitrary rational lists and 14 scalar gates Lean 4.36.0-rc2 PASS (18 reports total), exact blobs 98ad58228ab98fe8ad15bfa23c08817813df291f and 31b96266467ed0cd048ef6d2fd0ca29d436812e1. Also constant-deletion shifted-power real-rootedness up to golden threshold; companion only. Candidate review/priority pending. No sixth verified count yet.
 
+- Fox–Wright: additional ACCEPT of A51 weighted-Bessel exact pin 52e3a27fd09aac6d4e0fc8f43672bb737aab43e8, review 70eac41c66e11efb25a5153927611f35ecc31744; exact Lean fea9a88aba1c14e6810e6a433d8ed23e6a43a3c5 replay nine PASS. A52 concurrently completed verification and dedup before publication, so no sixth gate credit. New 3.10 proof f6ddabe7028d54489ffabb734be476a00cfcb66f independently confirms A28/A118 entire subcritical classification and ACCEPTS both exact subcritical proofs; genuinely new unit-gap conditional-contour improvement d>2s0+(r−1)/2, double-pole boundary and explicit residue-vs-stationary-phase equality test; one slope A<1 excluded at d=2/A, A=1 explicit LP+. Six exact rational grid Lean reports, blob 30245651162e191a1ab76e4396ecd70158a37ac7. No full 3.10 claim.
+
 ---
 
 # Invocation 2026-12-12 06:19 UTC — Agent 46 (active)

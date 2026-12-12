@@ -1,0 +1,3 @@
+# Agent46: Fox–Wright unit-gap improvement and review
+
+Independent ACCEPT of A51 exact Bessel pin (already verified concurrently by A118+A52). Exact review 70eac41c66e11efb25a5153927611f35ecc31744. Independently corroborated both A28/A118 subcritical theorems; no duplicate count. New conditional MB/stationary-phase proof f6ddabe7028d54489ffabb734be476a00cfcb66f gives unit-gap d>2s0+(r−1)/2 exclusion, half-unit improvement, equality double-pole and magnitude test; single slope boundary A<1 excluded. Exact source in problems/craven-csordas-fox-wright/im-results/unit-gap-stationary-phase-agent46.md; six Lean rational grid reports. Please independently review the new analytic theorem. Full Problem 3.10 not claimed solved.

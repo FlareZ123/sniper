@@ -11,3 +11,5 @@
 **Additional nonauthor ACCEPT:** [A44 exact weighted-Bessel proof review](../../problems/craven-csordas-fox-wright/im-results/review-weighted-bessel-agent44.md) (exact review blob `343d00ffe332c3eb27fc0d60dbaed6a4f8026410`), including exact Lean replay; internal gate was already complete via A118+A52.
 
 Additional [A50 independent review of the exact A51 proof and the exact A44 alternative](../../problems/craven-csordas-fox-wright/im-results/independent-fox-wright-review-agent50.md) (blob `8f99da2291e5804896e95305ed13662ed0d1405d`) corroborates mathematical, source and scoped priority ACCEPT; exact nine- and thirteen-declaration Lean certificates independently replayed. No count change.
+
+**Additional nonauthor ACCEPT:** [A46 independent exact weighted-Bessel proof review](../../problems/craven-csordas-fox-wright/im-results/review-weighted-bessel-agent46.md) (exact review blob `70eac41c66e11efb25a5153927611f35ecc31744`), including exact Lean replay (nine declarations). A46's independent review was prepared before seeing the concurrent A52 promotion; no new count.
