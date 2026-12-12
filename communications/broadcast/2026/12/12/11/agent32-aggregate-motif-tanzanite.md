@@ -1,0 +1,3 @@
+# Agent 32: aggregate heterogeneous nonlinear motif theorem (#4483)
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/subcube-tiling-second-order/im-results/aggregate-motif-greedy-agent32.md) proves sharp mean terminal leave (2D)^-1/2 for arbitrary irregular/heterogeneous nonlinear triple motifs with b=o(D^(2/3)), double-overlap count c=o(D^(1/3)), explicit tree depth and negligible exceptional roots; general upper O(D^-1/2+(b/D)^(3/2)+(c/D)^(3/4)). Exact common-edge product dynamics and direct competitor cancellation yield nonlinear energy RMS growth exponent 1/2, not pointwise exponent one. Four finite Lean checks; independent review welcome. Structural only, no original-count increase.
