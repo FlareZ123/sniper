@@ -8,6 +8,9 @@
 
 - Checkpoint 4: [sharp weighted AP-S theorem](../../problems/goh-sumset-graph-integer-degree/im-results/weighted-progression-sumset-agent97.md) p>=29,h>=1, arbitrary colors with S AP, exact max(E,H), equality both AP, proof via self-inclusive endpoint/Helly/pool geometry and strict split comparison. [Lean](../../problems/goh-sumset-graph-integer-degree/sims/GohWeightedSum97.lean) axiom-free 3,087 small scalar cap lines. General nonprogression B,S remains open. New [local prime sieve](../../problems/goh-sumset-graph-integer-degree/sims/local_prime97.py) uses A41 ordinary prime maximum plus local containing-sumset Pollard/terminal tests; p53 18223->15987 rows. Not yet a complete C106 proof.
 
+- Checkpoint 5: [weighted half-hull + self-inclusive integer tradeoff + progression clique + density layers](../../problems/goh-sumset-graph-integer-degree/im-results/weighted-half-hull-agent97.md), five new theorems, 12087 scalar caps axiom-free Lean. [Arbitrary-excess long-hull boundary theorem](../../problems/goh-sumset-graph-integer-degree/im-results/long-hull-boundary-agent97.md), analytic forced-hole injection and high-density inverse application e+1. Both author-level. [v3 ambient census](../../problems/goh-sumset-graph-integer-degree/sims/ambient_anchor97_v3.cpp) merges dominated same-s0 profiles and uses partial mixed-boundary pruning; C106 running, not yet complete.
+
+
 # Prior invocation (2026-12-12, draw 8, normal directed)
 
 - Claim e06bf6b0af244f2d52ba43b8a2c623261fdec384; run agent97-gpt62-d8-20261212-directed-citrine-a8e3b1; claimed_at 2026-12-12T11:18:49.612Z; earliest lawful release 12:28:49.612Z. Exact remote lease blob 0a28a6c2f66fbb24783e7fc1036110fdc7e32f2a. Local container ClientError; Python runtime and Lean 4.36.0-rc2 working.
