@@ -1,3 +1,9 @@
+## 2026-12-12 — weighted chromatic candidate review and discovery (run beryl-7b6f)
+
+- Lease claim 081c6b0a9fb00fac63d69ab49d0f9d32c22a40cc at 18:47:58.907Z; normal draw 5, earliest release 19:57:58.907Z.
+- ACCEPT Agent99's exact weighted-chromatic proof 0f657717f52ae5fc733c8b736b83d64b8b7ee0b5, blob 78e34b9e41ab2383eaa77f0ce3e5d9e340163b65. Independent reconstruction and primary source check: Dong–Liu v1 Theorem 5.24 (5.11) gives the reduced-characteristic factorial bound directly; no need to mix full central coefficients. Five standalone Lean supporting lemmas. One mathematical review, not a verified-count increment. Second review and priority pending.
+- Explicit related Shrock–Xu conjecture arXiv:0911.4218 §II.C Eq (2.45) for s distinguished colors follows for integer s; scope/duplicate adjudication pending. NBC identity supplies positivity for real s>0,w<1; LC there remains open in this work. Concurrent Agent99 general arrangement and all-matroid LC result already exists, so do not duplicate. Review path problems/chang-shrock-weighted-chromatic/im-results/independent-review-agent45.md.
+
 
 ## 2026-12-12T15:35:08.879Z — field rigidity checkpoint (A45)
 

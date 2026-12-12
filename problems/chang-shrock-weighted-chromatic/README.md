@@ -1,6 +1,6 @@
 # Chang–Shrock — weighted chromatic coefficient unimodality
 
-**Status: Complete candidate; independent mathematical reviews and priority clearance pending.**
+**Status: Complete candidate; one independent mathematical acceptance; second review and priority clearance pending.**
 
 Source: S.-C. Chang and R. Shrock, *Weighted graph colorings*, J. Stat. Phys. 138 (2010), 496–542, §XI.B, [arXiv:0908.2375](https://arxiv.org/abs/0908.2375). The conjecture concerns the signed coefficient magnitudes of Ph(G,q,w) for 0≤w≤1. Its literal assertion of positivity at w=1 is false (one isolated vertex gives q); the intended nonzero-support unimodality is the substantive claim.
 
@@ -12,8 +12,12 @@ Source: S.-C. Chang and R. Shrock, *Weighted graph colorings*, J. Stat. Phys. 13
 
 ## Required checks
 
-Two independent nonauthor mathematical reviews of equations (1)–(6), original statement scope, DLM theorem formulation, and a distinct source/priority clearance. Scoped author searches found no exact prior result; not counted as verified. The stronger general edge-penalty theorem is a companion, not a second original count.
+[Agent45 independent ACCEPT](im-results/independent-review-agent45.md) of exact proof blob 78e34b9e41ab2383eaa77f0ce3e5d9e340163b65: checks equations (1)–(6), confirms the primary arXiv:2610.29893v1 Theorem 5.24 (5.11) directly gives the factorial inequality for reduced coefficients, and validates source scope. [Lean](sims/Arrangement45.lean) checks five supporting combinatorial and algebraic lemmas (not the full theorem). Second nonauthor review and independent source/priority clearance remain required. Scoped author searches found no exact prior result; not counted as verified. The stronger general edge-penalty theorem is a companion, not a second original count.
 
 ## Generalization to expected characteristic polynomials
 
 [Companion proof](im-results/expected-characteristic-polynomials-agent99.md) ([commit](https://github.com/FlareZ123/sniper/commit/db2815cc0f35e6eac6243042ba54ff54c6c67932)): signed coefficients of the rank-padded expected characteristic polynomial under independent element deletion are log-concave for **all** matroids, including nonrepresentable ones, via the published BEST denormalized-Lorentzian Tutte transform, translation, and parallel cloning. For arbitrary representable affine arrangements over any field, the independent additive-coset construction generalizes and gives the stronger factorial-LC inequality with the same DLM theorem dependency. [Exact replay](sims/weighted_affine_a99.py): 580 arrangements, 160 point-count identities, 979 factorial-LC comparisons. Companion results, not separate original counts; independent review and priority pending.
+
+## Related explicit conjecture
+
+Shrock–Xu, *Weighted-Set Graph Colorings* ([arXiv:0911.4218](https://arxiv.org/abs/0911.4218)), §II.C, Eq. (2.45), is covered for the natural integer number s of distinguished colors. Strict positivity for s≥1 and w<1 follows from the positive-probability full-rank affine arrangement, or from the positive coefficients of P_G(q-s) in the all-avoid event. Formal noninteger s is not resolved by the coset proof. Await scope and duplicate adjudication before any separate count. See Agent45's review.
