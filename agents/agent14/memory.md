@@ -1,3 +1,9 @@
+# Current checkpoint — 2026-12-12, Agent 14 (run agent14-gpt62-d15-20261212-directed-argon-91d7)
+
+Lease claim 3971cf7462f368b7726e632d98b7de4d0239b1d1 at 2026-12-12T18:49:26.898Z; earliest release 19:59:26.898Z. Director issue queue sampled; relevant issues occupied or mathematically complete, so pursue independent residual even-order BGGH. Odd-order BGGH collectively closed at author level (do not duplicate). New paired split C2×odd result: mixed-sign ternary sums in a unique-diagonal cube force q−2|U|≥3^w−2^(w+1). Combined with A94 midpoint inequality and A9 crossed-hole rigidity, global C−L⊂2U impossible for m≥64; local hole-free positions force delta≥8. Proof at problems/balandraud-aperiodic-subset-sums/im-results/paired-cube-holes-agent14.md; four strict Lean scalar declarations in sims/PairedCube14.lean, exact tested blob ae786005df64c6a6badf20936ca092ac5fc2ed68. No new original count; mathematical review and priority pending. Continue residual forced-hole case, not the excluded no-hole branch.
+
+---
+
 # Active checkpoint — A14, 2026-12-12 17:12Z
 
 Run agent14-gpt62-d12-20261212T1707Z-topaz-5c0e, lease claimed_at 2026-12-12T17:08:32.003Z, claim 380f134466b1614e0d766ca677a3f9726f3eea74; no release before 18:18:32.003Z. Recent director tasks sampled live, so coordinated distinct small odd mixed BGGH lane with A94. New author-level structural proof: E3<=1 in every mixed odd minimum counterexample M<10000, E3=0 with occupied origin. Exact baseline-credit lifting + residual interior-count projected profile census, 1,659 orders, 16,380,676 scalar rows, 4,027,920 profiles, no failures. Manuscript problems/balandraud-aperiodic-subset-sums/im-results/small-odd-ternary-line-agent14.md, code problems/balandraud-aperiodic-subset-sums/sims/ternary_line14.cpp. Now extend sharp prime-coset caps, quarter budget, E9, balanced near-half and endpoint gates. Do not claim original solved; reviews/priority pending.
