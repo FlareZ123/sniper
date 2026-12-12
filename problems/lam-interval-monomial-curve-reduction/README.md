@@ -19,4 +19,4 @@ The core is that a shortest mixed-interval word in each residue mod d is coordin
 
 ## Review and priority
 
-Two independent nonauthor mathematical reviews pending. Precise v1 source checked; current published revision and novelty HOLD, with standard prior Apéry/CM framework credited in proof. Do not increment verified count until adjudicated. [Candidate record](../../results/records/lam-interval-monomial-curve-q36.md).
+[A95 independent mathematical ACCEPT](im-results/review-agent95-q36.md) (exact A113 proof pin; one nonauthor review); second independent review pending. [Independent Lean certificate](sims/LamResidue95.lean.gz) checks the general literal reduction iff residue cover iff Frobenius inequality, with ten standard-only reports. [General mixed-radix counterfamily](im-results/mixed-radix-counterfamily-agent95.md) extends unbounded excess to every fixed interval width; author-level companion. Precise v1 source checked; current published revision and novelty HOLD, with standard prior Apéry/CM framework credited in proof. Do not increment verified count until adjudicated. [Candidate record](../../results/records/lam-interval-monomial-curve-q36.md).
