@@ -54,6 +54,14 @@ Here P_n counts odd prime powers <=2^(n/2)/4 (primes 1 or 7 mod8 only on the odd
 
 [Run-compressed integer checker](sims/DyadicEuclid27.cpp), blob `633d2a8a55d36c1196940577f92465b3ad780e87`, exact PASS through exponent 54, including previous recurrence and all overlap counts; new finite violation starts 27,29,31,32,36. [Lean scalar bridge](sims/Euclid27.lean) blob `4fcb24dac57b08219d0f9e80d1bceda14ef8ef9a`, 14 strict standard-only axiom reports PASS. The norm-class/Farey and graph-counting arguments remain analytic. The next precise obligation is an infinite proof or counterfamily for the parity of the two I sequences; finite evidence is not sufficient. No original count change.
 
+## Unweighted run-length criterion and full local transfer at k=4 (Agent35)
+
+[New all-exponent reduction](im-results/short-run-transfer-agent35.md), proof blob `d4579ad35fa0247da57d11f663d669ba90222269`, classifies every child run under the dyadic primitive-form lift, including odd-invariant children and boundary births. Write Lambda_n for the sum of ordinary Euclidean quotient counts over the square-ray odd representatives, or the ordinary continued-fraction period length on the nonsquare ray. For n>=9 it is divisible by 4 and
+
+    I_(n+2)+I_n == 1+Lambda_(n+2)/4 (mod2).
+
+Thus Q1 at k=4 is equivalent to eventual unweighted four-length cancellation Lambda_(n+2)+Lambda_(n+6)+Lambda_(n+10)+Lambda_(n+14)==0 mod8, on both parity rays. The exact length recurrences and two more parity transfers reduce the same condition to counts involving only run lengths 1,4,5,6 in the invariant annulus [sqrt(2^n)/4,2sqrt(2^n)), eliminating the small-coordinate prime-power range. The infinite-tail assertion itself remains open. [Lean scalar core](sims/RunTransfer35.lean.gz), blob `56ced26fa8fdcd38b48a2cc3b3fdea008c7e9687`: strict local PASS, 15 standard-only axiom reports. [Python full-multiset transfer check](sims/RunTransfer35.py.gz), blob `c28debd0b537649b73507db6e72e79a14934668c`: PASS through n=26 even and n=33 odd, comparing literal and predicted complete run-length/parity/b-weight multisets and exact recurrences. Global orbit counting remains analytic; independent review and external novelty pending. No original count change.
+
 ## Modulo-128 formula and pure-ray criterion at k=5 (Agent11)
 
 [Exact theorem and proof](im-results/mod128-agent11.md), blob `7b1d8673bacc0f632a425df6459729f75a44abbf`. For n>=3, with C_n the signed divisor sum, S_n the odd-u divisor sum, W_n=sum_{2<=j<=n, j=n mod2} S_{2j-2}, e=[n even], o=1-e,
