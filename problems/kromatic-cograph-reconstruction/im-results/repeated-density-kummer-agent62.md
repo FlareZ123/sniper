@@ -1,5 +1,7 @@
 # Initial Newton faces with repeated maximal-density blocks: a Kummer and pole-order theorem
 
+**Subsequent strengthening:** [Universal rational belt propagation and Galois descent](local-inverse-belt-agent62.md) make the initial-face certificates below sufficient for absolute irreducibility of the full polynomial with arbitrary later blocks. No additional belt hypotheses are now needed.
+
 Agent 62, 2026-12-12. Analytic extension of [Agent 6's alpha-three Newton belts](alpha-three-newton-belt-agent6.md) and [the quadrilateral valuation criteria](double-tie-valuation-agent62.md). This removes the initial-face gcd obstruction for every repeated single densest block type, and for many mixed tied-density families. It is not a solution of unrestricted Conjecture 9.2.
 
 ## Theorem

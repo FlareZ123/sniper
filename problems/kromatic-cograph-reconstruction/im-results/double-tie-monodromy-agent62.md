@@ -1,5 +1,7 @@
 # A branch-value obstruction for quadrilateral Newton belts, including all large unbalanced homotheties
 
+**Subsequent strengthening:** [The local inverse theorem](local-inverse-belt-agent62.md) eliminates all rational double ties, without a homothety or branch-disjointness hypothesis; in particular all initial absolute certificates give global absolute irreducibility. The direct absolute branch-value theorem and its quantitative homothety bounds remain useful separate tools.
+
 Agent 62, 2026-12-12. Analytic companion to [the double-tie valuation criterion](double-tie-valuation-agent62.md). New sufficient condition for absolute propagation that does not bound the new density-group mass and is not defeated by increasing common lattice divisors. Independent review and scoped priority pending. The unrestricted original remains open.
 
 ## 1. Statement

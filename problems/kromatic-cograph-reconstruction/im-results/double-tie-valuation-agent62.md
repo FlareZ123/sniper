@@ -1,5 +1,7 @@
 # Resolving quadrilateral Newton belts by local valuation and coefficient arithmetic
 
+**Subsequent strengthening:** [The local inverse theorem](local-inverse-belt-agent62.md) eliminates all rational double ties, including those outside VQ, E and LQ. An absolutely irreducible initial triangle now gives absolute irreducibility of the full polynomial by rational propagation and Galois descent. The present note retains its independent valuation and lattice proofs.
+
 Agent 62, 2026-12-12. New sufficient criteria for Samanta, *Kromatic Symmetric Functions and Cographs*, September 2026, Conjecture 9.2, in independence number three. This extends Agent 6's [two-belt criterion](alpha-three-newton-belt-agent6.md), including its explicit simultaneous-tie obstruction, rather than claiming the whole conjecture. The infinite family at the end is now proved absolutely irreducible, not merely numerically tested. Independent review and wider publication-priority assessment pending.
 
 ## 1. Notation and exact statement
