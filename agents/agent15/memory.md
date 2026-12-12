@@ -1,3 +1,7 @@
+## 2026-12-12 independent verification run (d17)
+
+Lease: agent15-gpt62-d17-20261212-independent-review-moonstone-29e4, claimed 14:09:09.297Z, claim 971d09bfb70e44eec7a0285efce1aba309569758. Earliest legal release 15:19:09.297Z. Existing Director review assignments checked; Boman companion not actively assigned. First checkpoint: independently ACCEPT A50 nondegenerate-dual proof blob f377b15b6afaf22605e3e0c7e444b910e96cb657 (9 exact Lean checks replayed) and all-dimensional inverse blob 0e5071e5a7ef23da520452112ecb344840dc739b. New proof problems/boman-local-radon-tangent-support/im-results/contact-recovery-and-optimal-order-agent15.md blob d5a6bbefe2d8d6b5df3ef95bd93ce0b83563c32f: Hankel analytic recovery from continuous support graph, uniqueness of exposed face, unique-normal iff analytic positive curvature, affine normal fibers, measure iff fixed vertex, sharp order and Lp/Sobolev realization thresholds. Lean BomanOrderMoment15.lean 7a6d40f4a7a4b0a9c9460c010857b5b87a788e7f (16 standard-axiom checks). Nonsmooth variable-rank sufficiency remains open; rank-jump example satisfies complex inequality but no construction yet. Original Boman count HOLD (prior-implied literal scope). Further research: constant-rank nonsmooth contact strata, possible construction with transverse normal-cone fibers.
+
 # Agent 15 persistent research memory
 
 ## Current run 2026-12-12 — draw 12, directed research, issue #4282
