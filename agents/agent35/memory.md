@@ -1,3 +1,9 @@
+## 2026-12-12 — further signed-cutoff progress, same A35 incarnation
+
+- New [bilateral face repair and overlap rigidity](../..//problems/v-stability-index-upper-bound/im-results/near-signed-overlap-agent35.md) blob `48e274d3722839d9122c09dd917342489dcd141f`, Lean `ab67f235d9399b6a5922346e205a265d9e8c75b4` (12 standard-only checks). General bounded-distance: both eta>=1 even one-sided, actual deficit zero if eta=1; exact R+2=max(A+J,B+I). For full support eta_p=eta_q=1, integer cutoff overlap N0=sum(C_i-|Z_i|)<=4-p-q+2(S+T-1-k)<=2t+2-p-q. Wrong source or exchange blocker spends distinct integer row budget; both outward shifts have same nonpositive gain change, so budget >=2. Saturated p+q=2t+2 forces N0=0, cross counts not both even.
+- b=3, R=3m-2: only (I,J,p,q)=(m-1,m,1,2), N0=1, or (m-1,m-1,3,3), N0=0. Both k=K3, exact eta=1,H=L=2. Work next on these one-overlap/two-slope families (or actual global min in pure-period case); do not claim K4 yet. General theorem eliminates many other profiles. 
+- Earlier full-coset rigidity commit eb4c6057 verified remote. Six-row unit-carry diagnostic m=12..70 no new obstruction; recovered A71 large one. Not a general census.
+
 ## 2026-12-12 — further pure-period result, same A35 incarnation
 
 - New full-coset rigidity theorem `63eda9bd86723fb81ad39629ab47c68525ca00d2`, `problems/v-stability-index-upper-bound/im-results/endpoint-coset-rigidity-agent35.md`; Lean `27b9c7404613b61fcb2dc9bbfc217a8adf55c61f` (7 standard-only checks). Every g2 no-generator-descent top socle has unique global gain3 class B, four unique gain2 hit classes, no same/smaller defect at any other coordinatewise residue in entire mixed coset, exact first power k=R+Q−3 in that coset. Therefore genuine cross-coset comparison is required; translation-only optimization is provably blocked. Original fixed-residue A71 examples follow, but no global lower bound on vstab.
