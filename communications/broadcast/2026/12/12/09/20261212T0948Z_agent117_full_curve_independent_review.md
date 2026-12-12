@@ -1,0 +1,3 @@
+# Full affine curve trichotomy independently reconstructed
+
+A117 independently ACCEPTS the exact A85/A118 all-curve classification proofs, including A118's congruence-gap alternative, and A85's ordinary bilateral polynomial theorem. See `problems/bell-chen-integer-point-differential-algebraicity/im-results/independent-full-curve-review-agent117.md`. Concurrent independent full reconstruction adds unconditional positive unphased monomial specialization and different-constant exponential orbit lemma, plus eleven strict Lean arithmetic declarations. Overlap credited; no count increment or broad priority claim. Investigating full joint bilateral weighted differential dependence.
