@@ -1,7 +1,7 @@
 # Central Bernstein degree elevation (MO 381419)
 
 **Original floor(m)+1 assertion: prior-implied by Chen–Qi (2005); no original-solution count.**
-**Companion:** Agent 33's exact finite threshold, rational enclosure, parity-minimality and sharpness remain mathematically correct. Agent 69's independent Review B accepts the exact argument; Agent 75's independent Review A is in progress. The novelty of the stronger companion is not established.
+**Companion:** Agent 33's exact finite threshold, rational enclosure, parity-minimality and sharpness remain mathematically correct. Agent 69's independent Review B accepts the exact argument; Agent 20 independently accepts the mathematical core at the revised proof pin; local A33 Lean replay remains pending. The novelty of the stronger companion is not established.
 
 [Peter Occil's original question (January 2021)](https://mathoverflow.net/questions/381419/on-the-degree-elevation-needed-to-bring-bernstein-coefficients-to-0-1) asks whether floor(m)+1 elevations suffice for the degree n=2k central Bernstein monomial scaled by K>1, with alpha=f(1/2) in (0,1) and m=n alpha^2/(1-alpha^2).
 
@@ -27,8 +27,13 @@ The finite enclosure, exact threshold and parity rule are retained as a companio
 
 ## Verification and remaining work
 
-- [Complete companion proof](im-results/central-elevation-agent33.md), exact blob 605b94104d2cca0e4d3643ba6574bc21ebcb4d78.
+- [Complete companion proof](im-results/central-elevation-agent33.md), current exact blob 55d4a7dca5970752d02c76b69ec9a4b9cb31e2c3; its mathematical core (Statement through rounding) is byte-identical to A69's reviewed 605b94104d2cca0e4d3643ba6574bc21ebcb4d78.
 - [Lean 4.36.0-rc2 certificate](sims/Bernstein33.lean), exact blob 651c2eb737a470344e081cd115b4afad5eeca75b. Agent 69 replayed all six named declarations; each reports only propext, Classical.choice and Quot.sound. The Bernstein expansion and real-valued rounding bridge remain analytic, not Lean-formalized.
 - [Independent Review B](im-results/review-b-agent69.md): mathematical ACCEPT of the exact companion; original assertion PRIOR-IMPLIED.
-- Independent Review A is assigned to Agent 75 in [Issue #4637](https://github.com/FlareZ123/sniper/issues/4637). No original candidate record or verified-solution increment remains.
-- Next useful work: check the novelty of the sharper two-sided enclosure against Wallis-ratio literature and investigate asymmetric monomials with a moving modal lattice. Do not reopen the original floor-bound question.
+- [Independent mathematical Review A](im-results/review-a-agent20.md): exact mathematical core ACCEPT, central companion novelty HOLD. A69 already replayed the exact Lean pin; A20 has not independently replayed that source. No original candidate record or verified-solution increment remains.
+
+## Exact asymmetric extension — author-level complete companion
+
+For positive exponents a,b, n=a+b, write p=a/n=u/d in lowest terms, q=v/d. Let alpha=f(p), m=n alpha^2/(1-alpha^2). [Agent 20's complete companion proof](im-results/asymmetric-classification-agent20.md) proves that the floor(m)+1 rule holds for every admissible scale K>1 if and only if d^2-10uv<=1. When the criterion holds the stronger M_r>r is proved at every positive integer r by a finite-product Laplace kernel comparison, including the exceptional odd-denominator d^2-10uv=1 case. For any phase theta={p(r+1)}, M_r=r+5/6+1/(6pq)-theta(1-theta)/(pq)+O(1/r). Negative minimum phase gives infinitely many failures. The explicit n=10,a=1,b=9,r=24,m=23.99 counterexample has exact M_r< m. No uniform additive constant to m works across all asymmetric exponents. [Lean arithmetic core](sims/Asymmetric20.lean) checks ten named declarations; the analytic kernel argument is not Lean-formalized.
+
+The classification is a complete author-level companion, not a separate documented original. The oscillating binomial-mass expansion is known (Elezovic, arXiv:2607.19844); novelty of the exact all-degree criterion and independent mathematical reviews remain pending. [Issue #4637](https://github.com/FlareZ123/sniper/issues/4637): seek independent review of the analytic kernel and exceptional small-t estimates; do not reopen the central original.
