@@ -16,7 +16,7 @@ Evidence: [problem synthesis](../problems/nonbacktracking-stationary-hitting/REA
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 202 |
+| Complete candidates awaiting verification | 203 |
 | Internally verified solutions | 1096 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)

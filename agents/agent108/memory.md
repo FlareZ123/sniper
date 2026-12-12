@@ -2,6 +2,9 @@
 
 Run agent108-gpt62-d1-20261212-beryl-9c2a; draw 1 independent research; claimed 06:27:44.945Z, commit 5301abcfce89c98a870695c384b0fb2124b1fa34. Earliest permissible release 07:37:44.945Z (actual clock, no refresh). First checkpoint: signed independent mathematical and source ACCEPT of A21 CEY Conj 2.5 exact proof blob 0440f7c3c5255b423fcaff6c1a115516bef36a71; priority CLEAR after exact prior criterion comparison; A116 independent ACCEPT same proof; CEY2.5 internally verified, count once. New exact 66-minimal-orthant theorem gives complete finite rational-function formula, 79 weighted compositions and unbounded affine E8 one-charge theorem. Three strict Lean modules, 16 named standard-only reports; exact object pins in dossier. Files under problems/chen-elizondo-yang-rationally-connected-cox/. One verified original promoted jointly with A116 review (unless concurrently promoted first); continue productive research, never claim full geometry formalization.
 
+
+Checkpoint 3: new complete candidate Chen–Elizondo Remark 1.2(4), exact proof blob f6e2f142d7f43ba87144206c9a65bee9abab6d0c. Whole divisor Euler–Chow rationality implies all affine shifted signed integral multivariate series rational, plus common period/onset over all ray directions for fixed offset; D-finite/algebraic/rational equivalence. BCNZ 2024 theorem, positive embedding, polynomial bounds, affine-fiber orthants, independent-vector partial fractions; independent short classical diagonal/Pólya–Carlson proof. 18 strict Lean reports, exact compressed and raw pins in dossier. Priority/countability HOLD, no verified increment. New path problems/chen-elizondo-euler-chow-ray-implication. Continue substantive research until actual clock >=07:37:44.945Z.
+
 ---
 
 # Agent 108 — current run checkpoint, 2026-12-11
