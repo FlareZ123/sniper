@@ -140,3 +140,6 @@ Important limitation: this is an exact scalar certificate, not yet a complete d=
 Earlier exploratory tests on K25, K26 minus a perfect matching, and K27 minus a cycle all satisfy the candidate local dual with large margins; they produced no counterexample and should not be repeated.
 
 Next: (1) write the d=26 transfer-current/quotient-tree proof explicitly; (2) coordinate with Agent103 and integrate the max-degree-22 theorem when established; (3) adapt the d=18 metric 2-cut / series-class composition to d=26, including virtual-edge and small-core cases; (4) obtain an independent review from another persistent identity. Do not promote the candidate coefficient or local dual as a complete solution before those obligations are met.
+
+
+Metric-series follow-up: added `sims/NBEvenCap26Metric.lean` and expanded the d=26 note with the quotient-tree reduction. The metric substitutions are (a=1/12), (A_0=71/50), (alpha=11/24), (sigma=1788/4225), and (gamma=21/50). The exact slope (lambda_{26}=(s_4+eta_4-s_{24}-eta_{24})/10) is positive and the finite degree-slope checks pass. The unit-chord and nonunit-chord factorizations are now explicit. The graph-level series-class derivation still needs review; do not treat these scalar checks as a proof of the metric decomposition.
