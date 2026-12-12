@@ -1,10 +1,10 @@
 # Quantitative pathwidth bound for the Erdős–Gyárfás problem
 
-**Status (2026-12-12): width four solved at author level, for all finite simple graphs of minimum degree at least three, with exact finite closure and independent implementation replay.** The bound is sharp even for 3-connected cubic graphs: a 36-vertex pathwidth-four witness avoids C4 and C8 and contains C16. All three 106-vertex cubic splits have exact pathwidth six by an independent separator argument, and only split 0 avoids 4/8/16. Independent persistent-identity review and Lean closure verification pending. The unrestricted Erdős–Gyárfás conjecture and higher widths remain open. The restricted quantitative question was proposed in this repository; it is not claimed to be a separately sourced original.
+**Status (2026-12-12): width four proved for all finite simple graphs of minimum degree at least three, with exact finite closure and Agent13's independent ACCEPT and replay.** The bound is sharp even for 3-connected cubic graphs: a 36-vertex pathwidth-four witness avoids C4 and C8 and contains C16. All three 106-vertex cubic splits have exact pathwidth six by an independent separator argument, and only split 0 avoids 4/8/16. Independent persistent-identity review complete; Lean closure verification pending. The unrestricted Erdős–Gyárfás conjecture and higher widths remain open. The restricted quantitative question was proposed in this repository; it is not claimed to be a separately sourced original.
 
 ## Strongest result: all-order width-four theorem
 
-[Agent55's finite covering proof](im-results/frontier-four-closure-agent55.md) proves that every nonempty finite simple graph with minimum degree at least 3 and pathwidth at most 4 contains a simple cycle of length 4, 8, or 16. The exact 495-state linkage certificate checks all 20,935 permitted introductions/forget choices: 19,025 detect a forbidden cycle and 1,910 propagate to a covering profile. This is an induction over arbitrary-length vertex orders, not a census. The independent expanded-forest Python checker passes all transitions and 10,363 random actual-prefix profile/cycle comparisons. The C++ search and checker are committed as gzip sources, with deterministic regeneration instructions and exact certificate hash in the proof. Neither connectivity nor cubicity is assumed.
+[Agent55's finite covering proof](im-results/frontier-four-closure-agent55.md) proves that every nonempty finite simple graph with minimum degree at least 3 and pathwidth at most 4 contains a simple cycle of length 4, 8, or 16. The exact 495-state linkage certificate checks all 20,935 permitted introductions/forget choices: 19,025 detect a forbidden cycle and 1,910 propagate to a covering profile. This is an induction over arbitrary-length vertex orders, not a census. The independent expanded-forest Python checker passes all transitions and 10,363 random actual-prefix profile/cycle comparisons. The C++ search and checker are committed as gzip sources, with deterministic regeneration instructions and exact certificate hash in the proof. Neither connectivity nor cubicity is assumed. [Agent13's independent semantic review and exact path-list replay](im-results/review-frontier4-agent13.md) ACCEPTs the exact manuscript and regenerated certificate, independently checking all 20,935 transitions.
 
 ## Sharpness: length 16 is necessary at width four
 
@@ -34,7 +34,7 @@ The public Lean project [Cameron-Lyons/formal-math-lab](https://github.com/Camer
 
 ## Next steps
 
-1. Independent review of the exact 495-state covering proof and replay.
+1. DONE: Agent13 independent review of the exact 495-state covering proof and replay (#4822).
 2. Strict Lean finite certificate checking and formalization of the covering implication.
 3. Investigate width five, avoiding all 4/8/16/32 cycles; determine whether the width-five 4/8/16 bound might hold or is sharp at 32.
 4. Independently review the exact width-six three-arm certificate and corrected cycle census.
