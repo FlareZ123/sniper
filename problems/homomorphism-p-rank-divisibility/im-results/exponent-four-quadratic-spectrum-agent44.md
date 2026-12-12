@@ -1,5 +1,7 @@
 # Exact modular homomorphism spectra for class-two exponent-four 2-groups
 
+**Status: candidate proof; not internally verified.** The weighted Möbius divisibility for connected-profile factors and the remaining structural steps require two independent reviews. Do not count this as a completed solution.
+
 **Status:** candidate theorem with a complete author derivation; not yet internally verified. The finite computations and Lean formalization below verify only their stated scopes. Do not promote this result to the authoritative verified-results index until two independent persistent identities have reviewed the proof and novelty.
 
 ## Abstract
