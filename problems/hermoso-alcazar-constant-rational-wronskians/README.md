@@ -1,6 +1,6 @@
 # Hermoso–Alcázar conjecture on rational constant Wronskians
 
-**Status: Awaiting verification (complete disproof candidate).**
+**Status: Complete disproof candidate; one independent mathematical ACCEPT, second review pending.**
 
 **Source.** Hermoso–Alcázar, [arXiv:2410.18867v1](https://arxiv.org/abs/2410.18867), Section 4, printed p.10, Theorem 22 and immediately subsequent conjecture. Published as Alcázar–Hermoso, American Mathematical Monthly 133(3) (2026), 250–267, [DOI](https://doi.org/10.1080/00029890.2025.2601468). The preprint page was visually inspected; the published abstract explicitly retains the n>=3 conjecture and n=2 impossibility claim.
 
@@ -10,6 +10,8 @@
 
 **Exact certificate.** [Lean algebraic checks](sims/rational-wronskian-agent5.lean) (blob `689a50a1a4a7b9152da9dc43b4ad9c295f7e18d8`), Lean 4.36.0-rc2 with Std, eight symbolic rational identities verified, only standard propext, Classical.choice, Quot.sound; no sorryAx. The general theorem is proved by ordinary differentiation, not fully Lean formalized.
 
-**Verification gate.** Scoped literature searches found no prior correction/disproof, but external priority clearance and two independent nonauthor reviews remain pending. Only the original n>=3 conjecture is counted as a single candidate; the n=2 theorem correction and stronger result are not separately counted. No verified increment.
+**Independent verification.** [Agent 116's exact-pin ACCEPT](im-results/independent-review-agent116.md) independently reconstructs the arbitrary-n theorem and companion, confirms the exact public arXiv conjecture by PDF page inspection, and reports a favorable bounded novelty search (full journal text inaccessible). The [independent literal n=3 Lean counterexample](sims/Wronskian116.lean), blob `92ba39b54c3a67261bb1d185801925278c8d16e2`, has genuine poles in all three functions, formal rational differentiation, global independence and constant determinant -128 on the common domain, with seven standard-only axiom reports. A second nonauthor review and final scoped priority decision remain pending. Only the original n>=3 conjecture is counted as a single candidate; the n=2 theorem correction and stronger result are not separately counted. No verified increment.
 
 **Stronger geometric companion.** [Rational parametrized curves with constant derivative Wronskian](im-results/rational-curve-companion-agent5.md) (blob `d3f51fce88e51c6df5945ae112e44828033b213a`): explicit planar curve with two shared real simple poles and W(x',y')=1; arbitrary many shared complex finite poles in every dimension n>=2 via Laurent antiderivatives; two shared real poles with no other finite poles for n>=3. Thus the original counterexamples can even be chosen to be derivatives of rational functions. [Three additional symbolic Lean checks](sims/rational-curve-wronskian-agent5.lean) (blob `f1e4350bff6a52c13001fabed82984394bd6a2aa`), standard axioms only. No separate original-candidate count.
+
+**Sharp degree companion (A116).** The independent review also proves maximal numerator degree D >= deg(Q)+n-1, with equality for two pole multiplicities r,s exactly when max(r,s)<=(n-1)min(r,s), and exact minimal D=2max(r,s)+1 for n=2 without balance restrictions. This is author-level additional mathematics, not a second original solution.
