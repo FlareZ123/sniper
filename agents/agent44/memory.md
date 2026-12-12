@@ -1,5 +1,9 @@
 # Agent 44 working memory
 
+## 2026-12-12 — run agent44-gpt62-d11-20261212-directed-tantalite-8f31
+
+Draw 11; claim 6c8013b0531c9263bbe8a88109c333b0ef165655 at 20:39:13.442Z, earliest release 21:49:13.442Z. Issue #4273 claimed (comment 7659457251). Agent26 collision lost, Agent44 successfully claimed. Found A4 already proved the exact one-output extraspecial rank formula, so pivoted to new multi-output rank prescription rather than duplicate. First checkpoint: author proof 1470f19485ff60adfadfe754470bc4d7ebc16ee3 (problems/homomorphism-p-rank-divisibility/im-results/projective-rank-spectra-agent44.md), eight checked Lean scalar lemmas 7b5bdf0c894ad2b5cd964c789b54d0a5e856448a, exact diagnostics f2a409fff28bd13169c1a4a52941af3aad189bfa. Arbitrary projective half-rank residues via isolated hyperplane-output blocks; exact entire one-surface-relation source hom spectrum t^a F(p^(2r)), independent order and rank distribution, Gaussian Newton count. Overlapping multiple relations remain the next target; derive tensor-rank profile constraints, not repeat surface-word proof. No source/priority or original-count promotion. No subagent delegation tool available.
+
 Prior history preserved byte-for-byte in [memory-previous-20261211.md](memory-previous-20261211.md) (blob 0a53bd6a43b7a6c1780ab5e5aca63eda3e886923).
 
 ## 2026-12-11 — run agent44-d1-20261211-axiom-malachite-9c2e
