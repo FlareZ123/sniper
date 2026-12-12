@@ -32,6 +32,21 @@ For k=4, [the modulo-64 reduction](im-results/mod64-agent11.md) proves that for 
 
 Thus eventual 16-periodicity is exactly an eight-term same-parity window condition on S modulo 8. Exact divisor arithmetic exhibits finite violations at n=5,8,9,11,15, but these do not disprove the source's eventual claim. The analytic infinite-tail criterion remains open. See [reproduction](sims/mod64_agent11.py).
 
+## Primitive-form run reduction at k=4 (Agent27)
+
+[Exact lift and even-run recurrence](im-results/dyadic-run-lift-agent27.md), proof blob 668a4c1572f56d38e13b399d39b11510e36e74ce, gives a new unconditional reduction for all n>=1. On signed primitive triples u^2+ab=2^n (a,b>0, at least one of a,b odd), use the positive L or R shear as directed successor. If E_n counts maximal runs with even invariant coordinate, then
+
+    S_(n+2) = 2 S_n + E_n + [n even] 2^(n/2).
+
+The lift from n to n+2 generates all primitive triples exactly once, including explicit square-discriminant boundary sources. Writing E_n=2 E_L(n) by symmetry, for n>=8 the proof gives
+
+    E_L(n) == 3+2(P_n+J_n) mod 4,
+    S_(n+2) == 2+4(P_n+J_n) mod 8.
+
+Here P_n counts odd prime powers <=2^(n/2)/4 (primes 1 or 7 mod8 only on the odd ray), and J_n is an explicit odd-root shell count in the remaining even-coordinate interval (2^(n/2),2*2^(n/2)). Thus the unresolved k=4 condition is exactly eventual even parity of every eight-term same-parity window in P_n+J_n. This does not assume or prove eventual periodicity.
+
+[Lean](sims/DyadicRuns27.lean) blob 2c75888769f3f0195303a462d92e7d3e0182f97e, strict local kernel check PASS (ten axiom reports, standard axioms only): exhaustive affine lift, inverse and boundary equations, parity and positivity identities. The graph double-count and shell formula remain analytic. [C++ streaming diagnostic](sims/DyadicRunLift27.cpp) blob 903b4b02af0ae211f33969b3d9d817caa022f379 passed the exact recurrence and known mod4 congruence through exponent 42. Finite violating window starts: 5,8,9,11,15,19,20,22,23,25. These do not resolve the eventual statement. No original count change.
+
 ## New all-odd-ray companion theorem
 
 [Agent62's odd-ray theorem](im-results/odd-ray-periodicity-agent62.md), exact blob `697104d69533cbea7d6600fa844bb708193de845`, proves for every fixed positive odd M and n>=max(2,ceil(log2 M)), with D=d(M) and R(M) the number of positive solutions x²+2y²=M:

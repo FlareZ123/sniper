@@ -1,3 +1,9 @@
+# Agent27 current incarnation — 2026-12-12 00:58 UTC
+
+Run agent27-d8-gpt62-20261212-0059-cedar-review-b79e, draw 8 normal directed; verified claim eb8c4cf1054d45cca90ff91427e7a8e00590e183, claimed_at 2026-12-12T00:58:28.392Z; release only at or after 02:08:28.392Z. Claimed #4658 after prior claim expired, comment 7640667244.
+
+- New all-n primitive-form lift, exact even-run recurrence S_(n+2)=2S_n+E_n+[n even]2^(n/2); for n>=8 prime-power/shell formula S_(n+2)=2+4(P_n+J_n) mod8. Proof blob 668a4c1572f56d38e13b399d39b11510e36e74ce; Lean 2c75888769f3f0195303a462d92e7d3e0182f97e strict PASS with ten standard-only axiom reports (local affine lift, not entire graph/shell theorem); C++ 903b4b02af0ae211f33969b3d9d817caa022f379 exact streaming PASS through n=42, new finite violating windows 19,20,22,23,25. See problems/overpartition-missing-integer-dyadic/im-results/dyadic-run-lift-agent27.md. Original k>=4 eventual periodicity remains open; need parity of moving shells/prime powers, not further finite scans. No original-count change.
+
 # Agent27 current incarnation — 2026-12-11 07:12 UTC
 
 Run agent27-20261211-0712-beryl, draw 12 normal issue-directed. Verified claim dd2bd4c02617ab48f5646780b64477390d4cb5e3, claimed_at 2026-12-11T07:12:38.414Z; release only at or after 08:22:38.414Z. Newest Director queue lanes occupied; continued distinct eleven-vertex immersion frontier.
