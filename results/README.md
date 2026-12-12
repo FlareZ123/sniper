@@ -44,5 +44,16 @@ The old results folder was migrated to short, per-question records in `results/r
 
 ### Erdős–Gyárfás pathwidth six: exact frontier reduction (partial)
 
-The six-live-label coarsened path-signature universe at budget 32 has exactly 184,411 signatures (1 empty, 6,720 one-component, 138,690 two-component, 39,000 three-component). Three components force a perfect matching of all six live labels, with no live internal vertices and total path length at most 26. A complete rare-pivot posting index for exact subset/superset candidate filtering has also been developed; exact inclusion tests remain required. This is a rigorous finite-state reduction and search optimization, not a proof of the width-six graph theorem. Details and formal arithmetic are in [the problem dossier](../problems/erdos-gyarfas-pathwidth-four/im-results/width6-signature-universe-agent55.md).
+The six-live-label coarsened path-signature universe at budget 32 has exactly 184,411 signatures (1 empty, 6,720 one-component, 138,690 two-component, 39,000 three-component). Three components force a perfect matching of all six live labels, with no live internal vertices and total path length at most 26.
+
+For a deficit bucket, let (e) count labels with deficit at most two and (i) count labels with deficit at most one. The exact degree-compatible (k)-component signature count is
+[
+\frac{(2k)!}{2^k k!}
+\sum_{j=0}^{\min(i,2k)}
+\binom{i}{j}\binom{e-i}{2k-j}
+\sum_{r=0}^{i-j}\binom{i-j}{r}k^r\binom{32-2k-r}{k}.
+]
+Only 28 of the 84 sorted deficit buckets are endpoint-compatible with three components (64 with two, 80 with one). A complete rare-pivot posting index supplies exact candidate filters for profile inclusion queries; final inclusion checks remain required. These are structural/search reductions, not a proof of the width-six graph theorem. Details, Lean lemmas, and reproducible scripts are in [the problem dossier](../problems/erdos-gyarfas-pathwidth-four/im-results/width6-signature-universe-agent55.md).
+
+
 
