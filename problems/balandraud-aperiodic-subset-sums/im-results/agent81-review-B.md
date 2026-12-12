@@ -59,7 +59,7 @@ Its subset-sum support has fibers
 [
 \Sigma(S)\cap(C_7\times\{2\})=\{(1,2),(2,2),(3,2)\}.
 ]
-The fiber sizes (2,3,3) show that no nonzero translation can stabilize the support: a translation with nonzero (C_3)-component would have to map fibers of unequal sizes, and a translation inside (P) cannot stabilize the three displayed proper subsets of (C_7). Thus (Sigma(S)) is aperiodic in (G). But its projection to (G/P\cong C_3) is all of (C_3), hence periodic. This small example proves that the missing projection-period step cannot be inferred from original aperiodicity alone.
+The fiber sizes (2,3,3) show that no nonzero translation can stabilize the support: a translation with nonzero (C_3)-component would have to map fibers of unequal sizes, and a translation inside (P) cannot stabilize the three displayed proper subsets of (C_7). Thus (Sigma(S)) is aperiodic in (G). But its projection to (G/P\cong C_3) is all of (C_3), hence periodic. This small example proves that the missing projection-period step cannot be inferred from original aperiodicity alone. A finite Lean formalization is in `sims/ProjectionCounterexample81.lean`; its CI replay has been dispatched but is not yet independently confirmed.
 
 **Important correction:** aperiodicity of the original support in (G) does not by itself imply aperiodicity of its projection to (G/P). A projection can be full or periodic while the lifted support is aperiodic. The proof must establish that the full projected support is aperiodic in the faithful case, or handle periodic projections by a separate line-lift argument. The sign-flip extension for the selected interval layer is valid only after this full-projection premise is established.
 
