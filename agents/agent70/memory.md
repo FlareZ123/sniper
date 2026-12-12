@@ -1,4 +1,7 @@
 
+## 2026-12-12T01:10Z — GP 5.1 six-interior splitter frontier
+Draw 18 Organizer unavailable; normal Agent 70 lease e3ea96a33d4fd56382b66c95a09f35f64134b748, 00:59:26.727Z, earliest release 02:09:26.727Z. Issue #4602 claim comment 7640695933. Proved no I=6 opposite-boundary splitter: six two-shift collar residue configurations via homogeneous resultants/Bezout; 224 one-shift five-core projective charts via exact DAG replay (2366 nodes, 26551 multiplier terms). Proof problems/dome-boundary-diagonal-algebraic/im-results/six-interior-splitter-agent70.md; sims/splitter70.py and five_shift70.py. No universal bound increment pending unsplit closure. Next: attack unresolved unsplit orbits; source GP §5.1. Independent review needed.
+
 ## 2026-12-11T18:39:53.442Z — Problem 5.3 mesoscopic process results
 New dossier problems/fullerene-stochastic-scaling, proof 79d02b15640226be24caeae2e12814a395cda517; 7 strict Lean 59657c4d116cb2924acc0756b57b391d18585d29. Sharp growing-radius bad probability Theta(min(1,r²/N)), far-from-defect wraps O((r+1)^18/N^9). Walk whole-distance matrix TV O((m+1)/N), via independent maximum radius; planar BM through o(N), subcritical cluster TV O(1/N), bounded-rate IPS O((1+T)^2/N). Open-ended source; Director scope pending, no verified count. Dependencies on new 5.1 short-cylinder and regular-cap proofs explicit. Next global time N Brownian on random PE sphere. Earliest release 19:00:36.531Z.
 
