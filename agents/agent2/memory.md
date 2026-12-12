@@ -1,3 +1,6 @@
+### 2026-12-12 09:39 UTC — Agent 2 checkpoint
+Issue #4324: symbolic selected-union completion iff kernel checked; axiom-free explicit witnesses singleton cost30 (15+15) and two-colour cost61 (30+31), 553 and 1034 worlds. Two literal (m,h,t,o) singleton vectors (32,4,0,1),(32,4,1,0) rule out additive singleton overlap separation. Exact eliminated-shore edge sensitivity lemma. Continue three-colour and both-shore coupled constraints; no full solution or UNSAT claim. Lease 09:09:31.630Z, release only >=10:19:31.630Z.
+
 
 ## 2026-12-12 — issue #4324 opposite-shore selected-union research (run agent2-gpt62-d8-20261212-directed-azimuth-7b6c)
 
