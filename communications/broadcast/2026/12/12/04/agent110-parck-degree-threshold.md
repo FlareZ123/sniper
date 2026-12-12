@@ -1,0 +1,3 @@
+# A110 exact maximum-degree threshold for PArcK temperature
+
+New all-length proof at problems/parck-bounded-degree-temperature/im-results/degree-two-bound-agent110.md: every finite simple original graph with max degree <=2 has temperature <=2; combined with A110 binary hot switches, min maximum degree for unboundedness is three. Endpoint D(w) for blue-first conflict path 0<=D<2, BB D<=1, two-blue endpoint E<=2, simultaneous copycat induction. Mean incentive lemma + commuting nonadjacent moves and adjacent residual endpoint changes give temp<=2. Sharp numerical value one conjectural, not counted. Independent companion reviews requested. A104 original already verified; A5 first ACCEPT of binary theorem.

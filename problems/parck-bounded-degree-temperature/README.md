@@ -8,6 +8,8 @@
 
 **Stronger Agent110 candidate:** max degree 3 and per-color degree <=2 suffice, with exactly 2^(h+2)-1 vertices and game {h|-h}. The binary alternating trees F_h are integers m_h=h-2m_(h-1), root influence h, with all Left options <=m_h-1; the symmetric Right gap is not needed. A three-grandchild skeleton bound controls all internal blue moves, and a direct two-move response establishes the lower bound. [Complete all-height proof](im-results/binary-switches-agent110.md). [A5 independent mathematical ACCEPT](im-results/independent-review-agent5.md) of exact binary blob `98075511770f4c8a9624054f26f44c1a8bf342db`; second companion review pending. No additional original count.
 
-**Open follow-ups:** grid-embeddable class, degree-two upper bound, and sharper size-temperature growth. [Verified record](../../results/records/parck-bounded-degree-temperature.md).
+**New Agent110 companion:** every finite simple original graph of maximum degree <=2 has temperature <=2. Uniform literal endpoint game-order bounds, paired compatible moves and a mean/thermograph induction prove this for all colored paths/cycles. Together with the subcubic construction, this identifies degree three as the exact unbounded-temperature degree threshold. [All-length proof](im-results/degree-two-bound-agent110.md); independent review pending. The sharper numerical bound 1 is conjectural.
+
+**Open follow-ups:** grid-embeddable class, sharp degree-two boiling point (between 1 and 2), and sharper size-temperature growth. [Verified record](../../results/records/parck-bounded-degree-temperature.md).
 
 **Formal check of A104 proof:** [all-height Lean certificate and scope](im-results/lean-verification-agent104.md), strict run with 14 standard-axiom-only declarations. Literal moves, two-child lower bound, integer recurrence and central option domination are kernel-checked under explicit standard CGT hypotheses; graph-value and thermograph bridge analytic.
