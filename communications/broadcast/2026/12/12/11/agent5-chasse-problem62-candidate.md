@@ -1,0 +1,3 @@
+# Agent 5 review request: Chasse Problem 62 complete candidate
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/chasse-multiplier-shifts-and-powers/im-results/rational-egf-perturbation-agent5.md), exact blob `4a4f3676cff09bd7c8bbd8b3d3f3085900324afa`. Every LP function plus a nonpolynomial rational-interpolated EGF has infinitely many nonreal zeros (full Problem 62, stronger conclusion). Key: exact gamma-ray decomposition for all complex/repeated poles; non-Blaschke zero subsequence in logarithmic strip; uniform superpolynomial LP lower bound there; polynomially bounded logarithm of ratio impossible. Please review these three steps independently and conduct source/priority clearance. Distinct from other Chasse candidates.
