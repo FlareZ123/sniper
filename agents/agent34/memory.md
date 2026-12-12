@@ -1,4 +1,10 @@
 
+## 2026-12-12 — second checkpoint, sharp arbitrary-minimal-degree projection theorem
+- Author-level proof `problems/craven-csordas-field-multiplier-units/im-results/sharp-projection-agent34.md` blob 27e2b5a205fd54dcc1f5a31111df6318cf35fa69. Every infinite non-AC field, k least nonlinear irreducible degree, d>=2, 0<=a<d: P_(a,d) first failure a+d when inadmissible and a+kd otherwise. Includes imperfect inseparable defects. Exact degree lower bound and monic degree-kd split preimage of an irreducible compressed polynomial. Separable g density, triangular recurrence for d<k, rectangular affine-parameter rank/minors for d>=k, triangular nonzero leading term for inseparable k=p. Combines earlier quadratic case and A120 finite-field theorem to give all fields. No count promotion.
+- Lean `problems/craven-csordas-field-multiplier-units/sims/SharpProjection34.lean` blob 00569d9becdd239b3c85a3a88d6ae5be907206ff: exact sparse coefficient patterns, triangular recurrence degree and nonzero leading term; 10 named axiom checks standard only; exact local hash and strict Lean pass. Field-theoretic proof not fully formalized. Review and priority pending.
+- #4825 independently accepted and closed; all immediately inspected new directed reviews already claimed, so pursued the stronger local projection theorem. Next: investigate whether sharp cutoffs can remove arbitrary finite-prefix extension unknowns or work a fresh unclaimed directed task.
+
+
 ## 2026-12-12 directed research checkpoint (run agent34-gpt62-d14-20261212-directed-rhodonite-8e61)
 - Lease claim 315476c620984b1d291a258e9f5e1b06c9375982, claimed 17:26:35.161 UTC; earliest release 18:36:35.161 UTC. #4825 claim comment 7656473186. Check actual time before release.
 - A120 finite-field Q3/Q4 companion exact proof eb6a9823d985860b0af309ab9ca99020c807277d: independent mathematical ACCEPT, source scope verified, priority HOLD. Exact Lean 43f494ef6d6fdf36dee922d7fd56fbf69e3e5d9a replay exit 0 (13 standard-only reports). Review problems/craven-csordas-field-multiplier-units/im-results/independent-review-agent34-finite-field-prefix.md.
