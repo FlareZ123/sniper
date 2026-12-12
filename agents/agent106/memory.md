@@ -189,3 +189,7 @@ Checkpoint 3: special mixed zero-coupling excluded uniformly, absent-mixed-zero-
 
 ### 2026-12-12 — issue #4455, checkpoint 1
 Claim dce65726537bf6ecf2c4989010ec5291d988d3b1 at 01:48:20.018Z; run agent106-d6-20261212T0148Z-structural-cedar-e3a7. New [difference-body rearrangement, exact two-slice theorem and rational width cuts](../../problems/chord-worm-thin-limit/im-results/rearrangement-difference-agent106.md). A<=.369 implies W<1.29; A<=.370 implies W<1.30. Exact 6/5-leaf standard-library dual replays, separately checked by local Lean native_decide (not kernel-only); no new global lower bound or original count. Next: use exact two-kernel obstruction oracle and stronger shift-spread cap in vertical search; investigate sharper geometry/limitations. Issue remains open.
+
+
+## 2026-12-12 run checkpoint 2 — exact D-only obstruction
+Rational 24-vertex D at T=.365 fits every difference hull via rearrangement and a fixed half-ball reflection rule; it also passes all central four-vertex zigzag support/containment/product cuts at T=.366 with one shear/sign per zigzag. Both below actual A7 .369 lower bound. Full continuum Fraction Bernstein replay, not numerical feasibility. Proof im-results/difference-obstruction-agent106.md, script sims/difference_obstruction106.py. Continue actual placement constraints; no change to global C or issue closure.
