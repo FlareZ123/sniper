@@ -112,6 +112,8 @@ If h'>=h+2, there is an intermediate i between i' and i at the same j=L-1,p=1. S
 
 In particular 2<=h'<1+K/(3L)+5K^2/(3m). If K<=3L-1 the right side is at most 2-1/(3L)+1/(60L)<2. This proves K>=3L without any limit argument.
 
+**Unique slot refinement:** beta>=-1/m and delta6'>1/m give h'>K/(3L). The upper bound above is h'<1+K/(3L)+1/(60L). Since K/(3L) is an integer multiple of 1/(3L), integrality forces h'=floor(K/(3L))+1, and h=floor(K/(3L)). This pins down the unique possible late shared residue vector throughout the analytic range. The [imbalanced-band companion](imbalanced-band-agent39.md) uses it to prove actual stabilization by 4m-6 also for K=3Lh+R, 1<=R<L.
+
 Finally the defect is E=4K+4L-3+m(alpha+beta). Substituting h'=h+1,b=1 and the error bounds gives
 
     E > m*(2/L+(2h+3)/K)-5 >= m*(2/L+5/K)-5.
