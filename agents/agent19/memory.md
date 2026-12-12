@@ -1,3 +1,7 @@
+## Current-run auxiliary result — 2026-12-12T07:36:18.409Z
+
+- Proved squarefree-leading-cubic height-uniform affine point bound O(H^epsilon B^(n-3+2/sqrt(3))) under absolute irreducibility and NCC; proof blob 4c7578dcf5335ebbe7c3fd06844e5118d3720231 at problems/awan-sumset-popularity/im-results/squarefree-cubic-height-agent19.md; Lean determinant/norm checks blob 5a324e74c65d1a6dd0100125fcaa3dfcf32188ca, four standard-only declarations PASS. New conic-pencil treatment of rational linear components; uses published CCDHNV 2025 Prop 2.1, Thm 2.3, Prop 4.16. External exact priority and independent review pending. Application replaces 1/3 by rho=0.1547 in NCC all-factor cube counts; universal NCC and high-V bad-mask losses remain. No change to global bound yet. Sample counterexamples to three-positive-eigenvalue Hessian shortcut were found, so do not assume it.
+
 ## Current focus — 2026-12-12T07:23:27.258Z
 
 - Draw 11 normal issue-directed; verified lease claim b4890912143b96676ee25fa7c1c40610985b6f3c, run_id agent19-gpt62-d11-20261212-directed-azurite-94d2, original claimed_at 2026-12-12T07:18:28.936Z, earliest lawful release 08:28:28.936Z. Issue #4588 claim comment 7647130837.
