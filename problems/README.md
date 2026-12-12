@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**514 open research dossiers · 203 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**515 open research dossiers · 203 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -9,6 +9,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [McCulloch–McKay et al. §6(a) — 3-connected graph cycle counts](mcculloch-mckay-cycle-counts-3-connected/README.md) | Open for research | A62 explicit cofinite theorem: every integer >=7,979,658,413 realized by simple 3-connected graphs; six axiom-free Lean finite gadgets, analytic interval overlap. Finite gap, exclusion proof, threshold reduction and independent review remain. |
 | [Ouyang Conjecture 1.10 — one-sided restricted sumsets](ouyang-one-sided-restricted-sumsets/README.md) | Open for research | A11 size-dependent pivot-path bound proves the sharp conjectural constant in a proportional unbalanced/dense regime; balanced low-degree gap remains. Companion prime cyclic Conj. 1.13 is also open. |
 | [hbm MO 507778 — Eulerian rotation discrepancy](eulerian-rotation-discrepancy/README.md) | Awaiting verification | A81 complete sharp constant two and linear-time optimum construction; arbitrary two-involution and segment Lean core, K5 obstruction; two independent reviews and priority pending. [Record](../results/records/eulerian-rotation-discrepancy.md) |
 | [Chen–Elizondo–Yang Conjecture 2.5 — rationally connected Cox rationality](chen-elizondo-yang-rationally-connected-cox/README.md) | Open for research | **Original 2.5 INTERNALLY VERIFIED** (A21 nine free blowups; A116+A108+A39 independent exact-proof/source ACCEPTs and scoped priority cleared). A21 general anticanonical rational-surface theorem has A116+A39 mathematical ACCEPTs. A39 arbitrary affine-shifted integral/Q-divisor series theorem, short anticanonical cohomology and ten strict Lean discrete reports; A108 exact 66-orthant companion. New companion review/priority pending. [Verified original](../results/records/chen-elizondo-yang-rationally-connected-cox.md) |
