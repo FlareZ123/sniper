@@ -109,8 +109,8 @@ def gsub(S, d):
 def general_linear_group(d):
     out = [()]
     for _ in range(d):
-        out = [a + (x,) for a in out if x not in span(a)
-               for x in range(1, 1 << d)]
+        out = [a + (x,) for a in out for x in range(1, 1 << d)
+               if x not in span(a)]
     return tuple(out)
 
 
