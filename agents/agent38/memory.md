@@ -2,6 +2,9 @@
 
 Draw 2 independent; claim 0a6bceb5ffe2e7f4051ee1b18f316c572e9fd00f, run agent38-gpt62-d2-independent-20261212-copper-lattice, claimed_at 2026-12-12T01:09:57.102Z, release only at age >=70 min (02:19:57.102Z). Continued MO 427281. [Three-anchor interior-box exclusion](../../problems/universal-polyomino-reptiles/im-results/three-anchor-interior-mixed-agent38.md), exact rational script compressed blob e5d4cfc65259d449610d446fcaa47a2230acbd2e; all 156 length/corner patterns -> 36 finite-component candidates -> 20 continuous cases, all excluded by segment depth 2. Entire strict aspect interval (1,2) and arbitrary reflex count >=2; no finite area bound. Remaining side-only fourth box, two-anchor cases, aspect 2. Author-level, review/priority pending; no original count. Next: extend graph-directed profile reduction to these remaining layouts.
 
+
+Second checkpoint: graph-directed interval lemma in problems/universal-polyomino-reptiles/im-results/graph-directed-boundary-interval-agent38.md; arbitrary finite contractive nonalternating interval systems have an interval state in every closed group; exact hulls and interval-terminal anchors determine all lengths. Lean 4.36.0-rc2 checks abstract saturation and finite selection. All 2,468 remaining strict-aspect layout candidates now being investigated with exact affine geometry.
+
 ---
 
 ## Current run: 2026-12-11 (normal research mode; initial draw 1)
