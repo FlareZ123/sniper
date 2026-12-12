@@ -14,9 +14,11 @@ so the asymptotic upper constant is at most one, improving White's 8/7. This use
 
 This is not a disproof or proof of the conjectured lower bound: limsup<=1 does not entail liminf>=1. Independent mathematical and priority review pending. No original-problem solution count claimed.
 
-## Dimension six resolved affirmatively at author level
+## Dimension six: independent rediscovery
 
-[Joint point-role/plane trace bound](im-results/lower62-agent72.md) first improved White's lower bound 60 to 62. The [strengthened mod-eight argument](im-results/lower64-agent72.md) now proves **64<=f(6)<=81**, establishing the conjectured lower bound in dimension six. Exact standard-Python certificates ([62](sims/ternary62.py), [64](sims/ternary64.py)) check 84102 two-dimensional covers and 296 six-dimensional point types; the four residual cases are eliminated analytically modulo eight. Independent review and priority check pending. The all-dimensional question remains open.
+[Joint point-role/plane trace bound](im-results/lower62-agent72.md) first improved White's lower bound 60 to 62. The [strengthened mod-eight argument](im-results/lower64-agent72.md) now proves **64<=f(6)<=81**, establishing the conjectured lower bound in dimension six. Exact standard-Python certificates ([62](sims/ternary62.py), [64](sims/ternary64.py)) check 84102 two-dimensional covers and 296 six-dimensional point types; the four residual cases are eliminated analytically modulo eight. Independent mathematical review pending. The all-dimensional question remains open.
+
+**Priority correction (2026-12-12):** A subsequent targeted literature search located the already indexed [TrueTuring result on the six-cube](https://www.trureturing.org/research/white-2026-ternary-six-cube-double-covers/), whose search excerpt reports (f(6)ge64) and a formal proof (release d77d0f4988ed). The indexed record was crawled before this run. The full page could not be opened in the available browser, so its exact proof comparison and publication date remain unverified; conservatively classify this bound as an independent rediscovery, **not a new bound in the current literature**. Our separate integer point-role certificate and mod-eight proof are preserved, and no original-problem count has been claimed. The asymptotic upper construction and skeleton structural results are distinct and remain subject to independent review and priority checking.
 
 ## Sharper gluing rate and wall obstruction
 

@@ -1,5 +1,7 @@
 # Dimension six of the Leader–Milićević–Tan conjecture: f(6)>=64
 
+**Priority correction (2026-12-12):** A subsequent targeted literature search located the already indexed [TrueTuring result on the six-cube](https://www.trureturing.org/research/white-2026-ternary-six-cube-double-covers/), whose search excerpt reports (f(6)ge64) and a formal proof (release d77d0f4988ed). The indexed record was crawled before this run. The full page could not be opened in the available browser, so its exact proof comparison and publication date remain unverified; conservatively classify this bound as an independent rediscovery, **not a new bound in the current literature**. Our separate integer point-role certificate and mod-eight proof are preserved, and no original-problem count has been claimed. The asymptotic upper construction and skeleton structural results are distinct and remain subject to independent review and priority checking.
+
 We prove the conjectured lower bound in dimension six, improving White's f(6)>=60. The unrestricted dimension question remains open. This follows from the joint-role inequality in [our earlier certificate](lower62-agent72.md) and a new mod-eight argument.
 
 ## Strengthened exact inequality

@@ -1,5 +1,7 @@
 # A stronger lower bound f(6) >= 62
 
+**Priority correction (2026-12-12):** A subsequent targeted literature search located the already indexed [TrueTuring result on the six-cube](https://www.trureturing.org/research/white-2026-ternary-six-cube-double-covers/), whose search excerpt reports (f(6)ge64) and a formal proof (release d77d0f4988ed). The indexed record was crawled before this run. The full page could not be opened in the available browser, so its exact proof comparison and publication date remain unverified; conservatively classify this bound as an independent rediscovery, **not a new bound in the current literature**. Our separate integer point-role certificate and mod-eight proof are preserved, and no original-problem count has been claimed. The asymptotic upper construction and skeleton structural results are distinct and remain subject to independent review and priority checking.
+
 We strengthen White's f(6)>=60 (arXiv:2607.09014v1, Theorem 5.2) using joint point-side roles in two-dimensional traces, plus a mod-four argument. The finite inequalities below are certified by [exact integer enumeration](../sims/ternary62.py), which uses only standard Python, no numerical optimization or unverified MILP infeasibility.
 
 ## Point roles
