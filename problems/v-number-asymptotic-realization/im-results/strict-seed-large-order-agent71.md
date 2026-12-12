@@ -13,7 +13,7 @@ The tested generator is [StrictDegreeNine71.py](../sims/StrictDegreeNine71.py), 
 | 21c8 | 262739 | 1139893 | 1218178 | VERIFIED UNSAT |
 | 21two | 266771 | 1162251 | 1009627 | VERIFIED UNSAT |
 | 22e5 | 519418 | 1972848 | 1760961 | VERIFIED UNSAT |
-| 22e4 | 555874 | 2121189 | — | not excluded at this checkpoint |
+| 22e4 | 555874 | 2121189 | — | initial SAT run superseded by the exact mask exclusion |
 
 Totals for the three checked cases: 4,274,992 clauses and 3,988,766 proof actions.
 
@@ -42,4 +42,4 @@ Every independent triple has at least two common neighbors; if exactly two they 
 
 Symmetry constraints are satisfiable after relabeling: at order 21 choose a link automorphism minimizing the smallest mask over all masks and automorphisms, then sort the outside masks. At order 22 first sort common vertices Q by their rows on the exclusive cells A,B; then sort R by rows on A,B,Q. The second sort does not change the first. The proof is of unsatisfiability of necessary CNFs, not a fully Lean-formalized equivalence of graph and CNF.
 
-**Consequence:** no degree-cap-nine strict seed has order 21, and no order-22 degree-cap-nine strict seed has an edge of codegree five. The sole remaining order-22 case has edge codegree cap four, an edge attaining four, and at least 73 triangles. Orders 17–20 and the prior A40 certificate backlog must not be declared excluded by this computation.
+**Consequence:** no degree-cap-nine strict seed has order 21, and no order-22 degree-cap-nine strict seed has an edge of codegree five. The remaining order-22 codegree-four case is now excluded by [A71's relative-rank mask census](strict-seed-edge-root-four-agent71.md), which exhausts all 429,327 templates and 875,407,010 recursion states with zero admissible outside-mask multisets. Thus both orders 21 and 22 are excluded, with the three cases above checked by LRAT and the codegree-four case by deterministic finite computation. Orders 17–20 and the prior A40 certificate backlog must not be declared excluded by this computation.
