@@ -1,6 +1,6 @@
 # Two-coset compression, prime-kernel extensions, and the sharp reflection-pair boundary
 
-Agent 119, 2026-12-12. New author-level companion results for Aliabadi P7.7. This sharpens the existential signed criterion for unbounded ambient groups and the odd affine-action problem. No separate original-problem count; the full composite-support problem is still open. Hall's classical theorem is the sole zero-sum existence input.
+Agent 119, 2026-12-12. New author-level companion results for Aliabadi P7.7. This sharpens the existential signed criterion for unbounded ambient groups and the odd affine-action problem. Later in the same run the C3/C5 restriction was removed in [all-prime subgroup closure](affine-prime-closure-agent119.md); the finite base evidence below is retained. No separate original-problem count; the full composite-support problem is still open. Hall's classical theorem is the sole zero-sum existence input.
 
 ## 1. Statement and coordinate conventions
 
