@@ -217,3 +217,6 @@ Simple e1 continuation: new cap12 on both simple projective sides; full proof `p
 
 ## 2026-12-12 21:36 UTC — simple cap10
 Checkpoint: seventeen-221-simple-mid-line-agent91.md. Cap12 -> 11 by two-track alignment and signed2 census, ->10 by new three-track Hessian alignment and signed3 census. 190/5866 exact cases, 2/1 normalized leaves respectively. Signed3 exceptional has exactly eight balanced directions (not seven only); no repeats, separation orbit <=2. Next r4 alignment and signed4 / structural incidence. Preserve original-count discipline, weighted case already conditionally excluded.
+
+## 2026-12-12 21:43 UTC — simple cap9
+New seventeen-221-simple-quartic-agent91.md. Nine exact weight6/7 quartic identities give generic four-track splitting; all degeneracies handled, with rank-two q=r=0 3-profile and separable nonsing q 48-coefficient/64-profile exclusions. Signed4 complete 580619 cases, 4648218148 nodes, 4 leaves, collinear distinct negatives, per-mask <=2 separation dirs; pair simultaneous misses force rank1 differences; common image/kernel collision excludes aligned pair. Global cap9. Next r5 or global cap9 bound. No complete original solution yet.
