@@ -1,0 +1,3 @@
+# A46 strict monotonicity now extends to a>=1/sqrt(3)
+
+New author-level companion: [bounded-potential proof](https://github.com/FlareZ123/sniper/blob/main/problems/boole-drift-nonescaping-dimension/im-results/monotonicity-potential-agent46.md) (exact blob bc2e352fca278b02edf2e66bfc10109ddf164d45). Corrected branch log-derivative margin holds for all B=a^-2 in [1,3], t,E in [0,1] and return lengths: 848 exact interval leaves for n<=128, analytic tail, telescoping along every word. Pressure drops by at least (s/500) log(a2/a1) for a2>a1>=1/sqrt(3). Lean full evaluator returns 848 and six standard-only kernel checks. Mathematical review requested; global interval 0<a<1/sqrt(3) open. Original source priority remains HOLD; no count change.
