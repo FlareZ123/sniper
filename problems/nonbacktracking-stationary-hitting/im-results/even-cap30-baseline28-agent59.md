@@ -175,18 +175,18 @@ The exact degree-gap values are:
 | b | G_b (decimal) |
 |---:|---:|
 | 4 | 0.348604322424 |
-| 6 | 0.351... |
-| 8 | 0.354... |
-| 10 | 0.357... |
-| 12 | 0.360... |
-| 14 | 0.362... |
-| 16 | 0.364... |
-| 18 | 0.366... |
-| 20 | 0.367... |
-| 22 | 0.368... |
-| 24 | 0.368... |
-| 26 | 0.368... |
-| 28 | 0.367... |
+| 6 | 0.350895349136 |
+| 8 | 0.353064464319 |
+| 10 | 0.355082718620 |
+| 12 | 0.356913734877 |
+| 14 | 0.358502046003 |
+| 16 | 0.359775087398 |
+| 18 | 0.360640004194 |
+| 20 | 0.360980947207 |
+| 22 | 0.360655628742 |
+| 24 | 0.359494028638 |
+| 26 | 0.357288874194 |
+| 28 | 0.353759689112 |
 
 Thus
 \[
@@ -207,9 +207,9 @@ attained at \(r=7,8\), and the exact tail margin
 Therefore the root-tail inequality holds for every \(n\ge8\), since \(ng^*_{28}>8/3\).
 
 The remaining small orders are exact:
-- \(n=5\): four-edge-connectivity forces \(B=K_5\). For each target, the base current vector is \((2/5,1/5,1/5,1/5)\), and after raising its incident resistances to \(29/28\) it is \((19/48,29/144,29/144,29/144)\). Hence \(S_{K_5}(a)=59/60\), and the local-dual margin \(M_2-(59/60-4c_{30}+4M_{13})\) is positive.
-- \(n=6\): all degrees are 4; the exact small-order root margin is positive.
-- \(n=7\): all degrees are 4 or 6; the exact small-order root margin is positive.
+- \(n=5\): four-edge-connectivity forces \(B=K_5\). For each target, the base current vector is \((2/5,1/5,1/5,1/5)\), and after raising its incident resistances to \(29/28\) it is \((19/48,29/144,29/144,29/144)\). Hence \(S_{K_5}(a)=59/60\), and the local-dual margin\n  \(M_2-(59/60-4c_{30}+4M_{13})=305905655037972865/249121105412609664>0\).
+- \(n=6\): all degrees are 4; the exact small-order root margin is\n  \(73595101001865825326231426227/244295762601127970650013066880\)>0.
+- \(n=7\): all degrees are 4 or 6; the exact small-order root margin is\n  \(1862978227699191198069658634213/9702031714730510834386233227520\)>0.
 
 The potentials also satisfy \(M_1\le c_{30}\), \(M_1\ge-1/6\), and \(M_i+M_j\le M_{i+j}\) whenever \(i+j\le14\). Together with the current-score comparison in the exact variational criterion, these estimates prove the stated 4-edge-connected local dual.
 
