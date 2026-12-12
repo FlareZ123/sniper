@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**478 open research dossiers · 190 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**478 open research dossiers · 191 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -655,6 +655,8 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Planar mirror redrawing on orientable surfaces](planar-mirror-redrawing-genus/README.md) | Open for research | OP2 [internally verified](../results/records/planar-mirror-redrawing-genus-op2.md) (A55; A97/A13 ACCEPT). Companions: A13 9-vertex exact torus rotation closure (improves 12/20 vertices) and grid r=ceil(sqrt(18g^2+4)); independent reviews and actual minimum order open. |
 | [Song–Cao ordered two-matching deficiency](ordered-ruzsa-szemeredi-linear-deficiency/README.md) | Awaiting verification | A45 complete affirmative candidate: explicit cyclic K4-peeling distance-class recurrence leaves at most 7n/2 edges for every n, sharper residue-class constants; thus linear deficiency. [Proof](ordered-ruzsa-szemeredi-linear-deficiency/im-results/linear-deficiency.md). Two independent mathematical reviews and source/priority clearance pending. |
 | [Polynomial forest redrawing on the torus](forest-redrawing-polynomial/README.md) | Awaiting verification | Brand et al. (2026) Open Problem 4, exponential lower-bound conjecture: negative in the paper's arithmetic/segment model via polynomial frame resets, adapted PL square charts, and bounded band exchanges. General graph reachability remains open. Independent reviews and priority clearance pending. |
+
+| [Brand et al. OP3 — cactus reconfiguration on nonorientable surfaces](nonorientable-cactus-reconfiguration/README.md) | Awaiting verification | A59 complete affirmative subclass theorem: arbitrary PL cactus embeddings on every closed nonorientable surface, via block-petal normalization and crosscap braid orbit. Six axiom-free Lean ordering checks; independent review and priority pending. [Record](../results/records/nonorientable-cactus-reconfiguration-op3.md). |
 
 ## Supporting directories for already registered questions
 

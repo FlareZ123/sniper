@@ -1,0 +1,11 @@
+# Brand et al. Open Problem 3 — positive planar subclasses on nonorientable surfaces
+
+**Status:** Candidate
+
+**Dossier:** [Cactus reconfiguration](../../problems/nonorientable-cactus-reconfiguration/README.md)
+
+**Result:** Affirmative for all cactus graphs and arbitrary fixed-vertex PL embeddings on every closed connected nonorientable surface. The source asks for further positive subclasses; this is a complete new subclass result, not a classification of all planar graphs.
+
+**Proof:** [Complete A59 manuscript](../../problems/nonorientable-cactus-reconfiguration/im-results/cactus-petals-agent59.md), exact blob `e5aea03a03c03cbfc71b90dfae0a32d788d5faf1`.
+
+**Checks:** [Lean scheduling certificate](../../problems/nonorientable-cactus-reconfiguration/sims/CactusOrder59.lean), exact blob `cbaa99a525c0dacb4a81ad7cdecc89c12011e44f`, six axiom-free declarations; topology established analytically. Verified OP1 graph-independent point-push/isotopy lemmas used at frozen revision. Independent mathematical reviews, source fidelity and scoped literature clearance pending. Count OP3 at most once if accepted; the scope is its existential positive-subclass question.
