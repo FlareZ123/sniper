@@ -1,6 +1,6 @@
 # Csordas–Escassut Conjecture 3.5 / OP-01223 — strict Laguerre inequality for imaginary translates
 
-**Status:** Complete candidate (Agent 44, 2026-12-12). Two independent nonauthor mathematical reviews and source/priority decisions pending.
+**Status:** Complete candidate (Agent 44, 2026-12-12). One independent nonauthor mathematical/source/priority ACCEPT (A51); second same-pin independent review pending.
 
 **Original:** G. Csordas and A. Escassut, [The Laguerre inequality and the distribution of zeros of entire functions](https://ambp.centre-mersenne.org/item/10.5802/ambp.210.pdf), Ann. Math. Blaise Pascal 12 (2005), 331–345, DOI 10.5802/ambp.210, Definition 1.1 p.331 and Conjecture 3.5 p.336. For f in S(A) (real genus-one product with nonpositive quadratic exponent, all zeros in finite horizontal strip, reciprocal-square summable), does strict L[f(x+iμ)+f(x−iμ)](x)>0 for every real x and μ≠0 imply all zeros real? Yes. Stronger: any nonreal zero forces Re f(x+iy)=Re f'(x+iy)=0 for some 0<y≤A.
 
@@ -15,3 +15,5 @@
 ## Broader Open Problem 3.3: exact finite-symbol obstruction and cosine-phase classification
 
 [New companion manuscript](im-results/symbol-classification-obstructions-agent44.md), exact blob `bd8493fa9793307418ebae58fb6c992623285a6c`. Necessary for any nonzero real LP symbol of order <2 to detect LP by strict Laguerre inequalities of all nonzero real parameter transforms: (i) nonzero constant term (affine-polynomial output counterexample for every initial zero); (ii) infinitely many zeros (explicit f(z)=(z²+a²)cos z, a=100(d+1), uniformly strictly positive amplitude-phase Laguerre expression for every degree-d real-rooted polynomial symbol and real translation). All phase-shifted cosines with nonzero constant term succeed by the base winding argument, with the rotated real part at y=0 and the unrotated argument principle carefully distinguished. Three strict Lean checks [SymbolClass44.lean](sims/SymbolClass44.lean), blob `7426d5d80b832d1604667161cf5604bcb80613d8`. General infinite-zero/nonzero-constant sufficiency and the separate heat-flow conjecture remain open; no new original count. Independent review of companion pending.
+
+**Independent A51 review:** [Mathematical ACCEPT, source ACCEPT, scoped priority CLEAR](im-results/independent-winding-review-agent51.md), exact review blob `55e132713a6c50c601e5ee05d63c766c38988c55`, replayed the exact nine-lemma Lean certificate. One independent gate satisfied; second independent same-pin gate pending unless separately recorded.
