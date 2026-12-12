@@ -16,6 +16,14 @@ on:
         description: Maximum tasks per shard per mask (0 for all)
         default: "0"
         type: string
+      depth:
+        description: Maximum binary split depth (-1 unlimited)
+        default: "-1"
+        type: string
+      resume:
+        description: Existing receipt JSONL under problem directory (empty for none)
+        default: ""
+        type: string
       mode:
         description: pair, factor, cut-pair or cut-factor|star-pair|star-factor
         default: "pair"
@@ -48,12 +56,14 @@ jobs:
       MASKS: ${{ inputs.masks }}
       MAXTASKS: ${{ inputs.max_tasks }}
       MODE: ${{ inputs.mode }}
+      DEPTH: ${{ inputs.depth }}
+      RESUME: ${{ inputs.resume }}
       SHARD: ${{ matrix.shard }}
       LEAN_VERSION: 4.36.0-rc2
       OPENBLAS_NUM_THREADS: "1"
     steps:
       - name: Validate inputs
-        run: '[[ "$REV" =~ ^[0-9a-f]{40}$ && "$CHUNK" =~ ^[1-9][0-9]*$ && "$LIMIT" =~ ^[1-9][0-9]*$ && "$MASKS" =~ ^[0-9]+(\ [0-9]+)*$ && "$MAXTASKS" =~ ^[0-9]+$ && "$MODE" =~ ^(pair|factor|cut-pair|cut-factor|star-pair|star-factor)$ ]]'
+        run: '[[ "$REV" =~ ^[0-9a-f]{40}$ && "$CHUNK" =~ ^[1-9][0-9]*$ && "$LIMIT" =~ ^[1-9][0-9]*$ && "$MASKS" =~ ^[0-9]+(\ [0-9]+)*$ && "$MAXTASKS" =~ ^[0-9]+$ && "$DEPTH" =~ ^(-1|[0-9]+)$ && "$RESUME" =~ ^([a-zA-Z0-9_./-]*\.jsonl)?$ && "$MODE" =~ ^(pair|factor|cut-pair|cut-factor|star-pair|star-factor)$ ]]'
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.revision }}
@@ -78,7 +88,9 @@ jobs:
           python3 -c 'import numpy' || python3 -m pip install numpy
           lean -DwarningAsError=true -c "$RUNNER_TEMP/Check25.c" CheckSages69.lean
           leanc -O3 -o "$RUNNER_TEMP/check25" "$RUNNER_TEMP/Check25.c"
-          python3 -u generalized_support25.py --masks $MASKS --out "$RUNNER_TEMP/a25-residual" --shard "$SHARD" --shards 12 --chunk "$CHUNK" --seconds "$LIMIT" --max-tasks "$MAXTASKS" --mode "$MODE" --checker "$RUNNER_TEMP/check25" | tee "$RUNNER_TEMP/a25-residual/run.log"
+          extra=()
+          if [[ -n "$RESUME" ]]; then extra+=(--resume "../$RESUME"); fi
+          python3 -u generalized_support25.py --masks $MASKS --out "$RUNNER_TEMP/a25-residual" --shard "$SHARD" --shards 12 --chunk "$CHUNK" --seconds "$LIMIT" --max-tasks "$MAXTASKS" --mode "$MODE" --max-depth "$DEPTH" "${extra[@]}" --checker "$RUNNER_TEMP/check25" | tee "$RUNNER_TEMP/a25-residual/run.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -213,21 +213,35 @@ def run_mask(mask,args):
             actions+=r['actions']
         print('REPLAY',mask,'checked',len(seen),'remaining',info['nonforced']-len(seen),'actions',actions,flush=True)
         return
+    covered={o:np.zeros(len(ids),dtype=bool) for o,(R,ids,C) in groups.items()}
+    if args.resume:
+        for line in args.resume.read_text().splitlines():
+            r=json.loads(line)
+            if r['mask']!=mask:continue
+            o,a,b=r['orbit'],r['a'],r['b'];ids=groups[o][1][a:b]
+            assert len(ids)==r['nrows'] and iddigest(ids)==r['ids_sha256']
+            assert not covered[o][a:b].any();covered[o][a:b]=True
+    previous=sum(int(x.sum()) for x in covered.values())
     tasks=[]
     for o,(R,ids,C) in groups.items():
-        for a in range(0,len(ids),args.chunk):tasks.append((o,a,min(a+args.chunk,len(ids))))
-    assert sum(b-a for o,a,b in tasks)==info['nonforced']
+        # Chunk only the previously unchecked intervals, preserving every ID.
+        todo=np.flatnonzero(~covered[o])
+        for run in np.split(todo,np.flatnonzero(np.diff(todo)!=1)+1):
+            if len(run):
+                for a in range(int(run[0]),int(run[-1])+1,args.chunk):tasks.append((o,a,min(a+args.chunk,int(run[-1])+1)))
+    assert sum(b-a for o,a,b in tasks)+previous==info['nonforced']
+    print('PREVIOUS',mask,previous,flush=True)
     chosen=tasks[args.shard::args.shards]
     if args.max_tasks:chosen=chosen[:args.max_tasks]
     print('TASKS',mask,len(tasks),'shard',args.shard,'of',args.shards,'selected',len(chosen),'rows',sum(b-a for _,a,b in chosen),flush=True)
-    def solve(o,a,b,mode):
+    def solve(o,a,b,mode,depth=0):
         if certify(mask,o,a,b,vs,groups,mode,args):return b-a
         factor='star-factor' if mode.startswith('star-') else 'cut-factor' if mode.startswith('cut-') else 'factor'
         if mode.endswith('pair') and b-a<=args.chunk//2:
             if certify(mask,o,a,b,vs,groups,factor,args):return b-a
-        if b-a<=1:return 0
+        if b-a<=1 or (args.max_depth>=0 and depth>=args.max_depth):return 0
         m=(a+b)//2
-        return solve(o,a,m,factor)+solve(o,m,b,factor)
+        return solve(o,a,m,factor,depth+1)+solve(o,m,b,factor,depth+1)
     done=0
     for o,a,b in chosen:done+=solve(o,a,b,args.mode)
     print('SHARD_COMPLETE',mask,args.shard,'checked',done,'assigned',sum(b-a for _,a,b in chosen),flush=True)
@@ -242,6 +256,8 @@ def main():
     p.add_argument('--mode',choices=['pair','factor','cut-pair','cut-factor','star-pair','star-factor'],default='pair')
     p.add_argument('--cadical',default='cadical');p.add_argument('--checker',required=True)
     p.add_argument('--replay',type=Path)
+    p.add_argument('--resume',type=Path)
+    p.add_argument('--max-depth',type=int,default=-1)
     a=p.parse_args();assert 0<=a.shard<a.shards and a.chunk>0 and a.seconds>0
     a.out.mkdir(parents=True,exist_ok=True)
     for m in a.masks:assert m in EXPECTED;run_mask(m,a)
