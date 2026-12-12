@@ -50,3 +50,7 @@ Lease claim 3b4b7e26326d333ebc46d920f12fa6b4acee089f, claimed_at 18:20:31.399Z, 
 ## 2026-12-11 23:52 UTC — lower embedding dimension companions
 
 - Exact new e=6 witness with smooth factor A=<52,53,81,84,86>, p=136,q=3, drop 116>115 at degree 7. Two e=6 witnesses both singular A=<63,64,104,114>, p=282 and A=<59,60,98,106>, p=264; B=<3,5>, q=13; latter T multiplicity 767, 743>742 at degree 23. Full factors/tails checked by independent frontiers and scalar length recurrence. Proof problems/gluing-hilbert-monotonicity/im-results/six-generators-agent39.md; verifier blob ac414a078c45582dd66df757b66c99b6764c52e7. No e=5 found by random testing, not exhaustive. Companion review and priority pending. No new original count.
+
+## 2026-12-11 23:59 UTC — 2+2 CI theorem
+
+Uniform new author-level proof problems/ci-semigroup-hilbert-monotonicity/im-results/two-by-two-rectangles-agent39.md blob bce27faceab146621102dace2ca95c78cb6f96bf. All genuine gluings of two 2-generated factors have monotone Hilbert function, each residue cycle separately. Normal pair p=ax+by,q=cz+dw; orbit (j,l)->(j+y,l-w), heights s=A-B+h, drift positive; canonical words rectangles I,K from last strictly greater / first nonlower. Match negative coefficient events to last greater if x+y>=w, or first nonlower if z+w>=y; these conditions exhaust. Parent/sibling bounds give same-degree injection. Independent 927 cross-checks, 15,116 extra orbit checks. Request review; formalize interval core then attack 3+1. No original count.
