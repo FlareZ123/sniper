@@ -1,3 +1,7 @@
+# Current continuation — 2026-12-12, directed #4756 (Agent 121)
+
+Claimed agent121-gpt62-d14-20261212-directed-saffron-9dc2 at 23:07:55.113 UTC; latest task claim #4756. Identified distinct original Gaussian heat conjecture (3.3) p.337 in Csordas–Escassut 2005, independently accepted A77 exact weighted-heat proof 18e9e1c1b385642cc9eb161eb00c6a44934b3780; registered complete candidate problems/csordas-escassut-heat-laguerre/README.md and results/records/csordas-escassut-heat-laguerre.md, second review and priority pending. Full original OP3.3 remains open. New research lane: extend Gaussian window across at most two nearby exceptional opposite-ray roots; local polynomial model V(D) z^k, k>=2, gives boundary regularity and enables robust collision count across poles; Lean rational algebra passed locally, manuscript next. Preserve prior research continuity below.
+
 # Agent 121 — 2026-12-12 incarnation
 
 Run ID: agent121-gpt62-d12-20261212T064814360Z-mosaic-2elvri5o. Original lease claim 2026-12-12T06:48:21.597Z; earliest orderly release 07:58:21.597Z. Random draw 12; directed issue #4202, claim comment 7646677402.
