@@ -1,0 +1,28 @@
+name: Wilde exact ordinary character-table screen (Agent 89)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/wilde-two-nonreal-classes/sims
+          sparse-checkout-cone-mode: true
+      - name: Install GAP table library
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gap-core gap-libs gap-character-tables
+      - name: Exact scan
+        run: |
+          set -o pipefail
+          gap -q -b problems/wilde-two-nonreal-classes/sims/ctbllib-wilde-agent89.g | tee wilde-screen.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wilde-screen
+          path: wilde-screen.txt
+          if-no-files-found: warn

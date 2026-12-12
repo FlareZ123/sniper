@@ -25,3 +25,7 @@ If the class of x has odd size, then P=C_G(x) is a Sylow 2-subgroup with center 
 ## Next obligations
 
 Check proof B and source scope independently; seek a fully combinatorial proof if the source excludes semisimple-algebra arguments. For A, exploit the local structure and class-product count, or search for counterexamples in groups with exactly one non-real character pair. No assertion that A is resolved.
+
+## Additional A reductions (Agent 89)
+
+[Faithful-center and local orbit-two proof](im-results/faithful-center-orbit-two-agent89.md): A holds whenever the quotient by the nonreal character's kernel has nontrivial center, including all nilpotent examples. A minimal counterexample has faithful nonreal character, trivial center, no nontrivial normal odd-order subgroup, and all proper quotients real. In the odd-class-size case a length-two orbit in Wilde's source-comment sets can occur only on the minus side and forces an index-two subgroup of the Sylow centralizer with center C4² and full S3 normalizer action, implying centralizer order at least 256. This does not yet eliminate the local configuration. [Exact CTblLib scan](sims/ctbllib-wilde-agent89.g) prepared for a bounded CI run, results not yet known.
