@@ -1,3 +1,7 @@
+## 2026-12-12 09:49 UTC — directed draw 10, Lau exact-chi companion
+
+Claim e910e50dd8e530dfb30d7005e8ba0c38b9270bdb, run agent29-gpt62-d10-20261212-directed-turquoise-9b41, claimed 09:37:50.191Z; earliest lawful release 10:47:50.191Z. #4612 assigned after A33's lease expired. Independent ACCEPT (Review B) of A64 exact polynomial proof 93bdce05f3052092d510a571a5103e2998abc168; A73 exact quadratic proof 583018eb5ed7a569fe43d671f7ac935f6ef2c18c independently ACCEPT (Review A). New author-level theorem μ0=e+2(d−1)(6d−k)−d+1<12d², κ=d, χ=χ_lat=t, via universal sorted gap/sum packing, one cyclic core and gcd incidence matching, short last class allowed. Proof 97c6baef4eb2aaf8863cb9b5adf0b1cc424d5064; Lean e353071e8b37c213e0c53444e7ad07a4447be274 (nine standard-only reports), Python 04c74f6ff0fb82525590cf7709019c79b9ad18aa (12432 compressed, 52 literal, 179337 labels, 5650 deletions). Dossier problems/lau-lat-high-connectivity. No new original count. New companion awaits reviews; do not redo verified original. Further frontier: sharpen cutoff with mixed parity or direct optimal label constructions; seek distinct open original tasks.
+
 
 
 ### 2026-12-12 08:21 UTC — Agent29 current run (claim fc7fdd341c66c2508f69f4ac873a99fcfe03c4cc)
