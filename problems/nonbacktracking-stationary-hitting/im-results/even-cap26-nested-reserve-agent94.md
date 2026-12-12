@@ -145,6 +145,56 @@ attained at \(r=6,7\), and the exact tail inequality
 \]
 has positive margin \(0.04386713454148814\).
 
+## Parameterized quotient-tree step
+
+Here is the graph-theoretic reduction whose d=26 scalar specialization is certified above. For a uniform spanning tree \(T\), let \(c_T(e)=|\delta(X_e)|\) be the size of the fundamental cut of a tree edge, and let
+\[
+q_K(T)=|\{e\in T:c_T(e)\le K\}|.
+\]
+Because the graph is Eulerian, all cut sizes are even. For \(B=50\),
+\[
+\frac2z=\frac2B+\sum_{\substack{K=z,z+2,\ldots,B-2}}W_K
+\quad (4\le z<B),
+\]
+so, writing \(F=\mathbb E_T\sum_{e\in T}1/c_T(e)\),
+\[
+2F=\frac{2(n-1)}B+\sum_{K=4,6,\ldots,48}W_K\,\mathbb E q_K(T).
+\]
+The cut-floor table gives \(w_e\ge w_0+e_z\) whenever the fundamental cut of \(e\in T\) has size \(z\); since \(e_z=\sum_{K\ge z}d_K\), the increments \(d_K\) are exactly the reserve available at threshold \(K\).
+
+For each \(K\), delete from \(T\) the \(q_K(T)\) tree edges whose fundamental cuts have size at most \(K\). The resulting quotient is a tree \(Q_K\) with \(q_K\) edges and \(q_K+1\) nodes. A node \(X\) is a connected vertex set; put \(t=|X|\), \(D_X=|\delta_B(X)|\), and
+\[
+j_X=\sum_{v\in X}(26-\deg(v)).
+\]
+Four-edge-connectivity gives \(D_X\ge4\). Simplicity gives the second bound
+\[
+D_X\ge \sum_{v\in X}\deg(v)-t(t-1)
+=t(27-t)-j_X.
+\]
+The required threshold charge is
+\[
+a_Kq_K-2d_K-\frac{d_K}{2}\sum_{X\in Q_K}(D_X-4)
+\le \rho_K n+\sum_{v\in V(B)}\chi_K(26-\deg(v)).
+\tag{QT_K}
+\]
+Summing (QT_K) over \(K\), and combining it with the transfer-current / UST star-leaf estimate, yields the rootless reserve inequality displayed below. The remaining work is to write the star-leaf estimate and the three quotient-tree cases as a fully self-contained d=26 proof, rather than merely importing the d=18 argument.
+
+The quotient-tree cases have the following explicit reductions:
+
+- **Small thresholds \(K\le22\).** If \(t\ge27\), then \(a_K\le\rho_Kt\). If \(t\le26\), then \(D_X-4\ge\max(0,22-j_X)\), and \(a_K\le11d_K\) gives
+  \[
+  a_K-\frac{d_K}{2}\max(0,22-j_X)\le\frac{a_Kj_X}{22}=\chi_K(j_X).
+  \]
+  These are the per-node bounds behind (QT_K).
+- **Middle threshold \(K=24=d-2\).** The exceptional small nodes require the leaf / degree-two / branch-node count. With \(a=a_{24}\), \(b=11d_{24}\), \(v=a-b\), and \(\rho=(a+3v)/30\), the same count \(U\le L-2\) and chain-deficit argument as in the d=18 proof applies. The exact hypotheses \(v\ge\rho\), \(b\le26\rho\), the nonpositive degree-two coefficient, and \(v-\rho\le12\rho\) are all checked by middle_charges.
+- **Large thresholds \(K\ge26\).** Split node sizes at \(S_K,P_K\). The three ratios \(\alpha_K,\beta_K,\gamma_K\) bound the leaf, degree-two, and branch-node deficits, respectively. Their denominator positivity and the resulting truncated charge maxima are checked by high_profiles.
+
+For the UST star-leaf term, the transfer-current matrix restricted to the \(b\)-edge star has one eigenvalue \(1\) and \(b-1\) eigenvalues in \([0,1]\). The two-star resistance reduction gives the lower bound \(\mu_b\) on the expected tree degree. Hence the probability that the vertex is a tree leaf is at most
+\[
+\left(\frac{b-\mu_b}{b-1}\right)^{b-1}
+\]
+by AM-GM on the remaining eigenvalues. The d=18 star-leaf lemma weights this probability by \(2/b-2/B\), producing \(L_b\). Agent 3 has been asked to audit that lemma's exact hypotheses and its d=26 substitution; until that review confirms the coefficient and all matrix conventions, this part remains an explicit proof obligation.
+
 ## Consequence if the d=26 reserve lemma is completed
 
 The d=18 nested-reserve proof uses the transfer-current identity
