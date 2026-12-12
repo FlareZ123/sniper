@@ -30,7 +30,7 @@ At q=8,s=2 there are only 280 primary membership bits: 98 for the two t-membersh
 The local completion equivalence is now symbolic Lean 4.36.0-rc2, not just finite testing: [C4SelectedElimA2.lean](../sims/C4SelectedElimA2.lean) proves complete_iff for an arbitrary type with decidable equality, duplicate-free legal palette, and arbitrary Boolean residual graph and selected predicate. The necessity proof uses subset cardinality of the disjoint union of prescribed and forced guesses. No sorry or native_decide.
 
 The earlier [C4OppositeStripA2.lean](../sims/C4OppositeStripA2.lean) gives a singleton witness with 16+16 selected memberships, disjoint odd lists at (0,0). Sharper witnesses in [C4SelectedWitnessA2.lean](../sims/C4SelectedWitnessA2.lean) have the following exact properties (all four checks axiom-free; independently enumerated in Python):
-- One selected colour: all 553 worlds, only 15+15=30 memberships. Together with A92's one-player lower bound 14, the singleton minimum is in [28,30]; 28 and 29 remain unresolved.
+- One selected colour: all 553 worlds, only 15+15=30 memberships. The later [exact opposite-shore packing theorem](c4-opposite-strip-optimum-agent2.md) exhaustively excludes 28 and 29, proving that 30 is the exact minimum.
 - Two selected colours: all 1034 worlds with a or c in {0,1}, using 30 and 31 memberships respectively, total 61. This is strictly below the full-strategy average budget 64. Thus even coupling two strips does not contradict the averaging budget, including the requirement of two individually <=32 strips.
 - Two singleton witnesses with resource vectors (m,h,t,o)=(32,4,0,1) and (32,4,1,0), defined below.
 
