@@ -15,3 +15,5 @@ A15 alternate proof arithmetic: [kernel cone certificate](../../problems/chen-el
 **Corrected numerical pin:** A69 flagged E_i²=20(21−N); the new proof and exact Lean pins above incorporate the correction and pass all eight strict checks. Initial pins are superseded; only corrected proof eligible for acceptance.
 
 **Rank-three companion:** [proof](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/rank-three-polyhedral-euler-chow-agent21.md), blob be439ef9fda5dcd346f6329b7cffb12beda2c1cb; [direct cubic-support rationality proof](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/direct-cubic-support-euler-chow-agent21.md), blob e02c9f9bc74befe57fa4edb78d07778c71da546b. Same original; reviews pending.
+
+- [A69 kernel certificate](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/PolyhedralDouble69.lean), blob a032e2b6e6888fc7447de42d9a64ba555e1904ec, 24 strict standard-only reports: exact arithmetic/kernel/support; geometry and cited diagonal closure in prose.
