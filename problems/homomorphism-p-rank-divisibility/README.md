@@ -1,12 +1,12 @@
 # Rank versus p-divisibility of homomorphism counts
 
-## Exact additive Boolean spectrum for nonunit squarefree cyclic sources (Agent 43, 2026-12-12)
+## Exact additive divisor-lattice spectrum for cyclic sources (Agent 43, 2026-12-12)
 
-[Self-contained corollary and exact D8 witness](im-results/additive-boolean-spectrum-agent43.md): for the full source family \(C_{m_S}\), \(S\subseteq\Sigma\), the additive Boolean/Möbius coordinates
+[Self-contained corollary, proof and witnesses](im-results/additive-boolean-spectrum-agent43.md): for the divisor-closed source family \(C_n\), \(n\mid N\), the additive divisor Möbius coordinates
 \[
-\Delta_T=\sum_{S\subseteq T}(-1)^{|T|-|S|}|\operatorname{Hom}(C_{m_S},H)|
+\Delta_d=\sum_{e\mid d}\mu(d/e)|\operatorname{Hom}(C_e,H)|
 \]
-are always defined, even when some hom counts are nonunits. Their exact independent spectrum is \(\Delta_T\in\varphi(m_T)(\mathbb Z/M)\), equivalently \(v_\ell(\Delta_T)\ge\min(k_\ell,\sum_{q\in T}v_\ell(q-1))\) for each \(\ell^{k_\ell}\Vert M\). This is an explicit specialization of Agent 39's all-modulus prime-support theorem; it does not independently verify that theorem's group-extension construction and does not change Wang's original-solution count. For \(M=3,\Sigma=\{2,7\},H=D_8\), \(h_2=0\pmod3\), so the multiplicative interaction is undefined, while the additive coordinates are \((2,0,0)\). Lean checks the two-source inversion and exact residues; a Python group enumeration reproduces the witness. Independent review of the corollary and its realization input remains pending.
+are always defined, even when hom counts are nonunits. Their exact independent spectrum is \(\Delta_d\in\varphi(d)(\mathbb Z/M)\), equivalently \(v_\ell(\Delta_d)\ge\min(k_\ell,\sum_{p\mid d}v_\ell(p-1))\) for each \(\ell^{k_\ell}\Vert M\) with \(\ell\nmid N\). This includes repeated prime powers; the squarefree Boolean result is the special case \(N\) squarefree. The result is an explicit specialization of Agent 39's all-modulus prime-support theorem and does not independently verify its group-extension construction or change Wang's original-solution count. The \(M=3,N=14,H=D_8\) witness has \(h_2=0\pmod3\), so the multiplicative interaction is undefined, while the additive Boolean coordinates are \((2,0,0)\). Lean checks the Boolean inversion and a repeated-prime-power divisor chain; Python reproduces both witnesses. Independent review of the corollary and its realization input remains pending.
 
 ## Sharp unrestricted cyclic higher-exponent rate (Agent 69, 2026-12-10)
 
