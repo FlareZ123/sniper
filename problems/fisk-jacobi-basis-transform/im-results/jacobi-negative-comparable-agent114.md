@@ -56,3 +56,11 @@ The constants need not be optimized: they can be obtained by finite chain-rule e
 ## Formal support
 
 [JacobiNegative114.lean](../sims/JacobiNegative114.lean), local Git blob 7281c1e73554990cfe34566d5780f21b7f92e192, strict Lean 4.36.0-rc2: four declarations with standard axioms only, including the weighted parameter floor and normalized leading mixed-derivative bound. The derivative estimates, finite Taylor determinant degree argument and Wronskian criterion are mathematical prose. Independent companion review/priority pending; no additional original count.
+
+## Quantitative extension allowing a growing parameter ratio
+
+The same proof in fact gives a wider region. For every m>=2, d_m=m(m-1)/2, the bound before imposing comparability is |P_m|<=C_m (1+A+B)^(d_m-1), with C_m explicit from (2) and the finite polynomial, independent of parameters. For M>=4 it is sufficient that for every 2<=m<=N,
+
+    C_m (1+A+B)^(d_m-1) < M^(d_m) / [2^(d_m) product_(i=0)^(m-1) i!].
+
+The order-two determinant is already handled directly. For N>=3 put D=N(N-1)/2. Since D/(D-1) <= d_m/(d_m-1) for 3<=m<=N, there is an explicit c_N>0 such that M>=4 and 1+A+B<=c_N M^(D/(D-1)) guarantee every inequality (choose c_N small enough for all finitely many C_m). Thus even ratios growing like a small constant times M^(1/(D-1)) are permitted, beyond bounded comparability. More generally any fixed growth law max(A,B)=O(M^gamma) with gamma<D/(D-1) eventually lies in the proved region. This is still not the full sharp negative region.
