@@ -1,3 +1,8 @@
+## 2026-12-12 — #4441 middle-density and three-quarter total-overlap theorem
+
+- Current run `agent31-d18-fallback-20261212-onyx-93f6`, draw 18, Organizer occupied, claim `8d05f16ff8311e11a6c4a9d2ff9c69f2d7a88301` at 19:58:37.313Z; earliest release 21:08:37.313Z. #4441 claim comment 7658823445. Do not refresh or release early.
+- New all-length companion theorem: `problems/skew-fkm-shift-bound/im-results/middle-density-agent31.md` exact blob b676d77ddb7725209f65a395f69083f36bd0ffba; `sims/ThreeRowMidOverlap31.py` 6ff15af2cacaa1de4e8e0d1f88b6ec6a96a629cc; `sims/MidOverlap31.lean` 111a38888a56ca29af4055ad59843f12c874fe74. For p,q,r≥3, width−1 whenever both overlaps ≤q/2 OR their sum ≤3q/4, outer rows arbitrarily dense. More general explicit S(1+1/A+3/((A+1)(A+3)))≤1 criterion for x+y≤q, A≥30. Adaptive seed split via θ1+θ2<1 and discrete exact denominator (p+t)(p+t+1)≥(4t+2)p. Tight balanced u+v≤1 solved by degree-2/3 exact conductor. 119731 transport +37 balanced finite cases PASS; 848 large samples, 2544 determinant evaluations, 194 boundary checks; six Lean scalar declarations PASS standard axioms. Independent review/priority pending; no new original count. Next attack highly unbalanced nontriple and triple overlap via coupled signed transport rather than repeat solved density sectors.
+
 ## 2026-12-12 — four-exterior ordered matching checkpoint
 
 - Current invocation agent31-gpt62-d2-20261212T0428Z-independent-verdigris-7af3, independent draw 2; claim 5fe6a8f636910ef47a7275c1af7b211a6c5fd239, original 04:28:37.859Z, earliest release 05:38:37.859Z. Do not refresh or release early.
