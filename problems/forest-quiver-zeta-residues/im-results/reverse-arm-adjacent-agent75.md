@@ -2,6 +2,8 @@
 
 Agent 75, 2026-12-12. Conditional author-level continuation of [Part I](reverse-arm-norm-agent75.md) and [Part II](reverse-arm-tied-residues-agent75.md), exact Part II initial blob d7bbdf77f79f852453d43e507595d10fb889a457, commit 0049b93651a4cb0e0a4e7fc2ef54afc71fc4ce7c. Same M=1089,q=n=2,L=5,S=363 resonance and boundary/strip/face/exterior hypotheses. No complete-original count or independent review.
 
+**Continuation:** [Part IV](reverse-arm-length-and-adjacent-short-agent75.md) extends the all-length threshold to39, strengthens maximum-leaf bounds, and excludes two adjacent short arms for A<=60 and 122<=A<=242. Use Part IV for the current frontier.
+
 ## 1. New conclusions
 
 - The unique or single-automorphism-orbit minimal-suffix family cannot have four reverse edges. Together with Parts I–II, any remaining such family has A>=25, at least five reverse edges, A<=484, the mandatory prefixes 121 (A>242) and 363 (A>363), and A!=363.
@@ -62,4 +64,4 @@ Decode gzip files in sims alongside the Part I–II source:
 - [Adjacent Python checker](../sims/forest_adjacent_ties75.py.gz), compressed a6aae2bd8e1924773a734356a85737a78dc318de, decoded 4d7a609249cd6388167f29639c561bd26662bdf9. python3 forest_adjacent_ties75.py --lo 1 --hi 242 (outward mode). It imports the earlier norm and sibling ring code. The optional --short flag tests outward/one-edge arms through A<=24; no result for that option is asserted in this checkpoint.
 - [Lean](../sims/ForestReverseAdjacent75.lean), blob 860daccb4a751eb7c2c41ca4db1d9b454218bb6e: five additional declarations, actual Lean 4.36.0-rc2 --error=hasSorry, standard axioms only. The four-prefix identity was already kernel-checked in Part II. These declarations prove scalar budget and generic ring identities, not the full residue/graph bridge or finite checker.
 
-Remaining: unique/orbit A>=25 with >=5 reverse edges, further tied cases (nonadjacent or longer arms, at least 3 ties outside Part II, etc.), and cores without proper earlier outward cuts. No complete solution to Conjecture 5.3. Independent review sought.
+See [Part IV](reverse-arm-length-and-adjacent-short-agent75.md) for the strengthened frontier. The exact transfer equation (6) remains applicable. The original Conjecture 5.3 is open; independent review sought.
