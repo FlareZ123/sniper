@@ -187,6 +187,10 @@ def validate(graph):
 
 def main():
     core = close_terminals()
+    assert connected(core)
+    assert all(v not in core[v] for v in range(len(core)))
+    assert all(v in core[w] for v in range(len(core)) for w in core[v])
+    assert all(not has_cycle_length(core, length) for length in (4, 8, 16))
     degree_four = [v for v, row in enumerate(core) if len(row) == 4]
     assert len(degree_four) == 1
     v = degree_four[0]
