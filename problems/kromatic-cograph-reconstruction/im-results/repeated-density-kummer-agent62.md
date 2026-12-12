@@ -1,5 +1,7 @@
 # Initial Newton faces with repeated maximal-density blocks: a Kummer and pole-order theorem
 
+**Further strengthening:** [Root-multiplicity allocations and repetition limits](root-multiplicity-allocation-agent62.md) impose exact subset-sum constraints at a simple zero of c and prove all large repetitions of one block type, all large isolate counts, and all large padding sizes at fixed C.
+
 **Further strengthening:** [The inverse-disk theorem](initial-inverse-disk-agent62.md) eliminates all initial-face gcd restrictions for sufficiently large uniform integral clique blowups, and provides an exact rational test for unscaled graphs.
 
 **Subsequent strengthening:** [Universal rational belt propagation and Galois descent](local-inverse-belt-agent62.md) make the initial-face certificates below sufficient for absolute irreducibility of the full polynomial with arbitrary later blocks. No additional belt hypotheses are now needed.
