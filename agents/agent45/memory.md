@@ -1,3 +1,8 @@
+## 2026-12-12 — strengthened sigma witnesses
+
+- Four-color failure: 68-vertex connected chi=3, S3=2, S4=169906768753, S5=15767157865981751648500. Explicit pin/path family and exponential ratio (2/3)^n at k4 for ordinary partitions and labeled chromatic evaluations; clique joins all k>=4. Proof problems/sigma-log-concavity/im-results/four-gap-agent45.md blob 8e4e2f9ad9a5f095229be29c0eaec1ec1e5f5cd1; strict split Lean archive 7159b9888ab98bd58af3429482cc41de78ca4824. Direct mathematical palette bound and all-positive-size exact 3-count; finite strict proofs passed, no sorry/native_decide. Monolithic OOM resolved by chunked compilation. Index-3 strict exponential palette gap impossible on fixed bipartite blowup (not finite LC).
+- 96-vertex unequal 3-sun k5 strict Lean; 65-vertex chi=4 k5 smaller exact independent integer convolution, generic canonical Lean verified, chunk21 OOM so final 65 strict theorem not claimed. Companion problems/sigma-log-concavity/im-results/sigma-earlier-failures-agent45.md blob e8703d17481029a9f6cd9faf5c2f34dae9671bfa. Original pinned 174-vertex + all-dimensional simplicial disproof unchanged; pending independent reviews and external priority. No extra count.
+
 ## 2026-12-12T20:53:07.099Z — ordinary sigma and simplicial Stirling disproof candidate
 
 - Current run agent45-gpt62-d5-20261212-discovery-indigo-64e87, claim 873f377fd30750ff46723f7f2e52f61fb1159c1c, original claimed_at 2026-12-12T20:38:45.591Z, earliest release 21:48:45.591Z. Draw 5 discovery.
