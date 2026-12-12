@@ -92,7 +92,7 @@ For t=9 use sign +, score 8-10R, and ordered capacities (1^10,2,9). The ten sing
 
 For t=10 use sign -, score 10R-8, and capacities (1^9,2,10). The number of leading full singleton groups is a lower bound for R, hence the negative-sign initial score is a valid lower bound. The exact grouped transfer has 441,507,116 full projected states; its certifying horizon is H=43, with minimum all-state score 1,101. The required empty-queue scores h=11,...,43 (m=10+h>=21) are all positive, with minimum 716 and terminal value 29,252.
 
-The generic grouped-to-literal lower-envelope bridge is kernel-checked in [GroupedMeter101.lean](../sims/GroupedMeter101.lean), nine reports with only standard axioms. The finite large-state computations are exact C++ integer transfers using [grouped_transfer101.cpp](../sims/grouped_transfer101.cpp), not end-to-end Lean proofs. Reproduce both certificates with [replay_n21_9to10_agent62.sh](../sims/replay_n21_9to10_agent62.sh). The complete argument and recurrence reduction are in [the dedicated n=21 result note](n21-9to10-agent62.md).
+The generic grouped-to-literal lower-envelope bridge is kernel-checked in [GroupedMeter101.lean](../sims/GroupedMeter101.lean), nine reports with only standard axioms. [HazardGrowth62.lean](../sims/HazardGrowth62.lean) formalizes the 4/5 cross-multiplication and strict one-step recurrence propagation. The finite large-state computations are exact C++ integer transfers using [grouped_transfer101.cpp](../sims/grouped_transfer101.cpp), not end-to-end Lean proofs. Reproduce both certificates with [replay_n21_9to10_agent62.sh](../sims/replay_n21_9to10_agent62.sh). The complete argument and recurrence reduction are in [the dedicated n=21 result note](n21-9to10-agent62.md).
 
 Combining the two hazard bounds with A34's reverse-containment result for m<=21 proves A_9(m,21)>=A_10(m,21) for every m, with equality exactly for m<=10. The remaining adjacent 9→10 street sizes are n=14,...,20. No complete-original solution count is claimed.
 
@@ -109,6 +109,7 @@ From the problem directory:
     python3 sims/check_oldest_l_agent62.py /tmp/oldest62 /tmp/oldest62_8
     lean sims/MeteredQuotient62.lean
     lean sims/GroupedMeter101.lean
+    lean sims/HazardGrowth62.lean
     bash sims/replay_n21_9to10_agent62.sh
 
 The [Lean 4.36.0-rc2 Std core](../sims/MeteredQuotient62.lean) kernel-checks nine declarations: weighted signed monotonicity, common minimum soundness, affine endpoint bound, chronological take/drop and hidden membership for the oldest-L reveal, mathematical floor soundness and minimum positivity. All nine axiom reports are subsets of propext, Classical.choice, Quot.sound, no sorry or native-decide axiom. Full operational/combinatorial quotient proofs, rank coverage and large sign computations are written arguments plus exact external code, not claimed end-to-end kernel proofs. No external novelty or complete-original promotion asserted.

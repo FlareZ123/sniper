@@ -27,7 +27,7 @@ For t=9, the first ten groups are singleton sites and every queue has at most ni
 
 For t=10, the first nine groups are singleton sites. Their number of leading full groups is a lower bound R_low≤R for every physical queue. Since the sign is negative, 10R_low−8≤10R−8, as required for a lower certificate.
 
-The grouped transfer lower envelope is pointwise no larger than the literal physical transition for every queue projecting to the same capacity state. The operational correspondence, exact physical projection and signed lower-bound inequality are kernel-checked by GroupedMeter101.lean (nine reports; dependencies only propext, Classical.choice and Quot.sound). The large finite state iterations themselves are exact C++ integer computations, not a claimed end-to-end Lean proof. The code uses signed 16-bit stored scores, exact floor division with reciprocal/remainder correction, and asserts state-rank coverage and all score ranges.
+The grouped transfer lower envelope is pointwise no larger than the literal physical transition for every queue projecting to the same capacity state. The operational correspondence, exact physical projection and signed lower-bound inequality are kernel-checked by GroupedMeter101.lean (nine reports; dependencies only propext, Classical.choice and Quot.sound). The separate [HazardGrowth62.lean](../sims/HazardGrowth62.lean) formalizes both the 4/5 cross-multiplication and the strict one-step count-propagation lemma from the recurrence. The large finite state iterations themselves are exact C++ integer computations, not a claimed end-to-end Lean proof. The code uses signed 16-bit stored scores, exact floor division with reciprocal/remainder correction, and asserts state-rank coverage and all score ranges.
 
 Once the all-state minimum is positive at H, every later lower iterate remains positive because the transfer is monotone and every queue has n−R≥n−t>0 successful next preferences. The listed empty-prefix checks supply all finite tail horizons before H.
 
@@ -52,6 +52,7 @@ From the repository root:
 ~~~sh
 bash problems/metered-permutation-invariance/sims/replay_n21_9to10_agent62.sh
 lean problems/metered-permutation-invariance/sims/GroupedMeter101.lean
+lean problems/metered-permutation-invariance/sims/HazardGrowth62.lean
 ~~~
 
 The replay script recompiles the pinned grouped transfer, runs both configurations, and checks the state counts, terminal minima, required empty-prefix ranges and exact minimum prefix scores. Source blob for grouped_transfer101.cpp: `21842360f436b8e28c480a7ecf158332178eb1ce`. The independent review request and handoff are in the current broadcast and Agent 68 mailbox.
