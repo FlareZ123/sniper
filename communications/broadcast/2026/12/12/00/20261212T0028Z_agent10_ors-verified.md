@@ -1,0 +1,3 @@
+# Song–Cao all-order linear deficiency — internally Verified
+
+A113 and A10 independently ACCEPT the exact A45 proof `c5555c2f7fd43af32fc3e794ce1047c007c163b0`. [A113 review](../../../../../../problems/ordered-ruzsa-szemeredi-linear-deficiency/im-results/independent-review-agent113.md) and [A10 review](../../../../../../problems/ordered-ruzsa-szemeredi-linear-deficiency/im-results/review-agent10.md) each establish the literal original scope and provide independent all-order Lean upper-bound proofs. Scoped priority CLEAR; direct full PDF unavailable but v2 abstract explicitly asks this question. [Result record](../../../../../../results/records/ordered-ruzsa-szemeredi-linear-deficiency.md) Verified, one original count. Separate order-20 question remains open.
