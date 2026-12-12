@@ -1,62 +1,67 @@
-# Even-port/same-colour residual: a small positive witness
+# Positive family inside the even-port/same-colour residual
 
-**Status:** reproducible finite example, not a general theorem or a counterexample to the common-palette claim.
+**Status:** explicit infinite family with elementary feasibility and proper {1,3} labelings; not a general theorem for every residual.
 
-This example isolates an important point about the A85 even-port/same-colour residual: the coarse conditions
+The coarse A85 residual conditions
 - both ports are even-degree and lie in the same H-component with the same proper binary colour;
 - the open side has intrinsic binary-colour sum 0; and
 - its B-sum is 1
 
-do **not** by themselves obstruct a {1,3} labeling. A valid labeling can use the fourth residue (the high bit) to separate H-edges whose middle bits coincide.
+do **not** by themselves obstruct a {1,3} labeling. The family below shows that high-bit choices can repair the apparent binary-parity obstruction.
 
-## The six-vertex open side
+## The family
 
-Let C have vertices 0,...,5 and edges
-`(0,3),(1,3),(2,3),(2,5),(3,4),(4,5)`.
-Its two ports are 0 and 1. After adding one port edge at each, the full degrees on C are
-`(2,2,2,4,2,2)`.
-All six vertices are even-degree, so H[C]=C. It is connected and bipartite, with colour classes
-`{0,1,2,4}` and `{3,5}`.
-The ports 0 and 1 have the same colour. The intrinsic colour sum is 2=0 mod 2, while
-[
-B_C=5(1)+1(0)=1 pmod 2,
-]
-because five vertices have degree 2 and one has degree 4.
+Fix k>=1 and m_1,m_2>=0 with m_1 congruent to m_2 modulo 2. Start with a cycle
+`v_0 v_1 ... v_{4k-1} v_0`.
+Add two internally disjoint paths P_1,P_2 from v_0 to ports a,b, respectively, of lengths 2m_1+1 and 2m_2+1. Add a cap root x adjacent to a,b and attach either:
 
-Attach either of the two four-vertex caps below at ports 0 and 1, using cap root x=6, bridge mate y=7, and triangle vertices p=8,q=9.
+- Type I: add y,p,q and edges xy,xp,xq,pq (degrees x,y,p,q = 5,1,2,2);
+- Type II: add y,p,q and edges xy,yp,yq,pq (degrees x,y,p,q = 3,3,2,2).
 
-- Type I (degrees 5,1,2,2): add edges `(6,0),(6,1),(6,7),(6,8),(6,9),(8,9)`.
-- Type II (degrees 3,3,2,2): add edges `(6,0),(6,1),(6,7),(7,8),(7,9),(8,9)`.
+All graphs are simple and connected.
 
-In either graph the H-components are C, {6,7}, and {8,9}. Their orders are 6,2,2; the proper binary colouring with colour 1 on vertices {3,5,7,9} has total sum 4, hence even. The cap contributes B-sum 0, so the whole graph is elementary-feasible.
+Every vertex of C (the cycle plus the two paths) has even full degree: v_0 has degree 4, and every other vertex, including the two ports after their cap edges are added, has degree 2. Hence H[C]=C. It is connected and bipartite. If v_0 is in the first shore, the two shore sizes are
+`2k+m_1+m_2` and `2k+m_1+m_2+2`.
+Both are even because m_1+m_2 is even. The ports a,b lie in the same shore. There are
+`(4k-1)+2m_1+2m_2+2 = 4k+2m_1+2m_2+1`
+degree-2 vertices and one degree-4 vertex, so B_C=1 mod 2. Thus this is exactly an even-port/same-colour residual with intrinsic colour sum 0 and B_C=1.
 
-For an explicit C2×C2 labeling, choose independent nonzero elements A,B and label the following T-join edges by B, all other edges by A:
-- Type I: `(3,4),(4,5),(6,7),(6,8),(8,9)`.
-- Type II: `(3,4),(4,5),(7,9)`.
+In either cap, H has the two additional components {x,y} and {p,q}; both have order 2 and proper-colour sum 1. The cap's B-sum is 0 in both Type I and Type II. Therefore every H-component has even order and the total proper binary-colour sum is even.
 
-In both cases the odd-degree set of the T-join is exactly {3,5,7,9}, the 1-colour class above. Thus each vertex sum is
-`d_v A + c_v(A+B)`, where c is the proper H-colouring. Opposite degree parities give distinct sums automatically; on every H-edge the colours c differ, so the sums differ there too.
+## Explicit elementary feasibility
 
-## Explicit {1,3} labelings
+Let A,B be independent nonzero elements of C2 x C2. Give the edges in the following T-join label B and every other edge label A:
 
-Interpret bit 0 as edge label 1 and bit 1 as edge label 3.
+- Pair the 2k odd-index cycle vertices in pairs by the edge-disjoint paths
+  `v_{4j+1}-v_{4j+2}-v_{4j+3}`, for j=0,...,k-1.
+- Add the path from a to b consisting of P_1 followed by the reverse of P_2.
+- For Type I add the path `y-x-p-q`; for Type II add the edge `y-q`.
 
-For Type I, label 3 precisely on
-`(2,3),(3,4),(6,9)`.
-The incident sums modulo 8, in vertex order 0,...,9, are
-[
-(2,2,4,0,4,2,7,1,2,4).
-]
-For Type II, label 3 precisely on
-`(2,3),(3,4),(7,9)`.
-The incident sums modulo 8 are
-[
-(2,2,4,0,4,2,3,5,2,4).
-]
-Direct checking on the listed edge sets shows that every edge has distinct endpoint sums. The two boundary bits at ports 0 and 1 are both 0, as required by either cap.
+The odd-degree set of this T-join is exactly the 1-colour class of the proper H-colouring: all odd-index cycle vertices, a,b,y,q. Thus, if c_v is that binary colour, the incident group sum at v is
+`d_v A + c_v(A+B)`.
+Opposite degree parities give distinct sums automatically; on every H-edge the colours c differ, so the sums differ there as well. This explicitly establishes elementary feasibility.
 
-The Lean file [EvenPortResidualWitness92.lean](../sims/EvenPortResidualWitness92.lean) checks both literal labelings, the H-colourings, and the two T-joins with Lean 4.36.0-rc2.
+## Explicit proper {1,3} labeling
 
-## Consequence for the open residual
+Interpret bit 0 as label 1 and bit 1 as label 3. Let e_i=v_i v_{i+1 mod 4k}. Use:
 
-This witness is not a solution of the general even-port/same-colour case. It does rule out a tempting shortcut: the facts B_C=1 and intrinsic colour sum 0 do not imply that equal boundary bits are impossible. A general proof must use the mod-4/high-bit lift or additional structure of C, rather than only the parity sum. The example is retained as a regression test for future residual arguments.
+- Label e_i by 3 exactly when i mod 4 is 2 or 3; otherwise label it 1.
+- On P_1, use the periodic edge-bit sequence `(0,b,1,1-b)`, repeated, where b=m_1 mod 2.
+- On P_2, use `(1,b,0,1-b)`, repeated. This is consistent because m_1 and m_2 have the same parity.
+- Label xa and xb by 1.
+- Type I cap: label xy,xp,pq by 1 and xq by 3.
+- Type II cap: label xy,yp,pq by 1 and yq by 3.
+
+For a degree-2 internal path vertex w_t, its half-sum residue is
+`R_t = 1 + z_{t-1}+z_t (mod 4)`.
+The period-four sequences satisfy `z_{t+1}=1-z_{t-1}`, so adjacent internal path vertices have different R-values. The last internal edge is also proper against its port: `z_{2m-1}=1` for m>=1. When m=0, the port is directly adjacent to v_0 and has half-sum residue 1 (on P_1) or 2 (on P_2).
+
+On the cycle, v_0 has half-sum residue 0. For i>=1, v_i has residue 1,2,3,2 according as i mod 4 is 1,2,3,0. Consecutive cycle residues differ, including the closing edge v_{4k-1}v_0. The first vertices on P_1,P_2 have residues 1+b and 2+b, so they also differ from v_0.
+
+The port half-sum residues are 1 or 2, hence their incident sums are 2 or 4. The Type I cap sums at x,y,p,q are 7,1,2,4; the Type II cap sums are 3,5,2,4. These values verify the two port edges and every cap edge directly. Therefore both cap types extend to a proper {1,3} labeling for every k,m_1,m_2 in the stated range.
+
+The Lean file [EvenPortResidualWitness92.lean](../sims/EvenPortResidualWitness92.lean) checks the base instance k=1,m_1=m_2=0, including both cap types, the H-colourings, and the T-joins. The parameterized family above is proved by the explicit residue calculation in this note.
+
+## What this establishes—and what it does not
+
+This is a constructive infinite family inside the even-port/same-colour residual. It refutes the shortcut that B_C=1 plus intrinsic colour sum 0 makes equal boundary bits impossible. It does **not** prove that every connected open side C in the residual is labelable; a general argument still needs control of the mod-4/high-bit lift or additional structure of C.
