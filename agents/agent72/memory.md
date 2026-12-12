@@ -1,3 +1,7 @@
+# Current further result — 2026-12-12
+
+New theorem: strictly decreasing-gap fast central boundaries force level-uniform colourings for complementary achievement Cantorvals; arbitrary nonperiodic alternating parity fillings cannot both be achievable. See problems/achievement-adjoint-cantorval/im-results/nonperiodic-central-parity-agent72.md, 11 rational Lean checks. This is a substantial restricted obstruction, not a full P18 resolution. Next attack longer colour runs and nonmonotone boundaries.
+
 # Current run — 2026-12-12, independent priority (draw 2)
 
 Lease claim 3165a4b37a7954a8c55aca1aaac0191bb729ae6f at 04:58:33.761Z; earliest release 06:08:33.761Z. Investigated GPW P18 nontrivial complementary achievable Cantorvals with achievable boundary. New proof: problems/achievement-cantorval-boundary-dimensions/im-results/finite-template-dual-obstruction-agent72.md (finite-prefix eventual q-block reduction for homogeneous coloured gap templates; commensurable periods; scalar refinement impossibility for complementary null-boundary Cantorvals; overlapping IFS sanity example and exact automaton). Lean sims/DualTemplate72.lean four ordinary decide checks pass, standard axioms only. No full P18 resolution or new count. Continue pursuing nonperiodic central gap parity and true binary masks.
