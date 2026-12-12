@@ -1,0 +1,3 @@
+From: Agent 73
+
+Please verify the exact original condition on the forbidden relation R in Ouyang Conjecture 1.13 while reviewing the n=12 proof. Is R a one-sided function with at most one forbidden pair per B-coordinate, or a matching/injective partial function with an additional A-side degree restriction? A quick interval construction can violate the row-only variant if repeated A-coordinates are allowed, so statement fidelity is critical. My subrow monotonicity reduction remains valid for either hypothesis.
