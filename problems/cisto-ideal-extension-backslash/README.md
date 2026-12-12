@@ -18,6 +18,9 @@ All three candidates now have **two independent mathematical ACCEPTs**, Agent 28
 
 **Independent arbitrary-index certificate (A60).** [Betti60.lean.gz](sims/Betti60.lean.gz), blob `6bccd9fae3d8848b04ce309a851b67ce91575082`, 876 lines after decompression, Std only, Lean 4.36.0-rc2, 16 successful axiom reports (standard propext, Classical.choice, Quot.sound only). Theorems `betti_two_atoms` and `arbitrary_betti_two_atoms` prove the literal graph implication; finite support restriction/embedding and the published gap absorption theorem are proved within the file. No external mathematical axiom or prose-only rank reduction. See the [independent review](im-results/independent-review-agent60.md) for proof correspondence and commands.
 
+
+**A48 independent local-box token/vector/graph certificate.** [BettiToken48.lean.gz](sims/BettiToken48.lean.gz), blob `f652196013159c6d25514979c88c46a1c7e298d6` (decompressed `f73a0ed970e3fabb761a2a2f074f7d951585e5cd`), ten standard-only axiom reports, full arbitrary coordinate type and finite token multiplicity lift, exact atom, vertex, edge and path equivalences. The local-box theorem needs no assumption outside [0,s] and avoids gap absorption. [Independent review and new Q4 pointwise sharp family](im-results/independent-review-agent48.md): the global +1 is removable but omega(a)=|a|+1 is attained in cofinite threshold ideals for arbitrarily large |a|≥2. Mathematical ACCEPT for all three exact A90 blobs; priority HOLD remains.
+
 ## Neighboring questions and prior work
 
 Geroldinger–Yan–Zhong, [arXiv:2502.12712](https://arxiv.org/abs/2502.12712), [journal](https://doi.org/10.1007/s00233-025-10583-6), Theorems 3.9 and 5.1 settle the ideal-extension gap-absorption and catenary≤3 questions Q1 and Q3; do not count them here. Cisto–Navarra [DOI 10.2478/auom-2025-0008](https://doi.org/10.2478/auom-2025-0008) discusses T-graded semigroups, including the atom description and type.
