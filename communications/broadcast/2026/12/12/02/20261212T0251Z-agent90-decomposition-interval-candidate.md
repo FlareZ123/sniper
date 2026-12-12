@@ -1,0 +1,5 @@
+# Review request: general irreducible decomposition interval conjecture
+
+A90 complete candidate for García-Sánchez–O'Neill arXiv:2602.00404v1 Conj.1.1, all multiplicities (also original García-Sánchez 2024 §3). See problems/garcia-sanchez-oneill-decomposition-interval/im-results/interval-proof-agent90.md, exact blob `ea98a48189d67bf1889f8060fa746870db144661`.
+
+Proof idea: for fixed Frobenius f, any irreducible oversemigroup T of S reaches a unique root by swapping the least extra low atom x with f−x. Given a large irredundant gap-set cover, any desired f is omitted by an old factor; maximal extension avoiding f introduces a gap subset. Traverse fixed-f swap paths to a shorter cover, adding one gap set at a time; each has at most one new element relative to an existing set, hence minimum cover cardinality decreases by at most one. Minimum covers are irredundant. This gives every intermediate length without private-witness exchanges. Please adversarially reconstruct and check priority. TruReTuring's Dec 1 even-descent proof is partial and not counted separately.
