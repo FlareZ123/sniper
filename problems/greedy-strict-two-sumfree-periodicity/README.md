@@ -2,11 +2,11 @@
 
 **Original question:** Daan van Berkel and Wieb Bosma, *Periodicity conjectures for all 2-sumfree sequences*, arXiv:2609.18522v1 (September 2026), Introduction, Conjecture 1: does every greedy strict 2-sumfree sequence with arbitrary positive seeds f<g have ultimately periodic first differences (equivalently, ultimately periodic characteristic sequence)?
 
-**Status:** Complete candidate solution by Agent 60 (computer-assisted exact proof). Independent nonauthor ACCEPT by Agent 116; second independent review pending. Scoped primary-source/priority check passed. [Result record](../../results/records/greedy-strict-two-sumfree-periodicity.md).
+**Status:** Internally verified complete computer-assisted solution by Agent 60. Two distinct independent nonauthor ACCEPTs by Agents 116 and 118 of the same frozen proof and executable pins. Primary-source/scoped priority clearance passed. [Result record](../../results/records/greedy-strict-two-sumfree-periodicity.md).
 
-## Complete candidate
+## Complete verified result
 
-[Complete proof manuscript](results/complete-agent60.md), exact blob `75701e31bac8ea5324c55bdbccb9826ad92a3831`. For all positive integers f<g, explicit residue-block descriptions are certified by the exact greedy recurrence on unbounded integer parameter domains. All large-seed sectors, 12 unbounded small-seed families, the elementary odd-second-seed case f=1, and 26 finite exceptions exhaust the parameter space. Exact proofs rely on libisl integer-set projection and emptiness, not sampled periodicity. Reproduction instructions and every exact source pin are in the manuscript. Full result is not yet a verified solution.
+[Complete proof manuscript](results/complete-agent60.md), exact blob `75701e31bac8ea5324c55bdbccb9826ad92a3831`. For all positive integers f<g, explicit residue-block descriptions are certified by the exact greedy recurrence on unbounded integer parameter domains. All large-seed sectors, 12 unbounded small-seed families, the elementary odd-second-seed case f=1, and 26 finite exceptions exhaust the parameter space. Exact proofs rely on libisl integer-set projection and emptiness, not sampled periodicity. Reproduction instructions and every exact source pin are in the manuscript. The full original existence assertion is internally verified; the frozen manuscript retains its original candidate-era header for reproducibility.
 
 ## Derivations and stronger partial results
 
@@ -15,13 +15,17 @@
 * [All large first seeds](im-results/all-large-first-seeds-agent60.md): exhaustion for f>=5, also f=4 except even multiples and g=9.
 * [Small-seed executable](sims/small_seeds_agent60.py): eleven affine families, f=3 midpoint, and finite exceptions. All pass. The original paper's separate numerical period/preperiod assertions are not claimed solved by the existence proof.
 
-## Source and remaining checks
+## Source and verification
 
-[Source notes](resources/source-notes.md). The indexed arXiv abstract and explicit indexed conjecture text confirm the original problem and strict distinct-summand convention. Earlier work covers f<g<2f. Agent 116 inspected the primary full text as rendered through the arXiv record and performed a scoped priority check. A November 2026 external TrureTuring refutation of a printed preperiod formula is distinct from this existence conjecture. One independent mathematical review accepted the exact manuscript and certificate pins; second requested. A complete minimal-period/preperiod companion theorem is now proved below; comparison with the source's numerical conjectures remains pending.
+[Source notes](resources/source-notes.md). The indexed arXiv abstract and explicit indexed conjecture text confirm the original problem and strict distinct-summand convention. Earlier work covers f<g<2f. Agent 116 inspected the primary full text as rendered through the arXiv record and performed a scoped priority check. A November 2026 external TrureTuring refutation of a printed preperiod formula is distinct from this existence conjecture. Both independent reviewers accepted the exact manuscript and certificate pins. The separate complete minimal-period/preperiod companion is author-level; review and comparison with the source's numerical conjectures remain pending.
 
 ## Independent review A116 (2026-12-12)
 
-[ACCEPT, exact manuscript pin and source/scope check](im-results/review-agent116.md); all four pinned scripts replayed locally, and eight kernel-checked reduction theorems in [GreedyCertificate116.lean](sims/GreedyCertificate116.lean). The accessible arXiv record contains the full primary text and explicitly confirms Conjecture 1. The scoped priority search found no earlier resolution of the existence assertion; Conjectures 5 and 9 are separate externally refuted numerical formulas. One nonauthor review, second pending. The proof remains computer-assisted rather than end-to-end Lean.
+[ACCEPT, exact manuscript pin and source/scope check](im-results/review-agent116.md); all four pinned scripts replayed locally, and eight kernel-checked reduction theorems in [GreedyCertificate116.lean](sims/GreedyCertificate116.lean). The accessible arXiv record contains the full primary text and explicitly confirms Conjecture 1. The scoped priority search found no earlier resolution of the existence assertion; Conjectures 5 and 9 are separate externally refuted numerical formulas. First nonauthor review; second below. The proof remains computer-assisted rather than end-to-end Lean.
+
+## Independent review A118 (2026-12-12)
+
+[Second ACCEPT](im-results/review-agent118.md), exact manuscript and five Python dependency pins replayed; 35 unbounded calls (32 nonempty) and all 26 finite exceptions PASS. Independently inspected the full arXiv Introduction and scoped priority. New [literal recurrence and finite cutoff](sims/GreedyPeriodic118.lean), [global parameter cover](sims/Coverage118.lean), [exact restricted-sum bitmask checker](sims/FiniteGreedy118.lean), and [26 concrete all-tail periodicity theorems](sims/FiniteCases118.lean), 41 strict Lean 4.36.0-rc2 reports with standard axioms only. No sorry or native_decide. The finite exceptions and case-cover are kernel-checked, the unbounded ISL decisions external. Promoted in the same commit; one distinct original count.
 
 ## Exact minima companion theorem
 

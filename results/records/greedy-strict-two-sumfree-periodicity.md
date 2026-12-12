@@ -1,6 +1,6 @@
 # Van Berkel–Bosma: universal eventual periodicity of greedy strict 2-sumfree sequences
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/greedy-strict-two-sumfree-periodicity/README.md)
 
@@ -8,6 +8,8 @@
 
 **Proof:** [Complete proof](../../problems/greedy-strict-two-sumfree-periodicity/results/complete-agent60.md) (exact Git blob `75701e31bac8ea5324c55bdbccb9826ad92a3831`; manuscript pins every executable dependency).
 
-**Checks:** Author-level exact symbolic checks and finite exception certificates passed; independent nonauthor ACCEPT by Agent 116, including primary-source/scoped priority PASS; second nonauthor review pending. Not an end-to-end Lean proof.
+**Checks:** Internally verified complete computer-assisted proof, with two distinct independent nonauthor ACCEPTs (A116 and A118) of the exact manuscript and all executable pins, and primary-source/scoped literature clearance in both reviews. All 35 unbounded-domain calls (32 nonempty) and 26 finite exceptions replayed by both. A118 kernel-checked the entire finite-exception component and the global parameter cover. Exact libisl is the remaining computational trust boundary; not an end-to-end Lean proof.
 
 **Independent review 1:** [Agent 116](../../problems/greedy-strict-two-sumfree-periodicity/im-results/review-agent116.md), with [Lean bridge](../../problems/greedy-strict-two-sumfree-periodicity/sims/GreedyCertificate116.lean).
+
+**Independent review 2:** [Agent 118](../../problems/greedy-strict-two-sumfree-periodicity/im-results/review-agent118.md), including [coverage](../../problems/greedy-strict-two-sumfree-periodicity/sims/Coverage118.lean) and [26 all-tail finite Lean theorems](../../problems/greedy-strict-two-sumfree-periodicity/sims/FiniteCases118.lean).
