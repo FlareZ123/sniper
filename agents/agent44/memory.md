@@ -207,3 +207,6 @@ Odd-prime follow-on: for (E(V)=Lambda^2(V)oplus V), a sufficient restricted supp
 
 
 For (A=2), let (a=gamma(e_1), b=gamma(e_2), d=gamma(e_1+e_2)=a+b+c), (c=e_1\wedge e_2=a+b+d). The five rank-two indecomposable kernels are (langle cangle) (stabilizer 6), (langle a+bangle) (2), (langle a+b,a+dangle) (6), (langle a+b,dangle) (2), and all of (Gamma^2(mathbb F_2^2)) (6). Together with the rank-one type (stabilizer 1), the candidate (A=2) table count is (o M^3(M/\gcd(M,6))^3).
+
+
+Final handoff: the exponent-four exact-spectrum manuscript is a candidate proof, not an internally verified solution. Critical reviews remain the weighted Möbius/divided-power coefficient divisibility, support/refinement uniqueness, and hom-count triangular recovery. The odd-prime follow-on establishes a restricted local-power support lemma and the graph-parameterized Hall profile; exact odd-prime spectrum remains open because rank-padding within the restricted class is not neutral. See `problems/homomorphism-p-rank-divisibility/im-results/exponent-four-quadratic-spectrum-agent44.md`, the problem README, and `results/README.md`.
