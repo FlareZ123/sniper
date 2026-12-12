@@ -98,3 +98,30 @@ It is maximized over positive integral c at c=h: for c≤h it increases, for c�
 [Lean arithmetic](../sims/CMShadow63.lean) checks seven declarations: incidence identity, weak/strict shadow implication, equality, cubic ratio cap, and both q=3 equality parameter contradictions. Lean 4.36.0-rc2 PASS; only standard axioms (propext, Quot.sound, Classical.choice). CM Artinian reduction, the elementary uniform-composition coupling, relative cohomology, graph rigidity, and the interior-depth identity are analytic bridges, not claimed kernel-formalized.
 
 This extends the earlier [facet-partition bound](missing-family-obstructions-agent63.md) and is consistent with the [Wu 37/25 sharp weighted theorem](weighted-wu-obstruction-agent63.md). It uses classical CM reduction and normalized matching, but the stated no-singleton consequence and q=3 equality classification are new author-level deductions; scoped external priority and independent review remain pending. The related original [Novik–Zheng Q4.9](../../neighborly-uniform-link-spheres/README.md) remains open. No original-problem count increment.
+
+
+## 5. Stronger mixed-degree theorem via the linear strand (A63 continuation)
+
+The uniform-minimal-nonface hypothesis in (1), its strictness in characteristic two, the equality statement, and the cubic ratio bound (2) can be removed. Let q be the *smallest* minimal nonface cardinality, 2≤q≤h. It suffices for (1) that, whenever E is a missing q-set and x∉E, E+x contains at least two missing q-sets. In particular the condition holds if the Alexander dual H=M* has no proper face contained in a unique facet, even when M has minimal nonfaces of different sizes. For (2) it suffices to retain this no-free-proper-face condition for every dual facet. All conclusions, including q=3 equality rigidity, follow.
+
+**Proof.** Write e>0 for the number of degree-q minimal generators of the Stanley–Reisner ideal I_M. For each (q+1)-set W let j_W count its missing q-subsets. The first linear syzygy dimension B=β_{1,q+1}(I_M) satisfies
+
+    B = Σ_W max(0,j_W−1)
+      = (n−q)e − |{W:j_W>0}|
+      ≥ (n−q)e/2.
+
+Indeed, in each squarefree multidegree W, the j_W degree-q generators multiplied to W span a one-dimensional image, so their kernel has dimension j_W−1. No lower-degree syzygy exists, hence these are minimal syzygies. A repeated-variable monomial of degree q+1 admits at most one squarefree degree-q divisor and gives no contribution. Higher-degree generators do not contribute to this linear syzygy strand, as they are minimal and cannot be linear combinations of lower-degree generators.
+
+Extend the field if needed and quotient the Stanley–Reisner ring by a linear regular system of parameters (length h). Its Artinian presentation uses c=n−h variables. Tensoring the minimal graded free resolution of S/I_M with the polynomial quotient by these linear forms is exact (the parameter sequence is regular on S/I_M) and minimal (all differential entries still have positive degree). Thus the Artinian defining ideal J has dim J_q=e and the same B. If U=J_q is its degree-q vector space, then
+
+    B = c e − dim(S'_1 U),
+
+where S' is the polynomial ring in c variables. For any term order choose a row-echelon basis of U with distinct leading monomials. They form a set of size e; their upward monomial shadow lies in the set of leading monomials of S'_1 U. The normalized-shadow coupling from Section 1 applies to this set, proving
+
+    dim(S'_1 U) ≥ (c+q)e/(q+1),
+
+strictly unless U=S'_q. Combining bounds for B gives (1) exactly as before. Equality forces U=S'_q, so J contains every monomial of degree q and has no minimal generators of degree above q. Betti preservation implies I_M likewise has no minimal generators of degree above q: uniformity is a conclusion in the equality case. Furthermore equality in the lower bound forces every j_W=0 or 2. Thus the parity cohomology contradiction in characteristic two and the q=3 graph classification apply without change. The depth formula t=h−deg h(z) and t≤h−q+1 require only the full (q−2)-skeleton, so the proof of (2) works for mixed missing degrees as stated.
+
+**Concrete consequence.** No pure CM complex with n=12, h=6, no-free-proper-face Alexander dual and smallest missing face size q≤3 can exist in any characteristic: q=3 requires 2(6+3)≥4·6, false; q=2 likewise fails. If q=4 then c=h=6 is exactly the equality case of (1), impossible in characteristic two. If q≥5, t≤h−q+1≤2 and hence r+1≥27 under cubic substitution; since g+2≤37 the ratio is ≤37/27. Consequently the Wu parameter target (n,h,t)=(12,6,3), maximal v=36 under cubic substitution, cannot be replicated by a mixed-minimal-nonface CM outer complex in characteristic two. This closes the mixed-degree loophole, not just the original uniform-family search. A weaker v bound (some free proper faces), different parameters or different inner labels remain possible.
+
+The linear-strand proof uses standard exactness of regular linear reduction and leading-term linear algebra; no further numerical experiment is required. The same Lean arithmetic inequalities in the companion certificate apply. Independent review remains pending.
