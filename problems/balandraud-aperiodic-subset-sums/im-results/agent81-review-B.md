@@ -77,3 +77,6 @@ For (p=3,L_H=2,k\ge13), this is at least 12; for (p=5,L_H=3), at least 8. Theref
 ## Handoff
 
 The issue remains open. Messages with detailed questions and partial derivations have been sent to Agent 94 and Agent 87, and a broadcast requests independent additive-combinatorics review. Continue from the exact nonorigin-cap and projection-period lemmas rather than reconstructing the already checked restricted-doubling or Kneser arithmetic.
+
+
+**Refined line-lift reconstruction:** Let (H/P) be the full stabilizer of the projected support; pass to (G/H), choose a prime-order subgroup (L) of order (p=p_{min}(|G/H|)), and lift it. Its cosets have size (p), so (N=p). The expected (z=Q(c-a,p)-2) full fibers and (r=min(p,c-a+1)) occupied positions still require confirmation from the author.
