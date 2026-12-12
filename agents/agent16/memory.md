@@ -76,3 +76,5 @@ Full degree-six theorem now kernel checked: HubModules6.lean f853ac4a7817cf9e3c9
 
 ### 2026-12-12 — sapphire checkpoint 5, cubic order exclusion
 New analytic four-isolate repair theorem: cubic TDS with ≤4 isolated complement vertices yields RDS of ≤same size. Any strict cubic counterexample has 3 gamma_t−n≥10; established 2n/5 bound and even order force n≥68. Proof blob 0235cb9a5703f868f9c2458755e64fe6b841271e, Lean arithmetic cb8a9c8cd0d23bac00556e0007f14ab688878fcd (standard axioms only); graph proof analytic, independent review/priority pending. This materially narrows cubic frontier without claiming existence. Next: generalize repair scheduling or construct cubic counterexample n≥68; exact mixed cs companion independent reviews; no duplicate original count. All completed work checkpointed; lease release after 04:59:31.947Z.
+
+Five-isolate extension supersedes 68: cubic order ≥78, same local repair and improved scheduling. See im-results/cubic-five-isolates-agent16.md and CubicBoundFive16.lean strict arithmetic PASS. Graph proof analytic, review pending.
