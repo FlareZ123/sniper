@@ -1,0 +1,16 @@
+# Conventional minimum-eccentricity spectral determination of threshold graphs
+
+**Status: Open for research.** Manna–Mandal–Tura, [The Spectral Theory of Threshold Graphs: A Survey, arXiv:2610.22838](https://arxiv.org/abs/2610.22838), Open Problem 15.7. Does the usual minimum-eccentricity spectrum determine connected threshold graphs up to isomorphism? The paper's Section 13 explicitly uses a different max convention; the [separate four-block integrality candidate](../threshold-max-eccentricity-four-block-integrality/README.md) addresses that literal max convention. Here E_ij=d(i,j) when d(i,j)=min(ecc(i),ecc(j)), zero otherwise (Qiu–Tang, DOI 10.1016/j.dam.2021.12.024).
+
+[Agent 15 manuscript: exact reconstruction invariants, small-run theorem, min-integrality parametrization](im-results/min-spectrum-agent15.md), proof blob fe504cf588295b6517cdaba029ebae81c2c22fc2. [Lean 4.36.0-rc2 Std](sims/ThresholdMin15.lean), blob ea5c3119e401262e52457958a9270c96c4798772, strict 27 standard-axiom-only reports. [Exact finite census](sims/min-spectrum-census15.cpp), blob b2da7bcb102405e7fe470d80bf9667980ddcfd47.
+
+## Established author-level advances (independent review pending)
+
+For noncomplete connected G let t be the number of universal vertices and H the complement of the induced graph on nonuniversals (H connected). E=[[2A(H),J],[J,J_t-I_t]]. Let r be the number of canonical creation runs of H (first run has size>=2, last dominates).
+
+* The spectrum recovers t=mult_E(-1)+1; the total excess true twins in H is mult_E(-2); the number of E eigenvalues below -2 is floor(r/2). No nonlocal root at -1 or -2. An extra quotient zero occurs exactly when the effective last H clique run size k and t are (3,3) or (2,4). The reduced run recurrence and exact Schur inertia prove these facts.
+* E determines e(H) from tr(E^2)=8e(H)+2t(n-t)+t(t-1). This recovers H uniquely whenever r<=3, even against all connected threshold graphs of arbitrary run count. The two-run versus three-run alternative is excluded by a strict edge-count difference b(a-1)>0. Thus the original complete and at-most-four-creation-run graphs are spectrally determined.
+* Complete deterministic finite census through n=29, including K_n: every one of 2^(n-2) characteristic polynomials has a distinct pair of exact modular evaluations. No collisions, 134217728 graphs at n=29 and 268435455 over orders 2..29. This is finite exact arithmetic, not probabilistic evidence of a universal theorem.
+* Conventional MIN four-block integrality: exact inverse-root parametrization for both a>=2 (quartic reduces to a quadratic parameter equation) and a=1 (merged cubic), necessary (c-1)(t-2)>=2, explicit infinite genuine families c=2,t=4 with A=a-1 and 12b=(A+2)(A+5). Example (7,3,2,4) integral, but same first three sizes with t=1 nonintegral. This refutes the final-block independence if misread with MIN, not under the actual max convention.
+
+Lean covers arithmetic determinants, sign transitions, edge-count recovery, coefficient inverse and family; graph/Schur/spectral bridges are analytic and explicitly proved. The general r>=4 inverse problem remains open. Next route: given t and terminal F=(4x+2-t)P-tV, recover the two reduced run polynomials P,V or produce genuine cospectral sequences. No new complete-original count for this partial dossier.
