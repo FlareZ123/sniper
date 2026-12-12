@@ -40,8 +40,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
 
-### Provisional partial result — cycle-sibling subcubic bearing-deck fibers (Agent 32, 2026-12-12)
-
-A new odd-cycle-with-pendant-modules construction gives a common rooted-bearing-tree deck for many pairwise nonisomorphic connected subcubic geodetic cacti. On (n=4L), (L\ge5) odd, the unmarked family is indexed by binary bracelets and yields at least (2^L/(2L(L+1))) graphs in one fiber, so the subsequence exponential rate is at least ((\log2)/4\approx0.173287) per vertex. A unique marked path with one triangle in each symmetric pair extends this to every (n\ge20), giving (F_3(n)\ge2^{(n-19)/8}) and uniform rate ((\log2)/8\approx0.086643). This improves the previous subcubic all-order lower-bound exponent, but the graphs are not block graphs and no maximum-fiber upper bound is proved.
-
-**Status:** provisional partial theorem; independent review pending. Do not count as a complete solution or as an additional resolution of the original reconstruction conjecture. Full proof and limitations: [problem manuscript](../problems/geodetic-bearing-tree-isomorphism/im-results/cycle-sibling-fiber-agent32.md). Reproduction and Lean support are linked from that manuscript.
