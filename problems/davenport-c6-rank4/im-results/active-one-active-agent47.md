@@ -37,7 +37,7 @@ As e!=0, j=lambda and s=t. Thus B'_1 is proportional to B'_2, contradicting basi
 
 ## Prime field five
 
-Every nonzero square in F5 is 1 or -1. If C=-1 and M=-1, the identity XC=1+(C-1)M gives X=2, not a square. Thus C!=1 forces M=1, covered above. If C=1, the same cross identity forces X=1 and b=ac forces the entire C mean to be a sign triple (equivalently c=ab). The sign-normalized transport framework of [unit omission](active-unit-omission-agent47.md) and [one-unit omission](active-one-omission-agent47.md) applies even if R=0, since its literal matrix identities do not assume P or R nonzero after normalization. The remaining equal nonunit branch is being addressed separately. This theorem itself excludes every P-only C!=1 configuration at p=5.
+Every nonzero square in F5 is 1 or -1. If C=-1 and M=-1, the identity XC=1+(C-1)M gives X=2, not a square. Thus C!=1 forces M=1, covered above. If C=1, the same cross identity forces X=1 and b=ac forces the entire C mean to be a sign triple (equivalently c=ab). The sign-normalized transport framework of [unit omission](active-unit-omission-agent47.md) and [one-unit omission](active-one-omission-agent47.md) applies even if R=0, since its literal matrix identities do not assume P or R nonzero after normalization. The [equal nonunit theorem](active-equal-omission-agent47.md) now eliminates the final sign-normalized case M=N=4 at p=5. This theorem itself excludes every P-only C!=1 configuration at p=5.
 
 ## Reproduction
 
