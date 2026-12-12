@@ -1,0 +1,29 @@
+small b thresholds verified: 5:66, 6:161, 7:103, 8:166, 9:145, 10:191
+medium block 623 800 cap 24
+medium block 801 1024 cap 25
+medium block 1025 2048 cap 27
+medium block 2049 4096 cap 30
+medium block 4097 8192 cap 32
+all affine inequalities and medium blocks verified
+finite block 304 cap 21 pair checks 60
+finite block 320 cap 21 pair checks 91
+finite block 336 cap 21 pair checks 86
+finite block 352 cap 21 pair checks 80
+finite block 368 cap 21 pair checks 80
+finite block 384 cap 22 pair checks 80
+finite block 400 cap 22 pair checks 80
+finite block 416 cap 22 pair checks 80
+finite block 432 cap 22 pair checks 96
+finite block 448 cap 22 pair checks 96
+finite block 464 cap 22 pair checks 96
+finite block 480 cap 22 pair checks 96
+finite block 496 cap 23 pair checks 96
+finite block 512 cap 23 pair checks 96
+finite block 528 cap 23 pair checks 86
+finite block 544 cap 23 pair checks 80
+finite block 560 cap 23 pair checks 96
+finite block 576 cap 23 pair checks 96
+finite block 592 cap 24 pair checks 96
+finite block 608 cap 24 pair checks 96
+finite block 624 cap 24 pair checks 84
+PASS: all n>=295 covered, with analytic large-n estimate in manuscript
