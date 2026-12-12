@@ -1,0 +1,69 @@
+name: Davenport projected pair-profile exclusion (A47)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Commit containing pinned projected profile solver
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exclude:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [one, zero]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Download independently matched puncture domains
+        uses: actions/download-artifact@v4
+        with:
+          name: puncture47-results
+          run-id: 48985274660
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/puncture47
+      - name: Exact quotient profile search
+        env:
+          MODE: ${{ matrix.mode }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/quotient47"
+          mkdir -p "$root"
+          src="$RUNNER_TEMP/puncture47/$MODE-domains.txt"
+          case "$MODE" in
+            one) digest=4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82; count=256 ;;
+            zero) digest=4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376; count=710 ;;
+          esac
+          printf '%s  %s\n' "$digest" "$src" | sha256sum -c -
+          test "$(wc -l < "$src")" -eq "$count"
+          g++ -O3 -std=c++17 -Wall -Wextra -pedantic problems/davenport-c6-rank4/sims/QuotientProfiles47.cpp -o "$root/solver"
+          "$root/solver" --selftest
+          rc=0
+          "$root/solver" "$src" > "$root/cases.txt" 2> "$root/search.log" || rc=$?
+          tail -n 25 "$root/search.log"
+          test "$rc" -eq 0
+          test "$(wc -l < "$root/cases.txt")" -eq "$count"
+          grep -q "^tested $count survivors 0 " "$root/search.log"
+          sha256sum "$root/cases.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quotient47-${{ matrix.mode }}
+          path: ${{ runner.temp }}/quotient47
+          if-no-files-found: warn
+          retention-days: 30
