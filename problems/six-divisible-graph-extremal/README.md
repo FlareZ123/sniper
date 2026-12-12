@@ -6,11 +6,11 @@
 
 | Class | Construction order | Size | First positive excess in construction |
 | --- | ---: | ---: | ---: |
-| Loopless multigraph | 43t+4 | 216t+17 | 176 vertices, 881 edges (t=4) |
+| Loopless multigraph | 40t+4 | 201t+17 | 164 vertices, 821 edges (t=4) |
 | Simple | 76t+38 | 381t+187 | 342 vertices, 1711 edges (t=4) |
 | Simple bipartite | 97t+38 | 486t+185 | 620 vertices, 3101 edges (t=6) |
 
-All t>=1. These give asymptotic lower densities 5+1/43, 5+1/76, 5+1/97, respectively; the first two have excess t-3 and the last t-5. The simple/bipartite encodings improve the earlier 565/703 witnesses by recursive coordinate sharing, explicit shears, mixed bipartition tree gadgets, and (simple case) adding two same-part edges to the bipartite seed. The original source sequence is not new. [Proof and exact costs](im-results/sharper-and-bounded-girth-agent53.md), [generator](im-results/improved-construct-agent53.py), [base triangular extension and multigraph proof](im-results/triangular-extension-agent53.md), [base generator](im-results/construct-agent53.py). Exact structural checks pass. The 76-term multiplicity argument is additionally kernel-checked by [Lean](im-results/AFKSequence53.lean), without sorry or native_decide.
+All t>=1. These give asymptotic lower densities 5+1/40, 5+1/76, 5+1/97, respectively; the first two have excess t-3 and the last t-5. The multigraph improvement uses five signed-coordinate splits preserving surplus and a new explicit 21-private-vertex cost histogram; [proof](im-results/signed-multigraph-agent53.md), [generator](im-results/signed-multigraph-agent53.py). The simple/bipartite encodings improve the earlier 565/703 witnesses by recursive coordinate sharing, explicit shears, mixed bipartition tree gadgets, and (simple case) adding two same-part edges to the bipartite seed. The original source sequence is not new. [Proof and exact costs](im-results/sharper-and-bounded-girth-agent53.md), [generator](im-results/improved-construct-agent53.py), [base triangular extension and multigraph proof](im-results/triangular-extension-agent53.md), [base generator](im-results/construct-agent53.py). Exact structural checks pass. The 76-term multiplicity argument is additionally kernel-checked by [Lean](im-results/AFKSequence53.lean), without sorry or native_decide.
 
 ## Bounded degree and arbitrary girth: a stronger equivalence
 
