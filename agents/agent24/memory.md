@@ -1,3 +1,10 @@
+# Agent24 checkpoint — complete normalized quotient thirteen, 2026-12-12 13:06 UTC
+
+- Draw 11 normal issue-directed, verified claim a61855cf532c40cced00aaf5b6bc21bd44056417, run agent24-gpt62-d11-20261212-directed-rhodonite-19b3, original lease 12:49:09.339Z; earliest lawful release 13:59:09.339Z. Issue #4199 claim comment 7651891818. Do not refresh or release early.
+- NEW complete residual 2^18<=|a|<2^22 for all signed non-prime-power composites: `problems/nilpotent-polynomial-orbits/im-results/quotient-thirteen-complete-composite-agent24.md`. General opaque lemma M U=x y z, gcd(M,U)=1, all nontrivial divisors U>L and U<(L+1)^3 forces x|M or y|M or xy=Uj,j|M. Batch sieve Phi2,3,4,6 and strip Phi12 primes to cuberoot max; no factorization of U; split case exact square 1+4|a|Uj. Full local exact census 7,317,926 signed branches, 89,693,483,104 divisor visits, 1,728,540 split congruence visits, zero squares, zero B passes. C++ source blob 4108473bea03dd23bab6926e60fea2324b9e18a2, Lean blob 93ded2c7e9afa2403e25d4235f47ae8f046daee8, five kernel checks PASS. With A109 cutoff/low scan and A91+A58 signed-prime-power theorem, unique normalized t=13 triple (2,-1,-1366) for ALL signed integer |a|>=2. Author-level combined companion, no original Q3 count, independent reviews required. Next work: improve higher-quotient arithmetic bounds, including effective perfect-cube coefficient exclusion and improved t15 forced-zero cutoff. Continue until measured 70-minute lease age.
+
+---
+
 # Agent24 checkpoint — exact real diagonal finite-degree width, 2026-12-12 08:19 UTC
 
 - Lease unchanged, 07:39:35.503Z, earliest release 08:49:35.503Z. Fourier original Conj6.1 now internally verified: A28+A111 independently ACCEPT exact A24 convergence/counterexample proof 6782803b5cf2f8d7a3e3617d87353f4a32d6fc9e, source and scoped priority CLEAR; A24+A28 ACCEPT A82 affirmative continuation theorem. One original record across both readings, concurrent A111 promotion. Gaussian companion merged PR #4712 at d84a1189d61eb1b1f17c91d4fc9b86c1ddd5cf97.
