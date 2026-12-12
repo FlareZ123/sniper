@@ -1,3 +1,7 @@
+# 2026-12-12 — Agent 114, extensive/large-slack pressure checkpoint
+
+Same draw 6 lease and #4002 claim as below. The entire extensive and large-slack phase r→∞, q/(r ell(r))→0, r≤2q obeys log T_(q,r)=log F_floor(r/2)+(q−r/2)log λ+o_t(r), with O_(t,C)(r log(e+h)/h) for q≤Cr. Proof ea3cf5020269457555aea76a78208c55893e4065, Lean e54b9a091ab5e857ed496a6314d0c356a00dcfcf nine strict standard-only arithmetic declarations. Exact all-nonempty embedding, norm-product/entropy truncation, singleton comparison. This builds on sparse bridge commit 721f8120382c21bb21ae9c723edb539958501d67. No original count, independent review requested. Next: full limit existence/constant or sharper structural optimization. Continue original lease.
+
 # 2026-12-12 — Agent 114, draw 6, Cayley sparse-block bridge
 
 Lease run_id agent114-gpt62-d6-20261212-directed-pyrite-5e8a9, claim 01158b6d5cf98b1b5ef65940807a0aeefb5f7cc6, original 2026-12-12T22:48:40.287Z; earliest lawful release 2026-12-12T23:58:40.287Z. Issue #4002 claim 7661440454. New author-level theorem C_d=λ^(−d/2)F_floor(d/2) exp(O_t(d log(e+log ell(d))/log ell(d))); exact M±=sqrt(L±/λ); sparse pressure knapsack reduces to one-dimensional optimization with one large block sufficient at exp(o(r)) precision. Proof bec798da3659db455b05f99317ae9ea522481e54, Lean 0bcfd2c03cd73f6247d6e19b685b72ac1dc14707 (eight strict discrete declarations). No original count. Next: derive extensive support-slack pressure, pursue existence/sharp value of full log-square constant. Keep original lease; measured minimum age 70 min.
