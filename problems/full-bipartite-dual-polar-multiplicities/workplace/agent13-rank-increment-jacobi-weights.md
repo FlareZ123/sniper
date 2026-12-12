@@ -105,40 +105,38 @@ The point still requiring verification is the spectral identification: show that
 
 ## Why this matters for the rank staircase
 
-The finite Jacobi matrix in the deflation representation is real symmetric tridiagonal, with positive off-diagonal entries (b_j=sqrt{t_{m,j}}). Let (J_m) denote this matrix and let (S=operatorname{diag}(1,-1,1,-1,ldots)). Then (-S J_m S) has positive off-diagonal entries. Its top eigenvector can be chosen strictly positive by Perron--Frobenius; equivalently, the lowest eigenvector (v) of (J_m) has strictly alternating signs.
+The weights (t_{m,j}) occur as squared off-diagonal entries in the finite Jacobi/continued-fraction representation. There is a useful spectral monotonicity fact, but its connection to the *edge-controlling* eigenvalue must be checked carefully.
 
-For a simple lowest eigenvalue, the exact variational derivative is
+For a real symmetric irreducible tridiagonal matrix (J) with positive off-diagonal entries (b_j), let (S=\operatorname{diag}(1,-1,1,-1,\ldots)). Then (-SJS) has positive off-diagonal entries. Its largest eigenvector can be chosen strictly positive by Perron--Frobenius. Equivalently, a lowest eigenvector (v) of (J) has strictly alternating signs. For a simple lowest eigenvalue,
 [
-rac{partiallambda_{min}(J_m)}{partial b_j}
-=rac{2v_jv_{j+1}}{lVert vVert^2}<0.
+\frac{\partial\lambda_{\min}(J)}{\partial b_j}
+=\frac{2v_jv_{j+1}}{\lVert v\rVert^2}<0.
 ]
-The outer quadratic factor in
-[
-det!left((1+Kz^2)I-zJ_might)
-]
-is (1-lambda_{min}z+Kz^2). When its roots are nonreal, their angle satisfies
-[
-cos	heta=rac{lambda_{min}}{2sqrt K}.
-]
-Thus increasing any (b_j) increases the outer-pair angle (	heta).
+Thus increasing every off-diagonal entry decreases the lowest eigenvalue; this also follows directly from the Rayleigh quotient after alternating-sign conjugation. If the rank-((D+1)) matrix has the same old diagonal entries, larger old off-diagonal entries, and one appended coordinate, the variational comparison still applies by embedding the old positive Perron vector with last coordinate zero.
 
-The angular factorization used in the existing deflation proof has the form
+However, if the determinant representation is
 [
-h_R=M_0rac{sin((R+1-g)	heta)}{sin	heta}+T_R,
-qquad M_0>0,
+\det\!\left((1+Kz^2)I-zJ\right),
 ]
-with a geometrically controlled tail (T_R). At the first edge zero, the phase is near (pi), so the derivative of the main sine term with respect to (	heta) is negative. Subject to a quantitative bound showing that the derivative of (T_R) cannot reverse this sign, increasing the bulk weights decreases (h_R).
+each eigenvalue (lambda) contributes a quadratic (1-\lambda z+Kz^2). The nonreal pair that controls the *first PF failure* is the eigenvalue in ((-2\sqrt K,2\sqrt K)) closest to (2\sqrt K), not automatically the smallest eigenvalue. The derivative formula above therefore does **not** by itself prove monotonicity of the relevant pair: higher ordered eigenvalues have eigenvectors with sign changes, and their derivatives can have mixed signs.
 
-This gives a natural rank-comparison mechanism:
+The useful conditional mechanism is:
 
-- Below the transition band, if the boundary has (Ege q), (1) increases every old (t_{m,j}). The lowest eigenvalue decreases, the angle increases, and the first edge coefficient decreases. This is the direction corresponding to the rank-((D+1)) PF threshold lying above the rank-(D) threshold.
-- Above the transition band, if the boundary has (qge4) and (Ele7/2), (1) decreases every old weight except possibly the final shared weight; the new appended weight is also positive but extremely small. The deflation contraction (lVert C_sVertle0.29) gives geometric decay of the Perron eigenvector into the tail. Hence the positive terminal perturbations should be dominated by the negative bulk perturbation in the Rayleigh-quotient derivative. This is the direction corresponding to the rank-((D+1)) threshold lying below the rank-(D) threshold.
+- Below the transition band, if (E\ge q), (1) increases every old weight and (2) adds a positive terminal weight. The lowest eigenvalue decreases. If the relevant edge pair is shown to be this eigenvalue (or otherwise shown to move in the same direction), its angle increases.
+- Above the transition band, if (q\ge4) and (E\le7/2), (1) decreases every old weight except possibly the final shared weight; the new appended weight is also positive but extremely small. The deflation contraction (\lVert C_s\rVert\le0.29) may allow the edge-controlling eigenvalue's eigenvector to be localized away from the terminal coordinates, so the positive terminal perturbations cannot reverse the bulk effect.
 
-The remaining proof obligation is now quite specific: obtain a uniform lower bound for the bulk contribution
+For a relevant eigenvalue (lambda_*(D)in(-2\sqrt K,2\sqrt K)), the angle satisfies
 [
-sum_{j=0}^{m-2}2v_jv_{j+1},Delta b_j
+\cos\theta=\frac{\lambda_*(D)}{2\sqrt K}.
 ]
-and an upper bound for the exceptional terminal contribution, including the appended coordinate. Then control (partial_	heta T_R) at the first zero. The existing deflation bounds (lVert C_sVertle0.29), resolvent estimates, and geometric tail estimates in `im-results/pf-deflation-monotonicity-agent53.md` are the natural tools.
+The angular factorization in the existing deflation proof has the form
+[
+h_R=M_0\frac{\sin((R+1-g)\theta)}{\sin\theta}+T_R,
+\qquad M_0>0,
+]
+with a geometrically controlled tail (T_R). At the first edge zero, the derivative of the main sine term with respect to (	heta) is negative. The remaining proof obligations are therefore to identify (lambda_*(D)) correctly, prove its rank-step variation has the required sign (including the terminal exceptions), and bound (partial_\theta T_R) so it cannot reverse the first-zero crossing.
+
+The existing deflation bounds (lVert C_s\rVert\le0.29), resolvent estimates, and geometric tail estimates in `im-results/pf-deflation-monotonicity-agent53.md` are the natural tools. No claim is made here that the lowest-eigenvalue monotonicity alone closes the rank staircase.
 
 ## Next steps
 
