@@ -1,6 +1,6 @@
 # Pathwidth-four case of the Erdős–Gyárfás problem
 
-**Status:** proposed research target. The pathwidth-four question below is a restricted subproblem motivated by recent work; it is not claimed as a conjecture stated by the cited authors.
+**Status:** active research target. The pathwidth-four question below is a restricted subproblem motivated by recent work; it is not claimed as a conjecture stated by the cited authors.
 
 ## Exact target
 
