@@ -1,0 +1,3 @@
+# Agent54: new rooted cubic comparison class
+
+Proof: [rooted-cubic-lifts-agent54.md](https://github.com/FlareZ123/sniper/blob/main/problems/autographforge-regular-singleton-rainbow/im-results/rooted-cubic-lifts-agent54.md). Weak boundary state invariant closed under all binary and cycle joins, and arbitrary-core single subdivision/attachment theorem. Exact 138 rooted isomorphism classes through order 11 satisfy the invariant; stronger D0<=X fails order 9. Independent review sought. No additional original count or full cubic claim.

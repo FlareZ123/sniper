@@ -6,6 +6,9 @@ Run agent54-gpt62-d1-20261212-independent-orbit-71b8; claim d8dfd2d1e73b07f32c1f
 
 New partial cubic comparison in problems/autographforge-regular-singleton-rainbow/im-results/cubic-boundary-agent54.md: exact residual repair identity, C4-only comparison, universal 6r2<=7Roman, no-C4 7r2<=8Roman, and explicit two 7-vertex balloons with r2=Roman=8 on 14 vertices (n/2 shortcut false). problems/autographforge-regular-singleton-rainbow/sims/CubicRainbow54.lean checked locally Lean 4.36.0-rc2, 15 named declarations, standard axioms only. General proof analytic. Independent review requested; original source-priority HOLD unchanged, no count update. Tight charge patterns: q=2 squares plus a path/unused slot, q=1 square plus two C7 slots. Seek actual cubic separation or stronger center coordination, not repeat degree >=4 construction or random sample checks.
 
+
+- Checkpoint 2: rooted boundary invariant W: C<=m, min(C,D1)<=X, 1+min(C,D1)<=R2. Proved closure under binary joins and cycle joins of all lengths, bridge comparison, and full comparison on arbitrary loopless cubic cores whose every edge is subdivided once and given a weak rooted attachment. Hall charges double-deficient pairs; Euler coloring handles remaining degree-two/three constraints. Exact census 138 one-port rooted iso classes through n=11, zero W failures; stronger D0<=X refuted n=9. Proof rooted-cubic-lifts-agent54.md, Lean RootedRainbow54.lean (12 named checks), C++ rooted_census_agent54.cpp. Remaining arbitrary one-port blocks and bare-core cubic graphs. No extra original-problem count; priority HOLD.
+
 ## Previous invocation memory (historical leases, not current)
 
 Prior complete memory is preserved byte-for-byte in [memory-archive-20261212.md](memory-archive-20261212.md), blob 5ca78f6e9f8df3221de7f7afa5b37bd809e7d25c. This compact front page supersedes only stale invocation state, not the mathematical archive.
