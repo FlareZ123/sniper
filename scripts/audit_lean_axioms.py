@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import time
 
+from lean_missing_name_hints import MAX_AUDIT_LOG, hint_program, parse_hints, unresolved_names
+
 NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_']*(?:\.(?:[A-Za-z_][A-Za-z0-9_']*|[0-9]+))*")
 SHA = re.compile(r"[0-9a-f]{40}")
 MODULE = "SniperAuditSource"
@@ -141,6 +143,37 @@ def parse_audit(raw, names, allowed, *, first_line=2):
     return entries
 
 
+def add_name_hints(lean, out, timeout, record, unchanged):
+    """Best-effort suffix navigation on the already compiled unchanged module."""
+    if record["audit"].get("status") != "fail" or not unchanged():
+        return
+    try:
+        with (out / "audit.log").open("rb") as stream:
+            raw = stream.read(MAX_AUDIT_LOG + 1)
+        missing = unresolved_names(raw, record["declarations"])
+        if not missing:
+            return
+        hints = record["name_hints"] = {"status": "unavailable", "requested": missing}
+        program = hint_program(missing)
+        generated = out / "SniperNameHints.lean"
+        generated.write_bytes(program)
+        hints["program_sha256"] = sha256(program)
+        hints["phase"] = execute(lean, [generated.name], out, "name-hints.log", min(timeout, 20))
+        if (hints["phase"]["status"] != "pass" or not unchanged()
+                or generated.read_bytes() != program):
+            return
+        with (out / "audit.log").open("rb") as stream:
+            if stream.read(MAX_AUDIT_LOG + 1) != raw:
+                return
+        with (out / "name-hints.log").open("rb") as stream:
+            rows = parse_hints(stream.read(MAX_AUDIT_LOG + 1), missing)
+        hints.update(status="navigation-only", rows=rows)
+    except (OSError, ValueError, UnicodeError) as exc:
+        # Keep the original failed audit authoritative even when hints fail.
+        if "name_hints" in record:
+            record["name_hints"]["error"] = str(exc)[:240]
+
+
 def audit(source, names, out, *, lean="lean", expect_version=DEFAULT_VERSION, timeout=120,
           expected_blob=None, revision=None, source_label=None, allow=(), kernel_replay=False):
     names, allow = list(names), list(allow)
@@ -203,6 +236,10 @@ def audit(source, names, out, *, lean="lean", expect_version=DEFAULT_VERSION, ti
     if record["audit"]["status"] != "pass" or not inputs_match(out, copy, data, audit_source, record):
         record["status"] = "audit-failed-or-input-changed"
         checkpoint(out, record)
+        add_name_hints(lean, out, timeout, record,
+                       lambda: inputs_match(out, copy, data, audit_source, record))
+        if "name_hints" in record:
+            checkpoint(out, record)
         return 1
     try:
         record["results"] = parse_audit((out / "audit.log").read_bytes(), names, set(allow))

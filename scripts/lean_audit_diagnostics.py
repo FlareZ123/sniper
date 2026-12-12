@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from lean_missing_name_hints import validate_rows
+
 MAX_MANIFEST = 2 * 1024 * 1024
 LOG_BYTES = 1024
 MAX_NAME = 1024
@@ -149,7 +151,18 @@ def preview_unresolved_names(record, directory, root, label):
     if missing:
         emit(dict(manifest=label, unresolved_requested_names=[n for n in names if n in missing],
                   inventory_selector="@inventory:0:32",
-                  hint="Inspect exact source-local names in a separate pinned inventory request; no automatic renaming or audit acceptance."))
+                  hint="Inspect exact source-local names in the namespace hints below, when present, or a separate pinned inventory request; no automatic renaming or audit acceptance."))
+
+        hints = record.get("name_hints")
+        if (isinstance(hints, dict) and hints.get("status") == "navigation-only"
+                and hints.get("requested") == [n for n in names if n in missing]):
+            try:
+                rows = validate_rows(hints.get("rows"), hints["requested"])
+            except ValueError:
+                return
+            for row in rows:
+                emit(dict(manifest=label, namespace_hint=row,
+                          scope="compiled source-local public suffix matches; navigation only, not a passed audit"))
 
 
 def describe(directory, root):

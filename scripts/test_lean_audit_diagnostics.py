@@ -142,6 +142,23 @@ class DiagnosticsTests(unittest.TestCase):
         logpath.write_bytes(b"x" * (MAX_AUDIT_LOG + 1))
         self.assertEqual(len(capture(self.root)), 2)
 
+    def test_namespace_hint_preview_keeps_failed_audit(self):
+        record = {"schema": 1, "status": "audit-failed-or-input-changed",
+                  "audit": {"status": "fail"}, "declarations": ["good"],
+                  "name_hints": {"status": "navigation-only", "requested": ["good"],
+                                 "rows": [{"requested": "good", "count": 2,
+                                           "matches": ["A.good", "B.good"]}]}}
+        write_manifest(self.root, record)
+        (self.root / "audit.log").write_text(json.dumps(
+            {"severity": "error", "pos": {"line": 2}, "data": "Unknown identifier `good`"}))
+        manifest, unresolved, hint, log = capture(self.root)
+        self.assertEqual(manifest["status"], "audit-failed-or-input-changed")
+        self.assertEqual(unresolved["unresolved_requested_names"], ["good"])
+        self.assertEqual(hint["namespace_hint"]["matches"], ["A.good", "B.good"])
+        record["name_hints"]["rows"][0]["matches"] = ["A.wrong", "B.good"]
+        write_manifest(self.root, record)
+        self.assertEqual(len(capture(self.root)), 3)
+
     def test_no_follow_symlink_or_untrusted_log_field(self):
         write_manifest(self.root, {"status": "compile-failed", "compile": {"status": "fail", "log": "../secret"}})
         secret = self.root.parent / "secret"

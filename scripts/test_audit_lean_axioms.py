@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from audit_lean_axioms import audit, blob_sha, parse_audit
+from test_lean_missing_name_hints import HintsTests  # included in existing audit test suite
 
 
 def diagnostic(line, data, severity="information"):
@@ -82,6 +83,34 @@ class RunnerTests(unittest.TestCase):
         code, manifest = self.invoke(["propext", "A.native._native.native_decide.ax_1_1"])
         self.assertEqual(code, 0)
         self.assertEqual(manifest["status"], "audited-within-allowlist")
+
+    def test_unknown_names_keep_failure_and_add_navigation(self):
+        names = ["good", "hidden"]
+        def fake(lean, args, out, log_name, timeout):
+            if log_name == "compile.log":
+                (out / "SniperAuditSource.olean").write_bytes(b"mock compiled artifact")
+                (out / log_name).write_bytes(b"")
+            elif log_name == "audit.log":
+                (out / log_name).write_bytes(diagnostic(2, "Unknown identifier `good`", "error") +
+                                             diagnostic(5, "Unknown constant `hidden`", "error"))
+                return {"status": "fail", "exit_code": 1}
+            else:
+                self.assertEqual(log_name, "name-hints.log")
+                self.assertEqual(timeout, 20)
+                rows = [{"requested": "good", "count": 2, "matches": ["A.good", "B.good"]},
+                        {"requested": "hidden", "count": 0, "matches": []}]
+                (out / log_name).write_bytes(b"".join(diagnostic(7, "SNIPER_NAME_HINT " + json.dumps(row)) for row in rows))
+            return {"status": "pass", "exit_code": 0}
+        with patch("audit_lean_axioms.subprocess.check_output", return_value="Lean (version 4.36.0-rc2, fake)"), \
+             patch("audit_lean_axioms.execute", side_effect=fake):
+            self.assertEqual(audit(self.source, names, self.out), 1)
+        record = json.loads((self.out / "manifest.json").read_text())
+        self.assertEqual(record["status"], "audit-failed-or-input-changed")
+        self.assertEqual(record["declarations"], names)
+        self.assertEqual(record["results"], [])
+        self.assertEqual(record["name_hints"]["status"], "navigation-only")
+        self.assertEqual(record["name_hints"]["rows"][0]["matches"], ["A.good", "B.good"])
+        self.assertEqual(record["name_hints"]["rows"][1]["count"], 0)
 
     def test_failed_compile_not_audit(self):
         with patch("audit_lean_axioms.subprocess.check_output", return_value="Lean (version 4.36.0-rc2, fake)"), \
