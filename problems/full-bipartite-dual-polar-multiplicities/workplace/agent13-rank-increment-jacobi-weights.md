@@ -103,6 +103,37 @@ Combined with the established coordinatewise upper-set theorem, failure at ((q,E
 
 The point still requiring verification is the spectral identification: show that the smallest-eigenvalue pair controls the first PF failure on this slice, including the possibility of additional nonreal pairs. This is not yet claimed as proved.
 
+## Exact continued-fraction sensitivity
+
+The same weights give an exact derivative formula for the continued fraction in the PF-infinity test. Write
+[
+V_k=\frac{t_{m,k}}{d_k},
+\qquad d_k=u+s_{k+1}+V_{k+1},
+\qquad V_m=0.
+]
+For (0\le j<m), repeated differentiation of (V_k=t_{m,k}/d_k) gives
+[
+\boxed{
+\frac{\partial V_0}{\partial t_{m,j}}
+=(-1)^j
+\frac{\prod_{i=0}^{j-1}t_{m,i}}
+     {\left(\prod_{i=0}^{j-1}d_i^2\right)d_j}.
+}
+\tag{3}
+]
+The empty product for (j=0) is (1), so (partial_{t_{m,0}}V_0=1/d_0>0). Thus the continued-fraction response is an alternating weighted sum, with exact successive-term ratio
+[
+\frac{|\partial_{t_{m,j+1}}V_0|}{|\partial_{t_{m,j}}V_0|}
+=\frac{t_{m,j}}{d_jd_{j+1}}.
+]
+If the existing deflation contraction can be converted into a uniform bound (t_{m,j}/(d_jd_{j+1})\le\rho<1), then the rank-step increments (1), whose bulk prefactors decay by (r) per index, make the sensitivity tail geometrically smaller by at least (ho r). In the upper region (r\le1/4), even a bound (ho\le0.29) would give a ratio at most (0.0725).
+
+This formula is exact for (V_0), not yet for the finite-(R) edge coefficient. Its value is that it exposes the alternating sensitivity and the precise contraction quantity needed to control the rank-step tail. The initial term (-t_{m,-1}) in
+[
+F_m(u)=u(1-u)-t_{m,-1}+(1-u)V_0(u)
+]
+moves in the opposite direction to the (j=0) contribution; the already-established PF-infinity rank-step identity bounds this competition by its factor (0<L<1). A finite-(R) analogue would provide the desired edge-coefficient comparison.
+
 ## Why this matters for the rank staircase
 
 The weights (t_{m,j}) occur as squared off-diagonal entries in the finite Jacobi/continued-fraction representation. There is a useful spectral monotonicity fact, but its connection to the *edge-controlling* eigenvalue must be checked carefully.
