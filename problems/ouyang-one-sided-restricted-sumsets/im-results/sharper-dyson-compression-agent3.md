@@ -10,7 +10,7 @@ Fix p prime and n>=5. If there exists a counterexample with |B|=n, there exists 
 * Put U=A, V=-C, L=-B, F={t: U subset V+t}. If F is empty, (m-n+1)(c-n+1)<=(n-1)(n-3), and p<=n^2-n-2.
 * If F is nonempty, every nonzero d satisfies |A intersect (A+d)|<=n-1 and |X intersect (X+d)|<=2n-5 for X=F_p minus C. In particular, with M(s,k) the minimum of sum binom(r_i,2) over k nonnegative integers of sum s, one has
   M(n(m-1),m+n-4)<=(n-1) binom(n,2).
-  Thus the large-prime m cap is asymptotically (phi+o(1))n, where phi=(1+sqrt(5))/2. An explicit necessary inequality is n(m-1)^2<=(m+n-4)((n-1)^2+m-1).
+  In fact (m-1)/(n-1)<phi, where phi=(1+sqrt(5))/2, as sharpened in [short-cycle lifting](short-cycle-lifting-agent3.md). An explicit necessary inequality is n(m-1)^2<=(m+n-4)((n-1)^2+m-1).
 
 The normalization may change B but keeps p,n. The correlation caps can therefore safely be imposed in a search for existence (not a search enumerating all counterexamples).
 
@@ -35,7 +35,7 @@ On the other hand for distinct b,b' in B, their two A translates have at most tw
 
 The lower bound delta_A(d)>=g gives correlation at most m-g=n-1. Since negation and taking complements preserve translation boundaries, delta_X(d)=delta_V(d)>=g, giving |X intersect (X+d)|<=m+n-4-g=2n-5.
 
-The number E2(A,B) of unordered pairs of distinct representations of equal sums is sum over unsigned nonzero difference classes of z_A(d) z_B(d), where z_Y(d)=|Y intersect (Y+d)|. Indeed fixing the sign representative makes the A-pair and reversed B-pair unique. Also sum_d z_B(d)=binom(n,2). Thus E2(A,B)<=(n-1)binom(n,2). At least n(m-1) representations land in X; convexity of integer pair counts yields the stated M lower bound, where M(s,k)=k binom(floor(s/k),2)+(s mod k) floor(s/k). By Cauchy on the same good incidences, E2 >= ((n(m-1))^2/|X|-n(m-1))/2 (the right side is increasing over the relevant range). Combine and divide by n. Writing a=m-1,b=n-1, this becomes b a^2<=a(b^2+b-2)+b^2(b-2). Since m<=2n-4 already, division by b^3 shows (a/b)^2<=a/b+1+O(1/b); this is the claimed golden-ratio asymptotic.
+The number E2(A,B) of unordered pairs of distinct representations of equal sums is sum over unsigned nonzero difference classes of z_A(d) z_B(d), where z_Y(d)=|Y intersect (Y+d)|. Indeed fixing the sign representative makes the A-pair and reversed B-pair unique. Also sum_d z_B(d)=binom(n,2). Thus E2(A,B)<=(n-1)binom(n,2). At least n(m-1) representations land in X; convexity of integer pair counts yields the stated M lower bound, where M(s,k)=k binom(floor(s/k),2)+(s mod k) floor(s/k). By Cauchy on the same good incidences, E2 >= ((n(m-1))^2/|X|-n(m-1))/2 (the right side is increasing over the relevant range). Combine and divide by n. Writing a=m-1,b=n-1, this becomes b a^2<=a(b^2+b-2)+b^2(b-2). Since a<=2b-3 and b>=4, a(b-2)<2b^2. The right side is strictly less than b(ab+b^2), so a^2<ab+b^2, yielding the exact golden-ratio bound. The additional scalar checks appear in [short-cycle lifting](short-cycle-lifting-agent3.md).
 
 ## Scope and next steps
 
