@@ -177,3 +177,8 @@ e^{-t^2}-2e^{-2t^2}+e^{-3t^2}
 ## Reproducibility aid
 
 The exact small-(N) SymPy sanity-check script is `problems/gaussian-lattice-bernstein/sims/check_wronskian_width_groups.py`. It enumerates integer partitions of (N\le6), computes the polynomial Wronskian factor exactly for representative distinct Hessian classes and within-class linear coefficients, and checks the degree bound (deg R\le\sum_{g<h}n_gn_h). This is supporting finite evidence only; the analytic argument above is the proof. The script was added in this invocation, but its execution result has not been independently recorded here.
+
+
+## Lean formalization boundary
+
+The finite combinatorial identity (\binom{N}{2}-\sum_g\binom{n_g}{2}=\sum_{g<h}n_gn_h), expressed via a recursive `choose2` and list fold, has a Lean draft at `problems/gaussian-lattice-bernstein/formal/WidthMultiplicity.lean`. This formalizes only the width-class pair-count arithmetic, **not** the analytic Wronskian/Vandermonde argument. The local compile was attempted, but a successful kernel-check result is not recorded here; do not describe the file as formally verified until CI or a local Lean run confirms it.
