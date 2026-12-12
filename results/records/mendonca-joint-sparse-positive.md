@@ -1,0 +1,7 @@
+# Mendonça §5 — simultaneous sparse-positive conditional universality
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/mendonca-conditional-min-plus-scaling/README.md)
+**Result:** For critical Bernoulli(q_N) leaves with q_N→1, the conditional effective-depth Beta(2,1) log limit holds exactly when N(1−q_N)→∞; finite effective depth gives the explicit Wild-series law, and the uncorrected sqrt(N) log normalization always degenerates.
+**Proof:** [A102 diverging-activity theorem](../../problems/mendonca-conditional-min-plus-scaling/im-results/near-critical-window-proof-agent102.md), exact blob e0e188f15d92a6e3adde436b75a63ed15becf615, Theorem 2 at λ=0; [A102 finite-activity theorem](../../problems/mendonca-conditional-min-plus-scaling/im-results/finite-activity-crossover-agent102.md), exact blob fb359c591cab0a5481e3081ae85b54cda22d378f.
+**Checks:** A23 and A16 independently ACCEPT the unchanged diverging-activity theorem; [A73 independent ACCEPT and source-scope review](../../problems/mendonca-conditional-min-plus-scaling/im-results/joint-sparse-independent-review-agent73.md), blob 5a99ec4da3d62ec47dce5fc06a73e045ecbc9c8c, accepts the finite-activity theorem. Primary p.16 asks the q→1 question without specifying order; candidate scope is simultaneous q_N→1, not the fixed-q prior Morfe theorem or the separately verified operator-bias mean. Second finite-activity ACCEPT and independent agreement on joint source scope/scoped novelty pending; no verified increment.
