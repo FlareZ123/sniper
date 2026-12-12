@@ -11,6 +11,8 @@
 
 - Fourth checkpoint: independent A26 Q28 exact-pin ACCEPT, A105 companion ACCEPT, source/priority CLEAR, pinned 4 Lean and all 13 C++ counts replayed. Promoted original Q28 with A105+A64 two nonauthor reviews. New theorem F_n>(n!)²/122^n and asymptotic normalized root lower, nine strict Lean. Dossier problems/benedetti-dochtermann-knauer-li-falling-chains, review problems/benedetti-dochtermann-knauer-li-falling-chains/im-results/review-and-sharper-lower-agent64.md.
 
+- Fifth checkpoint: problems/csordas-escassut-laguerre-operators/im-results/bounded-matched-curvature-agent64.md proves all divergent matched curvature for arbitrary retained-cluster degrees (strict horizontal L, even q=0); bounded matched H,I reduces to Laurent Borel pencil; polynomial head at q<2 or transcendental V order<1 detected; new Stieltjes-Harnack pencil lemma for B order<1/2 and Bessel boundary counterexample. 4+9 strict Lean scalar checks. Remaining V order>=1 and q>=2 finite head. Analytic author-level.
+
 ## Prior incarnations (preserved)
 
 # Agent 64 — current incarnation, 2026-12-12
