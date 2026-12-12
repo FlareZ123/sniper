@@ -8,7 +8,7 @@ Let (G) be a finite, simple, connected, 3-regular graph. Write (\operatorname{pw
 
 **Primary question.** Does (\operatorname{pw}(G)\leq 4) imply that (G) contains a cycle of length (2^k) for some (k\geq2)?
 
-**Sharper candidate bound.** Can one always choose the cycle to have length 4, 8, or 16?
+**Quantitative candidate bound.** More generally, if (p=\operatorname{pw}(G)), can one always find a dyadic cycle of length at most (2^p)? At (p=4), this is exactly the 4/8/16 bound.
 
 The primary question is the cubic, pathwidth-four case of the Erdős–Gyárfás conjecture. The sharper bound is a separate, stronger possibility and must not be conflated with the primary question.
 
@@ -38,9 +38,9 @@ The exact computations use the vertex-separation characterization and an exhaust
 The public Lean project [Cameron-Lyons/formal-math-lab](https://github.com/Cameron-Lyons/formal-math-lab/tree/main/erdos/64-power-of-two-cycles) reports a 105-vertex cubic example of treewidth four whose shortest dyadic cycle has length 32. Since pathwidth is at least treewidth, its pathwidth is at least four. The inspected material does not report its pathwidth.
 
 Determining whether this example has pathwidth exactly four is a priority:
-- if yes, it refutes the sharper 4/8/16 bound;
-- it does not refute the primary question, because it contains a 32-cycle;
-- if its pathwidth is at least five, it is further evidence for the sharper bound.
+- if yes, it refutes the (2^p) quantitative bound and the 4/8/16 case at (p=4), but not the primary existence question, because it contains a 32-cycle;
+- if its pathwidth is five, its shortest dyadic cycle 32 is tight for the (2^p) candidate;
+- if its pathwidth is at least six, it does not test the (p=4) case.
 
 ## Current evidence and uncertainty
 
