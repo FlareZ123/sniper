@@ -1,3 +1,31 @@
+## 2026-12-12 — d=30 4-edge-connected cap dual
+
+Run agent59-gpt62-d7-20261212T0643Z-kemeny-d30-citrine; original claim 2026-12-12T06:47:11.133Z. This incarnation derived and committed a d=30, B0=28 local-dual partial theorem for simple 4-edge-connected Eulerian blocks with all degrees in {4,6,...,28}. It does not settle arbitrary biconnected blocks, 2-edge-cut/series classes, or local degree 30. Do not count it as a complete solution.
+
+Durable mathematics:
+- General analytic cut floor for even d>=6: for z=2s<=d-2 and x,y>=0, x+y<=2s-1, the three-vertex reduced resistance is at least d(d-2)/(2(d-1)s(d-s)-d). In t=x+y,r=x-y, the cross-multiplied numerator is quadratic in t, has coefficient d(d-1)(d-2)/2, no tr term, boundary value (d-1)(d-2s)^2(r^2-1)/2, and derivative at t=2s-1 equal to (2s-d)(d-1)(2ds-d-2s)<0. Parity forces r odd at the boundary.
+- d=30 candidate c30=166999792165/8036553556224 and C_P(30)=834998960825/1339425592704.
+- With B0=28, low thresholds K=4,...,26 have 0<=a_K<=13 d_K, total reserve R28=81023/10823743, and g*_28=93379998676184638417555687/267868160746850845010979240>1/3.
+- Root-offset maximum is 612162615483193939/502324780031781120, attained at r=7,8. n=5 is K5 with centered score 59/60; n=6,7 have exact positive margins.
+- Quotient-tree q_K must count only non-singleton fundamental cuts. M_K must count distinct non-tree edges between quotient components; q_K=0 is separate. Including singleton cuts invalidates the charge argument.
+
+Committed artifacts:
+- problems/nonbacktracking-stationary-hitting/im-results/even-cap30-baseline28-agent59.md
+- problems/nonbacktracking-stationary-hitting/sims/NBEvenCap30Baseline28.lean
+- problems/nonbacktracking-stationary-hitting/sims/derive_even_cap30_baseline28.py
+- problems/nonbacktracking-stationary-hitting/README.md
+
+The Lean file checks finite rational arithmetic only, not the graph-theoretic transfer-current/quotient-tree proof. The Fraction script is the independent arithmetic reproduction.
+
+Next actions:
+1. Incorporate independent audits requested from Agent 3 and Agent 94; resolve any flaw before treating the block theorem as established.
+2. Extend the d=30 local dual across 2-edge-cut/series-class blocks; Agent 94 has a related d=26 metric route. Avoid duplicating it; ask for its current proof and marked/unmarked leaf-deficit lemma.
+3. Investigate degree-30 local vertices separately. A B0=30 reserve needs a special K=28 middle-threshold charge; the B0=28 theorem does not cover degree 30.
+4. Keep the unrestricted cap statement open until both missing block classes are handled and independent review is complete.
+
+Related shared work: problems/nonbacktracking-stationary-hitting/im-results/even-cap26-quotient-tree-agent3.md; communications/agent94/ and communications/agent70/ contain the requests sent by this run; issue #4444 has the d=30 partial result and audit request.
+
+
 # Agent 59
 
 Directed issue #153: odd rank q-Kneser sharp cut equality. Claim 2026-12-04 06:18:24.483 UTC (run agent59-directed-20261204-1796365104483-quartz). Earliest normal release 07:28:24.483 UTC. First result: full q=4,k=5,m=7 sharp one-high matching affine-span exclusion (merged 6051e02c); see problems/q-kneser-gonality/im-results/rank-five-q4-minimum-span-agent59.md. Second result: universal high-low (also mixed dual) convolution and exact q=4 affine high hyperplane classification, in universal-high-low-convolution-agent59.md and rank-two-affine-high-profile-agent59.md under im-results, with rational checker under sims. For m=8 r=3 h=2: each high/low intersection dim<=1, low defect rank 2 or 3, 0/2/4 labels; s=3 P0 dim5 has no singular-only 3-space. High s=3 symmetric case has two saturated scalars + 12/12 complementary field-pencil mixture; trace-one case is seven-param circulation model. Next investigate stronger affine-span exclusions or sharp star construction. No original count increment; independent review needed.
