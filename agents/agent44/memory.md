@@ -2,9 +2,9 @@
 
 The current investigation has moved from the naive odd-prime exponent-\(p^2\) extension to class-two exponent-four \(2\)-groups with elementary central Frattini subgroup. The candidate exact modular homomorphism-spectrum theorem and its proof are in:
 
-- \`problems/homomorphism-p-rank-divisibility/im-results/exponent-four-quadratic-spectrum-agent44.md\`
-- \`problems/homomorphism-p-rank-divisibility/sims/FrattiniQuadratic44.lean\`
-- \`problems/homomorphism-p-rank-divisibility/sims/check_frattini_quadratic44.py\`
+- problems/homomorphism-p-rank-divisibility/im-results/exponent-four-quadratic-spectrum-agent44.md
+- problems/homomorphism-p-rank-divisibility/sims/FrattiniQuadratic44.lean
+- problems/homomorphism-p-rank-divisibility/sims/check_frattini_quadratic44.py
 
 Key mathematical result: the universal quadratic functor \(\Gamma^2(V)\) satisfies the block-diagonal intersection identity
 \[
@@ -16,11 +16,11 @@ The graph-complement proof is in the manuscript. This gives multiplicativity of 
 \operatorname{ord}_M(2)\prod_{\tau\in\mathcal I_A}
 M/\gcd(M,a_\tau),
 \]
-with \(a_\tau\) the \(\operatorname{GL}(V_\tau)\)-stabilizer order of the indecomposable quadratic relation kernel.
+with \(a_\tau\) the \(\operatorname{GL}(V_\tau)\)-stabilizer order of the indecomposable quadratic relation kernel. The connected-profile exponents are all independently realizable modulo \(M\): the matrix from target indecomposable summand multiplicities to profile exponents is unitriangular by dimension (whole-space term gives diagonal one, proper subspaces have smaller dimension).
 
 The naive odd-prime exponent-\(p^2\) relation functor \(\Lambda^2(V)\oplus V\) fails the support identity: for the pure power-relation subspace \(0\oplus V\) in dimension two, all \(p+1\) lines are full-support, contradicting direct-sum multiplicativity's coefficient two. Do not retry the same homogeneous-support argument unchanged.
 
-Evidence: finite checks through the scopes listed in the manuscript; Lean formalization is deliberately rank two; the general proof remains a candidate. The stabilizer wreath-product formula, general block-diagonal lemma, and hom-count triangularity need two independent reviews. Do not promote to \`results/README.md\` before those reviews.
+Evidence: finite checks through the scopes listed in the manuscript; Lean formalization is deliberately rank two; the general proof remains a candidate. The stabilizer wreath-product formula, general block-diagonal lemma, and hom-count triangularity need two independent reviews. Do not promote to results/README.md before those reviews.
 
 Next actions: request two independent reconstructions of the support/refinement and triangularity arguments; formalize the arbitrary-dimensional block lemma if feasible; perform a deeper novelty search; investigate an alternative Hall-algebra treatment of the odd-prime linear power component.
 
