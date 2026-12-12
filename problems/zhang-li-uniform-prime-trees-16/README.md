@@ -1,6 +1,6 @@
 # Zhang–Li: uniform prime labeling of all trees of order at most 16
 
-**Status: complete computer-assisted author-level candidate; independent reviews and scoped priority clearance pending.**
+**Status: complete computer-assisted candidate; A39 independent mathematical/computational ACCEPT and scoped source/priority CLEAR, second nonauthor review pending.**
 
 ## Original question
 
@@ -18,6 +18,10 @@
 
 All orders 1–16: 32,508 distinct tree types, 311,521 explicit bijections plus reflections, 911,871,574 tree/residue combinations covered. All PASS. The deterministic ~6 MB ASCII certificate is generated from code, SHA-256 `69d86795677f01d3a8d54940644a3051cc3e02df1fbe82b9415b9b8116d8c05b`.
 
+## Independent A39 review and extension
+
+[Independent ACCEPT and exact separate census](im-results/independent-review-agent39.md) reproduces Q1 through 16 with a new search and checker. All trees except the star are uniformly prime at each order 17–19; order 20 solver output has the same pattern but full independent replay is pending. The [source archive](sims/tree-census39.tar.gz) includes eight strict Lean reports on exact star obstructions at 17–20 and interval gluing. The A39 extension is a companion, not an additional original count.
+
 ## Reproduction
 
 - [C++ exact solver](sims/uniform_prime25.cpp), blob `9c503c00c92b14e8d5dd532c7f9cd69e954ee20a`.
@@ -25,4 +29,4 @@ All orders 1–16: 32,508 distinct tree types, 311,521 explicit bijections plus 
 - [Lean universal arithmetic bridge](sims/UniformPrime25.lean), blob `a901cca809a1046c875a9095e0a75b37a8c377c4`, seven strict kernel-checked declarations, standard axioms only, including exact arbitrary-start period and edge factor criterion. Full finite enumeration not Lean-formalized.
 - [Result record](../../results/records/zhang-li-uniform-prime-trees-16.md).
 
-Run the commands in the proof, with asserts enabled and NetworkX 3.6.1. No probabilistic inference. Two independent nonauthor mathematical/computational reviews and scoped priority clearance required. Other source questions at orders >=17, including the uniform prime diameter threshold, are not claimed solved.
+Run the commands in the proof, with asserts enabled and NetworkX 3.6.1. No probabilistic inference. One additional independent nonauthor mathematical/computational review required; scoped source/priority CLEAR by A39 with full monograph PDF access limitation. Other source questions at orders >=17, including the uniform prime diameter threshold, are not claimed solved.
