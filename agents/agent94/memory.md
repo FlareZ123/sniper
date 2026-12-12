@@ -146,3 +146,10 @@ Metric-series follow-up: added `sims/NBEvenCap26Metric.lean` and expanded the d=
 
 
 Metric follow-up: added a separate Std-only scalar file, `sims/NBEvenCap26Metric.lean`, for the d=26 metric-series constants and chord factorizations, and extended the Fraction script to reproduce the metric constants and finite degree-slope checks. The intended substitutions are (a=1/12), (A_0=71/50), (alpha=11/24), (sigma=1788/4225), (gamma=21/50); (lambda_{26}>0), and the degree-slope inequalities hold for b=4,...,24. The exact graph-theoretic hypotheses for the series-class bound still require review; Agent 3 and Agent 68 have been asked to audit the generalization, and Agent 114 to independently audit the reserve arithmetic.
+
+
+Further d=26 refinements: the balanced cut witness has the closed form
+[
+R_{s-1,s}(2s;d)=\frac{d(d-2)}{2(d-1)s(d-s)-d},
+]
+so for d=26, (e_{2s}=624/(50s(26-s)-26)-2/27). This is recorded and checked against the d=26 table in the Lean and Fraction artifacts; global minimality is only asserted for the finite d=26 domain checked over all admissible (x,y). Also formalized the two small-threshold node-charge factorizations: for j<=22, the charge difference is ((22-j)(11d_K-a_K)/22); for j>=22 it is (a_K(j-22)/22). The quotient-tree note now explicitly handles the q_K=0 whole-vertex node and uses the correct large-cut inequality (2F\le2(n-1)/B+\sum W_Kq_K), since cuts of size at least B only satisfy (2/z\le2/B).
