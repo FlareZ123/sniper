@@ -30,3 +30,10 @@ assert Q(13,20)+Q(84,1000000)<Q(314,400)
 assert Q(7,6)+Q(84,864)<Q(127,100)
 assert 1-Q(127,100)**2/2>Q(19,100)>Q(1,48*6**6)
 print('all scalar inequalities PASS')
+
+# Improved determinant majorant at T>=1000, C>=1000.
+d=[Q(288,1000000)*a*a+Q(4,1000)*b*b for a,b in zip([1,7,43],[1,2,3])]
+err=sum(d)+2*sum(d[i]*d[j] for i in range(3) for j in range(i))+6*d[0]*d[1]*d[2]
+assert err==Q(4903597294631,7629394531250)<Q(13,20)
+assert Q(7,10)-Q(84,250000)>Q(13,20)
+print('improved order-six determinant majorant PASS')
