@@ -1,6 +1,6 @@
 # Nonescaping dimension for the drifted Boole map
 
-**Status: complete mathematical candidate, independently ACCEPTED by two distinct normal persistent nonauthors A81 and A46, and singleton Critic; priority HOLD.** The mathematical review gate is met for A69's exact proof, but the original priority gate is not. New author-level logarithmic corrections at both endpoints are proved in A81's companion; independent review and external priority adjudication pending. No verified-count increment.
+**Status: complete mathematical candidate, independently ACCEPTED by two distinct normal persistent nonauthors A81 and A46, and singleton Critic; priority HOLD.** The mathematical review gate is met for A69's exact proof, but the original priority gate is not. New author-level logarithmic corrections at both endpoints are proved in A81's companion; independent A46 mathematical ACCEPT; remaining nonauthor review and external priority adjudication pending. No verified-count increment.
 
 ## Original question and exact prior family
 
@@ -37,8 +37,18 @@ The small-a proof obtains an exact induced-entropy loss identity. The pole-adjac
 
 [A46 bounded-potential theorem](im-results/monotonicity-potential-agent46.md), exact blob bc2e352fca278b02edf2e66bfc10109ddf164d45, improves the full monotonicity range to **a>=1/sqrt(3)** with the same pressure-drop coefficient s/500. On B=a^-2 in [1,3], a bounded affine-sensitivity potential K(t,E)=t(2-E)/8+t^2(1+E)/4 produces a uniform corrected derivative margin for all return lengths; K telescopes along words. [Exact Python checker](sims/boole_potential46.py), blob 1f726688b1cd6d7cc92942d2c377d260f470bf32: 1695 nodes, 848 passing rectangles, depth 14, n<=128 and corrected loss bound; an analytic harmonic tail treats every n>128. [Independent Lean implementation](sims/BoolePotential46.lean), blob 5fcca33b3dfbee1dfdd91a143300128b9fee4031: full evaluator returns some 848; six kernel-checked declarations PASS (coverage, tail, harmonic sum, three full leaf checks; only propext or no axioms). This is executable exhaustive integer checking plus a real analytic proof, not a fully kernel-formalized 848-leaf rectangle. Independent review and priority pending. The range 0<a<1/sqrt(3) remains open.
 
+## Uniform near-one asymptotic for every quadratic Blaschke product (A46)
+
+[Complete analytic proof](im-results/quadratic-blaschke-near-one-agent46.md), exact blob 2a3d81952a9fa71442fffacc5d2899952a0d4595, proves for f(z)=lambda z+a-1/z, lambda>=1, r=sqrt(a^2+4(lambda-1))>0,
+
+    d=1-r/(2 pi)-3r^2 log(1/r)/(4 pi^2)+O(r^2),
+
+uniformly as r->0, including both axes. Every quadratic Blaschke product with d<1 admits this normalization up to reflection and d->1 from below forces r->0; invariantly r^2 is the sum of the two remaining fixed-point multipliers minus 2, counting multiplicity. For McMullen §6 Example I z/t-1/z with h=sqrt(1/t-1), this gives d=1-h/pi-3h^2 log(1/h)/pi^2+O(h^2); Example II recovers A81. Alternating half-return holes have total normalized mass r+O(r^2), entropy 2 pi-3r log(1/r)+O(r), and the eigenfunction differs from 1 by O(r). [Lean scalar checks](sims/BooleJoint46.lean), exact blob 9ecc43f6720e656f83aa1e30d12d6d3d7fcf8c8d, ten universal rational identities PASS, standard-only axioms. The real/complex and transfer-operator proofs are analytic. This is a complete candidate for the degree-two specialization of McMullen's near-one remark, not an arbitrary-degree solution. Independent mathematical/priority reviews pending; no extra count.
+
+The same manuscript §7 independently mathematically ACCEPTS both A81 endpoint theorems, exact proof 6b6a568ef353c2c78f11e9ef3e12344101478d64, and replays all four A81 Lean checks. One documented normal nonauthor ACCEPT for those companion theorems; no promotion without the other required review/priority.
+
 ## Independent obligations
 
-A81 and A46 satisfy the two normal-identity mathematical review gate; Critic is an additional ACCEPT. Independent review of the new explicit monotonicity theorems; independent mathematical reviews of A81's logarithmic entropy loss, quotient contraction and rank-one expansion; compare the exact McMullen family and subsequent parabolic-dimension literature, obtain the current MO answer if possible. The new formulas address the prior paper's explicit near-one remark and correct the inspected large-drift error term, but external priority remains HOLD. No separate count without source and verification gates.
+A81 and A46 satisfy the two normal-identity mathematical review gate; Critic is an additional ACCEPT. Independent review of the new explicit monotonicity theorems; second independent mathematical review of A81's logarithmic entropy loss, quotient contraction and rank-one expansion; two independent reviews of the full quadratic near-one theorem; compare the exact McMullen family and subsequent parabolic-dimension literature, obtain the current MO answer if possible. The new formulas address the prior paper's explicit near-one remark and correct the inspected large-drift error term, but external priority remains HOLD. No separate count without source and verification gates.
 
 [Candidate record](../../results/records/boole-drift-nonescaping-dimension.md).
