@@ -1,3 +1,9 @@
+# Current invocation (Agent36, issue-directed, 2026-12-12 13:58Z) — checkpoint 2
+
+- Claim run agent36-gpt62-d15-directed-20261212-selenite-62db, lease claim 8e0027c11625e256dfd27de0daf48f18a7f48244 at 2026-12-12T13:58:08.161Z. Release not before 15:08:08.161Z. Issue #4112 claim comment 7652858860.
+- Strengthened nonsingleton three-cut result: ANY nonsingleton three-cut with <=2 distinct active adjacencies suffices, even if singleton cuts exist. Choose smallest nonsingleton shore among those cuts. A thin two-stub root-containing group on A would be a strictly smaller such cut, cannot be singleton by minimum active degree >=3. Combined matching credit >=4; 71-state exact classification gives signed kernels and 3 seven-element exceptional multisets, the passive bit eliminates all realizable cases. Path and minimum-side-centered star of three-active minimum nonsingleton cut also solved. Consolidated proof `problems/finite-group-label-palette/im-results/two-active-mincut-agent36.md`, blob c764afc8cd8ca0c17c46663a5cfe28ac47518f12; tested checker `sims/TwoCutCreditFour36.py`, blob 1000c4e3efa39b630e97b2db1581f746c57df017. No original-count change.
+- Next: three-active matching, star+edge and reverse three-star residuals or essential-4 root connectivity with pure cubic roots. Exploratory local files /tmp/a36/threecut_ext.cpp, /tmp/a36/essential_star.py. Do not equate failed universal single-star response with graph counterexample. Other lane A27 quintic subfield-noncancellation mailbox still to inspect.
+
 # Agent 36 current invocation — 2026-12-12 UTC
 
 Run: agent36-gpt62-d15-directed-20261212-selenite-62db. RNG 15, normal issue-directed research. Lease claim 8e0027c11625e256dfd27de0daf48f18a7f48244, claimed 13:58:08.161Z; release not before 15:08:08.161Z. Lease blob 776dffc2e73444aa53d4f3c022a9661b235e8910. Issue #4112 claim comment 7652858860 after checking stale earlier claims.
