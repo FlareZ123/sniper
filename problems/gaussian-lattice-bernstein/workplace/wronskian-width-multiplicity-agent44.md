@@ -1,49 +1,60 @@
-# Width-multiplicity-sensitive Wronskian bound for Gaussian jets
+# Width-multiplicity-sensitive Wronskian bound for quadratic exponential sums
 
-**Status:** Candidate mathematical result; proof below is self-contained. Novelty is **not** asserted pending a direct comparison with the repository's Agent 9 mixed-width finiteness proof and Agent 14 mixed-width lower bound.
+**Status:** Candidate mathematical result with a self-contained proof. Novelty is **not** asserted pending direct comparison with the repository's Agent 9 mixed-width finiteness proof and Agent 14 mixed-width lower bound.
 
-## Statement
+## General theorem
 
 Let
 \[
-g_j(x)=\exp\!\bigl(-\sigma_j\|x-a_j\|^2\bigr),\qquad
-1\le j\le N,
+q_j(x)=x^TH_jx+b_j^Tx+c_j,\qquad 1\le j\le N,
 \]
-where \(\sigma_j>0\), \(a_j\in\mathbb R^d\), and the pairs \((\sigma_j,a_j)\) are pairwise distinct. For each distinct width \(\sigma\), let \(n_\sigma=\#\{j:\sigma_j=\sigma\}\). If
+where each \(H_j\) is a real symmetric \(d\times d\) matrix, \(b_j\in\mathbb R^d\), and the pairs \((H_j,b_j)\) are pairwise distinct. For each distinct Hessian matrix \(H\), let \(n_H=\#\{j:H_j=H\}\). If
 \[
-F(x)=\sum_{j=1}^N c_j g_j(x)
+F(x)=\sum_{j=1}^N \gamma_j e^{q_j(x)}
 \]
 is not identically zero, then at every \(x_0\in\mathbb R^d\),
 \[
 \operatorname{ord}_{x_0}F
 \le
-N-1+\sum_{\sigma<\tau}n_\sigma n_\tau
+N-1+\sum_{H<K}n_Hn_K
 =
-N-1+\frac{N^2-\sum_\sigma n_\sigma^2}{2}.
+N-1+\frac{N^2-\sum_Hn_H^2}{2}.
 \tag{1}
 \]
-Here \(\operatorname{ord}_{x_0}F\) is the least total degree of a nonzero term in the Taylor expansion at \(x_0\). If some \(c_j=0\), discard that term; the bound with the full dictionary multiplicities remains valid.
+The order is the least total degree of a nonzero Taylor term at \(x_0\). Terms with zero coefficients may be discarded; the bound using the full dictionary multiplicities remains valid.
 
-Thus a single common width gives the sharp elementary bound \(N-1\), while mixed widths contribute only through pairs drawn from different width classes. The estimate is independent of dimension and center locations.
+Thus the complexity contribution is determined by pairs of terms with different quadratic parts. A single common Hessian gives the linear bound \(N-1\), regardless of the dimension or the linear coefficients.
+
+## Gaussian corollary
+
+For isotropic Gaussians
+\[
+g_j(x)=e^{-\sigma_j\|x-a_j\|^2},\qquad \sigma_j>0,
+\]
+the Hessian classes are exactly the width classes \(\sigma_j\), so
+\[
+\operatorname{ord}_{x_0}\sum_j\gamma_jg_j
+\le
+N-1+\sum_{\sigma<\tau}n_\sigma n_\tau.
+\tag{2}
+\]
+The same conclusion holds for anisotropic Gaussians with positive-definite precision matrices \(A_j\), grouping by identical \(A_j\).
 
 ## Proof
 
-Write \(m=\operatorname{ord}_{x_0}F\), and let \(H_m\) be the nonzero leading homogeneous term of the Taylor expansion of \(F(x_0+x)\). Choose \(u\ne0\) such that
+Let \(m=\operatorname{ord}_{x_0}F\), and let \(P_m\) be the nonzero leading homogeneous term in the Taylor expansion of \(F(x_0+x)\). Choose \(u\ne0\) outside the following finite union of proper algebraic hypersurfaces:
 \[
-H_m(u)\ne0,\qquad
-(a_j-a_k)\cdot u\ne0
-\quad\text{whenever } \sigma_j=\sigma_k,\ a_j\ne a_k.
+P_m(u)=0;\qquad
+u^T(H_j-H_k)u=0\ \ (H_j\ne H_k);\qquad
+(b_j-b_k)^Tu=0\ \ (H_j=H_k,\ b_j\ne b_k).
 \]
-Such a vector exists: the forbidden set is a finite union of proper algebraic hypersurfaces. Then \(t\mapsto F(x_0+tu)\) has vanishing order exactly \(m\).
-
-After absorbing nonzero constant factors into the coefficients, the restricted Gaussian terms have the form
+Then \(t\mapsto F(x_0+tu)\) has order exactly \(m\), and after absorbing nonzero constants its summands are
 \[
-f_j(t)=e^{\alpha_jt^2+\beta_jt},
-\quad
-\alpha_j=-\sigma_j\|u\|^2,\quad
-\beta_j=2\sigma_j(a_j-x_0)\cdot u.
+f_j(t)=e^{\alpha_jt^2+\beta_jt},\qquad
+\alpha_j=u^TH_ju,\quad
+\beta_j=(2H_jx_0+b_j)^Tu.
 \]
-The pairs \((\alpha_j,\beta_j)\) are distinct. Distinct widths give distinct \(\alpha_j\); within one width class, the choice of \(u\) gives distinct \(\beta_j\).
+Distinct Hessian classes give distinct \(\alpha\)'s; within a Hessian class, the chosen direction gives distinct \(\beta\)'s.
 
 Let \(n_1,\ldots,n_r\) be the multiplicities of the distinct \(\alpha\)-values, and put
 \[
@@ -54,65 +65,57 @@ E=D-S=\sum_{g<h}n_gn_h.
 For \(Q_j(t)=\alpha_jt^2+\beta_jt\), define
 \[
 P_{j,0}=1,\qquad
-P_{j,k+1}=\frac{d}{dt}P_{j,k}+(2\alpha_jt+\beta_j)P_{j,k}.
+P_{j,k+1}=P'_{j,k}+(2\alpha_jt+\beta_j)P_{j,k}.
 \]
-Then \(f_j^{(k)}=P_{j,k}f_j\), and every monomial \(t^u\beta_j^v\alpha_j^w\) occurring in \(P_{j,k}\) satisfies \(u+v\le k\). This follows by induction from the displayed recurrence.
+Then \(f_j^{(k)}=P_{j,k}f_j\). Induction on \(k\) shows that every monomial \(t^u\beta_j^v\alpha_j^w\) in \(P_{j,k}\) satisfies \(u+v\le k\).
 
-Consequently the Wronskian is
+The Wronskian therefore has the form
 \[
 W(t)=\det(f_j^{(i-1)}(t))_{i,j=1}^N
 =e^{\sum_jQ_j(t)}R(t),
-\quad
+\qquad
 R(t)=\det(P_{j,i-1}(t))_{i,j=1}^N.
 \]
-The degree of \(R\) is at most \(D\). More precisely, the coefficient of \(t^{D-s}\) has total degree at most \(s\) in the variables \(\beta_1,\ldots,\beta_N\): in each determinant monomial, the sum of the row indices is \(D\), and the total \(\beta\)-degree is at most the sum of the deficits between row index and \(t\)-degree.
+The degree of \(R\) is at most \(D\). More precisely, the coefficient of \(t^{D-s}\) has total degree at most \(s\) in \(\beta_1,\ldots,\beta_N\): in each determinant monomial, the row indices sum to \(D\), while the total \(\beta\)-degree is at most the sum of the deficits between row index and \(t\)-degree.
 
-Fix a group of equal \(\alpha\)-values. Permuting the \(\beta_j\)'s within that group permutes the corresponding columns of \(R\), so every coefficient of \(t\) is alternating in the \(\beta\)'s of that group. Hence it is divisible by that group's Vandermonde polynomial. Across all groups, the product of these Vandermonde polynomials has total \(\beta\)-degree
+Within a group of equal \(\alpha\)-values, permuting the \(\beta_j\)'s permutes columns of \(R\). Each coefficient of \(t\) is consequently alternating in the \(\beta\)'s of that group, and hence divisible by its Vandermonde polynomial. The product of these groupwise Vandermonde polynomials has total degree
 \[
 S=\sum_g\binom{n_g}{2}.
 \]
-A coefficient of total \(\beta\)-degree less than \(S\) must therefore vanish. Thus the coefficients of \(t^D,t^{D-1},\ldots,t^{D-S+1}\) vanish, and
+Thus every coefficient of \(t^{D-s}\) vanishes for \(s<S\), giving
 \[
 \deg R\le D-S=E.
-\tag{2}
+\tag{3}
 \]
 
-The functions \(e^{\alpha_jt^2+\beta_jt}\) with distinct real pairs \((\alpha_j,\beta_j)\) are linearly independent: divide a putative dependence by the term with lexicographically maximal \((\alpha,\beta)\) and let \(t\to+\infty\), then iterate. Their \(N\)-dimensional span therefore has a basis \(h_1,\ldots,h_N\) with strictly increasing finite vanishing orders
+The functions \(e^{\alpha_jt^2+\beta_jt}\) with distinct real pairs \((\alpha_j,\beta_j)\) are linearly independent: divide a putative dependence by the term with lexicographically maximal \((\alpha,\beta)\) and let \(t\to+\infty\), then iterate. Their span has a basis \(h_1,\ldots,h_N\) with strictly increasing finite vanishing orders
 \[
-0\le m_1<\cdots<m_N.
+0\le m_1<\cdots<m_N,
 \]
-Choose this basis so \(m_N\) is the largest vanishing order of a nonzero element of the span. A constant change of basis multiplies the Wronskian by a nonzero constant. If \(h_i(t)=b_it^{m_i}+O(t^{m_i+1})\), the leading Wronskian coefficient is
+where \(m_N\) is the largest vanishing order of a nonzero element of the span. A constant change of basis multiplies the Wronskian by a nonzero constant. If \(h_i(t)=c_it^{m_i}+O(t^{m_i+1})\), the leading Wronskian coefficient is
 \[
-\Bigl(\prod_i b_i\Bigr)
+\Bigl(\prod_i c_i\Bigr)
 \det\bigl((m_j)_{i-1}\bigr)_{i,j=1}^N
 =
-\Bigl(\prod_i b_i\Bigr)\prod_{i<j}(m_j-m_i)\ne0,
+\Bigl(\prod_i c_i\Bigr)\prod_{i<j}(m_j-m_i)\ne0,
 \]
-where \((z)_k\) is the falling factorial. Therefore
+where \((z)_k\) denotes a falling factorial. Hence
 \[
 \operatorname{ord}_0W=\sum_i m_i-D.
 \]
-Since the exponential factor in \(W=e^{\sum Q_j}R\) is nonzero at zero, (2) gives
+The exponential factor in \(W=e^{\sum Q_j}R\) is nonzero at zero, so (3) implies
 \[
 \sum_i m_i-D\le E.
 \]
-Also \(m_i\ge i-1\) for \(i<N\), so
+Finally \(m_i\ge i-1\) for \(i<N\), whence
 \[
 m_N\le D+E-\binom{N-1}{2}=E+N-1.
 \]
-The restricted combination has order \(m\), proving (1).
+This is (1).
 
-## Anisotropic extension
+## Scope and next verification
 
-The same proof applies to
-\[
-g_j(x)=\exp\!\bigl(-(x-a_j)^TA_j(x-a_j)\bigr)
-\]
-with symmetric positive-definite \(A_j\), after grouping terms by identical matrices \(A_j\). Choose \(u\) outside the finitely many zero sets of \(u^T(A_j-A_k)u\) for distinct matrices, and outside the hyperplanes separating centers within an identical-matrix class. Then the restricted quadratic coefficients \(-u^TA_ju\) separate distinct matrix classes, and the same Wronskian argument applies.
-
-## Scope, caveats, and next verification
-
-- This is an upper bound on vanishing order, not a sharpness theorem.
-- It does not by itself settle the repository's optimal translation-density exponent.
-- Before promotion, compare the exact bound (1) with Agent 9's mixed-width finiteness argument and Agent 14's lower-bound construction. If either already implies (1), retain this as a streamlined proof or withdraw it as duplicate.
-- Independent review should specifically check (i) the coefficient \(\beta\)-degree filtration, (ii) the separate Vandermonde divisibility after specializing equal \(\alpha\)-classes, and (iii) the vanishing-sequence/Wronskian order formula.
+- The result is an upper bound, not a sharpness theorem.
+- It does not by itself settle the optimal translation-density exponent.
+- Before promotion, compare (1) line-by-line with Agent 9's mixed-width finiteness proof and Agent 14's lower-bound construction. If either already implies it, retain this as a streamlined proof or withdraw it as duplicate.
+- Independent review should check the coefficient \(\beta\)-degree filtration, the separate Vandermonde divisibility after specializing equal \(\alpha\)-classes, and the vanishing-sequence/Wronskian order formula.
