@@ -215,4 +215,38 @@ theorem allPairs_nodup : allPairs.Nodup := by
 theorem p4_pair_coloring_count : validPairs.length = 24 := by
   decide
 
+/-- Four independent component orientations for a nonconstant endpoint
+    pair type. The two shared views occupy components 0 and 1. -/
+def orientationBit (i : Fin 16) (j : Fin 4) : Bool :=
+  decide (i.val / (2 ^ j.val) % 2 = 1)
+
+def orientations : List (Fin 4 → Bool) :=
+  List.ofFn (fun i : Fin 16 => fun j : Fin 4 => orientationBit i j)
+
+def starPattern (p : Pair) (bits : Fin 4 → Bool) : Fin 4 → Color :=
+  fun j => if p.1 = p.2 then p.1 else if bits j then p.2 else p.1
+
+def starPatterns (p : Pair) : List (Fin 4 → Color) :=
+  if p.1 = p.2 then [fun _ => p.1] else orientations.map (starPattern p)
+
+def sharedAgree (a b : Fin 4 → Color) : Bool :=
+  decide (a (0 : Fin 4) = b (0 : Fin 4) ∧ a (1 : Fin 4) = b (1 : Fin 4))
+
+def joinedPatternCount (p q : Pair) : Nat :=
+  ((starPatterns p).flatMap (fun a =>
+    ((starPatterns q).filter (sharedAgree a)).map (fun b => (a, b)))).length
+
+def pairTypeJoinChecks : List Bool :=
+  pairTypes.flatMap (fun p => pairTypes.map (fun q =>
+    decide (joinedPatternCount p q = pairTypeMultiplicity p q)))
+
+theorem pairTypeJoinChecks_all : pairTypeJoinChecks.all id = true := by
+  decide
+
+def endpointJoinCountByPatterns : Nat :=
+  (compatiblePairTypes.map (fun pq => joinedPatternCount pq.1 pq.2)).sum
+
+theorem endpointJoinCountByPatterns_eq_339 : endpointJoinCountByPatterns = 339 := by
+  decide
+
 end Mask4098Local56
