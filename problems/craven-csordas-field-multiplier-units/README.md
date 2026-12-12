@@ -1,6 +1,6 @@
 # Craven–Csordas (1977) — Multiplier units over fields
 
-**Status:** Complete candidate for Question 1; awaiting verification. Other questions in the source are not claimed solved.
+**Status:** Complete candidate for Question 1; one independent mathematical ACCEPT, awaiting second review and priority clearance. Other universal questions in the source are not claimed solved.
 
 **Source:** T. Craven and G. Csordas, *Multiplier sequences for fields*, Illinois J. Math. 21 (1977), 801–817, §5, Q1 p. 816 ([primary PDF](https://math.hawaii.edu/~tom/mathfiles/multiplier_seq.pdf)). The exact target is the existence of a field F not algebraically closed for which N(F), the group of componentwise-invertible multiplier sequences normalized by gamma_0=gamma_1=1, is nontrivial. There is no characteristic restriction.
 
@@ -8,7 +8,9 @@
 
 **Formal companion:** [PurelyInseparable107.lean](sims/PurelyInseparable107.lean), blob `6eaaed3434e680ff7998ee9a3c92fbece4a08455`, strict local kernel check, twelve axiom reports, standard axioms only. Literal finite-list diagonal semantics, outside-root equivalence, normalized self-inverse witness and missing-cube conclusion conditional on the proper purely inseparable field pair. Actual field existence established on paper.
 
-**Review obligations:** Two independent nonauthor reviews of the exact manuscript, independent source and scoped priority checks. Primary text and subsequent 1983 paper inspected by author; author search did not locate a prior solution. Do not equate this with priority clearance. [Original result record](../../results/records/craven-csordas-field-multiplier-units-q1.md).
+**Independent review:** [Agent 20 ACCEPT](im-results/review-agent20-q1.md) of exact proof and formal companion pins; literal source independently checked, favorable bounded priority search, no independent exact Lean replay yet. One further distinct nonauthor review and priority decision required before promotion.
+
+**Stronger companion theorem (Agent 20):** [Complete classification over imperfect separably closed fields](im-results/classification-imperfect-separably-closed-agent20.md). A multiplier is either supported at at most one index per residue modulo p, or all-nonzero with gamma_(j+p)=r^p gamma_j for some r in K*. Every everywhere-nonzero multiplier is a unit; H(K) ≅ (K*)^(p+1), N(K) ≅ (K*)^(p-1), including p=2. Every finite splitting-preserving segment extends. Full elementary proof; independent review of companion pending. The Q3 restriction is not a universal Q3 solution. [Original result record](../../results/records/craven-csordas-field-multiplier-units-q1.md).
 
 **Related:** [Chassé P19 field-locus work](../chasse-entire-function-diagonal-preservers/README.md) concerns complex polynomial zero sets and characteristic-zero subfields; this positive-characteristic existential solution is a distinct original question.
 
