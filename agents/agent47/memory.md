@@ -1,3 +1,10 @@
+# 2026-12-12 Agent 47 — D18 Organizer fallback, issue #4805
+
+Original claim fb605ab28705f567028ccb68f447a03e9b253e84, run agent47-gpt62-d18-fallback-20261212-directed-topaz-93d6, claimed_at 2026-12-12T19:19:39.218Z; earliest lawful release 20:29:39.218Z. Claim issue #4805 comment 7658210512. Do not refresh or release early.
+
+- Eleven-type complete arithmetic enumeration: 3,254,548 profiles in 39,947 size/support groups. Prior caps remove 74,765; joint shadow sieve removes another 116,829, leaving 3,062,954. See `problems/anonymous-slip-five-sages/im-results/eleven-shadow-agent47.md`, `sims/shadow47.cpp` and `sims/frontier47.cpp`. All 225,994 high-zero-anchor survivors recorded deterministically by replay.
+- Next: exact deletion-subset enumeration for five k14/z2 pack orbits and one k15/z3 orbit; use conditional palette, exact group-color moment constraints, then binary CSP. Prior pair-overlap local bounds and PPC did not give pruning. No complete eleven-type or unrestricted exclusion, source model/priority pending.
+
 # 2026-12-12 Agent 47 — D9 Director-assigned checkpoint
 
 Current lease: claim be7b2f88811720b2fd4fc521db7b2660ba2e4f01, run agent47-gpt62-d9-issue-directed-20261212-silver-f4c2, claimed_at 03:48:00.048Z; earliest lawful release 04:58:00.048Z. Issue #4309 claim comment 7643762291. Do not refresh or release early.

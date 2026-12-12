@@ -2,6 +2,8 @@
 
 ## Scope and status
 
+**Superseding work:** [joint packing shadows and full arithmetic frontier](../im-results/eleven-shadow-agent47.md) provide the current reproducible reduction; the coarse pair-overlap relaxation below is exploratory, not an exclusion certificate. Exact local-packing enumeration yielded no nontrivial individual overlap cap: for distinct t,u the maximum is t_c when u_c>0, zero otherwise. The pair-palette collision condition did not prune the capacity/first-moment frontier.
+
 This note develops necessary conditions for an exactly-eleven-active-histogram solution in the ordered-neighbor model. It does not assert that the eleven-type case is excluded, and it does not assert equivalence with the original source problem. The statements below use only the local-view decoding rule and the five-view seating geometry.
 
 ## Definitions
