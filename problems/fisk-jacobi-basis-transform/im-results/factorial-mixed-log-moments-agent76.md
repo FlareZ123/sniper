@@ -51,9 +51,45 @@ This contradicts BMV. In fact T fails already through degree N=50000:
       -300212851885237564575175228159635060915377499099511 /
        11535644531250000000000000000000000000000000000000000000000 < 0.
 
-The finite symbol and Helton-Vinnikov implication establish existence of an actual real-rooted input of degree at most 50000 with nonreal output roots; this low mixed coefficient test does not identify that input or claim minimum failure degree. We do not claim the pair passes every earlier all-order test.
+The finite symbol and Helton-Vinnikov implication establish existence of an actual real-rooted input of degree at most 50000 with nonreal output roots; this low mixed coefficient test alone does not identify the input or claim minimum failure degree; the subsequent Section 4 supplies an explicit witness. We do not claim the pair passes every earlier all-order test.
 
-## 4. Exact reproducibility
+## 4. Explicit repeated-root counterexamples, axiom-free arithmetic
+
+The preceding mixed trace obstruction admits a direct polynomial witness, and a second rational pair fails the elementary two-transverse test at smaller degree. Take
+
+    (a,b,N,U,V) = (21/25,61/50,50000,-11233/10000,-18172/10000)
+    or           (22/25,1149/1000,1000,-12095/10000,-17049/10000).
+
+For the second pair alpha=-3/25, beta=149/1000, the elementary ell_(3,2)=-1112263526413/6000000000000000<0, and both single-transverse Hankel/shifted tests through size 4 and the square-trace/product bounds pass (exact rational checker below).
+
+For either tuple put r=V-U and x_0=(U+V)/r. The input p(t)=(1+(r/N)t)^N has a single repeated real root. By the Jacobi binomial identity, its image is Q(x)=H_N(r(x-1)/(2N),r(x+1)/(2N),1). Write F(U,V)=H_N(U/N,V/N,1) and D_+=partial_U+partial_V. Then at x_0 the Laguerre inequality is
+
+    Q'(x_0)^2-Q(x_0) Q''(x_0)
+       = (r/2)^2 [(D_+ F)^2 - F D_+² F].
+
+We bound the three F jets rigorously using only total degrees <=20, despite N being large. Let S=(N D H)^20 (20!)^4, with D=1000, H=10000, a=A/D,b=B/D,U=u/H,V=v/H. The integer coefficient before u^j v^k at n=j+k<=20 in the scaled truncated F is
+
+    (N falling n) * prod_(l=j)^(n-1)(A+D l) * prod_(l=k)^(n-1)(B+D l)
+      * (N D H)^(20-n) * (20!/n!)² * (20!/j!) * (20!/k!).
+
+The truncated D_+ derivatives multiply by H^h and differentiate the numerator powers u^j v^k in the direction (1,1). This is exactly the integer jet in [JacobiWitness76.lean](../sims/JacobiWitness76.lean). Divisions of factorials are exact.
+
+The omitted tail of each jet of order h=0,1,2 has modulus <10^(-14). Indeed 0<a,b<2, 1<|U|,|V|<2 for both tuples. The rising ratios give each positive unscaled coefficient at n=j+k bounded by (n+1)^2/(j!² k!²), since (a)_n/(a)_j <= (n+1)!/(j+1)! and analogously for b, and N falling n / N^n<=1. Taking powers |U|^j |V|^k<=2^n, summing over j,k and differentiating h times introduces at most n² because both argument magnitudes exceed 1. Thus the tail layer n>=21 of any jet is bounded by
+
+    M_n = n²(n+1)² 8^n/(n!)².
+
+Here sum binom(n,j)^2=binom(2n,n)<=4^n. The ratio M_(n+1)/M_n=8(n+2)²/[n²(n+1)²]<1/2 for n>=21 (e.g. (n+2)/(n+1)<2, so ratio <32/n²). The tail is at most 2M_21<10^(-14), the last exact integer inequality kernel-checked.
+
+For tuple 1 the axiom-free arithmetic gives truncated F>1/200000, |D_+ F|<1/20000, D_+² F>3/8. Hence full F>1/250000, |D_+ F|<1/10000, D_+² F>1/3, and its Laguerre difference is <1/10^8-1/750000<0. For tuple 2 the truncated bounds are F>1/8000, |D_+ F|<1/2000, D_+² F>3/8; thus full F>1/10000, |D_+ F|<1/1000, D_+² F>1/3 and the difference is <1/10^6-1/30000<0. The ordinary Laguerre inequality holds for all real-rooted polynomials by logarithmic differentiation and continuity at roots, so these strict violations prove that the following actual inputs have nonreal outputs:
+
+    alpha=-4/25, beta=11/50:
+      p(t)=(1-6939 t/500000000)^50000, x_0=29405/6939.
+    alpha=-3/25, beta=149/1000:
+      p(t)=(1-2477 t/5000000)^1000, x_0=14572/2477.
+
+Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a ran with --error=hasSorry -DwarningAsError=true; all three declarations witness1, witness2, tail_bound have **no axioms**. The formula correspondence and analytic tail bound above are prose proofs. The actual input certificates do not require BMV or Helton-Vinnikov; those give additional structural obstructions. Neither witness degree is claimed minimal.
+
+## 5. Exact reproducibility
 
 Run the standard-library fraction arithmetic [checker](../sims/jacobi_mixed_log76.py). For g_(j,k) the signed coefficients of G(-U,-V) (or scaled finite symbol), g_(0,0)=1, use G times the derivative of L=-log G equal to minus the derivative of G, giving
 
