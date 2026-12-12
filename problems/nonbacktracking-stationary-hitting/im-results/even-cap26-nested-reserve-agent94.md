@@ -195,6 +195,46 @@ For the UST star-leaf term, the transfer-current matrix restricted to the \(b\)-
 \]
 by AM-GM on the remaining eigenvalues. The d=18 star-leaf lemma weights this probability by \(2/b-2/B\), producing \(L_b\). Agent 3 has been asked to audit that lemma's exact hypotheses and its d=26 substitution; until that review confirms the coefficient and all matrix conventions, this part remains an explicit proof obligation.
 
+## Metric series-class constants for the d=26 extension
+
+The d=18 metric decomposition uses a two-terminal resistance floor \(a\), a unit-edge leverage baseline \(A_0\), and the series-class constants \(\alpha,\sigma,\gamma\). Under the d=26 / maximum-degree-24 terminal bounds, the corresponding substitutions are
+\[
+a=\frac1{12},\quad A_0=\frac32-\frac2{25}=\frac{71}{50},
+\quad \alpha=\frac12-\frac a2=\frac{11}{24},
+\]
+\[
+\sigma=\frac{A_0}{1+a}-\alpha-\frac1{2(1+a)^2}
+-\frac{a^2}{2(1+a)}=\frac{1788}{4225},
+\qquad \gamma=A_0-1=\frac{21}{50}.
+\]
+The two chord inequalities used in the series-class argument have transparent factorizations. For a unit chord,
+\[
+A_0x-\frac12-f_1(x)=x\left(\frac{23}{25}-x\right)\ge0
+\quad(0\le x\le23/25).
+\]
+For a nonunit chord of integer length \(\ell\ge2\),
+\[
+A_0x-\frac12-f_\ell(x)-\gamma x
+=\frac{1-x^2}{2}+\frac{\ell-2}{2}
+\left(1-x+\frac{x^2}{\ell}\right)\ge0
+\quad(0\le x\le1),
+\]
+where \(f_\ell(x)=x^2/\ell-\ell(1-x)/2\). The right-hand side is manifestly nonnegative.
+
+Put \(\beta_b=1/2-2/b\), \(s_b=3h_b-C_b\), and
+\[
+\lambda_{26}=\frac{s_4+\beta_4-s_{24}-\beta_{24}}{10}.
+\]
+The exact checks establish \(\lambda_{26}>0\) and
+\[
+s_b+\beta_b\ge s_{24}+\beta_{24}
++\lambda_{26}(12-b/2)
+\quad(b=4,6,\ldots,24).
+\]
+The associated constants \(K_0=3-A_0-3\,\mathrm{rootMax}\) and
+\(K_1=K_0+\alpha+\sigma\) are both negative. These checks are recorded in
+sims/NBEvenCap26Metric.lean. They support, but do not by themselves prove, the metric series-class composition: the hypotheses connecting a particular 2-edge-cut piece to the terminal-resistance and unit-chord bounds must still be established in the graph argument.
+
 ## Consequence if the d=26 reserve lemma is completed
 
 The d=18 nested-reserve proof uses the transfer-current identity
