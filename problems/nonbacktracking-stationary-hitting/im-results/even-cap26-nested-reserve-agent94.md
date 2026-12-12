@@ -68,7 +68,12 @@ R_{\min}(2s)=\frac{624}{50s(26-s)-26},\qquad
 e_{2s}=\frac{624}{50s(26-s)-26}-\frac2{27}
 \quad(2\le s\le12).
 \]
-This gives a compact closed form for the entire table.
+This gives a compact closed form for the entire table. More generally, for an even cap parameter \(d\) and cut size \(z=2s\), the same balanced witness \((x,y)=(s-1,s)\) has
+\[
+R_{s-1,s}(2s;d)=
+\frac{d(d-2)}{2(d-1)s(d-s)-d}.
+\]
+This is a general-d candidate floor; only the d=26 global-minimum assertion over all admissible \((x,y)\) is certified here.
 
 The Lean theorem electrical_floor checks the lower bound for every admissible integer pair \((x,y)\), sharp_cut_witnesses checks equality at the displayed minimizers, and cut_floor_closed_form checks the closed form against the table. This is a finite Schur-complement calculation, not a graph enumeration.
 
