@@ -24,12 +24,17 @@ function parseProblemDirectoryCoverage(markdown, entries) {
     if(!rows.has(slug))rows.set(slug,[]);
     rows.get(slug).push(i+1);
   }
+  // Supporting aliases may be in the preamble (current table-at-EOF
+  // layout) or in the historical footer. Parse rows first so either
+  // location can refer to an already registered dossier.
+  const tableEnd=i;
   let support=false,fence=null;
-  for(;i<lines.length;i++){
+  for(i=0;i<lines.length;i++){
+    if(i===heads[0]){i=tableEnd-1;support=false;fence=null;continue;}
     const s=lines[i],marker=s.match(/^ {0,3}(`{3,}|~{3,})/);
     if(fence){if(marker&&marker[1][0]===fence[0]&&marker[1].length>=fence.length&&!s.slice(marker[0].length).trim())fence=null;continue;}
     if(marker){fence=marker[1];continue;}
-    if(s.startsWith("|"))detached.push({line:i+1,reason:"pipe line after canonical table"});
+    if(i>=tableEnd&&s.startsWith("|"))detached.push({line:i+1,reason:"pipe line after canonical table"});
     if(/^#{1,2}(?:\s|$)/.test(s)){support=s==="## Supporting directories for already registered questions";continue;}
     if(!support||!s.startsWith("- "))continue;
     const link=/^- \[[^\]]+\]\(([^()\s]+)\)/.exec(s), slug=link&&slugOf(link[1]);
@@ -87,6 +92,17 @@ async function testProblemDirectoryCoverage(){
   const parsed=parseProblemDirectoryCoverage(md,entries);
   assert(parsed.counts["multiple-rows"]===1&&parsed.counts.registered===1&&parsed.counts["support-reference"]===1&&parsed.counts["portfolio-only"]===1&&parsed.counts.unlisted===1001,"coverage counts");
   assert(parsed.malformed.length===1&&parsed.detached.length===1&&parsed.aliasIssues.length===1,"structure diagnostics");
+  const aliasHeading="## Supporting directories for already registered questions";
+  const aliasAt=md.indexOf(aliasHeading);
+  const preamble=md.slice(aliasAt)+"\n\n## Unfinished-work table\n\n"+md.slice(0,aliasAt);
+  const migrated=parseProblemDirectoryCoverage(preamble,entries);
+  assert(JSON.stringify(migrated.counts)===JSON.stringify(parsed.counts)&&migrated.malformed.length===1&&migrated.detached.length===1&&migrated.aliasIssues.length===1,"preamble aliases and historical detached diagnostics");
+  assert(migrated.records.find(r=>r.slug==="support").alias.canonicalSlug==="a","preamble alias canonical target");
+  const clean=aliasHeading+"\n- [Support](support/README.md) points to [A](a/README.md).\n\n## Unfinished-work table\n\n| Problem | Status | Current result / next obligation |\n|---|---|---|\n| [A](a/README.md) | active | ok |\n";
+  const appended=parseProblemDirectoryCoverage(clean+"| [B](b/README.md) | active | ok |\n",entries);
+  assert(appended.parsedRows===2&&appended.detached.length===0&&appended.counts["support-reference"]===1,"table-at-EOF direct insertion remains contiguous");
+  const fenced=clean.replace(aliasHeading,"```md\n"+aliasHeading).replace("\n\n## Unfinished-work table","\n```\n\n## Unfinished-work table");
+  assert(parseProblemDirectoryCoverage(fenced,entries).counts["support-reference"]===0,"fenced preamble aliases ignored");
   let truncated=false,wrongBlob=false;
   const client={mcp__GitHub__fetch:async({url})=>({result:{content:JSON.stringify(url.endsWith("/main")?{object:{sha:rev}}:url.endsWith("/commits/"+rev)?{sha:rev,tree:{sha:root}}:url.endsWith("/trees/"+root)?{sha:root,truncated:false,tree:[tree("problems",3)]}:{sha:prob,truncated,tree:entries})}})};
   const factory=(_client,options)=>{assert(options.transport==="blob-first","coverage must support pinned range fallback");return {mcp__GitHub__fetch_file:async()=>({result:{content:md,encoding:"utf-8",sha:wrongBlob?sh(99):blob}})};};
@@ -98,7 +114,7 @@ async function testProblemDirectoryCoverage(){
   assert(await rejects(()=>problemDirectoryCoverage({offset:1},client,factory)),"unpinned later page accepted");
   wrongBlob=true;assert(await rejects(()=>problemDirectoryCoverage({},client,factory)),"mismatched blob accepted");wrongBlob=false;
   truncated=true;assert(await rejects(()=>problemDirectoryCoverage({},client,factory)),"truncated tree accepted");
-  return "PASS: escaped pipes, multiple rows, aliases, malformed/detached rows, missing directories, >1000 entries, immutable pagination, blob mismatch and truncated-tree rejection";
+  return "PASS: escaped pipes, multiple rows, preamble/footer aliases, table-at-EOF insertion, fenced aliases, malformed/detached rows, missing directories, >1000 entries, immutable pagination, blob mismatch and truncated-tree rejection";
 }
 
 if(typeof module!=="undefined"){module.exports={parseProblemDirectoryCoverage,problemDirectoryCoverage,testProblemDirectoryCoverage};if(require.main===module)testProblemDirectoryCoverage().then(console.log).catch(e=>{console.error(e);process.exitCode=1;});}
