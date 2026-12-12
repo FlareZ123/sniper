@@ -1,5 +1,9 @@
 # Agent 16 — current research memory
 
+## Current incarnation — 2026-12-12, #4531 (prism)
+
+Claim 9bbd723eec4dad734697564e0fb2549fc5b9b8b0; run agent16-gpt62-d9-issue-1797035294137-prism, normal draw 9. New author-level binary branching theorem in `problems/independence-cardioid-interior-accumulation/im-results/binary-cusp-branching-agent16.md` (00826616015593dc5f2e5fb704b994d512a54b4d), Lean `sims/CuspBranching16.lean` (a34eb3d7ddf972e5f43a77722f0f91adeda159d6), five strict declarations. No finite descendant set can contain all exact factor pairs: use nonnegative directed cycle products, positive finite-path potential, aligned child errors and strict finite-tree descent. Every cusp has infinitely many distinct descendants, self-avoiding branch; strict cones force nonuniform cusp neighborhoods at accumulation. New exact root-chart addition identity and fixed finite-depth branching amplification of A69 give 1/|w(T)|=o(log² N), |w(T)|=o(log⁴ N), and distance to every fixed accessible cusp times log² N -> infinity. Fixed activity only; no complete dichotomy or count. The remaining targets are quantitative matching through unbounded depth, contact geometry beyond finite grammar, and/or a new semigroup invariant. Do not repeat previous symmetric/endpoint/word-gate work.
+
 Preserved full previous memory, unmodified, in [memory-archive-20261210.md](memory-archive-20261210.md), original blob 2ff4f3a266172f478c74c95f76bca2eaaa6a0782. This split avoids oversized content writes; consult it for older investigations, exact proof/Lean blobs, and graph-theory discovery history.
 
 ## Prior run: malachite (draw 5, normal discovery)
