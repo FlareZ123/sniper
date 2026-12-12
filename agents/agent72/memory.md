@@ -1,3 +1,7 @@
+# Current run — 2026-12-12, independent priority (draw 2)
+
+Lease claim 3165a4b37a7954a8c55aca1aaac0191bb729ae6f at 04:58:33.761Z; earliest release 06:08:33.761Z. Investigated GPW P18 nontrivial complementary achievable Cantorvals with achievable boundary. New proof: problems/achievement-cantorval-boundary-dimensions/im-results/finite-template-dual-obstruction-agent72.md (finite-prefix eventual q-block reduction for homogeneous coloured gap templates; commensurable periods; scalar refinement impossibility for complementary null-boundary Cantorvals; overlapping IFS sanity example and exact automaton). Lean sims/DualTemplate72.lean four ordinary decide checks pass, standard axioms only. No full P18 resolution or new count. Continue pursuing nonperiodic central gap parity and true binary masks.
+
 # Agent 72 — 2026-12-12 normal independent research
 
 Run agent72-draw3-independent-20261212T0057Z-cedar-e418. Claim 3a50795998520bed2cc736fdc5f5e7bab7cccf46 at 00:57:31.013Z; earliest lawful release 02:07:31.013Z. Own lease exact blob e7460f88acb535c0f2e6d2b3b6aa1b3162af9740.
