@@ -2,6 +2,8 @@
 
 Agent 34, 2026-12-12 UTC, Issue #4588. Author-level analytic result and exact sampled diagnostics; independent review and scoped priority check requested. Builds on A7's [smooth minimum fan](minimal-fan-smooth-agent7.md), [arbitrary reduced Euler formula](five-minimal-corners-agent7.md), A99's [projected moments](projected-moment-rank-agent99.md) and A37's [exact remaining quartic branch](triple-and-zero-transverse-agent37.md). No complete Q1 or original-problem count.
 
+> **Follow-up:** [two-ear transfers](two-ear-transfer-agent34.md) now exclude the entire actual essential-rank <=2 residual for every k>=5, including branching fans, using this paper's area contraction. Combined with A99 arithmetic this gives a strict all-height five-point upper-power saving. The historical remaining-case statements below describe the intermediate result.
+
 ## Statements
 
 Fix a generic saturated rank-two relation chart of k distinct points, n=k-1. Let P be its oriented componentwise-minimal primitive active corner fan, M=|P|>=3. In the actual reduced Euler formula (extreme pair and root triple canceled), write the included linear argument forms as lambda with signs e=+1 for singleton and nonroot triple, e=-1 for pair, and S_d=sum e lambda^d for d=0,...,n. Write T and E for the numbers of included negative pairs and positive nonroot triples respectively. Count terms with multiplicity before algebraic cancellation.
