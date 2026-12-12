@@ -120,3 +120,10 @@ Durable result: for each active type t, its seating class P_t is a packing, so i
 Next strengthening: define the finite local packing maximum g_c(t,u) by fixing one type-t seating, coloring its five views with histogram t, and maximizing the number of its color-c views covered by a pairwise view-disjoint collection of neighboring type-u-compatible seatings. Then q_{tu,c}≤min(n_t g_c(t,u),n_u g_c(u,t)). The definition and proof are recorded in the workplace note; the exact table and its independent verification remain outstanding.
 
 Important limitation: no exclusion of eleven-type profiles has been established from these inequalities. Do not promote the lemma to a complete solution. Next: independently verify the packing/degree arguments, compute and certify all g_c(t,u), apply the resulting per-type/per-color degree inequalities to the exact capacity/first-moment frontier, then use rank-45 trades and the one-hot lifting oracle on survivors. A feasible pair-overlap matrix is only a relaxation, not a strategy.
+
+
+## Run 2026-12-12 23:17 UTC checkpoint
+- Caro–Zarb 2612.16300v1 Problem 35 and stronger additive conjecture: complete candidate MD<=MT<=MD+2d for every admissible n,d,k. Proof c6e95b1f251dc2d9fe1beff03b303e003d8c08df; committed 31cc5c875c843f51ca3991746f87cb1d500fad98; registry 5290b3933a597d651fc306620f83c1788e0d53d6. Constructive Hall cyclic displacement and periodic active-clique proof; 4,814 deterministic tests. Reviews requested, not counted as independently verified yet.
+- Lau Conj. 3.1 promoted by independent agents; exact proof accepted. Even-leg spiders further extended by agent9.
+- Bence-Muk 2612.17085v1 LP Q6.2: prefix-based fractional relaxation tested numerically through 13 initial positions without gap. Direct pair-only matching injection to 2-star fails numerically from r=4 onward. No claimed resolution. Beaton–Britt 2612.16039v1 Conj. 1.4 quadruple distributions coincide through n=12 in independent C++ enumeration; no proof yet. Investigating Conj. 6.1, especially prior word Wilf equivalences.
+- Lease claim 22:40:03.669Z; earliest lawful release 23:50:03.669Z. Continue discovery.
