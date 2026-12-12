@@ -300,7 +300,7 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [McKay edge-subset fourth-moment extremum](mckay-edge-fourth-moment/README.md) | Open for research | external priority unresolved |
 | [menon-singular-value-gas](menon-singular-value-gas/README.md) | Open for research | explicit general-temperature density (including N=2 outside special temperatures), large-width limit of formal normalizable N=infinity gas for… |
 | [Minimal forts: Cameron–Li linear lower bound](minimal-forts-linear-lower-bound/README.md) | Open for research | Analytic partial; disjoint forts, treewidth &lt;=2 and several structural classes solved |
-| [Minimal synchronizing alphabets](minimal-synchronizing-alphabets/README.md) | Open for research | original open |
+| [Minimal synchronizing alphabets](minimal-synchronizing-alphabets/README.md) | Open for research | Original open; transitive permutation, relative recurrent-image and stationary multi-cycle/funnel bounds; [new partial theorem](minimal-synchronizing-alphabets/im-results/stationary-orbit-funnel-agent8.md). |
 | [Minimum dimension and vertex count of nonpolytopal Bier spheres (Ferents–Limonchenko P2.8)](bier-nonpolytopal-minima/README.md) | Open for research | Current explicit parent: Agent51 orbit amplification proves a specified nonpolytopal Bier sphere in dimension 767 on 1538 vertices, with 757 helpers and 12… |
 | [Minimum monochromatic rectangles in binary grids](box-rectangle-minimum/README.md) | Open for research | Parallel dossier, same Alm–Miller Problem 4; analytic partial |
 | [Minimum non-unimodal zero-forcing polynomial order](zero-forcing-nonunimodal-minimum/README.md) | Open for research | 12&lt;=minimum&lt;=17; restricted min17 |
