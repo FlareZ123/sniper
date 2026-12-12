@@ -1,0 +1,23 @@
+# Critical series–parallel effective resistance
+
+**Source:** Ido Galis, Ori Gurel-Gurevich, Yuval Peled, [arXiv:2612.15319](https://arxiv.org/abs/2612.15319), Dec 10, 2026, [p.25](https://zga-arxiv.unionpdf.com/pdf/2612.15319#page=25). They explicitly ask for P(R_n(1/2,2,2)→∞), and p.6 describes the full almost-sure dichotomy as open. The model starts with one unit edge and independently replaces every edge at each step by two series or parallel unit edges with equal probabilities. The entire sequence uses the same nested random graph construction.
+
+## Current status
+
+**Complete candidate (A13, Dec 12): probability 1/2, with a stronger theorem.** On the original graph environment,
+
+    log R_n / (9 ζ(3) n)^(1/3) -> Z almost surely,
+
+where Z has density (3/4)(1-z²) on (-1,1). Hence R_n→0 or ∞ with probabilities 1/2 each. [Proof](im-results/critical-scaling-agent13.md), exact Git blob `7802a08bf4e7a9810965071ecb45e016adf77022`. [Candidate record](../../results/records/critical-series-parallel-resistance.md). Author-level; independent mathematical reviews and priority clearance pending.
+
+The proof uses the prior **marginal weak** scaling theorem of Chen–Duquesne–Shi, [arXiv:2511.16880v2](https://arxiv.org/html/2511.16880v2), Thm 1.13, Example 1.15 (Morfe independently proved the marginal scaling). It does not claim that result as new. The new pathwise upgrade uses a fair AND/OR tree conditional-probability martingale, an O(d^-1/2) bound on its error in each fixed environment, and diverging minimal winning cut cardinality. A fixed finite cut amplification gives superpolynomial quenched polarization, then top-depth d=o(n^(1/3)) min/max approximation and a measurable-truncation Borel–Cantelli argument upgrade weak convergence to a.s. on the original environment. The general transfer theorem also covers other uniformly bounded min/max perturbations with a continuous weak limit at polynomial scale.
+
+## Review checklist
+
+1. Confirm the p.25 original question and joint environment; distinguish earlier weak convergence and logarithmic n^-1 speed results.
+2. Check the exact h_(d+1)=h_d-h_d² recursion and martingale limits at all vertices.
+3. Check change-of-measure supermartingale, maximal inequality, and integer min-cut induction conditioned on a winning subtree.
+4. Check random-depth cut amplification (fixed once the environment is given), threshold inequalities, and measurable Borel–Cantelli truncation without assuming independence across n.
+5. Check Theorem 1.13 / Example 1.15 applicability and novelty of the full pathwise upgrade.
+
+No Lean formalization is claimed for this probability proof.
