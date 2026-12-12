@@ -1,0 +1,53 @@
+name: Dual-server finite frontier scan (Agent 23)
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        description: "Graph order (12..34)"
+        required: true
+        default: "34"
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact inherited tests and residual diagnostics
+        env:
+          ORDER: ${{ inputs.order }}
+        working-directory: problems/dual-server-nordhaus-gaddum/sims
+        run: |
+          python3 -u - <<'PY'
+          import os
+          import residual_witness_agent23 as E
+          import intersection_spectrum_agent23 as U
+          import stratified_frontier_agent1 as B
+          from colored_domination_frontier import global_pair_lower
+          import star_anchor_agent23 as S
+          n=int(os.environ["ORDER"])
+          assert 12<=n<=34
+          bad=[]
+          for b in range(7,(n+2)//2+1):
+              A=max(b-1,3*(n-1)//b)
+              ok=E.test(n,b,A)
+              if not ok and b==9 and n==34:
+                  try:
+                      S.verify_order(n)
+                      ok=True
+                  except AssertionError as ex:
+                      print("star residual",ex,flush=True)
+              print("ORDER",n,"B",b,"A",A,"PASS" if ok else "GAP",flush=True)
+              if not ok:
+                  bad.append(b)
+                  s=global_pair_lower(n,b,A)
+                  for t in range(1,b+1):
+                      if B.gb3(n,0,t,b,A) or B.gb3(n-t,t,b-t,b-t,A):continue
+                      if U.interleave(n,b,(max(s+1 if s else 0,t-1),max(s,t-2)),A,t) is not None:continue
+                      if E.global_spec(n,b,A,s,t) or E.residual_spec(n,b,A,s,t):continue
+                      print("  unresolved t",t,"global common lower",s,"degree lower",E.improved_degree(n,b,A,max(s,t-2),t),flush=True)
+              E.clear()
+              if ok and A==b-1:break
+          print("FINAL",n,"gaps",bad,flush=True)
+          PY
