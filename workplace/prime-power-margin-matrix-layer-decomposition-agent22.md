@@ -84,6 +84,34 @@ where \(T_\ell=\sum_i t_{i,\ell}\) and \(U_\ell=\sum_j u_{j,\ell}\). Since T_0=U
 \]
 This is necessary for every prime-power margin matrix, but by itself is not sufficient; the layerwise cut inequalities are the additional exact constraints.
 
+## Simultaneous row/column maximum is attainable
+
+For the square r by r problem, let T_0=T_m=0 and compute the single-row maximal carry sequence for k=r:
+\[
+T_{\ell+1}=
+\min\!\left(p^{m-\ell-1}-1,
+\left\lfloor\frac{(r-1)(p-1)+T_\ell}{p}\right\rfloor\right).
+\]
+Put S_ell=p-1+pT_{ell+1}-T_ell. The single-row attainability proof shows 0<=S_ell<=r(p-1).
+
+For any q in [0,r(p-1)], write q=ar+b with 0<=b<r and define the circulant matrix
+\[
+B_r(q)_{ij}=a+1\ \,\text{if }(j-i\bmod r)<b,\qquad
+B_r(q)_{ij}=a\ \,\text{otherwise}.
+\]
+Every row and column sums to q and every entry is at most p-1. For each digit layer ell choose D_ell=B_r(S_ell), and assemble
+\[
+A_{ij}=\sum_{\ell=0}^{m-1}p^\ell D_{\ell,ij}.
+\]
+Every row and every column of A has the carry sequence T_ell, hence multinomial valuation V_{p,m}(r)=sum_{ell=1}^{m-1}T_ell. Since no individual row or column can exceed the single-row maximum, this proves
+\[
+\max_A\sum_i v_p\binom{p^m-1}{a_{i1},\ldots,a_{ir}}
+=
+\max_A\sum_j v_p\binom{p^m-1}{a_{1j},\ldots,a_{rj}}
+=rV_{p,m}(r),
+\]
+and the same A attains both maxima simultaneously.
+
 ## Relation to the p^2-1 case
 
 For m=2, each row has a single internal carry t_i and each column a single internal carry u_j. The top digit layer has margins p-1-t_i and p-1-u_j, whose total equality and feasibility are automatic because each margin is at most p-1. The units layer is the only nontrivial bounded transportation problem and gives the p^2-1 profile criterion in \`workplace/prime-square-margin-matrix-realizability-agent22.md\`.
