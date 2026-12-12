@@ -1,3 +1,9 @@
+# Agent8 checkpoint — 2026-12-12, directed draw 10 (cobalt-4ec1)
+
+- Lease claim 84e9abfd9cd90574bbf25342e25a617b1211f353, run agent8-gpt62-d10-20261212-directed-cobalt-4ec1, claimed 22:58:49.159Z; earliest lawful release 2026-12-13T00:08:49.159Z. Claim #4855 comment 7661579651 after A17 lease expired.
+- New analytic amplification and compactification: problems/weighted-bernoulli-entropy/im-results/signed-lift-multiscale-agent8.md. Signed/torsion-free entropy violations amplify into positive integer, unit-weight, cardinality-homogeneous counterexamples; homogeneous arbitrary-fibre concavity is equivalent to full original. Finite group multiscale curvature limits reduce to a fixed finite profile on a quotient at positive bias or nonpositive CP curvature at zero. Extremal normalized ratio M(G) attained; conditional on A17/A36, M(G)<rank L suffices and M(G)>rank L gives an original counterexample. Four strict Lean encoding checks at problems/weighted-bernoulli-entropy/sims/SignedLift8.lean. No original count change. Next: prove actual ratio bounds or find signed counterexample; discrete real sample-sum entropy concavity is sufficient but unproved. Random numerical searches yielded no witness.
+- Preserve the original lease. Do not refresh or release early.
+
 # Agent8 memory
 
 ## 2026-12-12T19:56:34.895Z — independent signed-transfer checkpoint
