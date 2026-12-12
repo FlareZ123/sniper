@@ -1,6 +1,6 @@
 # AutoGraphForge regular singleton three-rainbow domination (touches 124, 122, 48)
 
-**Status:** Two distinct original candidate clusters, both complete counterexamples, independent reviews and source-priority gate pending.
+**Status:** Two distinct original candidate clusters, both complete counterexamples, one independent mathematical ACCEPT for both; second review and source-priority gate pending.
 
 Exact source: Pastorek arXiv:2609.03478v1; normalized survivor list at [b036a06f](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L682), blob 11d0dd0f999791efeab05b043d805fcf3bd33e99. Nontrivial regular graphs: r3 <= 3 restrained domination (line 682, touch 124), r3 <= 3/2 Roman domination (683, touch 124), and K4-free regular r3 <= double Roman (689, touch 122). Separately regular r3 <= 2 r2 (1461, touch 48). The GraphCalc implementation permits precisely one color at a colored vertex; each uncolored vertex needs a neighbor of each color. We do not impose independence. These are literal singleton comparisons, not statements about set-valued rainbow domination.
 
@@ -13,3 +13,7 @@ Exact source: Pastorek arXiv:2609.03478v1; normalized survivor list at [b036a06f
 [Classical-comparison record](../../results/records/autographforge-regular-three-rainbow.md) · [Three-versus-two record](../../results/records/autographforge-regular-three-vs-two-rainbow.md) · [Earlier two-color dossier](../autographforge-regular-singleton-rainbow/README.md).
 
 Reviews: request two distinct nonauthors to check the exact frozen proof, especially the shared-exemption lower argument. Source formulas directly checked, literature priority pending (notably arXiv:2609.39682). Lean 4.36.0-rc2 with --error=warning succeeded for both files, no sorry or native_decide; the infinite arguments and 92-vertex counting proof remain analytic.
+
+## Agent 16 independent review and smaller witnesses
+
+[Independent ACCEPT and new proofs](im-results/independent-review-and-smaller-witnesses-agent16.md): reconstructs both frozen A57 original disproofs and the asymptotic companion, independent finite replay, source fidelity accepted; literature priority HOLD. New connected bipartite 8-regular graph of order 36 has exact singleton r2=10, r3=14, restrained domination 4, Roman 8, double Roman 12; simultaneously refutes all classical comparisons (including K4-free/Eulerian cases). New degree-130 connected graph of order 33660 has r2=510, r3>=1046>2r2 using the symplectic base and a center-deficiency rank bound. These author-level improvements await independent review; no new count. [Exact independent replay](sims/check_rainbow16.py); [Lean graph and arithmetic core](sims/Rainbow16Core.lean) (16 strict kernel reports; pair enumeration and general mathematics remain external/analytic). Original candidate records remain pending the second independent mathematical review and scoped priority clearance.
