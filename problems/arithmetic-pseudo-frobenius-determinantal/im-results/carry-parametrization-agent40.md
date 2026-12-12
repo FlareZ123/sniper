@@ -59,6 +59,8 @@ If α>1, at least one generator of S other than α is needed, and all such atoms
 
 ## 3. Arbitrary symmetric S: type bound and pure-power structure
 
+**Update:** [the subsequent symmetric-oversemigroup theorem](symmetric-oversemigroup-agent40.md) completes the equality case and proves that these minors generate the entire toric ideal. The argument below records the first step.
+
 **Theorem.** If S is symmetric, t≤n−1. At equality n=q there is a cyclic pure-power matrix of relations with column weight difference α, even if the distinguished residue is not its maximal Apéry residue. The assertion here is containment of the minors in the toric ideal; no equality of ideals is claimed in this nonconstant generality.
 
 Let U=u_M be the maximal Apéry representative of symmetric S. Thus u_v+u_{M−v}=U for every v. Put B=h+b−U and c=r*−M mod α. Reflection gives B_r=B+u_{r−c}. The ideal I={x∈H:x+α∈H} of tail members is exactly B+S. In particular B=min I>0. Put O_j=B+jα for 0≤j≤q. For 0≤j<q, O_j is minimal in I under subtraction of a positive element g∈H: otherwise jα−g∈S, so u_{−g mod α}≤jα−g. This implies 0<g+u_{−g mod α}≤jα<b, a positive α-multiple in H, impossible. Similarly O_j for 1≤j≤q are minimal in I+α.
