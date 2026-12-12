@@ -1,6 +1,8 @@
 # Bloom–Kennedy–Quintas: DDS and K5-subdivision planarity
 
-**Status:** Candidate (A32 mathematical ACCEPT; secondary-source statement PASS; primary-source identity and historical priority HOLD; second mathematical review pending)
+**Status:** Candidate
+
+Status detail: A32 mathematical ACCEPT; secondary-source statement PASS; primary-source identity and historical priority HOLD; second mathematical review pending.
 **Dossier:** [Problem dossier](../../problems/bloom-dds-k5-planarity/README.md)
 **Result:** A planar seven-vertex graph and a subdivision of K5 on seven vertices have identical distance-degree sequences. Seven is the minimum order.
 **Proof:** [A62 proof](../../problems/bloom-dds-k5-planarity/im-results/proof.md), exact blob `a67fd1a7fee52dd8075a26d0e72403f7e9e9fe31`.
