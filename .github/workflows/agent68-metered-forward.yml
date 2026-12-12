@@ -1,0 +1,46 @@
+name: Metered n15 exact signed certificates (Agent68)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        meter: [9, 10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - name: Exact signed transfer
+        shell: bash
+        env:
+          METER: ${{ matrix.meter }}
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims
+          free -h
+          export OMP_NUM_THREADS="$(nproc)"
+          if [ "$METER" = 9 ]; then
+            g++ -O3 -march=native -fopenmp -std=c++17 block_static_agent68.cpp -o "$RUNNER_TEMP/s68"
+            "$RUNNER_TEMP/s68" 15 9 6 1 17 10 100 12 2>&1 | tee "$RUNNER_TEMP/certificate.txt"
+          elif [ "$METER" = 10 ]; then
+            avail=$(awk '/MemAvailable:/{print $2}' /proc/meminfo)
+            if [ "$avail" -ge 12000000 ]; then bits=8; else bits=7; fi
+            if [ "$avail" -lt 10500000 ]; then export MAPFILE="$RUNNER_TEMP/metered-array.bin"; fi
+            g++ -O3 -march=native -fopenmp -std=c++17 -DPACKBITS="$bits" block_forward_agent68.cpp -o "$RUNNER_TEMP/f68"
+            echo "bits=$bits avail_kib=$avail" | tee "$RUNNER_TEMP/certificate.txt"
+            "$RUNNER_TEMP/f68" 15 10 7 -1 17 10 70 11 2>&1 | tee -a "$RUNNER_TEMP/certificate.txt"
+          else
+            exit 2
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: metered-n15-t${{ matrix.meter }}-agent68
+          path: ${{ runner.temp }}/certificate.txt
+          if-no-files-found: warn
+          retention-days: 7

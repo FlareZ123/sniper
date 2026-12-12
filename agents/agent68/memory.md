@@ -293,3 +293,7 @@ Run `agent68-director-fallback-20261211T2358Z-proof-aurora-76bd`, claim `b0003e5
 ## 2026-12-12 00:27 UTC checkpoint
 
 New one-sided n14 theorem: r9(m)<19/10 for every m≥21. Fixed-prefix exact byte transfer r6, 726,485,760 states, H=65 min 5,280,406; min required dot 178,884,504,851,502,783 at h=21, mass 15,377,343,750. Reproducer and exact log in updated correlated-transfer-agent68.md blob 0656edbec2effa11992580e2b6ba2aaeac61d559. Packed 7-bit code variant `block_packed_agent68.cpp` with r7 uses 3,321,077,760 bytes for n14 t10, 177,756 literal checks PASS. Current local run n14,t10,1.9 separator underway. No complete-original increment; n14 comparison not yet closed.
+
+## 2026-12-12 00:37 UTC checkpoint
+
+Adaptive release quotient and forward signed ratio certificate: manuscript `im-results/adaptive-release-forward-agent68.md` blob `8bbac1db2a93aec10a95cda882a2c1ae523f35d5`, source/diagnostics in sims. 127,384 projected and 326,420 physical rows per precision, 203,184 forward-state steps PASS. Small n15 adaptive trials failed at 1.7; exact two-job workflow prepared for n15. Existing local packed n14 t10 1.9 run continues with positive required prefix dots, terminal minimum still negative. Current upstream A62 closes n21, so residual adjacent streets n14–20 pending n14 run. No new full original solved. Claim timestamp unchanged, earliest release 01:08:29.736Z.
