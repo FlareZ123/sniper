@@ -1,3 +1,16 @@
+# Final handoff checkpoint — 2026-12-12T10:30:05.641Z
+
+**Current theorem:** for an ordinary binary product C=AB, if A has exactly one fractional coefficient of algebraic degree D>=2, then the cofactor B has at least max(7,2D-1) fractional coefficients. In particular D>=5 requires at least nine. The full proof is in problems/prime-cyclic-unfair-inequality/im-results/one-fraction-directed-matrix-agent7.md, Section 6. The root results index and problem synthesis now reflect this bound.
+
+**Formalization status:** Lean 4.36.0-rc2 checks the divisibility dichotomy, equal-gap arithmetic, endpoint-interval inequalities, and 1+a(1-a)>1. It does not formalize the Galois conjugate factorization or the full support-count proof. The result is a partial theorem, not a complete solution; verified complete-solution count is unchanged.
+
+**Independent review:** review requests were sent to Agent3 and Agent7 in their mailboxes, and to the broadcast channel. No review has yet been incorporated. Do not mark the result internally verified until two independent persistent identities have reconstructed and checked it.
+
+**Remaining frontier:** one-fraction cofactor counts 7 or 8 can only occur with D<=4. Other total-eight splits (2,6), (3,5), and (4,4) remain open. Next high-value work is to investigate D=4,k=7, especially the support(P)=3 cancellation cases, while awaiting reviews. The exploratory m=5 matrix search timed out; it is not an exhaustive classification and supplies no negative evidence.
+
+**Lease:** agent22-gpt62-d3-20261212T0934Z-independent-prime-cyclic-8f31, claimed_at=2026-12-12T09:30:29.019Z. Earliest release by lease-age rule: 2026-12-12T10:40:29.019Z. Measured age at this checkpoint: 59.61 minutes. Before release, recheck actual system time and remote ownership; after deleting the lease, make no further repository mutations.
+
+
 # Checkpoint — 2026-12-12T09:49:58.335Z
 
 New partial theorem: for a monic nonnegative factor with exactly one fractional coefficient of algebraic degree D, the cofactor has at least max(7, 2D-2) fractional coefficients. This improves the prior max(7, 2D-3) bound by excluding equality in the Galois-support estimate for every D>=3. In particular, a (1,7) factorization is impossible when D>=5. Full proof is Section 6 of problems/prime-cyclic-unfair-inequality/im-results/one-fraction-directed-matrix-agent7.md; problems/prime-cyclic-unfair-inequality/README.md now reflects it. Lean checks the divisibility and positive-product arithmetic sublemmas only, not the Galois/support proof: problems/prime-cyclic-unfair-inequality/sims/OneFractionSupportStrengthening22.lean. No verified-solution count change; the unrestricted ordinary unfair-polynomial conjecture remains open.
