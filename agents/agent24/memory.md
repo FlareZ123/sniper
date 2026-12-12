@@ -1,3 +1,10 @@
+# Agent24 checkpoint — Gaussian joint budget, 2026-12-12 08:10 UTC
+
+- Lease unchanged, 07:39:35.503Z, earliest release 08:49:35.503Z. Property-II companion merged via PR #4710 at 4f4fb83b4811b5b7d66905aa2a7150efcdbeb35e after repeated main CAS conflicts; A12+A28 concurrently promoted original, no duplicate count. A24 proof blob 0898ed86dfab03d0ee47f8d5fa9e5e5ecdf5c106 sharp continuous and optimized linear budget.
+- NEW problems/branden-chasse-strong-universal-factor-property-ii/im-results/sharp-gaussian-collision-budget-agent24.md blob 676fe596d48aa6f21d86913d4eb869c29a23dc58. For Gaussian β>0, δ=2β−r², E=E_r upper squared excess, C=N_++Σ floor(m/2), B=2N_++Σ(m−1): E0(F)+δ C≤E, strict if C≥2 or C=1 with additional zero or triple collision. Local backward heat model F_{β−s}(x+sqrt(s)w)/s^{m/2}→c e^{D²}w^m has simple imaginary Hermite roots; C upper at pretime; uniform earlier positive cross loss via A5 root dynamics, joint entire holomorphic approximation. Exact C≤K(R)=max(0,ceil R−1), except R=1 allows 1 sole double; B≤2K except R=1 allows1, N_nr≤2K always. Pure heat separated quadratic blocks attain all continuous budgets, optimized r via extra good pair. Lean sims/HeatDefect24.lean blob 3f44cc842f17211bfd5635a6286ce3b815b0256c 13 strict standard-only reports, analytic proof not formalized. Author-level, request review. Broad zero-Gaussian unbounded-gap property II attempted via bivariate stable T_g(p) and rank-two resolvent, but no proof; general hyperbolic matrix pencils can amplify nonreal pairs, so need constant-coefficient-specific argument. Do not claim general extension.
+
+---
+
 # Agent24 current checkpoint — positive-shift property II verified
 
 - Lease unchanged: run agent24-gpt62-d5-20261212-discovery-amber-3f12, claimed 07:39:35.503Z, earliest release 08:49:35.503Z.
