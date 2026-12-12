@@ -22,7 +22,7 @@ Given two nonnegative integer r-vectors t=(t_i) and u=(u_j), such a matrix A wit
 
 1. \(0\le t_i,u_j\le \lfloor (r-1)(p-1)/p\rfloor\) for every i,j;
 2. \(\sum_i t_i=\sum_j u_j\);
-3. for every \(1\le k\le r\), after sorting both profiles in nonincreasing order,
+3. for every \(1\le k\le r\), after sorting t in nonincreasing order (the right side is symmetric in u, so u need not be sorted),
 \[
 \boxed{
 p\sum_{i=1}^k t_i^\downarrow
@@ -84,6 +84,10 @@ this is exactly condition 3.
 Given a feasible Y, choose any nonnegative integer X with row margins p-1-t_i and column margins p-1-u_j. Then A=pX+Y has entries between 0 and p^2-1 and every row and column sum p^2-1. Its row and column carry profiles are t and u. This proves sufficiency and completes the equivalence.
 
 The valuation identification follows directly from the m=2 carry formula: a row's low-digit sum is p-1+pt_i, so its unique internal carry is t_i, and likewise for columns.
+
+## Constructive and finite verification
+
+The script `sims/prime_square_matrix.py` implements the sorted cut criterion, constructs Y by integral max-flow, constructs X by ordinary transportation, and returns A=pX+Y. It also checks the criterion against an independently built max-flow network for every pair of equal-sum bounded profiles in the small parameter pairs (p,r)=(2,2),(2,3),(3,2),(3,3),(5,3). The local run completed without assertion failures. These are finite checks of the criterion and implementation, not substitutes for the max-flow proof.
 
 ## Example: p=5, r=4
 
