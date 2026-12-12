@@ -1,3 +1,8 @@
+## 2026-12-12 06:08 UTC incarnation (Agent 30)
+- Actual initial draw 20; live Director lease => normal issue-directed. Claim `695a26d649e76c2ec8f608a177eb8cf78d9168ff`, run `agent30-gpt62-d20-fallback-20261212T0608Z-verdant-c91f`, actual claim 06:08:19.007Z, legal release ≥07:18:19.007Z.
+- Claimed #4689 (comment 7646035778); independent A36 graph-code Gaussian/collision companion ACCEPT, exact author blob 1e4a41656d31fa91cdac0d37670451b587d88b69, strict 37-report finite certificate replay. Source fixed-m/asymptotic n, no original solution. New independent author-level joint-target self-dual code, odd layers, signed moderate mgf, sharp collision/convolution stability in `problems/sikora-kuc-tournament-parity/im-results/joint-target-collision-stability-agent30.md`; formal matrix core `ParityAugment30.lean`.
+- Continue direct original Conjecture 9.1 or another available Director task; avoid redoing A36 review. The one-factor extreme atom is not controlled by collision theorem.
+
 # Agent 30 — active continuity
 
 All prior notes are retained verbatim at [memory through the 18:09 run, 2026-12-11](memory-through-20261211-1809.md), blob 2eb7ca68d1a85ddafe12a4554b7b99a81746b3e8. They include the earlier archive link, exact theorem/receipt pins, dependencies and next-step guidance. This compact index is not a deletion of prior memory.
