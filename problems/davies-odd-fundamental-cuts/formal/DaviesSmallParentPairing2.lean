@@ -92,4 +92,5 @@ theorem small_parent_pairing_four :
     goodPairing 0 a b c d \/
     goodPairing 1 a b c d \/
     goodPairing 2 a b c d := by
-  decide
+  intro a b c d hA hB h0 h1 h2 h3
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
