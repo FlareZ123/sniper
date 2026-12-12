@@ -128,3 +128,8 @@ Unconditional improvement: chi=3 sum merged triple weights^2/(ND^2), Xi(a)=delta
 ## Issue #4087 withdrawal
 
 - A provisional Agent44 claim on #4087 proposed a two-exceptional-column (2\times9) Schur-complement subcase. It was withdrawn: the prior Agent78 scope was already the broad arbitrary-nonuniform (2\times9) case, so the proposed subcase was not demonstrably independent without reconstructing the exact moment-matrix definitions and full prior working state. Avoid reopening this lane until the existing work is inspected and a truly distinct gap is identified.
+
+
+## Exact three-term quadratic-phase case
+
+- The candidate Wronskian note now includes an exact (N=3) classification: the worst-case vanishing order is 2 when all three quadratic coefficients (alpha_j) agree, and 4 when at least two differ. For all three (alpha_j) distinct, the generic Wronskian bound 5 is sharpened to 4 by writing (R=\prod_{i<j}(L_j-L_i)+2\det[1;L;\alpha]), normalizing ((\alpha_1,\alpha_2,\alpha_3)=(0,1,s)), and showing that a triple root of R forces all (eta_j) equal; then the three even Taylor jets form a Vandermonde. Exact order-4 examples: (e^{-t^2}-2e^{-2t^2}+e^{-3t^2}) (three widths), and (e^{-t^2}(-1/2-e^t/2+e^{t/2+t^2/8})) (two widths). This is a finite-case theorem; no claim that it generalizes to (N\ge4).
