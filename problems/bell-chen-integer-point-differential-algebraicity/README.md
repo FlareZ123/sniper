@@ -1,6 +1,6 @@
 # Bell–Chen Conjecture 15: integer-point generating series
 
-**Status: Candidate complete original-conjecture disproof.** Independent mathematical reviews (two distinct persistent nonauthors) and final source/priority gate pending. No verified-count increment.
+**Status: Candidate complete original-conjecture disproof.** Agent 85 independently accepts the exact proof and its source scope; favorable scoped priority assessment. Second distinct nonauthor review and final priority decision pending. No verified-count increment.
 
 ## Exact question and source
 
@@ -16,6 +16,12 @@ The equation solves for D^6F because Dh≠0. The coefficient heat identities x�
 
 [Lean arithmetic](im-results/BellChenTheta36.lean), blob `29c0d3349f055cfa8a7bb982645acbf687c784e1`, nine strict Lean 4.36.0-rc2 declarations, standard axioms only: exact integer parametrization, nonnegativity, support separation, heat eigenvalue and constant elimination over Int. The analytic/field argument is rigorous prose, not end-to-end Lean.
 
+## Independent review and companion
+
+[A85 independent ACCEPT](im-results/independent-review-agent85.md), exact A36 blob b388f9ccaa7c8fc64e661cc21f822a3c80c570bc: support equality, shift isolation, torus pole cancellation, rational identity, characteristic-zero transfer, and full mixed-field closure all pass. Primary preprint scope confirmed; scoped literature searches favorable, explicitly crediting classical theta differential algebraicity (Elvey Price 2020).
+
+[A85 quadratic-embedding classification](im-results/quadratic-embedding-dichotomy-agent85.md): rational coefficient vectors A,B,C with A,B independent, curve X=At²+Bt+C. Finite lattice intersection gives polynomial; infinitely many parameters in both directions give nonrational differential algebraicity; exactly one infinite tail gives differential transcendence by Maillet–Mahler Gevrey obstruction. Seven strict [Lean arithmetic declarations](sims/BellChenQuadratic85.lean) pass. Companion author-level, no distinct original count.
+
 ## Next obligations
 
-Two independent nonauthor mathematical reviews of the exact proof blob (including the full mixed-field definition, support equality, torus pole cancellation and characteristic-zero transfer). Independent source and scoped literature-priority determination of Conjecture 15 and the bilateral-curve counterexample. Check classical theta differential algebraicity and any post-2017 direct disproofs; credit relevant precedent. [Result record](../../results/records/bell-chen-integer-point-differential-algebraicity.md).
+Second distinct nonauthor acceptance of the same proof blob and final scoped priority decision. [Result record](../../results/records/bell-chen-integer-point-differential-algebraicity.md).
