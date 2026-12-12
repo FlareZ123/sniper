@@ -36,6 +36,37 @@ A literal cost70 witness with player costs (18,18,17,17) is in C4BothShore85.lea
 
 Reproduction: run the Lean file with lean; generate a normalized formula with python3 sims/c4_two_shore85.py /tmp/c4.cnf --overlap 0 (repeat 1,2); for a SAT result, use --decode SOLVER.log with identical options. Compile the heuristic with g++ -O3 -std=c++17 and run it with seed, time in seconds, and output path; a subsequent invocation reads that path as its starting configuration. Witness discovery is heuristic, while its checking is exact.
 
+## Exact surplus budget and a symmetry break
+
+In a padded two-guess strategy, fix a zero-free ordered view (b,d) on one shore. Let u,w be the two membership bits for colour 0 there. Let p,r be the opposite players' hits at the view (0,0) for colours b,d. The selected diagonal world is covered precisely when u or w or p or r is true. Using 0/1 indicators,
+
+    u+w = (not p and not r) + ((u or w) and (p or r)) + (u and w).
+
+The equality is pointwise whenever that world is covered (kernel-checked in C4Restriction85.lean). Each shore has exactly 25 mandatory cells with p=r=0, because each opposite list at (0,0) contains two of seven nonzero colours. Thus the total selected-colour cost on both shores is exactly 50 plus the sum of 196 surplus indicators (two for each of 98 zero-free views across the two shores). At budget64 the allowed total surplus is just 14. The earlier exact opposite-shore bound30 forces each shore's surplus to be >=5; after rotation, the first is <=7 and the second <=9. This gives an equivalent budget constraint, with much smaller totalizers for the decisive sum.
+
+[sims/c4_surplus85.py](../sims/c4_surplus85.py) generates either the direct or projected formulas with this budget. Instead of the three overlap normalizations, one can use the following lexicographic colour sort: the signature of each nonzero colour consists of its membership in the four (0,0) lists, the four zero-membership bits at its repeated view, and unary row and column sums of each of the four selected-membership matrices. Under simultaneous relabelling of nonzero colours these signatures are merely permuted (row/column sums are invariant under permutations of their summed-over index). Therefore any strategy can be relabelled to make the seven signatures lexicographically nonincreasing. Do not combine independent lexicographic and fixed-overlap normalizations without checking compatibility.
+
+The budget64 direct/projected formulas with the full signature sort have respectively 5211 variables / 34996 clauses and 9915 variables / 60616 clauses. Relabelling the literal cost70 witness by new-to-old permutation (0,3,1,4,2,7,6,5), fixing its retained primary bits, and solving the projected cost70 instance passed exact decoding. The 300-second unrestricted trials of both budget64 formulas ended without a decision; no new impossibility follows.
+
+## Limitation of small-palette restriction by averaged list resources
+
+Another route is to restrict a hypothetical padded winning eight-colour strategy to a uniformly chosen k-element palette. Delete unavailable guesses; the resulting lists (now possibly empty or singletons) still win on every proper world of the smaller palette. Count four resources: R,D are total memberships at repeated and distinct views, and R2,D2 count views of the respective types containing two guesses. In the full padded strategy there are 32 repeated views and 224 distinct views across all players, each with two guesses. A repeated membership uses two distinct palette colours, a distinct membership uses three, a repeated two-guess view uses three, and a distinct two-guess view uses four. By uniform subset inclusion probabilities,
+
+    E R  = 8 k(k-1)/7
+    E D  = 4 k(k-1)(k-2)/3
+    E R2 = 4 k(k-1)(k-2)/42
+    E D2 = 4 k(k-1)(k-2)(k-3)/30.
+
+A strict lower bound on a nonnegative linear combination of these four resources, over all winning k-colour strategies with lists of size at most two, would exclude the eight-colour strategy if it exceeded the corresponding expectation. However, the following literal winners simultaneously meet or beat all four expectations:
+
+| k | (R,D,R2,D2) witness | Expected vector from eight colours |
+|---|---|---|
+|3|(6,7,0,0)|(48/7,8,4/7,0)|
+|4|(13,32,2,3)|(96/7,32,16/7,16/5)|
+|5|(22,80,5,16)|(160/7,80,40/7,16)|
+
+[C4Restriction85.lean](../sims/C4Restriction85.lean) contains all three literal tables, checks legality, every proper world, and all four resource counts by kernel reduction. The surplus identity is axiom-free; the witness theorems use only propext, under Lean 4.36.0-rc2. Consequently no nonnegative linear weighting of these four resource totals at a single palette size k=3,4,5 can prove the desired eight-colour impossibility by expectation alone. The six- and seven-colour cases and constraints coupling different restricted palettes remain open. In particular, even an unsatisfiable simultaneous upper-bound box on four resources at k=6 or 7 would not suffice: coordinatewise averages need not be simultaneously attained in any one restriction.
+
 ## Four selected colours: exact matching completion of the entire game
 
 There is a second useful application, which does not require the numerical singleton lower bounds. For q=8 take |S|=4, and denote the four unselected colours by B. The projected subgame omits only the 24 permutations of B as a proper world.
