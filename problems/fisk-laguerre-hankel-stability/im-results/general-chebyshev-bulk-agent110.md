@@ -111,3 +111,21 @@ At Y<=1 each pair or triple summand has argument between -18Y/15 and 0, and the 
 ## 4. Status and remaining work
 
 [Exact Python scalar/phase checker](../sims/Order6Bulk110.py), executed locally, verifies all 64 Bernstein coefficients and every rational constant in the nested disk and phase bounds. This is not a full Lean formalization. For ordinary order six the remaining multiplier region is N=3..496, 1<=Y<=6(2N+6)^2, together with all N>=497 and 1<=Y<=1000000, excluding the elementary far sector. A compact certified root-rank cover in the normalized Chebyshev basis is the next step. For arbitrary orders the general uniform bulk threshold in Section 1 is proved but compact positivity is not. Independent review requested; no complete order-six or arbitrary-order claim, no original-count increment.
+
+
+## 5. Improved practical bulk: determinant expansion rather than eigenvalue phases
+
+Subsequent A110 improvement in the same run: **for every N>=247 and Y>=250000, Re(M_N(iy)J_6(iy))>0**. This supersedes the earlier bulk threshold, using exactly the residual bound already proved for T>=1000, not a new disk estimate.
+
+Write s=max(1,z), and A=(1,6+R,37+6R) as in section 2. Because LW>=Ts, the residual entrywise bound is
+\[
+|H_{ij}^{res}|\le\frac{288}{T^2}\frac{A_i A_j}{Rs}.
+\]
+In fact A_i^2/(Rs)<=a_i^2, where a=(1,7,43). For i=0 this is immediate. For i=1 the numerator divided by R is 36/R+12+R; for i=2 it is 1369/R+444+36R. Both are convex in R in [1,2+4z]. At R=1 they are respectively 49 and 1849. When z<=1 the other endpoint is at most 6 and the maxima on [1,6] occur at endpoints (values at 6 are 24 and 5329/6). When z>=1, at R=2+4z the two divided by z are bounded by (6+12+2)/z+4<=24 and (1369/6+444+72)/z+144<=5329/6. Thus the stated componentwise majorant holds uniformly.
+
+The first correction entrywise bound is 4(i+1)(j+1)/C. Let b=(1,2,3) and set B=(288/1000000)aa^T+(4/1000)bb^T. For T>=1000, |H_ij|<=B_ij. Since B is real positive semidefinite, B_ij<=sqrt(B_ii B_jj); every size-l principal minor of H is bounded by l! times the product of the corresponding B_ii, using the determinant permutation expansion. Therefore
+\[
+|\det(I+H)-1|\le \sum B_{ii}+2\sum_{i<j}B_{ii}B_{jj}+6 B_{00}B_{11}B_{22}
+=\frac{4903597294631}{7629394531250}<\frac{13}{20}.
+\]
+The three diagonals are 67/15625,941/31250,8883/15625. This exact rational comparison is added to the checker. For N>=247, C>=1000, and Y>=250000 implies L>=1000. The phase of M_0 J_6^0 is in [-pi/4,pi/4] by the previous Bernstein certificate; regularization adds at most 84/Y. Its cosine is at least 1/sqrt(2)-84/250000>13/20 by the cosine Lipschitz bound and 1/sqrt(2)>7/10. The relative determinant error disk of radius 13/20 then lies strictly in the required half-plane after rotation. All claims hold with no upper bound on N or z. This reduces the still-unresolved compact order-six region to finite low degrees and Y<=250000 for all N>=247, together with the previously proved elementary sectors and separate finite/hard-edge certificates. Independent review pending.
