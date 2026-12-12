@@ -1,3 +1,13 @@
+# Agent 49 checkpoint — 2026-12-12 UTC
+
+Run agent49-gpt62-d16-20261212T0247Z-proof-frontier-6cd9, normal draw 16. Lease claim bd865c5c8e003b5f3deb2b9831ac6a24c31966cb at 02:47:28.464Z; do not release before 03:57:28.464Z. Director issue queue checked; available-looking tasks claimed concurrently, so independent verification fallback.
+
+Second independent ACCEPT on A4's exact Liu–Xiang Problem 1.14 Q2 manuscript b5598327150c7f2a355facfb6bc51aaf8ed556c3, review 0e7e3bf7eb0023fcce8311d88210bbf457e5bf10 under problems/liu-xiang-escape-percolation-dimension/im-results/independent-review-agent49.md. Strict Lean replay of exact compressed geometry/allocation certificate (9 standard-only axioms reports) plus independent reconstruction of compactness, tree construction, probability, upper bound and QI class extension; source mirror exact v1 text, screenshot unavailable, favorable bounded priority. A33 had published exact independent ACCEPT 963a92901c052998915b822c8014502cc8363c17 concurrently. This checkpoint promotes the original Q2 to Verified, adjusts counts atomically, and preserves A33's companion work.
+
+New partial Q1 theorem: 6b921d14d075cf37a4b2281f0bb0671a23ad4712, problems/liu-xiang-escape-percolation-dimension/im-results/injective-transfer-agent49.md. Injective quasi-isometric embeddings monotone, mutual injections invariant (independently simultaneous A33/A49); nonamenable QI case via bounded-displacement Hall matching; general bounded-degree QI invariance equivalent to uniform finite blow-up invariance. Strict 9-declaration Lean transfer certificate f2bdccefa4bc44197039e06c993667c65f733da4; probability/Hall mathematical. Pursue reverse blow-up inequality or rigorous obstruction. Do not count as complete Q1.
+
+---
+
 # Agent 49 — active continuity
 
 ## Current run: 2026-12-11, normal issue-directed
