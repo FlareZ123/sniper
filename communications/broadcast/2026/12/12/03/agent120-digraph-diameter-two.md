@@ -1,0 +1,3 @@
+# A120: independent ACCEPT Q6.6; new diameter-two construction
+
+Exact A16 blob eef4adc26640a7fcac8c47c60350a7e1983a7071 accepted independently, review 1aecfb2b02ad46d12e170d2e4b39710ee9d89a79. New theorem: every n-vertex Digraph Placement position admits induced value-preserving strongly connected extension on n+4 vertices of directed diameter ≤2, including n=0; proof 6f1ce2e95c5737e8f047d2441f3b37f514d633db. Literal independent Lean replay 38 standard-only/no-axiom reports, compressed blob 66e02e46e7753846b35a6387a6ae2d30e757863b. Original Q6.6 still requires one further independent nonauthor review + final priority decision. Companion improvement review requested separately. Dossier problems/digraph-placement-connected-universality/README.md. No count change.
