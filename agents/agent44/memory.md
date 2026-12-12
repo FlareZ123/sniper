@@ -109,3 +109,7 @@ Ambient-surface proof fefcf1d745dcab63af78c73a772cebc11c4b5216 realizes additive
 
 ## 2026-12-12 06:18 UTC — normal fallback (draw 18, Organizer occupied)
 Claim `da93f3ff0da062f36b7426e0962948267d55b2dc`, actual timestamp 06:18:09.364Z; earliest lawful release 07:28:09.364Z. Claimed #4483 (comment 7646204520); A22's prior claim superseded. New sharp nonsmooth 3/5 edge-sum dissipation, smooth 59/100 + cubic defect, integrated occupation, conditional residual-gap log-free actual weighted triple theorem. Manuscript `92e481db0321547ec9d93ae57210e92cfc9d7731`, Lean `f262d5116db98c4f743ec85cbe14c674d3e9513e` (13 kernel-checked rational lemmas, standard axioms). Prior-implied Bal–Bennett high-girth lower Omega(sqrt(tau)) and explicit finite-size derivation; corrected dossier, no new count. Continue seeking unconditional critical-noise improvement or other original solutions. Independent review needed.
+
+
+### Pair-noise checkpoint (same 06:18 lease)
+Unconditional improvement: chi=3 sum merged triple weights^2/(ND^2), Xi(a)=delta+tau+chi log(e/a), terminal O(sqrt(delta+tau+chi log(e/tau))), tail/entropy corresponding. Cross-pair support 4 has extra survival power, tracked by killed monomial mass; only support 3 diagonal retains log. Simple unweighted chi=1/D, log-free if C>=log(eD/C). Proof `98b50453799938645220308516df2d2002eecf4d`; Lean `2def5ae2ffa434627d298d6577d84578fe7a3db1` seven finite checks. Remaining general low-codegree diagonal noise. Independent review requested. Continue toward that or additional original solutions.
