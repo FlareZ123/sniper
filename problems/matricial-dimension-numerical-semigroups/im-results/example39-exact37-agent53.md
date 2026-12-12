@@ -31,7 +31,25 @@ Strengthen the earlier arbitrary sparse-lift bridge: assume V satisfies its hypo
     Z = (P^2 V-PN)/pi^k mod pi
       = Gbar(Hbar R_Pbar-Qbar R_Nbar)
 
-is a polynomial of degree <80 divisible by Gbar. Since the sparse series N/P has zero reflected nongap coefficients through 389 exactly (its three numerator exponents are reflected gaps and inverse denominator support lies in S), the coefficient hypothesis implies that Z/P0^2 has zero reflected nongap coefficients in 5..84. Section 2 shows Z is supported on E. The five-dimensional kernel argument of the earlier bridge now applies unchanged: Z=P0 dN-N0 dP with the specified sparse supports and zero constant dP. Lift these two corrections and set P'=P+pi^k dP, N'=N+pi^k dN. Then V=N'/P' mod pi^(k+1), completing the induction. At precision h, P and N have a common monic divisor of degree four (the unit-normalized G).
+is a polynomial of degree <80 divisible by Gbar. Since the sparse series N/P has zero reflected nongap coefficients through 389 exactly (its three numerator exponents are reflected gaps and inverse denominator support lies in S), the coefficient hypothesis implies that Z/P0^2 has zero reflected nongap coefficients in 5..84. Section 2 shows Z is supported on E. The five-dimensional kernel argument of the earlier bridge gives \(Z=P_0dN-N_0dP\), with \(dP\) supported on \(\{39,40\}\), \(dN\) supported on \(\{0,7,39\}\), and \(dP(0)=0\). Put \(A=R_P+dP\) and \(B=R_N+dN\). The two digit identities give
+\[
+Z=G(HR_P-QR_N)=P_0dN-N_0dP=G(QdN-HdP).
+\]
+Cancellation of \(G\) in the residue polynomial domain yields \(HA=QB\). This is the first-order compatibility for the *corrected residuals*. In particular, \(QdN-HdP\equiv0\pmod G\) is not required: that would omit \(R_P,R_N\).
+
+Choose \(u,v\) with \(uQ+vH=1\), since \(Q,H\) are coprime. In \(K[X]/(G)\), let \(\gamma=uA+vB\). Then \(\gamma Q=A\) and \(\gamma H=B\) modulo \(G\). Choose \(\deg\gamma<4\) and write \(A-\gamma Q=Gq_1\), \(B-\gamma H=Gh_1\). The lifts \(G'=G+\pi^k\gamma\), \(Q'=Q+\pi^kq_1\), \(H'=H+\pi^kh_1\) satisfy
+\[
+G'Q'=P+\pi^kdP,\qquad G'H'=N+\pi^kdN\pmod{\pi^{k+1}},
+\]
+so the common degree-four factor lifts explicitly. The zero constant of \(dP\) preserves \(P'(0)=1\).
+
+Separately, the ratio correction works because \(P\) is a unit in the formal power-series ring:
+\[
+V=\frac{NP+\pi^kZ}{P^2}
+ =\frac{N+\pi^kdN}{P+\pi^kdP}
+ =\frac{N'}{P'}\pmod{\pi^{k+1}}.
+\]
+This completes the induction. At precision h, P and N have a common monic divisor of degree four (the unit-normalized G).
 
 For the remaining actual local separator alpha,T are positive integers and the weighted inequality gives v_p(V_j)>=T+5alpha for every forbidden j>=5. Therefore h=T+5alpha>=6 is valid. The A15 resultant gives p^6 | 41113*C. We will exclude this below.
 

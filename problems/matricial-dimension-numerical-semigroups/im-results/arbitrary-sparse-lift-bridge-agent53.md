@@ -49,7 +49,53 @@ Accordingly Z=P0 f+N0 g. Choose a denominator correction dP=-g+g0 P0, with zero 
 
     V = (N P+pi^k Z)/P^2 = N'/P' (mod pi^(k+1)).
 
-The second equality is the geometric-series expansion, since 2k>=k+1. Both sparse supports and the normalized denominator constant are preserved. This completes the induction. At the final precision Q|P and N=G H follow from the same Bezout and division arguments, and G has unit leading coefficient (P has degree 40 and Q degree 36), so it can be made monic. This proves the theorem.
+The second equality is the geometric-series expansion, since 2k>=k+1. Both sparse supports and the normalized denominator constant are preserved. This completes the induction.
+
+### Explicit first-order common-factor lift
+
+The five-dimensional kernel decomposition also supplies the compatibility needed to lift the common factor; it is not necessary to demand \(\bar G^2\mid Z\). This distinction matters because at precision \(\pi^k\), the sparse polynomials are only
+\[
+P=GQ+\pi^kR_P,\qquad N=GH+\pi^kR_N,
+\]
+not exactly \(GQ,GH\). Let \(A=\bar R_P+dP\) and \(B=\bar R_N+dN\). The two expressions for the digit give
+\[
+Z=\bar G(\bar H\bar R_P-\bar Q\bar R_N)
+ =\bar P_0dN-\bar N_0dP
+ =\bar G(\bar QdN-\bar HdP).
+\]
+Cancel \(\bar G\) in the domain \(K[X]\). Rearranging yields
+\[
+\bar H A=\bar Q B\quad\text{in }K[X],
+\]
+and hence in \(K[X]/(\bar G)\). This is exactly the first-order compatibility condition for the *corrected residuals*; the condition \(\bar QdN-\bar HdP=0\pmod{\bar G}\) would incorrectly omit the pre-existing residuals.
+
+Since \(\gcd(\bar Q,\bar H)=1\), choose \(u,v\in K[X]\) with \(u\bar Q+v\bar H=1\). In \(K[X]/(\bar G)\), put
+\[
+\gamma=uA+vB.
+\]
+Then
+\[
+\gamma\bar Q=uA\bar Q+vB\bar Q
+ =A(u\bar Q+v\bar H)=A,
+\qquad
+\gamma\bar H=uA\bar H+vB\bar H
+ =B(u\bar Q+v\bar H)=B.
+\]
+Choose the representative \(\gamma\) of degree less than four, and write
+\[
+A-\gamma\bar Q=\bar G q_1,\qquad
+B-\gamma\bar H=\bar G h_1.
+\]
+Lift \(\gamma,q_1,h_1\) to \(O[X]\), and set
+\[
+G'=G+\pi^k\gamma,\quad Q'=Q+\pi^kq_1,\quad H'=H+\pi^kh_1.
+\]
+Because \(2k\ge k+1\),
+\[
+G'Q'=P+\pi^kdP\pmod{\pi^{k+1}},\qquad
+G'H'=N+\pi^kdN\pmod{\pi^{k+1}}.
+\]
+Thus the degree-four common factor itself lifts at every digit. The zero constant term of \(dP\) preserves the normalization \(P'(0)=1\); its sparse support and that of \(dN\) preserve the two prescribed templates. The generic Bezout step is formalized in [Bridge53.lean](../sims/Bridge53.lean). At the final precision Q|P and N=G H follow from the same Bezout and division arguments, and G has unit leading coefficient (P has degree 40 and Q degree 36), so it can be made monic. This proves the theorem.
 
 ## Application to actual local separators
 
