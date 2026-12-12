@@ -44,6 +44,10 @@ def certificate(path=Path(__file__).with_name('carried_merge_profile114.json')):
             A=plus(A,xlog(sum(row)));d=[a+b for a,b in zip(d,delta)]
         assert sum(d)+sum(over.values())==3*sum(L[:e+1])
     assert sum(over.values())==0 and sum(d)==3 and min(d)>0
+    Lcap=plus(iv(1),A)
+    assert Lcap[0]>log_iv(iv(Q(42594,10000)))[1]
+    assert Lcap[1]<log_iv(iv(Q(42595,10000)))[0]
+    print('Exact certificate: 4.2594 < selected K9 growth < 4.2595')
     H=neg(total(xlog(v) for v in p))
     kl=total(prod(iv(v),log_iv(iv(v/(3*w)))) for v,w in zip(d,p))
     logC=sub(plus(iv(1),A),kl);logG=sub(logC,prod(iv(2),log_iv(H)))

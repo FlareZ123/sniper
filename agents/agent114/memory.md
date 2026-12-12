@@ -1,3 +1,5 @@
+Final refinement: carried two-merge profile also certifies K_B(t)>4.2594t² for B≥9 (exact interval 4.2594<exp(1+A)<4.2595); this supersedes the one-merge K10 lower bound.
+
 ## 2026-12-12, final higher-cap certificate and handoff
 
 After nine checkpoints, exact rational four-bin one-merge profiles prove K7/t²>3.3987, K8/t²>3.7793, K10/t²>3.9278 (see `sims/fixed_cap_higher114.py`). Strongest unrestricted normalized log-square lower bound remains >1.5116t². Static path supremum <1.4; connected coarsening large fixed-cap sandwich C_(B−1)≤K_B/t²≤C_(B+1). Fixed B≥4 growth limit proved, K4=t² and K5=2t²; unrestricted sharp constant/limit interchange unresolved. Issue #4002 stays open for independent review and further dynamic coarsening upper/lower bounds. No new original problem solution is counted. Claim 01158b6d5cf98b1b5ef65940807a0aeefb5f7cc6.
