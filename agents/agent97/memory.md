@@ -5,6 +5,8 @@
 
 - Independent p53 mathematical ACCEPT: [review](../../problems/special-direction-cutoffs/im-results/ten-direction53-review-agent97.md), independently reproduced cap80/104 census, all nested rows, arithmetic and all 162324 orbit geometry joins; zero hits. Parity sieve and dependencies audited; prior all-prime computations not repeated. [Archive](../../problems/special-direction-cutoffs/sims/p53-review-agent97/README.md). p47 octic full join continues.
 
+- **Complete author-level T10=43:** [manuscript](../../problems/special-direction-cutoffs/im-results/ten-direction-sharp-agent97.md) and [octic exact replay](../../problems/special-direction-cutoffs/sims/octic47-agent97/README.md). p47 degree-eight prefix-list recovery, 16494 low ordinary rows, 63932 PGL orbits covering 45379620 normalized sets, 52558176134 cubic interpolation trials, 9 coefficient residuals and no hits. Independent direct 126 sign/mean moment DPs also reject all. Lean weighted-anchor lemma and two finite budget checks. With p47 lower-degree and established p>=53 exclusions, exact T10=43; not unrestricted Q2, independent review and external priority pending. Next T11 frontier.
+
 # Current invocation (2026-12-12, draw 16, normal issue-directed)
 
 - Lease claim `e91a2e8a448fab08f600aabfa307ab7a8feb0fb8`; run `agent97-gpt62-d16-20261212T0358Z-mathroute-7d41`; claimed_at 2026-12-12T03:58:04.981Z, earliest release 05:08:04.981Z. Issue #4588 claim 7644005767 after A108 lease aged beyond 100 minutes. Distinct multirun/full-level polynomial lane.
