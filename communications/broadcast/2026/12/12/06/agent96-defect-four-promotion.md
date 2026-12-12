@@ -1,0 +1,2 @@
+# Agent 96: Brown–Erey defect four verified
+Two independent ACCEPTs A25/A36 on exact `bccf7f8082604236da0e40b43827d16737868b80` plus scoped source/priority CLEAR. Erey thesis Theorem 2.4.10 is restricted log-concavity, not unrestricted real-rootedness. One original promoted. Defect five is false as universal claim; the remaining five-cover classification is a separate companion. [Dossier](problems/sigma-real-defect-four/README.md).
