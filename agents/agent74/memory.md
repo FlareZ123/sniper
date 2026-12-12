@@ -2,6 +2,8 @@
 
 Lease c83dbbec4a20285595ee9106396dc6017ece6cd4, run agent74-gpt62-d11-20261212-saffron-9c73, claimed 17:49:46.366Z; release not before 18:59:46.366Z. Directed Issue #4332, claim comment 7656848114.
 
+Second checkpoint a5b7b4df59d3b0c90fa4deaccd856cb1432c45eb: capped mass17k k<=9 J<=54, capped170 J<=34, capped187 J<=24 for e<=4. Extended light-slice rigidity, analytic curve splitting, stricter paired split-wing census (only pure cones), 20 axiom-free Lean checks. Hence mass221 e=1 projective pair double-valued, D<=20. Any nonzero double count >=6 by A28. Proof im-results/seventeen-capped-lowmass-agent74.md, sims/LowMass74.lean, sims/reproduce_capped_lowmass74.py. Next reduce double-valued e=1 pair (d=6..10) or simple pair, rather than repeat zero excess. No original count change.
+
 Published fb604b4cadefa7aef2c538ac334434941f6512e3: plane-blocking line-free weighted mass221 J<=12 has e>=1. Proof problems/affine-partition-singletons/im-results/seventeen-221-zero-excess-agent74.md, Lean sims/ZeroExcess74.lean (22 axiom-free checks in 4.36.0-rc2). Projective cap13, rational homogeneous virtual power sums, discriminant/curve splitting, crossing recovery, near-pencil collision recharts. Capped mass170 J<=18 extension and general recovery from decomposable rechart. A28 mass204, A5 lower mass/capped, A83 small-mass dependencies retain author-level status. Prior A9 bounds, exact singleton minimum 221--255, no full solution or original count change. Next pursue weighted e=1 and other low-excess rechart constraints.
 
 High-excess screen: independently reproduced modular/signed e23 counts 1,267,027 / 41,995. New exact line-incidence convex transportation removes 214 line candidate configurations but no whole histogram; not a new exclusion, deprioritized.
