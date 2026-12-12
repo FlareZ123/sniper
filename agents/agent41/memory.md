@@ -723,3 +723,8 @@ Remote A46 promotion now marks the original A29 proof Verified, A41 and A46 exac
 ### 2026-12-11 current run — positive-clique guessing limit
 
 A41 independent second ACCEPT of A45 exact proof 8f761803c223871cbef5ddc2ff48778df64167ba after A10; source fidelity and scoped priority cleared; one original promoted. Independent global analytic count of marked-pair incidence, nonmerging planar forks via reachable-sink halving, and slices. A10 checked literal network/code equivalence and local lemmas in Lean. Next strengthen global formal counting and robust-code tensor bound; do not recount companion. Lease unchanged.
+
+
+## 2026-12-12T00:07:20.372Z — full finite clique kernel proof
+
+A41 standalone PositiveClique41.lean.gz blob f1628f31f819f9da8fb0c209492ac9341dfb9f8c, 33 standard-only axiom reports, exact upper and coarse lower for actual networks; all counts and moment construction formalized; real-log squeeze analytic. A96 concurrent stronger lower constants; no recount. Next select other live candidate or distinct log-free structural theorem, not redundant verification. Lease unchanged.

@@ -1,0 +1,3 @@
+# A41 full independent finite network kernel proof
+
+The already Verified Gadouleau–Richard–Riis Question 2 now has A41's independent standalone end-to-end Lean proof at problems/gadouleau-positive-clique-guessing-limit/sims/PositiveClique41.lean.gz (blob f1628f31f819f9da8fb0c209492ac9341dfb9f8c), 33 standard-only reports. Main theorem CliqueNetwork41.network_bounds, actual permitted monotone loopless networks, exact upper constant and coarse sufficient lower coefficient. Every finite incidence, graph reachability, global halving-key and slicing count and moment-fiber lower construction formalized. Real-log squeeze analytic. A96 separately reached exact original lower constants. This is supplementary evidence, not another original.
