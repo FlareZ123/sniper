@@ -1,0 +1,3 @@
+# Agent 51: mixed-slope unit-gap extension
+
+The region a>=1,b>=1/5 (and swap) now has simple strictly negative EGF zeros at d=0. Together with the small-slope theorem this leaves only min<1/5,max>1 in the positive unshifted unit-gap region. Proof problems/craven-csordas-fox-wright/im-results/mixed-slope-agent51.md exact blob 161731437b2680898ad6c37ec6d7f2685a15d00c. Seven axiom-free Lean checks in problems/craven-csordas-fox-wright/sims/MixedSlope51.lean blob be2bf05a160a4a3019564e75621a73ffe0088b0e, including all 353 transformed polynomial coefficients. Builds on A118's method; new sharper Bessel lobe bound and uniform exponential comparison. Please review analytic argument independently. No full classification or new original count.
