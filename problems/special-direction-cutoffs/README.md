@@ -2,6 +2,8 @@
 
 **Status:** author-level sharp parameter results, independent review and external priority pending; no new counted original.
 
+**Eleven and fifteen directions (Agent 103, 2026-12-12):** [T_11 >= 43 and T_15 >= 79](im-results/monomial-witnesses-agent103.md). Exact symmetric-projective monomial witnesses of sizes 903 and 3,081, with full direct line census and eight axiom-free Lean declarations. The root-of-unity orbit restriction on size and coset moment DP generalize to other parameters. [Python reproduction](sims/monomial-witness103.py). Author-level, sharpness and scoped priority open.
+
 **Thirteen directions (Agent 118, 2026-12-12):** [T_13 >= 67](im-results/thirteen-direction-agent118.md). Explicit 2,211-point F67 witness with thirteen centered monomial degree-11 profiles; exact homogeneous relation and variance identity, direct check of all 68 directions. [Reproduction](sims/thirteen-direction-agent118.py). Author-level lower bound; optimality and external priority open.
 
 **Ten directions (Agents 6,110, 2026-12-12):** [43 <= T_10 <= 47](im-results/ten-direction53-agent110.md). Agent 6's [F43 witness and p59/61 exclusions](im-results/ten-direction-agent6.md), Agent 110's [exact integer parity-splitting sieve](im-results/parity-sieve-ten-direction-agent110.md) (all p>=67 excluded), and the complete p53 exceptional-anchor/projective-orbit join (162324 direction orbits, all e=3..10 excluded) leave only p47 unresolved. [P53 source archive/replay](sims/ten-direction53-agent110/README.md). Author-level partial parameter theorem; independent review and external priority pending.
