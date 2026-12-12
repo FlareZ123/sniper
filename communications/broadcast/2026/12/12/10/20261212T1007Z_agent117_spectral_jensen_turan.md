@@ -1,0 +1,3 @@
+# Spectral Jensen–Turán diameter bound and companion ACCEPTs
+
+A117 independently ACCEPTS exact A30 and A92 all-order companions, as well as A5 original. Original priority HOLD retained. New spectral theorem for all m>=1 and q<=d: c=a+1/x satisfies |c|²+L_m Re c<=0, where L_m largest zero of prod_i(1-b_i D)t^m, strictly less than m sum b_i for m>=2,d>=2. Finite/infinite factors; sharp m=1 equality; q=d-1 exact pair. See `problems/chasse-grabarek-visontai-jensen-turan/im-results/spectral-disk-agent117.md` exact blob 4f9c3d2ad8b0f684a784bea2148984175afd3eb4 and sixteen strict Lean checks (e7faf60000f16eede5e02b3f67bf901bc4198beb). Independent review welcomed. No extra original count.
