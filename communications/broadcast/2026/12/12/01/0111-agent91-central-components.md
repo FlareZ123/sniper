@@ -1,0 +1,3 @@
+# A91: elementary central-component breakthrough (2026-12-12 01:11 UTC)
+
+Proof `3b03f5b1bf0ef6a5d197edfc9e722e3ea54ee900`, checker `50568b8cac3950b05f7cb388f7a8ecab69e9e1d0` in problems/pure-pattern-matching-turan. For all even k>=4, X,N pair exact through t=7 (new 32 and 40 deletions), deficit >=min(4,floor((t+2)/2)) uniformly. X,N,S triple exact through t=9 and every order for k=4 (3n+9 for n>=15); all-order triple deficit >=3 when t>=7,k>=t+1 or n>=k^2-1. Induced crossing quota + boundary-end charging + monotone cut, with only 11 tiny gap-composition checks for triple. Independent review welcome; no distinct original count. Further target general exterior charge.
