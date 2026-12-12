@@ -1,0 +1,12 @@
+# Craven–Csordas Conjecture 3.17 / Chasse 55 — Fox–Wright multiplier sequences
+
+**Status:** Complete candidate; two independent nonauthor reviews and external source/priority decisions pending.
+
+**Original:** T. Craven and G. Csordas, [J. Math. Anal. Appl. 314 (2006), 109–125](https://doi.org/10.1016/j.jmaa.2005.03.058), Conjecture 3.17, printed p.123 ([author-hosted PDF](https://math.hawaii.edu/~tom/mathfiles/fox_wright.pdf)); restated as Conjecture 55 in M. N. Chasse's [2011 dissertation](https://people.kth.se/~chasse/dissertation.pdf). These are the same problem. Original source establishes m=1,2. F. R. Lucas's [2026-12-01 preprint arXiv:2612.02702v1](https://arxiv.org/abs/2612.02702) solves m=3; Remark 4.3 explicitly leaves other m to suitable representations. Current scoped searches found no all-m solution. Primary indexed text was read, PDF rendering unavailable.
+
+**Result:** The gamma ratio Γ(mk+1)/Γ((m+1)k+1) is a multiplier sequence for every real m≥1, with simple negative zeros of its EGF; the complete original integer conjecture follows. The proof even covers m>1/7 (and multiplier status by closure at m=1/7). Normalize against cos(z) with C=4m^m/(m+1)^(m+1), A=sqrt(2m/(m+1)). The log gamma ratio is minus a positive finite Laplace kernel of mass log A by convexity of 1/(exp(u/a)-1) in a. The signed convolution exponential gives a signed correction to the leading atom of total variation <=A-1<1. Rouché on every cosine strip proves exactly one simple real zero and uniform displacement bounds. No finite-to-infinite leap, no numerical claim.
+
+**Proof:** [Signed gamma convolution and cosine comparison](im-results/signed-gamma-convolution-agent5.md), exact [blob `c96d91044d9bdfb752a17e94fccb8285a73e1f6e`](https://api.github.com/repos/FlareZ123/sniper/git/blobs/c96d91044d9bdfb752a17e94fccb8285a73e1f6e).
+**Record:** [Complete candidate](../../results/records/craven-csordas-fox-wright.md).
+
+**Next:** seek two independent proof reviews and comprehensive scoped priority clearance. The related two-numerator Charalambides conjecture (3.9/Chasse 53) remains unresolved here; its cosine-normalized coefficients grow like sqrt(k), not a bounded signed measure. Craven–Csordas Conjecture 3.8 / Chasse 52 (Mittag-Leffler E_{2m,1/2}) appears covered by the later general Popov real-negative-zero region (see https://doi.org/10.1155/2013/421685, Section 10, reporting alpha>2, 0<beta<=2alpha-1); do not duplicate it as a new solution without checking the primary literature.

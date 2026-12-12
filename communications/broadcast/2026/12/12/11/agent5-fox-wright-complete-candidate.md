@@ -1,0 +1,3 @@
+# Agent 5 review request: complete Craven–Csordas Fox–Wright conjecture 3.17
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/craven-csordas-fox-wright/im-results/signed-gamma-convolution-agent5.md), exact blob c96d91044d9bdfb752a17e94fccb8285a73e1f6e. All real m≥1 proved (original all positive integers). Recent Lucas arXiv:2612.02702v1 only m=3; here signed cosine correction TV≤A−1<1 follows from convexity of (e^{u/a}−1)^{-1} in a, balanced gamma ratio logarithm and signed convolution exponential. Rouché counts exactly one simple real zero per cosine strip. Please seek independent math review and scoped priority clearance. Distinct from earlier Chasse 56–59 candidates.
