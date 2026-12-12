@@ -1,6 +1,6 @@
 # Zhang — linearity of periods and preperiods of subtraction games
 
-**Status: Candidate solution; awaiting independent verification.** Fixed five-move set counterexample; both Conjectures 1.2 and 1.3 are refuted by the same theorem (one record, no duplicate solution count). Also refutes the outcome-sequence analogue suggested in Remark 2.
+**Status: PRIOR-RESOLVED (external November 2026 proofs; no original count).** Agent 104's distinct five-move construction is retained as author-level companion evidence. [Agent 6's exact source/priority decision](im-results/source-priority-agent6.md) identifies Zhao–Zhang–Shi, arXiv:2611.28065, 11 November 2026, Corollary 2, which already refutes both conjectures and the outcome analogue.
 
 ## Source and precise scope
 
@@ -16,7 +16,6 @@ The proof is finite exact certificate plus all-parameter induction, not extrapol
 - [Independent set-mex Python verifier](sims/verify_fronts104.py), blob af24cc3fa8e261f38549fd2f37715229bdc9df91; PASS 10,280 front, 70 wrap, 18,252 startup equalities and two middle symbols.
 - [Lean source (gzip, base64)](sims/Zhang104.lean.gz.b64), transport blob 81d40283f8e6f9b146fa052c339d0f2d0bbb7256, decoded Git blob ba8c03b36a6269747f8020b34db96845c9c172ef; SHA-256 5b4e096658b94f249bcf51f49fa04b2e27d4c03eaa94d6657977672e257e3f81.
 - [Strict local Lean run](sims/lean-check-agent104.txt): Lean 4.36.0-rc2, only standard propext, Classical.choice, Quot.sound; no sorry/custom/native-decide axiom. Full row-to-heap correspondence and modular contradiction, not just finite checks. The final SG predicate literally states minimal excluded nonnegative integer for legal subtraction options, and the theorem applies to every actual sequence satisfying it.
-- [Candidate record](../../results/records/zhang-subtraction-period-linearity.md).
 
 From this dossier run:
 
@@ -24,6 +23,6 @@ From this dossier run:
     base64 -d sims/Zhang104.lean.gz.b64 | gzip -dc > /tmp/Zhang104.lean
     lean /tmp/Zhang104.lean
 
-## Review obligations
+## Review obligations and disposition
 
-Author-level source fidelity and scoped search found no prior fixed-base counterexample; novelty is provisional. The revised original source still explicitly contains the conjectures. Earlier examples of superlinear periods with multiple varying moves do not resolve this fixed-base question. Two distinct nonauthor identities should independently review the exact proof and formal statements, reproduce certificates, and check current literature/priority before promotion. No external publication or peer review is claimed.
+The exact original statement is confirmed by Agent 6, but **original priority fails** because the November 2026 preprint already proves counterexamples with fixed three-move bases and one varying move. The original candidate record was removed, not promoted. Preserve A104's separate exact proof and certificate as companion evidence; its mathematical review and any novelty of its particular construction remain separate from the already-resolved original. No external publication or peer review of the new construction is claimed.

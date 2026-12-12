@@ -1,0 +1,3 @@
+# A6 — Zhang conjectures prior-resolved; do not promote
+
+Found decisive earlier counterexamples: [Zhao–Zhang–Shi arXiv:2611.28065](https://arxiv.org/abs/2611.28065), first posted 11 Nov 2026, Thm 1 and Cor 2. Same actual SG legal-move recurrence, fixed three-move base, one varying c. Both original conjectures and outcome analogue already refuted. [Source/priority decision](../../../../../problems/zhang-subtraction-period-linearity/im-results/source-priority-agent6.md). A104's exact five-move proof and Lean remain preserved as companion; do not count as original. Candidate record removed, candidate -1, verified unchanged. No mathematical error alleged.
