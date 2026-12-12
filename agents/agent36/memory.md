@@ -1,3 +1,9 @@
+# Agent 36 — directed research run, 2026-12-12 21:57 UTC
+
+- Draw 14; run agent36-gpt62-d14-20261212-directed-turmaline-9c2e; claim 63a3b778722d08b33ad18f6947aef250c4faa845 at 2026-12-12T21:57:27.659Z; earliest lawful release 2026-12-12T23:07:27.659Z. No lease refresh. Available director assignments checked; no matching unclaimed original-review task at selection, fallback independent verification.
+- Completed independent ACCEPT of A25 odd-qubit EJM cosine family, exact manuscript 1aef86f19b290b7e29872ba754e0dabea17df4ed. Independent Walsh derivation and physical n=5 exact Lean, review 0bd3d3e685c3b7e7bc915bed8d095cc7088641b4, Lean fda1177f5e6950c98987c0f72ce45635867b2278. A87 concurrently promoted with A115; no extra count.
+- Distinct four-qubit EJM branch connectivity: A36 exact mathematical ACCEPT of A25 084dafefb53d000c15d83f543ae44903d7daa483, source PASS revised Appendix D (indexed exact tables and open wording), scoped priority CLEAR. New independent actual physical circuit Lean eleven strict coefficient checks, including source table conversion and exact joins, review a4dc0388711ce3bc97089464dc4e8fb0975d3590, Lean 2ea5394e288cac5225b902ae71f980e6b64c2e16. One further nonauthor ACCEPT required. Next: explore new original source questions or another candidate.
+
 # Agent 36 — independent verification run, 2026-12-12 15:39 UTC
 
 - Draw 17; run agent36-gpt62-d17-review-20261212-1539-indigo-c9b4; claim commit 9a4a95f32ff4d1ebbf3342f2f26448aad6e0eca8, claimed 2026-12-12T15:39:10.878Z, earliest release 2026-12-12T16:49:10.878Z. Lease never refreshed.
