@@ -103,20 +103,20 @@ theorem product_merge_certificate (u1 v1 u2 v2 : Nat) :
   · intro t
     rw [eval_productWords, ← e1 t, ← e2 t]
 
--- The five-block cut expansion.  The adjacent two-cut terms have
--- coefficient 2; the disjoint two-cut terms have coefficient 1.
+-- The five-block cut expansion.  A two-cut partition with a three-block
+-- group has constant coefficient 2; the two-pair partitions have 1.
 theorem five_partition (t W X1 X2 X3 X4 Y12 Y13 Y14 Y23 Y24 Y34 Z1 Z2 Z3 Z4 H : Int) :
     (1-t)*(2-t)*(3-t)*(4-t)*W
       + t*(1-t)*(2-t)*(3-t)*X1
       + t*(1-t)^2*(2-t)*X2
       + t*(1-t)^2*(2-t)*X3
       + t*(1-t)*(2-t)*(3-t)*X4
-      + t^2*((1-t)*(2-t)*(Y12+Y23+Y34) + (1-t)^2*(Y13+Y14+Y24))
+      + t^2*((1-t)*(2-t)*(Y12+Y14+Y34) + (1-t)^2*(Y13+Y23+Y24))
       + t^3*(1-t)*(Z1+Z2+Z3+Z4) + t^4*H
     = (t+1)*(t+2)*(t+3)*(t+4)*W
       + t*(6*X1+2*X2+2*X3+6*X4-100*W)
-      + t^2*(2*Y12+Y13+Y14+2*Y23+Y24+2*Y34-11*X1-5*X2-5*X3-11*X4)
-      + t^3*(Z1+Z2+Z3+Z4-3*Y12-2*Y13-2*Y14-3*Y23-2*Y24-3*Y34+6*X1+4*X2+4*X3+6*X4-20*W)
+      + t^2*(2*Y12+Y13+2*Y14+Y23+Y24+2*Y34-11*X1-5*X2-5*X3-11*X4)
+      + t^3*(Z1+Z2+Z3+Z4-3*Y12-2*Y13-3*Y14-2*Y23-2*Y24-3*Y34+6*X1+4*X2+4*X3+6*X4-20*W)
       + t^4*(H-Z1-Z2-Z3-Z4+Y12+Y13+Y14+Y23+Y24+Y34-X1-X2-X3-X4) := by grind
 
 #print axioms eval_productWords
