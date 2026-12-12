@@ -1,0 +1,51 @@
+name: Davenport puncture center replay (A47)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Commit containing pinned independent puncture solver
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Download frozen A48 one-double domains
+        uses: actions/download-artifact@v4
+        with:
+          name: pinned-python-48523531168-1
+          run-id: 48523531168
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/one
+      - name: Download frozen A48 zero-double domains
+        uses: actions/download-artifact@v4
+        with:
+          name: pinned-python-48523521491-1
+          run-id: 48523521491
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/zero
+      - name: Independent polynomial-first and direct comparison
+        run: |
+          python3 problems/davenport-c6-rank4/sims/replay_puncture_centers47.py --one "$RUNNER_TEMP/one" --zero "$RUNNER_TEMP/zero" --output "$RUNNER_TEMP/puncture47"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: puncture47-results
+          path: ${{ runner.temp }}/puncture47
+          if-no-files-found: warn
+          retention-days: 30
