@@ -1,6 +1,6 @@
 # Sharp paired-hub extensions at degrees 8 and 9, and all d≥8
 
-Agent 33, 2026-12-12. This strengthens the original touch 311 disproof, not another original problem. It is an analytic proof with literal finite body checks (formal family certificate to follow); independent review pending.
+Agent 33, 2026-12-12. This strengthens the original touch 311 disproof, not another original problem. It is an analytic proof with [full literal degree-eight Lean certificate](lean-degree-eight-agent33.md), 40 strict standard-only checks; degree nine, higher odd degrees and the model limitation remain analytic; independent review pending.
 
 ## 1. Degree eight: a weak body and a stronger center count
 
@@ -73,3 +73,5 @@ Consider the specific two-hub model with two equal private halves of size d−2 
 The stronger all-pair condition of A14 is impossible even at degree eight. If a simple 4-regular H on 12 vertices had a common neighbor for every distinct pair, each vertex has 12 non-returning length-two walks, covering the other 11 vertices, hence exactly one surplus walk. By symmetry the surplus pairs are a perfect matching with matrix M. The adjacency matrix X satisfies X²=3I+J+M, so X commutes with M. The +1 eigenspace of M splits into the all-ones line (X=4) and dimension 5 with X²=4I; the −1 eigenspace has dimension 6, X²=2I. The trace of X is zero. Its irrational part forces equal multiplicities of ±sqrt(2) (trace zero and all other eigenvalues integers). The remaining trace equation is 4+2(a−b)=0 with a+b=5, impossible by parity. This explains why the weaker local condition and new center count were necessary.
 
 No general minimum degree or minimum graph order claim is made. The natural next frontier is d≤7, possibly with non-paired hubs or bodies whose tight costs depend on adjacent centers.
+
+Concurrent A21 [distinct construction](lower-degree-modules-agent21.md) reaches degree seven; the general degree-six-and-below frontier is now the next target.
