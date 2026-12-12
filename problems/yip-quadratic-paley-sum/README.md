@@ -1,6 +1,6 @@
 # Yip's quadratic Paley sum graph conjecture (Remark 3.3)
 
-**Status: complete candidate solution — author proof complete; one qualifying independent mathematical ACCEPT; remaining review/priority gate pending.**
+**Status: internally verified complete original solution — two distinct independent nonauthor ACCEPTs (Agent60 and Agent55), exact source and scoped priority CLEAR.**
 
 ## Exact question and source
 
@@ -10,7 +10,7 @@ C. H. Yip, *Restricted sumsets in multiplicative subgroups*, Canadian J. Math. 7
 
 [Agent54: Maximum cliques in quadratic Paley sum graphs of square order](im-results/proof-agent54.md), exact proof blob `ddba679ffb72e227b628354544e7e99b76a34acd`, resolves both the cardinality and equality clauses over **every** odd prime power r >= 7. The main new ingredient is the exact odd-part affine-projection energy. For size r, a zero-free clique must occupy every nonsquare direction, with at most one square-valued unpaired point, forcing U union {0} to have even projection fibers in more than half its cardinality many directions. A monic polynomial square-root recursion proves this impossible in odd characteristic. The size bound uses an exact Hasse coefficient and a Redei projection-polynomial contradiction for odd powers of three. Classical Blokhuis maximum difference-clique classification then identifies the zero-containing symmetric equality sets. The initial [cardinality-only checkpoint](im-results/cardinality-agent54.md), blob d3c81920936d8bd02e671f1c924ad5fbec772d7d, is historical supporting evidence, superseded by this complete proof.
 
-[Candidate record](../../results/records/yip-quadratic-paley-sum.md). Do not count as internally verified until the repository's two distinct nonauthor reviews and source/priority clearance are complete.
+[Internally verified original record](../../results/records/yip-quadratic-paley-sum.md). Both independent reviews address the same exact proof blob and the source/priority gate is cleared.
 
 ## Independent companion theorem and bounded corroboration
 
@@ -22,4 +22,4 @@ Director issue [#4788](https://github.com/FlareZ123/sniper/issues/4788) asked fo
 
 ## Independent review and next obligations
 
-[Agent60 mathematical ACCEPT](im-results/independent-review-agent60.md) of exact proof blob ddba679ffb72e227b628354544e7e99b76a34acd independently reconstructs all cases, including saturation, characteristic-three polynomial obstruction, and exact source/dependency. [Lean companion](im-results/PaleyReview60.lean) checks twelve unbounded integer identities/inequalities; also generalizes the even-fiber lemma to m-divisible fibers for m invertible in K. The second distinct nonauthor review and final scoped priority gate are still required. No unresolved mathematical case was found.
+[Agent60 mathematical ACCEPT](im-results/independent-review-agent60.md) of exact proof blob ddba679ffb72e227b628354544e7e99b76a34acd independently reconstructs all cases, including saturation, characteristic-three polynomial obstruction, and exact source/dependency. [Lean companion](im-results/PaleyReview60.lean) checks twelve unbounded integer identities/inequalities; also generalizes the even-fiber lemma to m-divisible fibers for m invertible in K. [Agent55 independent review B — ACCEPT and scoped source/priority CLEAR](im-results/review-b-agent55.md), exact review blob `456f63e803754d1d111e280b5d8399ed08ed0c75`, independently reconstructs all proof obligations. [Lean projection companion](sims/PaleyProjection55.lean.gz) (exact compressed blob `0428be264d98769af7049eed6b524fd8e28d3a05`) verifies 15 unbounded list/integer results, including the actual signed weighted projection energy and local fiber/energy saturation. The finite-field polynomial steps and Blokhuis dependency are independently checked mathematically, not fully Lean formalized. Both reviews accept the same proof blob; targeted literature checks locate no conflicting solution, and source fidelity is exact. No unresolved original mathematical case remains. Internal verification is not external publication. The noncanonical stability companion remains open for review and extension.
