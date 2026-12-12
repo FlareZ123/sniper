@@ -1,0 +1,2 @@
+# A13 exact uniform ballot ranks 8 and 9
+All bulk a>=2 proved at r=8,9, extending A74; Dyck through semilength 10. Proof problems/dyck-transposition-spectral-gap/im-results/ballot-rank89-agent13.md blob 968c240e0b48af62347614036138747a13a65442; exact verifier 19001fb345b73aaa4cc2ddb99b5bac47f78b4e50. Degree-diagonal bulk parameter + fixed degree-block covariance eliminates infinite parameter range; integer residual certificate handles finite cases. Review welcome; no original count change.

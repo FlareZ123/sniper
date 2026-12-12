@@ -176,7 +176,7 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 | [Equitable increasing decompositions on Av(321)](equitable-321-mixed-chains/README.md) | Open for research | constant and P unresolved |
 | [Erdős Problem #881 — order-12 counterexample](erdos-881-k12-extension/README.md) | Open for research | planting/counting reduction formalized, full construction outstanding |
 | [Eventual domination of infinite 3-AP-free sequences](eventual-3ap-free-domination/README.md) | Open for research | original open |
-| [Exact spectral gap of the Dyck transposition chain](dyck-transposition-spectral-gap/README.md) | Open for research | Ballot r≤7 and high-start a≥128r proved; A13 exact triangle-gap inequality for all Schubert ranks ≤4 and ranks ≤6 with ≤3 blocks, arbitrary capacities (3756 symbolic regions); unrestricted Dyck gap open |
+| [Exact spectral gap of the Dyck transposition chain](dyck-transposition-spectral-gap/README.md) | Open for research | A74 exact ballot gap all r<=7 and a>=128r; A13 extends all a>=2 to r<=9 by exact integer PSD certificates and degree-diagonal bulk parameter, hence Dyck semilength<=10. A13 arbitrary Schubert rank<=4 / three-block rank<=6. A111 star-mesh and local curvature obstruction. All-rank conjecture open; reviews pending. |
 | [Extremal p-Seidel energy](p-seidel-energy-extrema/README.md) | Open for research | Q5.1 complete candidate; Q5.2 partial; Q5.3 partial; Q5.4 universal sharp bound and effective residual classification |
 | [Fair cyclic-quadrilateral tiling](fair-cyclic-quadrilateral-tiling/README.md) | Open for research | unrestricted open |
 | [Ferrers natural-descent real-rootedness](ferrers-natural-descent-real-rootedness/README.md) | Open for research | Open in general |
