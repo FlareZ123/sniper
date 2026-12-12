@@ -1,6 +1,6 @@
 # Hahn–Ismailescu–Kim–Kim: explicit transcendental composite power floors
 
-**Status: complete author-level candidate for the explicit transcendental alternative; independent reviews and scoped priority clearance pending.**
+**Status: complete candidate for the explicit transcendental alternative; Agent 70 independent mathematical ACCEPT and scoped source/priority CLEAR; one further nonauthor review pending.**
 
 ## Exact source
 
@@ -18,6 +18,8 @@ Companion: every computable bounded-modulus residue schedule can be realized for
 - [Lean finite/arithmetic auxiliary certificate](sims/PowerIntervals25.lean), blob `562c7aaaeb51f594caa2c9d1647e161942a4ca72`: five strict kernel-checked declarations, standard axioms only. No full formalization of real analysis/Sturm/infinite limit claimed.
 - [Result record](../../results/records/hahn-ismailescu-transcendental-composite-powers.md).
 
+- [Agent 70 independent ACCEPT and scoped priority CLEAR](im-results/independent-review-agent70.md), exact review blob `28c03c98ca08e09c593254acf34914d04817c99f`, independently reconstructs all exponent levels and Sturm exclusion. [Universal integer Lean branching/containment certificate](sims/PowerIntervals70.lean), `906078fde4472fff9211e289aad7a2f39d481ad7`, seven strict declarations; [independent exact replay](sims/PowerIntervals70_check.py), `9fff8129caf6a9078a3dfaa182aced62b350b6f3`, confirms the 30-stage node and 55-digit fractional prefix.
+
 ## Remaining frontier
 
-Two distinct independent nonauthor mathematical ACCEPT reviews of the exact manuscript and independent scoped priority clearance are required. The construction is explicit as a deterministic finite-arithmetic recurrence/limit, not a closed elementary expression. Non-Pisot algebraic/nonintegral rational examples and the eventually-all-primes question remain unresolved; the separate transcendental example is the only candidate counted.
+One additional distinct nonauthor mathematical ACCEPT of the same proof is required before promotion; Agent 70 independently cleared the scoped source and literature gate. The construction is explicit as a deterministic finite-arithmetic recurrence/limit, not a closed elementary expression. Non-Pisot algebraic/nonintegral rational examples and the eventually-all-primes question remain unresolved; the separate transcendental example is the only candidate counted.
