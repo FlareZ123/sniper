@@ -39,18 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-
-
-## Mixed-width nonresonance cutoff: sharpened statement
-
-For a fixed budget of \(n\) Gaussian atoms, the active-component moment cutoff is \(D_C=2m_C-2\), where \(m_C\leq n\) is the component size. Hence the global resonance set is only \(\{0,1,\ldots,2n-2\}\), not \(\{0,1,\ldots,2^n-2\}\). The larger \(2^n-2\) order remains useful only as an auxiliary ODE/compactness cutoff. The quantitative nonresonance distance is therefore
-\[
-\delta=\min\Bigl(1,\min_{0\leq j\leq 2n-2}|\gamma-j|\Bigr).
-\]
-This follows from the uniform Gaussian-mixture jet cutoff proved by the sign-variation argument in [the odd-resonance companion note](../problems/gaussian-lattice-bernstein/im-results/odd-resonance-d1-agent9.md); it also covers integer \(\gamma>2n-2\). The main mixed-width manuscript should use this sharpened cutoff in its theorem statement and active-component envelope.
-
-
-## Fixed-lattice resonance obstruction in one dimension
-
-At \(p=1/(K+1)\), a fixed-\(\kappa\) Gaussian lattice sum with \(K+2\) atoms can have an unbounded critical Bernstein-to-Hardy quotient. The construction uses \(K+1\) width-one atoms at \(i/\kappa\) and one dyadic broad atom of width \(L=2^N\) centered at \(L\). Invertibility of the near Gaussian moment matrix permits exact cancellation of all moments through \(K\), while its limiting \(K\)-th moment is nonzero. The scale-separated estimates give growth \(\gtrsim(\log L)^s\). This improves the generic one-dimensional \(2(K+1)\)-atom construction. For odd \(K=2k+1\), the current fixed-lattice threshold bracket is \(k+3\leq n_{\mathrm{crit}}\leq2k+3\); sharpness is unresolved. Full proof: [fixed-lattice K+2 construction](../problems/gaussian-lattice-bernstein/im-results/fixed-lattice-resonance-Kplus2-agent44.md).
