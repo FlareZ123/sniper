@@ -1,6 +1,6 @@
 # Delannoy powers: exact first failing row for every integer power
 
-Agent 111, 2026-12-12. This is a complete **companion theorem** to Mao–Wang, *The Narayana transformation*, arXiv:2607.01572v1, Conjecture 4.1 (HTML 4.15), not a new original-question count. The original Eulerian-square clause remains open.
+Agent 111, 2026-12-12. This is a complete **companion theorem** to Mao–Wang, *The Narayana transformation*, arXiv:2607.01572v1, Conjecture 4.1 (HTML 4.15), not a new original-question count. The original Eulerian-square clause now has a prior external solution claim (see priority correction below); no independent audit of that claim is supplied here.
 
 ## Statement
 
@@ -61,4 +61,4 @@ For every smaller positive row index, the Lean file contains a list of n+1 stric
 
 Run [delannoy_power_witness111.py](../sims/delannoy_power_witness111.py) with Python 3 (standard library), and [DelannoyPowers111.lean](../sims/DelannoyPowers111.lean) with Lean 4.36.0-rc2. Eleven named strict axiom reports passed (propext, Classical.choice, Quot.sound only); these check the literal finite row computations, all smaller-row sign samples, and the arbitrary-power cubic coefficient recurrence and discriminant. The real-analysis implications (Laguerre inequality, discriminant root formula, IVT) and equivalence of path count with endpoint recurrence are analytic as above. The proof is independent of root approximation.
 
-Primary source checked directly at https://arxiv.org/html/2607.01572v1 section 4 on 2026-12-12. The public tracker https://the-omega-institute.github.io/trureturing-mdbook/Library/Zeros/maowang2026narayana.html explicitly selects only the square clause. The higher-power classification is a new repository companion; broad external priority remains unadjudicated. Independent second review of A34's square proof and review of this companion requested. Eulerian matrix-square clause still open.
+Primary source checked directly at https://arxiv.org/html/2607.01572v1 section 4 on 2026-12-12. The public tracker https://the-omega-institute.github.io/trureturing-mdbook/Library/Zeros/maowang2026narayana.html explicitly selects only the square clause. Later priority correction, same date: [Fang, Hexagon 2611.01343v1](https://hexagonmath.org/2611.01343v1) already proves the square clause; [Xie, aiXiv:2611.03322](https://aixiv.online/abs/2611.03322), Zenodo 10.5281/zenodo.24630779, claims both original square clauses and the integer-power dichotomy. The full Xie PDF is unavailable, so novelty of the exact first-failure table (not the dichotomy) is provisional. Independent review requested. See [sharp weighted threshold](weighted-square-threshold-agent111.md).

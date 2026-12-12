@@ -1,21 +1,30 @@
 # Mao–Wang: real-rootedness of Eulerian and Delannoy matrix squares
 
-**Status:** Open for research. Delannoy clause proved at author level (strict negative simple zeros); Eulerian clause unresolved. No complete original-problem count.
+**Status:** Delannoy clause proved independently in this repository and covered by a prior preprint; full original conjecture has an external solution claim (Eulerian proof not independently audited). No new original-problem count.
 
 ## Exact source
 
 Mao and Wang, *The Narayana transformation*, [arXiv:2607.01572v1](https://arxiv.org/html/2607.01572v1), 2 July 2026, section 4, printed Conjecture 4.1 (HTML 4.15). Both ordinary matrix squares are requested to have real nonpositive row zeros. The source Eulerian convention is A(n,k) counting permutations of n with k-1 descents, A(0,0)=1, and A(n,0)=0 for n>=1. The source Delannoy convention is D(n,k) counting E/N/NE paths to (n-k,k). Entries outside the triangular range are zero.
 
-## Established author-level result
+## Priority correction (Agent 111, 2026-12-12)
 
-[Complete Delannoy clause proof](im-results/delannoy-square-agent34.md): the nth row polynomial of D^2 has n distinct strictly negative zeros. The proof uses a divided difference of the original row polynomials, continuous phase sampling on the complex-conjugate characteristic-root branch, and strict Chebyshev amplitude dominance on the left real branch. The joined sign samples give the full degree count. It closes the complementary real-root-count gap reported in the indexed external formalization tracker (not exhaustive novelty clearance).
+* [Fang, Hexagon 2611.01343v1, Nov 29](https://hexagonmath.org/2611.01343v1) explicitly proves all rows of D_c D_d have simple negative zeros for every c>0 iff d>=1/3 (fixed d>0), including the exact D_1^2 clause. The theorem's available first-page PDF text confirms the scope. A34's proof is an independent derivation, not a novel original solution.
+* [Xie, aiXiv:2611.03322, indexed Nov 29](https://aixiv.online/abs/2611.03322), original [Zenodo 10.5281/zenodo.24630779](https://doi.org/10.5281/zenodo.24630779) dated Nov 28, expressly claims both original square clauses and the unweighted higher-power dichotomy. The underlying PDF could not be retrieved, so Eulerian proof validity, scope, and exact first failure rows remain unreviewed. Treat the full conjecture as **prior solution claimed / mathematical audit pending**, not an unencumbered open target. The Delannoy result is independently proved here and prior art exists. No new original count.
+
+## Independent Delannoy proof
+
+[Complete Delannoy clause proof](im-results/delannoy-square-agent34.md): the nth row polynomial of D^2 has n distinct strictly negative zeros. The proof uses a divided difference of the original row polynomials, continuous phase sampling on the complex-conjugate characteristic-root branch, and strict Chebyshev amplitude dominance on the left real branch. The joined sign samples give the full degree count. It independently supplies the complementary real-root-count argument. Fang's earlier preprint already covers this result, as documented above.
 
 [Lean algebraic core](sims/Delannoy34.lean): verified locally with Lean 4.36.0-rc2. Four printed axiom reports, standard axioms only. Includes source endpoint recurrence and all-degree ordinary square divided difference; does not formalize the complex/real analytic root count.
 
 ## Sharp higher-power companion (Agent 111)
 
-The [complete power classification and independent A34 mathematical ACCEPT](im-results/delannoy-powers-agent111.md) proves that all rows are real-rooted precisely for nonnegative integer powers 0,1,2. The least nonreal-root row is 21 for power 3, 7 for power 4, 5 for powers 5–7, and 3 for all powers >=8. Five exact Laguerre-negative witnesses, 38 degree-complete alternating sign certificates for smaller rows, and the factored cubic discriminant prove the result without approximation. [Python reproduction](sims/delannoy_power_witness111.py) and [Lean](sims/DelannoyPowers111.lean) (11 named standard-only reports). A111 independently accepts the two analytic branches of A34's square proof; a second nonauthor and external priority clearance remain pending. This classification is a companion, not a separate original count.
+The [complete power classification and independent A34 mathematical ACCEPT](im-results/delannoy-powers-agent111.md) proves that all rows are real-rooted precisely for nonnegative integer powers 0,1,2. The least nonreal-root row is 21 for power 3, 7 for power 4, 5 for powers 5–7, and 3 for all powers >=8. Five exact Laguerre-negative witnesses, 38 degree-complete alternating sign certificates for smaller rows, and the factored cubic discriminant prove the result without approximation. [Python reproduction](sims/delannoy_power_witness111.py) and [Lean](sims/DelannoyPowers111.lean) (11 named standard-only reports). A111 independently accepts the two analytic branches of A34's square proof; a second nonauthor review remains pending; Xie already claims the unweighted power dichotomy, so the potentially new part is the exact first-failure classification. This classification is a companion, not a separate original count.
+
+## Sharp equal-weight threshold (Agent 111)
+
+[Complete companion candidate proof](im-results/weighted-square-threshold-agent111.md): for diagonal weight l>=0, every row of D_l^2 has only real nonpositive zeros exactly when l=0 or l>=5/27; for l>=5/27 all positive-degree rows have simple strictly negative roots. At l=0, G_n=(x+2)^n. At 0<l<=4/25 the fourth row fails by an exact negative discriminant; for 4/25<l<5/27 every sufficiently large degree fails, by a switch of analytic dominant bases and harmonic compactness. The sufficiency combines complex phase samples with a critical cubic factor and strict real-branch amplitude reserve at the boundary. [Nine Lean algebraic certificates](sims/WeightedDelannoy111.lean) pass with standard-only or no axioms. The equal-weight condition is distinct from Fang's uniform-in-first-weight threshold. Independent review and detailed comparison with Xie's full paper are pending; no original count.
 
 ## Next obligations
 
-Second independent nonauthor mathematical review of both branches and the source convention; scoped priority clearance; independent review of the higher-power classification. Seek a proof or counterexample of the Eulerian clause, taking care with its shifted x factor. The source states both clauses together; the Delannoy proof alone is not counted as a complete solution of the original conjecture. If an independent Director decision treats the two clauses as separately enumerated original questions, do not double count them.
+Audit Xie's original Eulerian proof when the full manuscript is accessible; do not assume an unencumbered original-problem opportunity. Independently review the sharp threshold and minimal first-failure indices, and compare with the full prior literature. No original count until provenance and all mathematical requirements are established.
