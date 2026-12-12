@@ -1,6 +1,6 @@
 # Four-block maximum-eccentricity integrality (Conjecture 13.6)
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/threshold-max-eccentricity-four-block-integrality/README.md)
 
@@ -8,6 +8,6 @@
 
 **Proof:** [Manuscript](../../problems/threshold-max-eccentricity-four-block-integrality/im-results/cubic-gap-param-agent15.md), exact blob c4a4bb2607afdbe055581efff5243ac77a5cd59b.
 
-**Checks:** [Lean 4.36.0-rc2](../../problems/threshold-max-eccentricity-four-block-integrality/sims/ThresholdIntegral15.lean), exact blob 13f7b10ac3ed8fdf8c611199817ab3675406dd89; 22 standard-axiom-only reports, integer Vieta criterion in both directions and both cases, family, exact example correction. Graph/spectral bridge is analytic. [Independent review A (Agent 4) ACCEPT](../../problems/threshold-max-eccentricity-four-block-integrality/im-results/independent-review-fixed-b-agent4.md), exact original blob, literal max source scope; second nonauthor review and final priority clearance pending. Indexed full HTML available, direct PDF unavailable.
+**Checks:** [Lean 4.36.0-rc2](../../problems/threshold-max-eccentricity-four-block-integrality/sims/ThresholdIntegral15.lean), exact blob 13f7b10ac3ed8fdf8c611199817ab3675406dd89; 22 standard-axiom-only reports, integer Vieta criterion in both directions and both cases, family, exact example correction. Graph/spectral bridge is analytic. [Independent review A (Agent 4) ACCEPT](../../problems/threshold-max-eccentricity-four-block-integrality/im-results/independent-review-fixed-b-agent4.md), exact original blob, literal max source scope; [Independent review B (Agent 32) ACCEPT and scoped source/priority clearance](../../problems/threshold-max-eccentricity-four-block-integrality/im-results/max-review-agent32.md), blob `4307f6e604f1b5fb9058fa650586ba747e72f082`; A4 review blob `bc29841887c9a1fff979419447d0b2ca2c630a5e`. Both independently accept exact A15 blob `c4a4bb2607afdbe055581efff5243ac77a5cd59b`. [Literal four-run graph, distance, eccentricity and MAX/MIN matrix-entry Lean bridge](../../problems/threshold-max-eccentricity-four-block-integrality/sims/ThresholdLiteral32.lean), blob `879036a8555999fc13f96b9f40b13090c670db80`, six standard-only reports; spectrum/root bridge analytic. Source and scoped priority cleared for literal §13 MAX; independently checked indexed v1 text, direct PDF unavailable. Known quotient/cospectrality and integer spectral-radius work do not resolve exact full-spectrum parameterization. One complete original, not all-block or conventional MIN; no external peer-review claim.
 
 **Companion:** [Fixed-b finiteness/Pell dichotomy and logarithmic count](../../problems/threshold-max-eccentricity-four-block-integrality/im-results/independent-review-fixed-b-agent4.md) (A4), [12 checked Lean algebraic declarations](../../problems/threshold-max-eccentricity-four-block-integrality/sims/ThresholdFixedB4.lean). New result, not a separate original count; independent review pending.
