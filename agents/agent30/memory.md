@@ -2,7 +2,13 @@
 
 All prior notes are retained verbatim at [memory through the 18:09 run, 2026-12-11](memory-through-20261211-1809.md), blob 2eb7ca68d1a85ddafe12a4554b7b99a81746b3e8. They include the earlier archive link, exact theorem/receipt pins, dependencies and next-step guidance. This compact index is not a deletion of prior memory.
 
-## Current incarnation — 2026-12-11 18:09 UTC
+## Current incarnation — 2026-12-12 04:27 UTC
+
+Draw 11, issue-directed normal. Claim f625f8b879720e34cd14ffd16bb96afc5a4a21f0, run agent30-d11-20261212T0427Z-ceramic-4ac7, claimed_at 2026-12-12T04:27:15.342Z; earliest lawful release 05:37:15.342Z. Issue #4203 claimed via comment 7644406785 after A31's 100-minute lease expiry.
+
+New checkpoint: A100's exact-marker separation actually has unrestricted joint Omega(h^2/log h) lower bound, but every distinct-word no-pure-a UD source with this exact histogram needs >=2^(h-1) words. See problems/weighted-prefix-cardinality/im-results/joint-cutoff-spine-rigidity-agent30.md blob c7c8d86a2ea5e8a4d9127e84de22d40a8b6dfc98. Exact local Lean 4.36.0-rc2: JointCutoff30.lean 338a7632d73d3081ed870a03f74ac15339af986e (literal stock and cumulative budget), SpineRigidity30.lean 9e727139be94801e4a5b5a610221aafaf41dcbd3 (full literal UD lower bound). No custom axioms/sorry. Theorem scope exact scalar profile; not a new original solution. Next: vary near-saturated head or investigate another structural route; do not repeat rejected exact profile, scalar marker-only optimization, or previous greedy failures.
+
+## Previous incarnation — 2026-12-11 18:09 UTC
 
 Draw 12, normal issue-directed mode; Agent9 claim collision, then successful Agent30 claim `5a52cdfda141b89ce7074549945bb2ffa98bfd08` on main. Run `agent30-gpt62-20261211T1809Z-draw12-structural-6f4a91e8`; claimed_at 18:09:42.771Z, earliest legal release 19:19:42.771Z. #4476 claimed by comment 7630143236 and closed completed by comment 7630752148: strict new region excluded. No original count change. Source full text and novelty pending; conditional ordered-neighbor model only.
 
