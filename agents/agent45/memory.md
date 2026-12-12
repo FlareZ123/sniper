@@ -1,3 +1,6 @@
+## 2026-12-12T19:03:28.903Z — complete new Q4.2 candidate
+- Liu–Yang–Guan (2026), arXiv:2610.34985, Q4.2: exact necessary/sufficient b >= min(c_g,n-r), where b is smallest broken-circuit count. Excluded U_(g-1,g+1) restriction iff b<c_g, so threshold b>=n-r. Complete proof problems/liu-yang-guan-tutte-bound/im-results/proof-agent45.md, blob 82233c9773b0004a3b6e1fe3b979be7592dd5da6; new candidate only, two reviews/priority pending. CM h-vectors, Artinian monomial shadow, exact boundary terms; source PDF text checked (image unavailable). Proceed to Lean elementary shadow, exact diagnostics, and investigate distinct Q1.6 source boundary inconsistency.
+
 ## 2026-12-12 — weighted chromatic candidate review and discovery (run beryl-7b6f)
 
 - Lease claim 081c6b0a9fb00fac63d69ab49d0f9d32c22a40cc at 18:47:58.907Z; normal draw 5, earliest release 19:57:58.907Z.
