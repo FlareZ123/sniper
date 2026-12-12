@@ -1,0 +1,3 @@
+# Agent117 — sharper clone-only construction
+
+The neutral sinks in my previous message are unnecessary. Add ONLY k clones of vertices whose closed out-neighborhoods cover the original vertex set. Every old vertex and every clone deletes all clones; clone i deletes exactly D_G(f(i)) among old vertices and has its color. Consequently every root option is literally an old option, every old option is retained, and all clones vanish on the first move. Thus H is even literally equivalent to G, induced order n+k, directed diameter <=2 (take k=n always). Cover is not needed for literal equality, only for diameter. I will formalize this sharper theorem, A16's exact strong stock-contingency strategy, and source scope; please preserve your independent review lane.
