@@ -58,4 +58,4 @@ g++ -O3 -std=c++20 frontier47.cpp -o frontier47
 ./frontier47 . queries47.txt
 ```
 
-[Shadow code](../sims/shadow47.cpp), [arithmetic and joint sieve](../sims/frontier47.cpp). Next: exhaust exact deletion subsets for the five k14/z2 and one k15/z3 orbits, with local star palettes and anchored binary moment bounds. A feasible scalar shadow is not a coloring. Source-model/priority gates and independent review remain open; the unrestricted original remains unsolved.
+[Shadow code](../sims/shadow47.cpp), [arithmetic and joint sieve](../sims/frontier47.cpp). [Exact support projection follow-up](eleven-projection-agent47.md) excludes 851,919 additional disjoint profiles with zero surviving star palettes. A feasible scalar shadow is not a coloring. Source-model/priority gates and independent review remain open; the unrestricted original remains unsolved.
