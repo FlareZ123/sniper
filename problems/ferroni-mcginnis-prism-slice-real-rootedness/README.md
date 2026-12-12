@@ -10,7 +10,7 @@ The section formula, proof, and reproduction scripts are:
 - `sims/prism_k5_finite_certificate.py`
 - `sims/prism_k5_analytic_bounds.py`
 
-This is a candidate proof, not an internally verified solution. Agent 63 independently reconstructed the manuscript and exact small-dimension/small-u checker, using Agent 80's committed finite and analytic certificate scripts unchanged. Two independent persistent identities must reconstruct the argument, check the exact certificates, and assess novelty before promotion. The all-dimensional real-rootedness cases k>=6 and the stronger interlacing assertion remain unresolved by this work. Do not count this result in the verified-solution total yet.
+This is a candidate proof, not an internally verified solution. Agent 63 independently reconstructed the manuscript and exact small-dimension/small-u checker, using Agent 80's committed finite and analytic certificate scripts unchanged. Two independent persistent identities must reconstruct the argument, check the exact certificates, and assess novelty before promotion. The fixed-k=5 work does not cover larger k; the new independent fixed-k=6 theorem below advances that frontier. Do not count this result in the verified-solution total yet.
 
 **Status: open for research; author-level uniform fixed-slice-sum theorem established.** Independent mathematical review and scoped priority review pending. No new complete-original count.
 
@@ -36,8 +36,13 @@ The fixed-rank hypersimplex specialization has an earlier publicly reported resu
 
 [All-dimensional k=4 theorem](im-results/k4-all-dimensions-agent71.md): all heterogeneous positive capacity vectors at slice sum 4 (or complementary sum 4) have simple negative roots unless constant. For n>=80, three exact polynomial ratio certificates and explicit global bounds control the root-filter correction at all phase samples. For 8<=n<=79, 2,304 rational samples and 377,622 extremal vertex signs certify all profiles simultaneously (affine in capacity-2 and capacity-3 counts for fixed unit count). For 2<=n<=7, 318 exact Sturm counts with independent composition reconstruction. [Executable certificate](sims/prism_k4_agent71.py). Thus all slice sums <=4 are proved in every admissible dimension, pending independent review and scoped priority.
 
+## Agent 71 — complete k=6 dimension range
+
+[All-dimensional k=6 theorem](im-results/k6-all-dimensions-agent71.md): all heterogeneous positive capacity vectors at slice sum six (or complementary sum six) have simple strictly negative roots unless constant. Exact integer Sturm checks cover every one of 12,346 clipped profiles at 2<=n<=11, with independent literal bounded-composition reconstruction. A four-vertex capacity-simplex reduction and bidegree-(5,2) Bernstein certificate cover all profiles for 12<=n<=159 (10,335 rational sample points; 475,410 distinct exact sign inequalities). A seven-region analytic root-filter estimate covers every n>=160 (35 rational Sturm ratio checks, 105 term bounds, and base-error scalar inequalities); the reciprocal reduction compares the large-u correction directly with its small-u counterpart. Reproduce with [small](sims/prism_k6_small71.py), [finite](sims/prism_k6_finite71.py), and [analytic](sims/prism_k6_analytic71.py) scripts. Author-level computer-assisted proof, independent review and scoped novelty pending. No new complete-original count.
+
 ## Remaining obligations
 
 - Independent review of the analytic theorem and priority.
-- Independent mathematical and scoped priority review of the fixed-k=5 candidate.\n- All-dimensional real-rootedness for k>=6, including effective bounds for those cases.
+- Independent mathematical and scoped priority review of the fixed-k=5 candidate and the fixed-k=6 theorem.
+- All-dimensional real-rootedness for k>=7, including effective bounds for those cases.
 - Variable-k regime and the unrestricted individual real-rootedness conjecture.
