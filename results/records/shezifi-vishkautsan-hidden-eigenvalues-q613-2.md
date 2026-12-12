@@ -1,0 +1,11 @@
+# Shezifi–Vishkautsan Question 6.13(2): explicit nonreal hidden left spectra in order three
+
+**Status:** Candidate
+
+**Dossier:** [Problem dossier](../../problems/shezifi-vishkautsan-hidden-eigenvalues/README.md)
+
+**Result:** For each complex slice, a complete rank-one Schur-complement classification gives explicit scalar formulas for all nonreal left eigenvalues of M and M^t; their difference is precisely the hidden left set, which on each upper half-slice is empty, one point, or one entire semicircle.
+
+**Proof:** [Agent 36 manuscript, Theorem B and Sections 2, 4–5](../../problems/shezifi-vishkautsan-hidden-eigenvalues/im-results/hidden-spectra-agent36.md), exact blob `c77edd4b86d0e9583e9d26ffbbca3af8d9a5139e`.
+
+**Checks:** Original arXiv:2612.13949v1 Q6.13(2) read at author level; [15 scalar Lean declarations](../../problems/shezifi-vishkautsan-hidden-eigenvalues/sims/QuaternionHidden36.lean), blob `8029e57dd8848aad3fe290bad16fce259867d2a9`, passed with standard axioms only. Quaternionic kernel/rank argument analytic, all support patterns exhausted. Two independent mathematical reviews and source/priority clearance pending; general prior characteristic-function literature acknowledged.
