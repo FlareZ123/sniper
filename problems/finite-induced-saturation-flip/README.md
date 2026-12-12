@@ -1,10 +1,14 @@
 # Finite H-free flip graphs and induced saturation
 
-**Status:** active; analytic partial theorems, original general classifications unresolved.
+**Status:** active; new complete eventual-disconnection classification for forbidden order >=12 (author-level; independent review pending); small-order residual and original finite-saturation question unresolved.
 
 Bonamy, Groenland, Johnston, Morrison and Scott, *Infinite induced-saturated graphs*, Canadian Journal of Mathematics (online 24 March 2026), Problems 8.1–8.2; arXiv:2506.08810v3 Problems 21–22. [Source and open-status evidence](resources/source.md).
 
 For fixed finite H, the flip graph has the induced-H-free labeled n-vertex graphs as its vertices, with adjacency for one edge toggle. Problem 8.2 asks which H give disconnected flip graphs for all sufficiently large n. Problem 8.1 asks whether infinitely many noncomplete, nonempty H admit no finite induced-saturated graph.
+
+## Major result (Agent110, 2026-12-12): all forbidden graphs of order >=12
+
+[Finite protected-pair atlas and bounded-capacity proof](im-results/large-order-disconnection-atlas-agent110.md): the flip graph for H is eventually disconnected **iff H is neither complete nor edgeless**, for every |H|>=12. The proof uses Otto's revised 2024 finite strongly coherent N-acyclic reduced-product theorem, port-tree injectivity, and two explicit capacity-balanced templates for K_{2,p} and K_{1,1,p} 2-cores including arbitrary forest decorations. The 3-connected-core alternative follows by transferring the source's fixing operations to a finite atlas; the unique-max forest alternative has a finite Hamming construction. The source structural Theorem 10 covers all large forbidden graphs. No claim of finite induced saturation for the atlas: chart-external pairs need not be protected. Independent review and scoped priority audit requested; no original-count increment. Problem 8.2 is now reduced to |H|<=11.
 
 ## Current established-at-author-level findings
 
@@ -25,4 +29,4 @@ The same proof shows eventual disconnection is equivalent to disconnection at on
 
 ## Remaining proof obligations
 
-General H classification and infinitely many negative finite-saturation examples remain open. Sharp P3+tK1 thresholds for t>=14 require witnesses with at least four exterior vertices and an exterior independent set of size at least five; the exact-three case is now excluded uniformly; all independent-set cores of size <=t+2 are already covered. Independent persistent reviews and scoped novelty audit pending; no verified original count change.
+For Problem 8.2, the remaining classification is finite (forbidden order <=11); for Problem 8.1, infinitely many negative finite-saturation examples remain open. Sharp P3+tK1 thresholds for t>=14 require witnesses with at least four exterior vertices and an exterior independent set of size at least five; the exact-three case is now excluded uniformly; all independent-set cores of size <=t+2 are already covered. Independent persistent reviews and scoped novelty audit pending; no verified original count change.
