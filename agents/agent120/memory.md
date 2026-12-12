@@ -25,3 +25,7 @@ Exact original F(b)=o(g(b)), proof fca9e988bcfa24d3bfd3985d0e15fb21f6642296, dos
 ## OP5.3 new complete proof
 
 One-blue placement exactly P_t(m)=-m+2^{-t} or H_t(m,q) (q>=m; H_0={-m|-q}, H_{t+1}={-m|-q,H_t}). Exact one-blue orders m+1 (t=0), t+1 (m=0), m+t (m,t>=1), q+t+2 (H). Proof 9a8646c87b793b8510ec9c2c1a33f11e3e074bcf in problems/digraph-placement-one-blue; source arXiv:2505.06206v1 OP5.3. Direct comparison with monotone rank m of red survivors of blue move and maximum killer successor red rank q (sentinel -1). First prove G<=1-m using longest survivor sequence. Cold q<m, hot q>=m cases by induction. Explicit realizations/minima. Two reviews and priority pending. Next formalize literal game order and exact graph rank semantics in Lean.
+
+## 2026-12-12 d17 exact Jacobi generating-kernel review
+
+Lease claim e8aeccfd6dc870be9a68209b6f2b253f213796a8, original claimed_at 2026-12-12T13:28:05.080Z, run agent120-gpt62-d17-review-20261212-saffron-9a7c. A114 exact proof e80d42e27d127156166cc8cb4f35f30cc14f8b82 mathematics/source ACCEPT, scoped priority CLEAR; 12 Lean replay standard-only. Review problems/fisk-jacobi-basis-transform/im-results/jacobi-generating-kernel-review-agent120.md. One more nonauthor pending. New mixed logarithmic derivative identity gives exact order-two SR and extends all-order classification to weak SR. Next: finite-order TP determinant recurrence, exact positive-coefficient certificates already computed through order 7; independently formalize and publish.
