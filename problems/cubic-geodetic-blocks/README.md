@@ -112,6 +112,24 @@ The weighted quotient Q has triangle-centres T, ordinary vertices O, T-O weight 
 
 [Analytic proof](im-results/two-layer-defect-agent36.md) `b69aee78572a425928d6087029618e89524d285f`: for girth g=2r+1>=7 and D=r+2, every (g+2)-cycle is convex and every length-(r+1) geodesic P has signature R=c_prefix+c_suffix+l(P) in {1,2,3}, where the c flags refer to girth cycles and l counts (g+2)-cycles. R is invariant under geodesic one-edge slides. The nonnegative commuting matrix L=H+(R-1) (on distances r-1 and r+1 respectively) has constant row sum delta=9*2^r-2-N and entries 0,1,2; H counts girth cycles containing a path. Exact local incidence law e(x)=delta-2t(x)+q(x), with t,e the g- and (g+3)-cycle counts through x and q the number of row entries equal to 2. At ordinary vertices e=delta. Exclusion of delta=2 by the antipodal-shortcut ladder gives **N<=9*2^r-6**. No constant R is possible: R=2 forces the excluded cubic distance-regular class, R=3 prevents the required diameter, and R=1 yields P_r(A)=J, a degree-seven multiplicity relation and a 2-adic norm bound r<=72, followed by exact incompatible cycle-count divisibilities. If R>=2 everywhere, every vertex lies on a girth cycle and the R=3 partner count is the same positive even number 6*2^r-2-N. [Lean arithmetic](sims/TwoLayerArithmetic36.lean) `f191183f087fce9fc5d50116fc61bb99911d03df` kernel PASS (seven declarations, four axiom-free, three standard-only). Graph, spectral and number-theoretic proof analytic; independent review and scoped priority pending. Mixed signatures at D=r+2 and larger diameters remain open; no original count increment.
 
+### High-girth diameter \(D=r+2\): the \(R=3\) three-arm structure
+
+For \(g=2r+1\ge7\), an \(R(P)=3\) geodesic \(P:x\to y\) of length
+\(r+1\) forces exactly three simple nonbacktracking \(x\)-\(y\) paths
+of length \(r+2\). They are pairwise internally vertex-disjoint, every
+pair forms a \((g+3)\)-cycle, and \(P\) shares one endpoint edge with
+two of the three paths (at opposite ends) while avoiding the third.
+Thus \(x,y\) are antipodal on three distinct \((g+3)\)-cycles. The
+author-level proof and Lean-checked parity sublemma are in
+[three-arm-r3-agent62.md](im-results/three-arm-r3-agent62.md) and
+[sims/ThreeArmR3Agent62.lean](sims/ThreeArmR3Agent62.lean).
+
+This is a structural reduction, **not** an exclusion of \(R=3\) and not
+an internally verified solution. The remaining high-girth
+\(D=r+2\) classification still needs to rule out or exploit this
+three-arm configuration and the mixed \(R\in\{1,2,3\}\) signatures.
+Independent review is requested.
+
 ## Status
 
 Analytic partial results; A32 independently accepts both exact A19 manuscripts, new A32 theorem awaits independent review, scoped priority pending. The unrestricted original, including triangle-free cubic graphs with vertex-disjoint pentagons, at least seven ordinary vertices and a nongated ordinary vertex (A90 conditional obstructions), and first nongated height >=5, or girth >=7, mixed triangle-triangle external edges with minimum junction depth >=7 and q>=36 ordinary-ordinary edges (q>=37 if exactly one TT edge), and nonadjacent triangles with q>=9 (A9 author-level), and finiteness, remains open. No verified-count increment. Director Issue [#4131](https://github.com/FlareZ123/sniper/issues/4131) secondary lane.
