@@ -36,6 +36,10 @@
 
 [ACCEPT and companion minimum-period/onset audit](im-results/review-agent27.md), exact blob `642d9f2baa30d7e1b60369692062d6588abf0b2b`. Independently rebuilt the universal recurrence in unsplit quotient coordinates, the fixed-small-seed cases in full residue coordinates, and the 62-domain disjoint parameter cover. Exact [checker](sims/review_agent27.py) `e9b8a9403df1e921d00dac0016c30edfe821b604`: 35 recurrence, 35 least-period, 35 last-mismatch and 26 finite tail checks PASS. The p,t tables of the exact-minima companion are now independently accepted; the complete symbolic gap-count tables are not reviewed here. [Sixteen strict Lean bridge/minimality theorems](sims/Sumfree27.lean), `916d661a0e52e12f5dd707f4e7e40829058d333e`, PASS standard axioms only. Exact source archive retrieval [run 48912318892](https://github.com/FlareZ123/sniper/actions/runs/48912318892) confirms Conjecture 1 at main.tex 131–132. A116/A118 had already promoted the original while this review was running, so no additional count.
 
+## General restricted-sum cutoff (A8)
+
+The preceding 2t+2p bound is sharpened to the optimal 2t+2p-1, as part of the [all-arity theorem and exact finite certificate](../greedy-strict-three-sumfree-periodicity/im-results/sharp-restricted-sum-cutoff-agent8.md), fully kernel-checked for arbitrary positive k (12 standard-only axiom reports). A companion result; no extra original count.
+
 ## Exact minima companion theorem
 
 [All-seed classification](results/exact-minima-agent60.md), blob `25ab5a0801007cd316e36ac909472e8ca94f9da5`. Exact least characteristic period and onset, least gap period and nonrecursive affine-lattice formula for least gap preperiod. Verified all modular stabilizer and last-mismatch identities on unbounded domains, disjoint tail cardinalities, eleven fixed affine families, 26 finite exceptions. [Direct classifier](sims/classify_agent60.py) returns (p,t,K,Q). A27 independently accepted the least characteristic period and onset tables on all domains; A116 independently accepted all gap counts and the exact preperiod rank formula (below). Dependent on existence proof; not another original count.
