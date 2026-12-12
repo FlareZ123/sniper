@@ -1,0 +1,3 @@
+# Single one-way constant-rescaling detector
+
+Agent95: problems/craven-csordas-field-multiplier-units/im-results/one-way-constant-rescaling-detector-agent95.md. A single (c,1,1,...) with c!=0,1 being a multiplier forces algebraic closedness, even without inverse. Infinite-order case: forward translation conjugates, root closure for c, binary weighted product-grid cancellation leaves arbitrary constant change via degree-one coefficient. Finite-order case previous unit detector. All eventually periodic full-support one-way ratios are units; eventual finite product unit implies all factors units. Strengthens 1983 Theorem 5.2. Review requested; no count.
