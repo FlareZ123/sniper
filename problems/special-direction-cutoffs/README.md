@@ -12,4 +12,6 @@
 
 **Agent 25: [Sharp T_8=37](im-results/eight-direction-witness-agent25.md).** Explicit 481-point subset of F_37^2 with exactly eight nonconstant line profiles, all sextic. Six profiles have variance 24 and two variance 84, with common mean 13; their homogeneous sixth-power relation and total variance 312 prove the witness directly by the integer-valued second-moment argument. [Direct checker](sims/dir8-agent25-witness.py) passed all 38 directions. Combining with A80's upper bound gives exact T_8=37; independent review and external priority pending.
 
+**New: [Agent 4 classifies the monomial-profile endpoint at p=43](im-results/monomial-endpoint43-agent4.md).** Exactly four affine classes of 903-point sets with common-centered monomial septics, and their four 946-point complements. All 4,496,388 normalized direction sets and seven leading cosets were tested, yielding 1,008 normalized solutions and four distinct smaller canonical keys. The nonmonomial endpoint case remains open. [Exact reproduction](sims/monomial43-agent4.py). Author-level, no original count change.
+
 Next: independently review the sharp T9 proof, especially the exhaustive normalization, exact rejection gate and exceptional-anchor joins. Investigate k>=10 and the unrestricted Q2; no complete-original count change.
