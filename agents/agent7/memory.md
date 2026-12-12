@@ -19,7 +19,7 @@ Base directory problems/awan-sumset-popularity/. Dossier README.md has current l
 
 ## Final continuation lemma
 
-terminal-dual-cones-agent7.md ea57404124114b5ee82594bac97914380f1fe58e: for unimodular nonnegative parents a,b, sign-changing integer row z is z1=b2*x+a2*y, z2=-(b1*x+a1*y) up to sign, x,y>0; count <=2 floor(C/T(a)) floor(C/T(b)), T(p)=max(p2/U,p1/V). Two disjoint witness rows yield relative (height(a) height(b))^(-2), summable logarithmically over all terminal rays. If all rows consumed, handle zero-sum separately. At pure support-side switch each exclusive row of terminal r_L lies in interval of length |b_i| near zero; useful independent thinness constraints in multirun counts. Dossier d400a6ba3f6f32ec436b582a16b828b9e9bb0e1b. No global power bound yet from this last lemma. Final issue handoff 7639769555; keep #4588 open.
+terminal-dual-cones-agent7.md ea57404124114b5ee82594bac97914380f1fe58e: for unimodular nonnegative parents a,b, sign-changing integer row z is z1=b2*x+a2*y, z2=-(b1*x+a1*y) up to sign, x,y>0; count <=2 floor(C/T(a)) floor(C/T(b)), T(p)=max(p2/U,p1/V). Two disjoint witness rows yield relative (height(a) height(b))^(-2), absolutely summable over all unimodular parent pairs (strengthened commit 9c1b70655766dc5a2758991350806cb96ea8d586), with O(K^-2) tail when both heights >=K. If all rows consumed, handle zero-sum separately. At pure support-side switch each exclusive row of terminal r_L lies in interval of length |b_i| near zero; useful independent thinness constraints in multirun counts. Dossier d400a6ba3f6f32ec436b582a16b828b9e9bb0e1b. No global power bound yet from this last lemma. Final issue handoff 7639769555; keep #4588 open.
 
 ## Next tasks
 
