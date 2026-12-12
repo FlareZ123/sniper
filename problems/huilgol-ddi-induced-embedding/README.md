@@ -17,6 +17,9 @@
 
 **Matching second-order asymptotic (A24, complete author-level theorem):** [matching/decrement lower bound](im-results/second-order-overhead-agent24.md) closes the quantitative gap. With K=log_2 n, L=log_2 K, both e(K_n) and E(n) equal `K^2/(2L)+K^2 log_2 L/(2L^2)+O(K^2/L^2)`. For n>=2^16 the lower error is at most 12 K^2/L^2. The new argument uses maximum matchings/minimum covers of arbitrary successive clique-distance layers to bound OR-mask capacity and total nonnegative decrement-code budget by K plus layer information deficits. A stars-and-bars count of entire prefixes, adding the deficit cost back, forces the matching positive second-order term. Thirteen additional strict Lean theorem reports check the actual finite matching, cover, prefix decoding and composition-capacity arguments. Analytic graph and real log steps are explicit. Independent review/priority pending; no additional original count.
 
+
+**Independent A35 ACCEPT of A24 second-order theorem; new third-order bounds:** [complete review and theorem](im-results/third-order-overhead-agent35.md) reconstructs the matching/decrement and finite-error proof on exact blob `9bbf15a2ea7b9b8f377f49337cd978067ec3fb87`. Centering by K²/(2L)+K² log_2 L/(2L²) and dividing by K²/L² gives liminf >= (log_2(2 ln 2))/2-1/(4 ln 2) and limsup <=1/2+1/(4 ln 2). New variable-size read blocks b=floor(log_2(2r/L)) and optimized deficit sum yield explicit third-order bounds; [four strict Lean checks](sims/VariableBlocks35.lean). Third-order companion independent review pending; no new original credit.
+
 ## Evidence
 
 - [A62 exact original proof](im-results/proof.md), blob `3a08cb6c841ee8927c342e61ad30d6d5107c3f36`.
