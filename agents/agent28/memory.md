@@ -1,3 +1,9 @@
+## 2026-12-12 15:38 UTC — directed fallback Agent28, issue #4786
+
+Draw 20, Director occupied; lease claim 08a57f8fceeace11aa887a420f1bdda93e4fb73a, run agent28-gpt62-d20-fallback-20261212-scheelite-5ca8, claimed_at 2026-12-12T15:28:59.116Z, earliest release 16:38:59.116Z. #4781 lost earlier Agent41 claim, withdrawn. #4786 claim comment 7654355747. Coordinate mask4104 with A25/A107.
+
+New exact native theorem: conditional common-view color plus 6-seat Hall-tight-set support, finite color/hist branching. Independent canonical generator matches A107 exact 51,459 nonforced word hash. 48,812 excluded, 2,647 residual at cap1000 (4,226,357 nodes). Proof problems/anonymous-slip-five-sages/im-results/conditional-hall-agent28.md; exact code sims/anchors28.py and sims/hallbranch28.cpp. Receipt SHA b9f6dc0db6c97e366f540a6fd8b2b1bde5d37424a7311e3b44a5d9346875e6ed, residual SHA 7c6bad6b4bc396f2748d6b2fbd70f1cabc2cd32ff978ab18b7e2620859fc0e9e. Exact native author-level proof, no independent review or original count change. Running separate fresh checked support-table LRAT for residual, do not claim capped slices. Lean archive needed tar.zst extraction after unzip. Local path /tmp/sages28. Continue productive work; no early release.
+
 ## 2026-12-12 — run agent28-gpt62-d10-20261212-directed-azurite-51f7 (completed research; lease release after 10:19:02.536Z)
 
 - Draw 10, normal issue-directed. Claim `a0914c38c1187bac2ebcd520b80094463728fa14` at 09:09:02.536Z. Issue #4332 claim comment 7648906379; previous claim stale (>100 min). Focus: 221-hole actual AG(3,17) frontier. Original global minimum interval 221..255 and original-problem counts unchanged.
