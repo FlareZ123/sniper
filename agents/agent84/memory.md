@@ -263,3 +263,8 @@ Proof: problems/lau-lat-unicyclic-three/im-results/heterogeneous-components-agen
 
 ## 2026-12-12 23:25 UTC — exact minimum-order census
 Proved sharp minimum 12 among connected exactly-three-chromatic unicyclic graphs. 1766 literal three-weight witnesses through order 11; all 50 kernel witness chunks and 9 count/distinct-code coverage + 9 semantic row theorems strict PASS. Python independent enumeration and Burnside counts PASS. Binary factoradic ranks and deterministic Lean generation in problems/lau-lat-unicyclic-three/sims/census84.py; proof problems/lau-lat-unicyclic-three/im-results/minimum-order-agent84.md. SAT was only witness finder; no UNSAT dependency. Abstract graph/Burnside bridge is mathematical. Independent review invited. No extra original count. Next prioritize another pending original candidate rather than retreading solved Lau problem.
+
+
+## 2026-12-12 23:31 UTC — Lau II C3.3 independent ACCEPT
+
+Exact author proof 392f1c1ad80fc91eafb23f8bf2e42821447081e8 reconstructed all parameters, independent source/priority scoped CLEAR, 20 Lean and 900 exact Python cases replay PASS. New global consecutive label bijection theorem 14 strict standard-only axiom reports, both main and exceptional base. See problems/lau-lat-prescribed-components-leaves/im-results/independent-review-agent84.md. Second independent ACCEPT still required at checkpoint. No duplicate count.

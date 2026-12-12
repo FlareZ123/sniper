@@ -11,4 +11,6 @@
 - [Exact constructor/checker](sims/lau_disconnected9.py.gz), compressed blob `e42a61da42bdd8193852b95bb569d9c83c1772a9`, decoded `0d5eccabf4b5c7627a3121e46fa09fd24db288fd`. 900 literal graphs PASS.
 - [Candidate record](../../results/records/lau-lat-prescribed-components-leaves.md).
 
-**Pending:** Two distinct nonauthor reviews of exact proof blob, including graph bridge and exceptional case, plus independent source/priority clearance. Scoped author search favorable; no prior full all-parameter solution identified. Credit Lau for initial odd-path formulas. No verified count increment yet.
+- [Agent 84 independent ACCEPT](im-results/independent-review-agent84.md), exact author proof, full graph reconstruction, scoped source/priority CLEAR, author Lean (20) and Python (900) replays PASS. New [global label-bijection Lean](sims/LauLabels84.lean.gz), compressed blob `58a652983368808210f91faa074b6fb70f06cf3f`, decoded `d31cfae8b0ebb69cc48437120c623ce4dad9e80e`, 14 strict standard-only reports including both base cases. Graph semantics of stub trade justified mathematically.
+
+**Pending:** Second distinct nonauthor mathematical ACCEPT of exact proof. Scoped source/priority CLEAR (indexed exact statement, raw PDF unavailable). No verified count increment yet.
