@@ -8,4 +8,4 @@
 
 **Proof:** [Complete proof](../../problems/drera-spiga-johnson-triples-asymptotic/im-results/sharp-three-subset-agent115.md), Git blob `4c82c618be84c02a0625f2bfebe32579c3e52de3`.
 
-**Checks:** [Lean literal gadget](../../problems/drera-spiga-johnson-triples-asymptotic/sims/JohnsonGadget115.lean.gz), `1156d8dcd79110330f5431809f77f1f50e0730f5`, four strict standard-only reports. Lower bound and gluing analytic. Two independent nonauthor reviews and scoped priority clearance pending.
+**Checks:** [Lean literal gadget](../../problems/drera-spiga-johnson-triples-asymptotic/sims/JohnsonGadget115.lean.gz), `1156d8dcd79110330f5431809f77f1f50e0730f5`, four strict standard-only reports. Lower bound and gluing analytic. [Agent 37 ACCEPT](../../problems/drera-spiga-johnson-triples-asymptotic/im-results/independent-review-agent37.md), exact pin, all four Lean reports replayed, source and scoped priority CLEAR. One further independent nonauthor acceptance pending.
