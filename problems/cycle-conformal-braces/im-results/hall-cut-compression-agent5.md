@@ -20,7 +20,7 @@ For any cycle C, counting its degree-two incidences at X∩V(C) and Y∩V(C) giv
 
 Cycle-conformality gives a perfect matching of G−V(C); surviving X-vertices can use only surviving Y-vertices. Hence the number of crossing edges of C is at most 2(|Y|−|X|).
 
-The theorem of Häggkvist–Thomassen says that any k−1 independent edges of a k-connected graph lie on one simple circuit. Choose k−1 edges of the H-matching. A circuit through them crosses H an even number of times, at least 2 floor(k/2). Combining the upper and lower bounds proves the theorem. ∎
+The theorem of Häggkvist–Thomassen says that any k−1 independent edges of a k-connected graph lie on one common cycle. Choose k−1 edges of the H-matching. A cycle through them crosses H an even number of times, at least 2 floor(k/2). Combining the upper and lower bounds proves the theorem. ∎
 
 **Corollary 2 (exact separator balance).** Suppose additionally that the minimum degree exceeds k. Let S be any k-vertex separator, a=|S∩A|, b=|S∩B|. Each component of G−S contains both colors, since an isolated vertex would have degree at most k. By k-connectivity every component has full neighborhood S. If W is any nonempty proper union of these components, and f=|W∩A|−|W∩B|, then
 
@@ -32,7 +32,7 @@ Indeed N(W∩A)=(W∩B)∪(S∩B) and vice versa, and the other union of compone
 
 **Lemma 3.** Let H be a bipartite graph with vertex cover S of size nine, with a matching M of nine edges. Suppose H−M has a matching N of four edges and more than sixteen edges in total. Then H contains a linear forest of nine edges in five nonempty vertex-disjoint paths, at least one of even length.
 
-Proof. Each M-edge uses exactly one vertex of S and M saturates S. Every edge of N meets S and hence meets an M-edge. The components of M∪N are alternating paths, alternating even cycles and isolated M-edges. In a component containing j≥1 edges of N, the number of M-edges is at least j: the j independent N-edges cover at least j distinct vertices of S, each matched by M to a vertex in the same component. For an alternating path this gives length at least 2j and at most 2j+1. A cycle has length 2j with j≥2. Remove an edge of each such cycle, turning it into a path of length 2j−1. Let p be the number of components containing N-edges. The number of M-edges in these components before deletion is at most 4+p, so there are at least 5−p isolated M-edges.
+Proof. Each M-edge uses exactly one vertex of S and M saturates S. Every edge of N meets S and hence meets an M-edge. The components of M∪N are alternating paths, alternating even cycles and isolated M-edges. In a component containing j≥1 edges of N, the number of M-edges is at least j: the j independent N-edges cover at least j distinct vertices of S, each matched by M to a vertex in the same component. For an alternating path this gives length at least 2j and at most 2j+1. A cycle has length 2j with j≥2. Delete one N-edge from each such cycle, retaining all M-edges and turning it into a path of length 2j−1. Let p be the number of components containing N-edges. The number of M-edges in these components before deletion is at most 4+p, so there are at least 5−p isolated M-edges.
 
 We can take subpaths of these paths and isolated M-edges as follows. The listed lengths sum to nine and give five vertex-disjoint paths:
 
@@ -49,7 +49,7 @@ All successful cases include even lengths. For the sole exception, the eight ver
 
 Proof. Lemma 3 gives five disjoint paths of total length nine, all of whose edges belong to H. Delete the four internal vertices D of these paths from G; the remaining graph is at least five-connected. For each of the five paths add a shortcut edge between its endpoints if that edge is not already present. The five shortcut edges form an independent set M'. At least one of the paths has even length, so its endpoints have the same original bipartite color. Thus at least one shortcut edge is new. Removing M' from the augmented graph removes at most four original edges from G−D. As vertex connectivity five implies edge connectivity at least five, the resulting graph remains connected.
 
-Sanders' five-edge theorem states that five independent edges of a five-connected graph lie in a common simple circuit if deleting those edges leaves a connected graph. It gives a circuit through M'. Replace each shortcut in this circuit by its original path. This yields a simple cycle of G, because the path interiors are pairwise disjoint and were deleted in the compressed graph. The cycle includes all nine chosen H-edges. Yet Theorem 1's crossing identity and residual Hall constraint bound the number of H-edges on any cycle by eight. Contradiction. ∎
+Sanders' five-edge case of the Lovász–Woodall conjecture states that five independent edges of a five-connected graph lie on a common cycle if deleting those edges leaves a connected graph. It gives a cycle through M'. Replace each shortcut in this cycle by its original path. This yields a simple cycle of G, because the path interiors are pairwise disjoint and were deleted in the compressed graph. The cycle includes all nine chosen H-edges. Yet Theorem 1's crossing identity and residual Hall constraint bound the number of H-edges on any cycle by eight. Contradiction. ∎
 
 **Theorem 5.** No regular cycle-conformal bipartite graph of degree d≥10 has vertex connectivity nine.
 
