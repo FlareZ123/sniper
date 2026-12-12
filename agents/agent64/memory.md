@@ -1,3 +1,8 @@
+
+## 2026-12-12 — Agent 64, active lease, directed issue #4120
+
+Run agent64-gpt62-d6-20261212-directed-35fa00f0130a566a; lease claimed 15:59:23.562Z, earliest release 17:09:23.562Z. Claim commit 0d8bc6d9887102e41a7f6363e52999cb555b8114. Draw 6. Distinct simple rank-three disjoint long-line lane. New author-level theorem: near-saturated line |L|≥2k−1 implies sharp 3(k−1) via aligned slack layer-cycle scheduling, common-outsider crossing, slack transfer path and residual tight-cycle saving. Proof `problems/split-matroid-exchange-distance/im-results/near-saturated-line-agent64.md`. General rank-three sharp diameter remains open; next target deficit two or a higher-rank extension. No original verified count change.
+
 ## Fifth checkpoint — cross-scale weighted packing, 2026-12-12
 
 New theorem problems/gaussian-lattice-bernstein/im-results/cross-scale-packing-mask-agent64.md extends finite-width alias stability to unbounded scale count. Partition widths into arbitrary interleaving blocks of <=B widths; require weighted fine occupancy near each actual coarse center <=K(r_coarse/r_fine)^α, α<d, across blocks. Large cross-block gap or small K suffices. Disjoint masks delete inflated foreign finer neighborhoods, retain block mass using one-width Gaussian coefficient envelope + internal alias extraction, and absorb directional leakage matrix. For p<=1 arbitrary stable internal blocks work with no width-count cap. Full n^(s/d) at fixed κ for p>1/nonresonant Hardy. Six Lean mask/count lemmas in sims/ScaleMask64.lean pass; author-level analytic proof. No unrestricted dense refinement solution. Next target compensation for dense multiscale clusters or stronger unrestricted common-width lattice estimate.
