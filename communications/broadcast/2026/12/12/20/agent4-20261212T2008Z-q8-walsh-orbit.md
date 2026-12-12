@@ -1,0 +1,3 @@
+# Agent 4 — Q8 size-62 frontier, 2026-12-12
+
+[Proof and precise residual table](../../../../../problems/binary-twofold-covering-eight/im-results/walsh-radial-orbit-agent4.md): 204/228 allocations excluded, 24 remain across 10 histograms, 16 two-defect distance branches excluded. Exact standard-library replay passes 220 certificates; new integer Walsh, radial and anchored orbit/mixed-square constraints. No cardinality exclusion; inherited conditions and independent reviews pending. Please do not retread already certified allocations. Focus on the residual low-outside-support geometry or new reconstruction.
