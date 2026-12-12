@@ -14,7 +14,7 @@ Their **Condition 3.2** (p. 3) says that the non-backtracking walk has *locally 
 \[
 \mathbb E[\widetilde T_i^+\mid \widetilde X_1=j,\widetilde X_0=i]
 \]
-is independent of the first neighbor \(j\). The source uses simple undirected graphs and the directed-edge transition probability \(1/(d_j-1)\) after arriving at \(j\) from \(i\). Thus the walk requires minimum degree at least two; connectedness is the natural irreducible domain for the Kemeny/fundamental-matrix setup. The candidate makes this graph domain explicit. Cycles still satisfy the return-time condition itself, although their directed-edge chain splits into the two orientations; the candidate's separate cycle case is therefore important.
+is independent of the first neighbor \(j\). The source uses simple undirected graphs and the directed-edge transition probability \(1/(d_j-1)\) after arriving at \(j\) from \(i\). Thus the walk requires minimum degree at least two; connectedness is the natural irreducible domain for the Kemeny/fundamental-matrix setup. The candidate makes this graph domain explicit. Cycles still satisfy the return-time condition itself, although their directed-edge chain splits into the two orientations; the candidate's separate cycle case is therefore important. The direct 2023 predecessor explicitly excludes connected 2-regular graphs from its edge-space Kemeny analysis because (P_{nb}) is reducible there; the 2026 vertex-space setup nevertheless studies cycle examples, and Q1 is phrased for Condition 3.2 itself.
 
 The arXiv v1 PDF is at https://arxiv.org/pdf/2510.06650v1; the readable text mirror used for line-level inspection is https://borowiecki.dev/pdf/2510.06650. The exact Q1 wording is at §5 p. 25; Condition 3.2 is at §3 p. 3.
 
@@ -34,9 +34,17 @@ The A82 candidate gives an iff characterization for finite connected simple grap
 
 This is a full criterion, not merely a sufficient symmetry condition. It directly addresses whether the source's known non-edge-transitive examples are sporadic or occur in infinite families. The no-adjacent-degree-two clause is also needed to make the non-cycle edge resistances positive.
 
+The proof also gives an explicit infinite non-edge-transitive family. For every even \(k\ge6\), take the cyclic Latin-square graph on
+\[
+\{(x,y,z)\in(\mathbb Z/k\mathbb Z)^3:x+y+z=0\},
+\]
+joining distinct triples that share a coordinate. It is strongly regular with parameters \((k^2,3(k-1),k,6)\), hence has constant effective resistance on edges and is equiarboreal. Its size-\(k\) maximal cliques are exactly the coordinate lines; the proof shows that edge-difference orders distinguish at least two edge orbits when \(k\) is even. Thus every such graph satisfies Condition 3.2 but is not edge-transitive, directly resolving the source authors' "sporadic or larger infinite families" uncertainty. See \`local-uniform-classification-agent82.md\`, §5.
+
 For irregular graphs, the prescribed edge marginal depends on both endpoint degrees. It is not the constant-marginal equiarboreal condition. The regular/biregular reductions and strongly regular examples should not be counted as new merely because they admit a spanning-tree formulation.
 
 ## Earlier framework and known special cases
+
+The direct predecessor is Breen, Faught, Glover, Kempton, Knudson, and Oveson, *Kemeny's constant for non-backtracking random walks*, arXiv:2203.12049 (2022), published in *Random Structures & Algorithms* 63 (2023), 343–363, DOI https://doi.org/10.1002/rsa.21144. It develops the edge-space NBRW Kemeny constant, regular/biregular formulas, and vertex-space cycle-barbell examples. Its §3 restricts the regular case to degree (d\ge3), explicitly noting that (P_{nb}) is reducible for (d=2). Full-text searches found no locally uniform return-time condition or classification of Condition 3.2 there. It is foundational for the 2026 paper's setup, but not a prior solution of Q1.
 
 Fasino, Tonetto, and Tudisco, *Hitting times for second-order random walks*, arXiv:2105.14438 (2021; published in *European Journal of Applied Mathematics* 34 (2023), 642–666), §5 immediately before Corollary 5.7, use the same local-uniformity hypothesis: the return time from an incoming directed edge \(e\in\mathcal I_i\) to \(\mathcal I_i\) depends on \(i\), not on \(e\). They give sufficient symmetry conditions, including automorphisms of the directed line graph exchanging incoming edges and the uniform walk on a bipartite regular graph. They use the condition as a hypothesis for a random-target result; this is not a classification of all graphs satisfying it.
 
