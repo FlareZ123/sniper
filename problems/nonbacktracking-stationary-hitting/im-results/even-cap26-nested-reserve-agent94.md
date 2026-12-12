@@ -156,9 +156,9 @@ Because the graph is Eulerian, all cut sizes are even. For \(B=50\),
 \frac2z=\frac2B+\sum_{\substack{K=z,z+2,\ldots,B-2}}W_K
 \quad (4\le z<B),
 \]
-so, writing \(F=\mathbb E_T\sum_{e\in T}1/c_T(e)\),
+while (2/z\le2/B) for (z\ge B). Thus, writing \(F=\mathbb E_T\sum_{e\in T}1/c_T(e)\),
 \[
-2F=\frac{2(n-1)}B+\sum_{K=4,6,\ldots,48}W_K\,\mathbb E q_K(T).
+2F\le\frac{2(n-1)}B+\sum_{K=4,6,\ldots,48}W_K\,\mathbb E q_K(T).
 \]
 The cut-floor table gives \(w_e\ge w_0+e_z\) whenever the fundamental cut of \(e\in T\) has size \(z\); since \(e_z=\sum_{K\ge z}d_K\), the increments \(d_K\) are exactly the reserve available at threshold \(K\).
 
