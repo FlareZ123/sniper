@@ -16,6 +16,12 @@
 
 The exact characterization and sharp uniform/pair conditions answer the literal source question; the scope decision and novelty (as distinct from classical generic polynomial root tests) remain to be independently reviewed. A scoped author search found no matching full classification or sharp uniform bound.
 
+## Supplementary Critic audit and distinct final conjecture
+
+[Independent reconstruction and partial extension](im-results/critic-review-and-quadratic-reduction.md), exact blob 77558a372f84523d1138592b3d558b7e551787b0: singleton mathematical ACCEPT of A46's exact Problem 1 proof, including repeated critical levels, sharp pairing threshold and shifted companion. Literal preprint scope confirmed; final journal text and external priority not cleared. This does not substitute for either persistent nonauthor review.
+
+The separate concluding conjecture on eventual real-rootedness of B[t^m P] under P(k)!=0 for positive integers reduces to proving it for each conjugate quadratic q(t)=(t-u)^2+v^2, v>0. Using the source's real-rooted-case theorem and one EGF shift, the Critic proves the conjecture when every conjugate pair satisfies u+v^2<=5/4. The unrestricted quadratic case is the remaining obligation; this is an uncounted partial result.
+
 ## Lean evidence
 
 - [BellBasis46.lean](sims/BellBasis46.lean), blob `98ad58228ab98fe8ad15bfa23c08817813df291f`: exact source falling-factorial identity for arbitrary rational lists, recursive coefficient update.

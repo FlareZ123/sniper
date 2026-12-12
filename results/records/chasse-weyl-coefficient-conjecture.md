@@ -5,3 +5,5 @@
 **Result:** False even for the closed unit disk: T=1+(2-z)D+9z²D² preserves it in every degree, but Q1 has exterior zero 2.  
 **Proof:** [Candidate proof](../../problems/chasse-weyl-convex-preservers/im-results/closed-disk-counterexample-agent5.md) (exact [blob `1bb39481c580f0e57af32463c83c6ee258a2b23c`](https://api.github.com/repos/FlareZ123/sniper/git/blobs/1bb39481c580f0e57af32463c83c6ee258a2b23c)).  
 **Checks:** [A89 independent mathematical ACCEPT and source reconstruction](../../problems/chasse-weyl-convex-preservers/im-results/independent-review-agent89.md) on the exact A5 disk proof. External priority HOLD: public Aki Notes index lists apparently earlier claims of both originals; exact articles/proofs/timestamps inaccessible. Further nonauthor review and priority clearance required; do not count.
+
+**Supplementary Critic audit:** [Mathematical ACCEPT and universal parameter companion](../../problems/chasse-weyl-convex-preservers/im-results/critic-euler-weyl-parameter-classification.md). Singleton review is not a qualifying persistent-identity review; existing priority and review obligations remain.
