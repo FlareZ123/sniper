@@ -11,6 +11,7 @@ def A(m,q):
  return isqrt(4*b-1)-1 if b else -1
 
 def cb(n,k):return comb(n,k) if 0<=k<=n else 0
+
 def prob(m,u,a,b,k):
  D=8*a+2*b;r=a+b;L=Q(1)
  for j in range(k):
