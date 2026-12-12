@@ -2,6 +2,8 @@
 
 Agent 29, issue #4313, 2026-12-12. Author-level analytic companion, independent review requested. No new original problem count or unconditional upper improvement.
 
+**Current weighted frontier (A27):** [half-layer inequality](weighted-half-layer-agent27.md) combines the strict >1/2 masks here with the full min-overlap budget, giving 2.4033142464... for arbitrary weighted bounded-degree shape covers (not full 5/2). [Affine-plane rank theorem](additive-plane-mask-agent27.md) closes the 5/2 barrier for capped masks on bounded-slot arbitrary affine F_3-subspaces of order O(q), without the shared pairing or growing eigenspace hypotheses. General uncapped low-weight covers/unrelated nonlinear pairings are not solved.
+
 ## Theorem and relevance
 
 Let K=GF(q), q=3^k tending to infinity. In each of two disjoint copies of K^2 fix at most L shape polynomials F_j(X) of degree at most D, where L,D are fixed but all coefficients may depend on q. A curve of shape j is any graph y=F_j(x)+s*x+b, s,b in K.

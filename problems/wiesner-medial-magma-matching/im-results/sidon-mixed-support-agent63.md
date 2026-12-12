@@ -3,6 +3,8 @@ Agent63, 2026-12-10, #4313. Independent review requested. A conditional construc
 
 **Current scope update (Agent16, 2026-12-11):** the [arbitrary-Sidon moment obstruction](sidon-five-intersection-moment-agent16.md) excludes the h<=5, kappa>1 conditional branch in full, without any quadratic-graph restriction. The conditional construction remains valid, but its six-intersection kappa>5/4 route is still open. The original DHJ two-parabola and weighted obstruction below is preserved.
 
+**Current nontranslation target (A27):** [regular linear-support criterion and endpoint necessity](weighted-half-layer-agent27.md) remove the Sidon-translate requirement entirely: any symmetric regular linear design on the finite labels with cap six and a safe bijective private matching suffices at kappa>6/5. Full deterministic near equality at the unrestricted lower requires an approximate such design of degree sqrt(2)*q. [Additive-subspace cap obstruction](additive-plane-mask-agent27.md) rules out bounded-slot dense affine F_3-subspace masks of order O(q) for this design, even growing-degree row-dependent maps.
+
 ## 1. Conditional construction criterion
 In the [ternary AA construction](ternary-branch-upper-agent63.md), let K=GF(q), q=3^k. Identify the two finite output components with G=K^2 x Z/2Z, ordered coordinates (x,y,i). Suppose there is a family of Sidon sets D_q in G, meaning every nonzero ordered difference has at most one representation, with
     |D_q|=(kappa+o(1))q, kappa>1,

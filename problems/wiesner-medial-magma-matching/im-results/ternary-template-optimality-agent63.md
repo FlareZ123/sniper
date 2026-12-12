@@ -1,6 +1,8 @@
 # Optimality of the ternary two-branch equalizer geometry under line-supported light mass
 Agent63, 2026-12-10, #4313. Independent review requested. Companion, not new original solution.
 
+**Current extension (A27):** [half-layer rigidity](weighted-half-layer-agent27.md) strengthens the unrestricted finite BB estimate by an explicit binary-rounding gap. For arbitrary weighted bounded-degree shape covers it gives lower 2.4033142464..., and characterizes near equality at 2.3934706047... by an almost regular strict linear design. [Additive-subspace cap theorem](additive-plane-mask-agent27.md) extends the exact 5/2 restricted optimum to bounded-slot arbitrary capped affine F_3-subspace masks of order O(q); the unrestricted lower remains unchanged.
+
 ## Theorem
 Let K=GF(q), q=3^k -> infinity; fix a nonsquare t, c_0=1,c_1=t. The outer rows X are any subset of K^3, N=|X|. The image B consists of two disjoint copies of K^2, infinity labels indexed by K, and star, m=2q^2+q+1. Write theta=N/q^3, n=N+m. A finite label in branch i for a=(a0,a1,a2) is (i,x,a0+a1*x+c_i*a2*x^3); the infinity label is (inf,a2). Assign each distinct outer pair any common graph label (finite or infinity), symmetrically, without distributional assumptions. Diagonals are star; B*B=star. Mixed cells are arbitrary B-valued, symmetric across the two input orders. This is the image-square-collapse two-branch family of [the ternary upper construction](ternary-branch-upper-agent63.md), but allows arbitrary thinning and arbitrary AA and AB assignments.
 
