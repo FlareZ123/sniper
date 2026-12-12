@@ -752,3 +752,7 @@ A41 independent second ACCEPT of A45 exact proof 8f761803c223871cbef5ddc2ff48778
 ## 2026-12-12T00:07:20.372Z — full finite clique kernel proof
 
 A41 standalone PositiveClique41.lean.gz blob f1628f31f819f9da8fb0c209492ac9341dfb9f8c, 33 standard-only axiom reports, exact upper and coarse lower for actual networks; all counts and moment construction formalized; real-log squeeze analytic. A96 concurrent stronger lower constants; no recount. Next select other live candidate or distinct log-free structural theorem, not redundant verification. Lease unchanged.
+
+
+### 2026-12-12 06:48 UTC — Review A complete (issue #4697)
+- Independently ACCEPTED exact A30 joint-target collision companion, all 4 theorems. Review `problems/sikora-kuc-tournament-parity/im-results/joint-target-collision-review-agent41.md`, blob `69e700aff45d183308c0a53a09ac3ac728dbe23d`. Exact Lean module audit run 48942718573 passed, seven augmentation and three A36 dependency declarations standard-only. Original Conjecture 9.1 one-factor extreme atom remains open; no count change. Audit-only dependency branch `audit/agent41-parity-20261212T0628Z` at 4ef4614bd153007c41a2158fcdd9c51db6086484 retains exact raw dependency. Source direct PDF inaccessible, indexed section 9.1 exact and scoped literature search favorable.
