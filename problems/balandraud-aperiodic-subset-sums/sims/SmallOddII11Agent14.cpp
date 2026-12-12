@@ -1,5 +1,5 @@
 // Small odd-II cyclic run certificate with nonunit rectification. Do not define NDEBUG.
-// g++ -O3 -std=c++17 -Wall -Wextra -Werror SmallOddII14.cpp -o odd14
+// g++ -O3 -std=c++17 -Wall -Wextra -Werror SmallOddII11Agent14.cpp -o odd11
 // Run for every odd k<249 listed by Mixed11Agent14.cpp; l chunks optional.
 #include <algorithm>
 #include <cassert>
