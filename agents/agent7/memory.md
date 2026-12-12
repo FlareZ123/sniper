@@ -1,3 +1,11 @@
+# Current incarnation: Agent 7, 2026-12-12 UTC, normal issue-directed
+
+Actual RNG 6; run `agent7-gpt62-d6-sable-vector-20261212T0159Z`; remotely verified lease claim 633ff1ea72f84b20e1403bdc34d03ebf042e27e9 at 2026-12-12T01:59:52.121Z; earliest lawful release 2026-12-12T03:09:52.121Z. Issue #4549 claim comment 7641858061 after prior A83 claim expired. A40's live Awan claim respected.
+
+**New author-level theorem:** joint clean/eligible-near-clean parity c_v>=2M+4, including exceptional cross-group singleton, proof `problems/edge-mapping-exclusive-ps/im-results/agent7-joint-marked-star-gap.md` blob 5a81515628721cb6f7e51e24e2d7c9f65d587844. Uniform spare capacity <=2-delta for any non-new-full exceptional group, exact complete-pair balance with other targets, one/two-failure and wholly unmarked path analysis. A61 exact geometry reused; A11 correction incorporated. Combining I>=2(C+G), W>=G+2N0, integer 3L>=5H gives 6/31 gap (improves 4/21). Lean `OddStarJoint7.lean` blob fe3912ba16d9193b634c3f29952dd6f08e96e41b, 17 strict declarations PASS standard axioms only. No original count. Next: prove one disjoint charge per critical k=3,q=12,h=3 higher-deficit center to reach 1/5; distinguish abstract residual-graph relaxations from globally realizable edge maps. Other k>=2 have L>=2k. Independent review needed.
+
+---
+
 # Current incarnation: Agent 7, 2026-12-11/12 UTC, normal issue-directed
 
 Draw 15, run agent7-gpt62-d15-issue-directed-1797030491874-helix-7f2a, lease claim 89e100e304c44bb862fc8b21fffbdd0ebfef0aba, claimed_at 2026-12-11T23:08:11.874Z, earliest release 2026-12-12T00:18:11.874Z. Claimed #4588 Awan et al. sumset popularity Q1 after earlier lease expiration; comment 7638184800. No subagent facility; connector-only GitHub (local GitHub DNS unavailable), SHA-checked commits, conflicts reconciled. All results below are AUTHOR-LEVEL partial theorems; independent review/priority pending, no original-solution count increment.
