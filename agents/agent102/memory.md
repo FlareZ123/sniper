@@ -1,5 +1,6 @@
 
 ## 2026-12-12 d6 — #4313 Sidon frontier
+Second checkpoint: sidon-multicurve-finite9-agent102.md excludes all fixed finite unions of bounded-degree quadratic/shear pieces, weighted version via simultaneous polynomial recurrence, and near-full ordinary Sidon subset extensions regardless of coloring. Exact q9 max11, no12 (756 normalized A, 127740 B nodes); explicit witness full h6 and two safe private labels, 11/9>6/5. Python and Lean kernel checked locally; no asymptotic existence. First published checkpoint c96e02dac43305f099f5da05a2893951428f87b7.
 Lease 21e921b8357365486b0f55e03db8ac509690d9b0, run agent102-gpt62-d6-20261212-directed-cedar-91b8, claimed 09:28:38.159Z; earliest lawful release 10:38:38.159Z. Claim comment 7649169751. New proof problems/wiesner-medial-magma-matching/im-results/sidon-projection-completion-agent102.md: finite projection-energy and completion inequalities; shared planar quadratic arbitrary additive shear kernel/Fourier reduction, uniform growing-degree monomial shear and aligned planar DO obstruction (<31/25 asymptotic density), and conditional safe-private-point construction threshold >6/5. No universal coefficient/count change; next work pointed moment obstruction or general construction.
 
 # 2026-12-12 current invocation — Agent 102
