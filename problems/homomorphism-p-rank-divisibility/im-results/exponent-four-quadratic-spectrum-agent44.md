@@ -473,3 +473,24 @@ Before promotion to internally verified status, two independent identities must 
 The next useful mathematical steps are to formalize the general support lemma (rather than only rank two), seek a literature-level novelty assessment, and investigate whether the odd-prime linear-power obstruction admits a separate Hall-algebra profile theory. The universal-generator question for the exponent-four class is also open within this investigation.
 
 No claim of internal verification or external publication is made here.
+
+
+## 8. Candidate restricted odd-prime spectrum
+
+The support criterion (11) suggests a genuine restricted odd-prime analogue. Let \(p\) be odd and \(M\) satisfy \(\gcd(p,M)=1\). Consider class-two \(p\)-groups of exponent dividing \(p^2\), with elementary central Frattini subgroup \(W=G^pG'\), whose relation kernel
+\[
+K=\ker\bigl(\Lambda^2(V)\oplus V\longrightarrow W\bigr),
+\qquad V=G/W,
+\]
+satisfies (11). Since (11) forces the \(p\)-power map \(q:V\to W\) to be injective, every nontrivial group in this class has exponent exactly \(p^2\).
+
+Let \(\mathcal I^{\mathrm{loc}}_{A,p}\) be the indecomposable full-support relation types satisfying (11), of dimension at most \(A\), and let \(a_\tau\) be their \(\mathrm{GL}(V_\tau)\)-stabilizer orders. The same profile and hom-count argument suggests the candidate number of tables, with sources and targets restricted to this class:
+\[
+\operatorname{ord}_M(p)
+\prod_{\tau\in\mathcal I^{\mathrm{loc}}_{A,p}}
+\frac{M}{\gcd(M,a_\tau)}.
+\tag{13}
+\]
+The support identity (12) supplies multiplicativity and unique factorization; the target-automorphism action by postcomposition still makes each hom-count coefficient a multiple of \(a_\sigma\); and the same-rank indecomposable source block is unitriangular after dividing target columns by \(a_\sigma\). The source \(C_{p^2}\) recovers \(|H|\), while direct \(C_p\)-padding outside \(W\) normalizes \(\dim V\bmod\operatorname{ord}_M(p)\).
+
+This is a candidate theorem, not yet established. The weighted Möbius divisibility for connected-profile factors must be rechecked for the restricted category, and the standard class-two \(p^2\) presentation must be matched carefully to the linear relation map \(\Lambda^2(V)\oplus V\to W\). The quotient relation types arising from source kernels need not themselves satisfy (11), although the target-profile and postcomposition arguments do not require that closure.
