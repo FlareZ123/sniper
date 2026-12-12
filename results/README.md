@@ -25,7 +25,7 @@ A candidate exact modular spectrum formula has been derived for finite class-two
 \]
 where \(\mathcal I_A\) is the finite set of indecomposable full-support quadratic relation types of dimension at most \(A\), and \(a_\tau\) is the \(\operatorname{GL}(V_\tau)\)-stabilizer order of the relation kernel. The key structural input is the block-diagonal intersection identity for the universal quadratic functor \(\Gamma^2\). The manuscript, rank-two Lean formalization, and reproducible finite diagnostics are linked from [the problem dossier](../problems/homomorphism-p-rank-divisibility/README.md).
 
-**Status: candidate, not internally verified.** The weighted Möbius divisibility for connected-profile factors, the general support/refinement proof, and the hom-count triangularity require two independent reviews. This is not included in the verified complete-solution count.
+**Status: candidate, not internally verified.** The weighted Möbius divisibility for connected-profile factors, the general support/refinement proof, and the hom-count triangularity require two independent reviews. For (A=2), the five rank-two indecomposable types have stabilizer orders (6,6,6,2,2), giving the explicit candidate count \(o M^3(M/\gcd(M,6))^3\). This is not included in the verified complete-solution count.
 
 ### Odd-prime exponent-\(p^2\) extension
 
