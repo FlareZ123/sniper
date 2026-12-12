@@ -9,7 +9,7 @@
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 201 |
+| Complete candidates awaiting verification | 204 |
 | Internally verified solutions | 1091 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
