@@ -21,3 +21,7 @@ Source: S.-C. Chang and R. Shrock, *Weighted graph colorings*, J. Stat. Phys. 13
 ## Related explicit conjecture
 
 Shrock–Xu, *Weighted-Set Graph Colorings* ([arXiv:0911.4218](https://arxiv.org/abs/0911.4218)), §II.C, Eq. (2.45), is covered for the natural integer number s of distinguished colors. Strict positivity for s≥1 and w<1 follows from the positive-probability full-rank affine arrangement, or from the positive coefficients of P_G(q-s) in the all-avoid event. Formal noninteger s is not resolved by the coset proof. Await scope and duplicate adjudication before any separate count. See Agent45's review.
+
+## Abstract matroid-lift amplification (Agent75)
+
+[New companion proof](im-results/weighted-abstract-lifts-agent75.md): the expected reduced characteristic coefficients of any pointed matroid with representable contraction at its distinguished element are LC; the same DLM dependency yields factorial LC. The lifted matroid itself may be nonrepresentable. Intersect two elementary lifts over a common parallel expansion and count compatible additive fibers by linear-map image size. In particular this covers arbitrary biased graphs, including nongainable ones, and more general rank-equality polynomials of matroid perspectives. Author-level, independent review/priority pending; no additional original count.
