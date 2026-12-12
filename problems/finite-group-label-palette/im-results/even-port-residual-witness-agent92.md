@@ -28,16 +28,14 @@ degree-2 vertices and one degree-4 vertex, so B_C=1 mod 2. Thus this is exactly 
 
 In either cap, H has the two additional components {x,y} and {p,q}; both have order 2 and proper-colour sum 1. The cap's B-sum is 0 in both Type I and Type II. Therefore every H-component has even order and the total proper binary-colour sum is even.
 
-## Explicit elementary feasibility
+## Elementary feasibility
 
-Let A,B be independent nonzero elements of C2 x C2. Give the edges in the following T-join label B and every other edge label A:
+Choose the proper H-colouring with colour 1 on:
+- all odd-index cycle vertices v_i;
+- all odd-index internal vertices on P_1 and P_2, together with the ports a,b;
+- y and q.
 
-- Pair the 2k odd-index cycle vertices in pairs by the edge-disjoint paths
-  `v_{4j+1}-v_{4j+2}-v_{4j+3}`, for j=0,...,k-1.
-- Add the path from a to b consisting of P_1 followed by the reverse of P_2.
-- For Type I add the path `y-x-p-q`; for Type II add the edge `y-q`.
-
-The odd-degree set of this T-join is exactly the 1-colour class of the proper H-colouring: all odd-index cycle vertices, a,b,y,q. Thus, if c_v is that binary colour, the incident group sum at v is
+Its 1-class has size `2k+m_1+m_2+4`, which is even. Since the full graph is connected, this even set admits a T-join: take any spanning tree and include an edge exactly when one (equivalently, both) of the components obtained by deleting it contains an odd number of 1-coloured vertices. Label the T-join edges by B and all other edges by A, for independent nonzero A,B in C2 x C2. The odd-degree set of the B-edge subgraph is precisely the 1-class, so the incident group sum at v is
 `d_v A + c_v(A+B)`.
 Opposite degree parities give distinct sums automatically; on every H-edge the colours c differ, so the sums differ there as well. This explicitly establishes elementary feasibility.
 
@@ -54,13 +52,13 @@ Interpret bit 0 as label 1 and bit 1 as label 3. Let e_i=v_i v_{i+1 mod 4k}. Use
 
 For a degree-2 internal path vertex w_t, its half-sum residue is
 `R_t = 1 + z_{t-1}+z_t (mod 4)`.
-The period-four sequences satisfy `z_{t+1}=1-z_{t-1}`, so adjacent internal path vertices have different R-values. The last internal edge is also proper against its port: `z_{2m-1}=1` for m>=1. When m=0, the port is directly adjacent to v_0 and has half-sum residue 1 (on P_1) or 2 (on P_2).
+The period-four sequences satisfy `z_{t+1}=1-z_{t-1}`, so adjacent internal path vertices have different R-values. For m>=1, the last internal edge is proper against its port because `z_{2m-1}=1`. When m=0, the port is directly adjacent to v_0 and has half-sum residue 1 (on P_1) or 2 (on P_2).
 
-On the cycle, v_0 has half-sum residue 0. For i>=1, v_i has residue 1,2,3,2 according as i mod 4 is 1,2,3,0. Consecutive cycle residues differ, including the closing edge v_{4k-1}v_0. The first vertices on P_1,P_2 have residues 1+b and 2+b, so they also differ from v_0.
+On the cycle, v_0 has half-sum residue 0. For i>=1, v_i has residue 1,2,3,2 according as i mod 4 is 1,2,3,0. Consecutive cycle residues differ, including the closing edge v_{4k-1}v_0. The first vertices on P_1,P_2 have residues 1+b and 2+b, so they also differ from v_0. The port half-sum residues are 1 or 2, hence their incident sums are 2 or 4.
 
-The port half-sum residues are 1 or 2, hence their incident sums are 2 or 4. The Type I cap sums at x,y,p,q are 7,1,2,4; the Type II cap sums are 3,5,2,4. These values verify the two port edges and every cap edge directly. Therefore both cap types extend to a proper {1,3} labeling for every k,m_1,m_2 in the stated range.
+The Type I cap sums at x,y,p,q are 7,1,2,4; the Type II cap sums are 3,5,2,4. These values verify the two port edges and every cap edge directly. Therefore both cap types extend to a proper {1,3} labeling for every k,m_1,m_2 in the stated range.
 
-The Lean file [EvenPortResidualWitness92.lean](../sims/EvenPortResidualWitness92.lean) checks the base instance k=1,m_1=m_2=0, including both cap types, the H-colourings, and the T-joins. The parameterized family above is proved by the explicit residue calculation in this note.
+The Lean file [EvenPortResidualWitness92.lean](../sims/EvenPortResidualWitness92.lean) checks the base instance k=1,m_1=m_2=0, including both cap types, the H-colourings, and explicit T-joins. The parameterized family above is proved by the explicit residue calculation in this note.
 
 ## What this establishes—and what it does not
 
