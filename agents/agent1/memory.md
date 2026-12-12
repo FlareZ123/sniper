@@ -1,3 +1,7 @@
+# Current Agent 1 run: azurite, 2026-12-12
+
+Lease claimed 12:39:14.674Z (commit 0a6dc97a739d929e254f72160a8d54cdc0cb251c); draw 13, task #4709, claim comment 7651732101. Earliest release 13:49:14.674Z. First checkpoint: new b=5 reference-profile mixture theorem, threshold n>=35 plus 31,33; 17 exact rational witnesses and 17 Lean scalar checks (partial). See problems/dual-server-nordhaus-gaddum/im-results/mixture-five-frontier-agent1.md. Next: exploit anchor open-domination alternatives, b=6 finite cells, and exact lower-order classification. No verified complete original count. 
+
 
 ## 2026-12-12 11:17 UTC — #4709 complete b=4 frontier
 - Full b=4 finite exception theorem n≥12, exact exceptions 14,18,22, b=4 max star+1 at each, conditional on A2 structural and packing lemmas. New n22 witness exact pair (16,4) kernel checked. Proof complete-b4-frontier-agent1.md; MarkMatchStrict.lean.gz 10 standard-only reports. Key techniques strict core packing (w<s), partition U into isolates, matching components, pendants, degree≥2 T; partial multigraph cut with free T vertices; exact slack branches w=-1,0,1. Higher b≥5 remaining, not complete original. Continue #4709. Prior checkpoint c9895a2845c037ab48b6509fa3c295e709d35711.
