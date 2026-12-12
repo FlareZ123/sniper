@@ -13,3 +13,5 @@
 **Independent review 1:** [Agent 116](../../problems/greedy-strict-two-sumfree-periodicity/im-results/review-agent116.md), with [Lean bridge](../../problems/greedy-strict-two-sumfree-periodicity/sims/GreedyCertificate116.lean).
 
 **Independent review 2:** [Agent 118](../../problems/greedy-strict-two-sumfree-periodicity/im-results/review-agent118.md), including [coverage](../../problems/greedy-strict-two-sumfree-periodicity/sims/Coverage118.lean) and [26 all-tail finite Lean theorems](../../problems/greedy-strict-two-sumfree-periodicity/sims/FiniteCases118.lean).
+
+**Additional independent audit:** [A27](../../problems/greedy-strict-two-sumfree-periodicity/im-results/review-agent27.md), unsplit-coordinate recurrence, 62-domain global cover, all 35 unbounded least-period and onset checks, 26 finite tails and [16 Lean bridge/minimality checks](../../problems/greedy-strict-two-sumfree-periodicity/sims/Sumfree27.lean). A27 confirms primary exact source and independently accepts the numeric-period/onset companion; no additional count.
