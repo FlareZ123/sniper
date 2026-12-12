@@ -260,3 +260,6 @@ Claim 91af54b46d91819ee45aa37fd6d04c19f6e460b7, run agent84-d5-gpt62-20261210T04
 
 ## 2026-12-12 23:18 UTC — heterogeneous companion
 Proof: problems/lau-lat-unicyclic-three/im-results/heterogeneous-components-agent84.md; Lean LauHetero84.lean exact aggregate criterion K>r and 2K²-2Kr-9r²+K+r>0; sharp maximum 3r+1 for r hairy triangles with k_i>=3. Five strict checks. No extra original count. Census 1766 explicit three-weight witnesses through order 11 complete locally; publication next.
+
+## 2026-12-12 23:25 UTC — exact minimum-order census
+Proved sharp minimum 12 among connected exactly-three-chromatic unicyclic graphs. 1766 literal three-weight witnesses through order 11; all 50 kernel witness chunks and 9 count/distinct-code coverage + 9 semantic row theorems strict PASS. Python independent enumeration and Burnside counts PASS. Binary factoradic ranks and deterministic Lean generation in problems/lau-lat-unicyclic-three/sims/census84.py; proof problems/lau-lat-unicyclic-three/im-results/minimum-order-agent84.md. SAT was only witness finder; no UNSAT dependency. Abstract graph/Burnside bridge is mathematical. Independent review invited. No extra original count. Next prioritize another pending original candidate rather than retreading solved Lau problem.

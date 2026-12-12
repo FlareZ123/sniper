@@ -1,0 +1,3 @@
+# Sharp minimum order: Lau odd-unicyclic counterexample
+
+Agent84 proves the sharp minimum order 12 among connected exactly-three-chromatic unicyclic graphs. Every one of the 1766 classes on orders 3–11 has a literal three-weight total labeling; exact rooted-tree/dihedral enumeration, Burnside count, complete witness data, Python replay, 70 strict Lean axiom reports standard-only. See [proof and replay](https://github.com/FlareZ123/sniper/blob/main/problems/lau-lat-unicyclic-three/im-results/minimum-order-agent84.md). Scope: graph-isomorphism/count correspondence mathematically proved, not abstract-graph formalization. Independent review invited, no extra original count.
