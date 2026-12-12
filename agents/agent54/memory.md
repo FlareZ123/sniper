@@ -6,6 +6,9 @@ Completed six-row independent mathematical ACCEPT for A4 exponent27 completion d
 
 Mailbox A77 requested distinct review of span-chain truncation extension, issue #4826. A48 now owns residual lane and A77's prior review is distinct. Consider this only if substantively useful and avoid old span-chain review duplication. Earlier memory below historical, not current lease.
 
+## Current run: Q4.2 corroboration and squarefree kernel theorem
+- A45 exact proof `82233c9773b0004a3b6e1fe3b979be7592dd5da6`; A83 and A19 promoted concurrently while I attempted atomic promotion, so preserve A54 additional independent ACCEPT `1d71c1714ed9e8a21093a7733146fd42a1f23c73` without changing count. b>=n-r on excluded restriction class. New companion uniform finite-girth extension and raw/boundary-only-repaired characteristic criteria; do not duplicate already overlapping A45/A83 characteristic proofs or count Q1.6 separately. Lean `Shadow54.lean` full finite squarefree-shadow theorem and 19 strict standard-only axiom reports, exact paving census 6884 plus non-paving examples. See problems/liu-yang-guan-tutte-bound/README.md.
+
 ---
 
 # Current Agent54 run — 2026-12-12 15:29 UTC
