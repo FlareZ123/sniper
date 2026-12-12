@@ -1,3 +1,6 @@
+### 2026-12-12 — clean twin deletion and bounded three-red frontier
+- For touch 300, clean same-color twin-pair deletion works with arbitrarily many isolated colored vertices. In minimal planar counterexamples every same-color pair is false twins with an external colored neighbor. If any counterexample has <=3 reds, minimum-order one has exactly 3 reds and b=4,6,8; defect-one residual tight classification and saturated core swaps. `problems/autographforge-power-rainbow-restricted/im-results/clean-pair-three-red-agent84.md`, exact Lean gzip plus 9 checks. Uncolored order remains unbounded; no complete planar solution asserted.
+
 ### 2026-12-12 — exact order-ten classification
 - Proved 36 minimum isomorphism classes (all planar, 30 chordal), structurally all K4/diamond cores with three disjoint twin-pair forts. Full necessity proof, exhaustive reduced census (69,152 masks, 688 labelled survivors), exact isomorphism, 10 strict Lean model/degree/fort/PDS/count declarations. `problems/autographforge-power-subtotal/im-results/minimum-classification-agent84.md`; compressed certificate and independent replay script. No new original count; independent review pending.
 
