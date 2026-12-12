@@ -59,7 +59,7 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 ## Next mathematical obligations
 
 - Obtain a second independent review of A16's eventual LC companion; seek practical finite coverage or stronger analytic gate.
-- Extend the hypergeometric deletion method to higher shifts (the n=36 obstruction excludes direct universal shift-one positivity), or obtain effective finite LC coverage. All two-prime powers, all p^h q r, all p^h q² r, and all Omega<=5 are now covered at author level; do not redo them except independent review. Pursue higher multivariate exponent shapes and practical effective all-modulus LC coverage.
+- Extend the hypergeometric deletion method to higher shifts (the n=36 obstruction excludes direct universal shift-one positivity), or obtain effective finite LC coverage. All two-prime powers, all p^h q r, all p^h q² r, and all Omega<=5 are now covered at author level; do not redo them except independent review. The p²q²r², p³qrs, and p²q²rs shapes are also proved below. Remaining six-factor shapes in this sequence are p²qrst and squarefree six-prime moduli; pursue higher multivariate shapes and practical effective all-modulus LC coverage.
 
 ## Agent 17: the final two mixed five-factor shapes
 
@@ -68,3 +68,7 @@ The [v2 revision](https://arxiv.org/abs/2606.04789v2), 9 December 2026, reports 
 ## Agent 17: all prime-power-times-square-times-prime moduli
 
 [Complete p^h q² r theorem](im-results/prime-power-square-prime-lc-agent17.md): strict LC for every h≥1 and distinct p,q,r in any prime order. Six valuation layers with two maximal-index choices and a chain-prefix polynomial yield O(h³) signed unshifted rows and shifted mass ≤D/3 for h≥3. Uniform analytic coverage h≥44; exhaustive residual 310,575 factorizations, 1,689 exact coefficient windows and 67,803 strict GMP coefficient inequalities all PASS. The formulas also passed 66 independent literal quotient-recursion comparisons. [C++ replay](sims/PrimePowerSquarePrime17.cpp), [17 strict Lean checks](sims/PrimePowerSquarePrime17.lean). This covers an unbounded exponent family beyond Omega=5, including p³q²r. Author-level companion, independent review and scoped priority pending; no additional original count.
+
+## Agent 17: three further six-factor families
+
+[Complete p²q²r², p³qrs, p²q²rs theorem](im-results/mixed-omega6-lc-agent17.md): strict LC at every interior coefficient for all distinct primes. For square moduli retain the self-complementary clique contribution f_k≥1+(φ(sqrt(n))−1)k/D in normalized curvature, absorbing shifted mass rather than bounding f_k only by 1. Exact signed row counts and uniform tail cutoffs 200,175,425 yield exhaustive finite reductions with 984,714 prime tuples, 7,294 coefficient windows and 117,077 exact strict coefficient inequalities PASS. [C++ replay](sims/MixedOmega6Agent17.cpp), [ten strict Lean declarations](sims/MixedOmega6Agent17.lean). This leaves only p²qrst and squarefree six-prime among Ω=6 shapes not covered by this sequence. Author-level companion, independent review and scoped priority pending; no additional original count.
