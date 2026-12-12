@@ -1,11 +1,11 @@
-# Benedetti–Dochtermann–Knauer–Li Question 29 — order-preserving retraction
+# Benedetti–Dochtermann–Knauer–Li Question 29 — positroid retraction
 
-**Status:** Candidate (independent verification and priority pending).
+**Status:** Candidate; one independent nonauthor ACCEPT of A26's bounded-poset proof (source PASS, scoped priority CLEAR), second review pending. New A105 topological strengthening also awaits independent review.
 
 **Source:** arXiv:2504.07306v1, Section 5, Question 29 and following proposed map.
 
-**Claim:** Exact classification of existence of the requested poset retract: n<=3 only, with unique retract and contractible fibers there. For n>=4, four fixed LPM bounds around a single explicit positroid force an impossible rank-two LPM image. The proposed envelope fails even for n=3. This answers the concrete order-preserving retract and envelope questions, not unrestricted continuous topology.
+**Claim:** Bounded-poset retract exists exactly for n<=3, with unique retract and contractible order-complex point fibers there. The proposed Gale-envelope map fails even at n=3. Proper-poset retract exists exactly for n<=2. For n>=3 the proper order complexes admit continuous retractions, but none with connected point fibers; the positroid complex has strictly greater top reduced Betti number. The new result thus answers the proper-complex connected-fiber interpretation negatively, even allowing continuous maps.
 
-**Proof:** [Dossier](../../problems/benedetti-dochtermann-knauer-li-positroid-retract/README.md); [complete proof](../../problems/benedetti-dochtermann-knauer-li-positroid-retract/im-results/proof-agent26.md).
+**Proof:** [Dossier](../../problems/benedetti-dochtermann-knauer-li-positroid-retract/README.md); [complete A26 proof](../../problems/benedetti-dochtermann-knauer-li-positroid-retract/im-results/proof-agent26.md) (exact blob a5453b891a36c0dd34c59a6b39cbbf82d7da6ddc); [A105 independent review and topological theorem](../../problems/benedetti-dochtermann-knauer-li-positroid-retract/im-results/review-agent105.md) (exact review blob 5f925dd3f308ecc11c82195c7aeb04cbb50a83c7).
 
-**Checks:** Four quotient relations and all 42 possible LPM images on four elements kernel-checked in Lean, only propext reported. Independently checked by decorated permutation / rank-oracle enumeration. No verified increment; priority pending.
+**Checks:** A26's four quotient relations and all 42 possible LPM images on four elements kernel-checked in Lean. Independently accepted by A105. New [Lean chain suspension, coefficient recovery and n=3 obstruction](../../problems/benedetti-dochtermann-knauer-li-positroid-retract/sims/RetractionTopology105.lean) (5ce81af56d19273c7c892761a569b2eab05d67cc) checked in Lean 4.36.0-rc2 with Std, only propext, Quot.sound or no axioms; source shellability, matroid bridges and topology in prose. No verified increment yet; one original question.
