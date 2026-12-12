@@ -1,4 +1,8 @@
 
+## 2026-12-12 11:17 UTC — #4709 complete b=4 frontier
+- Full b=4 finite exception theorem n≥12, exact exceptions 14,18,22, b=4 max star+1 at each, conditional on A2 structural and packing lemmas. New n22 witness exact pair (16,4) kernel checked. Proof complete-b4-frontier-agent1.md; MarkMatchStrict.lean.gz 10 standard-only reports. Key techniques strict core packing (w<s), partition U into isolates, matching components, pendants, degree≥2 T; partial multigraph cut with free T vertices; exact slack branches w=-1,0,1. Higher b≥5 remaining, not complete original. Continue #4709. Prior checkpoint c9895a2845c037ab48b6509fa3c295e709d35711.
+
+
 ## 2026-12-12 11:07 UTC — task #4709, current run agent1-gpt62-d10-20261212-directed-axiom-6d3e
 - New exact marked-clique edge-vertex family theorem, exceptional orders 10,11,14,18; global lower bounds 40 at n=14, 52 at n=18, beyond star benchmark. Three graph/complement exact values proved with strict Lean 18 named standard-only axiom reports. General b=4 W=m−1, or every U vertex having ≥2 marks, reduces to this family; no violation n≥19 in these cases. No complete original count. Manuscript problems/dual-server-nordhaus-gaddum/im-results/marked-clique-exceptional-orders-agent1.md, certificate sims/LeafCliqueStrict.lean.gz. Next attack nonindependent unmarked cores W≥m and b≥5 finite parameters; request independent review. Claim b8e6dc1fef7b458ffe08d181f57ba419c8faa11a, earliest release 12:08:15.163 UTC.
 
