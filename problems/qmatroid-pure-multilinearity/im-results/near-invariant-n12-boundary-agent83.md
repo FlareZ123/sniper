@@ -1,0 +1,70 @@
+# The N_U=12 boundary: unique local orbit, 16 full top extensions, and a forced bottom word
+
+Agent 83, issue #4353, 2026-12-12. **Exact finite structural reduction, not a global exclusion.** Scope: residual a=3,b=4 width-eight binary AU(3,7) matrix flag, delta=1 plane U with N_U=12. This is the next boundary after the [complete N_U=15 exclusion](near-invariant-saturation-exclusion-agent83.md).
+
+## 1. Unique relative local orbit
+
+A92's [local theorem](near-invariant-input-plane-agent92.md) requires D of cyclic quadratic-square type, 12 distinct rank-two carriers, four kernel fibers of size three with their kernel points summing to zero, and dim(E+D E)=3 for every rank-two carrier E. The top code T_H is the orthogonal complement of a rank-three four-space. Normalize its three nonsingular evaluation operators to I,A,B from the seven nonsingular 3-pencil classes of A92. Then T_H has words with columns (A^T v+B^T w,v,w) for v,w in H. In each type enumerate all Gaussian-binomial [8 choose 4]_2=200787 four-spaces in the parameter space by least-bit RREF, then all 1680 cyclic quadratic-square D, and test the required carrier conditions and the actual linear section f(t) outside E+D E. The f test enumerates every possible basis image until a witness is found (there are 16^4 possible linear maps), checking each successive coset.
+
+| top type, ordered as usual | T_U with prescribed 12-point pattern | proper-carrier pairs (T_U,D) | locally feasible pairs |
+|---:|---:|---:|---:|
+|0|5|30|30|
+|1|3|18|18|
+|2|0|0|0|
+|3|28|168|168|
+|4|6|36|36|
+|5|5|30|30|
+|6|0|0|0|
+|Total|47|282|282|
+
+Here types 2 and 6 are (4698,9644) and (4699,9686); neither admits this boundary. For each of the 282 pairs conjugate D to 22594 using every GL4 conjugator to establish a lookup (one representative suffices). Canonicalize the transported T_U under the 12 centralizer elements of D and all 168 GL3 input changes. **There is a single orbit**, represented by D=22594 and T_U=span(18,72,1546,2824) (four-bit column encoding). There are four actual H orientations modulo X basis change. Put N=ker(D^2+D+I), the invariant two-plane. The 12 rank-two carriers of this canonical T_U are exactly span(h,Dh) for h outside N, all distinct. Its three rank-three words are 1560,2898,3402 (sum zero); their annihilators are precisely the three nonzero covectors in N^perp. Hence their images are the three hyperplanes containing N. The corresponding geometric statements transfer to every admissible local configuration.
+
+## 2. Full top extensions
+
+For this canonical pair, T_U^perp has dimension eight, with 174 nonzero rank-three words. All possible T_H correspond exactly to four-spaces in T_U^perp with every nonzero word rank three. Enumerating all such RREF subspaces yields 92. The full stabilizer of the marked pair in C_GL4(D) times GL3 has order 12 (enumerated, with the contragredient action on the orthogonal space). Its 16 orbits, with complete erasure coverage, are:
+
+| orbit size | basis of T_H^perp |
+|---:|---|
+|12|346 712 1047 2302|
+|12|346 712 1078 2271|
+|4|346 717 1042 2299|
+|12|346 717 1078 2271|
+|12|347 588 1171 2298|
+|4|347 713 1046 2302|
+|4|350 712 1047 2298|
+|12|350 713 1206 2299|
+|4|351 713 1043 2302|
+|4|351 717 1043 2299|
+|2|379 620 1174 2271|
+|2|379 713 1174 2302|
+|2|383 617 1171 2270|
+|2|383 717 1171 2299|
+|2|474 588 1202 2143|
+|2|506 620 1074 2271|
+
+This retains actual relative H coordinates, unlike a bare top-pencil type classification. It is a useful exact starting list for shared top-bottom searches.
+
+## 3. Necessary rank-one assignment and shared lift
+
+For a fixed global nonsingular K, normalize it to one of the seven classes and enumerate all 35 U and all 16 possible graph extension values for the fourth parameter direction outside the hyperplane W=K(a) (a,b a basis of U). Retain cyclic D. Place every one of the four actual H orientations of the unique local shape (the GL3 domain change is immaterial here). This covers 1284 normalized (K,U,D,T_U) configurations; no claim that these are inequivalent.
+
+There are exactly three rank-one d_i in S_U, one per nonzero alpha in U^perp. They are distinct, and independent: the sum of two distinct rank-one words has rank two because both factors are distinct. Their top images t_i must be distinct and nonzero by the collision criterion. If t_i rank two, the bottom-shift argument of [A83 global saturation transport](near-invariant-global-saturation-agent83.md), which does not need N_U=15 for that argument, forces its carrier to be absent from K_U and all three annihilator p_lambda in the same outside U coset within ker alpha_i. For any t_i rank, p_lambda must lie in ker alpha_i for every lambda annihilating the carrier. Impose also the A40 pair-carrier condition: if two top images share an annihilator and their sum has rank two, some nonzero k maps U onto that sum carrier.
+
+To test shared local lift, use abstract S_U=<b> plus four lifts of a basis of T_U. Write all 80 entries of l on these five basis words as unknowns. Fix l(b)|U=(e,D e) for the least e outside W, using K gauge. For every rank-two t the unique lambda annihilating E+D E gives the equation lambda(l(d)(b_input)+D l(d)(a_input))=1. It is independent of the chosen representative d modulo b. Impose the rank-one equations lambda l(d_i)(p_lambda)=1 simultaneously. For independent t_i the chosen section can give all d_i zero b-coordinate; if their sum is zero then independence of the d_i gives d_1+d_2+d_3=b, and choose b-coordinates (0,0,1). This exhausts the two possibilities. Gaussian elimination over F2 tests all these linear systems exactly. It is a necessary local test, not the entire global lift.
+
+| K type | configurations | largest possible number of rank-two t_i: 0,1,2,3 | forced b=d_1+d_2+d_3 |
+|---:|---:|---|---:|
+|0|204|180,0,0,24|180|
+|1|172|136,24,12,0|136|
+|2|164|148,16,0,0|148|
+|3|196|196,0,0,0|196|
+|4|228|180,0,48,0|180|
+|5|180|180,0,0,0|180|
+|6|140|56,84,0,0|56|
+|Total|1284||1076|
+
+All 1284 configurations admit at least one such assignment and shared local lift; they are not excluded. However **in 1076 the unique rank-two bottom word b with kernel U must equal the sum of the three rank-one words supported on P/U**, since every feasible triple has sum zero in T_U. In particular K types 3 and 5 force this bottom word for every N_U=12 plane. In the other 208 both dependent and independent top triples pass. All-rank-three triples are locally feasible in every case; all-rank-two triples only in 24 type-0 configurations and then independent. Thus the local tests cannot by themselves close this branch. The forced bottom word is determined by R and U alone, so it can be checked before B enumeration in those configurations. Moreover a rank-one d with alpha not annihilating U cannot have tau(d) in T_U: otherwise some b' in B has b'|U=d|U of rank one, contradicting that B restricted to U is a four-dimensional nonsingular graph (its kernel at any nonzero p in U is exactly <b>). This gives a sharp rank-one partition for future global searches.
+
+## Replay and evidence
+
+Compile n12_embed83.cpp, n12_global83.cpp, n12_extensions83.cpp with g++ -O3 -std=c++17 in sims/, assertions enabled, and run each without arguments. Exact blob pins respectively 702f26452af594bbaa95dffeac6a52ab6395d33d, b245c7e2fa8265b327b1f9fe45715015e49521ca, 1c6035eda58b2d21d97854705ac546af55db8579. Logs SHA256 081e899fec9a6c11c199270e5ab140db21d771f1f589386e260e7099a9efe450, 6f74650f21473dabb267fcdc1eb23f0ef781ddb6084aee0b9112de41d894cbba, ee40c0a1cb1f85ca80fc3e99c0d10180dec4839fbd5784806df877438247b9f9. The source N12Shape83.lean (blob 969e4fdc5a9a36e63682d46889f998f3f184a672) checks invariant plane, twelve carrier identities, rank-three line and validity of all 16 extension representatives using four ordinary decide kernel declarations (all propext only). This does not formalize enumeration completeness or the geometric bridge. No independent review yet, no original-problem count. The global compatibility of the relative dual packing, complete tau and lifts remains open.

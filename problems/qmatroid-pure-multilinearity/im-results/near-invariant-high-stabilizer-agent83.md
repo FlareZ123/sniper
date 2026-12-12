@@ -36,7 +36,7 @@ All 332349 noncollision cases have no disjoint packing. The local driver covered
 
 ```sh
 ./relative83 reps.tsv relative2 2 2 > relative2.log
-grep '^B ' relative2.log | awk '$4 == 2' > relative2k2.log
+awk '$1 == "B" && $4 == 2 { print; n++; raw += $12; rel += $13 } END { print "TOTAL", n, raw, rel }' relative2.log > relative2k2.log
 python replay_relative83.py ./flag_b01_40 relative2k2.log relative2 packing2k2 4
 ```
 
