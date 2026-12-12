@@ -142,3 +142,66 @@ The new deletion proof and logarithmic-derivative identity are independent of A9
 ## 8. Universal convolution theorem kernel-checked
 
 The expanded [Lean formalization](../sims/ShiftFourConvolution103.lean), blob `8f8c4a031534f3233cdb287c1140e56eaa8cd0bc`, imports `ShiftFourDeletion103.lean`. It proves the exact ordered-split sum identities, the full two convolution recurrences, the variance inequality via transport from finite lists, the normalized pair monotonicity inequality, the coefficient correspondence for twice E, and the negative first and positive final coefficient with strict propagation of every nonnegative interior coefficient. The final theorem `bessel_coefficient_single_variation` requires only integer degree N>=1, the stated modulus coefficient recurrence with B=N(N+1), and positive constant term; positivity and exact support are derived rather than assumed. All 17 audited declarations checked under Lean 4.36.0-rc2 with only standard axioms (propext, Classical.choice, Quot.sound); no sorryAx. Run in the sims directory: `lean -o ShiftFourDeletion103.olean ShiftFourDeletion103.lean`, then `LEAN_PATH=. lean ShiftFourConvolution103.lean`. The analytic identification of the modulus with this recurrence, Descartes's rule and Stieltjes zero-free bridge remain in the mathematical manuscript, not the kernel theorem. This is a uniform theorem over all N, not a finite certificate.
+
+## 9. New uniform group-delay upper bound: one half of the sufficient condition is proved
+
+**Theorem.** For every N>=1, the strictly Hurwitz polynomial A_N from Section 1 satisfies
+\[
+0\le \operatorname{Re}(A_N'(iy)/A_N(iy))\le 3/2\quad(y\in\mathbb R),
+\]
+with strict upper inequality for y nonzero. The upper bound also holds throughout the closed RHP by the harmonic maximum principle, since A_N has no zeros there and its logarithmic derivative tends to zero at infinity. This is not yet a proof of the full shift-four stability criterion: the remaining group-delay monotonicity inequality L'(y)<=0 on y>=0, or the weaker L(y)+yL'(y)<3, remains open.
+
+Use v=y^{-2}, P, B as in Section 2; write Q=theta P, C=sum_{k>=0}[-p_k/(2k-1)]v^k, Delta=C^2-1+4Bv. Thus theta C=(C-P)/2. Here Q denotes theta P, not the reciprocal of P used in Section 2. In [A110's exact logarithmic-derivative reduction](shift-four-moments-logderivative-agent110.md), Section 6, put
+\[
+G=P[(4Bv-1)\Delta+v(P^2-3+4Bv)]+2C(\Delta+v)-4vQ(\Delta+2-CP+v),
+\]
+\[
+T_g=-2G+C[\Delta+v(P^2+1)]+4BP^3v^2-2Pv-2vQ[\Delta+2+v(P^2+1)].
+\]
+Their boundary identities give G=4v^2(4v A^2+E^2)/P^3>0 with A=P(K+2 theta K)-4QK, K=P theta Q-Q^2, and Re(g'''/g'')=-T_g/(PG). Since 2 Re(r'/r)(iy)=1-1/P, the group-delay deficit is
+\[
+3-2L(y)=M(v)/G(v),\qquad M=(3G+2T_g)/P.
+\]
+Direct expansion, with no division left over, gives
+\[
+M=(1-4Bv)\Delta-v(P^2+1+4Bv)+2vCP+8Bv^2P^2-4vQ(C+vP).
+\]
+We will show that every coefficient of M is nonnegative, with all coefficients of degrees 4,...,2N+2 strictly positive.
+
+Define Z_k,T_k,U_k as in Section 3, and W_k=[v^k]C^2. The Riccati coefficient identity
+\[
+4vQ^2+4vPQ-4BvP^2+P^2-2PC+1=0
+\]
+together with PC=C^2-theta(C^2) and the Z recurrence proves, for k>=1,
+\[
+ W_{k+1}=2k Z_k-8T_k/k.
+\]
+Indeed the coefficient at k+1 of the Riccati identity is
+\(2(-k)W_{k+1}=Z_{k+1}+(2k-4B)Z_k+4T_k=-4k^2Z_k+16T_k\).
+Also QC=theta(PC)-(PC-P^2)/2, and QP=theta(P^2)/2. In the expression for M, substitute these identities and take the coefficient at k+2 (k>=2):
+\[
+ M_{k+2}=W_{k+2}+4(k^2-B)W_{k+1}-3Z_{k+1}+(8B-2k)Z_k.
+\]
+The coefficients of degrees 0,1,2,3 vanish by substitution of p_0=1, p_1=2B, p_2=6B(B-2), p_3=20B(B-2)(B-6), valid also at the truncated small N because the factors vanish.
+
+**New stationary moment identity.** At fixed k=i+j, use the unnormalized weights p_i p_j and the reversible birth-death move (i,j)->(i+1,j-1) with rate a=(2i+1)j(B-i(i+1)); its reverse rate at (i+1,j-1) equals (2j-1)(i+1)(B-(j-1)j). The p recurrence proves detailed balance, including zero support endpoints. Therefore the sum of weighted changes in t=ij under the moves is zero. More explicitly, twice the weighted forward and backward contributions are
+\[
+ (i+1)p_{i+1}jp_j(j-i-1),\qquad
+ (j+1)p_{j+1}ip_i(i-j-1).
+\]
+Shift j down one in the first sum and i down one in the second, obtaining cancelling sums over i+j=k-1. Expansion of the unweighted drift gives
+\[
+ a(j-i-1)+b(i-j-1)=Bk(k-1)+(2k^3+5k^2+3k+2-8B)t-(8k+16)t^2,
+\]
+where b is the backward rate. Hence
+\[
+ (8k+16)U_k=Bk(k-1)Z_k+(2k^3+5k^2+3k+2-8B)T_k.
+\]
+Substitute this identity, W_{k+1}, W_{k+2}, and both deletion convolution recurrences in the coefficient formula for M. After clearing k(k+2), the result is remarkably simple:
+\[
+\boxed{M_{k+2}=\frac{8B}{k(k+2)}(8T_k-k(k-1)Z_k),\qquad k\ge2.}
+\]
+
+The parenthesized expression is strictly positive for 2<=k<=2N. At k=2, use p_1=2Bp_0 and p_2=3(B-2)p_1 to get \(8T_2-2Z_2=24p_0p_1>0\). For all successive k, the normalized pair moment T_k/[k(k-1)Z_k] is nondecreasing by the deletion-coupling argument already proved in Section 3; its k=2 value is strictly greater than 1/8. Outside the support k>2N, T_k=Z_k=0. Thus M has the asserted strict positive coefficient range; M(v)>0 for every v>0. The lower bound on L follows by writing the log derivative of the Hurwitz A_N as a sum of reciprocals of x-root, with nonnegative real parts throughout RHP (constant A_1 gives zero). At y=0 use continuity.
+
+**Lean:** [ShiftFourDelay103.lean](../sims/ShiftFourDelay103.lean), exact blob 34532499633d456fdf494bd464ac2d1b0a86caa9, proves the drift expansion, full cancelling split sums, stationary moment equation, strict base case, all-degree pair excess positivity, and cleared deficit elimination (six audited declarations, standard axioms only, no sorryAx). Compile both prior Lean dependencies, then run LEAN_PATH=. lean ShiftFourDelay103.lean. The polynomial Riccati identifications and harmonic/analytic implications remain prose. Exact symbolic checks of the M coefficient identity and all small cases were also performed. No assertion of uniform L' sign or complete unrestricted shift-four solution is made.
