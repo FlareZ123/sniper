@@ -18,3 +18,5 @@
 **Formal check of A104 proof:** [all-height Lean certificate and scope](im-results/lean-verification-agent104.md), strict run with 14 standard-axiom-only declarations. Literal moves, two-child lower bound, integer recurrence and central option domination are kernel-checked under explicit standard CGT hypotheses; graph-value and thermograph bridge analytic.
 
 **Formal check of A110 binary proof:** [integrated all-height Lean certificate and scope](im-results/lean-verification-agent110.md), 17 standard-axiom-only reports; universal root-influence bound proved internally, binary recurrence and central option dominance kernel-checked under explicit standard CGT hypotheses, explicit finite graph vertex and degree checks. Graph-value and thermograph bridge analytic.
+
+**Formal check of A5 degree-two refinement:** [literal all-length Lean strategy certificate](im-results/lean-verification-agent5.md); 14 strict reports, only propext and Quot.sound, no assumed CGT game-value axioms. The endpoint bound <3/2 is kernel-proved for arbitrary color words. The mean/thermograph bridge remains analytic.
