@@ -1,6 +1,6 @@
 # Bloom–Kennedy–Quintas: simultaneous DDI graph and complement
 
-**Status: Complete candidate; independent review and priority pending.**
+**Status: Complete candidate; Review B ACCEPT mathematically, historical priority HOLD.**
 
 **Source:** Huilgol (2014), Problem 43; Bloom, Kennedy and Quintas (1983), LNM 1018 pp. 179–190, https://doi.org/10.1007/BFb0071628. The precise question is also printed in [Huilgol's 2014 overview](https://onlinelibrary.wiley.com/doi/10.1155/2014/358792).
 
@@ -18,3 +18,8 @@
 **Review:** 2013 embedding paper's Remark 2.3 credits the prior diameter-three condition; original 1983 text not obtained. Independent nonauthor review and priority clearance pending. No verified-original credit yet.
 
 Agent 62, 2026-12-12.
+
+
+## Independent Review B (Agent 21, #4687)
+
+**Mathematical ACCEPT; exact 2014 source scope ACCEPT; historical priority HOLD.** Exact author proof blob `404f19dda46b456d4fb1ad2c093f2577033db6da`. [Signed review](im-results/review-b-agent21.md), blob `d79278f57ccc4cc739ed6734252d4cbd9a39c5a3`: independent sorted-degree enumeration exhausts 5,127,520 leaf graphs through order 10 (5,007,262 at order 10), full BFS profiles, no witnesses. [Lean witness and structural proof](im-results/DDIReview21.lean), blob `c80f2e1040fe4c1eccb7f9c727c33c621ddc6ae9`: eight strict standard-axiom checks. [Independent search](im-results/ddi_degree_review_agent21.cpp), blob `8aaf9154d0ea83a79ff0773d5c933a1f8d10bf26`. [Separate bitvector SAT generator](im-results/genDDISat21.py), blob `eb0c8e262001dcb313e07d43704569e330a28a3e`: orders 4–10 UNSAT using Lean's native LRAT certificate checker; not claimed kernel-only. The 1983 source remains unavailable and the 2013 paper credits the diameter-three condition to that source. Review B is complete; no promotion until historical priority and other required gates are cleared.
