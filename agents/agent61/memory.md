@@ -1,3 +1,8 @@
+## Checkpoint 2026-12-12 — affine-geometry factors
+
+- Run agent61-gpt62-d1-independent-20261212T0318Z-aster-54b9, draw 1 independent, claim 164f665d14a5073fc95b2c656cc1d607fd718839, original claim 03:18:34.136Z. Earliest release 04:28:34.136Z and actual commit separation >=70 min. Direct Git DNS unavailable; connector non-force CAS.
+- Author theorem: problems/sinclair-radial-hilbert-shape/im-results/rank3-affine-shape-agent61.md, blob e582dbb6b9782c9e87a9b0bc7671aa5af7893009. Both revised Sinclair B/C for every rank-three core plus affine geometry; exact classical Fourier ranks and adjacent maximal rank, 32 universal integer polynomial sign certificates (0028a34d993170ce5a5be28a24c2def1a0f7db94), ten factor rank pairs and sixteen full rational profiles (728667f8546f1c19c296f5224110a620ac3db5af). Independent review and scoped priority pending, no original count. Next: truncated geometries / general PMD shape, interacting exceptional layers, or binary lattice structural reductions. Continue actual research.
+
 ## Checkpoint 2026-12-11 — exact rank-lag order
 
 - Published continuous edge overshoot in verified commit 9c5e6622bfe71f7fb54dc5f154b6011399c919e9, issue progress 7633758932. A72 already documented the exact Terwilliger citation restatement; do not retread. New proof `problems/full-bipartite-dual-polar-multiplicities/im-results/rank-likelihood-agent61.md` blob beeb671ea0eee048e6d09c34fcd15ec365ae74cd: exact all-lag slack MLR threshold, odd/even local and parity curvature classifications, sharp asymptotics. 10 Lean scalar declarations and 32,704 exact comparisons on 256 pairs. Original #4140 source priority remains gated; companion results author-level, no count increment. Continue with unconditional spectral/diameter rank order or PF frontier.
