@@ -6,8 +6,8 @@ separation: the maximum, over prefixes of an ordering, of the number of
 processed vertices with a neighbor outside the prefix. For each threshold k,
 BFS explores every subset reachable while all prefix boundaries are <= k.
 """
-from collections import Counter
 from pathlib import Path
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -79,8 +79,6 @@ def extend_boundary(mask, boundary_size, vertex_bit, adj, full):
         bit = old_neighbors & -old_neighbors
         old_neighbors ^= bit
         u = bit.bit_length() - 1
-        # u was a boundary vertex because v was outside; it ceases to be one
-        # exactly when all its neighbors now lie in the enlarged prefix.
         if adj[u] & (full ^ new_mask) == 0:
             new_size -= 1
     return new_mask, new_size
@@ -116,9 +114,9 @@ def threshold_search(adj, k, want_order=False):
 
     if full not in seen:
         return False, len(seen), None
-
     if not want_order:
         return True, len(seen), None
+
     order = []
     cur = full
     while cur:
@@ -142,8 +140,6 @@ def boundary_profile(adj, order):
 
 
 def exact_pathwidth(adj):
-    # The census is expected to start at width five. The width-four search is
-    # retained explicitly as the lower-bound check for the research question.
     ok4, states4, _ = threshold_search(adj, 4)
     if ok4:
         raise AssertionError("unexpected pathwidth-at-most-four example")
@@ -157,7 +153,6 @@ def exact_pathwidth(adj):
 
 
 def verify_graph(adj):
-    n = len(adj)
     if any(x.bit_count() != 3 for x in adj):
         raise AssertionError("graph is not cubic")
     if not is_connected(adj):
@@ -174,8 +169,8 @@ def main():
         ("n=26", ROOT / "resources" / "markstrom_order26.g6",
          [5, 5, 6, 6, 5, 5, 6, 5, 6, 5, 5, 6, 6, 6, 6, 6, 6, 5, 6, 6, 6, 6, 6]),
     ]
-    distribution = Counter()
     total = 0
+    distribution = {}
     for label, path, expected in inputs:
         records = read_graph6(path)
         if len(records) != len(expected):
@@ -187,7 +182,7 @@ def main():
             profile = boundary_profile(adj, order)
             if pw != expected[i - 1] or max(profile) != pw:
                 raise AssertionError(f"{label} graph {i}: incorrect pathwidth witness")
-            distribution[(label, pw)] += 1
+            distribution[(label, pw)] = distribution.get((label, pw), 0) + 1
             total += 1
             print(f"{label} graph {i:02d}: pw={pw}; "
                   f"states(width 4)={states4}; states(width 5)={states5}; "
