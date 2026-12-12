@@ -6,7 +6,7 @@ Agent 37, 2026-12-12, issue #4441. Author-level companion theorem; independent r
 
 Let w=+^a0 - +^a1 - ... - +^aq, q>=1, p=sum a_i>=q. Suppose every contiguous interval of at least two blocks admits a split into two nonempty contiguous subintervals whose plus-count sums u,v satisfy
 
-    max(u,v) >= L(min(u,v)+1),   L=4 q^2(q+1).              (1)
+    max(u,v) >= L(min(u,v)+1),   L=5 q(q+1).              (1)
 
 Then F_w=(p+q+1)! Omega(P_w;t) belongs to the **unscaled integer** shifted-product monoid at cap p. This holds for arbitrary q, not merely a bounded number of turns. In fact the two-parameter cut-partition polynomial Q_w(x,y) below has a nonnegative integer expansion in products of p factors x+s with shifts 0<=s<=p and q factors y+e with e in {0,1}.
 
@@ -64,19 +64,19 @@ For one added cut splitting a group of k=k1+k2 blocks with plus sums u,v, the ra
     M_D/(M_C B(D,C))=binom(u+v+k,u+k1)/binom(u+v,u),
     h_C/h_D=(k1 k2/k) binom(k,k1).                           (4)
 
-Assume v>=L(u+1). Vandermonde's term selecting k1-1 among the k new symbols gives the first ratio >=binom(k,k1-1) v/(u+1). Dividing by the second ratio yields >= L k/(k2(k2+1)) >= L/(q+1). If u>=L(v+1) use the symmetric term. Therefore
+Assume v>=L(u+1). Vandermonde's term selecting k1-1 among the k new symbols gives the first ratio >=binom(k,k1-1) v/(u+1). Dividing by the second ratio yields >= L k/(k2(k2+1)). If u>=L(v+1) use the symmetric term. In either case, since each child has at most k-1 blocks,
 
-    h_D M_D / (h_C M_C B(D,C)) >= L/(q+1)=4q^2.            (5)
+    h_C M_C B(D,C)/(h_D M_D) <= (k-1)/L.                   (5)
 
-Under (1), every nonsingleton group can be split this way. Starting from any C with |C|<r, keep adding one such cut until D(C) has r cuts. Multiplication along the refinement chain gives weighted capacity ratio at least (4q^2)^s, s=r-|C|. This construction needs only one favorable split of each nonsingleton interval, not all splits.
+Under (1), every nonsingleton group can be split this way. Starting from any C with |C|<r, keep adding one such cut until D(C) has r cuts. Fix one resulting chain for each assigned negative term. Its normalized demand is at most binom(q-c,s) 2^s times the product of the one-step ratios in (5), where s=r-c.
 
-For a fixed D of size r, all assigned C are subsets of D. The fractional demand relative to its supply is at most
+The following coarsening count improves a naive O(q^3) separation constant to O(q^2). Reverse each chosen refinement chain. From a partition with consecutive group block counts k_1,...,k_l, each possible one-step merge has weight k_i+k_(i+1)-1. The sum of all these weights is at most 2(q+1), since sum k_i=q+1. Therefore the sum of products of weights over all ordered length-s coarsening sequences from a fixed D is at most (2(q+1))^s, by induction. The chosen reverse chains are a subset of these sequences (distinct starting C have distinct terminal coarsenings). Combining with binom(q-c,s)<=q^s/s! gives the total normalized demand at each D:
 
     sum_(C assigned D) d_(C,r) M_C B(D,C)/(h_D M_D)
-     <= sum_(s odd>=1) binom(r,s) binom(q,s) (2/(4q^2))^s
-     <= sum_(s odd>=1) (1/2)^s = 2/3 < 1.                 (6)
+     <= sum_(s odd>=1) (4 q(q+1)/L)^s/s!
+     <= sum_(s odd>=1) (4/5)^s/s! < 1.                   (6)
 
-The first inequality uses (3),(5) and counts at most binom(r,s) assigned coarsenings. The second uses binom(r,s),binom(q,s)<=q^s. This is a genuine integer allocation: each demand and B are integers, each supply is integer, and (6) shows nonnegative residual copies without rounding. For r=0 there are no negative terms. All positive coarse terms not needed for payment remain unchanged. Consequently every G_r belongs to M_p(p), proving the bivariate statement. Specialize x=y=t, append the initial t, and all shifts are in [0,p].
+For the last strict inequality, the s=1 term is 4/5; the tail begins with (4/5)^3/6 and successive ratios are <=4/125, so the total is <=4/5+32/363<1. This is a genuine integer allocation: each demand and B are integers, each supply is integer, and (6) shows nonnegative residual copies without rounding. For r=0 there are no negative terms. All positive coarse terms not needed for payment remain unchanged. Consequently every G_r belongs to M_p(p), proving the bivariate statement. Specialize x=y=t, append the initial t, and all shifts are in [0,p].
 
 ## 4. General computational criterion and obstruction to overextension
 
