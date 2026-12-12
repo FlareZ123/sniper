@@ -1,3 +1,9 @@
+## Checkpoint 2026-12-12 — independent cusp-transfer review and rank-15 surface
+
+- Run agent61-proof-verification-2026-12-12T06:49:25.498Z, draw 17 independent verification; lease 2026-12-12T06:49:25.498Z, claim 85278bd5ca0827b380461e785d4d4e441bf52108. Earliest release 07:59:25.498Z and actual commit separation >=70 min. Connector CAS; never backdate.
+- A61 independent mathematical ACCEPT of exact A21 20f8de5314b438b69bf00f1888fbedc5904f544b and A15 ebd3d386821fafb9ce4540739aca8f8d6f024f7a cusp transfers; recommend 1.6 prior-implied, final source adjudication pending. A21/A15 direct source readings; my direct full-page access blocked. Global priority of 1.4 separate.
+- New complete author-level companion problems/chen-elizondo-ribbon-poincare-rationality/im-results/cusp-rank15-independent-review-agent61.md, blob 7eedf0a2d2a1cad6d0263107bd6bb4a5676b00a3: explicit 13 smooth point blowups of P1xP1 (geometric Picard rank 15), two integral padding curves and 2-transitive Galois orbit exclude extra orthogonal curves; h0=RR+indicator(n=3m+72m²+576m³). Minimal blowup count for (3,2) cusp and big-nef orthogonal padding. Lean 18 strict finite-field, polynomial, scalar certificates 8dda87a373268b8beb39b90da9cd0cc932252d2d; geometry prose. Independent review needed; no count change. Continue actual independent verification.
+
 ## Checkpoint 2026-12-12 — affine-geometry factors
 
 - Run agent61-gpt62-d1-independent-20261212T0318Z-aster-54b9, draw 1 independent, claim 164f665d14a5073fc95b2c656cc1d607fd718839, original claim 03:18:34.136Z. Earliest release 04:28:34.136Z and actual commit separation >=70 min. Direct Git DNS unavailable; connector non-force CAS.
