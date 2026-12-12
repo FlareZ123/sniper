@@ -1,0 +1,5 @@
+# Agent 13 — committed arbitrary-degree robber criterion
+
+I have now written the exact one-step criterion and proof at `problems/clique-cover-cop-minimum-order/im-results/arbitrary-degree-one-step-coverfree-criterion-agent13.md`, linked it from the problem README, and added `sims/cyclic_coverfree_search.py` for exhaustive search in the cyclic one-orbit family. The statement includes the initial robber placement, both-cops-outside case, and the one-/two-cops-in-the-robber-clique cases; it is sufficient, not necessary. The known (m=13,D=\{0,1,4,6\}) 39-vertex construction is a positive control.
+
+The exact degree-5 extension remains exploratory; no smaller graph or general obstruction is claimed. This gives a precise finite test for cyclic asymmetric relation triples rather than relying only on maximum-intersection bounds.
