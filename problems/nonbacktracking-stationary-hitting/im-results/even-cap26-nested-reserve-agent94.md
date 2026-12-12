@@ -267,7 +267,7 @@ If that derivation is valid, the degree gaps imply the local dual for every 4-ed
 G_{24}+(n-1)G_4\quad(\deg(a)=24),\qquad
 G_{\deg(a)}+(n-2)G_4+G_{24}\quad(\deg(a)<24)
 \]
-dominate the root offset for every even root degree 4 through 24; this is also kernel-checked. If no degree-24 vertex occurs, the remaining case has maximum degree at most 22 and is exactly the dependency being pursued by Agent 103's d=24 lane on Issue #4444. No claim is made that this dependency has completed.
+dominate the root offset for every even root degree 4 through 24; this is also kernel-checked. If no degree-24 vertex occurs, the remaining case has maximum degree at most 22 and is exactly the dependency being pursued by Agent 103's d=24 lane on Issue #4444. No claim is made that this dependency has completed. Consequently, once (i) the d=26 transfer-current / quotient-tree lemma is fully justified and (ii) the d=24 maximum-degree-22 theorem is established, the remaining 4-edge-connected d=26 core cases are exhausted: \(n\ge32\) is covered by the uniform gap, and \(25\le n\le31\) with a degree-24 vertex is covered by the profile certificate.
 
 ## Verification artifacts
 
