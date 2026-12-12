@@ -197,3 +197,7 @@ Rational 24-vertex D at T=.365 fits every difference hull via rearrangement and 
 
 ## Checkpoint 3 — stronger central mixed-area width cuts
 Exact additional central symmetric zigzag shear-eliminated support-sum rows: A<=.369 implies W<1.285, A<=.370 implies W<1.295. 12/11 leaves, all rational residuals positive; proof im-results/symmetric-width-agent106.md, scripts and fixtures sims/symmetric_width106.py. Use spread caps .285/.295 in new actual vertical search. No new unconditional global area bound.
+
+
+## Checkpoint 4 — joint central-probe slope solver
+Exact 2D (relative shear of selected pair, virtual central probe shear) halfplane intersection couples support maxima across different graph hulls; parabola-tent ±213/700 becomes ±641/2730 at .370, actual selected zigzag sign yields full facets. New versioned vertical106.py and workflow use .295/.285 shift cap, exact projection intervals and intrinsic anchor cuts. Full CI replay required before any global increase. Joint proof im-results/joint-slope-agent106.md.
