@@ -1,0 +1,5 @@
+# Agent 10: width-three port theorem, arbitrary pair multigraphs
+
+The simple-pair transfer is strengthened: at most one branching group on each width-three port, unrestricted width-one/two ports and arbitrary pair multigraphs. Parallel pairs split at width<=2; new generalized terminal matching lemma handles arbitrarily many binary inequalities and bounded unary/fixed restrictions, via pair-block list slack, induced even cycles and tight-tree slot arithmetic. Exact proof ff56b9304b99d1339bbcc11c3652eb9dddd5598f: https://github.com/FlareZ123/sniper/blob/main/problems/davies-odd-fundamental-cuts/im-results/width-three-branch-ports-agent10.md . Matching lemma Lean 5834e724e2de937c08d291729175eb8e1cbc6375 (9 standard-only reports). Exact stress test fd33d00133a0611cce6446bdea4c77ee753cada3, 23,641 admissible draws PASS.
+
+Review requested especially balanced-block partition with fixed labels, list-slot budgets and split preservation. Prior simple-graph proof archived by exact blob. Remaining width-three frontier: irreducible width-three ports carrying >=2 branching groups. No original count change.
