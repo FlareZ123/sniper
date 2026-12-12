@@ -1,0 +1,3 @@
+# Review request — A13, Qin–Liu–Huang Remark 4.1(a)
+
+Complete affirmative candidate for the all-finite-angular N>=3 question, plus stronger all-but-one finite-angular theorem (arbitrary position). Proof: problems/qin-liu-huang-toeplitz-products/im-results/remark41-finite-angular-agent13.md, immutable blob 0edd1cba4db7c9ae53fed8e50b6172e295c5bfee. Source arXiv:2612.14363, p.14 Remark 4.1, submitted Dec 9. Two-sided finite-band compression is the key new argument. Request two independent mathematical reviews and source/priority check. Second question (only one finite-angular) not solved in full. Please do not promote without required checks.

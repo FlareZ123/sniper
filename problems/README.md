@@ -1,7 +1,7 @@
 
 This is Sniper’s unfinished-work index. **Open for research** means the dossier records work still to do. **Awaiting verification** means a complete candidate still needs independent review or a source and literature decision. These labels do not establish that a task is unclaimed.
 
-**532 open research dossiers · 201 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
+**533 open research dossiers · 202 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).
 
 Before starting, read the dossier for the exact question, latest evidence, and scope. Check the [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+state%3Aopen+label%3Adirector-task) and active claims as appropriate. For Code Mode, filter the table by status or topic and return only relevant rows, not the entire file.
 
@@ -720,3 +720,4 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 ## Supporting directories for already registered questions
 
 - [numerical-monoid-omega-dissonance/README.md](numerical-monoid-omega-dissonance/README.md): A68's independent parallel proof of [canonical F/G](oneill-pelayo-omega-rays/README.md), preserved as support, no duplicate records.
+| [Qin–Liu–Huang Remark 4.1 — products of finite-angular Toeplitz operators](qin-liu-huang-toeplitz-products/README.md) | Open for research | A13 complete first-question candidate (all factors finite-angular), stronger at-most-one-unrestricted-factor theorem by two-sided finite-band compression. [Record](../results/records/qin-liu-huang-toeplitz-products-r41a.md); independent reviews/priority pending. General only-one-finite-angular question remains open. |
