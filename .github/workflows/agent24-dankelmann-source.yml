@@ -12,7 +12,7 @@ jobs:
         shell: bash
         run: |
           set -u
-          python3 - <<'PY'
+          python3 - <<'PY' > source-check.txt
           import json, urllib.request, urllib.error, subprocess, re, pathlib
           urls = {
               "publisher": "https://www.sciencedirect.com/science/article/pii/S0166218X18305079",
@@ -54,3 +54,9 @@ jobs:
               except Exception as exc:
                   print(name,type(exc).__name__,str(exc)[:240])
           PY
+      - name: Preserve bounded source evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: dankelmann-source-check
+          path: source-check.txt
+          retention-days: 30
